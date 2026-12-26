@@ -964,6 +964,8 @@ const ptBR = {
         "Fixe as ferramentas no topo, com as camadas à esquerda e as opções de design à direita.",
       "photocraft-history-wipe":
         "Arraste a divisória para comparar a tela com uma versão fixada no histórico.",
+      "photocraft-clean-cutout":
+        "Recorte o objeto com o Mac. Se os pelos ocuparem a foto toda e o Mac não detectar o assunto, o PhotoCraft usará o recorte padrão.",
       "pdfcraft-compare-ocr":
         "Compare o texto de um PDF digitalizado com um novo OCR e aplique só as correções que escolher.",
       "hyperframes-linked-narration":

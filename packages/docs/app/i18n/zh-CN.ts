@@ -877,6 +877,8 @@ const zhCN = {
         "将工具固定在顶部，左侧显示图层，右侧显示设计选项。",
       "photocraft-history-wipe":
         "拖动分隔线，将当前画布与历史记录中固定的版本进行对比。",
+      "photocraft-clean-cutout":
+        "用 Mac 抠出主体。如果动物毛发占满画面，Mac 无法识别主体，PhotoCraft 就会使用常规抠图功能。",
       "pdfcraft-compare-ocr":
         "将扫描版 PDF 的文本与新的 OCR 结果比较，只应用你选择的更正。",
       "hyperframes-linked-narration": "试听新录音，同时替换字幕和对应的音频。",

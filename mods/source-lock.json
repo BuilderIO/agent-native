@@ -77,6 +77,7 @@
   "pdfcraft/pdfcraft-ocr": "69d9330a64e4905d73b29cb3e29c0e190caa01bc62d3c334607fa7d9f76867b1",
   "pdfcraft/pdfcraft-split-spreads": "920df1d2b5e1ae68196272e3f56edbdc8983edaf2bcda6e2ff8a63ad66e9eac0",
   "photocraft/photocraft-check-fringes": "798960f4117273d19ec50fb1c9290f42c6ca2d55bf08e48a14c77eb9396f013a",
+  "photocraft/photocraft-clean-cutout": "4053cecb51d9e7eda09ed6aa4924de459e6f738aaea6f1b1fe830b054d210733",
   "photocraft/photocraft-history": "04dc0f5e0ec3376e6cde56dd23f0c9dbff4e7851ffc5019d7b9ae818b1e28324",
   "photocraft/photocraft-keep-the-warp": "6ec897fd89daad3d0ff44863768b2c2a611a6a1c6d9d25f7053aca17e7848398",
   "photocraft/photocraft-layer-names": "ca1a009d4cff9d6550ef53fd1c508dbea62adf44f02c823349da178a0b161aca",

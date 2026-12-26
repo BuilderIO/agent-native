@@ -231,11 +231,11 @@
       "recipe": [
         {
           "file": "001-native.patch",
-          "digest": "38c44553eaa5502b8e7e52e16f7123cf845e9fee61e89e67ed8087a73e93c87f"
+          "digest": "09a0e7bf7b642319f691278c7bcf2ce88a9766c73d37a1f51a7b94a87a9a1673"
         },
         {
           "file": "002-ai-fill.patch",
-          "digest": "1da90a6c0fd1c055e7d9e13872e5d98c5c0237cfbd82adec6296cde409cbbc0d"
+          "digest": "ef342a92281ab6856afc91f5d174fabb7f0686f8b6342e9906462771826724b9"
         }
       ]
     },
@@ -3381,6 +3381,22 @@
         "manifest": "4aa24fb4b2c08cfc6ab281f22ba8e25ce7ccafc7d9072139ab8a54ff4b631f25",
         "patch": "c425043513ea890093539fddb28cc6c7f9efe514aa1574359f3a8d472cb35e11",
         "identity": "c425043513ea890093539fddb28cc6c7f9efe514aa1574359f3a8d472cb35e11"
+      }
+    },
+    {
+      "id": "photocraft-clean-cutout",
+      "app": "photocraft",
+      "title": "Clean cutout",
+      "summary": "Cut out a subject on your Mac. If your Mac finds no subject, PhotoCraft’s normal cutout runs instead.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/photocraft/photocraft-clean-cutout",
+      "status": "source",
+      "source": {
+        "id": "photocraft-clean-cutout",
+        "version": 1,
+        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+        "manifest": "707aa1c22f686669b58dc345ee1486d09c0693c7cccd3a8f5b52a16cc4573016",
+        "patch": "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761",
+        "identity": "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761"
       }
     },
     {

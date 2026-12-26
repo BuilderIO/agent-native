@@ -1,10 +1,10 @@
 diff --git a/apps/photocraft-web/agent-native.js b/apps/photocraft-web/agent-native.js
 --- a/apps/photocraft-web/agent-native.js
 +++ b/apps/photocraft-web/agent-native.js
-@@ -101,7 +101,94 @@
-       saving.state = detail.state;
-     }
-   });
+@@ -136,6 +136,59 @@
+       }
+     });
+   }
 +  let fillStatus = null, operation, answer;
 +  const statusListeners = new Set();
 +  function setStatus(next) {
@@ -59,6 +59,12 @@ diff --git a/apps/photocraft-web/agent-native.js b/apps/photocraft-web/agent-nat
 +  };
 +  let activeFill;
    const api = {
+     cutout: {
+       status: () => requestCutout({ action: "status", id: crypto.randomUUID() }),
+@@ -153,6 +206,40 @@
+       },
+     },
+     // Answers the pending dirty requests with this frame's verdict. Only "clean" reports clean.
 +    imageEdit,
 +    fillProvider: () => fillStatus ? (fillStatus.ready ? fillStatus.provider : "local") : "",
 +    setupFill() {
@@ -93,24 +99,32 @@ diff --git a/apps/photocraft-web/agent-native.js b/apps/photocraft-web/agent-nat
 +      activeFill = answer = undefined;
 +      return bytes;
 +    },
-     // Answers the pending dirty requests with this frame's verdict. Only "clean" reports clean.
      documentState(state) {
        const ids = asked;
-@@ -269,14 +356,30 @@
+       asked = [];
+@@ -319,6 +406,9 @@
      )
        return;
      if (creation) api.finishContent(false, canvas);
 +    api.cancelFill();
 +    operation?.finish(null, "cancelled");
 +    setStatus(null);
+     pendingCutout?.finish({ error: "unavailable" });
      connection?.close();
      for (const finish of pending.values()) finish(false);
-     pending.clear();
-     connection = event.ports[0];
+@@ -327,6 +417,8 @@
      const port = connection;
-     publishCanvas(canvas);
+     port.addEventListener("close", () => {
+       if (port !== connection) return;
++      operation?.finish(null, "not_connected");
++      setStatus(null);
+       connection = undefined;
+       pendingCutout?.finish({ error: "unavailable" });
+     });
+@@ -334,6 +426,19 @@
      port.onmessage = ({ data }) => {
        if (port !== connection || !data) return;
+       if (data.type === "cutoutResult") return pendingCutout?.receive(data);
 +      if (data.type === "imageEditStatus") {
 +        const provider = ["chatgpt", "openai", "gemini"].includes(data.provider) ? data.provider : null;
 +        setStatus(data.enabled === true ? {provider, ready: !!provider && data.ready === true} : null);
@@ -462,9 +476,9 @@ diff --git a/crates/ui-egui/src/jobs_ui.rs b/crates/ui-egui/src/jobs_ui.rs
  /// The shell's job bookkeeping.
  #[derive(Default)]
  pub struct JobsUi {
-+    pub(crate) fill: crate::selection_fill::State,
      /// Background opens, in tab order.
      pub opens: Vec<OpenTab>,
++    pub(crate) fill: crate::selection_fill::State,
      /// Source bytes of a pathless raw background open, kept until its job ends (#12415).
 @@ -534,6 +535,7 @@ fn close_after_saves(app: &mut PhotocraftApp, ctx: &egui::Context) {
  /// Per frame: apply finished jobs and react to them; keep frames coming while jobs run; Esc

@@ -1,9 +1,9 @@
 diff --git a/apps/photocraft-web/agent-native.js b/apps/photocraft-web/agent-native.js
 new file mode 100644
-index 0000000..f9027c3
+index 0000000..681013a
 --- /dev/null
 +++ b/apps/photocraft-web/agent-native.js
-@@ -0,0 +1,328 @@
+@@ -0,0 +1,385 @@
 +// Part of the editor build. Only its embedding desktop may establish the channel.
 +(() => {
 +  const session = crypto.randomUUID();
@@ -107,7 +107,57 @@ index 0000000..f9027c3
 +      saving.state = detail.state;
 +    }
 +  });
++  let pendingCutout;
++  const validSize = n => Number.isSafeInteger(n) && n > 0;
++  function requestCutout(message, transfer = []) {
++    if (!connection) return Promise.resolve({ error: "unavailable" });
++    if (pendingCutout) return Promise.resolve({ error: "busy" });
++    return new Promise(resolve => {
++      const { action, id, width, height } = message;
++      const timer = setTimeout(() => {
++        finish({ error: "timeout" });
++        if (action === "run") connection?.postMessage({ type: "cutout", action: "cancel", id });
++      }, action === "status" ? 2000 : 22000);
++      function finish(result) {
++        clearTimeout(timer);
++        pendingCutout = undefined;
++        resolve(result);
++      }
++      pendingCutout = { id, action, finish, receive(data) {
++        if (data.id !== id) return;
++        if (data.error) return finish({ error: data.error });
++        if (action === "status") {
++          const { available, maxPixels, maxDimension } = data;
++          return finish(available === true && validSize(maxPixels) && validSize(maxDimension)
++            ? { available, maxPixels, maxDimension } : { error: "unavailable" });
++        }
++        const mask = data.mask;
++        finish(mask instanceof ArrayBuffer && mask.byteLength === width * height
++          ? { mask } : { error: "failed" });
++      }};
++      try {
++        connection.postMessage({ type: "cutout", ...message }, transfer);
++      } catch {
++        finish({ error: "failed" });
++      }
++    });
++  }
 +  const api = {
++    cutout: {
++      status: () => requestCutout({ action: "status", id: crypto.randomUUID() }),
++      run({ id, width, height, rgba }) {
++        if (typeof id !== "string" || !/^[a-zA-Z0-9_-]{1,64}$/.test(id) ||
++            !validSize(width) || !validSize(height) || !(rgba instanceof ArrayBuffer) ||
++            rgba.byteLength !== width * height * 4) return Promise.resolve({ error: "invalid_image" });
++        return requestCutout({ action: "run", id, width, height, rgba }, [rgba]);
++      },
++      cancel(id) {
++        const job = pendingCutout;
++        if (!job || (job.action === "run" && job.id !== id)) return;
++        job.finish({ error: "cancelled" });
++        connection?.postMessage({ type: "cutout", action: "cancel", id: job.id });
++      },
++    },
 +    // Answers the pending dirty requests with this frame's verdict. Only "clean" reports clean.
 +    documentState(state) {
 +      const ids = asked;
@@ -275,14 +325,21 @@ index 0000000..f9027c3
 +    )
 +      return;
 +    if (creation) api.finishContent(false, canvas);
++    pendingCutout?.finish({ error: "unavailable" });
 +    connection?.close();
 +    for (const finish of pending.values()) finish(false);
 +    pending.clear();
 +    connection = event.ports[0];
 +    const port = connection;
++    port.addEventListener("close", () => {
++      if (port !== connection) return;
++      connection = undefined;
++      pendingCutout?.finish({ error: "unavailable" });
++    });
 +    publishCanvas(canvas);
 +    port.onmessage = ({ data }) => {
 +      if (port !== connection || !data) return;
++      if (data.type === "cutoutResult") return pendingCutout?.receive(data);
 +      if (data?.type === "createContent") {
 +        const reply = (ok) => port.postMessage({ type: "editResult", id: data.id, ok });
 +        const { elements } = data;
