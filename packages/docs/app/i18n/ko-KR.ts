@@ -4425,7 +4425,7 @@ const koKR = {
     unavailable: "이용할 수 없음",
     perMonth: "월 {{price}}",
     perYear: "연 {{price}}",
-    once: "일회 결제 {{price}}",
+    once: "1회 결제 {{price}}",
   },
   features: {
     showAllFeatures: "모든 기능 {{count}}개 표시",

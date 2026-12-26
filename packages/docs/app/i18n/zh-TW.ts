@@ -4255,7 +4255,7 @@ const messages = {
     unavailable: "無法取得",
     perMonth: "每月 {{price}}",
     perYear: "每年 {{price}}",
-    once: "一次性 {{price}}",
+    once: "單次付費 {{price}}",
   },
   features: {
     showAllFeatures: "顯示全部 {{count}} 個功能",

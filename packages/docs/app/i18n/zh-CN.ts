@@ -4238,7 +4238,7 @@ const zhCN = {
     unavailable: "无法获取",
     perMonth: "每月 {{price}}",
     perYear: "每年 {{price}}",
-    once: "一次性 {{price}}",
+    once: "一次性付费 {{price}}",
   },
   features: {
     showAllFeatures: "显示全部 {{count}} 个功能",

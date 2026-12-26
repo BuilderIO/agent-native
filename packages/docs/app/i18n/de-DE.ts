@@ -4525,7 +4525,7 @@ const deDE = {
     freeNonCommercial: "Kostenlos für nicht kommerzielle Nutzung",
     freeAppHosted: "Kostenlose App, 10 GB Hosting gratis",
     freeServerExtra: "Kostenlose Software, Server extra",
-    includedWithMac: "Bei Mac dabei",
+    includedWithMac: "Beim Mac dabei",
     unavailable: "Nicht erhältlich",
     perMonth: "{{price}} pro Monat",
     perYear: "{{price}} pro Jahr",

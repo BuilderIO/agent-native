@@ -4464,7 +4464,7 @@ const jaJP = {
     freeAppHosted: "アプリは無料、ホスティングは 10 GB まで無料",
     freeServerExtra: "ソフトウェアは無料、サーバーは別料金",
     includedWithMac: "Macに付属",
-    unavailable: "入手できません",
+    unavailable: "入手不可",
     perMonth: "月額 {{price}}",
     perYear: "年額 {{price}}",
     once: "買い切り {{price}}",

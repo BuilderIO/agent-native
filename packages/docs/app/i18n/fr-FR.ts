@@ -4546,7 +4546,7 @@ const frFR = {
     freeNonCommercial: "Gratuit pour un usage non commercial",
     freeAppHosted: "App gratuite, 10 Go hébergés gratuitement",
     freeServerExtra: "Logiciel gratuit, serveur en supplément",
-    includedWithMac: "Inclus avec Mac",
+    includedWithMac: "Inclus avec le Mac",
     unavailable: "Indisponible",
     perMonth: "{{price}} par mois",
     perYear: "{{price}} par an",

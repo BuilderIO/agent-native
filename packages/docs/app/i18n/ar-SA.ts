@@ -4413,7 +4413,7 @@ const arSA = {
     unavailable: "غير متاح",
     perMonth: "{{price}} شهريًا",
     perYear: "{{price}} سنويًا",
-    once: "{{price}} مرة واحدة",
+    once: "{{price}} لمرة واحدة",
   },
   features: {
     showAllFeatures: "إظهار جميع الميزات ({{count}})",
