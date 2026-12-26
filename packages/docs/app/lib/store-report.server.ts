@@ -296,6 +296,36 @@ function sharedSpeed(slug: string, name: string) {
       source: "word",
       note: "ONLYOFFICE Document Editor got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
     };
+  if (slug === "final-cut-pro" && (name === "Kdenlive" || name === "Shotcut"))
+    return {
+      source: "capcut",
+      note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement.`,
+    };
+  if (slug === "premiere-pro" && (name === "Kdenlive" || name === "Shotcut"))
+    return {
+      source: "capcut",
+      note: `${name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
+    };
+  if (slug === "lucidchart" && name === "drawDB")
+    return {
+      source: "dbdiagram-io",
+      note: "drawDB got its speed letter in our test with ChartDB. Lucidchart wasn’t in that test.",
+    };
+  if (slug === "powerpoint" && name === "Open Slide")
+    return {
+      source: "pitch",
+      note: "Open Slide got its speed letter in our test with DeckCraft. PowerPoint wasn’t in that test.",
+    };
+  if (slug === "photoshop" && name === "Compositor") {
+    const timed = storeFieldwork(
+      "en-US",
+      "pixelmator",
+    )?.trial?.timedVersions?.find(({ app }) => app === name)?.timed;
+    return {
+      source: "pixelmator",
+      note: `${timed ? `${name} ${timed}` : name} got its speed letter in our test with Pixelmator Pro. Photoshop wasn’t in that test.`,
+    };
+  }
   if (slug === "google-sheets" && name === "GridCraft")
     return {
       source: "excel",
