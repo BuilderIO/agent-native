@@ -909,6 +909,12 @@ photocraft-smooth-brush-result.webp
 photocraft-smooth-brush-result-800.webp
   Recorded in PhotoCraft (MIT or Apache-2.0, revision 3d66f4ef) with the Smooth brush mod on a made-up sample image. We trimmed static pauses, sped it up and added the pointer.
 
+zed-compare-syntax.mp4
+zed-compare-syntax-result.webp
+zed-compare-syntax-result-800.webp
+  Recorded in Zed 1.33.0 (GPL-3.0-or-later) on a Mac with the Compare syntax mod, using a made-up ferry file. We trimmed static pauses and sped it up.
+  https://github.com/zed-industries/zed
+
 syncthing-sync-help.mp4
 syncthing-sync-help-result.webp
 syncthing-sync-help-result-800.webp

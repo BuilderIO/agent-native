@@ -1081,6 +1081,15 @@ const siteClips: Record<string, ModClip> = {
       alt: "Two made-up overdue tasks in Super Productivity. Selecting both and choosing Reschedule moves them to today with a confirmation bar and Undo button, then Undo restores them to the previous day.",
     },
   },
+  "zed-compare-syntax": {
+    src: "/store-preview/mods/zed-compare-syntax.mp4?v=a11dbacf73",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/zed-compare-syntax-result.webp?v=559a6a32e3",
+      alt: "A made-up ferry file in Zed. Compare syntax opens a panel below the code. It says one expression changed, from “North” to “South”. Then the panel closes.",
+    },
+  },
   "syncthing-sync-help": {
     src: "/store-preview/mods/syncthing-sync-help.mp4?v=30a1f82e2b",
     width: 1280,

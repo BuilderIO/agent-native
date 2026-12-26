@@ -1,7 +1,6 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
   codeeditFerry,
-  appflowyCrew,
   actualBudgetRegister,
   cadcraftMenu,
   marimoGarden,
@@ -192,7 +191,6 @@ const clips: Record<string, AppClip> = {
   pixelorama: pixeloramaHeart,
   cadcraft: cadcraftMenu,
   codeedit: codeeditFerry,
-  appflowy: appflowyCrew,
 };
 
 export function appClip(app: Pick<App, "id">): AppClip | undefined {
