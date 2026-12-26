@@ -4436,7 +4436,7 @@ const ptBR = {
   },
   speed: {
     imageShrinkersTimed:
-      "Cronometramos o Squoosh e o MAZANOKE com uma foto de 51 megapixels, e a tarefa de PNG decide as duas notas de velocidade. O Squoosh levou cerca de 2 segundos e o MAZANOKE cerca de 1 minuto e 45 segundos, mas o Squoosh mantém cada pixel, enquanto o MAZANOKE reduz as cores. Sem essa tarefa, o Squoosh teria um C e o MAZANOKE um A, e a nota geral do MAZANOKE seria um C em vez de um D. Cronometramos o squoosh.app, não a cópia levemente modificada que o nosso botão Obter instala. O TinyPNG não participou desse teste.",
+      "Cronometramos o Squoosh e o MAZANOKE com uma foto de 51 megapixels, e a tarefa de PNG decide as duas notas de velocidade. O Squoosh levou cerca de 2 segundos e o MAZANOKE cerca de 1 minuto e 45 segundos, mas o Squoosh mantém cada pixel, enquanto o MAZANOKE reduz as cores. Sem essa tarefa, o Squoosh teria um C e o MAZANOKE um A, e a nota em Geral do MAZANOKE seria um C em vez de um D. Cronometramos o squoosh.app, não a cópia levemente modificada que o nosso botão Obter instala. O TinyPNG não participou desse teste.",
     pictureAppsTimed:
       "Nossas notas de velocidade do InvokeAI e do ComfyUI comparam apenas esses dois aplicativos, com o mesmo modelo no mesmo Mac. Mesmo assim, cada imagem levou pelo menos um minuto nos dois. Cronometramos o ComfyUI a partir do código público do próprio criador, de 16 de dezembro de 2026, não a cópia modificada que o nosso botão Obter instala. O Midjourney não participou desse teste.",
     separateTests:

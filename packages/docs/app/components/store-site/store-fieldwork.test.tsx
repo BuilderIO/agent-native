@@ -581,7 +581,7 @@ it("grades Squoosh and MAZANOKE with their reason, and not TinyPNG", () => {
     "The PNG job decides this grade. Without it, Squoosh would get a C and MAZANOKE an A.";
   expect(app("squoosh")?.performanceNote).toContain(reason);
   expect(app("mazanoke")?.performanceNote).toBe(
-    reason + " Without it, MAZANOKE’s Overall would be a C instead of a D.",
+    reason + " MAZANOKE’s Overall would then be a C instead of a D.",
   );
   expect(fieldwork?.trial?.summary).toContain(
     "Squoosh keeps every pixel, while MAZANOKE reduces the colors and saves a file a third the size.",
