@@ -8,10 +8,10 @@ export const superhuman: GuideData = {
       {
         id: "accounts",
         name: "All your accounts in one inbox",
-        values: ["partial", "verified", "verified"],
-        note: "Thunderbird’s Unified Folders mode brings accounts together in one list. Superhuman connects several Gmail and Outlook accounts but has no combined inbox, only a tab per account. Agent-Native Mail joins several Gmail accounts in one inbox.",
+        values: ["unknown", "verified", "verified"],
+        note: "Thunderbird’s Unified Folders mode brings accounts together in one list. We haven’t confirmed this for Superhuman. Agent-Native Mail joins several Gmail accounts in one inbox.",
         sources: [
-          "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
+          "",
           "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/README.md",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messenger.ftl",
         ],
