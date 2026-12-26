@@ -12,7 +12,7 @@ export const superProductivity: AppGuide = {
   path: "/apps/reviews/super-productivity/",
   title: "Super Productivity review: does Todoist know how long your day is?",
   description:
-    "Super Productivity is a free to-do list with a timer and a daily planner that adds up your estimates. Adding tasks from your phone all day and shared projects are where Todoist differs.",
+    "Super Productivity is a free to-do list with a timer and a day planner that adds up your time estimates, for people who plan their work by the hour. It suits one person at one computer; Todoist fits better if you add tasks from your phone all day or share projects.",
   edition:
     "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android and web",
   choice: "A free, open-source Todoist alternative with a timer",
@@ -22,12 +22,12 @@ export const superProductivity: AppGuide = {
   slides: [clipSlide(superProductivityPriority)],
   verdict: {
     intro:
-      "**Super Productivity suits someone who finishes the day wondering where the hours went.** Its guide describes a timer attached to each task, so you can compare the time you planned with the time you spent.\n\nTodoist takes less effort if all you need is a list of deadlines.",
+      "**Super Productivity suits someone who finishes the day wondering where the hours went.** Its guide describes a timer on each task, so you can compare time planned with time spent.\n\nTodoist takes less effort if all you need is deadlines.",
     good: [
-      "**You can compare your estimate with the time you spent.** Super Productivity’s guide explains how to track time on a task. That helps if you bill by the hour.",
-      "**You can see if the work will fit.** The planner adds up the time you estimate for each day. Leave a task without an estimate and you’ll need to allow for it yourself.",
-      "**Nothing costs extra.** There’s no paid version, no ads and no account. You can also choose the reminder time for each task. On Todoist’s free plan, one setting decides how far ahead timed tasks remind you, and a separate reminder for one task takes Pro.",
-      "**There’s an importer made for Todoist.** The guide says it brings projects, tasks, labels and due dates, and most repeating tasks written in English keep repeating. Sections, reminders and finished tasks stay behind. Check a project or two before you cancel Todoist.",
+      "**You can compare your estimate with the time you spent.** Its guide explains time tracking on each task, which helps if you bill by the hour.",
+      "**You can see if the work will fit.** The planner adds up your estimates for each day, and a task without an estimate adds nothing to the total, so allow for those yourself.",
+      "**Nothing costs extra.** No paid version, ads or account, and you choose each task’s reminder time; Todoist’s free plan uses one reminder setting for all timed tasks, and a separate one per task takes Pro.",
+      "**There’s an importer made for Todoist.** Its guide says projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist.",
     ],
     bad: [
       "**The Agent-Native version keeps tasks on one computer.** To see the same list on your phone, get Super Productivity from its maker and set up syncing on each device.",
@@ -55,7 +55,7 @@ export const superProductivity: AppGuide = {
           app: "Todoist projects, tasks, labels and due dates",
           cells: [
             { status: "partial", text: "Most comes across" },
-            "Super Productivity’s guide says sections, reminders, attached files, finished tasks and labels on subtasks stay behind. Priorities come across only if you choose how. The importer can’t read CSV files.",
+            "Its guide says sections, reminders, attached files, finished tasks and labels on subtasks stay behind, priorities come across only if you choose how, and CSV files can’t be read.",
           ],
         },
         {
@@ -114,7 +114,7 @@ export const superProductivity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, that’s where it has the edge over Todoist.** The timer is built in, according to Super Productivity’s guide, so the task and the hours stay in one place.",
+            "**Yes, that’s where it has the edge over Todoist.** The timer is built in, according to its guide, so task and hours stay in one place.",
           ],
         },
         {
@@ -169,7 +169,7 @@ export const superProductivity: AppGuide = {
     ],
     [
       "Can Super Productivity remind me about a task?",
-      "Yes, for free, and you choose when. On an iPhone, reminders you set on another device arrive only after you open the app. In Todoist, one setting covers every task for free, and a separate reminder for one task needs Pro.",
+      "Yes, for free, and you choose when. On iPhone, reminders set on another device arrive only after you open the app; in Todoist one setting covers every task for free, and a separate reminder per task needs Pro.",
       "Reminders in Super Productivity",
       "https://super-productivity.com/docs/how-to/manage-scheduled-tasks/",
     ],
