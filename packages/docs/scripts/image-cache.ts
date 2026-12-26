@@ -15,10 +15,21 @@ export function digest(input: string | Buffer) {
   return createHash("sha256").update(input).digest("hex");
 }
 
-function tryCache<T>(operation: () => T) {
+function tryCache<T>(entry: string, operation: () => T) {
   try {
     return operation();
-  } catch {
+  } catch (error) {
+    const code =
+      error instanceof Error && "code" in error ? error.code : undefined;
+    if (code !== "ENOENT") {
+      console.warn(
+        "Docs image cache: " +
+          entry +
+          " unavailable (" +
+          (typeof code === "string" ? code : "unexpected error") +
+          ")",
+      );
+    }
     return undefined;
   }
 }
@@ -36,7 +47,7 @@ export function imageCache(
   let hits = 0;
   const version =
     directory &&
-    tryCache(() => {
+    tryCache(kind, () => {
       mkdirSync(directory, { recursive: true });
       return digest(
         JSON.stringify([
@@ -58,7 +69,7 @@ export function imageCache(
       const checksum = (bytes: Buffer) =>
         createHash("sha256").update(key).update(bytes).digest("hex");
       keys.add(key);
-      const entry = tryCache(() => readFileSync(file));
+      const entry = tryCache(key, () => readFileSync(file));
       if (entry) {
         const bytes = entry.subarray(64);
         if (
@@ -68,9 +79,12 @@ export function imageCache(
           hits++;
           return bytes;
         }
+        console.warn(
+          "Docs image cache: " + key + " failed integrity check, rebuilding",
+        );
       }
       const bytes = await render();
-      tryCache(() => {
+      tryCache(key, () => {
         writeFileSync(
           file,
           Buffer.concat([Buffer.from(checksum(bytes)), bytes]),
@@ -80,7 +94,7 @@ export function imageCache(
     },
     finish() {
       if (!directory || !version) return;
-      tryCache(() => {
+      tryCache(kind, () => {
         for (const file of readdirSync(directory)) {
           if (!keys.has(file) && file !== "manifest")
             unlinkSync(join(directory, file));

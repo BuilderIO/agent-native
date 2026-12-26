@@ -25,6 +25,7 @@ function fixture() {
 
 const roots: string[] = [];
 afterEach(() => {
+  vi.restoreAllMocks();
   for (const root of roots.splice(0))
     rmSync(root, { force: true, recursive: true });
 });
@@ -54,15 +55,20 @@ it("reuses only matching inputs, discards retired entries and keeps unchanged ma
 });
 
 it("regenerates damaged or misplaced entries and tolerates an unavailable cache", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
   const { create, folder, generator } = fixture();
   const render = vi.fn(async () => Buffer.from("new"));
   const cache = create();
   await cache.get("first", async () => Buffer.from("old"));
   cache.finish();
   const first = join(folder, readFileSync(join(folder, "manifest"), "utf8"));
+  expect(warn).not.toHaveBeenCalled();
   const old = readFileSync(first);
   writeFileSync(first, "corrupt");
   expect(await create().get("first", render)).toEqual(Buffer.from("new"));
+  expect(warn).toHaveBeenCalledExactlyOnceWith(
+    expect.stringContaining(readFileSync(join(folder, "manifest"), "utf8")),
+  );
   const next = create();
   await next.get("second", render);
   next.finish();
@@ -78,6 +84,9 @@ it("regenerates damaged or misplaced entries and tolerates an unavailable cache"
     join(folder, "manifest"),
   );
   expect(await disabled.get("first", render)).toEqual(Buffer.from("new"));
+  expect(warn).toHaveBeenLastCalledWith(
+    expect.stringContaining("pictures unavailable"),
+  );
   await expect(
     disabled.get("missing", async () => {
       throw new Error("invalid source");
