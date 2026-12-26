@@ -76,6 +76,7 @@ import pdfcraftInterleaveScans from "../../../mods/pdfcraft/pdfcraft-interleave-
 import pdfcraftOcr from "../../../mods/pdfcraft/pdfcraft-ocr/mod.json" with { type: "json" };
 import pdfcraftSplitSpreads from "../../../mods/pdfcraft/pdfcraft-split-spreads/mod.json" with { type: "json" };
 import photocraftCheckFringes from "../../../mods/photocraft/photocraft-check-fringes/mod.json" with { type: "json" };
+import photocraftCleanCutout from "../../../mods/photocraft/photocraft-clean-cutout/mod.json" with { type: "json" };
 import photocraftHistory from "../../../mods/photocraft/photocraft-history/mod.json" with { type: "json" };
 import photocraftKeepTheWarp from "../../../mods/photocraft/photocraft-keep-the-warp/mod.json" with { type: "json" };
 import photocraftLayerNames from "../../../mods/photocraft/photocraft-layer-names/mod.json" with { type: "json" };
@@ -401,6 +402,10 @@ export const sourcePackages = {
     previousPatchIds: [
       "b3ab3d1f67b85da63e7c78400423de361c9b6c6c9e89d55d7f68e9e443b89195",
     ],
+  },
+  "photocraft-clean-cutout": {
+    manifest: photocraftCleanCutout,
+    patchId: "81291bbb5bd90504f5925e3e4b380df0b8cdf38f886b813030d686739cdb349a",
   },
   "photocraft-history": {
     manifest: photocraftHistory,
