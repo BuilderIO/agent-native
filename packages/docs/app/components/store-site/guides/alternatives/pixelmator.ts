@@ -5,16 +5,16 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmatorAlternatives: AlternativesGuide = {
   slug: "pixelmator",
-  lead: "Compositor feels familiar if you like Pixelmator Pro’s uncluttered Mac workspace. PhotoCraft puts more tools in view and also runs on Windows and Linux.",
+  lead: "**Choose Compositor for quick photo edits on a recent Mac or PhotoCraft for posters with editable text.** Keep Pixelmator Pro if you need to reopen its projects.",
   overview:
-    "**Neither free editor opened any of our 10 Pixelmator Pro files.** Keep the originals, and if you have PSD copies, check their type and colors before switching.",
+    "Neither alternative opened our Pixelmator Pro files. Keep the originals and check the text and colors in any Photoshop copies you make.",
   original: {
     intro:
-      "Apple sells Pixelmator Pro for Mac on its own and also includes it in Apple Creator Studio.",
+      "Pixelmator Pro combines photo editing, cutouts and poster design in a simple Mac workspace.",
     unique:
       "**You can start a poster from a template.** In the subscription app we could select a title and see the font, size and spacing beside the poster.",
-    good: "The subscription app kept most of the fine feathers when we cut out an owl. Removing a bus left a second pile of rocks. **You can still buy the Mac app outright.**",
-    bad: "**The tools sit behind small icons without labels.** The $49.99 Mac app is separate from the one in Apple Creator Studio, which costs $12.99 a month or $129 a year. Apple Creator Studio includes the Warp tool.",
+    good: "The subscription app kept most of the owl’s fine feathers, but removing a bus left a second pile of rocks. **You can still buy the Mac app outright.**",
+    bad: "**Small, unlabeled icons make some tools hard to find.** Warp requires Apple Creator Studio, which costs $12.99 a month or $129 a year, separate from the $49.99 Mac app.",
     slides: [
       {
         src: "/store-preview/guides/pixelmator/layers-pixelmator-5.webp",
@@ -50,12 +50,13 @@ export const pixelmatorAlternatives: AlternativesGuide = {
     review: {
       intro: "",
       good: [
-        "**It has tools for the fiddly jobs.** On our photo of an owl, Remove Background in the subscription version kept most of the fine feathers. The subscription version also came closest of the three apps at removing a bus from a photo, though the result still needed cleanup. In the subscription version, Super Resolution made a small photo three times as wide and tall, with crisper branches but smoother rock.",
-        "**You can start with a template.** The browser includes designs for posters and social posts.",
+        "**The subscription app handled fine detail well.** It kept most of the owl’s feathers, and it came closest to removing a bus cleanly, though it left a second pile of rocks.",
+        "**Start with a poster or social media template.** Selecting a title brings up its font, size and spacing.",
+        "**Enlarge a photo before printing.** In the subscription app, Super Resolution tripled the width and height of a small photo, sharpening branches but smoothing the rock.",
         "**You can still pay once.** The $49.99 Mac app has no monthly fee, so you can keep editing without a subscription.",
       ],
       bad: [
-        "**Apple Creator Studio is a subscription.** It includes the Warp tool. The plan costs $12.99 a month or $129 a year.",
+        "**Warp requires Apple Creator Studio.** It costs $12.99 a month or $129 a year.",
         "**Tools can be hard to find.** The icons have no labels, so you may have to hunt for a tool you rarely use.",
         "**It stays with Apple.** There's no Windows version, so a shared project can leave a coworker out.",
       ],
@@ -77,7 +78,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Is the $49.99 Pixelmator Pro still getting updates?",
-          a: "**Yes.** Apple released version 3.8 of the one-time Mac app in April 2026. The subscription app reached version 5.0 in November.",
+          a: "**Yes, Apple released version 3.8 of the one-time Mac app in April 2026.** The subscription app reached version 5.0 in November.",
           sources: [
             [
               "Pixelmator Pro on the Mac App Store",
@@ -91,7 +92,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         },
         {
           q: "Can Pixelmator Pro open a layered Photoshop file?",
-          a: "**Yes, in the subscription edition.** The title, mask and Curves adjustment on our seven-layer poster were separately selectable. We didn’t edit it or test a saved copy in Photoshop.",
+          a: "**Yes, the subscription app let us select the title, mask and Curves adjustment separately.** We didn’t edit or return the poster to Photoshop.",
           sources: [
             [
               "Our poster in Pixelmator Pro",
@@ -108,8 +109,8 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         "Compositor combines photos, text and effects on a Mac. Its optional MCP connection lets an AI assistant edit layers in the project you have open.",
       unique:
         "Compositor is **the closest of the two to a simple Mac app**. The options above the canvas change with the tool, so there are few panels to hunt through.",
-      good: "You get layers, masks, live text and color adjustments. Its documentation also lists background removal, a tool for bending a layer and light and color controls for RAW photos. **It says Compositor's own projects keep your text and images editable.**",
-      bad: "**You need an Apple silicon Mac with macOS 26 or later.** You won’t find templates or a pen tool for logos. PSD export turns text into pixels and leaves out adjustment layers. Check imported colors and line endings, too. A nebula turned yellow and a word lost its last letter until we widened the text box.",
+      good: "Compositor says its projects keep text and images editable alongside masks and color adjustments. It also lists background removal, Warp and RAW controls.",
+      bad: "**You need an Apple silicon Mac with macOS 26 or later.** There are no templates or pen tool for logos, and PSD export turns text into pixels and drops adjustment layers.\n\nCheck imported colors and line endings, too. A nebula turned yellow and a word lost its last letter until we widened its text box.",
       slides: [
         {
           src: "/store-preview/samples/lake-compositor.webp",
@@ -150,7 +151,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will someone with Photoshop be able to edit what I made in Compositor?",
-            a: "**Only partly.** A PSD from Compositor keeps layers and masks. Text, shapes and effects become pixels, and adjustment layers are left out, so keep the Compositor project for later changes.",
+            a: "**The PSD keeps layers and masks, but text, shapes and effects become pixels.** Compositor leaves out adjustment layers, so keep the project for later edits.",
             sources: [
               [
                 "Compositor’s PSD export code",
@@ -160,7 +161,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Compositor remove a background?",
-            a: "**Yes.** Choose Remove Background from the Filter menu. In our test on a photo of an owl, it took away nearly all of the background, but left a small patch between the feathers of one ear and trimmed the wispiest ones. On that one photo, Pixelmator Pro's subscription version kept more of the fine feathers, but also left some see-through background in the same spot and faded the pale tip of the other ear.",
+            a: "**Yes, Remove Background in the Filter menu removed nearly everything behind our owl.** It left a small patch between the feathers of one ear and trimmed the finest ones.\n\nPixelmator Pro’s subscription app kept more fine feathers on that photo. It also left some see-through background in the same spot and faded the pale tip of the other ear.",
             sources: [
               [
                 "Compositor’s documentation",
@@ -195,7 +196,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       unique:
         "In **PhotoCraft’s Mac app**, we changed the city name on a poster and saved a PSD. The text was still editable in Photoshop.",
       good: "PhotoCraft’s documentation describes how to edit in CMYK for print and run recorded steps over a folder of images. **It also lists a pen tool for logos and a version for older Intel Macs.**",
-      bad: "**Its makers call it early alpha, so save often and keep copies.** In the Mac app, one click left much of the background around an owl. There's also no AI enlarging. If you never learned Photoshop, all those panels can feel like more than you asked for.",
+      bad: "**Save often and keep copies because PhotoCraft is in early alpha.** Cutouts needed cleanup on the Mac, and there’s no AI enlargement tool.",
       slides: [
         clipSlide(photocraftBrightness),
         {
@@ -207,15 +208,15 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "PhotoCraft looks and works a lot like Photoshop. We tested the Mac app. Get installs the web edition.",
+          "PhotoCraft’s panels will look familiar if you use Photoshop. We checked poster edits and cutouts on the Mac, while Get installs the web app.",
         good: [
-          "**You can send editable type back to Photoshop.** We changed a city name in PhotoCraft’s Mac app. Photoshop could still edit the text in the saved PSD.",
-          "**It does more for print and repeat work.** Its documentation covers editing in CMYK, and recording a set of steps to run over a folder. Some Photoshop actions won't load fully.",
+          "**You can send editable type back to Photoshop.** We changed a city name in PhotoCraft and could still edit it in the PSD in Photoshop.",
+          "**Its documentation covers CMYK printing and recording steps to run on a folder.** Some Photoshop actions won’t load fully.",
           "**It runs almost anywhere.** There are versions for Windows, Linux and both Intel and Apple silicon Macs.",
         ],
         bad: [
           "**It's early software.** Its makers call it early alpha, so save often and keep a copy of anything important.",
-          "**Cutouts need cleanup.** In PhotoCraft’s Mac app, one click left much of the background around an owl. Drawing a box around the owl still left some behind its head and between its ear tufts.",
+          "**Cutouts need cleanup.** One click left much of the background around our owl, and even drawing a box left patches behind its head and between the ear tufts.",
           "**It can feel crowded.** If you never learned Photoshop, all those panels are a lot to take in.",
         ],
         clip: {
@@ -237,7 +238,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Do I need to know Photoshop to use PhotoCraft?",
-            a: "**No, but it helps.** The tools, panels and menus follow Photoshop's layout. Coming from Pixelmator Pro, expect to spend some time finding things.",
+            a: "**No, but the panels and menus follow Photoshop’s layout.** If you’re coming from Pixelmator Pro, allow time to find the tools.",
             sources: [
               [
                 "PhotoCraft’s documentation",
@@ -257,7 +258,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can PhotoCraft open RAW photos from my camera?",
-            a: "**Try a file from your camera first.** In the web edition Get installs, we opened one Canon CR2 photo, brightened it and saved it as a PSD. The RAW preview stayed blank, so we could see the change only in the editor. The command-line tool in PhotoCraft’s Mac app developed all ten files we tried, including Canon CR3, but lacked a color profile for one camera.",
+            a: "**Try a file from your camera first.** We brightened one Canon CR2 and saved it as a PSD in the app Get installs, but the RAW preview stayed blank until we switched to the editor.\n\nThe separate Mac command-line tool developed all ten RAW files we tried, including a Canon CR3. It lacked a color profile for one camera.",
             sources: [
               [
                 "Our RAW test in the web edition",
@@ -293,7 +294,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "0 of 10 opened" },
             { status: "partial", text: "16 of 19 passed (web edition)" },
-            "PhotoCraft’s web edition 0.24.6 didn’t recognize the PXD format. We tested PSDs separately in the same edition. In the Mac app, poster text stayed editable in Photoshop.",
+            "PhotoCraft’s web app (0.24.6) couldn’t read our 10 PXD files. We checked PSDs separately in that app, and editable poster text on the Mac.",
           ],
         },
       ],

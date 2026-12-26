@@ -342,16 +342,16 @@ export const excel: GuideData = {
   trial: {
     metric: "Five everyday jobs on one large workbook",
     scope:
-      "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc. We graded recalculating, filtering, sorting, refreshing a PivotTable and saving one large workbook on one M4 Max.",
+      "We graded recalculating, filtering, sorting, refreshing a PivotTable and saving a large workbook in Excel, LibreOffice Calc and GridCraft on the same Mac.",
     summary:
-      "**LibreOffice Calc and GridCraft sorted the workbook in under three seconds. Excel took nearly ten.** Excel was quickest to save and refresh a PivotTable. The GridCraft times cover the Mac app only.",
+      "**GridCraft and LibreOffice Calc sorted the workbook in under three seconds. Excel took nearly ten.**\n\nExcel beat GridCraft at recalculating and filtering, though Calc was fastest at both. Excel saved and refreshed a PivotTable fastest.",
     method:
-      "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Agent-Native installs GridCraft’s web version. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. Any app within a tenth of a second of the fastest gets full credit. We chose this rule about small differences after these runs. Without it, Excel would get a D and LibreOffice Calc a C. GridCraft would still get a D. We checked the front app before and after each step, not in between.",
+      "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. Any app within a tenth of a second of the fastest gets full credit. We chose this rule about small differences after these runs. Without it, Excel would get a D and LibreOffice Calc a C. GridCraft would still get a D. We checked the front app before and after each step, not in between.",
     source:
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/speed.md",
     gradeNotes: {
       GridCraft:
-        "We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.",
+        "We timed GridCraft for Mac. Get installs the web edition, which we haven’t timed.",
     },
     runs: speed.runs.map(({ app, tasks }) => ({
       app,
@@ -366,7 +366,7 @@ export const excel: GuideData = {
       scope:
         "We timed starting each app and opening the workbook, but these times don’t count toward the grade.",
       summary:
-        "Excel opened the workbook about a second and a half sooner than GridCraft for Mac. Each app opened at its own window size, so startup doesn’t count toward the grade.",
+        "When starting from a closed app, Excel opened the workbook about a second and a half sooner than GridCraft.",
       method:
         "We also timed starting each app and opening the workbook, but those times don’t count toward the grade, because each app opened at its own window size. For the other five jobs, all windows were the same size. Until December 23, the opening times did count. Leaving them out changed Excel’s score from 63.9 to 58.4, GridCraft’s from 34.3 to 29.0 and LibreOffice Calc’s from 75.7 to 77.0. No letter changed.",
       source:

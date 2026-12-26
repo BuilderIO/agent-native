@@ -108,6 +108,41 @@ export const gridcraft: AppGuide = {
     },
     {
       kind: "story",
+      id: "macros",
+      heading: "Will my Excel macros still work?",
+      blocks: [
+        {
+          text: [
+            "**Keep Excel if you rely on its macros.** GridCraft’s documentation says it can record simple macros of its own, but it can’t run Excel’s.",
+          ],
+        },
+        {
+          text: [
+            "Keep the original. The web edition saved our macro calculator as an .xlsx file without its macros.",
+          ],
+        },
+        {
+          text: [
+            "The command-line tool preserved macros in the files we could edit but refused a protected sheet. We didn’t check whether the macros still ran in Excel or whether the desktop editor preserved them.",
+          ],
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "GridCraft on file formats",
+          href: "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
+        },
+        " and ",
+        {
+          text: "on its own macros",
+          href: "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/macros.md",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
       id: "pivottables",
       heading: "Can GridCraft make PivotTables?",
       blocks: [
@@ -191,8 +226,20 @@ export const gridcraft: AppGuide = {
     },
     {
       kind: "story",
+      id: "compare-and-reshape",
+      heading: "Can I refresh monthly reports?",
+      blocks: [
+        {
+          text: [
+            "**Keep Excel for imports you repeat each month.** GridCraft has no Power Query. For a one-off job, optional Agent-Native mods can compare two sheets or turn monthly columns into rows for a PivotTable.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "charts",
-      heading: "Can you make charts for a client in GridCraft?",
+      heading: "Are the charts ready for clients?",
       blocks: [
         {
           text: [
@@ -227,43 +274,8 @@ export const gridcraft: AppGuide = {
     },
     {
       kind: "story",
-      id: "macros",
-      heading: "What happens to your Excel macros in GridCraft?",
-      blocks: [
-        {
-          text: [
-            "**Keep Excel if you rely on its macros.** GridCraft’s documentation says it can record simple macros of its own, but it can’t run Excel’s.",
-          ],
-        },
-        {
-          text: [
-            "Keep the original. The web edition saved our macro calculator as an .xlsx file without its macros.",
-          ],
-        },
-        {
-          text: [
-            "The command-line tool preserved macros in the files we could edit but refused a protected sheet. We didn’t check whether the macros still ran in Excel or whether the desktop editor preserved them.",
-          ],
-        },
-      ],
-      credit: [
-        "Sources: ",
-        {
-          text: "GridCraft on file formats",
-          href: "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
-        },
-        " and ",
-        {
-          text: "on its own macros",
-          href: "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/macros.md",
-        },
-        ".",
-      ],
-    },
-    {
-      kind: "story",
       id: "big-files",
-      heading: "Can GridCraft open a really big workbook?",
+      heading: "Can GridCraft handle large workbooks?",
       blocks: [
         {
           text: [
@@ -295,23 +307,11 @@ export const gridcraft: AppGuide = {
         ".",
       ],
     },
-    {
-      kind: "story",
-      id: "compare-and-reshape",
-      heading: "Can GridCraft replace Power Query for monthly reports?",
-      blocks: [
-        {
-          text: [
-            "**Keep Excel for imports you repeat each month.** GridCraft has no Power Query. For a one-off job, optional Agent-Native mods can compare two sheets or turn monthly columns into rows for a PivotTable.",
-          ],
-        },
-      ],
-    },
   ],
   launch:
     "Excel got us into the workbook sooner, too. Startup doesn’t count toward the grade.",
   performance:
-    "**GridCraft sorted a large workbook in under three seconds, while Excel took nearly ten.** If you often change a rate, filter a list or refresh a PivotTable, Excel made us wait less for each change.",
+    "**GridCraft sorted a large workbook in under three seconds, while Excel took nearly ten.** Excel made us wait less when we changed a rate, filtered a list, refreshed a PivotTable or saved the file.",
   compatibility: {
     heading: "Can GridCraft and Excel share the same files?",
     table: {
@@ -382,7 +382,7 @@ export const gridcraft: AppGuide = {
         text: "a collection of 663 workbooks",
         href: "https://github.com/storytold/gridcraft/issues/891",
       },
-      " through an early version of GridCraft’s command-line tool, 0.5.0. Excel couldn’t open some of the saved copies. The report says version 0.6.1 fixed some of these problems. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. We used GridCraft’s command-line tool to check whether saved files kept their macros. We haven’t used Flash Fill or Goal Seek. Problems with sorting from the filter menu and deleting filtered rows, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section. The speed test used GridCraft’s Mac app, not the web version in Apps & Mods.",
+      " through an early version of GridCraft’s command-line tool, 0.5.0. Excel couldn’t open some of the saved copies. The report says version 0.6.1 fixed some of these problems. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. We used GridCraft’s command-line tool to check whether saved files kept their macros. We haven’t used Flash Fill or Goal Seek. Problems with sorting from the filter menu and deleting filtered rows, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section.",
     ],
   ],
   credits: [{ text: "Excel template: Microsoft" }],

@@ -11,7 +11,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   photocraft: [
     "PhotoCraft is a free, open-source photo editor for retouching portraits, combining photos and designing graphics. Its layers keep photos, text and artwork separate, so you can change one part of a composition without rebuilding the rest.",
-    "Give a portrait a softer look, bring detail back into a landscape or create a series of posters with the same artwork and different headlines. PhotoCraft gives you control over everything from the color of the whole image to the edge of a single mask.",
+    "If you make posters, reuse the artwork and change just the headline. For portraits and landscapes, adjust color across the whole image or paint a mask to soften skin or bring out shadow detail.",
     "PhotoCraft is in early alpha. Save often and keep your original PSDs, because some files look different in PhotoCraft than in Photoshop.",
   ],
   figcraft: [
@@ -110,9 +110,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "You’ll need a Mac with Apple silicon running macOS Tahoe or later. Recent files can appear in other copies of Compositor. Keep the original project if you export a Photoshop file, since text can turn into pixels.",
   ],
   designcraft: [
-    "DesignCraft is a free page layout app for books, magazines and reports. Get installs the web edition.",
+    "DesignCraft is a free layout app for people making newsletters, magazines and reports to share as PDFs. Get installs the web edition.",
     "Lay out a magazine story in two columns and link the last column to a text frame on the next page. Add a paragraph near the top and the extra lines flow onto the next page.",
-    "DesignCraft is still in pre-alpha. It can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
+    "DesignCraft is still in pre-alpha and can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
   ],
   immich: [
     "Immich gives you a private library for photos and videos. The Agent-Native edition keeps the library on one Linux computer and needs Docker on a 64-bit Intel or AMD machine.",
@@ -217,9 +217,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "For help drafting slides with Claude Code or Codex, you’ll need the separate terminal edition, Node.js and a terminal that stays open while you work.",
   ],
   pdfcraft: [
-    "PdfCraft is a free PDF editor for assembling documents to share. This web edition saves a new copy in Downloads.",
-    "Combine a cover letter and scanned receipts, rotate a sideways receipt and delete blank pages. Keep signed originals because editing can invalidate a signature.",
-    "Don’t rely on PdfCraft to redact sensitive information. The command-line tool can leave hidden text in picture descriptions, and the Mac app can erase a whole photo. Give the command-line tool a new filename or it will overwrite the original.",
+    "PdfCraft is a free PDF editor for assembling documents to share. Saving puts a new copy in Downloads.",
+    "Combine files, rotate sideways pages and delete blanks. Keep signed originals because editing can invalidate a signature.",
+    "Don’t rely on PdfCraft to redact sensitive information. Its Mac app can erase an entire photo and its command-line tool can leave hidden text in picture descriptions.",
+    "Give the command-line tool a new filename or it will overwrite the original.",
   ],
   univer: [
     "Univer Sheets is a free spreadsheet for lists and calculations you keep on one Mac. It saves each edit as you finish it.",
@@ -282,8 +283,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Remote development runs through servers you set up and manage, so budget time for that side before you rely on it away from your own machine. This edition needs a Mac with Apple silicon.",
   ],
   calendar: [
-    "Agent-Native Calendar works with the Google Calendar you already have, so you can plan your week without moving to a new calendar. See how meetings fit together, add Focus Blocks around them, and let guests pick a slot from your bookable hours.",
-    "It is a free alpha, and it is early. Keep Google Calendar handy for repeating events: files with them are rejected and you are directed to Google Calendar instead. If other people depend on your bookings, Google Calendar’s booking page is the safer start.",
+    "Agent-Native Calendar works with the Google Calendar you already have, so you can plan your week without moving to a new calendar. Let guests pick a slot from your bookable hours, and see how your meetings fit together.",
+    "It is a free alpha, so keep Google Calendar handy for repeating events, whose files are rejected. If other people depend on your bookings, Google Calendar’s booking page is the safer start.",
   ],
   mail: [
     "Agent-Native Mail works with the Gmail account you already have, so you keep your address while you read in a quieter list. Conversations that need attention come to the front, and you can work through them from the keyboard with replies beside their history.",
@@ -295,19 +296,19 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   "open-webui": [
     "Open WebUI is a chat workspace where you choose the model behind your answers. Run a model on your own computer, or connect a provider you already use, and switch models mid-chat without starting a new thread.",
-    "The app is free, but you supply the models and look after the setup. If you use a remote model, your messages go to that provider. Groups of more than 50 people in any 30 days must keep Open WebUI’s name and logo unless they get written permission or a license.",
+    "The app is free, but you supply the models and look after the setup, and groups over 50 people in 30 days must keep its name and logo without permission or a license. If you use a remote model, your messages go to that provider.",
   ],
   openclaw: [
-    "OpenClaw is a free, open-source assistant that runs on your computer in a private folder. Chat with agents from the Control UI, watch tool runs as they work, and manage local sessions without sending your setup to a hosted service.",
+    "OpenClaw is a free, open-source assistant that runs on your computer. Chat with it from the Control UI, watch tool runs as they work, and manage local sessions without sending your setup to a hosted service.",
     "The edition here turns messaging channels and scheduled jobs off, so recurring work waits for OpenClaw’s own download. You also choose the model and pay any usage charges yourself.",
   ],
   stackedit: [
     "StackEdit is a free, open-source Markdown editor that runs in your browser, with nothing to install. Write a post, README or set of notes on the left while the finished page builds beside it and scrolls along as you type.",
-    "Keep the original of anything long. Files past about 250,000 characters can lose their ending in the browser, and a saved copy will not bring the missing text back. Long manuscripts and files with pictures beside them are harder to keep there.",
+    "Keep the original of anything long: files past about 250,000 characters can lose their ending in the browser, and a saved copy won’t bring the missing text back. Long manuscripts and files with pictures beside them are hard to keep there.",
   ],
   "super-productivity": [
     "Super Productivity combines a to-do list, a timer and a daily planner that adds up your time estimates. Give each task an estimate, block out your day, and compare the time you planned with the time you spent, which helps if you bill by the hour.",
-    "Tasks stay in your browser storage with no account, and this edition keeps them on one computer. There is no sync to your phone here; use the full version from its maker if you add tasks from several devices.",
+    "Tasks stay in your browser storage with no account, and the version Get installs keeps them on one computer. There is no sync to your phone here; use the full version from its maker if you add tasks from several devices.",
   ],
   plannotator: [
     "Plannotator helps you review a plan before the work begins. Open a proposal, revise the wording in a Markdown editor, and attach questions to the passages that need a decision, so reviewers argue about the exact lines instead of talking past each other.",
