@@ -672,6 +672,28 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open File → Budget Maps with a project open. Switch pixel format profiles and the mip toggle, then compare full and half resolution totals. Press Esc to close.",
   },
+  "pireel-import-captions": {
+    intro:
+      "Place a local SRT file directly on the timeline as editable timed captions, with no transcription step. Import asks before replacing current captions and keeps cue times on the edited timeline.",
+    points: [
+      "SRT files under 2 MB only; one Undo restores the previous captions together.",
+      "A cue crossing a cut lands on the clip with the longest overlap.",
+      "Cues outside the footage are skipped, and a caption may hold briefly before the next one.",
+    ],
+    howTo:
+      "Add footage to the timeline, choose Import SRT in the transcript panel, and pick your .srt file. Confirm the replacement, then check the captions before exporting.",
+  },
+  "pireel-correct-all": {
+    intro:
+      "Fix a misspelled name or phrase everywhere it appears in captions, without changing timing or the recording. See the match count before you apply, and undo all changes in one step.",
+    points: [
+      "Optional match-case search over literal text within each caption.",
+      "Changes that would leave a caption empty are skipped.",
+      "A phrase wrapped across two caption lines is counted but left unchanged.",
+    ],
+    howTo:
+      "Open the magnifying glass in the transcript toolbar, enter the original text and correction, and select Aa if case must match. Check the count, choose Replace all, and use Undo to restore every changed caption.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
