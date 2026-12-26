@@ -1345,10 +1345,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "squoosh-crop-freely": {
     intro:
       "Crop both Squoosh outputs to the part you want, then compare the two encoders on that same image. The crop stays reversible until you remove it.",
-    points: [
-      "Draw, move, or resize by edge or corner on the zoomed canvas.",
-      "Watch the pixel size beside Crop before you commit.",
-      "With Resize on, height follows the crop shape when width was set.",
+        points: [
+      "You draw, move or resize the crop by edge or corner on the zoomed canvas, for both outputs at once.",
+      "You see the pixel size beside Crop before you commit, so you crop to an exact size.",
+      "With Resize on, height follows the crop shape when you set the width.",
     ],
     howTo:
       "In the Edit panel, click Crop, drag the frame, then press Enter or click Apply to keep it on both sides. Press Escape to cancel, or click Crop again, then Reset and Apply to bring back the whole photo.",
@@ -1356,10 +1356,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "squoosh-limit-size": {
     intro:
       "Set a file-size ceiling and Squoosh lowers quality until the export fits.",
-    points: [
-      "Highest fitting quality for MozJPEG, lossy WebP, or AVIF below quality 100.",
-      "Whole KB only, minimum 1 KB, where 1 KB is 1,000 bytes.",
-      "Each side keeps its own target.",
+        points: [
+      "Squoosh picks the highest quality that still fits your limit, for MozJPEG, lossy WebP or AVIF below quality 100.",
+      "You set the limit in whole KB from 1 KB, where 1 KB is 1,000 bytes, and each side keeps its own target.",
+      "If even the lowest quality exceeds the limit, you keep your current settings and can resize the image and try again.",
     ],
     howTo:
       "Choose MozJPEG, lossy WebP, or AVIF, enter Limit size in KB, and click Fit. If even the lowest quality exceeds the limit, resize the image and try again.",
@@ -1367,10 +1367,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "squoosh-presets": {
     intro:
       "Start from a named compression recipe instead of setting format and quality by hand.",
-    points: [
-      "Web hero uses AVIF at quality 48 and Avatar uses WebP at quality 80.",
-      "Social JPG uses MozJPEG at quality 82 and Retina WebP uses WebP at quality 90.",
-      "Tiny PNG uses OxiPNG with palette quantization on, and Resize settings stay as they are.",
+        points: [
+      "You start from a named recipe instead of setting format and quality by hand.",
+      "Web hero means AVIF at quality 48, Avatar means WebP at 80, Social JPG means MozJPEG at 82 and Retina WebP means WebP at 90, while Tiny PNG uses OxiPNG with palette quantization on.",
+      "You can fine-tune Quality on one side after picking a recipe, and recipes change the encoder and palette only, so your Resize settings and the picture's dimensions stay as they are.",
     ],
     howTo:
       "Open the Compression recipe menu beside Compress and pick Web hero, Avatar, Social JPG, Tiny PNG, or Retina WebP, then fine-tune Quality on that side only.",

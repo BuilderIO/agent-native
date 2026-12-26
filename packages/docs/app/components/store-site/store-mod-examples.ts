@@ -259,28 +259,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "To brighten a shadow on an orange, edit the Tone layer and leave Texture alone. The dimples in the peel stay visible. If the outline of the fruit appears in the Texture preview, try a smaller radius.",
   },
-  "squoosh-crop-freely": {
-    intro:
-      "Crop freely lets you frame the part of a photo you want to keep, then compare two compression settings on exactly that area.",
-    heading: "Loosen a crop you already applied", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "If the crop turns out too tight, click Crop again. The full photo returns with your frame on it, so you can pull an edge outward to bring back more of the sky. Click Apply once more, then compare both sides. To start over with the whole photo, click Reset and then Apply.",
-  },
-  "squoosh-limit-size": {
-    intro:
-      "Fit adjusts image quality to meet a file size limit with MozJPEG, lossy WebP or lossy AVIF.",
-    heading: "Compare two formats under the same upload limit", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Set MozJPEG on one side and lossy WebP on the other. Enter 200 KB on both sides because each has its own target. Compare the edges of small lettering at the same zoom. For a form with a strict byte limit, 200 KB here means 200,000 bytes.",
-  },
-  "squoosh-presets": {
-    intro:
-      "A menu beside Compress sets the format, quality and palette for a common job, so you don’t have to know which encoder suits a banner.",
-    heading: "Why is the avatar still so large?", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Recipes leave the picture’s dimensions alone, so a wide photo stays just as wide with Avatar. Turn on Resize and enter a width of 400, then choose Avatar. Your resize settings stay in place when you switch recipes. For a flat logo, try Tiny PNG, which reduces the image to 256 colors.",
-  },
-  "svgedit-merge-shades": {
+        "svgedit-merge-shades": {
     intro:
       "Group nearly identical solid fills in an SVG and choose which groups should share a color.",
     heading: "Preserve a button’s hover color", // i18n-ignore: English exercise, gated by modExample.
