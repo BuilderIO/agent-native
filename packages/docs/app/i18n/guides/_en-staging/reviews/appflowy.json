@@ -10,8 +10,8 @@
       "en": "Tested December 2026 · AppFlowy 0.15.3 on a Mac, without an account (also runs on Windows, Linux, iPhone, iPad, Android and in a browser)"
     },
     "rev:appflowy:intro": {
-      "h": "9ddec777a807",
-      "en": "AppFlowy lets you keep a project on your computer and see the same tasks on a board or a calendar. How much of a Notion workspace can you bring with you?"
+      "h": "dc7fd1deb54f",
+      "en": "AppFlowy brings notes, boards and calendars together in a free workspace. For a project already under way in Notion, **even a one-day shift in a deadline matters**."
     },
     "rev:appflowy:choice": {
       "h": "a7a733769c64",
@@ -46,16 +46,16 @@
       "en": "**Decide who needs access before you move.** Notion’s free plan lets you invite up to ten guests.\n\nAppFlowy’s free cloud plan is for one person.\n\nIts separate free server allows up to three guests, but it doesn’t work with the desktop or mobile apps."
     },
     "rev:appflowy:takeaway": {
-      "h": "5476fc703176",
-      "en": "**Choose AppFlowy if you mostly work alone and want to keep your pages, boards and calendars on your own computer.** Try one project first and check its dates and pictures.\n\nStay with Notion if your team already shares databases and sets permissions page by page."
+      "h": "c50b563ab81d",
+      "en": "**Choose AppFlowy if you mostly work alone and want to keep your pages, boards and calendars on your own computer.** You can start offline without an account.\n\nCheck dates and pictures in one project first. Our CSV dates shifted a day early on a Mac set to US Pacific time, and pages lost formatting on the way back to Notion.\n\nStay with Notion if your team already shares databases and sets permissions page by page."
     },
     "rev:appflowy:desc": {
       "h": "22dc58eb7f39",
       "en": "AppFlowy suits people who like how Notion works but want their notes on their own computer. Keep Notion if other people depend on your workspace."
     },
     "rev:appflowy:v.intro": {
-      "h": "33915446c7b5",
-      "en": "**AppFlowy is a free workspace for people who want Notion-style pages, boards and calendars on their own computer.** You can start offline without an account, but moving an existing project can shift deadlines and break formatting."
+      "h": "dc7fd1deb54f",
+      "en": "AppFlowy brings notes, boards and calendars together in a free workspace. For a project already under way in Notion, **even a one-day shift in a deadline matters**."
     },
     "rev:appflowy:v.good[0]": {
       "h": "b5c413de5de2",

@@ -10,8 +10,8 @@
       "en": "Reviewed December 2026 · GridCraft 0.20.0 · Compared with Microsoft Excel for Mac"
     },
     "rev:gridcraft:intro": {
-      "h": "de23c16e1501",
-      "en": "GridCraft gives you a familiar spreadsheet for free. If you send workbooks back to people who use Excel, what will they see when they open your copy?"
+      "h": "c4303861e0e4",
+      "en": "GridCraft is a free spreadsheet editor with familiar Excel controls. If you share a sales report, **the totals and formatting need to survive the trip back to Excel**."
     },
     "rev:gridcraft:launch": {
       "h": "f6562fb2c2d0",
@@ -50,8 +50,8 @@
       "en": "**GridCraft covers formulas, filters, charts and PivotTables for a workbook you manage yourself.** Keep Excel if you use Power Query to refresh data each week, edit live with colleagues or run Excel macros."
     },
     "rev:gridcraft:takeaway": {
-      "h": "f0aa5e258a80",
-      "en": "**Choose GridCraft for a spreadsheet you manage yourself.** Try a copy of your largest workbook and check the figures and layout back in Excel.\n\n**Keep Excel for shared reports** if colleagues refresh queries, run macros or edit the same file together. LibreOffice Calc supports some Excel macros, but GridCraft’s layout is closer to Excel’s."
+      "h": "7e37ce624e12",
+      "en": "**Choose GridCraft for a spreadsheet you manage yourself.** Try a copy of your largest workbook and check the figures and layout back in Excel.\n\n**Keep Excel for shared reports** if colleagues refresh data with Power Query, run macros or edit the same file together. LibreOffice Calc supports some Excel macros, but GridCraft’s layout is closer to Excel’s."
     },
     "rev:gridcraft:feedback": {
       "h": "cf585d6ccc5b",
@@ -66,8 +66,8 @@
       "en": "GridCraft is a free, open-source spreadsheet with Excel’s layout and XLSX files. Macros, Power Query and shared workbooks are where Excel differs."
     },
     "rev:gridcraft:v.intro": {
-      "h": "fe8a28568b43",
-      "en": "**GridCraft is a free spreadsheet editor for people who manage their own budgets, sales lists and reports.** It feels familiar if you know Excel, but keep Excel for shared workbooks, macros and automatic data imports."
+      "h": "c4303861e0e4",
+      "en": "GridCraft is a free spreadsheet editor with familiar Excel controls. If you share a sales report, **the totals and formatting need to survive the trip back to Excel**."
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",

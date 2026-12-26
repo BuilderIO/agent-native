@@ -42,8 +42,8 @@
       "en": "**You can keep a photo of a page in Memos.** We found no scanner in its guide.\n\nThe guide describes drawing in a separate sketch or on a picture, which we haven’t tried.\n\nApple Notes lets you scan paper and write directly in a note."
     },
     "rev:memos:takeaway": {
-      "h": "2df017cfd342",
-      "en": "**Switch to Memos if you write many short notes, want them on your own machine and don’t mind looking after it.** Stay with Apple Notes if you share lists with family, scan paper, write by hand or want notes on an iPhone with nothing to set up."
+      "h": "6f88293b0e63",
+      "en": "**Switch to Memos if you want to organize short notes by tag on a computer you maintain yourself.** Stay with Apple Notes if you share lists with family, scan paper, write by hand or want notes on an iPhone with nothing to set up."
     },
     "rev:memos:feedback": {
       "h": "d37e2b8fa890",
@@ -54,8 +54,8 @@
       "en": "Memos is a private stream of short notes with checklists, tables and tags, on a computer or server you run. See what moving Apple Notes over involves."
     },
     "rev:memos:v.intro": {
-      "h": "56631a034400",
-      "en": "**Memos is a free notebook for people who save lots of short notes and find them by tag or search.** Choose it for personal lists and ideas, and keep Apple Notes if your family needs to tick off items together."
+      "h": "7579e57ca0c7",
+      "en": "Memos collects short notes and checklists in a searchable feed. Running it yourself puts you in charge of **keeping your notes available and backed up**."
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -84,6 +84,10 @@
     "rev:memos:v.bad[2]": {
       "h": "946deb57979b",
       "en": "**Keep your Apple Notes for now.** We found no way to bring them in on Memos’ import page. Try it with new notes before moving your archive."
+    },
+    "rev:memos:perf": {
+      "h": "c3336ca8e274",
+      "en": "**Apple Notes opened a note of about 176,000 words in 0.14 seconds.** Memos took 0.79 seconds and AFFiNE took 18.3. Memos was quickest to paste the text at 0.40 seconds before Save, against 1.17 seconds in Apple Notes and 4 minutes 51 seconds in AFFiNE. Finding a word took 0.13 seconds in Memos using Chrome’s search, 0.19 in Apple Notes and 1.86 in AFFiNE. Shorter notes may feel much closer."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -325,6 +329,26 @@
       "h": "4e29782be202",
       "en": "Apple Notes with #coast and #packing selected and two matching notes, Friday at the shore and Saturday picnic"
     },
+    "orig:apple-notes:perf.summary": {
+      "h": "c3336ca8e274",
+      "en": "**Apple Notes opened a note of about 176,000 words in 0.14 seconds.** Memos took 0.79 seconds and AFFiNE took 18.3. Memos was quickest to paste the text at 0.40 seconds before Save, against 1.17 seconds in Apple Notes and 4 minutes 51 seconds in AFFiNE. Finding a word took 0.13 seconds in Memos using Chrome’s search, 0.19 in Apple Notes and 1.86 in AFFiNE. Shorter notes may feel much closer."
+    },
+    "orig:apple-notes:perf.scope": {
+      "h": "be5f17cabe97",
+      "en": "Median times for one note of about 176,000 words, three rounds per app · December 26, 2026"
+    },
+    "orig:apple-notes:perf.method": {
+      "h": "8c92ac1b9f62",
+      "en": "We timed Apple Notes 4.13, AFFiNE 0.27.4 and Memos 26.11.3 on December 26, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). Each app got the same made-up Markdown guide of about 176,000 words. We ran each job three times, rotated which app went first and used the middle time. The first tenth of a second behind the fastest app costs no points. We took pictures back to back. The median gap was 19 milliseconds for Apple Notes, 22 for AFFiNE and 28 for Memos."
+    },
+    "orig:apple-notes:perf.limits": {
+      "h": "74854dbcfc59",
+      "en": "We pasted into a blank note and waited for the last line to appear. Apple Notes kept the Markdown symbols as text. AFFiNE turned the text into formatted blocks. Memos showed lists and checkboxes in its editor before we clicked Save. Saving was outside the clock. To open the saved note we clicked it in the list and waited for the first screen of text. For search we entered a word that appeared just once, in the last line. After early untimed tries we settled on waiting for both the line and a confirmed match. We stopped at the first correct picture that stayed still for 0.2 seconds, excluding that wait. Apple Notes stored its notes on the Mac. Memos ran on the same Mac in Chrome 159.0.8154.113. An administrator raised its limit per memo from 8 to 1,024 KiB to fit our 933 KiB guide. Memos has no search inside a note, so we used Chrome’s. AFFiNE ran offline behind a proxy that refused connections. It crashed every time we quit it offline, after timing ended. We reopened each saved guide and saw its first and last lines. We found no lost work."
+    },
+    "orig:apple-notes:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
     "gr:reviews/memos:Apple Notes:Compatibility.s": {
       "h": "888cba28dacd",
       "en": "We didn’t grade Apple Notes here, because our test checked how its notes came through AFFiNE and back."
@@ -356,22 +380,6 @@
     "gr:reviews/memos:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "en": "Can't test yet"
-    },
-    "gr:reviews/memos:Apple Notes:Performance.s": {
-      "h": "b16bdb85c618",
-      "en": "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly."
-    },
-    "gr:reviews/memos:Apple Notes:Performance.st": {
-      "h": "f83d298e6751",
-      "en": "Not graded"
-    },
-    "gr:reviews/memos:Memos:Performance.s": {
-      "h": "b16bdb85c618",
-      "en": "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly."
-    },
-    "gr:reviews/memos:Memos:Performance.st": {
-      "h": "f83d298e6751",
-      "en": "Not graded"
     }
   }
 }

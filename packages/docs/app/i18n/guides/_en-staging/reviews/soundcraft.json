@@ -50,8 +50,8 @@
       "en": "SoundCraft is a free, open-source mixing studio for finishing a show from clean voices and music. Rescuing noisy recordings and shared team sessions are where Audition differs."
     },
     "rev:soundcraft:v.intro": {
-      "h": "1b09b9cd6395",
-      "en": "SoundCraft is a free mixing studio for podcasts, narrated shows and music. Choose it if **your recordings are already clean** and you want a full mixer without a subscription, because it can’t rescue a noisy one."
+      "h": "ebb2484eca82",
+      "en": "SoundCraft is a free studio for mixing voices and music, with a fader for every track. Audition can repair a bad recording as well, so dropping the subscription comes down to **how clean your recordings are before you start mixing**."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",

@@ -10,8 +10,8 @@
       "en": "Syncthing 2.2.0 on Mac, speed tested on Linux · December 2026"
     },
     "rev:syncthing:intro": {
-      "h": "c5de306def82",
-      "en": "Syncthing is a free, open-source way to keep folders in sync between your own computers, for people who mostly move files between machines they own and can leave online together. There is no link to send a client, and nothing waiting in the cloud when every computer is off."
+      "h": "3b52e28264f3",
+      "en": "Syncthing keeps folders in step across your own computers, directly between them. That costs nothing, until **you need a file while every computer is off**."
     },
     "rev:syncthing:choice": {
       "h": "c7d7567103a1",
@@ -42,8 +42,8 @@
       "en": "Features"
     },
     "rev:syncthing:tradeoff": {
-      "h": "d36bf8705323",
-      "en": "Dropbox says it keeps an online copy you can reach from another computer. **Syncthing lets you decide which devices store each folder** and which can send changes back."
+      "h": "9fd5f3621de7",
+      "en": "Dropbox says it keeps an online copy you can reach from another computer. **Syncthing lets you decide which devices store each folder** and which can send changes back. It gives no link to send other people. There is no online copy waiting when every computer is off."
     },
     "rev:syncthing:takeaway": {
       "h": "fe1b3b04cb18",

@@ -54,8 +54,8 @@
       "en": "WordCraft is a free word processor with Word’s tabs, styles and review tools, for documents you write and edit on your own. It can’t run Word macros or edit live with colleagues."
     },
     "rev:wordcraft:v.intro": {
-      "h": "118133187155",
-      "en": "**WordCraft is a free word processor for people who write letters and reports on their own.** Its tools feel familiar coming from Word, but you’ll need to check the layout before sharing a finished document."
+      "h": "c7243f003f00",
+      "en": "WordCraft is a free word processor with familiar Word tabs. If a report has tables and pictures, **will the page numbers still match** when a colleague opens it in Word?"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "793ff3470a98",

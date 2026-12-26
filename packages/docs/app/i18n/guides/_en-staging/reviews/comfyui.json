@@ -10,8 +10,8 @@
       "en": "Checked December 2026 · ComfyUI 0.49.0 documentation"
     },
     "rev:comfyui:intro": {
-      "h": "084504de9be9",
-      "en": "A prompt still works, but ComfyUI gives you the steps Midjourney normally handles for you. That extra setup pays off when you want to repeat an edit."
+      "h": "6306bc11b61e",
+      "en": "ComfyUI lets you connect the steps that turn a prompt into a picture. The real test comes after the first product shot, when you need **the same edit across a catalog**."
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -58,8 +58,8 @@
       "en": "ComfyUI lets you save the steps behind a picture and reuse them for free. Is that worth the extra setup when you can start with a sentence in Midjourney?"
     },
     "rev:comfyui:v.intro": {
-      "h": "ce7e36a014cd",
-      "en": "ComfyUI is a free tool for generating and editing images with steps you can save and reuse. **It suits people who repeat edits across a series**, while Midjourney is easier for trying a quick idea."
+      "h": "6306bc11b61e",
+      "en": "ComfyUI lets you connect the steps that turn a prompt into a picture. The real test comes after the first product shot, when you need **the same edit across a catalog**."
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",

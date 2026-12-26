@@ -2,8 +2,8 @@
   "slug": "loom",
   "units": {
     "alt:loom:lead": {
-      "h": "abdb34019384",
-      "en": "**Keep Loom if you record on your phone or want your videos stored for you.** If you’ve hit its 25-video limit or don’t want to pay to trim, Cap records and edits on your own computer, and Agent-Native Clips gives you share links with storage you connect."
+      "h": "5ed0bb5f4289",
+      "en": "Loom’s free plan stops at 25 videos, and even a simple trim takes a paid one. Cap and our own app, Agent-Native Clips, let you trim for free. Switching changes **where your videos live, who can open them and what you can record for work without paying**."
     },
     "alt:loom:overview": {
       "h": "e20ccfd55e33",
@@ -302,8 +302,8 @@
       "en": "for making lessons and tutorials"
     },
     "cmp:loom:takeaway": {
-      "h": "85f080c09948",
-      "en": "Try Cap if you want a native recorder with a full local editor, or Agent-Native Clips if you want to connect your own storage. **Stay with Loom if you record on your phone or want Loom to look after the videos.**\n\nCap’s free plan is for personal use, so work recordings follow its paid desktop license or Cap Pro."
+      "h": "d0ccbb5c6060",
+      "en": "Try Cap if you want to record and edit on your own computer. Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or don’t want to pay to trim, though it’s in beta and you connect the storage yourself.\n\n**Stay with Loom if you record on your phone or want Loom to look after the videos.**\n\nCap’s free plan is for personal use, so work recordings follow its paid desktop license or Cap Pro."
     },
     "cmp:loom:method": {
       "h": "0907d0ff20fa",

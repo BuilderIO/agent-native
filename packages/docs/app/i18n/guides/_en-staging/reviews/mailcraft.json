@@ -54,8 +54,8 @@
       "en": "MailCraft is a free mail and calendar app that looks like classic Outlook. The desktop app can import .pst files, but it can’t save them back out."
     },
     "rev:mailcraft:v.intro": {
-      "h": "f8e66ed28006",
-      "en": "**MailCraft looks and works like classic Outlook, free.** The version Get installs opens sample mail and .eml or .mbox files saved on this computer, but it can’t connect to a live inbox or send mail.\n\nFor your own account, MailCraft’s desktop app covers Outlook archives and Microsoft 365 work accounts."
+      "h": "e023942baf54",
+      "en": "MailCraft brings back the folders, reading pane and ribbon of classic Outlook for free. There are two versions, and **the one you pick decides whether you can open your real inbox**."
     },
     "rev:mailcraft:v.good[0]": {
       "h": "a6a3aae34b46",
@@ -70,14 +70,18 @@
       "en": "**The desktop app helps you plan meetings.** With a Microsoft 365 work account, MailCraft says you can check colleagues’ free times, invite them, add a Teams link, track replies and suggest another time, but you can’t book a room, so test one invitation first."
     },
     "rev:mailcraft:v.bad[0]": {
+      "h": "e329d9657eb8",
+      "en": "**There are two versions.** The version Get installs opens sample mail and .eml or .mbox files saved on this computer, but can’t connect to a live inbox or send mail. The desktop app covers Outlook archives and Microsoft 365 work accounts."
+    },
+    "rev:mailcraft:v.bad[1]": {
       "h": "1dfdcb75a09d",
       "en": "**Your work account may block MailCraft.** An employer may need to allow outside apps first, and MailCraft’s makers warn some Outlook.com accounts can receive mail but can’t send it, so try sending yourself a message before you switch."
     },
-    "rev:mailcraft:v.bad[1]": {
+    "rev:mailcraft:v.bad[2]": {
       "h": "7cc11fada08f",
       "en": "**You sort most of the mail yourself.** Outlook’s Focused Inbox, Quick Steps and Snooze are missing, and in the desktop app Gmail accounts keep Gmail’s groups while rules for other accounts are yours to make."
     },
-    "rev:mailcraft:v.bad[2]": {
+    "rev:mailcraft:v.bad[3]": {
       "h": "6dcceca50508",
       "en": "**It’s quiet when it’s closed.** Reminders and new-mail alerts appear only while MailCraft is running (a setting can keep it running in the background), scheduled mail goes out late if it isn’t, and there’s no iPhone app; Android takes Microsoft accounts only."
     },

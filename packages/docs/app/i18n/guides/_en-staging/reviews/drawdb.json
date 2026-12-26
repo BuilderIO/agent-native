@@ -42,8 +42,8 @@
       "en": "**Two editors pay less with dbdiagram.io.** For $8 a month billed annually, one Personal Pro subscriber can invite up to four free editors to a diagram.\n\nTwo drawDB Team Pro editors cost $28 a month on an annual plan. If you keep your design alongside your code, dbdiagram.io also offers a VS Code extension."
     },
     "rev:drawdb:takeaway": {
-      "h": "e8653ceec531",
-      "en": "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Save a project file as you go.\n\n**Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. Before moving a shared design, check the links and notes in a copy."
+      "h": "eca1df826209",
+      "en": "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Save a project file as you go.\n\n**Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. One Personal Pro subscription includes guest editors, while two people editing together in drawDB need two Team Pro seats.\n\nBefore moving a shared design, check the links and notes in a copy."
     },
     "rev:drawdb:feedback": {
       "h": "8d48174410f0",
@@ -54,8 +54,8 @@
       "en": "drawDB is a free, open-source database designer you can use in the browser without an account. Free diagrams stay in one browser, and live editing with colleagues costs extra."
     },
     "rev:drawdb:v.intro": {
-      "h": "2d320a5d4d83",
-      "en": "**drawDB is a free database designer for people who want to sketch tables or write DBML without an account.** For live editing with a colleague, compare two drawDB Team Pro seats with one dbdiagram.io Personal Pro plan that includes guest editors."
+      "h": "321dc1af3336",
+      "en": "In drawDB you can design a database by drawing tables or typing DBML. **What changes when a colleague needs to edit the diagram with you?**"
     },
     "rev:drawdb:v.good[0]": {
       "h": "bd75aef4afa1",

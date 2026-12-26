@@ -2,8 +2,8 @@
   "slug": "google-photos",
   "units": {
     "alt:google-photos:lead": {
-      "h": "9f9aad7be804",
-      "en": "**Choose Ente Photos for encrypted family backups** without managing a server, or Immich if you want to store originals on your own drives. Both full apps offer familiar timelines, albums and face groups."
+      "h": "cc8c3d87aee8",
+      "en": "Moving years of family pictures out of Google Photos is only the first step. **Who will keep the backups running**, and can everyone still find a favorite photo?"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -174,8 +174,8 @@
       "en": "Ente Photos comes closest to Google Photos’ hands-off feel, because **Ente can host your library for you and keep it encrypted.**"
     },
     "alt:google-photos:app:ente.rev.good[0]": {
-      "h": "e9116f34eea3",
-      "en": "**Choose which albums to back up.** Ente says it uploads the originals in the background, but uploads can be inconsistent on iPhones and some Android phones."
+      "h": "d9b904f76735",
+      "en": "**Choose which albums to back up.** Ente uploads the originals in the background, but uploads can be inconsistent on iPhones and some Android phones."
     },
     "alt:google-photos:app:ente.rev.good[1]": {
       "h": "9494b78185d1",
@@ -274,16 +274,16 @@
       "en": "Immich gives you Google Photos’ comforts on a drive you control, but **you become the person who keeps the server running.**"
     },
     "alt:google-photos:app:immich.rev.good[0]": {
-      "h": "9897d677f889",
-      "en": "**On your own server, you can search by face or subject.** Immich’s guides also describe browsing a map, though one user keeps Google Photos for editing."
+      "h": "42b9948fe314",
+      "en": "**On your own server, you can search by face or subject.** You can also browse a map of your pictures. One user still keeps Google Photos for editing."
     },
     "alt:google-photos:app:immich.rev.good[1]": {
       "h": "15bd0c845828",
       "en": "**There’s no monthly storage fee for your own drives.** Budget for a computer, electricity and a second copy of the library."
     },
     "alt:google-photos:app:immich.rev.good[2]": {
-      "h": "dcc6428f3353",
-      "en": "**Friends can add photos to your server without joining.** Immich’s sharing guide says you can turn on guest uploads for an album link."
+      "h": "8fbf279a9b75",
+      "en": "**Friends can add photos to your server without joining.** Turn on guest uploads for an album link."
     },
     "alt:google-photos:app:immich.rev.bad[0]": {
       "h": "ea3fd8ec3867",
@@ -442,8 +442,8 @@
       "en": "Immich photos: Library of Congress"
     },
     "orig:google-photos:plans": {
-      "h": "7339c4a85fec",
-      "en": "Google gives you 15 GB free, shared with Gmail and Drive. In the US, 100 GB costs $1.99 a month and 5 TB costs $19.99. Checked December 2026."
+      "h": "611a4c5f65d0",
+      "en": "Google gives you **15 GB free**, shared with Gmail and Drive.\n\nIn the US, 100 GB costs $1.99 a month and 5 TB costs $19.99. Checked December 2026."
     },
     "orig:google-photos:guideLink": {
       "h": "28c8b507fe05",
@@ -478,12 +478,12 @@
       "en": "Immich"
     },
     "cmp:google-photos:gridIntro": {
-      "h": "2acb5cd3d2b1",
-      "en": "**Searching for a face or a phrase like “red car” depends on the edition.** Both features are turned off in the Agent-Native version of Immich. Ente Photos offers both in its phone and desktop apps once recognition is enabled, and Google Photos doesn’t offer face grouping in every region."
+      "h": "6d42e593c7bb",
+      "en": "**Searching by face or subject depends on the app you install.** The version of Immich here disables face search and searches like “red car”.\n\nEnte Photos offers both in its phone and desktop apps once you enable recognition. Google Photos doesn’t offer face grouping in every region."
     },
     "cmp:google-photos:takeaway": {
-      "h": "91e34835e1e3",
-      "en": "Stay with Google Photos if you want automatic backups without maintaining a server. If the family relies on you and you don't want to be the one who fixes things at night, a couple of dollars a month is a fair trade.\n\nChoose Ente Photos if you want your phone backed up without running a server on day one. Its hosted plan starts with 10 GB free, and you can move to your own server later. Choose Immich if you have a lot of photos and you're comfortable with computers. Large libraries, many videos or a wish to own your memories all point here. Plan for a second copy in another place from day one.\n\n**Use Google Photos alongside one of them for a while.** Let the app you open most make the decision."
+      "h": "cbf76ece46f2",
+      "en": "**Keep Google Photos for automatic family backups** if you’re happy paying for storage and want someone else to keep things running.\n\nChoose Ente Photos for encrypted backups without managing a server. Its hosted plan starts with 10 GB free, and you can move to your own server later.\n\nChoose Immich to store a large library of photos and videos on your own drives. Plan for a second copy somewhere else from day one.\n\nBoth full apps offer familiar timelines, albums and face groups. Run your pick alongside Google Photos for a few months before deciding."
     },
     "cmp:google-photos:method": {
       "h": "d6f027bd6f41",

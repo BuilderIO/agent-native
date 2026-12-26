@@ -2,8 +2,8 @@
   "slug": "premiere-pro",
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "3e3226a6e695",
-      "en": "**Leaving Premiere Pro is easiest between projects, not halfway through a client’s revisions.** None of the three free editors here opened our Premiere projects, so the real question is how much of an edit you’re willing to rebuild."
+      "h": "8184408c5573",
+      "en": "Kdenlive, FilmCraft and Shotcut are free, and any of them could end your Premiere Pro subscription. What the move really costs depends on **the edits you’ve already started and what your clients expect back**."
     },
     "alt:premiere-pro:overview": {
       "h": "619baea61f35",
@@ -654,8 +654,8 @@
       "en": "CC BY-SA 3.0 IGO"
     },
     "cmp:premiere-pro:takeaway": {
-      "h": "e7ffbc3a89cd",
-      "en": "Keep Premiere Pro if a client expects an editable Premiere project back or you still revise graphics in After Effects.\n\n**Choose Kdenlive for a new interview or documentary you’ll finish yourself.** Its color wheels sit beside the scopes, and its manual covers editing with lighter copies of your footage.\n\nAllow time to set up speech recognition.\n\nTry FilmCraft if you know Premiere’s layout and make short videos. Check a complete export with your own footage before trusting it with a deadline.\n\nChoose Shotcut for a straightforward cut from mixed footage. Its documentation covers combining different frame rates and sizes on one timeline.\n\nPlan to deliver a finished video."
+      "h": "0822dd28cda2",
+      "en": "Keep Premiere Pro if a client expects an editable Premiere project back or you still revise graphics in After Effects. None of the three free editors opened our Premiere projects, so move between projects, not halfway through a client’s revisions.\n\n**Choose Kdenlive for a new interview or documentary you’ll finish yourself.** Its color wheels sit beside the scopes, and its manual covers editing with lighter copies of your footage.\n\nAllow time to set up speech recognition.\n\nTry FilmCraft if you know Premiere’s layout and make short videos. Check a complete export with your own footage before trusting it with a deadline.\n\nChoose Shotcut for a straightforward cut from mixed footage. Its documentation covers combining different frame rates and sizes on one timeline.\n\nPlan to deliver a finished video."
     },
     "cmp:premiere-pro:method": {
       "h": "7b357fdb6fbe",

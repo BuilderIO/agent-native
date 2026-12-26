@@ -42,8 +42,8 @@
       "en": "**Choose Mermaid Live Editor when the order of the steps matters more than the position of each box.** Lucidchart lists live collaboration, manual layout and PDF export, all useful if several people need to prepare a diagram for print."
     },
     "rev:mermaid:takeaway": {
-      "h": "ea365b51d858",
-      "en": "**Switch to Mermaid Live Editor for sequences, database diagrams and small flowcharts that change often.** Keep the text with your project so the next person can update it.\n\n**Stay with Lucidchart if you need to arrange shapes by hand, exchange Visio files or edit together.**"
+      "h": "b9a3edc95b14",
+      "en": "**Switch to Mermaid Live Editor for sequences, database diagrams and small flowcharts that change often.** Edit the text and the diagram rearranges itself.\n\nKeep the text with your project and send a fresh link after each change. A shared link is a snapshot.\n\n**Stay with Lucidchart if you need to arrange shapes by hand, exchange Visio files or edit together.**"
     },
     "rev:mermaid:feedback": {
       "h": "681871a2794f",
@@ -54,8 +54,8 @@
       "en": "Mermaid Live Editor turns text into sequence diagrams, flowcharts and database diagrams that rearrange themselves as you type. See where manual layout still wins."
     },
     "rev:mermaid:v.intro": {
-      "h": "ee70a8eb2600",
-      "en": "**Choose Mermaid Live Editor for diagrams that change often.** Edit the text and the diagram rearranges itself, but you can’t drag boxes freely and a shared link is a snapshot."
+      "h": "4bc9856ec821",
+      "en": "Mermaid Live Editor turns text into diagrams. When a process changes every week, **the time you spend rearranging boxes** can matter more than drawing the first version."
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",

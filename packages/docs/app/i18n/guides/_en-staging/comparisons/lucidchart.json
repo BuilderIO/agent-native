@@ -2,8 +2,8 @@
   "slug": "lucidchart",
   "units": {
     "alt:lucidchart:lead": {
-      "h": "d752135c8237",
-      "en": "**Keep Lucidchart for paid Visio export** or diagrams you can’t afford to rebuild. For new work, choose a free editor that suits the way you draw."
+      "h": "dded5a4af20e",
+      "en": "A team sketch can turn into a diagram a client wants to edit in Visio. **How far can a free editor take you** without making you redraw it?"
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",
@@ -666,8 +666,8 @@
       "en": "**Check how you’ll send diagrams back.** Lucidchart offers Visio export on paid plans. In draw.io that export requires the Atlassian edition."
     },
     "cmp:lucidchart:takeaway": {
-      "h": "ab992391d735",
-      "en": "Switch to Excalidraw if your diagrams start as conversations and speed matters more than polish.\n\nSwitch to Mermaid Live Editor if your diagrams belong in documents or code and change often.\n\nSwitch to drawDB if you mostly design databases.\n\nChoose draw.io for formal diagrams built from templates. Check imported labels before sharing.\n\n**Stay with Lucidchart if your team shares a library of formal diagrams**, needs its cloud and business icons, or trades Visio files."
+      "h": "9308646866c9",
+      "en": "Switch to Excalidraw if your diagrams start as conversations and speed matters more than polish.\n\nSwitch to Mermaid Live Editor if your diagrams belong in documents or code and change often.\n\nSwitch to drawDB if you mostly design databases.\n\nChoose draw.io for formal diagrams built from templates. Check imported labels before sharing.\n\n**Stay with Lucidchart if your team shares a library of formal diagrams**, needs its cloud and business icons, or trades Visio files. Visio export requires a paid plan.\n\nKeep the originals if you can’t afford to rebuild them."
     },
     "cmp:lucidchart:method": {
       "h": "d1eb98808e65",

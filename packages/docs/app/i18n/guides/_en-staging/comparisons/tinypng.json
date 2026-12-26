@@ -2,8 +2,8 @@
   "slug": "tinypng",
   "units": {
     "alt:tinypng:lead": {
-      "h": "13c8f211ba0a",
-      "en": "**Choose MAZANOKE to compress a folder on your computer** or Squoosh to fine-tune one photo. Both work without uploading your pictures, and MAZANOKE avoids TinyPNG’s 5 MB limit."
+      "h": "7e23603c9bae",
+      "en": "A shop needs hundreds of small product photos and one sharp cover image. The challenge is **keeping the detail that sells the product** without slowing down the page."
     },
     "alt:tinypng:overview": {
       "h": "a9387df443bc",
@@ -82,8 +82,8 @@
       "en": "Will TinyPNG’s free WordPress plug-in cover my whole site?"
     },
     "alt:tinypng:orig.rev.qa[2].a": {
-      "h": "387b72b5abaf",
-      "en": "The 500 free credits each month cover about 100 pictures or 50 with conversion, according to TinyPNG. Every size WordPress creates uses a credit, so disable sizes you don’t need."
+      "h": "43f66f30ba4f",
+      "en": "TinyPNG estimates that 500 free credits each month cover about 100 pictures or 50 with conversion. Every size WordPress creates uses a credit, so disable sizes you don’t need."
     },
     "alt:tinypng:orig.rev.qa[2].sources[0]": {
       "h": "657bb9729d35",
@@ -378,8 +378,8 @@
       "en": "Squoosh butterfly clip: we set the right side to eight colors on purpose."
     },
     "orig:tinypng:plans": {
-      "h": "93148311a36b",
-      "en": "TinyPNG’s free website takes up to 20 pictures per session, up to 5 MB each, and includes three format conversions. Web Pro costs $3.25 a month and Web Ultra $12.42 a month, both paid yearly. Checked December 2026."
+      "h": "cb1cef0f6381",
+      "en": "TinyPNG’s free website takes **up to 20 pictures per session, up to 5 MB each**, and includes three format conversions.\n\nWeb Pro costs $3.25 a month and Web Ultra $12.42 a month, both paid yearly. Checked December 2026."
     },
     "orig:tinypng:guideLink": {
       "h": "3b3fe13070f7",
@@ -406,12 +406,12 @@
       "en": "How we timed it, and every run"
     },
     "cmp:tinypng:gridIntro": {
-      "h": "54326d1cae57",
-      "en": "MAZANOKE covers JPG, PNG, WebP and ICO for a batch, and also opens HEIC, AVIF and TIFF pictures. Squoosh covers JPEG, PNG, WebP, AVIF and JPEG XL for one picture, plus resizing. **TinyPNG also offers background removal and a WordPress plug-in.**"
+      "h": "e15070e37334",
+      "en": "**TinyPNG adds background removal and a WordPress plug-in.** MAZANOKE handles batches of JPG, PNG, WebP and ICO files and also opens HEIC, AVIF and TIFF pictures.\n\nSquoosh resizes and compresses one picture at a time in formats including JPEG, PNG, WebP, AVIF and JPEG XL."
     },
     "cmp:tinypng:takeaway": {
-      "h": "099743a84c15",
-      "en": "**Use MAZANOKE to shrink a batch on your own device.** Use Squoosh for the big photo at the top of a page, where you want to see what you’re giving up before you save. Use TinyPNG when a website should shrink its own uploads, or when you need a background removed. Squoosh’s main code last changed in August 2024, and MAZANOKE’s last stable release is from September 2026."
+      "h": "79343f191fce",
+      "en": "**Use MAZANOKE to shrink a folder on your computer** without TinyPNG’s 5 MB limit. Choose Squoosh to inspect fine detail in a single photo before saving.\n\nBoth work without uploading the originals. Keep TinyPNG if your website should compress new uploads automatically or you need background removal.\n\nSquoosh’s main code last changed in August 2024, and MAZANOKE’s last stable release is from September 2026."
     },
     "cmp:tinypng:method": {
       "h": "e83dd6f60d5a",

@@ -2,8 +2,8 @@
   "slug": "warp",
   "units": {
     "alt:warp:lead": {
-      "h": "a15f1cf8115f",
-      "en": "In **Warp**, you can send a teammate a link to a failed command and its output. **Ghostty** covers more in our table and runs on Mac and Linux, and **iTerm2** is for Mac users who want settings they can click through. Neither Ghostty nor iTerm2 sends a viewable link to your output."
+      "h": "da21c7b3edef",
+      "en": "A failed command buried in a terminal log is hard to pass on. Warp keeps each command and its output together, so **what would you do without that when something breaks?**"
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",
@@ -322,8 +322,8 @@
       "en": "Can I still share output and find old commands?"
     },
     "alt:warp:compat.body": {
-      "h": "95b8d182ca49",
-      "en": "**Old output stays within reach in both.** Ghostty’s release notes say the default history limit is 50 MB per terminal, and iTerm2 can search one command’s output on its own."
+      "h": "f5d0cb5275e1",
+      "en": "**Old output stays within reach in both.** Ghostty’s release notes say the default history limit is 50 MB per terminal, and iTerm2 can search one command’s output on its own. Neither gives every command its own box."
     },
     "alt:warp:compat.evidence": {
       "h": "a4422632d5b4",
@@ -470,8 +470,8 @@
       "en": "."
     },
     "cmp:warp:gridIntro": {
-      "h": "0113090845d9",
-      "en": "**A viewable link to your output is the loss neither alternative covers.** Ghostty can save output to a file. iTerm2 lets you select one command’s output or send a link that invites someone else to run the command. Ghostty and iTerm2 do not give every command Warp’s block and text box. If you mostly run short commands, you may not notice. If you spend your day passing results to other people, you will."
+      "h": "401f9edbda9b",
+      "en": "**A viewable link to your output is the loss neither alternative covers.** Ghostty can save output to a file.\n\niTerm2 lets you select one command’s output or send a link that invites someone else to run the command. Ghostty and iTerm2 do not give every command Warp’s block and text box.\n\nIf you mostly run short commands, you may not notice. If you spend your day passing results to other people, you will."
     },
     "cmp:warp:takeaway": {
       "h": "160dfd15f188",

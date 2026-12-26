@@ -2,8 +2,8 @@
   "slug": "conductor",
   "units": {
     "alt:conductor:lead": {
-      "h": "52dcf5ed2111",
-      "en": "**Conductor** gives each coding task a separate copy of your project. **Emdash** does that automatically for free on Mac, Windows and Linux, and **T3 Code** offers separate worktrees as an option. Working with your laptop closed needs Conductor’s paid Cloud plan; **the free apps need a computer of your own that stays on**."
+      "h": "8741affdf2f6",
+      "en": "Several coding agents at once means several copies of your project to keep track of. **Can a free app give each task its own copy, or is the smooth Mac setup worth paying for?**"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
@@ -406,8 +406,8 @@
       "en": "for managing several agents without leaving the terminal"
     },
     "cmp:conductor:gridIntro": {
-      "h": "c4c701d144ba",
-      "en": "**The main loss is Conductor Cloud.** With a Pro plan, your agents work on a hosted computer. Pro users can share a workspace with each other. Live teamwork needs a Team plan, which is invite-only for now. Neither T3 Code nor Emdash runs agents on a hosted computer for you. Both need a machine of your own that stays on. If you only run agents on your own machines, T3 Code covers nearly everything for free, and Emdash matches Conductor’s automatic separate copies."
+      "h": "3552b9f45830",
+      "en": "**The main loss is Conductor Cloud.** With a Pro plan, your agents work on a hosted computer.\n\nPro users can share a workspace with each other. Live teamwork needs a Team plan, which is invite-only for now.\n\nNeither T3 Code nor Emdash runs agents on a hosted computer for you. Both need a machine of your own that stays on.\n\nIf you only run agents on your own machines, T3 Code covers nearly everything for free, and Emdash matches Conductor’s automatic separate copies."
     },
     "cmp:conductor:takeaway": {
       "h": "b031cad29071",

@@ -2,8 +2,8 @@
   "slug": "google-chrome",
   "units": {
     "alt:google-chrome:lead": {
-      "h": "c579ae445546",
-      "en": "Neither Brave nor Zen syncs through your Google Account. Keep Chrome available until you’ve checked your passwords and bookmarks in the new browser."
+      "h": "2bc4fb88b4db",
+      "en": "Chrome is familiar, and tied to your Google Account. **Can Brave or Zen take over your everyday browsing without losing what matters?**"
     },
     "alt:google-chrome:overview": {
       "h": "cd0984bc7464",
@@ -558,8 +558,8 @@
       "en": "Draw thumbnails"
     },
     "cmp:google-chrome:gridIntro": {
-      "h": "5222df06e1fb",
-      "en": "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. **What it can’t copy is the Google Account.** Zen is a different kind of browser: strong on organizing tabs, but with no phone app. Firefox brings Mozilla’s add-ons and sync, with a different interface."
+      "h": "6ad537f4eb1f",
+      "en": "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. **What it can’t copy is the Google Account.**\n\nZen is a different kind of browser: strong on organizing tabs, but with no phone app. Firefox brings Mozilla’s add-ons and sync, with a different interface."
     },
     "cmp:google-chrome:takeaway": {
       "h": "dcce3998f39e",

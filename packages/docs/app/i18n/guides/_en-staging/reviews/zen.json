@@ -10,8 +10,8 @@
       "en": "December 2026 · Zen 1.27.1b for Mac · Based on documentation, plus our speed test"
     },
     "rev:zen:intro": {
-      "h": "b1d6b7387938",
-      "en": "Zen is a free, open-source browser for former Arc users who organized work into spaces. Each project gets its own sidebar space with its own tabs, pins and folders, and links can peek open in a panel. Moving over takes an extra step for unpinned tabs and passwords, and Chrome extensions need Firefox equivalents."
+      "h": "10df0c6a7c38",
+      "en": "Zen is a free browser built on Firefox that organizes tabs into spaces by project. **Can your Arc setup, tabs, pins and sign-ins, come with you?**"
     },
     "rev:zen:choice": {
       "h": "dcfd15cb73ba",
@@ -42,8 +42,8 @@
       "en": "Features"
     },
     "rev:zen:tradeoff": {
-      "h": "e59f22f33f32",
-      "en": "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions**, and Zen says protected video won’t play in the Mac and Windows release we reviewed."
+      "h": "492619095e7d",
+      "en": "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions**, and Zen says protected video won’t play in the Mac and Windows release we reviewed. Moving over takes an extra step for unpinned tabs and passwords."
     },
     "rev:zen:takeaway": {
       "h": "a60bfe6e17f6",

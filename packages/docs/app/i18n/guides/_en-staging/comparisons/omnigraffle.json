@@ -2,8 +2,8 @@
   "slug": "omnigraffle",
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "e0bc194462e5",
-      "en": "**Keep OmniGraffle for scale drawings that need precise placement and layers.** Excalidraw suits shared sketches, while Graphviz Online lays out a network from a text list of connections."
+      "h": "d589a9fd45c7",
+      "en": "A network map and a floor plan both start with lines and shapes. What you need from an OmniGraffle alternative depends on **who decides where each line goes**."
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
@@ -458,8 +458,8 @@
       "en": "**Keep OmniGraffle for drawings to scale.** Excalidraw lets you rearrange a sketch by hand. Graphviz Online handles the layout for you."
     },
     "cmp:omnigraffle:takeaway": {
-      "h": "a6ef466e60ae",
-      "en": "Switch to Excalidraw if you use OmniGraffle for quick flowcharts and rough wireframes, or if your colleagues aren’t all on a Mac.\n\nSwitch to Graphviz Online if you mostly map connections, such as systems, routes or family trees, and don’t mind typing.\n\n**Stay with OmniGraffle if you draw to scale** or care about how every line meets. Nothing on this page matches it for that."
+      "h": "530efaaf6cf2",
+      "en": "Switch to Excalidraw if you use OmniGraffle for quick flowcharts and rough wireframes, or if your colleagues aren’t all on a Mac.\n\nSwitch to Graphviz Online if you mostly map connections, such as systems, routes or family trees, and don’t mind typing.\n\n**Stay with OmniGraffle if you draw to scale** or need precise placement across layers. Nothing on this page matches it for that."
     },
     "cmp:omnigraffle:method": {
       "h": "d7df39fd7b30",

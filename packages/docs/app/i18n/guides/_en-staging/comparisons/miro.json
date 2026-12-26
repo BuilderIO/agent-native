@@ -2,8 +2,8 @@
   "slug": "miro",
   "units": {
     "alt:miro:lead": {
-      "h": "e0d20472c00a",
-      "en": "**Excalidraw lets guests sketch together for free.** Mermaid Live Editor turns the steps you agree on into a diagram. Keep Miro on Starter or above for a timer and voting on the board."
+      "h": "79ace49fa595",
+      "en": "Getting everyone onto a whiteboard is only the start of a workshop. **Can a free Miro alternative take you from the first sketch to a timed vote?**"
     },
     "alt:miro:overview": {
       "h": "0641bbb4b7d9",
@@ -418,8 +418,8 @@
       "en": "**Miro has the widest range of workshop tools.** Excalidraw suits sketching together, while Mermaid keeps diagrams editable as text."
     },
     "cmp:miro:takeaway": {
-      "h": "0620d723e3e3",
-      "en": "Switch to Excalidraw if you mostly sketch, explain and brainstorm in small groups.\n\nSwitch to Mermaid Live Editor if your diagrams belong next to code or documents and change often.\n\nUse both if you think out loud first and write it down later. Excalidraw can open Mermaid’s text.\n\n**Stay with Miro if you run workshops**, invite many guests, or keep long-lived boards that a whole team relies on. Its votes, templates and connections to other tools have no free match here."
+      "h": "71494d9b8f5b",
+      "en": "Switch to Excalidraw if you mostly sketch, explain and brainstorm in small groups. Guests can sketch together for free.\n\nSwitch to Mermaid Live Editor if your diagrams belong next to code or documents and change often.\n\nUse both if you think out loud first and write it down later. Excalidraw can open Mermaid’s text.\n\n**Stay with Miro if you run workshops**, invite many guests, or keep long-lived boards that a whole team relies on. Starter and higher plans include a timer and voting.\n\nThe free alternatives here don’t match Miro’s combination of workshop tools, templates and connections to other apps."
     },
     "cmp:miro:method": {
       "h": "4b9827e0baf2",

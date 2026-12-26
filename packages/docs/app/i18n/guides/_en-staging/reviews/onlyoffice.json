@@ -42,8 +42,8 @@
       "en": "**Styles, contents lists, footnotes, tracked changes and PDF tools are built in.** You’ll need plugins for grammar checks and citations, including Zotero or Mendeley for references.\n\nAI help needs your own account or local model. Dictation doesn’t work on desktop, and only online files have version history."
     },
     "rev:onlyoffice:takeaway": {
-      "h": "ffd9605fdc40",
-      "en": "**Choose ONLYOFFICE for everyday Word files** if you want to work offline for free. Try a document with comments and pictures.\n\nOpen the saved copy in Word and check that the comments still point to the right passages and the captions read correctly.\n\n**Stay with Word for desktop mail merge or VBA macros**, or if your team already shares documents through OneDrive or SharePoint. **Try LibreOffice Writer for a thesis** if you want a built-in bibliography."
+      "h": "b5e15d9098ad",
+      "en": "**Choose ONLYOFFICE for everyday Word files** if you want to work offline for free. The ribbon will feel familiar if you use Word.\n\nTry a document with comments and pictures. Open the saved copy in Word and check that the comments still point to the right passages and the captions read correctly.\n\n**Stay with Word for desktop mail merge or VBA macros**, or if your team already shares documents through OneDrive or SharePoint. **Try LibreOffice Writer for a thesis** if you want a built-in bibliography."
     },
     "rev:onlyoffice:feedback": {
       "h": "4e62e613721e",
@@ -54,8 +54,8 @@
       "en": "ONLYOFFICE lets you edit Word files offline for free. We checked what happened to page breaks, comments and tracked changes when we saved a copy for someone using Word."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "c4c291841bcc",
-      "en": "**ONLYOFFICE is a free word processor for people who edit Word files offline and send them back.** Its ribbon feels familiar, but check comments and picture captions before sharing your copy."
+      "h": "3d3fe077377b",
+      "en": "ONLYOFFICE is a free office suite that opens Word files offline. When two reviewers mark up a draft, **each comment needs to stay with the right passage**."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "f2e042499aa8",

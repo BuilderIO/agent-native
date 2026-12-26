@@ -10,8 +10,8 @@
       "en": "Tested December 2026 · Compositor 2.1.1, with some checks from 1.9.5 · Apple silicon, macOS 26 or later"
     },
     "rev:compositor:intro": {
-      "h": "5b02c3e6fe2c",
-      "en": "If you know Photoshop, you’ll recognize the tools on the left and layers on the right. Compositor leaves more space for the picture."
+      "h": "bf8609b03ee3",
+      "en": "Compositor combines photos, text and effects on a Mac. A poster that’s ready to print today might still need **another round of edits in Photoshop** next month."
     },
     "rev:compositor:choice": {
       "h": "8b24839d118a",
@@ -58,8 +58,8 @@
       "en": "Compositor suits people with a newer Mac who want a simple photo editor and mostly share finished images. Keep Photoshop if you trade layered PSDs."
     },
     "rev:compositor:v.intro": {
-      "h": "edb7f99ddeb2",
-      "en": "**Compositor is a good fit for posters and covers you’ll keep editing on a recent Mac.** If you need to hand the layers back to a Photoshop user, some will no longer be editable."
+      "h": "bf8609b03ee3",
+      "en": "Compositor combines photos, text and effects on a Mac. A poster that’s ready to print today might still need **another round of edits in Photoshop** next month."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -390,8 +390,8 @@
       "en": "Compare the type layers and exports"
     },
     "orig:photoshop:plans": {
-      "h": "f62b7c325b25",
-      "en": "Adobe’s Photography plan includes Photoshop and Lightroom for $19.99 a month on an annual US plan, billed monthly. If you keep that plan for Lightroom, switching editors saves you nothing. Prices checked in December 2026."
+      "h": "873860921376",
+      "en": "Switching editors **saves you nothing** if you keep Adobe’s Photography plan for Lightroom. The US plan includes Photoshop and Lightroom for $19.99 a month, billed monthly with an annual commitment.\n\nPrices checked in December 2026."
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",

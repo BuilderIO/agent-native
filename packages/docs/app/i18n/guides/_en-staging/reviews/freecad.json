@@ -54,8 +54,8 @@
       "en": "FreeCAD is a free, open-source CAD app for new parts, assemblies and milling jobs. Opening a customer’s SOLIDWORKS part is the harder side, so ask for STEP first."
     },
     "rev:freecad:v.intro": {
-      "h": "09d1604586ab",
-      "en": "**FreeCAD is a free 3D design app for people who want to model parts, check the fit and plan milling cuts in one place.** If a supplier expects you to edit a SOLIDWORKS sketch, ask whether they can accept a STEP model instead."
+      "h": "c0b05999cb5d",
+      "en": "FreeCAD combines 3D design and milling tools in a free app. When a supplier asks you to move one hole, it matters **how much of the original sketch you can edit**."
     },
     "rev:freecad:v.good[0]": {
       "h": "f0267045b825",

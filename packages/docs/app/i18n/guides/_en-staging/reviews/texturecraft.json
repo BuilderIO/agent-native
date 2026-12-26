@@ -42,8 +42,8 @@
       "en": "**Keep Painter if your studio shares SPP projects or adjustable SBSAR materials from Designer.** TextureCraft uses its own project format.\n\nPainter also supports OpenColorIO color settings. TextureCraft shows the setting but leaves it disabled."
     },
     "rev:texturecraft:takeaway": {
-      "h": "2c43c8084e7f",
-      "en": "**Try TextureCraft on a new prop** if you want to paint and mask materials for free. Use a model the size you normally work on, reopen the saved project and check an export in your target app.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls."
+      "h": "c2e84cc34c53",
+      "en": "**Try TextureCraft on a new prop** if you want to paint and mask materials for free. It’s still in alpha, so pick something you can redo.\n\nUse a model the size you normally work on, reopen the saved project and check an export in your target app.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls."
     },
     "rev:texturecraft:feedback": {
       "h": "be52d520875c",
@@ -54,8 +54,8 @@
       "en": "TextureCraft is a free, open-source app for painting 3D models, with Painter’s layout: materials on the left, your model in the middle, layers on the right. It has no SPP reader, so shared Painter projects stay in Painter."
     },
     "rev:texturecraft:v.intro": {
-      "h": "c17e8f6e74b7",
-      "en": "**TextureCraft is a free app for painting and layering materials on new 3D models.** It’s still in alpha, so try it on a prop you can redo and keep Painter for projects that need their original SPP layers."
+      "h": "cd99e7d45d8a",
+      "en": "TextureCraft lets you paint 3D models for free. Halfway through a project in Painter, switching hinges on **keeping your layers and masks editable**."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",

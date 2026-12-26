@@ -2,8 +2,8 @@
   "slug": "pitch",
   "units": {
     "alt:pitch:lead": {
-      "h": "ac8e5f012e9e",
-      "en": "Choose DeckCraft to edit PowerPoint files or **Open Slide to publish a new talk on your own site**. Stay with Pitch if several people need to edit at once or you rely on knowing which slides a client read."
+      "h": "779d648501ac",
+      "en": "Your team can spend days polishing a pitch deck before a client sees it. Once you send the link, you may want to know **which slides the client actually viewed**."
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -466,8 +466,8 @@
       "en": "**Pitch lets several people edit a deck at once.** DeckCraft can open an existing PowerPoint file, while Open Slide lets you host a new talk on your own site."
     },
     "cmp:pitch:takeaway": {
-      "h": "037c91c081d8",
-      "en": "**Stay with Pitch for live editing or client follow-up.** DeckCraft doesn’t track visits, and we couldn’t confirm that Open Slide does.\n\nChoose DeckCraft if you need to edit and send PowerPoint files for free. Open Slide suits new decks you want to draft with a coding agent and publish on your own site.\n\nIf cost is your main concern, try Pitch’s free plan first."
+      "h": "4fefabfe0963",
+      "en": "**Stay with Pitch for live editing or to see which slides a client viewed.** Detailed tracking requires Team or above.\n\nDeckCraft doesn’t track visits, and we couldn’t confirm that Open Slide does.\n\nChoose DeckCraft if you need to edit and send PowerPoint files for free. Open Slide suits new decks you want to draft with a coding agent and publish on your own site.\n\nIf cost is your main concern, try Pitch’s free plan first."
     },
     "cmp:pitch:method": {
       "h": "45f27e0a6ae7",

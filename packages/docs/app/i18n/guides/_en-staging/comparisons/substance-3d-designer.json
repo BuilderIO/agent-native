@@ -2,8 +2,8 @@
   "slug": "substance-3d-designer",
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "09a3f2815317",
-      "en": "MaterialCraft and Material Maker let you build surfaces from connected blocks. **Keep Designer for SBSAR export** if a teammate needs to adjust the surface in Painter."
+      "h": "bf119828b137",
+      "en": "You’ve built a material in Designer and a teammate wants to change the finish in Painter. A replacement needs to **pass along the sliders** as well as the texture."
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",
@@ -350,8 +350,8 @@
       "en": "MaterialCraft has most of the everyday tools and a big library. **Designer’s SBSAR files carry your sliders into other apps.** Material Maker has most of the building tools too, but SBS isn’t one of the project types it lists."
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "9b1a37dc4600",
-      "en": "Stay with Substance 3D Designer if other people adjust your materials, or if you rely on its library.\n\nLook at Material Maker if you make materials for games or your own 3D work and don’t have Designer projects to bring along. It exports for Unity, Unreal and Godot. Try a small project first. On Linux, Material Maker crashed once before working on a retry. The images from its Blender export opened.\n\nTry MaterialCraft if you want to **build materials from scratch in a layout like Designer’s** and only need the finished images."
+      "h": "2b8af604ba3b",
+      "en": "Stay with Substance 3D Designer if other people adjust your materials, or if you rely on its library. Export an SBSAR file so a teammate can adjust the material in Painter.\n\nLook at Material Maker if you make materials for games or your own 3D work and don’t have Designer projects to bring along. It exports for Unity, Unreal and Godot. Try a small project first. On Linux, Material Maker crashed once before working on a retry. The images from its Blender export opened.\n\nTry MaterialCraft if you want to **build materials from scratch in a layout like Designer’s** and only need the finished images."
     },
     "cmp:substance-3d-designer:method": {
       "h": "07f0f9681e6f",

@@ -54,8 +54,8 @@
       "en": "StackEdit is a free Markdown editor in your browser, with your text and finished page side by side. Long documents and pictures stored beside your writing are where Typora differs."
     },
     "rev:stackedit:v.intro": {
-      "h": "4fb29b574e7a",
-      "en": "**StackEdit suits a short post you can finish in a browser tab.** Keep the original of anything longer.\n\nFiles past about 250,000 characters can lose their ending, and a saved copy won’t bring the missing text back."
+      "h": "a968fbe54391",
+      "en": "StackEdit is a free Markdown editor that runs in your browser, with the finished page beside your text. It’s handy for a quick post. With a long one, **the last paragraph is the one to check**."
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",
@@ -70,8 +70,8 @@
       "en": "**You can write equations beside your text.** StackEdit’s math extension turns LaTeX commands into formulas in the preview."
     },
     "rev:stackedit:v.bad[0]": {
-      "h": "0d472d8cc425",
-      "en": "**Long files can lose their endings.** Documents are limited to 250,000 characters, so check the last paragraph before you replace the original."
+      "h": "0092a1f5e47d",
+      "en": "**Long files can lose their endings.** Documents are limited to 250,000 characters, so check the last paragraph before you replace the original, and a saved copy won’t bring the missing text back."
     },
     "rev:stackedit:v.bad[1]": {
       "h": "9bb4c85a5a28",
@@ -362,8 +362,8 @@
       "en": "for linked notes, if open source doesn’t matter to you"
     },
     "orig:typora:perf.summary": {
-      "h": "a08fd0fdbdb0",
-      "en": "MarkText and Zettlr were timed against each other on Linux. Typora has no grade from this test."
+      "h": "a2fe9e31d281",
+      "en": "On Linux, **Zettlr cut the book and saved it fastest, while MarkText exported HTML and PDF fastest.** Zettlr cut and saved in about 0.3 seconds against about 3.6 in MarkText. MarkText exported HTML in under half a second against about 4.6 in Zettlr, and PDF in about 1.8 seconds against about 5.7 in Zettlr. In both exports each app kept every letter of the book; after the cut job only the book's last line remained, as intended."
     },
     "orig:typora:perf.scope": {
       "h": "8d71b070db9f",

@@ -2,8 +2,8 @@
   "slug": "claude-code",
   "units": {
     "alt:claude-code:lead": {
-      "h": "9702678d71be",
-      "en": "**OpenCode** offers free models and a choice of providers. **Codex CLI** can use a supported ChatGPT plan, API credit or a local model."
+      "h": "aa2d8d427eca",
+      "en": "Claude Code ties you to Anthropic’s models and subscription. **Can a free alternative with your own model choice do the same coding jobs?**"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",
@@ -486,8 +486,8 @@
       "en": "."
     },
     "cmp:claude-code:gridIntro": {
-      "h": "a482a60503e3",
-      "en": "**All three apps support project instructions, permissions, skills and helper agents.** Claude Code and OpenCode describe limits on what each can undo, and Codex CLI has no undo for file edits. OpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off, and Codex CLI can open a session on Codex Cloud."
+      "h": "c5268cc69851",
+      "en": "**All three apps support project instructions, permissions, skills and helper agents.** Claude Code and OpenCode describe limits on what each can undo, and Codex CLI has no undo for file edits.\n\nOpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off, and Codex CLI can open a session on Codex Cloud."
     },
     "cmp:claude-code:takeaway": {
       "h": "f455dffd3950",

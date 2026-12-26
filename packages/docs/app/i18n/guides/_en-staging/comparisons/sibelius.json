@@ -2,8 +2,8 @@
   "slug": "sibelius",
   "units": {
     "alt:sibelius:lead": {
-      "h": "bac526e4d145",
-      "en": "**MuseScore Studio is the free choice for most people leaving Sibelius.** You still click or play notes onto a page, and each player still gets a linked part. LilyPond suits you if you’d rather type your music and care most about how the printed page looks."
+      "h": "7ba73b941a7f",
+      "en": "Sibelius is free until your score needs more than eight staves. MuseScore Studio and LilyPond have no such limit, but **your old scores, your players’ parts and the page turns are all at stake if you switch**."
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",
@@ -366,8 +366,8 @@
       "en": "Overlapping sempre and pp markings in MuseScore Studio"
     },
     "cmp:sibelius:takeaway": {
-      "h": "746987e87684",
-      "en": "**Choose MuseScore Studio if you teach, arrange for a school or community group, or write for more than eight staves** and don’t want to pay for it. Starting a new piece there is the easy way in.\n\nChoose LilyPond with Frescobaldi if you are happy to type your music as text, revise one file many times, and care most about how the printed score and parts look. It is a real change from clicking notes in Sibelius, not a lookalike.\n\nIt suits new scores better than old ones, because most of the scores we moved into it needed repairs.\n\nStay with Sibelius if a publisher, copyist or ensemble expects Sibelius files, or your parts are already approved and in rehearsal.\n\nKeep Sibelius for a while if you have a shelf of old scores. Export each one to MusicXML while you still have a paid edition, and to PDF too if your edition can."
+      "h": "12f9aa221094",
+      "en": "**Choose MuseScore Studio if you teach, arrange for a school or community group, or write for more than eight staves** and don’t want to pay for it. Starting a new piece there is the easy way in.\n\nChoose LilyPond with Frescobaldi if you are happy to type your music as text, revise one file many times, and care most about how the printed score and parts look. It is a real change from clicking notes in Sibelius, not a lookalike.\n\nIt suits new scores better than old ones, because most of the scores we moved into it needed repairs.\n\nStay with Sibelius if a publisher, copyist or ensemble expects Sibelius files, or your parts are already approved and in rehearsal. Neither free app opens Sibelius files.\n\nKeep Sibelius for a while if you have a shelf of old scores. Export each one to MusicXML while you still have a paid edition, and to PDF too if your edition can."
     },
     "cmp:sibelius:method": {
       "h": "df1eb76655ae",

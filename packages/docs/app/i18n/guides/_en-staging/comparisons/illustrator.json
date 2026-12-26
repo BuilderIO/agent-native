@@ -2,8 +2,8 @@
   "slug": "illustrator",
   "units": {
     "alt:illustrator:lead": {
-      "h": "ced7f81f17a1",
-      "en": "**Choose VectorCraft for familiar logo tools**, Inkscape for drawing in SVG or SVG-Edit for a quick fix in a browser. Keep Illustrator if your client expects an editable .ai file."
+      "h": "9c16acdf6bcb",
+      "en": "A logo can look perfect on a website even after its lettering has turned into outlines. That matters when a client asks for **one last change in Illustrator**."
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",
@@ -102,8 +102,8 @@
       "en": "**Your habits come with you**, down to many of the shortcuts. VectorCraft is only months old, so save as you go."
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
-      "h": "b8ad00789128",
-      "en": "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy."
+      "h": "a5204879e4e3",
+      "en": "Try **opening the original .ai file** before asking for an SVG copy."
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
       "h": "342c1f86a0df",
@@ -158,8 +158,8 @@
       "en": "Can VectorCraft open Affinity files?"
     },
     "alt:illustrator:app:vectorcraft.rev.qa[1].a": {
-      "h": "c567ae850d10",
-      "en": "Yes, according to its makers. It reads Affinity Designer and Publisher files with their layers and text. It can’t save them, so the trip is one way."
+      "h": "0e6d36487d91",
+      "en": "Yes, it reads Affinity Designer and Publisher files with their layers and text. It can’t save them, so the trip is one way."
     },
     "alt:illustrator:app:vectorcraft.rev.qa[1].sources[0]": {
       "h": "acf18fdda454",
@@ -466,20 +466,20 @@
       "en": "VectorCraft 0.25.3 showing the traced butterfly with a brown patch on its upper wing"
     },
     "cmp:illustrator:gridIntro": {
-      "h": "479cdc9387c1",
-      "en": "**VectorCraft covers logos, icons, posters and maps**, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description. SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. Inkscape is a good fit for editable SVGs and multipage drawings. We checked it on Linux."
+      "h": "0b8a22db4fff",
+      "en": "**VectorCraft covers logos, icons, posters and maps**, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can’t draw from a written description.\n\nSVG-Edit covers shapes, curves, text, layers and gradients. It can’t cut one shape out of another, trace a picture or work on several artboards.\n\nInkscape suits editable SVGs and multipage drawings. We checked it on Linux."
     },
     "cmp:illustrator:takeaway": {
-      "h": "1e727a524b61",
-      "en": "**Switch to VectorCraft if you deliver PDFs or SVGs.** It suits logos, icons, posters and maps. Its makers say it can open many older .ai files. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.\n\nUse SVG-Edit for the odd repair: a color, a curve, a word in an icon. Its maintainer is stepping down and looking for someone to take over, so don't build a business on it."
+      "h": "4534fe9a71c2",
+      "en": "**Choose VectorCraft for logos, icons, posters and maps** if you deliver PDFs or SVGs. It can open many older .ai files, but keep Illustrator if clients expect an editable .ai file back or you draw all day with a tablet.\n\nChoose Inkscape for editable SVGs and multipage drawings. Use SVG-Edit for the occasional repair to a color, curve or word in an icon.\n\nSVG-Edit’s maintainer is looking for a successor, so avoid relying on it for long-term work."
     },
     "cmp:illustrator:method": {
       "h": "778bbb5325e9",
       "en": "Illustrator is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nWe opened each published drawing in Illustrator and exported it as an SVG for the other apps. Fourteen of the 20 were already SVGs. Seven of the 20 exported drawings already looked different when we reopened them in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings in each app. Without that rule, SVG-Edit would keep its C and VectorCraft would have 9 of 20 passes instead of 11. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. In SVG-Edit, 15 of the 20 drawings looked right, 14 of those kept our edit, and 13 also looked right back in Illustrator. In VectorCraft, 12 looked right, all 12 kept our edit, and 11 also looked right back in Illustrator. We couldn’t tell for the twelfth, which looked right in VectorCraft but split our readers on the copy back in Illustrator, so VectorCraft has 19 clear results. The two apps ran in desktop browsers on separate Macs, so their installed fonts differed; Illustrator reopened the saved copies on one Mac. A drawing passed only if it looked right in the app, reopened in Illustrator without a repair prompt with our edit in place, and still looked right there. One drawing was left out because it is also part of another drawing in the set, leaving 20.\n\nOn Linux, we tried to open 12 Illustrator files in Inkscape 1.2.2. In 1.4.3 we checked only whether the Open menu listed .ai files.\n\nWhat we say about VectorCraft’s .ai support comes from its makers’ documentation."
     },
     "cmp:illustrator:row:open-ai-files.note": {
-      "h": "2e7e37fdaaa6",
-      "en": "VectorCraft’s makers say it opens many .ai files. Objects with effects, several fills or some brushes come in as plain shapes. SVG-Edit needs an SVG. Inkscape 1.4.3 listed Illustrator files in its Open window, but we checked actual files in an older version only."
+      "h": "5b6815c5a2d4",
+      "en": "VectorCraft opens many .ai files. Objects with effects, several fills or some brushes come in as plain shapes. SVG-Edit needs an SVG. Inkscape 1.4.3 listed Illustrator files in its Open window, but we checked actual files in an older version only."
     },
     "cmp:illustrator:row:draw-and-reshape-curves.note": {
       "h": "afa72da0c7a7",

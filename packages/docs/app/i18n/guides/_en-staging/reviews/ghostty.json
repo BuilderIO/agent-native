@@ -10,8 +10,8 @@
       "en": "Checked December 2026 · Ghostty 1.4.0 · Mac and Linux"
     },
     "rev:ghostty:intro": {
-      "h": "9b40fcd663db",
-      "en": "Ghostty puts tabs, split panes and search within reach as soon as you open a terminal. What you give up is Warp’s help: no boxes around commands, no shared links, and settings you change by editing a text file."
+      "h": "ecb16f7c4561",
+      "en": "Ghostty is a free terminal that opens straight to your shell, with tabs, panes and search. It leaves the rest to you. **Whether that feels calm or bare depends on how much Warp does for you today.**"
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -42,8 +42,8 @@
       "en": "Features: can Ghostty replace Warp?"
     },
     "rev:ghostty:tradeoff": {
-      "h": "db1809ab45b4",
-      "en": "Ghostty covers everyday terminal work, with tabs, panes, search and themes. **What you give up is help with the command itself.** In Ghostty, you can click to move within a command if your shell supports it, and the rest is up to the shell.\n\nOn a Mac, a mod can write a command from a description, but you have to build Ghostty yourself to use it."
+      "h": "e3f8bea796f9",
+      "en": "Ghostty covers everyday terminal work, with tabs, panes, search and themes. **What you give up is help with the command itself.** In Ghostty, you can click to move within a command if your shell supports it, and the rest is up to the shell.\n\nOn a Mac, a mod can write a command from a description, but you have to build Ghostty yourself to use it. There are no boxes around commands and no links to share."
     },
     "rev:ghostty:takeaway": {
       "h": "a0dd0d6e168b",

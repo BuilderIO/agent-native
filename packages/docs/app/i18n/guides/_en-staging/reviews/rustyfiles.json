@@ -38,8 +38,8 @@
       "en": "Features"
     },
     "rev:rustyfiles:tradeoff": {
-      "h": "af7f4eaca33b",
-      "en": "**RustyFiles saves a step when you’re looking for a file in a ZIP.** Finder unpacks the whole archive when you open it. RustyFiles lets you browse first.\n\nIts public code also shows it can open existing Smart Folders."
+      "h": "9f4fd96a2d03",
+      "en": "**RustyFiles saves a step when you’re looking for a file in a ZIP.** Finder unpacks the whole archive when you open it. RustyFiles lets you browse first.\n\nIts public code also shows it can open existing Smart Folders. Its Mac version is still in beta, and a ZIP it creates can leave out linked files, so check what arrives before deleting originals."
     },
     "rev:rustyfiles:takeaway": {
       "h": "abd9fffba4cd",
@@ -50,8 +50,8 @@
       "en": "RustyFiles puts two folders side by side on a Mac and lets you browse a ZIP before unpacking it, but a ZIP it creates can leave out linked files."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "0dcc080ef759",
-      "en": "**RustyFiles is worth keeping beside Finder if you sort a lot of photos.** Keep the whole shoot in one pane and your picks in the other. We’d use it to look inside a ZIP, but choose another tool to make one if the contents include linked files."
+      "h": "3959266e1752",
+      "en": "RustyFiles is a free file manager with two panes side by side. **Can it make sorting a big photo shoot, and peeking inside a ZIP, easier than juggling Finder windows?**"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",

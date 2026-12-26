@@ -46,8 +46,8 @@
       "en": "On paper, Kdenlive matches Premiere Pro on most of the everyday list, including multicam, proxies and steadying a shaky shot. Captions made from speech and cutting out a person are there too, but you have to set them up first.\n\n**The gaps show up when other people are involved.** Kdenlive wouldn’t open our Premiere Pro projects.\n\nIts mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it."
     },
     "rev:kdenlive:takeaway": {
-      "h": "46e100b3409e",
-      "en": "**Choose Kdenlive if you make your own videos from start to finish** and want to stop renting an editor. It’s also the natural next step when a simple editor starts to feel small.\n\nMake one real video in it before you cancel anything.\n\n**Stay with Premiere Pro if clients or coworkers send you its projects**, or if your work leans on After Effects.\n\n**Stay with Final Cut Pro if you love its magnetic timeline**, because Kdenlive has nothing like it.\n\n**Stay with CapCut if you edit on your phone** or start from its ready-made videos."
+      "h": "e20eb6289399",
+      "en": "**Choose Kdenlive if you make your own videos from start to finish** and want to stop renting an editor. It’s also the natural next step when a simple editor starts to feel small.\n\nMake one real video in it before you cancel anything.\n\n**Stay with Premiere Pro if clients or coworkers send you its projects**, or if your work leans on After Effects. Edits don’t travel safely between the two.\n\n**Stay with Final Cut Pro if you love its magnetic timeline**, because Kdenlive has nothing like it.\n\n**Stay with CapCut if you edit on your phone** or start from its ready-made videos."
     },
     "rev:kdenlive:feedback": {
       "h": "45ad372ac0f9",
@@ -58,8 +58,8 @@
       "en": "Kdenlive is a free video editor with color wheels, scopes and captions. See what happens to a Premiere timeline when you open it there."
     },
     "rev:kdenlive:v.intro": {
-      "h": "5e4578794d45",
-      "en": "**Kdenlive brings editing, color and sound together without a subscription.** It suits people who finish their own videos and want room to grow. Keep Premiere Pro if you pass editable projects back and forth, because edits don’t travel safely between the two."
+      "h": "ca6ac86592f0",
+      "en": "Kdenlive is a free video editor with color, sound and captions on one timeline. Dropping the subscription is tempting, but **can you trust it with a project you can’t afford to lose?**"
     },
     "rev:kdenlive:v.good[0]": {
       "h": "024dd0f5aba0",

@@ -58,8 +58,8 @@
       "en": "Zettlr is a free, open-source writing app for papers, theses and books, with citations, chapters and linked notes in one place. Before you export to Word or PDF, check what it does to linked note names."
     },
     "rev:zettlr:v.intro": {
-      "h": "93947f36be79",
-      "en": "**Zettlr earns its place when a draft grows into chapters and a bibliography.** You can keep each chapter in its own file and look up a source without leaving the page.\n\nFor a short piece, Typora gives you fewer settings to think about."
+      "h": "330afd439325",
+      "en": "Zettlr keeps a long draft in separate chapter files, with notes and a bibliography beside the page. When those chapters become one finished document, **does everything you wrote come through**?"
     },
     "rev:zettlr:v.good[0]": {
       "h": "d7294135eea2",
@@ -84,6 +84,10 @@
     "rev:zettlr:v.bad[2]": {
       "h": "09f19f01898c",
       "en": "**A print layout takes extra setup.** Zettlr’s guide recommends a separate program called LaTeX for a PDF laid out like a printed paper."
+    },
+    "rev:zettlr:v.bad[3]": {
+      "h": "351c469f6d36",
+      "en": "**For a short piece, Typora gives you fewer settings to think about.**"
     },
     "rev:zettlr:win.alt": {
       "h": "9b075bec38c7",
@@ -442,8 +446,8 @@
       "en": "for linked notes, if open source doesn’t matter to you"
     },
     "orig:typora:perf.summary": {
-      "h": "a08fd0fdbdb0",
-      "en": "MarkText and Zettlr were timed against each other on Linux. Typora has no grade from this test."
+      "h": "a2fe9e31d281",
+      "en": "On Linux, **Zettlr cut the book and saved it fastest, while MarkText exported HTML and PDF fastest.** Zettlr cut and saved in about 0.3 seconds against about 3.6 in MarkText. MarkText exported HTML in under half a second against about 4.6 in Zettlr, and PDF in about 1.8 seconds against about 5.7 in Zettlr. In both exports each app kept every letter of the book; after the cut job only the book's last line remained, as intended."
     },
     "orig:typora:perf.scope": {
       "h": "8d71b070db9f",

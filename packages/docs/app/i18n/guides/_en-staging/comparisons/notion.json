@@ -2,8 +2,8 @@
   "slug": "notion",
   "units": {
     "alt:notion:lead": {
-      "h": "249f53566b91",
-      "en": "Try AppFlowy for a personal project with tables, boards and deadlines, or AFFiNE for notes and sketches on one page. **AppFlowy and AFFiNE both let you start without an account**, but keep Notion for shared work that needs to move back intact."
+      "h": "344168bc4785",
+      "en": "A Notion workspace can hold years of project notes alongside tomorrow’s deadlines. **How much of it can you bring with you** if you move to an app on your own computer?"
     },
     "alt:notion:overview": {
       "h": "74d11932787a",
@@ -398,8 +398,8 @@
       "en": "**AppFlowy can show the same table as a board or calendar.** AFFiNE gives you a whiteboard behind each page."
     },
     "cmp:notion:takeaway": {
-      "h": "c9a7a69a830d",
-      "en": "Switch to AppFlowy if you want Notion’s mix of pages and databases on your own computer, and you mostly work alone at a desk.\n\nSwitch to AFFiNE if you think in sketches and boards as much as in documents, or a few of you want to share without paying for each person. Plan to start with new pages, because ours lost their headings and bullet lists when we imported them from Notion.\n\n**Stay with Notion if other people depend on your workspace.** Shared databases, permissions and comments are what you’d miss first. If you work alone and you’re happy keeping your notes online, you can stay on Notion’s free plan."
+      "h": "d14c3bd74ece",
+      "en": "Try AppFlowy for a personal project with pages, boards and calendars on your own computer. Both AppFlowy and AFFiNE let you start without an account.\n\nSwitch to AFFiNE if you think in sketches and boards as much as in documents, or a few of you want to share without paying for each person. Plan to start with new pages, because ours lost their headings and bullet lists when we imported them from Notion.\n\n**Stay with Notion if other people depend on your workspace.** Shared databases, permissions and comments are what you’d miss first. Neither alternative brought our pages back to Notion intact. If you work alone and you’re happy keeping your notes online, you can stay on Notion’s free plan."
     },
     "cmp:notion:method": {
       "h": "a9578418516a",

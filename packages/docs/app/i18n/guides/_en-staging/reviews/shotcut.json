@@ -46,8 +46,8 @@
       "en": "**On paper, Shotcut covers most of a simple edit:** captions, color wheels, steadying shaky shots, animated zooms and loudness meters.\n\n**Its gaps show up on bigger jobs.** It has no multicam editing and can’t cut a person out without a green screen.\n\nEach track has a volume slider, but we found no way to record the moves you make on it. For color, there are wheels and scopes, but curves are still on the makers’ to-do list."
     },
     "rev:shotcut:takeaway": {
-      "h": "9a216f0dac5c",
-      "en": "**Choose Shotcut if you make your own videos from start to finish.** It’s a good fit for tutorials, talking heads, school projects and family films.\n\nMake one short video in it, watch the whole export, and only then cancel anything.\n\n**Stay with Premiere Pro if other people send you projects**, if you film with several cameras, or if your titles and graphics come from After Effects.\n\n**Stay with Final Cut Pro if you rely on its magnetic timeline**, its multicam or its footage search. If you want a free editor with multicam, Kdenlive’s manual describes switching angles during playback, but we haven’t tried it."
+      "h": "43fe32e8e27f",
+      "en": "**Choose Shotcut if you make your own videos from start to finish.** It’s a good fit for tutorials, talking heads, school projects and family films.\n\nMake one short video in it, watch the whole export, and only then cancel anything.\n\n**Stay with Premiere Pro if other people send you projects**, if you film with several cameras, or if your titles and graphics come from After Effects. Shotcut can’t open Premiere projects.\n\n**Stay with Final Cut Pro if you rely on its magnetic timeline**, its multicam or its footage search. If you want a free editor with multicam, Kdenlive’s manual describes switching angles during playback, but we haven’t tried it."
     },
     "rev:shotcut:feedback": {
       "h": "ea11937c59c3",
@@ -58,8 +58,8 @@
       "en": "Shotcut suits people who make their own tutorials, talking heads and family films. Keep Premiere Pro if people send you its projects or you use several cameras."
     },
     "rev:shotcut:v.intro": {
-      "h": "0ec9893c4088",
-      "en": "Shotcut is a free editor for **tutorials, talking heads and family films you’ll finish yourself**. Keep Premiere Pro if people send you projects or you film with several cameras."
+      "h": "219b75a6d891",
+      "en": "Shotcut is a free video editor that leaves out some of what you pay for in Premiere Pro. **Would you miss any of it?** A long project, a second camera or a title that follows someone is where you’d find out."
     },
     "rev:shotcut:v.good[0]": {
       "h": "665d6c037cfc",

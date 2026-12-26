@@ -2,8 +2,8 @@
   "slug": "audition",
   "units": {
     "alt:audition:lead": {
-      "h": "e2c059188718",
-      "en": "**Audacity and SoundCraft together can replace much of Adobe Audition for free**, though neither does both halves of Audition’s job alone. Audacity cleans up voices and SoundCraft mixes tracks with music; to move a project out of Audition, plan on exporting separate WAV files per track."
+      "h": "33183bca645d",
+      "en": "Audition repairs a bad recording and mixes the whole show in one app. Audacity and SoundCraft are free, but **could you split the job between them without losing something along the way?**"
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -458,8 +458,8 @@
       "en": "CC BY 4.0"
     },
     "cmp:audition:takeaway": {
-      "h": "fd647af98835",
-      "en": "**Choose Audacity if you record and clean up voices**: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\nChoose SoundCraft if your recordings are already clean and you want to mix them properly with music.\n\nStay with Audition if you rescue difficult recordings for a living, rely on particular plug-ins, or trade projects with a team that uses Adobe’s apps."
+      "h": "3480e89033a4",
+      "en": "**Choose Audacity if you record and clean up voices**: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\nChoose SoundCraft if your recordings are already clean and you want to mix them properly with music.\n\nStay with Audition if you rescue difficult recordings for a living, rely on particular plug-ins, or trade projects with a team that uses Adobe’s apps. Neither free app does both halves of its job alone.\n\nTo move a project out of Audition, plan on exporting a separate WAV file for each track."
     },
     "cmp:audition:method": {
       "h": "54f2003ca9f5",

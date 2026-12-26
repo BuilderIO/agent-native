@@ -58,8 +58,8 @@
       "en": "OpenClaw runs an AI assistant on a computer you manage, and the edition you choose determines whether it can work on a schedule."
     },
     "rev:openclaw:v.intro": {
-      "h": "02a9f51f7f72",
-      "en": "**For recurring jobs, choose OpenClaw’s own download.** The edition you get in Agent-Native has schedules and chat apps turned off.\n\nWith either edition you choose the model, pay any usage charges and decide what the assistant can reach. Manus takes care of the computer for you."
+      "h": "c224a34279e5",
+      "en": "OpenClaw is a free assistant that runs on your own computer, with a model you choose. If you want a report waiting every morning, think about **what happens while your laptop is asleep**."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -74,14 +74,18 @@
       "en": "**You can read and edit its memory.** OpenClaw keeps notes in files you control, so you can track changes in version control."
     },
     "rev:openclaw:v.bad[0]": {
+      "h": "2ada48748ff8",
+      "en": "**The edition here is cut down.** Agent-Native’s edition has schedules and chat apps turned off. You pay any model usage charges, and you decide what the assistant can reach."
+    },
+    "rev:openclaw:v.bad[1]": {
       "h": "ce18ab5235ce",
       "en": "**“Ask me” still allows working-folder edits.** It can modify files there, and scheduled jobs need separate permission checks."
     },
-    "rev:openclaw:v.bad[1]": {
+    "rev:openclaw:v.bad[2]": {
       "h": "f2c369c8f737",
       "en": "**You maintain the machine and updates.** Scheduled jobs need a computer that stays on, and one user who gave up reported “every update something broke.”"
     },
-    "rev:openclaw:v.bad[2]": {
+    "rev:openclaw:v.bad[3]": {
       "h": "eca4f1ad92ce",
       "en": "**You do the finishing yourself.** Manus includes on-screen slide and website editors, while we found no equivalent visual editor in OpenClaw’s documentation."
     },

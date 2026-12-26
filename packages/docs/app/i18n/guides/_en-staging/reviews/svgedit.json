@@ -10,8 +10,8 @@
       "en": "Tested December 2026 · SVG-Edit 7.5.0"
     },
     "rev:svgedit:intro": {
-      "h": "b8f28bd4d923",
-      "en": "If you use Illustrator to fix the occasional website icon, you’ll recognize the selection tools and color palette. SVG-Edit also lets you edit the markup a developer will use."
+      "h": "4048b5438a5b",
+      "en": "SVG-Edit lets you change an icon in your browser or edit its code directly. Even a small repair can mean **preserving every curve and shadow** around the part you change."
     },
     "rev:svgedit:choice": {
       "h": "200eb27d1fd8",
@@ -58,8 +58,8 @@
       "en": "SVG-Edit makes quick work of changing an icon or logo. See where it falls short for original illustrations, Illustrator files and print."
     },
     "rev:svgedit:v.intro": {
-      "h": "abb1b9a662b4",
-      "en": "SVG-Edit is a free browser editor for repairing icons, logos and diagrams. **Use it to change a color, adjust a curve or fix a typo**, and choose a fuller drawing app to build a logo from scratch."
+      "h": "4048b5438a5b",
+      "en": "SVG-Edit lets you change an icon in your browser or edit its code directly. Even a small repair can mean **preserving every curve and shadow** around the part you change."
     },
     "rev:svgedit:v.good[0]": {
       "h": "bacccf70c78d",

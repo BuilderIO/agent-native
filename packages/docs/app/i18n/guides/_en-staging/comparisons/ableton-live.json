@@ -2,8 +2,8 @@
   "slug": "ableton-live",
   "units": {
     "alt:ableton-live:lead": {
-      "h": "72abb9dd98a9",
-      "en": "**Ableton Live is still the studio to keep if you piece vocals together from multiple takes** or rely on VST instruments on stage. If you mostly build beats, openDAW does that for free, and Helio is a calmer place to write a tune. Neither opens a Live Set."
+      "h": "d8969c578195",
+      "en": "Ableton Live lets you try ideas in any order, record them and play them on stage. openDAW and Helio are free, but each covers only some of that. **Which parts of your music could you move, and what would have to stay?**"
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",
@@ -446,8 +446,8 @@
       "en": "Five arpeggio patterns in a Helio menu, from Alberti to Up and down, beside the notes one of them made"
     },
     "cmp:ableton-live:takeaway": {
-      "h": "ecbbb219d571",
-      "en": "**Choose openDAW if you make beats and arrangements with built-in sounds**, teach music, or want something you can open in a browser on any computer.\n\nChoose Helio if you write melodies first and worry about production later.\n\nStay with Ableton Live if you build a performance from the best parts of several takes."
+      "h": "f2e2b604d1dd",
+      "en": "**Choose openDAW if you make beats and arrangements with built-in sounds**, teach music, or want something you can open in a browser on any computer.\n\nChoose Helio if you write melodies first and worry about production later.\n\nStay with Ableton Live if you build a performance from the best parts of several takes or rely on VST instruments on stage. Neither free app opens a Live Set."
     },
     "cmp:ableton-live:method": {
       "h": "994c51041285",

@@ -42,8 +42,8 @@
       "en": "Loom stores your videos for you.\n\n**Clips lets you trim recordings and add passwords for free.**\n\nIts free Chrome extension can include browser logs in bug reports. Loom charges for those features.\n\nLoom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup."
     },
     "rev:clips:takeaway": {
-      "h": "bcffea5511ca",
-      "en": "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay to trim.** Record a typical walkthrough and check that you can download it before moving your library.\n\n**Stay with Loom if you record on your phone or want storage taken care of.** If your team relies on transcripts, check a recording of your own voice in Clips before you switch."
+      "h": "8c5bc09b5741",
+      "en": "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay to trim or add passwords.** You connect storage for your videos yourself, and it’s still in beta.\n\nRecord a typical walkthrough and check that you can download it before moving your library.\n\n**Stay with Loom if you record on your phone or want storage taken care of.** If your team relies on transcripts, check a recording of your own voice in Clips before you switch."
     },
     "rev:clips:feedback": {
       "h": "431275d8832f",
@@ -54,8 +54,8 @@
       "en": "Agent-Native Clips lets you trim screen recordings for free. See when it’s worth setting up your own storage and when to stick with Loom."
     },
     "rev:clips:v.intro": {
-      "h": "d537017a8d6c",
-      "en": "Agent-Native Clips records your screen and gives you a page to share, with comments and reactions. **It’s a good fit if you only pay Loom to trim or add passwords**, because both are free here.\n\nYou have to connect storage for your videos yourself, and it’s still in beta. We make Agent-Native Clips."
+      "h": "41f65d0fc057",
+      "en": "Loom charges for trimming and passwords. Agent-Native Clips, a screen recorder we make, gives you both for free, so **what do you have to take care of yourself instead?**"
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",

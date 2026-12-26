@@ -10,8 +10,8 @@
       "en": "Tested December 2026 · FigCraft web edition 0.20.0 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "55ed79ec3338",
-      "en": "FigCraft lets you design websites and prototype apps offline for free. It works best for solo projects where nobody needs an editable Figma file."
+      "h": "0057b32632cc",
+      "en": "FigCraft lets you design websites and build clickable prototypes offline for free. The challenge comes when a team needs **the same button to stay in sync across files**."
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -58,8 +58,8 @@
       "en": "FigCraft is a free, open-source design app that runs offline. It covers drawing, prototypes and developer handoff, but a Figma copy can lose notes and pattern fills."
     },
     "rev:figcraft:v.intro": {
-      "h": "e05f89020051",
-      "en": "FigCraft is a free app for designing websites and building clickable prototypes offline. **It suits solo designers better than teams** who need to edit together or share components across files."
+      "h": "0057b32632cc",
+      "en": "FigCraft lets you design websites and build clickable prototypes offline for free. The challenge comes when a team needs **the same button to stay in sync across files**."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -486,8 +486,8 @@
       "en": "Both draw rectangles, ellipses, lines and custom shapes."
     },
     "orig:figma:plans": {
-      "h": "dcdc412d4f4c",
-      "en": "Figma’s free plan includes unlimited drafts and a daily helping of AI credits. A Full design seat on the Professional plan is **$16 a month billed yearly, or $20 month to month**. Developer seats are $12 or $15, and Collab seats are $3 or $5. Full seats are $55 on Organization and $90 on Enterprise, both billed yearly. People who only view and comment are free. Checked December 2026."
+      "h": "efd13c80f800",
+      "en": "You can **view and comment for free**. Figma’s free plan also includes unlimited drafts and a daily allowance of AI credits.\n\nOn Professional, a Full design seat costs $16 a month billed yearly or $20 month to month. A Dev seat costs $12 a month billed yearly or $15 month to month, and a Collab seat costs $3 or $5 on the same terms.\n\nA Full seat costs $55 a month on Organization or $90 on Enterprise, both billed yearly. Checked December 2026."
     },
     "orig:figma:guideLink": {
       "h": "691a7b678b43",

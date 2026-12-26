@@ -38,8 +38,8 @@
       "en": "Features"
     },
     "rev:posthog:tradeoff": {
-      "h": "7a3c7a63cf96",
-      "en": "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus.\n\nPostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see."
+      "h": "ea84906a94ad",
+      "en": "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus.\n\nPostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see. Moving from Amplitude means rebuilding your saved charts and dashboards."
     },
     "rev:posthog:takeaway": {
       "h": "bb1966e9644c",
@@ -54,8 +54,8 @@
       "en": "PostHog helps engineers trace a drop in signups from a chart to a recorded visit and assign an error to a teammate."
     },
     "rev:posthog:v.intro": {
-      "h": "e01b96d3ee34",
-      "en": "**PostHog is a good fit if the people who watch your signup numbers also fix the signup form.** Both PostHog and Amplitude let you go from a funnel to a recording. PostHog also groups errors into issues your team can assign.\n\nIf you’re moving from Amplitude, budget time to rebuild your dashboards."
+      "h": "db603d75daf6",
+      "en": "PostHog puts product analytics, session recordings, error tracking and feature flags in one place. **When signups dip, can it take you from the chart to the recording of someone who left?**"
     },
     "rev:posthog:v.good[0]": {
       "h": "9fc986502a5a",

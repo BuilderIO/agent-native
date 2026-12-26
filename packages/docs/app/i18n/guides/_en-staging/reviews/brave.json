@@ -10,8 +10,8 @@
       "en": "December 2026 · Brave 1.101.67 for Mac · Based on documentation, plus our speed test of 1.101.68"
     },
     "rev:brave:intro": {
-      "h": "ac172128afd6",
-      "en": "Brave is a Chrome-like browser with ad blocking built in, for Chrome users who want fewer ads without giving up their extensions. The catch is sync: tabs and passwords are shared through Brave on each device, not through your Google Account."
+      "h": "9cfa666d3326",
+      "en": "Brave is a Chrome-like browser with ad blocking built in. **Can it give you fewer ads without giving up your extensions, tabs and passwords?**"
     },
     "rev:brave:choice": {
       "h": "e08cc72466cb",
@@ -42,8 +42,8 @@
       "en": "Features"
     },
     "rev:brave:tradeoff": {
-      "h": "91ff1df2b280",
-      "en": "**The biggest difference is what happens before you install an ad blocker.** Chrome filters out the most intrusive ads. Brave says Shields blocks third-party ads and trackers by default."
+      "h": "96f89f9758e1",
+      "en": "**The biggest difference is what happens before you install an ad blocker.** Chrome filters out the most intrusive ads. Brave says Shields blocks third-party ads and trackers by default. Tabs and passwords sync through Brave on each device, not your Google Account, so install Brave on your phone too if you want them shared."
     },
     "rev:brave:takeaway": {
       "h": "a095106f0021",
@@ -58,8 +58,8 @@
       "en": "Brave suits Chrome users who want built-in ad blocking and access to the Chrome Web Store. Keep Chrome if you rely on Google to sync your devices."
     },
     "rev:brave:v.intro": {
-      "h": "bf7441191557",
-      "en": "**Brave is worth trying if you want fewer ads and like the way Chrome works.** Before you make it your default, open a page on your computer and see if you can pick up where you left off on your phone. Signing in to Google alone won’t do it."
+      "h": "9a171ff0ff3b",
+      "en": "Brave feels a lot like Chrome, with ad blocking already switched on. Before you make it your default, **can you pick up on your phone where you left off on your computer**?"
     },
     "rev:brave:v.good[0]": {
       "h": "1de928c44e5f",

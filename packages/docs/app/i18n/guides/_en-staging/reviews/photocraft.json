@@ -10,8 +10,8 @@
       "en": "Tested December 2026 · PhotoCraft 0.24.6 (web and Mac) · Early alpha"
     },
     "rev:photocraft:intro": {
-      "h": "e30d424c97e7",
-      "en": "PhotoCraft is a free editor for layered photos and graphics. It suits personal projects where you have time to check a PSD before sharing it."
+      "h": "35dab5d9de52",
+      "en": "PhotoCraft is a free editor for layered photos and graphics. **Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?"
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -62,8 +62,8 @@
       "en": "PhotoCraft brings Photoshop’s layout, shortcuts and PSD workflow to a free early-alpha editor, without Photoshop plug-ins, Generative Fill or clean one-click cutouts."
     },
     "rev:photocraft:v.intro": {
-      "h": "2dca632caa1d",
-      "en": "PhotoCraft is a free editor for retouching photos and combining pictures and text in layers. **It’s a good fit for personal projects** if you can work without Photoshop plug-ins and Generative Fill."
+      "h": "35dab5d9de52",
+      "en": "PhotoCraft is a free editor for layered photos and graphics. **Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?"
     },
     "rev:photocraft:v.good[0]": {
       "h": "a7d9f876dda5",
@@ -542,8 +542,8 @@
       "en": "See the typography comparison"
     },
     "orig:photoshop:plans": {
-      "h": "f62b7c325b25",
-      "en": "Adobe’s Photography plan includes Photoshop and Lightroom for $19.99 a month on an annual US plan, billed monthly. If you keep that plan for Lightroom, switching editors saves you nothing. Prices checked in December 2026."
+      "h": "873860921376",
+      "en": "Switching editors **saves you nothing** if you keep Adobe’s Photography plan for Lightroom. The US plan includes Photoshop and Lightroom for $19.99 a month, billed monthly with an annual commitment.\n\nPrices checked in December 2026."
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",

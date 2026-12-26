@@ -2,8 +2,8 @@
   "slug": "capcut",
   "units": {
     "alt:capcut:lead": {
-      "h": "63189beb065c",
-      "en": "**Concat is the closest free replacement for CapCut on a computer**, with automatic captions you can correct. Kdenlive, Shotcut and FilmCraft are more traditional editors, and none of the four has CapCut’s phone app and template gallery on an iPhone."
+      "h": "93bb4690f7b8",
+      "en": "CapCut is quick until a single Pro effect holds up your export. Four free editors could take over on a computer, but **how much of your captions, templates and unfinished edits would you have to rebuild?**"
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",
@@ -706,8 +706,8 @@
       "en": "**Concat can turn speech into captions you can correct on your device.** FilmCraft needs you to supply the words, for example in an SRT file. If you start with templates, CapCut’s full gallery is on phones."
     },
     "cmp:capcut:takeaway": {
-      "h": "e71bb5dfc550",
-      "en": "Stay with CapCut if you start edits on an iPhone or build videos around its phone templates. Check for Pro items before you finish the edit.\n\n**Switch to Concat for captioned shorts.** Its guide shows how to turn speech into styled titles on your own device.\n\nTry a short export first while the app is in beta.\n\nChoose Kdenlive for interviews where you want to match color between shots and time each subtitle against the audio. Allow time to learn the panels.\n\nIts manual says automatic captions also need Python.\n\nChoose Shotcut for basic edits on an older laptop. Some reviewers report good results on older hardware.\n\nTry a clip with the effects you plan to use before you commit to a full project.\n\nChoose FilmCraft if you know Premiere Pro’s layout and make short videos. Don’t count on it for timelines from other editors yet.\n\nThe timelines we exported from Premiere lost their clips, and titles disappeared when FilmCraft saved an edit as XML or AAF."
+      "h": "cb317c242c9a",
+      "en": "Stay with CapCut if you start edits on an iPhone or build videos around its phone templates. None of the four free editors has both on an iPhone.\n\nCheck for Pro items before you finish the edit.\n\n**Switch to Concat for captioned shorts.** Its guide shows how to turn speech into styled titles on your own device.\n\nTry a short export first while the app is in beta.\n\nChoose Kdenlive for interviews where you want to match color between shots and time each subtitle against the audio. Allow time to learn the panels.\n\nIts manual says automatic captions also need Python.\n\nChoose Shotcut for basic edits on an older laptop. Some reviewers report good results on older hardware.\n\nTry a clip with the effects you plan to use before you commit to a full project.\n\nChoose FilmCraft if you know Premiere Pro’s layout and make short videos. Don’t count on it for timelines from other editors yet.\n\nThe timelines we exported from Premiere lost their clips, and titles disappeared when FilmCraft saved an edit as XML or AAF."
     },
     "cmp:capcut:method": {
       "h": "1ad55e565523",

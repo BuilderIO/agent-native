@@ -58,8 +58,8 @@
       "en": "DBeaver Community is a free SQL editor that keeps several databases in one window. It draws links between tables and previews edits as SQL before they run. Renaming a column across queries needs care, and charts of query results are a paid extra."
     },
     "rev:dbeaver:v.intro": {
-      "h": "2d372174c394",
-      "en": "**DBeaver Community is a free database app for writing SQL, exploring tables and checking edits at work.** DataGrip offers more help when you rename columns across queries, and TablePlus puts charts beside your results."
+      "h": "0be19a03fa00",
+      "en": "DBeaver Community is a free database editor. From editing a row to renaming a column, **can you see what will change before you save?**"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",

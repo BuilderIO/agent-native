@@ -6,8 +6,8 @@
       "en": "Agent-Native Calendar review 2027: Worth adding to Google Calendar?"
     },
     "rev:calendar:edition": {
-      "h": "72f2560678de",
-      "en": "Reviewed December 2026"
+      "h": "b82c9a8604dc",
+      "en": "Reviewed December 2026. The newer web version, separate from the open-source version."
     },
     "rev:calendar:choice": {
       "h": "707e54a567a8",
@@ -54,8 +54,8 @@
       "en": "Agent-Native Calendar is a free app that works with your Google Calendar. See who it suits, what it can see and keep, and when Google Calendar already does the job."
     },
     "rev:calendar:v.intro": {
-      "h": "02c4c9a97d39",
-      "en": "**If you just need a booking link, start with Google Calendar.** Its free personal accounts already include one booking page.\n\nThe reason to try Agent-Native Calendar is to add tools such as Focus Blocks to your existing schedule. We make this free alpha app.\n\nWe reviewed the newer web version, separate from the open-source version."
+      "h": "cbe9e0d73eac",
+      "en": "Agent-Native Calendar, which we make, works with the Google Calendar you already have and adds tools such as Focus Blocks. Google already gives you a free booking page, so **what would make a second calendar app worth opening**?"
     },
     "rev:calendar:v.good[0]": {
       "h": "8a4d12d2d804",
@@ -70,6 +70,10 @@
       "en": "**Google’s app still works beside it.** Keep it on your phone, with notifications on, for your alerts."
     },
     "rev:calendar:v.bad[0]": {
+      "h": "09ff9c869025",
+      "en": "**It is a free alpha.** Test it with events you would not mind losing."
+    },
+    "rev:calendar:v.bad[1]": {
       "h": "66238042b524",
       "en": "**Check before taking paid bookings.** We couldn’t confirm whether Agent-Native Calendar lets you collect payments or ask guests your own questions."
     },

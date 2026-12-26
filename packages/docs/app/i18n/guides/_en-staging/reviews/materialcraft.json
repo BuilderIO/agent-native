@@ -42,8 +42,8 @@
       "en": "**Choose Designer if you need to adjust a material in another app.** Its SBSAR files carry your sliders with them.\n\nMaterialCraft covers the basics with a large library of ready-made parts. Designer gives you more freedom with fonts."
     },
     "rev:materialcraft:takeaway": {
-      "h": "4fc183fc71ed",
-      "en": "**Choose MaterialCraft if your game or scene needs finished images.** If you already use Designer, try opening and returning copies of your most important projects first.\n\n**Stay with Designer if clients need to adjust the materials you sell.** It’s also safer on a tight deadline, since simplifying a pattern or reducing its size won’t always fix a failed render."
+      "h": "65e2ce228af0",
+      "en": "**Choose MaterialCraft if your game or scene needs finished images.** If you already use Designer, try opening and returning copies of your most important projects first.\n\n**Stay with Designer if clients need adjustable SBSAR files.** It’s also safer on a tight deadline, since simplifying a pattern or reducing its size won’t always fix a failed render."
     },
     "rev:materialcraft:feedback": {
       "h": "20894346976c",
@@ -54,8 +54,8 @@
       "en": "MaterialCraft builds repeating 3D materials from blocks you can adjust with sliders, and renders the finished images. See what it cannot hand to another app."
     },
     "rev:materialcraft:v.intro": {
-      "h": "97bd96e87a78",
-      "en": "**MaterialCraft lets game artists build a surface once and vary it with sliders.** It’s a good fit if you need finished texture images, but keep Designer if your team needs adjustable SBSAR files."
+      "h": "d4a7882485b2",
+      "en": "Game artists can build a surface in MaterialCraft and vary it with sliders. **Can a teammate still adjust the finish** once it leaves your hands?"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",

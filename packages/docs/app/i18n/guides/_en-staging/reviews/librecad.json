@@ -42,8 +42,8 @@
       "en": "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes.\n\nOur saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets.\n\nFor a floor plan or a flat part, look at layers, blocks, snaps and DXF first."
     },
     "rev:librecad:takeaway": {
-      "h": "2b9ce087b57c",
-      "en": "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and check a known dimension in the exported PDF. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** A readable plan doesn’t tell you what happened to the sheets. Keep the originals until the recipient has checked the copy."
+      "h": "0f8853817b85",
+      "en": "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and check a known dimension in the exported PDF. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** Entire sheets can come back empty.\n\nExchange a sample first and keep the originals until the recipient has checked the copy."
     },
     "rev:librecad:feedback": {
       "h": "2df6a12d2e1d",
@@ -54,8 +54,8 @@
       "en": "LibreCAD draws 2D plans and parts you exchange as DXF and print as a scaled PDF sheet. See how its sheets, units and text survive a round trip."
     },
     "rev:librecad:v.intro": {
-      "h": "df84ca8d698c",
-      "en": "**LibreCAD is a free 2D drafting app for drawing plans in layers and printing them to scale.** If a client needs to edit layouts in AutoCAD, exchange a sample first because entire sheets can come back empty."
+      "h": "7f9695d478c7",
+      "en": "LibreCAD is a free app for drawing 2D plans to scale. **Will your client get the same sheets back** after you edit a floor plan?"
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",

@@ -46,8 +46,8 @@
       "en": "Excalidraw’s shape libraries give you a starting point for a sketch. **Miro goes further with templates, task boards and slides**, so a team can run more of the project on the same board."
     },
     "rev:excalidraw:takeaway": {
-      "h": "a002795b5d5c",
-      "en": "**Choose Excalidraw to work out a plan with a small group.** You can move the steps as the plan changes. Excalidraw lists live collaboration on its free plan. **Keep Miro for workshops with votes and a timer**, or when the team needs to return to a board full of tasks and documents."
+      "h": "eacbddc0112a",
+      "en": "**Choose Excalidraw to work out a plan with a small group.** Guests can join a free session by link without an account.\n\nYou can move the steps as the plan changes. **Keep Miro for workshops with votes and a timer**, or when the team needs to return to a board full of tasks and documents."
     },
     "rev:excalidraw:feedback": {
       "h": "cc2e19c7e31c",
@@ -58,8 +58,8 @@
       "en": "Excalidraw is a free whiteboard with a hand-drawn look that turns a short flowchart into boxes you can move. Miro offers voting and a timer for workshops on paid plans."
     },
     "rev:excalidraw:v.intro": {
-      "h": "39ed63fedec6",
-      "en": "**Choose Excalidraw for quick sketches with guests.** They can join by link without an account. If you regularly return to several boards, Miro makes them easier to find."
+      "h": "3c1cd64b4a5e",
+      "en": "Excalidraw is a shared whiteboard for quick sketches. A team needs **an easy way in for today’s guests** and a way back to the same drawing next week."
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",

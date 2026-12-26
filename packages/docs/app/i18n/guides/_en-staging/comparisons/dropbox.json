@@ -2,8 +2,8 @@
   "slug": "dropbox",
   "units": {
     "alt:dropbox:lead": {
-      "h": "50c00b8a944a",
-      "en": "Save a photo to Dropbox and you can open it on a borrowed computer or send a client a link. **Nextcloud** does that too, but **you run the server yourself or pay a company to run it**. If all you need is the same folder on your own laptop and desktop, **Syncthing** does that for free without a server."
+      "h": "19f568c2516f",
+      "en": "Save a photo to Dropbox and you can open it anywhere or send a client a link. Free apps can sync your files too, **but someone has to keep the online copy running.**"
     },
     "alt:dropbox:overview": {
       "h": "7cff3a0b7a54",
@@ -554,8 +554,8 @@
       "en": "8 MiB edit"
     },
     "cmp:dropbox:gridIntro": {
-      "h": "8849ce16c017",
-      "en": "Dropbox, Syncthing and Nextcloud all keep files matched across computers and work offline. **Nextcloud is the closest match to Dropbox for links and an online copy**, but you must run a server or pay a hosting company to hold it. Syncthing pulls ahead on privacy and space, with no server to run. Google Drive matches Dropbox on links and an online copy, inside Google’s own storage limits."
+      "h": "e11cf7b050b5",
+      "en": "Dropbox, Syncthing and Nextcloud all keep files matched across computers and work offline. **Nextcloud is the closest match to Dropbox for links and an online copy**, but you must run a server or pay a hosting company to hold it.\n\nSyncthing pulls ahead on privacy and space, with no server to run. Google Drive matches Dropbox on links and an online copy, inside Google’s own storage limits."
     },
     "cmp:dropbox:takeaway": {
       "h": "4b51e92e5d4d",

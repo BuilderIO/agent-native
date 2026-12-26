@@ -42,8 +42,8 @@
       "en": "**The free edition covers a single drawing best.** You can trim edges, hatch a ring and rotate copies around a center.\n\nQCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy.\n\nMany of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first."
     },
     "rev:qcad:takeaway": {
-      "h": "6fc7dee7986e",
-      "en": "**Use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** You can type coordinates, repeat details and set the scale yourself.\n\nIts Features grade reflects the comparison with AutoCAD, including 3D modeling and sheet sets. You can do without those for a simple 2D plan.\n\n**Keep AutoCAD for jobs that have to come back as DWG.** If symbols carry part numbers or the drawing has several layouts, check both in the receiving app before committing to a switch."
+      "h": "6fa355f90b72",
+      "en": "**Use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** You can type coordinates, repeat details and set the scale yourself.\n\nDWG support and links to other drawings go away when the Professional trial ends.\n\nIts Features grade reflects the comparison with AutoCAD, including 3D modeling and sheet sets. You can do without those for a simple 2D plan.\n\n**Keep AutoCAD for jobs that have to come back as DWG.** If symbols carry part numbers or the drawing has several layouts, check both in the receiving app before committing to a switch."
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",
@@ -54,8 +54,8 @@
       "en": "QCAD Community is a free 2D drafting app for DXF drawings and scaled PDFs. Keep AutoCAD if clients need DWG files or editable sheet layouts."
     },
     "rev:qcad:v.intro": {
-      "h": "d235f51bd5bc",
-      "en": "**QCAD Community is a free 2D drafting app for precise DXF plans and single-sheet PDFs.** If you need DWG files or linked drawings, the Professional trial includes tools you’ll lose when it ends."
+      "h": "f30699e7b9fd",
+      "en": "QCAD lets you draw precise 2D plans and print them to scale. **Which tools can you keep using for free** when the Professional trial ends?"
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",

@@ -10,8 +10,8 @@
       "en": "December 2026 · Immich 4.0.1 · Full version, from its guides"
     },
     "rev:immich:intro": {
-      "h": "90300c23c642",
-      "en": "If you use Google Photos, the timeline and albums will look familiar. With the full version of Immich, your family also needs someone to run the server."
+      "h": "cff2bc48af16",
+      "en": "Immich lets you keep your family’s photos on your own drives. When the whole family uses it, you’re also taking on **the job of keeping everyone’s backups running**."
     },
     "rev:immich:choice": {
       "h": "4d72c5faaeaa",
@@ -46,8 +46,8 @@
       "en": "Immich’s guides cover phone backup, search by description, face groups and shared albums. **Google Photos also lets you remove objects and, on supported phones, ask questions about pictures.**"
     },
     "rev:immich:takeaway": {
-      "h": "5565b4929517",
-      "en": "**Choose Immich if you have a large library, a computer to host it and a backup plan.** Keep Google Photos if you’d rather avoid that work, or run both for a few months before deciding."
+      "h": "a91f5dbcf15d",
+      "en": "**Choose Immich if you can host and back up your library.** For phone backups and face search, run the full server.\n\nThe version here lets you browse on one Linux computer. Keep Google Photos if you’d rather leave server maintenance to someone else, or run both for a few months before deciding."
     },
     "rev:immich:feedback": {
       "h": "97d0ad13ef5e",
@@ -58,8 +58,8 @@
       "en": "The full version of Immich backs up phone photos to a server you run and lets you find them by face or description."
     },
     "rev:immich:v.intro": {
-      "h": "719e2ef4b6f9",
-      "en": "Immich lets families organize photos on storage they manage themselves. **Choose the full version for phone backups and face search**, or the Agent-Native version to browse on one Linux computer."
+      "h": "cff2bc48af16",
+      "en": "Immich lets you keep your family’s photos on your own drives. When the whole family uses it, you’re also taking on **the job of keeping everyone’s backups running**."
     },
     "rev:immich:v.good[0]": {
       "h": "0047c644a081",
@@ -350,8 +350,8 @@
       "en": "Hacker News, 2026"
     },
     "orig:google-photos:plans": {
-      "h": "7339c4a85fec",
-      "en": "Google gives you 15 GB free, shared with Gmail and Drive. In the US, 100 GB costs $1.99 a month and 5 TB costs $19.99. Checked December 2026."
+      "h": "611a4c5f65d0",
+      "en": "Google gives you **15 GB free**, shared with Gmail and Drive.\n\nIn the US, 100 GB costs $1.99 a month and 5 TB costs $19.99. Checked December 2026."
     },
     "orig:google-photos:guideLink": {
       "h": "28c8b507fe05",

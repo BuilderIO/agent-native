@@ -38,8 +38,8 @@
       "en": "Features"
     },
     "rev:mail:tradeoff": {
-      "h": "b6b741fb02ad",
-      "en": "**Gmail has filters, a reading pane, its own phone apps and offline mail in Chrome.** Some of those need switching on, and Gmail also summarizes long conversations for free in some languages.\n\nA question mark for Agent-Native Mail means we haven’t confirmed that feature. Gmail’s answers come from Google’s help pages."
+      "h": "a0c25773b01f",
+      "en": "**Gmail has filters, a reading pane, its own phone apps and offline mail in Chrome.** Some of those need switching on, and Gmail also summarizes long conversations for free in some languages.\n\nA question mark for Agent-Native Mail means we haven’t confirmed that feature. Gmail’s answers come from Google’s help pages. We haven’t confirmed a phone app, offline mail or several accounts in one list for Agent-Native Mail yet."
     },
     "rev:mail:takeaway": {
       "h": "9164607ee1f8",
@@ -54,8 +54,8 @@
       "en": "Agent-Native Mail is a quieter inbox for the Gmail account you already have, and you can move through conversations with the keyboard. See what it can and cannot do beside Gmail."
     },
     "rev:mail:v.intro": {
-      "h": "d4a91b5999cb",
-      "en": "**Try Agent-Native Mail if you want a simpler view of one Gmail account.** You can keep your address, but connecting another app means giving it access to your mail.\n\nWe make Agent-Native Mail.\n\nThis review covers the newer web app, separate from the older open-source version."
+      "h": "f499dac5a148",
+      "en": "Agent-Native Mail is an early inbox for the Gmail account you already have. We make it. **Can a quieter list handle your mail, or do you still need Gmail beside it?**"
     },
     "rev:mail:v.good[0]": {
       "h": "b9e5fbe29f28",

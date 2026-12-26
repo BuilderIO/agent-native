@@ -398,8 +398,8 @@
       "en": "for linked notes, if open source doesn’t matter to you"
     },
     "orig:typora:perf.summary": {
-      "h": "a08fd0fdbdb0",
-      "en": "MarkText and Zettlr were timed against each other on Linux. Typora has no grade from this test."
+      "h": "a2fe9e31d281",
+      "en": "On Linux, **Zettlr cut the book and saved it fastest, while MarkText exported HTML and PDF fastest.** Zettlr cut and saved in about 0.3 seconds against about 3.6 in MarkText. MarkText exported HTML in under half a second against about 4.6 in Zettlr, and PDF in about 1.8 seconds against about 5.7 in Zettlr. In both exports each app kept every letter of the book; after the cut job only the book's last line remained, as intended."
     },
     "orig:typora:perf.scope": {
       "h": "8d71b070db9f",

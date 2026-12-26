@@ -2,8 +2,8 @@
   "slug": "midjourney",
   "units": {
     "alt:midjourney:lead": {
-      "h": "ed227ea342d3",
-      "en": "**Choose InvokeAI to make and retouch pictures from a prompt**, or ComfyUI to reuse a sequence of edits. Both let you work locally if you supply the model and enough computing power."
+      "h": "c75f5ea2709b",
+      "en": "Midjourney can turn a few words into a new illustration. Making a whole series on your own computer means figuring out **how to repeat the look** across every picture."
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",
@@ -178,8 +178,8 @@
       "en": "InvokeAI’s canvas with a blue kettle and a white bowl of lemons on a wooden table, two inpaint masks in the layer list and an Accept to layer button"
     },
     "alt:midjourney:app:invokeai.rev.intro": {
-      "h": "01216abef9ed",
-      "en": "**It reads more like a form to fill in than a diagram to wire up.**"
+      "h": "bc41d5c6e916",
+      "en": "InvokeAI lets you **start with a form** without connecting a diagram of steps."
     },
     "alt:midjourney:app:invokeai.rev.good[0]": {
       "h": "7d3a185a43dd",
@@ -530,12 +530,12 @@
       "en": "How we timed it, and every run"
     },
     "cmp:midjourney:gridIntro": {
-      "h": "faa2ab46c2c2",
-      "en": "All three make pictures from words and edit parts of them. **Midjourney needs no local setup.** InvokeAI offers a gentler start on your own computer, while ComfyUI lets you reuse the same steps for another picture."
+      "h": "04535f86e43a",
+      "en": "**Midjourney needs no local setup.** All three apps make pictures from words and edit parts of them.\n\nInvokeAI offers a gentler start on your own computer, while ComfyUI lets you reuse the same steps for another picture."
     },
     "cmp:midjourney:takeaway": {
-      "h": "024b98fdac9f",
-      "en": "Keep Midjourney if you’re trying out looks for a book cover or need an illustration for a slide. You can start with a sentence and leave the model setup to Midjourney.\n\nChoose InvokeAI if you want to make pictures on your own computer without wiring boxes together first. Its Generate panel is a form, its Canvas fixes one part at a time, and its Model Manager installs a starter model for you. Expect a download of several gigabytes, and 16 GB of memory or more on a Mac.\n\nChoose ComfyUI if you have a shop full of product photos that need the same treatment, or a client whose pictures must stay on your computer, and you want each step saved as a recipe you can change and run again.\n\n**Before you cancel, rebuild one picture you really use.** Try it with the model you’d keep, on the computer you’ll use every day, in InvokeAI or ComfyUI."
+      "h": "22ce72f50c17",
+      "en": "**Keep Midjourney for quick ideas** like a book cover or an illustration for a slide. You can start with a sentence and leave the model setup to Midjourney.\n\nChoose InvokeAI to make a picture from a prompt and retouch one part at a time. Its Generate panel is a form, and its Model Manager can install a starter model for you.\n\nChoose ComfyUI for a catalog of product photos that need the same treatment. You can save the steps, change them and run them again.\n\nBoth alternatives can keep client pictures on your computer if you supply a local model and enough computing power. For InvokeAI, expect a download of several gigabytes and at least 16 GB of memory on a Mac.\n\nBefore you cancel, rebuild one picture you really use with the model and computer you plan to keep."
     },
     "cmp:midjourney:method": {
       "h": "6b91aaf2ad9f",

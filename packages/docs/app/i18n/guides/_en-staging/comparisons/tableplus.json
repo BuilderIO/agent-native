@@ -2,8 +2,8 @@
   "slug": "tableplus",
   "units": {
     "alt:tableplus:lead": {
-      "h": "682af37a6eb6",
-      "en": "**Free TablePlus stops at two tabs.** DBeaver Community and DbGate Community let you keep two tables and the query that joins them open together."
+      "h": "2c9b525d1943",
+      "en": "Two tables and the query that joins them take up three tabs. For anyone used to TablePlus, the challenge is **keeping all three open for free** without cluttering the screen."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
@@ -662,8 +662,8 @@
       "en": "**Keep TablePlus for live dashboards.** Both free alternatives let you preview edits, but their charts cost extra."
     },
     "cmp:tableplus:takeaway": {
-      "h": "3b6d173f958e",
-      "en": "Switch to DBeaver if you’ve outgrown TablePlus and need more depth.\n\n**Switch to DbGate if you want MongoDB, Redis and a free diagram in one app**, and you don’t need the iPhone app or live dashboards.\n\nStay with TablePlus if you’ve already paid and it suits you, or if you use its iPhone app or rely on its dashboards."
+      "h": "b2de72038036",
+      "en": "If you’ve outgrown the two tabs in free TablePlus, DBeaver Community and DbGate Community both let you keep two tables and a query open for free. Switch to DBeaver if you need more depth.\n\n**Switch to DbGate if you want MongoDB, Redis and a free diagram in one app**, and you don’t need the iPhone app or live dashboards.\n\nStay with TablePlus if you’ve already paid and it suits you, or if you use its iPhone app or rely on its dashboards."
     },
     "cmp:tableplus:method": {
       "h": "4a2958369d36",

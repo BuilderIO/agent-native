@@ -10,8 +10,8 @@
       "en": "December 2026 · We tried versions 0.22.0 and 0.23.0 of the web edition and the Mac app."
     },
     "rev:lightcraft:intro": {
-      "h": "86a19c881b0f",
-      "en": "LightCraft is a free editor for photographers who sort and develop a shoot on one computer. Check RAW color and export a few photos before moving a job over."
+      "h": "20267da31f2b",
+      "en": "LightCraft is a free editor for sorting and developing a shoot on one computer. Moving from Lightroom puts **color consistency and full-size exports** to the test."
     },
     "rev:lightcraft:choice": {
       "h": "47ad58cdca69",
@@ -46,8 +46,8 @@
       "en": "**Choose Lightroom for phone editing, cloud sync or shared web albums.** Our Features grade covers LightCraft’s desktop app, since we checked only some features in the web app."
     },
     "rev:lightcraft:takeaway": {
-      "h": "5061f8331e5e",
-      "en": "**Try LightCraft on a copy of a finished shoot if you edit on one computer.** Keep Lightroom if you edit on your phone, share web albums or need years of finished edits to look the same."
+      "h": "3c2fb23467d2",
+      "en": "**Try the standalone app on a copy of a finished shoot** if you edit on one computer. Compare the colors with Lightroom and export at full size before moving your library.\n\nWe’ve paused Get because large RAW exports crashed the version offered here. Keep Lightroom if you edit on your phone, share web albums or need years of finished edits to look the same."
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
@@ -58,8 +58,8 @@
       "en": "LightCraft has a familiar Lightroom layout. Large RAW exports crashed in the web edition we tested, so we’ve paused Get for now."
     },
     "rev:lightcraft:v.intro": {
-      "h": "3fadd6d8dac1",
-      "en": "LightCraft is a free photo editor for people who want to sort a shoot and adjust color on one computer. **We’ve paused Get because the web edition crashed on large RAW exports**, though our edits survived."
+      "h": "20267da31f2b",
+      "en": "LightCraft is a free editor for sorting and developing a shoot on one computer. Moving from Lightroom puts **color consistency and full-size exports** to the test."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -74,8 +74,8 @@
       "en": "**Your originals stay put.** LightCraft’s makers say the desktop app saves your edits separately on your computer."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "4bcc9c2dc7b6",
-      "en": "**Try exporting before moving a shoot.** Smaller batches worked, but a single high-resolution RAW photo could close the web app without warning."
+      "h": "f4f75632b461",
+      "en": "We’ve paused Get because **large RAW exports crashed the app** without warning. Our edits survived, and smaller batches worked."
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "56a802829521",
@@ -446,8 +446,8 @@
       "en": "Hacker News, 2026"
     },
     "orig:lightroom:plans": {
-      "h": "451ef1dad60b",
-      "en": "Adobe’s US annual plan costs **$11.99 a month** and includes Lightroom, Lightroom Classic and 1 TB of online storage. The phone app is free to download, with paid upgrades. Prices checked in December 2026."
+      "h": "d91560664240",
+      "en": "Adobe’s US annual plan costs **$11.99 a month** and includes Lightroom, Lightroom Classic and 1 TB of online storage.\n\nThe phone app is free to download, with paid upgrades. Prices checked in December 2026."
     },
     "orig:lightroom:guideLink": {
       "h": "ee8612879576",

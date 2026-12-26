@@ -2,8 +2,8 @@
   "slug": "indesign",
   "units": {
     "alt:indesign:lead": {
-      "h": "0b1d66976fa8",
-      "en": "**Try DesignCraft for a familiar way to lay out articles** and Scribus for new print projects. Keep InDesign if a client needs an editable .indd file back."
+      "h": "23e79fa14c12",
+      "en": "A magazine can look perfect as a PDF and still be a headache for the next designer. **Can a free layout app send an editable issue back to InDesign** without moving the text?"
     },
     "alt:indesign:overview": {
       "h": "e7bc34872d30",
@@ -30,8 +30,8 @@
       "en": "**One change reaches every page.** Adobe’s guide shows how to put page numbers on a parent page, so a whole chapter numbers itself."
     },
     "alt:indesign:orig.rev.good[2]": {
-      "h": "977eb3703e4e",
-      "en": "**Handing off to a printer is built in.** Adobe’s guide says the Package command gathers the layout, linked pictures and fonts in one folder."
+      "h": "757da263bdfa",
+      "en": "**Handing off to a printer is built in.** The Package command gathers the layout, linked pictures and fonts in one folder."
     },
     "alt:indesign:orig.rev.bad[0]": {
       "h": "9bc8f8c53e7a",
@@ -134,12 +134,12 @@
       "en": "**Your layouts aren’t locked in.** It’s free, open source, and saves its files as plain text."
     },
     "alt:indesign:app:scribus.rev.good[1]": {
-      "h": "c9a7467c4faf",
-      "en": "**Check the job before it goes to press.** The manual lists preflight checks, PDF/X-1a, PDF/X-3 and PDF/X-4 export, and Collect for Output to gather the layout, pictures and fonts."
+      "h": "6feffa256ffd",
+      "en": "**Check the job before it goes to press.** Scribus offers preflight checks, PDF/X-1a, PDF/X-3 and PDF/X-4 export, and Collect for Output to gather the layout, pictures and fonts."
     },
     "alt:indesign:app:scribus.rev.good[2]": {
-      "h": "c4c8fbb00d62",
-      "en": "**Reuse a layout across a book.** Scribus lists parent pages, text styles, linked frames, tables with merged cells and a table of contents."
+      "h": "bcc1b4efe82e",
+      "en": "**Reuse a layout across a book.** Scribus supports parent pages, text styles, linked frames, tables with merged cells and a table of contents."
     },
     "alt:indesign:app:scribus.rev.bad[0]": {
       "h": "7714d30f5a17",
@@ -202,8 +202,8 @@
       "en": "Can Scribus make an ebook?"
     },
     "alt:indesign:app:scribus.rev.qa[3].a": {
-      "h": "6be36fdfe740",
-      "en": "Scribus lists PDF, PostScript and XPS exports. You’ll need another app to make an EPUB."
+      "h": "23e1610238de",
+      "en": "Scribus exports PDF, PostScript and XPS. You’ll need another app to make an EPUB."
     },
     "alt:indesign:app:scribus.rev.qa[3].sources[0]": {
       "h": "5ef5f1bff04c",
@@ -246,8 +246,8 @@
       "en": "**Text flows between frames.** When we added a line in one frame, the last line moved into the next."
     },
     "alt:indesign:app:designcraft.rev.good[2]": {
-      "h": "91fef491ec41",
-      "en": "**You can make an ebook from the same layout.** Our EPUB had linked chapter headings, and DesignCraft’s guide also lists editable PowerPoint slides."
+      "h": "8f0fe247fdab",
+      "en": "**You can make an ebook from the same layout.** Our EPUB had linked chapter headings, and DesignCraft also supports editable PowerPoint slides."
     },
     "alt:indesign:app:designcraft.rev.bad[0]": {
       "h": "375a2c3f8a02",
@@ -302,8 +302,8 @@
       "en": "Can I send a DesignCraft PDF to a professional printer?"
     },
     "alt:indesign:app:designcraft.rev.qa[1].a": {
-      "h": "36382d7f2976",
-      "en": "Ask your printer which PDF/X standard to use and request a proof before ordering a full run. DesignCraft’s guide says the Commercial Printing preset alone doesn’t select PDF/X-1a or PDF/X-4."
+      "h": "394443c699ea",
+      "en": "Ask your printer which PDF/X standard to use and request a proof before ordering a full run. The Commercial Printing preset alone doesn’t select PDF/X-1a or PDF/X-4."
     },
     "alt:indesign:app:designcraft.rev.qa[1].sources[0]": {
       "h": "f7b8528380d0",
@@ -314,8 +314,8 @@
       "en": "Can I open my old InDesign files on Linux?"
     },
     "alt:indesign:app:designcraft.rev.qa[2].a": {
-      "h": "469a4bd1f907",
-      "en": "DesignCraft’s makers list Linux support and .indd import, but say Linux has had little testing. Keep the original and check a copy page by page."
+      "h": "849720557385",
+      "en": "DesignCraft supports .indd import on Linux, but the Linux version has had little testing. Keep the original and check a copy page by page."
     },
     "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
       "h": "938c2f89ebe5",
@@ -438,12 +438,12 @@
       "en": "How we timed it, and every run"
     },
     "cmp:indesign:gridIntro": {
-      "h": "9e58179ffccb",
-      "en": "All three cover everyday layout work. **Long books, big tables and team reviews are where InDesign pulls ahead.** For .indd files and PDF/X, we checked only DesignCraft’s separate command-line tool."
+      "h": "3311c2f95e7d",
+      "en": "**InDesign pulls ahead on long books, big tables and team reviews.** All three cover everyday layout work.\n\nFor .indd files and PDF/X, we checked only DesignCraft’s separate command-line tool."
     },
     "cmp:indesign:takeaway": {
-      "h": "7a8c2966485e",
-      "en": "**Stay with InDesign if layout is your job.** Magazines, textbooks, catalogs and shared agency files still need the parts the free apps haven’t finished.\n\nChoose Scribus for new print work. Its makers recommend it for production, and its documentation covers all three common printer PDF standards.\n\nChoose DesignCraft to rescue old .indd files or build a simple ebook. It’s still pre-alpha, so don’t make it your daily layout app."
+      "h": "588421388731",
+      "en": "**Keep InDesign if a client needs an editable .indd file back.** Its tools for long books, catalogs and team reviews also make it the safer choice for daily production.\n\nChoose Scribus for new print work. It supports three common PDF/X standards for printers.\n\nTry DesignCraft for a familiar way to lay out articles, make a simple ebook or rescue an old .indd file. It’s still pre-alpha and imported text can go missing, so keep the original."
     },
     "cmp:indesign:method": {
       "h": "7464cacd6a0b",

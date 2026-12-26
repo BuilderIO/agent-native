@@ -2,8 +2,8 @@
   "slug": "final-cut-pro",
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "e76cac21cd15",
-      "en": "Kdenlive, FilmCraft and Shotcut are free editors that can take on new work, but **none of them opened a Final Cut Pro edit intact**. Stay with Final Cut Pro if you rely on the way its timeline keeps clips, titles and music together."
+      "h": "59f3bfd2973d",
+      "en": "Final Cut Pro keeps a shot, its title and its music together as you rearrange a film. Kdenlive, FilmCraft and Shotcut are free, but **what happens to the projects you’ve built that way if you leave?**"
     },
     "alt:final-cut-pro:overview": {
       "h": "6f74fb370da8",
@@ -670,8 +670,8 @@
       "en": "Apple’s Magnetic Timeline keeps connected clips with a shot by default. In the three track-based editors, **check what moves with the shot** before you rearrange a scene. All four document SRT captions, so you can bring a subtitle file even if you change how you edit."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "4f21c94f6ea2",
-      "en": "**Stay with Final Cut Pro if you need to revise existing libraries** or rely on the way connected clips move with a scene. Keep access to a Mac until you’ve checked an entire project in the new editor.\n\nCheck Kdenlive’s multicam tool yourself if you film with several cameras on Windows or Linux. Its manual describes cutting between angles during playback, but we haven’t tried it.\n\nTry FilmCraft on a copy of a short edit if you want to experiment with XML. Its makers call it an alpha, and we haven’t verified a handoff to Final Cut Pro.\n\nChoose Shotcut for a single-camera edit with captions. If you already have captions, Shotcut lists SRT import.\n\nFor automatic captions, its release notes describe a speech model downloader we haven’t tried."
+      "h": "ce0ef3b0bb48",
+      "en": "**Stay with Final Cut Pro if you need to revise existing libraries** or rely on the way connected clips move with a scene. None of the free editors opened a Final Cut Pro edit intact.\n\nKeep access to a Mac until you’ve checked an entire project in the new editor.\n\nCheck Kdenlive’s multicam tool yourself if you film with several cameras on Windows or Linux. Its manual describes cutting between angles during playback, but we haven’t tried it.\n\nTry FilmCraft on a copy of a short edit if you want to experiment with XML. Its makers call it an alpha, and we haven’t verified a handoff to Final Cut Pro.\n\nChoose Shotcut for a single-camera edit with captions. If you already have captions, Shotcut lists SRT import.\n\nFor automatic captions, its release notes describe a speech model downloader we haven’t tried."
     },
     "cmp:final-cut-pro:method": {
       "h": "75add6519a11",

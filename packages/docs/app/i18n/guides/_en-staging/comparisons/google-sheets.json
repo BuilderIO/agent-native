@@ -2,8 +2,8 @@
   "slug": "google-sheets",
   "units": {
     "alt:google-sheets:lead": {
-      "h": "1bfdeca4eef2",
-      "en": "**GridCraft and LibreOffice Calc suit spreadsheets you keep on your own computer.** Stay with Google Sheets for shared budgets, live updates from other files or a team that needs to undo changes."
+      "h": "bf543fae3f5d",
+      "en": "Your team shares a budget that pulls prices from another spreadsheet. If you move it off Google Sheets, **will the numbers still update for everyone**?"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -538,8 +538,8 @@
       "en": "All four handle formulas, sorting and filtering. If you work together, **Google Sheets shows changes as you type.** LibreOffice Calc combines edits when you save a shared file."
     },
     "cmp:google-sheets:takeaway": {
-      "h": "2cbbe36a334f",
-      "en": "Try GridCraft or Calc if you alone manage the file. **Stay with Sheets for shared links, permissions and version history.**"
+      "h": "0d5c5f7fccd2",
+      "en": "Try GridCraft or LibreOffice Calc for a spreadsheet you manage on your own computer. **Stay with Google Sheets for shared links, permissions and version history.**\n\nKeep a shared budget in Sheets if it relies on IMPORTRANGE to update prices or totals from another file."
     },
     "cmp:google-sheets:method": {
       "h": "31dbfa37df12",

@@ -2,8 +2,8 @@
   "slug": "cursor",
   "units": {
     "alt:cursor:lead": {
-      "h": "251a3dc2d2e2",
-      "en": "If you leave Cursor, can you keep your coding agent and the shortcuts you use every day? We compared Cursor, now called Grok Build, with two free, open-source editors, **VS Code (OSS)** and **Zed**."
+      "h": "914d43079785",
+      "en": "If you leave Cursor, **can you keep your coding agent and the shortcuts you use every day?** We compared Cursor, now called Grok Build, with two free, open-source editors, VS Code (OSS) and Zed."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",
@@ -494,8 +494,8 @@
       "en": "Cursor"
     },
     "cmp:cursor:gridIntro": {
-      "h": "44c80848e80e",
-      "en": "**Cursor lets you click part of a page and ask its agent to change it.** Its Tab suggestions are a reason some people stay. **Zed lets you choose an agent** but does less for notebooks and tests. For VS Code (OSS), Get installs code-server 4.150.0 inside Agent-Native. We couldn’t confirm whether it includes Copilot."
+      "h": "01baed81e8a9",
+      "en": "**Cursor lets you click part of a page and ask its agent to change it.** Its Tab suggestions are a reason some people stay.\n\n**Zed lets you choose an agent** but does less for notebooks and tests. For VS Code (OSS), we couldn’t confirm whether it includes Copilot."
     },
     "cmp:cursor:takeaway": {
       "h": "4369f4935b2e",

@@ -42,8 +42,8 @@
       "en": "**Keep AutoCAD if you manage sheets across several drawings.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager and eTransmit for collecting linked files.\n\nScores for DWG, linked tables and linked drawings include CADCraft’s desktop app. The web edition can’t attach linked drawings."
     },
     "rev:cadcraft:takeaway": {
-      "h": "b602a1e806bc",
-      "en": "**Consider CADCraft for personal 2D plans that don’t need to go back to AutoCAD.** Ask for DXF files if you start from someone else’s drawing. Save often and keep a backup.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** CADCraft has gaps in Visual LISP support and can’t import AutoCAD’s binary plot styles."
+      "h": "9ef531d704e2",
+      "en": "**Consider CADCraft for personal 2D plans that don’t need to go back to AutoCAD.** Ask for a DXF to edit and send a PDF if the recipient only needs a printout.\n\nThe early version that Agent-Native installs can’t open DWGs or attach linked drawings. There’s no autosave, so save often and keep a backup.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** CADCraft has gaps in Visual LISP support and can’t import AutoCAD’s binary plot styles."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -54,8 +54,8 @@
       "en": "CADCraft’s free web app suits DXF plans that won’t go back to AutoCAD. Keep AutoCAD if clients need editable drawings back, 3D models or linked sheet sets."
     },
     "rev:cadcraft:v.intro": {
-      "h": "86b99370ba87",
-      "en": "**CADCraft is a free, open-source drafting app for making 2D plans you can share as DXF or PDF.** The early web edition that Agent-Native installs lacks DWG support, linked drawings and autosave, so keep AutoCAD for client work that depends on them."
+      "h": "659d6e85bae3",
+      "en": "CADCraft is a free app for drawing 2D plans. If a client sends you a drawing to revise, **can you send it back in a format they can still edit?**"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",

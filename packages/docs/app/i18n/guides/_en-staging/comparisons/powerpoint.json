@@ -2,8 +2,8 @@
   "slug": "powerpoint",
   "units": {
     "alt:powerpoint:lead": {
-      "h": "21221a6672c1",
-      "en": "Try DeckCraft to update an existing PowerPoint talk, Google Slides to edit with a team or Open Slide to draft a new deck with a coding agent. **Keep PowerPoint if your presentation depends on video or complex animation.**"
+      "h": "b73153c11997",
+      "en": "Your next talk starts with last year’s PowerPoint deck. Before switching editors, you need to know **which videos and animations will still play**."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -534,8 +534,8 @@
       "en": "DeckCraft keeps the familiar PowerPoint tools, while Google Slides lets the team work in one file. Google’s feature ratings come from its help pages.\n\n**Open Slide has no PowerPoint importer.** Start with a blank deck or slides your coding agent writes as code."
     },
     "cmp:powerpoint:takeaway": {
-      "h": "7537bcda038d",
-      "en": "Stay with PowerPoint if you depend on video. For occasional talks, try the free web version first.\n\n**Choose DeckCraft for existing presentations you edit on your own computer.** Rehearse first because some slides lost symbols or changed layout.\n\nChoose Google Slides for a shared draft. Check embedded charts and video before you switch.\n\nChoose Open Slide for a new talk if you already use a coding agent and don’t need to import old slides."
+      "h": "c85396617e66",
+      "en": "Stay with PowerPoint if you depend on video or complex animations. For occasional talks, try the free web version first.\n\n**Choose DeckCraft for existing presentations you edit on your own computer.** Rehearse first because some slides lost symbols or changed layout.\n\nChoose Google Slides for a shared draft. Check embedded charts and video before you switch.\n\nChoose Open Slide for a new talk if you already use a coding agent and don’t need to import old slides."
     },
     "cmp:powerpoint:method": {
       "h": "78e6fe759111",

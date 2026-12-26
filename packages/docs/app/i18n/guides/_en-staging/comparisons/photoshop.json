@@ -2,8 +2,8 @@
   "slug": "photoshop",
   "units": {
     "alt:photoshop:lead": {
-      "h": "71ded0d30a51",
-      "en": "**Choose PhotoCraft for familiar layers and shortcuts**, Compositor for quick Mac edits or GIMP for filters and scripting. Keep Photoshop when a client needs every part of a PSD to stay editable."
+      "h": "0a3645beb1e9",
+      "en": "Your client wants one word changed on a poster. **Will the type, effects and layers still be editable** when you send the PSD back to Photoshop?"
     },
     "alt:photoshop:overview": {
       "h": "18b1729dff6a",
@@ -134,8 +134,8 @@
       "en": "**A teammate can carry on in Photoshop.** We changed the city name on a poster and saved a PSD, and Photoshop could still edit the text with its font, size and spacing intact."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
-      "h": "fa2bfb2dc3cc",
-      "en": "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and its documentation says it works offline."
+      "h": "1a3d5d3bf6d5",
+      "en": "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and works offline."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
       "h": "fa95b2fcfc25",
@@ -194,8 +194,8 @@
       "en": "Can I bring my Photoshop brushes to PhotoCraft?"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "8dedd8f710ef",
-      "en": "PhotoCraft’s documentation says you can load an ABR file with Import Brushes in the Brushes panel. We haven’t compared the strokes, so try your favorites first."
+      "h": "0941e0bed831",
+      "en": "You can load an ABR file with Import Brushes in the Brushes panel. We haven’t compared the strokes, so try your favorites first."
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",
@@ -262,8 +262,8 @@
       "en": "Compositor is free, and one person maintains it."
     },
     "alt:photoshop:app:compositor.rev.good[0]": {
-      "h": "bd5ced333a7f",
-      "en": "**Fewer panels leave room for the picture.** Compositor says many Photoshop shortcuts carry over and ⌘F finds tools and commands by name."
+      "h": "dc762a0ab207",
+      "en": "**Fewer panels leave room for the picture.** Many Photoshop shortcuts carry over and ⌘F finds tools and commands by name."
     },
     "alt:photoshop:app:compositor.rev.good[1]": {
       "h": "847840362146",
@@ -430,8 +430,8 @@
       "en": "PhotoCraft picture: the web edition."
     },
     "orig:photoshop:plans": {
-      "h": "f62b7c325b25",
-      "en": "Adobe’s Photography plan includes Photoshop and Lightroom for $19.99 a month on an annual US plan, billed monthly. If you keep that plan for Lightroom, switching editors saves you nothing. Prices checked in December 2026."
+      "h": "873860921376",
+      "en": "Switching editors **saves you nothing** if you keep Adobe’s Photography plan for Lightroom. The US plan includes Photoshop and Lightroom for $19.99 a month, billed monthly with an annual commitment.\n\nPrices checked in December 2026."
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",

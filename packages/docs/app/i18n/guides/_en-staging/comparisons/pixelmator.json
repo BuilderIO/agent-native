@@ -2,8 +2,8 @@
   "slug": "pixelmator",
   "units": {
     "alt:pixelmator:lead": {
-      "h": "5f15ecf3ae2c",
-      "en": "**Choose Compositor for quick photo edits on a recent Mac** or PhotoCraft for posters with editable text. Keep Pixelmator Pro if you need to reopen its projects."
+      "h": "ce96010c52a3",
+      "en": "A free editor might cover your next poster or photo retouch. **What happens to the projects you’ve already saved in Pixelmator Pro?**"
     },
     "alt:pixelmator:overview": {
       "h": "c22116e08e81",
@@ -130,8 +130,8 @@
       "en": "Compositor is **the closest of the two to a simple Mac app**. The options above the canvas change with the tool, so there are few panels to hunt through."
     },
     "alt:pixelmator:app:compositor.good": {
-      "h": "968ce8bbbdd3",
-      "en": "Compositor says its projects keep text and images editable alongside masks and color adjustments. It also lists background removal, Warp and RAW controls."
+      "h": "af6fa8848bc7",
+      "en": "Compositor projects keep text and images editable alongside masks and color adjustments. You also get background removal, Warp and RAW controls."
     },
     "alt:pixelmator:app:compositor.bad": {
       "h": "83711303f1a5",
@@ -154,12 +154,12 @@
       "en": "**There's little to learn.** The options above the canvas change with the tool, so you aren't digging through panels."
     },
     "alt:pixelmator:app:compositor.rev.good[1]": {
-      "h": "f4565069fc9f",
-      "en": "**You can bend a layer for free.** Compositor’s guide lists Warp."
+      "h": "b203936b491e",
+      "en": "Use Warp to **bend a layer for free**."
     },
     "alt:pixelmator:app:compositor.rev.good[2]": {
-      "h": "133a4ddf8e87",
-      "en": "**RAW photos have their own controls.** Its maker says you can adjust light and color before the photo goes into your design."
+      "h": "699683f56f4c",
+      "en": "**RAW photos have their own controls.** You can adjust light and color before the photo goes into your design."
     },
     "alt:pixelmator:app:compositor.rev.bad[0]": {
       "h": "8d51d9aabeb3",
@@ -170,8 +170,8 @@
       "en": "**Check colors and line endings in Photoshop files.** A nebula turned yellow, and we had to widen a text box to see the last letter of a word."
     },
     "alt:pixelmator:app:compositor.rev.bad[2]": {
-      "h": "9096b482c59e",
-      "en": "**Logo work is limited.** Compositor’s guide lists rectangles, ellipses and lines, but no pen tool for drawing your own shapes."
+      "h": "4cb9823d00cd",
+      "en": "**Logo work is limited.** Compositor offers rectangles, ellipses and lines, but we couldn’t confirm a pen tool for custom shapes."
     },
     "alt:pixelmator:app:compositor.rev.q[0].text": {
       "h": "946d81c4af0e",
@@ -242,8 +242,8 @@
       "en": "In **PhotoCraft’s Mac app**, we changed the city name on a poster and saved a PSD. The text was still editable in Photoshop."
     },
     "alt:pixelmator:app:photocraft.good": {
-      "h": "f0471f13dee2",
-      "en": "PhotoCraft’s documentation describes how to edit in CMYK for print and run recorded steps over a folder of images. **It also lists a pen tool for logos and a version for older Intel Macs.**"
+      "h": "51d6ad701494",
+      "en": "PhotoCraft can edit in CMYK for print and run recorded steps over a folder of images. It also has a pen tool for logos and **runs on older Intel Macs**."
     },
     "alt:pixelmator:app:photocraft.bad": {
       "h": "0a2bfcad98d6",
@@ -270,8 +270,8 @@
       "en": "**You can send editable type back to Photoshop.** We changed a city name in PhotoCraft and could still edit it in the PSD in Photoshop."
     },
     "alt:pixelmator:app:photocraft.rev.good[1]": {
-      "h": "63dd3184739e",
-      "en": "**Its documentation covers CMYK printing and recording steps to run on a folder.** Some Photoshop actions won’t load fully."
+      "h": "577895e58689",
+      "en": "You can **edit in CMYK for print** and record steps to run on a folder. Some Photoshop actions won’t load fully."
     },
     "alt:pixelmator:app:photocraft.rev.good[2]": {
       "h": "78f85ac9bd91",
@@ -410,8 +410,8 @@
       "en": "The black-and-white and brightness clips show PhotoCraft’s web edition."
     },
     "orig:pixelmator:plans": {
-      "h": "e23a90434a7e",
-      "en": "Pixelmator Pro costs $49.99 once for the Mac, or comes with Apple Creator Studio for $12.99 a month or $129 a year. They are two separate apps. Apple released version 3.8 of the one-time Mac app in April 2026. We tested the subscription app, version 5.0. Apple Creator Studio includes the Warp tool. US prices checked in December 2026."
+      "h": "ef4aa840f60f",
+      "en": "You can **buy Pixelmator Pro for Mac once for $49.99** or subscribe to Apple Creator Studio for $12.99 a month or $129 a year. The subscription app includes Warp.\n\nApple released version 3.8 of the pay-once Mac app in April 2026. We tested version 5.0 of the subscription app.\n\nUS prices checked in December 2026."
     },
     "orig:pixelmator:guideLink": {
       "h": "272bc10d70d7",
@@ -494,12 +494,12 @@
       "en": "A mouse or pen that sends more positions may draw smoother curves."
     },
     "cmp:pixelmator:gridIntro": {
-      "h": "2d928867283c",
-      "en": "All three cover the everyday jobs: layers, masks, text, color changes and saving a PNG. **Only Pixelmator Pro has ready-made templates** and, in the subscription version, AI enlarging. PhotoCraft edits CMYK files directly and is the only one here with official Windows and Linux versions."
+      "h": "8712b70f97a7",
+      "en": "**Only Pixelmator Pro has ready-made templates** and, in the subscription version, AI enlarging. All three handle layers, masks, text, color changes and PNG export.\n\nPhotoCraft edits CMYK files directly and is the only one here with official Windows and Linux versions."
     },
     "cmp:pixelmator:takeaway": {
-      "h": "479f7e7fa227",
-      "en": "**Keep Pixelmator Pro if you already own it** and it does the job. You paid once, and neither free app has its ready-made templates. If you only want it for Warp, Compositor and PhotoCraft both list a free version.\n\nPick Compositor for simple posters, covers and touch-ups. It has fewer panels to learn than PhotoCraft, but you need an Apple silicon Mac with macOS 26 or later. Keep the Compositor project, because text turns into pixels when you save a PSD.\n\nPick PhotoCraft if you trade Photoshop files or also use Windows or Linux. On a poster we edited in PhotoCraft’s Mac app, the new text stayed editable in Photoshop. Check cutouts closely, too. The Mac app left background around an owl’s feathers. It's still early alpha, so keep backups."
+      "h": "1d92ad8d4217",
+      "en": "**Keep Pixelmator Pro to reopen your projects.** Neither free editor opened our PXD files or offers Pixelmator Pro’s ready-made templates.\n\nIf you already paid once and the app does what you need, keep it. For Warp alone, both free apps offer an alternative.\n\nPick Compositor for quick touch-ups, posters and covers on an Apple silicon Mac with macOS 26 or later. It has fewer panels to learn, but keep the original project because text turns into pixels in a PSD.\n\nPick PhotoCraft if you trade Photoshop files or also use Windows or Linux. On a poster we edited in PhotoCraft’s Mac app, the new text stayed editable in Photoshop.\n\nCheck cutouts closely because the Mac app left background around an owl’s feathers. PhotoCraft is still in early alpha, so keep backups."
     },
     "cmp:pixelmator:method": {
       "h": "be909e1bc326",

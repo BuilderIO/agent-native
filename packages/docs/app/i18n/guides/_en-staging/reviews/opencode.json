@@ -10,8 +10,8 @@
       "en": "December 2026 · OpenCode 2.6.7 and Claude Code 2.1.355 · Terminal and desktop"
     },
     "rev:opencode:intro": {
-      "h": "31f86f8759a2",
-      "en": "OpenCode is a free, open-source coding agent for people who want to choose their model job by job, local or hosted, in the terminal or on the desktop. The main reason to pause is the setup you own: project instructions, permissions and any computer it runs on are yours to look after, unlike jobs Anthropic hosts for Claude Code."
+      "h": "f75ac8fac26b",
+      "en": "OpenCode is a free coding agent that lets you bring your own AI provider, local or hosted. **What do you gain by choosing the model yourself, and what setup lands on you?**"
     },
     "rev:opencode:choice": {
       "h": "23c8f5e61967",
@@ -42,8 +42,8 @@
       "en": "Features: can OpenCode replace Claude Code?"
     },
     "rev:opencode:tradeoff": {
-      "h": "2dc5cc26933f",
-      "en": "Both makers document project instructions, permissions, skills and helper agents. **The biggest difference for overnight work is who keeps a computer running.** Anthropic hosts Claude Code’s cloud schedules.\n\nIts desktop schedules and /loop need your computer on. OpenCode’s server can run elsewhere if you give it access to the project."
+      "h": "d94f1c48304e",
+      "en": "Both makers document project instructions, permissions, skills and helper agents. **The biggest difference for overnight work is who keeps a computer running.** Anthropic hosts Claude Code’s cloud schedules.\n\nIts desktop schedules and /loop need your computer on. OpenCode’s server can run elsewhere if you give it access to the project. With OpenCode, your project instructions, permissions and the computer it runs on are yours to look after."
     },
     "rev:opencode:takeaway": {
       "h": "f9e16d4f18f9",

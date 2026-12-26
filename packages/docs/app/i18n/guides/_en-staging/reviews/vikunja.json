@@ -58,8 +58,8 @@
       "en": "Vikunja is an open-source to-do app you run on your own server or pay to have hosted, with shared projects as a list, board, table or timeline. Its phone apps aren’t finished, and repeating dates are simpler than Todoist’s."
     },
     "rev:vikunja:v.intro": {
-      "h": "d67e62586ff2",
-      "en": "Vikunja lets a team share unlimited projects and tasks for free on its own server. **Someone has to run, update and back up that server, or you can pay €10 a month to have it hosted for a household.**"
+      "h": "293f10322b51",
+      "en": "Vikunja lets a team share unlimited projects and tasks for free on its own server. Before you move your deadlines there, decide **who on your team looks after that server**."
     },
     "rev:vikunja:v.good[0]": {
       "h": "15605d145e68",

@@ -38,8 +38,8 @@
       "en": "Features: can Zed replace VS Code?"
     },
     "rev:zed:tradeoff": {
-      "h": "7b161fd03700",
-      "en": "**Zed covers everyday editing, Git and debugging, but VS Code goes further for some projects.** VS Code can open a project in a container, for example, while Zed’s support is still in development. Zed’s guide describes running agents on your computer or one you connect to."
+      "h": "afa9629a789c",
+      "en": "**Zed covers everyday editing, Git and debugging, but VS Code goes further for some projects.** VS Code can open a project in a container, for example, while Zed’s support is still in development. Zed’s guide describes running agents on your computer or one you connect to. Zed has its own extension catalog, so expect to rebuild part of a VS Code or Cursor setup."
     },
     "rev:zed:takeaway": {
       "h": "93970d015969",
@@ -54,8 +54,8 @@
       "en": "Zed is a free, open-source code editor that runs the AI agent you choose, or none at all. You don’t need an account to edit.\n\nZed has its own extension catalog, so check for tools you depend on before switching."
     },
     "rev:zed:v.intro": {
-      "h": "15b6d36ba714",
-      "en": "**Zed is worth trying if you often fix several files at once or want to choose your own AI agent.** Expect to rebuild part of your VS Code or Cursor setup. Zed has its own extension catalog, so check for tools you depend on before switching.\n\nIts tools for notebooks and difficult merge conflicts are basic."
+      "h": "d99425d38514",
+      "en": "Zed is a free, open-source editor built for speed, with its own debuggers and your choice of AI agent. **Can it replace the VS Code or Cursor setup your hands already know?**"
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",

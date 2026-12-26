@@ -2,8 +2,8 @@
   "slug": "after-effects",
   "units": {
     "alt:after-effects:lead": {
-      "h": "8b3084162872",
-      "en": "**After Effects is still the app to keep if clients send you project files or your look depends on plug-ins.** For titles and graphics you make for yourself, EffectCraft offers a familiar timeline for free, and HyperFrames builds videos from web pages that an AI agent can write."
+      "h": "fe81662a6e6b",
+      "en": "After Effects keeps charging you between jobs. EffectCraft and HyperFrames are free and work in completely different ways. **Your old projects, your plug-ins and years of habit** may not all come with you."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -378,8 +378,8 @@
       "en": "A chart of daylight hours in After Effects with the Graph Editor open below it"
     },
     "cmp:after-effects:takeaway": {
-      "h": "9672002e3dc2",
-      "en": "Choose EffectCraft if you make titles, lower thirds and layered graphics for your own channel or company, and you’re tired of paying monthly for it. Start with something new and leave a deadline project where it is.\n\nChoose HyperFrames if you make the same video over and over with new words or numbers, or you already work with a coding agent.\n\n**Stay with After Effects if clients send you .aep files, your look depends on paid plug-ins**, or a late delivery costs more than the subscription."
+      "h": "d3324abb628c",
+      "en": "Choose EffectCraft if you make titles, lower thirds and layered graphics for your own channel or company, and you’re tired of paying monthly for it. Start with something new and leave a deadline project where it is.\n\nChoose HyperFrames if you make the same video over and over with new words or numbers, or you already work with a coding agent.\n\n**Stay with After Effects if clients send you .aep files, your look depends on paid plug-ins**, or a late delivery costs more than the subscription. Neither free app runs After Effects plug-ins or can be trusted to finish a client’s project."
     },
     "cmp:after-effects:method": {
       "h": "deb5dfa95cbe",

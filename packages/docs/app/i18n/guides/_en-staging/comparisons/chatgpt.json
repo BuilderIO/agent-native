@@ -2,12 +2,12 @@
   "slug": "chatgpt",
   "units": {
     "alt:chatgpt:lead": {
-      "h": "c90db42ad74f",
-      "en": "ChatGPT comes with a model ready to answer your first question. Open WebUI covers nearly everything in our table, with **a server to set up and a model to connect**.\n\nJan is a normal desktop app you download and open, with a model that runs on your own computer."
+      "h": "1969fc855654",
+      "en": "ChatGPT comes with a model ready to answer your first question. With Jan or Open WebUI you pick the model yourself, and **your own computer may have to do the thinking**."
     },
     "alt:chatgpt:overview": {
-      "h": "86dbb8a12792",
-      "en": "OpenAI lists web search and image generation among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can compare two models’ answers side by side.\n\nJan’s projects let every chat in them ask about the same files."
+      "h": "e7de0c28406c",
+      "en": "OpenAI lists web search and image generation among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can compare two models’ answers side by side. It needs a server to run on and a model connected first.\n\nJan’s projects let every chat in them ask about the same files."
     },
     "alt:chatgpt:orig.intro": {
       "h": "233c135c4c90",

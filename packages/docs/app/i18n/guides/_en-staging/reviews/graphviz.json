@@ -42,8 +42,8 @@
       "en": "**Automatic layout gets you further with a route map than with a floor plan.** Graphviz Online can group connected cities. For precise placement of walls and doors, OmniGraffle offers rulers, layers and several canvases in one file."
     },
     "rev:graphviz:takeaway": {
-      "h": "2adce331885b",
-      "en": "**Use Graphviz Online when you already have a list of connections** in a spreadsheet or a script. Keep the DOT text alongside the picture so you can update it. **Stay with OmniGraffle for floor plans, wireframes and diagrams where every line needs to sit in a particular place.**"
+      "h": "006542b41739",
+      "en": "**Use Graphviz Online when you already have a list of connections** in a spreadsheet or a script. Keep the DOT text alongside the picture so you can update it.\n\nYou can’t drag a line clear of a label. **Stay with OmniGraffle for floor plans, wireframes and diagrams where every line needs to sit in a particular place.**"
     },
     "rev:graphviz:feedback": {
       "h": "f2a55cc69d63",
@@ -54,8 +54,8 @@
       "en": "Graphviz Online is a free page that arranges a map of connections from a typed list. Floor plans, wireframes and hand-placed labels are where OmniGraffle differs."
     },
     "rev:graphviz:v.intro": {
-      "h": "10ddc40a6570",
-      "en": "**Choose Graphviz Online when you have a list of connections and want the app to arrange them for you.** If a line crosses a label, you can’t drag it clear."
+      "h": "69ffd56af7f8",
+      "en": "Give Graphviz Online a list of connections and it draws the network for you. The tricky part is **keeping every route readable** as the lines multiply."
     },
     "rev:graphviz:v.good[0]": {
       "h": "4edb9a14ccd3",

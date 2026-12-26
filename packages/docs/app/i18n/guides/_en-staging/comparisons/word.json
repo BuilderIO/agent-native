@@ -2,8 +2,8 @@
   "slug": "word",
   "units": {
     "alt:word:lead": {
-      "h": "1091df78d980",
-      "en": "**LibreOffice Writer suits long reports**, while WordCraft puts familiar Word tools within easy reach. Try ONLYOFFICE for shared drafts or GenOffice Docs for AI editing, but keep Word if a contract depends on exact page breaks or Word macros."
+      "h": "9cb228a06d17",
+      "en": "A colleague asks you to check a clause on page 12 of a contract. If you open it in a free alternative to Word, **will page 12 still mean the same thing to both of you**?"
     },
     "alt:word:overview": {
       "h": "c34e8b659a8e",
@@ -802,8 +802,8 @@
       "en": "**ONLYOFFICE supports live editing through a shared service.** WordCraft lets reviewers exchange files and track changes."
     },
     "cmp:word:takeaway": {
-      "h": "5e551bb7de48",
-      "en": "For documents of your own, start with LibreOffice Writer. For a familiar layout, try WordCraft and ONLYOFFICE side by side. **Stay with Word if other people edit your documents every day**, if you depend on macros, or if a page number in the wrong place has consequences."
+      "h": "ad84062736bc",
+      "en": "For long reports, start with LibreOffice Writer. Try WordCraft or ONLYOFFICE for a familiar layout.\n\nONLYOFFICE can handle shared drafts through a connected service. GenOffice Docs lets an AI assistant edit your draft.\n\n**Stay with Word if other people edit your documents every day**, if you run Word macros or if a contract depends on exact page breaks."
     },
     "cmp:word:method": {
       "h": "d6d9cbc55aea",

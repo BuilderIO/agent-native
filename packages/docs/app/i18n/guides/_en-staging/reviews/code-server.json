@@ -38,8 +38,8 @@
       "en": "Features: can VS Code (OSS) replace VS Code?"
     },
     "rev:code-server:tradeoff": {
-      "h": "41059ce24e43",
-      "en": "**Start with the extensions you use every day.** If you work in a container, you’ll need to set it up yourself and run code-server inside it.\n\nOpen VSX didn’t list Microsoft’s Dev Containers extension. If you just want to edit from a browser now and then, Microsoft offers a web version too."
+      "h": "2e21fb1e0069",
+      "en": "**Start with the extensions you use every day.** If you work in a container, you’ll need to set it up yourself and run code-server inside it.\n\nOpen VSX didn’t list Microsoft’s Dev Containers extension. If you just want to edit from a browser now and then, Microsoft offers a web version too. Open VSX is missing some popular Microsoft extensions, including Pylance and Live Share, so check yours first."
     },
     "rev:code-server:takeaway": {
       "h": "6637d5c39cb8",
@@ -54,8 +54,8 @@
       "en": "VS Code (OSS) opens your existing projects inside Agent-Native, but its extension catalog is missing some of Microsoft’s most popular tools."
     },
     "rev:code-server:v.intro": {
-      "h": "63644eccec01",
-      "en": "**Your code is easy to move. Your tools may be harder to replace.** Both editors open the same folders and Git repositories.\n\nVS Code (OSS) lets you change the layout with mods, but it gets extensions from Open VSX instead of Microsoft’s Marketplace."
+      "h": "f600cf9e2f69",
+      "en": "VS Code (OSS) is the open-source editor behind VS Code, with the same editor, your projects and your Git repositories. **Will your extensions and setup feel at home there?**"
     },
     "rev:code-server:v.good[0]": {
       "h": "826225407806",

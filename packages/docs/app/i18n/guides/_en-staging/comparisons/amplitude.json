@@ -2,8 +2,8 @@
   "slug": "amplitude",
   "units": {
     "alt:amplitude:lead": {
-      "h": "660792e3217e",
-      "en": "Amplitude’s free plan covers twice as many events as **PostHog’s**, and Umami charges nothing when you run it yourself. When signups drop, which one helps you find out whether a bug got in the way?"
+      "h": "cc6a070dcde5",
+      "en": "Amplitude’s free plan covers twice as many events as PostHog’s, and Umami charges nothing when you run it yourself. When signups drop, **which one helps you find out whether a bug got in the way?**"
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",

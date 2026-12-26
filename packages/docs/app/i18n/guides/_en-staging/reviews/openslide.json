@@ -42,8 +42,8 @@
       "en": "**Choose the handoff before you start.** A developer can work on Open Slide’s source files with a coding agent, while someone expecting to revise an existing PowerPoint deck needs PowerPoint or another app that opens it.\n\nOpen Slide’s guide describes transitions and a presenter view. In the terminal edition, comments give your agent instructions, so they don’t work like PowerPoint review threads."
     },
     "rev:openslide:takeaway": {
-      "h": "8212355fc38a",
-      "en": "**Choose the Agent-Native version** to start from a sample deck and make changes yourself. **Choose the terminal version** to have Claude Code or Codex write a first draft.\n\nKeep PowerPoint if most of your work starts with a PPTX file."
+      "h": "c9a4f93dcbf5",
+      "en": "**Choose the Agent-Native version** to start from a sample deck and make changes yourself. **Choose the terminal version** to have Claude Code or Codex write a first draft.\n\nKeep PowerPoint if most of your work starts with a PPTX file. Open Slide can export editable text, but users report lost animations and tables that are hard to edit."
     },
     "rev:openslide:feedback": {
       "h": "16c5757702c5",
@@ -54,8 +54,8 @@
       "en": "Open Slide builds new widescreen decks either by hand in Agent-Native or via Claude Code and Codex in a terminal, without importing existing PowerPoint (.pptx) files."
     },
     "rev:openslide:v.intro": {
-      "h": "e508c0917208",
-      "en": "**Open Slide is a free presentation editor for people building a new widescreen talk.** You can design slides by hand or draft them with a coding agent, but you’ll need another editor for existing PowerPoint decks."
+      "h": "c193c221e6c6",
+      "en": "Open Slide is a free presentation editor that lets you build a talk by hand or with a coding agent. **How much can a colleague edit in PowerPoint** when you send the slides over?"
     },
     "rev:openslide:v.good[0]": {
       "h": "6a84707135b5",

@@ -42,16 +42,16 @@
       "en": "**Helio can repeat a passage while you work on it.** Live lets you launch different groups of clips as you play.\n\nIf you’re trying a new ending at your desk, Helio’s version history lets you keep the old one too."
     },
     "rev:helio:takeaway": {
-      "h": "ba8398bee3e3",
-      "en": "**Choose Helio if you think in melodies and chords and want somewhere quiet to work them out**, if you use Linux, or if you’re curious about scales you’ve never played in. It’s free, so it costs nothing to use it beside Ableton Live.\n\n**Stay with Ableton Live for audio recording, live performance or mixing.** If you want beats and built-in sounds without paying, openDAW is the better free choice."
+      "h": "077e7589e80a",
+      "en": "**Choose Helio if you think in melodies and chords and want somewhere quiet to work them out**, if you use Linux, or if you’re curious about scales you’ve never played in. You’ll need another app to record vocals or guitar and mix the song.\n\nIt’s free, so it costs nothing to use it beside Ableton Live.\n\n**Stay with Ableton Live for audio recording, live performance or mixing.** If you want beats and built-in sounds without paying, openDAW is the better free choice."
     },
     "rev:helio:desc": {
       "h": "2bed4b41d73a",
       "en": "Helio is a free app for writing melodies and chords on one shared note grid. Recording voices or guitar and mixing happen in another app."
     },
     "rev:helio:v.intro": {
-      "h": "7b65e3406fae",
-      "en": "Helio is a free app for writing melodies and chords, with every part on one grid. **It’s a good choice if you work out the tune first**, or want help staying in a scale you don’t know.\n\nIt’s more a composer’s notebook than a studio. You’ll need another app to record vocals or guitar and mix the song."
+      "h": "7c1b26934dd9",
+      "en": "Helio is a free app for writing melodies and chords, with every part on one grid. It does much less than Ableton Live. **Would that help you finish the tune, or leave you stuck halfway through the song?**"
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",

@@ -42,16 +42,16 @@
       "en": "**You can write for a full orchestra and export the players’ parts for free.** The free Sibelius stops at eight staves.\n\nThe advantage of Sibelius Ultimate comes at print time. It can place page breaks at rests.\n\nIn MuseScore Studio the Check page turns mod shows you where to look, and you move the breaks yourself."
     },
     "rev:musescore:takeaway": {
-      "h": "18a5de9c5364",
-      "en": "**Choose MuseScore Studio if you teach, arrange for a school, church or community group, or are starting something new.** You’ll have everything you need to hand out parts.\n\n**Stay with Sibelius if a publisher or copyist expects Sibelius files**, if you rely on its automatic page layout, or if a concert is close and the parts are already on the stands. With a shelf of old scores, keep both for a while and move each piece when you next need it."
+      "h": "d3c7aa3022ff",
+      "en": "**Choose MuseScore Studio if you teach, arrange for a school, church or community group, or are starting something new.** Linked parts and printing cost nothing at any size.\n\nTo bring a Sibelius score across, you’ll need a MusicXML export from a paid Sibelius edition.\n\n**Stay with Sibelius if a publisher or copyist expects Sibelius files**, if you rely on its automatic page layout, or if a concert is close and the parts are already on the stands. With a shelf of old scores, keep both for a while and move each piece when you next need it."
     },
     "rev:musescore:desc": {
       "h": "32b526e76d3f",
       "en": "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See how to move a Sibelius score and what to check before printing."
     },
     "rev:musescore:v.intro": {
-      "h": "1cbc403b71aa",
-      "en": "MuseScore Studio is a free app for writing sheet music, from a song to a full orchestral score. **It’s a good choice if you teach, arrange or write for a group**, because linked parts and printing cost nothing at any size.\n\nStay with Sibelius if a publisher expects its files or you need page turns placed for you. To bring a Sibelius score across, you’ll need a MusicXML export from a paid edition."
+      "h": "0aa5b2cf345e",
+      "en": "MuseScore Studio is a free app for writing sheet music, from a single song to a full orchestral score. Before you leave Sibelius, find out **what would happen to your old scores and to the page turns your players rely on**."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",

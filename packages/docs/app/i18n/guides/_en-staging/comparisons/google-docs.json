@@ -2,8 +2,8 @@
   "slug": "google-docs",
   "units": {
     "alt:google-docs:lead": {
-      "h": "910c51e6fde2",
-      "en": "**Keep Google Docs if you rely on sharing a link and editing a draft together.** ONLYOFFICE can do that with a connected service, while LibreOffice Writer and WordCraft give solo writers more control over the printed page."
+      "h": "8e7336e4a8bd",
+      "en": "A report can start as a shared draft and end as a carefully laid out PDF. Which free editors let you **write together and still control the printed page**?"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -718,8 +718,8 @@
       "en": "For a shared draft, **ONLYOFFICE needs a connected service for live editing**. In WordCraft, reviewers take turns editing copies."
     },
     "cmp:google-docs:takeaway": {
-      "h": "30e0d6344036",
-      "en": "**Stay with Google Docs for daily collaboration.** Try ONLYOFFICE if your team can connect it to a shared service.\n\nFor solo work, choose Writer for long reports or WordCraft for Word-style pages. GenOffice Docs adds an AI assistant, but check that reviewers can see your edits."
+      "h": "cc7e845f6c69",
+      "en": "**Stay with Google Docs for daily collaboration.** Try ONLYOFFICE if your team can connect it to a shared service.\n\nFor more control over the printed page, try LibreOffice Writer for long reports or WordCraft for familiar Word tools. GenOffice Docs adds an AI assistant, but check that reviewers can see your edits."
     },
     "cmp:google-docs:method": {
       "h": "f127fa925495",
