@@ -1,3 +1,4 @@
+import { linuxCadPerformance } from "../autocad-performance";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -53,6 +54,8 @@ export const librecad: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes. Our saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
+  performance: linuxCadPerformance.summary,
+  performanceText: linuxCadPerformance,
   compatibility: {
     heading: "Opening and returning AutoCAD drawings",
     table: {

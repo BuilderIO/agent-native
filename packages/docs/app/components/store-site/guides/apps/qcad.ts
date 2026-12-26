@@ -1,3 +1,4 @@
+import { linuxCadPerformance } from "../autocad-performance";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -55,6 +56,8 @@ export const qcad: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**The free edition covers a single drawing best.** You can trim edges, hatch a ring and rotate copies around a center. QCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy. Many of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
+  performance: linuxCadPerformance.summary,
+  performanceText: linuxCadPerformance,
   compatibility: {
     heading: "Can I send an edited drawing back to AutoCAD?",
     table: {

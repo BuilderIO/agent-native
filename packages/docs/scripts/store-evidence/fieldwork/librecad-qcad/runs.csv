@@ -1,0 +1,28 @@
+app,task,round,ms
+LibreCAD,"Open the whole 300,000-object drawing",1,4942.715423
+LibreCAD,"Open the whole 300,000-object drawing",2,5023.487688
+LibreCAD,"Open the whole 300,000-object drawing",3,4929.171833
+LibreCAD,"Fit the drawing on screen four times",1,3989.327852
+LibreCAD,"Fit the drawing on screen four times",2,4166.920727
+LibreCAD,"Fit the drawing on screen four times",3,3937.823960
+LibreCAD,"Move all 300,000 objects",1,4431.681916
+LibreCAD,"Move all 300,000 objects",2,4716.687775
+LibreCAD,"Move all 300,000 objects",3,4362.254382
+CADCraft,"Open the whole 300,000-object drawing",1,3426.352301
+CADCraft,"Open the whole 300,000-object drawing",2,3453.178388
+CADCraft,"Open the whole 300,000-object drawing",3,3425.957592
+CADCraft,"Fit the drawing on screen four times",1,1615.899111
+CADCraft,"Fit the drawing on screen four times",2,1566.309743
+CADCraft,"Fit the drawing on screen four times",3,1558.039777
+CADCraft,"Move all 300,000 objects",1,7067.834033
+CADCraft,"Move all 300,000 objects",2,7020.242051
+CADCraft,"Move all 300,000 objects",3,6964.174625
+QCAD Community,"Open the whole 300,000-object drawing",1,25789.786973
+QCAD Community,"Open the whole 300,000-object drawing",2,25564.115663
+QCAD Community,"Open the whole 300,000-object drawing",3,26226.223457
+QCAD Community,"Fit the drawing on screen four times",1,2130.804068
+QCAD Community,"Fit the drawing on screen four times",2,2103.287771
+QCAD Community,"Fit the drawing on screen four times",3,2078.403157
+QCAD Community,"Move all 300,000 objects",1,116778.522052
+QCAD Community,"Move all 300,000 objects",2,112981.555591
+QCAD Community,"Move all 300,000 objects",3,115825.311855

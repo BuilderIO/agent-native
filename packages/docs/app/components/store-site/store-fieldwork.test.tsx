@@ -441,8 +441,8 @@ it("grades the four timed word processors on Word and leaves GenOffice Docs ungr
   expect(speed("GenOffice Docs")).toBeNull();
 });
 
-// oracle-change: AutoCAD and CADCraft completed the December 25 test. LibreCAD and QCAD weren’t in it.
-it("grades AutoCAD and CADCraft on one heavy drawing and leaves LibreCAD and QCAD ungraded", () => {
+// oracle-change: CADCraft, LibreCAD and QCAD Community completed their own Linux test on December 26.
+it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
   const guide = alternatives.find((page) => page.slug === "autocad");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -451,23 +451,34 @@ it("grades AutoCAD and CADCraft on one heavy drawing and leaves LibreCAD and QCA
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("CADCraft")).toBe(100);
-  expect(speed("LibreCAD")).toBeNull();
-  expect(speed("QCAD Community")).toBeNull();
+  expect(speed("LibreCAD")).toBeCloseTo(70.58364759938, 8);
+  expect(speed("QCAD Community")).toBeCloseTo(17.10129660541, 8);
   expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
     4, 4,
   ]);
-  const noteOn = (id: string) =>
-    guideScores(
-      guide,
-      reviews.find((review) => review.id === id),
-    ).originalScores.performanceNote;
-  // AutoCAD’s grade shows in these reviews too, so they say where it’s from.
-  for (const id of ["librecad", "qcad"])
-    expect(noteOn(id)).toBe(
-      "AutoCAD’s speed grade comes from our comparison with CADCraft. We haven’t timed LibreCAD or QCAD.",
+  const linux = fieldwork?.additionalTrials?.at(0);
+  assert(linux);
+  const linuxApps = ["CADCraft", "LibreCAD", "QCAD Community"];
+  expect(100 / (speedRatios(linuxApps, linux)[0] ?? 0)).toBeCloseTo(
+    86.42428144738,
+    8,
+  );
+  const mac = fieldwork?.trial?.source;
+  for (const [id, sources, apps, score] of [
+    ["cadcraft", [mac], ["AutoCAD", "CADCraft"], 100],
+    ["librecad", [linux.source], linuxApps, 70.58],
+    ["qcad", [linux.source], linuxApps, 17.1],
+  ] as const) {
+    const review = reviews.find((item) => item.id === id);
+    assert(review);
+    const report = reviewReport(review);
+    expect(report.trials.map((trial) => trial.source)).toEqual(sources);
+    expect(report.trials[0]?.runs.map(({ app }) => app).sort()).toEqual(
+      [...apps].sort(),
     );
-  expect(noteOn("cadcraft")).toBeUndefined();
-  expect(originalScores.performanceNote).toBeUndefined();
+    expect(report.originalScores.performance).toBeCloseTo(32.24, 2);
+    expect(report.score.performance).toBeCloseTo(score, 2);
+  }
 });
 
 // oracle-change: Helio and openDAW completed the December 26 MIDI and WAV test on Linux. Ableton Live wasn’t timed.

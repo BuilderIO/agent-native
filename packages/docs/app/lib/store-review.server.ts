@@ -92,9 +92,14 @@ export function reviewReport(review: AppGuide) {
   };
   const shared = fieldwork?.trial;
   // Without performance text the page has no timing section, so Markdown skips it too.
+  const has = (trial: { runs: { app: string }[] }) =>
+    trial.runs.some((run) => run.app === review.name);
+  const apart = fieldwork?.additionalTrials?.find((trial) => trial.apart);
+  // The main test stays off the review of an app only the other test timed.
+  const timedApart = apart && has(apart) && !(shared && has(shared));
   const everyTrial = review.performance
     ? [
-        ...(shared
+        ...(shared && !timedApart
           ? [
               {
                 ...shared,
@@ -109,11 +114,12 @@ export function reviewReport(review: AppGuide) {
           // Every app ran the launch test, which a review can leave out.
           .filter(
             (trial) =>
-              trial.runs.some((run) => run.app === review.name) &&
+              has(trial) &&
+              !(trial.apart && shared && has(shared)) &&
               (trial.graded || trial.runs.length <= 2 || review.launch),
           )
           .map((trial) =>
-            trial.runs.length > 2
+            trial.runs.length > 2 && !trial.apart
               ? {
                   ...trial,
                   ...(review.launch && { scope: review.launch }),
