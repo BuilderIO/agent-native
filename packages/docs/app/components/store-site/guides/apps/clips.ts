@@ -106,6 +106,29 @@ export const clips: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "hide-private-details",
+      heading: "Can I hide an email address in a recording?",
+      blocks: [
+        {
+          text: [
+            "**You can draw a blurred box over it, but that alone isn’t enough.** Until you burn the box in, the video still shows everything, and Clips warns you about that. Burning it in makes a new video and deletes the original for good, so check that the box covers every address first. Watch the finished video before you share it. If you can, hide private details before you record.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Agent-Native Clips",
+              src: "/store-preview/guides/clips/clips-cover-emails.webp",
+              alt: "The Agent-Native Clips editor with a blurred box over three email addresses, and a warning that the video still shows everything until the box is burned in",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "who-can-watch",
       heading: "Who can watch my recording?",
       blocks: [
