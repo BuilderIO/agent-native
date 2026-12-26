@@ -254,14 +254,16 @@ export const googleDocsAlternatives: AlternativesGuide = {
             text: "…I wrote my whole dissertation in LibreOffice Writer without any issues.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48342551",
-            emphasis: "whole dissertation in LibreOffice Writer without any issues",
+            emphasis:
+              "whole dissertation in LibreOffice Writer without any issues",
           },
           {
             kind: "good",
             text: "I can use it and exchange documents with people using Word without problem in the enormous majority of the cases.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50047499",
-            emphasis: "exchange documents with people using Word without problem",
+            emphasis:
+              "exchange documents with people using Word without problem",
           },
           {
             kind: "bad",

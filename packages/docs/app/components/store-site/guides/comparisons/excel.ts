@@ -296,7 +296,7 @@ export const excel: GuideData = {
           text: 'the experience of "think/change/see-results" is second to none',
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=37452416",
-          emphasis: "\"think/change/see-results\" is second to none",
+          emphasis: '"think/change/see-results" is second to none',
         },
         {
           text: "Excel on Mac has been closing the gap, but VBA macros from Windows colleagues still break regularly",
