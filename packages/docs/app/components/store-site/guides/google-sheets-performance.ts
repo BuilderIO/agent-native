@@ -48,6 +48,11 @@ export const univerGridcraftLinuxTrial: Trial = {
 };
 
 export const googleSheetsTrial: Trial = {
+  separateGradeSources: {
+    shared: "GridCraft",
+    other: "Excel",
+    extra: "Univer Sheets",
+  },
   metric: "Selecting cells in Google Sheets and Univer Sheets",
   scope:
     "Google Sheets moved to A28 in **13.65 ms** and the local Agent-Native version of Univer Sheets took **23.8 ms**. Selecting 30 names took about 25 ms in Google Sheets and 22 ms in Univer. These small differences cover selection only.",
