@@ -192,9 +192,11 @@ function ImageSection({ study }: { study: ImageStudy }) {
             {study.prompt}
           </blockquote>
         )}
-        <p className={paragraph}>
-          <Highlights text={study.body} />
-        </p>
+        {study.body.split("\n\n").map((part) => (
+          <p key={part} className={paragraph}>
+            <Highlights text={part} />
+          </p>
+        ))}
         {study.models && <p className={paragraph}>{study.models}</p>}
       </div>
       <div className={picture}>
