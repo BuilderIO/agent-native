@@ -1,0 +1,576 @@
+{
+  "units": {
+    "alt:audition:lead": {
+      "h": "e2c059188718",
+      "t": "**Audacity 和 SoundCraft 搭配使用，可以免费替代 Adobe Audition 的许多功能**，不过两者单独都无法完成 Audition 的全部工作。Audacity 可以清理人声，SoundCraft 可以将音轨与音乐混音；如果要把 Audition 项目迁出，请准备好为每条音轨分别导出 WAV 文件。"
+    },
+    "alt:audition:overview": {
+      "h": "d6bd6acf4af9",
+      "t": "录音、剪辑和去除持续背景噪音，Audacity 用起来很直接。SoundCraft 则增加了类似 Pro Tools 的混音器，方便制作干净的音轨，不过开发者仍称它处于 pre-alpha 阶段。**遇到复杂的音频修复，或团队需要交换 Adobe 项目时，请继续使用 Audition。**"
+    },
+    "alt:audition:orig.intro": {
+      "h": "4711edd5c9ce",
+      "t": "Audition 是 Adobe 为播客、对白和广播制作的音频编辑器，支持 Mac 和 Windows。**它的优势在于修复工具台和混音台并排放在一起**，修好一句有问题的话，不用离开应用。"
+    },
+    "alt:audition:orig.unique": {
+      "h": "b9e8c7924c8f",
+      "t": "Audition 可以在同一个应用中修复和混音。在频谱视图中，您可以**按时间和频率选中一声哔音**，单独处理它，不影响录音的其他部分。"
+    },
+    "alt:audition:orig.good": {
+      "h": "e05d3285f3af",
+      "t": "Audition 将降噪、频谱修复和完整的多轨混音器放在同一个应用中，而且**支持 VST 和 VST3 效果器**。如果您用 Premiere Pro 编辑视频，Audition 就是专为配合它使用的音频工具。"
+    },
+    "alt:audition:orig.bad": {
+      "h": "cee0eda55aa0",
+      "t": "**Audition 需要订阅**，即使您只是偶尔需要修复音频也一样。一位曾参与测试的用户在 2022 年仍在使用 CS6。"
+    },
+    "alt:audition:orig.slides[0].alt": {
+      "h": "f395cf94894f",
+      "t": "Audition 多轨视图中的一段配音节目，人声片段位于一条音轨上，音乐位于另外三条音轨上"
+    },
+    "alt:audition:orig.slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:audition:orig.slides[1].alt": {
+      "h": "a2ab6a725072",
+      "t": "Audition 中一段人声录音的频谱视图，其中选中了两条亮色条中的一条"
+    },
+    "alt:audition:orig.slides[2].alt": {
+      "h": "1a4209a4241d",
+      "t": "Audition 混音器正在播放一段节目，旁白的电平表较高，音乐的电平表较低"
+    },
+    "alt:audition:orig.slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:audition:orig.rev.intro": {
+      "h": "f30c091c16a3",
+      "t": "Audition 将频谱修复和完整的多轨混音器放在同一个应用中，因此您可以修好有问题的声音，并调整节目音量平衡，无需切换工具。"
+    },
+    "alt:audition:orig.rev.good[0]": {
+      "h": "d3d08cbb1ba1",
+      "t": "**精细修复就在混音功能旁边。**在频谱视图中，您可以框选人声下方的一声哔音，而不用剪掉整个词，然后直接切换到多轨视图。"
+    },
+    "alt:audition:orig.rev.good[1]": {
+      "h": "df08fd9132db",
+      "t": "**重复的清理工作可以批量处理。**Adobe 的批处理工具可以将相同的编辑应用到整个文件夹的录音上，Audacity 4.0 没有这项功能。"
+    },
+    "alt:audition:orig.rev.bad[0]": {
+      "h": "a306df71cc7f",
+      "t": "**偶尔修复音频也要付订阅费。**Adobe 不为当前版本提供一次性购买许可。"
+    },
+    "alt:audition:orig.rev.q[0].text": {
+      "h": "93f51114bbfe",
+      "t": "一直为这个软件付订阅费的人，简直是被狠狠坑了。"
+    },
+    "alt:audition:orig.rev.q[0].source": {
+      "h": "1f6e62b282b5",
+      "t": "Hacker News，2022 年，一位曾参与测试的用户"
+    },
+    "alt:audition:orig.rev.link": {
+      "h": "1dcc9cc0112a",
+      "t": "访问 Adobe Audition"
+    },
+    "alt:audition:orig.rev.qa[0].q": {
+      "h": "98c79a989491",
+      "t": "DaVinci Resolve 能替代 Audition 吗？"
+    },
+    "alt:audition:orig.rev.qa[0].a": {
+      "h": "546b5d93f896",
+      "t": "**这取决于您需要做多少修复。**Resolve 免费版包含一个名为 Fairlight 的音频工作区。\n\n一位用户带着自己的 VST3 插件转到了 Resolve，只在修复受损录音时想念 Audition。另一位用户觉得它空间局促、用起来笨拙。"
+    },
+    "alt:audition:orig.rev.qa[0].sources[0]": {
+      "h": "607e30d70706",
+      "t": "一位转用 Resolve 的用户"
+    },
+    "alt:audition:orig.rev.qa[0].sources[1]": {
+      "h": "ddab2db055c5",
+      "t": "一位用户谈 Resolve 的音频工作区"
+    },
+    "alt:audition:orig.rev.qa[1].q": {
+      "h": "2a412d791afa",
+      "t": "我还能继续用旧版 Audition 吗？"
+    },
+    "alt:audition:orig.rev.qa[1].a": {
+      "h": "92b6b2b62f20",
+      "t": "**这取决于您的电脑。**一位曾参与测试的用户在 2022 年仍在使用 CS6 版本。\n\n更换电脑之前，请先准备好另一个应用。"
+    },
+    "alt:audition:orig.rev.qa[1].sources[0]": {
+      "h": "af0da14cdcc1",
+      "t": "一位曾参与测试的用户谈 Audition"
+    },
+    "alt:audition:app:audacity.intro": {
+      "h": "1cdecd0d5dbd",
+      "t": "Audacity 是一款免费音频编辑器，帮助一代人学会录音和剪辑声音。**如果一天的工作主要是处理人声，它几乎能完成所有工作**：录音、清理、剪辑和导出。"
+    },
+    "alt:audition:app:audacity.unique": {
+      "h": "5c1b99c9762f",
+      "t": "**Audacity 可以免费学习持续嘶声的声音特征。**手册建议先选取一段没有人声的噪音来建立噪音配置文件，再对录音应用降噪。对于很响或不断变化的噪音，处理效果不会那么干净。"
+    },
+    "alt:audition:app:audacity.good": {
+      "h": "d3bb1fb6b764",
+      "t": "在 Audacity 的频谱图中，您可以像在 Audition 中一样，把一声哔音从人声中单独选出来。**Audacity 4 支持同时选中多个片段，并一起移动、剪辑或拉伸**，编排整档节目时会更方便。"
+    },
+    "alt:audition:app:audacity.bad": {
+      "h": "fcd881f674ab",
+      "t": "**Audacity 的重大改版也舍弃了一些功能。**4.0 版本没有批处理宏、混音器面板和 MIDI 音轨，因此升级前需要检查每周处理整个文件夹的工作流程。Agent-Native 版本也不支持外部插件。"
+    },
+    "alt:audition:app:audacity.slides[0].alt": {
+      "h": "8b090cb3aba5",
+      "t": "Audacity 4 中的一段配音节目，旁白、主题音乐、背景音乐和片尾音乐各有一条彩色音轨"
+    },
+    "alt:audition:app:audacity.slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:audition:app:audacity.slides[1].alt": {
+      "h": "a7a2e9d11fc9",
+      "t": "Audacity 中的一条短音调音轨。播放头沿放大的波形移动，电平表随之升高；随后播放停止，播放头回到开头。"
+    },
+    "alt:audition:app:audacity.slides[1].clip.alt": {
+      "h": "a7a2e9d11fc9",
+      "t": "Audacity 中的一条短音调音轨。播放头沿放大的波形移动，电平表随之升高；随后播放停止，播放头回到开头。"
+    },
+    "alt:audition:app:audacity.rev.intro": {
+      "h": "4ea81fad4282",
+      "t": "录制和整理人声，Audacity 是免费的选择。它没有混音器窗口，因此在 Audition 或 SoundCraft 中处理多音轨节目会更方便。"
+    },
+    "alt:audition:app:audacity.rev.good[0]": {
+      "h": "42aa696d5756",
+      "t": "**日常的人声编辑很省事。**一位 REAPER 用户仍会用 Audacity 录制人声片段，因为这样更轻松；您还可以沿音量线调低音乐，让人声更突出。"
+    },
+    "alt:audition:app:audacity.rev.good[1]": {
+      "h": "67ac6e2f8c08",
+      "t": "**可以免费降低持续的嘶声。**手册介绍了如何采集一段背景噪音，再清理录音的其余部分。"
+    },
+    "alt:audition:app:audacity.rev.good[2]": {
+      "h": "0567e1b32143",
+      "t": "**它能在不同平台间顺畅使用。**一位资深用户在 Mac、Windows 和 Linux 上都使用它。"
+    },
+    "alt:audition:app:audacity.rev.bad[0]": {
+      "h": "08a60aa69bf8",
+      "t": "**4.0 版本没有包含 3 版的一些工具。**4.0 没有批处理宏、混音器面板和 MIDI 音轨；一位教师也找不到磁带式变速功能，因此现有工作流程暂时可能还需要使用 3 版。"
+    },
+    "alt:audition:app:audacity.rev.bad[1]": {
+      "h": "79aa2c8b8823",
+      "t": "**多通道麦克风可能会遇到限制。**一位使用 8 通道麦克风的用户在 4 版中只能选择一个或两个通道。"
+    },
+    "alt:audition:app:audacity.rev.bad[2]": {
+      "h": "2a976081f07d",
+      "t": "**稳定性问题经常被提到。**用户反映应用会崩溃、工作成果会丢失，因此处理长录音时请保存备份。"
+    },
+    "alt:audition:app:audacity.rev.q[0].text": {
+      "h": "fabc83c8c527",
+      "t": "大多数事情我都用 REAPER，不过录人声片段时，Audacity 找到了自己的用武之地，因为用它更省事。"
+    },
+    "alt:audition:app:audacity.rev.q[0].source": {
+      "h": "4d65375a56ab",
+      "t": "Hacker News，2026 年，一位 REAPER 用户"
+    },
+    "alt:audition:app:audacity.rev.qa[0].q": {
+      "h": "d9f84da8e48b",
+      "t": "我该用 Audacity 4，还是继续用 3 版？"
+    },
+    "alt:audition:app:audacity.rev.qa[0].a": {
+      "h": "e6746f5b1b99",
+      "t": "**这取决于您使用哪些工具。**刚开始使用的话，4 版没问题。\n\n如果您已经有一套在 3 版中运行良好的工作流程，暂时可以继续使用。4.1 测试版恢复了一些缺失的工具，不过开发者建议只在项目副本中打开它。"
+    },
+    "alt:audition:app:audacity.rev.qa[0].sources[0]": {
+      "h": "ee41eed620b2",
+      "t": "Audacity 发行说明"
+    },
+    "alt:audition:app:audacity.rev.qa[1].q": {
+      "h": "afdd23180a8c",
+      "t": "录人声应该用哪个 Audacity 版本？"
+    },
+    "alt:audition:app:audacity.rev.qa[1].a": {
+      "h": "5f4deba3b7e4",
+      "t": "**要录音，请使用从 Audacity 网站下载的版本。**它的手册介绍了如何选择麦克风。\n\n我们尚未检查 Agent-Native 版本的麦克风录音功能。"
+    },
+    "alt:audition:app:audacity.rev.qa[1].sources[0]": {
+      "h": "8331dfc80bcb",
+      "t": "在 Audacity 中录音"
+    },
+    "alt:audition:app:soundcraft.intro": {
+      "h": "31e62a6af5fe",
+      "t": "SoundCraft 是一款新推出的开源工作室软件，用于混合音乐和口语节目，界面布局类似 Pro Tools。**它适合完成工作的后半部分**：人声清理干净后，就可以在这里制作节目或歌曲。"
+    },
+    "alt:audition:app:soundcraft.unique": {
+      "h": "da32c3dd31f2",
+      "t": "**SoundCraft 配备了真正的混音台。**将三个人声发送到同一个混响效果器，用一个推子控制它们的音量，再手动调节音量，同时让应用记住每一次操作。"
+    },
+    "alt:audition:app:soundcraft.good": {
+      "h": "8a746be1f70c",
+      "t": "SoundCraft 的每条音轨都可以添加一串效果器，其中包括压缩器、限制器、齿音消除器和混响。每次导出后，它都会显示节目的最终响度；**软件乐器也可以配合旁白演奏**。"
+    },
+    "alt:audition:app:soundcraft.bad": {
+      "h": "4156b16c42cc",
+      "t": "**请先在其他地方录音。**Get 安装的版本无法使用麦克风，SoundCraft 也没有能学习持续嘶声并将其去除的功能。混音导出还会把我们的单声道录音转换成立体声，而且音量更低。"
+    },
+    "alt:audition:app:soundcraft.slides[0].alt": {
+      "h": "8880404a6b22",
+      "t": "SoundCraft 中的 Midnight Groove 会话和一条虚构的港湾琶音音轨。放大时间轴后，新音轨的声音显示为平滑波形；再缩小时间轴，则会回到较宽的视图。"
+    },
+    "alt:audition:app:soundcraft.slides[0].clip.alt": {
+      "h": "8880404a6b22",
+      "t": "SoundCraft 中的 Midnight Groove 会话和一条虚构的港湾琶音音轨。放大时间轴后，新音轨的声音显示为平滑波形；再缩小时间轴，则会回到较宽的视图。"
+    },
+    "alt:audition:app:soundcraft.slides[1].alt": {
+      "h": "7e08c396576f",
+      "t": "SoundCraft 中的六条生成音乐音轨，时间轴上分别是鼓、贝斯、键盘、铺底、主旋律和琶音"
+    },
+    "alt:audition:app:soundcraft.slides[2].alt": {
+      "h": "1c60271b5cac",
+      "t": "SoundCraft 网页版中有十个声道的混音器。在主声道的 Maximizer 中，阈值从 0 拖到 −17 dB，然后再拖回 0。"
+    },
+    "alt:audition:app:soundcraft.slides[2].clip.alt": {
+      "h": "1c60271b5cac",
+      "t": "SoundCraft 网页版中有十个声道的混音器。在主声道的 Maximizer 中，阈值从 0 拖到 −17 dB，然后再拖回 0。"
+    },
+    "alt:audition:app:soundcraft.slides[3].alt": {
+      "h": "e40a72514c40",
+      "t": "SoundCraft 中的混音器，每条音轨都有一个推子和一串效果器"
+    },
+    "alt:audition:app:soundcraft.slides[3].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:audition:app:soundcraft.slides[4].alt": {
+      "h": "bca578b26882",
+      "t": "放大视图，显示 SoundCraft 中一段完整的虚构六秒音调录音。"
+    },
+    "alt:audition:app:soundcraft.slides[4].clip.alt": {
+      "h": "bca578b26882",
+      "t": "放大显示一段完整的、虚构的 6 秒录音，这段录音是在 SoundCraft 中制作的。"
+    },
+    "alt:audition:app:soundcraft.rev.intro": {
+      "h": "760f6862b40f",
+      "t": "SoundCraft 是一款免费的多轨混音器，适合处理录音已经很干净的节目和歌曲。请先在其他地方录音并清理，再用它混音，同时保留原始文件，因为开发者仍将它称为预 alpha 版。"
+    },
+    "alt:audition:app:soundcraft.rev.good[0]": {
+      "h": "e55d4b4678cf",
+      "t": "**完整混音和分轨都能正常使用。**它的最大化器把语音和音乐混音提高到了我们想要的响度。单独导出的语音和音乐文件，也与混音前的版本一致。"
+    },
+    "alt:audition:app:soundcraft.rev.good[1]": {
+      "h": "f3bd155a0601",
+      "t": "**它的混音器文档涵盖完整节目制作。**文档介绍了音轨效果链、共享混响发送和分组推子。"
+    },
+    "alt:audition:app:soundcraft.rev.good[2]": {
+      "h": "67d194b6693a",
+      "t": "**AI 智能体可以操控各项控制。**一位音频工程师表示，它的 MCP 连接在实际工作流程中运行顺畅。"
+    },
+    "alt:audition:app:soundcraft.rev.bad[0]": {
+      "h": "7f13cb1591ad",
+      "t": "**先在其他地方录音。**通过 Get 安装的版本无法使用麦克风。从 SoundCraft 官网下载的桌面版可以使用麦克风。"
+    },
+    "alt:audition:app:soundcraft.rev.bad[1]": {
+      "h": "90826c92524f",
+      "t": "**长录音的结尾可能会悄无声息地丢失。**当录音和会话的采样率不同时，我们遇到了这个问题。请确保两者采样率一致，并在导入后检查时长。"
+    },
+    "alt:audition:app:soundcraft.rev.bad[2]": {
+      "h": "d80f69f8d7b2",
+      "t": "**导出前请取消选择。**如果还选中一个片段，SoundCraft 就只会导出该片段，而不是整个节目。它还要等到导出后才显示响度。"
+    },
+    "alt:audition:app:soundcraft.rev.bad[3]": {
+      "h": "911824b9a84d",
+      "t": "**它让人觉得还不成熟，也不太熟悉。**一位 Audacity 用户觉得它的菜单完全不直观，一位 DAW 用户则表示，它在易用性上还远不如 Reaper。"
+    },
+    "alt:audition:app:soundcraft.rev.q[0].text": {
+      "h": "5cbab5387f54",
+      "t": "……MCP 集成在实际工作流程中运行得非常顺畅。"
+    },
+    "alt:audition:app:soundcraft.rev.q[0].source": {
+      "h": "f71e54b9037e",
+      "t": "GitHub，2026 年，关于与 AI 智能体配合使用"
+    },
+    "alt:audition:app:soundcraft.rev.q[1].text": {
+      "h": "0dbe5ec83937",
+      "t": "对我来说，没有什么是直观的。"
+    },
+    "alt:audition:app:soundcraft.rev.q[1].source": {
+      "h": "013c2e196c1a",
+      "t": "GitHub，2026 年，来自一位 Audacity 用户"
+    },
+    "alt:audition:app:soundcraft.rev.q[2].text": {
+      "h": "bab96c3d0f25",
+      "t": "我没看到有任何提示说音频被省略了。"
+    },
+    "alt:audition:app:soundcraft.rev.q[2].source": {
+      "h": "aec384cb60a7",
+      "t": "GitHub，2026 年，关于一段长录音"
+    },
+    "alt:audition:app:soundcraft.rev.qa[0].q": {
+      "h": "56538837365c",
+      "t": "SoundCraft 适合第一次做播客吗？"
+    },
+    "alt:audition:app:soundcraft.rev.qa[0].a": {
+      "h": "ab07625b3fd3",
+      "t": "**不适合，建议先从 Audacity 开始。**SoundCraft 的菜单和按钮让一位 Audacity 用户完全不知道该怎么操作。\n\n等您需要平衡多个人声和音乐时，再回来试试它。"
+    },
+    "alt:audition:app:soundcraft.rev.qa[0].sources[0]": {
+      "h": "7a3a820b4ab2",
+      "t": "一位 Audacity 用户谈 SoundCraft"
+    },
+    "alt:audition:app:soundcraft.rev.qa[1].q": {
+      "h": "32223082ac4d",
+      "t": "SoundCraft 能处理两小时的访谈吗？"
+    },
+    "alt:audition:app:soundcraft.rev.qa[1].a": {
+      "h": "8f22477ffbdc",
+      "t": "**可以，前提是会话和录音使用相同的采样率。**我们的采样率不一致时，结尾丢失了。\n\n调整为一致后，录音就完整导入了。"
+    },
+    "alt:audition:app:soundcraft.rev.qa[1].sources[0]": {
+      "h": "148abb030b26",
+      "t": "长录音的问题"
+    },
+    "alt:audition:compat.heading": {
+      "h": "4a48f7bcddfe",
+      "t": "我可以继续编辑 Audition 会话吗？"
+    },
+    "alt:audition:compat.body": {
+      "h": "c412be77547d",
+      "t": "**在两款应用中，短单声道 WAV 文件里的音量编辑都能带回 Audition**，不过 Audacity 增加了很轻微的噪声，SoundCraft 则把 16 位文件保存成了 24 位。只要您还需要编辑多轨剪辑、淡入淡出或效果，就请保留 Audition 会话本身。"
+    },
+    "alt:audition:compat.evidence": {
+      "h": "1de01eda638f",
+      "t": "从 Audition 导出"
+    },
+    "alt:audition:compat.table.takeaway": {
+      "h": "45d906db0c51",
+      "t": "为每条音轨导出一个 WAV，并对照参考混音检查时间位置。"
+    },
+    "alt:audition:compat.table.caption": {
+      "h": "64be95f2af6b",
+      "t": "我们还没有尝试从 Audition 转到这两款应用。请从同一个起点为每条音轨导出一个 WAV，并将它们全部放到新项目的起始位置。"
+    },
+    "alt:audition:compat.table.col[0]": {
+      "h": "f00b5c1dc688",
+      "t": "已编辑的 WAV 文件"
+    },
+    "alt:audition:compat.table.col[1]": {
+      "h": "dce458d66571",
+      "t": "Audition 会话"
+    },
+    "alt:audition:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "alt:audition:compat.table.row[0].c[0]": {
+      "h": "fc951583f382",
+      "t": "20 个中有 20 个能在 Audition 中重新打开"
+    },
+    "alt:audition:compat.table.row[0].c[1]": {
+      "h": "3376bd93b5d9",
+      "t": "未测试"
+    },
+    "alt:audition:compat.table.row[0].c[2]": {
+      "h": "4203294a6b46",
+      "t": "所有 20 段短单声道录音的编辑都完整保留。Audacity 还在编辑部分以外增加了极轻微的噪声，在 Audition 的常规视图中小到看不出来。"
+    },
+    "alt:audition:compat.table.row[1].c[0]": {
+      "h": "fc951583f382",
+      "t": "20 个中有 20 个能在 Audition 中重新打开"
+    },
+    "alt:audition:compat.table.row[1].c[1]": {
+      "h": "3376bd93b5d9",
+      "t": "未测试"
+    },
+    "alt:audition:compat.table.row[1].c[2]": {
+      "h": "25e8a9d0ec5d",
+      "t": "所有 20 段短单声道录音的编辑都完整保留。SoundCraft 会把 16 位录音保存为 24 位文件，因此副本体积更大。请检查长录音的时长：一段将近两小时的录音在采样率不一致时导入，最后 22 分钟丢失了。"
+    },
+    "alt:audition:cred[0].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "cmp:audition:takeaway": {
+      "h": "fd647af98835",
+      "t": "**如果您要录制和清理人声，请选 Audacity**：播客、旁白、讲座、访谈等。做这些工作时，大多数情况下您不会觉得缺少 Audition。\n\n如果录音已经很干净，而且您想把它们和音乐妥善混音，请选 SoundCraft。\n\n如果您以修复难处理的录音为生、依赖特定插件，或需要与使用 Adobe 应用的团队交换项目，请继续使用 Audition。"
+    },
+    "cmp:audition:method": {
+      "h": "54f2003ca9f5",
+      "t": "这 20 段录音每段长 5 秒，来自一个用于声音识别研究的公开集合。我们在 Audacity 中编辑的 20 段录音，在 Audition 中打开时都保留了编辑内容。\n\n在 Linux 上，我们使用 Audacity 4.0.2，把 20 段单声道录音中每段的 1 秒音量调低 3 dB，然后在 Audition 中打开 WAV 副本。\n\n我们在 SoundCraft 网页版中编辑的 20 段录音，在 Audition 中打开时都保留了编辑内容。\n\n我们比较了 Audition、Audacity 和 SoundCraft 的功能、用户评价、价格和开发活跃度。功能评分来自应用实测、源代码和开发者自己的帮助页面。\n\n我们综合多个来源的第一手评价。问题跟踪器和支持论坛帮助我们发现问题，但不计入反馈评分。\n\nAgent-Native 会安装 SoundCraft 网页版。在 Mac 上，我们混合了 6 段人声片段和 3 段音乐。\n\n它的最大化器将混音调到 −16 LUFS。仍选中一个片段时，SoundCraft 导出的只有这段 4 分钟节目中的 20 秒。\n\n我们使用 SoundCraft 的命令行工具导出了各条独立音轨。\n\n在 Mac 上，SoundCraft 0.21.0 在 48 kHz 会话中处理一段接近 2 小时、采样率为 44.1 kHz 的录音时，漏掉了最后 22 分钟。在 Linux 上，它的 Bounce Mix 命令把单声道录音变成了立体声，而且左右声道的音量都低了 3 dB。\n\n我们所说的 Audacity 3 版本是 3.7.9。测试版 4.1 于 2026 年 12 月 18 日发布。\n\n在 SoundCraft 网页版（0.21.0）中，我们把 20 段短单声道录音中每段的 1 秒音量调低 3 dB。我们使用 Export Clips as Files，然后在 Audition 中打开 WAV 副本。\n\n我们没有凭耳朵判断声音。\n\n在 Audition 中，我们对同样的 20 段录音做了相同的调整：每段调低 1 秒、降低 3 dB，保存为 WAV，关闭后再重新打开。其中 20 段中的 20 段都正常恢复。\n\n每个文件中，编辑的那 1 秒以外的内容都没有变化，而且 20 段录音的编辑幅度都测得为 3 dB。这只是对短单声道录音进行的一种编辑，因此不能说明多轨项目、效果、立体声或长文件的情况。\n\nAI 模型评估的是波形图片，不是声音，也没有人听过这些文件。有 1 个文件获得了 3 票中的 2 票，通过了评估。\n\n录音来源：Karol J. Piczak 的 ESC-50（ESC-10 子集），CC BY 3.0，片段来自 Freesound，https://github.com/karolpiczak/ESC-50。\n\n我们调整了音量。\n\n在 SoundCraft 网页版中，使用一次 Normalize 后，两个片段的可见峰值变得相同：波形高度从 14 和 27 像素变为各 29 像素。我们没有进行音频测量，也不声称两者的主观响度相同。"
+    },
+    "cmp:audition:row:recording.note": {
+      "h": "3399c4527614",
+      "t": "通过 Get 安装的 SoundCraft 版本无法使用麦克风。它官网提供的桌面版可以录音。"
+    },
+    "cmp:audition:row:cut-clips.note": {
+      "h": "972d2983234e",
+      "t": "这三款应用都能剪切、修整和移动录音片段。"
+    },
+    "cmp:audition:row:fades.note": {
+      "h": "727b885c87c9",
+      "t": "这三款应用都能让片段淡入、淡出，也能在两个片段的衔接处交叉淡化。SoundCraft 可以从片段角落绘制 5 种形状的淡化曲线。"
+    },
+    "cmp:audition:row:multitrack.note": {
+      "h": "99969fe8000b",
+      "t": "SoundCraft 支持发送和总线，因此多个人声可以共用一种效果。"
+    },
+    "cmp:audition:row:noise-reduction.note": {
+      "h": "3435b26ef115",
+      "t": "SoundCraft 有噪声门和去齿音器，但没有能识别风扇声或嗡嗡声并将其消除的功能。请先用 Audacity 清理录音。"
+    },
+    "cmp:audition:row:loudness.note": {
+      "h": "e0b66e79af95",
+      "t": "Adobe Audition 可以一次性匹配多个片段的响度。在 SoundCraft 中，使用一次 Normalize 将两个片段调整到了相同的可见峰值。Audacity 会把您选中的音频调整到一个响度目标，因此需要逐个匹配片段。"
+    },
+    "cmp:audition:row:volume-automation.note": {
+      "h": "092c6ef14cdb",
+      "t": "在 Audacity 4 中，打开 Clip gain 并绘制音量曲线。在 SoundCraft 中，播放节目时可以实时调节推子。"
+    },
+    "cmp:audition:row:wav-mix.note": {
+      "h": "e7c46c3e67f4",
+      "t": "SoundCraft 导出混音时，会将单声道录音转成立体声文件，左右声道的音量都低 3 dB。"
+    },
+    "cmp:audition:row:mp3.note": {
+      "h": "ea4f2d8ca381",
+      "t": "SoundCraft 可以打开 MP3，但无法保存为 MP3。请先导出 WAV，再用 Audacity 转成 MP3。"
+    },
+    "cmp:audition:row:spectral-selection.note": {
+      "h": "796c9925ab69",
+      "t": "我们在 Audition 和 Audacity 中都按时间和频率选中过一个蜂鸣声，但没有测试移除它。SoundCraft 可以跨音轨选择一段时间。"
+    },
+    "cmp:audition:row:sibilance.note": {
+      "h": "12feab4ab49a",
+      "t": "Audition 和 SoundCraft 都内置了去齿音器。Audacity 可以通过 Tame sibilance 模组添加去齿音功能。"
+    },
+    "cmp:audition:row:macros.note": {
+      "h": "68132b30e1d1",
+      "t": "Audition 可以对整个文件夹中的文件批量运行一个任务。Audacity 4.0 没有宏。测试版 4.1 加入了宏，但无法导入旧宏，因此如果您依赖宏，目前请继续使用 3 版。SoundCraft 的命令行工具可以在一个会话中运行已保存的命令列表。我们还没有测试它能否批量处理文件夹中的文件。"
+    },
+    "cmp:audition:row:omf.note": {
+      "h": "2e0fc2120b49",
+      "t": "Audacity 和 SoundCraft 都无法将会话打包成 OMF 文件。请发送起始时间相同的单独 WAV 文件。"
+    },
+    "cmp:audition:fb[0].miss": {
+      "h": "660469a7c86f",
+      "t": "**他们怀念拥有它的感觉。**"
+    },
+    "cmp:audition:fb[0].q[0].text": {
+      "h": "31f0963e126d",
+      "t": "Audition 比 audacity 合我心意得多，但我的声音工作完全没到需要每年花几百美元订阅的程度。"
+    },
+    "cmp:audition:fb[0].q[0].source": {
+      "h": "6e6c66a79c4a",
+      "t": "Hacker News，2023 年 12 月 18 日"
+    },
+    "cmp:audition:fb[1].love": {
+      "h": "4d569a744953",
+      "t": "**大家喜欢 Audacity 快速、免费，而且随时都能用。**有人用它剪辑、清理或录制音频，也有几位用户用了十年甚至更久。"
+    },
+    "cmp:audition:fb[1].miss": {
+      "h": "0d8cda13d874",
+      "t": "**大家希望它更稳定，布局也更清晰。**有人提到崩溃和工作成果丢失的问题。一位用户试用 Audacity 4 后，想退回 3 版。"
+    },
+    "cmp:audition:fb[1].q[0].text": {
+      "h": "4c55ad386e12",
+      "t": "这可能是我仍然每周至少用一次的最老软件。它简单好用，在我的 Mac、Linux 和 Windows 电脑上都能用。"
+    },
+    "cmp:audition:fb[1].q[0].source": {
+      "h": "17c7aa0be251",
+      "t": "Hacker News，2025 年，Audacity 4 发布前"
+    },
+    "cmp:audition:fb[2].love": {
+      "h": "bb39a15ae494",
+      "t": "**有人表示，它与 AI 智能体的连接运行顺畅。**"
+    },
+    "cmp:audition:fb[2].miss": {
+      "h": "38e42465ea43",
+      "t": "**大家怀念它原有的完善度和稳定性。**SoundCraft 仍处于早期阶段，开发者称它为预 alpha 版。"
+    },
+    "cmp:audition:fb[2].q[0].text": {
+      "h": "28c3c2f5c864",
+      "t": "MCP 集成在实际工作流程中运行得非常流畅"
+    },
+    "cmp:audition:fb[2].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "cmp:audition:fb[2].q[1].text": {
+      "h": "d832d57e776a",
+      "t": "我花了一些时间体验 Soundcraft。它绝不是克隆品，甚至算不上任何主流 DAW（如 Ableton、FL Studio、Logic 等）的模糊映像。它和 Reaper 有些相似，但在易用性和整体协调性上，Soundcraft 还差得很远"
+    },
+    "cmp:audition:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:audition:trial.summary": {
+      "h": "66a9a48f2774",
+      "t": "**长录音准备导出时，Audition 和 Audacity 的等待时间更短。**处理半小时录音中的峰值并保存，Audition 和 Audacity 都只花了大约七秒，而 SoundCraft 花了大约 49 秒。每次重新导出时，您都会感受到这段等待。\n\n在这三款应用中，打开长录音并混合十几条短音轨都只用了几秒，因此这些操作无法区分它们。这就是我们计时的全部操作。"
+    },
+    "cmp:audition:trial.method": {
+      "h": "93a0c54b5a04",
+      "t": "我们在三台同型号的 Mac mini（M4、16 GB 内存、macOS 26.6.2）上测试了这些应用：Adobe Audition 27.0.1、Audacity 4.0.2，以及在 Chrome 中运行的 SoundCraft 0.21.0，每台机器运行一款应用。每款应用都将每项操作执行五次，取中间值。主要图表使用计时器为三款应用记录的结束时间：画面停止变化或文件写入完成时停止计时。每款应用每项操作都有 0.1 秒的宽限时间，不扣分；只有至少一款应用耗时达到一秒的操作才计入。我们将各应用的等待时间相加。打开操作从首次点击 File 菜单开始，直到完整波形显示并能响应两次点击为止。限幅操作从选中整段录音开始，经过限幅器和导出窗口，直到新 WAV 文件完全写入为止。混音操作从首次点击 File 菜单开始，直到新文件完全写入为止。不计入导入和对齐音轨的时间，也不计入输入文字或移动指针的时间。录音是一个时长 30 分钟、大小 518 MB、采样率 48 kHz、位深 24-bit 的立体声 WAV 文件。混音使用 12 个立体声 WAV 文件，每个大小 35 MB。Audition 和 Audacity 在限幅操作上的耗时相差不到 0.03 秒（6.93 秒和 6.95 秒），因此我们不判定哪款应用更快。如果任何一台机器快或慢 5%，Audacity 的得分会在 87.2（B）到 95.9（A）之间变化；Audition 仍为 A（92.1 到 100），SoundCraft 仍为 D（39.2 到 47.4）。三款应用中的限幅器都预先设为 −6 dB。SoundCraft 将录音导入空会话；Audition 和 Audacity 则直接打开录音。评分前，SoundCraft 的限幅和混音操作各加上 0.11 秒。它的进度标记比保存窗口出现时间稍早，我们的计时器以该标记为准。表格列出了实测时间。SoundCraft 的 D 主要是限幅操作造成的。若不计这项操作，它会得 75.5 分，评级为 B。12 月 24 日的一次非计时预演中，SoundCraft 有一次导出失败。导出这段 30 分钟录音时，程序停止并显示“audio I/O failed: out of memory”；当时使用的是一个此前已用于其他预演的浏览器会话。我们不知道原因。在新会话中，同一导出操作成功了，正式计时的五轮也都成功。"
+    },
+    "cmp:audition:qa[0][0]": {
+      "h": "72078d4d1dcf",
+      "t": "Audition 多少钱？"
+    },
+    "cmp:audition:qa[0][1]": {
+      "h": "8b8de09d42ce",
+      "t": "**它包含在 Adobe 订阅中，没有一次性购买价格。**Adobe 会调整套餐和优惠，决定前请查看其页面。Audacity 和 SoundCraft 均免费。"
+    },
+    "cmp:audition:qa[0][2]": {
+      "h": "08ab510587e9",
+      "t": "Adobe 网站上的 Audition"
+    },
+    "cmp:audition:qa[1][0]": {
+      "h": "2b4e5f88b9e8",
+      "t": "Audacity 能去除风扇噪声，又不损伤人声吗？"
+    },
+    "cmp:audition:qa[1][1]": {
+      "h": "0ea4cc01247d",
+      "t": "**稳定的风扇噪声最容易处理。**Audacity 指南建议从只有风扇声的一段音频中提取噪声配置文件。\n\n先试听滤镜将要去除的内容。如果听到了人声，就调低强度。"
+    },
+    "cmp:audition:qa[1][2]": {
+      "h": "4b6629ba6249",
+      "t": "Audacity 降噪指南"
+    },
+    "cmp:audition:qa[2][0]": {
+      "h": "ede12e8b5d0b",
+      "t": "我可以使用自己的 VST 插件吗？"
+    },
+    "cmp:audition:qa[2][1]": {
+      "h": "d784667c6628",
+      "t": "**从 Audacity 自家网站下载的版本支持 VST3。**Agent-Native 版本的 Audacity 不包含外部插件。\n\nSoundCraft 的文档说明其桌面应用支持 VST3。我们没有在通过 Get 安装的版本中测试插件。"
+    },
+    "cmp:audition:qa[2][2]": {
+      "h": "08f4c670bc1d",
+      "t": "Audacity 4 支持的功能"
+    },
+    "cmp:audition:qa[3][0]": {
+      "h": "bbe0348ef438",
+      "t": "我可以同时使用 Audacity 和 SoundCraft 吗？"
+    },
+    "cmp:audition:qa[3][1]": {
+      "h": "dcab17dc468b",
+      "t": "**可以，而且搭配起来很合适。**在 Audacity 中清理每段人声，导出为 WAV，然后在 SoundCraft 中混音。"
+    },
+    "cmp:audition:qa[3][2]": {
+      "h": "f6036521f1d0",
+      "t": "SoundCraft 可以打开哪些文件"
+    },
+    "cmp:audition:qa[4][0]": {
+      "h": "bc363b36d44a",
+      "t": "如果之后有人需要修改音乐，我应该发什么给对方？"
+    },
+    "cmp:audition:qa[4][1]": {
+      "h": "9c990fb4173b",
+      "t": "**分别导出人声和音乐文件，并让它们从同一时刻开始。**这样编辑者就能替换或调低音乐音量，而不影响人声。"
+    },
+    "cmp:audition:qa[4][2]": {
+      "h": "6790adaa0263",
+      "t": "从 Audacity 导出"
+    },
+    "gr:alternatives/audition:Adobe Audition:Development.s": {
+      "h": "34df1488d852",
+      "t": "我们无法打开 Adobe 的发行说明，也没有找到其他记录能列出 Adobe Audition 每次更新的日期。"
+    },
+    "gr:alternatives/audition:Adobe Audition:Development.st": {
+      "h": "5f1009f86533",
+      "t": "没有公开记录"
+    }
+  }
+}

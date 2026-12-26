@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "6e629666c984",
-      "t": "把照片存进 Dropbox，你就能在借来的电脑上打开，或者发个链接给客户。**Nextcloud** 也能这样，但服务器要你自己运行，或者花钱请公司运行。如果你只需要自己的笔记本和台式机上有同一个文件夹，**Syncthing** 不用服务器就能免费做到。"
+      "h": "50c00b8a944a",
+      "t": "把照片保存到 Dropbox 后，您可以在借来的电脑上打开，也可以把链接发给客户。**Nextcloud** 也能做到这一点，但**您需要自己运行服务器，或付费请公司代为运行**。如果您只想在自己的笔记本电脑和台式电脑上使用同一个文件夹，**Syncthing** 可以免费做到，而且不需要服务器。"
     },
     "alt:dropbox:overview": {
       "h": "7cff3a0b7a54",
@@ -262,7 +262,7 @@
     },
     "alt:dropbox:app:syncthing.rev.q[0].text": {
       "h": "891960efcdfa",
-      "t": "我的用法，它就是我用 Dropbox 的那种方式的一比一替代：文件目录在不同机器上持续同步，中间还有一份定期的快照备份保底。"
+      "t": "我的用法，它就是我用 Dropbox 的那种方式的1:1 替代：文件目录在不同机器上持续同步，中间还有一份定期的快照备份保底。"
     },
     "alt:dropbox:app:syncthing.rev.q[0].source": {
       "h": "dd17cd69c905",
@@ -329,8 +329,8 @@
       "t": "同步到哪你能控制多少？"
     },
     "alt:dropbox:app:syncthing.rev.qa[2].a": {
-      "h": "91e87da52498",
-      "t": "**按文件夹控制很多。** 每个文件夹给哪些设备你选，.stignore 文件能跳过其中文件。只接收文件夹会收更新，但不回发你的编辑。同一台 Mac 上装两份 Syncthing 2.2.0，我们的新草稿在十一秒后仍没出现在另一份里。你做不到的是在 Finder 里看到文件、打开时才下载，就像 Dropbox 的仅在线文件那样。"
+      "h": "4e66da232e95",
+      "t": "**功能丰富，可逐个文件夹设置。**您可以选择每个文件夹同步到哪些设备，也可以用 .stignore 文件跳过文件夹内的特定文件。设为仅接收的文件夹会接收更新，但不会把您的编辑内容传回去。在同一台 Mac 上运行两个 Syncthing 实例时，我们新建的草稿在 11 秒后仍未出现在另一个实例中。它无法像 Dropbox 的“仅在线”文件那样，让您在 Finder 中看到文件，并等到打开时才下载。"
     },
     "alt:dropbox:app:syncthing.rev.qa[2].sources[0]": {
       "h": "66b21927ef59",
@@ -341,8 +341,8 @@
       "t": "Dropbox 关于仅在线文件"
     },
     "alt:dropbox:app:google-drive.intro": {
-      "h": "9ae8e1577783",
-      "t": "Google Drive 是 Google 的在线文件存储，与 Gmail 和 Google Photos 同一个 Google 账户。我们还没试过 Google Drive。"
+      "h": "e93560b27cba",
+      "t": "Google Drive 是 Google 提供的在线文件存储服务，与 Gmail 和 Google Photos 使用同一个 Google Account。我们上传的文件下载回来后内容没有变化，子文件夹中的文件也是如此。"
     },
     "alt:dropbox:app:google-drive.rev.intro": {
       "h": "872f73a49671",
@@ -489,92 +489,68 @@
       "t": "垃圾桶保留 30 天"
     },
     "alt:dropbox:compat.table.row[3].c[2]": {
-      "h": "d4da6ac9d83e",
-      "t": "只要文件归你所有，流式文件仍计入 Google 存储。已删除文件在垃圾桶留 30 天，之后永久删除。在那之前从垃圾桶恢复。"
-    },
-    "orig:dropbox:plans": {
-      "h": "6330249a3be0",
-      "t": "Dropbox Basic 免费 2 GB。单人 Plus 含 2 TB，美国常规价格按月 $11.99 或按年付每月 $9.99。2026 年 12 月核查。"
-    },
-    "orig:dropbox:guideLink": {
-      "h": "890f04dc57b5",
-      "t": "最好的 Dropbox 替代品"
-    },
-    "orig:dropbox:slides[0].alt": {
-      "h": "45f1fd908c96",
-      "t": "网页浏览器里的 Dropbox 文件夹，有团队文件夹、一张粉色芙蓉花照片和一个 PDF"
-    },
-    "orig:dropbox:slides[1].alt": {
-      "h": "57d991258527",
-      "t": "Mac 上的 Dropbox，正在把一个文件夹移到在线以腾出空间"
-    },
-    "orig:dropbox:slides[2].alt": {
-      "h": "37a937173a7d",
-      "t": "Dropbox，右键分享"
-    },
-    "orig:dropbox:slides[3].alt": {
-      "h": "efb9fa6cf311",
-      "t": "Dropbox，把删掉的文件找回来"
+      "h": "dd61197b1d1a",
+      "t": "如果文件归您所有，即使采用流式传输，也会占用 Google 存储空间。删除的文件会在“废纸篓”中保留 30 天，之后将永久删除。请在此之前从“废纸篓”恢复。我们将测试文件夹下载为 ZIP 后，17 个文件的名称、位置和内容都保持不变。"
     },
     "cmp:dropbox:gridIntro": {
-      "h": "304eebc29cf5",
-      "t": "Dropbox、Syncthing 和 Nextcloud 都能跨电脑保持文件一致并支持离线工作。**Nextcloud 在链接和在线副本上最接近 Dropbox**，但你必须运行服务器或花钱请托管公司持有副本。Syncthing 在隐私和空间上领先，不用运行服务器。Google Drive 没放进这张表，因为我们还没逐项对比过。"
+      "h": "8849ce16c017",
+      "t": "Dropbox、Syncthing 和 Nextcloud 都能让多台电脑上的文件保持一致，也都支持离线工作。**Nextcloud 在链接分享和在线副本方面最接近 Dropbox**，但您需要自己运行服务器，或付费请托管公司提供服务器。Syncthing 在隐私和存储空间方面更有优势，而且无需运行服务器。Google Drive 在链接分享和在线副本方面与 Dropbox 类似，但受 Google 自身存储空间限制。"
     },
     "cmp:dropbox:takeaway": {
-      "h": "d60200215cf0",
-      "t": "客户每天打开你的链接，在借来的电脑上干活，又希望一切有人打理好，就留在 Dropbox。\n\n想要 Dropbox 式的链接和在线副本，又能自己运行服务器或按月付托管公司，就选 Nextcloud。软件免费，服务器不免费。它不在“应用和模组”里。\n\n主要是你和自己的电脑，隐私最重要，家里有东西能常开，就选 Syncthing。不需要服务器。\n\n合适就用多个：**共享的文件用 Nextcloud，你自己电脑之间的大文件夹用 Syncthing。**"
+      "h": "4b51e92e5d4d",
+      "t": "**如果客户每天都会打开您分享的链接，您需要使用借来的电脑，并且希望一切都由服务代为处理，就继续使用 Dropbox。**\n\n如果您想要 Dropbox 风格的链接和在线副本，并且可以自己运行服务器或按月付费使用托管公司，请选择 Nextcloud。软件免费，但服务器需要付费。它不在“应用和模组”中。\n\n如果主要是您自己在自己的电脑之间同步文件，最看重隐私，而且家里有设备可以一直开着，请选择 Syncthing。您不需要服务器。\n\n也可以根据需要同时使用多个：**用 Nextcloud 分享文件，用 Syncthing 在自己的电脑之间同步大型文件夹。**"
     },
     "cmp:dropbox:method": {
-      "h": "c5a716de9fe0",
-      "t": "我们去掉了 Dropbox 的开发等级，因为无法确认它的文件同步应用在 7 月、8 月还是 9 月改过。\n\n最后更新于 2026 年 12 月。功能表依据 Dropbox 的帮助和定价页，以及 Syncthing 和 Nextcloud 的文档，文档读于 2026 年 12 月 24 日。在共享文件夹里工作和搜索文件因无法在 Dropbox 里核查，未放进功能表。我们运行了 Nextcloud 35.0.4 两次来拍照。它的答案来自开发商的手册。设备离线或两人编辑同一文件时发生什么，我们参考了用户报告。"
+      "h": "77b2f1a011d9",
+      "t": "最后更新于 2026 年 12 月。功能表基于我们在 2026 年 12 月 24 日查阅的各产品官方帮助和文档页面。我们没有把在共享文件夹中协作和搜索文件列入功能表，因为无法在 Dropbox 中核实这些功能。我们运行了两次 Nextcloud 35.0.4 来截取图片。关于 Nextcloud 的说明来自其官方手册。关于设备离线或两人同时编辑同一文件时会发生什么，我们参考了用户反馈。"
     },
     "cmp:dropbox:row:a-copy-online-even-with-your-computers-off.note": {
-      "h": "ce759ac03456",
-      "t": "Nextcloud：可以，在你选的服务器上。服务器要保持开着，或花钱请托管公司开。"
+      "h": "a48c7505cfa2",
+      "t": "Nextcloud：可以，使用您选择的服务器。服务器必须保持开机，或者您可以付费向托管公司租用服务器。Google Drive：文件存储在 Google 云端，并同步到您的电脑。"
     },
     "cmp:dropbox:row:a-download-link-for-anyone.note": {
-      "h": "ce33ae2cac35",
-      "t": "Syncthing 在配对设备之间共享文件夹。客户无法只靠打开链接就下载文件。Nextcloud：公开链接让任何人都能在你的服务器上查看和下载，不用账户。"
+      "h": "a1cf87059ac1",
+      "t": "Syncthing 在配对设备之间共享文件夹。用户无法仅通过打开链接来下载文件。Nextcloud：公开链接允许任何人查看和下载，无需在您的服务器上拥有账号。Google Drive：任何拥有链接的人都可以打开文件，并可设为查看者、评论者或编辑者。"
     },
     "cmp:dropbox:row:work-offline.note": {
-      "h": "63173d252035",
-      "t": "Syncthing 留本地副本。你可以离线干活，设备重连时同步改动。Nextcloud：保留已下载的文件可离线使用，经典同步保留本地副本。"
+      "h": "6148e71821cb",
+      "t": "Syncthing 会保留本地副本。您可以离线使用，设备重新连接后再同步更改。Nextcloud：下载到本地的文件可供离线使用，经典同步也会保留本地副本。Google Drive：镜像文件可供离线使用，流式传输的文件也可以设为离线可用。"
     },
     "cmp:dropbox:row:earlier-versions-and-deleted-files.note": {
-      "h": "c65f408bde66",
-      "t": "Dropbox：Basic 保留 30 天。Syncthing：要你自己打开，只保存来自其他设备的改动。Nextcloud：已删除文件进垃圾桶可恢复，服务器保留改过文件的早期版本。"
+      "h": "fd179906bb9f",
+      "t": "Dropbox：Basic 方案保留 30 天。Syncthing：由您开启版本控制，它只保存来自其他设备的更改。Nextcloud：删除的文件会移至可恢复的回收站，服务器也会保留已更改文件的早期版本。Google Drive：删除的文件会在“废纸篓”中保留 30 天；上传的文件会保留早期版本，除非您选择“永久保留”。"
     },
     "cmp:dropbox:row:share-without-letting-others-make-changes.note": {
-      "h": "47414f8c9307",
-      "t": "Syncthing：文件夹设为仅发送，别人的改动就进不了你的副本。Nextcloud：公开文件夹链接可以只读，只能看和下载。"
+      "h": "3a5de6886fa9",
+      "t": "Syncthing：将文件夹设为“仅发送”，即可避免配对设备上的更改进入您的副本。Nextcloud：公开文件夹链接可以设为只读，供他人查看和下载。Google Drive：查看者无法更改或评论文件，也无法继续分享文件。"
     },
     "cmp:dropbox:row:files-that-stay-online-until-you-open-them.note": {
-      "h": "5b921f238598",
-      "t": "Syncthing：没有仅在线文件。单独的 Mac 应用 Synctrain 让你只下载选定的文件。我们还没试过。Nextcloud：在 Mac 上，File Provider 在线显示文件，打开时才下载。经典同步复制你选的文件夹。"
+      "h": "84abd339df71",
+      "t": "Syncthing：没有仅在线文件。独立的 Mac 应用 Synctrain 可以让您只下载选定的文件。我们尚未试用。Nextcloud：在 Mac 上，File Provider 会在线显示文件，并在您打开时下载。经典同步会复制您选择的文件夹。Google Drive：流式传输文件几乎不占用电脑空间；镜像文件则会下载完整副本。"
     },
     "cmp:dropbox:row:choose-what-each-computer-keeps.note": {
-      "h": "2429ade69a87",
-      "t": "Syncthing：用规则清单。Nextcloud：每台电脑选要同步的东西，或在 Mac 上用 File Provider 让文件在线到打开为止。"
+      "h": "5fe2851fba61",
+      "t": "Syncthing：通过一组规则进行设置。Nextcloud：可以选择每台电脑要同步的内容，也可以在 Mac 上使用 File Provider，让文件保持在线，直到打开时再下载。Google Drive：可以镜像整个文件夹，也可以将指定的流式传输文件设为离线可用。"
     },
     "cmp:dropbox:row:iphone-and-ipad-app.note": {
-      "h": "bbbb890a3a2b",
-      "t": "Syncthing：由其他开发者做。Nextcloud：做 iPhone 和 iPad 应用。"
+      "h": "55f1c68f406f",
+      "t": "Syncthing：由其他开发者开发。Nextcloud：它开发了 iPhone 和 iPad 应用。Google Drive：它开发了 iPhone 和 iPad 应用。"
     },
     "cmp:dropbox:row:android-app.note": {
-      "h": "0a27191ae7bc",
-      "t": "Syncthing：由其他开发者做。Nextcloud：做 Android 应用，但手册说 Android 双向同步还没完全实现。"
+      "h": "6b4e1274b9d8",
+      "t": "Syncthing：由其他开发者开发。Nextcloud：它开发了 Android 应用，但其手册称 Android 上的双向同步尚未完全实现。Google Drive：它开发了 Android 应用。"
     },
     "cmp:dropbox:row:straight-across-your-home-or-office-network.note": {
-      "h": "48c573aed9da",
-      "t": "Dropbox：Dropbox 推荐的 Mac 版本没有这个。Nextcloud：电脑和你的服务器同步，不直接互连。家用服务器能把传输留在你的网络内。"
+      "h": "e0e6cd250639",
+      "t": "Dropbox：Dropbox 推荐的 Mac 版本不支持。Nextcloud：电脑与您的服务器同步，而不是彼此直接同步。将服务器放在家里，可以让这些传输留在您的网络内。我们无法确认 Google Drive 是否会在您网络内的电脑之间直接同步。"
     },
     "cmp:dropbox:row:no-storage-limit.note": {
-      "h": "df52dd2d44c9",
-      "t": "Nextcloud：自己服务器由你的硬盘定上限，管理员可以设配额，即你账户的容量上限。用托管公司则由它的套餐定上限。"
+      "h": "e64b4fe54bf9",
+      "t": "Nextcloud：如果您自己运行服务器，空间上限由您的磁盘决定，管理员也可以设置配额，也就是账号的空间上限。如果使用托管公司，上限由其套餐决定。Google Drive：免费提供 15 GB，由 Drive、Gmail 和 Photos 共用；更多空间需要付费套餐。"
     },
     "cmp:dropbox:row:files-stay-off-a-companys-servers.note": {
-      "h": "3a6f9b179aaf",
-      "t": "Nextcloud：自己运行的服务器上，文件不沾 Nextcloud 的服务器。用托管公司则由那家公司持有。"
+      "h": "e7cac0e99832",
+      "t": "Nextcloud：如果您自己运行服务器，文件会保留在 Nextcloud 服务器之外；如果使用托管公司，文件则由该公司存储。Google Drive：文件按设计存储在 Google 云端。"
     },
     "cmp:dropbox:fb[0].love": {
       "h": "837603795218",
@@ -817,20 +793,28 @@
       "t": "未测试"
     },
     "gr:alternatives/dropbox:Nextcloud:Performance.s": {
-      "h": "e2e4acb7e987",
-      "t": "我们没有给 Nextcloud 计时，因为同步时间大多测的是服务器和网络连接。"
+      "h": "bc543bc32349",
+      "t": "Nextcloud 会将副本保存在您自己运行或付费使用的服务器上，因此同步时间主要取决于该服务器和您的网络连接。"
     },
     "gr:alternatives/dropbox:Nextcloud:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
     },
     "gr:alternatives/dropbox:Nextcloud:User feedback.s": {
-      "h": "b68ebfa7ed80",
-      "t": "我们还没有核实到给 Nextcloud 用户反馈评分所需的 40 条一手意见。"
+      "h": "6a3005237c0c",
+      "t": "我们尚未核实 Nextcloud 用户反馈评分所需的 10 条第一手意见。"
     },
     "gr:alternatives/dropbox:Nextcloud:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "报告太少"
+    },
+    "gr:alternatives/dropbox:Google Drive:Performance.s": {
+      "h": "3c227610b22c",
+      "t": "Google Drive 通过 Google 服务器同步，因此同步时间主要取决于这些服务器和您的网络连接。"
+    },
+    "gr:alternatives/dropbox:Google Drive:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
     }
   }
 }

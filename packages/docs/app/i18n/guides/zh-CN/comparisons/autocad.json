@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "8472fe8f4320",
-      "t": "有些 AutoCAD 用户需要的不仅仅是一张可以打印的图纸。CADCraft、LibreCAD 或 QCAD Community 能编辑一份平面图，再以下一位制图员能用的格式发回去吗？"
+      "h": "77a0a73693ef",
+      "t": "**如果客户需要可编辑的 DWG 文件，请继续使用 AutoCAD。**CADCraft、LibreCAD 和 QCAD Community 都能打开 DXF 图纸，但除了我们编辑过的内容外，没有一款能原样返回图纸。"
     },
     "alt:autocad:overview": {
-      "h": "109d5884ff14",
-      "t": "三款都能打开 DXF 图纸，但除了我们的修改之外，没有一款能原封不动地返回原文件。Agent-Native 版的 CADCraft 打不开 DWG 文件，也无法加载关联的图纸，不过 CADCraft 的文档说桌面应用两样都能做。在 Linux 上，LibreCAD 和 QCAD Community 打不开我们试过的 DWG 文件，而且两者保存 DXF 时都丢失了图纸内容。"
+      "h": "d018850a2c08",
+      "t": "CADCraft 网页版无法打开 DWG 文件或附加链接图纸，但其文档称桌面应用可以完成这两项操作。在 Linux 上，LibreCAD 和 QCAD Community 都无法打开我们尝试的 DWG 文件，保存 DXF 时也都丢失了图纸内容。"
     },
     "alt:autocad:orig.intro": {
-      "h": "c6b0b2b43fa7",
-      "t": "AutoCAD 让你在图纸下方输入命令。"
+      "h": "e18f16ec3c2b",
+      "t": "如果需要可编辑的 DWG、链接图纸，或跨多个文件的成套图纸，请继续使用 AutoCAD。"
     },
     "alt:autocad:orig.good": {
       "h": "017c4cd09fe0",
@@ -109,8 +109,8 @@
       "t": "QCAD 格式"
     },
     "alt:autocad:app:cadcraft.intro": {
-      "h": "319a944b2ca4",
-      "t": "CADCraft 保留了 AutoCAD 的习惯：图纸下方有命令栏，右侧有特性面板。"
+      "h": "aae619e0c9d5",
+      "t": "CADCraft 适合独立的 DXF 平面图。您会看到图纸下方的命令行，以及右侧的 Properties 面板。"
     },
     "alt:autocad:app:cadcraft.good": {
       "h": "5b9ff742ed07",
@@ -125,12 +125,12 @@
       "t": "我们在 CADCraft 里的样例板，选中了左侧圆圈，右侧显示半径为 49"
     },
     "alt:autocad:app:cadcraft.slides[1].alt": {
-      "h": "a7308acc73ed",
-      "t": "CADCraft 网格上有三个圆，Tool Sets、Layers 和 Properties 都打开了。指针打开 File 菜单，移下到 Save，再点一次 File 关闭菜单，没有保存。"
+      "h": "f17806278a58",
+      "t": "CADCraft 网格上有三个圆，Tool Sets、Layers 和 Properties 面板均已打开。File 菜单展开，Save As… 高亮显示，随后菜单关闭。图纸仍标记为未保存。"
     },
     "alt:autocad:app:cadcraft.slides[1].clip.alt": {
-      "h": "a7308acc73ed",
-      "t": "CADCraft 网格上有三个圆，Tool Sets、Layers 和 Properties 都打开了。指针打开 File 菜单，移下到 Save，再点一次 File 关闭菜单，没有保存。"
+      "h": "f17806278a58",
+      "t": "CADCraft 网格上有三个圆，Tool Sets、Layers 和 Properties 面板均已打开。File 菜单展开，Save As… 高亮显示，随后菜单关闭。图纸仍标记为未保存。"
     },
     "alt:autocad:app:cadcraft.slides[2].alt": {
       "h": "c6613d3983ac",
@@ -145,8 +145,8 @@
       "t": "**按比例显示平面图。** CADCraft 的指南说明了如何设定图纸上视图的比例。你可以让图纸本身保持全尺寸。"
     },
     "alt:autocad:app:cadcraft.rev.good[1]": {
-      "h": "01f9258c015f",
-      "t": "**填充面板时不要盖住孔洞。** 在 CADCraft web 0.21.0 里，重新打开 DXF 后孔洞保持清晰，填充仍可编辑。一张单色打印把青色填充在一张 A4 纸上印成了黑色。"
+      "h": "509c5cd37059",
+      "t": "**填充面板时别盖住孔洞。**重新打开 DXF 后，我们的填充仍可编辑，打印成黑白图时孔洞也清晰可见。"
     },
     "alt:autocad:app:cadcraft.rev.bad[0]": {
       "h": "b2d45f8e6be5",
@@ -237,12 +237,12 @@
       "t": "LibreCAD 是一款免费的 2D 制图应用，绘制的平面图可以以 DXF 交换。"
     },
     "alt:autocad:app:librecad.good": {
-      "h": "316ff8b2b508",
-      "t": "**需要图层的话就从 DXF 开始。** Linux 上的 LibreCAD 列出了一个三居室住宅平面图里的图层，包括玻璃层。"
+      "h": "146a83d7ac0b",
+      "t": "**如果需要图层，请从 DXF 开始。**LibreCAD 列出了三居室房屋平面图中的图层，包括玻璃窗。"
     },
     "alt:autocad:app:librecad.bad": {
-      "h": "1beb18457e89",
-      "t": "**开始前先要 DXF。** LibreCAD 把自己的 DWG 支持描述为基础级别，我们在 Linux 上试的五个 DWG 一个都没打开。"
+      "h": "4cbeaa86e006",
+      "t": "**开始前请先要一份 DXF。**LibreCAD 将其 DWG 支持描述为基础支持，而且我们尝试的 DWG 文件都无法打开。"
     },
     "alt:autocad:app:librecad.slides[0].alt": {
       "h": "96644ed64e72",
@@ -261,16 +261,16 @@
       "t": "LibreCAD 的单色预览在一张图纸上显示了带家具的 River House 平面图"
     },
     "alt:autocad:app:librecad.rev.good[0]": {
-      "h": "316ff8b2b508",
-      "t": "**需要图层的话就从 DXF 开始。** Linux 上的 LibreCAD 列出了一个三居室住宅平面图里的图层，包括玻璃层。"
+      "h": "146a83d7ac0b",
+      "t": "**如果需要图层，请从 DXF 开始。**LibreCAD 列出了三居室房屋平面图中的图层，包括玻璃窗。"
     },
     "alt:autocad:app:librecad.rev.good[1]": {
-      "h": "e416302287ef",
-      "t": "**修改一次符号就更新所有副本。** 在 Linux 上的 LibreCAD 里，给一个植物符号加一个圆环后，三个副本都出现了这个圆环，重新打开图纸后也一样。"
+      "h": "942a4cb65e1e",
+      "t": "**编辑一次符号即可更新所有副本。**在 LibreCAD 中，我们给一个植物符号添加圆环后，三个副本都出现了圆环，重新打开图纸后也是如此。"
     },
     "alt:autocad:app:librecad.rev.bad[0]": {
-      "h": "1beb18457e89",
-      "t": "**开始前先要 DXF。** LibreCAD 把自己的 DWG 支持描述为基础级别，我们在 Linux 上试的五个 DWG 一个都没打开。"
+      "h": "4cbeaa86e006",
+      "t": "**开始前请先要一份 DXF。**LibreCAD 将其 DWG 支持描述为基础支持，而且我们尝试的 DWG 文件都无法打开。"
     },
     "alt:autocad:app:librecad.rev.bad[1]": {
       "h": "10c8b670ddc0",
@@ -349,16 +349,16 @@
       "t": "LibreCAD 的常见问题"
     },
     "alt:autocad:app:qcad.intro": {
-      "h": "e9de5424b3d2",
-      "t": "QCAD Community 是 QCAD 的免费 2D 版本。"
+      "h": "a20a3cbf42f1",
+      "t": "如果您可以交付 DXF 2000 文件，QCAD Community 适合依靠键盘进行 2D 制图。"
     },
     "alt:autocad:app:qcad.good": {
       "h": "0cc6cfd69cec",
       "t": "**绘图时保护一个图层。** 锁定玻璃层就不会误选中它。你也可以把它隐藏再显示回来。"
     },
     "alt:autocad:app:qcad.bad": {
-      "h": "86c94b240092",
-      "t": "**试用结束前先要一份 DXF。** Linux 上的 QCAD Community 打不开我们试过的任何 DWG。如果某个 DWG 能在 Professional 试用版里打开，趁能打开时保存一份 DXF 副本。"
+      "h": "52b1a8d0ac94",
+      "t": "**试用结束前请先要一份 DXF。**QCAD Community 无法打开我们的 DWG 文件。如果 DWG 能在 Professional 试用版中打开，请趁试用期间保存一份 DXF 副本。"
     },
     "alt:autocad:app:qcad.slides[0].alt": {
       "h": "f0f7287d8f08",
@@ -371,6 +371,14 @@
     "alt:autocad:app:qcad.slides[1].alt": {
       "h": "ceee1c461c78",
       "t": "QCAD Community 里的一块键盘底板，开关孔上方有一条橙色边缘"
+    },
+    "alt:autocad:app:qcad.slides[1].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "alt:autocad:app:qcad.slides[1].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
     },
     "alt:autocad:app:qcad.slides[2].alt": {
       "h": "7650d8ca33c2",
@@ -389,16 +397,16 @@
       "t": "**绘图时保护一个图层。** 锁定玻璃层就不会误选中它。你也可以把它隐藏再显示回来。"
     },
     "alt:autocad:app:qcad.rev.good[1]": {
-      "h": "bf80f60509ce",
-      "t": "**用两个字母启动工具。** QCAD 为 Community 列出了两字母快捷键。在 Linux 上，TR 选中了一个矩形，所以用 Trim 工具来缩短一条线。"
+      "h": "215faa425fed",
+      "t": "**用两个字母启动工具。**QCAD 为 Community 列出了双字母快捷键。在我们的图纸中，TR 选中了一个矩形，因此请使用 Trim 工具缩短线条。"
     },
     "alt:autocad:app:qcad.rev.bad[0]": {
-      "h": "86c94b240092",
-      "t": "**试用结束前先要一份 DXF。** Linux 上的 QCAD Community 打不开我们试过的任何 DWG。如果某个 DWG 能在 Professional 试用版里打开，趁能打开时保存一份 DXF 副本。"
+      "h": "52b1a8d0ac94",
+      "t": "**试用结束前请先要一份 DXF。**QCAD Community 无法打开我们的 DWG 文件。如果 DWG 能在 Professional 试用版中打开，请趁试用期间保存一份 DXF 副本。"
     },
     "alt:autocad:app:qcad.rev.bad[1]": {
-      "h": "4951e96a908c",
-      "t": "**发文件前先检查图纸。** 我们放了平面图的两张图纸，在 Linux 的 QCAD Community 里重新打开都是空的。图纸视口和关联图纸需要 QCAD Professional。"
+      "h": "2da50453d438",
+      "t": "**发送文件前请检查图纸页。**在 QCAD Community 中，我们放入平面图的两张图纸页重新打开后都是空白。图纸视口和链接图纸需要 QCAD Professional。"
     },
     "alt:autocad:app:qcad.rev.q[0].text": {
       "h": "eb76f137959c",
@@ -417,12 +425,12 @@
       "t": "Hacker News, 2026, 未指明 QCAD 版本"
     },
     "alt:autocad:app:qcad.rev.qa[0].q": {
-      "h": "49a04cc6952b",
-      "t": "文件能在 QCAD 试用版里打开，是否意味着 Community 也能读？"
+      "h": "961063221fea",
+      "t": "QCAD 试用版中的文件能在 Community 中打开吗？"
     },
     "alt:autocad:app:qcad.rev.qa[0].a": {
-      "h": "1132b4a5b471",
-      "t": "**不是。** 试用版包含 Professional 的 DWG 导入器。在 Linux 上，Community 打开了一些 DXF 2018 文件，但只能保存 DXF 2000 (R15)。如果你需要较新格式，请保留原文件。"
+      "h": "b973a35cd444",
+      "t": "**不能。**试用版包含 Professional 的 DWG 导入器。Community 能打开部分 DXF 2018 文件，但只能保存为 DXF 2000 (R15)。如果您需要较新的格式，请保留原文件。"
     },
     "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
       "h": "5d671adf56c4",
@@ -449,8 +457,8 @@
       "t": "处理 DWG 文件时该选 QCAD Community 还是 LibreCAD？"
     },
     "alt:autocad:app:qcad.rev.qa[2].a": {
-      "h": "a58c0820e8cb",
-      "t": "**改要 DXF。** 在 Linux 上，我们试过的 DWG 两款都打不开。如果有人需要发回 DWG，你需要另一个应用，比如 AutoCAD。"
+      "h": "5ef341e9503b",
+      "t": "**请改要一份 DXF。**LibreCAD 和 QCAD Community 都无法打开我们的 DWG 文件。如果对方需要您交付 DWG，您需要使用其他应用，例如 AutoCAD。"
     },
     "alt:autocad:app:qcad.rev.qa[2].sources[0]": {
       "h": "efd84f76d98e",
@@ -536,73 +544,21 @@
       "h": "08d534af8a92",
       "t": "十二张图纸在两个应用里看起来都正确，但没有一张只带我们的修改就回来了。QCAD 保存的 18 份副本里，14 份多了一个空页面标签，17 份多了未使用的线型。一份副本 AutoCAD 打不开。"
     },
-    "orig:autocad:plans": {
-      "h": "a86823428aaa",
-      "t": "Autodesk 列出的 AutoCAD 美国单个席位价格为每年 $2,095 或每月 $260，含 15 天试用。2026 年 12 月核查。"
-    },
-    "orig:autocad:guideLink": {
-      "h": "3f41a83d8f70",
-      "t": "查看免费的 AutoCAD 替代应用"
-    },
-    "orig:autocad:slides[0].alt": {
-      "h": "9e414883459a",
-      "t": "AutoCAD for Mac 中的办公室平面图，有一排排桌子，选中了绿色椅子，还有一个重复形状的面板"
-    },
-    "orig:autocad:perf.summary": {
-      "h": "ed32492c5f41",
-      "t": "在一张有 300,000 条线和形状的重型图纸上，我们计入评分的四项任务里，CADCraft 都比 AutoCAD 快。你最能感觉到的是移动整张图纸：CADCraft 约两秒，AutoCAD 约十一秒。缩小视图和制作 PDF，AutoCAD 各自大约慢一秒，打开文件两者都约一秒。"
-    },
-    "orig:autocad:perf.scope": {
-      "h": "7c0e18e3d3fc",
-      "t": "一张有 300,000 个对象的图纸上四项任务的中位时间，每项三轮 · 2026 年 12 月 25 日"
-    },
-    "orig:autocad:perf.method": {
-      "h": "cb00ee5391cf",
-      "t": "我们于 2026 年 12 月 25 日在同一台 MacBook Pro (M5 Pro, 48 GB memory, macOS 27.2) 上为两款应用计时：AutoCAD 2027 (26.0.119.246, trial version) 和 CADCraft 0.21.0 在一个空配置文件的 Chrome 测试版本里。图纸是一个 28.8 MB 的 DXF 文件，包含六个图层上的 300,000 条线、圆、弧和封闭框，由我们自己的脚本制作。每个应用每项任务做三次，取中间时间。计时在画面停止变化或文件完成时停止。每个应用每项任务有一分之一秒不扣分，而且至少有一个应用需要一秒以上该任务才计入评分。一位单独的读者在不看时间的情况下核查了图片，确认我们计时停止的位置。打开从文件窗口点 Open 算起，直到整张图纸显示完毕。缩小从点一下‘缩放至全部’命令算起，直到画面不再变化。移动时，我们把每次输入后的等待加总：全选、选 Move、点起点、点目标。PDF 显示移动后的图纸，时间从最后一次点击或 Return 算起，直到文件完全写完。我们还把移动后的图纸存成 DXF。两款都远在不到一秒内完成，所以不计入评分。"
-    },
-    "orig:autocad:perf.limits": {
-      "h": "02e232df93a4",
-      "t": "AutoCAD 移动时的长时间等待出现在你点起点之后：它的十一秒里约有九秒在那里。全选 AutoCAD 约花半秒，CADCraft 花一秒。我们不知道为什么起点要花那么久。我们从 AutoCAD 菜单里选 Move，因为第一次练习时它的工具栏按钮在图纸上方显示了一个提示框。打开那个菜单不到一千分之一秒，去掉它 AutoCAD 的等级也不变。缩小视图时，AutoCAD 会滑行到新视图，这占了它 1.2 秒的大部分。CADCraft 一步就跳过去了。我们保留了找到的那个设置。哪怕滑行时间不算，AutoCAD 仍会得 D。CADCraft 打开后没有立刻显示整张图纸。它还需要多点一下才能把图放进屏幕里，那一下计入了时间。AutoCAD 一次就显示了整张图纸。第 2 轮里 CADCraft 在移动步骤之间继续工作了 1.9 秒。把这 1.9 秒算进第 2 轮，中位值和两个等级都不会变。另一个程序在这台 Mac 上删文件，直到 CADCraft 第 2 轮前 30 秒才停。其他程序的负载都在我们限额内，所以这一轮算数。我们自己的检查在两款应用打开过程的一部分也在跑，AutoCAD 约占 8% 的时间，CADCraft 约占 5%。去掉后等级不变。没有任何一轮被丢弃，也没有应用在计入评分的一轮里崩溃。这些等级只比较这两款应用。AutoCAD 三轮里，缩放测试都从放大在图纸计划位置上方一部分的状态开始。我们没有测这是否改变时间。窗口清单只在每轮测试开始时记录，而不是全程记录。"
-    },
-    "orig:autocad:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "我们如何计时，以及每一轮的结果"
-    },
-    "orig:autocad:perf.short[e282ff9a505c]": {
-      "h": "ed12b0a84a6e",
-      "t": "打开一张有 300,000 个对象的图纸"
-    },
-    "orig:autocad:st:librecad-stretch-dimensions.heading": {
-      "h": "40b12433c04e",
-      "t": "新的测量值是否意味着零件还能装配？"
-    },
-    "orig:autocad:st:librecad-stretch-dimensions.body": {
-      "h": "41b6fed6cbdd",
-      "t": "**除了数字，轮廓也要看。** 我们在 LibreCAD 里的第一次拉伸把旧测量值留在了原处。下一次把 37 改成了 47，但竖直的边缘现在倾斜了。选中要拉伸的内容时，把定义尺寸的点也选进来。"
-    },
-    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
-      "h": "ff59c1498ae5",
-      "t": "LibreCAD 右侧的剖面有一个竖直的台阶，尺寸为 37"
-    },
-    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
-      "h": "bdcb1f29f260",
-      "t": "LibreCAD 里的剖面现在显示 47，原来台阶是方形的，现在肩部倾斜了"
-    },
     "cmp:autocad:gridIntro": {
-      "h": "ba36d315ef70",
-      "t": "**先看文件格式，再看你用来完成图纸的工具。** Agent-Native 版的 CADCraft 打不开 DWG，也加载不了关联图纸。DWG、关联表格和关联图纸的分数包含桌面应用 (0.22.1)。QCAD Community 有五项需要 QCAD Professional 的工具只得半分。这些包括 DWG 文件、沿路径的副本、尺寸样式、图纸视口和关联图纸。这些行把每个应用都拿 AutoCAD 的专业工具来比。对于简单的 2D 平面图，先看图层、块、捕捉和 DXF。"
+      "h": "3fbfa3b97d67",
+      "t": "请先检查文件格式。**Agent-Native 中的 CADCraft 无法打开 DWG 或加载链接图纸。**DWG、链接表格和链接图纸的评分包含桌面应用。QCAD Community 在五项需要 QCAD Professional 的工具上获得一半分数，涉及 DWG 文件、沿路径复制、标注样式、图纸视口和链接图纸。这些项目会将每款应用与 AutoCAD 的专业工具进行比较。对于简单的 2D 平面图，请优先关注图层、块、捕捉和 DXF。"
     },
     "cmp:autocad:takeaway": {
-      "h": "ff4101930e6d",
-      "t": "**保留 AutoCAD**，如果客户期待可编辑的 DWG、你做 3D 建模，或者你跨多张图纸管理图纸集。\n\n**试 CADCraft**，做不需要发回 AutoCAD 的个人 2D 平面图。DXF 文件是浏览器入场的方式，而且因为网页应用没有自动保存，常保存很重要。\n\n**试 LibreCAD**，做单张图纸的 DXF 工作，尤其是你要复用符号或需要按比例的 PDF 时。保留原布局的副本。\n\n**试 QCAD Community**，用键盘制图，前提是你的团队接受 DXF 2000。你收到较新的图纸时保留原文件，保存后检查图纸。"
+      "h": "6569c99c3e5e",
+      "t": "**如果客户需要可编辑的 DWG 文件、您要进行 3D 建模，或需要管理跨图纸的图纸页，请继续使用 AutoCAD。**\n\n如果您只画个人 2D 平面图，不需要再交回 AutoCAD，可以试试 CADCraft。浏览器版通过 DXF 文件导入，而且网页应用没有自动保存功能，因此请经常保存。\n\n如果您要处理单页 DXF 图纸，尤其是需要重复使用符号或按比例输出 PDF，可以试试 LibreCAD。请保留原始布局的副本。\n\n如果您的团队接受 DXF 2000，且您习惯用键盘制图，可以试试 QCAD Community。收到较新的图纸时请保留原文件，并在保存后检查图纸页。"
     },
     "cmp:autocad:method": {
-      "h": "313530ff3b85",
-      "t": "AutoCAD 用的是 Autodesk 的文档。我们用 CADCraft web 0.21.0 填充了 Joshua Vasquez (CC BY 4.0) 的 Jubilee 背板，打印了一份单色 PDF，并在重新打开 DXF 后编辑了填充。我们还试着以参考方式附加一个 DWG 和一个 DXF。DWG、填充、打印样式、3D 建模、图纸布局和 DXF 用的是 web 0.21.0 资料。我们还读了 0.22.1 桌面文档中关于 DWG、CSV 链接和关联图纸的内容。其余行用的是 0.22.1 资料。\n\n我们在 Linux 上的窗口里测试了 LibreCAD 2.2.1.6 和 QCAD Community 27.1.0.0。我们用少量代码改动做了 Linux 和 Qt 兼容，从源码构建了免费的 QCAD 版本。\n\n做 Linux 功能核查时，我们每个 DWG 至少试两次。LibreCAD 五个 DWG 一个都打不开，包括两个 R14 图纸。QCAD Community 我们试的三个 R14 文件一个都打不开。我们在每个应用里核查了保存的 DXF，并用脚本检查了图纸内容。两款里我们还试了捕捉、图层、块、填充、格式化注释、黑白 PDF 和圆形副本。其他功能细节来自制作者的文档和公开源码。\n\n每个功能同等计分，部分支持得半分。对于 LibreCAD 和 QCAD Community，如果在制作者文档或我们测试版本公开源码里找不到某个功能，我们标记为缺失。如果 QCAD 只在 Professional 里卖某项功能，就算部分支持，哪怕 Community 不包含它。\n\n兼容性方面，CADCraft web 0.21.0、QCAD Community 和 LibreCAD 用了同一批 20 张图纸。这 20 张是公开文件，显示机器零件、面板和建筑构件，由七家公司和开源硬件项目发布。大多数只显示单个零件，八张有不到 20 个形状。它们不能说明应用处理一整套施工图纸时的表现。一张图纸必须在我们测试的应用里看起来正确，在 AutoCAD 里再看一遍也正确。我们只统计那些保留了我们修改、且没有其他改动的副本。应用新增或丢弃的未使用条目，比如空图层或多余线型，算作改动。LibreCAD 给它保存的 18 份副本都加了未使用的线型，而且打不开两个 DWG，所以 20 张里一张都没通过。其中 12 张图纸本身在两个应用里看起来都正确。LibreCAD 还改了这 12 张里三张的单位，并丢掉了 18 份副本里四份的页面标签。另有两张我们第一次看到的只有一角，所以无法判断它们的样子。QCAD Community 也打不开两个 DWG，20 张里一张都没通过。其中 12 张图纸本身在两个应用里看起来都正确。QCAD Community 给 14 份副本加了空页面标签，包括那 12 份，还给它保存的 18 份副本里 17 份加了未使用的线型。CADCraft 给 17 份副本加了空图层。另一份里钻孔说明下方的两条线被截短了。它打不开两个 DWG，20 张里一张都没通过。其中 14 张图纸本身在两个应用里看起来都正确。这三款应用的副本各有一份 AutoCAD 打不开。AutoCAD 是自己格式的标杆，所以我们没有单独测它。总体评分里它得满分。\n\n我们没有测速度。开发等级衡量的是发布以来有公开发布的完整月份占比，最多十二个月。缺陷报告不计入用户反馈。2026 年 12 月更新。"
+      "h": "86964f78a108",
+      "t": "我们参考了 Autodesk 的 AutoCAD 文档。我们使用 CADCraft web 0.21.0，为 Joshua Vasquez 的 Jubilee 背板填充图案（CC BY 4.0），将带有青色填充图案的单色 PDF 打印在一张 A4 纸上，并在重新打开 DXF 后编辑填充图案。我们还试着将 DWG 和 DXF 作为参照文件附加。DWG、填充图案、打印样式、3D 建模、图纸布局和 DXF 相关内容参考了 web 0.21.0 的资料。我们还阅读了 0.22.1 桌面版中有关 DWG、CSV 链接和关联图纸的文档。其他行使用的是 0.22.1 的资料。\n\n我们在 Linux 上的各自窗口中测试了 LibreCAD 2.2.1.6 和 QCAD Community 27.1.0.0。我们从源代码构建了免费的 QCAD 版本，并做了少量代码修改以兼容 Linux 和 Qt。\n\n在 Linux 功能检查中，我们对每个 DWG 至少尝试了 2 次。LibreCAD 无法打开 5 个 DWG 中的任何一个，其中包括 2 个 R14 图纸。QCAD Community 无法打开我们尝试的 3 个 R14 文件中的任何一个。我们在各应用中检查了保存后的 DXF，并使用脚本检查图纸内容。我们还在两款应用中试用了捕捉、图层、块、填充图案、格式化注释、黑白 PDF 和圆形阵列。其他功能详情来自开发者文档和公开源代码。\n\n每项功能的权重相同，部分支持计半分。对于 LibreCAD 和 QCAD Community，如果我们在开发者文档或所测版本的公开源代码中找不到某项功能，就将其标记为缺失。如果 QCAD 只在 Professional 版中提供这些功能之一，则算作部分支持，即使 Community 版不包含该功能。\n\n兼容性测试中，我们使用同一组 20 张图纸测试 CADCraft web 0.21.0、QCAD Community 和 LibreCAD。这 20 张图纸是公开文件，展示了机器零件、面板和建筑构件，由 7 家公司和开源硬件项目发布。大多数图纸只展示一个零件，其中 8 张少于 20 个图形对象。它们无法体现应用处理整套施工图纸的表现。图纸必须在我们测试的应用中显示正确，并且在 AutoCAD 中再次打开时也显示正确，才算通过。我们只统计保留了编辑内容且没有其他更改的副本。应用添加或删除的未使用条目，例如空图层或备用线型，也算作更改。LibreCAD 在保存的全部 18 份副本中都添加了未使用的线型，而且无法打开 2 个 DWG，因此 20 张图纸没有一张通过。在其中 12 张中，图纸本身在两个应用中都显示正确。LibreCAD 还更改了这 12 张中的 3 张的单位，并在 18 份副本中的 4 份里丢失了页面标签。另有 2 张图纸首次打开时只显示了一个角落，因此我们无法判断显示效果。QCAD Community 也无法打开这 2 个 DWG，20 张图纸没有一张通过。在其中 12 张中，图纸本身在两个应用中都显示正确。QCAD Community 在 14 份副本中添加了空页面标签，包括上述 12 份；在保存的 18 份副本中，有 17 份添加了未使用的线型。CADCraft 在 17 份副本中添加了空图层。另有一份副本中，钻孔注释下方的 2 条线被截短。它无法打开这 2 个 DWG，因此 20 张图纸没有一张通过。在其中 14 张中，图纸本身在两个应用中都显示正确。AutoCAD 无法打开这 3 款应用各自生成的 1 份副本。AutoCAD 是其自身文件格式的参考标准，因此我们没有单独测试它。在“总体”评分中，AutoCAD 按满分计算。\n\n开发情况按发布以来有公开版本的完整月份占比衡量，最多统计 12 个月。错误报告不计入用户反馈。最后更新于 2026 年 12 月。"
     },
     "cmp:autocad:row:dwg-files.note": {
-      "h": "3e8c6cc80181",
-      "t": "CADCraft 文档说其桌面应用 (0.22.1) 能读 DWG 文件，但保存时可能丢对象。CADCraft web 0.21.0 拒绝了我们试图附加的 DWG，并建议用 DXF。LibreCAD 有一个基础的 DWG 导入器，但我们在 Linux 上五个文件一个都没打开。Linux 上的 QCAD Community 打不开我们试过的任何 DWG。QCAD 把 DWG 留给了 Professional。"
+      "h": "507604de32a4",
+      "t": "CADCraft 的文档称其桌面应用可以读取 DWG 文件，但保存时可能会丢失对象。我们尝试在 CADCraft 网页应用中附加 DWG，应用拒绝了该文件并建议使用 DXF。LibreCAD 有基础的 DWG 导入器，但我们在 Linux 上尝试的五个文件都无法打开。Linux 上的 QCAD Community 也无法打开我们尝试的任何 DWG。QCAD 仅在 Professional 中提供 DWG 支持。"
     },
     "cmp:autocad:row:object-snaps.note": {
       "h": "e539a40dd4b5",
@@ -621,12 +577,12 @@
       "t": "AutoCAD 和 CADCraft 都能保存命名的尺寸样式。QCAD 把尺寸样式列为 Professional 功能。LibreCAD 为整张图纸设置尺寸大小、单位和精度，没有可切换的命名样式。"
     },
     "cmp:autocad:row:hatches.note": {
-      "h": "916d7cb726ae",
-      "t": "在 CADCraft web 0.21.0 里，一个 ANSI31 填充填满了面板并保持孔洞清晰。文档列出了 23 种图案，但填充对话框里没有预览。在 Linux 上，LibreCAD 和 QCAD Community 都填满了区域并保持开口清晰。在两款 Linux 应用里轮廓是我们自己选的。我们没有测试 LibreCAD 对复杂区域的自动填充，QCAD 把那些留给了 Professional。"
+      "h": "b0ee7bc9cccf",
+      "t": "在 CADCraft 中，ANSI31 填充覆盖了面板，同时保留了清晰的孔洞。文档列出了 23 种图案，但填充对话框中没有预览。在 Linux 上，LibreCAD 和 QCAD Community 都能填充区域并保留其中的开口。在这两款 Linux 应用中，我们都手动选择了轮廓。我们没有测试 LibreCAD 自动填充复杂区域的功能，QCAD 则仅在 Professional 中提供该功能。"
     },
     "cmp:autocad:row:sheet-layouts.note": {
-      "h": "512043052d20",
-      "t": "AutoCAD 支持按比例视图。CADCraft 的 0.21.0 文档介绍了图纸如何按比例显示一张图纸。在 Linux 上 LibreCAD 和 QCAD Community 保存后都丢了图纸内容。LibreCAD 能缩放打印件，但没有把按比例视图放到图纸上的工具。QCAD 把那些留给了 Professional。"
+      "h": "4cb9590120f9",
+      "t": "AutoCAD 支持按比例显示视图。CADCraft 的文档展示了如何在图纸页上按比例显示图纸。在 Linux 上，LibreCAD 和 QCAD Community 保存后都丢失了图纸页内容。LibreCAD 可以按比例打印，但没有工具可以在图纸页上放置按比例显示的视图。QCAD 仅在 Professional 中提供这项功能。"
     },
     "cmp:autocad:row:grid-and-circle-copies.note": {
       "h": "8190178d17e8",
@@ -641,20 +597,20 @@
       "t": "CADCraft 的文字编辑器在输入时不显示制表符、缩进和列的最终位置。LibreCAD 和 QCAD Community 能改字体和行距，但两款编辑器都没有制表符、缩进或列的控件。"
     },
     "cmp:autocad:row:dxf-files.note": {
-      "h": "b8511bd8cf9f",
-      "t": "我们在 CADCraft web 0.21.0 里重新打开保存的 DXF，选中填充并改其比例为 3。CADCraft 文档说 DXF 保存从 2000 到 2018。它存不了 R12，连接多个箭头到一条注释的独立线可能会合并。在 Linux 上，LibreCAD 保存了一份 DXF 2007 副本。QCAD Community 打开了一些 DXF 2018 图纸，但保存只提供 DXF 2000 (R15)。两款 Linux 应用都在纸面图纸上丢了内容。"
+      "h": "4413c53603bd",
+      "t": "我们在 CADCraft 中重新打开保存的 DXF，选中填充并将比例更改为 3。CADCraft 文档说明支持保存 DXF 2000 至 2018 格式。它无法保存为 R12，而且连接多个箭头与一条注释的独立线条可能会合并。在 Linux 上，LibreCAD 保存了 DXF 2007 副本。QCAD Community 能打开部分 DXF 2018 图纸，但保存时只提供 DXF 2000 (R15)。两款 Linux 应用都丢失了图纸页上的内容。"
     },
     "cmp:autocad:row:plot-styles.note": {
-      "h": "47e1efdb0da3",
-      "t": "在 CADCraft web 0.21.0 里，monochrome.ctb 在一份一页的 PDF 里把青色填充变成了黑色。文档说 CADCraft 无法读取 AutoCAD 的二进制 CTB 或 STB 文件。LibreCAD 和 QCAD Community 能把彩色图纸打印成黑白。两款都没有加载 CTB 或 STB 文件的命令。"
+      "h": "f85c44805fe2",
+      "t": "在 CADCraft 中，monochrome.ctb 将单页 PDF 里的青色填充打印成了黑色。文档称 CADCraft 无法读取 AutoCAD 的二进制 CTB 或 STB 文件。LibreCAD 和 QCAD Community 都能将彩色图纸打印成黑白。两者都没有加载 CTB 或 STB 文件的命令。"
     },
     "cmp:autocad:row:drawing-packages.note": {
       "h": "9ac0d7cddc8b",
       "t": "用 CADCraft、LibreCAD 或 QCAD Community 时，发送图纸前你要自己收集关联文件。"
     },
     "cmp:autocad:row:linked-drawings.note": {
-      "h": "afd4a06ebb09",
-      "t": "AutoCAD 能附加、重新加载和卸载一张图纸。CADCraft 为其桌面应用 (0.22.1) 记录了这些命令，不过关闭文件时会忘记你卸载了哪些图纸。在 CADCraft web 0.21.0 里，我们试图关联的 DXF 在第二个选项卡里打开。两张图纸都没有列出任何参考。QCAD 把外部参照留给了 Professional。LibreCAD 把导入的图纸作为块复制进文件，与原文件没有链接。"
+      "h": "bd554bc43236",
+      "t": "AutoCAD 可以附加、重新加载和卸载图纸。CADCraft 的文档为桌面应用列出了这些命令，但关闭文件后，已卸载的图纸不会保留卸载状态。在 CADCraft 网页应用中，我们尝试链接的 DXF 在第二个标签页中打开。两张图纸都没有列出参照。QCAD 仅在 Professional 中提供外部参照。LibreCAD 会将导入的图纸作为块复制到文件中，不会保留指向原文件的链接。"
     },
     "cmp:autocad:row:sheet-set-manager.note": {
       "h": "08394c880216",
@@ -669,16 +625,16 @@
       "t": "CADCraft 缺少 AutoCAD 的 Trace 工具，那个工具能在不改原图的情况下标注图纸。LibreCAD 和 QCAD Community 也缺少。在单独图层上标注仍然改了图纸。"
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "ebde180a49ba",
-      "t": "CADCraft 的桌面应用 (0.22.1) 能链接 CSV 文件。它无法链接 Excel 区域，也无法写回修改。LibreCAD 能从文本文件导入点，QCAD Community 能从 CSV 绘图。我们在两款里都没找到让表格与文件保持链接的方法。"
+      "h": "2e40e753375a",
+      "t": "CADCraft 桌面应用可以链接 CSV 文件，但无法链接 Excel 区域，也无法将更改写回文件。LibreCAD 可以从文本文件导入点，QCAD Community 可以根据 CSV 绘图。我们没有找到在这两款应用中将表格与文件保持链接的方法。"
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",
       "t": "AutoCAD 和 CADCraft 能在移动线条时保持它们平行。LibreCAD 和 QCAD Community 能画一条平行线，但编辑后就不再保持平行了。"
     },
     "cmp:autocad:row:3d-modeling.note": {
-      "h": "abb5c47a3ff1",
-      "t": "CADCraft 的 0.21.0 文档把 3D 实体和曲面列为缺失。LibreCAD 和 QCAD Community 是 2D 制图工具。"
+      "h": "8261f3964ab4",
+      "t": "CADCraft 的文档将 3D 实体和曲面列为缺失功能。LibreCAD 和 QCAD Community 都是 2D 制图工具。"
     },
     "cmp:autocad:fb[0].love": {
       "h": "7deb7eecac5b",
@@ -745,16 +701,24 @@
       "t": "GitHub, 2026, 关于缩小查看"
     },
     "cmp:autocad:trial.summary": {
-      "h": "ed32492c5f41",
-      "t": "在一张有 300,000 条线和形状的重型图纸上，我们计入评分的四项任务里，CADCraft 都比 AutoCAD 快。你最能感觉到的是移动整张图纸：CADCraft 约两秒，AutoCAD 约十一秒。缩小视图和制作 PDF，AutoCAD 各自大约慢一秒，打开文件两者都约一秒。"
+      "h": "b3f0aa9540ea",
+      "t": "**移动整张图纸时，CADCraft 为我们节省的时间最多。**对于我们这样的大型平面图，等待时间约为两秒，而 AutoCAD 需要十一秒。\n\nCADCraft 缩小视图并生成 PDF 也更快。它打开文件也稍快一些，不过两款应用都足够快，几乎感觉不到差别。"
     },
     "cmp:autocad:trial.method": {
       "h": "d893dfb9ae25",
       "t": "我们于 2026 年 12 月 25 日在同一台 MacBook Pro (M5 Pro, 48 GB memory, macOS 27.2) 上为两款应用计时：AutoCAD 2027 (26.0.119.246, trial version) 和 CADCraft 0.21.0 在一个空配置文件的 Chrome 测试版本里。图纸是一个 28.8 MB 的 DXF 文件，包含六个图层上的 300,000 条线、圆、弧和封闭框，由我们自己的脚本制作。每个应用每项任务做三次，取中间时间。计时在画面停止变化或文件完成时停止。每个应用每项任务有一分之一秒不扣分，而且至少有一个应用需要一秒以上该任务才计入评分。一位单独的读者在不看时间的情况下核查了图片，确认我们计时停止的位置。打开从文件窗口点 Open 算起，直到整张图纸显示完毕。缩小从点一下‘缩放至全部’命令算起，直到画面不再变化。移动时，我们把每次输入后的等待加总：全选、选 Move、点起点、点目标。PDF 显示移动后的图纸，时间从最后一次点击或 Return 算起，直到文件完全写完。我们还把移动后的图纸存成 DXF。两款都远在不到一秒内完成，所以不计入评分。AutoCAD 移动时的长时间等待出现在你点起点之后：它的十一秒里约有九秒在那里。全选 AutoCAD 约花半秒，CADCraft 花一秒。我们不知道为什么起点要花那么久。我们从 AutoCAD 菜单里选 Move，因为第一次练习时它的工具栏按钮在图纸上方显示了一个提示框。打开那个菜单不到一千分之一秒，去掉它 AutoCAD 的等级也不变。缩小视图时，AutoCAD 会滑行到新视图，这占了它 1.2 秒的大部分。CADCraft 一步就跳过去了。我们保留了找到的那个设置。哪怕滑行时间不算，AutoCAD 仍会得 D。CADCraft 打开后没有立刻显示整张图纸。它还需要多点一下才能把图放进屏幕里，那一下计入了时间。AutoCAD 一次就显示了整张图纸。第 2 轮里 CADCraft 在移动步骤之间继续工作了 1.9 秒。把这 1.9 秒算进第 2 轮，中位值和两个等级都不会变。另一个程序在这台 Mac 上删文件，直到 CADCraft 第 2 轮前 30 秒才停。其他程序的负载都在我们限额内，所以这一轮算数。我们自己的检查在两款应用打开过程的一部分也在跑，AutoCAD 约占 8% 的时间，CADCraft 约占 5%。去掉后等级不变。没有任何一轮被丢弃，也没有应用在计入评分的一轮里崩溃。这些等级只比较这两款应用。AutoCAD 三轮里，缩放测试都从放大在图纸计划位置上方一部分的状态开始。我们没有测这是否改变时间。窗口清单只在每轮测试开始时记录，而不是全程记录。"
     },
-    "cmp:autocad:trial.urn": {
-      "h": "7c70241e7cf9",
-      "t": "AutoCAD 的速度等级来自我们与 CADCraft 的对比。我们还没有为 LibreCAD 或 QCAD 计时。"
+    "cmp:autocad:add[0].summary": {
+      "h": "cc57d1195ccc",
+      "t": "CADCraft 打开大图纸并将其适配到屏幕上的速度最快。**移动整张平面图时，LibreCAD 速度最快。**\n\n如果您经常移动大图纸，这一点很有用。在 LibreCAD 中移动约需四秒，在 CADCraft 中需七秒，在 QCAD Community 中则接近两分钟。"
+    },
+    "cmp:autocad:add[0].method": {
+      "h": "751693cc7acf",
+      "t": "2026 年 12 月 26 日，我们在一台配备 16 个虚拟 CPU 和 NVIDIA L4 的 Ubuntu 24.04 云计算机上，对每项任务各运行了三次。我们根据开发者公开的代码构建了 LibreCAD 2.2.1.7 和 QCAD Community 3.33.1。两者都使用 Qt 5.15.13。我们使用了同一份 28.8 MB DXF 文件，其中有 300,000 个对象，分布在六个图层上。打开计时从开始到整张图纸显示完成，包括 LibreCAD 额外执行的 Zoom Auto 命令。我们将四次适配图纸的等待时间相加，期间从近景逐步缩小。移动操作的计时包括全选、选择 Move、输入起点和终点并确认所需的等待时间，也包括打开 LibreCAD 菜单。我们将所有内容向右移动 420 个单位、向上移动 297 个单位。每条命令执行后，我们记录最后一次可见变化的时间。我们在同一台 Linux 机器上的 Chrome for Testing 159.0.8154.112 中运行 CADCraft 0.21.0。QCAD 和 CADCraft 在打开时显示了整张图纸。三轮测试结果全部计入。这项测试只衡量一张大图纸。"
+    },
+    "cmp:autocad:add[0].gn[CADCraft]": {
+      "h": "73c6e2130f71",
+      "t": "CADCraft 在这里获得 B，在其单独页面上获得 A。我们在 Linux 上通过 Chrome for Testing 测试 CADCraft，并与 LibreCAD 和 QCAD Community 对比。我们在 Mac 上将它与 AutoCAD 对比，因此这两个等级无法直接比较。"
     },
     "cmp:autocad:qa[0][0]": {
       "h": "1f17388fe4d1",
@@ -815,22 +779,6 @@
     "cmp:autocad:qa[4][2]": {
       "h": "6e95123e96bd",
       "t": "CADCraft 的路线图"
-    },
-    "gr:alternatives/autocad:LibreCAD:Performance.s": {
-      "h": "bafcc833beb8",
-      "t": "我们把 LibreCAD 排除在 AutoCAD 速度测试之外，因为它的 Mac 应用没有得到制作者签名。"
-    },
-    "gr:alternatives/autocad:LibreCAD:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
-    "gr:alternatives/autocad:QCAD Community:Performance.s": {
-      "h": "e74de45ee6ea",
-      "t": "我们把 QCAD 排除在 AutoCAD 速度测试之外，因为它的下载打开的是付费 Professional 版的试用。"
-    },
-    "gr:alternatives/autocad:QCAD Community:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
     }
   }
 }

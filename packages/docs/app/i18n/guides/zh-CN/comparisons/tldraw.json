@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "94c5ec83067f",
-      "t": "在浏览器打开 **tldraw** 或 **Excalidraw** 就能免费开始涂鸦。**AFFiNE** 把白板放在工作区里，和你的文档在一起。下周邀请人进来或回来白板时，什么变了？"
+      "h": "2a096fd63156",
+      "t": "**tldraw 和 Excalidraw 都可以让你免费在浏览器中开始绘图。**该怎么选，取决于你如何整理图画，以及之后想修改什么。"
     },
     "alt:tldraw:overview": {
-      "h": "d2bcfb848158",
-      "t": "**Excalidraw 把输入的流程图变成可以移动的方框。** 在 tldraw 里你可以把一张白板分成多页。AFFiNE 把图稿和你的文字笔记放在一个文档里。"
+      "h": "a6300ff9a55c",
+      "t": "在一个 tldraw 画图中保留多个页面，或在 Excalidraw 中把输入的流程图变成可移动的方框。AFFiNE 能让图画和文字笔记保存在同一份文档中。"
     },
     "alt:tldraw:orig.intro": {
       "h": "66e776ba53bc",
@@ -117,24 +117,16 @@
       "t": "tldraw 关于其桌面应用"
     },
     "alt:tldraw:app:excalidraw.intro": {
-      "h": "5b07060e7017",
-      "t": "Excalidraw 是免费浏览器白板，无需账户就能打开。它总体得 C，被打不开 tldraw 文件拖累。"
+      "h": "26353f952ea0",
+      "t": "Excalidraw 是一款免费的白板工具，无需账号就能一起绘图。已有画板请继续用 tldraw，因为 Excalidraw 无法打开它的文件。"
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
       "t": "Excalidraw 里的发布计划。Build 方框往右拖再拖回，箭头一直连着。"
     },
-    "alt:tldraw:app:excalidraw.slides[0].caption": {
-      "h": "968eb461a96e",
-      "t": "发布计划是虚构的。"
-    },
     "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
       "h": "31aef7811ff5",
       "t": "Excalidraw 里的发布计划。Build 方框往右拖再拖回，箭头一直连着。"
-    },
-    "alt:tldraw:app:excalidraw.slides[0].clip.caption": {
-      "h": "968eb461a96e",
-      "t": "发布计划是虚构的。"
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -249,20 +241,12 @@
       "t": "Excalidraw 项目页"
     },
     "alt:tldraw:app:affine.intro": {
-      "h": "10f29de47a91",
-      "t": "AFFiNE 是免费工作区，每个文档能在页面和白板间切换，白板把你的笔记、图片和链接放一起。"
+      "h": "a2b4e8d5928c",
+      "t": "AFFiNE 可以让你免费把笔记和草图放在一起。同一份文档可以在页面和白板之间切换。"
     },
     "alt:tldraw:app:affine.slides[0].alt": {
       "h": "ac91f1570ec6",
       "t": "AFFiNE 里叫 Spring launch plan 的白板，三条彩色笔记、清单、一张老巴士照片和三方框箭头连接"
-    },
-    "alt:tldraw:app:affine.slides[0].caption": {
-      "h": "968eb461a96e",
-      "t": "发布计划是虚构的。"
-    },
-    "alt:tldraw:app:affine.slides[0].credit.text": {
-      "h": "a161a99eaa69",
-      "t": "照片：Pablo Garcia Saldaña, CC0"
     },
     "alt:tldraw:app:affine.rev.intro": {
       "h": "766f42d74f05",
@@ -337,8 +321,8 @@
       "t": "访问 AFFiNE"
     },
     "alt:tldraw:compat.heading": {
-      "h": "d2ce98efad95",
-      "t": "粘贴进 Excalidraw 后还能继续编辑 tldraw 白板吗？"
+      "h": "27bbd76b196d",
+      "t": "我可以把可编辑的画板粘贴到 Excalidraw 中吗？"
     },
     "alt:tldraw:compat.body": {
       "h": "e886ac5b8920",
@@ -369,32 +353,20 @@
       "t": "我们从 tldraw 粘贴的 20 张白板全只到纯文本。你得在 Excalidraw 里重画方框和箭头。"
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
-      "h": "3376bd93b5d9",
-      "t": "未试"
+      "h": "44c23fb4e5a7",
+      "t": "无法打开 tldraw 文件"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "af3204b77718",
-      "t": "我们没试过把 tldraw 白板搬进 AFFiNE。"
+      "h": "75d4ca238237",
+      "t": "AFFiNE 的导入列表包括 Markdown、HTML、Notion、Obsidian、Bear、OneNote、Docx 和 Snapshot，没有 tldraw。在本地工作区中，我们尝试用 Markdown 导入一个 .tldr 画板文件，但失败并显示“No file selected”，也没有创建新文档。"
     },
-    "alt:tldraw:cred[0].text": {
-      "h": "98837f3b91e4",
-      "t": "AFFiNE 白板图片：发布计划是虚构的。"
-    },
-    "alt:tldraw:cred[1].text": {
-      "h": "2ecfa3637935",
-      "t": "Excalidraw 发布计划片段：发布计划是虚构的。"
-    },
-    "orig:tldraw:plans": {
-      "h": "50dac0b4cb0e",
-      "t": "tldraw 把它的网页和桌面白板列为**免费**。免费账户加评论和已保存白板列表。在在线产品里用工具包的开发者需要许可。核查于 2026 年 12 月。"
-    },
-    "orig:tldraw:guideLink": {
-      "h": "c5fb3f25f142",
-      "t": "对比 tldraw 替代品"
+    "cmp:tldraw:gridIntro": {
+      "h": "06d71da8d8c9",
+      "t": "**用 tldraw 在一个画图中保留多个页面。**Excalidraw 可以把输入的流程图变成可移动的方框。AFFiNE 可以让格式化笔记和画板放在一起。"
     },
     "cmp:tldraw:takeaway": {
-      "h": "121669e38407",
-      "t": "**换到 Excalidraw：**如果你想现在就无需账户和别人一起画、往自己的产品里加白板，或喜欢真铅笔风。\n\n**选 AFFiNE：**如果你想白板和笔记住在一起、一个工作区留几份文档，或在自己服务器跑整个工作区（最多十人免费）。它的 AI 是付费附加件，来宾和你一起画需要账户。\n\n**留在 tldraw：**如果你把白板分成多页，或常发只能看的链接。它免费，没有账单要逃。\n\n继续在 tldraw 里编辑你现有的 tldraw 白板。画画是 Excalidraw 的全部工作，没人需要账户。AFFiNE 功能稍好一点，因为它还有格式化文字、视频和免费 PDF 导出。"
+      "h": "802f4d39df11",
+      "t": "如果你现在就想和别人一起绘图且无需账号，想给自己的产品添加白板，或喜欢真实铅笔的效果，可以切换到 Excalidraw。\n\n如果你想让画板和笔记放在一起、在一个工作区中保留多份文档，或在自己的服务器上运行整个工作区（最多十人免费），可以选择 AFFiNE。它的 AI 功能需要付费，访客也需要账号才能和你一起绘图。\n\n如果你把画板分成多个页面，或经常发送只供别人查看的链接，可以继续使用 tldraw。它是免费的，因此也没有账单需要摆脱。\n\n**继续在 tldraw 中编辑已有的 tldraw 画板。**绘图是 Excalidraw 的全部用途，而且任何人都无需账号。AFFiNE 的功能稍好一些，因为它还支持格式化文本、视频和免费导出 PDF。"
     },
     "cmp:tldraw:method": {
       "h": "1e448d23be6c",
@@ -576,6 +548,98 @@
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
+    "cmp:tldraw:trial.scope": {
+      "h": "9f0bf58f3fda",
+      "t": "三轮测试中八张图表的总耗时中位数 · 2026 年 12 月 26 日"
+    },
+    "cmp:tldraw:trial.summary": {
+      "h": "fa984f3323bc",
+      "t": "**速度不太可能决定你更喜欢哪款编辑器。**Excalidraw 打开大型座位图稍快一些，而 tldraw 移动座位和撤销操作更快。两者都获得了 A 级。"
+    },
+    "cmp:tldraw:trial.method": {
+      "h": "31eaef9c5223",
+      "t": "我们将 tldraw 5.7.0 和 Excalidraw 0.18.1 分别嵌入独立的本地测试页面。在同一台 Mac mini（M4、10 核、16 GB 内存、macOS 26.6.2）上，使用 headless Chrome 159.0.8154.113 离线运行两者。每轮测试包含八张不同的座位图，每张有 3,240 个座位。最大的差距出现在移动座位时，平均每张图约 72 毫秒。测试前，我们约定每项操作相差不超过 100 毫秒视为相同，八项操作合计为 800 毫秒。每项任务中，我们把八次等待时间相加，并取三轮测试总耗时的中位数。打开图表、开始拖动选中的座位或按下 Undo 时开始计时。整张图放置完毕且页面再次响应时停止计时。我们还计入了操作开始后两秒内出现的任何超过一秒的卡顿。另一位 AI 检查员在不知道应用名称和耗时的情况下检查了全部 144 张最终图片，没有发现错误。这些结果无法说明网站加载速度，也无法反映手绘或协作的体验。"
+    },
+    "cmp:tldraw:trial.gn[tldraw]": {
+      "h": "0de84cabd37e",
+      "t": "这些评级仅比较了我们自有测试页面中运行的两款编辑器。AFFiNE 未参与这项测试。"
+    },
+    "cmp:tldraw:trial.gn[Excalidraw]": {
+      "h": "0de84cabd37e",
+      "t": "这些评级仅比较了我们自有测试页面中运行的两款编辑器。AFFiNE 未参与这项测试。"
+    },
+    "cmp:tldraw:qa[0][0]": {
+      "h": "50ba8c8cc116",
+      "t": "tldraw 是开源的吗？"
+    },
+    "cmp:tldraw:qa[0][1]": {
+      "h": "e93e45fe0fed",
+      "t": "**你可以查看 tldraw 的代码，但许可证有所限制。**在正式产品中使用需要试用、商业或业余爱好者许可证。Excalidraw 的 MIT 许可证没有这类规定。AFFiNE 的大部分内容，包括白板编辑器，都采用 MIT 许可证；但它的服务器代码和部分原生桌面代码使用 AFFiNE 自己的许可证。"
+    },
+    "cmp:tldraw:qa[0][2]": {
+      "h": "6b93c651a69c",
+      "t": "tldraw 的许可证"
+    },
+    "cmp:tldraw:qa[1][0]": {
+      "h": "75c216690f94",
+      "t": "使用 tldraw 需要账号吗？"
+    },
+    "cmp:tldraw:qa[1][1]": {
+      "h": "67219b81d50e",
+      "t": "**绘图或保存图片不需要。**要通过 tldraw 网站分享内容或将画板保存在列表中，则需要一个免费账号。创建账号前，请先将未登录时的作品保存为文件，因为保存在浏览器中的画板在迁移时可能会丢失。"
+    },
+    "cmp:tldraw:qa[1][2]": {
+      "h": "24c136df5eac",
+      "t": "tldraw 账号能做什么"
+    },
+    "cmp:tldraw:qa[2][0]": {
+      "h": "54db775e68f0",
+      "t": "Excalidraw 有页面吗？"
+    },
+    "cmp:tldraw:qa[2][1]": {
+      "h": "6c024f8f124e",
+      "t": "**没有。**你可以在一张大画布上为每个主题创建单独的画框。Present frames 模组可以让你用方向键逐个浏览。Plus 可以让你把不同图画保存在文件夹中。"
+    },
+    "cmp:tldraw:qa[2][2]": {
+      "h": "4f55d1f7d8a8",
+      "t": "获取 Present frames 模组"
+    },
+    "cmp:tldraw:qa[3][0]": {
+      "h": "8b46af7158ca",
+      "t": "我的 Excalidraw 图画保存在哪里？"
+    },
+    "cmp:tldraw:qa[3][1]": {
+      "h": "84519a99cac7",
+      "t": "**保存在浏览器中，一次一张。**清除浏览器数据可能会将其删除，所以请把重要内容保存为文件。Plus 提供文件夹和云存储，每人每月 $7，或按年付费每人每月 $6。"
+    },
+    "cmp:tldraw:qa[3][2]": {
+      "h": "77bbd3450517",
+      "t": "Excalidraw Plus 包含哪些内容"
+    },
+    "cmp:tldraw:qa[4][0]": {
+      "h": "3bf3539ef26a",
+      "t": "哪些人适合继续使用 tldraw？"
+    },
+    "cmp:tldraw:qa[4][1]": {
+      "h": "e7fd171772b0",
+      "t": "**如果你需要继续编辑已有画板、使用独立页面，或经常发送只供别人查看的链接，就可以继续使用。**tldraw 是免费的，因此也没有账单需要摆脱。如果你想现在就和别人一起绘图且无需账号、需要任意颜色，或要给自己的产品添加白板，可以切换到 Excalidraw。如果你想让画板和笔记保存在同一工作区，并在自己的服务器上运行（最多十人免费），可以选择 AFFiNE。"
+    },
+    "cmp:tldraw:qa[4][2]": {
+      "h": "bcd0c7cc2a19",
+      "t": "打开 Excalidraw"
+    },
+    "cmp:tldraw:qa[5][0]": {
+      "h": "6976940868c9",
+      "t": "AFFiNE 需要账号吗？"
+    },
+    "cmp:tldraw:qa[5][1]": {
+      "h": "c70f78f2d233",
+      "t": "**本地绘图不需要。**AFFiNE 桌面应用会在你的设备上保存本地工作区。在云工作区中协作绘图则需要免费账号和通过电子邮件发送的邀请。"
+    },
+    "cmp:tldraw:qa[5][2]": {
+      "h": "2a68f7d87267",
+      "t": "AFFiNE 工作区的使用方式"
+    },
     "gr:alternatives/tldraw:Excalidraw:Development.s": {
       "h": "f82d7b4ce3c8",
       "t": "我们找到的带日期发布覆盖的是 Excalidraw 图库和付费服务，没有免费网页应用的带日期记录。"
@@ -583,14 +647,6 @@
     "gr:alternatives/tldraw:Excalidraw:Development.st": {
       "h": "987258b91c64",
       "t": "没有带日期的发布"
-    },
-    "gr:alternatives/tldraw:Excalidraw:Performance.s": {
-      "h": "6d63002788d1",
-      "t": "我们还没对 Excalidraw 和 tldraw 速度评分。995 图形白板的试跑中，两者每项工作都不到半秒完，快到无法公平评分。"
-    },
-    "gr:alternatives/tldraw:Excalidraw:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
     },
     "gr:alternatives/tldraw:tldraw:Compatibility.s": {
       "h": "d5deac8cfaf7",
@@ -608,25 +664,9 @@
       "h": "987258b91c64",
       "t": "没有带日期的发布"
     },
-    "gr:alternatives/tldraw:tldraw:Performance.s": {
-      "h": "6d63002788d1",
-      "t": "我们还没对 Excalidraw 和 tldraw 速度评分。995 图形白板的试跑中，两者每项工作都不到半秒完，快到无法公平评分。"
-    },
-    "gr:alternatives/tldraw:tldraw:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
-    "gr:alternatives/tldraw:AFFiNE:Compatibility.s": {
-      "h": "b74b76c3f995",
-      "t": "我们 2026 年 12 月 24 日加了 AFFiNE，还没测它的白板与 tldraw、Excalidraw 间怎么搬。"
-    },
-    "gr:alternatives/tldraw:AFFiNE:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:alternatives/tldraw:AFFiNE:Performance.s": {
-      "h": "4c109e9b63e8",
-      "t": "我们还没给 AFFiNE 计时，因为它的导入列表没有 tldraw 白板项。"
+      "h": "e12a24e15c53",
+      "t": "我们在自己的网页中测试了两款绘图编辑器。我们没有在这些网页中运行 AFFiNE 工作区。"
     },
     "gr:alternatives/tldraw:AFFiNE:Performance.st": {
       "h": "51e3a01219f2",

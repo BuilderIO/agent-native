@@ -1,0 +1,908 @@
+{
+  "units": {
+    "alt:final-cut-pro:lead": {
+      "h": "e76cac21cd15",
+      "t": "Kdenlive、FilmCraft 和 Shotcut 都是可以接手新项目的免费编辑器，但**它们都无法完整打开 Final Cut Pro 剪辑项目**。如果您依赖它的时间线来保持片段、标题和音乐同步，请继续使用 Final Cut Pro。"
+    },
+    "alt:final-cut-pro:overview": {
+      "h": "6f74fb370da8",
+      "t": "Kdenlive 适合在任何电脑上制作较长的项目，其手册介绍了多机位剪辑。Shotcut 适合简单的单机位剪辑，FilmCraft 适合喜欢 Premiere Pro 布局的用户。三款应用都使用独立轨道，因此**在确定使用前，请先检查移动场景时音乐和标题是否会跟着移动**。"
+    },
+    "alt:final-cut-pro:orig.intro": {
+      "h": "91840665ea41",
+      "t": "Final Cut Pro 是 Apple 为 Mac 和 iPad 推出的视频编辑器。本指南介绍 Mac 版本。"
+    },
+    "alt:final-cut-pro:orig.slides[0].alt": {
+      "h": "52875132da71",
+      "t": "Final Cut Pro 打开了挪威北极地区旅行影片"
+    },
+    "alt:final-cut-pro:orig.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:orig.slides[1].alt": {
+      "h": "216ca9af8bf0",
+      "t": "Final Cut Pro 的调色工具位于冰冻瀑布画面旁边"
+    },
+    "alt:final-cut-pro:orig.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:orig.slides[2].alt": {
+      "h": "a943024579b1",
+      "t": "Final Cut Pro 为《Tears of Steel》中的场景添加了字幕"
+    },
+    "alt:final-cut-pro:orig.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:final-cut-pro:orig.slides[3].alt": {
+      "h": "7fce85c02a68",
+      "t": "Final Cut Pro 选中了音乐轨道，并打开了音量控制"
+    },
+    "alt:final-cut-pro:orig.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:orig.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:final-cut-pro:orig.rev.intro": {
+      "h": "61088792b125",
+      "t": "Apple 的磁性时间线会在您重新排列镜头时默认自动补上空隙。**您可以移动采访片段，同时一次性带上与它连接的补充镜头和声音。**"
+    },
+    "alt:final-cut-pro:orig.rev.good[0]": {
+      "h": "11d6f93e4ef3",
+      "t": "**通过描述查找镜头。**Apple 表示，在搭载 Apple 芯片的 Mac 上，您可以搜索画面中的动作或对白中的短语，不过其说明称“视觉搜索”仅支持美国英语。"
+    },
+    "alt:final-cut-pro:orig.rev.good[1]": {
+      "h": "51ea8319a5e4",
+      "t": "**在原位置试用另一个镜头。**Apple 的指南介绍了如何使用试镜功能，在时间线的同一位置比较多个镜头。"
+    },
+    "alt:final-cut-pro:orig.rev.good[2]": {
+      "h": "2b4ddabe68b0",
+      "t": "**快速导出成片。**一部五分钟的影片导出耗时 43 秒。速度第二快的应用 Kdenlive 耗时 99 秒。"
+    },
+    "alt:final-cut-pro:orig.rev.good[3]": {
+      "h": "8b26b2d81aaf",
+      "t": "**一次性购买 Mac 应用。**Apple 仍以 $299.99 的价格在美国单独销售 Mac 版 Final Cut Pro。"
+    },
+    "alt:final-cut-pro:orig.rev.bad[0]": {
+      "h": "6c4d30060a72",
+      "t": "**改用 Windows 就需要更换编辑器。**Apple 没有提供 Windows 或 Linux 版本，我们也没有找到能够将 Final Cut Pro 资料库直接导入这三款编辑器的文档说明。"
+    },
+    "alt:final-cut-pro:orig.rev.bad[1]": {
+      "h": "06aefd42b311",
+      "t": "**部分附加内容需要订阅。**Apple 仅向 Creator Studio 订阅用户开放 MotionVFX 资源库，即使您已经购买 Final Cut Pro 也一样。"
+    },
+    "alt:final-cut-pro:orig.rev.q[0].text": {
+      "h": "4db40f9ec3c1",
+      "t": "FCP 剪辑速度确实更快，端到端工作流程也更顺畅"
+    },
+    "alt:final-cut-pro:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:final-cut-pro:orig.rev.q[1].text": {
+      "h": "26aa2e9d6e23",
+      "t": "整整 13 年，一直在使用并安装所有更新"
+    },
+    "alt:final-cut-pro:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:final-cut-pro:orig.rev.q[2].text": {
+      "h": "7932523b0cf0",
+      "t": "您必须确保 XML 的每个细节都正确无误，否则 FCP 导入时就会崩溃。"
+    },
+    "alt:final-cut-pro:orig.rev.q[2].source": {
+      "h": "06579160e14c",
+      "t": "Hacker News，2025，谈生成 XML"
+    },
+    "alt:final-cut-pro:orig.rev.link": {
+      "h": "96f4929a9e70",
+      "t": "访问 Final Cut Pro"
+    },
+    "alt:final-cut-pro:orig.rev.qa[0].q": {
+      "h": "b6b92b2a679d",
+      "t": "移动镜头时可以不带动音乐吗？"
+    },
+    "alt:final-cut-pro:orig.rev.qa[0].a": {
+      "h": "26a4415dd2d7",
+      "t": "可以。Apple 的发行说明称，在主故事线中移动镜头时按下重音符键，连接的片段就会保持原位。"
+    },
+    "alt:final-cut-pro:orig.rev.qa[0].sources[0]": {
+      "h": "8e7a5bba96c3",
+      "t": "Final Cut Pro 发行说明"
+    },
+    "alt:final-cut-pro:orig.rev.qa[1].q": {
+      "h": "9f27124ac455",
+      "t": "Final Cut Pro 能用英语以外的语言生成字幕吗？"
+    },
+    "alt:final-cut-pro:orig.rev.qa[1].a": {
+      "h": "e6c71f7fd7c7",
+      "t": "可以。Apple 的发行说明称，Final Cut Pro 13 为字幕和文字稿搜索新增了 23 种语言。\n\n开始前，请检查采访内容所用的语言。"
+    },
+    "alt:final-cut-pro:orig.rev.qa[1].sources[0]": {
+      "h": "8e7a5bba96c3",
+      "t": "Final Cut Pro 发行说明"
+    },
+    "alt:final-cut-pro:app:kdenlive.intro": {
+      "h": "07e710ff6fac",
+      "t": "Kdenlive 让您不必局限于 Mac，但**您将无法使用磁性时间线**：除非先将标题和音乐与镜头编组，否则它们不会跟着镜头移动。它由 KDE 提供，适用于 Mac、Windows 和 Linux，且可免费使用。"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[0].alt": {
+      "h": "c66df5e9f252",
+      "t": "Kdenlive 打开了挪威北极地区旅行影片"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[1].alt": {
+      "h": "7ecbd63bad8e",
+      "t": "Kdenlive 的调色工具位于冰冻瀑布画面旁边"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[2].alt": {
+      "h": "0cb422e6bed7",
+      "t": "Kdenlive 为《Tears of Steel》中的场景添加了字幕"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[3].alt": {
+      "h": "7340080e8b15",
+      "t": "Kdenlive 打开了地球的竖版轨道影片"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[3].credit.text": {
+      "h": "8c91b740e64f",
+      "t": "欧洲航天局"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.intro": {
+      "h": "e0a2b471a2b5",
+      "t": "Kdenlive 的手册介绍了如何**在采访播放时切换机位**，并将整个场景变成一个片段，以便用于较长的剪辑。这一点来自手册，不是我们的剪辑测试结果。"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.good[0]": {
+      "h": "061817796763",
+      "t": "**重复使用场景，无需复制。**Kdenlive 的手册称，更改嵌套序列后，所有使用该序列的位置都会更新。"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.good[1]": {
+      "h": "accbd4d571d7",
+      "t": "**同时检查色彩和亮度。**在我们的项目中，Kdenlive 的色轮与示波器并排显示，因此您可以检查电平，无需切换面板。"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.bad[0]": {
+      "h": "77ace3bef2af",
+      "t": "**移动场景前先编组片段。**Kdenlive 的手册介绍了如何将镜头与标题和音乐编组，这样移动镜头时它们就能保持对齐。"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
+      "h": "31877ce70e45",
+      "t": "**为设置留出时间。**Kdenlive 的手册要求安装 Python 并额外下载内容，才能将语音转成字幕或抠出人物。"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "它比 iMovie 这类基础编辑器功能强得多，但学习起来不会让人望而却步"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.q[1].text": {
+      "h": "5817a276a493",
+      "t": "反复崩溃实在太麻烦了，还没法用于日常工作。"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.q[1].source": {
+      "h": "656119471872",
+      "t": "Hacker News，2026，谈较早版本"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.q[2].text": {
+      "h": "a036a74f00c1",
+      "t": "每年用它制作几部纪录片，而且它还在不断进步。"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.q[2].source": {
+      "h": "b285d44b8bbf",
+      "t": "Linux 应用商店，2026 年 1 月"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[0].q": {
+      "h": "4941f6c173f7",
+      "t": "如何在 Kdenlive 中对齐两台摄像机的画面？"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[0].a": {
+      "h": "73a6dd2dc7d6",
+      "t": "Kdenlive 的手册建议根据录制的音频匹配摄像机，或按时间码放置片段。切换摄像机前，请将每个机位放在单独的轨道上。"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[0].sources[0]": {
+      "h": "14e080ff588a",
+      "t": "Kdenlive 的多机位工具"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[1].q": {
+      "h": "3d9bc9df7b20",
+      "t": "可以把粗剪合成一个片段，同时仍然能继续编辑吗？"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[1].a": {
+      "h": "9046930c185b",
+      "t": "可以。Kdenlive 的手册建议选中片段，然后选择“从所选内容创建序列”。\n\n双击新序列即可编辑其中的镜头。"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[1].sources[0]": {
+      "h": "7ec2992639f2",
+      "t": "Kdenlive 的嵌套序列"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[1].sources[1]": {
+      "h": "bf7cfc056020",
+      "t": "编组片段以便移动"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[2].q": {
+      "h": "7bf35b9997d3",
+      "t": "可以在 Mac 上设置自动字幕吗？"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[2].a": {
+      "h": "e75d256b0b4e",
+      "t": "Kdenlive 的设置指南提供了适用于 Windows 和 Linux 的 Python 安装步骤。我们无法确认 Mac 上的设置方法。\n\n如果您已经有字幕，它的字幕编辑器支持 SRT 文件。"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[2].sources[0]": {
+      "h": "e467b323d035",
+      "t": "语音识别设置"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[2].sources[1]": {
+      "h": "661f750c69c7",
+      "t": "字幕格式"
+    },
+    "alt:final-cut-pro:app:filmcraft.intro": {
+      "h": "e976ff746373",
+      "t": "FilmCraft 是一款免费的轨道式编辑器，布局类似 Premiere Pro。**它可以读取部分 Final Cut Pro XML，但会跳过标题**，其开发者仍将它称为 alpha 版本。"
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[0].alt": {
+      "h": "338b69e00516",
+      "t": "Mac 版 FilmCraft 0.21.1，附带内置 Demo Project。拖动播放头时，预览画面会从海上日落切换到极光，然后再回到日落。"
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[0].clip.alt": {
+      "h": "338b69e00516",
+      "t": "Mac 版 FilmCraft 0.21.1，附带内置 Demo Project。拖动播放头时，预览画面会从海上日落切换到极光，然后再回到日落。"
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[1].alt": {
+      "h": "3e57a138fa6b",
+      "t": "FilmCraft 的调色工具，旁边是结冰的瀑布"
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[2].alt": {
+      "h": "85349a30a4f4",
+      "t": "FilmCraft 中显示着 Tears of Steel 场景字幕"
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[3].alt": {
+      "h": "057e02de769e",
+      "t": "FilmCraft 中显示着一段从轨道上拍摄地球的竖屏影片"
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[3].credit.text": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.intro": {
+      "h": "004d1725bb19",
+      "t": "这三款软件中，只有 FilmCraft 说明支持**读取和写入 Final Cut Pro XML (FCPXML)**。它列出的版本比 Apple 提供的导出版本更旧。"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.good[0]": {
+      "h": "5bad2f8ad8de",
+      "t": "**在场景内切换机位。**FilmCraft 的文档介绍了多机位编辑。它的嵌套序列可以让您将整个场景作为一个片段重复使用。"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
+      "h": "b7d34faafe32",
+      "t": "**边看边录制混音。**FilmCraft 的手册称，混音器可以在播放时记录推子操作。之后，您可以在时间线上调整这些音量变化。"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
+      "h": "a210fd4aa89f",
+      "t": "**做好重建部分剪辑的准备。**FilmCraft 的导入代码会跳过 FCPXML 中的标题、独立音频片段、多机位片段和同步片段。"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[1]": {
+      "h": "993aa9369e42",
+      "t": "**检查渐进减速效果。**我们设置片段逐渐减速时，FilmCraft 在预览和导出文件中都以正常速度播放。"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[2]": {
+      "h": "28ee02aabb1a",
+      "t": "**带上您的字幕。**FilmCraft 的文档称，语音识别已关闭。您可以改为导入 SRT 文件，再将字幕保存到新文件中。"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.q[0].text": {
+      "h": "21b0c0b6b232",
+      "t": "我一直用 filmcraft 编辑视频，目前没有遇到问题"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.q[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "但我怎么试都没能让 FilmCraft 重新链接媒体，尽管那个“Relink”对话框看起来很熟悉。"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.q[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition，2026"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.q[2].text": {
+      "h": "d68db876cfe1",
+      "t": "我还在用 Davinci Resolve Studio，因为 Filmcraft 的进度不如 Photocraft"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[0].q": {
+      "h": "63c0e223214f",
+      "t": "FilmCraft 能保留我在 Final Cut Pro 中制作的标题吗？"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[0].a": {
+      "h": "b2df86dd8153",
+      "t": "请做好重新制作的准备。FilmCraft 的 FCPXML 导入器会跳过标题。\n\nFilmCraft 将剪辑导出为 FCPXML 并重新打开后，标题消失了。请保留成片以供参考。"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[0].sources[0]": {
+      "h": "e086ada2f134",
+      "t": "FilmCraft 的 XML 导入器"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[1].q": {
+      "h": "2203a2313121",
+      "t": "我可以在 FilmCraft 中使用相机原始素材吗？"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[1].a": {
+      "h": "8db5d75f32a8",
+      "t": "请先检查录制格式。FilmCraft 列出了对 ProRes 的支持，但将 ProRes RAW、BRAW 和其他相机 RAW 格式列为不支持。\n\n请保留原始素材，并在处理整场拍摄前尝试转换一段短片。"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[1].sources[0]": {
+      "h": "8027ecd92ae7",
+      "t": "FilmCraft 支持的相机格式"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[1].sources[1]": {
+      "h": "fbdc3cce4a35",
+      "t": "FilmCraft 支持的格式"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[2].q": {
+      "h": "f073c0091760",
+      "t": "我可以在 FilmCraft 中使用 Audio Units 吗？"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[2].a": {
+      "h": "6354bcdb47b7",
+      "t": "FilmCraft 将 Audio Units 和 VST3 列为不支持。如果您需要保留相同的声音，请保存一份已应用这些效果的混音。"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[2].sources[0]": {
+      "h": "899463c9453b",
+      "t": "FilmCraft 的插件限制"
+    },
+    "alt:final-cut-pro:app:shotcut.intro": {
+      "h": "e4effd5da9b2",
+      "t": "Shotcut 是一款适用于 Mac、Windows 和 Linux 的免费视频编辑器，使用滤镜来添加文字、调整镜头大小等。**我们没有找到在其中打开 Final Cut Pro 项目的方法。**"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[0].alt": {
+      "h": "550ce58f1ae5",
+      "t": "Shotcut 已打开 Arctic Norway 旅行影片"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[1].alt": {
+      "h": "97c5723802de",
+      "t": "Shotcut 的调色工具，旁边是结冰的瀑布"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[2].alt": {
+      "h": "34e31339520b",
+      "t": "Shotcut 中显示着 Tears of Steel 场景字幕"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[3].alt": {
+      "h": "54503abec172",
+      "t": "Shotcut 中显示着一段从轨道上拍摄地球的竖屏影片"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[3].credit.text": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.intro": {
+      "h": "1197060f5f3f",
+      "t": "如果您的素材规格不完全一致，可以试试 Shotcut。它的功能列表称，您可以在同一条时间线上**混合不同分辨率和帧率**，无需单独导入。"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.good[0]": {
+      "h": "2196dfc89153",
+      "t": "**根据语音生成字幕。**Shotcut 的发行说明介绍了一个下载器，可直接在 Speech to Text 窗口中下载语音模型。"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.good[1]": {
+      "h": "0be70dad7040",
+      "t": "**使用较小的副本进行编辑。**Shotcut 支持称为代理文件的低分辨率副本。如果浏览原始素材速度较慢，您可以使用这些副本。"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.bad[0]": {
+      "h": "e84f58ec98d2",
+      "t": "**为标题和效果预留时间。**Shotcut 的功能列表显示，文字和尺寸调整选项位于滤镜中。一位曾使用 Final Cut Pro 的用户表示，缺少现成效果。"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.bad[1]": {
+      "h": "af5f102efcd5",
+      "t": "**为导出留出时间。**Shotcut 导出我们五分钟的影片用了 186 秒，耗时几乎是 Kdenlive 的两倍。"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.bad[2]": {
+      "h": "9cc331590752",
+      "t": "**做好手动安排机位剪辑的准备。**Shotcut 列出了音频对齐功能，但我们在应用或功能列表中都没有找到多机位切换器。"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.q[0].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut 在我的 2014 款 Macbook Pro 上运行良好"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.q[1].text": {
+      "h": "977b5d63b7e2",
+      "t": "它不仅非常稳定，而且在 1080p60fps 下的编辑体验也很出色。"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.q[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 应用商店，2026 年 4 月"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.q[2].text": {
+      "h": "2db9ffb04aa8",
+      "t": "经常卡住和崩溃！"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.q[2].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux 应用商店，2026 年 5 月"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[0].q": {
+      "h": "ba7c13bb4938",
+      "t": "我可以在新的 Shotcut 项目中打开旧项目吗？"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[0].a": {
+      "h": "f537a7c7bfe4",
+      "t": "Shotcut 支持将已保存的项目作为片段加载。这样可以重复使用片头序列。\n\n我们没有找到直接将所选内容合并为单个片段的方法。"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[0].sources[0]": {
+      "h": "d10c37850622",
+      "t": "Shotcut 的编辑工具"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[1].q": {
+      "h": "1addf9c4a8e0",
+      "t": "Shotcut 能把宽幅访谈画面裁剪成竖屏短片吗？"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[1].a": {
+      "h": "790a14887c60",
+      "t": "Shotcut 称，Reframe 滤镜会裁剪整个输出画面。您可以通过关键帧或跟踪移动裁剪区域，但区域大小固定。\n\n请在每次剪切后检查画面构图。在 Linear 10-bit GPU/CPU processing mode 下无法使用 Reframe。"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[1].sources[0]": {
+      "h": "a955f76c37cf",
+      "t": "Shotcut 的 Reframe 滤镜"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[2].q": {
+      "h": "2d80843c6bad",
+      "t": "Shotcut 能在我的旧款 Mac 上运行吗？"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[2].a": {
+      "h": "59a4e8507b04",
+      "t": "Shotcut 当前版本的下载页面要求 macOS 12 或更高版本，也提供适用于更早系统的旧版本。下载前请先查看您的 macOS 版本。"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[2].sources[0]": {
+      "h": "1b5091353396",
+      "t": "Shotcut 的 Mac 版下载"
+    },
+    "alt:final-cut-pro:out:kdenlive.action": {
+      "h": "6c92b940bba1",
+      "t": "访问 Kdenlive"
+    },
+    "alt:final-cut-pro:out:shotcut.action": {
+      "h": "3dc0436583f9",
+      "t": "访问 Shotcut"
+    },
+    "alt:final-cut-pro:compat.heading": {
+      "h": "6f74dcbda6d8",
+      "t": "您的 Final Cut Pro 项目能打开吗？"
+    },
+    "alt:final-cut-pro:compat.body": {
+      "h": "46aefc66563a",
+      "t": "切换前，请将字幕保存为 SRT，并备份素材。导出的成片可以让您检查剪辑效果，但**无法还原独立镜头、标题和音轨**。"
+    },
+    "alt:final-cut-pro:compat.evidence": {
+      "h": "9aac31ef3873",
+      "t": "FilmCraft 支持的 XML 版本"
+    },
+    "alt:final-cut-pro:compat.table.takeaway": {
+      "h": "65ca2b9f8f55",
+      "t": "切换前，请导出高质量母版并保留原始素材。"
+    },
+    "alt:final-cut-pro:compat.table.caption": {
+      "h": "1822ec8a90ce",
+      "t": "FilmCraft 能读取我们测试的全部 11 个 FCPXML 文件，但没有一个能保留主时间线上的标题。10 条时间线没有视频片段，另有一条保留了 3 个嵌套片段。"
+    },
+    "alt:final-cut-pro:compat.table.col[0]": {
+      "h": "eb8b9d804e34",
+      "t": "Final Cut Pro 资源库"
+    },
+    "alt:final-cut-pro:compat.table.col[1]": {
+      "h": "b76b4a550d4f",
+      "t": "FCPXML 时间线"
+    },
+    "alt:final-cut-pro:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "使用预期"
+    },
+    "alt:final-cut-pro:compat.table.row[0].c[0]": {
+      "h": "8707cb6b5755",
+      "t": "我们没有找到相关说明"
+    },
+    "alt:final-cut-pro:compat.table.row[0].c[1]": {
+      "h": "0da8e948bcc3",
+      "t": "我们的测试文件无法打开"
+    },
+    "alt:final-cut-pro:compat.table.row[0].c[2]": {
+      "h": "ab2ab97abe6d",
+      "t": "Kdenlive 无法打开我们的 FCPXML 测试项目。请从原始素材或成片开始剪辑。"
+    },
+    "alt:final-cut-pro:compat.table.row[1].c[0]": {
+      "h": "8707cb6b5755",
+      "t": "我们没有找到相关说明"
+    },
+    "alt:final-cut-pro:compat.table.row[1].c[1]": {
+      "h": "a8ccec394fd6",
+      "t": "列出了 1.9 到 1.11 版"
+    },
+    "alt:final-cut-pro:compat.table.row[1].c[2]": {
+      "h": "fc32f22ba383",
+      "t": "Apple 导出的版本为 1.13 到 1.15，因此文档中列出的版本没有重叠。导入时会跳过标题、独立音频、多机位和同步片段。"
+    },
+    "alt:final-cut-pro:compat.table.row[2].c[0]": {
+      "h": "c6ff6f6bf1ca",
+      "t": "代码中没有导入器"
+    },
+    "alt:final-cut-pro:compat.table.row[2].c[1]": {
+      "h": "c6cfeba1c614",
+      "t": "示例文件无法打开"
+    },
+    "alt:final-cut-pro:compat.table.row[2].c[2]": {
+      "h": "56f60800e8d5",
+      "t": "Shotcut 无法打开我们测试的那个 FCPXML 示例文件。如果要单独调整镜头，请做好重建剪辑的准备。"
+    },
+    "alt:final-cut-pro:cred[0].text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:cred[1].text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:final-cut-pro:cred[2].text": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "alt:final-cut-pro:cred[3].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "cmp:final-cut-pro:gridIntro": {
+      "h": "9a05aabf265e",
+      "t": "Apple 的磁性时间线默认会让连接片段跟随镜头移动。在这三款基于轨道的编辑器中，重新排列场景前请**检查镜头移动时哪些内容会跟着移动**。四款软件都支持 SRT 字幕，因此即使更换剪辑方式，也可以继续使用字幕文件。"
+    },
+    "cmp:final-cut-pro:takeaway": {
+      "h": "4f21c94f6ea2",
+      "t": "如果您需要修改现有资源库，或依赖连接片段随场景移动的方式，**请继续使用 Final Cut Pro**。在新编辑器中检查完整项目之前，请保留一台 Mac 供使用。\n\n如果您在 Windows 或 Linux 上使用多台摄像机拍摄，可以亲自试试 Kdenlive 的多机位工具。它的手册介绍了如何在播放时切换角度，但我们没有测试过。\n\n如果您想尝试 XML，可以在 FilmCraft 中打开一段简短剪辑的副本。开发者称它仍处于 alpha 阶段，我们也没有验证它能否交接给 Final Cut Pro。\n\n如果您要剪辑单机位视频并添加字幕，可以选择 Shotcut。如果已有字幕，Shotcut 支持导入 SRT。\n\n如果需要自动生成字幕，它的发行说明介绍了一个语音模型下载器，但我们没有试用过。"
+    },
+    "cmp:final-cut-pro:method": {
+      "h": "803d26a869a6",
+      "t": "在 FilmCraft 0.21.1 网页版中，我们将一个片段设置为在 8 秒内从 100% 逐渐减速到 25%，但它在预览和导出的 MOV 中都以正常速度播放。同一版本导入了两条字幕，并将它们都保存到新的 SRT 文件中。它还读取了这 11 个 FCPXML 文件。\n\nFilmCraft 的片段和图片展示的是 Mac 应用。\n\n我们在 Mac 上用脚本创建了项目，并分别在 Kdenlive、独立版 FilmCraft Mac 应用和 Shotcut 中打开。字幕取自影片。\n\n我们同时看到了 Kdenlive 的色轮和示波器。在 FilmCraft 和 Shotcut 中，我们看到了示波器，并查阅文档确认色轮功能。\n\n我们还查看了这三款编辑器的菜单和工具，检查是否缺少功能。Get 会安装 FilmCraft 0.21.1 网页版。\n\n我们在桌面应用之外，使用 macOS 26.6.2 上的 Chrome 159.0.8154.113 运行了它。FilmCraft 可以导入 SRT 字幕，并将字幕另存为独立的 SRT 文件。\n\n在网页版中，导出的 MP4 和 MOV 都保留了字幕和声音。其他功能检查依据开发者文档和公开源代码。\n\n我们使用 FilmCraft 的命令行工具，将一个 FilmCraft 剪辑导出为 FCPXML，再在 FilmCraft 中重新打开。Final Cut Pro 13.0.1 仅用于速度测试和拍摄同一批剪辑的图片，我们没有在 FilmCraft 中打开它创建的项目。\n\n我们也没有试用 Shotcut 或 Kdenlive 的转录功能，也没有试用 Kdenlive 的人物抠像功能。Final Cut Pro 是其自身格式的参照，因此我们没有单独测试它。\n\n总体评分为满分。我们在 Linux 上的 Shotcut 26.11.15 中试过一个公开的 FCPXML 示例文件，但无法打开。\n\n我们通过 Open、OpenTimelineIO 导入、Add Clip 和拖放，在 Kdenlive 26.12.0 中尝试打开自己的 FCPXML 1.13 测试项目，但都未能打开。Kdenlive 手册说明，Open 用于打开 .kdenlive 项目，而 OpenTimelineIO 导入是单独的选项。\n\nFinal Cut Pro 的功能详情来自 Apple，用户评论来自所链接的报告。Kdenlive 没有代码变更图表，因为我们在 GitHub 上看到的公开副本是一个镜像。\n\n2026 年 12 月 24 日，我们没能完成 Final Cut Pro 和 Kdenlive 的公平速度测试。我们在查看测试时间之前，已经丢弃了三组测试结果。\n\n随后，在准备下一组测试时，Kdenlive 在设置过程中第二次退出。按照我们的规则，在计时测试开始前退出两次，就不评定速度。\n\nKdenlive 在 2026 年 12 月 24 日退出了三次，但都不是在计时任务期间。第一次是在清理一组已丢弃的测试时，当时它的导出预设窗口开着。\n\n这次不计入退出次数上限，因为那组测试已经结束。第二次是在设置新一组测试并打开第一个测试项目时。\n\n第三次是在它的 Open 窗口中，我们正准备输入测试项目的文件夹路径，当时没有打开任何项目。Shotcut 当天在设置过程中退出了两次，都是在第一个测试项目仍打开时尝试打开第二个测试项目。\n\n我们不知道这两款应用为什么会退出。我们的测试工具会从外部读取应用窗口，因此无法排除这对结果产生影响的可能。\n\nFilmCraft 不评定速度。我们准备测试时，它的网页版在处理 4K 文件时两次停止工作。\n\n上文提到的 2026 年 12 月 22 日导出和打开时间来自另一项已完成的测试，结果仍然有效。2026 年 12 月。"
+    },
+    "cmp:final-cut-pro:row:magnetic.note": {
+      "h": "730779d89114",
+      "t": "Apple 表示，间隙默认会自动闭合，连接片段会随镜头移动。我们在这三款基于轨道的编辑器中，没有找到这两种特性结合在一起的对应功能。"
+    },
+    "cmp:final-cut-pro:row:multicam.note": {
+      "h": "ff6c5511aa27",
+      "t": "我们没有在 Shotcut 中找到多机位工具。"
+    },
+    "cmp:final-cut-pro:row:captions.note": {
+      "h": "caa1ac39ec60",
+      "t": "Kdenlive 手册要求安装 Python 和语音模型，但没有提供 Python 的 Mac 安装步骤。Shotcut 的发行说明介绍了应用内模型下载器。FilmCraft 表示语音识别已关闭。"
+    },
+    "cmp:final-cut-pro:row:find.note": {
+      "h": "0d65657f22ad",
+      "t": "Apple 列出的 Visual Search 功能适用于使用美式英语的 Apple 芯片 Mac。我们没有在 Kdenlive、FilmCraft 或 Shotcut 中找到按图片内容进行类似搜索的功能。"
+    },
+    "cmp:final-cut-pro:row:tracking.note": {
+      "h": "7a0e944b79d9",
+      "t": "FilmCraft 的控件列表中有遮罩跟踪功能。我们无法确认能否将标题或图片附着到移动对象上。"
+    },
+    "cmp:final-cut-pro:row:cutout.note": {
+      "h": "d1e87a1c9760",
+      "t": "Kdenlive 手册要求使用 Python 和单独的模型。我们没有在 Shotcut 的滤镜或功能列表中找到自动主体抠像功能。FilmCraft 将对象遮罩列为缺失功能。"
+    },
+    "cmp:final-cut-pro:row:srt.note": {
+      "h": "5d698944889f",
+      "t": "FilmCraft 导入了我们的字幕，并将它们保存到新的 SRT 文件中。"
+    },
+    "cmp:final-cut-pro:row:nest.note": {
+      "h": "4ba8749a01ad",
+      "t": "Shotcut 可以将片段编组，让它们一起移动；也可以将保存的项目作为一个片段放到时间线上。我们没有找到原位合并所选片段的方法。"
+    },
+    "cmp:final-cut-pro:row:auditions.note": {
+      "h": "a62f412973b2",
+      "t": "Final Cut Pro 将这些功能称为 auditions。我们没有在 Kdenlive、FilmCraft 或 Shotcut 中找到对应工具。"
+    },
+    "cmp:final-cut-pro:row:ramps.note": {
+      "h": "104c070158d9",
+      "t": "在 FilmCraft 中，一个设置为逐渐减速的片段，无论在预览中还是导出的 MOV 中都以正常速度播放。"
+    },
+    "cmp:final-cut-pro:row:autoframe.note": {
+      "h": "1337b7f0a5e1",
+      "t": "FilmCraft 表示自动取景只是近似效果。Shotcut 的 Reframe 滤镜可以跟踪主体，但会使用固定的裁切尺寸，而且在线性 10-bit GPU/CPU 模式下不可用。在 Kdenlive 中，我们只找到了手动取景功能。"
+    },
+    "cmp:final-cut-pro:fb[0].love": {
+      "h": "d4f4168a803d",
+      "t": "编辑者称赞**剪辑速度快**。长期用户也看重一次购买即可获得更新。"
+    },
+    "cmp:final-cut-pro:fb[0].miss": {
+      "h": "2af3262ff00b",
+      "t": "一位开发者报告说，**导入 XML 时发生崩溃**，因为他们生成的文件与 Final Cut Pro 的预期格式不符。"
+    },
+    "cmp:final-cut-pro:fb[0].q[0].text": {
+      "h": "4db40f9ec3c1",
+      "t": "FCP 剪辑速度就是更快，端到端的工作流程也更顺畅"
+    },
+    "cmp:final-cut-pro:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:final-cut-pro:fb[0].q[1].text": {
+      "h": "26aa2e9d6e23",
+      "t": "整整 13 年，所有更新都包含在内"
+    },
+    "cmp:final-cut-pro:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:final-cut-pro:fb[0].q[2].text": {
+      "h": "7932523b0cf0",
+      "t": "XML 每个细节都必须生成正确，否则 FCP 导入时就会崩溃。"
+    },
+    "cmp:final-cut-pro:fb[0].q[2].source": {
+      "h": "06579160e14c",
+      "t": "Hacker News，2025，讨论生成 XML"
+    },
+    "cmp:final-cut-pro:fb[1].love": {
+      "h": "ef075543f8b9",
+      "t": "一位编辑者表示，七年来，他们每年都用 Kdenlive 制作**少数几部纪录片**。"
+    },
+    "cmp:final-cut-pro:fb[1].miss": {
+      "h": "5466ed1502c8",
+      "t": "一些编辑者反映**应用会崩溃，预览会卡顿**。一位用户表示，即使是简单效果也让素材难以拖动预览。"
+    },
+    "cmp:final-cut-pro:fb[1].q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "它比 iMovie 这类基础编辑器功能强得多，但学习起来又不会让人望而却步"
+    },
+    "cmp:final-cut-pro:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:final-cut-pro:fb[1].q[1].text": {
+      "h": "5817a276a493",
+      "t": "反复崩溃实在太烦人，还没法放心地日常使用。"
+    },
+    "cmp:final-cut-pro:fb[1].q[1].source": {
+      "h": "656119471872",
+      "t": "Hacker News，2026，讨论早期版本"
+    },
+    "cmp:final-cut-pro:fb[1].q[2].text": {
+      "h": "a036a74f00c1",
+      "t": "每年用它制作少数几部纪录片，而且它还在不断进步。"
+    },
+    "cmp:final-cut-pro:fb[1].q[2].source": {
+      "h": "b285d44b8bbf",
+      "t": "Linux 应用商店，2026 年 1 月"
+    },
+    "cmp:final-cut-pro:fb[2].love": {
+      "h": "9d46d10325f0",
+      "t": "一位从 Premiere 转来的编辑者喜欢**熟悉的控件**。另一位用 FilmCraft 的命令行工具，根据手机录像制作产品视频。"
+    },
+    "cmp:final-cut-pro:fb[2].miss": {
+      "h": "9fa5c439c20c",
+      "t": "一位 ProVideo Coalition 评测者无法重新连接丢失的媒体。"
+    },
+    "cmp:final-cut-pro:fb[2].q[0].text": {
+      "h": "21b0c0b6b232",
+      "t": "我一直用 filmcraft 剪视频，目前没遇到问题"
+    },
+    "cmp:final-cut-pro:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026年"
+    },
+    "cmp:final-cut-pro:fb[2].q[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "不过，尽管我想尽办法，还是没能让 FilmCraft 重新链接媒体文件，尽管它的“重新链接”对话框看起来非常眼熟。"
+    },
+    "cmp:final-cut-pro:fb[2].q[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition，2026年"
+    },
+    "cmp:final-cut-pro:fb[2].q[2].text": {
+      "h": "d68db876cfe1",
+      "t": "我仍在使用 Davinci Resolve Studio，因为 Filmcraft 的进度还不如 Photocraft。"
+    },
+    "cmp:final-cut-pro:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026年"
+    },
+    "cmp:final-cut-pro:fb[3].love": {
+      "h": "43a53133b3f9",
+      "t": "两位剪辑师都称赞 **Shotcut 在老款笔记本电脑上的表现**，一位使用 MacBook Pro，另一位使用 ThinkPad。"
+    },
+    "cmp:final-cut-pro:fb[3].miss": {
+      "h": "462b55756ecd",
+      "t": "一位 Final Cut Pro 的前用户表示想念**现成的特效**。一位评测者表示，添加文字或特效后播放会卡顿。另一位评测者表示，经常遇到卡死和崩溃。"
+    },
+    "cmp:final-cut-pro:fb[3].q[0].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut 在我的 2014 Macbook Pro 上运行得很好"
+    },
+    "cmp:final-cut-pro:fb[3].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022年"
+    },
+    "cmp:final-cut-pro:fb[3].q[1].text": {
+      "h": "977b5d63b7e2",
+      "t": "它不仅非常稳定，而且在 1080p60fps 下的剪辑体验也很出色。"
+    },
+    "cmp:final-cut-pro:fb[3].q[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 应用商店，2026年4月"
+    },
+    "cmp:final-cut-pro:fb[3].q[2].text": {
+      "h": "2db9ffb04aa8",
+      "t": "经常卡死和崩溃！"
+    },
+    "cmp:final-cut-pro:fb[3].q[2].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux 应用商店，2026年5月"
+    },
+    "cmp:final-cut-pro:trial.summary": {
+      "h": "de61a5dd8863",
+      "t": "**如果你经常要等导出完成，选择 Final Cut Pro。**它导出一段一分钟的影片大约用了九秒，而 Kdenlive 用了 14 秒；导出五分钟影片时，差距更大。\n\n在时间线上移动时，两款应用都不会让你久等。Kdenlive 在这方面稍快一些，而且两款应用打开一个十分钟的项目都用了大约五秒。"
+    },
+    "cmp:final-cut-pro:trial.method": {
+      "h": "314b27d0d9c4",
+      "t": "我们于 2026 年 12 月 25 日测试了 Final Cut Pro 13.0.1，于 12 月 26 日测试了 Kdenlive 26.12.0，两次使用的是同一型号的 MacBook Pro（M5 Pro，18 核，48 GB 内存，macOS 27.2）。Final Cut Pro 测试了五轮，Kdenlive 测试了三轮，采用中间值。每项任务的耗时允许有十分之一秒的误差，不扣分；时间线跳转的每次跳转也允许十分之一秒的误差。只有至少一款应用耗时达到一秒的任务才计入。打开项目的计时从发出第一条命令开始，到完整的十分钟剪辑在屏幕上停止变化为止，计时前应用已启动。测试跳转时，我们在两款应用的时间线上点击相同的八个位置，并将八次等待时间相加，每次等到最终画面显示为止。导出测试使用单独的一分钟剪辑，设置为 1080p、每秒 25 帧、H.264。文件停止变化时计时结束。剪辑使用 4K 片段、标题和音乐。两款应用在不同日期运行。Kdenlive 使用电源适配器供电。我们没有记录 Final Cut Pro 的供电方式。Final Cut Pro 打开项目的耗时波动最大，从 4.5 秒到 6.8 秒不等。跳转时，Final Cut Pro 显示的画面更大，为 597 × 336 点；Kdenlive 为 420 × 236 点。Final Cut Pro 使用了速度更快的单次编码 H.264 设置导出，由应用自行选择数据速率。Kdenlive 使用 Apple 硬件编码器导出，平均码率为 20 Mb/s。我们检查了每个导出文件，但没有比较画质。"
+    },
+    "cmp:final-cut-pro:trial.gn[Final Cut Pro]": {
+      "h": "fbeeae206ee1",
+      "t": "我们在不同日期、使用同一型号的 MacBook Pro 测试了 Final Cut Pro 和 Kdenlive。"
+    },
+    "cmp:final-cut-pro:trial.gn[Kdenlive]": {
+      "h": "f77f061402a5",
+      "t": "这封评级字母来自我们对 Final Cut Pro 的测试。我们与 CapCut 的比较在另一款 Mac 上测试了其他任务，因此 Kdenlive 在那里的评级字母不同。"
+    },
+    "cmp:final-cut-pro:add[0].metric": {
+      "h": "ae8e2f2db3fc",
+      "t": "导出完成的影片"
+    },
+    "cmp:final-cut-pro:add[0].summary": {
+      "h": "4a6e03b85f38",
+      "t": "**Final Cut Pro 的导出速度快得多。**一段五分钟的影片用了 43 秒，而 Kdenlive 用了 99 秒，Shotcut 用了 186 秒。"
+    },
+    "cmp:final-cut-pro:add[0].method": {
+      "h": "dc553e8a87de",
+      "t": "2026年12月22日 · 在 M5 Pro MacBook Pro 上，Final Cut Pro 13.0.1、Kdenlive 26.12.0 和 Shotcut 26.11.15 各测试三轮。"
+    },
+    "cmp:final-cut-pro:add[1].metric": {
+      "h": "e1a1c9164e27",
+      "t": "打开项目"
+    },
+    "cmp:final-cut-pro:add[1].summary": {
+      "h": "c487c80e7684",
+      "t": "Shotcut 和 Kdenlive 都在一秒多一点的时间内显示了项目。Final Cut Pro 在已打开的资料库中切换项目，因此它的耗时无法直接比较。"
+    },
+    "cmp:final-cut-pro:add[1].method": {
+      "h": "9239dc7b0bea",
+      "t": "2026年12月22日 · 在 M5 Pro MacBook Pro 上各测试三轮。Kdenlive 和 Shotcut 显示了大约一分钟的内容。"
+    },
+    "cmp:final-cut-pro:qa[0][0]": {
+      "h": "dbf144416fe8",
+      "t": "有没有带磁性时间线的免费剪辑软件？"
+    },
+    "cmp:final-cut-pro:qa[0][1]": {
+      "h": "1803a73606e2",
+      "t": "Concat 的开发者称其提供可选的磁性时间线。我们没有在 Kdenlive、FilmCraft 或 Shotcut 中找到与 Final Cut Pro 的自动闭合空隙和连接片段组合功能相当的功能。"
+    },
+    "cmp:final-cut-pro:qa[0][2]": {
+      "h": "4d27b8b2be5c",
+      "t": "Concat"
+    },
+    "cmp:final-cut-pro:qa[1][0]": {
+      "h": "3fda9ee82420",
+      "t": "Kdenlive 能打开 Final Cut Pro 项目吗？"
+    },
+    "cmp:final-cut-pro:qa[1][1]": {
+      "h": "7e9328ad4f4c",
+      "t": "**不能。**无论怎么尝试，Kdenlive 都无法打开我们的 Final Cut Pro XML 测试项目。请从原始素材或成片开始。"
+    },
+    "cmp:final-cut-pro:qa[1][2]": {
+      "h": "9780e0a22bc9",
+      "t": "Kdenlive 的“文件”菜单"
+    },
+    "cmp:final-cut-pro:qa[2][0]": {
+      "h": "7faff3c80660",
+      "t": "Shotcut 能打开 Final Cut Pro 项目吗？"
+    },
+    "cmp:final-cut-pro:qa[2][1]": {
+      "h": "d42ab1386c41",
+      "t": "**不能。**我们尝试的 Final Cut Pro XML 文件无法打开，而且 Shotcut 的代码中没有用于导入 Final Cut Pro 项目的功能。请先在 Final Cut Pro 中完成尚未完成的项目。"
+    },
+    "cmp:final-cut-pro:qa[2][2]": {
+      "h": "4c5aaa3915f7",
+      "t": "Shotcut 视频引擎可识别的文件类型"
+    },
+    "cmp:final-cut-pro:qa[3][0]": {
+      "h": "9b3d0e567827",
+      "t": "我能在 Windows 上打开 Final Cut Pro 资料库吗？"
+    },
+    "cmp:final-cut-pro:qa[3][1]": {
+      "h": "487dd4d62031",
+      "t": "我们没有找到这三款剪辑软件的 Windows 版本中可直接打开该资料库的文档说明。趁你还在使用 Mac，请备份资料库和原始素材，然后导出成片、字幕和 XML。"
+    },
+    "cmp:final-cut-pro:qa[3][2]": {
+      "h": "5dbe03b88d55",
+      "t": "从 Final Cut Pro 导出 XML"
+    },
+    "cmp:final-cut-pro:qa[4][0]": {
+      "h": "66d6a2165cfd",
+      "t": "Final Cut Pro 现在改成订阅制了吗？"
+    },
+    "cmp:final-cut-pro:qa[4][1]": {
+      "h": "12440a8d156c",
+      "t": "Apple 仍以 $299.99 的价格在美国销售 Mac 应用。它也包含在 Apple Creator Studio 中，订阅价格为每月 $12.99 或每年 $129。Apple 将 MotionVFX 列为仅限订阅用户使用的额外内容。"
+    },
+    "cmp:final-cut-pro:qa[4][2]": {
+      "h": "7d473e807dcb",
+      "t": "Final Cut Pro 的价格"
+    },
+    "cmp:final-cut-pro:qa[5][0]": {
+      "h": "91cb92c4c24d",
+      "t": "制作 YouTube 访谈应该用哪款剪辑软件？"
+    },
+    "cmp:final-cut-pro:qa[5][1]": {
+      "h": "1fc1affdb911",
+      "t": "Kdenlive 的手册介绍了如何在播放时切换摄像机角度，Shotcut 的发布说明则介绍了内置的语音识别下载器。我们还没有试过这两项功能，所以在确定使用哪款软件之前，先用一段短片测试自己的访谈素材。"
+    },
+    "cmp:final-cut-pro:qa[5][2]": {
+      "h": "14e080ff588a",
+      "t": "Kdenlive 的多机位工具"
+    },
+    "cmp:final-cut-pro:qa[6][0]": {
+      "h": "02d07857efe4",
+      "t": "我能把可编辑的剪辑版本交给使用 Final Cut Pro 的剪辑师吗？"
+    },
+    "cmp:final-cut-pro:qa[6][1]": {
+      "h": "aae1a69ed74e",
+      "t": "先一起试剪一个短场景。FilmCraft 的文档说明支持导出 FCPXML，但我们还没有在 Final Cut Pro 中打开过它导出的文件。请让另一位剪辑师修改一处剪辑，并在决定处理整个项目之前，对照成片检查标题、声音和时间点。"
+    },
+    "cmp:final-cut-pro:qa[6][2]": {
+      "h": "acde47d10de8",
+      "t": "FilmCraft 的交换格式"
+    },
+    "gr:alternatives/final-cut-pro:FilmCraft:Performance.s": {
+      "h": "a5b983c60f1a",
+      "t": "FilmCraft 没有速度评分。我们准备测试期间，它的网页版在处理 4K 文件时有两次停止工作。"
+    },
+    "gr:alternatives/final-cut-pro:FilmCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
+    }
+  }
+}

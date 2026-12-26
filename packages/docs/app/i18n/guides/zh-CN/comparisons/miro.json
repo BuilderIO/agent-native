@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:miro:lead": {
-      "h": "db8df30f3755",
-      "t": "一场 Miro 工作坊，你能免费开到什么程度？**Excalidraw** 让所有人在同一块白板上涂鸦，**Mermaid Live Editor** 则把你们商量好的步骤变成图表。"
+      "h": "e0d20472c00a",
+      "t": "**Excalidraw 可让访客免费一起涂画。**Mermaid Live Editor 可以把你们商定的步骤转换成图表。若要在白板上计时和投票，请使用 Starter 或更高套餐的 Miro。"
     },
     "alt:miro:overview": {
-      "h": "191170639b58",
-      "t": "区别在于，一边是大家一起推进工作坊，一边是把成果保留成可编辑的样子。Excalidraw 在免费编辑器里就提供实时协作，所以人人都能在同一块白板上涂鸦；Mermaid Live Editor 的链接则是给每个人一份单独的副本，各自修改。计时器和投票这些管会议本身的环节，要从 Starter 版起才有，都是 Miro 的功能。"
+      "h": "0641bbb4b7d9",
+      "t": "Excalidraw 的免费编辑器支持实时协作。通过 Mermaid Live Editor 链接，每个人都会获得一份独立副本，可以自行修改。"
     },
     "alt:miro:orig.intro": {
       "h": "3e775cfb1aab",
@@ -66,7 +66,7 @@
     },
     "alt:miro:orig.rev.q[3].text": {
       "h": "86c23444bf30",
-      "t": "我永远没办法像在一维文档里找文字那样，快速找到别人画的东西。"
+      "t": "我永远没办法像在 1D 文档里找文字那样，快速找到别人画的东西。"
     },
     "alt:miro:orig.rev.q[3].source": {
       "h": "6c28bd25fb65",
@@ -129,8 +129,8 @@
       "t": "一篇 Hacker News 帖子"
     },
     "alt:miro:app:excalidraw.intro": {
-      "h": "0a3fbade56bd",
-      "t": "Excalidraw 是一款免费的浏览器白板，不用注册就能开始画。"
+      "h": "56c263d56626",
+      "t": "Excalidraw 是一款免费的在线白板，可供访客一起涂画。他们无需注册，点击链接即可加入。"
     },
     "alt:miro:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -249,8 +249,8 @@
       "t": "Excalidraw 的套餐"
     },
     "alt:miro:app:mermaid.intro": {
-      "h": "0663a4cb13ce",
-      "t": "Mermaid Live Editor 是一个免费页面，你输入描述，就能得到一张成品图表。"
+      "h": "d60210103f28",
+      "t": "如果图表经常变化，可以使用 Mermaid Live Editor。你只需编辑文本，免费编辑器就会自动排布图表。"
     },
     "alt:miro:app:mermaid.slides[0].alt": {
       "h": "a21c4a3a8fa7",
@@ -365,8 +365,8 @@
       "t": "只要还有东西需要移动，就把原件留在 Miro 里，并计划重建这块动态白板。"
     },
     "alt:miro:compat.table.caption": {
-      "h": "1af0e21eda4d",
-      "t": "这一点还没有用 Miro 自己的文件测试过，因为我们手头的账户只能加入已有的 Miro 团队。"
+      "h": "952bad1e0ae2",
+      "t": "仅测试打开：我们在两款应用中测试了已发布的 .mmd 流程图，也就是 Miro 导出 Mermaid 图表时使用的格式。我们没有从 Miro 本身导出白板，也没有测试反向导入。普通 Miro 白板目前仍没有迁移工具。"
     },
     "alt:miro:compat.table.col[0]": {
       "h": "edbcf263ca62",
@@ -377,48 +377,32 @@
       "t": "会遇到的情况"
     },
     "alt:miro:compat.table.row[0].c[0]": {
-      "h": "18c31bb0ea99",
-      "t": "未用 Miro 文件测试"
+      "h": "421cf21e99da",
+      "t": "可打开 Miro .mmd 流程图"
     },
     "alt:miro:compat.table.row[0].c[1]": {
-      "h": "9c6b619804d3",
-      "t": "免费版 Excalidraw 只在浏览器里保留一张图，所以每块白板要存一个文件。搬移白板的工具还在它的路线图上。"
+      "h": "b1ab20914682",
+      "t": "Miro 会将 Mermaid 图表导出为 .mmd 文件。将其中的文本粘贴到 Excalidraw 的 Mermaid 工具中，再选择 Insert，即可生成可编辑的方框和箭头。我们测试的 10 个已发布 .mmd 流程图都能这样打开。"
     },
     "alt:miro:compat.table.row[1].c[0]": {
-      "h": "e10a13c6aaa4",
-      "t": "接收文字，不接收白板"
+      "h": "9ba6793284e7",
+      "t": "可打开 .mmd 文件"
     },
     "alt:miro:compat.table.row[1].c[1]": {
-      "h": "d48604622b7e",
-      "t": "你把步骤用文字重建。链接给每个人一份单独的副本，各自修改。"
+      "h": "9c8e0995e489",
+      "t": "使用 Open MMD file 打开 Miro 导出的 .mmd 文件，图表会显示出来，也可以通过编辑文本进行修改。我们测试的 10 个已发布 .mmd 流程图都能这样打开。通过链接分享时，每个人仍会获得一份独立副本，只能单独修改。"
     },
-    "orig:miro:plans": {
-      "h": "9ef800c17d05",
-      "t": "Miro 免费套餐可以编辑三块白板。Miro 把投票和计时器放在付费的 Starter 套餐里。"
-    },
-    "orig:miro:guideLink": {
-      "h": "f9f8298ab311",
-      "t": "查看 Miro 的替代品"
-    },
-    "orig:miro:ch[0].fit": {
-      "h": "c7c0c3ab9e79",
-      "t": "适合要给客户看的正式图表"
-    },
-    "orig:miro:ch[1].fit": {
-      "h": "45ff9c66694b",
-      "t": "适合不用注册就能打开的另一款快速白板"
-    },
-    "orig:miro:ch[2].fit": {
-      "h": "955d4c03e755",
-      "t": "适合已经在用 Figma 的团队"
+    "cmp:miro:gridIntro": {
+      "h": "abec1870fc27",
+      "t": "**Miro 提供最丰富的工作坊工具。**Excalidraw 适合一起涂画，Mermaid 则能让图表以文本形式保持可编辑。"
     },
     "cmp:miro:takeaway": {
-      "h": "06dabbd0f20c",
-      "t": "**切换到 Excalidraw**，如果你主要在小组里涂鸦、讲解和头脑风暴。\n\n**切换到 Mermaid Live Editor**，如果你的图表要放在代码或文档旁边，而且经常改。\n\n**两个一起用**，如果你的流程是先说出来，再写下来。Excalidraw 可以打开 Mermaid 的文字。\n\n**留在 Miro**，如果你要主持工作坊、邀请很多访客，或者维护全团队都依赖的长期白板。它的投票、模板和与其他工具的连接，在这里没有免费的对手。"
+      "h": "0620d723e3e3",
+      "t": "如果你主要是在小组中涂画、讲解和头脑风暴，可以切换到 Excalidraw。\n\n如果你的图表需要放在代码或文档旁边，并且经常变化，可以切换到 Mermaid Live Editor。\n\n如果你习惯先畅所欲言，再整理成文字，可以同时使用两者。Excalidraw 可以打开 Mermaid 文本。\n\n**如果你经常组织工作坊**、邀请许多访客，或依靠团队共同维护长期使用的白板，请继续使用 Miro。它的投票、模板和其他工具集成功能都没有免费的替代选择。"
     },
     "cmp:miro:method": {
-      "h": "e35f48a8b5b7",
-      "t": "我们去掉了 Miro 的开发等级，因为过去 12 个月里我们只能核实其中 8 个月的发布记录。\n\n我们用的是 Excalidraw 和 Mermaid Live Editor 的免费网页版。Miro 的功能是根据它自己的页面核查的。移动和缩放方面，我们用的是 Miro 公开的流程图预览。\n\n我们无法核实 Miro 能否免账户绘图、离线工作，或者把 Mermaid 文字变成图表。这些答案会改变它的功能等级，所以功能和总体等级我们都留空了。"
+      "h": "4b9827e0baf2",
+      "t": "Miro 至少在过去 12 个月中的 11 个月发布了更新。Homebrew 记录了 2026 年 3 月 1 日的 0.11.134 版本。我们无法核实 1 月的情况，但无论如何，评分都是 A。\n\n我们使用了 Excalidraw 和 Mermaid Live Editor 的免费网页版，并根据 Miro 自己的页面核查了它的功能。对于移动和缩放，我们查看了 Miro 公开的流程图预览。"
     },
     "cmp:miro:row:together.note": {
       "h": "8ebab6a2f1c6",
@@ -481,20 +465,20 @@
       "t": "Miro 列出了 250 多个连接。Excalidraw 列出了几个，包括 Notion 和 Obsidian。"
     },
     "cmp:miro:row:from-text.note": {
-      "h": "881465a2ba2c",
-      "t": "Excalidraw 可以把 Mermaid 文字变成图形。我们无法核实 Miro 如何处理 Mermaid 文字。"
+      "h": "214fcbd9c86e",
+      "t": "这三款应用都能将 Mermaid 文本转换成图表。Miro 和 Excalidraw 还可以绘制并移动图形。"
     },
     "cmp:miro:row:ai.note": {
       "h": "7f0daa21a6aa",
       "t": "每个免费套餐都有上限。Miro 附带少量试用，Excalidraw 每天允许十次请求，Mermaid Live Editor 则要求你注册账户。"
     },
     "cmp:miro:row:offline.note": {
-      "h": "00484cde0812",
-      "t": "Excalidraw 开发商说它的网页应用可以离线工作。Mermaid Live Editor 需要在你的电脑上运行它自己的副本。"
+      "h": "cc7ea9e8774a",
+      "t": "Miro 表示目前没有推出离线模式的计划。Excalidraw 的开发者表示，其网页版可离线使用。Mermaid Live Editor 需要在你的电脑上运行自己的副本。"
     },
     "cmp:miro:row:no-account.note": {
-      "h": "2a9994032dd1",
-      "t": "我们无法核实不注册账户能否开始一块 Miro 白板。"
+      "h": "7d0a489a747e",
+      "t": "Miro 另有一款更简单的独立版 Web 白板，无需账号即可使用。白板会在 24 小时后锁定，注册后才能继续编辑。它不支持 Safari。"
     },
     "cmp:miro:row:open-source.note": {
       "h": "afae4038c6dd",
@@ -518,7 +502,7 @@
     },
     "cmp:miro:fb[0].q[1].text": {
       "h": "86c23444bf30",
-      "t": "我永远没办法像在一维文档里找文字那样，快速找到别人画的东西。"
+      "t": "我永远没办法像在 1D 文档里找文字那样，快速找到别人画的东西。"
     },
     "cmp:miro:fb[0].q[1].source": {
       "h": "6c28bd25fb65",
@@ -660,14 +644,6 @@
       "h": "6731602c2a75",
       "t": "Miro 各套餐的全部内容"
     },
-    "gr:alternatives/miro:Excalidraw:Compatibility.s": {
-      "h": "aac531aad987",
-      "t": "我们还没有在 Excalidraw 里测试 Miro 白板，因为测试账户只能加入已有的 Miro 团队。"
-    },
-    "gr:alternatives/miro:Excalidraw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:alternatives/miro:Excalidraw:Development.s": {
       "h": "f82d7b4ce3c8",
       "t": "我们找到的带日期发布覆盖的是 Excalidraw 的绘图库和付费服务，免费网页应用没有带日期的记录。"
@@ -675,22 +651,6 @@
     "gr:alternatives/miro:Excalidraw:Development.st": {
       "h": "987258b91c64",
       "t": "无带日期发布"
-    },
-    "gr:alternatives/miro:Excalidraw:Performance.s": {
-      "h": "eec6183bff26",
-      "t": "我们没有计时，因为测试账户只能加入已有的 Miro 团队。"
-    },
-    "gr:alternatives/miro:Excalidraw:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Compatibility.s": {
-      "h": "9a81b4536024",
-      "t": "我们还没有测试这一点，因为测试账户只能加入已有的 Miro 团队。"
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
       "h": "7d8d5f6f4b7c",
@@ -701,48 +661,24 @@
       "t": "无带日期发布"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
-      "h": "eec6183bff26",
-      "t": "我们没有计时，因为测试账户只能加入已有的 Miro 团队。"
+      "h": "d40c2b15478e",
+      "t": "Miro 会将白板保存在网上，因此测得的耗时会包含 Miro 服务器和你的网络连接所需的时间。"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
     },
     "gr:alternatives/miro:Miro:Compatibility.s": {
-      "h": "9a81b4536024",
-      "t": "我们还没有测试这一点，因为测试账户只能加入已有的 Miro 团队。"
+      "h": "2eb83ebf38e7",
+      "t": "我们尚未测试此功能。使用它需要 Miro 账号。"
     },
     "gr:alternatives/miro:Miro:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/miro:Miro:Development.s": {
-      "h": "3ae485f0acb2",
-      "t": "我们核实了 2026 年 4 月到 11 月每月的更新，包括 9 月的嵌套画框，但此前四个月无法核查。"
-    },
-    "gr:alternatives/miro:Miro:Development.st": {
-      "h": "5f1009f86533",
-      "t": "无公开记录"
-    },
-    "gr:alternatives/miro:Miro:Features.s": {
-      "h": "bbeb78a6ac39",
-      "t": "我们无法核实 Miro 能否免账户绘图、离线工作，或者把 Mermaid 文字变成图表。"
-    },
-    "gr:alternatives/miro:Miro:Features.st": {
-      "h": "6cd49c0652e4",
-      "t": "还无法测试"
-    },
-    "gr:alternatives/miro:Miro:Overall.s": {
-      "h": "749f44872cc3",
-      "t": "我们无法给 Miro 的功能和文件兼容性评分，所以也给不出总体等级。"
-    },
-    "gr:alternatives/miro:Miro:Overall.st": {
-      "h": "6cd49c0652e4",
-      "t": "还无法测试"
-    },
     "gr:alternatives/miro:Miro:Performance.s": {
-      "h": "eec6183bff26",
-      "t": "我们没有计时，因为测试账户只能加入已有的 Miro 团队。"
+      "h": "6b2c0a7ce7e1",
+      "t": "Miro 会将白板保存在网上，因此测得的耗时会包含 Miro 服务器和你的网络连接所需的时间。"
     },
     "gr:alternatives/miro:Miro:Performance.st": {
       "h": "51e3a01219f2",

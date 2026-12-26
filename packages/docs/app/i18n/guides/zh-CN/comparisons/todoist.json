@@ -1,20 +1,20 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "bdb08032c8e9",
-      "t": "打出“隔周二给相框师打电话”，Todoist 就把它变成重复任务。**Super Productivity** 能帮你把这个电话塞进忙碌的一天吗？或者你更想在 **Vikunja** 里和别人共享项目？"
+      "h": "7201dfd56b5d",
+      "t": "输入“每隔一个星期二给装修师傅打电话”，Todoist 就会把它变成一个重复任务。Super Productivity 能帮您**把这个电话安排进忙碌的一天**吗？或者您更愿意在 Vikunja 中与别人共享项目？"
     },
     "alt:todoist:overview": {
-      "h": "518b9fa9779b",
-      "t": "Super Productivity 给每项任务加计时器和每天的计划，把任务留在你自己的设备上。Vikunja 支持和别人共享项目。两者都有 Todoist 导入器，不过我们没搬真实账户。导入后请检查日期、重复和标签。"
+      "h": "02b29441f725",
+      "t": "Super Productivity 为每天安排计划和计时器，并将任务保存在您自己的设备上。Vikunja 支持与其他人共享项目。\n\n两款应用都支持导入 Todoist 任务，不过我们没有迁移过真实账户。导入后请检查日期、重复设置和标签。"
     },
     "alt:todoist:orig.intro": {
       "h": "64ea71131212",
       "t": "Todoist 是待办清单，把打出的句子变成带日期的任务。"
     },
     "alt:todoist:orig.rev.intro": {
-      "h": "74591c374ee5",
-      "t": "Todoist 是个普通清单，你往里打句子。写“每周五浇花”，你就得到一个日期已设好的重复任务。它今天视图会把所有项目到期东西聚到一起，所以明天之前你可以忘掉其他一切。"
+      "h": "104fa3facfb1",
+      "t": "Todoist 是一个可以用句子输入任务的简单清单。输入“每周五给植物浇水”，就会得到一个日期已设好的重复任务。\n\n它的“今天”视图会汇总所有项目中今天到期的任务，这样您可以先不管其他事情，留到明天再看。"
     },
     "alt:todoist:orig.rev.good[0]": {
       "h": "4cfd12212ec5",
@@ -112,37 +112,21 @@
       "h": "2efc2f6f80d4",
       "t": "Super Productivity 今日视图三个虚构任务。打开 Draft field report 详情面板，把优先级设 High，再设回 None 并关闭面板。"
     },
-    "alt:todoist:app:super-productivity.slides[1].caption": {
-      "h": "5e9269fa56b0",
-      "t": "任务是虚构的。"
-    },
     "alt:todoist:app:super-productivity.slides[1].clip.alt": {
       "h": "2efc2f6f80d4",
       "t": "Super Productivity 今日视图三个虚构任务。打开 Draft field report 详情面板，把优先级设 High，再设回 None 并关闭面板。"
-    },
-    "alt:todoist:app:super-productivity.slides[1].clip.caption": {
-      "h": "5e9269fa56b0",
-      "t": "任务是虚构的。"
     },
     "alt:todoist:app:super-productivity.slides[2].alt": {
       "h": "61cafe0a8937",
       "t": "Super Productivity 今日任务，每项带项目和时间估算，上方是全天估算"
     },
-    "alt:todoist:app:super-productivity.slides[2].caption": {
-      "h": "26cfd4e5b126",
-      "t": "这张 Super Productivity 20.3.2 图里的任务是虚构的。"
-    },
     "alt:todoist:app:super-productivity.slides[3].alt": {
       "h": "16cf894a8e7a",
       "t": "Super Productivity 计划器，三天并排，每天约定和可用时长"
     },
-    "alt:todoist:app:super-productivity.slides[3].caption": {
-      "h": "fa568ae64843",
-      "t": "这些任务也是虚构的。"
-    },
     "alt:todoist:app:super-productivity.rev.intro": {
-      "h": "3ae988e534a0",
-      "t": "Super Productivity 是带秒表的待办清单。你猜每项要多久，开始时启动计时器，工作时它计数。一天结束，你既有时间花哪了的记录，也有完成清单。"
+      "h": "ef008da2f2c6",
+      "t": "Super Productivity 是一款带秒表的待办清单。您先估算每项任务需要多长时间，开始时启动计时器，它就会在您工作时持续计时。\n\n到一天结束时，您既能看到已完成事项，也能**了解时间都花在了哪里**。"
     },
     "alt:todoist:app:super-productivity.rev.good[0]": {
       "h": "cecb5f8d49d8",
@@ -153,12 +137,12 @@
       "t": "**全都免费，没有账户。** 重复任务、提醒、计时器和专注会话不留给付费套餐。根本没有付费套餐。"
     },
     "alt:todoist:app:super-productivity.rev.good[2]": {
-      "h": "6bd825e881f7",
-      "t": "**Todoist 项目能跟你走。** 它的指南说导入器带进开启任务、子任务、标签和到期日。你选带哪些项目，它从不改 Super Productivity 已有的。导入器需要 Todoist 设置里的密钥，读不了 CSV 文件。"
+      "h": "c950e49d1d7c",
+      "t": "**您可以把 Todoist 项目一起带过来。**它的指南称，导入工具会带入未完成任务、子任务、标签和截止日期；您可以选择要导入的项目，导入过程不会更改现有内容。导入需要 Todoist 设置密钥，且无法读取 CSV 文件。"
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
-      "h": "d9ded8e64feb",
-      "t": "**Agent-Native 版不同步。** 想在手机和电脑用同一清单，请从 Super Productivity 网站拿应用，给每台设备连同步服务。"
+      "h": "e96bd9d19344",
+      "t": "**通过 Get 安装的版本无法同步。**如果想在手机和电脑上看到同一份清单，请从开发者的网站下载应用，并在每台设备上连接同步服务。"
     },
     "alt:todoist:app:super-productivity.rev.bad[1]": {
       "h": "9789869f2c2f",
@@ -201,8 +185,8 @@
       "t": "我能在手机和电脑一起用 Super Productivity 吗？"
     },
     "alt:todoist:app:super-productivity.rev.qa[1].a": {
-      "h": "b30d621cae48",
-      "t": "能，两边设置好同步后。它的开发方说 Dropbox 路线稳定。他们自己的服务用只有你持有的密码加密一切，但还在测试。Agent-Native 版把任务留在一台电脑，所以这种情形你要从 Super Productivity 自己网站拿应用。"
+      "h": "6b55be53fce1",
+      "t": "可以，但需要先在两台设备上设置同步。开发者称 Dropbox 同步方式稳定；他们自己的服务仍在测试中，会对所有内容加密，只有您持有密码。通过 Get 安装的版本会将任务保存在一台电脑上，因此要实现同步，您需要从开发者的网站下载应用。"
     },
     "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
       "h": "fa51c1d50053",
@@ -245,8 +229,8 @@
       "t": "Vikunja 展览任务表格"
     },
     "alt:todoist:app:vikunja.rev.intro": {
-      "h": "aa7a0c02c814",
-      "t": "Vikunja 更像小型项目看板，不像口袋待办清单。你在浏览器打开项目。它跑在服务器上，你的或开发方按月费代管的。"
+      "h": "d8286b9dd903",
+      "t": "**Vikunja 更像一个小型项目看板，而不是随身待办清单。**您可以在浏览器中打开项目。\n\n它运行在服务器上，服务器可以由您自己运行，也可以按月付费使用开发者维护的服务器。"
     },
     "alt:todoist:app:vikunja.rev.good[0]": {
       "h": "07b43399a143",
@@ -257,8 +241,8 @@
       "t": "**仍能像说话那样打任务。** 打“every 2 weeks”或“next monday at 10:00”，Vikunja 设重复、日期和时间，并捡起标签和一个优先级。"
     },
     "alt:todoist:app:vikunja.rev.good[2]": {
-      "h": "e47a827b703e",
-      "t": "**能在自己服务器免费跑。** 自己服务器上项目、任务和人数不限。少数额外功能，如内置计时器，需要还在私测的付费附加件。"
+      "h": "300db012de49",
+      "t": "**您可以免费在自己的服务器上运行它。**项目、任务和成员数量都不受限制；一些额外功能（例如内置计时器）仍需付费插件，目前也还在私下测试。"
     },
     "alt:todoist:app:vikunja.rev.bad[0]": {
       "h": "ff3abbff4c0a",
@@ -269,8 +253,8 @@
       "t": "**还没准备好上手机。** Android 应用是测试版，iPhone 版还没来。之前你会在手机浏览器里用。"
     },
     "alt:todoist:app:vikunja.rev.bad[2]": {
-      "h": "828ab00b1fe3",
-      "t": "**重复任务比 Todoist 简单。** 它能每两周重复，或每月 15 号重复。“Every two weeks on Tuesday”和“每月第一个周二”还不行。打“every 2 weeks”也会把今天设为到期日。"
+      "h": "01baf45f5df3",
+      "t": "**重复任务的设置不如 Todoist 灵活。**它可以设置为每两周重复一次或每月 15 日重复，但不能设置为“每两周的星期二”或“每月第一个星期二”；输入“每 2 周”也会同时设置今天的日期。"
     },
     "alt:todoist:app:vikunja.rev.q[0].text": {
       "h": "c358c90413c3",
@@ -293,8 +277,8 @@
       "t": "Vikunja 能导入我的 Todoist 账户吗？"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "513c9d5a6a9f",
-      "t": "可以，但自己服务器上 Todoist 选项默认关着。跑服务器的人得用 Todoist 开发者站的密钥打开它。Vikunja 指南也列了 CSV 导入。用 Todoist 布局的两行 CSV，Vikunja 自己的列选择会给出两条还没标题、没有日期的任务，所以先设好标题和到期日列。设好之后，名称和纯日期真到了，写成 @Rooms 的标签留在标题里，“every Friday”到了却没有日期、没有重复、没有警告。"
+      "h": "c737310d9153",
+      "t": "可以，但在您自己的服务器上，Todoist 导入选项默认关闭，需要服务器管理员使用 Todoist 开发者网站提供的密钥将其开启。Vikunja 指南也列出了 CSV 导入功能；请先设置标题和截止日期列，否则导入的任务会没有标题和日期。"
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -309,8 +293,8 @@
       "t": "用 Vikunja 需要懂技术吗？"
     },
     "alt:todoist:app:vikunja.rev.qa[1].a": {
-      "h": "1ac33068c8b9",
-      "t": "用它不用，但得有人设起来。如果家里或团队没人跑服务器，请买托管版，有 14 天试用。一开始就要付款方式。"
+      "h": "1fc1d37792a2",
+      "t": "使用它不需要付费，但需要有人负责设置。如果家里或团队中没人运行服务器，可以付费使用托管版本。该版本提供 14 天试用，但需要提前提供付款方式。"
     },
     "alt:todoist:app:vikunja.rev.qa[1].sources[0]": {
       "h": "96e2c9d9561b",
@@ -337,16 +321,16 @@
       "t": "能带走 Todoist 项目和任务吗？"
     },
     "alt:todoist:compat.body": {
-      "h": "a1e126ffecd2",
-      "t": "**先搬一个项目，与原件对比。** 两款应用都没用真实 Todoist 账户测过。Vikunja CSV 导入，用 Todoist 布局的二行文件试过时，把“every Friday”到期任务的日期和重复无警告地丢掉了。"
+      "h": "7f7b7b9732ee",
+      "t": "**先迁移一个项目，再与原项目进行比较。**我们没有用真实的 Todoist 账户测试过这两款应用。\n\n我们用一个按 Todoist 格式制作的两行文件试用了 Vikunja 的 CSV 导入功能。一个截止日期为“每周五”的任务，其日期和重复设置都被丢弃了，而且没有任何提示。"
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
       "t": "Vikunja 导入导出指南"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "bf649fe067eb",
-      "t": "导入后，依赖清单前先检查日期、重复和标签。"
+      "h": "a04759c91e44",
+      "t": "导入后，**在依赖这份清单之前，请检查日期、重复设置和标签**。"
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",
@@ -384,29 +368,13 @@
       "h": "f52fd1353624",
       "t": "自己服务器上 Todoist 选项默认关着。用 Vikunja 自己的 CSV 列选择时，任务会没标题、没有日期到。"
     },
-    "alt:todoist:cred[0].text": {
-      "h": "358a0115aae2",
-      "t": "Super Productivity 图片：任务是虚构的。静图显示 20.3.2 版。"
-    },
-    "orig:todoist:plans": {
-      "h": "a02571f881b4",
-      "t": "Todoist 免费，含五个个人和五个团队项目。Pro 按年付每月 $5，或按月每月 $7。Business 按年付每人每月 $8，或按月每月 $10。税另算。每套餐项目容纳 300 条开启任务。核查于 2026 年 12 月。"
-    },
-    "orig:todoist:guideLink": {
-      "h": "1dba09cef9f6",
-      "t": "看 Todoist 替代品"
-    },
-    "orig:todoist:ifLink": {
-      "h": "1f630e382176",
-      "t": "在它网站上看 Todoist"
-    },
     "cmp:todoist:takeaway": {
       "h": "cf619938b66d",
       "t": "**换到 Super Productivity：**如果你按小时计费、老丢一天计划，或想要的不只清单。\n\n**换到 Vikunja：**如果你共享项目，想把它们放自己服务器上。\n\n**谁该留在 Todoist？** 如果你大多任务从手机加，或者家人同事已经和你共享清单，请留下。那些是最难替代的。免费套餐够用的话，离开没好处。"
     },
     "cmp:todoist:method": {
-      "h": "e5c8fbc79a35",
-      "t": "我们对 Super Productivity 的描述来自其指南。我们在 Mac 浏览器里用了 Vikunja 2.9.1，在我们自己本地副本上用虚构任务。我们关于共享、付费托管、邮件提醒和手机应用的说法来自开发方页面。关于导入 CSV 的说法来自我们按 Todoist 布局做的两行，不是 Todoist 存的文件。Vikunja 图里的展览是示例计划。我们没登录 Todoist，所以关于它的说法来自帮助页、价格页和使用者。我们也没搬真实 Todoist 账户。每个应用指南都描述了其 Todoist 导入器。价格来自各开发方自己页面。\n\n每条报告是一个人描述自己使用。每应用来源列在其报告旁。报告显示模式，不代表所有人想法。评分把称赞算一、混合感觉算半分，所以 100 表示所有人称赞。应用只有攒够 40 条报告才给评级，缺陷报告列表永不计入，因为人们出问题才去那。"
+      "h": "fe48c92daf2c",
+      "t": "我们对 Super Productivity 的介绍来自它的使用指南。我们在 Mac 浏览器上使用了 Vikunja 2.9.1，运行在自己搭建的本地副本上，里面的任务都是虚构的。关于 Vikunja 的共享功能、付费托管、电子邮件提醒和手机应用的信息来自开发者页面。关于 CSV 文件导入的信息来自我们按 Todoist 格式制作的两行文件，而不是 Todoist 保存的文件。Vikunja 图片中的展览是一个示例计划。我们没有登录 Todoist，因此关于它的信息来自帮助页面、价格页面和用户。我们也没有迁移过真实的 Todoist 账户。两款应用的指南都介绍了各自的 Todoist 导入工具。价格信息来自各自开发者的页面。\n\n每篇用户反馈都由一位用户描述自己的使用体验。每款应用的用户反馈页面都列出了相关来源。这些反馈反映的是一些常见情况，不代表所有人的看法。评分中，好评计 1 分，褒贬不一计 0.5 分，因此 100 分代表所有人都给出好评。只有收集到 10 篇关于某款应用的反馈后，我们才会为它评分；漏洞报告列表不计入，因为用户通常会在遇到问题时前往那里。"
     },
     "cmp:todoist:row:typed-dates.note": {
       "h": "e4788f0314b6",
@@ -540,13 +508,65 @@
       "h": "f8d8d3ab1734",
       "t": "Linux 应用商店, 2026"
     },
-    "gr:alternatives/todoist:Super Productivity:Compatibility.s": {
-      "h": "5e8f4f803bb1",
-      "t": "我们没给这项评分。Super Productivity 有 Todoist 导入，但需要 Todoist 账户密钥，我们没试。"
+    "cmp:todoist:qa[0][0]": {
+      "h": "d8844320888b",
+      "t": "Todoist 免费吗？"
     },
-    "gr:alternatives/todoist:Super Productivity:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+    "cmp:todoist:qa[0][1]": {
+      "h": "9c8276b0583d",
+      "t": "是的，但有使用限制。免费方案包含五个个人项目和五个团队项目。每个项目最多可有 300 个未完成任务，这一限制适用于所有 Todoist 方案。按年付费时，Pro 每月 $5。"
+    },
+    "cmp:todoist:qa[0][2]": {
+      "h": "b768f0d84f7c",
+      "t": "Todoist 价格"
+    },
+    "cmp:todoist:qa[1][0]": {
+      "h": "3960b67a921c",
+      "t": "最好的免费 Todoist 替代品是什么？"
+    },
+    "cmp:todoist:qa[1][1]": {
+      "h": "ba8e42445ff0",
+      "t": "自己使用的话，可以选 Super Productivity。如果需要共享项目并且能运行服务器，可以选 Vikunja。"
+    },
+    "cmp:todoist:qa[1][2]": {
+      "h": "5fc713926fcf",
+      "t": "Vikunja 功能"
+    },
+    "cmp:todoist:qa[2][0]": {
+      "h": "2b2d90e69158",
+      "t": "我可以把任务从 Todoist 迁出吗？"
+    },
+    "cmp:todoist:qa[2][1]": {
+      "h": "91983f260b9f",
+      "t": "可以。Super Productivity 和 Vikunja 都支持直接导入。Super Productivity 需要 Todoist 设置中的密钥。它的导入工具无法读取 CSV 文件，但您可以将每个项目保存为 CSV 文件留存。"
+    },
+    "cmp:todoist:qa[2][2]": {
+      "h": "f34268e42a88",
+      "t": "如何从 Todoist 切换到 Super Productivity"
+    },
+    "cmp:todoist:qa[3][0]": {
+      "h": "623cb650f32f",
+      "t": "Super Productivity 能在 iPhone 上使用吗？"
+    },
+    "cmp:todoist:qa[3][1]": {
+      "h": "54f67d3ba97c",
+      "t": "可以，也支持 Android。要在所有设备上查看相同的任务，请在每台设备上设置同步。Agent-Native 版本会将任务保存在安装它的电脑上，不支持同步。"
+    },
+    "cmp:todoist:qa[3][2]": {
+      "h": "2e500c4d8cdf",
+      "t": "Super Productivity 下载"
+    },
+    "cmp:todoist:qa[4][0]": {
+      "h": "fbd3a40b8474",
+      "t": "Todoist 是开源软件吗？"
+    },
+    "cmp:todoist:qa[4][1]": {
+      "h": "3df826f30aaa",
+      "t": "不是。Super Productivity 和 Vikunja 是开源软件。"
+    },
+    "cmp:todoist:qa[4][2]": {
+      "h": "94fe81705a67",
+      "t": "Vikunja 与 Todoist 的对比"
     },
     "gr:alternatives/todoist:Super Productivity:Performance.s": {
       "h": "902a9a736dfb",
