@@ -800,7 +800,7 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   if (!graded.length) return null;
   return (
     <div>
-      <div className="flex flex-wrap gap-x-9 gap-y-4">
+      <div className="flex flex-wrap items-start gap-x-9 gap-y-4">
         {graded.map(
           ({
             label,
