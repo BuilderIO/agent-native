@@ -3494,7 +3494,8 @@ test("pruneUnusedLaunchCopies enforces scratch recapture safety, duplicate Deskt
   const copyB = createLauncherCopy(addedB.commit);
   const fakeHome = join(root, "fake-desktop-r15");
   const fakeLauncherRoot = join(fakeHome, "userdata", "launcher-packages");
-  const fakeCliState = join(root, "fake-cli-state-r15");
+  const fakeUserHome = join(root, "fake-user-home-r15");
+  const fakeCliState = join(fakeUserHome, ".agent-native", "mods");
   mkdirSync(fakeLauncherRoot, { recursive: true });
   mkdirSync(fakeCliState, { recursive: true });
 
@@ -3514,8 +3515,9 @@ test("pruneUnusedLaunchCopies enforces scratch recapture safety, duplicate Deskt
       {
         env: {
           ...process.env,
+          HOME: fakeUserHome,
+          USERPROFILE: fakeUserHome,
           T3CODE_HOME: fakeHome,
-          AGENT_NATIVE_STATE_HOME: fakeCliState,
           ...overrides,
         },
         encoding: "utf8",
@@ -3579,7 +3581,7 @@ test("pruneUnusedLaunchCopies enforces scratch recapture safety, duplicate Deskt
     force: true,
   });
 
-  // (d) Dangling symlink at CLI registry root (AGENT_NATIVE_STATE_HOME/apps) must fail closed.
+  // (d) Dangling symlink at CLI registry root (~/.agent-native/mods/apps) must fail closed.
   if (process.platform !== "win32") {
     const danglingAppsLink = join(fakeCliState, "apps");
     symlinkSync(join(root, "does-not-exist-target"), danglingAppsLink);
@@ -3589,13 +3591,17 @@ test("pruneUnusedLaunchCopies enforces scratch recapture safety, duplicate Deskt
     rmSync(danglingAppsLink);
   }
 
-  // (e) Regular file at AGENT_NATIVE_STATE_HOME (ENOTDIR for apps/) must fail closed.
-  const fileCliState = join(root, "cli-state-as-file");
-  writeFileSync(fileCliState, "not-a-dir\n");
-  const enotdirRes = runPruneEnv({ AGENT_NATIVE_STATE_HOME: fileCliState });
+  // (e) Regular file at ~/.agent-native (ENOTDIR for ~/.agent-native/mods) must fail closed.
+  const fileUserHome = join(root, "cli-home-enotdir");
+  mkdirSync(fileUserHome, { recursive: true });
+  writeFileSync(join(fileUserHome, ".agent-native"), "not-a-dir\n");
+  const enotdirRes = runPruneEnv({
+    HOME: fileUserHome,
+    USERPROFILE: fileUserHome,
+  });
   assert.equal(enotdirRes.status, 0, enotdirRes.stderr);
   assert.deepEqual(JSON.parse(enotdirRes.stdout).pruned, []);
-  rmSync(fileCliState);
+  rmSync(fileUserHome, { recursive: true, force: true });
 
   // Once clean, both copies prune cleanly.
   const cleanAll = runPruneEnv();
