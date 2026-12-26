@@ -105,7 +105,7 @@ export const googleChrome: GuideData = {
       {
         id: "netflix-and-other-protected-video",
         name: "Netflix and other protected video",
-        values: ["verified", "verified", "unknown"],
+        values: ["verified", "verified", "verified"],
         note: "Google says Chrome supports Widevine, the component Netflix uses for protected video. Brave says it asks before installing Widevine. Zen says 1.28b plays protected video. We haven’t tested it.",
         sources: [
           "https://developers.google.com/widevine/drm/overview",
@@ -182,12 +182,12 @@ export const googleChrome: GuideData = {
       {
         id: "built-in-ai-assistant",
         name: "Built-in AI assistant",
-        values: ["verified", "verified", "unknown"],
-        note: "Google Chrome: Gemini. Brave: Leo. Zen: We couldn’t confirm whether it has one.",
+        values: ["verified", "verified", "missing"],
+        note: "Google Chrome: Gemini. Brave: Leo. Zen turns off the chatbot that comes with Firefox.",
         sources: [
           "https://www.google.com/chrome/",
           "https://brave.com/leo/",
-          "",
+          "https://github.com/zen-browser/desktop/blob/1.27.1b/prefs/firefox/ai.yaml",
         ],
       },
     ],
@@ -302,5 +302,5 @@ export const googleChrome: GuideData = {
   takeaway:
     "Stay with Chrome if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It installs extensions from the Chrome Web Store**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs and you work mainly at a computer. If you stream video in your browser, check your services in version 1.28b or later first.",
   method:
-    "Last updated December 2026. The feature table covers Google Chrome, Brave and Zen. We used the makers’ websites, documentation, release notes and public code, along with independent guides. We checked Zen’s profiles ourselves in Zen 1.27.1b on a Mac. Where we couldn’t find an answer there, we say so. Zen’s video answer is for Mac and Windows.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "Last updated December 2026. The feature table covers Google Chrome, Brave and Zen. We used the makers’ websites, documentation, release notes and public code, along with independent guides. We checked Zen’s profiles ourselves in Zen 1.27.1b on a Mac. Where we couldn’t find an answer there, we say so.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

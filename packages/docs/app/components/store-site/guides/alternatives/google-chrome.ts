@@ -360,7 +360,10 @@ export const googleChromeAlternatives: AlternativesGuide = {
           app: "Zen",
           cells: [
             { status: "verified", text: "Imports bookmarks and history" },
-            { status: "partial", text: "Passwords, with a Mozilla account. We haven’t confirmed open tabs." },
+            {
+              status: "partial",
+              text: "Passwords, with a Mozilla account. We haven’t confirmed open tabs.",
+            },
             "Needs Firefox add-ons instead of Chrome extensions. There’s no Zen phone app. Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account.",
           ],
         },
