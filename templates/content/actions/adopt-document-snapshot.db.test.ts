@@ -3392,6 +3392,7 @@ describe("browser saves following live edits", () => {
     content: string,
     writer: string,
     generation = 1,
+    expectRecovery = false,
   ) {
     const session = DOCUMENT_ID + "-" + writer;
     const result = await runWithRequestContext({ userEmail: OWNER }, () =>
@@ -3412,7 +3413,9 @@ describe("browser saves following live edits", () => {
       ),
     );
     const page = await readPage();
-    expect(result).toMatchObject({ revision: page.revision });
+    if (expectRecovery)
+      expect(result).toMatchObject({ preservationRequired: true });
+    else expect(result).toMatchObject({ revision: page.revision });
     return page;
   }
 
@@ -3494,10 +3497,77 @@ describe("browser saves following live edits", () => {
     },
   );
 
+  it.each(["correction", "failure"])(
+    "does not append an older line when the stamp races a %s",
+    async (mode) => {
+      const base = await open("Plan");
+      await changeLive("Plan\ncall Bob");
+      const mark = collab.markSnapshotAdoptedIfHeld;
+      const stamp = vi
+        .spyOn(collab, "markSnapshotAdoptedIfHeld")
+        .mockImplementationOnce(async (...args) => {
+          expect((await readPage()).content).toBe("Plan\ncall Bob");
+          if (mode === "failure") throw new Error("stamp unavailable");
+          await changeLive("Plan\ncall Rob");
+          return mark(...args);
+        });
+      try {
+        await save(base, "Plan\ncall Bob", "one");
+        expect(stamp).toHaveBeenCalledOnce();
+      } finally {
+        stamp.mockRestore();
+      }
+      if (mode === "failure") await changeLive("Plan\ncall Rob");
+      expect(
+        (await collab.readSnapshotAdoptionState(DOCUMENT_ID))?.adoptedRevision,
+      ).toBe(base.revision);
+      const kept = await save(base, "Plan\ncall Rob", "two", 1, true);
+      expect(kept.content).toBe("Plan\ncall Bob");
+      const versions = await getDb()
+        .select()
+        .from(schema.documentVersions)
+        .where(eq(schema.documentVersions.documentId, DOCUMENT_ID));
+      expect(
+        versions.some(
+          (row) =>
+            row.content === "Plan\ncall Rob" &&
+            row.checkpointKind === "recovery",
+        ),
+      ).toBe(true);
+      await changeLive("Plan\ncall Rob today");
+      expect((await save(kept, "Plan\ncall Rob today", "two", 2)).content).toBe(
+        "Plan\ncall Rob today",
+      );
+    },
+  );
+
+  it("advances the marker for equivalent Markdown without certifying an exact match", async () => {
+    const base = await open("Plan");
+    await changeLive("Plan\nBudget");
+    const saved = await save(base, "Plan\n\nBudget", "one");
+    let verified: string | null = null;
+    const marker = await collab.readSnapshotAdoptionState(DOCUMENT_ID, {
+      inspect(_doc, revision) {
+        verified = revision;
+      },
+    });
+    expect(marker?.adoptedRevision).toBe(saved.revision);
+    expect(verified).not.toBe(saved.revision);
+  });
+
   it("keeps both independent lines when the first never reached live", async () => {
     const base = await open("Plan");
     await save(base, "Plan\ncall Bob", "one");
-    await changeLive("Plan\ncall Rob");
+    const live = new Y.Doc();
+    try {
+      Y.applyUpdate(live, await collab.getState(DOCUMENT_ID));
+      const line = new Y.XmlElement("paragraph");
+      line.insert(0, [new Y.XmlText("call Rob")]);
+      live.getXmlFragment("default").push([line]);
+      await collab.applyUpdate(DOCUMENT_ID, Y.encodeStateAsUpdate(live));
+    } finally {
+      live.destroy();
+    }
     const { content } = await save(base, "Plan\ncall Rob", "two");
     expect(content.split("\n").sort()).toEqual([
       "Plan",

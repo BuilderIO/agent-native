@@ -70,6 +70,7 @@ export default defineAction({
               savedBody,
             ),
             body: savedBody,
+            exact: parity === "match",
           };
         },
       },

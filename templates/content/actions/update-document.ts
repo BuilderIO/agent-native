@@ -338,6 +338,27 @@ function liveHoldsOutsideWrite(
   }
 }
 
+// Even without deletions, typing into an existing line can change its
+// spelling. Only join distinct new plain lines when the saved one could
+// not have become the live one by inserting characters.
+function independentAppends(
+  base: string,
+  saved: string,
+  live: string,
+): boolean {
+  const prefix = base + "\n";
+  if (!saved.startsWith(prefix) || !live.startsWith(prefix)) return false;
+  const previous = saved.slice(prefix.length);
+  const next = live.slice(prefix.length);
+  if (![previous, next].every((line) => /^[\p{L}\p{N} ]+$/u.test(line)))
+    return false;
+  let index = 0;
+  for (let i = 0; i < next.length; i++) {
+    if (next[i] === previous[index]) index++;
+  }
+  return index !== previous.length;
+}
+
 function documentConflictResponse(
   doc: typeof schema.documents.$inferSelect,
   accessRole: NonNullable<DocumentUpdateResponse["accessRole"]>,
@@ -1742,6 +1763,7 @@ const updateDocumentAction = defineAction({
           > = null;
           let liveContent: string | undefined;
           let verifiedCurrent = false;
+          let appendOnlyBase = false;
           if (
             ctx?.caller === "frontend" &&
             !liveCopyBodySave &&
@@ -1757,7 +1779,13 @@ const updateDocumentAction = defineAction({
                   verifiedCurrent =
                     verifiedRevision === currentDocRevisionToken;
                   const live = materializeLiveBody(doc);
-                  if (live.kind === "body") liveContent = live.markdown;
+                  if (live.kind === "body") {
+                    liveContent = live.markdown;
+                    appendOnlyBase =
+                      verifiedRevision !== null &&
+                      verifiedRevision === args.authoredBaseRevision &&
+                      Y.snapshot(doc).ds.clients.size === 0;
+                  }
                 },
               });
             } catch (error) {
@@ -2492,13 +2520,17 @@ const updateDocumentAction = defineAction({
               // point without either editor ever seeing the other's line.
               let allowMarkerBlockMerge =
                 usedMarkerFallback ||
-                (liveContent === authoredCandidateContent &&
+                (appendOnlyBase &&
+                  liveContent === authoredCandidateContent &&
+                  collabAdoptionState?.adoptedRevision ===
+                    args.authoredBaseRevision &&
+                  collabAdoptionState?.adoptedBody ===
+                    effectiveAuthoredBaseContent &&
                   effectiveAuthoredBaseContent !== undefined &&
-                  historyBefore.content.startsWith(
-                    effectiveAuthoredBaseContent + "\n",
-                  ) &&
-                  authoredCandidateContent.startsWith(
-                    effectiveAuthoredBaseContent + "\n",
+                  independentAppends(
+                    effectiveAuthoredBaseContent,
+                    historyBefore.content,
+                    liveContent,
                   ));
               if (
                 !allowMarkerBlockMerge &&
@@ -3172,7 +3204,6 @@ const updateDocumentAction = defineAction({
           const savedBodyText = content;
           const savedRevisionNum = browserSaveMarkerState.bodyRevision;
           await markSnapshotAdoptedIfHeld(id, savedRevision, savedBodyText, {
-            verifiesSavedBody: true,
             isCurrent: async () => {
               const currentDoc = await resolveDocumentAccessForMutation(
                 id,
@@ -3195,7 +3226,8 @@ const updateDocumentAction = defineAction({
               try {
                 Y.applyUpdate(copy, Y.encodeStateAsUpdate(committedDoc));
                 const live = materializeLiveBody(copy);
-                return live.kind === "body" && live.markdown === savedBodyText;
+                const parity = compareLiveBody(live, savedBodyText);
+                return parity === "match" ? "exact" : parity === "equivalent";
               } finally {
                 copy.destroy();
               }

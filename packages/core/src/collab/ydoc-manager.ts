@@ -1125,7 +1125,7 @@ export async function seedXmlFragmentIfEmpty(
     onlyIfUnwritten?: boolean;
     resolveSeedMarker?: (
       seededDoc: Y.Doc,
-    ) => Promise<{ revision: string; body: string } | null>;
+    ) => Promise<{ revision: string; body: string; exact?: boolean } | null>;
   } = {},
 ): Promise<{ seeded: boolean; state: Uint8Array }> {
   // Once a live copy exists, decode only after the lock's refusal check, so
@@ -1166,7 +1166,9 @@ export async function seedXmlFragmentIfEmpty(
                 const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
                 marker.set("revision", markerInfo.revision);
                 marker.set("body", markerInfo.body);
-                marker.set("verifiedRevision", markerInfo.revision);
+                if (markerInfo.exact)
+                  marker.set("verifiedRevision", markerInfo.revision);
+                else marker.delete("verifiedRevision");
                 marker.delete(SNAPSHOT_ADOPTION_REFUSED_KEY);
                 marker.delete(SNAPSHOT_ADOPTION_REFUSED_REVISIONS_KEY);
               });
@@ -1388,11 +1390,10 @@ export async function markSnapshotAdoptedIfHeld(
   options: {
     isCurrent?: () => Promise<boolean> | boolean;
     requireNoExistingMarker?: boolean;
-    verifiesSavedBody?: boolean;
     holdsBody: (
       committed: Y.Doc,
       existingMarker: { revision: string | null; body: string | null },
-    ) => boolean;
+    ) => boolean | "exact";
     isNewerRevision?: (candidate: string, existing: string) => boolean;
     requestSource?: string;
   },
@@ -1431,12 +1432,11 @@ export async function markSnapshotAdoptedIfHeld(
           ) {
             return { marked: false, adoptedRevision: existingRevision };
           }
-          if (
-            !options.holdsBody(committed, {
-              revision: existingRevision,
-              body: existingBody,
-            })
-          ) {
+          const held = options.holdsBody(committed, {
+            revision: existingRevision,
+            body: existingBody,
+          });
+          if (!held) {
             return { marked: false, adoptedRevision: existingRevision };
           }
           if (options.isCurrent && !(await options.isCurrent())) {
@@ -1451,8 +1451,7 @@ export async function markSnapshotAdoptedIfHeld(
             const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
             marker.set("revision", revision);
             marker.set("body", body);
-            if (options.verifiesSavedBody)
-              marker.set("verifiedRevision", revision);
+            if (held === "exact") marker.set("verifiedRevision", revision);
             else marker.delete("verifiedRevision");
             marker.delete(SNAPSHOT_ADOPTION_AT_MS_KEY);
             writeRefusedRevisions(marker, remainingRefused);
