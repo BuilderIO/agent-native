@@ -1030,11 +1030,13 @@ export function reconcileMacLsofOutput(
   const requiredPids = new Set<number>(sameUserLivePids);
   let currentPid = -1;
   let currentFd = "";
+  let pendingFd = "";
   for (const line of stdout.split("\n")) {
     if (!line) continue;
     const tag = line[0];
     const value = line.slice(1);
     if (tag === "p") {
+      if (pendingFd === "cwd" || pendingFd === "txt") return undefined;
       if (!/^\d+$/.test(value)) return undefined;
       currentPid = Number(value);
       if (!Number.isSafeInteger(currentPid) || currentPid <= 0)
@@ -1043,23 +1045,28 @@ export function reconcileMacLsofOutput(
         requiredPids.add(currentPid);
       }
       currentFd = "";
+      pendingFd = "";
     } else if (tag === "f") {
+      if (pendingFd === "cwd" || pendingFd === "txt") return undefined;
       if (currentPid <= 0 || !value) return undefined;
       currentFd = value;
+      pendingFd = value;
     } else if (tag === "n") {
       if (currentPid <= 0 || !currentFd || !value) return undefined;
       if (currentFd === "cwd" || currentFd === "txt") {
         // Apple's lsof writes inspection errors (e.g. "(unknown)", "(readlink: Permission denied)")
-        // in the name field; require an actual resolved absolute path for coverage.
+        // in the name field; require an actual resolved absolute path for every cwd/txt record.
         if (!isResolvedPosixPath(value)) return undefined;
         if (currentFd === "cwd") lsofCwdPids.add(currentPid);
         else lsofTxtPids.add(currentPid);
         if (currentPid !== selfPid) cwds.push(value);
+        pendingFd = "";
       }
     } else {
       return undefined;
     }
   }
+  if (pendingFd === "cwd" || pendingFd === "txt") return undefined;
   if (!lsofCwdPids.has(selfPid) || !lsofTxtPids.has(selfPid)) return undefined;
   for (const pid of requiredPids) {
     if (lsofCwdPids.has(pid) && lsofTxtPids.has(pid)) continue;
@@ -1360,8 +1367,30 @@ function fingerprintRegularFile(
   }
 }
 
+const strictUtf8Decoder = new TextDecoder("utf-8", { fatal: true });
+
+function readStrictUtf8Entries(dir: string): string[] | undefined {
+  let rawEntries: Buffer[];
+  try {
+    rawEntries = readdirSync(dir, { encoding: "buffer" });
+  } catch {
+    // coercion-ok: fail closed when directory entries cannot be read
+    return undefined;
+  }
+  const names: string[] = [];
+  for (const raw of rawEntries) {
+    try {
+      names.push(strictUtf8Decoder.decode(raw));
+    } catch {
+      // coercion-ok: fail closed on non-UTF-8 raw filename bytes (prevents U+FFFD decoding collisions)
+      return undefined;
+    }
+  }
+  return names;
+}
+
 function isForbiddenArtifactName(name: string) {
-  return name === ".git" || name === ".env" || name.startsWith(".env.");
+  return name === ".git" || name.startsWith(".env");
 }
 
 function trackedPathIndex(worktreeDir: string) {
@@ -1433,13 +1462,8 @@ function recordLauncherArtifacts(
     while (stack.length) {
       const current = stack.pop();
       if (!current) continue;
-      let entries: string[];
-      try {
-        entries = readdirSync(current.abs);
-      } catch {
-        // coercion-ok: abort manifest recording if any directory cannot be read
-        return;
-      }
+      const entries = readStrictUtf8Entries(current.abs);
+      if (!entries) return;
       for (const name of entries) {
         if (!current.rel && name === ".git") continue;
         if (isForbiddenArtifactName(name)) return;
@@ -1647,7 +1671,8 @@ function isCleanOrLauncherArtifacts(
     while (stack.length) {
       const current = stack.pop();
       if (!current) continue;
-      const entries = readdirSync(current.abs);
+      const entries = readStrictUtf8Entries(current.abs);
+      if (!entries) return false;
       for (const name of entries) {
         if (!current.rel && name === ".git") continue;
         if (isForbiddenArtifactName(name)) return false;
@@ -2098,58 +2123,122 @@ function inspectNoFollowDirectoryHandle(
   return identity;
 }
 
+function retireOwnedJsonFile(
+  ownersRoot: string,
+  fileName: string,
+  quarantineRoot: string,
+  slotName: string,
+  quarantineSlot: string,
+  slotIdentity: DirectoryIdentity,
+  prefix: string,
+  matches: (parsed: Record<string, unknown>) => boolean,
+) {
+  if (
+    !inspectNoFollowDirectoryHandle(
+      quarantineRoot,
+      slotName,
+      quarantineSlot,
+      slotIdentity,
+    )
+  )
+    return;
+  const srcFile = ownedRegularFile(ownersRoot, fileName);
+  if (!srcFile) return;
+  let srcStat: { dev: bigint; ino: bigint };
+  try {
+    const st = lstatSync(srcFile, { bigint: true });
+    if (st.isSymbolicLink() || !st.isFile()) return;
+    srcStat = { dev: st.dev, ino: st.ino };
+  } catch {
+    // coercion-ok: leave metadata file untouched if stat fails
+    return;
+  }
+  const staged = join(quarantineSlot, prefix + "-" + randomUUID() + ".json");
+  if (probeExactEnoent(staged) !== "enoent") return;
+  try {
+    // Atomic exclusive hardlink into pinned quarantine slot: fails on EEXIST and never overwrites.
+    linkSync(srcFile, staged);
+  } catch {
+    // coercion-ok: leave metadata file untouched if exclusive staging link fails
+    return;
+  }
+  let fd: number | undefined;
+  try {
+    fd = openSync(staged, constants.O_RDONLY | constants.O_NOFOLLOW);
+    const fdStat = fstatSync(fd, { bigint: true });
+    if (
+      !fdStat.isFile() ||
+      fdStat.dev !== srcStat.dev ||
+      fdStat.ino !== srcStat.ino
+    )
+      return;
+    const parsed = JSON.parse(readFileSync(fd, "utf8")) as unknown;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return;
+    if (!matches(parsed as Record<string, unknown>)) return;
+    const liveStat = lstatSync(srcFile, { bigint: true });
+    if (
+      liveStat.isSymbolicLink() ||
+      !liveStat.isFile() ||
+      liveStat.dev !== srcStat.dev ||
+      liveStat.ino !== srcStat.ino
+    )
+      return;
+    unlinkSync(srcFile);
+  } catch {
+    // coercion-ok: preserve metadata file on any verification or unlink error
+  } finally {
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        // coercion-ok: ignore close failure after metadata verification
+      }
+    }
+    try {
+      unlinkSync(staged);
+    } catch {
+      // coercion-ok: ignore staged hardlink cleanup failure
+    }
+  }
+}
+
 function retireOwnedArtifactManifest(
   ownersRoot: string,
   manifestName: string,
+  quarantineRoot: string,
+  slotName: string,
   quarantineSlot: string,
+  slotIdentity: DirectoryIdentity,
   expected: {
     generation: string;
     commit: string;
     path: string;
   },
 ) {
-  const manifestFile = ownedRegularFile(ownersRoot, manifestName);
-  if (!manifestFile) return;
-  const staged = join(quarantineSlot, "artifacts.json");
-  try {
-    renameSync(manifestFile, staged);
-  } catch {
-    // coercion-ok: leave artifact manifest untouched if atomic move fails
-    return;
-  }
-  let parsed: Partial<LaunchArtifactManifest> | undefined;
-  try {
-    parsed = JSON.parse(readFileSync(staged, "utf8"));
-  } catch {
-    // coercion-ok: restore unparseable artifact manifest rather than deleting unknown contents
-  }
-  if (
-    parsed &&
-    parsed.schemaVersion === 1 &&
-    parsed.kind === "launch-artifacts" &&
-    parsed.generation === expected.generation &&
-    parsed.commit === expected.commit &&
-    parsed.path === expected.path
-  ) {
-    try {
-      unlinkSync(staged);
-    } catch {
-      // coercion-ok: artifact manifest unlink failure is non-fatal
-    }
-    return;
-  }
-  try {
-    linkSync(staged, manifestFile);
-    unlinkSync(staged);
-  } catch {
-    // coercion-ok: if replacement exists (EEXIST), never overwrite it
-  }
+  retireOwnedJsonFile(
+    ownersRoot,
+    manifestName,
+    quarantineRoot,
+    slotName,
+    quarantineSlot,
+    slotIdentity,
+    "artifacts",
+    (parsed) =>
+      parsed.schemaVersion === 1 &&
+      parsed.kind === "launch-artifacts" &&
+      parsed.generation === expected.generation &&
+      parsed.commit === expected.commit &&
+      parsed.path === expected.path,
+  );
 }
 
 function retireOwnedReceipt(
   ownersRoot: string,
   receiptName: string,
+  quarantineRoot: string,
+  slotName: string,
   quarantineSlot: string,
+  slotIdentity: DirectoryIdentity,
   expected: {
     generation: string;
     commit: string;
@@ -2159,46 +2248,24 @@ function retireOwnedReceipt(
     dirIno: string;
   },
 ) {
-  const receiptFile = ownedRegularFile(ownersRoot, receiptName);
-  if (!receiptFile) return;
-  const staged = join(quarantineSlot, "receipt.json");
-  try {
-    renameSync(receiptFile, staged);
-  } catch {
-    // coercion-ok: leave receipt untouched if atomic move into quarantine slot fails
-    return;
-  }
-  let parsed: Partial<LaunchOwnerReceipt> | undefined;
-  try {
-    parsed = json(staged);
-  } catch {
-    // coercion-ok: restore unparseable receipt rather than deleting unknown contents
-  }
-  if (
-    parsed &&
-    parsed.schemaVersion === 1 &&
-    parsed.kind === "launch-worktree" &&
-    parsed.generation === expected.generation &&
-    parsed.commit === expected.commit &&
-    parsed.path === expected.path &&
-    parsed.gitDir === expected.gitDir &&
-    parsed.dirDev === expected.dirDev &&
-    parsed.dirIno === expected.dirIno
-  ) {
-    try {
-      unlinkSync(staged);
-    } catch {
-      // coercion-ok: receipt unlink failure is non-fatal
-    }
-    return;
-  }
-  // Restore exclusively without overwriting a replacement receipt at receiptFile.
-  try {
-    linkSync(staged, receiptFile);
-    unlinkSync(staged);
-  } catch {
-    // coercion-ok: if replacement exists (EEXIST), never overwrite it
-  }
+  retireOwnedJsonFile(
+    ownersRoot,
+    receiptName,
+    quarantineRoot,
+    slotName,
+    quarantineSlot,
+    slotIdentity,
+    "receipt",
+    (parsed) =>
+      parsed.schemaVersion === 1 &&
+      parsed.kind === "launch-worktree" &&
+      parsed.generation === expected.generation &&
+      parsed.commit === expected.commit &&
+      parsed.path === expected.path &&
+      parsed.gitDir === expected.gitDir &&
+      parsed.dirDev === expected.dirDev &&
+      parsed.dirIno === expected.dirIno,
+  );
 }
 
 function removeEmptyDir(path: string) {
@@ -2312,8 +2379,19 @@ export function pruneUnusedLaunchCopies(
         }
 
         // Move into a private 0700 quarantine slot before deleting, then revalidate the captured object.
-        const slot = join(quarantineRoot, commit + "-" + randomUUID());
+        const slotName = commit + "-" + randomUUID();
+        const slot = join(quarantineRoot, slotName);
         mkdirSync(slot, { mode: 0o700 });
+        const slotIdentity = inspectNoFollowDirectoryHandle(
+          quarantineRoot,
+          slotName,
+          slot,
+        );
+        if (!slotIdentity) {
+          removeEmptyDir(slot);
+          kept.push(commit);
+          continue;
+        }
         const quarantinedDir = join(slot, commit);
         try {
           git(repoRoot, ["worktree", "move", info.launchDir, quarantinedDir]);
@@ -2435,18 +2513,29 @@ export function pruneUnusedLaunchCopies(
           if (probeExactEnoent(quarantinedDir) === "enoent") {
             deleted = true;
             pruned.push(commit);
-            retireOwnedReceipt(ownersRoot, info.receiptName, slot, {
-              generation: info.generation,
-              commit,
-              path: info.launchDir,
-              gitDir: info.gitDir,
-              dirDev: info.dirDev,
-              dirIno: info.dirIno,
-            });
+            retireOwnedReceipt(
+              ownersRoot,
+              info.receiptName,
+              quarantineRoot,
+              slotName,
+              slot,
+              slotIdentity,
+              {
+                generation: info.generation,
+                commit,
+                path: info.launchDir,
+                gitDir: info.gitDir,
+                dirDev: info.dirDev,
+                dirIno: info.dirIno,
+              },
+            );
             retireOwnedArtifactManifest(
               ownersRoot,
               commit + "-" + info.generation + ".artifacts.json",
+              quarantineRoot,
+              slotName,
               slot,
+              slotIdentity,
               {
                 generation: info.generation,
                 commit,

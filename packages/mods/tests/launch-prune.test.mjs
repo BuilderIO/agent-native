@@ -5,13 +5,13 @@ import {
   chmodSync,
   cpSync,
   existsSync,
+  lstatSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
   realpathSync,
   renameSync,
   rmSync,
-  statSync,
   symlinkSync,
   utimesSync,
   writeFileSync,
@@ -995,6 +995,23 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
       cleanup: () =>
         rmSync(join(launchDir, "zig-out"), { recursive: true, force: true }),
     },
+    {
+      setup: () => {
+        writeFileSync(join(launchDir, "target", ".envrc"), "export SECRET=1\n");
+      },
+      check: join(launchDir, "target", ".envrc"),
+      cleanup: () => rmSync(join(launchDir, "target", ".envrc")),
+    },
+    {
+      setup: () => {
+        writeFileSync(
+          join(launchDir, "target", ".env-prod"),
+          "PROD_KEY=keep\n",
+        );
+      },
+      check: join(launchDir, "target", ".env-prod"),
+      cleanup: () => rmSync(join(launchDir, "target", ".env-prod")),
+    },
   ];
   for (const sc of strayCaseGroups) {
     sc.setup();
@@ -1010,21 +1027,59 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
     sc.cleanup();
   }
 
-  // 6b. Modifying an already-recorded generated artifact with the EXACT same byte length and
-  //     restored atime/mtime (same-millisecond metadata collision) is caught by SHA-256.
-  const recordedArtifact = join(
-    launchDir,
+  // 6a. On Linux, non-UTF-8 raw filename bytes (which could collide with U+FFFD under lossy decoding)
+  //     must fail closed and preserve the worktree.
+  if (process.platform === "linux") {
+    const rawBadName = Buffer.concat([
+      Buffer.from(join(launchDir, "target", "release") + "/"),
+      Buffer.from([0x66, 0x80, 0x2e, 0x74, 0x78, 0x74]),
+    ]);
+    writeFileSync(rawBadName, "non-utf8 user file\n");
+    assert.deepEqual(
+      pruneUnusedLaunchCopies(repo, {
+        keepCommit: removed.commit,
+        runningProcesses: () => ({ commands: [], cwds: [] }),
+      }).pruned,
+      [],
+    );
+    assert.equal(existsSync(rawBadName), true);
+    rmSync(rawBadName);
+  }
+
+  // 6b. Modifying an already-recorded generated artifact with the EXACT same byte length AND
+  //     exact nanosecond timestamp equality (whole-second timestamp set before recording) proves
+  //     SHA-256 catches the modification even when (dev, ino, size, mtimeNs) are identical.
+  git(repo, "worktree", "remove", "--force", launchDir);
+  const exactTime = new Date("2026-01-01T00:00:00.000Z");
+  const preparedExact = prepareLaunchWorktree(repo, added.commit);
+  const relArt =
     process.platform === "win32"
       ? "target/release/app-bin.exe"
-      : "target/release/app-bin",
+      : "target/release/app-bin";
+  const recordedArtifact = join(preparedExact.cwd, relArt);
+  mkdirSync(join(recordedArtifact, ".."), { recursive: true });
+  writeFileSync(recordedArtifact, "compiled-binary-payload\n");
+  if (process.platform !== "win32") chmodSync(recordedArtifact, 0o755);
+  utimesSync(recordedArtifact, exactTime, exactTime);
+  writeFileSync(
+    join(preparedExact.cwd, "target", "CACHEDIR.TAG"),
+    "Signature: 8a477f597d28d172789f06886806bc55\n",
   );
+  preparedExact.recordArtifacts();
+  preparedExact.release();
+
+  const beforeStat = lstatSync(recordedArtifact, { bigint: true });
   const origBytes = readFileSync(recordedArtifact);
-  const origStat = statSync(recordedArtifact);
   const sameSizeModified = Buffer.from(origBytes);
   sameSizeModified[0] = sameSizeModified[0] === 0x58 ? 0x59 : 0x58;
   assert.equal(sameSizeModified.length, origBytes.length);
   writeFileSync(recordedArtifact, sameSizeModified);
-  utimesSync(recordedArtifact, origStat.atime, origStat.mtime);
+  utimesSync(recordedArtifact, exactTime, exactTime);
+  const afterStat = lstatSync(recordedArtifact, { bigint: true });
+  assert.equal(afterStat.dev, beforeStat.dev);
+  assert.equal(afterStat.ino, beforeStat.ino);
+  assert.equal(afterStat.size, beforeStat.size);
+  assert.equal(afterStat.mtimeNs, beforeStat.mtimeNs);
   assert.deepEqual(
     pruneUnusedLaunchCopies(repo, {
       keepCommit: removed.commit,
@@ -1033,11 +1088,13 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
     [],
   );
   assert.equal(existsSync(recordedArtifact), true);
-  // Restore original payload and timestamps, verify repeat launch CANNOT adopt a new user file.
-  writeFileSync(recordedArtifact, origBytes);
-  utimesSync(recordedArtifact, origStat.atime, origStat.mtime);
 
-  // 6c. Repeat launch on an existing worktree must NEVER adopt user files into the artifact manifest.
+  // 6c. Isolated repeat-launch fixture: recreate a clean launcher copy, then open a repeat launch
+  //     and add a user file before recordArtifacts(). Must preserve while user file exists, and
+  //     prune cleanly once only that user file is removed (proving no leftover mismatch masked it).
+  git(repo, "worktree", "remove", "--force", launchDir);
+  const isolatedRepeatDir = createLauncherCopy(added.commit);
+  assert.equal(isolatedRepeatDir, launchDir);
   const repeatPrepared = prepareLaunchWorktree(repo, added.commit);
   const userDuringRepeat = join(
     launchDir,
@@ -1057,6 +1114,29 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
   );
   assert.equal(existsSync(userDuringRepeat), true);
   rmSync(userDuringRepeat);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [added.commit],
+  );
+  assert.equal(existsSync(launchDir), false);
+
+  // 6c-env: Initial build containing .envrc must refuse to record an artifact manifest and preserve.
+  const preparedEnvrc = prepareLaunchWorktree(repo, added.commit);
+  mkdirSync(join(preparedEnvrc.cwd, "target"), { recursive: true });
+  writeFileSync(join(preparedEnvrc.cwd, "target", ".envrc"), "export A=1\n");
+  preparedEnvrc.recordArtifacts();
+  preparedEnvrc.release();
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(join(preparedEnvrc.cwd, "target", ".envrc")), true);
 
   // Recreate a clean launcher copy for subsequent checks (new generation gets its own manifest).
   git(repo, "worktree", "remove", "--force", launchDir);
@@ -1219,6 +1299,26 @@ test("process resource coverage fails closed on lsof error annotations, missing 
   ].join("\n");
   assert.equal(
     reconcileMacLsofOutput(errTxtLsof, 100, [200], () => "alive"),
+    undefined,
+  );
+
+  // macOS lsof: an ftxt record with no n-line must fail closed even when a later ftxt has a valid path.
+  const emptyFtxtLsof = [
+    "p100",
+    "fcwd",
+    "n/tmp/work",
+    "ftxt",
+    "n/usr/bin/node",
+    "p200",
+    "fcwd",
+    "n/tmp/peer",
+    "ftxt",
+    "ftxt",
+    "n/usr/lib/libSystem.dylib",
+    "",
+  ].join("\n");
+  assert.equal(
+    reconcileMacLsofOutput(emptyFtxtLsof, 100, [200], () => "alive"),
     undefined,
   );
 
