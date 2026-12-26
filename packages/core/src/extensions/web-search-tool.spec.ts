@@ -23,7 +23,7 @@ describe("createWebSearchToolEntry", () => {
     })["web-search"];
     const result = tool.run({ query: "current docs" });
     try {
-      await vi.waitFor(() => expect(resolveSecret).toHaveBeenCalledTimes(4));
+      await vi.waitFor(() => expect(resolveSecret).toHaveBeenCalledTimes(5));
     } finally {
       release();
     }
@@ -174,6 +174,75 @@ describe("createWebSearchToolEntry", () => {
     expect(
       JSON.parse(String((fetchMock.mock.calls[0][1] as RequestInit).body)),
     ).toEqual(expect.objectContaining({ query: "current docs", limit: 3 }));
+  });
+
+  it("uses Keenable when it is the only configured BYOK key", async () => {
+    const resolveSecret = vi.fn(async (key: string) =>
+      key === "KEENABLE_API_KEY" ? "keenable-key" : null,
+    );
+    const fetchMock = vi.fn(async () => {
+      return new Response(
+        JSON.stringify({
+          results: [
+            {
+              title: "Keenable result",
+              url: "https://example.com/keenable",
+              snippet: "Result from Keenable",
+            },
+          ],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const resolveBuilderCredentials = vi.fn().mockResolvedValue({
+      authorization: "Bearer bpk-builder",
+      spaceId: "space-123",
+      userId: null,
+    });
+
+    const tool = createWebSearchToolEntry({
+      resolveSecret,
+      resolveBuilderCredentials,
+    })["web-search"];
+
+    const result = await tool.run({ query: "current docs", count: "3" });
+
+    expect(result).toContain("backend: Keenable");
+    expect(result).toContain("Keenable result");
+    expect(result).toContain("Result from Keenable");
+    expect(resolveBuilderCredentials).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledOnce();
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [
+      string,
+      RequestInit,
+    ];
+    expect(url).toBe("https://api.keenable.ai/v1/search");
+    expect(new Headers(init.headers).get("X-API-Key")).toBe("keenable-key");
+    expect(JSON.parse(String(init.body))).toEqual({
+      query: "current docs",
+      max_results: 3,
+    });
+  });
+
+  it("prefers Firecrawl over Keenable when both keys are set", async () => {
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(JSON.stringify({ data: { web: [] } }), { status: 200 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const tool = createWebSearchToolEntry({
+      resolveSecret: vi.fn(async (key: string) =>
+        key === "FIRECRAWL_API_KEY" || key === "KEENABLE_API_KEY"
+          ? "key"
+          : null,
+      ),
+    })["web-search"];
+
+    const result = await tool.run({ query: "current docs" });
+
+    expect(result).toContain("backend: Firecrawl");
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 
   it("suggests Builder.io when no backend is configured", async () => {

@@ -228,6 +228,7 @@ const DEFAULT_PROVIDER_ORIGINS: Partial<Record<string, readonly string[]>> = {
   TAVILY_API_KEY: ["https://api.tavily.com"],
   EXA_API_KEY: ["https://api.exa.ai"],
   FIRECRAWL_API_KEY: ["https://api.firecrawl.dev"],
+  KEENABLE_API_KEY: ["https://api.keenable.ai"],
   STRIPE_SECRET_KEY: ["https://api.stripe.com"],
   SLACK_BOT_TOKEN: ["https://slack.com"],
   NOTION_API_KEY: ["https://api.notion.com"],
