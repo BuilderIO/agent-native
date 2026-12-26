@@ -11,7 +11,7 @@ type ModBenefits = {
 const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "figcraft-classic-tools": {
     intro:
-      "Keep every tool in one fixed bar across the top, with Layers on the left and Design on the right, like Figma’s earlier layout.",
+      "Move the toolbar to the top of the window, with Layers on the left and Design on the right, like Figma’s earlier layout.",
     points: [
       "The tools no longer float over the bottom of your design.",
       "Layers and Assets are tabs at the top of the left panel, so there’s no extra strip of icons beside it.",
