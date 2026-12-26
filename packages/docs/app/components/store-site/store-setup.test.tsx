@@ -443,8 +443,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    // oracle-change: Smooth brush no longer has a Get link.
-    mod: 159,
+    // oracle-change: Find duplicate pages, Find and replace layer names and Copy all text open directly in Desktop.
+    mod: 162,
     app: 27,
     search: 6,
     terminal: terminal.length,
