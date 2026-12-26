@@ -201,7 +201,7 @@ export const tableplusAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you make DBeaver less cluttered?",
-            a: "**Closer, though not as spare as TablePlus.** DBeaver’s guide explains how to trim the database tree for each connection: right-click the database and choose Customize view, then Simple, and hide toolbar buttons you don’t need.",
+            a: "**Yes, though it won’t be as spare as TablePlus.** DBeaver’s guide explains how to trim the database tree for each connection: right-click the database and choose Customize view, then Simple, and hide toolbar buttons you don’t need.",
             sources: [
               [
                 "DBeaver’s simple view",

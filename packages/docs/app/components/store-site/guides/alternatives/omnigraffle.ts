@@ -231,7 +231,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You can’t nudge a single box or label.** Unlike OmniGraffle, every tweak has to be typed in DOT text or solved by switching layout algorithms.",
-          "**Flowcharts aren’t its strong suit.** Everything is styled in text with no visual buttons, and in our flowchart, a few lines took long detours.",
+          "**You can’t drag a line out of the way.** Some lines in our flowchart took long detours. You control the styling through text and can try a different layout.",
           "**Very large networks can fail in the browser.** One user reported a large diagram failing in the web editor, so test a slice first.",
         ],
         quotes: [
@@ -295,8 +295,8 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           app: "Excalidraw",
           cells: [
             { status: "missing", text: "Cannot open OmniGraffle files" },
-            { status: "missing", text: "Our SVG arrived as one flat picture" },
-            "Shapes in that picture cannot be edited.",
+            { status: "missing", text: "Our SVG opened as a single picture" },
+            "You’ll need to redraw any shapes you want to edit separately.",
           ],
         },
         {
@@ -304,7 +304,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "No DOT export found in OmniGraffle" },
             { status: "partial", text: "Takes DOT text only" },
-            "You can’t drag boxes in Graphviz Online. Change the DOT text or try another layout. The one DOT file we tried in OmniGraffle, without an account, didn’t open.",
+            "You can’t drag boxes in Graphviz Online. Change the DOT text or try another layout. OmniGraffle lists partial support for DOT, but the one file we tried without an account didn’t open.",
           ],
         },
       ],

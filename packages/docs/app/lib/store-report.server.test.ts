@@ -15,6 +15,7 @@ import {
   pilotIds,
 } from "../components/store-site/store-community-data";
 import { matchedTasks } from "../components/store-site/store-fieldwork";
+import { featureIntro } from "../components/store-site/store-photo-report-data";
 import en from "../i18n/en-US";
 import {
   buildAlternativesPages,
@@ -258,8 +259,9 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
     const unchecked = (page?.outside ?? []).filter(
       ({ name }) => !grid.apps.includes(name),
     );
+    // oracle-change: The Photoshop guide keeps its table introduction apart from the others, so this reads the text the page shows.
     for (const { name } of unchecked)
-      expect(guideData(guide.slug)?.gridIntro).toContain(name);
+      expect(featureIntro(guide.slug)).toContain(name);
     expect(absent.map(({ id }) => id)).toEqual(unchecked.map(({ id }) => id));
     expect(rows).toHaveLength(grid.apps.length - 1);
     for (const row of grid.rows) {

@@ -25,7 +25,7 @@ export const lightcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "LightCraft stores your originals on your computer and has no subscription fee. Expect some RAW colors to differ from Lightroom’s. **Get is paused because large RAW exports crashed the web edition.** Our edits survived when we reopened it.",
+      "LightCraft stores your originals on your computer and has no subscription fee. Expect some RAW colors to differ from Lightroom’s. **We’ve paused Get because the web edition crashed during large RAW exports.** Our edits survived when we reopened it.",
     good: [
       "**You can check focus on two shots at once.** In LightCraft for Mac, zoom in on one photo and the other follows. You can rate your pick without leaving the comparison.",
       "**The desktop app can read Lightroom presets.** Its makers say it accepts both .xmp and .lrtemplate files. Check the color afterwards, especially if the preset needs a separate profile.",
