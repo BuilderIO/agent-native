@@ -887,6 +887,198 @@ describe("private preview document drafts", () => {
     expect(await documentRowForDraftTest(documentId)).toEqual(current);
   });
 
+  it.each(["update-document-displaced", "update-document-preservation"])(
+    "uses the existing %s checkpoint when choosing the saved version",
+    async (operation) => {
+      const documentId = await createDocument();
+      const content = "Unpublished typing";
+      const session = "writer:" + documentId;
+      await asUser(OWNER, () =>
+        updateDraft.run({
+          operation: "upsert",
+          documentId,
+          expectedVersion: null,
+          draft: {
+            ...payload(content),
+            deferredReason: "conflict",
+            editorSessionId: session,
+            editGeneration: 4,
+          },
+        }),
+      );
+      const id = crypto.randomUUID();
+      await getDb()
+        .insert(schema.documentVersions)
+        .values({
+          id,
+          ownerEmail: OWNER,
+          documentId,
+          title: "Builder row",
+          content,
+          actorEmail: OWNER,
+          actorKind: "human",
+          origin: "frontend",
+          groupKind: "operation",
+          groupId: "body-intent:" + id,
+          operation,
+          checkpointKind: "recovery",
+        });
+      await expect(
+        asUser(OWNER, () =>
+          resolveDraft.run({
+            choice: "use_saved",
+            documentId,
+            expectedDraftVersion: 1,
+            expectedDraftTitle: "Builder row",
+            expectedDraftContent: content,
+            expectedDocumentUpdatedAt: documentUpdatedAt(documentId),
+          }),
+        ),
+      ).resolves.toEqual({ status: "resolved", choice: "use_saved" });
+      expect(
+        await getDb()
+          .select({ id: schema.documentVersions.id })
+          .from(schema.documentVersions)
+          .where(
+            and(
+              eq(schema.documentVersions.documentId, documentId),
+              eq(schema.documentVersions.ownerEmail, OWNER),
+              eq(schema.documentVersions.content, content),
+            ),
+          ),
+      ).toEqual([{ id }]);
+      expect(await editorSettlement(documentId, session)).toMatchObject({
+        settledGeneration: 4,
+        discardedGeneration: 4,
+      });
+    },
+  );
+
+  it("refuses the use_saved checkpoint fast path when the draft version bumps in the same generation", async () => {
+    const documentId = await createDocument();
+    const content = "Unpublished typing";
+    const session = "writer-ver:" + documentId;
+    await asUser(OWNER, () =>
+      updateDraft.run({
+        operation: "upsert",
+        documentId,
+        expectedVersion: null,
+        draft: {
+          ...payload(content),
+          deferredReason: "conflict",
+          editorSessionId: session,
+          editGeneration: 4,
+        },
+      }),
+    );
+    const id = crypto.randomUUID();
+    await getDb()
+      .insert(schema.documentVersions)
+      .values({
+        id,
+        ownerEmail: OWNER,
+        documentId,
+        title: "Builder row",
+        content,
+        actorEmail: OWNER,
+        actorKind: "human",
+        origin: "frontend",
+        groupKind: "operation",
+        groupId: "body-intent:" + id,
+        operation: "update-document-displaced",
+        checkpointKind: "recovery",
+      });
+    // Simulate a title sync raising the draft version within the same
+    // session + generation between reading the draft and taking its lock.
+    const db = getDb();
+    const origTx = db.transaction.bind(db);
+    let bumped = false;
+    const spy = vi.spyOn(db, "transaction").mockImplementation(async (fn) => {
+      return origTx(async (tx) => {
+        const origUpdate = tx.update.bind(tx);
+        const wrappedTx = new Proxy(tx, {
+          get(target, prop, receiver) {
+            if (prop === "update") {
+              return (table: unknown) => {
+                const builder = origUpdate(table as never);
+                if (
+                  !bumped &&
+                  table === schema.documentPreviewDraftSettlements
+                ) {
+                  bumped = true;
+                  const origSet = builder.set.bind(builder);
+                  return new Proxy(builder, {
+                    get(bTarget, bProp, bRecv) {
+                      if (bProp === "set") {
+                        return (vals: unknown) => {
+                          const q = origSet(vals as never);
+                          const origWhere = q.where.bind(q);
+                          return new Proxy(q, {
+                            get(qTarget, qProp, qRecv) {
+                              if (qProp === "where") {
+                                return (cond: unknown) => {
+                                  const exec = origWhere(cond as never);
+                                  return origUpdate(
+                                    schema.documentPreviewDrafts,
+                                  )
+                                    .set({ version: 2 })
+                                    .where(
+                                      and(
+                                        eq(
+                                          schema.documentPreviewDrafts
+                                            .documentId,
+                                          documentId,
+                                        ),
+                                        eq(
+                                          schema.documentPreviewDrafts
+                                            .ownerEmail,
+                                          OWNER,
+                                        ),
+                                      ),
+                                    )
+                                    .then(() => exec);
+                                };
+                              }
+                              return Reflect.get(qTarget, qProp, qRecv);
+                            },
+                          });
+                        };
+                      }
+                      return Reflect.get(bTarget, bProp, bRecv);
+                    },
+                  });
+                }
+                return builder;
+              };
+            }
+            return Reflect.get(target, prop, receiver);
+          },
+        });
+        return fn(wrappedTx as never);
+      });
+    });
+    try {
+      await expect(
+        asUser(OWNER, () =>
+          resolveDraft.run({
+            choice: "use_saved",
+            documentId,
+            expectedDraftVersion: 1,
+            expectedDraftTitle: "Builder row",
+            expectedDraftContent: content,
+            expectedDocumentUpdatedAt: documentUpdatedAt(documentId),
+          }),
+        ),
+      ).rejects.toMatchObject({ statusCode: 409 });
+    } finally {
+      spy.mockRestore();
+    }
+    expect(bumped).toBe(true);
+    expect(
+      (await asUser(OWNER, () => getDraft.run({ documentId }))).draft,
+    ).toMatchObject({ version: 1, content });
+  });
+
   it("applies Keep mine with a recorded authored body intent", async () => {
     const documentId = await createDocument();
     await asUser(OWNER, () =>

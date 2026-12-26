@@ -3588,6 +3588,107 @@ Legacy webhook.`,
 
       expect(mockResourceGet).toHaveBeenCalledWith("r1", { orgId: "org-1" });
     });
+
+    it("enriches job metadata, schedule descriptions, and inherited skill metadata", async () => {
+      const scheduledJob = {
+        id: "job-1",
+        path: "jobs/daily-digest.md",
+        owner: "test@test.com",
+        mimeType: "text/markdown",
+      };
+      const manualJob = {
+        id: "job-2",
+        path: "jobs/manual-task.md",
+        owner: "test@test.com",
+        mimeType: "text/markdown",
+      };
+      const sharedSkill = {
+        id: "skill-1",
+        path: "skills/review/SKILL.md",
+        owner: "__shared__",
+        mimeType: "text/markdown",
+      };
+      mockGetOrgContext.mockResolvedValue({
+        email: "test@test.com",
+        orgId: "org-1",
+        orgName: "QA Org",
+        role: "member",
+      });
+      mockResourceListAccessible.mockResolvedValue([
+        scheduledJob,
+        manualJob,
+        sharedSkill,
+      ]);
+      const contentById: Record<string, string> = {
+        "job-1": `---
+schedule: "0 9 * * 1-5"
+enabled: true
+lastStatus: success
+lastRun: "2026-04-10T09:00:00.000Z"
+nextRun: "2026-04-13T09:00:00.000Z"
+---
+
+Send the morning digest.`,
+        "job-2": `---
+triggerType: manual
+enabled: false
+---
+
+Run on demand.`,
+        "skill-1": `---
+name: Code Review
+description: Check pull requests for regressions
+---
+
+Review instructions.`,
+      };
+      mockResourceGet.mockImplementation(async (id: string) => {
+        const resource = [scheduledJob, manualJob, sharedSkill].find(
+          (entry) => entry.id === id,
+        );
+        return resource
+          ? { ...resource, content: contentById[id] ?? "" }
+          : null;
+      });
+
+      const { tree } = await handleGetResourceTree({ _query: {} });
+
+      const jobsFolder = tree.find((node) => node.name === "jobs");
+      const dailyNode = jobsFolder?.children?.find(
+        (node) => node.name === "daily-digest.md",
+      );
+      expect(dailyNode?.jobMeta).toEqual({
+        schedule: "0 9 * * 1-5",
+        scheduleDescription: "Every weekday at 9 AM",
+        enabled: true,
+        lastStatus: "success",
+        lastRun: "2026-04-10T09:00:00.000Z",
+        nextRun: "2026-04-13T09:00:00.000Z",
+      });
+
+      const manualNode = jobsFolder?.children?.find(
+        (node) => node.name === "manual-task.md",
+      );
+      expect(manualNode?.jobMeta).toEqual({
+        schedule: "",
+        scheduleDescription: undefined,
+        enabled: false,
+        lastStatus: undefined,
+        lastRun: undefined,
+        nextRun: undefined,
+      });
+
+      const skillsFolder = tree.find((node) => node.name === "skills");
+      const skillNode = skillsFolder?.children?.[0]?.children?.[0];
+      expect(skillNode?.skillMeta).toEqual({
+        name: "Code Review",
+        description: "Check pull requests for regressions",
+      });
+      expect(skillNode?.resource).toMatchObject({
+        ...sharedSkill,
+        inheritedFromAppDefault: true,
+      });
+    });
   });
 
   describe("handleExportResourcePack", () => {

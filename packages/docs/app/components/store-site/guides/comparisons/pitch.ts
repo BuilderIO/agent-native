@@ -1,8 +1,10 @@
+import { pitchTrial } from "../pitch-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitch: GuideData = {
   slug: "pitch",
+  trial: pitchTrial,
   links: [
     {
       label: "Pitch: edit chart data",
@@ -60,7 +62,7 @@ export const pitch: GuideData = {
         id: "speaker-view",
         name: "Speaker view",
         values: ["verified", "verified", "partial"],
-        note: "Open Slide’s 2.6.0 source code shows a presenter view with speaker notes. DeckCraft opens presenter view in a separate window. Drag it to the right screen before you start.",
+        note: "Open Slide shows a presenter view with speaker notes. DeckCraft opens presenter view in a separate window. Drag it to the right screen before you start.",
         sources: [
           "https://help.pitch.com/en/articles/4056889-present-using-speaker-view",
           "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/routes/presenter.tsx",
@@ -116,7 +118,7 @@ export const pitch: GuideData = {
         id: "viewer-analytics",
         name: "See who viewed a deck",
         values: ["partial", "missing", "missing"],
-        note: "Pitch includes detailed tracking on Team and above. With DeckCraft you send a file, so it can’t tell you who opened it.",
+        note: "Pitch includes detailed tracking on Team and above. With DeckCraft you send a file, so it can’t tell you who opened it. We couldn’t confirm visit tracking in Open Slide.",
         sources: [
           "https://help.pitch.com/en/articles/5592127-view-presentation-analytics",
           "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-html.ts#L273-L351",
@@ -127,7 +129,7 @@ export const pitch: GuideData = {
         id: "skip-slides",
         name: "Skip a slide without deleting it",
         values: ["verified", "mod", "verified"],
-        note: "Pitch has this built in. Open Slide can’t do this itself. The Skip slides mod adds it, but only in the Agent-Native version. That’s why it counts as half in the features grade. DeckCraft can hide a slide without deleting it.",
+        note: "Pitch has this built in. Open Slide can’t do this itself. The Skip slides mod adds it, but only in the Agent-Native version. DeckCraft can hide a slide without deleting it.",
         sources: [
           "https://help.pitch.com/en/articles/4914907-skip-a-slide",
           "https://github.com/open-slide/open-slide/issues/716",
@@ -252,13 +254,13 @@ export const pitch: GuideData = {
     ],
     [
       "Can either free option show who viewed my deck?",
-      "**Open Slide can’t, and neither can DeckCraft.** With Open Slide you could publish the deck as a website and add your own analytics. With DeckCraft you send a file.",
+      "**DeckCraft can’t, because you send a file.** We couldn’t confirm visit tracking in Open Slide. You could publish its slides on your own site and add your own analytics.",
       "How Pitch’s tracking works",
       "https://help.pitch.com/en/articles/5592127-view-presentation-analytics",
     ],
     [
       "Can I move my Pitch decks to a free option?",
-      "**Use DeckCraft for old decks, and keep the original in Pitch.** Export from Pitch first, checking that your plan includes PowerPoint export. DeckCraft opens PPTX files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code, so start those decks again.",
+      "**Use DeckCraft for old decks, and keep the original in Pitch.** Export from Pitch first, checking that your plan includes PowerPoint export. DeckCraft opens PPTX files. We found no PowerPoint importer in Open Slide, so start those decks again.",
       "Exporting from Pitch",
       "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
     ],
@@ -278,5 +280,5 @@ export const pitch: GuideData = {
   takeaway:
     "**Stay with Pitch** if a deck is a sales tool for you. Knowing that a client reread the pricing slide is worth the subscription, and neither free option replaces it. Stay, too, if several people edit at once.\n\n**Choose DeckCraft** if you have PowerPoint decks to keep working on, want controls you know from PowerPoint, or need to send PowerPoint files without paying.\n\n**Choose Open Slide** if you make decks mostly on your own, use Claude Code or Codex already and want the deck as files you keep, published as a page on your own site.\n\n**If you mainly want to stop paying,** try Pitch’s free plan first.",
   method:
-    "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a D overall.\n\nPitch’s Development grade fell from A to B after we excluded a yearly recap and found no releases in July or September.\n\nWe imported a public NASA PowerPoint deck into Pitch for Mac 2.158.0 and looked at its cover and one photo slide. We didn’t test a file from Pitch itself. Pitch can export PowerPoint files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. Open Slide’s other features come from its documentation and 2.6.0 source code. Pitch’s features, limits and prices come from its help center and pricing page. We haven’t judged slides an AI agent writes, in any of these apps. DeckCraft’s features come from its documentation and code for version 0.20.0, plus an unfinished change that would add live editing. We tested its web edition with 19 published PowerPoint files for our PowerPoint guide: 12 passed. That’s a count, not a grade. We haven’t tried a deck exported from Pitch.\n\nWe quote comments from Hacker News, GitHub and the Figma Forum. Bug reports and support requests don’t count toward a grade.",
+    "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility.\n\nPitch’s Development grade fell from A to B after we excluded a yearly recap and found no releases in July or September.\n\nWe imported a public NASA PowerPoint deck into Pitch for Mac 2.158.0 and looked at its cover and one photo slide. We didn’t test a file from Pitch itself. Pitch can export PowerPoint files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. Open Slide’s other features come from its documentation and 2.6.0 source code. Pitch’s features, limits and prices come from its help center and pricing page. We haven’t judged slides an AI agent writes, in any of these apps. DeckCraft’s features come from its documentation and code for version 0.20.0, plus an unfinished change that would add live editing. We tested its web edition with 19 published PowerPoint files for our PowerPoint guide: 12 passed. That’s a count, not a grade. We haven’t tried a deck exported from Pitch.\n\nWe quote comments from Hacker News, GitHub and the Figma Forum. Bug reports and support requests don’t count toward a grade.\n\nWe compared DeckCraft and Open Slide with each other, not with Pitch. Slides 1 to 31 are NASA’s public deck about the Roman telescope. We repeated them twice with changed pictures, so the deck has 93 slides. No added picture file is there twice. On 12 of the added slides, the menu on the left shows mirrored words. That comes from how we changed the pictures. It’s the same in both apps and isn’t a fault of either of them. The new pictures were different files in every round in both apps. All three apps ran in the same browser profile. We had already used it for an earlier test of Pitch and Open Slide, but not DeckCraft. Before timing, each app had a full rehearsal and a practice run. An earlier test with only 31 slides gave no grade, so we used a bigger deck.",
 };

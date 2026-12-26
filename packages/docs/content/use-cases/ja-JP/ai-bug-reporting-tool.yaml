@@ -105,4 +105,4 @@ faqs:
     - q: Clipsはほかのブラウザやデスクトップアプリのログも取得しますか？
       a: いいえ。コンソールログとネットワークログを取得できるのは、Clips Chrome拡張機能だけです。Clips Desktopやウェブアプリでも、画面、カメラ、音声を録画して文字起こしと要約を作成できますが、録画にブラウザログは含まれません。
     - q: ClipsはJiraのようなバグトラッカーですか？
-      a: いいえ。Clipsが作るのは[エンジニアがすぐ対応できるバグ報告](https://www.agent-native.com/articles/how-to-write-a-bug-report/)で、保存はトラッカーが担います。リンクをJira、GitHub、Linear、Slackに貼り付けてください。コーディングエージェントや[Clipsエージェント](https://www.agent-native.com/docs/template-clips-agent/)は、録画そのものとそのログを読み取ります。これがClipsを[エージェント型アプリ](https://www.agent-native.com/articles/what-is-an-agent-native-app/)たらしめる点です。エージェントの頭脳と、アプリの直感的な使いやすさを兼ね備えています。
+      a: いいえ。Clipsが作るのはエンジニアがすぐ対応できるバグ報告で、保存はトラッカーが担います。リンクをJira、GitHub、Linear、Slackに貼り付けてください。コーディングエージェントや[Clipsエージェント](https://www.agent-native.com/docs/template-clips-agent/)は、録画そのものとそのログを読み取ります。これがClipsを[エージェント型アプリ](https://www.agent-native.com/docs/what-is-agent-native/)たらしめる点です。エージェントの頭脳と、アプリの直感的な使いやすさを兼ね備えています。

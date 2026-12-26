@@ -1,8 +1,10 @@
+import { illustratorTrial } from "../illustrator-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustrator: GuideData = {
   slug: "illustrator",
+  trial: illustratorTrial,
   grid: {
     apps: ["Adobe Illustrator", "VectorCraft", "SVG-Edit"],
     rows: [
@@ -21,7 +23,7 @@ export const illustrator: GuideData = {
         id: "draw-and-reshape-curves",
         name: "Draw and reshape curves",
         values: ["verified", "verified", "verified"],
-        note: "In VectorCraft, we moved one point in an SVG with Direct Selection. The curve next to it moved too. In SVG-Edit the pen is called the Path tool.",
+        note: "Moving one point in VectorCraft with Direct Selection moves the neighboring curve too. In SVG-Edit the pen is called the Path tool.",
         sources: [
           "https://helpx.adobe.com/illustrator/using/tool-techniques/pen-tool.html",
           "https://github.com/storytold/vectorcraft#readme",
@@ -111,7 +113,7 @@ export const illustrator: GuideData = {
         id: "edit-svg-files",
         name: "Edit SVG files",
         values: ["verified", "verified", "verified"],
-        note: "In VectorCraft, hiding a group in an SVG hid one hut and left the rest of the scene visible. In SVG-Edit, we ungrouped a diagram to change a label in an unsaved copy.",
+        note: "Hiding a group in VectorCraft hides just that group and leaves the rest of the scene visible. In SVG-Edit you can ungroup a diagram to change a label.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/supported-file-formats.html",
           "https://github.com/storytold/vectorcraft#readme",
@@ -134,7 +136,7 @@ export const illustrator: GuideData = {
         id: "see-each-ink-before-printing",
         name: "See each ink before printing",
         values: ["verified", "verified", "missing"],
-        note: "In VectorCraft’s Separations Preview, we hid magenta, yellow and black. The cyan ink appeared in shades of gray. We didn’t print the drawing.",
+        note: "VectorCraft’s Separations Preview can hide individual inks; cyan appears in shades of gray. We didn’t print the drawing.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/manage-colors/learn-color-basics/preview-color-separations.html",
           "https://github.com/storytold/vectorcraft/blob/main/docs/target-app-parity.md",
@@ -189,7 +191,7 @@ export const illustrator: GuideData = {
     ],
   },
   gridIntro:
-    "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description. SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator.",
+    "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description. SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards.",
   feedback: [
     {
       name: "Adobe Illustrator",
@@ -278,5 +280,5 @@ export const illustrator: GuideData = {
   takeaway:
     "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** Its makers say it can open many older .ai files. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.\n\n**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it.",
   method:
-    "Illustrator sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nWe opened each published drawing in Illustrator and exported it as an SVG for the other apps. Fourteen of the 20 were already SVGs. Seven of the 20 exported drawings already looked different when we reopened them in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings in each app. Without that rule, SVG-Edit would keep its C and VectorCraft would have 9 of 20 passes instead of 11. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. In SVG-Edit, 15 of the 20 drawings looked right, 14 of those kept our edit, and 13 also looked right back in Illustrator. In VectorCraft, 12 looked right, all 12 kept our edit, and 11 also looked right back in Illustrator. We couldn’t tell for the twelfth, which looked right in VectorCraft but split our readers on the copy back in Illustrator, so VectorCraft has 19 clear results and no letter. The two apps ran in desktop browsers on separate Macs, so their installed fonts differed; Illustrator reopened the saved copies on one Mac. A drawing passed only if it looked right in the app, reopened in Illustrator without a repair prompt with our edit in place, and still looked right there. One drawing was left out because it is also part of another drawing in the set, leaving 20.\n\nWhat we say about VectorCraft’s .ai support comes from its makers’ documentation.",
+    "Illustrator is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nWe opened each published drawing in Illustrator and exported it as an SVG for the other apps. Fourteen of the 20 were already SVGs. Seven of the 20 exported drawings already looked different when we reopened them in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings in each app. Without that rule, SVG-Edit would keep its C and VectorCraft would have 9 of 20 passes instead of 11. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. In SVG-Edit, 15 of the 20 drawings looked right, 14 of those kept our edit, and 13 also looked right back in Illustrator. In VectorCraft, 12 looked right, all 12 kept our edit, and 11 also looked right back in Illustrator. We couldn’t tell for the twelfth, which looked right in VectorCraft but split our readers on the copy back in Illustrator, so VectorCraft has 19 clear results and no letter. The two apps ran in desktop browsers on separate Macs, so their installed fonts differed; Illustrator reopened the saved copies on one Mac. A drawing passed only if it looked right in the app, reopened in Illustrator without a repair prompt with our edit in place, and still looked right there. One drawing was left out because it is also part of another drawing in the set, leaving 20.\n\nWhat we say about VectorCraft’s .ai support comes from its makers’ documentation.",
 };

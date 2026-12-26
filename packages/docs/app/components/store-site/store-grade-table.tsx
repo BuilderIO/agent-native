@@ -46,6 +46,7 @@ export const columnTextKeys: Record<string, string> = {
 const statusTextKeys: Record<string, string> = {
   "Not tested": "status.notTested",
   "Not graded": "status.notGraded",
+  "Not compared": "status.notCompared",
   "Can't test yet": "status.cantTestYet",
   "Can’t test yet": "status.cantTestYet",
   "Doesn't apply": "status.doesNotApply",
@@ -92,13 +93,14 @@ export function originalGrades(
 }
 
 function linked(
-  { overall, overallReason, pending, original, cells }: ProductGrades,
+  { overall, overallReason, pending, measured, original, cells }: ProductGrades,
   anchors: string[],
 ) {
   return {
     overall,
     overallReason,
     pending,
+    measured,
     original,
     cells: cells.map((item, i) => ({ ...item, href: anchors[i] ?? "scoring" })),
   };
@@ -149,8 +151,10 @@ const deadOnTranslatedPages = new Set([
   "extension-catalog",
   "file-compatibility",
 ]);
-const cell =
-  "flex min-h-14 items-center px-3 py-2 no-underline! hover:bg-[var(--b-bg-raised)]";
+const unlinked = "flex min-h-14 items-center px-3 py-2 ";
+const cell = unlinked + "no-underline! hover:bg-[var(--b-bg-raised)]";
+// The third column runs past the edge of a phone, so “Can’t test yet” takes two lines there.
+const besideEdge = " min-[360px]:max-[460px]:max-w-12";
 const plain =
   "text-xs leading-snug whitespace-normal wrap-anywhere text-[var(--b-text-secondary)]";
 
@@ -158,12 +162,15 @@ export function GradeTable({
   products,
   panels,
   matrixLive,
+  notes = [],
 }: {
   products: GradedProduct[];
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
   /** The feature table renders on this translated page, so its links are live. */
   matrixLive?: boolean;
+  /** More to know about these grades, in the reader’s language. */
+  notes?: string[];
 }) {
   const t = useT();
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
@@ -173,7 +180,7 @@ export function GradeTable({
     notYetGraded: t("grades.notYetGraded"),
     discontinued: t("grades.noLongerAvailable"),
     doesNotApply: t("grades.doesNotApply"),
-    setsTheStandard: t("grades.setsTheStandard"),
+    reference: t("grades.reference"),
     borderline: t("grades.borderline"),
     roundOmitted: t("grades.roundOmitted"),
     rangeJoiner: t("grades.rangeTo"),
@@ -182,7 +189,12 @@ export function GradeTable({
         ? t(statusTextKeys[status])
         : gradeStatusLabel(status),
   };
-  const { shown, files, details, note, reasons } = gradeCoverage(products);
+  const { shown, files, details, note, reasons, reference } =
+    gradeCoverage(products);
+  const everyNote = [
+    ...(reference ? [t("grades.referenceNote")] : []),
+    ...notes,
+  ];
   const lines = (notes: typeof reasons) =>
     notes.map(({ label, sentence }) => (
       <p
@@ -202,6 +214,7 @@ export function GradeTable({
         aria-label={t("grades.tableLabel")}
         tabIndex={0}
         className="overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]"
+        style={{ background: moreColumns }}
       >
         <table
           className="my-0 w-full border-separate border-spacing-0 text-sm min-[360px]:max-[400px]:[--narrower:40px]"
@@ -253,11 +266,11 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
-      {english && about && (
+      {((english && about) || everyNote.length > 0) && (
         <GuideQuestion question={t("grades.about")}>
           <div className="pb-6">
-            {lines(details)}
-            {files.map((text) => (
+            {english && lines(details)}
+            {[...everyNote, ...(english ? files : [])].map((text) => (
               <p
                 key={text}
                 className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
@@ -265,8 +278,8 @@ export function GradeTable({
                 {text}
               </p>
             ))}
-            {lines(reasons)}
-            {note && (
+            {english && lines(reasons)}
+            {english && note && (
               <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
                 {note}
               </p>
@@ -277,6 +290,18 @@ export function GradeTable({
     </div>
   );
 }
+
+// A shadow at each side that has more columns. The covers scroll with the table
+// and hide the shadow where it ends.
+const cover = "var(--b-bg-page) 40%, transparent) ";
+const shade =
+  "color-mix(in srgb, var(--b-text-primary) 22%, transparent), transparent) ";
+const moreColumns = [
+  `linear-gradient(to left, ${cover}right / 48px 100% no-repeat local`,
+  `linear-gradient(to right, ${cover}left / 48px 100% no-repeat local`,
+  `linear-gradient(to left, ${shade}right / 16px 100% no-repeat scroll`,
+  `linear-gradient(to right, ${shade}left / 16px 100% no-repeat scroll`,
+].join(", ");
 
 // On a phone the app and its overall grade fit side by side, and the rest scrolls.
 // From 360px to 400px the app column and the table are 40px narrower, so the widest grades fit beside it.
@@ -378,14 +403,18 @@ function Row({
         (item, i) => {
           if (!shown[i]) return [];
           const { value, href, soFar } = item;
-          // This A has no number, and an unfinished score can change, so both
-          // always come with their reason.
+          // The reference app has no letter, and an unfinished score can change,
+          // so both always come with their reason.
           const reason = english
             ? (item.standard ??
               (soFar && pending ? pendingText(pending, name) : undefined))
             : undefined;
           // A borderline score’s range is under the table.
-          const text = gradeText({ ...item, range: undefined }, textCopy);
+          const text = gradeText(
+            { ...item, range: undefined },
+            english ? undefined : textCopy,
+            columnKeys[i],
+          );
           const column = columnKeys[i] ?? "";
           const panel =
             panels?.find((entry) => entry.label === column) ??
@@ -401,9 +430,19 @@ function Row({
             });
           const grade =
             value == null ? (
-              <span className={plain}>{text}</span>
+              <span
+                className={
+                  plain + (english && column === "Features" ? besideEdge : "")
+                }
+              >
+                {text}
+              </span>
             ) : (
-              <Grade value={value} standard={Boolean(item.standard)} bare />
+              <Grade
+                value={value}
+                field={column}
+                reference={item.standard && textCopy.reference}
+              />
             );
           return (
             <td
@@ -419,17 +458,12 @@ function Row({
                 >
                   {grade}
                 </GradeLink>
-              ) : value == null ? (
-                <span
-                  className={"flex min-h-14 items-center px-3 py-2 " + plain}
-                >
-                  {text}
-                </span>
-              ) : !english &&
-                !item.performanceHref &&
-                deadOnTranslatedPages.has(href) &&
-                !(href === "matrix" && matrixLive) ? (
-                <span className={cell}>{grade}</span>
+              ) : value == null ||
+                (!english &&
+                  !item.performanceHref &&
+                  deadOnTranslatedPages.has(href) &&
+                  !(href === "matrix" && matrixLive)) ? (
+                <span className={unlinked}>{grade}</span>
               ) : (
                 <a
                   href={item.performanceHref ?? "#" + href}
@@ -444,9 +478,10 @@ function Row({
         },
       )}
       {extras.map(([text, target, grade]) => {
+        // “Free” says it all. Other prices link to their details.
+        const linked = target === "#prices" ? price?.label !== "Free" : english;
         const cls =
-          cell +
-          " " +
+          (linked ? cell + " " : unlinked) +
           (grade
             ? "text-sm leading-snug font-medium whitespace-normal wrap-anywhere " +
               gradeColors[grade]
@@ -454,17 +489,15 @@ function Row({
         return (
           <td key={target} className={"p-0" + above + line}>
             {text ? (
-              !english && target === "#customization" ? (
-                <span className={cls}>{text}</span>
-              ) : (
+              linked ? (
                 <a href={target} className={cls}>
                   {text}
                 </a>
+              ) : (
+                <span className={cls}>{text}</span>
               )
             ) : (
-              <span className={"flex min-h-14 items-center px-3 py-2 " + plain}>
-                {unverified}
-              </span>
+              <span className={unlinked + plain}>{unverified}</span>
             )}
           </td>
         );

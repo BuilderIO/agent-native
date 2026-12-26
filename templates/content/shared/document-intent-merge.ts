@@ -102,7 +102,9 @@ function textHunks(before: string, after: string): TextHunk[] {
   let offset = 0;
   let pending: TextHunk | null = null;
   const flush = () => {
-    if (pending) hunks.push(pending);
+    if (pending && (pending.from !== pending.to || pending.insert.length > 0)) {
+      hunks.push(pending);
+    }
     pending = null;
   };
   for (const [kind, text] of diffs) {
@@ -111,6 +113,7 @@ function textHunks(before: string, after: string): TextHunk[] {
       offset += text.length;
       continue;
     }
+    if (!text) continue;
     pending ??= { from: offset, to: offset, insert: "" };
     if (kind === DIFF_DELETE) {
       pending.to += text.length;

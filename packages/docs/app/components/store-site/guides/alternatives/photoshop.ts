@@ -3,20 +3,29 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const photoshopAlternatives: AlternativesGuide = {
   slug: "photoshop",
+  credits: [
+    {
+      text: "PhotoCraft picture: This is PhotoCraft’s web edition.",
+    },
+    {
+      text: "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
+    },
+  ],
   heroNote:
     "Get installs PhotoCraft’s web edition, while most of our editing examples come from the Mac app.",
-  lead: "A Photoshop file can look right and still leave you with a headline you can’t edit. We tried **PhotoCraft** and **Compositor** to see what you can change for free and what a teammate gets back in Photoshop.",
+  lead: "Both apps open layered PSDs, but layers can look right and still lose editability.",
   overview:
-    "**PhotoCraft is the closer fit if you trade PSDs.** We changed a city name in the Mac app and could still edit the text in Photoshop. **Try Compositor on a recent Mac** if you make your own posters and share finished images. Keep Photoshop if you rely on plug-ins or need clean cutouts of hair and feathers.",
+    "Compositor flattened Smart Objects in the file we checked. Photoshop remains the stronger choice for plug-ins, actions and fine hair selections.",
   original: {
     intro:
-      "Photoshop is the one to keep if your work arrives as layered PSDs or runs on plug-ins and actions.",
+      "Photoshop is worth keeping if clients expect layered files back with Smart Objects they can still edit.",
     review: {
       intro:
         "If a client sends you a layered design and wants it back ready to edit, **Photoshop keeps the most options open**. The question is whether you use enough of them to keep paying each month.",
       good: [
         "**Cutouts and removing large objects are where it pulls ahead of PhotoCraft.** One click separated an owl from its background, wispy feathers and all. Content-Aware Fill replaced a whole bus with mostly believable desert.",
         "**Your PSDs keep everything you can edit.** Text, adjustment layers and Smart Objects (artwork you can swap in one place) all stay that way, so a new logo across a set of mockups can be one change.",
+        "**It runs your plug-ins and actions.** Photoshop’s panels won’t load in PhotoCraft, and an action can stop there at a step it doesn’t support.",
         "**A small brush follows a fast stroke.** The same mouse movement drew smooth loops in Photoshop and short straight lines in PhotoCraft’s Mac app.",
       ],
       bad: [
@@ -102,17 +111,17 @@ export const photoshopAlternatives: AlternativesGuide = {
     photocraft: {
       keepsWindow: true,
       intro:
-        "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, shortcuts and layer controls cover much of the same ground.",
+        "PhotoCraft keeps Photoshop’s panels, shortcuts and layer controls but is an early alpha without plug-ins.",
       review: {
         intro:
-          "Open PhotoCraft and **you’ll find most things where Photoshop puts them**, from the brush shortcut to the Layers panel. Its PSD support has no grade yet, so try one of your own projects first. Get installs a copy of the web edition packaged by Agent-Native. Keep backups while PhotoCraft is in early alpha.",
+          "Open PhotoCraft and **you’ll find most things where Photoshop puts them**. Try one of your own layered projects first and keep the original: Get installs the web edition, most of our examples come from the Mac app, and PhotoCraft is still in early alpha.",
         good: [
           "**A teammate can carry on in Photoshop.** We changed the city name on a poster in PhotoCraft’s Mac app and saved a PSD. Photoshop could still edit the text, with its font, size and spacing intact.",
           "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and its documentation says it works offline.",
           "**You can go back to a cutout.** In PhotoCraft’s Mac app, we reopened a saved project and painted on the same mask again.",
         ],
         bad: [
-          "**Bugs can cost you time or work.** People report crashes. One found version 0.24.6 painfully slow, with menus taking seconds to open. Save often and keep the original.",
+          "**Bugs can cost you time or work.** People report crashes, and one found that menus took seconds to open. Save often and keep the original.",
           "**Quick strokes with a small, hard brush can have corners.** In the Mac app, a fast mouse stroke came out as short straight lines. Try your favorite brushes before you switch.",
           "**Cutouts need cleaning up.** In its Mac app, one click left much of the background around an owl. Photoshop’s came out clean. For hair, fur or feathers, you’d be finishing the mask by hand.",
         ],
@@ -214,18 +223,17 @@ export const photoshopAlternatives: AlternativesGuide = {
     compositor: {
       keepsWindow: true,
       intro:
-        "Compositor takes a more Mac-like approach, with less to learn around the canvas. You'll need Apple silicon and macOS 26 or later.",
+        "Compositor gives the canvas more room, but you need an Apple silicon Mac running macOS 26 or later.",
       review: {
-        intro:
-          "Compositor feels like a Mac app that happens to do Photoshop’s job. **The photo fills most of the window**, and the row above it changes with the tool you pick. It’s free, and one person maintains it.",
+        intro: "Compositor is free, and one person maintains it.",
         good: [
           "**There’s less to learn.** Far fewer panels compete for space. Its documentation says many shortcuts match Photoshop’s, and that ⌘F finds any tool or command by name.",
-          "**It cut out an owl better than PhotoCraft did.** In version 2.1.1, Remove Background took away nearly all of the background, while PhotoCraft’s Mac app left much of it attached. You’d still want to clean up the edges.",
+          "**It cut out an owl better than PhotoCraft did.** Compositor 2.1.1 removed nearly all of the background, while PhotoCraft’s Mac app left much of it attached. You’d still want to clean up the edges.",
           "**Requests do get built.** Trim and layered PSD export were both asked for on GitHub, and both are now in the app.",
         ],
         bad: [
-          "**A PSD can come in looking wrong.** In version 2.1.1, a Hubble photo turned yellow and a poster’s city name lost its last letter. Check every import against the original.",
-          "**Keep the Compositor project for revisions.** Even a PSD that looks right in Photoshop can lose an adjustment or turn a shape into pixels. When we exported a poster from Compositor 1.9.5, the headline became a picture, so fixing the spelling meant typing it again.",
+          "**A PSD can come in looking wrong.** In Compositor 2.1.1, a Hubble photo turned yellow and a poster’s city name lost its last letter. Check every import against the original.",
+          "**Keep the Compositor project for revisions.** Even a PSD that looks right in Photoshop can lose an adjustment or turn a shape into pixels. In our template, Smart Objects became ordinary pictures. When we exported a poster from Compositor 1.9.5, the headline became a picture, so fixing the spelling meant typing it again.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
         quotes: [

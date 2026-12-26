@@ -18,11 +18,11 @@
   },
   "dbdiagram-io": {
     "label": "Diagrams moved out of dbdiagram.io",
-    "total": 12,
+    "total": 20,
     "passed": {},
     "counts": {
-      "drawDB": "0 of 12 diagrams came back complete. Four didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and six lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people.",
-      "ChartDB": "0 of 12 diagrams came back complete. Six didn’t open, and six lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people."
+      "drawDB": "1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people.",
+      "ChartDB": "1 of 20 diagrams came back complete. Seven didn’t open, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people."
     }
   },
   "audition": {
@@ -57,14 +57,14 @@
     "label": "Projects from other editors",
     "total": 7,
     "passed": {
+      "FilmCraft": 0,
+      "Kdenlive": 0,
       "Shotcut": 0
     },
     "instead": {
+      "FilmCraft": "FilmCraft’s web edition (0.21.1) doesn’t support Premiere Pro projects (.prproj)",
+      "Kdenlive": "Kdenlive 26.12.0 on Mac doesn’t support opening Premiere Pro project files (.prproj) directly",
       "Shotcut": "No way to open Premiere Pro projects"
-    },
-    "counts": {
-      "FilmCraft": "0 of 12 timelines exported from Premiere opened correctly in FilmCraft’s web edition. We made the timelines ourselves. There’s no grade, because we don’t have 20 by other people that we’re allowed to use.",
-      "Kdenlive": "0 of 12 timelines exported from Premiere came back right after a small edit in Kdenlive. We made the timelines ourselves. A letter needs files made by other people."
     }
   },
   "capcut": {
@@ -184,7 +184,7 @@
       "Material Maker": 0
     },
     "counts": {
-      "MaterialCraft": "7 of the 12 saved copies opened in Designer with our change in place and no repair after all 12 projects had opened in MaterialCraft’s web edition, and 4 of those 7 looked right to both of our AI readers. Other people made and published all 12 projects. Five are built from the same blocks, and 12 projects are too few for a letter."
+      "MaterialCraft": "4 of 12 projects came back to Designer with our change in place and looked right to both of our AI readers. All 12 opened in MaterialCraft’s web edition, and 7 saved copies opened in Designer without repair. Other people made and published all 12 projects. Five are built from the same blocks, and 12 projects are too few for a letter."
     },
     "instead": {
       "Material Maker": "Can’t open Substance 3D Designer projects"
@@ -233,6 +233,14 @@
     "counts": {
       "AFFiNE": "0 of 22 pages looked right in the app and back in Notion. We made the pages ourselves. A letter needs files made by other people.",
       "AppFlowy": "0 of 12 pages looked right once they were back in Notion. We made the pages ourselves. There’s no grade, because we don’t have 20 by other people that we’re allowed to use."
+    }
+  },
+  "apple-notes": {
+    "label": "Notes that looked right in the app and back in Apple Notes",
+    "total": 19,
+    "passed": {},
+    "counts": {
+      "AFFiNE": "None of the 19 notes we tested passed. We didn’t test the twentieth note. A note passes when it looks right in AFFiNE, keeps a small edit and looks right back in Apple Notes. A letter needs 20 notes."
     }
   },
   "word": {

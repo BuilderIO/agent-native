@@ -109,7 +109,7 @@ export const amplitude: GuideData = {
         id: "feature-flags",
         name: "Feature flags",
         values: ["verified", "verified", "missing"],
-        note: "Amplitude and PostHog include feature flags on their free plans. We found no feature flags in Umami, so pair it with a separate tool if you need them.",
+        note: "Amplitude and PostHog include feature flags on their free plans. Umami has no feature flags, so a separate tool covers them if you need them.",
         sources: [
           "https://amplitude.com/pricing",
           "https://posthog.com/pricing",
@@ -244,5 +244,5 @@ export const amplitude: GuideData = {
   takeaway:
     "**Stay with Amplitude** if product managers and marketers do most of the digging, if you fit in the free plan, or if your team already trusts its charts. Rebuilding that trust takes longer than moving the data.\n\n**Choose PostHog** if engineers will run it, if you want an error tracker beside your charts, or if you need feature flags. For most teams leaving Amplitude, PostHog is the closer match: its cohorts and retention charts are more flexible, and it has flags. **Set a billing limit on the first day.**\n\n**Choose Umami** if you want a lighter tool on your own server, with funnels, simple cohorts, error issues and recordings and no event bill. Its retention charts only count daily returns after a first visit, and it has no feature flags, so pair it with a separate flags tool if you need them.\n\n**If you’re leaving only because of price,** estimate Amplitude’s and PostHog’s bills with last month’s event count first. The answer may surprise you.",
   method:
-    "Features, limits and prices come from each company’s own documentation and pricing page. We haven’t loaded the same events into the apps.\n\nWe count Hacker News reports for PostHog. Support posts and bug reports don’t count toward a grade. The bill at 5 million events uses Amplitude’s and PostHog’s published rates. Umami’s rows come from its own documentation, pricing page and code at version 3.5.1. For Umami’s pictures, we ran version 3.5.1 ourselves and filled it with made-up visits. We haven’t tried its error collection or recordings. PostHog’s pictures show a December 2026 build that we ran on our own server on December 23, 2026, with the demo data it comes with. The guide describes PostHog Cloud, which our Store’s version connects to.",
+    "Features, limits and prices come from each company’s own documentation and pricing page. We haven’t loaded the same events into the apps.\n\nMost of PostHog’s user feedback comes from Hacker News. Support posts and bug reports don’t count toward a grade. The bill at 5 million events uses Amplitude’s and PostHog’s published rates. Umami’s rows come from its own documentation, pricing page and code at version 3.5.1. For Umami’s pictures, we ran version 3.5.1 ourselves and filled it with made-up visits. We haven’t tried its error collection or recordings. PostHog’s pictures show a December 2026 build that we ran on our own server on December 23, 2026, with the demo data it comes with. The guide describes PostHog Cloud, which our Store’s version connects to.",
 };

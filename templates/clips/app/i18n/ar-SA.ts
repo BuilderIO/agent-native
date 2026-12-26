@@ -1483,6 +1483,10 @@ const messages = {
     restartShortcut: "إعادة البدء (⌥⇧R)",
     restartQuestion: "حذف هذا التسجيل والبدء من جديد؟",
     restartConfirm: "إعادة البدء",
+    microphoneOff: "الميكروفون متوقف",
+    microphoneOffShort: "الميكروفون متوقف",
+    microphoneSilent: "لم يتم رصد أي صوت من الميكروفون",
+    microphoneSilentShort: "لا صوت من الميكروفون",
   },
   countdownOverlay: {
     startsIn: "يبدأ التسجيل خلال {{count}}",

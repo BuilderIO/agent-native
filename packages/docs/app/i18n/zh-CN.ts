@@ -122,8 +122,11 @@ const zhCN = {
     cliSetup: "阅读技能和 CLI 指南",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
-    macApp: "图中为 Mac 版 {{app}}。商店安装的是网页版。",
-    ownBuild: "这是我们自行构建并加入模组的 {{app}}，并非未经修改的下载版本。",
+    macApp: "Mac 版应用。",
+    ownBuild: "我们自行构建并加入模组的版本。",
+    ownBuildPointer:
+      "我们自行构建并加入模组的版本。片段中的指针是后期绘制的，跟随真实鼠标移动。",
+    testServer: "我们为测试搭建的完整版 Immich 服务器。部分日期是虚构的。",
     fullComparison: "查看完整对比",
     modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
     modsDescription:
@@ -175,10 +178,10 @@ const zhCN = {
         alt: "选中的节日海报，收起的 Presets 按钮下方有 1x、2x 和 3x 三行 PNG 导出设置。",
       },
       "code-server-modern-workbench": {
-        task: "不离开代码就能询问一个循环",
+        task: "不离开代码就能询问一个函数",
         workflow:
-          "选中 route.ts 的第 22–28 行，按 Cmd+K，在 Windows 和 Linux 上按 Ctrl+K。输入你的问题，确认 @route.ts:22-28 标签，然后按 Return 键。Agents 面板会打开并填好你的问题，等你发送。按 Esc 键关闭提问框。",
-        alt: "高亮循环上方的提问框，标有 @route.ts:22-28，请求防范长度为零的线段。",
+          "选中 welcome.ts 的第 24–27 行，按 Cmd+K，在 Windows 和 Linux 上按 Ctrl+K。输入你的问题，确认 @welcome.ts:24-27 标签，然后按 Return 键。Agents 面板会打开并填好你的问题，等你发送。按 Esc 键关闭提问框。",
+        alt: "高亮函数上方的提问框，标有 @welcome.ts:24-27。",
       },
       "excalidraw-select-branch": {
         task: "给公路旅行流程图中的一站换颜色",
@@ -204,6 +207,21 @@ const zhCN = {
           "在 Edit 面板中点击 Crop。拖动裁剪框的角和边，让它框住山脊，或在框内拖动以移动它。在框外拖动会画出一个新框。留意下方的尺寸，例如 640 × 440 px。点击 Apply 裁剪两侧画面，或按 Escape 键保持照片原样。要恢复整张照片，请再次点击 Crop，然后依次点击 Reset 和 Apply。",
         alt: "Squoosh 中一张裁剪到山脊局部的山峰照片，Edit 面板的 Crop 旁显示 640 × 440。",
       },
+      "photocraft-keep-the-warp": {
+        task: "替换弯曲图片并保持其弯曲",
+        workflow:
+          "打开 PSD，选择弯曲的智能对象，然后选择替换内容。选择新图片，它会沿着同一条曲线。撤销可恢复旧图片，重做可恢复新图片。保存并重新打开 PSD，弯曲仍在。图中的波浪效果使用了 4×2 变形网格。",
+        alt: "Sheet — 在 PhotoCraft 中，对弯曲的智能对象执行替换内容后，绿色和金色的星云沿着同一波形弯曲。",
+        beforeAlt: "未安装模组时，Sheet 图层中替换后的星云是平的。",
+      },
+      "photocraft-smooth-brush": {
+        task: "画出拐角不明显的快速曲线",
+        workflow:
+          "选择小号硬边画笔，将平滑设为 10%。在照片上快速画一个圈：曲线更圆润，明显的拐角更少。画一个尖角或 Shift 点击直线来检查直线部分：直线段保持笔直，尖角可能比未安装 Mod 时稍圆一些。然后撤销该笔触。平滑为 0% 时曲线仍然生效。铅笔线条不会变弯。关闭间距或开启累积时，PhotoCraft 会使用原有的画笔笔触。",
+        alt: "在 PhotoCraft 中，用小画笔在蒙塔拉灯塔照片的天空上快速画出一条黑色花体曲线。使用平滑画笔后，曲线更圆润。",
+        beforeAlt:
+          "未安装平滑画笔的 PhotoCraft 中，同一条黑色花体曲线在鼠标位置相接处会显示拐角。",
+      },
       "photocraft-check-fringes": {
         task: "找出抠图边缘的光晕",
         workflow:
@@ -213,8 +231,8 @@ const zhCN = {
       "lightcraft-focus-peaking": {
         task: "检查哪些细节拍清楚了",
         workflow:
-          "在 Loupe 中打开一张照片，选择 View → Loupe Overlay → Focus Peaking。在这张提顿山风景中，琥珀色线条勾出山峰、云边和河岸。按 Z 放大，再按一次缩小。标记会随平移和缩放移动。按 Esc 键关闭标记。照片和已做的编辑保持不变。",
-        alt: "乌云密布下的提顿山脉黑白照片，山峰、山脊、云层边缘和河流上有细细的琥珀色标记。",
+          "在 Loupe 中打开一张照片，选择 View → Loupe Overlay → Focus Peaking。琥珀色标记会勾出最清晰的树木边缘和水中倒影，较柔和的区域则没有标记。按 Esc 键关闭标记。照片和已做的编辑保持不变。",
+        alt: "LightCraft 中一张常绿树倒映在湖面上的风景照片，树木边缘和水中倒影上有琥珀色的对焦峰值标记。",
       },
       "lightcraft-blink-compare": {
         task: "在两版山景照片之间来回切换",
@@ -331,12 +349,12 @@ const zhCN = {
         alt: "同一画框在三维视图中倾斜，图层之间留有空隙。",
       },
       "figcraft-simulate-colorblindness": {
-        task: "检查图表颜色是否仍可区分",
+        task: "检查页面中容易混淆的颜色",
         workflow:
-          "打开 View → Color vision 并选择 Deuteranopia。对比四个面板。如果看起来太相似，就加上图案或直接标签。切回 Normal 检查原始配色。",
-        alt: "Deuteranopia 预览下的每日收入图表，绿色柱子看起来变成了灰色。",
+          "打开 View → Color vision，选择 Deuteranopia。将按钮和照片与原图对比。如果某处只靠颜色突出，就加上文字标签或图标。切回 Normal 可查看原来的配色。",
+        alt: "Deuteranopia 预览下的旅行页面，红色按钮和红色花朵变成了橄榄色。",
         beforeAlt:
-          "Normal 模式下的原始每日收入图表，前半段是灰色柱子，后半段是绿色柱子。",
+          "Normal 模式下的同一旅行页面，有红色按钮、粉色的沙漠天空以及红黄相间的花朵。",
         link: "Figma 设计师使用的色觉工具",
       },
       "figcraft-stress-test-text": {
@@ -386,10 +404,11 @@ const zhCN = {
         link: "谈论从录音片段剪掉停顿的 Ableton 用户",
       },
       "openpencil-merge-shades": {
-        task: "在整套图标中统一颜色",
+        task: "统一所选形状中的相近颜色",
         workflow:
-          "选择图标框架，选择 Edit → Merge shades。OpenPencil 会比较可见的纯色填充和描边，用每组最常见的颜色。检查描边与背景的对比。若细微差别是有意保留的，一步就能撤销合并。",
-        detailAlt: "六个选中的导航图标，炭灰色背景配白色描边一致。",
+          "选择形状，选择 Edit → Merge shades。OpenPencil 会比较可见的纯色填充和描边，用每组最常见的颜色。若细微差别是有意保留的，一步就能撤销合并。",
+        detailAlt:
+          "OpenPencil 中选中的三个 Harbor blue 色板，已统一为同一种填充色 2563EB。",
         alt: "OpenPencil 中选中的六个图标背景都已填充为同一种灰色（#404040）。",
         link: "关于整理相似颜色的 Figma 讨论",
       },
@@ -418,6 +437,36 @@ const zhCN = {
           "按 Command-I 打开聊天。选中代码后按 Command-L，即可将其附加到聊天中。按 Command-E 可在编辑器和 Agents 窗口之间切换。画面中的项目是虚构的。",
         alt: "编辑器采用紧凑的深色布局，打开了名为 tide-clock 的虚构项目。左侧是文件列表，中间是 tide.ts，右侧是空白聊天。",
       },
+      "vscode-code-move": {
+        intro:
+          "移到另一个文件的代码看起来像一大段删除和一大段新增。看着它滑到新位置，然后查看剩下的部分。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
+        task: "审查在文件之间移动的代码",
+        workflow:
+          "打开包含多个文件的差异，然后按 Option-F7。移动的行会在两个文件中各折叠成一行。点击文件名可跳到另一端。同时被修改的行保持可见。",
+        alt: "VS Code 中的一个比较，其中一个类被移到单独的文件。代码块从旧文件滑到新文件，并折叠成一行，标明它来自哪里。随后这些行恢复显示。",
+      },
+      "vscode-pr-map": {
+        intro:
+          "打开一个拉取请求，每个更改的文件都会显示为方块，并按文件夹分组。更改越多，方块越大。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git。私有拉取请求无法通过地址打开。请改为在你的 Mac 上比较分支。",
+        task: "快速了解大型拉取请求",
+        workflow:
+          "在命令面板中选择 Pull Request Map: Open Comparison，然后粘贴公开拉取请求的地址。按 Control-Command-M 查看地图。点击方块打开差异，然后按 Option-Command-R 将文件标记为已审查。",
+        alt: "地图上按文件夹排列着 VS Code 某个拉取请求中更改的 192 个文件。选中名称 throwIfCanceled 后，使用它的文件保持明亮。其中一个文件以差异视图打开，随后返回地图。",
+      },
+      "vscode-peel-stack": {
+        intro:
+          "将一组堆叠的拉取请求显示为一个差异，再查看每个拉取请求各自更改了什么。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git。私有拉取请求无法通过地址打开。请改为在你的 Mac 上比较分支。",
+        task: "审查相互依赖的拉取请求",
+        workflow:
+          "在命令面板中选择 Git: Peel the Stack，然后粘贴其中一个公开拉取请求的地址。按 Enter 查看合并后的差异。将编号向右拉出，再向下拖动，即可逐个查看拉取请求。",
+        alt: "21 个 PyTorch 拉取请求的列表折叠成一个合并后的差异。指针拉出第一个编号并向下移动，差异视图每次显示一个拉取请求。随后列表再次展开。",
+      },
       "vscode-canvas": {
         requires:
           "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
@@ -427,10 +476,10 @@ const zhCN = {
         alt: "在 VS Code 中，三张灯塔海报和三个代码文件排列在同一块画布上。连线将 index.html 与它加载的两个文件连在一起。画面放大到 Heceta Head 海报，然后再缩小。",
       },
       "openpencil-spacing-guides": {
-        task: "检查定价方案的间距",
+        task: "测量一排图形之间的间距",
         workflow:
-          "把定价卡片一起选中，选择 View → Compare gaps，或按 Alt+Shift+R。读取相邻卡片之间的像素距离。大多数一致时例外会很显眼。移动前比较特价方案两边的间距。",
-        alt: "四张定价卡片选在一起，其中 Pro 方案被突出显示。",
+          "把图形一起选中，选择 View → Compare gaps，或按 Alt+Shift+R。读取相邻图形之间的像素距离。相同的间距显示灰色标签，不同的间距显示红色标签。移动前先看清哪个图形的位置不对。",
+        alt: "一排选中的四个彩色正方形，两处 24 像素的间距带灰色标签，一处 40 像素的间距带红色标签。",
       },
       "openpencil-stress-test-text": {
         task: "查找翻译版式中溢出的文字",
@@ -477,7 +526,7 @@ const zhCN = {
         task: "合并 SVG 中几乎相同的填充色",
         workflow:
           "在 SVG-Edit 菜单中选择 Merge shades。查看预览，取消勾选想要分开保留的纯色填充。点击 Merge 应用选中的组，或按 Esc 取消。撤销一次即可恢复所有原色。",
-        alt: "SVG-Edit 的 Merge shades 对话框将 May Milton 海报中相近的颜色归为一组。",
+        alt: "SVG-Edit 的 Merge shades 对话框将三种相近蓝色的五个图形归为一组。",
       },
       "squoosh-limit-size": {
         task: "把 JPEG 压缩到 50 KB 限制内",
@@ -518,10 +567,9 @@ const zhCN = {
       "univer-unpivot-columns": {
         task: "把月度列 Unpivot 成行",
         workflow:
-          "选择销售表，在上下文菜单中选择 Unpivot columns。保留 Customer 和 Region 作标识符。把两个新列命名为 Date 和 Sales，创建工作表前先看预览。现在每个月都有自己一行，客户仍附在旁边。",
-        alt: "新的销售工作表中，每位客户每月各占一行。",
-        beforeAlt:
-          "月度销售列旁是 Customer 和 Region 和 Date 和 Sales 字段的预览。",
+          "选择表格，在上下文菜单中选择 Unpivot columns。保留 Item 作标识符，查看实时预览，然后点击 Create sheet。现在每个月在新工作表中都有自己的一行，包含 Item、Date 和 Value，原表保持不变。",
+        alt: "新工作表中，每件物品每月各占一行，包含 Item、Date 和 Value 列。",
+        beforeAlt: "月度列旁是带预览的 Unpivot columns 面板。",
         link: "谈论把月度报表变成行的 Excel 讨论",
       },
       "zed-compare-syntax": {
@@ -559,16 +607,16 @@ const zhCN = {
       "code-server-vertical-tabs": {
         task: "在垂直标签列表中找已打开的编辑器",
         workflow:
-          "打开侧栏的 Tabs 视图，在 Filter open tabs 中输入文件名的一部分。结果仍按编辑器分组，所以两个 index.ts 文件可按所属分组区分。选择条目回到文件。",
+          "打开侧栏的 Tabs 视图，在 Filter open tabs 中输入文件名的一部分，例如 .test。列表中只留下匹配的文件，例如 cart.test.ts 和 tax.test.ts。选择条目即可切换到该文件。",
         detailAlt:
           "左侧的竖向 Tabs 栏按编辑器窗格将六个文件分组，orbit.ts 和 planets.ts 并排打开。",
-        alt: "垂直列表中打开的 TypeScript 文件分成两个编辑器组，位于活动文件旁。",
+        alt: "活动文件旁的垂直列表，已打开的 TypeScript 文件筛选后只剩 cart.test.ts 和 tax.test.ts。",
       },
       "excalidraw-export-grid": {
         task: "导出绘图时保留网格",
         workflow:
-          "打开 Export image，开启 Include grid。对照预览中的网格检查平面图，然后保存为 PNG 或 SVG。也可以直接将 PNG 复制到文档中。背景和深色模式可单独设置。",
-        alt: "导出预览中的平面图已启用网格。",
+          "打开 Export image，开启 Include grid。对照预览中的网格线检查图形，然后保存为 PNG 或 SVG。也可以直接将 PNG 复制到文档中。背景和深色模式可单独设置。",
+        alt: "Excalidraw 导出预览中的圆角矩形和椭圆，已启用网格。",
         link: "为什么 Excalidraw 用户希望导出时保留网格",
       },
     },
@@ -583,10 +631,10 @@ const zhCN = {
       },
       pireel: {
         overview:
-          "在时间线上修剪和排列片段，设置字幕样式并导出 MP4。此版本不提供云端 AI 或转录功能。",
+          "在时间线上修剪和排列片段，为第一个视频片段手动添加字幕，并导出 MP4。此版本不提供云端 AI 或自动转录功能。",
         features: {
           "0": "导入视频片段",
-          "1": "设置字幕样式",
+          "1": "编辑字幕文字",
           "2": "导出 MP4 文件",
         },
       },
@@ -594,6 +642,10 @@ const zhCN = {
         overview:
           "在本地版 Presenton 中手动制作幻灯片，或使用自行配置的模型生成幻灯片。",
         features: { "0": "编辑幻灯片文字", "1": "更改布局", "2": "审阅大纲" },
+      },
+      lightcraft: {
+        overview:
+          "LightCraft 是免费开源的 Lightroom 替代品，可用来整理一次拍摄的照片并进行编辑，而不改动原片。你可以同时放大两张照片，或用可选模组“闪烁对比”在两者之间来回切换，看看哪张更清晰。选好的照片可以保存为带文件名的 PDF 联系表，随时可以打印。\n\n处理 RAW 文件或 Lightroom Classic 目录时，请使用独立版 LightCraft。智能收藏夹会变成普通相册，不再自动更新。由于网页版在导出大型 RAW 文件时多次崩溃，暂时无法获取。",
       },
     },
     modNames: {
@@ -626,12 +678,15 @@ const zhCN = {
       "jspaint-mirror-brush": "镜像画笔",
       "jspaint-tile-preview": "平铺预览",
       "deckcraft-estimate-pacing": "估算讲解时间",
+      "vscode-code-move": "观看代码移动",
       "vscode-canvas": "画布",
       "deckcraft-flag-overflow": "标记溢出",
       "wordcraft-find-repeats": "查找重复段落",
       "wordcraft-check-acronyms": "检查缩写",
       "vscode-live-component": "实时组件",
       "vscode-agent-workbench": "智能体工作台",
+      "vscode-pr-map": "拉取请求地图",
+      "vscode-peel-stack": "展开堆叠",
       "designcraft-size-cover": "计算封面尺寸",
       "designcraft-weigh-copies": "估算印刷重量",
       "cadcraft-total-paths": "汇总路径长度",
@@ -659,7 +714,9 @@ const zhCN = {
       "solidcraft-compare-blanks": "比较毛坯",
       "texturecraft-check-seams": "检查接缝",
       "texturecraft-budget-maps": "贴图内存预算",
+      "photocraft-keep-the-warp": "保持弯曲",
       "photocraft-check-fringes": "检查杂边",
+      "photocraft-smooth-brush": "平滑画笔",
       "posthog-rotate-dashboards": "轮播仪表盘",
       "opendesign-comments": "设计反馈",
       "opendesign-check-tap-targets": "检查点按区域",
@@ -685,15 +742,15 @@ const zhCN = {
       "drawdb-copy-join": "复制两个表之间最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找没有匹配索引的外键。",
       "actual-budget-check-balances":
-        "导入前，将 YNAB 文件中的余额与交易总额进行比较。",
+        "导入前，将 YNAB 完整 JSON 导出文件中的账户余额与交易总额进行比较。",
       "actual-budget-find-repeats":
-        "列出账户、收款人、日期和金额都相同的交易。",
+        "按账户、收款人、日期和金额找出可能重复的付款和存款。",
       "stackedit-paste-table":
         "将电子表格中的单元格区域粘贴到编辑器中，生成 Markdown 表格。",
       "stackedit-check-anchors":
         "在预览中右键点击标题链接，查找失效链接并跳转到对应的 Markdown 代码。",
       "mermaid-rename-node": "重命名节点 ID 前，查看所有受影响的行。",
-      "mermaid-number-edges": "点击流程图中带编号的箭头，跳转到对应的代码行。",
+      "mermaid-number-edges": "点击流程图中箭头旁的编号，跳转到对应的代码行。",
       "plannotator-check-overlaps":
         "发送反馈前，在涉及相同文字的修改之间跳转。",
       "plannotator-check-anchors": "从无效链接直接跳到它在 Markdown 中的位置。",
@@ -730,6 +787,7 @@ const zhCN = {
       "jspaint-tile-preview":
         "在绘制中心图块的同时，在实时 3x3 网格中预览无缝图案。",
       "deckcraft-estimate-pacing": "找出备注朗读时间超过幻灯片预定时长的页面。",
+      "vscode-code-move": "观看代码移到新文件的过程，然后查看剩下的部分。",
       "vscode-canvas": "在卡片上编辑已打开的文件，连线显示文件间的导入关系。",
       "deckcraft-flag-overflow": "跳转到自动调整后文字仍超出边框的文本框。",
       "wordcraft-find-repeats": "在文档中内容相同的段落之间跳转。",
@@ -738,11 +796,15 @@ const zhCN = {
         "拖动 React 代码中的数字，直接在下方查看组件的变化。",
       "vscode-agent-workbench":
         "在代码旁聊天，并在紧凑的深色布局中切换到独立的 Agents 窗口。",
+      "vscode-pr-map": "将拉取请求中的每个文件显示为方块，并放大查看差异。",
+      "vscode-peel-stack":
+        "将一组堆叠的拉取请求合为一个差异阅读，再单独查看其中任何一个。",
       "designcraft-size-cover":
         "计算胶装书的书脊宽度、折线位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算单本或整批印刷品的纸张重量。",
-      "cadcraft-total-paths": "按图层汇总路径长度，复制总数用于估算切割成本。",
-      "cadcraft-group-circles": "比较圆的直径，并按图层复制圆心坐标。",
+      "cadcraft-total-paths":
+        "按图层汇总直线、圆弧、圆和轻量多段线的长度，用于估算切割成本。块会被跳过。",
+      "cadcraft-group-circles": "按直径比较独立的圆，并按图层复制圆心坐标。",
       "filmcraft-copy-chapters":
         "将时间线标记预览为 YouTube 章节并复制时间戳。",
       "filmcraft-zoom-clicks":
@@ -758,9 +820,9 @@ const zhCN = {
       "materialcraft-find-dead-ends": "跳转到未连接任何材质输出的分支。",
       "materialcraft-trace-impact":
         "查看从所选节点到受其影响的各个输出的最短路径。",
-      "effectcraft-find-gaps":
-        "跳转到时间线上没有任何启用的视频或图像图层的区段。",
-      "effectcraft-find-busy-frames": "跳转到时间线上图层重叠最多的区段。",
+      "effectcraft-find-gaps": "查找工作区域中没有任何启用的可视图层的空缺。",
+      "effectcraft-find-busy-frames":
+        "跳转到工作区域中可视图层重叠最多的部分。",
       "notecraft-show-backlinks": "跳转到其他页面中链接到当前页面的段落。",
       "notecraft-find-broken-links":
         "在笔记本的当前搜索范围内，找出指向缺失页面的链接。",
@@ -784,9 +846,12 @@ const zhCN = {
       "texturecraft-check-seams":
         "找出不吻合的边缘，避免纹理重复时出现明显接缝。",
       "texturecraft-budget-maps":
-        "比较纹理在全分辨率和半分辨率下分别需要多少显存。",
+        "比较纹理在全分辨率和半分辨率下的预计显存用量。",
+      "photocraft-keep-the-warp":
+        "对智能对象使用 Replace Contents 时，保留 4 × 2、2 × 4 或 4 × 4 的变形。",
       "photocraft-check-fringes":
         "找出抠图周围的亮边或暗边，并在 Select and Mask 中逐一跳转。",
+      "photocraft-smooth-brush": "让快速画笔笔触更圆润，折角更少。",
       "posthog-rotate-dashboards":
         "选择在共享屏幕上轮播哪些仪表板，以及多久切换一次。",
       "opendesign-comments": "在评论中提及 @Claude，无需离开设计即可获得反馈。",
@@ -794,9 +859,9 @@ const zhCN = {
       "presenton-comments": "让 @Claude 优化单页幻灯片。",
       "presenton-flag-overflow": "跳转到文字被裁切的幻灯片。",
       "pireel-import-captions": "将 SRT 文件导入时间线，生成可编辑的字幕。",
-      "pireel-correct-all": "批量更正字幕中的名称或短语，保留原有时间。",
+      "pireel-correct-all": "替换每条字幕中重复出现的文字，不改变时间。",
       "musescore-find-parallels":
-        "逐一查看两个所选声部之间的平行五度和平行八度。",
+        "在两个声部同时起音且各奏单音的位置，查找平行五度和平行八度。",
       "musescore-check-page-turns": "找出演奏者翻页时间不足的位置。",
       "audacity-detect-plosives":
         "为语音录音中的爆破音和砰声添加标记，方便逐个修复。",
@@ -859,7 +924,7 @@ const zhCN = {
       "univer-quick-pivot":
         "选择如何按地区和月份对销售额分组，然后将总计放入新工作表。",
       "posthog-pin-baseline":
-        "固定仪表板上的数字，并查看刷新后每个数字的变化幅度。",
+        "固定已加载的数字卡片的数值，并查看刷新仪表板后有哪些变化。",
       "univer-keep-latest": "保留每个 ID 的最新行，并保存较旧的行以供参考。",
       "design-check-tap-zones": "高亮显示过小或重叠的触摸目标。",
       "design-stress-text": "在不改变设计的情况下将标签加长 35%。",
@@ -888,7 +953,7 @@ const zhCN = {
         "在设计评论中提及 @Claude 或 @ChatGPT，让其编辑文本或布局。",
       "openpencil-remap-fonts": "更换字体，并为缺失的字重选择替代。",
       "openpencil-spacing-guides":
-        "在移动任何元素前，以像素为单位测量定价卡之间的间距。",
+        "在移动任何元素前，以像素为单位测量图形之间的间距。",
       "openpencil-stress-test-text":
         "在画框的副本上预览更长且带重音符号的标签，在翻译前发现被截断的文本。",
       "openslide-agent-mentions":
@@ -963,7 +1028,7 @@ const zhCN = {
       "mail-priority-inbox": "优先显示重要会话。",
       "calendar-conflict-preview":
         "查看哪些日程有冲突，并在保存前试试最多两个其他时间。",
-      "mail-split-pane": "在收件箱旁边阅读邮件。",
+      "mail-split-pane": "左侧保留收件箱，右侧阅读所选会话。",
       inbox: "查看哪些聊天需要回答、审阅计划或批准。",
       "calendar-focus-blocks": "选择需要专注多久，然后在日历中找到空闲时间。",
       "mail-compose-dock": "一边浏览收件箱，一边写草稿。",
@@ -983,7 +1048,7 @@ const zhCN = {
       "lapce-review-changes": "从菜单栏逐项查看代码变更，并标记已检查的内容。",
       "openclaw-prompt-preflight": "发送提示词前，先查看其中危险命令的警告。",
       "openclaw-session-brief-export":
-        "将你的首个请求和最近的回复复制为可编辑的交接内容。",
+        "将你的首个请求和最新消息的摘录复制为可编辑的交接内容。",
       "opencode-diff-bookmarks":
         "固定 diff 块以便稍后查看，并跟踪整个工作区中已审阅的文件。",
       "zed-agent-tasks": "将所选代码连同文件名和行号一起保存，以便向助手提问。",
@@ -1014,6 +1079,7 @@ const zhCN = {
     freeAlternative: "{{product}} 的免费开源替代方案",
     terminalInstall: "从终端安装",
     getPaused: "我们正在修复 RAW 照片导致的崩溃，暂时无法获取。",
+    getPausedSaving: "我们正在修复 Mac 版应用的保存问题，暂时无法获取。",
     excalidrawIntro:
       "在共享白板上绘制流程图。添加 Tidy diagram 来对齐相连的图形，或将电子表格中的单元格粘贴为可编辑的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
@@ -1165,7 +1231,7 @@ const zhCN = {
       stackedit: "编写 Markdown 并实时预览。",
       svgedit: "绘制图标并编辑 SVG。",
       jspaint: "用经典像素画笔绘画。",
-      graphviz: "渲染 DOT 图并导出图表。",
+      graphviz: "渲染 DOT 图，边输入边查看图表。",
       memos: "在私密笔记本中快速记录。",
       "open-webui": "在私密工作区中与你连接的 AI 模型聊天。",
       zen: "基于 Firefox 的浏览器，带工作区和分屏视图。",
@@ -1281,19 +1347,18 @@ const zhCN = {
     love: "用户喜欢",
     miss: "用户希望有",
     title: "用户对 {{name}} 的评价",
-    quotes: "用户原话",
     from: "来源： {{sources}}",
     sourcesMethod: "方法与来源",
-    evidence: "查看报告",
+    evidence: "查看用户反馈",
     barPositive: "正面",
-    barMixed: "中立",
+    barMixed: "褒贬不一",
     barNegative: "负面",
-    countedOne: "我们已计入一位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
+    countedOne: "目前有 1 条反馈。评分需要 {{reportsNeeded}} 条反馈。",
     countedMany:
-      "我们已计入 {{count}} 位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
+      "目前有 {{count}} 条亲身使用反馈。评分需要 {{reportsNeeded}} 条反馈。",
     reportsCount: "{{total}} 条反馈",
     reportsCountOne: "{{total}} 条反馈",
-    noReports: "在我们查看的公开论坛中，没有找到可以计入的用户反馈。",
+    noReports: "此样本中没有计入任何反馈。",
     fewReports: "评分需要 {{reportsNeeded}} 条反馈。",
   },
   demoVideo: {
@@ -1310,6 +1375,7 @@ const zhCN = {
     label: "主题：{{theme}}",
   },
   docs: {
+    app: "应用",
     navigateAria: "浏览文档",
     pages: "页面",
     onThisPage: "本页内容",
@@ -4096,7 +4162,7 @@ const zhCN = {
   },
   speed: {
     separateTests:
-      "我们对 {{shared}} 测试了两次。它的评分来自与 {{other}} 的测试。{{extra}} 的评分来自与 {{shared}} 对比的单独测试。",
+      "{{shared}} 出现在两项对比中。它的评分来自与 {{other}} 的测试。{{extra}} 的评分来自与 {{shared}} 对比的单独测试。",
   },
   grades: {
     app: "应用",
@@ -4112,7 +4178,9 @@ const zhCN = {
     notYetGraded: "尚未评分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不适用",
-    setsTheStandard: "树立标准",
+    reference: "基准应用",
+    referenceNote:
+      "基准应用（—）：文件格式由这款应用定义。它在“兼容性”一项的 100 分会计入“总体”，但这不是测试结果，也不计入已测试的百分比。",
     borderline: "处于临界",
     roundOmitted: "省略一轮计时",
     rangeTo: "至",
@@ -4128,8 +4196,9 @@ const zhCN = {
   status: {
     notTested: "未测试",
     notGraded: "未评分",
+    notCompared: "未比较",
     cantTestYet: "尚无法测试",
-    tooFewReports: "报告太少",
+    tooFewReports: "反馈太少",
     new: "新应用",
     noDatedReleases: "无带日期的发布记录",
     couldntCheck: "无法核查",
@@ -4140,12 +4209,12 @@ const zhCN = {
     interface: "各应用",
     editorMods: "模组",
     mods: "模组",
-    recommendation: "我们会切换吗？",
+    recommendation: "你该切换吗？",
     questions: "常见问题",
     matrix: "功能",
     fileCompatibility: "兼容性",
-    extensionCatalog: "兼容性",
     performance: "性能",
+    workflows: "用起来怎么样？",
     prices: "价格",
     reports: "用户反馈",
     development: "开发",
@@ -4166,11 +4235,11 @@ const zhCN = {
     unverified: "未验证",
     withMod: "可用模组实现",
     showSummary: "显示摘要",
-    seeFullReport: "查看完整报告",
+    seeFullReport: "查看所有功能",
     permalink: "链接到此功能",
     scroll: "左右滑动表格查看所有应用。",
-    method: "我们如何核实功能支持情况",
-    diagramTests: "图表库测试",
+    method: "我们如何检查功能支持情况",
+    diagramTests: "图表库结果",
     handsOn: "实际试用",
     source: "来源",
     mod: "模组",

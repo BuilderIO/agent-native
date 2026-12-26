@@ -347,8 +347,10 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(guideText).toContain(
     "VS Code (OSS) ran inside Agent-Native, where the Store installs it, not as a separate desktop app.",
   );
-  // oracle-change: Zed still has every grade that counts toward Overall. Speed does not count toward Overall, so its letter stays B.
-  expect(code).toMatch(/aria-label="Zed · Overall · B · /);
+  // oracle-change: Speed counts now and Compatibility isn’t graded yet, so Zed’s score comes with a panel that says so.
+  expect(guideText).toMatch(
+    /Compatibility isn’t graded\. This score is a weighted average of its other grades\./,
+  );
   // oracle-change: A new test with larger files and all three editors replaces the one from December 23. The page rounds the scores to one decimal.
   expect(code).toContain(
     'aria-label="Visual Studio Code · Performance · D · 43.2/100"',
@@ -400,11 +402,12 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     // oracle-change: At 20 reports the product links to feedback even without a grade.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
     const editor = original === "Visual Studio Code";
-    expect(graded).toHaveLength(2);
+    // oracle-change: VS Code (OSS) has 40 reports and its first feedback grade.
+    expect(graded).toHaveLength(editor ? 3 : 2);
     expect(new Set(panels.map((panel) => panel[1]))).toEqual(
       new Set(
         editor
-          ? ["reports-original", "reports-code-server", "reports-zed"]
+          ? ["reports-original", "reports-zed", "reports-code-server"]
           : ["reports-original", "reports-photocraft"],
       ),
     );
@@ -415,8 +418,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(fig.indexOf('id="interface"')).toBeGreaterThan(0);
   // oracle-change: The picture-only .fig test is gone. The section returns with the guide’s own compatibility text.
   expect(fig).not.toContain("% diff");
-  // oracle-change: Figma’s A for its own format waits with the Compatibility column until an alternative is graded.
-  expect(fig).not.toContain(".fig is Figma’s own format");
+  // oracle-change: The Compatibility column shows even when only Figma has a grade, which says that it sets the standard.
+  expect(fig).toContain(".fig is Figma’s own format");
   expect(fig).not.toMatch(/(FigCraft|OpenPencil) · Compatibility · [A-D]/);
 });
 

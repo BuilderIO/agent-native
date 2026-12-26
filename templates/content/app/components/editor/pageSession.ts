@@ -35,6 +35,7 @@ export interface PageSaveResult {
   outcome?:
     | "superseded"
     | "displaced"
+    | "displaced_preserved"
     | "abandoned"
     | "pending_preservation"
     | "pending_collaboration_flush";

@@ -9,6 +9,12 @@ time from the command menu (Cmd+K → "What's new").
 
 - Plans stay on screen while the editor loads.
 
+## 2026-12-23
+
+### Changed
+
+- Settings shows the Extensions page only if you already have an extension.
+
 ## 2026-12-22
 
 ### Fixed

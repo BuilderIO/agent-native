@@ -1,3 +1,4 @@
+import { clipSlide, graphvizEdit, graphvizLayout } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -7,23 +8,23 @@ export const graphviz: AppGuide = {
   path: "/apps/reviews/graphviz/",
   title: "Graphviz Online review: Can it replace OmniGraffle?",
   description:
-    "Graphviz Online suits maps of connections you’d rather type than draw. Keep OmniGraffle for floor plans, wireframes and anything you place by hand.",
+    "Graphviz Online is a free page that arranges a map of connections from a typed list. Floor plans, wireframes and hand-placed labels are where OmniGraffle differs.",
   edition: "December 2026 · Graphviz Online in a browser",
   choice: "A free, open-source page that arranges a map of connections for you",
   reason:
-    "**List the connections and Graphviz Online arranges them for you.** Choose OmniGraffle if you need to move a label or route a line by hand.",
+    "Type the connections as a list and the layout is drawn for you. Moving a label or routing a line by hand is where the typed list stops helping.",
   verdict: {
     intro:
       "Type the routes between airports into Graphviz Online and the same list can give you a circle of cities or a network of connecting flights. **You never have to line up the cities.** The tradeoff comes when a line crosses a label and you can’t drag it clear.",
     good: [
       "**One list gives you several pictures.** Type in some airline routes, and one menu turns them into a circle of cities, then a loose network. The circle makes each city’s routes easier to follow, and the network pulls neighbors together.",
       "**Your list can come from somewhere else.** If the names are already in a spreadsheet, you add arrows, quotation marks and a line above and below the list. One researcher has a statistics program write the text.",
-      "**A link carries an editable copy.** Anyone with the page address can open the diagram and change their copy without an account. Keep that address private if the diagram is sensitive.",
+      "**A link carries an editable copy.** Anyone with the page address can open the diagram and change their copy without an account. Keep that address private if the diagram is sensitive, because Share sends the diagram through two outside services. For sensitive work, keep it in a local file.",
       "**Automatic layout is free.** OmniGraffle’s maker says it uses Graphviz for automatic layout too. The Mac app adds tools for finishing the drawing by hand.",
     ],
     bad: [
       "**You can’t drag a label out of the way.** Graphviz documents a way to pin shapes in some layouts, but you have to type their coordinates.",
-      "**Flowcharts can be hard to follow.** In our flight delay plan, one line crossed a heading and others took long detours.",
+      "**Flowcharts can be hard to follow.** Lines can cross a heading or take a long detour, and you can’t drag them clear.",
       "**Save a picture before you go offline.** The editor wouldn’t reload without a connection. It offers PNG and SVG, with no PDF option. Keep the DOT text for later edits.",
       "**Try part of a large map first.** One person reported in 2022 that a large diagram failed in the web editor.",
     ],
@@ -35,6 +36,8 @@ export const graphviz: AppGuide = {
     alt: "A list of airline routes on the left and the same routes drawn as a circle of cities on the right in Graphviz Online",
   },
   slides: [
+    clipSlide(graphvizLayout),
+    clipSlide(graphvizEdit),
     {
       src: "/store-preview/guides/graphviz-review/network-graphviz.webp",
       alt: "The same cities in Graphviz Online as a loose network, with linked cities close together",
@@ -55,7 +58,7 @@ export const graphviz: AppGuide = {
     },
   ],
   headline: "How does Graphviz Online feel after OmniGraffle?",
-  body: "Graphviz Online has a text box on the left, a drawing on the right and a short menu above it. **Type “London -> Rome” inside a directed DOT graph and the editor draws an arrow between the cities.** To change colors or fonts you edit the text too. Drag the divider to give the map more room, or hide the text altogether.",
+  body: "**Graphviz suits diagrams where the connections matter more than the exact position of each box.** Describe what connects in DOT and the editor lays it out. OmniGraffle gives you more direct control over placement.",
   result:
     "Add a city to a Graphviz Online map by typing one line, and it finds a place for it.",
   snag: "Graphviz Online won’t let you drag a shape or label. Try another layout if a line crosses a heading.",
@@ -64,7 +67,36 @@ export const graphviz: AppGuide = {
     "**Automatic layout gets you further with a route map than with a floor plan.** Graphviz Online can group connected cities. OmniGraffle’s documentation also shows rulers, layers and several canvases in one file, useful when the exact position of a wall or a door matters.",
   compatibility: {
     heading: "Can I move a diagram between Graphviz Online and OmniGraffle?",
-    body: "**Keep your DOT file if you want to make changes in Graphviz Online.** OmniGraffle’s Mac guide lists support for part of DOT. Our file didn’t open when we tried without an Omni account. We couldn’t tell why, so try a small diagram first. OmniGraffle doesn’t list DOT as an export format. If someone only needs to see the diagram, send a PNG or SVG.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep the DOT file, and try a small diagram in OmniGraffle before moving the whole map.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "DOT text in (typed or imported list)",
+          cells: [
+            { status: "verified", text: "Drawn automatically" },
+            "Type or paste the list, then pick a layout from the menu.",
+          ],
+        },
+        {
+          app: "DOT file into OmniGraffle",
+          cells: [
+            { status: "unknown", text: "Our file didn’t open" },
+            "OmniGraffle lists support for part of DOT. We tried without an Omni account and couldn’t tell why it failed.",
+          ],
+        },
+        {
+          app: "Diagram out (PNG or SVG)",
+          cells: [
+            { status: "partial", text: "PNG and SVG, no PDF" },
+            "Send either one to anyone who only needs to see the map. In the Agent-Native Mac edition, downloading a picture doesn’t work yet, so use the website for that.",
+          ],
+        },
+      ],
+    },
+    body: "**OmniGraffle doesn’t list DOT as an export format.** Don’t count on bringing changes back to Graphviz Online.",
     evidence: {
       label: "Which parts of DOT OmniGraffle understands",
       href: "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",
@@ -76,7 +108,10 @@ export const graphviz: AppGuide = {
     "We used Graphviz Online in a browser. An OmniGraffle trial required an account, so our comparison of its editing tools comes from the maker’s documentation and user reports. Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback sources are listed with its reports.",
   method: [
     [
-      "OmniGraffle sets the standard for its own files, so we didn’t measure its A for compatibility.",
+      "OmniGraffle is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+    ],
+    [
+      "Pictures: Graphviz Online can draw a flowchart, though the lines take long detours.",
     ],
   ],
   original: "omnigraffle",
@@ -98,11 +133,11 @@ export const graphviz: AppGuide = {
     {
       kind: "story",
       id: "arrange",
-      heading: "Can Graphviz Online arrange a messy map for me?",
+      heading: "Can you make a dense network easier to read?",
       blocks: [
         {
           text: [
-            "Yes. **Choose circo to put the cities in a circle or fdp to group connected cities together.** Both use the same list of routes.",
+            "**You can change what stands out without rebuilding the diagram.** A circular layout gives each point a place around the edge. A network layout groups related points so you can see clusters.",
           ],
         },
         {
@@ -135,7 +170,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** Seven layouts showed all 51 routes in our example. The patchwork layout drew 18 boxes for the airports and left out every link. Pick another layout if you need to follow a route.",
+            "**Avoid the patchwork layout when the connections matter.** It showed the locations but dropped every route in our example. Seven other layouts kept all the links.",
           ],
         },
       ],
@@ -155,7 +190,7 @@ export const graphviz: AppGuide = {
       blocks: [
         {
           text: [
-            "**Check each path before you share a flowchart.** In our flight delay plan, one line crossed the Operations heading. If readers need to follow a decision from one team to the next, a hand-drawn layout can be clearer.",
+            "It can, but **check every path before you share it.** Lines may cross a heading or take the long way round. If readers need to follow a decision from one team to the next, a hand-drawn layout can be clearer.",
           ],
         },
         {
@@ -178,12 +213,12 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Works well:** Groups, colors and different shapes for questions and steps are all there.",
+            "**Groups and colors help distinguish teams.** Different shapes separate decisions from actions.",
           ],
         },
         {
           text: [
-            "**Falls short:** You can’t drag a line away from a heading. Try another layout or change the DOT text.",
+            "If a line crosses a heading, you can change the layout or the DOT text. In OmniGraffle you can adjust the line directly.",
           ],
         },
       ],
@@ -242,7 +277,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Works well:** Download gives you an SVG that stays sharp at any size, or a PNG, which comes out smaller on an ordinary screen.",
+            "**Works well:** Download gives you an SVG that stays sharp at any size, or a PNG, which comes out smaller on an ordinary screen. In the Agent-Native Mac edition, downloading a picture doesn’t work yet, so use the website for that.",
           ],
         },
         {

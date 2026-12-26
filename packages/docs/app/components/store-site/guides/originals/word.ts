@@ -1,4 +1,5 @@
 import type { OriginalGuide } from "../types";
+import { wordPerformance } from "../word-performance";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const word: OriginalGuide = {
@@ -32,12 +33,13 @@ export const word: OriginalGuide = {
     "Microsoft 365 Personal includes desktop Word and costs $9.99 a month or $99.99 a year for one person in the US. Word for the web is free with a Microsoft account.",
   choices: [],
   guideLink: "Compare free Microsoft Word alternatives",
+  performance: wordPerformance,
   studies: [
     {
       kind: "images",
       id: "word-file-layout",
       heading: "Will your Word files look the same?",
-      body: "**Check where the pages break.** We compared PDFs from each app’s command-line tool with PDFs the authors made in Word. WordCraft most often kept words close to their original positions. In this guide, LibreOffice Writer moved the first line to the previous page. Some PDFs from GenOffice Docs’ command-line tool lost their letterhead, so check the first page of a letter.\n\n**Keep your original if you need to pass edits back and forth.** An edited copy can look different when it comes back to Word. In one document that a script edited and saved in LibreOffice Writer without opening a window, the footnotes started at 8 instead of 1. In files saved from ONLYOFFICE’s desktop window, hidden comments sometimes lost their links to the page and words ran together in picture captions.",
+      body: "**Check where the pages break.** PDFs made from the same documents in each editor were compared with the Word originals. WordCraft most often kept words close to their original positions. LibreOffice Writer moved the first line to the previous page in one document here. Some GenOffice Docs PDFs lost their letterhead, so check the first page of a letter.\n\n**An edited copy can look different when it comes back to Word.** In one document edited and saved in LibreOffice Writer, the footnotes started at 8 instead of 1. In files saved from ONLYOFFICE, hidden comments sometimes lost their links to the page and words ran together in picture captions. Keep your original if you need to pass edits back and forth.",
       images: [
         {
           label: "Microsoft Word",
@@ -76,6 +78,32 @@ export const word: OriginalGuide = {
           href: "https://github.com/jandira-tech/neurotic_docx_bench",
         },
         ", whose author also makes a competing tool",
+      ],
+    },
+    {
+      kind: "images",
+      id: "wordcraft-pictures-and-tables",
+      heading: "What should you check in a WordCraft table?",
+      body: "WordCraft can repeat a heading on each page, merge cells and sort rows. **Check the column widths before sending a report.** People have reported widths shifting and trouble changing table styles.",
+      images: [
+        {
+          label: "WordCraft",
+          src: "/store-preview/guides/wordcraft/table-wordcraft.webp",
+          alt: "A table of travel dates in WordCraft, with the table tools open above it.",
+        },
+      ],
+      credit: [
+        "The Yosemite photo is by Carol M. Highsmith, Library of Congress. The table problems are open reports: ",
+        {
+          text: "table styles",
+          href: "https://github.com/storytold/wordcraft/issues/10933",
+        },
+        " and ",
+        {
+          text: "column widths",
+          href: "https://github.com/storytold/wordcraft/issues/11402",
+        },
+        ".",
       ],
     },
   ],

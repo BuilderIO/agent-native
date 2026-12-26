@@ -1,18 +1,14 @@
 ---
-title: "Netlify"
-description: "Deploy a standalone Agent-Native app to Netlify with the Netlify CLI, and configure keep-warm for scale-to-zero databases."
-search: "Netlify deployment standalone app Nitro netlify preset CLI functions production migrate build deploy keep-warm A2A_SECRET automations idle database sleep Windows"
+title: "Deploy an AI chat app to Netlify"
+description: "Deploy the Agent-Native Chat template with the Netlify CLI. Set up sign-in, a production database, server functions and scheduled jobs."
+search: "Netlify AI chat deployment standalone app Nitro netlify preset CLI functions production migrate build deploy keep-warm A2A_SECRET automations idle database sleep Windows"
 ---
 
-# Netlify
+# Deploy an AI chat app to Netlify {#netlify}
 
-Netlify hosts your app for you, so there is no server to set up or keep running.
-The build turns the app into static files Netlify serves directly and functions
-Netlify runs on demand, and Netlify gives the app a public address with HTTPS.
+Start with the [Agent-Native Chat template](/docs/template-chat) to get sign-in, saved conversations and an example action your AI agent can run.
 
-This guide walks through deploying one standalone app from scratch. You will
-create the app, give it a production database and two secrets, create a
-Netlify site for it, prepare the database, and then build and deploy it.
+Connect a production database, then use the Netlify CLI to publish your app at an HTTPS address. Netlify serves the static files and runs the server code as functions.
 
 <Callout tone="info">
 

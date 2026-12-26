@@ -32,11 +32,11 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       [
         "Deliver an MP4",
         "Check an H.264 sample with the reviewer’s player.",
-        "Choose H.264 in Export settings",
+        "Export an H.264 movie",
       ],
       [
         "Hand off an editable cut",
-        "Try Final Cut Pro 7 XML and relink the media",
+        "No native Premiere project support in web 0.21.1",
         "Collect the project and its media with Project Manager",
       ],
     ],
@@ -291,7 +291,7 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     rows: [
       [
         "Write together",
-        "Take turns editing a file in version 0.21.0",
+        "Take turns editing a file",
         "Edit the same document at the same time",
       ],
       [

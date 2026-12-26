@@ -5,14 +5,15 @@ export const memos: AppGuide = {
   id: "memos",
   name: "Memos",
   path: "/apps/reviews/memos/",
-  title: "Memos review: can a private feed replace Apple Notes in 2027?",
+  opensWithClip: true,
+  title: "Memos review: Can a private feed replace Apple Notes in 2027?",
   description:
-    "Memos suits people who write many short notes and want them on their own machine. Keep Apple Notes if you scan paper, write by hand or share lists.",
+    "Memos is a private stream of short notes with checklists, tables and tags, on a computer or server you run. See what moving Apple Notes over involves.",
   edition:
     "December 2026 · Memos 26.11.3 · Any browser, from a computer or server you run",
   choice: "A free, open-source stream of quick notes",
   reason:
-    "Memos suits people who write many short notes and want them on their own machine.",
+    "Write short notes with checklists, pictures and several tags, and keep them on a machine you run.",
   slides: [
     {
       src: "/store-preview/guides/memos/memos-notes.png",
@@ -21,11 +22,17 @@ export const memos: AppGuide = {
       width: 2880,
       height: 1800,
     },
+    {
+      src: "/store-preview/guides/memos/memos-search.webp",
+      alt: "Memos inside Agent-Native filtered to “notebook”, showing matching stationery-shop notes with the term highlighted and tags in the sidebar",
+      width: 1572,
+      height: 1012,
+    },
   ],
   originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
   verdict: {
     intro:
-      "Memos is a stream of short notes. It’s free, but the full version runs on a computer or server that you look after.",
+      "Memos is a stream of short notes with checklists and tags, free to run on a computer or server you look after. We found no way to import Apple Notes, and one user reported that people they shared a checklist with couldn’t tick off items.",
     good: [
       "**Keep a recipe and its shopping list together.** A note can hold a checklist, a table and pictures.",
       "**Narrow a search with tags.** Add #dinner to a recipe, then search within that tag for an ingredient.",
@@ -48,7 +55,29 @@ export const memos: AppGuide = {
     "Memos covers checklists, tables, pictures, tags and search. You give up Apple Notes’ scanner, its full handwriting tools and easy shared lists.",
   compatibility: {
     heading: "Can I bring my Apple Notes into Memos?",
-    body: "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Start with new short notes, and keep your Apple Notes archive where it is.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Notes from Apple Notes",
+          cells: [
+            { status: "unknown", text: "No import found" },
+            "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+          ],
+        },
+        {
+          app: "Notes exported from Memos",
+          cells: [
+            { status: "partial", text: "Markdown and attachments" },
+            "The export format stores notes as Markdown files and attachments separately. It leaves out accounts and settings, so back up the database and attachments before each update.",
+          ],
+        },
+      ],
+    },
+    body: "**The Agent-Native version needs no setup**, but it keeps your notes on one Mac. Its export button may not work there, so check that the file really arrived.",
     evidence: {
       label: "What Memos can import and export",
       href: "https://usememos.com/docs/usage/export-import",
@@ -122,7 +151,12 @@ export const memos: AppGuide = {
         text: "Apple’s App Store description of Notes",
         href: "https://apps.apple.com/us/app/notes/id1110145109",
       },
-      " and its Mac import and export guide. The pictures show our own notes in Memos 26.11.3 and Apple Notes 4.13.",
+      " and its Mac import and export guide.",
     ],
+  ],
+  credits: [
+    {
+      text: "The screenshots show our own made-up notes in Memos 26.11.3, the Agent-Native version of Memos, and Apple Notes 4.13.",
+    },
   ],
 };

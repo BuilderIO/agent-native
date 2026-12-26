@@ -41,7 +41,7 @@ export const labels = {
   partial: "Partial",
   missing: "Unavailable",
   unknown: "Unverified",
-  mod: "With mod",
+  mod: "With a mod",
 } as const;
 export type Status = keyof typeof labels;
 type Feature = readonly [
@@ -146,7 +146,7 @@ const reports: Partial<Record<string, Report>> = {
         "Text and masks in saved PSDs",
         "partial",
         "verified",
-        "We changed Nice to Lyon in PhotoCraft’s Mac app. The city name stayed editable in Photoshop. We haven’t checked whether a painted mask stays editable there.",
+        "In one poster saved by PhotoCraft for Mac, the edited text stayed editable in Photoshop. We haven’t checked whether Photoshop can still edit a mask painted in PhotoCraft.",
         posterType,
         posterType,
       ],
@@ -366,7 +366,7 @@ export function featureReportMarkdown(
     "",
     ...(introduction ? [introduction, ""] : []),
     ...(localizedNames ? [] : [featuresNote(report.rows), ""]),
-    "[How we verify features](" + evidenceUrl + "#feature-checks)",
+    "[How we check feature support](" + evidenceUrl + "#feature-checks)",
     "",
     ...report.rows.flatMap(
       ({ name, values, note, sources, mod, tested }, rowIndex) => [

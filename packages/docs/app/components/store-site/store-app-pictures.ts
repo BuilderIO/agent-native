@@ -11,8 +11,8 @@ import type { App } from "./store-content";
 
 export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
   clip?: Omit<StudyClip, "caption">;
-  /** What the page has to say so the picture doesn’t mislead: it shows our own build with mods, or the Mac app when Get installs the web edition. */
-  note?: "ownBuild" | "macApp";
+  /** Said with the credits: our own build with mods (ownBuildPointer also says the clip pointer was drawn in), the Mac app when Get installs the web edition, or a full server. */
+  note?: "ownBuild" | "ownBuildPointer" | "macApp" | "testServer";
   /** Opens the gallery, ahead of the listing pictures. */
   lead?: boolean;
 };
@@ -22,12 +22,12 @@ export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
  * listing ones. Leave out failures, older versions, single mods and anything
  * that repeats a listing picture. An entry with a listing picture’s own address
  * gives that picture its description and credit. A credit written into a guide’s caption goes
- * in `credit` here, because the app page shows no captions.
+ * in `credit` here. The page lists it at the bottom.
  */
 const pictures: Record<string, AppPicture[]> = {
   figcraft: [
     { ...clipSlide(figcraftCards), note: "ownBuild" },
-    { ...clipSlide(figcraftResize), note: "ownBuild" },
+    { ...clipSlide(figcraftResize), note: "ownBuildPointer" },
   ],
   compositor: [
     {
@@ -37,10 +37,10 @@ const pictures: Record<string, AppPicture[]> = {
       alt: "A Riviera travel poster in Compositor with five layers",
     },
     {
-      src: "/store-preview/samples/compositor-portrait.webp",
-      width: 2000,
-      height: 1191,
-      alt: "A dark studio portrait in Compositor with Levels and Curves above the photo in the layer list",
+      src: "/store-preview/samples/lake-compositor.webp",
+      width: 1300,
+      height: 816,
+      alt: "The alpine lake photograph open in Compositor with the toolbar and Layers panel visible",
     },
   ],
   musescore: [
@@ -129,6 +129,29 @@ const pictures: Record<string, AppPicture[]> = {
       credit: {
         text: "A sample exhibition plan with made-up rooms, dates and amounts",
       },
+    },
+  ],
+  immich: [
+    {
+      note: "testServer",
+      src: "/store-preview/apps/immich.webp?v=fa76fa589052",
+      width: 2880,
+      height: 1800,
+      alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
+    },
+    {
+      note: "testServer",
+      src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
+      width: 2880,
+      height: 1800,
+      alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
+    },
+    {
+      note: "testServer",
+      src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
+      width: 2880,
+      height: 1800,
+      alt: "A lighthouse on a wooded headland open in Immich’s photo viewer",
     },
   ],
   filmcraft: [
@@ -220,7 +243,18 @@ const pictures: Record<string, AppPicture[]> = {
   deckcraft: [
     {
       note: "macApp",
-      src: "/store-preview/guides/powerpoint/sorter-deckcraft.webp",
+      src: "/store-preview/guides/powerpoint/edit-deckcraft.webp?v=1f86b9dfa22e",
+      width: 2000,
+      height: 1250,
+      alt: "A text box selected on a NASA slide in DeckCraft",
+      credit: {
+        text: "“Expanding Our View”, NASA and STScI",
+        href: "https://svs.gsfc.nasa.gov/14175",
+      },
+    },
+    {
+      note: "macApp",
+      src: "/store-preview/guides/powerpoint/sorter-deckcraft.webp?v=d5dace78210d",
       width: 2000,
       height: 1250,
       alt: "A NASA slideshow as a grid of thumbnails in DeckCraft",
@@ -229,15 +263,39 @@ const pictures: Record<string, AppPicture[]> = {
         href: "https://svs.gsfc.nasa.gov/14175",
       },
     },
+  ],
+  audacity: [
     {
-      note: "macApp",
-      src: "/store-preview/guides/powerpoint/edit-deckcraft.webp",
-      width: 2000,
-      height: 1250,
-      alt: "A text box selected on a NASA slide in DeckCraft",
+      src: "/store-preview/guides/audacity/main-audacity.webp?v=f310e5045c90",
+      width: 2200,
+      height: 1380,
+      alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
       credit: {
-        text: "“Expanding Our View”, NASA and STScI",
-        href: "https://svs.gsfc.nasa.gov/14175",
+        text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0",
+        href: "https://incompetech.com/",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
+    },
+  ],
+  notecraft: [
+    {
+      src: "/store-preview/guides/onenote/page-notecraft.webp?v=2414b1994c24",
+      width: 1920,
+      height: 1200,
+      alt: "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page",
+      credit: {
+        text: "Prints by Katsushika Hokusai, from The Met’s Open Access collection",
+        href: "https://www.metmuseum.org/art/collection/search/45434",
+      },
+    },
+    {
+      src: "/store-preview/guides/onenote/checklist-notecraft.webp?v=26984aea91b4",
+      width: 1920,
+      height: 1200,
+      alt: "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints",
+      credit: {
+        text: "Prints by Katsushika Hokusai, from The Met’s Open Access collection",
+        href: "https://www.metmuseum.org/art/collection/search/45434",
       },
     },
   ],
@@ -278,9 +336,9 @@ const pictures: Record<string, AppPicture[]> = {
   materialcraft: [
     {
       note: "macApp",
-      src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
-      width: 2400,
-      height: 1500,
+      src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
+      width: 1628,
+      height: 1350,
       alt: "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",
     },
   ],
@@ -344,7 +402,6 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   zed: [
     {
-      lead: true,
       src: "/store-preview/guides/cursor/d-zed-main.webp",
       width: 1600,
       height: 1000,
@@ -365,23 +422,22 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   ghostty: [
     {
-      src: "/store-preview/guides/warp/ghostty-search.webp",
-      width: 2236,
-      height: 1584,
-      alt: "Ghostty with a search box for reftable, one of four matches picked out in orange and the rest in yellow",
-    },
-    {
-      lead: true,
       src: "/store-preview/guides/warp/ghostty-splits.webp",
       width: 2600,
       height: 1600,
       alt: "One Ghostty window with a Git log on the left, a list of changed files at the top right and git status below it",
     },
+    {
+      src: "/store-preview/guides/warp/ghostty-search.webp",
+      width: 2236,
+      height: 1584,
+      alt: "Ghostty with a search box for reftable, one of four matches picked out in orange and the rest in yellow",
+    },
   ],
   openpencil: [
     {
       note: "ownBuild",
-      src: "/store-preview/guides/figma-alternatives/mountain-weather-openpencil.webp",
+      src: "/store-preview/guides/figma-alternatives/mountain-weather-openpencil.webp?v=695a910b36",
       width: 2880,
       height: 1800,
       alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right.",

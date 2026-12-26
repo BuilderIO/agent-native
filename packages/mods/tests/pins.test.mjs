@@ -1,9 +1,20 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 
 import { readModPackage } from "../desktop/modPackage.ts";
+import { packageForPatch, sourcePackages } from "../desktop/sourcePackages.ts";
 
 test("every source pin matches its package, including the README and artwork", () => {
   const root = resolve("../../mods");
@@ -14,6 +25,29 @@ test("every source pin matches its package, including the README and artwork", (
       digest,
       mod + " changed. Run node packages/mods/scripts/pinSourcePackages.ts",
     );
+});
+
+await test("Desktop finds Smooth brush by the patch it ships", () => {
+  const root = resolve("../../mods");
+  const digest = createHash("sha256")
+    .update(
+      readFileSync(
+        join(root, "photocraft/photocraft-smooth-brush/changes.patch"),
+      ),
+    )
+    .digest("hex");
+  const mod = sourcePackages["photocraft-smooth-brush"];
+  assert.ok(mod, "photocraft-smooth-brush is not registered");
+  assert.equal(
+    mod.patchId,
+    digest,
+    "photocraft-smooth-brush has an outdated patchId",
+  );
+  assert.equal(
+    packageForPatch("photocraft", digest)?.manifest.id,
+    "photocraft-smooth-brush",
+  );
+  assert.equal(packageForPatch("figcraft", digest), undefined);
 });
 
 test("every base editor patch starts with diff --git so Desktop accepts it", () => {
@@ -34,4 +68,45 @@ test("every base editor patch starts with diff --git so Desktop accepts it", () 
     }
   }
   assert.ok(checked > 0);
+});
+
+test("mods/build.sh patch header guard fails on a patch with an introduction under /bin/bash", (t) => {
+  const script = readFileSync(resolve("../../mods/build.sh"), "utf8");
+  const match = script.match(
+    /for patch in "\$mods\/\$app\/"\*\.patch; do[\s\S]*?done/,
+  );
+  assert.ok(match, "Expected patch header guard loop in mods/build.sh");
+
+  const temp = mkdtempSync(join(tmpdir(), "mods-build-guard-"));
+  t.after(() => rmSync(temp, { recursive: true, force: true }));
+  const appDir = join(temp, "demo");
+  mkdirSync(appDir);
+
+  const runGuard = () =>
+    spawnSync(
+      "/bin/bash",
+      [
+        "-c",
+        `set -euo pipefail\nmods="$1"\napp=demo\n${match[0]}\necho PASSED_GUARD\n`,
+        "_",
+        temp,
+      ],
+      { encoding: "utf8" },
+    );
+
+  writeFileSync(
+    join(appDir, "001-good.patch"),
+    "diff --git a/a.rs b/a.rs\n--- a/a.rs\n+++ b/a.rs\n",
+  );
+  const ok = runGuard();
+  assert.equal(ok.status, 0);
+  assert.equal(ok.stdout.trim(), "PASSED_GUARD");
+
+  writeFileSync(
+    join(appDir, "002-intro.patch"),
+    "Credit before diff\n\ndiff --git a/a.rs b/a.rs\n",
+  );
+  const bad = runGuard();
+  assert.notEqual(bad.status, 0);
+  assert.equal(bad.stdout.trim(), "");
 });

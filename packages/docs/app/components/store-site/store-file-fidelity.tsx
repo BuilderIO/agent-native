@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import macApps from "../../../scripts/store-evidence/psd-import/mac-apps/results.json";
 import psds from "../../../scripts/store-evidence/psd-import/sources.json";
 import { benchmarkMethodology } from "./benchmark-pages";
+import type { Switching } from "./guides/switching";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { evidenceUrl } from "./store-photo-report-data";
+import { SwitchingAnswer } from "./store-switching";
 
 export type FileView = {
   name: string;
@@ -172,9 +174,11 @@ export function FileDetails({
             className="group-open:rotate-180"
           />
         </span>
-        <DataDate section="features" />
       </summary>
-      <div className="pb-5">{children}</div>
+      <div className="pb-5">
+        {children}
+        <DataDate section="features" />
+      </div>
     </details>
   );
 }
@@ -344,16 +348,37 @@ function PsdResult({ opened, ...result }: MacResult & { opened: boolean }) {
 /** `solo` is a review's own heading and introduction. */
 export function PsdFidelity({
   solo,
-}: { solo?: { heading: string; body: string } } = {}) {
+  switching,
+  score,
+}: {
+  solo?: { heading: string; body: string };
+  switching?: Switching | undefined;
+  score?: number | null | undefined;
+} = {}) {
+  const Heading = switching ? "h3" : "h2";
   return (
     <section
       id="file-compatibility"
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
-      <h2 className="m-0 text-2xl font-medium tracking-tight">
+      {switching && (
+        <div className="mb-8 grid gap-4">
+          <SwitchingAnswer
+            switching={switching}
+            score={score}
+            method={solo ? undefined : templateMethod}
+          />
+        </div>
+      )}
+      <Heading
+        className={
+          "m-0 font-medium tracking-tight " +
+          (switching ? "text-xl" : "text-2xl")
+        }
+      >
         {solo?.heading ?? article.psdHeading}
-      </h2>
-      {!solo && (
+      </Heading>
+      {!solo && !switching && (
         <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
           {templateMethod}
         </p>
@@ -476,7 +501,7 @@ const article = {
   resultFiles: "files and results",
   psdHeading: "PSD compatibility",
   exampleScope:
-    "We also tried a layered photo of the Omega Nebula in both Mac apps. This example is separate from the 22 files we counted.",
+    "The Omega Nebula example compares both Mac apps on one layered photo. It’s separate from the 22 files used for the grade.",
   gradeLabel:
     "PhotoCraft passed 17 of the 22 files we could compare. Compositor passed nine. " +
     compositorPsdDetail +
@@ -485,12 +510,12 @@ const article = {
   // i18n-ignore: English review only.
   soloGrade:
     psdNote +
-    " Most came out identical or very close. In one of them, a Hue/Saturation layer turned pink and green areas gray.",
+    " Most exports looked identical or nearly so. In one file, a Hue/Saturation layer turned pink and green areas gray.",
   soloHandoff:
-    "Going the other way works too. All 26 PSDs we saved in PhotoCraft’s Mac app opened in Photoshop with their layers. We only added an empty layer, so this doesn’t test changing a mask, text or a filter. If a brand color has to match exactly, proof it against the original before you send it.",
-  handoff: "Results in both Mac apps",
+    "All 26 PSDs saved in PhotoCraft’s Mac app opened in Photoshop with their layers. The only edit was adding an empty layer, so this tells you little about changes to masks, text or filters. Check brand colors against the original before sending the file.",
+  handoff: "How the two Mac apps compare",
   existing:
-    "All 26 files we saved in PhotoCraft reopened in Photoshop. Our edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. PhotoCraft’s biggest visible differences in the small samples were in patterns and Hue/Saturation, where roughly one pixel in ten exceeded our color tolerance. The other three involved masks, clipping and blending. If a brand color needs to match exactly, proof it against the Photoshop original.",
+    "All 26 files saved in PhotoCraft reopened in Photoshop after the addition of an empty layer. Changes to masks, text and filters weren’t part of that check. In the small samples, PhotoCraft differed most on patterns and Hue/Saturation. About one pixel in ten fell outside our color tolerance in those examples. The other three differences involved masks, clipping and blending. Check brand colors against the Photoshop original.",
   breakdown: "How closely did PhotoCraft match Photoshop?",
   // i18n-ignore: English editorial edition only.
   uncounted:

@@ -96,7 +96,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   opendaw: {
     alternative: "Ableton Live",
     overview:
-      "Arrange audio and MIDI in a multitrack studio. The first build requires Node.js 23 or later and Rust nightly with the wasm32 target.",
+      "Arrange audio and MIDI in a multitrack studio. This first build is for developers who already have Node.js and a nightly Rust toolchain set up to build it.",
     features: [
       "Edit melodies in the piano roll",
       "Mix tracks with synthesizers and samplers",
@@ -636,13 +636,13 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   comfyui: {
     alternative: "Midjourney",
     overview:
-      "ComfyUI is an open-source alternative to Midjourney for building image workflows by joining nodes on a canvas. Your workflows and images stay in a private folder on your Mac, and you choose the model files that power them.",
+      "ComfyUI is an open-source alternative to Midjourney for building image workflows by joining nodes on a canvas. You choose the model files and can see the result on your Mac.",
     features: [
       "Build image workflows by joining nodes on a canvas",
       "Press Run on the starter workflow that needs no model",
       "Generate images from text with your own model files",
       "Edit photos with workflows you design",
-      "Keep workflows and images in a private folder on your Mac",
+      "See the result of each run on your Mac",
     ],
   },
   squoosh: {
@@ -704,12 +704,10 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   },
   lightcraft: {
     alternative: "Adobe Lightroom",
-    overview:
-      "LightCraft is a free, open-source alternative to Adobe Lightroom for organizing and developing photos from entire shoots. Your originals stay untouched, so you can try a look on a whole series and still fine-tune single photos.",
+    overview: enUS.store.listing.lightcraft.overview,
     features: [
       "Import a whole shoot into one collection",
       "Choose the strongest frames from a series",
-      "Develop photos while preserving the originals",
       "Give a series a consistent look",
       "Fine-tune individual photos after applying a look",
     ],

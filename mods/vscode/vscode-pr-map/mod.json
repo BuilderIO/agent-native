@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "source",
+  "id": "vscode-pr-map",
+  "app": "vscode",
+  "title": "Pull Request Map",
+  "summary": "See every file in a pull request as a tile and zoom into its diff.",
+  "description": "Open a public GitHub pull request or compare two revisions. Files are grouped by folder, and bigger changes get bigger tiles. Mark files reviewed and keep private notes as you go.",
+  "author": "Agent-Native",
+  "defaultOn": false,
+  "version": 1,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "video": "assets/demo.mp4",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "target": {
+    "repo": "microsoft/vscode",
+    "subdir": "."
+  },
+  "metadata": {
+    "intent": "Group the changed files by folder, open VS Code's own diffs and keep notes and review progress on this computer.",
+    "checks": [
+      {
+        "file": "src/vs/workbench/contrib/reviewMap/browser/review.contribution.ts",
+        "includes": "workbench.action.reviewMap.open"
+      },
+      {
+        "file": "extensions/git/src/reviewMap.ts",
+        "includes": "_git.reviewChanges"
+      },
+      {
+        "file": "src/vs/workbench/workbench.common.main.ts",
+        "includes": "review.contribution.js"
+      }
+    ]
+  }
+}

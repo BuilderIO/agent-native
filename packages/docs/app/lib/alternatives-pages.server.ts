@@ -7,6 +7,8 @@ import {
 } from "../components/store-site/benchmark-pages";
 import {
   alternativesGuide,
+  choiceDetails,
+  choiceSource,
   inPageOrder,
   originalGuide,
   outsideApp,
@@ -25,8 +27,14 @@ import {
   fileTableMarkdown,
   galleryMarkdown,
   pointsMarkdown,
-  studyMarkdown,
+  priceMarkdown,
+  switchingMarkdown,
 } from "../components/store-site/guides/markdown";
+import {
+  studyPictures,
+  withStudyPictures,
+} from "../components/store-site/guides/study-pictures";
+import { switchingFor } from "../components/store-site/guides/switching";
 import type { AppReviewText } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import { alternatives } from "../components/store-site/store-alternatives-data";
@@ -78,8 +86,9 @@ import {
   interfaceReferences,
 } from "../components/store-site/store-interface-sources";
 import { isModIndexable } from "../components/store-site/store-mod-details";
+import { modIntro } from "../components/store-site/store-mod-ideas";
+import { modsInOrder } from "../components/store-site/store-mod-order";
 import { modName } from "../components/store-site/store-mods-copy";
-import { offersMods } from "../components/store-site/store-mods-data";
 import { storeModPath } from "../components/store-site/store-pages";
 import {
   medianMs,
@@ -105,6 +114,7 @@ import {
 } from "../components/store-site/store-review-data";
 import {
   appValues,
+  developmentReasons,
   featuresText,
   gradeCoverage,
   gradeNotesMarkdown,
@@ -206,7 +216,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       sampleFindings.boards,
       "",
       link(
-        "Diagram navigation tests",
+        "Navigating diagrams",
         evidence("fieldwork/boards") + "#diagram-navigation",
       ),
       "",
@@ -258,7 +268,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       link("Readable text", evidence("editors/readable")),
       link("Methodology for visible edits", evidence("editors/m2")),
       link("Methodology for saves", evidence("editors/save")),
-      link("Large-file trials", evidence("editors/edit")),
+      link("Large-file results", evidence("editors/edit")),
     );
   } else return [];
   return [
@@ -283,7 +293,6 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
 function reviewMarkdown(review: AppReviewText) {
   return [
     ...(review.clip ? [clipMarkdown(review.clip)] : []),
-    review.intro,
     ...pointsMarkdown(review, "####"),
     ...(review.quotes ?? []).map(
       ({ text, source, url }) => "> “" + text + "” " + link(source, url),
@@ -340,10 +349,11 @@ export function buildAlternativesPages(
         ...guideScore(row),
         row,
       }));
-      const coverage = gradeCoverage([
+      const products = [
         originalValues(report?.originalScores),
-        ...results.map(appValues),
-      ]);
+        ...results.map((result) => appValues(result)),
+      ];
+      const coverage = gradeCoverage(products);
       const slug = locale === "en-US" ? guide?.slug : undefined;
       const method = guideData(slug)?.method ?? report?.originalScores.standard;
       const original = originalGuide(slug);
@@ -396,6 +406,17 @@ export function buildAlternativesPages(
       const capture = (label: string, src: string) =>
         link(label, new URL(src, url(path)).href) + creditText(src);
       const finding = slug && compatibility[slug];
+      const switching =
+        guide &&
+        switchingFor(
+          slug,
+          inPageOrder(guide.slug, guide.apps, pageOrders()),
+          finding ? undefined : words?.compatibility,
+        );
+      const pictures =
+        slug &&
+        studyPictures(slug, [...(guide?.apps ?? []), ...(words?.outside ?? [])])
+          .placed;
       const hosts = [...new Set(tasks.map((t) => t.host))];
       return {
         title,
@@ -480,6 +501,9 @@ export function buildAlternativesPages(
                     "",
                   ];
                 }),
+                ...(fieldwork?.trial?.pairedGradeNotice
+                  ? [fieldwork.trial.pairedGradeNotice, ""]
+                  : []),
                 gradeNotesMarkdown(coverage),
                 ...(() => {
                   const found = fieldwork?.trial
@@ -528,7 +552,10 @@ export function buildAlternativesPages(
                 const review = id === "original" ? undefined : reviewFor(id);
                 const opening =
                   id === "original" ? original?.window : review?.window;
-                const slides = text?.slides ?? review?.slides ?? [];
+                const slides = withStudyPictures(
+                  text?.slides ?? review?.slides ?? [],
+                  pictures ? pictures.get(id) : undefined,
+                );
                 return [
                   "### " + (href ? link(name, href) : name),
                   "",
@@ -596,12 +623,10 @@ export function buildAlternativesPages(
           }),
           ...(slug && (items.length > 0 || fieldwork?.trial)
             ? [
-                "## Interface comparison",
+                "## Pictures",
                 "",
                 ...(decision
                   ? [
-                      decision.overview,
-                      "",
                       ...(shot
                         ? [
                             captioned(
@@ -811,11 +836,10 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(original?.studies ?? []).flatMap((study) => [
-            studyMarkdown(study),
-            "",
-          ]),
-          ...(!finding && words?.compatibility
+          ...(switching
+            ? switchingMarkdown(switching).flatMap((part) => [part, ""])
+            : []),
+          ...(!finding && !switching && words?.compatibility
             ? [
                 "## " + words.compatibility.heading,
                 "",
@@ -833,7 +857,7 @@ export function buildAlternativesPages(
             : []),
           ...(finding
             ? [
-                "## File compatibility",
+                (switching ? "### " : "## ") + "File compatibility",
                 "",
                 finding,
                 "",
@@ -852,7 +876,7 @@ export function buildAlternativesPages(
                       "",
                       "Three 32-bit files and one artboard with a different crop couldn’t be compared.",
                       link(
-                        "Results in both Mac apps",
+                        "How the two Mac apps compare",
                         evidence("psd-import/mac-apps"),
                       ),
                     ]
@@ -906,9 +930,11 @@ export function buildAlternativesPages(
                   return price
                     ? [
                         "- " +
-                          link(name + " · " + price.label, price.url) +
-                          " " +
-                          price.note,
+                          priceMarkdown(
+                            name,
+                            price,
+                            "https://www.agent-native.com",
+                          ),
                       ]
                     : [];
                 }),
@@ -931,7 +957,7 @@ export function buildAlternativesPages(
                   : []),
                 "## " + developmentTitle,
                 "",
-                ...developmentMarkdown(names),
+                ...developmentMarkdown(names, developmentReasons(products)),
                 "",
                 "## Customization",
                 "",
@@ -944,33 +970,29 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...hosts.flatMap((host, i) => [
+          ...hosts.flatMap((host) => [
             ...(slug ? ["## Mods for " + host, ""] : []),
-            ...(slug && i === 0
+            ...(slug
               ? [
-                  link(
-                    modGuide.name,
-                    url(modGuide.about.path) + modGuide.about.hash,
+                  modIntro(
+                    tasks.find((t) => t.host === host)?.mod.app ?? "",
+                    host,
                   ) +
-                    modGuide.lead +
-                    (tasks.some(
-                      (t) => t.host === host && !offersMods(t.mod.app),
-                    )
-                      ? ""
-                      : modGuide.intro +
-                        link(
-                          modGuide.action,
-                          url(modGuide.path) + modGuide.hash,
-                        ) +
-                        modGuide.end),
+                    " " +
+                    link(
+                      modGuide.name,
+                      url(modGuide.about.path) + modGuide.about.hash,
+                    ),
                   "",
                 ]
               : []),
             ...(decision && host === choice?.columns[0]
               ? [decision.example, ""]
               : []),
-            ...tasks
-              .filter((t) => t.host === host)
+            ...modsInOrder(
+              tasks.flatMap((t) => (t.host === host ? [t.mod] : [])),
+            )
+              .flatMap((mod) => tasks.filter((t) => t.mod === mod))
               .map(({ mod, summary }) => {
                 const name = modName(mod.id);
                 const label = isModIndexable(mod)
@@ -992,13 +1014,19 @@ export function buildAlternativesPages(
                 "",
                 reviewCopy.outside,
                 "",
-                ...original.choices.map(
-                  ([name, href, fit]) => "- " + link(name, href) + " " + fit,
+                ...original.choices.map((item) =>
+                  [
+                    "- " + link(item.name, item.href) + " " + item.fit,
+                    choiceDetails(item),
+                    item.source && link(choiceSource(item), item.source[1]),
+                  ]
+                    .filter(Boolean)
+                    .join(" "),
                 ),
                 "",
               ]
             : []),
-          ...(verdict ? ["## Would we switch?", "", verdict, ""] : []),
+          ...(verdict ? ["## Should you switch?", "", verdict, ""] : []),
           ...(faq?.length
             ? [
                 "## Frequently asked questions",

@@ -145,7 +145,7 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
   ).toEqual(["verified", "partial", "verified"]);
   // oracle-change: The checked guide scores the full app and says what the Store edition leaves out.
   expect(guideData("manus")?.gridIntro).toContain(
-    "with schedules and chat apps turned off",
+    "leaves out schedules and chat apps",
   );
   // oracle-change: The checked guide compares five apps, and its export row covers watermarks and names FilmCraft's exact check.
   const watermark = storeFieldwork("en-US", "capcut")?.grid?.rows.find(
@@ -158,9 +158,9 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     "verified",
     "verified",
   ]);
-  // oracle-change: The FilmCraft check now covers its web edition at two and seven seconds, in the row and in the method.
+  // oracle-change: The row names the FilmCraft web export in fewer words. The method keeps the seconds we checked.
   expect(watermark?.note).toContain(
-    "We saw no watermark at two or seven seconds in either the 720p MP4 or the MOV.",
+    "We saw none in our desktop exports from Concat, Kdenlive and Shotcut, or in a free 720p export from FilmCraft 0.21.1’s web edition.",
   );
   expect(guideData("capcut")?.method).toContain(
     "We checked the words and sound at two and seven seconds. We checked those frames for watermarks too.",

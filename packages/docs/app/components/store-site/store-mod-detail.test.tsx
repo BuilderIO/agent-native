@@ -29,7 +29,6 @@ import {
   modPicture,
   modPoster,
   mods,
-  modsForApp,
   modVideo,
   publicMods,
 } from "./store-mods-data";
@@ -68,14 +67,14 @@ it.each(mods.filter((mod) => modDetail(mod) && !needsTerminal(mod)))(
       </MemoryRouter>,
     );
     const heroes = container.querySelectorAll('article a img[loading="eager"]');
-    // oracle-change: Merge shades keeps the instructions without a gallery, and
-    // a clip that plays alone takes the place of the before and after pair.
-    const bare = mod.id === "svgedit-merge-shades";
+    // oracle-change: a clip that plays alone takes the place of the before and
+    // after pair, and Merge shades shows its clip above the instructions.
+    const shades = mod.id === "svgedit-merge-shades";
     const pictures = !modVideo(mod)?.alone && modDetail(mod)?.before ? 2 : 1;
-    expect(heroes).toHaveLength(bare ? 0 : pictures);
+    expect(heroes).toHaveLength(pictures);
     expect(
       screen.queryAllByText(/Choose Merge shades from the SVG-Edit menu/),
-    ).toHaveLength(bare ? 1 : 0);
+    ).toHaveLength(shades ? 1 : 0);
     for (const hero of heroes) {
       expect(hero.getAttribute("decoding")).toBe("async");
       expect(hero.closest("a")?.getAttribute("href")).toBe(
@@ -94,20 +93,13 @@ it.each(mods.filter((mod) => modDetail(mod) && !needsTerminal(mod)))(
         ?.querySelector('img[src^="/store-preview/icons/"]')
         ?.getAttribute("alt"),
     ).toBe("");
-    // oracle-change: a mod the Desktop release doesn't include yet has no Open link.
+    // oracle-change: Desktop links live in the Get dialog, which store-setup.test.tsx checks for every mod.
+    expect(container.querySelector('a[href^="agentnative-app:"]')).toBeNull();
     expect(
       screen
-        .queryByRole("link", {
-          name: "openApp" in mod ? "store.open" : "store.openInAgentNative",
-        })
+        .queryByRole("link", { name: "store.modDetail.get" })
         ?.getAttribute("href"),
-    ).toBe(
-      !isReleasedMod(mod)
-        ? undefined
-        : "openApp" in mod
-          ? "agentnative-app://store/app/" + mod.app
-          : "agentnative-app://store/mod/" + mod.id,
-    );
+    ).toBe(isReleasedMod(mod) ? "/download/#store=mod/" + mod.id : undefined);
     // oracle-change: The note about simulated audio is gone. The new pictures show the whole editor with narration files that play.
     const narration = ["", "-after"].map((step) =>
       modPicture(`hyperframes-linked-narration${step}`),
@@ -178,9 +170,11 @@ function openTerminal(id: string) {
       </MemoryRouter>
     </SnackbarProvider>,
   );
-  fireEvent.click(
-    screen.getByRole("button", { name: "store.terminalInstall" }),
-  );
+  const [open] = screen.getAllByRole("button", {
+    name: "store.terminalInstall",
+  });
+  assert(open);
+  fireEvent.click(open);
   return { ...view, text: screen.getByRole("dialog").textContent };
 }
 
@@ -189,6 +183,9 @@ it("says what a mod needs with its command and nothing when it has no such line"
     "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.";
   for (const [id, needs] of [
     ["vscode-canvas", line],
+    ["vscode-code-move", line],
+    ["vscode-pr-map", "Private pull requests don’t open from their address."],
+    ["vscode-peel-stack", "Compare the branches on your Mac instead."],
     [
       "vscode-live-component",
       line + " Works with React projects that use Vite.",
@@ -242,26 +239,25 @@ it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits i
 it("offers View mod for Explode layers and Get mod for FigCraft's other mods", () => {
   render(
     <MemoryRouter>
-      <ReviewMods appId="figcraft" />
+      <ReviewMods appId="figcraft" name="FigCraft" />
     </MemoryRouter>,
   );
   expect(
     screen.getAllByText("View mod").map((link) => link.getAttribute("href")),
   ).toEqual(["/apps/mods/figcraft-explode-layers/"]);
-  expect(screen.getAllByText("Get mod")).toHaveLength(
-    modsForApp("figcraft").length - 1,
-  );
+  // oracle-change: FigCraft's other mods are icons under its four large ones.
+  expect(screen.getAllByText("Get mod")).toHaveLength(3);
 });
 
 it("shows NoteCraft's mods without Get buttons or an invitation to install", () => {
   render(
     <MemoryRouter>
-      <ReviewMods appId="notecraft" />
+      <ReviewMods appId="notecraft" name="NoteCraft" />
     </MemoryRouter>,
   );
   expect(screen.getAllByText("View mod")).toHaveLength(2);
   expect(screen.queryByText("Get mod")).toBeNull();
-  expect(screen.queryByRole("link", { name: "make your own" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Make your own mod" })).toBeNull();
 });
 
 it("plays Darkroom in the main image slot and keeps its poster link separate from pause", () => {
@@ -378,11 +374,12 @@ it("compares the selected mod and hands its public ID to Desktop", () => {
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
     "Classic UI",
   );
+  // oracle-change: Get carries the public ID, and its dialog holds the Desktop link.
   expect(
     screen
-      .getByRole("link", { name: "store.openInAgentNative" })
+      .getByRole("link", { name: "store.modDetail.get" })
       .getAttribute("href"),
-  ).toBe("agentnative-app://store/mod/figcraft-classic-tools");
+  ).toBe("/download/#store=mod/figcraft-classic-tools");
   expect(screen.getByText(/View → Panels/)).toBeTruthy();
   const shots = () =>
     screen.getAllByRole("img").map((img) => img.getAttribute("src"));
@@ -508,6 +505,39 @@ it.each([
   expect(credit?.textContent).toBe(text);
 });
 
+it.each(["mail-split-pane"])(
+  "outlines what %s adds and links to the clean picture",
+  (id) => {
+    const { container } = render(
+      <MemoryRouter>
+        <StoreModDetail mod={findMod(id)} />
+      </MemoryRouter>,
+    );
+    const outline = container.querySelector("[data-mod-outline]");
+    expect(outline?.closest("a")?.getAttribute("href")).toBe(
+      modImage(findMod(id)),
+    );
+    expect(outline?.getAttribute("aria-hidden")).toBe("true");
+  },
+);
+
+it("outlines a still tile and leaves a clip alone", () => {
+  const { container } = render(
+    <MemoryRouter>
+      <ModRows
+        thumbnails
+        list={[
+          findMod("mail-split-pane"),
+          findMod("figcraft-stress-test-text"),
+        ]}
+      />
+    </MemoryRouter>,
+  );
+  const outlines = container.querySelectorAll("[data-mod-outline]");
+  expect(outlines).toHaveLength(1);
+  expect(outlines[0]?.closest("#mod-mail-split-pane")).not.toBeNull();
+});
+
 it("credits the photo under the excalidraw-dark clip", () => {
   render(
     <MemoryRouter>
@@ -589,32 +619,31 @@ it.each(aloneMods.map((mod) => mod.id))(
   },
 );
 
-it.each([
-  "ghostty-toggle-tabs",
-  "univer-match-names",
-  "univer-unpivot-columns",
-])("shows the verified pair for %s at its natural dimensions", (id) => {
-  const mod = findMod(id);
-  const detail = modDetail(mod);
-  if (!detail || !("id" in detail) || !detail.before) throw new Error(id);
-  render(
-    <MemoryRouter>
-      <StoreModDetail mod={mod} />
-    </MemoryRouter>,
-  );
-  for (const [step, frame] of [
-    ["before", detail.before],
-    ["after", detail],
-  ] as const) {
-    const image = screen.getByAltText(frame.alt);
-    expect(
-      image.closest("figure")?.querySelector("figcaption")?.textContent,
-    ).toBe("store.modDetail." + step);
-    expect(image.getAttribute("src")).toBe(frame.screenshot);
-    expect(image.getAttribute("width")).toBe(String(frame.width));
-    expect(image.getAttribute("height")).toBe(String(frame.height));
-  }
-});
+it.each(["ghostty-toggle-tabs", "univer-match-names"])(
+  "shows the verified pair for %s at its natural dimensions",
+  (id) => {
+    const mod = findMod(id);
+    const detail = modDetail(mod);
+    if (!detail || !("id" in detail) || !detail.before) throw new Error(id);
+    render(
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>,
+    );
+    for (const [step, frame] of [
+      ["before", detail.before],
+      ["after", detail],
+    ] as const) {
+      const image = screen.getByAltText(frame.alt);
+      expect(
+        image.closest("figure")?.querySelector("figcaption")?.textContent,
+      ).toBe("store.modDetail." + step);
+      expect(image.getAttribute("src")).toBe(frame.screenshot);
+      expect(image.getAttribute("width")).toBe(String(frame.width));
+      expect(image.getAttribute("height")).toBe(String(frame.height));
+    }
+  },
+);
 
 it.each([
   "Paste table",

@@ -12,13 +12,14 @@ export const datagrip: GuideData = {
       {
         id: "browse-tables",
         name: "Browse and filter table data",
-        values: ["unknown", "verified", "verified"],
-        note: "In DBeaver and DbGate, you can open a table, scroll its rows, and sort and filter them without writing SQL. We haven’t confirmed this in DataGrip.",
+        values: ["verified", "verified", "verified"],
+        note: "In DBeaver and DbGate, you can open a table, scroll its rows, and sort and filter them without writing SQL. In DataGrip, the arrows in a column header sort the column (clicking the name only selects it), and a cell’s Filter by menu filters the whole table without typing SQL. Its header filter icon only filters the rows already loaded (500 in our check).",
         sources: [
           "",
           "https://github.com/dbeaver/dbeaver/wiki/Data-Editor",
           "https://github.com/dbgate/dbgate/blob/a2b36ee098b586811c89d5dcbe454c44023ee389/packages/web/src/datagrid/DataGridCore.svelte#L2448-L2520",
         ],
+        tested: [0],
       },
       {
         id: "completion",
@@ -103,7 +104,7 @@ export const datagrip: GuideData = {
         id: "safe-rename",
         name: "Rename something everywhere it’s used",
         values: ["verified", "missing", "missing"],
-        note: "DataGrip updates the places that use the old name and shows you the list first. For DBeaver, even renaming an alias across one script is an open request. DbGate can rename a column, but we found no way to update saved queries that use the old name.",
+        note: "DataGrip updates the places that use the old name and shows you the list first. DBeaver has no fix for renaming an alias across one saved script; it is still an open request. DbGate can rename a column, but we found no way to update saved queries that use the old name.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/refactoring-source-code.html",
           "https://github.com/dbeaver/dbeaver/issues/37146",
@@ -137,7 +138,7 @@ export const datagrip: GuideData = {
         id: "query-plans",
         name: "See how a query runs",
         values: ["verified", "partial", "missing"],
-        note: "DataGrip and DBeaver both show a tree with costs, and DataGrip can draw a diagram too. Free DBeaver leaves out plans for some databases, including SQL Server and ClickHouse. DbGate has no built-in plan view. You can run EXPLAIN yourself and read the result as text, as our picture shows. A built-in display is still an open request in DbGate.",
+        note: "DataGrip and DBeaver both show a tree with costs, and DataGrip can draw a diagram too. Free DBeaver leaves out plans for some databases, including SQL Server and ClickHouse. DbGate has no built-in plan view. Run EXPLAIN yourself and read the result as text, as the picture shows.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/query-execution-plan.html",
           "https://github.com/dbeaver/dbeaver/wiki/Query-Execution-Plan",
@@ -259,7 +260,7 @@ export const datagrip: GuideData = {
         id: "scheduled-tasks",
         name: "Run a job on a schedule",
         values: ["missing", "partial", "partial"],
-        note: "It’s an open request for DataGrip. DBeaver keeps its scheduler for Enterprise and Ultimate. DbGate schedules your own scripts from its server side, with a cron line at the top of the script.",
+        note: "DataGrip has no built-in scheduler for a query. DBeaver keeps its scheduler for Enterprise and Ultimate. DbGate schedules your own scripts from its server side, with a cron line at the top of the script.",
         sources: [
           "https://youtrack.jetbrains.com/issue/DBE-6657",
           "https://github.com/dbeaver/dbeaver/wiki/Task-Scheduler",
@@ -314,7 +315,7 @@ export const datagrip: GuideData = {
         id: "postgres-debugger",
         name: "Step through PostgreSQL functions",
         values: ["missing", "partial", "missing"],
-        note: "There’s a request for this in DataGrip. Free DBeaver needs an extension, and your server needs one too. We found no PostgreSQL debugger in DbGate.",
+        note: "DataGrip has no PostgreSQL debugger. Free DBeaver needs an extension, and your server needs one too. We found no PostgreSQL debugger in DbGate.",
         sources: [
           "https://youtrack.jetbrains.com/issue/DBE-4377",
           "https://github.com/dbeaver/dbeaver/wiki/PGDebugger",
@@ -398,5 +399,5 @@ export const datagrip: GuideData = {
   takeaway:
     "**Switch to DBeaver** if you use many kinds of database at work and want one free app.\n\n**Switch to DbGate** if MongoDB at work is the gap DBeaver leaves.\n\n**Stay with DataGrip** if you write complex SQL for most of the day. Its completion, safe renaming and comparisons are the parts the free apps don’t match together. Stay, too, if you only use it for personal projects, where it is already free.",
   method:
-    "DBeaver’s Features and Overall grades both went from a C to a B because we now give half a point for features its maker sells in paid editions. The free version didn’t change.",
+    "DBeaver’s Features grade went from a C to a B because we now give half a point for features its maker sells in paid editions. The free version didn’t change.",
 };

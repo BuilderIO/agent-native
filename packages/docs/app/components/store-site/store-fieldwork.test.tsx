@@ -13,6 +13,8 @@ import {
   recordedFieldwork,
   storeFieldwork,
 } from "../../lib/store-fieldwork.server";
+import { guideScores } from "../../lib/store-report.server";
+import { reviews } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
@@ -341,26 +343,69 @@ it("separates the CSV save from database query speed", () => {
   assert.isDefined(csv);
   const view = render(<WorkflowTrial trial={csv} names={data.grid.apps} />);
   expect(view.getByRole("heading").textContent).toContain("CSV");
-  expect(view.getByText(/already run the query/).closest("details")).toBeNull();
+  // oracle-change: What we timed and how is in the details, and the result comes first.
+  expect(view.getByText(/already run the query/).closest("details")).not.toBe(
+    null,
+  );
   expect(matchedTasks(data.grid.apps, csv)).toHaveLength(1);
   expect(speedRatios(data.grid.apps, csv)).toEqual([null, null]);
 });
 
 // oracle-change: The checked Google Sheets guide leaves out the old cell-selection timings.
-// oracle-change: The checked Word and Google Docs guides dropped the old WordCraft timings.
-it("publishes no WordCraft timings on the Word and Google Docs guides", () => {
-  for (const slug of ["word", "google-docs"]) {
-    const data = storeFieldwork("en-US", slug);
-    assert.isDefined(data?.grid);
-    expect(data.trial).toBeUndefined();
-    expect(data.additionalTrials).toBeUndefined();
-  }
+// oracle-change: The Word guide has its own speed test now, so only Google Docs goes without timings.
+it("publishes no WordCraft timings on the Google Docs guide", () => {
+  const data = storeFieldwork("en-US", "google-docs");
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
+  expect(data.additionalTrials).toBeUndefined();
+});
+
+// oracle-change: Four word processors completed the December 25 test. GenOffice Docs couldn’t be timed.
+it("grades the four timed word processors on Word and leaves GenOffice Docs ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "word");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(30.48, 2);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("WordCraft")).toBeCloseTo(82.63, 2);
+  expect(speed("LibreOffice Writer")).toBeCloseTo(80.67, 2);
+  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(6.89, 2);
+  expect(speed("GenOffice Docs")).toBeNull();
+});
+
+// oracle-change: AutoCAD and CADCraft completed the December 25 test. LibreCAD and QCAD weren’t in it.
+it("grades AutoCAD and CADCraft on one heavy drawing and leaves LibreCAD and QCAD ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "autocad");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(32.24, 2);
+  expect(originalScores).not.toHaveProperty("performanceRange");
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("CADCraft")).toBe(100);
+  expect(speed("LibreCAD")).toBeNull();
+  expect(speed("QCAD Community")).toBeNull();
+  expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
+    4, 4,
+  ]);
+  const noteOn = (id: string) =>
+    guideScores(
+      guide,
+      reviews.find((review) => review.id === id),
+    ).originalScores.performanceNote;
+  // AutoCAD’s grade shows in these reviews too, so they say where it’s from.
+  for (const id of ["librecad", "qcad"])
+    expect(noteOn(id)).toBe(
+      "AutoCAD’s speed grade comes from our comparison with CADCraft. We haven’t timed LibreCAD or QCAD.",
+    );
+  expect(noteOn("cadcraft")).toBeUndefined();
+  expect(originalScores.performanceNote).toBeUndefined();
 });
 
 // oracle-change: The Sibelius comparison covers First only, separate from the full product grid.
 it.each([
   // oracle-change: The Excel guide dropped its old timings. It has none until the new ones are measured.
-  // oracle-change: The checked Illustrator guide has no timing section, so its old two-app test is gone.
   {
     slug: "sibelius",
     apps: ["Sibelius First", "MuseScore Studio"],
@@ -396,7 +441,7 @@ it.each([
 
 it.each([
   // oracle-change: The Excel guide has no timing section until its new timings are measured.
-  // oracle-change: The checked AutoCAD, SOLIDWORKS and Substance 3D Painter guides have no timing section, because nothing in them is timed.
+  // oracle-change: The checked SOLIDWORKS and Substance 3D Painter guides have no timing section, because nothing in them is timed.
   // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
   // oracle-change: The checked Loom and Outlook guides have no timing section.
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
@@ -420,16 +465,104 @@ it.each([
   );
 });
 
-// oracle-change: These guides now bring their own checked page file, which has no timings.
+// oracle-change: CapCut and Shotcut completed three rounds of four jobs on December 24.
+it("grades only the timed pair on CapCut and explains the Opening message", () => {
+  const guide = alternatives.find((page) => page.slug === "capcut");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  const trial = fieldwork?.trial;
+  assert(trial);
+  expect(originalScores.performance).toBe(100);
+  const timed = rows.filter((row) => row.performance !== null);
+  expect(timed.map((row) => row.app)).toEqual(["Shotcut"]);
+  expect(timed.at(0)?.performance).toBeCloseTo(43.23, 2);
+  expect(trial.pairedGradeNotice).toContain("B for CapCut and C for Shotcut");
+  const view = render(
+    <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
+  );
+  // oracle-change: The result now comes first and how we timed it is in the details.
+  expect(
+    view
+      .getByText(/We timed opening until/, { selector: "p" })
+      .closest("details"),
+  ).toBeTruthy();
+  // oracle-change: The summary explains the message now, not the name of the step.
+  expect(
+    view.getByText(/Shotcut’s opening time includes that message\./),
+  ).toBeTruthy();
+});
+
+// oracle-change: Pitch now has a timed trial for Open Slide and DeckCraft.
+// oracle-change: Open Slide and DeckCraft completed the December 24 deck test with letters; Pitch stays ungraded.
+it("grades Open Slide and DeckCraft on Pitch and leaves Pitch ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "pitch");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const timed = rows.filter((row) => row.performance !== null);
+  // The rows are in order of their overall scores.
+  expect(timed.map((row) => row.app)).toEqual(["DeckCraft", "Open Slide"]);
+  expect(timed[0]?.performance).toBeCloseTo(44.96, 2);
+  expect(timed[1]?.performance).toBe(100);
+});
+
+// oracle-change: iTerm2 was timed on December 25 and compared with Warp’s times from December 23.
+it("grades iTerm2 against Warp without changing the Warp and Ghostty grades", () => {
+  const guide = alternatives.find((page) => page.slug === "warp");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(23.85, 2);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("Ghostty")).toBe(100);
+  expect(speed("iTerm2")).toBeCloseTo(16.46885, 5);
+  // No chart puts iTerm2 beside Ghostty.
+  const extra = fieldwork?.additionalTrials?.at(0);
+  expect(extra?.runs.map(({ app }) => app)).toEqual(["Warp", "iTerm2"]);
+  expect(speedRatios(["Warp", "iTerm2"], extra)[0]).toBe(1);
+});
+
+// oracle-change: VectorCraft and SVG-Edit completed the December 24 map test; Illustrator has not been timed yet.
+it("grades VectorCraft and SVG-Edit on Illustrator and leaves Illustrator ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "illustrator");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const timed = rows.filter((row) => row.performance !== null);
+  expect(timed.map((row) => row.app)).toEqual(["VectorCraft", "SVG-Edit"]);
+  expect(timed[0]?.performance).toBe(100);
+  expect(timed[1]?.performance).toBeCloseTo(80.895, 2);
+});
+
+// oracle-change: Audacity and SoundCraft completed the December 25 test; Audition has not been timed yet.
+it("grades Audacity and SoundCraft on Audition with the wait our timer misses, and shows the measured times", () => {
+  const guide = alternatives.find((page) => page.slug === "audition");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("Audacity")).toBeCloseTo(96.203, 3);
+  expect(speed("SoundCraft")).toBeCloseTo(44.411, 3);
+  assert(fieldwork?.trial);
+  expect(
+    matchedTasks(["Audacity", "SoundCraft"], fieldwork.trial).map(
+      ({ values }) => values,
+    ),
+  ).toEqual([
+    [3202.74, 2751.61],
+    [6954.29, 49256.49],
+    [2841.57, 4688.76],
+  ]);
+});
+
+// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD left this list when it was timed on December 25.
 it.each([
   "acrobat",
   "amplitude",
   "apple-notes",
-  "autocad",
-  "capcut",
   "notion",
   "onenote",
-  "pitch",
   "powerpoint",
   "solidworks",
   "substance-3d-painter",

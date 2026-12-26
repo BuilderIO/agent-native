@@ -37,7 +37,7 @@ export function GuideQuestion({
 }) {
   return (
     <details className="group border-b border-[var(--b-border-subtle)]">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg leading-snug lg:py-4 lg:text-base [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-4 text-base leading-snug [&::-webkit-details-marker]:hidden">
         {question}
         <IconChevronDown
           size={18}

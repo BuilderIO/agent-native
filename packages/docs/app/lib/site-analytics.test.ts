@@ -100,11 +100,16 @@ it("sends a single consented view per public route and only bounded action and p
     os: "macOS",
     target_app: "photocraft",
   });
+  // A mod's Get dialog names its mod where the link only reaches the app.
+  const dialog = document.createElement("div");
+  dialog.dataset.storeMod = "photocraft-darkroom";
+  dialog.append(link);
   link.href = "agentnative-app://store/app/photocraft";
   follow();
   expect(props(4)).toMatchObject({
     action: "open_in_app",
     target_app: "photocraft",
+    target_mod: "photocraft-darkroom",
   });
   reportVitals({ route: "private", lcp_ms: 700 });
   expect(props(5)).toMatchObject({ page: "/download/", lcp_ms: 700 });

@@ -1,11 +1,24 @@
+import { clipSlide, pdfcraftPageJump, pdfcraftRotate } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const acrobatAlternatives: AlternativesGuide = {
   slug: "acrobat",
+  credits: [
+    {
+      text: "PdfCraft screenshots: PdfCraft for Mac. PdfCraft clips: PdfCraft web edition with made-up PDFs.",
+    },
+    {
+      text: "ONLYOFFICE form picture: The answers here are invented.",
+    },
+    {
+      text: "Earth at Night pictures: “Earth at Night”, NASA.",
+      href: "https://www.nasa.gov/ebooks/earth-at-night/",
+    },
+  ],
   lead: "Acrobat Pro charges a subscription for tools like combining PDFs and blacking out names. **PdfCraft** and **ONLYOFFICE** offer both for free. Which one suits your PDFs, and what happens to the rest of the page when you remove a name?",
   overview:
-    "In Acrobat Pro and PdfCraft for Mac, the tools sit on the left and bookmarks open on the right. **Organize pages gives you a thumbnail of each page** so you can spot an upside-down scan or a duplicate. ONLYOFFICE opens PDFs in the same app as Word files, with page thumbnails on the left. Agent-Native installs PdfCraft’s web edition, which runs on your computer.",
+    "**Organize pages gives you a thumbnail of each page** in Acrobat Pro and PdfCraft for Mac, so you can spot an upside-down scan or a duplicate. ONLYOFFICE opens PDFs in the same app as Word files. Agent-Native installs PdfCraft’s web edition, which runs on your computer.",
   original: {
     intro:
       "Adobe’s paid PDF editor lets you browse a book by chapter and black out names across many pages.",
@@ -30,16 +43,16 @@ export const acrobatAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "We tried Acrobat Pro on a 200-page NASA book. Finding every mention of Etna was straightforward. Removing just the name took more care.",
+        "On a 200-page NASA book, finding every mention of Etna was straightforward. Removing just the name took more care.",
       good: [
-        "**You can keep your place.** In Acrobat Pro for Mac, we could browse the book’s chapters in the bookmarks panel with the current page still in view.",
+        "**You can keep your place.** In Acrobat Pro for Mac, you can browse a book’s chapters in the bookmarks panel with the current page still in view.",
         "**It’s careful with scans.** Adobe’s documentation says Acrobat reads many languages and points out the words it wasn’t sure of, so you can check those first.",
         "**One search found all 17 matches.** Acrobat Pro marked “Etna” for redaction across eight pages, including a label on a photo.",
       ],
       bad: [
         "**Opening a PDF can come with interruptions.** One person describes an AI assistant prompt appearing as soon as the file opens.",
         "**The monthly price comes with a yearly commitment.** Check your plan’s cancellation terms before you subscribe.",
-        "**Redacting can change more than you expect.** In our Mac test, Acrobat Pro kept the photo under a label but removed nearby words on other pages. With the default cleanup on, we lost selectable text on most pages of the book.",
+        "**Redacting can change more than you expect.** In our Mac test, Acrobat Pro kept the photo under a label but removed nearby words on other pages. With the default cleanup on, most pages of the book lost selectable text.",
       ],
       quotes: [
         {
@@ -81,7 +94,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         },
         {
           q: "Does blacking out a name in Acrobat Pro remove it everywhere?",
-          a: "**Check the hidden information too.** When we turned off Acrobat Pro’s cleanup, the name stayed in hidden picture descriptions. With cleanup on, the name disappeared everywhere we checked, but 155 of 200 pages lost selectable text.",
+          a: "**Check the hidden information too.** With Acrobat Pro’s cleanup off, the name can stay in hidden picture descriptions. With cleanup on, the name disappeared everywhere we checked, but 155 of 200 pages lost selectable text.",
           sources: [
             [
               "Adobe on redaction and cleanup",
@@ -97,6 +110,8 @@ export const acrobatAlternatives: AlternativesGuide = {
       intro:
         "PdfCraft is a free, open-source PDF editor that runs locally without an account.",
       slides: [
+        clipSlide(pdfcraftRotate),
+        clipSlide(pdfcraftPageJump),
         {
           src: "/store-preview/guides/acrobat/document-pdfcraft.webp",
           alt: "Two spreads of NASA’s Earth at Night in PdfCraft, with tools on the left and bookmarks on the right.",
@@ -121,16 +136,17 @@ export const acrobatAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If you mainly combine reports or rearrange pages, you’ll recognize the controls in PdfCraft for Mac. Try the Agent-Native version on a copy of your own document before you cancel Acrobat.",
+          "If you mainly combine reports or rearrange pages, you’ll recognize the controls in PdfCraft for Mac. The Agent-Native version is the web edition, which runs locally without an account.",
         good: [
-          "**Long documents are easy to navigate.** When we combined two PDFs with PdfCraft’s command-line tool on a Mac, each got its own bookmark.",
+          "**Long documents are easy to navigate.** Combining two PDFs with PdfCraft’s command-line tool gives each its own bookmark.",
           "**You can work offline.** PdfCraft’s desktop app doesn’t require an upload or an account.",
-          "**You can fill in ordinary forms.** Answers we saved with PdfCraft’s command-line tool on a Mac were still there when we opened the forms in another reader.",
+          "**Save made a copy in our Mac test.** PdfCraft’s web edition (0.23.2) in Agent-Native saved new copies to Downloads and left the originals unchanged. Both copies kept our page deletion, including a PDF that PdfCraft had repaired.",
+          "**You can fill in ordinary forms.** Answers saved with PdfCraft’s command-line tool are still there when the forms open in another reader.",
         ],
         bad: [
-          "**Don’t rely on it to redact private details.** Removing a label in PdfCraft for Mac took out the entire photo. In a copy made with its command-line tool on a Mac, the word survived in hidden picture descriptions even after cleanup.",
+          "**Don’t rely on it to redact private details.** Removing a label in PdfCraft for Mac took out the entire photo. In a copy made with its command-line tool, the word survived in hidden picture descriptions even after cleanup.",
           "**Try your printer first.** One person got color pages with grayscale switched on. Another got A3 paper instead of A4.",
-          "**Small text edits can disturb the layout.** Replacing a word with PdfCraft’s command-line tool on a Mac shifted bullets and indents on one page.",
+          "**Small text edits can disturb the layout.** Replacing a word with PdfCraft’s command-line tool can shift bullets and indents on the page.",
         ],
         quotes: [
           {
@@ -155,7 +171,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does printing work in PdfCraft?",
-            a: "**It depends on your setup.** In Agent-Native Desktop, nothing happened when we pressed Print. The same web edition opened the print window in Chrome. One person got color with grayscale switched on, until they chose mono in the printer’s own settings. Print two pages of something real first.",
+            a: "**It depends on where you run it.** The web edition opened the print window in Chrome, but in Agent-Native Desktop nothing happened when we pressed Print. One person got color with grayscale switched on, until they chose mono in the printer’s own settings. Print two pages of something real first.",
             sources: [
               [
                 "A bug report about grayscale printing",
@@ -179,7 +195,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           },
           {
             q: "Will a form I fill in with PdfCraft open for the other person?",
-            a: "Answers saved with PdfCraft’s command-line tool on a Mac showed up in MuPDF. **We didn’t check those answers in Acrobat.** If the recipient uses Acrobat, reopen the form there before sending it.",
+            a: "Answers saved with PdfCraft’s command-line tool showed up in MuPDF, another PDF reader. **We didn’t check those answers in Acrobat.** If the recipient uses Acrobat, reopen the form there before sending it.",
             sources: [
               [
                 "PdfCraft on what’s missing",
@@ -215,7 +231,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If you want one desktop app for Word files and PDFs, try ONLYOFFICE. Open a copy of your own PDF, edit a word, then save and reopen it before you cancel anything.",
+          "If you want one desktop app for Word files and PDFs, ONLYOFFICE keeps both in one place, with text editing built into its PDF Editor.",
         good: [
           "**It edits the words in a PDF, free.** Its makers say the Edit Text option is in the Community Edition build, and you edit text inside marked-up text boxes.",
           "**Pages are easy to put right.** You can drag thumbnails to change their order, insert and delete pages, and copy pages from one PDF into another.",
@@ -224,7 +240,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         bad: [
           "**Reading a scan takes an extra plugin, and it does not run in the PDF Editor.** The scan reader its makers document belongs to Document Editor only and pulls text from a picture into a document. It does not add a searchable layer inside the PDF, so scanned PDFs stay made of pictures.",
           "**Signing is a picture, as far as its help shows.** You draw, type or upload a signature. We found no maker page about signing a PDF with a certificate or a trusted timestamp.",
-          "**A deleted page can be brought back.** We deleted a page from each of 23 PDFs, and every saved copy still held the complete original inside. Don’t delete a page in ONLYOFFICE to keep it secret.",
+          "**A deleted page can be brought back.** In checks on 23 PDFs, every saved copy still held the complete original inside. Don’t delete a page in ONLYOFFICE to keep it secret.",
           "**Working on a PDF together takes more setup.** Files on your computer open without an account, but shared editing needs a cloud account or your own server.",
         ],
         questions: [

@@ -1,18 +1,13 @@
 ---
-title: "Netlify"
-description: "Netlify CLI से किसी standalone Agent-Native ऐप को Netlify पर deploy करें, और scale-to-zero databases के लिए keep-warm configure करें।"
+title: "Netlify पर AI चैट ऐप डिप्लॉय करें"
+description: "प्रोडक्शन डेटाबेस कनेक्ट करें और Netlify CLI से ऐप को HTTPS पते पर पब्लिश करें। Netlify स्टैटिक फ़ाइलें उपलब्ध कराता है और सर्वर कोड को फ़ंक्शन के रूप में चलाता है।"
 ---
 
-# Netlify
+# Netlify पर AI चैट ऐप डिप्लॉय करें {#netlify}
 
-Netlify आपके लिए आपका ऐप host करता है, इसलिए कोई server set up करने या चालू रखने
-की ज़रूरत नहीं होती। Build ऐप को ऐसी static files में बदलता है जिन्हें Netlify सीधे
-serve करता है, और ऐसे functions में जिन्हें Netlify ज़रूरत पड़ने पर चलाता है।
-Netlify ऐप को HTTPS के साथ एक public address भी देता है।
+[Agent-Native Chat टेम्पलेट](/docs/template-chat) में साइन इन, बातचीत सेव करने की सुविधा और एक उदाहरण ऐक्शन मिलता है जिसे आपका AI एजेंट चला सकता है।
 
-यह guide शुरुआत से एक standalone ऐप deploy करने के चरण बताती है। आप ऐप बनाएंगे,
-उसे production database और दो secrets देंगे, उसके लिए एक Netlify site बनाएंगे,
-database तैयार करेंगे, और फिर ऐप को build करके deploy करेंगे।
+प्रोडक्शन डेटाबेस कनेक्ट करें और Netlify CLI से ऐप को HTTPS पते पर पब्लिश करें। Netlify स्टैटिक फ़ाइलें उपलब्ध कराता है और सर्वर कोड को फ़ंक्शन के रूप में चलाता है।
 
 <Callout tone="info">
 

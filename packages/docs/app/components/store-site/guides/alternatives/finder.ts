@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const finderAlternatives: AlternativesGuide = {
   slug: "finder",
+  credits: [
+    {
+      text: "RustyFiles pictures: Photos by NASA.",
+    },
+  ],
   lead: "When you’re sorting photos in Finder, you can switch tabs or line up two windows to see what’s already in the other folder. **RustyFiles and muCommander both put two folders in one window.** Which one fits your work?",
   overview:
     "Finder, RustyFiles and muCommander all work with your existing folders. **RustyFiles and muCommander also let you browse a ZIP like a folder** without unpacking it first.",
@@ -24,7 +29,7 @@ export const finderAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "When you’re picking photos for a project, Finder lets you preview a shot, tag the ones you like and rename the whole batch.",
+        "When you’re picking photos for a project, Finder lets you preview, tag and batch-rename them.",
       good: [
         "**You can look without opening.** Apple’s Quick Look guide says to select the file and press Space for a preview.",
         "**You can keep your color tags.** The tags from Finder showed up in RustyFiles too, so you can use both apps on the same project.",

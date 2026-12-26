@@ -313,11 +313,39 @@ credit(
   "/store-preview/apps/ghostty.webp",
   "/store-preview/apps/ghostty-2.webp",
 );
+for (const file of [
+  "/store-preview/guides/warp/ghostty-config-lookup.webp",
+  "/store-preview/guides/warp/ghostty-quick-terminal.webp",
+]) {
+  credits.set(file, {
+    prefix: picturePrefix,
+    maker: "Ghostty 1.4.0",
+    href: "https://github.com/ghostty-org/ghostty",
+    suffix: " (MIT). Made-up config and project files.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/audacity/audacity-noise-reduction.webp",
+  "/store-preview/guides/audacity/audacity-spectrogram.webp",
+]) {
+  credits.set(file, {
+    prefix: picturePrefix,
+    maker: "Audacity 4.0.2",
+    href: "https://github.com/audacity/audacity",
+    suffix: " (GPL-3.0-or-later). Synthetic test audio.",
+  });
+}
+credits.set("/store-preview/guides/arc/zen-space-route.webp", {
+  prefix: picturePrefix,
+  maker: "Zen 1.28b",
+  href: "https://github.com/zen-browser/desktop",
+  suffix: " (MPL-2.0). Made-up local route and space.",
+});
 credit(
   "LightCraft contributors",
   "https://github.com/storytold/lightcraft",
-  "/store-preview/apps/lightcraft.webp",
-  "/store-preview/apps/lightcraft-2.webp",
+  "/store-preview/apps/lightcraft-nofilmstrip.webp",
+  "/store-preview/apps/lightcraft-3-nofilmstrip.webp",
 );
 credit(
   "MaterialCraft contributors",
@@ -411,11 +439,6 @@ credit(
   "MarkText",
   "https://github.com/marktext/marktext",
   "/store-preview/guides/typora/table-marktext.webp",
-);
-credit(
-  "Compositor",
-  "https://github.com/robbietilton/Compositor#readme",
-  "/store-preview/samples/compositor-portrait.webp",
 );
 credit(
   "T3 Tools",
@@ -512,12 +535,27 @@ credits.set("/store-preview/mods/openpencil-simulate-colorblindness.mp4", {
   href: "https://github.com/rsms/inter",
   suffix: ", SIL Open Font License 1.1.",
 });
+credits.set("/store-preview/mods/figcraft-simulate-colorblindness.mp4", {
+  prefix: "Photos: ",
+  maker: "saguaro at sunset",
+  href: "https://www.loc.gov/item/2018703803/",
+  suffix: "",
+  more: [
+    { prefix: ", ", ...heceta },
+    { prefix: ", ", ...flowers },
+    {
+      prefix: " and ",
+      maker: "Houston at night",
+      href: "https://www.loc.gov/item/2011630476/",
+      suffix: highsmith + ". All cropped.",
+    },
+  ],
+});
 credits.set("/store-preview/mods/figcraft-stress-test-text.mp4", {
-  prefix:
-    "Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910, and Teapot with Begonias, Seifū Yohei III, 1897 to 1914. ",
+  prefix: "Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910. ",
   maker: "Cleveland Museum of Art",
   href: "https://clevelandart.org/art/1991.314.1",
-  suffix: ", CC0 (1991.314.1, 2022.168).",
+  suffix: ", CC0 (1991.314.1).",
 });
 credits.set("/store-preview/mods/photocraft-separate-texture.mp4", {
   prefix: "",
@@ -577,12 +615,38 @@ credits.set("/store-preview/mods/excalidraw-slides.webp", {
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011630359/",
 });
-credits.set("/store-preview/mods/squoosh-limit-size.mp4", {
-  prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
-  maker: "Carol M. Highsmith Archive, Library of Congress",
-  href: "https://www.loc.gov/item/2011634320/",
-  suffix: ", Prints and Photographs Division. Cropped.",
-});
+for (const file of [
+  "/store-preview/mods/squoosh-limit-size.mp4",
+  "/store-preview/mods/squoosh-limit-size-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Squoosh",
+    href: "https://github.com/GoogleChromeLabs/squoosh",
+    suffix:
+      " (Apache-2.0) with our Limit size mod. The Edit panel also shows the Crop control. Photo: ",
+    more: [
+      {
+        prefix: "",
+        maker: "Pablo Garcia Saldaña, Wikimedia Commons",
+        href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+        suffix: ", CC0. We trimmed static pauses and added the pointer.",
+      },
+    ],
+  });
+}
+for (const file of [
+  "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4",
+  "/store-preview/mods/vectorcraft-flag-fractional-edges-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "VectorCraft 0.25.3",
+    href: "https://github.com/storytold/vectorcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Flag fractional edges mod, using a made-up sheet of 18 icons. We trimmed static pauses and added the pointer.",
+  });
+}
 credits.set("/store-preview/mods/squoosh-crop-freely.mp4", {
   prefix: "Photo by ",
   maker: "Tingwei Zhang on Unsplash",
@@ -642,6 +706,20 @@ credits.set("/store-preview/apps/hyperframes-clip.mp4", {
     },
   ],
 });
+credits.set("/store-preview/guides/kdenlive/main-kdenlive.webp", {
+  prefix: "Footage: ",
+  maker: "Aerial imagery of fjords and rivers in Arctic Norway",
+  href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+  suffix: " by anotherview, ",
+  more: [
+    {
+      prefix: "",
+      maker: "CC BY 3.0",
+      href: "https://creativecommons.org/licenses/by/3.0/",
+      suffix: ".",
+    },
+  ],
+});
 credits.set("/store-preview/apps/photocraft-clip.mp4", {
   prefix:
     "Katsushika Hokusai, Under the Wave off Kanagawa. Public domain, Metropolitan Museum of Art reproduction via ",
@@ -687,6 +765,31 @@ credits.set("/store-preview/apps/vectorcraft-clip.mp4", {
   href: "https://github.com/storytold/vectorcraft",
   suffix: ", MIT OR Apache-2.0.",
 });
+// The two Sheet pictures appear together. Credit both once under the result.
+for (const file of [
+  "photocraft-keep-the-warp.mp4",
+  "photocraft-keep-the-warp.webp",
+]) {
+  credits.set("/store-preview/mods/" + file, {
+    prefix: "Sheet layer. Bug Nebula (NGC 6302), edited, by ",
+    maker: "ESA/NASA and Albert Zijlstra",
+    href: "https://esahubble.org/images/heic0407a/",
+    more: [
+      {
+        prefix: ". Messier 17, warped in the modded result, by ",
+        maker:
+          "European Space Agency, NASA, and J. Hester (Arizona State University)",
+        href: "https://esahubble.org/images/heic0305a/",
+      },
+      {
+        prefix: ". Both images licensed under ",
+        maker: "CC BY 4.0",
+        href: "https://creativecommons.org/licenses/by/4.0/",
+        suffix: ".",
+      },
+    ],
+  });
+}
 credits.set("/store-preview/mods/photocraft-check-fringes.mp4", {
   prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
   maker: "Carol M. Highsmith Archive, Library of Congress",
@@ -703,9 +806,40 @@ credits.set("/store-preview/mods/vectorcraft-compare-gaps.mp4", {
   prefix: "",
   maker: "Icons by Phosphor Icons, MIT License. Arrangement by us.",
 });
+credits.set("/store-preview/apps/opendesign-clip.mp4", {
+  prefix: "Hero photo: ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2018701505/",
+  suffix:
+    ", Prints and Photographs Division (no known restrictions on publication, cropped). Sample page copy is invented. ",
+  more: [
+    {
+      prefix: "",
+      maker: "OpenDesign",
+      href: "https://github.com/nexu-io/open-design",
+      suffix: " (Apache-2.0).",
+    },
+  ],
+});
+credits.set("/store-preview/apps/jsoncrack-clip.mp4", {
+  prefix:
+    "Recorded on jsoncrack.com/editor with JSON Crack’s built-in “fruits” sample dataset (Apache-2.0, ",
+  maker: "JSON Crack",
+  href: "https://github.com/AykutSarac/jsoncrack.com",
+  suffix: ").",
+});
+credits.set("/store-preview/mods/univer-split-rows.mp4", {
+  prefix: "",
+  maker:
+    "Univer Sheets with our Split rows mod (both Apache-2.0). The events and guests are made up. The pointer was drawn in and follows the real mouse.",
+});
 credits.set("/store-preview/apps/soundcraft-clip.mp4", {
   prefix: "",
   maker: "Music tracks generated by us. Cropped. Pause at the end shortened.",
+});
+credits.set("/store-preview/apps/soundcraft-clip.webp", {
+  prefix: "",
+  maker: "Music tracks generated by us.",
 });
 credits.set("/store-preview/guides/photocraft/photocraft-blend-clip.mp4", {
   prefix: "Photos: ",
@@ -734,7 +868,36 @@ credits.set("/store-preview/apps/deckcraft-clip.mp4", {
     },
   ],
 });
+credits.set("/store-preview/apps/deckcraft-clip.webp", {
+  prefix: "Photos: ",
+  ...heceta,
+  more: [
+    { prefix: ", ", ...montara },
+    { prefix: ", ", ...arena },
+    { prefix: " and ", ...flowers, suffix: highsmith },
+    {
+      prefix: "; ",
+      ...matterhorn,
+      suffix: " by Tingwei Zhang on Unsplash. All cropped.",
+    },
+  ],
+});
 credits.set("/store-preview/apps/pdfcraft-clip.mp4", {
+  prefix: "Photos: ",
+  ...heceta,
+  more: [
+    { prefix: ", ", ...montara },
+    { prefix: ", ", ...arena },
+    { prefix: ", ", ...flowers },
+    { prefix: " and ", ...sunset, suffix: highsmith },
+    {
+      prefix: "; ",
+      ...matterhorn,
+      suffix: " by Tingwei Zhang on Unsplash. All cropped.",
+    },
+  ],
+});
+credits.set("/store-preview/apps/pdfcraft-clip.webp", {
   prefix: "Photos: ",
   ...heceta,
   more: [
@@ -801,6 +964,10 @@ credits.set("/store-preview/guides/illustrator/vectorcraft-sail-clip.mp4", {
   prefix: "",
   maker: "Artwork by us.",
 });
+credits.set("/store-preview/guides/illustrator/vectorcraft-sail-clip.webp", {
+  prefix: "",
+  maker: "Artwork by us.",
+});
 credits.set(
   "/store-preview/guides/photocraft/photocraft-black-white-clip.mp4",
   {
@@ -816,6 +983,22 @@ credits.set("/store-preview/guides/word/wordcraft-report-clip.mp4", {
   href: "https://www.loc.gov/item/2011634720/",
   suffix: ", Prints and Photographs Division. Cropped.",
 });
+credits.set("/store-preview/guides/word/wordcraft-report-clip.webp", {
+  prefix: "Photo: Yosemite Valley, California. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634720/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+for (const report of [
+  "/store-preview/guides/onlyoffice/report-onlyoffice.webp",
+  "/store-preview/guides/word/report-onlyoffice.webp",
+])
+  credits.set(report, {
+    prefix: "Photo: Yosemite Valley, California. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011634720/",
+    suffix: ", Prints and Photographs Division. Cropped.",
+  });
 credits.set("/store-preview/guides/figma-alternatives/figcraft-sun-clip.mp4", {
   prefix: "",
   maker: "Artwork by us.",
@@ -855,6 +1038,31 @@ credits.set("/store-preview/guides/figcraft/figcraft-cards-clip.mp4", {
     },
   ],
 });
+const hackRpi = {
+  prefix: "HackRPI 2024 mobile app design: ",
+  maker: "hack-rpi/Figma-Designs-2024, commit 8984a333",
+  href: "https://github.com/hack-rpi/Figma-Designs-2024/tree/8984a33349d133cefbdf78a42a462442acaac145",
+  suffix: ", © 2024 HackRPI, ",
+};
+const hackRpiLicense = {
+  prefix: "",
+  maker: "MIT license",
+  href: "https://github.com/hack-rpi/Figma-Designs-2024/blob/8984a33349d133cefbdf78a42a462442acaac145/LICENSE",
+};
+credits.set("/store-preview/guides/figcraft/mentor-queue-original.webp", {
+  ...hackRpi,
+  more: [{ ...hackRpiLicense, suffix: ". Captured in Figma. Cropped." }],
+});
+credits.set("/store-preview/guides/figcraft/mentor-queue-returned.webp", {
+  ...hackRpi,
+  more: [
+    {
+      ...hackRpiLicense,
+      suffix:
+        ". We added “- Linux edition” to the heading in FigCraft web 0.20.0. Captured in Figma. Cropped.",
+    },
+  ],
+});
 credits.set("/store-preview/guides/figcraft/figcraft-resize-clip.mp4", {
   prefix: "Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. ",
   maker: "Cleveland Museum of Art",
@@ -876,6 +1084,15 @@ credits.set(
     suffix: ", CC0 (1915.723).",
   },
 );
+credits.set(
+  "/store-preview/guides/designcraft/designcraft-text-wrap-clip.webp",
+  {
+    prefix: "Painting: Emilie Preyer, Still Life with Fruit, 1873. ",
+    maker: "Cleveland Museum of Art",
+    href: "https://clevelandart.org/art/1915.723",
+    suffix: ", CC0 (1915.723).",
+  },
+);
 credits.set("/store-preview/apps/compositor-clip.mp4", {
   prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
   maker: "Carol M. Highsmith Archive, Library of Congress",
@@ -883,6 +1100,10 @@ credits.set("/store-preview/apps/compositor-clip.mp4", {
   suffix: ", Prints and Photographs Division. Cropped.",
 });
 credits.set("/store-preview/apps/drawdb-clip.mp4", {
+  prefix: "",
+  maker: "Sample database made up by us.",
+});
+credits.set("/store-preview/apps/drawdb-clip.webp", {
   prefix: "",
   maker: "Sample database made up by us.",
 });
@@ -905,6 +1126,67 @@ credits.set("/store-preview/guides/lightroom/lightcraft-nightfall-clip.mp4", {
   suffix: ", Prints and Photographs Division. Cropped.",
 });
 
+credits.set("/store-preview/apps/immich.webp", {
+  prefix: "Photos: ",
+  maker:
+    "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division",
+  href: "/store-preview/apps/immich-photo-credits.txt",
+  more: [
+    {
+      prefix: ". Old bus: ",
+      maker: "Pablo Garcia Saldaña",
+      href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+      suffix: ", CC0 1.0.",
+    },
+  ],
+});
+credits.set("/store-preview/apps/immich-2.webp", {
+  prefix: "Photos: ",
+  maker:
+    "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division",
+  href: "/store-preview/apps/immich-photo-credits.txt",
+  suffix: ".",
+});
+credits.set("/store-preview/apps/immich-3.webp", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker:
+    "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ".",
+});
+
+// Store listing pictures from our guides. Only the listing’s version has a
+// credit here, because the English guides credit the same files themselves.
+credits.set(
+  "/store-preview/guides/audacity/main-audacity.webp?v=f310e5045c90",
+  {
+    prefix:
+      "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by ",
+    maker: "Kevin MacLeod",
+    href: "https://incompetech.com/",
+    suffix: ", ",
+    more: [
+      {
+        prefix: "",
+        maker: "CC BY 4.0",
+        href: "https://creativecommons.org/licenses/by/4.0/",
+      },
+    ],
+  },
+);
+credit(
+  "“Expanding Our View”, NASA and STScI",
+  "https://svs.gsfc.nasa.gov/14175",
+  "/store-preview/guides/powerpoint/edit-deckcraft.webp?v=1f86b9dfa22e",
+  "/store-preview/guides/powerpoint/sorter-deckcraft.webp?v=d5dace78210d",
+);
+credit(
+  "Prints by Katsushika Hokusai, from The Met’s Open Access collection",
+  "https://www.metmuseum.org/art/collection/search/45434",
+  "/store-preview/guides/onenote/page-notecraft.webp?v=2414b1994c24",
+  "/store-preview/guides/onenote/checklist-notecraft.webp?v=26984aea91b4",
+);
+
 credits.set("/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9", {
   prefix: "Data: ",
   maker: "Airlines demo database by Postgres Professional",
@@ -912,14 +1194,1038 @@ credits.set("/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9", {
   suffix: ", MIT",
 });
 
-export const pictureCredit = (src: string) => credits.get(src);
+for (const file of [
+  "/store-preview/apps/super-productivity-clip.mp4",
+  "/store-preview/apps/super-productivity-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Super Productivity",
+    href: "https://github.com/super-productivity/super-productivity",
+    suffix:
+      " (MIT) with made-up tasks. We added the pointer and sped up the clip a little.",
+  });
+}
+
+for (const file of [
+  "/store-preview/apps/stackedit-clip.mp4",
+  "/store-preview/apps/stackedit-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "StackEdit",
+    href: "https://github.com/benweet/stackedit",
+    suffix: " (Apache-2.0) with our own made-up notes.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/readest-clip.mp4",
+  "/store-preview/apps/readest-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Readest Web",
+    href: "https://github.com/readest/readest",
+    suffix:
+      " (AGPL-3.0) showing Nathaniel Hawthorne’s The Scarlet Letter (1850, public domain) from Readest’s built-in sample library.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/drawdb/drawdb-schema-clip.mp4",
+  "/store-preview/guides/drawdb/drawdb-schema-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Table-moving clip recorded in ",
+    maker: "drawDB",
+    href: "https://github.com/drawdb-io/drawdb",
+    suffix: " (AGPL-3.0) using its built-in Airbnb database schema example.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/drawdb/drawdb-edit-clip.mp4",
+  "/store-preview/guides/drawdb/drawdb-edit-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Add-column clip recorded in ",
+    maker: "drawDB 0.20.0",
+    href: "https://github.com/drawdb-io/drawdb",
+    suffix:
+      " (AGPL-3.0), Agent-Native version, with a botanic garden database we made up. We added the pointer and smoothed the playback.",
+  });
+}
+
+for (const file of [
+  "/store-preview/guides/graphviz-review/graphviz-layout-clip.mp4",
+  "/store-preview/guides/graphviz-review/graphviz-layout-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded on ",
+    maker: "Graphviz Online",
+    href: "https://dreampuf.github.io/GraphvizOnline/",
+    suffix:
+      " (BSD 3-Clause), which draws with Graphviz (Eclipse Public License), using ferry routes we made up. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4",
+  "/store-preview/guides/kdenlive/kdenlive-play-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Kdenlive 26.12.0",
+    href: "https://kdenlive.org/",
+    suffix:
+      " (GPL-3.0-or-later) on a Mac, with sunset and lighthouse clips we made up.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/graphviz-clip.mp4",
+  "/store-preview/apps/graphviz-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded on ",
+    maker: "Graphviz Online",
+    href: "https://dreampuf.github.io/GraphvizOnline/",
+    suffix:
+      " (BSD 3-Clause), using its built-in cluster sample from Graphviz (Eclipse Public License).",
+  });
+}
+for (const file of [
+  "/store-preview/guides/filmcraft/filmcraft-desktop-clip.mp4",
+  "/store-preview/guides/filmcraft/filmcraft-desktop-clip.webp",
+]) {
+  credits.set(file, {
+    prefix:
+      "Recorded in the FilmCraft 0.21.1 Mac app using its built-in Demo Project (by the ",
+    maker: "FilmCraft contributors",
+    href: "https://github.com/storytold/filmcraft",
+    suffix: ", MIT or Apache-2.0).",
+  });
+}
+
+for (const file of [
+  "/store-preview/apps/code-server-clip.mp4",
+  "/store-preview/apps/code-server-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Search-and-edit clip recorded in ",
+    maker: "code-server 4.150.0",
+    href: "https://github.com/coder/code-server",
+    suffix:
+      " (MIT) on a sample TypeScript file we made. We added the pointer and trimmed pauses between edits.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/code-server-fold-clip.mp4",
+  "/store-preview/apps/code-server-fold-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Code-folding clip recorded in ",
+    maker: "code-server 4.150.0",
+    href: "https://github.com/coder/code-server",
+    suffix:
+      " (MIT) on a sample TypeScript file we made. We added the pointer and trimmed pauses between actions.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/word/wordcraft-italic-clip.mp4",
+  "/store-preview/guides/word/wordcraft-italic-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Italic-formatting clip recorded in ",
+    maker: "WordCraft 0.21.0",
+    href: "https://github.com/storytold/wordcraft",
+    suffix:
+      " (MIT or Apache-2.0, Agent-Native web edition) using its built-in handbook template. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/squoosh/squoosh-quality-clip.mp4",
+  "/store-preview/guides/squoosh/squoosh-quality-clip.webp",
+]) {
+  credits.set(file, {
+    prefix:
+      "Recorded in Squoosh (Apache-2.0). Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011630340/",
+    suffix: ", Prints and Photographs Division.",
+  });
+}
+
+for (const file of [
+  "/store-preview/apps/openslide-clip.mp4",
+  "/store-preview/apps/openslide-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Slide-switching clip recorded in ",
+    maker: "Open Slide",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/openslide-notes-clip.mp4",
+  "/store-preview/apps/openslide-notes-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Speaker-notes clip recorded in ",
+    maker: "Open Slide",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/syncthing-clip.mp4",
+  "/store-preview/apps/syncthing-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Syncthing 2.2.0",
+    href: "https://github.com/syncthing/syncthing",
+    suffix:
+      " (MPL-2.0) with a made-up Harbor notes folder, in a separate setup from our two-copy test. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/memos-clip.mp4",
+  "/store-preview/apps/memos-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded signed out on the public ",
+    maker: "Memos demo",
+    href: "https://github.com/usememos/memos",
+    suffix: " (MIT, demo.usememos.com) with its built-in sample notes.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/openpencil-clip.mp4",
+  "/store-preview/apps/openpencil-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in our own build of ",
+    maker: "OpenPencil",
+    href: "https://openpencil.dev/",
+    suffix:
+      " (MIT) with our mods in it, on a sample card we made. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button. We cut the pauses between edits.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/markmap-clip.mp4",
+  "/store-preview/apps/markmap-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Markmap",
+    href: "https://github.com/markmap/markmap",
+    suffix:
+      " (MIT, markmap.js.org/editor) on a sample outline we made. We cut the pauses between edits.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/excalidraw/excalidraw-stroke-clip.mp4",
+  "/store-preview/guides/excalidraw/excalidraw-stroke-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Excalidraw",
+    href: "https://github.com/excalidraw/excalidraw",
+    suffix: " (MIT). We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.mp4",
+  "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "PdfCraft 0.23.2",
+    href: "https://github.com/storytold/pdfcraft",
+    suffix:
+      " (MIT or Apache-2.0) with a made-up three-page sample PDF. We added the pointer and trimmed pauses between clicks.",
+  });
+}
+for (const [id, desc] of [
+  [
+    "univer-highlight-duplicates",
+    "Highlight duplicates mod on a made-up guest list. We added the pointer and trimmed pauses between clicks.",
+  ],
+  [
+    "univer-keep-latest",
+    "Keep latest mod on a made-up inventory sheet. We added the pointer and trimmed pauses between clicks.",
+  ],
+]) {
+  for (const file of [
+    `/store-preview/mods/${id}.mp4`,
+    `/store-preview/mods/${id}-result.webp`,
+  ]) {
+    credits.set(file, {
+      prefix: "Recorded in ",
+      maker: "Univer Sheets",
+      href: "https://github.com/dream-num/univer",
+      suffix: ` (Apache-2.0) with our ${desc}`,
+    });
+  }
+}
+
+for (const file of [
+  "/store-preview/apps/gridcraft-clip.mp4",
+  "/store-preview/apps/gridcraft-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "GridCraft 0.20.0",
+    href: "https://github.com/storytold/gridcraft",
+    suffix:
+      " (MIT or Apache-2.0, Agent-Native web edition) on a sample table we made. We added the pointer and trimmed pauses between edits.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/super-productivity/super-productivity-priority-clip.mp4",
+  "/store-preview/guides/super-productivity/super-productivity-priority-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded signed out in ",
+    maker: "Super Productivity",
+    href: "https://github.com/super-productivity/super-productivity",
+    suffix:
+      " (MIT, app.super-productivity.com) on a sample task list we made. We added the pointer dot.",
+  });
+}
+for (const [id, desc] of [
+  [
+    "univer-formula-auditor",
+    "Audit formulas mod on a sample price sheet we made. We added the pointer and trimmed pauses between clicks.",
+  ],
+  [
+    "univer-quick-pivot",
+    "Quick pivot mod on a sample warehouse sheet we made. We added the pointer and trimmed pauses between clicks.",
+  ],
+  [
+    "univer-compare-sheets",
+    "Compare sheets mod on sample stock sheets we made. We added the pointer and trimmed pauses between clicks.",
+  ],
+]) {
+  for (const file of [
+    `/store-preview/mods/${id}.mp4`,
+    `/store-preview/mods/${id}-result.webp`,
+  ]) {
+    credits.set(file, {
+      prefix: "Recorded in ",
+      maker: "Univer Sheets",
+      href: "https://github.com/dream-num/univer",
+      suffix: ` (Apache-2.0) with our ${desc}`,
+    });
+  }
+}
+for (const file of [
+  "/store-preview/mods/openslide-loop-slides.mp4",
+  "/store-preview/mods/openslide-loop-slides-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Open Slide",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native version, with our Loop slides mod. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/squoosh-choose-background.mp4",
+  "/store-preview/mods/squoosh-choose-background-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Squoosh",
+    href: "https://github.com/GoogleChromeLabs/squoosh",
+    suffix:
+      " (Apache-2.0) with our Choose background mod and a sample logo we made. We added the pointer and trimmed pauses between clicks.",
+  });
+}
+
+for (const file of [
+  "/store-preview/guides/audition/soundcraft-zoom-clip.mp4",
+  "/store-preview/guides/audition/soundcraft-zoom-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Waveform-zoom clip recorded in ",
+    maker: "SoundCraft 0.21.0",
+    href: "https://github.com/storytold/soundcraft",
+    suffix:
+      " (MIT or Apache-2.0), web edition, with its built-in Midnight Groove session and a made-up harbor-arpeggio.wav track. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/figcraft/figcraft-radius-clip.mp4",
+  "/store-preview/guides/figcraft/figcraft-radius-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Corner-radius clip recorded in ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " (MIT or Apache-2.0), web edition. We added the pointer and trimmed pauses between clicks.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/lightroom/lightcraft-exposure-clip.mp4",
+  "/store-preview/guides/lightroom/lightcraft-exposure-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Exposure-slider clip recorded in ",
+    maker: "LightCraft",
+    href: "https://github.com/storytold/lightcraft",
+    suffix:
+      " (MIT or Apache-2.0), web edition, on its built-in LC01347 sample picture. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/openpencil-badge-clip.mp4",
+  "/store-preview/apps/openpencil-badge-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Badge-fill clip recorded in our own build of ",
+    maker: "OpenPencil",
+    href: "https://openpencil.dev/",
+    suffix:
+      " (MIT) with our mods in it, on a sample card we made. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button. We added the pointer and trimmed pauses between clicks.",
+  });
+}
+
+for (const file of [
+  "/store-preview/apps/actual-budget-clip.mp4",
+  "/store-preview/apps/actual-budget-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in our own build of ",
+    maker: "Actual Budget",
+    href: "https://github.com/actualbudget/actual",
+    suffix:
+      " (MIT) with a made-up Everyday budget account and sample transaction. We added the pointer and trimmed pauses between clicks.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4",
+  "/store-preview/guides/photocraft/photocraft-brightness-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Brightness-slider clip recorded in ",
+    maker: "PhotoCraft",
+    href: "https://github.com/storytold/photocraft",
+    suffix:
+      " (MIT or Apache-2.0), web edition, on a made-up harbor-photo.png sample image. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/squoosh/squoosh-resize-clip.mp4",
+  "/store-preview/guides/squoosh/squoosh-resize-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Resize clip recorded in our own build of ",
+    maker: "Squoosh",
+    href: "https://squoosh.app",
+    suffix:
+      " (Apache-2.0) with our mods in it, on a made-up harbor-photo.png sample image. Two mods show in the panel: Crop and Limit size. We added the pointer, trimmed pauses and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openslide-speaker-teleprompter.mp4",
+  "/store-preview/mods/openslide-speaker-teleprompter-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenSlide 2.6.0",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Speaker teleprompter mod, using the starter Product Launch Brief deck and a made-up speaker note. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/actual-budget-check-balances.mp4",
+  "/store-preview/mods/actual-budget-check-balances-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Actual Budget 26.12.0",
+    href: "https://github.com/actualbudget/actual",
+    suffix:
+      " (MIT) with our Check balances mod using a made-up YNAB export file read locally with nothing imported. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/actual-budget-find-repeats.mp4",
+  "/store-preview/mods/actual-budget-find-repeats-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Actual Budget 26.12.0",
+    href: "https://github.com/actualbudget/actual",
+    suffix:
+      " (MIT) with our Find possible duplicates mod on a made-up Everyday account with sample rows. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/word/wordcraft-align-clip.mp4",
+  "/store-preview/guides/word/wordcraft-align-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Heading-alignment clip recorded in ",
+    maker: "WordCraft 0.21.0",
+    href: "https://github.com/storytold/wordcraft",
+    suffix:
+      " (MIT), Agent-Native web edition, on the built-in Open Studio Handbook sample document. We added the pointer and trimmed pauses.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/word/wordcraft-list-clip.mp4",
+  "/store-preview/guides/word/wordcraft-list-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Bulleted-list clip recorded in ",
+    maker: "WordCraft 0.21.0",
+    href: "https://github.com/storytold/wordcraft",
+    suffix:
+      " (MIT), Agent-Native web edition, with a made-up Harbor checklist memo. We added the pointer and trimmed pauses.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/pireel-import-captions.mp4",
+  "/store-preview/mods/pireel-import-captions-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Pireel 0.1.0",
+    href: "https://github.com/pireel/pireel",
+    suffix:
+      " (AGPL-3.0), Agent-Native Store build, with our Import captions mod. We made the sample test-bars clip and captions, trimmed pauses, and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.mp4",
+  "/store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Page-selection clip recorded in ",
+    maker: "PdfCraft 0.23.2",
+    href: "https://github.com/storytold/pdfcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition. We made the two-page sample PDF, trimmed pauses, and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openpencil-merge-shades.mp4",
+  "/store-preview/mods/openpencil-merge-shades-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in a local ",
+    maker: "OpenPencil",
+    href: "https://github.com/open-pencil/open-pencil",
+    suffix:
+      " web build (MIT) with our Merge shades mod (the Export sets mod button is also visible in the Export panel). We made the sample swatches and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openpencil-export-sets.mp4",
+  "/store-preview/mods/openpencil-export-sets-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in a local ",
+    maker: "OpenPencil",
+    href: "https://github.com/open-pencil/open-pencil",
+    suffix:
+      " web build (MIT) with our Export sets mod. We made the sample card, trimmed pauses, and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/gridcraft/gridcraft-fill-clip.mp4",
+  "/store-preview/guides/gridcraft/gridcraft-fill-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Header-fill clip recorded in ",
+    maker: "GridCraft 0.20.0",
+    href: "https://github.com/storytold/gridcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition. We made the sample table, trimmed pauses, and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/excalidraw-export-grid.mp4",
+  "/store-preview/mods/excalidraw-export-grid-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in a local ",
+    maker: "Excalidraw",
+    href: "https://github.com/excalidraw/excalidraw",
+    suffix:
+      " web build (MIT) with our Export grid mod. We drew the sample shapes and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/lightcraft-focus-peaking.mp4",
+  "/store-preview/mods/lightcraft-focus-peaking-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "LightCraft 0.23.0",
+    href: "https://github.com/storytold/lightcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Focus peaking mod (and our Darkroom theme mod active in this build), using LightCraft’s built-in synthetic sample photo. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/pireel-clip.mp4",
+  "/store-preview/apps/pireel-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Pireel 0.1.0",
+    href: "https://github.com/pireel/pireel",
+    suffix:
+      " (AGPL-3.0-only), Agent-Native web edition (with our Import captions and Find and replace mod buttons visible in the left sidebar), using made-up sample text. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/univer-unpivot-columns.mp4",
+  "/store-preview/mods/univer-unpivot-columns-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Univer Sheets 1.6.3",
+    href: "https://github.com/dream-num/univer",
+    suffix:
+      " (Apache-2.0), Agent-Native web edition, with our Unpivot columns mod (other Agent-Native Univer mod items also appear in the right-click menu in this build), using made-up sample table data. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/graphviz-trace-branch.mp4",
+  "/store-preview/mods/graphviz-trace-branch-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Graphviz Online 2026.12.18",
+    href: "https://github.com/dreampuf/GraphvizOnline",
+    suffix:
+      " (BSD 3-Clause), Agent-Native web edition, with our Trace branch mod, using its built-in cluster sample from Graphviz (Eclipse Public License). We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/graphviz-shortest-route.mp4",
+  "/store-preview/mods/graphviz-shortest-route-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Graphviz Online 2026.12.18",
+    href: "https://github.com/dreampuf/GraphvizOnline",
+    suffix:
+      " (BSD 3-Clause), Agent-Native web edition, with our Shortest route mod, using its built-in cluster sample from Graphviz (Eclipse Public License). We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openslide-speaker-notes.mp4",
+  "/store-preview/mods/openslide-speaker-notes-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenSlide 2.6.0",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Rehearse slide timing mod, using the built-in Product Launch Brief starter deck. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/code-server-ask-selection.mp4",
+  "/store-preview/mods/code-server-ask-selection-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "code-server 4.150.0",
+    href: "https://github.com/coder/code-server",
+    suffix:
+      " (MIT) with our Ask about selected code mod, using made-up TypeScript sample code. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/code-server-modern-workbench.mp4",
+  "/store-preview/mods/code-server-modern-workbench-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "code-server 4.150.0",
+    href: "https://github.com/coder/code-server",
+    suffix:
+      " (MIT) with our Modern Workbench mod, using made-up TypeScript sample code. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/code-server-vertical-tabs.mp4",
+  "/store-preview/mods/code-server-vertical-tabs-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "code-server 4.150.0",
+    href: "https://github.com/coder/code-server",
+    suffix:
+      " (MIT) with our Vertical Tabs mod, using made-up TypeScript sample files. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/mailcraft-split-inbox.mp4",
+  "/store-preview/mods/mailcraft-split-inbox-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "MailCraft 0.17.1",
+    href: "https://github.com/UCSLabs/mailcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Split inbox mod, using MailCraft’s built-in demo mailbox. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/deckcraft-estimate-pacing.mp4",
+  "/store-preview/mods/deckcraft-estimate-pacing-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "DeckCraft 0.20.0",
+    href: "https://github.com/storytold/deckcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Estimate pacing mod, using DeckCraft’s built-in Northern Lights deck with made-up speaker notes. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/effectcraft-find-busy-frames.mp4",
+  "/store-preview/mods/effectcraft-find-busy-frames-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "EffectCraft 0.26.0",
+    href: "https://github.com/storytold/effectcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Find busy frames mod (our Find gaps item also appears in the context menu in this build), using EffectCraft’s built-in sample composition. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/hyperframes-zoom-clicks.mp4",
+  "/store-preview/mods/hyperframes-zoom-clicks-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "HyperFrames Studio 0.10.42",
+    href: "https://github.com/heygen-com/hyperframes",
+    suffix:
+      " (Apache-2.0), web edition, with our Zoom clicks mod, using a made-up Harbor Ferries screen recording and click log. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/svgedit-clip.mp4",
+  "/store-preview/apps/svgedit-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "SVG-Edit 7.5.0",
+    href: "https://github.com/SVG-Edit/svgedit",
+    suffix:
+      " (MIT), editing and saving a harbor drawing we made up. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/svgedit-merge-shades.mp4",
+  "/store-preview/mods/svgedit-merge-shades-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "SVG-Edit 7.5.0",
+    href: "https://github.com/SVG-Edit/svgedit",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Merge shades mod, using a made-up sample drawing. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openpencil-spacing-guides.mp4",
+  "/store-preview/mods/openpencil-spacing-guides-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenPencil 0.19.0-beta.1",
+    href: "https://github.com/open-pencil/open-pencil",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Compare gaps mod (our Export sets button is also visible in the Export panel in this build), using a made-up sample of four squares. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/deckcraft-flag-overflow.mp4",
+  "/store-preview/mods/deckcraft-flag-overflow-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "DeckCraft 0.20.0",
+    href: "https://github.com/storytold/deckcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Flag overflow mod, using the starter Northern Lights deck. We trimmed pauses and added the pointer.",
+  });
+}
+
+for (const file of [
+  "/store-preview/mods/openslide-skip-slides.mp4",
+  "/store-preview/mods/openslide-skip-slides-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenSlide 2.6.0",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Skip slides mod, using the starter Product Launch Brief deck. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/syncthing-test-ignores.mp4",
+  "/store-preview/mods/syncthing-test-ignores-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Syncthing 2.2.0",
+    href: "https://github.com/syncthing/syncthing",
+    suffix:
+      " (MPL-2.0), with our Test ignores mod, using a made-up Harbor notes folder. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/materialcraft-trace-impact.mp4",
+  "/store-preview/mods/materialcraft-trace-impact-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "MaterialCraft 0.5.0",
+    href: "https://github.com/storytold/materialcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Trace impact mod, using the built-in Atomic sample. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/soundcraft-select-alternates.mp4",
+  "/store-preview/mods/soundcraft-select-alternates-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "SoundCraft 0.21.0",
+    href: "https://github.com/storytold/soundcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Select alternates mod (the Strum chords command also appears in the Event menu), using the built-in Midnight Groove demo project. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/soundcraft-strum-chords.mp4",
+  "/store-preview/mods/soundcraft-strum-chords-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "SoundCraft 0.21.0",
+    href: "https://github.com/storytold/soundcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Strum chords mod (the Select alternates command also appears in the Event menu), using the built-in Midnight Groove demo project. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/figcraft/figcraft-component-before.webp",
+  "/store-preview/guides/figcraft/figcraft-component-after.webp",
+  "/store-preview/guides/figcraft/figcraft-prototype-link.webp",
+  "/store-preview/guides/figcraft/figcraft-prototype-play.webp",
+  "/store-preview/guides/figcraft/figcraft-developer.webp",
+  "/store-preview/guides/figcraft/figcraft-component-before-close.webp",
+  "/store-preview/guides/figcraft/figcraft-component-after-close.webp",
+  "/store-preview/guides/figcraft/figcraft-prototype-play-close.webp",
+]) {
+  credits.set(file, {
+    prefix: "Our own build of ",
+    maker: "FigCraft web 0.20.0",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " (MIT or Apache-2.0) by the FigCraft contributors, with mods in it. We made the sample design. Photos: Cleveland Museum of Art, CC0.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/hyperframes-review/hyperframes-chart-2025.webp",
+  "/store-preview/guides/hyperframes-review/hyperframes-chart-2026.webp",
+  "/store-preview/guides/hyperframes-review/hyperframes-title.webp",
+]) {
+  credits.set(file, {
+    prefix: "Our own build of ",
+    maker: "HyperFrames 0.10.42",
+    href: "https://github.com/heygen-com/hyperframes",
+    suffix:
+      " (Apache-2.0) by the HyperFrames contributors, with mods in it. The project is made up.",
+  });
+}
+credits.set("/store-preview/guides/effectcraft-review/effectcraft-title.webp", {
+  prefix: "Our own build of ",
+  maker: "EffectCraft 0.26.0",
+  href: "https://github.com/storytold/effectcraft",
+  suffix:
+    " (MIT or Apache-2.0) by the EffectCraft contributors, with mods in it. The project is made up, over a harbor clip we drew.",
+});
+credits.set("/store-preview/guides/effectcraft-review/effectcraft-3d.webp", {
+  prefix: "Our own build of ",
+  maker: "EffectCraft 0.26.0",
+  href: "https://github.com/storytold/effectcraft",
+  suffix:
+    " (MIT or Apache-2.0) by the EffectCraft contributors, with mods in it. This is the app’s own demo project.",
+});
+for (const file of [
+  "/store-preview/mods/filmcraft-zoom-clicks.mp4",
+  "/store-preview/mods/filmcraft-zoom-clicks-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "FilmCraft 0.21.1",
+    href: "https://github.com/storytold/filmcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition with Zoom clicks mod, using the built-in Demo Project and three invented CSV click rows; added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/cadcraft-group-circles.mp4",
+  "/store-preview/mods/cadcraft-group-circles-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "CADCraft 0.21.0",
+    href: "https://github.com/storytold/cadcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition with Group circles mod (Total paths command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/cadcraft-total-paths.mp4",
+  "/store-preview/mods/cadcraft-total-paths-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "CADCraft 0.21.0",
+    href: "https://github.com/storytold/cadcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition with Total paths mod (Group circles command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openpencil-stress-test-text.mp4",
+  "/store-preview/mods/openpencil-stress-test-text-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenPencil",
+    href: "https://github.com/open-pencil/open-pencil",
+    suffix:
+      " (MIT, local web build) with Stress test text mod (Export sets button also visible in the Export panel), using an invented Harbor trips board; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/ghostty-clip.mp4",
+  "/store-preview/apps/ghostty-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Ghostty 1.4.0",
+    href: "https://github.com/ghostty-org/ghostty",
+    suffix:
+      " (MIT) running on macOS with invented harbor TypeScript files and check output; trimmed static pauses.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/musescore-clip.mp4",
+  "/store-preview/apps/musescore-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "MuseScore Studio 4.7.8",
+    href: "https://github.com/musescore/MuseScore",
+    suffix:
+      " (GPL-3.0-only) playing an invented Harbor Prelude Study piano score; trimmed static pauses.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/pireel-correct-all.mp4",
+  "/store-preview/mods/pireel-correct-all-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Pireel Studio 0.1.0",
+    href: "https://github.com/pireel/pireel",
+    suffix:
+      " (AGPL-3.0-only) web edition with Find and replace mod (Import captions button also visible in the transcript toolbar), using an invented Harbor Route slide and captions; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/excalidraw-insert-equation.mp4",
+  "/store-preview/mods/excalidraw-insert-equation-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Excalidraw",
+    href: "https://github.com/excalidraw/excalidraw",
+    suffix:
+      " (MIT, local web build) with Insert equation mod, using an invented standard-deviation board and LaTeX formula; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/plannotator-check-overlaps.mp4",
+  "/store-preview/mods/plannotator-check-overlaps-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Plannotator 0.29.29",
+    href: "https://github.com/backnotprop/plannotator",
+    suffix:
+      " (Apache-2.0) with Check overlaps mod (Check anchors button also visible in the toolbar), using an invented Harbor app plan document; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/plannotator-check-anchors.mp4",
+  "/store-preview/mods/plannotator-check-anchors-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Plannotator 0.29.29",
+    href: "https://github.com/backnotprop/plannotator",
+    suffix:
+      " (Apache-2.0) with Check anchors mod, using an invented Harbor app plan document; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/memos-split-headings.mp4",
+  "/store-preview/mods/memos-split-headings-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Memos 26.11.3",
+    href: "https://github.com/usememos/memos",
+    suffix:
+      " (MIT) with Split headings mod (shows the split preview step only, no memo created), using invented harbor notes; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/memos-carry-unfinished.mp4",
+  "/store-preview/mods/memos-carry-unfinished-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Memos 26.11.3",
+    href: "https://github.com/usememos/memos",
+    suffix:
+      " (MIT) with Carry unfinished mod, using invented harbor notes; trimmed static pauses and added the pointer overlay.",
+  });
+}
+
+/** A credit filed for one `?v=` version wins over the one for the file. */
+export const pictureCredit = (src: string) =>
+  credits.get(src) ?? credits.get(src.replace(/\?.*$/, ""));
 
 /** Whether a clip's license asks for a credit. Public domain and our own work don't. */
 export function needsCredit(src: string) {
-  const credit = credits.get(src.split("?")[0] ?? src);
+  const credit = pictureCredit(src);
   if (!credit) return false;
   return [credit, ...(credit.more ?? [])].some(
     ({ prefix, maker, suffix = "" }) =>
-      /\b(MIT|Apache|BSD|GPL|CC BY)\b/.test(prefix + maker + suffix),
+      /\b(MIT|Apache|BSD|A?GPL|MPL|CC BY)\b/.test(prefix + maker + suffix),
   );
 }

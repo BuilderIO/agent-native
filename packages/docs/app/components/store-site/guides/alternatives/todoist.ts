@@ -1,11 +1,21 @@
+import {
+  clipSlide,
+  superProductivityPriority,
+  superProductivityTasks,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
+  credits: [
+    {
+      text: "Super Productivity pictures: The tasks are made up. The still pictures show version 20.3.2.",
+    },
+  ],
   lead: "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can **Super Productivity** help you fit that call into a busy day, or would you rather share the project with someone in **Vikunja**?",
   overview:
-    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja is the one to pick if you share projects with other people. Both offer Todoist importers. **Stay with Todoist if you add tasks on your phone and expect them to be waiting on your computer.**",
+    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people. Both offer Todoist importers, though we haven’t moved a real account. Check dates, repeats and labels after the import.",
   original: {
     intro:
       "Todoist is a to-do list that turns a typed sentence into a task with a date.",
@@ -80,6 +90,8 @@ export const todoistAlternatives: AlternativesGuide = {
       intro:
         "Super Productivity is a free task list with a timer on every task and a plan for each day.",
       slides: [
+        clipSlide(superProductivityTasks),
+        clipSlide(superProductivityPriority),
         {
           src: "/store-preview/apps/super-productivity.webp",
           alt: "Today’s tasks in Super Productivity, each with a project and a time estimate, and the estimate for the whole day above them",
@@ -184,7 +196,7 @@ export const todoistAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Vikunja is closer to a small project board than a pocket to-do list. You open a project in your browser and look at the same tasks as a list, cards, a table or bars on a timeline. It runs on a server, either yours or one its makers look after for a monthly fee.",
+          "Vikunja is closer to a small project board than a pocket to-do list. You open a project in your browser. It runs on a server, either yours or one its makers look after for a monthly fee.",
         good: [
           "**You can share a project by link.** Guests don’t need an account. To assign tasks to teammates on Vikunja’s hosted service, choose a Family or Organization plan.",
           "**You can still type tasks the way you talk.** We typed “every 2 weeks” in one task and “next monday at 10:00” in another. Vikunja set the repeat on the first and the date and time on the second, and picked up the labels and the one priority we typed.",
@@ -212,7 +224,7 @@ export const todoistAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can Vikunja import my Todoist account?",
-            a: "Yes, but on your own server the Todoist option starts switched off. Whoever runs the server has to turn it on using a key from Todoist’s developer site. Vikunja’s guide also lists CSV imports. In a two-row CSV we made in Todoist’s layout, Vikunja’s own column choices would have given two untitled tasks without dates, so check the columns before importing. After we set the title and due date columns in Vikunja, both names and the plain date arrived, a label written as @Rooms stayed in the title, and “every Friday” arrived with no date, no repeat and no warning.",
+            a: "Yes, but on your own server the Todoist option starts switched off. Whoever runs the server has to turn it on using a key from Todoist’s developer site. Vikunja’s guide also lists CSV imports. With a two-row CSV in Todoist’s layout, Vikunja’s own column choices would have given two untitled tasks without dates, so set the title and due-date columns first. With them set, both names and the plain date actually arrived, a label written as @Rooms stayed in the title, and “every Friday” arrived with no date, no repeat and no warning.",
             sources: [
               ["Vikunja’s guide", "https://vikunja.io/docs/config-options/"],
               ["Vikunja’s guide", "https://vikunja.io/help/import-and-export/"],
@@ -235,6 +247,37 @@ export const todoistAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can I bring my Todoist projects and tasks?",
+    table: {
+      takeaway:
+        "Import, then check dates, repeats and labels before you rely on the list.",
+      columns: ["Todoist import", "CSV import", "What to expect"],
+      rows: [
+        {
+          app: "Super Productivity",
+          cells: [
+            { status: "partial", text: "Importer offered" },
+            { status: "missing", text: "Can’t read CSV files" },
+            "Its guide says open tasks, labels and due dates come across. Sections, reminders and attached files stay behind.",
+          ],
+        },
+        {
+          app: "Vikunja",
+          cells: [
+            { status: "partial", text: "Importer offered" },
+            { status: "partial", text: "Columns decide the result" },
+            "On your own server the Todoist option starts switched off. Vikunja’s own CSV column choices would have given untitled tasks without dates.",
+          ],
+        },
+      ],
+    },
+    body: "**Move one project first and compare it with the original.** We haven’t moved a real Todoist account into either app. Our CSV test in Vikunja used two rows we made ourselves, and a task due “every Friday” lost its date and its repeat without a warning.",
+    evidence: {
+      label: "Vikunja’s guide to import and export",
+      href: "https://vikunja.io/help/import-and-export/",
     },
   },
   outside: [

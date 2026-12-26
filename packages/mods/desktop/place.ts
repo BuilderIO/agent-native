@@ -1,18 +1,16 @@
-// Git takes a mod out at the first place that looks right. After a person moved or copied
-// code, that can be their own. So a file they edited only changes where a whole block of code
-// still reads exactly as the mod left it, and nothing else in the file reads the same. In
-// every other case nothing changes.
+import * as NodeModule from "node:module";
 
+// Compare the proposed edit with the same edit on a known file. Git can
+// reverse a patch perfectly even when it found a different copy.
 type Repo = { indexed(args: string[], input?: string): Promise<string> };
 type Lines = readonly string[];
 
-/** What one change does to a file: its content before and after, and to which whole blocks. */
+/** What one change does to a file: its content before and after, and where to apply each edit. */
 export type FileChange = {
   path: string;
   before?: string;
   after?: string;
-  /** Missing when a change isn't inside clear blocks. Then only the whole file counts. */
-  blocks?: { before: string[]; after: string[] }[];
+  edits?: Edit[];
 };
 
 /** The message for a change that was refused because of an uncertain place. */
@@ -47,344 +45,248 @@ async function fileId(repo: Repo, tree: string, path: string) {
 const textOf = (repo: Repo, id: string) =>
   repo.indexed(["cat-file", "blob", id.split(" ")[2] ?? ""]);
 
-// Languages where a line that isn't indented starts or ends a block. In others, such as
-// Markdown, HTML and Python, nothing marks the end of one.
-const hasBlocks = /\.(?:[cm]?[jt]sx?|rs|s?css|less|go|swift|kt|java)$/;
-const isOuter = (line: string) => /^\S/.test(line);
-const closes = (line: string) => /^[)\]}]/.test(line);
-const opens = (line: string) => /(?:[([{]|=>)\s*$/.test(line);
-const isImport = (line: string) =>
-  /^(?:import\b.*["'][^"']+["'];?|export (?:\*|\{.*\}).* from ["'][^"']+["'];?|(?:pub(?:\([\w: ]+\))? )?(?:use [^{}]*(?:\{[^{}]*\})?|mod \w+);)$/.test(
-    line,
-  );
+type Edit = {
+  removed: string[];
+  inserted: string[];
+  parents: { line: string; count: number }[];
+  above: string[];
+  below: string[];
+  neighbours: number[];
+  copies?: number;
+  // Only kept while comparing. Never persisted in a mod receipt.
+  lines?: Lines;
+};
 
-/** A statement on one line of its own. */
-const isStatement = (line: string) =>
-  isOuter(line) && !closes(line) && /^[\w@#].*;\s*$/.test(line);
+const indent = (line: string) => line.length - line.trimStart().length;
 
-/**
- * Which lines start outside every bracket, comment and text, so code there is really code.
- * After something this can't read, no line counts.
- */
-function outerLines(path: string, text: string) {
-  const rust = path.endsWith(".rs");
-  const css = /css$|less$/.test(path);
-  const script = /\.[cm]?[jt]sx?$/.test(path);
-  const outer = [true];
-  // What is open: brackets, and "`" for a template around the code in its ${}.
-  const open: string[] = [];
-  let at = 0;
-  let code = "";
-  const skip = (to: number) => {
-    const end = to < 0 ? text.length : to;
-    for (; at < end; at++) if (text[at] === "\n") outer.push(false);
-    return to >= 0;
-  };
-  const template = () => {
-    while (at < text.length) {
-      if (text[at] === "\\" && text[at + 1] !== "\n") at += 2;
-      else if (text[at] === "`") return void at++;
-      else if (script && text.startsWith("${", at)) {
-        at += 2;
-        return void open.push("`");
-      } else skip(at + 1);
-    }
-    open.push("");
-  };
-  while (at < text.length) {
-    const char = text[at] ?? "";
-    const next = text[at + 1];
-    if (char === "\n") {
-      outer.push(!open.length);
-      at++;
-      continue;
-    }
-    if (/\s/.test(char)) {
-      at++;
-      continue;
-    }
-    if (char === "/" && next === "*") {
-      let end = text.indexOf("*/", at + 2);
-      // Rust comments can hold others.
-      for (let from = at + 2; rust && end >= 0; ) {
-        const inner = text.slice(from, end).indexOf("/*");
-        if (inner < 0) break;
-        from += inner + 2;
-        end = text.indexOf("*/", end + 2);
-      }
-      if (!skip(end < 0 ? end : end + 2)) open.push("");
-      continue;
-    }
-    if (char === "/" && next === "/" && !css) {
-      const end = text.indexOf("\n", at);
-      at = end < 0 ? text.length : end;
-      continue;
-    }
-    const raw = rust && /^b?r(#*)"/.exec(text.slice(at, at + 20));
-    if (raw && !/\w/.test(text[at - 1] ?? "")) {
-      const end = text.indexOf('"' + raw[1], at + raw[0].length);
-      if (!skip(end < 0 ? end : end + 1 + (raw[1]?.length ?? 0))) open.push("");
-      code = '"';
-      continue;
-    }
-    if (text.startsWith('"""', at)) {
-      const end = text.indexOf('"""', at + 3);
-      if (!skip(end < 0 ? end : end + 3)) open.push("");
-      code = '"';
-      continue;
-    }
-    if (char === "`" && !rust && !css) {
-      at++;
-      template();
-      code = '"';
-      continue;
-    }
-    if (char === '"' || char === "'") {
-      let end = at + 1;
-      while (end < text.length && text[end] !== char) {
-        if (text[end] === "\n" && !(rust && char === '"')) break;
-        end += text[end] === "\\" ? 2 : 1;
-      }
-      const closed = text[end] === char;
-      // In Rust, 'a is a lifetime unless one character and a quote follow.
-      const quoted =
-        rust && char === "'"
-          ? /^'(?:\\.[^']*|[^\\'\n]{1,2})'/.exec(text.slice(at, at + 14))?.[0]
-              .length
-          : closed && end + 1 - at;
-      if (quoted) skip(at + quoted);
-      else if (rust && char === '"') {
-        skip(-1);
-        open.push("");
-      } else at++;
-      code = '"';
-      continue;
-    }
-    if (char === "/" && script && /[(,=:[!&|?{};\n>]|^$/.test(code)) {
-      const found = /^\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\[\n])+\//.exec(
-        text.slice(at, at + 2000),
-      );
-      if (found) {
-        at += found[0].length;
-        code = '"';
-        continue;
-      }
-    }
-    if (/[([{]/.test(char)) open.push(char);
-    else if (/[)\]}]/.test(char)) {
-      const from = open.pop();
-      if (char === "}" && from === "`") {
-        at++;
-        template();
-        code = '"';
-        continue;
-      }
-      // Something was read wrong. Stop trusting the rest.
-      if (from !== { ")": "(", "]": "[", "}": "{" }[char]) open.push("", "");
-    }
-    code = char;
-    at++;
-  }
-  return outer;
-}
-
-/** Where the block that starts at this line ends, if it is a clear one. */
-function blockEnd(lines: Lines, start: number) {
-  const first = lines[start] ?? "";
-  if (isStatement(first)) return start + 1;
-  if (!isOuter(first) || closes(first) || !opens(first) || !/\w/.test(first))
-    return;
-  for (let at = start + 1; at < lines.length; at++) {
-    const line = lines[at] ?? "";
-    if (!isOuter(line)) continue;
-    if (!closes(line)) return;
-    if (!opens(line)) return at + 1;
-  }
-  return;
-}
-
-/** The outermost block that holds all of these lines. */
-function blockAround(lines: Lines, at: number, end: number) {
-  let start = at === end ? at - 1 : at;
-  while (start >= 0) {
-    const line = lines[start] ?? "";
-    if (isOuter(line) && !closes(line)) break;
-    start--;
-  }
-  const stop = start < 0 ? undefined : blockEnd(lines, start);
-  if (stop === undefined || end > stop || (at === end && at >= stop)) return;
-  return { start, stop };
-}
-
-/** The imports and whole blocks these lines are made of, if they are nothing else. */
-function partsOf(lines: Lines) {
-  const parts: Lines[] = [];
-  for (let at = 0; at < lines.length; ) {
-    const line = lines[at] ?? "";
-    if (!line.trim() || /^(?:\/\/|#\[.*\]$)/.test(line)) at++;
-    else if (line.startsWith("/*")) {
-      while (at < lines.length && !lines[at]?.includes("*/")) at++;
-      if (at++ === lines.length) return;
-    } else {
-      const end = isImport(line) ? at + 1 : blockEnd(lines, at);
-      if (end === undefined) return;
-      parts.push(lines.slice(at, end));
-      at = end;
-    }
-  }
-  return parts.length ? parts : undefined;
-}
-
-/** The whole blocks one change of a file touches. Undefined when some of it isn't in one. */
-function blocksOf(
-  path: string,
-  before: string,
-  after: string,
-  edits: string,
-  draft: boolean,
+// Follow decreasing indentation, without interpreting punctuation, quotes,
+// comments or file extensions. Count a nested line within its parent, so
+// another function using the same call doesn't count as a copy.
+function context(
+  lines: Lines,
+  start: number,
+  stop: number,
+  inserted: string[],
+  comparing: boolean,
+  original?: ReadonlySet<string>,
 ) {
-  if (!hasBlocks.test(path)) return;
-  const from = before.split("\n");
-  const to = after.split("\n");
-  const outside = outerLines(path, before);
-  // An unindented statement inside a function is still part of that function.
-  // Use nesting for its boundary, but match the original bytes below.
-  const boundaries = draft
-    ? from.map((line, i) => (!outside[i] && !closes(line) ? " " + line : line))
-    : from;
-  const ranges: { start: number; stop: number; at: number; end: number }[] = [];
-  for (const [, a, aCount = "1", b, bCount = "1"] of edits.matchAll(
-    /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gm,
-  )) {
-    let start = Number(a) - (aCount === "0" ? 0 : 1);
-    let at = Number(b) - (bCount === "0" ? 0 : 1);
-    let stop = start + Number(aCount);
-    let end = at + Number(bCount);
-    // An import that comes in needs one beside it to find its place by.
-    if (start === stop && start > 0 && isImport(from[start - 1] ?? "")) {
-      start--;
-      at--;
-    }
-    const alone =
-      outside[start] &&
-      partsOf(from.slice(start, stop)) &&
-      (at === end || partsOf(to.slice(at, end)));
-    if (!alone) {
-      const block = blockAround(boundaries, start, stop);
-      if (!block || !outside[block.start]) return;
-      at -= start - block.start;
-      end += block.stop - stop;
-      ({ start, stop } = block);
-    }
-    const last = ranges.at(-1);
-    if (last && start < last.stop) {
-      // Another edit in the same block. The later one knows where the block ends now.
-      last.stop = Math.max(last.stop, stop);
-      last.end = end;
-    } else ranges.push({ start, stop, at, end });
+  const removed = lines.slice(start, stop);
+  const first = (removed.length ? removed : inserted).find((line) =>
+    line.trim(),
+  );
+  let depth = first ? indent(first) : 0;
+  const ancestors: number[] = [];
+  for (let i = start - 1; i >= 0 && depth; i--) {
+    const line = lines[i] ?? "";
+    if (!line.trim() || indent(line) >= depth) continue;
+    // A new line above an existing block is not its enclosing declaration.
+    if (original && !original.has(line)) continue;
+    ancestors.push(i);
+    depth = indent(line);
   }
-  return ranges.map(({ start, stop, at, end }) => ({
-    before: from.slice(start, stop),
-    after: to.slice(at, end),
-  }));
+  let left = 0;
+  let right = lines.length;
+  const parents = ancestors.reverse().map((index) => {
+    const line = lines[index] ?? "";
+    let count = 0;
+    for (let i = left; i < right; i++)
+      if (lines[i]?.trim() === line.trim()) count++;
+    left = index + 1;
+    for (let i = left; i < right; i++) {
+      const next = lines[i];
+      if (next?.trim() && indent(next) <= indent(line)) {
+        right = i;
+        break;
+      }
+    }
+    return { line, count };
+  });
+  const outer = ancestors[0] ?? start;
+  // With no enclosing line, compare the nearest unchanged lines instead.
+  // A newly repeated neighbour makes an otherwise identical match ambiguous.
+  const neighbours = parents.length
+    ? []
+    : [lines[start - 1], lines[stop]].map((line) =>
+        line?.trim()
+          ? lines.reduce((n, current) => n + Number(current === line), 0)
+          : 0,
+      );
+  let copies = 0;
+  if (removed.length) {
+    for (let i = 0; i + removed.length <= lines.length; i++) {
+      if (
+        lines[i] === removed[0] &&
+        removed.every((line, j) => lines[i + j] === line)
+      )
+        copies++;
+    }
+  }
+  return {
+    copies,
+    ...(comparing ? { lines } : {}),
+    removed,
+    inserted,
+    parents,
+    neighbours,
+    above: lines.slice(
+      Math.max(parents.length ? outer : 0, start - (comparing ? 16 : 8)),
+      start,
+    ),
+    below: lines.slice(stop, stop + (comparing ? 11 : 3)),
+  };
 }
 
-/** What a change from one tree to another does, in a form that can be checked later. */
-export async function changesBetween(
+async function editsOf(
   repo: Repo,
   from: string,
   to: string,
-  context?: "draft",
+  path: string,
+  before: string,
+  after: string,
+  comparing = false,
+  original?: ReadonlySet<string>,
 ) {
+  // Retain the line terminators. Dropping a final newline is an edit too.
+  const fromLines = (await textOf(repo, before)).split(/(?<=\n)/);
+  const toLines = (await textOf(repo, after)).split(/(?<=\n)/);
+  const edits: Edit[] = [];
+  const patch = await diff(repo, from, to, "-U0", path);
+  for (const [, a, n = "1", b, m = "1"] of patch.matchAll(
+    /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gm,
+  )) {
+    let start = Number(a) - (n === "0" ? 0 : 1);
+    let at = Number(b) - (m === "0" ? 0 : 1);
+    // Git can put an identical closing line at either edge of a pure
+    // insertion or deletion. Compare the same rightmost equivalent range.
+    const lines = n === "0" ? toLines : fromLines;
+    const size = Number(n === "0" ? m : n);
+    let pos = n === "0" ? at : start;
+    if ((n === "0" || m === "0") && size) {
+      while (
+        pos + size < lines.length &&
+        lines[pos] === lines[pos + size] &&
+        fromLines[start] === toLines[at]
+      ) {
+        pos++;
+        start++;
+        at++;
+      }
+    }
+    edits.push(
+      context(
+        fromLines,
+        start,
+        start + Number(n),
+        toLines.slice(at, at + Number(m)),
+        comparing,
+        original,
+      ),
+    );
+  }
+  return edits;
+}
+
+const equal = (a: Lines, b: Lines) =>
+  a.length === b.length && a.every((line, i) => line === b[i]);
+
+function inOrder(expected: Lines, actual: Lines) {
+  let at = 0;
+  for (const line of actual) if (line === expected[at]) at++;
+  return at === expected.length;
+}
+
+function samePlace(expected: Edit, actual: Edit) {
+  if (
+    !equal(expected.removed, actual.removed) ||
+    !equal(expected.inserted, actual.inserted)
+  )
+    return false;
+  if (
+    expected.parents.length !== actual.parents.length ||
+    expected.parents.some(({ line, count }, i) => {
+      const parent = actual.parents[i];
+      if (!parent) return true;
+      if (parent.line === line) return parent.count > count;
+      // A rename is possible only when the previous enclosing line is gone.
+      return (
+        actual.lines?.some((entry) => entry.trim() === line.trim()) ?? true
+      );
+    })
+  )
+    return false;
+  if (
+    expected.neighbours.some(
+      (count, i) => count > 0 && (actual.neighbours[i] ?? 0) > count,
+    )
+  )
+    return false;
+  // Extra lines near a unique edit are harmless. At top level we still
+  // need the unchanged context on either side, in its original order.
+  if (
+    expected.removed.length &&
+    actual.copies !== undefined &&
+    expected.copies !== undefined &&
+    actual.copies <= expected.copies
+  )
+    return (
+      expected.parents.length > 0 ||
+      (inOrder(expected.above, actual.above) &&
+        inOrder(expected.below, actual.below))
+    );
+  if (
+    !expected.removed.length &&
+    inOrder(expected.above, actual.above) &&
+    inOrder(expected.below, actual.below)
+  )
+    return true;
+  // Outside an indented region the unchanged neighbours locate the edit.
+  // Extra lines before or after the file don't change those neighbours.
+  if (expected.above.length) {
+    const above = actual.above.slice(-expected.above.length);
+    if (!equal(expected.above, above)) {
+      // Independent insertions can shift a short file's earlier lines, but
+      // they must not replace or reorder the immediate context.
+      if (
+        expected.parents.length ||
+        !equal(expected.above.slice(-3), actual.above.slice(-3))
+      )
+        return false;
+      if (!inOrder(expected.above, actual.above)) return false;
+    }
+  }
+  return equal(expected.below, actual.below.slice(0, expected.below.length));
+}
+
+export async function changesBetween(repo: Repo, from: string, to: string) {
   const changes: FileChange[] = [];
   for (const path of await changedPaths(repo, from, to)) {
     const before = await fileId(repo, from, path);
     const after = await fileId(repo, to, path);
-    const blocks =
+    const edits =
       before && after && before.split(" ")[0] === after.split(" ")[0]
-        ? blocksOf(
-            path,
-            await textOf(repo, before),
-            await textOf(repo, after),
-            await diff(repo, from, to, "-U0", path),
-            context === "draft",
-          )
+        ? await editsOf(repo, from, to, path, before, after)
         : undefined;
     changes.push({
       path,
       ...(before ? { before } : {}),
       ...(after ? { after } : {}),
-      ...(blocks?.length ? { blocks } : {}),
+      ...(edits?.length ? { edits } : {}),
     });
   }
   return changes;
 }
 
-/** A line without its indentation or the marks of a comment around it. */
-const bare = (line: string) =>
-  line.replace(/^\s*(?:(?:\/\/+[!/]?|\/?\*+|#)\s*)?/, "").trimEnd();
-
-/** How often these lines are in the text, also as a part of a comment, a text or a function. */
-function copiesOf(lines: Lines, wanted: Lines) {
-  const last = wanted.length - 1;
-  const text = wanted.map(bare);
-  return lines.filter((_, at) =>
-    text.every((part, i) => {
-      const line = lines[at + i];
-      if (line === undefined) return false;
-      if (i > 0 && i < last) return line === part;
-      if (!last) return line.includes(part);
-      return i ? line.startsWith(part) : line.endsWith(part);
-    }),
-  ).length;
-}
-
-/** The text with every block replaced, if each one is there exactly once, as code. */
-function withBlocks(
-  path: string,
-  text: string,
-  blocks: NonNullable<FileChange["blocks"]>,
-) {
-  const lines = text.split("\n");
-  const outside = outerLines(path, text);
-  const everywhere = lines.map(bare);
-  const found: { at: number; stop: number; after: Lines }[] = [];
-  for (const { before, after } of blocks) {
-    const at = lines.findIndex((_, i) =>
-      before.every((line, n) => lines[i + n] === line),
-    );
-    if (at < 0 || !outside[at]) return;
-    if (
-      (partsOf(before) ?? [before]).some((p) => copiesOf(everywhere, p) !== 1)
-    )
-      return;
-    found.push({ at, stop: at + before.length, after });
-  }
-  found.sort((a, b) => a.at - b.at);
-  const result: Lines[] = [];
-  let from = 0;
-  for (const { at, stop, after } of found) {
-    if (at < from) return;
-    result.push(lines.slice(from, at), after);
-    from = stop;
-  }
-  return [...result, lines.slice(from)].flat().join("\n");
-}
-
-/**
- * Whether going from `from` to `to` does exactly these changes, and nothing to lines that
- * can be a person's own. A file that is the same in both trees of an `unedited` pair has no
- * edits of theirs.
- */
 export async function doesOnly(
   repo: Repo,
   from: string,
   to: string,
   changes: readonly FileChange[],
-  unedited: readonly (readonly [string, string])[] = [],
+  unedited?: string | readonly (readonly [string, string])[],
 ) {
+  const pairs: readonly (readonly [string, string])[] =
+    typeof unedited === "string" ? [[from, unedited]] : (unedited ?? []);
   const isUnedited = async (path: string) => {
-    for (const [one, two] of unedited)
+    for (const [one, two] of pairs)
       if ((await fileId(repo, one, path)) === (await fileId(repo, two, path)))
         return true;
     return false;
@@ -395,16 +297,226 @@ export async function doesOnly(
     if (await isUnedited(path)) continue;
     const now = await fileId(repo, from, path);
     const next = await fileId(repo, to, path);
-    const change = changes.find((item) => item.path === path);
+    const change = changes.find((c) => c.path === path);
     if (!change) return false;
-    const { before, after, blocks } = change;
-    if (now === before && next === after) continue;
-    if (!blocks || !now || !next || now.split(" ")[0] !== next.split(" ")[0])
+    if (now === change.before && next === change.after) continue;
+    const expected = change.edits;
+    if (!expected || !now || !next || now.split(" ")[0] !== next.split(" ")[0])
       return false;
-    const expected = withBlocks(path, await textOf(repo, now), blocks);
-    if (expected !== (await textOf(repo, next))) return false;
+    const matches = (edits: Edit[]) =>
+      edits.length === expected.length &&
+      edits.every((edit, i) => {
+        const prior = expected[i];
+        return prior && samePlace(prior, edit);
+      });
+    if (matches(await editsOf(repo, from, to, path, now, next, true))) continue;
+    if (!change.before) return false;
+    const original = new Set(
+      (await textOf(repo, change.before)).split(/(?<=\n)/),
+    );
+    if (
+      !matches(await editsOf(repo, from, to, path, now, next, true, original))
+    )
+      return false;
   }
   return true;
+}
+
+// A no-op can mean the draft already has the requested change. A moved
+// contribution, however, must not survive a successful removal.
+export async function alreadyApplied(
+  repo: Repo,
+  saved: string,
+  target: string,
+  draft: string,
+) {
+  for (const change of await changesBetween(repo, saved, target)) {
+    const kept = await fileId(repo, draft, change.path);
+    if (kept === change.after) continue;
+    if (!change.edits || !kept || !change.after) return false;
+    const lines = async (id: string) =>
+      new Set((await textOf(repo, id)).split("\n").map((line) => line.trim()));
+    const wanted = await lines(change.after);
+    const actual = await lines(kept);
+    for (const { removed } of change.edits)
+      if (
+        removed.some(
+          (line) =>
+            line.trim() && !wanted.has(line.trim()) && actual.has(line.trim()),
+        )
+      )
+        return false;
+  }
+  return true;
+}
+
+// Node's default strip mode works across CLI and Electron versions. It can
+// reject valid, non-erasable TypeScript, so only count explicit syntax errors.
+function syntaxOf(path: string, text: string): "valid" | "broken" | "unknown" {
+  const json = path.endsWith(".json");
+  try {
+    if (json) JSON.parse(text);
+    else NodeModule.stripTypeScriptTypes(text);
+    return "valid";
+  } catch (error) {
+    const code =
+      error instanceof Error && "code" in error ? error.code : undefined;
+    if (
+      (json && error instanceof SyntaxError) ||
+      code === "ERR_INVALID_TYPESCRIPT_SYNTAX"
+    )
+      return "broken";
+    // Parser errors can contain private source lines. Report only the category.
+    console.warn(
+      "Mod syntax check inconclusive:",
+      code === "ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX"
+        ? "unsupported TypeScript syntax"
+        : "parser unavailable or incompatible",
+    );
+    return "unknown";
+  }
+}
+
+export async function preservesSyntax(
+  repo: Repo,
+  before: string,
+  after: string,
+) {
+  for (const path of await changedPaths(repo, before, after)) {
+    if (!/\.(?:[cm]?[jt]s|json)$/.test(path)) continue;
+    const next = await fileId(repo, after, path);
+    if (!next || !next.includes(" blob ")) continue;
+    if (syntaxOf(path, await textOf(repo, next)) !== "broken") continue;
+    const prior = await fileId(repo, before, path);
+    if (prior && syntaxOf(path, await textOf(repo, prior)) === "valid")
+      return false;
+  }
+  return true;
+}
+
+// Git can reject even adjacent edits. For small independent changes, project
+// both sets of ranges onto their common input. Do not guess where a repeated
+// block came from, or place a personal edit inside a removed range.
+export async function separateLines(
+  repo: Repo & { tree(): Promise<string> },
+  installed: string,
+  current: string,
+  target: string,
+) {
+  const ranges = async (path: string, tree: string) =>
+    [
+      ...(
+        await diff(repo, installed, tree, "-U0 --no-indent-heuristic", path)
+      ).matchAll(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gm),
+    ].map(([, a, n = "1", b, m = "1"]) => ({
+      start: Number(a) - Number(n !== "0"),
+      size: Number(n),
+      at: Number(b) - Number(m !== "0"),
+      count: Number(m),
+    }));
+  await repo.indexed(["read-tree", current]);
+  for (const path of await changedPaths(repo, installed, target)) {
+    const old = await fileId(repo, installed, path);
+    const now = await fileId(repo, current, path);
+    const next = await fileId(repo, target, path);
+    if (
+      !old ||
+      !now ||
+      !next ||
+      !old.startsWith("100644 ") ||
+      !now.startsWith("100644 ") ||
+      !next.startsWith("100644 ")
+    )
+      return;
+    const read = async (id: string) =>
+      (await textOf(repo, id)).split(/(?<=\n)/);
+    const original = await read(old);
+    let source = await read(now);
+    const result = await read(next);
+    const mine = await ranges(path, current);
+    const incoming = await ranges(path, target);
+    if (
+      !incoming.length ||
+      original
+        .concat(source, result)
+        .some((line) => line.includes("\0") || line.includes("\uFFFD"))
+    )
+      return;
+    // Only the lines being removed and the surrounding anchors need to
+    // distinguish this contribution. Common lines elsewhere may be repeated.
+    const known = new Set(
+      incoming.flatMap(({ start, size }) =>
+        original
+          .slice(Math.max(0, start - 1), start + size + 1)
+          .map((line) => line.trim()),
+      ),
+    );
+    // A moved line has two possible origins. Never treat it as an
+    // independent insertion simply because it moved across the mod.
+    for (const edit of mine)
+      if (edit.size) known.add(original[edit.start]?.trim() ?? "");
+    for (const edit of mine) {
+      if (
+        edit.size > 1 ||
+        edit.count > 1 ||
+        (edit.count && known.has(source[edit.at]?.trim() ?? ""))
+      )
+        return;
+    }
+    for (const change of incoming.reverse()) {
+      let start = change.start;
+      const inside: string[] = [];
+      for (const edit of mine) {
+        const touches =
+          edit.start + edit.size === change.start ||
+          edit.start === change.start + change.size;
+        // A line at the edge of a replacement can belong on either side
+        // of the restored text. Repeated boundary lines can also slide.
+        if (
+          touches &&
+          ((change.count && !edit.size) ||
+            (mine.length > 1 && !edit.size) ||
+            original[edit.start - 1] === original[edit.start] ||
+            original[edit.start] === original[edit.start + 1])
+        )
+          return;
+        if (edit.start + edit.size <= change.start)
+          start += edit.count - edit.size;
+        else if (edit.start < change.start + change.size) {
+          if (edit.size || change.count) return;
+          inside.push(...source.slice(edit.at, edit.at + edit.count));
+        }
+      }
+      if (
+        !equal(
+          source
+            .slice(start, start + change.size + inside.length)
+            .filter((line) => !inside.includes(line)),
+          original.slice(change.start, change.start + change.size),
+        )
+      )
+        return;
+      source = source
+        .slice(0, start)
+        .concat(
+          result.slice(change.at, change.at + change.count),
+          inside,
+          source.slice(start + change.size + inside.length),
+        );
+    }
+    const blob = (
+      await repo.indexed(["hash-object", "-w", "--stdin"], source.join(""))
+    ).trim();
+    await repo.indexed([
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "100644",
+      blob,
+      path,
+    ]);
+  }
+  return repo.tree();
 }
 
 /** Whether a patch was made from exactly these files, so its lines can't be anywhere else. */
@@ -419,7 +531,7 @@ export async function madeFrom(repo: Repo, tree: string, patch: string) {
     const now = (await fileId(repo, tree, path))?.split(" ")[2];
     const same = now
       ? id && now.startsWith(id)
-      : /^new file mode /m.test(part) && !/[^0]/.test(id ?? "");
+      : /^new file mode /m.test(part) && Boolean(id) && !/[^0]/.test(id);
     if (!same) return false;
   }
   return true;

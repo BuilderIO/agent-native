@@ -10,11 +10,22 @@ export const lightroom: GuideData = {
         id: "open-raw-photos",
         name: "Open RAW photos from your camera",
         values: ["verified", "partial", "verified"],
-        note: "In the web edition, version 0.23.0, we edited one RAW photo at a time from nine Canon, Nikon, Sony and Fujifilm cameras. All five photos up to 42 megapixels exported at full size individually. The web edition crashed in 6 of 8 batch exports that included a 42-megapixel RAW photo and every time we exported a single RAW photo of 45 megapixels or more. Our edits were still there when we opened it again. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. Its makers say LightCraft handles most Canon, Nikon, Sony, Fujifilm and Panasonic files. Compressed Olympus and OM System files, Nikon's High Efficiency files and uncompressed files from a few Nikons open only as the JPEG preview saved inside, so you can't edit the full RAW. darktable's makers say it supports most modern cameras. All 20 RAW photos we tried in it opened, from Canon, Nikon, Sony and Fujifilm cameras. Check yours on the makers’ list before you move a shoot.",
+        note: "In LightCraft's web edition, version 0.23.0, all five individual photos up to 42 megapixels exported at full size. Batch exports with a 42-megapixel RAW photo crashed in 6 of 8 tries, and every export of a single RAW photo of 45 megapixels or more crashed. Edits were still there on reopening. LightCraft's Mac app, version 0.23.0, opened our Canon RAW photos. Its makers say LightCraft handles most Canon, Nikon, Sony, Fujifilm and Panasonic files; compressed Olympus and OM System files, Nikon's High Efficiency files and uncompressed files from a few Nikons open only as the JPEG preview saved inside, so you can't edit the full RAW. darktable's makers say it supports most modern cameras, and all 20 RAW photos tried in it opened, from Canon, Nikon, Sony and Fujifilm cameras. Check yours on the makers' list before you move a shoot.",
         sources: [
           "https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/raw-parity.md",
           "https://docs.darktable.org/usermanual/5.8/en/overview/supported-file-formats/",
+        ],
+      },
+      {
+        id: "import-photos",
+        name: "Import photos from a folder or memory card",
+        values: ["verified", "verified", "verified"],
+        note: "All three desktop apps can bring in a shoot from a folder or card. LightCraft and darktable can also catalog files where they are on disk. We haven’t checked this in LightCraft’s web edition, the one Get installs.",
+        sources: [
+          "https://helpx.adobe.com/lightroom/desktop/add-import-and-capture-photos/add-photos.html",
+          "https://github.com/storytold/lightcraft/blob/cc863a3bbc2bb9f8e79f25f10393299d09614f2d/docs/user/guides/import-photos.md",
+          "https://docs.darktable.org/usermanual/5.8/en/module-reference/utility-modules/lighttable/import/",
         ],
       },
       {
@@ -33,7 +44,7 @@ export const lightroom: GuideData = {
         id: "white-balance",
         name: "Fix white balance",
         values: ["verified", "partial", "verified"],
-        note: "In Lightroom and LightCraft, you can change the temperature and tint, or pick a neutral point with the eyedropper. We tried the Temp slider in web edition 0.22.0, but not in 0.23.0. darktable has sliders for both, plus presets.",
+        note: "In Lightroom and LightCraft, you can change the temperature and tint, or pick a neutral point with the eyedropper. The Temp slider was tried in the 0.22.0 web edition, not 0.23.0. darktable has sliders for both, plus presets.",
         sources: [
           "https://www.agent-native.com/store-preview/guides/lightroom/edit-lightroom.webp",
           "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md?plain=1#L200",
@@ -44,7 +55,7 @@ export const lightroom: GuideData = {
         id: "hand-drawn-masks",
         name: "Brighten or darken one area by hand",
         values: ["verified", "verified", "verified"],
-        note: "Adobe Lightroom and LightCraft both have a brush, a straight gradient for skies and a round one for faces or light. We tried the straight gradient in both of their Mac apps and in LightCraft's web edition. darktable has a brush, circles, ellipses, free shapes and gradients.",
+        note: "Adobe Lightroom and LightCraft both have a brush, a straight gradient for skies and a round one for faces or light. A straight gradient was tried in both Mac apps and LightCraft's web edition. darktable has a brush, circles, ellipses, free shapes and gradients.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/edit-photos/masking.html",
           "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
@@ -78,7 +89,7 @@ export const lightroom: GuideData = {
         id: "export-photo",
         name: "Export a finished photo",
         values: ["verified", "partial", "verified"],
-        note: "In Lightroom and LightCraft, you can save an edited photo as a JPEG and choose its size and quality. LightCraft’s web edition, version 0.23.0, exported five RAW photos of up to 42 megapixels at full size, one at a time. The web edition crashed in 6 of 8 batch exports that included a 42-megapixel RAW photo and every time we exported a single RAW photo of 45 megapixels or more. darktable lets you choose the size and quality too.",
+        note: "In Lightroom and LightCraft, you can save an edited photo as a JPEG and choose its size and quality. LightCraft's web edition, version 0.23.0, exported five RAW photos of up to 42 megapixels at full size, one at a time; batch exports including a 42-megapixel RAW photo crashed in 6 of 8 tries, and every export of a single RAW photo of 45 megapixels or more crashed. darktable lets you choose the size and quality too.",
         sources: [
           "https://www.agent-native.com/store-preview/guides/lightroom/export-lightroom.webp",
           "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md?plain=1#L402",
@@ -89,7 +100,7 @@ export const lightroom: GuideData = {
         id: "ratings-and-flags",
         name: "Star ratings and flags",
         values: ["verified", "verified", "verified"],
-        note: "Rate your favorites and reject the misses in any of the three. We tried this in Lightroom and LightCraft for Mac, where some shortcut keys differ. darktable gives each photo zero to five stars and a reject mark, and you can filter the library by rating.",
+        note: "Rate your favorites and reject the misses in any of the three. Some shortcut keys differ between Lightroom and LightCraft for Mac. darktable gives each photo zero to five stars and a reject mark, and you can filter the library by rating.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html",
           "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
@@ -132,6 +143,17 @@ export const lightroom: GuideData = {
         ],
       },
       {
+        id: "find-by-date-or-keyword",
+        name: "Find photos by date or keyword",
+        values: ["verified", "verified", "verified"],
+        note: "All three desktop apps can narrow the library to a date or a keyword. Lightroom and darktable also let you filter by camera model. LightCraft’s desktop library has Keywords and By Date views. We haven’t checked this in its web edition, the one Get installs.",
+        sources: [
+          "https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html",
+          "https://github.com/storytold/lightcraft/blob/cc863a3bbc2bb9f8e79f25f10393299d09614f2d/docs/library-shortcuts.md?plain=1#L114",
+          "https://docs.darktable.org/usermanual/5.8/en/module-reference/utility-modules/shared/collections/",
+        ],
+      },
+      {
         id: "clean-up-noise",
         name: "Rescue very grainy photos",
         values: ["verified", "partial", "verified"],
@@ -157,7 +179,7 @@ export const lightroom: GuideData = {
         id: "select-sky-or-subject",
         name: "Select the sky or subject in one click",
         values: ["verified", "partial", "partial"],
-        note: "For most photos, LightCraft's Sky and Subject buttons follow simple rules instead of using an AI model. When we tried its web edition on a lake photo, the sky selection took in the mountains too. Its desktop app can also select what you click or describe, but you have to get and set up a large AI model yourself first. darktable has a click-to-select AI object mask: click the sky or the subject and the model outlines it. There are no one-click Sky or Subject buttons, and the AI features are off until you turn them on and download a model.",
+        note: "For most photos, LightCraft's Sky and Subject buttons follow simple rules instead of using an AI model. On a lake photo in the web edition, its sky selection took in the mountains too. Its desktop app can also select what you click or describe, but you have to get and set up a large AI model yourself first. darktable has a click-to-select AI object mask: click the sky or the subject and the model outlines it. There are no one-click Sky or Subject buttons, and the AI features are off until you turn them on and download a model.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/edit-photos/masking.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L302",
@@ -321,7 +343,7 @@ export const lightroom: GuideData = {
     ],
   },
   gridIntro:
-    "All three cover the everyday jobs on one computer: ratings, albums, comparing shots, hand-drawn masks and copying edits across a shoot. **Lightroom pulls ahead when you edit on a phone, share albums online or want it to pick out a person's hair or skin.** LightCraft and darktable work without an account and both run on Linux. darktable is the steadier long-running app of the two free ones, and the steeper one to learn.",
+    "All three cover the everyday jobs on one computer: ratings, albums, comparing shots, hand-drawn masks and copying edits across a shoot. **Lightroom pulls ahead when you edit on a phone, share albums online or want it to pick out a person's hair or skin.** LightCraft and darktable work without an account and both run on Linux. darktable is the steadier long-running app of the two free ones, and the steeper one to learn. LightCraft’s features grade is for its desktop app. Get installs the web edition, and we’ve only checked part of it there.",
   feedback: [
     {
       name: "Adobe Lightroom",

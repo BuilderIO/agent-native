@@ -77,7 +77,7 @@ export const googleDocs: GuideData = {
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/review",
           "https://github.com/genspark-ai/genoffice#readme",
         ],
-        tested: [1, 2, 3, 4],
+        tested: [1, 2, 3],
       },
       {
         id: "tables",
@@ -138,7 +138,7 @@ export const googleDocs: GuideData = {
         id: "pdf-export",
         name: "PDF export",
         values: ["verified", "partial", "verified", "verified", "verified"],
-        note: "In WordCraft, we tried File → Export → PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
+        note: "WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked. For GenOffice Docs, we made PDFs with its command-line tool.",
         sources: [
           "https://support.google.com/a/users/answer/9299931",
           "",
@@ -225,7 +225,7 @@ export const googleDocs: GuideData = {
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/page-formatting/set-page-parameters",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/docs.en.md",
         ],
-        tested: [1, 2, 3, 4],
+        tested: [1, 2, 3],
       },
       {
         id: "compare-drafts",

@@ -1,4 +1,9 @@
-import { changesBetween, doesOnly, unclearPlace } from "./place.ts";
+import {
+  changesBetween,
+  doesOnly,
+  preservesSyntax,
+  unclearPlace,
+} from "./place.ts";
 
 // A failed git process alone is not evidence of a source conflict. In particular
 // an index lock, permission error or full disk must never start an automatic edit.
@@ -242,6 +247,16 @@ export function createTransaction(errors: {
     }
     if (before === after) throw errors.blocked("no-change");
     const delta = await repo.patch(before, after);
+    if (
+      (operation === "remove" || operation === "update" || undo) &&
+      !(await preservesSyntax(repo, before, after))
+    )
+      throw errors.conflict({
+        modId: patches[0]?.id ?? "",
+        message: "This change would leave invalid source. Nothing was changed.",
+        cause: undefined,
+        unclearPlace: true,
+      });
     await repo.patch(base, after);
     const pending = { ...current, pendingTree: after };
     signal.throwIfAborted();

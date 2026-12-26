@@ -1,4 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
 import { expect, it } from "vitest";
 
 import {
@@ -7,10 +8,11 @@ import {
   speedRatios,
   speedScores,
   withoutQuickTasks,
+  WorkflowTrial,
   type Trial,
 } from "./store-fieldwork";
-import { Grade } from "./store-grade";
-import { gradeText } from "./store-scoring";
+import { gradePanels } from "./store-grade-preview";
+import { borderlineNote, gradeText } from "./store-scoring";
 
 type Rounds = readonly number[];
 type Job = {
@@ -309,6 +311,43 @@ it("fails instead of guessing which round a time is from", () => {
   expect(() => speedScores(names, mixed)).toThrow("Apps ran different rounds");
 });
 
+it("scores an app from its own session, and shows times without a grade", () => {
+  const all = ["Timed", "Fast", "Later"];
+  const run = (app: string, ms: number, rounds: number[]) => ({
+    app,
+    tasks: [0, 1, 2].map((job) => ({
+      task: "Job " + job,
+      ms: rounds.map(() => ms),
+      rounds,
+    })),
+  });
+  const trial: Trial = {
+    ...trialOf([]),
+    runs: [
+      run("Timed", 1900, [1, 2, 3, 4, 5]),
+      run("Fast", 4000, [1, 2, 3, 4, 5]),
+      run("Later", 8000, [1, 2, 3]),
+    ],
+  };
+  expect(() => speedScores(all, trial)).toThrow("Apps ran different rounds");
+  const own = { ...trial, ownSession: ["Later"] };
+  expect(speedScores(all, own).map((s) => s?.score)).toEqual([100, 50, 25]);
+  // The ungraded app is still the fastest, so the others keep their scores.
+  const shown = { ...own, timesOnly: ["Timed"] };
+  expect(speedScores(all, shown).map((s) => s?.score)).toEqual([
+    undefined,
+    50,
+    25,
+  ]);
+  expect(speedRatios(all, shown)).toEqual([null, 2, 4]);
+  // A round missing within one session is still a mistake.
+  const gap = {
+    ...own,
+    runs: [run("Timed", 1900, [1, 2, 3]), ...own.runs.slice(1)],
+  };
+  expect(() => speedScores(all, gap)).toThrow("Apps ran different rounds");
+});
+
 it.each([
   { rounds: [1, 2, 3, 3], problem: "Missing round numbers" },
   { rounds: [1, 2, 3, 3.5], problem: "Missing round numbers" },
@@ -392,11 +431,34 @@ it("shows a borderline grade with its range", () => {
   expect(gradeText({ value: 89.43, range })).toBe(
     "B · 89.4/100, borderline (88.7 to 90.5 with one round left out)",
   );
-  const html = renderToStaticMarkup(<Grade value={89.43} range={range} />);
-  expect(html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")).toContain(
-    "B 89.4 borderline 88.7 to 90.5 with one round left out",
+  // oracle-change: The range is in the grade’s panel and under the table, not beside every letter.
+  expect(borderlineNote(range)).toBe(
+    "This grade is borderline. The score runs from 88.7 to 90.5 with one round left out.",
   );
-  expect(renderToStaticMarkup(<Grade value={89.43} />)).not.toContain(
-    "borderline",
+  const product = {
+    name: "Fast",
+    listed: "Fast",
+    icon: null,
+    overall: null,
+    cells: [null, null, 89.43, null, null].map((value) => ({
+      value,
+      href: "performance",
+      ...(value && { range }),
+    })),
+  };
+  const panel = gradePanels({ product, products: [product] }).find(
+    ({ label }) => label === "Performance",
+  )?.panel;
+  expect(renderToStaticMarkup(<MemoryRouter>{panel}</MemoryRouter>)).toContain(
+    borderlineNote(range),
   );
+  const [, details] = renderToStaticMarkup(
+    <WorkflowTrial
+      trial={three(pair(1, 2))}
+      names={names}
+      score={89.43}
+      range={range}
+    />,
+  ).split("<details");
+  expect(details).toContain(borderlineNote(range));
 });

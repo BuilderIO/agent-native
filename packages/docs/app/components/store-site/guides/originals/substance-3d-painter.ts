@@ -18,6 +18,28 @@ export const substance3dPainter: OriginalGuide = {
       height: 697,
     },
   ],
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "texturecraft-game-textures",
+      heading: "How much memory could a smaller texture save?",
+      body: "**Halving both dimensions cuts the estimate by three quarters** in this TextureCraft example. The Budget maps mod estimates memory for the textures, not the entire scene. We haven’t checked an export in a game engine.",
+      images: [
+        {
+          label: "TextureCraft with the Budget maps mod",
+          src: "/store-preview/guides/texturecraft-review/budget-maps-texturecraft.webp",
+          alt: "The Budget maps window in TextureCraft, showing 9.33 MB at full resolution and 2.33 MB at half",
+          width: 960,
+          height: 600,
+        },
+      ],
+      credit: [
+        {
+          text: "The Budget maps mod",
+          href: "https://github.com/BuilderIO/agent-native/tree/main/mods/texturecraft/texturecraft-budget-maps",
+        },
+      ],
+    },
+  ],
   choices: [],
 };

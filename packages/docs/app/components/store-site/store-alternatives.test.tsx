@@ -6,10 +6,15 @@ import { assert, expect, it } from "vitest";
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
-import { DOCS_LOCALES } from "../docs-locale";
+import {
+  DOCS_LOCALES,
+  sitePathForLocale,
+  type DocsLocale,
+} from "../docs-locale";
 import { alternativesGuide, withoutPictures } from "./guides";
-import { excalidrawPlan } from "./guides/clips";
+import { excalidrawPlan, excalidrawStroke } from "./guides/clips";
 import { guideData } from "./guides/comparisons";
+import { studyPictures } from "./guides/study-pictures";
 import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
 import {
@@ -184,12 +189,6 @@ it("keeps app links and visible switching advice in the generated guides", async
       .filter((id) => sections.some((section) => section === id));
     expect(ids).toEqual(sections);
   }
-  // oracle-change: The step-by-step studies follow the feature table, before compatibility.
-  for (const id of ["color-adjustments", "template-test"]) {
-    const position = html.indexOf('id="' + id + '"');
-    expect(position).toBeGreaterThan(html.indexOf('id="matrix"'));
-    expect(position).toBeLessThan(html.indexOf('id="file-compatibility"'));
-  }
   // oracle-change: Mods link to their own pages.
   expect(html).toContain("/apps/mods/photocraft-history-wipe/");
   expect(html).toContain("Partial");
@@ -208,7 +207,7 @@ it("keeps app links and visible switching advice in the generated guides", async
   );
   expect(html).toContain("Hands-on");
   // oracle-change: The shared example compares the same live type in three native exports.
-  expect(html).toContain("riviera-nice.webp");
+  // oracle-change: The poster before the edit shows no app, so only the reviews have it.
   for (const app of ["photoshop", "photocraft", "compositor"])
     expect(html).toContain("riviera-" + app + "-label.webp");
   expect(html).not.toMatch(/compositor-(day|night)\.webp|info-label\.png/);
@@ -493,7 +492,6 @@ it.each([
         for (const term of [
           "/apps/reviews/photocraft/",
           "/apps/reviews/compositor/",
-          "Can you keep editing a Photoshop template?",
           ...[...choice.voices, ...choice.sources].map(({ url }) => url),
         ])
           assert.include(content, term);
@@ -617,7 +615,8 @@ it("lets readers compare Miro alternatives before offering either app", async ()
     // oracle-change: A single feature matrix replaces the duplicated prose table.
     expect(content).toContain("Feature comparison");
     // oracle-change: The verdict is now a question, also named in the page navigation.
-    const verdict = content.lastIndexOf("Would we switch?");
+    // oracle-change: The page lead reworded this text.
+    const verdict = content.lastIndexOf("Should you switch?");
     expect(content.indexOf("Feature comparison")).toBeLessThan(verdict);
     // oracle-change: The guide cites Miro’s pricing page for plan limits.
     expect(content).toContain("https://miro.com/pricing/");
@@ -629,7 +628,7 @@ it("lets readers compare Miro alternatives before offering either app", async ()
           ? html.indexOf("/download/#store=app/" + app)
           : content.lastIndexOf(
               "/apps/store/" + app + "/",
-              content.indexOf("## Interface comparison"),
+              content.indexOf("## Pictures"),
             );
       // oracle-change: Each app's Get button now sits in its own section. The Markdown edition lists the apps before the comparison too.
       expect(get).toBeGreaterThan(
@@ -647,17 +646,19 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   expect(intro.split("<h1")[0]).toContain("/store-preview/brands/miro.png");
   // oracle-change: The checked guide opens the Excalidraw section with its own words.
   const words =
-    alternativesGuide("miro")?.apps.excalidraw?.review?.intro.split("**")[0];
+    // oracle-change: The app’s own sentence is the only one above the good points.
+    alternativesGuide("miro")?.apps.excalidraw?.intro;
   assert.isDefined(words);
   expect(decodeHtml(intro)).not.toContain(words);
   expect(decodeHtml(html)).toContain(words);
   expect(intro).not.toContain("agentnative-app:");
-  // oracle-change: Excalidraw shows our own clip and no Store screenshot.
+  // oracle-change: Excalidraw shows our own clips and no Store screenshot.
   const apps:
     | Partial<NonNullable<ReturnType<typeof alternativesGuide>>["apps"]>
     | undefined = alternativesGuide("miro")?.apps;
   expect(apps?.excalidraw?.slides?.map(({ src }) => src)).toEqual([
     excalidrawPlan.poster,
+    excalidrawStroke.poster,
   ]);
   const first = apps?.mermaid?.slides?.at(0)?.src;
   assert.isDefined(first);
@@ -712,7 +713,7 @@ it.each(["capcut", "google-photos"])(
       slug === "capcut" ? "CapCut" : "Google Photos",
     );
     const table = html.indexOf('id="matrix"');
-    // oracle-change: Readers now see the interface before the matrix and the verdict after feedback.
+    // oracle-change: The apps with their pictures come first now, then Features. The verdict comes after feedback.
     const gallery = html.indexOf('id="interface"');
     expect(gallery).toBeGreaterThan(firstAction);
     expect(table).toBeGreaterThan(gallery);
@@ -752,14 +753,88 @@ it.each(["capcut", "google-photos"])(
     for (const src of hidden) expect(above).not.toContain(src);
     const hero = bare ? firstAction : html.indexOf('src="' + heroSrc);
     expect(bare || firstAction < hero).toBe(true);
-    expect(hero).toBeLessThan(table);
-    expect(html.slice(hero, table)).not.toContain("optional Zoom clicks mod");
-    // oracle-change: A single app has Get in its own section too, like every other app.
+    // oracle-change: The pictures come before the feature table.
+    expect(bare || hero < table).toBe(true);
+    expect(html.slice(gallery)).not.toContain("optional Zoom clicks mod");
+    // oracle-change: A single app has Get in its own section and beside its free price. The CapCut guide also links to it from “Make your own mod”.
     expect(
       html.split("/download/#store=app/" + app.toLowerCase()),
-    ).toHaveLength(3);
+    ).toHaveLength(slug === "capcut" ? 5 : 4);
   },
 );
+
+it("keeps the CapCut and Shotcut speed grades together with the explanation in HTML and Markdown", async () => {
+  const pages = buildAlternativesPages(undefined);
+  const renderGuide = async (locale: DocsLocale) => {
+    const path = sitePathForLocale("/apps/alternatives/capcut/", locale);
+    const page = await loader({
+      request: new Request(siteUrl + path),
+      params: { slug: "capcut", locale },
+    });
+    if (!("title" in page)) throw new Error(path);
+    const messages = await loadDocsMessages(locale);
+    assert(messages);
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={locale}
+        initialMessages={messages}
+      >
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const markdown = pages.find((entry) => entry.path === path)?.markdown;
+    assert(markdown);
+    const headers = decodeHtml(
+      html.match(/<thead>[\s\S]*?<\/thead>/)?.at(0) ?? "",
+    ).replace(/<[^>]+>/g, " ");
+    expect(headers).toContain(messages.col.features);
+    return { html, markdown, headers, performance: messages.col.performance };
+  };
+  const hub = await loader({
+    params: {},
+    request: new Request(siteUrl + "/apps/alternatives/"),
+  });
+  if (!("title" in hub)) throw new Error("Missing comparisons");
+  const cards = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreAlternatives page={hub} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(cards).toContain("/apps/alternatives/capcut/");
+  expect(cards).not.toMatch(
+    /We timed opening|4\.94 seconds in Shotcut|CapCut · Performance/,
+  );
+  const en = await renderGuide("en-US");
+  expect(en.headers).toContain("Performance");
+  expect(en.markdown).toContain("Performance · A");
+  expect(en.markdown).toContain("Performance · D");
+  // oracle-change: The summary explains the message now, not the name of the step.
+  expect(en.markdown).toContain(
+    "Shotcut’s opening time includes that message.",
+  );
+  // oracle-change: The explanation is in “About these grades”, right under the table.
+  const introduction = en.html.slice(
+    en.html.indexOf("</table>"),
+    en.html.indexOf('id="interface"'),
+  );
+  for (const text of [introduction, en.markdown])
+    expect(text).toContain("B for CapCut and C for Shotcut");
+  for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {
+    const { html, markdown, headers, performance } = await renderGuide(locale);
+    expect(headers).not.toContain(performance);
+    expect(markdown).not.toContain("## Grades");
+    expect(markdown).not.toContain(performance + " ·");
+    for (const text of [html, markdown])
+      expect(text).not.toMatch(
+        /#performance|id="performance"|We timed opening|4\.94 s|43\.23|Performance · A/,
+      );
+  }
+});
 
 it("keeps English editorial perspectives out of localized comparison guides", () => {
   const pages = buildAlternativesPages(undefined);
@@ -789,6 +864,7 @@ it("keeps English editorial perspectives out of localized comparison guides", ()
 });
 
 it("gives every English comparison a table and sourced questions that start closed", async () => {
+  const pages = buildAlternativesPages(undefined);
   for (const { slug, path } of alternatives) {
     const page = await loader({
       params: { slug },
@@ -826,13 +902,14 @@ it("gives every English comparison a table and sourced questions that start clos
         ),
       ],
       ["Features", true],
-      ...(["Compatibility", "Performance"] as const).map(
-        (label, i) =>
-          [
-            label,
-            grades.some(({ cells }) => cells[i + 1]?.value != null),
-          ] as const,
-      ),
+      // oracle-change: Compatibility stays without a grade too, wherever the apps open files or projects.
+      [
+        "Compatibility",
+        [originalValues(page.originalScores), ...grades].some(
+          ({ cells }) => cells[1]?.applies !== false,
+        ),
+      ],
+      ["Performance", grades.some(({ cells }) => cells[2]?.value != null)],
       // oracle-change: User feedback shows only with a grade, the original’s included. The counts are further down.
       [
         "User feedback",
@@ -876,11 +953,37 @@ it("gives every English comparison a table and sourced questions that start clos
     for (const match of html.matchAll(/href="#([^"]+)"/g)) {
       expect(html).toContain('id="' + match[1] + '"');
     }
-    // oracle-change: User feedback now sits inside each app's section, before the matrix.
+    // oracle-change: The first app follows the grades and the page navigation, with nothing in between.
+    expect(html).toMatch(
+      /<\/nav><section id="interface"[^>]*><h2 [^>]*>[^<]*<\/h2><section id="option-/,
+    );
+    // oracle-change: The apps lead, and User feedback stays inside each app's section. Features and Compatibility follow the last one.
+    expect(html.indexOf('id="matrix"')).toBeGreaterThan(
+      html.lastIndexOf(' id="option-'),
+    );
+    // oracle-change: A workflow’s pictures are in the section of the app they show, never in one of their own.
+    expect(html).not.toMatch(/id="workflows"|>Workflows</);
+    const markdown = pages.find((entry) => entry.path === path)?.markdown;
+    expect(markdown).not.toContain("## What’s it like to use?");
+    const { placed } = studyPictures(slug, [
+      ...(group?.apps ?? []),
+      ...(alternativesGuide(slug)?.outside ?? []),
+    ]);
+    for (const [id, pictures] of placed)
+      for (const { src } of pictures) {
+        const section = html
+          .split(`id="option-${id}"`)[1]
+          ?.split(/id="(?:option-|matrix")/)[0];
+        expect(section).toContain(src);
+        expect(markdown).toContain(src);
+      }
     const ids = [
       "interface",
       ...(html.includes('id="reports"') ? ["reports"] : []),
       "matrix",
+      ...(html.includes('id="file-compatibility"')
+        ? ["file-compatibility"]
+        : []),
       // oracle-change: Every guide has public activity again, since Thunderbird joined the mail and calendar pages.
       "development",
       "customization",
@@ -898,7 +1001,10 @@ it("gives every English comparison a table and sourced questions that start clos
     for (const row of page.scores ?? []) {
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
     }
-    if (timed) ids.splice(ids.indexOf("matrix") + 1, 0, "performance");
+    if (timed) {
+      // oracle-change: Performance comes after Features and Compatibility.
+      ids.splice(ids.indexOf("development"), 0, "performance");
+    }
     expect(html.includes('id="performance"')).toBe(timed);
     expect(html).not.toMatch(
       /href="#scoring" aria-label="[^"]+ · Performance"/,

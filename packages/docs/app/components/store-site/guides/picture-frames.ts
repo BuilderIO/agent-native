@@ -73,6 +73,8 @@ const borderless = new Set([
   "/store-preview/guides/google-docs/sharing-google-docs.webp",
   "/store-preview/guides/google-docs/version-history-google-docs.webp",
   "/store-preview/guides/google-docs/working-together-google-docs.webp",
+  "/store-preview/guides/memos/memos-search.webp",
+  "/store-preview/guides/midjourney/invoke-inpaint.webp",
   "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
   "/store-preview/guides/outlook-alternatives/mailcraft-import-pst.webp",
   "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
@@ -85,7 +87,6 @@ const borderless = new Set([
   "/store-preview/guides/typora/plan-typora.webp",
   "/store-preview/guides/typora/table-marktext.webp",
   "/store-preview/guides/typora/table-typora.webp",
-  "/store-preview/samples/compositor-portrait.webp",
   "/store-preview/samples/riviera-photoshop.webp",
 ]);
 

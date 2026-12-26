@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
+import { appPictures } from "./store-app-pictures";
 import {
   apps,
   appsInGroup,
@@ -47,16 +48,16 @@ describe("Store categories", () => {
       "communication",
       "productivity",
     ]);
-    // oracle-change: the homepage and Discover prerender four pairs.
+    // oracle-change: the homepage and Discover prerender four pairs of Tier 1 featured apps.
     expect(featuredApps.map((app) => app.id)).toEqual([
-      "excalidraw",
       "photocraft",
-      "hyperframes",
-      "figcraft",
+      "ghostty",
       "t3",
-      "appflowy",
-      "opencode",
-      "drawdb",
+      "code-server",
+      "figcraft",
+      "zen",
+      "filmcraft",
+      "excalidraw",
     ]);
     expect(
       appsInGroup("develop")
@@ -84,11 +85,12 @@ describe("Store categories", () => {
     expect(ids.length).toBeGreaterThan(9);
     expect(ids).toEqual(
       expect.arrayContaining([
-        "zen",
+        "vectorcraft",
+        "pdfcraft",
         "zed",
-        "ghostty",
-        "openpencil",
+        "opencode",
         "comfyui",
+        "immich",
       ]),
     );
     for (const app of shown) {
@@ -186,6 +188,33 @@ it.each(["calendar", "plannotator"])("shows one picture for %s", (id) => {
   expect(appScreenshots(app)).toHaveLength(1);
 });
 
+it.each([
+  ["audacity", "main-audacity"],
+  ["compositor", "riviera-compositor"],
+  ["deckcraft", "edit-deckcraft"],
+  ["ghostty", "ghostty-splits"],
+  ["notecraft", "page-notecraft"],
+  ["zed", "d-zed-main"],
+])("lists %s with the guide pictures its page describes", (id, first) => {
+  const app = storeApps.find((entry) => entry.id === id);
+  if (!app) throw new Error(`Missing ${id} listing`);
+  const shots = appScreenshots(app);
+  expect(shots.at(0)?.src).toContain(`/${first}.webp`);
+  expect(
+    appPictures(app).map(({ src, width, height }) => ({ src, width, height })),
+  ).toEqual(shots);
+  for (const { src } of shots) {
+    const [path, version] = src.split("?v=");
+    if (!version) continue;
+    const file = new URL("../../../public" + path, import.meta.url);
+    const revision = createHash("sha256")
+      .update(readFileSync(file))
+      .digest("hex")
+      .slice(0, 12);
+    expect(version).toBe(revision);
+  }
+});
+
 it("keeps Meeting Briefs available with its icon and no screenshot", () => {
   const mod = mods.find((entry) => entry.id === "calendar-meeting-briefs");
   if (!mod) throw new Error("Missing Meeting Briefs listing");
@@ -257,7 +286,12 @@ it("keeps download selections routable and rejects retired offers", () => {
 
 it("offers no way to get a held app or its mods", () => {
   const held = storeApps.filter((app) => !isReleased(app.id));
-  expect(held.map((app) => app.id).sort()).toEqual(["lightcraft"]);
+  // oracle-change: openDAW and SVG-Edit wait for a fix to saving in the Mac app.
+  expect(held.map((app) => app.id).sort()).toEqual([
+    "lightcraft",
+    "opendaw",
+    "svgedit",
+  ]);
   for (const app of held) {
     expect(storeDestination({ type: "app", id: app.id })).toBeUndefined();
     expect(readStoreDestination("#store=app/" + app.id)).toBeUndefined();

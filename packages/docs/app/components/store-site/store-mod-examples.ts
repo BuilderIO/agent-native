@@ -17,14 +17,14 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "See which accounts in a YNAB export don’t add up before you bring them into Actual Budget.",
     heading: "Find the account that’s off", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "In the picture, Everyday Card reports -2,138.67, but its transactions add up to -2,106.67. The gap is 32.00, so look for a missing or extra entry of that amount in YNAB before you import the file.",
+      "In the clip, Savings Jar reports 50.00, but its transactions add up to 48.00. The gap is 2.00, so look for a missing or extra entry of that amount in YNAB before you import the file.",
   },
   "actual-budget-find-repeats": {
     intro:
       "Filter an account down to payments and deposits that may have been entered twice.",
     heading: "Decide which entry to keep", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Two cinema payments of 32.00 on the same day could be a repeat or two real visits. In the picture, only one has a note, so check your receipts or bank statement before you delete the other. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
+      "In the clip, Harbor Market shows up twice for 42.50 on the same day. That could be a repeat or two real visits, so check your receipts or bank statement before you delete one. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
   },
   "appflowy-export-markdown": {
     intro:
@@ -43,12 +43,27 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "In Settings, search for @id:workbench.agentWorkbench and clear Workbench: Agent Workbench. VS Code’s standard look and settings come back without a rebuild. Pane sizes, open panes and the current chat’s agent can stay as they are.",
   },
+  "vscode-code-move": {
+    heading: "Find the line that changed on the way", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Say you move a long function to a new file and fix one condition in it. Press Option-F7. Runs of ten or more code lines that stayed the same fold away, and the condition is still there to read in both files.",
+  },
+  "vscode-pr-map": {
+    heading: "Look over your own branch", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Open your project folder and enter main...HEAD. Click a file on the map, fix a line in the diff and save. With no other changes to that file, you’re editing the real one.",
+  },
+  "vscode-peel-stack": {
+    heading: "Go through a branch one commit at a time", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Open your project folder and enter main..HEAD. Each commit becomes a layer. Click one to see its own changes, including lines that a later commit replaced.",
+  },
   "code-server-modern-workbench": {
     intro:
       "Select some code and press Cmd+K, or Ctrl+K on Windows and Linux, to ask an agent about it without leaving the editor.",
     heading: "Use another Cmd+K shortcut on selected code", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Say you want to comment out lines 22–28 with Cmd+K, then Cmd+C. The first shortcut opens the question box. Leave it empty and press Cmd+C: the box closes and your shortcut runs. Use Ctrl in place of Cmd on Windows and Linux. With nothing selected, the question box never opens.",
+      "Say you want to comment out lines 24–27 with Cmd+K, then Cmd+C. The first shortcut opens the question box. Leave it empty and press Cmd+C: the box closes and your shortcut runs. Use Ctrl in place of Cmd on Windows and Linux. With nothing selected, the question box never opens.",
   },
   "code-server-vertical-tabs": {
     intro: "A searchable sidebar lists open files by editor group.",
@@ -231,7 +246,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Focus peaking draws amber marks over the sharpest edges of a photo in the Loupe, so you can see where to check focus.",
     heading: "Compare two takes without counting amber", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "A softer take can still light up, because each photo is marked against its own edges, up to about 8% of the frame. Choose View → Zoom 100% and compare the same ridge in both takes. “No sharp edges found” means nothing in that frame was sharp enough to mark.",
+      "A softer take can still light up, because each photo is marked against its own edges, up to about 8% of the frame. Choose View → Zoom 100% and compare the same tree edge in both takes. “No sharp edges found” means nothing in that frame was sharp enough to mark.",
   },
   "opendaw-strip-silence": {
     intro:
@@ -309,6 +324,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Keep the signed back of a form", // i18n-ignore: English exercise, gated by modExample.
     example:
       "If a page marked as blank has faint initials on the back, Command-click its thumbnail on Mac or Ctrl-click it on Windows to keep it. Delete the remaining blank pages together.",
+  },
+  "photocraft-smooth-brush": {
+    intro:
+      "Smooth brush rounds out the bends in quick freehand strokes, especially with a small brush.",
+    heading: "Trace the curve of the coast", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "With a small hard brush at 10% smoothing, draw a quick curve along the coast. Undo the stroke, then redo it. Draw a slower curve beside it to compare the shapes. Switch to the Pencil and try the same motion to see its straight joins.",
   },
   "photocraft-check-fringes": {
     intro:

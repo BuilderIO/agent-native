@@ -5,15 +5,23 @@ import { Link } from "react-router";
 
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { reviews } from "./guides";
+import type { Switching } from "./guides/switching";
 import type { Compatibility, Credit } from "./guides/types";
-import { feedbackMeaning } from "./store-community-data";
+import { BesideTable } from "./store-beside-table";
+import { directory, feedbackMeaning } from "./store-community-data";
 import { editorPrice } from "./store-comparison-sources";
+import { storeApps } from "./store-content";
+import { DataDate } from "./store-data-date";
+import { storeDestination } from "./store-destination";
 import { FileTable } from "./store-file-table";
-import { Grade } from "./store-grade";
+import { Grade, GradedHeading } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Highlights } from "./store-highlights";
+import { StoreActions } from "./store-open";
+import { creditText } from "./store-picture-credit";
 import { featuresText, weightsText } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
+import { SwitchingAnswer } from "./store-switching";
 
 const copy = {
   nav: "On this page",
@@ -23,7 +31,7 @@ const copy = {
   credits: "Credits",
   license: "License",
   feedback:
-    "The grade needs at least 40 firsthand reports. The bar shows the reports we counted. We never score bug trackers, support forums or reviews of a phone app we don’t compare.",
+    "A grade needs at least 40 firsthand reports. The bar shows how those reports break down. Bug trackers, support forums and reviews of phone apps outside this comparison don’t count.",
 };
 
 const section =
@@ -34,15 +42,15 @@ const sectionLabels = {
   interface: "The apps",
   matrix: "Features",
   "file-compatibility": "Compatibility",
-  "extension-catalog": "Compatibility",
   performance: "Performance",
+  workflows: "What’s it like to use?",
   prices: "Price",
   reports: "User feedback",
   development: "Development",
   customization: "Customization",
   "editor-mods": "Mods",
   mods: "Mods",
-  recommendation: "Would we switch?",
+  recommendation: "Should you switch?",
   questions: "FAQs",
   scoring: "How we grade",
 };
@@ -51,8 +59,8 @@ const sectionTextKeys: Record<SectionId, string> = {
   interface: "section.interface",
   matrix: "section.matrix",
   "file-compatibility": "section.fileCompatibility",
-  "extension-catalog": "section.extensionCatalog",
   performance: "section.performance",
+  workflows: "section.workflows",
   prices: "section.prices",
   reports: "section.reports",
   development: "section.development",
@@ -329,6 +337,10 @@ export function Prices({
         {names.map((name) => {
           const price = editorPrice(name);
           const review = reviews.find((item) => item.name === name);
+          const app = storeApps.find(
+            (item) => item.id === review?.id || item.name === name,
+          );
+          const free = price.label === "Free";
           return (
             <div
               className="grid grid-cols-[1fr_auto] gap-2 border-b border-[var(--b-border-subtle)] py-3"
@@ -343,13 +355,24 @@ export function Prices({
                   name
                 )}
               </dt>
-              <dd className="m-0">
-                <a
-                  className="text-sm font-medium underline! underline-offset-4"
-                  href={price.url}
-                >
-                  {price.label}
-                </a>
+              <dd className="m-0 flex flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm font-medium">
+                {free &&
+                  app &&
+                  storeDestination({ type: "app", id: app.id }) && (
+                    <StoreActions
+                      type="app"
+                      id={app.id}
+                      hidePublisherLink
+                      outline
+                    />
+                  )}
+                {free ? (
+                  price.label
+                ) : (
+                  <a className="underline! underline-offset-4" href={price.url}>
+                    {price.label}
+                  </a>
+                )}
               </dd>
               {english && (
                 <dd className="col-span-2 m-0 text-sm text-[var(--b-text-secondary)]">
@@ -369,12 +392,28 @@ export function FileCompatibility({
   table,
   body,
   evidence,
-}: Omit<Compatibility, "samples">) {
-  return (
-    <section id="file-compatibility" className={"grid gap-4 " + section}>
-      <h2 className={heading}>{title}</h2>
-      {table && <FileTable {...table} />}
-      {body.split("\n\n").map((paragraph) => (
+  switching,
+  score,
+  children,
+}: Omit<Compatibility, "samples"> & {
+  /** A review shows its app’s Compatibility grade. */
+  score?: number | null | undefined;
+  /** What people can bring along. It replaces the written answer for the same apps. */
+  switching?: Switching | undefined;
+  /** More results, under the table. */
+  children?: ReactNode;
+}) {
+  if (switching)
+    return (
+      <section id="file-compatibility" className={"grid gap-4 " + section}>
+        <SwitchingAnswer switching={switching} score={score}>
+          {children}
+        </SwitchingAnswer>
+      </section>
+    );
+  const text = (
+    <>
+      {(body ? body.split("\n\n") : []).map((paragraph) => (
         <p
           key={paragraph}
           className="m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]"
@@ -388,6 +427,34 @@ export function FileCompatibility({
       >
         {evidence.label}
       </a>
+    </>
+  );
+  return (
+    <section id="file-compatibility" className={"grid gap-4 " + section}>
+      <GradedHeading value={score} field="Compatibility">
+        {title}
+      </GradedHeading>
+      {table ? (
+        <BesideTable
+          fits={table.columns.length < 4}
+          lead={
+            table.takeaway && (
+              <p className="m-0 max-w-[72ch] text-base leading-relaxed">
+                <Highlights text={table.takeaway} />
+              </p>
+            )
+          }
+          rest={text}
+        >
+          <FileTable {...table} />
+          {children}
+        </BesideTable>
+      ) : (
+        <>
+          {text}
+          {children}
+        </>
+      )}
     </section>
   );
 }
@@ -416,7 +483,12 @@ export function Credits({ items }: { items: Credit[] }) {
   return (
     <section id="credits" className={"grid gap-4 " + section}>
       <h2 className={heading}>{t("nav.credits")}</h2>
-      <ul className="m-0 list-none space-y-2 p-0 text-sm text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
+      <ul
+        className={
+          "m-0 list-none space-y-1.5 p-0 text-[var(--b-text-secondary)] " +
+          creditText
+        }
+      >
         {items.map((item) => (
           <li key={item.text}>
             <CreditLine {...item} />
@@ -460,7 +532,14 @@ export function HowWeGrade({
               <p className={text}>
                 <Highlights
                   text={`**User feedback.** ${feedbackMeaning} ${copy.feedback}`}
-                />
+                />{" "}
+                <a
+                  href={directory + "README.md"}
+                  className="underline! underline-offset-4"
+                >
+                  {t("feedback.sourcesMethod")}
+                </a>{" "}
+                · <DataDate section="sentiment" />
               </p>
             </>
           )}

@@ -1,123 +1,155 @@
 import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
-import { Fragment, useState, type ReactNode } from "react";
+import { IconChevronDown } from "@tabler/icons-react";
+import { Fragment, useId, useState, type ReactNode } from "react";
 
 import type { ReviewQuote } from "./guides/types";
 import { LeadQuote, MoreQuotes } from "./store-app-review";
 import {
   benchmarkFeedback,
   countedReports,
-  directory,
   evidenceLink,
   feedbackSummary,
   reportsNeeded,
   type Reports,
 } from "./store-community-data";
-import { DataDate } from "./store-data-date";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 
 const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
 
-/** How many reports there are of each kind, and where they come from. */
-export function FeedbackCounts({ reports }: { reports: Reports }) {
+const note = "m-0 text-[var(--b-text-secondary)]";
+const sourceLink = "underline underline-offset-4";
+
+/** How many reports there are of each kind, or that there are none. */
+export function FeedbackBar({ reports }: { reports: Reports }) {
   const t = useT();
-  const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
-  const english = locale === "en-US";
-  const { sources, href, searched } = reports;
-  const { counts, text, plus, phoneNote } = feedbackSummary(reports);
-  const { count } = benchmarkFeedback(sources);
-  const total = counts?.reduce((sum, n) => sum + n, 0) ?? 0;
+  const { counts } = feedbackSummary(reports);
+  if (!counts)
+    return (
+      <p className={note + " text-sm"}>
+        {reports.searched
+          ? t("feedback.noReports")
+          : t("feedback.fewReports", { reportsNeeded })}
+      </p>
+    );
   const kinds = [
     t("feedback.barPositive"),
     t("feedback.barMixed"),
     t("feedback.barNegative"),
   ];
-  const summary = english
-    ? text
-    : total
-      ? t(total === 1 ? "feedback.reportsCountOne" : "feedback.reportsCount", {
-          total,
-        })
-      : searched
-        ? t("feedback.noReports")
-        : t("feedback.fewReports", { reportsNeeded });
-  const needed =
-    count &&
-    (english
-      ? countedReports(count)
-      : t(count === 1 ? "feedback.countedOne" : "feedback.countedMany", {
-          count,
-          reportsNeeded,
-        }));
-  const note = "mt-2 mb-0 text-[var(--b-text-secondary)]";
   return (
     <div className="text-sm">
-      <div className="flex items-center gap-3">
-        {counts && (
-          <div
-            role="img"
-            aria-label={counts.map((n, i) => n + " " + kinds[i]).join(", ")}
-            className="flex h-2.5 min-w-0 flex-1 gap-px overflow-hidden rounded-sm"
-          >
-            {counts.map((n, i) =>
-              n ? (
-                <span key={i} className={colors[i]} style={{ flex: n }} />
-              ) : null,
-            )}
-          </div>
+      <div
+        role="img"
+        aria-label={counts.map((n, i) => n + " " + kinds[i]).join(", ")}
+        className="flex h-2.5 gap-px overflow-hidden rounded-sm"
+      >
+        {counts.map((n, i) =>
+          n ? <span key={i} className={colors[i]} style={{ flex: n }} /> : null,
         )}
-        <span className={counts ? "shrink-0 tabular-nums" : ""}>{summary}</span>
       </div>
-      {counts && (
-        <ul
-          aria-hidden
-          className="mt-2 mb-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 tabular-nums"
-        >
-          {counts.map((n, i) => (
-            <li key={i} className="flex items-center gap-1.5">
-              <span className={"size-2.5 rounded-sm " + colors[i]} />
-              {n + " " + kinds[i]}
-            </li>
-          ))}
-        </ul>
-      )}
-      {(english ? [phoneNote, plus] : []).map(
-        (text) =>
-          text && (
-            <p key={text} className={note}>
-              {text}
-            </p>
-          ),
-      )}
-      {needed && <p className={note}>{needed}</p>}
-      {counts && sources.length > 0 && (
+      <ul
+        aria-hidden
+        className="mt-2 mb-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 tabular-nums"
+      >
+        {counts.map((n, i) => (
+          <li key={i} className="flex items-center gap-1.5">
+            <span className={"size-2.5 rounded-sm " + colors[i]} />
+            {n + " " + kinds[i]}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * A small “83 reports” button, and the panel it opens: where the reports come
+ * from, then the posts we don’t score. Both are missing without any reports.
+ */
+export function useReportSources(reports: Reports | undefined) {
+  const t = useT();
+  const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const summary = reports && feedbackSummary(reports);
+  if (!reports || !summary?.counts) return {};
+  const { sources, href } = reports;
+  const { counts, unscored, phoneNote } = summary;
+  const total = counts.reduce((sum, n) => sum + n, 0);
+  const { count } = benchmarkFeedback(sources);
+  const english = locale === "en-US";
+  const button = (
+    <button
+      type="button"
+      aria-expanded={open}
+      aria-controls={id}
+      onClick={() => setOpen(!open)}
+      className="flex min-h-7 cursor-pointer items-center gap-1 text-xs whitespace-nowrap text-[var(--b-text-secondary)] tabular-nums hover:text-[var(--b-text-primary)]"
+    >
+      {t(total === 1 ? "feedback.reportsCountOne" : "feedback.reportsCount", {
+        total,
+      })}
+      <IconChevronDown
+        size={14}
+        aria-hidden
+        className={"transition-transform " + (open ? "rotate-180" : "")}
+      />
+    </button>
+  );
+  const panel = (
+    <div
+      id={id}
+      hidden={!open}
+      className="mt-2 gap-2 text-sm not-[[hidden]]:grid"
+    >
+      {sources.length > 0 && (
         <p className={note}>
           {t("feedback.from", { sources: "" }).replace(/\s+$/, "") + " "}
-          {sources.map(({ label, href }, i) => (
+          {sources.map(({ label, href, counts }, i) => (
             <Fragment key={label}>
               {i > 0 && ", "}
               {evidenceLink(href) ? (
-                <a href={href} className="underline underline-offset-4">
+                <a href={href} className={sourceLink}>
                   {label}
                 </a>
               ) : (
                 label
               )}
+              {" (" + counts.reduce((sum, n) => sum + n, 0) + ")"}
             </Fragment>
           ))}
         </p>
       )}
+      {english && phoneNote && <p className={note}>{phoneNote}</p>}
+      {count && (
+        <p className={note}>
+          {english
+            ? countedReports(count)
+            : t(count === 1 ? "feedback.countedOne" : "feedback.countedMany", {
+                count,
+                reportsNeeded,
+              })}
+        </p>
+      )}
+      {english && unscored && (
+        <p className={note}>
+          <strong className="font-medium text-[var(--b-text-primary)]">
+            {unscoredLabel}
+          </strong>{" "}
+          {unscored}
+        </p>
+      )}
       {evidenceLink(href) && (
-        <a
-          href={href}
-          className="mt-3 inline-block underline underline-offset-4"
-        >
+        <a href={href} className={"w-fit " + sourceLink}>
           {t("feedback.evidence")}
         </a>
       )}
     </div>
   );
+  return { button, panel };
 }
+const unscoredLabel = "Not scored:"; // i18n-ignore: English comparison guides.
 
 export function UserFeedback({
   id,
@@ -139,6 +171,7 @@ export function UserFeedback({
   const english = locale === "en-US";
   const { sources, love, miss, takeaway, quotes = [] } = reports;
   const { score } = benchmarkFeedback(sources);
+  const reportSources = useReportSources(reports);
   const [open, setOpen] = useState(false);
   const panel = id + "-more";
   const Label = Heading === "h3" ? "h4" : "h5";
@@ -152,7 +185,7 @@ export function UserFeedback({
     <div
       id={id}
       className={
-        "grid min-w-0 scroll-mt-32 gap-x-9 gap-y-6 rounded-xl border border-[var(--b-border-subtle)] p-5 sm:p-6 " +
+        "grid min-w-0 scroll-mt-32 gap-x-9 gap-y-6 border-[var(--b-border-subtle)] max-sm:[div+&]:border-t max-sm:[div+&]:pt-6 sm:rounded-xl sm:border sm:p-6 " +
         (english && (quotes.length || highlights.length)
           ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)]"
           : english
@@ -166,7 +199,9 @@ export function UserFeedback({
           {t("feedback.title", { name })}
           <Grade value={score} />
         </Heading>
-        <FeedbackCounts reports={reports} />
+        <FeedbackBar reports={reports} />
+        <div className="mt-1">{reportSources.button}</div>
+        {reportSources.panel}
       </div>
       {english && (
         <div className="grid min-w-0 content-start gap-4">
@@ -190,7 +225,6 @@ export function UserFeedback({
       )}
       {english && quotes.length > 0 && (
         <div className="min-w-0">
-          <Label className={label}>{t("feedback.quotes")}</Label>
           <ul className="m-0 grid list-none gap-2.5 p-0">
             {quotes.map((quote) => (
               <li key={quote.href + quote.text} className={body}>
@@ -224,20 +258,6 @@ export function UserFeedback({
           />
         </>
       )}
-    </div>
-  );
-}
-export function FeedbackMethod() {
-  const t = useT();
-  return (
-    <div className="flex flex-wrap justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
-      <a
-        href={directory + "README.md"}
-        className="underline underline-offset-4"
-      >
-        {t("feedback.sourcesMethod")}
-      </a>
-      <DataDate section="sentiment" />
     </div>
   );
 }

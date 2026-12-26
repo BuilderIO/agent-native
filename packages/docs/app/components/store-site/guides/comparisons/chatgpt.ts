@@ -10,7 +10,7 @@ export const chatgpt: GuideData = {
         id: "web-search",
         name: "Search the web",
         values: ["verified", "partial", "partial"],
-        note: "An Open WebUI administrator has to turn web search on. One of its search options needs no key. Jan’s web search is on from the start and needs no key, but it stopped with an error both times we tried it with Jan’s own model.",
+        note: "An Open WebUI administrator has to turn web search on. One of its search options needs no key. Jan’s web search is on from the start and needs no key, but it stopped with an error both times we tried it with Jan’s own model on a 16 GB Mac.",
         sources: [
           "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
           "https://docs.openwebui.com/features/web-search/",

@@ -1,9 +1,20 @@
-import { clipSlide, wordcraftReport } from "../clips";
+import {
+  clipSlide,
+  wordcraftAlign,
+  wordcraftItalic,
+  wordcraftList,
+  wordcraftReport,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleDocsAlternatives: AlternativesGuide = {
   slug: "google-docs",
+  credits: [
+    {
+      text: "Google Docs picture: Some paid plans add video calls beside the page.",
+    },
+  ],
   lead: "In Google Docs, you can watch a co-author edit the paragraph you just wrote. Which free editors let you keep writing together, and what do you gain by moving a draft to your computer?",
   overview:
     "**ONLYOFFICE** offers live editing through a shared online service. For solo work, **LibreOffice Writer** can organize a thesis, **WordCraft** has familiar Word tabs and **GenOffice Docs** offers an AI assistant. All four work without a Google Account.",
@@ -40,7 +51,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Google Docs puts a blank page in a browser tab. Share a link and your co-author’s cursor appears beside yours. Google saves each change, so you can pick up the same draft on another computer.",
+        "Share a link and your co-author’s cursor appears beside yours. Google saves each change, so you can pick up the same draft on another computer.",
       good: [
         "**Everyone edits the same copy.** One person described how a writer and editor reviewed a book in Google Docs before it was exported for layout.",
         "**You can undo a whole afternoon.** Google’s version history lets you bring back Monday’s draft if someone deletes a section on Tuesday.",
@@ -112,13 +123,12 @@ export const googleDocsAlternatives: AlternativesGuide = {
         "WordCraft is a free, open-source word processor for your computer, written from scratch to look and work like Word.",
       slides: [
         clipSlide(wordcraftReport),
+        clipSlide(wordcraftItalic),
+        clipSlide(wordcraftAlign),
+        clipSlide(wordcraftList),
         {
           src: "/store-preview/guides/word/contract-wordcraft.webp",
           alt: "A photography contract with tracked changes and comments in WordCraft",
-        },
-        {
-          src: "/store-preview/guides/word/contents-wordcraft.webp",
-          alt: "The contents list and visitor chart of the same report in WordCraft",
         },
         {
           src: "/store-preview/guides/word/paper-wordcraft.webp",
@@ -131,7 +141,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "WordCraft puts styles and a ruler above the page. After Google Docs, the rows of buttons take some getting used to. We checked files with WordCraft’s command-line tool on a Mac, while Get installs the web edition.",
+          "We checked files with WordCraft’s command-line tool on a Mac. Get installs the web edition.",
         good: [
           "**You get Word’s page tools without paying.** Its documentation lists numbered captions, a list of figures and clauses you can restart at any number. That’s the kind of finishing people leave Docs for.",
           "**You can review a draft on your own.** WordCraft shows tracked edits in different colors and puts comments in the margin. Save a separate copy for each round of edits.",
@@ -216,8 +226,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "Writer is a traditional desktop word processor: menus, two rows of small buttons and a page. A sidebar keeps styles and spacing within reach. It’s busier than Google Docs and far more thorough.",
+        intro: "",
         good: [
           "**It holds up over hundreds of pages.** One person wrote a whole dissertation in it, and another calls writing a novel there a pleasure. Change one heading style and every chapter follows.",
           "**You can make a stack of personalized letters.** Writer filled in names and addresses from a list in our Linux test. Check the address order before printing a whole batch.",
@@ -273,7 +282,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
           },
           {
             q: "Is LibreOffice the same as OpenOffice?",
-            a: "No, though they share a family tree. LibreOffice grew out of the OpenOffice code and has its own makers. It’s the one we tested.",
+            a: "No, though they share a family tree. LibreOffice grew out of the OpenOffice code and has its own makers.",
             sources: [
               [
                 "LibreOffice’s license page",
@@ -310,11 +319,10 @@ export const googleDocsAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "ONLYOFFICE is the tidy one. The tabs are short, the style samples are big enough to read, and most of the window is your page. Spreadsheets, slides and PDFs open in the same window, each in its own tab.",
+        intro: "",
         good: [
           "**You can still write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document.",
-          "**Most documents kept their page count.** We compared PDFs from ONLYOFFICE’s command-line tool with the authors’ PDFs from Word. A separate test of 1,000 files by the maker of a competing tool ranked ONLYOFFICE’s server edition first among these four.",
+          "**Most documents kept their page count.** We compared PDFs from ONLYOFFICE’s command-line tool with the authors’ PDFs from Word. A separate 1,000-file test by the maker of a competing tool ranked ONLYOFFICE’s server edition first among these four.",
           "**It feels familiar after Word.** You’ll find Home, Insert and Layout along the top, with a sample of each style on the Home tab.",
         ],
         bad: [
@@ -395,7 +403,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "GenOffice Docs is a word processor with an assistant sitting beside the page. Its makers say you can ask it to rewrite a section, or you can close the panel and just type. It’s a desktop app, so your documents are files on your computer and not links.",
+          "GenOffice Docs’ makers say you can ask its assistant to rewrite a section. It’s a desktop app, so your documents are files on your computer and not links.",
         good: [
           "**The AI’s edits arrive like a colleague’s.** Its makers say that with Track Changes on, they show up as tracked changes, much like suggestions in Docs. You accept the good ones and throw out the rest.",
           "**You pick whose AI it is.** Its makers say you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a model running on your own computer. In Docs, it’s Gemini.",
@@ -403,7 +411,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Check the first page.** Several United Nations documents lost their letterhead or special first page in PDFs made with GenOffice’s command-line tool.",
-          "**Check new edits before you share.** In a document with tracking on, GenOffice’s command-line tool saved our new edit as ordinary text. A reviewer could miss it.",
+          "**Check new edits before you share.** With tracking on, a new edit saved through GenOffice’s command-line tool came back as ordinary text. A reviewer could miss it.",
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
@@ -437,6 +445,55 @@ export const googleDocsAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can a draft move to a file on your computer?",
+    table: {
+      takeaway:
+        "Download the document as a Word file and check the copy before deleting the Google original.",
+      columns: ["Word file (.docx)", "Tracked changes", "What to expect"],
+      rows: [
+        {
+          app: "WordCraft",
+          cells: [
+            { status: "verified", text: "Opens .docx" },
+            { status: "verified", text: "Accept or reject each one" },
+            "The web edition didn’t export to PDF, though saving as .docx worked.",
+          ],
+        },
+        {
+          app: "LibreOffice Writer",
+          cells: [
+            { status: "verified", text: "Opens .docx" },
+            { status: "verified", text: "Accept or reject each one" },
+            "You pass copies back and forth. Two people can’t type in one document at once.",
+          ],
+        },
+        {
+          app: "ONLYOFFICE Document Editor",
+          cells: [
+            { status: "verified", text: "Opens .docx" },
+            { status: "verified", text: "Accept or reject each one" },
+            "Typing together needs its cloud service or your own server.",
+          ],
+        },
+        {
+          app: "GenOffice Docs",
+          cells: [
+            { status: "verified", text: "Opens .docx" },
+            { status: "partial", text: "Can miss new edits" },
+            "You can accept or reject tracked changes. But with tracking on, a new edit saved with its command-line tool came back as ordinary text.",
+          ],
+        },
+      ],
+      caption:
+        "The counts come from 22 published Word files run through each app’s command-line tool: GenOffice Docs finished 21, and the others finished all 22. Get installs WordCraft’s web edition, which has not been put through that check.",
+    },
+    body: "**Settle comments and suggestions first.** We haven’t tested how well they carry over in a download.",
+    evidence: {
+      label: "Google on downloading a document",
+      href: "https://support.google.com/docs/answer/49114",
     },
   },
   outside: [

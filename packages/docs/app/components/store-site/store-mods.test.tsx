@@ -119,15 +119,18 @@ it("gives two large cards to each app with four or more mods, clips first", () =
 
 it("marks Linux-only mods in a review", () => {
   for (const [appId, count] of [
-    ["immich", modsForApp("immich").length],
+    // oracle-change: Only an app's four large mods have a button and a note.
+    ["immich", 4],
     ["squoosh", 0],
   ] as const) {
     const { queryAllByText } = render(
       <MemoryRouter>
-        <ReviewMods appId={appId} />
+        <ReviewMods appId={appId} name={appId} />
       </MemoryRouter>,
     );
-    expect(queryAllByText("Get mod")).toHaveLength(modsForApp(appId).length);
+    expect(queryAllByText("Get mod")).toHaveLength(
+      Math.min(4, modsForApp(appId).length),
+    );
     expect(queryAllByText("Linux only")).toHaveLength(count);
     cleanup();
   }
@@ -207,7 +210,7 @@ it("suggests only an app's other mods on a mod page", () => {
   );
 });
 
-// oracle-change: App pages have two lead cards and screenshot rows. Mod detail pages retain four suggestions.
+// oracle-change: An app with more than four mods shows four large and the others as icons, on app and mod pages.
 it("keeps every OpenPencil mod reachable on app and mod pages", () => {
   const list = modsForApp("openpencil");
   const selected = list.find((mod) => mod.id === "openpencil-remap-fonts");
@@ -222,13 +225,9 @@ it("keeps every OpenPencil mod reachable on app and mod pages", () => {
       container,
       list.filter((mod) => mod !== current),
     );
-    const featured = current ? 4 : 2;
-    // oracle-change: Count cards by their poster; a row that plays a clip is a div too.
-    const items = [...container.querySelectorAll('[id^="mod-"]')];
-    const cards = items.filter((item) => item.querySelector(".store-poster"));
-    expect(cards).toHaveLength(featured);
-    expect(items.length - cards.length).toBe(
-      list.length - featured - Number(Boolean(current)),
+    expect(container.querySelectorAll("[data-mods=large] > *")).toHaveLength(4);
+    expect(container.querySelectorAll("[data-mods=icons] > *")).toHaveLength(
+      list.length - 4 - Number(Boolean(current)),
     );
     unmount();
   }

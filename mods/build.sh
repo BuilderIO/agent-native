@@ -1,12 +1,31 @@
 #!/usr/bin/env bash
 # Build only on a disposable worker without signing or publishing permissions.
 set -euo pipefail
+# Match Cargo.lock and Trunk's release optimizer for the pinned editors.
+bindgen_version=0.2.129
+bindgen_sha=82d12bb940e2d4e72e0d5605387fc1b8ca179044e012b620f0ce4e7440e8320e
+binaryen=version_131
+binaryen_sha=b5bf1f0eaf17c63ee588ff7a5954dc8f6ce2c26989051c66f24dfe9ece3e46db
+trunk_version=
 case "$1" in
   gridcraft)
     trunk_version=0.22.2
     trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
     rev=fc9fd456b70041e7beced6d295085b83349c3ea3
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
+    ;;
+  deckcraft)
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    rev=99f845c691382f9d6e38d224cd19b617ac49096d
+    fonts=37827adc41fd165f9a9234ac40f94dbad353aa69
+    ;;
+  wordcraft)
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    rev=261c6192c03d90fe6de6ca2ccd4beae37f865159
+    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
+    i18n=02f5956811881daad9ea25c87501671b1e140a97
     ;;
   figcraft)
     trunk_version=0.22.2
@@ -17,22 +36,42 @@ case "$1" in
     export CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS="-Ctarget-feature=+simd128 -Zlocation-detail=none"
     ;;
   filmcraft)
-    bindgen_version=0.2.129
-    bindgen_sha=82d12bb940e2d4e72e0d5605387fc1b8ca179044e012b620f0ce4e7440e8320e
     rev=b2853f13f27f3bafdaf96666f9c5f121bf98f7df
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     ;;
   effectcraft)
-    bindgen_version=0.2.129
-    bindgen_sha=82d12bb940e2d4e72e0d5605387fc1b8ca179044e012b620f0ce4e7440e8320e
     rev=c9339144c4ed1c5fc58292273b1c2c81c6116b58
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     ;;
+  lightcraft)
+    rev=4ddea79fae78d10b3d2b86ac108a26fa9ed01581
+    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
+    ;;
   photocraft)
+    bindgen_version=0.2.130
+    bindgen_sha=9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f
+    binaryen=version_123
+    binaryen_sha=e959f2170af4c20c552e9de3a0253704d6a9d2766e8fdb88e4d6ac4bae9388fe
     trunk_version=0.21.14
     trunk_sha=f2b4680cd239693a646a2795e4633c625328d7b2a044fbe749fa3a2fe9e7036b
     rev=3d66f4ef4448acd3ff969884df052d4b8cacf2f7
     fonts=cc9269cd8d8258785dac603fba3122e5d2556795
+    ;;
+  mailcraft)
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    repo=UCSLabs/mailcraft
+    rev=6fb3439400eccf50ff2627dd4f4383fc1e433c46
+    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
+    ;;
+  notecraft)
+    binaryen="" # data-wasm-opt="0"
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    repo=AlienTechSoftware/notecraft
+    rev=54e9c1ff76c9c4844569d90e18003cf6104edfe5
+    export CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS="-Ctarget-feature=+simd128"
+    export TRUNK_TOOLS_WASM_BINDGEN=0.2.129
     ;;
   *) exit 2 ;;
 esac
@@ -41,51 +80,114 @@ mods=$(cd "$(dirname "$0")" && pwd)
 out=$PWD/apps/desktop/prod-resources/editor-defaults/$app
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-# Pin each toolchain to the version used by its corresponding editor.
-if [[ -n "${bindgen_version:-}" ]]; then
-  cli=wasm-bindgen-$bindgen_version-x86_64-unknown-linux-musl
-  curl -fsSL --retry 3 "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$bindgen_version/$cli.tar.gz" -o "$work/cli.tgz"
-  echo "$bindgen_sha  $work/cli.tgz" | sha256sum -c -
-  tar -xzf "$work/cli.tgz" -C "$work" "$cli/wasm-bindgen"
-else
-  curl -fsSL --retry 3 "https://github.com/trunk-rs/trunk/releases/download/v$trunk_version/trunk-x86_64-unknown-linux-gnu.tar.gz" -o "$work/trunk.tgz"
-  echo "$trunk_sha  $work/trunk.tgz" | sha256sum -c -
-  tar -xzf "$work/trunk.tgz" -C "$work" trunk
+install_tool() {
+  local url=$1 sha=$2 member=$3
+  local archive="$work/${url##*/}" tool="$work/bin/${member##*/}"
+  curl -fsSL --retry 3 "$url" -o "$archive"
+  echo "$sha  $archive" | sha256sum -c -
+  tar -xOzf "$archive" "$member" > "$tool"
+  test -s "$tool"
+  chmod 755 "$tool"
+}
+mkdir "$work/bin"
+cli=wasm-bindgen-$bindgen_version-x86_64-unknown-linux-musl
+install_tool "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$bindgen_version/$cli.tar.gz" \
+  "$bindgen_sha" "$cli/wasm-bindgen"
+if [[ -n "$trunk_version" ]]; then
+  install_tool "https://github.com/trunk-rs/trunk/releases/download/v$trunk_version/trunk-x86_64-unknown-linux-gnu.tar.gz" \
+    "$trunk_sha" trunk
+  if [[ -n "$binaryen" ]]; then
+    install_tool "https://github.com/WebAssembly/binaryen/releases/download/$binaryen/binaryen-$binaryen-x86_64-linux.tar.gz" \
+      "$binaryen_sha" "binaryen-$binaryen/bin/wasm-opt"
+  fi
 fi
 checkout() {
   git init -q "$work/$1"
-  git -C "$work/$1" fetch -q --depth=1 "https://github.com/storytold/$1.git" "$2"
-  git -C "$work/$1" checkout -q --detach "$2"
+  git -C "$work/$1" fetch -q --depth=1 "https://github.com/$2.git" "$3"
+  git -C "$work/$1" \
+    -c filter.lfs.process= -c filter.lfs.smudge=cat -c filter.lfs.clean=cat -c filter.lfs.required=false \
+    checkout -q --detach "$3"
 }
-checkout "$app" "$rev"
-checkout craft-fonts "$fonts"
-export CRAFT_FONTS_DIR="$work/craft-fonts" CRAFT_FONTS_REQUIRED=1
+checkout "$app" "${repo:-storytold/$app}" "$rev"
+if [[ -n "${fonts:-}" ]]; then
+  checkout craft-fonts "storytold/craft-fonts" "$fonts"
+  export CRAFT_FONTS_DIR="$work/craft-fonts" CRAFT_FONTS_REQUIRED=1
+fi
+if [[ -n "${i18n:-}" ]]; then
+  checkout craft-i18n "storytold/craft-i18n" "$i18n"
+  export CRAFT_I18N_DIR="$work/craft-i18n" CRAFT_I18N_REQUIRED=1
+fi
 cd "$work/$app"
 if [[ "$app" == gridcraft ]]; then
   # Verify the pinned v0.20.0 license before applying local patches under MIT.
   echo 'a87109bbb1ad43ca3920a5d7ff3806863b7e8470a73f4ded97a1447ac93333f5  LICENSE-MIT' | sha256sum -c -
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "gridcraft-web") | .version == "0.20.0" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == deckcraft ]]; then
+  # Verify the pinned v0.20.0 license before applying local patches under MIT.
+  echo '90e96fef569474cd526350e716e4b05dd32f179ca96d39d61e6b928485e35406  LICENSE-MIT' | sha256sum -c -
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "deckcraft-web") | .version == "0.20.0" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == wordcraft ]]; then
+  # Verify the pinned v0.21.0 license and i18n pin before applying local patches under MIT.
+  echo 'fc257de83c44ae49e4aad1cf777b886794be3ac9c8d00c010ef55935d5bbeba5  LICENSE-MIT' | sha256sum -c -
+  [[ "$(tr -d '[:space:]' < craft-i18n.rev)" == "$i18n" ]]
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "wordcraft-web") | .version == "0.21.0" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == lightcraft ]]; then
+  # Verify the pinned v0.23.0 license before applying local patches under MIT.
+  echo '1470a5d44a88a9d385d9530763ea411ca199670d07f561a61d54256323972b92  LICENSE-MIT' | sha256sum -c -
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "lightcraft-web") | .version == "0.23.0" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == mailcraft ]]; then
+  # Verify the pinned v0.17.1 license before applying local patches under MIT.
+  echo '9c7e8b3316a8abbe63353308206dfb3b4c354ec191c1f3068a0549fc61fc3a5e  LICENSE-MIT' | sha256sum -c -
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "mailcraft-web") | .version == "0.17.1" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == notecraft ]]; then
+  # Verify the pinned v0.0.42 license before applying local patches under MIT.
+  echo '4071a61b6906ad3ad81a48b048c51dd5f6f482dec8f5ba0cbacc13b4586d9e9e  LICENSE-MIT' | sha256sum -c -
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "notecraft-ui-egui") | .version == "0.0.42" and .license == "MIT OR Apache-2.0"'
 fi
 for patch in "$mods/$app/"*.patch; do
-  IFS= read -r first < "$patch"
-  [[ "$first" == "diff --git "* ]]
+  IFS= read -r first < "$patch" || exit 1
+  [[ "$first" == "diff --git "* ]] || exit 1
 done
 git apply "$mods/$app/"*.patch
-if [[ -n "${bindgen_version:-}" ]]; then
-  # Catch transitive feature changes that would re-enable native threads on WASM.
-  # EffectCraft's browser export uses its own copy of the encoder package.
-  encoder='^craft-video '
-  if [[ "$app" == effectcraft ]]; then encoder='^craft-video .*rev=a4db799563c9ccd7217e1731ec34c58f6ba57248'; fi
-  cargo tree --locked --target wasm32-unknown-unknown -p "$app-web" --prefix none --format '{p} {f}' > "$work/features"
-  grep "$encoder" "$work/features" | grep 'h264-encode' > "$work/encoder"
-  if grep -w threads "$work/encoder"; then exit 1; fi
-  # The app's own web task emits its audio worklet and WASM loader.
-  PATH="$work/$cli:$PATH" CARGO_TARGET_DIR="$work/target" cargo xtask web
-  dist="$work/target/web/dist"
+if [[ -z "$trunk_version" ]]; then
+  if [[ "$app" != lightcraft ]]; then
+    # Catch transitive feature changes that would re-enable native threads on WASM.
+    # EffectCraft's browser export uses its own copy of the encoder package.
+    encoder='^craft-video '
+    if [[ "$app" == effectcraft ]]; then encoder='^craft-video .*rev=a4db799563c9ccd7217e1731ec34c58f6ba57248'; fi
+    cargo tree --locked --target wasm32-unknown-unknown -p "$app-web" --prefix none --format '{p} {f}' > "$work/features"
+    grep "$encoder" "$work/features" | grep 'h264-encode' > "$work/encoder"
+    if grep -w threads "$work/encoder"; then exit 1; fi
+  fi
+  # The app's own web task emits its worker and WASM loader.
+  PATH="$work/bin:$PATH" CARGO_TARGET_DIR="$work/target" cargo xtask web
+  if [[ "$app" == lightcraft ]]; then
+    dist="$work/target/web-site"
+    grep -Fq 'id="lightcraft_canvas"' "$dist/index.html"
+    for asset in lightcraft_web.js lightcraft_web_bg.wasm worker.js; do
+      test -s "$dist/$asset"
+    done
+    grep -Fq 'lightcraft_web.js' "$dist/index.html"
+    cp docs/brand/LICENSE-brand.txt "$dist/"
+    printf '%s\n' 0.23.0 > "$dist/VERSION"
+  else
+    dist="$work/target/web/dist"
+  fi
 else
-  (cd "apps/$app-web" && "$work/trunk" build --release)
+  # Trunk's offline flag also applies to Cargo. Fetch locked dependencies first.
+  (
+    cd "apps/$app-web"
+    cargo fetch --locked
+    PATH="$work/bin:$PATH" "$work/bin/trunk" build --release --offline
+  )
   dist=dist/web
+  if [[ "$app" == notecraft ]]; then dist=apps/notecraft-web/dist; fi
   if [[ "$app" == gridcraft ]]; then
     grep -Fq 'id="gridcraft_canvas"' "$dist/index.html"
     for asset in "$dist"/*.js "$dist"/*.wasm; do
@@ -94,6 +196,36 @@ else
     done
     cp docs/brand/LICENSE-brand.txt "$dist/"
     printf '%s\n' 0.20.0 > "$dist/VERSION"
+  elif [[ "$app" == deckcraft ]]; then
+    grep -Fq 'id="deckcraft_canvas"' "$dist/index.html"
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html"
+    done
+    cp docs/brand/LICENSE-brand.txt "$dist/"
+    printf '%s\n' 0.20.0 > "$dist/VERSION"
+  elif [[ "$app" == wordcraft ]]; then
+    grep -Fq 'id="wordcraft_canvas"' "$dist/index.html"
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html"
+    done
+    cp docs/brand/LICENSE-brand.txt "$dist/"
+    printf '%s\n' 0.21.0 > "$dist/VERSION"
+  elif [[ "$app" == mailcraft ]]; then
+    grep -Fq 'id="mailcraft_canvas"' "$dist/index.html"
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html"
+    done
+    printf '%s\n' 0.17.1 > "$dist/VERSION"
+  elif [[ "$app" == notecraft ]]; then
+    grep -Fq 'id="notecraft_canvas"' "$dist/index.html"
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html"
+    done
+    printf '%s\n' 0.0.42 > "$dist/VERSION"
   else
     test -s "$dist/agent-native.js"
   fi
@@ -113,12 +245,38 @@ if [[ "$app" == photocraft ]]; then
     sed 's/ | Jpan,Latn | / | Jpan,Hans,Latn | /' > "$out/fonts/manifest.txt"
   grep -Fq ' | Jpan,Hans,Latn | ' "$out/fonts/manifest.txt"
 fi
-cp NOTICE LICENSE-* ATTRIBUTION.md "$out/"
+if test -f ATTRIBUTION.md; then
+  cp NOTICE LICENSE-* ATTRIBUTION.md "$out/"
+else
+  cp NOTICE LICENSE-* assets/ATTRIBUTION.md "$out/"
+fi
 if test -d licenses; then cp -R licenses "$out/"; fi
-cp "$CRAFT_FONTS_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/font-notices/"
-(cd "$CRAFT_FONTS_DIR" && find fonts -name '*.txt' -exec cp --parents '{}' "$out/font-notices/" \;)
-if [[ "$app" == gridcraft ]]; then
+if [[ -n "${CRAFT_FONTS_DIR:-}" ]]; then
+  cp "$CRAFT_FONTS_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/font-notices/"
+  (cd "$CRAFT_FONTS_DIR" && find fonts -name '*.txt' -exec cp --parents '{}' "$out/font-notices/" \;)
+elif [[ "$app" == notecraft ]]; then
+  cp assets/fonts/OFL-NotoSansCJKsc.txt "$out/"
+  cp assets/fonts/OFL-*.txt assets/fonts/LICENSE-* "$out/font-notices/"
+fi
+if [[ -n "${CRAFT_I18N_DIR:-}" ]]; then
+  mkdir -p "$out/i18n-notices"
+  cp "$CRAFT_I18N_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/i18n-notices/"
+fi
+if [[ "$app" == gridcraft || "$app" == deckcraft || "$app" == wordcraft || "$app" == lightcraft ]]; then
   for notice in NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-brand.txt ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
+    test -s "$out/$notice"
+  done
+  if [[ "$app" == wordcraft ]]; then
+    for notice in i18n-notices/ATTRIBUTION.md i18n-notices/LICENSE-MIT i18n-notices/LICENSE-APACHE; do
+      test -s "$out/$notice"
+    done
+  fi
+elif [[ "$app" == mailcraft ]]; then
+  for notice in NOTICE LICENSE-MIT LICENSE-APACHE ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
+    test -s "$out/$notice"
+  done
+elif [[ "$app" == notecraft ]]; then
+  for notice in NOTICE LICENSE-MIT LICENSE-APACHE ATTRIBUTION.md OFL-NotoSansCJKsc.txt licenses/PDF-RENDERING-NOTICES.txt; do
     test -s "$out/$notice"
   done
 fi

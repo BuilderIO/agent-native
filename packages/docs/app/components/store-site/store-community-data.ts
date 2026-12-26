@@ -143,7 +143,7 @@ function triple(counts: number[], name: string) {
 }
 
 export const feedbackMeaning =
-  "This shows how positive people’s posts about the app are. People post more often when something annoys them, so scores tend to run low.";
+  "These reports describe individual experiences. They don’t represent everyone who uses the app.";
 
 // Tables shorten "Brave Browser" to "Brave". The counts keep the full name.
 const countedName = (name: string) =>
@@ -209,7 +209,7 @@ export function feedbackSummary({ sources, bugReports, searched }: Reports) {
     return {
       counts: undefined,
       text: searched ? noReports : fewReports,
-      plus: undefined,
+      unscored: undefined,
       phoneNote: undefined,
     };
   const mobile = sources
@@ -231,18 +231,13 @@ export function feedbackSummary({ sources, bugReports, searched }: Reports) {
         ? `${n} bug report${s} on GitHub`
         : `${n} support post${s} on ${label}`;
     });
-  const plus =
-    left.length > 0
-      ? "plus " +
-        [left.slice(0, -1).join(", "), left.at(-1)]
-          .filter(Boolean)
-          .join(" and ") +
-        ", which we don’t score"
-      : undefined;
+  const unscored =
+    [left.slice(0, -1).join(", "), left.at(-1)].filter(Boolean).join(" and ") ||
+    undefined;
   return {
     counts,
     text: total + (total === 1 ? " report" : " reports"),
-    plus,
+    unscored,
     phoneNote,
   };
 }
@@ -260,7 +255,7 @@ export function feedbackMarkdown({
     [feedbackLabels.love, love],
     [feedbackLabels.miss, miss],
   ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
-  const { counts, text, plus, phoneNote } = feedbackSummary(reports);
+  const { counts, text, unscored, phoneNote } = feedbackSummary(reports);
   const { score, count } = benchmarkFeedback(reports.sources);
   const names = reports.sources
     .map(({ label, href }) =>
@@ -272,7 +267,7 @@ export function feedbackMarkdown({
       score !== null
         ? letterGrade(score) + " (" + display(score) + ")"
         : notGraded,
-      text + (plus ? ", " + plus : ""),
+      text + (unscored ? `, plus ${unscored}, which we don’t score` : ""),
       ...(counts
         ? [counts.map((n, i) => n + " " + reportKinds[i]).join(", ")]
         : []),
@@ -318,15 +313,14 @@ export type FeedbackGap = "few";
 
 export const reportsNeeded = 40;
 export const fewReports = `A grade needs ${reportsNeeded} reports.`;
-export const noReports =
-  "We found no user reports we could count in the public forums we checked.";
+export const noReports = "No reports counted in this sample.";
 export const reportKinds = ["positive", "mixed", "negative"];
 /** A source without a full address shows as plain text. */
 export const evidenceLink = (href?: string) =>
   href?.startsWith("https://") ? href : undefined;
 /** The details behind a missing grade, once we’ve counted anyone. */
 export const countedReports = (n: number) =>
-  `We’ve counted ${n === 1 ? "one person’s report" : n + " people’s reports"}. A grade needs ${reportsNeeded}.`;
+  `${n === 1 ? "One person’s report" : n + " firsthand reports"} so far. A grade needs ${reportsNeeded}.`;
 
 function pool(sources: readonly Counted[]) {
   const [positive, mixed, negative] = [0, 1, 2].map((i) =>

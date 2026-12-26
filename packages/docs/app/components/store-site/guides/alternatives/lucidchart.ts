@@ -1,28 +1,42 @@
-import { clipSlide, excalidrawPlan } from "../clips";
+import {
+  clipSlide,
+  drawdbEdit,
+  drawdbSchema,
+  excalidrawPlan,
+  excalidrawStroke,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchartAlternatives: AlternativesGuide = {
   slug: "lucidchart",
-  lead: "A flowchart for a meeting, a diagram in a manual and a database plan all fit in Lucidchart. What happens to each when you move to **Excalidraw**, **Mermaid Live Editor** or **drawDB**?",
+  credits: [
+    {
+      text: "drawDB pictures: We made up the botanic garden and flights databases. The clip of the hosts table shows drawDB’s own sample.",
+    },
+    {
+      text: "Excalidraw launch-plan clip: The launch plan is made up.",
+    },
+  ],
+  lead: "**Lucidchart covers meetings, formal docs and databases in one app, while the free choices here each do one of those jobs well.** None opens a Lucidchart file directly, so moving works best for new diagrams.",
   overview:
-    "**Choose by what you need to edit.** In Excalidraw, you move each box by hand. In Mermaid Live Editor, you change the text and the diagram rearranges itself. In drawDB, you add tables and link them. Lucidchart still has the edge if you trade Visio files.",
+    "**Excalidraw** is for quick sketching together, **Mermaid Live Editor** turns plain text into diagrams you can track in code, and **drawDB** is built solely for database tables. Keep **Lucidchart** if you need formal business diagrams or Visio export on a paid plan.",
   original: {
     intro:
       "Lucidchart is a web app for polished diagrams of almost every kind, built for teams.",
     slides: [],
     review: {
       intro:
-        "Lucidchart lets you group the steps in a flowchart by team. Give each team a lane and connect the steps with arrows. **The same diagram can show what happens and who does it.**",
+        "Lucidchart is the polished all-rounder here, with formal icon packs and live team editing, though everything we note about it comes from Lucid’s own pages and users.",
       good: [
-        "**You can reuse familiar symbols.** Lucidchart lists libraries for flowcharts and cloud systems. One user singles out the AWS icons. Some libraries need a paid plan.",
-        "**A spreadsheet can become an org chart.** Lucid’s guide says you can import names and managers on Free. You can also bring in a database structure to draw its tables.",
-        "**The team can work on one copy.** Lucid’s guide describes live editing and comments beside shapes, so a reviewer can point to the exact step that needs work.",
+        "**Polished icons are ready to drag in.** Lucidchart lists libraries for flowcharts and cloud systems, and one user praises its built-in AWS icons. Some libraries need a paid plan.",
+        "**Data can draw the diagram for you.** Lucid’s guide says even the free plan can import a spreadsheet into an org chart or read a database structure into tables.",
+        "**Teams can comment on the exact step.** Lucid’s guide describes live editing and comments pinned to shapes, which suits formal review.",
       ],
       bad: [
-        "**Lucidchart’s free plan lets you edit three diagrams.**",
-        "**Version history costs extra.** Lucid’s plan table lists it from Team up.",
-        "**Offline work takes planning.** Lucid says to open the diagram before you disconnect and keep its tab open. You can’t open another diagram while offline.",
+        "**The free plan stops at three editable diagrams**, so regular use pushes you to pay.",
+        "**Version history costs extra.** Lucid’s plan table lists it only from the Team plan up.",
+        "**Offline work takes planning.** Lucid says to open a diagram before disconnecting and keep its tab open, and you can’t open another while offline.",
       ],
       quotes: [
         {
@@ -89,19 +103,19 @@ export const lucidchartAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free browser whiteboard for sketching a process together.",
-      slides: [clipSlide(excalidrawPlan)],
+      slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
         intro:
-          "Excalidraw opens to a blank canvas with a short row of tools. **You decide where every step goes.** Select a box to change its color, lines or font.",
+          "Excalidraw is the quickest way here to sketch a flow with someone else, at the cost of a casual, hand-drawn look.",
         good: [
-          "**You can draw without signing up.** Excalidraw also lists live collaboration on its free plan.",
-          "**The connections stay put.** Move a box and the attached arrows follow it. You can rearrange the steps as people suggest changes.",
-          "**You can start with a Mermaid flowchart.** We typed the steps of a flight plan into the Mermaid tool and got three boxes and two arrows.",
+          "**There’s no login in the way.** People use it for interviews and quick meetings, and Excalidraw lists live collaboration on its free plan.",
+          "**Rearranging stays easy.** Arrows stay attached when you drag a box, so you can reshape a flow as people talk.",
+          "**It can start from Mermaid text.** Pasting a Mermaid flowchart gives you boxes and arrows you can then drag into place.",
         ],
         bad: [
-          "**A sketch can look too casual.** One user keeps Lucidchart for formal work. You can straighten the lines and choose a plain font if the handwriting distracts from the steps.",
-          "**You have to look after your own files.** The free version holds one drawing at a time in your browser, and clearing the browser can erase it.",
-          "**It doesn’t know what your shapes mean.** An Excalidraw org chart is only boxes and lines. It can’t build one from a spreadsheet or turn database tables into SQL.",
+          "**The look can feel too informal for clients.** One user keeps Lucidchart for formal presentations, though you can straighten lines and switch to a plain font.",
+          "**Managing multiple drawings is clumsy.** The free editor holds one drawing at a time in your browser, and clearing browser data can erase it.",
+          "**Shapes carry no data.** Unlike Lucidchart or drawDB, it can’t build an org chart from a spreadsheet or turn tables into SQL.",
         ],
         quotes: [
           {
@@ -176,7 +190,9 @@ export const lucidchartAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/lucidchart-alternatives/database-mermaid.webp",
           alt: "The tables of an airline database and their links in Mermaid Live Editor",
-          caption: "The data is Postgres Professional’s Airlines demo.",
+          credit: {
+            text: "Airlines demo database by Postgres Professional, MIT",
+          },
         },
         {
           src: "/store-preview/guides/lucidchart-alternatives/export-mermaid.webp",
@@ -185,16 +201,16 @@ export const lucidchartAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Mermaid Live Editor is a page split in two, with your text on one side and the drawing on the other. In the flight plan, the question “Can this crew still fly?” becomes a diamond with arrows for yes and no. After Lucidchart, **the odd part is that you never touch the shapes**.",
+          "Mermaid Live Editor is best for diagrams that live alongside code or docs and change often, because you edit text instead of dragging boxes.",
         good: [
-          "**One more step doesn’t mean an afternoon of dragging.** Type the new step and the rest of the diagram moves to make room for it.",
-          "**Each team gets its own lane.** Start your text with the word “swimlane” and Mermaid sorts the steps by who does them. That’s the kind of flowchart many people open Lucidchart for.",
-          "**You can save a picture without signing up.** Export a PNG or SVG for the manual and keep the Mermaid text so you can revise the diagram later.",
+          "**Adding a step rearranges the diagram automatically.** Type the new step and the layout adjusts to make room, and you can track changes in version control like code.",
+          "**Swimlane flowcharts are built in.** Start with the word “swimlane” and Mermaid sorts steps by team, covering a job many people open Lucidchart for.",
+          "**No account is needed to export.** You can save a PNG or SVG for a document and keep the text for later revisions.",
         ],
         bad: [
-          "**You can’t drag anything.** You can type a row and column for a box, but that’s fiddly, and a big flowchart can come out tangled. For a diagram you’ll print and hang on a wall, use something else.",
-          "**A link gives your teammate a copy.** Mermaid Live Editor’s documentation describes a snapshot. Agree on where to keep the current text so edits don’t get lost.",
-          "**Styling takes reading.** Colors and icons are more words to type. There’s no panel of choices like Lucidchart’s.",
+          "**You give up fine visual control.** You can’t drag boxes into place, and a large flowchart can come out tangled, so skip it for anything you plan to print.",
+          "**Sharing sends a snapshot, not a live doc.** Mermaid Live Editor’s documentation describes shared links as snapshots, so a team has to agree where the current text lives.",
+          "**Styling takes reading.** Colors and icons are written in text, with no styling panel like Lucidchart’s.",
         ],
         quotes: [
           {
@@ -254,16 +270,18 @@ export const lucidchartAlternatives: AlternativesGuide = {
     drawdb: {
       intro: "drawDB is a free editor for database diagrams.",
       slides: [
+        clipSlide(drawdbSchema),
+        clipSlide(drawdbEdit),
         {
-          src: "/store-preview/guides/drawdb-review/window-drawdb.webp",
-          alt: "Ten linked tables of a made-up database in drawDB, with a list of the tables on the left and the diagram on the right",
+          src: "/store-preview/apps/drawdb-clip.webp",
+          alt: "Eleven linked tables of a made-up botanic garden database in drawDB, with a list of the tables on the left and the diagram on the right",
           caption: "The database is made up.",
-          width: 2880,
-          height: 1800,
+          width: 1280,
+          height: 800,
         },
         {
           src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",
-          alt: "The same made-up database in drawDB as DBML text beside the diagram, with a crew_members table typed at the bottom",
+          alt: "A made-up flights database in drawDB as DBML text beside the diagram, with a crew_members table typed at the bottom",
           caption: "The database is made up.",
           width: 2880,
           height: 1800,
@@ -271,16 +289,16 @@ export const lucidchartAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "In drawDB, each card is a table and the lines show how the tables connect. **You can add a table with the mouse or type it out.** In a made-up database, we typed a crew table and linked it to the flights table.",
+          "drawDB replaces only the database side of Lucidchart, and does that one job cleanly with SQL export included for free.",
         good: [
-          "**You can keep notes with the diagram.** Table and column notes came through when we imported a sample database design.",
-          "**You can untangle a crowded drawing.** The layered layout arranges the tables for you. Hide the labels on the lines to see the connections more clearly.",
-          "**You can share a picture.** Save a PNG for a colleague who only needs to see the design.",
+          "**Documentation travels with the tables.** Table and column notes come through when a sample database design is imported.",
+          "**Crowded schemas can be tidied automatically.** Its layered layout arranges the tables for you, and hiding line labels makes connections easier to read.",
+          "**It writes SQL as well as pictures.** drawDB’s free plan includes SQL export, plus PNGs for colleagues who only need to see the design.",
         ],
         bad: [
-          "**It only does databases.** You’ll need another app for flowcharts, org charts and everything else you drew in Lucidchart.",
-          "**Big diagrams can be hard to navigate.** One user says the list of tables gets crowded as the diagram grows.",
-          "**Check for missing views.** drawDB imported the two tables from our PostgreSQL file but left out the view. A SQLite user reported the same problem.",
+          "**It does databases and nothing else.** Flowcharts, org charts and architecture diagrams need another tool.",
+          "**Large schemas get crowded.** Users say navigating many tables is hard and the left sidebar gets cluttered.",
+          "**Imports can skip views.** A PostgreSQL file’s two tables came in without its view, and a SQLite user reported the same.",
         ],
         quotes: [
           {
@@ -333,6 +351,51 @@ export const lucidchartAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Will your Lucidchart diagrams open?",
+    table: {
+      takeaway:
+        "None of the three opens a Lucidchart diagram directly, so keep the original and check anything you move.",
+      columns: [
+        "Lucidchart diagram in",
+        "Database / SQL transfer",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "Excalidraw",
+          cells: [
+            { status: "unknown", text: "Only as Mermaid text, not tried" },
+            { status: "missing", text: "Can’t write SQL" },
+            "Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Excalidraw. You’d get plain boxes and lines.",
+          ],
+        },
+        {
+          app: "Mermaid Live Editor",
+          cells: [
+            { status: "unknown", text: "Only as Mermaid text, not tried" },
+            { status: "missing", text: "Draws tables, can’t write SQL" },
+            "You could paste the same Mermaid text here. You change the diagram by editing the text, and you can’t drag the shapes.",
+          ],
+        },
+        {
+          app: "drawDB",
+          cells: [
+            { status: "unknown", text: "Only as SQL, not tried" },
+            { status: "partial", text: "Reads SQL files" },
+            "Lucidchart's SQL export omits relationships, so keep the diagram to reconnect tables. Check for missing views too. A PostgreSQL file's view was left out after import.",
+          ],
+        },
+      ],
+      caption:
+        "What we say about Lucidchart comes from Lucid’s documentation. We haven’t tried moving a Lucidchart diagram into any of the three.",
+    },
+    body: "**Moving either way usually means redrawing or exporting static pictures.** None of the three opens Lucidchart files, and going back with Mermaid requires a paid Lucidchart plan, whose 11 listed Mermaid types don’t include swimlanes.",
+    evidence: {
+      label: "Lucidchart on Mermaid",
+      href: "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",
     },
   },
 };

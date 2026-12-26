@@ -138,7 +138,6 @@ export const notion: GuideData = {
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks-with-databases",
         ],
         note: "In AppFlowy’s cloud, the timeline comes with Pro. It was switched off when we worked without an account.",
-        tested: [1],
       },
       {
         id: "whiteboard",
@@ -197,7 +196,6 @@ export const notion: GuideData = {
           "https://affine.pro/download",
         ],
         note: "Notion works offline in its desktop and phone apps, not in a browser. On the free plan you choose each page before you leave.",
-        tested: [1],
       },
       {
         id: "phone",

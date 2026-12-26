@@ -1,9 +1,15 @@
 // @vitest-environment jsdom
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { expect, it, onTestFinished, vi } from "vitest";
+import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
@@ -11,10 +17,13 @@ import { loader } from "../../routes/apps.alternatives.$slug";
 import { alternativesGuide, reviewFor } from "./guides";
 import type { AppReviewText, ReviewQuote } from "./guides/types";
 import { StoreAlternatives } from "./store-alternatives";
+import { alternatives } from "./store-alternatives-data";
 import { AppReview } from "./store-app-review";
 import { development } from "./store-development";
 import { GradeLink } from "./store-grade-preview";
 import { QuestionColumns } from "./store-question-columns";
+
+afterEach(cleanup);
 
 const quote = (kind: ReviewQuote["kind"], text: string): ReviewQuote => ({
   kind,
@@ -60,6 +69,27 @@ const servedPage = async (slug: string) => {
   );
   return root;
 };
+
+it("puts one sentence above the good points and Get after the review link", async () => {
+  for (const { slug } of alternatives) {
+    const words = alternativesGuide(slug);
+    const root = await servedPage(slug);
+    for (const section of root.querySelectorAll('[id^="option-"]')) {
+      const id = section.id.replace("option-", "");
+      const app = id === "original" ? words?.original : words?.apps[id];
+      const intro = app?.intro.replaceAll("**", "");
+      assert.isDefined(intro);
+      expect(section.textContent).toContain(intro + "The good");
+      const links = [...section.querySelectorAll("a")].map((a) =>
+        a.textContent.trim(),
+      );
+      const review = links.findIndex((text) => text.startsWith("Read our "));
+      const get = links.findIndex((text) => text.startsWith("Get "));
+      // No Get button counts as last.
+      expect(get < 0 ? links.length : get).toBeGreaterThan(review);
+    }
+  }
+}, 60_000);
 
 it("draws an app's icon the same way everywhere on a guide", async () => {
   const root = await servedPage("excel");
@@ -178,6 +208,54 @@ it("serves every grade panel, highlight and answer in the page", async () => {
   );
 });
 
+const barsOf = (root: Element | null | undefined) =>
+  [...(root?.querySelectorAll('[role="img"]') ?? [])].flatMap((bar) => {
+    const label = bar.getAttribute("aria-label") ?? "";
+    return / positive, .* negative$/.test(label) ? [label] : [];
+  });
+
+it("shows each app’s feedback bar once, from its first report on", async () => {
+  const root = await servedPage("premiere-pro");
+  // FilmCraft has a count but too few reports for a grade.
+  for (const id of ["kdenlive", "filmcraft", "original"]) {
+    const section = root.querySelector("#option-" + id);
+    expect(barsOf(section)).toHaveLength(1);
+    const button = [...(section?.querySelectorAll("button") ?? [])].find((el) =>
+      /^\d+ reports$/.test(el.textContent),
+    );
+    const panel = root.querySelector(
+      `[id="${button?.getAttribute("aria-controls")}"]`,
+    );
+    expect(panel?.hasAttribute("hidden")).toBe(true);
+    // Every source says how many of the reports it has, and they add up.
+    const from = panel?.querySelector("p")?.textContent ?? "";
+    expect(from).toMatch(/^From .+ \(\d+\)/);
+    expect(
+      [...from.matchAll(/\((\d+)\)/g)].reduce(
+        (sum, [, n]) => sum + Number(n),
+        0,
+      ),
+    ).toBe(parseInt(button?.textContent ?? "", 10));
+    expect(barsOf(panel)).toEqual([]);
+  }
+  expect(barsOf(root)).toHaveLength(
+    root.querySelectorAll('[id^="option-"]').length,
+  );
+});
+
+it("starts with the good points when a review has no opening", () => {
+  const html = renderToStaticMarkup(
+    <AppReview
+      text={{ ...text([]), intro: "" }}
+      slides={[]}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
+  expect(html).toContain("The good");
+  expect(html).not.toMatch(/<p[^>]*><\/p>/);
+});
+
 it("keeps closed highlights in the page and out of reach", () => {
   const html = renderToStaticMarkup(
     review([quote("bad", "a"), quote("good", "b"), quote("bad", "c")]),
@@ -187,7 +265,7 @@ it("keeps closed highlights in the page and out of reach", () => {
   expect(
     renderToStaticMarkup(review([quote("good", "a"), quote("bad", "b")])),
   ).not.toContain("more user report");
-  expect(renderToStaticMarkup(review([]))).not.toContain("In their words");
+  expect(renderToStaticMarkup(review([]))).not.toContain("User feedback");
 
   render(
     <AppReview
@@ -271,4 +349,81 @@ it.each([
   );
   expect([...stacks].map((stack) => stack?.children.length)).toEqual(columns);
   expect(container.textContent).toBe("0123".slice(0, count));
+});
+
+// oracle-change: With no picture the section keeps the old two-column layout;
+// only sections with a gallery move grades and quote beside the words.
+it("keeps grades and quote on the left when there is no picture", () => {
+  const view = render(
+    <AppReview
+      text={text([quote("good", "Nice work.")])}
+      slides={[]}
+      feedbackId="reports-app"
+      grades={<div>Grades here</div>}
+      actions={null}
+    />,
+  );
+  expect(view.container.querySelector("figure")).toBeNull();
+  expect(screen.getByText("Grades here").parentElement?.className).toContain(
+    "lg:col-start-1",
+  );
+  expect(view.container.querySelector("#reports-app")?.className).toContain(
+    "lg:col-start-1",
+  );
+  expect(view.container.firstElementChild?.className).toContain(
+    "lg:grid-rows-[auto_1fr]",
+  );
+  expect(
+    [...view.container.querySelectorAll("div")].some((div) =>
+      div.className.includes("lg:row-span-2"),
+    ),
+  ).toBe(true);
+});
+
+// oracle-change: The measured-fit ref is a callback ref, so a gallery that
+// mounts after the first render is still observed and can stick.
+it("sticks a gallery that mounts late", () => {
+  const view = render(
+    <AppReview
+      text={text([])}
+      slides={[]}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
+  view.rerender(
+    <AppReview
+      text={text([])}
+      slides={[{ src: "/late.webp", alt: "Late picture" }]}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
+  const figure = view.container.querySelector("figure");
+  expect(figure?.querySelector("img")?.getAttribute("src")).toBe("/late.webp");
+  const sticky = figure?.parentElement;
+  expect(sticky?.className).toContain("lg:sticky");
+});
+
+// oracle-change: A smaller window recomputes the fit and returns the gallery
+// to normal scrolling instead of staying stuck.
+it("unsticks when a smaller window no longer fits the gallery", () => {
+  const view = render(
+    <AppReview
+      text={text([])}
+      slides={[{ src: "/late.webp", alt: "Late picture" }]}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
+  const sticky = view.container.querySelector("figure")?.parentElement;
+  expect(sticky?.className).toContain("lg:sticky");
+  if (!sticky) throw new Error("Missing sticky gallery");
+  Object.defineProperty(sticky, "scrollHeight", {
+    configurable: true,
+    value: 100000,
+  });
+  fireEvent(window, new Event("resize"));
+  expect(sticky.className).not.toContain("lg:sticky");
+  delete (sticky as { scrollHeight?: number }).scrollHeight;
 });

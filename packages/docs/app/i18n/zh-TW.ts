@@ -121,8 +121,11 @@ const messages = {
     cliSetup: "查看技能與 CLI 指南",
     cliTerminal: "終端機",
     cliSkills: "代理技能",
-    macApp: "圖中為 Mac 版 {{app}}。商店安裝的是網頁版。",
-    ownBuild: "這是我們自行建置並加入模組的 {{app}}，並非未經修改的下載版本。",
+    macApp: "Mac 版應用。",
+    ownBuild: "我們自行建置並加入模組的版本。",
+    ownBuildPointer:
+      "我們自行建置並加入模組的版本。片段中的指標是後製畫上的，會跟著真實滑鼠移動。",
+    testServer: "我們為測試架設的完整版 Immich 伺服器。部分日期是虛構的。",
     fullComparison: "查看完整比較",
     modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
     modsDescription:
@@ -175,10 +178,10 @@ const messages = {
         alt: "選取的節慶海報，收合的 Presets 按鈕下方有 1x、2x 和 3x 三列 PNG 匯出設定。",
       },
       "code-server-modern-workbench": {
-        task: "不離開程式碼就能詢問一個迴圈",
+        task: "不離開程式碼就能詢問一個函式",
         workflow:
-          "反白 route.ts 的第 22–28 行，按 Cmd+K，在 Windows 和 Linux 上按 Ctrl+K。輸入你的問題，確認 @route.ts:22-28 標籤，然後按 Return 鍵。Agents 面板會開啟並填好你的問題，等你送出。按 Esc 鍵關閉提問框。",
-        alt: "反白迴圈上方的提問框，標有 @route.ts:22-28，要求防範長度為零的線段。",
+          "反白 welcome.ts 的第 24–27 行，按 Cmd+K，在 Windows 和 Linux 上按 Ctrl+K。輸入你的問題，確認 @welcome.ts:24-27 標籤，然後按 Return 鍵。Agents 面板會開啟並填好你的問題，等你送出。按 Esc 鍵關閉提問框。",
+        alt: "反白函式上方的提問框，標有 @welcome.ts:24-27。",
       },
       "excalidraw-select-branch": {
         task: "幫公路旅行流程圖中的一站換顏色",
@@ -204,6 +207,21 @@ const messages = {
           "在 Edit 面板中點選 Crop。拖曳裁切框的角和邊，讓它框住山脊，或在框內拖曳來移動它。在框外拖曳會畫出新的框。留意下方的尺寸，例如 640 × 440 px。點選 Apply 裁切兩側畫面，或按 Escape 鍵讓照片維持原狀。要恢復整張照片，請再次點選 Crop，然後依序點選 Reset 和 Apply。",
         alt: "Squoosh 中一張裁切到山脊局部的山峰照片，Edit 面板的 Crop 旁顯示 640 × 440。",
       },
+      "photocraft-keep-the-warp": {
+        task: "替換彎曲圖片並保持其彎曲",
+        workflow:
+          "開啟 PSD，選擇彎曲的智能物件，然後選擇替換內容。選擇新圖片，它會沿著同一條曲線。復原可回復舊圖片，重做可回復新圖片。儲存並重新開啟 PSD，彎曲仍在。圖中的波浪效果使用了 4×2 變形網格。",
+        alt: "Sheet — 在 PhotoCraft 中，對彎曲的智能物件執行替換內容後，綠色與金色的星雲沿著同一波形彎曲。",
+        beforeAlt: "未安裝模組時，Sheet 圖層中替換後的星雲是平的。",
+      },
+      "photocraft-smooth-brush": {
+        task: "畫出轉角不明顯的快速曲線",
+        workflow:
+          "選擇小號硬邊畫筆，將平滑設為 10%。在照片上快速畫一個圈：曲線更圓滑，明顯的轉角更少。畫一個尖角或 Shift 點擊直線來檢查直線部分：直線段保持筆直，尖角可能比未安裝 Mod 時略圓一些。然後復原該筆觸。平滑為 0% 時曲線仍然有效。鉛筆線條不會變彎。關閉間距或開啟累積時，PhotoCraft 會使用原有的筆刷筆觸。",
+        alt: "在 PhotoCraft 中，用小畫筆在蒙塔拉燈塔照片的天空上快速畫出一條黑色花體曲線。使用平滑畫筆後，曲線更圓滑。",
+        beforeAlt:
+          "未安裝平滑畫筆的 PhotoCraft 中，同一條黑色花體曲線在滑鼠位置相接處會顯示轉角。",
+      },
       "photocraft-check-fringes": {
         task: "找出去背邊緣的光暈",
         workflow:
@@ -213,8 +231,8 @@ const messages = {
       "lightcraft-focus-peaking": {
         task: "檢查哪些細節拍得清晰",
         workflow:
-          "在 Loupe 中開啟一張照片，選擇 View → Loupe Overlay → Focus Peaking。在這張提頓山景中，琥珀色線條勾勒出山峰、雲朵邊緣和河岸。按 Z 放大，再按一次縮小。標記會隨平移和縮放移動。按 Esc 鍵關閉標記。照片和已做的編輯維持不變。",
-        alt: "烏雲密布下的提頓山脈黑白照片，山峰、稜線、雲層邊緣和河流上有細細的琥珀色標記。",
+          "在 Loupe 中開啟一張照片，選擇 View → Loupe Overlay → Focus Peaking。琥珀色標記會勾勒出最清晰的樹木邊緣和水中倒影，較柔和的區域則沒有標記。按 Esc 鍵關閉標記。照片和已做的編輯維持不變。",
+        alt: "LightCraft 中一張常綠樹倒映在湖面上的風景照片，樹木邊緣和水中倒影上有琥珀色的對焦峰值標記。",
       },
       "lightcraft-blink-compare": {
         task: "在兩版山景照片之間來回切換",
@@ -331,12 +349,12 @@ const messages = {
         alt: "同一個畫框在 3D 檢視中傾斜，圖層之間留有空隙。",
       },
       "figcraft-simulate-colorblindness": {
-        task: "檢查圖表顏色是否仍可區分",
+        task: "檢查頁面中容易混淆的顏色",
         workflow:
-          "打開 View → Color vision 並選擇 Deuteranopia。對比四個面板。如果看起來太相似，就加上圖案或直接標籤。切回 Normal 檢查原始配色。",
-        alt: "Deuteranopia 預覽下的每日營收圖表，綠色長條看起來變成了灰色。",
+          "開啟 View → Color vision，選擇 Deuteranopia。將按鈕和照片與原圖比較。如果某處只靠顏色凸顯，就加上文字標籤或圖示。切回 Normal 可查看原本的配色。",
+        alt: "Deuteranopia 預覽下的旅遊頁面，紅色按鈕和紅色花朵變成了橄欖色。",
         beforeAlt:
-          "Normal 模式下的原始每日營收圖表，前半段是灰色長條，後半段是綠色長條。",
+          "Normal 模式下的同一旅遊頁面，有紅色按鈕、粉色的沙漠天空，以及紅色和黃色的花朵。",
         link: "Figma 設計師使用的色覺工具",
       },
       "figcraft-stress-test-text": {
@@ -386,10 +404,11 @@ const messages = {
         link: "談論從錄音片段剪掉停頓的 Ableton 使用者",
       },
       "openpencil-merge-shades": {
-        task: "在整套圖示中統一顏色",
+        task: "統一所選形狀中的相近顏色",
         workflow:
-          "選擇圖示框架，選擇 Edit → Merge shades。OpenPencil 會比較可見的純色填充和描邊，用每組最常見的顏色。檢查描邊與背景的對比。若細微差別是有意保留的，一步就能復原合併。",
-        detailAlt: "六個選中的導覽圖示，炭灰色背景配白色描邊一致。",
+          "選擇形狀，選擇 Edit → Merge shades。OpenPencil 會比較可見的純色填充和描邊，用每組最常見的顏色。若細微差別是有意保留的，一步就能復原合併。",
+        detailAlt:
+          "OpenPencil 中選取的三個 Harbor blue 色票，已統一為同一種填色 2563EB。",
         alt: "OpenPencil 中選取的六個圖示背景都已填滿相同的灰色（#404040）。",
         link: "關於整理相似顏色的 Figma 討論",
       },
@@ -418,6 +437,36 @@ const messages = {
           "按 Command-I 開啟聊天。選取程式碼後按 Command-L，即可附加到聊天中。按 Command-E 可在編輯器和 Agents 視窗之間切換。畫面中的專案是虛構的。",
         alt: "編輯器採用精簡的深色配置，開啟了名為 tide-clock 的虛構專案。左側是檔案清單，中間是 tide.ts，右側是空白聊天。",
       },
+      "vscode-code-move": {
+        intro:
+          "移到另一個檔案的程式碼看起來像一大段刪除和一大段新增。看著它滑到新位置，然後查看剩下的部分。",
+        requires:
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。",
+        task: "審查在檔案之間移動的程式碼",
+        workflow:
+          "開啟包含多個檔案的差異，然後按 Option-F7。移動的程式碼行會在兩個檔案中各摺疊成一列。點按檔案名稱可跳到另一端。同時經過修改的行保持可見。",
+        alt: "VS Code 中的一個比較，其中一個類別移到了獨立的檔案。程式碼區塊從舊檔案滑到新檔案，並摺疊成一列，標明它來自哪裡。接著這些行恢復顯示。",
+      },
+      "vscode-pr-map": {
+        intro:
+          "開啟一個提取要求，每個變更的檔案都會顯示為方塊，並依資料夾分組。變更越多，方塊越大。",
+        requires:
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git。私人提取要求無法透過網址開啟。請改為在你的 Mac 上比較分支。",
+        task: "快速掌握大型提取要求",
+        workflow:
+          "在命令選擇區中選擇 Pull Request Map: Open Comparison，然後貼上公開提取要求的網址。按 Control-Command-M 查看地圖。點按方塊開啟差異，再按 Option-Command-R 將檔案標示為已審查。",
+        alt: "地圖上依資料夾排列著 VS Code 某個提取要求中變更的 192 個檔案。選取名稱 throwIfCanceled 後，使用它的檔案保持明亮。其中一個檔案以差異檢視開啟，接著回到地圖。",
+      },
+      "vscode-peel-stack": {
+        intro:
+          "將一組堆疊的提取要求顯示為一個差異，再查看每個提取要求各自變更了什麼。",
+        requires:
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git。私人提取要求無法透過網址開啟。請改為在你的 Mac 上比較分支。",
+        task: "審查彼此相依的提取要求",
+        workflow:
+          "在命令選擇區中選擇 Git: Peel the Stack，然後貼上其中一個公開提取要求的網址。按 Enter 查看合併後的差異。將編號向右拉出，再向下拖曳，即可逐一查看提取要求。",
+        alt: "21 個 PyTorch 提取要求的清單摺疊成一個合併後的差異。指標拉出第一個編號並向下移動，差異檢視每次顯示一個提取要求。接著清單再次展開。",
+      },
       "vscode-canvas": {
         requires:
           "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。",
@@ -427,10 +476,10 @@ const messages = {
         alt: "在 VS Code 中，三張燈塔海報和三個程式碼檔案排列在同一塊畫布上。連線將 index.html 與它載入的兩個檔案連在一起。畫面放大到 Heceta Head 海報，然後再縮小。",
       },
       "openpencil-spacing-guides": {
-        task: "檢查定價方案的間距",
+        task: "測量一排圖形之間的間距",
         workflow:
-          "把定價卡片一起選中，選擇 View → Compare gaps，或按 Alt+Shift+R。讀取相鄰卡片之間的像素距離。大多數一致時例外會很顯眼。移動前比較特價方案兩邊的間距。",
-        alt: "四張定價卡片選在一起，其中 Pro 方案被突出顯示。",
+          "把圖形一起選中，選擇 View → Compare gaps，或按 Alt+Shift+R。讀取相鄰圖形之間的像素距離。相同的間距顯示灰色標籤，不同的間距顯示紅色標籤。移動前先看清哪個圖形的位置不對。",
+        alt: "一排選取的四個彩色正方形，兩處 24 像素的間距帶灰色標籤，一處 40 像素的間距帶紅色標籤。",
       },
       "openpencil-stress-test-text": {
         task: "查找翻譯版式中溢出的文字",
@@ -477,7 +526,7 @@ const messages = {
         task: "合併 SVG 中幾乎相同的填色",
         workflow:
           "在 SVG-Edit 選單中選擇 Merge shades。查看預覽，取消勾選想分開保留的純色填色。按一下 Merge 套用勾選的群組，或按 Esc 取消。復原一次即可還原所有原色。",
-        alt: "SVG-Edit 的 Merge shades 對話框將 May Milton 海報中相近的顏色歸為一組。",
+        alt: "SVG-Edit 的 Merge shades 對話框將三種相近藍色的五個圖形歸為一組。",
       },
       "squoosh-limit-size": {
         task: "把 JPEG 壓縮到 50 KB 限制內",
@@ -518,10 +567,9 @@ const messages = {
       "univer-unpivot-columns": {
         task: "把月度欄位 Unpivot 成列",
         workflow:
-          "選擇銷售表，在上下文選單中選擇 Unpivot columns。保留 Customer 和 Region 作識別碼。把兩個新欄命名為 Date 和 Sales，建立工作表前先看預覽。現在每個月份都有自己一列，客戶仍附在旁邊。",
-        alt: "新的銷售工作表中，每位客戶每月各占一列。",
-        beforeAlt:
-          "月度銷售欄位旁是 Customer 和 Region 和 Date 和 Sales 欄位的預覽。",
+          "選擇表格，在上下文選單中選擇 Unpivot columns。保留 Item 作識別碼，查看即時預覽，然後點選 Create sheet。現在每個月份在新工作表中都有自己的一列，包含 Item、Date 和 Value，原表保持不變。",
+        alt: "新工作表中，每件物品每月各占一列，包含 Item、Date 和 Value 欄位。",
+        beforeAlt: "月度欄位旁是帶有預覽的 Unpivot columns 面板。",
         link: "談論把月度報表變成列的 Excel 討論",
       },
       "zed-compare-syntax": {
@@ -559,16 +607,16 @@ const messages = {
       "code-server-vertical-tabs": {
         task: "在垂直分頁清單中找已開啟的編輯器",
         workflow:
-          "打開側欄的 Tabs 視圖，在 Filter open tabs 中輸入檔案名稱的一部分。結果仍按編輯器分組，所以兩個 index.ts 檔案可按所屬分組區分。選擇條目回到檔案。",
+          "打開側欄的 Tabs 視圖，在 Filter open tabs 中輸入檔案名稱的一部分，例如 .test。清單中只留下相符的檔案，例如 cart.test.ts 和 tax.test.ts。選擇條目即可切換到該檔案。",
         detailAlt:
           "直向的 Tabs 側邊欄依編輯器窗格將六個檔案分組，orbit.ts 和 planets.ts 並排開啟。",
-        alt: "垂直清單中開啟的 TypeScript 檔案分成兩個編輯器組，位於活動檔案旁。",
+        alt: "活動檔案旁的垂直清單，已開啟的 TypeScript 檔案篩選後只剩 cart.test.ts 和 tax.test.ts。",
       },
       "excalidraw-export-grid": {
         task: "匯出圖畫時保留格線",
         workflow:
-          "開啟 Export image 並勾選 Include grid。對照預覽中的格線檢查平面圖，然後另存為 PNG 或 SVG。你也可以直接將 PNG 複製到文件中。背景與深色模式可分別設定。",
-        alt: "匯出預覽中的平面圖已啟用格線。",
+          "開啟 Export image 並勾選 Include grid。對照預覽中的格線檢查圖形，然後另存為 PNG 或 SVG。你也可以直接將 PNG 複製到文件中。背景與深色模式可分別設定。",
+        alt: "Excalidraw 匯出預覽中的圓角矩形和橢圓，已啟用格線。",
         link: "為什麼 Excalidraw 使用者希望匯出時保留格線",
       },
     },
@@ -583,10 +631,10 @@ const messages = {
       },
       pireel: {
         overview:
-          "在時間軸上修剪和排列片段，設定字幕樣式並匯出 MP4。此版本不提供雲端 AI 或轉錄功能。",
+          "在時間軸上修剪和排列片段，為第一個影片片段手動加上字幕，並匯出 MP4。此版本不提供雲端 AI 或自動轉錄功能。",
         features: {
           "0": "匯入影片片段",
-          "1": "設定字幕樣式",
+          "1": "編輯字幕文字",
           "2": "匯出 MP4 檔案",
         },
       },
@@ -598,6 +646,10 @@ const messages = {
           "1": "變更版面配置",
           "2": "檢閱大綱",
         },
+      },
+      lightcraft: {
+        overview:
+          "LightCraft 是免費開源的 Lightroom 替代方案，可用來整理一次拍攝的相片並進行編輯，而不更動原始檔。你可以同時放大兩張相片，或用選用模組「閃爍對比」在兩者之間來回切換，看看哪張更清晰。選好的相片可以儲存為有檔案名稱的 PDF 縮圖目錄，隨時可以列印。\n\n處理 RAW 檔案或 Lightroom Classic 目錄時，請使用獨立版 LightCraft。智慧型收藏集會變成一般相簿，不再自動更新。由於網頁版在匯出大型 RAW 檔案時多次當機，暫時無法取得。",
       },
     },
     modNames: {
@@ -630,12 +682,15 @@ const messages = {
       "jspaint-mirror-brush": "鏡像畫筆",
       "jspaint-tile-preview": "平鋪預覽",
       "deckcraft-estimate-pacing": "估算講解時間",
+      "vscode-code-move": "觀看程式碼移動",
       "vscode-canvas": "畫布",
       "deckcraft-flag-overflow": "標記溢出",
       "wordcraft-find-repeats": "查找重復段落",
       "wordcraft-check-acronyms": "檢查縮寫",
       "vscode-live-component": "即時元件",
       "vscode-agent-workbench": "代理程式工作區",
+      "vscode-pr-map": "提取要求地圖",
+      "vscode-peel-stack": "展開堆疊",
       "designcraft-size-cover": "計算封面尺寸",
       "designcraft-weigh-copies": "估算印刷重量",
       "cadcraft-total-paths": "匯總路徑長度",
@@ -663,7 +718,9 @@ const messages = {
       "solidcraft-compare-blanks": "比較毛坯",
       "texturecraft-check-seams": "檢查接縫",
       "texturecraft-budget-maps": "貼圖記憶體預算",
+      "photocraft-keep-the-warp": "保持彎曲",
       "photocraft-check-fringes": "檢查雜邊",
+      "photocraft-smooth-brush": "平滑畫筆",
       "posthog-rotate-dashboards": "輪播儀錶盤",
       "opendesign-comments": "設計反饋",
       "opendesign-check-tap-targets": "檢查點按區域",
@@ -689,15 +746,15 @@ const messages = {
       "drawdb-copy-join": "複製兩個表之間最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找沒有匹配索引的外鍵。",
       "actual-budget-check-balances":
-        "匯入前，將 YNAB 檔案中的餘額與交易總額進行比較。",
+        "匯入前，將 YNAB 完整 JSON 匯出檔案中的帳戶餘額與交易總額進行比較。",
       "actual-budget-find-repeats":
-        "列出帳戶、收款人、日期和金額都相同的交易。",
+        "按帳戶、收款人、日期和金額找出可能重複的付款和存款。",
       "stackedit-paste-table":
         "將電子錶格中的單元格區域貼上到編輯器中，生成 Markdown 表格。",
       "stackedit-check-anchors":
         "在預覽中右鍵點選標題連結，查找失效連結並跳轉到對應的 Markdown 程式碼。",
       "mermaid-rename-node": "重命名節點 ID 前，查看所有受影響的行。",
-      "mermaid-number-edges": "點選流程圖中帶編號的箭頭，跳至對應的程式碼行。",
+      "mermaid-number-edges": "點選流程圖中箭頭旁的編號，跳至對應的程式碼行。",
       "plannotator-check-overlaps":
         "發送反饋前，在涉及相同文字的修改之間跳轉。",
       "plannotator-check-anchors": "從無效連結直接跳到它在 Markdown 中的位置。",
@@ -735,6 +792,7 @@ const messages = {
         "在繪制中心圖塊的同時，在實時 3x3 網格中預覽無縫圖案。",
       "deckcraft-estimate-pacing":
         "找出備忘稿朗讀時間超過投影片預定時長的頁面。",
+      "vscode-code-move": "觀看程式碼移到新檔案的過程，然後查看剩下的部分。",
       "vscode-canvas":
         "在卡片上編輯已開啟的檔案，透過連線查看檔案間的匯入關係。",
       "deckcraft-flag-overflow": "跳轉到自動調整後文字仍超出邊框的文字框。",
@@ -744,11 +802,15 @@ const messages = {
         "拖曳 React 程式碼中的數字，就能在下方看到元件的變化。",
       "vscode-agent-workbench":
         "在程式碼旁聊天，並在精簡的深色配置中切換到獨立的 Agents 視窗。",
+      "vscode-pr-map": "將提取要求中的每個檔案顯示為方塊，並放大查看差異。",
+      "vscode-peel-stack":
+        "將一組堆疊的提取要求合為一個差異閱讀，再單獨查看其中任何一個。",
       "designcraft-size-cover":
         "計算膠裝書的書脊寬度、折線位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算單本或整批印刷品的紙張重量。",
-      "cadcraft-total-paths": "按圖層匯總路徑長度，複製總數用於估算切割成本。",
-      "cadcraft-group-circles": "比較圓的直徑，並按圖層複製圓心坐標。",
+      "cadcraft-total-paths":
+        "按圖層匯總直線、圓弧、圓和輕量聚合線的長度，用於估算切割成本。圖塊會被略過。",
+      "cadcraft-group-circles": "按直徑比較獨立的圓，並按圖層複製圓心坐標。",
       "filmcraft-copy-chapters":
         "將時間線標記預覽為 YouTube 章節並複製時間戳。",
       "filmcraft-zoom-clicks":
@@ -764,9 +826,8 @@ const messages = {
       "materialcraft-find-dead-ends": "跳轉到未連接任何材質輸出的分支。",
       "materialcraft-trace-impact":
         "查看從所選節點到受其影響的各個輸出的最短路徑。",
-      "effectcraft-find-gaps":
-        "跳至時間軸上沒有任何啟用的影片或影像圖層的區段。",
-      "effectcraft-find-busy-frames": "跳至時間軸上圖層重疊最多的區段。",
+      "effectcraft-find-gaps": "查找工作區域中沒有任何啟用的可視圖層的空缺。",
+      "effectcraft-find-busy-frames": "跳至工作區域中可視圖層重疊最多的部分。",
       "notecraft-show-backlinks": "跳至其他頁面中連結到目前頁面的段落。",
       "notecraft-find-broken-links":
         "在筆記本的目前搜尋範圍內，找出指向遺失頁面的連結。",
@@ -790,9 +851,12 @@ const messages = {
       "texturecraft-check-seams":
         "找出不吻合的邊緣，避免材質重複時出現明顯接縫。",
       "texturecraft-budget-maps":
-        "比較材質在全解析度和半解析度下分別需要多少顯示記憶體。",
+        "比較材質在全解析度和半解析度下的預計顯示記憶體用量。",
+      "photocraft-keep-the-warp":
+        "對智慧型物件使用 Replace Contents 時，保留 4 × 2、2 × 4 或 4 × 4 的變形。",
       "photocraft-check-fringes":
         "找出去背影像周圍的亮邊或暗邊，並在 Select and Mask 中逐一跳到這些位置。",
+      "photocraft-smooth-brush": "讓快速畫筆筆觸更圓潤，轉角更少。",
       "posthog-rotate-dashboards":
         "選擇在共用螢幕上輪播哪些儀表板，以及多久切換一次。",
       "opendesign-comments": "在留言中提及 @Claude，無需離開設計即可獲得意見。",
@@ -800,9 +864,9 @@ const messages = {
       "presenton-comments": "讓 @Claude 優化單頁投影片。",
       "presenton-flag-overflow": "跳轉到文字被裁切的投影片。",
       "pireel-import-captions": "將 SRT 檔案匯入時間線，生成可編輯的字幕。",
-      "pireel-correct-all": "批量更正字幕中的名稱或短語，保留原有時間。",
+      "pireel-correct-all": "替換每條字幕中重複出現的文字，不改變時間。",
       "musescore-find-parallels":
-        "逐一查看兩個所選聲部之間的平行五度和平行八度。",
+        "在兩個聲部同時起音且各奏單音的位置，查找平行五度和平行八度。",
       "musescore-check-page-turns": "找出演奏者翻頁時間不足的位置。",
       "audacity-detect-plosives":
         "為語音錄音中的爆破音和砰聲添加標記，方便逐個修復。",
@@ -866,7 +930,7 @@ const messages = {
       "univer-quick-pivot":
         "選擇如何依地區和月份將銷售額分組，然後將總計放入新工作表。",
       "posthog-pin-baseline":
-        "釘選儀表板上的數字，並查看重新整理後每個數字的變化幅度。",
+        "釘選已載入的數字卡片的數值，並查看重新整理儀表板後有哪些變化。",
       "univer-keep-latest": "保留每個 ID 的最新列，並儲存較舊的列以供參考。",
       "design-check-tap-zones": "醒目標示過小或重疊的觸控目標。",
       "design-stress-text": "在不改變設計的情況下將標籤加長 35%。",
@@ -897,7 +961,7 @@ const messages = {
         "在設計留言中標記 @Claude 或 @ChatGPT，請它編輯文字或版面。",
       "openpencil-remap-fonts": "更換字型，並為缺少的字重選擇替代。",
       "openpencil-spacing-guides":
-        "在搬動任何元素前，以像素為單位測量定價卡之間的間距。",
+        "在搬動任何元素前，以像素為單位測量圖形之間的間距。",
       "openpencil-stress-test-text":
         "在畫框的副本上預覽更長且帶重音符號的標籤，在翻譯前發現被截斷的文字。",
       "openslide-agent-mentions":
@@ -975,7 +1039,7 @@ const messages = {
       "mail-priority-inbox": "先顯示重要的對話。",
       "calendar-conflict-preview":
         "查看哪些行程重疊，並在儲存前試試最多兩個其他時間。",
-      "mail-split-pane": "在收件匣旁邊閱讀郵件。",
+      "mail-split-pane": "左側保留收件匣，右側閱讀所選對話。",
       inbox: "查看哪些聊天需要回答、審閱計畫或核准。",
       "calendar-focus-blocks": "選擇需要專注多久，然後在行事曆中找到空檔。",
       "mail-compose-dock": "一邊瀏覽收件匣，一邊撰寫草稿。",
@@ -996,7 +1060,7 @@ const messages = {
         "從選單列逐項檢視程式碼變更，並標記已檢查的項目。",
       "openclaw-prompt-preflight": "傳送提示詞前，先查看其中危險指令的警告。",
       "openclaw-session-brief-export":
-        "將你的第一個請求和最近的回覆複製為可編輯的交接內容。",
+        "將你的第一個請求和最新訊息的摘錄複製為可編輯的交接內容。",
       "opencode-diff-bookmarks":
         "釘選 diff 區塊以便稍後查看，並追蹤整個工作區中已檢閱的檔案。",
       "zed-agent-tasks":
@@ -1029,6 +1093,7 @@ const messages = {
     freeAlternative: "{{product}} 的免費開放原始碼替代方案",
     terminalInstall: "從終端機安裝",
     getPaused: "我們正在修正 RAW 相片造成的當機問題，暫時無法取得。",
+    getPausedSaving: "我們正在修正 Mac 版應用的儲存問題，暫時無法取得。",
     excalidrawIntro:
       "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
@@ -1180,7 +1245,7 @@ const messages = {
       stackedit: "撰寫 Markdown 並即時預覽。",
       svgedit: "繪製圖示並編輯 SVG。",
       jspaint: "用經典像素筆刷繪圖。",
-      graphviz: "算繪 DOT 圖並匯出圖表。",
+      graphviz: "算繪 DOT 圖，邊輸入邊查看圖表。",
       memos: "在私密筆記本中快速記錄。",
       "open-webui": "在私密工作區中與你連接的 AI 模型聊天。",
       zen: "以 Firefox 為基礎的瀏覽器，具備工作區與分割檢視。",
@@ -1294,7 +1359,6 @@ const messages = {
     label: "意見回饋",
     placeholder: "告訴我們怎樣能讓這些檔案更好。",
     title: "使用者對以下應用程式的看法： {{name}}",
-    quotes: "使用者原話",
     from: "來源： {{sources}}",
     sourcesMethod: "方法與來源",
     evidence: "閱讀回饋報告",
@@ -1304,13 +1368,13 @@ const messages = {
     barMixed: "正面與負面混合",
     barNegative: "負面",
     countedOne:
-      "我們已計算一人的使用者貼文。評級需要 {{reportsNeeded}} 則使用者貼文。",
+      "目前有 1 則使用者貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     countedMany:
-      "我們已計算 {{count}} 人的使用者貼文。評級需要 {{reportsNeeded}} 則使用者貼文。",
+      "目前有 {{count}} 則親身使用貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     reportsCount: "{{total}} 則使用者貼文",
     reportsCountOne: "{{total}} 則使用者貼文",
-    noReports: "在我們查看的公開論壇中，沒有找到可以計入的使用者貼文。",
-    fewReports: "需要 {{reportsNeeded}} 則使用者貼文才能給予評級。",
+    noReports: "此樣本中沒有計入任何使用者貼文。",
+    fewReports: "需要 {{reportsNeeded}} 則使用者貼文才能給予評分。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 視覺化規劃示範",
@@ -1326,6 +1390,7 @@ const messages = {
     label: "主題：{{theme}}",
   },
   docs: {
+    app: "應用程式",
     navigateAria: "瀏覽檔案",
     pages: "頁面",
     onThisPage: "本頁面內容",
@@ -4114,7 +4179,7 @@ const messages = {
   },
   speed: {
     separateTests:
-      "我們測試了 {{shared}} 兩次。它的評分來自與 {{other}} 的測試。{{extra}} 的評分來自與 {{shared}} 比較的獨立測試。",
+      "{{shared}} 出現在兩項比較中。它的評分來自與 {{other}} 的測試。{{extra}} 的評分來自與 {{shared}} 比較的獨立測試。",
   },
   grades: {
     app: "應用程式",
@@ -4130,7 +4195,9 @@ const messages = {
     notYetGraded: "尚未評分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不適用",
-    setsTheStandard: "樹立標準",
+    reference: "基準應用程式",
+    referenceNote:
+      "基準應用程式（—）：檔案格式由這款應用程式定義。它在「相容性」一項的 100 分會計入「整體」，但這不是測試結果，也不計入已測試的百分比。",
     borderline: "臨界",
     roundOmitted: "略去一輪",
     rangeTo: "至",
@@ -4146,11 +4213,12 @@ const messages = {
   status: {
     notTested: "未測試",
     notGraded: "未評分",
+    notCompared: "未比較",
     cantTestYet: "目前無法測試",
     tooFewReports: "回饋數量不足",
     new: "新推出",
     noDatedReleases: "無附日期的發布版本",
-    couldntCheck: "無法核查",
+    couldntCheck: "無法確認",
     doesNotApply: "不適用",
     noLongerAvailable: "不再提供",
   },
@@ -4158,15 +4226,15 @@ const messages = {
     interface: "各應用程式",
     matrix: "功能",
     fileCompatibility: "相容性",
-    extensionCatalog: "相容性",
     performance: "效能",
+    workflows: "用起來如何？",
     prices: "價格",
     reports: "使用者回饋",
     development: "開發",
     customization: "自訂",
     editorMods: "模組",
     mods: "模組",
-    recommendation: "我們會換嗎？",
+    recommendation: "該換用嗎？",
     questions: "常見問題",
     scoring: "我們的評分方式",
   },
@@ -4184,11 +4252,11 @@ const messages = {
     unverified: "未驗證",
     withMod: "可透過模組",
     showSummary: "顯示摘要",
-    seeFullReport: "查看完整報告",
+    seeFullReport: "查看所有功能",
     permalink: "連結至此功能",
     scroll: "左右滑動表格以查看所有應用程式。",
-    method: "我們如何驗證功能",
-    diagramTests: "圖表庫測試",
+    method: "我們如何檢查功能支援情況",
+    diagramTests: "圖表庫結果",
     handsOn: "親自實測",
     source: "來源",
     mod: "模組",

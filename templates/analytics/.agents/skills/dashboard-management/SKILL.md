@@ -159,6 +159,14 @@ have impressions but no position, so leave them out of the divisor, as the
 Content view's Articles table does. Each run fills about 90 more days of
 history backward, up to `searchConsoleHistoryMonths` (1 to 16, default 16,
 all Search Console keeps).
+The `search_console_ai` step writes `search_console_ai_clicks` and
+`search_console_ai_impressions` per page and day from May 18, 2026: AI
+Overviews and AI Mode together, which Google doesn't separate, and with no
+position or queries. The `search_console_*` totals already include this
+traffic, so never add the two. A day without a row had no reported AI traffic
+only when it falls inside a succeeded run's window; otherwise it wasn't
+collected. It runs only while Search Console runs (turn it off alone with
+`searchConsoleAi: false`).
 The `search_console_queries` step writes `analytics_content_search_queries`:
 each article's top `searchConsoleQueriesPerPage` queries (default 25) per
 Monday-to-Sunday week, with `clicks`, `impressions` and `position_weighted`.

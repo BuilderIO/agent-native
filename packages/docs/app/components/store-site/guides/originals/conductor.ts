@@ -24,21 +24,21 @@ export const conductor: OriginalGuide = {
   plans:
     "Conductor is free on your Mac, using your own plans or keys for each agent. Conductor Cloud needs a paid plan, and its public pages don’t show the price. Checked December 2026.",
   choices: [
-    [
-      "Paradev",
-      "https://paradev.com/",
-      "for another open-source app that runs coding agents in parallel",
-    ],
-    [
-      "cmux",
-      "https://cmux.com/",
-      "for running agents in a Mac terminal with vertical tabs",
-    ],
-    [
-      "Claude Squad",
-      "https://smtg-ai.github.io/claude-squad/",
-      "for managing several agents without leaving the terminal",
-    ],
+    {
+      name: "Paradev",
+      href: "https://paradev.com/",
+      fit: "for another open-source app that runs coding agents in parallel",
+    },
+    {
+      name: "cmux",
+      href: "https://cmux.com/",
+      fit: "for running agents in a Mac terminal with vertical tabs",
+    },
+    {
+      name: "Claude Squad",
+      href: "https://smtg-ai.github.io/claude-squad/",
+      fit: "for managing several agents without leaving the terminal",
+    },
   ],
   guideLink: "See Conductor alternatives",
   studies: [],

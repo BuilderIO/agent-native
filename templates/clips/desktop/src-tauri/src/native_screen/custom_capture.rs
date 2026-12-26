@@ -1258,17 +1258,22 @@ impl CustomScreenCaptureOutputHandler {
         )
     }
 
+    /// Runs after the writers' appends, so the level includes what their live
+    /// mixes saved of this buffer: the main writer's, else a live Clip sink's.
     fn emit_microphone_level(&self, samples: &[f32]) {
         let tick = self.audio_level_tick.fetch_add(1, Ordering::Relaxed);
         if tick % 3 != 0 || samples.is_empty() {
             return;
         }
-        let level = samples
-            .iter()
-            .copied()
-            .map(f32::abs)
-            .fold(0.0_f32, f32::max)
-            .min(1.0);
+        let saved = self.writer.take_saved_mic_peak().or_else(|| {
+            let slot = self.clip_sink.lock().ok()?;
+            slot.as_ref()
+                .filter(|clip| clip.gate.accepts())
+                .and_then(|clip| clip.writer.take_saved_mic_peak())
+        });
+        let Some(level) = mic_meter_level(saved, samples) else {
+            return;
+        };
         let _ = self.app.emit(
             "voice:audio-level",
             serde_json::json!({ "level": level, "source": "mic" }),
@@ -1314,12 +1319,24 @@ impl SCStreamOutputTrait for CustomScreenCaptureOutputHandler {
             if panic_result.is_err() {
                 eprintln!("[mixer] panic while publishing shared {of_type:?} PCM");
             }
+            self.append_to_writers(&sample_buffer, of_type);
             if matches!(of_type, SCStreamOutputType::Microphone) {
                 if let Some(samples) = decoded_mic.as_deref() {
                     self.emit_microphone_level(samples);
                 }
             }
+            return;
         }
+        self.append_to_writers(&sample_buffer, of_type);
+    }
+}
+
+impl CustomScreenCaptureOutputHandler {
+    fn append_to_writers(
+        &self,
+        sample_buffer: &screencapturekit::cm::CMSampleBuffer,
+        of_type: SCStreamOutputType,
+    ) {
         if !self.recording_enabled.load(Ordering::SeqCst) {
             return;
         }
@@ -1336,7 +1353,7 @@ impl SCStreamOutputTrait for CustomScreenCaptureOutputHandler {
             SCStreamOutputType::Audio | SCStreamOutputType::Microphone
         ) {
             let tapped = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                self.writer.rich_audio.offer(&sample_buffer, of_type);
+                self.writer.rich_audio.offer(sample_buffer, of_type);
             }));
             if tapped.is_err() {
                 eprintln!("[rich-tracks] panic while handing {of_type:?} to its track");
@@ -1368,13 +1385,13 @@ impl SCStreamOutputTrait for CustomScreenCaptureOutputHandler {
         if let Ok(slot) = self.clip_sink.lock() {
             if let Some(clip) = slot.as_ref().filter(|clip| clip.gate.accepts()) {
                 let _ = objc2::exception::catch(std::panic::AssertUnwindSafe(|| {
-                    clip.writer.append_sample(&sample_buffer, of_type);
+                    clip.writer.append_sample(sample_buffer, of_type);
                 }));
             }
         }
         let panic_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let exc_result = objc2::exception::catch(std::panic::AssertUnwindSafe(|| {
-                self.writer.append_sample(&sample_buffer, of_type);
+                self.writer.append_sample(sample_buffer, of_type);
             }));
             if let Err(exc) = exc_result {
                 let detail = describe_objc_exception(exc);
@@ -1661,6 +1678,19 @@ impl CustomScreenCaptureWriter {
 
     pub(super) fn is_started(&self) -> bool {
         self.started.load(Ordering::SeqCst)
+    }
+
+    /// What this writer's live mix saved of the mic since the last call: its
+    /// peak after the mix's denoise, gain and limiter, in buffers the writer
+    /// accepted, or `Some(None)` when it saved none. `None` means no live mix.
+    fn take_saved_mic_peak(&self) -> Option<Option<f32>> {
+        let mixer = self.mixer.as_ref()?;
+        Some(
+            mixer
+                .lock()
+                .ok()
+                .and_then(|mut mixer| mixer.take_saved_mic_peak()),
+        )
     }
 
     /// The host time of the first video frame the writer accepted, once one
@@ -1951,20 +1981,22 @@ impl CustomScreenCaptureWriter {
         let Some(input) = guard.mixed_audio_input.clone() else {
             return;
         };
-        for buffer in &emitted {
-            let pts = buffer
+        for mixed in &emitted {
+            let pts = mixed
+                .buffer
                 .sample_timing_info(0)
                 .ok()
                 .and_then(|t| t.presentation_time_stamp.as_seconds());
-            unsafe {
+            let appended = unsafe {
                 self.append_sample_ptr(
                     &mut guard,
                     &input,
-                    buffer.as_ptr(),
+                    mixed.buffer.as_ptr(),
                     track_labels::MIXED_AUDIO,
                     pts,
-                );
-            }
+                )
+            };
+            mixer_guard.note_append(mixed, appended);
             if guard.failed.is_some() {
                 break;
             }
@@ -2154,8 +2186,9 @@ impl CustomScreenCaptureWriter {
                     match emitted {
                         Ok(buffers) => {
                             if let Some(input) = guard.mixed_audio_input.clone() {
-                                for buffer in &buffers {
-                                    let pts = buffer
+                                for mixed in &buffers {
+                                    let pts = mixed
+                                        .buffer
                                         .sample_timing_info(0)
                                         .ok()
                                         .and_then(|t| t.presentation_time_stamp.as_seconds());
@@ -2163,7 +2196,7 @@ impl CustomScreenCaptureWriter {
                                         self.append_sample_ptr(
                                             &mut guard,
                                             &input,
-                                            buffer.as_ptr(),
+                                            mixed.buffer.as_ptr(),
                                             track_labels::MIXED_AUDIO,
                                             pts,
                                         );
@@ -2306,6 +2339,23 @@ fn one_pole_coefficient(tau_seconds: f32, sample_rate: i32) -> f32 {
         return 1.0;
     }
     -(-1.0 / (tau_seconds * sample_rate as f32)).exp_m1()
+}
+
+/// The recording bar's level for a mic buffer whose raw samples are `raw`,
+/// given what a writer's live mix saved of the mic since the last reading
+/// (`take_saved_mic_peak`). Without a live mix the mic is saved as captured,
+/// so the raw peak is its level; a mix that saved nothing since sends none.
+fn mic_meter_level(saved: Option<Option<f32>>, raw: &[f32]) -> Option<f32> {
+    saved.unwrap_or_else(|| Some(peak_level(raw)))
+}
+
+fn peak_level(samples: &[f32]) -> f32 {
+    samples
+        .iter()
+        .copied()
+        .map(f32::abs)
+        .fold(0.0_f32, f32::max)
+        .min(1.0)
 }
 
 struct MicAutoGain {
@@ -2477,6 +2527,7 @@ struct MixGainStage {
     voice_cleanup_enabled: bool,
     mic: MicAutoGain,
     limiter: PeakLimiter,
+    mic_peak: f32,
 }
 
 impl MixGainStage {
@@ -2485,6 +2536,7 @@ impl MixGainStage {
             voice_cleanup_enabled,
             mic: MicAutoGain::new(sample_rate),
             limiter: PeakLimiter::new(sample_rate),
+            mic_peak: 0.0,
         }
     }
 
@@ -2494,14 +2546,29 @@ impl MixGainStage {
         } else {
             1.0
         };
-        let left = system.0 + mic.0 * mic_gain;
-        let right = system.1 + mic.1 * mic_gain;
+        let mic = (mic.0 * mic_gain, mic.1 * mic_gain);
+        let left = system.0 + mic.0;
+        let right = system.1 + mic.1;
         let limit = self.limiter.next_gain(left.abs().max(right.abs()));
+        let saved_mic = (mic.0.abs().max(mic.1.abs()) * limit).min(1.0);
+        self.mic_peak = self.mic_peak.max(saved_mic);
         (
             (left * limit).clamp(-1.0, 1.0),
             (right * limit).clamp(-1.0, 1.0),
         )
     }
+
+    /// The loudest mic sample mixed since the last call, as the mix saves it:
+    /// after the mic's gain and the shared limiter.
+    fn take_mic_peak(&mut self) -> f32 {
+        std::mem::take(&mut self.mic_peak)
+    }
+}
+
+/// A mixed buffer for the writer, with the loudest mic sample mixed into it.
+struct MixedAudio {
+    buffer: screencapturekit::cm::CMSampleBuffer,
+    mic_peak: f32,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -2595,6 +2662,7 @@ struct LiveAudioMixer {
     mic: MixerTimeline,
     mic_denoiser: Option<MicDenoiser>,
     gain: MixGainStage,
+    saved_mic_peak: Option<f32>,
     created_at: Instant,
 }
 
@@ -2651,12 +2719,19 @@ impl LiveAudioMixer {
             mic: MixerTimeline::new(),
             mic_denoiser: voice_cleanup_enabled.then(MicDenoiser::new),
             gain: MixGainStage::new(sample_rate, voice_cleanup_enabled),
+            saved_mic_peak: None,
             created_at: Instant::now(),
         })
     }
 
     fn push(&mut self, source: MixSource, interleaved: &[f32], pts_seconds: f64) {
         if source == MixSource::Mic {
+            if matches!(
+                self.classify(&self.mic, Instant::now()),
+                SourceBound::Stalled
+            ) {
+                self.saved_mic_peak = None;
+            }
             let processed = self
                 .mic_denoiser
                 .as_mut()
@@ -2695,8 +2770,21 @@ impl LiveAudioMixer {
             if let Some(denoiser) = self.mic_denoiser.as_mut() {
                 denoiser.reset();
             }
+            self.saved_mic_peak = None;
         }
         self.pause_offset_seconds = seconds;
+    }
+
+    fn note_append(&mut self, mixed: &MixedAudio, accepted: bool) {
+        if accepted {
+            self.saved_mic_peak = Some(self.saved_mic_peak.unwrap_or(0.0).max(mixed.mic_peak));
+        }
+    }
+
+    /// The loudest mic sample in mixed buffers the writer accepted since the
+    /// last call or pause, or `None` when it accepted none.
+    fn take_saved_mic_peak(&mut self) -> Option<f32> {
+        self.saved_mic_peak.take()
     }
 
     fn set_min_start(&mut self, start_seconds: f64) {
@@ -2776,10 +2864,7 @@ impl LiveAudioMixer {
         }
     }
 
-    fn drain_ready(
-        &mut self,
-        flush: bool,
-    ) -> Result<Vec<screencapturekit::cm::CMSampleBuffer>, String> {
+    fn drain_ready(&mut self, flush: bool) -> Result<Vec<MixedAudio>, String> {
         if flush {
             let processed = self.mic_denoiser.as_mut().map(MicDenoiser::flush);
             if let Some(processed) = processed {
@@ -2809,7 +2894,10 @@ impl LiveAudioMixer {
                 interleaved[f * 2] = left;
                 interleaved[f * 2 + 1] = right;
             }
-            emitted.push(self.build_sample_buffer(&interleaved, a)?);
+            emitted.push(MixedAudio {
+                buffer: self.build_sample_buffer(&interleaved, a)?,
+                mic_peak: self.gain.take_mic_peak(),
+            });
             a = b;
         }
         self.out_pos = safe_end;
@@ -4978,6 +5066,199 @@ mod fragment_fence_tests {
             &second_system,
             &second_microphone,
         ]);
+    }
+}
+
+#[cfg(test)]
+mod mic_meter_tests {
+    use super::*;
+
+    /// The bar's "audible" line (`MIC_AUDIBLE_LEVEL` in shared/audio-meter.ts):
+    /// a level at or above it keeps the "No mic sound" warning away.
+    const AUDIBLE: f32 = 0.012;
+    const BUFFER_FRAMES: usize = 1024;
+
+    fn signal(seconds: usize, sample: impl FnMut(f32) -> f32) -> Vec<f32> {
+        let rate = AUDIO_OUTPUT_SAMPLE_RATE as f32;
+        (0..seconds * AUDIO_OUTPUT_SAMPLE_RATE as usize)
+            .map(|i| i as f32 / rate)
+            .map(sample)
+            .collect()
+    }
+
+    /// A soft voiced vowel at a syllable rate: raw peaks near 0.005, under
+    /// the bar's line until the recording's gain lifts it.
+    fn soft_voice(seconds: usize) -> Vec<f32> {
+        let tau = std::f32::consts::TAU;
+        signal(seconds, |t| {
+            let syllables = 0.5 + 0.5 * (tau * 4.0 * t).sin().max(0.0);
+            let harmonics: f32 = [1.0, 0.8, 0.6, 0.5, 0.35, 0.25, 0.2, 0.15]
+                .iter()
+                .enumerate()
+                .map(|(n, weight)| weight * (tau * 140.0 * (n + 1) as f32 * t).sin())
+                .sum();
+            0.002 * syllables * harmonics
+        })
+    }
+
+    fn tone(seconds: usize, frequency: f32, amplitude: f32) -> Vec<f32> {
+        signal(seconds, |t| {
+            amplitude * (std::f32::consts::TAU * frequency * t).sin()
+        })
+    }
+
+    /// Steady hiss at rms ~0.009, as from a noisy preamp: raw peaks over the
+    /// bar's line, and the recording's denoiser removes it.
+    fn background_noise(seconds: usize) -> Vec<f32> {
+        let mut seed: u32 = 0x1234_5678;
+        signal(seconds, |_| {
+            seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+            ((seed >> 8) as f32 / (1u32 << 24) as f32 - 0.5) * 0.03
+        })
+    }
+
+    fn stereo(mono: &[f32]) -> Vec<f32> {
+        mono.iter().flat_map(|&sample| [sample, sample]).collect()
+    }
+
+    /// Records `mono` as a mic-only writer with voice cleanup does (push into
+    /// its live mix, drain, and the writer accepts every buffer) and reads the
+    /// meter every third buffer, as the capture handler does: (seconds, raw
+    /// peak, level sent).
+    fn meter_readings(mono: &[f32]) -> Vec<(f64, f32, Option<f32>)> {
+        let mut mixer = LiveAudioMixer::new(false, true, false, true).unwrap();
+        let mut readings = Vec::new();
+        for (index, buffer) in mono.chunks(BUFFER_FRAMES).enumerate() {
+            let seconds = (index * BUFFER_FRAMES) as f64 / AUDIO_OUTPUT_SAMPLE_RATE as f64;
+            mixer.push(MixSource::Mic, &stereo(buffer), seconds);
+            for mixed in mixer.drain_ready(false).unwrap() {
+                mixer.note_append(&mixed, true);
+            }
+            if index % 3 == 0 {
+                let level = mic_meter_level(Some(mixer.take_saved_mic_peak()), buffer);
+                readings.push((seconds, peak_level(buffer), level));
+            }
+        }
+        readings
+    }
+
+    #[test]
+    fn a_quiet_mic_with_gain_shows_a_level_and_no_warning() {
+        let readings = meter_readings(&soft_voice(4));
+        for &(seconds, raw, level) in &readings {
+            assert!(raw < AUDIBLE, "raw peak {raw} at {seconds:.2}s");
+            if seconds >= 1.0 {
+                let level = level.unwrap_or(0.0);
+                assert!(
+                    level >= AUDIBLE,
+                    "quiet mic shows {level} at {seconds:.2}s, under the line: the warning shows"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn noise_the_recording_denoises_away_shows_under_the_line() {
+        let readings = meter_readings(&background_noise(10));
+        for &(seconds, raw, level) in readings.iter().filter(|reading| reading.0 >= 8.0) {
+            assert!(raw >= AUDIBLE, "raw peak {raw} at {seconds:.2}s");
+            let level = level.expect("missing denoised mic level");
+            assert!(
+                level < AUDIBLE,
+                "denoised hiss shows {level} at {seconds:.2}s"
+            );
+        }
+    }
+
+    #[test]
+    fn a_loud_voice_shows_its_level_unboosted() {
+        let readings = meter_readings(&tone(3, 220.0, 0.3));
+        for &(seconds, _, level) in readings.iter().filter(|reading| reading.0 >= 1.0) {
+            let level = level.unwrap_or(0.0);
+            assert!((level - 0.3).abs() < 0.01, "level {level} at {seconds:.2}s");
+        }
+    }
+
+    #[test]
+    fn digital_silence_shows_silence() {
+        let readings = meter_readings(&vec![0.0; 2 * AUDIO_OUTPUT_SAMPLE_RATE as usize]);
+        assert!(readings.iter().all(|reading| reading.2 == Some(0.0)));
+    }
+
+    #[test]
+    fn the_shared_limiter_lowers_the_saved_mic_and_its_level() {
+        let mic = tone(2, 220.0, 0.3);
+        let system = tone(2, 330.0, 0.9);
+        let saved_peak = |with_system: bool| {
+            let mut stage = MixGainStage::new(AUDIO_OUTPUT_SAMPLE_RATE as i32, true);
+            for (index, &sample) in mic.iter().enumerate() {
+                let loud = if with_system { system[index] } else { 0.0 };
+                stage.frame((loud, loud), (sample, sample));
+                if index == AUDIO_OUTPUT_SAMPLE_RATE as usize {
+                    stage.take_mic_peak();
+                }
+            }
+            stage.take_mic_peak()
+        };
+        let alone = saved_peak(false);
+        let limited = saved_peak(true);
+        assert!((alone - 0.3).abs() < 0.01, "mic alone {alone}");
+        assert!(limited < alone * 0.9, "limited {limited}, alone {alone}");
+    }
+
+    /// A mic-only mix holding a second of 0.3 tone, drained: what the writer
+    /// is offered, before it accepts any of it.
+    fn drained_tone() -> (LiveAudioMixer, Vec<MixedAudio>) {
+        let mut mixer = LiveAudioMixer::new(false, true, false, false).unwrap();
+        mixer.push(MixSource::Mic, &stereo(&tone(1, 220.0, 0.3)), 0.0);
+        let mixed = mixer.drain_ready(true).unwrap();
+        assert!(!mixed.is_empty());
+        (mixer, mixed)
+    }
+
+    #[test]
+    fn the_meter_reads_only_what_the_writer_accepted_since_its_last_reading() {
+        let (mut mixer, mixed) = drained_tone();
+        mixer.note_append(&mixed[0], false);
+        assert_eq!(mixer.take_saved_mic_peak(), None);
+        assert_eq!(
+            mic_meter_level(Some(mixer.take_saved_mic_peak()), &[0.5]),
+            None
+        );
+        for buffer in &mixed {
+            mixer.note_append(buffer, true);
+        }
+        let peak = mixer.take_saved_mic_peak().unwrap();
+        assert!((peak - 0.3).abs() < 0.01, "saved peak {peak}");
+        assert_eq!(mixer.take_saved_mic_peak(), None);
+    }
+
+    #[test]
+    fn a_reading_left_unread_at_a_pause_is_not_shown_after_it() {
+        let (mut mixer, mixed) = drained_tone();
+        for buffer in &mixed {
+            mixer.note_append(buffer, true);
+        }
+        mixer.set_pause_offset(2.0);
+        assert_eq!(mixer.take_saved_mic_peak(), None);
+    }
+
+    #[test]
+    fn silence_after_a_mic_stall_does_not_replay_an_unread_peak() {
+        let (mut mixer, mixed) = drained_tone();
+        mixer.note_append(&mixed[0], true);
+        mixer.mic.last_push = Some(Instant::now() - MIX_STALL_TIMEOUT);
+        mixer.push(MixSource::Mic, &[0.0; BUFFER_FRAMES * 2], 1.0);
+        for buffer in mixer.drain_ready(false).unwrap() {
+            mixer.note_append(&buffer, true);
+        }
+        assert_eq!(mixer.take_saved_mic_peak(), Some(0.0));
+    }
+
+    #[test]
+    fn without_a_live_mix_the_meter_shows_the_raw_peak() {
+        assert_eq!(mic_meter_level(None, &[0.004, -0.01, 0.002]), Some(0.01));
+        assert_eq!(mic_meter_level(None, &[0.0; 8]), Some(0.0));
     }
 }
 

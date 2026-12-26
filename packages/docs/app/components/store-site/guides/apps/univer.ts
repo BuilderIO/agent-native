@@ -8,17 +8,17 @@ export const univer: AppGuide = {
   path: "/apps/reviews/univer/",
   title: "Univer Sheets review: a free spreadsheet for your own app",
   description:
-    "Univer Sheets puts a spreadsheet inside your web app for free. Keep Excel for workbooks you exchange with colleagues, or budget for Univer’s commercial license.",
+    "Univer Sheets embeds a free spreadsheet in your own web app, with formulas, sorting, filtering, comments and color rules. Excel files, charts and live editing are paid features, from $99 a month.",
   edition:
     "Reviewed December 2026 · Univer Sheets 1.6.3 · Compared with Microsoft Excel",
   intro:
     "Univer Sheets puts a spreadsheet inside your web app. Here’s what’s free and **which everyday Excel tools you’d have to pay for**.",
   choice: "A free, open-source spreadsheet for developers",
   reason:
-    "Univer Sheets puts a working spreadsheet inside your own web app, free for commercial use. As a replacement for Excel on your desk, it leaves out too much.",
+    "Univer Sheets puts a working spreadsheet inside your own web app, free for commercial use. Excel files, charts, PivotTables and live editing are commercial features.",
   verdict: {
     intro:
-      "**Choose Univer Sheets if you’re building a spreadsheet into your own app.** For an order form or a price list, you can use its free tools. Its maker charges for Excel file support.",
+      "**Univer Sheets is for building a spreadsheet into your own app.** The free tools can cover an order form or a price list. Excel file support is a paid feature, and commercial plans start at $99 a month.",
     good: [
       "**It works inside your own page.** Developers can embed a spreadsheet in a web page and choose where to save the data.",
       "**The core is free, even in a product you sell.** That covers formulas, sorting, filtering, comments and color rules.",
@@ -30,6 +30,7 @@ export const univer: AppGuide = {
       "**Saving is your job.** Univer Sheets doesn’t store anything until a developer adds that. The Agent-Native version does save your sheet, but only on that computer.",
     ],
   },
+  opensWithClip: true,
   slides: [],
   headline: "Will Univer Sheets feel familiar after Excel?",
   body: "For a list or a budget, **the free edition includes a formula engine, sorting and filters**. You can also add comments and use color rules to highlight cells.",
@@ -67,7 +68,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "A script typed nine formulas into a made-up list of 24 sales, including XLOOKUP and FILTER. **Every answer was right.** On a sample furniture quote, it changed six chairs to eight and the total updated. Check Univer’s list of supported formulas for the others your workbook needs.",
+            "**All nine formulas we tried gave the right answer**, including XLOOKUP and FILTER, and a total updated when we changed a quantity. Check Univer’s list of supported formulas for the others your workbook needs.",
           ],
         },
       ],
@@ -105,7 +106,36 @@ export const univer: AppGuide = {
   ],
   compatibility: {
     heading: "Can Univer Sheets open an Excel workbook?",
-    body: "**Univer lists Excel import and export as paid features.** We haven’t tried the commercial version. For a small list, you can copy the cells and check the result. To work on a whole workbook without paying, consider LibreOffice Calc, and check the copy in Excel before you send it.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Budget for the commercial version if people will bring Excel files.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Excel workbook (.xlsx), free version",
+          cells: [
+            { status: "missing", text: "Paid feature" },
+            "Univer lists Excel import and export as commercial features, from $99 a month. The commercial version is untried here.",
+          ],
+        },
+        {
+          app: "Small list, cells copied by hand",
+          cells: [
+            { status: "unknown", text: "Not tested" },
+            "You can copy the cells, but check the result yourself.",
+          ],
+        },
+        {
+          app: "Sheet data in your own web app",
+          cells: [
+            { status: "partial", text: "You add the storage" },
+            "Univer Sheets doesn’t store anything until a developer adds that. Decide where changes are saved before customers use it.",
+          ],
+        },
+      ],
+    },
+    body: "**To work on a whole workbook without paying, consider LibreOffice Calc**, and check the copy in Excel before you send it.",
     evidence: {
       label: "See what’s in each version",
       href: "https://univer.ai/pricing/",
@@ -113,11 +143,10 @@ export const univer: AppGuide = {
   },
   takeaway:
     "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits. Budget for the commercial version if they’ll expect charts or Excel files.\n\n**Stay with Excel if you just need a spreadsheet.** Univer lists opening and saving Excel files as paid features. If you want to stop paying for Excel, start with our guide to Excel alternatives instead.",
-  feedback:
-    "We leave bug reports out of the user feedback grade for every app.",
+  feedback: "We don’t count bug reports here.",
   method: [
     [
-      "Excel sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "Excel is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
       "We couldn’t verify a full year of dated releases for Excel, so we removed its Development grade.",
@@ -129,13 +158,18 @@ export const univer: AppGuide = {
       "Univer Sheets’ features grade went from a D to a C because we now give half a point for features its maker sells in the paid commercial version. The free version didn’t change.",
     ],
   ],
+  credits: [
+    {
+      text: "Excel picture: This is Microsoft’s own Project Planner template.",
+    },
+  ],
   original: "excel",
   studies: {},
   notes: {
     "excel-macros":
       "Univer Sheets can’t run Excel macros. Developers can automate it with their own code.",
     "importing-and-cleaning-data-on-repeat":
-      "Excel does this with Power Query. We found nothing like it in Univer’s documentation.",
+      "Excel does this with Power Query. Nothing like it was found in Univer’s documentation.",
     "several-people-editing-at-once":
       "Univer Sheets has this only in its commercial version.",
     pivottables:
@@ -147,7 +181,7 @@ export const univer: AppGuide = {
     "sorting-and-filtering":
       "Both apps include sorting and filters. In Univer Sheets, sorting a list of 24 sales kept each row together, and deleting filtered rows left the hidden ones alone.",
     "cell-formulas":
-      "Nine formulas we tried in Univer Sheets gave the right answers. Check its list of supported functions before moving a workbook.",
+      "Nine formulas tried in Univer Sheets gave the right answers. Check its list of supported functions before moving a workbook.",
   },
   questions: [
     [
@@ -170,7 +204,7 @@ export const univer: AppGuide = {
     ],
     [
       "Does Univer Sheets work on a phone?",
-      "**We haven’t tried it, so test it before you count on it.** Univer has a version of its controls for phones. A report about version 1.0.4 says that in a browser set to phone size, the cell menu left out Copy, Cut and Paste.",
+      "**It is untried here, so test it before counting on it.** Univer has a version of its controls for phones. A report about version 1.0.4 says that in a browser set to phone size, the cell menu left out Copy, Cut and Paste.",
       "The report about phones",
       "https://github.com/dream-num/univer/issues/8623",
     ],

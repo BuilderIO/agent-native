@@ -65,16 +65,14 @@ import {
 import {
   appValues,
   gradeColumns,
-  benchmarkFields,
   fileNotes,
   gradesMarkdown,
   gradeText,
   missingFileNote,
-  notCountedText,
   overallValue,
   rankApps,
-  rankingFields,
   rankingNote,
+  testedText,
   unrankedNote,
 } from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
@@ -842,20 +840,26 @@ function benchmarkPages() {
   ]
     .filter(Boolean)
     .join(" ");
-  const fields = rankingFields(result);
   const ranking = result.ranked.map((row) => {
     const grades = appValues(row);
     const others = gradesMarkdown(
       grades,
-      gradeColumns.map((label, i) => i > 0 && fields.includes(label)),
+      gradeColumns.map((_, i) => i > 0),
     ).map((line) => {
       const months =
         line.startsWith("- Development") && releaseMonths(row.project);
-      return line.slice(2) + (months ? ` (a release in ${months})` : "");
+      const text = line.slice(2) + (months ? ` (a release in ${months})` : "");
+      if (!row.reports || !line.startsWith("- User feedback")) return text;
+      const count = ` (${row.reports} ${row.reports === 1 ? "report" : "reports"})`;
+      return text.includes("/100")
+        ? text.replace("/100", "/100" + count)
+        : text + count;
     });
     return [
       `- ${row.rank === null ? "" : `#${row.rank} · `}[${row.app}](${benchmarkHref(row)}), compared with ${row.original}`,
-      "Overall · " + gradeText(overallValue(grades)),
+      "Overall · " +
+        gradeText(overallValue(grades)) +
+        (row.score === null ? "" : " · " + testedText(row.measured)),
       ...others,
       ...(connections[row.id] ? [connections[row.id]] : []),
     ].join("; ");
@@ -871,9 +875,7 @@ function benchmarkPages() {
         "",
         "## Rankings",
         "",
-        ...[rankingNote(result), notCountedText(benchmarkFields)].flatMap(
-          (note) => (note ? [note, ""] : []),
-        ),
+        ...[rankingNote(result)].flatMap((note) => (note ? [note, ""] : [])),
         ...ranking,
         "",
         ...fileNotes(result.ranked.map((row) => appValues(row))).flatMap(

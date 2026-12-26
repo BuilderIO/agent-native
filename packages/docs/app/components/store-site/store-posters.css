@@ -5,9 +5,10 @@
   color: var(--b-text-primary);
 }
 
-/* The Featured card: the picture in its own shape, beside the text when there is room. */
+/* The Featured card: the picture beside the text when there is room. */
 .store-hero {
   display: flex;
+  height: 100%;
   flex-direction: column;
   gap: 12px;
 }
@@ -31,5 +32,13 @@
   .store-hero-text {
     min-width: 0;
     padding: clamp(16px, 3cqw, 40px);
+  }
+}
+/* On the large tile at mid widths the icon sits above the title, so long
+   app names keep the full text width instead of breaking mid-word. */
+@container (480px <= width < 720px) {
+  .store-hero-heading {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

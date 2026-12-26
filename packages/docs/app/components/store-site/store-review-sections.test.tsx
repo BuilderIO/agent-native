@@ -1,0 +1,68 @@
+// @vitest-environment jsdom
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { cleanup, render } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { afterEach, assert, expect, it } from "vitest";
+
+import { docsI18nCatalog } from "../../i18n";
+import { reviewReport } from "../../lib/store-review.server";
+import { reviewFor, reviews } from "./guides";
+import type { AppGuide } from "./guides/types";
+import { StoreReview } from "./store-review";
+
+afterEach(cleanup);
+
+/** The grades in the table and beside the sections’ headings, by section. */
+function grades(review: AppGuide) {
+  const { container } = render(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreReview {...reviewReport(review)} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const table = container.querySelector("table");
+  const row = table?.querySelector("tbody tr");
+  assert(table && row);
+  const columns = [...table.querySelectorAll("thead th")].map(
+    (column) => column.textContent,
+  );
+  const sections = [
+    ["Features", "#matrix"],
+    ["Compatibility", "#file-compatibility"],
+    ["Performance", "#performance"],
+  ].flatMap(([column = "", id = ""]) => {
+    const section = container.querySelector(id);
+    return section ? [{ column, section }] : [];
+  });
+  return {
+    table: sections.map(({ column }) => {
+      const cell = [...row.children].at(columns.indexOf(column));
+      // The link holds the grade. The panel after it explains the grade.
+      const shown = cell?.querySelector("a") ?? cell;
+      return [column, shown?.querySelector(".tabular-nums")?.textContent];
+    }),
+    headings: sections.map(({ column, section }) => [
+      column,
+      section.querySelector("h2 + .tabular-nums")?.textContent,
+    ]),
+  };
+}
+
+it.each(reviews)(
+  "shows the table’s grades beside the $name review’s headings",
+  (review) => {
+    const { table, headings } = grades(review);
+    expect(headings).toEqual(table);
+  },
+);
+
+it("shows Brave’s Performance grade beside the heading", () => {
+  const brave = reviewFor("brave");
+  assert(brave);
+  const { headings } = grades(brave);
+  expect(headings).toContainEqual([
+    "Performance",
+    expect.stringMatching(/^[A-D][\d.]+$/),
+  ]);
+});

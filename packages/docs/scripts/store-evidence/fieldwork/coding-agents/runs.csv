@@ -1,39 +1,28 @@
-Job,App,Version,Round,Total ms,Our reply waits ms,App time ms,Replies,Check passed,Counts
-Start the app,OpenCode,opencode v2.6.7,1,342.8,0,342.8,,yes,no
-Start the app,Claude Code,2.1.355 (Claude Code),1,205.4,0,205.4,,yes,no
-Reopen a long conversation,OpenCode,opencode v2.6.7,1,493.8,0,493.8,,yes,yes
-Reopen a long conversation,Claude Code,2.1.355 (Claude Code),1,208.9,0,208.9,,yes,yes
-Read 40 files and change them,OpenCode,opencode v2.6.7,1,58983.2,41125.5,17857.7,82,yes,yes
-Read 40 files and change them,Claude Code,2.1.355 (Claude Code),1,45277.0,41129.5,4147.5,82,yes,yes
-Start the app,Claude Code,2.1.355 (Claude Code),2,173.9,0,173.9,,yes,yes
-Start the app,OpenCode,opencode v2.6.7,2,530.9,0,530.9,,yes,yes
-Reopen a long conversation,Claude Code,2.1.355 (Claude Code),2,226.7,0,226.7,,yes,yes
-Reopen a long conversation,OpenCode,opencode v2.6.7,2,485.3,0,485.3,,yes,yes
-Read 40 files and change them,Claude Code,2.1.355 (Claude Code),2,44949.3,41135.6,3813.7,82,yes,yes
-Read 40 files and change them,OpenCode,opencode v2.6.7,2,59143.7,41127.7,18016.0,82,yes,yes
-Start the app,OpenCode,opencode v2.6.7,3,336.0,0,336.0,,yes,yes
-Start the app,Claude Code,2.1.355 (Claude Code),3,179.6,0,179.6,,yes,yes
-Reopen a long conversation,OpenCode,opencode v2.6.7,3,2268.7,0,2268.7,,yes,yes
-Reopen a long conversation,Claude Code,2.1.355 (Claude Code),3,202.2,0,202.2,,yes,yes
-Read 40 files and change them,OpenCode,opencode v2.6.7,3,59098.6,41104.1,17994.5,82,yes,yes
-Read 40 files and change them,Claude Code,2.1.355 (Claude Code),3,45086.1,41117.1,3969.0,82,yes,yes
-Start the app,Claude Code,2.1.355 (Claude Code),4,181.0,0,181.0,,yes,yes
-Start the app,OpenCode,opencode v2.6.7,4,340.7,0,340.7,,yes,yes
-Reopen a long conversation,Claude Code,2.1.355 (Claude Code),4,199.7,0,199.7,,yes,yes
-Reopen a long conversation,OpenCode,opencode v2.6.7,4,479.3,0,479.3,,yes,yes
-Start the app,OpenCode,opencode v2.6.7,5,336.2,0,336.2,,yes,yes
-Start the app,Claude Code,2.1.355 (Claude Code),5,188.7,0,188.7,,yes,yes
-Reopen a long conversation,OpenCode,opencode v2.6.7,5,540.6,0,540.6,,yes,yes
-Reopen a long conversation,Claude Code,2.1.355 (Claude Code),5,207.2,0,207.2,,yes,yes
-Read 200 files,OpenCode,opencode v2.6.7,1,140496.0,100808.3,39687.7,201,yes,yes
-Read 200 files,Claude Code,2.1.355 (Claude Code),1,110884.6,100833.8,10050.8,201,yes,yes
-Read 200 files,Claude Code,2.1.355 (Claude Code),2,111411.2,100803.3,10607.9,201,yes,yes
-Read 200 files,OpenCode,opencode v2.6.7,2,140561.0,100814.7,39746.3,201,yes,yes
-Read 200 files,OpenCode,opencode v2.6.7,3,140592.6,100816.6,39776.0,201,yes,yes
-Read 200 files,Claude Code,2.1.355 (Claude Code),3,111012.9,100821.7,10191.1,201,yes,yes
-Search a large project for 100 phrases,OpenCode,opencode v2.6.7,1,8754.3,3011.0,5743.4,6,yes,yes
-Search a large project for 100 phrases,Claude Code,2.1.355 (Claude Code),1,10455.2,3006.4,7448.8,6,yes,yes
-Search a large project for 100 phrases,Claude Code,2.1.355 (Claude Code),2,10501.1,3012.3,7488.8,6,yes,yes
-Search a large project for 100 phrases,OpenCode,opencode v2.6.7,2,9027.3,3010.3,6017.0,6,yes,yes
-Search a large project for 100 phrases,OpenCode,opencode v2.6.7,3,8723.3,3010.2,5713.1,6,yes,yes
-Search a large project for 100 phrases,Claude Code,2.1.355 (Claude Code),3,10427.9,3005.2,7422.7,6,yes,yes
+app,task,round,ms
+Codex CLI,Read and edit 40 VS Code files,1,4124.753
+Codex CLI,Read and edit 40 VS Code files,2,4167.491
+Codex CLI,Read and edit 40 VS Code files,3,4184.685
+Codex CLI,Read 200 VS Code files,1,11070.621
+Codex CLI,Read 200 VS Code files,2,11084.044
+Codex CLI,Read 200 VS Code files,3,11015.815
+Codex CLI,Search Git’s source for 100 phrases,1,4467.619
+Codex CLI,Search Git’s source for 100 phrases,2,4563.11
+Codex CLI,Search Git’s source for 100 phrases,3,4487.123
+Claude Code,Read and edit 40 VS Code files,1,4228.431
+Claude Code,Read and edit 40 VS Code files,2,4162.346
+Claude Code,Read and edit 40 VS Code files,3,4166.841
+Claude Code,Read 200 VS Code files,1,11215.15
+Claude Code,Read 200 VS Code files,2,11083.238
+Claude Code,Read 200 VS Code files,3,11073.256
+Claude Code,Search Git’s source for 100 phrases,1,4754.467
+Claude Code,Search Git’s source for 100 phrases,2,4756.439
+Claude Code,Search Git’s source for 100 phrases,3,4722.565
+OpenCode,Read and edit 40 VS Code files,1,13116.645
+OpenCode,Read and edit 40 VS Code files,2,13239.285
+OpenCode,Read and edit 40 VS Code files,3,12992.855
+OpenCode,Read 200 VS Code files,1,30028.053
+OpenCode,Read 200 VS Code files,2,30056.885
+OpenCode,Read 200 VS Code files,3,30104.719
+OpenCode,Search Git’s source for 100 phrases,1,4923.542
+OpenCode,Search Git’s source for 100 phrases,2,4852.734
+OpenCode,Search Git’s source for 100 phrases,3,4833.383

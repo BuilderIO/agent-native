@@ -48,7 +48,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "My Mac has no NVIDIA card. Can ComfyUI still run?",
-      "**Yes. The Agent-Native version runs on the CPU.** Open start-here-no-model.json under Workflows and run it offline to see a solid color inverted. For text-to-image generation, you’ll need to supply a compatible model.",
+      "**Yes. The Agent-Native version runs on the CPU.** Its no-model workflow inverts a solid color offline, so you can see the nodes work before supplying a compatible model for text-to-image generation.",
       "ComfyUI hardware requirements",
       "https://docs.comfy.org/installation/system_requirements",
     ],
@@ -256,7 +256,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I export a full set of texture maps from MaterialCraft in a browser?",
-      "**We saw no download during three browser attempts.** In a separate Mac test, the Atomic graph exported one 16-bit height PNG. Brightness Value was a number in that graph and produced no second image. We haven’t verified a full set of maps.",
+      "**No browser download appeared in three attempts.** In a separate Mac test, we exported one height map as a 16-bit PNG. We haven’t verified a full set of maps.",
       "MaterialCraft bitmap export results",
       "#matrix",
     ],
@@ -334,13 +334,13 @@ export const artsQuestions: Record<string, Question[]> = {
   warp: [
     [
       "Can I copy just one command’s output in Ghostty?",
-      "**Hold ⌘ and triple-click anywhere in the output, then press ⌘C.** With shell integration active, Ghostty selects the output of that command. On Mac, press ⌘⇧↑ to jump back to the previous prompt if the error has scrolled out of view.",
+      "**Yes. Hold ⌘ and triple-click the output, then press ⌘C.** Shell integration has to be active. On Mac, press ⌘⇧↑ to jump back to the previous prompt if the error has scrolled out of view.",
       "Ghostty shell integration",
       "https://ghostty.org/docs/features/shell-integration",
     ],
     [
       "How do I find a failed test that scrolled out of view on Mac?",
-      "**Press ⌘F and type the test name.** In Ghostty, press Return to jump to the highlighted match in the terminal history. In Warp, Find searches the current pane. Leave the block filter off to search across commands.",
+      "**Press ⌘F and type the test name.** In Ghostty, press Return to jump to the highlighted match. In Warp, Find searches the current pane. Leave the block filter off to search across commands.",
       "How Ghostty navigates search results",
       "https://github.com/ghostty-org/ghostty/blob/v1.4.0/macos/Sources/Ghostty/Surface%20View/SurfaceView.swift#L354-L382",
     ],
@@ -358,13 +358,13 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I copy the output of an earlier Warp command without the command itself?",
-      "**Right-click the failed command’s block and choose Copy output.** You’ll get the error along with any other output from that command. To include the command in a bug report, choose the option to copy both.",
+      "**Yes. Right-click the command’s block and choose Copy output.** You’ll get the error along with any other output from that command. To include the command in a bug report, choose the option to copy both.",
       "Warp’s block actions",
       "https://docs.warp.dev/terminal/blocks/block-actions/",
     ],
     [
       "Can I ask about just the error I selected in Ghostty?",
-      "**With the optional Fix errors mod, select the error and press Shift–Command–I.** Remove credentials and private paths from the selection before asking Agent-Native for help.",
+      "**Yes, with the optional Fix errors mod.** Select the error and press Shift–Command–I. Leave credentials and private paths out of the selection.",
       "Fix errors for Ghostty",
       "/apps/mods/ghostty-fix-this-error/",
     ],
@@ -454,7 +454,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Does an Arc Markdown export include my Easels?",
-      "**No, Easels had their own export.** On a Mac, Arc saved the ones you created as a ZIP. Unzip it and open index.html to see them. Arc’s shutdown notice mentions only a list of links, so we can’t say whether Easels still export. If someone else owns a shared Easel, ask them for a copy.",
+      "**No, Easels had their own export.** On a Mac, Arc saved the ones you created as a ZIP. Unzip it and open index.html to see them. Arc’s shutdown notice mentions only a list of links, so do not count on Easels exporting now. If someone else owns a shared Easel, ask them for a copy.",
       "Arc’s instructions for saving Easels, written before the shutdown",
       "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
     ],
@@ -466,7 +466,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I still get my tabs out of Arc?",
-      "**Yes, if Arc is still installed.** Its maker says the app opens to a signed-out screen where you can export your data as a list of links. Save the whole list, then keep the links you want. We haven’t tested this since the shutdown.",
+      "**Yes, if Arc is still installed.** Its maker says the app opens to a signed-out screen where you can export your data as a list of links. Save the whole list while that export is still available, then keep the links you want.",
       "Exporting tabs after the shutdown",
       "https://arc.net/",
     ],

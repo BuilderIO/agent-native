@@ -5,13 +5,14 @@ import { Link, useLocation } from "react-router";
 
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import { appClip } from "./store-app-clips";
-import { type App, appScreenshots, homeCatalog } from "./store-content";
+import { type App, appScreenshots } from "./store-content";
 import { iconEdge } from "./store-even-icon";
 import { listingText } from "./store-listing-copy";
+import { pictureCopies } from "./store-picture-copies";
 import { Rail } from "./store-rail";
 import { useFeaturedShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
-import { StoreVideo } from "./store-video";
+import { pictureSizes, StoreVideo } from "./store-video";
 
 const asset = "/store-preview/icons/";
 export const storeTitle =
@@ -21,28 +22,31 @@ const pill =
 
 export function StoreScreenshot({
   hero,
+  sizes = pictureSizes,
+  decoding = "async",
   ...props
-}: Omit<ComponentProps<"img">, "loading" | "decoding"> & {
+}: Omit<ComponentProps<"img">, "loading" | "srcSet"> & {
   alt: string;
   hero: boolean;
 }) {
-  return <img {...props} loading={hero ? "eager" : "lazy"} decoding="async" />;
+  const { src, width } = props;
+  const srcSet = pictureCopies(src, width ? Number(width) : undefined);
+  return (
+    <img
+      {...props}
+      srcSet={srcSet}
+      sizes={srcSet && sizes}
+      loading={hero ? "eager" : "lazy"}
+      decoding={decoding}
+    />
+  );
 }
 
-const copyWidths = [640, 960, 1400];
-
-// Smaller copies sit next to the original as name-640.webp and so on. Only the
-// Featured and Mods header pictures and the app clips' stills have them.
-export function smallerCopies(src: string, width: number) {
-  const copies = copyWidths
-    .filter((size) => size < width)
-    .map((size) => src.replace(/\.(webp|png)/, `-${size}.webp`) + ` ${size}w`);
-  if (width <= 1400) copies.push(`${src} ${width}w`);
-  return copies.join(", ");
-}
-
+/** Width over height of the picture on a card, the shape of most captures. */
+const frameRatio = 1.6;
 const heroSizes = "(min-width: 1280px) 730px, (min-width: 480px) 58vw, 90vw";
-const cardSizes = "(min-width: 1280px) 590px, (min-width: 768px) 46vw, 90vw";
+export const cardSizes =
+  "(min-width: 1280px) 590px, (min-width: 768px) 46vw, 90vw";
 
 export function AppIcon({
   app,
@@ -84,10 +88,10 @@ export function FeatureCard({
   summary,
   image,
   icon,
+  textIcon,
   imageAlt = "",
   video,
   dimensions,
-  srcSet,
   eager = false,
   hero = false,
   badge,
@@ -101,10 +105,11 @@ export function FeatureCard({
   image?: string | undefined;
   /** Shown at its own size on a neutral background when there is no picture. */
   icon?: ReactNode;
+  /** App icon in the text region, level with title and summary. */
+  textIcon?: ReactNode;
   imageAlt?: string | undefined;
   video?: StoreClip | undefined;
   dimensions?: { width: number; height: number };
-  srcSet?: string | undefined;
   eager?: boolean;
   hero?: boolean;
   badge?: ReactNode;
@@ -128,40 +133,72 @@ export function FeatureCard({
     name
   );
   const clip = video && image && (
-    <StoreVideo
-      clip={video}
-      poster={image}
-      alt=""
-      tile
-      hero={eager}
-      zoom={false}
-      srcSet={srcSet}
-      sizes={srcSet && (hero ? heroSizes : cardSizes)}
-    />
+    <div
+      className="rounded-[inherit]"
+      style={{
+        width: `min(100%, ${((video.width / video.height) * 100) / frameRatio}%)`,
+      }}
+    >
+      <StoreVideo
+        clip={video}
+        poster={image}
+        alt=""
+        tile
+        hero={eager}
+        zoom={false}
+        sizes={hero ? heroSizes : cardSizes}
+      />
+    </div>
   );
   const still = !video && image && (
     <StoreScreenshot
       hero={eager}
       fetchPriority={hero && eager ? "high" : undefined}
-      srcSet={srcSet}
-      sizes={srcSet && (hero ? heroSizes : cardSizes)}
+      sizes={hero ? heroSizes : cardSizes}
       src={image}
       width={dimensions?.width}
       height={dimensions?.height}
       alt={imageAlt}
-      className="block h-auto w-full rounded-[inherit]"
+      className="absolute inset-0 size-full rounded-[inherit] object-contain"
     />
   );
   const plain = !video && !image && icon && (
-    <div className="flex aspect-[16/10] items-center justify-center rounded-[inherit] bg-[color-mix(in_srgb,currentColor_6%,transparent)]">
+    <div className="flex aspect-[16/10] w-full items-center justify-center rounded-[inherit] bg-[color-mix(in_srgb,currentColor_6%,transparent)]">
       {icon}
     </div>
   );
-  // Pictures keep their own shape, with no color around them.
+  const headingBlock = (
+    <>
+      <h3
+        className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(20px,4.6cqw,28px)]"}`}
+      >
+        {title}
+      </h3>
+      <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
+        {summary}
+      </p>
+      {note && (
+        <p className="m-0 text-sm leading-snug text-[var(--b-text-secondary)]">
+          {note.href ? (
+            <a
+              href={note.href}
+              className="relative z-20 text-inherit underline underline-offset-4"
+            >
+              {note.text}
+            </a>
+          ) : (
+            note.text
+          )}
+        </p>
+      )}
+    </>
+  );
+  // Every picture sits whole in the same frame, so the cards in a row match.
   const content = (
     <div className={hero ? "store-hero" : "flex h-full flex-col"}>
       <div
-        className={`relative shrink-0 ${hero ? "store-hero-picture" : "rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
+        className={`relative grid shrink-0 place-items-center ${hero ? "store-hero-picture" : "rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
+        style={{ aspectRatio: frameRatio }}
       >
         {plain}
         {clip}
@@ -175,32 +212,18 @@ export function FeatureCard({
         )}
       </div>
       <div
-        className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : "rounded-b-2xl border-t-0! p-5 pt-6"}`}
+        className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : "rounded-b-2xl border-t-0! p-5 pt-6 @min-[480px]:flex-row @min-[480px]:items-center @min-[480px]:gap-4"}`}
       >
-        <h3
-          className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(20px,4.6cqw,28px)]"}`}
+        <div
+          className={`flex min-w-0 items-center gap-3 self-stretch ${hero ? "store-hero-heading" : "@min-[480px]:flex-1"}`}
         >
-          {title}
-        </h3>
-        <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
-          {summary}
-        </p>
-        {note && (
-          <p className="m-0 text-sm leading-snug text-[var(--b-text-secondary)]">
-            {note.href ? (
-              <a
-                href={note.href}
-                className="relative z-20 text-inherit underline underline-offset-4"
-              >
-                {note.text}
-              </a>
-            ) : (
-              note.text
-            )}
-          </p>
-        )}
+          {textIcon}
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+            {headingBlock}
+          </div>
+        </div>
         <span
-          className={`max-w-full rounded-full bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-1.5 text-sm font-semibold ${hero ? "mt-1" : "mt-auto"}`}
+          className={`max-w-full shrink-0 rounded-full bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-1.5 text-sm font-semibold ${hero ? "mt-1" : "@min-[480px]:max-w-1/2 @min-[480px]:text-center"}`}
         >
           {action}
         </span>
@@ -208,8 +231,7 @@ export function FeatureCard({
     </div>
   );
   const card =
-    "group @container relative h-full rounded-2xl text-inherit no-underline hover:no-underline " +
-    (hero ? "grid items-center" : "block");
+    "group @container relative block h-full rounded-2xl text-inherit no-underline hover:no-underline";
   return covered ? (
     <div className={card}>{content}</div>
   ) : (
@@ -239,15 +261,9 @@ export function PromoTile({
       image={clip?.poster ?? shot?.src ?? asset + app.icon}
       video={clip}
       dimensions={shot}
-      srcSet={
-        clip
-          ? smallerCopies(clip.poster, clip.width)
-          : shot && homeCatalog.includes(app)
-            ? smallerCopies(shot.src, shot.width)
-            : undefined
-      }
       eager={eager}
       hero={hero}
+      textIcon={clip || shot ? <AppIcon app={app} size={52} /> : undefined}
       action={t("store.view")}
     />
   );
@@ -266,7 +282,7 @@ export function AppRow({ app }: { app: App }) {
         <span className="block break-normal hyphens-none text-[15px] font-semibold tracking-[-0.01em]">
           {app.name}
         </span>
-        <span className="line-clamp-2 text-sm leading-snug text-[var(--b-text-secondary)]">
+        <span className="block text-sm leading-snug text-[var(--b-text-secondary)]">
           {listingText(app.id, t).tagline}
         </span>
       </span>

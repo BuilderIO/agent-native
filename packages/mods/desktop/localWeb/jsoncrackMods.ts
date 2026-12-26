@@ -764,7 +764,7 @@ export const jsoncrackMods: readonly LocalWebMod[] = [
     id: "create-patch",
     name: "Create patch",
     description:
-      "Open Tools to generate and export an RFC 6902 JSON Patch edit list against pasted JSON.",
+      "Compare two versions of your JSON and copy or download the changes as a patch.",
     script: CREATE_PATCH_SCRIPT,
     downloadFilename: "patch.json",
   },

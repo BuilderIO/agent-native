@@ -107,7 +107,7 @@ export const finder: GuideData = {
         id: "airdrop",
         name: "AirDrop",
         values: ["verified", "partial", "missing"],
-        note: "RustyFiles: The Agent-Native version has nearby sharing switched off. The maker’s own Mac download has AirDrop. muCommander: We found no AirDrop in its release README.",
+        note: "RustyFiles: The Agent-Native version has nearby sharing switched off. The maker’s own Mac download has AirDrop. muCommander’s release README lists no AirDrop.",
         sources: [
           "https://support.apple.com/guide/mac-help/mh35868/mac",
           "https://github.com/BuilderIO/agent-native/blob/main/mods/rustyfiles/README.md",
@@ -147,7 +147,6 @@ export const finder: GuideData = {
           "https://www.mucommander.com/",
         ],
         note: "In Finder, Connect to Server in the Go menu takes a server’s address. We didn’t connect to one. RustyFiles’ yes comes from its documentation. We didn’t try it there either. muCommander’s makers say it connects to FTP, SFTP, SMB and NFS servers.",
-        tested: [0],
       },
       {
         id: "look-inside-a-zip-without-unpacking-it",
@@ -280,7 +279,7 @@ export const finder: GuideData = {
     ],
     [
       "Can I use AirDrop from RustyFiles?",
-      "Not from the copy in Apps & Mods, which has nearby sharing switched off. In the maker’s own Mac download, we saw AirDrop under Send with Ferry when you right-click a file. We didn’t send a file with it.",
+      "Not from the copy in Apps & Mods, which has nearby sharing switched off. In the maker’s own Mac download, AirDrop shows under Send with Ferry when you right-click a file. We didn’t send a file with it.",
       "How the Agent-Native version is set up",
       "https://github.com/BuilderIO/agent-native/blob/main/mods/rustyfiles/README.md",
     ],
@@ -292,7 +291,7 @@ export const finder: GuideData = {
     ],
   ],
   takeaway:
-    "In our grades, Finder and RustyFiles share first place, each with a B. muCommander gets a C. What you need decides between them.\n\nStay with Finder if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\nAdd RustyFiles if you sort photos, deliver projects or often work between two folders. **Add it, don’t switch to it.** Keep a backup and check copies before deleting originals.\n\nAdd muCommander if you move files between folders all day or connect to servers. **Comparing two folders is built in.** We found no AirDrop or Smart Folders in muCommander, so Finder still does those jobs. It isn’t in Apps & Mods.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in Apps & Mods and we haven’t graded it.",
+    "Which one is best depends on what you do with your files.\n\nStay with Finder if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\nAdd RustyFiles if you sort photos, deliver projects or often work between two folders. **Add it, don’t switch to it.** Keep a backup and check copies before deleting originals.\n\nAdd muCommander if you move files between folders all day or connect to servers. **Comparing two folders is built in.** We found no AirDrop or Smart Folders in muCommander, so Finder still does those jobs. It isn’t in Apps & Mods.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in Apps & Mods and we haven’t graded it.",
   method:
     "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.\n\nLast updated December 2026. We used Apple’s guide and support pages for Finder’s features. We also tried four things ourselves in Finder 26.3 on macOS 26.3.1. We turned on Calculate all sizes and sorted folders by size, and we opened nested folders in columns. We also gave a file a green tag. The Green tag in the sidebar showed nothing at first, and listed the file after we had copied it to the desktop. On the desktop, we previewed a file and moved it into a new folder, but we didn’t rearrange icons. On December 24, 2026, in Finder 27.3, we moved a file to the Trash and found another by its name and by a word inside it. We also typed a server’s address into Connect to Server, but didn’t connect. The comments about column view come from Mac users. RustyFiles answers come from its documentation, public source and open bug reports, and from using version 1.3.3 on a Mac. Agent-Native installs 1.3.0. We checked its code and documentation for the features in the table. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as its public code shows. The Agent-Native version, 1.3.0, has the same code. The open bug report about ZIPs and skipped files is issue 4021 on RustyFiles’ GitHub page. A grade needs at least 40 reports in total, and bug reports don’t count. Reports include older versions. Finder’s picture comes from an earlier folder copy test in Finder 26.4. The photographs in RustyFiles’ pictures are NASA’s. For muCommander we read its website and the source code for version 1.6.2. We opened version 1.6.2 on December 24, 2026, only to take its two pictures. In them we marked files and opened a ZIP, but we didn’t test its other features. Some of the dates in its file lists are made up." +
     "\n\n" +

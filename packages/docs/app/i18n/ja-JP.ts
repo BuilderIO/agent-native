@@ -153,10 +153,12 @@ const jaJP = {
     cliSetup: "スキルと CLI のガイドを読む",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
-    macApp:
-      "これは Mac 版の {{app}} です。ストアからインストールされるのはウェブ版です。",
-    ownBuild:
-      "これは Mod を加えた当社独自ビルドの {{app}} で、配布されているそのままのものではありません。",
+    macApp: "Mac版アプリ。",
+    ownBuild: "MODを加えた独自ビルドです。",
+    ownBuildPointer:
+      "MODを加えた独自ビルドです。クリップ内のポインターは後から描き加えたもので、実際のマウスの動きに沿っています。",
+    testServer:
+      "テスト用に用意した、全機能版のImmichサーバーです。日付の一部は架空のものです。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
       "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",
@@ -214,10 +216,10 @@ const jaJP = {
         alt: "Festival poster が選択され、閉じた状態の Presets ボタンの下に、1x、2x、3x の PNG 書き出し行が並んでいます。",
       },
       "code-server-modern-workbench": {
-        task: "エディターを離れずにループについて質問する",
+        task: "エディターを離れずに関数について質問する",
         workflow:
-          "route.ts の 22〜28 行目を選択して Cmd+K（Windows と Linux では Ctrl+K）を押します。質問を入力し、@route.ts:22-28 のラベルを確認してから Return を押します。質問が入力された状態で Agents パネルが開くので、そのまま送信できます。Esc を押すと入力欄が閉じます。",
-        alt: "ハイライトされたループの上に質問の入力欄があり、@route.ts:22-28 のラベルが付いています。長さがゼロの線分への対策を依頼する内容です。",
+          "welcome.ts の 24〜27 行目を選択して Cmd+K（Windows と Linux では Ctrl+K）を押します。質問を入力し、@welcome.ts:24-27 のラベルを確認してから Return を押します。質問が入力された状態で Agents パネルが開くので、そのまま送信できます。Esc を押すと入力欄が閉じます。",
+        alt: "ハイライトされた関数の上に質問の入力欄があり、@welcome.ts:24-27 のラベルが付いています。",
       },
       "excalidraw-select-branch": {
         task: "ロードトリップのフローチャートで立ち寄り先の 1 つの色を変える",
@@ -243,6 +245,21 @@ const jaJP = {
           "Edit パネルで Crop をクリックします。枠の角や辺をドラッグして尾根に合わせるか、枠の内側をドラッグして移動します。枠の外側でドラッグすると、新しい枠が描かれます。下に表示されるサイズ（例: 640 × 440 px）を確認します。Apply をクリックすると左右の両方が切り抜かれます。Esc を押すと写真は元のままになります。写真全体に戻すには、もう一度 Crop をクリックし、続けて Reset、Apply の順にクリックします。",
         alt: "Squoosh で尾根の一部に切り抜かれた山の写真。Edit パネルの Crop の横に 640 × 440 と表示されています。",
       },
+      "photocraft-keep-the-warp": {
+        task: "ゆがんだ画像を置き換えて曲がりを保つ",
+        workflow:
+          "PSD を開き、ゆがんだスマートオブジェクトを選択して「コンテンツを置き換え」を選びます。新しい画像を選ぶと同じカーブに沿います。元に戻すと前の画像に戻り、やり直すと新しい画像に戻ります。PSD を保存して開き直しても曲がりは残ります。この例の波形には 4×2 のワープメッシュを使っています。",
+        alt: "Sheet — PhotoCraft で、ゆがんだスマートオブジェクトの「コンテンツを置き換え」後も、緑と金の星雲が同じ波に沿います。",
+        beforeAlt: "Mod なしでは、Sheet レイヤーの新しい星雲は平らになります。",
+      },
+      "photocraft-smooth-brush": {
+        task: "目立つ角の少ない素早い曲線を描く",
+        workflow:
+          "小さなハードブラシを選んでスムージングを 10% に設定します。写真の上で素早くループを描きます。曲線がより滑らかになり、角が目立ちにくくなります。まっすぐな部分を確認するには、鋭い角や Shift クリックのラインを描きます。まっすぐな区間はまっすぐなままになり、鋭い角は Mod なしより少し丸くなることがあります。その後ストロークを取り消します。スムージングが 0% でもカーブは適用されます。鉛筆のラインはカーブしません。「間隔」がオフ、または「ビルドアップ」がオンの場合は、PhotoCraft 本来のブラシの動作に戻ります。",
+        alt: "PhotoCraft で、小さなブラシでモンタラ灯台の写真の空に素早く描いた黒い筆記体風のカーブです。Smooth brush では曲線がより滑らかになります。",
+        beforeAlt:
+          "Smooth brush のない PhotoCraft では、同じ黒いカーブがマウス位置のつながる部分に角を示します。",
+      },
       "photocraft-check-fringes": {
         task: "切り抜きの縁に出たハローを見つける",
         workflow:
@@ -252,8 +269,8 @@ const jaJP = {
       "lightcraft-focus-peaking": {
         task: "どのディテールがシャープに写ったか確認する",
         workflow:
-          "写真を Loupe で開き、View → Loupe Overlay → Focus Peaking を選びます。このティトンの風景では、山頂、雲の縁、川岸がアンバー色の線でなぞられます。Z を押すと拡大し、もう一度押すと縮小します。マークは画面の移動や拡大縮小に追従します。Esc を押すとオフになります。写真とその編集内容は変わりません。",
-        alt: "厚い雲に覆われたティトン山脈のモノクロ写真で、山頂、尾根、雲の縁、川に沿って細いアンバー色のマークが付いています。",
+          "写真を Loupe で開き、View → Loupe Overlay → Focus Peaking を選びます。木々の輪郭や水面の反射のうち、特にシャープな部分がアンバー色のマークで示され、ぼけた部分には何も付きません。Esc を押すとオフになります。写真とその編集内容は変わりません。",
+        alt: "湖に映る常緑樹の風景写真を LightCraft で開いた画面で、木々の輪郭と水面の反射にアンバー色のピーキングのマークが付いています。",
       },
       "lightcraft-blink-compare": {
         task: "山の写真の 2 つのバージョンを切り替えて見比べる",
@@ -370,12 +387,12 @@ const jaJP = {
         alt: "同じフレームが 3D で傾き、レイヤーの間に隙間ができています。",
       },
       "figcraft-simulate-colorblindness": {
-        task: "グラフの色が区別できるか確認する",
+        task: "見分けにくい色がないかページを確認する",
         workflow:
-          "View → Color vision を開いて Deuteranopia を選びます。4つのパネルを比べます。似すぎて見える場合は、模様や直接ラベルを加えます。元の配色を確認するには Normal に戻します。",
-        alt: "Deuteranopia プレビューで緑の棒が灰色に見える日別売上グラフ。",
+          "View → Color vision を開いて Deuteranopia を選びます。ボタンと写真を元の表示と比べます。色だけで目立たせている部分があれば、ラベルかアイコンを加えます。元の配色を確認するには Normal に戻します。",
+        alt: "Deuteranopia プレビューの旅行ページ。赤いボタンと赤い花がオリーブ色に見えます。",
         beforeAlt:
-          "Normal モードの元の日別売上グラフ。前半は灰色、後半は緑の棒です。",
+          "Normal モードの同じ旅行ページ。赤いボタン、ピンク色の砂漠の空、赤と黄色の花が見えます。",
         link: "Figma デザイナーが使う色覚ツール",
       },
       "figcraft-stress-test-text": {
@@ -426,11 +443,11 @@ const jaJP = {
         link: "録音クリップから休止を切り取る方法を語る Ableton ユーザー",
       },
       "openpencil-merge-shades": {
-        task: "アイコンセット全体で色をそろえる",
+        task: "選択した図形のほぼ同じ色をそろえる",
         workflow:
-          "アイコンのフレームを選んで Edit → Merge shades を選びます。OpenPencil が表示される単色の塗りと輪郭を比べて、各グループで一番多い色を使います。背景に対して輪郭を確認します。わずかな違いが意図的なものなら1手順で統合を取り消せます。",
+          "図形を選んで Edit → Merge shades を選びます。OpenPencil が表示される単色の塗りと輪郭を比べて、各グループで一番多い色を使います。わずかな違いが意図的なものなら1手順で統合を取り消せます。",
         detailAlt:
-          "チャコール色の背景と白い輪郭がそろった選択中のナビゲーションアイコン6つ。",
+          "OpenPencil で選択した 3 つの Harbor blue の色見本が、同じ塗り 2563EB に統一されています。",
         alt: "OpenPencil で選択した 6 つのアイコンの背景が、同じグレー（#404040）に統一されています。",
         link: "似た色を整理することについての Figma の議論",
       },
@@ -460,6 +477,36 @@ const jaJP = {
           "Command＋I を押してチャットを開きます。コードを選択して Command＋L を押すと、チャットに添付できます。Command＋E でエディターとAgentsウィンドウを切り替えます。表示されているのは架空のプロジェクトです。",
         alt: "コンパクトなダーク表示のエディターで、tide-clockという架空のプロジェクトを開いています。左にファイル一覧、中央にtide.ts、右に空のチャットがあります。",
       },
+      "vscode-code-move": {
+        intro:
+          "別のファイルに移したコードは、大きな削除と大きな追加に見えます。新しい場所へ滑るように動く様子を見てから、残った部分を読めます。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。",
+        task: "別のファイルに移動したコードをレビューする",
+        workflow:
+          "複数のファイルを含む差分を開き、Option＋F7 を押します。移動した行は、両方のファイルで1行に折りたたまれます。ファイル名をクリックすると、もう一方の場所へ移動します。編集も加えられた行は表示されたままです。",
+        alt: "クラスが専用のファイルに移されたVS Codeの比較画面です。コードのまとまりが元のファイルから新しいファイルへ滑り、移動元を示す1行に折りたたまれます。その後、行が元に戻ります。",
+      },
+      "vscode-pr-map": {
+        intro:
+          "プルリクエストを開くと、変更されたファイルがフォルダーごとのタイルで並びます。変更が大きいほど、タイルも大きくなります。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Gitが必要です。非公開のプルリクエストは、アドレスからは開けません。その場合は、Mac上でブランチを比較してください。",
+        task: "大きなプルリクエストの全体をつかむ",
+        workflow:
+          "コマンドパレットで Pull Request Map: Open Comparison を選び、公開プルリクエストのアドレスを貼り付けます。Control＋Command＋M を押すとマップが表示されます。タイルをクリックすると差分が開きます。Option＋Command＋R を押すと、そのファイルを確認済みにできます。",
+        alt: "VS Codeのプルリクエストで変更された192個のファイルが、フォルダーごとにマップに並んでいます。throwIfCanceledという名前が選ばれ、それを使うファイルだけが明るいままです。そのうちの1つが差分として開き、その後マップに戻ります。",
+      },
+      "vscode-peel-stack": {
+        intro:
+          "積み重なったプルリクエストを1つの差分として表示し、それぞれが何を変えたかも個別に確認できます。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Gitが必要です。非公開のプルリクエストは、アドレスからは開けません。その場合は、Mac上でブランチを比較してください。",
+        task: "積み重なったプルリクエストをレビューする",
+        workflow:
+          "コマンドパレットで Git: Peel the Stack を選び、スタックに含まれる公開プルリクエストのアドレスを貼り付けます。Enter を押すと、まとめた差分が表示されます。番号を右に引き出して下へドラッグすると、プルリクエストを1つずつ確認できます。",
+        alt: "PyTorchの21個のプルリクエストの一覧が、1つの差分にまとまります。ポインターが最初の番号を引き出して下へ動くと、差分にプルリクエストが1つずつ表示されます。その後、一覧が再び開きます。",
+      },
       "vscode-canvas": {
         requires:
           "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。",
@@ -469,10 +516,10 @@ const jaJP = {
         alt: "VS Codeで、灯台のポスター3枚とコードファイル3つが1つのキャンバスに並んでいます。index.htmlと、そこから読み込まれる2つのファイルが線で結ばれています。Heceta Headのポスターにズームインし、また元の表示に戻ります。",
       },
       "openpencil-spacing-guides": {
-        task: "料金プラン全体で間隔を確認する",
+        task: "一列に並んだ図形の間隔を測る",
         workflow:
-          "料金カードを一緒に選んで View → Compare gaps を選ぶか、Alt+Shift+R を押します。隣り合うカード間のピクセル距離を読みます。ほとんどがそろえば例外が目立ちます。注目プランの両側の余白を比べてから動かします。",
-        alt: "Pro プランが強調された一緒に選ばれた料金カード4枚の行。",
+          "図形を一緒に選んで View → Compare gaps を選ぶか、Alt+Shift+R を押します。隣り合う図形間のピクセル距離を読みます。そろった間隔のラベルは灰色、違う間隔のラベルは赤です。どの図形がずれているかを確かめてから動かします。",
+        alt: "一列に並んで選択された 4 つの色付きの正方形。24 ピクセルの 2 つの間隔には灰色、40 ピクセルの間隔には赤のラベルが付いています。",
       },
       "openpencil-stress-test-text": {
         task: "翻訳レイアウトからあふれるテキストを見つける",
@@ -520,7 +567,7 @@ const jaJP = {
         task: "SVG のよく似た塗りの色をまとめる",
         workflow:
           "SVG-Edit のメニューから「Merge shades」を選びます。プレビューを確認し、区別しておきたい単色の塗りはチェックを外します。Merge で選んだグループを適用し、Esc でキャンセルします。元に戻す操作 1 回ですべての色が戻ります。",
-        alt: "SVG-Edit の Merge shades ダイアログで、May Milton のポスターの似た色がグループ化されています。",
+        alt: "SVG-Edit の Merge shades ダイアログで、よく似た 3 種類の青の図形 5 つがグループ化されています。",
       },
       "squoosh-limit-size": {
         task: "JPEG を 50 KB の制限に圧縮する",
@@ -562,10 +609,9 @@ const jaJP = {
       "univer-unpivot-columns": {
         task: "月次列をUnpivotして行にする",
         workflow:
-          "売上表を選んでコンテキストメニューから Unpivot columns を選びます。Customer と Region を識別子として残します。新しい2列を Date と Sales と名付け、シートを作る前にプレビューを確認します。各月が1行になり顧客が付いたままになります。",
-        alt: "新しい売上シートでは、顧客ごとに各月の売上が 1 行ずつ表示されます。",
-        beforeAlt:
-          "Customer と Region と Date と Sales のフィールドのプレビューの横にある月次売上列。",
+          "表を選んでコンテキストメニューから Unpivot columns を選びます。Item を識別子として残し、ライブプレビューを確認して Create sheet をクリックします。新しいシートでは各月が Item、Date、Value を持つ1行になり、元の表は変わりません。",
+        alt: "新しいシートでは、品目ごとに各月が 1 行ずつ、Item、Date、Value の列で表示されます。",
+        beforeAlt: "プレビュー付きの Unpivot columns パネルの横にある月次列。",
         link: "月次レポートを行に変えることについての Excel の議論",
       },
       "zed-compare-syntax": {
@@ -605,16 +651,16 @@ const jaJP = {
       "code-server-vertical-tabs": {
         task: "縦タブ一覧で開いているエディターを見つける",
         workflow:
-          "サイドバーの Tabs ビューを開き、Filter open tabs にファイル名の一部と入力します。結果はエディターごとにまとまるので、index.ts という2ファイルを所属グループで区別できます。項目を選ぶとファイルに戻ります。",
+          "サイドバーの Tabs ビューを開き、Filter open tabs に .test などファイル名の一部を入力します。一覧には cart.test.ts や tax.test.ts など、一致するファイルだけが残ります。項目を選ぶとそのファイルに切り替わります。",
         detailAlt:
           "縦型の Tabs サイドバーでは 6 ファイルがエディターのペイン別に整理され、orbit.ts と planets.ts が左右に並んで開いています。",
-        alt: "アクティブファイルの横で2つのエディターグループに分かれた開いている TypeScript ファイルの縦一覧。",
+        alt: "アクティブファイルの横にある、開いている TypeScript ファイルの縦一覧。cart.test.ts と tax.test.ts に絞り込まれています。",
       },
       "excalidraw-export-grid": {
         task: "グリッドを残して図を書き出す",
         workflow:
-          "Export image で Include grid をオンにします。プレビューの方眼に合わせて間取り図を確認し、PNG または SVG 形式で保存します。PNG を文書に直接コピーすることもできます。背景とダークモードはグリッドとは別に設定できます。",
-        alt: "グリッドを有効にした間取り図の書き出しプレビュー。",
+          "Export image で Include grid をオンにします。プレビューのグリッド線に合わせて図形を確認し、PNG または SVG 形式で保存します。PNG を文書に直接コピーすることもできます。背景とダークモードはグリッドとは別に設定できます。",
+        alt: "グリッドを有効にした Excalidraw の書き出しプレビューに表示された角丸の長方形と楕円。",
         link: "Excalidraw でグリッド付きの書き出しが求められる理由",
       },
     },
@@ -630,10 +676,10 @@ const jaJP = {
       },
       pireel: {
         overview:
-          "タイムラインでクリップを切り揃えて並べ、字幕の書式を設定し、MP4 に書き出せます。このバージョンではクラウド AI と文字起こしは使えません。",
+          "タイムラインでクリップを切り揃えて並べ、最初の動画クリップに手動で字幕を付け、MP4 に書き出せます。このバージョンにはクラウド AI と自動文字起こしはありません。",
         features: {
           "0": "動画クリップを読み込む",
-          "1": "字幕の書式を設定する",
+          "1": "字幕のテキストを編集する",
           "2": "MP4 に書き出す",
         },
       },
@@ -645,6 +691,10 @@ const jaJP = {
           "1": "レイアウトを変更する",
           "2": "アウトラインを確認する",
         },
+      },
+      lightcraft: {
+        overview:
+          "LightCraft は、元の写真を変更せずに撮影分の整理と編集ができる、Lightroom に代わる無料のオープンソースアプリです。2枚を同時に拡大するか、オプションの Mod「ブリンク比較」で切り替えて、どちらがよりシャープか確かめられます。選んだ写真は、ファイル名付きの PDF コンタクトシートとして保存でき、そのまま印刷に使えます。\n\nRAW ファイルや Lightroom Classic のカタログには、単体版の LightCraft を使ってください。スマートコレクションは通常のアルバムになり、自動では更新されなくなります。大きな RAW の書き出しで Web 版が繰り返しクラッシュしたため、入手を一時停止しています。",
       },
     },
     modNames: {
@@ -677,12 +727,15 @@ const jaJP = {
       "jspaint-mirror-brush": "ミラーブラシ",
       "jspaint-tile-preview": "タイルプレビュー",
       "deckcraft-estimate-pacing": "発表時間を見積もる",
+      "vscode-code-move": "コードの移動を見る",
       "vscode-canvas": "キャンバス",
       "deckcraft-flag-overflow": "はみ出しを検出",
       "wordcraft-find-repeats": "重複を検索",
       "wordcraft-check-acronyms": "略語を確認",
       "vscode-live-component": "ライブコンポーネント",
       "vscode-agent-workbench": "エージェント用ワークスペース",
+      "vscode-pr-map": "プルリクエストマップ",
+      "vscode-peel-stack": "スタックをめくる",
       "designcraft-size-cover": "表紙サイズを計算",
       "designcraft-weigh-copies": "用紙の重さを計算",
       "cadcraft-total-paths": "パスの長さを集計",
@@ -710,7 +763,9 @@ const jaJP = {
       "solidcraft-compare-blanks": "素材ブランク比較",
       "texturecraft-check-seams": "シーム確認",
       "texturecraft-budget-maps": "マップメモリ見積り",
+      "photocraft-keep-the-warp": "ゆがみを保持",
       "photocraft-check-fringes": "フリンジを確認",
+      "photocraft-smooth-brush": "スムーズブラシ",
       "posthog-rotate-dashboards": "ダッシュボードを自動切り替え",
       "opendesign-comments": "デザインフィードバック",
       "opendesign-check-tap-targets": "タップ領域を確認",
@@ -738,9 +793,9 @@ const jaJP = {
       "drawdb-find-unindexed-keys":
         "一致するインデックスがない外部キーを見つけます。",
       "actual-budget-check-balances":
-        "読み込む前に、YNAB ファイルの残高と取引の合計を比べます。",
+        "読み込む前に、YNAB の完全な JSON エクスポートで口座の残高と取引の合計を比べます。",
       "actual-budget-find-repeats":
-        "口座、支払先、日付、金額が同じ取引を一覧表示します。",
+        "口座、支払先、日付、金額をもとに、重複の可能性がある支払いや入金を見つけます。",
       "stackedit-paste-table":
         "表計算シートのセル範囲をエディターに貼り付けて Markdown の表を作成します。",
       "stackedit-check-anchors":
@@ -748,7 +803,7 @@ const jaJP = {
       "mermaid-rename-node":
         "ノード ID を変更する前に、影響するすべての行を確認できます。",
       "mermaid-number-edges":
-        "フローチャートの番号付きの矢印をクリックすると、対応するコードの行へ移動できます。",
+        "フローチャートの矢印の横にある番号をクリックすると、対応するコードの行へ移動できます。",
       "plannotator-check-overlaps":
         "フィードバックを送る前に、同じ語句に対する編集どうしを行き来できます。",
       "plannotator-check-anchors":
@@ -789,6 +844,8 @@ const jaJP = {
         "中央のタイルを描きながら、つなぎ目のないパターンを3x3グリッドでリアルタイムに確認します。",
       "deckcraft-estimate-pacing":
         "ノートを読み上げる時間が、スライドの表示時間より長くなるスライドを見つけられます。",
+      "vscode-code-move":
+        "移動したコードが新しいファイルへ動く様子を見てから、残った部分を読めます。",
       "vscode-canvas":
         "開いているファイルを、インポート関係を線で結んだカード上で編集できます。",
       "deckcraft-flag-overflow":
@@ -800,14 +857,18 @@ const jaJP = {
         "React のコード内で数値をドラッグすると、すぐ下のコンポーネントが変化します。",
       "vscode-agent-workbench":
         "コードの横でチャットし、コンパクトなダーク表示のまま専用のAgentsウィンドウに切り替えられます。",
+      "vscode-pr-map":
+        "プルリクエストの各ファイルをタイルで表示し、差分へズームします。",
+      "vscode-peel-stack":
+        "積み重なったプルリクエストを1つの差分で読み、その中から1つを取り出せます。",
       "designcraft-size-cover":
         "無線とじの本の背幅、折り位置、表紙全体のサイズを計算します。",
       "designcraft-weigh-copies":
         "1 部または印刷部数全体の用紙の重さを見積もります。",
       "cadcraft-total-paths":
-        "レイヤー別にパスの長さを合計し、切断の見積もり用にコピーします。",
+        "切断の見積もり用に、線分、円弧、円、ライトウェイトポリラインの長さをレイヤー別に合計します。ブロックは対象外です。",
       "cadcraft-group-circles":
-        "円の直径を比較し、中心座標をレイヤー別にコピーします。",
+        "単独の円を直径で比較し、中心座標をレイヤー別にコピーします。",
       "filmcraft-copy-chapters":
         "タイムラインのマーカーを YouTube のチャプターとしてプレビューし、タイムスタンプをコピーします。",
       "filmcraft-zoom-clicks":
@@ -825,9 +886,9 @@ const jaJP = {
       "materialcraft-trace-impact":
         "選択したノードから影響を受ける各出力までの最短経路を表示します。",
       "effectcraft-find-gaps":
-        "有効な動画や画像のレイヤーがないタイムラインの区間へ移動できます。",
+        "ワークエリア内で、有効な映像レイヤーがない区間を見つけます。",
       "effectcraft-find-busy-frames":
-        "タイムラインでレイヤーが最も多く重なる区間へ移動できます。",
+        "ワークエリア内で、映像レイヤーが最も多く重なる区間へ移動できます。",
       "notecraft-show-backlinks":
         "今のページへリンクしている、ほかのページの段落へ移動できます。",
       "notecraft-find-broken-links":
@@ -852,9 +913,13 @@ const jaJP = {
       "texturecraft-check-seams":
         "テクスチャを繰り返したときに継ぎ目が見えそうな、合っていない端を見つけられます。",
       "texturecraft-budget-maps":
-        "テクスチャが必要とするグラフィックスメモリを、フル解像度と半分の解像度で比べられます。",
+        "テクスチャが使うグラフィックスメモリの推定量を、フル解像度と半分の解像度で比べられます。",
+      "photocraft-keep-the-warp":
+        "スマートオブジェクトで Replace Contents を使っても、4 × 2、2 × 4、4 × 4 のワープを保持します。",
       "photocraft-check-fringes":
         "切り抜きの周りの明るいフチや暗いフチを見つけ、Select and Maskで1つずつ移動できます。",
+      "photocraft-smooth-brush":
+        "速いブラシストロークをより丸く、ギザギザを減らします。",
       "posthog-rotate-dashboards":
         "共有画面で順に表示するダッシュボードと、切り替える間隔を選べます。",
       "opendesign-comments":
@@ -866,9 +931,9 @@ const jaJP = {
       "pireel-import-captions":
         "SRT ファイルを編集可能な字幕としてタイムラインに読み込みます。",
       "pireel-correct-all":
-        "字幕のタイミングを変えずに名前や語句を一括修正します。",
+        "字幕のタイミングを変えずに、各字幕の中で繰り返されるテキストを置き換えます。",
       "musescore-find-parallels":
-        "選んだ2つのパート間の平行5度と平行8度を順に確認できます。",
+        "2つのパートが同時に始まる単音を演奏する箇所で、平行5度と平行8度を見つけます。",
       "musescore-check-page-turns":
         "演奏者が譜めくりをする時間が足りない箇所を見つけられます。",
       "audacity-detect-plosives":
@@ -940,7 +1005,7 @@ const jaJP = {
       "univer-quick-pivot":
         "売上を地域と月でどうまとめるかを選び、合計を新しいシートに出せます。",
       "posthog-pin-baseline":
-        "ダッシュボードの数値を固定し、更新後にそれぞれがどの程度変化するか確認できます。",
+        "読み込み済みの数値タイルの値を固定し、ダッシュボードの更新で何が変わるか確認できます。",
       "univer-keep-latest":
         "各 ID の最新の行を保持し、古い行は参照用に保存できます。",
       "design-check-tap-zones":
@@ -976,7 +1041,7 @@ const jaJP = {
       "openpencil-remap-fonts":
         "書体を変更し、足りないウェイトの代わりを選べます。",
       "openpencil-spacing-guides":
-        "何かを動かす前に、料金カードの間隔をピクセル単位で測ります。",
+        "何かを動かす前に、図形の間隔をピクセル単位で測ります。",
       "openpencil-stress-test-text":
         "フレームのコピーで、アクセント記号付きの長めのラベルをプレビューし、翻訳前に文字切れを見つけます。",
       "openslide-agent-mentions":
@@ -1070,7 +1135,8 @@ const jaJP = {
       "mail-priority-inbox": "重要な会話を先に表示します。",
       "calendar-conflict-preview":
         "重なっている予定を確認し、保存する前に別の時間を2つまで試せます。",
-      "mail-split-pane": "受信トレイの横でメールを読めます。",
+      "mail-split-pane":
+        "左に受信トレイを表示したまま、選んだ会話を右側で読めます。",
       inbox: "返答、プランの確認、承認が必要なチャットを確認できます。",
       "calendar-focus-blocks":
         "集中したい時間の長さを選び、カレンダーの空き時間を見つけられます。",
@@ -1094,7 +1160,7 @@ const jaJP = {
       "openclaw-prompt-preflight":
         "プロンプトを送る前に、危険なコマンドに関する警告を確認できます。",
       "openclaw-session-brief-export":
-        "最初の依頼と最近の返信を、編集できる引き継ぎメモとしてコピーできます。",
+        "最初の依頼と最新のメッセージの抜粋を、編集できる引き継ぎメモとしてコピーできます。",
       "opencode-diff-bookmarks":
         "後で見返したい diff ハンクを固定し、ワークスペース全体でレビュー済みのファイルを把握できます。",
       "zed-agent-tasks":
@@ -1128,6 +1194,8 @@ const jaJP = {
     terminalInstall: "ターミナルからインストール",
     getPaused:
       "RAW 写真でクラッシュする問題を修正しているため、入手を一時停止しています。",
+    getPausedSaving:
+      "Mac版アプリの保存の問題を修正しているため、入手を一時停止しています。",
     excalidrawIntro:
       "共有ホワイトボードにフローチャートを描けます。「Tidy diagram」を追加してつながった図形を整列させたり、スプレッドシートのセルを編集可能な表として貼り付けたりできます。",
     otherAlternatives: "{{product}} に代わるその他のアプリ",
@@ -1284,7 +1352,7 @@ const jaJP = {
       stackedit: "プレビューしながらMarkdownを執筆。",
       svgedit: "アイコンを描いてSVGを編集。",
       jspaint: "昔ながらのドット絵を描画。",
-      graphviz: "DOTグラフを描画して出力。",
+      graphviz: "DOTグラフを描画し、入力しながら図を確認。",
       memos: "プライベートなノートにすばやくメモ。",
       "open-webui":
         "接続したAIモデルと、プライベートなワークスペースでチャット。",
@@ -1409,23 +1477,21 @@ const jaJP = {
     label: "フィードバック",
     placeholder: "このドキュメントをより良くする方法を教えてください。",
     barPositive: "肯定的",
-    barMixed: "混合",
+    barMixed: "賛否両論",
     barNegative: "否定的",
     title: "{{name}}について人々が語ること",
-    quotes: "本人の言葉で",
     from: "出典: {{sources}}",
     sourcesMethod: "方法と出典",
     evidence: "レポートを読む",
     love: "ユーザーが評価する点",
-    miss: "ユーザーが惜しむ点",
+    miss: "ユーザーが物足りなく感じる点",
     countedOne:
-      "1人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
+      "レポートは現在1件です。評価には{{reportsNeeded}}件のレポートが必要です。",
     countedMany:
-      "{{count}}人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
+      "実体験のレポートは現在{{count}}件です。評価には{{reportsNeeded}}件のレポートが必要です。",
     reportsCount: "{{total}} 件のレポート",
     reportsCountOne: "{{total}} 件のレポート",
-    noReports:
-      "確認した公開フォーラムでは、集計できるユーザーレポートが見つかりませんでした。",
+    noReports: "このサンプルで集計したレポートはありません。",
     fewReports: "評価には {{reportsNeeded}} 件のレポートが必要です。",
   },
   demoVideo: {
@@ -1442,6 +1508,7 @@ const jaJP = {
     label: "テーマ: {{theme}}",
   },
   docs: {
+    app: "アプリ",
     navigateAria: "ドキュメントを移動",
     pages: "ページ",
     onThisPage: "このページ",
@@ -4324,7 +4391,7 @@ const jaJP = {
   },
   speed: {
     separateTests:
-      "{{shared}}を2回テストしました。そのグレードは{{other}}とのテストに基づいています。{{extra}}のグレードは{{shared}}との別のテストに基づいています。",
+      "{{shared}}は2つの比較に含まれています。そのグレードは{{other}}とのテストに基づいています。{{extra}}のグレードは{{shared}}との別のテストに基づいています。",
   },
   grades: {
     app: "アプリ",
@@ -4334,14 +4401,16 @@ const jaJP = {
     howWeGrade: "評価方法",
     price: "料金",
     customization: "カスタマイズ",
-    levelFullSource: "フルソース",
+    levelFullSource: "ソースコード全体",
     levelExtensions: "拡張機能",
     levelSettings: "設定",
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",
-    setsTheStandard: "基準となります",
-    borderline: "境界上",
+    reference: "基準となるアプリ",
+    referenceNote:
+      "基準となるアプリ（—）：ファイル形式を定めているのはこのアプリです。互換性の100点は総合に反映されますが、テスト結果ではないため、テスト済みの割合には含まれません。",
+    borderline: "ボーダーライン",
     roundOmitted: "1ラウンドを除く",
     rangeTo: "〜",
   },
@@ -4356,9 +4425,10 @@ const jaJP = {
   status: {
     notTested: "未テスト",
     notGraded: "未評価",
+    notCompared: "未比較",
     cantTestYet: "まだテストできません",
     tooFewReports: "レポート数が不足",
-    new: "新規",
+    new: "リリース直後",
     noDatedReleases: "日付付きリリースなし",
     couldntCheck: "確認できませんでした",
     doesNotApply: "該当なし",
@@ -4368,15 +4438,15 @@ const jaJP = {
     interface: "アプリ",
     matrix: "機能",
     fileCompatibility: "互換性",
-    extensionCatalog: "互換性",
     performance: "パフォーマンス",
+    workflows: "使い心地は？",
     prices: "料金",
     reports: "ユーザーからの評価",
     development: "開発",
     customization: "カスタマイズ",
     editorMods: "Mod",
     mods: "Mod",
-    recommendation: "乗り換えるか？",
+    recommendation: "乗り換えるべき？",
     questions: "よくある質問",
     scoring: "評価方法",
   },
@@ -4394,11 +4464,11 @@ const jaJP = {
     unverified: "未検証",
     withMod: "Mod 付き",
     showSummary: "概要を表示",
-    seeFullReport: "全レポートを表示",
+    seeFullReport: "すべての機能を表示",
     permalink: "この機能へのリンク",
     scroll: "すべてのアプリを表示するには表を横にスワイプしてください。",
-    method: "機能の検証方法",
-    diagramTests: "図表ライブラリのテスト",
+    method: "機能の対応状況の確認方法",
+    diagramTests: "図表ライブラリの結果",
     handsOn: "実機確認済み",
     source: "出典",
     mod: "Mod",

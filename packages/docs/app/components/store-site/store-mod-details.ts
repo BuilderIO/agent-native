@@ -33,7 +33,12 @@ const details: Partial<
     key: "figcraft",
     width: 2880,
     height: 1800,
-    focus: { before: [1159, 1543], after: [0, 38], width: 620, height: 257 },
+    focus: {
+      before: [916, 1319],
+      after: [0, 38],
+      width: 1160,
+      height: 481,
+    },
     theme: "light",
     discussion: {
       url: "https://forum.figma.com/ask-the-community-7/restore-the-old-top-tool-bar-18803",
@@ -127,6 +132,8 @@ const comparisons: Partial<
     }
   >
 > = {
+  // Keep this comparison out of search until verified in released Desktop.
+  "photocraft-keep-the-warp": { step: "before", width: 1600, height: 1000 },
   "excalidraw-tidy-diagram": {
     step: "before",
     width: 2880,
@@ -187,6 +194,8 @@ const comparisons: Partial<
     height: 1400,
     verifiedInApp: true,
   },
+  // Unverified until the released Desktop build has it, so search skips the page.
+  "photocraft-smooth-brush": { step: "before", width: 1600, height: 1000 },
 };
 
 const detailSizes: Partial<Record<GuideId, [number, number]>> = {

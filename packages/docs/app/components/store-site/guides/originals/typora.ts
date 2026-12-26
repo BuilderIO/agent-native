@@ -27,12 +27,34 @@ export const typora: OriginalGuide = {
     },
   ],
   choices: [
-    [
-      "Obsidian",
-      "https://obsidian.md/",
-      "for linked notes, if open source doesn’t matter to you",
-    ],
+    {
+      name: "Obsidian",
+      href: "https://obsidian.md/",
+      fit: "for linked notes, if open source doesn’t matter to you",
+    },
   ],
   guideLink: "See Typora alternatives",
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "zettlr-chapters-in-zettlr",
+      heading: "Can you export several chapters as one document?",
+      body: "**Zettlr lets you choose the chapters and their order.** Notes can stay in the same folder without appearing in the export. If you add or rename a chapter, update the list by hand. The request for this feature in Typora is still open.",
+      images: [
+        {
+          label: "A chapter open in Preview in Zettlr 4.11.1 on Linux",
+          src: "/store-preview/guides/zettlr/chapter-zettlr.webp",
+          alt: "Zettlr in Preview with four chapters on the left and the open chapter’s table of contents on the right",
+          width: 2880,
+          height: 1800,
+        },
+      ],
+      credit: [
+        {
+          text: "How to set up a project in Zettlr",
+          href: "https://docs.zettlr.com/en/file-manager/projects.html",
+        },
+      ],
+    },
+  ],
 };

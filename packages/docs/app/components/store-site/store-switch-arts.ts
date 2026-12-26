@@ -2,7 +2,7 @@ import type { Reading } from "./store-alternative-guides";
 
 export const artsGuides: Partial<Record<string, Reading>> = {
   indesign: {
-    lead: "If the next designer needs an **editable INDD file**, keep InDesign. We didn’t check whether an IDML exchange preserved the layout or whether the PDF met a printer’s requirements.",
+    lead: "If the next designer needs an **editable INDD file**, keep InDesign. DesignCraft can send back an IDML copy, but only 5 of the 16 layouts we returned that way passed our check. Try one spread first.",
     options: {
       designcraft: {
         fit: "Lay out a publication whose text keeps changing.",
@@ -28,12 +28,12 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   midjourney: {
-    lead: "Choose Midjourney to try ideas with short prompts. Choose ComfyUI to **save and rerun a sequence of edits**. We inverted and resized three solid colors without a model. Whether a generated product keeps the same lighting and framing is still an open question.",
+    lead: "Choose Midjourney to try ideas with short prompts. Choose ComfyUI to **save and rerun a sequence of edits**. Compare the crop, lighting and shadow across edits before using either tool for a catalog, since keeping the same look is not established.",
     options: {
       comfyui: {
         fit: "Build a reusable image recipe on your Mac.",
         detail:
-          "In the Agent-Native version, open start-here-no-model.json under Workflows and run it. You’ll see a solid color inverted in the preview. To generate images from text, supply a compatible model. Keep the seed fixed while you change the prompt, then try a new seed with the same words.",
+          "The Agent-Native version includes a no-model workflow that inverts a solid color in the preview, so you can see the nodes work before you supply a compatible model for text-to-image generation. Keep the seed fixed while you change the prompt, then try a new seed with the same words.",
       },
     },
     notes: [
@@ -73,7 +73,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Try one photo in the browser", // i18n-ignore: English editorial edition only.
         detail:
-          "Open Squoosh, drop in a photo and move the divider over a fine detail like hair. Lower the quality until the strands blur together, then raise it a little. Compare the new size with the original before saving.",
+          "Move Squoosh’s divider over a fine detail like hair and lower the quality until the strands blur together, then raise it a little and compare the new size with the original before saving.",
         label: "Open Squoosh", // i18n-ignore: English editorial edition only.
         url: "https://squoosh.app/",
       },
@@ -132,7 +132,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "substance-3d-painter": {
-    lead: "Keep Substance 3D Painter if you need to **edit layers in an existing .spp project**. Try TextureCraft for painting a new model. In TextureCraft’s web version, we exported five maps in a ZIP but didn’t check how they looked in a game engine.",
+    lead: "Keep Substance 3D Painter if you need to **edit layers in an existing .spp project**. Try TextureCraft for painting a new model. Check the five exported maps in your game engine before replacing Painter on a production asset.",
     options: {
       texturecraft: {
         fit: "Paint wear onto a model and see how it catches the light.",
@@ -158,7 +158,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "substance-3d-designer": {
-    lead: "Keep Substance 3D Designer if another artist needs **adjustable controls in an SBSAR**. For a fixed finish, MaterialCraft can open an SBS graph and offers bitmap export. We haven’t verified that both editors produce the same maps from that graph.",
+    lead: "Keep Substance 3D Designer if another artist needs **adjustable controls in an SBSAR**. For a fixed finish, MaterialCraft can open an SBS graph and offers bitmap export. Compare maps from both editors on the same graph before relying on MaterialCraft for a fixed finish.",
     options: {
       materialcraft: {
         fit: "Build variations of a surface from one graph.",
@@ -184,7 +184,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   conductor: {
-    lead: "Should the second agent see the first agent’s unfinished edits? Conductor lets agents share a workspace. For **independent changes**, both apps offer separate Git worktrees. Our T3 Code trial checked the terminal alone.",
+    lead: "Should the second agent see the first agent’s unfinished edits? Conductor lets agents share a workspace. For **independent changes**, both apps offer separate Git worktrees, so each agent’s edits stay in a separate folder.",
     options: {
       t3: {
         fit: "Review each agent’s changes beside its conversation.",
@@ -253,7 +253,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   cursor: {
-    lead: "If you rely on **Cursor Tab**, try Zed’s suggestions on a familiar edit before switching. In our Mac test, Cursor reached the end of a long file sooner, but the trip back took about the same time in both editors. We tested navigation offline, so the results tell us little about which editor saves you more typing.",
+    lead: "If you rely on **Cursor Tab**, try Zed’s suggestions on a familiar edit before switching. In our offline Mac test, Cursor reached the end of a long file sooner, but the trip back took about the same time in both editors. That says little about which one saves you more typing.",
     options: {
       zed: {
         fit: "Review changes across several files in one editor.",

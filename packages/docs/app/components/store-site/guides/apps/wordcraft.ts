@@ -1,4 +1,11 @@
+import {
+  clipSlide,
+  wordcraftAlign,
+  wordcraftItalic,
+  wordcraftList,
+} from "../clips";
 import type { AppGuide } from "../types";
+import { wordPerformance } from "../word-performance";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wordcraft: AppGuide = {
@@ -7,28 +14,33 @@ export const wordcraft: AppGuide = {
   path: "/apps/reviews/wordcraft/",
   title: "WordCraft review: Can it replace Microsoft Word or Google Docs?",
   description:
-    "WordCraft suits people who write ordinary documents on their own. Keep Microsoft Word if you run macros or if colleagues edit alongside you.",
+    "WordCraft is a free word processor with Word’s tabs, styles and review tools, for documents you write and edit on your own. It can’t run Word macros or edit live with colleagues.",
   edition:
     "Reviewed December 2026 · WordCraft 0.21.0 on a Mac · With reports, contracts and published Word files",
   choice: "A free word processor with familiar Word tabs",
   reason:
-    "WordCraft puts Word’s tabs, styles and review tools in a free app. It suits a solo writer who can check page breaks before sharing a finished draft. Keep Word for macros and Google Docs for writing together.",
+    "WordCraft puts Word’s tabs, styles and review tools in a free app. **It suits a solo writer who can check page breaks before sharing a finished draft.**",
   window: {
-    src: "/store-preview/guides/wordcraft/contents-wordcraft.webp",
-    width: 2000,
-    height: 1289,
-    alt: "A report about Yosemite in WordCraft, with its headings on the left, a chart in the middle and a comment on the right.",
+    src: "/store-preview/guides/word/wordcraft-report-clip.webp",
+    width: 1280,
+    height: 800,
+    alt: "A report about Yosemite in WordCraft, with the Design tab open and a valley photo above the heading",
   },
   slides: [
+    clipSlide(wordcraftItalic),
+    clipSlide(wordcraftAlign),
+    clipSlide(wordcraftList),
     {
       src: "/store-preview/guides/wordcraft/letter-wordcraft.webp",
       alt: "A newsletter in WordCraft with a wide photo and two columns of text.",
-      caption: "Photo by NASA, ESA, CSA and STScI.",
+      credit: {
+        text: "Photo by NASA, ESA, CSA and STScI.",
+      },
     },
   ],
   verdict: {
     intro:
-      "If you know where to find Track Changes in Word, you’ll find it in WordCraft too. **It suits a letter or report you write on your own.** We made PDFs with WordCraft’s command-line tool on a Mac. The edited copies we opened in Word came from the web edition, which Get installs.",
+      "If you know where to find Track Changes in Word, you’ll find it in WordCraft too. **It suits a letter or report you write on your own, but check the page breaks.** A paragraph can move without adding a page, and one long budget gained nine pages in our PDF test. Word macros don’t run, and you can’t edit live with other people.",
     good: [
       "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons.",
       "**Most documents kept their page count.** We compared PDFs made by WordCraft’s command-line tool with the authors’ PDFs from Word. Check line breaks too, because a paragraph can move without adding a page.",
@@ -37,20 +49,50 @@ export const wordcraft: AppGuide = {
     bad: [
       "**Keep your own copies.** WordCraft’s makers call it an alpha. People have reported crashes, and there’s no version history to fall back on. Save a dated copy before a big edit.",
       "**It’s for one writer at a time.** You can’t join someone in the same document, so you’d swap copies and combine the changes. Macros made in Word won’t run either. If you rely on live editing or Word macros, stay with what you have.",
-      "**Long tables can add pages.** WordCraft’s command-line tool turned a 44-page United Nations budget into a 53-page PDF. Check the page numbers in your contents list before you print.",
+      "**Long tables can add pages.** A 44-page United Nations budget became a 53-page PDF. Check the page numbers in your contents list before you print.",
     ],
   },
   headline: "Does WordCraft feel like Microsoft Word?",
-  body: "Home, Insert, Layout, References, Mailings and Review are all there. **Styles sit along the top, comments in the margin and headings down the side.** If you’re coming from Google Docs, expect more buttons and a separate file for each draft.",
+  body: "Word users will recognize the margin comments and heading list. **Coming from Google Docs, expect more buttons and a separate file for each draft.**",
   result:
     "You can open Word documents directly. WordCraft’s makers say the desktop app works offline and keeps files on your computer.",
   snag: "Switching is harder if your team shares a single draft. In WordCraft, you’ll have to combine everyone’s edits yourself.",
   comparison: "Features",
   tradeoff:
     "WordCraft shows tracked edits and comments beside your draft. Its documentation says the desktop app works offline and can compare two drafts. **Keep Word if you edit together or run Word macros.** In WordCraft you pass copies around. Its makers say WordCraft can record its own macros and preserve Word’s, but it can’t run Word’s macros. Save a copy before a big edit because there’s no version history.",
+  performance: wordPerformance.summary,
   compatibility: {
     heading: "What does WordCraft keep when you save a Word file?",
-    body: "**We found the text, comments, footnotes, tables and tracked changes inside the files saved by WordCraft’s command-line tool.** The layout can still change. In one document we saved with the web edition, a table lost its black shading, so white headings came back to Word black on white. WordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place.\n\nComing from Google Docs? Download a Word copy first. Sharing links and version history stay with the original in Google Docs.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Check the page breaks before you print or share a WordCraft-saved file.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Word file saved by WordCraft, reopened in Word",
+          cells: [
+            { status: "partial", text: "9 of 12 came back right" },
+            "One small edit was made in each of 12 GOV.UK documents with the web edition. Nine came back right in Word. In one that didn’t, a table lost its black shading, so white headings came back to Word black on white.",
+          ],
+        },
+        {
+          app: "Google Docs document",
+          cells: [
+            { status: "partial", text: "Via a downloaded Word copy" },
+            "Download a Word copy first. Sharing links and version history stay with the original in Google Docs.",
+          ],
+        },
+        {
+          app: "Long, table-heavy document (our PDF test)",
+          cells: [
+            { status: "partial", text: "44 pages became 53" },
+            "A 44-page United Nations budget became a 53-page PDF. Check the page numbers in your contents list.",
+          ],
+        },
+      ],
+    },
+    body: "**The text, comments, footnotes, tables and tracked changes were all found inside files saved by WordCraft’s command-line tool.** The layout can still change. WordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place.",
     evidence: {
       label: "WordCraft’s own list of what it can’t do yet",
       href: "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
@@ -59,14 +101,14 @@ export const wordcraft: AppGuide = {
   takeaway:
     "**Switch to WordCraft if you mostly write and edit ordinary documents on your own** and want Word’s layout without the subscription. WordCraft also has a Linux edition. **Stay with Microsoft Word if a page number in the wrong place has consequences**, if you run macros, or if colleagues edit alongside you. **Stay with Google Docs if you write with other people most days.** You can try WordCraft without giving anything up: open copies of your own files in it for a week, then decide.",
   feedback:
-    "We leave bug trackers and support forums out of the user feedback grade because people usually go there to report problems. WordCraft’s user feedback comes from Hacker News and Linux app store reviews.",
+    "We don’t count bug trackers or support forums here, because people usually go there to report problems. About half of WordCraft’s user feedback comes from posts on X.",
   original: "word",
   method: [
     [
       "WordCraft’s Features grade went from a B to a C because PDF export and comparing two drafts now count as partly there. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app.",
     ],
     [
-      "Word sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "Word is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
       "We couldn’t verify a full year of dated releases for Word, so we removed its Development grade.",
@@ -104,7 +146,7 @@ export const wordcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Check the page breaks before you print.** For a University of Alberta library guide, the PDF from WordCraft’s command-line tool matched the original line for line. When we made PDFs with each app’s command-line tool, a budget gained nine pages in WordCraft and kept its original length in ONLYOFFICE.",
+            "Often, but **check the page breaks before you print or send a page reference.** In our PDF test, 18 of 22 documents kept their page count. Long tables are the weak spot. A 44-page budget gained nine pages in WordCraft and kept its original length in ONLYOFFICE.",
           ],
         },
       ],
@@ -200,7 +242,7 @@ export const wordcraft: AppGuide = {
     ],
     [
       "Is WordCraft safe for important documents?",
-      "**Keep a separate copy of important work.** WordCraft’s documentation says its desktop app saves recovery copies except for password-protected files. We haven’t checked recovery in the web edition that Get installs.",
+      "**Keep a separate copy of important work.** Its desktop app saves recovery copies except for password-protected files, by WordCraft’s documentation. Recovery in the web edition that Get installs is unchecked.",
       "How WordCraft recovers your work",
       "https://github.com/storytold/wordcraft/blob/main/docs/recovery.md",
     ],
@@ -239,7 +281,7 @@ export const wordcraft: AppGuide = {
     "live-coauthoring":
       "In Word, several people can type in one shared document. In WordCraft, you take turns editing copies.",
     "existing-word-macros":
-      "Desktop Word runs VBA macros. WordCraft’s documentation says it keeps them in the file but can only run its own macros.",
+      "Desktop Word runs VBA macros. They are kept in the file, by WordCraft’s documentation, but only its own macros can run.",
     "mail-merge":
       "WordCraft can make personalized letters. You’ll need Word to send the merged letters by email.",
     "ai-writing-help":
@@ -269,7 +311,7 @@ export const wordcraft: AppGuide = {
     "offline-writing":
       "The desktop editions of Word and WordCraft let you write offline.",
     "pdf-export":
-      "In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
+      "WordCraft’s Mac app exported a short document to PDF in our test. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
   },
   reports: [
     {

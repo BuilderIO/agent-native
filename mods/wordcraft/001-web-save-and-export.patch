@@ -1,0 +1,2644 @@
+diff --git a/crates/engine/src/cmd/md_source.rs b/crates/engine/src/cmd/md_source.rs
+index b302e0a..2175530 100644
+--- a/crates/engine/src/cmd/md_source.rs
++++ b/crates/engine/src/cmd/md_source.rs
+@@ -89,6 +89,13 @@ impl FileText {
+         Self { saved: text, latest: None, cached_exact: RefCell::new(None) }
+     }
+ 
++    /// Record the exact text saved to the Markdown file while preserving any newer `latest`
++    /// Markdown Source text edited since that save started.
++    pub fn record_saved(&mut self, text: Option<String>) {
++        self.saved = text;
++        *self.cached_exact.borrow_mut() = None;
++    }
++
+     /// No text is kept.
+     pub fn is_empty(&self) -> bool {
+         self.saved.is_none() && self.latest.is_none()
+@@ -111,7 +118,7 @@ fn exact_text(s: &Session) -> Option<String> {
+ /// What Save writes to the Markdown file `path`, in place of the document written out again: the
+ /// file's own text, while it stands for the document. Not for a Print Markup copy, which adds
+ /// the comments.
+-pub(crate) fn text_to_save(s: &Session, path: &std::path::Path, markup: bool) -> Option<String> {
++pub fn text_to_save(s: &Session, path: &std::path::Path, markup: bool) -> Option<String> {
+     if markup || !is_markdown_file(path) {
+         return None;
+     }
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 498beb9..cda6a24 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -142,6 +142,7 @@ impl WordApp {
+             autosave_choice: None,
+             read_from: None,
+             saves_in_flight: Vec::new(),
++            last_saved_name: std::collections::HashMap::new(),
+             file_panel_queue: None,
+             fallback_chooser: false,
+             font_generation: wordcraft_fonts::FontDb::global().generation(),
+@@ -477,6 +478,7 @@ impl WordApp {
+         if !self.ui.backstage {
+             self.backstage_state.clear_errors();
+             self.export_error.clear();
++            self.print.pdf_error.clear();
+         }
+         let regions = self.paint_window(ui);
+         if !moved(self) {
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index b882e80..38323fd 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -11,9 +11,37 @@ use super::{
+ use crate::{colors, paste_picture};
+ 
+ /// The document's own save stamps: zoom, last-modified-by, created, modified and revision.
+-type SaveStamps = (Option<wordcraft_doc::Zoom>, String, String, String, u32);
++use crate::SaveStamps;
+ 
+ impl WordApp {
++    fn browser_save_origin(id: &str, params: &Value) -> crate::SaveOrigin {
++        if id == "file.printPdf" {
++            crate::SaveOrigin::PrintPdf
++        } else if matches!(id, "file.exportPdf" | "file.exportPng") || params.get("copy").and_then(Value::as_bool) == Some(true) {
++            crate::SaveOrigin::Export
++        } else if matches!(id, "file.saveAs" | "file.saveTemplate") {
++            crate::SaveOrigin::SaveAs
++        } else {
++            crate::SaveOrigin::Document
++        }
++    }
++
++    /// Reject overlapping browser saves before flushing comment drafts or touching document state.
++    fn reject_if_browser_save_open(&mut self, id: &str, params: &Value) -> Result<(), String> {
++        if !self.browser_saves()
++            || !matches!(id, "file.save" | "file.saveAs" | "file.saveTemplate" | "file.exportPdf" | "file.exportPng" | "file.printPdf")
++        {
++            return Ok(());
++        }
++        self.settle_saves();
++        if self.saves_in_flight.is_empty() {
++            return Ok(());
++        }
++        let msg = tl!("Finish the open save first.").to_string();
++        self.report_browser_save_error(Self::browser_save_origin(id, params), msg.clone());
++        Err(msg)
++    }
++
+     /// Runs a command from a pointer gesture without automatically scrolling to the caret.
+     /// Table and ruler gestures and picture or shape selection use this when the pointer
+     /// already identifies the target.
+@@ -53,6 +81,9 @@ impl WordApp {
+         if matches!(id, "edit.undo" | "edit.undoTo" | "edit.redo") {
+             crate::dialogs_smart_art::close_typing_run(self);
+         }
++        // Enforce the one-open-browser-save rule before flushing comment drafts so a refused save
++        // leaves document revision, reply text, and unsaved state untouched.
++        self.reject_if_browser_save_open(id, &params)?;
+         // Comment text still being typed is written first, so a save or export has it and a
+         // close, New or Open counts it as a change (#1348). A draft the document refuses is not
+         // part of it: saving and exporting go on without it (the refusal stays on the status
+@@ -276,11 +307,36 @@ impl WordApp {
+             return r;
+         }
+         // Web: saving and exporting become downloads.
+-        if self.browser_saves() && matches!(id, "file.save" | "file.saveAs" | "file.exportPdf" | "file.exportPng") {
++        if self.browser_saves()
++            && matches!(id, "file.save" | "file.saveAs" | "file.saveTemplate" | "file.exportPdf" | "file.exportPng" | "file.printPdf")
++        {
++            self.reject_if_browser_save_open(id, &params)?;
+             let name = params.get("path").and_then(Value::as_str).map(str::to_string).unwrap_or_else(|| self.web_save_name(id));
+             // Inspect only the suffix bytes: no full-name allocation or UTF-8 slicing.
+             let has_pdf_suffix = name.as_bytes().last_chunk::<4>().is_some_and(|suffix| suffix.eq_ignore_ascii_case(b".pdf"));
+-            let name = if id == "file.exportPdf" && !has_pdf_suffix { format!("{name}.pdf") } else { name };
++            let name = if matches!(id, "file.exportPdf" | "file.printPdf") && !has_pdf_suffix {
++                format!("{name}.pdf")
++            } else if id == "file.saveTemplate" && !wordcraft_engine::cmd::user_templates::is_template_name(&name) {
++                format!("{name}.dotx")
++            } else {
++                name
++            };
++            let origin = Self::browser_save_origin(id, &params);
++            // Apply any pending View › Markdown Source edits before reading revisions or serializing.
++            let prev_status = std::mem::take(&mut self.session.status);
++            wordcraft_engine::cmd::md_source::apply(&mut self.session);
++            if self.session.md_source.as_ref().is_some_and(wordcraft_engine::cmd::md_source::MdSource::is_pending) {
++                let msg = if self.session.status.is_empty() {
++                    tl!("Couldn't apply the Markdown source changes before saving.").to_string()
++                } else {
++                    self.session.status.clone()
++                };
++                self.status(msg.clone());
++                return Err(msg);
++            }
++            if self.session.status.is_empty() {
++                self.session.status = prev_status;
++            }
+             // `copy` (File › Export, #6131) writes a copy: the document keeps its unsaved changes,
+             // its name and its save stamps, as for a PDF.
+             let as_copy = self.copy_save(id, &name, &params)?;
+@@ -302,6 +358,8 @@ impl WordApp {
+                 return Err(e);
+             }
+             // Like a failed native save, a failed serialization or delivery keeps the save stamps.
++            let document = self.session.document_id();
++            let state = crate::SaveState { rev: self.session.rev(), password: self.session.password.clone() };
+             let dirty_before = self.session.dirty;
+             let before_stamp = (
+                 self.session.doc.settings.zoom,
+@@ -315,43 +373,55 @@ impl WordApp {
+             if matches!(id, "file.save" | "file.saveAs") {
+                 self.session.stamp_save();
+             }
+-            // Word documents are encrypted with the document's password, if it has one.
+-            let password =
+-                if matches!(id, "file.save" | "file.saveAs") { self.session.password.as_ref().map(wordcraft_engine::Password::as_str) } else { None };
+-            let opts = wordcraft_engine::cmd::file::export_options(&self.session, &params);
+-            let bytes = match wordcraft_engine::io::save_bytes_with(&name, &self.session.doc, password, &opts) {
+-                Ok(bytes) => bytes,
+-                Err(error) => {
+-                    (
+-                        self.session.doc.settings.zoom,
+-                        self.session.doc.core.last_modified_by,
+-                        self.session.doc.core.created,
+-                        self.session.doc.core.modified,
+-                        self.session.doc.core.revision,
+-                    ) = before_stamp;
+-                    return Err(error);
++            // Word documents (including template copies) are encrypted with the document's password, if it has one.
++            let password = if matches!(id, "file.save" | "file.saveAs" | "file.saveTemplate") {
++                self.session.password.as_ref().map(wordcraft_engine::Password::as_str)
++            } else {
++                None
++            };
++            let mut saved_md_text = None;
++            let (bytes, print_plan) = if id == "file.printPdf" {
++                match self.session.print_pdf(&params) {
++                    Ok((bytes, plan)) => (bytes, Some(plan)),
++                    Err(error) => return Err(error.to_string()),
++                }
++            } else {
++                let opts = if id == "file.saveTemplate" {
++                    Default::default()
++                } else {
++                    wordcraft_engine::cmd::file::export_options(&self.session, &params)
++                };
++                // Preserve exact Markdown source text (comments, list signs, spacing) while it still
++                // represents the document, matching native `file.save`.
++                let serialized = match wordcraft_engine::cmd::md_source::text_to_save(&self.session, std::path::Path::new(&name), opts.markup) {
++                    Some(text) => {
++                        if matches!(id, "file.save" | "file.saveAs") && !as_copy {
++                            saved_md_text = Some(text.clone());
++                        }
++                        Ok(text.into_bytes())
++                    }
++                    None => wordcraft_engine::io::save_bytes_with(&name, &self.session.doc, password, &opts),
++                };
++                match serialized {
++                    Ok(bytes) => (bytes, None),
++                    Err(error) => {
++                        (
++                            self.session.doc.settings.zoom,
++                            self.session.doc.core.last_modified_by,
++                            self.session.doc.core.created,
++                            self.session.doc.core.modified,
++                            self.session.doc.core.revision,
++                        ) = before_stamp;
++                        return Err(error);
++                    }
+                 }
+             };
+             self.restore_copy_stamps(as_copy, &before_stamp);
+-            // An export is a copy, and so is a save in a format that doesn't keep everything (a
+-            // page image, plain text): the document itself still has unsaved changes.
++            // An export or template is a copy, and so is a save in a format that doesn't keep
++            // everything (a page image, plain text): the document itself still has unsaved changes.
+             let marked_saved = matches!(id, "file.save" | "file.saveAs") && !as_copy && keeps_everything(&name);
+             // The ticket's answer may be a failure: what the save stamped is put back then (`settle_saves`).
+-            // A copy already restored its stamps above, so settling it leaves the document's own stamps alone.
+-            let undo_stamp: Option<Box<dyn FnOnce(&mut wordcraft_engine::Session)>> =
+-                (matches!(id, "file.save" | "file.saveAs") && !as_copy).then(|| {
+-                    let dirty = dirty_before;
+-                    Box::new(move |session: &mut wordcraft_engine::Session| {
+-                        (
+-                            session.doc.settings.zoom,
+-                            session.doc.core.last_modified_by,
+-                            session.doc.core.created,
+-                            session.doc.core.modified,
+-                            session.doc.core.revision,
+-                        ) = before_stamp;
+-                        session.dirty = dirty;
+-                    }) as Box<dyn FnOnce(&mut wordcraft_engine::Session)>
+-                });
++            let restore = (matches!(id, "file.save" | "file.saveAs") && !as_copy).then_some((before_stamp, dirty_before));
+             // Save As tells the host page the document is now this file, which it only is when the
+             // save marks it saved. A Save under a name the page never sent (an untitled document,
+             // an imported .doc saved as .docx) is a new file too, never an overwrite.
+@@ -365,13 +435,35 @@ impl WordApp {
+                 self.session.dirty = false;
+                 // PLAN(shell-w8): `settle_saves` sets `session.path` when the answer's `records_file()` is true (S-L159).
+             }
++            let origin = if as_copy && origin != crate::SaveOrigin::PrintPdf { crate::SaveOrigin::Export } else { origin };
+             // The browser's picker writes the file later (#1315): until it says how that went
+             // (`settle_saves` reads the ticket), the document's save isn't confirmed.
+-            let document = self.session.document_id();
+-            let rev = self.session.rev();
+             let pending = ticket.0;
+-            self.saves_in_flight.push(SaveInFlight { ticket, name: name.clone(), document, marked_saved, rev, undo_stamp });
+-            return Ok(json!({"downloaded": name, "bytes": len, "pendingSave": pending}));
++            self.saves_in_flight.push(SaveInFlight {
++                ticket,
++                save_name: crate::browser_save_name(&name),
++                name: name.clone(),
++                document,
++                marked_saved,
++                state,
++                restore,
++                origin,
++                saved_md_text,
++                path_before: self.session.path.clone(),
++                name_before: self.session.file_name.clone(),
++                started_ms: craft::platform::clock::monotonic_ms(),
++            });
++            let mut result = json!({"downloaded": name, "bytes": len, "pendingSave": pending});
++            if let Some(plan) = print_plan {
++                result["pages"] = json!(plan.pages.len());
++                result["chosen"] = json!(plan.chosen);
++                result["copies"] = json!(plan.copies);
++            }
++            return Ok(result);
++        }
++        if id == "file.closeDocument" && params.get("force").and_then(Value::as_bool) == Some(true) {
++            let target = params.get("id").and_then(Value::as_u64).unwrap_or_else(|| self.session.document_id());
++            self.drop_open_save_for(target);
+         }
+         let document = self.session.document_id();
+         let body_epoch = self.session.ime_body_epoch();
+@@ -409,6 +501,11 @@ impl WordApp {
+             self.recovery_seen = true;
+             self.sync_document();
+         }
++        if !self.saves_in_flight.is_empty() || !self.last_saved_name.is_empty() {
++            let session = &self.session;
++            self.saves_in_flight.retain(|s| session.is_open(s.document));
++            self.last_saved_name.retain(|d, _| session.is_open(*d));
++        }
+         if let Ok(v) = &r {
+             self.note_file_on_disk(id, &params, v);
+         }
+diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
+index 0751d3e..73d0a71 100644
+--- a/crates/ui-egui/src/app/files.rs
++++ b/crates/ui-egui/src/app/files.rs
+@@ -1,4 +1,4 @@
+-use craft::host::{PickId, Picked};
++use craft::host::Picked;
+ use craft::platform::open::{DroppedFile, Intake};
+ use craft::quit::{CloseAnswer, CloseGuard, CloseScope, GuardStep};
+ use craft::ui::dialog::{DialogId, DialogResult, HostedUnsavedChangesDialog, UnsavedChangesDialog};
+@@ -103,6 +103,13 @@ impl WordApp {
+                             }
+                         };
+                     }
++                    if self.browser_saves() {
++                        self.settle_saves();
++                        if !self.saves_in_flight.is_empty() {
++                            self.status(tl!("Waiting for the save to finish…"));
++                            return Ok(json!({"pending": "save"}));
++                        }
++                    }
+                     match self.save_for_prompt() {
+                         Ok(PromptSave::Saved) => step = self.with_guard(|g| g.saved()),
+                         Ok(PromptSave::NotSaved) => {
+@@ -170,11 +177,16 @@ impl WordApp {
+     /// Don't Save for `doc`. A quit closes it now (the last document stays until the app exits, with
+     /// its recovery copy dropped); a close passes `force` to the held-back command.
+     fn discard_for_guard(&mut self, doc: u64) {
++        self.drop_open_save_for(doc);
+         let Some(scope) = self.closing.as_ref().map(|c| c.guard.scope()) else { return };
+         if scope == CloseScope::Quit {
+             let _ = self.show_guard_document(doc);
+             if self.session.documents().len() <= 1 {
+                 self.session.discard_recovery_copy();
++                self.session.dirty = false;
++                self.canvas.comments.editing = None;
++                self.canvas.comments.reply.clear();
++                self.canvas.comment_draft_id = None;
+             } else {
+                 let _ = self.session.close_document(doc);
+             }
+@@ -192,6 +204,16 @@ impl WordApp {
+     fn finish_closing(&mut self) -> Result<Value, String> {
+         let Some(closing) = self.closing.take() else { return Ok(json!({"done": false})) };
+         if closing.guard.scope() == CloseScope::Quit {
++            self.settle_saves();
++            if !self.saves_in_flight.is_empty() {
++                self.closing = Some(Closing { prompt: None, ..closing });
++                self.status(tl!("Waiting for the save to finish…"));
++                return Ok(json!({"quit": false, "pending": "save"}));
++            }
++            let remaining = self.unsaved_documents();
++            if !remaining.is_empty() {
++                return self.begin_closing(CloseScope::Quit, remaining, closing.then, closing.params);
++            }
+             self.quit_requested = true;
+             return Ok(json!({"quit": true}));
+         }
+@@ -394,7 +416,7 @@ impl WordApp {
+     pub(crate) fn save_failed(&mut self, error: &str) -> String {
+         let name = self.prompt_name();
+         let message = i18n::fmt(tl!("Couldn't save {name}, so it is still open and nothing was lost: {error}"), &[("name", &name), ("error", error)]);
+-        log::error!("save from the Save Changes prompt failed: {error}");
++        log::error!("prompt save failed");
+         self.prompt_again(message)
+     }
+ 
+@@ -411,99 +433,231 @@ impl WordApp {
+         message
+     }
+ 
+-    /// Read how the saves that finished later ended (#1315). Called every frame.
+-    /// A save that didn't write the file leaves the document it was for unsaved again (only that
+-    /// document: one that has replaced it since is left alone). A close operation waiting on the
+-    /// save goes on once it is written and the document is unchanged since; a cancelled or failed
+-    /// save brings the prompt back with the reason.
++    /// Run `f` against open document `id` (active or inactive), returning `None` if closed.
++    fn with_doc<T>(&mut self, id: u64, f: impl FnOnce(&mut wordcraft_engine::Session) -> T) -> Option<T> {
++        if id == self.session.document_id() {
++            Some(f(&mut self.session))
++        } else {
++            let mut out = None;
++            let _ = self.session.with_document(id, |s| out = Some(f(s)));
++            out
++        }
++    }
++
++    /// Drop any open browser save belonging to `doc` (e.g. closed with Don't Save) so its answer is ignored.
++    pub(crate) fn drop_open_save_for(&mut self, doc: u64) {
++        self.saves_in_flight.retain(|s| s.document != doc);
++        self.last_saved_name.remove(&doc);
++    }
++
++    /// Hold a Close or Quit until the open browser save finishes.
++    pub(crate) fn wait_for_open_save(&mut self, scope: CloseScope, then: &str, params: Value) -> Value {
++        self.closing = Some(Closing {
++            guard: CloseGuard::new(scope, Vec::new()),
++            then: then.into(),
++            params,
++            prompt: None,
++            window: self.windows.shown(),
++            document: self.session.document_id(),
++        });
++        self.status(tl!("Waiting for the save to finish…"));
++        if scope == CloseScope::Quit { json!({"quit": false, "pending": "save"}) } else { json!({"done": false, "pending": "save"}) }
++    }
++
++    #[cfg(test)]
++    pub(crate) fn in_flight_save_tickets(&self) -> Vec<(craft::host::PickId, u64, String)> {
++        self.saves_in_flight.iter().map(|s| (s.ticket, s.document, s.name.clone())).collect()
++    }
++
++    /// Read how the single open browser save ended (#1315). Called every frame.
+     pub(crate) fn settle_saves(&mut self) {
+-        let tickets: Vec<PickId> = self.saves_in_flight.iter().map(|s| s.ticket).collect();
+-        for ticket in tickets {
+-            let Some(picked) = self.host.files().take_answer(ticket) else { continue };
+-            let Some(i) = self.saves_in_flight.iter().position(|s| s.ticket == ticket) else { continue };
+-            let mut save = self.saves_in_flight.swap_remove(i);
+-            let current = self.session.document_id();
+-            // A save that never reached its destination leaves no stamp of it, when the document is as
+-            // the save left it (an edit since keeps its own marks and stays unsaved).
+-            let mut undone = false;
+-            if !matches!(picked, Picked::Paths(_) | Picked::Saved { .. } | Picked::Downloaded(_))
+-                && save.document == current
+-                && save.rev == self.session.rev()
+-                && let Some(undo) = save.undo_stamp.take()
+-            {
+-                undo(&mut self.session);
+-                undone = true;
+-            }
+-            // A download the browser accepted is a finished save too: the page holds no file of it.
+-            if matches!(picked, Picked::Paths(_) | Picked::Saved { .. } | Picked::Downloaded(_)) {
+-                log::info!("saved {} through the save picker", save.name);
+-                // The page now holds the document as that file (a hosted Save As or first Save, S-L159):
+-                // the next Save goes back to it. A download names nothing the app could reopen.
+-                if save.marked_saved
+-                    && picked.records_file()
+-                    && let Some(path) = picked.first_path()
+-                {
+-                    if save.document == current {
+-                        self.session.path = Some(path);
+-                    } else {
+-                        let _ = self.session.with_document(save.document, |s| s.path = Some(path));
+-                    }
++        self.settle_saves_at(craft::platform::clock::monotonic_ms());
++    }
++
++    /// Settle the single open browser save at `now_ms`, timing out after 15 minutes.
++    pub(crate) fn settle_saves_at(&mut self, now_ms: f64) {
++        let Some((ticket, started_ms)) = self.saves_in_flight.first().map(|s| (s.ticket, s.started_ms)) else { return };
++        let answer = self.host.files().take_answer(ticket);
++        if answer.is_none() && (now_ms - started_ms) < crate::BROWSER_SAVE_TIMEOUT_MS {
++            return;
++        }
++        let mut save = self.saves_in_flight.remove(0);
++        let current = self.session.document_id();
++        let doc_snap = self.with_doc(save.document, |s| {
++            wordcraft_engine::cmd::md_source::apply(s);
++            (
++                s.rev() == save.state.rev && s.password == save.state.password,
++                s.md_source.as_ref().is_some_and(wordcraft_engine::cmd::md_source::MdSource::is_pending),
++                s.path != save.path_before || s.file_name != save.name_before,
++            )
++        });
++        if doc_snap.is_none() {
++            self.last_saved_name.remove(&save.document);
++        }
++        let (same_state, pending, renamed) = doc_snap.unwrap_or_default();
++        let unchanged = same_state && !pending && !renamed;
++        let succeeded = matches!(answer, Some(Picked::Paths(_) | Picked::Saved { .. } | Picked::Downloaded(_)));
++        if let Some(picked) = answer.as_ref().filter(|_| succeeded) {
++            log::info!("browser save completed");
++            let written_name = picked.first_path().map(|p| crate::browser_save_name(&p.to_string_lossy())).unwrap_or_else(|| save.save_name.clone());
++            // Any other open document whose file shares this browser save_name becomes unsaved.
++            let displaced: Vec<u64> = self
++                .session
++                .documents()
++                .into_iter()
++                .filter(|d| {
++                    d.id != save.document
++                        && (d.path.as_ref().is_some_and(|p| crate::browser_save_name(&p.to_string_lossy()) == written_name)
++                            || self.last_saved_name.get(&d.id).is_some_and(|n| n == &written_name))
++                })
++                .map(|d| d.id)
++                .collect();
++            for doc in displaced {
++                self.last_saved_name.remove(&doc);
++                self.with_doc(doc, |s| s.dirty = true);
++            }
++            if unchanged {
++                if let Some(md_text) = save.saved_md_text.take() {
++                    self.with_doc(save.document, |s| s.md_file.record_saved(Some(md_text)));
+                 }
+-            } else if save.marked_saved && save.document == current {
+-                // The undone stamp already put `dirty` back as it was before the save (a clean document stays clean).
+-                if !undone {
+-                    self.session.dirty = true;
++                if save.marked_saved {
++                    self.last_saved_name.insert(save.document, written_name);
++                    let path = picked.records_file().then(|| picked.first_path()).flatten();
++                    self.with_doc(save.document, |s| {
++                        s.dirty = false;
++                        if let Some(p) = path {
++                            s.path = Some(p);
++                        }
++                    });
+                 }
+             } else if save.marked_saved {
+-                // Another document is shown: the one saved is unsaved again where it waits.
+-                let _ = self.session.with_document(save.document, |s| s.dirty = true);
+-            }
+-            if let Picked::Failed(error) = &picked {
+-                let msg = i18n::fmt(tl!("Couldn't download {name}: {error}"), &[("name", &save.name), ("error", error)]);
+-                log::error!("the save picker couldn't save {}: {error}", save.name);
+-                self.status(msg);
+-            }
+-            // The guard waits on this save when it asks about no one and its front document is
+-            // the one saved.
+-            let waits = self.closing.as_ref().is_some_and(|c| c.prompt.is_none() && c.guard.current() == Some(&save.document));
+-            if !waits {
+-                continue;
+-            }
+-            // A failed open was already reported by name in `execute_user`.
+-            let then_open = self.closing.as_ref().is_some_and(|c| c.then == "file.open");
+-            if let Err(e) = self.show_guard_document(save.document) {
+-                self.cancel_closing();
+-                self.status(e);
+-                continue;
+-            }
+-            let result = match picked {
+-                // Only when nothing changed since and no later save of it is still unconfirmed.
+-                Picked::Paths(_) | Picked::Saved { .. } | Picked::Downloaded(_)
+-                    if !self.session.dirty && self.session.rev() == save.rev && !self.save_unconfirmed() =>
+-                {
+-                    let step = self.with_guard(|g| g.saved());
+-                    self.drive_guard(step, None)
++                self.with_doc(save.document, |s| s.dirty = true);
++            }
++            if save.document == current {
++                match save.origin {
++                    crate::SaveOrigin::SaveAs => {
++                        self.clear_save_as_error();
++                        if self.ui.backstage && self.ui.backstage_page == "saveAs" {
++                            self.ui.backstage = false;
++                            if let Some(ctx) = self.ctx.clone() {
++                                self.canvas.focus_page(&ctx);
++                            }
++                        }
++                    }
++                    crate::SaveOrigin::Export => self.clear_export_error(),
++                    crate::SaveOrigin::PrintPdf => self.clear_print_pdf_error(),
++                    crate::SaveOrigin::Document => {}
+                 }
+-                // Edited while the picker was open (those edits may not be written yet): ask again.
+-                Picked::Paths(_) | Picked::Saved { .. } | Picked::Downloaded(_) => {
+-                    let step = self.with_guard(|g| g.retry_after_failure());
+-                    self.drive_guard(step, None)
++            }
++            if !save.marked_saved && save.origin != crate::SaveOrigin::Document {
++                self.status(i18n::fmt(tl!("Exported {path}"), &[("path", &save.name)]));
++            }
++        } else {
++            let restored = save.restore.take();
++            if unchanged && let Some((stamps, _)) = restored.as_ref() {
++                self.with_doc(save.document, |s| {
++                    (s.doc.settings.zoom, s.doc.core.last_modified_by, s.doc.core.created, s.doc.core.modified, s.doc.core.revision) = stamps.clone();
++                });
++            }
++            if save.marked_saved && same_state && (renamed || restored.as_ref().is_none_or(|&(_, dirty)| dirty)) {
++                self.with_doc(save.document, |s| s.dirty = true);
++            }
++            let notice = match answer.as_ref() {
++                None => {
++                    log::warn!("browser save timed out");
++                    Some(tl!("The save didn't finish in time, so the document is still unsaved.").to_string())
++                }
++                Some(Picked::Failed(error)) => {
++                    log::error!("browser save failed");
++                    Some(i18n::fmt(tl!("Couldn't download {name}: {error}"), &[("name", &save.name), ("error", error)]))
+                 }
+-                // No picker could be shown, or the answer is not one a save gets: nothing was written.
+-                Picked::Cancelled | Picked::Unavailable(_) | Picked::Contents(_) => {
+-                    let name = self.prompt_name();
+-                    let message = i18n::fmt(tl!("Saving {name} was cancelled, so it is still open and nothing was lost."), &[("name", &name)]);
+-                    self.prompt_again(message);
+-                    Ok(Value::Null)
++                Some(Picked::Unavailable(cause)) => {
++                    log::error!("browser save unavailable");
++                    Some(i18n::fmt(tl!("Couldn't save {name}: {error}"), &[("name", &save.name), ("error", cause)]))
+                 }
+-                Picked::Failed(error) => {
+-                    self.save_failed(&error);
+-                    Ok(Value::Null)
++                Some(Picked::Cancelled) if save.document == current => {
++                    match save.origin {
++                        crate::SaveOrigin::Export => self.clear_export_error(),
++                        crate::SaveOrigin::PrintPdf => self.clear_print_pdf_error(),
++                        crate::SaveOrigin::SaveAs | crate::SaveOrigin::Document => {}
++                    }
++                    None
+                 }
++                _ => None,
+             };
+-            if let Err(e) = result
+-                && !then_open
+-            {
++            if let Some(msg) = notice {
++                if save.document == current {
++                    self.report_browser_save_error(save.origin, msg);
++                } else {
++                    self.status(msg);
++                }
++            }
++        }
++        let Some((scope, guard_doc, then_open)) = self
++            .closing
++            .as_ref()
++            .filter(|c| c.prompt.is_none())
++            .map(|c| (c.guard.scope(), c.guard.current().copied(), c.then == "file.open"))
++        else {
++            return;
++        };
++        let result = if guard_doc == Some(save.document) && !succeeded {
++            self.show_guard_document(save.document).map(|()| {
++                match answer {
++                    None => {
++                        self.prompt_again(tl!("The save didn't finish in time, so the document is still unsaved.").to_string());
++                    }
++                    Some(Picked::Cancelled | Picked::Contents(_)) => {
++                        let name = self.prompt_name();
++                        self.prompt_again(i18n::fmt(
++                            tl!("Saving {name} was cancelled, so it is still open and nothing was lost."),
++                            &[("name", &name)],
++                        ));
++                    }
++                    Some(Picked::Unavailable(cause)) => {
++                        self.save_failed(&cause);
++                    }
++                    Some(Picked::Failed(error)) => {
++                        self.save_failed(&error);
++                    }
++                    _ => {}
++                }
++                Value::Null
++            })
++        } else if scope == CloseScope::Quit {
++            self.finish_closing()
++        } else if let Some(target) = guard_doc {
++            if target != save.document {
++                let step = if self.document_unsaved_by_id(target) || self.document_has_comment_drafts(target) {
++                    GuardStep::Save(target)
++                } else {
++                    self.with_guard(|g| g.saved())
++                };
++                self.drive_guard(step, None)
++            } else {
++                self.show_guard_document(save.document).and_then(|()| {
++                    let step = if !self.session.dirty && unchanged && !self.save_unconfirmed() {
++                        self.with_guard(|g| g.saved())
++                    } else {
++                        self.with_guard(|g| g.retry_after_failure())
++                    };
++                    self.drive_guard(step, None)
++                })
++            }
++        } else {
++            let close_doc = self.closing.as_ref().map(|c| c.document).unwrap_or(current);
++            if self.session.is_open(close_doc) && (self.document_unsaved_by_id(close_doc) || self.document_has_comment_drafts(close_doc)) {
++                let closing = self.closing.take().unwrap();
++                self.begin_closing(CloseScope::Close, vec![close_doc], closing.then, closing.params)
++            } else {
++                self.finish_closing()
++            }
++        };
++        if let Err(e) = result {
++            if guard_doc == Some(save.document) {
++                self.cancel_closing();
++            }
++            if !then_open {
+                 self.status(e);
+             }
+         }
+@@ -525,23 +679,24 @@ impl WordApp {
+             self.status(tl!("Wait for the print job to finish submitting before closing."));
+             return false;
+         }
++        self.settle_saves();
+         if self.quit_requested {
+             // A quit that found nothing unsaved: the close that ends it has committed the focused field's typed text,
+             // which is asked about like any other change (#8790). Once only, so an answered prompt is not asked again.
+-            if !(std::mem::take(&mut self.quit_recheck) && self.has_unsaved_documents()) {
++            if !(std::mem::take(&mut self.quit_recheck) && (self.has_unsaved_documents() || !self.saves_in_flight.is_empty())) {
+                 return true;
+             }
+             self.quit_requested = false;
+         }
+         // Nothing to save, also with no document open in this window (#1129) and none elsewhere.
+-        if !self.has_unsaved_documents() {
++        if !self.has_unsaved_documents() && self.saves_in_flight.is_empty() {
+             return true;
+         }
+         // A comment draft the document refuses is an unsaved change: the prompt can drop it.
+         if self.has_document() {
+             let _ = panes::flush_comment_drafts(self);
+         }
+-        if !self.has_unsaved_documents() {
++        if !self.has_unsaved_documents() && self.saves_in_flight.is_empty() {
+             return true;
+         }
+         // Each document with unsaved work is shown and asked about in turn; Cancel stops.
+@@ -563,6 +718,11 @@ impl WordApp {
+         if let Some(result) = self.raise_closing() {
+             return Ok(result);
+         }
++        self.settle_saves();
++        let force = params.get("force").and_then(Value::as_bool) == Some(true);
++        if force {
++            self.drop_open_save_for(self.session.document_id());
++        }
+         if self.closes_only_its_window("file.close", params) {
+             // `save: true` still writes the document, which stays open in the other windows.
+             if params.get("save").and_then(Value::as_bool) == Some(true)
+@@ -587,6 +747,9 @@ impl WordApp {
+         if let Some(e) = crate::control::close_refused(self, "file.close", params) {
+             return Err(e.into());
+         }
++        if !force && self.browser_saves() && !self.saves_in_flight.is_empty() {
++            return Ok(self.wait_for_open_save(CloseScope::Close, "file.close", params.clone()));
++        }
+         let last = self.session.documents().len() <= 1;
+         if params.get("quit").and_then(Value::as_bool) == Some(true) {
+             if last {
+@@ -604,7 +767,9 @@ impl WordApp {
+         if !self.has_document() {
+             return Ok(json!({"closed": false}));
+         }
++        let closing_id = self.session.document_id();
+         self.close_shown_document()?;
++        self.drop_open_save_for(closing_id);
+         self.recovery_seen = true;
+         if last {
+             self.no_document = Some(self.session.document_id());
+@@ -652,8 +817,9 @@ impl WordApp {
+     /// the desktop app writes it, except an import-only Word 97–2003 file (#2445).
+     pub(super) fn web_save_name(&self, id: &str) -> String {
+         match id {
+-            "file.exportPdf" => return format!("{}.pdf", self.title_stem()),
++            "file.exportPdf" | "file.printPdf" => return format!("{}.pdf", self.title_stem()),
+             "file.exportPng" => return format!("{}.png", self.title_stem()),
++            "file.saveTemplate" => return format!("{}.dotx", self.title_stem()),
+             _ => {}
+         }
+         if id == "file.save"
+diff --git a/crates/ui-egui/src/backstage.rs b/crates/ui-egui/src/backstage.rs
+index c7c491f..7d6833b 100644
+--- a/crates/ui-egui/src/backstage.rs
++++ b/crates/ui-egui/src/backstage.rs
+@@ -347,12 +347,18 @@ pub(crate) fn go_to_page(app: &mut WordApp, id: &str) {
+             app.ui.backstage_page = "saveAs".into();
+         }
+         "save" => {
+-            let r = app.run("file.save", json!({}));
+-            if r.is_ok_and(|v| v.get("saved").and_then(serde_json::Value::as_bool) == Some(true) || v.get("downloaded").is_some()) {
+-                app.ui.backstage = false;
+-                app.canvas.focus_page_after_pass();
+-            } else {
+-                app.ui.backstage_page = "saveAs".into();
++            match app.run("file.save", json!({})) {
++                Ok(v) if v.get("saved").and_then(serde_json::Value::as_bool) == Some(true) || v.get("downloaded").is_some() => {
++                    app.ui.backstage = false;
++                    app.canvas.focus_page_after_pass();
++                }
++                Err(error) => {
++                    app.fail_save_as(&error);
++                    app.ui.backstage_page = "saveAs".into();
++                }
++                Ok(_) => {
++                    app.ui.backstage_page = "saveAs".into();
++                }
+             }
+         }
+         "saveAs" => {
+diff --git a/crates/ui-egui/src/backstage/pages.rs b/crates/ui-egui/src/backstage/pages.rs
+index 03054f8..58c2565 100644
+--- a/crates/ui-egui/src/backstage/pages.rs
++++ b/crates/ui-egui/src/backstage/pages.rs
+@@ -70,11 +70,17 @@ pub(super) fn save_as(ui: &mut Ui, app: &mut WordApp) {
+     if clicked(&Button::new(label("Browse in WordCraft…")).id_salt("save-as-browse-own").show(ui)) {
+         let _ = app.run("ui.fileBrowser", json!({"purpose": "save"}));
+     }
+-    // A Word template in the user templates folder, which File › New lists under Personal (#2852).
++    // A Word template: on desktop in the user templates folder (File › New › Personal, #2852);
++    // on the web, a downloaded .dotx template copy.
++    let template_tip = if app.browser_saves() {
++        tl!("Saves a .dotx template file copy. Your current document stays open and unchanged.")
++    } else {
++        tl!("Saves a .dotx template in your templates folder. It shows up in File › New under Personal.")
++    };
+     if clicked(
+         &Button::new(label("Save as Word Template…"))
+             .id_salt("save-as-template")
+-            .tooltip(tl!("Saves a .dotx template in your templates folder. It shows up in File › New under Personal.").to_owned())
++            .tooltip(template_tip.to_owned())
+             .show(ui),
+     ) {
+         let _ = app.run("ui.saveAsTemplate", json!({}));
+diff --git a/crates/ui-egui/src/backstage/tests.rs b/crates/ui-egui/src/backstage/tests.rs
+index e96cbf1..b0f769c 100644
+--- a/crates/ui-egui/src/backstage/tests.rs
++++ b/crates/ui-egui/src/backstage/tests.rs
+@@ -927,6 +927,48 @@ fn export_error_belongs_to_its_window() {
+     let _ = std::fs::remove_dir_all(&dir);
+ }
+ 
++/// On the web, clicking File > Export > PDF, File > Print > Save these pages as PDF…, or
++/// File > Save As > Browse… / Save as Word Template… shows a plain failure message right on
++/// that Backstage page when the browser can't save the file.
++#[test]
++fn web_backstage_save_failures_render_on_their_pages() {
++    // Print > Save these pages as PDF…
++    let files = Arc::new(ScriptedFiles::answering([Picked::Failed("browser blocked the save".into())]).in_browser());
++    let mut a = app_with_files(&files);
++    a.run("text.insert", json!({"text": "Print body"})).unwrap();
++    let mut h = file_page(a, "print");
++    h.get_by_label("Save these pages as PDF…").click();
++    h.run_steps(6);
++    assert!(h.state().ui.backstage && h.state().ui.backstage_page == "print");
++    let msg = h.state().print.pdf_error.clone();
++    assert!(msg.contains("browser blocked the save"), "{msg}");
++    h.get_by_label(msg.as_str());
++
++    // Export > PDF document (*.pdf)
++    let files = Arc::new(ScriptedFiles::answering([Picked::Failed("disk full".into())]).in_browser());
++    let mut a = app_with_files(&files);
++    a.run("text.insert", json!({"text": "Export body"})).unwrap();
++    let mut h = file_page(a, "export");
++    h.get_by_label("PDF document (*.pdf)").click();
++    h.run_steps(6);
++    assert!(h.state().ui.backstage && h.state().ui.backstage_page == "export");
++    let msg = h.state().export_error.clone();
++    assert!(msg.contains("disk full"), "{msg}");
++    h.get_by_label(msg.as_str());
++
++    // Save As > Browse…
++    let files = Arc::new(ScriptedFiles::answering([Picked::Failed("save refused".into())]).in_browser());
++    let mut a = app_with_files(&files);
++    a.run("text.insert", json!({"text": "Save As body"})).unwrap();
++    let mut h = file_page(a, "saveAs");
++    h.get_by_label("Browse…").click();
++    h.run_steps(6);
++    assert!(h.state().ui.backstage && h.state().ui.backstage_page == "saveAs");
++    let msg = h.state().backstage_state.save_as_error.clone().unwrap_or_default();
++    assert!(msg.contains("save refused"), "{msg}");
++    h.get_by_label(msg.as_str());
++}
++
+ /// A File page's title is production's 26 pt, well above its section headings: the display role WordCraft's sizes
+ /// give it, not the suite's 38 pt brand title.
+ #[test]
+diff --git a/crates/ui-egui/src/credits.rs b/crates/ui-egui/src/credits.rs
+index a104ca9..2ce4fb7 100644
+--- a/crates/ui-egui/src/credits.rs
++++ b/crates/ui-egui/src/credits.rs
+@@ -81,7 +81,7 @@ fn about_text(identity: crate::os_window::LaunchIdentity, commit: Option<&str>)
+             let commit = commit.filter(|value| !value.is_empty()).unwrap_or("unavailable");
+             (
+                 crate::os_window::name_for(identity).to_string(),
+-                "A free, open-source word processor written from scratch in Rust.\nPart of the Crafting Apps from the ArtCraft team.".to_string(),
++                "Based on the open-source WordCraft word processor. Modified build.".to_string(),
+                 format!("{version}\nCommit: {commit}"),
+             )
+         }
+@@ -91,8 +91,7 @@ fn about_text(identity: crate::os_window::LaunchIdentity, commit: Option<&str>)
+             let version = crate::i18n::fmt(tl!("{version} ({build})"), &[("version", env!("CARGO_PKG_VERSION")), ("build", build)]);
+             (
+                 tl!("WordCraft").to_string(),
+-                tl!("A free, open-source word processor written from scratch in Rust.\nPart of the Crafting Apps from the ArtCraft team.")
+-                    .to_string(),
++                tl!("Based on the open-source WordCraft project. Modified build.").to_string(),
+                 version.to_string(),
+             )
+         }
+diff --git a/crates/ui-egui/src/documents.rs b/crates/ui-egui/src/documents.rs
+index e50c779..87016b8 100644
+--- a/crates/ui-egui/src/documents.rs
++++ b/crates/ui-egui/src/documents.rs
+@@ -196,7 +196,7 @@ impl WordApp {
+     /// the others in the order they were opened. Unsaved changes, a save the browser hasn't
+     /// confirmed, or comment text not yet written to the document. The Start screen's
+     /// placeholder is never one, though other windows' documents are.
+-    fn unsaved_documents(&self) -> Vec<u64> {
++    pub(crate) fn unsaved_documents(&self) -> Vec<u64> {
+         let active = self.session.document_id();
+         let mut out = Vec::new();
+         if self.has_document() && (self.document_unsaved_by_id(active) || self.document_has_comment_drafts(active)) {
+@@ -219,14 +219,18 @@ impl WordApp {
+     /// turn and asks Save / Don't Save / Cancel about it. A guard already running keeps its open
+     /// prompt. With none left, the app quits.
+     pub(crate) fn ask_before_quit(&mut self) -> Value {
++        self.settle_saves();
+         let documents = self.unsaved_documents();
+-        if documents.is_empty() {
++        if documents.is_empty() && self.saves_in_flight.is_empty() {
+             self.quit_requested = true;
+             return json!({"quit": true});
+         }
+         if self.closing.is_some() {
+             return json!({"quit": false});
+         }
++        if documents.is_empty() {
++            return self.wait_for_open_save(craft::quit::CloseScope::Quit, "file.close", json!({"quit": true}));
++        }
+         self.ui.backstage = false;
+         match self.begin_closing(craft::quit::CloseScope::Quit, documents, "file.close".into(), json!({"quit": true})) {
+             Ok(_) => json!({"quit": self.quit_requested}),
+diff --git a/crates/ui-egui/src/file_dialogs.rs b/crates/ui-egui/src/file_dialogs.rs
+index 53bc110..8e36f91 100644
+--- a/crates/ui-egui/src/file_dialogs.rs
++++ b/crates/ui-egui/src/file_dialogs.rs
+@@ -257,21 +257,12 @@ impl WordApp {
+             Picked::Cancelled => Some(self.finish_pick(d.after, None)),
+             Picked::Unavailable(cause) => {
+                 #[cfg(not(target_arch = "wasm32"))]
+-                self.status(craft::dialogs::ui::UnavailableWords::default().sentence(&cause));
++                let msg = craft::dialogs::ui::UnavailableWords::default().sentence(&cause);
+                 #[cfg(target_arch = "wasm32")]
+-                self.status(format!("No file dialog can open: {cause}"));
+-                Some(self.finish_pick(d.after, None))
+-            }
+-            Picked::Failed(reason) => {
+-                // A plain Save As has no prompt to carry the reason to and Backstage hides the
+-                // status bar, so the Save As page says it too.
+-                if matches!(d.after, AfterPick::SaveAs { after: AfterSave::Nothing, .. }) {
+-                    self.fail_save_as(&reason);
+-                } else {
+-                    self.status(reason);
+-                }
+-                Some(self.finish_pick(d.after, None))
++                let msg = format!("No file dialog can open: {cause}");
++                Some(self.finish_pick_failure(d.after, msg))
+             }
++            Picked::Failed(reason) => Some(self.finish_pick_failure(d.after, reason)),
+             Picked::Paths(paths) => {
+                 let paths = paths.iter().map(|p| p.to_string_lossy().into_owned()).collect();
+                 Some(self.finish_picks(d.after, paths))
+@@ -284,6 +275,24 @@ impl WordApp {
+         }
+     }
+ 
++    /// A file dialog could not open (`Unavailable`) or failed (`Failed`): report the message where
++    /// the person is (Backstage hides the status bar), never clearing it as if the user cancelled.
++    fn finish_pick_failure(&mut self, after: AfterPick, reason: String) -> Result<Value, String> {
++        match after {
++            AfterPick::Export { .. } => Err(self.fail_export(reason)),
++            AfterPick::PrintPdf { .. } => Err(self.fail_print_pdf(reason)),
++            AfterPick::SaveAs { after: AfterSave::Nothing | AfterSave::AutoSave, .. } => {
++                self.fail_save_as(&reason);
++                Ok(json!({"saved": false}))
++            }
++            AfterPick::SaveAs { after: AfterSave::Closing, .. } => Err(self.save_failed(&reason)),
++            other => {
++                self.status(reason);
++                self.finish_pick(other, None)
++            }
++        }
++    }
++
+     /// Treat the dialog the service is showing as cancelled, e.g. one that never showed up;
+     /// returns the format of the export it was for, if any. `ui.fileBrowser` reuses it.
+     #[cfg(not(target_arch = "wasm32"))]
+@@ -464,54 +473,19 @@ impl WordApp {
+                 self.load_recipients(json!({"path": path}))
+             }
+             AfterPick::Export { ext } => {
+-                let Some(mut path) = picked else {
++                let Some(path) = picked else {
+                     // Cancelled: an earlier refusal is not news any more.
+                     self.clear_export_error();
+                     return Ok(json!({"cancelled": true}));
+                 };
+-                let r = if ext == "png" {
+-                    self.run("file.exportPng", json!({"path": path}))
+-                } else if ext == "xml" || ext == crate::print_page::EXPORT_WORD_2003 {
+-                    // The engine takes an explicit format only for an .xml path, and a system Save
+-                    // dialog lets the user type any name: give it the extension
+-                    // (`notes.docx` becomes `notes.xml`, `notes.v2` `notes.v2.xml`).
+-                    let named = crate::print_page::export_name(&path, "xml");
+-                    if named != path {
+-                        path = named;
+-                        // The dialog only confirmed the name it was given, not this one.
+-                        if std::path::Path::new(&path).exists() {
+-                            // Callers drop the result, so say it where the person sees it.
+-                            return Err(self.fail_export(format!("{path} already exists; choose another name")));
+-                        }
+-                    }
+-                    // Word XML even over a Word 2003 XML file, which a save by path would keep.
+-                    let format = if ext == "xml" { wordcraft_engine::cmd::file::FORMAT_FLAT_OPC } else { crate::print_page::EXPORT_WORD_2003 };
+-                    // An export is a copy: the document keeps its own file and changes (#6131).
+-                    self.run("file.saveAs", json!({"path": path, "format": format, "copy": true}))
+-                } else {
+-                    // An export is a copy: the document keeps its own file and changes (#6131).
+-                    self.run("file.saveAs", json!({"path": path, "copy": true}))
+-                };
+-                match &r {
+-                    Ok(_) => {
+-                        self.clear_export_error();
+-                        self.status(crate::i18n::fmt(tl!("Exported {path}"), &[("path", &interface_path(&path))]));
+-                    }
+-                    Err(e) => {
+-                        self.fail_export(e.clone());
+-                    }
+-                }
+-                r
++                self.finish_export(&ext, path)
+             }
+             AfterPick::PrintPdf { settings } => {
+-                let Some(path) = picked else { return Ok(json!({"cancelled": true})) };
+-                let mut params = settings;
+-                params["path"] = json!(path);
+-                let r = self.run("file.printPdf", params);
+-                if r.is_ok() {
+-                    self.status(crate::i18n::fmt(tl!("Exported {path}"), &[("path", &interface_path(&path))]));
+-                }
+-                r
++                let Some(path) = picked else {
++                    self.clear_print_pdf_error();
++                    return Ok(json!({"cancelled": true}));
++                };
++                self.finish_print_pdf(settings, path)
+             }
+             AfterPick::SaveAs { after, document } => {
+                 // The document it was for may wait behind another one: it is shown and saved.
+@@ -559,6 +533,63 @@ impl WordApp {
+         }
+     }
+ 
++    /// Write an export in format `ext` to `path` (desktop path or browser file name).
++    fn finish_export(&mut self, ext: &str, mut path: String) -> Result<Value, String> {
++        let r = if ext == "png" {
++            self.run("file.exportPng", json!({"path": path}))
++        } else if ext == "xml" || ext == crate::print_page::EXPORT_WORD_2003 {
++            // The engine takes an explicit format only for an .xml path, and a system Save
++            // dialog lets the user type any name: give it the extension
++            // (`notes.docx` becomes `notes.xml`, `notes.v2` `notes.v2.xml`).
++            let named = crate::print_page::export_name(&path, "xml");
++            if named != path {
++                path = named;
++                // The dialog only confirmed the name it was given, not this one.
++                if !self.browser_saves() && std::path::Path::new(&path).exists() {
++                    // Callers drop the result, so say it where the person sees it.
++                    return Err(self.fail_export(format!("{path} already exists; choose another name")));
++                }
++            }
++            // Word XML even over a Word 2003 XML file, which a save by path would keep.
++            let format = if ext == "xml" { wordcraft_engine::cmd::file::FORMAT_FLAT_OPC } else { crate::print_page::EXPORT_WORD_2003 };
++            // An export is a copy: the document keeps its own file and changes (#6131).
++            self.run("file.saveAs", json!({"path": path, "format": format, "copy": true}))
++        } else {
++            // An export is a copy: the document keeps its own file and changes (#6131).
++            self.run("file.saveAs", json!({"path": path, "copy": true}))
++        };
++        match &r {
++            Ok(_) => {
++                self.clear_export_error();
++                if !self.browser_saves() {
++                    self.status(crate::i18n::fmt(tl!("Exported {path}"), &[("path", &interface_path(&path))]));
++                }
++            }
++            Err(e) => {
++                self.fail_export(e.clone());
++            }
++        }
++        r
++    }
++
++    /// Write the Print page's chosen pages as PDF to `path` (desktop path or browser file name).
++    fn finish_print_pdf(&mut self, mut settings: Value, path: String) -> Result<Value, String> {
++        settings["path"] = json!(path);
++        let r = self.run("file.printPdf", settings);
++        match &r {
++            Ok(_) => {
++                self.clear_print_pdf_error();
++                if !self.browser_saves() {
++                    self.status(crate::i18n::fmt(tl!("Exported {path}"), &[("path", &interface_path(&path))]));
++                }
++            }
++            Err(e) => {
++                self.fail_print_pdf(e.clone());
++            }
++        }
++        r
++    }
++
+     /// Ask where to save, then save there (File › Save As).
+     pub fn save_as_dialog(&mut self) {
+         let _ = self.save_as(AfterSave::Nothing);
+@@ -566,31 +597,79 @@ impl WordApp {
+ 
+     /// A plain Save As (Backstage's Browse…, AutoSave) failed to write: say so on the status bar,
+     /// and on the Save As page, whose render loop skips the status bar while Backstage is open.
+-    fn fail_save_as(&mut self, error: &str) {
++    pub(crate) fn fail_save_as(&mut self, error: &str) {
+         self.status(error.to_string());
+         self.backstage_state.save_as_error = Some(error.to_string());
+     }
+ 
+     /// An export failed or was refused: say so on the status bar and, for the Export page,
+     /// there too, since Backstage's render loop skips the status bar (callers drop the result).
+-    fn fail_export(&mut self, error: String) -> String {
++    pub(crate) fn fail_export(&mut self, error: String) -> String {
+         self.status(error.clone());
+         self.export_error = error.clone();
+         error
+     }
+ 
+-    fn clear_export_error(&mut self) {
++    /// Save these pages as PDF failed: say so on the status bar and beside the button on the Print
++    /// page, since Backstage hides the status bar.
++    pub(crate) fn fail_print_pdf(&mut self, error: String) -> String {
++        self.status(error.clone());
++        self.print.pdf_error = error.clone();
++        error
++    }
++
++    /// Route an asynchronous browser save failure to the Backstage page that started it as well as
++    /// the status bar.
++    pub(crate) fn report_browser_save_error(&mut self, origin: crate::SaveOrigin, message: String) {
++        match origin {
++            crate::SaveOrigin::SaveAs => self.fail_save_as(&message),
++            crate::SaveOrigin::Export => {
++                self.fail_export(message);
++            }
++            crate::SaveOrigin::PrintPdf => {
++                self.fail_print_pdf(message);
++            }
++            crate::SaveOrigin::Document => {
++                if self.ui.backstage && self.ui.backstage_page == "saveAs" {
++                    self.fail_save_as(&message);
++                } else {
++                    self.status(message);
++                }
++            }
++        }
++    }
++
++    pub(crate) fn clear_export_error(&mut self) {
+         self.export_error.clear();
+     }
+ 
++    pub(crate) fn clear_print_pdf_error(&mut self) {
++        self.print.pdf_error.clear();
++    }
++
+     /// Drop a Save As page error once a later attempt has actually saved.
+-    fn clear_save_as_error(&mut self) {
++    pub(crate) fn clear_save_as_error(&mut self) {
+         self.backstage_state.clear_errors();
+     }
+ 
+     /// Ask where to save, save there, then do `after`.
+     pub(crate) fn save_as(&mut self, after: AfterSave) -> Asked {
+         let name = self.default_save_name();
++        if self.browser_saves() {
++            let result = self.run("file.saveAs", json!({"path": name}));
++            return Asked::Done(match result {
++                Ok(v) => Ok(v),
++                Err(error) => {
++                    match after {
++                        AfterSave::Nothing | AfterSave::AutoSave => self.fail_save_as(&error),
++                        AfterSave::Closing => {
++                            self.save_failed(&error);
++                        }
++                    }
++                    Err(error)
++                }
++            });
++        }
+         let mut req = PickRequest::save("document").file_name(name.clone()).save_as(true);
+         req.filters = crate::save_types::save_filters(&name);
+         // Start in the open file's folder (#4143); a document never saved starts in the
+@@ -626,6 +705,14 @@ impl WordApp {
+     /// the user templates folder (the app's own is made on first use), then save there as Save As
+     /// does. Returns the folder the dialog starts in.
+     pub(crate) fn save_as_template_dialog(&mut self) -> Option<String> {
++        let name = format!("{}.dotx", self.title_stem());
++        if self.browser_saves() {
++            // A template is saved as a copy: the open document keeps its unsaved mark, name and path.
++            if let Err(error) = self.run("file.saveTemplate", json!({"path": name})) {
++                self.fail_save_as(&error);
++            }
++            return None;
++        }
+         let dir = self.user_templates_dir();
+         #[cfg(not(target_arch = "wasm32"))]
+         if let Some(d) = &dir
+@@ -635,7 +722,6 @@ impl WordApp {
+             log::warn!("couldn't make the templates folder {}: {e}", d.display());
+         }
+         let dir = dir.filter(|d| d.is_dir());
+-        let name = format!("{}.dotx", self.title_stem());
+         let mut req = PickRequest::save("template").file_name(name).save_as(true).filter(tl!("Word template"), &["dotx"]);
+         if let Some(d) = &dir {
+             req = req.directory(d.clone());
+@@ -647,6 +733,17 @@ impl WordApp {
+ 
+     /// File › Export: ask where to save a copy in this format, then write it.
+     pub(crate) fn export_dialog(&mut self, ext: &str) {
++        if self.browser_saves() {
++            let file_ext = crate::print_page::export_file_ext(ext);
++            let stem = self.title_stem();
++            let mut name = format!("{stem}.{file_ext}");
++            let opened = self.session.path.as_ref().and_then(|p| p.file_name()).map(|n| n.to_string_lossy().to_string());
++            if opened.as_deref().is_some_and(|o| o.eq_ignore_ascii_case(&name)) {
++                name = format!("{stem} (copy).{file_ext}");
++            }
++            let _ = self.finish_export(ext, name);
++            return;
++        }
+         let req = self.export_request(ext);
+         // A refusal or failure is reported by `finish_pick` itself (Export page and status bar).
+         let _ = self.ask_file(req, AfterPick::Export { ext: ext.to_string() });
+@@ -668,7 +765,11 @@ impl WordApp {
+     /// settings choose.
+     pub(crate) fn print_pdf_dialog(&mut self) {
+         let name = format!("{}.pdf", self.title_stem());
+-        let settings = self.ui.print.params();
++        let settings = self.print.settings.params();
++        if self.browser_saves() {
++            let _ = self.finish_print_pdf(settings, name);
++            return;
++        }
+         let req = PickRequest::save("export").file_name(name).suggested_extension("pdf").filter(tl!("PDF"), &["pdf"]);
+         let _ = self.ask_file(req, AfterPick::PrintPdf { settings });
+     }
+diff --git a/crates/ui-egui/src/file_dialogs/tests.rs b/crates/ui-egui/src/file_dialogs/tests.rs
+index e2496c2..f14c50d 100644
+--- a/crates/ui-egui/src/file_dialogs/tests.rs
++++ b/crates/ui-egui/src/file_dialogs/tests.rs
+@@ -1286,3 +1286,1120 @@ fn web_export_downloads_a_copy_and_keeps_unsaved_changes() {
+         assert_eq!(a.session.doc.core.revision, revision, "{ext}: the document's save stamps are untouched");
+     }
+ }
++
++/// Stands in for `craft::platform::browser_files::BrowserFiles` in unit tests: `browser_saves()`
++/// is true, `pick()` answers `Unavailable` for `PickKind::Save` and `PickKind::Folder` (exact
++/// browser behavior), and `save()` delegates to the wrapped `ScriptedFiles`.
++struct BrowserLikeFiles {
++    inner: Arc<ScriptedFiles>,
++    rejected_picks: std::sync::Mutex<Vec<PickRequest>>,
++    pending_bytes: std::sync::Mutex<std::collections::HashMap<PickId, (String, Vec<u8>)>>,
++    disk_bytes: std::sync::Mutex<std::collections::HashMap<String, Vec<u8>>>,
++}
++
++impl BrowserLikeFiles {
++    fn new(inner: Arc<ScriptedFiles>) -> Self {
++        Self {
++            inner,
++            rejected_picks: std::sync::Mutex::new(Vec::new()),
++            pending_bytes: std::sync::Mutex::new(std::collections::HashMap::new()),
++            disk_bytes: std::sync::Mutex::new(std::collections::HashMap::new()),
++        }
++    }
++
++    fn rejected_picks(&self) -> Vec<PickRequest> {
++        self.rejected_picks.lock().unwrap().clone()
++    }
++
++    fn answer_browser(&self, ticket: PickId, picked: Picked) -> Option<(String, Vec<u8>)> {
++        let written = if matches!(picked, Picked::Paths(_) | Picked::Saved { .. } | Picked::Downloaded(_)) {
++            let entry = self.pending_bytes.lock().unwrap().remove(&ticket);
++            if let Some((ref key, ref bytes)) = entry {
++                self.disk_bytes.lock().unwrap().insert(key.clone(), bytes.clone());
++            }
++            entry
++        } else {
++            self.pending_bytes.lock().unwrap().remove(&ticket);
++            None
++        };
++        assert!(self.inner.answer_to(ticket, picked));
++        written
++    }
++
++    fn read_disk(&self, key: &str) -> Option<Vec<u8>> {
++        self.disk_bytes.lock().unwrap().get(key).cloned()
++    }
++}
++
++impl craft::host::Files for BrowserLikeFiles {
++    fn pick(&self, request: PickRequest) -> PickId {
++        match request.kind {
++            PickKind::Save => {
++                self.rejected_picks.lock().unwrap().push(request.clone());
++                self.inner.queue(Picked::Unavailable("the browser saves through Files::save".into()));
++                let id = self.inner.pick(PickRequest::open("unavailable-save"));
++                id
++            }
++            PickKind::Folder => {
++                self.rejected_picks.lock().unwrap().push(request.clone());
++                self.inner.queue(Picked::Unavailable("the browser picks no folders".into()));
++                self.inner.pick(PickRequest::open("unavailable-folder"))
++            }
++            _ => self.inner.pick(request),
++        }
++    }
++
++    fn take_answer(&self, id: PickId) -> Option<Picked> {
++        self.inner.take_answer(id)
++    }
++
++    fn forget(&self, id: PickId) {
++        self.inner.forget(id);
++    }
++
++    fn pending_pick(&self) -> Option<craft::host::PendingPick> {
++        self.inner.pending_pick()
++    }
++
++    fn read(&self, path: &std::path::Path) -> Result<Vec<u8>, craft::host::FileError> {
++        self.inner.read(path)
++    }
++
++    fn write(&self, path: &std::path::Path, bytes: &[u8], intent: craft::host::WriteIntent) -> Result<bool, craft::host::FileError> {
++        self.inner.write(path, bytes, intent)
++    }
++
++    fn last_folder(&self, purpose: &str) -> Option<PathBuf> {
++        self.inner.last_folder(purpose)
++    }
++
++    fn save(&self, request: PickRequest, bytes: Vec<u8>) -> PickId {
++        let key = crate::browser_save_name(request.file_name.as_deref().unwrap_or("document"));
++        let ticket = self.inner.save(request, bytes.clone());
++        self.pending_bytes.lock().unwrap().insert(ticket, (key, bytes));
++        ticket
++    }
++
++    fn can_pick(&self) -> bool {
++        false
++    }
++
++    fn browser_saves(&self) -> bool {
++        true
++    }
++}
++
++fn browser_app(files: &Arc<BrowserLikeFiles>, document: wordcraft_doc::Document) -> WordApp {
++    let host =
++        craft::host::Host::builder(craft::host::AppInfo { id: "wordcraft-test", name: "WordCraft", version: "0" }).files(files.clone()).build();
++    WordApp::new(Session::new(document), Services::default()).with_host(Arc::new(host))
++}
++
++fn held_browser(text: &str) -> (Arc<ScriptedFiles>, Arc<BrowserLikeFiles>, WordApp) {
++    let inner = Arc::new(ScriptedFiles::held().in_browser());
++    let files = Arc::new(BrowserLikeFiles::new(inner.clone()));
++    let doc = if text.is_empty() { wordcraft_doc::Document::new() } else { wordcraft_doc::Document::from_text(text) };
++    let a = browser_app(&files, doc);
++    (inner, files, a)
++}
++
++#[test]
++fn web_export_and_print_pdf_and_save_as_dialogs_save_through_browser_files() {
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let files = Arc::new(BrowserLikeFiles::new(inner.clone()));
++    let mut a = browser_app(&files, wordcraft_doc::Document::from_text("Browser save proof"));
++    a.session.path = Some(PathBuf::from("Report.docx"));
++    a.session.dirty = true;
++
++    // Every File > Export format saves a copy through Files::save, never Files::pick(Save).
++    for &(_, ext) in crate::print_page::EXPORT_FORMATS {
++        let before = inner.written().len();
++        a.export_dialog(ext);
++        a.settle_saves();
++        assert!(files.rejected_picks().is_empty(), "{ext}: export_dialog must not call Files::pick(Save)");
++        assert_eq!(inner.written().len(), before + 1, "{ext}: expected one saved file");
++        let saved_path = inner.written().last().cloned().unwrap();
++        let bytes = inner.file(&saved_path).unwrap();
++        assert!(!bytes.is_empty(), "{ext}: saved bytes must not be empty");
++        match ext {
++            "pdf" => assert!(bytes.starts_with(b"%PDF"), "{ext}: expected PDF"),
++            "png" => assert!(bytes.starts_with(b"\x89PNG"), "{ext}: expected PNG"),
++            "docx" | "odt" | "ott" => assert!(bytes.starts_with(b"PK"), "{ext}: expected zip package"),
++            _ => {}
++        }
++        if ext == "docx" {
++            assert_eq!(saved_path, PathBuf::from("Report (copy).docx"), "copy avoids overwriting opened document");
++        }
++        let req = inner.requests().pop().unwrap();
++        assert!(!req.save_as, "{ext}: export copy must not set save_as");
++        assert!(a.session.dirty, "{ext}: export copy keeps unsaved changes");
++        assert_eq!(a.session.path.as_deref(), Some(std::path::Path::new("Report.docx")));
++    }
++
++    // File > Print > Save these pages as PDF… honors print settings and saves through Files::save.
++    a.print.settings.range = "custom".into();
++    a.print.settings.pages = "1".into();
++    a.print.settings.copies = 2;
++    let before = inner.written().len();
++    a.print_pdf_dialog();
++    a.settle_saves();
++    assert!(files.rejected_picks().is_empty(), "print_pdf_dialog must not call Files::pick(Save)");
++    assert_eq!(inner.written().len(), before + 1);
++    assert!(inner.file(std::path::Path::new("Report.pdf")).is_some_and(|b| b.starts_with(b"%PDF")));
++    assert!(a.session.dirty, "print PDF keeps unsaved changes");
++
++    // Direct file.saveTemplate on web saves a .dotx via Files::save.
++    let before = inner.written().len();
++    let tmpl = a.run("file.saveTemplate", json!({"path": "CustomTemplate"})).unwrap();
++    assert_eq!(tmpl["downloaded"], "CustomTemplate.dotx");
++    a.settle_saves();
++    assert_eq!(inner.written().len(), before + 1);
++    assert!(inner.file(std::path::Path::new("CustomTemplate.dotx")).is_some_and(|b| b.starts_with(b"PK")));
++
++    // File > Save As > Save as Word Template… saves a .dotx copy without clearing dirty or renaming the document.
++    let before = inner.written().len();
++    let rev_before = a.session.doc.core.revision;
++    a.save_as_template_dialog();
++    a.settle_saves();
++    assert!(files.rejected_picks().is_empty(), "save_as_template_dialog must not call Files::pick(Save)");
++    assert_eq!(inner.written().len(), before + 1);
++    assert!(inner.requests().last().is_some_and(|r| !r.save_as), "template copy must not set save_as");
++    assert!(inner.file(std::path::Path::new("Report.dotx")).is_some_and(|b| b.starts_with(b"PK")));
++    assert!(a.session.dirty, "saving a template copy keeps the open document's unsaved mark");
++    assert_eq!(a.session.path.as_deref(), Some(std::path::Path::new("Report.docx")), "saving a template copy keeps the document's path");
++    assert_eq!(a.session.doc.core.revision, rev_before, "saving a template copy keeps the document's save stamps");
++
++    // File > Save As > Browse… saves through Files::save with save_as = true and marks saved.
++    let before = inner.written().len();
++    a.save_as_dialog();
++    a.settle_saves();
++    assert!(files.rejected_picks().is_empty(), "save_as_dialog must not call Files::pick(Save)");
++    assert_eq!(inner.written().len(), before + 1);
++    assert!(inner.requests().last().is_some_and(|r| r.save_as));
++    assert!(inner.file(std::path::Path::new("Report.docx")).is_some_and(|b| b.starts_with(b"PK")));
++    assert!(!a.session.dirty, "Save As marks the document saved once settled");
++}
++
++#[test]
++fn web_one_open_save_rule_timeout_and_encryption_guard() {
++    // 1. While a browser save is open, a second Save / Save As / Copy / Export starts nothing,
++    // changes no state, and shows "Finish the open save first."; repeated Cmd+S is harmless.
++    for outcome in [Picked::Failed("disk full".into()), Picked::Cancelled] {
++        let (inner, _files, mut a) = held_browser("Edited draft");
++        a.session.dirty = true;
++        a.session.doc.core.revision = 4;
++        let core_before = a.session.doc.core.clone();
++
++        let first = PickId(a.run("file.saveAs", json!({"path": "Draft1.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++        let rev_after_first = a.session.doc.core.revision;
++        assert_eq!(a.in_flight_save_tickets().len(), 1);
++
++        let err = a.run("file.save", json!({})).unwrap_err();
++        assert_eq!(err, "Finish the open save first.");
++        assert_eq!(a.in_flight_save_tickets().len(), 1);
++        assert_eq!(a.session.doc.core.revision, rev_after_first, "rejected save must not advance stamps");
++        assert_eq!(inner.requests().len(), 1, "rejected save must not invoke Files::save");
++
++        assert!(inner.answer_to(first, outcome));
++        a.settle_saves();
++        assert!(a.session.dirty, "failed/cancelled save must keep edited document dirty");
++        assert!(a.document_unsaved());
++        assert_eq!(a.session.doc.core, core_before, "original save stamps must be restored");
++    }
++
++    // 2. Clean document stays clean if its save is cancelled; adding a password while a save is open keeps it dirty.
++    for dirty_before in [false, true] {
++        let (inner, _files, mut a) = held_browser("Confidential");
++        a.session.dirty = dirty_before;
++        let ticket = PickId(a.run("file.saveAs", json!({"path": "Secret.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++        if !dirty_before {
++            assert!(inner.answer_to(ticket, Picked::Cancelled));
++            a.settle_saves();
++            assert!(!a.session.dirty, "clean document stays clean after cancelled save");
++        } else {
++            a.run("file.encrypt", json!({"password": "hunter2"})).unwrap();
++            assert!(inner.answer_to(ticket, Picked::Saved { path: PathBuf::from("Secret.docx"), file_type: None }));
++            a.settle_saves();
++            assert!(a.session.dirty, "unencrypted save finishing after file.encrypt must leave doc unsaved");
++        }
++    }
++
++    // 3. No answer from host for 15 minutes: save expires, doc stays unsaved, saving works again,
++    // and a late host answer for the expired ticket changes nothing.
++    let (inner, _files, mut a) = held_browser("Timeout doc");
++    a.session.dirty = true;
++    let t0 = craft::platform::clock::monotonic_ms();
++    let stale = PickId(a.run("file.saveAs", json!({"path": "Slow.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    a.settle_saves_at(t0 + crate::BROWSER_SAVE_TIMEOUT_MS - 1.0);
++    assert_eq!(a.in_flight_save_tickets().len(), 1, "must not time out before 15 minutes");
++
++    a.settle_saves_at(t0 + crate::BROWSER_SAVE_TIMEOUT_MS + 1000.0);
++    assert!(a.in_flight_save_tickets().is_empty(), "save must expire after 15 minutes");
++    assert!(a.session.dirty, "timed-out save leaves document unsaved");
++
++    // Saving is possible again, and a late answer for the expired ticket changes nothing.
++    assert!(inner.answer_to(stale, Picked::Saved { path: PathBuf::from("Slow.docx"), file_type: None }));
++    a.settle_saves();
++    assert!(a.session.dirty, "late answer after timeout must change nothing");
++    assert!(a.session.path.is_none(), "late answer after timeout must not take path");
++
++    let fresh = PickId(a.run("file.saveAs", json!({"path": "Fresh.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    assert!(inner.answer_to(fresh, Picked::Saved { path: PathBuf::from("Fresh.docx"), file_type: None }));
++    a.settle_saves();
++    assert!(!a.session.dirty);
++    assert_eq!(a.session.path.as_deref(), Some(std::path::Path::new("Fresh.docx")));
++}
++
++#[cfg(not(target_arch = "wasm32"))]
++#[test]
++fn native_print_pdf_dialog_uses_active_print_page_settings() {
++    let dir = scratch("native-print-settings");
++    let out = dir.join("chosen.pdf");
++    let (mut a, files) = async_app();
++    a.run("text.insert", json!({"text": "Page one"})).unwrap();
++    a.print.settings.range = "custom".into();
++    a.print.settings.pages = "99".into();
++    a.print_pdf_dialog();
++    answer(&files, Some(&out.to_string_lossy()));
++    let err = a.poll_file_dialog().unwrap().unwrap_err();
++    assert!(!a.print.pdf_error.is_empty() && err == a.print.pdf_error, "active print range must be honored: {err}");
++    assert!(!out.exists());
++
++    a.print.settings.pages = "1".into();
++    a.print.settings.copies = 2;
++    a.print_pdf_dialog();
++    answer(&files, Some(&out.to_string_lossy()));
++    let res = a.poll_file_dialog().unwrap().unwrap();
++    assert_eq!(res["copies"], 2);
++    assert!(std::fs::read(&out).unwrap().starts_with(b"%PDF"));
++    assert!(a.print.pdf_error.is_empty());
++    let _ = std::fs::remove_dir_all(&dir);
++}
++
++#[test]
++fn web_save_and_export_failures_surface_on_the_active_backstage_page() {
++    // 1. Export failure (Picked::Failed and Picked::Unavailable) populates export_error.
++    for answer in [Picked::Failed("storage full".into()), Picked::Unavailable("downloads blocked".into())] {
++        let inner = Arc::new(ScriptedFiles::answering([answer]).in_browser());
++        let files = Arc::new(BrowserLikeFiles::new(inner));
++        let mut a = browser_app(&files, wordcraft_doc::Document::from_text("Export fail"));
++        a.ui.backstage = true;
++        a.ui.backstage_page = "export".into();
++        a.export_dialog("pdf");
++        a.settle_saves();
++        assert!(!a.export_error.is_empty(), "export failure must be visible on the Export page");
++        assert!(a.ui.backstage, "stays on Export page so the error is seen");
++    }
++
++    // 2. Print PDF failure (invalid custom pages AND browser refusal) populates print.pdf_error.
++    let inner = Arc::new(ScriptedFiles::answering([Picked::Failed("picker denied".into())]).in_browser());
++    let files = Arc::new(BrowserLikeFiles::new(inner));
++    let mut a = browser_app(&files, wordcraft_doc::Document::from_text("Print fail"));
++    a.ui.backstage = true;
++    a.ui.backstage_page = "print".into();
++    a.print.settings.range = "custom".into();
++    a.print.settings.pages = "99".into();
++    a.print_pdf_dialog();
++    assert!(!a.print.pdf_error.is_empty(), "invalid page range must surface on the Print page");
++
++    a.print.settings.range = "all".into();
++    a.print_pdf_dialog();
++    a.settle_saves();
++    assert!(a.print.pdf_error.contains("picker denied"), "browser refusal must surface on Print page: {}", a.print.pdf_error);
++
++    // 3. Save As failure (Browse… and Save as Word Template…) keeps Save As open with save_as_error.
++    for template in [false, true] {
++        let inner = Arc::new(ScriptedFiles::answering([Picked::Failed("permission denied".into())]).in_browser());
++        let files = Arc::new(BrowserLikeFiles::new(inner));
++        let mut a = browser_app(&files, wordcraft_doc::Document::from_text("Save As fail"));
++        a.ui.backstage = true;
++        a.ui.backstage_page = "saveAs".into();
++        if template {
++            a.save_as_template_dialog();
++        } else {
++            a.save_as_dialog();
++        }
++        a.settle_saves();
++        assert!(a.ui.backstage && a.ui.backstage_page == "saveAs", "stays on Save As page on failure");
++        assert!(
++            a.backstage_state.save_as_error.as_deref().is_some_and(|e| e.contains("permission denied")),
++            "Save As failure must surface on Save As page: {:?}",
++            a.backstage_state.save_as_error
++        );
++    }
++
++    // 4. Desktop/unavailable picker on Export and Print PDF surfaces on-page instead of clearing.
++    let files = Arc::new(ScriptedFiles::answering([
++        Picked::Unavailable("portal absent".into()),
++        Picked::Unavailable("portal absent".into()),
++    ]));
++    let mut a = app_over(&files, wordcraft_doc::Document::from_text("Unavailable picker"));
++    a.export_dialog("pdf");
++    assert!(a.export_error.contains("portal absent"), "unavailable export picker must surface: {}", a.export_error);
++    a.print_pdf_dialog();
++    assert!(a.print.pdf_error.contains("portal absent"), "unavailable print PDF picker must surface: {}", a.print.pdf_error);
++}
++
++#[test]
++fn web_markdown_source_pending_edits_reach_save_as_export_template_and_print_pdf() {
++    let open_md = |inner: &Arc<ScriptedFiles>| -> WordApp {
++        let files = Arc::new(BrowserLikeFiles::new(inner.clone()));
++        let mut a = browser_app(&files, wordcraft_doc::Document::new());
++        let data = wordcraft_engine::cmd::insert::base64_encode(b"# Notes\n\nInitial\n");
++        a.run("file.open", json!({"path": "notes.md", "data": data})).unwrap();
++        a.run("view.markdownSource", json!({})).unwrap();
++        a.session.md_source.as_mut().unwrap().text.push_str("\nlast words\n");
++        a.session.dirty = true;
++        a
++    };
++
++    // 1. Save As
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let mut a = open_md(&inner);
++    a.save_as_dialog();
++    a.settle_saves();
++    let saved_path = inner.written().last().cloned().expect("Save As writes a file");
++    let bytes = inner.file(&saved_path).unwrap();
++    let doc = wordcraft_engine::io::open_bytes(&saved_path.to_string_lossy(), &bytes).unwrap();
++    assert!(
++        doc.plain_text(wordcraft_doc::StoryRef::Body).contains("last words"),
++        "Save As must include pending Markdown Source text: {:?}",
++        doc.plain_text(wordcraft_doc::StoryRef::Body)
++    );
++
++    // 2. Export docx
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let mut a = open_md(&inner);
++    a.export_dialog("docx");
++    a.settle_saves();
++    let saved_path = inner.written().last().cloned().expect("Export docx writes a file");
++    let bytes = inner.file(&saved_path).unwrap();
++    let doc = wordcraft_engine::io::open_bytes(&saved_path.to_string_lossy(), &bytes).unwrap();
++    assert!(
++        doc.plain_text(wordcraft_doc::StoryRef::Body).contains("last words"),
++        "Export docx must include pending Markdown Source text: {:?}",
++        doc.plain_text(wordcraft_doc::StoryRef::Body)
++    );
++
++    // 3. Save as Template
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let mut a = open_md(&inner);
++    a.save_as_template_dialog();
++    a.settle_saves();
++    let saved_path = inner.written().last().cloned().expect("Save as Template writes a file");
++    let bytes = inner.file(&saved_path).unwrap();
++    let doc = wordcraft_engine::io::open_bytes(&saved_path.to_string_lossy(), &bytes).unwrap();
++    assert!(
++        doc.plain_text(wordcraft_doc::StoryRef::Body).contains("last words"),
++        "Save as Template must include pending Markdown Source text: {:?}",
++        doc.plain_text(wordcraft_doc::StoryRef::Body)
++    );
++
++    // 4. Print to PDF
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let mut a = open_md(&inner);
++    let stale_pdf = a.session.print_pdf(&json!({})).unwrap().0;
++    a.print_pdf_dialog();
++    a.settle_saves();
++    let saved_path = inner.written().last().cloned().expect("Print to PDF writes a file");
++    let bytes = inner.file(&saved_path).unwrap();
++    assert!(bytes.starts_with(b"%PDF"), "expected PDF header");
++    assert!(a.session.doc.plain_text(wordcraft_doc::StoryRef::Body).contains("last words"));
++    assert_ne!(bytes, stale_pdf, "Print to PDF must reflect pending Markdown Source text rather than the stale document");
++    let expected_pdf = a.session.print_pdf(&json!({})).unwrap().0;
++    assert_eq!(bytes, expected_pdf, "Print to PDF bytes must match the post-apply document containing last words");
++}
++
++#[test]
++fn web_markdown_source_save_and_copy_preserve_exact_syntax_and_abort_on_pending_apply() {
++    let initial = "<!-- keep comment -->\n\n* alpha\n\n+ beta\n";
++    let added = "\n<!-- tail comment -->\n\n* last words\n";
++    let expected = format!("{initial}{added}");
++
++    let open_md = |inner: &Arc<ScriptedFiles>| -> WordApp {
++        let files = Arc::new(BrowserLikeFiles::new(inner.clone()));
++        let mut a = browser_app(&files, wordcraft_doc::Document::new());
++        let data = wordcraft_engine::cmd::insert::base64_encode(initial.as_bytes());
++        a.run("file.open", json!({"path": "notes.md", "data": data})).unwrap();
++        a.run("view.markdownSource", json!({})).unwrap();
++        a.session.md_source.as_mut().unwrap().text.push_str(added);
++        a.session.dirty = true;
++        a
++    };
++
++    // 1. Save writes the exact Markdown source characters (HTML comments, list signs, blank lines).
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let mut a = open_md(&inner);
++    a.run("file.save", json!({})).unwrap();
++    a.settle_saves();
++    let saved_path = inner.written().last().cloned().expect("Save writes notes.md");
++    let bytes = inner.file(&saved_path).unwrap();
++    assert_eq!(String::from_utf8(bytes).unwrap(), expected, "Markdown Save must preserve exact source bytes");
++
++    // 2. Markdown copy export writes the exact Markdown source characters too.
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let mut a = open_md(&inner);
++    a.export_dialog("md");
++    a.settle_saves();
++    let saved_path = inner.written().last().cloned().expect("Export Markdown writes a copy");
++    let bytes = inner.file(&saved_path).unwrap();
++    assert_eq!(String::from_utf8(bytes).unwrap(), expected, "Markdown copy must preserve exact source bytes");
++
++    // 3. If apply leaves pending text (e.g. exceeds MAX_SOURCE_BYTES), stop the save with a visible message.
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let mut a = open_md(&inner);
++    a.session.md_source.as_mut().unwrap().text = "x".repeat(wordcraft_engine::cmd::md_source::MAX_SOURCE_BYTES + 1);
++    let err = a.run("file.save", json!({})).unwrap_err();
++    assert!(!err.is_empty(), "aborted save must return a visible error");
++    assert!(inner.written().is_empty(), "aborted save must write no file");
++    assert!(a.session.dirty, "document must stay unsaved when apply leaves pending text");
++    assert!(a.status.as_ref().is_some_and(|s| s.text == err), "error must be visible to the user");
++}
++
++#[test]
++fn ordinary_print_and_print_preview_apply_pending_markdown_source_immediately() {
++    struct CapturePrintBackend {
++        submitted: Arc<std::sync::Mutex<Option<Vec<u8>>>>,
++    }
++    impl craft::print::spool::SpoolBackend for CapturePrintBackend {
++        fn printers(&self) -> Option<Vec<craft::print::Printer>> {
++            None
++        }
++        fn prepare(&self, pdf: Vec<u8>, _job: craft::print::Job) -> craft::print::spool::Pending {
++            *self.submitted.lock().unwrap() = Some(pdf);
++            craft::print::spool::Pending {
++                cancel: Box::new(|| false),
++                run: Box::new(|| Ok("job-1".into())),
++                waits_after_cancel: false,
++            }
++        }
++        fn chooses_printer(&self) -> bool {
++            false
++        }
++    }
++
++    // 1. Ordinary Print (`printing::submit`) right after one keystroke in Markdown Source.
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let files = Arc::new(BrowserLikeFiles::new(inner));
++    let mut a = browser_app(&files, wordcraft_doc::Document::new());
++    let data = wordcraft_engine::cmd::insert::base64_encode(b"# Notes\n\nInitial\n");
++    a.run("file.open", json!({"path": "notes.md", "data": data})).unwrap();
++    a.run("view.markdownSource", json!({})).unwrap();
++    a.session.md_source.as_mut().unwrap().text.push_str("\nprinted immediately\n");
++    a.session.dirty = true;
++    let stale_pdf = a.session.print_pdf(&json!({})).unwrap().0;
++    let captured = Arc::new(std::sync::Mutex::new(None));
++    a.services.print = Some(craft::print::spool::Spool::with_backend(
++        a.host.jobs_shared().clone(),
++        Arc::new(CapturePrintBackend { submitted: captured.clone() }),
++    ));
++    crate::printing::submit(&mut a, &json!({})).unwrap();
++    let submitted_pdf = captured.lock().unwrap().clone().expect("print job submitted");
++    assert!(submitted_pdf.starts_with(b"%PDF"));
++    assert!(a.session.doc.plain_text(wordcraft_doc::StoryRef::Body).contains("printed immediately"));
++    assert_ne!(submitted_pdf, stale_pdf, "ordinary Print must not render stale pre-edit document");
++    assert_eq!(submitted_pdf, a.session.print_pdf(&json!({})).unwrap().0);
++
++    // 2. Opening the Print preview page applies pending Markdown Source before laying out the preview.
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let files = Arc::new(BrowserLikeFiles::new(inner));
++    let mut a = browser_app(&files, wordcraft_doc::Document::new());
++    a.run("file.open", json!({"path": "notes.md", "data": data})).unwrap();
++    a.run("view.markdownSource", json!({})).unwrap();
++    a.session.md_source.as_mut().unwrap().text.push_str("\npreview text\n");
++    a.session.dirty = true;
++    a.ui.backstage = true;
++    a.ui.backstage_page = "print".into();
++    let mut h = crate::test_harness::builder().with_size(egui::vec2(1440.0, 900.0)).build_ui_state(
++        |ui, app: &mut WordApp| {
++            let ctx = ui.ctx().clone();
++            app.logic(&ctx);
++            app.ui(ui);
++        },
++        a,
++    );
++    crate::test_harness::frames(&mut h, 2);
++    assert!(
++        !h.state().session.md_source.as_ref().is_some_and(wordcraft_engine::cmd::md_source::MdSource::is_pending),
++        "Print preview must apply pending Markdown Source edits"
++    );
++    assert!(h.state().session.doc.plain_text(wordcraft_doc::StoryRef::Body).contains("preview text"));
++}
++
++#[test]
++fn web_six_fault_sequences_under_one_open_save_rule() {
++    // Fault 1: folders dropped by BrowserFiles::save_name — one/Draft.docx and two/Draft.docx
++    // cannot run side by side, and completing two/Draft.docx marks one/Draft.docx unsaved.
++    let (inner, _files, mut a) = held_browser("DocA");
++    a.session.dirty = true;
++    let doc_a = a.session.document_id();
++    a.run("file.new", json!({})).unwrap();
++    a.sync_document();
++    a.run("text.insert", json!({"text": "DocB"})).unwrap();
++    let doc_b = a.session.document_id();
++
++    a.show_document(doc_a).unwrap();
++    let save_a = PickId(a.run("file.saveAs", json!({"path": "one/Draft.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    a.show_document(doc_b).unwrap();
++    assert_eq!(a.run("file.saveAs", json!({"path": "two/Draft.docx"})).unwrap_err(), "Finish the open save first.");
++    assert!(a.session.dirty, "rejected save on doc B must leave doc B dirty");
++
++    assert!(inner.answer_to(save_a, Picked::Saved { path: PathBuf::from("Draft.docx"), file_type: None }));
++    a.settle_saves();
++    assert!(!a.document_unsaved_by_id(doc_a));
++
++    let save_b = PickId(a.run("file.saveAs", json!({"path": "two/Draft.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    assert!(inner.answer_to(save_b, Picked::Saved { path: PathBuf::from("Draft.docx"), file_type: None }));
++    a.settle_saves();
++    assert!(!a.document_unsaved_by_id(doc_b));
++    assert!(a.document_unsaved_by_id(doc_a), "writing same save_name Draft.docx must mark doc A unsaved");
++    let bytes = inner.file(std::path::Path::new("Draft.docx")).unwrap();
++    let reopened = wordcraft_engine::io::open_bytes("Draft.docx", &bytes).unwrap();
++    assert_eq!(reopened.plain_text(wordcraft_doc::StoryRef::Body).trim(), "DocB");
++
++    // Fault 2: copy to same name while a real save is open starts nothing and changes no state;
++    // cancelling the real save leaves the document dirty with original stamps.
++    let (inner, _files, mut a) = held_browser("Real edit");
++    a.session.dirty = true;
++    a.session.doc.core.revision = 5;
++    let core_before = a.session.doc.core.clone();
++    let real_save = PickId(a.run("file.saveAs", json!({"path": "Draft.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    assert_eq!(a.run("file.saveAs", json!({"path": "Draft.docx", "copy": true})).unwrap_err(), "Finish the open save first.");
++    assert_eq!(inner.requests().len(), 1);
++    assert!(inner.answer_to(real_save, Picked::Cancelled));
++    a.settle_saves();
++    assert!(a.session.dirty, "cancelling the real save must leave the document dirty");
++    assert_eq!(a.session.doc.core, core_before);
++
++    // Fault 3: closing a document with Don't Save while its save is open drops the open save,
++    // ignores its late answer, and unblocks another document immediately.
++    let (inner, _files, mut a) = held_browser("KeepA");
++    a.session.dirty = true;
++    let doc_a = a.session.document_id();
++    a.run("file.new", json!({})).unwrap();
++    a.sync_document();
++    a.run("text.insert", json!({"text": "DiscardB"})).unwrap();
++    let save_b = PickId(a.run("file.saveAs", json!({"path": "Draft.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    a.run("file.close", json!({})).unwrap();
++    a.answer_save_changes(craft::quit::CloseAnswer::DontSave).unwrap();
++    assert!(a.in_flight_save_tickets().is_empty(), "closing with Don't Save drops its open save");
++    assert!(inner.answer_to(save_b, Picked::Saved { path: PathBuf::from("Draft.docx"), file_type: None }));
++    a.settle_saves();
++    a.show_document(doc_a).unwrap();
++    let save_a = PickId(a.run("file.saveAs", json!({"path": "Draft.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    assert!(inner.answer_to(save_a, Picked::Saved { path: PathBuf::from("Draft.docx"), file_type: None }));
++    a.settle_saves();
++    assert!(!a.document_unsaved_by_id(doc_a));
++    let bytes = inner.file(std::path::Path::new("Draft.docx")).unwrap();
++    assert_eq!(wordcraft_engine::io::open_bytes("Draft.docx", &bytes).unwrap().plain_text(wordcraft_doc::StoryRef::Body).trim(), "KeepA");
++
++    // Fault 4: Quit with two edited documents sharing save_name Draft.docx — saving the second
++    // marks the first unsaved again, so Quit re-scans all documents and does not finish.
++    let (inner, _files, mut a) = held_browser("QuitA");
++    a.session.path = Some(PathBuf::from("one/Draft.docx"));
++    a.session.dirty = true;
++    let doc_a = a.session.document_id();
++    a.run("file.new", json!({})).unwrap();
++    a.sync_document();
++    a.run("text.insert", json!({"text": "QuitB"})).unwrap();
++    a.session.path = Some(PathBuf::from("two/Draft.docx"));
++    let doc_b = a.session.document_id();
++
++    assert_eq!(a.ask_before_quit()["quit"], false);
++    let first_asked = a.closing.as_ref().unwrap().document;
++    a.answer_save_changes(craft::quit::CloseAnswer::Save).unwrap();
++    let t1 = a.in_flight_save_tickets()[0].0;
++    assert!(inner.answer_to(t1, Picked::Saved { path: PathBuf::from("Draft.docx"), file_type: None }));
++    a.settle_saves();
++    assert!(!a.quit_requested, "second doc is still unsaved");
++    let second_asked = a.closing.as_ref().unwrap().document;
++    assert_ne!(first_asked, second_asked);
++    assert!((first_asked == doc_a && second_asked == doc_b) || (first_asked == doc_b && second_asked == doc_a));
++
++    a.answer_save_changes(craft::quit::CloseAnswer::Save).unwrap();
++    let t2 = a.in_flight_save_tickets()[0].0;
++    assert!(inner.answer_to(t2, Picked::Saved { path: PathBuf::from("Draft.docx"), file_type: None }));
++    a.settle_saves();
++    assert!(!a.quit_requested, "Quit must not finish after second save un-saved the first document");
++    assert!(a.document_unsaved_by_id(first_asked), "first document must be unsaved again");
++    assert_eq!(a.closing.as_ref().unwrap().document, first_asked, "Quit must re-prompt for the now-unsaved first document");
++
++    // Discarding the re-prompted document lets Quit finish cleanly with only the saved second doc remaining.
++    a.answer_save_changes(craft::quit::CloseAnswer::DontSave).unwrap();
++    assert!(a.quit_requested, "Quit finishes once no open document is unsaved");
++
++    // Fault 5: Markdown save edited while open does not overwrite md_file.saved; unchanged save does.
++    let (inner, _files, mut a) = held_browser("");
++    let init_md = "<!-- init -->\n\n* start\n";
++    let b_md = "<!-- B -->\n\n* item B\n";
++    let c_md = "<!-- C -->\n\n- item C\n";
++    a.run("file.open", json!({"path": "notes.md", "data": wordcraft_engine::cmd::insert::base64_encode(init_md.as_bytes())})).unwrap();
++    a.run("view.markdownSource", json!({})).unwrap();
++    a.session.md_source.as_mut().unwrap().text = b_md.into();
++    a.session.dirty = true;
++    let md_t = PickId(a.run("file.save", json!({})).unwrap()["pendingSave"].as_u64().unwrap());
++    assert_eq!(a.run("file.save", json!({})).unwrap_err(), "Finish the open save first.");
++    a.session.md_source.as_mut().unwrap().text = c_md.into();
++    assert!(inner.answer_to(md_t, Picked::Saved { path: PathBuf::from("notes.md"), file_type: None }));
++    a.settle_saves();
++    assert!(a.session.dirty && a.document_unsaved(), "edited Markdown while open must stay unsaved");
++
++    // Fault 6: Early Print validation errors reach print.pdf_error so they appear on File › Print.
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let files = Arc::new(BrowserLikeFiles::new(inner));
++    let mut a = browser_app(&files, wordcraft_doc::Document::from_text("Print check"));
++    let err = crate::printing::submit(&mut a, &json!({})).unwrap_err();
++    assert_eq!(a.print.pdf_error, err, "missing print spool error must reach the Print page notice");
++
++    struct ChoosingBackend;
++    impl craft::print::spool::SpoolBackend for ChoosingBackend {
++        fn printers(&self) -> Option<Vec<craft::print::Printer>> {
++            Some(Vec::new())
++        }
++        fn prepare(&self, _pdf: Vec<u8>, _job: craft::print::Job) -> craft::print::spool::Pending {
++            craft::print::spool::Pending { cancel: Box::new(|| false), run: Box::new(|| Ok("j".into())), waits_after_cancel: false }
++        }
++        fn chooses_printer(&self) -> bool {
++            true
++        }
++    }
++    a.services.print = Some(craft::print::spool::Spool::with_backend(a.host.jobs_shared().clone(), Arc::new(ChoosingBackend)));
++    let err = crate::printing::submit(&mut a, &json!({})).unwrap_err();
++    assert_eq!(a.print.pdf_error, err, "no-printer validation error must reach the Print page notice");
++}
++
++#[test]
++fn web_inactive_document_failed_save_restores_its_own_stamps_and_dirty() {
++    let (inner, _files, mut a) = held_browser("Doc one");
++    a.session.dirty = true;
++    a.session.doc.core.revision = 7;
++    let doc1 = a.session.document_id();
++    let core_before = a.session.doc.core.clone();
++
++    let pending = PickId(a.run("file.saveAs", json!({"path": "Doc1.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    assert!(!a.session.dirty, "optimistically cleared while save is in flight");
++    assert_ne!(a.session.doc.core.revision, core_before.revision, "save stamped revision");
++
++    // Switch to a second document so Doc 1 becomes inactive while its save settles.
++    a.run("file.new", json!({})).unwrap();
++    a.sync_document();
++    assert_ne!(a.session.document_id(), doc1);
++
++    assert!(inner.answer_to(pending, Picked::Failed("disk full".into())));
++    a.settle_saves();
++
++    a.show_document(doc1).unwrap();
++    assert!(a.session.dirty, "failed save of inactive document must restore its dirty flag");
++    assert_eq!(a.session.doc.core, core_before, "failed save of inactive document must restore its save stamps");
++}
++
++#[test]
++fn web_japanese_ime_commit_during_held_save_as_keeps_document_unsaved() {
++    let (inner, _files, mut a) = held_browser("");
++    let data = wordcraft_engine::cmd::insert::base64_encode(b"# Notes\n\nInitial\n");
++    a.run("file.open", json!({"path": "notes.md", "data": data})).unwrap();
++    a.run("view.markdownSource", json!({})).unwrap();
++    let mut h = crate::test_harness::builder().with_size(egui::vec2(1440.0, 900.0)).build_ui_state(
++        |ui, app: &mut WordApp| {
++            let ctx = ui.ctx().clone();
++            app.logic(&ctx);
++            app.ui(ui);
++        },
++        a,
++    );
++    if let Some(src) = h.state_mut().session.md_source.as_mut() {
++        src.place_caret = true;
++    }
++    crate::test_harness::frames(&mut h, 2);
++
++    let pending = PickId(h.state_mut().run("file.saveAs", json!({"path": "notes.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    #[allow(deprecated)]
++    h.event(egui::Event::Ime(egui::ImeEvent::Enabled));
++    h.event(egui::Event::Ime(egui::ImeEvent::Preedit { text: "にほんご".into(), active_range_chars: None }));
++    crate::test_harness::frames(&mut h, 1);
++    h.event(egui::Event::Ime(egui::ImeEvent::Commit("日本語".into())));
++    crate::test_harness::frames(&mut h, 1);
++
++    assert!(inner.answer_to(pending, Picked::Saved { path: PathBuf::from("notes.docx"), file_type: None }));
++    h.state_mut().settle_saves();
++    assert!(h.state().session.dirty, "Japanese IME text committed during Save As must keep document unsaved");
++    assert!(h.state().document_unsaved());
++    assert!(
++        h.state().session.doc.plain_text(wordcraft_doc::StoryRef::Body).contains("日本語"),
++        "committed Japanese IME text must be applied into the document"
++    );
++}
++
++#[test]
++fn print_preview_and_ordinary_print_surface_unapplicable_markdown_error_without_old_preview() {
++    use egui_kittest::kittest::Queryable;
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let files = Arc::new(BrowserLikeFiles::new(inner));
++    let mut a = browser_app(&files, wordcraft_doc::Document::new());
++    let data = wordcraft_engine::cmd::insert::base64_encode(b"# Old doc\n\nStale body\n");
++    a.run("file.open", json!({"path": "notes.md", "data": data})).unwrap();
++    a.run("view.markdownSource", json!({})).unwrap();
++    a.session.md_source.as_mut().unwrap().text = "x".repeat(wordcraft_engine::cmd::md_source::MAX_SOURCE_BYTES + 1);
++    a.session.dirty = true;
++    a.ui.backstage = true;
++    a.ui.backstage_page = "print".into();
++
++    let mut h = crate::test_harness::builder().with_size(egui::vec2(1440.0, 900.0)).build_ui_state(
++        |ui, app: &mut WordApp| {
++            let ctx = ui.ctx().clone();
++            app.logic(&ctx);
++            app.ui(ui);
++        },
++        a,
++    );
++    crate::test_harness::frames(&mut h, 2);
++    assert!(!h.state().print.has_preview_layout(), "must not cache or render old preview layout when Markdown cannot be applied");
++    assert!(
++        h.query_by_label("Couldn't apply the Markdown source changes before printing.").is_some(),
++        "plain error must appear in the Print preview pane itself"
++    );
++
++    // Ordinary Print failure also surfaces in print.pdf_error so it is visible on the Print page behind Backstage.
++    struct DummyBackend;
++    impl craft::print::spool::SpoolBackend for DummyBackend {
++        fn printers(&self) -> Option<Vec<craft::print::Printer>> {
++            None
++        }
++        fn prepare(&self, _pdf: Vec<u8>, _job: craft::print::Job) -> craft::print::spool::Pending {
++            craft::print::spool::Pending { cancel: Box::new(|| false), run: Box::new(|| Ok("job".into())), waits_after_cancel: false }
++        }
++        fn chooses_printer(&self) -> bool {
++            false
++        }
++    }
++    let spool = craft::print::spool::Spool::with_backend(h.state().host.jobs_shared().clone(), Arc::new(DummyBackend));
++    h.state_mut().services.print = Some(spool);
++    let err = crate::printing::submit(h.state_mut(), &json!({})).unwrap_err();
++    assert_eq!(h.state().print.pdf_error, err, "ordinary Print error must be visible on the Print page");
++}
++
++#[test]
++fn web_markdown_source_undo_after_save_preserves_saved_comments_on_export() {
++    let a_text = "<!-- A -->\n\n* start\n";
++    let b_text = "<!-- B comment -->\n\n* item B\n\n+ second\n";
++    let c_text = "<!-- C comment -->\n\n- item C\n";
++
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let files = Arc::new(BrowserLikeFiles::new(inner.clone()));
++    let mut a = browser_app(&files, wordcraft_doc::Document::new());
++    let data = wordcraft_engine::cmd::insert::base64_encode(a_text.as_bytes());
++    a.run("file.open", json!({"path": "notes.md", "data": data})).unwrap();
++    a.run("view.markdownSource", json!({})).unwrap();
++    a.session.md_source.as_mut().unwrap().text = b_text.into();
++    a.session.dirty = true;
++    a.run("file.save", json!({})).unwrap();
++    a.settle_saves();
++    assert_eq!(String::from_utf8(inner.file(std::path::Path::new("notes.md")).unwrap()).unwrap(), b_text);
++
++    // Leave Source, re-enter, edit to C, leave Source, then Undo back to B.
++    a.run("view.markdownSource", json!({})).unwrap();
++    a.run("view.markdownSource", json!({})).unwrap();
++    a.session.md_source.as_mut().unwrap().text = c_text.into();
++    a.session.dirty = true;
++    a.run("view.markdownSource", json!({})).unwrap();
++    a.run("edit.undo", json!({})).unwrap();
++
++    // Exporting Markdown after undoing back to B must preserve B's exact comments and list syntax.
++    a.export_dialog("md");
++    a.settle_saves();
++    let exported = inner.written().last().cloned().unwrap();
++    assert_eq!(
++        String::from_utf8(inner.file(&exported).unwrap()).unwrap(),
++        b_text,
++        "undoing back to saved B must keep B's exact Markdown comments and syntax on export"
++    );
++}
++
++/// Generated state-machine verification over 2 documents (both same save_name in different folders
++/// and distinct names), across edit / save / save copy / complete / cancel / fail / close with
++/// Don't Save / quit, at least 5 steps deep. After every step:
++/// 1. At most one browser save is open at a time.
++/// 2. Every open document claiming saved matches its file on disk byte for byte and on reopen.
++/// 3. Quit never finishes while any document is unsaved or any save is open.
++#[test]
++fn web_save_state_machine_generated_two_docs_five_steps() {
++    use std::collections::HashMap;
++
++    #[derive(Clone, Copy)]
++    enum Step {
++        Edit(usize),
++        Save(usize),
++        SaveCopy(usize),
++        Complete,
++        Cancel,
++        Fail,
++        CloseDontSave(usize),
++        Quit,
++    }
++
++    let all_steps = [
++        Step::Edit(0),
++        Step::Edit(1),
++        Step::Save(0),
++        Step::Save(1),
++        Step::SaveCopy(0),
++        Step::SaveCopy(1),
++        Step::Complete,
++        Step::Cancel,
++        Step::Fail,
++        Step::CloseDontSave(0),
++        Step::CloseDontSave(1),
++        Step::Quit,
++    ];
++
++    // Deterministic xorshift64 generator across 120 traces of 7 steps each in both path modes.
++    let mut rng: u64 = 0x5A1E_C0DE_2026_1224;
++    let mut next = || -> usize {
++        rng ^= rng << 13;
++        rng ^= rng >> 7;
++        rng ^= rng << 17;
++        (rng as usize) % all_steps.len()
++    };
++
++    let mut checked_steps = 0usize;
++    for (mode_name, targets) in [
++        ("same-name-folders", ["one/Draft.docx", "two/Draft.docx"]),
++        ("distinct-names", ["Alpha.docx", "Beta.docx"]),
++    ] {
++        for trace_idx in 0..80 {
++            let (_inner, files, mut a) = held_browser("d0");
++            a.session.dirty = true;
++            let doc0 = a.session.document_id();
++            a.run("file.new", json!({})).unwrap();
++            a.sync_document();
++            a.run("text.insert", json!({"text": "d1"})).unwrap();
++            let doc1 = a.session.document_id();
++            let docs = [doc0, doc1];
++            let mut expected = ["d0".to_string(), "d1".to_string()];
++            let mut confirmed_bytes: HashMap<u64, (String, Vec<u8>)> = HashMap::new();
++            let mut step_counter = 0usize;
++
++            for depth in 0..7 {
++                let step = all_steps[next()];
++                step_counter += 1;
++                match step {
++                    Step::Edit(idx) if a.session.is_open(docs[idx]) => {
++                        if a.show_document(docs[idx]).is_ok() {
++                            let tok = format!(" e{step_counter}");
++                            if a.run("text.insert", json!({"text": tok})).is_ok() {
++                                expected[idx] = a.session.doc.plain_text(wordcraft_doc::StoryRef::Body).trim().to_string();
++                                confirmed_bytes.remove(&docs[idx]);
++                            }
++                        }
++                    }
++                    Step::Save(idx) if a.session.is_open(docs[idx]) => {
++                        if a.show_document(docs[idx]).is_ok() {
++                            let _ = a.run("file.saveAs", json!({"path": targets[idx]}));
++                        }
++                    }
++                    Step::SaveCopy(idx) if a.session.is_open(docs[idx]) => {
++                        if a.show_document(docs[idx]).is_ok() {
++                            let _ = a.run("file.saveAs", json!({"path": targets[idx], "copy": true}));
++                        }
++                    }
++                    Step::Complete => {
++                        if let Some((ticket, doc_id, fname)) = a.in_flight_save_tickets().first().cloned() {
++                            let was_open = a.session.is_open(doc_id);
++                            let save_name = crate::browser_save_name(&fname);
++                            let disk_name = std::path::Path::new(&fname)
++                                .file_name()
++                                .map(|n| n.to_string_lossy().into_owned())
++                                .unwrap_or_else(|| "document".into());
++                            let written = files.answer_browser(ticket, Picked::Saved { path: PathBuf::from(&disk_name), file_type: None });
++                            a.settle_saves();
++                            if was_open && !a.document_unsaved_by_id(doc_id)
++                                && let Some((_, bytes)) = written
++                            {
++                                confirmed_bytes.insert(doc_id, (save_name, bytes));
++                            }
++                        }
++                    }
++                    Step::Cancel => {
++                        if let Some((ticket, _, _)) = a.in_flight_save_tickets().first().cloned() {
++                            files.answer_browser(ticket, Picked::Cancelled);
++                            a.settle_saves();
++                        }
++                    }
++                    Step::Fail => {
++                        if let Some((ticket, _, _)) = a.in_flight_save_tickets().first().cloned() {
++                            files.answer_browser(ticket, Picked::Failed("io error".into()));
++                            a.settle_saves();
++                        }
++                    }
++                    Step::CloseDontSave(idx) if a.session.is_open(docs[idx]) => {
++                        if a.show_document(docs[idx]).is_ok() {
++                            let _ = a.run("file.close", json!({}));
++                            if a.closing.as_ref().is_some_and(|c| c.prompt.is_some()) {
++                                let _ = a.answer_save_changes(craft::quit::CloseAnswer::DontSave);
++                            }
++                            if !a.session.is_open(docs[idx]) || Some(docs[idx]) == a.no_document {
++                                confirmed_bytes.remove(&docs[idx]);
++                            }
++                        }
++                    }
++                    Step::Quit => {
++                        let _ = a.ask_before_quit();
++                        if a.closing.as_ref().is_some_and(|c| c.prompt.is_some()) {
++                            let ans = match (trace_idx + depth) % 3 {
++                                0 => craft::quit::CloseAnswer::Save,
++                                1 => craft::quit::CloseAnswer::DontSave,
++                                _ => craft::quit::CloseAnswer::Cancel,
++                            };
++                            let _ = a.answer_save_changes(ans);
++                        }
++                    }
++                    _ => {}
++                }
++
++                // Invariant 1: at most one browser save open at a time.
++                assert!(
++                    a.in_flight_save_tickets().len() <= 1,
++                    "{mode_name}#{trace_idx}@{depth}: more than one browser save open"
++                );
++                // Invariant 2: quit never finishes while any open document is unsaved or a save is open.
++                if a.quit_requested {
++                    assert!(
++                        !a.has_unsaved_documents() && a.in_flight_save_tickets().is_empty(),
++                        "{mode_name}#{trace_idx}@{depth}: quit finished with unsaved document or open save"
++                    );
++                    break;
++                }
++                // Invariant 3: every open document claiming saved matches disk byte for byte and on reopen.
++                let prev_active = a.session.document_id();
++                for (idx, &doc_id) in docs.iter().enumerate() {
++                    if a.session.is_open(doc_id) && Some(doc_id) != a.no_document && !a.document_unsaved_by_id(doc_id) {
++                        a.show_document(doc_id).unwrap();
++                        assert!(!a.session.dirty, "{mode_name}#{trace_idx}@{depth}: doc {idx} claims saved while dirty");
++                        let path = a.session.path.clone().unwrap_or_else(|| panic!("{mode_name}#{trace_idx}@{depth}: doc {idx} saved with no path"));
++                        let key = crate::browser_save_name(&path.to_string_lossy());
++                        let disk = files.read_disk(&key).unwrap_or_else(|| panic!("{mode_name}#{trace_idx}@{depth}: disk file {key:?} missing"));
++                        let (conf_key, conf_bytes) = confirmed_bytes
++                            .get(&doc_id)
++                            .unwrap_or_else(|| panic!("{mode_name}#{trace_idx}@{depth}: doc {idx} saved without confirmed bytes"));
++                        assert_eq!(conf_key, &key, "{mode_name}#{trace_idx}@{depth}: doc {idx} key mismatch");
++                        assert_eq!(disk, *conf_bytes, "{mode_name}#{trace_idx}@{depth}: doc {idx} disk bytes differ byte-for-byte");
++                        let reopened = wordcraft_engine::io::open_bytes(&path.to_string_lossy(), &disk).unwrap();
++                        assert_eq!(
++                            reopened.plain_text(wordcraft_doc::StoryRef::Body).trim(),
++                            expected[idx],
++                            "{mode_name}#{trace_idx}@{depth}: reopened doc {idx} body mismatch"
++                        );
++                    }
++                }
++                if a.session.is_open(prev_active) && a.session.document_id() != prev_active {
++                    let _ = a.show_document(prev_active);
++                }
++                checked_steps += 1;
++            }
++        }
++    }
++    assert!(checked_steps >= 500, "expected >= 500 checked state-machine steps, ran {checked_steps}");
++}
++
++#[test]
++fn web_refused_save_leaves_revision_reply_draft_and_unsaved_state_unchanged() {
++    for dirty_before in [false, true] {
++        let (inner, _files, mut a) = held_browser("Doc A");
++        a.session.dirty = true;
++        let save_a = PickId(a.run("file.saveAs", json!({"path": "A.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++
++        // Second document with a comment and a half-typed reply draft.
++        a.run("file.new", json!({})).unwrap();
++        a.sync_document();
++        a.run("text.insert", json!({"text": "Doc B"})).unwrap();
++        let comment_id = a.run("review.newComment", json!({"text": "Initial comment"})).unwrap()["id"].as_u64().unwrap();
++        a.session.dirty = dirty_before;
++        a.canvas.comments.selected.lead = Some(craft::review::ThreadId(comment_id));
++        a.canvas.comments.reply = "Half-typed reply".into();
++
++        let rev_before = a.session.rev();
++        let comments_before = a.session.doc.comments.len();
++        let reply_before = a.canvas.comments.reply.clone();
++        let unsaved_before = a.document_unsaved();
++
++        assert_eq!(a.run("file.save", json!({})).unwrap_err(), "Finish the open save first.");
++        assert_eq!(a.session.rev(), rev_before, "refused save must not advance document revision");
++        assert_eq!(a.canvas.comments.reply, reply_before, "refused save must not clear or post the half-typed reply");
++        assert_eq!(a.session.doc.comments.len(), comments_before, "refused save must not post a comment reply");
++        assert_eq!(a.session.dirty, dirty_before, "refused save must not change dirty state");
++        assert_eq!(a.document_unsaved(), unsaved_before, "refused save must not change unsaved state");
++
++        // Once the open save finishes, saving Doc B flushes the reply draft normally (proving it was flushable).
++        assert!(inner.answer_to(save_a, Picked::Saved { path: PathBuf::from("A.docx"), file_type: None }));
++        a.settle_saves();
++        let save_b = PickId(a.run("file.saveAs", json!({"path": "B.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++        assert!(a.canvas.comments.reply.is_empty(), "accepted save flushes the pending reply draft");
++        assert!(a.session.doc.comments.len() > comments_before, "accepted save posts the reply");
++        assert!(inner.answer_to(save_b, Picked::Saved { path: PathBuf::from("B.docx"), file_type: None }));
++        a.settle_saves();
++    }
++}
++
++fn save_as_during_rename(original: &str) {
++    let (_inner, files, mut a) = held_browser("");
++    let dir = scratch(original);
++    let path = dir.join(original);
++    let bytes = wordcraft_engine::io::save_bytes(original, &wordcraft_doc::Document::from_text("Notes")).unwrap();
++    // Native tests run the real filesystem rename as well as updating the browser document's name.
++    std::fs::write(&path, &bytes).unwrap();
++    a.run("file.open", json!({"path": path, "data": wordcraft_engine::cmd::insert::base64_encode(&bytes)})).unwrap();
++    a.run("text.insert", json!({"text": "Edited"})).unwrap();
++    let first = PickId(a.run("file.saveAs", json!({"path": "Notes.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    a.run("file.rename", json!({"name": "Revised"})).unwrap();
++    let revised = dir.join("Revised").with_extension(path.extension().unwrap());
++    assert_eq!(a.session.path.as_ref(), Some(&revised));
++    assert_eq!(a.run("file.save", json!({})).unwrap_err(), "Finish the open save first.");
++    assert!(a.document_unsaved());
++    let (written, bytes) = files.answer_browser(first, Picked::Saved { path: "Notes.docx".into(), file_type: None }).unwrap();
++    a.settle_saves();
++    assert_eq!(written, "notes.docx");
++    assert!(wordcraft_engine::io::open_bytes(&written, &bytes).unwrap().plain_text(wordcraft_doc::StoryRef::Body).contains("Edited"));
++    assert_eq!(a.session.path.as_ref(), Some(&revised));
++    assert!(a.document_unsaved(), "writing Notes.docx cannot confirm the renamed document");
++
++    let next = a.run("file.save", json!({})).unwrap();
++    assert_eq!(next["downloaded"], revised.file_name().unwrap().to_str().unwrap());
++    let ticket = PickId(next["pendingSave"].as_u64().unwrap());
++    assert!(a.document_unsaved());
++    let (written, _) = files.answer_browser(ticket, Picked::Saved { path: revised.clone(), file_type: None }).unwrap();
++    a.settle_saves();
++    assert_eq!(written, crate::browser_save_name(revised.to_str().unwrap()));
++    if original.ends_with(".docx") {
++        assert!(!a.document_unsaved(), "the second save confirmed the renamed Word file");
++    }
++    std::fs::remove_dir_all(dir).unwrap();
++}
++
++#[test]
++fn web_save_as_during_rename_after_format_change() {
++    save_as_during_rename("Notes.md");
++}
++
++#[test]
++fn web_save_as_during_rename_with_same_format() {
++    save_as_during_rename("Notes.docx");
++}
++
++#[test]
++fn web_save_as_during_rename_then_immediate_save_uses_the_new_name() {
++    let (_inner, files, mut a) = held_browser("Draft");
++    a.run("file.rename", json!({"name": "Notes"})).unwrap();
++    let first = PickId(a.run("file.save", json!({})).unwrap()["pendingSave"].as_u64().unwrap());
++    a.run("file.rename", json!({"name": "Revised"})).unwrap();
++    files.answer_browser(first, Picked::Saved { path: "Notes.docx".into(), file_type: None }).unwrap();
++
++    // No intervening frame: the second Save must settle the first before choosing its target.
++    let second = a.run("file.save", json!({})).unwrap();
++    assert_eq!(second["downloaded"], "Revised.docx");
++    let ticket = PickId(second["pendingSave"].as_u64().unwrap());
++    files.answer_browser(ticket, Picked::Cancelled);
++    a.settle_saves();
++    assert!(a.document_unsaved(), "only the old name reached disk");
++    assert!(a.session.path.is_none());
++    assert_eq!(a.session.file_name.as_deref(), Some("Revised"));
++}
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 856fcab..c2fe7c2 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -128,20 +128,65 @@ pub(crate) struct Status {
+     pub tone: craft::theme::variant::Tone,
+ }
+ 
++/// Which surface started a browser save, so a failure appears where the person is (Backstage hides
++/// the status bar) and a finished Save As closes the Save As page.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum SaveOrigin {
++    Document,
++    SaveAs,
++    Export,
++    PrintPdf,
++}
++
++/// Saved document metadata restored when an unconfirmed browser save fails or is cancelled.
++pub(crate) type SaveStamps = (Option<wordcraft_doc::Zoom>, String, String, String, u32);
++
++/// The document state a browser save serialized: its engine revision and encryption password.
++/// Comparing both catches later edits, pending Markdown Source changes once applied, and
++/// password changes (`file.encrypt` marks dirty without advancing `rev`).
++#[derive(Clone, PartialEq, Eq)]
++pub(crate) struct SaveState {
++    pub rev: u64,
++    pub password: Option<wordcraft_engine::Password>,
++}
++
++/// Maximum time an open browser save may stay unanswered before expiring (15 minutes).
++pub(crate) const BROWSER_SAVE_TIMEOUT_MS: f64 = 15.0 * 60.0 * 1000.0;
++
++/// Normalized browser file name matching upstream `BrowserFiles::save_name` (folders dropped).
++pub(crate) fn browser_save_name(name: &str) -> String {
++    std::path::Path::new(name)
++        .file_name()
++        .map(|n| n.to_string_lossy().into_owned())
++        .filter(|n| !n.trim().is_empty())
++        .unwrap_or_else(|| "document".into())
++        .to_ascii_lowercase()
++}
++
+ /// A save the browser's picker hasn't finished.
+ struct SaveInFlight {
+     ticket: craft::host::PickId,
++    /// Normalized file name (`browser_save_name`) matching `BrowserFiles::save_name`.
++    save_name: String,
+     /// The file name it saves as.
+     name: String,
+     /// The document it saved ([`Session::document_id`]).
+     document: u64,
+     /// Whether it marked the document saved (a Save in a format that keeps everything).
+     marked_saved: bool,
+-    /// The session revision when the save started: a later edit isn't in that save.
+-    rev: u64,
+-    /// Puts back what a Save stamped (zoom, author, dates, revision) and the dirty flag, when the
+-    /// save doesn't reach its destination and nothing was edited since. `None` for an export.
+-    undo_stamp: Option<Box<dyn FnOnce(&mut wordcraft_engine::Session)>>,
++    /// The document state (revision and password) when the save started.
++    state: SaveState,
++    /// Original save stamps and dirty flag before the save, restored on cancel/fail/timeout.
++    restore: Option<(SaveStamps, bool)>,
++    /// Which surface started this save.
++    origin: SaveOrigin,
++    /// Exact Markdown source text written by a non-copy Markdown save, recorded on confirmation.
++    saved_md_text: Option<String>,
++    /// Rename changes the path (or an untitled document's name) without advancing the revision.
++    path_before: Option<std::path::PathBuf>,
++    name_before: Option<String>,
++    /// Monotonic timestamp (`monotonic_ms`) when this save was started.
++    started_ms: f64,
+ }
+ 
+ /// File › Options › Advanced › Linux display server (#2184, `ui.displayServer`): how the desktop
+@@ -540,8 +585,10 @@ pub struct WordApp {
+     /// The file on disk the document was read from or saved to. A document opened from bytes
+     /// (`file.open` with `data`) only names a file, so the AutoSave switch can't cover it.
+     read_from: Option<std::path::PathBuf>,
+-    /// Web: saves the browser's picker hasn't finished yet (#1315).
++    /// Web: the single browser save open in the picker, if any (#1315).
+     saves_in_flight: Vec<SaveInFlight>,
++    /// Web: last browser `save_name` confirmed for each open document (including downloads without a path).
++    last_saved_name: std::collections::HashMap<u64, String>,
+     /// The Save Changes prompt this window is running and the command it holds back.
+     pub(crate) closing: Option<app::Closing>,
+     /// The file dialog the host is showing, and what its answer is for ([`file_dialogs`]).
+diff --git a/crates/ui-egui/src/print_page.rs b/crates/ui-egui/src/print_page.rs
+index c5834bd..c7939ee 100644
+--- a/crates/ui-egui/src/print_page.rs
++++ b/crates/ui-egui/src/print_page.rs
+@@ -15,6 +15,7 @@ use craft::ui::contract::{Bind, Entry, FieldLayout, Gap, LeastWidth, Props as _,
+ use craft::ui::display::{Divider, Shade, Text};
+ use craft::ui::form::Field;
+ use craft::ui::layout_components::{Row, Stack};
++use craft::ui::notices::Notice;
+ use craft::ui::patterns::form_dialogs::PreviewView;
+ use craft::ui::pickers::Select;
+ use craft::ui::primitives::HAlign;
+@@ -108,6 +109,9 @@ pub struct PrintPage {
+     pub(crate) view: PreviewView,
+     /// The output layout, kept while what it is made from ([`LayoutKey`]) is unchanged.
+     layout: Option<(LayoutKey, Arc<DocLayout>)>,
++    /// Why Save these pages as PDF couldn't save, shown beside that button because Backstage hides
++    /// the status bar.
++    pub(crate) pdf_error: String,
+ }
+ 
+ impl PrintPage {
+@@ -118,11 +122,24 @@ impl PrintPage {
+     pub(crate) fn fit_view() -> PreviewView {
+         PreviewView::fitting().zoom_range(Self::ZOOM)
+     }
++
++    #[cfg(test)]
++    pub(crate) fn has_preview_layout(&self) -> bool {
++        self.layout.is_some()
++    }
+ }
+ 
+ impl Default for PrintPage {
+     fn default() -> Self {
+-        PrintPage { settings: PrintSettings::default(), said: None, hidden: None, opened_in: None, view: PrintPage::fit_view(), layout: None }
++        PrintPage {
++            settings: PrintSettings::default(),
++            said: None,
++            hidden: None,
++            opened_in: None,
++            view: PrintPage::fit_view(),
++            layout: None,
++            pdf_error: String::new(),
++        }
+     }
+ }
+ 
+@@ -215,9 +232,33 @@ fn unlabelled_choice(ui: &mut Ui, label: &str, salt: &str, current: &mut String,
+ 
+ /// The Print page: settings on the left, the preview on the right.
+ pub fn show(app: &mut WordApp, ui: &mut Ui) {
+-    let mut cache = app.print.layout.take();
+-    let lay = layout_of(app, &mut cache);
+-    app.print.layout = cache;
++    // Apply any pending View › Markdown Source edits before computing the print preview layout.
++    let prev_status = std::mem::take(&mut app.session.status);
++    wordcraft_engine::cmd::md_source::apply(&mut app.session);
++    let md_pending_error = app
++        .session
++        .md_source
++        .as_ref()
++        .is_some_and(wordcraft_engine::cmd::md_source::MdSource::is_pending)
++        .then(|| {
++            if app.session.status.is_empty() {
++                tl!("Couldn't apply the Markdown source changes before printing.").to_string()
++            } else {
++                app.session.status.clone()
++            }
++        });
++    if md_pending_error.is_none() && app.session.status.is_empty() {
++        app.session.status = prev_status;
++    }
++    let lay = if md_pending_error.is_some() {
++        app.print.layout = None;
++        Arc::new(DocLayout::default())
++    } else {
++        let mut cache = app.print.layout.take();
++        let lay = layout_of(app, &mut cache);
++        app.print.layout = cache;
++        lay
++    };
+     let total = lay.pages.len();
+     app.print.settings.preview = app.print.settings.preview.min(total.saturating_sub(1));
+     let chooses = app.services.print.as_ref().is_some_and(|spool| spool.chooses_printer());
+@@ -268,7 +309,13 @@ pub fn show(app: &mut WordApp, ui: &mut Ui) {
+                 .label(Label::from(tl!("Print").to_owned()))
+                 .gap(Gap::Stack)
+                 .show(ui, |ui, _| settings(app, ui, &lay, hide_message, chooses, can_print, ready));
+-            preview::show(app, ui, &lay);
++            if let Some(error) = &md_pending_error {
++                Stack::new().fill().gap(Gap::Stack).show(ui, |ui, _| {
++                    let _ = Notice::new(Tone::Bad, error.clone()).show(ui);
++                });
++            } else {
++                preview::show(app, ui, &lay);
++            }
+         });
+     });
+ }
+@@ -313,6 +360,9 @@ fn settings(app: &mut WordApp, ui: &mut Ui, lay: &Arc<DocLayout>, hide_message:
+     if clicked(&Button::new(tl!("Save these pages as PDF…")).id_salt("save-pdf").sizing(Sizing::FillWidth).show(ui)) {
+         app.print_pdf_dialog();
+     }
++    if !app.print.pdf_error.is_empty() {
++        let _ = Notice::new(Tone::Bad, app.print.pdf_error.clone()).show(ui);
++    }
+ 
+     let print = &mut app.print;
+     if chooses {
+@@ -445,7 +495,7 @@ pub(crate) fn export_name(name: &str, format: &str) -> String {
+ pub fn export_formats(app: &mut WordApp, ui: &mut Ui) {
+     // A refused or failed export, said here because Backstage hides the status bar (Export and Print pages both draw this).
+     if !app.export_error.is_empty() {
+-        Text::new(app.export_error.clone()).show(ui);
++        let _ = Notice::new(Tone::Bad, app.export_error.clone()).show(ui);
+     }
+     // Each format is a button across the column, its name at the reading start, as production's 320 pt rows.
+     for &(label, ext) in EXPORT_FORMATS {
+diff --git a/crates/ui-egui/src/printing.rs b/crates/ui-egui/src/printing.rs
+index 0f97cfd..34eddd8 100644
+--- a/crates/ui-egui/src/printing.rs
++++ b/crates/ui-egui/src/printing.rs
+@@ -259,6 +259,14 @@ fn job_of(settings: &Settings, collate: bool, options: Vec<(String, String)>) ->
+ 
+ /// Build the upstream page-range/markup PDF and hand it to the spool.
+ pub fn submit(app: &mut crate::WordApp, params: &Value) -> Result<Value, String> {
++    let result = submit_inner(app, params);
++    if let Err(ref msg) = result {
++        app.fail_print_pdf(msg.clone());
++    }
++    result
++}
++
++fn submit_inner(app: &mut crate::WordApp, params: &Value) -> Result<Value, String> {
+     let Some(spool) = app.services.print.clone() else {
+         return Err("printing to the system print dialog isn't available here; export a PDF instead".into());
+     };
+@@ -287,10 +295,24 @@ pub fn submit(app: &mut crate::WordApp, params: &Value) -> Result<Value, String>
+         // the copies twice, and duplex could put the end of one copy behind the next.
+         object.insert("copies".into(), json!(1));
+     }
++    // Apply any pending View › Markdown Source edits before rendering the print job.
++    let prev_status = std::mem::take(&mut app.session.status);
++    wordcraft_engine::cmd::md_source::apply(&mut app.session);
++    if app.session.md_source.as_ref().is_some_and(wordcraft_engine::cmd::md_source::MdSource::is_pending) {
++        let error = if app.session.status.is_empty() {
++            tl!("Couldn't apply the Markdown source changes before printing.").to_string()
++        } else {
++            app.session.status.clone()
++        };
++        return Err(crate::i18n::fmt(tl!("Print failed: {error}"), &[("error", &error)]));
++    }
++    if app.session.status.is_empty() {
++        app.session.status = prev_status;
++    }
+     if app.ui.update_fields_before_print
+-        && let Err(error) = app.session.run("references.updateFields", &json!({"all": true}))
++        && app.session.run("references.updateFields", &json!({"all": true})).is_err()
+     {
+-        log::warn!("updating fields before printing: {error}");
++        log::warn!("updating fields before printing failed");
+     }
+     let colour = if app.ui.print_backgrounds { None } else { app.session.doc.settings.page_color.take() };
+     let picture = if app.ui.print_backgrounds { None } else { app.session.doc.settings.page_picture.take() };
+@@ -354,13 +376,14 @@ pub fn submit(app: &mut crate::WordApp, params: &Value) -> Result<Value, String>
+     });
+     match result {
+         Ok(len) => {
++            app.clear_print_pdf_error();
+             app.status(tl!("Submitting print job…"));
+             Ok(json!({"printing": true, "bytes": len, "pending": true}))
+         }
+         Err(error) => {
+-            log::error!("print failed: {error}");
++            log::error!("print failed");
+             let msg = crate::i18n::fmt(tl!("Print failed: {error}"), &[("error", &error)]);
+-            app.status(msg.clone());
++            app.fail_print_pdf(msg.clone());
+             Err(msg)
+         }
+     }
+diff --git a/crates/ui-egui/src/tests.rs b/crates/ui-egui/src/tests.rs
+index 28e9a01..3a31377 100644
+--- a/crates/ui-egui/src/tests.rs
++++ b/crates/ui-egui/src/tests.rs
+@@ -2974,8 +2974,8 @@ fn web_overlapping_saves_hold_the_replacement() {
+     a.run("ui.saveChanges", json!({"answer": "save"})).unwrap();
+     let first = saves.last();
+     a.run("text.insert", json!({"text": "Later edit "})).unwrap();
+-    a.execute("file.save", json!({})).unwrap();
+-    assert!(!a.session.dirty, "the second save marked the document saved");
++    assert_eq!(a.execute("file.save", json!({})).unwrap_err(), "Finish the open save first.");
++    assert!(a.session.dirty, "rejected overlapping save leaves the later edit unsaved");
+     saves.finish(first, Ended::Saved);
+     a.settle_saves();
+     assert!(body_text(&a).contains("Later edit") && body_text(&a).contains(UNSAVED), "nothing was replaced");
+diff --git a/crates/ui-egui/src/window_ui.rs b/crates/ui-egui/src/window_ui.rs
+index 8cd1b7b..e2b4e1a 100644
+--- a/crates/ui-egui/src/window_ui.rs
++++ b/crates/ui-egui/src/window_ui.rs
+@@ -190,6 +190,7 @@ impl WordApp {
+             ctx: _,
+             read_aloud_error: _,
+             saves_in_flight: _,
++            last_saved_name: _,
+             recovery_seen: _,
+             no_document: _,
+             windows: _,

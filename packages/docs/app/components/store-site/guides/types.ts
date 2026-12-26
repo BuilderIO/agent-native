@@ -1,5 +1,5 @@
 import type { Question } from "../store-comparison-questions";
-import type { FeatureGrid } from "../store-photo-report-data";
+import type { FeatureGrid, Status } from "../store-photo-report-data";
 import type { GuideData, GuideFeedback } from "./comparisons/types";
 
 // The shape of every comparison guide. Owners fill these in, the two templates
@@ -82,8 +82,28 @@ export type PerformanceText = {
   method: string;
   limits: string;
   evidence: string;
-  /** Short chart labels for long task names. */
+  /** What readers need to know about the test itself. Always shown, under the chart. */
+  note?: string;
+  /** Short chart labels for long task names. A line break starts a second line. */
   shortLabels?: Record<string, string>;
+};
+
+/** An app we name beside the graded ones. It never gets a grade, a rank or a Get button. */
+export type OutsideChoice = {
+  name: string;
+  /** The maker's own page. */
+  href: string;
+  /** Who it suits, as the end of a sentence that starts with the name. */
+  fit: string;
+  /** How it differs from the apps we graded. */
+  compared?: string;
+  /** What the free version includes and where it stops. */
+  free?: string;
+  source?: [label: string, href: string];
+  /** When we read the source, such as "December 2026". */
+  checked?: string;
+  /** False adds “We haven’t tested …”. */
+  tested?: boolean;
 };
 
 /** Results that compare products live here once. Every guide reads them. */
@@ -100,7 +120,7 @@ export type OriginalGuide = {
   /** What the original costs and what its plan includes. */
   plans: string;
   /** Good options outside this Store: name, link, who it suits. */
-  choices: [name: string, href: string, fit: string][];
+  choices: OutsideChoice[];
   /** Label for links to the alternatives page. */
   guideLink: string;
   performance?: PerformanceText & { summary: string };
@@ -127,9 +147,11 @@ export type GuideSlide = {
   src: string;
   alt: string;
   /** Only what the picture can’t show, such as made-up data or a modded build. */
-  caption?: string;
+  caption?: string | undefined;
   source?: string;
   credit?: Credit;
+  /** Everyone behind a picture that several people made, shown under it. */
+  credits?: Inline[];
   /** Pixel size, for close-ups that aren’t 8:5. */
   width?: number;
   height?: number;
@@ -137,13 +159,20 @@ export type GuideSlide = {
   clip?: StudyClip;
 };
 
-/** How each app did with the same test files. */
+/** A plain cell, or a result with its icon. */
+export type FileCell = string | number | { status: Status; text: string };
+
+/** How each app did with the same test files, or what happens to each kind of file. */
 export type FileResults = {
+  /** Heads the first column when the rows are files instead of apps. */
+  rowLabel?: string;
+  /** What to take away, in one sentence above the table. */
+  takeaway?: string;
   columns: string[];
   /** The column that sets the grade, counting from 0. It stands out. */
   graded?: number;
   /** An app has a cell for every column, or one note across the whole row. */
-  rows: { app: string; cells?: (string | number)[]; note?: string }[];
+  rows: { app: string; cells?: FileCell[]; note?: string }[];
   caption?: string;
 };
 
@@ -211,6 +240,7 @@ export type AppGuide = {
   feedback?: string;
   /** More paragraphs for How we grade. */
   method?: Inline[][];
+  credits?: Credit[];
   /** What the monthly changes mean. Shows them as bars. */
   activity?: string;
   /** The original this review leads with. */

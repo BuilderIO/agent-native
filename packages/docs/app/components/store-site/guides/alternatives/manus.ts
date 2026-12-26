@@ -3,9 +3,17 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
+  credits: [
+    {
+      text: "Hermes Agent pictures: The suppliers are made up, and a file in the folder described the summary we wanted. We made up this routine and never ran it.",
+    },
+    {
+      text: "OpenClaw pictures: This is OpenClaw’s own example.",
+    },
+  ],
   lead: "Manus says it can keep working on a research job in the cloud while your laptop is closed. **Hermes Agent** and **OpenClaw** run on a computer you choose, so you decide which machine stays on.",
   overview:
-    "**Manus shows how to edit slides** before downloading a presentation. **Hermes Agent’s guide covers schedules, chat apps and skills** in the version you install yourself, and **OpenClaw’s guide explains how to schedule recurring work** on a computer you manage. The published version of Hermes Agent already includes schedules and chat apps. The Agent-Native version of OpenClaw leaves out schedules and chat apps.",
+    "Manus is the hosted option: it works in a cloud browser, you can watch or take over, and you can edit its slides before you download them. Hermes Agent and OpenClaw run on a computer you choose, so anything they do on a schedule only happens while that machine is on. What differs day to day is who keeps the machine running, who pays for the model, and how much setup you take on yourself.",
   original: {
     intro:
       "Manus is a hosted assistant. Its guide shows it planning a job and working through it on a cloud computer.",
@@ -33,8 +41,7 @@ export const manusAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro:
-        "Manus’s guide shows how to watch its browser as it gathers material for a report. You can also leave and come back for the result.",
+      intro: "",
       good: [
         "**You can edit the numbers behind a chart.** Manus says the PowerPoint mode it introduced in beta keeps chart data in the slide deck.",
         "**You can step in when it gets stuck.** Manus says you can take over its browser if a site asks for a code or a human check.",
@@ -52,6 +59,12 @@ export const manusAlternatives: AlternativesGuide = {
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45302092",
         },
+        {
+          kind: "bad",
+          text: "Of course Manus has a wrapper around this w some token system, but it ends up being expensive",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=49260781",
+        },
       ],
       link: ["Visit Manus", "https://manus.im/"],
       questions: [
@@ -64,7 +77,7 @@ export const manusAlternatives: AlternativesGuide = {
         },
         {
           q: "Can you edit slides made by Manus in PowerPoint?",
-          a: "Yes. Pick PowerPoint when you start the slides, and the charts keep their data, so you can change a number and the chart follows. Manus called this mode a beta when it announced it, so check the file before you present.",
+          a: "Manus says decks made in PowerPoint mode keep the data behind charts. You can change a number in PowerPoint and the chart updates. Manus introduced this mode in beta, so check the deck before you present.",
           sources: [
             [
               "Manus on PowerPoint files",
@@ -98,7 +111,7 @@ export const manusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Hermes Agent’s guide shows how to connect it to chat apps and put work on a schedule. It can also use a managed copy of your real browser profile, logins included, if you opt in. On the computer where it runs, it can run commands and edit files.",
+          "Hermes Agent can run commands and edit files on the computer where it runs. Its guide says it can also use a copy of your browser profile, including logins, if you opt in.",
         good: [
           "**You can run a model on your own computer.** Its makers say Hermes Agent can run open models entirely on your machine, with no account to open and no key to pay for. You can also switch to a hosted provider whenever you want.",
           "**You can ask from chat apps, on a schedule.** Its makers say you can chat with Hermes Agent from Telegram, Discord, Slack, WhatsApp, Signal or email, and schedule tasks to run automatically and deliver results back to those chats.",
@@ -106,8 +119,8 @@ export const manusAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**There is no visual slide editor like Manus’s.** Its makers’ slides skill produces a PowerPoint file on disk for you to deliver, rather than editing slides on screen in the app. You finish the deck in PowerPoint.",
-          "**Paid models charge by use.** Its makers say you need at least one provider configured. The app offered us a free model during setup in December 2026. A paid one charges for each job, including scheduled runs and helper agents, so a long job can cost a lot. A model on your own computer costs nothing after the download.",
-          "**A sleeping laptop stops it.** Its makers say it runs anywhere, not just your laptop, and can run on a small server. Put it on a machine that stays on if work must carry on while your laptop is closed.",
+          "**Helpers can add to your bill.** On a pay-as-you-go model, scheduled runs and each helper’s work count toward your usage. A model running on your computer has no per-request fee.",
+          "**A sleeping laptop stops it, schedules included.** A job set for 8:00 only runs if the computer is awake at 8:00. Put Hermes Agent on a machine that stays on if timed work matters.",
         ],
         questions: [
           {
@@ -122,7 +135,7 @@ export const manusAlternatives: AlternativesGuide = {
           },
           {
             q: "Does Hermes Agent cost money?",
-            a: "The app is open source and free. During setup in December 2026 it offered us a free model without an account. Other hosted models usually cost money by use, or you can run a model on your own computer for nothing after the download. Long jobs, scheduled runs and helper agents all use the model too, so start with a small job and a cheap or local model, and check the provider’s bill. Its makers also offer one subscription that bundles several providers, but it is optional and you can bring your own keys instead.",
+            a: "The app is open source and free, and you can run a model on your own computer for nothing after the download, with no account. Hosted models usually cost money by use. Long jobs, scheduled runs and helper agents all use the model too, so start with a small job on a cheap or local model and check the provider’s bill before you schedule anything. Its makers also offer one subscription that bundles several providers; it is optional, and you can bring your own keys instead.",
             sources: [
               [
                 "Hermes Agent on models and providers",
@@ -176,7 +189,7 @@ export const manusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "OpenClaw’s guide shows how to connect the full version to WhatsApp or Telegram and set permissions for each conversation.",
+          "The phone and scheduled tasks below require the full version of OpenClaw. The Agent-Native edition leaves out chat apps and schedules.",
         good: [
           "**You can ask from your phone.** One person used OpenClaw to post a daily itinerary in a WhatsApp group on a trip.",
           "**You can edit its memory.** One user keeps OpenClaw’s notes in files they can read, change and track over time.",
@@ -240,6 +253,43 @@ export const manusAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can you bring your setup and slides with you?",
+    table: {
+      takeaway:
+        "Keep your own copies, and put self-run assistants on a machine that stays on.",
+      columns: [
+        "OpenClaw setup",
+        "Runs while your laptop is closed",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "Hermes Agent",
+          cells: [
+            { status: "partial", text: "Imports with a preview (makers say)" },
+            { status: "partial", text: "Only on a machine that stays on" },
+            "Keys and bot tokens only come over if you choose. Schedules and chat jobs stop when the host sleeps.",
+          ],
+        },
+        {
+          app: "OpenClaw",
+          cells: [
+            "Its own setup",
+            { status: "partial", text: "Only on a machine that stays on" },
+            "The full version connects to chat apps and schedules; the Agent-Native version leaves those out.",
+          ],
+        },
+      ],
+      caption:
+        "These assistants work on tasks, so there’s no shared project file to edit and send back. Manus says slides made in PowerPoint mode keep their chart data. It called that mode a beta, so check the file before you present.",
+    },
+    body: "**Start with a small job on a cheap or local model** and check the provider’s bill before you schedule anything.",
+    evidence: {
+      label: "Hermes Agent on importing other agents",
+      href: "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/apps/docs/content/en/user-guide/import-from-other-agents.md",
     },
   },
   outside: [

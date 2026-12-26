@@ -32,8 +32,15 @@ import {
   publicHost,
   unlistedHosts,
 } from "./store-mod-hosts";
+import { modsInOrder } from "./store-mod-order";
 import { modName, modSummary } from "./store-mods-copy";
-import { isReleasedMod, mods, modsForApp, type Mod } from "./store-mods-data";
+import {
+  isReleasedMod,
+  mods,
+  modsForApp,
+  modVideo,
+  type Mod,
+} from "./store-mods-data";
 import { reviewLinkLabel } from "./store-review-data";
 import type { useStorePath } from "./store-site-flag";
 
@@ -126,6 +133,8 @@ function modMarkdown(
   const sibling = sister && storeApps.find((entry) => entry.id === sister.app);
   const summaries: Partial<Record<Mod["id"], string>> =
     messages.store.modSummaries;
+  // A clip that plays alone takes the place of the older pictures here too.
+  const still = modVideo(mod)?.alone;
   const alt =
     "id" in detail ? detail.alt : messages.store.modImages[detail.key].after;
   return [
@@ -177,20 +186,27 @@ function modMarkdown(
           "",
         ]
       : []),
-    ...("id" in detail && detail.before
-      ? [`![${detail.before.alt}](${detail.before.screenshot})`, ""]
-      : []),
-    ...(!("id" in detail)
+    ...(still
       ? [
-          `![${messages.store.modImages[detail.key].before}](${detail.before})`,
-          "",
+          `![${locale === "en-US" ? still.alt : name}](${still.poster})` +
+            creditText(still.poster.split("?")[0] ?? ""),
         ]
-      : []),
-    `![${alt}](${detail.screenshot})` +
-      creditText(detail.screenshot.split("?")[0] ?? ""),
-    ...("id" in detail && detail.secondary
-      ? ["", `![${detail.secondary.alt}](${detail.secondary.screenshot})`]
-      : []),
+      : [
+          ...("id" in detail && detail.before
+            ? [`![${detail.before.alt}](${detail.before.screenshot})`, ""]
+            : []),
+          ...(!("id" in detail)
+            ? [
+                `![${messages.store.modImages[detail.key].before}](${detail.before})`,
+                "",
+              ]
+            : []),
+          `![${alt}](${detail.screenshot})` +
+            creditText(detail.screenshot.split("?")[0] ?? ""),
+          ...("id" in detail && detail.secondary
+            ? ["", `![${detail.secondary.alt}](${detail.secondary.screenshot})`]
+            : []),
+        ]),
     ...("id" in detail && detail.discussion
       ? ["", `[${detail.discussion.label}](${detail.discussion.url})`]
       : []),
@@ -340,7 +356,12 @@ export function buildStorePages(storeFlag: string | undefined) {
             ]
           : []),
         ...(related.length
-          ? ["## " + enUS.guides.mods, "", ...related.map(modBullet), ""]
+          ? [
+              "## " + enUS.guides.mods,
+              "",
+              ...modsInOrder(related).map(modBullet),
+              "",
+            ]
           : []),
         ...relatedGuides.map(
           (guide) =>
