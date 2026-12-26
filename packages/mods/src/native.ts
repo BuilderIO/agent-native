@@ -67,6 +67,14 @@ export function checkCodeProduct(cwd: string, prepare = false) {
   );
 }
 
+/** VS Code's product.json as the launcher writes it. */
+export const brandedProduct = (original: string) =>
+  JSON.stringify({ ...JSON.parse(original), ...codeIdentity }, null, 2) + "\n";
+
+/** My Editor is kept outside its launch copy, which must then keep its branded source. */
+export const zedBuild = (common: string, commit: string) =>
+  join(common, "agent-native", "zed", "built", commit);
+
 class Stopped extends Failure {}
 
 function buildStep(
@@ -392,7 +400,7 @@ const myEditorLogo = `<svg width="96" height="96" viewBox="0 0 96 96" fill="none
 
 // Only the detached launch checkout gets a new identity, so My Editor never shares
 // a name, bundle ID, data folder or keychain entry with the person's own Zed.
-function zedChanges(data: string) {
+function checkZedProduct(cwd: string, data: string, prepare: boolean) {
   const changes: [string, string, string][] = [
     // Zed checks at compile time that this matches the program's file name.
     [
@@ -453,29 +461,7 @@ function zedChanges(data: string) {
       '"Welcome back to My Editor"',
     ],
   ];
-  return changes;
-}
-
-/** The launcher's version of a VS Code or Zed file, or undefined for a file it never edits. */
-export function brandedNative(common: string, file: string, original: string) {
-  if (file === "product.json")
-    return (
-      JSON.stringify({ ...JSON.parse(original), ...codeIdentity }, null, 2) +
-      "\n"
-    );
-  if (file === "assets/images/zed_logo.svg") return myEditorLogo;
-  const edits = zedChanges(join(common, "agent-native", "zed", "data")).filter(
-    ([name]) => "crates/" + name === file,
-  );
-  if (!edits.length) return undefined;
-  return edits.reduce(
-    (text, [, stock, branded]) => text.replace(stock, () => branded),
-    original,
-  );
-}
-
-function checkZedProduct(cwd: string, data: string, prepare: boolean) {
-  for (const [file, stock, branded] of zedChanges(data)) {
+  for (const [file, stock, branded] of changes) {
     const path = join(cwd, "crates", file);
     check(realpathSync(path) === path, "Redirected My Editor source file");
     const text = read(path);
@@ -593,7 +579,7 @@ function zedLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
   const home = join(profile, "home");
   const data = join(profile, "data");
   const target = join(profile, "target");
-  const app = join(profile, "built", basename(cwd), "My Editor.app");
+  const app = join(zedBuild(common, basename(cwd)), "My Editor.app");
   const bundle = join(app, "Contents");
   const executable = join(bundle, "MacOS/my-editor");
   const info = join(bundle, "Info.plist");

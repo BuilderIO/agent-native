@@ -20,7 +20,9 @@ import { hostname, tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
+import { withLease } from "../src/runtime.ts";
 import {
+  describeCopies,
   openPaths,
   processTable,
   runningPrograms,
@@ -291,7 +293,9 @@ test("a missing, linked or distant Trash keeps the copy", posix, (t) => {
   symlinkSync(f.trash.files, join(f.home, "linked-files"));
   for (const files of ["linked/files", "linked-files"])
     assertKept(f, path, /is a link/, { trash: { files: join(f.home, files) } });
-  assertKept(f, path, /belongs to someone else/, { trash: { files: "/usr" } });
+  const owner = t.mock.method(process, "getuid", () => -5);
+  assertKept(f, path, /belongs to someone else/);
+  owner.mock.restore();
   const { dev } = lstatSync(f.home);
   if (!existsSync("/dev/shm") || lstatSync("/dev/shm").dev === dev) return;
   const other = realpathSync(mkdtempSync("/dev/shm/an-mods-trash-"));
@@ -345,6 +349,15 @@ test("changed, extra and hidden files keep the copy", posix, (t) => {
   writeFileSync(join(path, "diary/today"), "mine\n");
   assertKept(f, path, /changed or extra file, diary/);
   rmSync(join(path, "diary"), { recursive: true });
+  // A committed .gitignore marks build output. A private rule for this checkout does not.
+  const exclude = join(f.repo, ".git/info/exclude");
+  const rules = readFileSync(exclude);
+  writeFileSync(exclude, "journal/\ntarget/\n");
+  mkdirSync(join(path, "journal"));
+  writeFileSync(join(path, "journal/today"), "mine\n");
+  assertKept(f, path, /private Git rule hides files/);
+  rmSync(join(path, "journal"), { recursive: true });
+  writeFileSync(exclude, rules);
   f.git("-C", path, "update-index", "--assume-unchanged", "item.txt");
   writeFileSync(item, "mine\n");
   assertKept(f, path, /told to ignore changes/);
@@ -399,6 +412,31 @@ test("a running app keeps its copy", posix, async (t) => {
   assertKept(f, path, /can't tell/, { programs: () => undefined });
 });
 
+test(
+  "a program that only has a file of the copy open keeps it",
+  posix,
+  async (t) => {
+    const f = setup(t);
+    const path = f.open();
+    // The name comes over stdin, so it is not in the command either.
+    const script =
+      "let s='';process.stdin.on('data',(d)=>{s+=d;if(!s.endsWith('\\n'))return;" +
+      "require('fs').openSync(s.trim());console.log(1)});setInterval(()=>{},1e3)";
+    const app = spawn(process.execPath, ["-e", script], {
+      cwd: f.home,
+      stdio: ["pipe", "pipe", "ignore"],
+    });
+    t.after(() => app.kill());
+    app.stdin.write(join(path, "target/release/app") + "\n");
+    await once(app.stdout, "data");
+    assertKept(f, path, /a running program uses it|can't tell/, {
+      programs: runningPrograms,
+    });
+    const programs = runningPrograms();
+    if (programs) assert.equal(programs.includes(f.commit), true);
+  },
+);
+
 test("an app that starts during the move gets its copy back", posix, (t) => {
   const f = setup(t);
   const path = f.open();
@@ -423,9 +461,106 @@ test("an app that starts during the move gets its copy back", posix, (t) => {
     return f.commit;
   };
   const trashed = join(f.trash.files, f.commit);
-  assert.deepEqual(f.tidy({ programs }), [{ path, trashed }]);
+  const results = f.tidy({ programs });
+  assert.deepEqual(results, [
+    { path, trashed, needed: "a running program uses it" },
+  ]);
+  const message = describeCopies([{ path: "/a", trashed: "/b" }, ...results]);
+  assert.match(message, /Don't empty the Trash yet\./);
+  assert.match(message, /a running program uses it/);
+  assert.equal(message.includes("It is now at " + trashed), true);
+  assert.doesNotMatch(message, /space comes back/);
+  assert.doesNotMatch(describeCopies(results), /unused/);
   assert.equal(readFileSync(join(path, "new"), "utf8"), "theirs");
   assert.equal(existsSync(join(f.trash.info, f.commit + ".trashinfo")), true);
+});
+
+test("a copy that is back is never reported as trashed", posix, (t) => {
+  if (process.getuid() === 0) return t.skip("root ignores folder permissions");
+  const f = setup(t);
+  const path = f.open();
+  let calls = 0;
+  const programs = () => {
+    if (!calls++) return "";
+    chmodSync(f.trash.info, 0o500);
+    return f.commit;
+  };
+  const results = f.tidy({ programs });
+  chmodSync(f.trash.info, 0o700);
+  assert.deepEqual(results, [{ path, kept: "a running program uses it" }]);
+  assert.equal(existsSync(path), true);
+  assert.deepEqual(readdirSync(f.trash.files), []);
+});
+
+test("an app that is opened during the move gets its copy back", posix, (t) => {
+  const f = setup(t);
+  const path = f.open();
+  const marker = join(f.repo, ".git/agent-native/launch-open", f.commit + ".1");
+  let calls = 0;
+  const programs = () => {
+    if (calls++)
+      writeFileSync(
+        marker,
+        JSON.stringify({ pid: process.pid, host: hostname() }),
+      );
+    return "";
+  };
+  assertKept(f, path, /being opened/, { programs });
+  assert.equal(calls, 2);
+});
+
+test("a copy whose app is kept elsewhere stays and opens again", posix, (t) => {
+  const f = setup(t);
+  const path = f.open();
+  const built = join(f.repo, ".git/agent-native/zed/built", f.commit);
+  mkdirSync(built, { recursive: true });
+  assertKept(f, path, /My Editor was built from it/);
+  assert.equal(f.open(), path);
+  rmSync(built, { recursive: true });
+  assert.equal("trashed" in f.tidy()[0], true);
+});
+
+test("a lease that a restart left behind blocks nothing", posix, (t) => {
+  const f = setup(t);
+  const lease = join(f.repo, ".git/agent-native/writer");
+  const owner = join(lease, "owner");
+  let id = "11111111-1111-4111-8111-111111111111";
+  // This process ID is running, as a reused one would be.
+  const leave = (boot, time, pid = process.pid) => {
+    mkdirSync(lease, { recursive: true });
+    const data = { id, pid, host: hostname(), boot };
+    writeFileSync(owner, JSON.stringify(data));
+    utimesSync(owner, time, time);
+  };
+  const other = "22222222-2222-4222-8222-222222222222";
+  const boot = withLease(join(f.repo, ".git"), (_, directory) =>
+    JSON.parse(readFileSync(join(directory, "owner"), "utf8")),
+  ).boot;
+  // Opening needs no lease, whoever holds it.
+  leave(boot, new Date());
+  const path = f.open();
+  assert.equal(JSON.parse(readFileSync(owner, "utf8")).id, id);
+  const { pid: ended } = spawnSync(process.execPath, ["-e", ""]);
+  // This start, or another machine with this name, may still be running.
+  for (const [value, time, pid] of [
+    [boot, new Date(0)],
+    [other, new Date()],
+    [other, new Date(), ended],
+    ["unknown", new Date(0)],
+  ]) {
+    leave(value, time, pid);
+    assertKept(f, path, /Repository is busy/);
+    assert.equal(JSON.parse(readFileSync(owner, "utf8")).id, id);
+  }
+  leave(other, new Date(0));
+  assert.equal("trashed" in f.tidy()[0], true);
+  assert.equal(existsSync(lease), false);
+  id = other;
+  leave(boot, new Date(), ended);
+  assert.equal(
+    withLease(join(f.repo, ".git"), () => true),
+    true,
+  );
 });
 
 test("a move is reported even if ending the lease fails", posix, (t) => {
@@ -466,6 +601,12 @@ test("a process that lsof can't fully read means not certain", () => {
   const good = "p60\nfcwd\nn/copy\nftxt\nn/bin/app\n";
   const running = () => true;
   assert.deepEqual(openPaths(good, [60], running), ["/copy", "/bin/app"]);
+  assert.deepEqual(openPaths(good + "f7\nn/copy/file\nf8\nn*:80\n", [60]), [
+    "/copy",
+    "/bin/app",
+    "/copy/file",
+    "*:80",
+  ]);
   assert.equal(openPaths(good, [60, 61], running), undefined);
   assert.notEqual(
     openPaths(good, [60, 61], (pid) => pid !== 61),
@@ -476,6 +617,7 @@ test("a process that lsof can't fully read means not certain", () => {
     "p61\nfcwd\nn/ (readlink: Permission denied)\nftxt\nn/bin/app\n",
     "p61\nfcwd\nnunknown\nftxt\nn/bin/app\n",
     "p61\nf3\nn/file\n",
+    "f3\nn/file (stat: Permission denied)\n",
     "what\n",
   ])
     assert.equal(openPaths(good + extra, [60], running), undefined, extra);

@@ -4,6 +4,7 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
+  readFileSync,
   readdirSync,
   readlinkSync,
   realpathSync,
@@ -18,7 +19,7 @@ import { homedir, hostname } from "node:os";
 import { basename, isAbsolute, join } from "node:path";
 
 import { brandedFigCraft } from "./figcraft.ts";
-import { brandedNative } from "./native.ts";
+import { brandedProduct, zedBuild } from "./native.ts";
 import {
   check,
   command,
@@ -48,16 +49,16 @@ function identity(path: string) {
 export function launchCopy(root: string, commit: string) {
   const { common } = rootOf(root);
   const cwd = join(launchFolder(common), commit);
-  withLease(common, () => {
-    // Tells a removal that this process is still building or opening the copy.
-    const open = join(openFolder(common), commit + "." + randomUUID());
-    save(open, { pid: process.pid, host: hostname() });
-    process.once("exit", () => rmSync(open, { force: true }));
-    if (existsSync(cwd)) return;
+  // Tells a cleanup that this process is building or opening the copy. The cleanup looks for it just
+  // before and just after a move, so opening an app never has to wait for the repository's lease.
+  const open = join(openFolder(common), commit + "." + randomUUID());
+  save(open, { pid: process.pid, host: hostname() });
+  process.once("exit", () => rmSync(open, { force: true }));
+  if (!existsSync(cwd)) {
     // Git still lists a copy that was moved to the Trash. --force replaces only a missing one.
     git(root, ["worktree", "add", "--force", "--detach", cwd, commit]);
     save(recordFile(common, commit), { path: cwd, identity: identity(cwd) });
-  });
+  }
   check(
     realpathSync(cwd) === cwd &&
       rootOf(cwd).common === common &&
@@ -114,7 +115,7 @@ export function processTable(text: string, self: number, uid: number) {
 const lsofError =
   /\s\((?:readlink|l?stat|unknown|permission denied|operation not permitted|no such file|revoked|error)/i;
 
-/** Read `lsof -d cwd,txt -F pn`. Every process must show a folder and a program, or have ended. */
+/** Read `lsof -F pn`. Every process must show a folder and a program, or have ended. */
 export function openPaths(
   text: string,
   pids: number[],
@@ -132,10 +133,12 @@ export function openPaths(
     } else if (line[0] === "f") kind = value;
     else if (line[0] === "n") {
       const seen = found.get(pid);
-      if (!seen || (kind !== "cwd" && kind !== "txt")) return undefined;
+      if (!seen) return undefined;
       // lsof puts the reason it could not read a path where the path belongs.
-      if (!value.startsWith("/") || lsofError.test(value)) seen.bad++;
-      else seen[kind]++;
+      const needed = kind === "cwd" || kind === "txt" ? kind : undefined;
+      if (lsofError.test(value) || (needed && !value.startsWith("/")))
+        seen.bad++;
+      else if (needed) seen[needed]++;
       paths.push(value);
     } else if (line) return undefined;
   }
@@ -144,8 +147,8 @@ export function openPaths(
   return paths;
 }
 
-/** Everything this user's programs run, as text to search. Undefined means it is not certain. */
-export function runningPrograms(): string | undefined {
+/** Every path that this user's programs run or have open, as text to search. Undefined means it is not certain. */
+function programsNow(): string | undefined {
   const run = (program: string, args: string[]) => {
     const result = spawnSync(program, args, {
       encoding: "utf8",
@@ -164,7 +167,7 @@ export function runningPrograms(): string | undefined {
   const commands = run(ps, ["-A", "-ww", "-o", "args="]);
   if (!pids || !commands) return;
   if (process.platform === "darwin") {
-    const flags = ["-nP", "-a", "-u", String(uid), "-d", "cwd,txt", "-F", "pn"];
+    const flags = ["-nP", "-a", "-u", String(uid), "-F", "pn"];
     const list = run("/usr/sbin/lsof", flags);
     const paths = list && openPaths(list, pids);
     return paths ? [commands, ...paths].join("\n") : undefined;
@@ -172,14 +175,26 @@ export function runningPrograms(): string | undefined {
   const paths: string[] = [];
   for (const pid of pids)
     try {
-      for (const link of ["cwd", "exe"])
-        paths.push(readlinkSync("/proc/" + pid + "/" + link));
+      const at = "/proc/" + pid + "/";
+      paths.push(readlinkSync(at + "cwd"), readlinkSync(at + "exe"));
+      paths.push(readFileSync(at + "maps", "utf8"));
+      for (const fd of readdirSync(at + "fd"))
+        try {
+          paths.push(readlinkSync(at + "fd/" + fd));
+        } catch (error) {
+          // The file was closed since the folder was read.
+          if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+        }
     } catch {
       // coercion-ok: a process that cannot be read may use the copy, unless it has ended
       if (alive(pid)) return;
     }
   return [commands, ...paths].join("\n");
 }
+
+// A process that is just ending makes a list unclear for a moment. Only a fully clear list counts.
+export const runningPrograms = () =>
+  programsNow() ?? programsNow() ?? programsNow();
 
 export interface Trash {
   /** Where trashed files go. */
@@ -258,20 +273,19 @@ function reserve(trash: Trash, from: string) {
 }
 
 // Why a copy is not simply what Git and the launcher put there, or undefined if it is.
-function changed(cwd: string, common: string) {
-  const run = (...args: string[]) =>
-    git(cwd, ["-c", "core.fsmonitor=false", ...args]);
+function changed(cwd: string) {
+  const run = (args: string[], input?: string) => {
+    const rules = ["core.fsmonitor=false", "core.excludesFile=/dev/null"];
+    return git(cwd, [...rules.flatMap((rule) => ["-c", rule]), ...args], input);
+  };
   // Git skips files with these marks, so a change in one would not show below.
   if (
-    run("ls-files", "-v", "-z")
+    run(["ls-files", "-v", "-z"])
       .split("\0")
       .some((f) => f && !f.startsWith("H "))
   )
     return "Git was told to ignore changes in it";
-  // Only the app's own ignore rules count. A folder they ignore is build output.
-  const status = run(
-    "-c",
-    "core.excludesFile=/dev/null",
+  const status = run([
     "status",
     "--porcelain",
     "-z",
@@ -279,21 +293,39 @@ function changed(cwd: string, common: string) {
     "--untracked-files=all",
     "--ignored=matching",
     "--ignore-submodules=none",
-  );
+  ]);
+  const ignored: string[] = [];
   for (const entry of status.split("\0")) {
-    if (!entry || (entry.startsWith("!! ") && entry.endsWith("/"))) continue;
+    if (!entry) continue;
     const file = entry.slice(3);
+    if (entry.startsWith("!! ") && file.endsWith("/")) {
+      ignored.push(file);
+      continue;
+    }
     if (entry.startsWith(" M ")) {
       const original = command(cwd, "git", ["show", "HEAD:" + file]);
       const path = join(cwd, file);
       const branded =
-        brandedFigCraft(file, original) ??
-        brandedNative(common, file, original);
+        file === "product.json"
+          ? brandedProduct(original)
+          : brandedFigCraft(file, original);
       if (branded === read(path) && !(lstatSync(path).mode & 0o111)) continue;
     }
     return "it has a changed or extra file, " + file;
   }
-  return undefined;
+  if (!ignored.length) return undefined;
+  // A folder is build output only if the app's own .gitignore says so. Any .gitignore that is not
+  // committed and unchanged was refused above, which leaves private rules such as .git/info/exclude.
+  const rules = run(
+    ["check-ignore", "-v", "-z", "--stdin"],
+    ignored.join("\0") + "\0",
+  ).split("\0");
+  const own = ignored.every(
+    (folder, n) =>
+      basename(rules[n * 4] ?? "") === ".gitignore" &&
+      rules[n * 4 + 3] === folder,
+  );
+  return own ? undefined : "a private Git rule hides files in it";
 }
 
 export interface CopyOptions {
@@ -304,7 +336,7 @@ export interface CopyOptions {
 }
 
 type Outcome =
-  | { path: string; trashed: string }
+  | { path: string; trashed: string; needed?: string }
   | { path: string; kept: string };
 
 function trashCopy(
@@ -329,7 +361,8 @@ function trashCopy(
   const used = () => {
     const text = programs();
     if (text === undefined) return "an-mod can't tell whether it is in use";
-    return text.includes(commit) ? "a running program uses it" : undefined;
+    if (text.includes(commit)) return "a running program uses it";
+    return opening(common, commit) ? "it is being opened" : undefined;
   };
 
   if (!trash) return keep("this system has no Trash that an-mod can use");
@@ -354,8 +387,10 @@ function trashCopy(
   )
     return keep("Git no longer lists it as an unlocked copy of this version");
 
-  if (opening(common, commit)) return keep("it is being opened");
-  const problem = changed(path, common) ?? used() ?? trashProblem(trash, dev);
+  if (lstatSync(zedBuild(common, commit), { throwIfNoEntry: false }))
+    return keep("My Editor was built from it and still needs it");
+  // Whether it is in use comes last, right before the move.
+  const problem = changed(path) ?? trashProblem(trash, dev) ?? used();
   if (problem) return keep(problem);
 
   const admin = git(path, ["rev-parse", "--absolute-git-dir"]);
@@ -384,11 +419,16 @@ function trashCopy(
   if (doubt) {
     try {
       renameSync(to, path);
-      cancel();
-      return keep(doubt);
     } catch {
-      // coercion-ok: its old place is taken, so report where the copy really is
+      // coercion-ok: its old place is taken, so say where the copy is and why it is needed
+      return { path, trashed: to, needed: doubt };
     }
+    try {
+      cancel();
+    } catch {
+      // coercion-ok: the copy is back, and only an empty note stays in the Trash
+    }
+    return keep(doubt);
   }
   try {
     // Git forgets a missing copy three months after this date. Count from today.
@@ -420,23 +460,36 @@ export function trashUnusedCopies(root: string, options: CopyOptions) {
   return results;
 }
 
+export function describeCopies(results: Outcome[]) {
+  const lines = results.map((result) => {
+    if ("kept" in result)
+      return "Kept the build copy at " + result.path + ": " + result.kept + ".";
+    const { path, trashed, needed } = result;
+    return needed
+      ? "Don't empty the Trash yet. The build copy from " +
+          path +
+          " may still be needed (" +
+          needed +
+          ") and could not be put back. It is now at " +
+          trashed +
+          "."
+      : "Moved an unused build copy to the Trash. To put it back, move " +
+          trashed +
+          " to " +
+          path +
+          ".";
+  });
+  const moved = results.filter((result) => "trashed" in result);
+  if (moved.length && !moved.some((result) => result.needed))
+    lines.push("The space comes back when you empty the Trash.");
+  return lines.map((line) => line + " ").join("");
+}
+
 /** Clean up after the last mod is removed, and say what happened to each copy. */
 export function tidyCopies(root: string, current: string) {
   try {
-    const results = trashUnusedCopies(root, { current, trash: userTrash() });
-    const moved = results.some((result) => "trashed" in result);
-    return results
-      .map((result) =>
-        "trashed" in result
-          ? "Moved an unused build copy to the Trash. To put it back, move " +
-            result.trashed +
-            " to " +
-            result.path +
-            ". "
-          : "Kept the build copy at " + result.path + ": " + result.kept + ". ",
-      )
-      .concat(moved ? "The space comes back when you empty the Trash. " : "")
-      .join("");
+    const trash = userTrash();
+    return describeCopies(trashUnusedCopies(root, { current, trash }));
   } catch (error) {
     // coercion-ok: the mod is already removed, so a failed cleanup is only reported
     return "Unused build copies were not checked: " + String(error) + ". ";

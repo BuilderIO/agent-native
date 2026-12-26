@@ -26,6 +26,7 @@ import { liveComponentCommand, shortcut } from "../src/apps.ts";
 import { catalogData, listing } from "../src/catalog.ts";
 import { hasPrivateText, paths, remoteLocation } from "../src/packages.ts";
 import { hash, withLease, rootOf } from "../src/runtime.ts";
+import { trashUnusedCopies } from "../src/unused-copies.ts";
 import { job } from "../src/updates.ts";
 const cli = resolve("src/cli.ts");
 const git = (cwd, ...args) =>
@@ -3192,6 +3193,25 @@ chmod +x "$out/my-editor"`,
     readFileSync(join(home, "builds"), "utf8").trim().split("\n").length,
     1,
   );
+  // Leaving a version keeps its copy, because the app built from it opens with it again.
+  const gitApp = (...args) =>
+    execFileSync("git", args, { cwd: app.root, env, encoding: "utf8" }).trim();
+  gitApp("commit", "-q", "--allow-empty", "-m", "Modded");
+  const modded = gitApp("rev-parse", "HEAD");
+  const copy = call(args).cwd;
+  assert.equal(basename(copy), modded);
+  gitApp("reset", "-q", "--hard", "HEAD~1");
+  const trash = { files: join(home, "trash") };
+  mkdirSync(trash.files);
+  const [left] = trashUnusedCopies(app.root, {
+    current: basename(cwd),
+    trash,
+    programs: () => "",
+  });
+  gitApp("reset", "-q", "--hard", modded);
+  assert.equal(call(args).cwd, copy);
+  assert.match(left.kept, /My Editor was built from it/);
+  gitApp("reset", "-q", "--hard", "HEAD~1");
   const info = join(
     profile,
     "built",
