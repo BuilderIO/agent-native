@@ -12,13 +12,13 @@ export const opendaw: AppGuide = {
   description:
     "openDAW is a free browser music studio with built-in instruments and clip launching, without VST plug-in support or multi-take vocal comping.",
   edition: "Agent-Native version · openDAW Studio, build 8984bf5",
-  choice: "A free music studio that opens in your browser",
+  choice: "A free music studio for building beats and arranging tracks",
   reason:
     "openDAW lets you build beats and full arrangements with its own instruments, for free. It can’t load the VST plug-ins you already own.",
   slides: [],
   verdict: {
     intro:
-      "openDAW is a free browser-based music studio with built-in instruments and clip launching across Mac, Windows and Linux. Unlike Ableton Live, it can’t load VST plug-ins, and **the Agent-Native edition blocks microphone and MIDI keyboard input** while keeping its own copy of your projects.",
+      "openDAW lets you build a song from short clips and play them with its built-in instruments. Unlike Ableton Live, it can’t load VST plug-ins, and **the Agent-Native edition blocks microphone and MIDI keyboard input** while keeping its own copy of your projects.",
     good: [
       "**Built-in instruments are free.** Drums, synths and effects come included with no extra installs or licenses.",
       "**Runs across Mac, Windows and Linux in the browser.** Everyone can use the same studio regardless of OS, and the website exports portable project bundles (.odb).",

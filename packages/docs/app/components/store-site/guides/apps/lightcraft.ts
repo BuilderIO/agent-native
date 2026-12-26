@@ -16,8 +16,7 @@ export const lightcraft: AppGuide = {
     "LightCraft is a free editor for photographers who sort and develop a shoot on one computer. Check RAW color and export a few photos before moving a job over.",
   edition:
     "December 2026 · We tried versions 0.22.0 and 0.23.0 of the web edition and the Mac app.",
-  choice:
-    "A free, open-source Lightroom alternative for Mac, Windows and Linux",
+  choice: "A free, open-source alternative to Lightroom",
   reason:
     "LightCraft works much like Lightroom, keeps your photos on your own computer and costs nothing. Its makers say it estimates RAW color for many cameras, so your photos may not match Lightroom’s.",
   window: {

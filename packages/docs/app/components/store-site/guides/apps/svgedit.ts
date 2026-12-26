@@ -11,9 +11,9 @@ export const svgedit: AppGuide = {
   intro:
     "If you use Illustrator to fix the occasional website icon, you’ll recognize the selection tools and color palette. SVG-Edit also lets you edit the markup a developer will use.",
   description:
-    "SVG-Edit is a small, free SVG editor in your browser for quick repairs to an icon or logo. New artwork, .ai files and print are where bigger editors differ.",
+    "SVG-Edit makes quick work of changing an icon or logo. See where it falls short for original illustrations, Illustrator files and print.",
   edition: "Tested December 2026 · SVG-Edit 7.5.0",
-  choice: "A small, free SVG editor that runs in your browser",
+  choice: "A free SVG editor for quick changes to icons and logos",
   reason:
     "Open an icon in your browser and put a wrong color right. There’s nothing to install and no account to make.",
   window: {
