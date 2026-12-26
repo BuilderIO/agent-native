@@ -47,7 +47,7 @@ export const excel: OriginalGuide = {
       kind: "images",
       id: "project-planner",
       heading: "Will your Excel workbook look the same?",
-      body: "**Try your most designed workbook first.** We opened Microsoft’s own Project Planner template in LibreOffice Calc and GenOffice Sheets. Calc kept the colored bars that show how each task is going, but filled in the striped ones, as you can see in its review on this page. GenOffice Sheets kept the numbers and lost every bar. The box where you pick a period turned solid black.\n\n**A file that looks wrong on screen may still be fine underneath.** We edited 20 workbooks with GenOffice’s command-line tool, and most of the saved copies looked right in Excel. Open a copy in Excel before you decide the formatting is gone.",
+      body: "**Check the workbook that depends most on formatting.** In Microsoft’s Project Planner, Calc kept the progress bars but filled in the striped ones.\n\nGenOffice Sheets kept the numbers but lost every bar, and the period selector turned black. Most copies saved with its command-line tool looked right in Excel, so reopen the file there before you assume the formatting is gone.",
       images: [
         {
           label: "GenOffice Sheets",
@@ -63,7 +63,7 @@ export const excel: OriginalGuide = {
       kind: "images",
       id: "sales-dashboard",
       heading: "Will your charts still be right?",
-      body: "**Ordinary charts came through in GenOffice Sheets.** Compare the sales dashboard in Excel’s and GenOffice’s reviews on this page. It kept its bar, line and pie charts, and the shading behind the totals. Look at the last column, though. The small trend lines are flat, so you can’t see how each region changed over the year.\n\n**Less common charts need a closer look.** A Pareto chart stayed blank in both LibreOffice Calc and GenOffice Sheets, and a funnel chart came out slanted in Calc. GridCraft’s documentation says you can’t add error bars or set where an axis starts and ends.",
+      body: "**The dashboard kept its bar, line and pie charts in GenOffice Sheets.** The shading behind totals survived too, but the tiny trend lines went flat, hiding each region’s progress.\n\n**Less common charts need a closer look.** A Pareto chart stayed blank in Calc and GenOffice Sheets, and a funnel chart came out slanted in Calc.\n\nGridCraft says you can’t add error bars or set where an axis starts and ends.",
       images: [],
       credit: [
         "Sources: ",
@@ -82,7 +82,7 @@ export const excel: OriginalGuide = {
       kind: "images",
       id: "pivottable-totals",
       heading: "Can you still make a PivotTable?",
-      body: "**Yes, and GridCraft’s Mac app matched Excel’s totals to the dollar.** We added up the same sales list by region and month in both. Excel grouped the dates into months for us. In GridCraft, you move the date to Columns and choose Group by Months yourself. The picture shows GridCraft’s web version, 0.20.0, which is the one Agent-Native installs.\n\n**Check the copy if it’s going back to Excel.** The PivotTable we saved in GridCraft’s Mac app opened there with the right numbers but without its dollar signs. LibreOffice Calc has PivotTables too, and refreshed one in our speed test. We haven’t tried them in GenOffice Sheets. Univer Sheets can make a one-time summary with a free mod.",
+      body: "**GridCraft matched Excel’s sales totals by region and month on Mac.** The picture shows the web editor that Get installs.\n\nExcel grouped the dates automatically. In GridCraft, move the date to Columns and choose Group by Months.\n\n**Reopen the copy before sharing it.** Our Mac PivotTable kept the numbers in Excel but lost its dollar signs.\n\nCalc refreshed a PivotTable in our speed test, and we haven’t tried one in GenOffice Sheets. Univer’s free Quick pivot mod makes a one-time summary.",
       pairs: true,
       images: [
         {

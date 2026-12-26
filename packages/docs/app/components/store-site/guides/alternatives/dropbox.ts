@@ -267,7 +267,7 @@ export const dropboxAlternatives: AlternativesGuide = {
     },
     "google-drive": {
       intro:
-        "Google Drive is Google’s online storage for files, in the same Google Account as Gmail and Google Photos. All 17 files we uploaded came back unchanged, including the two in a subfolder.",
+        "Google Drive is Google’s online storage for files, in the same Google Account as Gmail and Google Photos. Files we uploaded came back unchanged, including the ones in a subfolder.",
       review: {
         intro:
           "**Google Drive suits you if you want a link anyone can open and a copy online, without running a server.**",
