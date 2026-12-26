@@ -1647,9 +1647,11 @@ test("git-clean tracked files modified under gitattributes ident normalization a
   const removed = call(["remove", "identmod", "--repo", repo]);
   const launchDir = createLauncherCopy(added.commit);
 
-  // Overwrite with $Id: ...$ content that Git's ident clean filter normalizes back to $Id$.
+  // Overwrite with an alternate $Id: <40-hex> $ value that Git's ident clean filter normalizes
+  // back to $Id$ so `git status --porcelain` reports completely clean despite changed raw bytes.
   const identPath = join(launchDir, "ident-file.txt");
-  writeFileSync(identPath, "$Id: user-secret-note$\n");
+  const alteredIdent = "$Id: " + "a".repeat(40) + " $\n";
+  writeFileSync(identPath, alteredIdent);
   assert.equal(git(launchDir, "status", "--porcelain"), "");
 
   assert.deepEqual(
@@ -1659,7 +1661,7 @@ test("git-clean tracked files modified under gitattributes ident normalization a
     }).pruned,
     [],
   );
-  assert.equal(readFileSync(identPath, "utf8"), "$Id: user-secret-note$\n");
+  assert.equal(readFileSync(identPath, "utf8"), alteredIdent);
 });
 
 test("active-launch release preserves a replacement file installed at the marker path", (t) => {
