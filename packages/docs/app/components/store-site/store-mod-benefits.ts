@@ -423,6 +423,16 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open Prep brief in the event, choose a bot and select Generate prep brief.",
   },
+  "chrome-devtools-responsive-bar": {
+    intro:
+      "Catch pages that need sideways scrolling before you share a local build.",
+    points: [
+      "You can switch between 390 pixels, 768 pixels and the full window without resizing it.",
+      "Check all three widths together, then open the narrow view to see what sticks out.",
+    ],
+    howTo:
+      "Open your local page in Chrome DevTools and choose Check fit in the toolbar.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
