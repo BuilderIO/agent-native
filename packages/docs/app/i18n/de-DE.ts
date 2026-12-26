@@ -259,7 +259,7 @@ const deDE = {
       "photocraft-smooth-brush": {
         task: "Schnelle Kurven mit weniger sichtbaren Ecken zeichnen",
         workflow:
-          "Nimm einen kleinen harten Pinsel und stelle Glätten auf 10 %. Zeichne eine schnelle Schleife auf dem Foto: Die Kurve wird runder und zeigt weniger Ecken. Zeichne eine scharfe Ecke oder eine Linie mit Umschalt-Klick, um die geraden Teile zu prüfen: Gerade Abschnitte bleiben gerade, und eine scharfe Ecke kann etwas runder sein als ohne die Mod. Mache den Strich dann rückgängig. Die Kurve gilt auch, wenn Glätten auf 0 % steht. Bleistiftlinien werden nicht gekrümmt. Wenn du den Abstand ausschaltest oder den Farbaufbau einschaltest, malt PhotoCraft wie gewohnt.",
+          "Zeichne mit einem kleinen Pinsel eine schnelle Kurve und mache den Strich rückgängig. Probiere denselben Verlauf mit und ohne Smooth brush aus. Mit der Mod wirkten die Bögen runder.",
         alt: "In PhotoCraft ein schwarzer, kursiver Schwung, der schnell mit einem kleinen Pinsel über den Himmel des Montara-Leuchtturmfotos gezeichnet wurde. Mit Smooth brush wird die Kurve runder.",
         beforeAlt:
           "In PhotoCraft ohne Smooth brush zeigt derselbe schwarze Schwung Ecken an den Verbindungsstellen der Mauspositionen.",

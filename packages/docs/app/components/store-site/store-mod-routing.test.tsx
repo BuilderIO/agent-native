@@ -483,6 +483,18 @@ it("keeps the CLI index aligned with Store labels and reachable listing URLs", (
   }
 });
 
+it("offers the Smooth brush package verified in Desktop 0.2.2233", () => {
+  const id = "photocraft-smooth-brush";
+  const patch =
+    "f4ae200fd147eaca62da4aa13ad31423025f027d0e5cc1202ebd9e9de99d6600";
+  expect(commandMods).toContain(id);
+  expect(index.mods.find((mod) => mod.id === id)).toMatchObject({
+    app: "photocraft",
+    status: "source",
+    source: { id, version: 2, patch, identity: patch },
+  });
+});
+
 it("indexes each pinned source mod once and routes unlisted packages to GitHub", () => {
   const packages = index.mods.flatMap(({ app, source }) =>
     source ? [app + "/" + source.id] : [],
