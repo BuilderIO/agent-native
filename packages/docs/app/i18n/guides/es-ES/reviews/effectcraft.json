@@ -4,17 +4,57 @@
       "h": "f00c0aad9dc6",
       "t": "Reseña de EffectCraft: una alternativa gratuita a After Effects en 2027"
     },
-    "rev:effectcraft:desc": {
-      "h": "b96f7f67fc11",
-      "t": "EffectCraft te ofrece capas, fotogramas clave y un Editor de gráficos gratis. Descubre cómo gestiona los títulos y las exportaciones con transparencia."
-    },
     "rev:effectcraft:edition": {
       "h": "8ee482a9aadc",
       "t": "Diciembre de 2026 · Probamos archivos de proyecto y exportaciones en la edición web 0.26.0 Get y más exportaciones con la herramienta de línea de comandos para Mac 0.27.0"
     },
+    "rev:effectcraft:choice": {
+      "h": "8136ce1e968d",
+      "t": "Una alternativa gratuita y de código abierto a After Effects"
+    },
+    "rev:effectcraft:reason": {
+      "h": "4cac7522a472",
+      "t": "La documentación de EffectCraft describe capas, fotogramas clave y un Editor de gráficos muy parecidos a los de After Effects. Tus complementos no se transfieren."
+    },
+    "rev:effectcraft:headline": {
+      "h": "c362a46d2d06",
+      "t": "¿Cuánto de lo que sabes de After Effects te servirá aquí?"
+    },
+    "rev:effectcraft:body": {
+      "h": "af3a09d78ba0",
+      "t": "**Te resultará familiar.** Las capas y su duración aparecen debajo de la imagen, y el Editor de gráficos también se abre allí, como en After Effects.\n\nEffectCraft es ideal para títulos animados y gráficos por capas. Su guía explica cómo ajustar la duración de cada capa con fotogramas clave."
+    },
+    "rev:effectcraft:result": {
+      "h": "588d977bea47",
+      "t": "**Ten previsto exportar en ProRes, no en MP4.** En la edición que instala Get, todas las exportaciones H.264 que probamos fallaron y no generaron ningún vídeo. ProRes sí funcionó."
+    },
+    "rev:effectcraft:snag": {
+      "h": "5fbf8daaef78",
+      "t": "**Reserva bastante memoria para las renderizaciones largas.** Sin tarjeta gráfica, una película de un minuto usó unos 8 GB en el pico, lo que deja poco espacio para otras apps en un portátil de 8 GB."
+    },
+    "rev:effectcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funciones"
+    },
+    "rev:effectcraft:tradeoff": {
+      "h": "f0035bc98cc6",
+      "t": "La documentación de EffectCraft incluye seguimiento, incrustación, cámaras 3D, expresiones y cientos de efectos.\n\n**Lo que no puede hacer es ejecutar los complementos o ajustes preestablecidos .ffx que hayas recopilado.** Si tu estilo característico depende de alguno, tendrás que recrearlo a mano."
+    },
+    "rev:effectcraft:takeaway": {
+      "h": "8029402fc4dd",
+      "t": "**Elige EffectCraft si haces gráficos para tu propio canal o empresa y lo que te molesta es la suscripción.** Quédate con After Effects si los clientes te envían proyectos, si tu estilo depende de un complemento de pago o si entregar tarde te haría perder un cliente.\n\nLos propios creadores de EffectCraft lo llaman una versión alfa y todavía no lo recomiendan para trabajos de clientes."
+    },
+    "rev:effectcraft:feedback": {
+      "h": "1ea277c3805d",
+      "t": "Una persona usa EffectCraft en un Mac demasiado antiguo para las versiones más recientes de After Effects. Otra comentó que cada fotograma consumía más memoria de vídeo al renderizar con una tarjeta gráfica."
+    },
+    "rev:effectcraft:desc": {
+      "h": "b96f7f67fc11",
+      "t": "EffectCraft te ofrece capas, fotogramas clave y un Editor de gráficos gratis. Descubre cómo gestiona los títulos y las exportaciones con transparencia."
+    },
     "rev:effectcraft:v.intro": {
-      "h": "818667680fbe",
-      "t": "EffectCraft ofrece capas y fotogramas clave familiares sin suscripción. Sus creadores aún la consideran una versión alfa. Prueba un título para tu propio canal antes de prometerle a un cliente un proyecto editable."
+      "h": "73a08fdcdb9e",
+      "t": "EffectCraft es una app gratuita para crear títulos animados y gráficos en movimiento, con una interfaz muy parecida a After Effects. Elígela para tus propios vídeos, pero sigue usando After Effects para trabajos de clientes, porque EffectCraft aún está en fase alfa y los proyectos no se transfieren de vuelta de forma segura."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "5692c3223b81",
@@ -25,28 +65,20 @@
       "t": "**Puedes usarla cuando After Effects no es una opción.** Se abre en un navegador y funciona en Linux, aunque una persona que la usaba en Linux tuvo que esperar cada vez que arrastraba algo. Otra recurrió a ella porque su versión de macOS es demasiado antigua para la última versión de After Effects."
     },
     "rev:effectcraft:v.good[2]": {
-      "h": "a0705a78dce9",
-      "t": "**El título puede conservar el fondo transparente.** Un archivo ProRes 4444 creado con la herramienta de línea de comandos de EffectCraft para Mac mantuvo la transparencia al superponerlo a otro clip en FFmpeg."
+      "h": "3bf5904d59eb",
+      "t": "**Un título puede conservar el fondo transparente.** La herramienta de línea de comandos de EffectCraft guardó un título ProRes 4444 que se veía transparente al superponerlo a otro clip."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "6ee4b5b807b2",
-      "t": "**Comprueba la exportación MP4 antes de decidirte.** H.264 falló las tres veces en la edición web 0.26.0, la que instala Get. ProRes funcionó."
+      "h": "1a8c5f2eb0cd",
+      "t": "**La exportación MP4 nos decepcionó.** H.264 falló cada vez que lo probamos en la edición que instala Get, así que comprueba cómo funciona la tuya antes de decidirte. ProRes sí funcionó."
     },
     "rev:effectcraft:v.bad[1]": {
-      "h": "8ed3c0e4953a",
-      "t": "**Tu trabajo de After Effects no se transfiere sin problemas.** Ninguno de los 20 proyectos que probamos volvió intacto después de volver a elegir los clips que faltaban. Ocho perdieron capas de vídeo en la edición web de EffectCraft y los otros 12 mostraron barras de color en After Effects. EffectCraft tampoco puede ejecutar complementos de After Effects ni cargar ajustes preestablecidos .ffx."
+      "h": "82a1866f458b",
+      "t": "**Tu trabajo de After Effects no se transfiere bien.** Después de volver a conectar los vídeos y guardar, nuestros proyectos habían perdido capas o mostraban barras de color en After Effects. EffectCraft tampoco puede ejecutar complementos de After Effects ni cargar ajustes preestablecidos .ffx."
     },
     "rev:effectcraft:v.bad[2]": {
-      "h": "a82b7f6f8d2f",
-      "t": "**Las exportaciones largas necesitan mucha memoria.** Una exportación de un minuto a 1080p con CPU y la herramienta de línea de comandos para Mac alcanzó un máximo de unos 8 GB, bastante para un portátil de 8 GB. Una persona que renderizaba con una tarjeta gráfica vio cómo el uso de memoria de vídeo aumentaba con cada fotograma."
-    },
-    "rev:effectcraft:choice": {
-      "h": "6b1e97f1ed3d",
-      "t": "Una alternativa gratuita y de código abierto a After Effects para Mac, Windows, Linux y el navegador"
-    },
-    "rev:effectcraft:reason": {
-      "h": "4cac7522a472",
-      "t": "La documentación de EffectCraft describe capas, fotogramas clave y un Editor de gráficos muy parecidos a los de After Effects. Tus complementos no se transfieren."
+      "h": "9ce8eff9f77d",
+      "t": "**Las renderizaciones largas necesitan bastante memoria.** Sin tarjeta gráfica, una película de un minuto usó unos 8 GB en el pico. Una persona que renderizó con tarjeta gráfica vio cómo la memoria de vídeo aumentaba con cada fotograma."
     },
     "rev:effectcraft:slides[0].alt": {
       "h": "d80aa2aa22d1",
@@ -56,53 +88,65 @@
       "h": "d80aa2aa22d1",
       "t": "Aumenta el tamaño de una capa de título inventada de Harbor Nights en EffectCraft, de 72px a 92px."
     },
-    "rev:effectcraft:headline": {
-      "h": "f090c8414057",
-      "t": "¿Puede EffectCraft sustituir a After Effects?"
-    },
-    "rev:effectcraft:body": {
-      "h": "7e09388685a9",
-      "t": "**EffectCraft es adecuada para títulos animados y gráficos por capas.** Su guía muestra cómo ajustar el tiempo de cada capa por separado con fotogramas clave."
-    },
-    "rev:effectcraft:result": {
-      "h": "0e619ba27149",
-      "t": "**Usa ProRes si falla la exportación H.264.** En la edición web 0.26.0 de EffectCraft, las tres exportaciones H.264 fallaron y no generaron ningún vídeo. ProRes funcionó."
-    },
-    "rev:effectcraft:snag": {
-      "h": "8440ce1dae18",
-      "t": "Una renderización de un minuto a 1080p con CPU y la herramienta de línea de comandos para Mac alcanzó un máximo de unos 8 GB, lo que deja poco espacio para otras apps en un portátil de 8 GB. No hemos medido la renderización con GPU en la app de escritorio."
-    },
-    "rev:effectcraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "Funciones"
-    },
-    "rev:effectcraft:tradeoff": {
-      "h": "d54a670c319e",
-      "t": "La documentación de EffectCraft incluye seguimiento, incrustación, cámaras 3D, expresiones y cientos de efectos. **Lo que no puede hacer es ejecutar los complementos ni los ajustes preestablecidos .ffx que has recopilado.** Si tu estilo característico depende de alguno de ellos, tendrías que recrearlo a mano."
-    },
-    "rev:effectcraft:takeaway": {
-      "h": "92552d0a3d3a",
-      "t": "**Elige EffectCraft si creas gráficos para tu propio canal o empresa y lo que te molesta es la suscripción.** Sigue con After Effects si tus clientes te envían proyectos, si tu estilo depende de un complemento de pago o si entregar tarde te haría perder un cliente. Sus propios creadores consideran que EffectCraft aún está en fase alfa y todavía no la recomiendan para trabajos de clientes."
-    },
-    "rev:effectcraft:feedback": {
-      "h": "1ea277c3805d",
-      "t": "Una persona usa EffectCraft en un Mac demasiado antiguo para las versiones más recientes de After Effects. Otra comentó que cada fotograma consumía más memoria de vídeo al renderizar con una tarjeta gráfica."
-    },
     "rev:effectcraft:method[0][0]": {
       "h": "b9f27fe36549",
       "t": "After Effects es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la nota máxima."
     },
     "rev:effectcraft:method[1][0]": {
-      "h": "2e97fa4e3937",
-      "t": "Evaluamos solo la apertura, con 16 proyectos pequeños de la colección py-aep de Fortiche. Comparamos 40 composiciones con sus datos publicados. Por separado, creamos 20 proyectos distintos en After Effects a partir de clips de vídeo públicos. No son proyectos descargados de otras personas. En la edición web de EffectCraft (0.26.0), los vídeos de los proyectos que creamos no aparecían hasta que volvíamos a seleccionar cada clip."
+      "h": "cb37f0c55a31",
+      "t": "Solo puntuamos la apertura, con 16 proyectos pequeños de la colección py-aep de Fortiche. Comparamos 40 composiciones con los datos publicados correspondientes."
     },
     "rev:effectcraft:method[2][0]": {
-      "h": "d1bcd536a331",
-      "t": "Para comprobar los archivos, abrimos cada proyecto en la edición web de EffectCraft (0.26.0), volvimos a elegir cada clip que faltaba, editamos un título y movimos un fotograma clave. Guardamos cada proyecto y lo volvimos a abrir en EffectCraft. Si faltaba una capa de vídeo, el proyecto no pasaba la prueba. Abrimos 13 de las 20 copias guardadas en After Effects, incluida una que había perdido una capa de vídeo. No abrimos las otras siete en After Effects porque ya habían perdido capas de vídeo en EffectCraft. El título y el fotograma clave movido seguían siendo editables en las 13. Dos modelos de IA que no sabían qué archivo era cuál compararon las imágenes de los 12 proyectos que conservaron sus capas de vídeo. Ambos rechazaron los 12. Primero abrimos las copias guardadas desde una carpeta aparte. Después volvimos a abrir esos 12 desde la carpeta con los proyectos originales, dejando los clips donde los espera el original. After Effects mostró las mismas barras de color. En una prueba aparte, After Effects abrió un proyecto sencillo de práctica y el fotograma clave movido seguía siendo editable. Ese proyecto no era uno de los 20. Probamos los mismos 20 proyectos dos veces. El recuento corresponde a la primera prueba, en la que volvimos a elegir los clips que faltaban. Tras ver ese resultado, los probamos de nuevo y dejamos sin tocar los clips que faltaban."
+      "h": "c0f9da4242a8",
+      "t": "Por separado, creamos 20 proyectos distintos en After Effects a partir de clips de vídeo públicos. No son proyectos descargados de otras personas."
     },
     "rev:effectcraft:method[3][0]": {
-      "h": "feb6b7506af2",
-      "t": "Comprobamos las funciones de EffectCraft con su documentación y su código fuente. Probamos las exportaciones H.264 en Mac mini M4: una vez manualmente en macOS 26.6.2 y dos veces mediante un script en 27.0.1. Exportamos un título ProRes 4444 con transparencia con su herramienta de línea de comandos para Mac 0.27.0 y comprobamos que se superpusiera a otro clip con FFmpeg. La renderización de una película de un minuto con CPU y la herramienta de línea de comandos para Mac alcanzó un uso máximo de memoria de unos 8 GB."
+      "h": "26d91618b749",
+      "t": "En la edición web de EffectCraft (0.26.0), los vídeos de los proyectos que creamos no aparecían hasta que volvíamos a seleccionar cada clip."
+    },
+    "rev:effectcraft:method[4][0]": {
+      "h": "96f34b50c9b6",
+      "t": "Para comprobar los archivos, abrimos cada proyecto en la edición web de EffectCraft (0.26.0), volvimos a seleccionar cada clip que faltaba, editamos un título y movimos un fotograma clave. Guardamos cada proyecto y lo volvimos a abrir en EffectCraft."
+    },
+    "rev:effectcraft:method[5][0]": {
+      "h": "f60ffa8c86d4",
+      "t": "Si faltaba una capa de vídeo, el proyecto no pasaba la prueba. Abrimos 13 de las 20 copias guardadas en After Effects, incluida una que había perdido una capa de vídeo."
+    },
+    "rev:effectcraft:method[6][0]": {
+      "h": "e230fab8ba58",
+      "t": "No abrimos las otras siete en After Effects porque ya habían perdido capas de vídeo en EffectCraft. El título y el fotograma clave movido seguían siendo editables en las 13 restantes."
+    },
+    "rev:effectcraft:method[7][0]": {
+      "h": "ae3d1ae40d70",
+      "t": "Dos modelos de IA que no sabían qué archivo era cada uno compararon las imágenes de los 12 proyectos que conservaron sus capas de vídeo. Ambos rechazaron los 12."
+    },
+    "rev:effectcraft:method[8][0]": {
+      "h": "0f6e2b4f6a73",
+      "t": "Primero abrimos las copias guardadas desde una carpeta aparte. Después volvimos a abrir esos 12 proyectos desde la carpeta con los proyectos originales, dejando los clips donde los proyectos originales los esperaban."
+    },
+    "rev:effectcraft:method[9][0]": {
+      "h": "f6532cef9b9d",
+      "t": "After Effects mostró las mismas barras de color. En una comprobación aparte, After Effects abrió un proyecto de práctica sencillo y el fotograma clave movido seguía siendo editable."
+    },
+    "rev:effectcraft:method[10][0]": {
+      "h": "de190d342c51",
+      "t": "Ese proyecto no era uno de los 20. Probamos los mismos 20 proyectos dos veces."
+    },
+    "rev:effectcraft:method[11][0]": {
+      "h": "52447f6d0c01",
+      "t": "El recuento corresponde a la primera prueba, en la que volvimos a seleccionar los clips que faltaban. Tras ver el resultado, repetimos la prueba y dejamos los clips ausentes sin seleccionar."
+    },
+    "rev:effectcraft:method[12][0]": {
+      "h": "a48e0b3c19d8",
+      "t": "Comprobamos las funciones de EffectCraft con su documentación y código fuente. Probamos las exportaciones H.264 en la edición web (0.26.0) en Mac mini M4: una vez a mano en macOS 26.6.2 y dos veces mediante un script en 27.0.1."
+    },
+    "rev:effectcraft:method[13][0]": {
+      "h": "ddc3a51fcbd8",
+      "t": "Exportamos un título ProRes 4444 transparente con la herramienta de línea de comandos para Mac, versión 0.27.0, y lo comprobamos sobre otro clip con FFmpeg. Al renderizar con esa herramienta una película de 1080p de un minuto usando la CPU, se utilizaron unos 8 GB de memoria en el pico. No hemos medido la renderización con GPU en la app de escritorio."
+    },
+    "rev:effectcraft:method[14][0]": {
+      "h": "8ae849f7b3ac",
+      "t": "Comparamos títulos en Arial en la edición web (0.26.0). La lista de elementos que omite una copia de After Effects aparece en la imagen de la versión 0.27.0, y el título sobre el vídeo, en la de la versión 0.26.0."
     },
     "rev:effectcraft:cred[0].text": {
       "h": "5c411e9400f0",
@@ -113,8 +157,8 @@
       "t": "¿Puede EffectCraft intercambiar proyectos con After Effects?"
     },
     "rev:effectcraft:compat.body": {
-      "h": "66295fc3b5d3",
-      "t": "**Si After Effects muestra barras de color, prueba a poner los clips en la misma carpeta que el proyecto.** Eso hizo que el vídeo volviera a aparecer en el único proyecto que probamos. Los títulos con Arial pueden verse algo más anchos en la edición web de EffectCraft que en After Effects, pero los archivos guardados conservaron Arial."
+      "h": "82739a9fa65f",
+      "t": "**Si After Effects muestra barras de color, prueba a colocar los clips en la misma carpeta que el proyecto.** Eso hizo que el vídeo volviera a aparecer en el único proyecto que probamos.\n\nLos títulos en Arial pueden verse un poco más anchos en EffectCraft que en After Effects, pero los archivos guardados conservaron Arial."
     },
     "rev:effectcraft:compat.evidence": {
       "h": "115f27adba93",
@@ -168,17 +212,65 @@
       "h": "84f949af8c40",
       "t": "Aunque solo cambiamos un título y un fotograma clave, After Effects seguía mostrando los vídeos. Abra la copia guardada en el ordenador donde After Effects encuentra los clips originales."
     },
+    "rev:effectcraft:story:back-to-after-effects.heading": {
+      "h": "e8a107d3c96a",
+      "t": "¿Se puede devolver un proyecto a After Effects?"
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
+      "h": "410cd1731571",
+      "t": "**No de forma segura si contiene vídeo.** Después de volver a conectar los clips que faltaban y guardar, ninguno de nuestros proyectos de prueba se transfirió intacto."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
+      "h": "9101be01a4d9",
+      "t": "Algunos perdieron capas de vídeo. En los demás, aparecían barras de color en After Effects donde debería estar el vídeo."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
+      "h": "ca3f97f08ded",
+      "t": "**Un pequeño cambio en el título es más seguro.** Cuando solo editamos un título y un fotograma clave, y dejamos los clips ausentes sin seleccionar, After Effects seguía mostrando todos los vídeos."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
+      "h": "b4f066bace7a",
+      "t": "EffectCraft puede mostrarte qué elementos se omitirán o cambiarán en la copia, así que lee la lista antes de exportar. Para esta película, menciona dos efectos y 12 capas de texto."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[4].t[0]": {
+      "h": "9f419f3f1b5a",
+      "t": "Si los clientes esperan que les devuelvas el proyecto, sigue usando After Effects, porque abre sus propios archivos sin esta conversión."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[5].img[0].alt": {
+      "h": "183b8faec48e",
+      "t": "Lista de EffectCraft de los elementos que se omitirán o cambiarán en una copia del proyecto de After Effects"
+    },
+    "rev:effectcraft:story:back-to-after-effects.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:effectcraft:story:back-to-after-effects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:effectcraft:story:back-to-after-effects.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
     "rev:effectcraft:story:easing.heading": {
-      "h": "af33430b87a8",
-      "t": "¿Se puede hacer que un movimiento acelere y frene?"
+      "h": "96d41d4ed3a7",
+      "t": "¿Cuánto control tienes sobre el movimiento?"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "c582e642c78e",
-      "t": "Sí. El Editor de gráficos de EffectCraft aparece debajo de la imagen, igual que en After Effects. **La línea muestra la velocidad del movimiento en cada momento.** En un pico va más rápido; en los extremos planos empieza y se detiene. Si no quieres tocar ningún gráfico, la documentación de EffectCraft incluye Easy Ease, que suaviza el inicio y el final por ti."
+      "h": "b1f674dc1108",
+      "t": "**Mucho de lo que usarías en After Effects.** Ajustas la duración de cada capa con fotogramas clave y luego modificas su velocidad en un Editor de gráficos situado debajo de la imagen."
     },
-    "rev:effectcraft:story:easing.b[1].img[0].alt": {
+    "rev:effectcraft:story:easing.b[1].t[0]": {
+      "h": "b0422403cf0c",
+      "t": "La línea muestra la velocidad del movimiento en cada momento. Un pico indica el punto de mayor velocidad, y los extremos planos, dónde empieza y termina el movimiento."
+    },
+    "rev:effectcraft:story:easing.b[2].t[0]": {
+      "h": "f748540185cd",
+      "t": "Si prefieres no tocar un gráfico, la documentación de EffectCraft incluye Easy Ease, que suaviza el inicio y el final por ti. También incluye desenfoque de movimiento y expresiones como wiggle, que mueven una capa sin fotogramas clave."
+    },
+    "rev:effectcraft:story:easing.b[3].img[0].alt": {
       "h": "1399b6f9e073",
-      "t": "EffectCraft 0.26.0 muestra la animación Signal Sweep con el gráfico de velocidad y los controles de velocidad abiertos debajo de la línea de tiempo"
+      "t": "EffectCraft 0.26.0 mostrando la animación Signal Sweep, con el gráfico de velocidad y los controles de velocidad abiertos debajo de la línea de tiempo"
     },
     "rev:effectcraft:story:easing.credit[0]": {
       "h": "c707ee4ecc24",
@@ -197,20 +289,20 @@
       "t": "¿Se puede poner un título sobre tu propio vídeo?"
     },
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "187e8f360ee3",
-      "t": "Sí. **Pon el título encima de tu clip en la línea de tiempo y aparecerá sobre el vídeo.**"
+      "h": "dc61d210b76f",
+      "t": "**Sí.** Coloca el título encima del clip en la línea de tiempo y aparecerá sobre el vídeo."
     },
     "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
       "h": "9c31b50df739",
       "t": "Un título blanco sobre un puerto dibujado al atardecer en EffectCraft, con la capa del título encima de harbor.mp4 en la línea de tiempo"
     },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].detail": {
-      "h": "23888f35638e",
-      "t": "Versión 0.26.0"
-    },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "36b7e7043bf2",
-      "t": "¿Quieres añadir el título en otro editor de vídeo? Guárdalo como ProRes 4444, que conserva el fondo transparente. Funcionó con la herramienta de línea de comandos para Mac, versión 0.27.0. No hemos probado una exportación con transparencia en las instalaciones de la edición web Get."
+      "h": "46322817538f",
+      "t": "¿Prefieres añadir el título en otro editor de vídeo? Guárdalo como ProRes 4444 para conservar el fondo transparente."
+    },
+    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
+      "h": "56f1af5dc663",
+      "t": "Funcionó con la herramienta de línea de comandos de EffectCraft. No lo hemos probado en la edición que instala Get."
     },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
@@ -229,12 +321,16 @@
       "t": "¿Se puede crear una escena 3D en EffectCraft?"
     },
     "rev:effectcraft:story:three-d.b[0].t[0]": {
-      "h": "5aede798bb6e",
-      "t": "Tiene las herramientas necesarias. **EffectCraft incluye una escena de ejemplo con un título entre paneles planos y luces que hacen que todos proyecten sombras.** La cámara, las luces y cada panel tienen su propia fila en la línea de tiempo."
+      "h": "8a4a4d61f3df",
+      "t": "Tiene las herramientas necesarias para crear uno."
     },
     "rev:effectcraft:story:three-d.b[1].t[0]": {
+      "h": "4eab6dff833d",
+      "t": "**EffectCraft incluye una escena de muestra en la que un título aparece entre paneles planos y las luces hacen que todos proyecten sombras.** La cámara, las luces y cada panel tienen su propia fila en la línea de tiempo."
+    },
+    "rev:effectcraft:story:three-d.b[2].t[0]": {
       "h": "fa2930d92692",
-      "t": "Abre la escena de ejemplo y mueve la cámara antes de planear una escena propia. No hemos creado una desde cero."
+      "t": "Abre la escena de muestra y mueve la cámara antes de planificar tu propia escena. No hemos creado ninguna desde cero."
     },
     "rev:effectcraft:story:three-d.credit[0]": {
       "h": "c707ee4ecc24",
@@ -257,8 +353,8 @@
       "t": "¿EffectCraft es realmente gratis?"
     },
     "rev:effectcraft:qa[0][1]": {
-      "h": "1b91c871de11",
-      "t": "**Sí.** EffectCraft es de código abierto. Sus creadores lo describen como una versión alfa, así que pruebe primero con un proyecto personal antes de confiar en él para una fecha límite."
+      "h": "796fecd67bb1",
+      "t": "**Sí.** EffectCraft es de código abierto.\n\nSus creadores lo llaman una versión alfa, así que prueba un proyecto personal antes de confiarle un trabajo con fecha de entrega."
     },
     "rev:effectcraft:qa[0][2]": {
       "h": "c908845869b0",
@@ -269,8 +365,8 @@
       "t": "¿Funciona EffectCraft en un navegador?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "c50fbb054f74",
-      "t": "**Sí, en la edición para navegador se instala desde Get.** Compruebe que admite los formatos que necesita antes de empezar un proyecto largo."
+      "h": "d4fa376dd798",
+      "t": "**Sí. La edición para navegador es la que instala Get.** Comprueba los formatos que necesitas antes de empezar un proyecto largo."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -281,8 +377,8 @@
       "t": "¿Seguirán funcionando mis expresiones de After Effects?"
     },
     "rev:effectcraft:qa[2][1]": {
-      "h": "b6a12bdf6e9a",
-      "t": "**Muchas deberían funcionar, pero compruébelas una por una.** EffectCraft ejecuta expresiones de JavaScript como wiggle y loopOut. A un usuario, la primera expresión wiggle le rompió una capa. EffectCraft se lo indicó y tuvo que reescribirla."
+      "h": "d39abd21ec4a",
+      "t": "**Muchos deberían funcionar, pero comprueba cada uno.** EffectCraft ejecuta expresiones de JavaScript como wiggle y loopOut.\n\nA una persona que lo probó, su primer wiggle le rompió una capa. EffectCraft se lo indicó y tuvo que reescribirlo."
     },
     "rev:effectcraft:qa[2][2]": {
       "h": "ba94591c8442",
@@ -293,8 +389,8 @@
       "t": "¿Cómo detecto huecos en una composición?"
     },
     "rev:effectcraft:qa[3][1]": {
-      "h": "853e5e0ac541",
-      "t": "**Añada el mod Find gaps a EffectCraft.** Salta a los fotogramas del área de trabajo en los que no hay ninguna capa activada, así no tiene que avanzar fotograma a fotograma buscando un destello negro. No analiza la imagen en sí, por lo que puede pasar por alto una capa negra o totalmente transparente. Otro mod, Find busy frames, muestra dónde se solapan demasiadas capas."
+      "h": "86ceeed69bae",
+      "t": "**Añade el mod Find gaps a EffectCraft.** Te lleva a los fotogramas del área de trabajo en los que no hay ninguna capa activada. Es más práctico que avanzar fotograma a fotograma buscando un destello negro.\n\nNo analiza la imagen, así que puede pasar por alto una capa negra o totalmente transparente. Otro mod, Find busy frames, muestra dónde se superponen demasiadas capas."
     },
     "rev:effectcraft:qa[3][2]": {
       "h": "d5c038e7fce2",
@@ -329,8 +425,8 @@
       "t": "EffectCraft incluye una herramienta para eliminar fondos verdes."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "0e061866bda0",
-      "t": "El código fuente de EffectCraft menciona la exportación a H.264 MP4, pero los tres intentos que hicimos fallaron en la edición web, versión 0.26.0."
+      "h": "9d2839a304e4",
+      "t": "El código fuente de EffectCraft incluye la exportación H.264 MP4, pero nuestros tres intentos fallaron en la edición que instala Get."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",

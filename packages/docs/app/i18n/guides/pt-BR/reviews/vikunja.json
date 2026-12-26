@@ -4,45 +4,13 @@
       "h": "726e5ba45dbd",
       "t": "Avaliação do Vikunja: é uma boa alternativa ao Todoist em 2027?"
     },
-    "rev:vikunja:desc": {
-      "h": "81dd4456504f",
-      "t": "Vikunja é um app de tarefas de código aberto que você executa no seu próprio servidor ou paga para hospedar, com projetos compartilhados em formato de lista, quadro, tabela ou linha do tempo. Os apps para celular ainda não estão prontos, e as repetições de datas são mais simples que as do Todoist."
-    },
     "rev:vikunja:edition": {
-      "h": "22c2f8977be8",
-      "t": "Testado em dezembro de 2026 · Vikunja 2.9.1 · Em um navegador no Mac"
+      "h": "26f0f3043e2c",
+      "t": "Testado em dezembro de 2026 em um navegador no Mac"
     },
     "rev:vikunja:intro": {
-      "h": "ea56422a72d0",
-      "t": "Vikunja é um app de tarefas de código aberto que você executa no seu próprio servidor ou paga para hospedar. Você pode compartilhar projetos com outras pessoas e visualizá-los como lista, quadro, tabela ou linha do tempo."
-    },
-    "rev:vikunja:v.intro": {
-      "h": "146de94f29f0",
-      "t": "Vikunja permite que uma equipe compartilhe projetos e tarefas ilimitados de graça no próprio servidor. **Alguém precisa administrar, atualizar e fazer backup desse servidor, ou você pode pagar €10 por mês para hospedar para uma família.**\n\nOs apps para celular ainda não estão prontos."
-    },
-    "rev:vikunja:v.good[0]": {
-      "h": "3fd9a103816f",
-      "t": "**Você pode compartilhar com quantas pessoas quiser.** O guia do Vikunja diz que um projeto pode ser compartilhado com uma pessoa, uma equipe ou qualquer pessoa com o link, de graça no seu próprio servidor. O plano grátis do Todoist limita você a cinco projetos pessoais, com cinco pessoas em cada, e cinco projetos de equipe."
-    },
-    "rev:vikunja:v.good[1]": {
-      "h": "07307fe7db40",
-      "t": "**Você pode ver um projeto de quatro formas.** As mesmas tarefas podem aparecer como lista, quadro, tabela ou linha do tempo."
-    },
-    "rev:vikunja:v.good[2]": {
-      "h": "d46af553b0a5",
-      "t": "**Uma linha digitada pode configurar uma tarefa inteira.** Digite “every 2 weeks” ou “next monday at 10:00” e o Vikunja define a repetição ou a data. Ele também identifica etiquetas e prioridade na mesma linha."
-    },
-    "rev:vikunja:v.bad[0]": {
-      "h": "086ca92b6ad4",
-      "t": "**Alguém precisa administrar o servidor.** Se você hospedar o Vikunja por conta própria, terá que cuidar das atualizações e dos backups e manter o servidor disponível quando as pessoas precisarem. Se preferir não fazer isso, o Vikunja oferece hospedagem por €4 por mês para uma pessoa ou €10 para uma família de até cinco pessoas."
-    },
-    "rev:vikunja:v.bad[1]": {
-      "h": "0b50f06c424a",
-      "t": "**Os apps para celular ainda não estão prontos.** O Android tem uma versão de teste, e o app para iPhone ainda não foi lançado. Se sua lista de tarefas fica no celular, continue com o Todoist."
-    },
-    "rev:vikunja:v.bad[2]": {
-      "h": "0544d497088a",
-      "t": "**Confira as datas.** O guia do Vikunja diz que não é possível repetir uma tarefa, por exemplo, na primeira terça-feira do mês. Um CSV de duas linhas no formato do Todoist importou “every Friday” sem data nem repetição, e a importação não mostrou nenhum aviso."
+      "h": "e00f6ac66fcd",
+      "t": "Vikunja é um app de tarefas de código aberto para quem compartilha projetos e não quer pagar por pessoa. Você pode executá-lo no seu próprio servidor ou pagar pela hospedagem. As mesmas tarefas aparecem em uma lista, quadro, tabela ou linha do tempo."
     },
     "rev:vikunja:choice": {
       "h": "e38d0c09e4b7",
@@ -52,25 +20,13 @@
       "h": "4d27863933ce",
       "t": "Vikunja mantém projetos compartilhados em um servidor que você administra ou em uma hospedagem paga, sem os limites de projetos do Todoist. **Compartilhar é grátis no seu próprio servidor, com quantas pessoas quiser.**"
     },
-    "rev:vikunja:win.alt": {
-      "h": "79d03d9025f0",
-      "t": "Vikunja com dez tarefas de exposição em um quadro, nas colunas To-Do, Doing e Done"
-    },
-    "rev:vikunja:slides[0].alt": {
-      "h": "182a178ea164",
-      "t": "Vikunja com tarefas de exposição em uma lista, cada uma com uma etiqueta colorida e uma data de vencimento"
-    },
-    "rev:vikunja:slides[1].alt": {
-      "h": "afd151bd0c89",
-      "t": "Vikunja com as tarefas de exposição em uma tabela, com colunas para etiquetas, pessoas e datas de vencimento. Nenhuma tarefa foi atribuída a alguém"
-    },
     "rev:vikunja:headline": {
       "h": "27926aad60db",
       "t": "Como o Vikunja se compara ao Todoist?"
     },
     "rev:vikunja:body": {
-      "h": "45b3cf2f7d9e",
-      "t": "Para listas do dia a dia, os dois são parecidos. **Vikunja é quase tão simples de usar quanto o Todoist.**\n\nO guia do Vikunja diz que ele pode até usar os atalhos de digitação do Todoist, depois que você os escolhe nas configurações. A diferença está em onde suas tarefas ficam.\n\nO Todoist mantém as tarefas na própria nuvem. Vikunja as mantém em um servidor administrado por você ou por alguém de sua confiança, ou na hospedagem paga dele na Europa.\n\nVikunja tem apps para Mac, Windows e Linux que se conectam a esse servidor."
+      "h": "4a93e00a9bac",
+      "t": "Para listas do dia a dia, os dois são parecidos. **O Vikunja lida com elas de forma tão simples quanto o Todoist.**\n\nO guia do Vikunja diz que ele pode até usar os atalhos de digitação do Todoist, depois que você os seleciona nas configurações. A diferença está em onde suas tarefas ficam.\n\nO Todoist as mantém na própria nuvem. O Vikunja as mantém em um servidor que você ou alguém de confiança administra, ou na hospedagem paga dele na Europa.\n\nOs apps de desktop do Vikunja se conectam a esse servidor."
     },
     "rev:vikunja:result": {
       "h": "b43bb6ff2574",
@@ -95,6 +51,50 @@
     "rev:vikunja:feedback": {
       "h": "9b644fdc8ba8",
       "t": "Usamos o Vikunja 2.9.1 em um navegador no Mac, em uma cópia local nossa, com uma conta descartável e tarefas inventadas. Não testamos o compartilhamento, a hospedagem paga, uma conta real do Todoist, os lembretes por e-mail nem os apps para celular. O que dizemos sobre eles vem das próprias páginas do Vikunja. O arquivo CSV tinha duas linhas que criamos no formato do Todoist, não era um arquivo salvo pelo Todoist."
+    },
+    "rev:vikunja:desc": {
+      "h": "81dd4456504f",
+      "t": "Vikunja é um app de tarefas de código aberto que você executa no seu próprio servidor ou paga para hospedar, com projetos compartilhados em formato de lista, quadro, tabela ou linha do tempo. Os apps para celular ainda não estão prontos, e as repetições de datas são mais simples que as do Todoist."
+    },
+    "rev:vikunja:v.intro": {
+      "h": "d67e62586ff2",
+      "t": "O Vikunja permite que uma equipe compartilhe projetos e tarefas ilimitados gratuitamente no próprio servidor. **Alguém precisa administrar, atualizar e fazer backup desse servidor, ou você pode pagar €10 por mês pela hospedagem para uma família.**"
+    },
+    "rev:vikunja:v.good[0]": {
+      "h": "15605d145e68",
+      "t": "**Você pode compartilhar com quantas pessoas quiser.** O guia mostra um projeto compartilhado com uma pessoa, uma equipe ou qualquer pessoa com o link, gratuitamente no seu próprio servidor; o plano grátis do Todoist se limita a cinco projetos pessoais com cinco pessoas cada, além de cinco projetos de equipe."
+    },
+    "rev:vikunja:v.good[1]": {
+      "h": "07307fe7db40",
+      "t": "**Você pode ver um projeto de quatro formas.** As mesmas tarefas podem aparecer como lista, quadro, tabela ou linha do tempo."
+    },
+    "rev:vikunja:v.good[2]": {
+      "h": "ea6411899584",
+      "t": "**Uma linha digitada pode configurar uma tarefa inteira.** Digite “a cada 2 semanas” ou “próxima segunda-feira às 10:00” e o Vikunja define a repetição ou a data, as etiquetas e a prioridade na mesma linha."
+    },
+    "rev:vikunja:v.bad[0]": {
+      "h": "615eb5fc6cb9",
+      "t": "**Alguém precisa administrá-lo.** Se você hospedar por conta própria, fica responsável pelas atualizações, pelos backups e por mantê-lo online; ou pode pagar ao Vikunja pela hospedagem: €4 por mês para uma pessoa ou €10 para uma família de até cinco pessoas."
+    },
+    "rev:vikunja:v.bad[1]": {
+      "h": "e9c8a855392f",
+      "t": "**Os apps para celular ainda não estão prontos.** O Android tem uma versão de teste e o app para iPhone ainda não foi lançado. Então, se sua lista de tarefas fica no celular, continue com o Todoist."
+    },
+    "rev:vikunja:v.bad[2]": {
+      "h": "42f182896c0f",
+      "t": "**Confira suas datas.** Não é possível repetir com uma regra como a primeira terça-feira do mês (o guia informa isso), e um CSV de duas linhas no formato do Todoist foi importado como “toda sexta-feira”, sem data, sem repetição e sem aviso."
+    },
+    "rev:vikunja:win.alt": {
+      "h": "79d03d9025f0",
+      "t": "Vikunja com dez tarefas de exposição em um quadro, nas colunas To-Do, Doing e Done"
+    },
+    "rev:vikunja:slides[0].alt": {
+      "h": "182a178ea164",
+      "t": "Vikunja com tarefas de exposição em uma lista, cada uma com uma etiqueta colorida e uma data de vencimento"
+    },
+    "rev:vikunja:slides[1].alt": {
+      "h": "afd151bd0c89",
+      "t": "Vikunja com as tarefas de exposição em uma tabela, com colunas para etiquetas, pessoas e datas de vencimento. Nenhuma tarefa foi atribuída a alguém"
     },
     "rev:vikunja:compat.heading": {
       "h": "9109ddbdaa80",
@@ -233,8 +233,8 @@
       "t": "Vikunja é grátis?"
     },
     "rev:vikunja:qa[0][1]": {
-      "h": "ab309278ebd0",
-      "t": "Sim, se você administrar o app no seu próprio servidor, para quantas pessoas quiser. A hospedagem custa €4 por mês para uma pessoa, €10 para uma família de até cinco pessoas ou €5 por pessoa ao mês para uma equipe, com IVA incluído. No plano anual, custa €40, €99 ou €50 por pessoa."
+      "h": "d8c4d90c875d",
+      "t": "Sim, no seu próprio servidor, para qualquer número de pessoas. A hospedagem custa €4 por mês para uma pessoa ou €10 para uma família de até cinco pessoas (€40 ou €99 por ano); equipes pagam €5 por pessoa ao mês (€50 por ano), com IVA incluído."
     },
     "rev:vikunja:qa[0][2]": {
       "h": "30564db99b42",
@@ -269,8 +269,8 @@
       "t": "O Vikunja tem um cronômetro de tarefas?"
     },
     "rev:vikunja:qa[3][1]": {
-      "h": "514beddadcb5",
-      "t": "Somente para quem participa dos testes privados. O cronômetro faz parte do Pro, um complemento pago para quem mantém o próprio servidor. Ainda não está à venda, mas você pode entrar na lista de espera."
+      "h": "a911bd402918",
+      "t": "**Disponível apenas para quem participa dos testes privados.** O cronômetro faz parte do Pro, um complemento pago para quem hospeda por conta própria que ainda não está à venda; você pode entrar na lista de espera."
     },
     "rev:vikunja:qa[3][2]": {
       "h": "3e2db9287605",

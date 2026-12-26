@@ -105,17 +105,20 @@ it.each(published)(
     const path = "/apps/mods/" + mod.id + "/";
     const { router, heading } = await openMod(mod.id);
     const benefits = modDetail(mod) ? undefined : modBenefits(mod.id, "en-US");
-    // oracle-change: Short listings use the same introduction and results as guides.
-    for (const summary of benefits ? [benefits] : []) {
-      // oracle-change: Highlighted phrases sit in their own element, so match whole paragraphs and points.
-      const shown = (tag: string, text: string) =>
-        [...document.querySelectorAll(tag)].filter(
-          (item) => item.textContent === stripHighlights(text),
+    // oracle-change: Inline emphasis splits text nodes. Each complete line must appear once, without markers.
+    expect(document.body.textContent).not.toContain("**");
+    if (benefits) {
+      const line = (text: string) =>
+        screen.getByText(
+          (_, node) => node?.textContent === stripHighlights(text),
+          {
+            selector: "p, li",
+          },
         );
-      expect(shown("p", summary.intro)).toHaveLength(1);
-      for (const point of summary.points)
-        expect(shown("li", point)).toHaveLength(1);
-      expect(shown("p", summary.howTo).length).toBeGreaterThan(0);
+      expect(line(benefits.intro).tagName).toBe("P");
+      for (const point of benefits.points)
+        expect(line(point).tagName).toBe("LI");
+      expect(line(benefits.howTo).tagName).toBe("P");
     }
     // oracle-change: The listing heading identifies the installed command.
     expect(heading.textContent).toBe(modName(mod.id));

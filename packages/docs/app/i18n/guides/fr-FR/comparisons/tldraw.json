@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "94c5ec83067f",
-      "t": "Ouvrez **tldraw** ou **Excalidraw** dans un navigateur et vous pourrez commencer à dessiner gratuitement. **AFFiNE** conserve le tableau dans un espace de travail avec vos documents. Qu'est-ce qui change lorsque vous invitez quelqu'un ou revenez au tableau la semaine prochaine ?"
+      "h": "2a096fd63156",
+      "t": "**tldraw et Excalidraw vous permettent tous deux de commencer à dessiner gratuitement dans un navigateur.** Le choix dépend de la façon dont vous organisez vos dessins et de ce que vous souhaitez modifier par la suite."
     },
     "alt:tldraw:overview": {
-      "h": "d2bcfb848158",
-      "t": "**Excalidraw transforme un organigramme saisi en boîtes que vous pouvez déplacer.** Dans tldraw, vous pouvez diviser un tableau en pages. AFFiNE conserve le dessin et vos notes écrites dans un seul document."
+      "h": "a6300ff9a55c",
+      "t": "Gardez plusieurs pages dans un même dessin tldraw ou transformez un organigramme saisi au clavier en blocs déplaçables dans Excalidraw. AFFiNE regroupe vos dessins et vos notes dans un même document."
     },
     "alt:tldraw:orig.intro": {
       "h": "66e776ba53bc",
@@ -124,17 +124,9 @@
       "h": "31aef7811ff5",
       "t": "Un plan de lancement dans Excalidraw. La zone de construction est déplacée vers la droite et vers l'arrière, et ses flèches restent attachées."
     },
-    "alt:tldraw:app:excalidraw.slides[0].caption": {
-      "h": "968eb461a96e",
-      "t": "Le plan de lancement est fictif."
-    },
     "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
       "h": "31aef7811ff5",
       "t": "Un plan de lancement dans Excalidraw. La zone de construction est déplacée vers la droite et vers l'arrière, et ses flèches restent attachées."
-    },
-    "alt:tldraw:app:excalidraw.slides[0].clip.caption": {
-      "h": "968eb461a96e",
-      "t": "Le plan de lancement est fictif."
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -256,14 +248,6 @@
       "h": "ac91f1570ec6",
       "t": "Un tableau intitulé Plan de lancement du printemps dans AFFiNE, avec trois notes colorées, une liste de contrôle, une photo d'un vieux bus et trois cases reliées par des flèches"
     },
-    "alt:tldraw:app:affine.slides[0].caption": {
-      "h": "968eb461a96e",
-      "t": "Le plan de lancement est fictif."
-    },
-    "alt:tldraw:app:affine.slides[0].credit.text": {
-      "h": "a161a99eaa69",
-      "t": "Photo : Pablo García Saldaña, CC0"
-    },
     "alt:tldraw:app:affine.rev.intro": {
       "h": "766f42d74f05",
       "t": "AFFiNE place le tableau dans votre espace de travail, en mode tableau blanc sans bord, avec des cadres, des flèches et des notes. Nous avons uniquement réalisé la planche sur la photo ; le reste provient de la documentation et du code de ses créateurs."
@@ -369,28 +353,12 @@
       "t": "Toutes les 20 cartes que nous avons collées à partir de tldraw sont arrivées uniquement sous forme de texte brut. Vous devrez redessiner les cases et les flèches dans Excalidraw."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
-      "h": "3376bd93b5d9",
-      "t": "Pas essayé"
+      "h": "44c23fb4e5a7",
+      "t": "Impossible d’ouvrir les fichiers tldraw"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "af3204b77718",
-      "t": "Nous n'avons pas essayé de déplacer un tableau tldraw dans AFFiNE."
-    },
-    "alt:tldraw:cred[0].text": {
-      "h": "98837f3b91e4",
-      "t": "Photo du board AFFiNE : Le plan de lancement est établi."
-    },
-    "alt:tldraw:cred[1].text": {
-      "h": "2ecfa3637935",
-      "t": "Clip du plan de lancement Excalidraw : Le plan de lancement est constitué."
-    },
-    "orig:tldraw:plans": {
-      "h": "50dac0b4cb0e",
-      "t": "tldraw répertorie ses tableaux blancs Web et de bureau comme **gratuits**. Le compte gratuit ajoute des commentaires et une liste de tableaux enregistrés. Les développeurs qui utilisent la boîte à outils dans un produit en direct ont besoin d'une licence. Vérifié en décembre 2026."
-    },
-    "orig:tldraw:guideLink": {
-      "h": "c5fb3f25f142",
-      "t": "Comparez les alternatives à tldraw"
+      "h": "75d4ca238237",
+      "t": "La liste d’importation d’AFFiNE propose Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx et Snapshot, mais ne mentionne pas tldraw. Nous avons essayé d’importer un fichier de tableau .tldr avec l’option Markdown dans un espace de travail local, mais l’importation a échoué avec le message “No file selected” et aucun nouveau document n’a été créé."
     },
     "cmp:tldraw:takeaway": {
       "h": "121669e38407",
@@ -576,6 +544,98 @@
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
+    "cmp:tldraw:trial.scope": {
+      "h": "9f0bf58f3fda",
+      "t": "Médiane du temps total pour huit graphiques sur trois séries · 26 décembre 2026"
+    },
+    "cmp:tldraw:trial.summary": {
+      "h": "0b3aeaaf4a32",
+      "t": "Excalidraw a ouvert nos grands plans de salle un peu plus vite. tldraw a été un peu plus rapide pour déplacer les 3,240 places et annuler le déplacement. Le plus grand écart concernait le déplacement des places, avec environ 72 millisecondes par graphique en moyenne. Vous le remarquerez à peine. Les deux ont obtenu la note maximale (A), car nous avions convenu avant le test de considérer comme équivalentes les actions prenant jusqu’à 100 millisecondes de plus, soit 800 millisecondes pour les huit actions de chaque total."
+    },
+    "cmp:tldraw:trial.method": {
+      "h": "d1abbdefcfd3",
+      "t": "Nous avons intégré tldraw 5.7.0 et Excalidraw 0.18.1 dans deux pages de test locales distinctes. Nous les avons exécutés hors ligne dans Chrome 159.0.8154.113 sans interface graphique, sur le même Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2). Chaque série comprenait huit plans de salle différents. Pour chaque tâche, nous avons additionné les huit temps d’attente et retenu le total médian des trois séries. Nous avons lancé le chronomètre à l’ouverture du plan, au début du déplacement des places sélectionnées ou à l’appui sur Undo. Nous l’avons arrêté quand le plan entier était en place et que la page répondait de nouveau. Nous avons inclus tout blocage de plus d’une seconde survenant dans les deux secondes suivantes. Un second lecteur IA a vérifié les 144 images finales sans connaître les noms des applications ni les temps et n’a trouvé aucune erreur. Ces résultats ne vous indiquent pas la vitesse de chargement des sites, ni ce que l’on ressent en dessinant à la main ou en travaillant à plusieurs."
+    },
+    "cmp:tldraw:trial.gn[tldraw]": {
+      "h": "0de84cabd37e",
+      "t": "Ces notes comparent uniquement les deux éditeurs exécutés dans nos propres pages de test. AFFiNE n’a pas été inclus dans ce test."
+    },
+    "cmp:tldraw:trial.gn[Excalidraw]": {
+      "h": "0de84cabd37e",
+      "t": "Ces notes comparent uniquement les deux éditeurs exécutés dans nos propres pages de test. AFFiNE n’a pas été inclus dans ce test."
+    },
+    "cmp:tldraw:qa[0][0]": {
+      "h": "50ba8c8cc116",
+      "t": "tldraw est-il open source ?"
+    },
+    "cmp:tldraw:qa[0][1]": {
+      "h": "e93e45fe0fed",
+      "t": "**Vous pouvez consulter le code de tldraw, mais sa licence comporte des limites.** Pour l’utiliser dans un produit en service, il faut une licence d’essai, commerciale ou amateur. La licence MIT d’Excalidraw ne comporte pas cette condition. La majeure partie d’AFFiNE, y compris l’éditeur de tableau blanc, est sous licence MIT, mais le code du serveur et une partie du code natif pour ordinateur utilisent la licence propre à AFFiNE."
+    },
+    "cmp:tldraw:qa[0][2]": {
+      "h": "6b93c651a69c",
+      "t": "Licence de tldraw"
+    },
+    "cmp:tldraw:qa[1][0]": {
+      "h": "75c216690f94",
+      "t": "Faut-il un compte pour utiliser tldraw ?"
+    },
+    "cmp:tldraw:qa[1][1]": {
+      "h": "67219b81d50e",
+      "t": "**Pas pour dessiner ou enregistrer une image.** Vous avez besoin d’un compte gratuit pour partager depuis le site de tldraw ou conserver vos tableaux dans une liste. Enregistrez votre travail sans être connecté dans un fichier avant de créer un compte, car les tableaux conservés dans le navigateur peuvent se perdre pendant la transition."
+    },
+    "cmp:tldraw:qa[1][2]": {
+      "h": "24c136df5eac",
+      "t": "Ce qu’apporte un compte tldraw"
+    },
+    "cmp:tldraw:qa[2][0]": {
+      "h": "54db775e68f0",
+      "t": "Excalidraw propose-t-il des pages ?"
+    },
+    "cmp:tldraw:qa[2][1]": {
+      "h": "6c024f8f124e",
+      "t": "**Non.** Placez chaque sujet dans son propre cadre sur un grand canevas. Le mod Present frames vous permet de passer de l’un à l’autre avec les touches fléchées. Plus vous permet de conserver des dessins séparés dans des dossiers."
+    },
+    "cmp:tldraw:qa[2][2]": {
+      "h": "4f55d1f7d8a8",
+      "t": "Obtenir le mod Present frames"
+    },
+    "cmp:tldraw:qa[3][0]": {
+      "h": "8b46af7158ca",
+      "t": "Où sont enregistrés mes dessins Excalidraw ?"
+    },
+    "cmp:tldraw:qa[3][1]": {
+      "h": "84519a99cac7",
+      "t": "**Dans votre navigateur, un à la fois.** Vider les données du navigateur peut les effacer ; enregistrez donc dans un fichier tout ce que vous souhaitez garder. Plus ajoute des dossiers et un stockage cloud pour $7 par mois et par personne, ou $6 par mois avec un paiement annuel."
+    },
+    "cmp:tldraw:qa[3][2]": {
+      "h": "77bbd3450517",
+      "t": "Ce qui est inclus dans Excalidraw Plus"
+    },
+    "cmp:tldraw:qa[4][0]": {
+      "h": "3bf3539ef26a",
+      "t": "Qui devrait rester sur tldraw ?"
+    },
+    "cmp:tldraw:qa[4][1]": {
+      "h": "e7fd171772b0",
+      "t": "**Restez-y si vous devez continuer à modifier vos tableaux existants, utiliser des pages séparées ou envoyer souvent des liens que les destinataires doivent seulement consulter.** tldraw est gratuit, vous n’avez donc pas de facture à éviter. Passez à Excalidraw si vous voulez dessiner tout de suite avec d’autres personnes sans compte, avoir accès à toutes les couleurs ou ajouter un tableau blanc à votre propre produit. Choisissez AFFiNE si vous voulez réunir vos tableaux et vos notes dans un espace de travail que vous pouvez héberger vous-même, gratuitement jusqu’à dix personnes sur votre propre serveur."
+    },
+    "cmp:tldraw:qa[4][2]": {
+      "h": "bcd0c7cc2a19",
+      "t": "Ouvrir Excalidraw"
+    },
+    "cmp:tldraw:qa[5][0]": {
+      "h": "6976940868c9",
+      "t": "Faut-il un compte pour AFFiNE ?"
+    },
+    "cmp:tldraw:qa[5][1]": {
+      "h": "c70f78f2d233",
+      "t": "**Pas pour dessiner en local.** L’application de bureau AFFiNE conserve un espace de travail local sur votre appareil. Pour dessiner à plusieurs dans un espace de travail cloud, il faut un compte gratuit et une invitation par e-mail."
+    },
+    "cmp:tldraw:qa[5][2]": {
+      "h": "2a68f7d87267",
+      "t": "Fonctionnement des espaces de travail AFFiNE"
+    },
     "gr:alternatives/tldraw:Excalidraw:Development.s": {
       "h": "f82d7b4ce3c8",
       "t": "Les versions datées que nous avons trouvées couvrent la bibliothèque de dessins et le service payant d'Excalidraw, ne laissant aucune trace datée de l'application Web gratuite."
@@ -583,14 +643,6 @@
     "gr:alternatives/tldraw:Excalidraw:Development.st": {
       "h": "987258b91c64",
       "t": "Aucune sortie datée"
-    },
-    "gr:alternatives/tldraw:Excalidraw:Performance.s": {
-      "h": "6d63002788d1",
-      "t": "Nous n’avons pas noté Excalidraw et tldraw pour leur vitesse. Lors d'un essai avec une carte en forme de 995, les deux applications ont terminé chaque tâche en moins d'une demi-seconde, ce qui est trop rapide pour une note équitable."
-    },
-    "gr:alternatives/tldraw:Excalidraw:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
     },
     "gr:alternatives/tldraw:tldraw:Compatibility.s": {
       "h": "d5deac8cfaf7",
@@ -608,25 +660,9 @@
       "h": "987258b91c64",
       "t": "Aucune sortie datée"
     },
-    "gr:alternatives/tldraw:tldraw:Performance.s": {
-      "h": "6d63002788d1",
-      "t": "Nous n’avons pas noté Excalidraw et tldraw pour leur vitesse. Lors d'un essai avec une carte en forme de 995, les deux applications ont terminé chaque tâche en moins d'une demi-seconde, ce qui est trop rapide pour une note équitable."
-    },
-    "gr:alternatives/tldraw:tldraw:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
-    },
-    "gr:alternatives/tldraw:AFFiNE:Compatibility.s": {
-      "h": "b74b76c3f995",
-      "t": "Nous avons ajouté AFFiNE le 24 décembre 2026, et n'avons pas testé la manière dont ses cartes sont transférées vers ou depuis tldraw et Excalidraw."
-    },
-    "gr:alternatives/tldraw:AFFiNE:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "gr:alternatives/tldraw:AFFiNE:Performance.s": {
-      "h": "4c109e9b63e8",
-      "t": "Nous n'avons pas chronométré AFFiNE, car sa liste d'importation ne contient aucune entrée pour les tableaux tldraw."
+      "h": "e12a24e15c53",
+      "t": "Nous avons testé deux éditeurs de dessin intégrés à nos propres pages web. Nous n’avons pas exécuté l’espace de travail AFFiNE dans ces pages."
     },
     "gr:alternatives/tldraw:AFFiNE:Performance.st": {
       "h": "51e3a01219f2",

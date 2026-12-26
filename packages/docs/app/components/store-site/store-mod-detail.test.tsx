@@ -437,11 +437,14 @@ it.each(publicMods.filter((mod) => !modDetail(mod)))(
       modName(mod.id),
     );
     // oracle-change: Short pages with benefits replace the one-line summary.
-    // oracle-change: Highlight markers show as emphasis, so readers see the text without them.
-    const intro = stripHighlights(
-      modBenefits(mod.id, "en-US")?.intro ?? modSummary(mod.id),
-    );
-    expect(container.textContent).toContain(intro);
+    const intro = modBenefits(mod.id, "en-US")?.intro ?? modSummary(mod.id);
+    // oracle-change: One complete paragraph must survive inline emphasis without exposing its markers.
+    expect(container.textContent).not.toContain("**");
+    expect(
+      [...container.querySelectorAll("p")].filter(
+        (p) => p.textContent === stripHighlights(intro),
+      ),
+    ).toHaveLength(1);
     const image = modPoster(mod);
     const shown = [
       ...container.querySelectorAll('a[href^="/store-preview/"] img'),

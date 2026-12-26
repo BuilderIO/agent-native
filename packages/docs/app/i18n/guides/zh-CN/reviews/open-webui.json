@@ -4,45 +4,13 @@
       "h": "5d9462e4891d",
       "t": "Open WebUI 评测 2027：它能取代 ChatGPT 吗？"
     },
-    "rev:open-webui:desc": {
-      "h": "8c6b2ec30fb6",
-      "t": "Open WebUI 可在你掌控的免费聊天界面中运行本地或托管的 AI 模型。你可以选择模型并离线使用，但需要自己配置模型，ChatGPT 内置的搜索和图像工具也不会自动提供。"
-    },
     "rev:open-webui:edition": {
       "h": "4e8b174e218c",
       "t": "文档查阅时间：2026 年 12 月"
     },
     "rev:open-webui:intro": {
-      "h": "884bac358668",
-      "t": "使用 Open WebUI 时，你可以为聊天选择本地或托管模型，不必把聊天记录绑定到某一家 AI 服务商。"
-    },
-    "rev:open-webui:v.intro": {
-      "h": "2558d802b059",
-      "t": "Open WebUI 的指南介绍了如何与本地或托管模型聊天、并排比较两个回答，以及使用本地模型离线工作。**应用免费，但模型需要你自行提供，设置也要自己维护**，无需依赖 OpenAI 运行所有服务。"
-    },
-    "rev:open-webui:v.good[0]": {
-      "h": "103eeb2ef811",
-      "t": "**你可以在聊天过程中切换模型。**使用 /model 命令即可更改下一个回答所用的模型，无需新建对话。"
-    },
-    "rev:open-webui:v.good[1]": {
-      "h": "00e6bdd4545f",
-      "t": "**你可以离线聊天。**搭配本地模型运行应用时无需联网；使用托管模型时，你的消息仍会发送给相应服务商。"
-    },
-    "rev:open-webui:v.good[2]": {
-      "h": "de2aa5edf085",
-      "t": "**一套设置可以供全家使用。**一位家长在家中运行 Open WebUI，并为孩子单独创建了账户。请注意，Open WebUI 提醒管理员可能可以查看其他用户的聊天记录。"
-    },
-    "rev:open-webui:v.bad[0]": {
-      "h": "5ff5903b6379",
-      "t": "**模型需要你自行提供。**本地模型会使用你的硬件；使用 OpenAI API 聊天的费用与 ChatGPT Plus 分开计算。"
-    },
-    "rev:open-webui:v.bad[1]": {
-      "h": "08b5174ae3e3",
-      "t": "**网页搜索和图像生成功能需要额外设置。**管理员必须启用网页搜索；图像生成则需要连接外部图像服务。"
-    },
-    "rev:open-webui:v.bad[2]": {
-      "h": "68237d01d5ec",
-      "t": "**手机端使用取决于你的服务器。**手机上通过浏览器使用，因此离家后访问需要远程连接到主机。"
+      "h": "fb4ab2ec9f86",
+      "t": "Open WebUI 是一款免费的聊天应用，由您自行运行，适合想自己选择模型，而不是使用某一家服务商模型的人。您可以在自己的电脑上运行模型并离线保存聊天记录，也可以连接托管模型。"
     },
     "rev:open-webui:choice": {
       "h": "2b86dea2d16d",
@@ -53,16 +21,16 @@
       "t": "**你可以选择由哪个模型回答问题**，既可以在自己的电脑上本地运行，也可以通过托管服务商使用。"
     },
     "rev:open-webui:headline": {
-      "h": "7479be553ed8",
-      "t": "同时向两个模型提问会怎样？"
+      "h": "3bce1d95cd3d",
+      "t": "如果您用过 ChatGPT，会觉得 Open WebUI 熟悉吗？"
     },
     "rev:open-webui:body": {
-      "h": "f8e71728b530",
-      "t": "你可以将同一个提示词发送给两个模型并排回答，然后**选出想要继续讨论的回答**再提出后续问题。"
+      "h": "375125007f6c",
+      "t": "**会。它的聊天窗口会让您感到熟悉，回答也支持以类似的方式再试一次。**打开回答的菜单，可以重新生成、补充细节或让内容更简洁，还可以使用计数旁边的箭头切换不同版本。"
     },
     "rev:open-webui:result": {
-      "h": "926bb677fd2e",
-      "t": "下一条消息会接着所选回答继续，让两个模型都能将该回答作为上下文。"
+      "h": "7ff788def2c1",
+      "t": "您也可以把同一条提示词同时发给两个模型并排比较，然后选择想继续使用的回复。下一条消息会基于该回复继续对话，两个模型都会将它作为上下文。"
     },
     "rev:open-webui:snag": {
       "h": "f5b5540fedd7",
@@ -73,16 +41,48 @@
       "t": "功能：Open WebUI 能取代 ChatGPT 吗？"
     },
     "rev:open-webui:tradeoff": {
-      "h": "92f726fb493e",
-      "t": "ChatGPT 开箱即提供网页搜索和图像生成，而 Open WebUI 需要你自行配置这两项功能。**功能表涵盖完整版 Open WebUI**；Agent-Native 版本不包含文档搜索。"
+      "h": "10ede918192d",
+      "t": "ChatGPT 开箱即用地提供网页搜索和图像生成，而 Open WebUI 需要您自行配置这两项功能。**功能表展示的是 Open WebUI 的完整版本**；通过 Get 安装的版本不包含文档搜索。"
     },
     "rev:open-webui:takeaway": {
-      "h": "4e58e628bf65",
-      "t": "**如果你想在本地运行模型，可以切换到 Open WebUI。**迁移聊天记录前，先试着问一个你知道答案的问题。Open WebUI 提醒，共享服务器的管理员可能可以查看你的聊天记录。\n\n**如果你希望由服务商运行模型，可以继续使用 ChatGPT。**OpenAI 的指南将网页搜索和图像生成列为内置工具。"
+      "h": "266498d576de",
+      "t": "**如果您想在本地运行模型，可以切换到 Open WebUI。**迁移聊天记录前，先试着问一个您知道答案的问题。\n\nOpen WebUI 提醒，共享服务器的管理员可能能够读取您的聊天记录。\n\n**如果您希望由其他人运行模型，可以继续使用 ChatGPT。**OpenAI 的指南将网页搜索和图像生成列为内置工具。"
     },
     "rev:open-webui:activity": {
-      "h": "a30907adb1d0",
-      "t": "**Open WebUI 一直在持续开发，最近更新更频繁。**从 2026 年 6 月到 11 月，它的公开代码每月变更至少 400 次，10 月和 11 月都超过 1,200 次。统计包含自动生成的变更。"
+      "h": "50e19415217a",
+      "t": "**Open WebUI 持续获得维护，最近更新更多。**从 2026 年 6 月到 11 月，它的公开代码每个月至少有 400 次变更，10 月和 11 月都超过 1,200 次，其中包含自动生成的变更。"
+    },
+    "rev:open-webui:desc": {
+      "h": "8c6b2ec30fb6",
+      "t": "Open WebUI 可在你掌控的免费聊天界面中运行本地或托管的 AI 模型。你可以选择模型并离线使用，但需要自己配置模型，ChatGPT 内置的搜索和图像工具也不会自动提供。"
+    },
+    "rev:open-webui:v.intro": {
+      "h": "6cd35f7be30b",
+      "t": "Open WebUI 让您掌控聊天背后的模型。**应用本身免费，但模型由您提供，设置也由您负责**，无需依赖 OpenAI 运行所有服务。"
+    },
+    "rev:open-webui:v.good[0]": {
+      "h": "103eeb2ef811",
+      "t": "**你可以在聊天过程中切换模型。**使用 /model 命令即可更改下一个回答所用的模型，无需新建对话。"
+    },
+    "rev:open-webui:v.good[1]": {
+      "h": "a004f43bdc6a",
+      "t": "**您可以离线聊天。**使用本地模型时，聊天记录会留在您的电脑上；使用托管模型时，您发送的内容仍会传给它。"
+    },
+    "rev:open-webui:v.good[2]": {
+      "h": "eb93c04330e0",
+      "t": "**一套设置可以供全家使用。**每个人都有独立账户，但管理员可能能够读取其他用户的聊天记录。"
+    },
+    "rev:open-webui:v.bad[0]": {
+      "h": "f271309bb024",
+      "t": "**模型由您提供。**本地模型使用您的硬件，托管模型的费用与任何 ChatGPT 套餐分开计算。"
+    },
+    "rev:open-webui:v.bad[1]": {
+      "h": "08b5174ae3e3",
+      "t": "**网页搜索和图像生成功能需要额外设置。**管理员必须启用网页搜索；图像生成则需要连接外部图像服务。"
+    },
+    "rev:open-webui:v.bad[2]": {
+      "h": "68237d01d5ec",
+      "t": "**手机端使用取决于你的服务器。**手机上通过浏览器使用，因此离家后访问需要远程连接到主机。"
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -93,8 +93,8 @@
       "t": "默认设置界面"
     },
     "rev:open-webui:method[0][2]": {
-      "h": "8dd0e4b87efd",
-      "t": "会要求第一个使用者创建管理员账户。我们没有创建账户，因此有关聊天导入的详情来自文档。"
+      "h": "db8e6f2fde17",
+      "t": "会要求第一个使用者创建管理员账户。我们在一台离线 Linux 服务器上创建了账户。我们根据 OpenAI Cookbook 中的食谱数据创建了 10 段各含两条消息的聊天记录，并将它们保存为 ChatGPT 的 conversations.json 格式。Open WebUI 0.14.3 在 Linux 上成功导入了全部 10 段。我们检查了保存的标题、每段聊天中的两条消息、发言者和消息顺序。我们没有测试直接导入 ZIP、附件或将聊天记录迁回 ChatGPT。"
     },
     "rev:open-webui:method[1][0]": {
       "h": "fcb56ccd1381",
@@ -109,8 +109,12 @@
       "t": "活动图统计代码变更次数。开发评分统计应用发布带日期版本的月份数。"
     },
     "rev:open-webui:method[4][0]": {
+      "h": "03e9926f9894",
+      "t": "桌面应用需要 5 GB 磁盘空间，系统需为 macOS 12 或更高版本、Windows 10 或更高版本，或 Linux。"
+    },
+    "rev:open-webui:method[5][0]": {
       "h": "7e871e7a2efa",
-      "t": "Claude 起草了这篇评测，GPT 进行了编辑，Gemini 和 Muse 协助整理用户反馈。GPT 和 ChatGPT 由 OpenAI 开发；Anthropic、Google 和 Meta 也开发了各自的助手。"
+      "t": "Claude 起草了这篇评测，GPT 进行了编辑，Gemini 和 Muse 帮忙整理用户反馈。OpenAI 开发了 GPT 和 ChatGPT，Anthropic、Google 和 Meta 则开发了竞品助手。"
     },
     "rev:open-webui:compat.heading": {
       "h": "6ccd99195477",
@@ -141,12 +145,12 @@
       "t": "需要了解的情况"
     },
     "rev:open-webui:compat.table.row[0].c[0]": {
-      "h": "3f083d0a0463",
-      "t": "文档有说明，未经测试"
+      "h": "7e136b111e9e",
+      "t": "10 段样本聊天记录中成功导入 10 段"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "6ba71d0f41ae",
-      "t": "文档说明，导入 ZIP 文件会将已编辑的消息和重新生成的回答转换为分支；图片和附件不会迁移。"
+      "h": "a59a4b036325",
+      "t": "解压导出文件，然后在 Settings → Data Controls → Import Chats 中选择 conversations.json。我们的测试仅涵盖文本。"
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -169,32 +173,36 @@
       "t": "Open WebUI 能给我更好的回答吗？"
     },
     "rev:open-webui:story:another-try.b[0].t[0]": {
-      "h": "48cdc9932638",
-      "t": "**可以，你能比较新回答和第一个回答，而且不会丢失原回答。**重新生成任意回答后，可用计数旁边的箭头在不同版本间切换。概览图会显示对话分支的位置。"
+      "h": "13240700eeed",
+      "t": "**可以，您可以将新回复与第一条回复进行比较，而不会丢失它。**重新生成任意回答，然后使用计数旁边的箭头切换不同版本。"
     },
-    "rev:open-webui:story:another-try.b[1].img[0].alt": {
+    "rev:open-webui:story:another-try.b[1].t[0]": {
+      "h": "e95999223ca3",
+      "t": "概览图会显示对话从哪里分支。"
+    },
+    "rev:open-webui:story:another-try.b[2].img[0].alt": {
       "h": "eb697c6f9058",
-      "t": "Open WebUI 的“建议修改”菜单，列出“再试一次”、“补充细节”和“更简洁”"
+      "t": "Open WebUI 的“Suggest a change”菜单，列出 Try Again、Add Details 和 More Concise"
     },
-    "rev:open-webui:story:another-try.b[1].img[0].detail": {
-      "h": "d5530ea87440",
-      "t": "再次提问"
+    "rev:open-webui:story:another-try.b[2].img[0].detail": {
+      "h": "172254a8e41e",
+      "t": "Suggest a change 菜单"
     },
-    "rev:open-webui:story:another-try.b[1].img[1].alt": {
+    "rev:open-webui:story:another-try.b[2].img[1].alt": {
       "h": "ce3056acc2a7",
-      "t": "Open WebUI 第二个回答下方显示 2/2 计数，两侧各有一个箭头；第一个回答不可见"
+      "t": "Open WebUI 中第二条回答下方显示 2/2 计数和两侧箭头；第一条回答不可见"
     },
-    "rev:open-webui:story:another-try.b[1].img[1].detail": {
-      "h": "7d29844cc6ef",
-      "t": "两个版本都保留"
-    },
-    "rev:open-webui:story:another-try.b[2].t[0]": {
-      "h": "ecae76fc5fae",
-      "t": "**好处：**你可以尝试不同方向，也能回到之前的确切回答。一位经常使用的用户表示，分支功能“让我用大多数其他界面都不习惯了”。"
+    "rev:open-webui:story:another-try.b[2].img[1].detail": {
+      "h": "6f5250f7c779",
+      "t": "2/2 计数"
     },
     "rev:open-webui:story:another-try.b[3].t[0]": {
-      "h": "ababc1a09a46",
-      "t": "**需要注意：**同一位用户提到，概览图中的跳转有时不够准确。对同一模型重新提问可能会重复相同错误；即使两个模型给出相同答案，也不能证明事实正确，因此重要说法要对照来源核实。"
+      "h": "ecae76fc5fae",
+      "t": "**优点：**您可以尝试不同方向，也能回到之前的原始回复。一位长期用户表示，分支功能“让我用大多数其他界面都不习惯了”。"
+    },
+    "rev:open-webui:story:another-try.b[4].t[0]": {
+      "h": "ab3fe13ca791",
+      "t": "**需要留意：**同一位用户指出，概览图中的跳转有时不够准确。重试可能会重复同一个错误，而且两个模型意见一致也不能证明事实正确，因此请对照来源核实重要说法。"
     },
     "rev:open-webui:story:another-try.credit[0]": {
       "h": "949b2bad4e06",
@@ -221,16 +229,20 @@
       "t": "Open WebUI 能读取我的文档吗？"
     },
     "rev:open-webui:story:documents.b[0].t[0]": {
-      "h": "66a6bfb19d7f",
-      "t": "**只有完整版可以搜索你的文件。**通过 Agent-Native 版本的 Get 安装时，不包含文档搜索功能。在完整版中，你可以附加文件并就文件内容提问，也可以把常用文档放进可重复使用的集合中进行跨文档搜索。"
+      "h": "d5e8066fd89f",
+      "t": "**只有完整版本才能搜索您的文件。**通过 Get 安装的 Agent-Native 版本不包含文档搜索。"
     },
     "rev:open-webui:story:documents.b[1].t[0]": {
-      "h": "3c03a36d2380",
-      "t": "**好处：**文内引用会链接回来源段落，方便你核实回答。"
+      "h": "0519834b1ec9",
+      "t": "在完整版本中，您可以附加文件并针对文件提问，也可以将常用文档放进可重复使用的集合中，方便一起搜索。"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
+      "h": "3c03a36d2380",
+      "t": "**优点：**行内引用会链接回来源段落，方便您核实回答。"
+    },
+    "rev:open-webui:story:documents.b[3].t[0]": {
       "h": "33b78a977ef8",
-      "t": "**需要注意：**检索可能会漏掉长文件中的段落。若要发送整份文档，需要启用 Preload files，而且全文仍须能装入模型的内存。"
+      "t": "**需要留意：**检索可能会漏掉长文件中的段落。若要发送整份文档，需要启用 Preload files，而且全文仍需能放进模型的内存中。"
     },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
@@ -249,8 +261,8 @@
       "t": "Open WebUI 真的免费吗？"
     },
     "rev:open-webui:qa[0][1]": {
-      "h": "87ae933e009f",
-      "t": "**是的，您可以免费自行托管。**托管模型和租用服务器可能会产生额外费用。如果在滚动的 30 天内有超过 50 人使用，请保留 Open WebUI 的名称和徽标，除非您获得书面许可或拥有企业许可证。"
+      "h": "dec2dc5aa7a0",
+      "t": "**可以免费自行托管。**托管模型和租用服务器可能会产生额外费用。30 天内用户超过 50 人时，除非获得许可或持有企业许可证，否则请保留 Open WebUI 名称和徽标。"
     },
     "rev:open-webui:qa[0][2]": {
       "h": "0394042439e1",
@@ -261,8 +273,8 @@
       "t": "Open WebUI 能保护隐私吗？"
     },
     "rev:open-webui:qa[1][1]": {
-      "h": "56bfa9c3ac59",
-      "t": "**这取决于您在哪里运行它。**如果应用和模型都在您自己的电脑上，您可以离线聊天。托管模型会收到您发送的内容，共享服务器的管理员也可能能看到您的聊天记录。"
+      "h": "4ecc6e40d2e3",
+      "t": "**取决于您的运行方式。**如果在电脑上使用应用和本地模型，聊天记录可以保持离线；托管模型会收到您发送的内容，共享服务器的管理员也可能能够读取聊天记录。"
     },
     "rev:open-webui:qa[1][2]": {
       "h": "0be522089fd6",
@@ -273,8 +285,8 @@
       "t": "使用 Open WebUI 需要什么样的电脑？"
     },
     "rev:open-webui:qa[2][1]": {
-      "h": "423872dd8bde",
-      "t": "**所需内存取决于模型。**桌面应用需要 5 GB 磁盘空间，以及 macOS 12 或更高版本、Windows 10 或更高版本，或 Linux。托管模型则在服务商的服务器上运行。"
+      "h": "47259d070a5a",
+      "t": "**所需内存取决于模型。**托管模型则运行在服务商的服务器上。"
     },
     "rev:open-webui:qa[2][2]": {
       "h": "930ffac2fb13",
@@ -285,8 +297,8 @@
       "t": "我可以在 Open WebUI 中使用 ChatGPT 套餐吗？"
     },
     "rev:open-webui:qa[3][1]": {
-      "h": "5a4b62b1bb46",
-      "t": "**普通聊天不行。**在 Open WebUI 中使用 OpenAI 的模型需要开发者账户，费用与 ChatGPT Plus 分开计算。设置好 OpenAI 的 Codex 代理和 Open WebUI 的 Open Terminal 插件后，您可以使用套餐进行编程。"
+      "h": "6d54104f60a8",
+      "t": "**普通聊天不支持。**OpenAI 的模型需要通过开发者账户使用，费用与 ChatGPT Plus 分开计算；但完成 OpenAI 的 Codex agent 和 Open WebUI 的 Open Terminal add-on 设置后，您的套餐可用于编程。"
     },
     "rev:open-webui:qa[3][2]": {
       "h": "a5897d39b135",
@@ -297,8 +309,8 @@
       "t": "之后还能回到 ChatGPT 吗？"
     },
     "rev:open-webui:qa[4][1]": {
-      "h": "d49ae5248624",
-      "t": "**您可以从 Open WebUI 导出聊天记录，但 ChatGPT 没有已公布的导入方式。**您会得到一个包含所有消息的文件。图片和附件不包含在内，请另行保存。另一份 Open WebUI 副本可以读取该文件。"
+      "h": "17f0a0f51862",
+      "t": "**您可以导出聊天记录，但 ChatGPT 无法导入。**导出的文件包含所有消息，但不含图片或附件，因此请另行保存；另一份 Open WebUI 可以读取该文件。"
     },
     "rev:open-webui:qa[4][2]": {
       "h": "0184e73ee6ff",
@@ -371,14 +383,6 @@
     "gr:reviews/open-webui:ChatGPT:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
-    },
-    "gr:reviews/open-webui:Open WebUI:Compatibility.s": {
-      "h": "1f2f336c33f9",
-      "t": "Open WebUI 的默认设置要求您创建管理员账户。我们没有创建账户，因此无法测试导入 10 条示例聊天记录。"
-    },
-    "gr:reviews/open-webui:Open WebUI:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
     },
     "gr:reviews/open-webui:Open WebUI:Performance.s": {
       "h": "89796262c4e4",

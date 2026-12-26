@@ -1,0 +1,656 @@
+{
+  "units": {
+    "alt:tinypng:lead": {
+      "h": "b7a47f8b5c3c",
+      "t": "**MAZANOKE vous offre le traitement par lots de TinyPNG sans envoyer vos images en ligne ni limite de 5 MB.** Squoosh est plus pratique pour choisir le niveau de détail à sacrifier sur une seule image."
+    },
+    "alt:tinypng:overview": {
+      "h": "4a5a8e72fb86",
+      "t": "Gardez TinyPNG pour compresser automatiquement les images que vous importez dans WordPress. Pour un site où vous choisissez les formats d’image, Squoosh vous permet de prévisualiser l’AVIF ou le JPEG XL avant l’enregistrement."
+    },
+    "alt:tinypng:orig.intro": {
+      "h": "2d46e538dd96",
+      "t": "Un site web qui réduit la taille d’un lot d’images à votre place, sans rien à régler."
+    },
+    "alt:tinypng:orig.rev.intro": {
+      "h": "f78d8c0fd410",
+      "t": "TinyPNG est le choix idéal si vous voulez éviter les réglages et que sa compression automatique vous convient, ou si vous souhaitez qu’un site web réduise vos images importées tout seul."
+    },
+    "alt:tinypng:orig.rev.good[0]": {
+      "h": "2a7fdffd177c",
+      "t": "**Un glisser-déposer suffit pour traiter un lot, sans choisir de réglages.** Le site gratuit de TinyPNG accepte jusqu’à 20 images à la fois, et un utilisateur préfère ses résultats en JPEG et PNG à ceux de l’export de Photoshop, à taille égale."
+    },
+    "alt:tinypng:orig.rev.good[1]": {
+      "h": "8ea6700f6c22",
+      "t": "**Les logos conservent leur fond transparent.** TinyPNG réduit la taille des PNG en limitant leur palette de couleurs, tout en préservant la transparence."
+    },
+    "alt:tinypng:orig.rev.good[2]": {
+      "h": "10f360938824",
+      "t": "**Les sites WordPress peuvent réduire automatiquement la taille des images importées.** Son extension compresse chaque nouvelle image lors de sa publication, ce que ne font pas les deux outils de navigateur présentés ici."
+    },
+    "alt:tinypng:orig.rev.bad[0]": {
+      "h": "3344773a16df",
+      "t": "**Le site gratuit limite chaque fichier à 5 MB** et les conversions de format à trois par session. Les grandes photos vous obligent donc à utiliser un autre outil ou une formule payante."
+    },
+    "alt:tinypng:orig.rev.bad[1]": {
+      "h": "aea79e799774",
+      "t": "**Vous ne pouvez pas régler la compression.** Il n’y a pas de curseur de qualité si un bord ou un dégradé semble dégradé."
+    },
+    "alt:tinypng:orig.rev.bad[2]": {
+      "h": "eaf6cdbc5d12",
+      "t": "**Vos images quittent votre ordinateur.** TinyPNG indique pouvoir conserver les fichiers importés jusqu’à 48 heures. Pour un travail confidentiel ou non publié, vérifiez auprès de votre client ou utilisez un outil local."
+    },
+    "alt:tinypng:orig.rev.q[0].text": {
+      "h": "7ab6283c6aea",
+      "t": "Tinypng crée systématiquement des fichiers jpg et ping de meilleure qualité visuelle que l’algorithme d’exportation de Photoshop, à taille de fichier égale."
+    },
+    "alt:tinypng:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:tinypng:orig.rev.link": {
+      "h": "0d2e776ad891",
+      "t": "Visiter TinyPNG"
+    },
+    "alt:tinypng:orig.rev.qa[0].q": {
+      "h": "c2955882ac56",
+      "t": "Puis-je convertir gratuitement tout un lot en WebP ?"
+    },
+    "alt:tinypng:orig.rev.qa[0].a": {
+      "h": "51cf63ae36db",
+      "t": "Le site gratuit de TinyPNG permet de compresser jusqu’à 20 images par session, mais seules trois conversions sont incluses. Cette limite est commune à tous les formats."
+    },
+    "alt:tinypng:orig.rev.qa[0].sources[0]": {
+      "h": "53d0971d8743",
+      "t": "Les formules web de TinyPNG"
+    },
+    "alt:tinypng:orig.rev.qa[1].q": {
+      "h": "02cbef431522",
+      "t": "TinyPNG va-t-il dégrader mes images ?"
+    },
+    "alt:tinypng:orig.rev.qa[1].a": {
+      "h": "7f0218227b8c",
+      "t": "Cela dépend de l’image. TinyPNG qualifie le changement de presque invisible. Zoomez sur les bords nets et les forts contrastes. Gardez l’original, car les détails perdus ne peuvent pas être récupérés."
+    },
+    "alt:tinypng:orig.rev.qa[1].sources[0]": {
+      "h": "fa012ca06731",
+      "t": "TinyPNG"
+    },
+    "alt:tinypng:orig.rev.qa[2].q": {
+      "h": "d64af7ac6e3e",
+      "t": "L’extension WordPress gratuite de TinyPNG couvrira-t-elle tout mon site ?"
+    },
+    "alt:tinypng:orig.rev.qa[2].a": {
+      "h": "4eb1cf52793c",
+      "t": "Cela dépend du nombre d’images que vous ajoutez. Vous avez droit à 500 crédits gratuits par mois, mais WordPress crée plusieurs tailles pour chaque image, et chacune utilise un crédit. Selon TinyPNG, cela représente environ 100 images, ou 50 si vous les convertissez aussi. Vous pouvez désactiver les tailles inutiles."
+    },
+    "alt:tinypng:orig.rev.qa[2].sources[0]": {
+      "h": "657bb9729d35",
+      "t": "L’extension WordPress de TinyPNG"
+    },
+    "alt:tinypng:app:mazanoke.intro": {
+      "h": "6a6f305b02a1",
+      "t": "Une application web gratuite qui réduit la taille d’un lot d’images dans votre navigateur, sur votre appareil, sans compte ni envoi de fichiers."
+    },
+    "alt:tinypng:app:mazanoke.slides[0].alt": {
+      "h": "156404b54a3a",
+      "t": "Cinq photos traitées dans MAZANOKE, chacune avec sa nouvelle taille de fichier, le pourcentage économisé et un bouton Download, avec Download all au-dessus"
+    },
+    "alt:tinypng:app:mazanoke.slides[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:tinypng:app:mazanoke.slides[1].alt": {
+      "h": "53572660e087",
+      "t": "Les réglages de MAZANOKE, avec un curseur de qualité à 80%, le choix de conserver ou de limiter les dimensions, et les formats JPG, PNG, WebP et ICO pour la conversion"
+    },
+    "alt:tinypng:app:mazanoke.rev.intro": {
+      "h": "e8af4672dba9",
+      "t": "MAZANOKE est le remplaçant le plus proche de la zone de dépôt par lots de TinyPNG, sans limite de fichier de 5 MB ni envoi vers le cloud."
+    },
+    "alt:tinypng:app:mazanoke.rev.good[0]": {
+      "h": "c7d821324353",
+      "t": "**Un lot entier est traité en une seule fois.** Sélectionnez ou déposez plusieurs images, appliquez une valeur de qualité, une taille de fichier maximale ou une limite de pixels pour le côté le plus long, puis téléchargez les images individuellement ou dans une archive zip."
+    },
+    "alt:tinypng:app:mazanoke.rev.good[1]": {
+      "h": "0b93c67db303",
+      "t": "**Les photos ne quittent jamais votre appareil.** Tout se passe localement dans le navigateur, sans compte. L’outil fonctionne hors ligne une fois chargé et ouvre directement les fichiers HEIC de l’iPhone."
+    },
+    "alt:tinypng:app:mazanoke.rev.good[2]": {
+      "h": "363518209826",
+      "t": "**Les réglages par défaut ont réduit la taille de nos photos de test, mais celle des petites icônes a augmenté.** Nos cinq photos étaient plus légères à 80% de qualité, tandis que les petits symboles PNG étaient plus volumineux. Vérifiez les économies affichées dans la liste avant le téléchargement."
+    },
+    "alt:tinypng:app:mazanoke.rev.bad[0]": {
+      "h": "606c401c0844",
+      "t": "**Aucun aperçu en direct pendant le réglage de la qualité.** Vous ne voyez la nouvelle taille des fichiers qu’une fois le traitement terminé. Pour ajuster une photo délicate, il faut donc relancer le traitement."
+    },
+    "alt:tinypng:app:mazanoke.rev.bad[1]": {
+      "h": "a6b0b0bd13e2",
+      "t": "**Les formats de sortie se limitent à JPG, PNG, WebP et ICO.** L’outil peut ouvrir les fichiers AVIF et JPEG XL, mais ne peut pas les enregistrer dans ces formats."
+    },
+    "alt:tinypng:app:mazanoke.rev.bad[2]": {
+      "h": "45bb1b4bbe66",
+      "t": "**L’enregistrement de très grandes photos en PNG prend du temps.** Une photo de 51 mégapixels a pris environ 1 minute 45 secondes, contre environ 2 secondes dans Squoosh. Le fichier de Squoosh conservait toutes les couleurs, mais était trois fois plus volumineux. En WebP, MAZANOKE a pris moins de 3 secondes."
+    },
+    "alt:tinypng:app:mazanoke.rev.bad[3]": {
+      "h": "8031445883b6",
+      "t": "**Les logos SVG deviennent des PNG aplatis.** L’exportation d’un SVG le transforme en pixels. Gardez le SVG original si votre logo doit pouvoir changer d’échelle."
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[0].q": {
+      "h": "5376d9dccc0b",
+      "t": "De combien MAZANOKE réduit-il la taille des images ?"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[0].a": {
+      "h": "b2fbaf486689",
+      "t": "Vérifiez la taille avant le téléchargement, surtout pour les icônes. Avec les réglages standard, la taille de nos cinq photos a diminué de 8% à 62%. Celle de quatre petits symboles a augmenté de 9% à 20% lorsqu’ils ont été enregistrés en PNG avec jusqu’à 256 couleurs."
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[0].sources[0]": {
+      "h": "d91bb6d2b3f5",
+      "t": "La version de MAZANOKE que nous avons essayée"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[1].q": {
+      "h": "e2871411db28",
+      "t": "Mes images quittent-elles mon appareil avec MAZANOKE ?"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[1].a": {
+      "h": "d8aece663f12",
+      "t": "Non. Les créateurs de MAZANOKE indiquent que le traitement se fait sur votre appareil et que les images ne le quittent jamais. L’application ne nécessite pas de compte."
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[1].sources[0]": {
+      "h": "7e19779ec203",
+      "t": "Traitement sur l’appareil dans MAZANOKE"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[2].q": {
+      "h": "b8a600c3ee85",
+      "t": "MAZANOKE peut-il enregistrer en AVIF ou JPEG XL, ou réduire la taille d’un logo SVG ?"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[2].a": {
+      "h": "bc4d26dbba76",
+      "t": "Non, dans les trois cas. MAZANOKE enregistre en JPG, PNG, WebP ou ICO. L’ajout du JPEG XL fait encore l’objet d’une demande ouverte, et un logo SVG est exporté en image PNG plutôt qu’en SVG plus léger."
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[2].sources[0]": {
+      "h": "82f272c65428",
+      "t": "Formats d’enregistrement de MAZANOKE"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[2].sources[1]": {
+      "h": "65c1d096e128",
+      "t": "Demande pour le JPEG XL"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[2].sources[2]": {
+      "h": "adf5e100a993",
+      "t": "Conversion SVG par défaut dans MAZANOKE"
+    },
+    "alt:tinypng:app:squoosh.intro": {
+      "h": "0e707247ec39",
+      "t": "Une application web gratuite qui réduit la taille d’une image sur votre ordinateur et vous permet de comparer l’avant et l’après."
+    },
+    "alt:tinypng:app:squoosh.slides[0].alt": {
+      "h": "870a5b37ee15",
+      "t": "Un papillon sur des feuilles vertes et roses dans Squoosh. La ligne de comparaison glisse vers la gauche pour afficher la photo en huit couleurs, puis vers la droite pour montrer l’original, avant de revenir au milieu."
+    },
+    "alt:tinypng:app:squoosh.slides[0].caption": {
+      "h": "e289458a648b",
+      "t": "Le côté droit est réglé sur huit couleurs exprès."
+    },
+    "alt:tinypng:app:squoosh.slides[0].clip.alt": {
+      "h": "870a5b37ee15",
+      "t": "Un papillon sur des feuilles vertes et roses dans Squoosh. La ligne de comparaison glisse vers la gauche pour afficher la photo en huit couleurs, puis vers la droite pour montrer l’original, avant de revenir au milieu."
+    },
+    "alt:tinypng:app:squoosh.slides[0].clip.caption": {
+      "h": "e289458a648b",
+      "t": "Le côté droit est réglé sur huit couleurs exprès."
+    },
+    "alt:tinypng:app:squoosh.slides[1].alt": {
+      "h": "5d4cc3d66cf1",
+      "t": "Le phare de Heceta Head est ouvert dans Squoosh. En faisant glisser le curseur MozJPEG Quality de 75 à 11, le côté droit devient pixelisé et le fichier passe de 374 kB à 48.8 kB. En remontant le curseur à 75, l’image retrouve son aspect initial."
+    },
+    "alt:tinypng:app:squoosh.slides[1].clip.alt": {
+      "h": "5d4cc3d66cf1",
+      "t": "Le phare de Heceta Head est ouvert dans Squoosh. En faisant glisser le curseur MozJPEG Quality de 75 à 11, le côté droit devient pixelisé et le fichier passe de 374 kB à 48.8 kB. En remontant le curseur à 75, l’image retrouve son aspect initial."
+    },
+    "alt:tinypng:app:squoosh.slides[2].alt": {
+      "h": "b3ad3d67bcf1",
+      "t": "Une image fictive harbor-photo.png est ouverte dans Squoosh. En activant Resize et en modifiant Width de 640 à 320, Height passe à 240 et le fichier de sortie de 3.83 kB à 1.91 kB. En désactivant Resize, les valeurs initiales sont rétablies."
+    },
+    "alt:tinypng:app:squoosh.slides[2].clip.alt": {
+      "h": "b3ad3d67bcf1",
+      "t": "Une image fictive harbor-photo.png est ouverte dans Squoosh. En activant Resize et en modifiant Width de 640 à 320, Height passe à 240 et le fichier de sortie de 3.83 kB à 1.91 kB. En désactivant Resize, les valeurs initiales sont rétablies."
+    },
+    "alt:tinypng:app:squoosh.rev.intro": {
+      "h": "a51032c57ccd",
+      "t": "Squoosh est l’outil à choisir pour une photo importante, lorsque la taille du fichier et les détails visuels comptent autant."
+    },
+    "alt:tinypng:app:squoosh.rev.good[0]": {
+      "h": "028b8c446224",
+      "t": "**L’aperçu partagé révèle les défauts avant l’enregistrement.** Zoomez sur les cheveux, les feuilles ou le texte, puis faites glisser la séparation tout en réduisant la qualité ou en comparant le WebP à l’AVIF."
+    },
+    "alt:tinypng:app:squoosh.rev.good[1]": {
+      "h": "c2f41fbea916",
+      "t": "**Le redimensionnement et les formats modernes sont intégrés.** Vous pouvez saisir une largeur cible en pixels et exporter en WebP, AVIF ou JPEG XL tout en observant la taille du fichier diminuer."
+    },
+    "alt:tinypng:app:squoosh.rev.good[2]": {
+      "h": "f47eceb08670",
+      "t": "**Les images restent dans votre navigateur.** Squoosh fonctionne hors ligne une fois chargé, mais ses informations sur la confidentialité indiquent qu’il envoie des données sur la taille des fichiers à Google Analytics."
+    },
+    "alt:tinypng:app:squoosh.rev.bad[0]": {
+      "h": "2bfc3e022102",
+      "t": "**L’outil est conçu pour traiter une image à la fois.** Le mod gratuit Compress multiple images ajoute le traitement par lots dans Agent-Native, mais n’enregistre qu’en JPEG, pas en PNG transparent."
+    },
+    "alt:tinypng:app:squoosh.rev.bad[1]": {
+      "h": "d2a3a5ff9a53",
+      "t": "**Les réglages peuvent dérouter les utilisateurs occasionnels.** Un utilisateur a signalé que les nombreux curseurs d’encodage peuvent produire des résultats étranges et qu’un réglage de qualité élevé peut rendre le fichier plus volumineux que l’original."
+    },
+    "alt:tinypng:app:squoosh.rev.bad[2]": {
+      "h": "8f4cd477f0ce",
+      "t": "**Le développement semble à l’arrêt.** Le code principal de Squoosh n’a pas changé depuis août 2024, et un utilisateur trouve que l’application semble abandonnée."
+    },
+    "alt:tinypng:app:squoosh.rev.q[0].text": {
+      "h": "e8c69a5f97e5",
+      "t": "J’adore Squoosh ! C’est l’une des rares PWA que j’ai installées et que j’utilise régulièrement."
+    },
+    "alt:tinypng:app:squoosh.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:tinypng:app:squoosh.rev.q[1].text": {
+      "h": "47b94da9e95a",
+      "t": "https://squoosh.app/ est mon outil de référence depuis longtemps. L’interface est excellente pour faire ce que je cherche le plus souvent à faire : réduire la taille de fichiers image volumineux."
+    },
+    "alt:tinypng:app:squoosh.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:tinypng:app:squoosh.rev.q[2].text": {
+      "h": "8d5f37015f7b",
+      "t": "Squoosh est super, mais pour un utilisateur moyen, gérer autant de paramètres peut sembler compliqué et donner des résultats bizarres."
+    },
+    "alt:tinypng:app:squoosh.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:tinypng:app:squoosh.rev.q[3].text": {
+      "h": "bd565eac4631",
+      "t": "Depuis leur départ de Google, le projet CLI a été abandonné, et on dirait que c’est aussi le cas de l’application web."
+    },
+    "alt:tinypng:app:squoosh.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[0].q": {
+      "h": "6e371c1c939c",
+      "t": "Squoosh envoie-t-il mes images quelque part ?"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[0].a": {
+      "h": "c0fbb8a7506c",
+      "t": "Non. Le traitement se fait dans votre navigateur. Squoosh utilise Google Analytics, qui enregistre des informations comme la taille avant et après, mais pas l’image."
+    },
+    "alt:tinypng:app:squoosh.rev.qa[0].sources[0]": {
+      "h": "8c522b4cd8d1",
+      "t": "Squoosh et la confidentialité"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[1].q": {
+      "h": "fa6d6c29ad4f",
+      "t": "Dois-je comprendre tous ces réglages ?"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[1].a": {
+      "h": "1e710143b161",
+      "t": "Non. Pour une photo, commencez avec MozJPEG. Si l’image est plus large que nécessaire sur votre page, essayez Resize avant de réduire la qualité."
+    },
+    "alt:tinypng:app:squoosh.rev.qa[1].sources[0]": {
+      "h": "fa56580f274d",
+      "t": "Réglages JPEG de Squoosh"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[2].q": {
+      "h": "335d067a009a",
+      "t": "Mon logo gardera-t-il son fond transparent dans Squoosh ?"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[2].a": {
+      "h": "6a5c727f0a3f",
+      "t": "Cela dépend du format choisi pour l’enregistrement. Le JPEG ne conserve pas la transparence. Choisissez plutôt WebP ou PNG."
+    },
+    "alt:tinypng:app:squoosh.rev.qa[2].sources[0]": {
+      "h": "a0c6a65a8163",
+      "t": "Mozilla sur les formats d’image"
+    },
+    "alt:tinypng:out:mazanoke.action": {
+      "h": "d733dcfad729",
+      "t": "Visiter MAZANOKE"
+    },
+    "alt:tinypng:compat.heading": {
+      "h": "ded027e09d1d",
+      "t": "Squoosh peut-il ouvrir les photos iPhone et d’autres formats ?"
+    },
+    "alt:tinypng:compat.body": {
+      "h": "9701505700ab",
+      "t": "**Si une photo ne s’ouvre pas dans Squoosh, exportez d’abord une copie JPEG.** Aucune des deux applications ne réenregistre un logo SVG sous forme de dessin."
+    },
+    "alt:tinypng:compat.evidence": {
+      "h": "12283ec463eb",
+      "t": "Pourquoi l’ouverture des fichiers HEIC dépend de votre navigateur"
+    },
+    "alt:tinypng:compat.table.takeaway": {
+      "h": "b785172920fd",
+      "t": "Dans tous les cas, gardez le SVG original de vos logos."
+    },
+    "alt:tinypng:compat.table.caption": {
+      "h": "5cb72c2dbb84",
+      "t": "L’ouverture des fichiers HEIC dans Squoosh dépend de votre navigateur."
+    },
+    "alt:tinypng:compat.table.col[0]": {
+      "h": "bb9738102ce4",
+      "t": "Photo HEIC"
+    },
+    "alt:tinypng:compat.table.col[1]": {
+      "h": "5ea266d87512",
+      "t": "Logo SVG"
+    },
+    "alt:tinypng:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi vous attendre"
+    },
+    "alt:tinypng:compat.table.row[0].c[0]": {
+      "h": "734b2421ccf6",
+      "t": "Ouvre les fichiers HEIC directement"
+    },
+    "alt:tinypng:compat.table.row[0].c[1]": {
+      "h": "0e3feea8a7dd",
+      "t": "Enregistré au format PNG"
+    },
+    "alt:tinypng:compat.table.row[0].c[2]": {
+      "h": "a3ff7f2e717c",
+      "t": "Enregistre aux formats JPG, PNG, WebP ou ICO. Un SVG est converti en image PNG, qui ne peut donc pas être agrandie à l’infini."
+    },
+    "alt:tinypng:compat.table.row[1].c[0]": {
+      "h": "9648b522dfb9",
+      "t": "Dépend du navigateur"
+    },
+    "alt:tinypng:compat.table.row[1].c[1]": {
+      "h": "836e87d4dd58",
+      "t": "Enregistré sous forme de pixels"
+    },
+    "alt:tinypng:compat.table.row[1].c[2]": {
+      "h": "275a90078dbf",
+      "t": "Vous comparez l’original et la copie plus légère dans votre navigateur avant de la télécharger."
+    },
+    "alt:tinypng:cred[0].text": {
+      "h": "0eabe156eddc",
+      "t": "Papillon dans Squoosh : nous avons volontairement réglé le côté droit sur huit couleurs."
+    },
+    "cmp:tinypng:gridIntro": {
+      "h": "54326d1cae57",
+      "t": "MAZANOKE traite par lots les fichiers JPG, PNG, WebP et ICO, et ouvre aussi les images HEIC, AVIF et TIFF. Squoosh traite une image à la fois aux formats JPEG, PNG, WebP, AVIF et JPEG XL, et permet aussi de la redimensionner. **TinyPNG propose aussi la suppression de l’arrière-plan et une extension WordPress.**"
+    },
+    "cmp:tinypng:takeaway": {
+      "h": "55c4d1e6aae3",
+      "t": "**Utilisez MAZANOKE pour réduire d’un coup un lot entier d’images et les garder sur votre appareil.** Utilisez Squoosh pour la grande photo en haut d’une page, si vous voulez voir ce que vous perdez avant l’enregistrement. Utilisez TinyPNG si vous voulez que votre site réduise automatiquement la taille des images envoyées, ou si vous devez supprimer un arrière-plan. Le code principal de Squoosh a été modifié pour la dernière fois en août 2024, et la dernière version stable de MAZANOKE date de septembre 2026."
+    },
+    "cmp:tinypng:method": {
+      "h": "e83dd6f60d5a",
+      "t": "Nous avons comparé le site gratuit de TinyPNG, l’application web standard Squoosh et l’application web MAZANOKE à partir de la documentation des éditeurs et du code public. Pour traiter plusieurs images dans Squoosh, il faut installer le mod Compress multiple images dans Agent-Native. MAZANOKE réduit la taille des fichiers dans le navigateur, sur votre appareil, sur sa page hébergée ou dans une copie que vous exécutez vous-même. Nous avons lancé notre propre copie de la version 1.1.7 dans Chrome sur un Mac, sans modifier les réglages et avec une qualité de 80 %. Nous avons essayé cinq photos et quatre petits symboles PNG. Pour les photos, nous avons repris les économies de taille indiquées par l’application. Pour les symboles, nous avons comparé nous-mêmes la taille des fichiers.\n\nPour le développement, nous comptons les mois où l’application a publié une version datée. Les changements de code ne comptent pas comme des versions.\n\nUn modèle Gemini a aidé à classer les avis des utilisateurs sur cette page. Google, son éditeur, est aussi l’éditeur de Squoosh.\n\nGoogle est une marque déposée de Google LLC. Ce guide n’est ni approuvé par Google ni affilié à Google de quelque manière que ce soit."
+    },
+    "cmp:tinypng:row:shrink-jpeg-photos.note": {
+      "h": "0d17de6ee48a",
+      "t": "TinyPNG et Squoosh font cela sans aucun réglage. MAZANOKE réduit aussi la taille des JPG et peut convertir d’autres images en JPG."
+    },
+    "cmp:tinypng:row:shrink-pngs-and-keep-the-transparent-background.note": {
+      "h": "33e188978a72",
+      "t": "TinyPNG réduit automatiquement le nombre de couleurs. Dans Squoosh, activez Reduce palette pour faire de même, ou laissez cette option désactivée pour conserver toutes les couleurs. L’option PNG de MAZANOKE conserve la transparence, mais réduit le nombre de couleurs. Vérifiez les bords adoucis à taille réelle."
+    },
+    "cmp:tinypng:row:choose-the-quality-and-watch-it-change.note": {
+      "h": "b093cf1f81ec",
+      "t": "Squoosh met l’image à jour lorsque vous déplacez le curseur. TinyPNG choisit pour vous et ne propose pas de réglage de qualité. MAZANOKE vous permet de définir une qualité ou une taille de fichier cible et affiche chaque copie terminée avec sa taille avant et après, mais l’image ne se met pas à jour quand vous déplacez le curseur."
+    },
+    "cmp:tinypng:row:make-the-picture-smaller-in-pixels.note": {
+      "h": "6528b3bcf1f5",
+      "t": "Squoosh propose un bouton Resize à côté de l’image. TinyPNG offre cette option dans ses outils pour développeurs. MAZANOKE peut limiter la longueur du côté le plus long en pixels pendant la réduction du lot."
+    },
+    "cmp:tinypng:row:several-pictures-at-once.note": {
+      "h": "32a0fc3b8f65",
+      "t": "Avec l’offre gratuite, TinyPNG traite 20 images par session. Squoosh en ouvre une. Le mod gratuit Compress multiple images ajoute le traitement par lots à la copie de Squoosh que vous exécutez dans Agent-Native, et n’enregistre que les fichiers JPEG. MAZANOKE traite plusieurs images à la fois et parcourt la liste avec un seul ensemble de réglages."
+    },
+    "cmp:tinypng:row:convert-to-webp.note": {
+      "h": "6fb50e074fc3",
+      "t": "L’offre gratuite de TinyPNG comprend trois conversions par session. MAZANOKE peut enregistrer tout un lot au format WebP. Pour une très grande photo, attendez que Squoosh l’ait chargée avant de choisir WebP. Dans MAZANOKE, choisissez le format avant d’ajouter la photo. Nous avons essayé une photo de 51 mégapixels avec un script qui cliquait plus vite que la plupart des gens. Dans Squoosh, choisir WebP trop tôt n’a produit aucun fichier ni message, trois fois sur trois. Le format a fonctionné à chaque fois une fois la photo chargée. Dans MAZANOKE, choisir WebP juste après l’ajout de la photo a produit un JPEG portant le nom .webp dans 2 essais sur 8."
+    },
+    "cmp:tinypng:row:open-iphone-heic-photos.note": {
+      "h": "4765bccec780",
+      "t": "Squoosh peut ouvrir les fichiers HEIC dans Safari, mais pas dans Chrome, car il dépend du navigateur. TinyPNG les accepte partout et fournit un JPEG. MAZANOKE ouvre directement les photos HEIC et peut les enregistrer au format JPG, PNG ou WebP."
+    },
+    "cmp:tinypng:row:convert-to-avif.note": {
+      "h": "0282836f4c9a",
+      "t": "Avec l’offre gratuite de TinyPNG, les trois conversions par session sont réparties entre tous les formats. Squoosh peut enregistrer une image au format AVIF. MAZANOKE ne propose pas l’enregistrement en AVIF. Les formats disponibles sont JPG, PNG, WebP et ICO."
+    },
+    "cmp:tinypng:row:shrink-svg-files.note": {
+      "h": "e16012e7128f",
+      "t": "Squoosh convertit un SVG en image classique au lieu de produire un SVG plus léger. MAZANOKE fait de même et convertit le SVG en image PNG. Gardez donc le SVG original de vos logos."
+    },
+    "cmp:tinypng:row:remove-a-background.note": {
+      "h": "e2a318226e36",
+      "t": "L’offre gratuite de TinyPNG permet de supprimer cinq arrière-plans par jour. Nous n’avons trouvé aucun outil de suppression d’arrière-plan dans la liste des fonctionnalités de MAZANOKE."
+    },
+    "cmp:tinypng:row:connect-it-to-your-website-or-design-app.note": {
+      "h": "3f1299f330ee",
+      "t": "TinyPNG propose une extension WordPress, une extension Figma et des outils pour développeurs. Les éditeurs de Squoosh ont supprimé sa version pour développeurs en 2023. MAZANOKE n’a pas d’extension pour les sites web ni pour les applications de design. Ses éditeurs proposent une page web hébergée, une copie que vous pouvez exécuter vous-même et une installation facultative sur votre appareil."
+    },
+    "cmp:tinypng:row:pictures-stay-on-your-computer.note": {
+      "h": "7779e62bb08a",
+      "t": "TinyPNG conserve les fichiers envoyés pendant 48 heures au maximum. Squoosh fonctionne dans votre navigateur. Il transmet toutefois à Google Analytics la taille des fichiers avant et après traitement. MAZANOKE fonctionne dans le navigateur sur votre appareil, sans compte et sans envoi de fichiers."
+    },
+    "cmp:tinypng:row:works-without-internet.note": {
+      "h": "269b88cc904b",
+      "t": "Utilisez Squoosh une fois avec une connexion Internet et l’application continuera à fonctionner ensuite. MAZANOKE fonctionne hors ligne dès que ses fichiers d’application sont chargés sur votre appareil."
+    },
+    "cmp:tinypng:row:pictures-over-5-mb-for-free.note": {
+      "h": "7aba26066be7",
+      "t": "Le site gratuit de TinyPNG n’accepte pas les fichiers de plus de 5 MB. Ses outils pour développeurs acceptent les images jusqu’à 500 MB et offrent 500 images gratuites par mois. Squoosh n’impose aucune limite, mais une personne a signalé une erreur de mémoire en passant au format AVIF. MAZANOKE est gratuit et n’impose aucune limite de taille aux images importées."
+    },
+    "cmp:tinypng:row:convert-to-jpeg-xl.note": {
+      "h": "d192a4814434",
+      "t": "Squoosh indique toujours que JPEG XL est en version bêta. Gardez une copie JPEG pour les anciens navigateurs. MAZANOKE ne peut pas enregistrer au format JPEG XL. L’ajout de ce format est toujours une demande ouverte dans la liste des problèmes de MAZANOKE."
+    },
+    "cmp:tinypng:fb[0].love": {
+      "h": "f3284de89438",
+      "t": "Un utilisateur apprécie **la qualité de la compression des PNG par TinyPNG**."
+    },
+    "cmp:tinypng:fb[0].q[0].text": {
+      "h": "483407f57204",
+      "t": "Il y a aussi des outils comme https://tinypng.com qui font (en gros) la compression avec perte des PNG à votre place. Ça marche plutôt bien."
+    },
+    "cmp:tinypng:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:tinypng:fb[1].love": {
+      "h": "02a7dc6b6586",
+      "t": "Un utilisateur apprécie **la comparaison d’un format avec un autre**. Un autre adore la présentation pour réduire la taille des grandes images."
+    },
+    "cmp:tinypng:fb[1].miss": {
+      "h": "05ad9057d936",
+      "t": "Un utilisateur trouve que **le nombre de réglages peut sembler compliqué**."
+    },
+    "cmp:tinypng:fb[1].q[0].text": {
+      "h": "47b94da9e95a",
+      "t": "https://squoosh.app/ est mon outil de référence depuis longtemps. L’interface est excellente pour faire ce que je cherche le plus souvent à faire : réduire la taille de fichiers image volumineux."
+    },
+    "cmp:tinypng:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:tinypng:fb[1].q[1].text": {
+      "h": "2be42c9d0a73",
+      "t": "https://squoosh.app/editor est une excellente application pour comparer la compression d’une image dans des formats récents comme AVIF et WebP avec celle au format JPG/PNG."
+    },
+    "cmp:tinypng:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:tinypng:fb[1].q[2].text": {
+      "h": "8d5f37015f7b",
+      "t": "Squoosh est excellent, mais pour un utilisateur moyen, le grand nombre de paramètres peut sembler déroutant et donner des résultats étranges."
+    },
+    "cmp:tinypng:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:tinypng:fb[1].q[3].text": {
+      "h": "bd565eac4631",
+      "t": "Depuis leur départ de Google, le projet CLI a été abandonné, et on a l’impression que l’application web aussi."
+    },
+    "cmp:tinypng:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:tinypng:trial.summary": {
+      "h": "ee2f31209da4",
+      "t": "MAZANOKE a enregistré une photo de 51 mégapixels au format WebP plus vite que Squoosh : 2.7 secondes contre 4.4 en taille réelle. Pour le PNG, c’est l’inverse. Squoosh a mis environ 2 secondes, MAZANOKE environ 1 minute 45 secondes. Les deux fichiers ne sont toutefois pas identiques : Squoosh conserve chaque pixel, tandis que MAZANOKE réduit le nombre de couleurs et enregistre un fichier trois fois plus petit. Ce seul test fait baisser la note de MAZANOKE à D : sans lui, MAZANOKE aurait un A et Squoosh un C. Le PNG de Squoosh faisait 75.1 MB et celui de MAZANOKE 25.1 MB. Pour le PNG, nous avons utilisé « Browser PNG » de Squoosh, car OxiPNG n’a produit aucun fichier en trois minutes lors de deux essais sur deux avec cette photo."
+    },
+    "cmp:tinypng:trial.method": {
+      "h": "87d2c7d2acba",
+      "t": "Nous avons chronométré Squoosh (squoosh.app) et MAZANOKE 1.1.7 le 25 déc. 2026, sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2) dans Chrome 159. Les deux ont reçu la même photo, un JPEG de 51 mégapixels de 10 MB, et ont fonctionné sans connexion réseau une fois chargés. Chaque application a effectué chaque tâche trois fois, et nous avons retenu le temps médian. Aucune tâche n’a varié de plus de 3% d’un essai à l’autre. Chaque application bénéficie d’un dixième de seconde par tâche sans pénalité. Pour chaque tâche, le chronométrage commence quand nous fournissons la photo et s’arrête quand le fichier final est enregistré sur le disque. Les deux tâches WebP en taille réelle conservent les dimensions de la photo, soit 8,256 x 6,192 pixels. La troisième réduit l’image à 6,000 x 4,500. Les deux tâches WebP utilisent une qualité de 80. Les deux fichiers PNG ne sont pas le résultat du même traitement : Squoosh conserve chaque pixel, tandis que MAZANOKE réduit le nombre de couleurs. Si vous convertissez en WebP, les temps PNG ne vous concernent pas. Squoosh oublie ses réglages pour chaque nouvelle photo : leur sélection fait donc partie du temps mesuré. Notre script les a choisis dès que la photo s’est affichée. MAZANOKE conserve ses réglages et démarre aussitôt, nous les avons donc définis à l’avance. Les vérifications effectuées par notre script ont ajouté environ 0.2 seconde à chaque temps de Squoosh. Sans elles, les notes restent les mêmes. Pour le PNG, nous avons utilisé « Browser PNG » de Squoosh. Une qualité de 80 ne correspond pas à la même chose dans les deux applications. Les fichiers WebP avaient presque la même taille : 2.9 MB en taille réelle et 1.6 MB à 6,000 pixels. Nous avons aussi vérifié que les images finales se ressemblaient. Les captures que nous avons prises ne montraient pas les réglages de MAZANOKE, alors notre script les a lus avant chaque tâche. Nous avons choisi ces tâches plus longues après que la plupart des tâches d’une version précédente se sont terminées en moins d’une seconde. Nous savions, d’après des essais sans chronométrage, que le traitement PNG de MAZANOKE était long. Lors d’un premier test, nous avions fait attendre Squoosh plus longtemps qu’une personne ne l’aurait fait. Nous avons écarté ces temps et recommencé les essais. Nous avons vérifié que l’application était au premier plan avant nos actions, mais nous n’avons pas enregistré l’écran en continu : une brève interruption a donc pu passer inaperçue."
+    },
+    "cmp:tinypng:trial.gn[TinyPNG]": {
+      "h": "c05de2f71181",
+      "t": "TinyPNG réduit les images sur ses propres serveurs. Nous avons donc chronométré uniquement les applications qui fonctionnent sur votre ordinateur."
+    },
+    "cmp:tinypng:trial.gn[Squoosh]": {
+      "h": "84f506fe8f0e",
+      "t": "C’est le traitement PNG qui détermine cette note. Sans lui, Squoosh aurait un C. Nous avons chronométré squoosh.app, et non la copie légèrement modifiée installée par Get."
+    },
+    "cmp:tinypng:trial.gn[MAZANOKE]": {
+      "h": "ce85ea6b5d5f",
+      "t": "C’est le traitement PNG qui détermine cette note. Sans lui, MAZANOKE aurait un A et sa note Global serait C au lieu de D."
+    },
+    "cmp:tinypng:qa[0][0]": {
+      "h": "2d2ffcbad42e",
+      "t": "Squoosh est-il vraiment gratuit ?"
+    },
+    "cmp:tinypng:qa[0][1]": {
+      "h": "dddb83fd97ea",
+      "t": "Oui. Il n’y a ni formule payante ni compte à créer, et le code est open source."
+    },
+    "cmp:tinypng:qa[0][2]": {
+      "h": "a4556b38a168",
+      "t": "Licence de Squoosh"
+    },
+    "cmp:tinypng:qa[1][0]": {
+      "h": "9b9eb45c62d6",
+      "t": "Squoosh peut-il réduire plusieurs images à la fois ?"
+    },
+    "cmp:tinypng:qa[1][1]": {
+      "h": "e85962d54bec",
+      "t": "Pas tout seul. Le mod gratuit Compress multiple images, disponible dans Apps & Mods, ajoute cette fonction, mais uniquement à la copie de Squoosh que vous utilisez dans Agent-Native. Il enregistre des fichiers JPEG : il ne convient donc pas aux logos avec un fond transparent."
+    },
+    "cmp:tinypng:qa[1][2]": {
+      "h": "21db7edc5021",
+      "t": "Compress multiple images"
+    },
+    "cmp:tinypng:qa[2][0]": {
+      "h": "8498df292f6f",
+      "t": "Est-il sûr d’envoyer des images à TinyPNG ?"
+    },
+    "cmp:tinypng:qa[2][1]": {
+      "h": "e42817179e54",
+      "t": "TinyPNG indique les supprimer dans les 48 heures. **Pour tout contenu confidentiel, utilisez un outil qui conserve l’image sur votre ordinateur**, comme Squoosh ou MAZANOKE."
+    },
+    "cmp:tinypng:qa[2][2]": {
+      "h": "9eef297c58a1",
+      "t": "Politique de confidentialité de TinyPNG"
+    },
+    "cmp:tinypng:qa[3][0]": {
+      "h": "b071641c8205",
+      "t": "MAZANOKE peut-il réduire gratuitement tout un lot d’images ?"
+    },
+    "cmp:tinypng:qa[3][1]": {
+      "h": "fa33e6538905",
+      "t": "Oui. Ouvrez la page hébergée par les créateurs sur mazanoke.com, ajoutez plusieurs images à la fois, puis téléchargez-les une par une ou toutes ensemble dans un fichier zip. Aucun compte n’est nécessaire."
+    },
+    "cmp:tinypng:qa[3][2]": {
+      "h": "9d22f1011944",
+      "t": "Téléchargement de toutes les images en zip dans MAZANOKE"
+    },
+    "cmp:tinypng:qa[4][0]": {
+      "h": "a22254725717",
+      "t": "Dois-je installer MAZANOKE ou configurer un serveur ?"
+    },
+    "cmp:tinypng:qa[4][1]": {
+      "h": "c1762414b93a",
+      "t": "Non. Utilisez la page hébergée dans votre navigateur ou installez l’application sur votre appareil depuis cette page pour l’utiliser hors ligne. Héberger votre propre copie sur un serveur est facultatif et n’est pas nécessaire pour un usage courant."
+    },
+    "cmp:tinypng:qa[4][2]": {
+      "h": "6b1d7129bfed",
+      "t": "Options d’installation de MAZANOKE"
+    },
+    "cmp:tinypng:qa[5][0]": {
+      "h": "5f9318b05e7a",
+      "t": "Dois-je utiliser WebP ou AVIF ?"
+    },
+    "cmp:tinypng:qa[5][1]": {
+      "h": "a4821702eeb3",
+      "t": "WebP est le choix le plus simple, car tous les principaux navigateurs peuvent l’ouvrir. AVIF produit souvent des fichiers plus petits : essayez-le avec vos plus grandes photos."
+    },
+    "cmp:tinypng:qa[5][2]": {
+      "h": "398b58c3a2e8",
+      "t": "Conseils de TinyPNG sur les formats"
+    },
+    "cmp:tinypng:qa[6][0]": {
+      "h": "ea0363732520",
+      "t": "Des images plus légères m’aideront-elles sur Google ?"
+    },
+    "cmp:tinypng:qa[6][1]": {
+      "h": "1cbaa9899962",
+      "t": "Elles accélèrent le chargement d’une page, et Google indique privilégier les pages qui offrent une bonne expérience. Comme de nombreux facteurs entrent en compte, ne comptez pas sur les images plus légères à elles seules pour améliorer votre classement."
+    },
+    "cmp:tinypng:qa[6][2]": {
+      "h": "0af701496053",
+      "t": "Guide de Google sur l’expérience de page"
+    },
+    "gr:alternatives/tinypng:Squoosh:Compatibility.s": {
+      "h": "069b234fa1df",
+      "t": "Ces applications réduisent seulement la taille des images : vous n’avez donc rien à transférer."
+    },
+    "gr:alternatives/tinypng:Squoosh:Compatibility.st": {
+      "h": "9346653a9693",
+      "t": "Sans objet"
+    },
+    "gr:alternatives/tinypng:TinyPNG:Compatibility.s": {
+      "h": "069b234fa1df",
+      "t": "Ces applications réduisent seulement la taille des images : vous n’avez donc rien à transférer."
+    },
+    "gr:alternatives/tinypng:TinyPNG:Compatibility.st": {
+      "h": "9346653a9693",
+      "t": "Sans objet"
+    },
+    "gr:alternatives/tinypng:TinyPNG:Development.s": {
+      "h": "9773b2a97d2f",
+      "t": "Nous avons trouvé des articles sur les changements apportés à TinyPNG, mais aucun historique complet et daté des versions du compresseur en ligne."
+    },
+    "gr:alternatives/tinypng:TinyPNG:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Aucun historique public"
+    },
+    "gr:alternatives/tinypng:TinyPNG:Performance.s": {
+      "h": "cf558b46fd8b",
+      "t": "TinyPNG envoie les images sur ses serveurs pour les compresser, tandis que Squoosh et MAZANOKE fonctionnent dans votre navigateur. La comparaison inclurait donc le temps d’envoi pour une seule application."
+    },
+    "gr:alternatives/tinypng:TinyPNG:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Pas encore testable"
+    },
+    "gr:alternatives/tinypng:MAZANOKE:Compatibility.s": {
+      "h": "069b234fa1df",
+      "t": "Ces applications réduisent seulement la taille des images : vous n’avez donc rien à transférer."
+    },
+    "gr:alternatives/tinypng:MAZANOKE:Compatibility.st": {
+      "h": "9346653a9693",
+      "t": "Sans objet"
+    },
+    "gr:alternatives/tinypng:MAZANOKE:User feedback.s": {
+      "h": "899123c1e5b4",
+      "t": "Nous avons trouvé cinq témoignages récents de première main, ce qui est insuffisant pour attribuer une note."
+    },
+    "gr:alternatives/tinypng:MAZANOKE:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Trop peu d’avis"
+    }
+  }
+}
