@@ -65,7 +65,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     texturecraft: {
       intro:
         "A free app for painting 3D models, with layers, masks and materials that wear at the edges.",
-      good: "**If you know Painter, the ideas carry over.** Mask metal to show along a camera’s lens rims.",
+      good: "**If you know Painter, the ideas carry over.** You work with layers and masks, and a generator can add wear along a model’s edges.",
       bad: "**It’s an early version.** Its makers call it an alpha and say the project format may change. Keep a separate copy of your finished textures.",
       slides: [
         {
@@ -102,13 +102,13 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       review: {
         intro: "",
         good: [
-          "**Wear and scratches land where they should.** Mask metal to show around a camera lens, and the wear follows the edge.",
-          "**Strokes don’t stop at the seams.** A stroke carries on across the places where the flat texture is cut, and won’t mark the far side of your model.",
-          "**An AI agent can paint too.** It can use every menu item and tool, which helps if you have thirty crates to finish the same way.",
+          "**Wear can follow the edges.** On a camera model, TextureCraft’s command-line tool exposed metal around the lens rims.",
+          "**Strokes don’t stop at the seams.** TextureCraft’s guide says a stroke carries on across the places where the flat texture is cut, and won’t mark the far side of your model.",
+          "**An AI agent can help too.** TextureCraft’s guide says an agent can bake maps, add layers, paint and export, which helps if you have thirty crates to finish the same way.",
         ],
         bad: [
-          "**Check that your model opens.** On our Mac, opening an OBJ file directly failed in TextureCraft 0.7.3. Choosing it from File > New Project worked.",
-          "**Projects can get huge.** In version 0.3, one model with a couple of layers made a file of more than 1 GB.",
+          "**Try File > New Project if your model won’t open.** That worked for an OBJ file that failed to open directly in TextureCraft 0.7.3 on a Mac.",
+          "**Leave room for large files.** One user reported that a TextureCraft 0.3 project with four large texture tiles and a couple of layers took more than 1 GB.",
         ],
         quotes: [
           {
@@ -173,7 +173,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Texture tiles share one resolution.** You can’t give a face more detail than the rest of a character by raising the resolution for just that tile.",
-          "**Edge wear takes extra work.** To brighten just the edges, bake a map of the surface and use it as a mask. That worked on a shoe in ArmorPaint on Linux.",
+          "**Edge wear takes an extra step.** To brighten the edges of a shoe in ArmorPaint on Linux, we baked a surface map and used it as a mask.",
         ],
         quotes: [
           {

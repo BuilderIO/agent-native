@@ -87,7 +87,7 @@
       "recipe": [
         {
           "file": "001-local.patch",
-          "digest": "b266fa116374300af9bcd11b66536e772f203e8201322a2bde2f6cb654ed1b8a"
+          "digest": "e902f541745405234612e40958c7597e8280fa8de6aa23caddd8065fbcf12d54"
         }
       ]
     },
@@ -325,6 +325,10 @@
         {
           "file": "002-hidden-unsaved-document-bar.patch",
           "digest": "eed3422bbc938118f5cc8011d867cc701a1bce11acfe67bcc26f62122620b51d"
+        },
+        {
+          "file": "003-desktop-save-receipt.patch",
+          "digest": "22a3a4c60d01d1ba67708acd86119b9960bfdf1625128a306ac1fc14923a5a3d"
         }
       ]
     },

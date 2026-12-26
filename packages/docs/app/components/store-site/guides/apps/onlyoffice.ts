@@ -66,8 +66,8 @@ export const onlyoffice: AppGuide = {
         {
           app: "Edited Word files back in Word (.docx)",
           cells: [
-            { status: "partial", text: "9 of 12 passed" },
-            "In our 12-file desktop test, nine came back right in Word. We didn’t check how they looked in ONLYOFFICE itself. In one that failed, words were newly hyphenated throughout. In other files we saved, words ran together in some captions, tracked changes were split into smaller pieces and some hidden comments lost their links, so Word may not show them.",
+            { status: "partial", text: "9 of 12 looked right" },
+            "Nine of 12 documents looked right back in Word after editing in ONLYOFFICE’s desktop app. In one that didn’t, words were newly hyphenated throughout. We didn’t check the layout in ONLYOFFICE itself. In other files we saved, words ran together in some captions, tracked changes were split into smaller pieces and some hidden comments lost their links, so Word may not show them.",
           ],
         },
         {
@@ -120,7 +120,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "word-files",
       heading: "Will the page breaks match Word’s when I make a PDF?",
-      body: "**The page count often matched even when paragraphs moved.** ONLYOFFICE kept 18 of 22 documents at their original length. Each of the other four gained or lost just one page, yet in three of those four at least half the words ended up on a different page. Check any page numbers you give readers.\n\nWordCraft also kept 18 of 22 page counts, LibreOffice Writer kept 15 and GenOffice Docs kept 18 of the 21 it finished. WordCraft did better at keeping text in place. In 13 files, at least 95% of words stayed within about 2 mm of their original positions. ONLYOFFICE managed that in seven.\n\nWe made these PDFs with the apps’ command-line tools on a Mac, including WordCraft 0.21.0. Get installs WordCraft’s web edition. A separate test of 1,000 files ranked ONLYOFFICE’s server version ahead of WordCraft 0.19.1, LibreOffice and GenOffice Docs.",
+      body: "**Check the page numbers you give readers.** PDFs from ONLYOFFICE’s command-line tool matched the page count of the authors’ PDFs from Word in 18 of 22 cases. Each of the other four gained or lost just one page, yet in three of those four at least half the words ended up on a different page.\n\nWordCraft also kept 18 of 22 page counts, LibreOffice Writer kept 15 and GenOffice Docs kept 18 of the 21 it finished. WordCraft did better at keeping text in place. In 13 files, at least 95% of words stayed within about 2 mm of their original positions. ONLYOFFICE managed that in seven.\n\nWe made these PDFs with the apps’ command-line tools on a Mac, including WordCraft 0.21.0. Get installs WordCraft’s web edition. A separate test of 1,000 files ranked ONLYOFFICE’s server version ahead of WordCraft 0.19.1, LibreOffice and GenOffice Docs.",
       images: [
         {
           label: "The original, made with Word",
@@ -144,7 +144,7 @@ export const onlyoffice: AppGuide = {
           text: "a benchmark of 1,000 Word files",
           href: "https://github.com/jandira-tech/neurotic_docx_bench",
         },
-        ", whose author also makes a competing tool. For our page counts, we left out an Arabic and a Chinese file, because we couldn’t match their fonts.",
+        ", whose author also makes a competing tool. Our page counts exclude one Arabic document and one Chinese document because we couldn’t match their fonts.",
       ],
     },
     {

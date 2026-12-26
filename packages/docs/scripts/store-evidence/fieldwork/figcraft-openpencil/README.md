@@ -29,3 +29,4 @@ Scores: FigCraft A (100.0) and OpenPencil D (22.9).
 - A separate reader compared pictures of the whole page and of five frames from both apps, without knowing any times. Nothing was missing, as far as the pictures show.
 - We time from pictures of the window. FigCraft’s pictures came up to 0.9 seconds apart while it opened the file, so it may have been finished a little earlier than its time says. Counted at the earliest possible moment, both letters stay the same.
 - Whichever single round we leave out, FigCraft is faster in all three jobs and both letters stay the same.
+- We checked that the app was in front before our actions, but didn’t record the screen throughout, so a brief interruption could have gone unnoticed.

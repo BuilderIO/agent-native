@@ -1,4 +1,9 @@
-import { audacityPlay, clipSlide, soundcraftZoom } from "../clips";
+import {
+  audacityPlay,
+  clipSlide,
+  soundcraftMixer,
+  soundcraftZoom,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -177,13 +182,14 @@ export const auditionAlternatives: AlternativesGuide = {
       unique:
         "**SoundCraft has a real mixing desk.** Send three voices to one shared reverb, group them on a single fader, and ride the level by hand while the app remembers every move.",
       good: "Each SoundCraft track takes a chain of effects, with a compressor, limiter, de-esser and reverb included. After each export it tells you how loud the show came out, and **software instruments can play along beside the narration**.",
-      bad: "**Record elsewhere first.** Agent-Native installs SoundCraft’s web edition, which can’t use a microphone or learn the sound of steady hiss. In our Linux test, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower.",
+      bad: "**Record elsewhere first.** Agent-Native installs SoundCraft’s web edition, which can’t use a microphone or learn the sound of steady hiss. On Linux, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower.",
       slides: [
         clipSlide(soundcraftZoom),
         {
           src: "/store-preview/apps/soundcraft-clip.webp",
           alt: "Six generated music tracks in SoundCraft, with drums, bass, keys, pads, lead and arp on the timeline",
         },
+        clipSlide(soundcraftMixer),
         {
           src: "/store-preview/guides/audition/soundcraft-mixer.webp",
           alt: "The mixer in SoundCraft with a fader and an effects chain for each track",
@@ -201,8 +207,8 @@ export const auditionAlternatives: AlternativesGuide = {
           "**An AI agent can drive the controls.** One audio engineer reported that its MCP link worked smoothly in real workflows.",
         ],
         bad: [
-          "**Long recordings can lose their ending silently.** On a Mac, version 0.21.0 dropped the last 22 minutes of a nearly two-hour file without warning when sample rates didn’t match, so check file length after import.",
-          "**Exporting has sharp edges.** Leaving one clip selected exported only 20 seconds of a four-minute show on a Mac, and loudness only appears after export.",
+          "**Long recordings can lose their ending silently.** On a Mac, version 0.21.0 dropped the last 22 minutes of a nearly two-hour 44.1 kHz recording in a 48 kHz session. Match the sample rates and check the length after import.",
+          "**Clear your selection before exporting.** With one clip still selected on a Mac, SoundCraft exported only 20 seconds of a four-minute show. It also shows the loudness only after export.",
           "**It feels early and unfamiliar.** One Audacity user found nothing intuitive in its menus, and a DAW user said it isn’t close to Reaper in usability yet.",
         ],
         quotes: [
@@ -262,7 +268,7 @@ export const auditionAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "20 of 20 reopened in Audition" },
             { status: "unknown", text: "Not tried" },
-            "All 20 short mono recordings we edited in Audacity opened in Audition with the edits intact. Its copies had very faint noise outside the edited part, too small to see in Audition’s normal view.",
+            "The edits were intact in all 20 short mono recordings. Audacity added very faint noise outside the edited part, too small to see in Audition’s normal view.",
           ],
         },
         {
@@ -270,7 +276,7 @@ export const auditionAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "20 of 20 reopened in Audition" },
             { status: "unknown", text: "Not tried" },
-            "All 20 short mono recordings we edited in SoundCraft opened in Audition with the edits intact. SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger. Check the length of long recordings: one of ours lost its last 22 minutes on import.",
+            "The edits were intact in all 20 short mono recordings. SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger. Check the length of long recordings, because a nearly two-hour one lost its last 22 minutes on import when the sample rates didn’t match.",
           ],
         },
       ],

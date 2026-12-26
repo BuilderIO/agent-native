@@ -25,7 +25,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           app: "Excalidraw",
           cells: [
             { status: "missing", text: "Shapes lost" },
-            "Only plain text arrived when we pasted tldraw boards. Boxes and arrows need redrawing there.",
+            "All 20 boards we pasted from tldraw arrived as plain text only. You’ll need to redraw the boxes and arrows in Excalidraw.",
           ],
         },
         {
@@ -132,14 +132,14 @@ export const tldrawAlternatives: AlternativesGuide = {
       review: {
         intro: "",
         good: [
-          "**Arrows follow the boxes.** We moved the middle box in a flowchart, and both arrows stayed connected.",
+          "**You can rearrange a flowchart without reconnecting the arrows.** When we moved the middle box in a flowchart, both arrows stayed attached.",
           "**Its makers say they can’t read a live session.** Excalidraw says the drawing is encrypted end to end.",
           "**You can put the editor in your own product.** Excalidraw uses the MIT license. tldraw’s licensing guide requires a key for live products, including hobby projects.",
         ],
         bad: [
           "**Free Excalidraw keeps one drawing at a time.** Plus adds a saved list of boards. There are no pages. Saving files is your job.",
           "**Labels have fewer formatting options.** tldraw documents bold text, lists and links within a label. In Excalidraw you can’t make just one word bold.",
-          "**Keep your original tldraw boards.** When we pasted them into Excalidraw, the boxes and arrows disappeared.",
+          "**Keep editing existing boards in tldraw.** We lost the boxes and arrows when we pasted the boards into Excalidraw.",
         ],
         quotes: [
           {

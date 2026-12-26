@@ -219,10 +219,20 @@
     "note": "The open-source 3D modeling app is free.",
     "url": "https://www.freecad.org/downloads.php"
   },
+  "Gemini": {
+    "label": "Free tier",
+    "note": "You can use Gemini without a paid plan, within limits. Paid Google AI plans raise them.",
+    "url": "https://support.google.com/gemini/answer/16275805"
+  },
   "Ghostty": {
     "label": "Free",
     "note": "The desktop terminal is free under the MIT license.",
     "url": "https://github.com/ghostty-org/ghostty"
+  },
+  "GIMP": {
+    "label": "Free",
+    "note": "GIMP is free and open source under the GPL. There is no subscription.",
+    "url": "https://github.com/GNOME/gimp/blob/master/desktop/org.gimp.GIMP.appdata.xml.in.in.in"
   },
   "Gmail": {
     "label": "Free",
@@ -254,6 +264,11 @@
     "note": "Personal Google Sheets is free with a Google Account. Paid Google Workspace plans add business features.",
     "url": "https://workspace.google.com/products/sheets/"
   },
+  "Google Slides": {
+    "label": "Free",
+    "note": "Personal Google Slides is free with a Google Account. Paid Google Workspace plans add business features.",
+    "url": "https://workspace.google.com/products/slides/"
+  },
   "Graphviz Online": {
     "label": "Free",
     "note": "The BSD-licensed DOT editor is free to self-host. Hosting may cost extra.",
@@ -283,6 +298,11 @@
     "label": "Free",
     "note": "Free self-hosted edition. You supply the server, storage and backups.",
     "url": "https://github.com/immich-app/immich"
+  },
+  "Inkscape": {
+    "label": "Free",
+    "note": "Inkscape is free and open source.",
+    "url": "https://github.com/inkscape/inkscape/blob/master/README.md"
   },
   "InvokeAI": {
     "label": "Free",

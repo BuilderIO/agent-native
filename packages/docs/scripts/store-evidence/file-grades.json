@@ -237,10 +237,11 @@
   },
   "apple-notes": {
     "label": "Notes that looked right in the app and back in Apple Notes",
-    "total": 19,
-    "passed": {},
-    "counts": {
-      "AFFiNE": "None of the 19 notes we tested passed. We didn’t test the twentieth note. A note passes when it looks right in AFFiNE, keeps a small edit and looks right back in Apple Notes. A letter needs 20 notes."
+    "total": 20,
+    "passed": { "AFFiNE": 0 },
+    "note": "Graded on 20 articles published by other people, each imported into Apple Notes first.",
+    "notes": {
+      "AFFiNE": "For one of them, the import into AFFiNE finished and there was no document."
     }
   },
   "word": {

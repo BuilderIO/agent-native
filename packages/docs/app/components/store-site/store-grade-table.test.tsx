@@ -736,8 +736,9 @@ it("calls the original the reference for its own file format, without a letter",
     pending: { waiting: ["Compatibility"] },
   });
   const standard = standardFor("photoshop", "Adobe Photoshop");
+  // oracle-change: The reason says the original’s Compatibility counts as 100 and that we didn’t test compatibility separately.
   expect(standard).toBe(
-    "PSD is Photoshop’s own format, so it’s the standard we compare the others with. We didn’t measure it.",
+    "PSD is Photoshop’s own format, so we count its Compatibility as 100. We didn’t test compatibility separately.",
   );
   // It counts as 100, and the other grades are still needed for a letter.
   const own = originalValues({ ...scores, standard });
@@ -871,8 +872,9 @@ it("records which files every guide compares", () => {
   expect(standardFor("after-effects", "Adobe After Effects")).toContain(
     "After Effects’ own format",
   );
+  // oracle-change: The same new ending, with Acrobat’s own reason.
   expect(standardFor("acrobat", "Adobe Acrobat")).toMatch(
-    /^Adobe created PDF, .* We didn’t measure it\.$/,
+    /^Adobe created PDF, .* We didn’t test compatibility separately\.$/,
   );
 });
 
@@ -1695,4 +1697,32 @@ it("says Unverified, without a grade or a link, when we have no Customization an
     expect(last("Cap")?.textContent).not.toBe(label);
     view.unmount();
   }
+});
+
+// oracle-change: The AutoCAD and CADCraft speed grades are back, so this checks that their Overall counts Performance and no note says it was left out.
+it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note about leaving it out", () => {
+  const guide = alternatives.find(({ slug }) => slug === "autocad");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  const products = [
+    originalValues(originalScores),
+    ...rows.map((entry) => appValues(guideScore(entry))),
+  ].map((product) => {
+    const name = product.name ?? "";
+    const cells = product.cells.map((cell) => ({ ...cell, href: "scoring" }));
+    return { ...product, name, listed: name, icon: null, cells };
+  });
+  expect(products.length).toBeGreaterThan(1);
+  for (const product of products) {
+    const speed = product.cells[gradeColumns.indexOf("Performance")];
+    assert.isDefined(speed);
+    expect(speed.value).not.toBeNull();
+  }
+  expect(gradeCoverage(products).note).toBeUndefined();
+  expect(rows.length).toBeGreaterThan(0);
+  expect(
+    render(<GradeTable products={products} />, "fr-FR").queryByText(
+      /^Pour le moment, Performance ne compte pas/,
+    ),
+  ).toBeNull();
 });

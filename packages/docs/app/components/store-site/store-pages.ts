@@ -20,6 +20,7 @@ import {
 import { storeDownloadHash } from "./store-destination";
 import { notPlainlyOpenSource } from "./store-license";
 import { listingCopy, listingText } from "./store-listing-copy";
+import { modBenefits } from "./store-mod-benefits";
 import {
   hasPublicModPage,
   isModIndexable,
@@ -121,6 +122,7 @@ function modMarkdown(
   messages: Pick<typeof enUS, "store" | "alternatives">,
   locale: DocsLocale,
 ) {
+  const benefits = modBenefits(mod.id, locale);
   const example = modExample(mod.id, locale);
   const sample = stepsSample(mod.id);
   const exercise = example && exerciseSample(example);
@@ -146,13 +148,23 @@ function modMarkdown(
       ? ["", messages.store.modDetail.unavailable.replace("{{name}}", name)]
       : []),
     "",
-    "## " +
-      ("id" in detail
-        ? detail.task
-        : (summaries[mod.id] ?? modSummary(mod.id))),
-    ...(intro ? ["", intro] : []),
-    "",
-    detail.workflow,
+    ...(benefits
+      ? [
+          benefits.intro,
+          "",
+          ...benefits.points.map((point) => "- " + point),
+          "",
+          benefits.howTo,
+        ]
+      : [
+          "## " +
+            ("id" in detail
+              ? detail.task
+              : (summaries[mod.id] ?? modSummary(mod.id))),
+          ...(intro ? ["", intro] : []),
+          "",
+          detail.workflow,
+        ]),
     ...(sample ? ["", "~~~" + (example?.language ?? ""), sample, "~~~"] : []),
     ...(mod.app === "univer" ? ["", messages.store.univerLimit] : []),
     "",

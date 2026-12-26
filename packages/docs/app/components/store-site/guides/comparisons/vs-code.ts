@@ -308,7 +308,7 @@ export const vsCode: GuideData = {
         id: "browser",
         name: "Works in a browser",
         values: ["verified", "verified", "missing"],
-        note: "You can host code-server yourself to use VS Code (OSS) in a browser. VS Code can too, once you set up a tunnel to a computer that stays on. Zed is a desktop app only.",
+        note: "You can host code-server yourself to use VS Code (OSS) in a browser. Microsoft’s web editor handles light edits without a tunnel. For a terminal and debugger, connect to a computer running VS Code that stays on. Zed is a desktop app only.",
         sources: [
           "https://code.visualstudio.com/docs/remote/tunnels",
           "https://github.com/coder/code-server",
@@ -329,7 +329,7 @@ export const vsCode: GuideData = {
     ],
   },
   gridIntro:
-    "**Zed covers most of what VS Code does without borrowing its code.** What you give up is VS Code’s extensions, a side-by-side view of merge conflicts and working in a browser, and notebooks are limited. In return, it’s better at editing many files at once. **VS Code (OSS) shares VS Code’s open-source core.** Get installs code-server 4.150.0 inside Agent-Native. Live collaboration, dev containers and shortcuts just take more setup.",
+    "**Zed covers most of what VS Code does without borrowing its code.** What you give up is VS Code’s extensions, a side-by-side view of merge conflicts and working in a browser, and notebooks are limited. In return, it’s better at editing many files at once. **VS Code (OSS) shares VS Code’s open-source core.** Get installs code-server 4.150.0 inside Agent-Native. Live collaboration, dev containers and shortcuts just take more setup. Cursor isn’t in this table because we haven’t compared it feature by feature yet.",
   feedback: [
     {
       name: "VS Code",

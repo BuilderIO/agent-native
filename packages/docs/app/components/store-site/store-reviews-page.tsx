@@ -11,7 +11,7 @@ import { appClip } from "./store-app-clips";
 import { storeApps } from "./store-content";
 import { CreditLine } from "./store-guide-parts";
 import { StoreDisclaimer } from "./store-parts";
-import { PictureCredit } from "./store-picture-credit";
+import { creditText, PictureCredit } from "./store-picture-credit";
 import { reviewLinkLabel } from "./store-review-data";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard } from "./store-tiles";
@@ -48,14 +48,16 @@ function CardCredits() {
   });
   lines.sort((a, b) => a.name.localeCompare(b.name, "en"));
   return (
-    <section className="text-sm leading-relaxed text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
+    <section className="text-sm leading-relaxed text-[var(--b-text-secondary)]">
       <h2 className="m-0 text-sm font-medium text-[var(--b-text-primary)]">
         {/* i18n-ignore: English-only directory until Stage 2. */}
         {"Credits and image notes"}
       </h2>
       {/* i18n-ignore: English-only directory until Stage 2. */}
       <p className="m-0 mt-1">{"Screenshots show sample data."}</p>
-      <ul className="m-0 mt-3 list-none gap-10 p-0 md:columns-2">
+      <ul
+        className={"m-0 mt-3 list-none gap-10 p-0 md:columns-2 " + creditText}
+      >
         {lines.map(({ name, file, filed, note, credits }) => (
           <li
             key={name}

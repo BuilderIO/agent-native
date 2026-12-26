@@ -62,6 +62,17 @@ export const codeServer: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "VS Code (OSS)",
+              src: "/store-preview/guides/code-server-review/oss-pylance.webp",
+              alt: "VS Code (OSS) Extensions sidebar searching for python.vscode-pylance and showing No extensions found",
+              width: 600,
+              height: 420,
+            },
+          ],
+        },
+        {
           text: [
             "A listing doesn’t guarantee that an extension works in this editor, so try the ones you use every day before you move.",
           ],
@@ -94,6 +105,17 @@ export const codeServer: AppGuide = {
         {
           text: [
             "Coder explains how to copy your shortcuts, but we haven’t checked which ones work. **If you host the editor yourself, your browser keeps some shortcuts**, such as the one that closes a tab.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "VS Code (OSS)",
+              src: "/store-preview/guides/vs-code/d-oss-find.webp",
+              alt: "VS Code (OSS) with Quick Open listing slots.ts, SlotPicker.tsx and slots.test.ts over a TypeScript file",
+              width: 1440,
+              height: 900,
+            },
           ],
         },
         {
@@ -139,6 +161,17 @@ export const codeServer: AppGuide = {
         {
           text: [
             "To start, install code-server on a Windows, Mac or Linux computer, open its address in a browser and enter the password it created for you. Several people keep it on a home server or a rented one, and some run it in a container.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "VS Code (OSS)",
+              src: "/store-preview/guides/code-server-review/oss-login.webp",
+              alt: "Welcome to code-server login screen asking for the password from the config file with a Submit button",
+              width: 1500,
+              height: 700,
+            },
           ],
         },
         {
@@ -194,6 +227,17 @@ export const codeServer: AppGuide = {
         {
           text: [
             "Bring a keyboard, and add code-server to the home screen. That frees up screen space and unlocks more shortcuts.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "VS Code (OSS)",
+              src: "/store-preview/guides/code-server-review/oss-tablet.webp",
+              alt: "code-server at tablet width showing the file explorer on the left and Express lib/view.js open in the editor",
+              width: 2000,
+              height: 1390,
+            },
           ],
         },
       ],

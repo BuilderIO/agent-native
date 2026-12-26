@@ -115,7 +115,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I bring my Apple Notes into AFFiNE?",
-            a: "On a Mac, you can save notes as Markdown, one at a time. In a round trip through AFFiNE, where notes were edited and brought back, none of the 19 notes tested came back intact. A twentieth wasn’t tested. Try a few first, and keep the originals in Apple Notes.",
+            a: "On a Mac, you can save notes as Markdown, one at a time. None of the 20 notes we tested passed. To pass, a note had to look right in AFFiNE, keep a small edit and look right back in Apple Notes. For one note, AFFiNE created no document at all. Try a few first, and keep the originals in Apple Notes.",
             sources: [
               [
                 "Apple’s guide",
@@ -198,7 +198,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Apple Notes into Memos?",
-            a: "Memos’ import page asks for a ZIP file exported by Memos, with no route in for a note from Apple Notes in the checked documentation.",
+            a: "Not directly. Memos’ import page asks for a ZIP file exported by Memos, and we found no way to import Apple Notes in its documentation. For a few notes, choose Edit > Copy as Markdown in Apple Notes on a Mac and paste the text into a new memo. Move photos and other attachments separately.",
             sources: [
               [
                 "Memos documentation",
@@ -243,8 +243,8 @@ export const appleNotesAlternatives: AlternativesGuide = {
           app: "AFFiNE",
           cells: [
             { status: "partial", text: "One note at a time" },
-            { status: "missing", text: "0 of 19 notes passed" },
-            "We took notes to AFFiNE on a Mac, changed the heading and brought them back. None of the 19 notes we tested passed. We didn’t test the twentieth note.",
+            { status: "missing", text: "0 of 20 notes passed" },
+            "None of the 20 notes we tested passed. To pass, a note had to look right in AFFiNE, keep a small edit and look right back in Apple Notes. For one note, AFFiNE created no document at all.",
           ],
         },
         {
@@ -252,12 +252,12 @@ export const appleNotesAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "No direct import found" },
             { status: "unknown", text: "Not tried" },
-            "Memos’ import page asks for a ZIP file exported by Memos. Its own export stores each note as a Markdown file.",
+            "Memos expects a ZIP file made by Memos. For a few Apple Notes, choose Edit > Copy as Markdown on a Mac and paste the text into a new memo. We haven’t tried this. Keep your own copies of attachments.",
           ],
         },
       ],
     },
-    body: "**Start with one or two notes.** Check the text, lists and pictures before you move more.",
+    body: "**Keep your originals in Apple Notes.** Compare the text, lists and pictures in one or two copies before moving the rest.",
     evidence: {
       label: "Memos on export and import",
       href: "https://usememos.com/docs/usage/export-import",

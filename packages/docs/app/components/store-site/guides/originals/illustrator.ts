@@ -9,13 +9,7 @@ export const illustrator: OriginalGuide = {
   slides: [],
   plans:
     "Illustrator costs $22.99 a month on a yearly plan in the US, with a 7-day free trial. Checked December 2026.",
-  choices: [
-    {
-      name: "Inkscape",
-      href: "https://inkscape.org/",
-      fit: "for a long-established free drawing program with its own way of working",
-    },
-  ],
+  choices: [],
   guideLink: "Compare all the free Illustrator alternatives",
   performance: illustratorPerformance,
   studies: [
