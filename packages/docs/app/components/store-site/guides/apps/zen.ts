@@ -1,5 +1,6 @@
 import { browserPerformance } from "../browser-performance";
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const zen: AppGuide = {
@@ -149,17 +150,8 @@ export const zen: AppGuide = {
         },
       ],
       credit: [
-        "Both pages are made up. Photos: ",
-        {
-          text: "The Blue Marble, NASA/Apollo 17 crew",
-          href: "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
-        },
-        " and ",
-        {
-          text: "Earthrise, NASA/Bill Anders",
-          href: "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
-        },
-        ". Public domain. Source: ",
+        ...creditParts([works.blueMarble, works.earthrise]),
+        " · Source: ",
         {
           text: "Zen’s guide to split view",
           href: "https://docs.zen-browser.app/user-manual/split-view",

@@ -136,11 +136,7 @@ export const figcraft: AppGuide = {
       ". We haven’t tried them.",
     ],
   ],
-  credits: [
-    {
-      text: "Red hour clip: This is our own build with mods in it, not an untouched download. The pointer was drawn in and follows the real mouse.",
-    },
-  ],
+  credits: [{ text: "Red hour clip: our own build with mods in it." }],
   original: "figma",
   stories: [
     {
@@ -193,8 +189,6 @@ export const figcraft: AppGuide = {
       ],
       clip: {
         ...figcraftCards,
-        caption:
-          "We recorded this page in our own build of FigCraft with mods installed.",
       },
     },
     {

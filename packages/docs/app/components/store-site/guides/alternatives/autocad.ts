@@ -1,17 +1,10 @@
 import { cadcraftMenu, clipSlide } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const autocadAlternatives: AlternativesGuide = {
   slug: "autocad",
-  credits: [
-    {
-      text: "CADCraft picture: We drew this plate with two vents for CADCraft 0.21.0 on the web.",
-    },
-    {
-      text: "LibreCAD pictures: Drawing by us, CC0.",
-    },
-  ],
   lead: "Some AutoCAD users need more than a drawing they can print. Can CADCraft, LibreCAD or QCAD Community edit a plan and send it back in a format the next drafter can use?",
   overview:
     "All three open DXF drawings, but none returned one unchanged apart from our edit. The Agent-Native version of CADCraft can’t open DWG files or attach linked drawings, though CADCraft’s documentation says the desktop app can do both. On Linux, LibreCAD and QCAD Community couldn’t open the DWG files we tried, and both lost sheet content when we saved a DXF.",
@@ -106,8 +99,6 @@ export const autocadAlternatives: AlternativesGuide = {
           width: 1440,
           height: 900,
           alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
-          caption:
-            "We drew this plate with two vents for CADCraft 0.21.0 on the web.",
         },
         clipSlide(cadcraftMenu),
         {
@@ -202,22 +193,15 @@ export const autocadAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/librecad-review/house.webp",
           alt: "A three-bedroom home with labeled rooms and a carport in LibreCAD, with glazing highlighted in the Layer Tree",
-          credit: {
-            text: "Drawing © 2026 floorplan-suite contributors, MIT license",
-            href: "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/examples/house-3bed-pipeline/interior.dxf",
-            license:
-              "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/LICENSE",
-          },
+          credit: works.floorplan,
         },
         {
           src: "/store-preview/guides/librecad-review/library.webp",
           alt: "The Library Browser in LibreCAD beside a plan with three round planting symbols down the right margin",
-          caption: "Drawing by us, CC0.",
         },
         {
           src: "/store-preview/guides/librecad-review/sheet.webp",
           alt: "LibreCAD’s monochrome preview shows the furnished River House plan on one sheet",
-          caption: "Drawing by us, CC0.",
         },
       ],
       review: {
@@ -299,29 +283,17 @@ export const autocadAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/qcad-review/01-plan.webp",
           alt: "Garden House floor plan open in QCAD Community with the glazing layer selected in the layer list",
-          credit: {
-            text: "Our drawing, CC0. QCAD project icons, CC BY 3.0",
-            href: "https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/LICENSE.txt",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.qcadIcons,
         },
         {
           src: "/store-preview/guides/qcad-review/02-keyboard.webp",
           alt: "A keyboard plate in QCAD Community with an orange edge above the switch openings",
-          credit: {
-            text: "Atomic plate by OLKB, adapted under CC BY-SA 4.0. QCAD project icons, CC BY 3.0",
-            href: "https://github.com/OLKB/olkb_parts/blob/b3693b0c0fa690420ca8233ea394299650219434/atomic/tops/TOPAUN50.dxf",
-            license: "https://creativecommons.org/licenses/by-sa/4.0/",
-          },
+          credit: [works.atomicPlate, works.qcadIcons],
         },
         {
           src: "/store-preview/guides/qcad-review/05-sheet.webp",
           alt: "QCAD shows the Garden House plan in black on an A3 sheet marked 1:50",
-          credit: {
-            text: "Our drawing, CC0. QCAD project icons, CC BY 3.0",
-            href: "https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/LICENSE.txt",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.qcadIcons,
         },
       ],
       review: {

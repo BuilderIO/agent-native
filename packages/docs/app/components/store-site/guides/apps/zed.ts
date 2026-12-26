@@ -1,5 +1,6 @@
 import type { AppGuide } from "../types";
 import { vsCodePerformance } from "../vs-code-performance";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const zed: AppGuide = {
@@ -146,10 +147,7 @@ export const zed: AppGuide = {
       ],
       credit: [
         "Sources: ",
-        {
-          text: "Git in Zed",
-          href: "https://zed.dev/docs/git",
-        },
+        { text: "Git in Zed", href: "https://zed.dev/docs/git" },
         ", ",
         {
           text: "Reviewing an agent’s changes",
@@ -175,17 +173,8 @@ export const zed: AppGuide = {
           text: "How Zed shows changes side by side",
           href: "https://zed.dev/blog/split-diffs",
         },
-        ". Our Zed screenshot shows the Agent-Native scheduling example. VS Code’s picture: ",
-        {
-          text: "Diff editor, Staging and committing changes",
-          href: "https://code.visualstudio.com/docs/sourcecontrol/staging-commits",
-        },
-        ". © Microsoft Corporation. ",
-        {
-          text: "Creative Commons Attribution 3.0 United States",
-          href: "https://creativecommons.org/licenses/by/3.0/us/",
-        },
-        ". Converted to WebP, full frame.",
+        ". Picture: ",
+        ...creditParts([works.diffEditor]),
       ],
     },
     {

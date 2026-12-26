@@ -6,18 +6,11 @@ import {
   excalidrawStroke,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchartAlternatives: AlternativesGuide = {
   slug: "lucidchart",
-  credits: [
-    {
-      text: "drawDB pictures: We made up the botanic garden and flights databases. The clip of the hosts table shows drawDB’s own sample.",
-    },
-    {
-      text: "Excalidraw launch-plan clip: The launch plan is made up.",
-    },
-  ],
   lead: "**Lucidchart covers meetings, formal docs and databases in one app, while the free choices here each do one of those jobs well.** None opens a Lucidchart file directly, so moving works best for new diagrams.",
   overview:
     "**Excalidraw** is for quick sketching together, **Mermaid Live Editor** turns plain text into diagrams you can track in code, and **drawDB** is built solely for database tables. Keep **Lucidchart** if you need formal business diagrams or Visio export on a paid plan.",
@@ -190,9 +183,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/lucidchart-alternatives/database-mermaid.webp",
           alt: "The tables of an airline database and their links in Mermaid Live Editor",
-          credit: {
-            text: "Airlines demo database by Postgres Professional, MIT",
-          },
+          credit: works.airlines,
         },
         {
           src: "/store-preview/guides/lucidchart-alternatives/export-mermaid.webp",
@@ -275,14 +266,12 @@ export const lucidchartAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/apps/drawdb-clip.webp",
           alt: "Eleven linked tables of a made-up botanic garden database in drawDB, with a list of the tables on the left and the diagram on the right",
-          caption: "The database is made up.",
           width: 1280,
           height: 800,
         },
         {
           src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",
           alt: "A made-up flights database in drawDB as DBML text beside the diagram, with a crew_members table typed at the bottom",
-          caption: "The database is made up.",
           width: 2880,
           height: 1800,
         },

@@ -3,11 +3,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagripAlternatives: AlternativesGuide = {
   slug: "datagrip",
-  credits: [
-    {
-      text: "DbGate picture: DbGate shows a query plan as text after you run EXPLAIN yourself. DataGrip and DBeaver draw it as a tree with costs.",
-    },
-  ],
   lead: "**DataGrip** is free for non-commercial use, but a subscription adds up if you only need it for the occasional query at work. Could **DBeaver Community** or **DbGate Community** take its place when you need to change a table or untangle a query?",
   overview:
     "**Both alternatives are free to use at paid work.** DBeaver covers the most kinds of database, and you can check the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes the matching join from your table links. DataGrip itself needs a subscription for paid work, and its edge is around schema change: it lists the queries a rename touches and writes the script that brings two schemas into line.",
@@ -252,8 +247,6 @@ export const datagripAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/datagrip/plan-dbgate.webp",
           alt: "A query plan as text in DbGate, from running EXPLAIN ANALYZE yourself.",
-          caption:
-            "DbGate shows a query plan as text after you run EXPLAIN yourself. DataGrip and DBeaver draw it as a tree with costs.",
         },
       ],
       review: {

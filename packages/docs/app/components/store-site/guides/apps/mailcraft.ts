@@ -36,7 +36,6 @@ export const mailcraft: AppGuide = {
     {
       src: "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
       alt: "A week of invented meetings in MailCraft’s calendar",
-      caption: "This is the sample calendar. Picture from MailCraft’s makers.",
       source: "https://github.com/UCSLabs/mailcraft",
     },
   ],
@@ -154,11 +153,6 @@ export const mailcraft: AppGuide = {
     },
   ],
   studies: {},
-  credits: [
-    {
-      text: "Pictures: This is the sample calendar, a picture from MailCraft’s makers.",
-    },
-  ],
   stories: [
     {
       kind: "images",
@@ -172,14 +166,7 @@ export const mailcraft: AppGuide = {
           alt: "MailCraft’s import window, with choices for where an old Outlook file’s mail and calendar should go",
         },
       ],
-      credit: [
-        "Picture from ",
-        {
-          text: "MailCraft’s makers",
-          href: "https://github.com/UCSLabs/mailcraft",
-        },
-        ", showing a sample .pst file. Use the desktop app to import your own.",
-      ],
+      credit: ["Use the desktop app to import your own."],
     },
     {
       kind: "story",
@@ -210,7 +197,7 @@ export const mailcraft: AppGuide = {
           alt: "MailCraft’s sample inbox with separate Direct and Lists tabs above the messages",
         },
       ],
-      credit: ["The Split inbox mod is ours. The messages shown are examples."],
+      credit: ["Shown with our Split inbox mod."],
     },
   ],
 };

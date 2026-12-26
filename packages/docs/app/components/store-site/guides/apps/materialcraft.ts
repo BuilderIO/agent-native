@@ -39,13 +39,10 @@ export const materialcraft: AppGuide = {
     {
       src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
       alt: "A green glazed tile and the blocks that build it in MaterialCraft on Mac",
-      caption:
-        "A green glazed tile and the blocks that build it in MaterialCraft on Mac.",
     },
     {
       src: "/store-preview/guides/substance-3d-designer/tile-render-materialcraft.webp",
       alt: "A green glazed tile on a rounded surface",
-      caption: "Rendered with MaterialCraft’s command-line tool on a Mac.",
     },
   ],
   headline: "How does it feel next to Designer?",
@@ -102,7 +99,6 @@ export const materialcraft: AppGuide = {
           alt: "Green tiles with a glazed finish on a rounded surface",
         },
       ],
-      credit: [],
     },
     {
       kind: "story",
@@ -128,11 +124,6 @@ export const materialcraft: AppGuide = {
     "The features grade checks Designer and MaterialCraft against the same 18 tools. Get installs MaterialCraft’s web edition. For the features we tried, we used the web edition for Designer projects, and the Mac app and its command-line tool for the rest. We also used its makers’ documentation and source code. Every Designer row comes from Adobe’s documentation. We tried 12 Designer projects in MaterialCraft’s web edition (0.5.0) and Designer 16.1.2, both on Mac. Other people made and published all 12. Five are metals built from the same six blocks with different values. We opened each one in MaterialCraft within 15 minutes, changed one value, saved it as SBS and opened the copy in Designer next to the original with the same change. Partway through, we set a 30-minute limit for recalculating after the change. Two projects got a second try because the first ended without a result, and only the second counts. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers. Two of the 7, a stone and a rust, showed finer detail than the originals. MaterialCraft saves a picture size of 1024 px into the copy. Those originals set none, so Designer draws them at 256 px. The readers disagreed about the last one, a set of wood planks. The other five copies are the metals. They opened in Designer without the connections between their blocks, and our change wasn’t in place there. In MaterialCraft, their specular and gloss pictures were black, though the originals show colors in Designer. We didn’t score how the other seven looked inside MaterialCraft, because we hadn’t set the two apps to the same picture size or the same 3D light. That was our mistake, and we decided to leave that comparison out after seeing the readers’ answers. We need at least 20 varied projects for a letter, so we only show the counts. Designer sets the compatibility standard because SBS is its own format. We didn’t measure that grade. Bug reports illustrate specific problems and don’t count toward user feedback grades.",
   original: "substance-3d-designer",
   studies: {},
-  credits: [
-    {
-      text: "Pictures: This is MaterialCraft 0.5.0 on Mac, rendered with MaterialCraft’s command-line tool on a Mac.",
-    },
-  ],
   notes: {
     "publish-sbsar":
       "MaterialCraft saves its own MCMAT file instead. Its makers list TextureCraft as the app that reads it.",

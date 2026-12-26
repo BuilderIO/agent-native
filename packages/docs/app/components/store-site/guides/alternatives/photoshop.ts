@@ -3,14 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const photoshopAlternatives: AlternativesGuide = {
   slug: "photoshop",
-  credits: [
-    {
-      text: "PhotoCraft picture: This is PhotoCraft’s web edition.",
-    },
-    {
-      text: "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
-    },
-  ],
+  credits: [{ text: "PhotoCraft picture: the web edition." }],
   heroNote:
     "Get installs PhotoCraft’s web edition, while most of our editing examples come from the Mac app.",
   lead: "Both apps open layered PSDs, but layers can look right and still lose editability.",
@@ -132,7 +125,6 @@ export const photoshopAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "Matterhorn photo layered over the Heceta Head coast in PhotoCraft. Choosing Screen in the blend mode menu lets the coast and lighthouse show through, then the layer goes back to Normal.",
-          caption: "This is PhotoCraft’s web edition.",
         },
         quotes: [
           {

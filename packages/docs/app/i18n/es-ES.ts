@@ -147,7 +147,6 @@ const esES = {
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
   },
   store: {
-    resizedPreview: ". Vista previa reducida y recortada.",
     comfyResizeAlt:
       "El paso de cambio de tamaño en ComfyUI junto a la foto reducida de la mariposa",
     comfyResizeCaption:
@@ -164,10 +163,7 @@ const esES = {
     cliSkills: "Habilidades del agente",
     macApp: "App para Mac.",
     ownBuild: "Nuestra propia compilación con mods.",
-    ownBuildPointer:
-      "Nuestra propia compilación con mods. El puntero del clip se dibujó después y sigue el movimiento del ratón real.",
-    testServer:
-      "El servidor completo de Immich, configurado por nosotros para hacer pruebas. Algunas fechas son inventadas.",
+    exampleAnswer: "Respuesta de ejemplo.",
     fullComparison: "Leer la comparación completa",
     modsIntro:
       "Los mods te permiten añadir funciones o cambiar el aspecto y el funcionamiento de la app.",
@@ -4471,9 +4467,7 @@ const esES = {
     lightroomClassicGrade:
       "darktable obtuvo una C, y Lightroom Classic y RawTherapee, una D. darktable fue el más rápido al aclarar las fotos, y Lightroom Classic, al exportarlas. Lightroom Classic tardó mucho más que los demás en mostrar una carpeta nueva, y RawTherapee tardó mucho más en aclarar y exportar las fotos.",
     designAppsTimed:
-      "Nuestras notas de velocidad de FigCraft y OpenPencil comparan solo esas dos aplicaciones, con un único diseño grande de 9704 capas. Con un archivo pequeño, la diferencia puede notarse mucho menos. FigCraft se ejecutó en el navegador desde una copia en un Mac alquilado, así que sus tiempos no incluyen la carga de la aplicación web. Figma y Agent-Native Design no formaron parte de esa prueba.",
-    databaseAppsTimed:
-      "Nuestras notas de velocidad de drawDB y ChartDB comparan solo esas dos aplicaciones, con una única base de datos inventada de 2000 tablas. Ambas se ejecutaron en el navegador desde copias en un Mac alquilado. dbdiagram.io no formó parte de esa prueba.",
+      "Nuestras notas de velocidad de FigCraft y OpenPencil comparan solo esas dos aplicaciones, con un único diseño grande de 9704 capas. Con un archivo pequeño, la diferencia puede notarse mucho menos. FigCraft se ejecutó en el navegador desde una copia en nuestro propio Mac, así que sus tiempos no incluyen la carga de la aplicación web. Figma y Agent-Native Design no formaron parte de esa prueba.",
   },
   grades: {
     app: "App",

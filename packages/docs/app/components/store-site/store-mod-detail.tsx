@@ -3,6 +3,8 @@ import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
 
 import { copyText } from "../website-redesign/ds/clipboard";
+import { pictureCredit } from "./guides/picture-credits";
+import { fullModCredits } from "./guides/works";
 import { apps, withdrawnMods } from "./store-content";
 import { modDetail, type ModComparisonDetail } from "./store-mod-details";
 import {
@@ -23,10 +25,22 @@ import {
 } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
-import { ClipCredit } from "./store-picture-credit";
+import { ClipCredit, FullCredits } from "./store-picture-credit";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
+
+/** Mod pages have no list of credits at the end, so a licensed picture links to it. */
+function ModCredit({ src }: { src: string }) {
+  return (
+    <>
+      <ClipCredit src={src} className="mt-2" />
+      {pictureCredit(src.split("?")[0] ?? src)?.credits.some(
+        ({ license }) => license,
+      ) && <FullCredits href={fullModCredits} />}
+    </>
+  );
+}
 
 function ModCloseUp({
   detail,
@@ -188,12 +202,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             poster={video.alone.poster}
             alt={locale === "en-US" ? video.alone.alt : name}
           />
-          {video.alone.spedUp && (
-            <p className="m-0 mt-2 text-sm text-[var(--b-text-secondary)]">
-              {t("store.modDetail.spedUp")}
-            </p>
-          )}
-          <ClipCredit src={video.src} className="mt-2" />
+          <ModCredit src={video.src} />
         </div>
       )}
       {!detail ? null : "id" in detail ? (
@@ -218,7 +227,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                           defaultValue: detail.alt,
                         })}
                       />
-                      <ClipCredit src={detail.screenshot} className="mt-2" />
+                      <ModCredit src={detail.screenshot} />
                     </div>
                   );
                 const frame = before
@@ -246,7 +255,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                       />
                       <ModOutline src={frame.screenshot} />
                     </a>
-                    <ClipCredit src={frame.screenshot} className="mt-2" />
+                    <ModCredit src={frame.screenshot} />
                   </>
                 );
               }}
@@ -357,7 +366,7 @@ function ModOverview({ mod, name }: { mod: Mod; name: string }) {
               <ModOutline src={image} />
             </a>
           )}
-          {credit && <ClipCredit src={credit} className="mt-2" />}
+          {credit && <ModCredit src={credit} />}
         </div>
       )}
     </>

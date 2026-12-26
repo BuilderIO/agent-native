@@ -338,15 +338,26 @@ describe("docs agent web generation", () => {
         const sources =
           page?.markdown?.match(/\[[^\]\n]+\]\(https:\/\//g) ?? [];
         // oracle-change: Pictures with photographs by others name their source.
-        const credit = pictureCredit(
-          still?.poster.split("?")[0] ?? "/store-preview/mods/" + id + ".webp",
-        );
-        expect(page?.markdown).toContain(credit?.maker ?? "");
+        const credits =
+          pictureCredit(
+            (still && modVideo(mod)?.src) ??
+              "/store-preview/mods/" + id + ".webp",
+          )?.credits ?? [];
+        const licensed = credits.some(({ license }) => license);
         expect(sources).toEqual([
-          ...(credit?.href ? ["[" + credit.maker + "](https://"] : []),
-          ...(credit?.more ?? []).flatMap((item) =>
-            item.href ? ["[" + item.maker + "](https://"] : [],
-          ),
+          ...credits.flatMap(({ text, href, license }) => [
+            ...(href?.startsWith("https://")
+              ? ["[" + text + "](https://"]
+              : []),
+            ...(license ? ["[" + license.name + "](https://"] : []),
+          ]),
+          ...(licensed
+            ? [
+                "[" +
+                  storeMessages[locale].templateLanding.assets.imageCredits +
+                  "](https://",
+              ]
+            : []),
           ...(discussion ? [discussion] : []),
         ]);
         expect(page?.markdown).toContain(

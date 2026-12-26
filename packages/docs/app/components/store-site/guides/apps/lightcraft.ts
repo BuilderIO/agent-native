@@ -1,5 +1,6 @@
 import { clipSlide, lightcraftExposure, lightcraftNightfall } from "../clips";
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightcraft: AppGuide = {
@@ -46,16 +47,10 @@ export const lightcraft: AppGuide = {
       width: 1280,
       height: 800,
       alt: "A dark still life of fruit and wine in LightCraft. A bright oval moves from the glass and cut apple across to the grapes, then back.",
-      caption: "This is LightCraft’s web edition.",
     }),
     {
       src: "/store-preview/guides/lightroom/compare-lightcraft.webp",
       alt: "Two sunrise photos of a heath side by side in LightCraft with stars under each",
-      caption: "LightCraft for Mac.",
-      credit: {
-        text: "Photo: Kees, CC0",
-        href: "https://discuss.pixls.us/t/13804",
-      },
     },
     clipSlide(lightcraftNightfall),
     clipSlide(lightcraftExposure),
@@ -67,7 +62,6 @@ export const lightcraft: AppGuide = {
     width: 1280,
     height: 800,
     alt: "LightCraft's photo grid shows snapdragons, the Matterhorn and a lighthouse on the coast. The Matterhorn opens large above a strip of small pictures, then the grid returns.",
-    caption: "This is LightCraft’s web edition.",
   },
   headline: "How does LightCraft feel next to Lightroom?",
   body: "**You won’t have to relearn the basics.** In LightCraft for Mac, light, color, effects and detail follow much the same order as in Lightroom. Its makers still call it alpha software, so keep a second copy of anything you can’t reshoot.",
@@ -138,11 +132,7 @@ export const lightcraft: AppGuide = {
   ],
   original: "lightroom",
   studies: {},
-  credits: [
-    {
-      text: "Pictures: LightCraft for Mac in the comparison picture; the light, grid, nightfall and exposure-slider clips are LightCraft’s web edition.",
-    },
-  ],
+  credits: [{ text: "The comparison picture shows LightCraft’s Mac app." }],
   stories: [
     {
       kind: "story",
@@ -175,16 +165,12 @@ export const lightcraft: AppGuide = {
         },
       ],
       credit: [
-        "Photos: ",
-        {
-          text: "Kees, CC0",
-          href: "https://discuss.pixls.us/t/13804",
-        },
-        " (left). The flower is LightCraft's own sample picture. Mod: ",
+        "Shown with our ",
         {
           text: "Blink Compare",
           href: "https://www.agent-native.com/apps/mods/lightcraft-blink-compare/",
         },
+        " mod.",
       ],
     },
     {
@@ -208,49 +194,7 @@ export const lightcraft: AppGuide = {
           height: 1350,
         },
       ],
-      credit: [
-        "Photo: ",
-        {
-          text: "Kees, CC0",
-          href: "https://discuss.pixls.us/t/13804",
-        },
-        ". Small photos: ",
-        {
-          text: "eagle owl by indygnome",
-          href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-        },
-        " (",
-        {
-          text: "CC BY 2.0",
-          href: "https://creativecommons.org/licenses/by/2.0/",
-        },
-        "), ",
-        {
-          text: "Omega Nebula by ESA, NASA, J. Hester (Arizona State University)",
-          href: "https://esahubble.org/images/heic0305a/",
-        },
-        " and ",
-        {
-          text: "Bug Nebula by ESA/NASA & Albert Zijlstra",
-          href: "https://esahubble.org/images/heic0407a/",
-        },
-        " (both ",
-        {
-          text: "CC BY 4.0",
-          href: "https://creativecommons.org/licenses/by/4.0/",
-        },
-        "), ",
-        {
-          text: "desert bus by Pablo Garcia Saldaña",
-          href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-        },
-        " and ",
-        {
-          text: "arctic fox by Jonatan Pie",
-          href: "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland.jpg",
-        },
-        " (both CC0).",
-      ],
+      credit: [...creditParts([works.owl, works.omegaNebula, works.bugNebula])],
     },
   ],
   questions: [

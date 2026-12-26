@@ -1,5 +1,4 @@
 import { clipSlide, drawdbEdit, drawdbSchema } from "../clips";
-import { dbdiagramPerformance } from "../dbdiagram-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -45,7 +44,6 @@ export const drawdb: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Who needs to edit the diagram with you?** According to dbdiagram.io, one Personal Pro subscriber can invite up to four free editors to a diagram, at $8 a month with annual billing. Two drawDB Team Pro editors cost $28 a month on an annual plan. If you keep your design alongside your code, dbdiagram.io also offers a VS Code extension.",
-  performance: dbdiagramPerformance.summary,
   compatibility: {
     heading:
       "Can you edit a diagram in drawDB and take it back to dbdiagram.io?",
@@ -104,11 +102,6 @@ export const drawdb: AppGuide = {
     [
       "drawDB’s Features grade went from a B to a C because we now give half a point for features its maker sells in paid plans. The free version didn’t change. We count dbdiagram.io’s paid features the same way.",
     ],
-  ],
-  credits: [
-    {
-      text: "Opening clip: We made up the botanic garden database.",
-    },
   ],
   original: "dbdiagram-io",
   stories: [

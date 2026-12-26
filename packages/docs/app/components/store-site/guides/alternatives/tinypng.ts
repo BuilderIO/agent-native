@@ -5,13 +5,14 @@ import {
   squooshResize,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tinypngAlternatives: AlternativesGuide = {
   slug: "tinypng",
   credits: [
     {
-      text: "Squoosh butterfly clip: We cut the right side to eight colors on purpose. This isn’t Squoosh’s usual quality. In the lighthouse clip, we only changed the Quality setting.",
+      text: "Squoosh butterfly clip: we set the right side to eight colors on purpose.",
     },
   ],
   lead: "**If you want free batch compression without uploading files or hitting a 5 MB cap, MAZANOKE replaces TinyPNG’s website on your own device.** **Squoosh** is better when you want to inspect quality on one hero image before saving, while **TinyPNG** still wins for automated WordPress uploads.",
@@ -76,11 +77,7 @@ export const tinypngAlternatives: AlternativesGuide = {
           width: 1440,
           height: 1006,
           alt: "Five finished photos in MAZANOKE, each with its new file size, the percentage saved and a Download button, and Download all above them",
-          credit: {
-            text: "Eagle owl: indygnome, CC BY 2.0. Both heath photos: Kees, CC0. Fox: Jonatan Pie, CC0. Bus: Pablo Garcia Saldaña, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-            license: "https://creativecommons.org/licenses/by/2.0/",
-          },
+          credit: works.owl,
         },
         {
           src: "/store-preview/guides/tinypng/settings-mazanoke.webp",

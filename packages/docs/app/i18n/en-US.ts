@@ -149,7 +149,6 @@ const enUS = {
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
   },
   store: {
-    resizedPreview: ". Preview resized and cropped.",
     comfyResizeAlt: "ComfyUI’s resize step beside the smaller butterfly photo",
     comfyResizeCaption:
       "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
@@ -165,10 +164,7 @@ const enUS = {
     cliSkills: "Agent Skills",
     macApp: "Mac app.",
     ownBuild: "Our own build with mods in it.",
-    ownBuildPointer:
-      "Our own build with mods in it. The pointer in the clip was drawn in and follows the real mouse.",
-    testServer:
-      "The full Immich server, set up by us for testing. Some dates are made up.",
+    exampleAnswer: "Example answer.",
     fullComparison: "Read the full comparison",
     modsIntro:
       "Mods let you add features or change how the app looks and works.",

@@ -107,7 +107,6 @@ const messages = {
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
   },
   store: {
-    resizedPreview: "。預覽圖已縮小並裁切。",
     comfyResizeAlt: "ComfyUI 的尺寸調整步驟和旁邊縮小後的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 調整一張蝴蝶照片的大小並顯示結果。這個過程沒有使用模型。",
@@ -123,9 +122,7 @@ const messages = {
     cliSkills: "代理技能",
     macApp: "Mac 版應用。",
     ownBuild: "我們自行建置並加入模組的版本。",
-    ownBuildPointer:
-      "我們自行建置並加入模組的版本。片段中的指標是後製畫上的，會跟著真實滑鼠移動。",
-    testServer: "我們為測試架設的完整版 Immich 伺服器。部分日期是虛構的。",
+    exampleAnswer: "範例回答。",
     fullComparison: "查看完整比較",
     modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
     modsDescription:
@@ -4202,9 +4199,7 @@ const messages = {
     lightroomClassicGrade:
       "darktable 的評分是 C，Lightroom Classic 和 RawTherapee 的評分都是 D。調亮照片時 darktable 最快，匯出照片時 Lightroom Classic 最快。顯示新資料夾時，Lightroom Classic 花的時間比另外兩款長得多；調亮和匯出照片時，RawTherapee 花的時間長得多。",
     designAppsTimed:
-      "FigCraft 和 OpenPencil 的速度評分只比較這兩款應用程式，測試用的是一個有 9,704 個圖層的大型設計檔案。如果檔案較小，兩者的差距可能會小得多。FigCraft 在瀏覽器中執行，使用的是一台租用的 Mac 上的副本，因此它的時間不包括載入網頁應用程式的時間。Figma 和 Agent-Native Design 沒有參加這項測試。",
-    databaseAppsTimed:
-      "drawDB 和 ChartDB 的速度評分只比較這兩款應用程式，測試用的是一個虛構的、有 2,000 張資料表的資料庫。兩者都在瀏覽器中執行，使用的是一台租用的 Mac 上的副本。dbdiagram.io 沒有參加這項測試。",
+      "FigCraft 和 OpenPencil 的速度評分只比較這兩款應用程式，測試用的是一個有 9,704 個圖層的大型設計檔案。如果檔案較小，兩者的差距可能會小得多。FigCraft 在瀏覽器中執行，使用的是我們自己 Mac 上的副本，因此它的時間不包括載入網頁應用程式的時間。Figma 和 Agent-Native Design 沒有參加這項測試。",
   },
   grades: {
     app: "應用程式",

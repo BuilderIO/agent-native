@@ -1,4 +1,5 @@
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const qcad: AppGuide = {
@@ -37,20 +38,12 @@ export const qcad: AppGuide = {
     {
       src: "/store-preview/guides/qcad-review/01-plan.webp",
       alt: "Garden House floor plan open in QCAD Community with the glazing layer selected in the layer list",
-      credit: {
-        text: "Our drawing, CC0. QCAD project icons, CC BY 3.0",
-        href: "https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/LICENSE.txt",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: works.qcadIcons,
     },
     {
       src: "/store-preview/guides/qcad-review/02-keyboard.webp",
       alt: "A keyboard plate in QCAD Community with an orange edge above the switch openings",
-      credit: {
-        text: "Atomic plate by OLKB, adapted under CC BY-SA 4.0. QCAD project icons, CC BY 3.0",
-        href: "https://github.com/OLKB/olkb_parts/blob/b3693b0c0fa690420ca8233ea394299650219434/atomic/tops/TOPAUN50.dxf",
-        license: "https://creativecommons.org/licenses/by-sa/4.0/",
-      },
+      credit: [works.atomicPlate, works.qcadIcons],
     },
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
@@ -112,13 +105,7 @@ export const qcad: AppGuide = {
           alt: "In QCAD a short edge has red and blue handles, with the command history below the plate",
         },
       ],
-      credit: [
-        "Our drawing, CC0. ",
-        {
-          text: "QCAD project icons, CC BY 3.0",
-          href: "https://creativecommons.org/licenses/by/3.0/",
-        },
-      ],
+      credit: [...creditParts([works.qcadIcons])],
     },
     {
       kind: "images",
@@ -137,13 +124,7 @@ export const qcad: AppGuide = {
           alt: "Two library inserts on a backplate in QCAD, one selected in yellow",
         },
       ],
-      credit: [
-        "Our drawing, CC0. ",
-        {
-          text: "QCAD project icons, CC BY 3.0",
-          href: "https://creativecommons.org/licenses/by/3.0/",
-        },
-      ],
+      credit: [...creditParts([works.qcadIcons])],
     },
     {
       kind: "images",
@@ -162,13 +143,7 @@ export const qcad: AppGuide = {
           alt: "A PNG of Garden House placed in paper space in QCAD before saving the drawing",
         },
       ],
-      credit: [
-        "Our drawing, CC0. ",
-        {
-          text: "QCAD project icons, CC BY 3.0",
-          href: "https://creativecommons.org/licenses/by/3.0/",
-        },
-      ],
+      credit: [...creditParts([works.qcadIcons])],
     },
   ],
   takeaway:

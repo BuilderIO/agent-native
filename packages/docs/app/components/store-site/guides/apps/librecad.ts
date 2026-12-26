@@ -1,4 +1,5 @@
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const librecad: AppGuide = {
@@ -36,17 +37,11 @@ export const librecad: AppGuide = {
     {
       src: "/store-preview/guides/librecad-review/house.webp",
       alt: "A three-bedroom home with labeled rooms and a carport in LibreCAD, with glazing highlighted in the Layer Tree",
-      credit: {
-        text: "Drawing © 2026 floorplan-suite contributors, MIT license",
-        href: "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/examples/house-3bed-pipeline/interior.dxf",
-        license:
-          "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/LICENSE",
-      },
+      credit: works.floorplan,
     },
     {
       src: "/store-preview/guides/librecad-review/plan.webp",
       alt: "LibreCAD shows the furnished River House floor plan in green and cyan beside the Layer Tree",
-      caption: "Drawing by us, CC0.",
     },
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
@@ -109,7 +104,6 @@ export const librecad: AppGuide = {
         },
       ],
       credit: [
-        "Our own drawing, CC0. ",
         {
           text: "LibreCAD’s guide to linked blocks",
           href: "https://docs.librecad.org/en/latest/guides/blocks.html",
@@ -133,7 +127,6 @@ export const librecad: AppGuide = {
           alt: "The section in LibreCAD now reads 47, with sloping shoulders where the step used to be square",
         },
       ],
-      credit: ["Our own drawing, CC0."],
     },
     {
       kind: "images",
@@ -152,7 +145,6 @@ export const librecad: AppGuide = {
           alt: "LibreCAD shows the River House drawing without furniture after saving the two-sheet example",
         },
       ],
-      credit: ["Our own drawing, CC0."],
     },
     {
       kind: "images",
@@ -166,17 +158,7 @@ export const librecad: AppGuide = {
           alt: "LibreCAD displays Arial beside the part codes on a row of narrow blue panels",
         },
       ],
-      credit: [
-        {
-          text: "WikiHouse Microhouse by wikihouseproject",
-          href: "https://github.com/wikihouseproject/Microhouse/blob/5a57dbab774f3e8f6697a136f73d46e586fff447/Microhouse_WRENchassis_v0.5.dxf",
-        },
-        {
-          text: "CC BY-SA 3.0",
-          href: "https://creativecommons.org/licenses/by-sa/3.0/",
-        },
-        " · Shown on white with two layer colors changed.",
-      ],
+      credit: [...creditParts([works.microhouse])],
     },
   ],
   takeaway:
@@ -216,11 +198,6 @@ export const librecad: AppGuide = {
       "Fonts included with LibreCAD",
       "https://docs.librecad.org/en/latest/appx/fonts.html",
     ],
-  ],
-  credits: [
-    {
-      text: "Pictures: The River House plan is our own drawing, CC0.",
-    },
   ],
   notes: {
     "dwg-files":

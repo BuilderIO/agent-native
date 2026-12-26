@@ -41,8 +41,6 @@ export const cadcraft: AppGuide = {
       width: 1440,
       height: 900,
       alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
-      caption:
-        "Sample two-vent plate in CADCraft’s web edition, with the selected circle’s radius shown in Properties.",
     },
     clipSlide(cadcraftMenu),
   ],
@@ -137,11 +135,6 @@ export const cadcraft: AppGuide = {
     },
   ],
   studies: {},
-  credits: [
-    {
-      text: "Pictures: We drew this plate with two vents for CADCraft 0.21.0 on the web.",
-    },
-  ],
   notes: {
     "dwg-files":
       "The web edition rejected our DWGs. CADCraft documents DWG support on desktop, but objects can disappear when you save back to DWG.",

@@ -1,14 +1,11 @@
 import { clipSlide, openslideDeck, openslideNotes } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { libraryOfCongress } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const powerpointAlternatives: AlternativesGuide = {
   slug: "powerpoint",
-  credits: [
-    {
-      text: "Open Slide picture: This is Open Slide’s Agent-Native version, in our own screenshot.",
-    },
-  ],
+  credits: [{ text: "Open Slide picture: our Agent-Native version." }],
   lead: "**If your next talk is an update to last year’s slides, DeckCraft is the free app to try.** Open Slide is for starting fresh, ideally with an AI coding agent writing the slides.",
   overview:
     "**DeckCraft** opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. **Open Slide** suits a new talk, especially if you already use Claude Code or Codex.",
@@ -19,27 +16,22 @@ export const powerpointAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
         alt: "A galaxy slide from a NASA talk in PowerPoint for Mac, with the ribbon on top, thumbnails on the left and notes below.",
-        caption: "Our own screenshot.",
       },
       {
         src: "/store-preview/guides/powerpoint/cover-powerpoint.webp",
         alt: "The cover of the NASA talk in PowerPoint for Mac.",
-        caption: "Our own screenshot.",
       },
       {
         src: "/store-preview/guides/powerpoint/edit-powerpoint.webp",
         alt: "The title of the galaxy slide selected in PowerPoint for Mac, with its font shown in the ribbon.",
-        caption: "Our own screenshot.",
       },
       {
         src: "/store-preview/guides/powerpoint/sorter-powerpoint.webp",
         alt: "All 31 slides of the NASA deck as a grid in PowerPoint for Mac.",
-        caption: "Our own screenshot.",
       },
       {
         src: "/store-preview/guides/powerpoint/transitions-powerpoint.webp",
         alt: "The Transitions tab in PowerPoint for Mac with Fade chosen for the galaxy slide.",
-        caption: "Our own screenshot.",
       },
     ],
     review: {
@@ -207,12 +199,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
           alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
-          caption:
-            "This is Open Slide’s Agent-Native version. Our own screenshot.",
-          credit: {
-            text: "Photo: Carol M. Highsmith Archive, Library of Congress. Cropped and tinted blue.",
-            href: "https://www.loc.gov/item/2013632217/",
-          },
+          credit: libraryOfCongress("https://www.loc.gov/item/2013632217/"),
         },
       ],
       review: {

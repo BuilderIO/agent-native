@@ -1,17 +1,11 @@
 import { clipSlide, designcraftMagazine } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
-  credits: [
-    {
-      text: "Scribus picture: This is Scribus 1.6.3, not the newest version.",
-    },
-    {
-      text: "DesignCraft pictures: DesignCraft 0.22.0 on the web, including our own layout with Paragraph Styles open.",
-    },
-  ],
+  credits: [{ text: "Scribus picture: version 1.6.3, not the newest." }],
   lead: "**Scribus is the safer free choice for new print work, while DesignCraft is the free alternative whose command-line tool opened .indd files.** Neither can replace InDesign if a client expects an editable InDesign file back.",
   overview:
     "**Scribus** has more than twenty years of print work behind it, and its makers recommend its stable version for production. **DesignCraft** follows InDesign more closely and makes ebooks, but its makers still call it pre-alpha. Neither saves .indd files, and both struggle with InDesign layouts you bring over.",
@@ -102,21 +96,13 @@ export const indesignAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/indesign/page-scribus.webp",
           alt: "A two-page newsletter called The Heath Post in Scribus, with photos of heather and an owl, arrows between the text frames, and lists of page objects and text styles on the right",
-          caption: "This is Scribus 1.6.3, not the newest version.",
-          credit: {
-            text: "Eagle owl: indygnome, CC BY 2.0. Heath: Kees, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-            license: "https://creativecommons.org/licenses/by/2.0/",
-          },
+          caption: "Version 1.6.3, not the newest.",
+          credit: works.owl,
         },
         {
           src: "/store-preview/guides/indesign/export-scribus.webp",
           alt: "Scribus’s Save as PDF window beside the newsletter, with crop marks, registration marks, color bars and page information switched on",
-          credit: {
-            text: "Eagle owl: indygnome, CC BY 2.0. Heath: Kees, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-            license: "https://creativecommons.org/licenses/by/2.0/",
-          },
+          credit: works.owl,
         },
       ],
       review: {
@@ -192,7 +178,6 @@ export const indesignAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "DesignCraft with a magazine spread called First light, a Japanese print of Mount Fuji. The pointer drags a red sun up from behind the mountain and back down.",
-          caption: "This is DesignCraft 0.22.0 on the web.",
         }),
         clipSlide(designcraftMagazine),
         {

@@ -111,10 +111,6 @@ export const marktext: AppGuide = {
           text: "MarkText’s editing guide",
           href: "https://marktext.me/docs/editing",
         },
-        {
-          text: "Prints by Katsushika Hokusai, The Metropolitan Museum of Art",
-          href: "https://www.metmuseum.org/art/collection/search/45434",
-        },
       ],
     },
     {
@@ -206,15 +202,6 @@ export const marktext: AppGuide = {
     [
       "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News. We reopened the saved copies in Typora 1.14.18 on a Mac in December 2026. In Typora’s free trial, we tried four small files with extra cells in a table. Typing in the table and saving removed those cells. Editing a paragraph below it left them alone.",
     ],
-  ],
-  credits: [
-    {
-      text: "The exhibition is a sample plan. The prints are real works by Katsushika Hokusai.",
-    },
-    {
-      text: "Prints: The Met’s Open Access collection",
-      href: "https://www.metmuseum.org/art/collection/search/45434",
-    },
   ],
   questions: [
     [

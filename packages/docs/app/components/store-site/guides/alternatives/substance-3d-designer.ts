@@ -4,14 +4,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dDesignerAlternatives: AlternativesGuide = {
   slug: "substance-3d-designer",
-  credits: [
-    {
-      text: "Material Maker picture: This is one of the sample materials that come with Material Maker 1.8.",
-    },
-    {
-      text: "MaterialCraft pictures: This is MaterialCraft 0.5.0 on Mac, rendered with MaterialCraft’s command-line tool on a Mac.",
-    },
-  ],
   lead: "Substance 3D Designer lets you build a brick wall from math, then change your mind about the bricks. That freedom comes from its huge set of ready-made parts, and the free apps have libraries of their own.",
   overview:
     "Material Maker has the longer track record, with public versions since 2018. MaterialCraft looks more like Designer, but **it is new (first released November 2026) and some detailed materials stop with an error**.",
@@ -81,8 +73,6 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/substance-3d-designer/medieval-wall-material-maker.webp",
           alt: "A brick and timber wall in Material Maker, with connected blocks in the middle, the pattern as a flat image and the finished wall on a cube",
-          caption:
-            "This is one of the sample materials that come with Material Maker 1.8.",
         },
       ],
       review: {
@@ -146,13 +136,11 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
           alt: "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",
-          caption: "This is MaterialCraft 0.5.0 on Mac.",
         },
         clipSlide(materialcraftAtomic),
         {
           src: "/store-preview/guides/substance-3d-designer/tile-render-materialcraft.webp",
           alt: "A glazed green tile material on a preview ball, rendered in MaterialCraft",
-          caption: "Rendered with MaterialCraft’s command-line tool on a Mac.",
         },
       ],
       review: {

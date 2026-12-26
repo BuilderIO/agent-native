@@ -9,7 +9,6 @@ export const dropbox: OriginalGuide = {
     {
       src: "/store-preview/guides/dropbox/dropbox-files.webp",
       alt: "A Dropbox folder in a web browser, with a team folder, a photo of a pink hibiscus and a PDF",
-      caption: "The profile photos are covered.",
       source:
         "https://learn.dropbox.com/video-library/add-dropbox-to-file-explorer",
       width: 1920,

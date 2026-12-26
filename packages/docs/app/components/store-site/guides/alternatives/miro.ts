@@ -1,14 +1,10 @@
 import { clipSlide, excalidrawPlan, excalidrawStroke } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const miroAlternatives: AlternativesGuide = {
   slug: "miro",
-  credits: [
-    {
-      text: "Excalidraw launch-plan clip: The launch plan is made up.",
-    },
-  ],
   lead: "How much of a Miro workshop can you run for free? **Excalidraw** lets everyone sketch on the same board, while **Mermaid Live Editor** turns the steps you agree on into a diagram.",
   overview:
     "The split is between running the workshop together and keeping its outcome editable. Excalidraw lists live collaboration in its free editor, so everyone sketches on the same board; a Mermaid Live Editor link gives each person a separate copy to change alone. Timer and voting, the parts that run the meeting itself, are Miro features from Starter up.",
@@ -216,9 +212,7 @@ export const miroAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/miro-alternatives/database-mermaid.webp",
           alt: "The tables of an airline database and their links in Mermaid Live Editor",
-          credit: {
-            text: "Airlines demo database by Postgres Professional, MIT",
-          },
+          credit: works.airlines,
         },
         {
           src: "/store-preview/guides/miro-alternatives/export-mermaid.webp",

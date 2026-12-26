@@ -1,6 +1,7 @@
 import { clipSlide, squooshQuality, squooshResize } from "../clips";
 import { tinypngPerformance } from "../tinypng-performance";
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const squoosh: AppGuide = {
@@ -146,22 +147,13 @@ export const squoosh: AppGuide = {
         },
       ],
       credit: [
-        "Mod: ",
+        "Shown with our ",
         {
           text: "Compress multiple images",
           href: "https://www.agent-native.com/apps/mods/squoosh-batch-compression/",
         },
-        ". Photos: ",
-        {
-          text: "James Wheeler",
-          href: "https://www.pexels.com/photo/lake-and-mountain-417074/",
-        },
-        " and ",
-        {
-          text: "Eberhard Grossgasteiger",
-          href: "https://www.pexels.com/photo/landscape-photography-of-snowy-mountain-1366919/",
-        },
-        ", via Pexels.",
+        " mod. ",
+        ...creditParts([works.mountainLake, works.snowyMountain]),
       ],
     },
   ],

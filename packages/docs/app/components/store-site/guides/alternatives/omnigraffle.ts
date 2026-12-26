@@ -1,17 +1,10 @@
 import { clipSlide, excalidrawPlan, graphvizEdit } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const omnigraffleAlternatives: AlternativesGuide = {
   slug: "omnigraffle",
-  credits: [
-    {
-      text: "Graphviz picture: Graphviz Online can draw a flowchart, though the lines take long detours.",
-    },
-    {
-      text: "Excalidraw clip: The launch plan is made up.",
-    },
-  ],
   lead: "**Neither free tool here matches OmniGraffle’s combination of scale drawing, layers and hand-tuned automatic layouts.** **Excalidraw** covers quick collaborative flowcharts in a browser, and **Graphviz Online** draws network maps from a text list of connections.",
   overview:
     "**Excalidraw** is for fast, shared sketching in a browser without an account, and can’t open OmniGraffle files. **Graphviz Online** runs the same automatic layout engine behind OmniGraffle from DOT text, and we found no DOT export in OmniGraffle.",
@@ -202,9 +195,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/omnigraffle-alternatives/circle-graphviz.webp",
           alt: "Eighteen airports placed in a circle in Graphviz Online, with lines for the airline routes between them",
-          credit: {
-            text: "Airlines demo database by Postgres Professional, MIT",
-          },
+          credit: works.airlines,
         },
         {
           src: "/store-preview/guides/omnigraffle-alternatives/network-graphviz.webp",
@@ -217,8 +208,6 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/omnigraffle-alternatives/flowchart-graphviz.webp",
           alt: "The late flight plan in Graphviz Online, with groups for operations, crew and passengers",
-          caption:
-            "Graphviz Online can draw a flowchart, though the lines take long detours.",
         },
       ],
       review: {

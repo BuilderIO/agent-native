@@ -3,14 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const chatgptAlternatives: AlternativesGuide = {
   slug: "chatgpt",
-  credits: [
-    {
-      text: "Open WebUI chat picture: a sample chat we wrote in Open WebUI 0.14.0. It isn’t an answer from a model.",
-    },
-    {
-      text: "Jan pictures: Jan’s own model writes a packing list on a Mac mini, with its thinking step turned off. “Fits” is Jan’s own mark for our Mac with 16 GB of memory.",
-    },
-  ],
+  credits: [{ text: "Open WebUI picture: an example answer we wrote." }],
   lead: "ChatGPT comes with a model ready to answer your first question. **Open WebUI** covers nearly everything in our table, with a server to set up and a model to connect. **Jan** is a normal desktop app you download and open, with a model that runs on your own computer.",
   overview:
     "OpenAI lists **web search and image generation** among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can **compare two models’ answers** side by side. Jan’s projects let every chat in them ask about the same files.",
@@ -115,8 +108,7 @@ export const chatgptAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/apps/open-webui.webp",
           alt: "A chat in Open WebUI with a question about Python and an answer with two blocks of code, and earlier chats listed on the left",
-          caption:
-            "We wrote this sample chat in Open WebUI 0.14.0. It isn’t an answer from a model.",
+          caption: "An example answer we wrote.",
           width: 2176,
           height: 1360,
         },
@@ -193,8 +185,6 @@ export const chatgptAlternatives: AlternativesGuide = {
           width: 1440,
           height: 832,
           alt: "A Jan chat that asks what to pack for a three-day spring walk, with a list of ten items below it",
-          caption:
-            "Jan’s own model writes a packing list on a Mac mini, with its thinking step turned off.",
         },
         {
           src: "/store-preview/guides/chatgpt/models-jan.webp?v=73ffce97ed",

@@ -1,4 +1,5 @@
 import type { OriginalGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const acrobat: OriginalGuide = {
@@ -15,7 +16,6 @@ export const acrobat: OriginalGuide = {
     {
       src: "/store-preview/guides/acrobat/document-acrobat.webp",
       alt: "Two pages about Naples at night from NASA’s Earth at Night in Acrobat Pro for Mac, with bookmarks on the right.",
-      caption: "The page comes from NASA’s Earth at Night.",
     },
     {
       src: "/store-preview/guides/acrobat/cover-acrobat.webp",
@@ -68,10 +68,7 @@ export const acrobat: OriginalGuide = {
         },
       ],
       credit: [
-        {
-          text: "“Earth at Night”, NASA",
-          href: "https://www.nasa.gov/ebooks/earth-at-night/",
-        },
+        ...creditParts([works.earthAtNight]),
         " · ",
         {
           text: "PdfCraft’s open issue about pictures",

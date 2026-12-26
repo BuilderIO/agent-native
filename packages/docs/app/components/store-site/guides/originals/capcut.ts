@@ -1,4 +1,5 @@
 import type { OriginalGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const capcut: OriginalGuide = {
@@ -66,19 +67,7 @@ export const capcut: OriginalGuide = {
           alt: "The corrected word “universe” in larger type on a dark translucent strip across the rocket",
         },
       ],
-      credit: [
-        "Beyond the Cape, made on Linux from public domain photos by ",
-        {
-          text: "SpaceX",
-          href: "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/rocket.jpg",
-        },
-        " and ",
-        {
-          text: "NASA",
-          href: "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/hubble_deep_field.jpg",
-        },
-        ". We used FFmpeg to animate the photos and generate the voice, then added our own music.",
-      ],
+      credit: [...creditParts([works.hubbleDeepField])],
     },
   ],
 };

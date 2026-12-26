@@ -1,6 +1,7 @@
 import { clipSlide, onlyofficeSchedule } from "../clips";
 import type { AppGuide } from "../types";
 import { wordPerformance } from "../word-performance";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const onlyoffice: AppGuide = {
@@ -39,9 +40,7 @@ export const onlyoffice: AppGuide = {
     {
       src: "/store-preview/guides/onlyoffice/letter-onlyoffice.webp",
       alt: "A newsletter with a wide nebula photo in ONLYOFFICE.",
-      credit: {
-        text: "Photo by NASA, ESA, CSA and STScI.",
-      },
+      credit: { text: "NASA, ESA, CSA and STScI" },
     },
     clipSlide(onlyofficeSchedule),
   ],
@@ -134,14 +133,10 @@ export const onlyoffice: AppGuide = {
         },
       ],
       credit: [
-        "The guide is by the ",
+        ...creditParts([works.licensingGuide]),
+        " · ",
         {
-          text: "University of Alberta Library",
-          href: "https://zenodo.org/records/15802038",
-        },
-        ", used under CC BY 4.0. The outside test is ",
-        {
-          text: "a benchmark of 1,000 Word files",
+          text: "Benchmark of 1,000 Word files",
           href: "https://github.com/jandira-tech/neurotic_docx_bench",
         },
         ", whose author also makes a competing tool. For our page counts, we left out an Arabic and a Chinese file, because we couldn’t match their fonts.",
@@ -165,12 +160,7 @@ export const onlyoffice: AppGuide = {
         },
       ],
       credit: [
-        "Word’s picture is ",
-        {
-          text: "Microsoft’s own",
-          href: "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12",
-        },
-        " and shows a different document. The contract and the names in it are invented. The lost work is from ",
+        "Word’s picture shows a different document. The lost work is from ",
         {
           text: "a comment on Hacker News",
           href: "https://news.ycombinator.com/item?id=47632492",

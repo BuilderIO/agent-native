@@ -1,4 +1,5 @@
 import type { OriginalGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitch: OriginalGuide = {
@@ -55,12 +56,7 @@ export const pitch: OriginalGuide = {
         },
       ],
       credit: [
-        {
-          text: "“Expanding Our View”, NASA and STScI",
-          href: "https://svs.gsfc.nasa.gov/14175",
-        },
-        " · ",
-        "The picture shows DeckCraft for Mac.",
+        ...creditParts([works.expandingOurView]),
         " · ",
         {
           text: "A font that isn’t recognized",

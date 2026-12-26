@@ -326,11 +326,6 @@ export const ghostty: AppGuide = {
       "A Claude model wrote this review, a GPT model edited it, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with the one in Warp.",
     ],
   ],
-  credits: [
-    {
-      text: "The pictures of Ghostty are ours and show the history and status of Git’s own project. We took both Warp pictures ourselves on a rented Mac, while signed out.",
-    },
-  ],
   original: "warp",
   studies: {},
   questions: [

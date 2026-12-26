@@ -1,4 +1,5 @@
 import type { OriginalGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const finalCutPro: OriginalGuide = {
@@ -9,44 +10,28 @@ export const finalCutPro: OriginalGuide = {
     {
       src: "/store-preview/guides/final-cut-pro/main-final-cut-pro.webp",
       alt: "Final Cut Pro open with the Arctic Norway travel film",
-      credit: {
-        text: "Footage by anotherview, CC BY 3.0",
-        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: works.fjords,
       width: 3200,
       height: 2000,
     },
     {
       src: "/store-preview/guides/final-cut-pro/color-final-cut-pro.webp",
       alt: "Final Cut Pro with its color tools beside a frozen waterfall",
-      credit: {
-        text: "Footage by anotherview, CC BY 3.0",
-        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: works.fjords,
       width: 3200,
       height: 2000,
     },
     {
       src: "/store-preview/guides/final-cut-pro/captions-final-cut-pro.webp",
       alt: "Final Cut Pro with captions on a scene from Tears of Steel",
-      credit: {
-        text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
-        href: "https://mango.blender.org/",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: works.tearsOfSteel,
       width: 3200,
       height: 2000,
     },
     {
       src: "/store-preview/guides/final-cut-pro/audio-final-cut-pro.webp",
       alt: "Final Cut Pro with the music track selected and its volume controls open",
-      credit: {
-        text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
-        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: [works.fjords, works.macleod],
       width: 3200,
       height: 2000,
     },

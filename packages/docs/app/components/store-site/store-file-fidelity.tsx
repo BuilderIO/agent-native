@@ -5,17 +5,19 @@ import macApps from "../../../scripts/store-evidence/psd-import/mac-apps/results
 import psds from "../../../scripts/store-evidence/psd-import/sources.json";
 import { benchmarkMethodology } from "./benchmark-pages";
 import type { Switching } from "./guides/switching";
+import type { Credit } from "./guides/types";
+import { works } from "./guides/works";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { evidenceUrl } from "./store-photo-report-data";
-import { creditText } from "./store-picture-credit";
+import { CreditLine, creditText } from "./store-picture-credit";
 import { SwitchingAnswer } from "./store-switching";
 
 export type FileView = {
   name: string;
   result: string;
   source: string;
-  credit?: React.ReactNode;
+  credit?: Credit;
   sourceLabel?: string;
   anchor?: string;
   images: { label: string; src: string; editor?: string }[];
@@ -142,7 +144,11 @@ export function FileGallery({ files }: { files: FileView[] }) {
           </div>
           <div className="mt-4 flex flex-wrap justify-between gap-3 text-sm">
             <span aria-live="polite">{file.result}</span>
-            {file.credit && <span className={creditText}>{file.credit}</span>}
+            {file.credit && (
+              <span className={creditText}>
+                <CreditLine credits={[file.credit]} />
+              </span>
+            )}
             <a className="underline! underline-offset-4" href={file.source}>
               {file.sourceLabel ?? "View source file"}
             </a>
@@ -179,10 +185,6 @@ export function FileDetails({
     </details>
   );
 }
-const attribution = {
-  omega: "Messier 17", // i18n-ignore: English editorial image credit.
-  cropCredit: "Cropped and color adjusted", // i18n-ignore: English editorial image credit.
-};
 const omegaNebula: FileView = {
   anchor: "psd-m17",
   name: "Omega Nebula", // i18n-ignore: English editorial edition only.
@@ -190,15 +192,7 @@ const omegaNebula: FileView = {
   sourceLabel: "Download the Hubble project",
   result:
     "We hid the adjustment on the red exposure. The warm dust clouds turned blue in both editors. The two exports differed by at most six levels per color channel.",
-  credit: (
-    <>
-      {attribution.omega} · <a href="https://www.esa.int/">ESA</a>,{" "}
-      <a href="https://www.nasa.gov/">NASA</a> and J. Hester (Arizona State
-      University) ·{" "}
-      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·{" "}
-      {attribution.cropCredit}
-    </>
-  ),
+  credit: works.omegaNebula,
   images: [
     { label: "Original", src: "/store-preview/samples/psd/m17-embedded.webp" },
     {

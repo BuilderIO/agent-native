@@ -61,7 +61,8 @@ export function studyPictures(slug: string, apps: readonly Product[]) {
     const fallback = study.images.some(({ label }) => shows(label, products))
       ? undefined
       : products.find(({ id }) => study.id.startsWith(id + "-"))?.id;
-    const credits: Inline[] = study.kind === "images" ? study.credit : [];
+    const credits: Inline[] =
+      study.kind === "images" ? (study.credit ?? []) : [];
     for (const { label, ...picture } of study.images) {
       const id = shows(label, products) ?? fallback;
       if (id)

@@ -65,7 +65,6 @@ export const vsCode: OriginalGuide = {
           alt: "A merge conflict in Zed.",
         },
       ],
-      credit: [],
     },
     {
       kind: "images",
@@ -84,7 +83,6 @@ export const vsCode: OriginalGuide = {
           alt: "Reviewing changes in Zed.",
         },
       ],
-      credit: [],
     },
     {
       kind: "images",
@@ -103,7 +101,6 @@ export const vsCode: OriginalGuide = {
           alt: "Debugging in Zed.",
         },
       ],
-      credit: [],
     },
     {
       kind: "images",
@@ -122,7 +119,6 @@ export const vsCode: OriginalGuide = {
           alt: "Terminal in Zed.",
         },
       ],
-      credit: [],
     },
     {
       kind: "images",
@@ -141,7 +137,6 @@ export const vsCode: OriginalGuide = {
           alt: "Finding a file in Zed.",
         },
       ],
-      credit: [],
     },
     {
       kind: "images",
@@ -160,7 +155,6 @@ export const vsCode: OriginalGuide = {
           alt: "Split panes in Zed.",
         },
       ],
-      credit: [],
     },
   ],
 };

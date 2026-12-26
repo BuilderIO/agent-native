@@ -23,12 +23,10 @@ export const rustyfiles: AppGuide = {
     {
       src: "/store-preview/guides/finder/rustyfiles-dual.webp",
       alt: "RustyFiles, a folder of photographs beside the whole project",
-      caption: "Photos by NASA.",
     },
     {
       src: "/store-preview/guides/finder/rustyfiles-gallery.webp",
       alt: "RustyFiles, a folder of NASA photographs as large pictures",
-      caption: "Photos by NASA.",
     },
     {
       src: "/store-preview/guides/finder/rustyfiles-zip.webp",
@@ -117,7 +115,7 @@ export const rustyfiles: AppGuide = {
   ],
   credits: [
     {
-      text: "The photographs in RustyFiles’ pictures are NASA’s.",
+      text: "RustyFiles photos: NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI",
     },
   ],
   stories: [
@@ -144,7 +142,7 @@ export const rustyfiles: AppGuide = {
           ],
         },
       ],
-      credit: ["Photographs: NASA"],
+      credit: ["NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI"],
     },
     {
       kind: "story",
@@ -174,7 +172,6 @@ export const rustyfiles: AppGuide = {
           ],
         },
       ],
-      credit: ["Photographs: NASA"],
     },
     {
       kind: "story",
@@ -204,7 +201,6 @@ export const rustyfiles: AppGuide = {
           ],
         },
       ],
-      credit: ["Photographs: NASA"],
     },
     {
       kind: "story",
@@ -234,7 +230,6 @@ export const rustyfiles: AppGuide = {
           ],
         },
       ],
-      credit: ["Photographs: NASA"],
     },
   ],
   questions: [

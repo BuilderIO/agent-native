@@ -25,7 +25,9 @@ import {
   clipMarkdown,
   creditText,
   fileTableMarkdown,
+  fullCreditsMarkdown,
   galleryMarkdown,
+  inlineMarkdown,
   pointsMarkdown,
   priceMarkdown,
   switchingMarkdown,
@@ -36,6 +38,7 @@ import {
 } from "../components/store-site/guides/study-pictures";
 import { switchingFor } from "../components/store-site/guides/switching";
 import type { AppReviewText } from "../components/store-site/guides/types";
+import { creditParts } from "../components/store-site/guides/works";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
@@ -404,7 +407,8 @@ export function buildAlternativesPages(
       const comparison =
         slug === "photoshop" ? undefined : (choice ?? reading?.comparison);
       const capture = (label: string, src: string) =>
-        link(label, new URL(src, url(path)).href) + creditText(src);
+        link(label, new URL(src, url(path)).href) +
+        creditText(src, messages[locale]);
       const finding = slug && compatibility[slug];
       const switching =
         guide &&
@@ -1075,14 +1079,14 @@ export function buildAlternativesPages(
                 "## Credits",
                 "",
                 ...words.credits.map(
-                  ({ text, href, license }) =>
-                    "- " +
-                    (href ? link(text, href) : text) +
-                    (license ? " · " + link("License", license) : ""),
+                  (item) => "- " + inlineMarkdown(creditParts([item])),
                 ),
                 "",
               ]
             : []),
+          fullCreditsMarkdown(
+            messages[locale].templateLanding.assets.imageCredits,
+          ),
           "",
         ].join("\n"),
       };

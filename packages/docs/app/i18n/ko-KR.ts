@@ -137,7 +137,6 @@ const koKR = {
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
   },
   store: {
-    resizedPreview: ". 미리보기는 크기를 줄이고 가장자리를 잘랐습니다.",
     comfyResizeAlt: "ComfyUI의 크기 조절 단계 옆에 표시된 나비 사진의 축소본",
     comfyResizeCaption:
       "ComfyUI가 나비 사진의 크기를 조절하고 결과를 보여 줍니다. 모델은 사용하지 않습니다.",
@@ -153,10 +152,7 @@ const koKR = {
     cliSkills: "에이전트 스킬",
     macApp: "Mac 앱입니다.",
     ownBuild: "모드를 추가한 자체 빌드입니다.",
-    ownBuildPointer:
-      "모드를 추가한 자체 빌드입니다. 클립 속 포인터는 나중에 그려 넣은 것이며 실제 마우스를 따라 움직입니다.",
-    testServer:
-      "테스트용으로 직접 설정한 전체 버전 Immich 서버입니다. 일부 날짜는 임의로 지정했습니다.",
+    exampleAnswer: "예시 답변입니다.",
     fullComparison: "전체 비교 보기",
     modsIntro:
       "모드로 기능을 추가하거나 앱의 디자인과 작동 방식을 바꿀 수 있습니다.",
@@ -4373,9 +4369,7 @@ const koKR = {
     lightroomClassicGrade:
       "darktable은 C, Lightroom Classic과 RawTherapee는 D를 받았습니다. 사진을 밝게 하는 작업은 darktable이, 내보내기는 Lightroom Classic이 가장 빨랐습니다. 새 폴더를 표시하는 데는 Lightroom Classic이 다른 두 앱보다 훨씬 오래 걸렸고, 사진을 밝게 하고 내보내는 데는 RawTherapee가 훨씬 오래 걸렸습니다.",
     designAppsTimed:
-      "FigCraft와 OpenPencil의 속도 등급은 레이어가 9,704개인 큰 디자인 하나로 이 두 앱만 비교한 결과입니다. 작은 파일에서는 차이가 훨씬 작게 느껴질 수 있습니다. FigCraft는 임대한 Mac에 둔 사본을 브라우저에서 실행했으므로, 측정 시간에 웹 앱을 불러오는 시간은 포함되지 않습니다. Figma와 Agent-Native Design은 이 테스트에 포함되지 않았습니다.",
-    databaseAppsTimed:
-      "drawDB와 ChartDB의 속도 등급은 테이블이 2,000개인 가상의 데이터베이스 하나로 이 두 앱만 비교한 결과입니다. 두 앱 모두 임대한 Mac에 둔 사본을 브라우저에서 실행했습니다. dbdiagram.io는 이 테스트에 포함되지 않았습니다.",
+      "FigCraft와 OpenPencil의 속도 등급은 레이어가 9,704개인 큰 디자인 하나로 이 두 앱만 비교한 결과입니다. 작은 파일에서는 차이가 훨씬 작게 느껴질 수 있습니다. FigCraft는 저희 Mac에 둔 사본을 브라우저에서 실행했으므로, 측정 시간에 웹 앱을 불러오는 시간은 포함되지 않습니다. Figma와 Agent-Native Design은 이 테스트에 포함되지 않았습니다.",
   },
   grades: {
     app: "앱",

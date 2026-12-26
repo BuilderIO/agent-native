@@ -85,14 +85,6 @@ export const posthog: AppGuide = {
           alt: "Amplitude’s illustration of a conversion funnel from a welcome page to an upgrade.",
         },
       ],
-      credit: [
-        "Amplitude’s funnel illustration comes from ",
-        {
-          text: "its website",
-          href: "https://amplitude.com/web-analytics",
-        },
-        ".",
-      ],
     },
     {
       kind: "images",
@@ -105,14 +97,6 @@ export const posthog: AppGuide = {
           src: "/store-preview/guides/posthog/replay-amplitude.webp",
           alt: "Amplitude’s illustration of a recorded checkout beside a timed list of events.",
         },
-      ],
-      credit: [
-        "Amplitude’s checkout illustration comes from ",
-        {
-          text: "its session replay page",
-          href: "https://amplitude.com/session-replay",
-        },
-        ".",
       ],
     },
     {

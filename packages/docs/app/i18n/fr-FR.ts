@@ -149,7 +149,6 @@ const frFR = {
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
   },
   store: {
-    resizedPreview: ". Aperçu redimensionné et recadré.",
     comfyResizeAlt:
       "L’étape de redimensionnement dans ComfyUI à côté de la photo du papillon en plus petit",
     comfyResizeCaption:
@@ -166,10 +165,7 @@ const frFR = {
     cliSkills: "Compétences de l’agent",
     macApp: "App Mac.",
     ownBuild: "Notre propre version, avec des mods.",
-    ownBuildPointer:
-      "Notre propre version, avec des mods. Le pointeur du clip a été dessiné après coup et suit les mouvements de la vraie souris.",
-    testServer:
-      "Le serveur Immich complet, installé par nos soins pour des tests. Certaines dates sont inventées.",
+    exampleAnswer: "Réponse d’exemple.",
     fullComparison: "Lire le comparatif complet",
     modsIntro:
       "Les mods permettent d’ajouter des fonctionnalités ou de modifier l’apparence et le fonctionnement de l’application.",
@@ -4498,9 +4494,7 @@ const frFR = {
     lightroomClassicGrade:
       "darktable a obtenu un C, Lightroom Classic et RawTherapee un D. darktable a été le plus rapide pour éclaircir les photos, et Lightroom Classic pour les exporter. Lightroom Classic a mis beaucoup plus de temps que les autres à afficher un nouveau dossier, et RawTherapee a mis beaucoup plus de temps à éclaircir et à exporter les photos.",
     designAppsTimed:
-      "Nos notes de vitesse pour FigCraft et OpenPencil comparent uniquement ces deux applications, avec un seul grand design de 9 704 calques. Avec un petit fichier, l’écart peut paraître bien plus faible. FigCraft tournait dans le navigateur à partir d’une copie sur un Mac loué, ses temps n’incluent donc pas le chargement de l’application web. Figma et Agent-Native Design ne faisaient pas partie de ce test.",
-    databaseAppsTimed:
-      "Nos notes de vitesse pour drawDB et ChartDB comparent uniquement ces deux applications, avec une seule base de données inventée de 2 000 tables. Les deux tournaient dans le navigateur à partir de copies sur un Mac loué. dbdiagram.io ne faisait pas partie de ce test.",
+      "Nos notes de vitesse pour FigCraft et OpenPencil comparent uniquement ces deux applications, avec un seul grand design de 9 704 calques. Avec un petit fichier, l’écart peut paraître bien plus faible. FigCraft tournait dans le navigateur à partir d’une copie sur notre propre Mac, ses temps n’incluent donc pas le chargement de l’application web. Figma et Agent-Native Design ne faisaient pas partie de ce test.",
   },
   grades: {
     app: "Application",

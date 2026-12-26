@@ -1,21 +1,13 @@
 import { audacityPlay, clipSlide, soundcraftZoom } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const auditionAlternatives: AlternativesGuide = {
   slug: "audition",
   credits: [
-    {
-      text: "Speed test: “Frost Waltz” and “Reawakening” by Kevin MacLeod (incompetech.com), CC BY 4.0, cut and mixed by us. The LibriVox reading of “Farthest North” by Charles Lanman.",
-      href: "https://incompetech.com",
-      license: "https://creativecommons.org/licenses/by/4.0/",
-    },
-    {
-      text: "Audition spectral-editing picture: Narration: Farthest North, LibriVox, public domain.",
-    },
-    {
-      text: "Audacity picture: Tame sibilance is our mod. It doesn’t come with Audacity.",
-    },
+    works.macleod,
+    { text: "Audacity picture: shown with our Tame sibilance mod." },
   ],
   lead: "**Audacity and SoundCraft together can replace much of Adobe Audition for free, though neither does both halves of Audition’s job alone.** Audacity cleans up voices and SoundCraft mixes tracks with music; to move a project out of Audition, plan on exporting separate WAV files per track.",
   overview:
@@ -31,24 +23,16 @@ export const auditionAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/audition/audition-main.webp",
         alt: "A narrated episode in Audition’s Multitrack view, with voice clips on one track and music on three others",
-        credit: {
-          text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-        },
+        credit: works.macleod,
       },
       {
         src: "/store-preview/guides/audition/audition-spectral.webp",
         alt: "Audition’s spectral view of a voice recording, with one of two bright bars selected",
-        caption: "Narration: Farthest North, LibriVox, public domain.",
-        credit: {
-          text: "Narration: Farthest North, LibriVox, public domain.",
-        },
       },
       {
         src: "/store-preview/guides/audition/audition-mixer.webp",
         alt: "Audition’s mixer while an episode plays, with the narrator’s meter high and the music lower",
-        credit: {
-          text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-        },
+        credit: works.macleod,
       },
     ],
     review: {
@@ -113,15 +97,13 @@ export const auditionAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/audacity/main-audacity.webp",
           alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
-          credit: {
-            text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-          },
+          credit: works.macleod,
         },
         clipSlide(audacityPlay),
         {
           src: "/store-preview/guides/audition/tame-sibilance-audacity.webp",
           alt: "A computer voice recording in Audacity 4 with the Tame sibilance window open, set to start at 5,500 hertz",
-          caption: "Tame sibilance is our mod. It doesn’t come with Audacity.",
+          caption: "Shown with our Tame sibilance mod.",
           width: 1920,
           height: 960,
         },
@@ -187,9 +169,7 @@ export const auditionAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/audition/soundcraft-mixer.webp",
           alt: "The mixer in SoundCraft with a fader and an effects chain for each track",
-          credit: {
-            text: "SoundCraft on a Mac. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-          },
+          credit: works.macleod,
         },
       ],
       review: {

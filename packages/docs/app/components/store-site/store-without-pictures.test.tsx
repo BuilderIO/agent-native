@@ -215,9 +215,6 @@ it("captions the ComfyUI resize step in French", async () => {
   expect(section).toContain("/store-preview/apps/comfyui-butterfly-2.webp");
   expect(section).toContain("ComfyUI redimensionne une photo de papillon");
   expect(section).toContain("Aucun modèle n’est utilisé.");
-  expect(section).toContain("Wilfredo Rodríguez");
-  expect(section).toContain("Aperçu redimensionné et recadré.");
-  expect(html).not.toContain("Preview resized and cropped.");
   expect(section).not.toContain("No model is used.");
 });
 
@@ -238,7 +235,8 @@ it("credits Neon Drive once when the review repeats its opening picture", () => 
   const review = reviewFor("vectorcraft");
   assert.isDefined(review);
   const html = render(<StoreReview {...reviewReport(review)} />);
-  expect(html.match(/Neon Drive artwork by/g)).toHaveLength(1);
+  // oracle-change: The credit names the author and the license.
+  expect(html.match(/>VectorCraft contributors</g)).toHaveLength(1);
   expect(html).toContain('href="/store-preview/apps/CREDITS.txt"');
 });
 

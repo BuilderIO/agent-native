@@ -18,9 +18,6 @@ export const finder: OriginalGuide = {
       alt: "Finder in list view with Sample1 and Sample1 copy in the Run1 folder",
       width: 1620,
       height: 800,
-      credit: {
-        text: "Our screenshot of Finder 26.4 on a Mac.",
-      },
     },
   ],
   plans: "Finder comes with every Mac. There’s nothing to buy.",

@@ -4,12 +4,7 @@ import type { AlternativesGuide } from "../types";
 export const amplitudeAlternatives: AlternativesGuide = {
   slug: "amplitude",
   credits: [
-    {
-      text: "PostHog funnel and dashboard pictures: PostHog’s own demo project with made-up data, on a server we ran ourselves (the self-hosted version), not PostHog Cloud. The version in our Store connects to PostHog Cloud instead.",
-    },
-    {
-      text: "Umami dashboard, funnel and sources pictures: the shop and its numbers are made up, and the visits are made up.",
-    },
+    { text: "PostHog pictures: the self-hosted version, not PostHog Cloud." },
   ],
   lead: "Amplitude’s free plan covers twice as many events as **PostHog’s**, and Umami charges nothing when you run it yourself. When signups drop, which one helps you find out whether a bug got in the way?",
   overview:
@@ -92,7 +87,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/amplitude/funnel-posthog.webp",
           alt: "A PostHog chart of how many people went from the homepage to the signup page and then signed up",
           caption:
-            "This is PostHog’s own demo project, with made-up data, on a server we ran ourselves. The version in our Store connects to PostHog Cloud instead.",
+            "PostHog’s demo project on our own server, not PostHog Cloud.",
           width: 1920,
           height: 1018,
         },
@@ -100,7 +95,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/amplitude/dashboard-posthog.webp",
           alt: "A PostHog dashboard with a line of weekly signups, a map of signups by country, a three-step activation chart and a table of returning users",
           caption:
-            "This is also PostHog’s demo project on our own server, not PostHog Cloud.",
+            "PostHog’s demo project on our own server, not PostHog Cloud.",
           width: 1920,
           height: 1500,
         },
@@ -190,19 +185,16 @@ export const amplitudeAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/amplitude/dashboard-umami.webp",
           alt: "A week of visitors and page views in Umami for an invented furniture shop",
-          caption: "The shop and its numbers are made up.",
         },
         {
           src: "/store-preview/guides/amplitude/funnel-umami.webp",
           alt: "A three-step signup funnel in Umami, from 794 visitors down to 249",
-          caption: "The shop is made up.",
         },
         {
           src: "/store-preview/guides/amplitude/sources-umami.webp",
           width: 1600,
           height: 821,
           alt: "Two lists in Umami, with the most visited pages on the left and the sites visitors came from on the right",
-          caption: "The visits are made up.",
         },
       ],
       review: {

@@ -1,5 +1,6 @@
 import { datagripPerformance } from "../datagrip-performance";
 import type { OriginalGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagrip: OriginalGuide = {
@@ -89,14 +90,7 @@ export const datagrip: OriginalGuide = {
           alt: "Airline routes ranked by number of flights in HeidiSQL",
         },
       ],
-      credit: [
-        "The airline is the Airlines demo database by ",
-        {
-          text: "Postgres Professional",
-          href: "https://postgrespro.com/community/demodb",
-        },
-        ", used under the MIT license. Its passengers are invented.",
-      ],
+      credit: [...creditParts([works.airlines])],
     },
     {
       kind: "images",
@@ -135,14 +129,7 @@ export const datagrip: OriginalGuide = {
           alt: "A changed flight in HeidiSQL, just before moving to the next row saves it",
         },
       ],
-      credit: [
-        "The airline is the Airlines demo database by ",
-        {
-          text: "Postgres Professional",
-          href: "https://postgrespro.com/community/demodb",
-        },
-        ", used under the MIT license. Its passengers are invented.",
-      ],
+      credit: [...creditParts([works.airlines])],
     },
     {
       kind: "images",
@@ -181,14 +168,7 @@ export const datagrip: OriginalGuide = {
           alt: "The flights table open in HeidiSQL’s table editor",
         },
       ],
-      credit: [
-        "The airline is the Airlines demo database by ",
-        {
-          text: "Postgres Professional",
-          href: "https://postgrespro.com/community/demodb",
-        },
-        ", used under the MIT license. Its passengers are invented.",
-      ],
+      credit: [...creditParts([works.airlines])],
     },
     {
       kind: "images",
@@ -222,14 +202,7 @@ export const datagrip: OriginalGuide = {
           alt: "A query plan as text in Beekeeper Studio",
         },
       ],
-      credit: [
-        "The airline is the Airlines demo database by ",
-        {
-          text: "Postgres Professional",
-          href: "https://postgrespro.com/community/demodb",
-        },
-        ", used under the MIT license. Its passengers are invented.",
-      ],
+      credit: [...creditParts([works.airlines])],
     },
   ],
 };

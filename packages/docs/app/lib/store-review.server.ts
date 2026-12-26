@@ -10,6 +10,7 @@ import { highlightsFor } from "../components/store-site/guides/highlights";
 import {
   clipMarkdown,
   fileTableMarkdown,
+  fullCreditsMarkdown,
   galleryMarkdown,
   inlineMarkdown,
   pointsMarkdown,
@@ -23,6 +24,7 @@ import {
 } from "../components/store-site/guides/study-pictures";
 import { switchingFor } from "../components/store-site/guides/switching";
 import type { AppGuide } from "../components/store-site/guides/types";
+import { creditParts } from "../components/store-site/guides/works";
 import {
   reviewsDirectory,
   reviewsDirectoryMarkdown,
@@ -56,6 +58,7 @@ import {
   gradesMarkdown,
   originalValues,
 } from "../components/store-site/store-scoring";
+import enUS from "../i18n/en-US";
 import { ownReports } from "./store-fieldwork.server";
 import { guideScores, reviewGrid } from "./store-report.server";
 
@@ -334,13 +337,11 @@ export function buildReviewPages(
         ? [
             "## Credits",
             ...review.credits.map(
-              ({ text, href, license }) =>
-                "- " +
-                (href ? `[${text}](${new URL(href, canonical).href})` : text) +
-                (license ? ` · [License](${license})` : ""),
+              (item) => "- " + inlineMarkdown(creditParts([item])),
             ),
           ]
         : []),
+      fullCreditsMarkdown(enUS.templateLanding.assets.imageCredits),
       ...(project
         ? [
             "## Development",

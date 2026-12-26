@@ -1,5 +1,6 @@
 import type { OriginalGuide } from "../types";
 import { wordPerformance } from "../word-performance";
+import { creditParts, libraryOfCongress, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const word: OriginalGuide = {
@@ -63,15 +64,7 @@ export const word: OriginalGuide = {
         },
       ],
       credit: [
-        {
-          text: "Brief Guide to Creative Commons Licensing Options",
-          href: "https://zenodo.org/records/15802038",
-        },
-        " · University of Alberta Libraries · ",
-        {
-          text: "CC BY 4.0",
-          href: "https://creativecommons.org/licenses/by/4.0/",
-        },
+        ...creditParts([works.licensingGuide]),
         " · ",
         {
           text: "Separate benchmark",
@@ -93,7 +86,10 @@ export const word: OriginalGuide = {
         },
       ],
       credit: [
-        "The Yosemite photo is by Carol M. Highsmith, Library of Congress. The table problems are open reports: ",
+        ...creditParts([
+          libraryOfCongress("https://www.loc.gov/item/2011634720/"),
+        ]),
+        ". The table problems are open reports: ",
         {
           text: "table styles",
           href: "https://github.com/storytold/wordcraft/issues/10933",

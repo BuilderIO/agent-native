@@ -3,12 +3,7 @@ import type { AlternativesGuide } from "../types";
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
   credits: [
-    {
-      text: "Cap picture: The market is made up.",
-    },
-    {
-      text: "Agent-Native Clips pictures: The shop and the comments are made up. The Copy chapters mod for Agent-Native Clips puts your chapter list on the clipboard.",
-    },
+    { text: "Agent-Native Clips picture: shown with our Copy chapters mod." },
   ],
   lead: "What happens when you make your 26th walkthrough? **Loom** caps its free library at 25 videos. **Cap** gives you a native recorder with a local editor, and **Agent-Native Clips** lets you connect your own storage.",
   overview:
@@ -77,7 +72,6 @@ export const loomAlternatives: AlternativesGuide = {
           width: 1920,
           height: 960,
           alt: "Cap’s editor with a recording of a market’s web page, tools on the left, style settings on the right and a timeline below",
-          caption: "The market is made up.",
         },
       ],
       review: {
@@ -134,13 +128,11 @@ export const loomAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/loom-alternatives/clips-recording.png",
           alt: "A checkout walkthrough playing in Agent-Native Clips, with a list of chapters below the video and two comments beside it",
-          caption: "The shop and the comments are made up.",
         },
         {
           src: "/store-preview/guides/loom-alternatives/clips-copy-chapters.webp",
           alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
-          caption:
-            "The Copy chapters mod for Agent-Native Clips puts your chapter list on the clipboard.",
+          caption: "Shown with our Copy chapters mod.",
         },
       ],
       review: {

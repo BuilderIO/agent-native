@@ -39,14 +39,6 @@ export const amplitude: OriginalGuide = {
           alt: "Amplitude’s illustration of a conversion funnel from a welcome page to an upgrade.",
         },
       ],
-      credit: [
-        "Amplitude’s funnel illustration comes from ",
-        {
-          text: "its website",
-          href: "https://amplitude.com/web-analytics",
-        },
-        ".",
-      ],
     },
   ],
 };

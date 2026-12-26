@@ -146,7 +146,6 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
-    resizedPreview: ". Vorschau verkleinert und zugeschnitten.",
     comfyResizeAlt:
       "Der Schritt zum Skalieren in ComfyUI neben dem verkleinerten Schmetterlingsfoto",
     comfyResizeCaption:
@@ -163,10 +162,7 @@ const deDE = {
     cliSkills: "Agenten-Skills",
     macApp: "Mac-App.",
     ownBuild: "Unser eigener Build mit Mods.",
-    ownBuildPointer:
-      "Unser eigener Build mit Mods. Der Mauszeiger im Clip wurde nachträglich eingezeichnet und folgt der echten Maus.",
-    testServer:
-      "Der vollständige Immich-Server, von uns zum Testen eingerichtet. Einige Datumsangaben sind erfunden.",
+    exampleAnswer: "Beispielantwort.",
     fullComparison: "Vollständigen Vergleich lesen",
     modsIntro:
       "Mit Mods kannst du Funktionen hinzufügen oder das Aussehen und Verhalten der App ändern.",
@@ -4477,9 +4473,7 @@ const deDE = {
     lightroomClassicGrade:
       "darktable hat ein C erhalten, Lightroom Classic und RawTherapee ein D. Beim Aufhellen der Fotos war darktable am schnellsten, beim Exportieren Lightroom Classic. Lightroom Classic brauchte viel länger als die anderen, um einen neuen Ordner anzuzeigen, und RawTherapee brauchte viel länger, um die Fotos aufzuhellen und zu exportieren.",
     designAppsTimed:
-      "Unsere Bewertungen für die Geschwindigkeit von FigCraft und OpenPencil vergleichen nur diese beiden Apps, mit einem großen Design aus 9.704 Ebenen. Bei einer kleinen Datei kann der Unterschied viel geringer wirken. FigCraft lief im Browser von einer Kopie auf einem gemieteten Mac, deshalb enthalten die Zeiten nicht das Laden der Web-App. Figma und Agent-Native Design waren nicht Teil dieses Tests.",
-    databaseAppsTimed:
-      "Unsere Bewertungen für die Geschwindigkeit von drawDB und ChartDB vergleichen nur diese beiden Apps, mit einer erfundenen Datenbank aus 2.000 Tabellen. Beide liefen im Browser von Kopien auf einem gemieteten Mac. dbdiagram.io war nicht Teil dieses Tests.",
+      "Unsere Bewertungen für die Geschwindigkeit von FigCraft und OpenPencil vergleichen nur diese beiden Apps, mit einem großen Design aus 9.704 Ebenen. Bei einer kleinen Datei kann der Unterschied viel geringer wirken. FigCraft lief im Browser von einer Kopie auf unserem eigenen Mac, deshalb enthalten die Zeiten nicht das Laden der Web-App. Figma und Agent-Native Design waren nicht Teil dieses Tests.",
   },
   grades: {
     app: "App",

@@ -4,13 +4,7 @@ export const superhumanAlternatives: AlternativesGuide = {
   slug: "superhuman",
   credits: [
     {
-      text: "Thunderbird picture: The studio and its mail are made up.",
-    },
-    {
-      text: "Agent-Native Mail pictures: The Priority Inbox mod is added in one picture. In this published example, the Unanswered questions mod points out a question the reply missed in another.",
-    },
-    {
-      text: "Unanswered questions picture: A crop of our own mod picture, showing invented mail.",
+      text: "Agent-Native Mail pictures: shown with our Priority Inbox and Unanswered questions mods.",
     },
   ],
   lead: "Superhuman lets you split your inbox and work through it from the keyboard. **How much of that routine can you keep for free, on your computer or in the browser?**",
@@ -73,7 +67,6 @@ export const superhumanAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/superhuman/mail-thunderbird.webp",
           alt: "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right",
-          caption: "The studio and its mail are made up.",
         },
         {
           src: "/store-preview/guides/superhuman/filter-thunderbird.webp",
@@ -124,13 +117,12 @@ export const superhumanAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/mods/mail-priority-inbox.webp?v=68e33e8f51",
           alt: "Agent-Native Mail’s inbox, with messages sorted into High, Medium and Low, below tabs for All, Important, Other and Studio",
-          caption: "The Priority Inbox mod is added here.",
+          caption: "Shown with our Priority Inbox mod.",
         },
         {
           src: "/store-preview/mods/mail-unanswered-questions-2.webp",
           alt: "A reply in Agent-Native Mail with the Unanswered questions mod listing what the reply hasn’t covered",
-          caption:
-            "In this published example, Agent-Native Mail’s Unanswered questions mod points out a question the reply missed.",
+          caption: "Shown with our Unanswered questions mod.",
         },
       ],
       review: {

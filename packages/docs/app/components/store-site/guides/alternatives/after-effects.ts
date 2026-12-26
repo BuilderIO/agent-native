@@ -1,14 +1,10 @@
 import { clipSlide, effectcraftIntro, hyperframesFilm } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const afterEffectsAlternatives: AlternativesGuide = {
   slug: "after-effects",
-  credits: [
-    {
-      text: "EffectCraft Speed Graph picture: EffectCraft 0.26.0, our own motion with the Speed Graph open.",
-    },
-  ],
   lead: "**After Effects is still the app to keep if clients send you project files or your look depends on plug-ins.** For titles and graphics you make for yourself, EffectCraft offers a familiar timeline for free, and HyperFrames builds videos from web pages that an AI agent can write.",
   overview:
     "**EffectCraft** works like After Effects on a timeline, with layers, keyframes and a speed graph. **HyperFrames** turns a web page into a video, so one template can be remade with new words or numbers. **Neither runs After Effects plug-ins or reopens a client’s .aep as layers you can trust.**",
@@ -23,9 +19,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/after-effects/after-effects-main.webp",
         alt: "A film about Arctic Norway open in After Effects, with effect controls on the left, the title over a snowy river and the layers along the bottom",
-        credit: {
-          text: "Footage by anotherview, CC BY 3.0, through Wikimedia Commons.",
-        },
+        credit: works.fjords,
       },
       {
         src: "/store-preview/guides/after-effects/after-effects-graph.webp",

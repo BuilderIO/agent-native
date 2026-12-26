@@ -1,14 +1,11 @@
 import { clipSlide, openslideDeck, openslideNotes } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { libraryOfCongress } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitchAlternatives: AlternativesGuide = {
   slug: "pitch",
-  credits: [
-    {
-      text: "Open Slide picture: This is Open Slide’s Agent-Native version.",
-    },
-  ],
+  credits: [{ text: "Open Slide picture: our Agent-Native version." }],
   lead: "**Pitch is worth paying for if you follow up on who read which slide.** DeckCraft can’t tell you that, and we couldn’t confirm it in **Open Slide**, but both are free: **DeckCraft** keeps you in PowerPoint files, and Open Slide publishes the deck on your own site.",
   overview:
     "**DeckCraft** is for people with PowerPoint decks to keep working on. **Open Slide** is for people who already work with an AI coding agent and want the deck as files they keep.",
@@ -193,11 +190,7 @@ export const pitchAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
           alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
-          caption: "This is Open Slide’s Agent-Native version.",
-          credit: {
-            text: "Photo: Carol M. Highsmith Archive, Library of Congress. Cropped and tinted blue.",
-            href: "https://www.loc.gov/item/2013632217/",
-          },
+          credit: libraryOfCongress("https://www.loc.gov/item/2013632217/"),
         },
       ],
       review: {

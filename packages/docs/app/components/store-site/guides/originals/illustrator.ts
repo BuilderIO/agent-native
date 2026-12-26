@@ -33,18 +33,6 @@ export const illustrator: OriginalGuide = {
           height: 1100,
         },
       ],
-      credit: [
-        {
-          text: "Chlosyne lacinia",
-          href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
-        },
-        " by Wilfredo Rodríguez (Wilfredor), ",
-        {
-          text: "CC0 1.0",
-          href: "https://creativecommons.org/publicdomain/zero/1.0/",
-        },
-        ". We traced the photograph in VectorCraft.",
-      ],
     },
   ],
 };

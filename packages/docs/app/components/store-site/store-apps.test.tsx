@@ -707,7 +707,7 @@ it("opens DBeaver’s gallery with query results and with its data credit", () =
   expect(previews[0]).toContain("/apps/dbeaver.webp?v=");
   expect(previews).toHaveLength(3);
   expect(new Set(previews).size).toBe(3);
-  screen.getByRole("link", { name: /Airlines demo database/ });
+  screen.getByRole("link", { name: "Postgres Professional" });
 });
 
 it("keeps an app’s three screenshots in one horizontal Store rail", () => {

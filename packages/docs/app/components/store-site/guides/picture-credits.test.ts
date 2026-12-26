@@ -1,18 +1,23 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 import { expect, it } from "vitest";
 
 import { needsCredit, pictureCredit } from "./picture-credits";
 import { studyPictures } from "./study-pictures";
+import { fullCredits, works } from "./works";
 
 it("keeps a picture's credit when its address gets a version", () => {
   const kdenlive = "/store-preview/guides/kdenlive/main-kdenlive.webp";
-  expect(pictureCredit(kdenlive)?.suffix).toContain("anotherview");
+  // oracle-change: Credits are short: the author and the license, both linked.
+  expect(pictureCredit(kdenlive)?.credits).toEqual([works.fjords]);
   expect(pictureCredit(kdenlive + "?v=2")).toBe(pictureCredit(kdenlive));
   expect(needsCredit(kdenlive + "?v=2")).toBe(true);
   // DBeaver's credit belongs to one version of its picture.
   const dbeaver = "/store-preview/apps/dbeaver.webp";
-  expect(pictureCredit(dbeaver + "?v=0d06dbc19cd9")?.maker).toContain(
-    "Postgres Professional",
-  );
+  expect(pictureCredit(dbeaver + "?v=0d06dbc19cd9")?.credits).toEqual([
+    works.airlines,
+  ]);
   expect(pictureCredit(dbeaver)).toBeUndefined();
 });
 
@@ -24,4 +29,16 @@ it("leaves the other app's source off a picture taken out of its pair", () => {
     );
   expect(sources("zed")).toEqual(["Zed"]);
   expect(new Set(sources("original"))).toEqual(new Set(["Cursor"]));
+});
+
+it("lists the source and license of every short credit in the full credits", () => {
+  const list = readFileSync(
+    resolve(import.meta.dirname, "../../../../public" + fullCredits),
+    "utf8",
+  );
+  for (const work of Object.values(works)) {
+    expect(work.text.length).toBeLessThan(80);
+    expect(list).toContain(work.href);
+    if ("license" in work) expect(list).toContain(work.license.href);
+  }
 });

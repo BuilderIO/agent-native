@@ -1,5 +1,6 @@
 import { clipSlide, photocraftBrightness } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmatorAlternatives: AlternativesGuide = {
@@ -18,35 +19,30 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/pixelmator/layers-pixelmator-5.webp",
         alt: "The Deep Sky poster in Pixelmator Pro 5.0, from Apple Creator Studio, with seven layers listed on the left and Arrange controls on the right",
-        caption: "This is Pixelmator Pro 5.0, from Apple Creator Studio.",
         width: 2000,
         height: 1250,
       },
       {
         src: "/store-preview/guides/pixelmator/owl-pixelmator-5.webp",
         alt: "An eagle owl in Pixelmator Pro 5.0 with the background removed and a checkerboard showing behind its feathers",
-        caption: "This is Pixelmator Pro 5.0, from Apple Creator Studio.",
         width: 2000,
         height: 1250,
       },
       {
         src: "/store-preview/guides/pixelmator/curves-pixelmator-5.webp",
         alt: "The Deep Sky poster in Pixelmator Pro 5.0 with the Curves graph open under two rows of color looks",
-        caption: "This is Pixelmator Pro 5.0, from Apple Creator Studio.",
         width: 2000,
         height: 1250,
       },
       {
         src: "/store-preview/guides/pixelmator/type-pixelmator-5.webp",
         alt: "The Deep Sky title selected in Pixelmator Pro 5.0 with its font, size and line height on the right",
-        caption: "This is Pixelmator Pro 5.0, from Apple Creator Studio.",
         width: 2000,
         height: 1250,
       },
       {
         src: "/store-preview/guides/pixelmator/butterfly-pixelmator.webp",
         alt: "A butterfly photo in Pixelmator Pro 5.0 with Hue, Saturation and Vibrance controls open on the right",
-        caption: "This is Pixelmator Pro 5.0, from Apple Creator Studio.",
         width: 2880,
         height: 1800,
       },
@@ -205,8 +201,6 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/photocraft/photocraft-cutout-box.webp",
           alt: "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears",
-          caption:
-            "In PhotoCraft’s Mac app, a box drawn around the owl left some background behind its head and between its ear tufts.",
           width: 2000,
           height: 1250,
         },
@@ -231,7 +225,6 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "Snapdragon flowers in PhotoCraft turn black and white with a Black & White adjustment layer, then return to color.",
-          caption: "This is PhotoCraft’s web edition.",
         },
         quotes: [
           {
@@ -314,21 +307,10 @@ export const pixelmatorAlternatives: AlternativesGuide = {
     },
   },
   credits: [
+    works.bugNebula,
+    works.owl,
     {
-      text: "Bug Nebula, on its own and in the Deep Sky poster: ESA/NASA & Albert Zijlstra, CC BY 4.0, cropped and adjusted",
-      href: "https://esahubble.org/images/heic0407a/",
-      license: "https://creativecommons.org/licenses/by/4.0/",
-    },
-    {
-      text: "Bubo bubo portrait (eagle owl): indygnome, CC BY 2.0, background removed",
-      href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-      license: "https://creativecommons.org/licenses/by/2.0/",
-    },
-    {
-      text: "Pixelmator pictures: This is Pixelmator Pro 5.0, from Apple Creator Studio.",
-    },
-    {
-      text: "PhotoCraft pictures: We drew a box around the owl in PhotoCraft’s Mac app; some background stayed behind its head and between its ear tufts. The black-and-white and brightness clips are PhotoCraft’s web edition.",
+      text: "The black-and-white and brightness clips show PhotoCraft’s web edition.",
     },
   ],
 };

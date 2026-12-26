@@ -1,4 +1,5 @@
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const deckcraft: AppGuide = {
@@ -130,12 +131,7 @@ export const deckcraft: AppGuide = {
         },
       ],
       credit: [
-        {
-          text: "“Expanding Our View”, NASA and STScI",
-          href: "https://svs.gsfc.nasa.gov/14175",
-        },
-        " · ",
-        "PowerPoint pictures are our own screenshots.",
+        ...creditParts([works.expandingOurView]),
         " · ",
         {
           text: "Crash with a Touch Bar",
@@ -181,12 +177,7 @@ export const deckcraft: AppGuide = {
         },
       ],
       credit: [
-        {
-          text: "“Expanding Our View”, NASA and STScI",
-          href: "https://svs.gsfc.nasa.gov/14175",
-        },
-        " · ",
-        "PowerPoint pictures are our own screenshots.",
+        ...creditParts([works.expandingOurView]),
         " · ",
         {
           text: "A font that isn’t recognized",
@@ -217,12 +208,7 @@ export const deckcraft: AppGuide = {
         },
       ],
       credit: [
-        {
-          text: "“Expanding Our View”, NASA and STScI",
-          href: "https://svs.gsfc.nasa.gov/14175",
-        },
-        " · ",
-        "PowerPoint pictures are our own screenshots.",
+        ...creditParts([works.expandingOurView]),
         " · ",
         {
           text: "The Paste button",

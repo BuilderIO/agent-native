@@ -1,5 +1,6 @@
 import { clipSlide, lightcraftExposure, lightcraftNightfall } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroomAlternatives: AlternativesGuide = {
@@ -14,26 +15,15 @@ export const lightroomAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/lightroom/edit-lightroom.webp",
         alt: "A misty purple heath at sunrise in Lightroom with light and color sliders on the right",
-        credit: {
-          text: "Photo: Kees, CC0. This heath began as a RAW file. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
-          href: "https://discuss.pixls.us/t/13804",
-        },
+        credit: [works.owl, works.omegaNebula, works.bugNebula],
       },
       {
         src: "/store-preview/guides/lightroom/compare-lightroom.webp",
         alt: "Two sunrise photos of a heath side by side in Lightroom",
-        credit: {
-          text: "Photo: Kees, CC0",
-          href: "https://discuss.pixls.us/t/13804",
-        },
       },
       {
         src: "/store-preview/guides/lightroom/mask-lightroom.webp",
         alt: "The heath photo in Lightroom with a red overlay across the sky and a list of masks",
-        credit: {
-          text: "Photo: Kees, CC0",
-          href: "https://discuss.pixls.us/t/13804",
-        },
       },
       {
         src: "/store-preview/guides/lightroom/culling-lightroom.webp",
@@ -130,26 +120,16 @@ export const lightroomAlternatives: AlternativesGuide = {
             height: 800,
             alt: "A misty heath at sunrise in darktable. A dividing line glides across the photo and back, with a darker version on its left and a brighter one on its right.",
           }),
-          credit: {
-            text: "Photo: Kees, CC0",
-            href: "https://discuss.pixls.us/t/13804",
-          },
         },
         {
           src: "/store-preview/guides/lightroom/mask-darktable.webp",
           alt: "The heath photo in darktable with a yellow overlay across the sky and a mask panel on the right",
-          credit: {
-            text: "Photo: Kees, CC0. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
-            href: "https://discuss.pixls.us/t/13804",
-          },
+          credit: [works.owl, works.omegaNebula, works.bugNebula],
         },
         {
           src: "/store-preview/guides/lightroom/grid-darktable.webp",
           alt: "Seven photos in darktable’s grid with star ratings under each one",
-          credit: {
-            text: "Photos: Kees, indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
-            href: "https://discuss.pixls.us/t/13804",
-          },
+          credit: [works.owl, works.omegaNebula, works.bugNebula],
         },
       ],
       review: {
@@ -232,19 +212,11 @@ export const lightroomAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
           alt: "The same misty heath in LightCraft with light and color sliders on the right",
-          credit: {
-            text: "Photo: Kees, CC0. LightCraft for Mac. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
-            href: "https://discuss.pixls.us/t/13804",
-          },
+          credit: [works.owl, works.omegaNebula, works.bugNebula],
         },
         {
           src: "/store-preview/guides/lightroom/compare-lightcraft.webp",
           alt: "Two sunrise photos of a heath side by side in LightCraft with stars under each",
-          caption: "LightCraft for Mac.",
-          credit: {
-            text: "Photo: Kees, CC0",
-            href: "https://discuss.pixls.us/t/13804",
-          },
         },
         clipSlide(lightcraftNightfall),
         clipSlide(lightcraftExposure),
@@ -270,7 +242,6 @@ export const lightroomAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "LightCraft photo editor showing four horses in a Texas field. The Temp slider moves from cool blue to warm and back.",
-          caption: "This is LightCraft’s web edition.",
         },
         quotes: [
           {
@@ -368,35 +339,9 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
   },
   credits: [
-    {
-      text: "Heath at sunrise, two photos: Kees, CC0",
-      href: "https://discuss.pixls.us/t/13804",
-    },
-    {
-      text: "Bus in the desert: Pablo Garcia Saldaña, CC0",
-      href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-    },
-    {
-      text: "Arctic fox: Jonatan Pie, CC0",
-      href: "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland.jpg",
-    },
-    {
-      text: "Bubo bubo portrait (eagle owl): indygnome, CC BY 2.0",
-      href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-      license: "https://creativecommons.org/licenses/by/2.0/",
-    },
-    {
-      text: "Omega Nebula: ESA, NASA, J. Hester (Arizona State University), CC BY 4.0",
-      href: "https://esahubble.org/images/heic0305a/",
-      license: "https://creativecommons.org/licenses/by/4.0/",
-    },
-    {
-      text: "Bug Nebula: ESA/NASA & Albert Zijlstra, CC BY 4.0",
-      href: "https://esahubble.org/images/heic0407a/",
-      license: "https://creativecommons.org/licenses/by/4.0/",
-    },
-    {
-      text: "LightCraft pictures: LightCraft for Mac in the comparison picture; the temp, nightfall and exposure-slider clips are LightCraft’s web edition.",
-    },
+    works.owl,
+    works.omegaNebula,
+    works.bugNebula,
+    { text: "The comparison picture shows LightCraft’s Mac app." },
   ],
 };

@@ -24,7 +24,7 @@ export type StudyClip = {
   width: number;
   height: number;
   alt: string;
-  /** Only what the clip can’t show, such as made-up data or a modded build. */
+  /** A few words, only when the clip would mislead without them. */
   caption?: string;
 };
 
@@ -41,7 +41,7 @@ export type ImageStudy = {
   /** Pictures come in twos to compare, so show two to a row. */
   pairs?: boolean;
   images: GuideImage[];
-  credit: Inline[];
+  credit?: Inline[];
   clip?: StudyClip;
 };
 
@@ -138,7 +138,7 @@ export type GuideWindow = {
   width: number;
   height: number;
   alt: string;
-  /** Only what the picture can’t show, such as a mod. */
+  /** A few words, only when the picture would mislead without them. */
   caption?: string;
 };
 
@@ -146,11 +146,11 @@ export type GuideWindow = {
 export type GuideSlide = {
   src: string;
   alt: string;
-  /** Only what the picture can’t show, such as made-up data or a modded build. */
+  /** A few words, only when the picture would mislead without them. */
   caption?: string | undefined;
   source?: string;
-  credit?: Credit;
-  /** Everyone behind a picture that several people made, shown under it. */
+  credit?: Credit | Credit[];
+  /** The credit of the study a picture comes from. */
   credits?: Inline[];
   /** Pixel size, for close-ups that aren’t 8:5. */
   width?: number;
@@ -187,8 +187,12 @@ export type Compatibility = {
   samples?: "psd";
 };
 
-/** A file, song or photo whose license asks for credit. `license` is its address, or just its name. */
-export type Credit = { text: string; href?: string; license?: string };
+/** Whoever made a picture, file, song or photo. See works.ts for the licensed ones. */
+export type Credit = {
+  text: string;
+  href?: string;
+  license?: { name: string; href: string };
+};
 
 /** One answer in a guide's feature table, with its own note. */
 export type ReviewFeature = {

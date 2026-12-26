@@ -1,5 +1,6 @@
 import { clipSlide, openslideNotes } from "../clips";
 import type { AppGuide } from "../types";
+import { creditParts, libraryOfCongress } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const openslide: AppGuide = {
@@ -20,7 +21,7 @@ export const openslide: AppGuide = {
     {
       src: "/store-preview/guides/openslide-review/agent-openslide.webp",
       alt: "Open Slide’s Agent panel, where a request to make the cover feel warmer is being carried out by Claude Code",
-      caption: "This is an earlier version of Open Slide’s terminal edition.",
+      caption: "An earlier version.",
       width: 2000,
       height: 1268,
     },
@@ -96,11 +97,7 @@ export const openslide: AppGuide = {
       "We couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.",
     ],
   ],
-  credits: [
-    {
-      text: "Agent panel screenshot: This is an earlier version of Open Slide’s terminal edition.",
-    },
-  ],
+  credits: [{ text: "Agent panel picture: an earlier version of Open Slide." }],
   original: "powerpoint",
   stories: [
     {
@@ -127,12 +124,10 @@ export const openslide: AppGuide = {
           text: "How agents check their slides",
           href: "https://github.com/open-slide/open-slide/pull/546",
         },
-        ". We made the Coast walk slide and took the screenshot. Photo: ",
-        {
-          text: "Carol M. Highsmith Archive, Library of Congress",
-          href: "https://www.loc.gov/item/2013632217/",
-        },
-        ". Cropped and tinted blue on the slide. No known restrictions on publication.",
+        " · ",
+        ...creditParts([
+          libraryOfCongress("https://www.loc.gov/item/2013632217/"),
+        ]),
       ],
     },
     {
