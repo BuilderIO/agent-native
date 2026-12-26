@@ -1,3 +1,4 @@
+import { clipSlide, rustyfilesZip } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -99,6 +100,7 @@ export const finderAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/finder/rustyfiles-zip.webp",
           alt: "RustyFiles, looking inside a ZIP without unpacking it",
         },
+        clipSlide(rustyfilesZip),
         {
           src: "/store-preview/guides/finder/rustyfiles-rename.webp",
           alt: "RustyFiles, checking new names before it changes them",

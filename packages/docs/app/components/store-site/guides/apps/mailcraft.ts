@@ -1,3 +1,4 @@
+import { clipSlide, mailcraftInbox } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -38,6 +39,7 @@ export const mailcraft: AppGuide = {
       alt: "A week of invented meetings in MailCraft’s calendar",
       source: "https://github.com/UCSLabs/mailcraft",
     },
+    clipSlide(mailcraftInbox),
   ],
   originalLead: "/store-preview/interfaces/notesui-outlook.webp",
   headline: "Does MailCraft feel like Outlook?",

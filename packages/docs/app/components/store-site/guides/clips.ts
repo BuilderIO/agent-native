@@ -774,6 +774,34 @@ export const pdfcraftOcr: StudyClip = {
   caption: "The page is made up.",
 };
 
+export const mailcraftInbox: StudyClip = {
+  src: "/store-preview/guides/outlook-alternatives/mailcraft-inbox-clip.mp4?v=1536da3c82",
+  poster:
+    "/store-preview/guides/outlook-alternatives/mailcraft-inbox-clip.webp?v=22ba9ff507",
+  width: 1280,
+  height: 800,
+  alt: "MailCraft 0.17.1’s built-in demo inbox being scrolled. The recording is sped up and shows a pointer.",
+  caption: "The built-in demo inbox, not a real mailbox.",
+};
+
+export const audacityNoiseReduction: StudyClip = {
+  src: "/store-preview/guides/audacity/audacity-noise-reduction-clip.mp4?v=6617c6859d",
+  poster:
+    "/store-preview/guides/audacity/audacity-noise-reduction-clip.webp?v=4f69371f7c",
+  width: 1280,
+  height: 800,
+  alt: "Noise Reduction running in Audacity 4.0.2 on synthetic bench audio with a noise-only profile selection.",
+  caption: "Synthetic bench audio. Pauses trimmed; plays faster than real time.",
+};
+
+export const rustyfilesZip: StudyClip = {
+  src: "/store-preview/guides/finder/rustyfiles-zip-clip.mp4?v=520c596721",
+  poster: "/store-preview/guides/finder/rustyfiles-zip-clip.webp?v=502d7b628b",
+  width: 1280,
+  height: 800,
+  alt: "RustyFiles 1.3.3 browsing inside an invented FieldKit.zip archive without extracting it. The recording is sped up.",
+};
+
 export const effectcraftTilt3d: StudyClip = {
   src: "/store-preview/guides/effectcraft-review/effectcraft-3d-clip.mp4?v=e7d2ebe08a",
   poster:
