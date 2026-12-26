@@ -353,7 +353,7 @@ function sharedSpeed(slug: string, name: string) {
     }[slug];
     return {
       source: "tldraw",
-      note: `Excalidraw got its speed grade in our test with tldraw on December 26, 2026. Both editors ran in our own test pages, with 3,240 seats per chart. ${original} wasn’t in that test.`,
+      note: `Excalidraw got its speed grade in our test with tldraw on December 26, 2026. Both editors ran offline in our own test pages, not as the hosted services, with 3,240 seats per chart. ${original} wasn’t in that test.`,
       replacesSourceNote: true,
     };
   }
