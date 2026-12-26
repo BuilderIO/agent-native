@@ -264,9 +264,9 @@ export const amplitudeAlternatives: AlternativesGuide = {
         {
           app: "Umami",
           cells: [
-            { status: "unknown", text: "Not confirmed" },
-            { status: "unknown", text: "Not confirmed" },
-            "We haven’t confirmed a way to bring Amplitude data into Umami. Plan to add your events and build your funnels again.",
+            { status: "missing", text: "No event import" },
+            { status: "missing", text: "Make them again" },
+            "Umami can’t import past Amplitude events. Set up tracking in Umami and rebuild your funnels there. Keep Amplitude for your earlier reports.",
           ],
         },
       ],
