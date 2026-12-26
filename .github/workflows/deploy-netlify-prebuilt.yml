@@ -485,6 +485,21 @@ jobs:
             libgif-dev \
             librsvg2-dev
 
+      - name: Restore docs images
+        id: docs-images
+        if: >-
+          github.ref == 'refs/heads/main' &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          inputs.caller == 'docs' && inputs.target == 'production' &&
+          inputs.site == 'fw' && inputs.deploy && inputs.deploy_mode == 'production' &&
+          !inputs.checkout_ref && !inputs.migration_only && !inputs.artifact_download
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: packages/docs/.generated/image-cache
+          key: docs-images-v1-latest
+          restore-keys: docs-images-v1-
+
       - name: Install workspace dependencies before release migration
         if: >-
           (inputs.migration_only ||
@@ -566,21 +581,6 @@ jobs:
 
       # Use only snapshots produced by main's docs deploy. The build validates
       # individual entries and writes a sorted manifest for each image family.
-      - name: Restore docs images
-        id: docs-images
-        if: >-
-          github.ref == 'refs/heads/main' &&
-          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
-          inputs.caller == 'docs' && inputs.target == 'production' &&
-          inputs.site == 'fw' && inputs.deploy && inputs.deploy_mode == 'production' &&
-          !inputs.checkout_ref && !inputs.migration_only && !inputs.artifact_download
-        continue-on-error: true
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: packages/docs/.generated/image-cache
-          key: docs-images-v1-latest
-          restore-keys: docs-images-v1-
-
       - name: Build with the Netlify project configuration
         if: inputs.migration_only != true && inputs.artifact_download != true
         env:
