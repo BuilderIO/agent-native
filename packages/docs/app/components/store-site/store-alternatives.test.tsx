@@ -1350,8 +1350,21 @@ it.each([
         const note = "performanceNote" in row ? row.performanceNote : undefined;
         const translated =
           typeof note === "string" &&
-          page.translatedSpeedNotes.some((text) => text.includes(note));
-        expect(row.performance === null || Boolean(translated)).toBe(true);
+          page.translatedSpeedNotes.some((text) => text.includes(note)) &&
+          decodeHtml(html).includes(note);
+        expect(row.performance === null || translated).toBe(true);
+        const headers = html.match(/<thead>[\s\S]*?<\/thead>/)?.[0] ?? "";
+        const column = [
+          ...headers.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g),
+        ].findIndex(([, label]) => label?.includes(messages.col.performance));
+        const cells = html.split('id="score-' + id + '"')[1]?.split("</tr>")[0];
+        assert(cells || column === -1, path + id);
+        const cell = [
+          ...(cells ?? "").matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g),
+        ][column - 1]?.[1];
+        expect(Boolean(cell?.includes("<strong"))).toBe(
+          row.performance !== null,
+        );
         expect(html).not.toContain("FilmCraft got its speed letter");
       }
     }
