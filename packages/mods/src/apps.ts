@@ -1367,7 +1367,10 @@ function fingerprintRegularFile(
   }
 }
 
-const strictUtf8Decoder = new TextDecoder("utf-8", { fatal: true });
+const strictUtf8Decoder = new TextDecoder("utf-8", {
+  fatal: true,
+  ignoreBOM: true,
+});
 
 function readStrictUtf8Entries(dir: string): string[] | undefined {
   let rawEntries: Buffer[];
@@ -1380,13 +1383,134 @@ function readStrictUtf8Entries(dir: string): string[] | undefined {
   const names: string[] = [];
   for (const raw of rawEntries) {
     try {
-      names.push(strictUtf8Decoder.decode(raw));
+      const decoded = strictUtf8Decoder.decode(raw);
+      if (!Buffer.from(decoded, "utf8").equals(raw)) return undefined;
+      names.push(decoded);
     } catch {
-      // coercion-ok: fail closed on non-UTF-8 raw filename bytes (prevents U+FFFD decoding collisions)
+      // coercion-ok: fail closed on non-UTF-8 raw filename bytes (prevents decoding collisions)
       return undefined;
     }
   }
   return names;
+}
+
+function unlinkVerifiedOwnedFile(
+  parentParentDir: string,
+  parentName: string,
+  parentDir: string,
+  parentIdentity: DirectoryIdentity,
+  fileName: string,
+  expectedFileIdentity: { dev: bigint; ino: bigint },
+) {
+  if (
+    !inspectNoFollowDirectoryHandle(
+      parentParentDir,
+      parentName,
+      parentDir,
+      parentIdentity,
+    )
+  )
+    return;
+  const filePath = ownedRegularFile(parentDir, fileName);
+  if (!filePath) return;
+  try {
+    const liveStat = lstatSync(filePath, { bigint: true });
+    if (
+      liveStat.isSymbolicLink() ||
+      !liveStat.isFile() ||
+      liveStat.dev !== expectedFileIdentity.dev ||
+      liveStat.ino !== expectedFileIdentity.ino
+    )
+      return;
+    unlinkSync(filePath);
+  } catch {
+    // coercion-ok: preserve any file whose identity cannot be verified before cleanup
+  }
+}
+
+export function publishExclusiveFile(
+  parentParentDir: string,
+  parentName: string,
+  parentDir: string,
+  parentIdentity: DirectoryIdentity,
+  tmpName: string,
+  finalName: string,
+  content: string,
+) {
+  if (
+    !inspectNoFollowDirectoryHandle(
+      parentParentDir,
+      parentName,
+      parentDir,
+      parentIdentity,
+    )
+  )
+    return false;
+  const tmpPath = join(parentDir, tmpName);
+  const finalPath = join(parentDir, finalName);
+  if (
+    probeExactEnoent(tmpPath) !== "enoent" ||
+    probeExactEnoent(finalPath) !== "enoent"
+  )
+    return false;
+  let tmpFd: number | undefined;
+  let tmpIdentity: { dev: bigint; ino: bigint } | undefined;
+  try {
+    tmpFd = openSync(
+      tmpPath,
+      constants.O_CREAT |
+        constants.O_EXCL |
+        constants.O_WRONLY |
+        constants.O_NOFOLLOW,
+      0o600,
+    );
+    const fdStat = fstatSync(tmpFd, { bigint: true });
+    if (!fdStat.isFile()) return false;
+    tmpIdentity = { dev: fdStat.dev, ino: fdStat.ino };
+    writeFileSync(tmpFd, content);
+    closeSync(tmpFd);
+    tmpFd = undefined;
+    if (
+      !inspectNoFollowDirectoryHandle(
+        parentParentDir,
+        parentName,
+        parentDir,
+        parentIdentity,
+      )
+    )
+      return false;
+    const preLinkStat = lstatSync(tmpPath, { bigint: true });
+    if (
+      preLinkStat.isSymbolicLink() ||
+      !preLinkStat.isFile() ||
+      preLinkStat.dev !== tmpIdentity.dev ||
+      preLinkStat.ino !== tmpIdentity.ino
+    )
+      return false;
+    linkSync(tmpPath, finalPath);
+    return true;
+  } catch {
+    // coercion-ok: refuse to overwrite an existing file or publish through a replaced directory
+    return false;
+  } finally {
+    if (tmpFd !== undefined) {
+      try {
+        closeSync(tmpFd);
+      } catch {
+        // coercion-ok: ignore close failure on temp descriptor
+      }
+    }
+    if (tmpIdentity) {
+      unlinkVerifiedOwnedFile(
+        parentParentDir,
+        parentName,
+        parentDir,
+        parentIdentity,
+        tmpName,
+        tmpIdentity,
+      );
+    }
+  }
 }
 
 function isForbiddenArtifactName(name: string) {
@@ -1522,34 +1646,24 @@ function recordLauncherArtifacts(
       symlinks,
       dirs,
     };
-    // Revalidate ownersRoot immediately before writing and publish exclusively (linkSync fails on EEXIST).
-    if (
-      !inspectNoFollowDirectoryHandle(
-        liveAgentNative,
-        "launch-owners",
-        liveOwnersRoot,
-      )
-    )
-      return;
-    const tmpPath = join(
+    // Revalidate ownersRoot immediately before writing and publish exclusively without overwriting.
+    const ownersIdentity = inspectNoFollowDirectoryHandle(
+      liveAgentNative,
+      "launch-owners",
       liveOwnersRoot,
-      "." + commit + "." + randomUUID() + ".artifacts.tmp",
     );
-    try {
-      writeFileSync(tmpPath, JSON.stringify(manifest), {
-        flag: "wx",
-        mode: 0o600,
-      });
-      linkSync(tmpPath, manifestPath);
-    } catch {
-      // coercion-ok: refuse to overwrite an existing manifest or write through a replaced directory
-    } finally {
-      try {
-        unlinkSync(tmpPath);
-      } catch {
-        // coercion-ok: best-effort cleanup of temp manifest file
-      }
-    }
+    if (!ownersIdentity) return;
+    const manifestName = commit + "-" + generation + ".artifacts.json";
+    const tmpName = "." + commit + "." + randomUUID() + ".artifacts.tmp";
+    publishExclusiveFile(
+      liveAgentNative,
+      "launch-owners",
+      liveOwnersRoot,
+      ownersIdentity,
+      tmpName,
+      manifestName,
+      JSON.stringify(manifest),
+    );
   });
 }
 
@@ -2123,7 +2237,7 @@ function inspectNoFollowDirectoryHandle(
   return identity;
 }
 
-function retireOwnedJsonFile(
+export function retireOwnedJsonFile(
   ownersRoot: string,
   fileName: string,
   quarantineRoot: string,
@@ -2132,6 +2246,10 @@ function retireOwnedJsonFile(
   slotIdentity: DirectoryIdentity,
   prefix: string,
   matches: (parsed: Record<string, unknown>) => boolean,
+  options?: {
+    stagedName?: string;
+    afterStage?: (stagedPath: string) => void;
+  },
 ) {
   if (
     !inspectNoFollowDirectoryHandle(
@@ -2141,29 +2259,34 @@ function retireOwnedJsonFile(
       slotIdentity,
     )
   )
-    return;
+    return false;
   const srcFile = ownedRegularFile(ownersRoot, fileName);
-  if (!srcFile) return;
+  if (!srcFile) return false;
   let srcStat: { dev: bigint; ino: bigint };
   try {
     const st = lstatSync(srcFile, { bigint: true });
-    if (st.isSymbolicLink() || !st.isFile()) return;
+    if (st.isSymbolicLink() || !st.isFile()) return false;
     srcStat = { dev: st.dev, ino: st.ino };
   } catch {
     // coercion-ok: leave metadata file untouched if stat fails
-    return;
+    return false;
   }
-  const staged = join(quarantineSlot, prefix + "-" + randomUUID() + ".json");
-  if (probeExactEnoent(staged) !== "enoent") return;
+  const stagedName =
+    options?.stagedName ?? prefix + "-" + randomUUID() + ".json";
+  const staged = join(quarantineSlot, stagedName);
+  if (probeExactEnoent(staged) !== "enoent") return false;
+  let stagedCreated = false;
   try {
     // Atomic exclusive hardlink into pinned quarantine slot: fails on EEXIST and never overwrites.
     linkSync(srcFile, staged);
+    stagedCreated = true;
   } catch {
     // coercion-ok: leave metadata file untouched if exclusive staging link fails
-    return;
+    return false;
   }
   let fd: number | undefined;
   try {
+    options?.afterStage?.(staged);
     fd = openSync(staged, constants.O_RDONLY | constants.O_NOFOLLOW);
     const fdStat = fstatSync(fd, { bigint: true });
     if (
@@ -2171,10 +2294,11 @@ function retireOwnedJsonFile(
       fdStat.dev !== srcStat.dev ||
       fdStat.ino !== srcStat.ino
     )
-      return;
+      return false;
     const parsed = JSON.parse(readFileSync(fd, "utf8")) as unknown;
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return;
-    if (!matches(parsed as Record<string, unknown>)) return;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
+      return false;
+    if (!matches(parsed as Record<string, unknown>)) return false;
     const liveStat = lstatSync(srcFile, { bigint: true });
     if (
       liveStat.isSymbolicLink() ||
@@ -2182,10 +2306,12 @@ function retireOwnedJsonFile(
       liveStat.dev !== srcStat.dev ||
       liveStat.ino !== srcStat.ino
     )
-      return;
+      return false;
     unlinkSync(srcFile);
+    return true;
   } catch {
     // coercion-ok: preserve metadata file on any verification or unlink error
+    return false;
   } finally {
     if (fd !== undefined) {
       try {
@@ -2194,10 +2320,15 @@ function retireOwnedJsonFile(
         // coercion-ok: ignore close failure after metadata verification
       }
     }
-    try {
-      unlinkSync(staged);
-    } catch {
-      // coercion-ok: ignore staged hardlink cleanup failure
+    if (stagedCreated) {
+      unlinkVerifiedOwnedFile(
+        quarantineRoot,
+        slotName,
+        quarantineSlot,
+        slotIdentity,
+        stagedName,
+        srcStat,
+      );
     }
   }
 }

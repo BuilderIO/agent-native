@@ -25,8 +25,10 @@ import {
   parsePsSnapshot,
   prepareLaunchWorktree,
   pruneUnusedLaunchCopies,
+  publishExclusiveFile,
   reconcileLinuxProcCoverage,
   reconcileMacLsofOutput,
+  retireOwnedJsonFile,
 } from "../src/apps.ts";
 import { rootOf } from "../src/runtime.ts";
 
@@ -1027,6 +1029,25 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
     sc.cleanup();
   }
 
+  // 6a-bom. A leading UTF-8 BOM filename alongside a recorded filename (e.g. "\uFEFFapp-bin"
+  //         next to "app-bin") must NOT collide via BOM stripping and must preserve the worktree.
+  const bomPeer = join(
+    launchDir,
+    "target",
+    "release",
+    "\uFEFF" + (process.platform === "win32" ? "app-bin.exe" : "app-bin"),
+  );
+  writeFileSync(bomPeer, "user file with leading UTF-8 BOM\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(bomPeer), true);
+  rmSync(bomPeer);
+
   // 6a. On Linux, non-UTF-8 raw filename bytes (which could collide with U+FFFD under lossy decoding)
   //     must fail closed and preserve the worktree.
   if (process.platform === "linux") {
@@ -1434,4 +1455,95 @@ test("process resource coverage fails closed on lsof error annotations, missing 
     ),
     undefined,
   );
+});
+
+test("metadata publication and retirement never unlink occupied temp paths or replaced staged files", (t) => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "an-mods-meta-")));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const ownersDir = join(root, "launch-owners");
+  const quarantineRoot = join(root, "launch-quarantine");
+  const slotName = "slot-1";
+  const slotDir = join(quarantineRoot, slotName);
+  mkdirSync(ownersDir, { mode: 0o700 });
+  mkdirSync(quarantineRoot, { mode: 0o700 });
+  mkdirSync(slotDir, { mode: 0o700 });
+
+  const ownersStat = lstatSync(ownersDir, { bigint: true });
+  const ownersIdentity = {
+    dev: String(ownersStat.dev),
+    ino: String(ownersStat.ino),
+  };
+  const slotStat = lstatSync(slotDir, { bigint: true });
+  const slotIdentity = {
+    dev: String(slotStat.dev),
+    ino: String(slotStat.ino),
+  };
+
+  // 1. Occupied temporary destination during manifest publication must be preserved intact.
+  const occupiedTmp = join(ownersDir, "occupied.tmp");
+  writeFileSync(occupiedTmp, "keep-occupied-tmp\n");
+  assert.equal(
+    publishExclusiveFile(
+      root,
+      "launch-owners",
+      ownersDir,
+      ownersIdentity,
+      "occupied.tmp",
+      "manifest.json",
+      '{"ok":true}',
+    ),
+    false,
+  );
+  assert.equal(readFileSync(occupiedTmp, "utf8"), "keep-occupied-tmp\n");
+  assert.equal(existsSync(join(ownersDir, "manifest.json")), false);
+
+  // 2. Occupied staging path during metadata retirement must be preserved intact.
+  const srcPath = join(ownersDir, "receipt.json");
+  writeFileSync(srcPath, JSON.stringify({ kind: "launch-worktree", ok: true }));
+  const occupiedStaged = join(slotDir, "occupied-staged.json");
+  writeFileSync(occupiedStaged, "keep-occupied-staged\n");
+  assert.equal(
+    retireOwnedJsonFile(
+      ownersDir,
+      "receipt.json",
+      quarantineRoot,
+      slotName,
+      slotDir,
+      slotIdentity,
+      "receipt",
+      (p) => p.ok === true,
+      { stagedName: "occupied-staged.json" },
+    ),
+    false,
+  );
+  assert.equal(readFileSync(occupiedStaged, "utf8"), "keep-occupied-staged\n");
+  assert.equal(existsSync(srcPath), true);
+
+  // 3. A staged file replaced after hardlinking must NOT be unlinked in finally, and src must survive.
+  const replacedStaged = join(slotDir, "replaced-staged.json");
+  assert.equal(
+    retireOwnedJsonFile(
+      ownersDir,
+      "receipt.json",
+      quarantineRoot,
+      slotName,
+      slotDir,
+      slotIdentity,
+      "receipt",
+      (p) => p.ok === true,
+      {
+        stagedName: "replaced-staged.json",
+        afterStage: (staged) => {
+          rmSync(staged);
+          writeFileSync(staged, "replacement-must-survive\n");
+        },
+      },
+    ),
+    false,
+  );
+  assert.equal(
+    readFileSync(replacedStaged, "utf8"),
+    "replacement-must-survive\n",
+  );
+  assert.equal(existsSync(srcPath), true);
 });
