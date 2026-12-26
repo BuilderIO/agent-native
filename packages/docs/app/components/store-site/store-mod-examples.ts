@@ -136,7 +136,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Select branch picks up a box together with the boxes its attached arrows lead to, so you can recolor or move that part of a flowchart at once.",
     heading: "When Select branch is missing from the menu", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "If Select branch is missing from the menu, check the selection first: only one box selected, an arrow starting at that box with both ends attached, and the arrow and the next box unlocked with no second arrow pointing to that box. A box one step below a junction, such as Cannon Beach, is a good place to start.",
+      "If Select branch is missing from the menu, check that only one box is selected and that an arrow starts at that box with both ends attached. The arrow and the next box must be unlocked, with no second arrow pointing to that box.",
   },
   "excalidraw-slides": {
     intro:
@@ -435,7 +435,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Compare gaps marks the spacing that stands out in a selected row or column and shows its size beside the typical one.",
     heading: "Close the space, then measure again", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "If one gap is 48 px where the rest are 24 px, select the two badges to its right and lower X by 24. Select all six and run Compare Gaps again: it should report “Gaps are even: 24 px”. Otherwise, recheck the X value.",
+      "Suppose a row of six badges has one 48 px gap where the other gaps are 24 px. Select the badges to the right of the wide gap and lower their X value by 24 px. Run Compare Gaps again with all six badges selected. It should report “Gaps are even: 24 px”. Otherwise, recheck X.",
   },
   "vectorcraft-flag-fractional-edges": {
     intro:
