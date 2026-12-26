@@ -814,13 +814,6 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    Firefox: {
-      Performance: {
-        sentence:
-          "Mozilla’s download servers don’t allow automated downloads, so we didn’t install a current Firefox to time.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/google-docs": {
     "GenOffice Docs": {
@@ -1949,13 +1942,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
-        status: "Not tested",
-      },
-    },
-    Firefox: {
-      Performance: {
-        sentence:
-          "Mozilla’s download servers don’t allow automated downloads, so we didn’t install a current Firefox to time.",
         status: "Not tested",
       },
     },
