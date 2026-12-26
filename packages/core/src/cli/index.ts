@@ -968,6 +968,19 @@ switch (command) {
     break;
   }
 
+  case "vault": {
+    import("./vault.js")
+      .then(async (m) => {
+        await m.runVault(args);
+        process.exit(process.exitCode ?? 0);
+      })
+      .catch((err) => {
+        console.error(err?.message ?? err);
+        process.exit(1);
+      });
+    break;
+  }
+
   case "connect": {
     import("./connect.js")
       .then(async (m) => {
@@ -1280,6 +1293,8 @@ Usage:
   agent-native action <name>    Run an action from actions/
   agent-native agent "prompt"   Run the app-agent loop once against local actions
   agent-native agents list      List connected/discoverable agents
+  agent-native vault <cmd>      Connect this app to AN Vault (connect, status,
+                                set, get, list, delete). See 'vault help'.
   agent-native invoke <app> "prompt"
                                 Call another agent-native app over A2A
   agent-native script <name>    Run an action (deprecated alias for 'action')
