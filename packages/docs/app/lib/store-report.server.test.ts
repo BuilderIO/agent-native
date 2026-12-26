@@ -164,7 +164,7 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
   );
   // oracle-change: The method says what FilmCraft does with captions instead of listing the seconds we checked.
   expect(guideData("capcut")?.method).toContain(
-    "FilmCraft’s web edition imports and exports captions as SRT files, and it can burn them into MP4 and MOV exports. We also tried a gradual slowdown, green background removal and DeNoise on synthetic vowels.",
+    "FilmCraft can import SRT captions and save them as a separate SRT file. In the web edition, the exported MP4 and MOV kept both the captions and the sound. We also tried a gradual slowdown, green background removal and DeNoise on synthetic vowels.",
   );
   for (const [slug, id] of [
     // oracle-change: The checked guides call this row captions and don't always list FilmCraft last.
