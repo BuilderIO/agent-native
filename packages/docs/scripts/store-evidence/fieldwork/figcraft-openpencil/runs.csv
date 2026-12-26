@@ -1,0 +1,23 @@
+app,task,round,ms
+FigCraft,"Open a design with 9,704 layers",1,1457.7
+FigCraft,"Open a design with 9,704 layers",2,1475.4
+FigCraft,"Open a design with 9,704 layers",3,1474.2
+FigCraft,"Open a design with 9,704 layers",4,1477.5
+FigCraft,"Open a design with 9,704 layers",5,1473.7
+FigCraft,"Duplicate the whole page, 9,704 layers",1,485.3
+FigCraft,"Duplicate the whole page, 9,704 layers",2,579.7
+FigCraft,"Duplicate the whole page, 9,704 layers",3,579.4
+FigCraft,"Export one frame as a PNG, 2,592 x 3,486 pixels",1,1188.9
+FigCraft,"Export one frame as a PNG, 2,592 x 3,486 pixels",2,1201
+FigCraft,"Export one frame as a PNG, 2,592 x 3,486 pixels",3,1195.9
+OpenPencil,"Open a design with 9,704 layers",1,15754.5
+OpenPencil,"Open a design with 9,704 layers",2,12396.4
+OpenPencil,"Open a design with 9,704 layers",3,12652.6
+OpenPencil,"Open a design with 9,704 layers",4,12449.6
+OpenPencil,"Open a design with 9,704 layers",5,12556.5
+OpenPencil,"Duplicate the whole page, 9,704 layers",1,4648.8
+OpenPencil,"Duplicate the whole page, 9,704 layers",2,4467.6
+OpenPencil,"Duplicate the whole page, 9,704 layers",3,4470.4
+OpenPencil,"Export one frame as a PNG, 2,592 x 3,486 pixels",1,2041.4
+OpenPencil,"Export one frame as a PNG, 2,592 x 3,486 pixels",2,2047.1
+OpenPencil,"Export one frame as a PNG, 2,592 x 3,486 pixels",3,2049.5
