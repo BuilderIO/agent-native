@@ -2056,13 +2056,8 @@
     "finalCheck": true,
     "sources": [
       {
-        "label": "YouTube",
-        "counts": [2, 1, 7],
-        "href": "https://www.youtube.com/"
-      },
-      {
         "label": "X",
-        "counts": [14, 9, 9],
+        "counts": [7, 5, 1],
         "href": "https://x.com/"
       }
     ],
@@ -2075,7 +2070,7 @@
     "sources": [
       {
         "label": "YouTube",
-        "counts": [6, 2, 11],
+        "counts": [0, 1, 3],
         "href": "https://www.youtube.com/"
       }
     ],
@@ -2888,7 +2883,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [16, 3, 20],
+        "counts": [13, 2, 16],
         "href": "https://news.ycombinator.com/"
       },
       {
@@ -2903,7 +2898,7 @@
       },
       {
         "label": "Linus Tech Tips Forum",
-        "counts": [1, 2, 1],
+        "counts": [1, 2, 0],
         "href": "https://linustechtips.com/"
       },
       {
@@ -3765,48 +3760,23 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [15, 0, 4],
+        "counts": [12, 0, 4],
         "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [1, 1, 3],
+        "counts": [1, 0, 3],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.onlyoffice.desktopeditors"
       },
       {
         "label": "Linux.org",
-        "counts": [2, 0, 0],
+        "counts": [1, 0, 0],
         "href": "https://www.linux.org/forums/"
       },
       {
         "label": "LinuxFr.org",
-        "counts": [0, 1, 1],
+        "counts": [0, 0, 1],
         "href": "https://linuxfr.org/"
-      },
-      {
-        "label": "KaOS Forum",
-        "counts": [1, 0, 0],
-        "href": "https://forum.kaosx.us/"
-      },
-      {
-        "label": "Lawrence Systems Forums",
-        "counts": [0, 0, 1],
-        "href": "https://forums.lawrencesystems.com/"
-      },
-      {
-        "label": "Linus Tech Tips Forum",
-        "counts": [1, 0, 0],
-        "href": "https://linustechtips.com/"
-      },
-      {
-        "label": "LowEndTalk",
-        "counts": [0, 0, 1],
-        "href": "https://lowendtalk.com/"
-      },
-      {
-        "label": "PHCorner",
-        "counts": [1, 0, 0],
-        "href": "https://phcorner.org/"
       },
       {
         "label": "Q4OS Forum",
@@ -3815,13 +3785,33 @@
       },
       {
         "label": "YouTube",
-        "counts": [12, 2, 7],
+        "counts": [8, 2, 10],
         "href": "https://www.youtube.com/"
       },
       {
-        "label": "X",
-        "counts": [3, 0, 0],
-        "href": "https://x.com/"
+        "label": "Fedora Discussion",
+        "counts": [1, 0, 0],
+        "href": "https://discussion.fedoraproject.org/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [5, 0, 0],
+        "href": "https://lemmy.world/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 0, 0],
+        "href": "https://forum.level1techs.com/"
+      },
+      {
+        "label": "Ubuntu Discourse",
+        "counts": [2, 0, 0],
+        "href": "https://discourse.ubuntu.com/"
+      },
+      {
+        "label": "YunoHost Forum",
+        "counts": [1, 0, 1],
+        "href": "https://forum.yunohost.org/"
       }
     ]
   },
@@ -3847,11 +3837,6 @@
         "label": "Level1Techs",
         "counts": [2, 0, 0],
         "href": "https://forum.level1techs.com/"
-      },
-      {
-        "label": "YouTube",
-        "counts": [0, 0, 1],
-        "href": "https://www.youtube.com/"
       },
       {
         "label": "Lemmy",
