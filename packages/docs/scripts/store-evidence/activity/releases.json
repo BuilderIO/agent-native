@@ -645,10 +645,11 @@
     "released": 8
   },
   "RustyFiles": {
-    "source": "https://github.com/gelenmedya/rustyfiles/releases/tag/v0.3.2",
+    "source": "https://github.com/gelenmedya/rustyfiles/releases",
     "first": "2026-11-08",
     "counted": 0,
-    "released": 0
+    "released": 1,
+    "updates": ["2026-11-13", "2026-11-30"]
   },
   "Scribus": {
     "source": "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/ChangeLog",
