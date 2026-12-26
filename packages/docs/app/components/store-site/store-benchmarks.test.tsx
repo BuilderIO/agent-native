@@ -236,10 +236,10 @@ it("says what a Development grade measures under the ranking", () => {
   expect(line("RustyFiles")).toContain("New");
   expect(line("MaterialCraft")).toContain("New");
   expect(line("Helio")).toContain("No dated releases");
-  // oracle-change: OpenCode now has 58 reports and a grade. Vikunja has 24 and no stored reason.
+  // oracle-change: Vikunja now has 74 reports and a grade. openDAW has 32, too few for one.
   expect(line("OpenCode")).toContain("C57.8");
-  expect(line("Vikunja")).toContain("Too few reports");
-  expect(line("Vikunja")).not.toContain("Not graded");
+  expect(line("Vikunja")).toContain("C73");
+  expect(line("openDAW")).toContain("Too few reports");
 });
 
 it("explains a borderline speed grade and an ungraded report count when you select them", () => {
@@ -621,7 +621,8 @@ it("says how much of each app is tested, without touching its score", () => {
       .find((row) => row.id === id)?.measured;
   // An untested file grade is a gap, except where there’s nothing to bring along.
   expect(share("opencode")).toBe(80);
-  expect(share("squoosh")).toBe(62.5);
+  // oracle-change: Squoosh now has 43 reports, so its user feedback counts.
+  expect(share("squoosh")).toBe(75);
 });
 
 it("ranks every open source app once, with unfinished scores marked", () => {
@@ -836,9 +837,10 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     });
   // oracle-change: All five grades count since December 25, 2026.
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  // oracle-change: SoundCraft’s record is too short for Development to count. Its other two grades keep their relative weights. It gained a yes for cutting clips.
+  // oracle-change: SoundCraft’s record is too short for Development to count. Its other grades keep their relative weights. It gained a yes for cutting clips.
   // oracle-change: The new everyday rows raised its Features grade, and its speed grade counts since December 25.
-  expect(find("SoundCraft")?.score).toBe("C69.4");
+  // oracle-change: It now has 42 reports, so its user feedback counts too.
+  expect(find("SoundCraft")?.score).toBe("C65.4");
   slide("Development");
   expect(weights()).toEqual([0, 0, 0, 100, 0]);
   // oracle-change: Only apps with six full months on record can rank on Development alone.
@@ -864,9 +866,10 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(chart(view)).not.toContain("FigCraft");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  // oracle-change: SoundCraft’s record is too short for Development to count. Its other two grades keep their relative weights. It gained a yes for cutting clips.
+  // oracle-change: SoundCraft’s record is too short for Development to count. Its other grades keep their relative weights. It gained a yes for cutting clips.
   // oracle-change: The new everyday rows raised its Features grade, and its speed grade counts since December 25.
-  expect(find("SoundCraft")?.score).toBe("C69.4");
+  // oracle-change: It now has 42 reports, so its user feedback counts too.
+  expect(find("SoundCraft")?.score).toBe("C65.4");
 });
 
 it("switches AppFlowy screenshots and full-size links together, with no words that repeat the picture", async () => {

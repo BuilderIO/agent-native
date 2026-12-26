@@ -217,6 +217,9 @@ it("says when a grade leans on one source", () => {
   expect(note("word", "WordCraft")).toBe(
     "Without the 44 reports from X, WordCraft would score 54.9 (C) from 41 reports.",
   );
+  expect(note("audition", "SoundCraft")).toBe(
+    "37 of the 42 reports come from YouTube. Without them, there wouldn’t be enough for a grade.",
+  );
   expect(note("gmail", "Thunderbird")).toBe(
     "Without the 17 reports from Talk Photography, Thunderbird would score 47.1 (D) from 68 reports.",
   );
