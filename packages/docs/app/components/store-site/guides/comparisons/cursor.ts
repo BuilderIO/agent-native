@@ -488,7 +488,7 @@ export const cursor: GuideData = {
   questions: [
     [
       "Is Cursor the same as Grok Build?",
-      "Yes. Cursor became Grok Build on November 30, 2026, after SpaceX bought it in August. Its makers say the editor and your agent sessions work as they did before.",
+      "Yes. Cursor became Grok Build on November 30, 2026.",
       "Cursor is now Grok Build",
       "https://grok.com/news/cursor-is-now-grok-build",
     ],
@@ -500,7 +500,7 @@ export const cursor: GuideData = {
     ],
     [
       "Do the others have anything like Cursor Tab?",
-      "Zed lets you choose who supplies edit predictions. Several people who’ve tried Zed and Cursor prefer Cursor Tab. We couldn’t confirm next-edit predictions in VS Code (OSS).",
+      "Zed lets you choose who supplies edit predictions. We couldn’t confirm next-edit predictions in VS Code (OSS).",
       "Edit predictions in Zed",
       "https://zed.dev/docs/ai/edit-prediction",
     ],
@@ -518,7 +518,7 @@ export const cursor: GuideData = {
     ],
     [
       "Will your Cursor setup come with you?",
-      "**Start with your extensions.** Both editors started from VS Code and both get extensions from Open VSX. You’d lose Cursor’s own shortcuts, and the replacements it makes for some of Microsoft’s extensions. **Your extensions won’t come to Zed**, but your habits can. It has a set of Cursor shortcuts you can turn on, and its own catalog for languages and themes. Look up the extensions you use every day before you move.",
+      "**Mostly, if you move to VS Code (OSS).** It gets extensions from the same Open VSX catalog, but Cursor’s own shortcuts and its replacements for some of Microsoft’s extensions stay behind. Zed won’t run your extensions, though it can bring back your Cursor shortcuts.",
       "How extensions work in Cursor",
       "https://docs.grok.com/build/agents-window/help/customization/extensions",
     ],
