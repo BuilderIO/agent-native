@@ -128,20 +128,24 @@ export async function loader({
       };
     }
   }
+  const hidePairedSpeed =
+    locale !== "en-US" && report?.fieldwork?.trial?.pairedGradeNotice;
+  if (hidePairedSpeed && localizedFieldwork) {
+    localizedFieldwork = {
+      ...localizedFieldwork,
+      trial: undefined,
+      additionalTrials: [],
+    };
+  }
   return {
     card: socialCard(guide?.path ?? alternativesPath),
     ...comparisonPage(locale, messages, guide, pageOrders()),
     stage2,
     fieldwork: localizedFieldwork,
-    // A paired test’s grades need its limit beside them. A translated page that
-    // can’t show it leaves them off the apps it compares.
-    scores:
-      locale !== "en-US" &&
-      !stage2 &&
-      report?.fieldwork?.trial?.pairedGradeNotice
-        ? report.rows.map(withoutSpeed)
-        : report?.rows,
-    originalScores: report?.originalScores,
+    scores: hidePairedSpeed ? report.rows.map(withoutSpeed) : report?.rows,
+    originalScores: hidePairedSpeed
+      ? withoutSpeed(report.originalScores)
+      : report?.originalScores,
     featureNames: localized.featureNames,
     appendixNames: localized.appendixNames,
     separateTests: report?.fieldwork?.trial
