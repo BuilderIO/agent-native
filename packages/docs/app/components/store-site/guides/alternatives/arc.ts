@@ -43,7 +43,7 @@ export const arcAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Arc kept the sites you used every day above a line in the sidebar and cleared away the tabs below it. Its signed-out screen holds a list of links, a way to find pages again even if your new browser skips a tab.",
+        "**Arc’s self-tidying sidebar and spaces are what people miss, and with the apps shut down, the job now is getting your tabs out.**",
       good: [
         "**Old tabs tidied themselves.** Drag a tab above the line and it stayed. Leave it below and Arc put it away after a time you chose.",
         "**Links knew where to open.** You could send every GitHub link to your work space, for example, and it would always open there.",
@@ -84,7 +84,7 @@ export const arcAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can you rescue the passwords you saved in Arc?",
-          a: "Arc’s list of links leaves passwords out. The Browser Company says Dia can import them from an installed copy of Arc. Zen’s import code also covers passwords, but that import has not been tried here. Sign-ins need checking before Arc is removed.",
+          a: "**Possibly, but not from Arc’s list of links, which leaves them out.** The Browser Company says Dia can import them from an installed copy of Arc. Zen’s import code also covers passwords, but we haven’t tried that import. Check your sign-ins before you remove Arc.",
           sources: [
             ["Arc’s farewell page", "https://arc.net/"],
             [
@@ -99,12 +99,12 @@ export const arcAlternatives: AlternativesGuide = {
         },
         {
           q: "Can you ask for a copy of your Arc data?",
-          a: "No. The company says it can no longer identify or retrieve Arc users’ data. What’s left is whatever Arc saved on your own computer.",
+          a: "**No.** The company says it can no longer identify or retrieve Arc users’ data, so what’s left is whatever Arc saved on your own computer.",
           sources: [["Arc’s farewell page", "https://arc.net/"]],
         },
         {
           q: "Is Dia just Arc with a new name?",
-          a: "No. The Browser Company says Dia turns Arc spaces into profiles and folders into tab groups. It also brings over your rules for opening links. You can turn on a sidebar if you prefer it.",
+          a: "**No.** The Browser Company says Dia turns Arc spaces into profiles and folders into tab groups, and it brings over your rules for opening links. You can turn on a sidebar if you prefer it.",
           sources: [["Arc’s farewell page", "https://arc.net/"]],
         },
       ],
@@ -132,9 +132,9 @@ export const arcAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Zen will feel familiar: sidebar tabs, a space for each project and link previews without leaving the page. Underneath it’s Firefox, so Chrome extensions and a few websites won’t carry over as neatly as your habits.",
+          "**Zen is the closest thing to Arc you can still install, as long as you can live without your Chrome extensions.**",
         good: [
-          "**Your pinned tabs can come with you.** Zen’s release notes and code describe an import for spaces, pinned tabs, folders and tab names. Unpinned tabs are skipped, and Arc’s list of links covers them. We couldn’t try the import ourselves.",
+          "**Your pinned tabs can come with you.** Zen’s release notes and code describe an import for spaces, pinned tabs, folders and tab names, though we couldn’t try it ourselves.",
           "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control.",
           "**You can still peek at a link.** In a pinned tab, a link to another site opens over the page. Close the panel to return to what you were reading.",
           "**You can start with an ad blocker.** The full uBlock Origin can be installed during setup, preselected when available.",
@@ -173,7 +173,7 @@ export const arcAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does Zen clear away old tabs like Arc did?",
-            a: "Not by itself. Pinned tabs and loose tabs are kept apart, but the loose ones stay until you close them. Our Archive idle tabs mod finds the ones you haven’t used and puts them away once you agree.",
+            a: "**Not by itself.** Pinned tabs and loose tabs are kept apart, but the loose ones stay until you close them. Our Archive idle tabs mod finds the ones you haven’t used and puts them away once you agree.",
             sources: [
               [
                 "Archive idle tabs",
@@ -182,8 +182,8 @@ export const arcAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Do your separate work and personal sign-ins come across?",
-            a: "Plan to sign in again. Zen’s import code shows that choosing “All profiles” gives each extra Arc profile its own container. That keeps sign-ins separate, but the containers share history and extensions.",
+            q: "How well does Zen keep work and personal browsing apart?",
+            a: "**Well enough for sign-ins, but plan to sign in again.** Zen’s import code shows that choosing “All profiles” gives each extra Arc profile its own container. That keeps sign-ins separate, but the containers share history and extensions.",
             sources: [
               [
                 "Zen’s import code",
@@ -196,8 +196,8 @@ export const arcAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can Zen share anything with your phone?",
-            a: "Zen has no phone app. Its FAQ says you can share bookmarks, passwords and history with Firefox on your phone by using the same Mozilla account in both.",
+            q: "How does Zen fit with your phone?",
+            a: "**Only through Firefox.** Zen has no phone app, but its FAQ says you can share bookmarks, passwords and history with Firefox on your phone by using the same Mozilla account in both.",
             sources: [
               ["Zen’s FAQ on syncing", "https://docs.zen-browser.app/faq"],
             ],
@@ -232,7 +232,7 @@ export const arcAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If a Chrome extension is the one thing you can’t give up, Brave lets you install it from the same store Arc used. You can put your tabs down the side and group them by project.",
+          "**Brave is the better choice if you can’t give up a Chrome extension or want the same browser on your phone, but you’ll rebuild your spaces by hand.**",
         good: [
           "**You can use the Chrome Web Store.** Brave also offers the original uBlock Origin in its own extension settings.",
           "**You can use Brave on your phone too.** Brave says linked devices can share bookmarks, history, passwords and open tabs.",
@@ -272,7 +272,7 @@ export const arcAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Do you need an account to use Brave?",
-            a: "No. Brave says you can even sync without an account. A private code links your devices, and each one encrypts what it shares before sending it.",
+            a: "**No, not even to sync.** Brave says a private code links your devices, and each one encrypts what it shares before sending it.",
             sources: [
               [
                 "How Brave’s sync works",
@@ -282,7 +282,7 @@ export const arcAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you use Brave and ignore the crypto?",
-            a: "Yes. The wallet and the rewards program do nothing until you turn them on. One person who has used Brave for years says they’ve never made a crypto transaction and the features don’t get in the way.",
+            a: "**Yes.** The wallet and the rewards program do nothing until you turn them on. One person who has used Brave for years says they’ve never made a crypto transaction and the features don’t get in the way.",
             sources: [
               ["Brave Rewards", "https://brave.com/brave-rewards/"],
               ["Brave Wallet", "https://brave.com/wallet/"],
