@@ -9,7 +9,7 @@
 
 All three jobs counted. The [raw times](runs.csv) are in milliseconds.
 
-We didn’t time Sibelius. Its trial didn’t become available in our setup, so we graded the other two apps on this page against each other on the same jobs.
+We didn’t time Sibelius. The other two apps on this page are graded against each other on the same jobs.
 
 ## Seconds per round
 
@@ -38,7 +38,7 @@ The first two jobs end at the first frame of a screen recording (30 frames a sec
 
 ## What to know about the comparison
 
-- The screen was recorded during the first two jobs in both apps, which made engraving in Frescobaldi about 6% slower (9.8 seconds against 9.0 to 9.3 without the recording, for the same engraving step). The times on the page are as measured. Without that effect, LilyPond and Frescobaldi would score 6.1, still a D. In MuseScore Studio the recording made no visible difference: one untimed pass without recording, using a coarser way of finding the end (live screen polls), took 1.53 seconds to open and 1.24 seconds to transpose. Those two values come from that coarser method, so they can’t be compared directly with the counted times.
+- The screen was recorded during the first two jobs in both apps, which made engraving in Frescobaldi about 6% slower (9.8 seconds against 9.0 to 9.3 without the recording, for the same engraving step). The times on the page are as measured. Without that effect, LilyPond and Frescobaldi would score 6.1, still a D. We can’t say how much the recording affected MuseScore Studio. One untimed pass without it took 1.53 seconds to open and 1.24 seconds to transpose, but we found the end there with a coarser method, so those two values can’t be compared directly with the counted times.
 - The letters stay the same without any one round, and without the fixed 0.4 seconds of pauses inside Frescobaldi’s transposing job (5.9 either way, rounded).
 - Round-to-round spread was at most 2.7% in every job and app, so no extra rounds were needed.
 - We timed this again because our first script had measured its own fixed pauses between clicks, which made up most of the slower app’s times. The first set of rounds was thrown out and re-run this way.
