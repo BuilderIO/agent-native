@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Final Cut Pro was faster at exporting, Kdenlive at jumping around the timeline.** Exporting one minute of 1080p video took 9.3 seconds in Final Cut Pro and 13.9 in Kdenlive. Eight jumps in a ten-minute edit took 2.2 seconds in total in Kdenlive and 3.4 in Final Cut Pro. Opening a ten-minute project took about five seconds in both.";
+  "**Choose Final Cut Pro if you’re often waiting on exports.** It finished a one-minute film in about nine seconds, against 14 in Kdenlive, and the gap was wider with a five-minute one.\n\nMoving around the timeline won’t hold you up in either. Kdenlive was a little quicker there, and both took about five seconds to open a ten-minute project.";
 const method =
   "We timed Final Cut Pro 13.0.1 on December 25, 2026, and Kdenlive 26.12.0 on December 26, on the same MacBook Pro model (M5 Pro, 18 cores, 48 GB of memory, macOS 27.2). Final Cut Pro did five rounds and Kdenlive three, and the middle time counts. Each app gets a tenth of a second per job without a deduction, for the jumps a tenth per jump, and a job only counts if at least one app needed a second or more. Opening runs from the first command until the finished ten-minute edit has stopped changing on screen, with the app already running. For the jumps we clicked the same eight places on the timeline in both apps and added up the eight waits, each until the final picture was there. The export is a separate one-minute edit at 1080p and 25 frames a second in H.264. It ends when the finished file last changes. The edits use 4K clips, a title and music.";
 const limits =

@@ -56,10 +56,10 @@ export const premierePro: OriginalGuide = {
       kind: "images",
       id: "filmcraft-vertical",
       heading: "Will the title and subject both fit a phone screen?",
-      body: "**Filling a vertical frame with a wide shot cuts away about two thirds of its width.** In FilmCraft for Mac, the Vertical workspace shows whether the title still fits. The makers call automatic reframing approximate, so check that the subject stays in view throughout.",
+      body: "**Filling a vertical frame with a wide shot cuts away about two thirds of its width.** In FilmCraft, the Vertical workspace shows whether the title still fits. The makers call automatic reframing approximate, so check that the subject stays in view throughout.",
       images: [
         {
-          label: "FilmCraft for Mac",
+          label: "FilmCraft",
           src: "/store-preview/guides/filmcraft/vertical-filmcraft.webp",
           alt: "A vertical aurora video in FilmCraft with a three-line title",
         },

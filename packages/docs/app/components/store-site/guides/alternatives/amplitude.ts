@@ -200,7 +200,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can Umami help you track down errors?",
-            a: "**On paper, yes, once you turn on error collection.** Its code at version 3.5.1 groups errors into issues you can mark resolved or ignored, with a count of how often each one happened. We haven’t tried it.",
+            a: "**On paper, yes, once you turn on error collection.** Its code groups errors into issues you can mark resolved or ignored, with a count of how often each one happened. We haven’t tried it.",
             sources: [
               [
                 "Umami’s error issues page in its code",
