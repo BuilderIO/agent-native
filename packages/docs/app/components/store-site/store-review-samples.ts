@@ -74,7 +74,7 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
         { label: "Looked different", value: 14, tone: "fair" },
         { label: "Crashed on import", value: 2, tone: "poor" },
       ],
-      note: "We changed one heading in the 19 designs that opened, then opened our copies in Figma. The match covers only the views we checked.",
+      note: "We changed one heading in each of the 19 designs that opened. All 19 copies opened in Figma with the heading still editable. The match covers only the views we checked.",
     },
     releases: {
       since: "October 10, 2026",
@@ -121,7 +121,7 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
         id: "psd-handoff",
         name: "Text and masks in saved PSDs",
         values: ["partial", "verified"],
-        note: "Text stayed editable. We haven’t checked painted masks",
+        note: "Text stayed editable in Photoshop. We haven’t checked painted masks",
       },
       {
         id: "plugins",
@@ -131,7 +131,7 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
       },
     ],
     featuresNote:
-      "From our tests of the Mac app and each app’s documentation, December 2026. Get installs the web edition.",
+      "Based on our Mac tests and both apps’ documentation, December 2026. Get installs the web edition.",
     chart: {
       title: "PSD compatibility",
       label: "How 22 small PSDs looked in PhotoCraft compared with Photoshop",
@@ -140,7 +140,7 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
         { label: "Small differences", value: 5, tone: "fair" },
         { label: "Larger differences", value: 5, tone: "poor" },
       ],
-      note: "Opened in PhotoCraft for Mac. After we added an empty layer and saved, all 22 copies looked like the originals in Photoshop.",
+      note: "The chart shows how the files looked in PhotoCraft for Mac. After we added an empty layer to each file and saved it, all 22 copies looked like the originals in Photoshop.",
     },
     releases: {
       since: "October 2, 2026",
