@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import type { ContentDatabaseSource } from "@shared/api";
+import { StrictMode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { click, renderUi } from "@/test-utils/render-ui";
@@ -29,6 +30,7 @@ vi.mock("sonner", () => ({
   toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn() }),
 }));
 
+import { useAnalyticsSourceAutoRefresh } from "./AnalyticsSourcePanels";
 import { BuilderSourcePanel } from "./BuilderSourcePanel";
 import {
   BuilderDetailsSourcePanel,
@@ -175,6 +177,42 @@ beforeEach(() => {
     refetch: vi.fn(),
   };
   preview.calls = [];
+});
+
+it("only editors refresh overdue Analytics numbers and reopening does not ask twice", () => {
+  const stale = new Date(Date.now() - 61 * 60_000).toISOString();
+  const sources = [
+    builder({
+      id: "old-panel",
+      sourceType: "analytics-panel",
+      lastRefreshedAt: stale,
+    }),
+    builder({ id: "fresh-panel", sourceType: "analytics-panel" }),
+    builder({ id: "old-builder", lastRefreshedAt: stale }),
+  ];
+  function OpenCollection({ editor }: { editor: boolean }) {
+    useAnalyticsSourceAutoRefresh({
+      documentId: "articles",
+      sources,
+      enabled: editor,
+    });
+    return null;
+  }
+  const { rerender } = renderUi(<OpenCollection editor={false} />);
+  expect(refresh.mutate).not.toHaveBeenCalled();
+  rerender(
+    <StrictMode>
+      <OpenCollection editor />
+    </StrictMode>,
+  );
+  expect(refresh.mutate).toHaveBeenCalledExactlyOnceWith({
+    documentId: "articles",
+    sourceId: "old-panel",
+    automatic: true,
+    fullRefresh: true,
+  });
+  rerender(<OpenCollection editor />);
+  expect(refresh.mutate).toHaveBeenCalledTimes(1);
 });
 
 describe("Builder model panel", () => {
