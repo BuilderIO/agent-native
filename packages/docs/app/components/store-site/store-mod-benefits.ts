@@ -612,6 +612,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open an HTML preview and choose Check tap targets. Press Escape to clear the highlights.",
   },
+  "musescore-find-parallels": {
+    intro:
+      "Find possible parallel fifths and octaves without coloring the notes in your score.",
+    points: [
+      "Step through the flagged pairs in the score and decide which passages need another look.",
+      "The check compares notes that start together in two single-note parts. Without a selection it uses the first two staves.",
+    ],
+    howTo:
+      "In the Store’s MuseScore Studio profile, select two parts and choose Plugins → Find parallels. Use Previous and Next to move between matches.",
+  },
+  "musescore-check-page-turns": {
+    intro:
+      "Find page turns that leave a player too little time to turn the sheet.",
+    points: [
+      "You can choose how many beats of rest you need and jump to the awkward turns in the part.",
+      "The check adds the rests on both sides of a break. A note tied across the break leaves no free beats.",
+    ],
+    howTo:
+      "In the Store’s MuseScore Studio profile, open the part and choose Plugins → Check page turns. Set Minimum rest for the player.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
