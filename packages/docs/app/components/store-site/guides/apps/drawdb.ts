@@ -125,7 +125,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Use the canvas to explore the design and DBML to write out relationships.** You can switch between them in the same editor, so you can check how a new link fits the rest of the diagram without drawing it twice.",
+            "**drawDB works well if you like to switch between typing and drawing.** In the web editor, we typed a crew table and linked it to the flights table. With the diagram beside the DBML text, you can see where the new table fits without drawing it again.",
           ],
         },
         {
@@ -144,11 +144,11 @@ export const drawdb: AppGuide = {
     {
       kind: "story",
       id: "sql",
-      heading: "What should I check when moving SQL in and out?",
+      heading: "Will drawDB preserve my database structure?",
       blocks: [
         {
           text: [
-            "**Look for missing views.** A view is a saved query. drawDB imported the two tables from our PostgreSQL file but left out the view. A SQLite user reported the same problem.",
+            "**drawDB can import the tables and leave out a view.** A view is a saved query. drawDB imported the two tables from our PostgreSQL file but left out the view. A SQLite user reported the same problem.",
           ],
         },
         {
@@ -176,7 +176,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Keep the original DBML.** Ten of the 16 published designs we tried wouldn’t open. Even a successful import can change how a column behaves. An empty text default disappeared, while a default containing a value survived. Check defaults before generating SQL.",
+            "**Only six of the 16 published DBML designs we tried opened.** Keep the original file even when the import succeeds. In our books table, the note column lost its default of an empty string. A default with a value survived. Check those values before generating SQL.",
           ],
         },
         {
@@ -195,11 +195,11 @@ export const drawdb: AppGuide = {
     {
       kind: "story",
       id: "arrange",
-      heading: "How do I make a busy diagram easier to read?",
+      heading: "Can I simplify a busy diagram for a presentation?",
       blocks: [
         {
           text: [
-            "**Drag a table into an open space. Its links follow it.** Watch the lines move as the hosts table slides down and to the left in this twelve-table example.",
+            "**Yes. You can spread out the tables without reconnecting them.** In this twelve-table diagram, the links stay attached as a table moves away from its neighbors.",
           ],
         },
         {
@@ -223,7 +223,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Send a file or a picture directly.** drawDB’s code shows that opening Share can put a copy online before you send the link. dbdiagram.io says new diagrams start out private.",
+            "**A file sent directly is the safer choice for a private diagram.** drawDB’s code shows that opening Share can put a copy online before you send the link. dbdiagram.io says new diagrams start out private.",
           ],
         },
       ],
