@@ -374,7 +374,6 @@ export const lightroomAlternatives: AlternativesGuide = {
       icon: "rawtherapee.png",
       href: "https://www.rawtherapee.com/",
       action: "Visit RawTherapee",
-      ungraded: true,
     },
   ],
   compatibility: {

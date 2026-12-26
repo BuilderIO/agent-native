@@ -2059,6 +2059,16 @@
       }
     ]
   },
+  "Firefox": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Linux app store reviews",
+        "counts": [31, 8, 8],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.mozilla.firefox"
+      }
+    ]
+  },
   "FreeCAD": {
     "finalCheck": true,
     "sources": [
@@ -2149,6 +2159,16 @@
       }
     ]
   },
+  "Gemini": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Apple App Store (US)",
+        "counts": [45, 7, 0],
+        "href": "https://apps.apple.com/us/app/id6477489729?see-all=reviews"
+      }
+    ]
+  },
   "GenOffice Docs": {
     "finalCheck": true,
     "sources": [
@@ -2202,6 +2222,16 @@
         "label": "OCaml Discuss",
         "counts": [1, 0, 0],
         "href": "https://discuss.ocaml.org/"
+      }
+    ]
+  },
+  "GIMP": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Linux app store reviews",
+        "counts": [15, 17, 10],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.gimp.GIMP"
       }
     ]
   },
@@ -2486,6 +2516,16 @@
       }
     ]
   },
+  "Google Drive": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Apple App Store (US)",
+        "counts": [29, 4, 19],
+        "href": "https://apps.apple.com/us/app/id507874739?see-all=reviews"
+      }
+    ]
+  },
   "Google Photos": {
     "finalCheck": true,
     "sources": [
@@ -2588,6 +2628,16 @@
         "label": "TromboneChat",
         "counts": [0, 1, 0],
         "href": "https://trombonechat.com/"
+      }
+    ]
+  },
+  "Google Slides": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Apple App Store (US)",
+        "counts": [18, 14, 20],
+        "href": "https://apps.apple.com/us/app/id879478102?see-all=reviews"
       }
     ]
   },
@@ -2779,6 +2829,16 @@
         "label": "ZimaSpace Community",
         "counts": [1, 0, 0],
         "href": "https://community.zimaspace.com/"
+      }
+    ]
+  },
+  "Inkscape": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Linux app store reviews",
+        "counts": [14, 30, 2],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.inkscape.Inkscape"
       }
     ]
   },
@@ -4660,6 +4720,21 @@
       }
     ]
   },
+  "RawTherapee": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Linux app store reviews",
+        "counts": [7, 3, 2],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/com.rawtherapee.RawTherapee"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [10, 6, 10],
+        "href": "https://news.ycombinator.com/"
+      }
+    ]
+  },
   "RustyFiles": {
     "finalCheck": true,
     "sources": [
@@ -5376,6 +5451,16 @@
         "label": "Hugo Discourse",
         "counts": [1, 0, 0],
         "href": "https://discourse.gohugo.io/"
+      }
+    ]
+  },
+  "Umami": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [16, 5, 5],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
