@@ -4416,6 +4416,8 @@ const jaJP = {
       "darktableはC、Lightroom ClassicとRawTherapeeはDでした。写真を明るくする処理はdarktableが、書き出しはLightroom Classicが最も速く終わりました。新しいフォルダーの表示にはLightroom Classicがほかの2つよりはるかに長くかかり、写真を明るくする処理と書き出しにはRawTherapeeがはるかに長くかかりました。",
     designAppsTimed:
       "FigCraftとOpenPencilの速度のグレードは、9,704レイヤーの大きなデザイン1つを使い、この2つのアプリだけを比べたものです。小さなファイルでは、差がずっと小さく感じられるかもしれません。FigCraftは自分たちのMacに置いたコピーをブラウザで動かしたため、計測時間にWebアプリの読み込みは含まれていません。FigmaとAgent-Native Designはこのテストに含まれていません。",
+    databaseAppsTimed:
+      "drawDBとChartDBの速度のグレードは、2,000個のテーブルを持つ架空のデータベース1つを使い、この2つのアプリだけを比べたものです。どちらも自分たちのMacに置いたコピーをブラウザで動かしました。dbdiagram.ioはこのテストに含まれていません。",
   },
   grades: {
     app: "アプリ",
