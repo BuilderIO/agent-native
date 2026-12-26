@@ -10,20 +10,20 @@ export const librecad: AppGuide = {
   title: "LibreCAD review: Can it replace AutoCAD?",
   description:
     "LibreCAD draws 2D plans and parts you exchange as DXF and print as a scaled PDF sheet. See how its sheets, units and text survive a round trip.",
-  edition: "Tested December 2026 · LibreCAD 2.2.1.6 on Linux (Debian 13.7)",
+  edition: "Tested December 2026",
   choice: "A free, open-source AutoCAD alternative for 2D plans and parts",
   reason:
     "LibreCAD suits 2D work you can finish on one sheet. You can draft from measurements and send a scaled PDF, but a client who expects an editable AutoCAD drawing back may need to change how you exchange files.",
   verdict: {
     intro:
-      "**Agree on the delivery format first.** If the recipient needs to edit layouts in AutoCAD, exchange one drawing and check the result together before moving the rest.",
+      "**LibreCAD is a free 2D drafting app for drawing plans in layers and printing them to scale.** If a client needs to edit layouts in AutoCAD, exchange a sample first because entire sheets can come back empty.",
     good: [
       "**You can print only what matters.** Hide the furniture while you work on the walls, or keep a whole layer out of the print. Switch it back on and everything returns.",
       "**Keep repeated symbols consistent.** Copies of the same block update together, even after you close and reopen the drawing.",
       "**Print a plan to scale.** On a drawing in millimeters, a known span in the 1:50 PDF matched the expected length to the nearest millimeter.",
     ],
     bad: [
-      "**Get a DXF before you start, and check what goes back.** None of the five DWGs we tried opened. LibreCAD saves your edits as DXF, but none of the 20 public drawings we tried passed our round trip with AutoCAD, though 12 looked right in both apps.",
+      "**Ask for a DXF and check what goes back.** No DWG opened, and even DXFs that looked right in AutoCAD came back with changes.",
       "**Keep your original sheets.** A plan survived saving in LibreCAD, but one empty layout replaced both named sheets.",
       "**Proofread the part numbers.** LibreCAD displayed “Arial” inside the labels on a cutting plan. On a separate electrical drawing, Cyrillic letters appeared as diamonds on our system.",
     ],
@@ -47,7 +47,7 @@ export const librecad: AppGuide = {
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
   headline: "How familiar is LibreCAD after AutoCAD?",
-  body: "**You can still enter a point relative to the last one with @ and snap dimensions to endpoints.** Watch the shortcuts, though, because “tr” starts a circle tool in LibreCAD and “tm” trims a line.",
+  body: "**You can still draw on layers, snap to endpoints and enter a point relative to the last one with @.** Watch the shortcuts, because “tr” starts a circle and “tm” trims a line.",
   result:
     "For a drawing with lots of layers, the Layer Tree keeps useful controls together. You can hide the furniture with the eye icon, or lock a section to select what’s underneath it.",
   snag: "Snap to both endpoints before adding a dimension. By eye, we got 111 for a section that measured 110 with the endpoints selected.",
@@ -116,7 +116,7 @@ export const librecad: AppGuide = {
     {
       kind: "images",
       id: "stretch-dimensions",
-      heading: "Can I trust the shape after stretching a drawing?",
+      heading: "Will a part keep its shape if I stretch it?",
       body: "**Check the shape even when the dimension looks right.** Include the dimension points when stretching a part.\n\nOur dimension changed from 37 to 47, but the square shoulders turned into slopes. We couldn’t confirm that dimensions follow edits automatically.",
       images: [
         {
@@ -166,8 +166,11 @@ export const librecad: AppGuide = {
   ],
   takeaway:
     "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and check a known dimension in the exported PDF. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** A readable plan doesn’t tell you what happened to the sheets. Keep the originals until the recipient has checked the copy.",
-  feedback: "We tested LibreCAD 2.2.1.6 on Linux.",
+  feedback: "We tested LibreCAD 2.2.1.6 on Linux (Debian 13.7).",
   method: [
+    [
+      "A script found geometry but no text elements in the CAM/plain SVG exports.",
+    ],
     [
       "A script prepared our own starting drawings. We used the drawing tools for the edits, including snaps, layers, blocks, hatches and circular copies.",
     ],
@@ -180,7 +183,9 @@ export const librecad: AppGuide = {
     [
       "Four had lettering or layout problems. Six additional files included the three-bedroom house.",
     ],
-    ["All five DWG files we tried failed to open."],
+    [
+      "We tried two R14 drawings and one each from 2007, 2013 and 2018. None of the five DWGs opened.",
+    ],
     [
       "We tried each at least twice. We inspected the reopened drawings in LibreCAD and used scripts to check notes, objects and layouts.",
     ],
@@ -217,13 +222,13 @@ export const librecad: AppGuide = {
   questions: [
     [
       "Which DWG versions did LibreCAD have trouble with?",
-      "**R14, 2007, 2013 and 2018.** We tried two R14 drawings and one from each of the other versions. LibreCAD describes its DWG support as basic. Ask for a DXF copy before you start.",
+      "**R14, 2007, 2013 and 2018.** LibreCAD describes DWG support as basic, so ask for a DXF copy.",
       "LibreCAD’s FAQ on DWG support",
       "https://dokuwiki.librecad.org/doku.php/usage:faq",
     ],
     [
       "Can I send a labeled plan as SVG?",
-      "**Use PDF if the lettering matters.** Our CAM/plain SVG exports lost room names, dimensions and the title when viewed. A script found geometry but no text elements. The PNG kept the lettering.",
+      "**Use PDF if the lettering matters.** Room names, dimensions and the title disappeared in our CAM/plain SVG exports, while PNG kept the lettering.",
       "How LibreCAD prepares a sheet for printing",
       "https://docs.librecad.org/en/latest/guides/completion.html",
     ],
