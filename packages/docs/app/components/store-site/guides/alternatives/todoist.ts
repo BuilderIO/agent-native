@@ -8,7 +8,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
-  lead: "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can **Super Productivity** help you fit that call into a busy day, or would you rather share the project with someone in **Vikunja**?",
+  lead: "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can Super Productivity help you **fit that call into a busy day**, or would you rather share the project with someone in Vikunja?",
   overview:
     "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nBoth offer Todoist importers, though we haven’t moved a real account. Check dates, repeats and labels after the import.",
   original: {
@@ -102,7 +102,7 @@ export const todoistAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Super Productivity is a to-do list with a stopwatch in it. You guess how long each task will take, start the timer when you begin, and it keeps count while you work.\n\nBy the end of the day you have a record of where your hours went as well as a list of what’s done.",
+          "Super Productivity is a to-do list with a stopwatch in it. You guess how long each task will take, start the timer when you begin, and it keeps count while you work.\n\nBy the end of the day you have **a record of where your hours went** as well as a list of what’s done.",
         good: [
           "**You can see if the day’s work will fit.** Super Productivity’s guide says the planner adds up your estimates for each day.",
           "**You get all of it for free, with no account.** Repeating tasks, reminders, the timer and focus sessions aren’t held back for a paid plan. There isn’t one.",
@@ -188,7 +188,7 @@ export const todoistAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Vikunja is closer to a small project board than a pocket to-do list. You open a project in your browser.\n\nIt runs on a server, either yours or one its makers look after for a monthly fee.",
+          "**Vikunja is closer to a small project board than a pocket to-do list.** You open a project in your browser.\n\nIt runs on a server, either yours or one its makers look after for a monthly fee.",
         good: [
           "**You can share a project by link.** Guests don’t need an account. To assign tasks to teammates on Vikunja’s hosted service, choose a Family or Organization plan.",
           "**You can still type tasks the way you talk.** Type “every 2 weeks” or “next monday at 10:00” and Vikunja sets the repeat, date, and time, and picks up labels and one priority.",
@@ -245,7 +245,7 @@ export const todoistAlternatives: AlternativesGuide = {
     heading: "Can I bring my Todoist projects and tasks?",
     table: {
       takeaway:
-        "Import, then check dates, repeats and labels before you rely on the list.",
+        "Import, then **check dates, repeats and labels before you rely on the list**.",
       columns: ["Todoist import", "CSV import", "What to expect"],
       rows: [
         {
