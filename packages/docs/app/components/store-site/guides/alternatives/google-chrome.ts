@@ -51,7 +51,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       bad: [
         "**The original uBlock Origin no longer runs.** Google turned off the older kind of extension it uses. You can still install uBlock Origin Lite.",
         "**Your browsing can shape your search results.** Google says this can happen when you sync your history and save it to your account’s activity. You can switch that off.",
-        "**People complain about heat, battery and memory.** One left because it kept warming up their Mac. One person who switched back to Chrome said Firefox made their Mac run hotter.",
+        "**People complain about heat, battery and memory.** One left because it kept warming up their Mac.",
       ],
       quotes: [
         {
@@ -107,7 +107,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
         },
         {
           q: "Can you stop Google reading what Chrome syncs?",
-          a: "Yes, for most of it. Add a passphrase in Chrome’s sync settings and Google stores the data without being able to read it. Payment methods and addresses from Google Wallet aren’t covered, and you can’t look up your passwords on Google’s website any more.",
+          a: "Yes, for most of it. Add a passphrase in Chrome’s sync settings and Google stores the data without being able to read it. Payment methods and addresses from Google Wallet aren’t covered. You’ll need the passphrase on each device, and you can’t look up your passwords on Google’s website any more.",
           sources: [
             [
               "Google on sync passphrases",
@@ -226,7 +226,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       intro:
         "Zen organizes tabs by project in a sidebar, but you’ll need Firefox versions of your Chrome extensions.",
       good: "**Each project gets its own set of tabs.** You can put up to four pages in one window or peek at a link without losing your place.",
-      bad: "**Check your extensions and streaming sites first.** Zen needs Firefox add-ons and has no phone app. Zen says Netflix and Prime Video won’t play in the Mac and Windows release we reviewed.",
+      bad: "**Check your extensions and streaming sites first.** Zen needs Firefox add-ons and has no phone app. Streaming sites had trouble in version 1.27.1b, which we reviewed. Zen says 1.28b fixes that.",
       slides: [
         {
           src: "/store-preview/apps/zen.webp",
@@ -250,8 +250,8 @@ export const googleChromeAlternatives: AlternativesGuide = {
           "**You can check a link without losing your place.** Glance opens it over the page you’re on. Close it, or keep it as a tab. Up to four pages can also sit side by side.",
         ],
         bad: [
-          "**Keep a second browser for Netflix.** Zen says Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed. Its notes put the fix in the preview version.",
-          "**There’s no Zen phone app.** Zen’s FAQ suggests using Firefox on your phone with the same Mozilla account.",
+          "**Check your streaming sites after updating.** Zen says version 1.28b fixed protected video and music that wouldn’t play. We reviewed 1.27.1b and haven’t tested the fix.",
+          "**There’s no Zen phone app.** You can use Firefox on your phone with the same Mozilla account.",
           "**Try your everyday sites first.** One person says interactive sites looked wrong in Zen. Another says it sometimes uses up their memory.",
         ],
         quotes: [
@@ -281,9 +281,12 @@ export const googleChromeAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Zen share bookmarks and passwords with your phone?",
-            a: "Zen’s FAQ says you can share bookmarks, passwords and history by signing in to the same Mozilla account in Zen and in Firefox on your phone.",
+            a: "Yes, through Firefox. Sign in to the same Mozilla account in Zen and in Firefox on your phone to share bookmarks, passwords and history.",
             sources: [
-              ["Zen’s FAQ on syncing", "https://docs.zen-browser.app/faq"],
+              [
+                "Mozilla on Firefox Sync",
+                "https://support.mozilla.org/en-US/kb/sync-bookmarks-logins-and-browsing-history-firefox",
+              ],
             ],
           },
           {
@@ -357,8 +360,8 @@ export const googleChromeAlternatives: AlternativesGuide = {
           app: "Zen",
           cells: [
             { status: "verified", text: "Imports bookmarks and history" },
-            { status: "partial", text: "With a Mozilla account" },
-            "Needs Firefox add-ons instead of Chrome extensions. There’s no Zen phone app. Zen’s FAQ says Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account.",
+            { status: "partial", text: "Passwords, with a Mozilla account. We haven’t confirmed open tabs." },
+            "Needs Firefox add-ons instead of Chrome extensions. There’s no Zen phone app. Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account.",
           ],
         },
         {
