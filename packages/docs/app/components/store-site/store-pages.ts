@@ -5,7 +5,9 @@ import {
   type DocsLocale,
 } from "../docs-locale";
 import { reviewFor } from "./guides";
-import { creditText } from "./guides/markdown";
+import { creditText, fullCreditsMarkdown } from "./guides/markdown";
+import { pictureCredit } from "./guides/picture-credits";
+import { fullModCredits } from "./guides/works";
 import { alternativesForApp } from "./store-alternatives-data";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
 import {
@@ -20,6 +22,7 @@ import {
 import { storeDownloadHash } from "./store-destination";
 import { notPlainlyOpenSource } from "./store-license";
 import { listingCopy, listingText } from "./store-listing-copy";
+import { modBenefits } from "./store-mod-benefits";
 import {
   hasPublicModPage,
   isModIndexable,
@@ -42,7 +45,13 @@ import {
   modVideo,
   type Mod,
 } from "./store-mods-data";
+import { labels } from "./store-photo-report-data";
 import { reviewLinkLabel } from "./store-review-data";
+import {
+  reviewFeatureCount,
+  reviewSampleMarkdown,
+  reviewSamples,
+} from "./store-review-samples";
 import type { useStorePath } from "./store-site-flag";
 
 export const modsIntroId = "what-are-mods";
@@ -118,9 +127,10 @@ function modMarkdown(
   mod: Mod,
   { app, name }: ReturnType<typeof storeModPage>,
   detail: NonNullable<ReturnType<typeof modDetail>>,
-  messages: Pick<typeof enUS, "store" | "alternatives">,
+  messages: Pick<typeof enUS, "store" | "alternatives" | "templateLanding">,
   locale: DocsLocale,
 ) {
+  const benefits = modBenefits(mod.id, locale);
   const example = modExample(mod.id, locale);
   const sample = stepsSample(mod.id);
   const exercise = example && exerciseSample(example);
@@ -135,7 +145,21 @@ function modMarkdown(
   const summaries: Partial<Record<Mod["id"], string>> =
     messages.store.modSummaries;
   // A clip that plays alone takes the place of the older pictures here too.
-  const still = modVideo(mod)?.alone;
+  const clip = modVideo(mod);
+  const still = clip?.alone;
+  const credited = (picture: string) => {
+    const src = picture.split("?")[0] ?? "";
+    return (
+      creditText(src, messages) +
+      (pictureCredit(src)?.credits.some(({ license }) => license)
+        ? " · " +
+          fullCreditsMarkdown(
+            messages.templateLanding.assets.imageCredits,
+            fullModCredits,
+          )
+        : "")
+    );
+  };
   const alt =
     "id" in detail ? detail.alt : messages.store.modImages[detail.key].after;
   return [
@@ -146,13 +170,23 @@ function modMarkdown(
       ? ["", messages.store.modDetail.unavailable.replace("{{name}}", name)]
       : []),
     "",
-    "## " +
-      ("id" in detail
-        ? detail.task
-        : (summaries[mod.id] ?? modSummary(mod.id))),
-    ...(intro ? ["", intro] : []),
-    "",
-    detail.workflow,
+    ...(benefits
+      ? [
+          benefits.intro,
+          "",
+          ...benefits.points.map((point) => "- " + point),
+          "",
+          benefits.howTo,
+        ]
+      : [
+          "## " +
+            ("id" in detail
+              ? detail.task
+              : (summaries[mod.id] ?? modSummary(mod.id))),
+          ...(intro ? ["", intro] : []),
+          "",
+          detail.workflow,
+        ]),
     ...(sample ? ["", "~~~" + (example?.language ?? ""), sample, "~~~"] : []),
     ...(mod.app === "univer" ? ["", messages.store.univerLimit] : []),
     "",
@@ -193,8 +227,7 @@ function modMarkdown(
     ...(still
       ? [
           `![${locale === "en-US" ? still.alt : name}](${still.poster})` +
-            creditText(still.poster.split("?")[0] ?? ""),
-          ...(still.spedUp ? ["", messages.store.modDetail.spedUp] : []),
+            credited(clip.src),
         ]
       : [
           ...("id" in detail && detail.before
@@ -206,8 +239,7 @@ function modMarkdown(
                 "",
               ]
             : []),
-          `![${alt}](${detail.screenshot})` +
-            creditText(detail.screenshot.split("?")[0] ?? ""),
+          `![${alt}](${detail.screenshot})` + credited(detail.screenshot),
           ...("id" in detail && detail.secondary
             ? ["", `![${detail.secondary.alt}](${detail.secondary.screenshot})`]
             : []),
@@ -298,7 +330,7 @@ export function appsMarkdown() {
 
 export function buildModPages(
   locale: DocsLocale,
-  messages: Pick<typeof enUS, "store" | "alternatives">,
+  messages: Pick<typeof enUS, "store" | "alternatives" | "templateLanding">,
 ) {
   return mods
     .filter((mod) => publicMod(mod.id) && isModIndexable(mod))
@@ -332,6 +364,7 @@ export function buildStorePages(storeFlag: string | undefined) {
       "en-US",
     );
     const { path, title, description } = storeAppPage(app);
+    const sample = review && reviewSamples[app.id];
     return {
       path,
       title,
@@ -359,6 +392,12 @@ export function buildStorePages(storeFlag: string | undefined) {
                 ")",
               "",
             ]
+          : []),
+        ...(sample
+          ? reviewSampleMarkdown(sample, labels, {
+              path: review.path,
+              count: reviewFeatureCount(sample, review.original),
+            })
           : []),
         ...(related.length
           ? [

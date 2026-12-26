@@ -46,7 +46,6 @@ export const designcraft: AppGuide = {
       width: 1280,
       height: 800,
       alt: "DesignCraft with a magazine page called Ripe at last. The pointer drags a painting of fruit from the left of the page to the right and back, and the columns of text move around it.",
-      caption: "This is DesignCraft 0.22.0 on the web.",
     }),
     {
       src: "/store-preview/guides/indesign/designcraft-styles.webp",
@@ -58,7 +57,7 @@ export const designcraft: AppGuide = {
   headline: "How does DesignCraft feel next to InDesign?",
   body: "**How you hand off the layout matters.** If a colleague needs to edit it in InDesign, send an IDML copy and a PDF so they can check the layout.",
   result:
-    "DesignCraft’s command-line tool opened all four InDesign files we tried, from a one-page flyer to a 28-page booklet.",
+    "You can reopen an old .indd file without renewing InDesign. DesignCraft’s command-line tool opened all four we tried, from a one-page flyer to a 28-page booklet.",
   snag: "All four layouts lost some text. Even with the booklet’s original fonts and pictures, text was cut off in three frames.",
   comparison: "Features",
   tradeoff:
@@ -88,7 +87,7 @@ export const designcraft: AppGuide = {
         },
       ],
     },
-    body: "Where colors shifted, the color values in the files did not change, but the returned files are missing their color profile. We didn’t test whether that causes the shift. We tested the 0.22.0 web edition Get installs, not the desktop app. Four more of the 20 layouts aren’t in the count: three couldn’t be judged, and we left one out before the test.\n\n**If your colleague needs an .indd file, keep the job in InDesign.** DesignCraft can export IDML, the format InDesign uses to exchange layouts.",
+    body: "**Check the colors against a PDF of the original.** Three layouts changed color even though the color values stayed the same. The files came back without their color profiles. We don’t know whether that caused the shift.\n\nWe used the web edition (0.22.0) that Get installs. Of 20 layouts, we could judge 16. Three lacked a fair comparison and we left one out before testing.\n\n**If your colleague needs an .indd file, keep the job in InDesign.** DesignCraft can export IDML, the format InDesign uses to exchange layouts.",
     evidence: {
       label: "What DesignCraft can open and save",
       href: "https://github.com/storytold/designcraft/blob/main/docs/file-format-parity.md",
@@ -103,11 +102,6 @@ export const designcraft: AppGuide = {
     [
       "InDesign saved each layout as an IDML exchange file, unless it already came with one. We opened that file in DesignCraft’s web edition, made one planned text change and saved it again as IDML. InDesign opened the files by script; we didn’t open them by hand. It exported every page in the same run. An automatic check compared the files, and two AI models compared the pages. A layout passed only if the check and both models found nothing but the planned change. If only one model found a fault, a third reading decided. For two layouts, that reading came from the same model as one of the first two. InDesign crashed on one layout DesignCraft saved, so there were no pages to compare. 5 of 16 layouts passed.",
     ],
-  ],
-  credits: [
-    {
-      text: "Pictures: DesignCraft 0.22.0 on the web, including our own layout with Paragraph Styles open.",
-    },
   ],
   original: "indesign",
   studies: {},

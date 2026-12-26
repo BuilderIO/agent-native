@@ -29,8 +29,6 @@ export const publisherScreens: Partial<
     maker: "Microsoft",
     src: "/store-preview/interfaces/devui-vs-code.png",
     alt: "Visual Studio Code splits the workspace into editor groups. Here, two source files sit beside a Markdown preview.", // i18n-ignore: Credited English-edition interface picture.
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "Side-by-side editor. © Microsoft Corporation. Creative Commons Attribution 3.0 United States (creativecommons.org/licenses/by/3.0/us). Unchanged PNG.",
     source:
       "https://code.visualstudio.com/assets/docs/editing/userinterface/sidebyside.png",
   },

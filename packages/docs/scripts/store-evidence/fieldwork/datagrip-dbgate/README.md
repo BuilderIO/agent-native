@@ -7,3 +7,7 @@ December 24, 2026 · We timed four jobs on the same PostgreSQL 16.4 database: ru
 | App    | Score     | Leaving out one round |
 | ------ | --------- | --------------------- |
 | DbGate | 100.00, A | always 100.00, A      |
+
+## Limit of this test
+
+We checked only once during a step.

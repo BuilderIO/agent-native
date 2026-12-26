@@ -11,9 +11,7 @@ import type { AlternativesGuide } from "../types";
 export const googleDocsAlternatives: AlternativesGuide = {
   slug: "google-docs",
   credits: [
-    {
-      text: "Google Docs picture: Some paid plans add video calls beside the page.",
-    },
+    { text: "Google Docs picture: only some paid plans have the video calls." },
   ],
   lead: "In Google Docs, you can watch a co-author edit the paragraph you just wrote. Which free editors let you keep writing together, and what do you gain by moving a draft to your computer?",
   overview:
@@ -30,7 +28,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/google-docs/working-together-google-docs.webp",
         alt: "Two named cursors in one Google Docs document during a video call",
-        caption: "Some paid plans add video calls beside the page.",
+        caption: "Only some paid plans have the video calls.",
         source: "https://workspace.google.com/products/docs/",
       },
       {
@@ -149,7 +147,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It’s an early release.** WordCraft’s makers call it an alpha. Save a copy before a big edit, especially if you’re working to a deadline.",
-          "**Long tables can add pages.** WordCraft’s command-line tool turned a 44-page United Nations budget into a 53-page PDF. Check page breaks before you print a big report.",
+          "**Long tables can add pages.** A 44-page United Nations budget grew to 53 pages in a PDF from WordCraft’s Mac command-line tool. Check page breaks before you print a big report.",
           "**You lose both of Docs’s safety nets.** Two people can’t type in one document, and there’s no version history to go back to. Save dated copies.",
         ],
         quotes: [
@@ -229,13 +227,13 @@ export const googleDocsAlternatives: AlternativesGuide = {
         intro: "",
         good: [
           "**It holds up over hundreds of pages.** One person wrote a whole dissertation in it, and another calls writing a novel there a pleasure. Change one heading style and every chapter follows.",
-          "**You can make a stack of personalized letters.** Writer filled in names and addresses from a list in our Linux test. Check the address order before printing a whole batch.",
+          "**You can make a stack of personalized letters.** Writer filled in names and addresses from a list when we tried it on Linux. Check the address order before printing a whole batch.",
           "**You can write without signing in.** Open a file on your computer and start editing. You don’t need a cloud account.",
         ],
         bad: [
           "**You’ll need to exchange copies.** Writer’s desktop app doesn’t let two people type in the same document at once. Decide who will combine the edits.",
           "**It looks crowded after Docs.** The buttons are small and there are many. Expect to hunt at first.",
-          "**You’ll need to check the proofreading settings.** In our Linux test, Writer caught spelling errors but missed two grammar mistakes. Its help explains how to turn on LanguageTool for grammar checks.",
+          "**You’ll need to check the proofreading settings.** When we tried it on Linux, Writer caught spelling errors but missed two grammar mistakes. Its help explains how to turn on LanguageTool for grammar checks.",
         ],
         quotes: [
           {
@@ -322,7 +320,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         intro: "",
         good: [
           "**You can still write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document.",
-          "**Most documents kept their page count.** We compared PDFs from ONLYOFFICE’s command-line tool with the authors’ PDFs from Word. A separate 1,000-file test by the maker of a competing tool ranked ONLYOFFICE’s server edition first among these four.",
+          "**Most documents kept their page count.** PDFs from ONLYOFFICE’s command-line tool kept the page count in 18 of 22 documents compared with the authors’ PDFs from Word. A separate 1,000-file test by the maker of a competing tool ranked ONLYOFFICE’s server edition first among these four.",
           "**It feels familiar after Word.** You’ll find Home, Insert and Layout along the top, with a sample of each style on the Home tab.",
         ],
         bad: [
@@ -410,8 +408,8 @@ export const googleDocsAlternatives: AlternativesGuide = {
           "**You can work offline.** GenOffice’s makers say you can close the assistant and edit files on your computer without an account. An online assistant needs access to the text it works on.",
         ],
         bad: [
-          "**Check the first page.** Several United Nations documents lost their letterhead or special first page in PDFs made with GenOffice’s command-line tool.",
-          "**Check new edits before you share.** With tracking on, a new edit saved through GenOffice’s command-line tool came back as ordinary text. A reviewer could miss it.",
+          "**Check the letterhead before sending a PDF.** Several United Nations documents lost their letterhead or special first page when converted with GenOffice’s command-line tool.",
+          "**A reviewer could miss your changes.** GenOffice’s command-line tool saved a new edit as ordinary text even with tracking on.",
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
@@ -459,7 +457,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens .docx" },
             { status: "verified", text: "Accept or reject each one" },
-            "The web edition didn’t export to PDF, though saving as .docx worked.",
+            "The web edition saved a short document as .docx but did nothing when we tried to export the same document to PDF.",
           ],
         },
         {
@@ -483,12 +481,12 @@ export const googleDocsAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens .docx" },
             { status: "partial", text: "Can miss new edits" },
-            "You can accept or reject tracked changes. But with tracking on, a new edit saved with its command-line tool came back as ordinary text.",
+            "You can accept or reject tracked changes. The command-line tool saved a new edit as ordinary text even with tracking on.",
           ],
         },
       ],
       caption:
-        "The counts come from 22 published Word files run through each app’s command-line tool: GenOffice Docs finished 21, and the others finished all 22. Get installs WordCraft’s web edition, which has not been put through that check.",
+        "The counts come from 22 published Word files converted with each app’s command-line tool: GenOffice Docs finished 21, and the others finished all 22. Get installs WordCraft’s web edition, which was not part of that count.",
     },
     body: "**Settle comments and suggestions first.** We haven’t tested how well they carry over in a download.",
     evidence: {

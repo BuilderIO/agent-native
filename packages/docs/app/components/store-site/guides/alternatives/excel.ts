@@ -1,4 +1,10 @@
-import { clipSlide, gridcraftEdit, gridcraftFill } from "../clips";
+import {
+  clipSlide,
+  gridcraftEdit,
+  gridcraftFill,
+  gridcraftPivot,
+  gridcraftFormula,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -6,20 +12,9 @@ export const excelAlternatives: AlternativesGuide = {
   slug: "excel",
   credits: [
     {
-      text: "Univer Sheets bird-counts picture: Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+      text: "Univer Sheets picture: our test page. The version in Apps & Mods looks a little different.",
     },
-    {
-      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable picture is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
-    },
-    {
-      text: "Excel Project Planner picture: This is Microsoft’s own Project Planner template.",
-    },
-    {
-      text: "LibreOffice Calc picture: The same Excel file opened in LibreOffice Calc. The bars and numbers carry over, under a different set of toolbars. Striped bars are filled in solid here too.",
-    },
-    {
-      text: "GenOffice Sheets pictures: The same Excel file opened in GenOffice Sheets. The plan’s numbers are there, but the colored bars are missing and the box that sets the highlighted period is solid black. The colors and charts come through; the small trend lines in the last column are drawn flat.",
-    },
+    { text: "Excel template: Microsoft" },
   ],
   lead: "Excel is the spreadsheet everyone knows, and for most people the desktop app means another subscription. We compared it with **GridCraft**, **LibreOffice Calc**, **GenOffice Sheets** and **Univer Sheets** to find out which free one could take over the workbook you open every week.",
   overview:
@@ -86,7 +81,6 @@ export const excelAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/excel/dash-libreoffice.webp",
           alt: "The same Project Planner file open in LibreOffice Calc",
-          caption: "The file is Microsoft’s Project Planner template.",
         },
       ],
       review: {
@@ -170,10 +164,11 @@ export const excelAlternatives: AlternativesGuide = {
       slides: [
         clipSlide(gridcraftEdit),
         clipSlide(gridcraftFill),
+        clipSlide(gridcraftPivot),
+        clipSlide(gridcraftFormula),
         {
           src: "/store-preview/interfaces/local-gridcraft.webp",
           alt: "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row",
-          caption: "GridCraft in Chrome. The bird counts are made up.",
           width: 1440,
           height: 920,
         },
@@ -238,7 +233,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Will GridCraft keep the macros in my file?",
-            a: "GridCraft’s command-line tool kept the macros in the files we edited. That result doesn’t tell us what the web version in Apps & Mods or the desktop app will save. **Keep the original workbook.**",
+            a: "**Keep the original workbook.** GridCraft’s web edition saved our calculator as an .xlsx file without its macros. Its command-line tool kept the macros in all six .xlsm files we could edit. It refused a seventh because the sheet was protected. We didn’t check the desktop window or run the saved macros in Excel.",
             sources: [
               [
                 "GridCraft’s file format notes",
@@ -354,7 +349,7 @@ export const excelAlternatives: AlternativesGuide = {
           src: "/store-preview/workflows/office-univer.webp",
           alt: "Univer Sheets with a table of bird counts for eight places and a formula that adds up each row",
           caption:
-            "Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+            "Our test page. The version in Apps & Mods looks a little different.",
           width: 1440,
           height: 915,
         },

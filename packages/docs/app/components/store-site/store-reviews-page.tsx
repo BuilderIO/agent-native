@@ -1,17 +1,15 @@
-import { Fragment } from "react";
-
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { reviews } from "./guides";
 import { pictureCredit } from "./guides/picture-credits";
 import type { AppGuide } from "./guides/types";
+import { fullCredits } from "./guides/works";
 import { reviewCardCredits } from "./review-card-credits";
 import { reviewCardPictures } from "./review-card-pictures";
 import { reviewsDirectory } from "./reviews-directory";
 import { appClip } from "./store-app-clips";
 import { storeApps } from "./store-content";
-import { CreditLine } from "./store-guide-parts";
 import { StoreDisclaimer } from "./store-parts";
-import { PictureCredit } from "./store-picture-credit";
+import { CreditLine, creditText, PictureCredit } from "./store-picture-credit";
 import { reviewLinkLabel } from "./store-review-data";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard } from "./store-tiles";
@@ -42,20 +40,25 @@ function CardCredits() {
       ? undefined
       : review.slides.find((slide) => slide.src.replace(/\?.*$/, "") === plain)
           ?.credit;
-    const { note, credits = own ? [own] : [] } = reviewCardCredits[plain] ?? {};
+    const { note, credits = [own ?? []].flat() } =
+      reviewCardCredits[plain] ?? {};
     if (!filed && !note && !credits.length) return [];
     return { name: review.name, file, filed, note, credits };
   });
   lines.sort((a, b) => a.name.localeCompare(b.name, "en"));
   return (
-    <section className="text-sm leading-relaxed text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
+    <section className="text-sm leading-relaxed text-[var(--b-text-secondary)]">
       <h2 className="m-0 text-sm font-medium text-[var(--b-text-primary)]">
-        {/* i18n-ignore: English-only directory until Stage 2. */}
-        {"Credits and image notes"}
+        <a href={fullCredits} className="hover:underline!">
+          {/* i18n-ignore: English-only directory until Stage 2. */}
+          {"Credits and image notes"}
+        </a>
       </h2>
       {/* i18n-ignore: English-only directory until Stage 2. */}
       <p className="m-0 mt-1">{"Screenshots show sample data."}</p>
-      <ul className="m-0 mt-3 list-none gap-10 p-0 md:columns-2">
+      <ul
+        className={"m-0 mt-3 list-none gap-10 p-0 md:columns-2 " + creditText}
+      >
         {lines.map(({ name, file, filed, note, credits }) => (
           <li
             key={name}
@@ -65,12 +68,8 @@ function CardCredits() {
               {name}
             </span>{" "}
             {note} {filed && <PictureCredit src={file} />}
-            {credits.map((credit, index) => (
-              <Fragment key={credit.text}>
-                {(filed || index > 0) && " · "}
-                <CreditLine {...credit} />
-              </Fragment>
-            ))}
+            {filed && credits.length > 0 && " · "}
+            <CreditLine credits={credits} />
           </li>
         ))}
       </ul>

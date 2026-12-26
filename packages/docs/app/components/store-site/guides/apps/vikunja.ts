@@ -21,7 +21,7 @@ export const vikunja: AppGuide = {
     bad: [
       "**Someone has to run it.** If you host Vikunja yourself, you handle updates and backups and keep the server online when people need it. If you’d rather not, Vikunja hosts it for €4 a month for one person, or €10 for a household of up to five.",
       "**The phone apps aren’t ready.** Android has a test version, and the iPhone app isn’t out yet. If your to-do list lives on your phone, stay with Todoist.",
-      "**Check your dates.** Vikunja’s guide says it can’t repeat a task on, say, the first Tuesday of the month. In a two-row CSV we made in Todoist’s layout, “every Friday” arrived with no date and no repeat, and the import showed no warning.",
+      "**Check your dates.** Vikunja’s guide says it can’t repeat a task on, say, the first Tuesday of the month. A two-row CSV in Todoist’s layout brought “every Friday” in with no date and no repeat, and the import showed no warning.",
     ],
   },
   edition: "Tested December 2026 · Vikunja 2.9.1 · In a browser on a Mac",
@@ -68,15 +68,15 @@ export const vikunja: AppGuide = {
           ],
         },
         {
-          app: "CSV in Todoist’s layout (our two-row test file)",
+          app: "CSV in Todoist’s layout (two rows, made for the test)",
           cells: [
             { status: "partial", text: "Works after column mapping" },
-            "After setting the title and due date columns and leaving priority out, both names and the plain date arrived. A label written as @Rooms stayed in the task’s title, and a task due “every Friday” arrived with no date, no repeat and no warning.",
+            "With the title and due-date columns set and priority left out, both names and the plain date arrived. A label written as @Rooms stayed in the task’s title, and a task due “every Friday” arrived with no date, no repeat and no warning.",
           ],
         },
       ],
     },
-    body: "**Vikunja’s own column choices would have given two untitled, urgent tasks without dates** in a test CSV, so set the columns yourself. That file was made in Todoist’s layout, not saved by Todoist.",
+    body: "**Set the columns yourself: Vikunja’s own choices would give two untitled, urgent tasks without dates** from a file in Todoist’s layout (made for the test, not saved by Todoist).",
     evidence: {
       label: "Vikunja’s import and export guide",
       href: "https://vikunja.io/help/import-and-export/",

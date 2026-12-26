@@ -1,9 +1,9 @@
 // i18n-raw-literal-disable-file: English comparison guides only.
 type Files = {
   format: string;
-  /** The original saves people’s work in this format, so it sets the standard. */
+  /** The original saves people’s work in this format, so it counts as 100 there. */
   own: boolean;
-  /** Why the original sets the standard, where the usual sentence doesn’t fit. */
+  /** Why the original counts as 100, where the usual sentence doesn’t fit. */
   reason?: string;
   /** What we open in the other apps when they can’t read the original’s files. */
   tested?: string;
@@ -12,8 +12,7 @@ export const comparedFiles: Partial<Record<string, Files>> = {
   acrobat: {
     format: "PDF",
     own: true,
-    reason:
-      "Adobe created PDF, so Acrobat is the standard we compare the others with.",
+    reason: "Adobe created PDF, so we count Acrobat’s Compatibility as 100.",
   },
   "ableton-live": { format: ".als", own: true },
   "after-effects": { format: "AEP", own: true },
@@ -68,6 +67,6 @@ export function standardFor(slug: string, name: string) {
   if (!files?.own) return;
   const reason =
     files.reason ??
-    `${files.format} is ${possessive(name)} own format, so it’s the standard we compare the others with.`;
-  return reason + " We didn’t measure it.";
+    `${files.format} is ${possessive(name)} own format, so we count its Compatibility as 100.`;
+  return reason + " We didn’t test compatibility separately.";
 }

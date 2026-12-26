@@ -109,7 +109,6 @@ const zhCN = {
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
   },
   store: {
-    resizedPreview: "。预览图已缩小并裁剪。",
     comfyResizeAlt: "ComfyUI 中的尺寸调整步骤和旁边缩小后的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 调整一张蝴蝶照片的尺寸并显示结果。这个过程没有使用模型。",
@@ -124,9 +123,7 @@ const zhCN = {
     cliSkills: "智能体技能",
     macApp: "Mac 版应用。",
     ownBuild: "我们自行构建并加入模组的版本。",
-    ownBuildPointer:
-      "我们自行构建并加入模组的版本。片段中的指针是后期绘制的，跟随真实鼠标移动。",
-    testServer: "我们为测试搭建的完整版 Immich 服务器。部分日期是虚构的。",
+    exampleAnswer: "示例回答。",
     fullComparison: "查看完整对比",
     modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
     modsDescription:

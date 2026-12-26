@@ -68,7 +68,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "**All nine formulas we tried gave the right answer**, including XLOOKUP and FILTER, and a total updated when we changed a quantity. Check Univer’s list of supported formulas for the others your workbook needs.",
+            "**You can look up a price with XLOOKUP or narrow a list with FILTER.** Both worked, as did the other seven formulas we tried. When we changed a quantity, the total updated. Check Univer’s list of supported formulas if you rely on a particular Excel function.",
           ],
         },
       ],
@@ -116,7 +116,7 @@ export const univer: AppGuide = {
           app: "Excel workbook (.xlsx), free version",
           cells: [
             { status: "missing", text: "Paid feature" },
-            "Univer lists Excel import and export as commercial features, from $99 a month. The commercial version is untried here.",
+            "Univer lists Excel import and export as commercial features, from $99 a month. We haven’t tried the commercial version.",
           ],
         },
         {
@@ -158,11 +158,7 @@ export const univer: AppGuide = {
       "Univer Sheets’ features grade went from a D to a C because we now give half a point for features its maker sells in the paid commercial version. The free version didn’t change.",
     ],
   ],
-  credits: [
-    {
-      text: "Excel picture: This is Microsoft’s own Project Planner template.",
-    },
-  ],
+  credits: [{ text: "Excel template: Microsoft" }],
   original: "excel",
   studies: {},
   notes: {

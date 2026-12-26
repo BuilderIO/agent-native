@@ -1,4 +1,5 @@
 import type { OriginalGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const photoshop: OriginalGuide = {
@@ -19,8 +20,6 @@ export const photoshop: OriginalGuide = {
     {
       src: "/store-preview/samples/riviera-photoshop.webp",
       alt: "Riviera poster with the same layers in Photoshop",
-      caption:
-        "The title is an image in this file, so changing the wording means replacing the lettering.",
     },
   ],
   plans:
@@ -35,11 +34,6 @@ export const photoshop: OriginalGuide = {
       name: "Krita",
       href: "https://krita.org/en/",
       fit: "for drawing and digital painting",
-    },
-    {
-      name: "GIMP",
-      href: "https://www.gimp.org/",
-      fit: "for photo editing on Linux, macOS or Windows",
     },
   ],
   guideLink: "Compare free Photoshop alternatives",
@@ -67,26 +61,8 @@ export const photoshop: OriginalGuide = {
         },
       ],
       credit: [
-        {
-          text: "Bug Nebula",
-          href: "https://esahubble.org/projects/fits_liberator/ngc6302data/",
-        },
+        ...creditParts([works.bugNebulaFiles]),
         " · ",
-        {
-          text: "ESA",
-          href: "https://www.esa.int/",
-        },
-        "/",
-        {
-          text: "NASA",
-          href: "https://www.nasa.gov/",
-        },
-        " and Albert Zijlstra · ",
-        {
-          text: "CC BY 4.0",
-          href: "https://creativecommons.org/licenses/by/4.0/",
-        },
-        " · Matching details from the unedited PSD. ",
         {
           text: "See both color tests",
           href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#color-adjustments",
@@ -170,19 +146,7 @@ export const photoshop: OriginalGuide = {
           height: 1250,
         },
       ],
-      credit: [
-        "Photo: ",
-        {
-          text: "Bubo bubo portrait",
-          href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-        },
-        " by indygnome, ",
-        {
-          text: "CC BY 2.0",
-          href: "https://creativecommons.org/licenses/by/2.0/",
-        },
-        ". Background removed.",
-      ],
+      credit: [...creditParts([works.owl])],
     },
     {
       kind: "images",
@@ -218,14 +182,6 @@ export const photoshop: OriginalGuide = {
           width: 2000,
           height: 1250,
         },
-      ],
-      credit: [
-        "Photo: ",
-        {
-          text: "Abandoned bus in San Pedro de Atacama",
-          href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-        },
-        " by Pablo Garcia Saldaña, CC0, cropped and retouched.",
       ],
     },
   ],

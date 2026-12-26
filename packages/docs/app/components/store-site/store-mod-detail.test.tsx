@@ -229,7 +229,8 @@ it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits i
   expect(container.querySelector("header a")).toBeNull();
   expect(container.innerHTML).not.toContain("/apps/store/");
   expect(container.textContent).toContain(
-    "Photos: Point Montara, Heceta Head and Point Arena lighthouses. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped, darkened and lettered.",
+    // oracle-change: The credit names the archive. The titles are in the full credits.
+    "Carol M. Highsmith Archive, Library of Congress",
   );
 });
 
@@ -463,13 +464,15 @@ it.each(credited)("shows the photo credit of $id once", ({ id, credit }) => {
       </MemoryRouter>
     </SnackbarProvider>,
   );
-  expect(container.textContent.split(credit.maker)).toHaveLength(2);
+  for (const { text } of credit.credits)
+    expect(container.textContent.split(text)).toHaveLength(2);
 });
 
 it.each([
   [
     "squoosh-batch-compression",
-    "Photos: snapdragons, Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division; mountain by Tingwei Zhang on Unsplash. Both cropped. Butterfly drawn by us.",
+    // oracle-change: The rest is in the full credits.
+    "Carol M. Highsmith Archive, Library of Congress",
   ],
   ["mail-split-pane", undefined],
 ])("credits the clip or picture of %s", (id, text) => {
@@ -527,9 +530,6 @@ it("credits the photo under the excalidraw-dark clip", () => {
   expect(link.getAttribute("href")).toBe(
     "https://www.loc.gov/item/2011630359/",
   );
-  expect(link.parentElement?.textContent).toContain(
-    "Photo: Point Montara Lighthouse, Montara, California.",
-  );
 });
 
 const aloneMods = mods.filter((mod) => modVideo(mod)?.alone);
@@ -570,7 +570,8 @@ it.each(withPage.map((mod) => mod.id))(
     expect(still.getAttribute("src")).toBe(clip.alone.poster);
     expect(still.getAttribute("loading")).toBe("eager");
     const credit = pictureCredit(clip.src.split("?")[0] ?? "");
-    expect(!credit || container.textContent.includes(credit.maker)).toBe(true);
+    for (const { text } of credit?.credits ?? [])
+      expect(container.textContent).toContain(text);
   },
 );
 

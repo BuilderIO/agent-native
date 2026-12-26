@@ -3,12 +3,7 @@ import type { AlternativesGuide } from "../types";
 export const outlookAlternatives: AlternativesGuide = {
   slug: "outlook",
   credits: [
-    {
-      text: "Thunderbird pictures: The studio and its mail are made up, and the events are made up.",
-    },
-    {
-      text: "MailCraft pictures: MailCraft’s sample inbox and sample calendar. MailCraft’s makers show the import options for a sample .pst file; to import your own, use the desktop app.",
-    },
+    { text: "MailCraft picture: importing .pst files needs the desktop app." },
   ],
   lead: "Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook. **Can Thunderbird or MailCraft handle your work mail and your old Outlook archives?**",
   overview:
@@ -79,12 +74,10 @@ export const outlookAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/outlook/mail-thunderbird.webp",
           alt: "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right",
-          caption: "The studio and its mail are made up.",
         },
         {
           src: "/store-preview/guides/outlook/calendar-thunderbird.webp",
           alt: "A working week in Thunderbird’s calendar with events from three calendars in three colors",
-          caption: "The events are made up.",
         },
         {
           src: "/store-preview/guides/outlook/filter-thunderbird.webp",
@@ -135,20 +128,17 @@ export const outlookAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
           alt: "MailCraft’s sample inbox with the ribbon across the top, folders on the left and a message open on the right",
-          caption: "This is MailCraft’s sample inbox.",
           source: "https://github.com/UCSLabs/mailcraft",
         },
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-import-pst.webp",
           alt: "MailCraft’s import window with choices for where an old Outlook file’s contents go",
-          caption:
-            "MailCraft’s makers show the import options for a sample .pst file. To import your own, use the desktop app.",
+          caption: "To import your own .pst file, use the desktop app.",
           source: "https://github.com/UCSLabs/mailcraft",
         },
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
           alt: "A week of invented meetings in MailCraft’s calendar",
-          caption: "This is MailCraft’s sample calendar.",
           source: "https://github.com/UCSLabs/mailcraft",
         },
       ],

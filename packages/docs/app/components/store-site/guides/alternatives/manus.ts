@@ -3,14 +3,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
-  credits: [
-    {
-      text: "Hermes Agent pictures: The suppliers are made up, and a file in the folder described the summary we wanted. We made up this routine and never ran it.",
-    },
-    {
-      text: "OpenClaw pictures: This is OpenClaw’s own example.",
-    },
-  ],
   lead: "Manus says it can keep working on a research job in the cloud while your laptop is closed. **Hermes Agent** and **OpenClaw** run on a computer you choose, so you decide which machine stays on.",
   overview:
     "Manus is the hosted option: it works in a cloud browser, you can watch or take over, and you can edit its slides before you download them. Hermes Agent and OpenClaw run on a computer you choose, so anything they do on a schedule only happens while that machine is on. What differs day to day is who keeps the machine running, who pays for the model, and how much setup you take on yourself.",
@@ -41,7 +33,8 @@ export const manusAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro: "",
+      intro:
+        "**Manus is the easiest of the three for research that ends in slides or a website, but its credits can run out faster than you expect.**",
       good: [
         "**You can edit the numbers behind a chart.** Manus says the PowerPoint mode it introduced in beta keeps chart data in the slide deck.",
         "**You can step in when it gets stuck.** Manus says you can take over its browser if a site asks for a code or a human check.",
@@ -69,15 +62,15 @@ export const manusAlternatives: AlternativesGuide = {
       link: ["Visit Manus", "https://manus.im/"],
       questions: [
         {
-          q: "Do you get your credits back when Manus gets it wrong?",
-          a: "It depends on why. If a task fails because of a technical fault at Manus, it returns all the credits. A result you simply don’t like isn’t covered by that promise.",
+          q: "How fair is Manus’s credit system?",
+          a: "**Fair for outages, not for disappointing results.** If a task fails because of a technical fault at Manus, it returns all the credits. A result you simply don’t like isn’t covered by that promise.",
           sources: [
             ["Manus on credits", "https://help.manus.im/en/articles/11711097"],
           ],
         },
         {
           q: "Can you edit slides made by Manus in PowerPoint?",
-          a: "Manus says decks made in PowerPoint mode keep the data behind charts. You can change a number in PowerPoint and the chart updates. Manus introduced this mode in beta, so check the deck before you present.",
+          a: "**Manus says yes, in its PowerPoint mode.** Decks made that way keep the data behind charts, so changing a number in PowerPoint updates the chart. Manus introduced this mode in beta, so check the deck before you present.",
           sources: [
             [
               "Manus on PowerPoint files",
@@ -96,22 +89,20 @@ export const manusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/manus/hermes-agent-suppliers.webp",
           alt: "Hermes Agent with a request to compare three bakery suppliers on the left and the finished summary with a table on the right",
-          caption:
-            "The suppliers are made up, and a file in the folder described the summary we wanted.",
           width: 1920,
           height: 959,
         },
         {
           src: "/store-preview/guides/manus/hermes-agent-routine.webp",
           alt: "A Hermes Agent routine called Monday supplier check, set for every Monday at 8:00 AM and not run yet",
-          caption: "We made up this routine and never ran it.",
+          caption: "An example routine, never run.",
           width: 1920,
           height: 1012,
         },
       ],
       review: {
         intro:
-          "Hermes Agent can run commands and edit files on the computer where it runs. Its guide says it can also use a copy of your browser profile, including logins, if you opt in.",
+          "**Hermes Agent covers more of Manus’s jobs than OpenClaw does, with schedules and chat apps included, but you supply the machine and the model.**",
         good: [
           "**You can run a model on your own computer.** Its makers say Hermes Agent can run open models entirely on your machine, with no account to open and no key to pay for. You can also switch to a hosted provider whenever you want.",
           "**You can ask from chat apps, on a schedule.** Its makers say you can chat with Hermes Agent from Telegram, Discord, Slack, WhatsApp, Signal or email, and schedule tasks to run automatically and deliver results back to those chats.",
@@ -125,7 +116,7 @@ export const manusAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can you bring an OpenClaw setup to Hermes Agent?",
-            a: "Yes, if you already use OpenClaw. Its makers say Hermes Agent can import an OpenClaw setup with a preview first, covering instructions, rules, connections to outside tools, skills and memories. Keys and bot tokens only come over if you choose that option.",
+            a: "**Yes, its makers say.** Hermes Agent can import an OpenClaw setup with a preview first, covering instructions, rules, connections to outside tools, skills and memories. Keys and bot tokens only come over if you choose that option.",
             sources: [
               [
                 "Hermes Agent on importing other agents",
@@ -134,8 +125,8 @@ export const manusAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Does Hermes Agent cost money?",
-            a: "The app is open source and free, and you can run a model on your own computer for nothing after the download, with no account. Hosted models usually cost money by use. Long jobs, scheduled runs and helper agents all use the model too, so start with a small job on a cheap or local model and check the provider’s bill before you schedule anything. Its makers also offer one subscription that bundles several providers; it is optional, and you can bring your own keys instead.",
+            q: "What does Hermes Agent really cost?",
+            a: "**The app is free, so the bill comes from the model.** You can run a model on your own computer for nothing after the download, with no account. Hosted models usually charge by use, and long jobs, scheduled runs and helper agents all add to that. Its makers also offer an optional subscription that bundles several providers, or you can bring your own keys.",
             sources: [
               [
                 "Hermes Agent on models and providers",
@@ -145,21 +136,11 @@ export const manusAlternatives: AlternativesGuide = {
           },
           {
             q: "Can it use sites you are signed in to?",
-            a: "Yes, if you opt in. Its makers say it can use a managed copy of your everyday browser profile, logins included, or attach to your own running browser. By default it launches its own separate Chromium instead.",
+            a: "**Yes, if you opt in.** Its makers say it can use a managed copy of your everyday browser profile, logins included, or attach to your own running browser. By default it launches its own separate Chromium instead.",
             sources: [
               [
                 "Hermes Agent on browser automation",
                 "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/apps/docs/content/en/user-guide/features/browser.md",
-              ],
-            ],
-          },
-          {
-            q: "Will work carry on while your laptop is closed?",
-            a: "Not on that laptop. Its makers say it runs on a laptop or a server, and you can pick the conversation up from your phone. For work to carry on, run it on a computer or server that stays on.",
-            sources: [
-              [
-                "Hermes Agent on where it runs",
-                "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/README.md",
               ],
             ],
           },
@@ -173,7 +154,6 @@ export const manusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/manus/openclaw-chat.webp",
           alt: "OpenClaw with a chat about overdue invoices on the left and a dashboard with a chart and customer list on the right",
-          caption: "This is OpenClaw’s own example.",
           source: "https://openclaw.ai/",
           width: 1728,
           height: 980,
@@ -181,7 +161,6 @@ export const manusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/manus/openclaw-trip.webp",
           alt: "OpenClaw chat with a table comparing the cost of Victoria and Vancouver and a later alert that fares dropped",
-          caption: "This is OpenClaw’s own example.",
           source: "https://openclaw.ai/",
           width: 1728,
           height: 980,
@@ -189,7 +168,7 @@ export const manusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "The phone and scheduled tasks below require the full version of OpenClaw. The Agent-Native edition leaves out chat apps and schedules.",
+          "**OpenClaw can handle small recurring chores cheaply if you’re willing to tinker, though the Agent-Native edition leaves out the chat apps and schedules described below.**",
         good: [
           "**You can ask from your phone.** One person used OpenClaw to post a daily itinerary in a WhatsApp group on a trip.",
           "**You can edit its memory.** One user keeps OpenClaw’s notes in files they can read, change and track over time.",
@@ -222,8 +201,8 @@ export const manusAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Can you see what OpenClaw is costing you?",
-            a: "Yes, roughly. It can show an estimated cost under each reply when it knows the model’s price. That’s a guide, not your bill. If you sign in with a plan you already pay for, you’ll usually see only how much text was used, counted in tokens.",
+            q: "Can you keep track of what OpenClaw costs?",
+            a: "**Roughly.** It can show an estimated cost under each reply when it knows the model’s price, which is a guide, not your bill. If you sign in with a plan you already pay for, you’ll usually see only how much text was used, counted in tokens.",
             sources: [
               [
                 "OpenClaw on costs",
@@ -233,7 +212,7 @@ export const manusAlternatives: AlternativesGuide = {
           },
           {
             q: "Will OpenClaw run on a model on your own computer?",
-            a: "Yes, with 8 GB of memory for the smallest one it suggests, and more for better ones. A model that answers a quick question can still fail a real task, so try one of your own chores before you rely on it.",
+            a: "**Yes, but a small model can let you down.** You need 8 GB of memory for the smallest one it suggests, and more for better ones. A model that answers a quick question can still fail a real task, so try one of your own chores before you rely on it.",
             sources: [
               [
                 "OpenClaw on local models",
@@ -243,7 +222,7 @@ export const manusAlternatives: AlternativesGuide = {
           },
           {
             q: "Can an update break your setup?",
-            a: "It can, so make a backup first. OpenClaw has a command for that. If the new version won’t start, it puts the old one back by itself, but that doesn’t undo changes the update already made to your data.",
+            a: "**It can, so make a backup first.** OpenClaw has a command for that. If the new version won’t start, it puts the old one back by itself, but that doesn’t undo changes the update already made to your data.",
             sources: [
               [
                 "OpenClaw on updating",
@@ -284,7 +263,7 @@ export const manusAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "These assistants work on tasks, so there’s no shared project file to edit and send back. Manus says slides made in PowerPoint mode keep their chart data. It called that mode a beta, so check the file before you present.",
+        "These assistants work on tasks, so there’s no shared project file to edit and send back.",
     },
     body: "**Start with a small job on a cheap or local model** and check the provider’s bill before you schedule anything.",
     evidence: {

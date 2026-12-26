@@ -1,5 +1,6 @@
 import { auditionPerformance } from "../audition-performance";
 import type { AppGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const audacity: AppGuide = {
@@ -63,7 +64,7 @@ export const audacity: AppGuide = {
           app: "WAV edits back to Audition",
           cells: [
             { status: "verified", text: "20 of 20 passed" },
-            "All 20 short mono WAV edits opened in Audition with edits intact, with very faint noise added outside the edited second, too small to see in Audition’s normal view.",
+            "The edits were intact when Audition opened all 20 short mono WAV files. Audacity added very faint noise outside the edited second, too small to see in Audition’s normal view.",
           ],
         },
         {
@@ -75,7 +76,7 @@ export const audacity: AppGuide = {
         },
       ],
       caption:
-        "WAV check used 20 five-second mono recordings edited in Audacity 4.0.2 on Linux and inspected visually in Audition.",
+        "These results cover 20 five-second mono WAV files edited in Audacity 4.0.2 on Linux. We checked how they looked in Audition, not how they sound.",
     },
     body: "**Drop exported Audition tracks at the start of a new Audacity project** to line them up. The faint noise Audacity added didn’t appear in copies edited the same way in SoundCraft.",
     evidence: {
@@ -93,21 +94,7 @@ export const audacity: AppGuide = {
       "In Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right. Nothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files. AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes.",
     ],
   ],
-  credits: [
-    {
-      text: "Test recordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound. We changed the volume.",
-      href: "https://github.com/karolpiczak/ESC-50",
-      license: "https://creativecommons.org/licenses/by/3.0/",
-    },
-    {
-      text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-    },
-    {
-      text: "Speed test: “Frost Waltz” and “Reawakening” by Kevin MacLeod (incompetech.com), CC BY 4.0, cut and mixed by us. The LibriVox reading of “Farthest North” by Charles Lanman.",
-      href: "https://incompetech.com",
-      license: "https://creativecommons.org/licenses/by/4.0/",
-    },
-  ],
+  credits: [works.esc50, works.macleod],
   original: "audition",
   stories: [
     {
@@ -213,7 +200,6 @@ export const audacity: AppGuide = {
           alt: "Tame sibilance in Audacity, set to start at 5,500 hertz",
         },
       ],
-      credit: [],
     },
   ],
   notes: {

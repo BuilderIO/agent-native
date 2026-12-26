@@ -1,4 +1,9 @@
-import { clipSlide, gridcraftEdit, gridcraftFill } from "../clips";
+import {
+  clipSlide,
+  gridcraftEdit,
+  gridcraftFill,
+  gridcraftPivot,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -6,13 +11,10 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   slug: "google-sheets",
   credits: [
     {
-      text: "Univer Sheets bird-counts picture: Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+      text: "Univer Sheets picture: our test page. The version in Apps & Mods looks a little different.",
     },
     {
-      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable picture is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
-    },
-    {
-      text: "LibreOffice Calc showing the Project Planner Excel file. The striped bars appear solid.",
+      text: "Excel template: Microsoft",
     },
   ],
   lead: "**Google Sheets is hard to beat when several people work in one spreadsheet.** For a sheet only you use, a free app that keeps Excel files on your computer can do the job, as long as your formulas survive the move.",
@@ -102,35 +104,28 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   apps: {
     gridcraft: {
       intro:
-        "GridCraft is a free, open-source spreadsheet that keeps your work as ordinary Excel files. Get installs **its web version**.",
+        "GridCraft is free and open source. **Get installs the web edition**, which saves your work as Excel files.",
       slides: [
         clipSlide(gridcraftEdit),
         clipSlide(gridcraftFill),
         {
           src: "/store-preview/interfaces/local-gridcraft.webp",
           alt: "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row",
-          caption: "GridCraft in Chrome. The bird counts are made up.",
           width: 1440,
           height: 920,
         },
-        {
-          src: "/store-preview/guides/gridcraft/pivot-gridcraft.webp?v=71e189e418",
-          alt: "A PivotTable in GridCraft adding up sales by region and month, with the list of fields beside it",
-          caption: "Made-up sales list in GridCraft web 0.20.0.",
-          width: 1440,
-          height: 900,
-        },
+        clipSlide(gridcraftPivot),
       ],
       review: {
         intro:
           "GridCraft handles everyday sheets you keep to yourself, but formulas that only Google has don’t keep working after the move.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel, with no account in the way.",
-          "**Everyday formulas carry over.** In a workbook made to match a Google Sheets download, SUM and a FILTER with one condition recalculated correctly in GridCraft’s command-line tool.",
-          "**PivotTables add up.** Summing sales by region or month in GridCraft’s separate Mac app gave the same totals as Excel.",
+          "**Simple formulas can keep working.** In a workbook we modeled on a Google Sheets download, GridCraft’s command-line tool recalculated SUM and a FILTER with one condition correctly.",
+          "**You can summarize sales by region or month.** GridCraft’s separate Mac app gave the same PivotTable totals as Excel.",
         ],
         bad: [
-          "**A total can look right and still be wrong.** Formulas that only Google has, such as QUERY, keep their last result instead of updating, and GridCraft doesn’t warn you. Even a FILTER with two conditions gave a wrong total in our sample.",
+          "**A total can look right and still be wrong.** In our sample, GridCraft’s command-line tool kept the old QUERY result without warning after a value changed. A FILTER with two conditions also gave the wrong total.",
           "**It’s for one person at a time.** Save downloads a copy, so anyone using the original Google Sheets link won’t see your changes, and two people’s copies have to be combined by hand.",
           "**There’s no version history to fall back on.** Save a copy before making big changes so you have a way back.",
         ],
@@ -151,7 +146,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens to QUERY and IMPORTRANGE formulas in GridCraft?",
-            a: "GridCraft’s command-line tool left the old QUERY result in place in our sample workbook. GridCraft’s documentation says to expect the same for IMPORTRANGE. Rewrite any formulas that need to update. **Check FILTER and SORT too.** In the same tool, filtering on two conditions gave the wrong total, and sorting from high to low gave an error.",
+            a: "In our sample workbook, GridCraft’s command-line tool kept the old QUERY result instead of updating it. GridCraft’s documentation says to expect the same for IMPORTRANGE. Rewrite any formulas that need to update. **Check FILTER and SORT too.** In the same tool, filtering on two conditions gave the wrong total, and sorting from high to low gave an error.",
             sources: [
               [
                 "GridCraft on files from Google Sheets",
@@ -202,7 +197,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           src: "/store-preview/workflows/office-univer.webp",
           alt: "Univer Sheets with a table of bird counts for eight places and a formula that adds up each row",
           caption:
-            "Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+            "Our test page. The version in Apps & Mods looks a little different.",
           width: 1440,
           height: 915,
         },
@@ -347,7 +342,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Opens, some formulas frozen" },
             { status: "missing", text: "No live editing" },
-            "QUERY, ARRAYFORMULA and SPLIT kept old results after a value changed, a two-condition FILTER gave a wrong total with no warning, and SORT from high to low errored. Rewrite formulas that must update.",
+            "Rewrite formulas that must update. QUERY, ARRAYFORMULA and SPLIT kept old results after a value changed. FILTER with two conditions gave a wrong total without warning. SORT returned an error when sorting from high to low.",
           ],
         },
         {
@@ -368,7 +363,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "The formula results come from small workbooks we made to match a Google Sheets download and opened with GridCraft’s command-line tool; Get installs its web edition.",
+        "We used GridCraft’s command-line tool with small workbooks we made to match a Google Sheets download. Get installs the web edition.",
     },
     body: "**Moving suits a sheet that’s finished or only yours.** A live team sheet loses its sharing, version history and Apps Script macros, because the Excel download is only a copy.",
     evidence: {

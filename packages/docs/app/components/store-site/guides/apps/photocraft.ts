@@ -1,5 +1,6 @@
 import { clipSlide, photocraftBrightness } from "../clips";
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const photocraft: AppGuide = {
@@ -13,9 +14,9 @@ export const photocraft: AppGuide = {
     "PhotoCraft mirrors Photoshop’s panels and shortcuts in a free editor, with early-alpha tradeoffs in plug-ins, cutouts, hard-brush curves and complex PSD layers.",
   verdict: {
     intro:
-      "If you’ve spent years in Photoshop, PhotoCraft won’t ask you to start again. **It covers everyday edits, but Photoshop plug-ins and Generative Fill are missing.** Its makers call it early alpha. Get installs PhotoCraft’s web edition, while most of our editing examples come from the Mac app.",
+      "Photoshop users will recognize the panels and shortcuts. **PhotoCraft covers everyday edits, but lacks Photoshop plug-ins and Generative Fill.** Its makers call it early alpha. Get installs the web edition. Most editing examples here use the Mac app.",
     good: [
-      "**Check how a PSD looks in both apps before handing it over.** Photoshop reopened all 26 small PSDs saved in PhotoCraft’s Mac app, but only 17 of the 22 we could compare looked right in both apps and kept the edit. That edit was just an empty layer. On a poster we edited in the Mac app, a teammate could still change the text in Photoshop. When a PSD comes to you, check masks, pattern fills, Hue/Saturation layers, artboards, 32-bit color and clipped layers with blend modes. PhotoCraft may show them differently.",
+      "**A teammate can still edit your poster text in Photoshop.** The city name we changed in PhotoCraft’s Mac app stayed editable in the PSD. Photoshop also reopened all 26 small sample files, where our only edit was an empty layer. Of the 22 we could compare, 17 looked right in both apps and kept that layer. Check masks, pattern fills, Hue/Saturation layers, artboards, 32-bit color and clipped layers with blend modes. PhotoCraft may show them differently.",
       "**It costs nothing, and you don’t need an account.** With a year’s commitment, Photoshop is $22.99 a month in the US, or $19.99 in a plan with Lightroom. PhotoCraft is open source, with versions for Mac, Windows and Linux. Its documentation says it works offline too.",
     ],
     bad: [
@@ -40,14 +41,10 @@ export const photocraft: AppGuide = {
     {
       src: "/store-preview/guides/photocraft/photocraft-brush.webp",
       alt: "Loops with visible corners above a smooth wave in PhotoCraft",
-      caption:
-        "A small hard brush can leave corners in quick curves. A soft brush stays smooth.",
     },
     {
       src: "/store-preview/guides/photocraft/photocraft-cutout.webp",
       alt: "An owl with much of its background still visible in PhotoCraft",
-      caption:
-        "One click leaves much of the background around the owl. Drawing a box helps, but the edges still need cleaning up.",
     },
   ],
   pairs: {
@@ -71,16 +68,12 @@ export const photocraft: AppGuide = {
         width: 2000,
         height: 1250,
         alt: "Loops with visible corners above a smooth wave in PhotoCraft",
-        caption:
-          "A small hard brush can leave corners in quick curves. A soft brush stays smooth.",
       },
       {
         src: "/store-preview/guides/photocraft/photoshop-brush.webp",
         width: 2000,
         height: 1250,
         alt: "Smooth loops above a soft wave in Photoshop",
-        caption:
-          "Quick curves stay smooth in Photoshop, even with a small hard brush.",
       },
     ],
   },
@@ -109,7 +102,7 @@ export const photocraft: AppGuide = {
       "Photoshop is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. A grade needs 20, so this is only a count. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop.",
+      "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We planned to use 20 templates, but only 19 qualified for the test. A grade needs 20, so this is only a count. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop.",
     ],
     [
       "We also tried 26 small sample files. They don’t count toward a grade. We used scripts to open and save all 26 in the Mac app and reopen the copies in Photoshop. Of the 22 files we could compare, 17 passed. We left out three 32-bit files and an artboard we couldn’t compare at the same size. To pass, a file has to look right in PhotoCraft, then open in Photoshop from a saved copy with our edit in place and still look right. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. ",
@@ -167,9 +160,7 @@ export const photocraft: AppGuide = {
     ],
   ],
   credits: [
-    {
-      text: "The hue and brightness clips are PhotoCraft’s web edition.",
-    },
+    { text: "The hue and brightness clips show PhotoCraft’s web edition." },
   ],
   activity:
     "The activity chart includes automated code changes. It doesn’t tell you how many new features shipped.",
@@ -213,7 +204,7 @@ export const photocraft: AppGuide = {
         },
       ],
       credit: [
-        "40-pixel hard brush and 300-pixel soft brush, with default smoothing and 60 mouse positions a second in both apps. A mouse or pen that sends more positions may draw smoother curves.",
+        "A mouse or pen that sends more positions may draw smoother curves.",
       ],
     },
     {
@@ -260,19 +251,7 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Photo: ",
-        {
-          text: "Bubo bubo portrait",
-          href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-        },
-        " by indygnome, ",
-        {
-          text: "CC BY 2.0",
-          href: "https://creativecommons.org/licenses/by/2.0/",
-        },
-        ". Background removed.",
-      ],
+      credit: [...creditParts([works.owl])],
     },
     {
       kind: "story",
@@ -356,24 +335,7 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Desert photo: ",
-        {
-          text: "Abandoned bus in San Pedro de Atacama",
-          href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-        },
-        " by Pablo Garcia Saldaña, CC0, cropped and retouched. Star image: ",
-        {
-          text: "European Space Agency, NASA, J. Hester (Arizona State University)",
-          href: "https://esahubble.org/images/heic0305a/",
-        },
-        ", ",
-        {
-          text: "CC BY 4.0",
-          href: "https://creativecommons.org/licenses/by/4.0/",
-        },
-        ", cropped and retouched.",
-      ],
+      credit: [...creditParts([works.omegaNebula])],
     },
   ],
   studies: {
@@ -404,26 +366,8 @@ export const photocraft: AppGuide = {
         },
       ],
       credit: [
-        {
-          text: "Bug Nebula",
-          href: "https://esahubble.org/projects/fits_liberator/ngc6302data/",
-        },
+        ...creditParts([works.bugNebulaFiles]),
         " · ",
-        {
-          text: "ESA",
-          href: "https://www.esa.int/",
-        },
-        "/",
-        {
-          text: "NASA",
-          href: "https://www.nasa.gov/",
-        },
-        " and Albert Zijlstra · ",
-        {
-          text: "CC BY 4.0",
-          href: "https://creativecommons.org/licenses/by/4.0/",
-        },
-        " · Cropped, with one color adjustment hidden in both edits. ",
         {
           text: "See both color tests",
           href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#color-adjustments",
@@ -436,7 +380,6 @@ export const photocraft: AppGuide = {
         width: 1280,
         height: 800,
         alt: "Snapdragon flowers and leaves in a photo editor; rotating hue by -90 turns orange and yellow flowers violet and pink and browns the green leaves, then returns to the original colors.",
-        caption: "This is PhotoCraft’s web edition.",
       },
     },
     "template-test": {

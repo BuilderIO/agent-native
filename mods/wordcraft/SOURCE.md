@@ -19,7 +19,7 @@ retaining upstream `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`,
 - Pinned revision: `261c6192c03d90fe6de6ca2ccd4beae37f865159`
 - Pinned `craft-fonts` revision: `b076417b5880bd4154bd22f00695b1d28c6bea83`
 - Pinned `craft-i18n` revision: `02f5956811881daad9ea25c87501671b1e140a97`
-- Base patches: `001-web-save-and-export.patch`, `002-hidden-unsaved-document-bar.patch`
+- Base patches: `001-web-save-and-export.patch`, `002-hidden-unsaved-document-bar.patch`, `003-desktop-save-receipt.patch`
 
 ## What `001-web-save-and-export.patch` changes
 
@@ -34,3 +34,12 @@ retaining upstream `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`,
 1. In single-window mode, including the web editor, a bar under the ribbon names the unsaved document hidden by creating, opening, dropping or recovering another document. It counts any other hidden documents with unsaved changes. **Show** returns to the named document. Dismissal applies only to the current group of hidden documents. They remain available in **View > Switch Windows**. Quit checks all open documents for unsaved work, even after dismissal. The standalone web editor uses the same check when you reload or close the tab.
 2. After a switch, save or close, the bar names the most recently opened hidden document with unsaved work. It disappears when none remain. Long filenames are shortened to keep the controls visible. The canvas keeps its widget ID so you can type immediately after opening a new document.
 3. Adds translations for all 29 non-English languages and tests for keyboard shortcuts, focus, narrow windows, multiple documents and localization.
+
+## What `003-desktop-save-receipt.patch` changes
+
+In Desktop, WordCraft waits for the matching `agentNative.download` result before
+marking a revision saved. A successful save supplies the name chosen in the native
+dialog. Cancelling, losing the reply, or receiving a reply for an older download
+cannot confirm the current save. The name is for display and does not grant
+access to the destination. Ordinary browsers and embedding pages retain their
+existing file delivery mechanisms.

@@ -209,3 +209,7 @@ https://github.com/umami-software/umami/blob/v3.5.1/public/apple-touch-icon.png
 thunderbird.png
 Mozilla Public License 2.0 (mail/branding/thunderbird/LICENSE at 79386e4eb5f7e185cb58f6f158041a1fe05714d4; that LICENSE grants no trademark rights in the Thunderbird name or logo), resized. Identifies Thunderbird in our comparison.
 https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/branding/thunderbird/default256.png
+
+rawtherapee.png
+GPL-3.0 (repo LICENSE at ed85e6628fdc7a7ef305cb8c32c7075f70111abf). Identifies RawTherapee in our comparison.
+https://github.com/Beep6581/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtdata/icons/hicolor/128x128/apps/rawtherapee.png

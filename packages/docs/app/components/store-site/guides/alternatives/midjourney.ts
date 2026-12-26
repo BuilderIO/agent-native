@@ -1,18 +1,14 @@
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const midjourneyAlternatives: AlternativesGuide = {
   slug: "midjourney",
   credits: [
-    {
-      text: "Midjourney pictures: Chikorita made the panorama and the cub with an older version, Midjourney 4. Dennis Sylvester Hurd shared the finished town image.",
-    },
-    {
-      text: "InvokeAI pictures: We made both on a Mac in InvokeAI (Apache-2.0) with the Juggernaut XL v9 SDXL model. For the first, we asked for a blue enamel kettle in soft window light. The second starts from another kettle picture we made. We painted a mask and asked for a white ceramic bowl with lemons. The AI-generated preview is showing, but we hadn’t pressed “Accept to layer” yet.",
-    },
-    {
-      text: "ComfyUI picture: No AI model is used here.",
-    },
+    works.castle,
+    works.icebear,
+    { text: "Midjourney pictures: made with an older version." },
+    { text: "ComfyUI picture: no AI model used." },
   ],
   lead: "Midjourney can turn a sentence into a picture you’d happily frame. **InvokeAI** and **ComfyUI** make pictures for free on your own computer. InvokeAI gives you a form to fill in. ComfyUI shows you every step and lets you change it. **How much do you want to set up yourself?**",
   original: {
@@ -26,38 +22,22 @@ export const midjourneyAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/midjourney/castle-midjourney.webp",
         alt: "Finished Midjourney image of a castle on a wooded hill at sunset",
-        caption:
-          "Chikorita made this panorama with an older version, Midjourney 4. The prompt was “castle on a hill, forest, england, evening, sunset, ultrarealistic 8k --ar 2:1”.",
-        credit: {
-          text: "Chikorita, CC BY-SA 4.0, resized",
-          href: "https://commons.wikimedia.org/wiki/File:Midjourney_-_Old_Castle_Panorama.png",
-          license: "https://creativecommons.org/licenses/by-sa/4.0/",
-        },
+        caption: "Made with an older version.",
+        credit: works.castle,
         width: 1728,
         height: 864,
       },
       {
         src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
         alt: "Finished Midjourney image of a riverside town with glass domes and hanging gardens",
-        caption: "Dennis Sylvester Hurd shared this finished Midjourney image.",
-        credit: {
-          text: "Dennis Sylvester Hurd, CC0",
-          href: "https://commons.wikimedia.org/wiki/File:%27The_Neighbourhood%27_scifi_burough_by_AI.jpg",
-          license: "https://creativecommons.org/publicdomain/zero/1.0/",
-        },
         width: 2048,
         height: 1024,
       },
       {
         src: "/store-preview/guides/midjourney/bear-midjourney.webp",
         alt: "Finished Midjourney image of a fluffy white bear cub in snow",
-        caption:
-          "Chikorita made this cub with an older version, Midjourney 4. The German prompt translates to “Gismo the fluffy potato.”",
-        credit: {
-          text: "Chikorita, CC BY-SA 4.0, resized",
-          href: "https://commons.wikimedia.org/wiki/File:Midjourney_-_Little_Icebear.png",
-          license: "https://creativecommons.org/licenses/by-sa/4.0/",
-        },
+        caption: "Made with an older version.",
+        credit: works.icebear,
         width: 2048,
         height: 2048,
       },
@@ -148,8 +128,6 @@ export const midjourneyAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/midjourney/kettle-invokeai.webp",
           alt: "InvokeAI with a prompt and size settings on the left, a picture of a blue kettle on a wooden table in the middle and a gallery on the right",
-          caption:
-            "InvokeAI made this blue enamel kettle in soft window light on a Mac with the Juggernaut XL v9 model.",
           width: 1920,
           height: 960,
         },
@@ -171,7 +149,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         bad: [
           "**Expect a sign-in on your own computer.** Version 7 asks for a local administrator account by default. The account stays on your own server, and the email can be left empty.",
           "**Your computer sets the pace.** All Apple silicon Macs work, with 16 GB or more of memory recommended, and larger models need more. Its makers call its new video feature a prototype.",
-          "**A style file is yours to add.** Midjourney can build a look from pictures you rank. In InvokeAI you add a small style file, called a concept or LoRA, a small add-on that copies a look, made for your model family.",
+          "**A style file is yours to add.** Midjourney can build a look from pictures you rank. In InvokeAI, choose a style file (a concept or LoRA) made for your model family.",
         ],
         questions: [
           {
@@ -232,7 +210,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/apps/comfyui-butterfly-2.webp",
           alt: "ComfyUI’s resize step beside the smaller butterfly photo",
-          caption: "No AI model is used here.",
+          caption: "No AI model used.",
           width: 2880,
           height: 1800,
         },

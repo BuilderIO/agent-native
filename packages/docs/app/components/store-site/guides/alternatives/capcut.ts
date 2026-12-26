@@ -1,5 +1,6 @@
 import { clipSlide, filmcraftDesktop } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const capcutAlternatives: AlternativesGuide = {
@@ -130,45 +131,29 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/capcut/main-concat.webp",
           alt: "Concat open with the Arctic Norway travel film",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.fjords,
         },
         {
           src: "/store-preview/guides/capcut/color-concat.webp",
           alt: "Concat with its color tools beside a frozen waterfall",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.fjords,
         },
         {
           src: "/store-preview/guides/capcut/captions-concat.webp",
           alt: "Concat with captions on a scene from Tears of Steel",
-          credit: {
-            text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
-            href: "https://mango.blender.org/",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.tearsOfSteel,
         },
         {
           src: "/store-preview/guides/capcut/vertical-concat.webp",
           alt: "Concat with a vertical film of Earth from orbit",
-          credit: {
-            text: "Footage by ESA, CC BY-SA 3.0 IGO",
-            href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
-            license: "https://creativecommons.org/licenses/by-sa/3.0/igo/",
-          },
+          credit: works.earth,
         },
       ],
       review: {
         intro:
           "For a voiceover-first edit, Concat lets you correct caption words beside the picture and save them as a separate subtitle file.",
         good: [
-          "**Speed up speech without retiming every caption.** In our Linux test, Concat’s Hero speed curve moved the captions along with the narration.",
+          "**Speed up speech without retiming every caption.** On Linux, Concat’s Hero speed curve moved the captions along with the narration.",
           "**Keep the whole shot in a vertical frame.** The guide shows how to blur the empty space behind a wide clip. If the subject is in the middle, you can fill the frame and crop the edges instead.",
         ],
         bad: [
@@ -233,38 +218,22 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/capcut/main-kdenlive.webp",
           alt: "Kdenlive open with the Arctic Norway travel film",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.fjords,
         },
         {
           src: "/store-preview/guides/capcut/color-kdenlive.webp",
           alt: "Kdenlive with its color tools beside a frozen waterfall",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.fjords,
         },
         {
           src: "/store-preview/guides/capcut/captions-kdenlive.webp",
           alt: "Kdenlive with captions on a scene from Tears of Steel",
-          credit: {
-            text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
-            href: "https://mango.blender.org/",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.tearsOfSteel,
         },
         {
           src: "/store-preview/guides/capcut/vertical-kdenlive.webp",
           alt: "Kdenlive with a vertical film of Earth from orbit",
-          credit: {
-            text: "Footage by ESA, CC BY-SA 3.0 IGO",
-            href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
-            license: "https://creativecommons.org/licenses/by-sa/3.0/igo/",
-          },
+          credit: works.earth,
         },
       ],
       review: {
@@ -331,38 +300,22 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/capcut/main-shotcut.webp",
           alt: "Shotcut open with the Arctic Norway travel film",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.fjords,
         },
         {
           src: "/store-preview/guides/capcut/color-shotcut.webp",
           alt: "Shotcut with its color tools beside a frozen waterfall",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.fjords,
         },
         {
           src: "/store-preview/guides/capcut/captions-shotcut.webp",
           alt: "Shotcut with captions on a scene from Tears of Steel",
-          credit: {
-            text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
-            href: "https://mango.blender.org/",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.tearsOfSteel,
         },
         {
           src: "/store-preview/guides/capcut/vertical-shotcut.webp",
           alt: "Shotcut with a vertical film of Earth from orbit",
-          credit: {
-            text: "Footage by ESA, CC BY-SA 3.0 IGO",
-            href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
-            license: "https://creativecommons.org/licenses/by-sa/3.0/igo/",
-          },
+          credit: works.earth,
         },
       ],
       review: {
@@ -431,32 +384,17 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/capcut/color-filmcraft.webp",
           alt: "FilmCraft with its color tools beside a frozen waterfall",
-          caption: "FilmCraft for Mac.",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.fjords,
         },
         {
           src: "/store-preview/guides/capcut/captions-filmcraft.webp",
           alt: "FilmCraft with captions on a scene from Tears of Steel",
-          caption: "FilmCraft for Mac.",
-          credit: {
-            text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
-            href: "https://mango.blender.org/",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.tearsOfSteel,
         },
         {
           src: "/store-preview/guides/capcut/vertical-filmcraft.webp",
           alt: "FilmCraft with a vertical film of Earth from orbit",
-          caption: "FilmCraft for Mac.",
-          credit: {
-            text: "Footage by ESA, CC BY-SA 3.0 IGO",
-            href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
-            license: "https://creativecommons.org/licenses/by-sa/3.0/igo/",
-          },
+          credit: works.earth,
         },
       ],
       review: {
@@ -466,7 +404,7 @@ export const capcutAlternatives: AlternativesGuide = {
           "**Keep captions editable.** In FilmCraft’s Mac app, we corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file.",
         ],
         bad: [
-          "**Check any rough cut you import.** FilmCraft’s makers call it an alpha. Check the clips, titles and transitions before you continue editing. Premiere timelines opened in FilmCraft’s web edition without their clip links: none of the 12 exported timelines opened correctly there. FilmCraft’s command-line tool did open a Kdenlive timeline with its media links intact.",
+          "**Check any rough cut you import.** FilmCraft’s makers call it an alpha. Its web edition opened all 12 timelines we exported from Premiere but couldn’t link the footage. Its command-line tool did open a Kdenlive timeline with the clips in place. Check the clips, titles and transitions before you continue editing.",
           "**Bring a caption file or type the words.** FilmCraft’s documentation says automatic transcription is disabled in version 0.21.1.",
           "**Keep a copy of your titles.** We saved an edit as XML and AAF with FilmCraft’s command-line tool. When we reopened both files there, the title was missing.",
         ],
@@ -531,7 +469,7 @@ export const capcutAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Opens some projects" },
             { status: "verified", text: "Imports and retimes" },
-            "Choose Open project and select the project folder itself. On a Mac, a CapCut 10.0.0 project opened with its three clips in order. In a separate Linux test with a project made by a script, an edited title survived reopening. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut.",
+            "Choose Open project and select the project folder itself. On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut.",
           ],
         },
         {
@@ -560,7 +498,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We opened one project from CapCut 10.0.0 on a Mac. The Linux project was unencrypted, made outside CapCut and never opened there. We haven’t tried encrypted projects. We tried one MP4 from Concat in CapCut with captions supplied separately, too little to give a grade.",
+        "This covers one CapCut 10.0.0 project on a Mac and one unencrypted project on Linux that was made by a script and never opened in CapCut. We haven’t tried encrypted projects. One MP4 from Concat opened in CapCut with captions supplied separately, too little to give a grade.",
     },
     body: "**Save your subtitles separately.** CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions. Keep any files you imported, too. Text overlays and some imported captions can be left out.\n\n**Check the license before reusing music from CapCut.** Keep your original clips and export a reference video, so you can compare the rebuilt edit.\n\n**Moving from Kdenlive to FilmCraft?** FilmCraft’s command-line tool opened one Kdenlive timeline with its cuts and media links intact. The titles were empty and the color adjustments were missing, and three transitions became crossfades.",
     evidence: {
@@ -568,32 +506,5 @@ export const capcutAlternatives: AlternativesGuide = {
       href: "https://www.capcut.com/resource/how-to-edit-subtitles-in-capcut",
     },
   },
-  credits: [
-    {
-      text: "“Aerial imagery of fjords and rivers in Arctic Norway” by anotherview",
-      href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-      license: "CC BY 3.0",
-    },
-    {
-      text: "Tears of Steel, (CC) Blender Foundation",
-      href: "https://mango.blender.org/",
-      license: "CC BY 3.0",
-    },
-    {
-      text: "“Alexander Gerst’s Earth timelapses (2017 reissue)” by the European Space Agency",
-      href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
-      license: "CC BY-SA 3.0 IGO",
-    },
-    {
-      text: "“Frost Waltz” by Kevin MacLeod",
-      href: "https://incompetech.com",
-      license: "CC BY 4.0",
-    },
-    {
-      text: "Scripts trimmed, color corrected and titled the clips for this comparison.",
-    },
-    {
-      text: "FilmCraft clip and pictures: FilmCraft for Mac.",
-    },
-  ],
+  credits: [works.fjords, works.tearsOfSteel, works.earth, works.macleod],
 };

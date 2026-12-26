@@ -4,14 +4,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tldrawAlternatives: AlternativesGuide = {
   slug: "tldraw",
-  credits: [
-    {
-      text: "AFFiNE board picture: The launch plan is made up.",
-    },
-    {
-      text: "Excalidraw launch-plan clip: The launch plan is made up.",
-    },
-  ],
   lead: "Open **tldraw** or **Excalidraw** in a browser and you can start sketching for free. **AFFiNE** keeps the board in a workspace with your docs. What changes when you invite someone in or come back to the board next week?",
   overview:
     "**Excalidraw turns a typed flowchart into boxes you can move.** In tldraw you can split one board into pages. AFFiNE keeps the drawing and your written notes in one doc.",
@@ -25,7 +17,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           app: "Excalidraw",
           cells: [
             { status: "missing", text: "Shapes lost" },
-            "Only plain text arrived when we pasted tldraw boards. Boxes and arrows need redrawing there.",
+            "All 20 boards we pasted from tldraw arrived as plain text only. You’ll need to redraw the boxes and arrows in Excalidraw.",
           ],
         },
         {
@@ -132,14 +124,14 @@ export const tldrawAlternatives: AlternativesGuide = {
       review: {
         intro: "",
         good: [
-          "**Arrows follow the boxes.** We moved the middle box in a flowchart, and both arrows stayed connected.",
+          "**You can rearrange a flowchart without reconnecting the arrows.** When we moved the middle box in a flowchart, both arrows stayed attached.",
           "**Its makers say they can’t read a live session.** Excalidraw says the drawing is encrypted end to end.",
           "**You can put the editor in your own product.** Excalidraw uses the MIT license. tldraw’s licensing guide requires a key for live products, including hobby projects.",
         ],
         bad: [
           "**Free Excalidraw keeps one drawing at a time.** Plus adds a saved list of boards. There are no pages. Saving files is your job.",
           "**Labels have fewer formatting options.** tldraw documents bold text, lists and links within a label. In Excalidraw you can’t make just one word bold.",
-          "**Keep your original tldraw boards.** When we pasted them into Excalidraw, the boxes and arrows disappeared.",
+          "**Keep editing existing boards in tldraw.** We lost the boxes and arrows when we pasted the boards into Excalidraw.",
         ],
         quotes: [
           {
@@ -217,11 +209,6 @@ export const tldrawAlternatives: AlternativesGuide = {
           width: 1920,
           height: 959,
           alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
-          caption: "The launch plan is made up.",
-          credit: {
-            text: "Photo: Pablo Garcia Saldaña, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-          },
         },
       ],
       review: {

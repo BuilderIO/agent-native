@@ -1,5 +1,6 @@
 import { lightroomPerformance } from "../lightroom-performance";
 import type { OriginalGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroom: OriginalGuide = {
@@ -16,26 +17,15 @@ export const lightroom: OriginalGuide = {
     {
       src: "/store-preview/guides/lightroom/edit-lightroom.webp",
       alt: "A misty purple heath at sunrise in Lightroom with light and color sliders on the right",
-      credit: {
-        text: "Photo: Kees, CC0. This heath began as a RAW file. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
-        href: "https://discuss.pixls.us/t/13804",
-      },
+      credit: [works.owl, works.omegaNebula, works.bugNebula],
     },
     {
       src: "/store-preview/guides/lightroom/compare-lightroom.webp",
       alt: "Two sunrise photos of a heath side by side in Lightroom",
-      credit: {
-        text: "Photo: Kees, CC0",
-        href: "https://discuss.pixls.us/t/13804",
-      },
     },
     {
       src: "/store-preview/guides/lightroom/mask-lightroom.webp",
       alt: "The heath photo in Lightroom with a red overlay across the sky and a list of masks",
-      credit: {
-        text: "Photo: Kees, CC0",
-        href: "https://discuss.pixls.us/t/13804",
-      },
     },
     {
       src: "/store-preview/guides/lightroom/culling-lightroom.webp",
@@ -55,11 +45,6 @@ export const lightroom: OriginalGuide = {
   plans:
     "Adobe’s US annual plan costs **$11.99 a month** and includes Lightroom, Lightroom Classic and 1 TB of online storage. The phone app is free to download, with paid upgrades. Prices checked in December 2026.",
   choices: [
-    {
-      name: "RawTherapee",
-      href: "https://www.rawtherapee.com/",
-      fit: "for getting the most from single RAW files",
-    },
     {
       name: "digiKam",
       href: "https://www.digikam.org/",
@@ -83,49 +68,7 @@ export const lightroom: OriginalGuide = {
           height: 1350,
         },
       ],
-      credit: [
-        "Photo: ",
-        {
-          text: "Kees, CC0",
-          href: "https://discuss.pixls.us/t/13804",
-        },
-        ". Small photos: ",
-        {
-          text: "eagle owl by indygnome",
-          href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-        },
-        " (",
-        {
-          text: "CC BY 2.0",
-          href: "https://creativecommons.org/licenses/by/2.0/",
-        },
-        "), ",
-        {
-          text: "Omega Nebula by ESA, NASA, J. Hester (Arizona State University)",
-          href: "https://esahubble.org/images/heic0305a/",
-        },
-        " and ",
-        {
-          text: "Bug Nebula by ESA/NASA & Albert Zijlstra",
-          href: "https://esahubble.org/images/heic0407a/",
-        },
-        " (both ",
-        {
-          text: "CC BY 4.0",
-          href: "https://creativecommons.org/licenses/by/4.0/",
-        },
-        "), ",
-        {
-          text: "desert bus by Pablo Garcia Saldaña",
-          href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-        },
-        " and ",
-        {
-          text: "arctic fox by Jonatan Pie",
-          href: "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland.jpg",
-        },
-        " (both CC0).",
-      ],
+      credit: [...creditParts([works.owl, works.omegaNebula, works.bugNebula])],
     },
   ],
 };

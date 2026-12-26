@@ -1,4 +1,5 @@
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const librecad: AppGuide = {
@@ -18,7 +19,7 @@ export const librecad: AppGuide = {
     good: [
       "**You can print only what matters.** Hide the furniture while you work on the walls, or keep a whole layer out of the print. Switch it back on and everything returns.",
       "**Keep repeated symbols consistent.** Copies of the same block update together, even after you close and reopen the drawing.",
-      "**Make a PDF to scale.** With the drawing in millimeters and the scale set to 1:50, a known span came out at the expected length to the nearest millimeter.",
+      "**Print a plan to scale.** On a drawing in millimeters, a known span in the 1:50 PDF matched the expected length to the nearest millimeter.",
     ],
     bad: [
       "**Get a DXF before you start, and check what goes back.** None of the five DWGs we tried opened. LibreCAD saves your edits as DXF, but none of the 20 public drawings we tried passed our round trip with AutoCAD, though 12 looked right in both apps.",
@@ -36,17 +37,11 @@ export const librecad: AppGuide = {
     {
       src: "/store-preview/guides/librecad-review/house.webp",
       alt: "A three-bedroom home with labeled rooms and a carport in LibreCAD, with glazing highlighted in the Layer Tree",
-      credit: {
-        text: "Drawing © 2026 floorplan-suite contributors, MIT license",
-        href: "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/examples/house-3bed-pipeline/interior.dxf",
-        license:
-          "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/LICENSE",
-      },
+      credit: works.floorplan,
     },
     {
       src: "/store-preview/guides/librecad-review/plan.webp",
       alt: "LibreCAD shows the furnished River House floor plan in green and cyan beside the Layer Tree",
-      caption: "Drawing by us, CC0.",
     },
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
@@ -54,7 +49,7 @@ export const librecad: AppGuide = {
   body: "**If you draft by measurement in AutoCAD, the keyboard will feel familiar.** You can enter a point relative to the last one with @ and snap dimensions to endpoints.\n\nSome shortcuts change meaning. Typing “tr” starts a circle tool in LibreCAD. Use “tm” for Trim.",
   result:
     "For a drawing with lots of layers, the Layer Tree keeps useful controls together. You can hide the furniture with the eye icon, or lock a section to select what’s underneath it.",
-  snag: "Check which snap is active before placing a dimension. Placing one by eye gave us 111 on a section that measured 110 when we snapped to its endpoints.",
+  snag: "Snap to both endpoints before adding a dimension. By eye, we got 111 for a section that measured 110 with the endpoints selected.",
   comparison: "Features",
   tradeoff:
     "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes. Our saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
@@ -70,7 +65,7 @@ export const librecad: AppGuide = {
           app: "Opening five DWGs",
           cells: [
             { status: "missing", text: "0 of 5 opened" },
-            "We tried each of the five DWGs at least twice. None opened, including two older R14 DWGs.",
+            "Ask for DXF even for older drawings. We tried each of five DWGs at least twice. None opened, including the two R14 files.",
           ],
         },
         {
@@ -84,7 +79,7 @@ export const librecad: AppGuide = {
           app: "Multi-sheet drawing reopened",
           cells: [
             { status: "partial", text: "Sheets can be lost" },
-            "One two-sheet drawing we made reopened with the house intact but one empty layout in place of the two named sheets.",
+            "Save a PDF of each sheet. The house was still there when we reopened our drawing, but one empty layout replaced both named sheets.",
           ],
         },
       ],
@@ -109,7 +104,6 @@ export const librecad: AppGuide = {
         },
       ],
       credit: [
-        "Our own drawing, CC0. ",
         {
           text: "LibreCAD’s guide to linked blocks",
           href: "https://docs.librecad.org/en/latest/guides/blocks.html",
@@ -133,7 +127,6 @@ export const librecad: AppGuide = {
           alt: "The section in LibreCAD now reads 47, with sloping shoulders where the step used to be square",
         },
       ],
-      credit: ["Our own drawing, CC0."],
     },
     {
       kind: "images",
@@ -152,7 +145,6 @@ export const librecad: AppGuide = {
           alt: "LibreCAD shows the River House drawing without furniture after saving the two-sheet example",
         },
       ],
-      credit: ["Our own drawing, CC0."],
     },
     {
       kind: "images",
@@ -166,17 +158,7 @@ export const librecad: AppGuide = {
           alt: "LibreCAD displays Arial beside the part codes on a row of narrow blue panels",
         },
       ],
-      credit: [
-        {
-          text: "WikiHouse Microhouse by wikihouseproject",
-          href: "https://github.com/wikihouseproject/Microhouse/blob/5a57dbab774f3e8f6697a136f73d46e586fff447/Microhouse_WRENchassis_v0.5.dxf",
-        },
-        {
-          text: "CC BY-SA 3.0",
-          href: "https://creativecommons.org/licenses/by-sa/3.0/",
-        },
-        " · Shown on white with two layer colors changed.",
-      ],
+      credit: [...creditParts([works.microhouse])],
     },
   ],
   takeaway:
@@ -200,13 +182,13 @@ export const librecad: AppGuide = {
     ],
     [
       "How do I keep the hole clear when I hatch a ring?",
-      "**Select both circles before starting Hatch.** We tried a solid fill and a diagonal pattern. Both openings stayed clear when we reopened the drawing.",
+      "**Select both circles before starting Hatch.** The openings stayed clear after reopening with both fills we tried, a solid color and a diagonal pattern.",
       "LibreCAD’s drawing tools",
       "https://docs.librecad.org/en/latest/ref/tools.html",
     ],
     [
       "Can I recover unsaved changes in LibreCAD?",
-      "**Look beside the original for a filename starting with #.** We waited for autosave, then forced the app to close from the command line. We had to open the autosaved copy ourselves to recover the last circle and save a new copy.",
+      "**If LibreCAD closes unexpectedly, look beside the original for a filename starting with #.** Open that autosaved file and save a new copy. That brought back our last circle after we forced the app to close.",
       "How LibreCAD names autosaved files",
       "https://docs.librecad.org/en/latest/getstart/configure.html",
     ],
@@ -216,11 +198,6 @@ export const librecad: AppGuide = {
       "Fonts included with LibreCAD",
       "https://docs.librecad.org/en/latest/appx/fonts.html",
     ],
-  ],
-  credits: [
-    {
-      text: "Pictures: The River House plan is our own drawing, CC0.",
-    },
   ],
   notes: {
     "dwg-files":

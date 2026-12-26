@@ -82,11 +82,16 @@ it("keeps the listed app on other languages", async () => {
 it("names every app a guide covers, in page order", () => {
   const guide = alternatives.find(({ slug }) => slug === "lightroom");
   assert.isDefined(guide);
-  expect(guideAppNames(guide, "en-US", {})).toBe("darktable, LightCraft");
+  // oracle-change: The guide now also covers RawTherapee, which has no grade and comes last.
+  expect(guideAppNames(guide, "en-US", {})).toBe(
+    "darktable, LightCraft, RawTherapee",
+  );
   expect(guideAppNames(guide, "fr-FR", {})).toBe("LightCraft");
   // The scores can change the order.
   const orders = { lightroom: ["lightcraft", "darktable"] };
-  expect(guideAppNames(guide, "en-US", orders)).toBe("LightCraft, darktable");
+  expect(guideAppNames(guide, "en-US", orders)).toBe(
+    "LightCraft, darktable, RawTherapee",
+  );
 });
 
 it("prints each app’s review in the Markdown edition", () => {
@@ -183,6 +188,7 @@ it("puts an app we don’t grade last and leaves every score and rank as it was"
   const before = await load();
   vi.resetModules();
   // Figma has a guide, a release history and its own file format, and none of them may count here.
+  // oracle-change: this guide now lists an app we don’t grade, so Figma goes beside it, not in its place.
   vi.doMock("./guides/alternatives/vs-code", async (original) => {
     const { vsCodeAlternatives: guide } =
       await original<typeof import("./guides/alternatives/vs-code")>();
@@ -199,6 +205,7 @@ it("puts an app we don’t grade last and leaves every score and rank as it was"
             action: "Visit Figma",
             ungraded: true,
           },
+          ...(guide.outside ?? []),
         ],
       },
     };

@@ -4,14 +4,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dDesignerAlternatives: AlternativesGuide = {
   slug: "substance-3d-designer",
-  credits: [
-    {
-      text: "Material Maker picture: This is one of the sample materials that come with Material Maker 1.8.",
-    },
-    {
-      text: "MaterialCraft pictures: This is MaterialCraft 0.5.0 on Mac, rendered with MaterialCraft’s command-line tool on a Mac.",
-    },
-  ],
   lead: "Substance 3D Designer lets you build a brick wall from math, then change your mind about the bricks. That freedom comes from its huge set of ready-made parts, and the free apps have libraries of their own.",
   overview:
     "Material Maker has the longer track record, with public versions since 2018. MaterialCraft looks more like Designer, but **it is new (first released November 2026) and some detailed materials stop with an error**.",
@@ -81,8 +73,6 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/substance-3d-designer/medieval-wall-material-maker.webp",
           alt: "A brick and timber wall in Material Maker, with connected blocks in the middle, the pattern as a flat image and the finished wall on a cube",
-          caption:
-            "This is one of the sample materials that come with Material Maker 1.8.",
         },
       ],
       review: {
@@ -140,19 +130,17 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     materialcraft: {
       intro:
         "A free app laid out like Designer, with a large library and a lot still being finished.",
-      good: "**Build a tile from simple shapes.** The glazed tile pictured was made from simple shapes with MaterialCraft’s command-line tool.",
+      good: "**Your Designer habits carry over.** MaterialCraft’s guide describes how to search for a block, connect it and adjust it in a panel on the right.",
       bad: "**Check fine detail at the size you need.** Dirt 4 gave us an error at 1024 pixels in MaterialCraft’s Mac command-line tool. Try a smaller pattern before committing to a large surface.",
       slides: [
         {
           src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
           alt: "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",
-          caption: "This is MaterialCraft 0.5.0 on Mac.",
         },
         clipSlide(materialcraftAtomic),
         {
           src: "/store-preview/guides/substance-3d-designer/tile-render-materialcraft.webp",
           alt: "A glazed green tile material on a preview ball, rendered in MaterialCraft",
-          caption: "Rendered with MaterialCraft’s command-line tool on a Mac.",
         },
       ],
       review: {
@@ -237,7 +225,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "12 of 12 opened" },
             { status: "partial", text: "7 of 12 kept our change" },
-            "Of 12 Designer projects tried in its web edition, those 7 reopened without repair, and 4 looked right to both AI readers used to judge them. The other 5, metals built from the same blocks, came back without our change or the connections between blocks. MaterialCraft’s makers don’t promise every change can go back.",
+            "MaterialCraft’s web edition opened all 12 projects. Seven copies reopened in Designer without repair and kept our change. Both AI readers agreed that four of those seven looked right. The other five projects, all metals built from the same blocks, lost our change and the connections between blocks. MaterialCraft’s makers don’t promise every change will transfer.",
           ],
         },
         {
@@ -250,7 +238,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Work on a copy.** Keep the original SBS project and its resources folder together. Two of the copies showed finer detail than the originals, and MaterialCraft saves a picture size of 1024 px where they set none.",
+    body: "**Work on a copy and keep the original SBS file with its resources folder.** Check the level of detail when you reopen a project. Two copies showed finer detail, and MaterialCraft saved a size of 1024 pixels where the originals specified none.",
     evidence: {
       label: "Adobe on SBSAR files",
       href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",

@@ -337,9 +337,7 @@ export const opencode: AppGuide = {
     ],
   ],
   credits: [
-    {
-      text: "The screenshots come from the makers and show different projects. Some show earlier models.",
-    },
+    { text: "The pictures show different projects, some with earlier models." },
   ],
   original: "claude-code",
   studies: {},

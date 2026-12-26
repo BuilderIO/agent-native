@@ -1,5 +1,6 @@
 import { clipSlide, filmcraftDesktop } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const finalCutProAlternatives: AlternativesGuide = {
@@ -14,44 +15,28 @@ export const finalCutProAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/final-cut-pro/main-final-cut-pro.webp",
         alt: "Final Cut Pro open with the Arctic Norway travel film",
-        credit: {
-          text: "Footage by anotherview, CC BY 3.0",
-          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-          license: "https://creativecommons.org/licenses/by/3.0/",
-        },
+        credit: works.fjords,
         width: 3200,
         height: 2000,
       },
       {
         src: "/store-preview/guides/final-cut-pro/color-final-cut-pro.webp",
         alt: "Final Cut Pro with its color tools beside a frozen waterfall",
-        credit: {
-          text: "Footage by anotherview, CC BY 3.0",
-          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-          license: "https://creativecommons.org/licenses/by/3.0/",
-        },
+        credit: works.fjords,
         width: 3200,
         height: 2000,
       },
       {
         src: "/store-preview/guides/final-cut-pro/captions-final-cut-pro.webp",
         alt: "Final Cut Pro with captions on a scene from Tears of Steel",
-        credit: {
-          text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
-          href: "https://mango.blender.org/",
-          license: "https://creativecommons.org/licenses/by/3.0/",
-        },
+        credit: works.tearsOfSteel,
         width: 3200,
         height: 2000,
       },
       {
         src: "/store-preview/guides/final-cut-pro/audio-final-cut-pro.webp",
         alt: "Final Cut Pro with the music track selected and its volume controls open",
-        credit: {
-          text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
-          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-          license: "https://creativecommons.org/licenses/by/3.0/",
-        },
+        credit: [works.fjords, works.macleod],
         width: 3200,
         height: 2000,
       },
@@ -62,7 +47,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       good: [
         "**Find a shot by describing it.** Apple says you can search for an action in the picture or a phrase in the dialogue on a Mac with Apple silicon. Apple lists Visual Search in U.S. English only.",
         "**Try another take in place.** Apple’s guide shows how to use Auditions to compare several shots in the same spot on the timeline.",
-        "**Get finished videos out quickly.** Final Cut Pro exported our five-minute film in 43 seconds. The next app, Kdenlive, took 99.",
+        "**Get finished videos out quickly.** A five-minute film took 43 seconds to export. The next fastest app, Kdenlive, took 99.",
         "**Buy the Mac app outright.** Apple still sells Final Cut Pro for Mac separately for $299.99 in the U.S.",
       ],
       bad: [
@@ -93,7 +78,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I move a shot without moving the music?",
-          a: "Yes. Apple's release notes say pressing the grave accent key while moving a shot in the primary storyline keeps connected clips in place.",
+          a: "Yes. Apple’s release notes say pressing the grave accent key while moving a shot in the primary storyline keeps connected clips in place.",
           sources: [
             [
               "Final Cut Pro release notes",
@@ -137,38 +122,22 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/main-kdenlive.webp",
           alt: "Kdenlive open with the Arctic Norway travel film",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.fjords,
         },
         {
           src: "/store-preview/guides/final-cut-pro/color-kdenlive.webp",
           alt: "Kdenlive with its color tools beside a frozen waterfall",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.fjords,
         },
         {
           src: "/store-preview/guides/final-cut-pro/captions-kdenlive.webp",
           alt: "Kdenlive with captions on a scene from Tears of Steel",
-          credit: {
-            text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
-            href: "https://mango.blender.org/",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.tearsOfSteel,
         },
         {
           src: "/store-preview/guides/final-cut-pro/vertical-kdenlive.webp",
           alt: "Kdenlive with a vertical film of Earth from orbit",
-          credit: {
-            text: "Footage by ESA, CC BY-SA 3.0 IGO",
-            href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
-            license: "https://creativecommons.org/licenses/by-sa/3.0/igo/",
-          },
+          credit: works.earth,
         },
       ],
       review: {
@@ -247,38 +216,23 @@ export const finalCutProAlternatives: AlternativesGuide = {
     filmcraft: {
       keepsWindow: true,
       intro:
-        "FilmCraft is a track-based editor its makers still call an alpha. Get installs the web edition, and our clip and pictures show FilmCraft 0.21.1 for Mac.",
+        "FilmCraft is a track-based editor its makers still call an alpha. Get installs the web edition. The clip and pictures here show FilmCraft 0.21.1 for Mac.",
       slides: [
         clipSlide(filmcraftDesktop),
         {
           src: "/store-preview/guides/final-cut-pro/color-filmcraft.webp",
           alt: "FilmCraft with its color tools beside a frozen waterfall",
-          caption: "FilmCraft for Mac.",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.fjords,
         },
         {
           src: "/store-preview/guides/final-cut-pro/captions-filmcraft.webp",
           alt: "FilmCraft with captions on a scene from Tears of Steel",
-          caption: "FilmCraft for Mac.",
-          credit: {
-            text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
-            href: "https://mango.blender.org/",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.tearsOfSteel,
         },
         {
           src: "/store-preview/guides/final-cut-pro/vertical-filmcraft.webp",
           alt: "FilmCraft with a vertical film of Earth from orbit",
-          caption: "FilmCraft for Mac.",
-          credit: {
-            text: "Footage by ESA, CC BY-SA 3.0 IGO",
-            href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
-            license: "https://creativecommons.org/licenses/by-sa/3.0/igo/",
-          },
+          credit: works.earth,
         },
       ],
       review: {
@@ -291,7 +245,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         bad: [
           "**Plan to rebuild part of the edit.** FilmCraft’s import code skips titles, separate audio clips, multicam clips and synced clips in FCPXML.",
           "**Check gradual slowdowns.** In our test, a clip set to slow gradually from 100% to 25% over eight seconds in FilmCraft 0.21.1’s web edition came out at normal speed, in the preview and in the exported MOV.",
-          "**Bring your captions.** FilmCraft’s documentation says speech recognition is off in 0.21.1. In our test, its web edition imported two captions and saved both in a new SRT file.",
+          "**Bring your captions.** FilmCraft’s documentation says speech recognition is off in 0.21.1. Its web edition can import an SRT file instead, and it saved both captions we brought in to a new one.",
         ],
         quotes: [
           {
@@ -316,7 +270,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will FilmCraft preserve a title I made in Final Cut Pro?",
-            a: "Plan to recreate it. FilmCraft’s FCPXML importer skips titles. When we used FilmCraft’s command-line tool to export and reopen its own FCPXML, the title was gone. Keep a finished movie for reference.",
+            a: "Plan to recreate it. FilmCraft’s FCPXML importer skips titles. The title was gone when FilmCraft’s command-line tool exported an edit as FCPXML and reopened it. Keep a finished movie for reference.",
             sources: [
               [
                 "FilmCraft’s XML importer",
@@ -358,38 +312,22 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/main-shotcut.webp",
           alt: "Shotcut open with the Arctic Norway travel film",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.fjords,
         },
         {
           src: "/store-preview/guides/final-cut-pro/color-shotcut.webp",
           alt: "Shotcut with its color tools beside a frozen waterfall",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.fjords,
         },
         {
           src: "/store-preview/guides/final-cut-pro/captions-shotcut.webp",
           alt: "Shotcut with captions on a scene from Tears of Steel",
-          credit: {
-            text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
-            href: "https://mango.blender.org/",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
+          credit: works.tearsOfSteel,
         },
         {
           src: "/store-preview/guides/final-cut-pro/vertical-shotcut.webp",
           alt: "Shotcut with a vertical film of Earth from orbit",
-          credit: {
-            text: "Footage by ESA, CC BY-SA 3.0 IGO",
-            href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
-            license: "https://creativecommons.org/licenses/by-sa/3.0/igo/",
-          },
+          credit: works.earth,
         },
       ],
       review: {
@@ -480,8 +418,8 @@ export const finalCutProAlternatives: AlternativesGuide = {
           app: "Shotcut",
           cells: [
             { status: "missing", text: "No importer in code" },
-            { status: "missing", text: "Sample file didn't open" },
-            "The one sample FCPXML file we tried didn’t open in Shotcut 26.11.15 on Linux. To change individual shots, plan to rebuild the edit.",
+            { status: "missing", text: "Sample file didn’t open" },
+            "Shotcut 26.11.15 on Linux didn’t open the one sample FCPXML file we tried. To change individual shots, plan to rebuild the edit.",
           ],
         },
       ],
@@ -494,32 +432,5 @@ export const finalCutProAlternatives: AlternativesGuide = {
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md#interchange",
     },
   },
-  credits: [
-    {
-      text: "“Aerial imagery of fjords and rivers in Arctic Norway” by anotherview",
-      href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-      license: "CC BY 3.0",
-    },
-    {
-      text: "Tears of Steel, (CC) Blender Foundation",
-      href: "https://mango.blender.org/",
-      license: "CC BY 3.0",
-    },
-    {
-      text: "“Alexander Gerst’s Earth timelapses (2017 reissue)” by the European Space Agency",
-      href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
-      license: "CC BY-SA 3.0 IGO",
-    },
-    {
-      text: "“Frost Waltz” by Kevin MacLeod",
-      href: "https://incompetech.com",
-      license: "CC BY 4.0",
-    },
-    {
-      text: "Scripts trimmed, color corrected and titled the clips for this comparison.",
-    },
-    {
-      text: "FilmCraft clip and pictures: FilmCraft for Mac.",
-    },
-  ],
+  credits: [works.fjords, works.tearsOfSteel, works.earth, works.macleod],
 };

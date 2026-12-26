@@ -1,5 +1,6 @@
 import { browserPerformance } from "../browser-performance";
 import type { AppGuide } from "../types";
+import { libraryOfCongress } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const brave: AppGuide = {
@@ -18,14 +19,7 @@ export const brave: AppGuide = {
     "A free, open-source browser that works like Chrome, with ad blocking",
   reason:
     "Brave blocks third-party ads from the start and takes Chrome extensions.",
-  slides: [
-    {
-      src: "/store-preview/guides/google-chrome/brave-tabs.webp",
-      alt: "Brave with five tabs down the left sidebar, showing an invented magazine called Larkhollow Journal with photos of a lake, a mountain peak and a coastal lighthouse",
-      width: 1440,
-      height: 900,
-    },
-  ],
+  slides: [],
   headline: "What can I keep from Chrome?",
   body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",
   result:
@@ -115,20 +109,9 @@ export const brave: AppGuide = {
     ],
   ],
   credits: [
+    libraryOfCongress("https://www.loc.gov/item/2011630340/"),
     {
-      text: "Pictures of Brave 1.101.68 and Google Chrome 159.0.8154.113 show an invented local magazine called Larkhollow Journal (larkhollow.localhost). Brave’s Shields panel shows 0 blocked because it is our own local test page, not a measure of how much Brave blocks.",
-    },
-    {
-      text: "Photo: Sunrise Over Moraine Lake by Andrew Svk, Unsplash License",
-      href: "https://unsplash.com/photos/00VPCxkLBbo",
-    },
-    {
-      text: "Photo: Matterhorn by Tingwei Zhang, Unsplash License, cropped",
-      href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
-    },
-    {
-      text: "Photo: Heceta Head Lighthouse, Carol M. Highsmith Archive, Library of Congress, cropped",
-      href: "https://www.loc.gov/item/2011630340/",
+      text: "Brave’s Shields panel shows 0 blocked because this is our own test page.",
     },
   ],
   stories: [
@@ -230,6 +213,17 @@ export const brave: AppGuide = {
         {
           text: [
             "**You can try a sidebar without giving up the top row for good.** Brave lets you switch back. Chrome offers both layouts too, so vertical tabs alone are a poor reason to move.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Brave",
+              src: "/store-preview/guides/google-chrome/brave-tabs.webp",
+              alt: "Brave with five tabs down the left sidebar, showing an invented magazine called Larkhollow Journal with photos of a lake, a mountain peak and a coastal lighthouse",
+              width: 1440,
+              height: 900,
+            },
           ],
         },
         {

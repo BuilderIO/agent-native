@@ -4,11 +4,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const notionAlternatives: AlternativesGuide = {
   slug: "notion",
-  credits: [
-    {
-      text: "AFFiNE board and page pictures: The launch plan is made up, and the catalogue plan including the suppliers and prices is made up.",
-    },
-  ],
   lead: "Notion can turn a list of deadlines into a board for your team or a calendar for you. Can **AppFlowy** or **AFFiNE** do the same if you want to keep your notes on your own computer?",
   overview:
     "AppFlowy and AFFiNE both let you start without an account and keep work on your own computer, but they divide Notion’s jobs differently. AppFlowy has tables, boards and calendars of its own; AFFiNE puts a whiteboard on the same page as the writing. In our tests, neither brought Notion pages over and back without damage. AppFlowy’s guide uses its cloud to import a whole workspace. Before you move a shared project, check who can edit it and what happens to the dates and layout.",
@@ -176,23 +171,12 @@ export const notionAlternatives: AlternativesGuide = {
           width: 1920,
           height: 959,
           alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
-          caption: "The launch plan is made up.",
-          credit: {
-            text: "Photo: Pablo Garcia Saldaña, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-          },
         },
         {
           src: "/store-preview/guides/notion/page-affine.webp",
           width: 1300,
           height: 959,
           alt: "A page called Spring catalogue plan in AFFiNE, with a checklist, a small price table and a photo of an old bus",
-          caption:
-            "We made up this catalogue plan, including the suppliers and prices.",
-          credit: {
-            text: "Photo: Pablo Garcia Saldaña, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-          },
         },
       ],
       review: {
@@ -203,7 +187,7 @@ export const notionAlternatives: AlternativesGuide = {
           "**Three people can share for free.** AFFiNE’s pricing page lists room for three people in a free cloud workspace.",
         ],
         bad: [
-          "**Our Notion pages lost their layout.** We used AFFiNE’s own Notion import, which it marks as experimental. Headings, bullet lists and quotes became plain text when we imported the pages. Our edits came back to Notion on all 22 pages, but none of the pages looked right.",
+          "**Expect to reformat pages in both apps.** AFFiNE’s experimental Notion import turned headings, bullet lists and quotes into plain text. All 22 pages kept our edits on the way back to Notion, but none looked right.",
           "**Its tables are simpler than Notion’s.** AFFiNE’s list of column types leaves out formulas and links between tables.",
           "**Keep a separate copy of important pages.** Clearing your browser’s data can erase work you’ve saved only there.",
           "**Check who can edit your pages.** AFFiNE’s cloud requires the Pro plan for permissions on individual pages.",
@@ -211,7 +195,7 @@ export const notionAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can AFFiNE import my Notion databases?",
-            a: "AFFiNE’s guide recommends exporting your databases from Notion as HTML. When we tried that with AFFiNE’s own Notion import, which it marks as experimental, the databases on all three of our pages that had one were missing. Our test Mac was offline, but the tables were in the file we imported. Try one project first, and keep the original in Notion.",
+            a: "AFFiNE’s guide recommends exporting your databases from Notion as HTML. The exported file contained the tables, but AFFiNE’s experimental import lost the databases on all three pages that contained one when we tried it offline on a Mac. Try one project first, and keep the original in Notion.",
             sources: [
               [
                 "AFFiNE’s guide",

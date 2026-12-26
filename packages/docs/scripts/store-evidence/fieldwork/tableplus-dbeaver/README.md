@@ -7,3 +7,7 @@ December 24, 2026 · We timed four jobs on the same MySQL 8.4.9 database: runnin
 | App       | Score    | Leaving out one round |
 | --------- | -------- | --------------------- |
 | TablePlus | 70.75, C | 70.36 to 71.16        |
+
+## Limit of this test
+
+We checked only once during a step.

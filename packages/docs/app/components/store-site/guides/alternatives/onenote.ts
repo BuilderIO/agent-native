@@ -4,11 +4,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
-  credits: [
-    {
-      text: "AFFiNE board and page pictures: The launch plan is made up, and the catalogue plan including the suppliers and prices is made up.",
-    },
-  ],
   lead: "OneNote keeps typed notes and pen marks side by side. When you move a notebook to **NoteCraft** or **AFFiNE**, will the underlines still sit beneath the right words?",
   overview:
     "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, so your pages stay readable without it. Pen marks can shift in the move, and we found no way back to an editable OneNote notebook. AFFiNE is a fresh start rather than a move: writing and whiteboard on one page, with no notebook structure to carry over. Either way, the originals stay in OneNote until a moved page checks out.",
@@ -123,13 +118,13 @@ export const onenoteAlternatives: AlternativesGuide = {
         intro:
           "**In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts.** They stay inside the app, not in files you can open.",
         good: [
-          "**You can bring in old notebooks.** On a Mac, NoteCraft’s import tool converted all five OneNote notebooks we tried. The tool reported missing pictures or files in two notebooks, so check the pages you rely on.",
+          "**You can bring in old notebooks.** NoteCraft’s Mac tool converted all five OneNote notebooks we tried. It warned of missing pictures or files in two, so check the pages you rely on.",
           "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures.",
           "**You choose where to keep each notebook.** In NoteCraft’s own desktop app, you can keep the folder on one computer or sync it through Dropbox or iCloud. You don’t need a NoteCraft account.",
         ],
         bad: [
-          "**Handwriting can land in the wrong place.** In the notebook we opened in the Mac app, underlines and highlights sat about two lines above their words on both pages we checked.",
-          "**The File menu stopped working in one version.** In our Desktop test with NoteCraft 0.0.34, opening File stopped the app from responding. The menu worked in web version 0.0.42. We couldn’t export a notebook from that Desktop version either. NoteCraft’s own desktop app saves pages as files.",
+          "**Handwriting can land in the wrong place.** In the Mac app, underlines and highlights sat about two lines above their words on both pages we checked in one imported notebook.",
+          "**Choose NoteCraft’s own desktop app if you need your pages as files.** In Agent-Native Desktop, NoteCraft 0.0.34 froze when we opened File and wouldn’t export a notebook. The File menu worked in web version 0.0.42.",
           "**Keep a backup.** NoteCraft’s makers call it an early version. If you share a notebook, take turns editing because NoteCraft can’t merge changes.",
           "**Keep the OneNote originals.** We found a way to import OneNote sections, but no way to send an editable notebook back.",
         ],
@@ -206,23 +201,12 @@ export const onenoteAlternatives: AlternativesGuide = {
           width: 1920,
           height: 959,
           alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
-          caption: "The launch plan is made up.",
-          credit: {
-            text: "Photo: Pablo Garcia Saldaña, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-          },
         },
         {
           src: "/store-preview/guides/notion/page-affine.webp",
           width: 1300,
           height: 959,
           alt: "A page called Spring catalogue plan in AFFiNE, with a checklist, a small price table and a photo of an old bus",
-          caption:
-            "We made up this catalogue plan, including the suppliers and prices.",
-          credit: {
-            text: "Photo: Pablo Garcia Saldaña, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-          },
         },
       ],
       review: {

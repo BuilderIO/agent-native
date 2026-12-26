@@ -6,13 +6,6 @@ export const abletonLiveAlternatives: AlternativesGuide = {
   slug: "ableton-live",
   credits: [
     {
-      text: "Helio picture: This short tune comes with Helio.",
-    },
-    {
-      text: "Picture: Ableton",
-      href: "https://www.ableton.com/en/press/",
-    },
-    {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
     },
   ],
@@ -86,7 +79,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         },
         {
           q: "Does Ableton offer Live for Linux?",
-          a: "**Ableton offers Live for Mac and Windows.** One musician who tried running it on Linux through Wine gave up before finishing a piece.",
+          a: "**No, only for Mac and Windows.** One musician who tried running it on Linux through Wine gave up before finishing a piece.",
           sources: [
             [
               "One musician’s experience with Wine",
@@ -170,7 +163,6 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/ableton-live/helio-main.webp",
           alt: "Four parts in different colors in Helio’s note editor, with A Dorian and A Ionian named along the top",
-          caption: "This short tune comes with Helio.",
         },
         {
           src: "/store-preview/guides/ableton-live/helio-versions.webp",
@@ -266,7 +258,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "Not confirmed" },
             { status: "partial", text: "MIDI for parts to rewrite" },
-            "We haven’t confirmed whether Helio can open a Live Set. A synth part to rewrite travels as exported MIDI; a sound to keep travels as audio exported from Live.",
+            "We haven’t confirmed whether Helio can open a Live Set. Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio for use in an app such as openDAW.",
           ],
         },
       ],

@@ -23,7 +23,7 @@ export const comfyui: AppGuide = {
     {
       src: "/store-preview/apps/comfyui-butterfly-2.webp",
       alt: "ComfyUI’s resize step beside the smaller butterfly photo",
-      caption: "Starter resize workflow; no AI model is used here.",
+      caption: "No AI model used.",
       width: 2880,
       height: 1800,
     },
@@ -92,12 +92,8 @@ export const comfyui: AppGuide = {
     ],
   ],
   credits: [
-    {
-      text: "Pictures: No AI model is used here.",
-    },
-    {
-      text: "Midjourney pictures: Chikorita made the panorama and the cub with an older version, Midjourney 4.",
-    },
+    { text: "ComfyUI pictures: no AI model used." },
+    { text: "Midjourney pictures: made with an older version." },
   ],
   original: "midjourney",
   studies: {},
@@ -118,7 +114,7 @@ export const comfyui: AppGuide = {
               label: "ComfyUI",
               detail: "0.49.0",
               src: "/store-preview/apps/comfyui-butterfly.webp",
-              alt: "Three connected boxes in ComfyUI that open a butterfly photo, resize it to 960 by 640 and show the result",
+              alt: "Three connected boxes in ComfyUI that open a butterfly photo, resize it, and show the result",
               width: 2880,
               height: 1800,
             },

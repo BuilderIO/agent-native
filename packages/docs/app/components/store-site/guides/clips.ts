@@ -15,7 +15,6 @@ export const excalidrawPlan: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A launch plan in Excalidraw. The Build box is dragged to the right and back, and its arrows stay attached.",
-  caption: "The launch plan is made up.",
 };
 
 export const squooshColors: StudyClip = {
@@ -24,8 +23,7 @@ export const squooshColors: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A butterfly on green and pink leaves in Squoosh. The comparison line moves left to show the photo in eight colors, then right to show the original, and back to the middle.",
-  caption:
-    "We cut the right side to eight colors on purpose. This isn’t Squoosh’s usual quality.",
+  caption: "The right side is set to eight colors on purpose.",
 };
 
 export const wordcraftReport: StudyClip = {
@@ -43,15 +41,14 @@ export const lightcraftNightfall: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A white lighthouse, a wooden house and a windswept tree by the sea in LightCraft. A gradient moves down the photo and darkens it from the sky to the fence, then moves back up.",
-  caption: "This is LightCraft’s web edition.",
 };
 
 export const effectcraftIntro: StudyClip = {
-  src: "/store-preview/apps/effectcraft-clip.mp4?v=a502d90cad",
-  poster: "/store-preview/apps/effectcraft-clip.webp?v=47755f5771",
+  src: "/store-preview/apps/effectcraft-clip.mp4?v=da61dd9737",
+  poster: "/store-preview/apps/effectcraft-clip.webp?v=08a1c73cd4",
   width: 1280,
   height: 800,
-  alt: "EffectCraft with its own intro title. Dragging the playhead back shows the letters and rings still coming in, then dragging it forward brings back the finished title.",
+  alt: "EffectCraft with its own intro title. Dragging the playhead forward brings in the letters, rings and tagline, then dragging it back shows them still coming in.",
 };
 
 export const hyperframesFilm: StudyClip = {
@@ -86,8 +83,6 @@ export const figcraftResize: StudyClip = {
   width: 1280,
   height: 800,
   alt: "FigCraft with a dark red page called Red hour and a painting of a red evening sky over a river. The pointer drags the corner of the painting until it sits behind the headline, then drags it back.",
-  caption:
-    "Pull one corner and the painting grows behind the headline in FigCraft.",
 };
 
 export const graphvizEdit: StudyClip = {
@@ -105,7 +100,6 @@ export const graphvizLayout: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up list of ferry routes in Graphviz Online. Choosing circo in the Engine menu redraws the map with Harbor in the middle and the other stops around it. The map is moved and put back, then dot brings back the first layout.",
-  caption: "One menu redraws the same list with Harbor in the middle.",
 };
 
 export const kdenlivePlay: StudyClip = {
@@ -114,7 +108,6 @@ export const kdenlivePlay: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Kdenlive on a Mac with a sunset clip and a lighthouse clip on two video tracks. The playhead runs along the timeline while the lighthouse beam turns in the preview, stops, then goes back to where it started.",
-  caption: "The two harbor clips are made up.",
 };
 
 export const filmcraftDesktop: StudyClip = {
@@ -124,7 +117,6 @@ export const filmcraftDesktop: StudyClip = {
   width: 1280,
   height: 800,
   alt: "FilmCraft 0.21.1 for Mac with its built-in Demo Project. Dragging the playhead moves the preview from an ocean sunset to an aurora, then back to the sunset.",
-  caption: "FilmCraft for Mac.",
 };
 
 export const stackeditNotes: StudyClip = {
@@ -214,8 +206,6 @@ export const openslideDeck: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Open Slide with a made-up Product Launch Brief deck. Clicking slide two opens the traction slide, then clicking slide one returns to the cover.",
-  caption:
-    "Agent-Native version of Open Slide. The deck and its numbers are made up.",
 };
 
 export const memosExplore: StudyClip = {
@@ -232,7 +222,6 @@ export const openpencilCard: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up Weekend ferry card in OpenPencil. The orange Boarding badge turns blue and undoes back to orange, then the badge and its label are dragged to the right and back.",
-  caption: "The card is made up.",
 };
 
 export const markmapTree: StudyClip = {
@@ -259,7 +248,6 @@ export const pdfcraftRotate: StudyClip = {
   width: 1280,
   height: 800,
   alt: "PdfCraft’s Organize pages view with a made-up three-page PDF. Clicking the rotate button under page two turns it clockwise through four quarter turns back to upright.",
-  caption: "PdfCraft web edition with a made-up three-page PDF.",
 };
 
 export const pdfcraftPageJump: StudyClip = {
@@ -277,7 +265,6 @@ export const gridcraftEdit: StudyClip = {
   width: 1280,
   height: 800,
   alt: "GridCraft web edition with a made-up monthly visits and sales table. Cell B2 changes from 120 to 165, then changes back to 120.",
-  caption: "GridCraft web edition with a made-up table.",
 };
 
 export const gridcraftFill: StudyClip = {
@@ -289,6 +276,24 @@ export const gridcraftFill: StudyClip = {
   alt: "GridCraft’s web edition with a made-up Month and Trips table. Cells A1 and B1 are selected, and choosing yellow under Fill Color highlights the header row. Choosing No Fill then clears it.",
 };
 
+export const gridcraftPivot: StudyClip = {
+  src: "/store-preview/guides/gridcraft/pivot-gridcraft-clip.mp4?v=c76c73ea4d",
+  poster:
+    "/store-preview/guides/gridcraft/pivot-gridcraft-clip.webp?v=abe1487cd2",
+  width: 1280,
+  height: 800,
+  alt: "A PivotTable in GridCraft’s web edition with made-up sales for four regions. Moving Month from Rows to Columns turns the long list into a small table with one column per month, then Month moves back.",
+};
+
+export const gridcraftFormula: StudyClip = {
+  src: "/store-preview/guides/gridcraft/formula-gridcraft-clip.mp4?v=8a8afd5d53",
+  poster:
+    "/store-preview/guides/gridcraft/formula-gridcraft-clip.webp?v=53a1cef33a",
+  width: 1280,
+  height: 800,
+  alt: "A made-up equipment list in GridCraft’s web edition. Changing the Item ID from EQ-101 to EQ-102 updates the XLOOKUP price from 129 to 179, the price cell opens to show the formula, then EQ-101 returns.",
+};
+
 export const superProductivityPriority: StudyClip = {
   src: "/store-preview/guides/super-productivity/super-productivity-priority-clip.mp4?v=970af3d388",
   poster:
@@ -296,7 +301,6 @@ export const superProductivityPriority: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Three made-up tasks in Super Productivity’s Today view. Opening the detail panel for Draft field report sets its priority to High, then sets it back to None and closes the panel.",
-  caption: "The tasks are made up.",
 };
 
 export const syncthingFolder: StudyClip = {
@@ -304,7 +308,7 @@ export const syncthingFolder: StudyClip = {
   poster: "/store-preview/apps/syncthing-clip.webp?v=dd578f4b04",
   width: 1280,
   height: 800,
-  alt: "Syncthing 2.2.0 on Studio Mac with no folders yet. Adding a made-up Harbor notes folder at /tmp/harbor-notes shows the new folder card, expands its details, then removes it to return to the start.",
+  alt: "In Syncthing 2.2.0 on a Mac, a sample folder called Harbor notes appears, opens to show its details, then is removed from Syncthing.",
 };
 
 export const drawdbEdit: StudyClip = {
@@ -329,7 +333,16 @@ export const soundcraftZoom: StudyClip = {
     "/store-preview/guides/audition/soundcraft-zoom-clip.webp?v=3f62a2b33e",
   width: 1280,
   height: 800,
-  alt: "SoundCraft 0.21.0 with the Midnight Groove session and a made-up harbor-arpeggio.wav track. Zooming in around 0:10.41 on the timeline shows the new track’s sound as a smooth wave, then zooming back out returns to the wider view.",
+  alt: "SoundCraft with the Midnight Groove session and a made-up harbor arpeggio track. Zooming in on the timeline shows the new track’s sound as a smooth wave, then zooming back out returns to the wider view.",
+};
+
+export const soundcraftMixer: StudyClip = {
+  src: "/store-preview/guides/audition/soundcraft-mixer-clip.mp4?v=bbe45c7db9",
+  poster:
+    "/store-preview/guides/audition/soundcraft-mixer-clip.webp?v=201c73252b",
+  width: 1280,
+  height: 800,
+  alt: "The mixer in SoundCraft’s web edition with ten channels. In the Maximizer on the master channel, the threshold is dragged from 0 down to −17 dB, then back to 0.",
 };
 
 export const figcraftRadius: StudyClip = {
@@ -338,7 +351,7 @@ export const figcraftRadius: StudyClip = {
     "/store-preview/guides/figcraft/figcraft-radius-clip.webp?v=7f0cc8e578",
   width: 1280,
   height: 800,
-  alt: "A 300 by 220 rectangle selected in FigCraft. Setting Corner radius to 28 rounds all four corners, then setting it back to 0 restores sharp corners.",
+  alt: "A rectangle in FigCraft changes from sharp corners to rounded corners and back again as the corner radius changes.",
 };
 
 export const lightcraftExposure: StudyClip = {
@@ -389,7 +402,6 @@ export const ghosttySplit: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Ghostty with a list of harbor files and three passing checks. The window splits in two, with a fresh prompt on the right. Then the right side closes.",
-  caption: "The harbor project is made up.",
 };
 
 export const musescorePlay: StudyClip = {
@@ -398,7 +410,6 @@ export const musescorePlay: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A piano score called Harbor Prelude Study in MuseScore Studio. A blue line moves through the first bars as it plays, then playback goes back to the start.",
-  caption: "The piano study is made up.",
 };
 
 export const zedEdit: StudyClip = {
@@ -407,7 +418,6 @@ export const zedEdit: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A TypeScript file about a harbor open in Zed, with the project files on the right. A short phrase is typed at the end of line two, then undone.",
-  caption: "The harbor project is made up.",
 };
 
 export const t3Compose: StudyClip = {
@@ -416,7 +426,6 @@ export const t3Compose: StudyClip = {
   width: 1280,
   height: 800,
   alt: "T3 Code’s New chat screen, with app cards below the message box. One line about sailing on Saturday is typed, then cleared without being sent.",
-  caption: "The message is made up.",
 };
 
 export const audacityPlay: StudyClip = {
@@ -425,7 +434,6 @@ export const audacityPlay: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A track of short made-up tones in Audacity. The playhead moves across the zoomed waveform while the level meter rises, then playback stops and returns to the start.",
-  caption: "The recording is made up.",
 };
 
 export const braveScroll: StudyClip = {
@@ -434,7 +442,6 @@ export const braveScroll: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up Harbor picnic notes page in Brave. The page scrolls down past colored cards, pauses, then scrolls back to the top.",
-  caption: "The Harbor picnic page is made up.",
 };
 
 export const zenScroll: StudyClip = {
@@ -443,7 +450,6 @@ export const zenScroll: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up Harbor Home page in Zen, with the tabs in a sidebar on the left. The page scrolls down through numbered notes, pauses, then returns to the top.",
-  caption: "The Harbor Home page is made up.",
 };
 
 export const notecraftDrag: StudyClip = {
@@ -452,7 +458,6 @@ export const notecraftDrag: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A Heceta Head note in NoteCraft, with a lighthouse photo below one line of text. The photo is dragged down and to the right, then back to where it started.",
-  caption: "The note is made up.",
 };
 
 export const designcraftMagazine: StudyClip = {
@@ -461,7 +466,6 @@ export const designcraftMagazine: StudyClip = {
   width: 1280,
   height: 800,
   alt: "The cover of a sample magazine in DesignCraft. Opening the Pages panel switches to a two-page article spread, then returns to the cover.",
-  caption: "The magazine is DesignCraft’s own sample.",
 };
 
 export const opendawPlay: StudyClip = {
@@ -470,7 +474,6 @@ export const opendawPlay: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up eight-note hi-hat pattern in openDAW Studio. Pressing play moves the playhead across the timeline and piano roll while the level meter rises, then playback stops and rewinds to bar one.",
-  caption: "The pattern is made up.",
 };
 
 export const plannotatorComment: StudyClip = {
@@ -479,7 +482,6 @@ export const plannotatorComment: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up Harbor ferry rollout plan in Plannotator. Selecting a phrase adds a comment card in the Annotations panel on the right, then the annotation is deleted.",
-  caption: "The plan is made up.",
 };
 
 export const opencutTimeline: StudyClip = {
@@ -488,7 +490,6 @@ export const opencutTimeline: StudyClip = {
   width: 1280,
   height: 800,
   alt: "OpenCut Classic with three color-card clips in Assets. Dragging an amber clip and a text overlay onto the timeline plays them together, then deleting the clips restores the empty timeline.",
-  caption: "The color cards are made up.",
 };
 
 export const affineBoard: StudyClip = {
@@ -497,7 +498,6 @@ export const affineBoard: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A local Harbor Ferry Ops page in AFFiNE with a three-card Kanban board. Dragging a card from No Status to Todo updates both column counts and adds a Todo badge, then Undo moves it back.",
-  caption: "The workspace is made up.",
 };
 
 export const materialcraftAtomic: StudyClip = {
@@ -506,7 +506,6 @@ export const materialcraftAtomic: StudyClip = {
   width: 1280,
   height: 800,
   alt: "The built-in Atomic node graph in MaterialCraft with the 3D Rounded cube and 2D preview open. Dragging in the 3D view rotates the shaded cube, then dragging back restores the starting angle.",
-  caption: "This is MaterialCraft’s own Atomic sample.",
 };
 
 export const mermaidTickets: StudyClip = {
@@ -515,7 +514,6 @@ export const mermaidTickets: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up support-ticket flowchart in Mermaid Live Editor. Typing three lines adds a yellow Ship fix box and Post reply box at the bottom, then Undo removes them back to the start.",
-  caption: "The support process is made up.",
 };
 
 export const storybookThemes: StudyClip = {
@@ -524,7 +522,6 @@ export const storybookThemes: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up PromoCard component in Storybook. Switching the theme control from Sunset to Ocean shifts the card from orange to blue, then clicking Sunset returns it to the start.",
-  caption: "The card is made up.",
 };
 
 export const marimoGarden: StudyClip = {
@@ -533,7 +530,6 @@ export const marimoGarden: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up balcony-garden bar chart in marimo. Dragging the sunshine slider from 20 to 47 grows all five plant bars live, then dragging back to 20 restores the starting heights.",
-  caption: "The garden numbers are made up.",
 };
 
 export const pixeloramaHeart: StudyClip = {
@@ -550,7 +546,6 @@ export const cadcraftMenu: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Three circles on a CADCraft grid with Tool Sets, Layers and Properties open. The pointer opens the File menu, moves down to Save, then clicks File again to close the menu without saving.",
-  caption: "The drawing is made up.",
 };
 
 export const freecadBracket: StudyClip = {
@@ -559,7 +554,6 @@ export const freecadBracket: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A gray bracket with two holes in FreeCAD. The view turns from an angle to straight above, then back.",
-  caption: "The bracket is made up.",
 };
 
 export const onlyofficeSchedule: StudyClip = {
@@ -568,8 +562,6 @@ export const onlyofficeSchedule: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up ferry schedule in ONLYOFFICE’s spreadsheet editor. Changing the bikes left from 6 to 10 updates the total from 23 to 27, then undo restores both.",
-  caption:
-    "The same download has a spreadsheet editor. The schedule is made up.",
 };
 
 export const appflowyCrew: StudyClip = {
@@ -578,7 +570,6 @@ export const appflowyCrew: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up Harbor Crew checklist in AppFlowy. “Check bikes on MV Alder” is checked off, then unchecked.",
-  caption: "The checklist is made up.",
 };
 
 export const dbeaverFerries: StudyClip = {
@@ -587,5 +578,13 @@ export const dbeaverFerries: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back.",
-  caption: "The ferry table is made up. The recording is sped up.",
+};
+
+export const svgeditCampground: StudyClip = {
+  src: "/store-preview/guides/illustrator/campground-selection-svgedit-clip.mp4?v=5a2956816e",
+  poster:
+    "/store-preview/guides/illustrator/campground-selection-svgedit-clip.webp?v=f8f1fb9145",
+  width: 1280,
+  height: 800,
+  alt: "A made-up campsite drawing in SVG-Edit 7.5.0. The large green tent is selected and moves right, toward the lake, then back to its place.",
 };

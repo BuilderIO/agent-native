@@ -4,11 +4,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
-  credits: [
-    {
-      text: "drawDB pictures: We made up the botanic garden and flights databases. The clip of the hosts table shows drawDB’s own sample.",
-    },
-  ],
   lead: "If you design databases in **dbdiagram.io**, can you keep what you have? **drawDB** lets you keep typing the text format you know, and **ChartDB** starts from your SQL.",
   overview:
     "drawDB redraws the diagram as you type DBML, the format dbdiagram.io uses, and lets you save a picture without signing in. ChartDB can start from SQL or a live database and writes SQL again, without an account. The risk in switching is losing a key or relationship you depend on, and a moved copy needs checking against the original DBML. Several people editing one diagram is where dbdiagram.io differs: a Personal Pro subscriber can invite up to four free editors to a diagram.",
@@ -50,7 +45,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Check column defaults and indexes after moving a DBML file.** In a sample DBML file, the drawDB edition installed by Agent-Native dropped an empty-string default on a text column while keeping a nonempty one. In two drawDB exports an index also still referred to a renamed column’s old name. Table and column notes survive in drawDB’s DBML export; areas and sticky notes do not.",
+    body: "**Check column defaults and indexes after moving a DBML file.** The drawDB edition Get installs kept a default containing text in our sample but dropped an empty string used as a default. After a rename, two drawDB exports still used the old column name in an index. drawDB’s DBML export code includes table and column notes but leaves out areas and sticky notes.",
     evidence: {
       label: "How we check file compatibility",
       href: "/oss-benchmarks/methodology/#scoring",
@@ -134,14 +129,12 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/apps/drawdb-clip.webp",
           alt: "Eleven linked tables of a made-up botanic garden database in drawDB, with a list of the tables on the left and the diagram on the right",
-          caption: "The database is made up.",
           width: 1280,
           height: 800,
         },
         {
           src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",
           alt: "A made-up flights database in drawDB as DBML text beside the diagram, with a crew_members table typed at the bottom",
-          caption: "The database is made up.",
           width: 2880,
           height: 1800,
         },
@@ -200,7 +193,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           },
           {
             q: "How well does drawDB handle large diagrams?",
-            a: "**Large table lists can get cluttered, though layout options help.** Try a layered layout and hide the link names in the View menu. To focus on part of a database, gather related tables into a subject area and hide the area as a whole.",
+            a: "**Large table lists can get cluttered, though layout options help.** Try a layered layout and hide the link names in the View menu. To focus on part of a database, gather related tables into a subject area and hide the area as a whole. In our test with 2,000 tables, its page stopped reacting for about 24 seconds after a reload.",
             sources: [
               ["drawDB", "https://www.drawdb.app/"],
               [

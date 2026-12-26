@@ -219,10 +219,20 @@
     "note": "The open-source 3D modeling app is free.",
     "url": "https://www.freecad.org/downloads.php"
   },
+  "Gemini": {
+    "label": "Free tier",
+    "note": "You can use Gemini without a paid plan, within limits. Paid Google AI plans raise them.",
+    "url": "https://support.google.com/gemini/answer/16275805"
+  },
   "Ghostty": {
     "label": "Free",
     "note": "The desktop terminal is free under the MIT license.",
     "url": "https://github.com/ghostty-org/ghostty"
+  },
+  "GIMP": {
+    "label": "Free",
+    "note": "GIMP is free and open source under the GPL. There is no subscription.",
+    "url": "https://github.com/GNOME/gimp/blob/master/desktop/org.gimp.GIMP.appdata.xml.in.in.in"
   },
   "Gmail": {
     "label": "Free",
@@ -244,6 +254,11 @@
     "note": "Personal Google Docs is free with a Google Account. Paid Google Workspace plans add business features.",
     "url": "https://workspace.google.com/products/docs/"
   },
+  "Google Drive": {
+    "label": "Free tier",
+    "note": "Free with 15 GB of storage, shared with Gmail and Google Photos.",
+    "url": "https://one.google.com/about/plans"
+  },
   "Google Photos": {
     "label": "Free tier",
     "note": "A Google Account includes 15 GB shared across Photos, Drive and Gmail.",
@@ -253,6 +268,11 @@
     "label": "Free",
     "note": "Personal Google Sheets is free with a Google Account. Paid Google Workspace plans add business features.",
     "url": "https://workspace.google.com/products/sheets/"
+  },
+  "Google Slides": {
+    "label": "Free",
+    "note": "Personal Google Slides is free with a Google Account. Paid Google Workspace plans add business features.",
+    "url": "https://workspace.google.com/products/slides/"
   },
   "Graphviz Online": {
     "label": "Free",
@@ -283,6 +303,11 @@
     "label": "Free",
     "note": "Free self-hosted edition. You supply the server, storage and backups.",
     "url": "https://github.com/immich-app/immich"
+  },
+  "Inkscape": {
+    "label": "Free",
+    "note": "Inkscape is free and open source.",
+    "url": "https://github.com/inkscape/inkscape/blob/master/README.md"
   },
   "InvokeAI": {
     "label": "Free",
@@ -649,6 +674,11 @@
     "note": "Zen Browser is free and open source.",
     "url": "https://zen-browser.app/"
   },
+  "Firefox": {
+    "label": "Free",
+    "note": "Mozilla offers the Firefox browser at no charge.",
+    "url": "https://www.firefox.com/en-US/"
+  },
   "dbdiagram.io": {
     "label": "Free tier",
     "note": "The Free plan includes up to 10 diagrams, which can be private. You need a paid plan to invite other people to edit your diagrams.",
@@ -733,6 +763,11 @@
     "label": "Free",
     "note": "Free to download for Mac, Windows and Linux. No plan and no account. Optional AI models download free from the app preferences.",
     "url": "https://www.darktable.org/install/"
+  },
+  "RawTherapee": {
+    "label": "Free",
+    "note": "Free software under the GNU General Public License version 3, for Mac, Windows and Linux.",
+    "url": "https://raw.githubusercontent.com/rawtherapee/RawTherapee/dev/README.md"
   },
   "Umami": {
     "label": "Free",

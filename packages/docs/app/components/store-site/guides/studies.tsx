@@ -93,7 +93,7 @@ function turns(blocks: StoryStudy["blocks"]) {
 function StorySection({ study }: { study: StoryStudy }) {
   const rows = turns(study.blocks);
   const credit = study.credit && (
-    <p className={"m-0 text-[var(--b-text-secondary)] " + creditText}>
+    <p className={"m-0 " + creditText}>
       <InlineText parts={study.credit} />
     </p>
   );
@@ -201,9 +201,11 @@ function ImageSection({ study }: { study: ImageStudy }) {
         {study.images.length > 0 && (
           <ImageRow beside images={study.images} pairs={study.pairs} />
         )}
-        <p className={"m-0 text-[var(--b-text-secondary)] " + creditText}>
-          <InlineText parts={study.credit} />
-        </p>
+        {study.credit && (
+          <p className={"m-0 " + creditText}>
+            <InlineText parts={study.credit} />
+          </p>
+        )}
         {study.clip && <ClipFigure clip={study.clip} />}
       </div>
     </section>

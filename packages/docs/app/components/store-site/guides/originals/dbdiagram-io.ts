@@ -27,7 +27,6 @@ export const dbdiagramIo: OriginalGuide = {
           height: 900,
         },
       ],
-      credit: ["Our own example with an invented books table."],
     },
   ],
 };

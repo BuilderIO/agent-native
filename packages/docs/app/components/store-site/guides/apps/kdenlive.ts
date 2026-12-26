@@ -1,5 +1,6 @@
 import { clipSlide, kdenlivePlay } from "../clips";
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const kdenlive: AppGuide = {
@@ -28,40 +29,28 @@ export const kdenlive: AppGuide = {
     {
       src: "/store-preview/guides/premiere-pro/color-kdenlive.webp",
       alt: "Kdenlive with its color tools beside a frozen waterfall",
-      credit: {
-        text: "Footage by anotherview, CC BY 3.0",
-        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: works.fjords,
       width: 3200,
       height: 2000,
     },
     {
       src: "/store-preview/guides/premiere-pro/captions-kdenlive.webp",
       alt: "Kdenlive with captions on a scene from Tears of Steel",
-      credit: {
-        text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
-        href: "https://mango.blender.org/",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: works.tearsOfSteel,
       width: 3200,
       height: 2000,
     },
     {
       src: "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
       alt: "Kdenlive with its audio mixer open",
-      credit: {
-        text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
-        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
+      credit: [works.fjords, works.macleod],
       width: 3200,
       height: 2000,
     },
   ],
   verdict: {
     intro:
-      "**Kdenlive brings editing, color and sound together without a subscription.** Passing an editable timeline back to Premiere is risky. None of the 12 timelines we exchanged through OpenTimelineIO came back intact.",
+      "**Kdenlive brings editing, color and sound together without a subscription.** Passing an editable timeline back to Premiere is risky: none of the 12 we exchanged through OpenTimelineIO came back intact.",
     good: [
       "**It covers the whole edit.** Kdenlive’s manual takes you through trimming, switching between cameras, balancing color, adding captions and mixing sound, all in one free app. Nothing waits behind a paid version.",
       "**You can change computers and keep going.** Kdenlive runs on Windows, Mac and Linux. Premiere Pro doesn’t run on Linux, and Final Cut Pro only runs on Apple devices.",
@@ -69,14 +58,14 @@ export const kdenlive: AppGuide = {
     ],
     bad: [
       "**Keep your own backup.** Some editors report crashes or choppy previews when they add effects. The manual says Kdenlive keeps older copies of your project, but keep one of your own somewhere else too.",
-      "**It’s a poor fit for shared projects.** On Mac, Kdenlive 26.12.0 can’t open a Premiere Pro project directly. When FilmCraft’s command-line tool opened one timeline we exported from Kdenlive as OpenTimelineIO, the titles were empty and Kdenlive had left out the color adjustments.",
+      "**It’s a poor fit for shared projects.** On a Mac, Kdenlive 26.12.0 can’t open a Premiere Pro project directly. Its own timelines can lose work in other editors too. One OpenTimelineIO export opened in FilmCraft’s command-line tool with empty titles, and Kdenlive had left out the color adjustments.",
       "**Two of its cleverest tools need setting up.** Before Kdenlive can turn speech into captions or cut a person out of a shot, its manual has you install Python, a free programming tool, and then download more on top. It gives no Python steps for the Mac.",
     ],
   },
   headline: "How does Kdenlive feel next to Premiere Pro?",
   body: "**Like Premiere Pro, Kdenlive has separate workspaces for different jobs.** You can move from sorting footage to cutting, mixing sound and grading color within the same project.",
   result:
-    "Kdenlive’s manual covers the tools you reach for all day: ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences. It says you can switch cameras while the footage plays, by clicking a picture or pressing a number. We’ve looked at finished short films in Kdenlive on a Mac, but we haven’t spent long days editing in it.",
+    "Kdenlive’s manual covers the tools you reach for all day: ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences. It says you can switch cameras while the footage plays, by clicking a picture or pressing a number. We haven’t spent long days editing in it. We’ve opened finished short films and moved individual cuts in Kdenlive on a Mac.",
   snag: "Older tutorials can send you to the wrong place, because Kdenlive reorganized its menus in December 2025. Look for one made since then. If you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first.",
   comparison: "Features",
   tradeoff:
@@ -85,7 +74,7 @@ export const kdenlive: AppGuide = {
     prproj:
       "Kdenlive 26.12.0 on Mac doesn’t support opening Premiere Pro project files (.prproj) directly.",
     exchange:
-      "None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong when Kdenlive opened them, and the other three only failed back in Premiere, where their shots were smaller. Check a short sequence before moving a whole project.",
+      "None of the 12 timelines we exported from Premiere survived a small edit in Kdenlive intact. Nine already looked wrong when Kdenlive opened them, and the other three came back to Premiere with smaller shots. Check a short sequence before moving a whole project.",
     multicam:
       "Kdenlive’s manual shows how to switch cameras during playback. We didn’t try switching angles.",
     nest: "Kdenlive’s manual shows how to use one sequence as a clip inside another.",
@@ -126,14 +115,14 @@ export const kdenlive: AppGuide = {
           app: "Premiere timelines exported as OpenTimelineIO",
           cells: [
             { status: "missing", text: "0 of 12 intact" },
-            "None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong on open; the other three failed back in Premiere, where their shots were smaller.",
+            "Nine opened with a missing title, a missing fade or a picture at the wrong size or place. The other three came back to Premiere with smaller shots after a small edit in Kdenlive.",
           ],
         },
         {
           app: "Kdenlive edit as OpenTimelineIO, opened in FilmCraft",
           cells: [
             { status: "partial", text: "Titles and color lost" },
-            "We tried one short film with FilmCraft’s command-line tool. The clips and music were in place and three transitions became crossfades. The titles were empty, and Kdenlive had left out the color adjustments.",
+            "In the one short film we tried with FilmCraft’s command-line tool, the clips and music were in place and three transitions became crossfades. The titles were empty, and Kdenlive had left out the color adjustments.",
           ],
         },
       ],
@@ -225,18 +214,11 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "What doesn’t: The first time takes patience. The manual calls for Python and a speech model. The manual has Python steps for Windows and Linux, but none for the Mac. Premiere Pro transcribed our clip, though we had to correct some words.",
+            "What doesn’t: The first time takes patience. You need Python and a speech model, and the manual has Python steps for Windows and Linux but none for the Mac. Premiere Pro transcribed our clip, though we had to correct some words.",
           ],
         },
       ],
-      credit: [
-        "Footage: ",
-        {
-          text: "Tears of Steel",
-          href: "https://mango.blender.org/",
-        },
-        ", (CC) Blender Foundation, CC BY 3.0.",
-      ],
+      credit: [...creditParts([works.tearsOfSteel])],
     },
     {
       kind: "story",
@@ -270,19 +252,7 @@ export const kdenlive: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Footage: ",
-        {
-          text: "Aerial imagery of fjords and rivers in Arctic Norway",
-          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        },
-        " by anotherview, CC BY 3.0. Music: ",
-        {
-          text: "Frost Waltz",
-          href: "https://incompetech.com/music/royalty-free/licenses/",
-        },
-        " by Kevin MacLeod, CC BY 4.0.",
-      ],
+      credit: [...creditParts([works.fjords, works.macleod])],
     },
     {
       kind: "story",
@@ -301,7 +271,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "The catch is the setup. Like captions, it needs Python and an extra download first, and the manual has no Python steps for the Mac. In Premiere Pro we outlined a person on one frame. We didn’t test tracking through the shot.",
+            "The catch is the setup. Like captions, it needs Python and an extra download first, and the manual has no Python steps for the Mac. Premiere Pro could outline a person on one frame, but we haven’t tried tracking them through a shot.",
           ],
         },
       ],

@@ -65,7 +65,6 @@ export const vsCode: OriginalGuide = {
           alt: "A merge conflict in Zed.",
         },
       ],
-      credit: [],
     },
     {
       kind: "images",
@@ -84,7 +83,6 @@ export const vsCode: OriginalGuide = {
           alt: "Reviewing changes in Zed.",
         },
       ],
-      credit: [],
     },
     {
       kind: "images",
@@ -103,13 +101,12 @@ export const vsCode: OriginalGuide = {
           alt: "Debugging in Zed.",
         },
       ],
-      credit: [],
     },
     {
       kind: "images",
       id: "terminal",
       heading: "Can you run commands without leaving the editor?",
-      body: "Yes. Both open a terminal under your code. We ran the same small script in each, and the answer appeared right below the file we were editing.",
+      body: "Yes. Both open a terminal under your code. Both ran a small script, and the answer appears right below the file you are editing.",
       images: [
         {
           label: "VS Code",
@@ -122,7 +119,6 @@ export const vsCode: OriginalGuide = {
           alt: "Terminal in Zed.",
         },
       ],
-      credit: [],
     },
     {
       kind: "images",
@@ -141,7 +137,6 @@ export const vsCode: OriginalGuide = {
           alt: "Finding a file in Zed.",
         },
       ],
-      credit: [],
     },
     {
       kind: "images",
@@ -160,7 +155,6 @@ export const vsCode: OriginalGuide = {
           alt: "Split panes in Zed.",
         },
       ],
-      credit: [],
     },
   ],
 };

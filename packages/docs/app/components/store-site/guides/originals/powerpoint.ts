@@ -15,27 +15,22 @@ export const powerpoint: OriginalGuide = {
     {
       src: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
       alt: "A galaxy slide from a NASA talk in PowerPoint for Mac, with the ribbon on top, thumbnails on the left and notes below.",
-      caption: "Our own screenshot.",
     },
     {
       src: "/store-preview/guides/powerpoint/cover-powerpoint.webp",
       alt: "The cover of the NASA talk in PowerPoint for Mac.",
-      caption: "Our own screenshot.",
     },
     {
       src: "/store-preview/guides/powerpoint/edit-powerpoint.webp",
       alt: "The title of the galaxy slide selected in PowerPoint for Mac, with its font shown in the ribbon.",
-      caption: "Our own screenshot.",
     },
     {
       src: "/store-preview/guides/powerpoint/sorter-powerpoint.webp",
       alt: "All 31 slides of the NASA deck as a grid in PowerPoint for Mac.",
-      caption: "Our own screenshot.",
     },
     {
       src: "/store-preview/guides/powerpoint/transitions-powerpoint.webp",
       alt: "The Transitions tab in PowerPoint for Mac with Fade chosen for the galaxy slide.",
-      caption: "Our own screenshot.",
     },
   ],
   plans:
@@ -45,11 +40,6 @@ export const powerpoint: OriginalGuide = {
       name: "LibreOffice Impress",
       href: "https://www.libreoffice.org/discover/impress/",
       fit: "for a full free office suite that opens PowerPoint files",
-    },
-    {
-      name: "Google Slides",
-      href: "https://workspace.google.com/products/slides/",
-      fit: "for editing together in a browser",
     },
     {
       name: "Keynote",

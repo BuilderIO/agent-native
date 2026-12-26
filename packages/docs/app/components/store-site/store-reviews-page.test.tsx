@@ -135,15 +135,10 @@ it("lists the credits its pictures need under the reviews, by app", () => {
   for (const [name, credit, license] of [
     ["HyperFrames", "anotherview", by + "3.0/"],
     ["Kdenlive", "anotherview", by + "3.0/"],
-    ["Shotcut", "Footage by anotherview, CC BY 3.0", by + "3.0/"],
-    ["Concat", "Footage by Intel IoT DevKit, CC BY 4.0", by + "4.0/"],
-    // oracle-change: Audacity's card plays a clip of made-up tones, without the music.
-    [
-      "Audacity",
-      "playing made-up tones",
-      "https://github.com/audacity/audacity",
-    ],
-    ["QCAD Community", "QCAD project icons, CC BY 3.0", by + "3.0/"],
+    // oracle-change: The author and the license are two links.
+    ["Shotcut", "anotherview, CC BY 3.0", by + "3.0/"],
+    ["Concat", "Intel IoT DevKit, CC BY 4.0", by + "4.0/"],
+    ["QCAD Community", "QCAD, CC BY 3.0", by + "3.0/"],
     ["FreeCAD", "Voron Design", "https://www.gnu.org/licenses/gpl-3.0.html"],
   ] as const) {
     expect(text(name)).toContain(credit);
@@ -151,13 +146,10 @@ it("lists the credits its pictures need under the reviews, by app", () => {
   }
   expect(text("LibreCAD")).toContain("floorplan-suite contributors");
   expect(text("DBeaver")).toContain("Postgres Professional");
-  // oracle-change: Graphviz Online's card plays a clip of its own sample diagram.
-  expect(text("Graphviz Online")).toContain("Eclipse Public License");
-  expect(text("Immich")).toContain(
-    "Our own test server; some dates are made up.",
-  );
+  // oracle-change: Cards whose picture needs no credit have no line.
+  expect(lines.has("Audacity")).toBe(false);
+  expect(lines.has("Graphviz Online")).toBe(false);
   expect(text("Immich")).toContain("Carol M. Highsmith Archive");
-  expect(text("Immich")).toContain("Pablo Garcia Saldaña");
   expect(lines.has("MarkText")).toBe(false);
   expect([...lines.keys()]).toEqual(
     [...lines.keys()].sort((a, b) => (a ?? "").localeCompare(b ?? "", "en")),

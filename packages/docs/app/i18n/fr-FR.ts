@@ -149,7 +149,6 @@ const frFR = {
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
   },
   store: {
-    resizedPreview: ". Aperçu redimensionné et recadré.",
     comfyResizeAlt:
       "L’étape de redimensionnement dans ComfyUI à côté de la photo du papillon en plus petit",
     comfyResizeCaption:
@@ -166,10 +165,7 @@ const frFR = {
     cliSkills: "Compétences de l’agent",
     macApp: "App Mac.",
     ownBuild: "Notre propre version, avec des mods.",
-    ownBuildPointer:
-      "Notre propre version, avec des mods. Le pointeur du clip a été dessiné après coup et suit les mouvements de la vraie souris.",
-    testServer:
-      "Le serveur Immich complet, installé par nos soins pour des tests. Certaines dates sont inventées.",
+    exampleAnswer: "Réponse d’exemple.",
     fullComparison: "Lire le comparatif complet",
     modsIntro:
       "Les mods permettent d’ajouter des fonctionnalités ou de modifier l’apparence et le fonctionnement de l’application.",

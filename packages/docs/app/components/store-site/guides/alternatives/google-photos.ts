@@ -1,4 +1,5 @@
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googlePhotosAlternatives: AlternativesGuide = {
@@ -121,27 +122,21 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           width: 1440,
           height: 900,
           alt: "The photo library in Ente Photos in a web browser, with 18 photos of animals, landscapes, plants and nebulas sorted by date",
-          credit: {
-            text: "Eagle owl: indygnome, CC BY 2.0. Bug Nebula: ESA/NASA and Albert Zijlstra, CC BY 4.0. Omega Nebula: ESA, NASA and J. Hester (Arizona State University), CC BY 4.0. All other photos: CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-          },
+          credit: [works.owl, works.omegaNebula, works.bugNebula],
         },
         {
           src: "/store-preview/guides/google-photos/album-ente.webp",
           width: 1920,
           height: 1200,
           alt: "An open album in Ente Photos in a web browser, with five photos of a fox, an owl, an old bus and two nebulas",
-          credit: {
-            text: "Eagle owl: indygnome, CC BY 2.0. Bug Nebula: ESA/NASA and Albert Zijlstra, CC BY 4.0. Omega Nebula: ESA, NASA and J. Hester (Arizona State University), CC BY 4.0. Other photos: CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-          },
+          credit: [works.owl, works.omegaNebula, works.bugNebula],
         },
       ],
       review: {
         intro:
           "Ente Photos comes closest to Google Photos’ hands-off feel, because **Ente can host your library for you and keep it encrypted.**",
         good: [
-          "**Backup runs on its own most days.** Ente’s guides say new photos in the albums you choose upload in the background, in original quality. On iPhone, background sync isn’t consistent yet.",
+          "**You can choose which albums to back up.** Ente says it uploads new photos in original quality in the background. On iPhones and some Android phones, those uploads can be inconsistent.",
           "**Search feels like Google’s.** Magic search finds objects, scenes and colors from a description you type, and similar faces are grouped so you can name people. Both start with a setting you turn on in the phone or desktop app.",
           "**Family can add to an album.** People with Ente accounts can contribute their own photos to a shared album as collaborators, and anyone else can view it from a link.",
         ],
@@ -230,7 +225,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           "Immich gives you Google Photos’ comforts on a drive you control, but **you become the person who keeps the server running.**",
         good: [
           "**Finding photos feels familiar.** Immich’s guides describe searching by face or subject and browsing a map. One user keeps Google Photos around just for editing.",
-          "**Storage costs only the drive.** Immich charges no subscription for space on your own drive, which adds up for big libraries and lots of video.",
+          "**You can add storage without a new subscription.** Immich charges no monthly fee for space on your own drives. Budget for the computer, electricity and a second copy of your library.",
           "**Friends can add their photos without joining.** Immich’s sharing guide says you can turn on guest uploads for an album link.",
         ],
         bad: [
@@ -352,10 +347,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
   },
   credits: [
     {
-      text: "Immich pictures: These show the full Immich 4.0.1 server, which we set up for testing with a sample library. The dates beside the photos (“Sun, Sep 20”, “Sun, Sep 6”) and the end of the album’s date range (“Sep 20, 2026”) are made up. “Not backed up” and the storage numbers are what Immich shows for this test server.",
-    },
-    {
-      text: "Immich pictures: Full photo list",
+      text: "Immich photos: Library of Congress",
       href: "/store-preview/apps/immich-photo-credits.txt",
     },
   ],

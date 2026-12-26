@@ -67,7 +67,7 @@ export const immich: AppGuide = {
           app: "Google Photos library (Takeout)",
           cells: [
             { status: "unknown", text: "Migration not tested" },
-            "We haven’t tested moving photos from Google Photos to Immich. Google Takeout can put comments in files beside your pictures. Immich recommends a separate tool, immich-go, to read the export. It runs from the command line.",
+            "Keep the extra files beside your photos. Google Takeout can put comments there. Immich recommends immich-go, a separate command-line tool that reads the export.",
           ],
         },
         {
@@ -99,10 +99,7 @@ export const immich: AppGuide = {
   ],
   credits: [
     {
-      text: "Timeline, album and lighthouse pictures: These show the full Immich 4.0.1 server, which we set up for testing with a sample library. The dates beside the photos (“Sun, Sep 20”, “Sun, Sep 6”) and the end of the album’s date range (“Sep 20, 2026”) are made up. “Not backed up” and the storage numbers are what Immich shows for this test server.",
-    },
-    {
-      text: "Timeline, album and lighthouse pictures: Full photo list",
+      text: "Immich photos: Library of Congress",
       href: "/store-preview/apps/immich-photo-credits.txt",
     },
   ],
@@ -178,11 +175,7 @@ export const immich: AppGuide = {
         },
       ],
       credit: [
-        "Picture: ",
-        {
-          text: "Immich's sharing guide",
-          href: "https://docs.immich.app/features/sharing",
-        },
+        { text: "Immich", href: "https://docs.immich.app/features/sharing" },
       ],
     },
   ],

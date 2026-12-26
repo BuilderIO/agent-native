@@ -1,3 +1,4 @@
+import { stackeditNotes } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -53,28 +54,28 @@ export const stackedit: AppGuide = {
           app: "Markdown files",
           cells: [
             { status: "partial", text: "11 of 20 passed" },
-            "We made a small edit, exported each file as Markdown and opened it again. A pass also required the copy to look at least as good in Typora as the original. We used 20 files here. The Typora, MarkText and Zettlr counts cover 18 of those files.",
+            "Each file was edited once, exported as Markdown, and reopened; a pass also required the copy to look at least as good in Typora as the original. This check used 20 files; the Typora, MarkText and Zettlr counts cover 18 of them.",
           ],
         },
         {
           app: "Long Markdown file in",
           cells: [
             { status: "partial", text: "Cut at 250,000 characters" },
-            "Two long files kept only the first 250,000 characters in our signed-out test (December 22, 2026, default settings). Check the end before replacing the original.",
+            "Two long files kept only the first 250,000 characters when signed out (December 22, 2026, default settings). Check the end before replacing the original.",
           ],
         },
         {
           app: "File with pictures stored beside it",
           cells: [
             { status: "partial", text: "Pictures do not come along" },
-            "StackEdit imports one Markdown file at a time. A picture in one test file did not show because it wasn’t supplied with the file.",
+            "StackEdit imports one Markdown file at a time. A picture in a file supplied on its own did not show.",
           ],
         },
         {
           app: "Formulas, Mermaid and special marks",
           cells: [
             { status: "partial", text: "Several faults in test files" },
-            "In one test file, all four Mermaid diagrams appeared as code. One formula was replaced by an error message, and a GitHub note box showed its raw marker. (c) became © and two dots became three. Some HTML links looked like plain text, and one button example was missing.",
+            "In one file, all four Mermaid diagrams appeared as code. One formula was replaced by an error message, and a GitHub note box showed its raw marker. (c) became © and two dots became three. Some HTML links looked like plain text, and one button example was missing.",
           ],
         },
         {
@@ -100,20 +101,24 @@ export const stackedit: AppGuide = {
       "On December 23 we checked two of the 18 older files again in StackEdit’s reading view in a Chrome window on a Mac, signed out. For the feature table we used StackEdit’s public code, website and issue tracker. We didn’t verify whether the site runs that exact code.",
     ],
   ],
-  credits: [
-    {
-      text: "The exhibition plan in the Typora pictures is an example. The prints are works by Katsushika Hokusai.",
-    },
-    {
-      text: "Prints: The Met’s Open Access collection",
-      href: "https://www.metmuseum.org/art/collection/search/45434",
-    },
-  ],
   takeaway:
     "**Choose StackEdit for short pieces you’ll save elsewhere**, such as a README, a blog post or a page of math. Stay with Typora if you keep pictures beside your files or work on long manuscripts.",
   original: "typora",
   studies: {},
   stories: [
+    {
+      kind: "story",
+      id: "preview-while-you-write",
+      heading: "Can you see the finished page while you write?",
+      blocks: [
+        {
+          text: [
+            "**Yes, and the two sides scroll together.** You type Markdown on the left while the finished page updates on the right, so you can add a line to a checklist and tick it off as you go. **Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it.",
+          ],
+        },
+      ],
+      clip: stackeditNotes,
+    },
     {
       kind: "story",
       id: "preview-in-stackedit",
@@ -133,7 +138,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, but check the result before sharing a page of math.** StackEdit’s math extension turns LaTeX commands into formulas beside your text. In one of our files an error message appeared where a formula belonged. One user also reported that a shortcut defined in one equation didn’t work in the next.",
+            "**Yes, but check the result before sharing a page of math.** StackEdit’s math extension turns LaTeX commands into formulas beside your text. In one file, an error message appeared where a formula belonged. One user also reported that a shortcut defined in one equation didn’t work in the next.",
           ],
         },
       ],
@@ -273,7 +278,7 @@ export const stackedit: AppGuide = {
       value: "partial",
       source:
         "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue",
-      note: "StackEdit asks for a sponsorship first, $5 for three months or $15 a year. No sponsorship was bought for this guide.",
+      note: "StackEdit asks for a sponsorship first, $5 for three months or $15 a year. We haven’t tried the paid export.",
     },
     phone: {
       value: "partial",

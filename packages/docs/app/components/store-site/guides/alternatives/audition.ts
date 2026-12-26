@@ -1,21 +1,18 @@
-import { audacityPlay, clipSlide, soundcraftZoom } from "../clips";
+import {
+  audacityPlay,
+  clipSlide,
+  soundcraftMixer,
+  soundcraftZoom,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const auditionAlternatives: AlternativesGuide = {
   slug: "audition",
   credits: [
-    {
-      text: "Speed test: “Frost Waltz” and “Reawakening” by Kevin MacLeod (incompetech.com), CC BY 4.0, cut and mixed by us. The LibriVox reading of “Farthest North” by Charles Lanman.",
-      href: "https://incompetech.com",
-      license: "https://creativecommons.org/licenses/by/4.0/",
-    },
-    {
-      text: "Audition spectral-editing picture: Narration: Farthest North, LibriVox, public domain.",
-    },
-    {
-      text: "Audacity picture: Tame sibilance is our mod. It doesn’t come with Audacity.",
-    },
+    works.macleod,
+    { text: "Audacity picture: shown with our Tame sibilance mod." },
   ],
   lead: "**Audacity and SoundCraft together can replace much of Adobe Audition for free, though neither does both halves of Audition’s job alone.** Audacity cleans up voices and SoundCraft mixes tracks with music; to move a project out of Audition, plan on exporting separate WAV files per track.",
   overview:
@@ -31,24 +28,16 @@ export const auditionAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/audition/audition-main.webp",
         alt: "A narrated episode in Audition’s Multitrack view, with voice clips on one track and music on three others",
-        credit: {
-          text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-        },
+        credit: works.macleod,
       },
       {
         src: "/store-preview/guides/audition/audition-spectral.webp",
         alt: "Audition’s spectral view of a voice recording, with one of two bright bars selected",
-        caption: "Narration: Farthest North, LibriVox, public domain.",
-        credit: {
-          text: "Narration: Farthest North, LibriVox, public domain.",
-        },
       },
       {
         src: "/store-preview/guides/audition/audition-mixer.webp",
         alt: "Audition’s mixer while an episode plays, with the narrator’s meter high and the music lower",
-        credit: {
-          text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-        },
+        credit: works.macleod,
       },
     ],
     review: {
@@ -113,15 +102,13 @@ export const auditionAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/audacity/main-audacity.webp",
           alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
-          credit: {
-            text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-          },
+          credit: works.macleod,
         },
         clipSlide(audacityPlay),
         {
           src: "/store-preview/guides/audition/tame-sibilance-audacity.webp",
           alt: "A computer voice recording in Audacity 4 with the Tame sibilance window open, set to start at 5,500 hertz",
-          caption: "Tame sibilance is our mod. It doesn’t come with Audacity.",
+          caption: "Shown with our Tame sibilance mod.",
           width: 1920,
           height: 960,
         },
@@ -177,19 +164,18 @@ export const auditionAlternatives: AlternativesGuide = {
       unique:
         "**SoundCraft has a real mixing desk.** Send three voices to one shared reverb, group them on a single fader, and ride the level by hand while the app remembers every move.",
       good: "Each SoundCraft track takes a chain of effects, with a compressor, limiter, de-esser and reverb included. After each export it tells you how loud the show came out, and **software instruments can play along beside the narration**.",
-      bad: "**Record elsewhere first.** Agent-Native installs SoundCraft’s web edition, which can’t use a microphone or learn the sound of steady hiss. In our Linux test, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower.",
+      bad: "**Record elsewhere first.** Agent-Native installs SoundCraft’s web edition, which can’t use a microphone or learn the sound of steady hiss. On Linux, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower.",
       slides: [
         clipSlide(soundcraftZoom),
         {
           src: "/store-preview/apps/soundcraft-clip.webp",
           alt: "Six generated music tracks in SoundCraft, with drums, bass, keys, pads, lead and arp on the timeline",
         },
+        clipSlide(soundcraftMixer),
         {
           src: "/store-preview/guides/audition/soundcraft-mixer.webp",
           alt: "The mixer in SoundCraft with a fader and an effects chain for each track",
-          credit: {
-            text: "SoundCraft on a Mac. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-          },
+          credit: works.macleod,
         },
       ],
       review: {
@@ -201,8 +187,8 @@ export const auditionAlternatives: AlternativesGuide = {
           "**An AI agent can drive the controls.** One audio engineer reported that its MCP link worked smoothly in real workflows.",
         ],
         bad: [
-          "**Long recordings can lose their ending silently.** On a Mac, version 0.21.0 dropped the last 22 minutes of a nearly two-hour file without warning when sample rates didn’t match, so check file length after import.",
-          "**Exporting has sharp edges.** Leaving one clip selected exported only 20 seconds of a four-minute show on a Mac, and loudness only appears after export.",
+          "**Long recordings can lose their ending silently.** On a Mac, version 0.21.0 dropped the last 22 minutes of a nearly two-hour 44.1 kHz recording in a 48 kHz session. Match the sample rates and check the length after import.",
+          "**Clear your selection before exporting.** With one clip still selected on a Mac, SoundCraft exported only 20 seconds of a four-minute show. It also shows the loudness only after export.",
           "**It feels early and unfamiliar.** One Audacity user found nothing intuitive in its menus, and a DAW user said it isn’t close to Reaper in usability yet.",
         ],
         quotes: [
@@ -262,7 +248,7 @@ export const auditionAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "20 of 20 reopened in Audition" },
             { status: "unknown", text: "Not tried" },
-            "All 20 short mono recordings we edited in Audacity opened in Audition with the edits intact. Its copies had very faint noise outside the edited part, too small to see in Audition’s normal view.",
+            "The edits were intact in all 20 short mono recordings. Audacity added very faint noise outside the edited part, too small to see in Audition’s normal view.",
           ],
         },
         {
@@ -270,7 +256,7 @@ export const auditionAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "20 of 20 reopened in Audition" },
             { status: "unknown", text: "Not tried" },
-            "All 20 short mono recordings we edited in SoundCraft opened in Audition with the edits intact. SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger. Check the length of long recordings: one of ours lost its last 22 minutes on import.",
+            "The edits were intact in all 20 short mono recordings. SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger. Check the length of long recordings, because a nearly two-hour one lost its last 22 minutes on import when the sample rates didn’t match.",
           ],
         },
       ],

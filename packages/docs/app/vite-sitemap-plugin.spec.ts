@@ -30,6 +30,7 @@ import {
 } from "./components/store-site/store-app-descriptions";
 import { isReleased, storeApps } from "./components/store-site/store-content";
 import { listingCopy } from "./components/store-site/store-listing-copy";
+import { modBenefits } from "./components/store-site/store-mod-benefits";
 import { unlistedHosts } from "./components/store-site/store-mod-hosts";
 import { modSummary } from "./components/store-site/store-mods-copy";
 import { mods, modVideo } from "./components/store-site/store-mods-data";
@@ -185,6 +186,13 @@ describe("docs agent web generation", () => {
     expect(rows?.find((line) => line.includes("[MAZANOKE]"))).toMatch(
       /; Performance · D · 27\.\d\/100 \(The PNG job decides this grade\./,
     );
+    // oracle-change: The speed grades are back, so LibreOffice Calc shows its Excel speed time again.
+    expect(rows?.find((line) => line.includes("[LibreOffice Calc]"))).toMatch(
+      /; Performance · B · 77\/100/,
+    );
+    expect(rows?.find((line) => line.includes("[Zen]"))).toMatch(
+      /; Performance · A · 100\/100 \(We timed Chrome, Brave and Zen against each other\./,
+    );
     expect(ranked).not.toHaveLength(0);
     expect(rows).toHaveLength(ranked.length);
     // oracle-change: Performance counts toward Overall, so every ranked app shows the field.
@@ -236,15 +244,29 @@ describe("docs agent web generation", () => {
   });
 
   it("compares the timed apps on a page that also lists apps we never timed", () => {
+    const word = pages.find(
+      ({ path }) => path === "/apps/alternatives/word/",
+    )?.markdown;
+    for (const app of ["Microsoft Word", "WordCraft", "LibreOffice Writer"])
+      expect(word).toContain(
+        "- Open an 836,000-word document · " + app + " · ",
+      );
+    expect(word).not.toContain("can’t be compared across apps");
     const excel = pages.find(
       ({ path }) => path === "/apps/alternatives/excel/",
     )?.markdown;
     for (const app of ["Microsoft Excel", "GridCraft", "LibreOffice Calc"])
       expect(excel).toContain("- Sort by three columns · " + app + " · ");
     expect(excel).not.toContain("can’t be compared across apps");
+    // oracle-change: The speed grades are back, so the Excel page no longer says they were removed.
+    expect(excel).not.toContain("we’ve removed their speed grades for now");
     expect(excel).toContain(
       "No timing available for GenOffice Sheets, Univer Sheets.",
     );
+    const finalCut = pages.find(
+      ({ path }) => path === "/apps/alternatives/final-cut-pro/",
+    )?.markdown;
+    expect(finalCut).toContain("No timing available for FilmCraft.");
   });
 
   it("connects the benchmark index to the Photoshop study and its data", () => {
@@ -326,8 +348,11 @@ describe("docs agent web generation", () => {
         const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
         const page = byPath.get(path);
         expect(page?.title).toContain(guide.task);
-        expect(page?.markdown).toContain(guide.workflow);
         const mod = mods.find((entry) => entry.id === id);
+        // oracle-change: Two English pages show one how-to line in place of the longer steps.
+        expect(page?.markdown).toContain(
+          (mod && modBenefits(mod.id, locale)?.howTo) ?? guide.workflow,
+        );
         const still = mod && modVideo(mod)?.alone;
         // oracle-change: A clip that plays alone shows its own still here too.
         expect(page?.markdown).toContain(
@@ -337,16 +362,27 @@ describe("docs agent web generation", () => {
           "link" in guide ? "[" + guide.link + "](https://" : undefined;
         const sources =
           page?.markdown?.match(/\[[^\]\n]+\]\(https:\/\//g) ?? [];
-        // oracle-change: Pictures with photographs by others name their source.
-        const credit = pictureCredit(
-          still?.poster.split("?")[0] ?? "/store-preview/mods/" + id + ".webp",
-        );
-        expect(page?.markdown).toContain(credit?.maker ?? "");
+        // oracle-change: A credit names its source and license, and links to the full credits.
+        const credits =
+          pictureCredit(
+            (still && modVideo(mod)?.src) ??
+              "/store-preview/mods/" + id + ".webp",
+          )?.credits ?? [];
+        const licensed = credits.some(({ license }) => license);
         expect(sources).toEqual([
-          ...(credit?.href ? ["[" + credit.maker + "](https://"] : []),
-          ...(credit?.more ?? []).flatMap((item) =>
-            item.href ? ["[" + item.maker + "](https://"] : [],
-          ),
+          ...credits.flatMap(({ text, href, license }) => [
+            ...(href?.startsWith("https://")
+              ? ["[" + text + "](https://"]
+              : []),
+            ...(license ? ["[" + license.name + "](https://"] : []),
+          ]),
+          ...(licensed
+            ? [
+                "[" +
+                  storeMessages[locale].templateLanding.assets.imageCredits +
+                  "](https://",
+              ]
+            : []),
           ...(discussion ? [discussion] : []),
         ]);
         expect(page?.markdown).toContain(

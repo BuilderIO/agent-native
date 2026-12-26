@@ -115,7 +115,7 @@ import { modHref, modsHub } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { type FeatureGrid, featureReport } from "./store-photo-report-data";
-import { PictureCredit } from "./store-picture-credit";
+import { creditText, PictureCredit } from "./store-picture-credit";
 import { recommendationFor } from "./store-recommendations";
 import { reviewCopy, reviewLinkLabel } from "./store-review-data";
 import {
@@ -733,7 +733,9 @@ function heroWindows({
   const words = page.locale === "en-US" ? alternativesGuide(slug) : undefined;
   const loop = (app: { id: string }) =>
     words?.apps[app.id]?.keepsWindow ? undefined : appClip(app);
-  if (words && (words.outside || guideData(slug))) {
+  // An app without a grade leaves the guide's own pictures as they are.
+  const graded = words?.outside?.some(({ ungraded }) => !ungraded);
+  if (words && (graded || guideData(slug))) {
     const tour = [
       ...inPageOrder(
         slug,
@@ -1294,7 +1296,7 @@ function AppSections({
                         className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
                       />
                       {illustration.src && pictureCredit(illustration.src) && (
-                        <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
+                        <p className={"mt-3 mb-0 " + creditText}>
                           <PictureCredit src={illustration.src} />
                         </p>
                       )}
@@ -2014,7 +2016,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               ))}
         </HowWeGrade>
       )}
-      {words?.credits && <Credits items={words.credits} />}
+      <Credits items={words?.credits} />
       <Link
         className={link + " self-start underline!"}
         to={path(alternativesPath)}

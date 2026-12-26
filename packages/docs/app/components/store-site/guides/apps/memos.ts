@@ -18,15 +18,8 @@ export const memos: AppGuide = {
     {
       src: "/store-preview/guides/memos/memos-notes.png",
       alt: "Memos with one note, Balcony garden, first jobs, a checklist of three tasks and the tags garden and spring in the sidebar",
-      caption: "Memos 26.11.3 with a made-up note.",
       width: 2880,
       height: 1800,
-    },
-    {
-      src: "/store-preview/guides/memos/memos-search.webp",
-      alt: "Memos inside Agent-Native filtered to “notebook”, showing matching stationery-shop notes with the term highlighted and tags in the sidebar",
-      width: 1572,
-      height: 1012,
     },
   ],
   originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
@@ -77,7 +70,7 @@ export const memos: AppGuide = {
         },
       ],
     },
-    body: "**The Agent-Native version needs no setup**, but it keeps your notes on one Mac. Its export button may not work there, so check that the file really arrived.",
+    body: "**The Agent-Native version needs no setup**, but it keeps your notes on one Mac. Its export button may not work there. Even if a message says the export started, look for the ZIP file in your downloads before you rely on it. You can also use Copy Content for a note’s text, but save photos and other files separately.",
     evidence: {
       label: "What Memos can import and export",
       href: "https://usememos.com/docs/usage/export-import",
@@ -97,6 +90,17 @@ export const memos: AppGuide = {
         {
           text: [
             "**Yes, if you can remember a detail about it.** Suppose you want a recipe that used lentils. Search within #dinner for the ingredient and you can ignore the rest of your notes. Apple Notes also lets you use tags, so that alone is little reason to switch.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Memos in Agent-Native",
+              src: "/store-preview/guides/memos/memos-search.webp",
+              alt: "Memos inside Agent-Native filtered to “notebook”, showing matching stationery-shop notes with the term highlighted and tags in the sidebar",
+              width: 1572,
+              height: 1012,
+            },
           ],
         },
         {
@@ -206,10 +210,5 @@ export const memos: AppGuide = {
       },
       " and its Mac import and export guide.",
     ],
-  ],
-  credits: [
-    {
-      text: "The screenshots show our own made-up notes in Memos 26.11.3, the Agent-Native version of Memos, and Apple Notes 4.13.",
-    },
   ],
 };

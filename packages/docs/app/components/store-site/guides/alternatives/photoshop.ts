@@ -3,17 +3,10 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const photoshopAlternatives: AlternativesGuide = {
   slug: "photoshop",
-  credits: [
-    {
-      text: "PhotoCraft picture: This is PhotoCraft’s web edition.",
-    },
-    {
-      text: "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
-    },
-  ],
+  credits: [{ text: "PhotoCraft picture: the web edition." }],
   heroNote:
-    "Get installs PhotoCraft’s web edition, while most of our editing examples come from the Mac app.",
-  lead: "Both apps open layered PSDs, but layers can look right and still lose editability.",
+    "Get installs PhotoCraft’s web edition. Most examples below show what you can do in its Mac app.",
+  lead: "PhotoCraft and Compositor open layered PSDs, but layers can look right and still lose editability. GIMP is the free desktop option with its own plug-in system.",
   overview:
     "Compositor flattened Smart Objects in the file we checked. Photoshop remains the stronger choice for plug-ins, actions and fine hair selections.",
   original: {
@@ -34,12 +27,6 @@ export const photoshopAlternatives: AlternativesGuide = {
         "**A simple edit can mean a lot of menus.** If you mostly add captions and adjust colors, Compositor leaves more room for your picture.",
       ],
       quotes: [
-        {
-          kind: "good",
-          text: "Years pass and some simple things that are a no-brainer in Photoshop are still a nightmare to do in GIMP.",
-          source: "Hacker News, 2025",
-          url: "https://news.ycombinator.com/item?id=45566668",
-        },
         {
           kind: "bad",
           text: "I'm really tired of shelling out $90/month for Photoshop, Illustrator and Acrobat...",
@@ -118,7 +105,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         good: [
           "**A teammate can carry on in Photoshop.** We changed the city name on a poster in PhotoCraft’s Mac app and saved a PSD. Photoshop could still edit the text, with its font, size and spacing intact.",
           "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and its documentation says it works offline.",
-          "**You can go back to a cutout.** In PhotoCraft’s Mac app, we reopened a saved project and painted on the same mask again.",
+          "**You can refine a cutout later.** The mask stayed editable when we reopened the project in PhotoCraft’s Mac app, so we could paint on it again.",
         ],
         bad: [
           "**Bugs can cost you time or work.** People report crashes, and one found that menus took seconds to open. Save often and keep the original.",
@@ -132,7 +119,6 @@ export const photoshopAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "Matterhorn photo layered over the Heceta Head coast in PhotoCraft. Choosing Screen in the blend mode menu lets the coast and lighthouse show through, then the layer goes back to Normal.",
-          caption: "This is PhotoCraft’s web edition.",
         },
         quotes: [
           {
@@ -232,8 +218,8 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**Requests do get built.** Trim and layered PSD export were both asked for on GitHub, and both are now in the app.",
         ],
         bad: [
-          "**A PSD can come in looking wrong.** In Compositor 2.1.1, a Hubble photo turned yellow and a poster’s city name lost its last letter. Check every import against the original.",
-          "**Keep the Compositor project for revisions.** Even a PSD that looks right in Photoshop can lose an adjustment or turn a shape into pixels. In our template, Smart Objects became ordinary pictures. When we exported a poster from Compositor 1.9.5, the headline became a picture, so fixing the spelling meant typing it again.",
+          "**Check colors and line endings after import.** Compositor 2.1.1 turned parts of a Hubble photo yellow and cut off the last letter of a city name on a poster.",
+          "**Keep the Compositor project for revisions.** A PSD can look right in Photoshop yet lose an adjustment or turn a shape into pixels. Our template’s Smart Objects became ordinary pictures. Compositor 1.9.5 turned a poster headline into pixels too, so correcting a spelling meant retyping it.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
         quotes: [
@@ -302,5 +288,63 @@ export const photoshopAlternatives: AlternativesGuide = {
         ],
       },
     },
+    gimp: {
+      intro:
+        "GIMP is a free photo editor for Linux, Windows and macOS with its own plug-ins and scripting. We tried GIMP 3.2.2 on Linux. The Mac and Windows versions weren’t tried.",
+      review: {
+        intro:
+          "**GIMP is the established free choice if you want a desktop photo editor and do not want a subscription.**",
+        good: [
+          "**There is no editor subscription to keep paying.** GIMP is community-driven free software under the GPL, and its makers list it for Linux, Windows and macOS.",
+          "**Masks and filters stay editable in GIMP’s own format.** In our test, a painted mask could be painted again after saving and reopening, and filters could still be hidden, reordered and edited.",
+          "**You can extend it and automate repetitive work.** Its makers describe GIMP as expandable with plug-ins and extensions, with a scripting interface for batch jobs and conversion, in GIMP’s own system rather than Photoshop’s.",
+        ],
+        bad: [
+          "**Expect to relearn some familiar edits.** One Photoshop user still found basic tasks difficult in GIMP after years of use.",
+          "**Check your Photoshop automations before switching.** GIMP has its own plug-ins and scripts. We couldn’t test Photoshop actions or panels.",
+          "**Keep your original PSD.** In our hand-built test file, GIMP preserved the layers and mask, but text became pixels and the Curves layer came through empty. New text we added in GIMP also came back as pixels after we exported and reopened the PSD.",
+        ],
+        quotes: [
+          {
+            kind: "bad",
+            text: "Years pass and some simple things that are a no-brainer in Photoshop are still a nightmare to do in GIMP.",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=45566668",
+          },
+        ],
+        questions: [
+          {
+            q: "Can I script GIMP for batch jobs instead of doing each file by hand?",
+            a: "**Yes, with your own short Python script.** In our test on Linux, one short Python script turned three large PNGs into smaller JPGs in a single run. We found no ready-made batch-convert menu item, so expect to write or find a script first.",
+            sources: [
+              [
+                "GIMP’s project metadata",
+                "https://github.com/GNOME/gimp/blob/master/desktop/org.gimp.GIMP.appdata.xml.in.in.in",
+              ],
+            ],
+          },
+          {
+            q: "Is GIMP still being released, or is it old software?",
+            a: "**It is still released.** Its release list runs through the 3.2 series in 2026, with bugfix releases that include macOS and Windows fixes. Check the maker’s download page for the current build for your computer.",
+            sources: [
+              [
+                "GIMP’s release list",
+                "https://github.com/GNOME/gimp/blob/master/desktop/org.gimp.GIMP.appdata.xml.in.in.in",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "gimp",
+      name: "GIMP",
+      icon: "image-editor.svg",
+      href: "https://www.gimp.org/",
+      action: "Visit GIMP",
+      ungraded: true,
+    },
+  ],
 };

@@ -235,12 +235,14 @@ squoosh-crop-freely-result.webp
 
 squoosh-batch-compression.mp4
 squoosh-batch-compression-result.webp
-  Squoosh with Batch compression on three pictures. The poster is the clip's first frame, which shows the finished results.
+  Recorded in Squoosh (Apache-2.0) web edition running the Batch compression mod on three sample photos. We captured it frame by frame, sped it up and added the pointer. The poster is a frame from the clip.
+  https://github.com/GoogleChromeLabs/squoosh
   Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011634320/
   Photo by Tingwei Zhang on Unsplash. Cropped.
   https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
-  Butterfly drawn by us.
+  Photo: Chlosyne lacinia, Wilfredo Rodríguez, CC0.
+  https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg
 
 super-productivity-focus3.mp4
 super-productivity-focus3-result.webp
@@ -267,7 +269,8 @@ lightcraft-blink-compare-result.webp
 
 squoosh-presets.mp4
 squoosh-presets-result.webp
-  Squoosh with the Presets mod. The poster is the first frame of the clip, with Web hero selected.
+  Squoosh with the Presets mod. The poster is a frame from the clip, with Avatar selected.
+  Recorded in Squoosh (Apache-2.0) web edition running the Compression recipes mod on the Heceta Head Lighthouse photo (Carol M. Highsmith Archive, Library of Congress, https://www.loc.gov/item/2011630340/). We captured it frame by frame, sped it up and added the pointer.
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630340/
 
@@ -921,3 +924,38 @@ syncthing-sync-help-result.webp
 syncthing-sync-help-result-800.webp
   Recorded in Syncthing 2.2.0 (MPL-2.0) with the Copy a sync report mod, using a made-up device and folder. We slowed the app’s animations while recording and added the pointer.
   https://github.com/syncthing/syncthing
+
+texturecraft-budget-maps.mp4
+texturecraft-budget-maps-result.webp
+texturecraft-budget-maps-result-800.webp
+  Recorded in TextureCraft 0.7.3 (MIT or Apache-2.0) web edition running the Budget maps mod on an invented vase stand model. We captured it frame by frame, sped it up and added the pointer. The poster is a frame from the clip.
+  https://github.com/storytold/texturecraft
+
+texturecraft-check-seams.mp4
+texturecraft-check-seams-result.webp
+texturecraft-check-seams-result-800.webp
+  Recorded in TextureCraft 0.7.3 (MIT or Apache-2.0) web edition running the Check seams mod on an invented vase model. We captured it frame by frame, sped it up and added the pointer. The poster is a frame from the clip.
+  https://github.com/storytold/texturecraft
+
+Phosphor Icons, https://github.com/phosphor-icons/core
+MIT License
+
+Copyright (c) 2023 Phosphor Icons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

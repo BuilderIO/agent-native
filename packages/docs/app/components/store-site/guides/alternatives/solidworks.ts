@@ -1,5 +1,6 @@
 import { clipSlide, solidcraftPlate } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const solidworksAlternatives: AlternativesGuide = {
@@ -22,7 +23,7 @@ export const solidworksAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/solidworks/wiring-solidworks.webp",
         alt: "Cables routed through a see-through electronics enclosure in SOLIDWORKS",
-        caption: "This needs the Premium plan, $4,716 a year.",
+        caption: "Needs the Premium plan.",
         source:
           "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
         width: 800,
@@ -177,16 +178,12 @@ export const solidworksAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/solidworks/sheet-freecad.webp",
           alt: "A bent bracket beside its flat pattern and bend line in FreeCAD",
-          caption: "This uses the free SheetMetal add-on.",
+          caption: "Uses the free SheetMetal add-on.",
         },
         {
           src: "/store-preview/guides/solidworks/hand-freecad.webp",
           alt: "The robotic hand in FreeCAD with its components listed on the left",
-          credit: {
-            text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
-            href: "https://www.schutawill.com/en/library/",
-            license: "https://creativecommons.org/licenses/by/4.0/",
-          },
+          credit: works.roboticHand,
         },
       ],
       review: {
@@ -294,28 +291,20 @@ export const solidworksAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "STEP in, our SLDPRT rejected" },
             { status: "partial", text: "17 of 20 files passed" },
-            "In a scripted test on Linux, 17 of 20 files in several formats passed our geometry checks after we saved and reopened them. Two IGES files imported as faces, not solids.",
+            "After a script saved and reopened 20 files in six formats in FreeCAD on Linux, 17 passed the geometry checks. Both IGES files opened as surfaces, so we couldn’t edit them as solid parts.",
           ],
         },
       ],
     },
-    body: "**Treat STEP as a geometry handoff, not a full project transfer.** In FreeCAD on Linux, two STEP parts lost colors when their edges were rounded; FreeCAD on a Mac showed the named parts of a robotic hand, but Open CASCADE wrote that STEP file, so it doesn’t tell you how a SOLIDWORKS export will open.",
+    body: "**Use STEP for the shape and send a drawing if the colors matter.** STEP won’t transfer the whole project. Two STEP parts lost colors after we rounded their edges in FreeCAD on Linux. On a Mac, FreeCAD showed the names of the parts in a robotic hand. Open CASCADE wrote that file, so it tells us little about STEP exports from SOLIDWORKS.",
     evidence: {
       label: "What SolidCraft keeps from a STEP file",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
     },
   },
   credits: [
-    {
-      text: "Robotic hand SW-RH5 by Schutawill – schutawill.com",
-      href: "https://www.schutawill.com/en/library/",
-      license: "https://creativecommons.org/licenses/by/4.0/",
-    },
-    {
-      text: "SolidWorks picture: This needs the Premium plan, $4,716 a year.",
-    },
-    {
-      text: "FreeCAD picture: This uses the free SheetMetal add-on.",
-    },
+    works.roboticHand,
+    { text: "SolidWorks picture: needs the Premium plan." },
+    { text: "FreeCAD picture: uses the free SheetMetal add-on." },
   ],
 };

@@ -249,7 +249,9 @@ it.each(reviews)(
       expect(study.images.length).toBeGreaterThan(1);
       expect(shown).toContain(study.heading);
       expect(md).toContain(study.heading);
-      for (const credit of study.kind === "images" ? study.credit : []) {
+      for (const credit of study.kind === "images"
+        ? (study.credit ?? [])
+        : []) {
         expect(shown).toContain(
           typeof credit === "string" ? credit : credit.text,
         );
@@ -364,7 +366,7 @@ it("shows quotes only for an app with both a good one and a bad one", () => {
   expect(highlightsFor("unknown")).toEqual([]);
 });
 
-it("shows a study’s clip as a still with its caption and credit", () => {
+it("shows a study’s clip as a still with its credit", () => {
   const photocraft = reviews.find(({ id }) => id === "photocraft");
   assert.isDefined(photocraft);
   const study = reviewSections(photocraft).find(
@@ -372,7 +374,6 @@ it("shows a study’s clip as a still with its caption and credit", () => {
   );
   assert(study?.kind === "images" && study.clip);
   const { clip } = study;
-  assert.isDefined(clip.caption);
   const html = renderToStaticMarkup(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <GuideStudies studies={[study]} />
@@ -383,18 +384,15 @@ it("shows a study’s clip as a still with its caption and credit", () => {
   // The clip downloads only once it scrolls into view.
   expect(html).not.toContain(clip.src);
   const credit = "https://www.loc.gov/item/2011634320/";
-  for (const page of [decodeHtml(html), studyMarkdown(study)]) {
-    expect(page).toContain(clip.caption);
+  for (const page of [decodeHtml(html), studyMarkdown(study)])
     expect(page).toContain(credit);
-  }
 });
 
-it("shows a review’s own clip under its pictures, with its caption and credit", () => {
+it("shows a review’s own clip under its pictures, with its credit", () => {
   const siteUrl = "https://www.agent-native.com";
   const review = reviews.find(({ id }) => id === "lightcraft");
   assert(review?.clip);
   const { clip, path } = review;
-  assert.isDefined(clip.caption);
   const report = loader({
     params: { slug: review.id },
     request: new Request(siteUrl + path),
@@ -416,10 +414,9 @@ it("shows a review’s own clip under its pictures, with its caption and credit"
   const page = buildReviewPages(guideScore, siteUrl).find(
     (entry) => entry.path === path,
   );
-  for (const text of [part, page?.markdown]) {
-    expect(text).toContain(clip.caption);
-    expect(text).toContain("https://www.loc.gov/item/2011634320/");
-  }
+  // oracle-change: The clip shows several photos from one archive, so its link goes to the list of them.
+  for (const text of [part, page?.markdown])
+    expect(text).toContain("Carol M. Highsmith Archive, Library of Congress");
 });
 
 it("separates two links in a row and leaves a sentence with links alone", () => {
@@ -457,8 +454,7 @@ it("shows a review's credits outside Sources and grading, and none when it has n
       ),
     );
   };
-  const line =
-    "Red hour clip: This is our own build with mods in it, not an untouched download. The pointer was drawn in and follows the real mouse.";
+  const line = "Red hour clip: our own build with mods in it.";
   const figcraft = render("figcraft");
   expect(figcraft.split(line)).toHaveLength(2);
   const credits = figcraft.split('id="credits"')[1]?.split("</section>")[0];

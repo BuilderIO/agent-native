@@ -30,3 +30,4 @@ Scores: darktable C (67.9), Lightroom Classic D (32.2) and RawTherapee D (23.2).
 - We chose eight photos in a row in darktable instead of its usual five, so that all 20 were on screen.
 - The apps’ JPEG quality scales differ, so quality 90 isn’t exactly the same setting in all three.
 - If any of the Macs were 5% faster or slower, all letters would stay the same.
+- The timer was set to stop if another app took over, but we didn’t record whether something briefly covered the window. Lightroom Classic’s import settings were checked in practice, not again in every round.

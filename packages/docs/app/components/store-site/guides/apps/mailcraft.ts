@@ -36,7 +36,6 @@ export const mailcraft: AppGuide = {
     {
       src: "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
       alt: "A week of invented meetings in MailCraft’s calendar",
-      caption: "This is the sample calendar. Picture from MailCraft’s makers.",
       source: "https://github.com/UCSLabs/mailcraft",
     },
   ],
@@ -154,17 +153,12 @@ export const mailcraft: AppGuide = {
     },
   ],
   studies: {},
-  credits: [
-    {
-      text: "Pictures: This is the sample calendar, a picture from MailCraft’s makers.",
-    },
-  ],
   stories: [
     {
       kind: "images",
       id: "old-mail",
       heading: "Can I bring years of old mail?",
-      body: "**First check where the old mail lives.** If it’s still on the server, connect the account in MailCraft’s desktop app. If the only copy is an Outlook .pst file, MailCraft says the desktop app can import it and show what came across. It can’t open an .ost file.\n\n**Keep the original archive.** The imported mail is a separate copy. Changes won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import. In the Agent-Native version, the import command told us the browser couldn’t do it.",
+      body: "**First check where the old mail lives.** If it’s still on the server, connect the account in MailCraft’s desktop app. If the only copy is an Outlook .pst file, MailCraft says the desktop app can import it and show what came across. It can’t open an .ost file.\n\n**Keep the original archive.** The imported mail is a separate copy. Changes won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import. The Agent-Native version’s import command says the browser can’t do it.",
       images: [
         {
           label: "MailCraft",
@@ -172,14 +166,7 @@ export const mailcraft: AppGuide = {
           alt: "MailCraft’s import window, with choices for where an old Outlook file’s mail and calendar should go",
         },
       ],
-      credit: [
-        "Picture from ",
-        {
-          text: "MailCraft’s makers",
-          href: "https://github.com/UCSLabs/mailcraft",
-        },
-        ", showing a sample .pst file. Use the desktop app to import your own.",
-      ],
+      credit: ["Use the desktop app to import your own."],
     },
     {
       kind: "story",
@@ -202,7 +189,7 @@ export const mailcraft: AppGuide = {
       kind: "images",
       id: "newsletters",
       heading: "Can it keep newsletters away from real people?",
-      body: "**Gmail users have a head start.** MailCraft’s guide says the desktop app shows Gmail’s own groups, including Promotions and Social. For other accounts, the release notes describe starting a rule by right-clicking a newsletter.\n\nThe separate tabs for people and mailing lists shown here come from our Split inbox mod. They’re part of the sample inbox in Agent-Native. You’ll still need to set up rules for your own mail in the desktop app.",
+      body: "**Gmail users have a head start.** MailCraft’s guide says the desktop app shows Gmail’s own groups, including Promotions and Social. For other accounts, the release notes describe starting a rule by right-clicking a newsletter.\n\nThe separate tabs for people and mailing lists in the picture come from our Split inbox mod, part of the sample inbox in Agent-Native. You’ll still need to set up rules for your own mail in the desktop app.",
       images: [
         {
           label: "MailCraft with the Split inbox mod",
@@ -210,7 +197,7 @@ export const mailcraft: AppGuide = {
           alt: "MailCraft’s sample inbox with separate Direct and Lists tabs above the messages",
         },
       ],
-      credit: ["The Split inbox mod is ours. The messages shown are examples."],
+      credit: ["Shown with our Split inbox mod."],
     },
   ],
 };

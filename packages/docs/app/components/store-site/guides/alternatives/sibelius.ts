@@ -4,21 +4,10 @@ import type { AlternativesGuide } from "../types";
 export const sibeliusAlternatives: AlternativesGuide = {
   slug: "sibelius",
   credits: [
-    {
-      text: "MuseScore Studio picture: Score from OpenScore, free to reuse under CC0.",
-    },
-    {
-      text: "MuseScore Studio picture: The Check page turns mod flags short rests in the first violin part. Check those spots before printing so the player has time to turn the page.",
-    },
-    {
-      text: "Picture: Avid",
-      href: "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
-    },
+    { text: "MuseScore Studio picture: shown with our Check page turns mod." },
+    { text: "Sibelius picture: the paid Ultimate edition." },
     {
       text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
-    },
-    {
-      text: "Sibelius picture: This is Sibelius Ultimate, the paid edition with the most features.",
     },
   ],
   lead: "Sibelius, MuseScore Studio and LilyPond all turn a full score into parts for each player. **MuseScore Studio works much like Sibelius, for free. In LilyPond you type the music as text.** Can you move your score, and will the page still turn during a rest?",
@@ -32,7 +21,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/sibelius-alternatives/sibelius-ultimate-main.webp",
         alt: "Sibelius Ultimate with a score for two guitars open, showing notes and tablature under the Notations tools",
         caption:
-          "This is Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
+          "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.",
         source:
           "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
       },
@@ -100,7 +89,6 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-main.webp",
           alt: "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio, with palettes of symbols on the left",
-          caption: "Score from OpenScore, free to reuse under CC0.",
         },
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-parts.webp",
@@ -109,15 +97,14 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-page-turns.webp",
           alt: "The Check page turns mod open over the first violin part in MuseScore Studio, listing turns with too little rest",
-          caption:
-            "The Check page turns mod flags short rests in the first violin part. Check those spots before printing so the player has time to turn the page.",
+          caption: "Shown with our Check page turns mod.",
         },
       ],
       review: {
         intro:
           "In MuseScore Studio, the conductor and the players can all use the same free app, and each player’s part shows where they will have to turn the page.",
         good: [
-          "**A change in the score reaches the parts.** We made all four players’ parts from Beethoven’s Grosse Fuge and could switch from the score to the cello part in a tab.",
+          "**A change in the score reaches the parts.** Each player’s part opens in its own tab, linked to the full score. We made all four parts from Beethoven’s Grosse Fuge and could switch straight to the cello part.",
           "**You can hand out the parts in one go.** The MuseScore handbook explains how to export each part as a separate PDF without a subscription.",
           "**You hear the notes as you enter them.** One musician singled out the playback and how quickly the notes appeared on the page.",
         ],
@@ -174,15 +161,10 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/sibelius/score-frescobaldi.webp",
           alt: "A Bach chorale typed as text on the left in Frescobaldi, with the finished one-page score on the right",
-          caption: "The music is Bach’s “Aus meines Herzens Grunde”.",
         },
         {
           src: "/store-preview/guides/sibelius/prelude-frescobaldi.webp",
           alt: "Chopin’s Prelude in C minor as LilyPond text on the left in Frescobaldi, with the finished one-page piano score on the right",
-          credit: {
-            text: "Notes: Magnus Lewis-Smith, Mutopia Project, CC0",
-            href: "https://github.com/MutopiaProject/MutopiaProject",
-          },
         },
       ],
       review: {
@@ -195,7 +177,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You type music, you don’t click it in.** Frescobaldi is a text editor for LilyPond files. Clicking a note moves the cursor to its text. People who sketch by ear with the mouse will feel this every day.",
-          "**Expect to repair scores you move in.** Of 20 MusicXML scores put through LilyPond’s converter, one came out right, 15 had mistakes such as missing ties or words under the wrong note, and four gave no page at all. Frescobaldi imports with LilyPond’s tools too, and its own MusicXML export is experimental.",
+          "**Expect to repair scores you move in.** Only one of the 20 MusicXML scores we put through LilyPond’s converter came out right. Fifteen had mistakes such as missing ties or words under the wrong note, and four gave no page at all. Frescobaldi imports with LilyPond’s tools too, and its own MusicXML export is experimental.",
           "**You check the page by making it again.** Frescobaldi’s own workflow is type, press the keys to run LilyPond, fix errors, then run it again to see the new page.",
         ],
         questions: [
@@ -247,7 +229,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens MusicXML" },
             { status: "verified", text: "Parts linked in tabs" },
-            "Free at any size. The Check page turns mod points out short rests, but you still move the breaks yourself. Check the placement of words and dynamics after importing MusicXML. In a score from an earlier version of MuseScore, the slurs and dynamics came through, but ‘sempre’ overlapped ‘pp’. This wasn’t a Sibelius file.",
+            "Free at any size. The Check page turns mod points out short rests, but you still move the breaks yourself. Check where words and dynamics land after importing MusicXML. In a score from an earlier version of MuseScore, “sempre” ended up on top of “pp”. We haven’t tried a file from Sibelius.",
           ],
         },
         {

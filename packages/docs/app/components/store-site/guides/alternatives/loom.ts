@@ -3,16 +3,11 @@ import type { AlternativesGuide } from "../types";
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
   credits: [
-    {
-      text: "Cap picture: The market is made up.",
-    },
-    {
-      text: "Agent-Native Clips pictures: The shop and the comments are made up. The Copy chapters mod for Agent-Native Clips puts your chapter list on the clipboard.",
-    },
+    { text: "Agent-Native Clips picture: shown with our Copy chapters mod." },
   ],
   lead: "What happens when you make your 26th walkthrough? **Loom** caps its free library at 25 videos. **Cap** gives you a native recorder with a local editor, and **Agent-Native Clips** lets you connect your own storage.",
   overview:
-    "Cap is a native app with a full local editor, and Agent-Native Clips is free for commercial use with storage you connect yourself. Neither replaces Loom on a phone, and Loom still looks after the videos for you. Cap’s free plan is for personal use, so check its paid desktop license before recording work.",
+    "Recording for work? Agent-Native Clips is free for that too, but you set up the storage yourself. Cap’s free plan covers personal use only, so check its paid desktop license first. Neither replaces Loom on a phone.",
   original: {
     intro:
       "Loom records your screen and camera, stores the video and gives you a link to send.",
@@ -77,7 +72,6 @@ export const loomAlternatives: AlternativesGuide = {
           width: 1920,
           height: 960,
           alt: "Cap’s editor with a recording of a market’s web page, tools on the left, style settings on the right and a timeline below",
-          caption: "The market is made up.",
         },
       ],
       review: {
@@ -134,13 +128,11 @@ export const loomAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/loom-alternatives/clips-recording.png",
           alt: "A checkout walkthrough playing in Agent-Native Clips, with a list of chapters below the video and two comments beside it",
-          caption: "The shop and the comments are made up.",
         },
         {
           src: "/store-preview/guides/loom-alternatives/clips-copy-chapters.webp",
           alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
-          caption:
-            "The Copy chapters mod for Agent-Native Clips puts your chapter list on the clipboard.",
+          caption: "Shown with our Copy chapters mod.",
         },
       ],
       review: {
@@ -209,16 +201,16 @@ export const loomAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Copies when Loom offers the MP4" },
             "Storage you connect",
-            "This works for public Loom videos. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom's free Starter plan includes no downloads.",
+            "This works for public Loom videos. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom’s free Starter plan includes no downloads.",
           ],
         },
       ],
       caption:
-        "Import behavior comes from Cap's and Clips' documentation. We haven’t tried either import.",
+        "This comes from Cap’s and Clips’ documentation. We haven’t tried either import.",
     },
     body: "**Check the copy before you cancel Loom.** Play the moved video and try a trim. If it still plays from Loom, you don’t have your own copy yet.",
     evidence: {
-      label: "Cap's guide to moving from Loom",
+      label: "Cap’s guide to moving from Loom",
       href: "https://cap.so/docs/migrating-to-cap",
     },
   },

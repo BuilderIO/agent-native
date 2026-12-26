@@ -47,11 +47,7 @@ export const googlePhotos: OriginalGuide = {
         },
       ],
       credit: [
-        "Picture: ",
-        {
-          text: "Immich's sharing guide",
-          href: "https://docs.immich.app/features/sharing",
-        },
+        { text: "Immich", href: "https://docs.immich.app/features/sharing" },
       ],
     },
   ],

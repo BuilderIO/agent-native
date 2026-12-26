@@ -1,7 +1,9 @@
+import enUS from "../../../i18n/en-US";
+import { SITE_URL } from "../../../seo";
 import { storeApps } from "../store-content";
 import { storeDestination } from "../store-destination";
 import { reviewCopy } from "../store-review-data";
-import { pictureCredit } from "./picture-credits";
+import { type PictureNote, slideCredits } from "./picture-credits";
 import type { Switching } from "./switching";
 import type {
   Credit,
@@ -12,7 +14,9 @@ import type {
   StudyClip,
   Verdict,
 } from "./types";
+import { creditParts, fullCredits } from "./works";
 
+type Messages = Pick<typeof enUS, "store">;
 const link = (text: string, href: string) => "[" + text + "](" + href + ")";
 /** A free app gets a Store link. A paid price links to its publisher. */
 export function priceMarkdown(
@@ -97,23 +101,29 @@ export function pointsMarkdown({ good, bad }: Verdict, level: string) {
   return [...list(reviewCopy.good, good), ...list(reviewCopy.bad, bad)];
 }
 
-export const creditText = (src: string) => {
-  const credit = pictureCredit(src);
-  if (!credit) return "";
-  const sources = [credit, ...(credit.more ?? [])].map(
-    ({ prefix, maker, href, suffix = "" }) =>
-      prefix + (href ? link(maker, href) : maker) + suffix,
-  );
-  return " · " + sources.join("");
-};
+const noteText = (note: PictureNote, { store }: Messages) =>
+  ({
+    "store.exampleAnswer": store.exampleAnswer,
+    "store.modDetail.spedUp": store.modDetail.spedUp,
+    "store.ownBuild": store.ownBuild,
+  })[note];
+const creditMarkdown = (
+  { credits, note }: ReturnType<typeof slideCredits>,
+  messages: Messages = enUS,
+) =>
+  (note ? " · " + noteText(note, messages) : "") +
+  (credits.length ? " · " + inlineMarkdown(creditParts(credits)) : "");
+
+export const creditText = (src: string, messages?: Messages) =>
+  creditMarkdown(slideCredits({ src }), messages);
+
+/** Where a page’s short credits are written out. */
+export const fullCreditsMarkdown = (label: string, file = fullCredits) =>
+  link(label, SITE_URL + file);
 
 /** A picture’s link, with its caption when it has one. */
 export const captioned = (picture: string, caption?: string) =>
   caption ? picture + " · " + caption : picture;
-
-/** The longer credit of a picture already links to its maker. */
-export const creditsLink = (credits: Inline[] | undefined, href?: string) =>
-  credits?.some((part) => typeof part !== "string" && part.href === href);
 
 export function galleryMarkdown(
   pictures: (
@@ -121,9 +131,9 @@ export function galleryMarkdown(
         src: string;
         alt: string;
         caption?: string | undefined;
-        credit?: Credit;
+        credit?: Credit | Credit[];
         credits?: Inline[];
-        clip?: StudyClip;
+        clip?: StudyClip | undefined;
       }
     | undefined
   )[],
@@ -132,22 +142,17 @@ export function galleryMarkdown(
   const entries = new Map<string, string>();
   for (const picture of pictures) {
     if (!picture) continue;
-    const { src, alt, caption, credit, credits, clip } = picture;
+    const { src, alt, caption, credits, clip } = picture;
     if (clip) {
       entries.set(src, clipMarkdown(clip));
       continue;
     }
-    const maker = pictureCredit(src);
-    if (!maker && !credit && !credits) continue;
-    let line = captioned(link(alt, src), caption);
-    if (credit) {
-      line +=
-        " · " + (credit.href ? link(credit.text, credit.href) : credit.text);
-      if (credit.license) line += " · " + credit.license;
-    }
-    if (credits?.length) line += " · " + inlineMarkdown(credits);
-    if (credit?.href !== maker?.href && !creditsLink(credits, maker?.href))
-      line += creditText(src);
+    const filed = slideCredits(picture);
+    if (!filed.credits.length && !filed.note && !credits) continue;
+    const line =
+      captioned(link(alt, src), caption) +
+      creditMarkdown(filed) +
+      (credits?.length ? " · " + inlineMarkdown(credits) : "");
     entries.set(src, line);
   }
   return Array.from(entries.values());
@@ -208,7 +213,7 @@ export function studyMarkdown(study: Study | StoryStudy) {
             (image) =>
               link(image.label + " detail", image.src) + creditText(image.src),
           ),
-          inlineMarkdown(study.credit),
+          ...(study.credit ? [inlineMarkdown(study.credit)] : []),
           ...(study.clip ? [clipMarkdown(study.clip)] : []),
         ]
   ).join("\n\n");

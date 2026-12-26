@@ -102,7 +102,7 @@ export const midjourney: GuideData = {
         id: "learns-your-taste",
         name: "Learns your taste",
         values: ["verified", "partial", "partial"],
-        note: "Midjourney builds a style from pictures you rank. In ComfyUI and InvokeAI you add a small style file, called a concept or LoRA, a small add-on that copies a look.",
+        note: "Midjourney builds a style from pictures you rank. In ComfyUI and InvokeAI, you can add a small file called a concept or LoRA to copy a look.",
         sources: [
           "https://docs.midjourney.com/hc/en-us/articles/32433330574221-Personalization",
           "https://github.com/Comfy-Org/ComfyUI#readme",

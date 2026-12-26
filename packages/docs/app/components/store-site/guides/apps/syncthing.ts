@@ -29,16 +29,12 @@ export const syncthing: AppGuide = {
       width: 1800,
       height: 1330,
       alt: "Ignore Patterns for the Earth from Above folder, with /Archive and *.tmp on separate lines",
-      caption:
-        "Ignore rules set for one folder on Studio Mac kept the Archive subfolder and a .tmp file on that copy.",
     },
     {
       src: "/store-preview/guides/dropbox/syncthing-dec23-recent.png",
       width: 1800,
       height: 816,
       alt: "Recent changes from Studio Mac, including three entries for Captions.txt and a deletion for Red Dunes.jpg",
-      caption:
-        "The three entries for Captions.txt cover the first sync and two later edits.",
     },
     {
       src: "/store-preview/guides/dropbox/syncthing-dec23-versioning.png",
@@ -51,15 +47,6 @@ export const syncthing: AppGuide = {
       width: 1800,
       height: 820,
       alt: "Restore Versions lists Captions.txt and Red Dunes.jpg with neither selected",
-      caption: "We didn’t restore either file.",
-    },
-    {
-      src: "/store-preview/guides/dropbox/syncthing-dec23-receive-only.png",
-      width: 1110,
-      height: 946,
-      alt: "Earth from Above in Receive Only mode with one local addition and Studio Mac listed as the other device",
-      caption:
-        "A draft added to the receive-only folder on Laptop was absent from Studio eleven seconds later.",
     },
   ],
   headline: "How do I share a folder?",
@@ -89,7 +76,7 @@ export const syncthing: AppGuide = {
           app: "Folder shared by two copies of Syncthing on one Mac",
           cells: [
             { status: "verified", text: "Edits and a deletion came across" },
-            "We ran two copies of Syncthing on one Mac. Two edits to a caption and the deletion of a JPEG all reached the second copy. We didn’t test separate computers.",
+            "Two edits to a caption and the deletion of a JPEG reached the second copy on one Mac. Separate computers weren’t tested.",
           ],
         },
         {
@@ -165,11 +152,6 @@ export const syncthing: AppGuide = {
       "Pictures: These show two copies of Syncthing on one Mac, called Studio (listed as Studio Mac) and Laptop. We set ignore rules for one folder on Studio Mac; the Archive subfolder and a .tmp file stayed on that copy. The three entries for Captions.txt cover the first sync and two later edits. We didn’t restore either file. We added a draft to the receive-only folder on Laptop; eleven seconds after the draft was added, it was absent from Studio.",
     ],
   ],
-  credits: [
-    {
-      text: "Dropbox picture: The profile photos are covered.",
-    },
-  ],
   stories: [
     {
       kind: "story",
@@ -244,7 +226,18 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. A receive-only folder keeps your local edits from spreading to the other computers.** It still takes updates from those devices.",
+            "**Yes. A receive-only folder keeps your local edits from spreading while it still takes updates from your other computers.** In our test, a draft added on Laptop was absent from Studio eleven seconds later.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Syncthing",
+              src: "/store-preview/guides/dropbox/syncthing-dec23-receive-only.png",
+              alt: "Earth from Above in Receive Only mode with one local addition and Studio Mac listed as the other device",
+              width: 1110,
+              height: 946,
+            },
           ],
         },
         {

@@ -13,7 +13,7 @@ export const datagrip: GuideData = {
         id: "browse-tables",
         name: "Browse and filter table data",
         values: ["verified", "verified", "verified"],
-        note: "In DBeaver and DbGate, you can open a table, scroll its rows, and sort and filter them without writing SQL. In DataGrip, the arrows in a column header sort the column (clicking the name only selects it), and a cell’s Filter by menu filters the whole table without typing SQL. Its header filter icon only filters the rows already loaded (500 in our check).",
+        note: "In DBeaver and DbGate, you can open a table, scroll its rows, and sort and filter them without writing SQL. In DataGrip, the arrows in a column header sort the column (clicking the name only selects it), and a cell’s Filter by menu filters the whole table without typing SQL. The filter icon in the header only searches the rows already loaded. In our example, that meant just 500 rows.",
         sources: [
           "",
           "https://github.com/dbeaver/dbeaver/wiki/Data-Editor",
@@ -391,7 +391,7 @@ export const datagrip: GuideData = {
     ],
     [
       "Who should stay with DataGrip?",
-      "**Stay if you compare databases, chart results and rename things often.** No one free app here does all of that. Stay, too, if you only use it for personal projects, where it’s already free. Switch if you mostly look things up and fix the odd row.",
+      "**Stay if you compare databases, chart results and rename things often.** No one free app here does all of that. Switch if you mostly look things up and fix the odd row.",
       "How DataGrip compares two databases",
       "https://www.jetbrains.com/help/datagrip/schema-comparison-and-migration.html",
     ],
@@ -399,5 +399,5 @@ export const datagrip: GuideData = {
   takeaway:
     "**Switch to DBeaver** if you use many kinds of database at work and want one free app.\n\n**Switch to DbGate** if MongoDB at work is the gap DBeaver leaves.\n\n**Stay with DataGrip** if you write complex SQL for most of the day. Its completion, safe renaming and comparisons are the parts the free apps don’t match together. Stay, too, if you only use it for personal projects, where it is already free.",
   method:
-    "DBeaver’s Features grade went from a C to a B because we now give half a point for features its maker sells in paid editions. The free version didn’t change.",
+    "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community.",
 };

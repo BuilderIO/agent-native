@@ -5,16 +5,19 @@ import macApps from "../../../scripts/store-evidence/psd-import/mac-apps/results
 import psds from "../../../scripts/store-evidence/psd-import/sources.json";
 import { benchmarkMethodology } from "./benchmark-pages";
 import type { Switching } from "./guides/switching";
+import type { Credit } from "./guides/types";
+import { works } from "./guides/works";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { evidenceUrl } from "./store-photo-report-data";
+import { CreditLine, creditText } from "./store-picture-credit";
 import { SwitchingAnswer } from "./store-switching";
 
 export type FileView = {
   name: string;
   result: string;
   source: string;
-  credit?: React.ReactNode;
+  credit?: Credit;
   sourceLabel?: string;
   anchor?: string;
   images: { label: string; src: string; editor?: string }[];
@@ -142,8 +145,8 @@ export function FileGallery({ files }: { files: FileView[] }) {
           <div className="mt-4 flex flex-wrap justify-between gap-3 text-sm">
             <span aria-live="polite">{file.result}</span>
             {file.credit && (
-              <span className="text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
-                {file.credit}
+              <span className={creditText}>
+                <CreditLine credits={[file.credit]} />
               </span>
             )}
             <a className="underline! underline-offset-4" href={file.source}>
@@ -182,26 +185,14 @@ export function FileDetails({
     </details>
   );
 }
-const attribution = {
-  omega: "Messier 17", // i18n-ignore: English editorial image credit.
-  cropCredit: "Cropped and color adjusted", // i18n-ignore: English editorial image credit.
-};
 const omegaNebula: FileView = {
   anchor: "psd-m17",
   name: "Omega Nebula", // i18n-ignore: English editorial edition only.
   source: "https://esahubble.org/projects/fits_liberator/m17data/",
   sourceLabel: "Download the Hubble project",
   result:
-    "We hid the adjustment on the red exposure. The warm dust clouds turned blue in both editors. The two exports differed by at most six levels per color channel.",
-  credit: (
-    <>
-      {attribution.omega} · <a href="https://www.esa.int/">ESA</a>,{" "}
-      <a href="https://www.nasa.gov/">NASA</a> and J. Hester (Arizona State
-      University) ·{" "}
-      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·{" "}
-      {attribution.cropCredit}
-    </>
-  ),
+    "Hiding the adjustment on the red exposure turned the warm dust clouds blue in both editors. The two exports differed by no more than six levels per color channel.",
+  credit: works.omegaNebula,
   images: [
     { label: "Original", src: "/store-preview/samples/psd/m17-embedded.webp" },
     {
@@ -532,7 +523,7 @@ const article = {
   gradeMethod: "How we checked these files",
   compareCode: "Pixel comparison code",
   comparison:
-    "We also tried the same 26 small PSDs in the PhotoCraft 0.24.6 and Compositor 2.1.1 Mac apps. Each isolates a feature such as a blend mode or a color adjustment. To pass, a file has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right.",
+    "Will a PSD still look right back in Photoshop? We tried the same 26 small files in PhotoCraft 0.24.6 and Compositor 2.1.1 for Mac. Each isolates one feature, such as a blend mode or color adjustment. Our only edit was adding an empty layer. To pass, a file had to look right in the app and again in Photoshop, with that layer in place.",
   compositor:
     "Compositor opened 23 of the same 26 files and turned down the three 32-bit ones. Before importing most of them, it listed what it would change or leave out. Color adjustments caused most of its misses. It skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
   psdMethod:

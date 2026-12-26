@@ -7,7 +7,7 @@ export const musescore: AppGuide = {
   path: "/apps/reviews/musescore/",
   title: "MuseScore Studio review: Can it replace Sibelius in 2027?",
   description:
-    "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See what happens to an old Sibelius score on the way in.",
+    "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See how to move a Sibelius score and what to check before printing.",
   edition:
     "Tested December 2026 · MuseScore Studio 4.7.8 on a Mac with Apple silicon",
   choice: "A free, open-source Sibelius alternative for ensembles of any size",
@@ -27,8 +27,7 @@ export const musescore: AppGuide = {
     {
       src: "/store-preview/guides/musescore/page-turns-musescore.webp",
       alt: "The Check page turns window in MuseScore Studio listing page turns with little or no rest",
-      caption:
-        "The Check page turns mod for MuseScore Studio, run here on the first violin in the full score.",
+      caption: "Shown with our Check page turns mod.",
     },
   ],
   verdict: {
@@ -49,7 +48,7 @@ export const musescore: AppGuide = {
   body: "The keyboard shortcuts take some relearning. **Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth.** The quarter note is on 5. You can reassign the keys if that drives you mad.",
   result:
     "Each player gets a part in a tab of its own, linked to the full score. Check it there before you print. A good page turn in the full score tells you little about the turns in the cello part.",
-  snag: "Look closely at expression marks before printing. In the imported quartet, the word “sempre” overlaps the marking “pp”. It’s easy to miss at a full-page zoom.",
+  snag: "Zoom in on expression marks before you print an imported score. Words and dynamics can land on top of each other, and that’s easy to miss when the whole page is in view.",
   comparison: "Features",
   tradeoff:
     "**You can write for a full orchestra and export the players’ parts for free.** Avid’s reference guide lists a limit of eight staves for Sibelius First. The advantage of Sibelius Ultimate comes at print time. It can place page breaks at rests. In MuseScore Studio the Check page turns mod shows you where to look, and you move the breaks yourself.",
@@ -72,7 +71,7 @@ export const musescore: AppGuide = {
           app: "MusicXML opened in MuseScore Studio",
           cells: [
             { status: "partial", text: "Compare against the printout" },
-            "Expression marks and page turns need checking: in an imported quartet, “sempre” overlapped “pp”. We haven’t tested whether Sibelius reopens scores edited in MuseScore Studio, because the trial didn’t activate in our setup.",
+            "Check expression marks and page turns before you print. We couldn’t try a Sibelius export or send an edited score back because the Sibelius trial didn’t activate in our setup.",
           ],
         },
         {
@@ -98,11 +97,10 @@ export const musescore: AppGuide = {
     ],
   ],
   credits: [
+    { text: "MuseScore Studio picture: shown with our Check page turns mod." },
+    { text: "Sibelius picture: the paid Ultimate edition." },
     {
-      text: "Pictures: The Check page turns mod for MuseScore Studio, run here on the first violin in the full score, flags short rests in the first violin part. Check those spots before printing so the player has time to turn the page.",
-    },
-    {
-      text: "The Sibelius picture shows Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
+      text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
     },
   ],
   original: "sibelius",
@@ -111,7 +109,7 @@ export const musescore: AppGuide = {
       kind: "images",
       id: "opening-an-imported-score",
       heading: "Can MuseScore Studio open scores from other apps?",
-      body: "**Yes, through MusicXML, but proofread the result.** In a Beethoven quartet we imported, the slurs and dynamics came across, but the word “sempre” landed on top of “pp”. That file came from an earlier version of MuseScore, so it doesn’t show how a Sibelius export will look. **Check the markings in each player’s part at full size before printing.**",
+      body: "**Yes, through MusicXML, but proofread the result.** Slurs and dynamics came across in the Beethoven quartet we imported, but the word “sempre” landed on top of “pp”. That score was made in an earlier version of MuseScore, so a Sibelius export may bring different problems. **Check the markings in each player’s part at full size before printing.**",
       images: [
         {
           label: "MuseScore Studio, page one",
@@ -123,14 +121,6 @@ export const musescore: AppGuide = {
           src: "/store-preview/guides/musescore/overlap-musescore.webp",
           alt: "Overlapping sempre and pp markings in MuseScore Studio",
         },
-      ],
-      credit: [
-        "Beethoven, Grosse Fuge, Op. 133, from ",
-        {
-          text: "OpenScore String Quartets",
-          href: "https://musescore.com/user/37221589/scores/10502527",
-        },
-        ", CC0.",
       ],
     },
     {
@@ -144,14 +134,6 @@ export const musescore: AppGuide = {
           src: "/store-preview/guides/musescore/page-turns-musescore.webp",
           alt: "Check page turns in MuseScore Studio, set to four beats of rest, listing turns in the first violin in the full score",
         },
-      ],
-      credit: [
-        "Beethoven, Grosse Fuge, Op. 133, from ",
-        {
-          text: "OpenScore String Quartets",
-          href: "https://musescore.com/user/37221589/scores/10502527",
-        },
-        ", CC0.",
       ],
     },
     {
@@ -170,14 +152,6 @@ export const musescore: AppGuide = {
           src: "/store-preview/guides/musescore/parallels-score-musescore.webp",
           alt: "The first pair of parallel octaves highlighted in blue in both violin parts in MuseScore Studio",
         },
-      ],
-      credit: [
-        "Beethoven, Grosse Fuge, Op. 133, from ",
-        {
-          text: "OpenScore String Quartets",
-          href: "https://musescore.com/user/37221589/scores/10502527",
-        },
-        ", CC0.",
       ],
     },
   ],

@@ -1,17 +1,10 @@
 import { clipSlide, excalidrawPlan, graphvizEdit } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const omnigraffleAlternatives: AlternativesGuide = {
   slug: "omnigraffle",
-  credits: [
-    {
-      text: "Graphviz picture: Graphviz Online can draw a flowchart, though the lines take long detours.",
-    },
-    {
-      text: "Excalidraw clip: The launch plan is made up.",
-    },
-  ],
   lead: "**Neither free tool here matches OmniGraffle’s combination of scale drawing, layers and hand-tuned automatic layouts.** **Excalidraw** covers quick collaborative flowcharts in a browser, and **Graphviz Online** draws network maps from a text list of connections.",
   overview:
     "**Excalidraw** is for fast, shared sketching in a browser without an account, and can’t open OmniGraffle files. **Graphviz Online** runs the same automatic layout engine behind OmniGraffle from DOT text, and we found no DOT export in OmniGraffle.",
@@ -202,9 +195,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/omnigraffle-alternatives/circle-graphviz.webp",
           alt: "Eighteen airports placed in a circle in Graphviz Online, with lines for the airline routes between them",
-          credit: {
-            text: "Airlines demo database by Postgres Professional, MIT",
-          },
+          credit: works.airlines,
         },
         {
           src: "/store-preview/guides/omnigraffle-alternatives/network-graphviz.webp",
@@ -217,8 +208,6 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/omnigraffle-alternatives/flowchart-graphviz.webp",
           alt: "The late flight plan in Graphviz Online, with groups for operations, crew and passengers",
-          caption:
-            "Graphviz Online can draw a flowchart, though the lines take long detours.",
         },
       ],
       review: {
@@ -231,7 +220,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You can’t nudge a single box or label.** Unlike OmniGraffle, every tweak has to be typed in DOT text or solved by switching layout algorithms.",
-          "**Flowcharts aren’t its strong suit.** Everything is styled in text with no visual buttons, and in our flowchart, a few lines took long detours.",
+          "**You can’t drag a line out of the way.** Some lines in our flowchart took long detours. You control the styling through text and can try a different layout.",
           "**Very large networks can fail in the browser.** One user reported a large diagram failing in the web editor, so test a slice first.",
         ],
         quotes: [
@@ -295,8 +284,8 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           app: "Excalidraw",
           cells: [
             { status: "missing", text: "Cannot open OmniGraffle files" },
-            { status: "missing", text: "Our SVG arrived as one flat picture" },
-            "Shapes in that picture cannot be edited.",
+            { status: "missing", text: "Our SVG opened as a single picture" },
+            "You’ll need to redraw any shapes you want to edit separately.",
           ],
         },
         {
@@ -304,7 +293,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "No DOT export found in OmniGraffle" },
             { status: "partial", text: "Takes DOT text only" },
-            "You can’t drag boxes in Graphviz Online. Change the DOT text or try another layout. The one DOT file we tried in OmniGraffle, without an account, didn’t open.",
+            "You can’t drag boxes in Graphviz Online. Change the DOT text or try another layout. OmniGraffle lists partial support for DOT, but the one file we tried without an account didn’t open.",
           ],
         },
       ],

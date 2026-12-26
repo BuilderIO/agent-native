@@ -5,13 +5,14 @@ import {
   squooshResize,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tinypngAlternatives: AlternativesGuide = {
   slug: "tinypng",
   credits: [
     {
-      text: "Squoosh butterfly clip: We cut the right side to eight colors on purpose. This isn’t Squoosh’s usual quality. In the lighthouse clip, we only changed the Quality setting.",
+      text: "Squoosh butterfly clip: we set the right side to eight colors on purpose.",
     },
   ],
   lead: "**If you want free batch compression without uploading files or hitting a 5 MB cap, MAZANOKE replaces TinyPNG’s website on your own device.** **Squoosh** is better when you want to inspect quality on one hero image before saving, while **TinyPNG** still wins for automated WordPress uploads.",
@@ -76,11 +77,7 @@ export const tinypngAlternatives: AlternativesGuide = {
           width: 1440,
           height: 1006,
           alt: "Five finished photos in MAZANOKE, each with its new file size, the percentage saved and a Download button, and Download all above them",
-          credit: {
-            text: "Eagle owl: indygnome, CC BY 2.0. Both heath photos: Kees, CC0. Fox: Jonatan Pie, CC0. Bus: Pablo Garcia Saldaña, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-            license: "https://creativecommons.org/licenses/by/2.0/",
-          },
+          credit: works.owl,
         },
         {
           src: "/store-preview/guides/tinypng/settings-mazanoke.webp",
@@ -106,7 +103,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How much smaller do pictures get in MAZANOKE?",
-            a: "It depends on the picture. At the standard settings, five photos came out 8% to 62% smaller. Four small symbols, saved as PNGs with at most 256 colors, came out 9% to 20% bigger. Check the saving in the list before you download.",
+            a: "Check the size before you download, especially for icons. At the standard settings our five photos shrank by 8% to 62%. Four small symbols grew by 9% to 20% when saved as PNGs with up to 256 colors.",
             sources: [
               [
                 "The MAZANOKE version we tried",

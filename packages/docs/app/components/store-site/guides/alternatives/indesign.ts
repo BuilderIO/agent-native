@@ -1,17 +1,11 @@
 import { clipSlide, designcraftMagazine } from "../clips";
 import type { AlternativesGuide } from "../types";
+import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
-  credits: [
-    {
-      text: "Scribus picture: This is Scribus 1.6.3, not the newest version.",
-    },
-    {
-      text: "DesignCraft pictures: DesignCraft 0.22.0 on the web, including our own layout with Paragraph Styles open.",
-    },
-  ],
+  credits: [{ text: "Scribus picture: version 1.6.3, not the newest." }],
   lead: "**Scribus is the safer free choice for new print work, while DesignCraft is the free alternative whose command-line tool opened .indd files.** Neither can replace InDesign if a client expects an editable InDesign file back.",
   overview:
     "**Scribus** has more than twenty years of print work behind it, and its makers recommend its stable version for production. **DesignCraft** follows InDesign more closely and makes ebooks, but its makers still call it pre-alpha. Neither saves .indd files, and both struggle with InDesign layouts you bring over.",
@@ -102,21 +96,13 @@ export const indesignAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/indesign/page-scribus.webp",
           alt: "A two-page newsletter called The Heath Post in Scribus, with photos of heather and an owl, arrows between the text frames, and lists of page objects and text styles on the right",
-          caption: "This is Scribus 1.6.3, not the newest version.",
-          credit: {
-            text: "Eagle owl: indygnome, CC BY 2.0. Heath: Kees, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-            license: "https://creativecommons.org/licenses/by/2.0/",
-          },
+          caption: "Version 1.6.3, not the newest.",
+          credit: works.owl,
         },
         {
           src: "/store-preview/guides/indesign/export-scribus.webp",
           alt: "Scribus’s Save as PDF window beside the newsletter, with crop marks, registration marks, color bars and page information switched on",
-          credit: {
-            text: "Eagle owl: indygnome, CC BY 2.0. Heath: Kees, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
-            license: "https://creativecommons.org/licenses/by/2.0/",
-          },
+          credit: works.owl,
         },
       ],
       review: {
@@ -192,7 +178,6 @@ export const indesignAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "DesignCraft with a magazine spread called First light, a Japanese print of Mount Fuji. The pointer drags a red sun up from behind the mountain and back down.",
-          caption: "This is DesignCraft 0.22.0 on the web.",
         }),
         clipSlide(designcraftMagazine),
         {
@@ -204,7 +189,7 @@ export const indesignAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "DesignCraft feels closest to InDesign and is the only free alternative here whose command-line tool opened .indd files, though Get installs its 0.22.0 web edition rather than that 0.23.0 command-line tool.",
+          "DesignCraft feels closest to InDesign. Its 0.23.0 command-line tool was the only free option here that opened .indd files. Get installs the 0.22.0 web edition, where we haven’t tried .indd files.",
         good: [
           "**Old .indd files can be rescued without renewing Adobe.** Its command-line tool opened all four InDesign layouts we tried, though all four lost some text.",
           "**Text flows between frames.** In the web edition, adding a line in one frame pushes its last line into the next, much as in InDesign.",
@@ -315,7 +300,7 @@ export const indesignAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "In DesignCraft’s 0.22.0 web edition, we opened IDML, made an edit and saved it back for InDesign. We chose 20 layouts, but four have no result. In Scribus 1.6.3, we only opened the layouts, because it can’t save IDML.",
+        "We edited IDML layouts in DesignCraft’s web edition (0.22.0) and sent them back to InDesign. We could judge 16 of 20 layouts. Scribus 1.6.3 can only open IDML, so for its 20 layouts we checked only how they looked on opening.",
     },
     body: "**Sending a DesignCraft layout back to InDesign is still a gamble.** Failures among the 11 IDML layouts included shifted colors (their saved files were missing their color profile, though we didn’t test whether that caused the shift), lost front pages, different line breaks, moved frames, lost italics or spacing, and one file that crashed InDesign on reopening. All nine judged layouts with linked pictures failed, though not always because of the pictures; none of the five that passed had linked pictures, and four of those five came from the same project.\n\n**Relinking pictures embeds them, and EPS art stayed missing.** Linked pictures start out missing until you choose their folder in the Links panel, after which they are saved inside the file. Without the original fonts, text can clip quietly at the end of a frame, and endnotes disappear without warning.",
     evidence: {

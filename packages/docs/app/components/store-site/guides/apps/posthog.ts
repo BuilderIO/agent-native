@@ -85,14 +85,6 @@ export const posthog: AppGuide = {
           alt: "Amplitude’s illustration of a conversion funnel from a welcome page to an upgrade.",
         },
       ],
-      credit: [
-        "Amplitude’s funnel illustration comes from ",
-        {
-          text: "its website",
-          href: "https://amplitude.com/web-analytics",
-        },
-        ".",
-      ],
     },
     {
       kind: "images",
@@ -105,14 +97,6 @@ export const posthog: AppGuide = {
           src: "/store-preview/guides/posthog/replay-amplitude.webp",
           alt: "Amplitude’s illustration of a recorded checkout beside a timed list of events.",
         },
-      ],
-      credit: [
-        "Amplitude’s checkout illustration comes from ",
-        {
-          text: "its session replay page",
-          href: "https://amplitude.com/session-replay",
-        },
-        ".",
       ],
     },
     {
@@ -143,7 +127,7 @@ export const posthog: AppGuide = {
   questions: [
     [
       "What happens when I pass PostHog’s free limit?",
-      "**Without a card, PostHog stops collecting and you aren’t charged.** With a card, you pay for the extra unless you set a billing limit. Set one for each PostHog product you use. Anything over your limit is lost for good once a short grace period ends.",
+      "**Without a card, PostHog stops collecting and you aren’t charged.** With a card, you pay for extra usage. Set a billing limit for each product that allows one. PostHog says you can’t cap the cost of keeping logs longer. Anything over your limit is lost for good once a short grace period ends.",
       "PostHog’s billing limits",
       "https://posthog.com/docs/billing/limits-alerts",
     ],

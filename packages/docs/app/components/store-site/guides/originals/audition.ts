@@ -1,5 +1,6 @@
 import { auditionPerformance } from "../audition-performance";
 import type { OriginalGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const audition: OriginalGuide = {
@@ -14,24 +15,16 @@ export const audition: OriginalGuide = {
     {
       src: "/store-preview/guides/audition/audition-main.webp",
       alt: "A narrated episode in Audition’s Multitrack view, with voice clips on one track and music on three others",
-      credit: {
-        text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-      },
+      credit: works.macleod,
     },
     {
       src: "/store-preview/guides/audition/audition-spectral.webp",
       alt: "Audition’s spectral view of a voice recording, with one of two bright bars selected",
-      caption: "Narration: Farthest North, LibriVox, public domain.",
-      credit: {
-        text: "Narration: Farthest North, LibriVox, public domain.",
-      },
     },
     {
       src: "/store-preview/guides/audition/audition-mixer.webp",
       alt: "Audition’s mixer while an episode plays, with the narrator’s meter high and the music lower",
-      credit: {
-        text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-      },
+      credit: works.macleod,
     },
   ],
   studies: [
@@ -47,20 +40,7 @@ export const audition: OriginalGuide = {
           alt: "Volume lines dipping under the narrator’s voice on two music tracks in SoundCraft",
         },
       ],
-      credit: [
-        "Narration: ",
-        {
-          text: "Farthest North",
-          href: "https://archive.org/details/farthestnorth_2506_librivox",
-        },
-        ", LibriVox, public domain.",
-        " Music: Frost Waltz, Reawakening and Ascending the Vale by ",
-        {
-          text: "Kevin MacLeod",
-          href: "https://incompetech.com",
-        },
-        ", CC BY 4.0.",
-      ],
+      credit: [...creditParts([works.macleod])],
     },
   ],
   choices: [],
