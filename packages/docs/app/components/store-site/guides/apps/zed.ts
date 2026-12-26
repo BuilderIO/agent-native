@@ -268,7 +268,7 @@ export const zed: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "You can open the same folder in both editors. In our save test, Zed dropped the extra blank line we added at the end of package.json in all 10 projects. Everything else stayed the same.",
+        "You can open the same folder in both editors. Zed kept our extra blank line at the end of package.json in 0 of 10 projects. Its default setting, ensure_final_newline_on_save, leaves one final newline.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -296,8 +296,8 @@ export const zed: AppGuide = {
     },
     body: "**Search Zed’s catalog for the extensions you rely on before you move.** Try your formatter and debugger on a real project, too.",
     evidence: {
-      label: "Moving from VS Code to Zed",
-      href: "https://zed.dev/docs/migrate/vs-code",
+      label: "Zed 1.33.0 default settings",
+      href: "https://github.com/zed-industries/zed/blob/v1.33.0/assets/settings/default.json",
     },
   },
   takeaway:

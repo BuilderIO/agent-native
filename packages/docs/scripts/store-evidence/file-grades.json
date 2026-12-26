@@ -826,14 +826,10 @@
     "label": "Projects that kept the exact edit",
     "total": 10,
     "passed": {},
+    "counts": {
+      "Zed": "0 of 10 projects kept our extra blank line at the end of package.json. Zed 1.33.0 defaults to one final newline, so we don’t grade that edit. All other content stayed intact."
+    },
     "separate": {
-      "Zed": {
-        "method": "save",
-        "passed": 0,
-        "total": 10,
-        "label": "Projects that kept the added blank line",
-        "detail": "Zed 1.33.0 on Ubuntu 24.04 kept the extra blank line at the end of package.json in 0 of 10 published npm projects. We required an exact match after saving. Every file matched its original byte for byte, so the only missing change was the blank line. We didn’t test reopening the projects in another editor."
-      },
       "VS Code (OSS)": {
         "method": "save",
         "passed": 10,
