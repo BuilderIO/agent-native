@@ -22,7 +22,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "In Substance 3D Designer you never paint a brick wall. You connect blocks: one makes the brick pattern, another chips the edges, another adds dirt. Change a block near the start and everything after it follows. It’s satisfying when it works and bewildering when the web of lines gets big.",
+        "In Substance 3D Designer you never paint a brick wall. You connect blocks: one makes the brick pattern, another chips the edges, another adds dirt. **Change a block near the start and everything after it follows.** It’s satisfying when it works and bewildering when the web of lines gets big.",
       good: [
         "**Nothing you make is final.** Change the size of the pattern a week later, and the wear you added on top stays.",
         "**Your materials keep their controls in Painter.** Whoever paints with your material can still move the sliders you chose to share.",
@@ -66,7 +66,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
   apps: {
     "material-maker": {
       intro:
-        "A free app where you connect building blocks to make a material and see it on a model as you work.",
+        "A free app where you connect building blocks to make a material and **see it on a model as you work**.",
       good: "**You can start with patterns and noises instead of making your own.** Its library lists them beside your blocks, and the previews show the result flat and on a model. It exports for Unity, Unreal and Godot, and can paint your material onto a 3D model.",
       bad: "**You’d start your Designer materials again.** Its documentation doesn’t list Designer’s files among those it opens. For Blender, its manual says it exports the images and you connect them yourself.",
       slides: [
@@ -129,7 +129,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     },
     materialcraft: {
       intro:
-        "MaterialCraft suits Designer users who want familiar controls and a library of patterns to adapt.",
+        "MaterialCraft suits Designer users who want **familiar controls and a library of patterns to adapt**.",
       good: "**Your Designer habits carry over.** MaterialCraft’s guide describes how to search for a block, connect it and adjust it in a panel on the right.",
       bad: "**Try a pattern at full size before you build on it.** A block that previews well can fail when you need a more detailed texture.",
       slides: [

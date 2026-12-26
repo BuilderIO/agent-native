@@ -124,7 +124,7 @@ export const miroAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free whiteboard for sketching with guests. They can join by link without signing up.",
+        "Excalidraw is a free whiteboard for sketching with guests. They can **join by link without signing up**.",
       slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
         intro:
@@ -199,7 +199,7 @@ export const miroAlternatives: AlternativesGuide = {
     },
     mermaid: {
       intro:
-        "Use Mermaid Live Editor for diagrams that change often. You edit the text and the free editor lays out the diagram.",
+        "Use Mermaid Live Editor for **diagrams that change often**. You edit the text and the free editor lays out the diagram.",
       slides: [
         {
           src: "/store-preview/guides/miro-alternatives/sequence-mermaid.webp",

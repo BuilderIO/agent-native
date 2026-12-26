@@ -117,7 +117,7 @@ export const tableplusAlternatives: AlternativesGuide = {
   apps: {
     dbeaver: {
       intro:
-        "DBeaver Community is a free, open source choice for keeping related queries and tables open together. If the table list feels crowded, DBeaver recommends Simple view.",
+        "DBeaver Community is a free, open source choice for **keeping related queries and tables open together**. If the table list feels crowded, DBeaver recommends Simple view.",
       slides: [
         {
           src: "/store-preview/guides/tableplus/query-dbeaver.webp",
@@ -221,7 +221,7 @@ export const tableplusAlternatives: AlternativesGuide = {
     },
     dbgate: {
       intro:
-        "DbGate Community is a free, open source choice if you work with both SQL and MongoDB. You can check the SQL behind your edits before you save.",
+        "DbGate Community is a free, open source choice if you **work with both SQL and MongoDB**. You can check the SQL behind your edits before you save.",
       slides: [
         {
           src: "/store-preview/guides/tableplus/query-dbgate.webp",

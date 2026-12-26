@@ -123,7 +123,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   apps: {
     drawdb: {
       intro:
-        "drawDB is a free, open source editor for designing a database on your own. You can mix typing DBML with moving tables by hand.",
+        "drawDB is a free, open source editor for designing a database on your own. You can **mix typing DBML with moving tables by hand**.",
       slides: [
         clipSlide(drawdbSchema),
         clipSlide(drawdbEdit),
@@ -209,7 +209,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
     },
     chartdb: {
       intro:
-        "ChartDB is an open-source diagram editor for people who start from SQL and want to export SQL again. Check imported DBML carefully.",
+        "ChartDB is an open-source diagram editor for people who **start from SQL and want to export SQL again**. Check imported DBML carefully.",
       slides: [
         {
           src: "/store-preview/guides/dbdiagram-io/diagram-chartdb.webp",

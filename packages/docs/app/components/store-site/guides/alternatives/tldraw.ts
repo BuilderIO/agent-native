@@ -119,7 +119,7 @@ export const tldrawAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free whiteboard for sketching together without accounts. Keep existing boards in tldraw because Excalidraw can’t open its files.",
+        "Excalidraw is a free whiteboard for **sketching together without accounts**. Keep existing boards in tldraw because Excalidraw can’t open its files.",
       slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
         intro: "",
@@ -202,7 +202,7 @@ export const tldrawAlternatives: AlternativesGuide = {
     },
     affine: {
       intro:
-        "AFFiNE lets you keep notes and sketches together for free. Switch the same document between a page and a whiteboard.",
+        "AFFiNE lets you **keep notes and sketches together** for free. Switch the same document between a page and a whiteboard.",
       slides: [
         {
           src: "/store-preview/guides/tldraw/board-affine.webp",

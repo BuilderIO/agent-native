@@ -30,7 +30,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "OmniGraffle is the choice for Mac users who care about precision, scale and polish, though its features here come from Omni’s pages and users apart from our DOT import check.",
+        "OmniGraffle is the choice for Mac users who care about **precision, scale and polish**, though its features here come from Omni’s pages and users apart from our DOT import check.",
       good: [
         "**Scale drawing and layers are built in.** Omni’s documentation shows setting real-world drawing scale and putting labels on separate layers on a canvas.",
         "**Automatic layouts stay editable by hand.** Omni says the Graphviz engine can arrange a tangle of nodes first, and then you drag individual boxes to tidy crowded junctions.",
@@ -110,7 +110,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free whiteboard for sketching with colleagues. They can join in a browser without creating an account.",
+        "Excalidraw is a free whiteboard for sketching with colleagues. They can **join in a browser without creating an account**.",
       slides: [clipSlide(excalidrawPlan)],
       review: {
         intro:
@@ -189,7 +189,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     },
     graphviz: {
       intro:
-        "Graphviz Online arranges a network for free from a list of connections. It suits diagrams you can describe in text, especially if you already have a spreadsheet.",
+        "Graphviz Online **arranges a network for free from a list of connections**. It suits diagrams you can describe in text, especially if you already have a spreadsheet.",
       slides: [
         clipSlide(graphvizEdit),
         {

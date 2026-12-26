@@ -32,7 +32,7 @@ export const solidworksAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "SOLIDWORKS keeps a part’s sketch tree and assembly mates intact for suppliers on a compatible commercial version, though its Windows-only desktop license is steep.",
+        "SOLIDWORKS **keeps a part’s sketch tree and assembly mates intact** for suppliers on a compatible commercial version, though its Windows-only desktop license is steep.",
       good: [
         "**A single dimension can drive the whole part.** One user reports that changing a sketch dimension or equation regenerates the model reliably, and another says hobby parts take a quarter of the time they take in FreeCAD.",
         "**Suppliers get the full design history.** Native files let a shop with a compatible version edit sketches and mates that a STEP export leaves behind.",
@@ -91,7 +91,7 @@ export const solidworksAlternatives: AlternativesGuide = {
   apps: {
     solidcraft: {
       intro:
-        "SolidCraft is a free, open-source modeler with a timeline of edits you can revisit in a browser.",
+        "SolidCraft is a free, open-source modeler with **a timeline of edits you can revisit** in a browser.",
       slides: [
         clipSlide(solidcraftPlate),
         {
@@ -161,7 +161,7 @@ export const solidworksAlternatives: AlternativesGuide = {
     },
     freecad: {
       intro:
-        "FreeCAD is a free, open-source desktop app that takes a design from sketch to CNC toolpath.",
+        "FreeCAD is a free, open-source desktop app that takes a design **from sketch to CNC toolpath**.",
       slides: [
         {
           src: "/store-preview/guides/solidworks/carrier-freecad.webp",

@@ -109,7 +109,7 @@ export const datagripAlternatives: AlternativesGuide = {
   apps: {
     dbeaver: {
       intro:
-        "DBeaver Community is a free, open source choice for writing SQL at work. You can trace a join in a diagram and check the cost of a query in a tree.",
+        "DBeaver Community is a free, open source choice for writing SQL at work. You can **trace a join in a diagram** and check the cost of a query in a tree.",
       slides: [
         {
           src: "/store-preview/guides/datagrip/query-dbeaver.webp",
@@ -226,7 +226,7 @@ export const datagripAlternatives: AlternativesGuide = {
     },
     dbgate: {
       intro:
-        "DbGate Community is a free, open source choice if you work with both SQL and MongoDB. You can check the SQL behind your edits before you save.",
+        "DbGate Community is a free, open source choice if you **work with both SQL and MongoDB**. You can check the SQL behind your edits before you save.",
       slides: [
         {
           src: "/store-preview/guides/datagrip/query-dbgate.webp",

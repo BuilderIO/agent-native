@@ -25,7 +25,7 @@ export const autocadAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "If you already know the shortcuts, you can start a line or trim a wall without reaching for a menu.",
+        "If you already know the shortcuts, you can **start a line or trim a wall without reaching for a menu**.",
       good: [
         "**Keep the drawing in DWG.** When a client wants an editable AutoCAD file back, you can work in the original format. Autodesk’s eTransmit tool bundles the drawing with its linked files.",
         "**Draw from the keyboard.** One user likes how AutoCAD lets them type commands as they draw.",
@@ -91,7 +91,7 @@ export const autocadAlternatives: AlternativesGuide = {
   apps: {
     cadcraft: {
       intro:
-        "CADCraft suits standalone DXF plans. You’ll recognize the command line below the drawing and the Properties panel on the right.",
+        "CADCraft suits **standalone DXF plans**. You’ll recognize the command line below the drawing and the Properties panel on the right.",
       good: "**Show a plan at scale.** CADCraft’s guide shows how to put a scaled view of a drawing on a sheet.",
       bad: "**The Agent-Native version can’t open DWG.** Ask for a DXF instead. The web app has no autosave either, so an unsaved tab is lost work.",
       slides: [
@@ -187,7 +187,7 @@ export const autocadAlternatives: AlternativesGuide = {
     },
     librecad: {
       intro:
-        "LibreCAD is a free 2D drafting app for plans you can exchange as DXF.",
+        "LibreCAD is a free 2D drafting app for **plans you can exchange as DXF**.",
       good: "**Start with a DXF if you need the layers.** LibreCAD listed the layers in a three-bedroom house plan, including the glazing.",
       bad: "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic, and none of our DWGs opened.",
       slides: [
@@ -278,7 +278,7 @@ export const autocadAlternatives: AlternativesGuide = {
     },
     qcad: {
       intro:
-        "QCAD Community suits keyboard-driven 2D drafting if you can deliver a DXF 2000 file.",
+        "QCAD Community suits **keyboard-driven 2D drafting** if you can deliver a DXF 2000 file.",
       good: "**Protect a layer while you draw.** Lock the glass layer and you can’t select it by mistake. You can also hide it and bring it back.",
       bad: "**Ask for a DXF before your trial ends.** QCAD Community couldn’t open our DWGs. If a DWG opens in the Professional trial, save a DXF copy while you can.",
       slides: [

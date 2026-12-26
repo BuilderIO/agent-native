@@ -20,7 +20,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     slides: [],
     review: {
       intro:
-        "Lucidchart is the polished all-rounder here, with formal icon packs and live team editing, though everything we note about it comes from Lucid’s own pages and users.",
+        "Lucidchart is the polished all-rounder here, with **formal icon packs and live team editing**, though everything we note about it comes from Lucid’s own pages and users.",
       good: [
         "**Polished icons are ready to drag in.** Lucidchart lists libraries for flowcharts and cloud systems, and one user praises its built-in AWS icons. Some libraries need a paid plan.",
         "**Data can draw the diagram for you.** Lucid’s guide says even the free plan can import a spreadsheet into an org chart or read a database structure into tables.",
@@ -95,7 +95,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free browser whiteboard for sketching a process together.",
+        "Excalidraw is a free browser whiteboard for **sketching a process together**.",
       slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
         intro:
@@ -170,7 +170,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     },
     mermaid: {
       intro:
-        "Mermaid Live Editor suits diagrams you update often. Edit the text and the free editor rearranges the drawing for you.",
+        "Mermaid Live Editor suits **diagrams you update often**. Edit the text and the free editor rearranges the drawing for you.",
       slides: [
         {
           src: "/store-preview/guides/lucidchart-alternatives/board-mermaid.webp",
@@ -260,7 +260,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     },
     drawdb: {
       intro:
-        "Choose drawDB to lay out database tables and generate SQL for free.",
+        "Choose drawDB to **lay out database tables and generate SQL** for free.",
       slides: [
         clipSlide(drawdbSchema),
         clipSlide(drawdbEdit),
@@ -344,7 +344,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     },
     drawio: {
       intro:
-        "draw.io offers free templates and shape libraries for formal diagrams. Try a VSDX copy if you’re bringing work over from Lucidchart.",
+        "draw.io offers **free templates and shape libraries** for formal diagrams. Try a VSDX copy if you’re bringing work over from Lucidchart.",
       review: {
         intro:
           "**Use VSDX rather than the older VDX format.** Check punctuation after importing.",
