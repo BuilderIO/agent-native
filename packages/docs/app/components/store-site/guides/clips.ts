@@ -572,15 +572,6 @@ export const onlyofficeSchedule: StudyClip = {
     "The same download has a spreadsheet editor. The schedule is made up.",
 };
 
-export const codeeditFerry: StudyClip = {
-  src: "/store-preview/apps/codeedit-clip.mp4?v=b6f6dca02d",
-  poster: "/store-preview/apps/codeedit-clip.webp?v=b2b36c9549",
-  width: 1280,
-  height: 800,
-  alt: "A made-up ferry schedule file in CodeEdit. The comment “Harbor crossing check” is typed at the end, then undone.",
-  caption: "The ferry schedule is made up.",
-};
-
 export const appflowyCrew: StudyClip = {
   src: "/store-preview/apps/appflowy-clip.mp4?v=a449a82126",
   poster: "/store-preview/apps/appflowy-clip.webp?v=e4767b5c8b",

@@ -133,23 +133,23 @@ const siteClips: Record<string, ModClip> = {
     height: 720,
   },
   "photocraft-separate-texture": {
-    src: "/store-preview/mods/photocraft-separate-texture.mp4?v=f2c38596fc",
+    src: "/store-preview/mods/photocraft-separate-texture.mp4?v=8116308ed5",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/photocraft-separate-texture-result.webp?v=02c82076af",
-      alt: "In PhotoCraft, a generated picture of an orange with water drops and leaves is split into Tone and Texture layers, then the step is undone.",
+        "/store-preview/mods/photocraft-separate-texture-result.webp?v=10969ea3b5",
+      alt: "In PhotoCraft, a generated picture of an orange with water drops is split into Tone and Texture layers. The texture shows in gray first. Then the step is undone.",
     },
   },
   "photocraft-check-fringes": {
-    src: "/store-preview/mods/photocraft-check-fringes.mp4?v=41dd111f3f",
+    src: "/store-preview/mods/photocraft-check-fringes.mp4?v=782f651f60",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/photocraft-check-fringes-result.webp?v=0588d83e6d",
-      alt: "In PhotoCraft's Select and Mask, Check fringes is ticked and blue boxes outline the light halo along the Heceta Head coastline. Then the window closes and the photo looks as before.",
+        "/store-preview/mods/photocraft-check-fringes-result.webp?v=b53b3109f8",
+      alt: "In PhotoCraft’s Select and Mask, Check fringes shows the light edge along the Heceta Head coastline on a dark background, then on a light one. Then it is turned off.",
     },
   },
   "vectorcraft-compare-gaps": {
