@@ -105,7 +105,7 @@ export const typoraAlternatives: AlternativesGuide = {
           "**It can lose table text without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Saving a title change on the formatted page erased them for good; Undo didn’t bring them back. Work on copies first. Editing in source view (Ctrl+E on Linux) kept the text.",
           "**Check a web page before publishing it.** An exported page can link to a picture that exists only on your own computer. Anyone opening that page elsewhere would need a copy of the picture and a link that points to it.",
           "**A Word file takes extra setup.** MarkText’s guide says to install a free tool called Pandoc and switch on its menu in settings.",
-          "**Your Mac may block the first launch.** macOS’s security check rejected the download, so the Typora results here are from Linux.",
+          "**Your Mac may block MarkText at first.** A Mac’s command-line check rejected the MarkText download, so we tested MarkText on Linux.",
         ],
         quotes: [
           {

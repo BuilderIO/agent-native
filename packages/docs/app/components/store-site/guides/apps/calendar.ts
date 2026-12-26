@@ -36,7 +36,7 @@ export const calendar: AppGuide = {
   body: "The weekly grid uses colored blocks much like Google Calendar. **The suggested times below it come from Focus Blocks**, an optional mod.",
   result:
     "Connecting your Google account gives the app access to your calendar. If your calendar belongs to an employer or a school, ask them first, because they can block outside apps and may have rules about who sees your meetings.",
-  snag: "If your week includes recurring meetings, keep Google Calendar handy. All four files with repeating events that were tried needed a different import route.",
+  snag: "If your week includes recurring meetings, keep Google Calendar handy. Agent-Native Calendar rejected all four sample files with repeating events and directed us to Google Calendar instead.",
   comparison: "Features",
   tradeoff:
     "**Google lets you ask guests questions when they book.** We couldn’t confirm that option or payment collection in Agent-Native Calendar. Google reserves reminders, payments and checks across several calendars for eligible paid plans. Working location and focus time need an eligible work or school Google Workspace account.",

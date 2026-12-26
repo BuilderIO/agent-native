@@ -273,7 +273,7 @@ export const stackedit: AppGuide = {
       value: "partial",
       source:
         "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue",
-      note: "StackEdit asks for a sponsorship first, $5 for three months or $15 a year. No sponsorship was bought for this guide.",
+      note: "StackEdit asks for a sponsorship first, $5 for three months or $15 a year. We haven’t tried the paid export.",
     },
     phone: {
       value: "partial",

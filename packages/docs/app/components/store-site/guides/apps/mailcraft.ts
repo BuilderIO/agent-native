@@ -164,7 +164,7 @@ export const mailcraft: AppGuide = {
       kind: "images",
       id: "old-mail",
       heading: "Can I bring years of old mail?",
-      body: "**First check where the old mail lives.** If it’s still on the server, connect the account in MailCraft’s desktop app. If the only copy is an Outlook .pst file, MailCraft says the desktop app can import it and show what came across. It can’t open an .ost file.\n\n**Keep the original archive.** The imported mail is a separate copy. Changes won’t carry back to Outlook, and MailCraft can’t save a new .pst file. The desktop import hasn’t been tried. The Agent-Native version’s import command says the browser can’t do it.",
+      body: "**First check where the old mail lives.** If it’s still on the server, connect the account in MailCraft’s desktop app. If the only copy is an Outlook .pst file, MailCraft says the desktop app can import it and show what came across. It can’t open an .ost file.\n\n**Keep the original archive.** The imported mail is a separate copy. Changes won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import. The Agent-Native version’s import command says the browser can’t do it.",
       images: [
         {
           label: "MailCraft",

@@ -127,7 +127,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "chapters-in-zettlr",
       heading: "Can Zettlr turn chapters into one document?",
-      body: "**Zettlr’s guide describes how to make a book from a folder of chapters.** Choose the files and their order in a project. You can leave out notes and earlier drafts even if they’re in the same folder. If you rename a chapter or add one, update the list yourself.\n\nThe export window was looked at on a Mac, but no finished book was exported in this check. Typora users have asked for a way to combine files, and the request is still open.",
+      body: "**Zettlr’s guide describes how to make a book from a folder of chapters.** Choose the files and their order in a project. You can leave out notes and earlier drafts even if they’re in the same folder. If you rename a chapter or add one, update the list yourself.\n\nWe looked at the export window on a Mac but didn’t export a finished book. Typora users have asked for a way to combine files, and the request is still open.",
       images: [
         {
           label: "A chapter open in Preview in Zettlr 4.11.1 on Linux",
@@ -321,7 +321,7 @@ export const zettlr: AppGuide = {
     "export-pdf":
       "Zettlr’s guide says it makes a simple PDF on its own. A print layout usually requires LaTeX.",
     themes:
-      "On Linux, dark mode, the Bielefeld theme and custom style rules were tried.",
+      "We tried dark mode, the Bielefeld theme and custom style rules on Linux.",
     phone: "Both are for computers only.",
     "mac-check": "",
     footnotes: "",
