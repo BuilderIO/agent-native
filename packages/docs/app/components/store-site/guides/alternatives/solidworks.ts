@@ -294,12 +294,12 @@ export const solidworksAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "STEP in, our SLDPRT rejected" },
             { status: "partial", text: "17 of 20 files passed" },
-            "In a scripted test on Linux, 17 of 20 files in several formats passed our geometry checks after we saved and reopened them. Two IGES files imported as faces, not solids.",
+            "After a script saved and reopened 20 files in six formats in FreeCAD on Linux, 17 passed the geometry checks. Both IGES files opened as surfaces, so we couldn’t edit them as solid parts.",
           ],
         },
       ],
     },
-    body: "**Treat STEP as a geometry handoff, not a full project transfer.** In FreeCAD on Linux, two STEP parts lost colors when their edges were rounded; FreeCAD on a Mac showed the named parts of a robotic hand, but Open CASCADE wrote that STEP file, so it doesn’t tell you how a SOLIDWORKS export will open.",
+    body: "**Use STEP for the shape and send a drawing if the colors matter.** STEP won’t transfer the whole project. Two STEP parts lost colors after we rounded their edges in FreeCAD on Linux. On a Mac, FreeCAD showed the names of the parts in a robotic hand. Open CASCADE wrote that file, so it tells us little about STEP exports from SOLIDWORKS.",
     evidence: {
       label: "What SolidCraft keeps from a STEP file",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",

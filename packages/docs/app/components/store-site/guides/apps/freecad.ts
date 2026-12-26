@@ -23,10 +23,10 @@ export const freecad: AppGuide = {
       "**Check a toolpath before cutting.** The milling simulation can reveal stock the cutter will leave behind.",
     ],
     bad: [
-      "**Ask for STEP, then check the shape.** FreeCAD refused our SOLIDWORKS valve twice. In a separate scripted check, FreeCAD called a motor’s shape valid but gave it a negative volume when we reopened the STEP copy.",
+      "**Ask for STEP, then check the shape.** FreeCAD refused a SOLIDWORKS valve twice. In a separate scripted check, it called a motor’s shape valid but gave it a negative volume after the STEP copy was reopened.",
       "**Check the part as well as the number.** When we reopened a motor mount we’d changed, the new dimension was still there but a rounded edge had lost its reference. When we opened an older FreeCAD part, the conversion failed before we could edit it.",
-      "**Sheet metal took extra setup.** FreeCAD’s Addon Manager couldn’t load its catalog on our machine. We had to install the free SheetMetal add-on and a Python package separately.",
-      "**In four timed attempts on our Mac, FreeCAD 26.3.0 crashed once while we were doubling the size of a model with 4,000 parts.** We repeated that round and it finished normally.",
+      "**Allow time to set up sheet metal tools.** When FreeCAD’s Addon Manager couldn’t load its catalog, we had to install the free SheetMetal add-on and a Python package separately.",
+      "**On a Mac, FreeCAD 26.3.0 crashed once in four attempts to double the size of a 4,000-part model.** The retry succeeded.",
     ],
   },
   window: {
@@ -90,21 +90,21 @@ export const freecad: AppGuide = {
           app: "STEP part in, edited, saved, reopened",
           cells: [
             { status: "partial", text: "Editable, but colors can change" },
-            "We rounded edges on three STEP parts and reopened the FreeCAD copies. A motor horn lost its gold finish and a bearing insert turned gray. If color identifies a finish, include a drawing that spells it out. We didn’t test transferring sketches or assembly mates.",
+            "**Specify finishes on a drawing.** Of three STEP parts we reopened after rounding their edges in FreeCAD, a motor horn lost its gold finish and a bearing insert turned gray. We didn’t test transferring sketches or assembly mates.",
           ],
         },
         {
           app: "Motor assembly saved as STEP and reopened",
           cells: [
             { status: "missing", text: "Negative volume on reopen" },
-            "A script found an invalid component before we edited it, and neither attempt to cut the motor gave a valid model. We read the STEP copy back twice. FreeCAD called the shape valid, but its dimensions were impossible both times.",
+            "The motor already had an invalid component. Neither of two attempts to cut it produced a valid model. Both times we reopened the STEP copy, FreeCAD called the shape valid despite its impossible dimensions.",
           ],
         },
         {
           app: "Sheet-metal DXF (flat pattern)",
           cells: [
             { status: "verified", text: "5 hole circles exported" },
-            "We exported the DXF in the app and counted the holes with a command-line check. We didn’t bend a physical part, so confirm the bend allowance with your shop.",
+            "A command-line check found all five hole circles in the exported DXF. No physical part was bent, so confirm the bend allowance with your shop.",
           ],
         },
       ],

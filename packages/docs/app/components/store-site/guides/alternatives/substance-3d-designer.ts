@@ -140,7 +140,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     materialcraft: {
       intro:
         "A free app laid out like Designer, with a large library and a lot still being finished.",
-      good: "**Build a tile from simple shapes.** The glazed tile pictured was made from simple shapes with MaterialCraft’s command-line tool.",
+      good: "**You can build a glazed tile from simple shapes with MaterialCraft’s Mac command-line tool.**",
       bad: "**Check fine detail at the size you need.** Dirt 4 gave us an error at 1024 pixels in MaterialCraft’s Mac command-line tool. Try a smaller pattern before committing to a large surface.",
       slides: [
         {
@@ -160,7 +160,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           "MaterialCraft is only weeks old. Keep a backup of your Designer projects.",
         good: [
           "**Your habits carry over.** Its documentation describes the same way of working: search for a block with the space bar, connect it, and adjust it in a panel on the right.",
-          "**Most of its library works.** With the Mac command-line tool, 163 of 180 patterns, noises and materials worked at 1024 pixels.",
+          "**Most library items rendered at 1024 pixels.** MaterialCraft’s Mac command-line tool rendered 163 of 180 patterns, noises and materials at that size.",
           "**An AI agent can build a material for you.** Its commands are open to an agent, so describe a surface and then change the blocks yourself.",
         ],
         bad: [
@@ -237,7 +237,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "12 of 12 opened" },
             { status: "partial", text: "7 of 12 kept our change" },
-            "Of 12 Designer projects tried in its web edition, those 7 reopened without repair, and 4 looked right to both AI readers used to judge them. The other 5, metals built from the same blocks, came back without our change or the connections between blocks. MaterialCraft’s makers don’t promise every change can go back.",
+            "MaterialCraft’s web edition opened all 12 projects. Seven copies reopened in Designer without repair and kept our change. Both AI readers agreed that four of those seven looked right. The other five projects, all metals built from the same blocks, lost our change and the connections between blocks. MaterialCraft’s makers don’t promise every change will transfer.",
           ],
         },
         {
@@ -250,7 +250,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Work on a copy.** Keep the original SBS project and its resources folder together. Two of the copies showed finer detail than the originals, and MaterialCraft saves a picture size of 1024 px where they set none.",
+    body: "**Work on a copy and keep the original SBS file with its resources folder.** Check the level of detail when you reopen a project. Two copies showed finer detail, and MaterialCraft saved a size of 1024 pixels where the originals specified none.",
     evidence: {
       label: "Adobe on SBSAR files",
       href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
