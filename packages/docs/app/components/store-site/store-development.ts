@@ -8,7 +8,7 @@ export const developmentTitle = "Active development";
 export const developmentRule =
   "We count the share of full months with at least one dated release in the past year, starting when the app came out. If records are missing, we check the letter both with and without updates in every unknown month. We show the lower score only if both letters agree. Otherwise we show the minimum number of months with updates and leave the grade blank. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Every grade counts toward Overall. Short records are less certain.";
 export const developmentLimits =
-  "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. When we can’t read the maker’s notes, we also accept public histories such as Homebrew’s that date stable versions of the app. We exclude blog posts, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes and releases of a library or package alone.";
+  "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. When we can’t read the maker’s notes, we also accept public version histories such as Homebrew’s and dated news reports of a release. We exclude undated announcements, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes and releases of a library or package alone.";
 
 type Releases = {
   source?: string;

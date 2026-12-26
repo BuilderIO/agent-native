@@ -68,7 +68,7 @@ it("shows the verified minimum when missing months could change the letter", () 
     "At least 11 of the last 12 months",
   );
   for (const [name, active, missing] of [
-    ["Manus", 7, 5],
+    ["Manus", 8, 4],
     ["Sibelius", 8, 4],
   ] as const) {
     const item = required(name);

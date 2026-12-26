@@ -479,11 +479,11 @@
     "released": 1
   },
   "Manus": {
-    "source": "https://manus.im/updates",
+    "source": "https://9to5mac.com/2026/03/17/metas-manus-launches-my-computer-to-turn-your-mac-into-an-ai-agent/",
     "secondSource": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/m/manus.rb",
     "counted": 12,
-    "released": 7,
-    "unknown": 5
+    "released": 8,
+    "unknown": 4
   },
   "MarkText": {
     "source": "https://github.com/marktext/marktext/releases",
