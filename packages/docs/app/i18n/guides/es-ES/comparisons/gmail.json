@@ -173,8 +173,8 @@
       "t": "Mostrada con nuestro mod Unanswered questions."
     },
     "alt:gmail:app:mail.rev.intro": {
-      "h": "a7df3ef1a82c",
-      "t": "Esta página cubre la app web más reciente de Agent-Native Mail. Es distinta de la versión antigua de código abierto."
+      "h": "d0629f5a6629",
+      "t": "Esto se refiere a la nueva aplicación web de Agent-Native Mail, **distinta de su versión anterior de código abierto**."
     },
     "alt:gmail:app:mail.rev.good[0]": {
       "h": "3b267525af68",
@@ -197,8 +197,8 @@
       "t": "¿Usar Agent-Native Mail liberará espacio de mi Gmail?"
     },
     "alt:gmail:app:mail.rev.qa[0].a": {
-      "h": "5cffb2987a5b",
-      "t": "No. Tu correo se queda en Gmail, así que sigue contando para tu almacenamiento de Google. Una cuenta personal gratuita incluye hasta 15 GB, compartidos entre Gmail, Drive y Photos. Para recuperar espacio, borra mensajes grandes, o archivos de Drive y Photos, y luego vacía la papelera."
+      "h": "c3c05baf4c68",
+      "t": "No. El correo sigue en Gmail y cuenta para el límite de almacenamiento de Google (15 GB gratis, compartidos con Drive y Fotos), así que elimine los mensajes grandes o los archivos de Drive y Fotos y, después, vacíe la papelera."
     },
     "alt:gmail:app:mail.rev.qa[0].sources[0]": {
       "h": "8eef8af50958",
@@ -209,8 +209,8 @@
       "t": "¿Puedo cortar su acceso a mi Gmail más adelante?"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "cfa6f02fc107",
-      "t": "Sí. Abre tu cuenta de Google, búscalo en la lista de apps vinculadas y elige Quitar acceso. Eso impide que lea tu correo. No borra nada que la app ya haya guardado, así que pide también eso. La política de privacidad explica cómo."
+      "h": "d6aab5ce2ed0",
+      "t": "Sí. Abra su Cuenta de Google, búsquela en las aplicaciones vinculadas y quite el acceso para impedir que lea su correo. Solicite también que se eliminen los datos almacenados, tal como se describe en la política de privacidad."
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -229,8 +229,8 @@
       "t": "Imágenes de Agent-Native Mail: mostradas con nuestros mods Priority Inbox y Unanswered questions."
     },
     "cmp:gmail:takeaway": {
-      "h": "07d66622c079",
-      "t": "**Prueba primero Thunderbird si quieres una app de escritorio gratuita para tu cuenta de Gmail.** Funciona sin conexión y reúne las cuentas. **Prueba Agent-Native Mail si quieres otra vista web de la misma bandeja de entrada.** Quédate en Gmail si dependes de sus apps móviles."
+      "h": "929eba3e34fa",
+      "t": "**Pruebe primero Thunderbird si quiere una aplicación de escritorio gratuita para su cuenta de Gmail.** Funciona sin conexión y reúne varias cuentas.\n\n**Pruebe Agent-Native Mail si quiere otra vista web de la misma bandeja de entrada.** Siga usando Gmail si depende de sus aplicaciones para el móvil."
     },
     "cmp:gmail:method": {
       "h": "03d9d08dcf4e",

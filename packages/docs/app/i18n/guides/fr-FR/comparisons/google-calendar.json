@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "05b80083f31e",
-      "t": "Google Calendar vous permet déjà de laisser les gens réserver un créneau avec vous. **Thunderbird** est une application de calendrier gratuite qui peut afficher vos événements Google sur votre ordinateur.\n\nNous créons **Agent-Native Calendar**, qui fonctionne avec ces mêmes calendriers. **Qu’est-ce que vous gagnez à ouvrir une deuxième application, et dans quels cas Google Calendar suffit-il ?**"
+      "h": "26f3d15255c4",
+      "t": "Google Calendar permet déjà aux gens de prendre rendez-vous avec vous. Thunderbird est une application de calendrier gratuite qui affiche vos événements Google sur votre ordinateur.\n\nNous proposons Agent-Native Calendar, qui fonctionne avec ces mêmes calendriers. **Que vous apporte l’ouverture d’une deuxième application, et quand Google Calendar suffit-il ?**"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -185,12 +185,12 @@
       "t": "Affiché avec notre mod Focus Blocks."
     },
     "alt:google-calendar:app:calendar.rev.intro": {
-      "h": "be444c9634cf",
-      "t": "Nous créons Agent-Native Calendar. Cette page présente la nouvelle application web.\n\nElle est distincte de la version open source."
+      "h": "09cf945c4bfe",
+      "t": "Nous proposons Agent-Native Calendar, et cet article porte sur sa **nouvelle application web, distincte de la version open source**."
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "778839d21788",
-      "t": "**Gardez votre Google Calendar.** Selon notre fiche, Agent-Native Calendar synchronise les modifications avec lui."
+      "h": "cbdc0218d61c",
+      "t": "**Gardez votre Google Calendar.** Notre fiche indique que les modifications se synchronisent avec lui."
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
@@ -241,8 +241,8 @@
       "t": "Illustration d’Agent-Native Calendar : affichée avec notre mod Focus Blocks."
     },
     "cmp:google-calendar:takeaway": {
-      "h": "ae354d133d2a",
-      "t": "**Essayez d’abord Thunderbird si vous cherchez un agenda de bureau gratuit pour vos événements Google.** Essayez Agent-Native Calendar si ses mods vous intéressent et que vous avez un compte Google qui ne contient rien d’important. Gardez Google Calendar si des clients réservent avec vous, si vous facturez vos rendez-vous ou si vous organisez votre emploi du temps depuis votre téléphone."
+      "h": "cf761b92ade0",
+      "t": "**Essayez d’abord Thunderbird** si vous voulez une application de calendrier gratuite sur ordinateur pour consulter vos événements Google. Essayez Agent-Native Calendar si ses mods vous intéressent et que vous avez un compte Google qui ne contient rien d’important. Gardez Google Calendar si des clients prennent rendez-vous avec vous, si vous facturez vos rendez-vous ou si vous planifiez depuis votre téléphone."
     },
     "cmp:google-calendar:method": {
       "h": "c42bc652954a",

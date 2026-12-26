@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "87aced7a8455",
-      "t": "ChatGPT est prêt à répondre à votre première question grâce à un modèle déjà intégré. **Open WebUI** couvre presque tout ce qui figure dans notre tableau, mais il faut configurer un serveur et connecter un modèle.\n\n**Jan** est une application de bureau classique à télécharger et à ouvrir, avec un modèle qui fonctionne sur votre ordinateur."
+      "h": "c90db42ad74f",
+      "t": "ChatGPT est fourni avec un modèle prêt à répondre à votre première question. Open WebUI couvre presque tout dans notre tableau, avec **un serveur à configurer et un modèle à connecter**.\n\nJan est une application de bureau classique que vous téléchargez et ouvrez, avec un modèle qui s’exécute sur votre propre ordinateur."
     },
     "alt:chatgpt:overview": {
-      "h": "aaf5963595a0",
-      "t": "OpenAI cite **la recherche sur le Web et la génération d’images** parmi les outils intégrés à ChatGPT. Open WebUI peut faire les deux une fois configuré, et peut **comparer côte à côte les réponses de deux modèles**.\n\nDans Jan, les projets permettent à chaque conversation de poser des questions sur les mêmes fichiers."
+      "h": "86dbb8a12792",
+      "t": "OpenAI indique que la recherche sur le Web et la génération d’images font partie des outils intégrés à ChatGPT. Open WebUI peut faire les deux une fois que vous les avez configurés, et comparer côte à côte les réponses de deux modèles.\n\nDans Jan, les projets permettent à chaque conversation de poser des questions sur les mêmes fichiers."
     },
     "alt:chatgpt:orig.intro": {
       "h": "233c135c4c90",
@@ -381,8 +381,8 @@
       "t": "Le guide de démarrage rapide de Jan"
     },
     "alt:chatgpt:compat.table.takeaway": {
-      "h": "c0d4a257ff5d",
-      "t": "Exportez votre historique ChatGPT avant de partir, et téléversez à nouveau vos documents."
+      "h": "e92a3c18043d",
+      "t": "**Exportez l’historique de vos conversations ChatGPT avant de partir**, puis importez à nouveau vos documents."
     },
     "alt:chatgpt:compat.table.caption": {
       "h": "c2a8e46e297b",

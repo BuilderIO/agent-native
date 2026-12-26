@@ -1,0 +1,880 @@
+{
+  "units": {
+    "alt:vs-code:lead": {
+      "h": "3aa24b53755b",
+      "t": "VS Code 本來就免費。要考慮的是繼續使用熟悉的版面，還是改用不同的方式檢視變更。"
+    },
+    "alt:vs-code:overview": {
+      "h": "27fa375708e3",
+      "t": "**VS Code (OSS) 在 Agent-Native 中保留熟悉的版面**，您也可以自行架設，從其他裝置使用同一個工作區。**Zed 會把更多視窗空間留給程式碼。****Cursor 會優先呈現代理程式**，也讓您能直接切換到程式碼。"
+    },
+    "alt:vs-code:orig.intro": {
+      "h": "8d5fe7e1fdf9",
+      "t": "**Microsoft 的免費編輯器**有自己的工具目錄，例如適用於 Python 的 Pylance。"
+    },
+    "alt:vs-code:orig.slides[0].alt": {
+      "h": "ee82e6b3f903",
+      "t": "開啟專案的 VS Code。"
+    },
+    "alt:vs-code:orig.slides[1].alt": {
+      "h": "25eaa6739bf3",
+      "t": "在 VS Code 中檢視變更。"
+    },
+    "alt:vs-code:orig.slides[2].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "在 VS Code 中偵錯。"
+    },
+    "alt:vs-code:orig.slides[3].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code 中的終端機。"
+    },
+    "alt:vs-code:orig.rev.intro": {
+      "h": "a09232df47db",
+      "t": "**您可以依需求安裝擴充功能，逐步打造自己的編輯器。**"
+    },
+    "alt:vs-code:orig.rev.good[0]": {
+      "h": "80054216bd68",
+      "t": "**您可以隨時新增語言支援。**一位開發者表示，安裝擴充功能就足以開始使用大多數語言。"
+    },
+    "alt:vs-code:orig.rev.good[1]": {
+      "h": "bc7ec59725d0",
+      "t": "**您可以把專案留在伺服器上。**Microsoft 的 Remote SSH 擴充功能可讓您在筆電的編輯器中開啟伺服器上的檔案並執行指令。"
+    },
+    "alt:vs-code:orig.rev.good[2]": {
+      "h": "81c766ed3075",
+      "t": "**筆記本可以和程式碼放在一起。**Microsoft 的 Jupyter 擴充功能可讓您在專案所在的同一個視窗中執行筆記本。一位 PyCharm 使用者仍會為了筆記本開啟 VS Code。"
+    },
+    "alt:vs-code:orig.rev.bad[0]": {
+      "h": "2935e1e00016",
+      "t": "**有時會變慢。**有人反映打字時會延遲。Microsoft 的 Extension Bisect 指令可以協助您確認是否是擴充功能造成的。"
+    },
+    "alt:vs-code:orig.rev.bad[1]": {
+      "h": "97263ff28e3b",
+      "t": "**安裝擴充功能前，請先確認您信任它。**一位開發者會限制安裝數量，因為擴充功能能存取電腦。"
+    },
+    "alt:vs-code:orig.rev.q[0].text": {
+      "h": "f47b8eaf31c9",
+      "t": "老實說，透過 SSH 使用 VSCode 還真不錯。我一直都用它連我的伺服器。"
+    },
+    "alt:vs-code:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:vs-code:orig.rev.q[1].text": {
+      "h": "b35a666564d4",
+      "t": "我用 PyCharm 處理 .py 檔案，雖然它對筆記本的支援還是有點問題，但我總是用 VSC 開筆記本。"
+    },
+    "alt:vs-code:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "alt:vs-code:orig.rev.q[2].text": {
+      "h": "2ec9f19fc437",
+      "t": "……有時它拖慢系統的程度，真的讓我抓狂。"
+    },
+    "alt:vs-code:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "alt:vs-code:orig.rev.link": {
+      "h": "09a2fc5549ff",
+      "t": "造訪 VS Code"
+    },
+    "alt:vs-code:orig.rev.qa[0].q": {
+      "h": "1811ca48bae4",
+      "t": "VS Code 不是已經開放原始碼了嗎？"
+    },
+    "alt:vs-code:orig.rev.qa[0].a": {
+      "h": "fa7d9353fe83",
+      "t": "大致上是。核心部分是開放原始碼，但從 Microsoft 下載的應用程式還加上了專有元件。有些知名擴充功能，例如 Pylance，也不是開放原始碼。"
+    },
+    "alt:vs-code:orig.rev.qa[0].sources[0]": {
+      "h": "be5caa1c91fa",
+      "t": "Microsoft 說明應用程式額外加入的內容"
+    },
+    "alt:vs-code:orig.rev.qa[0].sources[1]": {
+      "h": "bbef22147d2e",
+      "t": "Microsoft 說明 Pylance"
+    },
+    "alt:vs-code:orig.rev.qa[1].q": {
+      "h": "e2c8b065ab9d",
+      "t": "為什麼 VS Code 突然變慢了？"
+    },
+    "alt:vs-code:orig.rev.qa[1].a": {
+      "h": "cb3e34013a64",
+      "t": "先檢查擴充功能。Microsoft 的 Extension Bisect 會一次停用一半的擴充功能，並詢問問題是否仍然存在，直到找出造成問題的擴充功能。"
+    },
+    "alt:vs-code:orig.rev.qa[1].sources[0]": {
+      "h": "04fd36c7872a",
+      "t": "VS Code 說明如何找出有問題的擴充功能"
+    },
+    "alt:vs-code:orig.rev.qa[2].q": {
+      "h": "20f29f229ae4",
+      "t": "可以移除 Copilot 嗎？"
+    },
+    "alt:vs-code:orig.rev.qa[2].a": {
+      "h": "703356fd6f35",
+      "t": "可以。開啟名為 chat.disableAIFeatures 的設定。這會隱藏聊天和建議，並停用 Copilot 擴充功能。"
+    },
+    "alt:vs-code:orig.rev.qa[2].sources[0]": {
+      "h": "52c2ac611c6a",
+      "t": "VS Code 說明如何關閉 AI"
+    },
+    "alt:vs-code:app:code-server.intro": {
+      "h": "be6d2394010e",
+      "t": "VS Code (OSS) 保留熟悉的編輯器版面，但使用 Open VSX 提供擴充功能；我們在其中找不到 Pylance。"
+    },
+    "alt:vs-code:app:code-server.rev.intro": {
+      "h": "ea194d37962a",
+      "t": "**您會認得熟悉的版面、選單和設定。**Agent-Native 會在您的電腦上執行 code-server。您也可以自行架設，從其他裝置使用同一個工作區。"
+    },
+    "alt:vs-code:app:code-server.rev.good[0]": {
+      "h": "7091ea269cad",
+      "t": "**自行架設 code-server，就能用平板工作。**一位開發者曾在長途公車通勤時使用 iPad 和鍵盤。"
+    },
+    "alt:vs-code:app:code-server.rev.good[1]": {
+      "h": "430216922f83",
+      "t": "**您也可以修改應用程式本身。**模組能做到比擴充功能更多的事。例如，有個模組會把已開啟的檔案移到可搜尋的側邊欄。"
+    },
+    "alt:vs-code:app:code-server.rev.good[2]": {
+      "h": "9f186b7bfeb2",
+      "t": "**您可以沿用自己的快捷鍵。**Coder 的指南說明如何複製 VS Code 設定和鍵盤快捷鍵。"
+    },
+    "alt:vs-code:app:code-server.rev.bad[0]": {
+      "h": "c0bf775158c0",
+      "t": "**遠端存取需要設定。**如果您自行架設 code-server，就得讓那台電腦保持開機，並管理可連線的人。"
+    },
+    "alt:vs-code:app:code-server.rev.bad[1]": {
+      "h": "e3833415a4be",
+      "t": "**先檢查擴充功能。**我們在 Open VSX 找到 Python 和 Jupyter，但找不到 Pylance、Live Share，以及 Microsoft 的 C# 和 C++ 工具。"
+    },
+    "alt:vs-code:app:code-server.rev.bad[2]": {
+      "h": "24cdcf774c58",
+      "t": "**iPad 有時不太好用。**切換應用程式時，Safari 可能會暫停分頁，導致連線中斷。"
+    },
+    "alt:vs-code:app:code-server.rev.q[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "如果把電腦工作交給雲端處理，而且不需要進行高強度圖形運算，用效能較弱的平板處理日常工作就會輕鬆許多。"
+    },
+    "alt:vs-code:app:code-server.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "alt:vs-code:app:code-server.rev.q[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "我常在 Boox 平板上搭配藍牙鍵盤使用，效果很好。"
+    },
+    "alt:vs-code:app:code-server.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "alt:vs-code:app:code-server.rev.q[2].text": {
+      "h": "ad1c001b96d5",
+      "t": "所以，當您從編輯器切換到網頁時，編輯器通常會暫停。切回來時就得重新整理，SSH 連線、偵錯工具或其他正在執行的工作也會中斷。"
+    },
+    "alt:vs-code:app:code-server.rev.q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "alt:vs-code:app:code-server.rev.qa[0].q": {
+      "h": "336b5c37842a",
+      "t": "真的能用它在 iPad 上寫程式嗎？"
+    },
+    "alt:vs-code:app:code-server.rev.qa[0].a": {
+      "h": "6c463bc1e95e",
+      "t": "可以，只要在另一台電腦上架設 code-server，並用 iPad 的瀏覽器連線。一位 iPad 使用者將 Cmd+N 加到主畫面後，恢復了這個快捷鍵；但從 Safari 切走再切回來後，鍵盤就停止回應。"
+    },
+    "alt:vs-code:app:code-server.rev.qa[0].sources[0]": {
+      "h": "c9dc80d337b4",
+      "t": "code-server 的 iPad 指南"
+    },
+    "alt:vs-code:app:code-server.rev.qa[0].sources[1]": {
+      "h": "bcdba04d5928",
+      "t": "一位 iPad 使用者的經驗"
+    },
+    "alt:vs-code:app:code-server.rev.qa[1].q": {
+      "h": "a40ae14d1613",
+      "t": "如何保護自行架設的伺服器？"
+    },
+    "alt:vs-code:app:code-server.rev.qa[1].a": {
+      "h": "9c180315297b",
+      "t": "任何登入的人都能在主機上執行指令。設定指南建議將伺服器設為私人，並透過 SSH 連線，或使用 HTTPS 搭配密碼。"
+    },
+    "alt:vs-code:app:code-server.rev.qa[1].sources[0]": {
+      "h": "0ddaa0a6a17b",
+      "t": "code-server 的設定指南"
+    },
+    "alt:vs-code:app:code-server.rev.qa[2].q": {
+      "h": "ec258554e3b0",
+      "t": "如果我的擴充功能不在目錄裡呢？"
+    },
+    "alt:vs-code:app:code-server.rev.qa[2].a": {
+      "h": "569612fc6ec6",
+      "t": "查看發行者是否提供可用於其他編輯器的 .vsix 檔案。code-server 常見問題說明如何手動安裝。若要使用 Pylance，您需要改用其他 Python 工具。"
+    },
+    "alt:vs-code:app:code-server.rev.qa[2].sources[0]": {
+      "h": "9b1e9a7645af",
+      "t": "code-server 常見問題"
+    },
+    "alt:vs-code:app:code-server.rev.qa[3].q": {
+      "h": "b411b0635a4b",
+      "t": "這和 VSCodium 有什麼不同？"
+    },
+    "alt:vs-code:app:code-server.rev.qa[3].a": {
+      "h": "53059bfc8fa9",
+      "t": "「應用程式與模組」中的 VS Code (OSS) 會在 Agent-Native 內開啟。VSCodium 則會在自己的視窗中開啟。兩者都以 VS Code 的開放核心為基礎建置。"
+    },
+    "alt:vs-code:app:code-server.rev.qa[3].sources[0]": {
+      "h": "56d02bcd0129",
+      "t": "VSCodium"
+    },
+    "alt:vs-code:app:code-server.rev.qa[3].sources[1]": {
+      "h": "2de29ca47aa0",
+      "t": "GitHub 上的 code-server"
+    },
+    "alt:vs-code:app:zed.intro": {
+      "h": "3fa826c6a5c1",
+      "t": "Zed 會把多個檔案的變更放在同一個可捲動檢視區，方便您一起檢查。"
+    },
+    "alt:vs-code:app:zed.slides[0].alt": {
+      "h": "62042fd90867",
+      "t": "Zed 開啟排程專案，中央顯示 round-robin.ts 程式碼，右側顯示專案檔案"
+    },
+    "alt:vs-code:app:zed.slides[1].alt": {
+      "h": "947f92e90511",
+      "t": "在 Zed 中開啟一個關於港口的 TypeScript 檔案，右側顯示專案檔案。第二行末尾輸入了一小段文字，接著又復原了。"
+    },
+    "alt:vs-code:app:zed.slides[1].clip.alt": {
+      "h": "947f92e90511",
+      "t": "在 Zed 中開啟一個關於港口的 TypeScript 檔案，右側顯示專案檔案。第二行末尾輸入了一小段文字，接著又復原了。"
+    },
+    "alt:vs-code:app:zed.slides[2].alt": {
+      "h": "99a6a61d621d",
+      "t": "在 Zed 中檢視變更。"
+    },
+    "alt:vs-code:app:zed.slides[3].alt": {
+      "h": "afc464271c87",
+      "t": "Zed 中的終端機。"
+    },
+    "alt:vs-code:app:zed.slides[4].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Zed 中的合併衝突。"
+    },
+    "alt:vs-code:app:zed.rev.good[0]": {
+      "h": "7d97d6da6575",
+      "t": "**大家稱讚它用起來很快。** 一位轉用 Zed 的使用者表示，它不會卡頓，也不會吃掉所有記憶體。"
+    },
+    "alt:vs-code:app:zed.rev.good[1]": {
+      "h": "f65777570084",
+      "t": "**您可以直接在搜尋結果中編輯。** Zed 的 multibuffer 指南說明，如何搜尋專案，並在同一個可捲動檢視中修正符合項目，不必逐一開啟檔案。"
+    },
+    "alt:vs-code:app:zed.rev.good[2]": {
+      "h": "fb018416040a",
+      "t": "**不必安裝擴充功能也能一起寫程式。** Zed 的協作指南說明，如何分享專案、共同編輯檔案，並在工作時與隊友交談。"
+    },
+    "alt:vs-code:app:zed.rev.bad[0]": {
+      "h": "6e72c4ae33dc",
+      "t": "**您的 VS Code 擴充功能無法沿用。** Zed 自己的擴充功能無法新增自訂面板，因此有些功能根本無法在 Zed 中重現。"
+    },
+    "alt:vs-code:app:zed.rev.bad[1]": {
+      "h": "621d48399c34",
+      "t": "**轉換之前，先試試自己的專案。** 一位 Python 開發者總是回到 PyCharm。另一位則發現 VS Code 處理大型 TypeScript 專案更順手。"
+    },
+    "alt:vs-code:app:zed.rev.bad[2]": {
+      "h": "44e0981501c8",
+      "t": "**執行儲存格和編輯筆記本是兩回事。** Zed 的文件說明如何執行一般檔案中的區段。Microsoft 的 Jupyter 擴充功能則為 VS Code 提供專用的筆記本編輯器。"
+    },
+    "alt:vs-code:app:zed.rev.q[0].text": {
+      "h": "043c1b6fb147",
+      "t": "我大約三個月前轉用 Zed，老實說，我很喜歡。它就是能順順地用，不會卡頓，也不會吃掉我所有的 RAM。"
+    },
+    "alt:vs-code:app:zed.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:vs-code:app:zed.rev.q[1].text": {
+      "h": "fb432c0bdf93",
+      "t": "用 multibuffer 來「實際操作」搜尋與取代，真的很方便。"
+    },
+    "alt:vs-code:app:zed.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:vs-code:app:zed.rev.q[2].text": {
+      "h": "e4a2089dd39b",
+      "t": "我真的很喜歡 Zed，也想用它，但需要專心寫程式、而不是折騰編輯器時，我總是會回到 VSCode。"
+    },
+    "alt:vs-code:app:zed.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:vs-code:app:zed.rev.qa[0].q": {
+      "h": "069c22013189",
+      "t": "Zed 會帶入我的 VS Code 設定嗎？"
+    },
+    "alt:vs-code:app:zed.rev.qa[0].a": {
+      "h": "2231270aec0b",
+      "t": "很多設定都可以。初次設定時，Zed 會詢問是否匯入字型、定位點大小和格式設定等項目。擴充功能和自訂快捷鍵則不會一併帶入。"
+    },
+    "alt:vs-code:app:zed.rev.qa[0].sources[0]": {
+      "h": "832db87c9575",
+      "t": "Zed：從 VS Code 轉換"
+    },
+    "alt:vs-code:app:zed.rev.qa[1].q": {
+      "h": "643614495980",
+      "t": "Zed 適合用來寫 Python 嗎？"
+    },
+    "alt:vs-code:app:zed.rev.qa[1].a": {
+      "h": "48f777d16d0b",
+      "t": "Zed 的 Python 指南涵蓋錯誤檢查、格式設定和除錯。轉換之前，請先試試專案的虛擬環境並執行測試。"
+    },
+    "alt:vs-code:app:zed.rev.qa[1].sources[0]": {
+      "h": "37e25a587ac7",
+      "t": "Zed 的 Python 指南"
+    },
+    "alt:vs-code:app:zed.rev.qa[2].q": {
+      "h": "42d3374e0e9c",
+      "t": "不用 AI 也能使用 Zed 嗎？"
+    },
+    "alt:vs-code:app:zed.rev.qa[2].a": {
+      "h": "2640399e0437",
+      "t": "可以。只要調整一項設定，就能隱藏所有 AI 功能，而且編輯程式碼不需要帳號。"
+    },
+    "alt:vs-code:app:zed.rev.qa[2].sources[0]": {
+      "h": "6cc939507190",
+      "t": "Zed 的 AI 指南"
+    },
+    "alt:vs-code:app:zed.rev.qa[2].sources[1]": {
+      "h": "4b5d94b1a40b",
+      "t": "Zed：登入說明"
+    },
+    "alt:vs-code:app:cursor.intro": {
+      "h": "2390cdd1e893",
+      "t": "**Cursor 讓您在寫程式和管理代理程式之間切換。** 它的編輯器源自 VS Code，因此版面用起來很熟悉。我們尚未登入體驗 Cursor，所以這一節的內容根據官方文件和使用者回饋整理。"
+    },
+    "alt:vs-code:app:cursor.slides[0].alt": {
+      "h": "22c6bc7eccec",
+      "t": "Cursor 顯示代理程式清單、聊天內容和變更過的檔案。"
+    },
+    "alt:vs-code:app:cursor.slides[1].alt": {
+      "h": "a79ec9e507c6",
+      "t": "在 Cursor 中開啟程式碼檔案。"
+    },
+    "alt:vs-code:app:cursor.slides[2].alt": {
+      "h": "55b2fc7d50cb",
+      "t": "在 Cursor 中檢視代理程式所做的變更。"
+    },
+    "alt:vs-code:app:cursor.rev.intro": {
+      "h": "3052338f3de6",
+      "t": "**Cursor 的 Tab 建議最難取代。** 費用可能會超過月費。"
+    },
+    "alt:vs-code:app:cursor.rev.good[0]": {
+      "h": "3dc624770b68",
+      "t": "**Tab 會猜出您接下來要做什麼。** 一位使用者提到，它會補上其他檔案中的名稱，也會在按下 Tab 時加入 Python 匯入項目。有些試過離開 Cursor 的人很想念這項功能。"
+    },
+    "alt:vs-code:app:cursor.rev.good[1]": {
+      "h": "522c9fdaad1f",
+      "t": "**您可以復原不理想的 AI 編輯。** Cursor 的文件表示，每次重大變更之前都會儲存一個還原點，您可以回到該處再重新提出要求。"
+    },
+    "alt:vs-code:app:cursor.rev.good[2]": {
+      "h": "21729826cdef",
+      "t": "**您可以匯入 VS Code 設定。** 按一下就能帶入設定、快捷鍵和擴充功能，並取代目前的設定。部分 Microsoft 擴充功能無法使用。"
+    },
+    "alt:vs-code:app:cursor.rev.bad[0]": {
+      "h": "c94f30607456",
+      "t": "**月費可能只是總費用的一部分。** 在新的個人方案中，於 Cursor 代理程式使用第三方模型需要額外付費，並須訂閱 Premium（每月 $30）或更高方案。"
+    },
+    "alt:vs-code:app:cursor.rev.bad[1]": {
+      "h": "d90c219bca80",
+      "t": "**大型專案可能讓代理程式難以應付。** 有些人用它完成整個功能，也有人花時間收拾它留下的問題。"
+    },
+    "alt:vs-code:app:cursor.rev.bad[2]": {
+      "h": "f3e6cdef15f2",
+      "t": "**代理程式視窗需要一點時間適應。** Cursor 改用不同於 VS Code 的版面後，一位開發者曾考慮離開。編輯器仍可和代理程式視窗一起使用。"
+    },
+    "alt:vs-code:app:cursor.rev.q[0].text": {
+      "h": "90c96d883652",
+      "t": "我試用 Zed 幾天，很喜歡，但後來只好切回 Cursor，因為我已經離不開 Cursor Tab。"
+    },
+    "alt:vs-code:app:cursor.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:vs-code:app:cursor.rev.q[1].text": {
+      "h": "4c1d975ab2a2",
+      "t": "……尤其是行內自動完成，簡直像讀懂我的心思，讓工作速度快上非常多。"
+    },
+    "alt:vs-code:app:cursor.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:vs-code:app:cursor.rev.q[2].text": {
+      "h": "a30910358c0b",
+      "t": "我用 Cursor 一年了，但在中型程式碼專案中，還是很難讓代理程式做出可靠的變更。"
+    },
+    "alt:vs-code:app:cursor.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:vs-code:app:cursor.rev.qa[0].q": {
+      "h": "56a190088fdd",
+      "t": "Cursor 變成 Grok Build 後有什麼改變？"
+    },
+    "alt:vs-code:app:cursor.rev.qa[0].a": {
+      "h": "196aee62c1d8",
+      "t": "**根據官方說法，變化不大。** SpaceX 在 August 2026 收購 Cursor，並於 November 30 將它改名為 Grok Build。官方表示，核心應用程式的運作方式維持不變。這裡仍稱它為 Cursor，因為大多數人熟悉這個名稱。"
+    },
+    "alt:vs-code:app:cursor.rev.qa[0].sources[0]": {
+      "h": "9b74160c4e98",
+      "t": "官方公告"
+    },
+    "alt:vs-code:app:cursor.rev.qa[1].q": {
+      "h": "6e46ff664d84",
+      "t": "Cursor 實際上要花多少錢？"
+    },
+    "alt:vs-code:app:cursor.rev.qa[1].a": {
+      "h": "42b54f895fe7",
+      "t": "**若要使用其他公司的模型，費用會超過方案價格。** 在新的個人方案中，Free 和 Plus 方案的 Cursor 代理程式只能使用 Grok Build 自家的模型。Claude、GPT 和其他第三方模型需訂閱每月 $30 的 Premium 方案，並依照服務商的 API 費率使用預付額度。舊版 Cursor 方案維持原有條款。"
+    },
+    "alt:vs-code:app:cursor.rev.qa[1].sources[0]": {
+      "h": "2591c0761872",
+      "t": "Cursor 的模型與價格"
+    },
+    "alt:vs-code:app:cursor.rev.qa[1].sources[1]": {
+      "h": "390a185e83bb",
+      "t": "Grok Build 價格"
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].q": {
+      "h": "cbb7310f28e4",
+      "t": "編輯器和代理程式搭配起來如何？"
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].a": {
+      "h": "03654dffb992",
+      "t": "**如果您能接受使用兩個視窗，搭配起來就不錯。** Cursor 有獨立的代理程式視窗，一位開發者會讓它和編輯器並排開啟同一個專案，並在兩個視窗之間切換。如果您主要自己寫程式，編輯器看起來仍和 VS Code 很像。"
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].sources[0]": {
+      "h": "615477fbd00c",
+      "t": "Cursor 的代理程式視窗"
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].sources[1]": {
+      "h": "c5ca2c254bba",
+      "t": "同時使用兩個視窗"
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].sources[2]": {
+      "h": "8dea8fb98e17",
+      "t": "找不到熟悉的 VS Code 版面"
+    },
+    "alt:vs-code:out:cursor.action": {
+      "h": "664c7467ca0c",
+      "t": "前往 Cursor"
+    },
+    "alt:vs-code:compat.heading": {
+      "h": "68eaa9faabdd",
+      "t": "可以帶入 VS Code 設定嗎？"
+    },
+    "alt:vs-code:compat.body": {
+      "h": "7af93199bf9e",
+      "t": "**轉換之前，先確認您必備的擴充功能是否能用。** 少了幾項重要工具，影響可能比版面不熟悉更大。"
+    },
+    "alt:vs-code:compat.evidence": {
+      "h": "10edbe83cfcf",
+      "t": "code-server 指南"
+    },
+    "alt:vs-code:compat.table.takeaway": {
+      "h": "48d36841c7eb",
+      "t": "複製設定後，到新的市集查看您的擴充功能。"
+    },
+    "alt:vs-code:compat.table.caption": {
+      "h": "1fa9fb3cf5fc",
+      "t": "我們查看時，Open VSX 上找不到 Pylance、Live Share，以及 Microsoft 的 C# 和 C++ 工具。"
+    },
+    "alt:vs-code:compat.table.col[0]": {
+      "h": "48a16bc542dd",
+      "t": "設定與快速鍵"
+    },
+    "alt:vs-code:compat.table.col[1]": {
+      "h": "fe3436af86b4",
+      "t": "擴充功能"
+    },
+    "alt:vs-code:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "使用前須知"
+    },
+    "alt:vs-code:compat.table.row[0].c[0]": {
+      "h": "499be10c56c5",
+      "t": "可複製"
+    },
+    "alt:vs-code:compat.table.row[0].c[1]": {
+      "h": "2ec2930c02c8",
+      "t": "來自 Open VSX"
+    },
+    "alt:vs-code:compat.table.row[0].c[2]": {
+      "h": "b67de603aea3",
+      "t": "Coder 的指南說明如何複製 VS Code 設定和鍵盤快速鍵。Python 和 Jupyter 都能在 Open VSX 找到。"
+    },
+    "alt:vs-code:compat.table.row[1].c[0]": {
+      "h": "9d1eca48679d",
+      "t": "會匯入基本設定"
+    },
+    "alt:vs-code:compat.table.row[1].c[1]": {
+      "h": "6db60ea6e1ba",
+      "t": "不會一併帶過來"
+    },
+    "alt:vs-code:compat.table.row[1].c[2]": {
+      "h": "997bacfcba82",
+      "t": "Zed 會在設定時匯入字型、索引標籤大小和格式設定。擴充功能和自訂快速鍵不會一併帶過來。"
+    },
+    "alt:vs-code:compat.table.row[2].c[0]": {
+      "h": "ea19ed8c6033",
+      "t": "一鍵從 VS Code 匯入"
+    },
+    "alt:vs-code:compat.table.row[2].c[1]": {
+      "h": "97d1d0686737",
+      "t": "來自 Open VSX，部分 Microsoft 工具無法使用"
+    },
+    "alt:vs-code:compat.table.row[2].c[2]": {
+      "h": "45f92c2741fe",
+      "t": "Cursor 可一鍵匯入 VS Code 設定、快速鍵和擴充功能，並取代您目前的設定。部分 Microsoft 擴充功能無法使用。"
+    },
+    "cmp:vs-code:gridIntro": {
+      "h": "7fb68cf9f830",
+      "t": "**Zed 不必借用 VS Code 的程式碼，就能提供 VS Code 大部分的功能。**您需要取捨的是 VS Code 的擴充功能、並排檢視合併衝突的功能，以及在瀏覽器中使用的能力；筆記本功能也有限。另一方面，Zed 更擅長一次編輯多個檔案。**VS Code (OSS) 使用與 VS Code 相同的開放原始碼核心。**透過 Get 安裝的版本會在 Agent-Native 中安裝 code-server 4.150.0。即時協作、開發容器和快速鍵都需要多一些設定。**Cursor 涵蓋了大部分相同功能。**合併衝突、即時協作、連接埠轉送和在瀏覽器中使用的功能都只有部分支援，而且它的程式碼是封閉的。"
+    },
+    "cmp:vs-code:takeaway": {
+      "h": "c261e3a3faa7",
+      "t": "如果 VS Code 開始讓您覺得慢或太擁擠，**可以先試試 Zed**。使用者稱讚它的速度和 Vim 模式，而且它仍具備重要功能。如果您喜歡 VS Code，也希望使用可檢視和修改原始碼的版本，**可以選擇 VS Code (OSS)**。處理非常大的檔案時，它花的時間約為 VS Code 的 1.8 到 4.3 倍。\n\n前幾週先保留 VS Code 的安裝。有些試用過 Zed 的人仍會**為了擴充功能回到 VS Code**。\n\n如果您仰賴 Pylance 或 Microsoft 的遠端工具，建議繼續使用目前的版本。如果您仰賴 Jupyter 筆記本，請保留 VS Code。"
+    },
+    "cmp:vs-code:method": {
+      "h": "2ac6a5dfebe8",
+      "t": "針對 VS Code (OSS)，我們比較的是 Agent-Native 版本，該版本執行 code-server 4.150.0。由於無法在 Get 安裝的版本中確認足夠多的功能，我們撤下了 VS Code (OSS) 的功能和整體評分。標示為未知的功能仍有可能可以使用。\n\n功能資訊來自各專案的說明文件、原始碼和擴充功能頁面。四款編輯器都依照相同的 28 項功能檢查，其中也包括使用者在留言中提出的需求。編輯器每具備一項功能就得 1 分，部分支援則得 0.5 分。免費擴充功能提供的功能也計入完整分數。我們沒有登入 Cursor 進行測試，因此 Cursor 欄位是根據說明文件、服務條款和擴充功能頁面整理而成。\n\nVS Code 和 Zed 的圖片由我們拍攝。VS Code (OSS) 的圖片取自 Vertical Tabs 模組的頁面。針對 VS Code (OSS)，我們查看了 Open VSX 上的擴充功能列表。\n\n開發情況以 2025 年 12 月至 2026 年 11 月間，按月份追蹤有日期的公開版本。圖表呈現程式碼的變化，不納入評分。\n\n使用者回饋來自公開貼文和留言中描述自身使用經驗的內容。正面回饋計 1 則，褒貶不一的回饋計 0.5 則。編輯器至少需要 10 則回饋才能評分。\n\n本指南由 Claude 撰寫初稿、GPT 編輯，Gemini 和 Muse 協助整理使用者回饋。它們的開發者 Anthropic、OpenAI、Google 和 Meta 都有推出與 GitHub Copilot 競爭的程式設計代理，而 GitHub Copilot 是 VS Code 中的程式設計代理之一。"
+    },
+    "cmp:vs-code:row:git.note": {
+      "h": "51b9ee65652c",
+      "t": "您可以在 VS Code、VS Code (OSS)、Zed 或 Cursor 中檢視變更並提交，不必離開編輯器。"
+    },
+    "cmp:vs-code:row:terminal.note": {
+      "h": "bb68e07536e7",
+      "t": "四款編輯器都有終端機。在 VS Code (OSS) 中，指令會在執行編輯器的那台機器上執行。"
+    },
+    "cmp:vs-code:row:debugging.note": {
+      "h": "fa37430017f9",
+      "t": "VS Code、Zed 和 Cursor 都有偵錯工具。Open VSX 上有 Python 偵錯工具，。VS Code (OSS) 的偵錯方式相同，只要透過擴充功能安裝語言偵錯工具即可。"
+    },
+    "cmp:vs-code:row:vscode-extensions.note": {
+      "h": "bc883ba2e196",
+      "t": "VS Code (OSS) 可以執行這些擴充功能，但它從名為 Open VSX 的開放市集取得擴充功能，而非 Microsoft 的市集。多數熱門擴充功能都找得到。Zed 無法執行這些擴充功能。Cursor 也使用 Open VSX，並以自家的擴充功能取代部分 Microsoft 擴充功能。"
+    },
+    "cmp:vs-code:row:ai.note": {
+      "h": "3d60bd33d491",
+      "t": "VS Code 內建 Copilot。Zed 和 Cursor 有自己的代理。VS Code (OSS) 沒有內建 Copilot。Microsoft 沒有開放 Copilot 後端服務的原始碼，而 OSS 版本也沒有 Microsoft 登入功能可供使用。"
+    },
+    "cmp:vs-code:row:predictions.note": {
+      "h": "47b725dcec29",
+      "t": "在 VS Code 中，Copilot 會建議您接下來的編輯內容。Zed 可讓您選擇服務商。Cursor Tab 也有這項功能，還能跨檔案提供建議。VS Code (OSS) 沒有 Copilot，因此沒有自己的編輯預測功能。"
+    },
+    "cmp:vs-code:row:tests.note": {
+      "h": "84914aacfa3c",
+      "t": "VS Code 會在側邊欄列出測試和結果。在 Zed 中，您可以在程式碼旁啟動測試。VS Code (OSS) 執行和偵錯測試的方式相同。在 Cursor 中，免費的 DotRush 擴充功能可列出 C# 測試和結果。"
+    },
+    "cmp:vs-code:row:review-ai.note": {
+      "h": "0c86fd132b5e",
+      "t": "VS Code、Zed 和 Cursor 都能讓您保留代理做出的部分變更，並捨棄其他變更。在 VS Code (OSS) 中，這項檢視功能需搭配代理擴充功能，例如 Claude Code 或 Codex。"
+    },
+    "cmp:vs-code:row:multi-file.note": {
+      "h": "61ac61b32059",
+      "t": "Zed 可讓您在同一個檢視畫面中編輯多個檔案，也包括搜尋結果。VS Code 和 VS Code (OSS) 可讓您一起編輯有變更的檔案，但兩者都無法直接編輯搜尋結果。Cursor 的差異檢視可讓您在檢視變更時進行編輯。"
+    },
+    "cmp:vs-code:row:refactoring.note": {
+      "h": "b93d878f1183",
+      "t": "VS Code、VS Code (OSS) 和 Zed 都能在整個專案中重新命名符號，或將一段程式碼轉換成函式。可用選項依語言而異。在 Cursor 中，Red Hat 的免費 Java 擴充功能可為 Java 提供這些功能。"
+    },
+    "cmp:vs-code:row:compare.note": {
+      "h": "69881622e74c",
+      "t": "VS Code、VS Code (OSS) 和 Zed 都能讓您選取兩個檔案並檢視差異。在 Cursor 中，免費的 Partial Diff 擴充功能可提供這項功能。"
+    },
+    "cmp:vs-code:row:extensions.note": {
+      "h": "decfbe0317ea",
+      "t": "VS Code 的擴充功能市集規模遠大於其他產品。VS Code (OSS) 和 Cursor 使用規模較小的 Open VSX。Zed 則有自己的市集。"
+    },
+    "cmp:vs-code:row:panels.note": {
+      "h": "d005645f757f",
+      "t": "VS Code、VS Code (OSS) 和 Cursor 的擴充功能可以新增面板，例如資料庫瀏覽器或即時預覽。Zed 的擴充功能無法新增面板。"
+    },
+    "cmp:vs-code:row:shortcuts.note": {
+      "h": "0b23b099bbb5",
+      "t": "您可以修改 VS Code、VS Code (OSS)、Zed 和 Cursor 的快速鍵。如果您自行架設 code-server，瀏覽器可能會攔截部分快速鍵。在 Chrome 中將它安裝為網頁應用程式即可恢復這些快速鍵。"
+    },
+    "cmp:vs-code:row:models.note": {
+      "h": "36b976cb053f",
+      "t": "VS Code 和 Zed 都能切換模型。如需在 VS Code (OSS) 中取得建議，免費的 Twinny 擴充功能支援 Mistral、DeepSeek 和 OpenRouter。Cursor 也能切換模型，但新個人方案中，若要在代理中使用其他公司的模型，需要訂閱每月 $30 以上的方案，另計用量費用。服務商可能會收取使用費。"
+    },
+    "cmp:vs-code:row:agents.note": {
+      "h": "6989b0de4338",
+      "t": "VS Code、Zed 和 Cursor 都支援 Claude Code 和 Codex。Open VSX 上有這兩款擴充功能，。VS Code (OSS) 從 Open VSX 安裝它們，而非從 Microsoft 的市集安裝。"
+    },
+    "cmp:vs-code:row:parallel.note": {
+      "h": "767026dcd7b4",
+      "t": "VS Code、Zed 和 Cursor 都能同時執行多個代理。在 VS Code (OSS) 中，代理來自擴充功能，因此可透過擴充功能同時執行多個代理。"
+    },
+    "cmp:vs-code:row:merge.note": {
+      "h": "ba1e31910706",
+      "t": "VS Code 和 VS Code (OSS) 會在結果上方顯示兩個版本。Zed 會在檔案中標示衝突，並讓您選擇其中一方或保留雙方內容。在 Cursor 中，您可以請代理解決衝突。"
+    },
+    "cmp:vs-code:row:notebooks.note": {
+      "h": "2a1142ad1eae",
+      "t": "VS Code 可透過免費擴充功能開啟 Jupyter 筆記本。VS Code (OSS) 內建 Jupyter 筆記本檔案編輯器。我們尚未確認它能否執行儲存格。Zed 能在一般檔案中執行儲存格，但沒有完整的筆記本編輯器。Cursor 可透過免費的 Jupyter 擴充功能執行筆記本儲存格。"
+    },
+    "cmp:vs-code:row:web-requests.note": {
+      "h": "57b4d94b7f2f",
+      "t": "VS Code 有免費的 httpYac 擴充功能。Open VSX 上也有，。它在 VS Code (OSS) 中的運作方式相同。Zed 的 Kulala HTTP 擴充功能需要搭配另一個工具。Cursor 可使用來自 Open VSX 的 httpYac。"
+    },
+    "cmp:vs-code:row:containers.note": {
+      "h": "7cad32c94b3c",
+      "t": "VS Code 可在自己的容器中開啟專案。Zed 也可以，但這項功能仍在開發中，而且變更設定後需要自行重新啟動容器。VS Code (OSS) 的市集中沒有 Microsoft 提供的這款擴充功能，因此您得先設定容器，再在容器中執行編輯器。Cursor 可在自己的容器中重新開啟專案。"
+    },
+    "cmp:vs-code:row:ports.note": {
+      "h": "7aa845425bb6",
+      "t": "您可以透過 VS Code、VS Code (OSS) 或 Zed 開啟在另一台機器上執行的網站。在 Zed 中，連線前需要先在設定中列出連接埠。Cursor 會轉送雲端代理的連接埠，但使用雲端代理需要付費方案。"
+    },
+    "cmp:vs-code:row:remote.note": {
+      "h": "5cb6d92a2480",
+      "t": "Zed 可透過桌面應用程式開啟另一台機器上的專案。VS Code (OSS) 在那台機器上執行，您再透過瀏覽器連線。Cursor 可透過桌面應用程式使用 SSH 連線。"
+    },
+    "cmp:vs-code:row:collab.note": {
+      "h": "c146350c93c7",
+      "t": "Zed 內建即時協作功能。在 VS Code 中，協作者可使用 Microsoft 的免費 Live Share 擴充功能。Coder 的 VS Code (OSS) 指南說明如何設定 code-server 以使用 CodeTogether。免費工作階段最長可達一小時。Cursor 可使用 Open Collaboration Tools，其公開伺服器適用於試用和開放原始碼專案。"
+    },
+    "cmp:vs-code:row:vim.note": {
+      "h": "0c08a4954d4d",
+      "t": "Zed 內建 Vim 模式。VS Code 有免費擴充功能。Open VSX 上有 Vim，；VS Code (OSS) 和 Cursor 也都從 Open VSX 安裝它。"
+    },
+    "cmp:vs-code:row:local-models.note": {
+      "h": "0eaadfc80b69",
+      "t": "VS Code、VS Code (OSS) 和 Zed 都能透過 Ollama 等工具使用在自己電腦上執行的模型。VS Code (OSS) 使用的是執行它的那台電腦，免費的 Cline 擴充功能則負責連接模型。Cline 在 Cursor 中也能使用。"
+    },
+    "cmp:vs-code:row:ai-off.note": {
+      "h": "1c532545612f",
+      "t": "VS Code 和 Zed 各有一項設定，可關閉內建的 AI 工具。VS Code (OSS) 沒有隨附 Copilot，因此沒有內建 AI 工具需要關閉；您可以在設定中關閉它的聊天檢視。在 Cursor 中，您可以關閉 Tab 建議。"
+    },
+    "cmp:vs-code:row:browser.note": {
+      "h": "9bdc16054579",
+      "t": "您可以自行架設 code-server，在瀏覽器中使用 VS Code。Microsoft 的網頁編輯器可在不使用通道的情況下進行簡單編輯。如需使用終端機和偵錯工具，請連線至一台持續執行 VS Code 的電腦。Zed 只有桌面應用程式。Cursor 網站可在付費方案中透過瀏覽器執行雲端代理。"
+    },
+    "cmp:vs-code:row:open-source.note": {
+      "h": "277da88adf25",
+      "t": "VS Code 的核心是開放原始碼。從 Microsoft 下載的應用程式另含專有部分。Cursor 的服務條款不允許您取得其原始碼。"
+    },
+    "cmp:vs-code:fb[0].love": {
+      "h": "a6154856265f",
+      "t": "**擴充功能**、內建的 AI 助理，以及透過 SSH 在另一台機器上工作。"
+    },
+    "cmp:vs-code:fb[0].miss": {
+      "h": "bfaea2fa7fc9",
+      "t": "**輕巧流暢的編輯器。**有些人也覺得它的 AI 功能很慢或不可靠。"
+    },
+    "cmp:vs-code:fb[0].q[0].text": {
+      "h": "f47b8eaf31c9",
+      "t": "老實說，用 VSCode 透過 SSH 連線真的很棒。我一直都用它連我的伺服器。"
+    },
+    "cmp:vs-code:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:vs-code:fb[0].q[1].text": {
+      "h": "b1bbafe1efe6",
+      "t": "安裝擴充功能後，我馬上就能開始使用大多數程式語言"
+    },
+    "cmp:vs-code:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "cmp:vs-code:fb[0].q[2].text": {
+      "h": "c26c9dbdb732",
+      "t": "vscode 還是遠遠沒有 (n)vim 那麼靈敏。"
+    },
+    "cmp:vs-code:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "cmp:vs-code:fb[1].love": {
+      "h": "7bb3725216f0",
+      "t": "**用平板或任何瀏覽器寫程式**，讓另一台機器負責執行實際工作。"
+    },
+    "cmp:vs-code:fb[1].miss": {
+      "h": "b844107d58af",
+      "t": "**VS Code 完整的擴充功能市集。**也有少數人遇到瀏覽器攔截快速鍵，或在平板上斷線的問題。"
+    },
+    "cmp:vs-code:fb[1].q[0].text": {
+      "h": "93a3d369af09",
+      "t": "用效能較弱的平板日常工作變得非常容易。"
+    },
+    "cmp:vs-code:fb[1].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "cmp:vs-code:fb[1].q[1].text": {
+      "h": "fa19111c657b",
+      "t": "讓我在瀏覽器裡就能使用完整的 IDE。"
+    },
+    "cmp:vs-code:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "cmp:vs-code:fb[1].q[2].text": {
+      "h": "30787c34c8c4",
+      "t": "iOS Safari 會積極暫停在背景中的分頁。"
+    },
+    "cmp:vs-code:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023 年"
+    },
+    "cmp:vs-code:fb[2].love": {
+      "h": "d91d2d248ab7",
+      "t": "**速度**和 Vim 模式，還有內建的 AI 聊天與編輯功能。"
+    },
+    "cmp:vs-code:fb[2].miss": {
+      "h": "1f459a1fe7bc",
+      "t": "**VS Code 的擴充功能和更完善的語言支援**，以及更方便的變更檢視方式。它的 AI 代理評價不一。"
+    },
+    "cmp:vs-code:fb[2].q[0].text": {
+      "h": "97bf9c94b3a3",
+      "t": "就是好用、不會卡，也不會把 RAM 全吃光。"
+    },
+    "cmp:vs-code:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "cmp:vs-code:fb[2].q[1].text": {
+      "h": "31a1326b385f",
+      "t": "速度非常快、容易上手，而且是開放原始碼。"
+    },
+    "cmp:vs-code:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "cmp:vs-code:fb[2].q[2].text": {
+      "h": "c34c15680ed4",
+      "t": "我很想把它移植到 Zed，但做不到，因為它是使用自訂 webview 的視覺化擴充功能。"
+    },
+    "cmp:vs-code:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "cmp:vs-code:trial.summary": {
+      "h": "32cbd392755e",
+      "t": "**VS Code 在大型檔案中先完成「全部取代」。**排序超過一百萬行時，Zed 快了幾秒，同時編輯時也領先。Agent-Native 內的 VS Code (OSS) 在三項測試中都花了最久時間。"
+    },
+    "cmp:vs-code:trial.method": {
+      "h": "d2f2bfdb1b07",
+      "t": "2026 年 12 月 24 日 · VS Code (OSS) 在 Agent-Native 內執行，由「應用程式與模組」安裝，不是獨立的桌面應用程式。我們使用自行編寫、大小約 47 和 95 MB 的文字檔。結果不代表日常使用的小型檔案。我們沒有計時啟動應用程式、開啟檔案、輸入文字、使用擴充功能或開啟含有許多檔案的專案。我們在配備 M4、16 GB 的 Mac mini 上使用 macOS 26.6.2 進行測試。VS Code 1.151.1、Zed 1.33.0，以及 VS Code (OSS)，也就是在 Agent-Native 0.2.2050 內執行的 code-server 4.150.0。所有應用程式都已登出，使用全新設定檔，未安裝其他擴充功能，並關閉 AI 和更新。測試五輪，輪流先測。每次計時從第一次按鍵開始，到完成的檔案存入磁碟為止。按鍵由指令碼輸入。在這次測試中，我們更新了 12 月 23 日 VS Code 和 Zed 的評分。VS Code (OSS) 透過小型本機伺服器開啟和儲存檔案，另外兩個則直接操作檔案。它的測試時間包含這些操作和 Agent-Native 自身的作業。VS Code (OSS) 執行的是 code-server 4.150.0，版本與 VS Code 1.151.1 不同。應用程式視窗大小相同，但文字區域大小不同。Agent-Native 內的文字區域窄得多。我們沒有測量這是否會影響時間。我們提高了兩個 VS Code 的大型檔案大小限制，並讓三個編輯器使用相同的工作快捷鍵。進行各應用程式的測試前，我們先點一下文字區域。若沒有點擊，切換應用程式後，VS Code (OSS) 不會重新接收鍵盤輸入。評分時每項工作在最佳時間上加計 0.1 秒，因此微小的時間差不計。若改為每次按鍵允許 0.1 秒，VS Code 會得到 50.0 (C)，VS Code (OSS) 會得到 19.2 (D)，Zed 則會得到 92.7 (A)。排名順序不變。"
+    },
+    "cmp:vs-code:qa[0][0]": {
+      "h": "1811ca48bae4",
+      "t": "VS Code 不是已經開放原始碼了嗎？"
+    },
+    "cmp:vs-code:qa[0][1]": {
+      "h": "af3d7992d297",
+      "t": "大致上是。核心部分是開放原始碼，但從 Microsoft 下載的應用程式還加入了專有部分。VS Code (OSS) 是以開放原始碼核心建置的。「應用程式與模組」中的版本使用 code-server，並在 Agent-Native 內開啟。如果您偏好桌面應用程式，可以看看 VSCodium，它是以相同開放原始碼核心建置的另一個版本。"
+    },
+    "cmp:vs-code:qa[0][2]": {
+      "h": "56d02bcd0129",
+      "t": "VSCodium"
+    },
+    "cmp:vs-code:qa[1][0]": {
+      "h": "06d2bc82cfbb",
+      "t": "我可以保留 VS Code 的擴充功能嗎？"
+    },
+    "cmp:vs-code:qa[1][1]": {
+      "h": "ba4f97bc604b",
+      "t": "VS Code (OSS) 使用 Open VSX，上面有 Python 和 Jupyter 的擴充功能。不過，出現在清單上不代表擴充功能一定能在該編輯器中運作。Pylance、C/C++、C#、Live Share 和 Microsoft 的遠端工具都不支援。Zed 則有自己的擴充功能系統。"
+    },
+    "cmp:vs-code:qa[1][2]": {
+      "h": "345b68c043cd",
+      "t": "VS Code (OSS) 的擴充功能"
+    },
+    "cmp:vs-code:qa[2][0]": {
+      "h": "ffda4d535734",
+      "t": "VS Code (OSS) 會取得 VS Code 的更新嗎？"
+    },
+    "cmp:vs-code:qa[2][1]": {
+      "h": "6325b878253c",
+      "t": "會。它是以 VS Code 自身的程式碼建置，新版本通常會在幾天內推出，但有些版本會略過。"
+    },
+    "cmp:vs-code:qa[2][2]": {
+      "h": "c60144938e8e",
+      "t": "VS Code (OSS) 版本"
+    },
+    "cmp:vs-code:qa[3][0]": {
+      "h": "edf27fbd6f98",
+      "t": "我可以用 iPad 寫程式嗎？"
+    },
+    "cmp:vs-code:qa[3][1]": {
+      "h": "116e0b002091",
+      "t": "可以，使用 VS Code (OSS) 即可。在您掌控的電腦或伺服器上執行，再用平板的瀏覽器開啟。請搭配實體鍵盤使用。"
+    },
+    "cmp:vs-code:qa[3][2]": {
+      "h": "bb89f4114315",
+      "t": "在 iPad 上使用 VS Code (OSS)"
+    },
+    "cmp:vs-code:qa[4][0]": {
+      "h": "b58a9b86a854",
+      "t": "隊友可以加入我的工作階段嗎？"
+    },
+    "cmp:vs-code:qa[4][1]": {
+      "h": "606e5678b1c9",
+      "t": "在 Zed 中可以，而且內建此功能。我們無法確認 VS Code 是否支援即時協作。Coder 的指南說明如何在 code-server 中設定 CodeTogether。免費工作階段最長可使用一小時。"
+    },
+    "cmp:vs-code:qa[4][2]": {
+      "h": "c243f4e31c79",
+      "t": "在 Zed 中協作"
+    },
+    "gr:alternatives/vs-code:Cursor:Compatibility.s": {
+      "h": "96f33e0ca916",
+      "t": "未登入帳號開啟 Cursor 時，我們只看到登入畫面，因此無法確認它是否在 10 個專案中儲存了我們的編輯內容。"
+    },
+    "gr:alternatives/vs-code:Cursor:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/vs-code:Cursor:Development.s": {
+      "h": "baf003860a22",
+      "t": "我們在七個月內確認了桌面版更新，包括一月加入子代理的更新，但無法確認另外五個月的情況。"
+    },
+    "gr:alternatives/vs-code:Cursor:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:alternatives/vs-code:Cursor:Performance.s": {
+      "h": "99703a5e9b19",
+      "t": "Cursor 現在是 Grok Build，使用前必須登入，因此我們無法為它計時。"
+    },
+    "gr:alternatives/vs-code:Cursor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/vs-code:VS Code (OSS):Features.s": {
+      "h": "585f6e7e2cf3",
+      "t": "我們無法確認透過 Get 安裝的版本是否包含 Copilot，或是否支援筆記本、偵錯和測試。"
+    },
+    "gr:alternatives/vs-code:VS Code (OSS):Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:alternatives/vs-code:VS Code (OSS):Overall.s": {
+      "h": "60e1b15656e9",
+      "t": "我們還無法評估它的功能，也不會只根據開發狀況計算整體評分。"
+    },
+    "gr:alternatives/vs-code:VS Code (OSS):Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:alternatives/vs-code:Visual Studio Code:Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "這些編輯器會直接操作您的原始檔案。我們尚未評估專案和設定的移轉效果。擴充功能支援度會列入功能評分。"
+    },
+    "gr:alternatives/vs-code:Visual Studio Code:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    }
+  }
+}

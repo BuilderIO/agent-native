@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "54d525bf0d44",
-      "t": "Los controles de capas y diseño de Figma te resultarán familiares en FigCraft y OpenPencil. Elige FigCraft para prototipos sin conexión, OpenPencil para editar archivos .fig rápidamente y Figma para bibliotecas de equipo."
+      "h": "650ef04882bd",
+      "t": "**Elija FigCraft para crear prototipos sin conexión** u OpenPencil para editar un archivo local de Figma. Siga con Figma si su equipo edita en conjunto o comparte una biblioteca de componentes."
     },
     "alt:figma:overview": {
-      "h": "c1a8a5113e11",
-      "t": "Si necesitas una página web funcional en lugar de un archivo de diseño, Agent-Native Design toma otro enfoque."
+      "h": "55fcfd64efb0",
+      "t": "Si necesita una página web funcional, Agent-Native Design puede crearla a partir de una descripción, según su documentación. No lo hemos probado para esta guía."
     },
     "alt:figma:orig.intro": {
-      "h": "e773940ebf74",
-      "t": "Puedes compartir un enlace al diseño para que todo el mundo trabaje en el mismo archivo."
+      "h": "7e776e904cc3",
+      "t": "Puede compartir un enlace al diseño para que **todo el mundo trabaje en el mismo archivo**."
     },
     "alt:figma:orig.slides[0].alt": {
       "h": "02d134c92b54",
@@ -57,16 +57,16 @@
       "t": "**Envía a tu cliente un enlace al prototipo.** Podrá recorrer las pantallas desde el móvil sin instalar nada."
     },
     "alt:figma:orig.rev.bad[0]": {
-      "h": "e44bb68b4242",
-      "t": "**La factura crece con el equipo.** Un asiento Full en el plan Professional es $16 al mes con facturación anual, o $20 mensual. En Organization es $55, con facturación anual."
+      "h": "25453a6c59bc",
+      "t": "**El coste aumenta con el tamaño del equipo.** Una licencia Professional Full cuesta $16 al mes con facturación anual o $20 al mes, mientras que Organization cuesta $55 al mes con facturación anual."
     },
     "alt:figma:orig.rev.bad[1]": {
-      "h": "18e5ba3a4046",
-      "t": "**Es más difícil de aprender que antes.** Un usuario habitual dice que las tareas sencillas ahora están tras varios menús. Si solo necesitas un boceto rápido, puede sentirse mucho."
+      "h": "5830a9fc6b66",
+      "t": "**Los menús pueden ralentizar un boceto rápido.** Un usuario habitual comenta que ahora las tareas sencillas están repartidas entre varios menús."
     },
     "alt:figma:orig.rev.bad[2]": {
-      "h": "b46b466bb71d",
-      "t": "**Tus archivos viven con Figma.** Puedes guardar una copia, un archivo cada vez, pero los comentarios y las versiones viejas se quedan atrás. Si es el archivo de otra persona, puede bloquear la copia."
+      "h": "0423d863290a",
+      "t": "**Al guardar una copia local se pierden los comentarios y las versiones anteriores.** Puede guardar un diseño cada vez, si su propietario permite copiarlo."
     },
     "alt:figma:orig.rev.q[0].text": {
       "h": "8f298a62432e",
@@ -125,8 +125,8 @@
       "t": "Los precios de Figma"
     },
     "alt:figma:app:figcraft.intro": {
-      "h": "f4f35d8da60d",
-      "t": "FigCraft te deja diseñar sin conexión y enlazar pantallas en un prototipo pulsable sin cuenta."
+      "h": "c29f586e7bb6",
+      "t": "FigCraft le permite diseñar sin conexión y **enlazar pantallas en un prototipo interactivo** sin necesidad de una cuenta."
     },
     "alt:figma:app:figcraft.slides[0].alt": {
       "h": "f2b03ef2bd4c",
@@ -169,8 +169,8 @@
       "t": "Arrastre de una tarjeta inventada de Mountain Weather por el lienzo de FigCraft."
     },
     "alt:figma:app:figcraft.rev.intro": {
-      "h": "cf56fec7e611",
-      "t": "**Puedes empezar a dibujar en FigCraft sin cuenta** y guardar tus diseños en tu ordenador."
+      "h": "de576b33c7a3",
+      "t": "**Un proyecto individual puede quedarse en su ordenador.** Para usar componentes compartidos, FigCraft necesita un servidor al que no pueden acceder las versiones instaladas con Get."
     },
     "alt:figma:app:figcraft.rev.good[0]": {
       "h": "a2419833c167",
@@ -193,8 +193,8 @@
       "t": "**Un cliente ve un prototipo más sencillo.** Su documentación dice que la página web exportada deja fuera el desplazamiento y las superposiciones."
     },
     "alt:figma:app:figcraft.rev.bad[1]": {
-      "h": "3e55783cb3e4",
-      "t": "**Get instala la edición web.** Si quieres la pestaña Agente para editar con IA, necesitarás la app de escritorio de FigCraft."
+      "h": "2cc58f3e565f",
+      "t": "**La versión Get no incluye el asistente de IA.** Necesita la aplicación de escritorio de FigCraft para acceder a la pestaña Agent."
     },
     "alt:figma:app:figcraft.rev.bad[2]": {
       "h": "195dc366e5d6",
@@ -233,8 +233,8 @@
       "t": "Lo que FigCraft conserva en un archivo de Figma"
     },
     "alt:figma:app:figcraft.rev.qa[2].q": {
-      "h": "d857751a5286",
-      "t": "¿La versión de Agent-Native de FigCraft hace todo lo que hace la app completa?"
+      "h": "4d88cf192e80",
+      "t": "¿Qué cambia en la versión que se instala con Get?"
     },
     "alt:figma:app:figcraft.rev.qa[2].a": {
       "h": "035e6dba5482",
@@ -249,8 +249,8 @@
       "t": "Las notas de FigCraft sobre la pestaña Agente"
     },
     "alt:figma:app:openpencil.intro": {
-      "h": "0eaf9762a2f9",
-      "t": "OpenPencil es práctico para hacer cambios rápidos en un archivo de Figma. Comprobamos archivos en la app de escritorio 0.18.0, mientras que Get instala una edición web."
+      "h": "b06500a7026c",
+      "t": "**OpenPencil es ideal para hacer cambios rápidos** en un encabezado o un botón de un archivo .fig local."
     },
     "alt:figma:app:openpencil.slides[0].alt": {
       "h": "128fbccdb97e",
@@ -285,16 +285,16 @@
       "t": "**Para acceder al MCP local, usa la app de escritorio de OpenPencil.** Su código también permite una configuración de desarrollo, pero el servidor local no se ejecuta en la edición web que instala Get."
     },
     "alt:figma:app:openpencil.rev.good[2]": {
-      "h": "f18a5c95f326",
-      "t": "**Tú eliges la IA.** Sus creadores dicen que puedes pedirle que cambie el nombre de las capas o compruebe el contraste. La app de escritorio puede usar tu plan de ChatGPT, y para la mayoría de los otros servicios necesitas una clave que pagas según el uso."
+      "h": "c7ce47bbc616",
+      "t": "**Usted elige la IA para tareas como cambiar el nombre de las capas o comprobar el contraste.** Sus creadores dicen que la aplicación de escritorio admite un plan de ChatGPT, mientras que la mayoría de los demás servicios requieren una clave de pago."
     },
     "alt:figma:app:openpencil.rev.good[3]": {
       "h": "18edd2aadfe1",
       "t": "**La versión propia de OpenPencil permite que los invitados editen sin tener una cuenta.** Cualquiera que tenga el enlace puede editar mientras alguien con el archivo esté conectado, pero la edición de Agent-Native no incluye esta función."
     },
     "alt:figma:app:openpencil.rev.bad[0]": {
-      "h": "bdc27e0ca6c9",
-      "t": "**Los clientes no pueden recorrer un flujo con clics.** Las pantallas aún no pueden enlazarse en un prototipo. Si presentas flujos, eso lo decide."
+      "h": "36ef2de15142",
+      "t": "**Los clientes no pueden recorrer un flujo haciendo clic.** OpenPencil todavía no permite enlazar pantallas en prototipos."
     },
     "alt:figma:app:openpencil.rev.bad[1]": {
       "h": "0775ccf60ace",
@@ -353,8 +353,8 @@
       "t": "OpenPencil comparado con Figma"
     },
     "alt:figma:app:design.intro": {
-      "h": "8c434da7b745",
-      "t": "Nuestra app de código abierto Agent-Native Design convierte una descripción en una página web, según su documentación, pero no la hemos probado para esta guía."
+      "h": "0348b21a9963",
+      "t": "Agent-Native Design es nuestra aplicación de código abierto para **convertir una idea en una página web interactiva**. Para esta información, nos basamos en su documentación."
     },
     "alt:figma:app:design.slides[0].alt": {
       "h": "d0663ca07f58",
@@ -365,8 +365,8 @@
       "t": "El mismo sitio web de fitness en el tema oscuro de Agent-Native Design"
     },
     "alt:figma:app:design.rev.intro": {
-      "h": "27134b3dacfb",
-      "t": "Agent-Native Design, que hacemos nosotros, es para empezar una página web o app desde una descripción. Su documentación dice que un agente puede convertir tu descripción en varios diseños, y eliges uno y ajustas sus capas y ajustes. **En teoría encaja en una idea nueva de página web o app mejor que en un cajón lleno de archivos viejos de Figma, aunque no la hemos probado.**"
+      "h": "79859c75660f",
+      "t": "**Empiece aquí si necesita más una página nueva que reutilizar archivos antiguos de Figma.** La documentación explica cómo generar varias versiones a partir de una instrucción y luego ajustar las capas y la configuración de la que prefiera."
     },
     "alt:figma:app:design.rev.good[0]": {
       "h": "88fb81e3db58",
@@ -385,12 +385,12 @@
       "t": "**No puede guardar un archivo de Figma.** Puedes exportar un formato de imagen que Figma abre como capas editables, pero no hay ida y vuelta con un equipo en Figma."
     },
     "alt:figma:app:design.rev.bad[1]": {
-      "h": "9f3a8119327c",
-      "t": "**No hay una biblioteca compartida de botones y estilos.** Cambia un botón y sus copias solo le siguen cuando conservas el diseño dentro de la app. Ese enlace no funciona cuando el diseño se conecta a tu propio código."
+      "h": "341567956e20",
+      "t": "**No hay una biblioteca compartida de botones y estilos.** Las copias reflejan los cambios que haga a un botón dentro de la aplicación, pero ese vínculo se rompe al conectar su propio código."
     },
     "alt:figma:app:design.rev.bad[2]": {
-      "h": "b87bef804194",
-      "t": "**Los diseños importados de Figma se traducen, no se abren.** Los archivos de Figma se convierten en páginas web, así que algunos efectos se aproximan y algunas formas se vuelven imágenes planas. La guía dice que obtienes un informe de lo que cambió."
+      "h": "d10235e4e7ac",
+      "t": "**Los diseños importados se convierten en páginas web.** La guía indica que algunos efectos cambian y algunas formas se convierten en imágenes planas, y ofrece un informe de los cambios."
     },
     "alt:figma:app:design.rev.qa[0].q": {
       "h": "b743436a30e9",
@@ -429,20 +429,20 @@
       "t": "Las funciones de Agent-Native Design"
     },
     "alt:figma:compat.heading": {
-      "h": "2d04ec0f200d",
-      "t": "¿Puedes devolver el diseño a alguien en Figma?"
+      "h": "77f8b7ab8755",
+      "t": "¿Puede enviar un archivo editable de vuelta a Figma?"
     },
     "alt:figma:compat.evidence": {
       "h": "e818ccb1977c",
       "t": "La nota de OpenPencil sobre los archivos de Figma"
     },
     "alt:figma:compat.table.takeaway": {
-      "h": "e229ea36f9f3",
-      "t": "Conserva el archivo original y comprueba la copia devuelta en Figma."
+      "h": "c6a95a0956d8",
+      "t": "Conserve el archivo original y **compruebe en Figma la copia que reciba**."
     },
     "alt:figma:compat.table.caption": {
-      "h": "f795a2af7bd3",
-      "t": "Los resultados siguen la documentación de cada creador. No hemos probado importaciones de Figma en Agent-Native Design."
+      "h": "10685c98827d",
+      "t": "Estos límites de formato proceden de la documentación de cada creador. Comprobamos los archivos en OpenPencil 0.18.0 para escritorio y FigCraft 0.20.0 en un navegador. Get instala la aplicación web de OpenPencil. No hemos probado las importaciones en Agent-Native Design."
     },
     "alt:figma:compat.table.col[0]": {
       "h": "844aff77e67b",
@@ -497,8 +497,8 @@
       "t": "Designers Italia"
     },
     "cmp:figma:gridIntro": {
-      "h": "79c7e9b23d00",
-      "t": "**Las cuatro cubren el dibujo diario**: formas, comentarios y diseño automático, que redimensiona un diseño cuando cambia su contenido. Figma va por delante cuando un equipo comparte una biblioteca o depende de complementos. Entre las apps gratuitas, la gran brecha son los prototipos. OpenPencil aún no puede enlazar pantallas."
+      "h": "490bcad6f450",
+      "t": "Las cuatro aplicaciones cubren las tareas de dibujo habituales: formas, comentarios y diseño automático, que cambia el tamaño del diseño a medida que cambia su contenido. **Figma destaca cuando un equipo comparte una biblioteca o depende de los plugins.** Entre las aplicaciones gratuitas, la mayor diferencia está en los prototipos. OpenPencil todavía no puede enlazar pantallas."
     },
     "cmp:figma:takeaway": {
       "h": "f507a6605a46",
@@ -629,8 +629,8 @@
       "t": "Foro Open Source Design, 2026"
     },
     "cmp:figma:trial.summary": {
-      "h": "0a64fb53a228",
-      "t": "Si pasa el día cambiando entre archivos grandes, FigCraft es donde más tiempo ahorra al abrirlos. Nuestro diseño se abrió en unos 1.5 segundos en FigCraft y en 12.6 en OpenPencil.\n\nFigCraft también copió la página más rápido, aunque la diferencia fue menor al exportar un PNG. Figma y Agent-Native Design no formaron parte de esta prueba."
+      "h": "366dd32ef431",
+      "t": "Si pasa el día cambiando entre archivos grandes, **FigCraft le ahorra más tiempo al abrirlos**. Nuestro diseño se abrió en unos 1.5 segundos en FigCraft y 12.6 en OpenPencil.\n\nFigCraft también copió la página más rápido, aunque la diferencia fue menor al exportar un PNG. Figma y Agent-Native Design no formaron parte de esta prueba."
     },
     "cmp:figma:trial.method": {
       "h": "b529d4143ca6",
@@ -709,8 +709,8 @@
       "t": "Visitar Penpot"
     },
     "gr:alternatives/figma:Agent-Native Design:Performance.s": {
-      "h": "d35216f65392",
-      "t": "Todavía no hemos medido Agent-Native Design. Seguimos comprobando que pueda realizar las mismas tres tareas que FigCraft y OpenPencil."
+      "h": "aa305bf95450",
+      "t": "Ejecutado localmente, Agent-Native Design abrió y duplicó nuestro diseño grande, pero para exportar a PNG hace falta un componente adicional del navegador que no formaba parte de nuestra configuración. Necesitamos completar las tres tareas para compararlo con FigCraft y OpenPencil, así que no hemos medido su tiempo."
     },
     "gr:alternatives/figma:Agent-Native Design:Performance.st": {
       "h": "51e3a01219f2",

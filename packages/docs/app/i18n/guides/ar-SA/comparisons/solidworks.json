@@ -1,0 +1,704 @@
+{
+  "units": {
+    "alt:solidworks:lead": {
+      "h": "f0ad4207dc35",
+      "t": "**احتفظ بـ SOLIDWORKS إذا كنت بحاجة إلى تعديل الرسومات أو القيود في تجميعة موجودة.** لإنشاء قطع جديدة، يتيح لك SolidCraft النمذجة في المتصفح، كما يمكن لـ FreeCAD تخطيط عمليات القطع لماكينة تفريز CNC."
+    },
+    "alt:solidworks:overview": {
+      "h": "05d770bbc905",
+      "t": "ينقل ملف STEP نسخة من الشكل، لكنه لا يتضمن سجل التصميم. يناسب SolidCraft القطع التي تنوي طباعتها، بينما يقدم FreeCAD إمكانات إضافية تشمل رسومات الورشة والتشغيل الآلي."
+    },
+    "alt:solidworks:orig.intro": {
+      "h": "efe5090f8e90",
+      "t": "يربط SOLIDWORKS Design Standard القطع بالتجميعات ورسومات الورشة."
+    },
+    "alt:solidworks:orig.slides[0].alt": {
+      "h": "ac0833fe0ed3",
+      "t": "لوحة تحكم ماكينة في SOLIDWORKS مع تحديد مثبتاتها الصغيرة باللون الأزرق"
+    },
+    "alt:solidworks:orig.slides[1].alt": {
+      "h": "2c4408c6be0e",
+      "t": "كابلات ممددة داخل حاوية إلكترونيات شفافة في SOLIDWORKS"
+    },
+    "alt:solidworks:orig.slides[1].caption": {
+      "h": "fbb2498de6a7",
+      "t": "يتطلب خطة Premium."
+    },
+    "alt:solidworks:orig.rev.intro": {
+      "h": "6c728802533a",
+      "t": "يحافظ SOLIDWORKS على شجرة الرسومات وقيود التجميعة في القطعة لمورّدين يستخدمون إصدارًا تجاريًا متوافقًا، لكن ترخيصه المكتبي المتاح لنظام Windows فقط مرتفع التكلفة."
+    },
+    "alt:solidworks:orig.rev.good[0]": {
+      "h": "c460173903f7",
+      "t": "**يمكن لبُعد واحد التحكم في القطعة بأكملها.** يذكر أحد المستخدمين أن تغيير بُعد في رسم أو معادلة يعيد إنشاء النموذج بشكل موثوق، ويقول آخر إن صنع قطع الهواة يستغرق ربع الوقت مقارنةً بـ FreeCAD."
+    },
+    "alt:solidworks:orig.rev.good[1]": {
+      "h": "8b45bb524cbb",
+      "t": "**يحصل المورّدون على سجل التصميم كاملًا.** تتيح الملفات الأصلية للورشة، إذا كان لديها إصدار متوافق، تعديل الرسومات والقيود التي لا يتضمنها تصدير STEP."
+    },
+    "alt:solidworks:orig.rev.good[2]": {
+      "h": "4f2700595eaa",
+      "t": "**تتوفر أساسيات التفريز حتى في Standard.** يدرج SOLIDWORKS برمجة NC في خطته الأساسية، لذا لا يتطلب تخطيط القطع برنامجًا إضافيًا."
+    },
+    "alt:solidworks:orig.rev.bad[0]": {
+      "h": "394e074c1784",
+      "t": "**التراخيص التجارية باهظة الثمن.** السعر المدرج لخطة Standard هو $2,820 سنويًا في الولايات المتحدة، وتتضمن Professional التصيير الواقعي، بينما تتضمن Premium تمديد الكابلات."
+    },
+    "alt:solidworks:orig.rev.bad[1]": {
+      "h": "cc1e64bd1ff4",
+      "t": "**يتوفر SOLIDWORKS المكتبي لنظام Windows فقط.** يحتاج مستخدمو Mac إلى تشغيله عبر Parallels أو إعداد آخر، كما أن برامج تشغيل الرسوميات المدعومة مهمة."
+    },
+    "alt:solidworks:orig.rev.bad[2]": {
+      "h": "bfe379ce230e",
+      "t": "**لا تزال الأعطال ومشكلات توافق إصدارات الملفات تحدث.** يصف أحد المستخدمين فقدان عمله بسبب الأعطال وصعوبة التعامل مع إصدارات الملفات مع زملائه."
+    },
+    "alt:solidworks:orig.rev.q[0].text": {
+      "h": "5e17725fd258",
+      "t": "بعدها تغيّر قيمة فحسب، مثل بُعد الرسم أو ثابت عام، ثم تضغط على إعادة الإنشاء، فيُعاد إنشاء كل شيء بموثوقية معقولة."
+    },
+    "alt:solidworks:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:solidworks:orig.rev.q[1].text": {
+      "h": "2c0d2f03aa57",
+      "t": "استخدمت FreeCad وsolidworks لمشاريع هواية. قد يستغرق منك Solidworks ربع الوقت تقريبًا لإنتاج قطع بدرجة تعقيد مماثلة."
+    },
+    "alt:solidworks:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "alt:solidworks:orig.rev.q[2].text": {
+      "h": "a94a23fbd538",
+      "t": "من المزعج جدًا أن يتعطل Solidworks وأفقد عملي، أو أن أتعامل مع إصدارات الملفات مع زملائي."
+    },
+    "alt:solidworks:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "alt:solidworks:orig.rev.link": {
+      "h": "2862330ad1ac",
+      "t": "زيارة SOLIDWORKS"
+    },
+    "alt:solidworks:orig.rev.qa[0].q": {
+      "h": "9c0aa01cda67",
+      "t": "هل يمكنني بيع القطع التي أصنعها باستخدام SOLIDWORKS for Makers؟"
+    },
+    "alt:solidworks:orig.rev.qa[0].a": {
+      "h": "0d7c1ff4ef49",
+      "t": "يسمح SOLIDWORKS ببيع منتجات المشاريع الشخصية إذا كان دخلها أقل من $2,000 سنويًا. ويترك ترخيص Makers السنوي البالغ $48 علامة مائية على الملفات الأصلية. لا يمكن فتحها في SOLIDWORKS التجاري، لكن يمكنك مشاركة ملف STEP مُصدّر."
+    },
+    "alt:solidworks:orig.rev.qa[0].sources[0]": {
+      "h": "454345a3fc2e",
+      "t": "شروط SOLIDWORKS for Makers"
+    },
+    "alt:solidworks:orig.rev.qa[1].q": {
+      "h": "881ec72cf3c5",
+      "t": "أي خطة من SOLIDWORKS تتضمن التصيير أو تمديد الكابلات؟"
+    },
+    "alt:solidworks:orig.rev.qa[1].a": {
+      "h": "50e400f5d1ec",
+      "t": "يتيح SOLIDWORKS التصيير الواقعي مع Professional بسعر $3,456 سنويًا، وتمديد الكابلات مع Premium بسعر $4,716 سنويًا. هذه أسعار الولايات المتحدة لمستخدم واحد، قبل الضريبة المحلية."
+    },
+    "alt:solidworks:orig.rev.qa[1].sources[0]": {
+      "h": "68938d50500c",
+      "t": "خطط SOLIDWORKS"
+    },
+    "alt:solidworks:app:solidcraft.intro": {
+      "h": "2ac0e3ca637e",
+      "t": "SolidCraft برنامج نمذجة مجاني ومفتوح المصدر، يتضمن سجلًا زمنيًا للتعديلات يمكنك مراجعته في المتصفح."
+    },
+    "alt:solidworks:app:solidcraft.slides[0].alt": {
+      "h": "bc379eb6efb9",
+      "t": "لوح رمادي عليه أسطوانة بارزة وثقبان في SolidCraft. يؤدي السحب إلى تدوير العرض نحو ثلث دورة حول القطعة، ثم إعادته إلى موضع البداية."
+    },
+    "alt:solidworks:app:solidcraft.slides[0].clip.alt": {
+      "h": "bc379eb6efb9",
+      "t": "لوح رمادي عليه أسطوانة بارزة وثقبان في SolidCraft. يؤدي السحب إلى تدوير العرض نحو ثلث دورة حول القطعة، ثم إعادته إلى موضع البداية."
+    },
+    "alt:solidworks:app:solidcraft.slides[1].alt": {
+      "h": "5fece645ebce",
+      "t": "قطعة في SolidCraft مقطوعة لإظهار داخلها، مع تهشير أسطح القطع"
+    },
+    "alt:solidworks:app:solidcraft.rev.intro": {
+      "h": "875e54cc893a",
+      "t": "يناسب SolidCraft الأجزاء التي تصمّمها من البداية للطباعة 3D. يمكنك مراجعة التعديلات السابقة في المتصفح، لكن دردشة الذكاء الاصطناعي المدمجة تتطلب تطبيق سطح المكتب."
+    },
+    "alt:solidworks:app:solidcraft.rev.good[0]": {
+      "h": "5c21df16bf63",
+      "t": "**عدّل حجم الجزء انطلاقًا من رسمه التخطيطي.** يوضح دليل SolidCraft أن تغيير أحد الأبعاد يحدّث الميزات المرتبطة به."
+    },
+    "alt:solidworks:app:solidcraft.rev.good[1]": {
+      "h": "04f114c0d7ff",
+      "t": "**انقل الجزء إلى برنامج التقطيع.** يذكر SolidCraft إمكانية التصدير بتنسيقي STL و3MF، ويصف عدة مستخدمين تصميم أجزاء للطباعة."
+    },
+    "alt:solidworks:app:solidcraft.rev.good[2]": {
+      "h": "784328aa2b20",
+      "t": "**تُحفظ التصاميم محليًا من Agent-Native.** في Agent-Native على جهاز Mac، يحفظ ⌘S التصميم داخل SolidCraft، بينما يحفظ File > Download design ملف .sc أُعيد فتحه مع بقاء الجسم الصلب سليمًا."
+    },
+    "alt:solidworks:app:solidcraft.rev.good[3]": {
+      "h": "603c4bd2ce39",
+      "t": "**يمكنك ربط مساعد ذكاء اصطناعي.** تتطلب لوحة المحادثة المدمجة تطبيق سطح المكتب، وقد صمم أحد المستخدمين قطعة انطلاقًا من رسم بقلم رصاص باستخدام Codex عبر MCP."
+    },
+    "alt:solidworks:app:solidcraft.rev.bad[0]": {
+      "h": "0274c4ef3d8b",
+      "t": "**لا تُفتح ملفات SOLIDWORKS الأصلية.** يمكنك استيراد شكل STEP، لكن الرسومات والقيود لا تنتقل، وتصل التجميعات المستوردة صلبة حتى تضيف إليها مفاصل."
+    },
+    "alt:solidworks:app:solidcraft.rev.bad[1]": {
+      "h": "433b384e9dcc",
+      "t": "**واجه أحد المستخدمين بطئًا وأخطاء.** وفضّل FreeCAD بعد تجربة SolidCraft."
+    },
+    "alt:solidworks:app:solidcraft.rev.bad[2]": {
+      "h": "580dbe9db0c6",
+      "t": "**التشغيل الآلي لم يُضف بعد.** يدرج SolidCraft التفريز باستخدام CNC ضمن خارطة الطريق، كما أن فحص التداخل لا يشمل الأسطح المفتوحة."
+    },
+    "alt:solidworks:app:solidcraft.rev.q[0].text": {
+      "h": "1f0fff9737e4",
+      "t": "أرسلت صورة لرسم تخطيطي بقلم رصاص وفقرة نصية، وبعد بضع دقائق حصلت على نموذج 3D."
+    },
+    "alt:solidworks:app:solidcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:solidworks:app:solidcraft.rev.q[1].text": {
+      "h": "55f15056e6ba",
+      "t": "كان SolidCraft نعمةً لحالتي، إذ أستخدمه غالبًا لتصميم حلول 3D للطباعة تعالج مشكلات في المنزل."
+    },
+    "alt:solidworks:app:solidcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:solidworks:app:solidcraft.rev.q[2].text": {
+      "h": "65f706c1050f",
+      "t": "جرّبت Solidcraft مؤخرًا أيضًا. إنه برنامج مذهل، لكنه بطيء جدًا وأواجه أخطاء باستمرار، لذلك لا يزال FreeCAD خياري الأفضل حاليًا."
+    },
+    "alt:solidworks:app:solidcraft.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:solidworks:app:solidcraft.rev.qa[0].q": {
+      "h": "d864b90b9aad",
+      "t": "لماذا لا تتحرك تجميعتي المستوردة في SolidCraft؟"
+    },
+    "alt:solidworks:app:solidcraft.rev.qa[0].a": {
+      "h": "f21912626aea",
+      "t": "تبدأ التجميعات المستوردة وهي صلبة. ألغِ قفل المكونات وأضف المفاصل في المواضع التي ينبغي أن تتحرك فيها القطع."
+    },
+    "alt:solidworks:app:solidcraft.rev.qa[0].sources[0]": {
+      "h": "cfdd3d5afbb7",
+      "t": "دليل الاستيراد في SolidCraft"
+    },
+    "alt:solidworks:app:solidcraft.rev.qa[1].q": {
+      "h": "47a5938fa97c",
+      "t": "هل يمكن لـ SolidCraft إرسال قطعة مباشرةً إلى برنامج التقطيع؟"
+    },
+    "alt:solidworks:app:solidcraft.rev.qa[1].a": {
+      "h": "4595aa258926",
+      "t": "هذا الاختصار متاح في تطبيق سطح المكتب فقط. في إصدار الويب، صدّر ملف STL أو 3MF وافتحه في برنامج التقطيع. يرفع EasyPrint نموذجك ويتطلب تسجيل الدخول إلى Printables."
+    },
+    "alt:solidworks:app:solidcraft.rev.qa[1].sources[0]": {
+      "h": "89c03ad7d898",
+      "t": "خيارات الطباعة في SolidCraft"
+    },
+    "alt:solidworks:app:freecad.intro": {
+      "h": "702afa585e8c",
+      "t": "FreeCAD تطبيق مكتبي مجاني ومفتوح المصدر، يأخذ التصميم من الرسم إلى مسار أداة CNC."
+    },
+    "alt:solidworks:app:freecad.slides[0].alt": {
+      "h": "8d13b0673c98",
+      "t": "حامل في FreeCAD بزوايا مستديرة وتجويف غائر وثقبين ملولبين"
+    },
+    "alt:solidworks:app:freecad.slides[1].alt": {
+      "h": "b89763a52f60",
+      "t": "مسارات القطع في FreeCAD داخل التجويف وحول الحامل"
+    },
+    "alt:solidworks:app:freecad.slides[2].alt": {
+      "h": "41a3ae208c15",
+      "t": "أربعة دبابيس توجيه مسحوبة من حامل في العرض التفجيري لـ FreeCAD"
+    },
+    "alt:solidworks:app:freecad.slides[3].alt": {
+      "h": "f7d3c0af9833",
+      "t": "حامل مثني بجوار نمطه المسطح وخط الثني في FreeCAD"
+    },
+    "alt:solidworks:app:freecad.slides[3].caption": {
+      "h": "fda2d5e27465",
+      "t": "يستخدم الإضافة المجانية SheetMetal."
+    },
+    "alt:solidworks:app:freecad.slides[4].alt": {
+      "h": "9b64789e52c0",
+      "t": "اليد الروبوتية في FreeCAD مع إدراج مكوناتها على اليسار"
+    },
+    "alt:solidworks:app:freecad.slides[4].credit.text": {
+      "h": "774127309286",
+      "t": "Schutawill – schutawill.com"
+    },
+    "alt:solidworks:app:freecad.rev.intro": {
+      "h": "be2ae3a5da58",
+      "t": "FreeCAD هو برنامج النمذجة المكتبي المجاني الأكثر اكتمالًا هنا، إذ يشمل الرسومات وجداول البيانات ومسارات أدوات CNC، لكن بيئات العمل فيه لا تزال بحاجة إلى تحسين."
+    },
+    "alt:solidworks:app:freecad.rev.good[0]": {
+      "h": "e22775736909",
+      "t": "**يتعامل مع التشغيل الآلي إلى جانب النمذجة.** يمكنك إنشاء مسارات أدوات الجيوب والمحيطات ومحاكاتها في التطبيق نفسه، لكن محاكاة الجيب لدينا تركت شريطين رفيعين في الزوايا."
+    },
+    "alt:solidworks:app:freecad.rev.good[1]": {
+      "h": "ebf47a03c05f",
+      "t": "**يمكن لنموذج واحد أن يتحكم في عدة مقاسات.** يتيح لك ربط بُعد بجدول بيانات تغيير مقاس جزء من دون إعادة رسم التجاويف أو القلاوظ، مع أنك ستظل بحاجة إلى تحديث مرجع الخلية لكل مقاس."
+    },
+    "alt:solidworks:app:freecad.rev.good[2]": {
+      "h": "0264ae0121f5",
+      "t": "**تشمل الميزات التجميعات والقلاوظ والرسومات.** تعامل البرنامج مع عروض المسامير المفككة والقلاوظ المصمّم وأوراق الرسم، لكن رسمنا ظل بحاجة إلى إشارات الثقوب وعمق التجويف."
+    },
+    "alt:solidworks:app:freecad.rev.bad[0]": {
+      "h": "e3772c07f24a",
+      "t": "**اطلب نسخة STEP قبل أن تفقد إمكانية استخدام SOLIDWORKS.** فتح كلا التطبيقين المجانيين ملف STEP، لكن لم يفتح أيٌّ منهما أيًا من أجزائنا الأصلية."
+    },
+    "alt:solidworks:app:freecad.rev.bad[1]": {
+      "h": "cf0de65d62ea",
+      "t": "**قد تتسبب التعديلات والإضافات في مشكلات.** على Linux، أدى تغيير مقاس حامل المحرك إلى إسقاط مرجع الحافة المستديرة، وفشل ملف آخر أثناء الترحيل، كما تطلّبت إضافة SheetMetal المجانية تثبيتًا يدويًا."
+    },
+    "alt:solidworks:app:freecad.rev.bad[2]": {
+      "h": "a37193a42125",
+      "t": "**يفضّل بعض المستخدمين تجربة SOLIDWORKS.** أبلغ أحد المستخدمين عن أعطال عشوائية في الإصدار 1.0، ويفضّل مستخدم آخر صقل SOLIDWORKS وتجربة استخدامه."
+    },
+    "alt:solidworks:app:freecad.rev.q[0].text": {
+      "h": "ba1512427da1",
+      "t": "لبّى حتى الآن كل احتياجاتي، كما أنه أسهل استخدامًا بكثير من الإصدارات السابقة للإصدار 1.0."
+    },
+    "alt:solidworks:app:freecad.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:solidworks:app:freecad.rev.q[1].text": {
+      "h": "ed66d519b294",
+      "t": "يبدو الآن أن التحرير فيه متين بقدر ما هو في solidworks أو onshape.. وأصبح سهل الاستخدام إلى حد كبير."
+    },
+    "alt:solidworks:app:freecad.rev.q[1].source": {
+      "h": "7ad7d0e198fa",
+      "t": "Hacker News، 2025، عن الإصدار 1.0"
+    },
+    "alt:solidworks:app:freecad.rev.q[2].text": {
+      "h": "5faa92f35fe4",
+      "t": "بالنسبة إلى CAD [غير المخصص للإلكترونيات]، أستخدم SolidWorks، لأنني أرى أن FreeCAD (وOpenSCAD) لا يبلغان مستوى الجودة وتجربة المستخدم نفسه."
+    },
+    "alt:solidworks:app:freecad.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "alt:solidworks:app:freecad.rev.q[3].text": {
+      "h": "ce25d8cca571",
+      "t": "لو أُصلحت الأعطال العشوائية، فسيُحدث ذلك فرقًا حقيقيًا بالنسبة إلي..."
+    },
+    "alt:solidworks:app:freecad.rev.q[3].source": {
+      "h": "7ad7d0e198fa",
+      "t": "Hacker News، 2025، عن الإصدار 1.0"
+    },
+    "alt:solidworks:app:freecad.rev.qa[0].q": {
+      "h": "8c20f124b789",
+      "t": "هل يستطيع FreeCAD العثور على جزأين متداخلين؟"
+    },
+    "alt:solidworks:app:freecad.rev.qa[0].a": {
+      "h": "3e6d85c5a22a",
+      "t": "نعم، إذا كنت تعرف أي زوج تريد التحقق منه. حدّد الجزأين واختر Part، ثم Intersection: ستكون النتيجة هي المادة المشتركة بينهما فقط. لم نختبر اكتشاف التصادم التلقائي أثناء الحركة."
+    },
+    "alt:solidworks:app:freecad.rev.qa[0].sources[0]": {
+      "h": "91f218642f8b",
+      "t": "أداة التقاطع في FreeCAD"
+    },
+    "alt:solidworks:app:freecad.rev.qa[1].q": {
+      "h": "620caf3bdbcd",
+      "t": "لماذا يبدو الثقب الملولب أملس في FreeCAD؟"
+    },
+    "alt:solidworks:app:freecad.rev.qa[1].a": {
+      "h": "a0686651c84e",
+      "t": "اضبط نوع الثقب على Threaded وحدّد Model Thread لرؤية اللولب داخل الثقب. لم نصنع القلاوظ."
+    },
+    "alt:solidworks:app:freecad.rev.qa[1].sources[0]": {
+      "h": "e7b332444932",
+      "t": "أداة Hole في FreeCAD"
+    },
+    "alt:solidworks:out:freecad.action": {
+      "h": "b3df95b36097",
+      "t": "زيارة FreeCAD"
+    },
+    "alt:solidworks:compat.heading": {
+      "h": "fa5d90eda8b2",
+      "t": "هل لا يزال بإمكان زميل تعديل الجزء الذي صممته في SOLIDWORKS؟"
+    },
+    "alt:solidworks:compat.body": {
+      "h": "a128ecbe0fd4",
+      "t": "**استخدم STEP للشكل وأرسل رسمًا إذا كانت الألوان مهمة.** فقد جزآن ألوانهما عندما دوّرنا حوافهَما في FreeCAD.\n\nعرض FreeCAD أسماء الأجزاء في يد آلية. جاء هذا الملف من Open CASCADE، لذا لا تعتمد على بقاء الأسماء عند التصدير من SOLIDWORKS."
+    },
+    "alt:solidworks:compat.evidence": {
+      "h": "75ad7daec42e",
+      "t": "ما الذي يحتفظ به SolidCraft من ملف STEP"
+    },
+    "alt:solidworks:compat.table.takeaway": {
+      "h": "a72e2ba974dc",
+      "t": "احتفظ بالملفات الأصلية في SOLIDWORKS إذا كان من المحتمل أن يحتاج أحد إلى تعديل الرسومات التخطيطية أو الوصلات."
+    },
+    "alt:solidworks:compat.table.col[0]": {
+      "h": "2915a420ceaf",
+      "t": "ملفات SOLIDWORKS وSTEP في"
+    },
+    "alt:solidworks:compat.table.col[1]": {
+      "h": "81ad519bc8a5",
+      "t": "التحرير بعد الانتقال"
+    },
+    "alt:solidworks:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "alt:solidworks:compat.table.row[0].c[0]": {
+      "h": "03a65855a29d",
+      "t": "الملفات الأصلية"
+    },
+    "alt:solidworks:compat.table.row[0].c[1]": {
+      "h": "98fe61e090b6",
+      "t": "شجرة الرسم التخطيطي سليمة"
+    },
+    "alt:solidworks:compat.table.row[0].c[2]": {
+      "h": "e468172b29f4",
+      "t": "يبلغ سعر Standard المدرج في الولايات المتحدة $2,820 سنويًا."
+    },
+    "alt:solidworks:compat.table.row[1].c[0]": {
+      "h": "d507ff1cc00a",
+      "t": "أشكال STEP فقط؛ 0 من 10 ملفات SLDPRT، اختبار الفتح فقط"
+    },
+    "alt:solidworks:compat.table.row[1].c[1]": {
+      "h": "429bf55929d1",
+      "t": "خط زمني خاص، واستيرادات ثابتة"
+    },
+    "alt:solidworks:compat.table.row[1].c[2]": {
+      "h": "6f4f03e971eb",
+      "t": "لا يدرج دليل الملفات قارئًا أصليًا لملفات SOLIDWORKS. تبدأ التجميعات المستوردة ثابتة إلى أن تفك قفلها وتضيف الوصلات."
+    },
+    "alt:solidworks:compat.table.row[2].c[0]": {
+      "h": "1a93d356aa60",
+      "t": "ملفات STEP؛ 0 من 10 ملفات SLDPRT، اختبار الفتح فقط"
+    },
+    "alt:solidworks:compat.table.row[2].c[1]": {
+      "h": "28ae589b7825",
+      "t": "اجتاز 17 ملفًا من أصل 20"
+    },
+    "alt:solidworks:compat.table.row[2].c[2]": {
+      "h": "d7777ff00e4c",
+      "t": "بعد أن حفظ برنامج نصي 20 ملفًا بستة تنسيقات وأعاد فتحها في FreeCAD على Linux، اجتاز 17 ملفًا فحوصات الهندسة. وفُتح ملفا IGES كسطحين، لذا لم نتمكن من تحريرهما كجزأين صلبين."
+    },
+    "alt:solidworks:cred[0].text": {
+      "h": "774127309286",
+      "t": "Schutawill – schutawill.com"
+    },
+    "alt:solidworks:cred[1].text": {
+      "h": "2cb6a30cdd2b",
+      "t": "صورة SolidWorks: تتطلب خطة Premium."
+    },
+    "alt:solidworks:cred[2].text": {
+      "h": "bb0bb6d998f9",
+      "t": "صورة FreeCAD: تستخدم إضافة SheetMetal المجانية."
+    },
+    "cmp:solidworks:gridIntro": {
+      "h": "6f286b1123b2",
+      "t": "تظهر أكبر الفروقات بعد رسم جزء. يذكر دليل الملفات في SolidCraft تنسيقين للطباعة 3D، STL و3MF. **يمكن لـ FreeCAD على Linux أيضًا تخطيط عمليات القطع باستخدام آلة التفريز.** إذا احتاج الشخص التالي إلى رسومات SOLIDWORKS الأصلية أو العلاقات بينها، فلن يتضمنها تصدير STEP. تتطلب صور عرض المنتج إصدار Professional أو Premium، لذا تُحتسب بنصف نقطة."
+    },
+    "cmp:solidworks:takeaway": {
+      "h": "5bc20752be5a",
+      "t": "ابقَ على SOLIDWORKS إذا كان العميل يتوقع استلام تجميعة SOLIDWORKS قابلة للتحرير، أو إذا كنت تريد أن ينعكس التغيير في أحد الرسومات التخطيطية على تصميماتك الحالية.\n\nجرّب SolidCraft لتصميم قطع جديدة ستطبعها بتقنية 3D. ابدأ بقطعة تعرف أبعادها، وقارن الرسم بالأبعاد التي تحتاج إليها.\n\n**جرّب FreeCAD إذا أردت تصميم قطعة والتخطيط لتشغيلها في تطبيق سطح مكتب مجاني واحد.** اختبر إعدادات الصفائح المعدنية قبل أن تعد بنموذج مسطح."
+    },
+    "cmp:solidworks:method": {
+      "h": "1a9449157107",
+      "t": "قارنّا 19 ميزة. تحتسب كل ميزة نقطة واحدة، أو نصف نقطة عند الدعم الجزئي. يُحتسب الوصول إلى المصدر ضمن التخصيص. اعتمدنا على وثائق الشركة المصنّعة لـ SOLIDWORKS Design Standard ولم نشغّله. واستبعدنا تحويل الرسومات التخطيطية إلى مجسّمات من جدول الميزات، لأننا لم نتمكن من تجربة ذلك في SOLIDWORKS.\n\nبالنسبة إلى SolidCraft، اعتمدنا على وثائق الإصدار 0.69.1 لمعرفة الميزات وتنسيقات الملفات المدعومة والفروق بين إصدار المتصفح وإصدار سطح المكتب.\n\nفي اختبارنا المتكرر على Linux، لم يفتح FreeCAD 26.3.0 ولا SolidCraft 0.73.0 أيًّا من ملفات SLDPRT الـ10 التي تحقّقنا منها. وفتح كلاهما ملف STEP المرجعي. اختبرنا الفتح فقط، باستخدام أدوات الاستيراد المدمجة ومن دون إضافات.\n\nعرض FreeCAD أسماء أجزاء اليد الروبوتية على Mac. أما ملفا STEP اللذان فقدا الألوان، فقد عُدّلا على Linux.\n\nعمل وكيل ذكاء اصطناعي في نافذة FreeCAD 26.3.0 نفسها على Linux ‏(Debian 13)، ونجحت 9 اختبارات. أنشأ حاملًا وعدّل حجمه، ونمذج سنًّا لولبيًا، وحرّك دبابيس وفصلها، وفحص التداخل، وأنشأ رسمًا، وبدّل السُّمك، ومحا عمليات القطع وأجرى تحليل إجهاد. تحدّ تحذيرات الشبكة من دقة ما يخبرنا به التحليل. حصل SheetMetal على رصيد جزئي لأن الإضافة واعتماديةً لها تطلّبتا تثبيتًا يدويًا. وفشل فتح جزء من SOLIDWORKS.\n\nعدّل نص برمجي داخل FreeCAD على Linux الملفات، وحفظ نسخ FCStd وأعاد فتحها في FreeCAD. كما قرأ ملفات STEP المُصدّرة. **اجتاز 17 من أصل 20 ملفًا فحوصات الهندسة.** وأعاد الوكيل اختبار مجموعة فرعية في نافذة التطبيق نفسها، ففتح نسخ FCStd في FreeCAD. **اجتاز 11 من أصل 12.** احتوى محرّك مستورد على مكوّن غير صالح، وفشل ملفان أصليان من FreeCAD في إعادة البناء بعد تعديلهما بالنص البرمجي. كما فشل حامل المحرّك عندما أعاد الوكيل اختباره في النافذة. وفشل الملف الآخر أيضًا أثناء الترحيل، قبل إجراء أي تعديل. شملت المجموعة STEP وFCStd وIGES وSTL و3MF وDXF. اقتصرت فحوصات IGES على الأسطح. وبالنسبة إلى STL و3MF، حرّك الوكيل الشبكات في النافذة وفحص هندستها بنص برمجي. تغطي الفحوصات في النافذة وفحوصات الملفات مجتمعةً 14 صفًا من ميزات FreeCAD. واعتمدنا على الوثائق في استيراد OBJ والذكاء الاصطناعي والتصيير وتصدير GLB والسطوح الملتفة والممتدة وتكثيف الأسطح.\n\nيُعدّ SOLIDWORKS مرجع تنسيقه الخاص، لذا لم نختبره بشكل منفصل. ويُحتسب له التقييم الكامل في الإجمالي. فحصنا النسخ التي حفظها FreeCAD باستخدام FreeCAD نفسه. ولا تخبرنا هذه الفحوصات إن كان SOLIDWORKS سيُبقي التعديلات.\n\nكانت معظم مراجعات متجر التطبيقات على Linux التي أحصيناها عن FreeCAD إيجابية. وكانت معظم تعليقات Hacker News سلبية. آخر تحديث: ديسمبر 2026."
+    },
+    "cmp:solidworks:row:constrained-sketches.note": {
+      "h": "49fa048901fd",
+      "t": "في FreeCAD على Linux، أعادت إعادة بناء الجزء عند تغيير عرض الرسم التخطيطي."
+    },
+    "cmp:solidworks:row:solidworks-files.note": {
+      "h": "b6b69d7fb67a",
+      "t": "لم يفتح أي من التطبيقين أجزاءنا الأصلية. كما يستثني SolidCraft التجميعات بصيغة SLDASM، ولم نحاول فتحها في FreeCAD. اطلب ملف STEP."
+    },
+    "cmp:solidworks:row:assembly-motion.note": {
+      "h": "10800cca503f",
+      "t": "يطلق SOLIDWORKS على الوصلات اسم mates. ويشرح دليل التجميع في SolidCraft استخدام joints للتحكم في حركة الأجزاء. وفي FreeCAD على Linux، حرّكنا المسامير عبر حامل."
+    },
+    "cmp:solidworks:row:dimensioned-drawings.note": {
+      "h": "6df5e09e9115",
+      "t": "يوثّق SolidCraft أوراق رسم تضم عروضًا وأبعادًا متعددة. وصدّر FreeCAD على Linux ملف PDF ذا أبعاد. ظل مسودتنا بحاجة إلى إشارات الثقوب وعمق التجويف."
+    },
+    "cmp:solidworks:row:step-files.note": {
+      "h": "0e240ee35227",
+      "t": "يدرِج دليل الملفات في SolidCraft استيراد STEP وتصديره. وتبقى الرسومات التخطيطية الأصلية والوصلات في الملف الأصلي. في FreeCAD على Linux، تمكّنا من تدوير حواف المجسمات المستوردة، مع أن بعض الألوان تغيّرت."
+    },
+    "cmp:solidworks:row:configurations.note": {
+      "h": "6e6dbd62b0f3",
+      "t": "في FreeCAD على Linux، غيّرنا السُّمك بتغيير خلية جدول البيانات التي يستخدمها الجزء. كما توثّق FreeCAD جداول الإعدادات."
+    },
+    "cmp:solidworks:row:interference.note": {
+      "h": "1cf78c4e772f",
+      "t": "يوثّق SolidCraft فحوصات التداخل للأجزاء الصلبة، ويذكر دليل STEP أن هذه الفحوصات تتجاهل الأسطح المفتوحة. وأظهر FreeCAD على Linux موضع تداخل جزأين محددين باستخدام Intersection."
+    },
+    "cmp:solidworks:row:threads.note": {
+      "h": "578be9ee0162",
+      "t": "في FreeCAD على Linux، أدى اختيار Threaded وModel Thread إلى إضافة اللولب إلى الشكل الهندسي."
+    },
+    "cmp:solidworks:row:flat-pattern.note": {
+      "h": "1615a5828eff",
+      "t": "أدوات الصفائح المعدنية في FreeCAD هي إضافة مجانية تُسمى SheetMetal. وعلى Linux، كان علينا تثبيتها بشكل منفصل."
+    },
+    "cmp:solidworks:row:exploded-views.note": {
+      "h": "a956eecde638",
+      "t": "أتاح لنا العرض المفكك المحفوظ في FreeCAD على Linux سحب المسامير معًا بعد إعادة فتح التجميعة وأجزائها المصدر مفتوحة."
+    },
+    "cmp:solidworks:row:lofts-and-sweeps.note": {
+      "h": "78389cc8f7da",
+      "t": "امزج بين الخطوط الخارجية، أو اسحب أحدها على طول مسار."
+    },
+    "cmp:solidworks:row:thickening.note": {
+      "h": "d5a58351a2a7",
+      "t": "أضف سُمكًا إلى سطح لتحويله إلى مجسم صلب."
+    },
+    "cmp:solidworks:row:mesh-import.note": {
+      "h": "9818d426b9d5",
+      "t": "تمكّنا من تحريك شبكات STL التي جرّبناها في FreeCAD على Linux. وتأتي معلومات دعم OBJ من أدلة الملفات."
+    },
+    "cmp:solidworks:row:3mf-printing.note": {
+      "h": "38182d30521a",
+      "t": "يدرِج دليل الملفات في SolidCraft تصدير 3MF. وفي FreeCAD على Linux، فتحنا ملف 3MF وحرّكنا الشبكة. لم نُقطّع النموذج إلى طبقات أو نطبعه."
+    },
+    "cmp:solidworks:row:iges-files.note": {
+      "h": "420203f35559",
+      "t": "تحوّل ملفا IGES اللذان جرّبناهما في FreeCAD على Linux إلى أوجه. أمكن تحريك هذه الأسطح وحفظها، لكنها لم تتحول إلى أجزاء صلبة."
+    },
+    "cmp:solidworks:row:glb-export.note": {
+      "h": "e2a983ebf60b",
+      "t": "يذكر دليل الملفات في SolidCraft أن الأجزاء الشفافة وخامات الصور قد تمنع تصدير GLB."
+    },
+    "cmp:solidworks:row:product-renders.note": {
+      "h": "118c52b95757",
+      "t": "تدرج SOLIDWORKS العرض الواقعي مع Professional وPremium، وليس مع Standard. ويوثّق SolidCraft مساحة عمل Render مدمجة. أما إضافة Render في FreeCAD فتتطلب برنامج عرض منفصلًا."
+    },
+    "cmp:solidworks:row:machining.note": {
+      "h": "a009a08ef1f8",
+      "t": "توثّق SOLIDWORKS التفريز الأساسي مع اشتراك. ويذكر SolidCraft أن التصنيع قيد التخطيط. وفي FreeCAD على Linux، حاكينا عمليتي القطع وحفظنا برنامجًا. لم نشغّل آلة تفريز."
+    },
+    "cmp:solidworks:row:ai-assistant.note": {
+      "h": "03867adbc19f",
+      "t": "تذكر وثائق SOLIDWORKS إمكانية إضافة ثقوب من وصف، لكننا لم نتمكن من تأكيد إنشاء جزء كامل من مطالبة نصية. توضح وثائق SolidCraft كيفية ربط مساعدك الخاص بتطبيق سطح المكتب، ويصف المستخدمون النمذجة باستخدام الذكاء الاصطناعي فيه. يتطلب Robust MCP Bridge في FreeCAD خادمًا منفصلًا. لم نجرّب النمذجة بالذكاء الاصطناعي في أي من التطبيقات الثلاثة."
+    },
+    "cmp:solidworks:fb[0].love": {
+      "h": "8181b32381d2",
+      "t": "يمكن لنموذج SOLIDWORKS المصمم بعناية أن يتبع تغييرًا واحدًا في رسم تخطيطي."
+    },
+    "cmp:solidworks:fb[0].miss": {
+      "h": "423e54930199",
+      "t": "أفاد أحد المستخدمين بحدوث أعطال وفقدان العمل وصعوبة متابعة إصدارات الملفات."
+    },
+    "cmp:solidworks:fb[0].q[0].text": {
+      "h": "5e17725fd258",
+      "t": "بعدها ما عليك سوى تغيير قيمة (بُعد في الرسم التخطيطي أو ثابت عام)، ثم الضغط على إعادة البناء، وسيُعاد إنشاء كل شيء بموثوقية معقولة."
+    },
+    "cmp:solidworks:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:solidworks:fb[0].q[1].text": {
+      "h": "2c0d2f03aa57",
+      "t": "استخدمت FreeCad وsolidworks في مشاريع هواية. قد يستغرق Solidworks ربع الوقت فقط لإنتاج أجزاء بدرجة تعقيد مماثلة."
+    },
+    "cmp:solidworks:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "cmp:solidworks:fb[0].q[2].text": {
+      "h": "a94a23fbd538",
+      "t": "من المزعج جدًا أن يتعطل Solidworks ويضيع عملي أو أن أعبث بإصدارات الملفات مع زملائي."
+    },
+    "cmp:solidworks:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "cmp:solidworks:fb[1].love": {
+      "h": "449d767da81c",
+      "t": "استخدم شخص واحد مساعد ذكاء اصطناعي لتحويل رسم بقلم رصاص إلى نموذج 3D. وصمّم عدة أشخاص أجزاءً للطباعة بتقنية 3D."
+    },
+    "cmp:solidworks:fb[1].miss": {
+      "h": "6a513d7b1646",
+      "t": "فضّل أحد المستخدمين الذين جرّبوا SolidCraft استخدام FreeCAD بعد مواجهة أخطاء وبطء."
+    },
+    "cmp:solidworks:fb[1].q[0].text": {
+      "h": "1f0fff9737e4",
+      "t": "أرسلت إليه صورة لرسم تخطيطي بالقلم الرصاص وفقرة، وبعد بضع دقائق حصلت على نموذج 3D."
+    },
+    "cmp:solidworks:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:solidworks:fb[1].q[1].text": {
+      "h": "55f15056e6ba",
+      "t": "كان SolidCraft طوق نجاة لي في استخدامي له، إذ كنت أستخدمه غالبًا لتصميم حلول مطبوعة بتقنية 3D لمشاكل المنزل."
+    },
+    "cmp:solidworks:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:solidworks:fb[1].q[2].text": {
+      "h": "65f706c1050f",
+      "t": "جرّبت Solidcraft مؤخرًا أيضًا. البرنامج مثير للإعجاب، لكنه بطيء جدًا وأواجه فيه أخطاء باستمرار، لذلك يظل FreeCAD خياري الأفضل حاليًا."
+    },
+    "cmp:solidworks:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:solidworks:fb[2].love": {
+      "h": "ba342ced969b",
+      "t": "وجد مستخدمان أن FreeCAD أسهل استخدامًا أو أكثر موثوقية للتحرير بعد الإصدار 1.0."
+    },
+    "cmp:solidworks:fb[2].miss": {
+      "h": "54d4c03ffd44",
+      "t": "يفضّل أحد المستخدمين طريقة عمل SOLIDWORKS، ويصف مستخدم آخر أعطالًا في FreeCAD."
+    },
+    "cmp:solidworks:fb[2].q[0].text": {
+      "h": "ba1512427da1",
+      "t": "لبّى حتى الآن جميع احتياجاتي، كما أنه أسهل استخدامًا بكثير من إصدارات ما قبل 1.0."
+    },
+    "cmp:solidworks:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "cmp:solidworks:fb[2].q[1].text": {
+      "h": "ed66d519b294",
+      "t": "يبدو الآن أنه متين في التحرير مثل solidworks أو onshape، وأصبح قابلًا للاستخدام بدرجة جيدة."
+    },
+    "cmp:solidworks:fb[2].q[1].source": {
+      "h": "7ad7d0e198fa",
+      "t": "Hacker News، 2025، عن الإصدار 1.0"
+    },
+    "cmp:solidworks:fb[2].q[2].text": {
+      "h": "5faa92f35fe4",
+      "t": "بالنسبة إلى CAD [غير الإلكتروني]، أستخدم SolidWorks، لأنني أرى أن FreeCAD (وOpenSCAD) لا يضاهيانها من حيث الجودة وتجربة المستخدم."
+    },
+    "cmp:solidworks:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "cmp:solidworks:fb[2].q[3].text": {
+      "h": "ce25d8cca571",
+      "t": "لو أُصلحت الأعطال العشوائية الآن، فسيُحدث ذلك فرقًا حقيقيًا بالنسبة إليّ..."
+    },
+    "cmp:solidworks:fb[2].q[3].source": {
+      "h": "7ad7d0e198fa",
+      "t": "Hacker News، 2025، عن الإصدار 1.0"
+    },
+    "cmp:solidworks:trial.summary": {
+      "h": "1871b17d10b2",
+      "t": "**وفّر SolidCraft أكبر قدر من الوقت عند فتح نموذج كبير.** ظهر النموذج كاملًا في نحو ثانية، مقارنة بثماني ثوانٍ في FreeCAD.\n\nكما صدّر SolidCraft الملف أسرع، بينما انتهى FreeCAD من تغيير الحجم أسرع، لكنه تعطّل مرة أثناء هذه المهمة.\n\nأعطِ سرعة الفتح وزنًا أكبر إذا كنت تستلم نماذج كبيرة من الموردين كثيرًا. وقّتنا نموذجًا كبيرًا واحدًا، لذا لا تفترض تحقيق التوفير نفسه مع حامل واحد."
+    },
+    "cmp:solidworks:trial.method": {
+      "h": "94da5623872d",
+      "t": "وقّتنا FreeCAD 26.3.0 وتطبيق SolidCraft 0.71.0 على Mac نفسه، وهو Mac mini (M4، 10 أنوية، ذاكرة 16 GB، macOS 26.6.2)، في 25 ديسمبر 2026، باستخدام الملف نفسه. نفّذ كل تطبيق كل مهمة ثلاث مرات، واحتسبنا الوقت الأوسط. يتوقف المؤقّت عندما تتوقف الصورة عن التغيّر أو يكتمل الملف. يحصل كل تطبيق على عُشر ثانية لكل مهمة من دون خصم. فاحص مستقل راجع صور التدريب من دون الاطلاع على الأوقات. بعد كل عملية تصدير، أعدنا فتح الملف وفحصنا الأجزاء الـ 4,000 كلها. النموذج ملف STEP بحجم 32.6 MB يضم 4,000 صفيحة مثقوبة متطابقة، أنشأها نص برمجي خاص بنا. يبدأ توقيت الفتح من النقرة الأخيرة في نافذة الاستيراد وينتهي عند اكتمال ظهور النموذج كله. ويجمع توقيت مضاعفة الحجم فترات الانتظار بعد كل نقرة أو ضغطة مفتاح: حتى تظهر المعاينة بالحجم المكبّر، وبعد الضغط على OK. وفي FreeCAD يشمل أيضًا انتظار ظهور حقول المقياس بعد تأكيد نقطة الأصل. يبدأ توقيت التصدير عند النقر على Save وينتهي عند كتابة الملف بالكامل. انتهى FreeCAD من مضاعفة الحجم قبل SolidCraft بنحو نصف ثانية. استغرق التصدير 0.7 ثانية في SolidCraft و1.4 ثانية في FreeCAD. لم نقّت SOLIDWORKS. تعطّل FreeCAD مرة واحدة خلال أربع محاولات توقيت، في الخطوة الثانية من مضاعفة الحجم. لا نعرف سبب التعطل. ربما أسهم نص الاختبار البرمجي فيه. استبعدنا تلك المحاولة وأعدنا الجولة، ولا تُحتسب إلا الإعادة. وفي محاولة سابقة غير مؤقتة، تعطّل FreeCAD أيضًا عندما نقرنا على OK لتغيير حجم نموذج. وفي محاولات أخرى منفصلة غير مؤقتة، ظهرت رسالة macOS: “FreeCAD quit unexpectedly” بعد أن أغلقناه بالطريقة المعتادة. وعندما كنا قد صدّرنا ملفًا أولًا، كان الملف قد اكتمل بالفعل. كان SolidCraft قد أنجز جزءًا من التصدير قبل بدء المؤقّت، بينما كانت نافذة التصدير مفتوحة. عند إضافة هذا العمل إلى التطبيقين، تبقى الدرجات والتطبيق الأسرع في كل مهمة كما هي (FreeCAD 45.6، SolidCraft 97.5). وإذا أُضيف العمل إلى أحد التطبيقين فقط، فستكون درجة FreeCAD بين 40.8 و47.4، وتظل D. في خطوتين من تدريب FreeCAD، رأى الفاحص الصورة النهائية قبل المؤقّت، بفارق 0.46 ثانية في الفتح و0.16 ثانية في مضاعفة الحجم. بعد خصم ذلك، يحصل FreeCAD على 43.3 وSolidCraft على 96.4. لا تتغير أي درجة حرفية. استمر SolidCraft في استخدام نحو 14% من نواة معالج واحدة أثناء انتظاره في نافذة Open. رفعنا الحد المسموح لهذا النوع من العمل في الخلفية لكلا التطبيقين قبل أي جولة محتسبة. يختلف موضع النموذج بعد تكبيره: يغيّر FreeCAD حجمه حول نقطة الأصل، بينما يغيّر SolidCraft حجمه حول منتصف النموذج. الحجم النهائي واحد. أوقفنا أو استبعدنا اثنتي عشرة محاولة أخرى قبل احتساب الدرجات، ولم يكن سبب أي منها خللًا في التطبيقين."
+    },
+    "cmp:solidworks:trial.gn[SOLIDWORKS]": {
+      "h": "9026c8614ae5",
+      "t": "يعمل SOLIDWORKS على Windows فقط، لذلك لا يمكننا قياسه على جهاز Mac نفسه الذي استخدمناه مع FreeCAD وSolidCraft."
+    },
+    "cmp:solidworks:trial.gn[SolidCraft]": {
+      "h": "5472ff3f4917",
+      "t": "قسنا SolidCraft 0.71.0 على جهاز Mac. تستند معظم الفحوص الأخرى في هذه الصفحة إلى وثائقه للإصدار 0.69.1."
+    },
+    "cmp:solidworks:trial.gn[FreeCAD]": {
+      "h": "c050f1eca372",
+      "t": "قسنا FreeCAD 26.3.0 على جهاز Mac. أُجريت معظم الفحوص الأخرى في هذه الصفحة باستخدام الإصدار 26.3.0 على Linux."
+    },
+    "cmp:solidworks:qa[0][0]": {
+      "h": "d2de72eaa270",
+      "t": "هل يستطيع SolidCraft أو FreeCAD فتح ملفات SLDPRT وSLDASM؟"
+    },
+    "cmp:solidworks:qa[0][1]": {
+      "h": "0f3ad05ea65a",
+      "t": "لم يفتح أي من التطبيقين أجزاء SLDPRT، لذا اطلب نسخة STEP ما دمت لا تزال تملك SOLIDWORKS. يستثني SolidCraft تنسيق SLDASM، ولا يدرجه FreeCAD، مع أننا لم نجرب فتح تجميعة في FreeCAD."
+    },
+    "cmp:solidworks:qa[0][2]": {
+      "h": "e71558569efe",
+      "t": "تنسيقات ملفات FreeCAD"
+    },
+    "cmp:solidworks:qa[1][0]": {
+      "h": "dcbe111182c6",
+      "t": "هل يمكنني تشغيل SOLIDWORKS لسطح المكتب على جهاز Mac؟"
+    },
+    "cmp:solidworks:qa[1][1]": {
+      "h": "8dac95013b4e",
+      "t": "يذكر SOLIDWORKS برنامج Parallels كطريقة لتشغيله ضمن Windows. ويوفر كل من FreeCAD وSolidCraft تطبيقًا لنظام Mac. كما يعمل SolidCraft في المتصفح."
+    },
+    "cmp:solidworks:qa[1][2]": {
+      "h": "a6670af72510",
+      "t": "متطلبات نظام SOLIDWORKS"
+    },
+    "cmp:solidworks:qa[2][0]": {
+      "h": "db1b81c351b3",
+      "t": "هل يستطيع SolidCraft الإبقاء على رسومات FreeCAD التخطيطية قابلة للتحرير؟"
+    },
+    "cmp:solidworks:qa[2][1]": {
+      "h": "5c2524619980",
+      "t": "يسرد دليل ملفات SolidCraft الرسومات التخطيطية والبروزات والتجاويف والميزات الأخرى التي يمكنه قراءتها من ملفات FCStd. وقد تتحول بعض الأجزاء إلى مجسمات صلبة ورسومات تخطيطية بدلًا من ذلك. تحقّق من إمكانية تغيير أي بُعد تستخدمه قبل نقل المشروع."
+    },
+    "cmp:solidworks:qa[2][2]": {
+      "h": "9fbf51d0bbe3",
+      "t": "دليل ملفات SolidCraft"
+    },
+    "cmp:solidworks:qa[3][0]": {
+      "h": "7f1492216b7b",
+      "t": "هل يمكنني إنشاء نمط مسطح للصاج مجانًا؟"
+    },
+    "cmp:solidworks:qa[3][1]": {
+      "h": "e6e108cd62e1",
+      "t": "نعم. صدّرنا ملف DXF في FreeCAD على Linux بعد تثبيت SheetMetal يدويًا. كما يشرح دليل SolidCraft كيفية فرد جزء وتصدير ملف DXF. لم نتحقق من الانحناءات على جزء فعلي."
+    },
+    "cmp:solidworks:qa[3][2]": {
+      "h": "20e1d0e65577",
+      "t": "دليل الصاج في SolidCraft"
+    },
+    "cmp:solidworks:qa[4][0]": {
+      "h": "ba20af4e797a",
+      "t": "هل سيكتشف فحص التداخل كل تداخل في تجميعة STEP؟"
+    },
+    "cmp:solidworks:qa[4][1]": {
+      "h": "a529f89bab25",
+      "t": "يذكر دليل STEP في SolidCraft أن فحوص التداخل تتجاوز الأسطح المفتوحة. تحقّق من أن الأجزاء التي تريد مقارنتها استوردت كمجسمات صلبة قبل الاعتماد على النتيجة."
+    },
+    "cmp:solidworks:qa[4][2]": {
+      "h": "a5657fb25820",
+      "t": "دليل استيراد STEP في SolidCraft"
+    },
+    "gr:alternatives/solidworks:FreeCAD:Compatibility.s": {
+      "h": "942597cc0972",
+      "t": "ليس لدينا خطة SOLIDWORKS مدفوعة أو جهاز Windows ببطاقة رسومات مدرجة في قائمته المعتمدة."
+    },
+    "gr:alternatives/solidworks:FreeCAD:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار حاليًا"
+    },
+    "gr:alternatives/solidworks:SOLIDWORKS:Development.s": {
+      "h": "c94f4e22f19e",
+      "t": "تعذّر علينا فتح جدول حزم الخدمة في SOLIDWORKS، ولم نعثر على قائمة كاملة أخرى بمواعيد تحديثاته."
+    },
+    "gr:alternatives/solidworks:SOLIDWORKS:Development.st": {
+      "h": "5f1009f86533",
+      "t": "لا يوجد سجل عام"
+    },
+    "gr:alternatives/solidworks:SOLIDWORKS:Performance.s": {
+      "h": "9026c8614ae5",
+      "t": "يعمل SOLIDWORKS على Windows فقط، لذلك لا يمكننا قياسه على جهاز Mac نفسه الذي استخدمناه مع FreeCAD وSolidCraft."
+    },
+    "gr:alternatives/solidworks:SOLIDWORKS:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار حاليًا"
+    },
+    "gr:alternatives/solidworks:SolidCraft:Compatibility.s": {
+      "h": "942597cc0972",
+      "t": "ليس لدينا خطة SOLIDWORKS مدفوعة أو جهاز Windows ببطاقة رسومات مدرجة في قائمته المعتمدة."
+    },
+    "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار حاليًا"
+    }
+  }
+}
