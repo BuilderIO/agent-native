@@ -1269,7 +1269,7 @@ const frFR = {
     media: "Audio et vidéo",
     popularMods: "Mods populaires",
     searchMods: "Rechercher des mods",
-    viewMod: "Voir le mod",
+    viewDetails: "Voir",
     linuxOnly: "Linux uniquement",
     overview: "Aperçu",
     sort: "Trier par",
