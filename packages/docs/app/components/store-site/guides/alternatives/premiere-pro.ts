@@ -206,7 +206,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I keep my titles when I send a Kdenlive edit to FilmCraft?",
-            a: "Plan to rebuild them. FilmCraft’s command-line tool kept the cuts and music from a Kdenlive OpenTimelineIO export, but the titles were missing.",
+            a: "Plan to rebuild them. The cuts and music survived from a Kdenlive OpenTimelineIO export in FilmCraft’s command-line tool, but the titles were missing.",
             sources: [
               [
                 "Kdenlive’s OpenTimelineIO export",
@@ -284,7 +284,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         good: [
           "**Trim from the keyboard.** FilmCraft’s manual lists Q and W for ripple trims and a monitor that shows both sides of the cut.",
           "**Music can sit under a voice.** The makers describe a mixer that records fader moves during playback so you can adjust them later.",
-          "**Burned-in captions held up.** FilmCraft’s web edition can burn subtitles into the picture, and our MP4 and MOV exports kept both the words and the sound.",
+          "**Burned-in captions held up.** FilmCraft’s web edition can burn subtitles into the picture, and both the words and the sound survived in MP4 and MOV exports.",
         ],
         bad: [
           "**Check the clips before taking over an edit.** FilmCraft’s makers call it an alpha. Its web edition couldn’t link the clips in any of the 12 timelines we exported from Premiere.",
@@ -453,7 +453,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       caption:
         "We made the 12 exported timelines ourselves, so those results don’t count toward the Compatibility grades for FilmCraft or Kdenlive.",
     },
-    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\n**Titles are fragile in FilmCraft too.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. When FilmCraft’s command-line tool exported and reopened one of its own edits as XML or AAF, the title disappeared. AAF also lost the speed change, zoom and color adjustments.",
+    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\n**Titles are fragile in FilmCraft too.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. Titles disappeared when FilmCraft’s command-line tool exported and reopened one of its own edits as XML or AAF. AAF also lost the speed change, zoom and color adjustments.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",
