@@ -462,16 +462,22 @@ it("shows a review's credits outside Sources and grading, and none when it has n
       ),
     );
   };
-  const line = "Red hour clip: our own build with mods in it.";
-  const figcraft = render("figcraft");
-  expect(figcraft.split(line)).toHaveLength(2);
-  const credits = figcraft.split('id="credits"')[1]?.split("</section>")[0];
+  const line = "The comparison picture shows LightCraft’s Mac app.";
+  const lightcraft = render("lightcraft");
+  expect(lightcraft.split(line)).toHaveLength(2);
+  const credits = lightcraft.split('id="credits"')[1]?.split("</section>")[0];
   assert.isDefined(credits);
   expect(credits).toContain(line);
-  const scoring = figcraft.split('id="scoring"')[1]?.split('id="credits"')[0];
+  const scoring = lightcraft.split('id="scoring"')[1]?.split('id="credits"')[0];
   assert.isDefined(scoring);
   expect(scoring).toContain("</details>");
   expect(scoring).not.toContain(line);
+  const figcraft = render("figcraft");
+  expect(figcraft).not.toContain("figcraft-resize-clip");
+  expect(figcraft).not.toContain('id="credits"');
+  expect(
+    figcraft.split('id="trip-card-layout"')[1]?.split("</section>")[0],
+  ).toContain("figcraft-cards-clip");
   const bare = reviews.find((entry) => !entry.credits);
   assert.isDefined(bare);
   expect(render(bare.id)).not.toContain('id="credits"');
