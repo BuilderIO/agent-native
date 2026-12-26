@@ -593,6 +593,22 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Click the number beside a flowchart arrow to jump to its line of code.",
   },
+  "graphviz-trace-branch": {
+    intro:
+      "See which rendered nodes a chosen node can never reach, without rewriting your DOT source.",
+    points: ["Unreachable nodes dim in place, and Escape clears the trace."],
+    howTo:
+      "Right-click any rendered node to dim unreachable nodes. Press Escape to clear.",
+  },
+  "graphviz-shortest-route": {
+    intro:
+      "See the route with the fewest edges between two nodes, highlighted on the rendered graph.",
+    points: [
+      "Works directly on the diagram: pick a start node, then click the destination.",
+    ],
+    howTo:
+      "Right-click a start node, click a destination, and the shortest route is highlighted.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
