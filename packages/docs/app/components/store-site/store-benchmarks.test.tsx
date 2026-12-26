@@ -852,9 +852,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Zen", "100.0"],
     // oracle-change: Opening the workbook no longer counts, because each app used its own window size.
     ["GridCraft", "29.0"],
-    // oracle-change: Audacity and SoundCraft were timed on December 25.
-    ["Audacity", "96.2"],
-    ["SoundCraft", "44.4"],
+    // oracle-change: Adobe Audition joined Audacity and SoundCraft in the December 25–26 speed test.
+    ["Audacity", "92.8"],
+    ["SoundCraft", "43.3"],
     // oracle-change: CADCraft was timed against AutoCAD on December 25.
     ["CADCraft", "100.0"],
     // oracle-change: SolidCraft and FreeCAD were timed on December 25.
@@ -897,7 +897,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: SoundCraft’s short release record counts. It gained a yes for cutting clips.
   // oracle-change: The new everyday rows raised its Features grade, and its speed grade counts since December 25.
   // oracle-change: It now has 42 reports, so its user feedback counts too.
-  expect(find("SoundCraft")?.score).toBe("C68.9");
+  // oracle-change: Adobe Audition joined Audacity and SoundCraft on December 26, lowering SoundCraft’s Performance to 43.3 and Overall to C68.7.
+  expect(find("SoundCraft")?.score).toBe("C68.7");
   slide("Development");
   expect(weights()).toEqual([0, 0, 0, 100, 0]);
   // oracle-change: Every valid release grade counts.
@@ -927,7 +928,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: SoundCraft’s short release record counts. It gained a yes for cutting clips.
   // oracle-change: The new everyday rows raised its Features grade, and its speed grade counts since December 25.
   // oracle-change: It now has 42 reports, so its user feedback counts too.
-  expect(find("SoundCraft")?.score).toBe("C68.9");
+  // oracle-change: Adobe Audition joined Audacity and SoundCraft on December 26, lowering SoundCraft’s Performance to 43.3 and Overall to C68.7.
+  expect(find("SoundCraft")?.score).toBe("C68.7");
 });
 
 it("switches AppFlowy screenshots and full-size links together, with no words that repeat the picture", async () => {

@@ -250,10 +250,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/audition": {
     "Adobe Audition": {
-      Performance: {
-        sentence: "We haven’t timed Audition yet.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
@@ -2235,10 +2231,6 @@ export const gradeReasons: Partial<
   },
   "reviews/audacity": {
     "Adobe Audition": {
-      Performance: {
-        sentence: "We haven’t timed Audition yet.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
@@ -3460,10 +3452,6 @@ export const gradeReasons: Partial<
   },
   "reviews/soundcraft": {
     "Adobe Audition": {
-      Performance: {
-        sentence: "We haven’t timed Audition yet.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
