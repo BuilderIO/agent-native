@@ -2,6 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const browserTrial: Trial = {
+  platform: "mac",
   timesOnly: ["Chromium"],
   gradeNotes: {
     Firefox:
@@ -94,6 +95,7 @@ export const browserPerformance = {
 };
 
 export const firefoxLinuxTrial: Trial = {
+  platform: "linux",
   fullGroup: true,
   graded: true,
   timesOnly: ["Brave", "Zen", "Chromium"],
