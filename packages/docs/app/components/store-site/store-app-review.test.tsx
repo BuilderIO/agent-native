@@ -541,7 +541,7 @@ it("keeps words on the left and grades and quote on the right when there is no p
   ).toBe(true);
 });
 
-it("puts text on the left, pictures on the right, text first on phones, and FAQs in the text column", () => {
+it("puts text on the left, pictures on the right, FAQs in the text column, and places the picture after the intro on phones", () => {
   const html = renderToStaticMarkup(
     <AppReview
       text={text([quote("good", "Nice work.")])}
@@ -559,8 +559,17 @@ it("puts text on the left, pictures on the right, text first on phones, and FAQs
   expect(textPos).toBeLessThan(picturePos);
   expect(picturePos).toBeLessThan(faqPos);
   expect(html).toContain("lg:col-start-1 lg:row-start-1");
-  expect(html).toContain("lg:col-start-2 lg:row-start-1 lg:self-stretch");
-  expect(html).toMatch(/lg:col-start-1[^"]*"><h4[^>]*>FAQs<\/h4>/);
+  expect(html).toContain(
+    "max-lg:order-3 lg:col-start-2 lg:row-start-1 lg:self-stretch",
+  );
+  expect(html).toMatch(
+    /max-lg:order-7 lg:col-start-1[^"]*"><h4[^>]*>FAQs<\/h4>/,
+  );
+  // Mobile order: grades (1) -> intro (2) -> picture (3) -> good/bad (4) -> feedback (5) -> FAQs (7) -> actions (order-last).
+  expect(html).toMatch(/max-lg:order-1[^>]*><div>Grades here<\/div>/);
+  expect(html).toMatch(/max-lg:order-2[^>]*>It feels /);
+  expect(html).toMatch(/max-lg:order-4[^>]*><div[^>]*><h4[^>]*>The good<\/h4>/);
+  expect(html).toMatch(/id="reports-app"[^>]*max-lg:order-5/);
 });
 
 // oracle-change: The measured-fit ref is a callback ref, so a gallery that
