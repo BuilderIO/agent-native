@@ -56,7 +56,7 @@ export const amplitude: GuideData = {
         id: "retention-windows",
         name: "Retention",
         values: ["verified", "verified", "partial"],
-        note: "Use the same starting event, return event and interval in each app. Umami’s retention is narrower: daily returns after a first visit, with no choice of starting event or weekly period.",
+        note: "For a comparison that includes Umami, measure daily returns after a first visit. Umami’s retention is narrower: daily returns after a first visit, with no choice of starting event or weekly period.",
         sources: [
           "https://amplitude.com/docs/analytics/product-analytics",
           "https://posthog.com/docs/product-analytics/retention",
