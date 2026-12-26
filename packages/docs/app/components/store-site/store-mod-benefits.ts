@@ -1872,8 +1872,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "compositor-compare-edits": {
     intro:
       "Compare two images or saved projects side by side with a draggable divider. Large images are scaled down for comparison, and saved projects appear through their Quick Look preview.",
-    points: [
-      "Choose, drop, or paste two images and drag the divider between them.",
+        points: [
+      "You choose, drop or paste two images and drag the divider between them.",
       "Saved .comp projects use their Quick Look preview rather than the full project.",
       "Images scale to at most 2048 pixels on the long edge.",
     ],
