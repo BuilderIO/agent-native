@@ -1302,6 +1302,7 @@ export default {
       shareAndPeople: "Compartilhar e pessoas",
       resizeLeftPanel: "Redimensionar painel esquerdo",
       resizeInspector: "Redimensionar inspetor",
+      inspector: "Inspetor",
       whatsNew: "Novidades",
       search: "Pesquisar",
       hideFilePanel: "Ocultar painel de arquivos",

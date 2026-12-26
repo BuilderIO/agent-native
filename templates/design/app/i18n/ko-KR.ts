@@ -1287,6 +1287,7 @@ export default {
       shareAndPeople: "공유 및 구성원",
       resizeLeftPanel: "왼쪽 패널 크기 조정",
       resizeInspector: "인스펙터 크기 조정",
+      inspector: "인스펙터",
       whatsNew: "새로운 기능",
       search: "검색",
       hideFilePanel: "파일 패널 숨기기",
