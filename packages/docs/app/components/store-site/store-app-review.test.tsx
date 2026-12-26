@@ -462,8 +462,14 @@ it("lets Tab into a grade panel that scrolls, and closes it after that", () => {
   assert(card instanceof HTMLElement);
   const wait = () => act(() => void vi.advanceTimersByTime(120));
   const open = () => link.getAttribute("aria-expanded");
+  // jsdom never matches :focus-visible for a scripted focus, so a tap opens it.
+  const show = () => {
+    fireEvent.pointerDown(link, { pointerType: "touch" });
+    fireEvent.click(link);
+    act(() => link.focus());
+  };
   content.mockReturnValue(600);
-  act(() => link.focus());
+  show();
   expect(open()).toBe("true");
   expect(card.tabIndex).toBe(0);
   act(() => card.focus());
@@ -474,7 +480,7 @@ it("lets Tab into a grade panel that scrolls, and closes it after that", () => {
   expect(open()).toBe("false");
   // A short panel stays out of the Tab order.
   content.mockReturnValue(0);
-  act(() => link.focus());
+  show();
   expect(open()).toBe("true");
   expect(card.tabIndex).toBe(-1);
   // Going on and straight back keeps the panel open.
