@@ -393,6 +393,36 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open Group options and choose Rank sharpness. Choose Restore original order to undo the sort.",
   },
+  "calendar-conflict-preview": {
+    intro:
+      "See what a proposed meeting would overlap before you send invitations.",
+    points: [
+      "You can check which events clash and try up to two alternative times on the calendar.",
+      "Previewing a time doesn’t save the event or notify guests. Anyone whose availability is unknown stays marked that way.",
+    ],
+    howTo:
+      "In an unsaved event with a conflict, use Conflict Preview to try another time. Save only when you’re ready.",
+  },
+  "calendar-focus-blocks": {
+    intro:
+      "Find an uninterrupted hour or two in a busy calendar without checking each gap yourself.",
+    points: [
+      "You can look for 60, 90 or 120 minutes in the dates you’re viewing.",
+      "Review the suggested block as a draft before you put it on your calendar.",
+    ],
+    howTo:
+      "Choose Suggest focus blocks, set the block length and select Suggest open times.",
+  },
+  "calendar-meeting-briefs": {
+    intro:
+      "Prepare for a meeting with a private brief you can read right in the event.",
+    points: [
+      "You can choose which bot prepares the brief and refresh it when plans change.",
+      "The brief stays private and isn’t sent to attendees.",
+    ],
+    howTo:
+      "Open Prep brief in the event, choose a bot and select Generate prep brief.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
