@@ -58,7 +58,7 @@ export const cursorAlternatives: AlternativesGuide = {
         {
           kind: "bad",
           text: "I've been using Cursor for a year and struggle to get the agent to make competent changes in a medium sized code base.",
-          emphasis: "struggle to get the agent",
+          emphasis: "struggle to get the agent to make competent changes",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=44068819",
         },

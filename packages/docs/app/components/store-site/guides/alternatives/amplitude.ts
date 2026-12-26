@@ -120,7 +120,6 @@ export const amplitudeAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "…I used to love the simplicity of PostHog and that's why I pushed my team moving to it from Google Analytics. That has changed though.",
-            emphasis: "That has changed though",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48848623",
           },
