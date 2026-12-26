@@ -12,9 +12,9 @@ export const indesignAlternatives: AlternativesGuide = {
       text: "DesignCraft pictures: DesignCraft 0.22.0 on the web, including our own layout with Paragraph Styles open.",
     },
   ],
-  lead: "Your menu needs a new price, but your InDesign subscription has expired. **Scribus** and **DesignCraft** are both free. Which one can open your old layout, and can either still send the job to the printer?",
+  lead: "**Scribus is the safer free choice for new print work, while DesignCraft is the free alternative whose command-line tool opened .indd files.** Neither can replace InDesign if a client expects an editable InDesign file back.",
   overview:
-    "Scribus’s makers recommend its stable version for almost all production work. DesignCraft’s makers still call theirs pre-alpha. Scribus can’t open .indd files. 19 of 20 layouts in InDesign’s exchange format, IDML, arrived with mistakes or empty. DesignCraft’s command-line tool opened InDesign files, but a missing font could cost you a heading. Neither app can save an .indd file.",
+    "**Scribus** has more than twenty years of print work behind it, and its makers recommend its stable version for production. **DesignCraft** follows InDesign more closely and makes ebooks, but its makers still call it pre-alpha. Neither saves .indd files, and both struggle with InDesign layouts you bring over.",
   original: {
     intro:
       "The professional standard for books, magazines, catalogs and anything else with many pages going to print.",
@@ -28,15 +28,15 @@ export const indesignAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "InDesign shows two facing pages at a time. You can follow a chapter from one text frame to the next and see how a change affects the rest of the book.",
+        "InDesign is still the standard for long print runs and shared agency files, where the free apps here leave gaps.",
       good: [
-        "**The type makes a difference.** One writer was surprised by how much better the text looked in their first PDF from InDesign.",
-        "**One change reaches every page.** Adobe’s guide shows how to put page numbers on a parent page. Apply it to a whole chapter and the pages number themselves.",
-        "**Hand off the whole job.** Adobe’s guide says the Package command gathers the layout, linked pictures and fonts in one folder. Check that your printer has the fonts you used.",
+        "**The typesetting still stands apart.** One writer was surprised by how much better the text looked in their first PDF from InDesign.",
+        "**One change reaches every page.** Adobe’s guide shows how to put page numbers on a parent page, so a whole chapter numbers itself.",
+        "**Handing off to a printer is built in.** Adobe’s guide says the Package command gathers the layout, linked pictures and fonts in one folder.",
       ],
       bad: [
-        "**You need a subscription to keep editing in InDesign.** Save a PDF for printing and an IDML copy for other layout apps before you cancel.",
-        "**Paying monthly can still mean signing up for a year.** Check the plan length if you only need InDesign for one job.",
+        "**Stopping the subscription locks you out of editing in InDesign.** Save a PDF for printing and an IDML copy for other layout apps before you cancel.",
+        "**Monthly billing can still mean a one-year contract.** Check the plan length if you only need InDesign for a single job.",
       ],
       quotes: [
         {
@@ -121,21 +121,21 @@ export const indesignAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Scribus’s makers recommend the stable version for almost all production work. We used Scribus for the pictured newsletter and opened 20 IDML layouts. Other features come from the makers’ manual and feature list.",
+          "Scribus is the established choice for new print work, though its layout and print features here come from its makers’ manual rather than hands-on use.",
         good: [
-          "**It’s free, and so is its code.** Its files are plain text too, so your layouts aren’t locked in.",
-          "**It’s built for the printer.** Its makers list the three common PDF types for printers (PDF/X-1a, PDF/X-3 and PDF/X-4) and a check for problems before you export. Collect for Output gathers the layout, linked pictures and fonts in one folder.",
-          "**The everyday layout tools are there.** Its feature list has pages you design once and reuse, text styles, tables with merged cells, text that flows from frame to frame and a table of contents.",
+          "**Your layouts aren’t locked in.** It’s free, open source, and saves its files as plain text.",
+          "**Its manual covers print handoff.** Its makers list the three common PDF types for printers (PDF/X-1a, PDF/X-3 and PDF/X-4), a preflight check before export, and Collect for Output to gather the layout, pictures and fonts.",
+          "**Core layout tools are documented.** Its feature list covers reusable parent pages, text styles, tables with merged cells, linked text frames and a table of contents.",
         ],
         bad: [
-          "**Expect to repair your InDesign layouts.** Scribus can’t open .indd files, so export IDML from InDesign first. With fonts installed, only 1 of 20 IDML layouts came in without mistakes: a one-page book cover. Fifteen showed text in the wrong font, four had shapes turned red, and one was empty.",
-          "**It can’t save a layout for InDesign.** It has its own .sla format and can’t save IDML either. If a client needs an editable InDesign file back, don’t switch for that job.",
-          "**Sharing means sending files.** Its feature list has no review links or online teamwork. Send a PDF for comments.",
+          "**InDesign layouts rarely arrive intact.** Scribus can’t open .indd files, and only 1 of 20 IDML layouts opened without mistakes (15 showed the wrong font even with fonts installed, four turned shapes red, and one was empty).",
+          "**You can’t send a layout back to InDesign.** It saves only its own .sla format and can’t export IDML, so skip it when a client needs an editable InDesign file.",
+          "**Sharing means sending files.** Its feature list has no review links or online teamwork, so comments go through a PDF.",
         ],
         questions: [
           {
             q: "Can Scribus open my InDesign files?",
-            a: "Not .indd files. In InDesign, export the layout as IDML and open that in Scribus. Expect repairs: only 1 of 20 layouts came in without mistakes. Compare every page with a PDF from InDesign before you change anything.",
+            a: "Not .indd files. Export IDML from InDesign first and open that in Scribus, though 19 of 20 layouts arrived with mistakes or empty.",
             sources: [
               [
                 "Scribus’s manual on InDesign files",
@@ -203,16 +203,16 @@ export const indesignAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "We tried DesignCraft’s 0.22.0 web edition, which Get installs. We opened .indd files with its 0.23.0 command-line tool.",
+          "DesignCraft feels closest to InDesign and is the only free alternative here whose command-line tool opened .indd files, though Get installs its 0.22.0 web edition rather than that 0.23.0 command-line tool.",
         good: [
-          "**You can reopen an old layout without renewing InDesign.** DesignCraft’s command-line tool opened all three layouts we tried without their fonts. Each lost text.",
-          "**Text flows from one frame to the next.** Add a line in the first frame in the web edition and its last line moves into the second frame.",
-          "**You can make an ebook with a linked table of contents.** In the web edition, both chapters appeared in the contents with headings set to h1, Split Document checked, and the book split by export tags. DesignCraft’s guide also lists editable PowerPoint slides.",
+          "**Old .indd files can be rescued without renewing Adobe.** Its command-line tool opened all four InDesign layouts we tried, though all four lost some text.",
+          "**Text flows between frames.** In the web edition, adding a line in one frame pushes its last line into the next, much as in InDesign.",
+          "**Ebooks are built in.** The web edition exported an EPUB with linked chapter headings, and DesignCraft’s guide also lists editable PowerPoint slides.",
         ],
         bad: [
-          "**A missing font can cost you a heading.** Without its fonts, a leaflet lost three headings in the command-line tool. Compare every page with a PDF from InDesign.",
-          "**It’s still an early test version.** Its makers call it pre-alpha. They say some installed fonts may not show up and that Windows and Linux have had little testing.",
-          "**You can’t save an .indd file.** It saves its own format, or IDML, which InDesign can open. If a colleague is staying on InDesign, send them a test file first.",
+          "**Missing fonts can drop whole headings.** Without its fonts, a leaflet lost three headings in the command-line tool, so install the original fonts before reopening an old layout.",
+          "**It’s still pre-alpha software.** Its makers warn that some installed fonts may not show up and that Windows and Linux have had little testing.",
+          "**It can’t save an .indd file.** It saves its own format or IDML, so a colleague staying on InDesign still has to check an exported IDML copy.",
         ],
         quotes: [
           {
@@ -224,20 +224,20 @@ export const indesignAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "When inserting images and text the app starts to freeze and moving boxes are literally impossible.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/designcraft/issues/2855",
           },
           {
             kind: "bad",
             text: "on my laptop I run Debian 13, and still use FontBase as my font manager. I can't see any installed fonts in Craft Design, but I can in Vector and Photo.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/designcraft/issues/3294",
           },
         ],
         questions: [
           {
             q: "Will my InDesign layout look the same in DesignCraft?",
-            a: "A 28-page booklet opened in DesignCraft’s command-line tool looked slightly different on most pages, with text cut off in three places. Install the original fonts first, then compare the last line of each text frame with a PDF from InDesign. If you use endnotes, keep the layout in InDesign. DesignCraft’s importer skips them without warning.",
+            a: "Expect small shifts. Even with its fonts installed, a 28-page booklet looked slightly different on most pages and cut off text in three places in DesignCraft’s command-line tool. Endnotes are skipped without warning, so keep layouts with endnotes in InDesign.",
             sources: [
               [
                 "The report about missing endnotes",
@@ -316,7 +316,7 @@ export const indesignAlternatives: AlternativesGuide = {
       caption:
         "In DesignCraft’s 0.22.0 web edition, we opened IDML, made an edit and saved it back for InDesign. We chose 20 layouts, but four have no result. In Scribus 1.6.3, we only opened the layouts, because it can’t save IDML.",
     },
-    body: "Of the eleven IDML layouts that failed in DesignCraft, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved. In the three layouts where colors shifted, the color values didn’t change, but the returned files are missing their color profile. We didn’t test whether that causes the shift.\n\n**Take extra care with linked pictures.** All nine judged layouts with linked pictures failed, not always because of the pictures. None of the five that passed had any, and four of those five come from the same project.\n\nLinked pictures show as missing at first. Choose their folder once in the Links panel to bring them back. They’re then saved inside the file instead of linked to your picture files. EPS pictures stayed missing in our test.\n\n**Check the end of each text frame.** When we opened a flyer without its fonts, text no longer fit in 24 places. If the last few words are missing, enlarge the frame or shorten the text before exporting a PDF.\n\n**Endnotes disappear.** DesignCraft's importer skips them in .indd and IDML files without warning. Keep work that depends on endnotes in InDesign.\n\n**DesignCraft can’t save .indd.** To send an editable layout back, export IDML and ask your colleague to check it in InDesign before you commit to the job.",
+    body: "**Sending a DesignCraft layout back to InDesign is still a gamble.** Failures among the 11 IDML layouts included shifted colors (their saved files were missing their color profile, though we didn’t test whether that caused the shift), lost front pages, different line breaks, moved frames, lost italics or spacing, and one file that crashed InDesign on reopening. All nine judged layouts with linked pictures failed, though not always because of the pictures; none of the five that passed had linked pictures, and four of those five came from the same project.\n\n**Relinking pictures embeds them, and EPS art stayed missing.** Linked pictures start out missing until you choose their folder in the Links panel, after which they are saved inside the file. Without the original fonts, text can clip quietly at the end of a frame, and endnotes disappear without warning.",
     evidence: {
       label: "The open report about endnotes",
       href: "https://github.com/storytold/designcraft/issues/3941",

@@ -577,6 +577,28 @@ it.each([
   );
 });
 
+// oracle-change: InDesign and DesignCraft completed the December 25 test. Scribus wasn’t in it.
+it("grades InDesign and DesignCraft on one long book and leaves Scribus ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "indesign");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(34.556, 3);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("DesignCraft")).toBe(100);
+  expect(speed("Scribus")).toBeNull();
+  assert(fieldwork?.trial);
+  expect(
+    matchedTasks(["Adobe InDesign", "DesignCraft"], fieldwork.trial).map(
+      ({ values }) => values,
+    ),
+  ).toEqual([
+    [11390.4, 4209.4],
+    [1178, 624.7],
+    [14602.1, 2488.7],
+  ]);
+});
+
 it("keeps additional tasks outside a matched comparison and withholds invalid measurements", () => {
   // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
   const trial = recordedFieldwork("tldraw")?.trial;

@@ -1116,21 +1116,11 @@ export const gradeReasons: Partial<
     VectorCraft: {},
   },
   "alternatives/indesign": {
-    "Adobe InDesign": {
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
-      },
-    },
     DesignCraft: {
       Compatibility: {
         sentence:
           "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
       },
     },
     Scribus: {
@@ -2646,21 +2636,11 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/designcraft": {
-    "Adobe InDesign": {
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
-      },
-    },
     DesignCraft: {
       Compatibility: {
         sentence:
           "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
       },
     },
   },
