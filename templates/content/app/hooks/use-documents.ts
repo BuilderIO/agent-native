@@ -361,7 +361,6 @@ export type DocumentUpdateRequestWithCas = DocumentUpdateRequest & {
   authoredCandidateContent?: string | undefined;
   authoredBaseObserved?: true | undefined;
   authoredBaseReviewed?: true | undefined;
-  authoredLiveStateBase64?: string;
   authoredLiveSnapshotBase64?: string;
   liveCopyAware?: true;
   editorSnapshotTitle?: string | undefined;

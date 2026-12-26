@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import * as Y from "yjs";
 
-import { liveCopyHeldSnapshot } from "./live-page.js";
+import { liveCopyHeld } from "./live-page.js";
 
 function docOf(...lines: string[]) {
   const doc = new Y.Doc();
@@ -29,7 +29,7 @@ const lineOf = (doc: Y.Doc, index: number) => {
   return text;
 };
 const held = (live: Y.Doc, editor: Y.Doc, body: string) =>
-  liveCopyHeldSnapshot(
+  liveCopyHeld(
     Y.encodeStateAsUpdate(live),
     Y.encodeSnapshot(Y.snapshot(editor)),
     body,
@@ -86,7 +86,7 @@ describe("a snapshot of the editor's own doc", () => {
   it("proves nothing when it can't be read", () => {
     const editor = docOf("Plan");
     expect(
-      liveCopyHeldSnapshot(
+      liveCopyHeld(
         Y.encodeStateAsUpdate(editor),
         new Uint8Array([255, 255, 255]),
         "Plan",

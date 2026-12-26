@@ -68,7 +68,6 @@ import {
 } from "../server/lib/live-body-writer.js";
 import {
   liveCopyHeld,
-  liveCopyHeldSnapshot,
   livePageWithUnseenWrites,
 } from "../server/lib/live-page.js";
 import {
@@ -346,7 +345,7 @@ function liveCopyShows(collabState: Uint8Array, body: string): boolean {
   }
 }
 
-const MAX_LIVE_STATE = 4_000_000;
+const MAX_LIVE_SNAPSHOT = 4_000_000;
 const MAX_OUTSIDE_COMMITS = 6;
 const MAX_SHOWN_BODIES = 4;
 const MAX_REBUILT_BODIES = 256;
@@ -875,11 +874,9 @@ const updateDocumentAction = defineAction({
     // copy, also when the fields that prove it are left out. A page loaded
     // before that saves and takes bodies in as it always did.
     liveCopyAware: z.literal(true).optional(),
-    // The Yjs state of the editor's own doc when it read this body. The server
-    // checks that its live copy holds all of it, deletions included. One that
-    // is too long or can't be read proves nothing; the save still counts.
-    authoredLiveStateBase64: z.string().optional(),
-    // Only the Yjs snapshot of that doc, when the doc is too long to send.
+    // The Yjs snapshot of the editor's own doc when it read this body. The
+    // server checks that its live copy holds all of it, deletions included. One
+    // that is too long or can't be read proves nothing; the save still counts.
     authoredLiveSnapshotBase64: z.string().optional(),
     // Body copies take any length `content` takes. A tighter cap here refused
     // every editor save of a longer page, so the editor retried until closed.
@@ -1038,7 +1035,6 @@ const updateDocumentAction = defineAction({
       if (
         (args.authoredBaseObserved ||
           args.authoredBaseReviewed ||
-          args.authoredLiveStateBase64 !== undefined ||
           args.authoredLiveSnapshotBase64 !== undefined ||
           authoredFields.some((value) => value !== undefined)) &&
         (authoredFields.some((value) => value === undefined) ||
@@ -1252,7 +1248,6 @@ const updateDocumentAction = defineAction({
         ? browserSavePayloadDigest({
             ...args,
             editorBlockIds: undefined,
-            authoredLiveStateBase64: undefined,
             authoredLiveSnapshotBase64: undefined,
           })
         : undefined;
@@ -1983,14 +1978,11 @@ const updateDocumentAction = defineAction({
             const live = liveBodyOf(collabAdoptionState.state);
             const typed = args.authoredCandidateContent as string;
             if (live?.kind === "body") {
-              const proof =
-                args.authoredLiveStateBase64 ?? args.authoredLiveSnapshotBase64;
+              const proof = args.authoredLiveSnapshotBase64;
               const held = () =>
                 proof !== undefined &&
-                proof.length <= MAX_LIVE_STATE &&
-                (args.authoredLiveStateBase64 === undefined
-                  ? liveCopyHeldSnapshot
-                  : liveCopyHeld)(
+                proof.length <= MAX_LIVE_SNAPSHOT &&
+                liveCopyHeld(
                   collabAdoptionState.state,
                   Buffer.from(proof, "base64"),
                   typed,

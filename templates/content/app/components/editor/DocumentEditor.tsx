@@ -100,7 +100,7 @@ import type {
 import { Navigate, useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
 import type { Awareness } from "y-protocols/awareness";
-import { encodeStateAsUpdate, type Doc as YDoc } from "yjs";
+import { snapshot as snapshotOf, type Doc as YDoc } from "yjs";
 
 import {
   contentBlockRegistry,
@@ -247,7 +247,7 @@ import {
 } from "./body-hydration";
 import {
   bodySaveFields,
-  withLiveState,
+  withLiveSnapshot,
   type AuthoredContentIntent,
 } from "./body-save-request";
 import { BuilderBodySyncingNotice } from "./BuilderBodySyncingNotice";
@@ -4649,10 +4649,13 @@ function PageEditorSessionBody({
   );
   // The server starts a save from the live copy only when that holds the doc
   // this text was read from, so both are read in one step.
-  const captureLiveState = useCallback(() => {
-    if (!ydoc || bodyWritesThroughLiveCopyRef.current) return undefined;
-    return encodeStateAsUpdate(ydoc);
-  }, [ydoc]);
+  const captureLiveSnapshot = useCallback(
+    () =>
+      ydoc && !bodyWritesThroughLiveCopyRef.current
+        ? snapshotOf(ydoc)
+        : undefined,
+    [ydoc],
+  );
   const flushCollabUpdatesRef = useRef(flushCollabUpdates);
   flushCollabUpdatesRef.current = flushCollabUpdates;
   useEffect(() => {
@@ -5087,7 +5090,7 @@ function PageEditorSessionBody({
           updates.content !== undefined
             ? (options.contentBase ?? lastSavedContentRef.current).revision
             : undefined;
-        const request = withLiveState(
+        const request = withLiveSnapshot(
           {
             id: documentId,
             loadedUpdatedAt: loadedUpdatedAtForSave(
@@ -5128,7 +5131,7 @@ function PageEditorSessionBody({
                 }
               : {}),
           },
-          options.authoredContentIntent?.liveState,
+          options.authoredContentIntent?.liveSnapshot,
         );
         answer = await updateDocument.mutateAsync(
           withContentSaveOrigin(request, options.telemetryOrigin),
@@ -7141,9 +7144,9 @@ function PageEditorSessionBody({
         };
         const attempt = tryCallActionKeepalive(
           "update-document",
-          withLiveState(
+          withLiveSnapshot(
             request,
-            pending.authoredContentIntent?.liveState,
+            pending.authoredContentIntent?.liveSnapshot,
             "closing",
           ),
           {
@@ -9231,7 +9234,7 @@ function PageEditorSessionBody({
         ...(reconcileBase?.reviewed ? { baseReviewed: true as const } : {}),
         baseContent: authoredBase.content,
         candidateContent: recovery.localDraft,
-        liveState: captureLiveState(),
+        liveSnapshot: captureLiveSnapshot(),
       };
       if (saveTimeoutRef.current) {
         clearTimeout(saveTimeoutRef.current);
@@ -9274,7 +9277,7 @@ function PageEditorSessionBody({
     },
     [
       authoredContentBase,
-      captureLiveState,
+      captureLiveSnapshot,
       editorCanEdit,
       journalCurrentDraft,
       queueDocumentSave,
@@ -9305,7 +9308,7 @@ function PageEditorSessionBody({
         baseObserved: authoredBase.observed,
         baseContent: authoredBase.content,
         candidateContent: newContent,
-        liveState: captureLiveState(),
+        liveSnapshot: captureLiveSnapshot(),
       };
       localContentRef.current = newContent;
       publishEditorSaveStateRef.current();
@@ -9331,7 +9334,7 @@ function PageEditorSessionBody({
     },
     [
       authoredContentBase,
-      captureLiveState,
+      captureLiveSnapshot,
       debouncedSave,
       journalCurrentDraft,
       retainActiveRecoveryDraft,

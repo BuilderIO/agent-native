@@ -77,11 +77,13 @@ function onlyLost(text: string, rest: string): boolean {
 }
 
 /**
- * Like `liveCopyHeld`, for an editor that sent only the Yjs snapshot of its
- * doc. The text is rebuilt from the live copy as it was then. What someone took
- * out since can't be read any more, so the text may lack that, and only that.
+ * Whether the live copy in `state` holds everything an editor's own doc held
+ * when it read `body`, deletions included. `snapshot` is the Yjs snapshot of
+ * that doc. Its text is rebuilt from the live copy and has to be `body`. What
+ * someone took out since can't be read any more, so that, and only that, may be
+ * missing.
  */
-export function liveCopyHeldSnapshot(
+export function liveCopyHeld(
   state: Uint8Array,
   snapshot: Uint8Array,
   body: string,
@@ -104,33 +106,6 @@ export function liveCopyHeldSnapshot(
     const bare = (content: string) =>
       content.replace(/<empty-block\s*\/>/g, "");
     return onlyLost(bare(body), bare(text.markdown));
-  } catch {
-    // coercion-ok: a proof that can't be read proves nothing, so the save merges
-    return false;
-  } finally {
-    shown.destroy();
-    live.destroy();
-  }
-}
-
-/**
- * Whether `editor`, the state of an editor's own doc, reads exactly `body`, and
- * the live copy in `state` holds all of it, deletions included.
- */
-export function liveCopyHeld(
-  state: Uint8Array,
-  editor: Uint8Array,
-  body: string,
-): boolean {
-  const live = new Y.Doc();
-  const shown = new Y.Doc();
-  try {
-    Y.applyUpdate(live, state);
-    Y.applyUpdate(shown, editor);
-    if (shown.store.pendingStructs || shown.store.pendingDs) return false;
-    if (!holdsAll(Y.snapshot(live), Y.snapshot(shown))) return false;
-    const parity = compareLiveBody(materializeLiveBody(shown), body);
-    return parity === "match" || parity === "equivalent";
   } catch {
     // coercion-ok: a proof that can't be read proves nothing, so the save merges
     return false;

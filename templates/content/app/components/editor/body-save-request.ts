@@ -1,11 +1,5 @@
 import { ACTION_KEEPALIVE_BODY_BUDGET_BYTES } from "@agent-native/core/client/hooks";
-import {
-  createSnapshot,
-  decodeStateVector,
-  decodeUpdate,
-  encodeSnapshot,
-  encodeStateVectorFromUpdate,
-} from "yjs";
+import { encodeSnapshot, type Snapshot } from "yjs";
 
 import { authoredCandidateMatchesContent } from "./document-save-retry";
 
@@ -18,12 +12,13 @@ export interface AuthoredContentIntent {
   baseReviewed?: true;
   baseContent: string;
   candidateContent: string;
-  /** Read in one step with `candidateContent`. Never kept in a draft. */
-  liveState?: Uint8Array;
+  /**
+   * What the editor's own doc held, deletions included, read in one step with
+   * `candidateContent`. Never kept in a draft.
+   */
+  liveSnapshot?: Snapshot;
 }
 
-/** Base64 characters. Past this only a snapshot of the doc goes along. */
-export const MAX_LIVE_STATE_CHARS = 1_000_000;
 export const MAX_SAVE_REQUEST_BYTES = 3_000_000;
 
 /**
@@ -50,49 +45,31 @@ export function bodySaveFields(
   };
 }
 
-/** Everything a doc has by name, deletions included, without its text. */
-function snapshotOf(state: Uint8Array): Uint8Array {
-  return encodeSnapshot(
-    createSnapshot(
-      decodeUpdate(state).ds,
-      decodeStateVector(encodeStateVectorFromUpdate(state)),
-    ),
-  );
-}
-
-const base64Length = (bytes: Uint8Array) => Math.ceil(bytes.length / 3) * 4;
-
 /**
- * `request` with the editor's own doc, or with only a snapshot of it when that
- * makes it too long. A closing page has little room, so it sends the snapshot.
+ * `request` with what the editor's own doc held, unless that makes it too long.
+ * The server proves with it that its live copy has everything this text had.
  */
-export function withLiveState<T extends object>(
+export function withLiveSnapshot<T extends object>(
   request: T,
-  liveState: Uint8Array | undefined,
+  snapshot: Snapshot | undefined,
   page: "open" | "closing" = "open",
-): T & {
-  authoredLiveStateBase64?: string;
-  authoredLiveSnapshotBase64?: string;
-} {
+): T & { authoredLiveSnapshotBase64?: string } {
   if (
-    !liveState ||
+    !snapshot ||
     !("authoredCandidateContent" in request) ||
     request.authoredCandidateContent === undefined
   )
     return request;
-  const room =
-    (page === "closing"
+  const proven = {
+    ...request,
+    authoredLiveSnapshotBase64: bytesToBase64(encodeSnapshot(snapshot)),
+  };
+  const bytes = new TextEncoder().encode(JSON.stringify(proven)).length;
+  const most =
+    page === "closing"
       ? ACTION_KEEPALIVE_BODY_BUDGET_BYTES
-      : MAX_SAVE_REQUEST_BYTES) -
-    new TextEncoder().encode(JSON.stringify(request)).length -
-    '"authoredLiveSnapshotBase64":"",'.length;
-  const most = Math.min(room, MAX_LIVE_STATE_CHARS);
-  if (page === "open" && base64Length(liveState) <= most)
-    return { ...request, authoredLiveStateBase64: bytesToBase64(liveState) };
-  const snapshot = snapshotOf(liveState);
-  return base64Length(snapshot) <= most
-    ? { ...request, authoredLiveSnapshotBase64: bytesToBase64(snapshot) }
-    : request;
+      : MAX_SAVE_REQUEST_BYTES;
+  return bytes <= most ? proven : request;
 }
 
 export function bytesToBase64(bytes: Uint8Array): string {

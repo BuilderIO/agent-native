@@ -4738,12 +4738,12 @@ describe("saves authored in a collaborative editor", () => {
         browserSaveAttemptId: nextId("attempt"),
       };
       return async (
-        authoredLiveStateBase64?: string,
+        authoredLiveSnapshotBase64?: string,
         more: Record<string, unknown> = {},
       ) => {
         const result = await runWithRequestContext({ userEmail }, () =>
           updateDocumentAction.run(
-            { ...request, authoredLiveStateBase64, ...more },
+            { ...request, authoredLiveSnapshotBase64, ...more },
             { caller: "frontend", userEmail },
           ),
         );
@@ -4784,29 +4784,12 @@ describe("saves authored in a collaborative editor", () => {
           .map((row) => row.content),
       proof: async () => {
         const doc = await open();
-        const snapshot = Y.encodeStateAsUpdate(doc);
-        doc.destroy();
-        return Buffer.from(snapshot).toString("base64");
-      },
-      snapshot: async () => {
-        const doc = await open();
         const snapshot = Y.encodeSnapshot(Y.snapshot(doc));
         doc.destroy();
         return Buffer.from(snapshot).toString("base64");
       },
     };
   }
-
-  /** What a save sends of the editor's own doc. */
-  const proofs = {
-    all: async (page: Awaited<ReturnType<typeof openPage>>) => ({
-      authoredLiveStateBase64: await page.proof(),
-    }),
-    "a snapshot": async (page: Awaited<ReturnType<typeof openPage>>) => ({
-      authoredLiveSnapshotBase64: await page.snapshot(),
-    }),
-    nothing: async () => ({}),
-  };
 
   it.each([false, true])(
     "keeps an acknowledged writer's deletion through refusal, save and reopen (legacy %s)",
@@ -5020,35 +5003,31 @@ describe("saves authored in a collaborative editor", () => {
     expect(later.content).toBe("Plan today, please\nBudget");
   });
 
-  describe.each(["all", "a snapshot", "nothing"] as const)(
-    "a closing save beside a running one, with %s of the editor's own doc",
-    (sent) => {
+  describe.each(["with", "without"])(
+    "a closing save beside a running one, %s the editor's snapshot",
+    (proven) => {
       it.each(["in order", "swapped", "at once"])(
         "leaves the newer text, %s",
         async (order) => {
           const page = await openPage();
           await page.type("Plan today\nBudget");
           const running = await page.capture("Plan today\nBudget", "tab", 1);
-          const early = await proofs[sent](page);
+          const early = proven === "with" ? await page.proof() : undefined;
           await page.type("Plan today, please\nBudget");
           const closing = await page.capture(
             "Plan today, please\nBudget",
             "tab",
             2,
           );
-          const late = await proofs[sent](page);
+          const late = proven === "with" ? await page.proof() : undefined;
           await page.changeBudget();
           if (order === "in order") {
-            await running(undefined, early);
-            await closing(undefined, late);
+            await running(early);
+            await closing(late);
           } else if (order === "swapped") {
-            await closing(undefined, late);
-            await running(undefined, early);
-          } else
-            await Promise.all([
-              running(undefined, early),
-              closing(undefined, late),
-            ]);
+            await closing(late);
+            await running(early);
+          } else await Promise.all([running(early), closing(late)]);
           expect((await page.read()).content).toBe(
             "Plan today, please\nBudget approved",
           );
@@ -5057,7 +5036,7 @@ describe("saves authored in a collaborative editor", () => {
 
       // Without any proof both the deployed page and this one can repeat a word
       // here, since the server can't tell what the editor had.
-      it.skipIf(sent === "nothing")(
+      it.skipIf(proven === "without")(
         "saves a word once when the words beside it moved on",
         async () => {
           const page = await openPage("Alpha one\nBravo two\nCharlie three");
@@ -5065,16 +5044,16 @@ describe("saves authored in a collaborative editor", () => {
           const second = "Alpha one w4\nBravo two w1\nCharlie three";
           const running = await page.capture(first, "tab", 1);
           await page.type(first);
-          const early = await proofs[sent](page);
+          const early = proven === "with" ? await page.proof() : undefined;
           const closing = await page.capture(second, "tab", 2);
           await page.type(second);
-          const late = await proofs[sent](page);
+          const late = proven === "with" ? await page.proof() : undefined;
           await page.changeBudget("Charlie three", "Charlie three g2");
           await page.changeBudget("Bravo two", "Bravo");
           await page.changeBudget("Bravo", "g7 Bravo");
           await page.type("Alpha one w5 w4\nBravo two w1\nCharlie three");
-          await running(undefined, early);
-          const { content } = await closing(undefined, late);
+          await running(early);
+          const { content } = await closing(late);
           expect(
             ["w1", "w4", "g2", "g7"].filter(
               (word) => content.split(word).length !== 2,
@@ -5085,9 +5064,9 @@ describe("saves authored in a collaborative editor", () => {
     },
   );
 
-  it.each(["all", "a snapshot", "nothing"] as const)(
-    "saves each word once when other saves arrive late and in another order, with %s of the editor's own doc",
-    async (sent) => {
+  it.each(["with", "without"])(
+    "saves each word once when other saves arrive late and in another order, %s the editor's snapshot",
+    async (proven) => {
       const line = (first: string, second = "Bravo two") =>
         `${first}\n${second}\nCharlie three`;
       const page = await openPage(line("Alpha one"));
@@ -5103,7 +5082,9 @@ describe("saves authored in a collaborative editor", () => {
       const three = await page.capture(body, "a", 3);
       await page.type(body);
       for (const save of [other, one, two]) await save();
-      const { content } = await three(undefined, await proofs[sent](page));
+      const { content } = await three(
+        proven === "with" ? await page.proof() : undefined,
+      );
       expect(
         ["w2", "w3", "w4", "w5", "g1"].filter(
           (word) => content.split(word).length !== 2,
@@ -5116,14 +5097,14 @@ describe("saves authored in a collaborative editor", () => {
     const page = await openPage("Alpha one\nBravo two");
     const typed = await page.capture("Alpha w1 one\nBravo two", "tab", 1);
     await page.type("Alpha w1 one\nBravo two");
-    const early = await proofs["a snapshot"](page);
+    const early = await page.proof();
     const deleted = await page.capture("Alpha one\nBravo two", "tab", 2);
     await page.type("Alpha one\nBravo two");
-    const late = await proofs["a snapshot"](page);
+    const late = await page.proof();
     await page.changeBudget("Alpha one", "Alpha g2 one");
-    await typed(undefined, early);
+    await typed(early);
     await page.propose((await page.read()).content);
-    await deleted(undefined, late);
+    await deleted(late);
     expect((await page.read()).content).toBe("Alpha g2 one\nBravo two");
     expect(await page.shown()).toBe("Alpha g2 one\nBravo two");
   });

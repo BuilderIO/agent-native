@@ -2443,13 +2443,10 @@ describe("an edit still waiting for its autosave", () => {
         authoredBaseContent: "Plan",
         authoredCandidateContent: "Plan today",
         liveCopyAware: true,
-        authoredLiveStateBase64: Buffer.from(
-          Y.encodeStateAsUpdate(ydoc),
+        authoredLiveSnapshotBase64: Buffer.from(
+          Y.encodeSnapshot(Y.snapshot(ydoc)),
         ).toString("base64"),
       };
-      const snapshot = Buffer.from(Y.encodeSnapshot(Y.snapshot(ydoc))).toString(
-        "base64",
-      );
       if (delivery === "retry") {
         fixture.flushUpdates.mockResolvedValueOnce(false);
         await act(async () => vi.advanceTimersByTimeAsync(500));
@@ -2462,33 +2459,12 @@ describe("an edit still waiting for its autosave", () => {
       } else {
         await act(async () => vi.advanceTimersByTimeAsync(800));
       }
-      // A closing page has little room, so it sends a snapshot of the doc.
-      const { authoredLiveStateBase64: _, ...closing } = {
-        ...expected,
-        authoredLiveSnapshotBase64: snapshot,
-      };
       expect(
         fixture.keepalive.mock.calls.map(([, copy]) => copy),
-      ).toMatchObject(delivery === "hide" ? [closing] : []);
+      ).toMatchObject(delivery === "hide" ? [expected] : []);
       expect(mounted(fixture.save.mock.calls[0])[0]).toMatchObject(expected);
     },
   );
-
-  it("still says the page is a new one when its doc is too long to send", async () => {
-    ydoc.getText("history").insert(0, "x".repeat(1_000_000));
-    acknowledgeCurrentSaves();
-    await typeBody("Typed on a long page");
-    await act(async () => vi.advanceTimersByTimeAsync(500));
-    const sent = mounted(fixture.save.mock.calls[0])[0];
-    expect(sent).toMatchObject({
-      content: "Typed on a long page",
-      liveCopyAware: true,
-    });
-    expect(sent.authoredLiveStateBase64).toBeUndefined();
-    expect(sent.authoredLiveSnapshotBase64).toBe(
-      Buffer.from(Y.encodeSnapshot(Y.snapshot(ydoc))).toString("base64"),
-    );
-  });
 
   it("tells the person once when someone else's change went to History, and stays saved", async () => {
     const info = vi.spyOn(toast, "info").mockImplementation(() => "toast");

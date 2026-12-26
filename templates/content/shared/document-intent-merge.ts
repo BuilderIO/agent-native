@@ -542,7 +542,7 @@ function wordCounts(body: string): Map<string, number> {
 
 /**
  * Whether `merged`, which is `page` with the change from `before` to `after`,
- * misses a word that change added, or still has all of one it took out.
+ * misses a word that change added, or still has one it took out.
  */
 export function leavesOut(
   merged: string,
@@ -556,10 +556,10 @@ export function leavesOut(
   return [...new Set([...wordsOf(before), ...wordsOf(after)])].some((word) => {
     const change = of(wanted, word) - of(was, word);
     if (change > 0) return of(now, word) < of(had, word) + change;
+    // The page can have taken some of them out itself.
     return (
       change < 0 &&
-      of(had, word) >= of(was, word) &&
-      of(now, word) >= of(had, word)
+      of(now, word) > Math.max(of(had, word) + change, of(wanted, word))
     );
   });
 }

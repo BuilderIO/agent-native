@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   bodyHoldsChanges,
   holdsSave,
+  leavesOut,
   mergeBlocksFieldEdits,
   mergeByWord,
   mergeDocumentBodyIntents,
@@ -1292,5 +1293,38 @@ describe("holdsSave", () => {
   it("misses a save whose deletion isn't there", () => {
     expect(holdsSave(was, was, "Alpha\nBravo two\nEnd")).toBe(false);
     expect(holdsSave(was, was, was)).toBe(false);
+  });
+});
+
+describe("leavesOut", () => {
+  const was = "Milk Milk\nMilk open Milk Milk";
+  it.each([
+    [
+      "nothing of an added word",
+      ["Bob\nEnd", "Bob open\nEnd", "Bob now\nEnd", "Bob now open\nEnd"],
+      false,
+    ],
+    [
+      "an added word the page has as its own",
+      ["Bob\nEnd", "Bob open\nEnd", "Bob\nopen\nEnd", "Bob\nopen\nEnd"],
+      true,
+    ],
+    [
+      "a deleted line that stays",
+      [was, "Milk Milk", "Milk Milk\nMilk open Milk now Milk", null],
+      true,
+    ],
+    [
+      "a deleted line that stays with one word less",
+      [was, "Milk Milk", "Milk\nMilk open Milk Milk", null],
+      true,
+    ],
+    [
+      "nothing when both took the same word out",
+      ["Bob now\nEnd", "Bob\nEnd", "Bob\nEnd too", null],
+      false,
+    ],
+  ] as const)("finds %s", (_, [before, after, page, merged], left) => {
+    expect(leavesOut(merged ?? page, page, before, after)).toBe(left);
   });
 });
