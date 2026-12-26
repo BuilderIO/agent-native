@@ -569,7 +569,7 @@ credits.set("/store-preview/mods/photocraft-separate-texture.mp4", {
   maker: "PhotoCraft 0.24.6",
   href: "https://github.com/storytold/photocraft",
   suffix:
-    " (MIT or Apache-2.0, web edition) with the Separate texture mod, on a generated picture. We added the pointer.",
+    " (MIT or Apache-2.0, web edition) with the Separate texture mod, on a generated picture. We captured it frame by frame and added the pointer.",
 });
 credits.set("/store-preview/mods/excalidraw-select-branch.mp4", {
   prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
@@ -799,7 +799,7 @@ credits.set("/store-preview/mods/photocraft-check-fringes.mp4", {
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011630340/",
   suffix:
-    ", Prints and Photographs Division. Cropped. Recorded in PhotoCraft 0.24.6 (MIT or Apache-2.0, web edition) with the Check fringes mod. We added the pointer.",
+    ", Prints and Photographs Division. Cropped. Recorded in PhotoCraft 0.24.6 (MIT or Apache-2.0, web edition) with the Check fringes mod. We captured it frame by frame and added the pointer.",
 });
 credits.set("/store-preview/mods/vscode-agent-workbench.mp4", {
   prefix: "",
@@ -978,14 +978,14 @@ credits.set(
 );
 credits.set("/store-preview/guides/word/wordcraft-report-clip.mp4", {
   prefix:
-    "Recorded in WordCraft 0.21.0 (MIT or Apache-2.0, web edition). Photo: Yosemite Valley, California. ",
+    "Recorded in WordCraft 0.21.0 (MIT or Apache-2.0, web edition). We captured it frame by frame. Photo: Yosemite Valley, California. ",
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011634720/",
   suffix: ", Prints and Photographs Division. Cropped.",
 });
 credits.set("/store-preview/guides/word/wordcraft-report-clip.webp", {
   prefix:
-    "Recorded in WordCraft 0.21.0 (MIT or Apache-2.0, web edition). Photo: Yosemite Valley, California. ",
+    "Recorded in WordCraft 0.21.0 (MIT or Apache-2.0, web edition). We captured it frame by frame. Photo: Yosemite Valley, California. ",
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011634720/",
   suffix: ", Prints and Photographs Division. Cropped.",

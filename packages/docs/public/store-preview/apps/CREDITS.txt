@@ -124,7 +124,7 @@ Clip on the Excalidraw app page, recorded by us on Dec 24, 2026. The poster is t
 
 Clip on the WordCraft app page and the Word and Google Docs comparison pages, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/word/wordcraft-report-clip.mp4, wordcraft-report-clip.webp
-  Recorded in WordCraft 0.21.0 (MIT or Apache-2.0, web edition).
+  Recorded in WordCraft 0.21.0 (MIT or Apache-2.0, web edition). We captured it frame by frame.
   https://github.com/storytold/wordcraft
   Photo: Yosemite Valley, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011634720/
