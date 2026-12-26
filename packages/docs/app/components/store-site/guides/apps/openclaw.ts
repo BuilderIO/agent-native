@@ -14,13 +14,14 @@ export const openclaw: AppGuide = {
     "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. The Agent-Native edition turns both features off.",
   verdict: {
     intro:
-      "OpenClaw is a free assistant that runs on your computer, and you choose the model it uses and pay any usage charges. **Can it run recurring jobs for you, or do you need Manus to keep working while your laptop sleeps?**\n\nThe edition you get in Agent-Native has schedules and chat apps turned off, and you decide what the assistant can reach.",
+      "OpenClaw is a free assistant that runs on your own computer, with a model you choose. If you want a report waiting every morning, think about **what happens while your laptop is asleep**.",
     good: [
       "**The full version can send updates to chat apps.** OpenClaw documents connections to WhatsApp, iMessage and Discord.",
       "**You choose where the model runs.** OpenClaw’s guide covers models on your own computer and ones a provider hosts for you.",
       "**You can read and edit its memory.** OpenClaw keeps notes in files you control, so you can track changes in version control.",
     ],
     bad: [
+      "**The edition here is cut down.** Agent-Native’s edition has schedules and chat apps turned off. You pay any model usage charges, and you decide what the assistant can reach.",
       "**“Ask me” still allows working-folder edits.** It can modify files there, and scheduled jobs need separate permission checks.",
       "**You maintain the machine and updates.** Scheduled jobs need a computer that stays on, and one user who gave up reported “every update something broke.”",
       "**You do the finishing yourself.** Manus includes on-screen slide and website editors, while we found no equivalent visual editor in OpenClaw’s documentation.",

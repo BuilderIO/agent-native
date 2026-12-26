@@ -14,14 +14,14 @@ export const stackedit: AppGuide = {
     "StackEdit is a free Markdown editor in your browser, for short pieces you can finish in one tab. You write on the left while the finished page builds beside it, so mistakes are easy to spot.",
   verdict: {
     intro:
-      "StackEdit is a free Markdown editor that runs in your browser, with the finished page beside your text. **How much can you safely write there before you need a working copy somewhere else?**\n\nFiles past about 250,000 characters can lose their ending in the browser, and a saved copy won’t bring the missing text back.",
+      "StackEdit is a free Markdown editor that runs in your browser, with the finished page beside your text. It’s handy for a quick post. With a long one, **the last paragraph is the one to check**.",
     good: [
       "**You see your text and the finished page side by side.** The preview keeps up as you type, and the two sides scroll together, so mistakes are easy to spot.",
       "**There’s nothing to install, and you can start without an account.** Writing and saving Markdown or a web page are free; saving PDF or Word needs a Google sign-in and a sponsorship from $5 for three months, while Typora costs $14.99 once.",
       "**You can write equations beside your text.** StackEdit’s math extension turns LaTeX commands into formulas in the preview.",
     ],
     bad: [
-      "**Long files can lose their endings.** Documents are limited to 250,000 characters, so check the last paragraph before you replace the original.",
+      "**Long files can lose their endings.** Documents are limited to 250,000 characters, so check the last paragraph before you replace the original, and a saved copy won’t bring the missing text back.",
       "**Diagrams, formulas and some links can come out wrong.** Compare each file with the original before you rely on the copy.",
       "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026, and users reported lost notes in 2025 and doubled letters with missing spaces in 2026.",
       "**Check that your backup works.** People have reported Google blocking access to Drive. Try syncing a short note you can afford to lose and check that you can open the copy.",
