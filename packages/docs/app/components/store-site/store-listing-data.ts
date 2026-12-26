@@ -715,7 +715,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   designcraft: {
     alternative: "Adobe InDesign",
     overview:
-      "DesignCraft is a free, open-source alternative to Adobe InDesign for laying out books, magazines and reports with many pages. Text flows through columns and onto the next page as your story changes length.",
+      "DesignCraft is a free, open-source alternative to InDesign for laying out books, magazines and reports. It works best when you can send a PDF and keep editing in DesignCraft.",
     features: [
       "Lay out books, magazines and reports",
       "Place text and images in precise page layouts",
