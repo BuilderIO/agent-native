@@ -1,0 +1,640 @@
+{
+  "units": {
+    "alt:substance-3d-painter:lead": {
+      "h": "61450dc4a2bf",
+      "t": "رسم الصدأ والخدوش والجلد البالي مباشرة على نموذج ثلاثي الأبعاد متعة، وقد جعل Substance 3D Painter ذلك عاديًا. السعر هو ما يرسل الناس للبحث."
+    },
+    "alt:substance-3d-painter:overview": {
+      "h": "ce2645d285bc",
+      "t": "يضع TextureCraft المواد والنموذج والطبقات حيث يتوقعها مستخدمو Painter، لكنه ما يزال مبكرًا وقد يتغير تنسيق ملفه. تكلف ArmorPaint مبلغ 19 $ مرة واحدة وتجاوزت 1.0. يبني Material Maker المادة أولًا ويرسم ثانيًا. تبقى مشاريع Painter الحالية قابلة للتحرير فقط في Painter، لأن أيًا من البدائل الثلاثة لا يدرج ملفات SPP الخاصة به."
+    },
+    "alt:substance-3d-painter:orig.intro": {
+      "h": "e7fbac1fa690",
+      "t": "تطبيق Adobe لرسم المواد على نماذج ثلاثية الأبعاد، مستخدم على نطاق واسع للألعاب والأفلام."
+    },
+    "alt:substance-3d-painter:orig.good": {
+      "h": "40bf606d14ab",
+      "t": "**تبقى طبقاتك قابلة للتحرير، وكذلك طبقات الزملاء الذين يرسلونها إليك.** تحتفظ المواد المصنوعة في Substance 3D Designer بمنزلقاتها هنا."
+    },
+    "alt:substance-3d-painter:orig.bad": {
+      "h": "29c24a9c78f7",
+      "t": "**شراؤه من Adobe يعني حزمة.** تتضمن مجموعة Substance 3D Collection برنامج Painter وتكلف 59.99 $ شهريًا. Steam أرخص: 24.99 $ شهريًا لخطة Indie، أو 199.99 $ مرة واحدة لنسخة 2026، مع تحديثات حتى مارس 2027. على Linux، اشترِه من Steam. تدرج Adobe Linux فقط لـ Steam وعملاء المؤسسات."
+    },
+    "alt:substance-3d-painter:orig.slides[0].alt": {
+      "h": "8bfe4d6e26df",
+      "t": "آلة رسم خضراء مع برطمانات ألوان في Substance 3D Painter، مع مواد على اليسار وطبقات على اليمين"
+    },
+    "alt:substance-3d-painter:orig.rev.intro": {
+      "h": "65f07bda3151",
+      "t": "مع Substance 3D Painter تدير نموذجك وترسم مباشرة عليه. أسقط معدنًا صدئًا على روبوت، فيجد الصدأ الحواف بنفسه. تبني الطبقات كما تفعل في Photoshop، إلا أن كل واحدة يمكن أن تكون لامعة أو خشنة أو بارزة أيضًا. يغطي الشراء لمرة واحدة على Steam برنامج Painter 2026."
+    },
+    "alt:substance-3d-painter:orig.rev.good[0]": {
+      "h": "6c2e4679d53f",
+      "t": "**أعد استخدام تشطيب عبر الأدوات.** يمكن لقناع أن يتبع حواف كل نموذج فلا تضطر لرسم كل خدش."
+    },
+    "alt:substance-3d-painter:orig.rev.good[1]": {
+      "h": "378a74e4049d",
+      "t": "**اضبط مواد من Designer.** تبقى المنزلقات التي يشاركها المؤلف متاحة في Painter."
+    },
+    "alt:substance-3d-painter:orig.rev.bad[0]": {
+      "h": "4b9ca77f5e91",
+      "t": "**للشراء لمرة واحدة حد تحديث.** يدرج Steam تحديثات الميزات لـ Painter 2026 حتى مارس 2027."
+    },
+    "alt:substance-3d-painter:orig.rev.q[0].text": {
+      "h": "a2600f9b173c",
+      "t": "Substance Painter جيد جدًا فحسب."
+    },
+    "alt:substance-3d-painter:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:substance-3d-painter:orig.rev.link": {
+      "h": "6eb9a396bbc2",
+      "t": "زيارة Substance 3D Painter"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[0].q": {
+      "h": "f19c960f8226",
+      "t": "هل يمكنني شراء Substance 3D Painter مرة واحدة وتخطي الاشتراك؟"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[0].a": {
+      "h": "13cd4922557f",
+      "t": "**نعم، على Steam.** نسخة 2026 بسعر 199.99 $ في الولايات المتحدة. يدرج Steam تحديثات الميزات حتى مارس 2027."
+    },
+    "alt:substance-3d-painter:orig.rev.qa[0].sources[0]": {
+      "h": "696150ce3978",
+      "t": "Painter على Steam"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[1].q": {
+      "h": "99ec9bef17b6",
+      "t": "هل يمكنني تشغيل Substance 3D Painter على Linux؟"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[1].a": {
+      "h": "d5c9f0806810",
+      "t": "**نعم، عبر Steam.** يدرج Steam نسخة Linux."
+    },
+    "alt:substance-3d-painter:orig.rev.qa[1].sources[0]": {
+      "h": "696150ce3978",
+      "t": "Painter على Steam"
+    },
+    "alt:substance-3d-painter:app:texturecraft.intro": {
+      "h": "c400e66a7198",
+      "t": "تطبيق مجاني لرسم النماذج ثلاثية الأبعاد، مع طبقات وأقنعة ومواد تتآكل عند الحواف."
+    },
+    "alt:substance-3d-painter:app:texturecraft.good": {
+      "h": "a9b16049c901",
+      "t": "**إذا كنت تعرف Painter، تنتقل الأفكار إليه.** تعمل بطبقات وأقنعة، ويمكن لمولد أن يضيف التآكل على طول حواف نموذج."
+    },
+    "alt:substance-3d-painter:app:texturecraft.bad": {
+      "h": "d2d7dcdd66b3",
+      "t": "**إنها نسخة مبكرة.** يسميها صانعوها alpha ويقولون إن تنسيق المشروع قد يتغير. احتفظ بنسخة منفصلة من نسيجك المنتهية."
+    },
+    "alt:substance-3d-painter:app:texturecraft.slides[0].alt": {
+      "h": "41cca8e36994",
+      "t": "كاميرا قديمة بحزام أسمر في TextureCraft، مع مواد على اليسار وتخطيطها المسطح بجانبها وطبقات على اليمين"
+    },
+    "alt:substance-3d-painter:app:texturecraft.slides[1].alt": {
+      "h": "f601e8827112",
+      "t": "الكاميرا بالرمادي في وضع الخبز من TextureCraft، مع قائمة خرائط للخبز على اليسار"
+    },
+    "alt:substance-3d-painter:app:texturecraft.slides[2].alt": {
+      "h": "f7250b8b33c7",
+      "t": "كاميرا قديمة بجلد أسود ومعدن ساتان وحزام أسمر، مُصيّرة في TextureCraft"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.good[0]": {
+      "h": "bad6da6b3299",
+      "t": "**يمكن للتآكل أن يتبع الحواف.** على نموذج كاميرا، كشفت أداة سطر أوامر TextureCraft المعدن حول إطارات العدسة."
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.good[1]": {
+      "h": "025ff1ae4677",
+      "t": "**لا تتوقف الضربات عند اللحامات.** يقول دليل TextureCraft إن الضربة تستمر عبر الأماكن التي يُقطع فيها النسيج المسطح، ولن تعلّم الجانب البعيد من نموذجك."
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.good[2]": {
+      "h": "5ddd2bc9c252",
+      "t": "**يمكن لوكيل ذكاء اصطناعي المساعدة أيضًا.** يقول دليل TextureCraft إن وكيلًا يستطيع خبز الخرائط وإضافة الطبقات والرسم والتصدير، ما يساعد إذا كان لديك ثلاثين صندوقًا تنهيها بالطريقة نفسها."
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
+      "h": "378b4b69a1b8",
+      "t": "**جرّب File > New Project إذا لم يُفتح نموذجك.** نجح ذلك مع ملف OBJ فشل أن يُفتح مباشرة في TextureCraft 0.7.3 على جهاز Mac."
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
+      "h": "fc37fe987b90",
+      "t": "**اترك مساحة للملفات الكبيرة.** أفاد مستخدم أن مشروع TextureCraft 0.3 بأربع بلاطات نسيج كبيرة وبضع طبقات استغرق أكثر من 1 GB."
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.q[0].text": {
+      "h": "f413b47801d5",
+      "t": "يوفر TextureCraft بالفعل عدة مسارات قوية لضبط الفرشاة، لكن بعض عناصر التحكم الأكثر فائدة يصعب اكتشافها ويصعب ضبطها بدقة."
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[0].q": {
+      "h": "1dab6a19616b",
+      "t": "هل TextureCraft جاهز للعمل المدفوع؟"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[0].a": {
+      "h": "833ee8c02e21",
+      "t": "**لا، ليس كتطبيقك الوحيد.** يسميه صانعوه alpha ويقولون إن تنسيق المشروع قد يتغير، لذا صدّر نسيجك أثناء العمل."
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[0].sources[0]": {
+      "h": "f9ebfcc67c67",
+      "t": "خارطة طريق TextureCraft"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[1].q": {
+      "h": "70f9ffc28393",
+      "t": "هل يحتاج TextureCraft إلى أن يكون نموذجي متفككًا أولًا؟"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[1].a": {
+      "h": "cf0178665455",
+      "t": "**لا.** يضع النموذج مسطحًا لك إذا لم يُفعل ذلك. لأي شيء سيراه الناس عن قرب، تخطيطك الخاص ما يزال الخيار الأكثر أمانًا."
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[1].sources[0]": {
+      "h": "13c4765c5930",
+      "t": "وثائق TextureCraft"
+    },
+    "alt:substance-3d-painter:app:armorpaint.intro": {
+      "h": "7947ce629bf2",
+      "t": "تطبيق رسم مفتوح المصدر بلغ النسخة 1.0 في 2026: مجاني إذا بنيته من المصدر، وبسعر 19 $ للتطبيق الجاهز."
+    },
+    "alt:substance-3d-painter:app:armorpaint.good": {
+      "h": "ddab9fff66f6",
+      "t": "**تدفع مرة واحدة.** يغطي دليله الطبقات والأقنعة وضغط القلم وملفات Blender. يصف أيضًا خبز الخرائط التي تقود التآكل والأوساخ، والتصدير لـ Unreal وUnity."
+    },
+    "alt:substance-3d-painter:app:armorpaint.bad": {
+      "h": "8ba747f28fe1",
+      "t": "**الطريق المجاني لمن يستطيعون بناء البرمجيات.** الشفرة مفتوحة، لكن التطبيق الجاهز يكلف 19 $."
+    },
+    "alt:substance-3d-painter:app:armorpaint.slides[0].alt": {
+      "h": "415222ee442e",
+      "t": "سفينة تنين منحوتة تحمل فرش رسم في ArmorPaint، مع طبقات ومواد على اليمين"
+    },
+    "alt:substance-3d-painter:app:armorpaint.slides[1].alt": {
+      "h": "caef6b491686",
+      "t": "بدلة طيار زرقاء في ArmorPaint بجانب الكتل المتصلة التي تصنع قماشها"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.intro": {
+      "h": "3c0ddac29cbe",
+      "t": "يفتح ArmorPaint نموذجًا وترسم مباشرة عليه. يمكنك أيضًا بناء موادك الخاصة من كتل متصلة."
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.good[0]": {
+      "h": "f0fc8eae453c",
+      "t": "**يمكنك الرسم في طبقات.** استخدم قناعًا لإخفاء جزء من تشطيب دون محوه."
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.good[1]": {
+      "h": "9800e9c811e2",
+      "t": "**أحضر نموذج Blender.** تقع ملفات Blender بجانب OBJ وFBX."
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.good[2]": {
+      "h": "354c5ab07165",
+      "t": "**يمكنك البدء دون تخطيط مسطح.** يعرض ArmorPaint فك النموذج لك."
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.bad[0]": {
+      "h": "d3a723a128ea",
+      "t": "**تتشارك بلاطات النسيج دقة واحدة.** لا يمكنك منح وجه مزيدًا من التفاصيل من بقية شخصية برفع الدقة لذلك البلاطة فقط."
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.bad[1]": {
+      "h": "a96c2decb3bc",
+      "t": "**تآكل الحواف يتطلب خطوة إضافية.** لإشراق حواف حذاء في ArmorPaint على Linux، خبزنا خريطة سطحية واستخدمناها قناعًا."
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.q[0].text": {
+      "h": "a52b9e6f4275",
+      "t": "ArmorPaint، وواجهته جميلة"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.q[1].text": {
+      "h": "690fecb71110",
+      "t": "ArmorPaint يبدو ما قبل ما قبل alpha."
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.q[1].source": {
+      "h": "06858750d355",
+      "t": "Hacker News, 2023, قبل النسخة 1.0"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.qa[0].q": {
+      "h": "8a3ab28b43bc",
+      "t": "هل يمكنني الحصول على ArmorPaint مجانًا؟"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.qa[0].a": {
+      "h": "6b935c65873f",
+      "t": "**نعم، إذا بنيته من الشفرة المصدرية.** ستحتاج ارتياحًا مع أدوات المطور. وإلا فهو 19 $ مرة واحدة."
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.qa[0].sources[0]": {
+      "h": "37ba2b6edcab",
+      "t": "صفحة تنزيل ArmorPaint"
+    },
+    "alt:substance-3d-painter:app:material-maker.intro": {
+      "h": "34b4953e10c1",
+      "t": "تطبيق مجاني لبناء مواد من كتل متصلة، يستطيع أيضًا رسمها على نموذج."
+    },
+    "alt:substance-3d-painter:app:material-maker.good": {
+      "h": "86e51679bba2",
+      "t": "**صمّم مادة وارسم بها في تطبيق واحد.** تُظهر معايناته المادة مسطحة وعلى نموذج. يدرج تصديرات لـ Unity وUnreal وGodot."
+    },
+    "alt:substance-3d-painter:app:material-maker.bad": {
+      "h": "095451acd60b",
+      "t": "**بناء المواد يأتي أولًا.** إذا كنت تريد فقط فرشاة وبعض الطبقات، فهناك المزيد لتتعلمه قبل البدء."
+    },
+    "alt:substance-3d-painter:app:material-maker.slides[0].alt": {
+      "h": "53bfcb5bc307",
+      "t": "جدار من الطوب والخشب في Material Maker، مع كتل متصلة في الوسط، والنمط كصورة مسطحة والجدار المنتهي على مكعب"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.intro": {
+      "h": "f0fed39fdbdf",
+      "t": "يأتي Material Maker إلى النسيج من الطرف الآخر. تبني مادة بوصل الكتل، ثم ترسم بها. بُني بمحرك ألعاب Godot."
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.good[0]": {
+      "h": "265b66e80e10",
+      "t": "**لن ينقصك مادة أبدًا.** إذا لم تجد حجرًا مغطى بالطحلب المناسب، تصنع واحدًا وتغير لونه للمستوى التالي وتستمر."
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.good[1]": {
+      "h": "aec811767cb2",
+      "t": "**لا يكلف شيئًا لتكتشف.** إنه مجاني من itch.io، فتستطيع تجربته بجانب أي تطبيق رسم تختاره."
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.bad[0]": {
+      "h": "b1b9ea905e8d",
+      "t": "**ليس تطبيق رسم كاملًا.** حتى أحد المعجبين يفضله على Substance 3D Designer يقول ذلك. استخدمه للأسطح المتكررة، وتطبيقًا آخر لوجه شخصية."
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.bad[1]": {
+      "h": "01dc153c2454",
+      "t": "**لمستخدمي Blender المزيد قليلًا ليفعلوه.** تحصل على صور فقط لـ Blender؛ إضافة مجانية تصلها في بضع نقرات."
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.q[0].text": {
+      "h": "4156b8f82ff1",
+      "t": "لدى MM بعض قدرات الرسم اليدوي، لكنه ليس تطبيق رسم كامل الأهلية."
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.q[1].text": {
+      "h": "2458dc4d7a5b",
+      "t": "إنه مجاني ورائع."
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[0].q": {
+      "h": "4d70684c8d08",
+      "t": "هل يستطيع Material Maker استبدال Substance 3D Painter بنفسه؟"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[0].a": {
+      "h": "bf7871ce1027",
+      "t": "**يعتمد على ما تصنعه.** للجدران والأرضيات والأدوات ذات سطح متكرر واحد، قد يكون كافيًا. لنموذج فيه تفاصيل مرسومة كثيرة، اجمعه مع ArmorPaint أو TextureCraft."
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[0].sources[0]": {
+      "h": "033241455252",
+      "t": "مستخدم حول Material Maker"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[0].sources[1]": {
+      "h": "aae095f85f61",
+      "t": "دليل Material Maker"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[1].q": {
+      "h": "13fee76c6c6c",
+      "t": "هل ستعمل مادة Material Maker فورًا في محرك لعبتي؟"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[1].a": {
+      "h": "75763229ac53",
+      "t": "**يعتمد على المحرك.** يأخذ Unity وGodot مادة منتهية. أما Unreal Engine 5، فغيّر إعدادًا واحدًا أولًا، ثم يبني نص برمجي المادة لك. في Unreal Engine 4 تصلها يدويًا."
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[1].sources[0]": {
+      "h": "740acc30d1ae",
+      "t": "Material Maker حول التصدير"
+    },
+    "alt:substance-3d-painter:out:armorpaint.action": {
+      "h": "e1d3d99130a0",
+      "t": "زيارة ArmorPaint"
+    },
+    "alt:substance-3d-painter:out:material-maker.action": {
+      "h": "e191b2a09695",
+      "t": "زيارة Material Maker"
+    },
+    "alt:substance-3d-painter:compat.heading": {
+      "h": "1be405316bae",
+      "t": "هل يمكنني مواصلة العمل على مشاريع Painter الخاصة بي؟"
+    },
+    "alt:substance-3d-painter:compat.body": {
+      "h": "1c92a9ebdb54",
+      "t": "**واصل تصدير النسيج أثناء العمل** مع TextureCraft، واحتفظ بنسخة منفصلة من العمل المنتهي بينما قد يتغير تنسيقه ما يزال. احتفظ بملف SPP ونسخة من Painter."
+    },
+    "alt:substance-3d-painter:compat.evidence": {
+      "h": "4ff818425c5c",
+      "t": "خطط TextureCraft لملفات Painter"
+    },
+    "alt:substance-3d-painter:compat.table.takeaway": {
+      "h": "eb003bd1829f",
+      "t": "أنهِ مشاريع SPP في Painter واحتفظ بملفات SPP كأصول قابلة للتحرير."
+    },
+    "alt:substance-3d-painter:compat.table.col[0]": {
+      "h": "900711459e7b",
+      "t": "Painter .spp في"
+    },
+    "alt:substance-3d-painter:compat.table.col[1]": {
+      "h": "34561f81fbaf",
+      "t": "الطبقات بعد الانتقال"
+    },
+    "alt:substance-3d-painter:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ماذا تتوقع"
+    },
+    "alt:substance-3d-painter:compat.table.row[0].c[0]": {
+      "h": "01881484b8f3",
+      "t": "SPP أصلي"
+    },
+    "alt:substance-3d-painter:compat.table.row[0].c[1]": {
+      "h": "45c62e9aa69c",
+      "t": "طبقات قابلة للتحرير"
+    },
+    "alt:substance-3d-painter:compat.table.row[0].c[2]": {
+      "h": "da4283757c32",
+      "t": "تحتفظ مواد Designer بمنزلقاتها هنا. تبيع Adobe مجموعة Substance 3D Collection؛ يدرج Steam شراء 2026 لمرة واحدة مع تحديثات حتى مارس 2027."
+    },
+    "alt:substance-3d-painter:compat.table.row[1].c[0]": {
+      "h": "f626e882057e",
+      "t": "لا يستطيع قراءة .spp"
+    },
+    "alt:substance-3d-painter:compat.table.row[1].c[1]": {
+      "h": "c2c3760af8ce",
+      "t": "استيراد طبقة الملء لم يُجرّب"
+    },
+    "alt:substance-3d-painter:compat.table.row[1].c[2]": {
+      "h": "57fbfb6e2c04",
+      "t": "يقول صانعوه إن مجلد خرائط نسيج يستورد كطبقة ملء واحدة، تاركًا الطبقات والأقنعة الأصلية خلفه. لم نجرب هذا مع تصدير Painter."
+    },
+    "alt:substance-3d-painter:compat.table.row[2].c[0]": {
+      "h": "220b2767123d",
+      "t": ".spp غير مدرج"
+    },
+    "alt:substance-3d-painter:compat.table.row[2].c[1]": {
+      "h": "469f1701eb82",
+      "t": "نموذج فقط"
+    },
+    "alt:substance-3d-painter:compat.table.row[2].c[2]": {
+      "h": "5cacd63bc40d",
+      "t": "يفتح النموذج من ملفات OBJ أو FBX أو Blender أو glTF بدل مشروع Painter. التطبيق الجاهز يكلف 19 $ مرة واحدة."
+    },
+    "alt:substance-3d-painter:compat.table.row[3].c[0]": {
+      "h": "16a32def0e90",
+      "t": "تنسيقاته الخاصة فقط"
+    },
+    "alt:substance-3d-painter:compat.table.row[3].c[1]": {
+      "h": "962e64b76196",
+      "t": "ابدأ من جديد"
+    },
+    "alt:substance-3d-painter:compat.table.row[3].c[2]": {
+      "h": "886f57b700e0",
+      "t": "يحمّل كوده فقط نوعي مشاريع ملفاته الخاصين، لذا يبدأ مشروع Painter من جديد من النموذج بتنسيقه الخاص."
+    },
+    "orig:substance-3d-painter:plans": {
+      "h": "54b62df936bd",
+      "t": "تبيع Adobe Painter في مجموعة Substance 3D Collection مقابل 59.99 $ شهريًا. على Steam، خطة Indie مع Designer وPainter بسعر 24.99 $ شهريًا، أو يمكنك شراء نسخة 2026 مرة واحدة مقابل 199.99 $، مع تحديثات حتى مارس 2027. تم التحقق في ديسمبر 2026."
+    },
+    "orig:substance-3d-painter:guideLink": {
+      "h": "947f38614ceb",
+      "t": "انظر كل بدائل Substance 3D Painter"
+    },
+    "orig:substance-3d-painter:slides[0].alt": {
+      "h": "8bfe4d6e26df",
+      "t": "آلة رسم خضراء مع برطمانات ألوان في Substance 3D Painter، مع مواد على اليسار وطبقات على اليمين"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.heading": {
+      "h": "6e599e62a901",
+      "t": "ما مقدار الذاكرة التي قد يوفرها نسيج أصغر؟"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.body": {
+      "h": "e510d976fc7b",
+      "t": "**تقسيم البعدين معًا يقلل التقدير بثلاثة أرباع** في مثال TextureCraft هذا. تقدر تعديل Budget maps ذاكرة النسيج، لا المشهد كله. لم نتحقق من تصدير في محرك لعبة."
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.img[0].alt": {
+      "h": "10cdc99166a1",
+      "t": "نافذة Budget maps في TextureCraft، تُظهر 9.33 MB عند الدقة الكاملة و2.33 MB عند النصف"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.credit[0]": {
+      "h": "82c8403c4507",
+      "t": "تعديل Budget maps"
+    },
+    "cmp:substance-3d-painter:gridIntro": {
+      "h": "844dbea665ec",
+      "t": "**يدرج TextureCraft معظم أدوات الرسام اليومية.** لدى ArmorPaint الأساسيات، من الأقنعة إلى الخبز وتصديرات الألعاب. يتيح لك Material Maker بناء نمط متكرر والرسم به في التطبيق نفسه."
+    },
+    "cmp:substance-3d-painter:takeaway": {
+      "h": "96bac140b39e",
+      "t": "**ابقَ مع Substance 3D Painter** إذا شاركت المشاريع مع فريق أو كان لديك مشاريع قديمة تنهيها.\n\n**جرّب TextureCraft** لأدواتك الجديدة الخاصة، إذا استطعت العيش مع نسخة مبكرة. احتفظ بنسخ من عملك، لأن تنسيق ملفه قد يتغير ما يزال.\n\n**انظر إلى ArmorPaint** إذا فضلت دفع قليل مرة واحدة لتطبيق تجاوز 1.0. لتآكل الحواف على Linux، استخدمنا خريطة مخبوزة قناعًا.\n\n**انظر إلى Material Maker** إذا استمتعت ببناء المواد ورسمت أحيانًا فقط."
+    },
+    "cmp:substance-3d-painter:method": {
+      "h": "7e237cfc3c54",
+      "t": "منحنا Material Maker درجة D للميزات بعد التحقق من أربع أدوات إضافية على جهاز Mac، منها خبز الخرائط وتآكل الحواف.\n\nأخذنا ميزات Substance 3D Painter من وثائق Adobe. SPP هو تنسيق Painter الخاص، لذا نعدّ توافقه 100. لم نختبر التوافق منفصلًا. لم نجرب فتح مشروع Painter في TextureCraft web 0.7.3. يثبّت Get الطبعة الإلكترونية من TextureCraft (0.7.3). استخدمنا TextureCraft 0.7.4 لإحضار نموذج كاميرا وخبزه وإضافة الجلد والمعدن والزجاج بأقنعة وتآكل حواف وتصييره، وكل ذلك بأداة سطر الأوامر الخاصة به. يغطي ذلك أربعة من الصفوف الستة عشر: الطبقات والأقنعة، والمواد التي تتآكل عند الحواف، وخبز الخرائط من النموذج، والمعاينة الواقعية. الباقي 12 يأتي من وثائق صانعيه وشفرته المصدرية. كما فتحنا الكاميرا المنتهية في تطبيق Mac. بنينا ArmorPaint 1.1 من شفرته المصدرية على Linux وجربنا طبقاته وأقنعته وخبزه وتصديراته وبلاطات نسيجه. لم نشترِ تطبيق 19 $. تحققنا من Material Maker 1.8 على Linux وعلى جهاز Mac. على Linux جربنا الأقنعة، وملء قطعة واحدة من التخطيط المسطح، وثني صورة لتناسب سطحًا. على Mac تحققنا من الخبز وتآكل الحواف وإعدادات ألوان الاستوديو والمعاينة الواقعية. كما نظرنا في نافذة Load الخاصة به، التي لا تدرج مشاريع Painter، لكننا لم نجرب فتح واحد بعد. يحمّل كوده فقط نوعي ملفات مشاريعه الخاصين، لذا درجة توافقه 0. يقول كل صف ما جربناه، والباقي يأتي من دليل كل تطبيق وشفرته المصدرية. نحسب درجة الميزات مرتين، أولًا متخطين المجهولات ثم عادّينها مفقودة. إذا تطابق الحرفان، نستخدم الدرجة الأدنى. لا نمنح درجة إذا اختلف الحرفان أو كان أكثر من واحد من كل خمس ميزات مجهولًا. تغطي درجة الميزات 16 أداة: الدعم الكامل يُحسب نقطة واحدة، والدعم الجزئي نصف نقطة، وكل أداة تُحسب بالتساوي. تركنا الرسم مباشرة على النموذج خارج جدول الميزات، لأننا لم نستطع تجربته في Substance 3D Painter. الأداء لا يُقيّم لأننا لم نقس أيًا من هذه التطبيقات. الكاميرا هي Camera 01 بواسطة Rajil Jose Macatangay، من Poly Haven. آخر تحديث ديسمبر 2026."
+    },
+    "cmp:substance-3d-painter:row:painter-projects.note": {
+      "h": "c961f374982e",
+      "t": "تقول خارطة طريق TextureCraft إنه لا يملك قارئًا لملفات .spp الخاصة بـ Painter. لا يدرج ArmorPaint ملفات .spp. تعرض نافذة Load في Material Maker فقط تنسيقات مشاريعه الخاصة."
+    },
+    "cmp:substance-3d-painter:row:layer-masks.note": {
+      "h": "95f2d50dbae6",
+      "t": "استخدم قناعًا لتحديد طبقة بجزء من النموذج. في أداة سطر أوامر TextureCraft، أبقى قناع الجلد أسفل قمة الكاميرا المعدنية. على Linux أخفى قناع المثبتات الذهبية على حذاء في ArmorPaint، وأُضيفت طبقات أقنعة في Material Maker."
+    },
+    "cmp:substance-3d-painter:row:mesh-map-baking.note": {
+      "h": "c1ebd5439344",
+      "t": "يسجل الخبز تفاصيل مثل انحناء سطح بحيث يستطيع قناع اتباع حوافه. خُبز نموذج الكاميرا بأداة سطر أوامر TextureCraft. خبزت إضافة ArmorPaint المضمنة ثلاث خرائط لحذاء على Linux. في Material Maker 1.8 على Mac، خُبز نموذج اختبار بنظافة. أعطانا آخر خريطة فارغة دون تحذير، لذا تحقق من النتيجة قبل الرسم."
+    },
+    "cmp:substance-3d-painter:row:export-presets.note": {
+      "h": "a8b9f639866b",
+      "t": "تدرج Adobe وTextureCraft إعدادات مسبقة لـ Unreal وUnity وRoblox. يدرج TextureCraft أيضًا Godot 4. حافظت التصديرات بإعدادات ArmorPaint المسبقة لـ Unreal وUnity على Linux على معلومات المعدن والخشونة في القنوات المتوقعة. لم نشغّل أي محرك. يدرج Material Maker Unreal وUnity وGodot."
+    },
+    "cmp:substance-3d-painter:row:pen-pressure.note": {
+      "h": "02f6dbb8010a",
+      "t": "توثق Adobe الضغط لحجم الفرشاة وتدفقها. تضيف ملاحظات إصدار TextureCraft دعم Mac وLinux في 0.7.3. ما يزال دليله يدرج متصفحات سطح المكتب كغير مدعومة. يستطيع ArmorPaint وMaterial Maker استخدام الضغط للحجم والعتامة والصلابة. لم نجرب قلمًا."
+    },
+    "cmp:substance-3d-painter:row:smart-materials.note": {
+      "h": "b870cff1c9f7",
+      "t": "توثق Adobe مولد Metal Edge Wear. استخدمت أداة سطر أوامر TextureCraft قناع تآكل حواف لكشف النيكل حول العدسة. حصل ArmorPaint على Linux على حواف مشرقة من خريطة مخبوزة مستخدمة قناعًا، وهي حل بديل. حصل Material Maker على Mac على حواف متآكلة فقط من قناع مصنوع يدويًا موصول خارج التطبيق."
+    },
+    "cmp:substance-3d-painter:row:udim-tiles.note": {
+      "h": "123963d2ba69",
+      "t": "يتيح Painter وTextureCraft ضبط الدقة منفصلة لكل بلاطة UV. استورد ArmorPaint بلاطتي النموذج ككائنين منفصلين، لكنه يستخدم دقة واحدة للمشروع كله. يرسم Material Maker كل طبقة بحجم واحد، ولم نجربه بأكثر من بلاطة واحدة."
+    },
+    "cmp:substance-3d-painter:row:auto-unwrap.note": {
+      "h": "723f63d25889",
+      "t": "يقول دليل TextureCraft إنه ينشئ تخطيطًا مسطحًا إذا لم يكن للنموذج واحد. توثق Adobe أيضًا الفك التلقائي. يعرض ArmorPaint فعله عندما لا يكون للنموذج تخطيط مسطح. يحتاج Material Maker نموذجًا فيه واحد بالفعل."
+    },
+    "cmp:substance-3d-painter:row:warp-projection.note": {
+      "h": "01c51becce0c",
+      "t": "مفيد للشعارات والملصقات على أجزاء منحنية. على Linux، لم يُعثر على طريقة لثني صورة على سطح في ArmorPaint أو Material Maker."
+    },
+    "cmp:substance-3d-painter:row:island-fill.note": {
+      "h": "c729511a6175",
+      "t": "املأ جزيرة UV واحدة، مثل لوحة واحدة من سترة، دون رسم القطع المجاورة. لدى ArmorPaint وضع ملء لهذا الغرض. على Linux، غطى Fill في Material Maker كل قطعة. تُظهر شفرته حلًا بديلًا بخريطة لون، لم نجربه."
+    },
+    "cmp:substance-3d-painter:row:channel-blending.note": {
+      "h": "c1cf9b8d8da8",
+      "t": "يتيح Painter وTextureCraft مزج اللون والخشونة والارتفاع منفصلة. لدى ArmorPaint مفاتيح منفصلة للارتفاع والعادي، لكن الخشونة تتبع عتامة الطبقة فقط. لدى Material Maker منزلق عتامة لكل قناة وطريقة واحدة لمزجها كلها."
+    },
+    "cmp:substance-3d-painter:row:flat-view.note": {
+      "h": "2fce0897c841",
+      "t": "يتيح Painter وTextureCraft تدوير التخطيط المسطح وتحريكه وتكبيره. يمكنك التحريك والتكبير في ArmorPaint وMaterial Maker، لكننا لم نستطع تأكيد أن أيًا منهما يديره."
+    },
+    "cmp:substance-3d-painter:row:camera-rotation.note": {
+      "h": "e5cfd0dd9900",
+      "t": "يتيح Painter وTextureCraft التبديل بين التدوير الحر وكاميرا تبقى مستوية. تستطيع كاميرا ArmorPaint الانقلاب رأسًا على عقب لكنها لا تستطيع التدحرج. لا يملك Material Maker وضعًا حرًا."
+    },
+    "cmp:substance-3d-painter:row:path-tracing.note": {
+      "h": "9679e746e168",
+      "t": "توثق Adobe مصيّر Iray. صيّرت أداة سطر أوامر TextureCraft الكاميرا. يحتاج مصيّر ArmorPaint بطاقة رسوم بتتبع أشعة أو Apple silicon ولم نشغّله. لم يُعثر على معاينة بتتبع مسارات في Material Maker على Mac."
+    },
+    "cmp:substance-3d-painter:row:alembic-models.note": {
+      "h": "ac93bc912fea",
+      "t": "توثق Adobe استيراد شبكة Alembic. يُحضر Painter وTextureCraft إطارًا واحدًا. يستبعد TextureCraft ملفات HDF5 الأقدم. مجهول ما إذا فتح Painter ذلك التنسيق الأقدم. رفض ArmorPaint مكعب Alembic على Linux، ودليل Material Maker لا يدرج التنسيق."
+    },
+    "cmp:substance-3d-painter:row:studio-color.note": {
+      "h": "8b044bb865d0",
+      "t": "يُظهر TextureCraft إعداد OpenColorIO لكنه لا يتيح استخدامه. على Linux، لم يُعثر على إعداد OpenColorIO في ArmorPaint، لكن لا يمكن استبعاده. لم يُعثر على إعدادات OpenColorIO في Material Maker على Mac."
+    },
+    "cmp:substance-3d-painter:fb[1].miss": {
+      "h": "af2140b8bcc8",
+      "t": "قال شخص إن النسخ 0.7.0 إلى 0.7.2 أغلقت عند التشغيل على حاسوبه. عطّلت النسخة 0.7.3 فحص ذاكرة مشتبه به في تلك الانهيارات."
+    },
+    "cmp:substance-3d-painter:qa[0][0]": {
+      "h": "638ce21fabf7",
+      "t": "هل يدعم TextureCraft ضغط القلم؟"
+    },
+    "cmp:substance-3d-painter:qa[0][1]": {
+      "h": "68813086842e",
+      "t": "يستبعد دليل TextureCraft ضغط القلم في متصفحات سطح المكتب. تدرج ملاحظات إصداره الدعم في تطبيقي Mac وLinux. لم نجرب قلمًا. إذا كان الضغط مهمًا لك، فاختبر قلمك الخاص أولًا."
+    },
+    "cmp:substance-3d-painter:qa[0][2]": {
+      "h": "24da7b2577c3",
+      "t": "ملاحظات إصدار TextureCraft 0.7.3"
+    },
+    "cmp:substance-3d-painter:qa[1][0]": {
+      "h": "91050d901c9e",
+      "t": "هل يمكنني فتح ملف SPP دون Painter؟"
+    },
+    "cmp:substance-3d-painter:qa[1][1]": {
+      "h": "54e671aa3aba",
+      "t": "لا يقول أي من هذه التطبيقات الثلاثة إنه يستطيع. صدّر نسيجك من Painter بينما ما تزال تملكه، واحتفظ بالنموذج أيضًا."
+    },
+    "cmp:substance-3d-painter:qa[1][2]": {
+      "h": "0701ea698cdf",
+      "t": "دليل ArmorPaint"
+    },
+    "cmp:substance-3d-painter:qa[2][0]": {
+      "h": "6a6f999995c8",
+      "t": "هل أحتاج Designer بالإضافة إلى Painter؟"
+    },
+    "cmp:substance-3d-painter:qa[2][1]": {
+      "h": "50942ccdcedf",
+      "t": "فقط إذا أردت بناء مواد من الصفر. تتضمن مجموعة Substance 3D Collection بسعر 59.99 $ من Adobe كليهما، وكذلك خطة Indie بسعر 24.99 $ على Steam."
+    },
+    "cmp:substance-3d-painter:qa[2][2]": {
+      "h": "9c80b93b316c",
+      "t": "بدائل Substance 3D Designer"
+    },
+    "cmp:substance-3d-painter:qa[3][0]": {
+      "h": "19789c7ccead",
+      "t": "كيف أرسل نموذجًا مرسومًا لشخص دون TextureCraft؟"
+    },
+    "cmp:substance-3d-painter:qa[3][1]": {
+      "h": "181a40ba70f3",
+      "t": "صدّر ملف GLB، الذي يحوي النموذج ونسيجه معًا. تحقق منه في العارض الذي سيستخدمه."
+    },
+    "cmp:substance-3d-painter:qa[3][2]": {
+      "h": "51e4acb14b28",
+      "t": "TextureCraft على GitHub"
+    },
+    "cmp:substance-3d-painter:qa[4][0]": {
+      "h": "6658906315f7",
+      "t": "هل يمكنني تغيير مادة MaterialCraft داخل TextureCraft؟"
+    },
+    "cmp:substance-3d-painter:qa[4][1]": {
+      "h": "c52e6384da5e",
+      "t": "يقول دليل TextureCraft يمكنك ضبط مادة مرتبطة في تطبيق سطح المكتب إذا ثُبّت MaterialCraft أيضًا. في المتصفح، عناصر التحكم للقراءة فقط."
+    },
+    "cmp:substance-3d-painter:qa[4][2]": {
+      "h": "cd50762d7034",
+      "t": "دليل TextureCraft حول المواد المرتبطة"
+    },
+    "cmp:substance-3d-painter:qa[5][0]": {
+      "h": "55b827f0cde0",
+      "t": "هل سيبدو صحيحًا في لعبتي؟"
+    },
+    "cmp:substance-3d-painter:qa[5][1]": {
+      "h": "9ed7241301a2",
+      "t": "**تحقق من إعدادات النسيج قبل لوم الرسم.** تحزم المحركات اللمعان والمعدن في قنوات ألوان مختلفة، واختيار خاطئ واحد يمكنه تحويل دعامة كاملة إلى كروم. يدرج TextureCraft وMaterial Maker تصديرات لـ Unreal وUnity وGodot، وArmorPaint لـ Unreal وUnity. يتيح Painter لاستوديو حفظ قالب تصدير خاص به. انظر النتيجة في المحرك قبل نسيج الباقي."
+    },
+    "cmp:substance-3d-painter:qa[5][2]": {
+      "h": "65ef2dabf683",
+      "t": "إعدادات تصدير TextureCraft المسبقة"
+    },
+    "cmp:substance-3d-painter:qa[6][0]": {
+      "h": "416f414485a4",
+      "t": "هل يمكنني تغيير طريقة عمله؟"
+    },
+    "cmp:substance-3d-painter:qa[6][1]": {
+      "h": "b54dec1947ab",
+      "t": "**نعم، في البدائل الثلاثة كلها.** إنها مفتوحة المصدر، لذا يستطيع أي شخص تغيير التطبيقات نفسها. في Apps & Mods، لدى TextureCraft أيضًا تعديلات، إضافات صغيرة تقدر مقدار الذاكرة الذي ستستخدمه نسيجك أو تتحقق من تطابق حواف نسيج مبلط."
+    },
+    "cmp:substance-3d-painter:qa[6][2]": {
+      "h": "06b335fd52c4",
+      "t": "تصفح التعديلات"
+    },
+    "gr:alternatives/substance-3d-painter:ArmorPaint:Compatibility.s": {
+      "h": "a7408c4ba671",
+      "t": "لم نجرب فتح مشاريع Substance 3D Painter في ArmorPaint."
+    },
+    "gr:alternatives/substance-3d-painter:ArmorPaint:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.s": {
+      "h": "769964d2a1d2",
+      "t": "جربنا بناءنا الخاص من ArmorPaint على Linux. لم نشترِ تطبيق Mac ولم نقسه زمنيًا مقابل Painter."
+    },
+    "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/substance-3d-painter:Material Maker:Performance.s": {
+      "h": "cbd8cb810bfc",
+      "t": "لم نقس هذه التطبيقات على النموذج نفسه."
+    },
+    "gr:alternatives/substance-3d-painter:Material Maker:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.s": {
+      "h": "9f74506b1408",
+      "t": "لم نقس هذه التطبيقات، لأننا لا نملك نسخة ثانية مسجلة الدخول من Substance لاختبار عادل."
+    },
+    "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:Compatibility.s": {
+      "h": "9f4fb0b4921d",
+      "t": "تستبعد قائمة ملفات صانعيه الخاصة مشاريع Painter، ولم نختبر واحدًا في التطبيق."
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:Performance.s": {
+      "h": "9f74506b1408",
+      "t": "لم نقس هذه التطبيقات، لأننا لا نملك نسخة ثانية مسجلة الدخول من Substance لاختبار عادل."
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.s": {
+      "h": "fb6d71e10d3b",
+      "t": "لم نتحقق من الآراء المباشرة الأربعين اللازمة لتقييم آراء المستخدمين لـ TextureCraft."
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدًا"
+    }
+  }
+}

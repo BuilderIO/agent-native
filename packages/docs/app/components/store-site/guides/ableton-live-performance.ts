@@ -14,7 +14,8 @@ export const abletonLiveTrial: Trial = {
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/helio-opendaw/README.md",
   gradeNotes: {
-    "Ableton Live": "We haven’t timed Ableton Live, so there’s no speed grade.",
+    "Ableton Live":
+      "We didn’t time Ableton Live because we don’t have a signed-in copy.",
     Helio:
       "We timed Helio 3.18 on Linux without a graphics card, using the same SoundFont as openDAW. Most other checks on this page used Helio 3.18 on a Mac.",
     openDAW:

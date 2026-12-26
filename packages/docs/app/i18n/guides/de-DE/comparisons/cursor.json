@@ -1,0 +1,816 @@
+{
+  "units": {
+    "alt:cursor:lead": {
+      "h": "251a3dc2d2e2",
+      "t": "Wenn Sie Cursor verlassen, können Sie Ihren Coding-Agenten und die Tastaturkürzel behalten, die Sie täglich nutzen? Wir haben Cursor, jetzt Grok Build genannt, mit zwei kostenlosen Open-Source-Editoren verglichen: **VS Code (OSS)** und **Zed**."
+    },
+    "alt:cursor:overview": {
+      "h": "53955bbbc502",
+      "t": "**Cursor stellt den Agenten an erste Stelle** und lässt Sie direkt zum Code springen. **VS Code (OSS) fühlt sich ihm am nächsten an**, weil beide aus VS Code hervorgegangen sind. **Zed stellt den Code an erste Stelle** und lässt Sie einen Agenten hinzuholen, wenn Sie einen möchten."
+    },
+    "alt:cursor:orig.intro": {
+      "h": "0cf443cb2215",
+      "t": "**Cursor lässt Sie zwischen Code schreiben und Agenten verwalten wechseln.** Sein Editor ist aus VS Code hervorgegangen."
+    },
+    "alt:cursor:orig.slides[0].alt": {
+      "h": "22c6bc7eccec",
+      "t": "Cursor mit einer Liste von Agenten, einem Chat und den geänderten Dateien."
+    },
+    "alt:cursor:orig.slides[1].alt": {
+      "h": "a79ec9e507c6",
+      "t": "Eine geöffnete Code-Datei in Cursor."
+    },
+    "alt:cursor:orig.slides[2].alt": {
+      "h": "55b2fc7d50cb",
+      "t": "Änderungen eines Agenten in Cursor prüfen."
+    },
+    "alt:cursor:orig.rev.intro": {
+      "h": "f30dd5de8c56",
+      "t": "**Cursors Tab-Vorschläge sind am schwersten zu ersetzen, und der Hauptnachteil ist eine Rechnung, die über die Monatsgebühr hinauswachsen kann.**"
+    },
+    "alt:cursor:orig.rev.good[0]": {
+      "h": "3dc624770b68",
+      "t": "**Tab errät, wohin Sie unterwegs sind.** Ein Nutzer beschreibt, wie Tab Namen über Dateien hinweg ergänzt und Python-Importe mit einem Tippen auf Tab hinzufügt. Manche, die den Wechsel versucht haben, haben ihn vermisst."
+    },
+    "alt:cursor:orig.rev.good[1]": {
+      "h": "522c9fdaad1f",
+      "t": "**Sie können eine schlechte KI-Bearbeitung rückgängig machen.** Die Cursor-Dokumentation sagt, dass vor jeder größeren Änderung ein Punkt gespeichert wird, zu dem Sie zurückkehren und es erneut versuchen können."
+    },
+    "alt:cursor:orig.rev.good[2]": {
+      "h": "21729826cdef",
+      "t": "**Sie können Ihr VS Code-Setup importieren.** Ein Klick übernimmt Einstellungen, Tastaturkürzel und Erweiterungen und ersetzt Ihre aktuelle Einrichtung. Manche Microsoft-Erweiterungen sind nicht verfügbar."
+    },
+    "alt:cursor:orig.rev.bad[0]": {
+      "h": "c94f30607456",
+      "t": "**Die Monatsgebühr ist vielleicht nur ein Teil der Rechnung.** Bei neuen Einzeltarifen kostet die Nutzung von Drittanbieter-Modellen im Cursor-Agenten extra und erfordert Premium ($30 pro Monat) oder höher."
+    },
+    "alt:cursor:orig.rev.bad[1]": {
+      "h": "d90c219bca80",
+      "t": "**Große Projekte können den Agenten ausbremsen.** Manche bauen damit ganze Funktionen. Andere verbringen ihre Zeit damit, hinterher aufzuräumen."
+    },
+    "alt:cursor:orig.rev.bad[2]": {
+      "h": "f3e6cdef15f2",
+      "t": "**An das Agenten-Fenster muss man sich gewöhnen.** Ein Entwickler dachte ans Aufgeben, als Cursor sich vom VS Code-Layout entfernte. Der Editor ist weiterhin neben dem Agenten-Fenster verfügbar."
+    },
+    "alt:cursor:orig.rev.q[0].text": {
+      "h": "90c96d883652",
+      "t": "Ich habe Zed ein paar Tage getestet und es geliebt, musste aber zu Cursor zurückwechseln, weil ich von Cursor Tab abhängig geworden bin."
+    },
+    "alt:cursor:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:cursor:orig.rev.q[1].text": {
+      "h": "4c1d975ab2a2",
+      "t": "… besonders die Inline-Autocomplete ist wie Gedankenlesen und macht die Arbeit VIEL schneller."
+    },
+    "alt:cursor:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:cursor:orig.rev.q[2].text": {
+      "h": "a30910358c0b",
+      "t": "Ich nutze Cursor seit einem Jahr und kämpfe damit, den Agenten zu kompetenten Änderungen in einer mittelgroßen Codebasis zu bringen."
+    },
+    "alt:cursor:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:cursor:orig.rev.link": {
+      "h": "664c7467ca0c",
+      "t": "Cursor besuchen"
+    },
+    "alt:cursor:orig.rev.qa[0].q": {
+      "h": "56a190088fdd",
+      "t": "Was hat sich geändert, als Cursor zu Grok Build wurde?"
+    },
+    "alt:cursor:orig.rev.qa[0].a": {
+      "h": "8b79d1c2a240",
+      "t": "**Nicht viel, laut den Machern.** SpaceX hat Cursor im August 2026 gekauft, und am November 30 wurde daraus Grok Build. Die Macher sagen, die Kern-App funktioniert wie zuvor. Wir nennen sie hier Cursor, weil die meisten Menschen diesen Namen kennen."
+    },
+    "alt:cursor:orig.rev.qa[0].sources[0]": {
+      "h": "9b74160c4e98",
+      "t": "Die Ankündigung der Macher"
+    },
+    "alt:cursor:orig.rev.qa[1].q": {
+      "h": "6e46ff664d84",
+      "t": "Was kostet Cursor wirklich?"
+    },
+    "alt:cursor:orig.rev.qa[1].a": {
+      "h": "42b54f895fe7",
+      "t": "**Mehr als der Tarifpreis, wenn Sie Modelle anderer Unternehmen möchten.** Bei neuen Einzeltarifen bieten Free und Plus dem Cursor-Agenten nur die eigenen Modelle von Grok Build. Claude, GPT und andere Drittanbieter-Modelle beginnen mit dem monatlichen Premium-Tarif von $30 und verbrauchen vorausbezahltes Guthaben zu den API-Preisen des Anbieters. Ältere Cursor-Tarife behalten ihre Bedingungen."
+    },
+    "alt:cursor:orig.rev.qa[1].sources[0]": {
+      "h": "2591c0761872",
+      "t": "Cursors Modelle und Preise"
+    },
+    "alt:cursor:orig.rev.qa[1].sources[1]": {
+      "h": "390a185e83bb",
+      "t": "Grok Build-Preise"
+    },
+    "alt:cursor:orig.rev.qa[2].q": {
+      "h": "cbb7310f28e4",
+      "t": "Wie gut passen Editor und Agenten zusammen?"
+    },
+    "alt:cursor:orig.rev.qa[2].a": {
+      "h": "047246a0cafb",
+      "t": "**Gut, wenn Sie mit zwei Fenstern zufrieden sind.** Cursors Anleitung beschreibt ein separates Agenten-Fenster, und ein Entwickler hält es am selben Projekt neben dem Editor offen und wechselt zwischen beiden. Wenn Sie den Code meist selbst schreiben, sieht der Editor weiterhin sehr wie VS Code aus."
+    },
+    "alt:cursor:orig.rev.qa[2].sources[0]": {
+      "h": "615477fbd00c",
+      "t": "Cursors Agenten-Fenster"
+    },
+    "alt:cursor:orig.rev.qa[2].sources[1]": {
+      "h": "c5ca2c254bba",
+      "t": "Beide Fenster nutzen"
+    },
+    "alt:cursor:orig.rev.qa[2].sources[2]": {
+      "h": "8dea8fb98e17",
+      "t": "Das VS Code-Layout vermissen"
+    },
+    "alt:cursor:app:code-server.intro": {
+      "h": "d3231958f239",
+      "t": "**VS Code (OSS) teilt Cursors VS Code-Wurzeln.** In der Agent-Native-Version können Sie mit Mods das Layout ändern oder Ihre Tabs an den Rand verschieben."
+    },
+    "alt:cursor:app:code-server.rev.intro": {
+      "h": "ce37e8bac4f4",
+      "t": "**VS Code (OSS) ist der einfachste Wechsel für Ihre Hände und Ihre Erweiterungen, aber rechnen Sie damit, Ihre eigenen KI-Tools hinzuzufügen, statt Cursors zu erwarten.**"
+    },
+    "alt:cursor:app:code-server.rev.good[0]": {
+      "h": "05a5d296bcb5",
+      "t": "**Der Erweiterungskatalog ist vertraut.** Cursor und code-server nutzen beide Open VSX. Suchen Sie Ihre Erweiterungen also zuerst dort. Prüfen Sie vor dem Wechsel, ob sie in VS Code (OSS) funktionieren."
+    },
+    "alt:cursor:app:code-server.rev.good[1]": {
+      "h": "f2fe1228b532",
+      "t": "**Sie können Ihren eigenen KI-Account für Vorschläge mitbringen** über die kostenlose Twinny-Erweiterung."
+    },
+    "alt:cursor:app:code-server.rev.good[2]": {
+      "h": "7091ea269cad",
+      "t": "**Sie können von einem Tablet aus arbeiten, wenn Sie code-server selbst hosten.** Ein Entwickler nutzte ein iPad mit Tastatur auf einer langen Busfahrt."
+    },
+    "alt:cursor:app:code-server.rev.bad[0]": {
+      "h": "c0bf775158c0",
+      "t": "**Für den Remote-Zugriff ist Einrichtung nötig.** Wenn Sie code-server selbst hosten, müssen Sie diesen Computer eingeschaltet halten und steuern, wer sich verbinden kann."
+    },
+    "alt:cursor:app:code-server.rev.bad[1]": {
+      "h": "10eebb928be4",
+      "t": "**Cursors eigene Erweiterungen bleiben zurück.** Cursor liefert Ersatz für manche Microsoft-Tools, und die kommen nicht mit."
+    },
+    "alt:cursor:app:code-server.rev.bad[2]": {
+      "h": "24cdcf774c58",
+      "t": "**iPads können eigenwillig sein.** Safari pausiert den Tab vielleicht, wenn Sie Apps wechseln, und dann verlieren Sie Ihre Verbindung."
+    },
+    "alt:cursor:app:code-server.rev.q[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "Wenn Sie den Computer in die Cloud auslagern und nichts grafisch Anspruchsvolles tun müssen, macht das den Alltag auf einem zu schwachen Tablet sehr einfach."
+    },
+    "alt:cursor:app:code-server.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:cursor:app:code-server.rev.q[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "Ich nutze es viel auf meinem Boox-Tablet mit einer Bluetooth-Tastatur, und es funktioniert großartig."
+    },
+    "alt:cursor:app:code-server.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:cursor:app:code-server.rev.q[2].text": {
+      "h": "ad1c001b96d5",
+      "t": "Wenn Sie also vom Editor zu einer Webseite wechseln, wird Ihr Editor oft angehalten, muss sich beim Zurückwechseln aktualisieren, und Sie verlieren die SSH-Verbindung, den Debugger oder was sonst noch läuft."
+    },
+    "alt:cursor:app:code-server.rev.q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:cursor:app:code-server.rev.qa[0].q": {
+      "h": "3b1c2d03a00a",
+      "t": "Welche KI-Hilfe erhalten Sie in VS Code (OSS)?"
+    },
+    "alt:cursor:app:code-server.rev.qa[0].a": {
+      "h": "9484e49c5b62",
+      "t": "**Weniger als in Cursor, und Sie stellen sie selbst zusammen.** Wir konnten nicht bestätigen, ob die Version, die Get installiert, Copilot enthält. Prüfen Sie das vor dem Wechsel, wenn Sie darauf angewiesen sind. Die kostenlose Twinny-Erweiterung nimmt einen Mistral-, DeepSeek- oder OpenRouter-Schlüssel für Vorschläge beim Tippen, wobei diese Anbieter die Nutzung berechnen können."
+    },
+    "alt:cursor:app:code-server.rev.qa[0].sources[0]": {
+      "h": "8dffc492e80f",
+      "t": "Die Agent-Native-Version"
+    },
+    "alt:cursor:app:code-server.rev.qa[0].sources[1]": {
+      "h": "4d40ef5bd31b",
+      "t": "Twinnys unterstützte Anbieter"
+    },
+    "alt:cursor:app:code-server.rev.qa[1].q": {
+      "h": "b283461a65b9",
+      "t": "Lohnt sich das Selbsthosten?"
+    },
+    "alt:cursor:app:code-server.rev.qa[1].a": {
+      "h": "11f9f706bf7a",
+      "t": "**Ja, wenn Sie von einem Tablet oder jedem Browser aus programmieren möchten, während die Arbeit auf einer anderen Maschine läuft.** Der Haken ist die Sicherheit, denn jeder, der sich anmeldet, kann Befehle auf dem Host ausführen. Die Einrichtungsanleitung empfiehlt, den Server privat zu halten und sich über SSH zu verbinden oder HTTPS mit einem Passwort zu nutzen."
+    },
+    "alt:cursor:app:code-server.rev.qa[1].sources[0]": {
+      "h": "0ddaa0a6a17b",
+      "t": "Einrichtungsanleitung für code-server"
+    },
+    "alt:cursor:app:code-server.rev.qa[2].q": {
+      "h": "c8dd31e0aa1b",
+      "t": "Kann es als normale Desktop-App laufen?"
+    },
+    "alt:cursor:app:code-server.rev.qa[2].a": {
+      "h": "0c8373b972c3",
+      "t": "**Nicht die Version in Apps & Mods, die sich in Agent-Native öffnet.** Wenn Sie den offenen Kern von VS Code in einem eigenen Fenster möchten, tut VSCodium das."
+    },
+    "alt:cursor:app:code-server.rev.qa[2].sources[0]": {
+      "h": "56d02bcd0129",
+      "t": "VSCodium"
+    },
+    "alt:cursor:app:zed.intro": {
+      "h": "0dea1d42a59c",
+      "t": "**Zed ist ein Open-Source-Desktop-Editor** mit Live-Zusammenarbeit und einer Auswahl an Coding-Agenten."
+    },
+    "alt:cursor:app:zed.slides[0].alt": {
+      "h": "920b0c628e72",
+      "t": "Zed mit offenem Projekt."
+    },
+    "alt:cursor:app:zed.slides[1].alt": {
+      "h": "947f92e90511",
+      "t": "Eine TypeScript-Datei über einen Hafen in Zed geöffnet, mit den Projektdateien rechts. Ein kurzer Satz wird am Ende von Zeile zwei getippt und dann rückgängig gemacht."
+    },
+    "alt:cursor:app:zed.slides[1].caption": {
+      "h": "a913007757bb",
+      "t": "Das Hafenprojekt ist erfunden."
+    },
+    "alt:cursor:app:zed.slides[1].clip.alt": {
+      "h": "947f92e90511",
+      "t": "Eine TypeScript-Datei über einen Hafen in Zed geöffnet, mit den Projektdateien rechts. Ein kurzer Satz wird am Ende von Zeile zwei getippt und dann rückgängig gemacht."
+    },
+    "alt:cursor:app:zed.slides[1].clip.caption": {
+      "h": "a913007757bb",
+      "t": "Das Hafenprojekt ist erfunden."
+    },
+    "alt:cursor:app:zed.slides[2].alt": {
+      "h": "5b851b84de2d",
+      "t": "Zed mit mehreren Agenten, einem Chat und einer Code-Datei."
+    },
+    "alt:cursor:app:zed.slides[3].alt": {
+      "h": "99a6a61d621d",
+      "t": "Änderungen in Zed prüfen."
+    },
+    "alt:cursor:app:zed.slides[4].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Ein Merge-Konflikt in Zed."
+    },
+    "alt:cursor:app:zed.rev.intro": {
+      "h": "e2059b005806",
+      "t": "**Zed ist die bessere Wahl, wenn Sie bereits für Claude Code oder Codex bezahlen und einen schnellen Editor darum möchten. Wenn Sie sich aber auf Cursors Tab verlassen, werden Sie ihn vielleicht vermissen.**"
+    },
+    "alt:cursor:app:zed.rev.good[0]": {
+      "h": "7d97d6da6575",
+      "t": "**Die Leute loben, wie schnell es sich anfühlt.** Eine Person, die gewechselt ist, sagt, es ruckelt nicht und frisst nicht den ganzen Speicher."
+    },
+    "alt:cursor:app:zed.rev.good[1]": {
+      "h": "7bdd163891ca",
+      "t": "**Ihr Lieblingsagent kann einziehen.** Die Zed-Dokumentation sagt, dass Claude Code, Codex und sogar Cursors eigener Agent in seinem Panel laufen, und Sie melden sich bei jedem mit Ihrem eigenen Account an."
+    },
+    "alt:cursor:app:zed.rev.good[2]": {
+      "h": "fca1c8bab4ec",
+      "t": "**Sie können es ganz ohne KI nutzen.** Eine Einstellung blendet alles davon aus, und übrig bleibt ein übersichtlicher Code-Editor."
+    },
+    "alt:cursor:app:zed.rev.bad[0]": {
+      "h": "6abe91f4a818",
+      "t": "**Cursor Tab bleibt in Cursor.** Zed schlägt auch Bearbeitungen vor, aber ein Entwickler kehrte zu Cursor zurück wegen der Art, wie Tab eine Änderung über Dateien hinweg aufgreift."
+    },
+    "alt:cursor:app:zed.rev.bad[1]": {
+      "h": "c775e80fc459",
+      "t": "**Zed liefert keine Cloud-Maschine.** Seine Anleitung beschreibt, Agenten auf Ihrem Computer oder einem verbundenen zu betreiben. Cursors Cloud-Agenten arbeiten weiter, nachdem Sie Ihren Laptop schließen. Bei neuen Einzeltarifen beginnen sie bei $30 pro Monat mit Premium."
+    },
+    "alt:cursor:app:zed.rev.bad[2]": {
+      "h": "4bd221659856",
+      "t": "**Erweiterungen, die ein Panel hinzufügen, haben in Zed keinen Platz.** Seine eigenen Erweiterungen können keins hinzufügen, sodass ein Datenbankbrowser oder eine Live-Vorschau nicht mitkommt."
+    },
+    "alt:cursor:app:zed.rev.q[0].text": {
+      "h": "fa0da8e95f5c",
+      "t": "… die Art, wie Agent und Editor integriert sind, fühlt sich immer noch etwas dürftig an, und Tab-Vervollständigung ist für mich das Wichtigste."
+    },
+    "alt:cursor:app:zed.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:cursor:app:zed.rev.q[1].text": {
+      "h": "043c1b6fb147",
+      "t": "Ich bin vor etwa drei Monaten zu Zed gewechselt und, ehrlich gesagt, ich liebe es. Es funktioniert einfach, es ruckelt nicht, und es frisst nicht mein ganzes RAM."
+    },
+    "alt:cursor:app:zed.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:cursor:app:zed.rev.q[2].text": {
+      "h": "46fa95d26b3e",
+      "t": "Ich bin von VSCode zu Zed gewechselt und habe auf die Schaltfläche KI deaktivieren geklickt, so verdammt schnell. Glückseligkeit."
+    },
+    "alt:cursor:app:zed.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:cursor:app:zed.rev.qa[0].q": {
+      "h": "eaa60a6215b7",
+      "t": "Wie schwer ist der Umstieg von Cursor zu Zed?"
+    },
+    "alt:cursor:app:zed.rev.qa[0].a": {
+      "h": "639218be862a",
+      "t": "**Ihre Gewohnheiten wechseln leichter als Ihre Einrichtung.** Zed hat einen eingebauten Satz Cursor-Tastaturkürzel: Öffnen Sie die Command Palette, führen Sie zed: toggle base keymap selector aus und wählen Sie Cursor. Ihre VS Code-Erweiterungen kommen nicht mit. Bauen Sie also nach, was Sie können, aus Zeds eigenem Katalog an Sprachen und Designs."
+    },
+    "alt:cursor:app:zed.rev.qa[0].sources[0]": {
+      "h": "a41d989e383b",
+      "t": "Zed zu Tastaturkürzeln"
+    },
+    "alt:cursor:app:zed.rev.qa[1].q": {
+      "h": "a00a53f01a02",
+      "t": "Können Sie den KI-Tarif nutzen, den Sie bereits bezahlen?"
+    },
+    "alt:cursor:app:zed.rev.qa[1].a": {
+      "h": "4ad11ba940c7",
+      "t": "**Ja, und das ist einer der besten Gründe, Zed zu testen.** ChatGPT Plus und Pro funktionieren mit Zeds eigenem Agenten. Für einen Claude-Tarif führen Sie Claude Code in Zed aus und melden sich dort an."
+    },
+    "alt:cursor:app:zed.rev.qa[1].sources[0]": {
+      "h": "cc4197ba05ca",
+      "t": "Zed zur Nutzung eines vorhandenen Tarifs"
+    },
+    "alt:cursor:app:zed.rev.qa[1].sources[1]": {
+      "h": "28929dffefd8",
+      "t": "Zed zu externen Agenten"
+    },
+    "alt:cursor:app:zed.rev.qa[2].q": {
+      "h": "8215658dad44",
+      "t": "Können Zeds Vorschläge Cursor Tab ersetzen?"
+    },
+    "alt:cursor:app:zed.rev.qa[2].a": {
+      "h": "893a5cd2b882",
+      "t": "**Mehrere Leute, die beides getestet haben, sagen Nein.** Zed listet seine eigenen unbegrenzten Vorhersagen im Pro-Tarif für $10 auf, und im kostenlosen Tarif können Sie einen anderen Anbieter wie GitHub Copilot verbinden oder ein lokales Modell nutzen."
+    },
+    "alt:cursor:app:zed.rev.qa[2].sources[0]": {
+      "h": "dee778ae85b4",
+      "t": "Zeds Tarife"
+    },
+    "alt:cursor:app:zed.rev.qa[2].sources[1]": {
+      "h": "7adc446c98c5",
+      "t": "Zed zu Vorschlägen"
+    },
+    "alt:cursor:compat.heading": {
+      "h": "83c2241a5048",
+      "t": "Können Sie Ihre Einrichtung und Erweiterungen mitnehmen?"
+    },
+    "alt:cursor:compat.body": {
+      "h": "76afd7bc4e2c",
+      "t": "**Cursor Tab und Cloud-Agenten bleiben in Cursor.** Keines davon wechselt in die anderen Editoren."
+    },
+    "alt:cursor:compat.evidence": {
+      "h": "a41d989e383b",
+      "t": "Zed zu Tastaturkürzeln"
+    },
+    "alt:cursor:compat.table.takeaway": {
+      "h": "08623f01f6b4",
+      "t": "Prüfen Sie Erweiterungen zuerst in Open VSX und behalten Sie den alten Editor, bis Ihre Tools übereinstimmen."
+    },
+    "alt:cursor:compat.table.caption": {
+      "h": "ae921d6f28a4",
+      "t": "Diese Editoren arbeiten direkt an Ihren Quelldateien. Ein Editorprojekt muss also nicht konvertiert werden."
+    },
+    "alt:cursor:compat.table.col[0]": {
+      "h": "48a16bc542dd",
+      "t": "Einstellungen und Kürzel"
+    },
+    "alt:cursor:compat.table.col[1]": {
+      "h": "fe3436af86b4",
+      "t": "Erweiterungen"
+    },
+    "alt:cursor:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "alt:cursor:compat.table.row[0].c[0]": {
+      "h": "da27ef154ec9",
+      "t": "Cursor-Kürzel erneut einstellen"
+    },
+    "alt:cursor:compat.table.row[0].c[1]": {
+      "h": "69b7871182a2",
+      "t": "Gemeinsamer Open VSX-Katalog"
+    },
+    "alt:cursor:compat.table.row[0].c[2]": {
+      "h": "1befbdbada98",
+      "t": "Installieren Sie Ihre Erweiterungen erneut aus Open VSX. Cursors eigener Ersatz für manche Microsoft-Tools bleibt zurück."
+    },
+    "alt:cursor:compat.table.row[1].c[0]": {
+      "h": "53aeffeae3ba",
+      "t": "Cursor-Kürzel eingebaut"
+    },
+    "alt:cursor:compat.table.row[1].c[1]": {
+      "h": "4879c703316c",
+      "t": "VS Code-Erweiterungen laufen nicht"
+    },
+    "alt:cursor:compat.table.row[1].c[2]": {
+      "h": "361ae7465fb0",
+      "t": "Zeds Katalog ist sein eigener, und Erweiterungen können keine eigenen Panels hinzufügen. Manche VS Code-Erweiterungen lassen sich dafür also gar nicht nachbauen."
+    },
+    "orig:cursor:plans": {
+      "h": "40f902672f8b",
+      "t": "Cursor hat einen kostenlosen Tarif mit Limits. Bei neuen Einzeltarifen beginnen Cloud-Agenten bei $30 pro Monat mit Premium. Drittanbieter-Modelle im Cursor-Agenten kosten extra. Geprüft im Dezember 2026."
+    },
+    "orig:cursor:guideLink": {
+      "h": "eb9c4c28917c",
+      "t": "Cursor-Alternativen vergleichen"
+    },
+    "orig:cursor:slides[0].alt": {
+      "h": "22c6bc7eccec",
+      "t": "Cursor mit einer Liste von Agenten, einem Chat und den geänderten Dateien."
+    },
+    "orig:cursor:slides[1].alt": {
+      "h": "a79ec9e507c6",
+      "t": "Eine geöffnete Code-Datei in Cursor."
+    },
+    "orig:cursor:slides[2].alt": {
+      "h": "55b2fc7d50cb",
+      "t": "Änderungen eines Agenten in Cursor prüfen."
+    },
+    "orig:cursor:ch[0].fit": {
+      "h": "57478d024f27",
+      "t": "wenn Sie hauptsächlich den Agenten möchten, in einer Desktop-App oder Ihrem Terminal"
+    },
+    "orig:cursor:st:agents.heading": {
+      "h": "279b44d2ab4b",
+      "t": "Agenten"
+    },
+    "orig:cursor:st:agents.body": {
+      "h": "5f1ef74ed1e7",
+      "t": "Cursor bringt Ihre Agenten, den Chat und die Änderungen in einem Fenster zusammen. Zed hält seine Agenten und Ihren Code gemeinsam offen."
+    },
+    "orig:cursor:st:agents.img[0].alt": {
+      "h": "da49ed6e773f",
+      "t": "Agenten in Cursor."
+    },
+    "orig:cursor:st:agents.img[1].alt": {
+      "h": "62009340a0ed",
+      "t": "Agenten in Zed."
+    },
+    "orig:cursor:st:agents.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
+    },
+    "orig:cursor:st:agents.credit[1]": {
+      "h": "a90e4dc68558",
+      "t": "Zed"
+    },
+    "orig:cursor:st:reviewing-changes.heading": {
+      "h": "5c07a12954c0",
+      "t": "Änderungen prüfen"
+    },
+    "orig:cursor:st:reviewing-changes.body": {
+      "h": "62ba3e02fb96",
+      "t": "Cursor listet Änderungen unter der Commit-Schaltfläche. Zed stapelt Änderungen an der README und der TypeScript-Datei in einer scrollbaren Ansicht."
+    },
+    "orig:cursor:st:reviewing-changes.img[0].alt": {
+      "h": "6e38d4647aec",
+      "t": "Änderungen in Cursor prüfen."
+    },
+    "orig:cursor:st:reviewing-changes.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "Änderungen in Zed prüfen."
+    },
+    "orig:cursor:st:reviewing-changes.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
+    },
+    "orig:cursor:st:writing-code.heading": {
+      "h": "b11d78ed4924",
+      "t": "Code schreiben"
+    },
+    "orig:cursor:st:writing-code.body": {
+      "h": "a08e3e5c9c48",
+      "t": "Cursors Editor sieht VS Code sehr ähnlich, mit weniger drumherum."
+    },
+    "orig:cursor:st:writing-code.img[0].alt": {
+      "h": "736fa70a0be3",
+      "t": "Eine Code-Datei in Cursor."
+    },
+    "orig:cursor:st:writing-code.img[1].alt": {
+      "h": "de2f5eb929c4",
+      "t": "Eine Code-Datei in Zed."
+    },
+    "orig:cursor:st:writing-code.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
+    },
+    "cmp:cursor:gridIntro": {
+      "h": "44c80848e80e",
+      "t": "**Cursor lässt Sie einen Teil einer Seite anklicken und seinen Agenten um eine Änderung bitten.** Seine Tab-Vorschläge sind ein Grund, warum manche bleiben. **Zed lässt Sie einen Agenten wählen**, tut aber weniger für Notebooks und Tests. Für VS Code (OSS) installiert Get code-server 4.150.0 in Agent-Native. Wir konnten nicht bestätigen, ob Copilot enthalten ist."
+    },
+    "cmp:cursor:takeaway": {
+      "h": "4369f4935b2e",
+      "t": "Wenn Cursors Rechnung weiter wächst oder Sie ohnehin meist Claude Code oder Codex nutzen, **probieren Sie zuerst Zed**. Sie behalten die Agenten und bekommen einen kostenlosen Open-Source-Editor darum herum. Für ein vertrautes Layout **probieren Sie VS Code (OSS)** und prüfen Sie Ihre Erweiterungen vor dem Wechsel. Wenn Sie Tab alle paar Minuten vermissen würden, **bleiben Sie bei Cursor**.\n\n**Wünschen Sie sich hauptsächlich den Agenten?** Sie brauchen vielleicht keinen anderen Editor. OpenCode ist ein kostenloser Open-Source-Coding-Agent, der als Desktop-App oder in Ihrem Terminal läuft und mit Modellen vieler Unternehmen arbeitet.\n\nSie müssen sich nicht am ersten Tag entscheiden. Alle können dasselbe Projekt öffnen. **Probieren Sie also eines eine Woche lang**, bevor Sie etwas kündigen."
+    },
+    "cmp:cursor:method": {
+      "h": "89bddec69b4e",
+      "t": "Für VS Code (OSS) haben wir die Agent-Native-Version verglichen, die code-server 4.150.0 ausführt. Wir haben die Bewertungen für Funktionen und Gesamt für VS Code (OSS) zurückgezogen, weil wir in der Version, die Get installiert, nicht genug Funktionen verifizieren konnten. Als unbekannt markierte Funktionen können trotzdem funktionieren. Cursors Cloud-Agenten zählen einen halben Punkt, weil sie einen teureren Tarif erfordern.\n\nFunktionen stammen aus der Dokumentation, dem Quellcode und den Erweiterungsseiten jedes Produkts. Alle drei werden an denselben 36 Funktionen gemessen, darunter solche, nach denen Menschen in ihren Kommentaren fragen. Ein Editor bekommt einen vollen Punkt für jede vorhandene Funktion, auch wenn eine kostenlose Erweiterung sie hinzufügt, und einen halben Punkt für teilweisen Support.\n\nCursors Bilder stammen von seiner Website. Das Bild der parallelen Agenten in Zed stammt von Zeds Website. Die übrigen Zed-Bilder haben wir aufgenommen. Das Bild von VS Code (OSS) stammt aus der Auflistung der Mod Vertical Tabs. Wir haben die Open VSX-Auflistungen für VS Code (OSS) geprüft.\n\nEntwicklung verfolgt Monate mit einer datierten öffentlichen Veröffentlichung von Dezember 2025 bis November 2026. Wir haben Cursors Changelog und die öffentlichen Veröffentlichungen von VS Code (OSS) und Zed geprüft. Die Diagramme zeigen Änderungen am Code, die nicht bewertet werden.\n\nNutzer-Feedback stammt von Menschen, die ihre eigene Nutzung in öffentlichen Beiträgen und Kommentaren beschreiben. Positive Meldungen zählen voll und gemischte als halb. Ein Editor braucht insgesamt mindestens 40 Meldungen für eine Bewertung.\n\nClaude hat diesen Leitfaden entworfen, GPT hat ihn bearbeitet, und Gemini und Muse haben geholfen, die Nutzermeldungen zu sortieren. Ihre Hersteller Anthropic, OpenAI, Google und Meta stellen alle Coding-Agenten her, die mit Cursor konkurrieren."
+    },
+    "cmp:cursor:row:ai.note": {
+      "h": "0dd742a5a870",
+      "t": "Cursor und Zed haben Agenten, die Ihr Projekt lesen und mehrere Dateien bearbeiten können. Wir konnten nicht bestätigen, ob die Agent-Native-Version von VS Code (OSS) Copilot enthält."
+    },
+    "cmp:cursor:row:predictions.note": {
+      "h": "4627c08e200d",
+      "t": "Cursor Tab errät Ihre nächste Bearbeitung, auch in einer anderen Datei. Zed lässt Sie den Anbieter wählen."
+    },
+    "cmp:cursor:row:review-ai.note": {
+      "h": "49eb99c1ece0",
+      "t": "Cursor und Zed lassen Sie eine Änderung eines Agenten behalten und den Rest verwerfen."
+    },
+    "cmp:cursor:row:terminal.note": {
+      "h": "d6636d37a356",
+      "t": "Alle drei Editoren haben ein Terminal. In VS Code (OSS) laufen Befehle auf dem Computer, der den Editor hostet."
+    },
+    "cmp:cursor:row:git.note": {
+      "h": "285514f6665e",
+      "t": "Sie können Änderungen prüfen und committen, ohne einen der drei zu verlassen."
+    },
+    "cmp:cursor:row:debugging.note": {
+      "h": "44958a7e710a",
+      "t": "Cursor und Zed haben Debugger. Open VSX listet den Python-Debugger, aber wir konnten Debugging in VS Code (OSS) nicht verifizieren."
+    },
+    "cmp:cursor:row:vscode-extensions.note": {
+      "h": "fd7a6599cf33",
+      "t": "Cursor und VS Code (OSS) beziehen die meisten beliebten Erweiterungen aus einem offenen Katalog namens Open VSX. Cursor erstellt auch eigene Versionen von manchen, die Microsoft für VS Code behält. Zed kann sie nicht ausführen."
+    },
+    "cmp:cursor:row:tests.note": {
+      "h": "b38c333f00c5",
+      "t": "In Cursor listet die kostenlose DotRush-Erweiterung Tests und Ergebnisse für C#. In Zed starten Sie einen Test neben seinem Code. Wir konnten nicht bestätigen, dass die Agent-Native-Version von VS Code (OSS) Tests ausführen und debuggen kann."
+    },
+    "cmp:cursor:row:multi-file.note": {
+      "h": "61104179af62",
+      "t": "Zed lässt Sie mehrere Dateien auf einmal bearbeiten, einschließlich Suchergebnisse. Cursors Dokumentation beschreibt dies nur für geänderte Dateien."
+    },
+    "cmp:cursor:row:refactoring.note": {
+      "h": "5ea55f27364f",
+      "t": "Cursor und Zed können ein Symbol im gesamten Projekt umbenennen oder einen Codeblock in eine Funktion verwandeln. Die Optionen hängen von der Sprache ab. In Cursor fügt Red Hats kostenlose Java-Erweiterung dies für Java hinzu."
+    },
+    "cmp:cursor:row:compare.note": {
+      "h": "b4575ee6e562",
+      "t": "Zed kann zwei Dateien vergleichen. In Cursor tut die kostenlose Partial Diff-Erweiterung dies."
+    },
+    "cmp:cursor:row:checkpoints.note": {
+      "h": "4628d7ad048c",
+      "t": "Cursor speichert vor jeder größeren Änderung einen Punkt, zu dem Sie zurückkehren können. Zed lässt Sie Bearbeitungen eines Agenten ablehnen, führt aber keine Liste gespeicherter Punkte."
+    },
+    "cmp:cursor:row:plan.note": {
+      "h": "ec6796ac3714",
+      "t": "Cursor schreibt einen Plan, den Sie bearbeiten können, und baut ihn dann, wenn Sie es sagen. In Zed bitten Sie im Ask-Modus um einen Plan und wechseln dann selbst den Modus."
+    },
+    "cmp:cursor:row:code-search.note": {
+      "h": "1eaa6593e96d",
+      "t": "In Cursor und Zed können Sie zum Code fragen, ohne auf eine Datei zu zeigen. Der Agent durchsucht das Projekt für Sie."
+    },
+    "cmp:cursor:row:extensions.note": {
+      "h": "7de3a0ff67b2",
+      "t": "Cursor und VS Code (OSS) nutzen Open VSX, das viel größer ist. Zed hat einen eigenen Katalog."
+    },
+    "cmp:cursor:row:panels.note": {
+      "h": "3b3024531c92",
+      "t": "Cursor-Erweiterungen können ein Panel hinzufügen, etwa einen Datenbankbrowser oder eine Live-Vorschau. Zeds Erweiterungen können keine Panels hinzufügen."
+    },
+    "cmp:cursor:row:shortcuts.note": {
+      "h": "82d0f85c2cc0",
+      "t": "Sie können die Tastaturkürzel in allen drei ändern. Wenn Sie code-server selbst hosten, fängt Ihr Browser vielleicht manche Kürzel ab. Die Installation als Web-App in Chrome gibt sie Ihnen zurück."
+    },
+    "cmp:cursor:row:models.note": {
+      "h": "a3a993f0d624",
+      "t": "Cursor Plus bietet eine Auswahl der eigenen Modelle von Grok Build. Bei neuen Einzeltarifen erfordern andere Anbieter im Cursor-Agenten Premium für $30 pro Monat plus Nutzung. Für Vorschläge in Cursor und VS Code (OSS) unterstützt die kostenlose Twinny-Erweiterung Mistral, DeepSeek und OpenRouter. Zed unterstützt auch mehrere Anbieter. Anbieter können die Nutzung berechnen."
+    },
+    "cmp:cursor:row:rules.note": {
+      "h": "02f1bc3c6933",
+      "t": "Cursor und Zed können Projektanweisungen befolgen, die Sie in einer AGENTS.md-Datei schreiben."
+    },
+    "cmp:cursor:row:mcp.note": {
+      "h": "747dd3eb4266",
+      "t": "Cursor und Zed unterstützen MCP, eine Möglichkeit, einem Agenten Zugriff auf Tools wie eine Datenbank oder einen Ticket-Tracker zu geben."
+    },
+    "cmp:cursor:row:agents.note": {
+      "h": "a537b335e698",
+      "t": "Cursor und Zed unterstützen Claude Code und Codex. Open VSX listet beide Erweiterungen, aber wir konnten sie in VS Code (OSS) nicht verifizieren."
+    },
+    "cmp:cursor:row:parallel.note": {
+      "h": "11c7bcdcd305",
+      "t": "Cursor und Zed können mehr als einen Agenten gleichzeitig ausführen."
+    },
+    "cmp:cursor:row:merge.note": {
+      "h": "93bcdaba7637",
+      "t": "In Cursor können Sie den Agenten bitten, einen Konflikt oder alle in einer Datei zu lösen. Seine Dokumentation erwähnt keine Nebeneinander-Ansicht. Zed lässt Sie eine Seite oder beide nehmen."
+    },
+    "cmp:cursor:row:notebooks.note": {
+      "h": "800f25fe1504",
+      "t": "Cursor öffnet Jupyter-Notebooks mit einer kostenlosen Erweiterung. Open VSX listet Jupyter, aber wir konnten nicht verifizieren, dass es in VS Code (OSS) funktioniert. Zed kann Zellen in einer normalen Datei ausführen, hat aber keinen vollständigen Notebook-Editor."
+    },
+    "cmp:cursor:row:web-requests.note": {
+      "h": "c38a231fd250",
+      "t": "Cursor hat die kostenlose httpYac-Erweiterung. Open VSX listet sie auch, aber wir konnten sie in VS Code (OSS) nicht verifizieren. Zeds Kulala HTTP-Erweiterung braucht ein separates Tool."
+    },
+    "cmp:cursor:row:containers.note": {
+      "h": "c40a0533ceaf",
+      "t": "Cursor kann ein Projekt in seinem eigenen Container öffnen. Zed kann das auch, aber die Funktion ist noch in Entwicklung, und Sie starten den Container nach Änderungen an seinen Einstellungen selbst neu. Mit VS Code (OSS) richten Sie den Container zuerst ein und führen den Editor darin aus."
+    },
+    "cmp:cursor:row:ports.note": {
+      "h": "f57a55afbd8b",
+      "t": "In VS Code (OSS) und Zed können Sie eine Website öffnen, die auf einer anderen Maschine läuft. In Zed listen Sie die Ports in Ihren Einstellungen auf, bevor Sie sich verbinden. Cursors Dokumentation behandelt dies für seine kostenpflichtigen Cloud-Agenten, erwähnt es aber nicht für andere Remote-Projekte."
+    },
+    "cmp:cursor:row:remote.note": {
+      "h": "6a2d80d6853b",
+      "t": "Cursor und Zed können ein Projekt auf einer anderen Maschine aus der Desktop-App öffnen. VS Code (OSS) läuft auf dieser Maschine, und Sie verbinden sich mit einem Browser."
+    },
+    "cmp:cursor:row:collab.note": {
+      "h": "7c998cf2b512",
+      "t": "Zed hat Live-Zusammenarbeit eingebaut. Cursor bietet Open Collaboration Tools an, deren öffentlicher Server für Open-Source-Projekte und Testläufe ist. Die Anleitung von Coder erklärt, wie Sie CodeTogether in code-server einrichten. Kostenlose Sitzungen dauern bis zu einer Stunde."
+    },
+    "cmp:cursor:row:cloud-agents.note": {
+      "h": "1674a0d66bf7",
+      "t": "Cursors neue Tarife Free und Plus schließen Cloud-Agenten aus. Zeds Agenten laufen auf Ihrem Computer oder einer Maschine, die Sie verbinden. Wir konnten nicht bestätigen, dass die Agent-Native-Version von VS Code (OSS) Cloud-Agenten unterstützt."
+    },
+    "cmp:cursor:row:design-mode.note": {
+      "h": "2ef9999c9005",
+      "t": "In Cursor können Sie Ihre Website öffnen, den zu ändernden Teil anklicken und die Änderung beschreiben. In Zed beschreiben Sie sie in Worten oder fügen einen Screenshot ein."
+    },
+    "cmp:cursor:row:vim.note": {
+      "h": "0909bf577c97",
+      "t": "Zed hat den Vim-Modus eingebaut. Cursor hat eine kostenlose Erweiterung. Open VSX listet Vim, aber wir konnten ihn in VS Code (OSS) nicht verifizieren."
+    },
+    "cmp:cursor:row:own-keys.note": {
+      "h": "07f176df3177",
+      "t": "Für Vorschläge in Cursor und VS Code (OSS) nimmt die kostenlose Twinny-Erweiterung (4.3.28) Mistral-, DeepSeek- oder OpenRouter-Schlüssel an. Bei neuen Einzeltarifen erfordert die Nutzung Ihres Schlüssels im eigenen Chat von Cursor Premium. Zed nimmt auch Schlüssel für Vorschläge an. Der Anbieter kann die Nutzung berechnen."
+    },
+    "cmp:cursor:row:local-models.note": {
+      "h": "5a6eeba64200",
+      "t": "Zed tut dies selbst, durch ein Tool wie Ollama. In Cursor und VS Code (OSS) tut dies eine kostenlose Erweiterung namens Cline. Für VS Code (OSS) bedeutet das den Computer, der ihn hostet. Cursors eigener Agent kann das nicht."
+    },
+    "cmp:cursor:row:ai-off.note": {
+      "h": "0b930ff462f7",
+      "t": "Zed hat eine Einstellung, um seine KI-Tools auszublenden. Cursor lässt Sie Tab-Vorschläge ausschalten, hat aber keinen einzigen Schalter für alles."
+    },
+    "cmp:cursor:row:browser.note": {
+      "h": "995dfae8cfa0",
+      "t": "Sie können code-server selbst hosten, um VS Code (OSS) in einem Browser zu nutzen. Cursors Website lässt Sie Agenten starten und ihre Arbeit von jedem Gerät prüfen, aber der Editor selbst ist eine Desktop-App. Zed auch."
+    },
+    "cmp:cursor:row:open-source.note": {
+      "h": "ce42faca9cc6",
+      "t": "Cursor baut auf dem offenen Kern von VS Code auf, aber sein eigener Code ist geschlossen. Der vollständige Quellcode von VS Code (OSS) und Zed ist öffentlich, und Sie können ihn ändern."
+    },
+    "cmp:cursor:fb[0].love": {
+      "h": "e68ac18209ee",
+      "t": "**Die Tab-Vorschläge** und KI im Editor statt in einem separaten Chatfenster."
+    },
+    "cmp:cursor:fb[0].miss": {
+      "h": "d0a871e87cba",
+      "t": "**Kosten, die sie vorhersagen können**, und ein Agent, der bei größeren Projekten verlässlicher ist."
+    },
+    "cmp:cursor:fb[0].q[0].text": {
+      "h": "4f9d3897df0d",
+      "t": "Cursors Tab-Vervollständigung ist einfach die nächste Stufe"
+    },
+    "cmp:cursor:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:cursor:fb[0].q[1].text": {
+      "h": "407378e39996",
+      "t": "Cursor gibt Ihnen die Möglichkeit, die Änderungen zu sehen und Änderungen mit einer leistungsstarken GUI zu bearbeiten"
+    },
+    "cmp:cursor:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:cursor:fb[0].q[2].text": {
+      "h": "ba1996c9486b",
+      "t": "es wird schnell teuer, wenn Sie die klügeren Modelle nutzen"
+    },
+    "cmp:cursor:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:cursor:fb[1].love": {
+      "h": "7bb3725216f0",
+      "t": "**Programmieren von einem Tablet oder jedem Browser aus**, wobei die eigentliche Arbeit auf einer anderen Maschine läuft."
+    },
+    "cmp:cursor:fb[1].miss": {
+      "h": "b844107d58af",
+      "t": "**Der vollständige Erweiterungskatalog von VS Code.** Manche verlieren auf einem Tablet auch Tastaturkürzel an den Browser oder werden getrennt."
+    },
+    "cmp:cursor:fb[1].q[0].text": {
+      "h": "93a3d369af09",
+      "t": "es macht den Alltag auf einem zu schwachen Tablet sehr einfach."
+    },
+    "cmp:cursor:fb[1].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:cursor:fb[1].q[1].text": {
+      "h": "fa19111c657b",
+      "t": "gibt mir eine richtige IDE im Browser."
+    },
+    "cmp:cursor:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:cursor:fb[1].q[2].text": {
+      "h": "30787c34c8c4",
+      "t": "iOS Safari hält Tabs im Hintergrund aggressiv an."
+    },
+    "cmp:cursor:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:cursor:fb[2].love": {
+      "h": "d91d2d248ab7",
+      "t": "**Die Geschwindigkeit** und der Vim-Modus, zusammen mit seinem eingebauten KI-Chat und der Bearbeitung."
+    },
+    "cmp:cursor:fb[2].miss": {
+      "h": "1f459a1fe7bc",
+      "t": "**VS Codes Erweiterungen und bessere Sprachunterstützung**, plus einfachere Wege, Änderungen zu prüfen. Sein KI-Agent bekommt gemischte Kritiken."
+    },
+    "cmp:cursor:fb[2].q[0].text": {
+      "h": "97bf9c94b3a3",
+      "t": "Es funktioniert einfach, es ruckelt nicht, und es frisst nicht mein ganzes RAM."
+    },
+    "cmp:cursor:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:cursor:fb[2].q[1].text": {
+      "h": "31a1326b385f",
+      "t": "Es ist super schnell, intuitiv zu bedienen und Open Source."
+    },
+    "cmp:cursor:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:cursor:fb[2].q[2].text": {
+      "h": "813b61598564",
+      "t": "die Art, wie Agent und Editor integriert sind, fühlt sich immer noch etwas dürftig an, und Tab-Vervollständigung ist für mich das Wichtigste."
+    },
+    "cmp:cursor:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "gr:alternatives/cursor:Cursor:Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "Diese Editoren arbeiten direkt an Ihren Quelldateien. Wir haben nicht bewertet, wie gut Projekte und Einstellungen übernommen werden. Erweiterungssupport zählt unter Funktionen."
+    },
+    "gr:alternatives/cursor:Cursor:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
+    },
+    "gr:alternatives/cursor:Cursor:Development.s": {
+      "h": "baf003860a22",
+      "t": "Wir haben Desktop-Veröffentlichungen in sieben Monaten verifiziert, darunter das Update im Januar mit Subagenten, konnten die anderen fünf Monate aber nicht bestätigen."
+    },
+    "gr:alternatives/cursor:Cursor:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Kein öffentlicher Nachweis"
+    },
+    "gr:alternatives/cursor:Cursor:Performance.s": {
+      "h": "a9f767e835fd",
+      "t": "Cursor heißt jetzt Grok Build. Wir konnten seine Bedingungen-Seite nicht öffnen und wissen daher nicht, ob wir Geschwindigkeitstests veröffentlichen dürfen."
+    },
+    "gr:alternatives/cursor:Cursor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Features.s": {
+      "h": "585f6e7e2cf3",
+      "t": "Wir konnten nicht bestätigen, ob die Version, die Get installiert, Copilot enthält oder Notebooks, Debugging und Tests unterstützt."
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "Noch nicht testbar"
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Overall.s": {
+      "h": "60e1b15656e9",
+      "t": "Wir konnten seine Funktionen nicht bewerten, und wir leiten keine Gesamtbewertung allein aus der Entwicklung ab."
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "Noch nicht testbar"
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "Diese Editoren arbeiten direkt an Ihren Quelldateien. Wir haben nicht bewertet, wie gut Projekte und Einstellungen übernommen werden. Erweiterungssupport zählt unter Funktionen."
+    },
+    "gr:alternatives/cursor:VS Code (OSS):Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
+    },
+    "gr:alternatives/cursor:Zed:Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "Diese Editoren arbeiten direkt an Ihren Quelldateien. Wir haben nicht bewertet, wie gut Projekte und Einstellungen übernommen werden. Erweiterungssupport zählt unter Funktionen."
+    },
+    "gr:alternatives/cursor:Zed:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
+    }
+  }
+}

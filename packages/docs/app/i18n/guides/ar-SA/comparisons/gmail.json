@@ -1,0 +1,508 @@
+{
+  "units": {
+    "alt:gmail:lead": {
+      "h": "1df9b26adf12",
+      "t": "يفرز Gmail العروض الترويجية وتحديثات الشبكات الاجتماعية في علامات تبويب. **هل يناسبك أكثر تطبيق مجاني على جهازك، أم صندوق وارد أهدأ في المتصفح؟**"
+    },
+    "alt:gmail:overview": {
+      "h": "f8bc3c964f5e",
+      "t": "Thunderbird هو تطبيق مجاني لسطح المكتب يتصل بحساب Gmail الخاص بك ويعمل دون اتصال ويجمع عدة حسابات معًا. وAgent-Native Mail هو خيار الويب الأخف، وما زال في مرحلة alpha. وإذا كنت تعتمد على تطبيقات Gmail على الهاتف، فلا يوجد سبب كبير للانتقال."
+    },
+    "alt:gmail:orig.intro": {
+      "h": "93ef853db50b",
+      "t": "Gmail هو بريد Google المجاني، مع تصفية للبريد المزعج وتصنيفات وفرز تلقائي مدمج."
+    },
+    "alt:gmail:orig.slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "رسم توضيحي من Google لنافذة إنشاء رسالة في Gmail أثناء كتابة رسالة"
+    },
+    "alt:gmail:orig.rev.intro": {
+      "h": "9bc72ef69c56",
+      "t": "يفرز Gmail البريد باستخدام التصنيفات وعلامات تبويب مثل Promotions وSocial. وبدلاً من حفظ البريد في مجلدات، فإنك تؤرشفه وتبحث عنه لاحقًا، وتبقي علامات التبويب بعض الضوضاء بعيدًا عن قائمتك الرئيسية."
+    },
+    "alt:gmail:orig.rev.good[0]": {
+      "h": "6c49ca681890",
+      "t": "**إنه جيد في التقاط البريد المزعج.** حتى الأشخاص الذين استخدموا العنوان نفسه لعشر سنوات أو عشرين سنة يقولون إن القليل جدًا من الرسائل غير المرغوب فيها يمر، رغم أن بعضهم يرى أنه تسرب إلى الداخل."
+    },
+    "alt:gmail:orig.rev.good[1]": {
+      "h": "75c7417c387d",
+      "t": "**يمكن أن تحمل الرسالة الواحدة عدة تصنيفات.** يمكن أن يظهر إيصال رحلة تحت Travel وTaxes معًا، ويمكن لمرشح أن يضيف هذه التصنيفات تلقائيًا عند وصول البريد."
+    },
+    "alt:gmail:orig.rev.good[2]": {
+      "h": "27cb47846554",
+      "t": "**يعمل قبل أن تعد أي شيء.** حسابك وعنوانك وبريدك في مكان واحد، على الويب وعلى هاتفك. والتطبيق الذي يتصل بـ Gmail ما زال يعتمد عليه."
+    },
+    "alt:gmail:orig.rev.bad[0]": {
+      "h": "a421b5a3aa3b",
+      "t": "**يمكن لبحث واسع أن يدفن الرسالة التي تريدها.** جرّب قصره على مرسل واحد باستخدام from: أو البحث فقط عن الرسائل ذات الملفات باستخدام has:attachment."
+    },
+    "alt:gmail:orig.rev.bad[1]": {
+      "h": "41013b73e23e",
+      "t": "**ربما لا تريد الذكاء الاصطناعي الخاص به.** إذا كان هذا هو كل ما يزعجك، فجرّب إيقافه في الإعدادات أولًا."
+    },
+    "alt:gmail:orig.rev.bad[2]": {
+      "h": "0052f1e703fd",
+      "t": "**الحساب الممتلئ يوقف بريدك.** يتشارك Gmail مساحة 15 GB مع Drive وPhotos. املأها بمقاطع فيديو من الإجازة ولن تتمكن من إرسال البريد أو استقباله حتى تفرغ مساحة أو تدفع."
+    },
+    "alt:gmail:orig.rev.q[0].text": {
+      "h": "d13d5543b4f9",
+      "t": "سيعيد أي بحث عن كلمة مفتاحية مئات الرسائل الإلكترونية غير ذات الصلة."
+    },
+    "alt:gmail:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:gmail:orig.rev.qa[0].q": {
+      "h": "b849edf0885c",
+      "t": "هل يمكنني إيقاف الذكاء الاصطناعي في Gmail؟"
+    },
+    "alt:gmail:orig.rev.qa[0].a": {
+      "h": "9166d3ac932e",
+      "t": "نعم، في الغالب. هناك إعدادان. يغطي خيار \"Smart features in Google Workspace\" ملخصات Gemini ومسوداته. ويغطي خيار \"Smart features in Gmail, Chat, and Meet\" ميزة Smart Compose، لكن إيقافه يزيل أيضًا علامات تبويب مثل Promotions وSocial."
+    },
+    "alt:gmail:orig.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "صفحة مساعدة Google"
+    },
+    "alt:gmail:orig.rev.qa[1].q": {
+      "h": "b7faa455137c",
+      "t": "هل يمكنني تنزيل كل بريد Gmail الخاص بي قبل تجربة أمر آخر؟"
+    },
+    "alt:gmail:orig.rev.qa[1].a": {
+      "h": "1e0648f831a9",
+      "t": "نعم. تنشئ صفحة Takeout من Google نسخة من بريدك وتبقي الأصل كما هو. والتطبيق الذي يتصل بـ Gmail لا ينقل بريدك، لذا فهذه نسخة احتياطية وليست خطوة عليك القيام بها."
+    },
+    "alt:gmail:orig.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "صفحة مساعدة Google"
+    },
+    "alt:gmail:app:thunderbird.intro": {
+      "h": "79443fcd5bd6",
+      "t": "Thunderbird هو تطبيق بريد مجاني لسطح المكتب من Mozilla يتصل بحساباتك الحالية ويحتفظ بنسخ من بريدك على جهازك."
+    },
+    "alt:gmail:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "t": "Thunderbird مع المجلدات على اليسار وقائمة بالطلبات في المنتصف وطلب واحد مفتوح على اليمين"
+    },
+    "alt:gmail:app:thunderbird.slides[1].alt": {
+      "h": "6a76a8f6b778",
+      "t": "نافذة Filter Rules في Thunderbird، مضبوطة لنقل الرسائل المتعلقة بالطلبات إلى مجلد ووضع علامات عليها"
+    },
+    "alt:gmail:app:thunderbird.rev.intro": {
+      "h": "cab9e3f93d57",
+      "t": "يعمل Thunderbird على Windows وMac وLinux. وتحتفظ بعنوان Gmail الخاص بك: إذ يتصل بحساب Gmail الخاص بك ويقرأ تصنيفات Gmail الخاصة بك. ووسائط الفرز هي علاماته ومرشحاته ومجلدات البحث المحفوظة الخاصة به."
+    },
+    "alt:gmail:app:thunderbird.rev.good[0]": {
+      "h": "3b320dab987d",
+      "t": "**حسابات عديدة في مكان واحد، على هذا الجهاز.** تجمع Unified Folders الحسابات في قائمة واحدة، وتقسم العلامات ومجلدات البحث المحفوظة البريد إلى مجموعات تختارها أنت."
+    },
+    "alt:gmail:app:thunderbird.rev.good[1]": {
+      "h": "46c2a065703c",
+      "t": "**يستمر في العمل عند انقطاع الاتصال.** يخزن Thunderbird نسخًا من بريدك على جهازك ويمكنه البدء دون اتصال. والرسائل التي تكتبها دون اتصال تنتظر الإرسال."
+    },
+    "alt:gmail:app:thunderbird.rev.good[2]": {
+      "h": "43095dfe91a3",
+      "t": "**مجاني، دون الحاجة إلى إنشاء حساب.** التطبيق مفتوح المصدر ولا يكلف شيئًا. ويبقى حساب Gmail الخاص بك كما هو، مع مساحة التخزين والمرشحات الخاصة به."
+    },
+    "alt:gmail:app:thunderbird.rev.bad[0]": {
+      "h": "630932afc2f6",
+      "t": "**الإرسال لاحقًا ليس ساعة.** يحفظ زر Send Later رسالة لإرسالها لاحقًا بدلًا من إرسالها الآن. لم نجد خيار اختيار الوقت في التطبيق المدمج."
+    },
+    "alt:gmail:app:thunderbird.rev.bad[1]": {
+      "h": "016ec5d09a70",
+      "t": "**لا يوجد تطبيق iPhone بعد.** لدى Thunderbird تطبيق Android. وتطبيق iPhone الخاص به ما زال قيد التطوير، لذا يبقي مستخدمو iPhone على Gmail أو تطبيق بريد آخر إلى جانبه."
+    },
+    "alt:gmail:app:thunderbird.rev.bad[2]": {
+      "h": "655dc2139db7",
+      "t": "**لا ملخصات مدمجة ولا تأجيل.** لم نجد ملخصات مكتوبة مدمجة ولا تأجيلًا. ولوحة الملخص الوحيدة تسرد الرسائل التي حددتها، ويمكن أرشفة الرسالة بدلًا من ذلك."
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].q": {
+      "h": "3e2281226bd2",
+      "t": "هل ستظل تصنيفات Gmail الخاصة بي تعمل في Thunderbird؟"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].a": {
+      "h": "982ed2d3a5db",
+      "t": "يقرأ Thunderbird تصنيفات Gmail الخاصة بك. ولديه أيضًا علامات خاصة به، مثل Important وWork."
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "50dd6900f21d",
+      "t": "كود Thunderbird الخاص بتصنيفات Gmail"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].q": {
+      "h": "46ce382d9cc7",
+      "t": "هل يمكن لـ Thunderbird إرسال رسالة في وقت مختار؟"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].a": {
+      "h": "a5369d1625f7",
+      "t": "ليس في التطبيق المدمج. يحفظ Send Later رسالة لإرسالها لاحقًا بدلًا من إرسالها الآن. لم نجد خيار اختيار الوقت في التطبيق المدمج."
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "79cbfeeb41e4",
+      "t": "نصوص إرسال Thunderbird"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].q": {
+      "h": "3dbbd1c68267",
+      "t": "هل أحتاج إلى نقل بريدي خارج Gmail؟"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].a": {
+      "h": "169e47f00dd2",
+      "t": "لا. يتصل Thunderbird بحسابك الحالي، لذا لا يوجد شيء لاستيراده لبريد Gmail. ويحتفظ بنسخ على هذا الجهاز لتتمكن من القراءة دون اتصال، وتبقى النسخ الأصلية في Gmail."
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].sources[0]": {
+      "h": "1280d04bdbba",
+      "t": "نصوص شاشة حساب Thunderbird"
+    },
+    "alt:gmail:app:mail.intro": {
+      "h": "7433b9a393e3",
+      "t": "نحن نصنع Agent-Native Mail، صندوق وارد مجاني لحساب Gmail الخاص بك. وما زال في مرحلة alpha."
+    },
+    "alt:gmail:app:mail.slides[0].alt": {
+      "h": "daa98b2d53f5",
+      "t": "صندوق وارد Agent-Native Mail، مع فرز الرسائل إلى High وMedium وLow، أسفل علامات تبويب All وImportant وOther وStudio"
+    },
+    "alt:gmail:app:mail.slides[0].caption": {
+      "h": "614b529a73ab",
+      "t": "معروض مع تعديل Priority Inbox الخاص بنا."
+    },
+    "alt:gmail:app:mail.slides[1].alt": {
+      "h": "5ef1fd45a529",
+      "t": "رد في Agent-Native Mail مع تعديل Unanswered questions الذي يسرد ما لم يغطه الرد"
+    },
+    "alt:gmail:app:mail.slides[1].caption": {
+      "h": "2c4be0a54110",
+      "t": "معروض مع تعديل Unanswered questions الخاص بنا."
+    },
+    "alt:gmail:app:mail.rev.intro": {
+      "h": "a7df3ef1a82c",
+      "t": "تغطي هذه الصفحة تطبيق الويب الأحدث Agent-Native Mail. وهو منفصل عن الإصدار الأقدم مفتوح المصدر."
+    },
+    "alt:gmail:app:mail.rev.good[0]": {
+      "h": "3b267525af68",
+      "t": "**تحتفظ بعنوانك وبريدك.** يتصل بـ Gmail، لذا لا يوجد شيء لاستيراده ولا يحتاج أحد إلى عنوان جديد لك."
+    },
+    "alt:gmail:app:mail.rev.good[1]": {
+      "h": "c94b5f48a462",
+      "t": "**ينبغي أن تظل مرشحات Gmail الخاصة بك تعمل.** تطبق Google عليها على البريد الوارد. لم نختبرها مع Agent-Native Mail، لذا تحقق من مرشحاتك بعد الاتصال."
+    },
+    "alt:gmail:app:mail.rev.good[2]": {
+      "h": "70738c709809",
+      "t": "**يمكنك العمل من لوحة المفاتيح.** يقول إدراجنا إنك تستطيع التنقل بين المحادثات باستخدام لوحة المفاتيح ورؤية السلسلة أثناء الرد."
+    },
+    "alt:gmail:app:mail.rev.bad[0]": {
+      "h": "bd494a12f4db",
+      "t": "**قطع الاتصال لا يحذف ما خزّنه.** تنص سياسة الخصوصية الخاصة به على أنه يجب عليك التواصل لطلب إزالة ذلك."
+    },
+    "alt:gmail:app:mail.rev.qa[0].q": {
+      "h": "3402e7b5db21",
+      "t": "هل سيحرر استخدام Agent-Native Mail مساحة تخزين Gmail الخاصة بي؟"
+    },
+    "alt:gmail:app:mail.rev.qa[0].a": {
+      "h": "5cffb2987a5b",
+      "t": "لا. يبقى بريدك في Gmail، لذا ما زال يُحسب ضمن مساحة تخزين Google الخاصة بك. ويشمل الحساب الشخصي المجاني ما يصل إلى 15 GB، تتشاركها Gmail وDrive وPhotos. لاستعادة المساحة، احذف الرسائل الكبيرة أو الملفات في Drive وPhotos، ثم أفرغ المهملات."
+    },
+    "alt:gmail:app:mail.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "صفحة مساعدة Google"
+    },
+    "alt:gmail:app:mail.rev.qa[1].q": {
+      "h": "142c525ee61a",
+      "t": "هل يمكنني قطع وصوله إلى Gmail الخاص بي لاحقًا؟"
+    },
+    "alt:gmail:app:mail.rev.qa[1].a": {
+      "h": "cfa6f02fc107",
+      "t": "نعم. افتح حساب Google الخاص بك وابحث عنه في قائمة التطبيقات المرتبطة واختر Remove access. هذا يوقف قراءته لبريدك. ولا يحذف ما خزّنه التطبيق بالفعل، لذا اطلب ذلك أيضًا. توضح سياسة الخصوصية كيفية القيام بذلك."
+    },
+    "alt:gmail:app:mail.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "صفحة مساعدة Google"
+    },
+    "alt:gmail:app:mail.rev.qa[1].sources[1]": {
+      "h": "59ff769a3501",
+      "t": "سياسة خصوصية Agent-Native"
+    },
+    "alt:gmail:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "زيارة Thunderbird"
+    },
+    "alt:gmail:cred[0].text": {
+      "h": "25c23df5bcad",
+      "t": "صور Agent-Native Mail: معروضة مع تعديلي Priority Inbox وUnanswered questions الخاصين بنا."
+    },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "t": "Gmail مجاني مع 15 GB من التخزين، تتشاركها Google Drive وGoogle Photos. وتكلف 100 GB ‏$1.99 شهريًا. وللعمل، تبدأ Google Workspace من $7 للشخص شهريًا، وتدفع سنويًا. الأسعار في الولايات المتحدة، وتم التحقق منها في ديسمبر 2026."
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "t": "اطّلع على بدائل Gmail المجانية"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "رسم توضيحي من Google لنافذة إنشاء رسالة في Gmail أثناء كتابة رسالة"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "t": "لصندوق بريد جديد بعنوان جديد"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "t": "إذا أردت الاستمرار في استخدام عنوان Gmail الخاص بك، يفتح Thunderbird وAgent-Native Mail صندوق الوارد الحالي لديك."
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "t": "تتضمن الخطة المجانية عنوانًا واحدًا وتسمح بـ 150 رسالة يوميًا. وتبدأ مساحة التخزين من 500 MB ويمكن أن تنمو إلى 1 GB إذا أكملت خطوات إعداد البريد."
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "ديسمبر 2026"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "t": "تفاصيل خطة Proton"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "t": "لبريد مدفوع دون إعلانات"
+    },
+    "cmp:gmail:takeaway": {
+      "h": "07d66622c079",
+      "t": "**جرّب Thunderbird أولًا إذا أردت تطبيقًا مجانيًا لسطح المكتب لحساب Gmail الخاص بك.** إنه يعمل دون اتصال ويجمع الحسابات معًا. **جرّب Agent-Native Mail إذا أردت عرض ويب مختلفًا لصندوق الوارد نفسه.** ابقَ في Gmail إذا كنت تعتمد على تطبيقات الهاتف الخاصة به."
+    },
+    "cmp:gmail:method": {
+      "h": "db842dba3f05",
+      "t": "حذفنا درجة تطوير Gmail لأن منشورات المدونات وتحديثات الهاتف والإطلاق المحدود لا تقدم سجل إصدارات ويب كاملًا. تأتي إجابات Gmail من صفحات مساعدة Google. وتغطي هذه الصفحة تطبيق الويب الأحدث Agent-Native Mail. واستخدمنا إدراجه في Apps & Mods وصور التعديلات المنشورة. وكل ما لم نتمكن من تأكيده وُسم بأنه غير معروف، والمجهول كثير جدًا لمنح ميزاته درجة بعد. نحن نصنع Agent-Native Mail. تأتي إجابات Thunderbird من كوده العام وتواريخ إصداراته. بالنسبة للصور، فتحنا Thunderbird 153.9، إصداره طويل الأمد، على Linux مع بريد وأحداث مختلقة. ولم نصل حسابًا ولم نختبر ميزاته. التوافق لا ينطبق هنا. التطبيقات الثلاثة تفتح صندوق البريد نفسه، وليس لدى أي منها تنسيق ملف خاص به لتفتحه تطبيقات أخرى. ساعد نموذج Gemini في فرز آراء المستخدمين في هذه الصفحة. صانعه، Google، يصنع Gmail أيضًا. Gmail علامة تجارية لشركة Google LLC. هذا الدليل غير معتمد من Google ولا تابع لها بأي شكل."
+    },
+    "cmp:gmail:row:accounts.note": {
+      "h": "d7fb0ad4e9c6",
+      "t": "لدى تطبيق Gmail على الهاتف عرض All inboxes. وعلى الكمبيوتر، تتنقل بين الحسابات. لم نؤكد ذلك في Agent-Native Mail. وضع Unified Folders في Thunderbird يجمع الحسابات في قائمة واحدة."
+    },
+    "cmp:gmail:row:search-mail.note": {
+      "h": "a5e7ee88590e",
+      "t": "يبحث Gmail حسب المرسل وسطر الموضوع والكلمات داخل الرسائل. لم نؤكد ذلك في Agent-Native Mail. يرشّح Thunderbird المجلد المفتوح حسب المرسل والمستلمين والموضوع أو النص، ويمكن أن يستمر البحث نفسه عبر كل المجلدات."
+    },
+    "cmp:gmail:row:attach-files.note": {
+      "h": "47564ce2f7cc",
+      "t": "في Gmail ترفق الملفات أثناء الكتابة، ويمكنك تنزيل المرفقات التي تتلقاها. لم نؤكد ذلك في Agent-Native Mail. يرفق Thunderbird الملفات أثناء الكتابة."
+    },
+    "cmp:gmail:row:reading-pane.note": {
+      "h": "a1af5c45e812",
+      "t": "في Gmail، فعّل لوحة القراءة في إعدادات صندوق الوارد. في Agent-Native Mail، يوجد تعديل Split Reading Pane. توضحه صورة منشورة، لكننا لم نجرّبه. يعرض Thunderbird الرسالة المفتوحة إلى جانب القائمة، مع فاصل يمكنك تحريكه."
+    },
+    "cmp:gmail:row:labels.note": {
+      "h": "f13f8468c34d",
+      "t": "لم نؤكد ذلك في Agent-Native Mail. يقرأ Thunderbird تصنيفات Gmail الخاصة بك. ولديه أيضًا علامات خاصة به، مثل Important وWork."
+    },
+    "cmp:gmail:row:tabs.note": {
+      "h": "e4a508df354e",
+      "t": "لدى Gmail علامات تبويب ثابتة مثل Promotions وSocial. لدى Agent-Native Mail زر Add Split لإنشاء علامات خاصة بك. ليس لدى Thunderbird علامات Promotions تلقائية. ومجلدات البحث المحفوظة وعلاماته تقسم البريد إلى مجموعات تنشئها أنت."
+    },
+    "cmp:gmail:row:rules.note": {
+      "h": "72081ed2aa96",
+      "t": "يستخدم Gmail المرشحات. لم نؤكد ذلك في Agent-Native Mail. يمكن أن تعمل مرشحات رسائل Thunderbird عند وصول بريد جديد."
+    },
+    "cmp:gmail:row:snooze.note": {
+      "h": "2b485ca152f1",
+      "t": "لم نؤكد ذلك في Agent-Native Mail. لم نجد تأجيلًا للرسالة في Thunderbird. يمكنك أرشفتها أو تركها غير مقروءة."
+    },
+    "cmp:gmail:row:send-later.note": {
+      "h": "5a513ef2bb0d",
+      "t": "لم نؤكد ذلك في Agent-Native Mail. يحفظ Send Later في Thunderbird رسالة لإرسالها لاحقًا بدلًا من إرسالها الآن. لم نجد خيار اختيار الوقت في التطبيق المدمج."
+    },
+    "cmp:gmail:row:offline.note": {
+      "h": "198ce0cbc262",
+      "t": "يعمل Gmail دون اتصال في Chrome بمجرد تفعيله. لم نؤكد ذلك في Agent-Native Mail. يمكن أن يبدأ Thunderbird دون اتصال ويحتفظ بنسخ من بريدك على الكمبيوتر."
+    },
+    "cmp:gmail:row:summaries.note": {
+      "h": "335cda3843e2",
+      "t": "يلخص Gmail المحادثات الطويلة مجانًا باللغات المدعومة، مع تفعيل الميزات الذكية. لم نؤكد ذلك في Agent-Native Mail. لم نجد ملخصات مكتوبة مدمجة في Thunderbird. ولوحة Message Summary الخاصة به تسرد فقط الرسائل التي حددتها."
+    },
+    "cmp:gmail:row:shortcuts.note": {
+      "h": "09a707bb526c",
+      "t": "العديد من اختصارات Gmail متوقفة حتى تفعلها في الإعدادات. يقول إدراجنا إنك تستطيع العمل في صندوق الوارد من لوحة المفاتيح. يسرد Thunderbird اختصارات لوحة المفاتيح في قائمة التطبيق."
+    },
+    "cmp:gmail:row:share.note": {
+      "h": "75ccc1a7870e",
+      "t": "لم نؤكد ذلك في Agent-Native Mail. يمكن لـ Thunderbird نسخ رابط إلى رسالة، لكنه يفتح في تطبيق بريد وليس في صفحة ويب."
+    },
+    "cmp:gmail:row:phone.note": {
+      "h": "f8a3278837e1",
+      "t": "لدى Gmail تطبيقاته الخاصة على Android وiPhone. لم نؤكد ذلك في Agent-Native Mail. لدى Thunderbird تطبيق Android، لكن تطبيق iPhone الخاص به ما زال قيد التطوير."
+    },
+    "cmp:gmail:row:address.note": {
+      "h": "eb7ff5be40bc",
+      "t": "تقول صفحة البريد الخاصة بنا إنك تستطيع الاستمرار في استخدام حساب Gmail الخاص بك. يتصل Thunderbird بحساب Gmail الحالي لديك، بما في ذلك مجلد \"All Mail\" الخاص به."
+    },
+    "cmp:gmail:fb[0].love": {
+      "h": "2c96925d0922",
+      "t": "**التصنيفات والفئات وصفحة ويب بسيطة للعمل فيها.** ما زال بعض الأشخاص يصفون مرشح البريد المزعج في Gmail بأنه الأفضل الذي جرّبوه."
+    },
+    "cmp:gmail:fb[0].miss": {
+      "h": "6067498381fc",
+      "t": "**صندوق وارد أهدأ.** يجد بعض الأشخاص تخطيط Gmail مربكًا أو لا يحبون مطالبات الذكاء الاصطناعي والإعلانات. ويقول أحدهم إن البحث أصبح أسوأ."
+    },
+    "cmp:gmail:fb[0].q[0].text": {
+      "h": "4423ca48c792",
+      "t": "أيضًا، يمنع Gmail فعليًا البريد المزعج الحقيقي، بينما لم ينجح أي شيء جرّبته على خادم الاستضافة المشترك مع SpamAssassin أبدًا."
+    },
+    "cmp:gmail:fb[0].q[0].source": {
+      "h": "aa5374dcd3d6",
+      "t": "Hacker News, أبريل 2025"
+    },
+    "cmp:gmail:qa[0][0]": {
+      "h": "7a5f4bca719d",
+      "t": "هل أحتاج إلى عنوان بريد إلكتروني جديد؟"
+    },
+    "cmp:gmail:qa[0][1]": {
+      "h": "16e46496a820",
+      "t": "**لا.** صُنع Agent-Native Mail لحساب Gmail الحالي لديك، ويتصل به Thunderbird أيضًا. وبإذنك يمكن لـ Agent-Native Mail قراءة رسائلك ومرفقاتها وإرسال البريد الذي تكتبه وتغيير التصنيفات والإعدادات. ويمكنك سحب ذلك الوصول من حساب Google الخاص بك."
+    },
+    "cmp:gmail:qa[0][2]": {
+      "h": "3b497187f026",
+      "t": "كيف يتعامل Agent-Native مع بيانات Google"
+    },
+    "cmp:gmail:qa[1][0]": {
+      "h": "242dec3ccd0c",
+      "t": "هل ستظل مرشحات Gmail الخاصة بي تعمل؟"
+    },
+    "cmp:gmail:qa[1][1]": {
+      "h": "40b02f09192b",
+      "t": "**ينبغي أن تعمل، لأنها تعمل في حساب Gmail الخاص بك.** تنص سياسة الخصوصية الخاصة بنا على أن Agent-Native Mail يمكنه تغيير إعدادات Gmail، بما في ذلك المرشحات. لم نختبر المرشحات معه، لذا تحقق من مرشحاتك بعد الاتصال."
+    },
+    "cmp:gmail:qa[1][2]": {
+      "h": "f9e5431e0f7c",
+      "t": "كيف يشغّل Gmail المرشحات"
+    },
+    "cmp:gmail:qa[2][0]": {
+      "h": "ab8a3fe9e61c",
+      "t": "هل يمكنني إيقاف الذكاء الاصطناعي في Gmail؟"
+    },
+    "cmp:gmail:qa[2][1]": {
+      "h": "7aa6601b180f",
+      "t": "**في الغالب، ولا تحتاج إلى تبديل التطبيقات للقيام بذلك.** إيقاف الميزات الذكية في Google Workspace يوقف ملخصات Gemini ومسوداته. ولإيقاف النص المقترح أثناء الكتابة، أوقف Smart Compose في إعدادات Gmail نفسها. واترك إعداد الميزات الذكية الأوسع لـ Gmail وChat وMeet مفعّلًا إذا أردت الاحتفاظ بعلامتي Promotions وSocial."
+    },
+    "cmp:gmail:qa[2][2]": {
+      "h": "4980f01326d9",
+      "t": "إعدادات الميزات الذكية في Gmail"
+    },
+    "cmp:gmail:qa[3][0]": {
+      "h": "291a2fe62e4a",
+      "t": "هل يمكنني حفظ نسخة من رسائل Gmail القديمة الخاصة بي؟"
+    },
+    "cmp:gmail:qa[3][1]": {
+      "h": "5d2cce4288cd",
+      "t": "**نعم، باستخدام Google Takeout.** يمنحك تنزيلًا لبريدك ويبقي النسخ الأصلية في Gmail. أنشئ نسخة قبل أن تغلق حساب Google أبدًا."
+    },
+    "cmp:gmail:qa[3][2]": {
+      "h": "cd09d1e1e9f0",
+      "t": "كيفية تنزيل بيانات Google الخاصة بك"
+    },
+    "cmp:gmail:qa[4][0]": {
+      "h": "000d1bb745fe",
+      "t": "هل يمكنني استخدام Agent-Native Mail مع Outlook أو بريد iCloud؟"
+    },
+    "cmp:gmail:qa[4][1]": {
+      "h": "5f25be990bc2",
+      "t": "**لا.** الإصدار المباشر في 23 ديسمبر 2026 يتصل بـ Gmail فقط. ويمكن لتطبيق Gmail على الهاتف إضافة حسابات Outlook وiCloud وYahoo."
+    },
+    "cmp:gmail:qa[4][2]": {
+      "h": "0b8c5f127f7e",
+      "t": "إضافة حساب آخر في تطبيق Gmail"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "التطبيقات الثلاثة تفتح صندوق البريد نفسه. لم نختبر مدى انتقال القواعد والتوقيعات والإعدادات."
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "t": "لم نتمكن من التحقق من سجل إصدارات كامل لتطبيق البريد في Agent-Native Desktop."
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "لا سجل عام"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Features.s": {
+      "h": "2029ab55ef0d",
+      "t": "لم نتمكن من التحقق من 11 من 15 ميزة فحصناها لـ Agent-Native Mail."
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار بعد"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "t": "لم نتمكن من منح درجة لميزات Agent-Native Mail أو تطويره، لذا ليس لديه درجة إجمالية."
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار بعد"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Performance.s": {
+      "h": "7994323d4ef4",
+      "t": "لم نقِس توقيت هذين، لأن ليس لدينا صندوق بريد اختباري به بريد كافٍ لمقارنة عادلة."
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
+      "h": "26a9fce3cdf2",
+      "t": "لم نتحقق من الآراء المباشرة الأربعين اللازمة لمنح درجة آراء المستخدمين لـ Agent-Native Mail."
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدًا"
+    },
+    "gr:alternatives/gmail:Gmail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "التطبيقات الثلاثة تفتح صندوق البريد نفسه. لم نختبر مدى انتقال القواعد والتوقيعات والإعدادات."
+    },
+    "gr:alternatives/gmail:Gmail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/gmail:Gmail:Development.s": {
+      "h": "2cb908aa5fc8",
+      "t": "تحديثات الهاتف وإعلانات الإطلاقات التدريجية لا تمنحنا سجلًا كاملًا لإصدارات Gmail على الويب."
+    },
+    "gr:alternatives/gmail:Gmail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "لا سجل عام"
+    },
+    "gr:alternatives/gmail:Gmail:Performance.s": {
+      "h": "7994323d4ef4",
+      "t": "لم نقِس توقيت هذين، لأن ليس لدينا صندوق بريد اختباري به بريد كافٍ لمقارنة عادلة."
+    },
+    "gr:alternatives/gmail:Gmail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/gmail:Thunderbird:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "التطبيقات الثلاثة تفتح صندوق البريد نفسه. لم نختبر مدى انتقال القواعد والتوقيعات والإعدادات."
+    },
+    "gr:alternatives/gmail:Thunderbird:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/gmail:Thunderbird:Performance.s": {
+      "h": "5e22f8c4f504",
+      "t": "لم نقِس توقيت Thunderbird، لأن ليس لدينا صندوق بريد اختباري بالبريد نفسه في كل التطبيقات."
+    },
+    "gr:alternatives/gmail:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/gmail:Thunderbird:User feedback.s": {
+      "h": "73700a6d5bf0",
+      "t": "لم نتحقق من الآراء المباشرة الأربعين اللازمة لمنح درجة آراء المستخدمين لـ Thunderbird."
+    },
+    "gr:alternatives/gmail:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدًا"
+    }
+  }
+}

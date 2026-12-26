@@ -1,0 +1,508 @@
+{
+  "units": {
+    "alt:gmail:lead": {
+      "h": "1df9b26adf12",
+      "t": "Gmail 把促銷與社群更新分進不同分頁。**電腦上的免費應用程式還是瀏覽器裡較安靜的收件匣，哪個更合你？**"
+    },
+    "alt:gmail:overview": {
+      "h": "f8bc3c964f5e",
+      "t": "Thunderbird 是免費桌面應用程式，連到你的 Gmail 帳戶，能離線工作並把幾個帳戶合在一起。Agent-Native Mail 是較輕的網頁選項，仍在 alpha 階段。若你依賴 Gmail 的手機應用程式，離開的理由較少。"
+    },
+    "alt:gmail:orig.intro": {
+      "h": "93ef853db50b",
+      "t": "Gmail 是 Google 的免費郵件，內建垃圾郵件過濾、標籤與自動分類。"
+    },
+    "alt:gmail:orig.slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "Google 畫的 Gmail 撰寫視窗示意圖，正在寫一封訊息"
+    },
+    "alt:gmail:orig.rev.intro": {
+      "h": "9bc72ef69c56",
+      "t": "Gmail 用標籤與促銷、社群等分頁分類郵件。不用把郵件歸檔進資料夾，你將它封存、之後搜尋，分頁把一些雜訊擋在你的主清單之外。"
+    },
+    "alt:gmail:orig.rev.good[0]": {
+      "h": "6c49ca681890",
+      "t": "**它很擅長擋垃圾郵件。** 連用了同一個地址十年或二十年的人也表示很少垃圾郵件漏進來，不過有些人認為它已經退步了。"
+    },
+    "alt:gmail:orig.rev.good[1]": {
+      "h": "75c7417c387d",
+      "t": "**一封訊息能有多個標籤。** 一張航班收據可以同時在「旅行」與「稅務」底下，郵件抵達時篩選器能幫你加上那些標籤。"
+    },
+    "alt:gmail:orig.rev.good[2]": {
+      "h": "27cb47846554",
+      "t": "**你還沒設定任何東西它就能工作。** 你的帳戶、地址與郵件在一處，在網頁與手機上。連到 Gmail 的應用程式仍依賴它。"
+    },
+    "alt:gmail:orig.rev.bad[0]": {
+      "h": "a421b5a3aa3b",
+      "t": "**寬範圍搜尋會埋掉你要的訊息。** 試著用 from: 限在一個寄件人，或用 has:attachment 只找有檔案的訊息。"
+    },
+    "alt:gmail:orig.rev.bad[1]": {
+      "h": "41013b73e23e",
+      "t": "**你可能不想要它的 AI。** 若困擾你的只有這點，先試著在設定裡關掉它。"
+    },
+    "alt:gmail:orig.rev.bad[2]": {
+      "h": "0052f1e703fd",
+      "t": "**帳戶滿了會停你的郵件。** Gmail 和雲端硬碟與相簿共用 15 GB。用假期影片塞滿後，清出空間或付費前你無法傳送或接收電子郵件。"
+    },
+    "alt:gmail:orig.rev.q[0].text": {
+      "h": "d13d5543b4f9",
+      "t": "搜尋一個關鍵字會傳回幾百封不相關的電子郵件。"
+    },
+    "alt:gmail:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:gmail:orig.rev.qa[0].q": {
+      "h": "b849edf0885c",
+      "t": "我能關掉 Gmail 裡的 AI 嗎？"
+    },
+    "alt:gmail:orig.rev.qa[0].a": {
+      "h": "9166d3ac932e",
+      "t": "可以，大部分可以。有兩個設定。「Google Workspace 智慧功能」涵蓋 Gemini 的摘要與草稿。「Gmail、Chat 與 Meet 的智慧功能」涵蓋智慧撰寫，但關掉它也會移除促銷與社群等分頁。"
+    },
+    "alt:gmail:orig.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 說明頁面"
+    },
+    "alt:gmail:orig.rev.qa[1].q": {
+      "h": "b7faa455137c",
+      "t": "試別的東西前，我能下載我所有的 Gmail 嗎？"
+    },
+    "alt:gmail:orig.rev.qa[1].a": {
+      "h": "1e0648f831a9",
+      "t": "可以。Google 的 Takeout 頁面會製作一份你的郵件副本，原檔留在原處。連到 Gmail 的應用程式不會搬你的郵件，所以這是備份，不是必須做的步驟。"
+    },
+    "alt:gmail:orig.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 說明頁面"
+    },
+    "alt:gmail:app:thunderbird.intro": {
+      "h": "79443fcd5bd6",
+      "t": "Thunderbird 是 Mozilla 的免費桌面郵件應用程式，連到你既有的帳戶，並在你的電腦上留郵件副本。"
+    },
+    "alt:gmail:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "t": "Thunderbird 左邊有資料夾，中間有訂單清單，右邊開啟一筆訂單"
+    },
+    "alt:gmail:app:thunderbird.slides[1].alt": {
+      "h": "6a76a8f6b778",
+      "t": "Thunderbird 的篩選規則視窗，設定把訂單相關訊息移到資料夾並標籤"
+    },
+    "alt:gmail:app:thunderbird.rev.intro": {
+      "h": "cab9e3f93d57",
+      "t": "Thunderbird 能在 Windows、Mac 和 Linux 執行。你保留 Gmail 地址：它連到你的 Gmail 帳戶並讀你的 Gmail 標籤。它自己的標籤、篩選器與儲存的搜尋資料夾，是你分類郵件的方式。"
+    },
+    "alt:gmail:app:thunderbird.rev.good[0]": {
+      "h": "3b320dab987d",
+      "t": "**幾帳戶在一處，在這台電腦上。** 統一資料夾把帳戶合進一張清單，標籤與儲存的搜尋資料夾把郵件拆回你選的群組。"
+    },
+    "alt:gmail:app:thunderbird.rev.good[1]": {
+      "h": "46c2a065703c",
+      "t": "**連線斷掉它還能工作。** Thunderbird 把郵件副本存你電腦上，能離線啟動。離線寫的訊息會等著傳送。"
+    },
+    "alt:gmail:app:thunderbird.rev.good[2]": {
+      "h": "43095dfe91a3",
+      "t": "**免費，不用建立帳戶。** 應用程式開源，不花錢。你的 Gmail 帳戶留在原處，連同它的儲存空間與篩選器。"
+    },
+    "alt:gmail:app:thunderbird.rev.bad[0]": {
+      "h": "630932afc2f6",
+      "t": "**稍後傳送不是時鐘。** 它的「稍後傳送」按鈕會把訊息存起來稍後傳，不立刻傳。內建應用程式裡我們沒有找到選時間的選項。"
+    },
+    "alt:gmail:app:thunderbird.rev.bad[1]": {
+      "h": "016ec5d09a70",
+      "t": "**還沒有 iPhone 應用程式。** Thunderbird 有 Android 應用程式。它的 iPhone 應用程式還在做，iPhone 使用者要在旁邊留 Gmail 或另一個郵件應用程式。"
+    },
+    "alt:gmail:app:thunderbird.rev.bad[2]": {
+      "h": "655dc2139db7",
+      "t": "**沒有內建摘要或稍後處理。** 我們沒有找到內建的書面摘要或 snooze。它唯一的摘要窗格列出你選的訊息，訊息能改為封存。"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].q": {
+      "h": "3e2281226bd2",
+      "t": "我的 Gmail 標籤在 Thunderbird 還能用嗎？"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].a": {
+      "h": "982ed2d3a5db",
+      "t": "Thunderbird 讀你的 Gmail 標籤。它也有自己標籤，例如重要與工作。"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "50dd6900f21d",
+      "t": "Thunderbird 處理 Gmail 標籤的程式碼"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].q": {
+      "h": "46ce382d9cc7",
+      "t": "Thunderbird 能在選定的時間傳訊息嗎？"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].a": {
+      "h": "a5369d1625f7",
+      "t": "內建應用程式不能。「稍後傳送」會把訊息存起來稍後傳，不立刻傳。內建應用程式裡我們沒有找到選時間的選項。"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "79cbfeeb41e4",
+      "t": "Thunderbird 的傳送字串"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].q": {
+      "h": "3dbbd1c68267",
+      "t": "我需要把郵件搬出 Gmail 嗎？"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].a": {
+      "h": "169e47f00dd2",
+      "t": "不用。Thunderbird 連到你既有的帳戶，Gmail 郵件沒有東西要匯入。它在這台電腦留副本，讓你能離線讀，原檔留在 Gmail。"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].sources[0]": {
+      "h": "1280d04bdbba",
+      "t": "Thunderbird 的帳戶畫面字串"
+    },
+    "alt:gmail:app:mail.intro": {
+      "h": "7433b9a393e3",
+      "t": "我們做的 Agent-Native Mail，是你 Gmail 帳戶的免費收件匣，仍在 alpha 階段。"
+    },
+    "alt:gmail:app:mail.slides[0].alt": {
+      "h": "daa98b2d53f5",
+      "t": "Agent-Native Mail 的收件匣，訊息分成高、中、低，All、Important、Other 與 Studio 分頁在下方"
+    },
+    "alt:gmail:app:mail.slides[0].caption": {
+      "h": "614b529a73ab",
+      "t": "用我們的「優先收件匣」模組顯示。"
+    },
+    "alt:gmail:app:mail.slides[1].alt": {
+      "h": "5ef1fd45a529",
+      "t": "Agent-Native Mail 裡的回覆，有「未回答的問題」模組列出回覆還沒涵蓋的內容"
+    },
+    "alt:gmail:app:mail.slides[1].caption": {
+      "h": "2c4be0a54110",
+      "t": "用我們的「未回答的問題」模組顯示。"
+    },
+    "alt:gmail:app:mail.rev.intro": {
+      "h": "a7df3ef1a82c",
+      "t": "本頁涵蓋較新的 Agent-Native Mail 網頁應用程式。它和較舊的開源版分開。"
+    },
+    "alt:gmail:app:mail.rev.good[0]": {
+      "h": "3b267525af68",
+      "t": "**你保留地址與郵件。** 它連到 Gmail 沒有東西要匯入，誰也不需要你的新地址。"
+    },
+    "alt:gmail:app:mail.rev.good[1]": {
+      "h": "c94b5f48a462",
+      "t": "**你的 Gmail 篩選器應該還能跑。** Google 會把它們套在收件郵件上。我們沒有配合 Agent-Native Mail 測試它們，連線後請檢查你的。"
+    },
+    "alt:gmail:app:mail.rev.good[2]": {
+      "h": "70738c709809",
+      "t": "**你能用鍵盤工作。** 我們的上架資訊表示你能用鍵盤在對話之間移動，並在回覆時看到討論串。"
+    },
+    "alt:gmail:app:mail.rev.bad[0]": {
+      "h": "bd494a12f4db",
+      "t": "**斷開連線不會刪它存的內容。** 它的隱私權政策表示，移除要聯絡處理。"
+    },
+    "alt:gmail:app:mail.rev.qa[0].q": {
+      "h": "3402e7b5db21",
+      "t": "使用 Agent-Native Mail 會釋放我的 Gmail 儲存嗎？"
+    },
+    "alt:gmail:app:mail.rev.qa[0].a": {
+      "h": "5cffb2987a5b",
+      "t": "不會。你的郵件留在 Gmail，所以仍計入你的 Google 儲存。免費個人帳戶最多含 15 GB，Gmail、雲端硬碟與相簿共用。想拿回空間，刪大訊息或雲端硬碟與相簿的檔案，再清空垃圾桶。"
+    },
+    "alt:gmail:app:mail.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 說明頁面"
+    },
+    "alt:gmail:app:mail.rev.qa[1].q": {
+      "h": "142c525ee61a",
+      "t": "之後我能切掉它對我 Gmail 的存取嗎？"
+    },
+    "alt:gmail:app:mail.rev.qa[1].a": {
+      "h": "cfa6f02fc107",
+      "t": "可以。開啟你的 Google 帳戶，在連接應用程式清單裡找到它並選「移除存取」。那會停止它讀你的郵件。不會刪它已存的任何東西，那也一起要求。隱私權政策有說明如何做。"
+    },
+    "alt:gmail:app:mail.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 說明頁面"
+    },
+    "alt:gmail:app:mail.rev.qa[1].sources[1]": {
+      "h": "59ff769a3501",
+      "t": "Agent-Native 的隱私权政策"
+    },
+    "alt:gmail:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "造訪 Thunderbird"
+    },
+    "alt:gmail:cred[0].text": {
+      "h": "25c23df5bcad",
+      "t": "Agent-Native Mail 圖片：用我們的「優先收件匣」與「未回答的問題」模組顯示。"
+    },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "t": "Gmail 免費，含 15 GB 儲存，與 Google 雲端硬碟與 Google 相簿共用。100 GB 每月 $1.99。工作用 Google Workspace 每人每月起 $7，按年繳費。美國價格，查於 2026 年 12 月。"
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "t": "看免費 Gmail 替代品"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "Google 畫的 Gmail 撰寫視窗示意圖，正在寫一封訊息"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "t": "適合在新地址開新信箱"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "t": "若你想繼續用 Gmail 地址，Thunderbird 與 Agent-Native Mail 會開啟你既有的收件匣。"
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "t": "免費方案有一個地址，每天允許 150 封訊息。儲存從 500 MB 起，完成郵件設定步驟後可成長到 1 GB。"
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "2026 年 12 月"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "t": "Proton 的方案詳情"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "t": "適合不用廣告的付費郵件"
+    },
+    "cmp:gmail:takeaway": {
+      "h": "07d66622c079",
+      "t": "**想要給 Gmail 帳戶的免費桌面應用程式，先試 Thunderbird。** 它能離線工作並把帳戶合在一起。**想要同一個收件匣的不同網頁檢視，試 Agent-Native Mail。** 若你依賴 Gmail 的手機應用程式，留在 Gmail。"
+    },
+    "cmp:gmail:method": {
+      "h": "db842dba3f05",
+      "t": "我們移除了 Gmail 的開發評級，因為部落格貼文、行動更新與有限分批推送，沒有給出完整的網頁發布紀錄。\n\nGmail 的答案來自 Google 說明頁面。本頁涵蓋較新的 Agent-Native Mail 網頁應用程式。我們用了它在「應用程式與模組」裡的上架資訊與發布的模組圖片。我們無法確認的任何東西都標為不明，不明太多，功能還無法評級。Agent-Native Mail 是我們做的。\n\nThunderbird 的答案來自其公開程式碼與發布日期。畫面方面，我們在 Linux 用虛構郵件與事件開啟 Thunderbird 153.9，它長期發布版。我們沒有連接帳戶，也沒有測試它的功能。\n\n相容性這裡不適用。三個應用程式開啟同一個信箱，誰也沒有讓其他應用程式開啟的自己檔案格式。\n\nGemini 模型協助分類本頁使用者評論。它的開發者 Google 也做 Gmail。\n\nGmail 是 Google LLC 的商標。本指南沒有以任何方式獲得 Google 背書或與其有隸屬關係。"
+    },
+    "cmp:gmail:row:accounts.note": {
+      "h": "d7fb0ad4e9c6",
+      "t": "Gmail 手機應用程式有「所有收件匣」檢視。在電腦上，你在帳戶之間切換。Agent-Native Mail 我們尚未確認這點。Thunderbird 的統一資料夾模式把帳戶合進一張清單。"
+    },
+    "cmp:gmail:row:search-mail.note": {
+      "h": "a5e7ee88590e",
+      "t": "Gmail 按寄件人、主旨與訊息內的字搜尋。Agent-Native Mail 我們尚未確認這點。Thunderbird 按寄件人、收件人、主旨或內文篩選開啟的資料夾，同樣的搜尋能跨所有資料夾繼續。"
+    },
+    "cmp:gmail:row:attach-files.note": {
+      "h": "47564ce2f7cc",
+      "t": "在 Gmail 撰寫時附加檔案，你能下載收到的附件。Agent-Native Mail 我們尚未確認這點。Thunderbird 在你寫時附加檔案。"
+    },
+    "cmp:gmail:row:reading-pane.note": {
+      "h": "a1af5c45e812",
+      "t": "在 Gmail，在收件匣設定開啟閱讀窗格。在 Agent-Native Mail，有「分割閱讀窗格」模組。已發布圖片有顯示，但我們沒有試過。Thunderbird 把開啟的訊息秀在清單旁邊，有可移動的分隔線。"
+    },
+    "cmp:gmail:row:labels.note": {
+      "h": "f13f8468c34d",
+      "t": "Agent-Native Mail 我們尚未確認這點。Thunderbird 讀你的 Gmail 標籤。它也有自己標籤，例如重要與工作。"
+    },
+    "cmp:gmail:row:tabs.note": {
+      "h": "e4a508df354e",
+      "t": "Gmail 有促銷與社群等設定分頁。Agent-Native Mail 有「加入分割」按鈕讓你自做。Thunderbird 沒有自動促銷分頁。它儲存的搜尋資料夾與標籤會把郵件拆進你設定的群組。"
+    },
+    "cmp:gmail:row:rules.note": {
+      "h": "72081ed2aa96",
+      "t": "Gmail 用篩選器。Agent-Native Mail 我們尚未確認這點。Thunderbird 的訊息篩選器能在新郵件抵達時執行。"
+    },
+    "cmp:gmail:row:snooze.note": {
+      "h": "2b485ca152f1",
+      "t": "Agent-Native Mail 我們尚未確認這點。我們沒有在 Thunderbird 找到訊息的稍後處理。你能將它封存或留作未讀。"
+    },
+    "cmp:gmail:row:send-later.note": {
+      "h": "5a513ef2bb0d",
+      "t": "Agent-Native Mail 我們尚未確認這點。Thunderbird 的「稍後傳送」會把訊息存起來稍後傳，不立刻傳。內建應用程式裡我們沒有找到選時間的選項。"
+    },
+    "cmp:gmail:row:offline.note": {
+      "h": "198ce0cbc262",
+      "t": "Gmail 在 Chrome 開啟後能離線工作。Agent-Native Mail 我們尚未確認這點。Thunderbird 能離線啟動，並在電腦上留郵件副本。"
+    },
+    "cmp:gmail:row:summaries.note": {
+      "h": "335cda3843e2",
+      "t": "Gmail 在支援語言裡免費總結長對話，智慧功能開啟時。Agent-Native Mail 我們尚未確認這點。我們在 Thunderbird 沒有找到內建書面摘要。它的訊息摘要窗格只列出你選的訊息。"
+    },
+    "cmp:gmail:row:shortcuts.note": {
+      "h": "09a707bb526c",
+      "t": "許多 Gmail 快捷鍵在你在設定開啟前都是關閉的。我們的上架資訊表示你能用鍵盤瀏覽收件匣。Thunderbird 在應用程式選單列出鍵盤快捷鍵。"
+    },
+    "cmp:gmail:row:share.note": {
+      "h": "75ccc1a7870e",
+      "t": "Agent-Native Mail 我們尚未確認這點。Thunderbird 能複製訊息連結，但它會在郵件應用程式開啟，不會在網頁上。"
+    },
+    "cmp:gmail:row:phone.note": {
+      "h": "f8a3278837e1",
+      "t": "Gmail 有自己的 Android 與 iPhone 應用程式。Agent-Native Mail 我們尚未確認這點。Thunderbird 有 Android 應用程式，但它的 iPhone 應用程式還在做。"
+    },
+    "cmp:gmail:row:address.note": {
+      "h": "eb7ff5be40bc",
+      "t": "我們的郵件頁面表示你能繼續用 Gmail 帳戶。Thunderbird 連到你既有的 Gmail 帳戶，包含它的「所有郵件」資料夾。"
+    },
+    "cmp:gmail:fb[0].love": {
+      "h": "2c96925d0922",
+      "t": "**標籤、分類與簡單的工作網頁。** 有人仍稱 Gmail 垃圾郵件過濾器是他們用過最好的。"
+    },
+    "cmp:gmail:fb[0].miss": {
+      "h": "6067498381fc",
+      "t": "**更平靜的收件匣。** 有人覺得 Gmail 版面令人困惑，或不喜歡 AI 提示與廣告。一人表示搜尋變差了。"
+    },
+    "cmp:gmail:fb[0].q[0].text": {
+      "h": "4423ca48c792",
+      "t": "還有，Gmail 真的能擋真正的垃圾郵件，我在共用託管伺服器用 SpamAssassin 試的一切從沒有效過。"
+    },
+    "cmp:gmail:fb[0].q[0].source": {
+      "h": "aa5374dcd3d6",
+      "t": "Hacker News，2025 年 4 月"
+    },
+    "cmp:gmail:qa[0][0]": {
+      "h": "7a5f4bca719d",
+      "t": "我需要新電子郵件地址嗎？"
+    },
+    "cmp:gmail:qa[0][1]": {
+      "h": "16e46496a820",
+      "t": "**不用。** Agent-Native Mail 是為你已有的 Gmail 帳戶做的，Thunderbird 也連到它。有你許可時，Agent-Native Mail 能讀你的訊息與附件、傳你寫的郵件，並改標籤與設定。你能在 Google 帳戶拿走那個存取權。"
+    },
+    "cmp:gmail:qa[0][2]": {
+      "h": "3b497187f026",
+      "t": "Agent-Native 如何處理 Google 資料"
+    },
+    "cmp:gmail:qa[1][0]": {
+      "h": "242dec3ccd0c",
+      "t": "我的 Gmail 篩選器還能運作嗎？"
+    },
+    "cmp:gmail:qa[1][1]": {
+      "h": "40b02f09192b",
+      "t": "**應該能，因為它們在你的 Gmail 帳戶裡執行。** 我們的隱私權政策表示 Agent-Native Mail 能改 Gmail 設定，包括篩選器。我們沒有配合它測試篩選器，連線後請檢查你的。"
+    },
+    "cmp:gmail:qa[1][2]": {
+      "h": "f9e5431e0f7c",
+      "t": "Gmail 如何執行篩選器"
+    },
+    "cmp:gmail:qa[2][0]": {
+      "h": "ab8a3fe9e61c",
+      "t": "我能關掉 Gmail 的 AI 嗎？"
+    },
+    "cmp:gmail:qa[2][1]": {
+      "h": "7aa6601b180f",
+      "t": "**大部分可以，不用切換應用程式就能做到。** 關掉 Google Workspace 智慧功能能停止 Gemini 的摘要與草稿。想停止寫作時的建議文字，在 Gmail 自己的設定關掉智慧撰寫。想留促銷與社群分頁時，Gmail、Chat 與 Meet 的較廣智慧功能設定就留著開啟。"
+    },
+    "cmp:gmail:qa[2][2]": {
+      "h": "4980f01326d9",
+      "t": "Gmail 的智慧功能設定"
+    },
+    "cmp:gmail:qa[3][0]": {
+      "h": "291a2fe62e4a",
+      "t": "我能存我舊 Gmail 訊息的副本嗎？"
+    },
+    "cmp:gmail:qa[3][1]": {
+      "h": "5d2cce4288cd",
+      "t": "**可以，用 Google Takeout。** 它會給你一份郵件下載，原檔留在 Gmail。永遠關閉 Google 帳戶前，先做一份。"
+    },
+    "cmp:gmail:qa[3][2]": {
+      "h": "cd09d1e1e9f0",
+      "t": "如何下載你的 Google 資料"
+    },
+    "cmp:gmail:qa[4][0]": {
+      "h": "000d1bb745fe",
+      "t": "我能用 Agent-Native Mail 配 Outlook 或 iCloud 郵件嗎？"
+    },
+    "cmp:gmail:qa[4][1]": {
+      "h": "5f25be990bc2",
+      "t": "**不能。** 2026 年 12 月 23 日上線的版本只連 Gmail。Gmail 手機應用程式能加 Outlook、iCloud 與 Yahoo 帳戶。"
+    },
+    "cmp:gmail:qa[4][2]": {
+      "h": "0b8c5f127f7e",
+      "t": "在 Gmail 應用程式加另一個帳戶"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "三者開啟同一個信箱。規則、簽名與設定搬過去有多好，我們沒有測試。"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "t": "我們無法核實 Agent-Native Desktop 裡郵件應用程式完整的發布歷史。"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Features.s": {
+      "h": "2029ab55ef0d",
+      "t": "我們檢查的 15 項 Agent-Native Mail 功能中，有 11 項無法核實。"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "還無法測試"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "t": "我們無法評定 Agent-Native Mail 的功能或開發，所以它沒有整體評級。"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "還無法測試"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Performance.s": {
+      "h": "7994323d4ef4",
+      "t": "我們沒有測試這兩者，因為我們沒有足夠郵件的測試信箱，無法公平比較。"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
+      "h": "26a9fce3cdf2",
+      "t": "我們尚未核實評定 Agent-Native Mail 使用者回饋所需的 40 則第一手意見。"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報太少"
+    },
+    "gr:alternatives/gmail:Gmail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "三者開啟同一個信箱。規則、簽名與設定搬過去有多好，我們沒有測試。"
+    },
+    "gr:alternatives/gmail:Gmail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/gmail:Gmail:Development.s": {
+      "h": "2cb908aa5fc8",
+      "t": "行動更新與逐步推送的公告，沒有給我們 Gmail 網頁發布的完整紀錄。"
+    },
+    "gr:alternatives/gmail:Gmail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:alternatives/gmail:Gmail:Performance.s": {
+      "h": "7994323d4ef4",
+      "t": "我們沒有測試這兩者，因為我們沒有足夠郵件的測試信箱，無法公平比較。"
+    },
+    "gr:alternatives/gmail:Gmail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/gmail:Thunderbird:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "三者開啟同一個信箱。規則、簽名與設定搬過去有多好，我們沒有測試。"
+    },
+    "gr:alternatives/gmail:Thunderbird:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/gmail:Thunderbird:Performance.s": {
+      "h": "5e22f8c4f504",
+      "t": "我們沒有測試 Thunderbird 的時間，因為我們沒有在所有應用程式都有相同郵件的測試信箱。"
+    },
+    "gr:alternatives/gmail:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/gmail:Thunderbird:User feedback.s": {
+      "h": "73700a6d5bf0",
+      "t": "我們尚未核實評定 Thunderbird 使用者回饋所需的 40 則第一手意見。"
+    },
+    "gr:alternatives/gmail:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報太少"
+    }
+  }
+}

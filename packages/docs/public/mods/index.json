@@ -1724,6 +1724,54 @@
       }
     },
     {
+      "id": "pdfcraft-find-duplicates",
+      "app": "pdfcraft",
+      "title": "Find duplicate pages",
+      "summary": "Spot repeated pages in a merged PDF and choose which copies to keep.",
+      "url": "https://www.agent-native.com/apps/mods/pdfcraft-find-duplicates/",
+      "status": "source",
+      "source": {
+        "id": "pdfcraft-find-duplicates",
+        "version": 1,
+        "base": "1955e5635f37405e001a086eb00f06762d3296a7",
+        "manifest": "4aa24fb4b2c08cfc6ab281f22ba8e25ce7ccafc7d9072139ab8a54ff4b631f25",
+        "patch": "c425043513ea890093539fddb28cc6c7f9efe514aa1574359f3a8d472cb35e11",
+        "identity": "c425043513ea890093539fddb28cc6c7f9efe514aa1574359f3a8d472cb35e11"
+      }
+    },
+    {
+      "id": "photocraft-layer-names",
+      "app": "photocraft",
+      "title": "Find and replace layer names",
+      "summary": "Replace a word in selected layer names without changing the artwork.",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-layer-names/",
+      "status": "source",
+      "source": {
+        "id": "photocraft-layer-names",
+        "version": 1,
+        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+        "manifest": "49d925708141fe3117739778e7f3b34b775ccc0e104e0ed49caf27cefe7d5dba",
+        "patch": "a400059e129f494705f5e23dd4b7750c6ddd2ec0a3c3af276e37e747166d386e",
+        "identity": "a400059e129f494705f5e23dd4b7750c6ddd2ec0a3c3af276e37e747166d386e"
+      }
+    },
+    {
+      "id": "openpencil-copy-all-text",
+      "app": "openpencil",
+      "title": "Copy all text",
+      "summary": "Copy text from a frame or several layers into a document for editing or translation.",
+      "url": "https://www.agent-native.com/apps/mods/openpencil-copy-all-text/",
+      "status": "source",
+      "source": {
+        "id": "openpencil-copy-all-text",
+        "version": 1,
+        "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+        "manifest": "1d2f8c9c56c76744e16c28a6c223ff6879d01e1741141317a89e120068e73ec9",
+        "patch": "ecba6ccebccfedf70ed1946152e846a12fe8fe76e8becb01838f6177094b1b9f",
+        "identity": "ecba6ccebccfedf70ed1946152e846a12fe8fe76e8becb01838f6177094b1b9f"
+      }
+    },
+    {
       "id": "photocraft-separate-texture",
       "app": "photocraft",
       "title": "Separate texture",
@@ -3364,38 +3412,6 @@
       }
     },
     {
-      "id": "openpencil-copy-all-text",
-      "app": "openpencil",
-      "title": "Copy all text",
-      "summary": "Copy text from a frame or several layers in reading order, ready to paste anywhere.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/openpencil/openpencil-copy-all-text",
-      "status": "source",
-      "source": {
-        "id": "openpencil-copy-all-text",
-        "version": 1,
-        "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
-        "manifest": "1d2f8c9c56c76744e16c28a6c223ff6879d01e1741141317a89e120068e73ec9",
-        "patch": "ecba6ccebccfedf70ed1946152e846a12fe8fe76e8becb01838f6177094b1b9f",
-        "identity": "ecba6ccebccfedf70ed1946152e846a12fe8fe76e8becb01838f6177094b1b9f"
-      }
-    },
-    {
-      "id": "pdfcraft-find-duplicates",
-      "app": "pdfcraft",
-      "title": "Find duplicate pages",
-      "summary": "Spot repeats in a merged PDF.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/pdfcraft/pdfcraft-find-duplicates",
-      "status": "source",
-      "source": {
-        "id": "pdfcraft-find-duplicates",
-        "version": 1,
-        "base": "1955e5635f37405e001a086eb00f06762d3296a7",
-        "manifest": "4aa24fb4b2c08cfc6ab281f22ba8e25ce7ccafc7d9072139ab8a54ff4b631f25",
-        "patch": "c425043513ea890093539fddb28cc6c7f9efe514aa1574359f3a8d472cb35e11",
-        "identity": "c425043513ea890093539fddb28cc6c7f9efe514aa1574359f3a8d472cb35e11"
-      }
-    },
-    {
       "id": "photocraft-clean-cutout",
       "app": "photocraft",
       "title": "Clean cutout",
@@ -3409,22 +3425,6 @@
         "manifest": "707aa1c22f686669b58dc345ee1486d09c0693c7cccd3a8f5b52a16cc4573016",
         "patch": "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761",
         "identity": "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761"
-      }
-    },
-    {
-      "id": "photocraft-layer-names",
-      "app": "photocraft",
-      "title": "Find and replace layer names",
-      "summary": "Rename selected layers while keeping the rest of each name.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/photocraft/photocraft-layer-names",
-      "status": "source",
-      "source": {
-        "id": "photocraft-layer-names",
-        "version": 1,
-        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
-        "manifest": "49d925708141fe3117739778e7f3b34b775ccc0e104e0ed49caf27cefe7d5dba",
-        "patch": "a400059e129f494705f5e23dd4b7750c6ddd2ec0a3c3af276e37e747166d386e",
-        "identity": "a400059e129f494705f5e23dd4b7750c6ddd2ec0a3c3af276e37e747166d386e"
       }
     }
   ]

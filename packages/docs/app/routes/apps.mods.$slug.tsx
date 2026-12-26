@@ -25,6 +25,7 @@ import {
 import type enUS from "../i18n/en-US";
 import { socialCard } from "../lib/social-card.server";
 import type { loader as rootLoader } from "../root";
+import type { loader as localizedLoader } from "./$locale.apps.mods.$slug";
 
 export function clientLoader({
   params,
@@ -59,7 +60,7 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
     : [{ name: "robots", content: "noindex" }];
 
 export default function Detail() {
-  const result = useLoaderData<typeof loader>();
+  const result = useLoaderData<typeof localizedLoader>();
   const path = useStorePath();
   const t = useT();
   if (!result) return <h1>404</h1>;
@@ -74,7 +75,7 @@ export default function Detail() {
             <IconArrowLeft size={16} aria-hidden className="rtl:rotate-180" />
             {t("store.seeAllMods")}
           </Link>
-          <StoreModDetail mod={result.mod} />
+          <StoreModDetail mod={result.mod} translated={result.benefits} />
           <ModHost mod={result.mod} />
         </GridInner>
       </PageSection>

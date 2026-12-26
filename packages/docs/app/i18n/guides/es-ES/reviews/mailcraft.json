@@ -1,0 +1,368 @@
+{
+  "units": {
+    "rev:mailcraft:title": {
+      "h": "13fc49e4cae3",
+      "t": "Análisis de MailCraft 2027: ¿Puede sustituir a Outlook?"
+    },
+    "rev:mailcraft:desc": {
+      "h": "7c94706b9d79",
+      "t": "La bandeja de entrada de ejemplo de MailCraft muestra su diseño clásico de Outlook. Sus creadores dicen que la app de escritorio puede importar archivos .pst, pero no puede volver a guardarlos."
+    },
+    "rev:mailcraft:edition": {
+      "h": "0d2528390d08",
+      "t": "Análisis de diciembre de 2026 · versión 0.17.1 de Agent-Native"
+    },
+    "rev:mailcraft:v.intro": {
+      "h": "ba79fec431ce",
+      "t": "**La versión de Agent-Native te permite probar la disposición con correos de muestra.** También puede abrir correos guardados en este ordenador como archivos .eml o .mbox, pero no puede conectarse a una bandeja de entrada activa ni enviar o recibir correo.\n\nPara eso, necesitarás la aplicación de escritorio gratuita y de código abierto de MailCraft, disponible para Windows, Mac o Linux. Sus creadores indican que es compatible con archivos de Outlook y cuentas de trabajo de Microsoft 365.\n\nNo conectamos ninguna cuenta ni importamos ningún archivo."
+    },
+    "rev:mailcraft:v.good[0]": {
+      "h": "a6a3aae34b46",
+      "t": "**El diseño resulta familiar si usa Outlook clásico.** La guía de MailCraft indica que puede reducir la cinta a una sola fila para dejar más espacio para el correo."
+    },
+    "rev:mailcraft:v.good[1]": {
+      "h": "09afc2014458",
+      "t": "**La app de escritorio puede importar sus correos antiguos.** MailCraft dice que importa el correo, los contactos, las entradas del calendario y las tareas de un archivo .pst de Outlook y los guarda en el ordenador. Las notas y las entradas del diario se conservan, pero todavía no hay ninguna pantalla para leerlas. Si vuelve a Outlook, MailCraft no puede guardar un archivo .pst por usted."
+    },
+    "rev:mailcraft:v.good[2]": {
+      "h": "41821c5386b6",
+      "t": "**La app de escritorio le ayuda a planificar reuniones.** Con una cuenta de trabajo de Microsoft 365, MailCraft dice que puede consultar la disponibilidad de sus compañeros, añadir un enlace de Teams, hacer un seguimiento de las respuestas y proponer otra hora. Puede comparar calendarios de un día cada vez, pero no reservar una sala. Pruebe una invitación con un compañero antes de confiar en esta función."
+    },
+    "rev:mailcraft:v.bad[0]": {
+      "h": "85a76b84bfbf",
+      "t": "**Es posible que su cuenta de trabajo bloquee MailCraft.** La empresa de un usuario no permitió apps externas. Los creadores de MailCraft también advierten que algunas cuentas de Outlook.com pueden recibir correo, pero no enviarlo. Antes de cambiarse, pruebe a enviarse un mensaje desde la app de escritorio."
+    },
+    "rev:mailcraft:v.bad[1]": {
+      "h": "4f832615acc5",
+      "t": "**Tendrá que organizar la mayor parte del correo por su cuenta.** No están la bandeja de entrada Prioritarios ni los Pasos rápidos de Outlook, y tampoco hay un botón para posponer. En la app de escritorio, las cuentas de Gmail conservan las categorías propias de Gmail, como Promociones. Para las demás cuentas, puede crear reglas que muevan los boletines cuando lleguen, pero tendrá que configurar cada regla."
+    },
+    "rev:mailcraft:v.bad[2]": {
+      "h": "40c4c1da8cc9",
+      "t": "**No avisa cuando está cerrada.** En el ordenador, los recordatorios de reuniones y las alertas de correo nuevo solo aparecen mientras MailCraft está abierta. Además, un mensaje programado se enviará tarde si la app no está en ejecución. Una opción permite mantener MailCraft en segundo plano al cerrar la ventana. No hay app para iPhone y la de Android solo admite cuentas de Microsoft."
+    },
+    "rev:mailcraft:choice": {
+      "h": "143ec5392739",
+      "t": "Una app gratuita de correo y calendario con el aspecto del Outlook clásico"
+    },
+    "rev:mailcraft:reason": {
+      "h": "b4cb95f04064",
+      "t": "**Pruebe el diseño clásico de Outlook en Apps & Mods.** Para abrir un archivo .pst o conectar su cuenta de trabajo de Microsoft 365, descargue la app de escritorio de MailCraft y compruebe que puede iniciar sesión y enviar correo."
+    },
+    "rev:mailcraft:win.alt": {
+      "h": "7edbb342872e",
+      "t": "La bandeja de entrada de MailCraft con la cinta completa abierta, las carpetas a la izquierda y un mensaje a la derecha"
+    },
+    "rev:mailcraft:slides[0].alt": {
+      "h": "574a3d03d394",
+      "t": "Una semana de reuniones ficticias en el calendario de MailCraft"
+    },
+    "rev:mailcraft:slides[1].alt": {
+      "h": "fbf4ec8f5918",
+      "t": "Bandeja de entrada de demostración integrada de MailCraft 0.17.1 mientras se desplaza. La grabación está acelerada y muestra un puntero."
+    },
+    "rev:mailcraft:slides[1].caption": {
+      "h": "6af48e7875d6",
+      "t": "La bandeja de entrada de demostración integrada, no un buzón real."
+    },
+    "rev:mailcraft:slides[1].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "Bandeja de entrada de demostración integrada de MailCraft 0.17.1 mientras se desplaza. La grabación está acelerada y muestra un puntero."
+    },
+    "rev:mailcraft:slides[1].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "La bandeja de entrada de demostración integrada, no un buzón real."
+    },
+    "rev:mailcraft:headline": {
+      "h": "509f56ca98fc",
+      "t": "¿MailCraft se parece a Outlook?"
+    },
+    "rev:mailcraft:body": {
+      "h": "a7fd006a645a",
+      "t": "**Los creadores de MailCraft muestran una vista familiar para quienes hayan usado el Outlook clásico.** La versión de Agent-Native abre un buzón de muestra con esa disposición para que puedas probarla.\n\nTambién puedes abrir correos guardados como archivos .eml o .mbox."
+    },
+    "rev:mailcraft:result": {
+      "h": "e4e8d3549123",
+      "t": "MailCraft es gratis. MailCraft for Business añade implementación, asistencia y funciones de pago para organizaciones. Conserva su dirección y su proveedor de correo, así que seguirá pagando cualquier coste de su buzón."
+    },
+    "rev:mailcraft:snag": {
+      "h": "da133dfaef82",
+      "t": "La versión de Agent-Native abre un buzón de ejemplo y puede leer archivos .eml o .mbox guardados en este ordenador. Para usar su propia cuenta en tiempo real, descargue la app de escritorio desde MailCraft."
+    },
+    "rev:mailcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funciones"
+    },
+    "rev:mailcraft:tradeoff": {
+      "h": "75cfd8bcffb0",
+      "t": "**La app de escritorio de MailCraft parece especialmente útil para gestionar varias bandejas de entrada en Linux.** Sus creadores describen una lista unificada, reglas e importación de archivos de Outlook. Antes de trasladar una cuenta de trabajo, compruebe dos cosas. MailCraft no puede abrir ni guardar archivos adjuntos de mensajes cifrados y no puede reservar salas de reuniones."
+    },
+    "rev:mailcraft:takeaway": {
+      "h": "25dede2f74ff",
+      "t": "**Pruebe MailCraft si echa de menos el Outlook clásico o quiere una app de correo de escritorio para Linux.** En la app de escritorio de MailCraft, empiece con una cuenta y envíese un mensaje. Si usa Microsoft 365, responda también a una invitación de reunión. Mantenga Outlook instalado mientras comprueba que su cuenta funciona.\n\n**Siga con Outlook si depende de Pasos rápidos o su empresa no autoriza otra app de correo.**"
+    },
+    "rev:mailcraft:feedback": {
+      "h": "ba6bed6d03a5",
+      "t": "Consultamos la documentación de MailCraft, las notas de las versiones y la lista de carencias conocidas, además de opiniones de sus usuarios. En la versión 0.17.1 de Agent-Native, elegimos el comando de importación de .pst. MailCraft indicó que el navegador no podía importar el archivo. No seleccionamos ningún archivo ni conectamos ninguna cuenta. La información sobre la app de escritorio procede de la documentación de MailCraft. Para Outlook, usamos páginas de Microsoft registradas hasta el 21 de diciembre de 2026. En Outlook para Mac 16.118, comprobamos los comandos del menú en inglés y las opciones de cuenta en los archivos de la app. No conectamos ningún buzón, enviamos mensajes ni reservamos salas. Las publicaciones en el propio registro de problemas de MailCraft no cuentan para la nota, porque la gente acude allí cuando algo falla. Los creadores de MailCraft son independientes de nosotros, pero creamos los dos mods para esta app. Las citas de incidencias de GitHub que se muestran aquí no se incluyen en el recuento de opiniones de usuarios."
+    },
+    "rev:mailcraft:compat.heading": {
+      "h": "00a72c0ebb89",
+      "t": "¿MailCraft funciona con Gmail y Outlook.com?"
+    },
+    "rev:mailcraft:compat.body": {
+      "h": "a6fa6373e3e9",
+      "t": "**Si usas Microsoft 365, prueba una invitación antes de confiar en ella.** Si usas otro servicio, sigue gestionando tus reuniones en la aplicación que utilizas ahora.\n\nMailCraft indica que se pueden mostrar los calendarios de iCloud, Fastmail y Nextcloud, pero no modificarlos."
+    },
+    "rev:mailcraft:compat.evidence": {
+      "h": "49af6c2c05ef",
+      "t": "La lista de MailCraft con las funciones que faltan"
+    },
+    "rev:mailcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Lo que aporta"
+    },
+    "rev:mailcraft:compat.table.takeaway": {
+      "h": "0a0a161ca6d5",
+      "t": "Empiece con una cuenta en la app de escritorio, envíese un mensaje y mantenga Outlook instalado mientras comprueba que todo funciona."
+    },
+    "rev:mailcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:mailcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué puede esperar"
+    },
+    "rev:mailcraft:compat.table.row[0].c[0]": {
+      "h": "087c1766ffae",
+      "t": "Solo archivos locales"
+    },
+    "rev:mailcraft:compat.table.row[0].c[1]": {
+      "h": "134ded472d03",
+      "t": "La versión de Agent-Native puede abrir archivos de correo .eml y .mbox guardados en este ordenador. No puede conectarse a una bandeja de entrada activa, enviar o recibir correo ni abrir archivos .pst; para eso necesita la app de escritorio."
+    },
+    "rev:mailcraft:compat.table.row[1].c[0]": {
+      "h": "050c33dcf070",
+      "t": "Importación descrita por sus creadores"
+    },
+    "rev:mailcraft:compat.table.row[1].c[1]": {
+      "h": "199a7e5a01cf",
+      "t": "MailCraft dice que la app de escritorio importa el correo, los contactos, las entradas del calendario y las tareas de un archivo .pst de Outlook, y los guarda en el ordenador. Las notas y las entradas del diario se conservan, pero todavía no hay ninguna pantalla para leerlas. MailCraft tampoco puede volver a guardar un archivo .pst."
+    },
+    "rev:mailcraft:compat.table.row[2].c[0]": {
+      "h": "4a90aa5a8831",
+      "t": "Descripción de sus creadores"
+    },
+    "rev:mailcraft:compat.table.row[2].c[1]": {
+      "h": "d7128d2440b3",
+      "t": "MailCraft dice que incluye correo, calendario e invitaciones. Puede consultar la disponibilidad de sus compañeros, añadir un enlace de Teams, hacer un seguimiento de las respuestas y proponer otra hora. Es posible que su empresa tenga que autorizar primero las apps externas; pruebe una invitación con un compañero."
+    },
+    "rev:mailcraft:compat.table.row[3].c[0]": {
+      "h": "9712d240a3df",
+      "t": "Compatibilidad parcial según la cuenta"
+    },
+    "rev:mailcraft:compat.table.row[3].c[1]": {
+      "h": "f9a57aef4b20",
+      "t": "MailCraft dice que Outlook.com importa el correo y el calendario, pero muchas cuentas nuevas no pueden enviar mensajes y es posible que las invitaciones nunca lleguen. Gmail importa el correo, pero no los contactos. Los borradores se quedan en ese ordenador y MailCraft todavía no puede enviar invitaciones por correo desde una cuenta de Gmail. Puede consultar un calendario de Google mediante un enlace web, pero no modificarlo."
+    },
+    "rev:mailcraft:story:old-mail.heading": {
+      "h": "514f9e907fe5",
+      "t": "¿Puedo importar años de correos antiguos?"
+    },
+    "rev:mailcraft:story:old-mail.body": {
+      "h": "c76dcd26a518",
+      "t": "**La aplicación de escritorio de MailCraft puede importar un archivo antiguo de Outlook, pero el resultado se guarda como una copia independiente.** Primero, comprueba dónde están los correos antiguos.\n\nSi todavía están en el servidor, conecta la cuenta en la aplicación de escritorio de MailCraft. Si solo tienes un archivo .pst de Outlook, MailCraft indica que la aplicación de escritorio puede importarlo y mostrarte qué se ha transferido.\n\nNo puede abrir archivos .ost.\n\n**Conserva el archivo original.** Los correos importados son una copia independiente.\n\nLos cambios no se reflejarán en Outlook y MailCraft no puede guardar un archivo .pst nuevo. No hemos probado la importación en la aplicación de escritorio.\n\nEl comando de importación de la versión de Agent-Native indica que el navegador no puede hacerlo."
+    },
+    "rev:mailcraft:story:old-mail.img[0].alt": {
+      "h": "9d55ac04bb58",
+      "t": "La ventana de importación de MailCraft, con opciones para elegir dónde guardar el correo y el calendario de un archivo antiguo de Outlook"
+    },
+    "rev:mailcraft:story:old-mail.credit[0]": {
+      "h": "e9aa90f48fef",
+      "t": "Use la app de escritorio para importar sus propios archivos."
+    },
+    "rev:mailcraft:story:meetings.heading": {
+      "h": "c7c3a416ccfd",
+      "t": "¿Puedo gestionar mis reuniones desde MailCraft?"
+    },
+    "rev:mailcraft:story:meetings.b[0].t[0]": {
+      "h": "f42c6bfe2d20",
+      "t": "**Depende de la dirección desde la que envíe las invitaciones.** Para una cuenta de trabajo de Microsoft 365, la guía de escritorio de MailCraft describe cómo consultar la disponibilidad de los compañeros, invitarlos, añadir un enlace de Teams y hacer un seguimiento de las respuestas. La app pregunta antes de enviar actualizaciones o cancelaciones. No lo hemos probado, así que primero haga una prueba con un compañero."
+    },
+    "rev:mailcraft:story:meetings.b[1].t[0]": {
+      "h": "3bf05a2b0269",
+      "t": "Si tiene una cuenta personal de Outlook.com, siga usando Outlook. Los creadores de MailCraft advierten que es posible que las invitaciones, las respuestas y las cancelaciones nunca lleguen. MailCraft no puede enviar invitaciones por correo desde una cuenta de Gmail ni desde un calendario guardado solo en el ordenador."
+    },
+    "rev:mailcraft:story:newsletters.heading": {
+      "h": "e6c36dd11520",
+      "t": "¿Puede separar los boletines de los correos personales?"
+    },
+    "rev:mailcraft:story:newsletters.body": {
+      "h": "c1d5562f1f97",
+      "t": "**Si usas Gmail, tienes ventaja.** La guía de MailCraft indica que la aplicación de escritorio muestra las categorías de Gmail, como Promociones y Social.\n\nPara otras cuentas, las notas de la versión explican cómo crear una regla haciendo clic con el botón derecho en un boletín.\n\nAun así, tendrás que configurar reglas para tus propios correos en la aplicación de escritorio."
+    },
+    "rev:mailcraft:qa[0][0]": {
+      "h": "29ea1fa382f6",
+      "t": "¿MailCraft es realmente gratis?"
+    },
+    "rev:mailcraft:qa[0][1]": {
+      "h": "1b929b6bc253",
+      "t": "**Sí, la app es gratuita para todo el mundo.** MailCraft for Business añade implementación, asistencia y funciones de pago para organizaciones. El código es público con las licencias MIT y Apache 2.0, que permiten a cualquiera usarlo o modificarlo. Si ahora paga por su buzón, seguirá haciéndolo."
+    },
+    "rev:mailcraft:qa[0][2]": {
+      "h": "4e48f7272230",
+      "t": "La licencia de MailCraft"
+    },
+    "rev:mailcraft:qa[1][0]": {
+      "h": "4f69ae4bbdaf",
+      "t": "¿Puedo usar MailCraft y Outlook al mismo tiempo?"
+    },
+    "rev:mailcraft:qa[1][1]": {
+      "h": "d97d086756be",
+      "t": "**Sí, con la app de escritorio de MailCraft.** Las dos apps pueden mostrar el mismo buzón si su correo está en un servidor, como ocurre con Microsoft 365 y Gmail. Un archivo .pst que importe en la app de escritorio será una copia independiente. Los cambios posteriores no se reflejarán en la otra app."
+    },
+    "rev:mailcraft:qa[1][2]": {
+      "h": "b9c83815329b",
+      "t": "A qué se conecta MailCraft"
+    },
+    "rev:mailcraft:qa[2][0]": {
+      "h": "acba0bea31ee",
+      "t": "¿MailCraft funcionará con mi cuenta de trabajo?"
+    },
+    "rev:mailcraft:qa[2][1]": {
+      "h": "d36da317de66",
+      "t": "**Use la app de escritorio de MailCraft con una cuenta de trabajo de Microsoft 365.** Es posible que su empresa tenga que aprobarla primero. Consulte con su administrador antes de cambiarse."
+    },
+    "rev:mailcraft:qa[2][2]": {
+      "h": "14497d4dcd50",
+      "t": "Carencias conocidas de MailCraft"
+    },
+    "rev:mailcraft:qa[3][0]": {
+      "h": "77205e13404a",
+      "t": "¿Hay una app de MailCraft para mi móvil?"
+    },
+    "rev:mailcraft:qa[3][1]": {
+      "h": "ec99e8653a7a",
+      "t": "**Solo para Android y solo con cuentas de Microsoft.** Si tiene un iPhone o usa Gmail, siga con la app de correo que ya tiene. Los mensajes leídos y eliminados deberían coincidir, porque ambas apps usan el mismo buzón."
+    },
+    "rev:mailcraft:qa[3][2]": {
+      "h": "176d1e0b20f8",
+      "t": "MailCraft en Google Play"
+    },
+    "rev:mailcraft:qa[4][0]": {
+      "h": "e944030a2e53",
+      "t": "¿MailCraft tiene IA?"
+    },
+    "rev:mailcraft:qa[4][1]": {
+      "h": "0b997177329d",
+      "t": "**No en su ventana.** No tiene asistente ni botón para escribir. Quienes ya usan una app de IA pueden conectarla a MailCraft, pero hace falta configurarla."
+    },
+    "rev:mailcraft:qa[4][2]": {
+      "h": "044b9d1925a2",
+      "t": "Conectar una app de IA a MailCraft"
+    },
+    "rev:mailcraft:qa[5][0]": {
+      "h": "57198c019508",
+      "t": "¿Funcionan los complementos de Outlook en MailCraft?"
+    },
+    "rev:mailcraft:qa[5][1]": {
+      "h": "7a8c2c1efccb",
+      "t": "**No.** Si su empresa depende de uno, como un botón para denunciar correos sospechosos, eso por sí solo puede hacer que siga usando Outlook. Un responsable de TI dijo que ese era el motivo por el que no podían cambiarse."
+    },
+    "rev:mailcraft:qa[5][2]": {
+      "h": "8be2055b2fd8",
+      "t": "Su petición a MailCraft"
+    },
+    "rev:mailcraft:rep:fb[0].love": {
+      "h": "82baeae32d70",
+      "t": "**Los calendarios compartidos funcionaron.** Una persona probó una cuenta de Exchange Online y pudo usar tanto su calendario personal como los calendarios compartidos."
+    },
+    "rev:mailcraft:rep:fb[0].miss": {
+      "h": "8afb862fa5bf",
+      "t": "**Conectar una cuenta.** La empresa de una persona bloqueaba las apps de terceros en Microsoft 365. Otra no pudo configurar sus cuentas POP3. Estos informes de GitHub no se incluyen en el recuento anterior."
+    },
+    "rev:mailcraft:rep:fb[0].q[0].text": {
+      "h": "352c7bc8e599",
+      "t": "He conectado una cuenta de prueba y parece que funciona, de forma similar a la implementación reciente de Thunderbird basada en MSGraph, pero con compatibilidad completa con calendarios y calendarios compartidos en Exchange Online"
+    },
+    "rev:mailcraft:rep:fb[0].q[0].source": {
+      "h": "3e824a6b95e5",
+      "t": "Mastodon, noviembre de 2026"
+    },
+    "rev:mailcraft:rep:fb[0].q[1].text": {
+      "h": "e0b3c9a93b77",
+      "t": "El entorno de Microsoft 365 de mi organización no permite aplicaciones personalizadas (de terceros), así que no puedo iniciar sesión en MailCraft con mi cuenta del trabajo."
+    },
+    "rev:mailcraft:rep:fb[0].q[1].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub, diciembre de 2026"
+    },
+    "rev:mailcraft:rep:fb[0].q[2].text": {
+      "h": "5664ff7ef715",
+      "t": "Quería configurar todas mis cuentas pop3 (solo tengo pop3) en mailcraft, pero parece imposible."
+    },
+    "rev:mailcraft:rep:fb[0].q[2].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub, diciembre de 2026"
+    },
+    "orig:outlook:plans": {
+      "h": "82727664e8c6",
+      "t": "Outlook para Mac es gratuito para uso personal. Microsoft ofrece correo sin anuncios por una tarifa. Microsoft 365 Personal incluye Word y Excel y cuesta $9.99 al mes o $99.99 al año en EE. UU. Precios consultados en diciembre de 2026."
+    },
+    "orig:outlook:guideLink": {
+      "h": "e4093939fba2",
+      "t": "Ver alternativas gratuitas a Outlook"
+    },
+    "orig:outlook:slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "Configuración de la Lista de mensajes de Microsoft Outlook, con Prioritarios y Otros seleccionados"
+    },
+    "orig:outlook:ch[0].fit": {
+      "h": "943d52a602bf",
+      "t": "para correo y calendario con sus propias aplicaciones para móvil"
+    },
+    "orig:outlook:ch[1].fit": {
+      "h": "1c1c61bbc167",
+      "t": "para trasladar el correo de una pequeña empresa fuera de Microsoft"
+    },
+    "gr:reviews/mailcraft:MailCraft:Compatibility.s": {
+      "h": "fe143b860de8",
+      "t": "No lo hemos probado porque no tenemos 10 borradores de Outlook de otras personas que podamos usar."
+    },
+    "gr:reviews/mailcraft:MailCraft:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "Aún no se puede probar"
+    },
+    "gr:reviews/mailcraft:MailCraft:Performance.s": {
+      "h": "deeb0c1836c4",
+      "t": "No hemos cronometrado estas apps. El creador de MailCraft dice que su app para Mac aún no está firmada con un certificado de Apple, así que no la instalamos para hacer una prueba de velocidad."
+    },
+    "gr:reviews/mailcraft:MailCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    },
+    "gr:reviews/mailcraft:MailCraft:User feedback.s": {
+      "h": "35611fa40088",
+      "t": "Hemos verificado menos de 10 opiniones de primera mano sobre la app de correo MailCraft, así que no hemos puntuado las opiniones de los usuarios."
+    },
+    "gr:reviews/mailcraft:MailCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Muy pocos informes"
+    },
+    "gr:reviews/mailcraft:Microsoft Outlook:Compatibility.s": {
+      "h": "fe143b860de8",
+      "t": "No lo hemos probado porque no tenemos 10 borradores de Outlook de otras personas que podamos usar."
+    },
+    "gr:reviews/mailcraft:Microsoft Outlook:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "Aún no se puede probar"
+    },
+    "gr:reviews/mailcraft:Microsoft Outlook:Performance.s": {
+      "h": "deeb0c1836c4",
+      "t": "No hemos cronometrado estas apps. El creador de MailCraft dice que su app para Mac aún no está firmada con un certificado de Apple, así que no la instalamos para hacer una prueba de velocidad."
+    },
+    "gr:reviews/mailcraft:Microsoft Outlook:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    }
+  }
+}

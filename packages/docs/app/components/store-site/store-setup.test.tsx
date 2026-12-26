@@ -443,7 +443,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    mod: 160,
+    // oracle-change: Find duplicate pages, Find and replace layer names and Copy all text open directly in Desktop.
+    mod: 163,
     app: 27,
     search: 6,
     terminal: terminal.length,

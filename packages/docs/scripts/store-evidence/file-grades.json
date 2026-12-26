@@ -663,7 +663,7 @@
         "passed": 8,
         "total": 12,
         "label": "Sibelius MusicXML scores with matching parts, measures, notes and lyrics",
-        "detail": "8 of 12 medieval scores exported from Sibelius 7.5.1 as MusicXML kept their parts, measures, notes and lyrics in MuseScore Studio 4.7.8 on Linux. One lost two lyric entries. The command-line check stopped on three others. We didn’t check layout, playback or sending edits back to Sibelius. Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US."
+        "detail": "8 of 12 medieval scores exported from Sibelius 7.5.1 as MusicXML kept their parts, measures, notes and lyrics in MuseScore Studio 4.7.8 on Linux. One score lost two lyric entries. MuseScore’s converter stopped on three other scores. When we told it to ignore score warnings, it changed some note lengths in all three and dropped 24 lyric entries in one. We didn’t check layout, playback or sending edits back to Sibelius. Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US."
       }
     }
   },
@@ -682,13 +682,24 @@
       }
     }
   },
+  "conductor": {
+    "label": "Projects that kept the exact edit",
+    "total": 10,
+    "passed": {},
+    "separate": {
+      "T3 Code": {
+        "method": "save",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept the exact edit",
+        "detail": "T3 Code 0.1.18 saved the exact edit in all 10 published npm projects. We used its Files editor in Chromium on Ubuntu 24.04 to add “Example ” at the start of each package description. We checked all 74 files and found no other changes. We didn’t use an AI agent or reopen the projects in another editor."
+      }
+    }
+  },
   "claude-code": {
     "label": "Package folders whose package.json kept our edit",
     "total": 10,
-    "note": "We asked each app to read the name and version in 10 published npm packages, add one blank line at the end of package.json and leave all other files unchanged. We ran them offline on Ubuntu 24.04 with scripted replies.",
-    "counts": {
-      "Codex CLI": "Codex CLI 0.180.0 kept the edit in 9 verified cases. Our check expected the wrong line ending in the tenth package, agent-base, leaving too few verified results for a grade."
-    },
+    "note": "We asked each app to read the name and version in 10 published npm packages, add one blank line at the end of package.json and leave all other files unchanged. We ran them offline with scripted replies.",
     "passed": {},
     "separate": {
       "OpenCode": {
@@ -696,7 +707,15 @@
         "passed": 10,
         "total": 10,
         "label": "Projects that kept the exact edit",
-        "detail": "Version 1.19.6 saved the exact edit in 10 of 10 projects. We checked all 74 files and found no other changes. Visual Studio Code couldn’t start to reopen the projects, so we haven’t graded the round trip."
+        "detail": "On Ubuntu 24.04, version 1.19.6 saved the exact edit in 10 of 10 projects. We checked all 74 files and found no other changes. Visual Studio Code couldn’t start to reopen the projects, so we haven’t graded the round trip."
+      },
+      "Codex CLI": {
+        "method": "save",
+        "sampleLabel": "projects, exact blank-line saves only",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept one extra blank line in package.json",
+        "detail": "Codex CLI 0.180.0 saved exactly one extra blank line in all 10 projects. We checked all 76 files and found no other changes. We ran nine projects on Ubuntu 24.04 with the sandbox off and one on macOS 26.6.2 with the workspace-write sandbox. We used chownr in place of agent-base because our check expected the wrong line ending in agent-base. This grade covers only that edit. We didn’t check reopening in another editor."
       }
     }
   },
@@ -861,16 +880,20 @@
     "label": "Projects that kept the exact edit",
     "total": 10,
     "passed": {},
-    "counts": {
-      "Zed": "0 of 10 projects kept our extra blank line at the end of package.json. Zed 1.33.0 defaults to one final newline, so we don’t grade that edit. All other content stayed intact."
-    },
     "separate": {
+      "Zed": {
+        "method": "save",
+        "passed": 9,
+        "total": 10,
+        "label": "Projects that kept the edit with no other byte changes",
+        "detail": "Zed 1.33.0 on Ubuntu 24.04 kept the word “Example” we added to the description in all 10 published npm projects. Nine matched byte for byte after that edit. In agent-base, Zed’s default setting added a final newline to package.json where there was none. All 64 other files were unchanged."
+      },
       "VS Code (OSS)": {
         "method": "save",
         "passed": 10,
         "total": 10,
-        "label": "Projects that kept the exact edit",
-        "detail": "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We checked all 74 files. We couldn’t reopen the projects in Visual Studio Code."
+        "label": "Projects that kept the edit with no other byte changes",
+        "detail": "In code-server 4.150.0 on Ubuntu 24.04, we added the word “Example” to the description in package.json in the same 10 published npm projects as in Zed. All 10 matched byte for byte after that edit. All 64 other files were unchanged."
       }
     }
   }

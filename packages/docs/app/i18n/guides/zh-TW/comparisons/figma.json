@@ -1,0 +1,816 @@
+{
+  "units": {
+    "alt:figma:lead": {
+      "h": "943e74dea481",
+      "t": "對跨專案共用設計圖庫的團隊，Figma 仍佔優勢。單人工作時，選擇就變成離線做原型，或直接編輯 .fig 檔案。"
+    },
+    "alt:figma:overview": {
+      "h": "c1a8a5113e11",
+      "t": "如果你需要的是能運作的網頁而不是設計檔案，Agent-Native Design 採取不同做法。"
+    },
+    "alt:figma:orig.intro": {
+      "h": "e773940ebf74",
+      "t": "你可以分享設計連結，讓所有人在同一個檔案裡工作。"
+    },
+    "alt:figma:orig.slides[0].alt": {
+      "h": "02d134c92b54",
+      "t": "Figma 中開啟的數位錢包網頁，左邊有頁面與圖層，右邊有頁面設定"
+    },
+    "alt:figma:orig.slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:orig.slides[1].alt": {
+      "h": "f9ab1432aef6",
+      "t": "Figma 中選取的「下載 PDF」按鈕，右邊有它的元件設定"
+    },
+    "alt:figma:orig.slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:orig.slides[2].alt": {
+      "h": "512c61e79bc8",
+      "t": "Figma 中選取的頁面標題，右邊有它的文字樣式"
+    },
+    "alt:figma:orig.slides[2].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:orig.rev.intro": {
+      "h": "970861fbe913",
+      "t": "Figma 把整個團隊的畫面放在同一個共用檔案裡。**把你的作品傳給別人，就是傳一條連結。**"
+    },
+    "alt:figma:orig.rev.good[0]": {
+      "h": "fb60cdfb9148",
+      "t": "**每個人看的是同一份設計。** 人們直接在他們指的那個按鈕上留言，也沒人要問哪個版本最新。"
+    },
+    "alt:figma:orig.rev.good[1]": {
+      "h": "ef75f9137902",
+      "t": "**改一次按鈕，到處都跟著改。** 檔案裡每個副本都會跟隨原版，付費方案還能跨檔案共用。這讓大型產品保持一致外觀。"
+    },
+    "alt:figma:orig.rev.good[2]": {
+      "h": "d69ab4d8118d",
+      "t": "**你的客戶能在手機上試用。** 把畫面連結起來並傳送原型，他們點一點就能看，不用安裝任何東西。"
+    },
+    "alt:figma:orig.rev.bad[0]": {
+      "h": "e44bb68b4242",
+      "t": "**團隊越大，帳單越大。** Professional 方案的完整席位年繳每月 $16，或月繳 $20。Organization 方案是 $55，按年繳費。"
+    },
+    "alt:figma:orig.rev.bad[1]": {
+      "h": "18e5ba3a4046",
+      "t": "**比以前更難學了。** 一位長期使用者表示，簡單工作現在藏在好幾層選單後面。如果你只需快速草圖，可能會覺得太多。"
+    },
+    "alt:figma:orig.rev.bad[2]": {
+      "h": "b46b466bb71d",
+      "t": "**你的檔案住在 Figma 那裡。** 你可以逐一檔案存副本，但留言和舊版本會留下來。若檔案是別人的，對方可以禁止複製。"
+    },
+    "alt:figma:orig.rev.q[0].text": {
+      "h": "8f298a62432e",
+      "t": "…Figma 的協作功能價值無比，所以我們什麼都用它做。"
+    },
+    "alt:figma:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:figma:orig.rev.q[1].text": {
+      "h": "e20514c5c94a",
+      "t": "簡單工作現在要穿過多層選單，新使用者的學習曲線很陡…"
+    },
+    "alt:figma:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:figma:orig.rev.link": {
+      "h": "20ff9c696695",
+      "t": "造訪 Figma"
+    },
+    "alt:figma:orig.rev.qa[0].q": {
+      "h": "35559d971b07",
+      "t": "我的客戶要付錢才能看我的 Figma 設計嗎？"
+    },
+    "alt:figma:orig.rev.qa[0].a": {
+      "h": "3b23d1215bf8",
+      "t": "不用。只看和留言的人免費。你付錢給做設計的人，以及需要完整交付工具的開發者。"
+    },
+    "alt:figma:orig.rev.qa[0].sources[0]": {
+      "h": "6771db8dcd98",
+      "t": "Figma 的價格"
+    },
+    "alt:figma:orig.rev.qa[1].q": {
+      "h": "d179c0937a4b",
+      "t": "我可以不用網際網路使用 Figma 嗎？"
+    },
+    "alt:figma:orig.rev.qa[1].a": {
+      "h": "91c532ef4a90",
+      "t": "不行，無法整天工作。你可以繼續編輯已開啟的檔案，重新連線時會同步。Figma 表示沒有推出完整離線模式的計畫。"
+    },
+    "alt:figma:orig.rev.qa[1].sources[0]": {
+      "h": "dee4101da1d8",
+      "t": "Figma 說明離線工作"
+    },
+    "alt:figma:orig.rev.qa[2].q": {
+      "h": "cf6747d46337",
+      "t": "Figma 免費方案夠一個人用嗎？"
+    },
+    "alt:figma:orig.rev.qa[2].a": {
+      "h": "a4597f2865b2",
+      "t": "可以，學習和小工作都夠。草稿數量不限。共用團隊資料夾以三個設計檔案為限。"
+    },
+    "alt:figma:orig.rev.qa[2].sources[0]": {
+      "h": "6771db8dcd98",
+      "t": "Figma 的價格"
+    },
+    "alt:figma:app:figcraft.intro": {
+      "h": "f4f35d8da60d",
+      "t": "FigCraft 讓你離線設計，不用帳戶就能把畫面連結成可點選的原型。"
+    },
+    "alt:figma:app:figcraft.slides[0].alt": {
+      "h": "f2b03ef2bd4c",
+      "t": "FigCraft 中的平面海報「First light」，紫色山丘後有一顆黃太陽。指標把太陽拖上天空，再拖回山丘後面。"
+    },
+    "alt:figma:app:figcraft.slides[0].caption": {
+      "h": "577691db5e89",
+      "t": "我們自己的版本，內含模組。"
+    },
+    "alt:figma:app:figcraft.slides[0].clip.alt": {
+      "h": "f2b03ef2bd4c",
+      "t": "FigCraft 中的平面海報「First light」，紫色山丘後有一顆黃太陽。指標把太陽拖上天空，再拖回山丘後面。"
+    },
+    "alt:figma:app:figcraft.slides[0].clip.caption": {
+      "h": "577691db5e89",
+      "t": "我們自己的版本，內含模組。"
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "7a6a036a9def",
+      "t": "FigCraft 裡的一個矩形隨圓角半徑改變，從尖角變圓角又變回來。"
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "7a6a036a9def",
+      "t": "FigCraft 裡的一個矩形隨圓角半徑改變，從尖角變圓角又變回來。"
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "1c5d1d3f30e4",
+      "t": "FigCraft 中並排的海報、節目封面與票券，都顯示 Hokusai 的富士山版畫。海報被選取，左邊有頁面與圖層，右邊有它的大小與色彩。"
+    },
+    "alt:figma:app:figcraft.slides[3].alt": {
+      "h": "2ee0c68984a5",
+      "t": "FigCraft 開發者檢視裡的咖啡應用程式畫面，右邊面板顯示選取按鈕的大小、位置、圓角半徑、色彩與 CSS"
+    },
+    "alt:figma:app:figcraft.rev.intro": {
+      "h": "cf56fec7e611",
+      "t": "**你不用帳戶就能開始在 FigCraft 畫畫**，並把設計留在你的電腦上。"
+    },
+    "alt:figma:app:figcraft.rev.good[0]": {
+      "h": "51865fad30c6",
+      "t": "**依其文件，草圖、原型與開發者交付都整合在一個免費應用程式裡。** 它說明把畫面連結成原型，並給開發者大小、色彩與程式碼。"
+    },
+    "alt:figma:app:figcraft.rev.good[1]": {
+      "h": "d2c9a2f84082",
+      "t": "**試新版面不會遺失舊版面。** FigCraft 文件表示你可以在同一檔案裡命名並保留舊版本。"
+    },
+    "alt:figma:app:figcraft.rev.good[2]": {
+      "h": "ddcca3419928",
+      "t": "**跨畫面重用同一個按鈕。** 依其文件，改主要按鈕會更新它的副本。"
+    },
+    "alt:figma:app:figcraft.rev.bad[0]": {
+      "h": "4745e247d1a7",
+      "t": "**客戶看的原型較簡單。** FigCraft 文件表示匯出的網頁略去捲動與覆蓋層。"
+    },
+    "alt:figma:app:figcraft.rev.bad[1]": {
+      "h": "3e55783cb3e4",
+      "t": "**「取得」安裝網頁版。** 若你想要能用 AI 編輯的 Agent 分頁，需要 FigCraft 的桌面應用程式。"
+    },
+    "alt:figma:app:figcraft.rev.bad[2]": {
+      "h": "195dc366e5d6",
+      "t": "**你的 Figma 外掛無法執行。** 若你一週的工作靠其中二、三個，搬移前先想好沒了它們要怎麼做。"
+    },
+    "alt:figma:app:figcraft.rev.q[0].text": {
+      "h": "66e65187e192",
+      "t": "我在這個工具花的大部分時間，都是伸手找慣用工具，發現它們就在 Figma 放工具的地方。"
+    },
+    "alt:figma:app:figcraft.rev.q[0].source": {
+      "h": "aa65f4bebea4",
+      "t": "XDA Developers，2026"
+    },
+    "alt:figma:app:figcraft.rev.qa[0].q": {
+      "h": "eeb584f5c920",
+      "t": "從 FigCraft 分享私人設計安全嗎？"
+    },
+    "alt:figma:app:figcraft.rev.qa[0].a": {
+      "h": "18d69bc5a398",
+      "t": "私人工作請保持離線。FigCraft 的分享面板建議用公開伺服器，其文件表示停止分享後檔案還可能留在那裡。Agent-Native 版本會封鎖連到該伺服器。"
+    },
+    "alt:figma:app:figcraft.rev.qa[0].sources[0]": {
+      "h": "8911fbf7e60e",
+      "t": "FigCraft 的專案頁面"
+    },
+    "alt:figma:app:figcraft.rev.qa[1].q": {
+      "h": "87e57b7ca90b",
+      "t": "FigCraft 支援圖案填滿嗎？"
+    },
+    "alt:figma:app:figcraft.rev.qa[1].a": {
+      "h": "95e363959cea",
+      "t": "部分支援。你能在 FigCraft 裡製作。它自己的說明表示存 Figma 檔案時會略去圖案。"
+    },
+    "alt:figma:app:figcraft.rev.qa[1].sources[0]": {
+      "h": "643e226bd21e",
+      "t": "FigCraft 在 Figma 檔案裡保留什麼"
+    },
+    "alt:figma:app:figcraft.rev.qa[2].q": {
+      "h": "d857751a5286",
+      "t": "Agent-Native 版的 FigCraft 功能和完整應用程式一樣多嗎？"
+    },
+    "alt:figma:app:figcraft.rev.qa[2].a": {
+      "h": "fb1cb28ebffb",
+      "t": "不一樣。「取得」安裝網頁版。它顯示分享與圖庫控制項，但 Agent-Native 版本封鎖連到外部伺服器。只有桌面應用程式有 Agent 分頁。"
+    },
+    "alt:figma:app:figcraft.rev.qa[2].sources[0]": {
+      "h": "55ed7538e787",
+      "t": "Agent-Native 版本能連到什麼"
+    },
+    "alt:figma:app:figcraft.rev.qa[2].sources[1]": {
+      "h": "4be5490fd260",
+      "t": "FigCraft 說明 Agent 分頁"
+    },
+    "alt:figma:app:openpencil.intro": {
+      "h": "11d24ed672b6",
+      "t": "OpenPencil 適合對既有 Figma 檔案做小修改。我們檢查了 OpenPencil 0.18.0 的桌面應用程式檔案。「取得」在 Agent-Native 內安裝網頁版。"
+    },
+    "alt:figma:app:openpencil.slides[0].alt": {
+      "h": "465b3d864ef8",
+      "t": "OpenPencil 畫布上並排的三份設計：展覽節目、海報與票券，都顯示 Hokusai 的富士山版畫。左邊有頁面與圖層，右邊有設計設定。"
+    },
+    "alt:figma:app:openpencil.slides[0].caption": {
+      "h": "577691db5e89",
+      "t": "我們自己的版本，內含模組。"
+    },
+    "alt:figma:app:openpencil.slides[1].alt": {
+      "h": "1618cde744e9",
+      "t": "OpenPencil 裡一張自製的週末渡輪卡。橘色的登船徽章變藍，又復原成橘色，然後徽章與標籤被拖到右邊再拖回來。"
+    },
+    "alt:figma:app:openpencil.slides[1].clip.alt": {
+      "h": "1618cde744e9",
+      "t": "OpenPencil 裡一張自製的週末渡輪卡。橘色的登船徽章變藍，又復原成橘色，然後徽章與標籤被拖到右邊再拖回來。"
+    },
+    "alt:figma:app:openpencil.slides[2].alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil 裡一張自製的週末渡輪卡。選取橘色的登船徽章，點選填滿旁邊的加號，會加上蓋住橘色的灰色填滿。編輯選單裡的復原會把橘色帶回來。"
+    },
+    "alt:figma:app:openpencil.slides[2].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil 裡一張自製的週末渡輪卡。選取橘色的登船徽章，點選填滿旁邊的加號，會加上蓋住橘色的灰色填滿。編輯選單裡的復原會把橘色帶回來。"
+    },
+    "alt:figma:app:openpencil.rev.intro": {
+      "h": "597f37456b82",
+      "t": "**OpenPencil 適合對 Figma 設計做小修改。** 你可以改標題，並以相同格式另存副本。若客戶需要點過整個結帳流程，你需要另一種工具。"
+    },
+    "alt:figma:app:openpencil.rev.good[0]": {
+      "h": "9a42c69827cc",
+      "t": "**沒有轉換步驟。** 用另存新檔做一份獨立的 Figma 檔案，原檔保持不動。"
+    },
+    "alt:figma:app:openpencil.rev.good[1]": {
+      "h": "f18a5c95f326",
+      "t": "**你自己選 AI。** 開發者表示你可以叫它重新命名圖層或檢查對比。桌面應用程式能用你的 ChatGPT 方案，大多數其他服務需要你按量付費的金鑰。"
+    },
+    "alt:figma:app:openpencil.rev.good[2]": {
+      "h": "b2c587225c63",
+      "t": "**別人不用註冊就能加入。** 開發者表示傳一條連結，你們就能一起編輯檔案。任何有連結的人都能編輯，而且只有在持有檔案的人在線時才開啟。Agent-Native 版本略去這項。"
+    },
+    "alt:figma:app:openpencil.rev.bad[0]": {
+      "h": "bdc27e0ca6c9",
+      "t": "**客戶無法點過整個流程。** 畫面還不能連結成原型。若你要展示流程，這點就決定成敗。"
+    },
+    "alt:figma:app:openpencil.rev.bad[1]": {
+      "h": "0775ccf60ace",
+      "t": "**交回前檢查複雜設計。** OpenPencil 指南表示色彩、文字與元件的部分可能改變。"
+    },
+    "alt:figma:app:openpencil.rev.bad[2]": {
+      "h": "b56128f186ff",
+      "t": "**匯入後檢查每張圖片。** 我們開啟的一份設計中，OpenPencil 用灰色方塊代替兩張圖片，並略去了 Figma 標誌。"
+    },
+    "alt:figma:app:openpencil.rev.bad[3]": {
+      "h": "e7ad3e29ef33",
+      "t": "**你無法建立新文字或色彩樣式。** 你能用檔案裡已有的，也能為色彩與大小建立變數。沒有尋找與取代。在這裡建設計系統會很慢。"
+    },
+    "alt:figma:app:openpencil.rev.q[0].text": {
+      "h": "3af85a2bb102",
+      "t": "我一直把 OpenPencil 當 Figma 的直接替代品用，對我的需求運作良好。"
+    },
+    "alt:figma:app:openpencil.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:figma:app:openpencil.rev.q[1].text": {
+      "h": "de4f162dc075",
+      "t": "我試了 OpenPencil，對我想要的用途來說感覺非常卡，整體很干擾。"
+    },
+    "alt:figma:app:openpencil.rev.q[1].source": {
+      "h": "2cbd504c585d",
+      "t": "Open Source Design 論壇，2026"
+    },
+    "alt:figma:app:openpencil.rev.qa[0].q": {
+      "h": "e7f0b53b0172",
+      "t": "有兩個叫 OpenPencil 的應用程式嗎？"
+    },
+    "alt:figma:app:openpencil.rev.qa[0].a": {
+      "h": "bbf10c66723c",
+      "t": "有，而且彼此無關。這個在 openpencil.dev，可處理 Figma 檔案。另一個用自己的檔案格式，下載前請檢查網址。"
+    },
+    "alt:figma:app:openpencil.rev.qa[0].sources[0]": {
+      "h": "4c0dd0b5c56c",
+      "t": "一位開發者談兩個 OpenPencil"
+    },
+    "alt:figma:app:openpencil.rev.qa[1].q": {
+      "h": "60a156e23a7e",
+      "t": "OpenPencil 裡的 AI 要付錢嗎？"
+    },
+    "alt:figma:app:openpencil.rev.qa[1].a": {
+      "h": "1bb258f69971",
+      "t": "看你已經有什麼。應用程式免費，你可以連入 AI 服務的金鑰，或電腦上的模型。桌面應用程式也能用你的 ChatGPT 方案或程式碼助手。OpenPencil 的雲端方案包含額度。你可以忽略聊天功能，只管設計。"
+    },
+    "alt:figma:app:openpencil.rev.qa[1].sources[0]": {
+      "h": "0c0cbbc8e643",
+      "t": "OpenPencil 談 AI 服務"
+    },
+    "alt:figma:app:openpencil.rev.qa[1].sources[1]": {
+      "h": "ec1b5048a618",
+      "t": "OpenPencil 與 Figma 比較"
+    },
+    "alt:figma:app:design.intro": {
+      "h": "8c434da7b745",
+      "t": "我們的開源應用程式 Agent-Native Design 依其文件，能把描述變成網頁，但我們在這份指南裡沒有測試它。"
+    },
+    "alt:figma:app:design.slides[0].alt": {
+      "h": "d0663ca07f58",
+      "t": "Agent-Native Design 裡的健身網站，左邊有圖層，右邊有按鈕設定"
+    },
+    "alt:figma:app:design.slides[1].alt": {
+      "h": "c91ef1a9d2b0",
+      "t": "Agent-Native Design 深色主題裡的同一個健身網站"
+    },
+    "alt:figma:app:design.rev.intro": {
+      "h": "27134b3dacfb",
+      "t": "我們製作的 Agent-Native Design，用來從描述開始做網頁或應用程式。其文件表示，代理能把你的描述變成好幾份設計，你挑一份並調整圖層與設定。**紙面上，它更適合新的網頁或應用程式點子，而不是一堆舊 Figma 檔案，不過我們沒有測試它。**"
+    },
+    "alt:figma:app:design.rev.good[0]": {
+      "h": "88fb81e3db58",
+      "t": "**依其文件，畫面是真正的網頁**，所以展示時按鈕與選單能回應，畫面之間的連結也能運作。"
+    },
+    "alt:figma:app:design.rev.good[1]": {
+      "h": "9bdf5dbf84d7",
+      "t": "**你可以指出問題，請代理修復。** 你把留言釘在按鈕上傳給代理，它改那個部分並回覆。"
+    },
+    "alt:figma:app:design.rev.good[2]": {
+      "h": "a94d5fde339f",
+      "t": "**開發者可以從頁面的 HTML 開始。** 他們可以複製、下載，或用現成提示詞交給自己的程式碼代理。"
+    },
+    "alt:figma:app:design.rev.bad[0]": {
+      "h": "03c2fb9b7d61",
+      "t": "**它無法存 Figma 檔案。** 你可以匯出 Figma 能以可編輯圖層開啟的圖片格式，但無法與 Figma 團隊來回傳遞。"
+    },
+    "alt:figma:app:design.rev.bad[1]": {
+      "h": "9f3a8119327c",
+      "t": "**沒有共用的按鈕與樣式圖庫。** 改按鈕時，只有設計留在應用程式內，副本才會跟隨。設計接上你自己的程式碼時，那個連結就不運作。"
+    },
+    "alt:figma:app:design.rev.bad[2]": {
+      "h": "b87bef804194",
+      "t": "**匯入的 Figma 設計是翻譯，不是開啟。** Figma 檔案會變成網頁，所以有些效果是近似的，有些形狀會變成平面圖片。指南表示你會拿到一份變更報告。"
+    },
+    "alt:figma:app:design.rev.qa[0].q": {
+      "h": "b743436a30e9",
+      "t": "我在 Agent-Native Design 一定要用 AI 嗎？"
+    },
+    "alt:figma:app:design.rev.qa[0].a": {
+      "h": "b09445d9657b",
+      "t": "指南說明從空白頁開始，自己畫框架、形狀與文字，不必下提示詞。不過讓它與眾不同的就是代理。若你永遠不會用，FigCraft 更接近你熟悉的東西。"
+    },
+    "alt:figma:app:design.rev.qa[0].sources[0]": {
+      "h": "bfcb149361cb",
+      "t": "Agent-Native Design 的功能"
+    },
+    "alt:figma:app:design.rev.qa[1].q": {
+      "h": "053f4d591cb2",
+      "t": "Agent-Native Design 免費嗎？"
+    },
+    "alt:figma:app:design.rev.qa[1].a": {
+      "h": "ed01c63e3c01",
+      "t": "開始時免費。應用程式是開源的，我們託管的版本每日上限內有免費 AI 額度。你也可以改用自己的 AI 金鑰。"
+    },
+    "alt:figma:app:design.rev.qa[1].sources[0]": {
+      "h": "56fb78654bb7",
+      "t": "Agent-Native Design 的發行說明"
+    },
+    "alt:figma:app:design.rev.qa[2].q": {
+      "h": "9c513746d92e",
+      "t": "我能把 Figma 設計帶進 Agent-Native Design 嗎？"
+    },
+    "alt:figma:app:design.rev.qa[2].a": {
+      "h": "64ac49242ef3",
+      "t": "指南列出三種方式：貼 Figma 連結、複製貼上框架，或匯入檔案。它表示非常大的檔案無法從你的電腦匯入，請改用連結。"
+    },
+    "alt:figma:app:design.rev.qa[2].sources[0]": {
+      "h": "bfcb149361cb",
+      "t": "Agent-Native Design 的功能"
+    },
+    "alt:figma:compat.heading": {
+      "h": "2d04ec0f200d",
+      "t": "能把設計傳回給用 Figma 的人嗎？"
+    },
+    "alt:figma:compat.evidence": {
+      "h": "e818ccb1977c",
+      "t": "OpenPencil 對 Figma 檔案的說明"
+    },
+    "alt:figma:compat.table.takeaway": {
+      "h": "e229ea36f9f3",
+      "t": "保留原始檔案，並在 Figma 裡檢查傳回的副本。"
+    },
+    "alt:figma:compat.table.caption": {
+      "h": "f795a2af7bd3",
+      "t": "結果依各開發者的文件。Agent-Native Design 的 Figma 匯入我們沒有測試。"
+    },
+    "alt:figma:compat.table.col[0]": {
+      "h": "844aff77e67b",
+      "t": "存回 Figma"
+    },
+    "alt:figma:compat.table.col[1]": {
+      "h": "5bc05936d0ea",
+      "t": "可點選的原型"
+    },
+    "alt:figma:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "alt:figma:compat.table.row[0].c[0]": {
+      "h": "1afd1f2f4971",
+      "t": "匯出略去圖案"
+    },
+    "alt:figma:compat.table.row[0].c[1]": {
+      "h": "91673fb746b0",
+      "t": "可播放，較簡單"
+    },
+    "alt:figma:compat.table.row[0].c[2]": {
+      "h": "bb5341f2c9c3",
+      "t": "它的 Figma 匯出略去圖案填滿、留言與開發者備註。匯出的網頁略去捲動與覆蓋層。"
+    },
+    "alt:figma:compat.table.row[1].c[0]": {
+      "h": "433a21e503da",
+      "t": "複雜設計可能改變"
+    },
+    "alt:figma:compat.table.row[1].c[1]": {
+      "h": "7f40110dcbd0",
+      "t": "畫面還不能連結"
+    },
+    "alt:figma:compat.table.row[1].c[2]": {
+      "h": "cee051241902",
+      "t": "另存新檔會做一份獨立的 Figma 檔案，不需轉換。複雜設計裡色彩、文字與元件的部分可能改變。"
+    },
+    "alt:figma:compat.table.row[2].c[0]": {
+      "h": "9edbe9696899",
+      "t": "不存 Figma 檔案"
+    },
+    "alt:figma:compat.table.row[2].c[1]": {
+      "h": "3f083d0a0463",
+      "t": "有文件，未測試"
+    },
+    "alt:figma:compat.table.row[2].c[2]": {
+      "h": "d44d1bfddbcc",
+      "t": "它匯出的圖片，Figma 能以可編輯圖層開啟，不是能來回傳遞的 Figma 檔案。匯入時效果是近似的。"
+    },
+    "alt:figma:cred[0].text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:cred[1].text": {
+      "h": "590b4919ffe0",
+      "t": "FigCraft 與 OpenPencil 圖片：我們自己的版本，內含模組。"
+    },
+    "orig:figma:plans": {
+      "h": "dcdc412d4f4c",
+      "t": "Figma 免費方案包含不限量的草稿與每日的 AI 額度。Professional 方案的完整設計席位是**年繳每月 $16，或月繳 $20**。開發者席位是 $12 或 $15，協作席位是 $3 或 $5。Organization 方案完整席位 $55，Enterprise 方案 $90，皆按年繳費。只檢視與留言的人免費。查於 2026 年 12 月。"
+    },
+    "orig:figma:guideLink": {
+      "h": "691a7b678b43",
+      "t": "比較免費的 Figma 替代品"
+    },
+    "orig:figma:win.alt": {
+      "h": "23958de20687",
+      "t": "Figma 中開啟的數位錢包網頁，左邊有圖層，右邊有頁面設定"
+    },
+    "orig:figma:slides[0].alt": {
+      "h": "715dacfd0a02",
+      "t": "Figma 中開啟的數位錢包網頁"
+    },
+    "orig:figma:slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:slides[1].alt": {
+      "h": "f9ab1432aef6",
+      "t": "Figma 中選取的「下載 PDF」按鈕，右邊有它的元件設定"
+    },
+    "orig:figma:slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:slides[2].alt": {
+      "h": "512c61e79bc8",
+      "t": "Figma 中選取的頁面標題，右邊有它的文字樣式"
+    },
+    "orig:figma:slides[2].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:ch[0].fit": {
+      "h": "db990fde3454",
+      "t": "適合想要開源設計伺服器與原型的團隊"
+    },
+    "orig:figma:perf.summary": {
+      "h": "7b69ff45fc48",
+      "t": "FigCraft 開啟我們的大型設計約花 1.5 秒，OpenPencil 約需要 12.6 秒。複製頁面上的一切，FigCraft 花 0.6 秒、OpenPencil 4.5 秒，匯出一格成大型 PNG 則是 1.2 比 2 秒。開啟大檔案時你最能感覺到差異。這是一份有 9,704 個圖層的設計，所以小檔案感覺可能接近得多。FigCraft 在租用 Mac 上的副本瀏覽器裡執行，所以時間不包含載入網頁應用程式。Figma 與 Agent-Native Design 不在此次測試中。"
+    },
+    "orig:figma:perf.scope": {
+      "h": "4caf44f3fb55",
+      "t": "2026 年 12 月 25 日一份設計三項工作的中位數時間"
+    },
+    "orig:figma:perf.method": {
+      "h": "8deb3152cb41",
+      "t": "我們在 2026 年 12 月 25 日，於同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上，不連網際網路，測試 OpenPencil 0.18.0（其 Mac 應用程式）與 FigCraft 0.20.0（在 Chrome 159）。兩者開啟同一份含 9,704 個圖層與 36 張圖片的公開設計。每個應用程式每項工作做三次。OpenPencil 開啟時間相差很遠，所以兩個應用程式各又多開啟兩次。取中間的時間。每項工作每個應用程式有 0.1 秒寬限，不扣分。"
+    },
+    "orig:figma:perf.limits": {
+      "h": "3a7538203c91",
+      "t": "開啟從交出檔案（19.6 MB、36 張圖片）起，到頁面完整畫出為止。複製從 Cmd+D 起，到兩份副本都畫出且視窗不再變化為止。匯出是兩段等待相加：從匯出到應用程式匯出視窗出現，以及從點儲存到檔案寫入。OpenPencil 第一次開啟花 15.8 秒，之後四次是 12.4 至 12.7 秒。OpenPencil 換掉了 Mac 上沒有的五種字型。FigCraft 近似了部分向量線條樣式與影像濾鏡。設計的 75 個物件裡有五個是隱藏的。OpenPencil 也複製它們，FigCraft 則略去。FigCraft 本來也會略過 23 個鎖定物件，所以我們先在計時之外解鎖。另一位查閱者不看任何時間，比較了兩個應用程式中整頁與五格的畫面。就畫面所見，沒有任何東西遺失。我們從視窗畫面計時。FigCraft 開啟檔案時畫面最多相隔 0.9 秒，所以它可能比時間顯示稍早完成。以最早可能時刻計算，兩個等級都維持不變。無論略去哪一輪，FigCraft 三項工作都更快，兩個等級也都維持不變。我們在操作前確認應用程式在最前方，但沒有全程記錄畫面，所以短暫中斷可能未被發現。"
+    },
+    "orig:figma:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "我們的計時方式與每次執行結果"
+    },
+    "cmp:figma:gridIntro": {
+      "h": "79c7e9b23d00",
+      "t": "**四者都能做日常繪圖**：形狀、留言與自動版面，內容改變時能調整設計大小。團隊共用圖庫或依賴外掛時，Figma 拉開差距。免費應用程式之間最大的差距是原型。OpenPencil 還不能連結畫面。"
+    },
+    "cmp:figma:takeaway": {
+      "h": "f507a6605a46",
+      "t": "**若你獨自設計，可以換。** 新工作從 FigCraft 開始，並用 OpenPencil 處理必須傳回的 Figma 檔案。團隊共用圖庫、依賴外掛，或整天傳檔案時，就留在 Figma。"
+    },
+    "cmp:figma:method": {
+      "h": "9eb842e74ed0",
+      "t": "FigCraft 的功能分數對它的桌面助手與連入你自己的 AI 帳戶各給一半分。\n\n功能來自各專案的文件，以及我們說明有試用之處的實測。在 FigCraft 0.20.0 網頁版中，我們檢查了分享、圖庫、發布與 Agent 控制項。其餘 FigCraft 功能來自其文件。OpenPencil 功能依其文件與 Agent-Native 版本設定評定。「取得」安裝 FigCraft 網頁版。只有桌面應用程式能做的，我們算部分支援。我們自己的應用程式 Agent-Native Design，依其文件、公開程式碼與可重用元件的測試評定。它的設計工具我們沒有試過。功能分數是應用程式涵蓋清單的比例，部分支援算一半。\n\n我們在每個編輯器試了同樣的 21 份 Figma 設計。OpenPencil 0.18.0 從其 Mac 應用程式傳回 20 份副本。一份設計在 Linux 桌面應用程式逾時，我們把那次重測不計入數目。FigCraft 傳回 19 份副本，匯入兩份設計時當機。Figma 開啟全部 39 份傳回副本，不需修復。每份裡，我們改的標題都和我們輸入的完全一樣，位置正確且仍可編輯。\n\n除那次編輯外，我們在 Figma 檢查的畫面與原稿一致的有 20 份 OpenPencil 副本裡的 19 份、19 份 FigCraft 副本裡的 5 份。我們能判斷其他編輯器第一次開啟外觀的，只有 20 份 OpenPencil 副本中的 11 份、19 份 FigCraft 副本中的 6 份，看過的第一次畫面每一份都有差異。截圖太少、顯示不出足夠多的原設計，無法評定相容性，也無法說明設計雙向都正確的頻率。我們也沒有在「取得」安裝的 Agent-Native Design 版本測試 Figma 設計。Figma 是自己格式的參照，所以沒有另外測試它。它在整體分數算滿分。\n\n我們在 Safari 裡開啟原稿與傳回副本檢查，並執行 Figma 的字型協助工具。用 Safari 是因為在我們的設定裡無法完成桌面登入。兩份設計中，編輯用的 Mac 與檢查用的 Mac，Avenir 與 Avenir Next 版本不同。\n\n開發是自首次發布以來有公開發布的完整自然月佔比，最多算最近 12 個月。完整月份少於六個月的應用程式，還需要在首次發布後至少兩次公開更新，間隔至少兩週。FigCraft 首次發布於 2026 年 10 月，所以它的評級涵蓋一個完整月份。\n\n每個應用程式的使用者回饋來源都列在其回報裡。評級是正面回報的比例，混合回報算一半，應用程式需要 40 則回報才能得到評級。OpenPencil 與 Agent-Native Design 的回報我們核實不夠。GitHub 上回報的問題永遠不計入評級。"
+    },
+    "cmp:figma:row:open-figma.note": {
+      "h": "d4b4473119be",
+      "t": "FigCraft 與 OpenPencil 能開啟本機 Figma 檔案，但設計的部分可能改變。請保留原檔，以便對照檢查。Agent-Native Design 把 Figma 檔案變成網頁，所以有些效果是近似的。"
+    },
+    "cmp:figma:row:shape-tools.note": {
+      "h": "f0a42d8fd170",
+      "t": "四者都能畫矩形、橢圓形、線條與自訂形狀。"
+    },
+    "cmp:figma:row:components.note": {
+      "h": "9078f793f481",
+      "t": "改主要按鈕時，Figma、FigCraft 與 OpenPencil 的副本都會跟隨。在 Agent-Native Design 中，改原版色彩會更新連接的副本，除非副本有自己的色彩。這只在設計留在應用程式內時直接運作。我們在應用程式的公開程式碼與測試中看到，尚未試用。"
+    },
+    "cmp:figma:row:auto-layout.note": {
+      "h": "c1146ade98f2",
+      "t": "四者都能在內容改變時調整設計大小與間距。"
+    },
+    "cmp:figma:row:live-editing.note": {
+      "h": "4693a8559065",
+      "t": "FigCraft 稱其即時工作階段為預覽。人們可用無帳戶的代碼加入。OpenPencil 用連結開啟即時房間，一樣不用帳戶。兩者的 Agent-Native 版本都略去這項。FigCraft 的有分享按鈕，但連不到工作階段需要的伺服器。Agent-Native Design 的發行說明表示，別人編輯會出現在已開啟的設計裡。免費應用程式的即時工作階段我們都沒有試過。"
+    },
+    "cmp:figma:row:comments.note": {
+      "h": "75d990739675",
+      "t": "四者都能把留言釘在你指的位置。"
+    },
+    "cmp:figma:row:prototypes.note": {
+      "h": "45d6808d5894",
+      "t": "FigCraft 文件說明把畫面連結起來並播放原型。OpenPencil 還不能把一個畫面連到另一個，不過單一元件（如開關）可以回應。Agent-Native Design 製作網頁，其文件表示展示時畫面之間的連結能運作。"
+    },
+    "cmp:figma:row:libraries.note": {
+      "h": "12164b6f455f",
+      "t": "共用圖庫讓每個檔案用同一批按鈕與樣式。FigCraft 透過伺服器共用圖庫，不需團隊帳戶。在 OpenPencil 裡，別人只能透過你設定的儲存或其雲端服務用你的圖庫。Agent-Native 版本略去這項。FigCraft 的顯示圖庫控制項，但連不到伺服器。OpenPencil 的把圖庫留在你的電腦上。Agent-Native Design 沒有能在設計之間共用部件的圖庫。"
+    },
+    "cmp:figma:row:version-history.note": {
+      "h": "ca1486c9ac3b",
+      "t": "FigCraft 文件表示它在自己的檔案裡保留具名版本。OpenPencil 只有雲端服務上的檔案有版本歷史，而且仍是預覽版。Agent-Native Design 會存快照，可查看並還原。"
+    },
+    "cmp:figma:row:handoff.note": {
+      "h": "5ff37fe38bea",
+      "t": "在 Figma 裡任何人都能免費檢查大小並複製程式碼，完整開發模式需要開發者或完整席位。FigCraft 有尺寸、備註與程式碼，但不是每個開發模式工具都有。OpenPencil 文件列出 HTML、React 與 Vue 為程式碼選項。它缺少完整檢視面板。Agent-Native Design 顯示你選取內容的大小、樣式與 HTML。"
+    },
+    "cmp:figma:row:save-figma.note": {
+      "h": "ca18c7d6cd32",
+      "t": "FigCraft 文件表示它的 Figma 匯出略去留言、開發者備註、尺寸與圖案填滿。OpenPencil 指南提醒複雜設計可能改變，請在 Figma 裡檢查副本。Agent-Native Design 匯出 Figma 能編輯的圖片，不是 Figma 檔案。"
+    },
+    "cmp:figma:row:plugins.note": {
+      "h": "d6b4a4b35d30",
+      "t": "Figma 的外掛在任何免費應用程式都無法執行。FigCraft 有自己的一套小型外掛系統。OpenPencil 沒有外掛面板，但能執行為 Figma 外掛工具撰寫的指令碼。"
+    },
+    "cmp:figma:row:ai.note": {
+      "h": "c4de5f8c4942",
+      "t": "Figma 的 AI 有額度上限，Agent-Native Design 附的 AI 也一樣。FigCraft 桌面應用程式有 Agent 分頁，但瀏覽器版與 Agent-Native 版本沒有。OpenPencil 指南說明有 AI 聊天，其雲端方案包含 AI 額度。這些助手我們沒有試過。Agent-Native Design 的代理在同一個視窗裡工作。"
+    },
+    "cmp:figma:row:own-ai.note": {
+      "h": "b925dce96aea",
+      "t": "Figma 能否搭配你自己的 AI 帳戶，我們無法確認。FigCraft 桌面應用程式能連到你已付費的 AI 帳戶。網頁版在 Agent 設定背後沒有助手，連入帳戶也未測試。OpenPencil 也能搭配你自己的 AI 帳戶。Agent-Native Design 的發行說明表示你能用自己的 AI 金鑰，也能從 Claude、ChatGPT 或 Codex 使用它。"
+    },
+    "cmp:figma:row:own-files.note": {
+      "h": "ba275700e4b4",
+      "t": "Figma 把你的檔案留在它的伺服器上。你能存一份副本，不含留言或版本歷史，檔案擁有者可以禁止檢視者複製。FigCraft 與 OpenPencil 把一般檔案留在你的電腦上。Agent-Native Design 把設計留在伺服器上，我們的或你運行的伺服器，你能把它們下載成網頁。"
+    },
+    "cmp:figma:fb[0].love": {
+      "h": "17913f48126b",
+      "t": "**一起工作。** 一位使用者稱 Figma 做這件事的工具「價值無比」。"
+    },
+    "cmp:figma:fb[0].miss": {
+      "h": "53222aab918e",
+      "t": "**選單更簡單。** 一位使用者表示簡單工作現在要穿過好幾層選單，新使用者很難學。"
+    },
+    "cmp:figma:fb[0].q[0].text": {
+      "h": "8f298a62432e",
+      "t": "…Figma 的協作功能價值無比，所以我們什麼都用它做。"
+    },
+    "cmp:figma:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:figma:fb[0].q[1].text": {
+      "h": "e20514c5c94a",
+      "t": "簡單工作現在要穿過多層選單，新使用者的學習曲線很陡…"
+    },
+    "cmp:figma:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:figma:fb[1].love": {
+      "h": "9b8928f4f045",
+      "t": "**熟悉的版面。** 一位評論者總能在 Figma 放工具的地方找到工具。"
+    },
+    "cmp:figma:fb[1].q[0].text": {
+      "h": "66e65187e192",
+      "t": "我在這個工具花的大部分時間，都是伸手找慣用工具，發現它們就在 Figma 放工具的地方。"
+    },
+    "cmp:figma:fb[1].q[0].source": {
+      "h": "aa65f4bebea4",
+      "t": "XDA Developers，2026"
+    },
+    "cmp:figma:fb[2].love": {
+      "h": "ac4e0e12413c",
+      "t": "**Figma 的替身。** 一位使用者用它代替 Figma，表示對自己的需求運作良好。"
+    },
+    "cmp:figma:fb[2].miss": {
+      "h": "72d8111167ee",
+      "t": "**速度。** 一位使用者發現 OpenPencil 對自己的工作「非常卡」。"
+    },
+    "cmp:figma:fb[2].q[0].text": {
+      "h": "3af85a2bb102",
+      "t": "我一直把 OpenPencil 當 Figma 的直接替代品用，對我的需求運作良好。"
+    },
+    "cmp:figma:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:figma:fb[2].q[1].text": {
+      "h": "de4f162dc075",
+      "t": "我試了 OpenPencil，對我想要的用途來說感覺非常卡，整體很干擾。"
+    },
+    "cmp:figma:fb[2].q[1].source": {
+      "h": "2cbd504c585d",
+      "t": "Open Source Design 論壇，2026"
+    },
+    "cmp:figma:trial.summary": {
+      "h": "7b69ff45fc48",
+      "t": "FigCraft 開啟我們的大型設計約花 1.5 秒，OpenPencil 約需要 12.6 秒。複製頁面上的一切，FigCraft 花 0.6 秒、OpenPencil 4.5 秒，匯出一格成大型 PNG 則是 1.2 比 2 秒。開啟大檔案時你最能感覺到差異。這是一份有 9,704 個圖層的設計，所以小檔案感覺可能接近得多。FigCraft 在租用 Mac 上的副本瀏覽器裡執行，所以時間不包含載入網頁應用程式。Figma 與 Agent-Native Design 不在此次測試中。"
+    },
+    "cmp:figma:trial.method": {
+      "h": "51aec8440862",
+      "t": "我們在 2026 年 12 月 25 日，於同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上，不連網際網路，測試 OpenPencil 0.18.0（其 Mac 應用程式）與 FigCraft 0.20.0（在 Chrome 159）。兩者開啟同一份含 9,704 個圖層與 36 張圖片的公開設計。每個應用程式每項工作做三次。OpenPencil 開啟時間相差很遠，所以兩個應用程式各又多開啟兩次。取中間的時間。每項工作每個應用程式有 0.1 秒寬限，不扣分。開啟從交出檔案（19.6 MB、36 張圖片）起，到頁面完整畫出為止。複製從 Cmd+D 起，到兩份副本都畫出且視窗不再變化為止。匯出是兩段等待相加：從匯出到應用程式匯出視窗出現，以及從點儲存到檔案寫入。OpenPencil 第一次開啟花 15.8 秒，之後四次是 12.4 至 12.7 秒。OpenPencil 換掉了 Mac 上沒有的五種字型。FigCraft 近似了部分向量線條樣式與影像濾鏡。設計的 75 個物件裡有五個是隱藏的。OpenPencil 也複製它們，FigCraft 則略去。FigCraft 本來也會略過 23 個鎖定物件，所以我們先在計時之外解鎖。另一位查閱者不看任何時間，比較了兩個應用程式中整頁與五格的畫面。就畫面所見，沒有任何東西遺失。我們從視窗畫面計時。FigCraft 開啟檔案時畫面最多相隔 0.9 秒，所以它可能比時間顯示稍早完成。以最早可能時刻計算，兩個等級都維持不變。無論略去哪一輪，FigCraft 三項工作都更快，兩個等級也都維持不變。我們在操作前確認應用程式在最前方，但沒有全程記錄畫面，所以短暫中斷可能未被發現。"
+    },
+    "cmp:figma:qa[0][0]": {
+      "h": "a02f05531b88",
+      "t": "最好的免費 Figma 替代品是什麼？"
+    },
+    "cmp:figma:qa[0][1]": {
+      "h": "9b4850cecd7c",
+      "t": "**若你獨自開始新東西，選 FigCraft。** 它最像 Figma，也能播放原型。若別人傳 Figma 檔案給你，並期待拿到一份傳回，選 OpenPencil。若你寧可描述畫面也不畫出來，試試我們做的 Agent-Native Design。"
+    },
+    "cmp:figma:qa[0][2]": {
+      "h": "bcb74ff930a8",
+      "t": "取得 FigCraft"
+    },
+    "cmp:figma:qa[1][0]": {
+      "h": "8ed2ea805cfc",
+      "t": "沒有 Figma 帳戶能開啟我的 Figma 檔案嗎？"
+    },
+    "cmp:figma:qa[1][1]": {
+      "h": "f69fd74433ac",
+      "t": "**可以，只要你有檔案。** 在 Figma 選「檔案」，再選「儲存本機副本」。FigCraft 與 OpenPencil 都能不需帳戶開啟那份副本。它不含留言或版本歷史，檔案擁有者可以禁止檢視者複製。"
+    },
+    "cmp:figma:qa[1][2]": {
+      "h": "14c7b9e84178",
+      "t": "如何從 Figma 存副本"
+    },
+    "cmp:figma:qa[2][0]": {
+      "h": "fa9cd1e17f58",
+      "t": "我的 Figma 元件還能運作嗎？"
+    },
+    "cmp:figma:qa[2][1]": {
+      "h": "e7907dc46f73",
+      "t": "**傳回檔案前先檢查。** OpenPencil 指南提醒，複雜檔案裡元件的部分可能改變，FigCraft 說明也列出其 Figma 匯出略去的項目。保留原檔。Agent-Native Design 的 Figma 匯入我們沒有測試。"
+    },
+    "cmp:figma:qa[2][2]": {
+      "h": "e818ccb1977c",
+      "t": "OpenPencil 對 Figma 檔案的說明"
+    },
+    "cmp:figma:qa[3][0]": {
+      "h": "8e469c2ef467",
+      "t": "客戶能點過我的原型嗎？"
+    },
+    "cmp:figma:qa[3][1]": {
+      "h": "d35105597bdd",
+      "t": "**在 Figma 可以，在 FigCraft 部分可以。** Figma 給你會更新的連結。FigCraft 文件表示它能匯出一個離線開啟的檔案，但畫面即時變化，捲動與覆蓋層被略去。Agent-Native Design 文件表示展示時畫面連結能運作，我們沒有測試。OpenPencil 還不能連結畫面。"
+    },
+    "cmp:figma:qa[3][2]": {
+      "h": "cbcb5707fecf",
+      "t": "FigCraft 原型能做什麼"
+    },
+    "cmp:figma:qa[4][0]": {
+      "h": "a992f1039602",
+      "t": "它們能在哪些電腦執行？"
+    },
+    "cmp:figma:qa[4][1]": {
+      "h": "1525038588f7",
+      "t": "FigCraft 與 OpenPencil 有 Mac、Windows 與 Linux 桌面應用程式，兩者也能在瀏覽器執行。Figma 有 Mac 與 Windows 桌面應用程式，其他地方在瀏覽器運作。Agent-Native Design 在瀏覽器與我們自己的桌面應用程式裡執行。"
+    },
+    "cmp:figma:qa[4][2]": {
+      "h": "43a557ae7f9c",
+      "t": "下載 OpenPencil"
+    },
+    "cmp:figma:qa[5][0]": {
+      "h": "16ae8b29745e",
+      "t": "為什麼這份比較裡沒有 Penpot？"
+    },
+    "cmp:figma:qa[5][1]": {
+      "h": "18b7a2691249",
+      "t": "Penpot 是團隊很強的開源選擇，也有原型。**它不直接開啟 Figma 檔案。** 你要先用 Figma 裡的外掛逐一轉換。我們選的是能直接拿 Figma 檔案的應用程式。"
+    },
+    "cmp:figma:qa[5][2]": {
+      "h": "a9723ba16b1a",
+      "t": "造訪 Penpot"
+    },
+    "gr:alternatives/figma:Agent-Native Design:Compatibility.s": {
+      "h": "6264d46518f7",
+      "t": "我們沒有在「取得」安裝的 Agent-Native Design 版本中測試 Figma 設計。"
+    },
+    "gr:alternatives/figma:Agent-Native Design:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/figma:Agent-Native Design:Performance.s": {
+      "h": "4832468b5f88",
+      "t": "我們把 Agent-Native Design 留在速度測試之外，因為之前檢查時它的圖片匯出失敗。"
+    },
+    "gr:alternatives/figma:Agent-Native Design:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/figma:Agent-Native Design:User feedback.s": {
+      "h": "66a8deaaf915",
+      "t": "我們尚未核實評定 Agent-Native Design 使用者回饋所需的 40 則第一手意見。"
+    },
+    "gr:alternatives/figma:Agent-Native Design:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報太少"
+    },
+    "gr:alternatives/figma:FigCraft:Compatibility.s": {
+      "h": "48f4232cf765",
+      "t": "我們的截圖讓我們能判斷 19 份傳回設計裡有 6 份第一次在 FigCraft 開啟的外觀。數量太少，無法評定相容性。"
+    },
+    "gr:alternatives/figma:FigCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/figma:Figma:Performance.s": {
+      "h": "795d6c89b604",
+      "t": "我們尚未測試 Figma 的速度。"
+    },
+    "gr:alternatives/figma:Figma:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/figma:OpenPencil:Compatibility.s": {
+      "h": "32b3003a3a3f",
+      "t": "我們的截圖讓我們能判斷 20 份傳回設計裡有 11 份第一次在 OpenPencil 開啟的外觀。數量太少，無法評定相容性。"
+    },
+    "gr:alternatives/figma:OpenPencil:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/figma:OpenPencil:User feedback.s": {
+      "h": "4a9b3e9738ea",
+      "t": "我們核實的 OpenPencil 設計編輯器第一手意見少於 40 則，所以沒有評定使用者回饋。"
+    },
+    "gr:alternatives/figma:OpenPencil:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報太少"
+    }
+  }
+}

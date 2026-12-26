@@ -1,0 +1,640 @@
+{
+  "units": {
+    "alt:substance-3d-painter:lead": {
+      "h": "61450dc4a2bf",
+      "t": "直接在 3D 模型上畫鏽、刮痕和磨損皮革是一種享受，Substance 3D Painter 讓這成為常態。價格正是讓人另尋替代品的原因。"
+    },
+    "alt:substance-3d-painter:overview": {
+      "h": "ce2645d285bc",
+      "t": "TextureCraft 把材質、模型和圖層放在 Painter 使用者預期位置，但它仍處於早期階段，檔案格式可能改變。ArmorPaint 一次 $19，已超過 1.0。Material Maker 先建立材質再繪畫。現有的 Painter 專案只能在 Painter 中繼續編輯，因為三款替代品都沒有列出它的 SPP 檔案。"
+    },
+    "alt:substance-3d-painter:orig.intro": {
+      "h": "e7fbac1fa690",
+      "t": "Adobe 用來把材質畫到 3D 模型上的應用程式，廣泛用於遊戲和電影。"
+    },
+    "alt:substance-3d-painter:orig.good": {
+      "h": "40bf606d14ab",
+      "t": "**你的圖層保持可編輯，同事寄給你的圖層也一樣。**在 Substance 3D Designer 中製作的材質在這裡保留滑桿。"
+    },
+    "alt:substance-3d-painter:orig.bad": {
+      "h": "29c24a9c78f7",
+      "t": "**向 Adobe 買就是買一整套組合。**Substance 3D Collection 包含 Painter，每月 $59.99。Steam 更便宜：Indie 方案每月 $24.99，或 2026 版一次 $199.99，更新至 2027 年 3 月。在 Linux 上，請從 Steam 購買。Adobe 只為 Steam 和企業客戶列出 Linux。"
+    },
+    "alt:substance-3d-painter:orig.slides[0].alt": {
+      "h": "8bfe4d6e26df",
+      "t": "Substance 3D Painter 中的綠色繪畫機器和顏料罐，左側是材質，右側是圖層"
+    },
+    "alt:substance-3d-painter:orig.rev.intro": {
+      "h": "65f07bda3151",
+      "t": "有了 Substance 3D Painter，你轉動模型，直接在上面繪畫。把生鏽金屬放上機器人，鏽會自己找到邊緣。你建立圖層的方式很像 Photoshop，只差每個圖層也可以有光澤、粗糙或凸起。Steam 的單次購買涵蓋 Painter 2026。"
+    },
+    "alt:substance-3d-painter:orig.rev.good[0]": {
+      "h": "6c2e4679d53f",
+      "t": "**在不同道具間重用同一種表面效果。**遮罩可以跟隨每個模型的邊緣，讓你不用畫每一道刮痕。"
+    },
+    "alt:substance-3d-painter:orig.rev.good[1]": {
+      "h": "378a74e4049d",
+      "t": "**調整 Designer 的材質。**作者分享的滑桿在 Painter 中仍可使用。"
+    },
+    "alt:substance-3d-painter:orig.rev.bad[0]": {
+      "h": "4b9ca77f5e91",
+      "t": "**單次購買有更新截止日。**Steam 列出 Painter 2026 的功能更新至 2027 年 3 月。"
+    },
+    "alt:substance-3d-painter:orig.rev.q[0].text": {
+      "h": "a2600f9b173c",
+      "t": "Substance Painter 真的太好用了。"
+    },
+    "alt:substance-3d-painter:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:substance-3d-painter:orig.rev.link": {
+      "h": "6eb9a396bbc2",
+      "t": "前往 Substance 3D Painter"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[0].q": {
+      "h": "f19c960f8226",
+      "t": "我可以一次買斷 Substance 3D Painter，避開訂閱嗎？"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[0].a": {
+      "h": "13cd4922557f",
+      "t": "**可以，在 Steam 上買。**2026 版在美國價格為 $199.99。Steam 列出功能更新至 2027 年 3 月。"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[0].sources[0]": {
+      "h": "696150ce3978",
+      "t": "Steam 上的 Painter"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[1].q": {
+      "h": "99ec9bef17b6",
+      "t": "我可以在 Linux 上執行 Substance 3D Painter 嗎？"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[1].a": {
+      "h": "d5c9f0806810",
+      "t": "**可以，透過 Steam。**Steam 列出了 Linux 版。"
+    },
+    "alt:substance-3d-painter:orig.rev.qa[1].sources[0]": {
+      "h": "696150ce3978",
+      "t": "Steam 上的 Painter"
+    },
+    "alt:substance-3d-painter:app:texturecraft.intro": {
+      "h": "c400e66a7198",
+      "t": "一款免費的 3D 模型繪畫應用程式，具備圖層、遮罩和會在邊緣磨損的材質。"
+    },
+    "alt:substance-3d-painter:app:texturecraft.good": {
+      "h": "a9b16049c901",
+      "t": "**如果你熟悉 Painter，這些概念可以直接沿用。**你使用圖層和遮罩，產生器可以沿模型邊緣加入磨損。"
+    },
+    "alt:substance-3d-painter:app:texturecraft.bad": {
+      "h": "d2d7dcdd66b3",
+      "t": "**它是早期版本。**製作者稱它為 alpha，並說專案格式可能改變。請另外備份你的完成紋理。"
+    },
+    "alt:substance-3d-painter:app:texturecraft.slides[0].alt": {
+      "h": "41cca8e36994",
+      "t": "TextureCraft 中一台復古相機，帶著棕褐色背帶，左側是材質，旁邊是平面展開圖，右側是圖層"
+    },
+    "alt:substance-3d-painter:app:texturecraft.slides[1].alt": {
+      "h": "f601e8827112",
+      "t": "TextureCraft 烘焙模式中灰色的相機，左側是要烘焙的貼圖清單"
+    },
+    "alt:substance-3d-painter:app:texturecraft.slides[2].alt": {
+      "h": "f7250b8b33c7",
+      "t": "TextureCraft 渲染的復古相機，帶黑色皮革、緞面金屬和棕褐色背帶"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.good[0]": {
+      "h": "bad6da6b3299",
+      "t": "**磨損可以跟隨邊緣。**在相機模型上，TextureCraft 的命令列工具讓鏡頭邊緣露出底層金屬。"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.good[1]": {
+      "h": "025ff1ae4677",
+      "t": "**筆觸不會止於接縫。**TextureCraft 的指南說，筆觸會跨過平面紋理剪開的地方延續，不會在模型另一側留下痕跡。"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.good[2]": {
+      "h": "5ddd2bc9c252",
+      "t": "**AI 代理程式也能幫忙。**TextureCraft 的指南說，代理程式可以烘焙貼圖、新增圖層、繪畫和匯出，這對要以相同方式完成三十個箱子特別有幫助。"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
+      "h": "378b4b69a1b8",
+      "t": "**模型打不開時試 File > New Project。**這對一個在 Mac 上 TextureCraft 0.7.3 直接開啟失敗的 OBJ 檔案有效。"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
+      "h": "fc37fe987b90",
+      "t": "**大型檔案要預留空間。**一位使用者回報，TextureCraft 0.3 專案若有四個大型紋理分塊和幾個圖層，會超過 1 GB。"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.q[0].text": {
+      "h": "f413b47801d5",
+      "t": "TextureCraft 已經提供了幾個強大的筆刷調整工作流程，但有些最有用的控制項很難發現，也很難精確調整。"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[0].q": {
+      "h": "1dab6a19616b",
+      "t": "TextureCraft 可以用於付費工作嗎？"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[0].a": {
+      "h": "833ee8c02e21",
+      "t": "**不能作為你唯一的應用程式。**製作者稱它為 alpha，並說專案格式可能改變，所以請邊做邊匯出紋理。"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[0].sources[0]": {
+      "h": "f9ebfcc67c67",
+      "t": "TextureCraft 的路線圖"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[1].q": {
+      "h": "70f9ffc28393",
+      "t": "TextureCraft 需要我的模型先展開 UV 嗎？"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[1].a": {
+      "h": "cf0178665455",
+      "t": "**不需要。**如果還沒展開，它會幫你把模型攤平。任何人近看會看到的東西，自己展開的版面仍是較安全的選擇。"
+    },
+    "alt:substance-3d-painter:app:texturecraft.rev.qa[1].sources[0]": {
+      "h": "13c4765c5930",
+      "t": "TextureCraft 文件"
+    },
+    "alt:substance-3d-painter:app:armorpaint.intro": {
+      "h": "7947ce629bf2",
+      "t": "一款開源繪畫應用程式，2026 年達到 1.0 版：自己從原始碼建立免費，現成的應用程式 $19。"
+    },
+    "alt:substance-3d-painter:app:armorpaint.good": {
+      "h": "ddab9fff66f6",
+      "t": "**你只付一次錢。**它的手冊涵蓋圖層、遮罩、筆壓和 Blender 檔案。它也說明了烘焙驅動磨損和髒污的貼圖，以及匯出給 Unreal 和 Unity。"
+    },
+    "alt:substance-3d-painter:app:armorpaint.bad": {
+      "h": "8ba747f28fe1",
+      "t": "**免費路線是給會自己建立軟體的人。**程式碼是開源的，但現成應用程式要 $19。"
+    },
+    "alt:substance-3d-painter:app:armorpaint.slides[0].alt": {
+      "h": "415222ee442e",
+      "t": "ArmorPaint 中一艘雕龍船握著畫筆，右側是圖層和材質"
+    },
+    "alt:substance-3d-painter:app:armorpaint.slides[1].alt": {
+      "h": "caef6b491686",
+      "t": "ArmorPaint 中的藍色飛行服，旁邊是組成其布料的相連區塊"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.intro": {
+      "h": "3c0ddac29cbe",
+      "t": "ArmorPaint 開啟模型，你直接在上面繪畫。你也可以用相連區塊建立自己的材質。"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.good[0]": {
+      "h": "f0fc8eae453c",
+      "t": "**你可以用圖層繪畫。**用遮罩隱藏成品的一部分，不用抹去它。"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.good[1]": {
+      "h": "9800e9c811e2",
+      "t": "**匯入 Blender 模型。**Blender 檔案與 OBJ 和 FBX 並列。"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.good[2]": {
+      "h": "354c5ab07165",
+      "t": "**沒有平面展開也能開始。**ArmorPaint 主動提出幫你展開模型。"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.bad[0]": {
+      "h": "d3a723a128ea",
+      "t": "**紋理分塊共用同一個解析度。**你無法只為一個分塊提高解析度，讓臉比角色其餘部分更有細節。"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.bad[1]": {
+      "h": "a96c2decb3bc",
+      "t": "**邊緣磨損要多一步。**在 Linux 的 ArmorPaint 中要點亮鞋子的邊緣，我們烘焙了一張表面貼圖並用它當遮罩。"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.q[0].text": {
+      "h": "a52b9e6f4275",
+      "t": "ArmorPaint，而且它的使用者介面很美。"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.q[1].text": {
+      "h": "690fecb71110",
+      "t": "ArmorPaint 感覺像 alpha 前的 alpha。"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.q[1].source": {
+      "h": "06858750d355",
+      "t": "Hacker News, 2023, before version 1.0"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.qa[0].q": {
+      "h": "8a3ab28b43bc",
+      "t": "我可以免費取得 ArmorPaint 嗎？"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.qa[0].a": {
+      "h": "6b935c65873f",
+      "t": "**可以，如果你從原始碼自己建立。**你需要能應付開發者工具。否則一次 $19。"
+    },
+    "alt:substance-3d-painter:app:armorpaint.rev.qa[0].sources[0]": {
+      "h": "37ba2b6edcab",
+      "t": "ArmorPaint 下載頁面"
+    },
+    "alt:substance-3d-painter:app:material-maker.intro": {
+      "h": "34b4953e10c1",
+      "t": "一款免費應用程式，用相連區塊建立材質，也能把它畫到模型上。"
+    },
+    "alt:substance-3d-painter:app:material-maker.good": {
+      "h": "86e51679bba2",
+      "t": "**在同一個應用程式中設計材質並用它繪畫。**它的預覽會同時顯示平面材質和模型上的材質。它列出了 Unity、Unreal 和 Godot 的匯出。"
+    },
+    "alt:substance-3d-painter:app:material-maker.bad": {
+      "h": "095451acd60b",
+      "t": "**先建立材質。**如果你只想要筆刷和圖層，開始之前要學的東西更多。"
+    },
+    "alt:substance-3d-painter:app:material-maker.slides[0].alt": {
+      "h": "53bfcb5bc307",
+      "t": "Material Maker 中的磚塊與木材牆，中央是相連的區塊，圖案為平面影像，成品牆則在立方體上"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.intro": {
+      "h": "f0fed39fdbdf",
+      "t": "Material Maker 從另一端切入紋理製作。你用相連區塊建立材質，然後用它繪畫。它是用 Godot 遊戲引擎建立的。"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.good[0]": {
+      "h": "265b66e80e10",
+      "t": "**你永遠不缺材質。**找不到對的苔蘚石，你就自己做一個，改成下一關的顏色，繼續做下去。"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.good[1]": {
+      "h": "aec811767cb2",
+      "t": "**試試看不用花錢。**它在 itch.io 上免費，所以你可以把它和你選的繪畫應用程式放在一起試。"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.bad[0]": {
+      "h": "b1b9ea905e8d",
+      "t": "**它不是完整的繪畫應用程式。**連偏好它勝過 Substance 3D Designer 的粉絲都這麼說。重複表面用它，角色臉部用另一款。"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.bad[1]": {
+      "h": "01dc153c2454",
+      "t": "**Blender 使用者要多做一點。**給 Blender 的只有影像；一個免費外掛幾下點擊就能連接它們。"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.q[0].text": {
+      "h": "4156b8f82ff1",
+      "t": "MM 有一些手動繪畫能力，但它不是完整的繪畫應用程式。"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.q[1].text": {
+      "h": "2458dc4d7a5b",
+      "t": "它免費又棒極了。"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[0].q": {
+      "h": "4d70684c8d08",
+      "t": "Material Maker 能單獨取代 Substance 3D Painter 嗎？"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[0].a": {
+      "h": "bf7871ce1027",
+      "t": "**依你做什麼而定。**只有一個重複表面的牆面、地板和道具，它可能就夠了。帶著許多繪畫細節的模型，請搭配 ArmorPaint 或 TextureCraft。"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[0].sources[0]": {
+      "h": "033241455252",
+      "t": "一位使用者談 Material Maker"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[0].sources[1]": {
+      "h": "aae095f85f61",
+      "t": "Material Maker 手冊"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[1].q": {
+      "h": "13fee76c6c6c",
+      "t": "Material Maker 的材質可以直接在我的遊戲引擎中使用嗎？"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[1].a": {
+      "h": "75763229ac53",
+      "t": "**依引擎而定。**Unity 和 Godot 直接採用完成材質。Unreal Engine 5 要先改一個設定，然後由腳本為你建立材質。在 Unreal Engine 4 中，你要自己手動連接。"
+    },
+    "alt:substance-3d-painter:app:material-maker.rev.qa[1].sources[0]": {
+      "h": "740acc30d1ae",
+      "t": "Material Maker 的匯出說明"
+    },
+    "alt:substance-3d-painter:out:armorpaint.action": {
+      "h": "e1d3d99130a0",
+      "t": "前往 ArmorPaint"
+    },
+    "alt:substance-3d-painter:out:material-maker.action": {
+      "h": "e191b2a09695",
+      "t": "前往 Material Maker"
+    },
+    "alt:substance-3d-painter:compat.heading": {
+      "h": "1be405316bae",
+      "t": "我可以繼續處理我的 Painter 專案嗎？"
+    },
+    "alt:substance-3d-painter:compat.body": {
+      "h": "1c92a9ebdb54",
+      "t": "用 TextureCraft **邊做邊匯出紋理**，並在它的格式仍可能改變時，另外備份完成作品。保留 SPP 和一份 Painter 副本。"
+    },
+    "alt:substance-3d-painter:compat.evidence": {
+      "h": "4ff818425c5c",
+      "t": "TextureCraft 對 Painter 檔案的計畫"
+    },
+    "alt:substance-3d-painter:compat.table.takeaway": {
+      "h": "eb003bd1829f",
+      "t": "在 Painter 中完成 SPP 專案，把 SPP 檔案留作可編輯的原始檔。"
+    },
+    "alt:substance-3d-painter:compat.table.col[0]": {
+      "h": "900711459e7b",
+      "t": "Painter .spp 輸入"
+    },
+    "alt:substance-3d-painter:compat.table.col[1]": {
+      "h": "34561f81fbaf",
+      "t": "搬移後的圖層"
+    },
+    "alt:substance-3d-painter:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "預期結果"
+    },
+    "alt:substance-3d-painter:compat.table.row[0].c[0]": {
+      "h": "01881484b8f3",
+      "t": "原生 SPP"
+    },
+    "alt:substance-3d-painter:compat.table.row[0].c[1]": {
+      "h": "45c62e9aa69c",
+      "t": "圖層可編輯"
+    },
+    "alt:substance-3d-painter:compat.table.row[0].c[2]": {
+      "h": "da4283757c32",
+      "t": "Designer 材質在這裡保留滑桿。Adobe 販售 Substance 3D Collection；Steam 列出 2026 版單次購買，更新至 2027 年 3 月。"
+    },
+    "alt:substance-3d-painter:compat.table.row[1].c[0]": {
+      "h": "f626e882057e",
+      "t": "無法讀取 .spp"
+    },
+    "alt:substance-3d-painter:compat.table.row[1].c[1]": {
+      "h": "c2c3760af8ce",
+      "t": "填充圖層匯入未試"
+    },
+    "alt:substance-3d-painter:compat.table.row[1].c[2]": {
+      "h": "57fbfb6e2c04",
+      "t": "製作者說，紋理貼圖資料夾會匯入為一個填充圖層，留在原始圖層和遮罩之後。我們尚未用 Painter 匯出試過。"
+    },
+    "alt:substance-3d-painter:compat.table.row[2].c[0]": {
+      "h": "220b2767123d",
+      "t": "未列出 .spp"
+    },
+    "alt:substance-3d-painter:compat.table.row[2].c[1]": {
+      "h": "469f1701eb82",
+      "t": "只有模型"
+    },
+    "alt:substance-3d-painter:compat.table.row[2].c[2]": {
+      "h": "5cacd63bc40d",
+      "t": "從 OBJ、FBX、Blender 或 glTF 檔案開啟模型，而非 Painter 專案。現成應用程式一次 $19。"
+    },
+    "alt:substance-3d-painter:compat.table.row[3].c[0]": {
+      "h": "16a32def0e90",
+      "t": "只有自己的格式"
+    },
+    "alt:substance-3d-painter:compat.table.row[3].c[1]": {
+      "h": "962e64b76196",
+      "t": "重新開始"
+    },
+    "alt:substance-3d-painter:compat.table.row[3].c[2]": {
+      "h": "886f57b700e0",
+      "t": "它的程式碼只載入它自己的兩種專案類型，所以 Painter 專案要在它自己的格式中從模型重新開始。"
+    },
+    "orig:substance-3d-painter:plans": {
+      "h": "54b62df936bd",
+      "t": "Adobe 在 Substance 3D Collection 中販售 Painter，每月 $59.99。在 Steam 上，同時包含 Designer 和 Painter 的 Indie 方案每月 $24.99，或者你可以一次買斷 2026 版，價格 $199.99，更新至 2027 年 3 月。已於 2026 年 12 月查核。"
+    },
+    "orig:substance-3d-painter:guideLink": {
+      "h": "947f38614ceb",
+      "t": "查看所有 Substance 3D Painter 的替代品"
+    },
+    "orig:substance-3d-painter:slides[0].alt": {
+      "h": "8bfe4d6e26df",
+      "t": "Substance 3D Painter 中的綠色繪畫機器和顏料罐，左側是材質，右側是圖層"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.heading": {
+      "h": "6e599e62a901",
+      "t": "較小的紋理能省下多少記憶體？"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.body": {
+      "h": "e510d976fc7b",
+      "t": "在這個 TextureCraft 範例中，**把兩個尺寸都減半，估計值會減少四分之三**。Budget maps 模組估計的是紋理的記憶體，不是整個場景。我們還沒有在遊戲引擎中查核匯出。"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.img[0].alt": {
+      "h": "10cdc99166a1",
+      "t": "TextureCraft 中的 Budget maps 窗口，顯示全解析度 9.33 MB，半解析度 2.33 MB"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.credit[0]": {
+      "h": "82c8403c4507",
+      "t": "Budget maps 模組"
+    },
+    "cmp:substance-3d-painter:gridIntro": {
+      "h": "844dbea665ec",
+      "t": "**TextureCraft 列出了繪畫者日常的大多數工具。**ArmorPaint 具備基礎功能，從遮罩到烘焙和遊戲匯出都有。Material Maker 讓你在同一應用程式中建立重複圖案並用它繪畫。"
+    },
+    "cmp:substance-3d-painter:takeaway": {
+      "h": "96bac140b39e",
+      "t": "**留在 Substance 3D Painter，**如果你與團隊共用專案，或有舊專案要完成。\n\n**試試 TextureCraft** 做你自己的新道具，如果你能接受早期版本。請備份你的作品，因為它的檔案格式仍可能改變。\n\n**查看 ArmorPaint，**如果你寧願一次付一點錢，買一款已超過 1.0 的應用程式。在 Linux 上做邊緣磨損，我們用烘焙貼圖當遮罩。\n\n**查看 Material Maker，**如果你喜歡建立材質，而且只是偶爾繪畫。"
+    },
+    "cmp:substance-3d-painter:method": {
+      "h": "7e237cfc3c54",
+      "t": "在 Mac 上查核另外四個工具，包括貼圖烘焙和邊緣磨損之後，我們給 Material Maker 的功能評級為 D。\n\n我們從 Adobe 的文件中取得 Substance 3D Painter 的功能。SPP 是 Painter 自己的格式，所以我們把它的相容性計為 100。我們沒有另外測試相容性。我們還沒有試著在 TextureCraft web 0.7.3 中開啟 Painter 專案。Get 安裝的是 TextureCraft 網頁版（0.7.3）。我們用 TextureCraft 0.7.4 匯入相機模型、烘焙它、利用遮罩和邊緣磨損加上皮革、金屬和玻璃，並渲染它，全程用它的命令列工具。這涵蓋 16 行中的四行：圖層和遮罩、會在邊緣磨損的材質、從模型烘焙貼圖，以及逼真預覽。其餘 12 行來自製作者的文件和原始碼。我們也在 Mac 應用程式中開啟了完成的相機。我們在 Linux 上從原始碼建立 ArmorPaint 1.1，試了它的圖層、遮罩、烘焙、匯出和紋理分塊。我們沒有買 $19 的應用程式。我們在 Linux 和 Mac 上查核了 Material Maker 1.8。在 Linux 上我們試了遮罩、填滿平面展開的一塊，以及把影像彎曲貼合表面。在 Mac 上我們查核了烘焙、邊緣磨損、工作室色彩設定和逼真預覽。我們也看了它的 Load 窗口，它沒有列出 Painter 專案，但我們還沒有試著開啟一個。它的程式碼只載入它自己的兩種專案檔案類型，所以它的相容性分數是 0。每一行都說明我們試了什麼，其餘來自每款應用程式的手冊和原始碼。我們計算兩次功能分數，第一次跳過未知項，第二次把它們當成缺失。若字母相同，我們採用較低的分數。若字母不同，或超過五分之一的功能未知，我們不給評級。功能評級涵蓋 16 個工具：完整支援計一分，部分支援計半分，每個工具權重相同。我們把直接在模型上繪畫排除在功能表之外，因為我們無法在 Substance 3D Painter 中試它。效能不評級，因為我們還沒有對這些應用程式中的任何一款計時。相機是 Rajil Jose Macatangay 的 Camera 01，來自 Poly Haven。最後更新於 2026 年 12 月。"
+    },
+    "cmp:substance-3d-painter:row:painter-projects.note": {
+      "h": "c961f374982e",
+      "t": "TextureCraft 的路線圖說，它沒有讀取 Painter 的 .spp 檔案的讀取器。ArmorPaint 沒有列出 .spp 檔案。Material Maker 的 Load 窗口只提供它自己的專案格式。"
+    },
+    "cmp:substance-3d-painter:row:layer-masks.note": {
+      "h": "95f2d50dbae6",
+      "t": "用遮罩把圖層限制在模型的一部分。在 TextureCraft 命令列工具中，遮罩讓皮革保持在相機金屬頂蓋下方。在 Linux 上，遮罩在 ArmorPaint 中隱藏了鞋上的金色扣件，Material Maker 中新增了遮罩圖層。"
+    },
+    "cmp:substance-3d-painter:row:mesh-map-baking.note": {
+      "h": "c1ebd5439344",
+      "t": "烘焙記錄表面曲率等細節，讓遮罩能跟隨邊緣。相機模型是用 TextureCraft 命令列工具烘焙的。ArmorPaint 內含的外掛在 Linux 上烘焙了鞋子的三張貼圖。在 Mac 的 Material Maker 1.8 中，一個測試模型烘焙乾淨。另一個給了我們空白貼圖而無警告，所以繪畫前請檢查結果。"
+    },
+    "cmp:substance-3d-painter:row:export-presets.note": {
+      "h": "a8b9f639866b",
+      "t": "Adobe 和 TextureCraft 列出了 Unreal、Unity 和 Roblox 的預設值。TextureCraft 也列出了 Godot 4。用 ArmorPaint 的 Unreal 和 Unity 預設值在 Linux 上匯出，保留了金屬和粗糙度資訊在預期的通道中。我們沒有執行任何一款引擎。Material Maker 列出了 Unreal、Unity 和 Godot。"
+    },
+    "cmp:substance-3d-painter:row:pen-pressure.note": {
+      "h": "02f6dbb8010a",
+      "t": "Adobe 的文件說明筆刷大小和流量的筆壓。TextureCraft 的發布說明指出 0.7.3 加入 Mac 和 Linux 支援。它的指南仍把桌面瀏覽器列為不支援。ArmorPaint 和 Material Maker 都能把筆壓用於大小、不透明度和硬度。我們尚未試過筆。"
+    },
+    "cmp:substance-3d-painter:row:smart-materials.note": {
+      "h": "b870cff1c9f7",
+      "t": "Adobe 的文件說明 Metal Edge Wear 產生器。TextureCraft 的命令列工具用邊緣磨損遮罩在鏡頭周圍露出金屬光澤。Linux 上的 ArmorPaint 用烘焙貼圖當遮罩得到亮邊，這是變通方法。Mac 上的 Material Maker 只用在應用程式外手工製作的遮罩得到磨損邊緣。"
+    },
+    "cmp:substance-3d-painter:row:udim-tiles.note": {
+      "h": "123963d2ba69",
+      "t": "Painter 和 TextureCraft 讓你為每個 UV 分塊個別設定解析度。ArmorPaint 把模型的兩個分塊匯入為個別物件，但整個專案共用一個解析度。Material Maker 以單一大小繪畫每一圖層，我們還沒有用多個分塊試過它。"
+    },
+    "cmp:substance-3d-painter:row:auto-unwrap.note": {
+      "h": "723f63d25889",
+      "t": "TextureCraft 的指南說，若模型沒有平面展開，它會建立一個。Adobe 也有自動展開的文件。ArmorPaint 在模型沒有平面展開時主動提出幫你做。Material Maker 需要模型本身已有平面展開。"
+    },
+    "cmp:substance-3d-painter:row:warp-projection.note": {
+      "h": "01c51becce0c",
+      "t": "對曲面部件上的標誌和標籤很有用。在 Linux 上，ArmorPaint 和 Material Maker 都沒有找到把影像彎曲貼合表面的方法。"
+    },
+    "cmp:substance-3d-painter:row:island-fill.note": {
+      "h": "c729511a6175",
+      "t": "不必畫到鄰近部分，就填滿單一 UV 區塊，例如夾克的一塊面板。ArmorPaint 有填充模式可做這件事。在 Linux 上，Material Maker 的 Fill 蓋住了每一塊。它的程式碼顯示可用顏色貼圖變通，我們尚未試過。"
+    },
+    "cmp:substance-3d-painter:row:channel-blending.note": {
+      "h": "c1cf9b8d8da8",
+      "t": "Painter 和 TextureCraft 讓你個別混合顏色、粗糙度和高度。ArmorPaint 有高度和法線的個別開關，但粗糙度只跟隨圖層的不透明度。Material Maker 每個通道都有不透明度滑桿，且只有一種混合全部的方式。"
+    },
+    "cmp:substance-3d-painter:row:flat-view.note": {
+      "h": "2fce0897c841",
+      "t": "Painter 和 TextureCraft 讓你旋轉、平移和縮放平面展開圖。你可以在 ArmorPaint 和 Material Maker 中平移和縮放，但我們無法確認哪一款能旋轉它。"
+    },
+    "cmp:substance-3d-painter:row:camera-rotation.note": {
+      "h": "e5cfd0dd9900",
+      "t": "Painter 和 TextureCraft 讓你在自由旋轉和保持水平的相機之間切換。ArmorPaint 的相機能傾斜到顛倒，但不能翻滾。Material Maker 沒有自由模式。"
+    },
+    "cmp:substance-3d-painter:row:path-tracing.note": {
+      "h": "9679e746e168",
+      "t": "Adobe 的文件說明 Iray 渲染器。TextureCraft 的命令列工具渲染了相機。ArmorPaint 的渲染器需要支援光線追蹤的顯示卡或 Apple 晶片，我們尚未執行它。在 Mac 的 Material Maker 中沒有找到路徑追蹤預覽。"
+    },
+    "cmp:substance-3d-painter:row:alembic-models.note": {
+      "h": "ac93bc912fea",
+      "t": "Adobe 的文件說明 Alembic 網格匯入。Painter 和 TextureCraft 匯入單一影格。TextureCraft 排除了較舊的 HDF5 檔案。Painter 是否開啟那個舊格式未知。Linux 上的 ArmorPaint 拒絕了 Alembic 立方體，Material Maker 的手冊沒有列出該格式。"
+    },
+    "cmp:substance-3d-painter:row:studio-color.note": {
+      "h": "8b044bb865d0",
+      "t": "TextureCraft 顯示 OpenColorIO 設定，但不讓你使用它。在 Linux 上，ArmorPaint 中沒有找到 OpenColorIO 設定，但無法排除。Mac 的 Material Maker 中沒有找到 OpenColorIO 設定。"
+    },
+    "cmp:substance-3d-painter:fb[1].miss": {
+      "h": "af2140b8bcc8",
+      "t": "有人說 0.7.0 到 0.7.2 在他們的個人電腦啟動時就關閉了。0.7.3 版停用了被懷疑是那些當機原因的記憶體檢查。"
+    },
+    "cmp:substance-3d-painter:qa[0][0]": {
+      "h": "638ce21fabf7",
+      "t": "TextureCraft 支援筆壓嗎？"
+    },
+    "cmp:substance-3d-painter:qa[0][1]": {
+      "h": "68813086842e",
+      "t": "TextureCraft 的指南在桌面瀏覽器中排除了筆壓。它的發布說明列出 Mac 和 Linux 應用程式支援。我們尚未試過筆。如果筆壓對你重要，請先試你自己的筆。"
+    },
+    "cmp:substance-3d-painter:qa[0][2]": {
+      "h": "24da7b2577c3",
+      "t": "TextureCraft 0.7.3 發布說明"
+    },
+    "cmp:substance-3d-painter:qa[1][0]": {
+      "h": "91050d901c9e",
+      "t": "我可以在沒有 Painter 的情況下開啟 SPP 檔案嗎？"
+    },
+    "cmp:substance-3d-painter:qa[1][1]": {
+      "h": "54e671aa3aba",
+      "t": "這三款應用程式都沒有說可以。趁你還有 Painter 時，從它匯出紋理，也保留模型。"
+    },
+    "cmp:substance-3d-painter:qa[1][2]": {
+      "h": "0701ea698cdf",
+      "t": "ArmorPaint 手冊"
+    },
+    "cmp:substance-3d-painter:qa[2][0]": {
+      "h": "6a6f999995c8",
+      "t": "我需要 Designer 以外還要有 Painter 嗎？"
+    },
+    "cmp:substance-3d-painter:qa[2][1]": {
+      "h": "50942ccdcedf",
+      "t": "只有當你想從頭建立材質時才需要。Adobe 的 $59.99 Substance 3D Collection 包含兩者，Steam 上的 $24.99 Indie 方案也是。"
+    },
+    "cmp:substance-3d-painter:qa[2][2]": {
+      "h": "9c80b93b316c",
+      "t": "Substance 3D Designer 的替代品"
+    },
+    "cmp:substance-3d-painter:qa[3][0]": {
+      "h": "19789c7ccead",
+      "t": "如何把畫好的模型傳給沒有 TextureCraft 的人？"
+    },
+    "cmp:substance-3d-painter:qa[3][1]": {
+      "h": "181a40ba70f3",
+      "t": "匯出 GLB 檔案，它會把模型和紋理放在一起。在他們會用的檢視器中檢查它。"
+    },
+    "cmp:substance-3d-painter:qa[3][2]": {
+      "h": "51e4acb14b28",
+      "t": "GitHub 上的 TextureCraft"
+    },
+    "cmp:substance-3d-painter:qa[4][0]": {
+      "h": "6658906315f7",
+      "t": "我可以在 TextureCraft 內改變 MaterialCraft 材質嗎？"
+    },
+    "cmp:substance-3d-painter:qa[4][1]": {
+      "h": "c52e6384da5e",
+      "t": "TextureCraft 的指南說，若 MaterialCraft 也已安裝，你可以在桌面應用程式中調整連結材質。在瀏覽器中，控制項只讀。"
+    },
+    "cmp:substance-3d-painter:qa[4][2]": {
+      "h": "cd50762d7034",
+      "t": "TextureCraft 的連結材質指南"
+    },
+    "cmp:substance-3d-painter:qa[5][0]": {
+      "h": "55b827f0cde0",
+      "t": "它在我的遊戲中看起來會正確嗎？"
+    },
+    "cmp:substance-3d-painter:qa[5][1]": {
+      "h": "9ed7241301a2",
+      "t": "**先檢查紋理設定再怪繪畫。**引擎把光澤和金屬打包進不同顏色通道，一個錯誤選擇就能把整個道具變成鉻面。TextureCraft 和 Material Maker 列出了 Unreal、Unity 和 Godot 的匯出，ArmorPaint 列出了 Unreal 和 Unity。Painter 讓工作室儲存自己的匯出範本。把其餘部分上紋理之前，先在引擎中看結果。"
+    },
+    "cmp:substance-3d-painter:qa[5][2]": {
+      "h": "65ef2dabf683",
+      "t": "TextureCraft 的匯出預設值"
+    },
+    "cmp:substance-3d-painter:qa[6][0]": {
+      "h": "416f414485a4",
+      "t": "我可以改變它的運作方式嗎？"
+    },
+    "cmp:substance-3d-painter:qa[6][1]": {
+      "h": "b54dec1947ab",
+      "t": "**可以，三款替代品都可以。**它們是開源的，所以任何人都能改變應用程式本身。在「應用程式與模組」中，TextureCraft 也有模組，是估計紋理會用多少記憶體，或檢查平鋪紋理邊緣是否相符的小型附加功能。"
+    },
+    "cmp:substance-3d-painter:qa[6][2]": {
+      "h": "06b335fd52c4",
+      "t": "瀏覽模組"
+    },
+    "gr:alternatives/substance-3d-painter:ArmorPaint:Compatibility.s": {
+      "h": "a7408c4ba671",
+      "t": "我們沒有試著在 ArmorPaint 中開啟 Substance 3D Painter 專案。"
+    },
+    "gr:alternatives/substance-3d-painter:ArmorPaint:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.s": {
+      "h": "769964d2a1d2",
+      "t": "我們在 Linux 上試了自己建立的 ArmorPaint。我們沒有買 Mac 應用程式，也沒有用它和 Painter 計時比較。"
+    },
+    "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/substance-3d-painter:Material Maker:Performance.s": {
+      "h": "cbd8cb810bfc",
+      "t": "我們還沒有在相同模型上對這些應用程式計時。"
+    },
+    "gr:alternatives/substance-3d-painter:Material Maker:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.s": {
+      "h": "9f74506b1408",
+      "t": "我們還沒有對這些應用程式計時，因為我們沒有第二份已登入的 Substance 副本來做公平測試。"
+    },
+    "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:Compatibility.s": {
+      "h": "9f4fb0b4921d",
+      "t": "製作者自己的檔案清單沒有列出 Painter 專案，我們也還沒有在應用程式中測試過。"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:Performance.s": {
+      "h": "9f74506b1408",
+      "t": "我們還沒有對這些應用程式計時，因為我們沒有第二份已登入的 Substance 副本來做公平測試。"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.s": {
+      "h": "fb6d71e10d3b",
+      "t": "我們還沒有核實評定 TextureCraft 使用者回饋所需的 40 份第一手意見。"
+    },
+    "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報過少"
+    }
+  }
+}

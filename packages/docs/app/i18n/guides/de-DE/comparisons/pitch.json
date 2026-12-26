@@ -1,0 +1,748 @@
+{
+  "units": {
+    "alt:pitch:lead": {
+      "h": "44a18eddf251",
+      "t": "**Pitch lohnt sich zu bezahlen, wenn Sie nachfassen, wer welche Folie gelesen hat.** DeckCraft kann Ihnen das nicht sagen, und wir konnten es in **Open Slide** nicht bestätigen, aber beide sind kostenlos: **DeckCraft** hält Sie in PowerPoint-Dateien, und Open Slide veröffentlicht das Deck auf Ihrer eigenen Webseite."
+    },
+    "alt:pitch:overview": {
+      "h": "232d44e3f0ee",
+      "t": "**DeckCraft** ist für Personen mit PowerPoint-Decks, an denen sie weiterarbeiten möchten. **Open Slide** ist für Personen, die bereits mit einem KI-Coding-Agenten arbeiten und das Deck als Dateien möchten, die sie behalten."
+    },
+    "alt:pitch:orig.intro": {
+      "h": "bcc60709f7f5",
+      "t": "Pitch ist eine Online-Präsentations-App für Teams, die Decks an Investoren, Kunden und Partner senden."
+    },
+    "alt:pitch:orig.slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "Eine NASA-Galaxie-Folie in Pitch für Mac, mit Miniaturen links und wenigen Werkzeugen rund um die Folie."
+    },
+    "alt:pitch:orig.slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "Der Titel der Galaxie-Folie, ausgewählt in Pitch, mit einer kleinen Text-Symbolleiste darüber."
+    },
+    "alt:pitch:orig.rev.intro": {
+      "h": "307ae7018b5f",
+      "t": "Pitch öffnet mit Vorlagen, die bereits gestaltet aussehen, also verbringt ein Team seine Zeit damit, sie auszufüllen, und sendet dann einen Link."
+    },
+    "alt:pitch:orig.rev.good[0]": {
+      "h": "e8e03c252547",
+      "t": "**Es ist schwer, eine hässliche Folie zu erstellen.** Eine Person mag, dass die fertigen Folien, Diagramme und Tabellen sie von schlechten Entscheidungen wegsteuern."
+    },
+    "alt:pitch:orig.rev.good[1]": {
+      "h": "8b93108b4f23",
+      "t": "**Eine Person kann das Aussehen für alle festlegen.** Legen Sie Schriftarten und Farben einmal fest, und der Rest des Teams schreibt, ohne irgendetwas neu zu gestalten."
+    },
+    "alt:pitch:orig.rev.good[2]": {
+      "h": "f2489a453800",
+      "t": "**Sie erfahren, was passierte, nachdem Sie auf Senden drückten.** Der Team-Plan und höhere zeigen Besuche und die Zeit, die Personen auf jeder Folie verbrachten, sodass Sie wissen, welche Seite Sie beim Nachfassen ansprechen."
+    },
+    "alt:pitch:orig.rev.bad[0]": {
+      "h": "6eb56b9fa880",
+      "t": "**Die Preise springen, sobald Sie zu zweit sind.** Plus deckt eine Person ab. Wenn zwei Personen PowerPoint-Export oder ihre eigenen Schriftarten brauchen, ist das Team, mit $19 pro Monat pro Person in den USA, jährlich gezahlt."
+    },
+    "alt:pitch:orig.rev.bad[1]": {
+      "h": "315501c27928",
+      "t": "**Ihr Telefon ist zum Prüfen, nicht zum Erstellen.** Sie können kommentieren, Notizen ändern und ein Deck abspielen, aber Sie können keine Folien erstellen oder bearbeiten."
+    },
+    "alt:pitch:orig.rev.q[0].text": {
+      "h": "63dfbe022b47",
+      "t": "Pitch war genau das, was ich brauchte: eine Reihe vordefinierter Folien, Graphen und Tabellen, die jemandem wie mir nicht erlauben, schlechte Entscheidungen bei Präsentationen zu treffen"
+    },
+    "alt:pitch:orig.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:pitch:orig.rev.q[1].text": {
+      "h": "b633f6f4e638",
+      "t": "Standardmäßig in Pitch sind schöne Folien, an denen es Spaß macht zu arbeiten, weil es leicht macht, sie schön zu machen."
+    },
+    "alt:pitch:orig.rev.q[1].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:pitch:orig.rev.link": {
+      "h": "87fbe1620b49",
+      "t": "Pitch ansehen"
+    },
+    "alt:pitch:orig.rev.qa[0].q": {
+      "h": "b1d615a80587",
+      "t": "Kann ich meine Decks aus Pitch bekommen, wenn ich gehe?"
+    },
+    "alt:pitch:orig.rev.qa[0].a": {
+      "h": "5ca2eb1d6d01",
+      "t": "**Ja, einzeln.** PDF funktioniert in jedem Plan, mit einem kleinen Wasserzeichen im kostenlosen. PowerPoint braucht einen kostenpflichtigen Plan, prüfen Sie also, ob Ihrer ihn umfasst. Animationen gehen verloren, und von Ihnen hochgeladene Videos werden zu Standbildern."
+    },
+    "alt:pitch:orig.rev.qa[0].sources[0]": {
+      "h": "e5e40c55ae95",
+      "t": "Pitch zum PDF-Export"
+    },
+    "alt:pitch:orig.rev.qa[0].sources[1]": {
+      "h": "474e44d79d78",
+      "t": "Pitch zum PowerPoint-Export"
+    },
+    "alt:pitch:orig.rev.qa[1].q": {
+      "h": "203402c46e90",
+      "t": "Kann ich ein Pitch-Deck auf meinem Telefon bearbeiten?"
+    },
+    "alt:pitch:orig.rev.qa[1].a": {
+      "h": "6570d7a16a81",
+      "t": "**Nein, nicht in der Telefon-App.** Sie ist für Kommentare, Referentennotizen und das Abspielen des Decks."
+    },
+    "alt:pitch:orig.rev.qa[1].sources[0]": {
+      "h": "2e1d1dae8e41",
+      "t": "Pitch zu seiner Telefon-App"
+    },
+    "alt:pitch:orig.rev.qa[2].q": {
+      "h": "778175a339cc",
+      "t": "Werden meine PowerPoint-Decks sauber in Pitch importiert?"
+    },
+    "alt:pitch:orig.rev.qa[2].a": {
+      "h": "9909d77d1e4a",
+      "t": "**Prüfen Sie die Bilder selbst in einem Breitbild-Deck.** Pitch ließ das Teleskopfoto von unserem NASA-Cover fallen und änderte den Hintergrund von Schwarz zu Creme. Pitch warnt auch, Animationen und eingebettete Videos würden nicht übertragen."
+    },
+    "alt:pitch:orig.rev.qa[2].sources[0]": {
+      "h": "87704a6dc0f3",
+      "t": "Pitch zum Importieren"
+    },
+    "alt:pitch:app:deckcraft.intro": {
+      "h": "199585dd64b1",
+      "t": "Die Bilder hier zeigen DeckCraft für Mac. Get installiert die Web-Edition, die die auf Ihrem Computer installierten Schriftarten nicht verwenden kann. Das zählt, wenn Sie eine Firmenvorlage einhalten müssen."
+    },
+    "alt:pitch:app:deckcraft.slides[0].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft, geöffnet auf einer Reiseslideshow, mit Miniaturen links und der Titelfolie in der Mitte."
+    },
+    "alt:pitch:app:deckcraft.slides[1].alt": {
+      "h": "781b4750a7c8",
+      "t": "Ein ausgewähltes Textfeld auf einer NASA-Folie in DeckCraft."
+    },
+    "alt:pitch:app:deckcraft.rev.good[0]": {
+      "h": "22c692b399f9",
+      "t": "**PowerPoint-Nutzer können sofort starten.** Klicken Sie eine Überschrift an, um sie auf der Folie zu bearbeiten, blenden Sie eine Folie aus, ohne sie zu löschen, und hinterlassen Sie Kommentare im Deck, wie in PowerPoint."
+    },
+    "alt:pitch:app:deckcraft.rev.good[1]": {
+      "h": "b1a5fc91b313",
+      "t": "**PowerPoint-Dateien kosten nichts.** DeckCraft öffnet und speichert PPTX-Dateien kostenlos, während Pitch für den PowerPoint-Export einen kostenpflichtigen Plan braucht."
+    },
+    "alt:pitch:app:deckcraft.rev.good[2]": {
+      "h": "f1607df6e68c",
+      "t": "**Es gibt kein Konto und keine eingebaute KI.** Die Desktop-App arbeitet auf Ihrem eigenen Computer, und Sie können einen KI-Agenten verbinden, wenn Sie einen möchten."
+    },
+    "alt:pitch:app:deckcraft.rev.bad[0]": {
+      "h": "e9851250f79b",
+      "t": "**Sie werden nicht wissen, wer Ihr Deck gelesen hat.** Es gibt keinen gehosteten Link, also senden Sie eine Datei oder ein PDF. Das ist das Größte, das Sie von Pitch aufgeben."
+    },
+    "alt:pitch:app:deckcraft.rev.bad[1]": {
+      "h": "9ef82807889c",
+      "t": "**Teammitglieder geben sich die Datei weiter.** DeckCraft hat noch keine gemeinsame Live-Bearbeitung, obwohl seine Hersteller daran arbeiten."
+    },
+    "alt:pitch:app:deckcraft.rev.bad[2]": {
+      "h": "d32ad48eba7c",
+      "t": "**Es ist eine Alpha-Software, probieren Sie also die Show.** Personen haben berichtet, private Notizen seien auf einem geteilten Bildschirm sichtbar gewesen."
+    },
+    "alt:pitch:app:deckcraft.rev.q[0].text": {
+      "h": "c7f7d2c68726",
+      "t": "Und es ist viel besser darin, pptx-Dateien zu öffnen …"
+    },
+    "alt:pitch:app:deckcraft.rev.q[0].source": {
+      "h": "e3a25ff8673c",
+      "t": "Hacker News, 2026, im Vergleich zu LibreOffice und OnlyOffice"
+    },
+    "alt:pitch:app:deckcraft.rev.q[1].text": {
+      "h": "3bcb447be743",
+      "t": "Übergänge wirken stotternd, träge und weniger flüssig als erwartet."
+    },
+    "alt:pitch:app:deckcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].q": {
+      "h": "e5bf055aff2a",
+      "t": "Kann DeckCraft ein Deck öffnen, das ich in Pitch erstellt habe?"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].a": {
+      "h": "2055d962fca1",
+      "t": "**Exportieren Sie es zuerst aus Pitch als PowerPoint-Datei, dann öffnen Sie diese.** Wir haben ein aus Pitch exportiertes Deck nicht ausprobiert, behalten Sie also das Original, bis Sie die Kopie geprüft haben."
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].sources[0]": {
+      "h": "474e44d79d78",
+      "t": "Pitch zum PowerPoint-Export"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].sources[1]": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCrafts Dokumentation"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].q": {
+      "h": "6e6b84e7c6b7",
+      "t": "Kann jemand ohne DeckCraft mein Deck ansehen?"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].a": {
+      "h": "e5f1933260f3",
+      "t": "**Senden Sie ein PDF oder die PowerPoint-Datei.** DeckCraft kann ein Deck nicht als Webseite veröffentlichen. Open Slide kann das, wenn Sie es selbst hosten möchten."
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].sources[0]": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCrafts Dokumentation"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].sources[1]": {
+      "h": "0f6a096e17e0",
+      "t": "DeckCrafts Wunsch nach HTML-Export"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].q": {
+      "h": "88378a7d69cf",
+      "t": "Können Claude oder ChatGPT Decks in DeckCraft erstellen?"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].a": {
+      "h": "bce8ff025339",
+      "t": "**Ein externer Agent kann das, wenn Sie einen verbinden.** Die Hersteller von DeckCraft sagen, ein KI-Agent könne jede Schaltfläche über MCP verwenden, eine gängige Art, KI mit anderen Apps zu verbinden. Es ist kein Assistent eingebaut."
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].sources[0]": {
+      "h": "68ffa80d5725",
+      "t": "DeckCraft zu Agenten, der CLI und MCP"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].q": {
+      "h": "1429b6e233ef",
+      "t": "Wo erscheinen meine Referentennotizen, wenn ich präsentiere?"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].a": {
+      "h": "23e24feddf60",
+      "t": "**In einem separaten Referentenfenster.** Es öffnet sich vielleicht nicht auf Ihrem eigenen Bildschirm, prüfen Sie also, wo es ist, bevor Sie irgendetwas teilen."
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].sources[0]": {
+      "h": "1d6fe63af28a",
+      "t": "DeckCraft zur Referentenansicht"
+    },
+    "alt:pitch:app:openslide.intro": {
+      "h": "b3a999706eb5",
+      "t": "Open Slide ist ein kostenloser Browser-Folieneditor, dessen Terminal-Version einen KI-Agenten die Folien als Code schreiben lässt."
+    },
+    "alt:pitch:app:openslide.slides[0].alt": {
+      "h": "09c90eec24aa",
+      "t": "Open Slide mit einem ausgedachten Product-Launch-Brief-Deck. Das Anklicken von Folie zwei öffnet die Traktionsfolie, dann bringt das Anklicken von Folie eins Sie zum Cover zurück."
+    },
+    "alt:pitch:app:openslide.slides[0].clip.alt": {
+      "h": "09c90eec24aa",
+      "t": "Open Slide mit einem ausgedachten Product-Launch-Brief-Deck. Das Anklicken von Folie zwei öffnet die Traktionsfolie, dann bringt das Anklicken von Folie eins Sie zum Cover zurück."
+    },
+    "alt:pitch:app:openslide.slides[1].alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide mit dem eingebauten Product-Launch-Brief-Beispieldeck. Das Öffnen der Notizen-Leiste zeigt Referentennotizen für Folie 1, hängt Ship Feb 18. ans Ende an, entfernt diese Ergänzung und schließt das Notizen-Panel."
+    },
+    "alt:pitch:app:openslide.slides[1].clip.alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide mit dem eingebauten Product-Launch-Brief-Beispieldeck. Das Öffnen der Notizen-Leiste zeigt Referentennotizen für Folie 1, hängt Ship Feb 18. ans Ende an, entfernt diese Ergänzung und schließt das Notizen-Panel."
+    },
+    "alt:pitch:app:openslide.slides[2].alt": {
+      "h": "7547d97f1714",
+      "t": "Ein Kommentar mit der Aufforderung, den Meetingpunkt hinzuzufügen, angepinnt an den Titel unserer Coast-Walk-Folie in Open Slide"
+    },
+    "alt:pitch:app:openslide.slides[2].credit.text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:pitch:app:openslide.rev.intro": {
+      "h": "05cd76b95aab",
+      "t": "Open Slide eignet sich für Personen, die bereits mit Claude Code oder Codex arbeiten, und seine KI-Seite braucht die Terminal-Version, nicht die, die Get installiert."
+    },
+    "alt:pitch:app:openslide.rev.good[0]": {
+      "h": "920a85a8398f",
+      "t": "**Ihr Deck gehört Ihnen als Dateien.** Die Terminal-Version speichert es als Ordner, sodass Sie frühere Entwürfe behalten und den, der Ihnen gefällt, auf Ihrer eigenen Webseite veröffentlichen können."
+    },
+    "alt:pitch:app:openslide.rev.good[1]": {
+      "h": "654b6e26317c",
+      "t": "**Sie können eine Liste von Bearbeitungen auf einmal übergeben.** Die Dokumentation von Open Slide sagt, dass in der Terminal-Version Sie Notizen an Folien pinnen und Ihr Agent sie gemeinsam abarbeitet."
+    },
+    "alt:pitch:app:openslide.rev.good[2]": {
+      "h": "e484e4972566",
+      "t": "**Nichts steht hinter einer Bezahlschranke.** Google Fonts, Video, PDFs ohne Wasserzeichen und PowerPoint-Export sind alle enthalten, obwohl zwei Nutzer berichten, PowerPoint-Exporte verlören Animationen, und eine andere Person sagt, Tabellen seien schwer zu bearbeiten."
+    },
+    "alt:pitch:app:openslide.rev.bad[0]": {
+      "h": "bd677445ebc0",
+      "t": "**Alte Vorträge müssen neu aufgebaut werden.** Wir fanden keinen PowerPoint-Importer in Open Slide, also kann selbst ein als PowerPoint exportiertes Pitch-Deck nicht hineinkommen."
+    },
+    "alt:pitch:app:openslide.rev.bad[1]": {
+      "h": "cfb0d73f4a4e",
+      "t": "**Besucher-Tracking liegt bei Ihnen.** Wir konnten keines bestätigen. Wenn Sie die Folien auf Ihrer eigenen Webseite veröffentlichen, können Sie Ihre eigene Analyse hinzufügen."
+    },
+    "alt:pitch:app:openslide.rev.bad[2]": {
+      "h": "1b0333df23e8",
+      "t": "**Team-Prüfung ist umständlich.** Ein Nutzer der selbst gehosteten Version fand es schwer zu erkennen, wer jeden Kommentar hinterließ."
+    },
+    "alt:pitch:app:openslide.rev.bad[3]": {
+      "h": "0609b53a0e17",
+      "t": "**Nichts prüft das Layout für Sie.** In der Terminal-Version braucht Ihr Agent ein Browser-Werkzeug, um seine Folien zu sehen. Ohne eines kann Text unbemerkt über den Rand laufen, was die Vorlagen von Pitch schwerer zu tun machen."
+    },
+    "alt:pitch:app:openslide.rev.q[0].text": {
+      "h": "0a7b1ee5b419",
+      "t": "Wenn mehrere Personen ein Deck in derselben selbst gehosteten Open-Slide-Instanz prüfen, ist schwer zu erkennen, wer jeden Kommentar hinterließ."
+    },
+    "alt:pitch:app:openslide.rev.q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+    },
+    "alt:pitch:app:openslide.rev.q[1].text": {
+      "h": "7351ae623c03",
+      "t": "Der aktuelle Export ist visuell in Ordnung, er macht Tabellen nach der .pptx-Erstellung nur schwer zu bearbeiten …"
+    },
+    "alt:pitch:app:openslide.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].q": {
+      "h": "b656a6c0e930",
+      "t": "Kann ich ein Open-Slide-Deck an jemanden senden, der es nicht hat?"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].a": {
+      "h": "9d6714d68583",
+      "t": "**Ja, als PDF, PowerPoint-Datei oder Link.** Für einen Link legen Sie das Deck selbst auf einen Webhost, etwa Netlify oder Vercel. Das ist mehr Arbeit als bei Pitch, wo Sie einen Link kopieren."
+    },
+    "alt:pitch:app:openslide.rev.qa[0].sources[0]": {
+      "h": "df9e0051ef43",
+      "t": "Open Slide zum Exportieren"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].sources[1]": {
+      "h": "de839a95f23e",
+      "t": "Open Slides Änderungsliste"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].q": {
+      "h": "e63dcaa81467",
+      "t": "Kann ich das Aussehen meiner Marke in Open Slide behalten?"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].a": {
+      "h": "1ca0da03b250",
+      "t": "**Ja.** Die Dokumentation von Open Slide sagt, in der Terminal-Version können Sie Ihr Logo hinzufügen, Schriftarten und Farben für das ganze Deck wählen und ein Thema speichern, dem Ihr Agent beim nächsten Mal folgt."
+    },
+    "alt:pitch:app:openslide.rev.qa[1].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slides Dokumentation"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].sources[1]": {
+      "h": "09dc7e22a6cb",
+      "t": "Open Slide zu Themen"
+    },
+    "alt:pitch:app:openslide.rev.qa[2].q": {
+      "h": "017394ee1fb4",
+      "t": "Muss ich für KI bezahlen, um Open Slide zu verwenden?"
+    },
+    "alt:pitch:app:openslide.rev.qa[2].a": {
+      "h": "b65e4a79fb39",
+      "t": "**Es hängt von Ihrem Agenten ab.** Open Slide selbst ist kostenlos, und Sie können ein Deck ohne KI von Hand bearbeiten. Damit Folien für Sie erstellt werden, verwendet die Terminal-Version die Claude-Code- oder Codex-Anmeldung, die Sie bereits haben."
+    },
+    "alt:pitch:app:openslide.rev.qa[2].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slides Dokumentation"
+    },
+    "alt:pitch:compat.heading": {
+      "h": "b42a53a4b05a",
+      "t": "Werden Ihre Pitch-Decks sich öffnen?"
+    },
+    "alt:pitch:compat.body": {
+      "h": "364c155d5f8b",
+      "t": "**Nur DeckCraft gibt alten Pitch-Decks einen Ort, wohin sie gehen können, und nur über einen PowerPoint-Export in einem kostenpflichtigen Pitch-Plan.** Rechnen Sie damit, Animationen neu zu erstellen und hochgeladene Videos zu ersetzen, die als Standbilder ankommen."
+    },
+    "alt:pitch:compat.evidence": {
+      "h": "474e44d79d78",
+      "t": "Pitch zum PowerPoint-Export"
+    },
+    "alt:pitch:compat.table.takeaway": {
+      "h": "5f3a86b3f4dc",
+      "t": "Exportieren Sie alte Pitch-Decks nach PowerPoint für DeckCraft und behalten Sie die Originale in Pitch, bis Sie sie geprüft haben."
+    },
+    "alt:pitch:compat.table.caption": {
+      "h": "f2a4a83ff6e4",
+      "t": "Pitch selbst importiert nur Breitbild-PPTX-Dateien, und Teile können fehlen: Unser NASA-Cover verlor sein Teleskopbild und sein schwarzer Hintergrund wurde cremefarben."
+    },
+    "alt:pitch:compat.table.col[0]": {
+      "h": "7dbd312626e6",
+      "t": "PowerPoint-Datei (.pptx)"
+    },
+    "alt:pitch:compat.table.col[1]": {
+      "h": "9bed929e81bf",
+      "t": "Pitch-Deck, nach PowerPoint exportiert"
+    },
+    "alt:pitch:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "alt:pitch:compat.table.row[0].c[0]": {
+      "h": "39256c69e213",
+      "t": "12 von 19 bestanden"
+    },
+    "alt:pitch:compat.table.row[0].c[1]": {
+      "h": "3376bd93b5d9",
+      "t": "Nicht ausprobiert"
+    },
+    "alt:pitch:compat.table.row[0].c[2]": {
+      "h": "840291c4f8a0",
+      "t": "Von 19 PowerPoint-Dateien sahen 12 auf den von uns geprüften Folien richtig aus, sowohl in der Web-Edition von DeckCraft als auch zurück in PowerPoint, mit unserer Änderung intakt. Wir haben ein aus Pitch exportiertes Deck nicht ausprobiert."
+    },
+    "alt:pitch:compat.table.row[1].c[0]": {
+      "h": "38f12553b332",
+      "t": "Kein Weg gefunden"
+    },
+    "alt:pitch:compat.table.row[1].c[1]": {
+      "h": "2c7cd0d9c0e1",
+      "t": "Kein Importer gefunden"
+    },
+    "alt:pitch:compat.table.row[1].c[2]": {
+      "h": "243b3c3796b5",
+      "t": "Wir fanden keinen PowerPoint-Importer in Open Slide, planen Sie also, diese Decks neu zu beginnen."
+    },
+    "alt:pitch:cred[0].text": {
+      "h": "d2cff8144ba1",
+      "t": "Open-Slide-Bild: unsere Agent-Native-Version."
+    },
+    "orig:pitch:plans": {
+      "h": "63b1b6346615",
+      "t": "Pitch ist **kostenlos für bis zu fünf Personen**, mit unbegrenzten Präsentationen. Plus kostet $13 pro Monat für eine Person. Team kostet $19 und Business $25 pro Monat pro Person. Alle werden jährlich bezahlt. Detailliertes Besucher-Tracking beginnt bei Team. Preise unterscheiden sich je nach Land und wurden im Dezember 2026 geprüft."
+    },
+    "orig:pitch:guideLink": {
+      "h": "826448302e6b",
+      "t": "Pitch-Alternativen vergleichen"
+    },
+    "orig:pitch:win.alt": {
+      "h": "5c09954e6c08",
+      "t": "Eine NASA-Galaxie-Folie, geöffnet in Pitch für Mac, mit Miniaturen links"
+    },
+    "orig:pitch:slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "Eine NASA-Galaxie-Folie in Pitch für Mac, mit Miniaturen links und wenigen Werkzeugen rund um die Folie."
+    },
+    "orig:pitch:slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "Der Titel der Galaxie-Folie, ausgewählt in Pitch, mit einer kleinen Text-Symbolleiste darüber."
+    },
+    "orig:pitch:ch[0].fit": {
+      "h": "0ffcd621d33d",
+      "t": "für kostenlose gemeinsame Live-Bearbeitung mit jedem"
+    },
+    "orig:pitch:ch[1].fit": {
+      "h": "fed1d41c6886",
+      "t": "für Entwickler, die Folien lieber in Markdown schreiben"
+    },
+    "orig:pitch:ch[2].fit": {
+      "h": "42f8dbcb7451",
+      "t": "für polierte Vorträge auf einem Mac, iPhone oder iPad"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
+      "h": "2ec32c365507",
+      "t": "Werden die Überschriften auf jeder Folie noch passen?"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
+      "h": "85b332462c08",
+      "t": "Scannen Sie die Miniaturen nach engen Überschriften und öffnen Sie diese Folien dann in voller Größe. **DeckCraft für Mac verwendet installierte Schriftarten.** Seine Dokumentation warnt, die Web-Edition könne statt arabischer oder hebräischer Buchstaben Kästen anzeigen. Ein Mac-Nutzer berichtete auch von Schwierigkeiten mit einer arabischen Schriftart."
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
+      "h": "225bb2a7c88c",
+      "t": "Das NASA-Deck als Raster von Miniaturen in DeckCraft"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA und STScI"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "Eine Schriftart, die nicht erkannt wird"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "DeckCrafts Web-Schriftarten und Sprachunterstützung"
+    },
+    "cmp:pitch:takeaway": {
+      "h": "1e0defb51f5c",
+      "t": "**Bleiben Sie bei Pitch**, wenn ein Deck für Sie ein Verkaufsinstrument ist. Zu wissen, dass ein Kunde die Preisfolie erneut gelesen hat, ist das Abonnement wert, und keine der kostenlosen Optionen ersetzt es. Bleiben Sie auch, wenn mehrere Personen gleichzeitig bearbeiten.\n\n**Wählen Sie DeckCraft**, wenn Sie PowerPoint-Decks haben, an denen Sie weiterarbeiten möchten, Steuerelemente möchten, die Sie aus PowerPoint kennen, oder PowerPoint-Dateien senden müssen, ohne zu zahlen.\n\n**Wählen Sie Open Slide**, wenn Sie Decks meist allein erstellen, bereits Claude Code oder Codex verwenden und das Deck als Dateien möchten, die Sie behalten, veröffentlicht als Seite auf Ihrer eigenen Webseite.\n\n**Wenn Sie hauptsächlich aufhören möchten zu zahlen,** versuchen Sie zuerst den kostenlosen Plan von Pitch."
+    },
+    "cmp:pitch:method": {
+      "h": "9b47df4c40cc",
+      "t": "Wir fanden keinen Weg, PowerPoint-Dateien in Open Slide zu importieren, also gaben wir ihm null für Kompatibilität.\n\nDie Entwicklungsnote von Pitch fiel von A auf B, nachdem wir eine Jahreszusammenfassung ausgeschlossen hatten und im Juli oder September keine Releases fanden.\n\nWir haben ein öffentliches NASA-PowerPoint-Deck in Pitch für Mac 2.158.0 importiert und sein Cover und eine Fotofolie angesehen. Wir haben keine Datei aus Pitch selbst getestet. Pitch kann PowerPoint-Dateien exportieren. Wir fanden keinen PowerPoint-Importer im Quellcode von Open Slide 2.6.0. Die anderen Funktionen von Open Slide stammen aus seiner Dokumentation und dem Quellcode zu 2.6.0. Die Funktionen, Grenzen und Preise von Pitch stammen aus seinem Hilfezentrum und seiner Preisseite. Wir haben von einem KI-Agenten geschriebene Folien in keiner dieser Apps beurteilt. Die Funktionen von DeckCraft stammen aus seiner Dokumentation und seinem Code für Version 0.20.0, plus einer unfertigen Änderung, die gemeinsame Live-Bearbeitung hinzufügen würde. Wir haben seine Web-Edition mit 19 veröffentlichten PowerPoint-Dateien für unseren PowerPoint-Guide getestet: 12 bestanden. Das ist eine Zählung, keine Note. Wir haben ein aus Pitch exportiertes Deck nicht ausprobiert.\n\nWir zitieren Kommentare von Hacker News, GitHub und dem Figma Forum. Fehlerberichte und Support-Anfragen zählen nicht für eine Note.\n\nWir haben DeckCraft und Open Slide miteinander verglichen, nicht mit Pitch. Folien 1 bis 31 sind das öffentliche Deck der NASA über das Roman-Teleskop. Wir wiederholten sie zweimal mit geänderten Bildern, sodass das Deck 93 Folien hat. Keine hinzugefügte Bilddatei ist dort zweimal vorhanden. Auf 12 der hinzugefügten Folien zeigt das Menü links gespiegelte Worte. Das kommt daher, wie wir die Bilder änderten. Es ist in beiden Apps gleich und ist kein Fehler von einer von ihnen. Die neuen Bilder waren in jeder Runde in beiden Apps verschiedene Dateien. Alle drei Apps liefen im selben Browser-Profil. Wir hatten es bereits für einen früheren Test von Pitch und Open Slide verwendet, aber nicht für DeckCraft. Vor der Zeitmessung hatte jede App eine volle Probe und einen Probedurchlauf. Ein früherer Test mit nur 31 Folien ergab keine Note, also verwendeten wir ein größeres Deck."
+    },
+    "cmp:pitch:row:live-editing.note": {
+      "h": "6b847f021a11",
+      "t": "Mit Open Slide teilen Sie die Dateien, wie Entwickler es tun. Geben Sie mit DeckCraft die Datei der Reihe nach weiter."
+    },
+    "cmp:pitch:row:slide-comments.note": {
+      "h": "7779c5022e06",
+      "t": "Open Slide speichert Kommentare mit dem Deck, und Ihr Agent kann auf sie reagieren, wenn Sie es von einem Terminal installiert haben. DeckCraft enthält Kommentare im Deck."
+    },
+    "cmp:pitch:row:themes.note": {
+      "h": "7910e5538919",
+      "t": "Pitch und DeckCraft geben einem ganzen Deck mit Themen oder Folienstilen, die Farben und Schriftarten festlegen, ein einheitliches Aussehen. Benennen Sie in der Terminal-Version von Open Slide ein Thema, und der Agent verwendet seine Schriftarten und Farben im ganzen Deck."
+    },
+    "cmp:pitch:row:share-link.note": {
+      "h": "9670a76e5440",
+      "t": "Der kostenlose Plan von Pitch umfasst grundlegende Freigabe-Links. Manche Links verlangen eine E-Mail-Adresse oder einen Passcode. DeckCraft exportiert Dateien. Die Terminal-Version von Open Slide kann eine Webseite erstellen, die Sie selbst hosten."
+    },
+    "cmp:pitch:row:speaker-view.note": {
+      "h": "46f2a1151efb",
+      "t": "Open Slide zeigt eine Referentenansicht mit Referentennotizen. DeckCraft öffnet die Referentenansicht in einem separaten Fenster. Ziehen Sie sie vor dem Start auf den rechten Bildschirm."
+    },
+    "cmp:pitch:row:powerpoint-import.note": {
+      "h": "fa1e403d42e0",
+      "t": "Pitch importiert nur Breitbild-PPTX-Dateien, und Teile können fehlen. Unser NASA-Cover behielt sein Logo und seinen Titel, verlor aber das große Teleskopbild. Sein schwarzer Hintergrund wurde cremefarben. Wir fanden keinen PowerPoint-Importer im Quellcode von Open Slide 2.6.0. DeckCraft öffnet und speichert PPTX-Dateien."
+    },
+    "cmp:pitch:row:tables-and-charts.note": {
+      "h": "e20fd1ecd86c",
+      "t": "Pitch fügt eine bearbeitbare Tabelle und ein bearbeitbares Diagramm hinzu, dessen Zahlen Sie eintippen. DeckCraft fügt Tabellen und Diagramme ein, aber das Bearbeiten von Diagrammdaten ist begrenzt. Wir haben bearbeitbare Tabellen oder Diagramme in Open Slide nicht bestätigt."
+    },
+    "cmp:pitch:row:pdf-export.note": {
+      "h": "ff01cf7efc45",
+      "t": "Der kostenlose Plan von Pitch fügt ein Wasserzeichen hinzu. Open Slide kann kein PDF aus Safari exportieren. DeckCraft exportiert PDF-Folien, Notizenseiten und Handzettel mit auswählbarem Text."
+    },
+    "cmp:pitch:row:powerpoint-export.note": {
+      "h": "f8b015b47dcc",
+      "t": "Pitch braucht einen kostenpflichtigen Plan, prüfen Sie also, ob Plus ihn umfasst. Die Release Notes von Open Slide beschreiben bearbeitbaren Text, aber zwei Nutzer berichten vom Verlust von Animationen. DeckCraft speichert PPTX-Dateien kostenlos."
+    },
+    "cmp:pitch:row:viewer-analytics.note": {
+      "h": "93244aa34449",
+      "t": "Pitch umfasst detailliertes Tracking bei Team und höher. Mit DeckCraft senden Sie eine Datei, also kann es Ihnen nicht sagen, wer sie geöffnet hat. Wir konnten Besucher-Tracking in Open Slide nicht bestätigen."
+    },
+    "cmp:pitch:row:skip-slides.note": {
+      "h": "44e478cd64a7",
+      "t": "Pitch hat dies eingebaut. Open Slide kann dies selbst nicht tun. Der Skip-Slides-Mod fügt es hinzu, aber nur in der Agent-Native-Version. DeckCraft kann eine Folie ausblenden, ohne sie zu löschen."
+    },
+    "cmp:pitch:row:slide-transitions.note": {
+      "h": "5ab097ef0b4b",
+      "t": "Pitch nennt seinen Übergangs-übergang mit passenden Objekten Continuity. Open Slide kann gemeinsame Elemente morphen. Manche Effekte sehen in DeckCraft anders aus, probieren Sie also die, die zählen."
+    },
+    "cmp:pitch:row:own-website.note": {
+      "h": "8cdb5704bf13",
+      "t": "Open Slide erstellt eine kleine Webseite, die Sie auf jeden Webhost legen können. Pitch behält das Deck auf seinem Dienst, obwohl Team- und Business-Links Ihre eigene Webadresse verwenden können. DeckCraft kann ein Deck nicht als Webseite veröffentlichen. Ein Nutzer hat darum gebeten."
+    },
+    "cmp:pitch:row:own-agent.note": {
+      "h": "2af71395d310",
+      "t": "Pitch erlaubt es in jedem Plan, ohne seine KI-Credits zu verwenden. Open Slide arbeitet mit Claude Code, Codex und ähnlichen Agenten. DeckCraft arbeitet mit KI-Agenten, die MCP unterstützen, sobald Sie einen verbinden."
+    },
+    "cmp:pitch:fb[0].love": {
+      "h": "56a19c0cace0",
+      "t": "Personen mögen Pitchs **gut aussehende Vorlagen, einfache Teamarbeit und einfache Links**."
+    },
+    "cmp:pitch:fb[0].miss": {
+      "h": "0d526770d345",
+      "t": "**Leichtere Formwerkzeuge.** Eine Person möchte zwei Formen direkt von der Leinwand aus mit einem Pfeil verbinden."
+    },
+    "cmp:pitch:fb[0].q[0].text": {
+      "h": "b633f6f4e638",
+      "t": "Standardmäßig in Pitch sind schöne Folien, an denen es Spaß macht zu arbeiten, weil es leicht macht, sie schön zu machen."
+    },
+    "cmp:pitch:fb[0].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:pitch:fb[0].q[1].text": {
+      "h": "7af9dadfb82e",
+      "t": "pitch.com veränderte die Art, wie wir kollaborative Präsentationen machen, und wurde vom CEO bis zum Praktikanten wegen der Benutzerfreundlichkeit wirklich gut aufgenommen"
+    },
+    "cmp:pitch:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:pitch:fb[0].q[2].text": {
+      "h": "9557551a2ff2",
+      "t": "In Pitch konnten Sie mit einer Schaltfläche einen Link erstellen, um mit jeder externen Partei zu teilen."
+    },
+    "cmp:pitch:fb[0].q[2].source": {
+      "h": "1eab1b91b07f",
+      "t": "Figma Forum, 2025"
+    },
+    "cmp:pitch:fb[0].q[3].text": {
+      "h": "3a29f2d438a2",
+      "t": "Zwei Formen mit einem Pfeil oder einer Linie zu verbinden sollte von der Form auf der Leinwand aus möglich sein"
+    },
+    "cmp:pitch:fb[0].q[3].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:pitch:fb[1].love": {
+      "h": "868cd5cf466c",
+      "t": "Entwickler loben **den PDF-Export von Open Slide** und die Idee dahinter."
+    },
+    "cmp:pitch:fb[1].miss": {
+      "h": "f232e83422dd",
+      "t": "Zwei Personen berichten von **auf dem Weg nach PowerPoint verlorenen Animationen**, und eine andere sagt, Tabellen seien dort schwer zu bearbeiten. Die Berichte, die wir zitieren, stammen aus der öffentlichen Issue-Liste von Open Slide, wohin Personen gehen, wenn etwas kaputtgeht."
+    },
+    "cmp:pitch:fb[1].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "Hallo, danke für dieses großartige Folien-Framework."
+    },
+    "cmp:pitch:fb[1].q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+    },
+    "cmp:pitch:fb[1].q[1].text": {
+      "h": "7bfdbb41628c",
+      "t": "der PDF-Exporter von Open Slide ist darin wirklich gut"
+    },
+    "cmp:pitch:fb[1].q[1].source": {
+      "h": "3ecb82319c77",
+      "t": "GitHub, 2026, zu Schriftarten und Schatten (nicht in der Zählung enthalten)"
+    },
+    "cmp:pitch:fb[1].q[2].text": {
+      "h": "e21e7cbe98aa",
+      "t": "Der aktuelle Export ist visuell in Ordnung, er macht Tabellen nach der .pptx-Erstellung nur schwer zu bearbeiten"
+    },
+    "cmp:pitch:fb[1].q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+    },
+    "cmp:pitch:fb[2].love": {
+      "h": "78335dcdc0c0",
+      "t": "Ein Fan mag, **wie DeckCraft mit PowerPoint-Dateien umgeht**, auf einem bescheidenen Laptop."
+    },
+    "cmp:pitch:fb[2].miss": {
+      "h": "c171427715df",
+      "t": "Personen berichten von **Problemen zur Showtime**, von abgehackten Übergängen bis zu Notizen, die auf einem geteilten Bildschirm erscheinen. Die meisten davon stammen aus der öffentlichen Issue-Liste von DeckCraft, wohin Personen gehen, wenn etwas kaputtgeht."
+    },
+    "cmp:pitch:fb[2].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "Ich muss die ganze Zeit PowerPoint-Präsentationen auf einem schwachen Laptop machen, und ich kann sagen, dass DeckCraft viel besser läuft als LibreOffice"
+    },
+    "cmp:pitch:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:pitch:fb[2].q[1].text": {
+      "h": "a754251aa254",
+      "t": "Danke für DeckCraft und dafür, die CLI so leicht skriptbar zu machen."
+    },
+    "cmp:pitch:fb[2].q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+    },
+    "cmp:pitch:fb[2].q[2].text": {
+      "h": "e1524ecf4c3e",
+      "t": "Wenn ich mit dem Referentenmodus präsentiere und nur den Bildschirm teile, der für meine Folien vorgesehen ist, zeigt er auch das Referentennotizen-Fenster auf dem geteilten Bildschirm an …"
+    },
+    "cmp:pitch:fb[2].q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+    },
+    "cmp:pitch:trial.summary": {
+      "h": "0b33c244c912",
+      "t": "Open Slide exportierte das Deck mit 93 Folien in etwa acht Sekunden als PDF. DeckCraft brauchte 42. Das Ersetzen von Bildern war in Open Slide ebenfalls schneller, aber beide öffneten das Deck in etwa einer Sekunde. Wir konnten Bildänderungen in Pitch nicht zuverlässig zeitlich messen."
+    },
+    "cmp:pitch:trial.method": {
+      "h": "5e2ba701ad34",
+      "t": "24. Dezember 2026 · Wir haben auf einem Mac mini mit einem M4-Chip, 10 Kernen und 16 GB getestet, der macOS 26.6.2 und Chrome 159 ausführte. Wir haben das Open Slide getestet, das Sie aus einem Terminal installieren, Version 2.6.0, und die Web-Edition von DeckCraft, Version 0.20.0, beide von einem kleinen Server auf demselben Mac, abwechselnd. Drei Runden zählen für das Öffnen und Ersetzen von Bildern, und fünf Runden zählen für das PDF. Das Deck ist die öffentliche 31-Folien-Präsentation der NASA über das Roman Space Telescope, plus zwei weitere Sätze dieser Folien mit gespiegelten oder zugeschnittenen Bildern. Wir verdreifachten das 31-Folien-Deck der NASA, um einen schwereren Test als eine kurze Alltagspräsentation zu machen. DeckCraft öffnete es als PowerPoint-Datei von etwa 51 MB. Open Slide kann keine PowerPoint-Dateien öffnen, also haben wir das Deck in seinem eigenen Format mit denselben Folien, Bildern und Text neu aufgebaut. Das Öffnen endet mit der letzten sichtbaren Änderung auf Folie 1 oder in den daneben sichtbaren Vorschauen. Wir warteten nicht auf alle 93 Vorschauen. In Open Slide beginnt es mit dem Klick auf das Deck. In DeckCraft beginnt es, wenn die Datei gewählt wird. DeckCraft öffnete das Deck aus einem bereits laufenden Editor, was ihm helfen kann. Open Slide startete aus seiner frisch geladenen Deck-Liste. Für die Bilder ersetzten wir je eines auf den Folien 1, 3, 10, 11, 15, 19, 23 und 27. Die neuen waren vergrößerte NASA-Bilder mit hinzugefügtem Korn, bis zu je 4.6 MB. Wir addieren acht Wartezeiten, jede von der Wahl der Datei, bis die Folie aufhört, sich zu ändern. Die Speicherzeit von Open Slide ist enthalten, bis es „Gespeichert“ sagt. DeckCraft exportiert das bearbeitete Deck ohne Speichern. Für das PDF verwendeten wir das bearbeitete Deck und maßen vom letzten Export-Klick, bis die fertige 93-seitige Datei im Downloads-Ordner war. Open Slide verwendet das eigene Drucken von Chrome, und unser Test-Browser speicherte die Datei, ohne das Druckfenster zu zeigen, wo Sie ebenfalls auf Speichern klicken würden. Die PDFs unterscheiden sich stark in der Größe, etwa 73 MB von Open Slide und 414 MB von DeckCraft. Während des Tests suchte macOS bis zu zwei Minuten lang nach Updates, während Pitch an der Reihe war. Es lud oder installierte nichts. Ein separater KI-Leser prüfte die aufgezeichneten Bilder, ohne Zeiten zu sehen. In zwei von neun Sequenzen, beide von Pitch, sah die Folie mehr als 50 ms fertig aus, bevor unser Timer stoppte. Das ist ein Fehler in unserem Messen, nicht in Pitch. Wir hatten zuerst geplant, gar keine Note zu geben, wenn eine der drei Apps einen Check nicht bestand. Unser Timer lag bei zwei von Pitchs Schritten falsch, also hat Pitch keine Note. Wir entschieden dann, die anderen beiden zu vergleichen, bevor wir irgendeine Zeit ansahen. Das Bewegen zwischen Folien und das Öffnen von Menüs sind nicht in den Zeiten. Die 3 Sekunden, die wir warten, um sicher zu sein, dass eine Folie aufgehört hat, sich zu ändern, sind ebenfalls nicht in den Zeiten, und auch nicht ein kleiner Ladeschritt danach. Wir ließen auch die Sekunde aus, die wir brauchen, um zu prüfen, dass das PDF aufgehört hat zu wachsen. Unser Timer kann den letzten schwachen Schritt einer Ausblendung übersehen, etwa 17 ms pro Bild. Wir prüften, dass die App vor unseren Aktionen im Vordergrund war, zeichneten den Bildschirm aber nicht durchgehend auf, sodass eine kurze Unterbrechung unbemerkt geblieben sein könnte."
+    },
+    "cmp:pitch:qa[0][0]": {
+      "h": "1ebe3189b85a",
+      "t": "Gibt es eine kostenlose Alternative zu Pitch?"
+    },
+    "cmp:pitch:qa[0][1]": {
+      "h": "efba2b5d65b6",
+      "t": "**Beide kostenlosen Optionen sind Open Source.** DeckCraft ist ein Desktop-Editor, der PowerPoint-Dateien öffnet. Open Slide ist ein Browser-Editor, dessen Terminal-Version mit einem KI-Agenten arbeitet. Pitch hat auch einen kostenlosen Plan, mit einem Wasserzeichen auf PDFs und ohne PowerPoint-Export."
+    },
+    "cmp:pitch:qa[0][2]": {
+      "h": "58959ad513b1",
+      "t": "Pitchs Pläne"
+    },
+    "cmp:pitch:qa[1][0]": {
+      "h": "78a3b534373c",
+      "t": "Kann eine der kostenlosen Optionen zeigen, wer mein Deck ansehen hat?"
+    },
+    "cmp:pitch:qa[1][1]": {
+      "h": "7f7c4884997a",
+      "t": "**DeckCraft kann es nicht, weil Sie eine Datei senden.** Wir konnten Besucher-Tracking in Open Slide nicht bestätigen. Sie könnten seine Folien auf Ihrer eigenen Webseite veröffentlichen und Ihre eigene Analyse hinzufügen."
+    },
+    "cmp:pitch:qa[1][2]": {
+      "h": "9852b5280dc7",
+      "t": "Wie Pitchs Tracking funktioniert"
+    },
+    "cmp:pitch:qa[2][0]": {
+      "h": "c8a50ee14be2",
+      "t": "Kann ich meine Pitch-Decks zu einer kostenlosen Option verschieben?"
+    },
+    "cmp:pitch:qa[2][1]": {
+      "h": "83120f7e1f92",
+      "t": "**Verwenden Sie DeckCraft für alte Decks und behalten Sie das Original in Pitch.** Exportieren Sie zuerst aus Pitch und prüfen Sie, ob Ihr Plan den PowerPoint-Export umfasst. DeckCraft öffnet PPTX-Dateien. Wir fanden keinen PowerPoint-Importer in Open Slide, beginnen Sie diese Decks also neu."
+    },
+    "cmp:pitch:qa[2][2]": {
+      "h": "eda24d0c7020",
+      "t": "Aus Pitch exportieren"
+    },
+    "cmp:pitch:qa[3][0]": {
+      "h": "bdc633b68dd5",
+      "t": "Muss ich für eine der kostenlosen Optionen codieren können?"
+    },
+    "cmp:pitch:qa[3][1]": {
+      "h": "a17ade5a401c",
+      "t": "**Nein.** In DeckCraft bearbeiten Sie Decks von Hand in einem vertrauten Editor, und ein externer Agent ist optional. Mit Open Slide schreibt der Agent das Deck. Sie brauchen Node.js, ein kostenloses Entwicklerwerkzeug, und drei kurze Terminal-Befehle, um seine Terminal-Version zu installieren und zu starten. Die Agent-Native-Version braucht kein Terminal, aber Sie beginnen mit einem fertigen Deck und bearbeiten es von Hand."
+    },
+    "cmp:pitch:qa[3][2]": {
+      "h": "6f7b291941a3",
+      "t": "Wie man mit Open Slide beginnt"
+    },
+    "cmp:pitch:qa[4][0]": {
+      "h": "06b30dd25c88",
+      "t": "Können mehrere Personen gemeinsam an einem kostenlosen Deck arbeiten?"
+    },
+    "cmp:pitch:qa[4][1]": {
+      "h": "a7f175f543e8",
+      "t": "**Nicht zur gleichen Zeit in beiden.** Geben Sie die Datei in DeckCraft der Reihe nach weiter, oder teilen Sie die Dateien wie Entwickler mit Open Slide. Sie können nicht gemeinsam in dieselbe Folie tippen."
+    },
+    "cmp:pitch:qa[4][2]": {
+      "h": "cf2bf2d7232f",
+      "t": "Open Slide auf GitHub"
+    },
+    "cmp:pitch:link[0]": {
+      "h": "508171b7da0d",
+      "t": "Pitch: Diagrammdaten bearbeiten"
+    },
+    "gr:alternatives/pitch:DeckCraft:Compatibility.s": {
+      "h": "a1927ee5b9f9",
+      "t": "Wir geben einen Buchstaben nur, wenn mindestens 20 Dateien ein klares Ergebnis haben. Hier hatten es 19."
+    },
+    "gr:alternatives/pitch:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
+    },
+    "gr:alternatives/pitch:DeckCraft:User feedback.s": {
+      "h": "aa7450865ffb",
+      "t": "Wir haben weniger als 40 aus erster Hand stammende Meinungen zum Erstellen von Präsentationen in DeckCraft überprüft, also haben wir das Nutzer-Feedback nicht benotet."
+    },
+    "gr:alternatives/pitch:DeckCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Zu wenige Berichte"
+    },
+    "gr:alternatives/pitch:Open Slide:User feedback.s": {
+      "h": "b740887808c6",
+      "t": "Wir haben weniger als 40 aus erster Hand stammende Meinungen zum Open-Slide-Präsentationseditor überprüft, also haben wir das Nutzer-Feedback nicht benotet."
+    },
+    "gr:alternatives/pitch:Open Slide:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Zu wenige Berichte"
+    },
+    "gr:alternatives/pitch:Pitch:Compatibility.s": {
+      "h": "356de4bff5ad",
+      "t": "Wir haben dies nicht getestet, weil der PowerPoint-Export, den wir brauchen würden, Teil eines kostenpflichtigen Pitch-Plans ist."
+    },
+    "gr:alternatives/pitch:Pitch:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "Noch nicht testbar"
+    },
+    "gr:alternatives/pitch:Pitch:Performance.s": {
+      "h": "90b14ba6a5a1",
+      "t": "Pitch hat keine Geschwindigkeitsnote, weil wir seine Bildaufgabe nicht zuverlässig zeitlich messen konnten."
+    },
+    "gr:alternatives/pitch:Pitch:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
+    },
+    "gr:alternatives/pitch:Pitch:User feedback.s": {
+      "h": "57d5deab2540",
+      "t": "Wir haben weniger als 40 aus erster Hand stammende Meinungen zur Pitch-Präsentations-App überprüft, also haben wir das Nutzer-Feedback nicht benotet."
+    },
+    "gr:alternatives/pitch:Pitch:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Zu wenige Berichte"
+    }
+  }
+}

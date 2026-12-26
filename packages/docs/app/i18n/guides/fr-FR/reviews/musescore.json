@@ -1,0 +1,408 @@
+{
+  "units": {
+    "rev:musescore:title": {
+      "h": "037b948b8bf4",
+      "t": "Avis de MuseScore Studio : peut-il remplacer Sibelius en 2027 ?"
+    },
+    "rev:musescore:desc": {
+      "h": "32b526e76d3f",
+      "t": "MuseScore Studio permet d’écrire des partitions complètes avec des parties liées, de les imprimer et de les exporter gratuitement, même pour un orchestre. Découvrez comment importer une partition Sibelius et quoi vérifier avant l’impression."
+    },
+    "rev:musescore:edition": {
+      "h": "93125a42bb32",
+      "t": "Testé en décembre 2026 · MuseScore Studio 4.7.8 sur un Mac avec puce Apple"
+    },
+    "rev:musescore:v.intro": {
+      "h": "42a1cb2ecb98",
+      "t": "MuseScore Studio est gratuit, même pour un orchestre complet. Vous pouvez préparer la partie de chaque musicien à partir de la même partition. Pour importer une partition Sibelius, vous devez l’exporter au format MusicXML."
+    },
+    "rev:musescore:v.good[0]": {
+      "h": "537daeb7d7a4",
+      "t": "**Aucune fonctionnalité n’est réservée à une version payante.** Les partitions pour orchestre, les parties liées, les PDF, l’audio et MusicXML sont inclus dans la même application gratuite. La version gratuite de Sibelius est limitée à huit portées et ne permet pas d’exporter en PDF."
+    },
+    "rev:musescore:v.good[1]": {
+      "h": "40e4993e0d79",
+      "t": "**Vous pouvez écouter la partition pendant que vous l’écrivez.** Un musicien a particulièrement apprécié d’entendre les notes au fur et à mesure de leur saisie. C’est pratique pour repérer une note incorrecte avant la répétition."
+    },
+    "rev:musescore:v.good[2]": {
+      "h": "5b83bbce182b",
+      "t": "**L’application fonctionne sous Linux, ainsi que sous Windows et Mac.** Une école ou une chorale peut l’installer sur tous ses ordinateurs. Sibelius n’est pas disponible sous Linux."
+    },
+    "rev:musescore:v.bad[0]": {
+      "h": "fb1c60d78700",
+      "t": "**Vous ne pouvez pas ouvrir directement un fichier .sib.** Exportez-le au format MusicXML depuis Sibelius Artist ou Ultimate tant que vous y avez accès. Gardez aussi une copie imprimée des parties pour vérifier la nouvelle mise en page."
+    },
+    "rev:musescore:v.bad[1]": {
+      "h": "a88aee258818",
+      "t": "**C’est à vous de corriger les tournes de page.** Sibelius Ultimate peut placer les sauts de page aux silences. MuseScore Studio a besoin d’un mod pour signaler les tournes problématiques, et vous devez les déplacer vous-même."
+    },
+    "rev:musescore:v.bad[2]": {
+      "h": "beb1cb900467",
+      "t": "**La prise de notes peut sembler rigide.** Un musicien a trouvé difficile de noter une idée tout en respectant le bon nombre de temps dans chaque mesure."
+    },
+    "rev:musescore:choice": {
+      "h": "af0aba454246",
+      "t": "Une alternative gratuite et open source à Sibelius pour les ensembles de toutes tailles"
+    },
+    "rev:musescore:reason": {
+      "h": "6010feec13a7",
+      "t": "MuseScore Studio vous permet d’obtenir une partition complète, des parties liées et les formats d’export nécessaires sans version payante, sur Mac, Windows et Linux."
+    },
+    "rev:musescore:win.alt": {
+      "h": "1d912aa7ae51",
+      "t": "Première page de la Grosse Fuge de Beethoven pour quatuor à cordes, ouverte dans MuseScore Studio, avec les valeurs de notes au-dessus de la page et les palettes à gauche"
+    },
+    "rev:musescore:slides[0].alt": {
+      "h": "503bb56c872c",
+      "t": "Première page de la Grosse Fuge de Beethoven pour quatuor à cordes, ouverte dans MuseScore Studio"
+    },
+    "rev:musescore:slides[1].alt": {
+      "h": "6e7f330976f8",
+      "t": "Fenêtre Check page turns dans MuseScore Studio, qui répertorie les tournes avec peu ou pas de silence"
+    },
+    "rev:musescore:slides[1].caption": {
+      "h": "fb0af05d969c",
+      "t": "Illustration avec notre mod Check page turns."
+    },
+    "rev:musescore:headline": {
+      "h": "dca7a2f2ee73",
+      "t": "À quoi ressemble MuseScore Studio quand on connaît Sibelius ?"
+    },
+    "rev:musescore:body": {
+      "h": "04c463c9b7fb",
+      "t": "Les raccourcis clavier demandent un temps d’adaptation. **Appuyez sur 4 pour une noire, comme dans Sibelius, et MuseScore Studio vous donne une croche.** La noire se trouve sur 5. Vous pouvez réattribuer les touches si cela vous agace."
+    },
+    "rev:musescore:result": {
+      "h": "893df94e8ce8",
+      "t": "Chaque musicien dispose de sa propre partie dans un onglet, liée à la partition complète. Vérifiez-la avant l’impression. Une bonne tourne dans la partition complète ne vous renseigne pas beaucoup sur celles de la partie de violoncelle."
+    },
+    "rev:musescore:snag": {
+      "h": "32a02bb22a7d",
+      "t": "Zoomez sur les indications d’expression avant d’imprimer une partition importée. Les mots et les nuances peuvent se chevaucher, et c’est facile à manquer quand toute la page est affichée."
+    },
+    "rev:musescore:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:musescore:tradeoff": {
+      "h": "db0ced43656f",
+      "t": "**Vous pouvez écrire pour un orchestre complet et exporter gratuitement les parties des musiciens.** Le guide de référence d’Avid indique une limite de huit portées pour Sibelius First. Sibelius Ultimate se distingue au moment de l’impression : il peut placer les sauts de page aux silences. Dans MuseScore Studio, le mod Check page turns vous indique où regarder, puis vous devez déplacer les sauts vous-même."
+    },
+    "rev:musescore:takeaway": {
+      "h": "5cac92e6fd41",
+      "t": "**Choisissez MuseScore Studio si vous enseignez, faites des arrangements pour une école, une église ou un groupe communautaire, ou lancez un nouveau projet.** Vous aurez tout ce qu’il faut pour distribuer les parties. **Gardez Sibelius si un éditeur ou un copiste attend des fichiers Sibelius**, si vous comptez sur sa mise en page automatique ou si un concert approche et que les parties sont déjà sur les pupitres. Si vous avez toute une collection d’anciennes partitions, gardez les deux outils un moment et migrez chaque œuvre quand vous en aurez besoin."
+    },
+    "rev:musescore:method[0][0]": {
+      "h": "86d10a2b192c",
+      "t": "Sibelius est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+    },
+    "rev:musescore:cred[0].text": {
+      "h": "f8ebc97a41e0",
+      "t": "Capture de MuseScore Studio : illustration avec notre mod Check page turns."
+    },
+    "rev:musescore:cred[1].text": {
+      "h": "a2cb0c4b69b5",
+      "t": "Capture de Sibelius : version payante Ultimate."
+    },
+    "rev:musescore:cred[2].text": {
+      "h": "fe6cd8d8370b",
+      "t": "Sibelius est une marque déposée d’Avid, qui n’a aucun lien avec ce guide."
+    },
+    "rev:musescore:compat.heading": {
+      "h": "8c3e3b7603e9",
+      "t": "Puis-je importer mes partitions Sibelius ?"
+    },
+    "rev:musescore:compat.body": {
+      "h": "ad7f5bb11496",
+      "t": "**Gardez le fichier .sib et une copie imprimée de chaque partie.** Après avoir ouvert le fichier MusicXML, comparez les notes, les indications d’expression et les tournes avec la copie imprimée avant de distribuer les exemplaires."
+    },
+    "rev:musescore:compat.evidence": {
+      "h": "e992bc0478d4",
+      "t": "Ce que MuseScore Studio conserve d’un fichier MusicXML"
+    },
+    "rev:musescore:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Ce qu’il vous faut"
+    },
+    "rev:musescore:compat.table.takeaway": {
+      "h": "61765869f315",
+      "t": "Exportez au format MusicXML tant que vous avez encore accès à Sibelius Artist ou Ultimate."
+    },
+    "rev:musescore:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Résultat"
+    },
+    "rev:musescore:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi vous attendre"
+    },
+    "rev:musescore:compat.table.row[0].c[0]": {
+      "h": "12a9f99d6545",
+      "t": "Pas d’ouverture directe"
+    },
+    "rev:musescore:compat.table.row[0].c[1]": {
+      "h": "b12674229856",
+      "t": "MuseScore Studio ne peut pas ouvrir directement un fichier .sib. Exportez-le au format MusicXML depuis Sibelius Artist ou Ultimate. Selon le guide de référence d’Avid, Sibelius First peut ouvrir les fichiers MusicXML, mais ne peut pas les exporter."
+    },
+    "rev:musescore:compat.table.row[1].c[0]": {
+      "h": "91c735bae783",
+      "t": "Comparer avec la copie imprimée"
+    },
+    "rev:musescore:compat.table.row[1].c[1]": {
+      "h": "9a7e9d3c1829",
+      "t": "Vérifiez les indications d’expression et les tournes avant l’impression. Nous n’avons pas pu essayer un export Sibelius ni renvoyer une partition modifiée, car la version d’essai de Sibelius ne s’est pas activée dans notre configuration."
+    },
+    "rev:musescore:compat.table.row[2].c[0]": {
+      "h": "5367d621b6d4",
+      "t": "Parties, PDF et MusicXML inclus"
+    },
+    "rev:musescore:compat.table.row[2].c[1]": {
+      "h": "4ae28b396acc",
+      "t": "Une partition complète crée des parties liées pour chaque musicien, avec l’export en PDF, audio et MusicXML dans l’application gratuite."
+    },
+    "rev:musescore:story:opening-an-imported-score.heading": {
+      "h": "701358c6cac4",
+      "t": "MuseScore Studio peut-il ouvrir des partitions provenant d’autres applications ?"
+    },
+    "rev:musescore:story:opening-an-imported-score.body": {
+      "h": "d9f2b23765c5",
+      "t": "**Oui, avec MusicXML, mais relisez le résultat.** Les liaisons et les nuances ont été importées dans le quatuor de Beethoven que nous avons essayé, mais le mot « sempre » s’est retrouvé par-dessus « pp ». Cette partition a été créée avec une ancienne version de MuseScore ; un export Sibelius pourrait donc présenter d’autres problèmes. **Vérifiez les indications sur la partie de chaque musicien en taille réelle avant l’impression.**"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "t": "Première page de la Grosse Fuge dans MuseScore Studio"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "t": "Indications « sempre » et « pp » qui se chevauchent dans MuseScore Studio"
+    },
+    "rev:musescore:story:page-turns.heading": {
+      "h": "49913c5a2415",
+      "t": "MuseScore Studio peut-il corriger les tournes problématiques ?"
+    },
+    "rev:musescore:story:page-turns.body": {
+      "h": "df522674e645",
+      "t": "**Un mod peut les repérer, mais c’est à vous de déplacer les sauts.** Lancez Check page turns sur la partie de chaque musicien, pas seulement sur la partition complète. Accédez à une tourne signalée et déplacez le saut vers un silence plus long. Selon le guide de référence d’Avid, Sibelius Ultimate peut chercher les silences et placer les sauts à votre place."
+    },
+    "rev:musescore:story:page-turns.img[0].alt": {
+      "h": "467a86addeb2",
+      "t": "Check page turns dans MuseScore Studio, réglé sur quatre temps de silence, avec les tournes de la partie de premier violon dans la partition complète"
+    },
+    "rev:musescore:story:parallel-octaves.heading": {
+      "h": "21835d2b9fc5",
+      "t": "MuseScore Studio peut-il repérer les quintes et les octaves parallèles ?"
+    },
+    "rev:musescore:story:parallel-octaves.body": {
+      "h": "d9a6c729054e",
+      "t": "**Oui, avec le mod Find parallels.** Choisissez deux parties qui jouent une seule note à la fois. Le mod parcourt les intervalles correspondants et met les notes en évidence sans annoter la partition. Écoutez le passage avant de le modifier. Une octave parallèle peut être un choix délibéré."
+    },
+    "rev:musescore:story:parallel-octaves.img[0].alt": {
+      "h": "6a3b03fe319e",
+      "t": "Find parallels dans MuseScore Studio, qui répertorie les octaves parallèles entre les premier et deuxième violons"
+    },
+    "rev:musescore:story:parallel-octaves.img[1].alt": {
+      "h": "75d9a5614aaf",
+      "t": "Première paire d’octaves parallèles mise en évidence en bleu dans les deux parties de violon de MuseScore Studio"
+    },
+    "rev:musescore:qa[0][0]": {
+      "h": "88c8273f43ab",
+      "t": "Ai-je besoin d’un abonnement à musescore.com pour utiliser MuseScore Studio ?"
+    },
+    "rev:musescore:qa[0][1]": {
+      "h": "ebea4d405aa0",
+      "t": "**Non.** MuseScore Studio est une application gratuite. L’abonnement concerne musescore.com, un site pour trouver et partager des partitions. Des offres pour des sons payants de Muse Hub peuvent tout de même s’afficher dans l’application ; vous pouvez les fermer."
+    },
+    "rev:musescore:qa[0][2]": {
+      "h": "5e9b912ed106",
+      "t": "Code source et licence de MuseScore Studio"
+    },
+    "rev:musescore:qa[1][0]": {
+      "h": "dae4699d4ab7",
+      "t": "Pourquoi MuseScore Studio indique-t-il que mon fichier est corrompu ?"
+    },
+    "rev:musescore:qa[1][1]": {
+      "h": "5ea01b32596f",
+      "t": "**Une mesure avec trop ou pas assez de temps peut en être la cause.** Si le message indique une mesure et une portée, comparez ce passage avec l’original ou une sauvegarde avant d’enregistrer des modifications."
+    },
+    "rev:musescore:qa[1][2]": {
+      "h": "3f9da244642b",
+      "t": "Ce que MuseScore Studio vérifie à l’ouverture d’une partition"
+    },
+    "rev:musescore:qa[2][0]": {
+      "h": "dfe8d9d31ead",
+      "t": "Puis-je saisir les notes dans MuseScore Studio comme dans Sibelius ?"
+    },
+    "rev:musescore:qa[2][1]": {
+      "h": "8ea52e0c6646",
+      "t": "**En grande partie.** Dans les deux applications, vous pouvez choisir une durée puis une hauteur. Les touches numériques diffèrent ; modifiez-les dans les réglages des raccourcis de MuseScore Studio si 4 doit correspondre à une noire."
+    },
+    "rev:musescore:qa[2][2]": {
+      "h": "70974f2e7d77",
+      "t": "Raccourcis clavier de MuseScore Studio"
+    },
+    "rev:musescore:qa[3][0]": {
+      "h": "646fe2b73ae2",
+      "t": "Deux flûtes peuvent-elles partager une portée tout en ayant chacune leur propre partie ?"
+    },
+    "rev:musescore:qa[3][1]": {
+      "h": "dae4d9f525c0",
+      "t": "**Oui.** Attribuez une voix à chaque flûte sur la portée partagée. Dupliquez la partie dans MuseScore Studio, puis choisissez la voix affichée dans chaque copie."
+    },
+    "rev:musescore:qa[3][2]": {
+      "h": "59666c06589e",
+      "t": "Parties dans MuseScore Studio"
+    },
+    "rev:musescore:qa[4][0]": {
+      "h": "735223aead58",
+      "t": "Comment obtenir de meilleurs sons dans MuseScore Studio ?"
+    },
+    "rev:musescore:qa[4][1]": {
+      "h": "2b82d200a53d",
+      "t": "**Installez Muse Sounds.** Ce sont des téléchargements gratuits que MuseScore Studio attribue automatiquement à vos instruments. Sur Mac et Windows, ils sont proposés via une seconde application appelée Muse Hub, qui vend aussi d’autres sons."
+    },
+    "rev:musescore:qa[4][2]": {
+      "h": "2884bcc8a86e",
+      "t": "Comment installer Muse Sounds"
+    },
+    "rev:musescore:rep:fb[0].love": {
+      "h": "f037aed5b27d",
+      "t": "**Après des années à travailler dans Finale, un musicien a trouvé Sibelius plus facile à utiliser.**"
+    },
+    "rev:musescore:rep:fb[0].miss": {
+      "h": "e0fcea4e6131",
+      "t": "**Le transfert d’une partition peut être difficile.** Un musicien a signalé des problèmes pour échanger des fichiers MusicXML entre Sibelius et MuseScore, dans les deux sens."
+    },
+    "rev:musescore:rep:fb[1].love": {
+      "h": "d11d161fd04f",
+      "t": "**Vous pouvez entendre les notes au fur et à mesure que vous les saisissez.** Un musicien a apprécié la lecture immédiate et la rapidité avec laquelle les notes apparaissent sur la page."
+    },
+    "rev:musescore:rep:fb[1].miss": {
+      "h": "e75917739d85",
+      "t": "**Compter les temps peut interrompre une esquisse.** Un musicien a eu du mal à expérimenter tout en veillant à ce que chaque mesure ait la bonne durée."
+    },
+    "rev:musescore:rep:fb[1].q[0].text": {
+      "h": "82bf0b0f0525",
+      "t": "incroyablement strict sur le fait d’avoir exactement le bon nombre de notes et les bonnes durées dans chaque mesure"
+    },
+    "rev:musescore:rep:fb[1].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:musescore:note:musicxml": {
+      "h": "5f0d21f38a43",
+      "t": "Sibelius First ouvre les fichiers MusicXML. Artist et Ultimate peuvent aussi les exporter. Après l’importation, vérifiez les notes, l’espacement et les tournes de page."
+    },
+    "rev:musescore:note:parts": {
+      "h": "3d49f7462f5d",
+      "t": "MuseScore Studio crée automatiquement une partie pour chaque instrument. Sibelius Ultimate propose les commandes les plus complètes pour les séparer et les gérer."
+    },
+    "rev:musescore:note:pdf-parts": {
+      "h": "e16479030eb5",
+      "t": "MuseScore Studio peut exporter chaque partie dans un PDF distinct en une seule opération. Sibelius First ne peut pas exporter de PDF. Les pages d’Avid se contredisent au sujet d’Artist, alors vérifiez avant de l’acheter."
+    },
+    "rev:musescore:note:midi-export": {
+      "h": "805aa46b3c8a",
+      "t": "Sibelius propose cette fonction dans ses éditions payantes."
+    },
+    "rev:musescore:note:audio-export": {
+      "h": "805aa46b3c8a",
+      "t": "Sibelius propose cette fonction dans ses éditions payantes."
+    },
+    "rev:musescore:note:sib-files": {
+      "h": "8b805d099c9d",
+      "t": "Exportez un fichier MusicXML depuis Sibelius Artist ou Ultimate, puis ouvrez-le dans MuseScore Studio."
+    },
+    "rev:musescore:note:free-staves": {
+      "h": "22f3c1acb6d7",
+      "t": "Sibelius First permet de modifier des partitions comportant jusqu’à huit portées. MuseScore Studio vous permet gratuitement d’écrire pour un ensemble plus important."
+    },
+    "rev:musescore:note:page-turns": {
+      "h": "be21f4b56ace",
+      "t": "Sibelius Ultimate peut aussi couper la page à une pause. Le mod Check page turns de MuseScore Studio repère les tournes problématiques, mais vous laisse les corriger."
+    },
+    "rev:musescore:note:parallels": {
+      "h": "2d867642d8b9",
+      "t": "Sibelius Ultimate inscrit ses résultats dans la partition. Le mod Find parallels de MuseScore Studio les parcourt entre deux parties à une seule note."
+    },
+    "orig:sibelius:plans": {
+      "h": "917b9d8b7c60",
+      "t": "Sibelius First est gratuit pour les partitions comportant jusqu’à huit portées. Pour modifier des partitions plus grandes, il faut une édition payante. Les tarifs actuels sont indiqués sur le site d’Avid. Vérifié en décembre 2026."
+    },
+    "orig:sibelius:guideLink": {
+      "h": "dd0235db5035",
+      "t": "Voir l’alternative gratuite à Sibelius"
+    },
+    "orig:sibelius:slides[0].alt": {
+      "h": "188dcc5afcc9",
+      "t": "Sibelius Ultimate avec une partition pour deux guitares ouverte, montrant les notes et la tablature sous les outils Notations"
+    },
+    "orig:sibelius:slides[0].caption": {
+      "h": "7d42e899bc6f",
+      "t": "L’édition payante Ultimate. Sibelius est une marque déposée d’Avid, qui n’a aucun lien avec ce guide."
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
+      "h": "18655a7998ac",
+      "t": "Que faut-il vérifier avant d’imprimer une partie ?"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.body": {
+      "h": "0dc4330a06d8",
+      "t": "**Zoomez sur les paroles et les nuances.** Les liaisons et les nuances ont été conservées lors de l’importation MusicXML dans MuseScore Studio, mais le mot “sempre” s’est retrouvé par-dessus “pp”. Cette partition provenait d’une version antérieure de MuseScore. Nous n’avons pas essayé avec une partition Sibelius."
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "t": "Première page de la Grosse Fuge dans MuseScore Studio"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "t": "Indications sempre et pp qui se chevauchent dans MuseScore Studio"
+    },
+    "hl:musescore[0].text": {
+      "h": "0b88937225ce",
+      "t": "J’ai envisagé d’utiliser Lilypond, mais j’aime beaucoup la lecture automatique de Musescore, ainsi que l’absence de délai entre le placement des notes et l’affichage du résultat."
+    },
+    "hl:musescore[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:musescore[1].text": {
+      "h": "daa4698185e5",
+      "t": "…muse score est incroyablement strict sur le fait d’avoir exactement le bon nombre de notes et les bonnes durées dans chaque mesure."
+    },
+    "hl:musescore[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "gr:reviews/musescore:MuseScore Studio:Compatibility.s": {
+      "h": "940273956bac",
+      "t": "Nous n’avons pas pu lancer MuseScore Studio sur les machines de test, et c’est MuseScore lui-même qui a créé les 20 fichiers MusicXML que nous avons utilisés pour LilyPond."
+    },
+    "gr:reviews/musescore:MuseScore Studio:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    },
+    "gr:reviews/musescore:MuseScore Studio:Performance.s": {
+      "h": "57a55ebf7910",
+      "t": "Nous n’avons pas effectué notre test de vitesse sur Sibelius et MuseScore Studio, car l’essai de Sibelius ne s’est pas activé dans notre environnement."
+    },
+    "gr:reviews/musescore:MuseScore Studio:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    },
+    "gr:reviews/musescore:Sibelius:Development.s": {
+      "h": "6d6b93637c29",
+      "t": "Scoring Notes date les mises à jour de Sibelius dans huit des 12 mois que nous avons vérifiés, mais nous n’avons pas pu exclure une petite mise à jour pendant les quatre autres mois. Nous ne lui attribuons donc pas de note."
+    },
+    "gr:reviews/musescore:Sibelius:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Aucune trace publique"
+    },
+    "gr:reviews/musescore:Sibelius:Performance.s": {
+      "h": "57a55ebf7910",
+      "t": "Nous n’avons pas effectué notre test de vitesse sur Sibelius et MuseScore Studio, car l’essai de Sibelius ne s’est pas activé dans notre environnement."
+    },
+    "gr:reviews/musescore:Sibelius:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    }
+  }
+}

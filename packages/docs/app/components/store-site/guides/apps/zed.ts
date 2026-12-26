@@ -268,7 +268,7 @@ export const zed: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "You can open the same folder in both editors. Zed kept our extra blank line at the end of package.json in 0 of 10 projects. Its default setting, ensure_final_newline_on_save, leaves one final newline.",
+        "Zed kept our one-word edit in all 10 projects. Nine matched exactly. In one, Zed added a final newline to package.json.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -294,7 +294,7 @@ export const zed: AppGuide = {
         },
       ],
     },
-    body: "**Search Zed’s catalog for the extensions you rely on before you move.** Try your formatter and debugger on a real project, too.",
+    body: "In a separate check, Zed kept an extra blank line at the end of package.json in 0 of 10 projects. Its default setting, ensure_final_newline_on_save, leaves exactly one final newline. That check doesn’t count toward the grade.\n\n**Search Zed’s catalog for the extensions you rely on before you move.** Try your formatter and debugger on a real project, too.",
     evidence: {
       label: "Zed 1.33.0 default settings",
       href: "https://github.com/zed-industries/zed/blob/v1.33.0/assets/settings/default.json",

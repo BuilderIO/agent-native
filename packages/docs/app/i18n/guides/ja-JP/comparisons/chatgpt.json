@@ -1,0 +1,732 @@
+{
+  "units": {
+    "alt:chatgpt:lead": {
+      "h": "8d492c6635aa",
+      "t": "ChatGPT には、最初の質問に答える準備ができたモデルが付いてきます。**Open WebUI** は表のほぼすべてをカバーしますが、セットアップするサーバーと接続するモデルが必要です。**Jan** はダウンロードして開く通常のデスクトップアプリで、自分のコンピュータで動くモデルを備えています。"
+    },
+    "alt:chatgpt:overview": {
+      "h": "56f28f3c28c2",
+      "t": "OpenAI は**ウェブ検索と画像生成**を ChatGPT の組み込みツールに挙げています。Open WebUI はセットアップすれば両方でき、2つのモデルの答えを並べて**比較もできます**。Jan のプロジェクトでは、その中のすべてのチャットが同じファイルについて尋ねられます。"
+    },
+    "alt:chatgpt:orig.intro": {
+      "h": "233c135c4c90",
+      "t": "ChatGPT は OpenAI のホスト型アシスタントです。質問、写真、音声メッセージから始められます。"
+    },
+    "alt:chatgpt:orig.slides[0].alt": {
+      "h": "373852c23402",
+      "t": "スペイン語メニューの写真、それを翻訳してほしいというリクエスト、最初の料理の英語訳を表示した ChatGPT の会話"
+    },
+    "alt:chatgpt:orig.slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "生成されたエイリアンの風景と、その下に2つ目のリクエストで作った熱帯のビーチを表示した ChatGPT の会話"
+    },
+    "alt:chatgpt:orig.rev.intro": {
+      "h": "a74bf7f272f3",
+      "t": "ChatGPT を使えば、モデルやサーバーをセットアップせずに写真を翻訳したり画像を作ったりできます。"
+    },
+    "alt:chatgpt:orig.rev.good[0]": {
+      "h": "347d5d5b344d",
+      "t": "**サインイン前に検索できます。** OpenAI によれば、アカウントなしで ChatGPT にウェブで何かを調べてもらえます。"
+    },
+    "alt:chatgpt:orig.rev.good[1]": {
+      "h": "91e0e8c60445",
+      "t": "**表計算を探索できます。** OpenAI のガイドでは ChatGPT があなたのデータで Python を実行する方法が示されています。ウェブではインタラクティブグラフの地点を指して値を見られます。"
+    },
+    "alt:chatgpt:orig.rev.good[2]": {
+      "h": "9c2d1e3f0839",
+      "t": "**忍耐強い教師です。** 少し手に余る研究論文をアップロードし、理解できるまで質問し、その後 ChatGPT にクイズを出させる人がいます。"
+    },
+    "alt:chatgpt:orig.rev.bad[0]": {
+      "h": "c2852741fe0c",
+      "t": "**OpenAI はあなたのチャットを学習に使うことがあります。** OpenAI によれば、この設定は個人プランでは最初からオンです。「すべての人のためにモデルを改善する」をオフにして、オプトアウトし、履歴を保ってください。"
+    },
+    "alt:chatgpt:orig.rev.bad[1]": {
+      "h": "d4fdf18e6e86",
+      "t": "**古いチャットを見つけるのは作業になることがあります。** サイドバーをジャングルのようだと呼び、通常のチャット、ワーク、コードがすべて異なる場所に置かれていると語る人がいます。"
+    },
+    "alt:chatgpt:orig.rev.bad[2]": {
+      "h": "2a1016007d55",
+      "t": "**ウェブ版は不安定なことがあります。** メッセージボックスをタップするとページが先頭へジャンプし、文字が入力されてから1秒以上後に現れると語る人がいます。"
+    },
+    "alt:chatgpt:orig.rev.q[0].text": {
+      "h": "567b9d6b457a",
+      "t": "ChatGPT を Pro にフルスロットルで「拡張」思考を使い、Google で調べるのに時間を費やしていたものをすべて一発でこなしています。"
+    },
+    "alt:chatgpt:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:chatgpt:orig.rev.q[1].text": {
+      "h": "f9ccf29e65d1",
+      "t": "ChatGPT を広く使っていますが、明白なナンセンスはもうあまり受け取らなくなりました。"
+    },
+    "alt:chatgpt:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:chatgpt:orig.rev.q[2].text": {
+      "h": "7c837020887a",
+      "t": "サイドバーはジャングルで、チャットを探すのは大変です…"
+    },
+    "alt:chatgpt:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:chatgpt:orig.rev.q[3].text": {
+      "h": "8b08504f3ad9",
+      "t": "彼らがすべての ChatGPT を1つのアプリに統合して以来、ぐちゃぐちゃになりました。"
+    },
+    "alt:chatgpt:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:chatgpt:orig.rev.link": {
+      "h": "da7e44afe159",
+      "t": "ChatGPT にアクセス"
+    },
+    "alt:chatgpt:orig.rev.qa[0].q": {
+      "h": "d703df20113f",
+      "t": "ChatGPT が何を覚えるかへのコントロールはどれほどありますか？"
+    },
+    "alt:chatgpt:orig.rev.qa[0].a": {
+      "h": "9e042a76c3ec",
+      "t": "**オフスイッチが示すものより少ないです。** メモリをオフにしても古いチャットは保たれ、再びオンにすれば ChatGPT がそこから学び直せます。「メモリを削除してオフにする」で覚えていたものを消せますが、チャット自体は別に削除する必要があります。プライバシーが他を探す理由なら、それらも削除してください。"
+    },
+    "alt:chatgpt:orig.rev.qa[0].sources[0]": {
+      "h": "e78bd9362896",
+      "t": "ChatGPT のメモリ"
+    },
+    "alt:chatgpt:orig.rev.qa[1].q": {
+      "h": "0798c6df51db",
+      "t": "ChatGPT は長い会話をどれほどよく扱いますか？"
+    },
+    "alt:chatgpt:orig.rev.qa[1].a": {
+      "h": "d1da16f4e57c",
+      "t": "**あるところまでです。** ChatGPT は1つの会話のうち限られた分だけを頭に留めておけます。長いメッセージほど早く埋まります。チャットが満杯になると、アップグレードが提示されない限り続けられず、メモリや他のチャットを削除しても効きません。新しいチャットを始めて、作業中の部分を貼り付けてください。"
+    },
+    "alt:chatgpt:orig.rev.qa[1].sources[0]": {
+      "h": "760891c96b48",
+      "t": "ChatGPT の無料プラン"
+    },
+    "alt:chatgpt:orig.rev.qa[2].q": {
+      "h": "ef1b10f3fbf4",
+      "t": "無料プランはどれほど使えますか？"
+    },
+    "alt:chatgpt:orig.rev.qa[2].a": {
+      "h": "4cba9df8e772",
+      "t": "**日常の質問には十分です。** 通常のテキストメッセージには定められた上限はありません。ただし OpenAI が悪用に対して介入することがあります。アップロード、画像、データ分析にはそれぞれ独自の上限があるため、主に画像を作ったりファイルを分析したりする場合は待つことがあります。ChatGPT が再試行できる時期を教えてくれます。"
+    },
+    "alt:chatgpt:orig.rev.qa[2].sources[0]": {
+      "h": "760891c96b48",
+      "t": "ChatGPT の無料プラン"
+    },
+    "alt:chatgpt:app:open-webui.intro": {
+      "h": "e7e42ad26ed6",
+      "t": "Open WebUI は自分で実行するチャットアプリで、コンピュータ上のモデルか、プロバイダーに有料で実行させるモデルを使います。"
+    },
+    "alt:chatgpt:app:open-webui.slides[0].alt": {
+      "h": "78ea72120206",
+      "t": "Python についての質問と、コードブロック2つを含む答え、左に一覧された以前のチャットを表示する Open WebUI のチャット"
+    },
+    "alt:chatgpt:app:open-webui.slides[0].caption": {
+      "h": "1f38afea4e96",
+      "t": "私たちが書いた例の答えです。"
+    },
+    "alt:chatgpt:app:open-webui.rev.intro": {
+      "h": "61d3e766f4bf",
+      "t": "**Open WebUI は、共有チャットアプリを1つ欲しく、管理を担う人がいる家庭や小チームに向いています。**"
+    },
+    "alt:chatgpt:app:open-webui.rev.good[0]": {
+      "h": "6bad91ae8128",
+      "t": "**セカンドオピニオンが得られます。** Open WebUI のガイドでは、2つのモデルが同じ質問に並べて答える様子が示されています。"
+    },
+    "alt:chatgpt:app:open-webui.rev.good[1]": {
+      "h": "3e15a3386fa8",
+      "t": "**家族で共有できます。** 自宅サーバーで実行する親もいて、そのティーンエイジャーは自宅ネットワークに留まる別アカウントを持ちます。"
+    },
+    "alt:chatgpt:app:open-webui.rev.good[2]": {
+      "h": "5caea50fd47c",
+      "t": "**古い会話を取り戻せます。** チャットガイドでは、先週のチャットを新しいものに添付して、すべてを2回説明しなくて済む方法が示されています。"
+    },
+    "alt:chatgpt:app:open-webui.rev.bad[0]": {
+      "h": "dfe1662e8ece",
+      "t": "**チャットする前にモデルが必要です。** Open WebUI のガイドでは、ローカルモデルを接続するか、プロバイダーに有料で実行させる方法が説明されています。ホスト型モデルを使う場合、送ったメッセージはそのプロバイダーへ行きます。"
+    },
+    "alt:chatgpt:app:open-webui.rev.bad[1]": {
+      "h": "cefe96d24e1a",
+      "t": "**チャットウィンドウに対して多くのソフトウェアです。** Python の pip でインストールしていた人は、ダウンロード12 GB の後に諦めました。そのコンピュータにモデルがなくてもメモリ960 MB を使っていたと感じた人もいます。"
+    },
+    "alt:chatgpt:app:open-webui.rev.bad[2]": {
+      "h": "74dd3c456814",
+      "t": "**一部の機能には追加セットアップが必要です。** Open WebUI によれば、管理者がウェブ検索を有効にする必要があります。フルアプリはドキュメント検索をサポートしますが、Agent-Native 版では省かれています。"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[0].text": {
+      "h": "331ddcf0de52",
+      "t": "Open WebUI を使ってきて圧倒されています。ChatGPT より優れた ChatGPT インターフェイスです！"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[1].text": {
+      "h": "355a5a8b7469",
+      "t": "素晴らしい機能セット、MCP の優れたサポートがあり、立ち上げと維持が簡単です。"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[2].text": {
+      "h": "2f84ae791bb7",
+      "t": "我が家のティーンは AI にあまり興味がありませんが、好奇心を感じたときはいつも自宅ネットワークで使える自分のアカウントを持っています。"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[3].text": {
+      "h": "bc9c3c6fe24b",
+      "t": "Open WebUI をよく使っていますが、いくつか不足があります（UI、巨大な Docker イメージ）…"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[0].q": {
+      "h": "a70a4706fd74",
+      "t": "共有 Open WebUI はどれほどプライベートですか？"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[0].a": {
+      "h": "3a355fa3d317",
+      "t": "**実行する人次第でしかプライベートではありません。** Open WebUI のドキュメントによれば、そのオプションが全員向けにオフになっていない限り、管理者は他人のチャットを開け、データベースへのアクセスを持つ人は依然として読めます。家族サーバーでは問題ない場合があります。職場の共有コピーでは、始める前に人々に伝えてください。"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[0].sources[0]": {
+      "h": "34c5533c3d0f",
+      "t": "Open WebUI のロール"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[1].q": {
+      "h": "581a99a91f56",
+      "t": "Open WebUI はスマートフォンでどれほどよく機能しますか？"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[1].a": {
+      "h": "f791d2aa4917",
+      "t": "**スマートフォンのブラウザで機能します。ただしスマートフォンが Open WebUI を実行するコンピュータに届く場合に限ります。** 外出中のチャットでは、ChatGPT アプリより一段下がります。声で話すには、ブラウザがマイクアクセスを求められるよう HTTPS アドレスを使ってください。"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
+      "h": "a8812b3f68ab",
+      "t": "Open WebUI の音声ヘルプ"
+    },
+    "alt:chatgpt:app:jan.intro": {
+      "h": "6dff527b3081",
+      "t": "Jan は Mac、Windows、Linux 向けデスクトップアプリです。プロバイダーのキーでクラウドモデルにも接続できます。"
+    },
+    "alt:chatgpt:app:jan.slides[0].alt": {
+      "h": "10707e4421ae",
+      "t": "3日間の春の散歩に何を詰めるかを尋ね、下に10項目のリストを表示する Jan のチャット"
+    },
+    "alt:chatgpt:app:jan.slides[1].alt": {
+      "h": "e90eba7c7711",
+      "t": "ダウンロードできる Jan 自身のモデルのうち3つ、そのサイズ、および1つを開いた追加バージョンを表示する Jan の Hub"
+    },
+    "alt:chatgpt:app:jan.slides[1].caption": {
+      "h": "c3f392fdfb6d",
+      "t": "「Fit」は、メモリ16 GB の私たちの Mac に対する Jan 自身の印です。"
+    },
+    "alt:chatgpt:app:jan.rev.intro": {
+      "h": "c2cb77c94621",
+      "t": "**Jan は、時々事実を間違える小さなモデルと付き合える限り、チャットを自分のコンピュータに保つ最も簡単な方法です。**"
+    },
+    "alt:chatgpt:app:jan.rev.good[0]": {
+      "h": "ab8dd2a8d6a2",
+      "t": "**開いて機能します。** 自身の2.8 GB モデルがダウンロードされ、サーバー、アカウント、キーなしで答えが返ってきます。"
+    },
+    "alt:chatgpt:app:jan.rev.good[1]": {
+      "h": "40b3d71a9e44",
+      "t": "**ウェブ検索にキーは不要です。** Jan のガイドによれば、組み込みウェブ検索はデフォルトでオンで、ツールを使えるモデルを使えば API キーなしで機能します。"
+    },
+    "alt:chatgpt:app:jan.rev.good[2]": {
+      "h": "153f57a91672",
+      "t": "**プロジェクトでファイルをまとめます。** Jan ではプロジェクトにドキュメントを1回アップロードでき、その中のすべてのチャットが同じファイルについて尋ねられます。"
+    },
+    "alt:chatgpt:app:jan.rev.bad[0]": {
+      "h": "a39a7a75110b",
+      "t": "**ウェブ検索でスターターモデルが容量不足になることがあります。** 検索をオンにすると、Jan 自身のモデルは16 GB Mac で両回とも容量不足になり、答えませんでした。一方、検索をオフにすると同じ質問が機能しました。"
+    },
+    "alt:chatgpt:app:jan.rev.bad[1]": {
+      "h": "7af1bd7122c4",
+      "t": "**スターターモデルは事実を間違えます。** 検索をオフにすると、リスボンへの3日間プランに São Bento 駅が含まれました。それは Porto にあります。"
+    },
+    "alt:chatgpt:app:jan.rev.bad[2]": {
+      "h": "74d38bdfd857",
+      "t": "**ChatGPT のツールをいくつか省きます。** 安定版デスクトップアプリは画像を作らず、声で話さず、チャット間であなたを覚えません。"
+    },
+    "alt:chatgpt:app:jan.rev.qa[0].q": {
+      "h": "97f559e40f36",
+      "t": "Jan の答えはどれほどよいですか？"
+    },
+    "alt:chatgpt:app:jan.rev.qa[0].a": {
+      "h": "94f79f242531",
+      "t": "**素早いリストには十分ですが、確認できない事実に頼らないでください。** スターターモデルでは不十分な場合、Jan の Hub は、どのモデルがあなたのコンピュータのメモリに合うかを示します。プロバイダーの API キーでクラウドモデルを接続することもできますが、その場合はメッセージがそのプロバイダーへ行きます。"
+    },
+    "alt:chatgpt:app:jan.rev.qa[0].sources[0]": {
+      "h": "2c15fe7fcde2",
+      "t": "Jan のクイックスタートガイド"
+    },
+    "alt:chatgpt:app:jan.rev.qa[1].q": {
+      "h": "2dbcab97d5c5",
+      "t": "Jan はウェブを検索してくれますか？"
+    },
+    "alt:chatgpt:app:jan.rev.qa[1].a": {
+      "h": "e9cf50cbafa9",
+      "t": "**スターターモデルでは信頼できません。** Jan のガイドによれば、組み込みウェブ検索はデフォルトでオンで、キーが不要な無料サービスを使い、ツールを使えるモデルとともに機能します。16 GB Mac では、スターターモデルは答える代わりに容量不足になりました。その場合はチャットツールバーから検索をオフにして、自分で事実を確認してください。"
+    },
+    "alt:chatgpt:app:jan.rev.qa[1].sources[0]": {
+      "h": "ac32132d9752",
+      "t": "Jan のウェブ検索ガイド"
+    },
+    "alt:chatgpt:app:jan.rev.qa[2].q": {
+      "h": "e6a795f9c24e",
+      "t": "ChatGPT から何を懐かしむことになりますか？"
+    },
+    "alt:chatgpt:app:jan.rev.qa[2].a": {
+      "h": "a3de97efca3b",
+      "t": "**画像、音声、メモリです。** 安定版デスクトップアプリは画像を作れず、声で話せず、チャット間であなたを覚えません。ただしビジョンモデルは追加した写真を見られます。作成者は画像作成と音声入力を求める公開リクエストを持ちます。スマートフォンアプリもありません。"
+    },
+    "alt:chatgpt:app:jan.rev.qa[2].sources[0]": {
+      "h": "1f8b71c9190e",
+      "t": "Jan の画像生成リクエスト"
+    },
+    "alt:chatgpt:app:jan.rev.qa[2].sources[1]": {
+      "h": "2071617357fc",
+      "t": "Jan の音声入力リクエスト"
+    },
+    "alt:chatgpt:app:gemini.intro": {
+      "h": "6cd37ada0270",
+      "t": "Gemini は Google のブラウザやアプリ向けアシスタントで、その背後に Google のモデルがあります。Gemini はまだ試していません。"
+    },
+    "alt:chatgpt:app:gemini.rev.intro": {
+      "h": "77dee5cfd28b",
+      "t": "**Gemini は、すでに Google のアプリを使っていて、セットアップ不要のアシスタントを求める場合に向いています。**"
+    },
+    "alt:chatgpt:app:gemini.rev.good[0]": {
+      "h": "358f0c5485fd",
+      "t": "**サインインせずにウェブで Gemini を試せます。** 基本的なテキスト質問を尋ねられます。Google アカウントでサインインするとファイルを添付したり履歴を保存したりできます。"
+    },
+    "alt:chatgpt:app:gemini.rev.good[1]": {
+      "h": "154aff0b8d30",
+      "t": "**添付したファイルを読めます。** サインインすると、ドキュメント、表計算、ノートブック、写真、動画などを、利用可能な状況で同じプロンプトに最大10件のサポート対象ファイルまで添付できます。Drive のファイルには履歴がオンで、Gemini に Google Workspace が接続されている必要があります。"
+    },
+    "alt:chatgpt:app:gemini.rev.good[2]": {
+      "h": "5338b03808a3",
+      "t": "**多くの追加機能が有料プランなしで含まれます。** Google AI プランがなくても、Google は Deep Research、画像生成、音楽生成、Canvas、Gmail や Calendar のような Connected Apps が利用可能と挙げています。動画生成とスケジュール済みアクションは含まれません。"
+    },
+    "alt:chatgpt:app:gemini.rev.bad[0]": {
+      "h": "9afa5b3ff3ac",
+      "t": "**無料制限は予告なく変わることがあります。** あなたの利用枠は、週間上限に達するまで5時間ごとにリフレッシュされ、長いチャットや大きなリクエストほど早く使い切ります。2026年12月26日に確認しました。"
+    },
+    "alt:chatgpt:app:gemini.rev.bad[1]": {
+      "h": "96d2f85dd5b9",
+      "t": "**設定によっては Google があなたのチャットで学習することがあります。** 利用者を守り Gemini を改善するのに役立てるため、一部のレビューが行われる場合があります。レビューされたチャットは、履歴を削除しても最大3年保持されます。"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[0].q": {
+      "h": "6308f4cc6b71",
+      "t": "Google が保持するものへのコントロールはどれほどありますか？"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[0].a": {
+      "h": "5fc6d03b0a98",
+      "t": "**履歴を削除し、学習の使い方を変えられます。** 自動削除をデフォルトの18か月から3か月、36か月、無期限に変えたり、いつでもチャットを手動で削除したりできます。一時チャットは Google モデルの学習に使われず、フィードバックを送信しない場合、履歴オフの今後のチャットも使われません。"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[0].sources[0]": {
+      "h": "381bfb2ada1e",
+      "t": "Gemini Apps Privacy Hub"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[0].sources[1]": {
+      "h": "24bc5b22e105",
+      "t": "Gemini Apps を使う"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[1].q": {
+      "h": "e7cc2f4d02f3",
+      "t": "ChatGPT のチャットやファイルを持ってこられますか？"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[1].a": {
+      "h": "a1392fceff1b",
+      "t": "チャットを取り込むことはできますが、ファイルは再添付が必要です。Gemini は、個人の Google アカウントでサインインし18歳以上であれば、他の AI プラットフォームからメモリとチャット履歴全体を取り込めます。現在、EEA、スイス、英国では利用できません。新しいチャット向けのファイルは別に添付し、利用可能な状況で同じプロンプトに最大10件のサポート対象ファイルまで添付できます。"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[1].sources[0]": {
+      "h": "c40968e01be1",
+      "t": "他の AI プラットフォームから Gemini Apps へ取り込む"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[1].sources[1]": {
+      "h": "aef89aab2c2d",
+      "t": "Gemini Apps でファイルを添付して分析する"
+    },
+    "alt:chatgpt:out:jan.action": {
+      "h": "2d0750d3fcb2",
+      "t": "Jan にアクセス"
+    },
+    "alt:chatgpt:out:gemini.action": {
+      "h": "d207c09d1d49",
+      "t": "Gemini にアクセス"
+    },
+    "alt:chatgpt:compat.heading": {
+      "h": "e0c704823126",
+      "t": "ChatGPT のチャットを持ってこられますか？"
+    },
+    "alt:chatgpt:compat.body": {
+      "h": "6bf756fd2323",
+      "t": "**エクスポートは早めに頼んでください。** 届くまでに最大7日かかることがあり、リンクは24時間有効です。ChatGPT Business アカウントや Enterprise アカウントにはエクスポートボタンがありません。"
+    },
+    "alt:chatgpt:compat.evidence": {
+      "h": "2c15fe7fcde2",
+      "t": "Jan のクイックスタートガイド"
+    },
+    "alt:chatgpt:compat.table.takeaway": {
+      "h": "c0d4a257ff5d",
+      "t": "離れる前に ChatGPT 履歴をエクスポートし、ドキュメントを再アップロードしてください。"
+    },
+    "alt:chatgpt:compat.table.caption": {
+      "h": "c2a8e46e297b",
+      "t": "これらのチャットツールは会話で動作するため、編集して送り返す共有プロジェクトファイルはありません。"
+    },
+    "alt:chatgpt:compat.table.col[0]": {
+      "h": "a89841032f76",
+      "t": "ドキュメントとファイル"
+    },
+    "alt:chatgpt:compat.table.col[1]": {
+      "h": "05a05aa2fd48",
+      "t": "チャット履歴"
+    },
+    "alt:chatgpt:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "期待できること"
+    },
+    "alt:chatgpt:compat.table.row[0].c[0]": {
+      "h": "a1551179d4b9",
+      "t": "フル版の知識ベース"
+    },
+    "alt:chatgpt:compat.table.row[0].c[1]": {
+      "h": "146b19ebec9d",
+      "t": "conversations.json を取り込む"
+    },
+    "alt:chatgpt:compat.table.row[0].c[2]": {
+      "h": "972639a28fa6",
+      "t": "ChatGPT エクスポートを解凍し、その中の conversations.json を取り込んでください。写真と添付ファイルは別に保存してください。Agent-Native 版ではドキュメント検索が省かれています。"
+    },
+    "alt:chatgpt:compat.table.row[1].c[0]": {
+      "h": "a8a50594e06f",
+      "t": "プロジェクトごとに1回アップロード"
+    },
+    "alt:chatgpt:compat.table.row[1].c[1]": {
+      "h": "bc1c29a467ae",
+      "t": "未確認"
+    },
+    "alt:chatgpt:compat.table.row[1].c[2]": {
+      "h": "3b0760c18a07",
+      "t": "Jan プロジェクト内のすべてのチャットが同じファイルについて尋ねられます。ChatGPT チャットを取り込む方法は確認できていません。"
+    },
+    "alt:chatgpt:compat.table.row[2].c[0]": {
+      "h": "6a464c7f8b4a",
+      "t": "プロンプトごとに最大10件のファイルを添付"
+    },
+    "alt:chatgpt:compat.table.row[2].c[1]": {
+      "h": "4da23c1bae74",
+      "t": "他のプラットフォームからチャットを取り込む"
+    },
+    "alt:chatgpt:compat.table.row[2].c[2]": {
+      "h": "19f4d6143381",
+      "t": "ChatGPT の会話を Gemini に取り込むには、個人の Google アカウントが必要で、18歳以上である必要があります。取り込みは現在 EEA、スイス、英国では利用できません。新しいチャット向けにはファイルを別に添付してください。"
+    },
+    "alt:chatgpt:cred[0].text": {
+      "h": "0efdc7dfa3d5",
+      "t": "Open WebUI の写真：私たちが書いた例の答えです。"
+    },
+    "orig:chatgpt:plans": {
+      "h": "91a4a5147187",
+      "t": "ChatGPT は制限付きで無料です。米国では Go が月額 $8 で広告が表示される場合があります。Plus は $20、Pro は月額 $100 からです。2026年12月に確認しました。"
+    },
+    "orig:chatgpt:guideLink": {
+      "h": "6f087ec9dafd",
+      "t": "ChatGPT の代替ソフトを見る"
+    },
+    "orig:chatgpt:slides[0].alt": {
+      "h": "373852c23402",
+      "t": "スペイン語メニューの写真、それを翻訳してほしいというリクエスト、最初の料理の英語訳を表示した ChatGPT の会話"
+    },
+    "orig:chatgpt:slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "生成されたエイリアンの風景と、その下に2つ目のリクエストで作った熱帯のビーチを表示した ChatGPT の会話"
+    },
+    "orig:chatgpt:ch[0].fit": {
+      "h": "a416696adc3d",
+      "t": "多くのモデル企業を1か所にまとめて、グループ向けチャットアプリをホストするため"
+    },
+    "cmp:chatgpt:gridIntro": {
+      "h": "84acf8ed12f3",
+      "t": "ChatGPT は、**そのまま機能するものがより多くあります**。Open WebUI は、実行するサーバー上で**よりコントロールできるものが多くあります**。Jan は**最もシンプルなスタート**です。アプリをダウンロードすると、デフォルトモデルが付いてきます。\n\nChatGPT のディープリサーチモードや、Open WebUI が1つの質問を複数のモデルへ一度に送る能力は比較しませんでした。Gemini はまだ機能ごとに比較していないため、この表には含まれていません。"
+    },
+    "cmp:chatgpt:takeaway": {
+      "h": "958abff86c2b",
+      "t": "**Open WebUI へ切り替えてください**。自分で実行するサーバー上で ChatGPT の日常ツールの多くを欲しい場合です。音声、チャットをまたいだメモリ、スケジュール済みプロンプト、家族やチーム向けチャットを含みます。\n\n**Jan へ切り替えてください**。ダウンロードしたアプリで、サーバー実行なしに自分のコンピュータでモデルとチャットしたい場合です。自モデルとのチャットはあなたのコンピュータに留まりますが、そのモデルは小さいため、与える事実を確認してください。\n\n**使える準備ができたモデルが欲しい場合や、画像作成、ライブビデオ、スマートフォンアプリに頼る場合は ChatGPT のままにしてください。**\n\n組み込みツールには ChatGPT を使い、コンピュータに保ちたいチャットにはローカルモデルで Open WebUI か Jan を実行することもできます。"
+    },
+    "cmp:chatgpt:method": {
+      "h": "85afe593e071",
+      "t": "OpenAI、Open WebUI、Jan の各ドキュメントで機能と制限を確認しました。機能表は Open WebUI のフル版と安定版 Jan デスクトップアプリを対象とします。またメモリ16 GB の Mac mini で、自モデルを使う Jan 0.8.8 を試しました。\n\nユーザーフィードバック。各アプリの出典は、そのレポートとともに挙げられています。肯定的なレポートは1点、混合のものは半点です。\n\n開発は、日付付きアプリリリースのある月数を数えます。\n\n写真。ChatGPT の写真は OpenAI 自身のもので、その App Store ページから得ています。Jan の両方の写真は私たちのものです。\n\nOpenAI は ChatGPT と、このガイドを編集した GPT モデルを作りました。Anthropic の Claude が執筆し、Google の Gemini や Meta の Muse など、競合する他の2つのアシスタントがユーザーレポートの仕分けを助けました。"
+    },
+    "cmp:chatgpt:row:web-search.note": {
+      "h": "65d5a382ffc6",
+      "t": "Open WebUI の管理者はウェブ検索をオンにする必要があります。その検索オプションの1つはキー不要です。Jan のウェブ検索は開始時からオンでキー不要ですが、メモリ16 GB の Mac で Jan 自身のモデルを使って2回試したところ、どちらもエラーで停止しました。"
+    },
+    "cmp:chatgpt:row:ask-about-picture.note": {
+      "h": "916843c8ce3d",
+      "t": "Open WebUI のガイドによれば、写真を見られるモデルが必要です。Jan は写真を見られるモデルにのみ画像ボタンを追加します。"
+    },
+    "cmp:chatgpt:row:ask-documents.note": {
+      "h": "2f78baa0e278",
+      "t": "ChatGPT は参照ファイルをプロジェクトに保ちます。Open WebUI は知識ベースに保ちます。スコアはフル版 Open WebUI 向けであり、Agent-Native 版ではドキュメント検索が省かれています。Jan はドキュメントをプロジェクトにアップロードし、細片に分割し、そのプロジェクト内のすべてのチャットがそれらについて尋ねられるようにします。"
+    },
+    "cmp:chatgpt:row:make-images.note": {
+      "h": "bdc029580842",
+      "t": "ChatGPT は無料プランで画像を制限します。Open WebUI は画像サービスを接続した後に画像を作ります。Jan には組み込み画像作成ツールがありません。公開リクエストで作成者に求められています。"
+    },
+    "cmp:chatgpt:row:voice.note": {
+      "h": "07d903ab22e5",
+      "t": "ChatGPT では、会話中のライブビデオには Plus が必要です。Open WebUI は、写真を見られるモデルを使えばカメラを静止画として共有できます。安定版デスクトップアプリの Jan には音声入力も読み上げチャットもありません。公開リクエストで作成者に音声入力が求められています。"
+    },
+    "cmp:chatgpt:row:phone.note": {
+      "h": "774eca915632",
+      "t": "Open WebUI は、スマートフォンがあなたのサーバーに届く場合、スマートフォンのブラウザで開きます。Jan のダウンロードは Mac、Windows、Linux 向けデスクトップアプリです。その作成者はブラウザ版も提供しますが、スマートフォンアプリはありません。"
+    },
+    "cmp:chatgpt:row:group-chats.note": {
+      "h": "1f9983523444",
+      "t": "ChatGPT はこれらをプロジェクトと呼びます。Open WebUI はフォルダと呼びます。Jan もプロジェクトと呼びます。プロジェクト内のチャットは、そのアシスタントとファイルを共有します。"
+    },
+    "cmp:chatgpt:row:memory.note": {
+      "h": "cb5ce25924ed",
+      "t": "ChatGPT と Open WebUI では、覚えているものをレビューして削除できます。安定版 Jan デスクトップチャットは互いに独立し、間のメモリの引き継ぎはありません。"
+    },
+    "cmp:chatgpt:row:run-python.note": {
+      "h": "f25adcf4d7c3",
+      "t": "Open WebUI は固定されたパッケージセットでブラウザ内に Python を実行します。Jan はコードを実行するツールを追加した後にのみコードを実行します。"
+    },
+    "cmp:chatgpt:row:reusable-assistant.note": {
+      "h": "c10419df8113",
+      "t": "OpenAI は2026年12月11日に標準プランでカスタム GPT を終了し、人々をプラグインへ案内しています。Open WebUI では、独自のプロンプト、ファイル、ツールを持つモデルを保存できます。Jan は独自の指示と設定を持つアシスタントを保存し、任意のチャットで切り替えるか、プロジェクトに割り当てられます。"
+    },
+    "cmp:chatgpt:row:scheduled-prompts.note": {
+      "h": "4d1e86adb20e",
+      "t": "無料の ChatGPT プランでは有効なタスク3つが許可されます。安定版デスクトップアプリの Jan にはスケジュール済みプロンプトがありません。その作成者は目標として挙げています。"
+    },
+    "cmp:chatgpt:row:local-model.note": {
+      "h": "812796928649",
+      "t": "ChatGPT は OpenAI のホスト型モデルのみを実行します。Jan は初回起動時にデフォルトモデルをダウンロードするため、インストール直後に自分のコンピュータでモデルが実行できます。"
+    },
+    "cmp:chatgpt:fb[0].love": {
+      "h": "5a2a706489ec",
+      "t": "1か所に多くのものがあること。そのコード、検索、音声、画像、メモリというアプリとして「まったく先を行っている」と呼んだ人がいます。別の人は4時間で動作する会議室予約システムを作りました。「そよ風のように感じました」とのことです。3人目は研究論文をアップロードし、最後にクイズを求めます。"
+    },
+    "cmp:chatgpt:fb[0].miss": {
+      "h": "89d4644335c6",
+      "t": "速度と秩序。ウェブ版で「キー入力から入力まで1秒以上の遅延」を説明する人がいます。別の人は「サイドバーはジャングルで、チャットを探すのは大変です」と語っています。"
+    },
+    "cmp:chatgpt:fb[0].q[0].text": {
+      "h": "c848ed2d33d1",
+      "t": "まったく先を行っています。"
+    },
+    "cmp:chatgpt:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "cmp:chatgpt:fb[0].q[1].text": {
+      "h": "5d3ea294f156",
+      "t": "そよ風のように感じました。"
+    },
+    "cmp:chatgpt:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "cmp:chatgpt:fb[0].q[2].text": {
+      "h": "5a5521bd071f",
+      "t": "キー入力から入力まで1秒以上の遅延"
+    },
+    "cmp:chatgpt:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:chatgpt:fb[0].q[3].text": {
+      "h": "9b5c1d81625b",
+      "t": "サイドバーはジャングルで、チャットを探すのは大変です。"
+    },
+    "cmp:chatgpt:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:chatgpt:fb[1].love": {
+      "h": "b18ed31e39bd",
+      "t": "「ChatGPT より優れた ChatGPT インターフェイス」と呼ぶ人がいます。自宅で実行する親は、ティーンエイジャーが「自宅ネットワークで使える自分のアカウント」を持つと語っています。自モデルで使うチームは「立ち上げと維持が簡単」と言っています。"
+    },
+    "cmp:chatgpt:fb[1].miss": {
+      "h": "76285d2e250b",
+      "t": "チャットウィンドウに対して重いです。ダウンロード「12ギガバイトの最初の分」の後に諦めた人がいます。すべてのモデルが他所でホストされていても、メモリ「960 MB」という途方もない量を使ったのを見た人もいます。"
+    },
+    "cmp:chatgpt:fb[1].q[0].text": {
+      "h": "cb8eb31d3662",
+      "t": "ChatGPT より優れた ChatGPT インターフェイス"
+    },
+    "cmp:chatgpt:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:chatgpt:fb[1].q[1].text": {
+      "h": "0ebd67f93e68",
+      "t": "自宅ネットワークで使える自分のアカウント"
+    },
+    "cmp:chatgpt:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:chatgpt:fb[1].q[2].text": {
+      "h": "16355e83a1d3",
+      "t": "立ち上げと維持が簡単"
+    },
+    "cmp:chatgpt:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:chatgpt:fb[1].q[3].text": {
+      "h": "6008b6bea899",
+      "t": "最初の12ギガバイトの後"
+    },
+    "cmp:chatgpt:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:chatgpt:qa[0][0]": {
+      "h": "714b4fb3cca6",
+      "t": "Open WebUI は本当に無料ですか？"
+    },
+    "cmp:chatgpt:qa[0][1]": {
+      "h": "c373f6dd3bd9",
+      "t": "はい。コンピュータかサーバーで無料で Open WebUI を実行できます。任意の連続30日以内に、異なる50人を超える人が直接使う場合、そのブランディングを外すには書面での許可かエンタープライズライセンスが必要です。ホスト型モデルや借りたサーバーは追加料金がかかります。"
+    },
+    "cmp:chatgpt:qa[0][2]": {
+      "h": "c6b2cf2ad1a9",
+      "t": "Open WebUI ライセンス"
+    },
+    "cmp:chatgpt:qa[1][0]": {
+      "h": "f2ff8ae0fa82",
+      "t": "Open WebUI はプライベートですか？"
+    },
+    "cmp:chatgpt:qa[1][1]": {
+      "h": "d9743aa90f5a",
+      "t": "アプリとモデルの両方をコンピュータで実行すれば、チャットをオフラインに保てます。ホスト型モデルはあなたのメッセージを受け取り、共有サーバーでは管理者がチャットを読める場合があります。"
+    },
+    "cmp:chatgpt:qa[1][2]": {
+      "h": "f2607ec5e14a",
+      "t": "Open WebUI へのモデル接続"
+    },
+    "cmp:chatgpt:qa[2][0]": {
+      "h": "50d7b5f51905",
+      "t": "ChatGPT Plus は Open WebUI の中で機能しますか？"
+    },
+    "cmp:chatgpt:qa[2][1]": {
+      "h": "221f29dc109f",
+      "t": "コーディングにのみ機能します。Open Terminal アドオンを設定した後は、ChatGPT サインインで OpenAI の Codex エージェントを Open WebUI が実行できます。その ChatGPT プランでは、そこの通常チャットはカバーされません。OpenAI のホスト型モデルを使う通常の方法は、別請求の OpenAI 開発者アカウントです。"
+    },
+    "cmp:chatgpt:qa[2][2]": {
+      "h": "a5897d39b135",
+      "t": "Open WebUI で Codex を使う"
+    },
+    "cmp:chatgpt:qa[3][0]": {
+      "h": "e7ad18e1228e",
+      "t": "Open WebUI にはどのコンピュータが必要ですか？"
+    },
+    "cmp:chatgpt:qa[3][1]": {
+      "h": "f702d2543403",
+      "t": "そのデスクトップアプリは macOS 12 以降、Windows 10 以降、Linux で動作します。"
+    },
+    "cmp:chatgpt:qa[3][2]": {
+      "h": "8b0db6534aa9",
+      "t": "Open WebUI デスクトップアプリ"
+    },
+    "cmp:chatgpt:qa[4][0]": {
+      "h": "38fb85ab8611",
+      "t": "私のカスタム GPT はどうなりましたか？"
+    },
+    "cmp:chatgpt:qa[4][1]": {
+      "h": "53346caae688",
+      "t": "OpenAI は2026年12月11日に標準プランで終了し、一部の Enterprise ワークスペースや FedRAMP ワークスペースには2027年2月28日まで猶予があります。古いチャットは依然としてそこにあります。"
+    },
+    "cmp:chatgpt:qa[4][2]": {
+      "h": "99d655f062c0",
+      "t": "カスタム GPT に関する OpenAI"
+    },
+    "cmp:chatgpt:qa[5][0]": {
+      "h": "6876924b760b",
+      "t": "古いチャットを持ってこられますか？"
+    },
+    "cmp:chatgpt:qa[5][1]": {
+      "h": "67aabc2d62fa",
+      "t": "Open WebUI へは、はい。ChatGPT では個人アカウントが履歴を ZIP ファイルとしてエクスポートでき、Open WebUI はその中の conversations.json ファイルを取り込みます。Jan へ持ってくる方法は確認できていません。"
+    },
+    "cmp:chatgpt:qa[5][2]": {
+      "h": "f784be46a2c8",
+      "t": "ChatGPT 履歴のエクスポート"
+    },
+    "gr:alternatives/chatgpt:ChatGPT:Compatibility.s": {
+      "h": "a3121b18696f",
+      "t": "過去のチャット、指示、設定がこれらのアプリ間でどれほど移るかはテストしていません。"
+    },
+    "gr:alternatives/chatgpt:ChatGPT:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/chatgpt:ChatGPT:Performance.s": {
+      "h": "b8b57c21fc3d",
+      "t": "2つのアプリは異なる AI モデルやサーバーを使えるため、返答を待つ時間が変わります。"
+    },
+    "gr:alternatives/chatgpt:ChatGPT:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/chatgpt:Open WebUI:Compatibility.s": {
+      "h": "a3121b18696f",
+      "t": "過去のチャット、指示、設定がこれらのアプリ間でどれほど移るかはテストしていません。"
+    },
+    "gr:alternatives/chatgpt:Open WebUI:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/chatgpt:Open WebUI:Performance.s": {
+      "h": "b8b57c21fc3d",
+      "t": "2つのアプリは異なる AI モデルやサーバーを使えるため、返答を待つ時間が変わります。"
+    },
+    "gr:alternatives/chatgpt:Open WebUI:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/chatgpt:Jan:Compatibility.s": {
+      "h": "a3121b18696f",
+      "t": "過去のチャット、指示、設定がこれらのアプリ間でどれほど移るかはテストしていません。"
+    },
+    "gr:alternatives/chatgpt:Jan:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/chatgpt:Jan:Performance.s": {
+      "h": "e5b8095568df",
+      "t": "ChatGPT が OpenAI サーバーで動き、Jan がローカルモデルを使うため、主にモデルとハードウェアを計測することになります。"
+    },
+    "gr:alternatives/chatgpt:Jan:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/chatgpt:Jan:User feedback.s": {
+      "h": "01ebed9f153d",
+      "t": "Jan のユーザーフィードバックを評価するために必要な直接の意見40件を確認していません。"
+    },
+    "gr:alternatives/chatgpt:Jan:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "レポートが不足"
+    }
+  }
+}

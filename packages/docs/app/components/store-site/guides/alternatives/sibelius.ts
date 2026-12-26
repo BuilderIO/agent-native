@@ -223,7 +223,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "8 of 12 scores matched" },
             { status: "verified", text: "Parts linked in tabs" },
-            "Eight of 12 medieval scores exported from Sibelius kept their parts, measures, notes and lyrics. One lost two lyric entries and the command-line check stopped on three others. Check words and page turns against a printout.",
+            "Eight of 12 medieval scores exported from Sibelius kept their parts, measures, notes and lyrics. One score lost two lyric entries. MuseScore’s converter stopped on three other scores. When we told it to ignore score warnings, it changed some note lengths in all three and dropped 24 lyric entries in one. Check words and page turns against a printout.",
           ],
         },
         {

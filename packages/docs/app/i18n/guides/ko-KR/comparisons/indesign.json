@@ -1,0 +1,640 @@
+{
+  "units": {
+    "alt:indesign:lead": {
+      "h": "b293b64f7ef6",
+      "t": "**Scribus는 새 인쇄 작업에 더 안전한 무료 선택이고, DesignCraft는 명령행 도구가 .indd 파일을 연 무료 대안입니다.** 고객이 편집 가능한 InDesign 파일을 되돌려 기대한다면 어느 쪽도 InDesign을 대신하지 못합니다."
+    },
+    "alt:indesign:overview": {
+      "h": "79b22f466e8a",
+      "t": "**Scribus** 뒤에는 20년 넘는 인쇄 작업이 있고 제작자는 생산용으로 안정 버전을 권합니다. **DesignCraft**는 InDesign을 더 가깝게 따르고 전자책을 만들지만 제작자는 아직 프리알파라고 부릅니다. 어느 쪽도 .indd 파일을 저장하지 않고 가져온 InDesign 레이아웃과는 둘 다 힘들어합니다."
+    },
+    "alt:indesign:orig.intro": {
+      "h": "ceb9769c60f0",
+      "t": "책, 잡지, 카탈로그, 인쇄로 가는 페이지 많은 모든 것의 전문가 표준입니다."
+    },
+    "alt:indesign:orig.slides[0].alt": {
+      "h": "d07c8f27b90e",
+      "t": "선택된 사각형 하나와 오른쪽 설정이 있는 InDesign의 색 원과 사각형 페이지"
+    },
+    "alt:indesign:orig.rev.intro": {
+      "h": "d58c72d132e5",
+      "t": "InDesign은 여전히 긴 인쇄와 공유 에이전시 파일 표준이며 여기서 무료 앱들은 빈틈을 남깁니다."
+    },
+    "alt:indesign:orig.rev.good[0]": {
+      "h": "1363f992e9f2",
+      "t": "**조판은 여전히 돋보입니다.** 한 작가는 InDesign 첫 PDF에서 텍스트가 얼마나 더 좋아 보였는지 놀라워했습니다."
+    },
+    "alt:indesign:orig.rev.good[1]": {
+      "h": "78d8251789ed",
+      "t": "**변경 하나가 모든 페이지에 닿습니다.** Adobe 가이드는 상위 페이지에 페이지 번호를 두는 법을 보여 줘 챕터 전체가 스스로 번호를 매깁니다."
+    },
+    "alt:indesign:orig.rev.good[2]": {
+      "h": "977eb3703e4e",
+      "t": "**인쇄소에 넘기는 일이 내장돼 있습니다.** Adobe 가이드는 패키지 명령이 레이아웃과 연결 사진, 글꼴을 한 폴더에 모은다고 말합니다."
+    },
+    "alt:indesign:orig.rev.bad[0]": {
+      "h": "9bc8f8c53e7a",
+      "t": "**구독을 멈추면 InDesign 편집이 잠깁니다.** 취소하기 전에 인쇄용 PDF와 다른 레이아웃 앱용 IDML 사본을 저장하세요."
+    },
+    "alt:indesign:orig.rev.bad[1]": {
+      "h": "a33618efa78c",
+      "t": "**월 청구가 여전히 1년 계약일 수 있습니다.** 작업 하나에만 InDesign이 필요하면 요금제 기간을 확인하세요."
+    },
+    "alt:indesign:orig.rev.q[0].text": {
+      "h": "0f902a7be43a",
+      "t": "하지만 InDesign으로 첫 PDF 사본을 만들었을 때 조판이 얼마나 더 좋은지에 놀랐습니다."
+    },
+    "alt:indesign:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:indesign:orig.rev.q[1].text": {
+      "h": "577f2a079be3",
+      "t": "InDesign에서 만든 모든 문서가 거의 사라진 것과 같습니다."
+    },
+    "alt:indesign:orig.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:indesign:orig.rev.link": {
+      "h": "9f2ed35f2bbf",
+      "t": "Adobe InDesign 방문하기"
+    },
+    "alt:indesign:orig.rev.qa[0].q": {
+      "h": "0ea781af1e6b",
+      "t": "프로젝트 하나에 무료로 InDesign을 쓸 수 있나요?"
+    },
+    "alt:indesign:orig.rev.qa[0].a": {
+      "h": "d547f1c338e4",
+      "t": "칠 일 안에 끝낼 수 있다면 네. 무료 체험은 그만큼 길고 취소하지 않으면 유료 요금제가 됩니다."
+    },
+    "alt:indesign:orig.rev.qa[0].sources[0]": {
+      "h": "aa79bdfb29e4",
+      "t": "InDesign 요금제"
+    },
+    "alt:indesign:orig.rev.qa[1].q": {
+      "h": "a1c1cc1f8da5",
+      "t": "InDesign을 일찍 취소하는 데 비용이 드나요?"
+    },
+    "alt:indesign:orig.rev.qa[1].a": {
+      "h": "674e33f425b4",
+      "t": "그럴 수 있습니다. 한 사람은 프로젝트 하나에 월 결제를 골랐다가 나중에야 요금제가 1년인 것을 깨달았습니다. 가입하기 전에 요금제 취소 조건을 확인하세요."
+    },
+    "alt:indesign:orig.rev.qa[1].sources[0]": {
+      "h": "a200603147ef",
+      "t": "취소 관련 Adobe 안내"
+    },
+    "alt:indesign:orig.rev.qa[1].sources[1]": {
+      "h": "59f844abd57e",
+      "t": "Hacker News 게시글"
+    },
+    "alt:indesign:orig.rev.qa[2].q": {
+      "h": "15db4066add8",
+      "t": "고객이 레이아웃을 확인하려면 InDesign이 필요한가요?"
+    },
+    "alt:indesign:orig.rev.qa[2].a": {
+      "h": "4c40eb6db231",
+      "t": "아니요. Adobe는 고객이 브라우저에서 댓글을 달 수 있게 검토 링크를 보낼 수 있다고 말합니다. PDF도 됩니다."
+    },
+    "alt:indesign:orig.rev.qa[2].sources[0]": {
+      "h": "426bb7fffbc0",
+      "t": "검토 링크 관련 Adobe 안내"
+    },
+    "alt:indesign:app:scribus.intro": {
+      "h": "9a335ea289e4",
+      "t": "Scribus는 20년 넘는 인쇄 작업 뒤를 둔 Mac, Windows, Linux용 무료 오픈 소스 페이지 레이아웃 프로그램입니다."
+    },
+    "alt:indesign:app:scribus.slides[0].alt": {
+      "h": "76be2c1a1b6f",
+      "t": "히스베리와 올빼미 사진, 텍스트 프레임 사이 화살표, 오른쪽에 페이지 객체와 텍스트 스타일 목록이 있는 Scribus의 The Heath Post 뉴스레터 두 페이지"
+    },
+    "alt:indesign:app:scribus.slides[0].caption": {
+      "h": "aaa46e1ad236",
+      "t": "버전 1.6.3, 최신은 아닙니다."
+    },
+    "alt:indesign:app:scribus.slides[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:indesign:app:scribus.slides[1].alt": {
+      "h": "fc4f9c399412",
+      "t": "뉴스레터 옆 Scribus PDF로 저장 창에 재단 표시, 등록 표시, 색 바, 페이지 정보가 켜져 있습니다"
+    },
+    "alt:indesign:app:scribus.slides[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:indesign:app:scribus.rev.intro": {
+      "h": "1546bc300c4e",
+      "t": "Scribus는 새 인쇄 작업에 자리 잡은 선택이지만 여기서 레이아웃과 인쇄 기능은 직접 써서가 아니라 제작자 매뉴얼에서 왔습니다."
+    },
+    "alt:indesign:app:scribus.rev.good[0]": {
+      "h": "ab8425fbc027",
+      "t": "**레이아웃이 잠기지 않습니다.** 무료 오픈 소스이고 파일을 일반 텍스트로 저장합니다."
+    },
+    "alt:indesign:app:scribus.rev.good[1]": {
+      "h": "f32c8bd8f803",
+      "t": "**매뉴얼이 인쇄 넘김을 다룹니다.** 제작자는 인쇄소용 흔한 PDF 유형 셋(PDF/X-1a, PDF/X-3, PDF/X-4), 내보내기 전 사전 검사, 레이아웃과 사진과 글꼴을 모으는 출력용 수집을 제시합니다."
+    },
+    "alt:indesign:app:scribus.rev.good[2]": {
+      "h": "f8c04abef0f1",
+      "t": "**핵심 레이아웃 도구가 문서화돼 있습니다.** 기능 목록은 재사용 상위 페이지, 텍스트 스타일, 셀 병합 표, 연결 텍스트 프레임, 목차를 다룹니다."
+    },
+    "alt:indesign:app:scribus.rev.bad[0]": {
+      "h": "fe57df2f300b",
+      "t": "**InDesign 레이아웃은 온전히 도착하는 일이 드뭅니다.** Scribus는 .indd 파일을 열지 못하고 IDML 레이아웃 20개 중 실수 없이 열린 것은 1개뿐이었습니다(15개는 글꼴 설치에도 잘못된 글꼴을, 네 개는 도형을 빨갛게, 하나는 빈 상태였습니다)."
+    },
+    "alt:indesign:app:scribus.rev.bad[1]": {
+      "h": "d81ff4dbe8a0",
+      "t": "**레이아웃을 InDesign으로 되돌려 보내지 못합니다.** 자체 .sla 형식만 저장하고 IDML은 내보내지 못하니 고객이 편집 가능한 InDesign 파일을 필요로 하면 건너뛰세요."
+    },
+    "alt:indesign:app:scribus.rev.bad[2]": {
+      "h": "6a752ea6f237",
+      "t": "**공유는 파일을 보내는 것입니다.** 기능 목록에는 검토 링크나 온라인 협업이 없어 댓글은 PDF를 거칩니다."
+    },
+    "alt:indesign:app:scribus.rev.qa[0].q": {
+      "h": "08c0104ccaed",
+      "t": "Scribus가 제 InDesign 파일을 열 수 있나요?"
+    },
+    "alt:indesign:app:scribus.rev.qa[0].a": {
+      "h": "a01f3a42393d",
+      "t": ".indd 파일은 안 됩니다. 먼저 InDesign에서 IDML로 내보내 Scribus에서 여세요. 다만 레이아웃 20개 중 19개가 실수와 함께나 빈 상태로 도착했습니다."
+    },
+    "alt:indesign:app:scribus.rev.qa[0].sources[0]": {
+      "h": "5f3c157b904c",
+      "t": "InDesign 파일 관련 Scribus 매뉴얼"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].q": {
+      "h": "611505d4b91e",
+      "t": "Scribus가 유료 인쇄 작업에 준비됐나요?"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].a": {
+      "h": "4891bf75c5bc",
+      "t": "제작자는 거의 모든 생산 작업에 안정 버전을 권합니다. 인쇄소에 어떤 PDF/X를 받는지 물고 인쇄 증정본을 확인하세요."
+    },
+    "alt:indesign:app:scribus.rev.qa[1].sources[0]": {
+      "h": "e879f679c915",
+      "t": "Scribus 다운로드 페이지"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].sources[1]": {
+      "h": "5d284ca1b178",
+      "t": "출력용 수집 매뉴얼"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].sources[2]": {
+      "h": "5ef5f1bff04c",
+      "t": "Scribus 1.6.x 데이터 시트"
+    },
+    "alt:indesign:app:scribus.rev.qa[2].q": {
+      "h": "e689b25bade9",
+      "t": "Scribus에 비용이 들거나 계정이 필요하나요?"
+    },
+    "alt:indesign:app:scribus.rev.qa[2].a": {
+      "h": "f4eb345c749e",
+      "t": "아니요. 무료이고 자체 컴퓨터 파일로 작동합니다. 레이아웃 만들기에 계정은 필요 없습니다."
+    },
+    "alt:indesign:app:scribus.rev.qa[2].sources[0]": {
+      "h": "5cbeb79ae4bb",
+      "t": "Scribus 라이선스 파일"
+    },
+    "alt:indesign:app:scribus.rev.qa[3].q": {
+      "h": "c7c559fbe499",
+      "t": "Scribus가 전자책을 만들 수 있나요?"
+    },
+    "alt:indesign:app:scribus.rev.qa[3].a": {
+      "h": "1689e3c53fd1",
+      "t": "EPUB는 안 됩니다. 내보내기 목록에는 PDF, PostScript, XPS가 있습니다. 전자책에는 별도 앱을 쓰세요."
+    },
+    "alt:indesign:app:scribus.rev.qa[3].sources[0]": {
+      "h": "5ef5f1bff04c",
+      "t": "Scribus 1.6.x 데이터 시트"
+    },
+    "alt:indesign:app:designcraft.intro": {
+      "h": "c7b9f81e16c4",
+      "t": "InDesign을 가깝게 따르는 Mac, Windows, Linux, 브라우저용 무료 페이지 레이아웃 앱입니다."
+    },
+    "alt:indesign:app:designcraft.slides[0].alt": {
+      "h": "d7e79091162d",
+      "t": "일본 후지산 판화가 있는 First light 잡지 스프레드 DesignCraft. 포인터가 산 뒤에서 빨간 태양을 위로 끌어 다시 아래로 가져옵니다."
+    },
+    "alt:indesign:app:designcraft.slides[0].clip.alt": {
+      "h": "d7e79091162d",
+      "t": "일본 후지산 판화가 있는 First light 잡지 스프레드 DesignCraft. 포인터가 산 뒤에서 빨간 태양을 위로 끌어 다시 아래로 가져옵니다."
+    },
+    "alt:indesign:app:designcraft.slides[1].alt": {
+      "h": "7107a9ec2b5b",
+      "t": "DesignCraft 샘플 잡지 표지. Pages 창을 열면 두 페이지 기사 스프레드로 바뀌었다가 표지로 돌아옵니다."
+    },
+    "alt:indesign:app:designcraft.slides[1].clip.alt": {
+      "h": "7107a9ec2b5b",
+      "t": "DesignCraft 샘플 잡지 표지. Pages 창을 열면 두 페이지 기사 스프레드로 바뀌었다가 표지로 돌아옵니다."
+    },
+    "alt:indesign:app:designcraft.slides[2].alt": {
+      "h": "75bfd05181da",
+      "t": "페이지 옆 단락 스타일 창이 열린 두 열 필드 노트 레이아웃을 보여 주는 DesignCraft 0.22.0"
+    },
+    "alt:indesign:app:designcraft.rev.intro": {
+      "h": "70e9b3ede021",
+      "t": "DesignCraft는 InDesign에 가장 가깝게 느껴집니다. 0.23.0 명령행 도구는 여기서 .indd 파일을 연 유일한 무료 옵션이었습니다. Get은 0.22.0 웹 버전을 설치하고 거기서는 .indd 파일을 시도하지 않았습니다."
+    },
+    "alt:indesign:app:designcraft.rev.good[0]": {
+      "h": "061178c4f126",
+      "t": "**오래된 .indd 파일을 Adobe 갱신 없이 살릴 수 있습니다.** 명령행 도구는 시도한 InDesign 레이아웃 네 개 모두를 열었지만 네 개 모두 텍스트 일부를 잃었습니다."
+    },
+    "alt:indesign:app:designcraft.rev.good[1]": {
+      "h": "29185742f851",
+      "t": "**텍스트가 프레임 사이 흐릅니다.** 웹 버전에서는 한 프레임에 줄을 더하면 마지막 줄이 다음으로 밀려 InDesign과 비슷합니다."
+    },
+    "alt:indesign:app:designcraft.rev.good[2]": {
+      "h": "75ea8ff36a8d",
+      "t": "**전자책이 내장돼 있습니다.** 웹 버전은 연결된 챕터 제목과 함께 EPUB을 내보냈고 DesignCraft 가이드도 편집 가능한 PowerPoint 슬라이드를 제시합니다."
+    },
+    "alt:indesign:app:designcraft.rev.bad[0]": {
+      "h": "10104b6dc97e",
+      "t": "**없는 글꼴이 제목 전체를 떨어뜨릴 수 있습니다.** 글꼴 없이 전단 하나가 명령행 도구에서 제목 세 개를 잃었으니 오래된 레이아웃을 다시 열기 전에 원래 글꼴을 설치하세요."
+    },
+    "alt:indesign:app:designcraft.rev.bad[1]": {
+      "h": "042f97b48689",
+      "t": "**여전히 프리알파 소프트웨어입니다.** 제작자는 설치한 글꼴 일부가 나타나지 않을 수 있고 Windows와 Linux는 테스트가 적었다고 경고합니다."
+    },
+    "alt:indesign:app:designcraft.rev.bad[2]": {
+      "h": "3dd3d282c695",
+      "t": "**.indd 파일을 저장하지 못합니다.** 자체 형식이나 IDML을 저장하니 InDesign에 남는 동료는 여전히 내보낸 IDML 사본을 확인해야 합니다."
+    },
+    "alt:indesign:app:designcraft.rev.q[0].text": {
+      "h": "6df9d67b3deb",
+      "t": "몇 가지에 썼는데 주로 designcraft로 양식 채울 수 있는 pdf를 만드는 것입니다. 꽤 멋진 것 같습니다."
+    },
+    "alt:indesign:app:designcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:indesign:app:designcraft.rev.q[1].text": {
+      "h": "a69311b34876",
+      "t": "이미지와 텍스트를 넣으면 앱이 멈추기 시작하고 상자 옮기기는 문자 그대로 불가능합니다."
+    },
+    "alt:indesign:app:designcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (계산에 포함되지 않음)"
+    },
+    "alt:indesign:app:designcraft.rev.q[2].text": {
+      "h": "193eb2a031c2",
+      "t": "노트북에서는 Debian 13을 실행하고 여전히 FontBase를 글꼴 관리자로 씁니다. 설치한 글꼴을 Craft Design에서는 볼 수 없지만 Vector와 Photo에서는 볼 수 있습니다."
+    },
+    "alt:indesign:app:designcraft.rev.q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (계산에 포함되지 않음)"
+    },
+    "alt:indesign:app:designcraft.rev.qa[0].q": {
+      "h": "e08619b02065",
+      "t": "제 InDesign 레이아웃이 DesignCraft에서 똑같이 보일까요?"
+    },
+    "alt:indesign:app:designcraft.rev.qa[0].a": {
+      "h": "5db52f765240",
+      "t": "작은 이동을 기대하세요. 글꼴을 설치해도 28페이지 소책자가 DesignCraft 명령행 도구에서 대부분 페이지가 약간 달랐고 세 곳에서 텍스트가 잘렸습니다. 각주는 경고 없이 건너뛰니 각주 있는 레이아웃은 InDesign에 두세요."
+    },
+    "alt:indesign:app:designcraft.rev.qa[0].sources[0]": {
+      "h": "baaecab196d8",
+      "t": "없는 각주에 대한 보고서"
+    },
+    "alt:indesign:app:designcraft.rev.qa[1].q": {
+      "h": "6a931e4e1284",
+      "t": "DesignCraft PDF를 전문 인쇄소에 보낼 수 있나요?"
+    },
+    "alt:indesign:app:designcraft.rev.qa[1].a": {
+      "h": "cc3675c84818",
+      "t": "인쇄소에 어떤 PDF/X 표준을 쓸지 물어보세요. DesignCraft 가이드는 상업 인쇄 프리셋만으로는 PDF/X-1a나 PDF/X-4를 고르지 않는다고 말합니다. 전체 인쇄를 주문하기 전에 증정본을 요청하세요."
+    },
+    "alt:indesign:app:designcraft.rev.qa[1].sources[0]": {
+      "h": "f7b8528380d0",
+      "t": "DesignCraft에 아직 없는 것"
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].q": {
+      "h": "5272abfcc619",
+      "t": "Linux에서 오래된 InDesign 파일을 열 수 있나요?"
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].a": {
+      "h": "222b6cdd701b",
+      "t": "DesignCraft 제작자는 Linux 지원과 .indd 가져오기를 제시합니다. Linux 테스트가 적었다고도 말합니다. 원본을 두고 사본을 페이지별로 확인하세요."
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
+      "h": "938c2f89ebe5",
+      "t": "DesignCraft 프로젝트 페이지"
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].sources[1]": {
+      "h": "f7b8528380d0",
+      "t": "DesignCraft에 아직 없는 것"
+    },
+    "alt:indesign:out:scribus.action": {
+      "h": "347211036542",
+      "t": "Scribus 방문하기"
+    },
+    "alt:indesign:compat.heading": {
+      "h": "18555aa0d6c4",
+      "t": "InDesign 파일이 열릴까요?"
+    },
+    "alt:indesign:compat.body": {
+      "h": "4faf12c3a985",
+      "t": "**DesignCraft 레이아웃을 InDesign으로 되돌려 보내는 일은 여전히 도박입니다.** IDML 레이아웃 11개 중 실패에는 옮겨진 색(저장 파일에 색 프로필이 없었지만 그게 원인인지는 테스트하지 않았습니다), 잃은 첫 페이지, 다른 줄나눔, 옮겨진 프레임, 잃은 기울임이나 간격, 다시 열 때 InDesign을 충돌시킨 파일 하나가 포함됐습니다. 연결 사진이 있는 판정 레이아웃 아홉 개 모두 실패했고 사진 때문만은 아니었습니다. 통과한 다섯 개 중 연결 사진 있는 것은 없었고 그 다섯 중 네 개는 같은 프로젝트에서 왔습니다.\n\n**사진 다시 연결은 사진을 박아 넣고 EPS 그림은 없는 채로 남았습니다.** 연결 사진은 Links 창에서 폴더를 고르기 전까지 없는 상태로 시작하고 그 뒤 파일 안에 저장됩니다. 원래 글꼴 없이 텍스트는 프레임 끝에서 조용히 잘릴 수 있고 각주는 경고 없이 사라집니다."
+    },
+    "alt:indesign:compat.evidence": {
+      "h": "6e8cc8039d9e",
+      "t": "각주에 대한 열린 보고서"
+    },
+    "alt:indesign:compat.table.takeaway": {
+      "h": "977f11e8dc7b",
+      "t": "어느 앱에서 열든 레이아웃 옆에 InDesign PDF를 두세요."
+    },
+    "alt:indesign:compat.table.caption": {
+      "h": "8309ab60449b",
+      "t": "DesignCraft 웹 버전(0.22.0)에서 IDML 레이아웃을 편집해 InDesign으로 되돌려 보냈습니다. 레이아웃 20개 중 16개를 판정할 수 있었습니다. Scribus 1.6.3은 IDML만 열 수 있어 레이아웃 20개는 열었을 때 모습만 확인했습니다."
+    },
+    "alt:indesign:compat.table.col[0]": {
+      "h": "dd5442e4a641",
+      "t": "들어온 .indd 파일"
+    },
+    "alt:indesign:compat.table.col[1]": {
+      "h": "3270735e8faa",
+      "t": "IDML 레이아웃"
+    },
+    "alt:indesign:compat.table.col[2]": {
+      "h": "164409821cce",
+      "t": "InDesign을 위해 되돌려 저장"
+    },
+    "alt:indesign:compat.table.col[3]": {
+      "h": "7ef84dcd839c",
+      "t": "기대할 수 있는 것"
+    },
+    "alt:indesign:compat.table.row[0].c[0]": {
+      "h": "2f8e220b0d68",
+      "t": "명령행 도구로 엽니다"
+    },
+    "alt:indesign:compat.table.row[0].c[1]": {
+      "h": "bffd7ae649da",
+      "t": "16개 중 5개가 제대로 돌아왔습니다"
+    },
+    "alt:indesign:compat.table.row[0].c[2]": {
+      "h": "dc2d952e2f59",
+      "t": "IDML만, .indd 없음"
+    },
+    "alt:indesign:compat.table.row[0].c[3]": {
+      "h": "48cd5fffb642",
+      "t": "시도한 .indd 파일 네 개 모두 열었지만 텍스트 일부를 잃었습니다. 각주는 경고 없이 버려집니다. 글꼴이 없으면 제목이 사라질 수 있습니다."
+    },
+    "alt:indesign:compat.table.row[1].c[0]": {
+      "h": "6f748bedd3b5",
+      "t": ".indd를 열지 못합니다"
+    },
+    "alt:indesign:compat.table.row[1].c[1]": {
+      "h": "973a1174e8af",
+      "t": "20개 중 1개가 실수 없이 열렸습니다"
+    },
+    "alt:indesign:compat.table.row[1].c[2]": {
+      "h": "d5b342d3f2b9",
+      "t": "자체 .sla 형식만"
+    },
+    "alt:indesign:compat.table.row[1].c[3]": {
+      "h": "d52cc7d2e568",
+      "t": "먼저 InDesign에서 IDML로 내보낸 뒤 수리를 기대하세요. 레이아웃 20개 중 15개가 글꼴이 설치돼 있어도 잘못된 글꼴로 텍스트를 보여 줬습니다."
+    },
+    "alt:indesign:cred[0].text": {
+      "h": "43bb5e77333d",
+      "t": "Scribus 사진: 버전 1.6.3, 최신은 아닙니다."
+    },
+    "orig:indesign:plans": {
+      "h": "09a88feac87c",
+      "t": "InDesign은 미국 연간 요금제 월 $22.99이며 7일 무료 체험을 제공합니다. 2026년 12월에 확인했습니다."
+    },
+    "orig:indesign:guideLink": {
+      "h": "310f59afe455",
+      "t": "무료 InDesign 대안 비교하기"
+    },
+    "orig:indesign:win.alt": {
+      "h": "d07c8f27b90e",
+      "t": "선택된 사각형 하나와 오른쪽 설정이 있는 InDesign의 색 원과 사각형 페이지"
+    },
+    "orig:indesign:slides[0].alt": {
+      "h": "d07c8f27b90e",
+      "t": "선택된 사각형 하나와 오른쪽 설정이 있는 InDesign의 색 원과 사각형 페이지"
+    },
+    "orig:indesign:perf.summary": {
+      "h": "18e4d6f4d820",
+      "t": "DesignCraft는 112페이지 책을 PDF로 약 2.5초에 내보냈습니다. InDesign은 거의 15초가 걸렸습니다. 책 여는 것은 DesignCraft에서 약 4초 InDesign에서 11초가 걸렸습니다. DesignCraft는 단어 52곳 바꾸기에서도 먼저 끝냈습니다. 앱이 공유하는 형식인 IDML을 썼습니다. 네이티브 InDesign(.indd) 파일은 재지 않았습니다."
+    },
+    "orig:indesign:perf.scope": {
+      "h": "0b066cf2a6d9",
+      "t": "112페이지 책 하나로 작업 세 가지 라운드 세 번씩 중앙값 시간 · 2026년 12월 25일"
+    },
+    "orig:indesign:perf.method": {
+      "h": "d816fcb3c67e",
+      "t": "2026년 12월 25일 같은 모델 자체 Mac mini(M4, 코어 10개, 메모리 16 GB, macOS 26.6.2)에서 각 앱 시간을 쟀습니다. Mac 둘은 표준 속도 검사에서 서로 5% 안에 있었습니다. 빈 프로필 Google Chrome 159에서 Adobe InDesign 2027(22.0.1.10)과 DesignCraft 0.22.0을 썼습니다. 각 앱은 모든 작업을 세 번 했고 가운데 시간이 셉니다. 시계는 그림이 바뀌기를 멈추거나 파일이 완성되면 멈춥니다. 각 앱은 작업당 0.1초를 삭감 없이 받고 작업은 앱 하나 이상이 1초 이상 필요했을 때만 셉니다. 별도 판독자는 시간을 보지 않고 그림을 확인했습니다. 책은 사진을 안에 둔 69.8 MB IDML 파일로 28페이지 소책자를 네 번 반복해 만들었습니다. 열기는 File > Open 첫 클릭부터 첫 페이지가 완전히 나타날 때까지입니다. 바꾸기는 Edit > Find/Change 첫 클릭부터 앱이 교체 52개를 보고하고 창이 닫히고 페이지가 바뀌기를 멈출 때까지입니다. 내보내기는 File > Export 첫 클릭부터 바꾼 단어가 들어간 책 PDF가 완전히 쓰여질 때까지입니다. 앱 시작은 재지 않았습니다. Scribus는 재지 않았습니다."
+    },
+    "orig:indesign:perf.limits": {
+      "h": "2acb19fd8f15",
+      "t": "InDesign에는 클릭 두 번이 더 필요하고 셉니다. 바꾼 뒤 OK(약 0.24초), Check Document 창 Continue to Export(약 0.9초)입니다. 이게 없으면 InDesign은 38.1로 여전히 D입니다. 앱은 Mac 두 대에서 실행됐으니 둘 다 5% 빠르거나 느리게도 시도했습니다. InDesign은 32.9에서 36.4로 여전히 D이고 DesignCraft는 A를 유지합니다. 라운드 어느 하나나 작업 어느 하나 없이도 글자는 같습니다. 저희 시계는 색상 단계 255개 중 최대 6개 그림 변화를 무시합니다. DesignCraft 라운드는 끝났지만 누구도 시간을 보지 않았을 때 InDesign 첫 라운드 전에 정했습니다. 이전 한도 1단계로는 InDesign 34.1로 같은 글자입니다. 모든 PDF를 확인했습니다. 112페이지 교체 라벨 52개 텍스트 글꼴 사진 모두입니다. 사진은 압축됐지만 줄이지 않았고 PDF는 태그되지 않았습니다. 두 앱 모두 시계 시작 전에 28페이지 파일을 한 번 열었습니다. 앱당 시도 두 개를 제외했는데 모두 자체 설정이나 클릭 때문입니다. InDesign: 설정이 라운드 첫 단계 전에 두 번 실패했습니다. DesignCraft: 작업자가 하나를 멈췄고 하나는 스크립트 클릭이 \"Case sensitive\" 상자를 놓쳐 DesignCraft가 소문자 단어 12개도 바꿨는데 그 설정이 그렇게 말하기 때문입니다. 그 시도 시간은 열지 않았고 세지 않았습니다."
+    },
+    "orig:indesign:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 모든 실행"
+    },
+    "cmp:indesign:gridIntro": {
+      "h": "6f2f747407a4",
+      "t": "세 앱 모두 일상 레이아웃 작업을 다룹니다. **긴 책, 큰 표, 팀 검토에서 InDesign이 앞서갑니다.** .indd 가져오기와 PDF/X는 DesignCraft 명령행 도구에서만 확인했습니다. Get은 웹 버전을 설치합니다. Scribus는 IDML 가져오기를 시도하고 다른 기능은 제작자 매뉴얼과 기능 목록을 썼습니다."
+    },
+    "cmp:indesign:takeaway": {
+      "h": "52374e8abc79",
+      "t": "**레이아웃이 직업이라면 InDesign에 머무세요.** 잡지, 교과서, 카탈로그, 공유 에이전시 파일은 여전히 무료 앱들이 미완성인 부분이 필요합니다.\n\n**새 인쇄 작업에는 Scribus를 고르세요.** 제작자는 생산용으로 권하고 문서는 흔한 인쇄소 PDF 표준 세 가지를 모두 다룹니다.\n\n**오래된 .indd 파일을 살리거나 간단한 전자책을 만들려면 DesignCraft를 고르세요.** 여전히 프리알파니 일상 레이아웃 앱으로 삼지 마세요."
+    },
+    "cmp:indesign:method": {
+      "h": "cd919c677a5d",
+      "t": "InDesign은 자체 형식의 기준이라 따로 테스트하지 않았습니다. 종합에서 만점을 받습니다.\n\nDesignCraft 0.23.0을 명령행에서 썼습니다. Get은 0.22.0 웹 버전을 설치하고 거기서 연결 프레임, 스타일, 데이터 병합, EPUB을 시도했습니다. 제작자 데스크톱 앱에만 기능이 있으면 부분으로 셉니다.\n\nDesignCraft 0.23.0 명령행 도구로 한 페이지에서 28페이지까지 InDesign 문서 네 개를 열었습니다. 네 개 모두 열렸습니다. 28페이지 소책자는 원래 글꼴과 사진을 갖고 InDesign이 만든 PDF와 모두 비교했습니다. 가장 큰 차이는 한 페이지 픽셀 6.8%였습니다. 보통 페이지에서는 2%에서 3% 사이였습니다. 다른 파일 세 개는 원래 글꼴 없이 열었고 네 개 모두 텍스트 일부를 잃었습니다. DesignCraft가 쓰는 변환기는 같은 공개 컬렉션 파일로 개발됐으니 자기 파일은 더 못할 수 있습니다. EPUB은 DesignCraft 명령행 도구와 웹 버전으로 내보냈습니다. PowerPoint 슬라이드 내보내기는 시도하지 않았습니다.\n\n지난 해 날짜 있는 출시가 있는 달을 셉니다. 출시 기록이 완전한 달 여섯 개 미만인 앱은 첫 출시 뒤 최소 이 주 간격 두 번 공개 업데이트도 필요합니다.\n\n기능은 완전한 예가 1점, 부분 0.5점, 아니오 0점입니다.\n\n각 앱 사용자 피드백 출처는 보고서와 함께 제시합니다. 제품은 합계 최소 40개가 있을 때만 등급을 받습니다. 공개 버그 목록을 점수로 바꾸지 않습니다. 사람들이 문제를 보고하러 가기 때문입니다.\n\n레이아웃 수에서는 InDesign IDML 교환 파일을 DesignCraft 0.22.0 웹 버전에서 열고 각 파일에 계획한 텍스트 변경 하나를 해 IDML로 다시 저장했습니다. InDesign은 스크립트로 파일을 열었고 손으로는 열지 않았습니다. InDesign 자체 다시 연 사본과 비교했으니 InDesign 자체가 한 변경은 DesignCraft에 불이익으로 세지 않습니다. 레이아웃 16개 중 5개가 통과했습니다. 20개를 골랐지만 네 개는 결과가 없습니다. 셋은 InDesign 자체 다시 연 사본이 페이지 절반 넘게 숨기거나 텍스트 절반 넘게 잘라 공정히 비교할 게 없었습니다. 넷째는 사진을 찍을 허락이 없었습니다. 네 개 모두 결과가 생기기 전에 제외했습니다. 종합 점수는 명확한 결과 20개에 닿지 않아 기능 등급만으로 합니다. Scribus 점수는 레이아웃 20개를 셉니다. 실패한 열한 개 중 하나는 DesignCraft가 저장한 파일을 연 두 번 모두 InDesign이 충돌했기 때문입니다.\n\nScribus 답변은 버전 1.6.7 제작자 매뉴얼과 기능 목록에서 왔습니다. 사진 뉴스레터는 스크립트로 Linux 버전 1.6.3으로 만들었습니다.\n\nLinux Debian 패키지인 Scribus 1.6.3(최신 버전 아님)에서 InDesign IDML 파일도 열었습니다. 레이아웃 20개를 세고 모두 다른 사람이 만들었고 보이는 텍스트용 글꼴을 모두 갖고 있습니다. 먼저 20개를 골라 시도했지만 Linux 시스템에 없는 글꼴이 필요한 여섯 개를 제외했습니다. Scribus가 그 여섯 중 어느 것도 열기 전에 고른 다른 여섯으로 바꿨습니다. InDesign PDF가 없어 IDML 파일 자체와 페이지, 텍스트, 글꼴, 프레임, 사진, 색을 비교했습니다. DesignCraft 테스트와 달리 이건 파일을 여는 것만 했는데 Scribus는 IDML을 저장하지 못하기 때문입니다. 20개 중 하나는 실수 없이 들어왔고 18개는 실수가 있었으며 하나는 비어 있었습니다. 열다섯 개는 맞는 글꼴이 설치돼 있어도 잘못된 글꼴로 텍스트를 보여 줬습니다. 그 글꼴 결함이 없어도 D보다 좋은 글자를 받기에는 레이아웃이 너무 적게 통과할 것입니다. 일부는 텍스트를 잃거나 잘렸고 그중 일부는 InDesign에서도 일어날 수 있습니다. 네 개는 도형이 빨갛게 됐습니다. 셋에서는 상위 페이지 텍스트가 페이지 위에 인쇄됐거나 없었습니다. D는 Scribus에서 만드는 것 품질이 아니라 InDesign 레이아웃 여는 것입니다.\n\nScribus는 재지 않았습니다. 버전 1.6은 한 번에 텍스트 하나에서만 검색하고 바꿀 수 있어 속도 테스트 작업 셋을 모두 할 수 없습니다."
+    },
+    "cmp:indesign:row:open-indd-files.note": {
+      "h": "41e5c14dfa8a",
+      "t": "DesignCraft는 열면서 파일을 변환합니다. 연 파일 네 개 모두 텍스트를 잃었습니다. 셋은 글꼴이 없었습니다. 각주는 경고 없이 버려집니다. Scribus는 .indd 파일을 열지 못합니다. 먼저 InDesign에서 IDML로 내보내고 모든 페이지를 확인하세요. 레이아웃 20개 중 19개가 실수와 함께나 빈 상태로 도착했습니다."
+    },
+    "cmp:indesign:row:text-that-flows-from-frame-to-frame.note": {
+      "h": "11622d77559e",
+      "t": "세 앱 모두 연결 프레임으로 이야기 하나를 흐르게 할 수 있습니다. DesignCraft에서는 자동 페이지 만들기가 지우기 어려운 여분 페이지를 남길 수 있으니 프레임을 손으로 연결하세요. Scribus는 텍스트를 프레임 사이 손으로, 자동으로, 고정 페이지로 흐르게 합니다."
+    },
+    "cmp:indesign:row:paragraph-and-character-styles.note": {
+      "h": "3d2dc43c9ec1",
+      "t": "DesignCraft에서 스타일을 바꾸면 쓰는 텍스트가 업데이트됩니다. InDesign과 DesignCraft는 모든 가격처럼 패턴으로 텍스트에 스타일 적용도 문서화합니다. Scribus는 문단 전체에 단락 스타일, 선택 텍스트에 문자 스타일이 있습니다."
+    },
+    "cmp:indesign:row:parent-pages.note": {
+      "h": "effd23d546ce",
+      "t": "페이지 번호와 반복 그림을 상위 페이지에 두면 모든 페이지가 따릅니다. Scribus는 이를 마스터 페이지라고 부릅니다."
+    },
+    "cmp:indesign:row:tables.note": {
+      "h": "9e0f2baf6682",
+      "t": "DesignCraft는 머리글, 병합 셀, 여러 페이지에 걸친 표를 처리합니다. InDesign 표 옵션 일부는 없습니다. Scribus는 표와 셀 병합 셀과 스타일을 제시합니다."
+    },
+    "cmp:indesign:row:warnings-before-you-print-and-packaging.note": {
+      "h": "e15e084e1453",
+      "t": "InDesign과 DesignCraft는 없는 글꼴, 없는 사진, 맞지 않는 텍스트를 나열하고 모든 것을 한 폴더에 모을 수 있습니다. Scribus는 인쇄나 내보내기 전에 없는 사진과 맞지 않는 텍스트를 경고합니다. 모든 것을 한 폴더에 모을 수도 있습니다."
+    },
+    "cmp:indesign:row:pdf-x-files-for-printers.note": {
+      "h": "7cceefba741d",
+      "t": "보통 사진은 DesignCraft PDF/X-4를 통과합니다. 레이아웃에서 고른 RGB(화면) 색이나 둔 PDF 안 RGB는 검사를 실패할 수 있습니다. 이전 PDF/X-1a는 RGB를 대신 변환하지만 열린 보고서는 파란 그라데이션 사진에서 회색이나 갈색 띠를 설명합니다. 인쇄소에 어느 쪽을 받는지 물고 증정본을 확인하세요. Scribus는 PDF/X-1a, PDF/X-3, PDF/X-4를 내보냅니다."
+    },
+    "cmp:indesign:row:spelling-and-hyphenation-in-many-languages.note": {
+      "h": "19fd2266fcb5",
+      "t": "DesignCraft에는 영어 맞춤법 사전이 있습니다. 다른 언어는 설치한 사전이 필요하고 하이픈은 약 스무두 개 언어에 닿습니다. Scribus는 설치한 Hunspell 사전으로 맞춤법 검사를 합니다. 흔하지 않은 언어는 제작자가 다른 출처 사전이 필요할 수 있다고 말합니다."
+    },
+    "cmp:indesign:row:save-indd-files.note": {
+      "h": "fd10d115f6ef",
+      "t": "DesignCraft는 자체 형식을 저장하고 교환 형식인 IDML을 내보냅니다. Scribus는 자체 .sla 파일을 저장하고 내보내기 목록에는 InDesign 형식이 없습니다."
+    },
+    "cmp:indesign:row:share-a-link-for-comments.note": {
+      "h": "28e553b97244",
+      "t": "InDesign은 웹 링크 댓글을 모을 수 있습니다. DesignCraft에서는 PDF를 보내세요. Scribus 데이터 시트는 공유 링크나 온라인 협업을 제시하지 않으니 댓글용 PDF를 보내세요."
+    },
+    "cmp:indesign:row:see-each-ink-before-printing.note": {
+      "h": "97027f18abd7",
+      "t": "세 앱 모두 별색을 포함해 잉크 하나씩 한 번에 보여 줄 수 있습니다. Scribus는 CMYK와 별색을 화면에 보여 줄 수 있고 잉크 어느 것을 켜거나 끌 수 있습니다."
+    },
+    "cmp:indesign:row:epub-books.note": {
+      "h": "3ea67f87a022",
+      "t": "InDesign과 DesignCraft 모두 전자책을 만들 수 있습니다. DesignCraft 웹 버전에서는 제목 스타일을 h1로 내보내게 하고 그 스타일에서 문서 나누기를 켜고 내보내기 태그로 책을 나눈 뒤 두 챕터 모두 전자책 목차에 나타났습니다. 고정 페이지가 필요하면 DesignCraft는 각 페이지를 그림으로 저장합니다. 인쇄본과 별도로 읽기 순서를 확인하세요. Scribus는 PDF, PostScript, XPS를 내보냅니다. 내보내기 목록에는 EPUB이 없습니다."
+    },
+    "cmp:indesign:row:open-and-save-idml.note": {
+      "h": "1ca4d81f60b7",
+      "t": "IDML은 레이아웃을 둘 사이 옮기는 교환 형식입니다. DesignCraft 제작자는 복귀가 실제 파일에서 증명되지 않았다고 말하고 DesignCraft는 IDML 파일을 열 때 각주를 버립니다. Scribus는 IDML을 가져옵니다. IDML을 되돌려 저장하지 못합니다."
+    },
+    "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
+      "h": "08fc44c3722a",
+      "t": "DesignCraft는 챕터를 책으로 합치고 목차 하나를 만들 수 있습니다. 책 전체에 인덱스 하나를 만들 수는 없습니다. Scribus 목차를 만들지만 안정 데이터 시트는 인덱스를 제시하지 않습니다. 데이터 시트에서는 다중 파일 책 동기화를 찾지 못했습니다."
+    },
+    "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
+      "h": "978bf996c028",
+      "t": "InDesign과 DesignCraft는 이를 데이터 병합이라고 부릅니다. 이름, 주소, 사진을 템플릿에 채웁니다. Get이 설치하는 웹 버전에는 스프레드시트 파일을 고를 방법이 없고 제작자는 데스크톱 앱에서 이를 제공합니다. Scribus 자체에는 스프레드시트 병합이 없지만 별도 Scribus Generator 애드온이 스프레드시트 데이터로 템플릿을 채우니 추가 다운로드가 필요합니다."
+    },
+    "cmp:indesign:row:indesign-plug-ins-and-scripts.note": {
+      "h": "43f9b072d0b8",
+      "t": "DesignCraft에는 자체 스크립트가 있고 AI 에이전트가 제어하게 하지만 InDesign용 도구는 실행되지 않습니다. Scribus에는 자체 Python 스크립팅이 있습니다. InDesign용 도구는 거기서 실행되지 않습니다."
+    },
+    "cmp:indesign:fb[0].love": {
+      "h": "c5a385924212",
+      "t": "**긴 문서 제어와 좋은 보기 텍스트.**"
+    },
+    "cmp:indesign:fb[0].miss": {
+      "h": "8bae6f3e7976",
+      "t": "**가끔 쓰는 데 공정한 가격과 충돌 적음.** 한 사람은 여전히 InDesign 파일이 있지만 더는 열 수 없습니다."
+    },
+    "cmp:indesign:fb[0].q[0].text": {
+      "h": "a89db33bc6bc",
+      "t": "InDesign에서 만든 모든 문서가 거의 사라진 것과 같습니다. 파일은 여전히 있지만 원한다면 쓸 수 없는 독점 소프트웨어 뒤에 잠겨 있습니다."
+    },
+    "cmp:indesign:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:indesign:fb[1].love": {
+      "h": "3e9a005dd0b1",
+      "t": "**간단한 레이아웃과 채울 수 있는 PDF 양식.**"
+    },
+    "cmp:indesign:fb[1].miss": {
+      "h": "3a1d819e9ccc",
+      "t": "**믿을 수 있는 저장과 글꼴.** 이 문제들은 문제가 생길 때 사람들이 가는 공개 버그 목록에서 왔습니다."
+    },
+    "cmp:indesign:fb[1].q[0].text": {
+      "h": "6df9d67b3deb",
+      "t": "몇 가지에 썼는데 주로 designcraft로 양식 채울 수 있는 pdf를 만드는 것입니다. 꽤 멋진 것 같습니다."
+    },
+    "cmp:indesign:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:indesign:trial.summary": {
+      "h": "18e4d6f4d820",
+      "t": "DesignCraft는 112페이지 책을 PDF로 약 2.5초에 내보냈습니다. InDesign은 거의 15초가 걸렸습니다. 책 여는 것은 DesignCraft에서 약 4초 InDesign에서 11초가 걸렸습니다. DesignCraft는 단어 52곳 바꾸기에서도 먼저 끝냈습니다. 앱이 공유하는 형식인 IDML을 썼습니다. 네이티브 InDesign(.indd) 파일은 재지 않았습니다."
+    },
+    "cmp:indesign:trial.method": {
+      "h": "01926e6d6f6d",
+      "t": "2026년 12월 25일 같은 모델 자체 Mac mini(M4, 코어 10개, 메모리 16 GB, macOS 26.6.2)에서 각 앱 시간을 쟀습니다. Mac 둘은 표준 속도 검사에서 서로 5% 안에 있었습니다. 빈 프로필 Google Chrome 159에서 Adobe InDesign 2027(22.0.1.10)과 DesignCraft 0.22.0을 썼습니다. 각 앱은 모든 작업을 세 번 했고 가운데 시간이 셉니다. 시계는 그림이 바뀌기를 멈추거나 파일이 완성되면 멈춥니다. 각 앱은 작업당 0.1초를 삭감 없이 받고 작업은 앱 하나 이상이 1초 이상 필요했을 때만 셉니다. 별도 판독자는 시간을 보지 않고 그림을 확인했습니다. 책은 사진을 안에 둔 69.8 MB IDML 파일로 28페이지 소책자를 네 번 반복해 만들었습니다. 열기는 File > Open 첫 클릭부터 첫 페이지가 완전히 나타날 때까지입니다. 바꾸기는 Edit > Find/Change 첫 클릭부터 앱이 교체 52개를 보고하고 창이 닫히고 페이지가 바뀌기를 멈출 때까지입니다. 내보내기는 File > Export 첫 클릭부터 바꾼 단어가 들어간 책 PDF가 완전히 쓰여질 때까지입니다. 앱 시작은 재지 않았습니다. Scribus는 재지 않았습니다. InDesign에는 클릭 두 번이 더 필요하고 셉니다. 바꾼 뒤 OK(약 0.24초), Check Document 창 Continue to Export(약 0.9초)입니다. 이게 없으면 InDesign은 38.1로 여전히 D입니다. 앱은 Mac 두 대에서 실행됐으니 둘 다 5% 빠르거나 느리게도 시도했습니다. InDesign은 32.9에서 36.4로 여전히 D이고 DesignCraft는 A를 유지합니다. 라운드 어느 하나나 작업 어느 하나 없이도 글자는 같습니다. 저희 시계는 색상 단계 255개 중 최대 6개 그림 변화를 무시합니다. DesignCraft 라운드는 끝났지만 누구도 시간을 보지 않았을 때 InDesign 첫 라운드 전에 정했습니다. 이전 한도 1단계로는 InDesign 34.1로 같은 글자입니다. 모든 PDF를 확인했습니다. 112페이지 교체 라벨 52개 텍스트 글꼴 사진 모두입니다. 사진은 압축됐지만 줄이지 않았고 PDF는 태그되지 않았습니다. 두 앱 모두 시계 시작 전에 28페이지 파일을 한 번 열었습니다. 앱당 시도 두 개를 제외했는데 모두 자체 설정이나 클릭 때문입니다. InDesign: 설정이 라운드 첫 단계 전에 두 번 실패했습니다. DesignCraft: 작업자가 하나를 멈췄고 하나는 스크립트 클릭이 \"Case sensitive\" 상자를 놓쳐 DesignCraft가 소문자 단어 12개도 바꿨는데 그 설정이 그렇게 말하기 때문입니다. 그 시도 시간은 열지 않았고 세지 않았습니다."
+    },
+    "cmp:indesign:qa[0][0]": {
+      "h": "4e8824c86253",
+      "t": "DesignCraft가 제 .indd 파일을 열 수 있나요?"
+    },
+    "cmp:indesign:qa[0][1]": {
+      "h": "7ac93f75b7eb",
+      "t": "네, 명령행 도구를 통해서요. 다만 텍스트가 더는 맞지 않을 수 있고 각주는 경고 없이 사라집니다. 제목이 떨어지지 않게 먼저 원래 글꼴을 설치하세요."
+    },
+    "cmp:indesign:qa[0][2]": {
+      "h": "6e8cc8039d9e",
+      "t": "각주에 대한 열린 보고서"
+    },
+    "cmp:indesign:qa[1][0]": {
+      "h": "57c66b5ade60",
+      "t": "InDesign을 쓰는 사람에게 작업을 되돌려 보낼 수 있나요?"
+    },
+    "cmp:indesign:qa[1][1]": {
+      "h": "fa2a878376c5",
+      "t": "IDML로만 가능하고 문제를 기대하세요. 레이아웃 16개 중 5개만 InDesign에서 제대로 돌아왔습니다. DesignCraft는 .indd를 저장하지 못하니 원본을 두세요."
+    },
+    "cmp:indesign:qa[1][2]": {
+      "h": "3036c55cc8bb",
+      "t": "둘 사이 파일 옮기기"
+    },
+    "cmp:indesign:qa[2][0]": {
+      "h": "0abc94c1beec",
+      "t": "DesignCraft가 유료 인쇄 작업에 준비됐나요?"
+    },
+    "cmp:indesign:qa[2][1]": {
+      "h": "06fff777f6a1",
+      "t": "인쇄 증정본과 함께 간단한 전단이나 소책자에는 그럴 수 있습니다. 제작자는 여전히 초기 테스트 버전이라고 부릅니다."
+    },
+    "cmp:indesign:qa[2][2]": {
+      "h": "f7b8528380d0",
+      "t": "DesignCraft에 아직 없는 것"
+    },
+    "cmp:indesign:qa[3][0]": {
+      "h": "673d509cce75",
+      "t": "Adobe를 취소한 뒤 오래된 파일을 열 수 있나요?"
+    },
+    "cmp:indesign:qa[3][1]": {
+      "h": "194037cfb673",
+      "t": "InDesign에서는 안 됩니다. DesignCraft가 열 수 있고 취소하기 전에 PDF와 IDML 사본을 저장하는 게 더 안전합니다."
+    },
+    "cmp:indesign:qa[3][2]": {
+      "h": "0d99772cd0f8",
+      "t": "DesignCraft 지원 형식"
+    },
+    "cmp:indesign:qa[4][0]": {
+      "h": "70f9752a314f",
+      "t": "Affinity는 어떤가요?"
+    },
+    "cmp:indesign:qa[4][1]": {
+      "h": "1269e7bb9992",
+      "t": "다듬어진 디자인 앱이고 다운로드 무료지만 코드는 공개가 아닙니다. 이 가이드는 오픈 소스 앱을 다룹니다."
+    },
+    "cmp:indesign:qa[4][2]": {
+      "h": "5a2e54bbcb99",
+      "t": "Affinity"
+    },
+    "gr:alternatives/indesign:DesignCraft:Compatibility.s": {
+      "h": "a99a63474f01",
+      "t": "명확한 결과가 있는 레이아웃이 최소 20개일 때만 글자를 줍니다. 여기는 16개였습니다."
+    },
+    "gr:alternatives/indesign:DesignCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "등급 매기지 않음"
+    },
+    "gr:alternatives/indesign:Scribus:Performance.s": {
+      "h": "9a60c0ffd52d",
+      "t": "Scribus 1.6은 한 번에 텍스트 하나에서만 검색하고 바꿀 수 있어 속도 테스트 작업 셋을 모두 할 수 없습니다."
+    },
+    "gr:alternatives/indesign:Scribus:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/indesign:Scribus:User feedback.s": {
+      "h": "95ed00264846",
+      "t": "Scribus 사용자 피드백 등급에 필요한 직접 경험 의견 40개를 아직 확인하지 못했습니다."
+    },
+    "gr:alternatives/indesign:Scribus:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서 부족"
+    }
+  }
+}

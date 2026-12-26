@@ -1,0 +1,632 @@
+{
+  "units": {
+    "rev:opencode:title": {
+      "h": "3d7c67cfb98b",
+      "t": "Reseña de OpenCode 2027: ¿puede sustituir a Claude Code?"
+    },
+    "rev:opencode:desc": {
+      "h": "b3c595609e18",
+      "t": "OpenCode permite alternar entre modelos de IA locales y alojados en el terminal o en la aplicación de escritorio. Comprueba qué instrucciones del proyecto lee antes de dejar Claude Code."
+    },
+    "rev:opencode:edition": {
+      "h": "a4719df383df",
+      "t": "Diciembre de 2026 · OpenCode 2.6.7 y Claude Code 2.1.355 · Terminal y escritorio"
+    },
+    "rev:opencode:intro": {
+      "h": "eb383c658a40",
+      "t": "Con OpenCode puedes usar un modelo local para una tarea de programación y uno alojado para la siguiente, todo en el mismo proyecto."
+    },
+    "rev:opencode:v.intro": {
+      "h": "df94aaefe202",
+      "t": "**La elección del modelo es el mejor motivo para pasarte a OpenCode.** Antes de asignarle una tarea, comprueba las instrucciones del proyecto. Si una carpeta contiene CLAUDE.md y AGENTS.md, Claude Code da prioridad a CLAUDE.md. \n\nOpenCode da prioridad a AGENTS.md."
+    },
+    "rev:opencode:v.good[0]": {
+      "h": "6b2956f61b22",
+      "t": "**Puedes asignar modelos distintos a tareas distintas.** Cada agente auxiliar puede usar su propio modelo, mientras que Claude Code se centra en los modelos Claude, salvo que se use a través de una pasarela."
+    },
+    "rev:opencode:v.good[1]": {
+      "h": "c4cd19b94199",
+      "t": "**Puedes empezar sin pagar.** Incluye modelos gratuitos y también puedes conectar un plan ChatGPT Plus o Pro que ya tengas."
+    },
+    "rev:opencode:v.good[2]": {
+      "h": "30ea3c5f6de2",
+      "t": "**Puedes ejecutar un modelo en tu ordenador.** Los desarrolladores cuentan que usan OpenCode con Ollama. Una persona dijo que un modelo local se quedó bloqueado a mitad de una tarea, así que prueba primero con un cambio pequeño."
+    },
+    "rev:opencode:v.bad[0]": {
+      "h": "cc115a7c914d",
+      "t": "**Las reglas de permisos funcionan de otra manera.** En OpenCode, prevalece la última regla que coincide. Si quieres aprobar tanto las ediciones de archivos como los comandos de shell, define reglas distintas para cada caso."
+    },
+    "rev:opencode:v.bad[1]": {
+      "h": "84753b0e05e9",
+      "t": "**Los servidores pequeños pueden tener problemas.** Los usuarios informan de un uso elevado de CPU y de un servidor pequeño que se bloqueó al iniciarse."
+    },
+    "rev:opencode:v.bad[2]": {
+      "h": "840feb2d47c3",
+      "t": "**Las tareas nocturnas requieren más preparación.** Para ejecutar tareas programadas, hay que dejar el servidor de OpenCode en marcha en un equipo que gestiones tú. Anthropic aloja las tareas en la nube de Claude Code."
+    },
+    "rev:opencode:choice": {
+      "h": "23c8f5e61967",
+      "t": "Una alternativa gratuita y de código abierto a Claude Code, con distintos proveedores de modelos"
+    },
+    "rev:opencode:reason": {
+      "h": "75a990122ee2",
+      "t": "OpenCode funciona con modelos alojados y locales, y **puedes probar modelos gratuitos en un proyecto público antes de pagar**."
+    },
+    "rev:opencode:win.alt": {
+      "h": "2cd7c71c0190",
+      "t": "OpenCode en un terminal, con líneas añadidas en verde, cinco pruebas superadas y un panel lateral que muestra que se ha usado el 3% de la conversación"
+    },
+    "rev:opencode:slides[0].alt": {
+      "h": "36e71bdcf016",
+      "t": "Aplicación de escritorio de OpenCode, con las pruebas superadas y un resumen a la izquierda, y dos archivos modificados a la derecha"
+    },
+    "rev:opencode:headline": {
+      "h": "2eaa79dd19d5",
+      "t": "¿Cómo se compara OpenCode con Claude Code?"
+    },
+    "rev:opencode:body": {
+      "h": "4edf79bd039b",
+      "t": "**La aplicación de escritorio de OpenCode muestra los archivos que ha modificado junto a los resultados de las pruebas.** Claude Code puede funcionar dentro de VS Code, donde una prueba nueva aparece junto a la función original."
+    },
+    "rev:opencode:result": {
+      "h": "e3aac5e03aea",
+      "t": "En OpenCode, el nombre del modelo aparece en la parte inferior del cuadro de mensaje. Compruébalo antes de enviar una solicitud."
+    },
+    "rev:opencode:snag": {
+      "h": "395b38d59c1d",
+      "t": "Tener más opciones implica más decisiones. Antes de tu primera tarea real, tendrás que elegir un modelo, leer sus condiciones y configurar los permisos."
+    },
+    "rev:opencode:comparison": {
+      "h": "b499dfb1eb5f",
+      "t": "Funciones: ¿puede OpenCode sustituir a Claude Code?"
+    },
+    "rev:opencode:tradeoff": {
+      "h": "114a896212c6",
+      "t": "Los dos desarrolladores documentan las instrucciones del proyecto, los permisos, las habilidades y los agentes auxiliares. **La mayor diferencia para el trabajo nocturno es quién mantiene un ordenador en marcha.** Anthropic aloja las tareas programadas en la nube de Claude Code. \n\nLas tareas programadas de escritorio y /loop necesitan que tu ordenador esté encendido. El servidor de OpenCode puede ejecutarse en otro lugar si le das acceso al proyecto."
+    },
+    "rev:opencode:takeaway": {
+      "h": "169cdc4ed403",
+      "t": "**Pásate a OpenCode** si quieres elegir un modelo distinto para cada tarea o ejecutar uno localmente. Pruébalo con un cambio pequeño en un proyecto público, revisa después las modificaciones y ejecuta tus pruebas.  \n\n**Quédate con Claude Code** si dependes de tu configuración actual de Claude o quieres que Anthropic ejecute tareas mientras tu ordenador está apagado."
+    },
+    "rev:opencode:activity": {
+      "h": "277c54d47c05",
+      "t": "**Ambas aplicaciones publicaron una versión numerada cada mes** desde diciembre de 2025 hasta noviembre de 2026."
+    },
+    "rev:opencode:perf": {
+      "h": "2d3b8e9c1d68",
+      "t": "**OpenCode tardó unos nueve segundos más que Claude Code o Codex CLI en leer y editar 40 archivos.** Las búsquedas dieron resultados parecidos en los tres. La comparación usó respuestas programadas, así que al tiempo habría que sumar lo que tardase el modelo en razonar."
+    },
+    "rev:opencode:method[0][0]": {
+      "h": "25f02d7c3f2d",
+      "t": "Comprobamos las funciones en la documentación de ambos creadores y en el código público de OpenCode. Las puntuaciones no miden qué aplicación escribe mejor código."
+    },
+    "rev:opencode:method[1][0]": {
+      "h": "01d5f1a5a698",
+      "t": "Medimos el tiempo de tres tareas programadas en el terminal, sin ejecutar ningún modelo de IA. La puntuación de velocidad no incluye las esperas que añadimos a cada respuesta."
+    },
+    "rev:opencode:method[2][0]": {
+      "h": "59594645f548",
+      "t": "Desarrollo cuenta los meses con una versión pública fechada en los últimos 12 meses completos (de diciembre de 2025 a noviembre de 2026)."
+    },
+    "rev:opencode:method[3][0]": {
+      "h": "3932a1e6f862",
+      "t": "Las tareas programadas con el ordenador apagado cuentan como medio punto para OpenCode, porque "
+    },
+    "rev:opencode:method[3][1]": {
+      "h": "55c11e24e911",
+      "t": "el servidor que debe estar siempre encendido"
+    },
+    "rev:opencode:method[3][2]": {
+      "h": "1a56d327ae0b",
+      "t": " tienes que ejecutarlo tú. El "
+    },
+    "rev:opencode:method[3][3]": {
+      "h": "a02ba163f3a0",
+      "t": "programador"
+    },
+    "rev:opencode:method[3][4]": {
+      "h": "30ded064bcd0",
+      "t": " de OpenCode busca tareas en ese equipo. Anthropic aloja las "
+    },
+    "rev:opencode:method[3][5]": {
+      "h": "6978d4cc6d37",
+      "t": "tareas programadas en la nube"
+    },
+    "rev:opencode:method[3][6]": {
+      "h": "cdb4ee2aea69",
+      "t": " de Claude Code."
+    },
+    "rev:opencode:method[4][0]": {
+      "h": "f91bbb028ddb",
+      "t": "Anthropic desarrolla Claude Code y el modelo Claude que redactó esta reseña. GPT de OpenAI la editó. \n\nGemini de Google y Muse de Meta ayudaron a clasificar las opiniones de los usuarios. OpenAI, Google y Meta también desarrollan herramientas de programación."
+    },
+    "rev:opencode:cred[0].text": {
+      "h": "3c9ec0c36f59",
+      "t": "Las imágenes muestran proyectos distintos, algunos con modelos anteriores."
+    },
+    "rev:opencode:compat.heading": {
+      "h": "143475756ca3",
+      "t": "¿Funciona tu configuración de Claude Code con OpenCode?"
+    },
+    "rev:opencode:compat.body": {
+      "h": "69c8ae47bf23",
+      "t": "Antes de permitir que OpenCode modifique un proyecto real, configura reglas de permisos distintas para las ediciones de archivos y los comandos. Prevalece la última regla que coincide."
+    },
+    "rev:opencode:compat.evidence": {
+      "h": "4ea8976cfe6f",
+      "t": "Cómo lee OpenCode las instrucciones del proyecto"
+    },
+    "rev:opencode:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Lo que aportas"
+    },
+    "rev:opencode:compat.table.takeaway": {
+      "h": "74c04abcc480",
+      "t": "Normalmente, OpenCode lee CLAUDE.md cuando no hay un AGENTS.md en la misma carpeta. Si inicias sesión con el modo Claude Agent, se salta CLAUDE.md por completo."
+    },
+    "rev:opencode:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:opencode:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué puedes esperar"
+    },
+    "rev:opencode:compat.table.row[0].c[0]": {
+      "h": "3f083d0a0463",
+      "t": "Documentado, sin probar"
+    },
+    "rev:opencode:compat.table.row[0].c[1]": {
+      "h": "583f821d09b4",
+      "t": "La guía de OpenCode indica que lee CLAUDE.md (salvo que haya un AGENTS.md en la misma carpeta) y que puede encontrar habilidades en tu carpeta .claude."
+    },
+    "rev:opencode:compat.table.row[1].c[0]": {
+      "h": "efc368feb67f",
+      "t": "Omite la configuración de Claude Code"
+    },
+    "rev:opencode:compat.table.row[1].c[1]": {
+      "h": "7726091eec09",
+      "t": "La guía de OpenCode indica que Claude Agent ejecuta Claude Code después de iniciar sesión, pero omite tus ajustes de Claude Code, CLAUDE.md, hooks, habilidades, memoria y servidores MCP."
+    },
+    "rev:opencode:compat.table.row[2].c[0]": {
+      "h": "1116ff3e6b61",
+      "t": "Necesita que el ordenador esté encendido"
+    },
+    "rev:opencode:compat.table.row[2].c[1]": {
+      "h": "fbce9a23b626",
+      "t": "La guía de OpenCode explica cómo ejecutar su servidor en un ordenador que se mantenga encendido. Anthropic ejecuta por ti las tareas en la nube de Claude Code."
+    },
+    "rev:opencode:story:models.heading": {
+      "h": "5ccd3fe20124",
+      "t": "¿Puedes elegir el modelo en OpenCode?"
+    },
+    "rev:opencode:story:models.b[0].t[0]": {
+      "h": "40fa97ea56f0",
+      "t": "**Puedes cambiar de modelo cuando alcanzas el límite de tu plan.** Un desarrollador lo hace para seguir trabajando o elige un modelo adecuado para la tarea. Comprueba cuál está seleccionado antes de enviar código."
+    },
+    "rev:opencode:story:models.b[1].img[0].alt": {
+      "h": "a2ed153d654a",
+      "t": "Cuadro de mensaje de OpenCode, con Claude Opus 5.5 como modelo actual"
+    },
+    "rev:opencode:story:models.b[2].t[0]": {
+      "h": "ff9461c7ba5d",
+      "t": "**Puedes combinar modelos locales y alojados en distintas tareas**, según tus necesidades de privacidad y presupuesto."
+    },
+    "rev:opencode:story:models.b[3].t[0]": {
+      "h": "478b7bd685b1",
+      "t": "**El inconveniente** es que cada proveedor establece sus propias condiciones. Comprueba qué ocurre con tu código antes de usar un modelo gratuito en un proyecto privado."
+    },
+    "rev:opencode:story:models.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fuentes: "
+    },
+    "rev:opencode:story:models.credit[1]": {
+      "h": "5e63f1937bcc",
+      "t": "Modelos compatibles con OpenCode"
+    },
+    "rev:opencode:story:models.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:models.credit[3]": {
+      "h": "79a71c2071f8",
+      "t": "Modelos compatibles con Claude Code"
+    },
+    "rev:opencode:story:models.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:models.credit[5]": {
+      "h": "46bc7ba7e86a",
+      "t": "La configuración local de una persona"
+    },
+    "rev:opencode:story:models.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:models.credit[7]": {
+      "h": "5fa20bfe5798",
+      "t": "Los distintos planes de una persona"
+    },
+    "rev:opencode:story:models.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:models.credit[9]": {
+      "h": "07459456d98e",
+      "t": "La experiencia de un desarrollador con un modelo local"
+    },
+    "rev:opencode:story:models.credit[10]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:models.credit[11]": {
+      "h": "bb5da23f0127",
+      "t": "La propia imagen de OpenCode"
+    },
+    "rev:opencode:story:models.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:opencode:story:several.heading": {
+      "h": "317c808f777a",
+      "t": "¿Puede OpenCode trabajar en varios proyectos a la vez?"
+    },
+    "rev:opencode:story:several.b[0].t[0]": {
+      "h": "0595da1aadf0",
+      "t": "**Sí, pero Claude Code también puede hacerlo, así que no es motivo para cambiarte.** La aplicación de escritorio de OpenCode muestra los proyectos en una lista lateral o asigna una pestaña a cada uno. La vista de terminal de Claude Code los agrupa según si necesitan una respuesta, están en curso o han terminado, lo que ayuda cuando varios finalizan a la vez."
+    },
+    "rev:opencode:story:several.b[1].img[0].alt": {
+      "h": "a2009b18eb84",
+      "t": "La aplicación de escritorio de OpenCode muestra seis proyectos a la izquierda y una solicitud de texto para un kit de prensa a la derecha"
+    },
+    "rev:opencode:story:several.b[1].img[1].alt": {
+      "h": "2ecbdb95dae4",
+      "t": "Lista de proyectos de Claude Code en una terminal, agrupados según si necesitan información, están en curso o han terminado"
+    },
+    "rev:opencode:story:several.b[2].t[0]": {
+      "h": "f00437859cd5",
+      "t": "**Puedes consultar el estado de los proyectos desde el móvil.** Ambas empresas ofrecen aplicaciones para el móvil."
+    },
+    "rev:opencode:story:several.b[3].t[0]": {
+      "h": "a0a95cb3058a",
+      "t": "**Usa una copia del proyecto para cada tarea** para que dos tareas no modifiquen el mismo archivo. Ambas aplicaciones de escritorio admiten esta opción, y la vista de terminal de Claude Code suele crear la copia automáticamente cuando se inicia una nueva tarea en segundo plano en un repositorio de Git."
+    },
+    "rev:opencode:story:several.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fuentes: "
+    },
+    "rev:opencode:story:several.credit[1]": {
+      "h": "22cc221ef1e3",
+      "t": "La aplicación de escritorio de OpenCode y su imagen"
+    },
+    "rev:opencode:story:several.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:several.credit[3]": {
+      "h": "7cfaf538027c",
+      "t": "La lista de proyectos de Claude Code y su imagen"
+    },
+    "rev:opencode:story:several.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:several.credit[5]": {
+      "h": "258c6f07722e",
+      "t": "La aplicación de escritorio de Claude Code"
+    },
+    "rev:opencode:story:several.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:several.credit[7]": {
+      "h": "acd0317eca27",
+      "t": "OpenCode en el móvil"
+    },
+    "rev:opencode:story:several.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:several.credit[9]": {
+      "h": "de1a5b513b22",
+      "t": "Claude Code en el móvil"
+    },
+    "rev:opencode:story:several.credit[10]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:opencode:story:review.heading": {
+      "h": "bee64938d510",
+      "t": "¿Puedes revisar los cambios antes de conservarlos?"
+    },
+    "rev:opencode:story:review.b[0].t[0]": {
+      "h": "2366e9d52eda",
+      "t": "Sí, y las dos aplicaciones de escritorio son parecidas en este aspecto. Ambos desarrolladores dicen que sus aplicaciones muestran los archivos modificados junto al chat, permiten comentar una línea para que el agente la corrija e incluyen un navegador. \n\n**La función para deshacer tiene limitaciones en ambas aplicaciones**, así que confirma tus cambios antes de una tarea importante."
+    },
+    "rev:opencode:story:review.b[1].img[0].alt": {
+      "h": "814fb8bcc426",
+      "t": "Cambios en un archivo en la aplicación de terminal de OpenCode, con las líneas eliminadas en rojo, las añadidas en verde y cinco pruebas superadas debajo"
+    },
+    "rev:opencode:story:review.b[1].img[1].alt": {
+      "h": "8704cfe5a79a",
+      "t": "La aplicación de escritorio de Claude Code muestra los cambios archivo por archivo, con las líneas eliminadas en rojo y las añadidas en verde"
+    },
+    "rev:opencode:story:review.b[2].t[0]": {
+      "h": "51e4a0f44d74",
+      "t": "**Puedes revisar los cambios línea por línea.** OpenCode muestra los resultados de las pruebas debajo de la edición en la terminal. Claude Code agrupa las ediciones por archivo en su aplicación de escritorio."
+    },
+    "rev:opencode:story:review.b[3].t[0]": {
+      "h": "548c8b5b75ec",
+      "t": "**Comprueba qué incluye la función para deshacer.** OpenCode indica que necesita Git y omite los archivos ignorados y los archivos nuevos de más de 2 MB. Anthropic afirma que Claude Code no detecta los archivos modificados solo mediante comandos de shell ni la mayoría de las ediciones de los agentes auxiliares."
+    },
+    "rev:opencode:story:review.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fuentes: "
+    },
+    "rev:opencode:story:review.credit[1]": {
+      "h": "028a2feaf329",
+      "t": "La aplicación de escritorio de OpenCode"
+    },
+    "rev:opencode:story:review.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:review.credit[3]": {
+      "h": "258c6f07722e",
+      "t": "La aplicación de escritorio de Claude Code"
+    },
+    "rev:opencode:story:review.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:review.credit[5]": {
+      "h": "9b27d0109b7e",
+      "t": "Cómo funciona la función para deshacer en OpenCode"
+    },
+    "rev:opencode:story:review.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:review.credit[7]": {
+      "h": "b120bbb47af2",
+      "t": "Cómo funciona la función para deshacer en Claude Code"
+    },
+    "rev:opencode:story:review.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:review.credit[9]": {
+      "h": "bb5da23f0127",
+      "t": "La propia imagen de OpenCode"
+    },
+    "rev:opencode:story:review.credit[10]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:opencode:story:review.credit[11]": {
+      "h": "12e24fd410f1",
+      "t": "La propia imagen de Claude Code"
+    },
+    "rev:opencode:story:review.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:opencode:qa[0][0]": {
+      "h": "1423f72a6b16",
+      "t": "¿OpenCode es realmente gratis?"
+    },
+    "rev:opencode:qa[0][1]": {
+      "h": "07cdeefa8d7e",
+      "t": "**La aplicación es gratuita y de código abierto.** Algunos modelos también son gratuitos. OpenCode ofrece su plan Go por $10 al mes, antes de impuestos. \n\nClaude Pro incluye Claude Code por $20 al mes, y el uso de la API se factura por separado."
+    },
+    "rev:opencode:qa[0][2]": {
+      "h": "ea77a4915db3",
+      "t": "Planes y precios de OpenCode"
+    },
+    "rev:opencode:qa[1][0]": {
+      "h": "ee1a692b5aca",
+      "t": "¿Puedo usar mi plan de Claude en OpenCode?"
+    },
+    "rev:opencode:qa[1][1]": {
+      "h": "9705f810bdd0",
+      "t": "**Sí, a través del modo Claude Agent** después de iniciar sesión en Claude Code. Ejecuta Claude Code por debajo, pero omite tus ajustes de Claude Code, CLAUDE.md, hooks, skills, memoria y servidores MCP."
+    },
+    "rev:opencode:qa[1][2]": {
+      "h": "18bdf2bf097a",
+      "t": "Claude Agent en OpenCode"
+    },
+    "rev:opencode:qa[2][0]": {
+      "h": "b7675b7409b7",
+      "t": "¿Qué hay que tener en cuenta con los modelos gratis de OpenCode?"
+    },
+    "rev:opencode:qa[2][1]": {
+      "h": "bc69fdea763f",
+      "t": "**Comprueba cómo usa el proveedor tu código.** OpenCode indica qué modelos pueden usar lo que envías para mejorarlos. Lee las condiciones del modelo que elijas antes de compartir trabajo privado."
+    },
+    "rev:opencode:qa[2][2]": {
+      "h": "00f8d2cca42b",
+      "t": "Privacidad de cada modelo de OpenCode"
+    },
+    "rev:opencode:qa[3][0]": {
+      "h": "6f5ec9a00d17",
+      "t": "¿Funciona OpenCode dentro de VS Code?"
+    },
+    "rev:opencode:qa[3][1]": {
+      "h": "01e443030c72",
+      "t": "La ficha de la extensión de OpenCode describe un panel de chat para VS Code. Está en fase beta, así que comprueba que se adapta a tu forma de trabajar antes de cambiarte."
+    },
+    "rev:opencode:qa[3][2]": {
+      "h": "bb37199e4982",
+      "t": "Panel de chat de OpenCode para VS Code"
+    },
+    "rev:opencode:qa[4][0]": {
+      "h": "e93105385f7c",
+      "t": "¿Puedo dejar una tarea en marcha toda la noche con el portátil cerrado?"
+    },
+    "rev:opencode:qa[4][1]": {
+      "h": "09a75e8409d8",
+      "t": "**Sí, si otro ordenador permanece encendido.** Ejecuta allí el servidor independiente de OpenCode con acceso a tu proyecto y gestiona las tareas recurrentes con /automation."
+    },
+    "rev:opencode:qa[4][2]": {
+      "h": "058c7e8ff5dd",
+      "t": "Servidor independiente de OpenCode"
+    },
+    "orig:claude-code:plans": {
+      "h": "97cec41bb633",
+      "t": "Claude Code está incluido con Claude Pro por $20 al mes o $200 al año, y con los planes de $100 y $200. Las cuentas de API pagan según el uso. Comprobado en diciembre de 2026."
+    },
+    "orig:claude-code:guideLink": {
+      "h": "ae756f08eeef",
+      "t": "Consulta alternativas a Claude Code"
+    },
+    "orig:claude-code:slides[0].alt": {
+      "h": "ee6e11ac2cda",
+      "t": "VS Code con un archivo TypeScript en el centro y una conversación de Claude Code a la derecha en la que se ha creado un archivo de prueba"
+    },
+    "orig:claude-code:slides[1].alt": {
+      "h": "0d598f781cf4",
+      "t": "Claude Code en un terminal, con una sesión que necesita intervención, otra en curso y dos completadas"
+    },
+    "orig:claude-code:ch[0].fit": {
+      "h": "9d248eeb598a",
+      "t": "para trabajar en el terminal con los modelos de Google"
+    },
+    "orig:claude-code:perf.summary": {
+      "h": "65570e41819f",
+      "t": "Claude Code y Codex CLI quedaron prácticamente empatados. Ambos ahorraron unos 19 segundos frente a OpenCode al leer 200 archivos, pero las búsquedas estuvieron reñidas entre los tres. Las respuestas programadas no incluyen el tiempo que tarda un modelo de IA en pensar."
+    },
+    "orig:claude-code:perf.scope": {
+      "h": "5894715ae997",
+      "t": "El tiempo que tardaron las propias aplicaciones en tres tareas programadas en el terminal, con tres rondas cada una. No se ejecutó ningún modelo de IA."
+    },
+    "orig:claude-code:perf.method": {
+      "h": "b2ccb821d580",
+      "t": "El 25 de diciembre de 2026, ejecutamos Codex CLI 0.180.0, Claude Code 2.1.355 y OpenCode 2.6.7 en un terminal, uno tras otro, en el mismo Mac mini con chip M4, 10 núcleos y 16 GB, con macOS 26.6.2. Cada aplicación completó tres rondas y no descartamos ninguna. Cada aplicación leyó íntegramente 40 archivos TypeScript de VS Code, añadió “and contributors” a una línea de copyright de cada archivo y ejecutó git diff --stat para resumir los cambios. En otras dos tareas, cada aplicación leyó íntegramente otros 200 archivos de VS Code, uno por uno, y buscó las mismas 100 frases en el código fuente de Git, en cinco tandas de 20. Comparamos las búsquedas con 1,066 coincidencias esperadas. Estas tandas son más grandes que la mayoría de las peticiones de programación individuales. Cada ronda usó un perfil nuevo y una copia nueva del proyecto. El cronómetro empezó al pulsar Return y se detuvo al terminar la última respuesta. Un servidor en ese mismo Mac envió respuestas programadas. Restamos el tiempo que cada aplicación pasó esperando esas respuestas. Desactivamos la descarga automática de la lista de complementos de Claude Code, porque cada ronda empezaba con un perfil nuevo. Omitimos las tareas que tardan menos de un segundo en todas las aplicaciones y damos la puntuación completa a cualquier aplicación que quede a una décima de segundo de la más rápida; solo contamos la espera adicional."
+    },
+    "orig:claude-code:perf.limits": {
+      "h": "ad81603d335f",
+      "t": "No medimos el tiempo de inicio de las aplicaciones ni el de escritura de la petición. Con un modelo de IA real también hay que esperar sus respuestas. No hemos medido cuánto tiempo ahorrarías en una tarea de programación real. Esta prueba no indica lo rápidas ni lo buenas que son las respuestas de un modelo. Medimos Codex CLI después de las otras dos aplicaciones y volvimos a calcular las notas de las tres. Claude Code bajó de 100 a 99."
+    },
+    "orig:claude-code:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo medimos el tiempo y todas las ejecuciones"
+    },
+    "orig:claude-code:st:opencode-review.heading": {
+      "h": "a0fb374d4194",
+      "t": "¿Se pueden deshacer todos los cambios de una edición grande?"
+    },
+    "orig:claude-code:st:opencode-review.body": {
+      "h": "e4e044560c2c",
+      "t": "**Confirma los cambios antes de encargar una edición grande.** OpenCode indica que su función para deshacer necesita Git y omite los archivos ignorados y los archivos nuevos de más de 2 MB. Anthropic indica que Claude Code puede pasar por alto los cambios realizados únicamente mediante comandos de shell y la mayoría de las ediciones de los agentes auxiliares."
+    },
+    "orig:claude-code:st:opencode-review.img[0].alt": {
+      "h": "814fb8bcc426",
+      "t": "Cambios en un archivo en la aplicación de terminal de OpenCode, con las líneas eliminadas en rojo, las añadidas en verde y cinco pruebas superadas debajo"
+    },
+    "orig:claude-code:st:opencode-review.img[1].alt": {
+      "h": "8704cfe5a79a",
+      "t": "La aplicación de escritorio de Claude Code muestra los cambios archivo por archivo, con las líneas eliminadas en rojo y las añadidas en verde"
+    },
+    "orig:claude-code:st:opencode-review.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fuentes: "
+    },
+    "orig:claude-code:st:opencode-review.credit[1]": {
+      "h": "028a2feaf329",
+      "t": "la aplicación de escritorio de OpenCode"
+    },
+    "orig:claude-code:st:opencode-review.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[3]": {
+      "h": "258c6f07722e",
+      "t": "la aplicación de escritorio de Claude Code"
+    },
+    "orig:claude-code:st:opencode-review.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[5]": {
+      "h": "9b27d0109b7e",
+      "t": "cómo funciona la función para deshacer en OpenCode"
+    },
+    "orig:claude-code:st:opencode-review.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[7]": {
+      "h": "b120bbb47af2",
+      "t": "cómo funciona la función para deshacer en Claude Code"
+    },
+    "orig:claude-code:st:opencode-review.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[9]": {
+      "h": "bb5da23f0127",
+      "t": "imagen de OpenCode"
+    },
+    "orig:claude-code:st:opencode-review.credit[10]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[11]": {
+      "h": "12e24fd410f1",
+      "t": "imagen de Claude Code"
+    },
+    "orig:claude-code:st:opencode-review.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "hl:opencode[0].text": {
+      "h": "7e4c9a4bf4d4",
+      "t": "Uso opencode con modelos locales Qwen 3.6 o GLM 4.7, ejecutados en llama.cpp, y estoy muy contento con ellos para muchas tareas de programación y análisis de código."
+    },
+    "hl:opencode[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[1].text": {
+      "h": "2a32ed584c4b",
+      "t": "Solo uso los modelos gratuitos de OpenCode y, de vez en cuando, pago una suscripción de 20$ a OpenAi o Anthropic. Y consigo productos completos y funcionales."
+    },
+    "hl:opencode[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[2].text": {
+      "h": "19cd7d8ea04b",
+      "t": "Antes usaba OpenCode para acceder a la API, pero hay demasiados problemas sin resolver y otros tantos bastante raros. Me cansé de buscarles soluciones y me pasé a Oh my Pi."
+    },
+    "hl:opencode[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[3].text": {
+      "h": "2618a4cab086",
+      "t": "La última vez que probé OpenCode fue en un VPS pequeño que dejó de responder cuando OpenCode intentó consumir más de 2GB de RAM al iniciarse."
+    },
+    "hl:opencode[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "gr:reviews/opencode:Claude Code:Compatibility.s": {
+      "h": "5883fa868369",
+      "t": "Ambos trabajan directamente sobre tu código. No hemos probado si se transfieren bien las instrucciones, las sesiones anteriores y la configuración."
+    },
+    "gr:reviews/opencode:Claude Code:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Sin probar"
+    },
+    "gr:reviews/opencode:OpenCode:Compatibility.s": {
+      "h": "5883fa868369",
+      "t": "Ambos trabajan directamente sobre tu código. No hemos probado si se transfieren bien las instrucciones, las sesiones anteriores y la configuración."
+    },
+    "gr:reviews/opencode:OpenCode:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Sin probar"
+    }
+  }
+}

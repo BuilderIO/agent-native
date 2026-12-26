@@ -1,0 +1,752 @@
+{
+  "units": {
+    "alt:miro:lead": {
+      "h": "db8df30f3755",
+      "t": "Miro 工作坊有多少能免費跑？**Excalidraw** 讓所有人在同一塊看板上畫，**Mermaid Live Editor** 則把你們談好的步驟變成圖表。"
+    },
+    "alt:miro:overview": {
+      "h": "191170639b58",
+      "t": "分歧是在一起跑工作坊，還是把成果保持可編輯。Excalidraw 在免費編輯器列即時協作，所以所有人在同一塊看板上畫；Mermaid Live Editor 連結會給每個人一份獨立副本獨自改。計時器與投票，跑會議本身的部分，是 Miro Starter 以上才有的功能。"
+    },
+    "alt:miro:orig.intro": {
+      "h": "3e775cfb1aab",
+      "t": "Miro 是共用白板，從便利貼到投票，工作坊需要的幾乎都有。"
+    },
+    "alt:miro:orig.rev.intro": {
+      "h": "a3f0edfffabb",
+      "t": "**團隊能把計畫放在導出它的想法旁邊。**"
+    },
+    "alt:miro:orig.rev.good[0]": {
+      "h": "6c46aaad51a0",
+      "t": "**你能在會議中規劃下一步。** Miro 列任務看板在它的繪圖工具旁。遠端團隊能在便利貼上收集建議，並在同一塊看板上分派工作。"
+    },
+    "alt:miro:orig.rev.good[1]": {
+      "h": "d929ab9f6522",
+      "t": "**你很少從空白頁開始。** Miro 列出超過 7,000 個範本，所以你即將跑的會議可能有現成看板。"
+    },
+    "alt:miro:orig.rev.good[2]": {
+      "h": "48bd4983cd44",
+      "t": "**人們能在想法旁投票。** Miro 列投票與計時器從 Starter 方案起。你能給所有人幾分鐘，選要討論哪些建議。"
+    },
+    "alt:miro:orig.rev.bad[0]": {
+      "h": "7d7c2f03581b",
+      "t": "**邀請團隊成員可能增加你的帳單。** Miro 對付費方案的成員席位收費。把客戶加進團隊前，先確認訪客連結是否足夠。"
+    },
+    "alt:miro:orig.rev.bad[1]": {
+      "h": "593474d22db4",
+      "t": "**找舊想法可能花更久。** 一位 Miro 使用者表示，在看板上找隊友圖比在文件裡找文字花更久。"
+    },
+    "alt:miro:orig.rev.bad[2]": {
+      "h": "ed901ea00f94",
+      "t": "**免費方案訪客只能看。** Miro 列訪客編輯從 Starter 起。邀客戶在看板上加想法前先檢查你的方案。"
+    },
+    "alt:miro:orig.rev.q[0].text": {
+      "h": "1453930b6b09",
+      "t": "它基本上是瑞士刀式的工具，能用在好多情境。"
+    },
+    "alt:miro:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:miro:orig.rev.q[1].text": {
+      "h": "542dd7748188",
+      "t": "它對我們遠端團隊特別有幫助。"
+    },
+    "alt:miro:orig.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "alt:miro:orig.rev.q[2].text": {
+      "h": "888d268a1b97",
+      "t": "我愛 Miro 這類無限畫布工具，因為我真的能用想法工作。"
+    },
+    "alt:miro:orig.rev.q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "alt:miro:orig.rev.q[3].text": {
+      "h": "86c23444bf30",
+      "t": "我永遠找不到別人畫的東西，不像在 1D 文件裡找測試那麼快。"
+    },
+    "alt:miro:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "alt:miro:orig.rev.q[4].text": {
+      "h": "baff61c5e4e5",
+      "t": "Miro 慢得要命又笨重。"
+    },
+    "alt:miro:orig.rev.q[4].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "alt:miro:orig.rev.link": {
+      "h": "55592eba3663",
+      "t": "造訪 Miro"
+    },
+    "alt:miro:orig.rev.qa[0].q": {
+      "h": "e16901edb77b",
+      "t": "我能免費編輯多少塊 Miro 看板？"
+    },
+    "alt:miro:orig.rev.qa[0].a": {
+      "h": "520e71aefba6",
+      "t": "免費方案讓你編輯三塊看板。變更方案前，先把需要的一切存副本。"
+    },
+    "alt:miro:orig.rev.qa[0].sources[0]": {
+      "h": "51d6fc241a58",
+      "t": "Miro 的免費方案"
+    },
+    "alt:miro:orig.rev.qa[1].q": {
+      "h": "47bcea7bb589",
+      "t": "我和 Miro 看板共用的每個人都要付費嗎？"
+    },
+    "alt:miro:orig.rev.qa[1].a": {
+      "h": "f83c6f37f7a6",
+      "t": "Miro 對付費方案的成員收費。開啟公開連結的訪客不佔席位。Miro 表示訪客從 Starter 起能編輯，Business 會為客戶與夥伴加訪客。"
+    },
+    "alt:miro:orig.rev.qa[1].sources[0]": {
+      "h": "7cee7c27bf4c",
+      "t": "Miro 的價格"
+    },
+    "alt:miro:orig.rev.qa[1].sources[1]": {
+      "h": "59f844abd57e",
+      "t": "一則 Hacker News 貼文"
+    },
+    "alt:miro:orig.rev.qa[2].q": {
+      "h": "fa0a19901de0",
+      "t": "ChatGPT 或 Claude 能和我的 Miro 看板一起工作嗎？"
+    },
+    "alt:miro:orig.rev.qa[2].a": {
+      "h": "8fb00b08349a",
+      "t": "Miro 列出一個讓 AI 助手讀看板並畫圖表的連線。一支團隊描述用那樣起草解法，並在看板上談過。"
+    },
+    "alt:miro:orig.rev.qa[2].sources[0]": {
+      "h": "7cee7c27bf4c",
+      "t": "Miro 的價格"
+    },
+    "alt:miro:orig.rev.qa[2].sources[1]": {
+      "h": "59f844abd57e",
+      "t": "一則 Hacker News 貼文"
+    },
+    "alt:miro:app:excalidraw.intro": {
+      "h": "0a3fbade56bd",
+      "t": "Excalidraw 是免費瀏覽器白板，你不用註冊就能開始畫畫。"
+    },
+    "alt:miro:app:excalidraw.slides[0].alt": {
+      "h": "31aef7811ff5",
+      "t": "Excalidraw 裡的上市計畫。Build 方塊被拖到右邊再拖回，箭頭保持附著。"
+    },
+    "alt:miro:app:excalidraw.slides[0].clip.alt": {
+      "h": "31aef7811ff5",
+      "t": "Excalidraw 裡的上市計畫。Build 方塊被拖到右邊再拖回，箭頭保持附著。"
+    },
+    "alt:miro:app:excalidraw.slides[1].alt": {
+      "h": "9eff4aec2802",
+      "t": "Excalidraw 裡兩個選取的圓角方塊。點藍色筆觸格會把兩個輪廓變藍，再點黑色變回來。"
+    },
+    "alt:miro:app:excalidraw.slides[1].clip.alt": {
+      "h": "9eff4aec2802",
+      "t": "Excalidraw 裡兩個選取的圓角方塊。點藍色筆觸格會把兩個輪廓變藍，再點黑色變回來。"
+    },
+    "alt:miro:app:excalidraw.rev.intro": {
+      "h": "c26b1a897e47",
+      "t": "Excalidraw 把大部分視窗留給畫圖。**移動一步，它的箭頭跟著動**，所以計畫能在會議中重排，不用重畫連線。"
+    },
+    "alt:miro:app:excalidraw.rev.good[0]": {
+      "h": "f6469503fb04",
+      "t": "**你們能一起畫。** Excalidraw 列免費即時協作。一位使用者描述和同事即時一起畫草稿。"
+    },
+    "alt:miro:app:excalidraw.rev.good[1]": {
+      "h": "40883f4bd7f4",
+      "t": "**粗糙外觀能讓人們談論想法本身。** 一位工作中大量使用它的人表示，它說清楚設計只是草稿。你想要意見、不是核准時，這很方便。"
+    },
+    "alt:miro:app:excalidraw.rev.good[2]": {
+      "h": "dd35d23cd978",
+      "t": "**你能改一步的外觀。** 給一個方塊填色、直邊或素字型，看板其餘部分保持手繪感。"
+    },
+    "alt:miro:app:excalidraw.rev.bad[0]": {
+      "h": "2973c57da3c7",
+      "t": "**工作坊要你自己跑。** Excalidraw 免費方案沒有列投票或計時器，所以你自己數手、看鐘。"
+    },
+    "alt:miro:app:excalidraw.rev.bad[1]": {
+      "h": "d00946a3d2c7",
+      "t": "**每塊看板存一個檔案。** 免費 Excalidraw 在瀏覽器留一份圖，清除它的資料可能把它抹掉。Excalidraw 把線上資料夾列在 Plus 底下。"
+    },
+    "alt:miro:app:excalidraw.rev.bad[2]": {
+      "h": "9658df54ea8a",
+      "t": "**表格需要模組。** Excalidraw 本身把它們列在路線圖上。在 Agent-Native 版本，「貼上表格」模組會把複製的試算表儲存格變成可編輯表格。沒有它，把你的負責人與截止日期清單放在別處。"
+    },
+    "alt:miro:app:excalidraw.rev.q[0].text": {
+      "h": "f9f1c28a823a",
+      "t": "不用登入，所以我很多次用它做遠端求職面試。"
+    },
+    "alt:miro:app:excalidraw.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "alt:miro:app:excalidraw.rev.q[1].text": {
+      "h": "06b62cede5f7",
+      "t": "我能和同伴即時做餐巾紙上的圖畫會議…"
+    },
+    "alt:miro:app:excalidraw.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "alt:miro:app:excalidraw.rev.q[2].text": {
+      "h": "9e1a29021a2f",
+      "t": "對，我用 Excalidraw 一段時間，但草圖感新鮮勁一旦過去，它真的是很基礎的繪圖程式。"
+    },
+    "alt:miro:app:excalidraw.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "alt:miro:app:excalidraw.rev.q[3].text": {
+      "h": "9eb09db14953",
+      "t": "若 Excalidraw 能讓管理多個場景更容易就太好了。"
+    },
+    "alt:miro:app:excalidraw.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:miro:app:excalidraw.rev.qa[0].q": {
+      "h": "ae71a1621430",
+      "t": "我需要 Excalidraw Plus 嗎？"
+    },
+    "alt:miro:app:excalidraw.rev.qa[0].a": {
+      "h": "cf3cf14231f8",
+      "t": "Excalidraw 把繪圖與協作列在免費方案。付費 Plus，年繳每人每月起 $6，當你想要圖畫放在線上資料夾、留言，或能展示的投影片時。"
+    },
+    "alt:miro:app:excalidraw.rev.qa[0].sources[0]": {
+      "h": "6ee2e474d15e",
+      "t": "Excalidraw 的方案"
+    },
+    "alt:miro:app:excalidraw.rev.qa[1].q": {
+      "h": "7fc5b1a6587a",
+      "t": "我能讓 Excalidraw 看起來不那麼手繪嗎？"
+    },
+    "alt:miro:app:excalidraw.rev.qa[1].a": {
+      "h": "7a61fefd4360",
+      "t": "能。選一個形狀，選最直的線條樣式，再把手寫字切換成素字型。"
+    },
+    "alt:miro:app:excalidraw.rev.qa[1].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "Excalidraw 的專案頁面"
+    },
+    "alt:miro:app:excalidraw.rev.qa[2].q": {
+      "h": "86bd3e3dc2d1",
+      "t": "誰能編輯 Excalidraw 圖？"
+    },
+    "alt:miro:app:excalidraw.rev.qa[2].a": {
+      "h": "a49dcda68bc0",
+      "t": "Excalidraw 表示即時工作階段裡的人能一起畫，工作階段端到端加密。若有人只需看結果，改傳一張圖片。"
+    },
+    "alt:miro:app:excalidraw.rev.qa[2].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "Excalidraw 的專案頁面"
+    },
+    "alt:miro:app:excalidraw.rev.qa[2].sources[1]": {
+      "h": "6ee2e474d15e",
+      "t": "Excalidraw 的方案"
+    },
+    "alt:miro:app:mermaid.intro": {
+      "h": "0663a4cb13ce",
+      "t": "Mermaid Live Editor 是免費頁面，你打一段描述，就拿到完成的圖表。"
+    },
+    "alt:miro:app:mermaid.slides[0].alt": {
+      "h": "a21c4a3a8fa7",
+      "t": "Mermaid Live Editor 的圖表，按順序畫航班延遲時誰通知誰"
+    },
+    "alt:miro:app:mermaid.slides[1].alt": {
+      "h": "004050f73a27",
+      "t": "Mermaid Live Editor 裡的延遲航班計畫，左邊是文字，右邊營運、組員與乘客各一線"
+    },
+    "alt:miro:app:mermaid.slides[2].alt": {
+      "h": "5c941b93d1d9",
+      "t": "Mermaid Live Editor 裡航空公司資料庫的表與它們的連結"
+    },
+    "alt:miro:app:mermaid.slides[2].credit.text": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "alt:miro:app:mermaid.slides[3].alt": {
+      "h": "2148a93b1cd2",
+      "t": "Mermaid Live Editor 把圖表存成圖片或文字的按鈕"
+    },
+    "alt:miro:app:mermaid.rev.intro": {
+      "h": "30417ff19d04",
+      "t": "**它感覺更像寫清單，不像用白板：** 加一步是編輯一句話，方塊自己排好。"
+    },
+    "alt:miro:app:mermaid.rev.good[0]": {
+      "h": "a30675138178",
+      "t": "**改圖表像修一句話。** 在中間加一步，其他一切移開騰出空間。你永遠不用再推方塊。"
+    },
+    "alt:miro:app:mermaid.rev.good[1]": {
+      "h": "d1a62d1cfa7f",
+      "t": "**把 Mermaid 文字跟著你的筆記留。** GitHub 文件說明 Markdown 檔案裡的 Mermaid 區塊如何顯示成圖表。你能隨著說明一起更新圖表。"
+    },
+    "alt:miro:app:mermaid.rev.good[2]": {
+      "h": "1a85688065ee",
+      "t": "**你能從文字畫草圖。** Excalidraw 的 Mermaid 工具把簡單流程圖變成可移動的方塊與箭頭。文字留給 Mermaid Live Editor 稍後編輯。"
+    },
+    "alt:miro:app:mermaid.rev.bad[0]": {
+      "h": "bfa5d9a7d490",
+      "t": "**你什麼都拖不了。** 你能為方塊打列與欄，但那很費事，大流程圖可能出來糾結一團。"
+    },
+    "alt:miro:app:mermaid.rev.bad[1]": {
+      "h": "e963b51fbcfc",
+      "t": "**它是一個人的頁面。** 沒有便利貼、沒有筆、沒有共用游標。你傳連結給別人，他們拿到自己的一份副本。"
+    },
+    "alt:miro:app:mermaid.rev.bad[2]": {
+      "h": "4461fba5e8d6",
+      "t": "**錯字會讓上一次圖還看得到但變暗。** 分享圖表前，先修編輯器標出的那行。"
+    },
+    "alt:miro:app:mermaid.rev.q[0].text": {
+      "h": "89c7bcd97e60",
+      "t": "…它讓我用程式碼產生圖表，而不是手畫，這表示我能用版本控制管它們…"
+    },
+    "alt:miro:app:mermaid.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:miro:app:mermaid.rev.qa[0].q": {
+      "h": "a6e5e04e181c",
+      "t": "我需要會寫程式才能用 Mermaid 嗎？"
+    },
+    "alt:miro:app:mermaid.rev.qa[0].a": {
+      "h": "749e97b1e49a",
+      "t": "不用。你學幾個符號，例如用破折號做成的箭頭。頁面上有每一種圖表的範例，你能載入一個換上自己的字詞。"
+    },
+    "alt:miro:app:mermaid.rev.qa[0].sources[0]": {
+      "h": "36cafbb58500",
+      "t": "Mermaid Live Editor 的專案頁面"
+    },
+    "alt:miro:app:mermaid.rev.qa[0].sources[1]": {
+      "h": "2545b05b3227",
+      "t": "Mermaid 的流程圖指南"
+    },
+    "alt:miro:app:mermaid.rev.qa[1].q": {
+      "h": "c86734ebb27f",
+      "t": "我如何把 Mermaid 圖表以圖片分享？"
+    },
+    "alt:miro:app:mermaid.rev.qa[1].a": {
+      "h": "9435053f1058",
+      "t": "從 Mermaid Live Editor 存 PNG 或 SVG。文字也留著，稍後能改圖表。"
+    },
+    "alt:miro:app:mermaid.rev.qa[1].sources[0]": {
+      "h": "36cafbb58500",
+      "t": "Mermaid Live Editor 的專案頁面"
+    },
+    "alt:miro:app:mermaid.rev.qa[2].q": {
+      "h": "2b6fdc5f9620",
+      "t": "Mermaid Live Editor 連結裡放了什麼？"
+    },
+    "alt:miro:app:mermaid.rev.qa[2].a": {
+      "h": "bf7175b69ee9",
+      "t": "連結包含圖表，所以當它是你的作品副本對待。編輯器的隱私說明表示，有些動作，包括 AI 修復和某些匯出，會把圖表傳到外部服務。"
+    },
+    "alt:miro:app:mermaid.rev.qa[2].sources[0]": {
+      "h": "c5fe9d7c2477",
+      "t": "Mermaid Live Editor 的隱私說明"
+    },
+    "alt:miro:compat.heading": {
+      "h": "585efbc58baa",
+      "t": "改用後還能繼續編輯 Miro 看板嗎？"
+    },
+    "alt:miro:compat.body": {
+      "h": "2724d92c9035",
+      "t": "**存一份完成看板的副本來分享**，再在新工具裡重新開始即時作畫。"
+    },
+    "alt:miro:compat.evidence": {
+      "h": "95d2e04f236c",
+      "t": "Excalidraw 的移轉工具計畫"
+    },
+    "alt:miro:compat.table.takeaway": {
+      "h": "e48288c3baa0",
+      "t": "任何東西還需要移動時，原檔留在 Miro，預備重建即時看板。"
+    },
+    "alt:miro:compat.table.caption": {
+      "h": "1af0e21eda4d",
+      "t": "這沒有用 Miro 自己的檔案測試，因為我們的帳戶只能加入既有的 Miro 團隊。"
+    },
+    "alt:miro:compat.table.col[0]": {
+      "h": "edbcf263ca62",
+      "t": "Miro 看板"
+    },
+    "alt:miro:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "alt:miro:compat.table.row[0].c[0]": {
+      "h": "18c31bb0ea99",
+      "t": "沒有用 Miro 檔案測試"
+    },
+    "alt:miro:compat.table.row[0].c[1]": {
+      "h": "9c6b619804d3",
+      "t": "免費 Excalidraw 在瀏覽器留一份圖，所以每塊看板存一個檔案。搬看板的工具還在它的路線圖上。"
+    },
+    "alt:miro:compat.table.row[1].c[0]": {
+      "h": "e10a13c6aaa4",
+      "t": "吃文字，不吃看板"
+    },
+    "alt:miro:compat.table.row[1].c[1]": {
+      "h": "d48604622b7e",
+      "t": "你把步驟以文字重建。連結會給每個人一份獨立副本獨自改。"
+    },
+    "orig:miro:plans": {
+      "h": "9ef800c17d05",
+      "t": "Miro 免費方案讓你編輯三塊看板。Miro 把投票與計時器列在付費 Starter 方案。"
+    },
+    "orig:miro:guideLink": {
+      "h": "f9f8298ab311",
+      "t": "看 Miro 替代品"
+    },
+    "orig:miro:ch[0].fit": {
+      "h": "c7c0c3ab9e79",
+      "t": "適合給客戶看的正式圖表"
+    },
+    "orig:miro:ch[1].fit": {
+      "h": "45ff9c66694b",
+      "t": "適合不用帳戶就能開的另一個快速白板"
+    },
+    "orig:miro:ch[2].fit": {
+      "h": "955d4c03e755",
+      "t": "適合已經在 Figma 工作的團隊"
+    },
+    "cmp:miro:takeaway": {
+      "h": "06dabbd0f20c",
+      "t": "**改用 Excalidraw**，若你大多在小組裡畫圖、解釋和腦力激盪。\n\n**改用 Mermaid Live Editor**，若你的圖表該放在程式碼或文件旁，又常變更。\n\n**兩個都用**，若你先出聲想，再寫下來。Excalidraw 能開 Mermaid 的文字。\n\n**留在 Miro**，若你主持工作坊、邀請許多訪客，或保留整個團隊倚靠的長期看板。它的投票、範本與其他工具的連線，這裡沒有免費對應品。"
+    },
+    "cmp:miro:method": {
+      "h": "e35f48a8b5b7",
+      "t": "我們移除了 Miro 的開發評級，因為我們只能核實過去 12 個月中的八個月有發布。\n\n我們用了 Excalidraw 與 Mermaid Live Editor 的免費網頁版。Miro 功能我們從它自己的頁面檢查。移動與縮放方面，我們用 Miro 的公開流程圖預覽。\n\n無法核實 Miro 能否讓你不用帳戶畫畫、離線運作，或把 Mermaid 文字變成圖表。那些答案可能改變它的功能評級，所以我們把功能與整體分數留白不評。"
+    },
+    "cmp:miro:row:together.note": {
+      "h": "8ebab6a2f1c6",
+      "t": "在 Mermaid Live Editor，兩人無法在同一張圖裡工作。"
+    },
+    "cmp:miro:row:sticky-notes.note": {
+      "h": "6ff88dede05d",
+      "t": "Excalidraw 有它自己的便利貼工具。Mermaid Live Editor 只畫圖表。"
+    },
+    "cmp:miro:row:templates.note": {
+      "h": "031bba5474ec",
+      "t": "Miro 列超過 7,000 個範本。Excalidraw 有形狀圖庫，Mermaid Live Editor 每種圖表類型都有範例。"
+    },
+    "cmp:miro:row:freehand.note": {
+      "h": "6f1136143284",
+      "t": "Miro 和 Excalidraw 都有筆。"
+    },
+    "cmp:miro:row:place-shapes.note": {
+      "h": "53d45d7144c8",
+      "t": "在 Mermaid Live Editor，你能為方塊打列與欄，但拖不了它。"
+    },
+    "cmp:miro:row:keep-boards.note": {
+      "h": "e036cf7b1bcc",
+      "t": "Miro 免費方案保持三塊看板可編輯。免費 Excalidraw 一次留一塊，Plus 加資料夾。Mermaid Live Editor 在你的瀏覽器有歷史。"
+    },
+    "cmp:miro:row:comments.note": {
+      "h": "bc330cf3c18d",
+      "t": "Excalidraw 的留言需要 Plus。"
+    },
+    "cmp:miro:row:guests.note": {
+      "h": "5d888af7e0e4",
+      "t": "Miro 從 Starter 方案允許這項。免費方案訪客只能看。Mermaid Live Editor 連結會開啟一份副本。"
+    },
+    "cmp:miro:row:sharp-export.note": {
+      "h": "8af9fa3f78e1",
+      "t": "Miro 高解析度匯出從 Starter 方案開始。"
+    },
+    "cmp:miro:row:votes.note": {
+      "h": "92480faea1f3",
+      "t": "Miro 從 Starter 方案起兩項都包含。"
+    },
+    "cmp:miro:row:present.note": {
+      "h": "f68dc6c8927d",
+      "t": "Excalidraw 的展示需要 Plus。在 Agent-Native 版本，「展示格子」模組讓你逐格翻。Miro 有投影片。"
+    },
+    "cmp:miro:row:docs.note": {
+      "h": "c24bc8c8e280",
+      "t": "Miro 把文件放在和圖表同一塊看板上。"
+    },
+    "cmp:miro:row:tasks.note": {
+      "h": "35860347baa0",
+      "t": "Miro 有能直接工作的任務看板。Mermaid Live Editor 能從文字畫一塊。"
+    },
+    "cmp:miro:row:tables.note": {
+      "h": "93937480b7eb",
+      "t": "在 Agent-Native 版的 Excalidraw，「貼上表格」模組把複製的試算表儲存格變成可編輯表格。Mermaid Live Editor 能畫資料庫表，但畫不了普通表。"
+    },
+    "cmp:miro:row:connect.note": {
+      "h": "e92b6a54abc3",
+      "t": "Miro 列超過 250 個連線。Excalidraw 列了幾個，包括 Notion 與 Obsidian。"
+    },
+    "cmp:miro:row:from-text.note": {
+      "h": "881465a2ba2c",
+      "t": "Excalidraw 能把 Mermaid 文字變成形狀。Miro 如何處理 Mermaid 文字，我們無法核實。"
+    },
+    "cmp:miro:row:ai.note": {
+      "h": "7f0daa21a6aa",
+      "t": "每個免費方案都有上限。Miro 含小額試用，Excalidraw 每天允許十次請求，Mermaid Live Editor 要你建帳戶。"
+    },
+    "cmp:miro:row:offline.note": {
+      "h": "00484cde0812",
+      "t": "Excalidraw 開發者表示它的網頁應用程式能離線運作。Mermaid Live Editor 需要自己在電腦上跑的副本。"
+    },
+    "cmp:miro:row:no-account.note": {
+      "h": "2a9994032dd1",
+      "t": "無法核實你能否不用帳戶開始 Miro 看板。"
+    },
+    "cmp:miro:row:open-source.note": {
+      "h": "afae4038c6dd",
+      "t": "Excalidraw 和 Mermaid Live Editor 都用 MIT 授權。"
+    },
+    "cmp:miro:fb[0].love": {
+      "h": "e5b45753cbc3",
+      "t": "**一處放一切。** 團隊把 Miro 用在圖表、回顧與分享早期想法上。人們說它幫助所有人參與。"
+    },
+    "cmp:miro:fb[0].miss": {
+      "h": "5e3791cf3fdc",
+      "t": "**大看板上再找到東西可能很難。** 一人不喜歡定價，一人等了 15 秒才拿到空白看板，兩人覺得 Miro 功能太多。"
+    },
+    "cmp:miro:fb[0].q[0].text": {
+      "h": "1453930b6b09",
+      "t": "它基本上是瑞士刀式的工具，能用在好多情境。"
+    },
+    "cmp:miro:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:miro:fb[0].q[1].text": {
+      "h": "86c23444bf30",
+      "t": "我永遠找不到別人畫的東西，不像在 1D 文件裡找測試那麼快。"
+    },
+    "cmp:miro:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "cmp:miro:fb[0].q[2].text": {
+      "h": "123f0b4471ec",
+      "t": "我在工作中用 Miro，它在不可靠的網際網路連線上 _糟糕透了_，例如英國的火車上。"
+    },
+    "cmp:miro:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "cmp:miro:fb[1].love": {
+      "h": "43b0e2768bce",
+      "t": "**速度與平靜。** 人們開啟、畫出想法就分享，不用叫任何人註冊。"
+    },
+    "cmp:miro:fb[1].miss": {
+      "h": "b56f54c7131a",
+      "t": "**一位使用者想要給客戶看更精緻的外觀。** 其他人想要更容易整理圖畫的方法、粗體文字與行為更好的箭頭。"
+    },
+    "cmp:miro:fb[1].q[0].text": {
+      "h": "f9f1c28a823a",
+      "t": "不用登入，所以我很多次用它做遠端求職面試。"
+    },
+    "cmp:miro:fb[1].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "cmp:miro:fb[1].q[1].text": {
+      "h": "bca7e4bb8847",
+      "t": "在 excalidraw 我能滿意於夠好的設計。"
+    },
+    "cmp:miro:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:miro:fb[1].q[2].text": {
+      "h": "0cf117bb5964",
+      "t": "我常常用 excalidraw，很難管理不同的圖畫。"
+    },
+    "cmp:miro:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:miro:fb[1].q[3].text": {
+      "h": "80c2dff53313",
+      "t": "它看起來也很不專業，所以若你碰巧要寫面向客戶的圖表，你會有工具碎片化問題。"
+    },
+    "cmp:miro:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:miro:fb[2].take": {
+      "h": "d208caee45d5",
+      "t": "**編輯文字，圖表會更新。** 圖片和文字都存。"
+    },
+    "cmp:miro:qa[0][0]": {
+      "h": "da126c513f31",
+      "t": "Miro 免費嗎？"
+    },
+    "cmp:miro:qa[0][1]": {
+      "h": "756366507ff6",
+      "t": "是，免費方案讓你編輯三塊看板。"
+    },
+    "cmp:miro:qa[0][2]": {
+      "h": "7cee7c27bf4c",
+      "t": "Miro 的價格"
+    },
+    "cmp:miro:qa[1][0]": {
+      "h": "db982f9a415c",
+      "t": "我能不用 Miro 跑工作坊嗎？"
+    },
+    "cmp:miro:qa[1][1]": {
+      "h": "5b3ebd9aae86",
+      "t": "**你能在 Excalidraw 一起腦力激盪。** 它文件列便利貼，表示人們能在同一畫布上一起畫。你要手動數票，自己看鐘。Mermaid Live Editor 適合事後寫稿，不是現場會議。"
+    },
+    "cmp:miro:qa[1][2]": {
+      "h": "725414ac01d3",
+      "t": "Miro 方案工作坊包含什麼"
+    },
+    "cmp:miro:qa[2][0]": {
+      "h": "692134d34852",
+      "t": "我能把 Miro 看板搬到 Excalidraw 嗎？"
+    },
+    "cmp:miro:qa[2][1]": {
+      "h": "96e671982284",
+      "t": "**不能直接。** 兩個應用程式都沒有列出開啟 Miro 看板的方法。把舊 Miro 看板存成 PDF 做紀錄，還用的重畫。"
+    },
+    "cmp:miro:qa[2][2]": {
+      "h": "95d2e04f236c",
+      "t": "Excalidraw 的移轉工具計畫"
+    },
+    "cmp:miro:qa[3][0]": {
+      "h": "5202a0c8ff6e",
+      "t": "之後離開，我還能保留我的工作嗎？"
+    },
+    "cmp:miro:qa[3][1]": {
+      "h": "dfa3fec869d3",
+      "t": "**圖片旁邊保留文字或圖檔。** Excalidraw 的 PNG 選單提供包含圖畫資料的開關。在 Mermaid Live Editor，存 PNG 或 SVG，並留一份文字副本，稍後能編輯圖表。"
+    },
+    "cmp:miro:qa[3][2]": {
+      "h": "a1ff812dc257",
+      "t": "Excalidraw 的檔案格式"
+    },
+    "cmp:miro:qa[4][0]": {
+      "h": "833719523619",
+      "t": "我能在自己伺服器跑哪些編輯器？"
+    },
+    "cmp:miro:qa[4][1]": {
+      "h": "c583eb14009d",
+      "t": "**你能在自己伺服器跑 Excalidraw 和 Mermaid Live Editor。** Excalidraw 的共用看板需要額外設定。"
+    },
+    "cmp:miro:qa[4][2]": {
+      "h": "97995c821d3b",
+      "t": "在自己伺服器跑 Excalidraw"
+    },
+    "cmp:miro:qa[5][0]": {
+      "h": "dd6d221415d0",
+      "t": "Miro 對 Bending Spoons 發表了什麼？"
+    },
+    "cmp:miro:qa[5][1]": {
+      "h": "f20837d49441",
+      "t": "Miro 在 2026 年 9 月宣布，已同意被 Bending Spoons 收購。"
+    },
+    "cmp:miro:qa[5][2]": {
+      "h": "6370e6d697b2",
+      "t": "Miro 的公告"
+    },
+    "cmp:miro:qa[6][0]": {
+      "h": "8fd6293c2746",
+      "t": "誰該改換，誰該留在 Miro？"
+    },
+    "cmp:miro:qa[6][1]": {
+      "h": "54971364910a",
+      "t": "**若你大多在小組裡畫圖解釋，改用 Excalidraw**，圖表住在文件或程式碼旁時改用 Mermaid Live Editor。你能兩個都用，因為 Excalidraw 能開 Mermaid 文字。**若你主持工作坊**、或保留整個團隊住在裡面的看板，留在 Miro。它的投票、範本與其他應用程式的連線，這裡沒有免費對應品。"
+    },
+    "cmp:miro:qa[6][2]": {
+      "h": "6731602c2a75",
+      "t": "Miro 方案的一切"
+    },
+    "gr:alternatives/miro:Excalidraw:Compatibility.s": {
+      "h": "aac531aad987",
+      "t": "我們沒有在 Excalidraw 測試 Miro 看板，因為我們的測試帳戶只能加入既有的 Miro 團隊。"
+    },
+    "gr:alternatives/miro:Excalidraw:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/miro:Excalidraw:Development.s": {
+      "h": "f82d7b4ce3c8",
+      "t": "我們找到的具日期發布涵蓋 Excalidraw 的繪圖圖庫與付費服務，免費網頁應用程式沒有具日期紀錄。"
+    },
+    "gr:alternatives/miro:Excalidraw:Development.st": {
+      "h": "987258b91c64",
+      "t": "沒有具日期發布"
+    },
+    "gr:alternatives/miro:Excalidraw:Performance.s": {
+      "h": "eec6183bff26",
+      "t": "我們沒有測試這項，因為我們的測試帳戶只能加入既有的 Miro 團隊。"
+    },
+    "gr:alternatives/miro:Excalidraw:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/miro:Mermaid Live Editor:Compatibility.s": {
+      "h": "9a81b4536024",
+      "t": "我們沒有測試這項，因為我們的測試帳戶只能加入既有的 Miro 團隊。"
+    },
+    "gr:alternatives/miro:Mermaid Live Editor:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
+      "h": "7d8d5f6f4b7c",
+      "t": "與它所用圖表語言分開來看，我們找不到 Mermaid Live Editor 本身具日期的發布。"
+    },
+    "gr:alternatives/miro:Mermaid Live Editor:Development.st": {
+      "h": "987258b91c64",
+      "t": "沒有具日期發布"
+    },
+    "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
+      "h": "eec6183bff26",
+      "t": "我們沒有測試這項，因為我們的測試帳戶只能加入既有的 Miro 團隊。"
+    },
+    "gr:alternatives/miro:Mermaid Live Editor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/miro:Miro:Compatibility.s": {
+      "h": "9a81b4536024",
+      "t": "我們沒有測試這項，因為我們的測試帳戶只能加入既有的 Miro 團隊。"
+    },
+    "gr:alternatives/miro:Miro:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/miro:Miro:Development.s": {
+      "h": "3ae485f0acb2",
+      "t": "我們核實了 2026 年 4 月到 11 月每月都有更新，包括 9 月的巢狀框架，但無法檢查之前四個月。"
+    },
+    "gr:alternatives/miro:Miro:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:alternatives/miro:Miro:Features.s": {
+      "h": "bbeb78a6ac39",
+      "t": "我們無法核實 Miro 能否讓你不用帳戶畫畫、離線運作，或把 Mermaid 文字變成圖表。"
+    },
+    "gr:alternatives/miro:Miro:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "還無法測試"
+    },
+    "gr:alternatives/miro:Miro:Overall.s": {
+      "h": "749f44872cc3",
+      "t": "我們無法評定 Miro 的功能或檔案相容性，所以無法給它整體評級。"
+    },
+    "gr:alternatives/miro:Miro:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "還無法測試"
+    },
+    "gr:alternatives/miro:Miro:Performance.s": {
+      "h": "eec6183bff26",
+      "t": "我們沒有測試這項，因為我們的測試帳戶只能加入既有的 Miro 團隊。"
+    },
+    "gr:alternatives/miro:Miro:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    }
+  }
+}

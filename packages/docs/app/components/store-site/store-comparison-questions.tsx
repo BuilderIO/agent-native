@@ -71,9 +71,9 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can two identical-looking pages have different search results?",
-      "**Yes. Check the text before deleting a copy.** With the optional Find duplicate pages mod in PdfCraft, choose Edit → Pages → Find duplicate pages. It selects later visual matches for review. A later page might have the corrected invoice number in its search layer. The tool skips pages with links, comments or form fields.",
+      "**Yes. A page that looks identical can have a corrected invoice number in its search layer.** PdfCraft’s Find duplicate pages mod compares how pages look, so check the text before deleting a copy.",
       "How PdfCraft compares pages",
-      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/pdfcraft/pdfcraft-find-duplicates/README.md",
+      "https://www.agent-native.com/apps/mods/pdfcraft-find-duplicates/",
     ],
     [
       "How do I remove the wrong copy in Acrobat?",
@@ -452,8 +452,16 @@ export function questionsFor(slug: string) {
   );
 }
 
-export function ComparisonQuestions({ slug }: { slug: string }) {
-  const items = questionsFor(slug);
+export function ComparisonQuestions({
+  slug,
+  items: override,
+  heading,
+}: {
+  slug: string;
+  items?: Question[] | undefined;
+  heading?: string | undefined;
+}) {
+  const items = override ?? questionsFor(slug);
   if (!items) return null;
   return (
     <section
@@ -461,7 +469,7 @@ export function ComparisonQuestions({ slug }: { slug: string }) {
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
       <h2 className="m-0 mb-4 text-2xl font-medium tracking-tight">
-        {article.faqHeading}
+        {heading ?? article.faqHeading}
       </h2>
       <QuestionColumns
         className="lg:grid-cols-2"

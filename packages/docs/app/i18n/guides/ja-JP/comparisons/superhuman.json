@@ -1,0 +1,476 @@
+{
+  "units": {
+    "alt:superhuman:lead": {
+      "h": "284c73ca7bec",
+      "t": "Superhuman では受信トレイを分割して、キーボードから処理できます。**その流れを、コンピューター上やブラウザーで無料でどこまで続けられるでしょうか？**"
+    },
+    "alt:superhuman:overview": {
+      "h": "7d313d7c5019",
+      "t": "Thunderbird は Gmail でも Microsoft 365 でも使える無料のデスクトップ受信トレイです。Agent-Native Mail は Gmail 向けの軽量なウェブ版で、まだ alpha です。Superhuman の開封確認やキーボード中心の流れに頼っている場合は、まずそれらを確認してください。"
+    },
+    "alt:superhuman:orig.intro": {
+      "h": "e2fdaecd4ff0",
+      "t": "Superhuman は Gmail と Microsoft 365 向けのプレミアムメールアプリで、キーボードで操作できるように設計されています。"
+    },
+    "alt:superhuman:orig.rev.intro": {
+      "h": "7e34b0250314",
+      "t": "**Superhuman は、キーボードでメールを片付けたい人のために作られていますが、その価格が理由で離れる人もいます。**"
+    },
+    "alt:superhuman:orig.rev.good[0]": {
+      "h": "27fd5a408b65",
+      "t": "**マウスはほとんど必要ありません。** ほぼすべてにキーが割り当てられています。「すべてを」そうやって行うことで大きな違いが出ると語る人もいます。"
+    },
+    "alt:superhuman:orig.rev.good[1]": {
+      "h": "aa2d5fdf6082",
+      "t": "**メールをまとめて処理できます。** グループに分割して、必要な日までメッセージを送ります。"
+    },
+    "alt:superhuman:orig.rev.good[2]": {
+      "h": "fc95f169d548",
+      "t": "**Microsoft 365 でも使えます。** Gmail だけでなく、Microsoft 365 の仕事用アカウントでも Superhuman を使えます。"
+    },
+    "alt:superhuman:orig.rev.bad[0]": {
+      "h": "1dd6527703c1",
+      "t": "**メールにこれだけ払うのは高く感じます。** Starter は月額 $30、年払いなら $25 で、無料プランはありません。Business は月額1人あたり $40、年払いなら月額 $33 で、自動下書きやメールに関する回答が追加されます。"
+    },
+    "alt:superhuman:orig.rev.bad[1]": {
+      "h": "8701725bc8b0",
+      "t": "**メールボックスは別に必要です。** Superhuman は Gmail または Microsoft 365 に接続します。メールボックスに料金を払っている場合、その請求は続きます。"
+    },
+    "alt:superhuman:orig.rev.q[0].text": {
+      "h": "646e61858812",
+      "t": "すべてをキーボードから行えて、反応がとても速いので、本当に大きな違いがあります。"
+    },
+    "alt:superhuman:orig.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:superhuman:orig.rev.q[1].text": {
+      "h": "172fb59e3597",
+      "t": "最後に価格が理由でやめました。"
+    },
+    "alt:superhuman:orig.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:superhuman:orig.rev.qa[0].q": {
+      "h": "fe5191f3541f",
+      "t": "Superhuman は接続なしで使えますか？"
+    },
+    "alt:superhuman:orig.rev.qa[0].a": {
+      "h": "8cc857008fb5",
+      "t": "**記載上は、はいです。** オフライン対応は Starter を含むすべてのプランに記載されています。まだ試していないので、長いフライトの前に確認してください。"
+    },
+    "alt:superhuman:orig.rev.qa[0].sources[0]": {
+      "h": "c3f1f667bef6",
+      "t": "Superhuman のプラン"
+    },
+    "alt:superhuman:orig.rev.qa[1].q": {
+      "h": "9b1caf4a8f80",
+      "t": "Superhuman ではカレンダーはどのくらい使えますか？"
+    },
+    "alt:superhuman:orig.rev.qa[1].a": {
+      "h": "30ec780f7c9c",
+      "t": "**基本機能が、メールのすぐそばで使えます。** 1日や1週間の表示、予定の作成、予約リンクの共有ができ、予定は Google または Microsoft のカレンダーに保存されます。"
+    },
+    "alt:superhuman:orig.rev.qa[1].sources[0]": {
+      "h": "c3f1f667bef6",
+      "t": "Superhuman のプラン"
+    },
+    "alt:superhuman:orig.rev.qa[1].sources[1]": {
+      "h": "a60452741c15",
+      "t": "Superhuman のウェブサイト"
+    },
+    "alt:superhuman:app:thunderbird.intro": {
+      "h": "821ad22265c9",
+      "t": "Thunderbird は Mozilla の無料デスクトップメールアプリです。Gmail に対応し、Microsoft 365 アカウントを設定でき、メールのコピーをコンピューターに保持します。"
+    },
+    "alt:superhuman:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "t": "左にフォルダー、中央に注文の一覧、右に1件の注文を開いた Thunderbird"
+    },
+    "alt:superhuman:app:thunderbird.slides[0].caption": {
+      "h": "d2df74dd51b4",
+      "t": "スタジオとそのメールは架空のものです。"
+    },
+    "alt:superhuman:app:thunderbird.slides[1].alt": {
+      "h": "6a76a8f6b778",
+      "t": "注文に関するメッセージをフォルダーに移動してタグを付けるよう設定された、Thunderbird のフィルター規則ウィンドウ"
+    },
+    "alt:superhuman:app:thunderbird.rev.intro": {
+      "h": "3592e2069060",
+      "t": "**Thunderbird はフィルターと保存された検索で Superhuman の分割を再現できますが、キーボード中心の流れは再現できません。**"
+    },
+    "alt:superhuman:app:thunderbird.rev.good[0]": {
+      "h": "7b287587ee2a",
+      "t": "**アプリの月額料金はかかりません。** Gmail アカウントでも Microsoft 365 アカウントでも、オープンソースで無料です。メールボックスの料金がある場合は、今のままです。"
+    },
+    "alt:superhuman:app:thunderbird.rev.good[1]": {
+      "h": "5b71e71fa317",
+      "t": "**複数のアカウントを1つの一覧にまとめられます。** Unified Folders でアカウントをまとめることができ、保存された検索フォルダーで、特定の送信者やプロジェクトごとにメールを分割できます。"
+    },
+    "alt:superhuman:app:thunderbird.rev.good[2]": {
+      "h": "db14f1077d6b",
+      "t": "**接続なしでも使えます。** Thunderbird はメールのコピーをコンピューターに保持し、オフラインで起動でき、その間に書いたメッセージは送信待ちになります。"
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[0]": {
+      "h": "64e5d1179756",
+      "t": "**キーボードを中心に作られていません。** ショートカットはあり、フィルター バーのボタンも含まれますが、マウスなしでメールを片付けることは、Thunderbird の中心的な流れではありません。"
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[1]": {
+      "h": "630932afc2f6",
+      "t": "**あとで送信は時刻指定ではありません。** Send Later ボタンは、今すぐ送信する代わりに、あとで送信するメッセージを保存します。組み込みアプリに時刻を選ぶオプションは見つかりませんでした。"
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[2]": {
+      "h": "89e475ee70af",
+      "t": "**仕事用アカウントでは、頼る前に確認してください。** セットアップで Microsoft Exchange と Office 365 のサーバーが見つかる場合がありますが、勤務先が別のメールアプリを許可していない可能性もあります。"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].q": {
+      "h": "a9591a1709d5",
+      "t": "Thunderbird は Superhuman の開封確認を置き換えられますか？"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].a": {
+      "h": "7188a8526b6e",
+      "t": "**いいえ。** 返信の受領確認を求めることはできますが、返送するかどうかは相手のメールアプリが決めます。自動の開封追跡ではなく、受領確認はブロックされたり遅れて届いたりする場合があります。"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "1258b6cbfa51",
+      "t": "Thunderbird の開封確認設定"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].q": {
+      "h": "59a5612d5fb3",
+      "t": "Thunderbird は Superhuman の流れにどこまで近づけられますか？"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].a": {
+      "h": "0bc07fff45ad",
+      "t": "**仕分けは近づけられますが、速度は離れます。** メールが届くときに動くフィルター、タグ、保存された検索フォルダーで、特定の送信者やプロジェクトごとに受信トレイを分割できます。ショートカットはありますが、マウスなしでメールを片付けることは中心ではありませんし、Send Later は時刻を選ばずにメッセージを保持します。"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "79cbfeeb41e4",
+      "t": "Thunderbird の send strings"
+    },
+    "alt:superhuman:app:mail.intro": {
+      "h": "84a84f636df6",
+      "t": "私たちは無料の Gmail 用受信トレイ、Agent-Native Mail を作っています。まだ alpha です。"
+    },
+    "alt:superhuman:app:mail.slides[0].alt": {
+      "h": "daa98b2d53f5",
+      "t": "High、Medium、Low に仕分けられたメッセージが並び、その上に All、Important、Other、Studio のタブがある Agent-Native Mail の受信トレイ"
+    },
+    "alt:superhuman:app:mail.slides[0].caption": {
+      "h": "0ac1a91ff28a",
+      "t": "Priority Inbox mod がここに追加されています。"
+    },
+    "alt:superhuman:app:mail.slides[1].alt": {
+      "h": "5ef1fd45a529",
+      "t": "Unanswered questions mod が、返信でカバーされていない内容を一覧表示する Agent-Native Mail の返信"
+    },
+    "alt:superhuman:app:mail.slides[1].caption": {
+      "h": "818f3b3ad316",
+      "t": "この公開された例では、Agent-Native Mail の Unanswered questions mod が、返信で漏れた質問を指摘しています。"
+    },
+    "alt:superhuman:app:mail.rev.intro": {
+      "h": "47894e720982",
+      "t": "**このページでは、新しい Agent-Native Mail ウェブアプリを取り上げます。古いオープンソース版とは別です。完全な Superhuman の代替としてはまだではなく、試せる初期の alpha として扱ってください。**"
+    },
+    "alt:superhuman:app:mail.rev.good[0]": {
+      "h": "87e25ea5e175",
+      "t": "**Superhuman と併せて試せます。** どちらも Gmail アカウントに対応しているので、初日に選ぶ必要はありません。"
+    },
+    "alt:superhuman:app:mail.rev.good[1]": {
+      "h": "db626e75effa",
+      "t": "**キーボードから作業できます。** 会話をキーボードで移動しながら、返信を確認できます。"
+    },
+    "alt:superhuman:app:mail.rev.bad[0]": {
+      "h": "cdd4ad276545",
+      "t": "**仕事のメールがどこにあるか確認してください。** Agent-Native Mail は Gmail にのみ接続します。Microsoft 365 を使う場合は、Superhuman を使い続けてください。"
+    },
+    "alt:superhuman:app:mail.rev.bad[1]": {
+      "h": "bd494a12f4db",
+      "t": "**切断しても、保存されたものが削除されるとは限りません。** プライバシーポリシーには、削除するには連絡する必要があると書かれています。"
+    },
+    "alt:superhuman:app:mail.rev.qa[0].q": {
+      "h": "cadf76dfde00",
+      "t": "Superhuman から何を作り直す必要があるでしょうか？"
+    },
+    "alt:superhuman:app:mail.rev.qa[0].a": {
+      "h": "a5997610707c",
+      "t": "**リマインダーやスニペットかもしれません。** 移行できるか確認できていません。よく使うスニペットはドキュメントに保存し、解約前に Superhuman でリマインダーを終わらせてください。"
+    },
+    "alt:superhuman:app:mail.rev.qa[0].sources[0]": {
+      "h": "a60452741c15",
+      "t": "Superhuman のウェブサイト"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].q": {
+      "h": "d569ae34160a",
+      "t": "あとから Gmail へのアクセスを切断できますか？"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].a": {
+      "h": "ecbfb1f87361",
+      "t": "**はい、できますが、それだけでは何も消えません。** Google アカウントを開き、リンクされたアプリの一覧で見つけて、アクセス権の削除を選ぶと、メールの読み取りが停止します。既に保存されたものは、削除を依頼するまで残り、プライバシーポリシーにその方法が書かれています。"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google のヘルプページ"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].sources[1]": {
+      "h": "59ff769a3501",
+      "t": "Agent-Native のプライバシーポリシー"
+    },
+    "alt:superhuman:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "Thunderbird を見る"
+    },
+    "alt:superhuman:cred[0].text": {
+      "h": "72e53b581ec0",
+      "t": "Thunderbird の画像: スタジオとそのメールは架空のものです。"
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "23ce0891d39d",
+      "t": "Agent-Native Mail の画像: 1枚では Priority Inbox mod が追加されています。公開された別の例では、Unanswered questions mod が返信で漏れた質問を指摘しています。"
+    },
+    "alt:superhuman:cred[2].text": {
+      "h": "aba83b316dd9",
+      "t": "Unanswered questions の画像: 自作の mod 画像の切り抜きで、架空のメールを表示しています。"
+    },
+    "orig:superhuman:plans": {
+      "h": "67c6243162de",
+      "t": "Superhuman Mail には無料プランはありません。Starter は1人あたり月額 $30、年払いの場合は月額 $25 です。Business は $40、年払いの場合は月額 $33 で、自動下書きとメールに関する質問への回答が追加されます。価格は米国価格で、2026年12月に確認しました。"
+    },
+    "orig:superhuman:guideLink": {
+      "h": "0328d2c06969",
+      "t": "無料の Superhuman 代替品を見る"
+    },
+    "orig:superhuman:ifLink": {
+      "h": "3f5d8ef625c5",
+      "t": "Superhuman のサイトで Superhuman を見る"
+    },
+    "orig:superhuman:ch[0].fit": {
+      "h": "8c4d212958f7",
+      "t": "AI 中心に作られた受信トレイを求める場合"
+    },
+    "orig:superhuman:ch[1].fit": {
+      "h": "4cd3b22c46fe",
+      "t": "Mac 向けに作られた高速な Gmail アプリを求める場合"
+    },
+    "cmp:superhuman:takeaway": {
+      "h": "6dabae77975e",
+      "t": "**無料のデスクトップ受信トレイを求める場合、まず Thunderbird を試してください。** キーボード中心の流れや開封確認に頼っている場合は、Superhuman を使い続けてください。**Gmail を使い、無料のウェブ受信トレイを求める場合は、Thunderbird または Superhuman と併せて Agent-Native Mail を試してください。**"
+    },
+    "cmp:superhuman:method": {
+      "h": "563d1f5d0e26",
+      "t": "Superhuman の回答はそのプランとヘルプページに基づいていますが、実際に使用したことはありません。このページでは新しい Agent-Native Mail ウェブアプリを取り上げます。その Apps & Mods での掲載と公開された mod 画像を使用しました。確認できなかった内容は不明と記しています。不明な項目が評価を変える可能性がある間は、アプリの機能に評価を付けません。私たちは Agent-Native Mail を作っています。Thunderbird の回答は公開コードとリリース日に基づいています。画像については、架空のメールと予定で Linux 上の Thunderbird 153.9、その長期リリースを開きました。アカウントの接続や機能のテストはしていません。各アプリのユーザーからの評価の出典は、そのレポートに記載しています。ユーザーからの評価に評価を付けるには40件のレポートが必要です。互換性はここでは該当しません。3つのアプリすべてが同じメールボックスを開き、他のアプリが開くためのファイル形式を独自に持つものはありません。Superhuman で確認できなかったため、メールの検索とファイルの添付は機能表から外しました。"
+    },
+    "cmp:superhuman:row:accounts.note": {
+      "h": "e43ecb1dc696",
+      "t": "Thunderbird の Unified Folders モードは、アカウントを1つの一覧にまとめます。Superhuman と Agent-Native Mail については確認できていません。"
+    },
+    "cmp:superhuman:row:split.note": {
+      "h": "b1189f6c0d58",
+      "t": "Agent-Native Mail には、独自のタブを作る Add Split ボタンがあります。Thunderbird には自動グループはありません。保存された検索フォルダーとタグで、設定したグループにメールを分割します。"
+    },
+    "cmp:superhuman:row:keyboard.note": {
+      "h": "2b93e84fe90f",
+      "t": "Agent-Native Mail の掲載には、キーボードから受信トレイを処理できると書かれています。Thunderbird にはショートカットがあり、フィルター バーのボタンも含まれますが、キーボードだけでメールを片付けるようには作られていません。"
+    },
+    "cmp:superhuman:row:snooze.note": {
+      "h": "16fda9637f46",
+      "t": "Agent-Native Mail では確認できていません。Thunderbird ではメッセージのスヌーズは見つかりませんでした。アーカイブするか、未読のままにできます。"
+    },
+    "cmp:superhuman:row:send-later.note": {
+      "h": "37e3a8d7c7ac",
+      "t": "Agent-Native Mail では確認できていません。Thunderbird の Send Later は、今すぐ送信する代わりに、あとで送信するメッセージを保存します。組み込みアプリに時刻を選ぶオプションは見つかりませんでした。"
+    },
+    "cmp:superhuman:row:reminders.note": {
+      "h": "a07d49d8b385",
+      "t": "Agent-Native Mail では確認できていません。Thunderbird には、返信がなければリマインドするオプションは見つかりませんでした。リマインダーはカレンダーの予定と、作成中の添付忘れ向けです。"
+    },
+    "cmp:superhuman:row:auto-archive.note": {
+      "h": "325ba03c586b",
+      "t": "Agent-Native Mail では確認できていません。Thunderbird のフィルターは、届いた新しいメールをフォルダーに自動で振り分けられます。"
+    },
+    "cmp:superhuman:row:offline.note": {
+      "h": "f514f76d43e7",
+      "t": "Agent-Native Mail ではまだ試していません。Thunderbird はオフラインで起動でき、メールのコピーをコンピューターに保持します。"
+    },
+    "cmp:superhuman:row:snippets.note": {
+      "h": "9ce32b5fd165",
+      "t": "Agent-Native Mail では確認できていません。Thunderbird はメッセージをテンプレートとして保存し、そのテンプレートで返信できます。ただし、再利用できるのはメッセージ全体で、どの返信にも挿入できるスニペットではありません。"
+    },
+    "cmp:superhuman:row:block.note": {
+      "h": "6f9ad2530731",
+      "t": "Agent-Native Mail では確認できていません。Thunderbird はメーリングリスト向けに「登録解除」ボタンを表示します。送信者をブロックするには、独自のフィルター規則を作ります。"
+    },
+    "cmp:superhuman:row:summaries.note": {
+      "h": "b3a187ef5a9d",
+      "t": "Agent-Native Mail では確認できていません。Thunderbird には組み込みの文章要約は見つかりませんでした。Message Summary ペインは、選択したメッセージを一覧表示するだけです。"
+    },
+    "cmp:superhuman:row:ask.note": {
+      "h": "61c590abeb3f",
+      "t": "Superhuman には Business プランが必要です。Agent-Native Mail では確認できていません。Thunderbird には組み込みで、メールに関する質問に答える方法は見つかりませんでした。"
+    },
+    "cmp:superhuman:row:auto-drafts.note": {
+      "h": "6b1d52fde0bd",
+      "t": "Superhuman には Business プランが必要です。Agent-Native Mail ではまだ確認できていません。Thunderbird には、求める前に下書きされた組み込みの返信は見つかりませんでした。"
+    },
+    "cmp:superhuman:row:opens.note": {
+      "h": "d17c71672f60",
+      "t": "Agent-Native Mail にはこの設定があり、既定ではオフですが、まだ試していません。Thunderbird はすべてのメッセージで返信の受領確認を求められますが、それは相手のメールアプリが返送するかどうかによります。"
+    },
+    "cmp:superhuman:row:share.note": {
+      "h": "a3710da59e11",
+      "t": "Agent-Native Mail では確認できていません。Thunderbird はメッセージへのリンクをコピーできますが、ウェブページではなくメールアプリで開き、誰もコメントできません。"
+    },
+    "cmp:superhuman:row:gmail.note": {
+      "h": "78e7cd649e9a",
+      "t": "Mail ページには、Gmail アカウントを使い続けられると書かれています。Thunderbird は Gmail アカウントに接続し、「All Mail」フォルダーを表示します。"
+    },
+    "cmp:superhuman:row:m365.note": {
+      "h": "7f61741686d3",
+      "t": "Superhuman は Gmail と Microsoft 365 に対応しています。2026年12月23日に公開されていた Agent-Native Mail 版は Gmail にのみ接続します。Thunderbird では Microsoft 365 アカウントを設定できます。送信が機能するか確認できていないので、仕事で頼る前に確認してください。"
+    },
+    "cmp:superhuman:row:phone.note": {
+      "h": "1bf889eb9645",
+      "t": "Thunderbird には Android アプリがありますが、iPhone アプリはまだ開発中です。Superhuman と Agent-Native Mail の電話用アプリは確認できていません。"
+    },
+    "cmp:superhuman:row:desktop.note": {
+      "h": "22c99eb649ab",
+      "t": "Agent-Native Mail は単体ではなく、Agent-Native デスクトップアプリ内で開きます。Thunderbird は Windows、Mac、Linux 向けのデスクトップアプリです。"
+    },
+    "cmp:superhuman:fb[0].love": {
+      "h": "2c20957ad3dc",
+      "t": "**速度とショートカットです。** ある人は、反応の速いアプリで「すべてを」キーボードから行うことで、大きな違いが出ると言っています。"
+    },
+    "cmp:superhuman:fb[0].miss": {
+      "h": "0f3f8d429b6d",
+      "t": "**価格が正当化しやすくなればよいです。** ある人は、かかった費用のために使用をやめました。"
+    },
+    "cmp:superhuman:fb[0].q[0].text": {
+      "h": "646e61858812",
+      "t": "すべてをキーボードから行えて、反応がとても速いので、本当に大きな違いがあります。"
+    },
+    "cmp:superhuman:fb[0].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:superhuman:fb[0].q[1].text": {
+      "h": "172fb59e3597",
+      "t": "最後に価格が理由でやめました。"
+    },
+    "cmp:superhuman:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "3つのアプリすべてが同じメールボックスを開きます。ルール、署名、設定がどれだけ引き継がれるかはテストしていません。"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "t": "Agent-Native Desktop の Mail アプリについては、完全なリリース履歴を確認できませんでした。"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Features.s": {
+      "h": "417492ac68fd",
+      "t": "Agent-Native Mail について確認した19機能のうち、14機能を確認できませんでした。"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "t": "Agent-Native Mail の機能と開発を評価できなかったため、総合評価はありません。"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Performance.s": {
+      "h": "572649663593",
+      "t": "有料の Superhuman アカウントがないため、これらのアプリの計測はしていません。"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
+      "h": "26a9fce3cdf2",
+      "t": "Agent-Native Mail のユーザーからの評価を付けるために必要な、40件の一次情報の意見は確認できていません。"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "レポート数が不足しています"
+    },
+    "gr:alternatives/superhuman:Superhuman:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "3つのアプリすべてが同じメールボックスを開きます。ルール、署名、設定がどれだけ引き継がれるかはテストしていません。"
+    },
+    "gr:alternatives/superhuman:Superhuman:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/superhuman:Superhuman:Development.s": {
+      "h": "9a0fc1a73be1",
+      "t": "2026年4月と7月に日付付きの Mail 更新は見つかりましたが、デスクトップ版の1年分のリリースは確認できませんでした。"
+    },
+    "gr:alternatives/superhuman:Superhuman:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:alternatives/superhuman:Superhuman:Features.s": {
+      "h": "a6c52b7b1664",
+      "t": "いくつかの機能を確認できず、それが評価を変える可能性があります。"
+    },
+    "gr:alternatives/superhuman:Superhuman:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/superhuman:Superhuman:Overall.s": {
+      "h": "654db8e85ebe",
+      "t": "Superhuman の機能と開発を評価できなかったため、総合評価はありません。"
+    },
+    "gr:alternatives/superhuman:Superhuman:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/superhuman:Superhuman:Performance.s": {
+      "h": "572649663593",
+      "t": "有料の Superhuman アカウントがないため、これらのアプリの計測はしていません。"
+    },
+    "gr:alternatives/superhuman:Superhuman:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/superhuman:Thunderbird:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "3つのアプリすべてが同じメールボックスを開きます。ルール、署名、設定がどれだけ引き継がれるかはテストしていません。"
+    },
+    "gr:alternatives/superhuman:Thunderbird:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/superhuman:Thunderbird:Performance.s": {
+      "h": "54491238d82d",
+      "t": "有料の Superhuman アカウントがないため、Thunderbird と Superhuman の計測比較はしていません。"
+    },
+    "gr:alternatives/superhuman:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/superhuman:Thunderbird:User feedback.s": {
+      "h": "73700a6d5bf0",
+      "t": "Thunderbird のユーザーからの評価を付けるために必要な、40件の一次情報の意見は確認できていません。"
+    },
+    "gr:alternatives/superhuman:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "レポート数が不足しています"
+    }
+  }
+}

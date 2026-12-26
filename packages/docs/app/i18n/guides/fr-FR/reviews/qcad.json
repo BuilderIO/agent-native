@@ -1,0 +1,508 @@
+{
+  "units": {
+    "rev:qcad:title": {
+      "h": "287113129276",
+      "t": "Avis sur QCAD Community : peut-il remplacer AutoCAD ?"
+    },
+    "rev:qcad:desc": {
+      "h": "601036b7a2da",
+      "t": "QCAD Community est une application gratuite de dessin 2D pour les plans DXF et les PDF à l’échelle. Gardez AutoCAD si vos clients ont besoin de fichiers DWG ou de mises en page modifiables."
+    },
+    "rev:qcad:edition": {
+      "h": "d77e6fb7618e",
+      "t": "Testé en décembre 2026 · QCAD Community 27.1.0.0 sous Linux (Debian 13.7)"
+    },
+    "rev:qcad:v.intro": {
+      "h": "f1e0c4ee7a5e",
+      "t": "Vérifiez l’édition que vous utilisez avant de vous lancer dans un projet. Le téléchargement standard comprend une version d’essai limitée dans le temps de Professional. Les outils dont vous vous servez au début peuvent donc disparaître à la fin de l’essai. Cet avis porte sur Community sous Linux."
+    },
+    "rev:qcad:v.good[0]": {
+      "h": "a5fb853fda42",
+      "t": "**Dessinez à partir de mesures.** Saisissez directement les longueurs et les angles au lieu d’aligner chaque coin à l’œil."
+    },
+    "rev:qcad:v.good[1]": {
+      "h": "39261f9c189e",
+      "t": "**Gardez une cohérence entre les détails répétés.** Une seule modification d’un bloc met à jour toutes ses copies."
+    },
+    "rev:qcad:v.good[2]": {
+      "h": "7ac52987f4d0",
+      "t": "**Partagez un plan à une échelle précise.** Vous pouvez définir l’échelle d’une seule feuille PDF au lieu de réduire le dessin pour qu’il tienne sur la page."
+    },
+    "rev:qcad:v.bad[0]": {
+      "h": "00acc7c0c739",
+      "t": "**Le format DWG nécessite l’édition payante.** Notre version gratuite indiquait qu’elle ne trouvait pas d’importateur DWG. QCAD inclut la prise en charge du DWG dans Professional. Ouvrir un fichier client pendant l’essai peut donc vous donner une fausse impression."
+    },
+    "rev:qcad:v.bad[1]": {
+      "h": "8bf0aadb2ab1",
+      "t": "**Vérifiez les valeurs associées aux symboles avant de créer une liste de pièces.** Sur une plaque de clavier, les cinq attributs sont restés dans le DXF enregistré, mais ont perdu leur lien avec le bloc."
+    },
+    "rev:qcad:v.bad[2]": {
+      "h": "4be08e4478fc",
+      "t": "**Gardez les feuilles d’origine.** Les images du plan ont disparu des deux espaces papier après l’enregistrement et la réouverture du DXF. Les fenêtres de présentation nécessitent Professional."
+    },
+    "rev:qcad:choice": {
+      "h": "4ef850e4b64c",
+      "t": "Une alternative gratuite et open source à AutoCAD pour les dessins 2D en DXF"
+    },
+    "rev:qcad:reason": {
+      "h": "a4b73de8d06f",
+      "t": "QCAD Community convient aux travaux 2D que vous pouvez livrer sous forme de dessin DXF ou de PDF à l’échelle. Si un client a besoin d’un DWG modifiable ou d’un ensemble de feuilles liées, gardez AutoCAD pour ce travail."
+    },
+    "rev:qcad:win.alt": {
+      "h": "f0f7287d8f08",
+      "t": "Plan de la maison Garden House ouvert dans QCAD Community, avec le calque du vitrage sélectionné dans la liste des calques"
+    },
+    "rev:qcad:slides[0].alt": {
+      "h": "f0f7287d8f08",
+      "t": "Plan de la maison Garden House ouvert dans QCAD Community, avec le calque du vitrage sélectionné dans la liste des calques"
+    },
+    "rev:qcad:slides[0].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].alt": {
+      "h": "ceee1c461c78",
+      "t": "Une plaque de clavier dans QCAD Community, avec un bord orange au-dessus des ouvertures pour les interrupteurs"
+    },
+    "rev:qcad:headline": {
+      "h": "3f1e6e17e8d2",
+      "t": "Dans quelle mesure mes habitudes de travail avec AutoCAD sont-elles transférables ?"
+    },
+    "rev:qcad:body": {
+      "h": "5e655bf2d2cc",
+      "t": "**Masquez les calques pour dégager la vue ou verrouillez-les pour protéger les parties terminées du dessin.** L’éditeur de propriétés vous permet de vérifier les dimensions d’une ligne sélectionnée avant de réaliser la coupe suivante."
+    },
+    "rev:qcad:result": {
+      "h": "156c33301360",
+      "t": "**Les raccourcis AutoCAD ne fonctionnent pas toujours de la même façon.** TR lance une sélection rectangulaire au lieu de couper une ligne. Utilisez l’outil Couper pour la coupe, C2 pour un cercle et LP pour une ligne parallèle."
+    },
+    "rev:qcad:snag": {
+      "h": "bb1ef9e7f575",
+      "t": "Cliquez de nouveau sur le dessin si Ctrl+Z semble ne rien faire. Quand le curseur se trouvait dans la zone de commande, nos lignes ne bougeaient pas. En cliquant sur le dessin, nous avons pu les annuler."
+    },
+    "rev:qcad:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:qcad:tradeoff": {
+      "h": "97a2a1a006db",
+      "t": "**L’édition gratuite convient surtout à un seul dessin.** Vous pouvez couper des arêtes, hachurer un anneau et faire pivoter des copies autour d’un centre. QCAD réserve les références à d’autres dessins, les styles de cote nommés et les fenêtres de présentation à Professional. Si votre plan repose sur des fichiers liés, demandez une copie autonome. Beaucoup des fonctionnalités manquantes sont des outils AutoCAD pour le travail en 3D, les tableaux liés et les projets comportant de nombreuses feuilles. Pour un plan d’étage ou une pièce plate, examinez d’abord les calques, les blocs, les accrochages et le DXF."
+    },
+    "rev:qcad:takeaway": {
+      "h": "438240d60ad3",
+      "t": "**Nous utiliserions QCAD Community pour les dessins DXF autonomes et les PDF d’une seule feuille.** C’est un bon choix si vous saisissez des coordonnées, répétez les mêmes détails et gérez vous-même l’impression finale. Sa note en Fonctionnalités est basse, car nous la comparons aux outils professionnels d’AutoCAD, notamment la modélisation 3D et les jeux de feuilles. Si vous avez seulement besoin de dessins 2D simples, beaucoup de ces outils ne vous seront pas nécessaires.\n\n**Nous garderions AutoCAD pour les travaux qui doivent être renvoyés au format DWG.** Si vous comptez sur les attributs ou les mises en page, commencez par une copie et vérifiez ces détails dans l’application destinataire avant de vous lancer."
+    },
+    "rev:qcad:feedback": {
+      "h": "656820ae877a",
+      "t": "Nous avons compilé QCAD Community 27.1.0.0 à partir du code source sous Linux et apporté quelques petits changements pour notre configuration Qt. Nous avons utilisé un script pour préparer nos propres dessins de départ, puis effectué les modifications dans la fenêtre de QCAD. Sur l’image de notre plan d’étage, nous avons mis le vitrage en cyan pour le distinguer des murs. Nous avons essayé les calques, les blocs, les accrochages, les hachures, les copies circulaires, l’espace papier et l’échange de fichiers. Dans un PDF A3 à l’échelle 1:50, une portée de 13.6 m mesurait 272.1 mm, contre 272 mm attendus. Nous ne l’avons pas imprimé sur papier. Les autres capacités sont tirées de la liste des fonctionnalités et du code source public de QCAD, ainsi que de la documentation d’Autodesk.\n\nDans notre premier lot de 20 dessins, nous avons modifié une couleur ou un calque dans 18 DXF, puis rouvert les copies R15 dans QCAD. La modification était conservée dans tous les cas. Nous avons comparé les vues et utilisé un script pour vérifier les données des dessins. Un fichier a perdu les liens vers les attributs de bloc. Les deux DWG ont échoué deux fois.\n\nPour réussir le test de compatibilité, un dessin devait s’afficher correctement dans QCAD, puis dans AutoCAD avec uniquement notre modification. Les entrées inutilisées qu’une application ajoute ou supprime, comme un calque vide ou un type de ligne en trop, comptent comme des modifications. QCAD Community a ouvert 18 de nos 20 dessins publics, mais n’a pas pu ouvrir les deux DWG, et aucun des 20 dessins n’a passé le test. AutoCAD n’a pas pu ouvrir l’une des copies enregistrées par QCAD. Dans 12 cas, le dessin lui-même avait le même aspect dans les deux applications. QCAD Community a ajouté un onglet de page vide à 14 copies, dont ces 12, et des types de ligne inutilisés à 17 des 18 copies enregistrées. AutoCAD étant la référence pour son propre format, nous ne l’avons pas testé séparément. Il obtient la note maximale en Global.\n\nLa note en Fonctionnalités compare QCAD Community aux outils professionnels d’AutoCAD et accorde le même poids à chaque ligne. Cinq lignes obtiennent un demi-point, car QCAD vend ces fonctionnalités dans Professional : fichiers DWG, copies le long d’un chemin, styles de cote, fenêtres de présentation et dessins liés. Elles ne sont pas incluses dans Community. La note n’évalue pas la qualité de QCAD Community pour les dessins 2D simples. Les deux personnes citées à propos de QCAD n’ont pas précisé l’édition utilisée. Dernière mise à jour en décembre 2026."
+    },
+    "rev:qcad:perf": {
+      "h": "fd64d92ba47d",
+      "t": "Sous Linux, CADCraft a ouvert le dessin en 3.4 secondes et l’a ajusté à l’écran quatre fois en 1.6 seconde. LibreCAD a déplacé tous les éléments le plus rapidement, en 4.4 secondes, contre 7 secondes pour CADCraft et près de 2 minutes pour QCAD Community."
+    },
+    "rev:qcad:perfText.summary": {
+      "h": "fd64d92ba47d",
+      "t": "Sous Linux, CADCraft a ouvert le dessin en 3.4 secondes et l’a ajusté à l’écran quatre fois en 1.6 seconde. LibreCAD a déplacé tous les éléments le plus rapidement, en 4.4 secondes, contre 7 secondes pour CADCraft et près de 2 minutes pour QCAD Community."
+    },
+    "rev:qcad:perfText.scope": {
+      "h": "5fb123218d91",
+      "t": "Temps médians pour trois tâches dans un même dessin de 300,000 objets, trois essais chacune · 26 décembre 2026"
+    },
+    "rev:qcad:perfText.method": {
+      "h": "b8d3eaaeda2e",
+      "t": "Le 26 décembre 2026, nous avons effectué chaque tâche trois fois sur un ordinateur cloud Ubuntu 24.04 doté de 16 processeurs virtuels et d’une NVIDIA L4. Nous avons compilé LibreCAD 2.2.1.7 et QCAD Community 3.33.1 à partir du code public de leurs créateurs. Les deux utilisaient Qt 5.15.13. Nous avons utilisé le même fichier DXF de 28.8 MB, avec 300,000 objets répartis sur six calques. Pour mesurer l’ouverture, nous avons chronométré le délai jusqu’à l’affichage du dessin entier, y compris la commande Zoom Auto supplémentaire de LibreCAD. Pour ajuster le dessin à l’écran, nous avons additionné les délais de quatre ajustements depuis des vues rapprochées. Pour le déplacement, nous avons additionné les délais pour tout sélectionner, choisir Move, saisir les points de départ et d’arrivée, puis confirmer, y compris l’ouverture du menu de LibreCAD. Nous avons déplacé tous les éléments de 420 unités vers la droite et de 297 vers le haut. Nous avons arrêté le chronomètre au dernier changement visible après chaque commande. Nous avons lancé CADCraft 0.21.0 dans Chrome for Testing 159.0.8154.112 sur le même ordinateur Linux. QCAD et CADCraft affichaient le dessin entier à l’ouverture."
+    },
+    "rev:qcad:perfText.limits": {
+      "h": "26700de2da76",
+      "t": "Les trois essais ont été pris en compte. Cette mesure porte sur un grand dessin."
+    },
+    "rev:qcad:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "Méthode de chronométrage et résultats de chaque essai"
+    },
+    "rev:qcad:perfText.short[cf892898046e]": {
+      "h": "2ae0db4c2931",
+      "t": "Ouvrir le dessin"
+    },
+    "rev:qcad:perfText.short[213e31f31244]": {
+      "h": "1bd1afb26bd3",
+      "t": "Ajuster le dessin à l’écran quatre fois"
+    },
+    "rev:qcad:perfText.short[05c15222c29f]": {
+      "h": "1ce303a3b27f",
+      "t": "Déplacer tous les éléments"
+    },
+    "rev:qcad:compat.heading": {
+      "h": "badbf9f61a15",
+      "t": "Puis-je renvoyer un dessin modifié dans AutoCAD ?"
+    },
+    "rev:qcad:compat.body": {
+      "h": "10f1f2856bbd",
+      "t": "**Envoyez le DXF modifié avec un PDF de chaque feuille.** Avant de vous lancer dans un projet complet, demandez au destinataire de vérifier les mises en page, d’examiner les attributs d’un bloc et de modifier un objet dans AutoCAD."
+    },
+    "rev:qcad:compat.evidence": {
+      "h": "b45e4afd314f",
+      "t": "Comparer les formats de fichier des deux éditions de QCAD"
+    },
+    "rev:qcad:compat.table.rowLabel": {
+      "h": "166cdf6620cd",
+      "t": "Aller-retour avec AutoCAD (18 DXF, 2 DWG)"
+    },
+    "rev:qcad:compat.table.takeaway": {
+      "h": "4f0e12a2344e",
+      "t": "Mettez-vous d’accord avec le destinataire sur le format DXF 2000 avant de renvoyer les dessins."
+    },
+    "rev:qcad:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Résultat"
+    },
+    "rev:qcad:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi s’attendre"
+    },
+    "rev:qcad:compat.table.row[0].c[0]": {
+      "h": "55193326e080",
+      "t": "Pas d’importateur dans l’édition gratuite"
+    },
+    "rev:qcad:compat.table.row[0].c[1]": {
+      "h": "df6c81e4c093",
+      "t": "Demandez une copie DXF. Aucun des DWG R14 ne s’est ouvert dans Community, même lors d’une deuxième tentative. QCAD indique que la prise en charge du DWG est réservée à Professional."
+    },
+    "rev:qcad:compat.table.row[1].c[0]": {
+      "h": "f53197346051",
+      "t": "Certains s’ouvrent"
+    },
+    "rev:qcad:compat.table.row[1].c[1]": {
+      "h": "56c6712d782e",
+      "t": "Notre version gratuite a ouvert certains dessins enregistrés au format DXF 2018. La commande Enregistrer sous ne proposait que le format DXF 2000 (R15) : vérifiez donc que le destinataire peut accepter cette version au retour."
+    },
+    "rev:qcad:compat.table.row[2].c[0]": {
+      "h": "734233f14d7d",
+      "t": "0 copie identique sur 20"
+    },
+    "rev:qcad:compat.table.row[2].c[1]": {
+      "h": "4ba1664461ca",
+      "t": "QCAD a ouvert 18 des 20 dessins publics. Les deux autres étaient des DWG. Dans 12 cas, le dessin lui-même avait le même aspect dans les deux applications. AutoCAD n’a pas pu ouvrir l’une des copies enregistrées par QCAD. QCAD a ajouté un onglet de page vide à 14 copies et des types de ligne inutilisés à 17."
+    },
+    "rev:qcad:story:keyboard-drafting.heading": {
+      "h": "aa7a89ae809d",
+      "t": "Quelle est la précision du dessin au clavier ?"
+    },
+    "rev:qcad:story:keyboard-drafting.body": {
+      "h": "651471646ace",
+      "t": "Pour les segments droits, vous pouvez placer chaque coin avec précision en saisissant des coordonnées, des longueurs et des angles. Revenir à la souris demande plus d’attention. Attendez l’apparition du repère d’intersection avant d’ajouter une cote, sinon vous risquez de mesurer les mauvais points."
+    },
+    "rev:qcad:story:keyboard-drafting.img[0].alt": {
+      "h": "037f87deb4d7",
+      "t": "Dans QCAD, une arête courte comporte des poignées rouges et bleues, avec l’historique des commandes sous la plaque"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:qcad:story:keyboard-drafting.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:story:repeated-holes.heading": {
+      "h": "fdff40643337",
+      "t": "Peut-on modifier une pièce répétée partout en une seule fois ?"
+    },
+    "rev:qcad:story:repeated-holes.body": {
+      "h": "cee1ba104bed",
+      "t": "**Modifiez le bloc une seule fois et toutes les copies sont mises à jour.** Vous gagnez du temps si la forme d’une pièce change. Si l’espacement change aussi, vous devrez refaire le motif circulaire, car chaque copie a sa propre position."
+    },
+    "rev:qcad:story:repeated-holes.img[0].alt": {
+      "h": "15e753a95607",
+      "t": "Dans QCAD, huit trous entourent l’alésage. Le trou en haut à droite est sélectionné et l’éditeur de propriétés indique une rotation de 315°"
+    },
+    "rev:qcad:story:repeated-holes.img[1].alt": {
+      "h": "b7a43c22fef1",
+      "t": "Deux inserts de bibliothèque sur une plaque arrière dans QCAD, l’un sélectionné en jaune"
+    },
+    "rev:qcad:story:repeated-holes.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:repeated-holes.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:qcad:story:repeated-holes.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:story:scaled-sheets.heading": {
+      "h": "c0ef1a7ee537",
+      "t": "Peut-on se fier à un PDF pour un dessin à l’échelle ?"
+    },
+    "rev:qcad:story:scaled-sheets.body": {
+      "h": "a28a91336370",
+      "t": "QCAD a conservé une échelle précise dans un PDF d’une seule feuille, mais une échelle fixe peut faire dépasser le dessin des marges imprimables. Vérifiez le cadre avant de l’envoyer à l’impression."
+    },
+    "rev:qcad:story:scaled-sheets.img[0].alt": {
+      "h": "7650d8ca33c2",
+      "t": "QCAD affiche le plan de la maison Garden House en noir sur une feuille A3 indiquant 1:50"
+    },
+    "rev:qcad:story:scaled-sheets.img[1].alt": {
+      "h": "6b721dde41d5",
+      "t": "Une image PNG de Garden House placée dans l’espace papier de QCAD avant l’enregistrement du dessin"
+    },
+    "rev:qcad:story:scaled-sheets.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:scaled-sheets.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:qcad:story:scaled-sheets.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:qa[0][0]": {
+      "h": "350ee0ff09bc",
+      "t": "QCAD Community est-il limité dans le temps ?"
+    },
+    "rev:qcad:qa[0][1]": {
+      "h": "bb3642755d9a",
+      "t": "**La limite de durée concerne l’essai de Professional.** QCAD indique que le téléchargement habituel comprend cet essai. Community est l’édition gratuite. Vérifiez quelle édition est lancée avant de décider qu’un outil est inclus."
+    },
+    "rev:qcad:qa[0][2]": {
+      "h": "354222fc98bc",
+      "t": "Téléchargements de QCAD et conditions d’essai"
+    },
+    "rev:qcad:qa[1][0]": {
+      "h": "2a22feea8b43",
+      "t": "Quelle version de DXF dois-je demander à un client ?"
+    },
+    "rev:qcad:qa[1][1]": {
+      "h": "4ac0066d7dbc",
+      "t": "**Demandez un DXF 2000, également appelé R15.** Nous pouvions lire certains DXF plus récents, mais R15 était le seul format dans lequel nous pouvions enregistrer. Vérifiez que le client peut le recevoir à nouveau."
+    },
+    "rev:qcad:qa[1][2]": {
+      "h": "081d2009ca0c",
+      "t": "Liste des formats de QCAD"
+    },
+    "rev:qcad:qa[2][0]": {
+      "h": "5cf11ad3398a",
+      "t": "Les cotes suivront-elles une pièce étirée ?"
+    },
+    "rev:qcad:qa[2][1]": {
+      "h": "8491725bb478",
+      "t": "**Sélectionnez les points de cote lorsque vous étirez une pièce.** Les deux mesures ont été mises à jour lorsque nous avons inclus ces points. Nous n’avons pas vérifié si elles suivaient la modification toutes seules."
+    },
+    "rev:qcad:qa[2][2]": {
+      "h": "2deb46f0973a",
+      "t": "Outils de dessin de QCAD"
+    },
+    "rev:qcad:qa[3][0]": {
+      "h": "2539eb7c535f",
+      "t": "Puis-je utiliser mes propres symboles ?"
+    },
+    "rev:qcad:qa[3][1]": {
+      "h": "646241e98925",
+      "t": "**Oui.** Fichier, Importer en tant que bloc permet d’importer un DXF, puis de placer des copies en saisissant leurs centres."
+    },
+    "rev:qcad:qa[3][2]": {
+      "h": "ffd9d6322466",
+      "t": "Outils de bloc de QCAD"
+    },
+    "rev:qcad:qa[4][0]": {
+      "h": "4fc3d0aa25c2",
+      "t": "Puis-je récupérer un dessin après un plantage ?"
+    },
+    "rev:qcad:qa[4][1]": {
+      "h": "f571748269d2",
+      "t": "**Essayez de rouvrir le dessin d’origine.** Avec l’enregistrement automatique réglé sur une minute, l’invite de récupération restaure les éléments insérés non enregistrés après la fermeture forcée de QCAD. Vous pouvez ensuite enregistrer une nouvelle copie."
+    },
+    "rev:qcad:qa[4][2]": {
+      "h": "34f4533103af",
+      "t": "Site du projet QCAD"
+    },
+    "rev:qcad:rep:fb[0].love": {
+      "h": "3813888f4ad1",
+      "t": "Un utilisateur d’AutoCAD apprécie particulièrement **le dessin au clavier**."
+    },
+    "rev:qcad:rep:fb[0].miss": {
+      "h": "31cdc1e6854b",
+      "t": "Un autre s’est senti dépassé après deux jours de tutoriels."
+    },
+    "rev:qcad:rep:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "J’aime beaucoup l’intégration du clavier et de la ligne de commande d’AutoCAD, qui rend le flux de travail efficace et « tactile »."
+    },
+    "rev:qcad:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:qcad:rep:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "J’ai essayé d’apprendre les bases d’AutoCAD, mais après 2 jours de tutoriels, je me sentais toujours dépassé."
+    },
+    "rev:qcad:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:qcad:rep:fb[1].love": {
+      "h": "772b1e89842b",
+      "t": "Un utilisateur de QCAD apprécie **tout ce qu’on peut faire en tapant**. Un autre a trouvé le logiciel facile à utiliser. Aucun des deux n’a précisé l’édition."
+    },
+    "rev:qcad:rep:fb[1].miss": {
+      "h": "8101270f7255",
+      "t": "Le même utilisateur qui appréciait le prix regrettait l’absence de **modélisation 3D**."
+    },
+    "rev:qcad:rep:fb[1].q[0].text": {
+      "h": "eb76f137959c",
+      "t": "Ce que j’aime dans qcad, c’est qu’on peut tout faire au clavier."
+    },
+    "rev:qcad:rep:fb[1].q[0].source": {
+      "h": "49e6fb17d556",
+      "t": "Hacker News, 2024, édition non précisée"
+    },
+    "rev:qcad:rep:fb[1].q[1].text": {
+      "h": "bbd14624b531",
+      "t": "Mais qcad est très facile à utiliser, fonctionne sous Linux et est abordable. Malheureusement, pas de 3D"
+    },
+    "rev:qcad:rep:fb[1].q[1].source": {
+      "h": "c4779eb3fce1",
+      "t": "Hacker News, 2026, édition non précisée"
+    },
+    "rev:qcad:note:dwg-files": {
+      "h": "df6c81e4c093",
+      "t": "Demandez une copie DXF. Aucun des fichiers DWG R14 ne s’est ouvert dans Community, même lors d’une deuxième tentative. QCAD indique que la prise en charge des fichiers DWG est incluse dans Professional."
+    },
+    "rev:qcad:note:hatches": {
+      "h": "601c8478576c",
+      "t": "Sélectionnez les deux cercles pour hachurer un anneau sans remplir le trou. Le remplissage automatique des contours complexes nécessite Professional."
+    },
+    "rev:qcad:note:formatted-notes": {
+      "h": "bd97b188ffed",
+      "t": "Vous pouvez modifier la police, la hauteur et l’interligne, mais l’éditeur de texte ne propose ni tabulations, ni retraits, ni colonnes."
+    },
+    "rev:qcad:note:linked-tables": {
+      "h": "c7f08c51246d",
+      "t": "QCAD Community peut créer un dessin à partir d’un fichier CSV, mais ne conserve pas de tableau lié au fichier."
+    },
+    "rev:qcad:note:plot-styles": {
+      "h": "e217feefd8a1",
+      "t": "Vous pouvez exporter un PDF monochrome, mais QCAD Community ne peut pas charger les styles de tracé CTB ou STB d’AutoCAD."
+    },
+    "rev:qcad:note:path-arrays": {
+      "h": "1c54189eb99c",
+      "t": "QCAD Community peut répéter un bloc en rangées et en colonnes. Pour placer des copies le long d’un tracé, il faut QCAD Professional."
+    },
+    "rev:qcad:note:reusable-blocks": {
+      "h": "a5def6ce99a6",
+      "t": "La modification du bloc partagé a mis à jour les huit trous du motif circulaire. La modification était toujours présente après la réouverture. QCAD réserve les attributs de bloc à Professional."
+    },
+    "rev:qcad:note:object-snaps": {
+      "h": "dd0d68c65a6e",
+      "t": "Vous pouvez utiliser l’accrochage aux intersections en 2D. QCAD propose aussi l’accrochage aux extrémités, aux milieux et aux centres."
+    },
+    "rev:qcad:note:sheet-set-manager": {
+      "h": "79737f73f3dc",
+      "t": "QCAD Community ne propose aucun outil pour organiser des feuilles sur plusieurs dessins."
+    },
+    "rev:qcad:note:trace-overlays": {
+      "h": "1921b661bd4e",
+      "t": "QCAD Community ne propose pas de calque distinct pour les annotations de révision."
+    },
+    "rev:qcad:note:drawing-packages": {
+      "h": "eff560f26f60",
+      "t": "QCAD Community ne propose aucune commande pour réunir un dessin et ses fichiers liés dans un même paquet."
+    },
+    "rev:qcad:note:3d-modeling": {
+      "h": "7e20836fb564",
+      "t": "QCAD Community est une application de dessin 2D."
+    },
+    "rev:qcad:note:layer-controls": {
+      "h": "9255228add3e",
+      "t": "Masquez des calques pour simplifier la vue ou verrouillez-les pour éviter les modifications accidentelles. QCAD propose aussi une option permettant d’afficher uniquement le calque actif."
+    },
+    "rev:qcad:note:dimension-styles": {
+      "h": "a237614173bf",
+      "t": "QCAD indique que les styles de cote nommés sont une fonctionnalité de Professional."
+    },
+    "rev:qcad:note:geometric-constraints": {
+      "h": "df6092960e9d",
+      "t": "QCAD Community peut tracer une ligne parallèle, mais ne maintient pas le parallélisme lorsque vous faites pivoter l’une des lignes."
+    },
+    "rev:qcad:note:sheet-layouts": {
+      "h": "4c49c2f68276",
+      "t": "QCAD réserve les fenêtres de présentation à Professional. Les deux espaces papier que nous avons remplis se sont rouverts vides."
+    },
+    "rev:qcad:note:linked-drawings": {
+      "h": "07aa5c9aac14",
+      "t": "QCAD indique que les références externes de dessin sont une fonctionnalité de Professional."
+    },
+    "rev:qcad:note:dxf-files": {
+      "h": "c1f40d8325ac",
+      "t": "Notre version gratuite a ouvert certains DXF plus récents, dont DXF 2018. L’option Enregistrer sous ne proposait que DXF 2000 (R15)."
+    },
+    "rev:qcad:note:grid-and-circle-copies": {
+      "h": "c04692fa9427",
+      "t": "QCAD Community peut créer les deux types de motifs, mais ne permet pas de modifier ensuite le nombre et l’espacement d’un motif circulaire, car les copies sont des objets distincts. Vous pouvez modifier les rangées, les colonnes et l’espacement d’un bloc répété dans une grille."
+    },
+    "rev:qcad:note:drawing-comparison": {
+      "h": "9fc8aa0d9bfe",
+      "t": "QCAD Community peut fusionner des dessins en ligne de commande, mais ne propose aucun outil pour mettre en évidence les différences."
+    },
+    "orig:autocad:plans": {
+      "h": "a86823428aaa",
+      "t": "Autodesk affiche AutoCAD à $2,095 par an ou $260 par mois pour une licence individuelle aux États-Unis, avec un essai de 15 jours. Vérifié en décembre 2026."
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "Voir les alternatives gratuites à AutoCAD"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "Plan d’étage de bureau dans AutoCAD pour Mac, avec des rangées de bureaux, des chaises vertes sélectionnées et une palette de formes répétées"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "ed32492c5f41",
+      "t": "CADCraft a été plus rapide qu’AutoCAD pour les quatre tâches mesurées sur un grand dessin de 300,000 lignes et formes. La différence la plus notable concerne le déplacement du dessin entier : environ deux secondes dans CADCraft, contre environ onze dans AutoCAD. Le zoom arrière et la création d’un PDF ont pris environ une seconde de plus chacun dans AutoCAD, et l’ouverture du fichier a pris environ une seconde dans les deux applications."
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "t": "Temps médians pour quatre tâches dans un même dessin de 300,000 objets, trois essais chacune · 25 décembre 2026"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "t": "Nous avons chronométré les deux applications sur le même MacBook Pro (M5 Pro, 48 GB de mémoire, macOS 27.2) le 25 décembre 2026 : AutoCAD 2027 (26.0.119.246, version d’essai) et CADCraft 0.21.0 dans une version de test de Chrome avec un profil vierge. Le dessin est un fichier DXF de 28.8 MB contenant 300,000 lignes, cercles, arcs et cadres fermés sur six calques, créé avec notre propre script. Chaque application a effectué chaque tâche trois fois, et nous avons retenu le temps du milieu. Le chronomètre s’arrête quand l’image ne change plus ou que le fichier est terminé. Chaque application reçoit un dixième de seconde par tâche sans pénalité, et une tâche ne compte que si au moins une application a eu besoin d’une seconde ou plus. Une personne a vérifié les images sans voir les temps et confirmé le moment où le chronomètre s’arrêtait. Pour l’ouverture, le chronométrage commence quand on clique sur Open dans la fenêtre de fichier et s’arrête quand le dessin entier a fini de s’afficher. Pour le zoom arrière, il commence au clic sur la commande d’affichage de tout le dessin et s’arrête quand l’image a fini de changer. Pour le déplacement, nous additionnons les délais après chaque saisie : tout sélectionner, choisir Move, cliquer sur un point de départ, puis sur le point cible. Le PDF montre le dessin déplacé. Son temps est mesuré du dernier clic ou de la touche Return jusqu’à l’écriture complète du fichier. Nous avons aussi enregistré le dessin déplacé au format DXF. Les deux applications ont pris bien moins d’une seconde, donc cette tâche ne compte pas."
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "t": "La longue attente d’AutoCAD lors du déplacement survient après le clic sur le point de départ : environ neuf de ses onze secondes. La sélection de tous les éléments a pris environ une demi-seconde dans AutoCAD et une seconde dans CADCraft. Nous ne savons pas pourquoi le point de départ prend autant de temps. Nous avons choisi Déplacer dans le menu d’AutoCAD, car le bouton de la barre d’outils affichait une infobulle sur le dessin lors de notre premier essai. L’ouverture de ce menu a pris moins d’un millième de seconde, et la note d’AutoCAD reste la même sans ce temps. Quand vous dézoomez, AutoCAD glisse jusqu’à la nouvelle vue, ce qui représente la majeure partie de ses 1.2 secondes. CADCraft y passe directement en une étape. Nous avons laissé ce réglage tel que nous l’avons trouvé. Même sans compter le temps du glissement, AutoCAD obtiendrait toujours un D. CADCraft n’a pas affiché le dessin entier juste après son ouverture. Il a fallu un clic de plus pour l’ajuster à l’écran, et ce clic est comptabilisé. AutoCAD a affiché le dessin entier d’emblée. CADCraft a continué à fonctionner entre les étapes du déplacement lors du round 2, pendant 1.9 secondes. Inclure ces 1.9 secondes dans le round 2 ne changerait ni la médiane ni les deux notes. Un autre programme a supprimé des fichiers sur ce Mac jusqu’à 30 secondes avant le round 2 de CADCraft. Le chargement des autres programmes est resté dans notre limite, donc le round est comptabilisé. Nos propres vérifications ont tourné pendant une partie de l’ouverture dans les deux applications, environ 8% du temps dans AutoCAD et 5% dans CADCraft. Une fois ce temps retiré, les notes restent les mêmes. Aucun round n’a été écarté et aucune des deux applications n’a planté lors d’un round comptabilisé. Les lettres comparent uniquement ces deux applications. Lors des trois rounds d’AutoCAD, le test de zoom a commencé avec un zoom sur la partie du dessin située juste au-dessus de celle que nous avions prévue. Nous n’avons pas mesuré si cela change le temps. La liste des fenêtres n’a été enregistrée qu’au début du test de chaque round, et non pendant toute sa durée."
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Méthode de chronométrage et résultats de chaque essai"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "Ouvrir un dessin de 300,000 objets"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "Une nouvelle mesure signifie-t-elle que la pièce tient toujours ?"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "t": "**Vérifiez le contour ainsi que le nombre.** Notre premier étirement dans LibreCAD a laissé l’ancienne mesure en place. Le suivant a changé 37 en 47, mais les bords verticaux étaient désormais inclinés. Lors de la sélection des éléments à étirer, incluez les points qui définissent la cote."
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "La section à droite dans LibreCAD présente une marche verticale et une cote de 37"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "La section dans LibreCAD affiche maintenant 47, avec des côtés inclinés là où la marche formait auparavant un angle droit"
+    }
+  }
+}

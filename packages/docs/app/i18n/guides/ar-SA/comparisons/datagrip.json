@@ -1,0 +1,920 @@
+{
+  "units": {
+    "alt:datagrip:lead": {
+      "h": "a9c094fa8478",
+      "t": "**DataGrip** مجاني للاستخدام غير التجاري، لكن الاشتراك يتراكم إذا كنت تحتاجه فقط لاستعلامات عرضية في العمل. هل يستطيع **DBeaver Community** أو **DbGate Community** أن يحل محله عندما تحتاج إلى تغيير جدول أو فك تشابك استعلام؟"
+    },
+    "alt:datagrip:overview": {
+      "h": "f8c7ee618871",
+      "t": "**كلا البديلين مجانيان للاستخدام في العمل المدفوع.** يغطي DBeaver معظم أنواع قواعد البيانات، ويمكنك التحقق من SQL خلف تعديل قبل حفظه. يضم DbGate MongoDB مجانًا ويكتب الانضمام المطابق من روابط جداولك. يحتاج DataGrip نفسه إلى اشتراك للعمل المدفوع، وميزته حول تغيير المخطط: يدرج الاستعلامات التي تتأثر بإعادة التسمية ويكتب النص البرمجي الذي يجلب مخططين إلى التوافق."
+    },
+    "alt:datagrip:orig.intro": {
+      "h": "172a34f1b3ce",
+      "t": "DataGrip هو محرر SQL من JetBrains، مجاني للاستخدام غير التجاري ومتاح باشتراك للعمل المدفوع."
+    },
+    "alt:datagrip:orig.slides[0].alt": {
+      "h": "e69f03441dfc",
+      "t": "يعرض DataGrip استعلامًا يرتب مسارات الطيران حسب الإيرادات، مع النتائج في الأسفل."
+    },
+    "alt:datagrip:orig.slides[1].alt": {
+      "h": "988bedd08304",
+      "t": "يقترح DataGrip أربعة أعمدة مطابقة أثناء كتابة شرط."
+    },
+    "alt:datagrip:orig.slides[2].alt": {
+      "h": "0915f242cc9a",
+      "t": "تم تغيير حالة رحلة إلى Delayed وتم تمييزها في محرر جداول DataGrip."
+    },
+    "alt:datagrip:orig.slides[3].alt": {
+      "h": "8948693df838",
+      "t": "جداول قاعدة بيانات طيران والروابط بينها، مرسومة بواسطة DataGrip."
+    },
+    "alt:datagrip:orig.slides[4].alt": {
+      "h": "d324fe5ba657",
+      "t": "خطة استعلام معروضة في صورة شجرة مع التكاليف في DataGrip."
+    },
+    "alt:datagrip:orig.rev.intro": {
+      "h": "01d77ae5ebaa",
+      "t": "**DataGrip هو الأقوى بين الثلاثة للأشخاص الذين يكتبون SQL طوال اليوم، وهو أكثر من اللازم لعملية بحث عرضية.**"
+    },
+    "alt:datagrip:orig.rev.good[0]": {
+      "h": "f4f78cea8957",
+      "t": "**يقترح الأعمدة أثناء الكتابة.** ابدأ شرطًا وسيقوم DataGrip بتقديم أسماء مطابقة من جداولك. تقول JetBrains إنه يستطيع أيضًا ملء انضمام عندما يربط مفتاح خارجي بين الجداول."
+    },
+    "alt:datagrip:orig.rev.good[1]": {
+      "h": "aeab4aa06fa4",
+      "t": "**يمكنك التحقق من إعادة تسمية قبل إجرائها.** يوضح دليل JetBrains كيفية مراجعة الأماكن التي تستخدم اسم عمود وترك مراجع فردية وحدها."
+    },
+    "alt:datagrip:orig.rev.good[2]": {
+      "h": "d2bbf1509903",
+      "t": "**يساعدك على جلب قاعدتي بيانات إلى التوافق.** توضح JetBrains كيفية مقارنة مخططين وتوليد نص برمجي لجلبهما إلى التوافق ومقارنة الصفوف في جدولين."
+    },
+    "alt:datagrip:orig.rev.bad[0]": {
+      "h": "be46c608df1c",
+      "t": "**قد يبدو ثقيلًا لعملية بحث سريعة.** يقارن أحد المستخدمين بدء تشغيل DataGrip بتدوير سيارة قديمة. يلوم آخر الأعطال على مشاكل الذاكرة."
+    },
+    "alt:datagrip:orig.rev.bad[1]": {
+      "h": "ba531835e2dc",
+      "t": "**العمل المدفوع يحتاج إلى اشتراك.** يدفع الفرد $109 للسنة الأولى. DBeaver Community مجاني للعمل نفسه."
+    },
+    "alt:datagrip:orig.rev.bad[2]": {
+      "h": "b9d70d6409f5",
+      "t": "**يختلف الدعم حسب قاعدة البيانات.** تدرج JetBrains كلًا من Firebird وTeradata ضمن الدعم الأساسي. تحقق من مساعدة SQL التي تعتمد عليها قبل نقل أي منهما إلى DataGrip."
+    },
+    "alt:datagrip:orig.rev.q[0].text": {
+      "h": "29c2c6b51325",
+      "t": "لقد استخدمت العديد من واجهات SQL الرسومية وDataGrip أفضل منها جميعًا في كل جانب."
+    },
+    "alt:datagrip:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:datagrip:orig.rev.q[1].text": {
+      "h": "113347075695",
+      "t": "100%… في أي مشروع جديد أشارك فيه أستخدم DataGrip لبناء تصور يوضح نموذج البيانات بسرعة"
+    },
+    "alt:datagrip:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:datagrip:orig.rev.q[2].text": {
+      "h": "7ca20947c3fd",
+      "t": "ما زلت أحب DataGrip كثيرًا، لكنه آخر بيئات التطوير المتكاملة الخاصة بهم التي أستخدمها، بعد أن كنت متحمسًا لـ WebStorm وIntelliJ لعشر سنوات."
+    },
+    "alt:datagrip:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:datagrip:orig.rev.q[3].text": {
+      "h": "db2d0973ea3a",
+      "t": "…لقد شعرت دائمًا أنه مبالغة كبيرة بالنسبة لي (وهو تطبيق ثقيل)."
+    },
+    "alt:datagrip:orig.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:datagrip:orig.rev.q[4].text": {
+      "h": "ee92e5d73a7b",
+      "t": "كان الوحيد الذي ما زلت أستخدمه هو datagrip، لكنه خلال الأشهر الأخيرة أصبح بطيئًا بشكل لا يطاق وبدأ يتعطل بسبب الذاكرة."
+    },
+    "alt:datagrip:orig.rev.q[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:datagrip:orig.rev.link": {
+      "h": "40a3ecac79f2",
+      "t": "زيارة DataGrip"
+    },
+    "alt:datagrip:orig.rev.qa[0].q": {
+      "h": "6958212fd97a",
+      "t": "هل DataGrip المجاني هو التطبيق الكامل؟"
+    },
+    "alt:datagrip:orig.rev.qa[0].a": {
+      "h": "874ced008872",
+      "t": "**نعم، للاستخدام غير التجاري.** تقدم JetBrains ترخيصًا مجانيًا للتعلم والمشاريع الشخصية يشمل المحرر الكامل. يتطلب إحصائيات استخدام مجهولة، ولا يتيح لك إلا الترخيص المدفوع إيقافها، والعمل التجاري يحتاج إلى ترخيص مدفوع."
+    },
+    "alt:datagrip:orig.rev.qa[0].sources[0]": {
+      "h": "2517ead22635",
+      "t": "إجابات JetBrains حول التراخيص"
+    },
+    "alt:datagrip:orig.rev.qa[0].sources[1]": {
+      "h": "5fbfc6d8fa5a",
+      "t": "JetBrains حول DataGrip المجاني"
+    },
+    "alt:datagrip:orig.rev.qa[1].q": {
+      "h": "b62a2fef8b51",
+      "t": "ما مدى حماية DataGrip للبيانات المباشرة؟"
+    },
+    "alt:datagrip:orig.rev.qa[1].a": {
+      "h": "d82a322e1373",
+      "t": "**بشكل معقول، لكن لا تعتمد على التطبيق وحده.** تنتظر التعديلات في الجدول حتى تقدمها. توثق JetBrains أيضًا إعدادًا للقراءة فقط، لكنها تحذر من أن بعض قواعد البيانات قد تقبل التغييرات عبر SQL، لذا بالنسبة إلى اتصال تستخدمه فقط للبحث، تحقق أيضًا من أذونات حساب قاعدة البيانات."
+    },
+    "alt:datagrip:orig.rev.qa[1].sources[0]": {
+      "h": "7ddff3e07b7c",
+      "t": "DataGrip حول حفظ التغييرات"
+    },
+    "alt:datagrip:app:dbeaver.intro": {
+      "h": "5d7c59665283",
+      "t": "DBeaver Community هو تطبيق قواعد بيانات مفتوح المصدر يمكنك استخدامه في العمل مجانًا."
+    },
+    "alt:datagrip:app:dbeaver.slides[0].alt": {
+      "h": "2f3552a6d774",
+      "t": "استعلام إيرادات الطيران نفسه ونتائجه في DBeaver."
+    },
+    "alt:datagrip:app:dbeaver.slides[1].alt": {
+      "h": "9fcdf009850a",
+      "t": "قاعدة بيانات الطيران مرسومة كمخطط في DBeaver."
+    },
+    "alt:datagrip:app:dbeaver.slides[2].alt": {
+      "h": "7fef52dee7ce",
+      "t": "حالة رحلة تم تغييرها ومميزة في محرر جداول DBeaver."
+    },
+    "alt:datagrip:app:dbeaver.slides[3].alt": {
+      "h": "b2f6be2e463d",
+      "t": "نافذة في DBeaver تعرض SQL لتغيير قيد الانتظار."
+    },
+    "alt:datagrip:app:dbeaver.slides[4].alt": {
+      "h": "92b9c0aebd29",
+      "t": "خطة استعلام معروضة في صورة شجرة مع التكاليف في DBeaver."
+    },
+    "alt:datagrip:app:dbeaver.rev.intro": {
+      "h": "28ea92fd8b81",
+      "t": "**DBeaver Community هو الخيار المجاني الأوسع هنا إذا عملت مع أنواع عديدة من قواعد البيانات، طالما يمكنك تحمل نافذة مزدحمة.**"
+    },
+    "alt:datagrip:app:dbeaver.rev.good[0]": {
+      "h": "cb02719a8d03",
+      "t": "**يمكنك العمل عبر ملفات بـ SQL.** يصف أحد مستخدمي DBeaver الاتصال بـ DuckDB لربط ملفات CSV وExcel كما لو كانت جداول."
+    },
+    "alt:datagrip:app:dbeaver.rev.good[1]": {
+      "h": "d5c095960e7e",
+      "t": "**يساعدك المخطط في العثور على الجداول المناسبة.** تتبع الروابط من الحجوزات إلى التذاكر قبل كتابة انضمام. يمكنك رؤية الأعمدة التي تربط بينها."
+    },
+    "alt:datagrip:app:dbeaver.rev.good[2]": {
+      "h": "381e98d7819b",
+      "t": "**يمكنك التحقق بالضبط مما ستغيره.** حرر خلية وعاين SQL قبل الحفظ. تحقق من بند WHERE لمعرفة الصف الذي سيحدثه DBeaver."
+    },
+    "alt:datagrip:app:dbeaver.rev.bad[0]": {
+      "h": "00d2e5fda8d4",
+      "t": "**تصبح النافذة مزدحمة.** تحيط أشرطة الأدوات بالمحرر والنتائج. إذا أردت فقط قائمة جداول، جرب العرض البسيط، المشروح في الأسئلة في الأسفل."
+    },
+    "alt:datagrip:app:dbeaver.rev.bad[1]": {
+      "h": "3b3849700412",
+      "t": "**تتوقف المقارنات المجانية عند البنية.** يستطيع Community سرد الاختلافات بين المخططات. مقارنة صفوف جدولين كاملين تتطلب Enterprise أو Ultimate."
+    },
+    "alt:datagrip:app:dbeaver.rev.bad[2]": {
+      "h": "80d39491d224",
+      "t": "**تترك إعادة التسمية SQL محفوظًا خلفها.** يدرج DataGrip الاستعلامات التي تستخدم عمودًا قبل إعادة تسميته. لم نجد قائمة مكافئة في DBeaver."
+    },
+    "alt:datagrip:app:dbeaver.rev.q[0].text": {
+      "h": "2175fe278c1e",
+      "t": "يستطيع DBeaver إظهار مخطط علاقات بين الجداول. وهو السبب الرئيسي لاستخدامي له أصلًا."
+    },
+    "alt:datagrip:app:dbeaver.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:datagrip:app:dbeaver.rev.q[1].text": {
+      "h": "9bcf86b83e30",
+      "t": "مع جلسة duckdb في dbeaver، يمكنني حرفيًا تحديد وإسقاط وربط الملفات على القرص كما لو كانت جداول. يوفر الكثير من الوقت والمتاعب"
+    },
+    "alt:datagrip:app:dbeaver.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:datagrip:app:dbeaver.rev.q[2].text": {
+      "h": "6bad4233cc9c",
+      "t": "يحتوي على كل ميزة يمكنك التفكير فيها، ومنظم بشكل جيد جدًا أيضًا."
+    },
+    "alt:datagrip:app:dbeaver.rev.q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:datagrip:app:dbeaver.rev.q[3].text": {
+      "h": "ec525f810602",
+      "t": "…مجرد الوصول إلى البيانات يجعلني أتعمق 3-4 مستويات في شجرة وهو مزعج جدًا…"
+    },
+    "alt:datagrip:app:dbeaver.rev.q[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:datagrip:app:dbeaver.rev.q[4].text": {
+      "h": "f11b7d214504",
+      "t": "استخدمت DBeaver لسنوات قليلة حتى سئمت من منحه 50% من موارد جهازي، ثم انتقلت إلى TablePlus وأنا راضٍ جدًا."
+    },
+    "alt:datagrip:app:dbeaver.rev.q[4].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[0].q": {
+      "h": "3eef2d0d0858",
+      "t": "ما مدى سهولة الانتقال من DataGrip إلى DBeaver؟"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[0].a": {
+      "h": "388b79a61515",
+      "t": "**سهل بالنسبة للاتصالات، طالما لديك كلمات المرور.** اختر File ثم Import، وحدد مجلد مشروع DataGrip الخاص بك. لا تنتقل كلمات المرور ومفاتيح SSH، لذا اجعلها في متناول اليد."
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
+      "h": "3761412b9347",
+      "t": "DBeaver حول استيراد الاتصالات"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[1].q": {
+      "h": "e0794c2169fc",
+      "t": "ما مقدار أدوات مقارنة DataGrip التي يطابقها DBeaver المجاني؟"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[1].a": {
+      "h": "6ca6049dc86f",
+      "t": "**الخطوة الأولى فقط.** يستطيع Community إظهار كيفية اختلاف الجداول والأعمدة، لكن توليد نص برمجي لجعل البنى متطابقة أو مقارنة البيانات في جدولين كاملين يتطلب Enterprise أو Ultimate."
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[1].sources[0]": {
+      "h": "4abde20c30db",
+      "t": "مقارنة DBeaver المجانية"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[1].sources[1]": {
+      "h": "d78173d154b5",
+      "t": "DBeaver حول مقارنة قواعد البيانات"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[1].sources[2]": {
+      "h": "c5e07746af33",
+      "t": "DBeaver حول مقارنة البيانات"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[2].q": {
+      "h": "1441d50199ba",
+      "t": "هل يمكنك جعل DBeaver أقل ازدحامًا؟"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[2].a": {
+      "h": "f3d0361eb3e4",
+      "t": "**إلى حد ما.** يقصر العرض البسيط قائمة الجداول لكل اتصال، ويمكنك إخفاء أزرار شريط الأدوات."
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[2].sources[0]": {
+      "h": "4bb9047b0474",
+      "t": "العرض البسيط في DBeaver"
+    },
+    "alt:datagrip:app:dbeaver.rev.qa[2].sources[1]": {
+      "h": "70082b3bd58a",
+      "t": "DBeaver حول أشرطة الأدوات"
+    },
+    "alt:datagrip:app:dbgate.intro": {
+      "h": "550d2a1b3eab",
+      "t": "DbGate Community هو تطبيق قواعد بيانات مجاني ومفتوح المصدر لقواعد بيانات SQL وMongoDB."
+    },
+    "alt:datagrip:app:dbgate.slides[0].alt": {
+      "h": "140c046e9d89",
+      "t": "مسارات طيران مرتبة حسب الإيرادات في DbGate، مع الاستعلام فوق النتائج."
+    },
+    "alt:datagrip:app:dbgate.slides[1].alt": {
+      "h": "5f7969872ca2",
+      "t": "خطة استعلام كنص في DbGate، من تشغيل EXPLAIN ANALYZE بنفسك."
+    },
+    "alt:datagrip:app:dbgate.slides[1].caption": {
+      "h": "59b7fadcabd2",
+      "t": "يعرض DbGate خطة استعلام كنص بعد تشغيل EXPLAIN بنفسك. يرسم DataGrip وDBeaver الخطة في صورة شجرة مع التكاليف."
+    },
+    "alt:datagrip:app:dbgate.rev.intro": {
+      "h": "15c69935b21e",
+      "t": "**DbGate هو الخيار المناسب إذا احتجت إلى MongoDB مجانًا في العمل، لكن المقارنات والرسوم البيانية ومساعده الذكي تتكلف مبلغًا إضافيًا.**"
+    },
+    "alt:datagrip:app:dbgate.rev.good[0]": {
+      "h": "4c6986cccf8f",
+      "t": "**MongoDB مجاني.** يدرج DbGate كلًا من MongoDB وDuckDB وFirebird ضمن قواعد البيانات التي تدعمها نسخته المجانية، حيث يحتفظ DBeaver بـ MongoDB للإصدارات المدفوعة."
+    },
+    "alt:datagrip:app:dbgate.rev.good[1]": {
+      "h": "2d0791877216",
+      "t": "**يمكنك التحقق من تغيير قبل تشغيله.** تجلس التعديلات المحتجزة في قائمة تغييرات، ويعاين DbGate نص SQL البرمجي قبل الحفظ."
+    },
+    "alt:datagrip:app:dbgate.rev.good[2]": {
+      "h": "8ec8ced38583",
+      "t": "**يكتب الانضمام نيابة عنك.** يملأ Insert SQL Join الأعمدة المطابقة من المفتاح الخارجي بين جداولك."
+    },
+    "alt:datagrip:app:dbgate.rev.bad[0]": {
+      "h": "e9cc4ba7bc23",
+      "t": "**تحتاج مقارنة قواعد البيانات إلى Premium.** انتقلت أداة مقارنة DbGate إلى إصدار Premium المدفوع، لذا فإن التحقق من قاعدتي بيانات مقابل بعضهما يتكلف مبلغًا إضافيًا."
+    },
+    "alt:datagrip:app:dbgate.rev.bad[1]": {
+      "h": "a99ab7185767",
+      "t": "**لا يوجد عرض خطة خاص به.** شغّل EXPLAIN بنفسك واقرأ النتيجة كنص، كما تظهر الصورة. لقراءة خطة استعلام في صورة شجرة مع التكاليف، استخدم DataGrip أو DBeaver."
+    },
+    "alt:datagrip:app:dbgate.rev.bad[2]": {
+      "h": "aac688b1b8f0",
+      "t": "**إعادة التسمية لا تحدث SQL المحفوظ.** لم نجد طريقة لتحديث الاستعلامات المحفوظة التي تستخدم اسم العمود القديم."
+    },
+    "alt:datagrip:app:dbgate.rev.qa[0].q": {
+      "h": "52d7ae7f7714",
+      "t": "ما الذي يتركه DbGate المجاني خارجًا؟"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[0].a": {
+      "h": "a7342ba552af",
+      "t": "**العديد من الأدوات التي يعتمد عليها مستخدمو DataGrip.** DbGate Community مرخص بموجب GPL-3.0 ومجاني لأي غرض، لكن صانعه نقل أداة المقارنة ومصمم الاستعلامات المرئي والرسوم البيانية إلى Premium، الذي يضيف أيضًا المساعد الذكي."
+    },
+    "alt:datagrip:app:dbgate.rev.qa[0].sources[0]": {
+      "h": "449f726d13cd",
+      "t": "ملف README الخاص بـ DbGate"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[0].sources[1]": {
+      "h": "6d500c76fa6a",
+      "t": "تنزيلات DbGate Community"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[0].sources[2]": {
+      "h": "66bb6fd5f699",
+      "t": "سجل تغييرات DbGate"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[0].sources[3]": {
+      "h": "e2efed59d048",
+      "t": "مكون الرسم البياني في DbGate"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[1].q": {
+      "h": "d9c2a143921d",
+      "t": "ما قواعد البيانات التي يغطيها DbGate المجاني؟"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[1].a": {
+      "h": "73e0f606f505",
+      "t": "**معظم الشائعة، بما في ذلك MongoDB.** يدرج صانعه PostgreSQL وMySQL وMariaDB وCockroachDB وSQL Server وOracle وSQLite وDuckDB وFirebird وClickHouse وCassandra وMongoDB وRedis. تحتاج Amazon Redshift وبعض القواعد الأخرى إلى Premium."
+    },
+    "alt:datagrip:app:dbgate.rev.qa[1].sources[0]": {
+      "h": "64f8ae24630c",
+      "t": "قواعد البيانات المدعومة في DbGate"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[2].q": {
+      "h": "1c3f647d6392",
+      "t": "هل يستطيع وكيل برمجي استخدام قاعدة بياناتي عبر DbGate؟"
+    },
+    "alt:datagrip:app:dbgate.rev.qa[2].a": {
+      "h": "7688b98f94d3",
+      "t": "**نعم، لكن للقراءة فقط في النسخة المجانية.** MCP هو طريقة شائعة لتوصيل وكيل ذكاء اصطناعي بتطبيقات أخرى، وفي DbGate المجاني يمكن للوكيل الاطلاع على بياناتك لكن لا يمكنه تغييرها. السماح له بإجراء تغييرات يحتاج إلى Team Premium."
+    },
+    "alt:datagrip:app:dbgate.rev.qa[2].sources[0]": {
+      "h": "66bb6fd5f699",
+      "t": "سجل تغييرات DbGate"
+    },
+    "alt:datagrip:out:dbgate.action": {
+      "h": "612c712d4639",
+      "t": "زيارة DbGate"
+    },
+    "alt:datagrip:compat.heading": {
+      "h": "ea9324300675",
+      "t": "هل يستطيع DBeaver أو DbGate فتح عمل DataGrip الخاص بي؟"
+    },
+    "alt:datagrip:compat.body": {
+      "h": "4f6737caab9d",
+      "t": "**بعد إعادة التسمية، ابحث في SQL المحفوظ لديك.** يدرج DataGrip الاستعلامات التي تستخدم عمودًا قبل إعادة تسميته. لم نجد قائمة مثل تلك في DBeaver أو DbGate."
+    },
+    "alt:datagrip:compat.evidence": {
+      "h": "e5783224508d",
+      "t": "كيف يستورد DBeaver الاتصالات"
+    },
+    "alt:datagrip:compat.table.takeaway": {
+      "h": "c9cd6bcd6a51",
+      "t": "تبقى بياناتك في قاعدة بياناتك؛ ما يتغير هو التعامل مع الاتصالات وأي ميزات مقارنة مجانية."
+    },
+    "alt:datagrip:compat.table.col[0]": {
+      "h": "946497bec32e",
+      "t": "الاتصالات وملفات SQL"
+    },
+    "alt:datagrip:compat.table.col[1]": {
+      "h": "8eac3975ebf0",
+      "t": "مقارنة المخطط والبيانات"
+    },
+    "alt:datagrip:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ماذا تتوقع"
+    },
+    "alt:datagrip:compat.table.row[0].c[0]": {
+      "h": "0e570ca6fabe",
+      "t": "المصدر"
+    },
+    "alt:datagrip:compat.table.row[0].c[1]": {
+      "h": "932eaee7b77a",
+      "t": "المقارنة والنص البرمجي"
+    },
+    "alt:datagrip:compat.table.row[0].c[2]": {
+      "h": "a656ef49f18a",
+      "t": "يدرج الاستعلامات التي تتأثر بإعادة التسمية قبل إعادة التسمية، ويكتب النص البرمجي الذي يجلب مخططين إلى التوافق. اشتراك للعمل المدفوع."
+    },
+    "alt:datagrip:compat.table.row[1].c[0]": {
+      "h": "f306840407b9",
+      "t": "كلاهما يفتح"
+    },
+    "alt:datagrip:compat.table.row[1].c[1]": {
+      "h": "f3e7615e2f8e",
+      "t": "البنية مدرجة مجانًا"
+    },
+    "alt:datagrip:compat.table.row[1].c[2]": {
+      "h": "024fd47be0c3",
+      "t": "استورد مجلد مشروع DataGrip (File ثم Import)؛ كلمات المرور ومفاتيح SSH تأتي منفصلة. النص البرمجي المطابق ومقارنة بيانات الجداول الكاملة تحتاج إلى Enterprise أو Ultimate."
+    },
+    "alt:datagrip:compat.table.row[2].c[0]": {
+      "h": "8c3e12edb678",
+      "t": "ملفات SQL تفتح؛ الاتصالات غير معروفة"
+    },
+    "alt:datagrip:compat.table.row[2].c[1]": {
+      "h": "8f19e9cb65d3",
+      "t": "المقارنة ضمن Premium"
+    },
+    "alt:datagrip:compat.table.row[2].c[2]": {
+      "h": "ab3c65b66ab1",
+      "t": "لم نتحقق مما إذا كان DbGate يستطيع استيراد اتصالات DataGrip. اجعل عناوين خوادمك وأسماء المستخدمين وكلمات المرور في متناول اليد."
+    },
+    "alt:datagrip:cred[0].text": {
+      "h": "3385fdfd54b6",
+      "t": "صورة DbGate: يعرض DbGate خطة استعلام كنص بعد تشغيل EXPLAIN بنفسك. يرسم DataGrip وDBeaver الخطة في صورة شجرة مع التكاليف."
+    },
+    "orig:datagrip:plans": {
+      "h": "7857affc0efc",
+      "t": "DataGrip **مجاني للاستخدام غير التجاري**. للعمل التجاري، يكلف الاشتراك الفردي $109 للسنة الأولى، و$87 للثانية و$65 سنويًا بعد ذلك، أو $10.90 شهريًا. أعلنت JetBrains عن أسعار جديدة تبدأ في فبراير 1, 2027. تم التحقق من الأسعار في ديسمبر 2026."
+    },
+    "orig:datagrip:guideLink": {
+      "h": "2a2e35c569ee",
+      "t": "مقارنة بدائل DataGrip"
+    },
+    "orig:datagrip:win.alt": {
+      "h": "a2cc1bf54d36",
+      "t": "استعلام يرتب مسارات الطيران حسب الإيرادات في DataGrip، مع نتائجه في الأسفل"
+    },
+    "orig:datagrip:slides[0].alt": {
+      "h": "988bedd08304",
+      "t": "يقترح DataGrip أربعة أعمدة مطابقة أثناء كتابة شرط."
+    },
+    "orig:datagrip:slides[1].alt": {
+      "h": "0915f242cc9a",
+      "t": "تم تغيير حالة رحلة إلى Delayed وتم تمييزها في محرر جداول DataGrip."
+    },
+    "orig:datagrip:slides[2].alt": {
+      "h": "8948693df838",
+      "t": "جداول قاعدة بيانات طيران والروابط بينها، مرسومة بواسطة DataGrip."
+    },
+    "orig:datagrip:slides[3].alt": {
+      "h": "d324fe5ba657",
+      "t": "خطة استعلام معروضة في صورة شجرة مع التكاليف في DataGrip."
+    },
+    "orig:datagrip:ch[0].fit": {
+      "h": "ccb0de48650e",
+      "t": "لعرض بسيط لاستعلامك والصفوف التي يعيدها"
+    },
+    "orig:datagrip:ch[1].fit": {
+      "h": "a02ffa75ab4b",
+      "t": "لصورة عن كيفية تشغيل PostgreSQL لاستعلام"
+    },
+    "orig:datagrip:ch[2].fit": {
+      "h": "5a9b8e653fc9",
+      "t": "لتحرير جداول MySQL، إذا كنت مرتاحًا لحفظ تغيير عند الانتقال إلى الصف التالي"
+    },
+    "orig:datagrip:perf.summary": {
+      "h": "d92dfbd07c60",
+      "t": "على PostgreSQL، وفّر DBeaver حوالي 16 ثانية في تصدير مليوني صف إلى CSV. وفّر DataGrip حوالي 19 ثانية في تحميل 50,000 صف للتصفح."
+    },
+    "orig:datagrip:perf.scope": {
+      "h": "43021d06ddcf",
+      "t": "أربع مهام، خمس جولات لكل منها على جهاز Mac واحد."
+    },
+    "orig:datagrip:perf.method": {
+      "h": "31dc2503f59b",
+      "t": "ديسمبر 24, 2026 · قسنا أربع مهام على قاعدة بيانات PostgreSQL 16.4 نفسها: تشغيل انضمام، وتحميل 50,000 صف، وتصدير 2,000,000 صف إلى CSV، وسرد 5,000 جدول. لم نقس بدء تشغيل التطبيقات أو كتابة الاستعلامات أو تحرير البيانات أو قواعد بيانات أخرى. عمل DataGrip 2026.3.2 وDBeaver 26.3.1 على جهاز MacBook Pro مزود بـ M2 Pro، و16 GB، وmacOS 26.5.2. خمس جولات، بالتناوب في البدء أولًا. يبدأ كل وقت من نقرتنا أو ضغطتنا على مفتاح حتى تظهر النتيجة على الشاشة، وبالنسبة إلى التصدير حتى يكتمل الملف."
+    },
+    "orig:datagrip:perf.limits": {
+      "h": "abac97792b47",
+      "t": "حمّل DataGrip عدد 500 صف أولًا في الانضمام وDBeaver ما يصل إلى 50,000. بالنسبة إلى مهمة 50,000 صف تم ضبط كليهما على 50,000. يشمل سرد 5,000 جدول الاتصال بقاعدة البيانات، في كلا التطبيقين. لا تشمل الأوقات اختيار خيارات التصدير وكتابة اسم الملف. ترك ذلك خارجًا حوالي 8 ثوانٍ لكل تصدير في DataGrip وحوالي 14 في DBeaver، بما في ذلك عمليات التحقق الخاصة بنا. ينتهي التصدير عند اكتمال الملف، لا عند إظهار التطبيق رسالته. يختلف الملفان بنحو 3% في الحجم، لأن DataGrip يكتب الأوقات بستة منازل عشرية وDBeaver بثلاثة. كان لدى كليهما عدد الصفوف الصحيح 2,000,000. تم إيقاف إضافة الذكاء الاصطناعي المرفقة بـ DataGrip. بعد ثلاث جولات، كان أبطأ تصدير في DBeaver أعلى بنسبة 17% (1.0 ثانية) من أسرعه. عند تجاوز 15% وتجاوز 0.25 ثانية، تطلب قاعدتنا جولتين إضافيتين. تحسب الخمس جميعًا. طلبنا الجولتين الإضافيتين بعد رؤية أوقات الجولات الثلاث الأولى. كُتبت القاعدة نفسها قبل الجولة 1. بين الجولتين 3 و4، أجرينا اختبار قاعدة بيانات آخر على جهاز Mac نفسه. توقفت جولتان سابقتان بسبب عطل في عدة الاختبار الخاصة بنا. أسقطنا كلتيهما لكلا التطبيقين دون النظر إلى أوقاتهما. أخفى غطاء في صور التحقق الخاصة بنا جزءًا صغيرًا من نتائج DBeaver. ما يزال قارئا الصور يقبلان الصور الـ40 جميعًا. تحققنا مرة واحدة فقط أثناء خطوة."
+    },
+    "orig:datagrip:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "عرض جميع الأوقات"
+    },
+    "orig:datagrip:perf.short[883847275f48]": {
+      "h": "883847275f48",
+      "t": "تشغيل انضمام"
+    },
+    "orig:datagrip:perf.short[a3a0b2397fe2]": {
+      "h": "a3a0b2397fe2",
+      "t": "تحميل 50,000 صف"
+    },
+    "orig:datagrip:perf.short[73194761249a]": {
+      "h": "73194761249a",
+      "t": "تصدير إلى CSV"
+    },
+    "orig:datagrip:perf.short[5731ce858107]": {
+      "h": "5731ce858107",
+      "t": "سرد 5,000 جدول"
+    },
+    "orig:datagrip:st:everyday-query.heading": {
+      "h": "fc574aa632e5",
+      "t": "كيف يبدو يوم عمل في كل تطبيق؟"
+    },
+    "orig:datagrip:st:everyday-query.body": {
+      "h": "8d2b850cbbb0",
+      "t": "**يمكنك إبقاء الجداول وSQL والنتيجة في مرمى البصر معًا.** على جهاز Mac، يضع كل من DataGrip وDBeaver Community الاستعلام فوق الصفوف التي يعيدها. يترك Beekeeper Studio مساحة أكبر حولهما. يستخدم مثال HeidiSQL نسخة MySQL أصغر ويرتب المسارات حسب الرحلات بدلًا من الإيرادات."
+    },
+    "orig:datagrip:st:everyday-query.img[0].alt": {
+      "h": "db0cd099ef40",
+      "t": "مسارات طيران مرتبة حسب الإيرادات في DataGrip"
+    },
+    "orig:datagrip:st:everyday-query.img[1].alt": {
+      "h": "fac8731ed34e",
+      "t": "مسارات طيران مرتبة حسب الإيرادات في DBeaver"
+    },
+    "orig:datagrip:st:everyday-query.img[2].alt": {
+      "h": "6d293cbc06de",
+      "t": "مسارات طيران مرتبة حسب الإيرادات في Beekeeper Studio"
+    },
+    "orig:datagrip:st:everyday-query.img[3].alt": {
+      "h": "aba7bc54dea5",
+      "t": "مسارات طيران مرتبة حسب الإيرادات في DbGate"
+    },
+    "orig:datagrip:st:everyday-query.img[4].alt": {
+      "h": "32f951960b82",
+      "t": "مسارات طيران مرتبة حسب الإيرادات في pgAdmin"
+    },
+    "orig:datagrip:st:everyday-query.img[5].alt": {
+      "h": "5e183cf8b5b9",
+      "t": "مسارات طيران مرتبة حسب عدد الرحلات في HeidiSQL"
+    },
+    "orig:datagrip:st:everyday-query.credit[0]": {
+      "h": "a1e0bccdacd7",
+      "t": "شركة الطيران هي قاعدة البيانات التجريبية Airlines من "
+    },
+    "orig:datagrip:st:everyday-query.credit[1]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:datagrip:st:everyday-query.credit[2]": {
+      "h": "f435a0332168",
+      "t": "، مستخدمة بموجب ترخيص MIT. ركابها مخترعون."
+    },
+    "orig:datagrip:st:fixing-data.heading": {
+      "h": "4e6aeb2bd1dc",
+      "t": "هل يمكنني إصلاح البيانات دون كسر أي شيء؟"
+    },
+    "orig:datagrip:st:fixing-data.body": {
+      "h": "8c21128996af",
+      "t": "**يمنحك كل من DataGrip وDBeaver Community فرصة لالتقاط زلة.** غيّر حالة رحلة في الجدول وسيبقى التعديل مميزًا حتى تقدمه أو تحفظه. يحتجز Beekeeper Studio وDbGate وpgAdmin أيضًا التعديلات. في HeidiSQL، يحفظ الانتقال إلى صف آخر التغيير."
+    },
+    "orig:datagrip:st:fixing-data.img[0].alt": {
+      "h": "73eef96b2a08",
+      "t": "رحلة تم تغييرها وفي انتظار التقديم في DataGrip"
+    },
+    "orig:datagrip:st:fixing-data.img[1].alt": {
+      "h": "74fb9bfdf4a9",
+      "t": "رحلة تم تغييرها وفي انتظار الحفظ في DBeaver"
+    },
+    "orig:datagrip:st:fixing-data.img[2].alt": {
+      "h": "d5959b35e7aa",
+      "t": "رحلة تم تغييرها وفي انتظار Apply في Beekeeper Studio"
+    },
+    "orig:datagrip:st:fixing-data.img[3].alt": {
+      "h": "266fa515699f",
+      "t": "رحلة تم تغييرها وفي انتظار الحفظ في DbGate"
+    },
+    "orig:datagrip:st:fixing-data.img[4].alt": {
+      "h": "9f0e48519187",
+      "t": "رحلة تم تغييرها وفي انتظار الحفظ في pgAdmin"
+    },
+    "orig:datagrip:st:fixing-data.img[5].alt": {
+      "h": "29b6fd6fedf1",
+      "t": "رحلة تم تغييرها في HeidiSQL، قبل الانتقال إلى الصف التالي الذي يحفظها مباشرة"
+    },
+    "orig:datagrip:st:fixing-data.credit[0]": {
+      "h": "a1e0bccdacd7",
+      "t": "شركة الطيران هي قاعدة البيانات التجريبية Airlines من "
+    },
+    "orig:datagrip:st:fixing-data.credit[1]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:datagrip:st:fixing-data.credit[2]": {
+      "h": "f435a0332168",
+      "t": "، مستخدمة بموجب ترخيص MIT. ركابها مخترعون."
+    },
+    "orig:datagrip:st:database-diagram.heading": {
+      "h": "fee1b9b48b11",
+      "t": "هل يمكنني رؤية كيفية ترابط قاعدة بياناتي؟"
+    },
+    "orig:datagrip:st:database-diagram.body": {
+      "h": "057b5d03b979",
+      "t": "**ابدأ بمخطط عندما ترث قاعدة بيانات.** يرسم كل من DataGrip وDBeaver Community وDbGate وpgAdmin خطوطًا بين الجداول المرتبطة. تعرض نافذتا Beekeeper Studio وHeidiSQL المجانيتين في الأسفل أعمدة جدول واحد بدلًا من ذلك."
+    },
+    "orig:datagrip:st:database-diagram.img[0].alt": {
+      "h": "118194652ce7",
+      "t": "قاعدة بيانات الطيران كمخطط في DataGrip"
+    },
+    "orig:datagrip:st:database-diagram.img[1].alt": {
+      "h": "dd2bd06c7553",
+      "t": "قاعدة بيانات الطيران كمخطط في DBeaver"
+    },
+    "orig:datagrip:st:database-diagram.img[2].alt": {
+      "h": "f66a8d998288",
+      "t": "قاعدة بيانات الطيران كمخطط في DbGate"
+    },
+    "orig:datagrip:st:database-diagram.img[3].alt": {
+      "h": "77fa644435fa",
+      "t": "قاعدة بيانات الطيران كمخطط في pgAdmin"
+    },
+    "orig:datagrip:st:database-diagram.img[4].alt": {
+      "h": "1a067fd3ee95",
+      "t": "أعمدة جدول واحد مدرجة في Beekeeper Studio"
+    },
+    "orig:datagrip:st:database-diagram.img[5].alt": {
+      "h": "6e8e27889c43",
+      "t": "جدول flights مفتوح في محرر جداول HeidiSQL"
+    },
+    "orig:datagrip:st:database-diagram.credit[0]": {
+      "h": "a1e0bccdacd7",
+      "t": "شركة الطيران هي قاعدة البيانات التجريبية Airlines من "
+    },
+    "orig:datagrip:st:database-diagram.credit[1]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:datagrip:st:database-diagram.credit[2]": {
+      "h": "f435a0332168",
+      "t": "، مستخدمة بموجب ترخيص MIT. ركابها مخترعون."
+    },
+    "orig:datagrip:st:slow-query.heading": {
+      "h": "c843b92f96ee",
+      "t": "هل يمكنني معرفة سبب بطء استعلام؟"
+    },
+    "orig:datagrip:st:slow-query.body": {
+      "h": "2f8dcd18efa0",
+      "t": "**يعرض كل من DataGrip وDBeaver Community خطة استعلام في صورة شجرة.** تساعدك التقديرات بجانب كل خطوة على اتخاذ قرار بشأن مكان التحقيق. يرسم pgAdmin مخططًا، بينما يعرض DbGate وBeekeeper Studio الخطة كنص. تختلف الاستعلامات، لذا استخدم هذه الصور لمقارنة العروض، لا التكاليف."
+    },
+    "orig:datagrip:st:slow-query.img[0].alt": {
+      "h": "60bb04c54825",
+      "t": "خطة استعلام في صورة شجرة في DataGrip"
+    },
+    "orig:datagrip:st:slow-query.img[1].alt": {
+      "h": "859044ef03ba",
+      "t": "خطة استعلام في صورة شجرة في DBeaver"
+    },
+    "orig:datagrip:st:slow-query.img[2].alt": {
+      "h": "f8961fc7df79",
+      "t": "خطة استعلام مرسومة كخطوات متصلة في pgAdmin"
+    },
+    "orig:datagrip:st:slow-query.img[3].alt": {
+      "h": "8eee56f02578",
+      "t": "خطة استعلام كنص في DbGate"
+    },
+    "orig:datagrip:st:slow-query.img[4].alt": {
+      "h": "ce3b4309f0f8",
+      "t": "خطة استعلام كنص في Beekeeper Studio"
+    },
+    "orig:datagrip:st:slow-query.credit[0]": {
+      "h": "a1e0bccdacd7",
+      "t": "شركة الطيران هي قاعدة البيانات التجريبية Airlines من "
+    },
+    "orig:datagrip:st:slow-query.credit[1]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:datagrip:st:slow-query.credit[2]": {
+      "h": "f435a0332168",
+      "t": "، مستخدمة بموجب ترخيص MIT. ركابها مخترعون."
+    },
+    "cmp:datagrip:takeaway": {
+      "h": "683c7cf8068c",
+      "t": "**انتقل إلى DBeaver** إذا كنت تستخدم أنواعًا عديدة من قواعد البيانات في العمل وتريد تطبيقًا مجانيًا واحدًا.\n\n**انتقل إلى DbGate** إذا كانت MongoDB في العمل هي الفجوة التي يتركها DBeaver.\n\n**ابقَ مع DataGrip** إذا كنت تكتب SQL معقدًا معظم اليوم. إكماله وإعادة التسمية الآمنة والمقارنات هي الأجزاء التي لا تطابقها التطبيقات المجانية مجتمعة. ابقَ أيضًا، إذا كنت تستخدمه فقط للمشاريع الشخصية، حيث هو مجاني بالفعل."
+    },
+    "cmp:datagrip:method": {
+      "h": "4a2958369d36",
+      "t": "تكسب كل ميزة متاحة فقط في إصدار مدفوع من DBeaver نصف نقطة لـ DBeaver Community."
+    },
+    "cmp:datagrip:row:browse-tables.note": {
+      "h": "1d9351da7011",
+      "t": "في DBeaver وDbGate، يمكنك فتح جدول وتمرير صفوفه وفرزها وتصفيتها دون كتابة SQL. في DataGrip، تفرز الأسهم في رأس العمود العمود (النقر على الاسم يحدده فقط)، وتقوم قائمة Filter by في خلية بتصفية الجدول كله دون كتابة SQL. أيقونة التصفية في الرأس تبحث فقط في الصفوف المحملة بالفعل. في مثالنا، كان ذلك يعني 500 صف فقط."
+    },
+    "cmp:datagrip:row:completion.note": {
+      "h": "9700da55cf19",
+      "t": "يقترح كل من DataGrip وDBeaver الجداول والأعمدة والكلمات المفتاحية. يكمل محرر DbGate أسماء الجداول والأعمدة أثناء الكتابة."
+    },
+    "cmp:datagrip:row:pending-edits.note": {
+      "h": "ecd886bec672",
+      "t": "تنتظر خلية تم تغييرها في DataGrip وDBeaver، ويمكن لكليهما إظهار SQL أولًا. يحتجز DbGate تعديلات الجداول في قائمة تغييرات حتى تحفظها."
+    },
+    "cmp:datagrip:row:manual-commit.note": {
+      "h": "df8ef6901690",
+      "t": "لدى كل من DataGrip وDBeaver وضع يدوي يبقي التغييرات مفتوحة حتى تؤكدها أو تتراجع عنها. لدى محرر استعلامات DbGate أوامر معاملة Begin وCommit وRollback."
+    },
+    "cmp:datagrip:row:protect-production.note": {
+      "h": "111019cb86ec",
+      "t": "يمكن لكل من DataGrip وDBeaver جعل اتصال للقراءة فقط. يمكن لـ DBeaver أيضًا السؤال قبل كل تغيير. يمكن لـ DbGate وضع علامة للقراءة فقط على اتصال."
+    },
+    "cmp:datagrip:row:common-databases.note": {
+      "h": "7beb9756973a",
+      "t": "يتصل كل من DataGrip وDBeaver بالستة جميعًا. يقوم DBeaver بذلك مجانًا. يدرج DbGate الستة جميعًا، ولا يحتاج أي منها إلى Premium."
+    },
+    "cmp:datagrip:row:import-csv.note": {
+      "h": "b0d8034c4a9e",
+      "t": "يحمل كل من DataGrip وDBeaver ملف CSV إلى جدول. يستورد DbGate ملفات CSV أيضًا."
+    },
+    "cmp:datagrip:row:export-text.note": {
+      "h": "403f9f92a660",
+      "t": "يصدّر كل من DataGrip وDBeaver جدولًا أو نتيجة استعلام. يصدّر DbGate ملفات CSV وJSON أيضًا."
+    },
+    "cmp:datagrip:row:safe-rename.note": {
+      "h": "e869ec24fbee",
+      "t": "يحدث DataGrip الأماكن التي تستخدم الاسم القديم ويعرض لك القائمة أولًا. ليس لدى DBeaver إصلاح لإعادة تسمية اسم مستعار عبر نص محفوظ واحد؛ ما يزال طلبًا مفتوحًا. يستطيع DbGate إعادة تسمية عمود، لكن لم نجد طريقة لتحديث الاستعلامات المحفوظة التي تستخدم الاسم القديم."
+    },
+    "cmp:datagrip:row:join-completion.note": {
+      "h": "0f36ab16e589",
+      "t": "يمكن لكل من DataGrip وDBeaver كتابة الأعمدة المطابقة لانضمام من الروابط بين جداولك. يكتب Insert SQL Join في DbGate بند ON من المفتاح الخارجي بين جداولك."
+    },
+    "cmp:datagrip:row:diagrams.note": {
+      "h": "b2c72851cfac",
+      "t": "يرسم كل من DataGrip وDBeaver جداولك والروابط بينها، ويمكن لكليهما تصدير الصورة. يرسم DbGate مخطط ER لجداولك وروابطها."
+    },
+    "cmp:datagrip:row:query-plans.note": {
+      "h": "58103de66dea",
+      "t": "يعرض كل من DataGrip وDBeaver شجرة مع التكاليف، ويستطيع DataGrip أيضًا رسم مخطط. يستبعد DBeaver المجاني خطط بعض قواعد البيانات، بما في ذلك SQL Server وClickHouse. ليس لدى DbGate عرض خطة مدمج. شغّل EXPLAIN بنفسك واقرأ النتيجة كنص، كما تظهر الصورة."
+    },
+    "cmp:datagrip:row:compare-data.note": {
+      "h": "15fedfecfca7",
+      "t": "تحتاج مقارنة جداول كاملة إلى DBeaver Enterprise أو Ultimate. بالنسبة إلى DBeaver المجاني، يغطي تعديل Compare results نتيجتين مفتوحتين، باستخدام الصفوف المحملة بالفعل فقط. تحتاج مقارنة جداول كاملة إلى DbGate Premium."
+    },
+    "cmp:datagrip:row:compare-structure.note": {
+      "h": "dced3b368214",
+      "t": "يدرج كل من DataGrip وDBeaver الاختلافات. يكتب DataGrip أيضًا النص البرمجي الذي يجعلها متطابقة، وهو ما يحتفظ به DBeaver لإصداري Enterprise وUltimate. أداة مقارنة قواعد بيانات DbGate هي جزء من Premium، لذا DbGate المجاني ليس لديه مقارنة للبنية."
+    },
+    "cmp:datagrip:row:result-charts.note": {
+      "h": "7b9fcf34d65d",
+      "t": "تبدأ الرسوم البيانية لنتائج استعلامات DBeaver مع إصداره المدفوع Lite. الرسوم البيانية في DbGate هي جزء من إصداره المدفوع Premium."
+    },
+    "cmp:datagrip:row:export-excel.note": {
+      "h": "09f0eeecc642",
+      "t": "يحفظ كل من DataGrip وDBeaver جدولًا أو نتيجة استعلام كملف Excel، ويقوم DBeaver بذلك مجانًا. يصدّر DbGate ملفات Excel أيضًا."
+    },
+    "cmp:datagrip:row:copy-tables.note": {
+      "h": "7d1870464ee5",
+      "t": "يمكن لكل من DataGrip وDBeaver النسخ بين اتصالين. النسخ مباشرة بين الاتصالات هو أداة نشر البيانات المدفوعة في DbGate. ينسخ DbGate المجاني بالتصدير من قاعدة بيانات والاستيراد إلى الأخرى."
+    },
+    "cmp:datagrip:row:ssh.note": {
+      "h": "27e5b91fb723",
+      "t": "يصل كل من DataGrip وDBeaver إلى قاعدة بيانات خاصة عبر نفق SSH. يتصل DbGate عبر نفق SSH أيضًا."
+    },
+    "cmp:datagrip:row:backups.note": {
+      "h": "886657dcf454",
+      "t": "يغطي DataGrip قاعدتي PostgreSQL وMySQL، باستخدام أدوات النسخ الاحتياطي الخاصة بهما. لدى DBeaver قائمته الخاصة بقواعد البيانات المدعومة. لدى DbGate شاشة نسخ احتياطي خاصة به لقواعد بياناتك. اختيار جداول فردية للنسخ الاحتياطي هو جزء من Premium."
+    },
+    "cmp:datagrip:row:git.note": {
+      "h": "379fef0f61fb",
+      "t": "يحتاج DBeaver المجاني إلى إضافة لـ Git. لدى DataGrip هذه الميزة مدمجة. ليس لدى DbGate Git مدمج. ملفات SQL المحفوظة لديك ملفات عادية، لذا يمكنك الاحتفاظ بها في مجلد Git بنفسك."
+    },
+    "cmp:datagrip:row:visual-query-builder.note": {
+      "h": "121ab5db9b45",
+      "t": "إنه طلب قديم منذ زمن طويل لـ DataGrip. لدى DBeaver واحد في إصداري Lite والأعلى. مصمم استعلامات DbGate المرئي هو جزء من Premium."
+    },
+    "cmp:datagrip:row:plugins.note": {
+      "h": "24e01c73478a",
+      "t": "يقبل كل من DataGrip وDBeaver الإضافات. إضافات DBeaver تأتي من عالم Eclipse. تضيف إضافات DbGate برامج تشغيل قواعد البيانات وتنسيقات الملفات والتصديرات."
+    },
+    "cmp:datagrip:row:scheduled-tasks.note": {
+      "h": "2624758f5478",
+      "t": "ليس لدى DataGrip مجدول مدمج لاستعلام. يحتفظ DBeaver بمجدوله لإصداري Enterprise وUltimate. يجدول DbGate النصوص البرمجية الخاصة بك من جانب خادمه، مع سطر cron في أعلى النص."
+    },
+    "cmp:datagrip:row:ai-chat.note": {
+      "h": "166c2636f1e7",
+      "t": "مساعد DataGrip هو إضافة تحتاج إلى خطة JetBrains AI، أو مفتاح ذكاء اصطناعي خاص بك أو نموذج على جهاز حاسوبك. يعمل دردشة DBeaver المجانية مع OpenAI أو GitHub Copilot، أو نموذج على جهاز حاسوبك عبر Ollama. مساعد DbGate الذكي هو جزء من Premium."
+    },
+    "cmp:datagrip:row:coding-agents.note": {
+      "h": "cd3406768350",
+      "t": "يمكن لـ DataGrip السماح لوكيل مثل Claude Code بالعمل عبره. يقوم DBeaver المجاني بذلك عبر DataDam، وهو خدمة عبر الإنترنت تسجل دخولك إليها. القيام بذلك على جهاز الحاسوب الخاص بك هو ميزة مدفوعة. خادم MCP في DbGate المجاني للقراءة فقط. تغيير البيانات عبر وكيل يحتاج إلى خادم Team Premium المتقدم."
+    },
+    "cmp:datagrip:row:mongodb.note": {
+      "h": "eef024698b7d",
+      "t": "يتصل DBeaver بـ MongoDB في إصداري Lite والأعلى. يضم DbGate MongoDB في نسخته المجانية."
+    },
+    "cmp:datagrip:row:less-common-databases.note": {
+      "h": "fb20beeb9aa5",
+      "t": "يتصل DataGrip بكليهما مع الدعم الأساسي. يدرج DBeaver المجاني كلتيهما. يدرج DbGate Firebird، لكن لا يدرج Teradata."
+    },
+    "cmp:datagrip:row:postgres-debugger.note": {
+      "h": "fd38a975cf4a",
+      "t": "ليس لدى DataGrip مصحح أخطاء PostgreSQL. يحتاج DBeaver المجاني إلى إضافة، ويحتاج خادمك إلى واحدة أيضًا. لم نجد مصحح أخطاء PostgreSQL في DbGate."
+    },
+    "cmp:datagrip:fb[0].love": {
+      "h": "3975a7898cde",
+      "t": "**انتقال مرحب به.** انتقل أحد الأشخاص من DBeaver إلى DataGrip وقال إنه لا يمكن أن يكون أسعد."
+    },
+    "cmp:datagrip:fb[0].miss": {
+      "h": "d4cf3a9d87af",
+      "t": "**بداية أسرع.** يكره أحد الأشخاص فتح DataGrip، ويقارنه ببدء تشغيل سيارة يدوية."
+    },
+    "cmp:datagrip:fb[0].q[0].text": {
+      "h": "737f51d6d168",
+      "t": "انتقلت من DBeaver إلى DataGrip ولا يمكن أن أكون أسعد."
+    },
+    "cmp:datagrip:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:datagrip:fb[0].q[1].text": {
+      "h": "b7618a3cdc4e",
+      "t": "لكنني أكره تمامًا فتح DataGrip، أشعر وكأنك تحاول بدء تشغيل سيارة بكرنك من حقبة الأربعينيات (40s)."
+    },
+    "cmp:datagrip:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:datagrip:fb[1].love": {
+      "h": "55295985fec4",
+      "t": "**يعجب الناس بأن تطبيقًا مجانيًا واحدًا يفتح أي قاعدة بيانات تُعطى له.** يشيد العديد بمخططاته، ويعجب اثنان بطريقة حمايته للبيانات المباشرة."
+    },
+    "cmp:datagrip:fb[1].miss": {
+      "h": "17b344128cba",
+      "t": "**قد يبدو DBeaver مزدحمًا.** يشتكي الناس من النوافذ المنبثقة وكثرة النقرات. يجد أحد الأشخاص أنه قديم الطراز."
+    },
+    "cmp:datagrip:fb[1].q[0].text": {
+      "h": "015f05e9dd2e",
+      "t": "في مشروع به توثيق قليل جدًا، كان من الممتع للغاية توجيهه إلى قاعدة بيانات الاختبار وتمكّن من تصور العلاقات بين مختلف الكيانات."
+    },
+    "cmp:datagrip:fb[1].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:datagrip:fb[1].q[1].text": {
+      "h": "df3b1d3690c0",
+      "t": "توقفت تقريبًا عن ارتكاب أخطاء لا يمكن التراجع عنها."
+    },
+    "cmp:datagrip:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:datagrip:fb[1].q[2].text": {
+      "h": "7a5c9de539f1",
+      "t": "يستغرق القيام بالأشياء الأساسية مليون نقرة"
+    },
+    "cmp:datagrip:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:datagrip:fb[1].q[3].text": {
+      "h": "227c20f09665",
+      "t": "لا يمكنني إيقاف جميع النوافذ المنبثقة المزعجة تمامًا"
+    },
+    "cmp:datagrip:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:datagrip:trial.summary": {
+      "h": "d92dfbd07c60",
+      "t": "على PostgreSQL، وفّر DBeaver حوالي 16 ثانية في تصدير مليوني صف إلى CSV. وفّر DataGrip حوالي 19 ثانية في تحميل 50,000 صف للتصفح."
+    },
+    "cmp:datagrip:trial.method": {
+      "h": "c2bfb1d13724",
+      "t": "ديسمبر 24, 2026 · قسنا أربع مهام على قاعدة بيانات PostgreSQL 16.4 نفسها: تشغيل انضمام، وتحميل 50,000 صف، وتصدير 2,000,000 صف إلى CSV، وسرد 5,000 جدول. لم نقس بدء تشغيل التطبيقات أو كتابة الاستعلامات أو تحرير البيانات أو قواعد بيانات أخرى. عمل DataGrip 2026.3.2 وDBeaver 26.3.1 على جهاز MacBook Pro مزود بـ M2 Pro، و16 GB، وmacOS 26.5.2. خمس جولات، بالتناوب في البدء أولًا. يبدأ كل وقت من نقرتنا أو ضغطتنا على مفتاح حتى تظهر النتيجة على الشاشة، وبالنسبة إلى التصدير حتى يكتمل الملف. حمّل DataGrip عدد 500 صف أولًا في الانضمام وDBeaver ما يصل إلى 50,000. بالنسبة إلى مهمة 50,000 صف تم ضبط كليهما على 50,000. يشمل سرد 5,000 جدول الاتصال بقاعدة البيانات، في كلا التطبيقين. لا تشمل الأوقات اختيار خيارات التصدير وكتابة اسم الملف. ترك ذلك خارجًا حوالي 8 ثوانٍ لكل تصدير في DataGrip وحوالي 14 في DBeaver، بما في ذلك عمليات التحقق الخاصة بنا. ينتهي التصدير عند اكتمال الملف، لا عند إظهار التطبيق رسالته. يختلف الملفان بنحو 3% في الحجم، لأن DataGrip يكتب الأوقات بستة منازل عشرية وDBeaver بثلاثة. كان لدى كليهما عدد الصفوف الصحيح 2,000,000. تم إيقاف إضافة الذكاء الاصطناعي المرفقة بـ DataGrip. بعد ثلاث جولات، كان أبطأ تصدير في DBeaver أعلى بنسبة 17% (1.0 ثانية) من أسرعه. عند تجاوز 15% وتجاوز 0.25 ثانية، تطلب قاعدتنا جولتين إضافيتين. تحسب الخمس جميعًا. طلبنا الجولتين الإضافيتين بعد رؤية أوقات الجولات الثلاث الأولى. كُتبت القاعدة نفسها قبل الجولة 1. بين الجولتين 3 و4، أجرينا اختبار قاعدة بيانات آخر على جهاز Mac نفسه. توقفت جولتان سابقتان بسبب عطل في عدة الاختبار الخاصة بنا. أسقطنا كلتيهما لكلا التطبيقين دون النظر إلى أوقاتهما. أخفى غطاء في صور التحقق الخاصة بنا جزءًا صغيرًا من نتائج DBeaver. ما يزال قارئا الصور يقبلان الصور الـ40 جميعًا. تحققنا مرة واحدة فقط أثناء خطوة."
+    },
+    "cmp:datagrip:add[0].summary": {
+      "h": "fa201cb563e9",
+      "t": "أنهى DbGate المهام الأربع على PostgreSQL أسرع من DataGrip. جاء أكبر فرق عند تصدير مليوني صف، حيث وفّر DbGate حوالي 13 ثانية."
+    },
+    "cmp:datagrip:add[0].method": {
+      "h": "1ecf5765c3f7",
+      "t": "ديسمبر 24, 2026 · قسنا أربع مهام على قاعدة بيانات PostgreSQL 16.4 نفسها: تشغيل انضمام، وتحميل 50,000 صف، وتصدير 2,000,000 صف إلى CSV، وسرد 5,000 جدول. لم نقس بدء تشغيل التطبيقات أو كتابة الاستعلامات أو تحرير البيانات أو قواعد بيانات أخرى. عمل DataGrip 2026.3.2 وDbGate Community 7.4.0 على جهاز MacBook Pro مزود بـ M2 Pro، و16 GB، وmacOS 26.5.2. ثلاث جولات، بالتناوب في البدء أولًا. يبدأ كل وقت من نقرتنا أو ضغطتنا على مفتاح حتى تظهر النتيجة على الشاشة، وبالنسبة إلى التصدير حتى يكتمل الملف. درجة DataGrip تأتي من اختبارنا مع DBeaver. شغّلنا DataGrip مرة أخرى هنا فقط لمقارنته بـ DbGate. حمّل DataGrip عدد 500 صف أولًا في الانضمام. أظهر شريط حالة DbGate عدد 2,880. يشمل سرد الجداول الاتصال بقاعدة البيانات، في كلا التطبيقين. سرد DataGrip جداول 5,000 لمخطط واحد وسرد DbGate جداول 5,006 جميعًا لقاعدة البيانات. يعرض DbGate الأسماء الأولى بينما ما يزال يحمّل. قسنا كليهما حتى اكتملت القائمة. لا تشمل الأوقات اختيار خيارات التصدير وكتابة اسم الملف. ترك ذلك خارجًا حوالي 8 ثوانٍ لكل تصدير في DataGrip وحوالي 4 في DbGate، بما في ذلك عمليات التحقق الخاصة بنا. ينتهي التصدير عند اكتمال الملف، لا عند إظهار التطبيق رسالته. كان ملف DataGrip أكبر بنحو 7%. كان لدى كليهما عدد الصفوف الصحيح 2,000,000. يسأل DbGate قبل تحميل جميع الصفوف. وضعنا علامة على خيار عدم السؤال مرة أخرى مرة واحدة قبل الاختبار، تمامًا كما ضبطنا DataGrip على 50,000 صف. تم إيقاف إضافة الذكاء الاصطناعي المرفقة بـ DataGrip، وتحديثات DbGate وإحصائيات الاستخدام الخاصة به. يتجاهل المؤقت الخاص بنا اختلافات الألوان بمقدار مستوى واحد من 255. بعد حوالي ثانية من آخر تغيير مرئي له، تتحول صورة DbGate بمقدار مستوى واحد في نهاية مهمتين، هما 50,000 صف وقائمة الجداول. احتساب هذا التحول الأخير سيضيف حوالي ثانية لكل منهما. سيحتفظ DbGate بدرجته A، وسيظل لديه الوقت الأقصر في المهام الأربع جميعًا. قبل الجولات المعدودة، تخلصنا من ممارسة أولى، لأن قارئ الصور الخاص بنا أخذ أسماء جداول DbGate الأولى على أنها القائمة المنتهية. جعلنا السؤال أوضح لكلا التطبيقين وكررنا الممارسة. تحققنا مرة واحدة فقط أثناء خطوة."
+    },
+    "gr:alternatives/datagrip:DBeaver:Compatibility.s": {
+      "h": "82b2f67a1c1f",
+      "t": "تتصل الثلاثة جميعًا بقاعدة البيانات التي لديك بالفعل. لم نختبر مدى انتقال الاتصالات المحفوظة والاستعلامات والإعدادات."
+    },
+    "gr:alternatives/datagrip:DBeaver:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/datagrip:DataGrip:Compatibility.s": {
+      "h": "82b2f67a1c1f",
+      "t": "تتصل الثلاثة جميعًا بقاعدة البيانات التي لديك بالفعل. لم نختبر مدى انتقال الاتصالات المحفوظة والاستعلامات والإعدادات."
+    },
+    "gr:alternatives/datagrip:DataGrip:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/datagrip:DbGate:Compatibility.s": {
+      "h": "82b2f67a1c1f",
+      "t": "تتصل الثلاثة جميعًا بقاعدة البيانات التي لديك بالفعل. لم نختبر مدى انتقال الاتصالات المحفوظة والاستعلامات والإعدادات."
+    },
+    "gr:alternatives/datagrip:DbGate:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/datagrip:DbGate:User feedback.s": {
+      "h": "7440e7dc8f18",
+      "t": "لم نتحقق من الآراء المباشرة الـ40 اللازمة لتقييم آراء المستخدمين لـ DbGate."
+    },
+    "gr:alternatives/datagrip:DbGate:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدًا"
+    }
+  }
+}

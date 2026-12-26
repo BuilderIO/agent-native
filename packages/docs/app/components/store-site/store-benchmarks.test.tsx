@@ -203,7 +203,7 @@ it("says how many ranked apps have a score when fewer than 12 do", () => {
   // oracle-change: More than 12 ranked apps can have a file grade now, so only three keep theirs here.
   const kept = new Set(
     rankApps(rows)
-      .ranked.filter(({ compatibility }) => compatibility?.total)
+      .ranked.filter(({ counted }) => counted.includes("Compatibility"))
       .slice(0, 3)
       .map(({ id }) => id),
   );
