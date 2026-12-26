@@ -17,7 +17,7 @@ export const drawdb: AppGuide = {
     "**drawDB lets you design a database and save a picture without signing in.** For a team editing one diagram together, dbdiagram.io’s guest policy can make it cheaper.",
   verdict: {
     intro:
-      "**drawDB is a free database designer for people who want to sketch tables or write DBML without an account.** For live editing with a colleague, compare two drawDB Team Pro seats with one dbdiagram.io Personal Pro plan that includes guest editors.",
+      "In drawDB you can design a database by drawing tables or typing DBML. **What changes when a colleague needs to edit the diagram with you?**",
     good: [
       "**Start with text or a diagram.** Import DBML from dbdiagram.io or the SQL that creates your tables, then check the result against the original.",
       "**You can tidy up a busy diagram.** A layered layout arranges linked tables for you. Hide the link names before saving a picture if they get in the way.",
@@ -95,7 +95,7 @@ export const drawdb: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Save a project file as you go.\n\n**Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. Before moving a shared design, check the links and notes in a copy.",
+    "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Save a project file as you go.\n\n**Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. One Personal Pro subscription includes guest editors, while two people editing together in drawDB need two Team Pro seats.\n\nBefore moving a shared design, check the links and notes in a copy.",
   feedback:
     "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view.",
   method: [

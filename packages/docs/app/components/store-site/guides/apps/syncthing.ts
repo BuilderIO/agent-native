@@ -12,7 +12,7 @@ export const syncthing: AppGuide = {
   description:
     "Syncthing keeps folders in sync between your own devices for free. Both devices need to be online together, and there’s no Dropbox-style link to send a client.",
   intro:
-    "Syncthing keeps folders in step across your own computers, directly between them. **Can free sync between your own machines replace the online copy and sharing link you pay for?**",
+    "Syncthing keeps folders in step across your own computers, directly between them. **You’d lose the online copy that’s there when every computer is off, and the link you can send other people.**",
   edition: "Syncthing 2.2.0 on Mac, speed tested on Linux · December 2026",
   choice: "A free, open-source way to keep your own devices in step",
   reason:

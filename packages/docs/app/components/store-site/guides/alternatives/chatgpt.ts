@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 export const chatgptAlternatives: AlternativesGuide = {
   slug: "chatgpt",
   credits: [{ text: "Open WebUI picture: an example answer we wrote." }],
-  lead: "ChatGPT comes with a model ready to answer your first question. Open WebUI covers nearly everything in our table, with **a server to set up and a model to connect**.\n\nJan is a normal desktop app you download and open, with a model that runs on your own computer.",
+  lead: "ChatGPT comes with a model ready to answer your first question, and Jan is a normal desktop app you download and open, with a model that runs on your own computer. Open WebUI covers nearly everything in our table, once you set up a server and connect a model. **Which of those trades fits the way you want to chat?**",
   overview:
     "OpenAI lists web search and image generation among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can compare two models’ answers side by side.\n\nJan’s projects let every chat in them ask about the same files.",
   original: {

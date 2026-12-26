@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tldrawAlternatives: AlternativesGuide = {
   slug: "tldraw",
-  lead: "**Both tldraw and Excalidraw let you start sketching in a browser for free.** The choice comes down to how you organize drawings and what you want to change later.",
+  lead: "A quick sketch can grow into a project with pages of drawings and notes. If you switch from tldraw, **can you keep the drawings together and still edit them?**",
   overview:
     "Keep several pages in one tldraw drawing or turn a typed flowchart into movable boxes in Excalidraw. AFFiNE keeps your drawing and written notes together in one document.",
   compatibility: {

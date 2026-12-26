@@ -16,7 +16,7 @@ export const mermaid: AppGuide = {
     "For diagrams that keep changing, **edit a line of text and the whole picture rearranges itself.** Save the text with your documentation so the next person can update it.",
   verdict: {
     intro:
-      "**Choose Mermaid Live Editor for diagrams that change often.** Edit the text and the diagram rearranges itself, but you can’t drag boxes freely and a shared link is a snapshot.",
+      "Mermaid Live Editor turns text into diagrams. When a process changes every week, **the time you spend rearranging boxes** can matter more than drawing the first version.",
     good: [
       "**It’s at its best showing who does what, and when.** List the messages in order and the layout takes care of itself. Numbered steps, notes and “either this or that” boxes take a short line each.",
       "**Start with a working diagram.** Load a sample from the sidebar and replace its labels with your own. The picture changes as you type.",
@@ -99,7 +99,7 @@ export const mermaid: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to Mermaid Live Editor for sequences, database diagrams and small flowcharts that change often.** Keep the text with your project so the next person can update it.\n\n**Stay with Lucidchart if you need to arrange shapes by hand, exchange Visio files or edit together.**",
+    "**Switch to Mermaid Live Editor for sequences, database diagrams and small flowcharts that change often.** Edit the text and the diagram rearranges itself.\n\nKeep the text with your project and send a fresh link after each change. A shared link is a snapshot.\n\n**Stay with Lucidchart if you need to arrange shapes by hand, exchange Visio files or edit together.**",
   feedback:
     "We used Mermaid Live Editor 13.0.0 in a browser. The Lucidchart comparison comes from Lucid’s documentation and user reports.",
   original: "lucidchart",

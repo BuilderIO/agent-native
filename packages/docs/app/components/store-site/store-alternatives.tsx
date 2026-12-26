@@ -1300,30 +1300,10 @@ function AppSections({
               <div
                 className={
                   slides.length > 0 || shot
-                    ? "mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
+                    ? "mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
                     : "mt-4"
                 }
               >
-                {gallery.length > 0 ? (
-                  <StickyMedia>
-                    <InterfaceGallery slides={gallery} largeThumbs />
-                  </StickyMedia>
-                ) : (
-                  illustration && (
-                    <StickyMedia>
-                      <StoreScreenshot
-                        {...illustration}
-                        hero={false}
-                        className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
-                      />
-                      {illustration.src && pictureCredit(illustration.src) && (
-                        <p className={"mt-3 mb-0 " + creditText}>
-                          <PictureCredit src={illustration.src} />
-                        </p>
-                      )}
-                    </StickyMedia>
-                  )
-                )}
                 <div className="flex min-w-0 max-w-prose flex-col items-start gap-5">
                   {notes.map(
                     ([heading, copy]) =>
@@ -1365,6 +1345,26 @@ function AppSections({
                     {actions}
                   </div>
                 </div>
+                {gallery.length > 0 ? (
+                  <StickyMedia>
+                    <InterfaceGallery slides={gallery} largeThumbs />
+                  </StickyMedia>
+                ) : (
+                  illustration && (
+                    <StickyMedia>
+                      <StoreScreenshot
+                        {...illustration}
+                        hero={false}
+                        className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
+                      />
+                      {illustration.src && pictureCredit(illustration.src) && (
+                        <p className={"mt-3 mb-0 " + creditText}>
+                          <PictureCredit src={illustration.src} />
+                        </p>
+                      )}
+                    </StickyMedia>
+                  )
+                )}
               </div>
             )}
             {reports && !text?.review && (
