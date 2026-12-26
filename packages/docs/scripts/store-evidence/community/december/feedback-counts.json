@@ -398,12 +398,20 @@
       }
     ]
   },
+  "Agent-Native Calendar": {
+    "finalCheck": true,
+    "sources": []
+  },
   "Agent-Native Clips": {
     "finalCheck": true,
     "sources": [],
     "bugReports": {
       "GitHub": 1
     }
+  },
+  "Agent-Native Mail": {
+    "finalCheck": true,
+    "sources": []
   },
   "Amplitude": {
     "finalCheck": true,
@@ -1627,6 +1635,21 @@
         "label": "Linux app store reviews",
         "counts": [2, 0, 2],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.datagrip-UueDuFgOtZpJgI0RDYnfpRL0QVOV08si"
+      }
+    ]
+  },
+  "DbGate": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "G2",
+        "counts": [2, 13, 0],
+        "href": "https://www.g2.com/products/dbgate/reviews"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [1, 2, 0],
+        "href": "https://hn.algolia.com/?dateRange=all&page=0&prefix=false&query=dbgate&sort=byDate&type=comment"
       }
     ]
   },
@@ -5807,6 +5830,21 @@
     "bugReports": {
       "GitHub": 62
     }
+  },
+  "iTerm2": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [17, 4, 17],
+        "href": "https://hn.algolia.com/?dateRange=all&page=0&prefix=false&query=iterm2&sort=byDate&type=comment"
+      },
+      {
+        "label": "G2",
+        "counts": [1, 3, 0],
+        "href": "https://www.g2.com/products/iterm2/reviews"
+      }
+    ]
   },
   "openDAW": {
     "finalCheck": true,
