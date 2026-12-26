@@ -3,7 +3,7 @@ import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const arcNote =
-  "Arc wasn’t in this speed test, so these grades don’t say how Chrome, Brave and Zen compare with Arc.";
+  "We timed Chrome, Brave and Zen against each other. Arc wasn’t in this test, so the grades don’t say how they compare with Arc.";
 
 export const arc: GuideData = {
   slug: "arc",
