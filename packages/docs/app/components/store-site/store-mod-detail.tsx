@@ -340,16 +340,16 @@ function Benefits({
   value: NonNullable<ReturnType<typeof modBenefits>>;
 }) {
   return (
-    <>
+    <div className="grid gap-4">
       <ul className="m-0 grid list-disc gap-2 ps-5 text-base leading-relaxed">
         {value.points.map((point) => (
           <li key={point}>{point}</li>
         ))}
       </ul>
-      <p className="m-0 mt-1 text-base leading-relaxed text-[var(--b-text-secondary)]">
+      <p className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]">
         {value.howTo}
       </p>
-    </>
+    </div>
   );
 }
 
