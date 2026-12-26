@@ -647,6 +647,21 @@
       "LilyPond and Frescobaldi": "1 of 20 files, opening only. LilyPond 2.24.4 on Debian 13 Linux (aarch64) read each MusicXML file with its musicxml2ly converter; Frescobaldi imports MusicXML with the same LilyPond tool. One score came out right, 15 opened with mistakes (missing ties and hairpins, words under wrong notes), and 4 gave no page because the converter stopped or wrote LilyPond text it could not read. No audio was used or checked."
     }
   },
+  "chatgpt": {
+    "label": "ChatGPT conversations imported",
+    "total": 10,
+    "passed": {},
+    "separate": {
+      "Open WebUI": {
+        "method": "open",
+        "sampleLabel": "chats, JSON import only",
+        "passed": 10,
+        "total": 10,
+        "label": "ChatGPT conversations imported from JSON",
+        "detail": "We made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. We didn’t test direct ZIP import, attachments or moving chats back to ChatGPT."
+      }
+    }
+  },
   "claude-code": {
     "label": "Package folders whose package.json kept our edit",
     "total": 10,
