@@ -3073,24 +3073,24 @@
       "t": "開啟筆記本搜尋，選擇檢查範圍，再選擇 Find broken links。"
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "21d15e786df9",
-      "t": "先閱讀他人的郵件，電子報和自動通知留待稍後處理，兩邊的郵件都不會遺漏。"
+      "h": "85504a9566ce",
+      "t": "在 MailCraft 範例收件匣中，你可以將私人郵件與電子報分開閱讀。你可以匯入已儲存的 .eml 和 .mbox 檔案，但無法在此連線即時收件匣。"
     },
     "mod:mailcraft-split-inbox:points.0": {
-      "h": "935b49f2970d",
-      "t": "Direct 和 Lists 分頁會即時顯示對話數量，兩邊都會保留日期標題。"
+      "h": "15eb36bb5962",
+      "t": "使用 Direct 檢視私人對話，使用 Lists 檢視電子報、郵件群組、帳單通知和自動更新。"
     },
     "mod:mailcraft-split-inbox:points.1": {
-      "h": "7deb517f54d8",
-      "t": "你可以先將郵寄清單、電子報、帳單通知和自動更新留在 Lists，稍後再看。"
+      "h": "304740ecb8d8",
+      "t": "每個分頁都會顯示即時對話數量，且兩種檢視模式中都會保留日期標題。"
     },
     "mod:mailcraft-split-inbox:points.2": {
-      "h": "2107461ae76e",
-      "t": "郵件會留在原處，按 Esc 就能立即返回整合收件匣。"
+      "h": "b3d4758c9ab1",
+      "t": "按 Esc 即可在不移動郵件的情況下重新一起檢視所有範例郵件。"
     },
     "mod:mailcraft-split-inbox:howTo": {
-      "h": "664b121d2ebd",
-      "t": "開啟郵件上方的 By Date 選單並選擇 Split inbox。從收件匣頂端切換 Direct 和 Lists。"
+      "h": "8f7fe447b8d9",
+      "t": "在範例收件匣中開啟 By Date 選單，選擇 Split inbox。在郵件上方切換 Direct 和 Lists。"
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "496ee8015078",
@@ -3310,7 +3310,7 @@
     },
     "mod:photocraft-smooth-brush:points.0": {
       "h": "8c99ee5b9910",
-      "t": "比較快速和緩慢繪製的迴圈，看看筆畫在哪些位置產生變化。"
+      "t": "比較快速畫出的圓環與慢速畫出的圓環，看看筆觸在哪裡產生變化。"
     },
     "mod:photocraft-smooth-brush:points.1": {
       "h": "60f13fd35497",
@@ -3318,7 +3318,7 @@
     },
     "mod:photocraft-smooth-brush:howTo": {
       "h": "4f2cd839a013",
-      "t": "如果您已經安裝這個模組，可以試試小型硬筆刷，並將平滑度設為 10%。"
+      "t": "如果你已經安裝了這個 Mod，可以試試將平滑度設為 10% 的小號硬邊筆刷。"
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "211d4b4411f7",
@@ -3493,8 +3493,8 @@
       "t": "請檢查結果，因為隆隆聲和低沉的人聲也可能觸發偵測器。您的音訊不會被修改。"
     },
     "mod:audacity-detect-plosives:howTo": {
-      "h": "7cd04c6325cb",
-      "t": "選擇 Analyze → Nyquist → Agent Native → Detect plosives。在 Audacity 中使用 Undo 可移除標籤軌道。"
+      "h": "a8aed6209b65",
+      "t": "在 Analyze → Nyquist 下開啟該 Mod 的子選單並選擇 Detect plosives。在 Audacity 中復原即可移除標籤軌。"
     },
     "mod:audacity-tame-sibilance:intro": {
       "h": "26f9a47e58a2",
@@ -3509,8 +3509,8 @@
       "t": "將 reduction 設為零即可略過處理。在 Audacity 中使用 Undo 可還原原始音訊。"
     },
     "mod:audacity-tame-sibilance:howTo": {
-      "h": "11ee4520a169",
-      "t": "選擇 Effect → Nyquist → Agent Native → Tame sibilance，然後按 Apply。"
+      "h": "6b8b4ff899a1",
+      "t": "在 Effect → Nyquist 下開啟該 Mod 的子選單，選擇 Tame sibilance 並按一下 Apply。"
     }
   }
 }

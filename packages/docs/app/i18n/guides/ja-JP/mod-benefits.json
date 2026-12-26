@@ -3073,24 +3073,24 @@
       "t": "ノートブック検索を開き、チェックする範囲を選んでFind broken linksを選択します。"
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "21d15e786df9",
-      "t": "人からのメールを先に読み、ニュースレターや自動通知は後で確認できます。どちらも埋もれません。"
+      "h": "85504a9566ce",
+      "t": "MailCraft のサンプル受信トレイでは、個人宛てのメッセージをニュースレターと分けて読めます。保存済みの .eml および .mbox ファイルはインポートできますが、ここでライブの受信トレイを接続することはできません。"
     },
     "mod:mailcraft-split-inbox:points.0": {
-      "h": "935b49f2970d",
-      "t": "DirectタブとListsタブにはリアルタイムの会話数が表示され、どちらのタブでも日付の見出しが維持されます。"
+      "h": "15eb36bb5962",
+      "t": "Direct は個人的なやり取りに、Lists はニュースレター、メーリングリスト、請求通知、自動更新に使えます。"
     },
     "mod:mailcraft-split-inbox:points.1": {
-      "h": "7deb517f54d8",
-      "t": "メーリングリスト、ニュースレター、請求通知、自動更新は、後で確認できるようListsにまとめておけます。"
+      "h": "304740ecb8d8",
+      "t": "各タブで会話数をリアルタイムに確認でき、どちらの表示でも日付見出しがそのまま残ります。"
     },
     "mod:mailcraft-split-inbox:points.2": {
-      "h": "2107461ae76e",
-      "t": "メッセージの場所は変わりません。Escを押すと統合受信トレイにすぐ戻ります。"
+      "h": "b3d4758c9ab1",
+      "t": "Esc を押すと、サンプルメッセージを移動せずにすべてまとめて再表示できます。"
     },
     "mod:mailcraft-split-inbox:howTo": {
-      "h": "664b121d2ebd",
-      "t": "メッセージの上にあるBy Dateメニューを開き、Split inboxを選びます。受信トレイ上部でDirectとListsを切り替えます。"
+      "h": "8f7fe447b8d9",
+      "t": "サンプル受信トレイで By Date メニューを開き、Split inbox を選択します。メッセージの上部で Direct と Lists を切り替えます。"
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "496ee8015078",
@@ -3310,7 +3310,7 @@
     },
     "mod:photocraft-smooth-brush:points.0": {
       "h": "8c99ee5b9910",
-      "t": "速いループと遅いループを比較して、ストロークが変わる場所を確認できます。"
+      "t": "速く描いたループとゆっくり描いたループを比べて、ストロークの変化を確認できます。"
     },
     "mod:photocraft-smooth-brush:points.1": {
       "h": "60f13fd35497",
@@ -3318,7 +3318,7 @@
     },
     "mod:photocraft-smooth-brush:howTo": {
       "h": "4f2cd839a013",
-      "t": "すでにこのModをお持ちの場合は、スムージングを10%に設定した小さめの硬いブラシをお試しください。"
+      "t": "すでにモッドを入れている場合は、スムージングを 10% に設定した小さめのハードブラシで試してみてください。"
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "211d4b4411f7",
@@ -3493,8 +3493,8 @@
       "t": "結果を確認してください。低いノイズや低い声にも検出器が反応することがあります。音声は変更されません。"
     },
     "mod:audacity-detect-plosives:howTo": {
-      "h": "7cd04c6325cb",
-      "t": "「Analyze → Nyquist → Agent Native → Detect plosives」を選択します。Audacity で Undo を使うと、ラベルトラックを削除できます。"
+      "h": "a8aed6209b65",
+      "t": "Analyze → Nyquist からモッドのサブメニューを開き、Detect plosives を選択します。Audacity で取り消すとラベルトラックが削除されます。"
     },
     "mod:audacity-tame-sibilance:intro": {
       "h": "26f9a47e58a2",
@@ -3509,8 +3509,8 @@
       "t": "処理を無効にするには、低減量をゼロに設定します。Audacity で Undo を使うと、元の音声に戻ります。"
     },
     "mod:audacity-tame-sibilance:howTo": {
-      "h": "11ee4520a169",
-      "t": "「Effect → Nyquist → Agent Native → Tame sibilance」を選び、「Apply」を選択します。"
+      "h": "6b8b4ff899a1",
+      "t": "Effect → Nyquist からモッドのサブメニューを開き、Tame sibilance を選択して Apply をクリックします。"
     }
   }
 }

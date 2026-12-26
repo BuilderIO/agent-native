@@ -3073,24 +3073,24 @@
       "t": "노트북 검색을 열고 확인할 범위를 선택한 다음 Find broken links를 선택하세요."
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "21d15e786df9",
-      "t": "사람이 보낸 메일을 먼저 읽고 뉴스레터와 자동 알림은 나중에 확인하세요. 어느 쪽도 놓치지 않습니다."
+      "h": "85504a9566ce",
+      "t": "MailCraft 샘플 받은편지함에서는 개인 메시지를 뉴스레터와 분리해 읽을 수 있습니다. 저장된 .eml 및 .mbox 파일을 가져올 수 있지만 여기서는 실시간 받은편지함을 연결할 수 없습니다."
     },
     "mod:mailcraft-split-inbox:points.0": {
-      "h": "935b49f2970d",
-      "t": "Direct 및 Lists 탭에 실시간 대화 수가 표시되며 날짜 제목은 두 탭 모두에서 그대로 유지됩니다."
+      "h": "15eb36bb5962",
+      "t": "개인 대화는 Direct에서, 뉴스레터·메일링 리스트·청구 안내·자동 업데이트는 Lists에서 확인하세요."
     },
     "mod:mailcraft-split-inbox:points.1": {
-      "h": "7deb517f54d8",
-      "t": "메일링 리스트, 뉴스레터, 청구 알림 및 자동 업데이트는 나중에 확인할 수 있도록 Lists에 둘 수 있습니다."
+      "h": "304740ecb8d8",
+      "t": "각 탭에서 실시간 대화 수를 볼 수 있으며 두 보기 모두에서 날짜 머리글이 유지됩니다."
     },
     "mod:mailcraft-split-inbox:points.2": {
-      "h": "2107461ae76e",
-      "t": "메시지는 원래 위치에 유지되며 Esc를 누르면 통합 받은편지함으로 바로 돌아갑니다."
+      "h": "b3d4758c9ab1",
+      "t": "Esc를 누르면 이동 없이 모든 샘플 메시지를 다시 함께 볼 수 있습니다."
     },
     "mod:mailcraft-split-inbox:howTo": {
-      "h": "664b121d2ebd",
-      "t": "메시지 위의 By Date 메뉴를 열고 Split inbox를 선택하세요. 받은편지함 상단에서 Direct와 Lists를 전환하세요."
+      "h": "8f7fe447b8d9",
+      "t": "샘플 받은편지함에서 By Date 메뉴를 열고 Split inbox를 선택하세요. 메시지 위에서 Direct와 Lists 사이를 전환할 수 있습니다."
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "496ee8015078",
@@ -3310,7 +3310,7 @@
     },
     "mod:photocraft-smooth-brush:points.0": {
       "h": "8c99ee5b9910",
-      "t": "빠르게 그린 선과 천천히 그린 선을 비교해 획이 달라지는 부분을 확인하세요."
+      "t": "빠르게 그린 고리와 천천히 그린 고리를 비교해 획이 어디서 달라지는지 확인하세요."
     },
     "mod:photocraft-smooth-brush:points.1": {
       "h": "60f13fd35497",
@@ -3318,7 +3318,7 @@
     },
     "mod:photocraft-smooth-brush:howTo": {
       "h": "4f2cd839a013",
-      "t": "이미 모드가 있다면 부드럽게 설정을 10%로 둔 작은 하드 브러시를 사용해 보세요."
+      "t": "이미 모드가 설치되어 있다면 부드럽게 설정을 10%로 맞춘 작은 하드 브러시로 시도해 보세요."
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "211d4b4411f7",
@@ -3493,8 +3493,8 @@
       "t": "럼블 소리와 낮은 음역의 목소리도 감지될 수 있으니 결과를 확인하세요. 오디오는 변경되지 않습니다."
     },
     "mod:audacity-detect-plosives:howTo": {
-      "h": "7cd04c6325cb",
-      "t": "Analyze → Nyquist → Agent Native → Detect plosives를 선택하세요. Audacity에서 실행 취소를 하면 레이블 트랙이 제거됩니다."
+      "h": "a8aed6209b65",
+      "t": "Analyze → Nyquist에서 모드 하위 메뉴를 열고 Detect plosives를 선택하세요. Audacity에서 실행 취소하면 레이블 트랙이 제거됩니다."
     },
     "mod:audacity-tame-sibilance:intro": {
       "h": "26f9a47e58a2",
@@ -3509,8 +3509,8 @@
       "t": "처리를 건너뛰려면 감소량을 0으로 설정하세요. Audacity에서 실행 취소를 하면 원본 오디오가 복원됩니다."
     },
     "mod:audacity-tame-sibilance:howTo": {
-      "h": "11ee4520a169",
-      "t": "Effect → Nyquist → Agent Native → Tame sibilance를 선택하고 Apply를 누르세요."
+      "h": "6b8b4ff899a1",
+      "t": "Effect → Nyquist에서 모드 하위 메뉴를 열고 Tame sibilance를 선택한 다음 Apply를 클릭하세요."
     }
   }
 }

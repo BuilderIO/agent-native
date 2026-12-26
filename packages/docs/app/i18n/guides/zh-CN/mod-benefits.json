@@ -3073,24 +3073,24 @@
       "t": "打开笔记本搜索，选择要检查的范围，然后选择“查找失效链接”。"
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "21d15e786df9",
-      "t": "先阅读来自他人的邮件，把新闻简报和自动通知留到之后处理，同时确保两类邮件都不会遗漏。"
+      "h": "85504a9566ce",
+      "t": "在 MailCraft 示例收件箱中，你可以将私人邮件与新闻简报分开阅读。你可以导入已保存的 .eml 和 .mbox 文件，但无法在此连接实时收件箱。"
     },
     "mod:mailcraft-split-inbox:points.0": {
-      "h": "935b49f2970d",
-      "t": "“直接”和“列表”标签页会实时显示对话数量，两个标签页中的日期标题也会保留。"
+      "h": "15eb36bb5962",
+      "t": "使用 Direct 查看私人对话，使用 Lists 查看新闻简报、邮件列表、账单通知和自动更新。"
     },
     "mod:mailcraft-split-inbox:points.1": {
-      "h": "7deb517f54d8",
-      "t": "你可以把邮件列表、新闻简报、账单通知和自动更新留在“列表”中，之后再处理。"
+      "h": "304740ecb8d8",
+      "t": "每个标签页都会显示实时对话数量，且两种视图中都会保留日期标题。"
     },
     "mod:mailcraft-split-inbox:points.2": {
-      "h": "2107461ae76e",
-      "t": "你的邮件会保留在原处，按 Esc 可立即返回统一收件箱。"
+      "h": "b3d4758c9ab1",
+      "t": "按 Esc 可在不移动邮件的情况下重新一起查看所有示例邮件。"
     },
     "mod:mailcraft-split-inbox:howTo": {
-      "h": "664b121d2ebd",
-      "t": "打开邮件上方的“按日期”菜单并选择“拆分收件箱”。在收件箱顶部切换“直接”和“列表”。"
+      "h": "8f7fe447b8d9",
+      "t": "在示例收件箱中打开 By Date 菜单，选择 Split inbox。在邮件上方切换 Direct 和 Lists。"
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "496ee8015078",
@@ -3310,7 +3310,7 @@
     },
     "mod:photocraft-smooth-brush:points.0": {
       "h": "8c99ee5b9910",
-      "t": "比较快速和缓慢绘制的曲线，查看笔画在哪些位置发生变化。"
+      "t": "对比快速画出的圆环和慢速画出的圆环，看看笔触在何处发生变化。"
     },
     "mod:photocraft-smooth-brush:points.1": {
       "h": "60f13fd35497",
@@ -3318,7 +3318,7 @@
     },
     "mod:photocraft-smooth-brush:howTo": {
       "h": "4f2cd839a013",
-      "t": "如果您已安装该模组，可以试试小号硬边画笔，并将平滑度设为 10%。"
+      "t": "如果你已经安装了该 Mod，可以试试将平滑度设为 10% 的小号硬边画笔。"
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "211d4b4411f7",
@@ -3493,8 +3493,8 @@
       "t": "请检查结果，因为轰鸣声和低沉的人声也可能触发检测。您的音频不会被更改。"
     },
     "mod:audacity-detect-plosives:howTo": {
-      "h": "7cd04c6325cb",
-      "t": "选择 Analyze → Nyquist → Agent Native → Detect plosives。在 Audacity 中使用 Undo 可移除标签轨道。"
+      "h": "a8aed6209b65",
+      "t": "在 Analyze → Nyquist 下打开该 Mod 的子菜单并选择 Detect plosives。在 Audacity 中撤销即可移除标签轨道。"
     },
     "mod:audacity-tame-sibilance:intro": {
       "h": "26f9a47e58a2",
@@ -3509,8 +3509,8 @@
       "t": "将衰减量设为零即可绕过处理。在 Audacity 中使用 Undo 可恢复原始音频。"
     },
     "mod:audacity-tame-sibilance:howTo": {
-      "h": "11ee4520a169",
-      "t": "选择 Effect → Nyquist → Agent Native → Tame sibilance，然后选择 Apply。"
+      "h": "6b8b4ff899a1",
+      "t": "在 Effect → Nyquist 下打开该 Mod 的子菜单，选择 Tame sibilance 并点击 Apply。"
     }
   }
 }

@@ -3073,24 +3073,24 @@
       "t": "Ouvrez la recherche dans le carnet, choisissez la zone à vérifier et sélectionnez Find broken links."
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "21d15e786df9",
-      "t": "Consultez d’abord les e-mails des personnes, et gardez les newsletters et les notifications automatiques pour plus tard, sans risquer d’en perdre dans l’un ou l’autre groupe."
+      "h": "85504a9566ce",
+      "t": "Dans la boîte d’exemple de MailCraft, vous pouvez lire vos messages personnels séparément des newsletters. Vous pouvez importer des fichiers .eml et .mbox enregistrés, mais vous ne pouvez pas connecter une boîte active ici."
     },
     "mod:mailcraft-split-inbox:points.0": {
-      "h": "935b49f2970d",
-      "t": "Les onglets Direct et Lists affichent le nombre de conversations en temps réel, et vos en-têtes de date restent en place dans les deux."
+      "h": "15eb36bb5962",
+      "t": "Utilisez Direct pour les conversations personnelles et Lists pour les newsletters, listes de diffusion, factures et notifications automatiques."
     },
     "mod:mailcraft-split-inbox:points.1": {
-      "h": "7deb517f54d8",
-      "t": "Vous pouvez garder les listes de diffusion, newsletters, avis de facturation et mises à jour automatiques dans Lists pour les consulter plus tard."
+      "h": "304740ecb8d8",
+      "t": "Vous voyez le nombre de conversations en temps réel sur chaque onglet et conservez les en-têtes de date dans les deux vues."
     },
     "mod:mailcraft-split-inbox:points.2": {
-      "h": "2107461ae76e",
-      "t": "Vos messages restent à leur place, et Esc rétablit directement la boîte de réception unifiée."
+      "h": "b3d4758c9ab1",
+      "t": "Appuyez sur Esc pour revoir tous les messages d’exemple ensemble sans les déplacer."
     },
     "mod:mailcraft-split-inbox:howTo": {
-      "h": "664b121d2ebd",
-      "t": "Ouvrez le menu By Date au-dessus de vos messages et choisissez Split inbox. Passez de Direct à Lists en haut de votre boîte de réception."
+      "h": "8f7fe447b8d9",
+      "t": "Dans la boîte d’exemple, ouvrez le menu By Date et choisissez Split inbox. Basculez entre Direct et Lists au-dessus des messages."
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "496ee8015078",
@@ -3310,7 +3310,7 @@
     },
     "mod:photocraft-smooth-brush:points.0": {
       "h": "8c99ee5b9910",
-      "t": "Comparez un tracé rapide à un tracé lent pour voir où le trait change."
+      "t": "Comparez une boucle rapide et une boucle lente pour voir où le trait change."
     },
     "mod:photocraft-smooth-brush:points.1": {
       "h": "60f13fd35497",
@@ -3318,7 +3318,7 @@
     },
     "mod:photocraft-smooth-brush:howTo": {
       "h": "4f2cd839a013",
-      "t": "Si vous avez déjà le mod, essayez un petit pinceau dur avec le lissage réglé sur 10%."
+      "t": "Si vous avez déjà le mod, essayez un petit pinceau dur avec le lissage réglé à 10%."
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "211d4b4411f7",
@@ -3493,8 +3493,8 @@
       "t": "Vérifiez les résultats, car les grondements et les voix graves peuvent aussi déclencher la détection. Votre audio n’est jamais modifié."
     },
     "mod:audacity-detect-plosives:howTo": {
-      "h": "7cd04c6325cb",
-      "t": "Choisissez Analyze → Nyquist → Agent Native → Detect plosives. Undo dans Audacity supprime la piste d’étiquettes."
+      "h": "a8aed6209b65",
+      "t": "Sous Analyze → Nyquist, ouvrez le sous-menu du mod et choisissez Detect plosives. Annuler dans Audacity supprime la piste d’étiquettes."
     },
     "mod:audacity-tame-sibilance:intro": {
       "h": "26f9a47e58a2",
@@ -3509,8 +3509,8 @@
       "t": "Réglez la réduction sur zéro pour contourner le traitement. Undo dans Audacity restaure l’audio d’origine."
     },
     "mod:audacity-tame-sibilance:howTo": {
-      "h": "11ee4520a169",
-      "t": "Choisissez Effect → Nyquist → Agent Native → Tame sibilance et Apply."
+      "h": "6b8b4ff899a1",
+      "t": "Sous Effect → Nyquist, ouvrez le sous-menu du mod, choisissez Tame sibilance puis cliquez sur Apply."
     }
   }
 }

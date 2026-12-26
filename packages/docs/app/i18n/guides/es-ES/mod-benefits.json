@@ -3073,24 +3073,24 @@
       "t": "Abre la búsqueda del cuaderno, elige el área que quieres comprobar y selecciona Find broken links."
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "21d15e786df9",
-      "t": "Lee primero los correos de otras personas y deja para más tarde los boletines y avisos automáticos, sin perder de vista ninguno de los dos grupos."
+      "h": "85504a9566ce",
+      "t": "En la bandeja de ejemplo de MailCraft puedes leer los mensajes personales separados de los boletines. Puedes importar archivos .eml y .mbox guardados, pero aquí no puedes conectar una bandeja en directo."
     },
     "mod:mailcraft-split-inbox:points.0": {
-      "h": "935b49f2970d",
-      "t": "Las pestañas Direct y Lists muestran recuentos de conversaciones actualizados, y los encabezados de fecha se mantienen en ambas."
+      "h": "15eb36bb5962",
+      "t": "Usa Direct para conversaciones personales y Lists para boletines, listas de correo, avisos de facturación y actualizaciones automáticas."
     },
     "mod:mailcraft-split-inbox:points.1": {
-      "h": "7deb517f54d8",
-      "t": "Puedes dejar para más tarde las listas de correo, los boletines, los avisos de facturación y las actualizaciones automáticas en Lists."
+      "h": "304740ecb8d8",
+      "t": "Puedes ver el recuento de conversaciones en vivo en cada pestaña y mantener los encabezados de fecha en ambas vistas."
     },
     "mod:mailcraft-split-inbox:points.2": {
-      "h": "2107461ae76e",
-      "t": "Tus mensajes se quedan donde están y Esc recupera al instante la bandeja de entrada unificada."
+      "h": "b3d4758c9ab1",
+      "t": "Pulsa Esc para volver a ver juntos todos los mensajes de ejemplo sin moverlos."
     },
     "mod:mailcraft-split-inbox:howTo": {
-      "h": "664b121d2ebd",
-      "t": "Abre el menú By Date encima de tus mensajes y elige Split inbox. Cambia entre Direct y Lists en la parte superior de la bandeja de entrada."
+      "h": "8f7fe447b8d9",
+      "t": "En la bandeja de ejemplo, abre el menú By Date y elige Split inbox. Cambia entre Direct y Lists sobre los mensajes."
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "496ee8015078",
@@ -3310,7 +3310,7 @@
     },
     "mod:photocraft-smooth-brush:points.0": {
       "h": "8c99ee5b9910",
-      "t": "Compare un trazo rápido con uno lento para ver dónde cambia el trazo."
+      "t": "Compara un bucle rápido con uno lento para ver dónde cambia el trazo."
     },
     "mod:photocraft-smooth-brush:points.1": {
       "h": "60f13fd35497",
@@ -3318,7 +3318,7 @@
     },
     "mod:photocraft-smooth-brush:howTo": {
       "h": "4f2cd839a013",
-      "t": "Si ya tiene el mod, pruebe con un pincel pequeño y duro, con el suavizado al 10%."
+      "t": "Si ya tienes el mod, prueba un pincel duro pequeño con el suavizado al 10%."
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "211d4b4411f7",
@@ -3493,8 +3493,8 @@
       "t": "Revise los resultados, ya que los retumbes y las voces graves también pueden activar el detector. El audio nunca se modifica."
     },
     "mod:audacity-detect-plosives:howTo": {
-      "h": "7cd04c6325cb",
-      "t": "Elija Analyze → Nyquist → Agent Native → Detect plosives. Deshacer en Audacity elimina la pista de etiquetas."
+      "h": "a8aed6209b65",
+      "t": "En Analyze → Nyquist, abre el submenú del mod y elige Detect plosives. Deshacer en Audacity elimina la pista de etiquetas."
     },
     "mod:audacity-tame-sibilance:intro": {
       "h": "26f9a47e58a2",
@@ -3509,8 +3509,8 @@
       "t": "Ajuste la reducción a cero para omitir el procesamiento. Deshacer en Audacity restaura el audio original."
     },
     "mod:audacity-tame-sibilance:howTo": {
-      "h": "11ee4520a169",
-      "t": "Elija Effect → Nyquist → Agent Native → Tame sibilance y pulse Apply."
+      "h": "6b8b4ff899a1",
+      "t": "En Effect → Nyquist, abre el submenú del mod, elige Tame sibilance y haz clic en Apply."
     }
   }
 }
