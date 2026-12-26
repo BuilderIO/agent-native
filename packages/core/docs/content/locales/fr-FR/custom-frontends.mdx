@@ -1,53 +1,29 @@
 ---
 title: "Utiliser un frontend personnalisé"
-description: "Chargez votre propre version compilée de l’interface d’Agent-Native dans l’application de bureau et revenez à la version intégrée à tout moment."
+description: "Chargez votre propre version des écrans de l’application de bureau et revenez à tout moment aux écrans intégrés."
 ---
 
-# Utiliser un frontend personnalisé {#use-a-custom-frontend}
+# Utiliser un frontend personnalisé
 
-Le frontend est la partie visible de l’application de bureau Agent-Native, avec ses écrans et ses chats. Le réglage **Use Custom Frontend…** permet de charger une autre version compilée à partir du code à la place de la version intégrée. Vos connexions et réglages sont conservés et vos agents continuent de fonctionner.
+Le frontend est ce que vous voyez dans l’application de bureau Agent-Native : ses écrans et ses conversations. Vous pouvez charger un frontend différent à sa place. Vos connexions, vos réglages et vos agents en cours d’exécution restent en place.
 
-La plupart des utilisateurs n’ont pas besoin de ce réglage. Pour modifier une application d’Apps et mods, [créez un mod](/docs/mods#make-your-own-mod).
+Pour modifier une seule application, [créez plutôt un mod](/docs/mods#make-your-own-mod).
 
-<Callout tone="warning">
+## Ce qu’il vous faut
 
-**N’utilisez que du code de confiance.** Un frontend personnalisé a les mêmes droits que vous. Il peut lire vos conversations, accéder aux ordinateurs connectés et exécuter des commandes. Cela vaut aussi pour toutes les modifications ultérieures du code, y compris celles d’un agent.
+Un dossier contenant votre propre build du frontend, ou l’adresse d’un serveur de développement qui l’exécute sur cet ordinateur, sur votre réseau local ou sur votre réseau Tailscale. Utilisez-en un qui correspond à votre version de l’application. Le code du frontend intégré n’est pas public, donc ceci convient surtout aux personnes qui ont reçu un build.
 
-</Callout>
+## Charger votre build
 
-## Prérequis {#what-you-need}
-
-Il vous faut une version compilée pour l’application de bureau sous l’une des formes suivantes.
-
-- **Un dossier de compilation** contenant un fichier `index.html`.
-- **L’adresse d’un serveur de développement actif** qui utilise le même code frontend, par exemple `http://127.0.0.1:5733`. Le serveur doit se trouver sur cet ordinateur, sur votre réseau local ou sur votre réseau Tailscale. Les autres sites et serveurs ne fonctionnent pas ici.
-
-Le code source de l’interface d’Agent-Native n’est pas public. Ce réglage s’adresse donc surtout aux personnes qui ont reçu une version compilée. Choisissez-en une qui corresponde à votre version de l’application. Une version plus récente ou plus ancienne pourrait nécessiter des fonctionnalités absentes de votre application.
-
-## Charger votre version compilée {#load-your-build}
-
-1. Envoyez ou enregistrez ce que vous êtes en train de saisir. La fenêtre se recharge lors du changement.
-2. Dans la barre des menus, choisissez **View → Use Custom Frontend…**. Sous Windows et Linux, appuyez sur **Alt** pour afficher le menu.
-3. Collez le chemin complet du dossier de compilation ou l’adresse du serveur de développement. Pour choisir un dossier, sélectionnez **Browse…**.
+1. Envoyez ou enregistrez tout ce que vous êtes en train de saisir. La fenêtre se recharge lorsque vous changez de frontend.
+2. Choisissez **View → Use Custom Frontend…**. Sous Windows et Linux, appuyez sur **Alt** pour afficher le menu.
+3. Choisissez **Browse…** pour sélectionner le dossier, ou collez l’adresse du serveur, par exemple `http://127.0.0.1:5733`.
 4. Choisissez **Trust and Use**.
 
-L’application mémorise votre choix sur cet ordinateur et charge le même frontend la fois suivante. Si la version compilée change, la fenêtre se recharge avec la nouvelle version sans vous redemander votre accord.
+Ne faites confiance qu’au code que vous connaissez. Un frontend personnalisé dispose du même accès que vous : il peut lire vos conversations, accéder à vos ordinateurs connectés et exécuter des commandes. Toute modification ultérieure le peut aussi.
 
-Si le serveur de développement tourne sur un autre ordinateur, l’application peut afficher **Trust this frontend server?** et une empreinte. Comparez-la à celle qui s’affiche dans le terminal où le serveur s’exécute. Continuez uniquement si elles correspondent et si vous faites confiance au réseau. Si **The frontend server identity has changed** apparaît, choisissez **Annuler** sauf si vous savez pourquoi l’identité a changé.
+Si le serveur se trouve sur un autre ordinateur et que l’application demande **Trust this frontend server?**, continuez uniquement si l’empreinte correspond à celle affichée là où le serveur s’exécute. Si elle indique ensuite que l’identité du serveur a changé, choisissez **Cancel**. Sur un réseau partagé, utilisez `https://` ou Tailscale.
 
-Une adresse commençant par `http://` peut exposer le code à d’autres personnes sur le même réseau. Sur un réseau partagé, utilisez `https://` ou Tailscale.
+## Revenir au frontend intégré {#switch-back}
 
-## Revenir à la version intégrée {#switch-back}
-
-Choisissez **View → Restaurer le frontend intégré**. Le menu fait partie de l’application de bureau et fonctionne même si votre version affiche une fenêtre vide ou défectueuse.
-
-## En cas de problème {#if-something-goes-wrong}
-
-- **"Enter the full path to a build folder containing index.html."** Le chemin est incorrect ou la compilation n’est pas terminée. Choisissez le dossier qui contient directement le fichier `index.html`.
-- **"Enter the root URL of a running Agent-Native development server…"** Le serveur est arrêté ou l’adresse ne correspond pas à un serveur de développement pour ce frontend. Collez uniquement l’adresse, par exemple `http://127.0.0.1:5733`, sans rien ajouter après.
-- **"Custom frontend unavailable."** Le dossier ou le serveur n’est plus disponible. Rétablissez l’accès au dossier ou redémarrez le serveur et choisissez **Réessayer**, ou choisissez **Utiliser le frontend intégré** pour revenir à la version intégrée.
-- **L’application s’est ouverte avec le frontend intégré.** La version enregistrée n’était pas disponible au démarrage. Rendez-la accessible, puis redémarrez l’application ou choisissez de nouveau **View → Use Custom Frontend…**.
-
-## Créer votre propre application {#build-your-own-app-instead}
-
-Pour créer une application distincte avec sa propre interface, consultez [Premiers pas](/docs/getting-started). Cette partie s’adresse aux développeurs.
+Choisissez **View → Restore Bundled Frontend**. Cela fonctionne même si votre frontend affiche une fenêtre vide.
