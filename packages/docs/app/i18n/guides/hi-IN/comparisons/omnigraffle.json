@@ -1,0 +1,736 @@
+{
+  "units": {
+    "alt:omnigraffle:lead": {
+      "h": "e0bc194462e5",
+      "t": "**सटीक जगह और लेयर वाले स्केल ड्रॉइंग के लिए OmniGraffle का इस्तेमाल जारी रखें।** साझा स्केच के लिए Excalidraw अच्छा है, जबकि Graphviz Online कनेक्शन की टेक्स्ट सूची से नेटवर्क का लेआउट बनाता है।"
+    },
+    "alt:omnigraffle:overview": {
+      "h": "a7bff0543d2a",
+      "t": "Excalidraw में मेहमान बिना खाता बनाए चित्र बना सकते हैं, लेकिन यह OmniGraffle फ़ाइलें नहीं खोल सकता। Graphviz Online DOT टेक्स्ट लेता है, और हमें OmniGraffle में DOT एक्सपोर्ट का विकल्प नहीं मिला।"
+    },
+    "alt:omnigraffle:orig.intro": {
+      "h": "873d4e65b098",
+      "t": "OmniGraffle Mac, iPhone और iPad पर डायग्राम, वायरफ़्रेम और प्लान बनाने का एक सटीक ड्रॉइंग ऐप है।"
+    },
+    "alt:omnigraffle:orig.slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "t": "OmniGraffle में बना बड़ा, रंगों से चिह्नित प्रक्रिया डायग्राम, किनारों पर रूलर के साथ"
+    },
+    "alt:omnigraffle:orig.slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "t": "OmniGraffle में बनाए गए तीन फ़ोन स्क्रीन, बाईं ओर कैनवस और लेयर की सूची के साथ"
+    },
+    "alt:omnigraffle:orig.slides[2].alt": {
+      "h": "45d744b69ca9",
+      "t": "लोगो के पास OmniGraffle का साइड पैनल, जिसमें इकाइयों, स्केल, ग्रिड और अपने आप लेआउट बनाने की सेटिंग हैं"
+    },
+    "alt:omnigraffle:orig.rev.intro": {
+      "h": "c74c00d05186",
+      "t": "OmniGraffle उन Mac उपयोगकर्ताओं के लिए है जिन्हें सटीकता, स्केल और बारीकी पसंद है। यहाँ इसकी सुविधाओं की जानकारी Omni के पेजों और उपयोगकर्ताओं से ली गई है, सिवाय हमारी DOT इम्पोर्ट जाँच के।"
+    },
+    "alt:omnigraffle:orig.rev.good[0]": {
+      "h": "b79fe07790ec",
+      "t": "**स्केल ड्रॉइंग और लेयर पहले से मौजूद हैं।** Omni के दस्तावेज़ बताते हैं कि असल दुनिया के स्केल पर ड्रॉइंग कैसे सेट करें और कैनवस पर लेबल को अलग लेयर में कैसे रखें।"
+    },
+    "alt:omnigraffle:orig.rev.good[1]": {
+      "h": "834cd42f57b8",
+      "t": "**अपने आप बने लेआउट को हाथ से बदला जा सकता है।** Omni का कहना है कि Graphviz इंजन पहले उलझे हुए नोड व्यवस्थित कर सकता है, फिर भीड़ वाले जंक्शन ठीक करने के लिए आप अलग-अलग बॉक्स खींच सकते हैं।"
+    },
+    "alt:omnigraffle:orig.rev.good[2]": {
+      "h": "6cf69055cba2",
+      "t": "**मालिक इसकी बारीकी की तारीफ़ करते हैं।** एक मालिक इसे हाथ से बनाए डायग्राम के लिए अब तक का अपना पसंदीदा ऐप बताते हैं, और दूसरे को macOS छोड़ने के कई साल बाद भी इसकी कमी महसूस होती है।"
+    },
+    "alt:omnigraffle:orig.rev.bad[0]": {
+      "h": "1d056416b8c3",
+      "t": "**यह आपको Apple हार्डवेयर तक सीमित रखता है।** OmniGraffle सिर्फ़ Mac, iPhone और iPad पर चलता है, इसलिए Windows इस्तेमाल करने वाले सहकर्मियों को Pro से तस्वीरें, PDFs या पुराने Visio एक्सपोर्ट मिलते हैं।"
+    },
+    "alt:omnigraffle:orig.rev.bad[1]": {
+      "h": "e2730bda4b7b",
+      "t": "**ज़रूरी एक्सपोर्ट Pro प्लान में ही मिलते हैं।** SVG एक्सपोर्ट, Visio सपोर्ट, टेबल और प्रेज़ेंटेशन मोड के लिए Pro चाहिए, जिसकी वजह से Mac की एकमुश्त कीमत में $100 और जुड़ते हैं।"
+    },
+    "alt:omnigraffle:orig.rev.bad[2]": {
+      "h": "130c214aedb1",
+      "t": "**एकमुश्त खरीद में Mac और iPad के ऐप अलग हैं।** Mac का एकमुश्त ऐप खरीदने पर iPhone और iPad वाला ऐप शामिल नहीं होता।"
+    },
+    "alt:omnigraffle:orig.rev.q[0].text": {
+      "h": "32206c9cad0f",
+      "t": "जब मुझे डायग्राम को हाथ से सही जगह पर रखना होता है, तो यह अब तक का मेरा पसंदीदा ऐप है"
+    },
+    "alt:omnigraffle:orig.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:omnigraffle:orig.rev.q[1].text": {
+      "h": "47b2c436556d",
+      "t": "Draw.io अच्छा है, लेकिन Omni में एक खास तरह की बारीकी थी।"
+    },
+    "alt:omnigraffle:orig.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:omnigraffle:orig.rev.q[2].text": {
+      "h": "0939daaaf1b8",
+      "t": "लेकिन यह सिर्फ़ Mac के लिए, डेस्कटॉप पर चलने वाला ऐप है। इसलिए मैं इसे अपने निजी प्रोजेक्ट तक ही रखता हूँ और काम पर इसका पूरा इस्तेमाल कभी नहीं कर सकता।"
+    },
+    "alt:omnigraffle:orig.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:omnigraffle:orig.rev.q[3].text": {
+      "h": "ab7ed7524a11",
+      "t": "मुझे नहीं लगता कि यह draw.io से $150-$250 बेहतर था, खासकर क्योंकि यह अलग-अलग प्लेटफ़ॉर्म पर नहीं चलता।"
+    },
+    "alt:omnigraffle:orig.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:omnigraffle:orig.rev.link": {
+      "h": "e6c3bf6f2111",
+      "t": "OmniGraffle पर जाएँ"
+    },
+    "alt:omnigraffle:orig.rev.qa[0].q": {
+      "h": "92e49e1a91b0",
+      "t": "क्या OmniGraffle का एक लाइसेंस मेरे Mac और iPad, दोनों पर काम करेगा?"
+    },
+    "alt:omnigraffle:orig.rev.qa[0].a": {
+      "h": "b6d48329f5df",
+      "t": "यह इस बात पर निर्भर करता है कि आप भुगतान कैसे करते हैं। $129.99 की सालाना सदस्यता में Mac, iPhone और iPad शामिल हैं। एकमुश्त खरीदने पर Mac ऐप और iPhone व iPad ऐप अलग-अलग खरीदने पड़ते हैं।"
+    },
+    "alt:omnigraffle:orig.rev.qa[0].sources[0]": {
+      "h": "0f2947f6762e",
+      "t": "OmniGraffle की कीमतें"
+    },
+    "alt:omnigraffle:orig.rev.qa[1].q": {
+      "h": "563f6ada57bb",
+      "t": "क्या OmniGraffle मेरे पुराने Mac पर चलेगा?"
+    },
+    "alt:omnigraffle:orig.rev.qa[1].a": {
+      "h": "1bcacf74ed12",
+      "t": "यह आपके macOS वर्शन पर निर्भर करता है। आपको macOS 14 या नया वर्शन चाहिए। iPhone या iPad पर आपको वर्शन 16 या नया चाहिए। भुगतान करने से पहले 14 दिन का मुफ़्त ट्रायल आज़माएँ।"
+    },
+    "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
+      "h": "0f2947f6762e",
+      "t": "OmniGraffle की कीमतें"
+    },
+    "alt:omnigraffle:orig.rev.qa[1].sources[1]": {
+      "h": "8070c3e5a70d",
+      "t": "OmniGraffle"
+    },
+    "alt:omnigraffle:orig.rev.qa[2].q": {
+      "h": "7d15927e2280",
+      "t": "अगर OmniGraffle मेरे काम का न हो, तो क्या मुझे पैसे वापस मिल सकते हैं?"
+    },
+    "alt:omnigraffle:orig.rev.qa[2].a": {
+      "h": "c97bd38bc84f",
+      "t": "हाँ, अगर आप Omni Group से इसे एकमुश्त खरीदते हैं, तो 30 दिनों के भीतर पैसे वापस मिल सकते हैं। इसकी जानकारी उनके कीमत वाले पेज पर है। सदस्यताओं के लिए नियम अलग हैं: Omni के सपोर्ट पेज के अनुसार, उनका रिफ़ंड नहीं मिलता।"
+    },
+    "alt:omnigraffle:orig.rev.qa[2].sources[0]": {
+      "h": "0f2947f6762e",
+      "t": "OmniGraffle की कीमतें"
+    },
+    "alt:omnigraffle:orig.rev.qa[2].sources[1]": {
+      "h": "ce67e658563e",
+      "t": "Omni की रिफ़ंड नीति"
+    },
+    "alt:omnigraffle:app:excalidraw.intro": {
+      "h": "24ce551b48f8",
+      "t": "Excalidraw सहकर्मियों के साथ स्केच बनाने के लिए एक मुफ़्त व्हाइटबोर्ड है। वे खाता बनाए बिना ब्राउज़र में शामिल हो सकते हैं।"
+    },
+    "alt:omnigraffle:app:excalidraw.slides[0].alt": {
+      "h": "31aef7811ff5",
+      "t": "Excalidraw में लॉन्च प्लान। Build बॉक्स को दाईं ओर और फिर वापस खींचा गया है, और उसके तीर जुड़े रहते हैं।"
+    },
+    "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
+      "h": "31aef7811ff5",
+      "t": "Excalidraw में लॉन्च प्लान। Build बॉक्स को दाईं ओर और फिर वापस खींचा गया है, और उसके तीर जुड़े रहते हैं।"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.intro": {
+      "h": "a53890c4d8a1",
+      "t": "Excalidraw तुरंत, बिना साइन अप के, अलग-अलग प्लेटफ़ॉर्म पर सहयोग करने की सुविधा देता है, लेकिन इसमें OmniGraffle जैसी सटीकता और बारीकी नहीं है।"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.good[0]": {
+      "h": "dc3c6aa5a355",
+      "t": "**मेहमान बिना खाते के चित्र बना सकते हैं।** Excalidraw के मुफ़्त प्लान में एंड-टू-एंड एन्क्रिप्टेड लाइव सहयोग शामिल है।"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.good[1]": {
+      "h": "0911424c1b82",
+      "t": "**फ़्लोचार्ट में बदलाव के दौरान आकार जुड़े रहते हैं।** किसी बॉक्स को नई पंक्ति में खींचें, तो उससे जुड़े तीर भी सही तरह साथ चलते हैं।"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.good[2]": {
+      "h": "281ebffb2e3f",
+      "t": "**SVG एक्सपोर्ट मुफ़्त है।** मुफ़्त मेनू में SVG और PNG, दोनों का एक्सपोर्ट है, जबकि OmniGraffle में SVG सिर्फ़ Pro पर मिलता है।"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.bad[0]": {
+      "h": "57f7c83b0866",
+      "t": "**इसमें ड्रॉइंग स्केल या पेशेवर बारीकी नहीं है।** फ़्लोर प्लान के लिए रूलर या असल दुनिया की इकाइयाँ नहीं मिलतीं, और एक उपयोगकर्ता का कहना है कि इसका स्केची लुक ग्राहकों को दिखाए जाने वाले डायग्राम के लिए गैर-पेशेवर लगता है।"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
+      "h": "d2afe0b4bc9c",
+      "t": "**पुराने OmniGraffle ड्रॉइंग यहाँ नहीं खुलते।** Excalidraw OmniGraffle फ़ाइलें नहीं खोल सकता, और OmniGraffle से एक्सपोर्ट किया गया SVG एक चपटी तस्वीर के रूप में आया, जिसे बदला नहीं जा सकता था।"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
+      "h": "201f01b76c3d",
+      "t": "**कई ड्रॉइंग संभालना झंझट भरा है।** मुफ़्त एडिटर ब्राउज़र स्टोरेज में एक ही ड्रॉइंग रखता है, जो ब्राउज़र का डेटा मिटाने पर खो सकती है।"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[0].text": {
+      "h": "25d3149ec3b4",
+      "t": "यह draw.io जितना ताकतवर नहीं है, लेकिन जब मुझे डायग्राम का स्केच बनाना होता है, तब इसके कम टूल और डिफ़ॉल्ट रंग मेरे लिए बिल्कुल सही हैं…"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[1].text": {
+      "h": "ff4f76df0892",
+      "t": "मेरे लिए यह लगभग बिल्कुल सही है।"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[2].text": {
+      "h": "9e1a29021a2f",
+      "t": "हाँ, मैंने कुछ समय तक Excalidraw इस्तेमाल किया था, लेकिन इसका स्केची लुक नया लगना बंद होने पर पता चलता है कि यह एक बहुत ही बुनियादी ड्रॉइंग प्रोग्राम है।"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[3].text": {
+      "h": "9eb09db14953",
+      "t": "अच्छा होता अगर Excalidraw में कई सीन संभालना आसान होता।"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].q": {
+      "h": "c4a414fb268b",
+      "t": "क्या मैं Excalidraw में अपने आकार सहेजकर फिर से इस्तेमाल कर सकता हूँ?"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].a": {
+      "h": "f6bccf431881",
+      "t": "हाँ। Excalidraw के दस्तावेज़ बताते हैं कि आकारों के समूह को अपनी लाइब्रेरी में सहेजकर किसी दूसरी ड्रॉइंग में फिर इस्तेमाल कर सकते हैं। मुफ़्त एडिटर में लाइब्रेरी आपके ब्राउज़र में रहती है।"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].sources[0]": {
+      "h": "6ee2e474d15e",
+      "t": "Excalidraw के प्लान"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].sources[1]": {
+      "h": "86bf690d97a4",
+      "t": "Excalidraw की आकार लाइब्रेरी"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[1].q": {
+      "h": "a24ac161f8e0",
+      "t": "क्या मैं Excalidraw की लाइनों को सीधा कर सकता हूँ?"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[1].a": {
+      "h": "cf075ca67b14",
+      "t": "हाँ। कोई आकार चुनें और सबसे साफ़ लाइन स्टाइल चुनें, फिर उसके टेक्स्ट के लिए सादा फ़ॉन्ट चुनें।"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[1].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "Excalidraw का प्रोजेक्ट पेज"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].q": {
+      "h": "b71c7a5d649c",
+      "t": "देखने के लिए Excalidraw ड्रॉइंग कैसे साझा करूँ?"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].a": {
+      "h": "5fb0950d140f",
+      "t": "Excalidraw का कहना है कि उसके लाइव सेशन शुरू से अंत तक एन्क्रिप्टेड होते हैं। वह उन लोगों के लिए केवल पढ़ने वाले लिंक भी देता है जिन्हें बस नतीजा देखना है।"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "Excalidraw का प्रोजेक्ट पेज"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].sources[1]": {
+      "h": "6ee2e474d15e",
+      "t": "Excalidraw के प्लान"
+    },
+    "alt:omnigraffle:app:graphviz.intro": {
+      "h": "4f5e425064a2",
+      "t": "Graphviz Online कनेक्शनों की सूची से मुफ़्त में नेटवर्क का लेआउट बनाता है। यह उन डायग्राम के लिए अच्छा है जिन्हें आप टेक्स्ट में बता सकते हैं, खासकर अगर आपके पास पहले से स्प्रेडशीट है।"
+    },
+    "alt:omnigraffle:app:graphviz.slides[0].alt": {
+      "h": "a8b942d410af",
+      "t": "Graphviz Online में दो जुड़े हुए प्रोसेस का नमूना डायग्राम। डायग्राम नीचे और दाईं ओर खिसकता है, फिर वापस आता है। इसके बाद पहले समूह का लेबल टेक्स्ट और ड्रॉइंग, दोनों में process #1 से process #1 revised हो जाता है, फिर वापस बदल जाता है।"
+    },
+    "alt:omnigraffle:app:graphviz.slides[0].clip.alt": {
+      "h": "a8b942d410af",
+      "t": "Graphviz Online में दो जुड़े हुए प्रोसेस का नमूना डायग्राम। डायग्राम नीचे और दाईं ओर खिसकता है, फिर वापस आता है। इसके बाद पहले समूह का लेबल टेक्स्ट और ड्रॉइंग, दोनों में process #1 से process #1 revised हो जाता है, फिर वापस बदल जाता है।"
+    },
+    "alt:omnigraffle:app:graphviz.slides[1].alt": {
+      "h": "d39a5a827868",
+      "t": "Graphviz Online में एक घेरे में रखे गए अठारह एयरपोर्ट और उनके बीच एयरलाइन रूट दिखाती रेखाएँ"
+    },
+    "alt:omnigraffle:app:graphviz.slides[1].credit.text": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "alt:omnigraffle:app:graphviz.slides[2].alt": {
+      "h": "125b38c3b197",
+      "t": "Graphviz Online में वही एयरपोर्ट एक ढीले नेटवर्क के रूप में, जहाँ जुड़े एयरपोर्ट पास-पास हैं"
+    },
+    "alt:omnigraffle:app:graphviz.slides[3].alt": {
+      "h": "e0d0700f1f93",
+      "t": "Graphviz Online में वही एयरपोर्ट इस तरह फैले हुए हैं कि कोई भी दो घेरे एक-दूसरे को छूते नहीं हैं"
+    },
+    "alt:omnigraffle:app:graphviz.slides[4].alt": {
+      "h": "6b309331b400",
+      "t": "Graphviz Online में देर से आने वाली फ़्लाइट की योजना, जिसमें संचालन, क्रू और यात्रियों के समूह हैं"
+    },
+    "alt:omnigraffle:app:graphviz.rev.intro": {
+      "h": "f4b0e958c85d",
+      "t": "अगर आप कनेक्शनों को सादे टेक्स्ट में लिखने के लिए तैयार हैं, तो Graphviz Online आपको वही स्वचालित लेआउट इंजन मुफ़्त में किसी भी ब्राउज़र में देता है, जिसका इस्तेमाल OmniGraffle करता है।"
+    },
+    "alt:omnigraffle:app:graphviz.rev.good[0]": {
+      "h": "dfae0e47518e",
+      "t": "**लेआउट बदलने का मतलब फिर से ड्रॉ करना नहीं है।** कनेक्शनों की वही DOT सूची एक घेरे, समूहों वाले नेटवर्क या फैले हुए ग्राफ़ के रूप में दिखाई जा सकती है।"
+    },
+    "alt:omnigraffle:app:graphviz.rev.good[1]": {
+      "h": "532eecc1f2ec",
+      "t": "**दूसरे टूल आपके लिए डायग्राम बना सकते हैं।** स्प्रेडशीट या आँकड़ों का प्रोग्राम आपके लिए DOT कनेक्शन सूची बना सकता है, जिसे आप सीधे पेस्ट कर सकते हैं।"
+    },
+    "alt:omnigraffle:app:graphviz.rev.good[2]": {
+      "h": "3fa042a6db53",
+      "t": "**खाते या Mac की ज़रूरत नहीं है।** OmniGraffle का मूल लेआउट इंजन आपको किसी भी ब्राउज़र में मुफ़्त मिलता है।"
+    },
+    "alt:omnigraffle:app:graphviz.rev.bad[0]": {
+      "h": "2fabc7b56072",
+      "t": "**आप किसी एक बॉक्स या लेबल को थोड़ा खिसका नहीं सकते।** OmniGraffle के उलट, हर बदलाव DOT टेक्स्ट में टाइप करना होगा या लेआउट एल्गोरिदम बदलकर करना होगा।"
+    },
+    "alt:omnigraffle:app:graphviz.rev.bad[1]": {
+      "h": "b3718126708a",
+      "t": "**आप किसी लाइन को खींचकर रास्ते से नहीं हटा सकते।** हमारे फ़्लोचार्ट की कुछ लाइनों ने लंबे चक्कर लगाए। आप टेक्स्ट से स्टाइल बदल सकते हैं और कोई दूसरा लेआउट आज़मा सकते हैं।"
+    },
+    "alt:omnigraffle:app:graphviz.rev.bad[2]": {
+      "h": "42f8c0ba161e",
+      "t": "**बहुत बड़े नेटवर्क ब्राउज़र में काम करना बंद कर सकते हैं।** एक उपयोगकर्ता ने बताया कि वेब एडिटर में बड़ा डायाग्राम नहीं बना, इसलिए पहले उसके एक हिस्से को आज़माएँ।"
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[0].text": {
+      "h": "c3f1a2e4d8e7",
+      "t": "DOT के साथ काम करने वालों के लिए, मुझे हमेशा यह अच्छा लगा है कि उसे कॉपी-पेस्ट करके सीधे वेबपेज पर डाल सकते हैं और नतीजे देख सकते हैं।"
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[1].text": {
+      "h": "069c4716172f",
+      "t": "मैं भी ग्राफ़ जल्दी से स्केच करने के लिए इस टूल का इस्तेमाल करता हूँ"
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[0].q": {
+      "h": "ad2dd117fb7f",
+      "t": "क्या मैं स्प्रेडशीट से Graphviz का नक्शा बना सकता हूँ?"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[0].a": {
+      "h": "0d59b26f5963",
+      "t": "हाँ, स्प्रेडशीट आपके लिए कनेक्शन सूची बना सकती है। दो कॉलम जुड़े हुए स्थानों के नाम देते हैं और तीसरा उन्हें जोड़ता है, जैसे \"London\" -> \"Rome\"; इसे digraph { … } में रखने पर DOT नक्शा बनता है, जिसे आप Graphviz Online में पेस्ट कर सकते हैं।"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[0].sources[0]": {
+      "h": "1880457c0c6d",
+      "t": "Graphviz की भाषा के बारे में"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[1].q": {
+      "h": "0080d5cb0128",
+      "t": "क्या मैं फ़्लोचार्ट के लिए Graphviz Online इस्तेमाल कर सकता हूँ?"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[1].a": {
+      "h": "d356a1407512",
+      "t": "हाँ, लेकिन यह सबसे अच्छा विकल्प नहीं है। हमारा फ़्लोचार्ट पढ़ने लायक था, पर कुछ लाइनों ने लंबे चक्कर लगाए। जब लोगों को चरणों का अनुसरण करना हो, तो Excalidraw बेहतर है।"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[1].sources[0]": {
+      "h": "2e0afc9d9399",
+      "t": "Graphviz Online"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[2].q": {
+      "h": "b5b214136ed7",
+      "t": "Graphviz Online क्या साझा करता है?"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[2].a": {
+      "h": "956c28949d9b",
+      "t": "पेज के पते में पूरा डायाग्राम हो सकता है। Graphviz Online का कोड दिखाता है कि Share लिंक छोटा करने के लिए टेक्स्ट को दो बाहरी सेवाओं से भेजता है। निजी नक्शे के लिए पता और DOT फ़ाइल अपनी टीम के भीतर रखें।"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[2].sources[0]": {
+      "h": "1155b29f28d0",
+      "t": "Graphviz Online का कोड"
+    },
+    "alt:omnigraffle:compat.heading": {
+      "h": "2a0b731a4110",
+      "t": "क्या मैं अपने OmniGraffle चित्रों को एडिट करना जारी रख सकता हूँ?"
+    },
+    "alt:omnigraffle:compat.body": {
+      "h": "7f179ab1bd27",
+      "t": "**OmniGraffle छोड़ते समय इसे फिर से ड्रॉ करने जैसा मानें, और पाठकों के लिए तैयार PDF या तस्वीर एक्सपोर्ट करें**, जब मूल फ़ाइल में बदलाव की ज़रूरत बनी रहे।"
+    },
+    "alt:omnigraffle:compat.evidence": {
+      "h": "95d2e04f236c",
+      "t": "माइग्रेशन टूल के लिए Excalidraw के प्लान"
+    },
+    "alt:omnigraffle:compat.table.takeaway": {
+      "h": "9dee90e0c05b",
+      "t": "अगर ड्रॉइंग में बदलाव की ज़रूरत है, तो OmniGraffle फ़ाइल रखें; स्विच करने को फिर से ड्रॉ करने जैसा मानें।"
+    },
+    "alt:omnigraffle:compat.table.caption": {
+      "h": "060a4ccde0f7",
+      "t": "Graphviz Online ने OmniGraffle की वे दोनों ड्रॉइंग खोलने से मना कर दिया, जिन्हें हमने आज़माया। OmniGraffle DOT को सिर्फ़ इम्पोर्ट फ़ॉर्मैट के रूप में सूचीबद्ध करता है।"
+    },
+    "alt:omnigraffle:compat.table.col[0]": {
+      "h": "1620f5db1ff8",
+      "t": "OmniGraffle फ़ाइल"
+    },
+    "alt:omnigraffle:compat.table.col[1]": {
+      "h": "eaff272723e9",
+      "t": "एक्सपोर्ट की गई ड्रॉइंग / DOT सूची"
+    },
+    "alt:omnigraffle:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या उम्मीद करें"
+    },
+    "alt:omnigraffle:compat.table.row[0].c[0]": {
+      "h": "d9b725c7982c",
+      "t": "OmniGraffle फ़ाइलें नहीं खोल सकता"
+    },
+    "alt:omnigraffle:compat.table.row[0].c[1]": {
+      "h": "f85d1007ed08",
+      "t": "हमारी SVG एक ही तस्वीर के रूप में खुली"
+    },
+    "alt:omnigraffle:compat.table.row[0].c[2]": {
+      "h": "3443119ecade",
+      "t": "जिन आकृतियों को अलग-अलग संपादित करना है, उन्हें फिर से ड्रॉ करना होगा।"
+    },
+    "alt:omnigraffle:compat.table.row[1].c[0]": {
+      "h": "d9b725c7982c",
+      "t": "OmniGraffle फ़ाइलें नहीं खोल सकता"
+    },
+    "alt:omnigraffle:compat.table.row[1].c[1]": {
+      "h": "1bcb6e159fc6",
+      "t": "सिर्फ़ DOT टेक्स्ट लेता है"
+    },
+    "alt:omnigraffle:compat.table.row[1].c[2]": {
+      "h": "6de4e544c153",
+      "t": "आप Graphviz Online में बॉक्स खींच नहीं सकते। DOT टेक्स्ट बदलें या कोई दूसरा लेआउट आज़माएँ। OmniGraffle DOT के लिए आंशिक समर्थन सूचीबद्ध करता है, लेकिन बिना खाते के हमने जो एक फ़ाइल आज़माई, वह खुली नहीं।"
+    },
+    "cmp:omnigraffle:gridIntro": {
+      "h": "4c1aca148f1b",
+      "t": "**स्केल के अनुसार चित्र बनाने के लिए OmniGraffle का इस्तेमाल जारी रखें।** Excalidraw में आप स्केच को हाथ से फिर से व्यवस्थित कर सकते हैं। Graphviz Online आपके लिए लेआउट बनाता है।"
+    },
+    "cmp:omnigraffle:takeaway": {
+      "h": "a6ef466e60ae",
+      "t": "अगर आप OmniGraffle का इस्तेमाल जल्दी से फ़्लोचार्ट और मोटे वायरफ़्रेम बनाने के लिए करते हैं, या आपके सभी सहकर्मी Mac इस्तेमाल नहीं करते, तो Excalidraw पर स्विच करें।\n\nअगर आप ज़्यादातर सिस्टम, रास्तों या परिवार के पेड़ों जैसे कनेक्शन का नक्शा बनाते हैं और टाइप करने में आपको परेशानी नहीं है, तो Graphviz Online पर स्विच करें।\n\n**अगर आप स्केल के अनुसार चित्र बनाते हैं** या इस बात की परवाह करते हैं कि हर लाइन कहाँ जुड़ती है, तो OmniGraffle का इस्तेमाल जारी रखें। इस पेज पर इसके लिए कोई दूसरा विकल्प नहीं है।"
+    },
+    "cmp:omnigraffle:method": {
+      "h": "d7df39fd7b30",
+      "t": "OmniGraffle अपने फ़ॉर्मैट का संदर्भ है, इसलिए हमने इसे अलग से नहीं परखा। समग्र में इसे पूरे अंक मिलते हैं।\n\nExcalidraw में हमने Mermaid टेक्स्ट को तीन बॉक्स और दो तीरों में बदला। हमने OmniGraffle की बनाई और सार्वजनिक रूप से साझा की गई दो फ़ाइलें और एक SVG भी आज़माई। Excalidraw ने दोनों फ़ाइलें खोलने से मना कर दिया और SVG एक सपाट तस्वीर के रूप में आई। हमने Graphviz Online का वेब एडिटर (ecaf161a) Mac पर Chrome 159 में स्थानीय रूप से चलाया। इसका कोड आपके दर्ज किए गए टेक्स्ट को DOT पार्सर तक भेजता है। हमने दो सार्वजनिक .graffle फ़ाइलों का पूरा टेक्स्ट दर्ज किया। दोनों में पहली लाइन पर सिंटैक्स त्रुटि आई। हर कोशिश से पहले और बाद में DOT डायाग्राम काम कर रहा था। OmniGraffle के बारे में बाकी सारी जानकारी उसके अपने पेजों और उसका इस्तेमाल करने वाले लोगों से मिली है। हमने बिना खाते के उसमें एक DOT फ़ाइल खोलने की कोशिश की, लेकिन वह नहीं खुली। उसकी तस्वीरें Omni Group की ओर से उपलब्ध कराई गई हैं और उनमें निर्माता के अपने डायाग्राम दिखते हैं। OmniGraffle, Omni Group का ट्रेडमार्क है। रूट, Postgres Professional के Airlines डेमो डेटाबेस से लिए गए हैं। उद्धरण मूल पोस्ट से लिंक करते हैं।"
+    },
+    "cmp:omnigraffle:row:place-shapes.note": {
+      "h": "8c6e177d6f0c",
+      "t": "Graphviz Online तय करता है कि चीज़ें कहाँ जाएँ।"
+    },
+    "cmp:omnigraffle:row:connectors.note": {
+      "h": "32f790df7e72",
+      "t": "OmniGraffle और Excalidraw में, दो आकृतियों के बीच की लाइन किसी एक को खिसकाने पर भी उससे जुड़ी रहती है। Graphviz Online में आप लाइनें टाइप करते हैं और आकृतियों को खींच नहीं सकते।"
+    },
+    "cmp:omnigraffle:row:scale.note": {
+      "h": "b2951685896e",
+      "t": "OmniGraffle किसी कमरे या पूरी इमारत की योजना वास्तविक मापों में बना सकता है।"
+    },
+    "cmp:omnigraffle:row:arrange.note": {
+      "h": "be71b54af47d",
+      "t": "OmniGraffle और Graphviz Online एक ही लेआउट इंजन इस्तेमाल करते हैं। OmniGraffle आपको नतीजे को हाथ से समायोजित करने की सुविधा भी देता है। Agent-Native वाले Excalidraw में Tidy diagram मॉड उलझे हुए फ़्लोचार्ट को पढ़ने लायक पंक्तियों में बदलता है और उसके तीर जुड़े रखता है।"
+    },
+    "cmp:omnigraffle:row:layers.note": {
+      "h": "17dea8846441",
+      "t": "OmniGraffle हर लेयर को दिखा, छिपा और लॉक कर सकता है।"
+    },
+    "cmp:omnigraffle:row:canvases.note": {
+      "h": "092bd9365c00",
+      "t": "Excalidraw में आप हर विषय को एक बड़े कैनवस पर उसके अपने फ़्रेम में रख सकते हैं।"
+    },
+    "cmp:omnigraffle:row:shape-sets.note": {
+      "h": "1b5b0adb200c",
+      "t": "OmniGraffle और Excalidraw, दोनों के लिए दूसरे लोगों के बनाए मुफ़्त सेट उपलब्ध हैं।"
+    },
+    "cmp:omnigraffle:row:pdf.note": {
+      "h": "4d16f5b38ac7",
+      "t": "Excalidraw में PDF एक्सपोर्ट करने के लिए Plus चाहिए।"
+    },
+    "cmp:omnigraffle:row:present.note": {
+      "h": "38bcb59827e8",
+      "t": "OmniGraffle के लिए Pro और Excalidraw के लिए Plus चाहिए। Agent-Native वाले Excalidraw में Present frames मॉड से आप फ़्रेम एक-एक करके देख सकते हैं।"
+    },
+    "cmp:omnigraffle:row:svg.note": {
+      "h": "89db751dde22",
+      "t": "इसके लिए OmniGraffle के Pro वर्शन की ज़रूरत है।"
+    },
+    "cmp:omnigraffle:row:png.note": {
+      "h": "f789e3c88ab0",
+      "t": "तीनों ऐसे चित्र बनाते हैं जिन्हें आप कहीं भी रख सकते हैं।"
+    },
+    "cmp:omnigraffle:row:from-text.note": {
+      "h": "745078155881",
+      "t": "Graphviz Online DOT नाम की भाषा पढ़ता है और Excalidraw Mermaid पढ़ता है। OmniGraffle DOT फ़ाइलें खोलता है, लेकिन भाषा का केवल कुछ हिस्सा समझता है।"
+    },
+    "cmp:omnigraffle:row:together.note": {
+      "h": "c2cc7fb7cebf",
+      "t": "OmniGraffle के पेजों पर इसका ज़िक्र नहीं है, और एक पूर्व उपयोगकर्ता इसे छोड़ने की वजह बताता है।"
+    },
+    "cmp:omnigraffle:row:visio.note": {
+      "h": "89db751dde22",
+      "t": "इसके लिए OmniGraffle के Pro वर्शन की ज़रूरत है।"
+    },
+    "cmp:omnigraffle:row:automate.note": {
+      "h": "b2937e8c7e9c",
+      "t": "OmniGraffle की स्क्रिप्ट इस्तेमाल करने के लिए Pro चाहिए। बाकी दोनों में अपनी स्क्रिप्ट नहीं हैं, लेकिन कोई भी प्रोग्राम इनकी फ़ाइलें बना सकता है।"
+    },
+    "cmp:omnigraffle:row:offline.note": {
+      "h": "fca46ef964e4",
+      "t": "Excalidraw के निर्माताओं का कहना है कि इसका वेब ऐप ऑफ़लाइन काम करता है। DOT फ़ाइलों पर ऑफ़लाइन काम करने के लिए Graphviz एक अलग मुफ़्त प्रोग्राम देता है।"
+    },
+    "cmp:omnigraffle:row:any-computer.note": {
+      "h": "d7a7d9a0a7ce",
+      "t": "OmniGraffle सिर्फ़ Mac, iPhone और iPad पर चलता है।"
+    },
+    "cmp:omnigraffle:row:free.note": {
+      "h": "044b44eeb2bc",
+      "t": "OmniGraffle का 14-दिन का ट्रायल मिलता है।"
+    },
+    "cmp:omnigraffle:row:open-source.note": {
+      "h": "752d52d5b988",
+      "t": "Excalidraw MIT लाइसेंस इस्तेमाल करता है और Graphviz Online BSD लाइसेंस।"
+    },
+    "cmp:omnigraffle:fb[0].love": {
+      "h": "bab09e271f5b",
+      "t": "**पूरा नियंत्रण और बेहतर निखार।** जब किसी डायग्राम को बिल्कुल सही दिखना हो, तो लोग OmniGraffle का इस्तेमाल करते हैं। Mac छोड़ने के कई साल बाद भी कुछ लोग इसे याद करते हैं।"
+    },
+    "cmp:omnigraffle:fb[0].miss": {
+      "h": "fad142ca5d7b",
+      "t": "**ऐसे लोगों के साथ साझा करना जिनके पास Mac नहीं है।** कीमत और सशुल्क अपग्रेड का ज़िक्र भी आता है।"
+    },
+    "cmp:omnigraffle:fb[0].q[0].text": {
+      "h": "6662df3bbca6",
+      "t": "सच कहूँ तो OSX का एकमात्र टूल जिसे मैं याद करता हूँ, डायग्राम बनाने के लिए OmniGraffle है।"
+    },
+    "cmp:omnigraffle:fb[0].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:omnigraffle:fb[0].q[1].text": {
+      "h": "32206c9cad0f",
+      "t": "जब मुझे हाथ से डायग्राम की चीज़ें जमानी होती हैं, तो यह मेरा अब तक का पसंदीदा टूल है"
+    },
+    "cmp:omnigraffle:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:omnigraffle:fb[0].q[2].text": {
+      "h": "4a08ececf24f",
+      "t": "क्योंकि बाकी लोगों के पास लाइसेंस नहीं होंगे, या उनके पास Mac नहीं होंगे।"
+    },
+    "cmp:omnigraffle:fb[0].q[2].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:omnigraffle:fb[0].q[3].text": {
+      "h": "d50376760658",
+      "t": "OmniGraffle से मेरा लगाव कम हो गया है, क्योंकि इसके साथ काम करने से ज़्यादा समय मैं इससे जूझने में बिताता हूँ।"
+    },
+    "cmp:omnigraffle:fb[0].q[3].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:omnigraffle:fb[1].love": {
+      "h": "43b0e2768bce",
+      "t": "**तेज़ी और सुकून।** लोग इसे खोलते हैं, अपना विचार स्केच करते हैं और किसी से साइन अप करने को कहे बिना साझा कर देते हैं।"
+    },
+    "cmp:omnigraffle:fb[1].miss": {
+      "h": "b56f54c7131a",
+      "t": "**एक व्यक्ति क्लाइंट के लिए ज़्यादा निखरा हुआ लुक चाहता है।** दूसरे लोग अपने ड्रॉइंग व्यवस्थित करने का आसान तरीका, बोल्ड टेक्स्ट और बेहतर चलने वाले तीर चाहते हैं।"
+    },
+    "cmp:omnigraffle:fb[1].q[0].text": {
+      "h": "f9f1c28a823a",
+      "t": "लॉगिन की ज़रूरत नहीं पड़ती, इसलिए मैंने इसे रिमोट नौकरी के इंटरव्यू के लिए काफ़ी इस्तेमाल किया है।"
+    },
+    "cmp:omnigraffle:fb[1].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:omnigraffle:fb[1].q[1].text": {
+      "h": "bca7e4bb8847",
+      "t": "Excalidraw में मैं ऐसे डिज़ाइन से संतुष्ट हो सकता हूँ जो बस काफ़ी अच्छा हो।"
+    },
+    "cmp:omnigraffle:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:omnigraffle:fb[1].q[2].text": {
+      "h": "0cf117bb5964",
+      "t": "मैं excalidraw काफ़ी इस्तेमाल करता हूँ और अलग-अलग ड्रॉइंग संभालना मुश्किल है।"
+    },
+    "cmp:omnigraffle:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:omnigraffle:fb[1].q[3].text": {
+      "h": "80c2dff53313",
+      "t": "यह देखने में बहुत गैर-पेशेवर भी लगता है, इसलिए अगर आपको ग्राहकों के लिए डायग्राम बनाने हों, तो आपके पास कई अलग-अलग टूल इस्तेमाल करने की मजबूरी है।"
+    },
+    "cmp:omnigraffle:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:omnigraffle:fb[2].love": {
+      "h": "b4db873ee068",
+      "t": "**झटपट जवाब।** एक सूची पेस्ट करें और चित्र देखें, बिना यह सोचे कि चीज़ें कहाँ रखनी हैं।"
+    },
+    "cmp:omnigraffle:fb[2].miss": {
+      "h": "94e607c9d770",
+      "t": "**संपादन का ज़्यादा आसान तरीका।** एक व्यक्ति चीज़ों को खींचकर सही जगह रखना चाहता था। 2022 में एक व्यक्ति ने बताया कि वेब एडिटर में बड़ा डायग्राम काम नहीं कर पाया।"
+    },
+    "cmp:omnigraffle:fb[2].q[0].text": {
+      "h": "c3f1a2e4d8e7",
+      "t": "DOT के साथ काम करने वालों के लिए, मुझे हमेशा अच्छा लगा है कि इसे सीधे वेबपेज पर कॉपी-पेस्ट करके नतीजे देख सकते हैं।"
+    },
+    "cmp:omnigraffle:fb[2].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:omnigraffle:fb[2].q[1].text": {
+      "h": "069c4716172f",
+      "t": "मैं इस टूल से ग्राफ़ जल्दी स्केच भी करता हूँ"
+    },
+    "cmp:omnigraffle:fb[2].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:omnigraffle:qa[0][0]": {
+      "h": "248854efce2a",
+      "t": "क्या मैं OmniGraffle एक बार खरीद सकता हूँ?"
+    },
+    "cmp:omnigraffle:qa[0][1]": {
+      "h": "867a9ecab627",
+      "t": "**हाँ।** Mac वर्शन की कीमत Standard के लिए $149.99 या Pro के लिए $249.99 है। इसमें हर 7.x अपडेट शामिल है, और बाद के वर्शन छूट पर बेचे जाते हैं। Standard खरीदने की कीमत लगभग 14 महीने की सदस्यता जितनी है, हालाँकि सदस्यता में Pro शामिल है।"
+    },
+    "cmp:omnigraffle:qa[0][2]": {
+      "h": "0f2947f6762e",
+      "t": "OmniGraffle की कीमतें"
+    },
+    "cmp:omnigraffle:qa[1][0]": {
+      "h": "8f63f0ae57d6",
+      "t": "क्या मैं अपनी OmniGraffle फ़ाइलें किसी मुफ़्त ऐप में खोल सकता हूँ?"
+    },
+    "cmp:omnigraffle:qa[1][1]": {
+      "h": "36203791cd50",
+      "t": "मूल ड्रॉइंग अपने पास रखें। OmniGraffle में PDF एक्सपोर्ट और Pro में SVG एक्सपोर्ट का विकल्प है। Excalidraw OmniGraffle फ़ाइलें नहीं खोल सकता, और OmniGraffle से सेव की गई SVG वहाँ एक सपाट चित्र के रूप में खुली। Graphviz Online को DOT में कनेक्शनों की सूची चाहिए, इसलिए आपको ड्रॉइंग फिर से बनानी होगी।"
+    },
+    "cmp:omnigraffle:qa[1][2]": {
+      "h": "e65b6c1b26c4",
+      "t": "OmniGraffle क्या एक्सपोर्ट कर सकता है"
+    },
+    "cmp:omnigraffle:qa[2][0]": {
+      "h": "8136c28d88ca",
+      "t": "क्या कोई मुफ़्त ऐप मेरे बेतरतीब डायग्राम को व्यवस्थित कर सकता है?"
+    },
+    "cmp:omnigraffle:qa[2][1]": {
+      "h": "9146e794d48b",
+      "t": "**हाँ, Graphviz Online।** यह OmniGraffle वाले ही ऑटोमैटिक लेआउट इंजन का इस्तेमाल करता है। फ़र्क इसके बाद आता है: OmniGraffle में काम पूरा करने के लिए चीज़ों को खींच सकते हैं, Graphviz Online में ऐसा नहीं कर सकते। Agent-Native के Excalidraw वर्शन में Tidy diagram मॉड आपके लिए बेतरतीब फ़्लोचार्ट व्यवस्थित कर सकता है।"
+    },
+    "cmp:omnigraffle:qa[2][2]": {
+      "h": "27a631932847",
+      "t": "OmniGraffle का लेआउट कैसे काम करता है"
+    },
+    "cmp:omnigraffle:qa[3][0]": {
+      "h": "244ca6c5ec8e",
+      "t": "Windows पर या Mac के बिना लोगों के लिए क्या काम करता है?"
+    },
+    "cmp:omnigraffle:qa[3][1]": {
+      "h": "4683364a01d3",
+      "t": "**Excalidraw और Graphviz Online, दोनों किसी भी ब्राउज़र में चलते हैं।** OmniGraffle के साथ आपको चित्र या PDF भेजना होगा। Pro में Visio फ़ाइल भी एक्सपोर्ट कर सकते हैं, जिसे उन लोगों के ऐप खोल सकते हैं।"
+    },
+    "cmp:omnigraffle:qa[3][2]": {
+      "h": "cc13c8d9aff4",
+      "t": "OmniGraffle कहाँ चलता है"
+    },
+    "cmp:omnigraffle:qa[4][0]": {
+      "h": "9c278c1cf666",
+      "t": "Visio फ़ाइलें कौन खोल सकता है?"
+    },
+    "cmp:omnigraffle:qa[4][1]": {
+      "h": "79e6af68cffb",
+      "t": "**सिर्फ़ OmniGraffle, Pro के साथ।** फ़ाइल इंपोर्ट करने के बाद टेक्स्ट और आकृतियाँ जाँच लें।"
+    },
+    "cmp:omnigraffle:qa[4][2]": {
+      "h": "8b2748fcd748",
+      "t": "OmniGraffle में फ़ाइलें खोलना"
+    },
+    "cmp:omnigraffle:qa[5][0]": {
+      "h": "58f512e6df59",
+      "t": "क्या कोई मुफ़्त ऐप है जो OmniGraffle जैसा ज़्यादा लगता हो?"
+    },
+    "cmp:omnigraffle:qa[5][1]": {
+      "h": "70e848724521",
+      "t": "**स्टाइल के मामले में draw.io ज़्यादा मिलता-जुलता है और मुफ़्त है।** इसमें औपचारिक आकृतियाँ हैं और यह किसी भी कंप्यूटर पर काम करता है। हमने अभी इसकी समीक्षा नहीं की है।"
+    },
+    "cmp:omnigraffle:qa[5][2]": {
+      "h": "0468da0ddde9",
+      "t": "draw.io पर जाने वाला एक व्यक्ति"
+    },
+    "cmp:omnigraffle:qa[6][0]": {
+      "h": "087cc3d392ae",
+      "t": "किसे स्विच करना चाहिए और किसे OmniGraffle इस्तेमाल करते रहना चाहिए?"
+    },
+    "cmp:omnigraffle:qa[6][1]": {
+      "h": "bebd548161af",
+      "t": "**अलग-अलग प्लेटफ़ॉर्म पर काम करने वाली टीमें और जल्दी स्केच बनाने वाले मुफ़्त टूल पसंद करेंगे; सटीकता और बड़े काम के लिए OmniGraffle बेहतर है।** अगर आपको Windows और Mac, दोनों पर औपचारिक आकृतियाँ चाहिए, तो draw.io भी देखें। यह यहाँ दिए गए दोनों ब्राउज़र टूल से स्टाइल में ज़्यादा मिलता-जुलता है।"
+    },
+    "cmp:omnigraffle:qa[6][2]": {
+      "h": "00ce8159e51f",
+      "t": "OmniGraffle Standard और Pro में सब कुछ"
+    },
+    "gr:alternatives/omnigraffle:Excalidraw:Development.s": {
+      "h": "f82d7b4ce3c8",
+      "t": "हमें जो तारीख़ वाले रिलीज़ मिले, वे Excalidraw की ड्रॉइंग लाइब्रेरी और सशुल्क सेवा से जुड़े हैं। मुफ़्त वेब ऐप के लिए तारीख़ वाला कोई रिकॉर्ड नहीं मिला।"
+    },
+    "gr:alternatives/omnigraffle:Excalidraw:Development.st": {
+      "h": "987258b91c64",
+      "t": "तारीख़ वाले रिलीज़ नहीं मिले"
+    },
+    "gr:alternatives/omnigraffle:Graphviz Online:Development.s": {
+      "h": "b57379e3c5fa",
+      "t": "हमें Graphviz Online के लिए तारीख़ वाले रिलीज़ नहीं मिले। यही वह वेब एडिटर है जिसका इस्तेमाल यहाँ किया गया है।"
+    },
+    "gr:alternatives/omnigraffle:Graphviz Online:Development.st": {
+      "h": "987258b91c64",
+      "t": "तारीख़ वाले रिलीज़ नहीं मिले"
+    },
+    "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
+      "h": "f2a817bed0cf",
+      "t": "Graphviz Online टेक्स्ट से डायग्राम बनाता है, जबकि विज़ुअल एडिटर में आकृतियाँ रखी जाती हैं, इसलिए लेबल बदलने के लिए अलग तरह का काम करना पड़ता है।"
+    },
+    "gr:alternatives/omnigraffle:Graphviz Online:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी जाँच नहीं कर सकते"
+    },
+    "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
+      "h": "6faf9950de38",
+      "t": "हमें Graphviz के बारे में रिपोर्ट मिलीं, लेकिन हाल के किसी उपयोगकर्ता ने इस वेब एडिटर के साथ अपना अनुभव नहीं बताया।"
+    },
+    "gr:alternatives/omnigraffle:Graphviz Online:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "रिपोर्ट बहुत कम हैं"
+    },
+    "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
+      "h": "f2a817bed0cf",
+      "t": "Graphviz Online टेक्स्ट से डायग्राम का लेआउट बनाता है, जबकि विज़ुअल एडिटर में शेप रखे जाते हैं, इसलिए लेबल बदलने के लिए अलग तरह से काम करना पड़ता है।"
+    },
+    "gr:alternatives/omnigraffle:OmniGraffle:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी टेस्ट नहीं कर सकते"
+    }
+  }
+}
