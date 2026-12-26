@@ -558,6 +558,24 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo: "Review the headings, then create a linked memo for each one.",
   },
+  "design-check-tap-zones": {
+    intro:
+      "Highlight touch targets that are too small or overlap each other, so a phone layout doesn’t hide the problem until testing.",
+    points: [
+      "Only the flagged targets are highlighted, leaving the rest of the screen readable.",
+    ],
+    howTo:
+      "Turn on Check tap zones in the preview checks to highlight small or overlapping touch targets.",
+  },
+  "design-stress-text": {
+    intro:
+      "See whether labels still fit when they grow by about 35%, the way translated text often does, without changing your design.",
+    points: [
+      "The expansion is a preview only; your design itself is not changed.",
+    ],
+    howTo:
+      "Turn on Stress text in the preview checks to expand labels by 35% and look for clipping or wrapping.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
