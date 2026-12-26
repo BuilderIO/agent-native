@@ -144,6 +144,25 @@ export const solidcraft: AppGuide = {
             " says sending the part straight to a slicer on your computer requires the desktop app. EasyPrint uploads the part to an online slicer and needs a Printables sign-in.",
           ],
         },
+        {
+          text: [
+            "For a model with several parts, check which ones you’re sending to the slicer. Here, only one body is selected for the 3MF file.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "SolidCraft web 0.69.1",
+              src: "/store-preview/guides/solidcraft-review/print-file-solidcraft.webp",
+              alt: "SolidCraft’s Save As Mesh panel shows one body selected, 3MF format and Standard quality beside the blue enclosure",
+              width: 1600,
+              height: 1000,
+            },
+          ],
+        },
+      ],
+      credit: [
+        "SolidCraft (MIT or Apache-2.0). We modified SolidCraft’s built-in “Plastic Enclosure” sample.",
       ],
     },
   ],
