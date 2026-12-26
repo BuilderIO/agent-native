@@ -839,15 +839,14 @@ it("credits only the original row, including when the app is an alternative else
       expect(appValues(guideScore(row)).cells.at(1)?.standard).toBeUndefined();
     const cell = originalValues(originalScores).cells.at(1);
     // oracle-change: Arc shut down before the migration check and gets no reference credit.
-    if (guide.slug === "arc" || guide.slug === "tinypng" || cell?.fileResult) {
-      expect(cell?.standard).toBeUndefined();
-    } else {
-      // oracle-change: Every unmeasured 100 must say it was not separately tested.
-      expect(cell?.standard, guide.slug).toContain(
-        "We didn’t test compatibility separately.",
-      );
-      expect(cell?.value).toBe(100);
-    }
+    const reference =
+      guide.slug !== "arc" && guide.slug !== "tinypng" && !cell?.fileResult;
+    expect(cell?.standard).toEqual(
+      reference
+        ? expect.stringContaining("We didn’t test compatibility separately.")
+        : undefined,
+    );
+    expect(!reference || cell?.value === 100).toBe(true);
   }
   expect(standardFor("arc", "Arc")).toBeUndefined();
   expect(standardFor("miro", "Miro")).toContain("Boards are Miro’s own");
