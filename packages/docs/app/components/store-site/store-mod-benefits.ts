@@ -249,6 +249,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "In Organize pages, open More beside Crop pages and choose Split spreads.",
   },
+  "actual-budget-check-balances": {
+    intro:
+      "Catch an account balance that doesn’t match its transactions before importing a YNAB budget.",
+    points: [
+      "The check reads a full plan JSON file up to 50 MB locally. It doesn’t import the plan.",
+      "Differences appear first. A balance of 50.00 against transactions totaling 48.00 gives you a gap of 2.00 to investigate.",
+    ],
+    howTo:
+      "Choose Import my budget → nYNAB → Check balances without importing and select the export.",
+  },
+  "actual-budget-find-repeats": {
+    intro:
+      "Find payments and deposits you may have entered twice without deleting anything.",
+    points: [
+      "Matches share an account, date, payee and amount.",
+      "Two identical payments can both be real. Check your receipts or bank statement before removing either one.",
+    ],
+    howTo:
+      "Clear the search and filters, then choose Find possible duplicates in the account menu.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
