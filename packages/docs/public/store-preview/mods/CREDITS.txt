@@ -904,6 +904,11 @@ super-productivity-freshstart-result.webp
 super-productivity-freshstart-result-800.webp
   Recorded in Super Productivity 20.3.2 (MIT) with the Reschedule overdue tasks mod, using made-up tasks dated the day before. We trimmed static pauses, sped it up and added the pointer.
 
+photocraft-smooth-brush.mp4
+photocraft-smooth-brush-result.webp
+photocraft-smooth-brush-result-800.webp
+  Recorded in PhotoCraft (MIT or Apache-2.0, revision 3d66f4ef) with the Smooth brush mod on a made-up sample image. We trimmed static pauses, sped it up and added the pointer.
+
 zed-compare-syntax.mp4
 zed-compare-syntax-result.webp
 zed-compare-syntax-result-800.webp

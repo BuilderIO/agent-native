@@ -1097,6 +1097,8 @@ const zhCN = {
       alternativeInfo:
         "{{app}} 是 {{product}} 的开源替代方案。你可以免费下载，并通过 Agent-Native 进行自定义。",
       appInfo: "免费下载 {{app}}，并通过 Agent-Native 进行自定义。",
+      unavailable: "“{{name}}”目前无法安装。",
+      spedUp: "录像已加速。",
       get: "在 Agent-Native 中获取",
       selectMod: "在 {{app}} 页面上的模组列表中选择“{{name}}”。",
       before: "修改前",
@@ -4169,6 +4171,8 @@ const zhCN = {
     sourceLink: "免费且开源",
   },
   speed: {
+    pictureAppsTimed:
+      "InvokeAI 和 ComfyUI 的速度评分只比较这两款应用，测试时在同一台 Mac 上使用同一个模型。即便如此，两款应用生成每张图片都至少用了一分钟。我们测试的 ComfyUI 来自其开发者 2026 年 12 月 16 日的公开代码，而不是点击我们的“获取”按钮后安装的修改版。Midjourney 没有参加这项测试。",
     separateTests:
       "{{shared}} 出现在两项对比中。它的评分来自与 {{other}} 的测试。{{extra}} 的评分来自与 {{shared}} 对比的单独测试。",
     timedVersion:

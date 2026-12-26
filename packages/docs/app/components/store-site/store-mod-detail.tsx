@@ -3,7 +3,7 @@ import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
 
 import { copyText } from "../website-redesign/ds/clipboard";
-import { apps } from "./store-content";
+import { apps, withdrawnMods } from "./store-content";
 import { modDetail, type ModComparisonDetail } from "./store-mod-details";
 import {
   exerciseSample,
@@ -152,6 +152,11 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
           )}
         </div>
       </header>
+      {withdrawnMods.has(mod.id) && (
+        <p className="m-0 max-w-3xl text-lg leading-relaxed">
+          {t("store.modDetail.unavailable", { name })}
+        </p>
+      )}
       {intro && (
         <p className="m-0 max-w-3xl text-lg leading-relaxed">{intro}</p>
       )}
@@ -183,6 +188,11 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             poster={video.alone.poster}
             alt={locale === "en-US" ? video.alone.alt : name}
           />
+          {video.alone.spedUp && (
+            <p className="m-0 mt-2 text-sm text-[var(--b-text-secondary)]">
+              {t("store.modDetail.spedUp")}
+            </p>
+          )}
           <ClipCredit src={video.src} className="mt-2" />
         </div>
       )}

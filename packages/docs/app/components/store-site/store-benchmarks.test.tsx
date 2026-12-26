@@ -800,6 +800,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Open Slide", "100.0"],
     ["WordCraft", "82.6"],
     ["Brave", "49.3"],
+    // oracle-change: ComfyUI and InvokeAI were timed on December 25.
+    ["ComfyUI", "94.5"],
     // oracle-change: RustyFiles was timed against Finder on December 24.
     ["RustyFiles", "70.3"],
     ["Zen", "100.0"],
@@ -815,6 +817,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["FreeCAD", "42.5"],
     // oracle-change: darktable was timed beside Lightroom Classic and RawTherapee on December 25.
     ["darktable", "67.9"],
+    ["InvokeAI", "99.9"],
     // oracle-change: iTerm2 was timed against Warp on December 25, in its own comparison.
     ["iTerm2", "16.5"],
     // oracle-change: The December 25 test timed Codex CLI for the first time.

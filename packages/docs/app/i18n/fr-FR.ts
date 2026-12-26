@@ -1241,6 +1241,8 @@ const frFR = {
         "{{app}} est une alternative open source à {{product}}. Téléchargez-la gratuitement et personnalisez-la avec Agent-Native.",
       appInfo:
         "Téléchargez {{app}} gratuitement et personnalisez-la avec Agent-Native.",
+      unavailable: "{{name}} ne peut pas être installé pour le moment.",
+      spedUp: "Enregistrement accéléré.",
       get: "Obtenir dans Agent-Native",
       selectMod:
         "Sur la fiche de {{app}}, choisissez « {{name}} » dans les mods.",
@@ -4481,6 +4483,8 @@ const frFR = {
     sourceLink: "gratuit et open source",
   },
   speed: {
+    pictureAppsTimed:
+      "Nos notes de vitesse pour InvokeAI et ComfyUI comparent uniquement ces deux applications, avec le même modèle sur le même Mac. Chaque image a tout de même pris au moins une minute dans les deux. Nous avons chronométré ComfyUI à partir du code public de son éditeur daté du 16 décembre 2026, et non la copie modifiée qu’installe notre bouton Obtenir. Midjourney ne faisait pas partie de ce test.",
     separateTests:
       "{{shared}} figure dans deux comparaisons. Sa note vient du test avec {{other}}. La note pour {{extra}} vient d'un test distinct contre {{shared}}.",
     timedVersion:

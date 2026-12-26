@@ -1,0 +1,19 @@
+app,task,round,ms
+InvokeAI,"First picture after a start",1,95010
+InvokeAI,"First picture after a start",2,95170
+InvokeAI,"First picture after a start",3,96510
+InvokeAI,"Four more pictures",1,387460
+InvokeAI,"Four more pictures",2,389410
+InvokeAI,"Four more pictures",3,393020
+InvokeAI,"Change an existing picture",1,63010
+InvokeAI,"Change an existing picture",2,63410
+InvokeAI,"Change an existing picture",3,63260
+ComfyUI,"First picture after a start",1,108370
+ComfyUI,"First picture after a start",2,108820
+ComfyUI,"First picture after a start",3,108560
+ComfyUI,"Four more pictures",1,400160
+ComfyUI,"Four more pictures",2,405360
+ComfyUI,"Four more pictures",3,406410
+ComfyUI,"Change an existing picture",1,62610
+ComfyUI,"Change an existing picture",2,62910
+ComfyUI,"Change an existing picture",3,63210
