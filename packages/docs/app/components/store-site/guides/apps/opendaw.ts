@@ -93,13 +93,27 @@ export const opendaw: AppGuide = {
     {
       kind: "story",
       id: "vst-instruments",
-      heading: "Can I keep the sound of a VST synth?",
+      heading: "What can I bring over from Ableton Live?",
       blocks: [
         {
           text: [
-            "Export both audio (to preserve the synth’s sound) and MIDI (to keep notes editable) from Ableton Live. You can assign the MIDI to an openDAW instrument, while changing the original synth patch still requires the Live Set.",
+            "**Bring your sound and notes over.** The Import menu lists audio files, zipped stems and DAWproject files, among others. It has no entry for Ableton Live projects. Export each track from Live as audio, all from the same starting point, to keep a synth’s sound. For parts you want to rewrite, export MIDI too, and add it from a track’s own menu in openDAW. To change the original synth patch, go back to the Live Set.",
           ],
         },
+        {
+          images: [
+            {
+              label: "openDAW",
+              src: "/store-preview/guides/opendaw/menu-import.webp",
+              alt: "openDAW’s Import menu open, listing Audio Files, Stems (Zip), Neural Demux, Soundfont Files, Preset Bundle and DAWproject",
+              width: 2000,
+              height: 1250,
+            },
+          ],
+        },
+      ],
+      credit: [
+        "openDAW Studio (AGPL-3.0-or-later). Our two openDAW mods were loaded in this build.",
       ],
     },
     {
