@@ -61,16 +61,16 @@
     "label": "Published designs that came back complete",
     "total": 20,
     "passed": {
-      "drawDB": 2
-    },
-    "counts": {
-      "ChartDB": "1 of 20 diagrams came back complete. Seven didn’t open, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people."
+      "drawDB": 2,
+      "ChartDB": 3
     },
     "totals": {
-      "drawDB": 16
+      "drawDB": 16,
+      "ChartDB": 10
     },
     "notes": {
-      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people."
+      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people.",
+      "ChartDB": "3 of 10 published DBML designs opened in ChartDB 1.21.0 on Linux, opening only (December 26, 2026): every table in each file appeared in the diagram. The other seven did not open completely: one file held no tables, one file lost a table (55 of its 56 tables imported), two were refused for an invalid relationship, and three were refused by the DBML validator. We chose the 10 designs from public projects before we tested. This test opens a file; it does not save an edited copy back into dbdiagram.io."
     }
   },
   "audition": {
@@ -248,7 +248,8 @@
     "passed": {},
     "counts": {
       "Excalidraw": "10 of 10 published Mermaid flowchart files (.mmd) opened as editable boxes and arrows in Excalidraw. Opening only: Lucidchart’s own route to Mermaid text goes through its MCP server, which we didn’t use, so no Lucidchart-made file was tested and there’s no grade.",
-      "Mermaid Live Editor": "10 of 10 published Mermaid flowchart files (.mmd) opened and rendered in Mermaid Live Editor. Opening only: Lucidchart’s own route to Mermaid text goes through its MCP server, which we didn’t use, so no Lucidchart-made file was tested and there’s no grade."
+      "Mermaid Live Editor": "10 of 10 published Mermaid flowchart files (.mmd) opened and rendered in Mermaid Live Editor. Opening only: Lucidchart’s own route to Mermaid text goes through its MCP server, which we didn’t use, so no Lucidchart-made file was tested and there’s no grade.",
+      "drawDB": "5 of 10 published sample-database SQL files (.sql) opened in drawDB, with each file’s matching database type chosen. Opening only: the other five stopped with a syntax error, often on statements beyond CREATE TABLE, and no Lucidchart-made SQL export was tested, so there’s no grade."
     }
   },
   "ableton-live": {
@@ -303,16 +304,22 @@
     }
   },
   "google-sheets": {
-    "label": "Excel files",
+    "label": "Excel files opened (opening only)",
     "total": 1,
+    "openingOnly": true,
     "passed": {
-      "Univer Sheets": 0
+      "Univer Sheets": 0,
+      "GridCraft": 8
+    },
+    "totals": {
+      "GridCraft": 10
+    },
+    "note": "Graded on 10 published Excel workbooks by other people, chosen before the test. Opening only: the app had to open each file with its contents right. We did not test saving a copy back into Google Sheets, because that needs a Google account.",
+    "notes": {
+      "GridCraft": "8 of 10 files, opening only. GridCraft 0.20.0 on Linux, tested through its command-line tool (the same engine and file reader as the web edition Get installs), without signing in anywhere. Each file had to open with its sheet names and cell contents right; 8 did. Personal Scorecard differed in hundreds of cells, and Interactive Dashboard brought 7 formula cells back as #REF!. We compared displayed cell values, allowing for currency, percent, date and accounting formats, and recalculated formulas with the tool’s own check. Formulas that work from today’s date or random numbers were left out, because they change on every open. Looking at the page, charts, pictures and colors was not part of this test, and no copy had to go back into Google Sheets."
     },
     "instead": {
       "Univer Sheets": "The free edition can’t open or save Excel files, including ones you download from Google Sheets. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
-    },
-    "counts": {
-      "GridCraft": "8 of 10 files opened correctly in GridCraft, opening only. We tested 10 workbooks published by other people, chosen before the test, and compared sheet names and cell contents. Formulas that work from today’s date or random numbers were left out, because they change on every open."
     }
   },
   "illustrator": {
@@ -505,5 +512,35 @@
       "Umami": "Umami has no way to import Amplitude events"
     },
     "note": "Tested on Linux on December 26, 2026, opening only. We fixed a set of 10 events in Amplitude's Export API format before running anything: page views, sign-ups, purchases and other actions with properties. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away."
+  },
+  "arc": {
+    "label": "Bookmarks that kept their link and edited title",
+    "total": 20,
+    "passed": {
+      "Brave": 20,
+      "Zen": 20,
+      "Firefox": 20
+    },
+    "note": "Graded on 20 published project links from other people, as bookmarks in one folder. We made the set in Chrome, imported it into the app, added “ test” to each title, exported the bookmarks, and read the export back into a clean Chrome. A bookmark passed if its link and edited title came back in the same folder. We did not visit the links.",
+    "notes": {
+      "Brave": "20 of 20 bookmarks in Brave 1.101.68 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back in the same folder. We did not visit the links.",
+      "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
+      "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
+    }
+  },
+  "google-chrome": {
+    "label": "Bookmarks that kept their link and edited title",
+    "total": 20,
+    "passed": {
+      "Brave": 20,
+      "Zen": 20,
+      "Firefox": 20
+    },
+    "note": "Graded on 20 published project links from other people, as bookmarks in one folder. We made the set in Chrome, imported it into the app, added “ test” to each title, exported the bookmarks, and read the export back into a clean Chrome. A bookmark passed if its link and edited title came back in the same folder. We did not visit the links.",
+    "notes": {
+      "Brave": "20 of 20 bookmarks in Brave 1.101.68 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back in the same folder. We did not visit the links.",
+      "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
+      "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
+    }
   }
 }

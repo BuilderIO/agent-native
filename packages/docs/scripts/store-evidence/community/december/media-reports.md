@@ -2,7 +2,14 @@
 
 These are additions to the source totals in [feedback-counts.json](feedback-counts.json). The links identify the reports without republishing their text.
 
-GPT and Qwen 2.5 (1.5B) independently read the 71 additions. Qwen received the report text without the first verdicts or totals. Llama 3.2 (1B) read disagreements. We checked the final labels against the original reports, including criticism alongside praise.
+GPT read the 71 additions first. Claude Sonnet 5.6 read them again and settled each difference under the rule that praise with a limitation is mixed. It had already seen these labelled lists and the app totals, so this second read was not blind. An earlier check by Qwen 2.5 (1.5B) and Llama 3.2 (1B) is not counted as the second read because those models are too small for this judgment.
+
+Product Hunt and Reddit refused automated reading, so the second read used the text saved during the first read. Every report had text to read. The second read differed on four reports:
+
+- [LilyPond 43912582](https://news.ycombinator.com/item?id=43912582) · Listed as positive at first. The writer never says they use either program, so we removed it. LilyPond and Frescobaldi now has 13 reports.
+- Cap, the weftcut account on Product Hunt · Listed as positive at first. The person returned to Cap for screen recordings but still found that no one tool did both jobs they wanted, so it is now mixed.
+- [Ente 48937814](https://news.ycombinator.com/item?id=48937814) · Stays negative. The praise is for how the company communicates, not for the product.
+- [LilyPond 39487066](https://news.ycombinator.com/item?id=39487066) · Stays mixed. The person dislikes how grouping opens.
 
 ## Helio
 
@@ -31,7 +38,7 @@ The [US App Store](https://apps.apple.com/us/app/helio-sequencer/id6502380900?se
 
 ## LilyPond and Frescobaldi
 
-- Positive · [48902741](https://news.ycombinator.com/item?id=48902741), [45095534](https://news.ycombinator.com/item?id=45095534), [43912582](https://news.ycombinator.com/item?id=43912582), [41364147](https://news.ycombinator.com/item?id=41364147), [39489097](https://news.ycombinator.com/item?id=39489097), [39489087](https://news.ycombinator.com/item?id=39489087), [39488784](https://news.ycombinator.com/item?id=39488784), [39486896](https://news.ycombinator.com/item?id=39486896), [36703292](https://news.ycombinator.com/item?id=36703292)
+- Positive · [48902741](https://news.ycombinator.com/item?id=48902741), [45095534](https://news.ycombinator.com/item?id=45095534), [41364147](https://news.ycombinator.com/item?id=41364147), [39489097](https://news.ycombinator.com/item?id=39489097), [39489087](https://news.ycombinator.com/item?id=39489087), [39488784](https://news.ycombinator.com/item?id=39488784), [39486896](https://news.ycombinator.com/item?id=39486896), [36703292](https://news.ycombinator.com/item?id=36703292)
 - Mixed · [39488938](https://news.ycombinator.com/item?id=39488938), [39487066](https://news.ycombinator.com/item?id=39487066), [39486858](https://news.ycombinator.com/item?id=39486858), [37733178](https://news.ycombinator.com/item?id=37733178)
 - Negative · [36702835](https://news.ycombinator.com/item?id=36702835)
 
@@ -40,7 +47,7 @@ The [US App Store](https://apps.apple.com/us/app/helio-sequencer/id6502380900?se
 - Positive · [50219193](https://news.ycombinator.com/item?id=50219193)
 - Negative · [47647872](https://news.ycombinator.com/item?id=47647872)
 - [Product Hunt reviews](https://www.producthunt.com/products/cap-3/reviews) · Kiran Jd positive, Jack Stephen, Gareth Johns and Alex Tyshchenko mixed, Sherif and Sam P negative. We left out a developer of another recording product and a listing without a verdict.
-- Product Hunt also had [a positive account of recording app demos](https://www.producthunt.com/products/weftcut) and [a negative trial in the newsletter](https://www.producthunt.com/newsletters/archive/35766-that-s-a-wrap-folks).
+- Product Hunt also had [a mixed account of recording app demos](https://www.producthunt.com/products/weftcut) and [a negative trial in the newsletter](https://www.producthunt.com/newsletters/archive/35766-that-s-a-wrap-folks).
 - Reddit · [Negative experience trying Cap for screen and camera recording](https://www.reddit.com/r/opensource/comments/1oqza7t/)
 
 ## Searches without additional reports

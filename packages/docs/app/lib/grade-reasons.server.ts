@@ -315,7 +315,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "The two apps can use different AI models and servers, which changes how long you wait for a reply.",
+          "ChatGPT’s answers come from OpenAI’s servers, while Open WebUI waits for a model you connect, so a time would measure that model, not the app.",
         status: "Can't test yet",
       },
     },
@@ -489,7 +489,8 @@ export const gradeReasons: Partial<
   "alternatives/dbdiagram-io": {
     "dbdiagram.io": {
       Performance: {
-        sentence: "We haven’t timed dbdiagram.io.",
+        sentence:
+          "dbdiagram.io is a web editor, while we timed drawDB and ChartDB on our own computer, so a time for dbdiagram.io would measure its servers and the connection, not the app.",
         status: "Not tested",
       },
       "User feedback": {
@@ -511,11 +512,6 @@ export const gradeReasons: Partial<
       },
     },
     ChartDB: {
-      Compatibility: {
-        sentence:
-          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for ChartDB.",
@@ -561,7 +557,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Nextcloud, because a sync time would mostly measure the servers and the internet connection.",
+          "Nextcloud keeps its copy on a server you run or pay for, so a sync time would mostly measure that server and your connection.",
         status: "Not tested",
       },
       "User feedback": {
@@ -898,10 +894,6 @@ export const gradeReasons: Partial<
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
       },
-      Performance: {
-        sentence: "We haven’t timed these editors against Google Docs.",
-        status: "Not tested",
-      },
     },
     "ONLYOFFICE Document Editor": {
       Compatibility: {
@@ -909,20 +901,12 @@ export const gradeReasons: Partial<
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
       },
-      Performance: {
-        sentence: "We haven’t timed these editors against Google Docs.",
-        status: "Not tested",
-      },
     },
     WordCraft: {
       Compatibility: {
         sentence:
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
       },
     },
   },
@@ -985,13 +969,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t find a fair way to time these apps against each other. Google Sheets works with Google’s servers, so our times would partly measure the internet connection.",
         status: "Can't test yet",
-      },
-    },
-    GridCraft: {
-      Compatibility: {
-        sentence:
-          "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
-        status: "Not tested",
       },
     },
     "Univer Sheets": {
@@ -1106,7 +1083,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
+          "Cap records on your computer, Loom stores videos on its servers, and Clips uses storage you connect yourself, so the wait would measure the connection and storage, not the app.",
         status: "Can't test yet",
       },
     },
@@ -1154,11 +1131,6 @@ export const gradeReasons: Partial<
       },
     },
     drawDB: {
-      Compatibility: {
-        sentence:
-          "We couldn’t verify a file format that keeps shapes and connections editable when a diagram goes back to Lucidchart.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
@@ -1185,7 +1157,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t give the two assistants the same tools and AI model on the same computer.",
+          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
         status: "Can't test yet",
       },
     },
@@ -1197,7 +1169,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t give the two assistants the same tools and AI model on the same computer.",
+          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
         status: "Can't test yet",
       },
     },
@@ -1209,7 +1181,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Manus and Hermes Agent can take different steps each time they tackle a task. How long they take also depends on the AI models they use.",
+          "Manus and Hermes Agent can take different steps each time they tackle a task, and how long they take also depends on the AI model used.",
         status: "Not tested",
       },
     },
@@ -1559,6 +1531,11 @@ export const gradeReasons: Partial<
       },
     },
     "Google Slides": {
+      Compatibility: {
+        sentence:
+          "We couldn’t open the PowerPoint files in Google Slides because we didn’t have a Google test account signed in.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "Google’s announcements don’t show when Slides updates reached everyone in each of the 12 months.",
@@ -2198,6 +2175,13 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
+    Cap: {
+      Performance: {
+        sentence:
+          "Cap records on your computer, Loom stores videos on its servers, and Clips uses storage you connect yourself, so the wait would measure the connection and storage, not the app.",
+        status: "Can't test yet",
+      },
+    },
   },
   "reviews/code-server": {
     "VS Code (OSS)": {
@@ -2359,7 +2343,8 @@ export const gradeReasons: Partial<
   "reviews/drawdb": {
     "dbdiagram.io": {
       Performance: {
-        sentence: "We haven’t timed dbdiagram.io.",
+        sentence:
+          "dbdiagram.io is a web editor, while we timed drawDB and ChartDB on our own computer, so a time for dbdiagram.io would measure its servers and the connection, not the app.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2431,6 +2416,13 @@ export const gradeReasons: Partial<
           "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026.",
         status: "No public record",
       },
+      Performance: {
+        sentence:
+          "We haven’t timed this, because our test account could only join an existing Miro team.",
+        status: "Not tested",
+      },
+    },
+    "Mermaid Live Editor": {
       Performance: {
         sentence:
           "We haven’t timed this, because our test account could only join an existing Miro team.",
@@ -2603,6 +2595,13 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven’t timed these two because we don’t have the same photo library set up in both.",
+        status: "Not tested",
+      },
+    },
+    "Ente Photos": {
+      Performance: {
+        sentence:
+          "We haven’t timed Ente Photos, because we don’t have the same photo library set up in both apps.",
         status: "Not tested",
       },
     },
@@ -2933,8 +2932,15 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "The two apps can use different AI models and servers, which changes how long you wait for a reply.",
+          "ChatGPT’s answers come from OpenAI’s servers, while Open WebUI waits for a model you connect, so a time would measure that model, not the app.",
         status: "Can't test yet",
+      },
+    },
+    Jan: {
+      Performance: {
+        sentence:
+          "With ChatGPT running on OpenAI’s servers and Jan using a local model, we’d mostly be timing the models and the hardware.",
+        status: "Not tested",
       },
     },
   },
@@ -2952,7 +2958,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t give the two assistants the same tools and AI model on the same computer.",
+          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
         status: "Can't test yet",
       },
     },
@@ -2964,8 +2970,15 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t give the two assistants the same tools and AI model on the same computer.",
+          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
         status: "Can't test yet",
+      },
+    },
+    "Hermes Agent": {
+      Performance: {
+        sentence:
+          "Manus and Hermes Agent can take different steps each time they tackle a task, and how long they take also depends on the AI model used.",
+        status: "Not tested",
       },
     },
   },
@@ -3300,6 +3313,13 @@ export const gradeReasons: Partial<
         sentence:
           "Dropbox sends files through its servers while Syncthing can send them directly between devices, so the network route affects the result.",
         status: "Can't test yet",
+      },
+    },
+    Nextcloud: {
+      Performance: {
+        sentence:
+          "Nextcloud keeps its copy on a server you run or pay for, so a sync time would mostly measure that server and your connection.",
+        status: "Not tested",
       },
     },
   },
