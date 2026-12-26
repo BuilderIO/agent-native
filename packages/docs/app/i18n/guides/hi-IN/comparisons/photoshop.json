@@ -1,0 +1,456 @@
+{
+  "units": {
+    "alt:photoshop:lead": {
+      "h": "71ded0d30a51",
+      "t": "**परिचित लेयर्स और शॉर्टकट के लिए PhotoCraft चुनें**, जल्दी Mac पर बदलाव करने के लिए Compositor या फ़िल्टर और स्क्रिप्टिंग के लिए GIMP चुनें। अगर किसी क्लाइंट को PSD का हर हिस्सा एडिट करने लायक चाहिए, तो Photoshop रखें।"
+    },
+    "alt:photoshop:overview": {
+      "h": "18b1729dff6a",
+      "t": "प्लग-इन, ऐक्शन और बालों के बारीक सिलेक्शन के लिए Photoshop अब भी बेहतर है। स्विच करने से पहले, ऐसा PSD लेकर देखें जो आपने क्लाइंट को भेजा हो, उसमें लोगो बदलें या हेडलाइन एडिट करें।"
+    },
+    "alt:photoshop:heroNote": {
+      "h": "9c8c21f6ae24",
+      "t": "Get से PhotoCraft का वेब एडिशन इंस्टॉल होता है। नीचे दिए गए ज़्यादातर उदाहरण दिखाते हैं कि इसके Mac ऐप में आप क्या कर सकते हैं।"
+    },
+    "alt:photoshop:orig.intro": {
+      "h": "e8f4bdf7e411",
+      "t": "अगर **क्लाइंट को लेयर्स वाली फ़ाइलें वापस चाहिए, जिनमें वे Smart Objects को अब भी एडिट कर सकें**, तो Photoshop रखना सही है।"
+    },
+    "alt:photoshop:orig.rev.intro": {
+      "h": "bf6e44c734db",
+      "t": "अगर क्लाइंट आपको कोई लेयर्ड डिज़ाइन भेजता है और उसे एडिट करने के लिए तैयार हालत में वापस चाहता है, तो **Photoshop में सबसे ज़्यादा विकल्प खुले रहते हैं**। सवाल यह है कि क्या आप हर महीने पैसे देते रहने के लिए उनका काफ़ी इस्तेमाल करते हैं।"
+    },
+    "alt:photoshop:orig.rev.good[0]": {
+      "h": "87490c9bb42e",
+      "t": "**मुश्किल कटआउट और सुधार में Photoshop आगे रहा।** एक क्लिक में उल्लू के बारीक, हल्के पंख बने रहे, और Content-Aware Fill ने बस की जगह ज़्यादातर भरोसेमंद रेगिस्तान बना दिया।"
+    },
+    "alt:photoshop:orig.rev.good[1]": {
+      "h": "dff7aa05b745",
+      "t": "**आपकी PSD में वे सभी चीज़ें बनी रहती हैं जिन्हें आप एडिट कर सकते हैं।** टेक्स्ट, एडजस्टमेंट लेयर और Smart Objects (ऐसी कलाकृति जिसे आप एक जगह बदल सकते हैं) सब वैसे ही रहते हैं। इसलिए कई मॉकअप में नया लोगो लगाना एक ही बदलाव हो सकता है।"
+    },
+    "alt:photoshop:orig.rev.good[2]": {
+      "h": "975d920935f8",
+      "t": "**इसमें आपके प्लग-इन और ऐक्शन चलते हैं।** Photoshop के पैनल PhotoCraft में लोड नहीं होंगे, और कोई ऐक्शन ऐसे चरण पर रुक सकता है जिसे यह सपोर्ट नहीं करता।"
+    },
+    "alt:photoshop:orig.rev.good[3]": {
+      "h": "df4dbbe79f9a",
+      "t": "**छोटा ब्रश तेज़ स्ट्रोक के साथ चलता है।** माउस की एक जैसी हरकत से Photoshop में चिकने लूप बने, जबकि PhotoCraft के Mac ऐप में छोटी सीधी रेखाएँ बनीं।"
+    },
+    "alt:photoshop:orig.rev.bad[0]": {
+      "h": "3464952d9f89",
+      "t": "**अमेरिका में सालाना प्लान पर सिर्फ Photoshop के लिए महीने का $22.99 या Lightroom के साथ $19.99 लगता है।** जल्दी रद्द करने पर भी आपको शुल्क देना पड़ सकता है।"
+    },
+    "alt:photoshop:orig.rev.bad[1]": {
+      "h": "288f1f17e3d5",
+      "t": "**ऐप क्रैश होने से आपका काम जा सकता है।** Photoshop आपकी फ़ाइल वापस पाने की कोशिश करता है, लेकिन आख़िरी रिकवरी कॉपी के बाद किए गए बदलाव खो सकते हैं।"
+    },
+    "alt:photoshop:orig.rev.bad[2]": {
+      "h": "e056d517cf82",
+      "t": "**एक साधारण एडिट के लिए भी कई मेनू खोलने पड़ सकते हैं।** अगर आप ज़्यादातर कैप्शन जोड़ते हैं और रंग ठीक करते हैं, तो Compositor में आपकी तस्वीर के लिए ज़्यादा जगह रहती है।"
+    },
+    "alt:photoshop:orig.rev.q[0].text": {
+      "h": "443a3fdd20df",
+      "t": "Photoshop, Illustrator और Acrobat के लिए $90/month देते-देते मैं सचमुच थक गया हूँ..."
+    },
+    "alt:photoshop:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:photoshop:orig.rev.link": {
+      "h": "31dbf74a4463",
+      "t": "Adobe Photoshop देखें"
+    },
+    "alt:photoshop:orig.rev.qa[0].q": {
+      "h": "d573db15624a",
+      "t": "क्या Photoshop को जल्दी रद्द करने पर शुल्क लगता है?"
+    },
+    "alt:photoshop:orig.rev.qa[0].a": {
+      "h": "202c02b4793f",
+      "t": "अमेरिका में सालाना प्लान का भुगतान हर महीने करने पर, Adobe कहता है कि 14 दिनों के बाद रद्द करने पर बची रकम का आधा देना पड़ सकता है। $22.99 वाले प्लान में तीन महीने बाकी हों, तो यह करीब $34 होगा।\n\nपुष्टि करने से पहले शुल्क देख लें, क्योंकि California और अमेरिका के बाहर शर्तें अलग हो सकती हैं।"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[0]": {
+      "h": "ad19cc3e52b1",
+      "t": "रद्द करने के शुल्क पर Adobe के Acrobat FAQ"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[1]": {
+      "h": "e994f11fa3eb",
+      "t": "Adobe की सदस्यता की शर्तें"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[2]": {
+      "h": "69c4aa8868ec",
+      "t": "Photoshop के प्लान और कीमतें"
+    },
+    "alt:photoshop:orig.rev.qa[1].q": {
+      "h": "03920927574b",
+      "t": "क्या Photoshop एक बार खरीद सकते हैं?"
+    },
+    "alt:photoshop:orig.rev.qa[1].a": {
+      "h": "2510b167673e",
+      "t": "Photoshop के लिए सदस्यता ज़रूरी है। आसान Photoshop Elements के लिए एक बार भुगतान करना होता है, लेकिन तीन साल का लाइसेंस खत्म होने पर एडिटर खुलना बंद हो जाता है।"
+    },
+    "alt:photoshop:orig.rev.qa[1].sources[0]": {
+      "h": "1c61dbee8aaa",
+      "t": "Adobe के Photoshop Elements से जुड़े सवाल"
+    },
+    "alt:photoshop:orig.rev.qa[2].q": {
+      "h": "70b0ccf75d0f",
+      "t": "क्या Photoshop में AI सुविधाएँ बंद कर सकते हैं?"
+    },
+    "alt:photoshop:orig.rev.qa[2].a": {
+      "h": "27d3b85262a6",
+      "t": "वर्शन 28.1 से, Mac पर Settings या Windows पर Preferences में Generative AI के तहत Enable Generative AI features का निशान हटाएँ। Generative Fill जैसे Adobe के टूल दिखते रहेंगे, लेकिन बंद रहेंगे। इंस्टॉल किए गए AI प्लग-इन फिर भी काम करेंगे।"
+    },
+    "alt:photoshop:orig.rev.qa[2].sources[0]": {
+      "h": "2138844a4a51",
+      "t": "Adobe के बताए चरण"
+    },
+    "alt:photoshop:orig.rev.qa[2].sources[1]": {
+      "h": "c9203324ae2c",
+      "t": "Adobe की जानकारी: क्या बंद होता है"
+    },
+    "alt:photoshop:orig.rev.qa[3].q": {
+      "h": "71f440ecfc79",
+      "t": "क्या Photoshop क्रैश होने के बाद अपना काम वापस पा सकते हैं?"
+    },
+    "alt:photoshop:orig.rev.qa[3].a": {
+      "h": "c34468e47832",
+      "t": "Photoshop आम तौर पर हर दस मिनट में रिकवरी कॉपी सेव करता है और रीस्टार्ट होने पर उसे खोलने की कोशिश करता है, इसलिए बाद के बदलाव फिर भी खो सकते हैं। यह अंतर कम करने के लिए, Mac पर Settings या Windows पर Preferences में File Handling के तहत समय पाँच मिनट कर दें।"
+    },
+    "alt:photoshop:orig.rev.qa[3].sources[0]": {
+      "h": "e587154e1d3d",
+      "t": "काम खोने से बचने के बारे में Adobe"
+    },
+    "alt:photoshop:app:photocraft.intro": {
+      "h": "75d52125c064",
+      "t": "**PhotoCraft, Photoshop जैसा सबसे ज़्यादा लगता है**, लेकिन इस शुरुआती रिलीज़ में Photoshop प्लग-इन नहीं चलते। डेवलपर, PhotoCraft के अलग कमांड-लाइन ऐप से MCP के ज़रिए फ़ाइलें देख सकते हैं और लेयर्स एक्सपोर्ट कर सकते हैं।"
+    },
+    "alt:photoshop:app:photocraft.rev.intro": {
+      "h": "f11d0f3499b9",
+      "t": "**Photoshop इस्तेमाल करने वालों को इसके पैनल और शॉर्टकट जाने-पहचाने लगेंगे।** Get से वेब ऐप इंस्टॉल होता है, लेकिन हमने पोस्टर का टेक्स्ट, ब्रश, कटआउट और मास्क के लिए Mac ऐप इस्तेमाल किया।"
+    },
+    "alt:photoshop:app:photocraft.rev.good[0]": {
+      "h": "115505b9e07e",
+      "t": "**टीम का कोई दूसरा सदस्य Photoshop में काम आगे बढ़ा सकता है।** हमने पोस्टर पर शहर का नाम बदला और PSD सेव की। Photoshop में टेक्स्ट को उसके फ़ॉन्ट, आकार और स्पेसिंग के साथ एडिट किया जा सका।"
+    },
+    "alt:photoshop:app:photocraft.rev.good[1]": {
+      "h": "fa2bfb2dc3cc",
+      "t": "**कोई बिल या अकाउंट नहीं है।** यह Mac, Windows और Linux पर चलता है, और इसके दस्तावेज़ों के मुताबिक इसे ऑफ़लाइन इस्तेमाल किया जा सकता है।"
+    },
+    "alt:photoshop:app:photocraft.rev.good[2]": {
+      "h": "fa95b2fcfc25",
+      "t": "**आप बाद में कटआउट को बेहतर कर सकते हैं।** प्रोजेक्ट दोबारा खोलने के बाद भी हम उसी मास्क पर फिर से पेंट कर पाए।"
+    },
+    "alt:photoshop:app:photocraft.rev.bad[0]": {
+      "h": "cb445aa97342",
+      "t": "**बार-बार सेव करें और मूल फ़ाइल रखें।** लोगों ने क्रैश होने की शिकायत की है, और एक व्यक्ति ने बताया कि मेनू खुलने में कई सेकंड लगे।"
+    },
+    "alt:photoshop:app:photocraft.rev.bad[1]": {
+      "h": "60c0b077238f",
+      "t": "**स्विच करने से पहले अपने ब्रश आज़माएँ।** छोटे, सख्त ब्रश से माउस का तेज़ स्ट्रोक छोटी सीधी रेखाओं में टूट गया।"
+    },
+    "alt:photoshop:app:photocraft.rev.bad[2]": {
+      "h": "0c696d278fa2",
+      "t": "**किनारों को हाथ से ठीक करने के लिए तैयार रहें।** एक क्लिक के बाद उल्लू के चारों ओर बैकग्राउंड का बड़ा हिस्सा बचा रहा, जबकि Photoshop ने पंख साफ़ रखे।"
+    },
+    "alt:photoshop:app:photocraft.rev.q[0].text": {
+      "h": "0d2117d7eff4",
+      "t": "…मैंने PhotoCraft डाउनलोड किया… और फिर पीछे मुड़कर नहीं देखा।"
+    },
+    "alt:photoshop:app:photocraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[1].text": {
+      "h": "eae2c4cc403a",
+      "t": "मैंने प्रोग्राम खोला, और यह उस प्रोग्राम जैसा ही है जिसे मैं जानता और पसंद करता हूँ। लेकिन बग इतने हैं कि इसका इस्तेमाल नहीं हो पाता।"
+    },
+    "alt:photoshop:app:photocraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[2].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft बहुत अस्थिर है और काम करते समय अचानक बंद हो जाता है। ऐसा सबसे ज़्यादा तब होता है जब मैं दो लेयर चुनकर उन्हें मर्ज करता हूँ।"
+    },
+    "alt:photoshop:app:photocraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[3].text": {
+      "h": "1ccc861e6edf",
+      "t": "ब्रश जिस तरह काम करते हैं, उससे उनके साथ काम करना नामुमकिन हो जाता है। मेरे वर्कफ़्लो के लिए यह बहुत ज़रूरी है।"
+    },
+    "alt:photoshop:app:photocraft.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.clip.alt": {
+      "h": "a4eb6e095a81",
+      "t": "PhotoCraft में Matterhorn की तस्वीर को Heceta Head के तट की तस्वीर के ऊपर लेयर किया गया है। ब्लेंड मोड मेनू में Screen चुनने से तट और लाइटहाउस दिखाई देते हैं, फिर लेयर को वापस Normal पर रखा जाता है।"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].q": {
+      "h": "1f1d973f2113",
+      "t": "क्या मैं अपने Photoshop ब्रश PhotoCraft में ला सकता हूँ?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].a": {
+      "h": "8dedd8f710ef",
+      "t": "PhotoCraft के दस्तावेज़ के मुताबिक, Brushes पैनल में Import Brushes से ABR फ़ाइल लोड की जा सकती है। हमने स्ट्रोक की तुलना नहीं की है, इसलिए पहले अपने पसंदीदा ब्रश आज़माएँ।"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
+      "h": "5d1da77c6790",
+      "t": "PhotoCraft के फ़ाइल फ़ॉर्मैट की जानकारी"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].sources[1]": {
+      "h": "8e3a53d371c7",
+      "t": "इसकी फ़ीचर चेकलिस्ट"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].q": {
+      "h": "8d86dbc7897c",
+      "t": "क्या PhotoCraft ड्रॉइंग टैबलेट के साथ काम करता है?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].a": {
+      "h": "88bd1c452a20",
+      "t": "हमने टैबलेट नहीं आज़माया, लेकिन PhotoCraft के मुताबिक Mac, Windows और Linux पर प्रेशर सपोर्ट है। Windows पर टिल्ट के लिए संगत टैबलेट और WinTab चालू होना ज़रूरी है।\n\nWindows के एक उपयोगकर्ता ने प्रेशर में अचानक उछाल आने की बात कही, और एक अन्य रिपोर्ट में 0.24.6 पर टैबलेट के बटन काम न करने का ज़िक्र है। पहले अपना टैबलेट आज़माएँ।"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
+      "h": "73501bcb3d0f",
+      "t": "PhotoCraft का टैबलेट सपोर्ट"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[1]": {
+      "h": "a5c8e90d6fb1",
+      "t": "Windows पर प्रेशर से जुड़ी शिकायत"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[2]": {
+      "h": "751a7a3e5fd3",
+      "t": "बटनों से जुड़ी शिकायत"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].q": {
+      "h": "4755ed95d737",
+      "t": "क्या PhotoCraft में Generative Fill है?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].a": {
+      "h": "577fc1d3d810",
+      "t": "PhotoCraft में Generative Fill पहले से नहीं है। मुफ़्त OpenFill बीटा के मुताबिक, यह नए ग्राफ़िक्स कार्ड या Apple सिलिकॉन वाले Mac पर प्रॉम्प्ट से चुने हुए हिस्से को भर सकता है।\n\nइसके पेड क्लाउड विकल्प में आपकी तस्वीर की एक कॉपी सेवा को भेजी जाती है। हमने इसे आज़माया नहीं है, और इसके नोट्स में PhotoCraft का ज़िक्र सिर्फ़ 0.23 तक है।"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].sources[0]": {
+      "h": "bddc34516569",
+      "t": "GitHub पर OpenFill"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].q": {
+      "h": "64604fc016a5",
+      "t": "क्या PhotoCraft पुराने Mac या Linux पर चलेगा?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].a": {
+      "h": "cdd2203d2547",
+      "t": "PhotoCraft, Linux के लिए Flatpak और AppImage देता है और Apple सिलिकॉन व Intel Mac को सपोर्ट करता है। macOS 15 चलाने के लिए पैच किए गए पुराने Intel Mac इस्तेमाल करने वाले कई लोग Mac ऐप शुरू नहीं कर पाए, जिनमें वर्शन 0.24.6 भी शामिल है।"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
+      "h": "0d5e57808362",
+      "t": "PhotoCraft के डाउनलोड"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].sources[1]": {
+      "h": "fac47862c478",
+      "t": "पुराने Mac के बारे में रिपोर्ट"
+    },
+    "alt:photoshop:app:compositor.intro": {
+      "h": "a649f71f5243",
+      "t": "**macOS 26 या उसके बाद के वर्शन चलाने वाले Apple सिलिकॉन Mac पर Compositor में कैनवस के लिए ज़्यादा जगह रहती है।** इसका वैकल्पिक MCP कनेक्शन AI असिस्टेंट को खुले प्रोजेक्ट में बदलाव करने देता है।"
+    },
+    "alt:photoshop:app:compositor.rev.intro": {
+      "h": "3d6919f9744d",
+      "t": "Compositor मुफ़्त है और इसका रखरखाव एक व्यक्ति करता है।"
+    },
+    "alt:photoshop:app:compositor.rev.good[0]": {
+      "h": "bd5ced333a7f",
+      "t": "**कम पैनलों से तस्वीर के लिए जगह बचती है।** Compositor के मुताबिक Photoshop के कई शॉर्टकट यहाँ भी काम करते हैं, और ⌘F से नाम लिखकर टूल और कमांड खोजे जा सकते हैं।"
+    },
+    "alt:photoshop:app:compositor.rev.good[1]": {
+      "h": "847840362146",
+      "t": "**इसने PhotoCraft से बेहतर उल्लू का कटआउट बनाया।** Compositor ने बैकग्राउंड का लगभग पूरा हिस्सा हटा दिया, लेकिन किनारों को फिर भी साफ़ करना पड़ा। PhotoCraft में बैकग्राउंड का बड़ा हिस्सा जुड़ा रहा।"
+    },
+    "alt:photoshop:app:compositor.rev.good[2]": {
+      "h": "ab9ce86acfee",
+      "t": "**माँगी गई सुविधाएँ सच में बनाई जाती हैं।** GitHub पर Trim और layered PSD export की माँग की गई थी, और अब दोनों ऐप में हैं।"
+    },
+    "alt:photoshop:app:compositor.rev.bad[0]": {
+      "h": "9de4b2b8c704",
+      "t": "**रंग और लाइन के आख़िरी सिरे जाँचें।** Compositor 2.1.1 ने Hubble की तस्वीर के कुछ हिस्सों को पीला कर दिया और शहर के नाम का आख़िरी अक्षर काट दिया।"
+    },
+    "alt:photoshop:app:compositor.rev.bad[1]": {
+      "h": "bb8d8e5aaaca",
+      "t": "**बदलाव के लिए मूल प्रोजेक्ट रखें।** PSD एक्सपोर्ट करने पर एडजस्टमेंट खो सकते हैं और आकार पिक्सेल में बदल सकते हैं। Compositor 1.9.5 में पोस्टर की हेडलाइन दोबारा टाइप करनी पड़ी।"
+    },
+    "alt:photoshop:app:compositor.rev.bad[2]": {
+      "h": "7f47506fb417",
+      "t": "**यह हर Mac पर नहीं खुलेगा।** इसके लिए Apple सिलिकॉन और macOS 26 या उसके बाद का वर्शन चाहिए। macOS 15 इस्तेमाल करने वाले लोगों को इस बात से परेशानी हुई है।"
+    },
+    "alt:photoshop:app:compositor.rev.q[0].text": {
+      "h": "946d81c4af0e",
+      "t": "मुझे खास तौर पर Apple Silicon का नेटिव अनुभव, नॉन-डिस्ट्रक्टिव वर्कफ़्लो, लेयर के आधार पर एडिटिंग और Photoshop जैसा समग्र तरीका पसंद है।"
+    },
+    "alt:photoshop:app:compositor.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:compositor.rev.q[1].text": {
+      "h": "b833b3b6eb19",
+      "t": "मैं इसे बार-बार आज़माता हूँ (क्योंकि यह जल्दी शुरू होता है और साफ़-सुथरा दिखता है), लेकिन हर बार वर्कफ़्लो में अटक जाता हूँ।"
+    },
+    "alt:photoshop:app:compositor.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:compositor.rev.q[2].text": {
+      "h": "7dce843aa285",
+      "t": "मैं अभी Sequoia 15.8.1 वाला अपडेटेड Mac OS चला रहा हूँ, और Compositor बिल्कुल नहीं खुलता।"
+    },
+    "alt:photoshop:app:compositor.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].q": {
+      "h": "8c1c6b9ec678",
+      "t": "क्या Windows के लिए Compositor उपलब्ध है?"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].a": {
+      "h": "a1db15b5b9e5",
+      "t": "**Windows और Linux के लिए सिर्फ़ अनौपचारिक वर्शन उपलब्ध हैं।** Compositor के लेखक ने उनकी समीक्षा या सपोर्ट नहीं किया है, इसलिए Mac के बाहर PhotoCraft आसान विकल्प है।"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].sources[0]": {
+      "h": "f3026040e2f6",
+      "t": "दूसरे प्लैटफ़ॉर्म पर Compositor"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].q": {
+      "h": "51c1c3cf21e9",
+      "t": "क्या Compositor मेरी सभी PSD फ़ाइलें खोलेगा?"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].a": {
+      "h": "834b3b982978",
+      "t": "Compositor 2.1.1 ने हमारी 32-bit PSD फ़ाइलें स्वीकार नहीं कीं और जिन दोनों छोटे नमूनों में Smart Objects थे, उनमें उन्हें फ़्लैट कर दिया। कॉपी पर काम करने से पहले इंपोर्ट की चेतावनियाँ पढ़ें।\n\nकोड 8-bit और 16-bit RGB या CMYK फ़ाइलें स्वीकार करता है, लेकिन grayscale फ़ाइलें नहीं। README में अब भी सिर्फ़ 8-bit RGB का ज़िक्र है।"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
+      "h": "c847bd470969",
+      "t": "Compositor क्या इम्पोर्ट करता है"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[1]": {
+      "h": "f24eb01fbce4",
+      "t": "PSD पढ़ने वाला कोड"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[2]": {
+      "h": "c4d992d36b72",
+      "t": "हमारे PSD टेस्ट"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].q": {
+      "h": "1a6359da26cd",
+      "t": "क्या Compositor RAW फ़ोटो एडिट कर सकता है?"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].a": {
+      "h": "99bb4fd439cf",
+      "t": "Compositor में RAW डेवलपमेंट का चरण और रोशनी, रंग, बारीकियों व लेंस सुधार के लिए Camera Raw फ़िल्टर दर्ज हैं। हमने इन्हें आज़माया नहीं है।"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
+      "h": "699856419c03",
+      "t": "RAW फ़ोटो खोलना"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].sources[1]": {
+      "h": "f27e3c08f750",
+      "t": "Camera Raw फ़िल्टर"
+    },
+    "alt:photoshop:app:gimp.intro": {
+      "h": "210fd073ec6e",
+      "t": "GIMP एक मुफ़्त फ़ोटो एडिटर है। इसे उन लोगों के लिए बनाया गया है जो **फ़िल्टर को अपने हिसाब से बदलना या तस्वीरों के समूह पर काम को ऑटोमेट करना चाहते हैं**। हमने इसे Linux पर आज़माया।"
+    },
+    "alt:photoshop:app:gimp.rev.intro": {
+      "h": "1c6b96414586",
+      "t": "**अगर आप अलग तरह के टूल सीख सकते हैं, तो GIMP चुनें।** हमने इसे सिर्फ़ Linux पर वर्शन 3.2.2 में जाँचा।"
+    },
+    "alt:photoshop:app:gimp.rev.good[0]": {
+      "h": "a6ffc6975edc",
+      "t": "**सदस्यता की ज़रूरत नहीं है।** यह कम्युनिटी प्रोजेक्ट GPL के तहत मुफ़्त है और Linux, Windows व Mac के वर्शन देता है।"
+    },
+    "alt:photoshop:app:gimp.rev.good[1]": {
+      "h": "cdee78e66402",
+      "t": "**GIMP के अपने फ़ॉर्मैट में मास्क और फ़िल्टर एडिट किए जा सकते हैं।** हमारे टेस्ट में, सेव करके दोबारा खोलने के बाद भी पेंट किए गए मास्क पर फिर से पेंट किया जा सकता था। फ़िल्टर छिपाए, क्रम बदले और एडिट किए जा सकते थे।"
+    },
+    "alt:photoshop:app:gimp.rev.good[2]": {
+      "h": "7c3ba2f605a6",
+      "t": "**आप बार-बार होने वाले काम को ऑटोमेट कर सकते हैं।** GIMP में प्लग-इन और स्क्रिप्ट के दस्तावेज़ हैं, जिनसे फ़ाइलों के समूह को बदलने जैसे काम किए जा सकते हैं।"
+    },
+    "alt:photoshop:app:gimp.rev.bad[0]": {
+      "h": "139febadc106",
+      "t": "**पहचाने हुए कुछ एडिट फिर से सीखने पड़ सकते हैं।** Photoshop का एक उपयोगकर्ता सालों इस्तेमाल के बाद भी GIMP में बुनियादी कामों को मुश्किल मानता था।"
+    },
+    "alt:photoshop:app:gimp.rev.bad[1]": {
+      "h": "17fea27961b9",
+      "t": "**पहले Photoshop के ऑटोमेशन जाँच लें।** हम GIMP में Photoshop के ऐक्शन या पैनल नहीं जाँच पाए।"
+    },
+    "alt:photoshop:app:gimp.rev.bad[2]": {
+      "h": "e4f2537f4a4e",
+      "t": "**मूल PSD फ़ाइल रखें।** इंपोर्ट के बाद हमारी लेयर्स और मास्क बने रहे, लेकिन Curves लेयर खाली थी और इंपोर्ट किया गया व नया एक्सपोर्ट किया गया, दोनों तरह का टेक्स्ट पिक्सेल बन गया।"
+    },
+    "alt:photoshop:app:gimp.rev.q[0].text": {
+      "h": "17c19626ff0b",
+      "t": "सालों बीत गए, लेकिन Photoshop में आसानी से होने वाले कुछ साधारण काम GIMP में अब भी बेहद मुश्किल हैं।"
+    },
+    "alt:photoshop:app:gimp.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].q": {
+      "h": "2d0cb3a68e30",
+      "t": "क्या हर फ़ाइल पर हाथ से काम करने के बजाय, कई फ़ाइलों पर एक साथ काम करने के लिए GIMP में स्क्रिप्ट लिख सकता हूँ?"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].a": {
+      "h": "5dccc0df64a5",
+      "t": "**हाँ, Linux पर एक छोटी Python स्क्रिप्ट ने एक बार में तीन बड़ी PNG फ़ाइलों को छोटी JPEG फ़ाइलों में बदल दिया।** हमें बिल्ट-इन बैच कन्वर्ज़न का कोई मेनू विकल्प नहीं मिला, इसलिए स्क्रिप्ट लिखने या ढूँढ़ने के लिए तैयार रहें।"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
+      "h": "6b43dccbb671",
+      "t": "GIMP के प्रोजेक्ट का मेटाडेटा"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].q": {
+      "h": "06cfdd3f7beb",
+      "t": "क्या GIMP के नए वर्शन अब भी जारी होते हैं, या यह पुराना सॉफ़्टवेयर है?"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].a": {
+      "h": "97add5fc4414",
+      "t": "**GIMP को अब भी अपडेट मिलते हैं।** 2026 में 3.2 सीरीज़ में Mac और Windows के लिए सुधार शामिल थे, इसलिए अपने सिस्टम के लिए प्रोजेक्ट के डाउनलोड देखें।"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].sources[0]": {
+      "h": "cf313684d75f",
+      "t": "GIMP की रिलीज़ सूची"
+    },
+    "alt:photoshop:out:gimp.action": {
+      "h": "741ba3f8fe80",
+      "t": "GIMP पर जाएँ"
+    },
+    "alt:photoshop:cred[0].text": {
+      "h": "4c5ca9c8d695",
+      "t": "PhotoCraft की तस्वीर: वेब एडिशन।"
+    },
+    "gr:alternatives/photoshop:Adobe Photoshop:Performance.s": {
+      "h": "2decb259da6c",
+      "t": "हमने अभी इन ऐप्स की टाइमिंग पूरी नहीं की है।"
+    },
+    "gr:alternatives/photoshop:Adobe Photoshop:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "टेस्ट नहीं किया"
+    },
+    "gr:alternatives/photoshop:Compositor:User feedback.s": {
+      "h": "6d03d5571f93",
+      "t": "हमें हाल की तीन प्रत्यक्ष रिपोर्ट मिलीं, जो ग्रेड देने के लिए काफ़ी नहीं हैं।"
+    },
+    "gr:alternatives/photoshop:Compositor:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "रिपोर्ट बहुत कम हैं"
+    },
+    "gr:alternatives/photoshop:PhotoCraft:Performance.s": {
+      "h": "2decb259da6c",
+      "t": "हमने अभी इन ऐप्स की टाइमिंग पूरी नहीं की है।"
+    },
+    "gr:alternatives/photoshop:PhotoCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "टेस्ट नहीं किया"
+    }
+  }
+}

@@ -1,0 +1,500 @@
+{
+  "units": {
+    "alt:google-calendar:lead": {
+      "h": "26f3d15255c4",
+      "t": "Google Calendar से लोग पहले से ही आपके साथ समय तय कर सकते हैं। Thunderbird एक मुफ़्त कैलेंडर ऐप है, जिसमें आप अपने कंप्यूटर पर Google के इवेंट देख सकते हैं।\n\nहम Agent-Native Calendar बनाते हैं, जो इन्हीं कैलेंडर के साथ काम करता है। **दूसरा ऐप खोलने से आपको क्या फ़ायदा होगा, और Google Calendar कब काफ़ी है?**"
+    },
+    "alt:google-calendar:overview": {
+      "h": "c0503cb92edf",
+      "t": "Thunderbird एक मुफ़्त डेस्कटॉप कैलेंडर है, जिसमें आप अपने Google इवेंट देख सकते हैं। इसके लिए नया खाता बनाने की ज़रूरत नहीं है। Agent-Native Calendar उन्हीं कैलेंडर के साथ काम करता है और इसमें मॉड से बदलाव किए जा सकते हैं।\n\nयह अल्फ़ा वर्शन है, इसलिए इसे ऐसे Google खाते के साथ आज़माएँ जिसमें कोई ज़रूरी जानकारी न हो। अगर क्लाइंट आपके साथ समय बुक करते हैं, आप अपॉइंटमेंट के पैसे लेते हैं या ज़्यादातर योजना फ़ोन पर बनाते हैं, तो Google Calendar छोड़ने की ज़रूरत कम है।"
+    },
+    "alt:google-calendar:orig.intro": {
+      "h": "a7bc1c1e2104",
+      "t": "लोग घर और काम पर शेड्यूल साझा करने के लिए Google Calendar इस्तेमाल करते हैं। इसका मुफ़्त वर्शन भी है।"
+    },
+    "alt:google-calendar:orig.slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Google का चित्र, जिसमें Google Calendar में बुकिंग के लिए उपलब्ध समय सेट करना दिखाया गया है"
+    },
+    "alt:google-calendar:orig.slides[1].alt": {
+      "h": "e048e67111ed",
+      "t": "Google का चित्र, जिसमें Google Calendar में बुकिंग रोकने वाले कैलेंडर चुनना दिखाया गया है"
+    },
+    "alt:google-calendar:orig.slides[1].caption": {
+      "h": "1254f85f7f43",
+      "t": "इसके लिए सशुल्क प्लान चाहिए।"
+    },
+    "alt:google-calendar:orig.rev.intro": {
+      "h": "5f27b72a1914",
+      "t": "Google Calendar कई कैलेंडर एक साथ दिखाता है, जैसे आपके परिवार का कैलेंडर आपके अपने कैलेंडर के साथ, ताकि आप किसी बात के लिए हामी भरने से पहले समय का टकराव देख सकें।"
+    },
+    "alt:google-calendar:orig.rev.good[0]": {
+      "h": "df643e0796cf",
+      "t": "**पूरा परिवार इसे इस्तेमाल कर सकता है।** एक कैलेंडर बनाएँ, उसे साझा करें और सब लोग दाँतों के डॉक्टर का समय और स्कूल का नाटक देख पाएँ। एक व्यक्ति का कहना है कि यह उनके पहले इस्तेमाल किए गए विकल्पों से “कहीं बेहतर काम करता है”।"
+    },
+    "alt:google-calendar:orig.rev.good[1]": {
+      "h": "f55b9123d049",
+      "t": "**यह आपका ध्यान खींचता है।** आपके फ़ोन और कंप्यूटर पर रिमाइंडर दिखाई देते हैं।"
+    },
+    "alt:google-calendar:orig.rev.good[2]": {
+      "h": "89939275e43d",
+      "t": "**दूसरे ऐप इससे जुड़ सकते हैं।** इसमें ऐड-ऑन हैं और डेवलपर अपने ऐप इससे जोड़ सकते हैं। Agent-Native Calendar भी इसी तरह काम करता है, इसलिए आप इसे आज़मा सकते हैं और अपना कैलेंडर पहले जैसा रख सकते हैं।"
+    },
+    "alt:google-calendar:orig.rev.bad[0]": {
+      "h": "60e8e9836225",
+      "t": "**अनजान लोग इसमें इवेंट जोड़ सकते हैं।** स्पैम वाले आमंत्रण इवेंट के रूप में दिख सकते हैं। अनजान लोगों के आमंत्रण अपने कैलेंडर से दूर रखने के लिए सेटिंग में “Only if the sender is known” चुनें।"
+    },
+    "alt:google-calendar:orig.rev.bad[1]": {
+      "h": "dc2f541c4b2f",
+      "t": "**कुछ टूल मुफ़्त खाते में नहीं मिलते।** बुकिंग के लिए भुगतान लेने हेतु ऐसा सशुल्क Google प्लान चाहिए जिसमें यह सुविधा शामिल हो। Focus time के लिए ऐसा काम या स्कूल का खाता चाहिए जिसमें यह सुविधा शामिल हो।"
+    },
+    "alt:google-calendar:orig.rev.q[0].text": {
+      "h": "70a5693832da",
+      "t": "अब हम एक साझा Google कैलेंडर इस्तेमाल करते हैं, जो पहले के विकल्पों से कहीं बेहतर काम करता है।"
+    },
+    "alt:google-calendar:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-calendar:orig.rev.q[1].text": {
+      "h": "99c49f67f166",
+      "t": "मेरे पास Outlook (काम के लिए) और Google Calendar (घर के लिए) हैं। इन्हें HTTP के ज़रिए सिंक करना बिल्कुल भरोसेमंद नहीं है।"
+    },
+    "alt:google-calendar:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-calendar:orig.rev.qa[0].q": {
+      "h": "72a90cd34c73",
+      "t": "अगर मैं Google Calendar छोड़ दूँ, तो क्या मैं अपने इवेंट साथ ले जा सकता हूँ?"
+    },
+    "alt:google-calendar:orig.rev.qa[0].a": {
+      "h": "8b1e26e2b75b",
+      "t": "हाँ। कंप्यूटर पर सेटिंग खोलें और अपने कैलेंडर .ics फ़ाइलों के रूप में एक्सपोर्ट करें। ज़्यादातर कैलेंडर ऐप इन्हें इम्पोर्ट कर सकते हैं। फ़ोन ऐप से ऐसा नहीं किया जा सकता।"
+    },
+    "alt:google-calendar:orig.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google का सहायता पेज"
+    },
+    "alt:google-calendar:orig.rev.qa[1].q": {
+      "h": "4bec6ae07534",
+      "t": "क्या मैं Google Calendar में अपना Outlook या iCloud कैलेंडर देख सकता हूँ?"
+    },
+    "alt:google-calendar:orig.rev.qa[1].a": {
+      "h": "83400478d88a",
+      "t": "अपने फ़ोन पर, इवेंट देखने और नए इवेंट बनाने के लिए Google Calendar में अपना Outlook या Apple खाता जोड़ें। कंप्यूटर पर कैलेंडर सिर्फ़ सार्वजनिक लिंक जोड़कर देखा जा सकता है। निजी कैलेंडर निजी रखने के लिए फ़ोन ऐप इस्तेमाल करें।"
+    },
+    "alt:google-calendar:orig.rev.qa[1].sources[0]": {
+      "h": "9b21447b0e9e",
+      "t": "आपके फ़ोन पर Google Calendar"
+    },
+    "alt:google-calendar:orig.rev.qa[1].sources[1]": {
+      "h": "5a86abb089b1",
+      "t": "कंप्यूटर पर सार्वजनिक कैलेंडर जोड़ना"
+    },
+    "alt:google-calendar:app:thunderbird.intro": {
+      "h": "467ba7586c8a",
+      "t": "Thunderbird Windows, Mac और Linux के लिए मुफ़्त, ओपन-सोर्स मेल और कैलेंडर ऐप है। इसके कैलेंडर में आप अपने Google इवेंट देख और बदल सकते हैं।"
+    },
+    "alt:google-calendar:app:thunderbird.slides[0].alt": {
+      "h": "b7021eff9ee4",
+      "t": "Thunderbird कैलेंडर में काम का एक सप्ताह, तीन कैलेंडर के इवेंट तीन रंगों में"
+    },
+    "alt:google-calendar:app:thunderbird.slides[1].alt": {
+      "h": "1e0045b3a19c",
+      "t": "Thunderbird में बाईं ओर फ़ोल्डर, बीच में ऑर्डर की सूची और दाईं ओर खुला हुआ एक ऑर्डर"
+    },
+    "alt:google-calendar:app:thunderbird.rev.intro": {
+      "h": "21ce742ff5c0",
+      "t": "Thunderbird कैलेंडर में दिन, सप्ताह और महीने के दृश्य हैं। इसके साथ कामों की सूची भी है। इस समीक्षा में इसी बिल्ट-इन कैलेंडर के बारे में बताया गया है।\n\nThunderbird का डेस्कटॉप कैलेंडर और उसके निर्माताओं की अलग Appointment बुकिंग सेवा, दोनों में अलग-अलग सुविधाएँ हैं।"
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[0]": {
+      "h": "c7c6c18c1fc1",
+      "t": "**अपने Google इवेंट वैसे ही रखें।** Thunderbird आपके Google इवेंट दिखा और बदल सकता है, इसलिए इवेंट Google Calendar में बने रहते हैं।"
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[1]": {
+      "h": "ee6ade560ddb",
+      "t": "**नया खाता या सर्वर नहीं चाहिए।** यह डेस्कटॉप ऐप मुफ़्त है और आपके मौजूदा खातों के साथ Windows, Mac और Linux पर काम करता है।"
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[2]": {
+      "h": "d7f9e593587e",
+      "t": "**रोज़मर्रा के दृश्य और कामों की सूची मौजूद हैं।** दिन, सप्ताह, कई हफ़्तों और महीने के दृश्य, Find Events खोज और कामों की सूची इसमें पहले से मिलती है।"
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[0]": {
+      "h": "9c0181a68bcf",
+      "t": "**ऐप में बुकिंग पेज नहीं है।** लोग सीधे Thunderbird से आपके साथ समय बुक नहीं कर सकते। इसके निर्माताओं की अलग Appointment सेवा बुकिंग पेज बनाती है, लेकिन यह सिर्फ़ एक कैलेंडर देखती है और इसमें Thunderbird खाते से साइन इन करना पड़ता है।"
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[1]": {
+      "h": "08ef4f2f36b3",
+      "t": "**भुगतान, अपने सवाल या मेहमानों के लिए रिमाइंडर नहीं हैं।** हमें Appointment में भुगतान का कोई विकल्प नहीं मिला। यह बुकिंग करने वालों से सिर्फ़ नाम, ईमेल, समय क्षेत्र और भाषा पूछता है। मेहमानों को बुकिंग के समय ईमेल भेजता है, मीटिंग से पहले नहीं।"
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[2]": {
+      "h": "33127df7e66f",
+      "t": "**फ़ोन पर विकल्प कम हैं।** Thunderbird का Android ऐप है, लेकिन iPhone ऐप अभी बन रहा है। अलर्ट पाने के लिए अपने फ़ोन पर Google Calendar रखें।"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].q": {
+      "h": "b21cc89b4581",
+      "t": "क्या मैं फ़ोन पर Thunderbird इस्तेमाल कर सकता हूँ?"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].a": {
+      "h": "bc1067ecf080",
+      "t": "Thunderbird का Android ऐप है, लेकिन iPhone ऐप अभी बन रहा है। अलर्ट और बुकिंग पेज के लिए अपने फ़ोन पर Google Calendar रखें।"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "dcdc70122bc4",
+      "t": "Android के लिए Thunderbird"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].q": {
+      "h": "8b14fcdc1b98",
+      "t": "क्या लोग Thunderbird के ज़रिए मेरे साथ समय बुक कर सकते हैं?"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].a": {
+      "h": "ecfce68d0151",
+      "t": "कैलेंडर ऐप से सीधे नहीं। इसके निर्माताओं की अलग Appointment सेवा ऐसा बुकिंग पेज बनाती है जो एक जुड़े हुए कैलेंडर को देखता है। इसमें Thunderbird खाते से साइन इन करना पड़ता है। हमें इसमें भुगतान का कोई विकल्प या अपने सवाल पूछने का तरीका नहीं मिला।"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "f6c126d85236",
+      "t": "Thunderbird Appointment"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].sources[1]": {
+      "h": "93a71efc63cd",
+      "t": "Appointment बुकिंग मॉडल"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].q": {
+      "h": "0861eceefcd9",
+      "t": "क्या मेरा परिवार अब भी साझा कैलेंडर देख पाएगा?"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].a": {
+      "h": "e6f2e569e418",
+      "t": "हाँ, अगर वह Google Calendar में बना रहे। शेयरिंग वहीं सेट होती है और Thunderbird आपके कंप्यूटर पर वही इवेंट दिखा सकता है।"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].sources[0]": {
+      "h": "810815415b65",
+      "t": "Thunderbird कैलेंडर के प्रकार"
+    },
+    "alt:google-calendar:app:calendar.intro": {
+      "h": "5330ef01707d",
+      "t": "Agent-Native Calendar एक मुफ़्त कैलेंडर है, जिसे आपके Google Calendar के साथ काम करने के लिए बनाया गया है। यह अल्फ़ा वर्शन है, यानी इसका शुरुआती वर्शन।"
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "f00538e19e98",
+      "t": "Agent-Native Calendar में काम का एक सप्ताह, नीचे सुझाए गए तीन फ़ोकस ब्लॉक की सूची के साथ"
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "7d6604f99e56",
+      "t": "हमारे Focus Blocks मॉड के साथ दिखाया गया है।"
+    },
+    "alt:google-calendar:app:calendar.rev.intro": {
+      "h": "09cf945c4bfe",
+      "t": "हम Agent-Native Calendar बनाते हैं, और यह इसके **नए वेब ऐप के बारे में है, जो ओपन-सोर्स वर्शन से अलग है**।"
+    },
+    "alt:google-calendar:app:calendar.rev.good[0]": {
+      "h": "cbdc0218d61c",
+      "t": "**अपना Google Calendar इस्तेमाल करते रहें।** हमारी लिस्टिंग के मुताबिक, बदलाव इसमें सिंक हो जाते हैं।"
+    },
+    "alt:google-calendar:app:calendar.rev.good[1]": {
+      "h": "05d13991af91",
+      "t": "**आपके परिवार को कुछ बदलने की ज़रूरत नहीं है।** शेयरिंग Google Calendar में सेट होती है, इसलिए साझा कैलेंडर साझा ही रहता है।"
+    },
+    "alt:google-calendar:app:calendar.rev.good[2]": {
+      "h": "0c2eca2c132c",
+      "t": "**मेहमान समय चुन सकते हैं।** हमारी लिस्टिंग के मुताबिक, वे आपके बुकिंग के लिए उपलब्ध समय में से चुन सकते हैं।"
+    },
+    "alt:google-calendar:app:calendar.rev.bad[0]": {
+      "h": "66238042b524",
+      "t": "**सशुल्क बुकिंग लेने से पहले जाँच लें।** हम पुष्टि नहीं कर पाए कि Agent-Native Calendar से आप भुगतान ले सकते हैं या मेहमानों से अपने सवाल पूछ सकते हैं।"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].q": {
+      "h": "a0004c7e5575",
+      "t": "क्या मेरा परिवार अब भी हमारा साझा कैलेंडर देख पाएगा?"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].a": {
+      "h": "2aa31385dde4",
+      "t": "हाँ। इवेंट Google Calendar में बने रहते हैं और शेयरिंग भी वहीं सेट होती है। उन्हें कुछ इंस्टॉल करने या यह जानने की ज़रूरत नहीं कि आपने ऐप बदला है।"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google का सहायता पेज"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].q": {
+      "h": "3f40664252c7",
+      "t": "क्या मुझे फ़ोन पर अब भी रिमाइंडर मिलेंगे?"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].a": {
+      "h": "165df2363531",
+      "t": "हाँ। Google Calendar ऐप इंस्टॉल रखें और जाँच लें कि जिन कैलेंडर की आपको परवाह है, उनके नोटिफ़िकेशन चालू हैं।"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google का सहायता पेज"
+    },
+    "alt:google-calendar:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "Thunderbird पर जाएँ"
+    },
+    "alt:google-calendar:cred[0].text": {
+      "h": "5a239dc424ef",
+      "t": "Google Calendar का चित्र: इसके लिए सशुल्क प्लान चाहिए।"
+    },
+    "alt:google-calendar:cred[1].text": {
+      "h": "851a3db30e64",
+      "t": "Agent-Native Calendar का चित्र: हमारे Focus Blocks मॉड के साथ दिखाया गया है।"
+    },
+    "cmp:google-calendar:takeaway": {
+      "h": "cf761b92ade0",
+      "t": "अगर आप अपने Google इवेंट के लिए मुफ़्त डेस्कटॉप कैलेंडर चाहते हैं, तो पहले **Thunderbird आज़माएँ**। अगर इसके मॉड आपको पसंद आएँ और आपके पास ऐसा Google खाता हो जिसमें कुछ ज़रूरी न हो, तो Agent-Native Calendar आज़माएँ। अगर क्लाइंट आपके साथ समय तय करते हैं, आप अपॉइंटमेंट के पैसे लेते हैं या फ़ोन से योजना बनाते हैं, तो Google Calendar इस्तेमाल करते रहें।"
+    },
+    "cmp:google-calendar:method": {
+      "h": "c42bc652954a",
+      "t": "Google Calendar के जवाब Google के सहायता पेजों से लिए गए हैं। यह पेज नए Agent-Native Calendar वेब ऐप के बारे में है। Focus Blocks मॉड की जानकारी हमारी प्रकाशित तस्वीर से ली गई है। जिस बात की पुष्टि हम नहीं कर सके, उसे अज्ञात बताया गया है। इतनी बातें अज्ञात हैं कि इसकी सुविधाओं को ग्रेड नहीं दिया जा सकता। Agent-Native Calendar हमारे परीक्षण के लिए बनाई गई, बार-बार होने वाले इवेंट वाली चार कैलेंडर फ़ाइलें इंपोर्ट नहीं कर पाया। ऐप ने हमें इसके बजाय उन्हें Google Calendar में इंपोर्ट करने को कहा। बिना बार-बार होने वाले इवेंट वाली जिन दो फ़ाइलों को हमने आज़माया, वे इंपोर्ट हो गईं। Agent-Native Calendar हम बनाते हैं। Thunderbird के जवाब इसके मौजूदा स्थिर वर्शन के मुफ़्त डेस्कटॉप कैलेंडर और इसके निर्माताओं के कोड पर आधारित हैं। Appointment का ज़िक्र सिर्फ़ इसकी अलग साइन-इन बुकिंग सेवा के रूप में किया गया है। तस्वीरों के लिए हमने Linux पर Thunderbird 153.9, इसके लॉन्ग-टर्म रिलीज़, को काल्पनिक मेल और इवेंट के साथ खोला। हमने कोई खाता कनेक्ट नहीं किया और इसकी सुविधाओं का परीक्षण नहीं किया।\n\nइस पेज पर उपयोगकर्ता समीक्षाओं को छाँटने में Gemini मॉडल ने मदद की। इसे बनाने वाली कंपनी Google, Google Calendar भी बनाती है।\n\nGoogle Calendar, Google LLC का ट्रेडमार्क है। इस गाइड को Google का समर्थन प्राप्त नहीं है और इसका Google से किसी भी तरह का संबंध नहीं है।"
+    },
+    "cmp:google-calendar:row:views.note": {
+      "h": "8f4b346f3235",
+      "t": "Google Calendar में तीनों व्यू उपलब्ध हैं। Agent-Native Calendar में दिन, सप्ताह और महीने के व्यू हैं। Thunderbird में दिन, सप्ताह, कई सप्ताह और महीने के व्यू हैं।"
+    },
+    "cmp:google-calendar:row:create-events.note": {
+      "h": "9a3113f17f3e",
+      "t": "Google Calendar में आप ईमेल पते वाले किसी भी व्यक्ति को अतिथि के रूप में जोड़ सकते हैं। अतिथि को नया आमंत्रण ईमेल मिलना चाहिए। Agent-Native Calendar में भी आप ईमेल पते से अतिथियों को आमंत्रित कर सकते हैं। Thunderbird में आप किसी इवेंट में अतिथि जोड़ सकते हैं और उन्हें ईमेल भेजने का विकल्प मिलता है।"
+    },
+    "cmp:google-calendar:row:other-calendars.note": {
+      "h": "154c6194f084",
+      "t": "Google Calendar के फ़ोन ऐप इन कैलेंडरों को दिखा सकते हैं और उनमें इवेंट जोड़ सकते हैं। कंप्यूटर पर आप लिंक से सिर्फ़ एक कैलेंडर जोड़ सकते हैं, और वह भी तभी जब वह सार्वजनिक हो। Agent-Native Calendar में शेयर करने योग्य लिंक से दूसरे कैलेंडर जोड़े जा सकते हैं, जिनमें iCloud और Outlook के लिंक भी शामिल हैं। Thunderbird में CalDAV का इस्तेमाल करने वाले कैलेंडर जोड़े जा सकते हैं। CalDAV कैलेंडर का एक आम मानक है। लिंक से शेयर किए गए कैलेंडर भी जोड़े जा सकते हैं।"
+    },
+    "cmp:google-calendar:row:google-events.note": {
+      "h": "8ead3f91a5c6",
+      "t": "हमारी लिस्टिंग के अनुसार, Agent-Native Calendar Google Calendar के साथ बदलाव सिंक कर सकता है। Thunderbird बिना किसी ऐड-ऑन के आपके Google इवेंट दिखा और बदल सकता है। इवेंट Google Calendar में ही रहते हैं।"
+    },
+    "cmp:google-calendar:row:find-time.note": {
+      "h": "b436b3594674",
+      "t": "Google Calendar उन शेड्यूल की तुलना कर सकता है जिन्हें अतिथि आपके साथ शेयर करते हैं। Agent-Native Calendar आपके कनेक्ट किए गए कैलेंडरों में खाली समय ढूँढ़ता है। Thunderbird में अतिथियों को आमंत्रित करते समय कई लोगों का खाली और व्यस्त समय एक ग्रिड में दिखता है, बशर्ते उनके कैलेंडर यह जानकारी देते हों। इससे आप सबके लिए सही समय ढूँढ़ सकते हैं।"
+    },
+    "cmp:google-calendar:row:search-events.note": {
+      "h": "0a221692f129",
+      "t": "Google Calendar की खोज में आपके खोज शब्दों के आधार पर पुराने और आने वाले इवेंट मिलते हैं। Agent-Native Calendar अपने कमांड बार से आपके इवेंट खोजता है। Thunderbird का Find Events पैनल आपके कैलेंडर खोजता है।"
+    },
+    "cmp:google-calendar:row:time-zones.note": {
+      "h": "98473c534b13",
+      "t": "Google Calendar इवेंट आपके स्थानीय समय क्षेत्र में दिखाता है। Agent-Native Calendar में आप कैलेंडर का समय क्षेत्र सेट कर सकते हैं और उसे हटाकर स्वचालित पर लौटा सकते हैं। Thunderbird इवेंट को उनके समय क्षेत्रों के साथ सहेजता है। इसमें कैलेंडर का समय क्षेत्र अपने आप या हाथ से सेट किया जा सकता है।"
+    },
+    "cmp:google-calendar:row:tasks.note": {
+      "h": "19c7dbf2d43c",
+      "t": "Google Calendar में आप इवेंट के साथ काम भी रख सकते हैं। Thunderbird में कैलेंडर के साथ कामों की सूची है। काम उन कैलेंडरों में रखे जा सकते हैं जो उन्हें सपोर्ट करते हैं। हमें Agent-Native Calendar में कामों की सूची नहीं मिली।"
+    },
+    "cmp:google-calendar:row:booking.note": {
+      "h": "645507984144",
+      "t": "Google के मुफ़्त निजी खाते में एक बुकिंग पेज मिलता है, लेकिन Workspace Frontline और Essentials में कोई बुकिंग पेज शामिल नहीं है। हमारी लिस्टिंग के अनुसार, Agent-Native Calendar में अतिथि आपके उपलब्ध बुकिंग समय में से चुन सकते हैं। Thunderbird के डेस्कटॉप कैलेंडर में बुकिंग पेज नहीं है। इसके निर्माता की अलग Appointment सेवा बुकिंग पेज बनाती है और आपको Thunderbird खाते से साइन इन करने को कहती है।"
+    },
+    "cmp:google-calendar:row:conflicts.note": {
+      "h": "2c3dcc5a04a4",
+      "t": "Google की कुछ योजनाओं में यह सुविधा शामिल है, जैसे Google One Premium और Workspace Business Standard। Agent-Native Calendar बुकिंग का समय ढूँढ़ते हुए आपके कनेक्ट किए गए कैलेंडर देखता है। Thunderbird के डेस्कटॉप कैलेंडर में ऐसा कोई बुकिंग पेज नहीं है जो कैलेंडर देख सके। इसके निर्माता की अलग Appointment सेवा बुकिंग पेज के पीछे जुड़े एक कैलेंडर को देखती है।"
+    },
+    "cmp:google-calendar:row:location.note": {
+      "h": "8cf8de4d5176",
+      "t": "Google की कुछ Workspace योजनाओं में काम की जगह की सुविधा है, जैसे Business Standard और Education। मुफ़्त निजी खातों में यह सुविधा नहीं है। Agent-Native Calendar में भी काम की जगहें हैं। हमें Thunderbird में काम की जगह की कोई सेटिंग नहीं मिली।"
+    },
+    "cmp:google-calendar:row:focus.note": {
+      "h": "9256b6092777",
+      "t": "Google की कुछ काम और स्कूल वाली योजनाओं में फ़ोकस टाइम की सुविधा है, जैसे Workspace Business Standard। यह आपके लिए मीटिंग कम कर सकती है। हमारी प्रकाशित तस्वीर में Agent-Native Calendar का Focus Blocks मॉड खाली समय सुझाता दिखता है। हमने यह मॉड नहीं आज़माया। हमें Thunderbird में ऐसा कोई फ़ोकस टाइम नहीं मिला जो आपके लिए मीटिंग कम करे।"
+    },
+    "cmp:google-calendar:row:guest-reminders.note": {
+      "h": "a4d57bc35217",
+      "t": "Google की कुछ योजनाओं में ये ईमेल मिलते हैं, जैसे Google One Premium और Workspace Business Standard। Agent-Native Calendar बुकिंग करने वालों को रिमाइंडर ईमेल भेजता है। Thunderbird के डेस्कटॉप कैलेंडर में बुकिंग पेज नहीं है। Appointment बुकिंग होने और उसमें बदलाव होने पर अतिथियों को ईमेल भेजता है। हमें Appointment में मीटिंग से पहले रिमाइंडर ईमेल नहीं मिला।"
+    },
+    "cmp:google-calendar:row:questions.note": {
+      "h": "f90eba39ed98",
+      "t": "Agent-Native Calendar के बुकिंग पेजों में भी आप अपने सवाल जोड़ सकते हैं। Google Calendar में आप अपने बुकिंग पेज पर सवाल जोड़ते हैं। Workspace Frontline और Essentials में बुकिंग पेज शामिल नहीं है। Thunderbird के डेस्कटॉप कैलेंडर में बुकिंग पेज नहीं है। Appointment बुकिंग करने वालों से सिर्फ़ उनका नाम, ईमेल, समय क्षेत्र और भाषा पूछता है। इसमें अपने सवाल जोड़ने की कोई सेटिंग नहीं है।"
+    },
+    "cmp:google-calendar:row:payments.note": {
+      "h": "cbec70e4f702",
+      "t": "Google Calendar की कुछ Workspace योजनाओं में भुगतान लिया जा सकता है, जैसे Business Standard, लेकिन Google One में नहीं। हमें Agent-Native Calendar, Thunderbird के डेस्कटॉप कैलेंडर या उसकी अलग Appointment सेवा में भुगतान का विकल्प नहीं मिला।"
+    },
+    "cmp:google-calendar:row:phone.note": {
+      "h": "39dd927cf7ca",
+      "t": "Google Calendar के iPhone और Android ऐप हैं। Agent-Native Calendar का अपना फ़ोन ऐप नहीं है। Thunderbird का Android ऐप है, लेकिन इसका iPhone ऐप अभी बन रहा है। अलर्ट पाने के लिए अपने फ़ोन पर Google Calendar इस्तेमाल करते रहें।"
+    },
+    "cmp:google-calendar:fb[0].love": {
+      "h": "e9b8a2bab1de",
+      "t": "**कैलेंडर शेयर करना।** एक व्यक्ति का कहना है कि पहले इस्तेमाल किए गए कैलेंडर से साझा Google Calendar “कहीं बेहतर काम करता है”।"
+    },
+    "cmp:google-calendar:fb[0].miss": {
+      "h": "8be37ca07b0a",
+      "t": "**Outlook के साथ तालमेल बनाए रखना।** काम पर Outlook और घर पर Google Calendar इस्तेमाल करने वाला एक व्यक्ति कहता है कि HTTP से दोनों को सिंक करना “बिल्कुल भरोसेमंद नहीं है”।"
+    },
+    "cmp:google-calendar:fb[0].q[0].text": {
+      "h": "70a5693832da",
+      "t": "अब हम साझा Google कैलेंडर इस्तेमाल करते हैं, जो पहले के समाधानों से कहीं बेहतर काम करता है।"
+    },
+    "cmp:google-calendar:fb[0].q[0].source": {
+      "h": "aa5374dcd3d6",
+      "t": "Hacker News, अप्रैल 2025"
+    },
+    "cmp:google-calendar:fb[0].q[1].text": {
+      "h": "99c49f67f166",
+      "t": "मेरे पास काम पर Outlook और घर पर Google Calendar है। HTTP से दोनों को सिंक करना बिल्कुल भरोसेमंद नहीं है।"
+    },
+    "cmp:google-calendar:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-calendar:qa[0][0]": {
+      "h": "3c5444d9e77a",
+      "t": "क्या मैं अपने कंप्यूटर पर Google Calendar की जगह Thunderbird इस्तेमाल कर सकता हूँ?"
+    },
+    "cmp:google-calendar:qa[0][1]": {
+      "h": "ade6e6e3fd46",
+      "t": "**हाँ, अपने कैलेंडर के लिए।** Thunderbird बिना किसी ऐड-ऑन के आपके Google इवेंट दिखा और बदल सकता है। बुकिंग पेज के लिए इसके निर्माताओं की अलग Appointment सेवा चाहिए, जो आपको Thunderbird खाते से साइन इन करने को कहती है। हमें इसमें भुगतान लेने या अपने सवाल पूछने का कोई विकल्प नहीं मिला।"
+    },
+    "cmp:google-calendar:qa[0][2]": {
+      "h": "8895db7ff26f",
+      "t": "Google कैलेंडर के लिए Thunderbird का कोड"
+    },
+    "cmp:google-calendar:qa[1][0]": {
+      "h": "8ed13384f956",
+      "t": "क्या मेरे Google Calendar इवेंट इसमें आ जाएँगे?"
+    },
+    "cmp:google-calendar:qa[1][1]": {
+      "h": "347f806312ba",
+      "t": "आप अपना Google Calendar इस्तेमाल करते रह सकते हैं। हमारी लिस्टिंग के अनुसार, Agent-Native Calendar उसमें बदलाव सिंक करता है।"
+    },
+    "cmp:google-calendar:qa[1][2]": {
+      "h": "97649dff5065",
+      "t": "ऐप्स और मॉड में Agent-Native Calendar"
+    },
+    "cmp:google-calendar:qa[2][0]": {
+      "h": "c26f3aa56cb4",
+      "t": "क्या Agent-Native Calendar, Calendly का मुफ़्त विकल्प है?"
+    },
+    "cmp:google-calendar:qa[2][1]": {
+      "h": "774483c9317b",
+      "t": "हमारी लिस्टिंग के अनुसार, अतिथि आपके उपलब्ध बुकिंग समय में से चुन सकते हैं। Google के मुफ़्त निजी खाते में पहले से ही एक बुकिंग पेज मिलता है, इसलिए वहीं से शुरू करें।"
+    },
+    "cmp:google-calendar:qa[2][2]": {
+      "h": "903a4e0d600e",
+      "t": "Google के मुफ़्त और सशुल्क बुकिंग पेजों में क्या मिलता है"
+    },
+    "cmp:google-calendar:qa[3][0]": {
+      "h": "a7d602cc58ab",
+      "t": "क्या मैं Outlook या iCloud कैलेंडर जोड़ सकता हूँ?"
+    },
+    "cmp:google-calendar:qa[3][1]": {
+      "h": "cac38aae6f95",
+      "t": "**हाँ, Google Calendar के फ़ोन ऐप में।** अपने Outlook या Apple खाते को वहाँ जोड़ें, ताकि उसके इवेंट देख सकें और नए इवेंट बना सकें। कंप्यूटर पर आप लिंक से कैलेंडर तभी जोड़ सकते हैं जब वह सार्वजनिक हो। सिर्फ़ इसके लिए अपना निजी कैलेंडर सार्वजनिक न करें। हम पुष्टि नहीं कर पाए हैं कि Agent-Native Calendar क्या करता है।"
+    },
+    "cmp:google-calendar:qa[3][2]": {
+      "h": "996fc70b3ada",
+      "t": "Google Calendar ऐप में Outlook और Apple खाते इस्तेमाल करें"
+    },
+    "cmp:google-calendar:qa[4][0]": {
+      "h": "46750ee72253",
+      "t": "Agent-Native Calendar को क्या जानकारी दिखती है?"
+    },
+    "cmp:google-calendar:qa[4][1]": {
+      "h": "ffa70babd091",
+      "t": "**आपके कैलेंडरों की सूची, इवेंट की जानकारी और आपका खाली समय।** हमारी गोपनीयता नीति के अनुसार, यह जानकारी बेची नहीं जाती, विज्ञापनों के लिए इस्तेमाल नहीं होती और सामान्य AI मॉडल को प्रशिक्षित करने के लिए भी इस्तेमाल नहीं होती। आप अपने Google खाते में इसकी पहुँच हटा सकते हैं।"
+    },
+    "cmp:google-calendar:qa[4][2]": {
+      "h": "3b497187f026",
+      "t": "Agent-Native, Google के डेटा को कैसे संभालता है"
+    },
+    "cmp:google-calendar:qa[5][0]": {
+      "h": "e3b08a993a85",
+      "t": "Google Calendar में स्पैम आमंत्रण कैसे रोकें?"
+    },
+    "cmp:google-calendar:qa[5][1]": {
+      "h": "1927f68c1c12",
+      "t": "**Google Calendar की सेटिंग में आमंत्रण जोड़ने के लिए \"Only if the sender is known\" चुनें।** इसके बाद Google जिन लोगों को पहचानता नहीं है, उनके आमंत्रण आपके ईमेल में रहेंगे और कैलेंडर में नहीं दिखेंगे। यह सेटिंग आपके Google खाते की है, इसलिए कोई दूसरा कैलेंडर ऐप इस्तेमाल करने पर भी इसे वहीं बदलें।"
+    },
+    "cmp:google-calendar:qa[5][2]": {
+      "h": "dcd03b86bc7f",
+      "t": "Google Calendar की आमंत्रण सेटिंग"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Compatibility.s": {
+      "h": "09e98df6c482",
+      "t": "Agent-Native Calendar हमारे द्वारा बनाई गई, बार-बार होने वाले इवेंट वाली चार कैलेंडर फ़ाइलें इंपोर्ट नहीं कर पाया। हम फ़ाइलों को ग्रेड तभी देते हैं जब दूसरे लोगों ने उनके बारे में जानकारी प्रकाशित की हो।"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "ग्रेड नहीं दिया"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Development.s": {
+      "h": "df30ffb7aaad",
+      "t": "हम Agent-Native Desktop में Calendar ऐप के पूरे रिलीज़ इतिहास की पुष्टि नहीं कर सके।"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Development.st": {
+      "h": "5f1009f86533",
+      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Features.s": {
+      "h": "13e68b0c5cbd",
+      "t": "Agent-Native Calendar की सुविधाओं को ग्रेड देने के लिए हम पर्याप्त जानकारी की पुष्टि नहीं कर सके। इसमें बुकिंग रिमाइंडर और कैलेंडरों के बीच समय के टकराव की जाँच शामिल हैं।"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Features.st": {
+      "h": "f83d298e6751",
+      "t": "ग्रेड नहीं दिया"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Overall.s": {
+      "h": "878efe458512",
+      "t": "हम Agent-Native Calendar की सुविधाओं, फ़ाइल संगतता या डेवलपमेंट को ग्रेड नहीं दे सके, इसलिए इसे समग्र ग्रेड नहीं मिला।"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Overall.st": {
+      "h": "f83d298e6751",
+      "t": "ग्रेड नहीं दिया"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.s": {
+      "h": "46c7ff17af4a",
+      "t": "हमने अभी इन ऐप्स का समय नहीं मापा है। Google Calendar, Google के सर्वर के साथ काम करता है, इसलिए निष्पक्ष परीक्षण में इंटरनेट कनेक्शन को नतीजे पर असर नहीं डालने देना होगा।"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
+      "h": "7d54035ebbb5",
+      "t": "Agent-Native Calendar की उपयोगकर्ता प्रतिक्रिया को ग्रेड देने के लिए ज़रूरी 10 प्रत्यक्ष राय की हमने पुष्टि नहीं की है।"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "बहुत कम समीक्षाएँ"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Compatibility.s": {
+      "h": "eec26c33b272",
+      "t": "हमने अभी इतनी कैलेंडर फ़ाइलें नहीं जाँची हैं कि पता चल सके कि Google Calendar में वापस लाने पर बार-बार होने वाले इवेंट और समय क्षेत्र सही रहते हैं या नहीं।"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "ग्रेड नहीं दिया"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Development.s": {
+      "h": "61e760518cfc",
+      "t": "Google की घोषणाओं से यह पता नहीं चलता कि हमने जिन महीनों की जाँच की, उनमें से हर महीने वेब पर Calendar तक कौन से अपडेट पहुँचे।"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Development.st": {
+      "h": "5f1009f86533",
+      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
+      "h": "46c7ff17af4a",
+      "t": "हमने अभी इन ऐप्स का समय नहीं मापा है। Google Calendar, Google के सर्वर के साथ काम करता है, इसलिए निष्पक्ष परीक्षण में इंटरनेट कनेक्शन को नतीजे पर असर नहीं डालने देना होगा।"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया"
+    },
+    "gr:alternatives/google-calendar:Thunderbird:Performance.s": {
+      "h": "61eeb63d42b2",
+      "t": "हमने Thunderbird को सिर्फ़ Linux पर आज़माया, इसलिए Mac पर Google Calendar के साथ इसकी निष्पक्ष तुलना नहीं कर सके।"
+    },
+    "gr:alternatives/google-calendar:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "जाँचा नहीं गया"
+    },
+    "gr:alternatives/google-calendar:Thunderbird:User feedback.s": {
+      "h": "91f8ff25b070",
+      "t": "Thunderbird के उपयोगकर्ता प्रतिक्रिया को ग्रेड देने के लिए ज़रूरी 10 प्रत्यक्ष राय की पुष्टि हमने नहीं की है।"
+    },
+    "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "बहुत कम रिपोर्टें"
+    }
+  }
+}
