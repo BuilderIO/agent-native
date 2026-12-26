@@ -565,7 +565,6 @@ it("puts text on the left, pictures on the right, FAQs in the text column, and p
   expect(html).toMatch(
     /max-lg:order-7 lg:col-start-1[^"]*"><h4[^>]*>FAQs<\/h4>/,
   );
-  // Mobile order: grades (1) -> intro (2) -> picture (3) -> good/bad (4) -> feedback (5) -> FAQs (7) -> actions (order-last).
   expect(html).toMatch(/max-lg:order-1[^>]*><div>Grades here<\/div>/);
   expect(html).toMatch(/max-lg:order-2[^>]*>It feels /);
   expect(html).toMatch(/max-lg:order-4[^>]*><div[^>]*><h4[^>]*>The good<\/h4>/);
