@@ -1356,11 +1356,6 @@ export const gradeReasons: Partial<
           "MuseScore itself made the 20 MusicXML files we used for LilyPond, so they wouldn’t be a fair test of MuseScore Studio.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
-        status: "Not tested",
-      },
     },
     Sibelius: {
       Development: {
@@ -1371,13 +1366,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
-        status: "Not tested",
-      },
-    },
-    "LilyPond and Frescobaldi": {
-      Performance: {
-        sentence:
-          "LilyPond builds a score from typed text, so it has no click-to-change step like Sibelius for our speed test to time.",
         status: "Not tested",
       },
     },
@@ -2488,11 +2476,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "MuseScore itself made the 20 MusicXML files we used for LilyPond, so they wouldn’t be a fair test of MuseScore Studio.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
         status: "Not tested",
       },
     },
