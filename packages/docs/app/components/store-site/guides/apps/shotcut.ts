@@ -91,7 +91,7 @@ export const shotcut: AppGuide = {
           app: "Final Cut Pro 7 XML, FCPXML, OpenTimelineIO or EDL",
           cells: [
             { status: "missing", text: "None opened as an edit" },
-            "We tried one of each in Shotcut 26.11.15 on Linux. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. For now, plan on bringing only your footage and finished videos.",
+            "Shotcut 26.11.15 on Linux didn’t open any of them as an edit when we tried one of each. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. For now, plan on bringing only your footage and finished videos.",
           ],
         },
         {
@@ -304,7 +304,7 @@ export const shotcut: AppGuide = {
               text: "its documentation",
               href: "https://forum.shotcut.org/t/motion-tracker-video-filter/40784",
             },
-            ". Draw a box around the thing you want to follow and let Shotcut study the clip. We ran Motion Tracker on one clip. The guide says you can load that movement into a text filter so the words travel with it. We didn’t try that step. The same movement can guide a mask or a picture you’ve placed on top.",
+            ". Draw a box around the thing you want to follow and let Shotcut study the clip. The guide says you can load that movement into a text filter so the words travel with it. We’ve run Motion Tracker on one clip but haven’t tried that step. The same movement can guide a mask or a picture you’ve placed on top.",
           ],
         },
         {
@@ -378,13 +378,13 @@ export const shotcut: AppGuide = {
     ],
     [
       "Should I choose Shotcut or Kdenlive?",
-      "Start with Shotcut if your videos are short and simple. If you film with several cameras, Kdenlive’s manual describes switching angles during playback, but we haven’t tried it. If you move timelines between editors, check every shot, title and color. None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. When FilmCraft’s command-line tool opened one OpenTimelineIO export from Kdenlive, the titles were empty and the file lacked the color adjustments. One person who has used both finds Shotcut simpler and Kdenlive better equipped, and suggests trying each.",
+      "Start with Shotcut if your videos are short and simple. If you film with several cameras, Kdenlive’s manual describes switching angles during playback, but we haven’t tried it. If you move timelines between editors, check every shot, title and color. None of the 12 timelines we exported from Premiere survived a small edit in Kdenlive intact. When FilmCraft’s command-line tool opened one OpenTimelineIO export from Kdenlive, the titles were empty and the file lacked the color adjustments. One person who has used both finds Shotcut simpler and Kdenlive better equipped, and suggests trying each.",
       "Someone who has used Premiere Pro, Kdenlive and Shotcut",
       "https://news.ycombinator.com/item?id=47816252",
     ],
     [
       "Is Shotcut a good replacement for Final Cut Pro?",
-      "For simple videos, yes, and it runs on Windows and Linux too. You’d lose the magnetic timeline, multicam, searching your footage by what’s in it, and cutting out a person without a green screen. Final Cut Pro can also reframe a wide shot for a phone by itself. On our Mac, exporting a five-minute film took 186 seconds in Shotcut and 43 in Final Cut Pro. The sample FCPXML file we tried on Linux didn’t open as an edit, so keep the original project.",
+      "For simple videos, yes, and it runs on Windows and Linux too. You’d lose the magnetic timeline, multicam, searching your footage by what’s in it, and cutting out a person without a green screen. Final Cut Pro can also reframe a wide shot for a phone by itself. Exporting a five-minute film on a Mac took 186 seconds in Shotcut and 43 in Final Cut Pro. The one sample FCPXML file we tried in Shotcut on Linux didn’t open as an edit, so keep the original project.",
       "What Shotcut includes",
       "https://www.shotcut.org/features/",
     ],
