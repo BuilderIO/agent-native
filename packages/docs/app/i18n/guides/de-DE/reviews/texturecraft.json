@@ -1,0 +1,416 @@
+{
+  "units": {
+    "rev:texturecraft:title": {
+      "h": "145ab31f4747",
+      "t": "TextureCraft im Test: Eine kostenlose App zum Bemalen von 3D-Modellen im Vergleich zu Substance 3D Painter"
+    },
+    "rev:texturecraft:desc": {
+      "h": "309897ed5dec",
+      "t": "TextureCraft ist eine kostenlose Open-Source-App zum Bemalen von 3D-Modellen und hat einen ähnlichen Aufbau wie Painter: Materialien links, das Modell in der Mitte und Ebenen rechts. Einen SPP-Reader gibt es nicht. Gemeinsame Painter-Projekte bleiben also in Painter."
+    },
+    "rev:texturecraft:edition": {
+      "h": "37583414ad2b",
+      "t": "Dezember 2026 · TextureCraft 0.7.4 auf dem Mac und per Befehlszeile, 0.7.3 auf dem Mac"
+    },
+    "rev:texturecraft:v.intro": {
+      "h": "6e451e0effff",
+      "t": "**Beginnen Sie mit einem neuen Objekt, das Sie problemlos neu machen können.** Get installiert die kostenlose Webversion von TextureCraft, die sich noch in der Alpha-Phase befindet. Wenn Ihnen ein Teammitglied eine SPP-Datei zur Überarbeitung schickt, brauchen Sie Painter, denn TextureCraft kann sie nicht lesen."
+    },
+    "rev:texturecraft:v.good[0]": {
+      "h": "b3e6ff7d76fc",
+      "t": "**Sie können Ihre Bemalung während der Arbeit prüfen.** Auf dem Mac wird ein Strich auf der flachen Textur auch auf dem 3D-Modell angezeigt. So erkennen Sie früh, wenn eine Markierung an der falschen Stelle sitzt."
+    },
+    "rev:texturecraft:v.good[1]": {
+      "h": "2422f90d79c7",
+      "t": "**Sie können eine Oberfläche auch ohne Pinsel gestalten.** Mit dem Befehlszeilen-Tool von TextureCraft wurden Materialien, Füllungen und Masken kombiniert, um einer Kamera ein Lederband, eine Glaslinse und abgenutzte Metallränder zu geben."
+    },
+    "rev:texturecraft:v.good[2]": {
+      "h": "a8aa3a91be4c",
+      "t": "**Sie können die App vor der Installation ausprobieren.** TextureCraft läuft im Browser. Kostenlose Apps gibt es für Windows, Mac und Linux."
+    },
+    "rev:texturecraft:v.bad[0]": {
+      "h": "2a80d448a673",
+      "t": "**Probieren Sie die App zuerst auf Ihrem Computer aus.** Ein Nutzer von Windows 11 berichtete, dass sich die Versionen 0.7.0 bis 0.7.2 beim Start schlossen. In Version 0.7.3 wurde eine Speicherprüfung deaktiviert, die als mögliche Ursache dieser Abstürze galt."
+    },
+    "rev:texturecraft:v.bad[1]": {
+      "h": "735a67947730",
+      "t": "**Behalten Sie Painter für Ihre Materialbibliothek.** Im Dateileitfaden von TextureCraft ist kein Import für die anpassbaren SBSAR-Materialien von Adobe aufgeführt."
+    },
+    "rev:texturecraft:v.bad[2]": {
+      "h": "55d2a9881297",
+      "t": "**Das eigene Projektformat kann sich noch ändern.** Die Entwickler von TextureCraft bezeichnen die App als Alpha und haben das Format noch nicht festgelegt. Exportieren Sie Ihre fertigen Texturen zusätzlich zum Speichern des Projekts."
+    },
+    "rev:texturecraft:choice": {
+      "h": "40c954afcaeb",
+      "t": "Eine kostenlose Open-Source-Alternative zu Substance 3D Painter"
+    },
+    "rev:texturecraft:reason": {
+      "h": "ec53f7a9a47a",
+      "t": "TextureCraft platziert die Werkzeuge zum Bemalen eines neuen Objekts an vertrauten Stellen. **Projekte, die ihre ursprünglichen Painter-Ebenen benötigen, bleiben in Painter.**"
+    },
+    "rev:texturecraft:win.alt": {
+      "h": "5c4487945461",
+      "t": "Ein cremefarbener tragbarer Fernseher aus den 1970ern mit einer aufgemalten Wachsmalblumen auf der Seite in TextureCraft, mit Materialien links, der flachen Textur neben dem Modell und Ebenen rechts"
+    },
+    "rev:texturecraft:slides[0].alt": {
+      "h": "41cca8e36994",
+      "t": "Eine Vintage-Kamera mit hellbraunem Riemen in TextureCraft, mit Materialien links, dem flachen Layout daneben und Ebenen rechts"
+    },
+    "rev:texturecraft:slides[1].alt": {
+      "h": "09740b4b8341",
+      "t": "Ein tragbarer Fernseher in TextureCraft, mit der flachen Textur daneben und Wachsmal-Ebenen rechts"
+    },
+    "rev:texturecraft:slides[1].credit.text": {
+      "h": "12211d47e29b",
+      "t": "Frühe Version"
+    },
+    "rev:texturecraft:slides[2].alt": {
+      "h": "f7250b8b33c7",
+      "t": "Eine Vintage-Kamera mit schwarzem Leder, satiniertem Metall und hellbraunem Riemen, gerendert in TextureCraft"
+    },
+    "rev:texturecraft:slides[3].alt": {
+      "h": "f601e8827112",
+      "t": "Die Kamera in TextureCrafts Baking-Modus in Grau, links eine Liste der zu backenden Maps"
+    },
+    "rev:texturecraft:headline": {
+      "h": "f276cd696e68",
+      "t": "Was wirkt an TextureCraft vertraut?"
+    },
+    "rev:texturecraft:body": {
+      "h": "0cca67d1730d",
+      "t": "**Beginnen Sie mit dem Ebenenstapel.** In TextureCraft sehen Sie wie in Painter eine flache Textur neben dem Modell. Laut TextureCraft-Leitfaden wird beim Ablegen eines Materials auf dem Modell eine Füllebene erstellt. Fügen Sie eine Maske hinzu, um das Material auf einen Teil zu beschränken, etwa das Leder am Kameragehäuse."
+    },
+    "rev:texturecraft:result": {
+      "h": "5ecb1dd0d1cd",
+      "t": "Wenn sich eine OBJ-Datei auf Ihrem Mac nicht öffnen lässt, wählen Sie File > New Project und dort das Modell aus. So konnten wir ein Modell öffnen, das TextureCraft 0.7.3 nicht direkt öffnen konnte. Im Dateileitfaden werden außerdem FBX, glTF und USD aufgeführt."
+    },
+    "rev:texturecraft:snag": {
+      "h": "3c51f98b8f38",
+      "t": "Laut TextureCraft-Leitfaden unterstützen Desktop-Browser keinen Stiftdruck und können keine Materialien anpassen, die mit MaterialCraft verknüpft sind, einer separaten App zum Erstellen von Materialien."
+    },
+    "rev:texturecraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:texturecraft:tradeoff": {
+      "h": "aba43ca50d52",
+      "t": "**Der Unterschied zeigt sich bei Dateien, die ein Studio gemeinsam nutzt.** Adobe dokumentiert die Unterstützung von SPP-Projekten, anpassbaren SBSAR-Materialien aus Designer und OpenColorIO-Farbeinstellungen. Im TextureCraft-Leitfaden ist das eigene Projektformat aufgeführt; OpenColorIO wird als deaktiviert angezeigt."
+    },
+    "rev:texturecraft:takeaway": {
+      "h": "74469e1ba2be",
+      "t": "**Probieren Sie TextureCraft an einem neuen Objekt aus**, wenn Sie Materialien kostenlos bemalen und maskieren möchten. Beginnen Sie mit einem Modell in der Größe, mit der Sie normalerweise arbeiten. Speichern Sie das Projekt, öffnen Sie es erneut und prüfen Sie einen Export in der App, in der Sie ihn verwenden möchten.\n\n**Bleiben Sie bei Painter**, wenn Ihr Team SPP-Dateien austauscht, SBSAR-Materialien anpasst oder auf OpenColorIO angewiesen ist. Ein Ordner mit exportierten Bildern bietet diese Bearbeitungsmöglichkeiten nicht."
+    },
+    "rev:texturecraft:feedback": {
+      "h": "a658a9216ee1",
+      "t": "Wir haben dieselben 16 Funktionen bei Painter und TextureCraft geprüft. Für Ebenen und Masken, Kantenabnutzung, Baking und Rendering verwendeten wir das Befehlszeilen-Tool von TextureCraft 0.7.4 und öffneten anschließend die fertige Kamera auf dem Mac. Außerdem bemalten und exportierten wir Texturen mit TextureCraft 0.7.3 auf dem Mac. Für die übrigen Zeilen nutzten wir die Dokumentation der Entwickler, Versionshinweise und öffentlichen Code. Die Funktionen von Painter entnahmen wir der Adobe-Dokumentation.\n\nVolle Unterstützung gibt einen Punkt, teilweise Unterstützung einen halben Punkt. Unbekannte Angaben zählen wir als fehlend und berechnen den Wert zusätzlich ohne diese Zeilen. Den niedrigeren Wert zeigen wir nur, wenn die Bewertung gleich bleibt und höchstens eine von fünf Zeilen unbekannt ist. SPP ist Painters eigenes Format. Deshalb bewerten wir die Kompatibilität mit 100. Die Kompatibilität haben wir nicht separat getestet. Wir haben nicht versucht, ein Painter-Projekt in TextureCraft Web 0.7.3 zu öffnen. Für keine der beiden Apps gibt es eine Leistungsbewertung.\n\nFehlerberichte veranschaulichen Probleme und fließen nicht in die Bewertung des Nutzer-Feedbacks ein."
+    },
+    "rev:texturecraft:method[0][0]": {
+      "h": "a96c44f58e56",
+      "t": "Datei- und Malwerkzeuge von TextureCraft"
+    },
+    "rev:texturecraft:method[0][1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:texturecraft:method[0][2]": {
+      "h": "8844d422da79",
+      "t": "Erfahrungsberichte vom Mac"
+    },
+    "rev:texturecraft:method[1][0]": {
+      "h": "08a3b064d07d",
+      "t": "Bericht zu Startproblemen unter Windows"
+    },
+    "rev:texturecraft:method[1][1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:texturecraft:method[1][2]": {
+      "h": "19ddcb305953",
+      "t": "Änderung an der Speicherprüfung"
+    },
+    "rev:texturecraft:method[2][0]": {
+      "h": "696150ce3978",
+      "t": "Painter auf Steam"
+    },
+    "rev:texturecraft:method[2][1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:texturecraft:method[2][2]": {
+      "h": "06bd8b8a2706",
+      "t": "Materialparameter in Designer"
+    },
+    "rev:texturecraft:compat.heading": {
+      "h": "5a27550d98da",
+      "t": "Kann ich mit meinen Painter-Projekten weiterarbeiten?"
+    },
+    "rev:texturecraft:compat.body": {
+      "h": "25b5dbe24206",
+      "t": "**Wenn Sie nur die fertige Oberfläche benötigen**, exportieren Sie die Textur-Maps aus Painter und behalten Sie das Modell mit seinem ursprünglichen UV-Layout."
+    },
+    "rev:texturecraft:compat.evidence": {
+      "h": "9f453c05f347",
+      "t": "TextureCraft-Roadmap zur Veröffentlichung von 0.7.3"
+    },
+    "rev:texturecraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Was Sie mitbringen"
+    },
+    "rev:texturecraft:compat.table.takeaway": {
+      "h": "a64be09705f8",
+      "t": "Behalten Sie die SPP-Datei und eine Kopie von Painter für alles, was die ursprünglichen Ebenen benötigt."
+    },
+    "rev:texturecraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:texturecraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "rev:texturecraft:compat.table.row[0].c[0]": {
+      "h": "3c5314eaae64",
+      "t": "Kein SPP-Reader"
+    },
+    "rev:texturecraft:compat.table.row[0].c[1]": {
+      "h": "fb5d22a28c99",
+      "t": "Der Roadmap-Eintrag zu 0.6.1, zuletzt am November 25, 2026 geprüft, besagt, dass die App keinen SPP-Reader hat und nicht im SPP-Format speichern kann."
+    },
+    "rev:texturecraft:compat.table.row[1].c[0]": {
+      "h": "7a312ff52de6",
+      "t": "Eine Füllebene laut Entwicklern"
+    },
+    "rev:texturecraft:compat.table.row[1].c[1]": {
+      "h": "6290139c2b09",
+      "t": "Laut den Entwicklern von TextureCraft wird ein Ordner mit Maps als eine Füllebene importiert. Beim Übermalen gehen die einzelnen Masken und Ebenen verloren. Wir haben das nicht mit einem Painter-Export ausprobiert."
+    },
+    "rev:texturecraft:compat.table.row[2].c[0]": {
+      "h": "a8d1bd49f3ba",
+      "t": "Funktioniert über New Project"
+    },
+    "rev:texturecraft:compat.table.row[2].c[1]": {
+      "h": "829b9ee70771",
+      "t": "Eine OBJ-Datei ließ sich in TextureCraft 0.7.3 auf dem Mac nicht direkt öffnen. Über File > New Project ließ sie sich öffnen."
+    },
+    "rev:texturecraft:story:wear-and-scratches.heading": {
+      "h": "83529832441b",
+      "t": "Finden Abnutzung und Kratzer die Kanten von selbst?"
+    },
+    "rev:texturecraft:story:wear-and-scratches.body": {
+      "h": "53454ab7b619",
+      "t": "**Ja, so kann Metall durch abgenutzte Farbe sichtbar werden, ohne dass Sie jede Kante nachzeichnen müssen.** Legen Sie eine schwarze Maske auf eine Metallebene über der Farbe und fügen Sie dann den Generator für Kantenabnutzung hinzu. Am Kameramodell ließ das Befehlszeilen-Tool von TextureCraft Nickel an den Linsenrändern hervortreten.\n\nDas Modell muss zuerst gebacken werden. Wenn Sie es ändern, prüfen Sie den Bake, bevor Sie die Maske anpassen. Laut TextureCraft-Leitfaden kennzeichnet eine Uhr Maps, die aktualisiert werden müssen. Auch Adobes Metal Edge Wear-Tool verwendet gebackene Maps, um Kanten zu finden."
+    },
+    "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
+      "h": "eade9216d864",
+      "t": "Eine Kamera mit glänzendem Metall an den Linsenrändern und schwarzem Leder unter einer Metalloberseite, gerendert in TextureCraft"
+    },
+    "rev:texturecraft:story:wear-and-scratches.img[1].alt": {
+      "h": "f601e8827112",
+      "t": "Die Kamera in TextureCrafts Baking-Modus in Grau, links eine Liste der zu backenden Maps"
+    },
+    "rev:texturecraft:story:painting-by-hand.heading": {
+      "h": "85e76f3bda2a",
+      "t": "Kann ich von Hand auf dem Modell malen?"
+    },
+    "rev:texturecraft:story:painting-by-hand.body": {
+      "h": "554d0c7e4aa7",
+      "t": "**Gut zum Platzieren von Markierungen, aber probieren Sie Ihren eigenen Stift aus, bevor Sie sich darauf verlassen.** Sie können auf die flache Textur malen und sehen, wo der Strich auf dem Modell landet. Ein Häkchen, das wir auf die flache Textur gemalt haben, erschien sowohl in der Farb- als auch in der Rauheits-Map, die aus TextureCraft 0.7.3 auf dem Mac exportiert wurden. Laut Leitfaden können Sie auch direkt auf dem Modell malen. Striche gehen über Nähte hinweg und bleiben auf der Vorderseite.\n\n**Die Stiftunterstützung ist neuer als in Painter.** Laut Versionshinweisen von TextureCraft kam Druckempfindlichkeit auf Mac und Linux mit 0.7.3 hinzu. Im Leitfaden wird sie für Desktop-Browser ausgeschlossen. Eine Person berichtet, dass sich die Pinselgröße mit einem Stift nur schwer ändern lässt, ohne zugleich die Härte zu verändern. Adobe dokumentiert in Painter Druckempfindlichkeit für Größe und Fluss. Wir haben in keiner der beiden Apps ein Grafiktablett getestet."
+    },
+    "rev:texturecraft:story:painting-by-hand.img[0].alt": {
+      "h": "cf92c8009750",
+      "t": "Eine rot-grüne Wachsmalblume, die auf die Seite eines Fernsehers in TextureCraft gemalt wurde"
+    },
+    "rev:texturecraft:story:painting-by-hand.img[1].alt": {
+      "h": "84b1a8d5dacd",
+      "t": "Farbspritzer auf einer grünen Malmaschine in Substance 3D Painter"
+    },
+    "rev:texturecraft:story:game-textures.heading": {
+      "h": "0798c81c0e5b",
+      "t": "Funktionieren meine Texturen in einem Spiel?"
+    },
+    "rev:texturecraft:story:game-textures.body": {
+      "h": "cf89a6a7edf5",
+      "t": "**Das sollten sie, aber prüfen Sie ein Objekt, bevor Sie den Rest texturieren.** TextureCraft listet Exportvorgaben für Unreal, Unity, Godot und Roblox auf. Adobe nennt Unreal, Unity und Roblox für Painter. Beide Apps unterstützen laut Beschreibung benutzerdefinierte Vorlagen für Studios, die ihre Maps anders zusammenstellen. Wir haben die Exporte nicht in einer Game Engine ausprobiert.\n\n**Achten Sie auch auf die Größe.** Der kostenlose Budget maps-Mod summiert die Texturen in einem TextureCraft-Projekt und schätzt den benötigten Speicher. Im Beispiel unten sinkt der geschätzte Bedarf auf ein Viertel, wenn Breite und Höhe halbiert werden."
+    },
+    "rev:texturecraft:story:game-textures.img[0].alt": {
+      "h": "10cdc99166a1",
+      "t": "Das Fenster von Budget maps in TextureCraft, mit 9.33 MB bei voller Auflösung und 2.33 MB bei halber Auflösung"
+    },
+    "rev:texturecraft:story:game-textures.credit[0]": {
+      "h": "82c8403c4507",
+      "t": "Der Budget maps-Mod"
+    },
+    "rev:texturecraft:qa[0][0]": {
+      "h": "1ecfb34a766b",
+      "t": "Ist TextureCraft wirklich kostenlos?"
+    },
+    "rev:texturecraft:qa[0][1]": {
+      "h": "fffcc31435ce",
+      "t": "**Ja.** TextureCraft ist unter der MIT- oder Apache-2.0-Lizenz kostenlos. Adobe führt Painter in seiner Substance 3D Collection für 59,99 US$ pro Monat. Bei Steam kostet der Indie-Tarif 24,99 US$ pro Monat oder Painter 2026 einmalig 199,99 US$. Funktionsupdates gibt es bis März 2027."
+    },
+    "rev:texturecraft:qa[0][2]": {
+      "h": "e87b5411b676",
+      "t": "Preise für Adobe Substance 3D"
+    },
+    "rev:texturecraft:qa[1][0]": {
+      "h": "19936b79df4d",
+      "t": "Verliere ich meine Arbeit, wenn TextureCraft abstürzt?"
+    },
+    "rev:texturecraft:qa[1][1]": {
+      "h": "2ddfc75d94bd",
+      "t": "**Speichern Sie während der Arbeit regelmäßig Kopien.** Agent-Native installiert die Webversion 0.7.3. In den Versionshinweisen zu 0.7.4 wird eine Auswahl an Wiederherstellungskopien beschrieben. Wir haben die Wiederherstellung nicht getestet."
+    },
+    "rev:texturecraft:qa[1][2]": {
+      "h": "66c7115e5999",
+      "t": "Versionshinweise zu TextureCraft 0.7.4"
+    },
+    "rev:texturecraft:qa[2][0]": {
+      "h": "244a478a1cce",
+      "t": "Kann ich meine SBSAR-Materialien in TextureCraft verwenden?"
+    },
+    "rev:texturecraft:qa[2][1]": {
+      "h": "ceaf42a084f1",
+      "t": "**Behalten Sie Painter für anpassbare SBSAR-Dateien.** TextureCraft führt keinen SBSAR-Importer auf. Wenn Sie ein Material als Bilder exportieren, gehen die Regler verloren. Laut TextureCraft-Anleitung behalten Materialien aus der separaten App MaterialCraft auf dem Desktop ihre Steuerelemente, wenn Sie beide Apps installieren."
+    },
+    "rev:texturecraft:qa[2][2]": {
+      "h": "597551e7dbe3",
+      "t": "Was TextureCraft importieren kann"
+    },
+    "rev:texturecraft:qa[3][0]": {
+      "h": "49786061029a",
+      "t": "Kann Claude oder ein anderer KI-Agent die Texturierung übernehmen?"
+    },
+    "rev:texturecraft:qa[3][1]": {
+      "h": "eb9c76f4314e",
+      "t": "**Laut TextureCraft-Anleitung kann ein Agent Maps backen, Ebenen hinzufügen, malen und exportieren.** Das hier verwendete Kommandozeilen-Tool texturierte die Kamera, ohne die Aufgabe an einen Agenten zu übergeben. Adobe dokumentiert Python-Skripting für Painter."
+    },
+    "rev:texturecraft:qa[3][2]": {
+      "h": "ad745ab45ae5",
+      "t": "So steuern Agents TextureCraft"
+    },
+    "rev:texturecraft:qa[4][0]": {
+      "h": "cc8d6c6bd641",
+      "t": "Wie groß werden TextureCraft-Projekte?"
+    },
+    "rev:texturecraft:qa[4][1]": {
+      "h": "71f465a7e341",
+      "t": "**Planen Sie Platz für Projektdateien und exportierte Bilder ein.** Ein Nutzer berichtete, dass ein Projekt mit vier großen Texturkacheln und ein paar Ebenen in TextureCraft 0.3 mehr als 1 GB belegte. Die Projektgrößen der aktuellen Version haben wir nicht gemessen."
+    },
+    "rev:texturecraft:qa[4][2]": {
+      "h": "0fe293652dc2",
+      "t": "Der Bericht zur Dateigröße"
+    },
+    "rev:texturecraft:rep:fb[0].miss": {
+      "h": "370b2c93eeca",
+      "t": "**Probleme beim Starten und bei der Pinselsteuerung.** Ein Windows-Nutzer konnte drei ältere Versionen nicht starten. Ein anderer berichtet, dass sich die Pinselgröße mit einem Stift nur schwer ändern lässt, ohne dabei auch die Härte zu verändern."
+    },
+    "rev:texturecraft:rep:fb[0].q[0].text": {
+      "h": "6344b8813616",
+      "t": "TextureCraft 0.7.0, 0.7.1 und 0.7.2 schließen sich beim Start auf meinem Windows-11-PC"
+    },
+    "rev:texturecraft:rep:fb[0].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:texturecraft:rep:fb[0].q[1].text": {
+      "h": "c62e421b1932",
+      "t": "Für Stiftnutzer ist es schwierig, eine exakt waagerechte Linie zu ziehen."
+    },
+    "rev:texturecraft:rep:fb[0].q[1].source": {
+      "h": "f299d3f19df5",
+      "t": "GitHub, 2026, zum Ändern der Pinselgröße"
+    },
+    "rev:texturecraft:note:painter-projects": {
+      "h": "d1b838a2e1d6",
+      "t": "Laut TextureCraft-Roadmap für Version 0.6.1 kann die App keine Painter-Dateien im Format .spp lesen."
+    },
+    "rev:texturecraft:note:studio-color": {
+      "h": "77641f7e8ca7",
+      "t": "TextureCraft zeigt die OpenColorIO-Einstellung an, lässt Sie sie aber nicht verwenden."
+    },
+    "rev:texturecraft:note:pen-pressure": {
+      "h": "052116163013",
+      "t": "Adobe dokumentiert Druckempfindlichkeit für Pinselgröße und Farbauftrag. Laut TextureCraft-Anleitung unterstützen Desktop-Browser keine Druckempfindlichkeit des Stifts. Die Mac- und Linux-Apps haben sie in 0.7.3 hinzugefügt. Wir haben es nicht mit einem Stift ausprobiert."
+    },
+    "rev:texturecraft:note:alembic-models": {
+      "h": "3b125d0159bb",
+      "t": "Adobe dokumentiert den Import von Alembic-Meshes. Painter und TextureCraft importieren einen einzelnen Frame. TextureCraft schließt ältere HDF5-Dateien aus. Ob Painter dieses ältere Format öffnet, ist unbekannt."
+    },
+    "rev:texturecraft:note:layer-masks": {
+      "h": "90a2129bfeeb",
+      "t": "Mit einer Maske können Sie eine Ebene auf einen Teil des Modells beschränken. Im Kommandozeilen-Tool von TextureCraft sorgte eine Maske dafür, dass das Leder unter dem Metalloberteil der Kamera blieb."
+    },
+    "rev:texturecraft:note:smart-materials": {
+      "h": "4c904d76b510",
+      "t": "Adobe dokumentiert einen Generator für Metallkantenverschleiß. Das Kommandozeilen-Tool von TextureCraft verwendete eine Kantenverschleißmaske, um rund um das Objektiv Nickel freizulegen."
+    },
+    "rev:texturecraft:note:mesh-map-baking": {
+      "h": "25a4fc794352",
+      "t": "Beim Backen werden Details wie die Krümmung einer Oberfläche erfasst, damit eine Maske ihren Kanten folgen kann. Das Kameramodell wurde mit dem Kommandozeilen-Tool von TextureCraft gebacken."
+    },
+    "rev:texturecraft:note:export-presets": {
+      "h": "849cce6a2f13",
+      "t": "Painter und TextureCraft führen Voreinstellungen für Unreal, Unity und Roblox auf. TextureCraft führt außerdem Godot 4 auf."
+    },
+    "rev:texturecraft:note:udim-tiles": {
+      "h": "4dd1054365d6",
+      "t": "In Painter und TextureCraft können Sie die Auflösung für jede UV-Kachel einzeln festlegen."
+    },
+    "rev:texturecraft:note:auto-unwrap": {
+      "h": "dd028d03c1e7",
+      "t": "Laut TextureCraft-Anleitung erstellt die App ein flaches Layout, wenn das Modell keines hat. Adobe dokumentiert auch automatisches Unwrapping."
+    },
+    "rev:texturecraft:note:path-tracing": {
+      "h": "28f42a67b5f6",
+      "t": "Adobe dokumentiert den Iray-Renderer. Das Kommandozeilen-Tool von TextureCraft hat die Kamera gerendert."
+    },
+    "rev:texturecraft:note:channel-blending": {
+      "h": "674049e8496f",
+      "t": "In Painter und TextureCraft können Sie Farbe, Rauheit und Höhe unabhängig voneinander überblenden."
+    },
+    "rev:texturecraft:note:island-fill": {
+      "h": "9aadbfb2be58",
+      "t": "Füllen Sie eine einzelne UV-Insel, zum Beispiel ein Jackenteil, ohne die angrenzenden Teile zu bemalen."
+    },
+    "rev:texturecraft:note:warp-projection": {
+      "h": "4e619df7e002",
+      "t": "Nützlich für Logos und Beschriftungen auf gewölbten Teilen."
+    },
+    "rev:texturecraft:note:camera-rotation": {
+      "h": "fc642fb29cf1",
+      "t": "In Painter und TextureCraft können Sie zwischen freier Drehung und einer stets waagerechten Kamera wechseln."
+    },
+    "rev:texturecraft:note:flat-view": {
+      "h": "080d7c8492a8",
+      "t": "In Painter und TextureCraft können Sie das flache Layout drehen, verschieben und zoomen."
+    },
+    "gr:reviews/texturecraft:Substance 3D Painter:Performance.s": {
+      "h": "9f74506b1408",
+      "t": "Wir haben die Apps nicht zeitlich verglichen, da uns keine zweite angemeldete Substance-Kopie für einen fairen Test zur Verfügung steht."
+    },
+    "gr:reviews/texturecraft:Substance 3D Painter:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/texturecraft:TextureCraft:Compatibility.s": {
+      "h": "d3eef63f2b9b",
+      "t": "TextureCraft führt keine Unterstützung für Painter-Projekte auf, und wir konnten kein Projekt bekommen, das wir testen durften."
+    },
+    "gr:reviews/texturecraft:TextureCraft:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/texturecraft:TextureCraft:Performance.s": {
+      "h": "9f74506b1408",
+      "t": "Wir haben die Apps nicht zeitlich verglichen, da uns keine zweite angemeldete Substance-Kopie für einen fairen Test zur Verfügung steht."
+    },
+    "gr:reviews/texturecraft:TextureCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/texturecraft:TextureCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Zu wenige Erfahrungsberichte"
+    }
+  }
+}

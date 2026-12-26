@@ -1,0 +1,728 @@
+{
+  "units": {
+    "rev:code-server:title": {
+      "h": "d182a327b2b6",
+      "t": "VS Code (OSS) im Test 2027: Kann es Visual Studio Code ersetzen?"
+    },
+    "rev:code-server:desc": {
+      "h": "c11ccdb86d89",
+      "t": "VS Code (OSS) öffnet deine bestehenden Projekte in Agent-Native. Im Erweiterungskatalog fehlen jedoch einige der beliebtesten Tools von Microsoft."
+    },
+    "rev:code-server:edition": {
+      "h": "20ba1dfddf55",
+      "t": "Dezember 2026 · VS Code (OSS) in Agent-Native · code-server 4.150.0"
+    },
+    "rev:code-server:v.intro": {
+      "h": "099b8ddbd27c",
+      "t": "**Dein Code lässt sich problemlos übernehmen. Deine Tools sind möglicherweise schwerer zu ersetzen.** Beide Editoren öffnen dieselben Ordner und Git-Repositories. Mit Mods kannst du das Layout von VS Code (OSS) anpassen. Erweiterungen bezieht es jedoch von Open VSX statt aus dem Marketplace von Microsoft."
+    },
+    "rev:code-server:v.good[0]": {
+      "h": "826225407806",
+      "t": "**Coder erklärt, wie du Einstellungen und Tastenkürzel aus VS Code kopierst.** Wir haben nicht geprüft, welche davon nach dem Wechsel funktionieren."
+    },
+    "rev:code-server:v.good[1]": {
+      "h": "b706811ad377",
+      "t": "**Du kannst dieselbe Einrichtung auf mehreren Geräten nutzen.** Wenn du code-server selbst hostest, kannst du von einem anderen Laptop oder einem iPad mit Tastatur auf deine Tools zugreifen."
+    },
+    "rev:code-server:v.good[2]": {
+      "h": "6914a8eac1c2",
+      "t": "**Du kannst den Editor selbst anpassen.** Coder veröffentlicht den Quellcode von code-server. So kannst du ihn ändern und deine eigene Version hosten."
+    },
+    "rev:code-server:v.bad[0]": {
+      "h": "740932564edc",
+      "t": "**Prüfe zuerst deine Erweiterungen.** Open VSX führte 36 der 50 meistinstallierten VS Code-Erweiterungen auf, nach denen wir gesucht haben. Pylance, Live Share und die C#- und C++-Tools von Microsoft fehlten."
+    },
+    "rev:code-server:v.bad[1]": {
+      "h": "3e4d3c961ae8",
+      "t": "**Wenn du den Server selbst hostest, bist du für dessen Wartung zuständig.** Wer Zugriff erhält, kann auf diesem Computer Befehle ausführen. Lass das Passwort aktiviert und nutze SSH oder eine verschlüsselte Webadresse, wenn du von außerhalb deines Zuhauses darauf zugreifst."
+    },
+    "rev:code-server:v.bad[2]": {
+      "h": "3bd8e8069379",
+      "t": "**Ein Browser-Tab kann stören.** Wenn du code-server selbst hostest, kann der Browser einige Tastenkürzel abfangen. Auf einem iPad kann Safari den Editor pausieren, wenn du zu einer anderen App wechselst."
+    },
+    "rev:code-server:choice": {
+      "h": "ab3e9897c6f7",
+      "t": "Ein Open-Source-VS-Code-Editor, dessen Layout du anpassen kannst"
+    },
+    "rev:code-server:reason": {
+      "h": "7f3d13f7df7b",
+      "t": "VS Code (OSS) sieht aus und funktioniert wie der Editor, den du kennst, denn er basiert auf demselben offenen Quellcode. Die Agent-Native-Version läuft auf deinem Computer. Wenn du code-server selbst hostest, kannst du von einem Laptop oder Tablet aus auf dieselben Dateien, das Terminal und die Erweiterungen zugreifen."
+    },
+    "rev:code-server:win.alt": {
+      "h": "6a6b22c55235",
+      "t": "VS Code (OSS) mit dem Mod Vertical Tabs: sechs geöffnete Dateien in zwei Gruppen neben dem Code"
+    },
+    "rev:code-server:slides[0].alt": {
+      "h": "101195dd15c5",
+      "t": "Eine TypeScript-Datei in VS Code (OSS). Bei der Suche nach dem Wort morning wird es in Zeile 1 und 4 hervorgehoben. Unten wird ein Kommentar eingegeben und anschließend gelöscht. Danach ist die Datei wieder im Ausgangszustand."
+    },
+    "rev:code-server:slides[0].clip.alt": {
+      "h": "101195dd15c5",
+      "t": "Eine TypeScript-Datei in VS Code (OSS). Bei der Suche nach dem Wort morning wird es in Zeile 1 und 4 hervorgehoben. Unten wird ein Kommentar eingegeben und anschließend gelöscht. Danach ist die Datei wieder im Ausgangszustand."
+    },
+    "rev:code-server:slides[1].alt": {
+      "h": "a1393e3ab1ca",
+      "t": "Eine TypeScript-Datei in VS Code (OSS). Die Funktion plan in Zeile 6 wird ausgewählt und eingeklappt. Dadurch wird der Funktionsrumpf in Zeile 7 ausgeblendet. Beim Ausklappen wird Zeile 7 wieder angezeigt. Anschließend springt der Cursor zurück zu Zeile 1."
+    },
+    "rev:code-server:slides[1].clip.alt": {
+      "h": "a1393e3ab1ca",
+      "t": "Eine TypeScript-Datei in VS Code (OSS). Die Funktion plan in Zeile 6 wird ausgewählt und eingeklappt. Dadurch wird der Funktionsrumpf in Zeile 7 ausgeblendet. Beim Ausklappen wird Zeile 7 wieder angezeigt. Anschließend springt der Cursor zurück zu Zeile 1."
+    },
+    "rev:code-server:headline": {
+      "h": "1e94fb57d93d",
+      "t": "Wie schlägt sich VS Code (OSS) im Vergleich zu VS Code?"
+    },
+    "rev:code-server:body": {
+      "h": "ba77514d185e",
+      "t": "**Der Unterschied liegt darin, wo der Editor läuft.** Die Agent-Native-Version führt code-server auf deinem Computer aus und öffnet dein Projekt in Agent-Native. Du kannst code-server auch selbst hosten und dich über einen Browser auf einem anderen Gerät verbinden."
+    },
+    "rev:code-server:result": {
+      "h": "41304d05e349",
+      "t": "Mit deinem eigenen Server kannst du zwischen Laptop und Tablet wechseln, ohne das Projekt zweimal einzurichten. Ein Entwickler nutzte dafür jahrelang einen Server zu Hause und konnte von überall aus Änderungen vornehmen."
+    },
+    "rev:code-server:snag": {
+      "h": "8ee5660c9be7",
+      "t": "Auf einem iPad brauchst du etwas Geduld. Eine Person konnte nach dem Hinzufügen des Editors zum Home-Bildschirm wieder Cmd+N verwenden. Beim Zurückwechseln aus Safari reagierte die Tastatur jedoch nicht mehr."
+    },
+    "rev:code-server:comparison": {
+      "h": "bb24a775688d",
+      "t": "Funktionen: Kann VS Code (OSS) VS Code ersetzen?"
+    },
+    "rev:code-server:tradeoff": {
+      "h": "1da7d0257cfe",
+      "t": "**Beginne mit den Erweiterungen, die du täglich nutzt.** Wenn du in einem Container arbeitest, musst du ihn selbst einrichten und code-server darin ausführen. Open VSX führte die Erweiterung Dev Containers von Microsoft nicht auf. Wenn du nur gelegentlich im Browser programmieren möchtest, bietet Microsoft auch eine Webversion an."
+    },
+    "rev:code-server:takeaway": {
+      "h": "6637d5c39cb8",
+      "t": "**Probiere VS Code (OSS) aus, wenn du den Editor in Agent-Native anpassen möchtest.** Prüfe vorher, ob deine fünf meistgenutzten Erweiterungen in Open VSX verfügbar sind. **Bleib bei VS Code, wenn du auf Pylance oder die C#- oder C++-Tools von Microsoft angewiesen bist.** Wenn du dasselbe Projekt auf Laptop und Tablet nutzen möchtest, kannst du code-server selbst hosten."
+    },
+    "rev:code-server:feedback": {
+      "h": "9fa1399c442c",
+      "t": "Wir haben die Dokumentation, den öffentlich verfügbaren Code und die Einträge in Open VSX geprüft. Die Clips haben wir mit code-server 4.150.0 außerhalb von Agent-Native aufgenommen. Bei keinem KI-Dienst haben wir uns angemeldet. Für die Entwicklung zählen Monate mit einer datierten öffentlichen Veröffentlichung von Dezember 2025 bis November 2026."
+    },
+    "rev:code-server:perf": {
+      "h": "18995b96abce",
+      "t": "VS Code schloss „Replace All“ bei großen Dateien zuerst ab. Zed war beim Sortieren von mehr als einer Million Zeilen mehrere Sekunden schneller und lag auch bei gleichzeitigen Änderungen vorn. VS Code (OSS) in Agent-Native brauchte bei allen drei Aufgaben am längsten."
+    },
+    "rev:code-server:method[0][0]": {
+      "h": "a3742b73d0e5",
+      "t": "Wir haben die Bewertungen für Funktionen und Gesamt für VS Code (OSS) zurückgezogen, weil wir nicht genügend Funktionen in der Version überprüfen konnten, die über Get installiert wird. Als unbekannt markierte Funktionen funktionieren möglicherweise trotzdem."
+    },
+    "rev:code-server:method[1][0]": {
+      "h": "86cd4ebc3157",
+      "t": "Claude hat diesen Test entworfen, GPT hat ihn überarbeitet, und Gemini und Muse haben beim Sortieren der Nutzerberichte geholfen. Ihre Anbieter Anthropic, OpenAI, Google und Meta bieten Programmiertools an, die mit GitHub Copilot konkurrieren."
+    },
+    "rev:code-server:compat.heading": {
+      "h": "94c51479f24e",
+      "t": "Funktioniert deine VS-Code-Einrichtung in VS Code (OSS)?"
+    },
+    "rev:code-server:compat.body": {
+      "h": "e31b8051f06b",
+      "t": "**Suche nach .vsix-Paketen, wenn eine Erweiterung fehlt.** Wenn Open VSX eine Erweiterung, auf die du angewiesen bist, nicht aufführt, prüfe, ob der Herausgeber einen .vsix-Download für andere Editoren anbietet."
+    },
+    "rev:code-server:compat.evidence": {
+      "h": "8e4e08c32862",
+      "t": "Deine VS-Code-Einstellungen übernehmen"
+    },
+    "rev:code-server:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Was du mitbringst"
+    },
+    "rev:code-server:compat.table.takeaway": {
+      "h": "1e496e70300c",
+      "t": "Deine Projektdateien funktionieren wie gewohnt, aber einige Erweiterungen fehlen möglicherweise."
+    },
+    "rev:code-server:compat.table.caption": {
+      "h": "97d6ebf2e1ad",
+      "t": "Wir haben die Einträge in Open VSX gezählt. Ob die Erweiterungen in der Agent-Native-Version funktionieren, haben wir nicht getestet."
+    },
+    "rev:code-server:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:code-server:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Das erwartet dich"
+    },
+    "rev:code-server:compat.table.row[0].c[0]": {
+      "h": "6005f723ea55",
+      "t": "Dieselben Dateien"
+    },
+    "rev:code-server:compat.table.row[0].c[1]": {
+      "h": "552cab5da6a2",
+      "t": "Beide Editoren öffnen dieselben lokalen Ordner und Git-Repositories, ohne Projektdateien umzuwandeln."
+    },
+    "rev:code-server:compat.table.row[1].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "Dokumentiert, nicht getestet"
+    },
+    "rev:code-server:compat.table.row[1].c[1]": {
+      "h": "bc1a2dec2710",
+      "t": "Coders Anleitung erklärt, wie du sie aus VS Code kopierst. Browser-Tabs mit selbst gehostetem Editor können einige Tastenkürzel abfangen."
+    },
+    "rev:code-server:compat.table.row[2].c[0]": {
+      "h": "afa18d17d255",
+      "t": "36 von 50 aufgeführt"
+    },
+    "rev:code-server:compat.table.row[2].c[1]": {
+      "h": "6bdb171cbc36",
+      "t": "Open VSX führte 36 der 50 meistinstallierten VS-Code-Erweiterungen auf, die wir geprüft haben, darunter GitLens, Prettier und ESLint. Pylance, Live Share, Remote SSH, Dev Containers und die C#- und C++-Tools von Microsoft fehlten."
+    },
+    "rev:code-server:story:extensions.heading": {
+      "h": "81f552705129",
+      "t": "Funktionieren VS-Code-Erweiterungen in VS Code (OSS)?"
+    },
+    "rev:code-server:story:extensions.b[0].t[0]": {
+      "h": "d51d6dce4cda",
+      "t": "**Das ist der wahrscheinlichste Grund, bei VS Code zu bleiben.** VS Code (OSS) bezieht seine Erweiterungen von Open VSX, einem separaten Katalog von Microsofts Marketplace. Dort waren 36 der 50 meistinstallierten VS-Code-Erweiterungen aufgeführt, die wir geprüft haben, darunter GitLens, Prettier und ESLint."
+    },
+    "rev:code-server:story:extensions.b[1].t[0]": {
+      "h": "041d33fdda86",
+      "t": "Pylance, die C#- und C++-Tools von Microsoft, Live Share und Remote SSH waren nicht dabei. Wenn deine Arbeit von einem dieser Tools abhängt, kann das ausschlaggebend sein."
+    },
+    "rev:code-server:story:extensions.b[2].img[0].alt": {
+      "h": "bb689ad47a87",
+      "t": "Die Erweiterungsseitenleiste von VS Code (OSS) sucht nach python.vscode-pylance und zeigt „No extensions found“ an"
+    },
+    "rev:code-server:story:extensions.b[3].t[0]": {
+      "h": "7cf1320125e1",
+      "t": "Ein Eintrag garantiert nicht, dass eine Erweiterung in diesem Editor funktioniert. Probiere deshalb deine täglich genutzten Erweiterungen aus, bevor du wechselst."
+    },
+    "rev:code-server:story:extensions.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "rev:code-server:story:extensions.credit[1]": {
+      "h": "0bbdf12a6a0a",
+      "t": "Warum der Katalog von Microsoft nicht verwendet werden kann"
+    },
+    "rev:code-server:story:extensions.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:code-server:story:extensions.credit[3]": {
+      "h": "6d61c7eb084b",
+      "t": "Open VSX durchsuchen"
+    },
+    "rev:code-server:story:extensions.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:code-server:story:extensions.credit[5]": {
+      "h": "e0ab21abdb06",
+      "t": "Entschied sich für VS Code"
+    },
+    "rev:code-server:story:extensions.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:code-server:story:feel.heading": {
+      "h": "475a989d665d",
+      "t": "Kannst du deine VS-Code-Tastenkürzel behalten?"
+    },
+    "rev:code-server:story:feel.b[0].t[0]": {
+      "h": "d23dd762393b",
+      "t": "Coder erklärt, wie du deine Tastenkürzel kopierst. Wir haben jedoch nicht geprüft, welche davon funktionieren. **Wenn du den Editor selbst hostest, fängt dein Browser einige Tastenkürzel ab**, zum Beispiel das zum Schließen eines Tabs."
+    },
+    "rev:code-server:story:feel.b[1].img[0].alt": {
+      "h": "d9f008db502a",
+      "t": "VS Code (OSS) mit Quick Open: slots.ts, SlotPicker.tsx und slots.test.ts über einer TypeScript-Datei"
+    },
+    "rev:code-server:story:feel.b[2].t[0]": {
+      "h": "75b26a1e3484",
+      "t": "Wenn du VS Code (OSS) als App aus Chrome installierst, umgehst du dieses Problem. In anderen Browsern musst du für einige Funktionen möglicherweise neue Tastenkürzel festlegen."
+    },
+    "rev:code-server:story:feel.b[3].t[0]": {
+      "h": "d3fee2557d91",
+      "t": "Das stört nicht alle. Eine Person, die den Editor im Browser nutzt, sagt, dass sogar die Tastenkürzel perfekt funktionieren."
+    },
+    "rev:code-server:story:feel.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "rev:code-server:story:feel.credit[1]": {
+      "h": "5ae4de05aa62",
+      "t": "Tastenkürzel reparieren"
+    },
+    "rev:code-server:story:feel.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:code-server:story:feel.credit[3]": {
+      "h": "42d5e90c18ff",
+      "t": "Tastenkürzel funktionieren"
+    },
+    "rev:code-server:story:feel.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:code-server:story:feel.credit[5]": {
+      "h": "8e4e08c32862",
+      "t": "VS Code-Einstellungen wiederverwenden"
+    },
+    "rev:code-server:story:feel.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:code-server:story:own-server.heading": {
+      "h": "e6386f53be8f",
+      "t": "Kann man VS Code (OSS) auf einem eigenen Server betreiben?"
+    },
+    "rev:code-server:story:own-server.b[0].t[0]": {
+      "h": "659e79435793",
+      "t": "**Das passt gut, wenn Sie sich bereits mit der Wartung eines Servers auskennen.** Ihr Code und Ihr Terminal bleiben auf diesem Computer, egal welchen Bildschirm Sie verwenden. Die Entwickler empfehlen, über SSH darauf zuzugreifen oder, wenn Sie ein iPad verwenden möchten, über eine verschlüsselte Webadresse. Für eine schnelle Bearbeitung erspart Ihnen die Webversion von Microsofts VS Code diese Einrichtung. Für ein Terminal und einen Debugger dort benötigen Sie einen Tunnel zu einem Computer, auf dem VS Code läuft."
+    },
+    "rev:code-server:story:own-server.b[1].t[0]": {
+      "h": "41424a50b00c",
+      "t": "Installieren Sie zunächst code-server auf einem Windows-, Mac- oder Linux-Computer, öffnen Sie die Adresse in einem Browser und geben Sie das dafür erstellte Passwort ein. Einige betreiben es auf einem Heimserver oder einem gemieteten Server, andere in einem Container."
+    },
+    "rev:code-server:story:own-server.b[2].img[0].alt": {
+      "h": "ef4b5ae045f0",
+      "t": "code-server-Anmeldebildschirm mit der Aufforderung, das Passwort aus der Konfigurationsdatei einzugeben, und einer Schaltfläche „Submit“"
+    },
+    "rev:code-server:story:own-server.b[3].t[0]": {
+      "h": "1e40bb4c223d",
+      "t": "Es ist nicht für die gemeinsame Nutzung im Team gedacht. Es gibt ein Passwort und keine getrennten Konten, daher braucht jede Person eine eigene Installation."
+    },
+    "rev:code-server:story:own-server.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "rev:code-server:story:own-server.credit[1]": {
+      "h": "57a9c553b110",
+      "t": "Sichere Einrichtung"
+    },
+    "rev:code-server:story:own-server.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:code-server:story:own-server.credit[3]": {
+      "h": "fa6047f1ba74",
+      "t": "Passwörter und gemeinsame Servernutzung"
+    },
+    "rev:code-server:story:own-server.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:code-server:story:own-server.credit[5]": {
+      "h": "fbccda060e95",
+      "t": "Zu Hause"
+    },
+    "rev:code-server:story:own-server.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:code-server:story:own-server.credit[7]": {
+      "h": "b071d710f4bf",
+      "t": "Auf einem gemieteten Server"
+    },
+    "rev:code-server:story:own-server.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:code-server:story:own-server.credit[9]": {
+      "h": "93d63c121b35",
+      "t": "In einem Container"
+    },
+    "rev:code-server:story:own-server.credit[10]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:code-server:story:tablet.heading": {
+      "h": "7d7c7ffe97d6",
+      "t": "Kann man mit VS Code (OSS) auf einem iPad programmieren?"
+    },
+    "rev:code-server:story:tablet.b[0].t[0]": {
+      "h": "f546cb222b1e",
+      "t": "Das geht, aber für längere Sitzungen sollten Sie einen Laptop bereithalten. **Safari kann den Editor pausieren, wenn Sie zu einer anderen App wechseln**, und eine Person gab nach Monaten auf."
+    },
+    "rev:code-server:story:tablet.b[1].t[0]": {
+      "h": "0a288bf4a235",
+      "t": "Bei manchen funktioniert es. Ein Entwickler programmierte während einer langen Busfahrt auf einem 8-Zoll-iPad und verband sich mit einem gemieteten Server."
+    },
+    "rev:code-server:story:tablet.b[2].t[0]": {
+      "h": "80ccae181f40",
+      "t": "Verwenden Sie eine Tastatur und fügen Sie code-server zum Home-Bildschirm hinzu. So haben Sie mehr Platz auf dem Bildschirm und können weitere Tastenkürzel nutzen."
+    },
+    "rev:code-server:story:tablet.b[3].img[0].alt": {
+      "h": "b6601e3eb0e1",
+      "t": "code-server in Tabletbreite mit Datei-Explorer links und geöffneter Datei Express lib/view.js im Editor"
+    },
+    "rev:code-server:story:tablet.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "rev:code-server:story:tablet.credit[1]": {
+      "h": "6ccfb129b811",
+      "t": "VS Code (OSS) auf einem iPad"
+    },
+    "rev:code-server:story:tablet.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:code-server:story:tablet.credit[3]": {
+      "h": "abcd00b5f4f1",
+      "t": "Die Busfahrt"
+    },
+    "rev:code-server:story:tablet.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:code-server:story:tablet.credit[5]": {
+      "h": "f1ef9365fee4",
+      "t": "Das iPad aufgegeben"
+    },
+    "rev:code-server:story:tablet.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:code-server:story:tablet.credit[7]": {
+      "h": "08954c4fa39f",
+      "t": "Tastenkürzel auf einem iPad"
+    },
+    "rev:code-server:story:tablet.credit[8]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:code-server:story:open-files.heading": {
+      "h": "2d90a17401aa",
+      "t": "Kann man alle geöffneten Dateien gleichzeitig sehen?"
+    },
+    "rev:code-server:story:open-files.b[0].t[0]": {
+      "h": "2d3a2eb5f90e",
+      "t": "**Lohnt sich, wenn Sie viele Dateien geöffnet lassen.** Eine Tab-Leiste oben wird schnell zu voll, um die Namen zu lesen. Der Vertical Tabs-Mod verwendet stattdessen eine Liste Ihrer Dateien an der Seite, wo genug Platz für die vollständigen Namen ist. Wenn nur wenige Dateien geöffnet sind, reichen die normalen Tabs aus."
+    },
+    "rev:code-server:story:open-files.b[1].t[0]": {
+      "h": "6bb8b21d9b44",
+      "t": "Wenn Sie das Fenster teilen, ist die Liste nach Seiten gruppiert. So erkennen Sie, wo sich welche Datei befindet. Sie können die Liste auch durchsuchen."
+    },
+    "rev:code-server:qa[0][0]": {
+      "h": "c45358a4da99",
+      "t": "Ist VS Code (OSS) dasselbe wie VS Code?"
+    },
+    "rev:code-server:qa[0][1]": {
+      "h": "5ac00bc61aa4",
+      "t": "**Beide haben denselben Open-Source-Kern.** Microsoft ergänzt VS Code um einen eigenen Katalog, eigene Erweiterungen und eine Lizenz. Die Agent-Native-Version von VS Code (OSS) führt Coders code-server innerhalb von Agent-Native aus."
+    },
+    "rev:code-server:qa[0][2]": {
+      "h": "68a2614d0416",
+      "t": "Die Unterschiede"
+    },
+    "rev:code-server:qa[1][0]": {
+      "h": "94300d0a7cf5",
+      "t": "Ist VS Code (OSS) kostenlos?"
+    },
+    "rev:code-server:qa[1][1]": {
+      "h": "af88468c00d7",
+      "t": "**Ja,** und VS Code ist ebenfalls kostenlos. Die Agent-Native-Version läuft auf Ihrem Computer. Wenn Sie code-server auf einem gemieteten Server hosten, zahlen Sie dem Hosting-Anbieter die Gebühren."
+    },
+    "rev:code-server:qa[1][2]": {
+      "h": "31408e4629bb",
+      "t": "Die Lizenz"
+    },
+    "rev:code-server:qa[2][0]": {
+      "h": "eb6b405fed64",
+      "t": "Läuft es auf einem kleinen oder älteren Computer?"
+    },
+    "rev:code-server:qa[2][1]": {
+      "h": "21a09f4194cd",
+      "t": "**Das hängt vom Projekt ab.** Der Computer, auf dem code-server läuft, benötigt genügend Arbeitsspeicher für den Editor und Ihre Tools. Wenn Sie es auf einem leistungsstärkeren Rechner hosten, können Sie sich mit einem Tablet oder einem älteren Computer verbinden."
+    },
+    "rev:code-server:qa[2][2]": {
+      "h": "2ba4b43ad788",
+      "t": "Systemanforderungen"
+    },
+    "rev:code-server:qa[3][0]": {
+      "h": "0b807ba00464",
+      "t": "Kann ich Claude Code oder Codex darin verwenden?"
+    },
+    "rev:code-server:qa[3][1]": {
+      "h": "603a0e10b6eb",
+      "t": "**Open VSX führt beide Erweiterungen auf.** Wir konnten nicht prüfen, ob sie mit der Version funktionieren, die Get installiert. Testen Sie die Erweiterung, die Sie verwenden möchten, bevor Sie sich darauf verlassen."
+    },
+    "rev:code-server:qa[3][2]": {
+      "h": "394a1ac6f79e",
+      "t": "Claude Code auf Open VSX"
+    },
+    "rev:code-server:qa[4][0]": {
+      "h": "02caa9f32819",
+      "t": "Kann ich code-server auf Windows hosten?"
+    },
+    "rev:code-server:qa[4][1]": {
+      "h": "5cee69039878",
+      "t": "**Ja.** Coder hat im September 2026 Windows-Downloads hinzugefügt. Suchen Sie auf Coders GitHub-Releases-Seite nach dem Windows-Download. Sie können sich von Windows aus auch mit einem Host verbinden, auf dem macOS oder Linux läuft."
+    },
+    "rev:code-server:qa[4][2]": {
+      "h": "effb102ab0db",
+      "t": "Die erste Windows-Version"
+    },
+    "rev:code-server:qa[5][0]": {
+      "h": "de693ef6adaa",
+      "t": "Kann VS Code auch in einem Browser laufen?"
+    },
+    "rev:code-server:qa[5][1]": {
+      "h": "b09cb32c6e9c",
+      "t": "**Ja.** Microsofts kostenloser Web-Editor eignet sich für kleinere Änderungen. Für ein Terminal und einen Debugger können Sie sich über einen Tunnel mit einem Computer verbinden, auf dem VS Code läuft."
+    },
+    "rev:code-server:qa[5][2]": {
+      "h": "091be4ed83ba",
+      "t": "VS Code im Web"
+    },
+    "rev:code-server:rep:fb[0].love": {
+      "h": "967f507781cd",
+      "t": "Nutzer schätzen es, **auf einem Tablet oder im Browser zu programmieren**, während die eigentliche Arbeit auf einem anderen Computer läuft. Einige hosten es selbst."
+    },
+    "rev:code-server:rep:fb[0].miss": {
+      "h": "6cf6a5636809",
+      "t": "**Den vollen Umfang der VS Code-Erweiterungen.** Nutzer auf dem iPad berichten auch von verlorenen Tastenkürzeln oder Verbindungsabbrüchen, wenn sie zwischen Tabs wechseln."
+    },
+    "rev:code-server:rep:fb[0].q[0].text": {
+      "h": "8bcdfe04abc5",
+      "t": "Ich nutze es oft auf meinem Boox-Tablet mit einer Bluetooth-Tastatur, und es funktioniert super."
+    },
+    "rev:code-server:rep:fb[0].q[0].source": {
+      "h": "65a1770de07e",
+      "t": "Hacker News, August 2023"
+    },
+    "rev:code-server:rep:fb[0].q[1].text": {
+      "h": "74e1e14ee97f",
+      "t": "Wenn Sie den Computer in die Cloud auslagern und keine grafikintensiven Aufgaben erledigen müssen, können Sie im Alltag ganz einfach ein leistungsschwaches Tablet verwenden."
+    },
+    "rev:code-server:rep:fb[0].q[1].source": {
+      "h": "a4d76d13e029",
+      "t": "Hacker News, August 2024"
+    },
+    "rev:code-server:rep:fb[0].q[2].text": {
+      "h": "30787c34c8c4",
+      "t": "iOS Safari hält Tabs im Hintergrund sehr aggressiv an."
+    },
+    "rev:code-server:rep:fb[0].q[2].source": {
+      "h": "bf0c4d114e7a",
+      "t": "Hacker News, Juni 2023"
+    },
+    "rev:code-server:rep:fb[1].love": {
+      "h": "7ce42f9606f4",
+      "t": "Nutzer mögen, **wie schnell sie Unterstützung für eine weitere Sprache hinzufügen können** und ein Projekt per SSH auf einem Server öffnen können."
+    },
+    "rev:code-server:rep:fb[1].miss": {
+      "h": "9fb4caf8a4f8",
+      "t": "**Ein Editor, der reaktionsschnell bleibt.** Ein Entwickler wechselt manchmal für ein paar Tage zu Sublime Text, wenn VS Code den Computer ausbremst."
+    },
+    "rev:code-server:rep:fb[1].q[0].text": {
+      "h": "f47b8eaf31c9",
+      "t": "VSCode über SSH ist ehrlich gesagt ziemlich genial. Ich nutze es ständig mit meinem Server."
+    },
+    "rev:code-server:rep:fb[1].q[0].source": {
+      "h": "2c058b693e88",
+      "t": "Hacker News, Dezember 2025"
+    },
+    "rev:code-server:rep:fb[1].q[1].text": {
+      "h": "b1bbafe1efe6",
+      "t": "Ich konnte sofort mit den meisten Sprachen loslegen, indem ich eine Erweiterung installierte"
+    },
+    "rev:code-server:rep:fb[1].q[1].source": {
+      "h": "9fcfda51ebac",
+      "t": "Hacker News, April 2024"
+    },
+    "rev:code-server:rep:fb[1].q[2].text": {
+      "h": "2ec9f19fc437",
+      "t": "… manchmal bringt es mein System so sehr ins Stocken, dass ich verrückt werde."
+    },
+    "rev:code-server:rep:fb[1].q[2].source": {
+      "h": "9fcfda51ebac",
+      "t": "Hacker News, April 2024"
+    },
+    "rev:code-server:note:vscode-extensions": {
+      "h": "b34a0b72c039",
+      "t": "VS Code (OSS) verwendet Open VSX. Wir haben dort 36 der 50 meistinstallierten VS Code-Erweiterungen gefunden."
+    },
+    "rev:code-server:note:panels": {
+      "h": "44145d36deaf",
+      "t": "VS Code-Erweiterungen können Bereiche hinzufügen, etwa einen Datenbank-Browser oder eine Live-Vorschau."
+    },
+    "rev:code-server:note:notebooks": {
+      "h": "36383416d55b",
+      "t": "VS Code öffnet Jupyter-Notebooks mit einer kostenlosen Erweiterung. Open VSX führt Jupyter auf, aber wir konnten nicht überprüfen, ob es in VS Code (OSS) funktioniert."
+    },
+    "rev:code-server:note:merge": {
+      "h": "a0c84715eef5",
+      "t": "VS Code kann die beiden Versionen oberhalb des Ergebnisses anzeigen, wenn mehrere Personen dieselben Zeilen ändern."
+    },
+    "rev:code-server:note:browser": {
+      "h": "295405f3bfed",
+      "t": "Sie können code-server selbst hosten, um VS Code (OSS) im Browser zu nutzen. Für den vollen Zugriff auf VS Code im Browser richten Sie einen Tunnel zu einem Computer ein, der eingeschaltet bleibt."
+    },
+    "rev:code-server:note:multi-file": {
+      "h": "0802f762b7be",
+      "t": "In VS Code können Sie mehrere geänderte Dateien gemeinsam bearbeiten. Dateien direkt in den Suchergebnissen können Sie nicht bearbeiten."
+    },
+    "rev:code-server:note:web-requests": {
+      "h": "888f20f52732",
+      "t": "Für VS Code gibt es die kostenlose Erweiterung httpYac. Open VSX führt sie ebenfalls auf, aber wir konnten nicht überprüfen, ob sie in VS Code (OSS) funktioniert."
+    },
+    "rev:code-server:note:collab": {
+      "h": "2c8e29d3e276",
+      "t": "Wir konnten die Live-Zusammenarbeit in VS Code nicht überprüfen. VS Code (OSS) unterstützt CodeTogether (dokumentiert), mit kostenlosen Sitzungen von bis zu einer Stunde."
+    },
+    "rev:code-server:note:containers": {
+      "h": "36280e9dee17",
+      "t": "VS Code kann ein Projekt in einem Container öffnen. Open VSX führte Microsofts Erweiterung dafür nicht auf. Richten Sie den Container bei VS Code (OSS) zuerst ein und starten Sie code-server darin."
+    },
+    "rev:code-server:note:tests": {
+      "h": "3e69cb329e10",
+      "t": "VS Code zeigt Tests und ihre Ergebnisse in einer Seitenleiste an. Wir konnten nicht bestätigen, dass die Agent-Native-Version von VS Code (OSS) Tests ausführen und debuggen kann."
+    },
+    "rev:code-server:note:shortcuts": {
+      "h": "dc492139ace3",
+      "t": "In beiden Editoren können Sie Tastenkombinationen ändern. Wenn Sie code-server selbst hosten, behält Ihr Browser möglicherweise einige Tastenkombinationen für sich. Wenn Sie die Anwendung in Chrome als Web-App installieren, stehen sie wieder zur Verfügung."
+    },
+    "rev:code-server:note:extensions": {
+      "h": "b55e6693b7e6",
+      "t": "VS Code verwendet Microsofts größeren Katalog. VS Code (OSS) verwendet Open VSX."
+    },
+    "rev:code-server:note:terminal": {
+      "h": "fcc12cf4080d",
+      "t": "Beide haben ein Terminal. In VS Code (OSS) werden Befehle auf dem Computer ausgeführt, auf dem der Editor gehostet wird."
+    },
+    "rev:code-server:note:git": {
+      "h": "77ec6659c242",
+      "t": "In beiden Editoren können Sie Änderungen überprüfen und committen."
+    },
+    "rev:code-server:note:compare": {
+      "h": "1c53efdb8163",
+      "t": "Wählen Sie in VS Code zwei Dateien aus, um die Unterschiede zu sehen."
+    },
+    "rev:code-server:note:refactoring": {
+      "h": "fabc50bfa280",
+      "t": "VS Code kann ein Symbol im gesamten Projekt umbenennen oder einen Codeblock in eine Funktion umwandeln. Die Möglichkeiten hängen von der Sprache ab."
+    },
+    "rev:code-server:note:debugging": {
+      "h": "686339a9643b",
+      "t": "In VS Code können Sie Haltepunkte setzen. Open VSX führt den Python-Debugger auf, aber wir konnten das Debuggen in VS Code (OSS) nicht überprüfen."
+    },
+    "rev:code-server:note:ai": {
+      "h": "636e1dcdebf3",
+      "t": "Microsofts VS Code enthält Copilot. Wir konnten nicht bestätigen, ob die Agent-Native-Version von VS Code (OSS) Copilot enthält."
+    },
+    "rev:code-server:note:predictions": {
+      "h": "325340cbf945",
+      "t": "In Microsofts VS Code schlägt Copilot Ihre nächste Änderung vor."
+    },
+    "rev:code-server:note:review-ai": {
+      "h": "8eaa71d867c7",
+      "t": "In VS Code können Sie eine Änderung eines Agents übernehmen und den Rest verwerfen."
+    },
+    "rev:code-server:note:agents": {
+      "h": "c90266c2aba1",
+      "t": "VS Code unterstützt Claude Code und Codex. Open VSX führt beide Erweiterungen auf, aber wir konnten sie in VS Code (OSS) nicht überprüfen."
+    },
+    "rev:code-server:note:parallel": {
+      "h": "d0c164256ab2",
+      "t": "VS Code kann mehrere Agents gleichzeitig ausführen."
+    },
+    "rev:code-server:note:models": {
+      "h": "47e297618ecc",
+      "t": "In VS Code können Sie zwischen Modellen wechseln. Für Vorschläge in VS Code (OSS) unterstützt die kostenlose Erweiterung Twinny Mistral, DeepSeek und OpenRouter. Anbieter können die Nutzung berechnen."
+    },
+    "rev:code-server:note:local-models": {
+      "h": "061e29702cd6",
+      "t": "Beide Editoren können ein Modell verwenden, das über ein Tool wie Ollama läuft. In VS Code (OSS) verbindet sich die kostenlose Erweiterung Cline mit dem Modell auf dem Computer, auf dem der Editor gehostet wird."
+    },
+    "rev:code-server:note:ai-off": {
+      "h": "0ba846ba0a0c",
+      "t": "In VS Code können Sie die integrierten KI-Tools mit einer Einstellung ausblenden."
+    },
+    "rev:code-server:note:remote": {
+      "h": "eff71338a906",
+      "t": "VS Code kann ein Projekt über SSH öffnen. Für die Remote-Arbeit mit VS Code (OSS) hosten Sie code-server auf dem entfernten Computer und verbinden sich über einen Browser."
+    },
+    "rev:code-server:note:ports": {
+      "h": "70fe2b8b1cc3",
+      "t": "In beiden Editoren können Sie eine Website öffnen, die auf einem anderen Computer läuft."
+    },
+    "rev:code-server:note:vim": {
+      "h": "5d7b60edf706",
+      "t": "Für VS Code gibt es eine kostenlose Vim-Erweiterung. Open VSX führt Vim auf, aber wir konnten nicht überprüfen, ob es in VS Code (OSS) funktioniert."
+    },
+    "hl:code-server[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "Wenn Sie den Computer in die Cloud auslagern und keine grafikintensiven Aufgaben erledigen müssen, können Sie im Alltag ganz einfach ein leistungsschwaches Tablet verwenden."
+    },
+    "hl:code-server[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:code-server[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "Ich nutze es oft auf meinem Boox-Tablet mit einer Bluetooth-Tastatur und es funktioniert hervorragend."
+    },
+    "hl:code-server[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[2].text": {
+      "h": "5358fe361f64",
+      "t": "…es ist praktisch genau dieselbe Erfahrung, egal von wo aus ich mich verbinde."
+    },
+    "hl:code-server[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:code-server[3].text": {
+      "h": "e8821cd1cc16",
+      "t": "Leider hatte ich mit code-server, vscodium und ähnlichen Programmen zu viele Probleme mit proprietären Erweiterungen. Mein eigentlicher Entwicklungscomputer steht in der Cloud, deshalb bin ich auf die Remote Dev-Erweiterung angewiesen."
+    },
+    "hl:code-server[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[4].text": {
+      "h": "ad1c001b96d5",
+      "t": "Wenn Sie also vom Editor zur Webseite wechseln, wird Ihr Editor oft angehalten. Beim Zurückwechseln muss er dann neu geladen werden, und die SSH-Verbindung, der Debugger oder andere laufende Prozesse gehen verloren."
+    },
+    "hl:code-server[4].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[5].text": {
+      "h": "04214d8b0bad",
+      "t": "Wenn man code-server in iPad Safari verwendet, funktionieren Cmd+N und ähnliche Tastenkombinationen nicht. Außerdem geht sehr wertvoller Platz auf dem Bildschirm für die Safari-Oberfläche verloren."
+    },
+    "hl:code-server[5].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "gr:reviews/code-server:VS Code (OSS):Features.s": {
+      "h": "585f6e7e2cf3",
+      "t": "Wir konnten nicht bestätigen, ob die über Get installierte Version Copilot enthält oder Notebooks, Debugging und Tests unterstützt."
+    },
+    "gr:reviews/code-server:VS Code (OSS):Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "Noch nicht testbar"
+    },
+    "gr:reviews/code-server:VS Code (OSS):Overall.s": {
+      "h": "60e1b15656e9",
+      "t": "Wir konnten seine Funktionen nicht bewerten und berechnen keine Gesamtbewertung allein anhand der Entwicklung."
+    },
+    "gr:reviews/code-server:VS Code (OSS):Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "Noch nicht testbar"
+    },
+    "gr:reviews/code-server:VS Code (OSS):Compatibility.s": {
+      "h": "4d699732a393",
+      "t": "Wir haben VSCodium getestet, aber die hier verfügbare Version von VS Code (OSS) verwendet code-server. Wir haben nicht überprüft, ob sich dieselben Änderungen in diesem Build durchführen lassen."
+    },
+    "gr:reviews/code-server:VS Code (OSS):Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/code-server:Visual Studio Code:Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "Diese Editoren arbeiten direkt mit Ihren Quelldateien. Wir haben nicht bewertet, wie gut Projekte und Einstellungen übernommen werden. Die Unterstützung für Erweiterungen fließt in die Bewertung der Funktionen ein."
+    },
+    "gr:reviews/code-server:Visual Studio Code:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
+    }
+  }
+}

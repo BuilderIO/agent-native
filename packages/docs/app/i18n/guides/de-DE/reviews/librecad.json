@@ -1,0 +1,436 @@
+{
+  "units": {
+    "rev:librecad:title": {
+      "h": "cf437c371492",
+      "t": "LibreCAD im Test: Kann es AutoCAD ersetzen?"
+    },
+    "rev:librecad:desc": {
+      "h": "f69efa9c2117",
+      "t": "LibreCAD erstellt 2D-Pläne und Bauteile, die Sie als DXF austauschen und als maßstabsgetreues PDF-Blatt drucken können. Erfahren Sie, wie gut Blätter, Einheiten und Texte beim Hin- und Herwechseln erhalten bleiben."
+    },
+    "rev:librecad:edition": {
+      "h": "7ef990e10587",
+      "t": "Getestet im Dezember 2026 · LibreCAD 2.2.1.6 unter Linux (Debian 13.7)"
+    },
+    "rev:librecad:v.intro": {
+      "h": "dc356a2c6a90",
+      "t": "**Legen Sie zuerst das Ausgabeformat fest.** Wenn der Empfänger Layouts in AutoCAD bearbeiten muss, tauschen Sie zunächst eine Zeichnung aus und prüfen Sie das Ergebnis gemeinsam, bevor Sie den Rest übertragen."
+    },
+    "rev:librecad:v.good[0]": {
+      "h": "1d68cf3d45b4",
+      "t": "**Sie können nur das drucken, was wichtig ist.** Blenden Sie die Möbel aus, während Sie an den Wänden arbeiten, oder nehmen Sie eine ganze Ebene vom Druck aus. Schalten Sie sie wieder ein, und alles ist wieder da."
+    },
+    "rev:librecad:v.good[1]": {
+      "h": "db5d3e31ce8f",
+      "t": "**Halten Sie wiederkehrende Symbole einheitlich.** Kopien desselben Blocks werden gemeinsam aktualisiert, auch nachdem Sie die Zeichnung geschlossen und erneut geöffnet haben."
+    },
+    "rev:librecad:v.good[2]": {
+      "h": "6388893324b8",
+      "t": "**Drucken Sie einen Plan maßstabsgetreu.** Bei einer Zeichnung in Millimetern entsprach eine bekannte Strecke im 1:50-PDF bis auf den nächsten Millimeter der erwarteten Länge."
+    },
+    "rev:librecad:v.bad[0]": {
+      "h": "1edfd86706f3",
+      "t": "**Besorgen Sie sich vor dem Start eine DXF-Datei und prüfen Sie, was zurückkommt.** Keine der fünf DWG-Dateien, die wir ausprobiert haben, ließ sich öffnen. LibreCAD speichert Ihre Änderungen als DXF, aber keine der 20 öffentlichen Zeichnungen, die wir ausprobiert haben, bestand den Hin- und Rücktest mit AutoCAD, obwohl 12 in beiden Apps richtig aussahen."
+    },
+    "rev:librecad:v.bad[1]": {
+      "h": "c8c512087f33",
+      "t": "**Bewahren Sie Ihre ursprünglichen Blätter auf.** Ein Plan blieb nach dem Speichern in LibreCAD erhalten, aber ein leeres Layout ersetzte beide benannten Blätter."
+    },
+    "rev:librecad:v.bad[2]": {
+      "h": "983603229ee1",
+      "t": "**Prüfen Sie die Teilenummern sorgfältig.** LibreCAD zeigte „Arial“ innerhalb der Beschriftungen auf einem Schneideplan an. Auf einer separaten Elektrozeichnung wurden kyrillische Buchstaben auf unserem System als Rauten dargestellt."
+    },
+    "rev:librecad:choice": {
+      "h": "6313f0e3ea08",
+      "t": "Eine kostenlose Open-Source-Alternative zu AutoCAD für 2D-Pläne und Bauteile"
+    },
+    "rev:librecad:reason": {
+      "h": "ae7285ed5d72",
+      "t": "LibreCAD eignet sich für 2D-Arbeiten, die Sie auf einem Blatt fertigstellen können. Sie können nach Maßangaben zeichnen und ein maßstabsgetreues PDF senden. Wenn ein Kunde jedoch eine bearbeitbare AutoCAD-Zeichnung erwartet, müssen Sie möglicherweise den Dateiaustausch anders organisieren."
+    },
+    "rev:librecad:win.alt": {
+      "h": "96644ed64e72",
+      "t": "Ein dreizimmeriges Haus mit beschrifteten Räumen und Carport in LibreCAD, mit hervorgehobener Verglasung im Ebenenbaum"
+    },
+    "rev:librecad:slides[0].alt": {
+      "h": "96644ed64e72",
+      "t": "Ein dreizimmeriges Haus mit beschrifteten Räumen und Carport in LibreCAD, mit hervorgehobener Verglasung im Ebenenbaum"
+    },
+    "rev:librecad:slides[0].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "Mitwirkende an floorplan-suite"
+    },
+    "rev:librecad:slides[1].alt": {
+      "h": "bec412a1564f",
+      "t": "LibreCAD zeigt den möblierten Grundriss des River House in Grün und Cyan neben dem Ebenenbaum"
+    },
+    "rev:librecad:headline": {
+      "h": "647660b42609",
+      "t": "Kann ich weiterhin mit der Tastatur zeichnen?"
+    },
+    "rev:librecad:body": {
+      "h": "f7496c90a6f3",
+      "t": "**Wenn Sie in AutoCAD nach Maßen zeichnen, wird Ihnen die Tastatur vertraut vorkommen.** Mit @ können Sie einen Punkt relativ zum letzten eingeben und Maße an Endpunkten einrasten lassen.\n\nEinige Tastenkürzel haben eine andere Bedeutung. Die Eingabe von „tr“ startet in LibreCAD ein Kreiswerkzeug. Verwenden Sie „tm“ für Trim."
+    },
+    "rev:librecad:result": {
+      "h": "a0cdb4a0dde9",
+      "t": "Bei einer Zeichnung mit vielen Ebenen bündelt der Ebenenbaum nützliche Steuerelemente. Sie können die Möbel über das Augensymbol ausblenden oder einen Bereich sperren, um auszuwählen, was darunter liegt."
+    },
+    "rev:librecad:snag": {
+      "h": "ef09c4424baa",
+      "t": "Rasten Sie vor dem Hinzufügen eines Maßes an beiden Endpunkten ein. Nach Augenmaß erhielten wir 111 für einen Abschnitt, der mit ausgewählten Endpunkten 110 maß."
+    },
+    "rev:librecad:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:librecad:tradeoff": {
+      "h": "a7570e13d394",
+      "t": "**LibreCAD funktionierte am besten, wenn wir die Arbeit auf einem Blatt fertigstellen konnten.** Wir bearbeiteten Blöcke, ließen Maße an Endpunkten einrasten und füllten Ringe, ohne ihre Aussparungen zu verdecken. In unseren gespeicherten Kopien gingen Papierlayouts verloren, und LibreCAD hat kein Werkzeug, um mehrere maßstabsgetreue Ansichten auf einem Blatt zu platzieren. Viele der fehlenden Funktionen sind AutoCAD-Werkzeuge für 3D-Arbeiten, verknüpfte Dateien und Projekte mit vielen Blättern. Bei einem Grundriss oder einem flachen Bauteil sollten Sie sich zuerst Ebenen, Blöcke, Fangfunktionen und DXF ansehen."
+    },
+    "rev:librecad:takeaway": {
+      "h": "2b9ce087b57c",
+      "t": "**Wir würden LibreCAD verwenden, um einen DXF-Grundriss zu markieren oder ein Bauteil für ein einzelnes Blatt zu zeichnen.** Sie können mit Koordinaten arbeiten, Symbole einheitlich halten und ein bekanntes Maß im exportierten PDF prüfen. Die Bewertung der Funktionen fällt niedrig aus, weil wir LibreCAD mit den professionellen Werkzeugen von AutoCAD vergleichen, darunter 3D-Modellierung und Plansatzverwaltung. Wenn Sie nur einfache 2D-Zeichnungen benötigen, kommen Sie ohne viele davon aus.\n\n**Wir würden AutoCAD behalten, wenn der Vertrag DWG oder mehrere bearbeitbare Layouts verlangt.** Ein lesbarer Plan verrät nicht, was mit den Blättern passiert ist. Bewahren Sie die Originale auf, bis der Empfänger die Kopie geprüft hat."
+    },
+    "rev:librecad:feedback": {
+      "h": "b8141015d212",
+      "t": "Wir haben LibreCAD 2.2.1.6 unter Linux getestet. Ein Skript bereitete unsere eigenen Ausgangszeichnungen vor. Für die Änderungen verwendeten wir die Zeichenwerkzeuge, darunter Fangfunktionen, Ebenen, Blöcke, Schraffuren und kreisförmige Kopien. Informationen zu AutoCAD-Funktionen stammen aus der Dokumentation von Autodesk. Weitere Details stammen aus der Dokumentation und dem öffentlichen Quellcode von LibreCAD.\n\nIn unserer ersten Gruppe von 20 Zeichnungen fügten wir jeder DXF-Datei, die sich öffnen ließ, eine Ebene hinzu. Anschließend ergänzten wir in einer frischen Kopie jeder Datei eine Notiz. Alle 18 lesbaren DXF-Dateien behielten die Notiz. Bei vier gab es Probleme mit Beschriftungen oder Layouts. Sechs weitere Dateien enthielten das dreizimmerige Haus. Alle fünf DWG-Dateien, die wir ausprobierten, ließen sich nicht öffnen. Wir probierten jede mindestens zweimal. Wir prüften die erneut geöffneten Zeichnungen in LibreCAD und verwendeten Skripte, um Notizen, Objekte und Layouts zu kontrollieren.\n\nFür die Kompatibilitätsprüfung verwendeten wir 20 öffentliche Zeichnungen. Eine Zeichnung musste in LibreCAD und anschließend erneut in AutoCAD richtig aussehen. Wir zählten nur Kopien, die unsere Änderung ohne weitere Änderungen beibehielten. Nicht verwendete Einträge, die eine App hinzufügt oder entfernt, etwa eine leere Ebene oder ein zusätzlicher Linientyp, zählen als Änderung. LibreCAD fügte allen 18 gespeicherten Kopien nicht verwendete Linientypen hinzu und konnte die beiden DWG-Dateien nicht öffnen. Daher bestand keine der 20 Zeichnungen den Test. AutoCAD konnte eine von LibreCAD gespeicherte Kopie nicht öffnen. Bei 12 Zeichnungen sah die Zeichnung selbst in beiden Apps richtig aus. LibreCAD änderte außerdem bei drei dieser 12 die Einheiten und verlor bei vier der 18 Kopien die Registerkarten der Seiten. In der ersten Ansicht von zwei weiteren Zeichnungen war nur eine Ecke zu sehen, daher konnten wir ihr Aussehen nicht beurteilen. AutoCAD ist die Referenz für sein eigenes Format, daher haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl.\n\nFür die Prüfung des Maßstabs 1:50 maß ein Skript eine Strecke von 13.5 m im A3-PDF mit 270.065 mm, erwartet wurden 270 mm.\n\nDie Bewertung der Funktionen vergleicht LibreCAD mit den professionellen Werkzeugen von AutoCAD und gewichtet jede Zeile gleich. Sie bewertet nicht, wie gut LibreCAD mit einer einfachen 2D-Zeichnung umgeht. Die hier zitierten Kommentare stammen von Hacker News. Zuletzt aktualisiert im Dezember 2026."
+    },
+    "rev:librecad:compat.heading": {
+      "h": "f1e9c9a94ca1",
+      "t": "AutoCAD-Zeichnungen öffnen und zurückgeben"
+    },
+    "rev:librecad:compat.body": {
+      "h": "46b667cfc66c",
+      "t": "**Prüfen Sie die zurückgegebene Kopie anhand des PDFs:** Blattnamen, Einheiten, Maße und Text. LibreCAD warnte uns vor der unvollständigen DWG-Unterstützung."
+    },
+    "rev:librecad:compat.evidence": {
+      "h": "51d83cbdef06",
+      "t": "LibreCADs Hinweise zum Austausch von Zeichnungen"
+    },
+    "rev:librecad:compat.table.rowLabel": {
+      "h": "532eaabd9574",
+      "t": "Test"
+    },
+    "rev:librecad:compat.table.takeaway": {
+      "h": "11c43ae1f8a1",
+      "t": "Bitten Sie um eine DXF-Datei, senden Sie mit Ihren Änderungen ein Referenz-PDF und lassen Sie den Empfänger vor der Projektfreigabe eine zurückgesendete Kopie prüfen."
+    },
+    "rev:librecad:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:librecad:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "rev:librecad:compat.table.row[0].c[0]": {
+      "h": "da60322eafde",
+      "t": "0 von 5 geöffnet"
+    },
+    "rev:librecad:compat.table.row[0].c[1]": {
+      "h": "640361804af1",
+      "t": "Bitten Sie auch bei älteren Zeichnungen um DXF. Wir haben jede der fünf DWG-Dateien mindestens zweimal ausprobiert. Keine ließ sich öffnen, auch die beiden R14-Dateien nicht."
+    },
+    "rev:librecad:compat.table.row[1].c[0]": {
+      "h": "734233f14d7d",
+      "t": "0 von 20 exakte Kopien"
+    },
+    "rev:librecad:compat.table.row[1].c[1]": {
+      "h": "2ff928d4df88",
+      "t": "LibreCAD öffnete 18 von 20 öffentlichen Zeichnungen. Die übrigen beiden waren DWG-Dateien. Bei 12 sah die Zeichnung in LibreCAD und AutoCAD richtig aus, aber keine Kopie enthielt ausschließlich unsere Änderung. LibreCAD fügte jeder Kopie nicht verwendete Linientypen hinzu, änderte bei drei dieser 12 die Einheiten und verlor bei vier Kopien die Registerkarten der Seiten. AutoCAD konnte eine Kopie nicht öffnen."
+    },
+    "rev:librecad:compat.table.row[2].c[0]": {
+      "h": "1a838798cc2c",
+      "t": "Blätter können verloren gehen"
+    },
+    "rev:librecad:compat.table.row[2].c[1]": {
+      "h": "d9aeb1c42e03",
+      "t": "Speichern Sie von jedem Blatt ein PDF. Das Haus war noch da, als wir unsere Zeichnung erneut öffneten, aber ein leeres Layout hatte beide benannten Blätter ersetzt."
+    },
+    "rev:librecad:story:repeated-symbols.heading": {
+      "h": "0c0c68b21a88",
+      "t": "Kann ich alle Kopien eines Symbols auf einmal ändern?"
+    },
+    "rev:librecad:story:repeated-symbols.body": {
+      "h": "8d3c06d184a2",
+      "t": "**Ja, sofern die Kopien denselben Block verwenden.** So lässt sich ein Symbol im ganzen Plan einfach überarbeiten. Im Handbuch von LibreCAD steht, dass jeder über den Bibliotheksbrowser eingefügte Block unabhängig ist. Platzieren Sie weitere Kopien über die Blockliste, damit sie verknüpft bleiben."
+    },
+    "rev:librecad:story:repeated-symbols.img[0].alt": {
+      "h": "c798c622822f",
+      "t": "Der Bibliotheksbrowser in LibreCAD neben einem Plan mit drei runden Pflanzsymbolen am rechten Rand"
+    },
+    "rev:librecad:story:repeated-symbols.credit[0]": {
+      "h": "3268969f4808",
+      "t": "LibreCADs Anleitung zu verknüpften Blöcken"
+    },
+    "rev:librecad:story:stretch-dimensions.heading": {
+      "h": "d6816fbc92d1",
+      "t": "Passen sich Maße an Änderungen an?"
+    },
+    "rev:librecad:story:stretch-dimensions.body": {
+      "h": "3c858c781407",
+      "t": "**Prüfen Sie Form und Maß getrennt.** Beziehen Sie beim Strecken eines Bauteils auch die Maßpunkte ein. Selbst wenn das neue Maß angezeigt wird, können zuvor rechtwinklige Kanten schräg werden. Wir konnten nicht bestätigen, dass sich Maße automatisch an Änderungen anpassen."
+    },
+    "rev:librecad:story:stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "Der Abschnitt rechts in LibreCAD hat eine aufrechte Stufe und das Maß 37"
+    },
+    "rev:librecad:story:stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "Der Abschnitt in LibreCAD zeigt jetzt 47; die Schultern sind schräg, wo die Stufe zuvor rechtwinklig war"
+    },
+    "rev:librecad:story:print-a-plan.heading": {
+      "h": "9f30865cd7eb",
+      "t": "Kann ich einen Grundriss maßstabsgetreu exportieren?"
+    },
+    "rev:librecad:story:print-a-plan.body": {
+      "h": "b1690830e2d5",
+      "t": "**Ja, für ein einzelnes Blatt.** Der Maßstab im exportierten PDF war korrekt, sobald die Zeichnungseinheiten stimmten. Eine Verwechslung von Metern und Millimetern kann in der Vorschau trotzdem überzeugend aussehen. Drucken Sie für eine Papierkopie in Originalgröße und prüfen Sie eine bekannte Länge mit einem Lineal. Wir haben nur das PDF geprüft."
+    },
+    "rev:librecad:story:print-a-plan.img[0].alt": {
+      "h": "b990baea857f",
+      "t": "Die Schwarz-Weiß-Vorschau von LibreCAD zeigt den möblierten Plan des River House auf einem Blatt"
+    },
+    "rev:librecad:story:print-a-plan.img[1].alt": {
+      "h": "71b8f7f105be",
+      "t": "LibreCAD zeigt die Zeichnung des River House ohne Möbel, nachdem das Beispiel mit zwei Blättern gespeichert wurde"
+    },
+    "rev:librecad:story:part-labels.heading": {
+      "h": "878d0be1272e",
+      "t": "Sind die Beschriftungen noch verständlich?"
+    },
+    "rev:librecad:story:part-labels.body": {
+      "h": "d4fe648728de",
+      "t": "**Prüfen Sie Beschriftungen sorgfältig, bevor Sie eine Zeichnung an eine Werkstatt senden.** Auf einem Schneideplan erschienen Schrifthinweise als zusätzlicher Text, und einige kyrillische Beschriftungen wurden auf unserem System als Rauten dargestellt. Bitten Sie um ein Referenz-PDF, damit Sie ein Darstellungsproblem von einer falschen Teilenummer unterscheiden können."
+    },
+    "rev:librecad:story:part-labels.img[0].alt": {
+      "h": "d47b4c71d6a2",
+      "t": "LibreCAD zeigt Arial neben den Teilecodes auf einer Reihe schmaler blauer Platten"
+    },
+    "rev:librecad:story:part-labels.credit[0]": {
+      "h": "586b536772cc",
+      "t": "wikihouseproject"
+    },
+    "rev:librecad:story:part-labels.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:librecad:story:part-labels.credit[2]": {
+      "h": "5975213b61b0",
+      "t": "CC BY-SA 3.0"
+    },
+    "rev:librecad:qa[0][0]": {
+      "h": "365155926f99",
+      "t": "Mit welchen DWG-Versionen hatte LibreCAD Probleme?"
+    },
+    "rev:librecad:qa[0][1]": {
+      "h": "0dfd44d0e23f",
+      "t": "**R14, 2007, 2013 und 2018.** Wir probierten zwei R14-Zeichnungen und jeweils eine aus den anderen Versionen aus. LibreCAD bezeichnet seine DWG-Unterstützung als grundlegend. Bitten Sie vor dem Start um eine DXF-Kopie."
+    },
+    "rev:librecad:qa[0][2]": {
+      "h": "ef32298e7428",
+      "t": "LibreCADs FAQ zur DWG-Unterstützung"
+    },
+    "rev:librecad:qa[1][0]": {
+      "h": "67916937e726",
+      "t": "Kann ich einen beschrifteten Plan als SVG senden?"
+    },
+    "rev:librecad:qa[1][1]": {
+      "h": "1023d1a0f7ea",
+      "t": "**Verwenden Sie PDF, wenn die Beschriftungen wichtig sind.** Beim Betrachten gingen in unseren CAM/plain-SVG-Exporten Raumnamen, Maße und der Titel verloren. Ein Skript fand Geometrie, aber keine Textelemente. In der PNG-Datei blieben die Beschriftungen erhalten."
+    },
+    "rev:librecad:qa[1][2]": {
+      "h": "7f520ddfd338",
+      "t": "So bereiten Sie in LibreCAD ein Blatt für den Druck vor"
+    },
+    "rev:librecad:qa[2][0]": {
+      "h": "232d4526cf6f",
+      "t": "Wie halte ich das Loch frei, wenn ich einen Ring schraffiere?"
+    },
+    "rev:librecad:qa[2][1]": {
+      "h": "12118a285af1",
+      "t": "**Wählen Sie beide Kreise aus, bevor Sie die Schraffur starten.** Die Öffnungen blieben bei beiden Füllarten, die wir ausprobiert haben, frei, sowohl bei einer Volltonfarbe als auch bei einem diagonalen Muster."
+    },
+    "rev:librecad:qa[2][2]": {
+      "h": "764ac5975d34",
+      "t": "Zeichenwerkzeuge in LibreCAD"
+    },
+    "rev:librecad:qa[3][0]": {
+      "h": "adee79847ff1",
+      "t": "Kann ich nicht gespeicherte Änderungen in LibreCAD wiederherstellen?"
+    },
+    "rev:librecad:qa[3][1]": {
+      "h": "bfbdba3b0422",
+      "t": "**Wenn LibreCAD unerwartet geschlossen wird, suchen Sie neben der Originaldatei nach einer Datei, deren Name mit # beginnt.** Öffnen Sie diese automatisch gespeicherte Datei und speichern Sie eine neue Kopie. So konnten wir unseren letzten Kreis wiederherstellen, nachdem wir das Schließen der App erzwungen hatten."
+    },
+    "rev:librecad:qa[3][2]": {
+      "h": "88685ae92e90",
+      "t": "So benennt LibreCAD automatisch gespeicherte Dateien"
+    },
+    "rev:librecad:qa[4][0]": {
+      "h": "1bc9c269bf15",
+      "t": "Was ist, wenn der richtige Text in der Datei steht, ich aber Rauten sehe?"
+    },
+    "rev:librecad:qa[4][1]": {
+      "h": "6b7780d46981",
+      "t": "**Prüfen Sie die auf Ihrem Gerät verfügbaren Schriftarten, bevor Sie die Beschriftungen erneut eingeben.** In unserem elektrischen Schaltplan wurden kyrillische Buchstaben durch Rauten ersetzt, aber ein Skript fand die ursprünglichen Zeichenfolgen unverändert vor. Die Ursache konnten wir nicht feststellen."
+    },
+    "rev:librecad:qa[4][2]": {
+      "h": "35207cdba655",
+      "t": "In LibreCAD enthaltene Schriftarten"
+    },
+    "rev:librecad:rep:fb[0].love": {
+      "h": "3813888f4ad1",
+      "t": "Ein AutoCAD-Nutzer schätzt besonders **das Zeichnen über die Tastatur**."
+    },
+    "rev:librecad:rep:fb[0].miss": {
+      "h": "31cdc1e6854b",
+      "t": "Eine andere Person fühlte sich nach zwei Tagen mit Tutorials überfordert."
+    },
+    "rev:librecad:rep:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "Ich persönlich liebe die Integration von Tastatur und Befehlszeile in AutoCAD. Sie sorgt für einen effizienten und „haptischen“ Arbeitsablauf"
+    },
+    "rev:librecad:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:librecad:rep:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "Ich habe versucht, die Grundlagen von AutoCAD zu lernen, aber nach 2 Tagen mit Tutorials fühlte ich mich immer noch überfordert."
+    },
+    "rev:librecad:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:librecad:rep:fb[1].love": {
+      "h": "0fbf03af1de5",
+      "t": "Nutzer berichten, dass sie **Hauspläne zeichnen** und einem heruntergeladenen Plan ohne Konto Maße hinzufügen."
+    },
+    "rev:librecad:rep:fb[1].miss": {
+      "h": "1911a4efa084",
+      "t": "Ein Nutzer konnte die DWG-Datei eines Architekten nicht öffnen. Ein anderer wünschte sich **bessere Werkzeuge für Blöcke und Text**."
+    },
+    "rev:librecad:rep:fb[1].q[0].text": {
+      "h": "44f15dd0b33c",
+      "t": "Kein Konto, kein Hintergrunddienst, völlig kostenlos."
+    },
+    "rev:librecad:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:librecad:rep:fb[1].q[1].text": {
+      "h": "16c5d151b662",
+      "t": "Außerdem eignet sich librecad hervorragend für 2D-Arbeiten, Hauspläne, projizierte Profilansichten und Ähnliches."
+    },
+    "rev:librecad:rep:fb[1].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:librecad:rep:fb[1].q[2].text": {
+      "h": "9f0cb18d40f9",
+      "t": "LibreCAD konnte meine DWG-Datei nicht einmal öffnen, da es sich um eine neuere Version handelte."
+    },
+    "rev:librecad:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:librecad:rep:fb[1].q[3].text": {
+      "h": "4369ae094330",
+      "t": "LibreCAD bietet nach wie vor keine leistungsfähigen Gruppierungs- und Blockfunktionen. Auch der Text könnte im Vergleich zu AutoCADs DTEXT/MTEXT besser sein."
+    },
+    "rev:librecad:rep:fb[1].q[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:librecad:note:dwg-files": {
+      "h": "d02e6f087203",
+      "t": "LibreCAD hat einen einfachen DWG-Importer, aber keine der fünf Dateien, die wir ausprobiert haben, ließ sich öffnen. Wir haben es mit jeder Datei mindestens zweimal versucht."
+    },
+    "rev:librecad:note:hatches": {
+      "h": "075bc4a0f37e",
+      "t": "Wir füllten Ringe und ließen die Löcher frei, indem wir beide Kreise auswählten. Die automatische Füllung komplexer Begrenzungen haben wir nicht getestet."
+    },
+    "rev:librecad:note:formatted-notes": {
+      "h": "797b717dc79f",
+      "t": "Wir fügten mehrzeilige Notizen hinzu. Sie können Schriftarten und Zeilenabstände ändern, aber der Editor bietet keine Einstellungen für Tabulatoren, Einzüge oder Spalten."
+    },
+    "rev:librecad:note:linked-tables": {
+      "h": "4b3eb8e6cacb",
+      "t": "LibreCAD kann Punkte aus einer Textdatei importieren. Wir fanden keine Möglichkeit, eine Tabelle mit einer Tabellenkalkulation zu verknüpfen."
+    },
+    "rev:librecad:note:plot-styles": {
+      "h": "38c77ce1d1f1",
+      "t": "Wir exportierten ein monochromes PDF. LibreCAD bietet keinen Befehl zum Laden der CTB- oder STB-Druckstile von AutoCAD."
+    },
+    "rev:librecad:note:path-arrays": {
+      "h": "b12d52ce4f89",
+      "t": "LibreCAD kann einen Block in Zeilen und Spalten wiederholen, aber keine Kopien entlang eines Pfads verteilen."
+    },
+    "rev:librecad:note:reusable-blocks": {
+      "h": "c41f168268a9",
+      "t": "Beim Bearbeiten eines Blocks wurden drei Kopien aktualisiert. LibreCAD kann keine dynamischen Blöcke erstellen."
+    },
+    "rev:librecad:note:object-snaps": {
+      "h": "b4d27dadba32",
+      "t": "Wir verwendeten in 2D Fangpunkte an Endpunkten. LibreCAD führt außerdem Fangpunkte für Mittelpunkte, Zentren und Schnittpunkte auf. Im Handbuch wird auf eine Einschränkung bei Schnittpunkten mit Polylinien hingewiesen."
+    },
+    "rev:librecad:note:sheet-set-manager": {
+      "h": "77177a8a2958",
+      "t": "LibreCAD bietet kein Werkzeug zum Organisieren von Blättern über mehrere Zeichnungen hinweg."
+    },
+    "rev:librecad:note:trace-overlays": {
+      "h": "9e71d280c267",
+      "t": "LibreCAD bietet keine separate Überlagerung für Prüfmarkierungen. Wenn Sie Markierungen auf einer neuen Ebene eintragen, ändern Sie trotzdem die Zeichnung."
+    },
+    "rev:librecad:note:drawing-packages": {
+      "h": "8a7d1065ad96",
+      "t": "LibreCAD bietet keinen Befehl, um eine Zeichnung samt verknüpften Dateien in einem Paket zusammenzufassen."
+    },
+    "rev:librecad:note:3d-modeling": {
+      "h": "ac48ba462423",
+      "t": "LibreCAD ist eine 2D-Zeichen-App."
+    },
+    "rev:librecad:note:layer-controls": {
+      "h": "61caa396cd62",
+      "t": "Wir blendeten Ebenen aus und sperrten sie. Eine Ebene ließen wir aus der Druckvorschau heraus. LibreCAD bietet außerdem „Show Active Layer Only“, um eine einzelne Ebene zu isolieren."
+    },
+    "rev:librecad:note:dimension-styles": {
+      "h": "b63581cc5045",
+      "t": "Wir änderten den Maßstab und die Genauigkeit für die Zeichnung. LibreCAD kann keine benannten Bemaßungsstile speichern und zwischen ihnen wechseln."
+    },
+    "rev:librecad:note:geometric-constraints": {
+      "h": "ea8e76241a9d",
+      "t": "LibreCAD kann eine parallele Linie zeichnen, hält die Linien aber nicht parallel, wenn Sie eine davon drehen."
+    },
+    "rev:librecad:note:sheet-layouts": {
+      "h": "a0ded8f31894",
+      "t": "In unseren gespeicherten Kopien fehlten benannte Papierlayouts. LibreCAD kann einen Ausdruck skalieren, bietet aber kein Werkzeug, um skalierte Ansichten auf einem Blatt zu platzieren."
+    },
+    "rev:librecad:note:linked-drawings": {
+      "h": "384cedfa3cc9",
+      "t": "Wenn Sie eine Zeichnung als Block importieren, wird sie in Ihre Datei kopiert. LibreCAD kann keine externe Zeichnung referenzieren und neu laden."
+    },
+    "rev:librecad:note:dxf-files": {
+      "h": "d077a8a04b4c",
+      "t": "LibreCAD speicherte unsere Änderungen als DXF 2007, aber zwei benannte Blätter verschwanden aus einer gespeicherten Zeichnung."
+    },
+    "rev:librecad:note:grid-and-circle-copies": {
+      "h": "ca7c72e0691a",
+      "t": "LibreCAD kann beides erstellen, aber die Anzahl und den Abstand der Elemente eines Kreismusters können Sie nachträglich nicht ändern, da die Kopien separate Objekte sind. Bei einem Block, der in einem Raster wiederholt wird, können Sie Zeilen, Spalten und Abstände ändern."
+    },
+    "rev:librecad:note:drawing-comparison": {
+      "h": "d7e7cf1eb1a1",
+      "t": "LibreCAD bietet kein Werkzeug, um Änderungen zwischen zwei Zeichnungen hervorzuheben."
+    },
+    "gr:reviews/librecad:LibreCAD:Performance.s": {
+      "h": "bafcc833beb8",
+      "t": "Wir haben LibreCAD aus dem Geschwindigkeitstest mit AutoCAD ausgeschlossen, da die Mac-App nicht vom Hersteller signiert ist."
+    },
+    "gr:reviews/librecad:LibreCAD:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    }
+  }
+}

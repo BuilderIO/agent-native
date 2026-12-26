@@ -1,0 +1,400 @@
+{
+  "units": {
+    "rev:appflowy:title": {
+      "h": "df17417f613c",
+      "t": "AppFlowy im Test: Geht Notion auch ohne Cloud?"
+    },
+    "rev:appflowy:desc": {
+      "h": "22dc58eb7f39",
+      "t": "AppFlowy ist passend, wenn Ihnen die Arbeitsweise von Notion gefällt, Sie Ihre Notizen aber auf dem eigenen Computer speichern möchten. Bleiben Sie bei Notion, wenn andere auf Ihren Workspace angewiesen sind."
+    },
+    "rev:appflowy:edition": {
+      "h": "04ec6a7399fe",
+      "t": "Getestet im Dezember 2026 · AppFlowy 0.15.3 auf einem Mac, ohne Konto (läuft auch auf Windows, Linux, iPhone, iPad, Android und im Browser)"
+    },
+    "rev:appflowy:intro": {
+      "h": "9ddec777a807",
+      "t": "Mit AppFlowy können Sie ein Projekt auf Ihrem Computer speichern und dieselben Aufgaben auf einer Pinnwand oder in einem Kalender sehen. Wie viel von einem Notion-Workspace können Sie mitnehmen?"
+    },
+    "rev:appflowy:v.intro": {
+      "h": "376269a408b0",
+      "t": "**Wählen Sie AppFlowy für ein persönliches Projekt, mit dem Sie offline starten können.** Behalten Sie eine Kopie in Notion, falls Sie vielleicht zurückwechseln. Bei unseren lokalen Tabellenimporten verschoben sich die Datumsangaben, und keine der 12 Seiten, die wir zurück zu Notion exportiert haben, sah dort richtig aus, obwohl alle Änderungen erhalten blieben."
+    },
+    "rev:appflowy:v.good[0]": {
+      "h": "b5c413de5de2",
+      "t": "**Sie können ohne Anmeldung loslegen.** AppFlowy öffnet eine Seite, auf der Sie Text, Bilder, Checklisten und Tabellen kombinieren können. So genutzt ist es kostenlos und funktioniert auch offline weiter."
+    },
+    "rev:appflowy:v.good[1]": {
+      "h": "36e725eb7e96",
+      "t": "**Eine Liste kann eine Tabelle, eine Pinnwand und ein Kalender sein.** Fügen Sie einer Tabelle eine Pinnwand oder einen Kalender hinzu. Dort werden dieselben Zeilen angezeigt, sodass Sie nur eine Liste aktuell halten müssen. Laut AppFlowy-Anleitung können Tabellen auch miteinander verknüpft und mit Formeln verwendet werden. Beides haben wir nicht ausprobiert."
+    },
+    "rev:appflowy:v.good[2]": {
+      "h": "1a00e46ac5a8",
+      "t": "**AppFlowy erkennt mehr als nur Text.** Beim CSV-Import werden Beträge, Kontrollkästchen und Weblinks erkannt. Wiederkehrende Wörter werden zu farbigen Tags. Formeln werden jedoch als einfache Ergebnisse übernommen, die Sie neu erstellen müssen."
+    },
+    "rev:appflowy:v.good[3]": {
+      "h": "7e3575132196",
+      "t": "**Sie können Ihre Arbeit wieder exportieren.** Speichern Sie eine Seite als PDF, Webseite oder Markdown und eine Tabelle als CSV-Datei. Mit dem Mod Export Markdown unter Apps & Mods können Sie mehrere Seiten auf einmal in einem Ordner speichern. Bewahren Sie separate Kopien von Anhängen, Chats und Datenbanken auf."
+    },
+    "rev:appflowy:v.bad[0]": {
+      "h": "0d2d1f41a930",
+      "t": "**Probieren Sie ein kleines Projekt aus, bevor Sie wechseln.** Auf einem Mac mit US-Pacific-Zeitzone lag jedes Datum in unseren importierten CSV-Dateien einen Tag zu früh. Bilder neben Markdown-Seiten wurden erst geladen, nachdem wir den vollständigen Dateipfad angegeben hatten."
+    },
+    "rev:appflowy:v.bad[1]": {
+      "h": "1c2ad43d3088",
+      "t": "**Prüfen Sie jede Seite, wenn Sie zu Notion zurückwechseln.** AppFlowy exportiert Markdown mit kaum Leerzeilen. Beim Import der ZIP-Datei in Notion standen Überschriften unter dem Titel, Zitate und Tabellen erschienen als Rohtext mit Zeichen wie ##, > und |, obwohl unsere Änderungen auf allen 12 Seiten erhalten blieben."
+    },
+    "rev:appflowy:v.bad[2]": {
+      "h": "2aafd90388e2",
+      "t": "**Ein Team zahlt mehr als bei Notion Plus.** AppFlowy gibt für Pro bei jährlicher Abrechnung einen Preis von $12 pro Person und Monat an. Notion Plus kostet bei denselben Bedingungen $10. Für die Cloud-Version von AppFlowy benötigen Sie Pro, um Mitglieder hinzuzufügen oder eine Zeitleiste zu nutzen."
+    },
+    "rev:appflowy:v.bad[3]": {
+      "h": "f39bc7426e4e",
+      "t": "**Sie brauchen eine zweite Kopie wichtiger Arbeit.** Im Juni 2026 berichtete ein Linux-Nutzer, AppFlowy sei nach einem Update „komplett kaputt“ gewesen. Auch eine Neuinstallation half nicht. Exportieren Sie Seiten, die Sie nicht ersetzen könnten."
+    },
+    "rev:appflowy:v.bad[4]": {
+      "h": "16cb2514abf2",
+      "t": "**Lange Seiten müssen Sie möglicherweise aufteilen.** AppFlowy lehnte eine Markdown-Anleitung mit 1.4 MB und der Meldung „This request isn’t valid.“ ab. Dieselbe Anleitung in drei Teilen wurde akzeptiert."
+    },
+    "rev:appflowy:choice": {
+      "h": "a7a733769c64",
+      "t": "Ein kostenloser Open-Source-Workspace, ähnlich wie Notion"
+    },
+    "rev:appflowy:reason": {
+      "h": "93b032afae56",
+      "t": "AppFlowy ist passend, wenn Ihnen die Arbeitsweise von Notion gefällt, Sie Ihre Notizen aber auf dem eigenen Computer speichern möchten. **Wie bei Notion lassen sich die Tabellen in Pinnwände und Kalender umwandeln.**"
+    },
+    "rev:appflowy:win.alt": {
+      "h": "6d5ed1a7534c",
+      "t": "AppFlowy mit acht Hokusai-Drucken in einer Tabelle und farbigen Tags für Raum und Status"
+    },
+    "rev:appflowy:slides[0].alt": {
+      "h": "7b7a1f54bc94",
+      "t": "AppFlowy mit einem Ausschnitt aus Hokusais Großer Welle, einer Checkliste und einer Drucktabelle auf einer Seite"
+    },
+    "rev:appflowy:slides[1].alt": {
+      "h": "6b7fd5c528f1",
+      "t": "Das Importfenster von AppFlowy mit den Optionen Text & Markdown und CSV"
+    },
+    "rev:appflowy:slides[2].alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "Eine erfundene Checkliste der Harbor Crew in AppFlowy. „Check bikes on MV Alder“ wird abgehakt und anschließend wieder abgewählt."
+    },
+    "rev:appflowy:slides[2].clip.alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "Eine erfundene Checkliste der Harbor Crew in AppFlowy. „Check bikes on MV Alder“ wird abgehakt und anschließend wieder abgewählt."
+    },
+    "rev:appflowy:headline": {
+      "h": "5722dbf77b2b",
+      "t": "Wie schlägt sich AppFlowy im Vergleich zu Notion?"
+    },
+    "rev:appflowy:body": {
+      "h": "92d073420cd7",
+      "t": "**Ein Projekt kann als Notizseite beginnen.** Erstellen Sie für jeden Teil der Arbeit eine Unterseite und fügen Sie neben einem Bild eine Checkliste ein, genau wie in Notion."
+    },
+    "rev:appflowy:result": {
+      "h": "2d4e2d150aa4",
+      "t": "Wenn die Checkliste Termine braucht, bietet Ihnen eine Tabelle eine Kalenderansicht und einen Ort, an dem Sie jede Aufgabe festhalten können."
+    },
+    "rev:appflowy:snag": {
+      "h": "6f67e5cb1857",
+      "t": "Wenn Sie eine Zeitleiste oder Formulare brauchen, müssen Sie sich anmelden. Beides konnten wir ohne Konto nicht nutzen. In der AppFlowy-Cloud ist für eine Zeitleiste außerdem Pro erforderlich."
+    },
+    "rev:appflowy:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:appflowy:tradeoff": {
+      "h": "7f50af6e58eb",
+      "t": "**Klären Sie vor dem Umzug, wer Zugriff braucht.** Im kostenlosen Tarif von Notion können Sie bis zu zehn Gäste einladen. Der kostenlose Cloud-Tarif von AppFlowy ist für eine Person gedacht. Der separate kostenlose Server erlaubt bis zu drei Gäste, funktioniert aber nicht mit den Desktop- oder mobilen Apps."
+    },
+    "rev:appflowy:takeaway": {
+      "h": "c4b822d29d7c",
+      "t": "**Wählen Sie AppFlowy, wenn Sie meist allein arbeiten und Ihre Seiten, Pinnwände und Kalender auf dem eigenen Computer speichern möchten.** Testen Sie zuerst ein Projekt und prüfen Sie die Datumsangaben und Bilder. Bleiben Sie bei Notion, wenn Ihr Team bereits Datenbanken gemeinsam nutzt und Berechtigungen für einzelne Seiten festlegt."
+    },
+    "rev:appflowy:method[0][0]": {
+      "h": "efbea5169149",
+      "t": "Die Entwicklungsbewertung von Notion sank von A auf B, nachdem wir die vollständige Versionsliste geprüft und keine Einträge für Juni oder November gefunden hatten."
+    },
+    "rev:appflowy:method[1][0]": {
+      "h": "6a72cd715337",
+      "t": "Für den Funktionstest nutzten wir AppFlowy 0.15.3 auf einem Mac im Dezember 2026 ohne Konto. Wir importierten zwei Markdown-Seiten und drei CSV-Dateien, die wir im Notion-Format erstellt hatten. Wir erstellten eine Pinnwand und einen Kalender und exportierten Seiten und Tabellen. Für diesen Test meldeten wir uns weder bei Notion noch bei der AppFlowy-Cloud an. Für die Funktionen von Notion und die Cloud-Importe, Freigaben, verknüpften Tabellen und Formeln von AppFlowy verwendeten wir die Anleitungen der Anbieter, Preisübersichten und Versionshinweise. Am 25. Dezember 2026 lehnten AppFlowy 0.15.3 und 0.16.0 auf einem abgemeldeten Mac beide die 1.4 MB große Markdown-Datei ab. Beide Versionen akzeptierten die Datei in drei Teilen."
+    },
+    "rev:appflowy:method[2][0]": {
+      "h": "8df1097d5f3f",
+      "t": "Für den Dateitest verwendeten wir 12 Seiten, die wir in Notion erstellt und als Markdown exportiert hatten. Wir legten die 12 Seiten fest, bevor die beiden Prüfer irgendeine davon in AppFlowy sahen. Wir öffneten sie in AppFlowy 0.15.3. Elf liefen auf einem gemieteten Mac ohne Konto und mit gesperrtem Internetzugriff der App. Die erste lief auf unserem eigenen Mac, der online war. Wir hielten nicht fest, ob AppFlowy selbst online ging oder angemeldet war. Auf jeder Hauptseite änderten wir eine kurze Formulierung, exportierten die Seite als Markdown und importierten sie wieder in Notion. Notion erhielt die ZIP-Datei genau so, wie AppFlowy sie gespeichert hatte. Wir versuchten nicht, sie zu entpacken und die Markdown-Datei allein zu importieren. Der Browser, den wir für Notion verwendeten, lief mit einem Ersatz-Schlüsselbund statt mit dem Passwortspeicher des Macs. Eine Seite enthält eine Datenbank, die wir als CSV importierten und nur in AppFlowy bewerteten. Eine andere hat zwei Unterseiten, und wir bewerteten nur ihre Hauptseite. Wir importierten diese Teile später als geplant und werteten es daher nicht als Nachteil von AppFlowy, dass sie als separate Seiten erschienen. Keine der 12 Seiten enthielt Bilder. Eine Seite galt als bestanden, wenn sie in AppFlowy und anschließend in Notion richtig aussah und unsere Änderung enthielt. Ein doppelt angezeigter Titel oder zusätzlicher Text aus dem Dateinamen allein führte nicht dazu, dass eine Seite durchfiel. Die Prüfer waren zwei verschiedene KI-Modelle. Sie sahen sich Bilder aller Seiten an, die wir vertraulich behandeln."
+    },
+    "rev:appflowy:method[3][0]": {
+      "h": "81c263c9cc3b",
+      "t": "Bilder: AppFlowy importiert Text-, Markdown- und CSV-Dateien ohne Konto."
+    },
+    "rev:appflowy:compat.heading": {
+      "h": "917442460809",
+      "t": "Können Sie Ihre Notion-Seiten in AppFlowy übernehmen?"
+    },
+    "rev:appflowy:compat.body": {
+      "h": "37ccad36d2c8",
+      "t": "**Für eine lokale Kopie exportieren Sie Markdown und CSV aus Notion**, entpacken den Download und importieren Seiten und Tabellen separat. In unserem Test lagen die Datumsangaben beim erneuten Export der Tabelle weiterhin einen Tag zu früh. Prüfen Sie daher die Termine, bevor Sie einen aktuellen Zeitplan umziehen."
+    },
+    "rev:appflowy:compat.evidence": {
+      "h": "f4d8162b1f86",
+      "t": "So wechseln Sie von Notion zur AppFlowy-Cloud"
+    },
+    "rev:appflowy:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Was Sie mitnehmen"
+    },
+    "rev:appflowy:compat.table.takeaway": {
+      "h": "b80db96edae7",
+      "t": "Testen Sie zuerst ein kleines Projekt. Prüfen Sie Termine und Bilder in AppFlowy und öffnen Sie anschließend eine exportierte Seite in Notion, um zu sehen, ob die Formatierung erhalten bleibt."
+    },
+    "rev:appflowy:compat.table.caption": {
+      "h": "71f7f6ce9d43",
+      "t": "Wir verwendeten AppFlowy 0.15.3 auf einem Mac ohne Konto. Die 12 Seiten, die wir zurück zu Notion exportierten, enthielten keine Bilder. AppFlowy hat hier keine Bewertung, da wir keine 10 veröffentlichten Notion-Exporte anderer Personen haben, die wir verwenden dürfen."
+    },
+    "rev:appflowy:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:appflowy:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "rev:appflowy:compat.table.row[0].c[0]": {
+      "h": "5b2d84732cc7",
+      "t": "Wird geöffnet; Bilder fehlen"
+    },
+    "rev:appflowy:compat.table.row[0].c[1]": {
+      "h": "97c9466de7ee",
+      "t": "Geben Sie den vollständigen Dateipfad jedes Bildes an. Unsere lokalen Bilder blieben bei „Loading image…“, bis wir das taten."
+    },
+    "rev:appflowy:compat.table.row[1].c[0]": {
+      "h": "763601539b0d",
+      "t": "Wird importiert; Datumsangaben verschoben"
+    },
+    "rev:appflowy:compat.table.row[1].c[1]": {
+      "h": "9cb375eef2d9",
+      "t": "Prüfen Sie die Termine. Auf einem Mac mit US-Pacific-Zeitzone wurde aus dem 4. März der 3. März. Formeln werden als Ergebnisse übernommen und müssen neu erstellt werden."
+    },
+    "rev:appflowy:compat.table.row[2].c[0]": {
+      "h": "b5a84181bc9d",
+      "t": "0 von 12 sahen richtig aus"
+    },
+    "rev:appflowy:compat.table.row[2].c[1]": {
+      "h": "ac7ae4c7c0e7",
+      "t": "Alle 12 Seiten enthielten unsere Änderungen, aber Notion zeigte ##, > und | anstelle von Unterüberschriften, Zitaten und Tabellen."
+    },
+    "rev:appflowy:compat.table.row[3].c[0]": {
+      "h": "53e01425f846",
+      "t": "Cloud-Import dokumentiert"
+    },
+    "rev:appflowy:compat.table.row[3].c[1]": {
+      "h": "ad9eabff11fc",
+      "t": "Die AppFlowy-Anleitung beschreibt einen separaten Cloud-Import. Wir haben ihn nicht getestet."
+    },
+    "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
+      "h": "3e7918036157",
+      "t": "Bleiben meine Datumsangaben und Bilder beim Wechsel zu AppFlowy erhalten?"
+    },
+    "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
+      "h": "02c5a3d4c4f9",
+      "t": "**Prüfen Sie die Termine anhand Ihres ursprünglichen Kalenders.** Jedes CSV-Datum, das wir auf einem Mac mit US-Pacific-Zeitzone importierten, lag einen Tag zu früh. Aus dem 4. März wurde der 3. März, und auch nach erneutem Export der Tabelle war das Datum falsch. Bilder neben Markdown-Seiten wurden erst geladen, nachdem wir den vollständigen Dateipfad angegeben hatten. Wenn Sie Fälligkeitstermine verwalten oder viele Bilder in Ihren Notizen haben, testen Sie einige Seiten, bevor Sie den Rest umziehen."
+    },
+    "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
+      "h": "4bddff653c4e",
+      "t": "AppFlowy mit einer Tabelle für Leihgaben. Die Große Welle ist am 3. März fällig, in unserer Datei steht der 4. März"
+    },
+    "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[1].alt": {
+      "h": "3646844d6885",
+      "t": "AppFlowy mit einer importierten Seite, auf der anstelle eines Drucks „Loading image…“ steht"
+    },
+    "rev:appflowy:story:getting-work-out-of-appflowy.heading": {
+      "h": "96889b222bfc",
+      "t": "Können Sie Ihre Arbeit wieder aus AppFlowy exportieren?"
+    },
+    "rev:appflowy:story:getting-work-out-of-appflowy.body": {
+      "h": "88ea2c598add",
+      "t": "**Ja, aber rechnen Sie damit, Seiten in Notion neu formatieren zu müssen.** Alle 12 Seiten behielten beim Import der Markdown-ZIP-Dateien in Notion unsere Änderungen, aber keine sah richtig aus. Notion zeigte Formatierungszeichen wie ## an Stellen, an denen wir eine Unterüberschrift erwarteten. Wir versuchten nicht, die entpackten Dateien einzeln zu importieren.\n\nZum Lesen können Sie eine Seite als PDF oder HTML speichern. Bei Markdown-Exporten werden Bilder in einem zusätzlichen Ordner abgelegt. Tabellen lassen sich als PDF oder CSV speichern. Mit dem Mod Export Markdown speichern Sie einen ganzen Workspace in verschachtelten Ordnern, allerdings ohne Anhänge, Chats und Datenbanken."
+    },
+    "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
+      "h": "6cdcc6f19fa2",
+      "t": "Das Exportmenü von AppFlowy mit PDF, HTML, Markdown und Copy to clipboard"
+    },
+    "rev:appflowy:story:getting-work-out-of-appflowy.credit[0]": {
+      "h": "65d03244e1f5",
+      "t": "Exportmöglichkeiten der einzelnen AppFlowy-Tarife"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.heading": {
+      "h": "d0bbda8b475f",
+      "t": "Kann eine AppFlowy-Tabelle auch eine Pinnwand und ein Kalender sein?"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.body": {
+      "h": "796b9020da38",
+      "t": "**Ja. Ordnen Sie eine Aufgabe auf der Pinnwand nach Status und finden Sie sie im Kalender anhand des Termins.** Beide Ansichten verwenden dieselbe Zeile, daher müssen Sie sie nur einmal aktualisieren. Wir konnten beide ohne Konto verwenden. Eine Zeitleiste ist eine separate Ansicht, für die in der AppFlowy-Cloud Pro erforderlich ist."
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.img[0].alt": {
+      "h": "32cda113d190",
+      "t": "AppFlowy mit denselben Drucken als Karten, gruppiert nach gerahmt, bei der Restaurierung und zu rahmen"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.img[1].alt": {
+      "h": "1cbd062cdc0b",
+      "t": "AppFlowy mit Ausstellungsvorbereitungen in einem Kalender für März 2027"
+    },
+    "rev:appflowy:qa[0][0]": {
+      "h": "e0cb867c34d3",
+      "t": "Ist AppFlowy wirklich kostenlos?"
+    },
+    "rev:appflowy:qa[0][1]": {
+      "h": "07e9ba73ca9f",
+      "t": "Ja. Sie können ohne Konto auf Ihrem eigenen Computer arbeiten. AppFlowy bietet einen kostenlosen Cloud-Tarif für eine Person an. Um Mitglieder hinzuzufügen oder Seiten in der Cloud zu veröffentlichen, benötigen Sie Pro. Bei jährlicher Abrechnung kostet es $12 pro Person und Monat."
+    },
+    "rev:appflowy:qa[0][2]": {
+      "h": "cca18ddc1253",
+      "t": "AppFlowy-Preise"
+    },
+    "rev:appflowy:qa[1][0]": {
+      "h": "e63247e74af1",
+      "t": "Kann AppFlowy Inhalte aus Notion importieren?"
+    },
+    "rev:appflowy:qa[1][1]": {
+      "h": "a1cd4fb668d0",
+      "t": "In der Anleitung von AppFlowy wird ein Cloud-Import für den gesamten Workspace beschrieben. Wenn Sie Ihre Dateien lokal behalten möchten, exportieren Sie Markdown und CSV aus Notion und importieren Sie die Dateien einzeln in AppFlowy."
+    },
+    "rev:appflowy:qa[1][2]": {
+      "h": "ad7eec554108",
+      "t": "Von Notion in die AppFlowy-Cloud wechseln"
+    },
+    "rev:appflowy:qa[2][0]": {
+      "h": "c88c0e300a69",
+      "t": "Funktioniert AppFlowy ohne Internet?"
+    },
+    "rev:appflowy:qa[2][1]": {
+      "h": "7c1d68b466aa",
+      "t": "Ja. Lokale Seiten funktionieren offline und ohne Konto. Sie benötigen nur eine Internetverbindung, um sie zu synchronisieren oder zu teilen."
+    },
+    "rev:appflowy:qa[2][2]": {
+      "h": "756d2ce7a72c",
+      "t": "AppFlowy auf GitHub"
+    },
+    "rev:appflowy:qa[3][0]": {
+      "h": "93ee8736a061",
+      "t": "Funktioniert AppFlowy auf iPhone und iPad?"
+    },
+    "rev:appflowy:qa[3][1]": {
+      "h": "20e11a061d22",
+      "t": "Ja. AppFlowy bietet mobile Apps für iPhone, iPad und Android."
+    },
+    "rev:appflowy:qa[3][2]": {
+      "h": "756d2ce7a72c",
+      "t": "AppFlowy auf GitHub"
+    },
+    "rev:appflowy:qa[4][0]": {
+      "h": "11e1db2c09d2",
+      "t": "Unterstützt AppFlowy Formeln und verknüpfte Tabellen?"
+    },
+    "rev:appflowy:qa[4][1]": {
+      "h": "c2d2a6e58d27",
+      "t": "Beides ist dokumentiert (Formeln kamen im September 2026 mit Version 0.14.5 hinzu), wir haben jedoch keine der beiden Funktionen getestet."
+    },
+    "rev:appflowy:qa[4][2]": {
+      "h": "cc83c343eeb3",
+      "t": "AppFlowy 0.14.5, mit Formeln"
+    },
+    "rev:appflowy:rep:fb[0].love": {
+      "h": "1761d8d3bf3a",
+      "t": "**Zusammenarbeit.** Eine Person findet die Kollaborationstools von Notion „wirklich leistungsstark“."
+    },
+    "rev:appflowy:rep:fb[0].miss": {
+      "h": "96f6e667b133",
+      "t": "**Einfacher zurechtfinden.** Eine Person findet es umständlich, sich in Notion zurechtzufinden, sobald Seiten in anderen Seiten liegen."
+    },
+    "rev:appflowy:rep:fb[0].q[0].text": {
+      "h": "f958423d3eef",
+      "t": "Die Komponenten für die Zusammenarbeit wirken wirklich leistungsstark."
+    },
+    "rev:appflowy:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:appflowy:rep:fb[0].q[1].text": {
+      "h": "0d2b84ce40ad",
+      "t": "Alles ist direkt vor der Nase, und die Navigation wirkt umständlich, wenn man Dinge in verschachtelten Ebenen organisiert."
+    },
+    "rev:appflowy:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:appflowy:note:page-access": {
+      "h": "69718f994458",
+      "t": "In der AppFlowy-Cloud benötigen Sie Pro, um Seiten mit anderen Personen zu teilen. Auf dem kostenlosen Server ist das mit bis zu drei Gästen möglich."
+    },
+    "rev:appflowy:note:own-server": {
+      "h": "d362bbff6af0",
+      "t": "Der kostenlose AppFlowy-Server ist für eine Person und bis zu drei Gäste gedacht und funktioniert nicht mit den Desktop- oder Smartphone-Apps."
+    },
+    "rev:appflowy:note:open-source": {
+      "h": "738afa85c3af",
+      "t": "Die App von AppFlowy ist Open Source. Für den Server, der synchronisiert und Inhalte teilt, gilt eine kommerzielle Lizenz."
+    },
+    "rev:appflowy:note:publish": {
+      "h": "bce5112bbdf8",
+      "t": "In der AppFlowy-Cloud benötigen Sie Pro, um Inhalte zu veröffentlichen. Auf dem kostenlosen Server ist das enthalten."
+    },
+    "rev:appflowy:note:whiteboard": {
+      "h": "7741ec81f04c",
+      "t": "Notion kann ein Board aus einer anderen App anzeigen, zum Beispiel aus Miro."
+    },
+    "rev:appflowy:note:import-files": {
+      "h": "98e309479879",
+      "t": "Die AppFlowy-Cloud kann auch einen vollständigen Notion-Export importieren."
+    },
+    "rev:appflowy:note:invite-free": {
+      "h": "43f52e8f2edf",
+      "t": "Im kostenlosen Tarif von Notion können Sie bis zu zehn Gäste einladen. Der kostenlose Cloud-Tarif von AppFlowy ist für eine Person gedacht. Der kostenlose Server ist für eine Person und bis zu drei Gäste ausgelegt."
+    },
+    "rev:appflowy:note:history": {
+      "h": "c5ab437d6c88",
+      "t": "In ihren kostenlosen Cloud-Tarifen speichern beide sieben Tage lang Daten."
+    },
+    "hl:appflowy[0].text": {
+      "h": "51e35c7e288b",
+      "t": "Gut geeignet, um Pläne und To-do-Listen zu erstellen, Projekte zu organisieren und vieles mehr."
+    },
+    "hl:appflowy[0].source": {
+      "h": "9ba3cbbb17ad",
+      "t": "Linux-App-Store, 2024"
+    },
+    "hl:appflowy[1].text": {
+      "h": "da065c900e6a",
+      "t": "Früher funktionierte es gut, aber nach dem letzten Update war es auf meinem System komplett kaputt. Auch ein vollständiges Entfernen und eine Neuinstallation haben das Problem nicht behoben."
+    },
+    "hl:appflowy[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux-App-Store, 2026"
+    },
+    "gr:reviews/appflowy:AppFlowy:Performance.s": {
+      "h": "e4dbec604b01",
+      "t": "Wir haben Notion oder AppFlowy nicht zeitlich gemessen, da auf keinem Mac, den wir für Messungen nutzen können, ein Notion-Testkonto angemeldet ist."
+    },
+    "gr:reviews/appflowy:AppFlowy:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/appflowy:Notion:Compatibility.s": {
+      "h": "4dece492197c",
+      "t": "Wir haben das nicht bewertet, weil uns keine 10 Seiten von anderen Personen vorliegen, die wir verwenden dürfen."
+    },
+    "gr:reviews/appflowy:Notion:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/appflowy:Notion:Performance.s": {
+      "h": "e4dbec604b01",
+      "t": "Wir haben Notion oder AppFlowy nicht zeitlich gemessen, da auf keinem Mac, den wir für Messungen nutzen können, ein Notion-Testkonto angemeldet ist."
+    },
+    "gr:reviews/appflowy:Notion:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    }
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "units": {
+    "rev:qcad:title": {
+      "h": "287113129276",
+      "t": "QCAD Community im Test: Kann es AutoCAD ersetzen?"
+    },
+    "rev:qcad:desc": {
+      "h": "601036b7a2da",
+      "t": "QCAD Community ist eine kostenlose 2D-Zeichen-App für DXF-Zeichnungen und maßstabsgetreue PDFs. Behalten Sie AutoCAD, wenn Kunden DWG-Dateien oder bearbeitbare Blattlayouts benötigen."
+    },
+    "rev:qcad:edition": {
+      "h": "d77e6fb7618e",
+      "t": "Getestet im Dezember 2026 · QCAD Community 27.1.0.0 unter Linux (Debian 13.7)"
+    },
+    "rev:qcad:v.intro": {
+      "h": "f1e0c4ee7a5e",
+      "t": "Prüfen Sie vor Projektbeginn, welche Edition Sie verwenden. Der Standard-Download enthält eine zeitlich begrenzte Professional-Testversion. Dadurch können Werkzeuge, auf die Sie sich zunächst verlassen, nach Ablauf der Testversion verschwinden. Dieser Test behandelt die Community-Edition unter Linux."
+    },
+    "rev:qcad:v.good[0]": {
+      "h": "a5fb853fda42",
+      "t": "**Nach Maßen zeichnen.** Geben Sie Längen und Winkel direkt ein, statt jede Ecke nach Augenmaß auszurichten."
+    },
+    "rev:qcad:v.good[1]": {
+      "h": "39261f9c189e",
+      "t": "**Wiederkehrende Details einheitlich halten.** Eine einzelne Änderung an einem Block wird auf jede Kopie dieses Blocks übertragen."
+    },
+    "rev:qcad:v.good[2]": {
+      "h": "7ac52987f4d0",
+      "t": "**Einen Plan in festem Maßstab weitergeben.** Sie können den Maßstab für ein einzelnes PDF-Blatt festlegen, statt die Zeichnung zum Einpassen zu verkleinern."
+    },
+    "rev:qcad:v.bad[0]": {
+      "h": "00acc7c0c739",
+      "t": "**DWG erfordert die kostenpflichtige Edition.** Unser kostenloser Build meldete, dass kein DWG-Importer gefunden werden konnte. QCAD führt DWG-Unterstützung unter Professional auf. Wenn Sie während der Testphase eine Kundendatei öffnen, kann das einen falschen Eindruck vermitteln."
+    },
+    "rev:qcad:v.bad[1]": {
+      "h": "8bf0aadb2ab1",
+      "t": "**Prüfen Sie die Symbolwerte, bevor Sie eine Teileliste erstellen.** Bei einer Tastaturplatte blieben alle fünf Attribute in der gespeicherten DXF erhalten, waren aber nicht mehr mit dem Block verknüpft."
+    },
+    "rev:qcad:v.bad[2]": {
+      "h": "4be08e4478fc",
+      "t": "**Originalblätter beibehalten.** Planbilder verschwanden nach dem Speichern und erneuten Öffnen der DXF aus beiden Papierbereichen. Blattansichtsfenster erfordern Professional."
+    },
+    "rev:qcad:choice": {
+      "h": "4ef850e4b64c",
+      "t": "Eine kostenlose, quelloffene AutoCAD-Alternative für 2D-Zeichnungen in DXF"
+    },
+    "rev:qcad:reason": {
+      "h": "a4b73de8d06f",
+      "t": "QCAD Community eignet sich für 2D-Arbeiten, die Sie als DXF-Zeichnung oder maßstabsgetreues PDF abgeben können. Wenn ein Kunde eine bearbeitbare DWG-Datei oder mehrere verknüpfte Blätter benötigt, behalten Sie AutoCAD für diesen Auftrag."
+    },
+    "rev:qcad:win.alt": {
+      "h": "f0f7287d8f08",
+      "t": "Grundriss des Gartenhauses in QCAD Community geöffnet, mit ausgewählter Verglasungsebene in der Ebenenliste"
+    },
+    "rev:qcad:slides[0].alt": {
+      "h": "f0f7287d8f08",
+      "t": "Grundriss des Gartenhauses in QCAD Community geöffnet, mit ausgewählter Verglasungsebene in der Ebenenliste"
+    },
+    "rev:qcad:slides[0].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].alt": {
+      "h": "ceee1c461c78",
+      "t": "Eine Tastaturplatte in QCAD Community mit orangefarbener Kante über den Schalteröffnungen"
+    },
+    "rev:qcad:headline": {
+      "h": "3f1e6e17e8d2",
+      "t": "Wie viel meiner AutoCAD-Arbeitsweise kann ich übernehmen?"
+    },
+    "rev:qcad:body": {
+      "h": "5e655bf2d2cc",
+      "t": "**Blenden Sie Ebenen aus, um die Ansicht aufzuräumen, oder sperren Sie sie, um fertige Zeichnungsteile zu schützen.** Im Eigenschaftseditor können Sie die Maße einer ausgewählten Linie prüfen, bevor Sie den nächsten Schnitt machen."
+    },
+    "rev:qcad:result": {
+      "h": "156c33301360",
+      "t": "**AutoCAD-Tastenkürzel funktionieren nicht immer gleich.** TR startet eine rechteckige Auswahl, statt eine Linie zu trimmen. Verwenden Sie zum Schneiden das Trim-Werkzeug, C2 für einen Kreis und LP für eine parallele Linie."
+    },
+    "rev:qcad:snag": {
+      "h": "bb1ef9e7f575",
+      "t": "Klicken Sie wieder in die Zeichnung, wenn Ctrl+Z scheinbar nichts bewirkt. Stand der Cursor im Befehlsfeld, blieben unsere Linien unverändert. Durch einen Klick in die Zeichnung konnten wir sie rückgängig machen."
+    },
+    "rev:qcad:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:qcad:tradeoff": {
+      "h": "97a2a1a006db",
+      "t": "**Die kostenlose Edition eignet sich am besten für einzelne Zeichnungen.** Sie können Kanten trimmen, einen Ring schraffieren und Kopien um einen Mittelpunkt drehen. QCAD führt Verweise auf andere Zeichnungen, benannte Bemaßungsstile und Blattansichtsfenster unter Professional auf. Wenn Ihr Plan auf verknüpften Dateien beruht, bitten Sie um eine eigenständige Kopie. Viele der fehlenden Funktionen in der Liste sind AutoCAD-Werkzeuge für 3D-Arbeiten, verknüpfte Tabellen und Projekte mit vielen Blättern. Bei einem Grundriss oder einem flachen Bauteil sollten Sie zuerst Ebenen, Blöcke, Fangfunktionen und DXF prüfen."
+    },
+    "rev:qcad:takeaway": {
+      "h": "438240d60ad3",
+      "t": "**Wir würden QCAD Community für eigenständige DXF-Zeichnungen und PDFs mit einem Blatt verwenden.** Die App passt gut, wenn Sie Koordinaten eingeben, dieselben Details wiederholen und den endgültigen Ausdruck selbst steuern. Die Bewertung der Funktionen fällt niedrig aus, weil wir mit den professionellen Werkzeugen von AutoCAD vergleichen, einschließlich 3D-Modellierung und Plansatzverwaltung. Wenn Sie nur einfache 2D-Zeichnungen brauchen, kommen Sie ohne viele davon aus.\n\n**AutoCAD würden wir für Aufträge behalten, die als DWG zurückkommen müssen.** Wenn Sie auf Attribute oder Blattlayouts angewiesen sind, beginnen Sie mit einer Kopie und prüfen Sie diese Details in der Ziel-App, bevor Sie sich festlegen."
+    },
+    "rev:qcad:feedback": {
+      "h": "656820ae877a",
+      "t": "Wir haben QCAD Community 27.1.0.0 unter Linux aus dem Quellcode erstellt und kleine Anpassungen für unsere Qt-Konfiguration vorgenommen. Mit einem Skript haben wir eigene Ausgangszeichnungen vorbereitet und die Änderungen anschließend im QCAD-Fenster vorgenommen. Im Bild unseres Grundrisses haben wir die Verglasung cyan eingefärbt, damit sie sich von den Wänden abhebt. Wir haben Ebenen, Blöcke, Fangfunktionen, Schraffuren, kreisförmige Kopien, den Papierbereich und den Dateiaustausch ausprobiert. In einem A3-PDF mit 1:50 maß eine Strecke von 13.6 m 272.1 mm statt der erwarteten 272 mm. Wir haben es nicht auf Papier ausgedruckt. Weitere Angaben zu Funktionen stammen aus der QCAD-Funktionsliste und dem öffentlichen Quellcode sowie aus der Dokumentation von Autodesk.\n\nIn unserem ersten Satz mit 20 Zeichnungen haben wir in 18 DXF-Dateien eine Farbe oder Ebene geändert und die R15-Kopien erneut in QCAD geöffnet. Alle behielten die Änderung bei. Wir haben die Ansichten verglichen und die Zeichnungsdaten mit einem Skript geprüft. Eine Datei verlor die Verknüpfungen zu Blockattributen. Beide DWG-Dateien schlugen jeweils zweimal fehl.\n\nFür die Kompatibilität musste eine Zeichnung in QCAD und anschließend in AutoCAD mit ausschließlich unserer Änderung richtig aussehen. Nicht verwendete Einträge, die eine App hinzufügt oder entfernt, etwa eine leere Ebene oder ein zusätzliches Linientyp-Muster, gelten als Änderung. QCAD Community öffnete 18 unserer 20 öffentlichen Zeichnungen, konnte aber die beiden DWG-Dateien nicht öffnen. Keine der 20 bestand den Test. AutoCAD konnte eine von QCAD gespeicherte Kopie nicht öffnen. Bei 12 Zeichnungen sah die Zeichnung selbst in beiden Apps richtig aus. QCAD fügte 14 Kopien einen leeren Blattreiter hinzu, darunter diese 12, und 17 der 18 gespeicherten Kopien nicht verwendete Linientypen. AutoCAD ist die Referenz für das eigene Format, daher haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl.\n\nDie Bewertung der Funktionen vergleicht QCAD Community mit den professionellen Werkzeugen von AutoCAD und gewichtet jede Zeile gleich. Fünf Zeilen erhalten einen halben Punkt, weil QCAD diese Funktionen in Professional anbietet: DWG-Dateien, Kopien entlang eines Pfads, Bemaßungsstile, Blattansichtsfenster und verknüpfte Zeichnungen. Sie sind in Community nicht enthalten. Die Bewertung zeigt nicht, wie gut QCAD Community mit einer einfachen 2D-Zeichnung zurechtkommt. Die beiden zu QCAD zitierten Personen gaben nicht an, welche Edition sie verwendeten. Zuletzt aktualisiert im Dezember 2026."
+    },
+    "rev:qcad:compat.heading": {
+      "h": "badbf9f61a15",
+      "t": "Kann ich eine bearbeitete Zeichnung an AutoCAD zurücksenden?"
+    },
+    "rev:qcad:compat.body": {
+      "h": "10f1f2856bbd",
+      "t": "**Senden Sie die bearbeitete DXF-Datei zusammen mit einem PDF von jedem Blatt.** Bitten Sie die Empfänger, vor einem vollständigen Projekt die Layouts zu prüfen, die Attribute eines Blocks zu kontrollieren und ein Objekt in AutoCAD zu bearbeiten."
+    },
+    "rev:qcad:compat.evidence": {
+      "h": "b45e4afd314f",
+      "t": "Dateiformate in den beiden QCAD-Editionen vergleichen"
+    },
+    "rev:qcad:compat.table.rowLabel": {
+      "h": "166cdf6620cd",
+      "t": "AutoCAD-Rundlauf (18 DXF-Dateien, 2 DWG-Dateien)"
+    },
+    "rev:qcad:compat.table.takeaway": {
+      "h": "4f0e12a2344e",
+      "t": "Vereinbaren Sie mit dem Empfänger vor dem Zurücksenden der Zeichnungen das Format DXF 2000."
+    },
+    "rev:qcad:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:qcad:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwarten können"
+    },
+    "rev:qcad:compat.table.row[0].c[0]": {
+      "h": "55193326e080",
+      "t": "Kein Importer in der kostenlosen Edition"
+    },
+    "rev:qcad:compat.table.row[0].c[1]": {
+      "h": "df6c81e4c093",
+      "t": "Bitten Sie um eine DXF-Kopie. Keine der R14-DWG-Dateien ließ sich in Community öffnen, auch beim zweiten Versuch nicht. QCAD führt DWG-Unterstützung unter Professional auf."
+    },
+    "rev:qcad:compat.table.row[1].c[0]": {
+      "h": "f53197346051",
+      "t": "Einige lassen sich öffnen"
+    },
+    "rev:qcad:compat.table.row[1].c[1]": {
+      "h": "56c6712d782e",
+      "t": "Unser kostenloser Build öffnete einige Zeichnungen, die als DXF 2018 gespeichert waren. „Save As“ bot nur DXF 2000 (R15) an. Prüfen Sie daher, ob der Empfänger diese Version zurücknehmen kann."
+    },
+    "rev:qcad:compat.table.row[2].c[0]": {
+      "h": "734233f14d7d",
+      "t": "0 von 20 exakten Kopien"
+    },
+    "rev:qcad:compat.table.row[2].c[1]": {
+      "h": "4ba1664461ca",
+      "t": "QCAD öffnete 18 von 20 öffentlichen Zeichnungen. Die übrigen zwei waren DWG-Dateien. Bei 12 sah die Zeichnung selbst in beiden Apps richtig aus. AutoCAD konnte eine von QCAD gespeicherte Kopie nicht öffnen. QCAD fügte 14 Kopien einen leeren Blattreiter und 17 nicht verwendete Linientypen hinzu."
+    },
+    "rev:qcad:story:keyboard-drafting.heading": {
+      "h": "aa7a89ae809d",
+      "t": "Wie präzise ist das Zeichnen mit der Tastatur?"
+    },
+    "rev:qcad:story:keyboard-drafting.body": {
+      "h": "651471646ace",
+      "t": "Bei geraden Strecken können Sie jede Ecke exakt setzen, indem Sie Koordinaten, Längen und Winkel eingeben. Beim Zurückwechseln zur Maus ist mehr Sorgfalt nötig. Warten Sie vor dem Hinzufügen einer Bemaßung auf die Markierung des Schnittpunkts, sonst messen Sie möglicherweise die falschen Punkte."
+    },
+    "rev:qcad:story:keyboard-drafting.img[0].alt": {
+      "h": "037f87deb4d7",
+      "t": "In QCAD hat eine kurze Kante rote und blaue Griffe, darunter befindet sich der Befehlsverlauf"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:qcad:story:keyboard-drafting.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:story:repeated-holes.heading": {
+      "h": "fdff40643337",
+      "t": "Lässt sich ein wiederholtes Bauteil überall gleichzeitig ändern?"
+    },
+    "rev:qcad:story:repeated-holes.body": {
+      "h": "cee1ba104bed",
+      "t": "**Bearbeiten Sie den Block einmal, und jede Kopie übernimmt die Änderung.** Das spart Zeit, wenn sich die Form eines Bauteils ändert. Ändert sich auch der Abstand, müssen Sie das Kreismuster erneut anordnen, da jede Kopie ihre eigene Position hat."
+    },
+    "rev:qcad:story:repeated-holes.img[0].alt": {
+      "h": "15e753a95607",
+      "t": "Acht Bohrungen umgeben die Öffnung in QCAD. Die Bohrung oben rechts ist ausgewählt, und der Eigenschaftseditor zeigt eine Drehung um 315° an"
+    },
+    "rev:qcad:story:repeated-holes.img[1].alt": {
+      "h": "b7a43c22fef1",
+      "t": "Zwei Bibliothekseinsätze auf einer Rückplatte in QCAD, einer davon gelb ausgewählt"
+    },
+    "rev:qcad:story:repeated-holes.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:repeated-holes.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:qcad:story:repeated-holes.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:story:scaled-sheets.heading": {
+      "h": "c0ef1a7ee537",
+      "t": "Kann man sich bei einer maßstabsgetreuen Zeichnung auf ein PDF verlassen?"
+    },
+    "rev:qcad:story:scaled-sheets.body": {
+      "h": "a28a91336370",
+      "t": "QCAD hielt den Maßstab in einem PDF mit einem Blatt genau ein. Ein fester Maßstab kann die Zeichnung jedoch über die druckbaren Ränder hinausschieben. Prüfen Sie den Rahmen, bevor Sie den Ausdruck in Auftrag geben."
+    },
+    "rev:qcad:story:scaled-sheets.img[0].alt": {
+      "h": "7650d8ca33c2",
+      "t": "QCAD zeigt den Grundriss des Gartenhauses in Schwarz auf einem A3-Blatt mit der Angabe 1:50"
+    },
+    "rev:qcad:story:scaled-sheets.img[1].alt": {
+      "h": "6b721dde41d5",
+      "t": "Ein PNG des Gartenhauses im Papierbereich von QCAD vor dem Speichern der Zeichnung"
+    },
+    "rev:qcad:story:scaled-sheets.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:scaled-sheets.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:qcad:story:scaled-sheets.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:qa[0][0]": {
+      "h": "350ee0ff09bc",
+      "t": "Ist QCAD Community zeitlich begrenzt nutzbar?"
+    },
+    "rev:qcad:qa[0][1]": {
+      "h": "bb3642755d9a",
+      "t": "**Die zeitliche Begrenzung gilt für die Professional-Testversion.** QCAD zufolge enthält der übliche Download diese Testversion. Community ist die kostenlose Edition. Prüfen Sie vor der Entscheidung, ob ein Werkzeug enthalten ist, welche Edition läuft."
+    },
+    "rev:qcad:qa[0][2]": {
+      "h": "354222fc98bc",
+      "t": "QCAD-Downloads und Testbedingungen"
+    },
+    "rev:qcad:qa[1][0]": {
+      "h": "2a22feea8b43",
+      "t": "Welche DXF-Version soll ich von einem Kunden anfordern?"
+    },
+    "rev:qcad:qa[1][1]": {
+      "h": "4ac0066d7dbc",
+      "t": "**Fragen Sie nach DXF 2000, auch R15 genannt.** Einige neuere DXF-Dateien konnten wir lesen, aber nur im Format R15 speichern. Klären Sie, ob der Kunde die Datei in diesem Format zurücknehmen kann."
+    },
+    "rev:qcad:qa[1][2]": {
+      "h": "081d2009ca0c",
+      "t": "Formatliste von QCAD"
+    },
+    "rev:qcad:qa[2][0]": {
+      "h": "5cf11ad3398a",
+      "t": "Passen sich Bemaßungen an, wenn ich ein Teil strecke?"
+    },
+    "rev:qcad:qa[2][1]": {
+      "h": "8491725bb478",
+      "t": "**Wählen Sie beim Strecken eines Teils die Bemaßungspunkte mit aus.** Beide Maße wurden aktualisiert, als wir diese Punkte einbezogen. Wir haben nicht geprüft, ob sie der Änderung auch von selbst folgen."
+    },
+    "rev:qcad:qa[2][2]": {
+      "h": "2deb46f0973a",
+      "t": "Zeichenwerkzeuge von QCAD"
+    },
+    "rev:qcad:qa[3][0]": {
+      "h": "2539eb7c535f",
+      "t": "Kann ich eigene Symbole verwenden?"
+    },
+    "rev:qcad:qa[3][1]": {
+      "h": "646241e98925",
+      "t": "**Ja.** Über Datei, Als Block importieren können Sie eine DXF-Datei einfügen. Kopien lassen sich platzieren, indem Sie ihre Mittelpunkte eingeben."
+    },
+    "rev:qcad:qa[3][2]": {
+      "h": "ffd9d6322466",
+      "t": "Blockwerkzeuge von QCAD"
+    },
+    "rev:qcad:qa[4][0]": {
+      "h": "4fc3d0aa25c2",
+      "t": "Kann ich eine Zeichnung nach einem Absturz wiederherstellen?"
+    },
+    "rev:qcad:qa[4][1]": {
+      "h": "f571748269d2",
+      "t": "**Versuchen Sie, die ursprüngliche Zeichnung erneut zu öffnen.** Ist das automatische Speichern auf eine Minute eingestellt, stellt die Wiederherstellungsabfrage nicht gespeicherte Einfügungen wieder her, nachdem QCAD zwangsweise geschlossen wurde. Eine neue Kopie lässt sich speichern."
+    },
+    "rev:qcad:qa[4][2]": {
+      "h": "34f4533103af",
+      "t": "QCAD-Projektseite"
+    },
+    "rev:qcad:rep:fb[0].love": {
+      "h": "3813888f4ad1",
+      "t": "Ein AutoCAD-Nutzer schätzt besonders das **Zeichnen über die Tastatur**."
+    },
+    "rev:qcad:rep:fb[0].miss": {
+      "h": "31cdc1e6854b",
+      "t": "Ein anderer fühlte sich nach zwei Tagen Tutorials überfordert."
+    },
+    "rev:qcad:rep:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "Ich persönlich liebe die Tastatur-/Befehlszeilenintegration von AutoCAD. So kann man effizient und „haptisch“ arbeiten."
+    },
+    "rev:qcad:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:qcad:rep:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "Ich habe versucht, die Grundlagen von AutoCAD zu lernen, aber nach 2 Tagen mit Tutorials war ich immer noch überfordert."
+    },
+    "rev:qcad:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:qcad:rep:fb[1].love": {
+      "h": "772b1e89842b",
+      "t": "Ein QCAD-Nutzer schätzt, **wie viel sich durch Eingaben erledigen lässt**. Ein anderer fand die Bedienung unkompliziert. Keiner nannte die Edition."
+    },
+    "rev:qcad:rep:fb[1].miss": {
+      "h": "8101270f7255",
+      "t": "Derselbe Nutzer, dem der Preis gefiel, vermisste **3D-Modellierung**."
+    },
+    "rev:qcad:rep:fb[1].q[0].text": {
+      "h": "eb76f137959c",
+      "t": "Was mir an qcad gefällt, ist die starke Tastatursteuerung."
+    },
+    "rev:qcad:rep:fb[1].q[0].source": {
+      "h": "49e6fb17d556",
+      "t": "Hacker News, 2024, Edition nicht angegeben"
+    },
+    "rev:qcad:rep:fb[1].q[1].text": {
+      "h": "bbd14624b531",
+      "t": "Aber qcad ist sehr einfach zu bedienen, läuft unter Linux und ist erschwinglich. Leider gibt es kein 3D."
+    },
+    "rev:qcad:rep:fb[1].q[1].source": {
+      "h": "c4779eb3fce1",
+      "t": "Hacker News, 2026, Edition nicht angegeben"
+    },
+    "rev:qcad:note:dwg-files": {
+      "h": "df6c81e4c093",
+      "t": "Bitten Sie um eine DXF-Kopie. Keine der DWG-Dateien im R14-Format ließ sich in Community öffnen, auch nicht beim zweiten Versuch. Laut QCAD wird DWG-Unterstützung in Professional angeboten."
+    },
+    "rev:qcad:note:hatches": {
+      "h": "601c8478576c",
+      "t": "Wählen Sie beide Kreise aus, um einen Ring zu schraffieren, ohne das Loch zu füllen. Automatisches Füllen komplexer Umgrenzungen erfordert Professional."
+    },
+    "rev:qcad:note:formatted-notes": {
+      "h": "bd97b188ffed",
+      "t": "Sie können Schriftart, Höhe und Zeilenabstand ändern, aber im Texteditor fehlen Tabulatoren, Einzüge und Spalten."
+    },
+    "rev:qcad:note:linked-tables": {
+      "h": "c7f08c51246d",
+      "t": "QCAD Community kann anhand einer CSV-Datei zeichnen, verknüpft die Tabelle aber nicht dauerhaft mit der Datei."
+    },
+    "rev:qcad:note:plot-styles": {
+      "h": "e217feefd8a1",
+      "t": "Sie können ein monochromes PDF exportieren, aber QCAD Community kann die CTB- oder STB-Plotstile von AutoCAD nicht laden."
+    },
+    "rev:qcad:note:path-arrays": {
+      "h": "1c54189eb99c",
+      "t": "QCAD Community kann einen Block in Zeilen und Spalten wiederholen. Kopien entlang eines Pfads zu platzieren erfordert QCAD Professional."
+    },
+    "rev:qcad:note:reusable-blocks": {
+      "h": "a5def6ce99a6",
+      "t": "Beim Bearbeiten des gemeinsamen Blocks wurden alle acht Löcher in einem Kreismuster aktualisiert. Die Änderung blieb auch nach erneutem Öffnen erhalten. Blockattribute bietet QCAD nur in Professional."
+    },
+    "rev:qcad:note:object-snaps": {
+      "h": "dd0d68c65a6e",
+      "t": "In 2D können Sie an Schnittpunkten fangen. QCAD bietet außerdem Fangpunkte für Endpunkte, Mittelpunkte und Zentren."
+    },
+    "rev:qcad:note:sheet-set-manager": {
+      "h": "79737f73f3dc",
+      "t": "QCAD Community hat kein Werkzeug, um Blätter aus mehreren Zeichnungen zu organisieren."
+    },
+    "rev:qcad:note:trace-overlays": {
+      "h": "1921b661bd4e",
+      "t": "QCAD Community hat keine separate Ebene für Prüfmarkierungen."
+    },
+    "rev:qcad:note:drawing-packages": {
+      "h": "eff560f26f60",
+      "t": "QCAD Community hat keinen Befehl, um eine Zeichnung samt verknüpften Dateien in einem Paket zusammenzustellen."
+    },
+    "rev:qcad:note:3d-modeling": {
+      "h": "7e20836fb564",
+      "t": "QCAD Community ist eine 2D-Zeichen-App."
+    },
+    "rev:qcad:note:layer-controls": {
+      "h": "9255228add3e",
+      "t": "Blenden Sie Ebenen aus, um die Ansicht zu vereinfachen, oder sperren Sie sie, damit sie nicht versehentlich geändert werden. QCAD bietet außerdem eine Option, nur die aktive Ebene anzuzeigen."
+    },
+    "rev:qcad:note:dimension-styles": {
+      "h": "a237614173bf",
+      "t": "Laut QCAD sind benannte Bemaßungsstile eine Funktion von Professional."
+    },
+    "rev:qcad:note:geometric-constraints": {
+      "h": "df6092960e9d",
+      "t": "QCAD Community kann eine parallele Linie zeichnen, hält die Linien aber nicht parallel, wenn Sie eine davon drehen."
+    },
+    "rev:qcad:note:sheet-layouts": {
+      "h": "4c49c2f68276",
+      "t": "Ansichtsfenster im Papierbereich gibt es bei QCAD nur in Professional. Beide Papierbereiche, die wir ausgefüllt hatten, waren nach dem erneuten Öffnen leer."
+    },
+    "rev:qcad:note:linked-drawings": {
+      "h": "07aa5c9aac14",
+      "t": "Laut QCAD sind externe Zeichnungsreferenzen eine Funktion von Professional."
+    },
+    "rev:qcad:note:dxf-files": {
+      "h": "c1f40d8325ac",
+      "t": "Unsere kostenlose Version öffnete einige neuere DXF-Dateien, darunter DXF 2018. Unter „Speichern unter“ stand nur DXF 2000 (R15) zur Auswahl."
+    },
+    "rev:qcad:note:grid-and-circle-copies": {
+      "h": "c04692fa9427",
+      "t": "QCAD Community kann beides erstellen, aber Anzahl und Abstand eines Kreismusters lassen sich anschließend nicht ändern, da die Kopien einzelne Objekte sind. Bei einem in einem Raster wiederholten Block können Sie Zeilen, Spalten und Abstände ändern."
+    },
+    "rev:qcad:note:drawing-comparison": {
+      "h": "9fc8aa0d9bfe",
+      "t": "QCAD Community kann Zeichnungen über die Befehlszeile zusammenführen, bietet aber kein Werkzeug, das die Unterschiede hervorhebt."
+    },
+    "gr:reviews/qcad:QCAD Community:Performance.s": {
+      "h": "e74de45ee6ea",
+      "t": "Wir haben QCAD aus dem AutoCAD-Geschwindigkeitstest herausgelassen, weil der Download mit einer Testversion der kostenpflichtigen Professional-Version startet."
+    },
+    "gr:reviews/qcad:QCAD Community:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    }
+  }
+}

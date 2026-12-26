@@ -1,0 +1,488 @@
+{
+  "units": {
+    "rev:rustyfiles:title": {
+      "h": "3fb7077b140a",
+      "t": "RustyFiles im Test 2027: Braucht Ihr Mac einen zweiten Finder?"
+    },
+    "rev:rustyfiles:desc": {
+      "h": "e289b6a879e2",
+      "t": "RustyFiles zeigt auf dem Mac zwei Ordner nebeneinander und lässt Sie ZIP-Dateien vor dem Entpacken durchsuchen. Bei selbst erstellten ZIP-Dateien können jedoch verknüpfte Dateien fehlen."
+    },
+    "rev:rustyfiles:edition": {
+      "h": "8923cd7b2905",
+      "t": "Getestet im Dezember 2026 · RustyFiles 1.3.3 · macOS 26 oder neuer"
+    },
+    "rev:rustyfiles:v.intro": {
+      "h": "0dcc080ef759",
+      "t": "**RustyFiles lohnt sich zusätzlich zum Finder, wenn Sie viele Fotos sortieren.** Lassen Sie die ganze Fotoserie in einer Ansicht und Ihre Auswahl in der anderen. Zum Durchsuchen einer ZIP-Datei würden wir es verwenden. Wenn verknüpfte Dateien enthalten sind, sollten Sie zum Erstellen der ZIP-Datei ein anderes Tool wählen."
+    },
+    "rev:rustyfiles:v.good[0]": {
+      "h": "dea3169abba4",
+      "t": "**Sie sehen beide Seiten eines Kopiervorgangs.** Aktivieren Sie die zweite Ansicht und ziehen Sie eine Datei hinüber oder senden Sie sie über das Menü. Wenn Sie das Falsche kopieren, macht „Undo“ den Vorgang rückgängig. Im Finder müssten Sie dafür zwei Fenster nebeneinander anordnen."
+    },
+    "rev:rustyfiles:v.good[1]": {
+      "h": "5f9c55558f47",
+      "t": "**Sie können eine ZIP-Datei vor dem Entpacken durchsuchen.** Doppelklicken Sie darauf und sehen Sie sich die enthaltenen Dateien an. Das ist praktisch, wenn Sie herausfinden möchten, in welchem Download das gesuchte Foto steckt."
+    },
+    "rev:rustyfiles:v.good[2]": {
+      "h": "247fd5d57baf",
+      "t": "**Sie können eine Reihe neuer Dateinamen prüfen, bevor sie übernommen werden.** Ersetzen Sie ein Wort, fügen Sie Zahlen hinzu oder ändern Sie die Groß- und Kleinschreibung. Jeder neue Name wird neben dem alten angezeigt. Mit einmal „Undo“ stellen Sie alle alten Namen wieder her."
+    },
+    "rev:rustyfiles:v.good[3]": {
+      "h": "bc67dd45856e",
+      "t": "**Sie finden heraus, was Ihren Speicherplatz belegt.** Wählen Sie einen Ordner aus. RustyFiles stellt dessen Inhalt als Blöcke dar, sodass die größten sofort auffallen. So sehen Sie, welche Ordner Sie zuerst öffnen sollten."
+    },
+    "rev:rustyfiles:v.good[4]": {
+      "h": "528eb637052b",
+      "t": "**Sie müssen nichts verschieben und nichts bezahlen.** RustyFiles zeigt dieselben Ordner und Farbmarkierungen wie der Finder, sodass Sie jederzeit zurückwechseln können. Es ist kostenlos und erfordert kein Konto."
+    },
+    "rev:rustyfiles:v.bad[0]": {
+      "h": "290bca984178",
+      "t": "**RustyFiles ließ in unserer ZIP-Datei eine verknüpfte Datei aus, ohne eine Meldung anzuzeigen.** Solche Verknüpfungen verweisen auf andere Dateien oder Ordner. Fehlen sie, funktionieren Apps oder Codeprojekte möglicherweise nicht mehr. In einem offenen Bericht werden weitere Aktionen aufgeführt, bei denen eine Datei fehlt oder der Vorgang vorzeitig abbricht. Prüfen Sie nach einem großen Kopiervorgang die Dateien am Zielort, bevor Sie die Originale löschen."
+    },
+    "rev:rustyfiles:v.bad[1]": {
+      "h": "bdc47343946f",
+      "t": "**Die Mac-App befindet sich noch in der Beta-Phase.** Sie benötigt macOS 26 oder neuer."
+    },
+    "rev:rustyfiles:v.bad[2]": {
+      "h": "7781845b117e",
+      "t": "**AirDrop finden Sie hier im Finder.** Die Agent-Native-Version deaktiviert das Teilen mit Geräten in der Nähe. Im Mac-Download des Herstellers wird AirDrop unter „Send with Ferry“ angezeigt, wenn Sie mit der rechten Maustaste auf eine Datei klicken. Wir haben das Senden einer Datei nicht ausprobiert."
+    },
+    "rev:rustyfiles:v.bad[3]": {
+      "h": "de11e7de4dbd",
+      "t": "**Achten Sie darauf, wo Sie die App herunterladen.** Der Hersteller warnt davor, dass die ähnlich aussehende Website rustyfiles.org eine Kopie mit verstecktem Kryptowährungs-Miner verbreitet. Verwenden Sie „Apps & Mods“, rustyfiles.com, die GitHub-Seite oder eine andere dort aufgeführte Quelle. Suchen Sie in „Apps & Mods“ (in älteren Versionen „Store“) nach Updates."
+    },
+    "rev:rustyfiles:choice": {
+      "h": "c5663e1c55fe",
+      "t": "Ein kostenloser Open-Source-Dateimanager mit zwei Ansichten"
+    },
+    "rev:rustyfiles:reason": {
+      "h": "491e04bd23dc",
+      "t": "RustyFiles zeigt zwei Ordner nebeneinander an und öffnet ZIP-Dateien wie Ordner. Die Mac-Version befindet sich noch in der Beta-Phase."
+    },
+    "rev:rustyfiles:win.alt": {
+      "h": "0f3067becb57",
+      "t": "RustyFiles: ein Fotoordner neben dem gesamten Projekt"
+    },
+    "rev:rustyfiles:slides[0].alt": {
+      "h": "d1a4d8a174fc",
+      "t": "Rusty Files mit einer umbenannten, erfundenen Fährplan-Datei in der Dateiliste."
+    },
+    "rev:rustyfiles:slides[0].clip.alt": {
+      "h": "d1a4d8a174fc",
+      "t": "Rusty Files mit einer umbenannten, erfundenen Fährplan-Datei in der Dateiliste."
+    },
+    "rev:rustyfiles:slides[1].alt": {
+      "h": "0f3067becb57",
+      "t": "RustyFiles: ein Fotoordner neben dem gesamten Projekt"
+    },
+    "rev:rustyfiles:slides[2].alt": {
+      "h": "df6c649e54ce",
+      "t": "RustyFiles: ein Ordner mit NASA-Fotos als große Bilder"
+    },
+    "rev:rustyfiles:slides[3].alt": {
+      "h": "0bc6cb1a9fe3",
+      "t": "RustyFiles: eine ZIP-Datei durchsuchen, ohne sie zu entpacken"
+    },
+    "rev:rustyfiles:slides[4].alt": {
+      "h": "0b226081f238",
+      "t": "RustyFiles: alle neuen Namen prüfen, bevor sich etwas ändert"
+    },
+    "rev:rustyfiles:slides[5].alt": {
+      "h": "45391d986eab",
+      "t": "RustyFiles: was am meisten Speicherplatz belegt"
+    },
+    "rev:rustyfiles:headline": {
+      "h": "cfdf392f90d2",
+      "t": "Fühlt es sich auf dem Mac zu Hause?"
+    },
+    "rev:rustyfiles:body": {
+      "h": "bc15d47bd2f2",
+      "t": "**Mit zwei Ansichten behalten Sie beide Ordner im Blick**, während Sie Dateien sortieren. In Tabs können Sie auch weitere Ordner geöffnet lassen."
+    },
+    "rev:rustyfiles:result": {
+      "h": "c5ee8dac97b5",
+      "t": "Die Farbmarkierungen des Finders wurden in der Seitenleiste von RustyFiles angezeigt."
+    },
+    "rev:rustyfiles:snag": {
+      "h": "40b76d40ebbb",
+      "t": "Beachten Sie die Eingabetaste. In RustyFiles ist in der Liste der Mac-Tastenkürzel die Eingabetaste zum Öffnen einer Datei aufgeführt. Im Finder startet sie das Umbenennen."
+    },
+    "rev:rustyfiles:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:rustyfiles:tradeoff": {
+      "h": "b8adf521c6be",
+      "t": "**RustyFiles spart Ihnen einen Schritt, wenn Sie eine Datei in einer ZIP-Datei suchen.** Der Finder entpackt beim Öffnen das gesamte Archiv. Mit RustyFiles können Sie es zuerst durchsuchen. Aus dem öffentlich zugänglichen Quellcode geht außerdem hervor, dass sich damit vorhandene intelligente Ordner öffnen lassen."
+    },
+    "rev:rustyfiles:takeaway": {
+      "h": "abd9fffba4cd",
+      "t": "**Installieren Sie RustyFiles, wenn Sie häufig Fotos zwischen Ordnern sortieren oder ZIP-Dateien durchsuchen.** Bewahren Sie eine Sicherungskopie auf und prüfen Sie, was angekommen ist, bevor Sie die Originale löschen.\n\n**Bleiben Sie beim Finder, wenn Sie auf iCloud angewiesen sind oder einen Mac mit einer älteren Version als macOS 26 verwenden.** Prüfen Sie bei Apps und Codeprojekten vor der Weitergabe, ob Ihr Archiv Verknüpfungen erhält und Programme ausführbar bleiben."
+    },
+    "rev:rustyfiles:perf": {
+      "h": "953fea3c63f7",
+      "t": "Wenn Sie häufig große Ordner mit gewöhnlichen Dateien zippen, ist RustyFiles die klare Wahl: etwa 3 Sekunden, während der Finder und muCommander mehr als 20 Sekunden benötigten. Verwenden Sie ein anderes Tool, wenn die ZIP-Datei Verknüpfungen erhalten oder Programme ausführbar halten muss. Der Finder entpackt am schnellsten und liegt beim Kopieren nur wenige Sekunden hinter RustyFiles. muCommander brauchte etwa 24 Sekunden, um den Ordner zu kopieren, verglichen mit 13 Sekunden beim Finder. Beim Entpacken dauerte es etwa doppelt so lange. Wir haben mit einem Ordner aus 86,602 Dateien getestet. Bei dieser Größe würden Sie den Unterschied merken."
+    },
+    "rev:rustyfiles:method[0][0]": {
+      "h": "539c116f48a2",
+      "t": "Außerdem haben wir mit jeder App vier kleine Dateien kopiert und gezippt sowie eine ZIP-Datei entpackt, die mit dem macOS-eigenen Befehl zip erstellt wurde. RustyFiles ließ eine Verknüpfung und die Kennzeichnung, durch die eine Datei ausführbar wird, sowohl beim Erstellen als auch beim Entpacken einer ZIP-Datei weg. Beim Entpacken benannte es außerdem aux.c in aux_.c um. Der Finder behielt alles bei. Beim Kopieren behielten beide Apps alles bei. Deshalb haben wir für beide Apps Verknüpfungen, Kennzeichnungen für ausführbare Dateien und drei Dateien aus dem Testordner entfernt. Mit dem ursprünglichen Ordner hätte RustyFiles unsere Prüfung nicht bestanden. Diese separate Prüfung floss nicht in die Geschwindigkeitsbewertungen ein."
+    },
+    "rev:rustyfiles:method[1][0]": {
+      "h": "20d94e142b67",
+      "t": "Die Testfenster des Finders waren in der Listenansicht geöffnet, die von RustyFiles in der standardmäßigen Ansicht. Beim Öffnen einer Datei zeigt der Finder kurz ein eigenes kleines Fenster an. Wir vermuten, dass es sich um den Öffnungseffekt handelt. Es kann die gemessene Zeit nicht beeinflussen. Die beiden ZIP-Dateien unterscheiden sich leicht in ihrer Größe: 300.1 MB beim Finder und 296.7 MB bei RustyFiles. In den Mac-Einstellungen haben wir automatische Updates deaktiviert. Die Verwaltung des Mietgeräts hält jedoch die Suche nach Updates und deren Downloads aktiviert. Laut macOS-Protokoll gab es während der Zeitmessungen weder eine Update-Suche noch einen Download."
+    },
+    "rev:rustyfiles:method[2][0]": {
+      "h": "82293fa94b57",
+      "t": "Dies ist ein vollständig neuer zweiter Test. Der erste wurde am December 24 nach zwei vollständigen Durchläufen beendet und hat keine Bewertung. Unser Skript verwarf den dritten Durchlauf dreimal und stoppte dann wie in seinen Regeln vorgesehen: zweimal, weil das Finder-Fortschrittsfenster eine Breite hatte, die im Übungsdurchlauf nicht aufgetreten war, und einmal, weil die Menge der sonstigen Aktivitäten auf dem Mac zwischen den beiden Apps zu unterschiedlich war. Niemand hat die Zeiten des ersten Tests gesehen, und wir haben nichts daraus verwendet."
+    },
+    "rev:rustyfiles:method[3][0]": {
+      "h": "22c9cb315ac1",
+      "t": "Vor dem zweiten Test haben wir zwei Grenzwerte geändert, für beide Apps gleichermaßen. Ein Fortschrittsfenster darf jetzt beliebig breit sein, bis maximal 600 mal 220 points. Außerdem zählt DesktopServicesHelper, das von macOS zum Kopieren von Dateien im Finder verwendete Programm, nicht mehr als sonstige Aktivität. Nach unseren Regeln zählte es schon immer zur Aktivität des Finders selbst, aber unser Skript suchte unter einem falschen Pfad danach. Das war unser Fehler."
+    },
+    "rev:rustyfiles:method[4][0]": {
+      "h": "885a0e8eb167",
+      "t": "Wir haben es in einem nicht zeitlich gemessenen Übungsdurchlauf entdeckt. Dort beanspruchte der Helfer während des Kopiervorgangs im Finder 12.2% der gesamten Mac-Leistung und davor sowie danach fast nichts. Selbst wenn der Helfer mitgezählt wird, betrug der Abstand zwischen den beiden Apps bei diesem Kopiervorgang 6.7 points und lag damit unter unserem Grenzwert von 10. In den gemessenen Durchläufen beanspruchte der Helfer während der Kopiervorgänge im Finder 12.6 bis 16.0%."
+    },
+    "rev:rustyfiles:method[5][0]": {
+      "h": "53335253f6d0",
+      "t": "Zwei Prüfungen sind strenger als beim ersten Test. Wenn macOS während eines Vorgangs die Uhr korrigiert, müssen alle Zeitmessungen rund um das Ende innerhalb von 10 Millisekunden übereinstimmen. Außerdem müssen vor der Stabilitätsprüfung zehn Minuten am Stück ohne Apple-Updateaktivität liegen. Beide Prüfungen können einen Test nur stoppen, niemals retten."
+    },
+    "rev:rustyfiles:method[6][0]": {
+      "h": "9b7a6ac396ee",
+      "t": "Vor dem ersten Test wurden mehrere Übungsstarts beendet, bevor ein Durchlauf zeitlich gemessen wurde. Einmal war macOS gerade mit Apple-Updateaktivitäten beschäftigt, die unsere Stabilitätsprüfung als Abbruchgrund behandelt. Diese Starts ergaben keine Zeiten."
+    },
+    "rev:rustyfiles:method[7][0]": {
+      "h": "f6c020920deb",
+      "t": "Wir haben die Entwicklungsbewertung des Finders entfernt, weil Apple macOS-Versionen mit Sicherheitsupdates versieht, ohne anzugeben, wann sich der Finder geändert hat."
+    },
+    "rev:rustyfiles:method[8][0]": {
+      "h": "1131aae77976",
+      "t": "Zuletzt aktualisiert im Dezember 2026, für RustyFiles 1.3.3 unter macOS 26. Agent-Native installiert 1.3.0. In 1.3.3 haben wir Dateien kopiert, verschoben, umbenannt und komprimiert, eine ZIP-Datei geöffnet, „Undo“ verwendet und einen Ordner gemessen. Die übrigen Angaben stammen aus der Dokumentation, öffentlichen Quellen und offenen Fehlerberichten. Unsere Finder-Notizen stützen sich auf das Mac-Benutzerhandbuch von Apple und Berichte von Mac-Nutzern. Außerdem haben wir 4 Dinge selbst im Finder 26.3 unter macOS 26.3.1 ausprobiert: Ordner nach Größe sortiert, verschachtelte Ordner in Spalten geöffnet, einer Datei ein Farb-Tag gegeben sowie eine Datei auf dem Schreibtisch in der Vorschau angezeigt und in einen neuen Ordner verschoben. Am 24. Dezember 2026 haben wir im Finder 27.3 eine Datei in den Papierkorb verschoben und eine andere anhand ihres Namens und eines darin enthaltenen Wortes gefunden. Wir haben auch die Adresse eines Servers in „Connect to Server“ eingegeben, aber keine Verbindung hergestellt. RustyFiles 1.3.3 überspringt verknüpfte Dateien beim Erstellen einer ZIP-Datei, wie "
+    },
+    "rev:rustyfiles:method[8][1]": {
+      "h": "eb220947eaa0",
+      "t": "der öffentlich zugängliche Quellcode"
+    },
+    "rev:rustyfiles:method[8][2]": {
+      "h": "68b4bf723038",
+      "t": " zeigt, überspringt RustyFiles 1.3.3 beim Erstellen einer ZIP-Datei verknüpfte Dateien. Die Agent-Native-Version 1.3.0 hat "
+    },
+    "rev:rustyfiles:method[8][3]": {
+      "h": "7493d3cac4dd",
+      "t": "denselben Quellcode"
+    },
+    "rev:rustyfiles:method[8][4]": {
+      "h": "ecfa7eae9256",
+      "t": ". Der offene Bericht zu ZIP-Dateien und ausgelassenen Dateien ist "
+    },
+    "rev:rustyfiles:method[8][5]": {
+      "h": "6a5b990ee0b8",
+      "t": "issue 4021"
+    },
+    "rev:rustyfiles:method[8][6]": {
+      "h": "97bc95966510",
+      "t": ". Die Berichte umfassen auch ältere Versionen."
+    },
+    "rev:rustyfiles:cred[0].text": {
+      "h": "5c1edfd0340e",
+      "t": "Fotos in RustyFiles: NASA. Cosmic Cliffs: NASA, ESA, CSA und STScI"
+    },
+    "rev:rustyfiles:compat.heading": {
+      "h": "77a9b077262b",
+      "t": "RustyFiles zusätzlich zum Finder verwenden"
+    },
+    "rev:rustyfiles:compat.body": {
+      "h": "a41de15b4ea3",
+      "t": "**Bewahren Sie eine Sicherungskopie auf.** Die Mac-App befindet sich noch in der Beta-Phase und benötigt macOS 26 oder neuer."
+    },
+    "rev:rustyfiles:compat.evidence": {
+      "h": "c91df2b7c053",
+      "t": "Die Dokumentation von RustyFiles"
+    },
+    "rev:rustyfiles:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Worauf Sie achten sollten"
+    },
+    "rev:rustyfiles:compat.table.takeaway": {
+      "h": "97d09cffd62c",
+      "t": "Prüfen Sie, was angekommen ist, bevor Sie die Originale löschen."
+    },
+    "rev:rustyfiles:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:rustyfiles:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "rev:rustyfiles:compat.table.row[0].c[0]": {
+      "h": "c89f7d4c69c3",
+      "t": "In beiden Apps gleich"
+    },
+    "rev:rustyfiles:compat.table.row[0].c[1]": {
+      "h": "e3ee9fa4fb71",
+      "t": "Sie müssen nichts importieren und können jederzeit zum Finder zurückkehren."
+    },
+    "rev:rustyfiles:compat.table.row[1].c[0]": {
+      "h": "dd3357430f7f",
+      "t": "Verknüpfte Dateien fehlen"
+    },
+    "rev:rustyfiles:compat.table.row[1].c[1]": {
+      "h": "56982936ccb1",
+      "t": "RustyFiles 1.3.3 ließ eine verknüpfte Datei ohne Warnung aus. Ein Programm in derselben ZIP-Datei hätte nach dem Entpacken nicht funktioniert. Die von Agent-Native installierte Version 1.3.0 enthält denselben Code zum Überspringen von Verknüpfungen."
+    },
+    "rev:rustyfiles:compat.table.row[2].c[0]": {
+      "h": "5c62db0012fb",
+      "t": "Ziehen oder Menü"
+    },
+    "rev:rustyfiles:compat.table.row[2].c[1]": {
+      "h": "02252b7d90c5",
+      "t": "Mit „Undo“ machen Sie eine falsche Kopie rückgängig. In einem offenen Bericht werden Aktionen aufgeführt, bei denen eine Datei fehlt oder der Vorgang vorzeitig abbricht."
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.heading": {
+      "h": "3fa86b3fe86c",
+      "t": "Kann ich gleichzeitig in zwei Ordnern arbeiten?"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[0].img[0].alt": {
+      "h": "5f77fdade891",
+      "t": "RustyFiles, zwei Ordner nebeneinander"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[0].img[0].detail": {
+      "h": "2953414a172e",
+      "t": "zwei Ordner nebeneinander"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[1].t[0]": {
+      "h": "338675d26e6f",
+      "t": "**Ja, und das ist der beste Grund, die App auf einem Mac zu installieren.** Blenden Sie den zweiten Bereich ein. Dann sehen Sie vor dem Verschieben, wohin eine Datei gelangt, ohne zwei Finder-Fenster nebeneinander anordnen zu müssen. Ziehen Sie sie hinüber oder senden Sie sie über das Menü auf die andere Seite. Wenn Sie versehentlich das Falsche kopieren, macht „Undo“ die Aktion rückgängig."
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.credit[0]": {
+      "h": "009f3361c346",
+      "t": "NASA. Cosmic Cliffs: NASA, ESA, CSA und STScI"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.heading": {
+      "h": "8b3a2d3c5a99",
+      "t": "Kann ich eine ZIP-Datei ansehen, ohne sie zu entpacken?"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].alt": {
+      "h": "0bc6cb1a9fe3",
+      "t": "RustyFiles, eine ZIP-Datei ansehen, ohne sie zu entpacken"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].detail": {
+      "h": "4fb503593528",
+      "t": "eine ZIP-Datei ansehen, ohne sie zu entpacken"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[1].t[0]": {
+      "h": "a2f922dd5e03",
+      "t": "**Ja, so können Sie einen großen Download prüfen, bevor Sie ihn entpacken.** Doppelklicken Sie auf eine ZIP-Datei und sehen Sie sich ihren Inhalt wie den eines Ordners an. Der öffentliche Code von RustyFiles zeigt, dass sich auch einzelne Dateien daraus kopieren lassen."
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
+      "h": "fde0799cc4e6",
+      "t": "**Verwenden Sie ein anderes Tool, um eine App oder ein Codeprojekt zu packen.** Eine ZIP-Datei, die wir in RustyFiles 1.3.3 auf einem Mac erstellt haben, ließ ohne Warnung eine verknüpfte Datei aus. Ein Programm im Archiv ließ sich nach dem Entpacken nicht starten. Testen Sie eine entpackte Kopie Ihres eigenen Projekts, bevor Sie sie weitergeben."
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.heading": {
+      "h": "63e2a395f52f",
+      "t": "Kann ich viele Dateien auf einmal umbenennen?"
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[0].img[0].alt": {
+      "h": "0b226081f238",
+      "t": "RustyFiles, alle neuen Namen vor der Änderung"
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[0].img[0].detail": {
+      "h": "746d1d93a2b8",
+      "t": "alle neuen Namen vor der Änderung"
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[1].t[0]": {
+      "h": "96c4c041d930",
+      "t": "**Sie können jeden neuen Namen prüfen, bevor Sie die Änderung für alle übernehmen.** Ersetzen Sie ein Wort, fügen Sie eine Zahl hinzu, ändern Sie die Groß- und Kleinschreibung oder setzen Sie etwas vor jeden Namen. Während Sie tippen, erscheinen die neuen Namen neben den alten. Mit „Undo“ machen Sie alles auf einmal rückgängig."
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[2].t[0]": {
+      "h": "233b77972637",
+      "t": "Das funktioniert jeweils nur in einem Ordner. Für einen Fotoshoot, dessen Dateien auf mehrere Ordner verteilt sind, sind daher mehrere Durchgänge nötig."
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.heading": {
+      "h": "d18124a568d2",
+      "t": "Kann die App zeigen, was meinen Speicherplatz belegt?"
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[0].img[0].alt": {
+      "h": "45391d986eab",
+      "t": "RustyFiles, was am meisten Speicherplatz belegt"
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[0].img[0].detail": {
+      "h": "891593d3bb16",
+      "t": "was am meisten Speicherplatz belegt"
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[1].t[0]": {
+      "h": "07ced353f5f4",
+      "t": "**Ja, damit finden Sie schnell einen großen Ordner.** RustyFiles stellt den Inhalt eines Ordners als Blöcke dar. Der größte Block belegt am meisten Speicherplatz."
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
+      "h": "769d7ed127a6",
+      "t": "**Verlassen Sie sich nicht sofort auf die Gesamtzahl.** Der öffentliche Code von RustyFiles zeigt, dass Ordner, die sich nicht öffnen lassen, übersprungen werden. Prüfen Sie daher die Anzahl der übersprungenen Ordner, bevor Sie entscheiden, was Sie löschen."
+    },
+    "rev:rustyfiles:qa[0][0]": {
+      "h": "a997689714e0",
+      "t": "Ist RustyFiles sicher?"
+    },
+    "rev:rustyfiles:qa[0][1]": {
+      "h": "34fff94631ad",
+      "t": "Der Quellcode ist öffentlich und die App benötigt kein Konto. Die Mac-Version ist eine Beta, sichern Sie Ihre Daten daher regelmäßig. Laden Sie die App nur über Apps & Mods, rustyfiles.com, die GitHub-Seite oder eine andere dort aufgeführte Quelle herunter. Der Entwickler warnt davor, dass rustyfiles.org eine Kopie mit einem versteckten Kryptowährungs-Miner verbreitet."
+    },
+    "rev:rustyfiles:qa[0][2]": {
+      "h": "5b3be13b29bd",
+      "t": "Warnung des Entwicklers vor der ähnlich aussehenden Website"
+    },
+    "rev:rustyfiles:qa[1][0]": {
+      "h": "5d1c69e2479e",
+      "t": "Wie installiere ich die App?"
+    },
+    "rev:rustyfiles:qa[1][1]": {
+      "h": "3aae36fa9f16",
+      "t": "Laden Sie sie über Apps & Mods herunter (in älteren Versionen „Store“ genannt) oder öffnen Sie den Download und ziehen Sie ihn wie jede andere Mac-App in den Programme-Ordner. Laut Anleitung von RustyFiles sucht der Mac-Download nach Updates. Die Version in Agent-Native deaktiviert diese Prüfungen."
+    },
+    "rev:rustyfiles:qa[1][2]": {
+      "h": "75f061af1310",
+      "t": "So startet Agent-Native RustyFiles"
+    },
+    "rev:rustyfiles:qa[2][0]": {
+      "h": "751a95a0cbcb",
+      "t": "Kann ich Finder weiterhin verwenden?"
+    },
+    "rev:rustyfiles:qa[2][1]": {
+      "h": "cf65a42e02e6",
+      "t": "Ja. Beide Apps zeigen dieselben Ordner und Farbetiketten. Sie müssen nichts importieren."
+    },
+    "rev:rustyfiles:qa[2][2]": {
+      "h": "c91df2b7c053",
+      "t": "Dokumentation von RustyFiles"
+    },
+    "rev:rustyfiles:qa[3][0]": {
+      "h": "3fcdc4e27f9d",
+      "t": "Kann ich RustyFiles auf einem älteren Mac verwenden?"
+    },
+    "rev:rustyfiles:qa[3][1]": {
+      "h": "3daf3069543c",
+      "t": "Sie benötigen macOS 26 oder neuer. Agent-Native bietet RustyFiles auf Macs mit Apple-Chip an."
+    },
+    "rev:rustyfiles:qa[3][2]": {
+      "h": "5ea563a13662",
+      "t": "Mac-Anforderungen für die Version in Agent-Native"
+    },
+    "rev:rustyfiles:qa[4][0]": {
+      "h": "746c0cf620e2",
+      "t": "Funktioniert die App unter Windows?"
+    },
+    "rev:rustyfiles:qa[4][1]": {
+      "h": "c6e325e4932c",
+      "t": "Ja. Es gibt auch eine Windows-Version. Auf dieser Seite geht es um die Mac-Version."
+    },
+    "rev:rustyfiles:qa[4][2]": {
+      "h": "c91df2b7c053",
+      "t": "Dokumentation von RustyFiles"
+    },
+    "rev:rustyfiles:rep:fb[0].love": {
+      "h": "2b9b9054350c",
+      "t": "Ein Windows-Rezensent lobte, **wie schnell Fotominiaturen beim Scrollen erschienen**."
+    },
+    "rev:rustyfiles:rep:fb[0].miss": {
+      "h": "d7865753d03c",
+      "t": "Unter Windows 11 konnte eine Person manchmal **das Ziehen einer Datei oder eines Ordners nicht starten**."
+    },
+    "rev:rustyfiles:rep:fb[0].q[0].text": {
+      "h": "ecd655053235",
+      "t": "Ich habe einen meiner Fotoordner geöffnet und die Miniaturen erschienen beim Scrollen durch die große Sammlung fast sofort."
+    },
+    "rev:rustyfiles:rep:fb[0].q[0].source": {
+      "h": "17effa2bb5f2",
+      "t": "How-To Geek, 2026, zu Windows"
+    },
+    "rev:rustyfiles:rep:fb[0].q[1].text": {
+      "h": "b925fa0c106a",
+      "t": "Das Ziehen von Dateien oder Ordnern lässt sich gelegentlich nicht starten."
+    },
+    "rev:rustyfiles:rep:fb[0].q[1].source": {
+      "h": "54f75c55f31e",
+      "t": "GitHub, 2026, zu Windows 11"
+    },
+    "rev:rustyfiles:rep:fb[1].love": {
+      "h": "c57d8ad18455",
+      "t": "**Spalten und eine App, die sich wie der Rest des Mac verhält.**"
+    },
+    "rev:rustyfiles:rep:fb[1].miss": {
+      "h": "6f62eb30a095",
+      "t": "**Eine Suche, der man vertrauen kann, und einfache Dinge, die einfach bleiben.**"
+    },
+    "rev:rustyfiles:rep:fb[1].q[0].text": {
+      "h": "feade28551fa",
+      "t": "Finder bietet tatsächlich Miller-Spalten. Für mich sind sie die beste Möglichkeit, Dateien zu verwalten und zu durchsuchen."
+    },
+    "rev:rustyfiles:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:rustyfiles:rep:fb[1].q[1].text": {
+      "h": "902219343da7",
+      "t": "Es ist einheitlich und funktioniert so, wie macOS funktioniert"
+    },
+    "rev:rustyfiles:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:rustyfiles:rep:fb[1].q[2].text": {
+      "h": "5e60e5929e3c",
+      "t": "Die Suche im Finder ist miserabel"
+    },
+    "rev:rustyfiles:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:rustyfiles:rep:fb[1].q[3].text": {
+      "h": "f39de896d502",
+      "t": "Solange ich nicht mit einem Rechtsklick auf einen Ordner darin einen neuen Ordner erstellen kann, halte ich den Finder für schlechter als den Windows-98-Explorer."
+    },
+    "rev:rustyfiles:rep:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "gr:reviews/rustyfiles:Finder:Compatibility.s": {
+      "h": "c310d0e5efa2",
+      "t": "Beide Apps funktionieren mit Ihren vorhandenen Dateien. Wir haben nicht getestet, wie gut Favoriten, Kurzbefehle und Einstellungen übernommen werden."
+    },
+    "gr:reviews/rustyfiles:Finder:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/rustyfiles:Finder:Development.s": {
+      "h": "1bc7f1d73168",
+      "t": "Apples Sicherheitsupdates nennen Daten für macOS, aber sie verraten uns nicht, wann sich Finder geändert hat."
+    },
+    "gr:reviews/rustyfiles:Finder:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Keine öffentlichen Angaben"
+    },
+    "gr:reviews/rustyfiles:Finder:Performance.s": {
+      "h": "bd8126d7dfb6",
+      "t": "Wir zeigen die Zeiten für Finder ohne Bewertung. Als wir den Finder-Test auf dem zweiten Mac wiederholten, war er bei jeder Aufgabe 5 bis 9% schneller. Das liegt über unserer Grenze von 5%."
+    },
+    "gr:reviews/rustyfiles:Finder:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Compatibility.s": {
+      "h": "c310d0e5efa2",
+      "t": "Beide Apps funktionieren mit Ihren vorhandenen Dateien. Wir haben nicht getestet, wie gut Favoriten, Kurzbefehle und Einstellungen übernommen werden."
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Development.s": {
+      "h": "00c370b630af",
+      "t": "RustyFiles erschien erstmals im November 2026. Daher gibt es noch keinen vollständigen Monat an Veröffentlichungen, den wir prüfen könnten."
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Development.st": {
+      "h": "18fdd549b2ed",
+      "t": "Neu"
+    }
+  }
+}

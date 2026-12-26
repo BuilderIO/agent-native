@@ -1,0 +1,440 @@
+{
+  "units": {
+    "rev:drawdb:title": {
+      "h": "3fc6f3cb7aba",
+      "t": "drawDB im Test: Kann es dbdiagram.io ersetzen?"
+    },
+    "rev:drawdb:desc": {
+      "h": "682ad62854dc",
+      "t": "drawDB ist ein kostenloser Open-Source-Datenbankdesigner, den Sie ohne Konto im Browser nutzen können. Kostenlose Diagramme bleiben in einem Browser, und die gemeinsame Bearbeitung in Echtzeit kostet extra."
+    },
+    "rev:drawdb:edition": {
+      "h": "904a8572c7ca",
+      "t": "Dezember 2026 · drawDB im Browser"
+    },
+    "rev:drawdb:v.intro": {
+      "h": "e0ea606f05a6",
+      "t": "Im Webeditor von drawDB **können Sie eine Tabelle mit der Maus hinzufügen oder in DBML eingeben.** Bei der gemeinsamen Bearbeitung mit einer Kollegin oder einem Kollegen unterscheiden sich die Preismodelle: zwei drawDB Team Pro-Lizenzen gegenüber einem dbdiagram.io Personal Pro-Abo mit enthaltenen Gast-Editoren."
+    },
+    "rev:drawdb:v.good[0]": {
+      "h": "93e6d957b038",
+      "t": "**Sie können Ihre DBML-Datei mitbringen.** drawDB liest den Text, den Sie in dbdiagram.io verwenden. Sie können auch mit dem SQL starten, das Ihre Tabellen erstellt. Prüfen Sie das importierte Design, bevor Sie sich darauf verlassen: 5 der 20 Datenbankdesigns aus unseren eigenen Apps ließen sich in der drawDB-Version, die Get installiert, nicht öffnen."
+    },
+    "rev:drawdb:v.good[1]": {
+      "h": "12335c091d6b",
+      "t": "**Sie können ein überladenes Diagramm übersichtlicher gestalten.** Ein Ebenenlayout ordnet verknüpfte Tabellen automatisch an. Blenden Sie die Verknüpfungsnamen vor dem Speichern eines Bildes aus, wenn sie stören."
+    },
+    "rev:drawdb:v.good[2]": {
+      "h": "2d820d3f8555",
+      "t": "**Sie können kostenlos Tabellen gruppieren.** Fassen Sie zusammengehörige Tabellen in einem Themenbereich zusammen und weisen Sie ihnen passende Farben zu. Bei dbdiagram.io sind Gruppen und farbige Überschriften Teil von Personal Pro."
+    },
+    "rev:drawdb:v.bad[0]": {
+      "h": "5d3529f03a55",
+      "t": "**Die gemeinsame Bearbeitung in Echtzeit kostet extra.** drawDB bietet sie im Team Pro-Abo für $17 pro Person und Monat bei monatlicher Abrechnung an. Eine Kollegin oder ein Kollege, die oder der das Design nur ansehen muss, kann ein Bild verwenden."
+    },
+    "rev:drawdb:v.bad[1]": {
+      "h": "9afdd7b0d065",
+      "t": "**Seien Sie bei privaten Designs vorsichtig.** Wenn Sie „Share“ öffnen, kann eine Kopie online gestellt werden. Senden Sie eine Datei direkt, wenn Sie kontrollieren müssen, wer sie sieht."
+    },
+    "rev:drawdb:v.bad[2]": {
+      "h": "9cede02f5dbd",
+      "t": "**Kostenlose Diagramme bleiben in einem Browser.** Wenn Sie dessen Daten löschen, kann Ihre Arbeit verloren gehen. Bewahren Sie eine eigene Projektdatei auf und bearbeiten Sie dasselbe Diagramm nicht in zwei Tabs gleichzeitig."
+    },
+    "rev:drawdb:v.bad[3]": {
+      "h": "763e6726b583",
+      "t": "**Prüfen Sie Ihre Importe.** Zehn der 16 veröffentlichten DBML-Designs, die wir ausprobiert haben, ließen sich nicht öffnen. Die Tabellen aus unserer PostgreSQL-Datei wurden übernommen, eine Ansicht fehlte jedoch. Eine SQLite-Nutzerin oder ein SQLite-Nutzer berichtete vom selben Problem."
+    },
+    "rev:drawdb:v.bad[4]": {
+      "h": "4053d877325e",
+      "t": "**Bei einem großen Import kann drawDB kurzzeitig einfrieren.** In allen sechs Tests der öffentlichen Version von drawDB 1.9.0 reagierte die App nach dem Import unseres großen Diagramms etwa 22 Sekunden lang nicht und lief dann weiter, ohne abzustürzen. Wir wissen nicht, warum sie pausierte. In der modifizierten Version, die Get installiert, haben wir nicht geprüft, ob diese Pause auftritt."
+    },
+    "rev:drawdb:choice": {
+      "h": "4204a23580ac",
+      "t": "Eine kostenlose Open-Source-Alternative zu dbdiagram.io für den Datenbankentwurf"
+    },
+    "rev:drawdb:reason": {
+      "h": "3577d71e61f7",
+      "t": "**Mit drawDB können Sie eine Datenbank entwerfen und ein Bild speichern, ohne sich anzumelden.** Wenn ein Team gemeinsam an einem Diagramm arbeitet, kann dbdiagram.io durch seine Regelung für Gast-Editoren günstiger sein."
+    },
+    "rev:drawdb:win.alt": {
+      "h": "bbf4d8ea78ff",
+      "t": "Der Webeditor von drawDB mit unserer frei erfundenen Datenbank für einen botanischen Garten mit elf verknüpften Tabellen: links eine Tabellenliste und im Zeichenbereich das Diagramm"
+    },
+    "rev:drawdb:slides[0].alt": {
+      "h": "7011cd84bfa8",
+      "t": "drawDB mit dem integrierten Datenbankschema aus zwölf Tabellen. Die Karte der Tabelle hosts wird nach unten und links gezogen, während sich ihre Verknüpfungslinien in Echtzeit neu zeichnen. Anschließend wird sie an ihre ursprüngliche Position zurückgezogen."
+    },
+    "rev:drawdb:slides[0].clip.alt": {
+      "h": "7011cd84bfa8",
+      "t": "drawDB mit dem integrierten Datenbankschema aus zwölf Tabellen. Die Karte der Tabelle hosts wird nach unten und links gezogen, während sich ihre Verknüpfungslinien in Echtzeit neu zeichnen. Anschließend wird sie an ihre ursprüngliche Position zurückgezogen."
+    },
+    "rev:drawdb:slides[1].alt": {
+      "h": "2337ff22bc11",
+      "t": "Das frei erfundene Schema eines botanischen Gartens in drawDB. Beim Aufklappen der Tabelle gardens in der Seitenleiste und Klicken auf Add column wird der Tabellenkarte eine fünfte Zeile hinzugefügt und Problems steigt von 0 auf 2. Rückgängig machen und Zuklappen versetzt das Schema wieder in den Ausgangszustand."
+    },
+    "rev:drawdb:slides[1].clip.alt": {
+      "h": "2337ff22bc11",
+      "t": "Das frei erfundene Schema eines botanischen Gartens in drawDB. Beim Aufklappen der Tabelle gardens in der Seitenleiste und Klicken auf Add column wird der Tabellenkarte eine fünfte Zeile hinzugefügt und Problems steigt von 0 auf 2. Rückgängig machen und Zuklappen versetzt das Schema wieder in den Ausgangszustand."
+    },
+    "rev:drawdb:slides[2].alt": {
+      "h": "58b8963e96c6",
+      "t": "Exportdialog von drawDB für ein erfundenes Hafenschema."
+    },
+    "rev:drawdb:slides[2].clip.alt": {
+      "h": "58b8963e96c6",
+      "t": "Exportdialog von drawDB für ein erfundenes Hafenschema."
+    },
+    "rev:drawdb:headline": {
+      "h": "f796bada09c1",
+      "t": "Wie schlägt sich drawDB im Vergleich zu dbdiagram.io?"
+    },
+    "rev:drawdb:body": {
+      "h": "c2c67a6ba2d4",
+      "t": "Wenn Sie DBML bereits in dbdiagram.io schreiben, können Sie sie auch in drawDB verwenden. **Sie können am selben Design entweder als Text oder in einer Tabellenliste arbeiten.**"
+    },
+    "rev:drawdb:result": {
+      "h": "820a02f93679",
+      "t": "Sie können eine neue Tabelle mit der Maus hinzufügen oder als DBML eingeben und sie anschließend mit den zugehörigen Tabellen verknüpfen."
+    },
+    "rev:drawdb:snag": {
+      "h": "58aee90a7ad9",
+      "t": "Prüfen Sie nach einem Import Ihre Tabellengruppen und Haftnotizen. In unserem DBML-Beispiel wurden sie nicht übernommen."
+    },
+    "rev:drawdb:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:drawdb:tradeoff": {
+      "h": "24538bfa34ed",
+      "t": "**Wer soll das Diagramm mit Ihnen bearbeiten?** Laut dbdiagram.io kann eine Person mit Personal Pro bis zu vier kostenlose Editorinnen oder Editoren zu einem Diagramm einladen. Das kostet bei jährlicher Abrechnung $8 pro Monat. Zwei drawDB Team Pro-Editoren kosten bei einem Jahresabo $28 pro Monat. Wenn Ihr Design zusammen mit Ihrem Code liegt, bietet dbdiagram.io außerdem eine VS Code-Erweiterung an."
+    },
+    "rev:drawdb:takeaway": {
+      "h": "75b906721989",
+      "t": "**Wechseln Sie zu drawDB, wenn Sie Datenbanken allein entwerfen** und lieber ohne Konto arbeiten. Speichern Sie dabei regelmäßig eine Projektdatei. **Bleiben Sie bei dbdiagram.io, wenn Sie mit Kolleginnen und Kollegen zusammenarbeiten** oder die VS Code-Erweiterung nutzen. Prüfen Sie vor dem Umzug eines gemeinsam genutzten Designs die Verknüpfungen und Notizen in einer Kopie."
+    },
+    "rev:drawdb:feedback": {
+      "h": "37abb103d476",
+      "t": "Wir haben den Webeditor von drawDB ohne Anmeldung verwendet. Wir haben eine frei erfundene Datenbank, eine separate DBML-Datei mit Notizen und eine PostgreSQL-Datei mit einer Ansicht ausprobiert. Für die Funktionen von dbdiagram.io haben wir die Dokumentation, die Preisseite und Nutzerberichte herangezogen und das automatische Layout selbst getestet. Wir konnten nicht überprüfen, ob dbdiagram.io auf Ihrem eigenen Server ausgeführt werden kann, daher haben wir dafür keinen Punkt vergeben. Die Bewertung für Funktionen ist in beiden Fällen C."
+    },
+    "rev:drawdb:perf": {
+      "h": "9241e80ca86e",
+      "t": "Bei einer Datenbank mit 2,000 Tabellen konnten wir in drawDB schneller weiterarbeiten, nachdem wir das Diagramm erneut geöffnet hatten (26 Sekunden gegenüber 34 bei ChartDB) oder die Tabellen angeordnet hatten (7 Sekunden gegenüber 30). ChartDB war nach dem Import der SQL-Datei schneller und brauchte etwa 10 Sekunden gegenüber 32 bei drawDB. In drawDB erschien das Diagramm jedes Mal innerhalb von zwei Sekunden, danach reagierte die Seite eine Weile nicht. Unsere Zeitangaben schließen diese Wartezeit ein. Bei kleinen Diagrammen kann sich das ganz anders anfühlen. dbdiagram.io war nicht Teil dieses Tests."
+    },
+    "rev:drawdb:method[0][0]": {
+      "h": "d2b94b2babcd",
+      "t": "dbdiagram.io ist der Maßstab für das eigene Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+    },
+    "rev:drawdb:method[1][0]": {
+      "h": "a6fef926528c",
+      "t": "Wir haben mit einem Skript 20 Datenbankdesigns aus unseren eigenen Apps in SQL umgewandelt. Wir haben jede SQL-Datei in dbdiagram.io importiert und den DBML-Text aus dem Editor gespeichert, da das Menü „Export“ DBML nicht anbietet. Wir haben geprüft, ob sich die DBML in drawDB importieren, eine Spalte umbenennen, als DBML exportieren und anschließend in beiden Editoren erneut öffnen lässt, ohne dass sonst etwas an der Datenbankstruktur verloren geht. Bei einem Design wurde ein aus drei Spalten bestehender Schlüssel nach dem Zurückimport auf jeder Spalte einzeln statt in einer Zeile angezeigt. dbdiagram.io zeigte weiterhin dieselben drei Schlüsselspalten an. Wir nennen die Anzahl ohne Buchstabennote, weil diese Dateien aus unserem Skript stammen."
+    },
+    "rev:drawdb:method[2][0]": {
+      "h": "9ca545c48081",
+      "t": "Wir haben mit 24 veröffentlichten Designs begonnen, 19 in SQL und 5 in DBML. Die DBML der 16 Designs, die dbdiagram.io öffnen konnte, haben wir in drawDB ausprobiert. Bei den 6 Designs, die sich öffnen ließen, haben wir eine Spalte umbenannt, DBML exportiert und versucht, jeden Export in beiden Editoren erneut zu öffnen. Nur 2 von 16 wurden vollständig übernommen. Für die Bewertung zählen nur die veröffentlichten Designs. Vor dem Laden von dbdiagram.io haben wir Sentry, Crisp und community.dbdiagram.io blockiert. Von diesen drei Diensten versuchte die Seite nur, Sentry zu kontaktieren."
+    },
+    "rev:drawdb:method[3][0]": {
+      "h": "325e70e32e4e",
+      "t": "Nur Öffnung getestet, 26. Dezember 2026: Wir haben dieselben 10 veröffentlichten DBML-Designs unter Linux in drawDB und ChartDB geöffnet. Ein Design zählte nur dann als geöffnet, wenn jede Tabelle aus der Datei im Diagramm erschien. drawDB öffnete 7 und ChartDB 4. Eine veröffentlichte Datei enthielt keine Tabellen. Deshalb haben wir sie beiseitegelegt und ein Ersatzschema mit 4 Tabellen festgelegt, bevor wir es in einem der beiden Editoren getestet haben. Bei diesem Test werden Dateien geöffnet, aber keine Spalte umbenannt oder Kopie zurückexportiert. Die oben genannten Zahlen für den vollständigen Hin- und Rückweg bleiben daher unverändert."
+    },
+    "rev:drawdb:method[4][0]": {
+      "h": "e1224df17877",
+      "t": "Funktionen, die nur mit einem kostenpflichtigen Abo verfügbar sind, zählen für drawDB und dbdiagram.io jeweils einen halben Punkt."
+    },
+    "rev:drawdb:compat.heading": {
+      "h": "428671d51aae",
+      "t": "Können Sie ein Diagramm in drawDB bearbeiten und anschließend wieder in dbdiagram.io verwenden?"
+    },
+    "rev:drawdb:compat.body": {
+      "h": "b9ceaab2449e",
+      "t": "**Wir konnten nicht feststellen, ob Verknüpfungen zwischen Tabellen den Import überstehen.** Nur vier unserer 20 Designs hatten Verknüpfungen, und drawDB konnte keines dieser vier öffnen."
+    },
+    "rev:drawdb:compat.evidence": {
+      "h": "26dec76967c4",
+      "t": "Was drawDB in eine DBML-Datei schreibt"
+    },
+    "rev:drawdb:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Was Sie mitbringen"
+    },
+    "rev:drawdb:compat.table.takeaway": {
+      "h": "9f020d9e3100",
+      "t": "Bewahren Sie eine Kopie Ihrer ursprünglichen DBML auf, bis Sie das zurückgegebene Design geprüft haben."
+    },
+    "rev:drawdb:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:drawdb:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "rev:drawdb:compat.table.row[0].c[0]": {
+      "h": "c60e912d610e",
+      "t": "2 von 16 vollständig"
+    },
+    "rev:drawdb:compat.table.row[0].c[1]": {
+      "h": "42d45a55c413",
+      "t": "Nur zwei Exporte waren vollständig. Die folgenden Probleme können sich überschneiden. 10 der 16 Designs ließen sich in drawDB nicht öffnen. Bei den übrigen 6 haben wir eine Spalte umbenannt. Drei dieser Exporte ließen sich weder in drawDB noch in dbdiagram.io erneut öffnen, und bei einem gingen die benannten Definitionen zusammengesetzter Schlüssel verloren. In zwei Exporten verwendete ein Index noch den alten Spaltennamen."
+    },
+    "rev:drawdb:compat.table.row[1].c[0]": {
+      "h": "15781b751ca7",
+      "t": "7 von 10 mit allen Tabellen geöffnet"
+    },
+    "rev:drawdb:compat.table.row[1].c[1]": {
+      "h": "c16ca35970d9",
+      "t": "Nur Öffnung getestet, 26. Dezember 2026: ChartDB öffnete 4 derselben 10 Designs. Bei einem Design fehlte in beiden Editoren eine Tabelle (55 von 56 Tabellen), und zwei Designs wurden beim Import in drawDB abgelehnt. Eine weitere veröffentlichte Datei ohne Tabellen haben wir beiseitegelegt und ein Ersatzschema festgelegt, bevor wir es in einem der beiden Editoren getestet haben."
+    },
+    "rev:drawdb:compat.table.row[2].c[0]": {
+      "h": "41d2998ef9bc",
+      "t": "1 von 20 vollständig"
+    },
+    "rev:drawdb:compat.table.row[2].c[1]": {
+      "h": "e2e448b19134",
+      "t": "Five ließ sich in der von Get installierten Edition nicht öffnen, drawDB konnte 2 weitere eigene Kopien nicht erneut öffnen, und bei 12 ging die Einstellung verloren, mit der einige Textfelder leer beginnen."
+    },
+    "rev:drawdb:compat.table.row[3].c[0]": {
+      "h": "8a66a4e99f95",
+      "t": "Der Exportcode erhält Notizen zu Tabellen und Spalten"
+    },
+    "rev:drawdb:compat.table.row[3].c[1]": {
+      "h": "d2763f41f27f",
+      "t": "Der DBML-Exportcode von drawDB enthält Notizen zu Tabellen und Spalten, lässt Bereiche und Haftnotizen jedoch aus. Speichern Sie eine drawDB-Projektdatei, um auch diese zu behalten."
+    },
+    "rev:drawdb:story:type-or-click.heading": {
+      "h": "234429b09a68",
+      "t": "Lässt sich drawDB leichter mit der Maus oder mit Code bedienen?"
+    },
+    "rev:drawdb:story:type-or-click.b[0].t[0]": {
+      "h": "e353c62ca054",
+      "t": "**Nutzen Sie die Zeichenfläche, um das Design zu erkunden, und DBML, um Verknüpfungen zu formulieren.** Sie können im selben Editor zwischen beiden wechseln und so prüfen, wie eine neue Verknüpfung ins übrige Diagramm passt, ohne sie zweimal einzeichnen zu müssen."
+    },
+    "rev:drawdb:story:type-or-click.b[1].img[0].alt": {
+      "h": "6457c821296b",
+      "t": "Unser eigenes frei erfundenes Beispiel im Webeditor von drawDB: DBML-Text mit Verknüpfungen zwischen Tabellen neben dem Diagramm, darunter eine unten eingegebene Tabelle crew_members"
+    },
+    "rev:drawdb:story:sql.heading": {
+      "h": "57d14ac9858d",
+      "t": "Was sollte ich beim Import und Export von SQL prüfen?"
+    },
+    "rev:drawdb:story:sql.b[0].t[0]": {
+      "h": "914bd7e33bfa",
+      "t": "**Achten Sie auf fehlende Ansichten.** Eine Ansicht ist eine gespeicherte Abfrage. drawDB importierte die beiden Tabellen aus unserer PostgreSQL-Datei, ließ die Ansicht jedoch aus. Eine SQLite-Nutzerin oder ein SQLite-Nutzer berichtete vom selben Problem."
+    },
+    "rev:drawdb:story:sql.b[1].t[0]": {
+      "h": "7e877abb20fd",
+      "t": "**Testen Sie exportiertes SQL zuerst in einer leeren Datenbank.** Eine Person berichtete von MySQL-Fehlern nach dem Start mit einer DBML-Datei. Prüfen Sie Spaltentypen, Standardwerte und Indizes, bevor Sie das SQL in einer aktiven Datenbank verwenden."
+    },
+    "rev:drawdb:story:sql.credit[0]": {
+      "h": "ff360e203514",
+      "t": "Der SQLite-Bericht"
+    },
+    "rev:drawdb:story:sql.credit[1]": {
+      "h": "6201111b83a0",
+      "t": " und "
+    },
+    "rev:drawdb:story:sql.credit[2]": {
+      "h": "252ba396ddde",
+      "t": "der MySQL-Bericht"
+    },
+    "rev:drawdb:story:empty-default.heading": {
+      "h": "ecaaf8c3b45e",
+      "t": "Kann drawDB Ihre dbdiagram.io-Diagramme öffnen?"
+    },
+    "rev:drawdb:story:empty-default.b[0].t[0]": {
+      "h": "b13caac0a637",
+      "t": "**Behalten Sie das ursprüngliche DBML bei.** Zehn der 16 veröffentlichten Designs, die wir ausprobiert haben, ließen sich nicht öffnen. Selbst ein erfolgreicher Import kann das Verhalten einer Spalte verändern. Ein leerer Text-Standardwert verschwand, ein Standardwert mit Inhalt blieb erhalten. Prüfen Sie die Standardwerte, bevor Sie SQL generieren."
+    },
+    "rev:drawdb:story:empty-default.b[1].img[0].alt": {
+      "h": "df51fd741ffd",
+      "t": "Unsere kleine, ausgedachte Büchertabelle in der drawDB-Version, die über Get installiert wird, mit geöffneten Einstellungen für die Notizspalte und leerem Feld Default"
+    },
+    "rev:drawdb:story:arrange.heading": {
+      "h": "4cdc628a015a",
+      "t": "Wie kann ich ein vollgepacktes Diagramm übersichtlicher machen?"
+    },
+    "rev:drawdb:story:arrange.b[0].t[0]": {
+      "h": "1ff44f0c8914",
+      "t": "**Mit einer Ebenenstruktur lassen sich zusammengehörige Tabellen leichter verfolgen.** Blenden Sie die Verknüpfungsnamen aus, wenn sie die Linien verdecken. Für eine Präsentation können Sie die einfachere Ansicht als PNG exportieren, ohne sich anzumelden."
+    },
+    "rev:drawdb:story:arrange.b[1].t[0]": {
+      "h": "7a0c7d3bd704",
+      "t": "Wenn Sie nur einen Teil der Datenbank zeigen möchten, können Sie laut den Versionshinweisen von drawDB einen ganzen Themenbereich auf einmal verschieben oder ausblenden."
+    },
+    "rev:drawdb:story:arrange.credit[0]": {
+      "h": "e458ce8d0fba",
+      "t": "Die Versionshinweise von drawDB"
+    },
+    "rev:drawdb:story:share.heading": {
+      "h": "eb76d0bb5f38",
+      "t": "Kann ich ein drawDB-Diagramm privat teilen?"
+    },
+    "rev:drawdb:story:share.b[0].t[0]": {
+      "h": "dd4d943f4d88",
+      "t": "**Senden Sie direkt eine Datei oder ein Bild.** Der Code von drawDB zeigt, dass beim Öffnen von Share eine Kopie online gestellt werden kann, bevor Sie den Link versenden. Laut dbdiagram.io sind neue Diagramme zunächst privat."
+    },
+    "rev:drawdb:story:share.credit[0]": {
+      "h": "6d490c2eb895",
+      "t": "So teilt drawDB ein Diagramm"
+    },
+    "rev:drawdb:story:share.credit[1]": {
+      "h": "6201111b83a0",
+      "t": " und "
+    },
+    "rev:drawdb:story:share.credit[2]": {
+      "h": "ad3552aa3111",
+      "t": "so funktioniert der private Modus von dbdiagram.io"
+    },
+    "rev:drawdb:qa[0][0]": {
+      "h": "74b441546e7d",
+      "t": "Ist drawDB kostenlos?"
+    },
+    "rev:drawdb:qa[0][1]": {
+      "h": "d493eb16a347",
+      "t": "**Sie können kostenlos und ohne Konto unbegrenzt viele Diagramme lokal speichern.** Bei drawDB sind Onlinespeicher und Versionsverlauf in Solo Pro für $14 pro Monat enthalten. Team Pro bietet zusätzlich gemeinsames Bearbeiten in Echtzeit für $17 pro Person und Monat. Bei jährlicher Abrechnung liegen die Monatspreise bei $12 beziehungsweise $14."
+    },
+    "rev:drawdb:qa[0][2]": {
+      "h": "5414fc27d6f6",
+      "t": "Die Preise von drawDB"
+    },
+    "rev:drawdb:qa[1][0]": {
+      "h": "b4e432cf704e",
+      "t": "Kann ich meine Arbeit in drawDB verlieren?"
+    },
+    "rev:drawdb:qa[1][1]": {
+      "h": "a8af1f559ddb",
+      "t": "**Ja, wenn die einzige Kopie im Browser liegt.** Speichern Sie eine Projektdatei, bevor Sie Browserdaten löschen oder den Computer wechseln. In einem Fehlerbericht wird beschrieben, dass ein Tab Änderungen aus einem anderen überschrieben hat. Verwenden Sie deshalb pro Diagramm nur einen Tab."
+    },
+    "rev:drawdb:qa[1][2]": {
+      "h": "4377f9c66287",
+      "t": "Der Bericht zu den zwei Tabs"
+    },
+    "rev:drawdb:qa[2][0]": {
+      "h": "db9d3e54e68b",
+      "t": "Kann drawDB eine Verbindung zu meiner Datenbank herstellen?"
+    },
+    "rev:drawdb:qa[2][1]": {
+      "h": "fc45865df41a",
+      "t": "**Sie führen die Abfrage selbst aus.** Laut den Versionshinweisen von drawDB fügen Sie das Ergebnis in den Editor ein. Das funktioniert mit PostgreSQL, MySQL, MariaDB, SQL Server, SQLite und Oracle."
+    },
+    "rev:drawdb:qa[2][2]": {
+      "h": "fe9289cf9000",
+      "t": "So funktioniert der Import"
+    },
+    "rev:drawdb:qa[3][0]": {
+      "h": "567a7491f247",
+      "t": "Kann mein Unternehmen drawDB verwenden?"
+    },
+    "rev:drawdb:qa[3][1]": {
+      "h": "91710579fdbf",
+      "t": "**Ja.** drawDB veröffentlicht seinen Code unter der AGPL. Laut Preisseite können Sie eine Kopie auf Ihrem eigenen Server betreiben, kostenpflichtige Funktionen erfordern jedoch die Website von drawDB."
+    },
+    "rev:drawdb:qa[3][2]": {
+      "h": "5e5e9989f3d7",
+      "t": "Die Lizenz von drawDB"
+    },
+    "rev:drawdb:qa[4][0]": {
+      "h": "d09efee03be4",
+      "t": "Kann drawDB Flussdiagramme erstellen?"
+    },
+    "rev:drawdb:qa[4][1]": {
+      "h": "de5bc218e4af",
+      "t": "**Nein, nur Datenbankdiagramme.** Dafür eignen sich Excalidraw oder Mermaid Live Editor."
+    },
+    "rev:drawdb:qa[4][2]": {
+      "h": "f92b3b1b31a6",
+      "t": "Mermaid Live Editor"
+    },
+    "rev:drawdb:qa[5][0]": {
+      "h": "a2573c1fc3c0",
+      "t": "Ist drawDB für Datenbanken besser als Lucidchart?"
+    },
+    "rev:drawdb:qa[5][1]": {
+      "h": "aad7ec8dae40",
+      "t": "**Wählen Sie drawDB, wenn Sie mit SQL oder DBML beginnen.** Lucidchart unterstützt auch Flussdiagramme und Organigramme. Wenn Sie ein Datenbankdiagramm aus Lucidchart übernehmen, behalten Sie das Bild als Referenz. Laut der Hilfeseite von Lucid lässt der SQL-Export die Verknüpfungen zwischen Tabellen aus."
+    },
+    "rev:drawdb:qa[5][2]": {
+      "h": "2f97d16b1e01",
+      "t": "Was der Datenbankexport von Lucidchart umfasst"
+    },
+    "rev:drawdb:rep:fb[0].love": {
+      "h": "39e135971265",
+      "t": "**Leicht verständlicher Text.** Einer Person gefiel es, gemeinsam mit anderen ein Design abzustimmen und es im Gespräch zu ändern."
+    },
+    "rev:drawdb:rep:fb[0].miss": {
+      "h": "b72872412f59",
+      "t": "**Export ohne Anmeldung.** Ein Nutzer weist darauf hin, dass für den Export bei dbdiagram.io eine Anmeldung erforderlich ist."
+    },
+    "rev:drawdb:rep:fb[0].q[0].text": {
+      "h": "30dcecd6797e",
+      "t": "Praktisch, wenn eine kleine Gruppe gemeinsam ein Datenbankdesign überarbeiten muss. Änderungen lassen sich ganz einfach vornehmen."
+    },
+    "rev:drawdb:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:drawdb:rep:fb[0].q[1].text": {
+      "h": "cada7ff5d2cd",
+      "t": "Ein fantastisches Tool, mit dem ich all meine Schemas dokumentiere."
+    },
+    "rev:drawdb:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:drawdb:rep:fb[0].q[2].text": {
+      "h": "0b37885bca55",
+      "t": "Für den Export bei dbdiagram.io ist eine Anmeldung erforderlich."
+    },
+    "rev:drawdb:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:drawdb:rep:fb[1].love": {
+      "h": "03f6574d30dc",
+      "t": "**Tabellenimport.** Die SQLite-Tabellen eines Nutzers wurden vollständig übernommen."
+    },
+    "rev:drawdb:rep:fb[1].miss": {
+      "h": "5b5fc7b18972",
+      "t": "**Importe mit Einschränkungen.** Beim selben Import fehlten die Ansichten."
+    },
+    "rev:drawdb:rep:fb[1].q[0].text": {
+      "h": "2a099e8ddb43",
+      "t": "Als ich das Schema für eine unserer SQLite-Datenbanken hochgeladen habe, wurden die Tabellen perfekt übernommen, aber die Ansichten ignoriert."
+    },
+    "rev:drawdb:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "gr:reviews/drawdb:dbdiagram.io:Performance.s": {
+      "h": "069845512edb",
+      "t": "dbdiagram.io läuft auf der Website seines Entwicklers. drawDB und ChartDB haben wir dagegen von Kopien auf einem Mac ohne Internetverbindung gemessen. Eine Zeitangabe für dbdiagram.io würde auch dessen Server und die Verbindung einbeziehen."
+    },
+    "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/drawdb:dbdiagram.io:User feedback.s": {
+      "h": "e9d0108681fc",
+      "t": "Wir haben nicht die 10 Erfahrungsberichte aus erster Hand verifiziert, die für eine Bewertung des Nutzer-Feedbacks zu dbdiagram.io nötig sind."
+    },
+    "gr:reviews/drawdb:dbdiagram.io:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Zu wenige Berichte"
+    },
+    "gr:reviews/drawdb:drawDB:Compatibility.s": {
+      "h": "b2a68d0fc18e",
+      "t": "Wir können keine Note vergeben, weil ein Skript das SQL aus den Designs unserer eigenen Apps generiert hat."
+    },
+    "gr:reviews/drawdb:drawDB:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
+    },
+    "gr:reviews/drawdb:drawDB:User feedback.s": {
+      "h": "e32377c60c4a",
+      "t": "Wir haben nicht die 10 Erfahrungsberichte aus erster Hand verifiziert, die für eine Bewertung des Nutzer-Feedbacks zu drawDB nötig sind."
+    },
+    "gr:reviews/drawdb:drawDB:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Zu wenige Berichte"
+    }
+  }
+}

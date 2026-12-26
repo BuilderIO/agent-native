@@ -1,0 +1,352 @@
+{
+  "units": {
+    "rev:univer:title": {
+      "h": "d6c4bc730aa8",
+      "t": "Univer Sheets im Test: eine kostenlose Tabellenkalkulation für deine eigene App"
+    },
+    "rev:univer:desc": {
+      "h": "44c77d8584b5",
+      "t": "Univer Sheets bindet eine kostenlose Tabellenkalkulation in deine eigene Web-App ein, mit Formeln, Sortieren, Filtern, Kommentaren und Farbregeln. Excel-Dateien, Diagramme und gemeinsames Bearbeiten in Echtzeit sind kostenpflichtig, ab $99 pro Monat."
+    },
+    "rev:univer:edition": {
+      "h": "532711d6fbe5",
+      "t": "Getestet im Dezember 2026 · Univer Sheets 1.6.3 · Vergleich mit Microsoft Excel"
+    },
+    "rev:univer:intro": {
+      "h": "f4d4a9493aec",
+      "t": "Univer Sheets bringt eine Tabellenkalkulation in deine Web-App. Hier erfährst du, was kostenlos ist und **für welche Excel-Funktionen für den Alltag du bezahlen müsstest**."
+    },
+    "rev:univer:v.intro": {
+      "h": "af6576cc6ed7",
+      "t": "**Univer Sheets ist dafür gedacht, eine Tabellenkalkulation in deine eigene App einzubauen.** Die kostenlosen Funktionen reichen für ein Bestellformular oder eine Preisliste. Excel-Dateien werden kostenpflichtig unterstützt, und kommerzielle Tarife beginnen bei $99 pro Monat."
+    },
+    "rev:univer:v.good[0]": {
+      "h": "0b20bb5c386a",
+      "t": "**Es funktioniert direkt auf deiner eigenen Seite.** Entwickler können eine Tabellenkalkulation in eine Webseite einbetten und selbst festlegen, wo die Daten gespeichert werden."
+    },
+    "rev:univer:v.good[1]": {
+      "h": "4657d1f9a2a4",
+      "t": "**Die Grundfunktionen sind kostenlos, auch in einem Produkt, das du verkaufst.** Dazu gehören Formeln, Sortieren, Filtern, Kommentare und Farbregeln."
+    },
+    "rev:univer:v.bad[0]": {
+      "h": "0dd18f6fb111",
+      "t": "**Univer führt den Import und Export von Excel-Dateien als kostenpflichtige Funktionen** für ein fertiges Produkt auf. Die kommerziellen Tarife beginnen bei $99 pro Monat."
+    },
+    "rev:univer:v.bad[1]": {
+      "h": "1a295d8c1980",
+      "t": "**Auch Diagramme und PivotTables kosten extra.** Univer führt außerdem Drucken, Versionsverlauf und gemeinsames Bearbeiten in Echtzeit als kostenpflichtige Funktionen auf."
+    },
+    "rev:univer:v.bad[2]": {
+      "h": "2fb4555ef414",
+      "t": "**Um das volle Potenzial auszuschöpfen, musst du programmieren.** Ein Entwickler, der Univer nutzt, nennt es sehr leistungsfähig, aber schwierig zu bedienen und bemängelt die knappe Dokumentation."
+    },
+    "rev:univer:v.bad[3]": {
+      "h": "08aff48e8102",
+      "t": "**Für das Speichern bist du zuständig.** Univer Sheets speichert nichts, bis ein Entwickler diese Funktion ergänzt. Die Agent-Native-Version speichert dein Tabellenblatt, aber nur auf diesem Computer."
+    },
+    "rev:univer:choice": {
+      "h": "c7f4a4910bd1",
+      "t": "Eine kostenlose Open-Source-Tabellenkalkulation für Entwickler"
+    },
+    "rev:univer:reason": {
+      "h": "dbd983688f45",
+      "t": "Univer Sheets bringt eine funktionierende Tabellenkalkulation kostenlos für den kommerziellen Einsatz in deine eigene Web-App. Excel-Dateien, Diagramme, PivotTables und gemeinsames Bearbeiten in Echtzeit sind kommerzielle Funktionen."
+    },
+    "rev:univer:headline": {
+      "h": "4e827d8f70cc",
+      "t": "Fühlt sich Univer Sheets nach Excel vertraut an?"
+    },
+    "rev:univer:body": {
+      "h": "e1fc0754b7c0",
+      "t": "Für eine Liste oder ein Budget **bietet die kostenlose Version eine Formel-Engine, Sortierfunktionen und Filter**. Du kannst auch Kommentare hinzufügen und Zellen mit Farbregeln hervorheben."
+    },
+    "rev:univer:result": {
+      "h": "6a7def53de66",
+      "t": "Wenn du eine Zusammenfassung nach Gruppen brauchst, erstellt der kostenlose Quick pivot-Mod eine Kopie der Summen. Führe ihn erneut aus, wenn sich die Zahlen ändern."
+    },
+    "rev:univer:snag": {
+      "h": "c7569e645153",
+      "t": "Diagramme, gemeinsames Bearbeiten in Echtzeit und Excel-Dateien gibt es in der kostenpflichtigen Version von Univer."
+    },
+    "rev:univer:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:univer:tradeoff": {
+      "h": "6b01275fc8b3",
+      "t": "Die kostenlose Version von Univer Sheets bietet **Formeln, Sortieren, Filtern, Kommentare und Farbregeln**. Excel-Dateien, Diagramme und gemeinsames Bearbeiten in Echtzeit gibt es in der kommerziellen Version. Für ein Produkt ist diese Aufteilung fair. Wenn du nur eine Tabellenkalkulation suchst, ist sie ungünstig, denn LibreOffice Calc, GenOffice Sheets und GridCraft öffnen Excel-Dateien kostenlos."
+    },
+    "rev:univer:takeaway": {
+      "h": "902cbbe4ca83",
+      "t": "**Wähle Univer Sheets, wenn du eine App entwickelst, in der Nutzer mit Zeilen und Zahlen arbeiten sollen.** Ein Angebotsformular, eine Preisliste oder ein Bestellblatt eignen sich gut dafür. Plane die kommerzielle Version ein, wenn Nutzer Diagramme oder Excel-Dateien erwarten.\n\n**Bleib bei Excel, wenn du einfach nur eine Tabellenkalkulation brauchst.** Univer führt das Öffnen und Speichern von Excel-Dateien als kostenpflichtige Funktionen auf. Wenn du Excel nicht mehr bezahlen möchtest, lies zuerst unseren Ratgeber zu Excel-Alternativen."
+    },
+    "rev:univer:feedback": {
+      "h": "b85965741210",
+      "t": "Fehlerberichte fließen hier nicht in die Bewertung ein."
+    },
+    "rev:univer:method[0][0]": {
+      "h": "aa002ef2757e",
+      "t": "Excel ist die Referenz für sein eigenes Dateiformat, deshalb haben wir es nicht separat getestet. Bei der Gesamtbewertung erhält es die volle Punktzahl."
+    },
+    "rev:univer:method[1][0]": {
+      "h": "9e68834c0bef",
+      "t": "Homebrew führt in allen 12 geprüften Monaten eine neue Excel-Version für Mac auf."
+    },
+    "rev:univer:method[2][0]": {
+      "h": "3d205bef6aba",
+      "t": "Wir haben Univers Funktionsübersicht, Preise und Dokumentation für die Open-Source-Version und die kostenpflichtigen Tools geprüft. Die Details zu Quick pivot stammen aus den Hinweisen zum Mod, das Problem auf dem Smartphone aus einem öffentlichen Fehlerbericht und die Informationen zum Speichern in der Agent-Native-Version aus deren Eintrag. Ein Skript nutzte die kostenlose Version von Univer Sheets, 1.6.3, in einem Browser. In einer erfundenen Liste mit 24 Verkäufen gab es neun Formeln ein, sortierte die Liste und löschte gefilterte Zeilen. Es öffnete einen Kommentar und gab einen Entwurf ein, veröffentlichte ihn aber nicht. Außerdem änderte es eine Zahl in einem Beispielangebot auf einer von uns erstellten Webseite. Die kostenpflichtige Version und große Tabellenblätter haben wir nicht getestet. In der Agent-Native-Version probierten wir am 24. Dezember Datums- und Währungsformate, eine Füllfarbe und einen Rahmen aus. Wir stellten Univer Sheets 1.6.3 aus den kostenlosen Paketen des Herstellers zusammen und öffneten jedes Menü. Nichts darin öffnet oder speichert eine Excel-Datei. Wir prüften es in zwei Durchläufen, weil wir beim ersten vier kleine Pfeile übersehen hatten. Tastenkürzel, Seitenleisten und das Ablegen einer Datei auf dem Tabellenblatt haben wir nicht ausprobiert. Die Version, die du über Get installierst, enthält vier weitere kostenlose Teile. Excel-Dateien haben wir darin nicht ausprobiert, aber den vom Hersteller veröffentlichten Code derselben Version durchsucht. Dort fanden wir keine Möglichkeit, Excel-Dateien zu öffnen oder zu speichern."
+    },
+    "rev:univer:method[3][0]": {
+      "h": "d4654af9e80b",
+      "t": "Die Bewertung der Funktionen von Univer Sheets stieg von D auf C, weil wir kostenpflichtigen Funktionen, die der Hersteller in der kommerziellen Version anbietet, jetzt einen halben Punkt geben. Die kostenlose Version hat sich nicht geändert."
+    },
+    "rev:univer:cred[0].text": {
+      "h": "ca0584aff9a2",
+      "t": "Excel-Vorlage: Microsoft"
+    },
+    "rev:univer:compat.heading": {
+      "h": "e0f895a49d34",
+      "t": "Kann Univer Sheets eine Excel-Arbeitsmappe öffnen?"
+    },
+    "rev:univer:compat.body": {
+      "h": "58f5f6e08d16",
+      "t": "**Wenn du ohne Bezahlung an einer ganzen Arbeitsmappe arbeiten möchtest, kommt LibreOffice Calc infrage**. Prüfe die Kopie in Excel, bevor du sie verschickst."
+    },
+    "rev:univer:compat.evidence": {
+      "h": "540a951cf8e7",
+      "t": "Sieh dir die Inhalte der einzelnen Versionen an"
+    },
+    "rev:univer:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Was du mitbringst"
+    },
+    "rev:univer:compat.table.takeaway": {
+      "h": "36cd7a31c138",
+      "t": "Plane die kommerzielle Version ein, wenn Nutzer Excel-Dateien mitbringen."
+    },
+    "rev:univer:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:univer:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was dich erwartet"
+    },
+    "rev:univer:compat.table.row[0].c[0]": {
+      "h": "6b22b55f4125",
+      "t": "Kostenpflichtige Funktion"
+    },
+    "rev:univer:compat.table.row[0].c[1]": {
+      "h": "b3e9e40a1693",
+      "t": "Univer führt den Import und Export von Excel-Dateien als kommerzielle Funktionen auf, ab $99 pro Monat. Wir haben die kommerzielle Version nicht ausprobiert."
+    },
+    "rev:univer:compat.table.row[1].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "rev:univer:compat.table.row[1].c[1]": {
+      "h": "a71af021a140",
+      "t": "Du kannst die Zellen kopieren, musst das Ergebnis aber selbst prüfen."
+    },
+    "rev:univer:compat.table.row[2].c[0]": {
+      "h": "91bfd82ecb8b",
+      "t": "Den Speicherplatz richtest du selbst ein"
+    },
+    "rev:univer:compat.table.row[2].c[1]": {
+      "h": "389b10c2ad7d",
+      "t": "Univer Sheets speichert nichts, bis ein Entwickler diese Funktion ergänzt. Lege fest, wo Änderungen gespeichert werden, bevor Kunden die App nutzen."
+    },
+    "rev:univer:story:in-your-own-page.heading": {
+      "h": "684f5d7b19de",
+      "t": "Kannst du Univer Sheets in deine eigene Webseite einbauen?"
+    },
+    "rev:univer:story:in-your-own-page.b[0].t[0]": {
+      "h": "b5715a986f22",
+      "t": "**Ja, und das ist der Hauptgrund, Univer zu wählen.** Entwickler können das Tabellenblatt in eine Webseite einbauen und ihren eigenen Speicher bereitstellen. Das bedeutet auch zusätzlichen Aufwand: Univer speichert für deine Kunden nichts, bis du festlegst, wohin die Änderungen gehen. Wenn du nur selbst eine Tabellenkalkulation brauchst, ist GridCraft unkomplizierter."
+    },
+    "rev:univer:story:in-your-own-page.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Quelle: "
+    },
+    "rev:univer:story:in-your-own-page.credit[1]": {
+      "h": "0d5818bc09fa",
+      "t": "Univer Sheets in eine Seite einbauen"
+    },
+    "rev:univer:story:in-your-own-page.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:univer:story:formulas.heading": {
+      "h": "dbe88c49b8be",
+      "t": "Funktionieren deine Formeln in Univer Sheets?"
+    },
+    "rev:univer:story:formulas.b[0].t[0]": {
+      "h": "832883aa5e05",
+      "t": "**Mit XLOOKUP kannst du einen Preis nachschlagen, mit FILTER eine Liste eingrenzen.** Beide funktionierten, ebenso die sieben anderen Formeln, die wir ausprobiert haben. Als wir eine Menge änderten, wurde die Summe aktualisiert. Prüfe Univers Liste der unterstützten Formeln, wenn du auf eine bestimmte Excel-Funktion angewiesen bist."
+    },
+    "rev:univer:story:formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Quelle: "
+    },
+    "rev:univer:story:formulas.credit[1]": {
+      "h": "70187e2866ec",
+      "t": "Univers Formel-Dokumentation"
+    },
+    "rev:univer:story:formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:univer:story:what-costs-extra.heading": {
+      "h": "2e50b98ff382",
+      "t": "Wofür verlangt Univer Sheets Geld?"
+    },
+    "rev:univer:story:what-costs-extra.b[0].t[0]": {
+      "h": "74d8c292ec35",
+      "t": "**Für vieles, was Excel-Nutzer erwarten.** Univer führt Excel-Dateien, Diagramme, PivotTables, Drucken, Versionsverlauf und gemeinsames Bearbeiten in Echtzeit als kommerzielle Funktionen auf. Der Preis beginnt bei $99 pro Monat oder $1,000 pro Jahr. Er richtet sich danach, wie viele Personen gleichzeitig bearbeiten und wie viele Dateien du exportierst, nicht danach, wie viele Personen deine App nutzen.\n\nEntwickler können diese Tools während der Entwicklung kostenlos ausprobieren, mit bis zu drei gleichzeitigen Verbindungen und zehn Exporten pro Monat ohne Wasserzeichen. Für eine einfache Zusammenfassung ohne Bezahlung gibt es unter Apps & Mods den kostenlosen Mod Quick pivot. Er erstellt eine einmalige Kopie. Führe ihn daher erneut aus, wenn sich deine Zahlen ändern."
+    },
+    "rev:univer:story:what-costs-extra.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "rev:univer:story:what-costs-extra.credit[1]": {
+      "h": "72ec454057a4",
+      "t": "Univers Preise"
+    },
+    "rev:univer:story:what-costs-extra.credit[2]": {
+      "h": "6201111b83a0",
+      "t": " und "
+    },
+    "rev:univer:story:what-costs-extra.credit[3]": {
+      "h": "bf560ca19b31",
+      "t": "so funktioniert Quick pivot"
+    },
+    "rev:univer:story:what-costs-extra.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:univer:qa[0][0]": {
+      "h": "05097b899d38",
+      "t": "Ist Univer Sheets wirklich kostenlos?"
+    },
+    "rev:univer:qa[0][1]": {
+      "h": "b71085b306e2",
+      "t": "**Die Grundfunktionen sind kostenlos, auch in einem Produkt, das du verkaufst.** Die Software ist Open Source unter der Apache 2.0-Lizenz. Für Excel-Dateien, Diagramme, PivotTables, Drucken und gemeinsames Bearbeiten in Echtzeit brauchst du die kommerzielle Version, ab $99 pro Monat."
+    },
+    "rev:univer:qa[0][2]": {
+      "h": "72ec454057a4",
+      "t": "Univers Preise"
+    },
+    "rev:univer:qa[1][0]": {
+      "h": "e1794132175a",
+      "t": "Kann ich Univer Sheets ohne Programmierkenntnisse nutzen?"
+    },
+    "rev:univer:qa[1][1]": {
+      "h": "464146d7b3a7",
+      "t": "**Ja, für einfache Aufgaben.** Die Agent-Native-Version öffnet sich als einfache Tabellenkalkulation und speichert auf Ihrem Computer. Univer führt Excel-Dateien und Diagramme als kostenpflichtige Funktionen auf."
+    },
+    "rev:univer:qa[1][2]": {
+      "h": "c17c11ee8f82",
+      "t": "Univer Sheets herunterladen"
+    },
+    "rev:univer:qa[2][0]": {
+      "h": "5286ede38a0b",
+      "t": "Können mehrere Personen dasselbe Univer-Sheet bearbeiten?"
+    },
+    "rev:univer:qa[2][1]": {
+      "h": "fef0e9cfd710",
+      "t": "**Nur in der kommerziellen Version.** Dafür wird der Univer-Server benötigt, den Sie selbst betreiben. Wenn Sie kostenlos gemeinsam in Echtzeit bearbeiten möchten, ist Google Sheets die einfachere Wahl."
+    },
+    "rev:univer:qa[2][2]": {
+      "h": "72ec454057a4",
+      "t": "Preise von Univer"
+    },
+    "rev:univer:qa[3][0]": {
+      "h": "bae0aaeac364",
+      "t": "Funktioniert Univer Sheets auf dem Smartphone?"
+    },
+    "rev:univer:qa[3][1]": {
+      "h": "0d89a6b6ec8c",
+      "t": "**Hier wurde es nicht getestet, testen Sie es also, bevor Sie sich darauf verlassen.** Univer bietet eine Version seiner Steuerelemente für Smartphones an. Ein Bericht zu Version 1.0.4 sagt, dass im auf Smartphone-Größe eingestellten Browser im Zellmenü „Copy“, „Cut“ und „Paste“ fehlten."
+    },
+    "rev:univer:qa[3][2]": {
+      "h": "23d5d98d4bac",
+      "t": "Der Bericht zur Nutzung auf Smartphones"
+    },
+    "rev:univer:qa[4][0]": {
+      "h": "ce60f3904045",
+      "t": "Kann ich Univer Sheets um Funktionen erweitern?"
+    },
+    "rev:univer:qa[4][1]": {
+      "h": "a4f41a99809b",
+      "t": "**Ja.** Sie können den Quellcode ändern, ein eigenes Plugin schreiben oder mit einem kostenlosen Mod aus „Apps & Mods“ beginnen, zum Beispiel mit einem zum Vergleichen zweier Tabellen."
+    },
+    "rev:univer:qa[4][2]": {
+      "h": "0a0253568185",
+      "t": "Mods für Univer Sheets ansehen"
+    },
+    "rev:univer:rep:fb[0].love": {
+      "h": "885598f6cf7b",
+      "t": "Ein Entwickler, der damit arbeitet, nennt es **sehr leistungsstark**."
+    },
+    "rev:univer:rep:fb[0].miss": {
+      "h": "89e671744d23",
+      "t": "Derselbe Entwickler fand die Nutzung schwierig und wünschte sich **bessere Dokumentation**."
+    },
+    "rev:univer:rep:fb[0].q[0].text": {
+      "h": "95f8e9cd4306",
+      "t": "Meine Erfahrung damit: Es ist sehr leistungsstark, aber wegen des erforderlichen Boilerplate-Codes, der lückenhaften Dokumentation und der Tatsache, dass es offenbar hauptsächlich für den chinesischen Markt entwickelt wird, recht schwierig zu bedienen."
+    },
+    "rev:univer:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:univer:note:excel-macros": {
+      "h": "637c6df8bc7b",
+      "t": "Univer Sheets kann keine Excel-Makros ausführen. Entwickler können es mit eigenem Code automatisieren."
+    },
+    "rev:univer:note:importing-and-cleaning-data-on-repeat": {
+      "h": "e138d437d717",
+      "t": "Excel erledigt das mit Power Query. In der Dokumentation von Univer wurde nichts Vergleichbares gefunden."
+    },
+    "rev:univer:note:several-people-editing-at-once": {
+      "h": "a383e6b85e1d",
+      "t": "Univer Sheets bietet dies nur in der kommerziellen Version."
+    },
+    "rev:univer:note:pivottables": {
+      "h": "8605c58ac401",
+      "t": "PivotTables gibt es in der kommerziellen Version. Der kostenlose Mod Quick pivot erstellt eine einmalige Zusammenfassung nach Gruppen."
+    },
+    "rev:univer:note:charts-that-follow-your-data": {
+      "h": "258760736be8",
+      "t": "Univer Sheets bietet Diagramme nur in der kommerziellen Version."
+    },
+    "rev:univer:note:opens-and-saves-excel-files": {
+      "h": "23a1894f07ce",
+      "t": "Univer führt den Import und Export von Excel-Dateien als kostenpflichtige Funktionen auf."
+    },
+    "rev:univer:note:sorting-and-filtering": {
+      "h": "c6d69fd48dc5",
+      "t": "Beide Apps bieten Sortierfunktionen und Filter. Beim Sortieren einer Liste mit 24 Verkäufen in Univer Sheets blieben alle Zeilen zusammen. Beim Löschen gefilterter Zeilen blieben die ausgeblendeten Zeilen erhalten."
+    },
+    "rev:univer:note:cell-formulas": {
+      "h": "1c5c9b303ab9",
+      "t": "Neun in Univer Sheets getestete Formeln lieferten die richtigen Ergebnisse. Prüfen Sie die Liste der unterstützten Funktionen, bevor Sie eine Arbeitsmappe übertragen."
+    },
+    "gr:reviews/univer:Univer Sheets:Performance.s": {
+      "h": "0b55850977f4",
+      "t": "Die kostenlose Version von Univer Sheets kann keine Excel-Datei öffnen oder speichern und daher nicht dieselben Aufgaben wie Excel erledigen."
+    },
+    "gr:reviews/univer:Univer Sheets:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/univer:Univer Sheets:User feedback.s": {
+      "h": "ced0289ac6a9",
+      "t": "Wir haben weniger als 10 Erfahrungsberichte aus erster Hand zum Tabelleneditor von Univer verifiziert und daher das Nutzer-Feedback nicht bewertet."
+    },
+    "gr:reviews/univer:Univer Sheets:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Zu wenige Berichte"
+    }
+  }
+}
