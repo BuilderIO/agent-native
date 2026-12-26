@@ -1320,6 +1320,54 @@
       "h": "5dbcd7cc863b",
       "t": "在 Comments 面板中输入 @，然后选择已连接的助手。发布前请检查文本。"
     },
+    "mod:pdfcraft-find-duplicates:intro": {
+      "h": "c1d597d06748",
+      "t": "PdfCraft 在本机比较页面，保留第一次出现的页面，只选中后面的副本。"
+    },
+    "mod:pdfcraft-find-duplicates:points.0": {
+      "h": "e74b2d202356",
+      "t": "隐藏文字或小字可能不同。分开扫描的页面通常不会匹配。"
+    },
+    "mod:pdfcraft-find-duplicates:points.1": {
+      "h": "acbfbeda2055",
+      "t": "含链接、批注、表单字段或无法显示的页面会被跳过。"
+    },
+    "mod:pdfcraft-find-duplicates:howTo": {
+      "h": "55555d5f9042",
+      "t": "选择 Edit → Pages → Find duplicate pages。删除前请逐一核对，取消选中要保留的页面。"
+    },
+    "mod:photocraft-layer-names:intro": {
+      "h": "2f9f64fdef0f",
+      "t": "把五个名称中的 Spring 改为 Summer，其余部分和海报文字保持不变。"
+    },
+    "mod:photocraft-layer-names:points.0": {
+      "h": "ce30367843f1",
+      "t": "只修改所选图层和组。查找区分大小写并替换所有完全匹配的文字。"
+    },
+    "mod:photocraft-layer-names:points.1": {
+      "h": "5894c168f7bf",
+      "t": "可预览匹配数和示例。撤销一次即可恢复所有名称。"
+    },
+    "mod:photocraft-layer-names:howTo": {
+      "h": "47f6a28082c5",
+      "t": "选择图层，打开 Layer → Find and Replace Layer Names。替换栏留空即可删除查找的文字。"
+    },
+    "mod:openpencil-copy-all-text:intro": {
+      "h": "3eea6121da68",
+      "t": "从标题到按钮文案，整张卡片的文字都能粘贴为纯文本。"
+    },
+    "mod:openpencil-copy-all-text:points.0": {
+      "h": "59a98d97b856",
+      "t": "从上往下复制，同一高度从左往右。嵌套文字只复制一次。"
+    },
+    "mod:openpencil-copy-all-text:points.1": {
+      "h": "081953be61a7",
+      "t": "跳过隐藏或完全透明的文字，但包括被裁剪或遮盖的文字。分享前请检查。"
+    },
+    "mod:openpencil-copy-all-text:howTo": {
+      "h": "e923b183d66f",
+      "t": "右键点击选区，选择 Copy/Paste as → Copy all text。"
+    },
     "mod:pdfcraft-find-blanks:intro": {
       "h": "889781e5e321",
       "t": "在双面扫描件中查找空白背面，不会自动删除任何内容。"
