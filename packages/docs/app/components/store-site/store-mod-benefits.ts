@@ -359,7 +359,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Export the same layer or frame at 1x, 2x and 3x together, instead of adding and naming each size by hand.",
     points: [
-      "The larger sizes get @2x and @3x suffixes set for you.",
+      "You don’t have to type the @2x and @3x suffixes yourself.",
       "SVG and WebP can sit in the same set, and a check mark shows which presets are active.",
       "Choose a checked preset again, or Undo once, to take the whole set back out.",
     ],
@@ -381,7 +381,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Preview a page the way readers with color vision differences may see it, and catch anything that makes sense only by color.",
     points: [
-      "Four simulations are available: Protanopia, Deuteranopia, Tritanopia and Achromatopsia, plus Normal for the original colors.",
+      "You can preview Protanopia, Deuteranopia, Tritanopia or Achromatopsia, and flip back to Normal for the original colors.",
       "If two chart lines blend together, give them different patterns or label each line directly.",
       "The simulations approximate full severity, and switching modes never adds an undo step.",
     ],
@@ -416,7 +416,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "Pinned swatches lead the grid with an outline, ahead of the current, page and recent colors.",
       "Pins stay after you reload and follow you between files.",
-      "Up to 24 colors can be pinned, and duplicates are treated as one color.",
+      "You can pin up to 24 colors, with duplicates treated as one color, and Shift+click a pin to move it to the front. Pinning a 25th color drops the last one.",
     ],
     howTo:
       "Right-click a swatch in the Fill color picker and choose Pin swatch. Right-click a pinned swatch to unpin it.",
@@ -482,7 +482,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "Drag across the picture to compare expected and actual, or show only the changed pixels so a missing button stands out.",
       "Fix the page and run the test again, and the picture goes away when it passes.",
-      "For Playwright projects with saved reference screenshots. Apple silicon Mac only.",
+      "You need a Playwright project with saved reference screenshots, on an Apple silicon Mac.",
     ],
     howTo:
       "In a project with Playwright and saved reference screenshots, click the triangle next to a test. If the page has changed, the picture appears under the failing line.",
@@ -491,8 +491,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Read a code diff with the formatting noise taken out, so the one changed calculation is what you actually look at.",
     points: [
-      "Indentation, line wraps, quote style, optional semicolons, trailing commas and comment reflows are ignored.",
-      "Uses Difftastic when it is installed, and otherwise falls back to a built-in structural comparison for TypeScript, JavaScript, JSON, CSS, HTML and plain text.",
+      "You can ignore indentation, line wraps, quote style, optional semicolons, trailing commas and comment reflows.",
+      "You can let it use Difftastic if you have it installed, or its built-in structural comparison for TypeScript, JavaScript, JSON, CSS, HTML and plain text otherwise.",
       "Turning the mod off in the Store removes its task, shortcut and helper while keeping your own Zed settings untouched.",
     ],
     howTo:
@@ -502,7 +502,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Open a VS Code workspace file once and get every local project folder together in one Zed window.",
     points: [
-      "Relative paths, ~/ paths and file:// links are resolved, and duplicate folders are opened only once.",
+      "You can use relative paths, ~/ paths and file:// links, and each folder opens only once.",
       "Remote folders, missing paths and VS Code-only settings are skipped, so a mixed workspace still opens its local folders.",
       "Turning the mod off in the Store removes its task, shortcut and helper while keeping your own Zed settings untouched.",
     ],
@@ -566,7 +566,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Open each design file in its own tab, so moving between files does not mean reopening them.",
     points: [
-      "Each file keeps its own tab while you work, instead of one document replacing the last.",
+      "You can switch between files without reopening the one you just left.",
     ],
     howTo: "Open a design file; it gets a tab of its own.",
   },
@@ -606,7 +606,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Spot every repeated value or row in a selection, then copy clean data to a new sheet without picking duplicates out by hand.",
     points: [
       "Values mode finds repeats anywhere in the selection; Rows mode compares the selected columns together. Every occurrence is highlighted, including the first.",
-      "Matching ignores case and extra spaces, empty cells and rows do not count, and numbers and text stay distinct.",
+      "You match repeats regardless of case and extra spaces; empty cells and rows don’t count, and numbers stay distinct from text.",
       "Copy unique rows keeps the first of each distinct row, Trim extra spaces keeps every nonempty row, and the original sheet stays unchanged.",
     ],
     howTo:
@@ -628,7 +628,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Keep only the newest record for each ID, with older rows saved aside and anything doubtful sent to review instead of being guessed.",
     points: [
       "Preview shows which records will be kept before you create anything; IDs match exactly, including case and value type.",
-      "Tied newest dates, invalid dates and missing IDs send all of that ID’s records to Review dates.",
+      "You can spot records tied on date, with invalid dates or no ID, in Review dates instead of guessing which is newest.",
       "Create sheets copies values and formatting to Latest records and Excluded rows, the source stays intact, and one Undo removes all three result sheets.",
     ],
     howTo:
