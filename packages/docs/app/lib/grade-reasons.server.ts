@@ -794,8 +794,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these two because we don’t have the same photo library set up in both.",
-        status: "Not tested",
+          "In our trial, Immich reported all 520 photos uploaded, but all 17 visible thumbnails showed errors when we reloaded the album immediately. Reloading after Immich finished making the thumbnails worked. We couldn’t tell from the upload count when the album was ready.",
+        status: "Not graded",
       },
     },
     "Ente Photos": {
@@ -806,8 +806,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Ente Photos, because we don’t have the same photo library set up in both apps.",
-        status: "Not tested",
+          "We planned to compare Ente Photos with Immich, but we couldn’t tell when the album was ready in Immich. Without a fair finish for one of the three tasks, we didn’t time either app.",
+        status: "Not graded",
       },
     },
   },
@@ -2210,15 +2210,15 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these two because we don’t have the same photo library set up in both.",
-        status: "Not tested",
+          "In our trial, Immich reported all 520 photos uploaded, but all 17 visible thumbnails showed errors when we reloaded the album immediately. Reloading after Immich finished making the thumbnails worked. We couldn’t tell from the upload count when the album was ready.",
+        status: "Not graded",
       },
     },
     "Ente Photos": {
       Performance: {
         sentence:
-          "We haven’t timed Ente Photos, because we don’t have the same photo library set up in both apps.",
-        status: "Not tested",
+          "We planned to compare Ente Photos with Immich, but we couldn’t tell when the album was ready in Immich. Without a fair finish for one of the three tasks, we didn’t time either app.",
+        status: "Not graded",
       },
     },
   },
