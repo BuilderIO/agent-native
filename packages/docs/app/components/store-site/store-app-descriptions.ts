@@ -139,7 +139,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   vectorcraft: [
     "VectorCraft is a free drawing app for logos, icons and lettering. You can reshape individual curves and scale the finished artwork from a business card to a storefront sign.",
     "For a bird logo, start with a photo and choose Image Trace, then Expand. Now you can smooth the outline of a wing or change the color of the beak independently.",
-    "Get installs the web edition. VectorCraft is still in alpha, and layers or effects can disappear when you save an Illustrator file. Keep the original.",
+    "Get installs the web app, which is still in alpha. Keep the original Illustrator file because layers or effects can disappear when you save a copy.",
   ],
   design: [
     "Agent-Native Design turns a description, a reference image or an HTML page into an interactive prototype. It suits teams that want to compare working pages side by side before committing to a design.",
@@ -208,9 +208,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Check Downloads after an export because the ZIP file can be missing even when Memos says the download started. If you copy text by hand, save attachments separately.",
   ],
   notecraft: [
-    "NoteCraft is a free notebook for people who like to sketch beside their notes. You can put text, pictures and drawings wherever you want on a page.",
-    "Sketch a room, type measurements beside the walls and add a checklist of furniture to move.",
-    "This edition keeps notebooks inside the app on your computer. The File menu can freeze, notebook exports can fail and deleting a page or section can trigger a recycle bin error. Keep a second copy of anything important.",
+    "NoteCraft is a free notebook for people who sketch beside their notes. Move text, pictures and drawings anywhere on a page.",
+    "Sketch a room, add measurements beside the walls and keep a furniture checklist next to the plan.",
+    "Keep a second copy because this version stores notebooks inside the app and exports can fail. The File menu can freeze, and deleting a page or section can trigger a recycle bin error.",
   ],
   openslide: [
     "Open Slide is a free presentation editor for new widescreen talks. In Agent-Native you edit slides by hand on your computer.",
