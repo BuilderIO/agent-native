@@ -53,8 +53,8 @@
       "t": "FreeCAD 是一款免费的开源 CAD 应用，可用于设计新零件、装配体和铣削加工任务。打开客户的 SOLIDWORKS 零件更棘手，所以请对方优先提供 STEP 文件。"
     },
     "rev:freecad:v.intro": {
-      "h": "09d1604586ab",
-      "t": "**FreeCAD 是一款免费的 3D 设计应用，适合希望在同一处设计零件、检查配合情况并规划铣削切削的用户。**如果供应商希望您编辑 SOLIDWORKS 草图，请询问他们是否可以接受 STEP 模型。"
+      "h": "c0b05999cb5d",
+      "t": "FreeCAD 将 3D 设计和铣削工具整合在一款免费应用中。供应商要求您移动一个孔时，**原始草图有多少内容可以编辑**就很重要。"
     },
     "rev:freecad:v.good[0]": {
       "h": "f0267045b825",
@@ -121,8 +121,8 @@
       "t": "FreeCAD 中带有两个孔的灰色支架。视图从斜角转为正上方，然后再转回来。"
     },
     "rev:freecad:perf": {
-      "h": "1871b17d10b2",
-      "t": "**打开大型模型时，SolidCraft 最省时间。**整个模型大约一秒就显示出来，而 FreeCAD 用了八秒。\n\nSolidCraft 导出也更快；FreeCAD 调整大小完成得更快，但在这项操作中崩溃过一次。\n\n如果您经常收到供应商的大型模型，可以更看重打开速度。我们只计时了一个大型模型，因此不要认为单个支架也能省下同样多的时间。"
+      "h": "0aa6b1dbffed",
+      "t": "**与 FreeCAD 相比，SolidCraft 用起来很快**，尤其是在打开大型模型时。在 SolidCraft 中，我们大约一秒就能看到整个模型，而 FreeCAD 花了八秒。\n\nSolidCraft 导出模型所用的时间也大约只有 FreeCAD 的一半。FreeCAD 调整模型大小快了半秒，不过在这项操作中崩溃过一次。\n\n我们在 Mac 上测试了一个大型模型。我们没有测 SOLIDWORKS 的用时，它运行于 Windows。"
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -197,16 +197,16 @@
       "t": "尝试的 10 个文件全部无法打开，仅测试了打开功能"
     },
     "rev:freecad:compat.table.row[0].c[1]": {
-      "h": "fae3a31ea07f",
-      "t": "请对方提供 STEP 副本。我们尝试的原生零件都无法打开，而且没有尝试原生装配体。"
+      "h": "4001b9f8e0b6",
+      "t": "**请对方提供 STEP 副本。** 我们的原生零件文件都无法打开，也没有尝试打开原生装配体文件。"
     },
     "rev:freecad:compat.table.row[1].c[0]": {
       "h": "bec9d8cd1e0b",
       "t": "可以编辑，但颜色可能会变化"
     },
     "rev:freecad:compat.table.row[1].c[1]": {
-      "h": "8833168c605b",
-      "t": "请在工程图中注明表面处理。我们在 FreeCAD 中将三个 STEP 零件的边缘倒圆后重新打开，其中电机喇叭丢失了金色表面处理，轴承嵌件则变成了灰色。我们没有测试草图或装配配合的传递情况。"
+      "h": "b11614d38cad",
+      "t": "**在工程图上注明表面处理。** 我们在 FreeCAD 中将三个 STEP 零件的边缘倒圆后重新打开，其中一个电机喇叭的金色表面处理消失了，一个轴承衬套变成了灰色。我们没有测试草图或装配配合的传输。"
     },
     "rev:freecad:compat.table.row[2].c[0]": {
       "h": "22e9e3d9b980",
@@ -369,12 +369,12 @@
       "t": "Hacker News，2026"
     },
     "rev:freecad:rep:fb[0].q[1].text": {
-      "h": "a94a23fbd538",
-      "t": "Solidworks 崩溃导致工作丢失，或者和同事折腾文件版本管理，真的很烦人。"
+      "h": "81aeaa222978",
+      "t": "Solidworks 是一款极难上手的 CAD 系统。"
     },
     "rev:freecad:rep:fb[0].q[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News，2024"
+      "h": "dc4a84613fd5",
+      "t": "Family Woodworking，2026年3月13日"
     },
     "rev:freecad:rep:fb[1].love": {
       "h": "b62fe34bac69",
@@ -513,8 +513,8 @@
       "t": "需要 Premium 方案。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "1871b17d10b2",
-      "t": "**打开大型模型时，SolidCraft 最省时间。**整个模型大约一秒就显示出来，而 FreeCAD 用了八秒。\n\nSolidCraft 导出也更快；FreeCAD 调整大小完成得更快，但在这项操作中崩溃过一次。\n\n如果您经常收到供应商的大型模型，可以更看重打开速度。我们只计时了一个大型模型，因此不要认为单个支架也能省下同样多的时间。"
+      "h": "0aa6b1dbffed",
+      "t": "**与 FreeCAD 相比，SolidCraft 用起来很快**，尤其是在打开大型模型时。在 SolidCraft 中，我们大约一秒就能看到整个模型，而 FreeCAD 花了八秒。\n\nSolidCraft 导出模型所用的时间也大约只有 FreeCAD 的一半。FreeCAD 调整模型大小快了半秒，不过在这项操作中崩溃过一次。\n\n我们在 Mac 上测试了一个大型模型。我们没有测 SOLIDWORKS 的用时，它运行于 Windows。"
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -589,8 +589,8 @@
       "t": "暂时无法测试"
     },
     "gr:reviews/freecad:SOLIDWORKS:Development.s": {
-      "h": "c94f4e22f19e",
-      "t": "我们无法打开 SOLIDWORKS 服务包日历，也没有找到其他完整的更新日期列表。"
+      "h": "a14ce57ca7fb",
+      "t": "截至2026年11月的过去12个月中，我们在其中5个月找到了 SOLIDWORKS 更新记录：2月、4月、7月、9月和11月。其余7个月的情况无法确认，因此不予评分。"
     },
     "gr:reviews/freecad:SOLIDWORKS:Development.st": {
       "h": "5f1009f86533",
