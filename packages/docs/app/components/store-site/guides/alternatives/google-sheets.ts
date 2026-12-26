@@ -6,7 +6,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   slug: "google-sheets",
   credits: [
     {
-      text: "Univer Sheets picture: our test page. The version from our Store looks a little different.",
+      text: "Univer Sheets picture: our test page. The version in Apps & Mods looks a little different.",
     },
   ],
   lead: "**Google Sheets is hard to beat when several people work in one spreadsheet.** For a sheet only you use, a free app that keeps Excel files on your computer can do the job, as long as your formulas survive the move.",
@@ -194,7 +194,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           src: "/store-preview/workflows/office-univer.webp",
           alt: "Univer Sheets with a table of bird counts for eight places and a formula that adds up each row",
           caption:
-            "Our test page. The version from our Store looks a little different.",
+            "Our test page. The version in Apps & Mods looks a little different.",
           width: 1440,
           height: 915,
         },

@@ -1268,10 +1268,6 @@ it.each([
     "solidworks",
     "Wir haben die Geschwindigkeit von SolidCraft 0.71.0 auf einem Mac gemessen.",
   ],
-  [
-    "lightroom",
-    "Wir haben die Geschwindigkeit von Lightroom Classic gemessen, der Desktop-App aus demselben Adobe-Abo.",
-  ],
 ])(
   "says what readers need to know about the speed grades on the German %s page",
   async (slug, note) => {

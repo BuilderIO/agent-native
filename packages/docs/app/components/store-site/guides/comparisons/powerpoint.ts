@@ -4,7 +4,7 @@ import type { GuideData } from "./types";
 export const powerpoint: GuideData = {
   slug: "powerpoint",
   gridIntro:
-    "**Of the two free apps, only DeckCraft opens and saves PowerPoint files.** Open Slide has no PowerPoint importer, so start it from a blank deck or from slides your agent writes as code.",
+    "**Of the two alternatives we tested, only DeckCraft opens and saves PowerPoint files.** Open Slide has no PowerPoint importer, so start it from a blank deck or from slides your agent writes as code. Google Slides isn’t in this table because we haven’t compared it feature by feature yet.",
   grid: {
     apps: ["Microsoft PowerPoint", "DeckCraft", "Open Slide"],
     rows: [

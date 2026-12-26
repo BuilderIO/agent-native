@@ -1,4 +1,3 @@
-import { datagripPerformance } from "../datagrip-performance";
 import type { OriginalGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -51,7 +50,6 @@ export const datagrip: OriginalGuide = {
     },
   ],
   guideLink: "Compare DataGrip alternatives",
-  performance: datagripPerformance,
   studies: [
     {
       kind: "images",

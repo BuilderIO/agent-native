@@ -15,6 +15,7 @@ import {
   productText,
   reviewFor,
   reviews,
+  ungradedApps,
 } from "../components/store-site/guides";
 import {
   guideData,
@@ -123,6 +124,7 @@ import {
   gradeNotesMarkdown,
   gradesMarkdown,
   originalValues,
+  ungradedValues,
 } from "../components/store-site/store-scoring";
 import {
   comparisonTrial,
@@ -352,9 +354,11 @@ export function buildAlternativesPages(
         ...guideScore(row),
         row,
       }));
+      const ungraded = locale === "en-US" ? ungradedApps(guide?.slug) : [];
       const products = [
         originalValues(report?.originalScores),
         ...results.map((result) => appValues(result)),
+        ...ungraded.map(({ name }) => ungradedValues(name)),
       ];
       const coverage = gradeCoverage(products);
       const slug = locale === "en-US" ? guide?.slug : undefined;
@@ -376,6 +380,7 @@ export function buildAlternativesPages(
           ? localizedFeatureRows(locale, guide.slug, localizedGrid)
           : {};
       const names = grid?.apps ?? [];
+      const listed = [...names, ...ungraded.map(({ name }) => name)];
       const written = fieldwork?.feedback ?? pilotFeedback(names);
       // The page also shows the counts of apps without a text of their own.
       const feedback = [
@@ -505,6 +510,12 @@ export function buildAlternativesPages(
                     "",
                   ];
                 }),
+                ...ungraded.flatMap(({ name, href }) => [
+                  "### " + link(name, href),
+                  "",
+                  ...gradesMarkdown(ungradedValues(name), coverage.shown),
+                  "",
+                ]),
                 ...(fieldwork?.trial?.pairedGradeNotice
                   ? [fieldwork.trial.pairedGradeNotice, ""]
                   : []),
@@ -937,7 +948,7 @@ export function buildAlternativesPages(
             ? [
                 "## Price",
                 "",
-                ...names.flatMap((name) => {
+                ...listed.flatMap((name) => {
                   const price =
                     slug === "photoshop" ? editorPrice(name) : prices[name];
                   return price
@@ -974,7 +985,7 @@ export function buildAlternativesPages(
                 "",
                 "## Customization",
                 "",
-                ...names.flatMap((name) => {
+                ...listed.flatMap((name) => {
                   const custom = options[name];
                   return custom
                     ? ["- " + name + " · " + link(custom.note, custom.url)]

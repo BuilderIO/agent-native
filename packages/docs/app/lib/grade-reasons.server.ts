@@ -509,6 +509,7 @@ export const gradeReasons: Partial<
           "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
     },
     DataGrip: {
       Compatibility: {
@@ -516,6 +517,7 @@ export const gradeReasons: Partial<
           "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
     },
     DbGate: {
       Compatibility: {
@@ -523,6 +525,7 @@ export const gradeReasons: Partial<
           "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DbGate.",
@@ -1112,6 +1115,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/lightroom": {
     "Adobe Lightroom": {
+      Performance: checkingLightroom(),
       Compatibility: {
         sentence:
           "We haven’t checked whether Lightroom keeps adjustments editable when exported raw photos are reopened.",
@@ -1136,6 +1140,7 @@ export const gradeReasons: Partial<
           "We haven’t checked whether darktable keeps adjustments editable when photos are reopened in another app.",
         status: "Not tested",
       },
+      Performance: checkingLightroom(),
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for darktable.",
@@ -2014,6 +2019,7 @@ export const gradeReasons: Partial<
           "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
     },
     TablePlus: {
       Compatibility: {
@@ -2021,6 +2027,7 @@ export const gradeReasons: Partial<
           "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
     },
     DbGate: {
       Compatibility: {
@@ -2028,6 +2035,7 @@ export const gradeReasons: Partial<
           "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DbGate.",
@@ -2523,6 +2531,7 @@ export const gradeReasons: Partial<
           "Both connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
     },
     DataGrip: {
       Compatibility: {
@@ -2530,6 +2539,7 @@ export const gradeReasons: Partial<
           "Both connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
     },
   },
   "reviews/deckcraft": {
@@ -2903,6 +2913,7 @@ export const gradeReasons: Partial<
   },
   "reviews/lightcraft": {
     "Adobe Lightroom": {
+      Performance: checkingLightroom(false),
       Compatibility: {
         sentence:
           "We haven’t checked whether Lightroom keeps adjustments editable when exported raw photos are reopened.",
@@ -3835,6 +3846,27 @@ export const gradeReasons: Partial<
   },
 };
 
+function checkingLightroom(
+  withDarktable = true,
+): NonNullable<GradeReasons["Performance"]> {
+  return {
+    sentence:
+      "We’re checking our speed test of Lightroom Classic, RawTherapee and darktable again, so we’ve removed their speed grades for now.",
+    status: "Not graded",
+    overallNote: withDarktable
+      ? {
+          key: "grades.recheckLightroom",
+          english:
+            "Speed doesn’t count toward Overall for Lightroom Classic, RawTherapee and darktable right now, because we’re checking that test again. That’s the only reason Lightroom’s score went up and darktable’s went down.",
+        }
+      : {
+          key: "grades.recheckLightroomOnly",
+          english:
+            "Speed doesn’t count toward Overall for Lightroom Classic, RawTherapee and darktable right now, because we’re checking that test again. That’s the only reason Lightroom’s score went up.",
+        },
+  };
+}
+
 function checkingAutoCAD(): NonNullable<GradeReasons["Performance"]> {
   return {
     sentence:
@@ -3844,6 +3876,19 @@ function checkingAutoCAD(): NonNullable<GradeReasons["Performance"]> {
       key: "grades.recheckAutoCAD",
       english:
         "Speed doesn’t count toward Overall for AutoCAD and CADCraft right now, because we’re checking that test again. That’s the only reason AutoCAD’s grade went up and CADCraft’s went down.",
+    },
+  };
+}
+
+function checkingDatabases(): NonNullable<GradeReasons["Performance"]> {
+  return {
+    sentence:
+      "We’re checking our speed test of TablePlus, DataGrip, DBeaver and DbGate again, so we’ve removed their speed grades for now.",
+    status: "Not graded",
+    overallNote: {
+      key: "grades.recheckDatabases",
+      english:
+        "Speed doesn’t count toward Overall for TablePlus, DataGrip, DBeaver and DbGate right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
     },
   };
 }

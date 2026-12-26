@@ -1,11 +1,8 @@
-import { datagripTrial, dbgateTrial } from "../datagrip-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagrip: GuideData = {
   slug: "datagrip",
-  trial: datagripTrial,
-  additionalTrials: [dbgateTrial],
   grid: {
     apps: ["DataGrip", "DBeaver", "DbGate"],
     rows: [
@@ -391,7 +388,7 @@ export const datagrip: GuideData = {
     ],
     [
       "Who should stay with DataGrip?",
-      "**Stay if you compare databases, chart results and rename things often.** No one free app here does all of that. Stay, too, if you only use it for personal projects, where it’s already free. Switch if you mostly look things up and fix the odd row.",
+      "**Stay if you compare databases, chart results and rename things often.** No one free app here does all of that. Switch if you mostly look things up and fix the odd row.",
       "How DataGrip compares two databases",
       "https://www.jetbrains.com/help/datagrip/schema-comparison-and-migration.html",
     ],

@@ -6,7 +6,7 @@ export const excelAlternatives: AlternativesGuide = {
   slug: "excel",
   credits: [
     {
-      text: "Univer Sheets picture: our test page. The version from our Store looks a little different.",
+      text: "Univer Sheets picture: our test page. The version in Apps & Mods looks a little different.",
     },
     { text: "Excel template: Microsoft" },
   ],
@@ -341,7 +341,7 @@ export const excelAlternatives: AlternativesGuide = {
           src: "/store-preview/workflows/office-univer.webp",
           alt: "Univer Sheets with a table of bird counts for eight places and a formula that adds up each row",
           caption:
-            "Our test page. The version from our Store looks a little different.",
+            "Our test page. The version in Apps & Mods looks a little different.",
           width: 1440,
           height: 915,
         },

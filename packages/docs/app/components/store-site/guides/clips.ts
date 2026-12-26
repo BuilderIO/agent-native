@@ -324,7 +324,7 @@ export const figcraftRadius: StudyClip = {
     "/store-preview/guides/figcraft/figcraft-radius-clip.webp?v=7f0cc8e578",
   width: 1280,
   height: 800,
-  alt: "A 300 by 220 rectangle selected in FigCraft. Setting Corner radius to 28 rounds all four corners, then setting it back to 0 restores sharp corners.",
+  alt: "A rectangle in FigCraft changes from sharp corners to rounded corners and back again as the corner radius changes.",
 };
 
 export const lightcraftExposure: StudyClip = {

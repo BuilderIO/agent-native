@@ -210,7 +210,7 @@ export const figcraft: AppGuide = {
           images: [
             {
               label: "Before",
-              detail: "FigCraft 0.20.0",
+              detail: "FigCraft",
               src: "/store-preview/guides/figcraft/figcraft-component-before-close.webp",
               alt: "Four products in FigCraft, each with a white Add to bag button, and the main button selected below them",
               width: 1824,
@@ -218,7 +218,7 @@ export const figcraft: AppGuide = {
             },
             {
               label: "After",
-              detail: "FigCraft 0.20.0",
+              detail: "FigCraft",
               src: "/store-preview/guides/figcraft/figcraft-component-after-close.webp",
               alt: "The same four products after the main button turns orange, with all four Add to bag buttons now orange too",
               width: 1824,
@@ -248,7 +248,6 @@ export const figcraft: AppGuide = {
           images: [
             {
               label: "FigCraft",
-              detail: "Version 0.20.0",
               src: "/store-preview/guides/figcraft/figcraft-developer.webp",
               width: 2880,
               height: 1800,
@@ -277,7 +276,7 @@ export const figcraft: AppGuide = {
           images: [
             {
               label: "Linking the screens",
-              detail: "FigCraft 0.20.0",
+              detail: "FigCraft",
               src: "/store-preview/guides/figcraft/figcraft-prototype-link.webp",
               alt: "Three coffee app screens in FigCraft, with arrows from the Order button to the item screen and from Add to order to the cart",
               width: 2880,
@@ -285,7 +284,7 @@ export const figcraft: AppGuide = {
             },
             {
               label: "Playing it",
-              detail: "FigCraft 0.20.0",
+              detail: "FigCraft",
               src: "/store-preview/guides/figcraft/figcraft-prototype-play-close.webp",
               alt: "The item screen, Pot of House Filter, open in FigCraft’s prototype player",
               width: 2880,

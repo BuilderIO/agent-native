@@ -7,7 +7,7 @@ export const warpAlternatives: AlternativesGuide = {
   credits: [{ text: "iTerm2 picture: needs shell integration." }],
   lead: "In **Warp**, you can send a teammate a link to a failed command and its output. **Ghostty** covers more in our table and runs on Mac and Linux, and **iTerm2** is for Mac users who want settings they can click through. Neither Ghostty nor iTerm2 sends a viewable link to your output.",
   overview:
-    "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. With Ghostty you select what one command printed. With iTerm2 you can click a command and search only its output. Its Share button sends a link that runs the command elsewhere, so your output isn’t in it.",
+    "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. With Ghostty you select what one command printed. With iTerm2 you can click a command and search only its output. ",
   original: {
     intro:
       "Warp is a terminal rebuilt around blocks and a text editor, with a coding agent built in.",
@@ -27,7 +27,7 @@ export const warpAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Warp looks more like a chat app than an old-fashioned terminal. Each command lands in its own box, together with whatever it printed. An AI agent sits close by, and you can switch it off.",
+        "**Warp does the most of the three for editing long commands and sharing results, but it’s turning into an AI workspace as much as a terminal.**",
       good: [
         "**You can fix a typo with the mouse.** Warp’s guide says you can click into the middle of a long command and edit it like a sentence, even over SSH.",
         "**Results stay with the command that made them.** Copy or search one command’s output without selecting it from a wall of text.",
@@ -67,8 +67,8 @@ export const warpAlternatives: AlternativesGuide = {
       link: ["Visit Warp", "https://www.warp.dev/"],
       questions: [
         {
-          q: "Can you use Warp as just a terminal?",
-          a: "Yes. One setting turns off every AI feature, and another decides what a new tab opens. The default is a plain terminal. If yours opens the agent, change it there.",
+          q: "How well does Warp work as a plain terminal?",
+          a: "**Well, after a setting or two.** One switch turns off every AI feature. Another decides what a new tab opens. The default is a plain terminal, so if yours opens the agent, change it there.",
           sources: [
             [
               "Warp’s settings",
@@ -77,8 +77,8 @@ export const warpAlternatives: AlternativesGuide = {
           ],
         },
         {
-          q: "Does Warp see what you type?",
-          a: "It depends on your settings. With “Help improve Warp” on, it can collect AI chats and terminal content as well as usage data. Turn that off and both stop, unless your company manages the setting. “Store AI conversations in the cloud” controls your terminal chats separately. Turning it off leaves cloud agent jobs stored.",
+          q: "How private is Warp?",
+          a: "**It depends on your settings.** With “Help improve Warp” on, it can collect AI chats and terminal content as well as usage data. Turn that off and both stop, unless your company manages the setting. “Store AI conversations in the cloud” controls your terminal chats separately. Turning it off leaves cloud agent jobs stored.",
           sources: [
             [
               "Warp’s settings",
@@ -92,7 +92,7 @@ export const warpAlternatives: AlternativesGuide = {
         },
         {
           q: "Does Warp install anything on your servers?",
-          a: "Only if you agree. The first time you connect to a Mac or Linux server, Warp offers to put a small helper in your home folder there. It needs no admin rights and opens no ports. Say no and you still get a simpler connection.",
+          a: "**Only if you agree.** The first time you connect to a Mac or Linux server, Warp offers to put a small helper in your home folder there. It needs no admin rights and opens no ports. Say no and you still get a simpler connection.",
           sources: [
             ["Warp over SSH", "https://docs.warp.dev/terminal/warpify/ssh/"],
           ],
@@ -126,7 +126,8 @@ export const warpAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro: "Ghostty opens at a prompt with no sign-up and no AI.",
+        intro:
+          "**Ghostty is the best fit if you want your terminal to stay out of the way, as long as you’re happy editing a text file for settings.**",
         good: [
           "**It’s ready before you’ve set anything up.** The font, colors and special symbols are already sensible. One daily user’s whole settings file is three lines long.",
           "**Your own prompt comes back.** Ghostty doesn’t replace your prompt, so it looks the way you set it up, and your shell’s aliases work as before.",
@@ -135,7 +136,7 @@ export const warpAlternatives: AlternativesGuide = {
         bad: [
           "**Changing a setting means editing a text file.** There’s no settings window yet, though one is planned.",
           "**Some servers won’t recognize it.** You may see “missing or unsuitable terminal” the first time you connect. It’s a one-time fix for each server, but a confusing welcome.",
-          "**There’s no link to a result.** If a teammate needs to see an error, copy the output or save it to a file.",
+          "**There’s no link to a result.** Copy the output or save it to a file instead.",
         ],
         quotes: [
           {
@@ -159,22 +160,22 @@ export const warpAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Can you fix “missing or unsuitable terminal: xterm-ghostty”?",
-            a: "Yes. The server may be missing Ghostty’s terminal description. In Ghostty 1.4, type ghostty +ssh -- followed by the server address. Ghostty tries to install the description and falls back to a more common terminal type if it can’t.",
+            q: "Does Ghostty work well over SSH?",
+            a: "**Yes, after a one-time fix on some servers.** A server that lacks Ghostty’s terminal description answers with “missing or unsuitable terminal: xterm-ghostty”. In Ghostty 1.4, type ghostty +ssh -- followed by the server address. Ghostty tries to install the description and falls back to a more common terminal type if it can’t.",
             sources: [
               ["Ghostty over SSH", "https://ghostty.org/docs/features/ssh"],
             ],
           },
           {
-            q: "Do you have to learn the settings file?",
-            a: "No. Ghostty is meant to work with no settings at all. When you do want a change, it’s usually one line, such as a font or a background color.",
+            q: "How much setup does Ghostty need?",
+            a: "**Very little.** It’s meant to work with no settings at all, and a change is usually one line in its settings file, such as a font or a background color.",
             sources: [
               ["Ghostty on settings", "https://ghostty.org/docs/config"],
             ],
           },
           {
-            q: "Can you copy the result of one command, like in Warp?",
-            a: "Yes. With shell integration, hold Command on Mac or Ctrl on Linux and triple-click to select the output, then copy it. If you use the Bash that comes with macOS, you’ll need to set up shell integration yourself.",
+            q: "How close does Ghostty get to Warp’s blocks?",
+            a: "**Close enough for copying one result.** With shell integration, hold Command on Mac or Ctrl on Linux and triple-click to select a command’s output, then copy it. There’s no box around each command with a menu to share it. If you use the Bash that comes with macOS, you’ll need to set up shell integration yourself.",
             sources: [
               [
                 "Ghostty with your shell",
@@ -205,7 +206,7 @@ export const warpAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "With shell integration, iTerm2 learns your prompts and command history, so it can mark each command and suggest commands as you type. Where Ghostty asks you to edit a settings file, iTerm2 puts the controls in front of you.",
+          "**On paper, iTerm2 comes closest to Warp’s blocks, but only on a Mac and only after you install its shell integration.**",
         good: [
           "**Settings you can click through.** Profiles, keys, colors and alerts sit in Settings windows you open with the mouse, unlike Ghostty, where a change means editing a text file.",
           "**History that suggests, and one command selected on its own.** With shell integration, iTerm2 records your command history and can show suggestions as you type. Click a command and it draws a line around the command and its output, then restricts Find, Filter and Select All to that region. Ghostty can select one command’s output, but it has no such click-to-restrict region.",
@@ -218,8 +219,8 @@ export const warpAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "How is iTerm2 different from Ghostty for a Warp user?",
-            a: "Both mark shell prompts with shell integration. iTerm2 adds click-to-select a command and its output, command history suggestions as you type, a Settings window, and optional AI with your own key. Ghostty opens straight to a quiet prompt, runs on Linux too, and takes changes in a settings file.",
+            q: "Should a Warp user pick iTerm2 or Ghostty?",
+            a: "**iTerm2 if you want controls you can click, Ghostty if you want a quiet terminal on Mac or Linux.** Both mark shell prompts with shell integration. iTerm2 adds click-to-select a command and its output, command history suggestions as you type, a Settings window, and optional AI with your own key. Ghostty opens straight to a quiet prompt, runs on Linux too, and takes changes in a settings file.",
             sources: [
               [
                 "iTerm2 command selection",
@@ -236,8 +237,8 @@ export const warpAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Does iTerm2 suggest commands as I type?",
-            a: "Yes, if you install shell integration and turn on Auto Command Completion. It shows a window with suggestions as you type, using command history built up with shell integration. You can also press Cmd+; to autocomplete a word from text already on screen.",
+            q: "Does iTerm2 suggest commands as you type?",
+            a: "**Yes, once you set it up.** Install shell integration and turn on Auto Command Completion. It shows a window with suggestions as you type, using command history built up with shell integration. You can also press Cmd+; to autocomplete a word from text already on screen.",
             sources: [
               [
                 "iTerm2 documentation",
@@ -264,7 +265,7 @@ export const warpAlternatives: AlternativesGuide = {
               status: "verified",
               text: "50 MB of output per terminal by default",
             },
-            "You select what one command printed. Ghostty’s release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal.",
+            "You select what one command printed.",
           ],
         },
         {
@@ -280,7 +281,7 @@ export const warpAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**To show someone an error, copy the output.** In Ghostty you can also save it to a file.",
+    body: "**Old output stays within reach in both.** Ghostty’s release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal, and iTerm2 can search one command’s output on its own.",
     evidence: {
       label: "Ghostty 1.4’s scrollback limit",
       href: "https://ghostty.org/docs/install/release-notes/1-4-0",

@@ -141,7 +141,7 @@ export const chatgpt: GuideData = {
     ],
   },
   gridIntro:
-    "ChatGPT has **more that simply works**. Open WebUI has **more that you control** on a server you run. Jan has **the simplest start**: download the app, and a default model arrives with it.\n\nNot compared: ChatGPT also has a deep research mode, and Open WebUI can send one question to several models at once. We couldn’t confirm a match for either in the other apps.",
+    "ChatGPT has **more that simply works**. Open WebUI has **more that you control** on a server you run. Jan has **the simplest start**: download the app, and a default model arrives with it.\n\nWe didn’t compare ChatGPT’s deep research mode or Open WebUI’s ability to send one question to several models at once. Gemini isn’t in this table because we haven’t compared it feature by feature yet.",
   feedback: [
     {
       name: "ChatGPT",
