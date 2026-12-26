@@ -236,10 +236,10 @@ it("says what a Development grade measures under the ranking", () => {
   expect(line("RustyFiles")).toContain("New");
   expect(line("MaterialCraft")).toContain("New");
   expect(line("Helio")).toContain("No dated releases");
-  // oracle-change: Vikunja now has 74 reports and a grade. openDAW also qualifies with 32.
+  // oracle-change: Vikunja now has 74 reports and a grade. openDAW also qualifies with 33.
   expect(line("OpenCode")).toContain("C57.8");
   expect(line("Vikunja")).toContain("C73");
-  expect(line("openDAW")).toContain("D40.6");
+  expect(line("openDAW")).toContain("D40.9");
 });
 
 it("explains a borderline speed grade and an ungraded report count when you select them", () => {

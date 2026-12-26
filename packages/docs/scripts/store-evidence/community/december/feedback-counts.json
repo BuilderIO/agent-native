@@ -796,6 +796,26 @@
       "GitHub": 45
     }
   },
+  "Cap": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 1],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Product Hunt",
+        "counts": [2, 3, 3],
+        "href": "https://www.producthunt.com/products/cap-3/reviews"
+      },
+      {
+        "label": "Reddit",
+        "counts": [0, 0, 1],
+        "href": "https://www.reddit.com/r/opensource/comments/1oqza7t/"
+      }
+    ]
+  },
   "CapCut": {
     "finalCheck": true,
     "sources": [

@@ -28,11 +28,6 @@ export const gradeReasons: Partial<
           "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Helio music sequencer, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     openDAW: {
       Development: {
@@ -44,11 +39,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for openDAW.",
-        status: "Too few reports",
       },
     },
   },
@@ -1017,11 +1007,6 @@ export const gradeReasons: Partial<
           "We haven’t timed Ente Photos, because we don’t have the same photo library set up in both apps.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Ente Photos.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/google-sheets": {
@@ -1166,11 +1151,6 @@ export const gradeReasons: Partial<
         sentence:
           "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Cap.",
-        status: "Too few reports",
       },
     },
   },
@@ -1337,11 +1317,6 @@ export const gradeReasons: Partial<
         sentence:
           "A finished Midjourney picture doesn’t contain InvokeAI settings. We haven’t tested how well prompts and reference pictures come across.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for InvokeAI.",
-        status: "Too few reports",
       },
     },
   },
@@ -1800,11 +1775,6 @@ export const gradeReasons: Partial<
         sentence:
           "LilyPond builds a score from typed text, so it has no click-to-change step like Sibelius for our speed test to time.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for LilyPond and Frescobaldi.",
-        status: "Too few reports",
       },
     },
   },
@@ -2783,11 +2753,6 @@ export const gradeReasons: Partial<
           "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Helio music sequencer, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/hyperframes": {
@@ -3299,11 +3264,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for openDAW.",
-        status: "Too few reports",
       },
     },
   },
