@@ -744,6 +744,11 @@
     "note": "darktable’s code is public, so you can change it and build your own copy. You can also add small tools with scripts.",
     "url": "https://github.com/darktable-org/darktable"
   },
+  "RawTherapee": {
+    "level": "source",
+    "note": "RawTherapee’s code is public, so you can change it and build your own copy.",
+    "url": "https://raw.githubusercontent.com/rawtherapee/RawTherapee/dev/README.md"
+  },
   "Umami": {
     "level": "source",
     "note": "Umami’s code is public, so you can change it and run your own copy.",

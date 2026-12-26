@@ -759,6 +759,11 @@
     "note": "Free to download for Mac, Windows and Linux. No plan and no account. Optional AI models download free from the app preferences.",
     "url": "https://www.darktable.org/install/"
   },
+  "RawTherapee": {
+    "label": "Free",
+    "note": "Free software under the GNU General Public License version 3, for Mac, Windows and Linux.",
+    "url": "https://raw.githubusercontent.com/rawtherapee/RawTherapee/dev/README.md"
+  },
   "Umami": {
     "label": "Free",
     "note": "Self-hosting is always free under the MIT license. Umami Cloud starts free with 100K events a month and charges for volume after that. On Umami Cloud, replays and heatmaps need the Business plan.",
