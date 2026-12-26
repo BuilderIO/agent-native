@@ -1,0 +1,456 @@
+{
+  "units": {
+    "rev:texturecraft:title": {
+      "h": "145ab31f4747",
+      "t": "TextureCraft समीक्षा: 3D मॉडल पेंट करने के लिए मुफ़्त ऐप, Substance 3D Painter से तुलना"
+    },
+    "rev:texturecraft:desc": {
+      "h": "309897ed5dec",
+      "t": "TextureCraft 3D मॉडल पेंट करने के लिए एक मुफ़्त, ओपन-सोर्स ऐप है, जिसका लेआउट Painter जैसा है: बाईं ओर मटीरियल, बीच में आपका मॉडल और दाईं ओर लेयर। इसमें SPP रीडर नहीं है, इसलिए साझा किए गए Painter प्रोजेक्ट Painter में ही खुलेंगे।"
+    },
+    "rev:texturecraft:edition": {
+      "h": "d1b9db91e3b0",
+      "t": "दिसंबर 2026 · Linux पर TextureCraft 0.7.4, Mac और कमांड लाइन से, Mac पर 0.7.3"
+    },
+    "rev:texturecraft:v.intro": {
+      "h": "6e451e0effff",
+      "t": "**ऐसे नए प्रॉप से शुरू करें जिसे दोबारा बनाने में आपको परेशानी न हो।** Get से TextureCraft का मुफ़्त वेब संस्करण इंस्टॉल होता है, जो अभी भी अल्फ़ा में है। अगर कोई साथी आपको संशोधन के लिए SPP फ़ाइल भेजता है, तो आपको Painter चाहिए होगा, क्योंकि TextureCraft उसे पढ़ नहीं सकता।"
+    },
+    "rev:texturecraft:v.good[0]": {
+      "h": "b3e6ff7d76fc",
+      "t": "**आप पेंटिंग करते समय उसका नतीजा देख सकते हैं।** Mac पर, सपाट टेक्सचर पर किया गया स्ट्रोक 3D मॉडल पर दिखता है, जिससे आप गलत जगह लगे निशान को जल्दी पकड़ सकते हैं।"
+    },
+    "rev:texturecraft:v.good[1]": {
+      "h": "2422f90d79c7",
+      "t": "**आप बिना ब्रश के भी फ़िनिश बना सकते हैं।** TextureCraft के कमांड-लाइन टूल ने मटीरियल, फिल और मास्क मिलाकर कैमरे में चमड़े की पट्टी, काँच का लेंस और घिसे हुए धातु के किनारे बनाए।"
+    },
+    "rev:texturecraft:v.good[2]": {
+      "h": "a8aa3a91be4c",
+      "t": "**इंस्टॉल करने से पहले इसे आज़मा सकते हैं।** TextureCraft ब्राउज़र में चलता है और Windows, Mac और Linux के लिए मुफ़्त ऐप उपलब्ध हैं।"
+    },
+    "rev:texturecraft:v.bad[0]": {
+      "h": "2a80d448a673",
+      "t": "**पहले अपने कंप्यूटर पर ऐप आज़माएँ।** Windows 11 के एक उपयोगकर्ता ने बताया कि 0.7.0 से 0.7.2 तक के संस्करण स्टार्टअप पर बंद हो जाते थे। संस्करण 0.7.3 में उन क्रैश के लिए संदिग्ध मेमोरी जाँच बंद कर दी गई।"
+    },
+    "rev:texturecraft:v.bad[1]": {
+      "h": "735a67947730",
+      "t": "**अपनी मटीरियल लाइब्रेरी के लिए Painter रखें।** TextureCraft की फ़ाइल गाइड में Adobe के एडजस्ट किए जा सकने वाले SBSAR मटीरियल के लिए इंपोर्टर का ज़िक्र नहीं है।"
+    },
+    "rev:texturecraft:v.bad[2]": {
+      "h": "55d2a9881297",
+      "t": "**इसकी अपनी प्रोजेक्ट फ़ाइलें बदल सकती हैं।** TextureCraft के निर्माता इसे अल्फ़ा कहते हैं और फ़ॉर्मैट अभी तय नहीं हुआ है। प्रोजेक्ट सेव करने के साथ अपनी तैयार टेक्सचर भी एक्सपोर्ट करें।"
+    },
+    "rev:texturecraft:choice": {
+      "h": "40c954afcaeb",
+      "t": "Substance 3D Painter का मुफ़्त, ओपन-सोर्स विकल्प"
+    },
+    "rev:texturecraft:reason": {
+      "h": "ec53f7a9a47a",
+      "t": "TextureCraft में नया प्रॉप पेंट करने के टूल ऐसी जगहों पर हैं जो जानी-पहचानी लगती हैं। **जिन प्रोजेक्ट में Painter की मूल लेयर चाहिए, वे Painter में ही रखें।**"
+    },
+    "rev:texturecraft:win.alt": {
+      "h": "5c4487945461",
+      "t": "TextureCraft में क्रीम रंग का 1970 के दशक का पोर्टेबल टीवी, जिसकी बगल में क्रेयॉन से फूल बना है; बाईं ओर मटीरियल, मॉडल के पास सपाट टेक्सचर और दाईं ओर लेयर"
+    },
+    "rev:texturecraft:slides[0].alt": {
+      "h": "41cca8e36994",
+      "t": "TextureCraft में टैन पट्टी वाला विंटेज कैमरा; बाईं ओर मटीरियल, पास में उसका सपाट लेआउट और दाईं ओर लेयर"
+    },
+    "rev:texturecraft:slides[1].alt": {
+      "h": "09740b4b8341",
+      "t": "TextureCraft में पोर्टेबल टीवी, पास में उसका सपाट टेक्सचर और दाईं ओर क्रेयॉन वाली लेयर"
+    },
+    "rev:texturecraft:slides[1].credit.text": {
+      "h": "12211d47e29b",
+      "t": "शुरुआती संस्करण"
+    },
+    "rev:texturecraft:slides[2].alt": {
+      "h": "f7250b8b33c7",
+      "t": "TextureCraft में काले चमड़े, सैटिन धातु और टैन पट्टी वाला विंटेज कैमरा, रेंडर किया हुआ"
+    },
+    "rev:texturecraft:slides[3].alt": {
+      "h": "f601e8827112",
+      "t": "TextureCraft के बेकिंग मोड में धूसर रंग का कैमरा, बाईं ओर बेक किए जाने वाले मैप की सूची"
+    },
+    "rev:texturecraft:headline": {
+      "h": "f276cd696e68",
+      "t": "TextureCraft में क्या जाना-पहचाना लगता है?"
+    },
+    "rev:texturecraft:body": {
+      "h": "0cca67d1730d",
+      "t": "**लेयर स्टैक से शुरुआत करें।** Painter की तरह TextureCraft में भी आप मॉडल के पास सपाट टेक्सचर देख सकते हैं। TextureCraft की गाइड के मुताबिक, मॉडल पर मटीरियल डालने से फिल लेयर बनती है। मटीरियल को कैमरे की बॉडी के चमड़े जैसे किसी एक हिस्से तक सीमित करने के लिए मास्क जोड़ें।"
+    },
+    "rev:texturecraft:result": {
+      "h": "5ecb1dd0d1cd",
+      "t": "अगर आपके Mac पर OBJ नहीं खुलता, तो File > New Project चुनें और वहाँ मॉडल चुनें। इससे हम ऐसा मॉडल खोल पाए जिसे TextureCraft 0.7.3 सीधे नहीं खोल सका। इसकी फ़ाइल गाइड में FBX, glTF और USD भी सूचीबद्ध हैं।"
+    },
+    "rev:texturecraft:snag": {
+      "h": "3c51f98b8f38",
+      "t": "TextureCraft की गाइड के अनुसार, डेस्कटॉप ब्राउज़र में पेन प्रेशर काम नहीं करता और MaterialCraft से जुड़े मटीरियल एडजस्ट नहीं किए जा सकते। MaterialCraft मटीरियल बनाने के लिए अलग ऐप है।"
+    },
+    "rev:texturecraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "सुविधाएँ"
+    },
+    "rev:texturecraft:tradeoff": {
+      "h": "aba43ca50d52",
+      "t": "**अंतर उन फ़ाइलों में है जिन्हें स्टूडियो साझा करता है।** Adobe के दस्तावेज़ों में SPP प्रोजेक्ट, Designer के एडजस्ट किए जा सकने वाले SBSAR मटीरियल और OpenColorIO रंग सेटिंग के समर्थन का ज़िक्र है। TextureCraft की गाइड में उसका अपना प्रोजेक्ट फ़ॉर्मैट सूचीबद्ध है और OpenColorIO बंद दिखाया गया है।"
+    },
+    "rev:texturecraft:takeaway": {
+      "h": "74469e1ba2be",
+      "t": "**अगर आप मुफ़्त में मटीरियल पेंट और मास्क करना चाहते हैं, तो TextureCraft को किसी नए प्रॉप पर आज़माएँ।** अपने सामान्य काम के आकार का मॉडल लें। प्रोजेक्ट सेव करें, फिर से खोलें और उस ऐप में एक्सपोर्ट जाँचें जहाँ आप उसका इस्तेमाल करेंगे।\n\n**अगर आपकी टीम SPP फ़ाइलें साझा करती है, SBSAR मटीरियल एडजस्ट करती है या OpenColorIO पर निर्भर है, तो Painter इस्तेमाल करते रहें।** एक्सपोर्ट की गई इमेजों का फ़ोल्डर ये एडिटिंग कंट्रोल नहीं दे सकता।"
+    },
+    "rev:texturecraft:feedback": {
+      "h": "1dc806c8d527",
+      "t": "हमने Painter और TextureCraft के लिए उन्हीं 16 सुविधाओं की जाँच की। TextureCraft 0.7.4 के कमांड-लाइन टूल से लेयर और मास्क, किनारों की घिसावट, बेकिंग और रेंडरिंग की, फिर Mac पर तैयार कैमरा खोला। हमने Mac पर TextureCraft 0.7.3 में टेक्सचर पेंट और एक्सपोर्ट भी किए। बाकी पंक्तियों के लिए हमने निर्माताओं के दस्तावेज़, रिलीज़ नोट और सार्वजनिक कोड देखे। Painter की सुविधाओं के लिए Adobe के दस्तावेज़ इस्तेमाल किए।\n\nपूरे समर्थन के लिए एक अंक और आंशिक समर्थन के लिए आधा अंक मिलता है। जिन बातों की जानकारी नहीं है, उन्हें पहले अनुपलब्ध मानते हैं, फिर उन पंक्तियों को हटाकर दोबारा गिनते हैं। कम स्कोर तभी दिखाते हैं जब अक्षर ग्रेड वही रहे और पाँच में से एक से ज़्यादा पंक्ति अज्ञात न हो। SPP फ़ाइलों के लिए Painter को मानक माना गया। हमने Linux पर TextureCraft 0.7.3 के कमांड-लाइन टूल से प्रकाशित 12 प्रोजेक्ट खोलने की कोशिश की। उसने सभी 12 को अस्वीकार कर दिया। वेब संस्करण में हमने यह जाँच दोबारा नहीं की। Linux पर NVIDIA L4 ग्राफ़िक्स कार्ड के साथ TextureCraft 0.7.4 की तुलना Material Maker 1.8 से समय मापकर की। Substance 3D Painter का समय नहीं मापा, क्योंकि हमारे पास दूसरा साइन-इन किया हुआ संस्करण नहीं है।\n\nबग रिपोर्ट समस्याओं के उदाहरण देती हैं और उपयोगकर्ता प्रतिक्रिया के ग्रेड में नहीं गिनी जातीं।"
+    },
+    "rev:texturecraft:perf": {
+      "h": "f90dfa737707",
+      "t": "Linux पर NVIDIA L4 ग्राफ़िक्स कार्ड के साथ तीनों काम TextureCraft ने तेज़ी से किए। 2K पेंटिंग के लिए 65,536 त्रिकोणों वाले स्कल्प्टेड मेश को खोलने में TextureCraft को 2.6 सेकंड और Material Maker को 8.5 सेकंड लगे। 4096-पिक्सेल, 64-रे वाले GPU एम्बिएंट ऑक्लूज़न मैप को 8-बिट PNG में बेक करने में TextureCraft को 5.7 सेकंड और Material Maker को 24.9 सेकंड लगे। Unreal Engine के लिए तीन 4096-पिक्सेल 8-बिट PBR मैप एक्सपोर्ट करने में TextureCraft को 2.1 सेकंड और Material Maker को 6.4 सेकंड लगे। हमारी Linux टेस्ट मशीन पर ArmorPaint ने 4K टेस्ट से पूरी काली शेडिंग मैप सेव की, इसलिए उसकी गति की तुलना नहीं कर सके। Substance 3D Painter का समय नहीं मापा, क्योंकि हमारे पास दूसरा साइन-इन किया हुआ संस्करण नहीं है।"
+    },
+    "rev:texturecraft:method[0][0]": {
+      "h": "a96c44f58e56",
+      "t": "TextureCraft के फ़ाइल और पेंटिंग टूल"
+    },
+    "rev:texturecraft:method[0][1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:texturecraft:method[0][2]": {
+      "h": "8844d422da79",
+      "t": "Mac पर इस्तेमाल के नोट"
+    },
+    "rev:texturecraft:method[1][0]": {
+      "h": "08a3b064d07d",
+      "t": "Windows स्टार्टअप रिपोर्ट"
+    },
+    "rev:texturecraft:method[1][1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:texturecraft:method[1][2]": {
+      "h": "19ddcb305953",
+      "t": "मेमोरी जाँच में बदलाव"
+    },
+    "rev:texturecraft:method[2][0]": {
+      "h": "696150ce3978",
+      "t": "Steam पर Painter"
+    },
+    "rev:texturecraft:method[2][1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:texturecraft:method[2][2]": {
+      "h": "06bd8b8a2706",
+      "t": "Designer मटीरियल पैरामीटर"
+    },
+    "rev:texturecraft:compat.heading": {
+      "h": "5a27550d98da",
+      "t": "क्या मैं अपने Painter प्रोजेक्ट पर काम जारी रख सकता हूँ?"
+    },
+    "rev:texturecraft:compat.body": {
+      "h": "25b5dbe24206",
+      "t": "**अगर आपको सिर्फ़ तैयार सतह चाहिए**, तो Painter से टेक्सचर मैप एक्सपोर्ट करें और मॉडल को उसके मूल UV लेआउट के साथ रखें।"
+    },
+    "rev:texturecraft:compat.evidence": {
+      "h": "9f453c05f347",
+      "t": "0.7.3 रिलीज़ के समय TextureCraft का रोडमैप"
+    },
+    "rev:texturecraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "आप क्या लाते हैं"
+    },
+    "rev:texturecraft:compat.table.takeaway": {
+      "h": "a64be09705f8",
+      "t": "जिस काम के लिए मूल लेयर चाहिए, उसके लिए SPP फ़ाइल और Painter की एक कॉपी रखें।"
+    },
+    "rev:texturecraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "नतीजा"
+    },
+    "rev:texturecraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या उम्मीद करें"
+    },
+    "rev:texturecraft:compat.table.row[0].c[0]": {
+      "h": "3c5314eaae64",
+      "t": "SPP रीडर नहीं"
+    },
+    "rev:texturecraft:compat.table.row[0].c[1]": {
+      "h": "b0f3d6c0c681",
+      "t": "TextureCraft के कमांड-लाइन टूल ने सभी 12 Painter प्रोजेक्ट अस्वीकार कर दिए। उसके रोडमैप के मुताबिक, SPP रीडर उपलब्ध नहीं है।"
+    },
+    "rev:texturecraft:compat.table.row[1].c[0]": {
+      "h": "7a312ff52de6",
+      "t": "निर्माताओं के मुताबिक, एक फिल लेयर"
+    },
+    "rev:texturecraft:compat.table.row[1].c[1]": {
+      "h": "6290139c2b09",
+      "t": "TextureCraft के निर्माताओं के मुताबिक, मैप के फ़ोल्डर को एक फिल लेयर के रूप में इंपोर्ट किया जा सकता है। उस पर पेंट करने से अलग-अलग मास्क और लेयर खो जाते हैं। हमने Painter से एक्सपोर्ट की गई फ़ाइल के साथ इसे नहीं आज़माया है।"
+    },
+    "rev:texturecraft:compat.table.row[2].c[0]": {
+      "h": "a8d1bd49f3ba",
+      "t": "New Project से काम करता है"
+    },
+    "rev:texturecraft:compat.table.row[2].c[1]": {
+      "h": "829b9ee70771",
+      "t": "Mac पर TextureCraft 0.7.3 में एक OBJ सीधे नहीं खुला। File > New Project से खुल गया।"
+    },
+    "rev:texturecraft:story:wear-and-scratches.heading": {
+      "h": "83529832441b",
+      "t": "क्या घिसावट और खरोंच अपने आप किनारे ढूँढ़ लेंगे?"
+    },
+    "rev:texturecraft:story:wear-and-scratches.body": {
+      "h": "53454ab7b619",
+      "t": "**हाँ, इससे घिसे हुए पेंट के नीचे की धातु दिख सकती है और आपको हर किनारे पर खुद निशान नहीं बनाना पड़ता।** पेंट के ऊपर वाली धातु लेयर पर काला मास्क लगाएँ, फिर edge wear जनरेटर जोड़ें। कैमरा मॉडल पर TextureCraft के कमांड-लाइन टूल ने लेंस के किनारों पर निकेल दिखाया।\n\nमॉडल को पहले बेक करना होगा। अगर आप उसमें बदलाव करें, तो मास्क एडजस्ट करने से पहले बेक जाँचें। TextureCraft की गाइड के मुताबिक, घड़ी का निशान उन मैप को दिखाता है जिन्हें अपडेट करने की ज़रूरत है। Adobe का Metal Edge Wear टूल भी किनारे ढूँढ़ने के लिए बेक किए गए मैप इस्तेमाल करता है।"
+    },
+    "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
+      "h": "eade9216d864",
+      "t": "TextureCraft में रेंडर किया हुआ कैमरा, लेंस के किनारों पर चमकदार धातु और धातु के ऊपर काला चमड़ा"
+    },
+    "rev:texturecraft:story:wear-and-scratches.img[1].alt": {
+      "h": "f601e8827112",
+      "t": "TextureCraft के बेकिंग मोड में धूसर रंग का कैमरा, बाईं ओर बेक किए जाने वाले मैप की सूची"
+    },
+    "rev:texturecraft:story:painting-by-hand.heading": {
+      "h": "85e76f3bda2a",
+      "t": "क्या मैं मॉडल पर हाथ से पेंट कर सकता हूँ?"
+    },
+    "rev:texturecraft:story:painting-by-hand.body": {
+      "h": "554d0c7e4aa7",
+      "t": "**निशान लगाने के लिए अच्छा है, लेकिन इस पर निर्भर करने से पहले अपना पेन आज़माएँ।** आप सपाट टेक्सचर पर पेंट कर सकते हैं और देख सकते हैं कि स्ट्रोक मॉडल पर कहाँ पड़ता है। सपाट टेक्सचर पर बनाया गया हमारा चेकमार्क, Mac पर TextureCraft 0.7.3 से एक्सपोर्ट किए गए रंग और रफ़नेस, दोनों मैप में दिखा। इसकी गाइड कहती है कि आप सीधे मॉडल पर भी पेंट कर सकते हैं, स्ट्रोक सीम के पार जाते हैं और पीछे की तरफ़ नहीं पहुँचते।\n\n**पेन का समर्थन Painter से नया है।** TextureCraft के रिलीज़ नोट के मुताबिक, Mac और Linux पर 0.7.3 में प्रेशर सपोर्ट जोड़ा गया, लेकिन इसकी गाइड डेस्कटॉप ब्राउज़र में इसे उपलब्ध नहीं बताती। एक व्यक्ति का कहना है कि पेन से हार्डनेस बदले बिना ब्रश का आकार बदलना मुश्किल है। Adobe के दस्तावेज़ Painter में आकार और फ्लो के लिए प्रेशर सपोर्ट बताते हैं। हमने दोनों में टैबलेट नहीं आज़माया है।"
+    },
+    "rev:texturecraft:story:painting-by-hand.img[0].alt": {
+      "h": "cf92c8009750",
+      "t": "TextureCraft में टीवी की बगल पर लाल और हरे क्रेयॉन से बना फूल"
+    },
+    "rev:texturecraft:story:painting-by-hand.img[1].alt": {
+      "h": "84b1a8d5dacd",
+      "t": "Substance 3D Painter में हरे रंग की पेंटिंग मशीन पर रंग के छींटे"
+    },
+    "rev:texturecraft:story:game-textures.heading": {
+      "h": "0798c81c0e5b",
+      "t": "क्या मेरे टेक्सचर गेम में काम करेंगे?"
+    },
+    "rev:texturecraft:story:game-textures.body": {
+      "h": "cf89a6a7edf5",
+      "t": "**काम करना चाहिए, लेकिन बाकी टेक्सचर बनाने से पहले एक प्रॉप जाँच लें।** TextureCraft में Unreal, Unity, Godot और Roblox के लिए एक्सपोर्ट प्रीसेट सूचीबद्ध हैं। Painter के लिए Adobe Unreal, Unity और Roblox सूचीबद्ध करता है। दोनों के मुताबिक, स्टूडियो मैप को अलग तरह से पैक करने के लिए कस्टम टेम्पलेट बना सकते हैं। हमने गेम इंजन में एक्सपोर्ट आज़माए नहीं हैं।\n\n**आकार पर भी ध्यान दें।** मुफ़्त Budget maps मॉड TextureCraft प्रोजेक्ट के टेक्सचर जोड़कर अंदाज़ा लगाता है कि उन्हें कितनी मेमोरी चाहिए। नीचे दिए उदाहरण में, चौड़ाई और ऊँचाई आधी करने से अनुमान तीन-चौथाई कम हो जाता है।"
+    },
+    "rev:texturecraft:story:game-textures.img[0].alt": {
+      "h": "10cdc99166a1",
+      "t": "TextureCraft की Budget maps विंडो, जिसमें पूरे रिज़ॉल्यूशन पर 9.33 MB और आधे रिज़ॉल्यूशन पर 2.33 MB दिखता है"
+    },
+    "rev:texturecraft:story:game-textures.credit[0]": {
+      "h": "82c8403c4507",
+      "t": "Budget maps मॉड"
+    },
+    "rev:texturecraft:qa[0][0]": {
+      "h": "1ecfb34a766b",
+      "t": "क्या TextureCraft वाकई मुफ़्त है?"
+    },
+    "rev:texturecraft:qa[0][1]": {
+      "h": "fffcc31435ce",
+      "t": "**हाँ।** TextureCraft MIT या Apache 2.0 लाइसेंस के तहत मुफ़्त है। Adobe की US$59.99 प्रति माह वाली Substance 3D Collection में Painter शामिल है। Steam पर Indie प्लान US$24.99 प्रति माह और Painter 2026 का एकमुश्त दाम US$199.99 है। फ़ीचर अपडेट मार्च 2027 तक मिलेंगे।"
+    },
+    "rev:texturecraft:qa[0][2]": {
+      "h": "e87b5411b676",
+      "t": "Adobe के Substance 3D के दाम"
+    },
+    "rev:texturecraft:qa[1][0]": {
+      "h": "19936b79df4d",
+      "t": "क्या TextureCraft क्रैश होने पर मेरा काम खो जाएगा?"
+    },
+    "rev:texturecraft:qa[1][1]": {
+      "h": "2ddfc75d94bd",
+      "t": "**काम करते समय उसकी कॉपियाँ सहेजते रहें।** Agent-Native, 0.7.3 का वेब संस्करण इंस्टॉल करता है। 0.7.4 के रिलीज़ नोट्स में रिकवरी कॉपियाँ चुनने का विकल्प बताया गया है। हमने रिकवरी की जाँच नहीं की है।"
+    },
+    "rev:texturecraft:qa[1][2]": {
+      "h": "66c7115e5999",
+      "t": "TextureCraft 0.7.4 के रिलीज़ नोट्स"
+    },
+    "rev:texturecraft:qa[2][0]": {
+      "h": "244a478a1cce",
+      "t": "क्या मैं TextureCraft में अपनी SBSAR सामग्री इस्तेमाल कर सकता हूँ?"
+    },
+    "rev:texturecraft:qa[2][1]": {
+      "h": "ceaf42a084f1",
+      "t": "**SBSAR फ़ाइलों में बदलाव करने के लिए Painter रखें।** TextureCraft में SBSAR इम्पोर्टर सूचीबद्ध नहीं है। किसी सामग्री को इमेज के रूप में एक्सपोर्ट करने पर उसके स्लाइडर साथ नहीं आते। TextureCraft की गाइड के अनुसार, अलग MaterialCraft ऐप में बनाई गई सामग्री के कंट्रोल डेस्कटॉप पर बनाए रखे जा सकते हैं, अगर आप दोनों ऐप इंस्टॉल करें।"
+    },
+    "rev:texturecraft:qa[2][2]": {
+      "h": "597551e7dbe3",
+      "t": "TextureCraft में क्या इम्पोर्ट किया जा सकता है"
+    },
+    "rev:texturecraft:qa[3][0]": {
+      "h": "49786061029a",
+      "t": "क्या Claude या कोई दूसरा AI एजेंट टेक्सचर बना सकता है?"
+    },
+    "rev:texturecraft:qa[3][1]": {
+      "h": "eb9c76f4314e",
+      "t": "**TextureCraft की गाइड के अनुसार, कोई एजेंट मैप बेक कर सकता है, लेयर जोड़ सकता है, पेंट कर सकता है और एक्सपोर्ट कर सकता है।** यहाँ उसके कमांड-लाइन टूल ने कैमरे पर टेक्सचर बनाया, बिना एजेंट को काम सौंपे। Adobe ने Painter के लिए Python स्क्रिप्टिंग का दस्तावेज़ दिया है।"
+    },
+    "rev:texturecraft:qa[3][2]": {
+      "h": "ad745ab45ae5",
+      "t": "एजेंट TextureCraft को कैसे कंट्रोल करते हैं"
+    },
+    "rev:texturecraft:qa[4][0]": {
+      "h": "cc8d6c6bd641",
+      "t": "TextureCraft प्रोजेक्ट कितने बड़े हो जाते हैं?"
+    },
+    "rev:texturecraft:qa[4][1]": {
+      "h": "71f465a7e341",
+      "t": "**प्रोजेक्ट फ़ाइलों और एक्सपोर्ट की गई इमेजों, दोनों के लिए जगह रखें।** एक उपयोगकर्ता ने बताया कि TextureCraft 0.3 में चार बड़ी टेक्सचर टाइलों और कुछ लेयर वाले प्रोजेक्ट का आकार 1 GB से ज़्यादा था। हमने मौजूदा संस्करण में प्रोजेक्ट का आकार नहीं मापा है।"
+    },
+    "rev:texturecraft:qa[4][2]": {
+      "h": "0fe293652dc2",
+      "t": "फ़ाइल के आकार की रिपोर्ट"
+    },
+    "rev:texturecraft:rep:fb[0].miss": {
+      "h": "370b2c93eeca",
+      "t": "**स्टार्टअप की समस्याएँ और ब्रश कंट्रोल।** एक Windows उपयोगकर्ता तीन पुराने संस्करण लॉन्च नहीं कर पाया। एक अन्य उपयोगकर्ता के अनुसार, पेन से ब्रश का आकार बदलना मुश्किल है, क्योंकि ऐसा करते समय हार्डनेस भी बदल जाती है।"
+    },
+    "rev:texturecraft:rep:fb[0].q[0].text": {
+      "h": "6344b8813616",
+      "t": "मेरे Windows 11 PC पर TextureCraft 0.7.0, 0.7.1 और 0.7.2 स्टार्टअप के समय बंद हो जाते हैं"
+    },
+    "rev:texturecraft:rep:fb[0].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:texturecraft:rep:fb[0].q[1].text": {
+      "h": "c62e421b1932",
+      "t": "पेन इस्तेमाल करने वालों के लिए बिल्कुल सीधी हॉरिज़ॉन्टल ड्रैग करना मुश्किल है।"
+    },
+    "rev:texturecraft:rep:fb[0].q[1].source": {
+      "h": "f299d3f19df5",
+      "t": "GitHub, 2026, ब्रश का आकार बदलने के बारे में"
+    },
+    "rev:texturecraft:note:painter-projects": {
+      "h": "d1b838a2e1d6",
+      "t": "TextureCraft के 0.6.1 संस्करण के रोडमैप के अनुसार, इसमें Painter की .spp फ़ाइलें पढ़ने की सुविधा नहीं है।"
+    },
+    "rev:texturecraft:note:studio-color": {
+      "h": "77641f7e8ca7",
+      "t": "TextureCraft में OpenColorIO सेटिंग दिखती है, लेकिन आप उसका इस्तेमाल नहीं कर सकते।"
+    },
+    "rev:texturecraft:note:pen-pressure": {
+      "h": "052116163013",
+      "t": "Adobe ने ब्रश का आकार और फ्लो नियंत्रित करने के लिए प्रेशर सपोर्ट का दस्तावेज़ दिया है। TextureCraft की गाइड के अनुसार, डेस्कटॉप ब्राउज़र में पेन प्रेशर उपलब्ध नहीं है। Mac और Linux ऐप्स में यह सुविधा 0.7.3 में जोड़ी गई। हमने पेन से इसकी जाँच नहीं की है।"
+    },
+    "rev:texturecraft:note:alembic-models": {
+      "h": "3b125d0159bb",
+      "t": "Adobe ने Alembic मेश इम्पोर्ट का दस्तावेज़ दिया है। Painter और TextureCraft एक ही फ़्रेम इम्पोर्ट करते हैं। TextureCraft पुरानी HDF5 फ़ाइलों को सपोर्ट नहीं करता। Painter उस पुराने फ़ॉर्मैट को खोलता है या नहीं, यह पता नहीं है।"
+    },
+    "rev:texturecraft:note:layer-masks": {
+      "h": "90a2129bfeeb",
+      "t": "किसी लेयर को मॉडल के एक हिस्से तक सीमित रखने के लिए मास्क इस्तेमाल करें। TextureCraft के कमांड-लाइन टूल में एक मास्क ने कैमरे के धातु वाले ऊपरी हिस्से के नीचे चमड़ा बनाए रखा।"
+    },
+    "rev:texturecraft:note:smart-materials": {
+      "h": "4c904d76b510",
+      "t": "Adobe ने Metal Edge Wear जनरेटर का दस्तावेज़ दिया है। TextureCraft के कमांड-लाइन टूल ने लेंस के चारों ओर निकल दिखाने के लिए एज वियर मास्क इस्तेमाल किया।"
+    },
+    "rev:texturecraft:note:mesh-map-baking": {
+      "h": "25a4fc794352",
+      "t": "बेकिंग में सतह की वक्रता जैसी बारीकियाँ दर्ज होती हैं, ताकि मास्क उसके किनारों के अनुसार चले। कैमरा मॉडल को TextureCraft के कमांड-लाइन टूल से बेक किया गया था।"
+    },
+    "rev:texturecraft:note:export-presets": {
+      "h": "849cce6a2f13",
+      "t": "Adobe और TextureCraft, Unreal, Unity और Roblox के लिए प्रीसेट सूचीबद्ध करते हैं। TextureCraft में Godot 4 भी सूचीबद्ध है।"
+    },
+    "rev:texturecraft:note:udim-tiles": {
+      "h": "4dd1054365d6",
+      "t": "Painter और TextureCraft में आप हर UV टाइल का रिज़ॉल्यूशन अलग से सेट कर सकते हैं।"
+    },
+    "rev:texturecraft:note:auto-unwrap": {
+      "h": "dd028d03c1e7",
+      "t": "TextureCraft की गाइड के अनुसार, अगर मॉडल में फ्लैट लेआउट नहीं है, तो यह एक बना देता है। Adobe ने ऑटोमैटिक अनरैपिंग का भी दस्तावेज़ दिया है।"
+    },
+    "rev:texturecraft:note:path-tracing": {
+      "h": "28f42a67b5f6",
+      "t": "Adobe ने Iray रेंडरर का दस्तावेज़ दिया है। TextureCraft के कमांड-लाइन टूल ने कैमरा रेंडर किया।"
+    },
+    "rev:texturecraft:note:channel-blending": {
+      "h": "674049e8496f",
+      "t": "Painter और TextureCraft में आप रंग, रफ़नेस और ऊँचाई को अलग-अलग ब्लेंड कर सकते हैं।"
+    },
+    "rev:texturecraft:note:island-fill": {
+      "h": "9aadbfb2be58",
+      "t": "किसी एक UV आइलैंड, जैसे जैकेट के एक पैनल, को भरें, ताकि बगल के हिस्सों पर पेंट न लगे।"
+    },
+    "rev:texturecraft:note:warp-projection": {
+      "h": "4e619df7e002",
+      "t": "घुमावदार हिस्सों पर लोगो और लेबल लगाने के लिए उपयोगी।"
+    },
+    "rev:texturecraft:note:camera-rotation": {
+      "h": "fc642fb29cf1",
+      "t": "Painter और TextureCraft में आप मुफ़्त रोटेशन और लेवल बनाए रखने वाले कैमरे के बीच स्विच कर सकते हैं।"
+    },
+    "rev:texturecraft:note:flat-view": {
+      "h": "080d7c8492a8",
+      "t": "Painter और TextureCraft में आप फ्लैट लेआउट को घुमा, पैन और ज़ूम कर सकते हैं।"
+    },
+    "orig:substance-3d-painter:plans": {
+      "h": "54b62df936bd",
+      "t": "Adobe, Substance 3D Collection में Painter को $59.99 प्रति माह में बेचता है। Steam पर Designer और Painter वाला Indie प्लान $24.99 प्रति माह का है। या आप 2026 संस्करण एक बार में $199.99 में खरीद सकते हैं, जिसके अपडेट मार्च 2027 तक मिलेंगे। दिसंबर 2026 में जाँचा गया।"
+    },
+    "orig:substance-3d-painter:guideLink": {
+      "h": "947f38614ceb",
+      "t": "Substance 3D Painter के सभी विकल्प देखें"
+    },
+    "orig:substance-3d-painter:slides[0].alt": {
+      "h": "8bfe4d6e26df",
+      "t": "Substance 3D Painter में रंग के जारों वाली हरी पेंटिंग मशीन, बाईं ओर सामग्री और दाईं ओर लेयर"
+    },
+    "orig:substance-3d-painter:perf.summary": {
+      "h": "f90dfa737707",
+      "t": "NVIDIA L4 ग्राफ़िक्स कार्ड वाले Linux सिस्टम पर तीनों कामों में TextureCraft तेज़ था। 65,536 ट्रायंगल वाले स्कल्प्टेड मेश को 2K पेंटिंग के लिए खोलने में TextureCraft को 2.6 सेकंड और Material Maker को 8.5 सेकंड लगे। 4096-पिक्सेल, 64-रे GPU एम्बिएंट ऑक्लूज़न मैप को 8-bit PNG में बेक करने में TextureCraft को 5.7 सेकंड और Material Maker को 24.9 सेकंड लगे। तीन 4096-पिक्सेल, 8-bit Unreal Engine PBR मैप एक्सपोर्ट करने में TextureCraft को 2.1 सेकंड और Material Maker को 6.4 सेकंड लगे। हमारी Linux टेस्ट मशीन पर ArmorPaint ने 4K टेस्ट से एक पूरी तरह काला शेडिंग मैप सहेजा, इसलिए हम उसकी गति की तुलना नहीं कर सके। Substance 3D Painter का समय नहीं मापा गया, क्योंकि हमारे पास साइन इन की हुई दूसरी कॉपी नहीं है।"
+    },
+    "orig:substance-3d-painter:perf.scope": {
+      "h": "3fdc7b168284",
+      "t": "Linux (NVIDIA L4) पर 3D मेश, 4K GPU बेक और 4K PBR एक्सपोर्ट के तीन कामों का औसत समय, हर काम के पाँच राउंड · 26 दिसंबर, 2026"
+    },
+    "orig:substance-3d-painter:perf.method": {
+      "h": "c40530e3e900",
+      "t": "हमने 26 दिसंबर, 2026 को उसी Ubuntu 24.04 Linux मशीन (16 वर्चुअल CPU, 62 GB मेमोरी, 23 GB VRAM वाला NVIDIA L4 GPU, 1920x1080 Xorg डिस्प्ले) पर TextureCraft 0.7.4 और Material Maker 1.8 का समय मापा। दोनों Linux के नेटिव बिल्ड थे, NVIDIA L4 पर Vulkan का इस्तेमाल करते थे और इनमें ब्राउज़र शामिल नहीं था। दोनों ऐप्स ने उसी खुद बनाए हुए 65,536-ट्रायंगल स्कल्प्टेड गोले पर काम किया, जिसमें गहरी नालियाँ और गड्ढे थे और पूरा सिंगल-टाइल UV था। हर ऐप ने तीनों काम पाँच बार बारी-बारी से किए। हर बार एक ही ऐप नया प्रोसेस शुरू करके खुला था और Vulkan शेडर कैश पहले से गर्म था। बीच वाला समय गिना गया। हर ऐप को हर काम के लिए बिना कटौती के एक सेकंड का दसवाँ हिस्सा मिलता है। किसी काम को तभी गिना जाता है जब कम से कम एक ऐप को एक सेकंड या उससे ज़्यादा लगा हो। मेश खोलने का समय तब तक मापा गया, जब तक 2048-पिक्सेल पेंट व्यूपोर्ट में स्कल्प्टेड मॉडल दिखकर स्थिर नहीं हो गया। TextureCraft में ताज़ा लॉन्च के बाद OBJ सीधे खोली गई, जिसमें स्टार्टअप का समय शामिल है। Material Maker में 2048x2048 पर New paint project डायलॉग के दो इंतज़ार भी शामिल हैं। बेकिंग में 4096x4096 पर हर टेक्सल के लिए 64 Vulkan GPU रे और 3.555 वर्ल्ड यूनिट की रे दूरी (मेश के पूरे बाउंडिंग-बॉक्स का विकर्ण) इस्तेमाल हुई। डिनॉइज़िंग या एंटीएलियसिंग नहीं किया गया। काम तब पूरा माना गया जब डिस्क पर 8-bit 4096x4096 PNG की पुष्टि हुई। TextureCraft के समय में शेडेड 3D व्यू पर बेकिंग और 8-bit PNG एक्सपोर्ट करना शामिल है। एक्सपोर्ट में तीन 4096x4096, 8-bit sRGB Unreal Engine PBR PNG लिखी गईं: Base Color या Albedo, Normal, और एक ORM मैप, जिसमें बेक किया हुआ 4K एम्बिएंट ऑक्लूज़न Red में, मध्यम रफ़नेस Green में और शून्य Metallic Blue में था। समय तब तक मापा गया, जब तक डिस्क पर फ़ाइलों में बदलाव रुक नहीं गया।"
+    },
+    "orig:substance-3d-painter:perf.limits": {
+      "h": "8b3994f42708",
+      "t": "हमने NVIDIA L4 ग्राफ़िक्स कार्ड वाले Linux पर परीक्षण किया, macOS या Windows पर नहीं। Substance 3D Painter का समय नहीं मापा गया, क्योंकि हमारे पास उसकी दूसरी साइन-इन की हुई कॉपी नहीं है। हमने ArmorPaint 1.1 को इसके सार्वजनिक स्रोत से टैग 26.11 (कमिट 4ee0896ae5956deac93aa6d83cb805dee9454953) पर Vulkan raytracing सक्षम करके खुद बनाया। हमारी Linux परीक्षण मशीन पर, ArmorPaint ने हमारे 4K परीक्षण से एक पूरी तरह काला shading map सहेजा (64 rays और इसके डिफ़ॉल्ट 1,024 rays, दोनों पर), इसलिए हम इसकी गति की तुलना नहीं कर सके। Material Maker 1.8 का paint viewport डिफ़ॉल्ट रूप से 2048 पिक्सल तक सीमित है (4096-पिक्सल वाले paint project में काली आकृति बनी), इसलिए दोनों ऐप्स ने mesh को 2048-पिक्सल पेंटिंग के लिए खोला। Material Maker 1.8 का paint project export, project resolution चाहे जो हो, हमेशा 128x128 PNGs लिखता है (इसके paint export script में upstream bug के कारण)। इसलिए Material Maker ने अपने material editor से वही तीन 4096x4096 8-bit Unreal Engine 5 PBR maps export किए, जो बेक की गई 4K ambient occlusion PNG से जुड़े थे। पाँचों राउंड में, हमने Material Maker में समय मापे गए export के तुरंत बाद दूसरा export शुरू किया। हमने केवल पहले export को गिना। हर अंतिम तस्वीर में पहले export का पूरा होने वाला संदेश दिखता है। दूसरे export के बिना, समय नापे गए अभ्यास में भी उतना ही समय लगा (6.41 बनाम 6.40 सेकंड), और वह काम दोगुना समय लेता, तब भी Material Maker का ग्रेड D ही रहता। दोनों ambient occlusion maps की चमक अलग दिखती है, क्योंकि ऐप्स उनकी गणना और सहेजने का तरीका अलग-अलग अपनाते हैं: TextureCraft पूरे ray hits गिनता है और linear 8-bit grayscale PNG सहेजता है (mean 208.22, sd 47.88), जबकि Material Maker hits को surface angle के आधार पर वज़न देता है और अधिक चमकीली 8-bit sRGB PNG सहेजता है (mean 229.95, sd 24.81)। बेक सेटिंग में बाकी अंतर हैं edge dilation (TextureCraft में 32 पिक्सल और Material Maker में 1,024 पिक्सल, हालाँकि mesh पूरे UV square को बिना खाली gutters के भरता है) और self-intersection bias (TextureCraft का आंतरिक offset और Material Maker में 0.005)। समय देखने से पहले, हमने गिनी गई सभी 50 अंतिम तस्वीरें और map thumbnails खुद जाँचे। बाद में एक स्वतंत्र blind reader ने 50 में से 40 को सही पहचाना (TextureCraft की सभी 25 तस्वीरें और Material Maker की 25 में से 15)। Material Maker की पाँच export वाली अंतिम तस्वीरों में वह चूक गया, क्योंकि दूसरे export का progress box विंडो के ऊपर था। उसने इसकी पाँच bake वाली अंतिम तस्वीरों को भी चिह्नित किया, क्योंकि Material Maker बिना पूरा होने का संदेश दिए bake विंडो बंद कर देता है। एक दूसरे agent ने हर स्कोर की स्वतंत्र रूप से फिर से गणना की और कोई अंतर नहीं पाया। Material Maker में राउंड 5 की एक शुरुआत को बेक पूरा होने से पहले रद्द कर दिया गया, क्योंकि इसकी launch window 20 सेकंड के भीतर नहीं दिखी। फिर वही रन साफ़ तरीके से दोहराया गया। छहों app-job series में पाँच राउंड के दौरान spread 14.5% के भीतर रहा। किसी भी एक राउंड को हटाने पर TextureCraft का ग्रेड A (100 से 100) और Material Maker का D (29.2 से 29.3) रहता है। दोनों ऐप्स के picture-timed jobs में 200 milliseconds का बदलाव करने पर Material Maker का स्कोर 28.3 से 30.4 के बीच रहता है, फिर भी ग्रेड D ही रहता है, और तीनों jobs में TextureCraft सबसे तेज़ रहता है। इस परीक्षण में 65,536-triangle वाला एक single-tile mesh और एक ambient occlusion bake शामिल है। Multi-UDIM props, curvature या thickness bakes, और भारी layer stacks में नतीजे अलग हो सकते हैं।"
+    },
+    "orig:substance-3d-painter:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "समय कैसे मापा और हर रन"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.heading": {
+      "h": "6e599e62a901",
+      "t": "छोटा टेक्सचर कितनी मेमोरी बचा सकता है?"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.body": {
+      "h": "e510d976fc7b",
+      "t": "**TextureCraft के इस उदाहरण में दोनों आयाम आधे करने से अनुमानित मेमोरी तीन-चौथाई घटती है।** Budget maps मॉड पूरी सीन की नहीं, टेक्सचर की मेमोरी का अनुमान लगाता है। हमने गेम इंजन में एक्सपोर्ट की जाँच नहीं की है।"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.img[0].alt": {
+      "h": "10cdc99166a1",
+      "t": "TextureCraft में Budget maps विंडो, जिसमें पूरे रिज़ॉल्यूशन पर 9.33 MB और आधे रिज़ॉल्यूशन पर 2.33 MB दिखता है"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.credit[0]": {
+      "h": "82c8403c4507",
+      "t": "Budget maps मॉड"
+    },
+    "gr:reviews/texturecraft:Substance 3D Painter:Performance.s": {
+      "h": "749f25053ed1",
+      "t": "हमने Substance 3D Painter का समय नहीं मापा, क्योंकि निष्पक्ष टेस्ट के लिए हमारे पास साइन इन की हुई दूसरी कॉपी नहीं है।"
+    },
+    "gr:reviews/texturecraft:Substance 3D Painter:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "टेस्ट नहीं किया गया"
+    },
+    "gr:reviews/texturecraft:TextureCraft:User feedback.s": {
+      "h": "efd76d68fb17",
+      "t": "हमें हाल की दो प्रत्यक्ष उपयोगकर्ता रिपोर्टें मिलीं, जो ग्रेड देने के लिए काफ़ी नहीं हैं।"
+    },
+    "gr:reviews/texturecraft:TextureCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "रिपोर्टें बहुत कम हैं"
+    }
+  }
+}
