@@ -648,7 +648,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   squoosh: {
     alternative: "TinyPNG",
     overview:
-      "Squoosh is a free, open-source alternative to TinyPNG for making image files smaller while you control how they look. Compare the original with the compressed result in one view, which helps when file size affects how fast a website loads.",
+      "Squoosh is a free, open-source browser tool for people who want smaller images without losing fine detail. Compare both copies before saving, one picture at a time.",
     features: [
       "Compress images while keeping control of quality",
       "Compare the original and compressed result side by side",
