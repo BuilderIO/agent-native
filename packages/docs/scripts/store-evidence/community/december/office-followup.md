@@ -11,12 +11,14 @@ These searches supplement [the source counts](feedback-counts.json). Counts belo
 
 We read Capterra’s most helpful reviews in site order. Dates below identify the reviews without publishing account names. We counted named reviewers once and skipped anonymous entries, vendor replies and repeated excerpts. Some reviewers received gift cards. A concrete drawback counts even in a five-star review.
 
+GPT read the 34 Pitch and Scribus reviews first. Claude Sonnet 5.6 read them without those labels. A further Claude Sonnet 5.6 pass, which had seen the second labels, compared the two. They differed on one Pitch review, dated November 8, 2021. It reports no issues but says the price may be steep for starters, so it is now mixed.
+
 ### [Pitch](https://www.capterra.com/p/186431/Pitch/reviews/)
 
 Through the third October 14, 2020 review in this sample, 18 named reviewers described using Pitch.
 
-- Positive · 2020-10-14 (team collaboration), 2021-11-08, 2022-03-23, 2023-04-06.
-- Mixed · 2020-10-14 (beta invitations), 2020-10-14 (missing features), 2020-12-03, 2021-01-14, 2021-07-21, 2021-08-03, 2021-09-02, 2022-05-16, 2022-07-29, 2022-08-16, 2022-08-17, 2022-10-06, 2023-01-23, 2023-07-04. Even the two-star reviewer credited easy collaboration alongside repeated reinstalls and missing tools.
+- Positive · 2020-10-14 (team collaboration), 2022-03-23, 2023-04-06.
+- Mixed · 2020-10-14 (beta invitations), 2020-10-14 (missing features), 2020-12-03, 2021-01-14, 2021-07-21, 2021-08-03, 2021-09-02, 2021-11-08, 2022-05-16, 2022-07-29, 2022-08-16, 2022-08-17, 2022-10-06, 2023-01-23, 2023-07-04. Even the two-star reviewer credited easy collaboration alongside repeated reinstalls and missing tools.
 
 ### [Scribus](https://www.capterra.com/p/230120/Scribus/reviews/)
 

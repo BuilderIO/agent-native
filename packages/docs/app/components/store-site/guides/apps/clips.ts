@@ -70,7 +70,7 @@ export const clips: AppGuide = {
         },
       ],
       caption:
-        "Based on Agent-Native Clips beta documentation and public code; we didn’t test a Loom account or paid Loom Business export.",
+        "These Loom options come from the documentation. We tested the Clips beta file reader separately in Chrome 159 on Ubuntu 24.04. All 10 published MP4s from Microsoft’s VS Code documentation opened with the right dimensions, duration and three matching preview frames. We didn’t test audio, uploads or Loom links.",
     },
     body: "**Keep the original video in Loom** whenever Clips can only embed it rather than copy an MP4 into your storage.",
     evidence: {

@@ -20,6 +20,7 @@ import designImports from "../../../scripts/store-evidence/fig-import/results.js
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
 import fileGrades from "../../../scripts/store-evidence/file-grades.json";
 import { docsI18nCatalog } from "../../i18n";
+import { alternativesGuide } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { feedbackFor, pilotIds } from "./store-community-data";
@@ -45,8 +46,11 @@ it.each(["vs-code", "miro"])(
     ok(report);
     ok(guide);
 
+    // oracle-change: The VS Code table now compares Cursor, which we don't offer to install.
+    const outside =
+      slug === "vs-code" ? (alternativesGuide(slug)?.outside ?? []) : [];
     expect(report.apps.slice(1).sort()).toEqual(
-      guide.apps.map((x) => x.name).sort(),
+      [...guide.apps, ...outside].map((x) => x.name).sort(),
     );
     for (const row of report.rows) {
       expect(row.values).toHaveLength(report.apps.length);
@@ -705,15 +709,15 @@ it("distinguishes the tested button handoff from full design system support", as
   // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
   const editors = guideData("vs-code")?.grid;
   ok(editors);
-  expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed"]);
+  expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed", "Cursor"]);
   for (const [id, values] of [
-    ["vscode-extensions", ["verified", "partial", "missing"]],
+    ["vscode-extensions", ["verified", "partial", "missing", "partial"]],
     // oracle-change: The VS Code revision in code-server 4.150.0 implements webview panels,
     // an .ipynb editor and a three-way merge editor. Running notebook cells remains unchecked.
-    ["panels", ["verified", "verified", "missing"]],
-    ["notebooks", ["verified", "verified", "partial"]],
-    ["merge", ["verified", "verified", "partial"]],
-    ["browser", ["verified", "verified", "missing"]],
+    ["panels", ["verified", "verified", "missing", "verified"]],
+    ["notebooks", ["verified", "verified", "partial", "verified"]],
+    ["merge", ["verified", "verified", "partial", "partial"]],
+    ["browser", ["verified", "verified", "missing", "partial"]],
   ] as const)
     expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);
   // oracle-change: Excalidraw now has its own sticky note tool, and the checked Miro guide counts it.
@@ -798,15 +802,18 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
     }
   },
 );
-// oracle-change: The picture-only .fig test is gone, because it says nothing about what stays editable. Nobody but Figma has a grade for .fig files.
-it.each(["FigCraft", "OpenPencil"])(
-  "leaves %s’s Compatibility ungraded after its .fig files were tried",
-  async (name) => {
+// oracle-change: Count the clear outcomes from the same 21 published designs (full return, never opening only).
+it.each([
+  ["FigCraft", 18],
+  ["OpenPencil", 12],
+] as const)(
+  "grades %s on the files with a clear result",
+  async (name, total) => {
     const { benchmarkRows, guideScores } =
       await import("../../lib/store-report.server");
     const { alternatives } = await import("./store-alternatives-data");
     const { guideScore } = await import("./store-file-results");
-    const { appValues, gradeText } = await import("./store-scoring");
+    const { appValues, gradeSample } = await import("./store-scoring");
     const rows = [
       ...benchmarkRows(),
       ...alternatives.flatMap((guide) => guideScores(guide).rows),
@@ -815,8 +822,11 @@ it.each(["FigCraft", "OpenPencil"])(
     for (const row of rows) {
       const cell = appValues(guideScore(row)).cells[1];
       ok(cell);
-      // oracle-change: The .fig files have now been tried, with too few first views to grade, so the status is Not graded.
-      expect(gradeText(cell)).toMatch(/^(Not graded)$/);
+      expect(cell.value).toBe(0);
+      expect(cell.fileResult?.detail).toContain(
+        "0 of " + total + " designs passed",
+      );
+      expect(gradeSample(cell)).toBe("0 of " + total + " files");
     }
   },
 );
@@ -860,12 +870,29 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
 it("gives the Office apps no Compatibility grade without tests on real files", async () => {
   const { fileResult } = await import("./store-file-results");
   // oracle-change: GridCraft has an Excel file grade from 20 published workbooks.
-  expect(["WordCraft", "DeckCraft"].filter(fileResult)).toEqual(["DeckCraft"]);
-  // oracle-change: FigCraft has no file result now that the picture-only test is gone.
+  // oracle-change: The same originals have separate opening and return results.
+  const { fileGrade } = await import("./store-file-results");
+  expect(fileGrade("word", "WordCraft")).toMatchObject({
+    passed: 4,
+    total: 12,
+  });
+  expect(fileGrade("word", "GenOffice Docs")).toMatchObject({
+    passed: 6,
+    total: 12,
+  });
+  expect(fileGrade("google-docs", "GenOffice Docs")).toMatchObject({
+    passed: 7,
+    total: 12,
+  });
+  expect(fileGrade("google-docs", "LibreOffice Writer")).toMatchObject({
+    passed: 5,
+    total: 12,
+  });
+  expect(fileResult("DeckCraft")).toBeDefined();
   expect(
     ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
-    // oracle-change: PhotoCraft has 19 published templates.
-  ).toEqual(["PhotoCraft", "VS Code (OSS)"]);
+    // oracle-change: FigCraft has a result from the edit and return test. PhotoCraft has 19 published templates.
+  ).toEqual(["PhotoCraft", "FigCraft", "VS Code (OSS)"]);
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {

@@ -191,24 +191,24 @@ export const loomAlternatives: AlternativesGuide = {
         {
           app: "Cap",
           cells: [
-            { status: "partial", text: "Importer on Cap Pro" },
+            { status: "unknown", text: "Not tested" },
             "Your computer or Cap Cloud",
-            "Cap lists an importer for single videos and larger migrations and tells you to keep Loom until each import is checked complete. The free plan is for personal use only.",
+            "Cap lists a Loom importer on Cap Pro for single videos and larger migrations and tells you to keep Loom until each import is checked complete. The free plan is for personal use only.",
           ],
         },
         {
           app: "Agent-Native Clips",
           cells: [
-            { status: "partial", text: "Copies when Loom offers the MP4" },
+            { status: "unknown", text: "Not tested" },
             "Storage you connect",
-            "This works for public Loom videos. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom’s free Starter plan includes no downloads.",
+            "Clips says it copies a public Loom video when Loom offers the MP4. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom’s free Starter plan includes no downloads.",
           ],
         },
       ],
       caption:
-        "This comes from Cap’s and Clips’ documentation. We haven’t tried either import.",
+        "We haven’t tried either Loom importer. The Clips file reader opened all 10 published MP4 screen recordings from Microsoft’s VS Code documentation. We checked the size, duration and three preview frames per file. We couldn’t run Cap’s editor on the test machine.",
     },
-    body: "**Check the copy before you cancel Loom.** Play the moved video and try a trim. If it still plays from Loom, you don’t have your own copy yet.",
+    body: "**Check the copy before you cancel Loom.** Play the moved video and try a trim. If it still plays from Loom, you don’t have your own copy yet. Cap’s Loom importer needs Cap Pro. Clips needs a server with storage you connect.",
     evidence: {
       label: "Cap’s guide to moving from Loom",
       href: "https://cap.so/docs/migrating-to-cap",

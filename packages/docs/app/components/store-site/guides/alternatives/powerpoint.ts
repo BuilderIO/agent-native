@@ -5,7 +5,13 @@ import { libraryOfCongress } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const powerpointAlternatives: AlternativesGuide = {
   slug: "powerpoint",
-  credits: [{ text: "Open Slide picture: our Agent-Native version." }],
+  credits: [
+    {
+      text: "Galaxy pictures: NASA and STScI",
+      href: "https://svs.gsfc.nasa.gov/14175",
+    },
+    { text: "Open Slide picture: our Agent-Native version." },
+  ],
   lead: "**If your next talk is an update to last year’s slides, DeckCraft is the free app to try.** Open Slide is for starting fresh, ideally with an AI coding agent writing the slides.",
   overview:
     "**DeckCraft** opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. **Open Slide** suits a new talk, especially if you already use Claude Code or Codex. **Google Slides** lets a team edit together in a browser and return a PowerPoint file.",
@@ -279,7 +285,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     "google-slides": {
       intro:
-        "Google Slides is Google’s presentation app in the browser, for editing together with other people. We checked Google’s documentation but haven’t tried Slides ourselves.",
+        "Google Slides is Google’s presentation app in the browser, for editing together with other people. It opened all 11 PowerPoint decks we tried.",
       review: {
         intro:
           "**Slides is where a deck gets built together in a browser, then saved as a PowerPoint file.**",
@@ -356,16 +362,16 @@ export const powerpointAlternatives: AlternativesGuide = {
         {
           app: "Google Slides",
           cells: [
-            { status: "partial", text: "Opens and edits .pptx" },
-            { status: "partial", text: "Opens .ppt too" },
-            "Edits save back to the original Office file. Editing in Slides turns embedded charts and videos into pictures, SmartArt into a Drawing, and macros do not work.",
+            { status: "verified", text: "11 of 11 opened" },
+            { status: "unknown", text: "Not tested" },
+            "Google says edits save back to the original Office file, embedded charts and videos become pictures, SmartArt becomes a Drawing, and macros do not work.",
           ],
         },
       ],
       caption:
         "DeckCraft’s web edition cannot use your computer’s fonts. In a separate comparison with its command-line tool, the words matched in 25 of 26 decks and speaker notes matched in all 26. All 1,108 animations remained, but the files stored some of them differently in five decks.",
     },
-    body: "**DeckCraft opened our PowerPoint files, but 7 of 19 published decks had layout or symbol problems in the web edition.** Open Slide can’t import them. Google says Slides can edit them directly, but we haven’t checked how well the layouts survive.",
+    body: "**DeckCraft opened our PowerPoint files, but 7 of 19 published decks had layout or symbol problems in the web edition.** Open Slide can’t import them. Google Slides opened a separate set of 11 decks, and we could reach the last slide in each. We didn’t check the layout or reopen edits in PowerPoint, so we haven’t graded Slides.",
     evidence: {
       label: "DeckCraft’s documentation",
       href: "https://github.com/storytold/deckcraft#readme",

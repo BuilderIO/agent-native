@@ -64,8 +64,8 @@ export const helio: AppGuide = {
         {
           app: "Ableton Live Set (.als)",
           cells: [
-            { status: "unknown", text: "Unconfirmed" },
-            "We haven’t confirmed whether Helio can open one. Keep it for your recordings, instruments and effects.",
+            { status: "missing", text: "No .als loader in its code" },
+            "We read Helio 3.18’s source: its open dialog takes .helio and MIDI files, and no loader for a Live Set appears in the code. We could not try a .als file ourselves, because the maker publishes no release build we may use. Keep the Live Set for your recordings, instruments and effects.",
           ],
         },
         {

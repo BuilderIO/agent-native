@@ -84,7 +84,7 @@ export const compositor: AppGuide = {
         },
       ],
       caption:
-        "Template check (19 files, below our 20-file threshold for a grade) used Compositor 1.9.5; small-sample PSD checks (22 of 26) used 2.1.1. The small samples show whether single Photoshop features look right, not how large projects open.",
+        "Template check (19 files) used Compositor 1.9.5; small-sample PSD checks (22 of 26) used 2.1.1. The small samples show whether single Photoshop features look right, not how large projects open.",
     },
     body: "**Check every PSD warning and watch color and type.** Before importing most sample files, Compositor listed what it would skip, though one file mixing blend modes with clipping changed with no warning. Send a PNG when a client only needs the finished design.",
     evidence: {

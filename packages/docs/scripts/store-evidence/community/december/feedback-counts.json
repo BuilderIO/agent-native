@@ -810,7 +810,7 @@
       },
       {
         "label": "Product Hunt",
-        "counts": [2, 3, 3],
+        "counts": [1, 4, 3],
         "href": "https://www.producthunt.com/products/cap-3/reviews"
       },
       {
@@ -2081,7 +2081,7 @@
     "sources": [
       {
         "label": "Linux app store reviews",
-        "counts": [31, 8, 8],
+        "counts": [31, 10, 6],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.mozilla.firefox"
       }
     ]
@@ -2180,8 +2180,8 @@
     "finalCheck": true,
     "sources": [
       {
-        "label": "Apple App Store (US)",
-        "counts": [45, 7, 0],
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [46, 6, 0],
         "href": "https://apps.apple.com/us/app/id6477489729?see-all=reviews"
       }
     ]
@@ -2282,7 +2282,7 @@
     "sources": [
       {
         "label": "Linux app store reviews",
-        "counts": [15, 17, 10],
+        "counts": [13, 16, 13],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.gimp.GIMP"
       }
     ]
@@ -2572,7 +2572,7 @@
     "finalCheck": true,
     "sources": [
       {
-        "label": "Apple App Store (US)",
+        "label": "Apple App Store (iPhone and iPad)",
         "counts": [29, 4, 19],
         "href": "https://apps.apple.com/us/app/id507874739?see-all=reviews"
       }
@@ -2687,8 +2687,8 @@
     "finalCheck": true,
     "sources": [
       {
-        "label": "Apple App Store (US)",
-        "counts": [18, 14, 20],
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [18, 13, 21],
         "href": "https://apps.apple.com/us/app/id879478102?see-all=reviews"
       }
     ]
@@ -2889,7 +2889,7 @@
     "sources": [
       {
         "label": "Linux app store reviews",
-        "counts": [14, 30, 2],
+        "counts": [14, 28, 4],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.inkscape.Inkscape"
       }
     ]
@@ -3230,7 +3230,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [9, 4, 1],
+        "counts": [8, 4, 1],
         "href": "https://news.ycombinator.com/"
       }
     ]
@@ -4587,7 +4587,7 @@
       },
       {
         "label": "Capterra",
-        "counts": [4, 14, 0],
+        "counts": [3, 15, 0],
         "href": "https://www.capterra.com/p/186431/Pitch/reviews/",
         "reviewYears": "2020 to 2023"
       }
@@ -4807,12 +4807,12 @@
     "sources": [
       {
         "label": "Linux app store reviews",
-        "counts": [7, 3, 2],
+        "counts": [6, 4, 2],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/com.rawtherapee.RawTherapee"
       },
       {
         "label": "Hacker News",
-        "counts": [10, 6, 10],
+        "counts": [9, 5, 10],
         "href": "https://news.ycombinator.com/"
       }
     ]
@@ -5541,7 +5541,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [16, 5, 5],
+        "counts": [16, 4, 5],
         "href": "https://news.ycombinator.com/"
       }
     ]

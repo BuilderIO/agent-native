@@ -11,6 +11,8 @@ const limits =
 export const tinypngTrial: Trial = {
   fullGroup: true,
   gradeNotes: {
+    TinyPNG:
+      "TinyPNG shrinks pictures on its own servers, so we only timed apps that work on your own computer.",
     Squoosh:
       "The PNG job decides this grade. Without it, Squoosh would get a C. We timed squoosh.app, not the slightly changed copy that Get installs.",
     MAZANOKE:

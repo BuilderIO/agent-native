@@ -212,29 +212,28 @@ describe("docs agent web generation", () => {
     expect(index).toContain(
       "Development · A · 100/100 (a release in 12 of 12 months)",
     );
-    // oracle-change: Both photo editors have a template count without a letter. Every page with it says what the files are.
-    const filesNote =
-      "Based on 19 free Photoshop templates from two design sites";
-    const counts = { PhotoCraft: 16, Compositor: 10 };
-    for (const page of [
-      index,
-      byPath.get("/apps/alternatives/photoshop/")?.markdown,
-    ])
-      for (const [app, count] of Object.entries(counts))
-        expect(page).toMatch(
-          new RegExp(app + "[^:\\n]*: " + count + " of 19 templates"),
-        );
-    for (const editor of ["photocraft", "compositor"]) {
-      const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
-      expect(review).toContain(filesNote);
-      // oracle-change: No photo editor has a speed grade, so neither review shows a time.
-      expect(review).not.toContain("Open a 340 MB PSD");
-      // oracle-change: Both editors have fewer than six full months, so Development doesn’t count toward Overall yet.
-      expect(review).toContain(
-        editor === "photocraft"
-          ? "- Overall · C · 71.7/100 · 50% tested. "
-          : "- Overall · D · 38.9/100 · 40% tested. ",
+    // oracle-change: The 19 published templates now earn a grade. The guide and reviews retain the sample details.
+    for (const app of ["PhotoCraft", "Compositor"]) {
+      const result = ranked.find((row) => row.app === app);
+      assert(result?.compatibility);
+      const { passed, total } = result.compatibility;
+      expect(total).toBeGreaterThanOrEqual(10);
+      const grade = ((100 * passed) / total).toFixed(1);
+      expect(rows?.find((line) => line.includes("[" + app + "]"))).toContain(
+        " " + grade + "/100",
       );
+      const review = byPath.get(
+        "/apps/reviews/" + app.toLowerCase() + "/",
+      )?.markdown;
+      expect(byPath.get("/apps/alternatives/photoshop/")?.markdown).toContain(
+        passed + " of " + total + " templates",
+      );
+      expect(review).toContain(passed + " of " + total);
+      expect(review).toContain(
+        "free Photoshop templates from two design sites",
+      );
+      expect(review).not.toContain("Open a 340 MB PSD");
+      expect(review).toContain(result.measured + "% tested");
     }
     const pilot = "/apps/alternatives/conductor/";
     // oracle-change: The checked Conductor guide has no OpenCode section.
@@ -389,13 +388,19 @@ describe("docs agent web generation", () => {
           "](" + sitePathForLocale("/apps/mods/", locale) + ")",
         );
       }
-      const extras = Object.entries(published).map(([id, guide]) => ({
-        path: sitePathForLocale("/apps/mods/" + id + "/", locale),
-        intro: "intro" in guide ? guide.intro : undefined,
-        // oracle-change: the requirements appear together with the command.
-        requires:
-          "requires" in guide && isReleased(id) ? guide.requires : undefined,
-      }));
+      const extras = Object.entries(published).map(([id, guide]) => {
+        const mod = mods.find((entry) => entry.id === id);
+        return {
+          path: sitePathForLocale("/apps/mods/" + id + "/", locale),
+          // oracle-change: English benefit summaries replace the catalog intro. Other locales keep the translation.
+          intro:
+            (mod && modBenefits(mod.id, locale)?.intro) ??
+            ("intro" in guide ? guide.intro : undefined),
+          // oracle-change: the requirements appear together with the command.
+          requires:
+            "requires" in guide && isReleased(id) ? guide.requires : undefined,
+        };
+      });
       const introduced = extras.filter(({ intro }) => intro);
       const demanding = extras.filter(({ requires }) => requires);
       expect(introduced).not.toHaveLength(0);

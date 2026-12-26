@@ -11,6 +11,7 @@ import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { pictureCredit } from "./guides/picture-credits";
 import { TerminalInstall } from "./store-command";
 import { withdrawnMods } from "./store-content";
+import { modBenefits } from "./store-mod-benefits";
 import { StoreModDetail } from "./store-mod-detail";
 import { isModIndexable, modDetail } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
@@ -28,7 +29,6 @@ import {
   modCardPoster,
   modImage,
   modsForApp,
-  modPicture,
   modPoster,
   mods,
   modCardVideo,
@@ -361,7 +361,7 @@ it.each([
   }
 });
 
-it("compares the selected mod and hands its public ID to Desktop", () => {
+it("shows the selected mod and hands its public ID to Desktop", () => {
   const mod = findMod("figcraft-classic-tools");
   render(
     <MemoryRouter
@@ -384,11 +384,10 @@ it("compares the selected mod and hands its public ID to Desktop", () => {
   expect(screen.getByText(/View → Panels/)).toBeTruthy();
   const shots = () =>
     screen.getAllByRole("img").map((img) => img.getAttribute("src"));
-  // oracle-change: Both images are visible together, so tab selection and focus no longer apply.
-  expect(shots()).toEqual([
-    modPicture("figcraft-classic-tools-before"),
-    modPicture("figcraft-classic-tools"),
-  ]);
+  // oracle-change: Classic UI now shows the finished result under its clip instead of a pair of screenshots.
+  const result = modVideo(mod)?.alone;
+  if (!result) throw new Error("Missing Classic UI recording");
+  expect(shots()).toEqual([result.poster]);
 });
 
 it("keeps unillustrated listings and incomplete comparisons out of search", () => {
@@ -426,7 +425,7 @@ it("keeps unillustrated listings and incomplete comparisons out of search", () =
 
 // oracle-change: these mods have a page now, with the same header as every other mod.
 it.each(publicMods.filter((mod) => !modDetail(mod)))(
-  "shows $id with its summary and its clip or uncropped picture",
+  "shows $id with its introduction and its clip or uncropped picture",
   (mod) => {
     const { container } = render(
       <MemoryRouter>
@@ -436,7 +435,9 @@ it.each(publicMods.filter((mod) => !modDetail(mod)))(
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
       modName(mod.id),
     );
-    expect(container.textContent).toContain(modSummary(mod.id));
+    // oracle-change: Short pages with benefits replace the one-line summary.
+    const intro = modBenefits(mod.id, "en-US")?.intro ?? modSummary(mod.id);
+    expect(container.textContent).toContain(intro);
     const image = modPoster(mod);
     const shown = [
       ...container.querySelectorAll('a[href^="/store-preview/"] img'),

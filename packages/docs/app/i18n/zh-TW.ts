@@ -4224,13 +4224,15 @@ const messages = {
     levelFullSource: "完整原始碼",
     levelExtensions: "擴充功能",
     levelSettings: "設定",
+    noImport: "僅測試開啟 · 不支援匯入",
+    openingCount: "{{total}} 個檔案中有 {{passed}} 個通過 · 僅測試開啟",
     fileCount: "{{total}} 個檔案中有 {{passed}} 個通過",
     notYetGraded: "尚未評分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不適用",
     reference: "基準應用程式",
     referenceNote:
-      "基準應用程式（—）：檔案格式由這款應用程式定義。它在「相容性」一項的 100 分會計入「整體」，但這不是測試結果，也不計入已測試的百分比。",
+      "基準應用程式（—）：它在「相容性」一項的 100 分會計入「整體」，但這不是測試結果，也不計入已測試的百分比。",
     borderline: "臨界",
     borderlineNote:
       "{{column}}（{{app}}）：這項評分處於臨界。略去一輪後，分數介於 {{low}} 至 {{high}} 之間。",

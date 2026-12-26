@@ -258,6 +258,8 @@ it("keeps sources and feature cells aligned with the products in each English gu
         // oracle-change: The Excel guide leaves a source empty where the evidence is our own test, backed by its tested list.
         else if (
           [
+            // oracle-change: Outlook cites the Mac snooze check in its scoring section.
+            "outlook",
             "premiere-pro",
             "final-cut-pro",
             "apple-notes",

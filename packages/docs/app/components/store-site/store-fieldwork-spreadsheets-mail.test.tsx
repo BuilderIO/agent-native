@@ -48,21 +48,28 @@ it("uses each Excel file result on the guide and the reviews", () => {
     },
   };
   expect(scores(["univer"])).toMatchObject([none]);
-  // oracle-change: GridCraft has no file count here now. Its score so far includes the added formatting and printing rows.
-  // oracle-change: Printing counts as partly there, because Print did nothing in Agent-Native Desktop.
-  // oracle-change: Three everyday rows are new; GridCraft hasn't confirmed cross-sheet formulas, so its score is 9 of 16.
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
   if (!gridcraft) throw new Error("Missing GridCraft");
   const counted = guideScore(gridcraft);
-  expect(counted.complete).toBe(false);
-  // oracle-change: Its speed counts now, so the score is worked out here from the grades it has.
-  const [features, files, speed, , feedback] = counted.values;
-  // oracle-change: GridCraft now has a user feedback grade, and it counts too.
-  expect([features, files]).toEqual([56.25, null]);
+  // oracle-change: GridCraft has a separate grade for opening ten published workbooks on the Sheets guide.
+  expect(counted.complete).toBe(true);
+  const [features, files, speed, development, feedback] = counted.values;
+  assert(
+    typeof features === "number" &&
+      typeof files === "number" &&
+      typeof speed === "number" &&
+      typeof development === "number" &&
+      typeof feedback === "number",
+  );
   expect(feedback).toBeCloseTo(62.18, 2);
   expect(counted.score).toBeCloseTo(
-    (56.25 * 40 + (speed ?? 0) * 20 + (feedback ?? 0) * 10 + 1000) / 80,
+    (features * 40 +
+      files * 20 +
+      speed * 20 +
+      development * 10 +
+      feedback * 10) /
+      100,
     2,
   );
   for (const row of sheets.filter((item) => item.id !== "gridcraft"))
@@ -79,15 +86,17 @@ it("uses each Excel file result on the guide and the reviews", () => {
   );
 });
 
-it("keeps the Excel file grades off the Google Sheets guide", () => {
-  // oracle-change: Only Univer Sheets has a result here, because it can’t open the files at all.
-  for (const row of rowsFor("google-sheets").filter(
-    ({ id }) => id !== "univer",
-  )) {
-    const { compatibility, values } = guideScore(row);
-    expect(values[1]).toBeNull();
-    expect(compatibility).toBeUndefined();
-  }
+it("keeps the Excel round trip separate from opening files on the Google Sheets guide", () => {
+  // oracle-change: GridCraft opened eight of ten workbooks correctly. Its Excel round trip used twenty.
+  const row = rowsFor("google-sheets").find((item) => item.id === "gridcraft");
+  assert(row);
+  const { compatibility, values } = guideScore(row);
+  expect(compatibility).toMatchObject({
+    passed: 8,
+    total: 10,
+    detail: expect.stringContaining("opening only"),
+  });
+  expect(values[1]).toBe(80);
 });
 
 const siteUrl = "https://www.agent-native.com";

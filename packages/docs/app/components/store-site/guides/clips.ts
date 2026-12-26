@@ -27,7 +27,7 @@ export const squooshColors: StudyClip = {
 };
 
 export const wordcraftReport: StudyClip = {
-  src: "/store-preview/guides/word/wordcraft-report-clip.mp4?v=9492502cd1",
+  src: "/store-preview/guides/word/wordcraft-report-clip.mp4?v=113d96b67e",
   poster: "/store-preview/guides/word/wordcraft-report-clip.webp?v=cfd2a9f896",
   width: 1280,
   height: 800,
@@ -100,6 +100,15 @@ export const graphvizLayout: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up list of ferry routes in Graphviz Online. Choosing circo in the Engine menu redraws the map with Harbor in the middle and the other stops around it. The map is moved and put back, then dot brings back the first layout.",
+};
+
+export const graphvizNetwork: StudyClip = {
+  src: "/store-preview/guides/graphviz-review/network-graphviz-clip.mp4?v=cacbb42aca",
+  poster:
+    "/store-preview/guides/graphviz-review/network-graphviz-clip.webp?v=4b48790314",
+  width: 1280,
+  height: 800,
+  alt: "Airline routes laid out as a network with the fdp engine in Graphviz Online, with the DOT text on the left and the graph on the right. Dragging pans the whole network inside the frame, then back to where it started.",
 };
 
 export const graphvizFormat: StudyClip = {
@@ -614,6 +623,145 @@ export const svgeditCampground: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up campsite drawing in SVG-Edit 7.5.0. The large green tent is selected and moves right, toward the lake, then back to its place.",
+};
+
+export const shotcutTracking: StudyClip = {
+  src: "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4?v=fac3e84cf4",
+  poster:
+    "/store-preview/guides/shotcut/shotcut-tracking-clip.webp?v=5676b53345",
+  width: 1280,
+  height: 800,
+  alt: "Shotcut tracking a point on an invented ferry-survey clip across the preview.",
+};
+
+export const shotcutVertical: StudyClip = {
+  src: "/store-preview/guides/shotcut/shotcut-vertical-clip.mp4?v=c61f340ae4",
+  poster:
+    "/store-preview/guides/shotcut/shotcut-vertical-clip.webp?v=dff60f8d02",
+  width: 1280,
+  height: 800,
+  alt: "Shotcut fifteen-second vertical export of an invented ferry clip.",
+};
+
+export const zettlrSearchClip: StudyClip = {
+  src: "/store-preview/guides/zettlr/zettlr-search-clip.mp4?v=a7e208a069",
+  poster: "/store-preview/guides/zettlr/zettlr-search-clip.webp?v=bbfc76bd88",
+  width: 1280,
+  height: 800,
+  alt: "Zettlr search across invented ferry notes with results listed.",
+};
+
+export const ghosttySearchClip: StudyClip = {
+  src: "/store-preview/guides/ghostty/ghostty-search-clip.mp4?v=e9dcc79065",
+  poster: "/store-preview/guides/ghostty/ghostty-search-clip.webp?v=4f4f17eea5",
+  width: 1280,
+  height: 800,
+  alt: "Ghostty terminal running an invented ferry log search.",
+};
+
+export const kdenliveCaptions: StudyClip = {
+  src: "/store-preview/guides/kdenlive/kdenlive-captions-clip.mp4?v=1cfd3db729",
+  poster:
+    "/store-preview/guides/kdenlive/kdenlive-captions-clip.webp?v=24ce5ba2f8",
+  width: 1280,
+  height: 800,
+  alt: "Kdenlive timeline with timed captions on an invented ferry clip.",
+};
+
+export const freecadExploded: StudyClip = {
+  src: "/store-preview/guides/freecad/freecad-exploded-clip.mp4?v=ae2e13dc0e",
+  poster:
+    "/store-preview/guides/freecad/freecad-exploded-clip.webp?v=4abaaf36d7",
+  width: 1280,
+  height: 800,
+  alt: "FreeCAD exploded view separating the parts of an invented ferry model.",
+};
+
+export const onlyofficeContents: StudyClip = {
+  src: "/store-preview/guides/onlyoffice/onlyoffice-contents-clip.mp4?v=6b8c9fcf8e",
+  poster:
+    "/store-preview/guides/onlyoffice/onlyoffice-contents-clip.webp?v=5d0530afab",
+  width: 1280,
+  height: 800,
+  alt: "ONLYOFFICE document with its contents panel open on an invented ferry schedule.",
+};
+
+export const deckcraftSorterClip: StudyClip = {
+  src: "/store-preview/guides/deckcraft/deckcraft-sorter-clip.mp4?v=b316b24b48",
+  poster:
+    "/store-preview/guides/deckcraft/deckcraft-sorter-clip.webp?v=c92a2006be",
+  width: 1280,
+  height: 800,
+  alt: "DeckCraft sorter arranging invented ferry slides into a new order.",
+};
+
+export const filmcraftColorClip: StudyClip = {
+  src: "/store-preview/guides/filmcraft/filmcraft-color-clip.mp4?v=c21fdca281",
+  poster:
+    "/store-preview/guides/filmcraft/filmcraft-color-clip.webp?v=d6340004e3",
+  width: 1280,
+  height: 800,
+  alt: "FilmCraft color controls grading an invented ferry clip.",
+};
+
+export const vectorcraftLogoClip: StudyClip = {
+  src: "/store-preview/guides/vectorcraft/vectorcraft-logo-clip.mp4?v=c91b8f2acc",
+  poster:
+    "/store-preview/guides/vectorcraft/vectorcraft-logo-clip.webp?v=1d86538be2",
+  width: 1280,
+  height: 800,
+  alt: "VectorCraft logo drawing with its paths preserved while editing.",
+};
+
+export const notecraftChecklist: StudyClip = {
+  src: "/store-preview/guides/notecraft/notecraft-checklist-clip.mp4?v=d43851a770",
+  poster:
+    "/store-preview/guides/notecraft/notecraft-checklist-clip.webp?v=62c33318c0",
+  width: 1280,
+  height: 800,
+  alt: "NoteCraft checklist with invented ferry launch tasks.",
+};
+
+export const figcraftPrototype: StudyClip = {
+  src: "/store-preview/guides/figcraft/figcraft-prototype-link-clip.mp4?v=1b5a082683",
+  poster:
+    "/store-preview/guides/figcraft/figcraft-prototype-link-clip.webp?v=c16a35d204",
+  width: 1280,
+  height: 800,
+  alt: "FigCraft prototype links joining the screens of an invented ferry app mock.",
+};
+
+export const figcraftAutoLayout: StudyClip = {
+  src: "/store-preview/guides/figma/figcraft-auto-layout-clip.mp4?v=7b84391cb4",
+  poster:
+    "/store-preview/guides/figma/figcraft-auto-layout-clip.webp?v=5a37384050",
+  width: 1280,
+  height: 800,
+  alt: "FigCraft auto layout spacing adjusted on an invented ferry card mock.",
+};
+
+export const mermaidPicture: StudyClip = {
+  src: "/store-preview/apps/mermaid-picture-clip.mp4?v=dec367b745",
+  poster: "/store-preview/apps/mermaid-picture-clip.webp?v=a5ec7eaafa",
+  width: 1280,
+  height: 800,
+  alt: "Mermaid picture export of an invented ferry route diagram.",
+};
+
+export const drawdbExport: StudyClip = {
+  src: "/store-preview/guides/drawdb/drawdb-export-clip.mp4?v=aa552217cf",
+  poster: "/store-preview/guides/drawdb/drawdb-export-clip.webp?v=9dbe6d7644",
+  width: 1280,
+  height: 800,
+  alt: "drawDB export dialog for an invented harbor schema.",
+};
+
+export const rustyfilesRename: StudyClip = {
+  src: "/store-preview/apps/rustyfiles-clip.mp4?v=8f7b7c11f8",
+  poster: "/store-preview/apps/rustyfiles-clip.webp?v=eb57e08d94",
+  width: 1280,
+  height: 800,
+  alt: "Rusty Files with an invented ferry schedule file renamed in the file list.",
 };
 
 export const pdfcraftOcr: StudyClip = {

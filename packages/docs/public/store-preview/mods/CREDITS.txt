@@ -335,8 +335,7 @@ Agent-Native Desktop supplied the mod previews and icons. The icons
 are original artwork under the MIT license. See ../apps/CREDITS.txt for
 the applications, their authors, source links and license notices.
 
-Audacity 4.0.2 · Tame sibilance shows our own sample narration in a computer
-voice (eSpeak NG). Detect plosives uses a synthetic voice recording with
+Audacity 4.0.2 · Tame sibilance shows synthetic harmonic voice tones with synthesized harsh sibilant bursts. Detect plosives uses a synthetic voice recording with
 harmonics, thumps and noise bursts. MuseScore Studio 4.7.8 shows scores we wrote out ourselves,
 among them the Prelude in C major, BWV 846, by Johann Sebastian Bach. Both
 were captured in isolated profiles on Apple silicon Macs.
@@ -854,15 +853,35 @@ drawdb-copy-join-result.webp
 drawdb-copy-join-result-800.webp
   Recorded in drawDB (AGPL-3.0) with the Copy join mod, using a made-up ferry bookings database with five tables. The Find unindexed keys mod’s button is also visible. We added the pointer.
 
+pdfcraft-agent-mentions.mp4
+pdfcraft-agent-mentions-result.webp
+pdfcraft-agent-mentions-result-800.webp
+  Recorded in PdfCraft (open source web build) with the Agent mentions mod, using a made-up contract clause on a blank page. We added the pointer.
+
 pdfcraft-compare-ocr.mp4
 pdfcraft-compare-ocr-result.webp
 pdfcraft-compare-ocr-result-800.webp
   Recorded in PdfCraft (open source web build) with the Compare scanned text mod, using a made-up two-page scan and text recognition that runs on the computer. We trimmed static pauses, sped it up and added the pointer.
 
+figcraft-classic-tools.mp4
+figcraft-classic-tools-result.webp
+figcraft-classic-tools-result-800.webp
+  Recorded in FigCraft (open source web build) with the Classic UI mod, using a made-up rectangle and text. We added the pointer.
+
 figcraft-compare-gaps.mp4
 figcraft-compare-gaps-result.webp
 figcraft-compare-gaps-result-800.webp
   Recorded in FigCraft (MIT or Apache-2.0, web build) with the Compare gaps mod, using a made-up row of four squares. We added the pointer.
+
+audacity-detect-plosives.mp4
+audacity-detect-plosives-result.webp
+audacity-detect-plosives-result-800.webp
+  Recorded in Audacity 4.0.2 (GPL-3.0) with the Detect plosives mod, using a synthetic voice recording with three low thumps. We captured it frame by frame and sped it up.
+
+audacity-tame-sibilance.mp4
+audacity-tame-sibilance-result.webp
+audacity-tame-sibilance-result-800.webp
+  Recorded in Audacity 4.0.2 (GPL-3.0) with the Tame sibilance mod, using synthetic harmonic voice tones with three harsh sibilant bursts. We captured it frame by frame and sped it up.
 
 figcraft-export-presets.mp4
 figcraft-export-presets-result.webp
@@ -960,3 +979,30 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+notecraft-show-backlinks.mp4
+notecraft-show-backlinks-result.webp
+Recorded in NoteCraft web edition, with our Show backlinks mod, using invented
+Project Notes pages. We trimmed pauses and added the pointer.
+
+notecraft-find-broken-links.mp4
+notecraft-find-broken-links-result.webp
+Recorded in NoteCraft web edition, with our Find broken links mod, using
+invented Project Notes pages. We trimmed pauses and added the pointer.
+
+svgedit-select-matching-paint.mp4
+svgedit-select-matching-paint-result.webp
+Recorded in SVG-Edit 7.5.0 (MIT), Agent-Native web edition, with our Select
+matching paint mod, using a made-up sample drawing. We trimmed pauses and
+added the pointer.
+figcraft-check-tap-zones.mp4
+figcraft-check-tap-zones-result.webp
+figcraft-check-tap-zones-result-800.webp
+  Recorded in FigCraft 0.20.0 (MIT OR Apache-2.0) with the Check tap zones mod on our own made-up coffee order screen; the shop and prices are made up. We added the pointer overlay and kept the 48 px audit result as the poster.
+  Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910. Cleveland Museum of Art, CC0 (1991.314.1).
+  https://clevelandart.org/art/1991.314.1
+
+wordcraft-find-repeats.mp4
+wordcraft-find-repeats-result.webp
+wordcraft-find-repeats-result-800.webp
+  Recorded in WordCraft 0.21.0 (MIT OR Apache-2.0) with the Find repeats mod on a made-up Pilot rollout plan document. We added the pointer overlay and kept the highlighted match as the poster.

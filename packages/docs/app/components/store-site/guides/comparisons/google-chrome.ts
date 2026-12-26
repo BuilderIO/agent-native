@@ -22,7 +22,7 @@ export const googleChrome: GuideData = {
           "https://www.google.com/chrome/",
           "https://brave.com/compare/chrome-vs-brave/",
           "https://docs.zen-browser.app/faq",
-          "https://addons.mozilla.org/firefox/",
+          "https://www.firefox.com/en-US/features/add-ons/",
         ],
       },
       {
@@ -46,7 +46,7 @@ export const googleChrome: GuideData = {
           "https://library.etbi.ie/ps/it/browsers2",
           "https://brave.com/blog/brave-translate-expansion/",
           "https://docs.zen-browser.app/user-manual/translate",
-          "https://support.mozilla.org/en-US/kb/website-translation",
+          "https://www.firefox.com/en-US/features/translate/",
         ],
       },
       {
@@ -57,20 +57,20 @@ export const googleChrome: GuideData = {
           "https://support.google.com/chrome/answer/96816",
           "https://brave.com/compare/chrome-vs-brave/",
           "https://zen-browser.app/release-notes/",
-          "https://support.mozilla.org/en-US/kb/switching-chrome-firefox",
+          "https://www.firefox.com/en-US/features/bookmarks/",
         ],
-        note: "Firefox imports bookmarks and other data from Chrome.",
+        note: "Firefox imports bookmarks from Chrome with its import wizard.",
       },
       {
         id: "profiles",
         name: "Keep people or work apart",
-        values: ["verified", "verified", "verified", "verified"],
-        note: "Chrome keeps bookmarks, history and sign-ins separate. Brave profiles each keep their own bookmarks, history and sign-ins too. Firefox profiles keep bookmarks, passwords, settings, add-ons and history apart; containers in one profile separate only cookies, logins and site data. In Zen, each profile had its own bookmarks and history, and a made-up sign-in on a local page stayed separate in each profile after a restart. We haven’t tested Zen sign-ins on real sites or switched Zen profiles from a menu.",
+        values: ["verified", "verified", "verified", "unknown"],
+        note: "Chrome keeps bookmarks, history and sign-ins separate. Brave profiles each keep their own bookmarks, history and sign-ins too. We couldn’t confirm how Firefox profiles keep bookmarks, history and sign-ins apart. In Zen, each profile had its own bookmarks and history, and a made-up sign-in on a local page stayed separate in each profile after a restart. We haven’t tested Zen sign-ins on real sites or switched Zen profiles from a menu.",
         sources: [
           "https://taboverview.com/blog/chrome-profiles",
-          "https://community.brave.app/t/can-we-use-two-instances-of-the-brave-browser-app-on-a-single-laptop-with-linux-mint-22-as-the-only-operating-system-for-work-purposes/592636",
+          "https://community.brave.app/t/is-it-possible-to-run-complete-separate-brave-instances-not-at-same-time/227357",
           "",
-          "https://support.mozilla.org/en-US/kb/profile-management",
+          "",
         ],
         tested: [2],
       },
@@ -113,13 +113,13 @@ export const googleChrome: GuideData = {
       {
         id: "netflix-and-other-protected-video",
         name: "Netflix and other protected video",
-        values: ["verified", "verified", "verified", "verified"],
-        note: "Google says Chrome supports Widevine, the component Netflix uses for protected video. Brave says it asks before installing Widevine. Zen says 1.28b plays protected video. Firefox plays protected video through Widevine when the setting is on. We haven’t tested playback in any of them.",
+        values: ["verified", "verified", "verified", "unknown"],
+        note: "Google says Chrome supports Widevine, the component Netflix uses for protected video. Brave says it asks before installing Widevine. Zen says 1.28b plays protected video. We couldn’t confirm whether Firefox plays protected video, and we haven’t tested playback in any of them.",
         sources: [
           "https://developers.google.com/widevine/drm/overview",
           "https://brave.com/blog/native-arm64-windows-support/",
           "https://github.com/zen-browser/desktop/releases/tag/1.28b",
-          "https://support.mozilla.org/en-US/kb/fix-common-audio-and-video-issues",
+          "",
         ],
       },
       {
@@ -138,12 +138,12 @@ export const googleChrome: GuideData = {
         id: "private-windows",
         name: "Private windows",
         values: ["verified", "verified", "verified", "verified"],
-        note: "Brave: with an optional Tor window. Firefox: private windows delete history, cookies and site data when they close.",
+        note: "Brave: with an optional Tor window. Firefox: private windows erase your history and tracking cookies when you close them.",
         sources: [
           "https://www.google.com/chrome/",
           "https://brave.com/compare/chrome-vs-brave/",
           "https://zen-browser.app/release-notes/",
-          "https://support.mozilla.org/en-US/kb/common-myths-about-private-browsing",
+          "https://www.firefox.com/en-US/features/private-browsing/",
         ],
       },
       {
@@ -185,13 +185,13 @@ export const googleChrome: GuideData = {
       {
         id: "the-original-ublock-origin",
         name: "The original uBlock Origin",
-        values: ["missing", "verified", "verified", "verified"],
-        note: "Brave: from Brave’s own settings. Zen offers to install the full uBlock Origin during setup. Firefox: install the original from Mozilla’s add-on site.",
+        values: ["missing", "verified", "verified", "unknown"],
+        note: "Brave: from Brave’s own settings. Zen offers to install the full uBlock Origin during setup. We couldn’t confirm whether the original uBlock Origin is available for Firefox.",
         sources: [
           "https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline",
           "https://brave.com/blog/brave-shields-manifest-v3/",
           "https://github.com/zen-browser/desktop/blob/1.27.1b/locales/en-US/browser/browser/zen-welcome.ftl#L26-L29",
-          "https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/",
+          "",
         ],
       },
       {

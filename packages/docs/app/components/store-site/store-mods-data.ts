@@ -24,6 +24,36 @@ export type ModClip = StoreClip & {
 };
 
 const siteClips: Record<string, ModClip> = {
+  "notecraft-show-backlinks": {
+    src: "/store-preview/mods/notecraft-show-backlinks.mp4?v=a0f4c772d5",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/notecraft-show-backlinks-result.webp?v=dd00d30b6e",
+      alt: "NoteCraft page with the Backlinks panel listing three invented referring paragraphs.",
+    },
+  },
+  "notecraft-find-broken-links": {
+    src: "/store-preview/mods/notecraft-find-broken-links.mp4?v=ba6bedbe59",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/notecraft-find-broken-links-result.webp?v=84150b8209",
+      alt: "NoteCraft Broken links panel listing unresolved invented local targets.",
+    },
+  },
+  "svgedit-select-matching-paint": {
+    src: "/store-preview/mods/svgedit-select-matching-paint.mp4?v=dfb860efc9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/svgedit-select-matching-paint-result.webp?v=18b123eb43",
+      alt: "SVG-Edit with three matching blue shapes selected by fill color.",
+    },
+  },
   "excalidraw-code-window": {
     src: "/store-preview/mods/excalidraw-code-window.mp4?v=158e9852ac",
     width: 1280,
@@ -314,6 +344,16 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/lightcraft-blink-compare-result.webp?v=257cd1ed24",
       alt: "LightCraft showing the Matterhorn side by side in black and white and in color. Blink Compare alternates the two at full size in the same spot, then returns to side by side.",
+    },
+  },
+  "pdfcraft-agent-mentions": {
+    src: "/store-preview/mods/pdfcraft-agent-mentions.mp4?v=c4495995ad",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pdfcraft-agent-mentions-result.webp?v=4da606b8a9",
+      alt: "A contract clause in PdfCraft. In the Comments panel, a comment tags @Claude asking what would trigger a renewal, and the comment posts to the thread.",
     },
   },
   "pdfcraft-find-blanks": {
@@ -732,6 +772,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "A Harbor week note in Memos. Carry unfinished creates a new memo with its three open tasks, then the new memo is deleted.",
     },
   },
+  "wordcraft-find-repeats": {
+    src: "/store-preview/mods/wordcraft-find-repeats.mp4?v=54f0d14b96",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/wordcraft-find-repeats-result.webp?v=ba488627a4",
+      alt: "A made-up Pilot rollout plan in WordCraft. Choosing Review, Find repeats opens the side panel, selects the first repeated paragraph, clicks Next to highlight the matching copy in the document, then presses Escape to close the panel.",
+    },
+  },
   "wordcraft-check-acronyms": {
     src: "/store-preview/mods/wordcraft-check-acronyms.mp4?v=796fb3cc4d",
     width: 1280,
@@ -1000,6 +1050,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "OCR Verify open on a two-page scan with Compare embedded text turned on. Running OCR lists two word differences, applies one replacement, and undoes it back to the start.",
     },
   },
+  "figcraft-check-tap-zones": {
+    src: "/store-preview/mods/figcraft-check-tap-zones.mp4?v=2a049cbf54",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-check-tap-zones-result.webp?v=096cf7be98",
+      alt: "A made-up coffee order screen in FigCraft Dev Mode. Clicking Check tap zones and switching to 48 px highlights four undersized hotspots with amber dashed outlines and size badges, then Escape clears the outlines.",
+    },
+  },
   "figcraft-compare-gaps": {
     src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=5a3c17b8d2",
     width: 1280,
@@ -1008,6 +1068,16 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/figcraft-compare-gaps-result.webp?v=e57f1b5c16",
       alt: "Four squares in a row on a FigCraft canvas. Selecting them and opening Compare gaps labels the two 24 pixel gaps and highlights the wider 40 pixel gap in red, then clears the selection.",
+    },
+  },
+  "figcraft-classic-tools": {
+    src: "/store-preview/mods/figcraft-classic-tools.mp4?v=c78afc9089",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-classic-tools-result.webp?v=70703d5ec6",
+      alt: "A rectangle and text on a FigCraft canvas in the floating layout. Opening View, then Panels and Classic UI brings back the classic top bar.",
     },
   },
   "figcraft-export-presets": {
@@ -1126,6 +1196,26 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/photocraft-smooth-brush-result.webp?v=d8e1e33a46",
       alt: "Drawing four loops in PhotoCraft with the Smooth brush mod; the line stays round.",
+    },
+  },
+  "audacity-detect-plosives": {
+    src: "/store-preview/mods/audacity-detect-plosives.mp4?v=13c5522334",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/audacity-detect-plosives-result.webp?v=103c28e905",
+      alt: "In Audacity, the Detect plosives mod labels three low thumps in a synthetic voice recording. Undo removes the labels and restores the waveform view.",
+    },
+  },
+  "audacity-tame-sibilance": {
+    src: "/store-preview/mods/audacity-tame-sibilance.mp4?v=6a07be4158",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/audacity-tame-sibilance-result.webp?v=c1bb960a4b",
+      alt: "In Audacity, Tame sibilance softens three harsh sibilant bursts in synthetic harmonic voice tones. Undo restores the original waveform.",
     },
   },
 };
