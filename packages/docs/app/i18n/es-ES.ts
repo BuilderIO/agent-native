@@ -4456,8 +4456,6 @@ const esES = {
     sourceLink: "gratuito y de código abierto",
   },
   speed: {
-    imageShrinkersTimed:
-      "Medimos Squoosh y MAZANOKE con una foto de 51 megapíxeles, y la tarea de PNG decide las dos notas de velocidad. Squoosh tardó unos 2 segundos y MAZANOKE alrededor de 1 minuto y 45 segundos, pero Squoosh conserva cada píxel, mientras que MAZANOKE reduce los colores. Sin esa tarea, Squoosh tendría una C y MAZANOKE una A, y la nota en General de MAZANOKE sería una C en vez de una D. Medimos squoosh.app, no la copia ligeramente modificada que instala nuestro botón Obtener. TinyPNG no formó parte de esa prueba.",
     pictureAppsTimed:
       "Nuestras notas de velocidad de InvokeAI y ComfyUI comparan solo esas dos aplicaciones, con el mismo modelo en el mismo Mac. Aun así, cada imagen tardó al menos un minuto en ambas. Medimos ComfyUI con el código público de su propio creador del 16 de diciembre de 2026, no la copia modificada que instala nuestro botón Obtener. Midjourney no formó parte de esa prueba.",
     separateTests:
@@ -4466,8 +4464,6 @@ const esES = {
       "Medimos la velocidad de {{app}} {{timed}}. No hemos medido la versión {{checked}}, usada en la mayoría de las comprobaciones de esta página.",
     timedMacDocs:
       "Medimos la velocidad de {{app}} {{timed}} en un Mac. La mayoría de las demás comprobaciones de esta página proceden de su documentación de la versión {{checked}}.",
-    designAppsTimed:
-      "Nuestras notas de velocidad de FigCraft y OpenPencil comparan solo esas dos aplicaciones, con un único diseño grande de 9704 capas. Con un archivo pequeño, la diferencia puede notarse mucho menos. FigCraft se ejecutó en el navegador desde una copia en un Mac alquilado, así que sus tiempos no incluyen la carga de la aplicación web. Figma y Agent-Native Design no formaron parte de esa prueba.",
     databaseAppsTimed:
       "Nuestras notas de velocidad de drawDB y ChartDB comparan solo esas dos aplicaciones, con una única base de datos inventada de 2000 tablas. Ambas se ejecutaron en el navegador desde copias en un Mac alquilado. dbdiagram.io no formó parte de esa prueba.",
   },
@@ -4496,6 +4492,16 @@ const esES = {
       "En este momento, Rendimiento no cuenta en General para AutoCAD y CADCraft porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que la nota de AutoCAD subió y la de CADCraft bajó.",
     recheckDatabases:
       "En este momento, Rendimiento no cuenta en General para TablePlus, DataGrip, DBeaver y DbGate porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que cambiaron sus puntuaciones generales.",
+    recheckSlides:
+      "En este momento, Rendimiento no cuenta en General para DeckCraft y Open Slide porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que cambiaron sus puntuaciones generales.",
+    recheckDesign:
+      "En este momento, Rendimiento no cuenta en General para FigCraft y OpenPencil porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que cambiaron sus puntuaciones generales.",
+    recheckImages:
+      "En este momento, Rendimiento no cuenta en General para Squoosh y MAZANOKE porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que cambiaron sus puntuaciones generales.",
+    recheckVideo:
+      "En este momento, Rendimiento no cuenta en General para Shotcut y Kdenlive porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que cambiaron sus puntuaciones generales.",
+    recheckSpreadsheets:
+      "En este momento, Rendimiento no cuenta en General para GridCraft y LibreOffice Calc porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que cambiaron sus puntuaciones generales.",
     borderline: "en el límite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está en el límite. La puntuación va de {{low}} a {{high}} con una ronda omitida.",

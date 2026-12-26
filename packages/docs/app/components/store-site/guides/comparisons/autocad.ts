@@ -56,7 +56,7 @@ export const autocad: GuideData = {
         id: "dwg-files",
         name: "DWG files",
         values: ["verified", "partial", "missing", "partial"],
-        note: "CADCraft’s documentation says its desktop app (0.22.1) reads DWG files but can lose objects on save. In CADCraft web 0.21.0, attaching a DWG was refused with a DXF suggestion. LibreCAD has a basic DWG importer, but all five files failed to open on Linux in checks. QCAD Community on Linux found no DWG importer for any of the files we tried. QCAD reserves DWG for Professional.",
+        note: "CADCraft’s documentation says its desktop app (0.22.1) reads DWG files but can lose objects on save. CADCraft web 0.21.0 refused the DWG we tried to attach and suggested DXF. LibreCAD has a basic DWG importer, but none of our five files opened on Linux. QCAD Community on Linux couldn’t open any DWG we tried. QCAD reserves DWG for Professional.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5692ECA7-091D-446B-B946-BC8FF893E296.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/file-format-parity.md#L24-L52",
@@ -95,7 +95,7 @@ export const autocad: GuideData = {
         id: "reusable-blocks",
         name: "Reusable blocks",
         values: ["verified", "verified", "verified", "verified"],
-        note: "Edit a block in any of these apps and its copies update. We checked that in LibreCAD and QCAD Community on Linux. Only AutoCAD can create dynamic blocks, though CADCraft can adjust existing ones. QCAD reserves block attributes for Professional.",
+        note: "Edit a block in any of these apps and its copies update. That held in LibreCAD and QCAD Community on Linux. Only AutoCAD can create dynamic blocks, though CADCraft can adjust existing ones. QCAD reserves block attributes for Professional.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-7410E7FB-3E0D-4411-B8F6-DBD59C71E87D.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md#L29",
@@ -337,7 +337,7 @@ export const autocad: GuideData = {
     ],
   ],
   gridIntro:
-    "**Check the file formats first, then the tools you use to finish a sheet.** The Agent-Native version of CADCraft can’t open DWG or load linked drawings. The scores for DWG, linked tables and linked drawings include the desktop app (0.22.1). QCAD Community gets half a point for each of five features QCAD sells in its paid Professional edition: DWG files, copies along a path, dimension styles, sheet viewports and linked drawings. These rows measure every app against AutoCAD’s professional tools. For simple 2D plans, look first at layers, blocks, snaps and DXF.",
+    "**Check the file formats first, then the tools you use to finish a sheet.** The Agent-Native version of CADCraft can’t open DWG or load linked drawings. The scores for DWG, linked tables and linked drawings include the desktop app (0.22.1). QCAD Community gets half credit for five tools that require QCAD Professional. These cover DWG files, copies along a path, dimension styles, sheet viewports and linked drawings. These rows measure every app against AutoCAD’s professional tools. For simple 2D plans, look first at layers, blocks, snaps and DXF.",
   takeaway:
     "**Keep AutoCAD** if clients expect editable DWGs, you model in 3D or you manage sheets across drawings.\n\n**Try CADCraft** for personal 2D plans that don’t need to go back to AutoCAD. DXF files are the way in from a browser, and saving often matters because the web app has no autosave.\n\n**Try LibreCAD** for single-sheet DXF work, especially if you reuse symbols or need a scaled PDF. Keep a copy of the original layouts.\n\n**Try QCAD Community** for keyboard drafting if your team accepts DXF 2000. Keep the original if you receive newer drawings, and check the sheets after saving.",
   method:

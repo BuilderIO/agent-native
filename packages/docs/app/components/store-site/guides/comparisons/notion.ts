@@ -327,7 +327,7 @@ export const notion: GuideData = {
     ],
     [
       "Can I move my Notion databases?",
-      "AFFiNE’s guide recommends Notion’s HTML export for databases. After an offline import on a Mac, AFFiNE lost the databases on all three pages that contained one. AppFlowy recognizes tags, dates and checkboxes in CSV files, but dates in our sample CSVs appeared a day early on a Mac set to US Pacific time. Relations between tables and working formulas don’t come across. You can set them up again in AppFlowy. AFFiNE has neither.",
+      "AFFiNE’s guide recommends Notion’s HTML export for databases. When we tried that on a Mac without internet, the databases on all three of our pages that had one were missing in AFFiNE. AppFlowy imports each one as CSV and recognizes tags, dates and checkboxes, though the dates in our own sample CSV files landed a day early on a Mac set to US Pacific time. Relations between tables and working formulas don’t come across. You can set them up again in AppFlowy. AFFiNE has neither.",
       "AFFiNE’s Notion import guide",
       "https://affine.pro/blog/import-your-data-from-notion-into-affine",
     ],

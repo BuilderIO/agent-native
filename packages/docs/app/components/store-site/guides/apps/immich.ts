@@ -67,7 +67,7 @@ export const immich: AppGuide = {
           app: "Google Photos library (Takeout)",
           cells: [
             { status: "unknown", text: "Migration not tested" },
-            "We haven’t tested moving photos from Google Photos to Immich. Google Takeout can put comments in files beside your pictures. Immich recommends a separate tool, immich-go, to read the export. It runs from the command line.",
+            "Keep the extra files beside your photos. Google Takeout can put comments there. Immich recommends immich-go, a separate command-line tool that reads the export.",
           ],
         },
         {

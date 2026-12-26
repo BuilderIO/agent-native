@@ -113,7 +113,7 @@ export const warp: GuideData = {
         id: "share-output",
         name: "Share output as a link",
         values: ["verified", "missing", "missing"],
-        note: "Ghostty can save output to a file instead. iTerm2’s Share button makes a command URL such as iterm2:/command?c=date. Opening it runs that command in the other person’s iTerm2. It does not show them your output.",
+        note: "Ghostty can save output to a file instead. iTerm2’s Share button makes a command URL such as iterm2:/command?c=date. Opening the link lets the other person review the command and decide whether to run it in iTerm2. It does not show them your output.",
         sources: [
           "https://docs.warp.dev/terminal/blocks/block-sharing/",
           "https://ghostty.org/docs/config/keybind/reference",
@@ -156,7 +156,7 @@ export const warp: GuideData = {
     ],
   },
   gridIntro:
-    "**A viewable link to your output is the loss neither alternative covers.** Ghostty can save output to a file, and iTerm2 can send a command as a link that runs elsewhere and select one command’s output. Ghostty and iTerm2 do not give every command Warp’s block and text box. If you mostly run short commands, you may not notice. If you spend your day passing results to other people, you will.",
+    "**A viewable link to your output is the loss neither alternative covers.** Ghostty can save output to a file. iTerm2 lets you select one command’s output or send a link that invites someone else to run the command. Ghostty and iTerm2 do not give every command Warp’s block and text box. If you mostly run short commands, you may not notice. If you spend your day passing results to other people, you will.",
   feedback: [
     {
       name: "Warp",
@@ -242,7 +242,7 @@ export const warp: GuideData = {
     ],
     [
       "What happens if I send an iTerm2 command link?",
-      "It runs the command. The other person’s iTerm2 offers to run it after a window describes what will happen. It doesn’t show them the output you saw.",
+      "iTerm2 explains what the command will do and asks the other person whether to run it. It doesn’t show them the output you saw.",
       "iTerm2 command URLs",
       "https://iterm2.com/documentation-command-selection.html",
     ],

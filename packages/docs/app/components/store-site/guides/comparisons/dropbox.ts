@@ -56,7 +56,7 @@ export const dropbox: GuideData = {
         id: "share-without-letting-others-make-changes",
         name: "Share without letting others make changes",
         values: ["verified", "verified", "verified"],
-        note: "Syncthing: between paired devices. Their edits never reach your copy. Nextcloud: A public folder link can be read only, for viewing and downloading.",
+        note: "Syncthing: Set your folder to Send Only to keep changes from paired devices out of your copy. Nextcloud: A public folder link can be read only, for viewing and downloading.",
         sources: [
           "https://help.dropbox.com/share/share-outside-dropbox",
           "https://docs.syncthing.net/users/foldertypes.html",

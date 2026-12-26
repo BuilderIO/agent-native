@@ -13,7 +13,6 @@ import { reviewFor, reviews } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { guideScore } from "./store-file-results";
-import { StoreReview } from "./store-review";
 
 function rowsFor(slug: string) {
   const guide = alternatives.find((item) => item.slug === slug);
@@ -56,13 +55,14 @@ it("uses each Excel file result on the guide and the reviews", () => {
   if (!gridcraft) throw new Error("Missing GridCraft");
   const counted = guideScore(gridcraft);
   expect(counted.complete).toBe(false);
-  // oracle-change: Its speed counts now, so the score is worked out here from the grades it has.
+  // oracle-change: Its speed grade is removed while we check the test again, so it has none and the score is worked out from the other grades.
   const [features, files, speed, , feedback] = counted.values;
+  expect(speed).toBeNull();
   // oracle-change: GridCraft now has a user feedback grade, and it counts too.
   expect([features, files]).toEqual([56.25, null]);
   expect(feedback).toBeCloseTo(62.18, 2);
   expect(counted.score).toBeCloseTo(
-    (56.25 * 40 + (speed ?? 0) * 20 + (feedback ?? 0) * 10) / 70,
+    (56.25 * 40 + (feedback ?? 0) * 10) / 50,
     2,
   );
   for (const row of sheets.filter((item) => item.id !== "gridcraft"))
@@ -106,33 +106,31 @@ async function guideHtml(slug: string) {
   return render(<StoreAlternatives page={page} />);
 }
 
-it("says beside GridCraft’s speed grade which edition we timed", async () => {
-  const note =
-    "We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.";
+it("shows no speed grade for GridCraft, LibreOffice Calc or Excel and says why", async () => {
+  const note = "We timed GridCraft’s Mac app.";
+  const reason =
+    "We’re checking our speed test of Microsoft Excel, GridCraft and LibreOffice Calc again, so we’ve removed their speed grades for now.";
+  // oracle-change: The Excel speed test is withdrawn, so the edition note beside GridCraft’s speed grade is gone and the guides say we’re checking the test again.
   const review = reviewFor("gridcraft");
   assert.isDefined(review);
-  const guide = await guideHtml("excel");
-  for (const html of [
-    guide,
-    render(<StoreReview {...reviewReport(review)} />),
-  ]) {
-    // oracle-change: In the details right under the table, which holds only grades.
-    const under = html.split("About these grades")[1]?.split("</details>")[0];
-    expect(under).toContain(note);
-    const speed = html.split('id="performance"')[1]?.split("<details")[0];
-    expect(speed).toContain(note);
-  }
-  const own = guide.split('id="option-gridcraft"')[1]?.split("</section>")[0];
-  expect(own).toContain(note);
+  const excel = await guideHtml("excel");
+  expect(excel).toContain(reason);
+  expect(excel).not.toContain(note);
+  expect(excel).not.toContain("nearly ten");
+  const sheets = await guideHtml("google-sheets");
+  expect(sheets).toContain(reason);
+  expect(sheets).not.toContain(note);
   const pages = [
     ...buildAlternativesPages(undefined),
     ...buildReviewPages(guideScore, siteUrl),
   ];
   for (const path of ["/apps/alternatives/excel/", review.path]) {
     const page = pages.find((item) => item.path === path)?.markdown;
-    expect(page).toContain(note);
-    expect(page?.split(note)).toHaveLength(3);
+    expect(page).not.toContain(note);
   }
-  // oracle-change: Google Sheets now shows GridCraft’s Excel speed grade and its edition note.
-  expect(await guideHtml("google-sheets")).toContain(note);
+  for (const slug of ["excel", "google-sheets"])
+    for (const row of rowsFor(slug).filter((item) =>
+      ["gridcraft", "libreoffice"].includes(item.id),
+    ))
+      expect(row.performance).toBeNull();
 });

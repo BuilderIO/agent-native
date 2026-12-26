@@ -282,7 +282,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** The plain home page opens with a sample. Bookmark your diagram or save the DOT text so you can find it again.",
+            "**Falls short:** The plain home page opens with a sample. Bookmark your diagram or save the DOT text so you can find it again. **Fix any error before you reload.** In a copy we ran offline in Chrome 159, reloading erased changes made while an error was showing, with no warning. We didn’t test this in other browsers or the Agent-Native Mac edition.",
           ],
         },
       ],

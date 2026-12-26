@@ -48,7 +48,7 @@ export const vectorcraft: AppGuide = {
       "**You can clear a busy drawing out of your way.** Switch off a layer to hide a whole scene, or a group to hide a single object.",
     ],
     bad: [
-      "**Don’t promise anyone an editable Illustrator file.** VectorCraft can save .ai, but its makers warn that layers and live effects may not survive. SVG needs checking too: 11 of 20 SVGs passed the full check. Eight failed and one was unclear. Coming the other way, effects and some brushes turn into plain shapes, so you can’t adjust them as you would in Illustrator.",
+      "**Keep the original Illustrator file.** VectorCraft can save .ai, but its makers warn that layers and live effects may be lost. On import, some brushes and effects become plain shapes you can no longer adjust as before. Of 20 drawings exported from Illustrator as SVG, 11 looked right in VectorCraft and back in Illustrator with our edit intact. Eight failed and one result was unclear.",
       "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line, though one Linux user says a later update fixed theirs. Crashes come up there too. The makers call VectorCraft an alpha and put it at about 70% ready for professional work.",
     ],
   },
@@ -114,7 +114,7 @@ export const vectorcraft: AppGuide = {
           app: "Exported SVG edited in VectorCraft, reopened in Illustrator",
           cells: [
             { status: "partial", text: "11 of 20 passed in our test" },
-            "Eight of the 20 drawings failed, and we couldn’t tell for one. Most failures were pink boxes behind text or thin lines inside solid map areas.",
+            "Check for pink boxes behind text and fine lines across solid areas on maps. Those were the most common problems in the eight drawings that failed. We couldn’t judge one of the 20.",
           ],
         },
       ],
@@ -178,7 +178,7 @@ export const vectorcraft: AppGuide = {
       kind: "images",
       id: "trace-a-photo",
       heading: "Is image tracing good enough to use?",
-      body: "**For a stylized picture, yes. For a faithful copy, no.** In 16 colors, the orange on a butterfly turned brown and fine details looked speckled. You can clean it up, because Expand splits the trace into shapes and you can recolor one patch at a time, but that’s slow on a busy photo. Start with something simple, and shrink it first: VectorCraft recommends a picture no wider than 1,500 pixels.",
+      body: "**Yes for a stylized illustration, no for a faithful copy.** Our butterfly photo was 2,000 pixels wide. At 16 colors, the orange turned brown and fine details looked speckled. Expand lets you recolor individual shapes, but that’s slow on a busy photo. Start with a simple picture. VectorCraft recommends a width of 1,500 pixels or less.",
       images: [
         {
           label: "After Image Trace",
@@ -223,7 +223,7 @@ export const vectorcraft: AppGuide = {
     ],
     [
       "Can I send a VectorCraft file to someone with Illustrator?",
-      "Send a PDF if they only need to view or print it. If they need to edit, send an SVG and check it in Illustrator first. In our test, 11 of 20 SVGs passed the full check, eight failed and one was unclear. VectorCraft can also save .ai, but layers and effects may not come through.",
+      "Send a PDF for viewing or printing. For edits, send an SVG after checking it in Illustrator. Of 20 drawings, 11 survived the trip, eight failed and one result was unclear. VectorCraft also saves .ai files, but layers and effects can go missing.",
       "What VectorCraft still lacks",
       "https://github.com/storytold/vectorcraft/blob/main/docs/gaps.md",
     ],

@@ -195,7 +195,8 @@ export const figmaAlternatives: AlternativesGuide = {
       },
     },
     openpencil: {
-      intro: "OpenPencil suits small edits to an existing Figma file.",
+      intro:
+        "OpenPencil suits small edits to an existing Figma file. We checked files in OpenPencil 0.18.0’s desktop app. Get installs a web edition inside Agent-Native.",
       slides: [
         {
           src: img + "mountain-weather-openpencil.webp?v=695a910b36",
@@ -223,7 +224,7 @@ export const figmaAlternatives: AlternativesGuide = {
         bad: [
           "**Clients can’t click through a flow.** Screens can’t be linked into a prototype yet. If you present flows, that decides it.",
           "**Check complex designs before handing them back.** OpenPencil’s guide says colors, text and parts of components can change.",
-          "**Pictures can go missing.** In a second design, which we didn’t time, OpenPencil drew two pictures as gray boxes and left out the Figma logo.",
+          "**Check every picture after import.** In one design we opened, OpenPencil showed gray boxes in place of two pictures and left out the Figma logo.",
           "**You can’t make a new text or color style.** You can use the ones already in a file, and you can still make variables for colors and sizes. There’s no find and replace either. Building a design system here would be slow going.",
         ],
         quotes: [

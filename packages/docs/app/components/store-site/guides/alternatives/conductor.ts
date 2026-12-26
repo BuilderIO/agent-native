@@ -224,7 +224,7 @@ export const conductorAlternatives: AlternativesGuide = {
         intro:
           "**Emdash is the closest free equivalent to Conductor’s per-task workspaces on Mac, Windows and Linux, as long as you work on one repository at a time and don’t need a phone app.**",
         good: [
-          "**Each task starts in its own copy.** Two agents can’t overwrite each other’s files. Conductor does this too. In T3 Code, you choose it for each conversation or make it the default.",
+          "**Each task starts in its own copy.** Agents working in separate copies can edit the same file without overwriting each other’s changes. Conductor does this too. In T3 Code, you choose it for each conversation or make it the default.",
           "**It is free, and you can start without an Emdash account.** The first screen offers to connect GitHub for pull requests, and you can choose Skip for now.",
           "**It uses the agents you already pay for.** Emdash finds the coding agents installed on your machine, including Claude Code, Codex and OpenCode, and runs them on your own subscriptions or keys.",
         ],

@@ -1,8 +1,12 @@
 # Excel, GridCraft and LibreOffice Calc: speed
 
+We’re checking this test again. Its times don’t count toward any grade for now.
+
 December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Scripts gave every command. The times leave out how long a command takes to reach each app.
 
 ## Scores
+
+Previously published scores (withdrawn):
 
 | App              | Score | Grade |
 | ---------------- | ----- | ----- |

@@ -177,7 +177,7 @@ export const gradeReasons: Partial<
     "Apple Notes": {
       Compatibility: {
         sentence:
-          "We could export only 13 of the 20 notes needed for a grade because Apple Notes didn’t import every file.",
+          "We didn’t grade Apple Notes here, because our test checked how its notes came through AFFiNE and back.",
         status: "Not graded",
       },
       Development: {
@@ -338,11 +338,15 @@ export const gradeReasons: Partial<
       },
     },
     Kdenlive: {
+      Performance: checkingVideo(),
       Compatibility: {
         sentence:
           "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
         status: "Not tested",
       },
+    },
+    Shotcut: {
+      Performance: checkingVideo(),
     },
   },
   "alternatives/chatgpt": {
@@ -548,7 +552,7 @@ export const gradeReasons: Partial<
     drawDB: {
       Compatibility: {
         sentence:
-          "Compatibility is ungraded because the SQL came from our own sample designs.",
+          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
         status: "Not graded",
       },
       "User feedback": {
@@ -560,7 +564,7 @@ export const gradeReasons: Partial<
     ChartDB: {
       Compatibility: {
         sentence:
-          "Compatibility is ungraded because the SQL came from our own sample designs.",
+          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
         status: "Not graded",
       },
       "User feedback": {
@@ -619,10 +623,16 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/excel": {
+    GridCraft: {
+      Performance: checkingSpreadsheets(),
+    },
+    "LibreOffice Calc": {
+      Performance: checkingSpreadsheets(),
+    },
     "GenOffice Sheets": {
       Performance: {
         sentence:
-          "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
+          "We didn’t time GenOffice Sheets in the Excel, GridCraft and LibreOffice Calc test.",
         status: "Not tested",
       },
       "User feedback": {
@@ -669,6 +679,7 @@ export const gradeReasons: Partial<
       },
     },
     FigCraft: {
+      Performance: checkingDesign(),
       Compatibility: {
         sentence:
           "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. That’s too few to grade compatibility.",
@@ -682,6 +693,7 @@ export const gradeReasons: Partial<
       },
     },
     OpenPencil: {
+      Performance: checkingDesign(),
       Compatibility: {
         sentence:
           "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. That’s too few to grade compatibility.",
@@ -729,7 +741,7 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "In this comparison, only the export met our rules for a shared job. A speed grade needs at least three shared jobs. We graded Shotcut’s speed separately in our CapCut comparison.",
+          "In this comparison, only the export met our rules for a shared job. A speed grade needs at least three shared jobs.",
         status: "Not graded",
       },
     },
@@ -1068,6 +1080,7 @@ export const gradeReasons: Partial<
           "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
         status: "Not tested",
       },
+      Performance: checkingSpreadsheets(),
     },
     "Univer Sheets": {
       Performance: {
@@ -1181,7 +1194,7 @@ export const gradeReasons: Partial<
     Cap: {
       Compatibility: {
         sentence:
-          "We added Cap on December 24, 2026, and haven’t checked whether its Loom imports and exported files open cleanly in the other apps yet.",
+          "We haven’t checked yet whether Cap’s Loom imports work, or whether its exported files open cleanly in the other apps.",
         status: "Not tested",
       },
       Performance: {
@@ -1649,6 +1662,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/pitch": {
     DeckCraft: {
+      Performance: checkingSlides(),
       Compatibility: {
         sentence:
           "We give a letter only when at least 20 files have a clear result. Here 19 did.",
@@ -1661,6 +1675,7 @@ export const gradeReasons: Partial<
       },
     },
     "Open Slide": {
+      Performance: checkingSlides(),
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
@@ -2045,6 +2060,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/tinypng": {
     Squoosh: {
+      Performance: checkingImages(),
       Compatibility: {
         sentence:
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
@@ -2069,6 +2085,7 @@ export const gradeReasons: Partial<
       },
     },
     MAZANOKE: {
+      Performance: checkingImages(),
       Compatibility: {
         sentence:
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
@@ -2597,7 +2614,7 @@ export const gradeReasons: Partial<
     drawDB: {
       Compatibility: {
         sentence:
-          "Compatibility is ungraded because the SQL came from our own sample designs.",
+          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
         status: "Not graded",
       },
       "User feedback": {
@@ -2681,6 +2698,7 @@ export const gradeReasons: Partial<
   },
   "reviews/figcraft": {
     FigCraft: {
+      Performance: checkingDesign(),
       Compatibility: {
         sentence:
           "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. That’s too few to grade compatibility.",
@@ -2881,11 +2899,7 @@ export const gradeReasons: Partial<
   },
   "reviews/kdenlive": {
     Kdenlive: {
-      Performance: {
-        sentence:
-          "We graded Kdenlive’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
-        status: "Not graded",
-      },
+      Performance: checkingVideo(),
     },
     "Premiere Pro": {
       Development: {
@@ -3080,7 +3094,7 @@ export const gradeReasons: Partial<
     "Apple Notes": {
       Compatibility: {
         sentence:
-          "We could export only 13 of the 20 notes needed for a grade because Apple Notes didn’t import every file.",
+          "We didn’t grade Apple Notes here, because our test checked how its notes came through AFFiNE and back.",
         status: "Not graded",
       },
       Development: {
@@ -3351,6 +3365,7 @@ export const gradeReasons: Partial<
       },
     },
     OpenPencil: {
+      Performance: checkingDesign(),
       Compatibility: {
         sentence:
           "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. That’s too few to grade compatibility.",
@@ -3511,11 +3526,7 @@ export const gradeReasons: Partial<
       },
     },
     Shotcut: {
-      Performance: {
-        sentence:
-          "We graded Shotcut’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
-        status: "Not graded",
-      },
+      Performance: checkingVideo(),
     },
   },
   "reviews/solidcraft": {
@@ -3554,6 +3565,7 @@ export const gradeReasons: Partial<
   },
   "reviews/squoosh": {
     Squoosh: {
+      Performance: checkingImages(),
       Compatibility: {
         sentence:
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
@@ -3876,6 +3888,59 @@ function checkingAutoCAD(): NonNullable<GradeReasons["Performance"]> {
       key: "grades.recheckAutoCAD",
       english:
         "Speed doesn’t count toward Overall for AutoCAD and CADCraft right now, because we’re checking that test again. That’s the only reason AutoCAD’s grade went up and CADCraft’s went down.",
+    },
+  };
+}
+
+function checkingPair(
+  first: string,
+  second: string,
+  key: string,
+): NonNullable<GradeReasons["Performance"]> {
+  return {
+    sentence: `We’re checking our speed test of ${first} and ${second} again, so we’ve removed their speed grades for now.`,
+    status: "Not graded",
+    overallNote: {
+      key,
+      english: `Speed doesn’t count toward Overall for ${first} and ${second} right now, because we’re checking that test again. That’s the only reason their overall scores changed.`,
+    },
+  };
+}
+
+function checkingSlides() {
+  return checkingPair("DeckCraft", "Open Slide", "grades.recheckSlides");
+}
+
+function checkingDesign() {
+  return checkingPair("FigCraft", "OpenPencil", "grades.recheckDesign");
+}
+
+function checkingImages() {
+  return checkingPair("Squoosh", "MAZANOKE", "grades.recheckImages");
+}
+
+function checkingVideo(): NonNullable<GradeReasons["Performance"]> {
+  return {
+    sentence:
+      "We’re checking our speed test of CapCut, Shotcut and Kdenlive again, so we’ve removed their speed grades for now.",
+    status: "Not graded",
+    overallNote: {
+      key: "grades.recheckVideo",
+      english:
+        "Speed doesn’t count toward Overall for Shotcut and Kdenlive right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
+    },
+  };
+}
+
+function checkingSpreadsheets(): NonNullable<GradeReasons["Performance"]> {
+  return {
+    sentence:
+      "We’re checking our speed test of Microsoft Excel, GridCraft and LibreOffice Calc again, so we’ve removed their speed grades for now.",
+    status: "Not graded",
+    overallNote: {
+      key: "grades.recheckSpreadsheets",
+      english:
+        "Speed doesn’t count toward Overall for GridCraft and LibreOffice Calc right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
     },
   };
 }

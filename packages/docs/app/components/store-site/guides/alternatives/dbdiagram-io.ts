@@ -200,7 +200,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           },
           {
             q: "How well does drawDB handle large diagrams?",
-            a: "**Large table lists can get cluttered, though layout options help.** Try a layered layout and hide the link names in the View menu. To focus on part of a database, gather related tables into a subject area and hide the area as a whole.",
+            a: "**Large table lists can get cluttered, though layout options help.** Try a layered layout and hide the link names in the View menu. To focus on part of a database, gather related tables into a subject area and hide the area as a whole. In our test with 2,000 tables, its page stopped reacting for about 24 seconds after a reload.",
             sources: [
               ["drawDB", "https://www.drawdb.app/"],
               [

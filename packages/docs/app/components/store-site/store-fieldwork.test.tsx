@@ -314,22 +314,18 @@ it.each([
     expect(run.tasks.map(({ ms }) => ms.length)).toEqual([6, 6]);
 });
 
-// oracle-change: FigCraft and OpenPencil were timed on December 25. Figma wasn’t in that test, so it stays untimed.
-it("grades FigCraft and OpenPencil from one design, and not Figma", () => {
+// oracle-change: We’re checking the FigCraft and OpenPencil test again, so neither has a speed grade for now.
+it("gives FigCraft and OpenPencil no speed grade while their test is checked again", () => {
   const guide = alternatives.find((page) => page.slug === "figma");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(fieldwork?.trial).toBeUndefined();
   expect(originalScores.performance).toBeNull();
-  const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
-  expect(speed("figcraft")).toBe(100);
-  expect(speed("openpencil")).toBeCloseTo(22.933, 3);
-  expect(speed("design")).toBeNull();
-  const summary = fieldwork?.trial?.summary;
-  expect(summary).toContain("This was one design with 9,704 layers");
-  expect(summary).toContain("don’t include loading the web app");
-  expect(summary).toContain(
-    "Figma and Agent-Native Design weren’t in this test.",
-  );
+  expect(rows.map((row) => row.performance)).toEqual(rows.map(() => null));
+  const notes = reviews
+    .filter((item) => item.id === "figcraft" || item.id === "openpencil")
+    .map((item) => reviewReport(item).score.performance);
+  expect(notes).toEqual([null, null]);
 });
 
 // oracle-change: drawDB and ChartDB have been timed. dbdiagram.io wasn’t in that test, so it stays untimed.
@@ -492,37 +488,18 @@ it.each([
   );
 });
 
-// oracle-change: Kdenlive joined CapCut and Shotcut on December 25, with the same four jobs.
-it("grades the three timed apps on CapCut and explains the Opening message", () => {
+// oracle-change: We’re checking the CapCut, Shotcut and Kdenlive test again, so none of them has a speed grade for now.
+it("gives CapCut, Shotcut and Kdenlive no speed grade while their test is checked again", () => {
   const guide = alternatives.find((page) => page.slug === "capcut");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  const trial = fieldwork?.trial;
-  assert(trial);
-  expect(originalScores.performance).toBe(100);
-  const timed = rows.filter((row) => row.performance !== null);
-  expect(timed.map((row) => row.app).sort()).toEqual(["Kdenlive", "Shotcut"]);
-  const speed = (app: string) =>
-    timed.find((row) => row.app === app)?.performance;
-  expect(speed("Shotcut")).toBeCloseTo(43.23, 2);
-  expect(speed("Kdenlive")).toBeCloseTo(27.07, 2);
-  expect(trial.pairedGradeNotice).toContain("B for CapCut and C for Shotcut");
-  const view = render(
-    <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
-  );
-  // oracle-change: The result now comes first and how we timed it is in the details.
-  expect(
-    view
-      .getByText(/We timed opening until/, { selector: "p" })
-      .closest("details"),
-  ).toBeTruthy();
-  // oracle-change: The summary explains the message now, not the name of the step.
-  expect(
-    view.getByText(/Shotcut’s opening time includes that message\./),
-  ).toBeTruthy();
+  expect(fieldwork?.trial).toBeUndefined();
+  expect(originalScores.performance).toBeNull();
+  expect(rows.map((row) => row.performance)).toEqual(rows.map(() => null));
 });
 
-it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {
+// oracle-change: The Kdenlive and Shotcut reviews say we’re checking the speed test again, and no longer point to a CapCut grade.
+it("explains on the Kdenlive and Shotcut reviews that their speed test is checked again", () => {
   for (const id of ["kdenlive", "shotcut"]) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
@@ -538,27 +515,25 @@ it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", 
         />
       </MemoryRouter>,
     );
-    const link = container.querySelector(
-      'a[href="/apps/alternatives/capcut/#performance"]',
+    expect(container.textContent).toContain(
+      "We’re checking our speed test of CapCut, Shotcut and Kdenlive again, so we’ve removed their speed grades for now.",
     );
-    expect(link?.closest("p")?.textContent).toContain(
-      `We graded ${review.name}’s speed in our CapCut comparison.`,
-    );
+    expect(
+      container.querySelector(
+        'a[href="/apps/alternatives/capcut/#performance"]',
+      ),
+    ).toBeNull();
   }
 });
 
-// oracle-change: Pitch now has a timed trial for Open Slide and DeckCraft.
-// oracle-change: Open Slide and DeckCraft completed the December 24 deck test with letters; Pitch stays ungraded.
-it("grades Open Slide and DeckCraft on Pitch and leaves Pitch ungraded", () => {
+// oracle-change: We’re checking the DeckCraft and Open Slide test again, so neither has a speed grade for now.
+it("gives DeckCraft and Open Slide no speed grade while their test is checked again", () => {
   const guide = alternatives.find((page) => page.slug === "pitch");
   assert(guide);
-  const { originalScores, rows } = guideScores(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(fieldwork?.trial).toBeUndefined();
   expect(originalScores.performance).toBeNull();
-  const timed = rows.filter((row) => row.performance !== null);
-  // The rows are in order of their overall scores.
-  expect(timed.map((row) => row.app)).toEqual(["DeckCraft", "Open Slide"]);
-  expect(timed[0]?.performance).toBeCloseTo(44.96, 2);
-  expect(timed[1]?.performance).toBe(100);
+  expect(rows.map((row) => row.performance)).toEqual(rows.map(() => null));
 });
 
 // oracle-change: iTerm2 was timed on December 25 and compared with Warp’s times from December 23.
@@ -593,31 +568,23 @@ it("grades Illustrator, VectorCraft and SVG-Edit on one map", () => {
   expect(fieldwork?.trial?.method).not.toContain("SVG-Edit also kept working");
 });
 
-// oracle-change: Squoosh and MAZANOKE were timed on December 25. TinyPNG works on its own servers, so it stays untimed.
-it("grades Squoosh and MAZANOKE with their reason, and not TinyPNG", () => {
+// oracle-change: We’re checking the Squoosh and MAZANOKE test again, so neither has a speed grade for now.
+it("gives Squoosh and MAZANOKE no speed grade while their test is checked again", () => {
   const guide = alternatives.find((page) => page.slug === "tinypng");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(fieldwork?.trial).toBeUndefined();
   expect(originalScores.performance).toBeNull();
-  const app = (id: string) => rows.find((row) => row.id === id);
-  expect(app("squoosh")?.performance).toBeCloseTo(75.53, 1);
-  expect(app("mazanoke")?.performance).toBeCloseTo(27.65, 1);
-  const reason =
-    "The PNG job decides this grade. Without it, Squoosh would get a C.";
-  // oracle-change: Each note now gives only its own app’s grade without the PNG job.
-  expect(app("squoosh")?.performanceNote).toContain(reason);
-  expect(app("mazanoke")?.performanceNote).toBe(
-    "The PNG job decides this grade. Without it, MAZANOKE would get an A, and its Overall would be a C instead of a D.",
-  );
-  expect(fieldwork?.trial?.summary).toContain(
-    "Squoosh keeps every pixel, while MAZANOKE reduces the colors and saves a file a third the size.",
-  );
+  expect(rows.map((row) => row.performance)).toEqual(rows.map(() => null));
   const review = reviews.find((item) => item.id === "squoosh");
   assert(review);
-  expect(reviewReport(review).score.performanceNote).toContain(reason);
+  const report = reviewReport(review);
+  expect(report.score.performance).toBeNull();
+  expect(report.score.performanceNote).toBeUndefined();
 });
 
 // oracle-change: InvokeAI and ComfyUI were timed on December 25. Midjourney makes its pictures on its own servers, so it stays untimed.
+// oracle-change: The note now leads with the two apps compared and keeps the public build date and Get distinction.
 it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
   const guide = alternatives.find((page) => page.slug === "midjourney");
   assert(guide);
@@ -632,7 +599,7 @@ it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
   const review = reviews.find((item) => item.id === "comfyui");
   assert(review);
   expect(reviewReport(review).score.performanceNote).toBe(
-    "We timed InvokeAI and ComfyUI with the same model on the same Mac. We timed ComfyUI’s own public code from Dec 16, 2026, not the modified copy that Get installs. Midjourney wasn’t in that test.",
+    "These grades compare only InvokeAI and ComfyUI using the same model on the same Mac. We used ComfyUI’s public code from Dec 16, 2026. Get installs a modified copy. Midjourney wasn’t timed.",
   );
 });
 

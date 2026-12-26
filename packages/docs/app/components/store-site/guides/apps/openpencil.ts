@@ -1,5 +1,4 @@
 import { clipSlide, openpencilBadge } from "../clips";
-import { figmaPerformance } from "../figma-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -25,12 +24,13 @@ export const openpencil: AppGuide = {
     ],
     bad: [
       "**Clients can’t click through multi-screen flows.** Screen-to-screen prototype links aren’t supported yet. Single components like menus or switches can respond in preview and slides can present, but neither replaces a clickable prototype like Figma or FigCraft.",
-      "**A design may not look right while you work on it.** All 11 Figma files we could judge looked different when we opened them in OpenPencil’s command-line tool. The copies held up better: 19 of 20 matched the original back in Figma, apart from our edit. OpenPencil’s guide still warns that text, colors and parts of components can change even when untouched.",
-      "**Pictures can go missing.** In a second design, which we didn’t time, OpenPencil drew two pictures as gray boxes and left out the Figma logo. In a third file, it showed five bicycle riders as black silhouettes, while FigCraft showed their colored shirts.",
+      "**Check the design in Figma before you sign off.** All 11 designs we could compare in OpenPencil looked different there. Back in Figma, 19 of 20 matched apart from our edit. OpenPencil warns that even untouched text, colors and parts of components can change.",
+      "**Pictures can go missing.** In one design, OpenPencil drew two pictures as gray boxes and left out the Figma logo. In another file, it showed five bicycle riders as black silhouettes, while FigCraft showed their colored shirts.",
       "**Building a design system takes extra work.** You can’t search and replace text across a design or create new text and color styles. Shared Figma libraries don’t connect either.",
     ],
   },
-  edition: "December 2026 · OpenPencil 0.18.0 · Command-line file checks",
+  edition:
+    "December 2026 · File checks in OpenPencil 0.18.0’s desktop app. Get installs a web edition inside Agent-Native.",
   choice:
     "A free, open-source Figma alternative for reviewing and editing Figma files",
   reason:
@@ -86,7 +86,6 @@ export const openpencil: AppGuide = {
     comments: "Both let you pin a comment to the spot you mean.",
     "shape-tools": "Both draw rectangles, ellipses, lines and custom shapes.",
   },
-  performance: figmaPerformance.summary,
   compatibility: {
     heading: "Can a teammate pick up the file in Figma?",
     table: {
@@ -96,10 +95,10 @@ export const openpencil: AppGuide = {
       columns: ["Result", "What to expect"],
       rows: [
         {
-          app: "Local Figma files (.fig, command-line check)",
+          app: "Local Figma files (.fig, Mac app)",
           cells: [
             { status: "partial", text: "19 of 20 matched in Figma" },
-            "With OpenPencil 0.18.0’s command-line tool, Figma opened all 20 returned copies. Apart from our edit, 19 matched the original in the views we checked. We could judge the first view in OpenPencil for only 11, and all 11 showed differences. One more design timed out.",
+            "Figma opened all 20 copies saved by OpenPencil 0.18.0 on the Mac. In the views we checked, 19 matched apart from our edit. Only 11 designs could be compared on opening in OpenPencil, and all 11 looked different there. One more design timed out in the Linux desktop app.",
           ],
         },
         {
@@ -133,7 +132,7 @@ export const openpencil: AppGuide = {
       "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We checked files with OpenPencil’s command-line tool. We tried 21 Figma designs in OpenPencil. One attempt timed out, and we left the repeat out of the count. Figma opened all 20 returned copies without repair. The edited heading was exact, in place and still editable in each one. Apart from that edit, 19 of 20 matched the original in the views we checked in Figma. We could judge the first view in OpenPencil for only 11 of 20, and all eleven showed differences. We can’t say how often a design looked right both ways.",
+      "We tried 21 designs in OpenPencil 0.18.0’s desktop app. We saved 20 copies in the Mac app. One design timed out in the Linux desktop app, and we left the repeat out of the count. Figma opened all 20 returned copies without repair. The edited heading was exact, in place and still editable in each one. Apart from that edit, 19 of 20 matched the original in the views we checked in Figma. We could judge the first view in OpenPencil for only 11 of 20, and all eleven showed differences. We can’t say how often a design looked right both ways.",
     ],
     [
       "We checked the originals and returned copies in Figma in Safari with Figma’s font helper running. We used Safari because we couldn’t complete desktop sign-in in our setup. For two designs, the Mac we used to edit them and the Mac we used to check them had different versions of Avenir and Avenir Next.",
@@ -169,7 +168,7 @@ export const openpencil: AppGuide = {
         },
         {
           text: [
-            "What you see along the way can be off. All 11 designs we could judge looked different in OpenPencil’s command-line tool. If you have to approve spacing or color, do it in Figma. Use Save As either way, so the original stays untouched.",
+            "Use Save As to protect the original. Check spacing and color in Figma before approving a design. All 11 designs we could judge looked different in OpenPencil.",
           ],
         },
       ],

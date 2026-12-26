@@ -1584,13 +1584,7 @@ it.each([
     // oracle-change: VS Code (OSS) was timed in the same test now, so one note covers both.
     "VS Code (OSS) and Zed got their speed letters in our test with VS Code. Cursor wasn’t in that test.",
   ],
-  [
-    "google-sheets",
-    "gridcraft",
-    "excel",
-    "D",
-    "GridCraft’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test. We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.",
-  ],
+  // oracle-change: GridCraft’s speed grade on the Google Sheets page is removed with the Excel test, so only the Cursor case is left here.
 ] as const)(
   "links the %s speed grade to its original test",
   (slug, id, source, letter, note) => {

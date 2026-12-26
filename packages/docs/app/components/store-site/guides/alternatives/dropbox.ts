@@ -269,7 +269,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           },
           {
             q: "How much control do you get over what syncs where?",
-            a: "**Plenty, folder by folder.** You choose which devices get each folder, and a .stignore file skips files within one. A receive-only folder takes changes without sending yours back; a draft we added to one stayed off the other copy. What you can’t do is see a file in Finder and download it only when you open it, as Dropbox’s online-only files allow.",
+            a: "**Plenty, folder by folder.** You choose which devices get each folder, and a .stignore file skips files within one. A receive-only folder takes updates without sending your edits back. With two copies of Syncthing 2.2.0 on one Mac, our new draft was still missing from the other copy eleven seconds later. What you can’t do is see a file in Finder and download it only when you open it, as Dropbox’s online-only files allow.",
             sources: [
               [
                 "Syncthing on ignoring files",

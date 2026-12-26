@@ -4462,8 +4462,6 @@ const deDE = {
     sourceLink: "kostenlos und Open Source",
   },
   speed: {
-    imageShrinkersTimed:
-      "Wir haben Squoosh und MAZANOKE mit einem 51-Megapixel-Foto gemessen, und die PNG-Aufgabe entscheidet über beide Geschwindigkeitsnoten. Squoosh brauchte etwa 2 Sekunden und MAZANOKE etwa 1 Minute und 45 Sekunden, aber Squoosh behält jeden Bildpunkt, während MAZANOKE die Farben reduziert. Ohne diese Aufgabe bekäme Squoosh ein C und MAZANOKE ein A, und „Gesamt“ für MAZANOKE wäre ein C statt ein D. Gemessen haben wir squoosh.app, nicht die leicht angepasste Kopie, die unser „Holen“-Button installiert. TinyPNG war nicht Teil dieses Tests.",
     pictureAppsTimed:
       "Unsere Bewertungen für die Geschwindigkeit von InvokeAI und ComfyUI vergleichen nur diese beiden Apps, mit demselben Modell auf demselben Mac. Jedes Bild dauerte in beiden trotzdem mindestens eine Minute. Gemessen haben wir ComfyUI aus dem öffentlichen Code des Herstellers vom 16. Dezember 2026, nicht die angepasste Kopie, die unser „Holen“-Button installiert. Midjourney war nicht Teil dieses Tests.",
     separateTests:
@@ -4472,8 +4470,6 @@ const deDE = {
       "Wir haben die Geschwindigkeit von {{app}} {{timed}} gemessen. Version {{checked}}, die für die meisten Prüfungen auf dieser Seite verwendet wurde, haben wir nicht gemessen.",
     timedMacDocs:
       "Wir haben die Geschwindigkeit von {{app}} {{timed}} auf einem Mac gemessen. Die meisten übrigen Prüfungen auf dieser Seite stammen aus der Dokumentation zu Version {{checked}}.",
-    designAppsTimed:
-      "Unsere Bewertungen für die Geschwindigkeit von FigCraft und OpenPencil vergleichen nur diese beiden Apps, mit einem großen Design aus 9.704 Ebenen. Bei einer kleinen Datei kann der Unterschied viel geringer wirken. FigCraft lief im Browser von einer Kopie auf einem gemieteten Mac, deshalb enthalten die Zeiten nicht das Laden der Web-App. Figma und Agent-Native Design waren nicht Teil dieses Tests.",
     databaseAppsTimed:
       "Unsere Bewertungen für die Geschwindigkeit von drawDB und ChartDB vergleichen nur diese beiden Apps, mit einer erfundenen Datenbank aus 2.000 Tabellen. Beide liefen im Browser von Kopien auf einem gemieteten Mac. dbdiagram.io war nicht Teil dieses Tests.",
   },
@@ -4502,6 +4498,16 @@ const deDE = {
       "„Leistung“ zählt bei AutoCAD und CADCraft derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb ist die Bewertung von AutoCAD gestiegen und die von CADCraft gesunken.",
     recheckDatabases:
       "„Leistung“ zählt bei TablePlus, DataGrip, DBeaver und DbGate derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb haben sich ihre Gesamtpunktzahlen geändert.",
+    recheckSlides:
+      "„Leistung“ zählt bei DeckCraft und Open Slide derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb haben sich ihre Gesamtpunktzahlen geändert.",
+    recheckDesign:
+      "„Leistung“ zählt bei FigCraft und OpenPencil derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb haben sich ihre Gesamtpunktzahlen geändert.",
+    recheckImages:
+      "„Leistung“ zählt bei Squoosh und MAZANOKE derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb haben sich ihre Gesamtpunktzahlen geändert.",
+    recheckVideo:
+      "„Leistung“ zählt bei Shotcut und Kdenlive derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb haben sich ihre Gesamtpunktzahlen geändert.",
+    recheckSpreadsheets:
+      "„Leistung“ zählt bei GridCraft und LibreOffice Calc derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb haben sich ihre Gesamtpunktzahlen geändert.",
     borderline: "Grenzfall",
     borderlineNote:
       "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",

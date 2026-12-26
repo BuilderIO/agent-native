@@ -213,7 +213,7 @@ export const finderAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**The space bar marks the file instead of previewing it.** muCommander’s shortcut list gives Space to marking a file and F3 to its viewer.",
-          "**You set color tags in Finder.** muCommander keeps your tags when it copies a file on this Mac, but its code only copies tags it finds.",
+          "**You set color tags in Finder.** muCommander’s code shows that it can copy existing Mac color tags, but you still set them in Finder.",
           "**It has a folders tree, not Finder columns.** The tree shows your folder hierarchy beside the list instead.",
         ],
         questions: [
@@ -226,7 +226,7 @@ export const finderAlternatives: AlternativesGuide = {
           },
           {
             q: "Which Finder habits will you have to relearn?",
-            a: "**A few keys, mainly.** The space bar marks a file rather than previewing it, so press F3 to open the viewer instead. Color tags still have to be set in Finder, though muCommander keeps them when it copies a file on this Mac.",
+            a: "**A few keys, mainly.** The space bar marks a file rather than previewing it, so press F3 to open the viewer instead. You still set color tags in Finder, and muCommander’s code shows that it can copy existing tags.",
             sources: [
               [
                 "muCommander’s shortcut for View",
@@ -240,7 +240,7 @@ export const finderAlternatives: AlternativesGuide = {
           },
           {
             q: "What does muCommander add over Finder?",
-            a: "**On paper, folder comparison and server connections.** Its compare action marks the files that differ between the two panels, and its website lists FTP, SFTP, SMB and NFS connections in the same window as your own folders. We only opened it to take pictures, so we haven’t tried either.",
+            a: "**On paper, folder comparison and server connections.** Its compare action marks the files that differ between the two panels, and its website lists FTP, SFTP, SMB and NFS connections in the same window as your own folders. We haven’t tried comparing folders or connecting to servers in muCommander.",
             sources: [
               [
                 "The compare action in muCommander’s source",
