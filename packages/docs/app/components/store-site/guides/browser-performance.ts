@@ -102,7 +102,7 @@ export const firefoxLinuxTrial: Trial = {
   summary:
     "Firefox earned an A in our separate Linux test. Its median times were within 51 milliseconds of Zen’s on all three jobs. We show the Linux times for Brave, Zen and Chromium for context. Chrome, Brave and Zen keep their Mac grades.",
   method:
-    "December 26, 2026 · We ran Firefox 162.0.2, Brave 1.101.68, Zen 1.28b and Debian’s Chromium 156.0.8078.159 on one Linux machine (Ubuntu 24.04.5, 16 virtual CPUs, 64 GB of memory). Each browser went first once in four rounds per job. We timed the same three jobs on a local page in fresh profiles. The browsers drew in software without a graphics card. That can affect each browser differently, so the Linux times can’t be compared with the Mac times. Firefox drew the thumbnails in 663 to 814 milliseconds. Its grade stayed the same when we left out any one round.",
+    "December 26, 2026 · We ran Firefox 162.0.2, Brave 1.101.68, Zen 1.28b and Debian’s Chromium 156.0.8078.159 on one Linux machine (Ubuntu 24.04.5, 16 virtual CPUs, 64 GB of memory). Each browser went first once in four rounds per job. We timed the same three jobs on a local page in fresh profiles. The browsers drew in software without a graphics card. That can affect each browser differently, so the Linux times can’t be compared with the Mac times. Firefox drew the thumbnails in 663 to 814 milliseconds.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/firefox-linux/README.md",
   runs: [
