@@ -48,6 +48,7 @@ export const datagripAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "better than all of them",
           text: "I've used so many SQL GUIs and DataGrip is better than all of them in every way.",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=38305694",
@@ -60,18 +61,21 @@ export const datagripAlternatives: AlternativesGuide = {
         },
         {
           kind: "good",
-          text: "I still very much love DataGrip, but it's the last of their IDEs I'm using, after being a Webstorm and IntelliJ enthusiast for ten years.",
-          source: "Hacker News, 2026",
-          url: "https://news.ycombinator.com/item?id=50220456",
+          emphasis: "a pleasure to use",
+          text: "Works well on Ubuntu and is a pleasure to use for my many SQL needs.",
+          source: "Linux app store reviews, 2026",
+          url: "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.datagrip-UueDuFgOtZpJgI0RDYnfpRL0QVOV08si#673375",
         },
         {
           kind: "bad",
+          emphasis: "way overkill for me",
           text: "…it has always felt like way overkill for me (and it's a heavy app).",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=44074015",
         },
         {
           kind: "bad",
+          emphasis: "started crashing due to memory",
           text: "The only one I was still using was datagrip, over the last months it became unbearable slow and started crashing due to memory.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=48185775",
@@ -155,24 +159,28 @@ export const datagripAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
+            emphasis: "It saves so much time and fuss",
             text: "With a duckdb session in dbeaver, I can literally select, project, and join the files on disk as if they were tables. It saves so much time and fuss",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50193943",
           },
           {
             kind: "good",
+            emphasis: "every feature you can think of",
             text: "It has every feature you can think of, and pretty well organized to.",
             source: "Hacker News, 2023",
             url: "https://news.ycombinator.com/item?id=37248932",
           },
           {
             kind: "bad",
+            emphasis: "it's quite annoying",
             text: "…simply getting to the data makes me drill 3-4 levels deep in a tree and it's quite annoying…",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=39664635",
           },
           {
             kind: "bad",
+            emphasis: "tired of giving 50% of my machine's resources",
             text: "I used DBeaver for a few years until I got tired of giving 50% of my machine's resources to it, then switched to TablePlus and have been quite happy.",
             source: "Hacker News, 2021",
             url: "https://news.ycombinator.com/item?id=26903597",
@@ -321,7 +329,7 @@ export const datagripAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Both open" },
             { status: "partial", text: "Structure listed free" },
-            "Import the DataGrip project folder (File, then Import); passwords and SSH keys come separately. Matching script and whole-table data compare need Enterprise or Ultimate.",
+            "Import the DataGrip project folder (File, then Import); **passwords and SSH keys come separately**. Matching script and whole-table data compare need Enterprise or Ultimate.",
           ],
         },
         {

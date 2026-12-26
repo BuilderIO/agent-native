@@ -76,14 +76,14 @@ export const qcad: AppGuide = {
           app: "Newer DXF, including DXF 2018",
           cells: [
             { status: "partial", text: "Some open" },
-            "Our free build opened some drawings saved as DXF 2018. Save As offered only DXF 2000 (R15), so check the recipient can accept that version back.",
+            "Our free build opened some drawings saved as DXF 2018. **Save As offered only DXF 2000 (R15)**, so check the recipient can accept that version back.",
           ],
         },
         {
           app: "Edited DXF back to AutoCAD",
           cells: [
             { status: "partial", text: "0 of 20 exact copies" },
-            "QCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing itself looked right in both apps. AutoCAD couldn’t open one copy QCAD saved. QCAD added an empty page tab to 14 copies and unused line types to 17.",
+            "QCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing itself looked right in both apps. **AutoCAD couldn’t open one copy QCAD saved**. QCAD added an empty page tab to 14 copies and unused line types to 17.",
           ],
         },
       ],
@@ -274,11 +274,13 @@ export const qcad: AppGuide = {
       miss: "Another felt overwhelmed after two days of tutorials.",
       quotes: [
         {
+          emphasis: "love the keyboard/commandline integration",
           text: "I personally love the keyboard/commandline integration of AutoCAD, makes for an efficient and 'tactile' workflow",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=38884667",
         },
         {
+          emphasis: "I still felt overwhelmed",
           text: "I tried learning the basics of AutoCAD but after 2 days of tutorials I still felt overwhelmed.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46338806",
@@ -291,11 +293,13 @@ export const qcad: AppGuide = {
       miss: "The same user who liked the price missed **3D modeling**.",
       quotes: [
         {
+          emphasis: "love about qcad is how keyboard-driven it is",
           text: "What I love about qcad is how keyboard-driven it is.",
           source: "Hacker News, 2024, edition unspecified",
           href: "https://news.ycombinator.com/item?id=39638608",
         },
         {
+          emphasis: "Unfortunately no 3D",
           text: "But qcad is very straight forward to use, runs on Linux, and is affordable. Unfortunately no 3D",
           source: "Hacker News, 2026, edition unspecified",
           href: "https://news.ycombinator.com/item?id=48807841",

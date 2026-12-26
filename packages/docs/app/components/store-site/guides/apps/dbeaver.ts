@@ -70,7 +70,7 @@ export const dbeaver: AppGuide = {
           app: "DataGrip project",
           cells: [
             { status: "partial", text: "Listed in DBeaver’s import guide" },
-            "The guide covers connections. You’ll need to supply passwords and SSH keys separately. We haven’t tried the import.",
+            "The guide covers connections. You’ll need to **supply passwords and SSH keys separately**. We haven’t tried the import.",
           ],
         },
         {
@@ -84,7 +84,7 @@ export const dbeaver: AppGuide = {
           app: "Saved SQL after a column rename",
           cells: [
             { status: "unknown", text: "No affected-queries list found" },
-            "Search your saved SQL for the old name yourself.",
+            "**Search your saved SQL for the old name** yourself.",
           ],
         },
       ],
@@ -301,11 +301,13 @@ export const dbeaver: AppGuide = {
       miss: "**One user compares starting DataGrip to cranking an old car.**",
       quotes: [
         {
-          text: "Switched from DBeaver to DataGrip and I couldn't be happier.",
-          source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=47326535",
+          emphasis: "a pleasure to use",
+          text: "Works well on Ubuntu and is a pleasure to use for my many SQL needs.",
+          source: "Linux app store reviews, 2026",
+          href: "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.datagrip-UueDuFgOtZpJgI0RDYnfpRL0QVOV08si#673375",
         },
         {
+          emphasis: "absolutely hate opening DataGrip",
           text: "But I absolutely hate opening DataGrip it feels like you're trying to start a crank car from the 40's.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50432528",
@@ -318,11 +320,13 @@ export const dbeaver: AppGuide = {
       miss: "**One user finds the free version’s tab limit annoying.**",
       quotes: [
         {
+          emphasis: "Well designed and fast",
           text: "I've been using TablePlus for some years now and really like it. Well designed and fast.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=36629497",
         },
         {
+          emphasis: "the free version has annoying limitations",
           text: "the free version has annoying limitations (how many tabs you can open at the same time) but it’s more than enough if you’re just getting started.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=36919915",
@@ -335,21 +339,25 @@ export const dbeaver: AppGuide = {
       miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks.",
       quotes: [
         {
+          emphasis: "DBeaver and it's very solid",
           text: "Datagrip was and probably still is very powerful with top intellisense. Now I'm using DBeaver and it's very solid.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44078681",
         },
         {
+          emphasis: "acts as a Swiss army knife",
           text: "DBeaver is somewhat clunky, yes, but for me that's a minor downside since it acts as a Swiss army knife, regardless of what DB I'm trying to access.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=39665378",
         },
         {
+          emphasis: "a million clicks to do basic things",
           text: "It takes a million clicks to do basic things",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=37498810",
         },
         {
+          emphasis: "cannot stop all the frustrating popups",
           text: "Absolutely cannot stop all the frustrating popups.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44162371",

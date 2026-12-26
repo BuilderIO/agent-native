@@ -309,21 +309,25 @@ export const tldraw: GuideData = {
       miss: "**Finding and keeping old work is a sore spot.** Some people lost boards, including one who had just made an account.",
       quotes: [
         {
+          emphasis: "casual and approachable for these kinds of sketches",
           text: "It has a nice nearly-hand-drawn feel that's casual and approachable for these kinds of sketches.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47303365",
         },
         {
+          emphasis: "excellent pen and touch support",
           text: "excellent pen and touch support.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=35439098",
         },
         {
+          emphasis: "had to go through my web history",
           text: "I love tldraw, but I’ll admit that more than once I’ve had to go through my web history to find a project I forgot to bookmark",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=42484402",
         },
         {
+          emphasis: "more and more centralized",
           text: "Why is tldraw getting more and more centralized/requiring a special license...",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45294162",
@@ -336,16 +340,19 @@ export const tldraw: GuideData = {
       miss: "**Some outgrow it.** Others struggle to keep track of drawings. One person switched to draw.io because the look felt too casual for customers.",
       quotes: [
         {
+          emphasis: "default colors are perfect for me",
           text: "its small set of tools and default colors are perfect for me when I need to sketch a diagram",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40848312",
         },
         {
+          emphasis: "hard to manage different drawings",
           text: "I use excalidraw a lot and it's hard to manage different drawings.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47576371",
         },
         {
+          emphasis: "looks very unprofessional",
           text: "It also looks very unprofessional so if you ever have to write customer-facing diagrams, you have tool fragmentation.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47577014",

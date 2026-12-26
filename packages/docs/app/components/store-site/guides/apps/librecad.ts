@@ -68,7 +68,7 @@ export const librecad: AppGuide = {
           app: "Opening five DWGs",
           cells: [
             { status: "missing", text: "0 of 5 opened" },
-            "Ask for DXF even for older drawings. We tried each of five DWGs at least twice. None opened, including the two R14 files.",
+            "Ask for DXF even for older drawings. We tried each of five DWGs at least twice. **None opened**, including the two R14 files.",
           ],
         },
         {
@@ -82,7 +82,7 @@ export const librecad: AppGuide = {
           app: "Multi-sheet drawing reopened",
           cells: [
             { status: "partial", text: "Sheets can be lost" },
-            "Save a PDF of each sheet. The house was still there when we reopened our drawing, but one empty layout replaced both named sheets.",
+            "Save a PDF of each sheet. The house was still there when we reopened our drawing, but **one empty layout replaced both named sheets**.",
           ],
         },
       ],
@@ -299,11 +299,13 @@ export const librecad: AppGuide = {
       miss: "Another felt overwhelmed after two days of tutorials.",
       quotes: [
         {
+          emphasis: "love the keyboard/commandline integration",
           text: "I personally love the keyboard/commandline integration of AutoCAD, makes for an efficient and 'tactile' workflow",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=38884667",
         },
         {
+          emphasis: "I still felt overwhelmed",
           text: "I tried learning the basics of AutoCAD but after 2 days of tutorials I still felt overwhelmed.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46338806",
@@ -316,21 +318,25 @@ export const librecad: AppGuide = {
       miss: "One user couldn’t open an architect’s DWG. Another wanted **better block and text tools**.",
       quotes: [
         {
+          emphasis: "No account, no background service",
           text: "No account, no background service, completely gratis.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48769098",
         },
         {
+          emphasis: "great for 2d work",
           text: "Also, librecad is great for 2d work, house plans, projected profile views etc.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=41516801",
         },
         {
+          emphasis: "couldn't even open my dwg",
           text: "The LibreCAD couldn't even open my dwg as it was some newer version.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49107377",
         },
         {
+          emphasis: "lacks powerful grouping and block functions",
           text: "LibreCAD still lacks powerful grouping and block functions, and text could be better when compared to AutoCAD's DTEXT/MTEXT.",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=26280309",
