@@ -1315,31 +1315,31 @@ const esES = {
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
     craftTagline: "Alternativa de código abierto a {{product}}",
     summaries: {
-      opendesign: "Fija comentarios en un prototipo.",
-      pireel: "Edita vídeos y subtítulos en tu Mac.",
-      presenton: "Crea y edita presentaciones.",
+      opendesign: "Fija comentarios en partes concretas de un prototipo.",
+      pireel: "Recorta clips, añade subtítulos y exporta un MP4.",
+      presenton:
+        "Prepara diapositivas a mano o con el modelo de IA que elijas.",
 
-      audacity: "Graba y edita varias pistas de audio sin conexión.",
+      audacity: "Limpia y corta pódcast, entrevistas y locuciones.",
       "chrome-devtools": "Inspecciona páginas locales en Chromium.",
       codeedit: "Edita proyectos en un editor nativo en Swift.",
-      compositor:
-        "Edita imágenes por capas con un editor libre y de código abierto.",
-      helio: "Secuenciador musical de código abierto con escalas exóticas.",
+      compositor: "Crea carteles y edita fotos por capas en un Mac.",
+      helio: "Escribe melodías y acordes en una misma cuadrícula de notas.",
       immich: "Organiza fotos y vídeos en local en Linux x64.",
       lapce: "Edita código en un editor rápido escrito en Rust.",
-      musescore: "Software libre y de código abierto para escribir partituras.",
-      opendaw:
-        "Crea música en un estudio libre y de código abierto, sin registrarte.",
+      musescore: "Escribe partituras, escúchalas e imprime cada parte.",
+      opendaw: "Crea ritmos y canciones con instrumentos integrados.",
       rustyfiles: "Un gestor de archivos rápido escrito en Rust.",
-      storybook: "Previsualiza componentes de tu Storybook local.",
+      storybook: "Previsualiza y ajusta componentes en tu Storybook local.",
       appflowy: "Planifica proyectos con notas y bases de datos.",
       dbeaver:
-        "Consulta casi cualquier base de datos con una sola herramienta gratuita.",
+        "Explora tablas, ejecuta SQL y mueve datos entre bases de datos.",
       posthog: "Explora los paneles de tu proyecto de PostHog.",
       plannotator: "Anota planes y revisa cambios.",
-      hyperframes: "Convierte HTML y CSS en vídeo, renderizado en local.",
+      hyperframes:
+        "Convierte páginas web en vídeos que puedes actualizar y reutilizar.",
       clips: "Graba tu pantalla y comparte un tutorial.",
-      design: "Crea apps en un lienzo infinito.",
+      design: "Convierte una instrucción en un prototipo HTML que funciona.",
       mail: "Lee y responde correos desde tu bandeja de Gmail.",
       calendar: "Sincroniza el Calendario de Google que ya usas.",
       "super-productivity":
@@ -1349,20 +1349,22 @@ const esES = {
       drawdb: "Diseña tablas de bases de datos y genera SQL.",
       figcraft: "Diseña interfaces y prototipos interactivos.",
       photocraft: "Edita fotos, máscaras y archivos PSD con capas.",
-      vectorcraft: "Dibuja vectores y ajusta trazados.",
-      filmcraft: "Monta vídeos y ajusta color y sonido.",
-      lightcraft: "Edita fotos y ajusta luz y color.",
-      pdfcraft: "Lee, organiza y protege PDF.",
-      effectcraft: "Crea gráficos animados y efectos visuales.",
-      designcraft: "Maqueta páginas para impresión.",
-      wordcraft: "Redacta y formatea documentos.",
-      soundcraft: "Graba y edita audio.",
-      deckcraft: "Crea presentaciones.",
-      cadcraft: "Traza planos técnicos.",
-      gridcraft: "Organiza datos y fórmulas en hojas de cálculo.",
+      vectorcraft: "Dibuja logotipos e iconos o convierte fotos en formas.",
+      filmcraft: "Monta vídeos, mezcla el sonido y añade subtítulos.",
+      lightcraft: "Compara tomas, elige tus favoritas y ajusta luz y color.",
+      pdfcraft: "Combina PDF, gira páginas y elimina las que sobran.",
+      effectcraft: "Anima títulos y combina efectos visuales por capas.",
+      designcraft: "Maqueta libros, revistas e informes.",
+      wordcraft: "Escribe informes y edita documentos de Word.",
+      soundcraft: "Mezcla voces y música hasta tener un programa terminado.",
+      deckcraft: "Edita diapositivas de PowerPoint y ensaya tu charla.",
+      cadcraft: "Dibuja planos 2D y añade cotas precisas a archivos DXF.",
+      gridcraft:
+        "Crea presupuestos y gráficos de ventas en una hoja de cálculo.",
       texturecraft: "Pinta texturas sobre modelos 3D.",
-      materialcraft: "Crea materiales procedurales en 3D.",
-      solidcraft: "Modela piezas 3D paramétricas.",
+      materialcraft: "Crea con bloques texturas repetibles para modelos 3D.",
+      solidcraft:
+        "Diseña piezas para impresión 3D a partir de bocetos acotados.",
       notecraft:
         "Escribe y dibuja notas. Tus páginas se quedan en la aplicación.",
       mailcraft:
@@ -1382,34 +1384,33 @@ const esES = {
       "actual-budget": "Planifica tu presupuesto mensual en tu ordenador.",
       stackedit: "Escribe Markdown con vista previa en vivo.",
       svgedit: "Dibuja iconos y edita SVG.",
-      jspaint: "Pinta con pinceles de píxeles clásicos.",
+      jspaint:
+        "Haz bocetos y pixel art con las herramientas clásicas de Paint.",
       graphviz:
-        "Renderiza grafos DOT y visualiza el diagrama mientras escribes.",
-      memos: "Toma notas rápidas en un cuaderno privado.",
+        "Convierte texto DOT en diagramas que se actualizan mientras escribes.",
+      memos: "Apunta notas y encuéntralas por etiqueta.",
       "open-webui":
         "Chatea con los modelos de IA que conectes, en un espacio privado.",
       zen: "Un navegador basado en Firefox con espacios de trabajo y vistas divididas.",
       syncthing:
         "Mantén tus carpetas sincronizadas con tus otros dispositivos, de forma privada.",
-      openslide:
-        "Crea presentaciones interactivas en React y preséntalas desde el mismo proyecto.",
+      openslide: "Crea y proyecta una presentación panorámica.",
       brave:
         "Bloquea anuncios y rastreadores para navegar más rápido y con más privacidad.",
-      univer:
-        "Edita hojas de cálculo creadas sobre un motor de código abierto.",
+      univer: "Ordena listas y calcula totales en tu Mac.",
       mailspring:
         "Lee el correo de varias cuentas en una bandeja de entrada rápida.",
-      "code-server": "VS Code de código abierto, personalizable sin límites.",
+      "code-server":
+        "VS Code de código abierto que se ejecuta en tu navegador.",
       zed: "Un editor de código de código abierto y alto rendimiento.",
       ghostty: "Un terminal rápido con aceleración GPU y una interfaz nativa.",
-      openclaw:
-        "Un asistente de IA de código abierto que se ejecuta en tu propio ordenador.",
+      openclaw: "Un asistente de IA de código abierto en tu propio ordenador.",
       markmap: "Convierte esquemas en Markdown en mapas mentales interactivos.",
       worldmonitor:
         "Sigue noticias y eventos globales en un único mapa en vivo.",
-      openpencil: "Diseña pantallas y archivos .fig en un lienzo local.",
+      openpencil: "Abre archivos de Figma y edita una copia local.",
       sculta: "Modela piezas 3D y exporta a GLB, STL o STEP.",
-      comfyui: "Crea flujos de trabajo de imágenes con nodos.",
+      comfyui: "Guarda y reutiliza los pasos que crean una imagen con IA.",
       pixelorama: "Dibuja pixel art y anima sprites fotograma a fotograma.",
       opencut:
         "Edita vídeo en una línea de tiempo, con los archivos en tu dispositivo.",
