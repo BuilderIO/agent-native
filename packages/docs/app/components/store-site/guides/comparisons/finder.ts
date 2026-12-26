@@ -230,7 +230,8 @@ export const finder: GuideData = {
       name: "RustyFiles",
       love: "",
       miss: "",
-      takeaway: "It’s too early to say.",
+      takeaway:
+    "**Choose RustyFiles if you often zip or unpack big folders.** Choose muCommander if you live between two folders or connect to servers. Stay with Finder if iCloud and the rest of macOS matter most.",
       quotes: [
         {
           text: "I opened one of my photo folders, and the thumbnails appeared almost instantly as I scrolled through the large collection.",
