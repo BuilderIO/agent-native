@@ -118,24 +118,6 @@ export const openslide: AppGuide = {
       ],
     },
     {
-      kind: "images",
-      id: "pin-a-comment",
-      heading: "Can a team review a deck together?",
-      body: "**It works better for taking turns than for editing together.** In Agent-Native we pinned a comment to the slide title, keeping the request beside the words that needed work.\n\nComments stay on your computer, so choose Google Slides if everyone needs to work on the same deck at once. In the terminal edition, pinned comments can give a coding agent a batch of revisions.",
-      images: [
-        {
-          label: "Open Slide 2.6.0 · Agent-Native version",
-          src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
-          alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
-          width: 1440,
-          height: 900,
-        },
-      ],
-      credit: creditParts([
-        libraryOfCongress("https://www.loc.gov/item/2013632217/"),
-      ]),
-    },
-    {
       kind: "story",
       id: "speaker-notes",
       heading: "How well does it work for presenting?",
@@ -158,6 +140,24 @@ export const openslide: AppGuide = {
           href: "https://github.com/open-slide/open-slide/issues/661",
         },
       ],
+    },
+    {
+      kind: "images",
+      id: "pin-a-comment",
+      heading: "Can a team review a deck together?",
+      body: "**It works better for taking turns than for editing together.** In Agent-Native we pinned a comment to the slide title, keeping the request beside the words that needed work.\n\nComments stay on your computer, so choose Google Slides if everyone needs to work on the same deck at once. In the terminal edition, pinned comments can give a coding agent a batch of revisions.",
+      images: [
+        {
+          label: "Open Slide 2.6.0 · Agent-Native version",
+          src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
+          alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
+          width: 1440,
+          height: 900,
+        },
+      ],
+      credit: creditParts([
+        libraryOfCongress("https://www.loc.gov/item/2013632217/"),
+      ]),
     },
     {
       kind: "story",

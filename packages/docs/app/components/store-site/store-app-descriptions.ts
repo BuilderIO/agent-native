@@ -213,9 +213,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Keep a second copy because this version stores notebooks inside the app and exports can fail. The File menu can freeze, and deleting a page or section can trigger a recycle bin error.",
   ],
   openslide: [
-    "Open Slide is a free presentation editor for new widescreen talks. In Agent-Native you edit slides by hand on your computer.",
-    "Arrange text boxes and shapes on a slide, then step through the talk in presentation mode. You can export a PowerPoint file with editable text, but you can’t import an existing PowerPoint deck.",
-    "For help drafting slides with Claude Code or Codex, you’ll need the separate terminal edition, Node.js and a terminal that stays open while you work.",
+    "Open Slide is a free editor for new widescreen presentations. You can edit by hand here, but you can’t import existing PowerPoint decks.",
+    "Arrange text and shapes, add speaker notes and present from your computer. You can send a PowerPoint copy with editable text.",
+    "To draft slides with Claude Code or Codex, use the separate terminal edition. It needs Node.js and a terminal that stays open while you work.",
   ],
   pdfcraft: [
     "PdfCraft is a free PDF editor for assembling documents to share. Saving puts a new copy in Downloads.",
