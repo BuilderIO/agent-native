@@ -4,12 +4,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
-  lead: "**Choose VectorCraft for familiar logo tools, Inkscape for drawing in SVG or SVG-Edit for a quick fix in a browser.** Keep Illustrator if your client expects an editable .ai file.",
+  lead: "**Choose VectorCraft for familiar logo tools**, Inkscape for drawing in SVG or SVG-Edit for a quick fix in a browser. Keep Illustrator if your client expects an editable .ai file.",
   overview:
     "Ask what the recipient needs before switching. A developer can use SVG code, while a printer may want a PDF with the original fonts and colors.",
   original: {
     intro:
-      "The standard for professional logos, packaging and print, with native support for .ai files.",
+      "The standard for professional logos, packaging and print, with **native support for .ai files**.",
     slides: [],
     review: {
       intro: "",
@@ -77,7 +77,7 @@ export const illustratorAlternatives: AlternativesGuide = {
   apps: {
     vectorcraft: {
       intro:
-        "VectorCraft puts Illustrator’s drawing tools where you expect them. Its separate command-line app lets an AI assistant draw and inspect artwork through MCP.",
+        "**VectorCraft puts Illustrator’s drawing tools where you expect them**. Its separate command-line app lets an AI assistant draw and inspect artwork through MCP.",
       slides: [
         {
           src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
@@ -156,7 +156,7 @@ export const illustratorAlternatives: AlternativesGuide = {
     },
     svgedit: {
       intro:
-        "SVG-Edit lets you change an icon and edit the underlying SVG code in the browser. Ask for an SVG copy first if someone sends you an Illustrator file.",
+        "SVG-Edit lets you change an icon and **edit the underlying SVG code** in the browser. Ask for an SVG copy first if someone sends you an Illustrator file.",
       slides: [
         {
           src: "/store-preview/apps/svgedit.webp",
@@ -250,7 +250,7 @@ export const illustratorAlternatives: AlternativesGuide = {
     },
     inkscape: {
       intro:
-        "Inkscape is a free desktop drawing app that saves SVG files directly. We checked the Linux version only.",
+        "Inkscape is a free desktop drawing app that **saves SVG files directly**. We checked the Linux version only.",
       review: {
         intro:
           "**Choose Inkscape for logos, diagrams and multi-page drawings.** It also runs on Mac and Windows, which we haven’t tried.",
@@ -291,7 +291,7 @@ export const illustratorAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Will your Illustrator files open?",
     table: {
-      takeaway: "Keep the .ai original beside any copy you move.",
+      takeaway: "**Keep the .ai original** beside any copy you move.",
       columns: [
         ".ai files in",
         "Editable .ai back out",
@@ -333,7 +333,7 @@ export const illustratorAlternatives: AlternativesGuide = {
       caption:
         "The VectorCraft and SVG-Edit counts cover 20 published drawings exported from Illustrator as SVG. Each drawing had to look right in the editor and back in Illustrator, with our change intact. VectorCraft’s .ai support comes from its documentation.",
     },
-    body: "**Keep the original .ai file.** Once an effect becomes a shape you can’t change its settings.\n\nCheck for pink boxes behind text and fine lines across solid map areas in VectorCraft. Those were the most common problems.\n\n**For SVG-Edit, outline logo lettering before exporting.** Keep a separate copy with editable text.",
+    body: "Keep the original .ai file. Once an effect becomes a shape you can’t change its settings.\n\nCheck for pink boxes behind text and fine lines across solid map areas in VectorCraft. Those were the most common problems.\n\nFor SVG-Edit, outline logo lettering before exporting. Keep a separate copy with editable text.",
     evidence: {
       label: "What VectorCraft reads and writes",
       href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",

@@ -5,12 +5,12 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmatorAlternatives: AlternativesGuide = {
   slug: "pixelmator",
-  lead: "**Choose Compositor for quick photo edits on a recent Mac or PhotoCraft for posters with editable text.** Keep Pixelmator Pro if you need to reopen its projects.",
+  lead: "**Choose Compositor for quick photo edits on a recent Mac** or PhotoCraft for posters with editable text. Keep Pixelmator Pro if you need to reopen its projects.",
   overview:
     "Neither alternative opened our Pixelmator Pro files. Keep the originals and check the text and colors in any Photoshop copies you make.",
   original: {
     intro:
-      "Pixelmator Pro combines photo editing, cutouts and poster design in a simple Mac workspace.",
+      "Pixelmator Pro combines photo editing, cutouts and poster design in a **simple Mac workspace**.",
     unique:
       "**You can start a poster from a template.** In the subscription app we could select a title and see the font, size and spacing beside the poster.",
     good: "The subscription app kept most of the owl’s fine feathers, but removing a bus left a second pile of rocks. **You can still buy the Mac app outright.**",
@@ -106,7 +106,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
   apps: {
     compositor: {
       intro:
-        "Compositor combines photos, text and effects on a Mac. Its optional MCP connection lets an AI assistant edit layers in the project you have open.",
+        "**Compositor combines photos, text and effects** on a Mac. Its optional MCP connection lets an AI assistant edit layers in the project you have open.",
       unique:
         "Compositor is **the closest of the two to a simple Mac app**. The options above the canvas change with the tool, so there are few panels to hunt through.",
       good: "Compositor says its projects keep text and images editable alongside masks and color adjustments. It also lists background removal, Warp and RAW controls.",
@@ -192,7 +192,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
     },
     photocraft: {
       intro:
-        "PhotoCraft’s Photoshop-style panels suit layered work. Developers can inspect documents over MCP using its separate command-line app.",
+        "**PhotoCraft’s Photoshop-style panels suit layered work**. Developers can inspect documents over MCP using its separate command-line app.",
       unique:
         "In **PhotoCraft’s Mac app**, we changed the city name on a poster and saved a PSD. The text was still editable in Photoshop.",
       good: "PhotoCraft’s documentation describes how to edit in CMYK for print and run recorded steps over a folder of images. **It also lists a pen tool for logos and a version for older Intel Macs.**",
@@ -278,7 +278,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
     heading: "Can the free apps open your Pixelmator files?",
     table: {
       takeaway:
-        "Keep your Pixelmator files where they are, and move work only through a Photoshop copy you have checked.",
+        "**Keep your Pixelmator files where they are**, and move work only through a Photoshop copy you have checked.",
       columns: ["Pixelmator file (.pxd)", "Layered PSD", "What to expect"],
       rows: [
         {
@@ -301,7 +301,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       caption:
         "PSD counts are from our Photoshop template test. Pixelmator Pro opened our seven-layer poster with text, mask and Curves separate; we did not edit it or save a copy to try in Photoshop.",
     },
-    body: "**Read Compositor’s import list before you open a PSD.** It tells you what will change or be left out. In our template its Smart Objects became ordinary pictures, so you can move them but lose the link to the originals.",
+    body: "Read Compositor’s import list before you open a PSD. It tells you what will change or be left out. In our template its Smart Objects became ordinary pictures, so you can move them but lose the link to the originals.",
     evidence: {
       label: "Our poster in Pixelmator Pro",
       href: "https://www.agent-native.com/store-preview/guides/pixelmator/layers-pixelmator-5.webp",

@@ -15,12 +15,12 @@ export const tinypngAlternatives: AlternativesGuide = {
       text: "Squoosh butterfly clip: we set the right side to eight colors on purpose.",
     },
   ],
-  lead: "**Choose MAZANOKE to compress a folder on your computer or Squoosh to fine-tune one photo.** Both work without uploading your pictures, and MAZANOKE avoids TinyPNG’s 5 MB limit.",
+  lead: "**Choose MAZANOKE to compress a folder on your computer** or Squoosh to fine-tune one photo. Both work without uploading your pictures, and MAZANOKE avoids TinyPNG’s 5 MB limit.",
   overview:
     "Keep TinyPNG for automatic WordPress uploads. If you choose your own formats, Squoosh previews AVIF and JPEG XL before you save.",
   original: {
     intro:
-      "A website that shrinks a batch of pictures for you, with nothing to set.",
+      "A website that **shrinks a batch of pictures for you**, with nothing to set.",
     review: {
       intro:
         "TinyPNG is the zero-fiddling choice when you trust its automatic compression or want a website to shrink uploads on its own.",
@@ -70,7 +70,7 @@ export const tinypngAlternatives: AlternativesGuide = {
   apps: {
     mazanoke: {
       intro:
-        "A free web app that shrinks a batch of pictures in your browser, on your own device, with no account and nothing to upload.",
+        "A free web app that **shrinks a batch of pictures in your browser**, on your own device, with no account and nothing to upload.",
       slides: [
         {
           src: "/store-preview/guides/tinypng/batch-mazanoke.webp",
@@ -144,7 +144,7 @@ export const tinypngAlternatives: AlternativesGuide = {
     },
     squoosh: {
       intro:
-        "A free web app that shrinks one picture on your own computer while you compare before and after.",
+        "A free web app that shrinks one picture on your own computer while you **compare before and after**.",
       slides: [
         clipSlide(squooshColors),
         clipSlide(squooshQuality),
@@ -236,7 +236,7 @@ export const tinypngAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "What happens to iPhone photos and logos?",
     table: {
-      takeaway: "Keep the original SVG for logos either way.",
+      takeaway: "**Keep the original SVG** for logos either way.",
       columns: ["HEIC photo", "SVG logo", "What to expect"],
       rows: [
         {
@@ -259,7 +259,7 @@ export const tinypngAlternatives: AlternativesGuide = {
       caption:
         "HEIC support in Squoosh depends on your browser. At MAZANOKE’s default 80% quality, five photos shrank by 8% to 62%, while four small symbols grew by 9% to 20% as PNGs with up to 256 colors.",
     },
-    body: "**If a photo will not open in Squoosh, export a JPEG copy first.** Neither app saves an SVG logo back as a drawing.",
+    body: "If a photo will not open in Squoosh, export a JPEG copy first. Neither app saves an SVG logo back as a drawing.",
     evidence: {
       label: "Why HEIC depends on your browser",
       href: "https://github.com/GoogleChromeLabs/squoosh/issues/1466",

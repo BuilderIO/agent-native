@@ -5,12 +5,12 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroomAlternatives: AlternativesGuide = {
   slug: "lightroom",
-  lead: "**Choose darktable to organize and edit a whole shoot or RawTherapee to develop photos directly from folders.** LightCraft feels closest to Lightroom, but its web app crashed during large RAW exports.",
+  lead: "**Choose darktable to organize and edit a whole shoot** or RawTherapee to develop photos directly from folders. LightCraft feels closest to Lightroom, but its web app crashed during large RAW exports.",
   overview:
     "All three let you keep photos on your computer. Stay with Lightroom if you rely on phone edits or shared online albums, and check ratings, albums and color before moving a library.",
   original: {
     intro:
-      "Adobe Lightroom is where many photographers sort, edit and store their pictures, from a quick phone fix to a whole wedding.",
+      "Adobe Lightroom is where many photographers **sort, edit and store their pictures**, from a quick phone fix to a whole wedding.",
     slides: [
       {
         src: "/store-preview/guides/lightroom/edit-lightroom.webp",
@@ -110,7 +110,7 @@ export const lightroomAlternatives: AlternativesGuide = {
   apps: {
     darktable: {
       intro:
-        "darktable is a free, open-source organizer and RAW editor for photographers who want detailed control over a whole shoot. Allow time to learn it.",
+        "darktable is a free, open-source organizer and RAW editor for photographers who want **detailed control over a whole shoot**. Allow time to learn it.",
       slides: [
         {
           ...clipSlide({
@@ -298,7 +298,7 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
     rawtherapee: {
       intro:
-        "RawTherapee is a free RAW editor for photographers who prefer folders to a catalog. We haven’t tested a Lightroom library in it.",
+        "RawTherapee is a free RAW editor for photographers who **prefer folders to a catalog**. We haven’t tested a Lightroom library in it.",
       slides: [],
       review: {
         intro:
@@ -380,7 +380,7 @@ export const lightroomAlternatives: AlternativesGuide = {
     heading: "Will your Lightroom library open?",
     table: {
       takeaway:
-        "Move a finished shoot first, and keep the Lightroom library until the copies match.",
+        "**Move a finished shoot first**, and keep the Lightroom library until the copies match.",
       columns: ["Lightroom catalog / XMP in", "RAW files", "What to expect"],
       rows: [
         {
@@ -411,7 +411,7 @@ export const lightroomAlternatives: AlternativesGuide = {
       caption:
         "Catalog and XMP reading come from the makers' documentation and weren't tested. The RAW results are hands-on. Some Nikon, Olympus and OM System files open only as previews in LightCraft.",
     },
-    body: "**Export a full-size photo before moving the rest.** Compare skin tones and bright skies against your finished version because even matching Lightroom preset values can produce different colors in LightCraft.",
+    body: "Export a full-size photo before moving the rest. Compare skin tones and bright skies against your finished version because even matching Lightroom preset values can produce different colors in LightCraft.",
     evidence: {
       label: "darktable's manual on importing sidecar files from other apps",
       href: "https://docs.darktable.org/usermanual/5.8/en/overview/sidecar-files/sidecar-import/",
