@@ -1,5 +1,6 @@
 import { clipSlide, effectcraftTilt3d, effectcraftTitle } from "../clips";
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const effectcraft: AppGuide = {
@@ -20,14 +21,14 @@ export const effectcraft: AppGuide = {
   credits: [
     { text: "The After Effects graph shows the size of a bar, not its speed." },
   ],
-  headline: "Can EffectCraft replace After Effects?",
-  body: "**EffectCraft suits animated titles and layered graphics.** Its guide shows how to time each layer independently with keyframes.",
+  headline: "How much After Effects muscle memory carries over?",
+  body: "**You’ll know your way around.** Layers and their timing sit below the picture, and the Graph Editor opens there too, as in After Effects.\n\nEffectCraft suits animated titles and layered graphics, and its guide shows how to time each layer with keyframes.",
   result:
-    "**Use ProRes if H.264 export fails.** In EffectCraft’s web edition 0.26.0, all three H.264 exports failed without producing a video. ProRes worked.",
+    "**Use ProRes if H.264 export fails.** In EffectCraft’s web edition 0.26.0, all three H.264 exports failed without producing a video.\n\nProRes worked.",
   snag: "A one-minute 1080p CPU render with the Mac command-line tool peaked at about 8 GB, leaving little room for other apps on an 8 GB laptop. We haven’t measured GPU rendering in the desktop app.",
   comparison: "Features",
   tradeoff:
-    "EffectCraft’s documentation lists tracking, keying, 3D cameras, expressions and hundreds of effects. **What it can’t do is run the plug-ins or .ffx presets you’ve collected.** If your signature look comes from one of those, you’d be rebuilding it by hand.",
+    "EffectCraft’s documentation lists tracking, keying, 3D cameras, expressions and hundreds of effects.\n\n**What it can’t do is run the plug-ins or .ffx presets you’ve collected.** If your signature look comes from one of those, you’d be rebuilding it by hand.",
   compatibility: {
     heading: "Can EffectCraft trade projects with After Effects?",
     table: {
@@ -66,14 +67,14 @@ export const effectcraft: AppGuide = {
         },
       ],
     },
-    body: "**If After Effects shows color bars, try putting the clips in the same folder as the project.** That brought the video back in the one project we tried. Arial titles can look slightly wider in EffectCraft’s web edition than in After Effects, but the saved files kept Arial.",
+    body: "**If After Effects shows color bars, try putting the clips in the same folder as the project.** That brought the video back in the one project we tried.\n\nArial titles can look slightly wider in EffectCraft’s web edition than in After Effects, but the saved files kept Arial.",
     evidence: {
       label: "See what EffectCraft can read from an After Effects project",
       href: "https://github.com/storytold/effectcraft/blob/main/docs/aep-import.md",
     },
   },
   takeaway:
-    "**Choose EffectCraft if you make graphics for your own channel or company and the subscription is what bothers you.** Stay with After Effects if clients send you projects, if a paid plug-in is part of your style, or if a late delivery would cost you the client. EffectCraft’s own makers call it an alpha and don’t recommend it for client work yet.",
+    "**Choose EffectCraft if you make graphics for your own channel or company and the subscription is what bothers you.** Stay with After Effects if clients send you projects, if a paid plug-in is part of your style, or if a late delivery would cost you the client.\n\nEffectCraft’s own makers call it an alpha and don’t recommend it for client work yet.",
   feedback:
     "One person uses EffectCraft on a Mac too old for newer versions of After Effects. Another said each frame used more video memory when rendering on a graphics card.",
   method: [
@@ -81,17 +82,89 @@ export const effectcraft: AppGuide = {
       "After Effects is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We graded opening only, using 16 small projects from Fortiche’s py-aep collection. We compared 40 compositions with their published data. Separately, we built 20 different projects in After Effects from public video clips. They aren’t projects downloaded from other people. In EffectCraft’s web edition (0.26.0), the videos in the projects we made were missing until we chose each clip again.",
+      "We graded opening only, using 16 small projects from Fortiche’s py-aep collection. We compared 40 compositions with their published data.",
     ],
     [
-      "For the file check, we opened each project in EffectCraft’s web edition (0.26.0), chose each missing clip again, edited a title and moved a keyframe. We saved each project and reopened it in EffectCraft. A missing video layer meant the project failed. We opened 13 of the 20 saved copies in After Effects, including one that had lost a video layer. We didn’t open the other seven in After Effects because they had already lost video layers in EffectCraft. The title and the moved keyframe stayed editable in all 13. Two AI models that didn’t know which file was which compared the pictures for the 12 projects that kept their video layers. Both rejected all 12. We first opened the saved copies from a separate folder. We then opened those 12 again from the folder with the original projects, leaving the clips where the originals expect them. After Effects showed the same color bars. In a separate check, After Effects opened a simple practice project with the moved keyframe still editable. That project wasn’t one of the 20. We ran the same 20 projects twice. The count comes from the first run, where we chose the missing clips again. After seeing that result, we ran them again and left the missing clips alone.",
+      "Separately, we built 20 different projects in After Effects from public video clips. They aren’t projects downloaded from other people.",
     ],
     [
-      "We checked EffectCraft’s features against its documentation and source code. We tried the H.264 exports on M4 Mac minis, once by hand on macOS 26.6.2 and twice by script on 27.0.1. We exported a transparent ProRes 4444 title with its 0.27.0 Mac command-line tool and checked it over another clip with FFmpeg. Rendering a one-minute film on the CPU with the Mac command-line tool used about 8 GB of memory at its peak.",
+      "In EffectCraft’s web edition (0.26.0), the videos in the projects we made were missing until we chose each clip again.",
+    ],
+    [
+      "For the file check, we opened each project in EffectCraft’s web edition (0.26.0), chose each missing clip again, edited a title and moved a keyframe. We saved each project and reopened it in EffectCraft.",
+    ],
+    [
+      "A missing video layer meant the project failed. We opened 13 of the 20 saved copies in After Effects, including one that had lost a video layer.",
+    ],
+    [
+      "We didn’t open the other seven in After Effects because they had already lost video layers in EffectCraft. The title and the moved keyframe stayed editable in all 13.",
+    ],
+    [
+      "Two AI models that didn’t know which file was which compared the pictures for the 12 projects that kept their video layers. Both rejected all 12.",
+    ],
+    [
+      "We first opened the saved copies from a separate folder. We then opened those 12 again from the folder with the original projects, leaving the clips where the originals expect them.",
+    ],
+    [
+      "After Effects showed the same color bars. In a separate check, After Effects opened a simple practice project with the moved keyframe still editable.",
+    ],
+    ["That project wasn’t one of the 20. We ran the same 20 projects twice."],
+    [
+      "The count comes from the first run, where we chose the missing clips again. After seeing that result, we ran them again and left the missing clips alone.",
+    ],
+    [
+      "We checked EffectCraft’s features against its documentation and source code. We tried the H.264 exports on M4 Mac minis, once by hand on macOS 26.6.2 and twice by script on 27.0.1.",
+    ],
+    [
+      "We exported a transparent ProRes 4444 title with its 0.27.0 Mac command-line tool and checked it over another clip with FFmpeg. Rendering a one-minute film on the CPU with the Mac command-line tool used about 8 GB of memory at its peak.",
     ],
   ],
   original: "after-effects",
   stories: [
+    {
+      kind: "story",
+      id: "back-to-after-effects",
+      heading: "Can you send a project back to After Effects?",
+      blocks: [
+        {
+          text: [
+            "**Not safely if it has video in it.** We chose the missing clips again and saved 20 projects in the web edition 0.26.0, and none came through intact.",
+          ],
+        },
+        {
+          text: [
+            "Eight lost video layers. The other 12 showed color bars in After Effects where the video should be.",
+          ],
+        },
+        {
+          text: [
+            "**Changing only a title and one keyframe went better.** With the missing clips left alone, After Effects still showed the videos in all 20.",
+          ],
+        },
+        {
+          text: [
+            "EffectCraft can list what the copy will leave out or change. In this film, made in version 0.27.0, that’s two effects and 12 text layers.",
+          ],
+        },
+        {
+          text: [
+            "If clients expect the project back, stay with After Effects, because it opens its own files without this conversion.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "EffectCraft",
+              src: "/store-preview/guides/after-effects/effectcraft-export-aep.webp",
+              alt: "EffectCraft’s list of what an After Effects copy of the project will leave out or change",
+              width: 3200,
+              height: 2000,
+            },
+          ],
+        },
+      ],
+      credit: [...creditParts([works.fjords])],
+    },
     {
       kind: "story",
       id: "easing",
@@ -99,7 +172,17 @@ export const effectcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. EffectCraft’s Graph Editor sits below the picture, as it does in After Effects. **The line shows how fast something is moving at each moment.** A peak is where it’s going fastest, and the flat ends are where it starts and stops. If you don’t want to touch a graph at all, EffectCraft’s documentation lists Easy Ease, which softens the start and end for you.",
+            "Yes. EffectCraft’s Graph Editor sits below the picture, as it does in After Effects.",
+          ],
+        },
+        {
+          text: [
+            "**The line shows how fast something is moving at each moment.** A peak is where it’s going fastest, and the flat ends are where it starts and stops.",
+          ],
+        },
+        {
+          text: [
+            "If you don’t want to touch a graph at all, EffectCraft’s documentation lists Easy Ease, which softens the start and end for you.",
           ],
         },
         {
@@ -128,9 +211,10 @@ export const effectcraft: AppGuide = {
       id: "title-over-video",
       heading: "Can you put a title over your own video?",
       blocks: [
+        { text: ["Yes."] },
         {
           text: [
-            "Yes. **Put the title above your clip in the timeline, and it shows on top of the video.**",
+            "**Put the title above your clip in the timeline, and it shows on top of the video.**",
           ],
         },
         {
@@ -147,7 +231,12 @@ export const effectcraft: AppGuide = {
         },
         {
           text: [
-            "Want to add the title in another video editor instead? Save it as ProRes 4444, which keeps the background see-through. That worked with the Mac command-line tool, version 0.27.0. We haven’t tried a see-through export in the web edition Get installs.",
+            "Want to add the title in another video editor instead? Save it as ProRes 4444, which keeps the background see-through.",
+          ],
+        },
+        {
+          text: [
+            "That worked with the Mac command-line tool, version 0.27.0. We haven’t tried a see-through export in the web edition Get installs.",
           ],
         },
       ],
@@ -165,9 +254,10 @@ export const effectcraft: AppGuide = {
       id: "three-d",
       heading: "Can you build a 3D scene in EffectCraft?",
       blocks: [
+        { text: ["It has the tools for one."] },
         {
           text: [
-            "It has the tools for one. **EffectCraft comes with a sample scene where a title stands among flat panels and the lights make them all cast shadows.** The camera, the lights and each panel have their own row in the timeline.",
+            "**EffectCraft comes with a sample scene where a title stands among flat panels and the lights make them all cast shadows.** The camera, the lights and each panel have their own row in the timeline.",
           ],
         },
         {
@@ -190,7 +280,7 @@ export const effectcraft: AppGuide = {
   studies: {},
   verdict: {
     intro:
-      "EffectCraft offers familiar layers and keyframes without a subscription. Its makers still call it an alpha. Try a title for your own channel before you promise a client an editable project.",
+      "EffectCraft offers familiar layers and keyframes without a subscription, but its makers still call it an alpha. Try a title for your own channel before you promise a client an editable project.",
     good: [
       "**You can shape the movement of a title.** EffectCraft’s documentation lists Easy Ease and a Graph Editor for adjusting how a layer speeds up and slows down.",
       "**You can use it where After Effects isn’t an option.** It opens in a browser and runs on Linux, though one person on Linux had to wait for every drag. Another turned to it because their version of macOS is too old for the latest After Effects.",
@@ -198,7 +288,7 @@ export const effectcraft: AppGuide = {
     ],
     bad: [
       "**Check MP4 export before you commit.** H.264 failed all three times in web edition 0.26.0, the one Get installs. ProRes worked.",
-      "**Your After Effects work doesn’t move over cleanly.** None of the 20 projects we tried came back intact after we chose their missing clips again. Eight lost video layers in EffectCraft’s web edition, and the other 12 showed color bars in After Effects. EffectCraft also can’t run After Effects plug-ins or load .ffx presets.",
+      "**Your After Effects work doesn’t move over cleanly.** None of the 20 projects we tried came back intact after we chose their missing clips again: eight lost video layers in EffectCraft’s web edition, and the other 12 showed color bars in After Effects. EffectCraft also can’t run After Effects plug-ins or load .ffx presets.",
       "**Long renders need plenty of memory.** A one-minute 1080p CPU export with the Mac command-line tool peaked at about 8 GB, a lot on an 8 GB laptop. One person rendering on a graphics card saw video memory climb with every frame.",
     ],
   },
@@ -226,7 +316,7 @@ export const effectcraft: AppGuide = {
   questions: [
     [
       "Is EffectCraft really free?",
-      "**Yes.** EffectCraft is open source. Its makers call it an alpha, so try a personal project before relying on it for a deadline.",
+      "**Yes.** EffectCraft is open source.\n\nIts makers call it an alpha, so try a personal project before relying on it for a deadline.",
       "EffectCraft’s license",
       "https://github.com/storytold/effectcraft/blob/main/LICENSE-APACHE",
     ],
@@ -238,13 +328,13 @@ export const effectcraft: AppGuide = {
     ],
     [
       "Will my After Effects expressions still work?",
-      "**Many should, but check each one.** EffectCraft runs JavaScript expressions such as wiggle and loopOut. One reviewer’s first wiggle still broke a layer. EffectCraft pointed it out, and they had to rewrite it.",
+      "**Many should, but check each one.** EffectCraft runs JavaScript expressions such as wiggle and loopOut.\n\nOne reviewer’s first wiggle still broke a layer. EffectCraft pointed it out, and they had to rewrite it.",
       "What EffectCraft supports",
       "https://github.com/storytold/effectcraft/blob/main/README.md",
     ],
     [
       "How do I spot gaps in a composition?",
-      "**Add the Find gaps mod to EffectCraft.** It jumps to the frames in your work area where no layer is switched on, which beats scrubbing for a flash of black. It doesn’t look at the picture itself, so it can miss a layer that’s black or fully transparent. A second mod, Find busy frames, shows where too many layers overlap.",
+      "**Add the Find gaps mod to EffectCraft.** It jumps to the frames in your work area where no layer is switched on, which beats scrubbing for a flash of black.\n\nIt doesn’t look at the picture itself, so it can miss a layer that’s black or fully transparent. A second mod, Find busy frames, shows where too many layers overlap.",
       "Mods for EffectCraft",
       "https://www.agent-native.com/apps/store/effectcraft/",
     ],
