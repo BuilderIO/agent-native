@@ -38,6 +38,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "Tinypng consistently creates better looking jpg and ping files than the Photoshop’s exporting algorithm- at the same filesize.",
+          emphasis: "consistently creates better looking jpg and ping files",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=36964597",
         },
@@ -167,24 +168,28 @@ export const tinypngAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "I love squoosh! It’s been one of the few PWAs I have installed and actually use regularly.",
+            emphasis: "I love squoosh",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=46279333",
           },
           {
             kind: "good",
             text: "https://squoosh.app/ has long been my go-to. UI is fantastic for letting me do the thing I most often am looking for, shrinking down large image files.",
+            emphasis: "UI is fantastic",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=45696722",
           },
           {
             kind: "bad",
             text: "Squoosh is great but for average user dealing with so many peremeters feels overwhelming and provides odd results.",
+            emphasis: "dealing with so many peremeters feels overwhelming",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=43600446",
           },
           {
             kind: "bad",
             text: "Since their departure from Google, the CLI project was abandoned and it feels like the web app is as well.",
+            emphasis: "the CLI project was abandoned",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=46279343",
           },
@@ -244,7 +249,7 @@ export const tinypngAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens HEIC itself" },
             { status: "partial", text: "Saved back as PNG" },
-            "Saves JPG, PNG, WebP or ICO. An SVG comes out as a PNG picture, so it cannot be enlarged indefinitely.",
+            "Saves JPG, PNG, WebP or ICO. **An SVG comes out as a PNG** picture, so it cannot be enlarged indefinitely.",
           ],
         },
         {

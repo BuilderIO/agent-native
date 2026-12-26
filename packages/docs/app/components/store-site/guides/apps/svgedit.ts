@@ -98,14 +98,14 @@ export const svgedit: AppGuide = {
           app: "Edited drawing back out as .ai",
           cells: [
             { status: "missing", text: "Can’t save .ai" },
-            "Its PDF is no substitute. It holds a flat picture of the drawing, with no PDF/X option.",
+            "Its PDF is no substitute. It **holds a flat picture of the drawing**, with no PDF/X option.",
           ],
         },
         {
           app: "SVG with text in it",
           cells: [
             { status: "partial", text: "Depends on the font" },
-            "If the font is missing, another one shows. For a logo, turn letters into outlines in Illustrator before exporting, and keep a copy with live text.",
+            "If the font is missing, another one shows. For a logo, turn letters into outlines in Illustrator before exporting, and **keep a copy with live text**.",
           ],
         },
         {

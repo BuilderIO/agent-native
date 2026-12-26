@@ -102,14 +102,14 @@ export const vectorcraft: AppGuide = {
           app: "VectorCraft file saved back as .ai",
           cells: [
             { status: "partial", text: "Layers/effects may change" },
-            "VectorCraft’s makers warn that layers and live effects can change when you save as .ai.",
+            "VectorCraft’s makers warn that **layers and live effects can change** when you save as .ai.",
           ],
         },
         {
           app: "Exported SVG edited in VectorCraft, reopened in Illustrator",
           cells: [
             { status: "partial", text: "11 of 20 passed in our test" },
-            "Check for pink boxes behind text and fine lines across solid areas on maps. Those were the most common problems in the eight drawings that failed. We couldn’t judge one of the 20.",
+            "Check for **pink boxes behind text** and fine lines across solid areas on maps. Those were the most common problems in the eight drawings that failed. We couldn’t judge one of the 20.",
           ],
         },
       ],

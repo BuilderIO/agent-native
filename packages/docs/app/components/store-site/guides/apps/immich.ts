@@ -76,7 +76,7 @@ export const immich: AppGuide = {
           app: "Albums and people's names",
           cells: [
             { status: "unknown", text: "Not tested" },
-            "We haven’t checked whether these come across. Albums and names you make in Immich live in its database, so back that up along with the photos.",
+            "We haven’t checked whether these come across. Albums and names you make in Immich live in its database, so **back that up along with the photos**.",
           ],
         },
       ],
@@ -252,6 +252,7 @@ export const immich: AppGuide = {
         },
         {
           text: "I've been trying to get my photos off Google Photos to backup elsewhere, but takeout misses something like 20%-30% of them.",
+          emphasis: "takeout misses something like 20%-30% of them",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46860470",
         },
@@ -264,6 +265,7 @@ export const immich: AppGuide = {
       quotes: [
         {
           text: "I still keep the Google Photos app around for it's editing features but other than that, the Immich app does everything I need.",
+          emphasis: "the Immich app does everything I need",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50959244",
         },
@@ -274,11 +276,13 @@ export const immich: AppGuide = {
         },
         {
           text: "the data migration corrupted my database such that no images would be served. Fortunately I had the old database backed up, so I restored it, rolled back to the older version of Immich, and things were back to normal.",
+          emphasis: "the data migration corrupted my database",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48767492",
         },
         {
           text: "sharing is one of the big problems with Immich. You either need to expose your whole instance to make share links publicly accessible … or create user accounts for the people you want to share with",
+          emphasis: "sharing is one of the big problems",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49538919",
         },

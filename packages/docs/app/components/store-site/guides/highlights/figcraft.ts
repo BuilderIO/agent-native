@@ -7,6 +7,7 @@ export const figcraftHighlights: ReviewQuote[] = [
   {
     kind: "good",
     text: "Most of my time so far spent in this tool was reaching for my regular tools and finding them where Figma keeps them.",
+    emphasis: "finding them where Figma keeps them",
     source: "XDA Developers, 2026",
     url: "https://www.xda-developers.com/ditched-figma-for-free-open-source-clone/",
   },

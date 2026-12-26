@@ -64,12 +64,14 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         {
           kind: "bad",
           text: "But I do wish their UI had more labeling, especially in the right-hand menu, which is just a giant column of icons.",
+          emphasis: "I do wish their UI had more labeling",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=35993214",
         },
         {
           kind: "good",
           text: "Another happy Pixelmator user, migrated across from Photoshop and Illustrator.",
+          emphasis: "Another happy Pixelmator user",
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=40594669",
         },
@@ -137,13 +139,15 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "I especially like the native Apple Silicon experience, non-destructive workflow, layer-based editing, and the overall Photoshop-like approach.",
-            source: "GitHub, 2026",
-            url: "https://github.com/robbietilton/Compositor/issues/225",
+            text: "In an amazing example of the power of modern open source development, I requested the addition of Filter Layers, (like adjustment layers but for blurs and sharpening) and it was added to the app within a day.",
+            emphasis: "added to the app within a day",
+            source: "ProVideo Coalition, 2026",
+            url: "https://www.provideocoalition.com/roundup-new-software-for-video-editors/",
           },
           {
             kind: "bad",
             text: "I keep trying it out (because it starts fast and looks clean) yet always stumble upon workflow issues.",
+            emphasis: "always stumble upon workflow issues",
             source: "GitHub, 2026",
             url: "https://github.com/robbietilton/Compositor/issues/362",
           },
@@ -231,6 +235,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "…I downloaded PhotoCraft… and haven’t looked back. It’s free, it’s familiar, and it does everything I need.",
+            emphasis: "it does everything I need",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50709710",
           },
@@ -286,7 +291,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "0 of 10 opened" },
             { status: "partial", text: "10 of 19 passed in 1.9.5" },
-            "Compositor 2.1.1 couldn’t read any of the 10 PXD files. All ten PSDs that passed in 1.9.5 came back less editable. We haven’t repeated that test in 2.1.1.",
+            "Compositor 2.1.1 couldn’t read any of the 10 PXD files. All ten PSDs that passed in 1.9.5 **came back less editable**. We haven’t repeated that test in 2.1.1.",
           ],
         },
         {
