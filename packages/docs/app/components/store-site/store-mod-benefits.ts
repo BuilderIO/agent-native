@@ -363,6 +363,64 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Write a // @Claude or // @ChatGPT note with your request, run it, then choose Apply reviewed edit or Discard reviewed edit.",
   },
+  "zen-agent-split-view": {
+    intro:
+      "Keep Zen beside your full Agent-Native chat in one window, so a page and the conversation about it stay on screen together.",
+    points: [
+      "Opens with one click instead of switching windows back and forth.",
+      "Requires macOS window control.",
+    ],
+    howTo:
+      "Turn on Agent Split View, then open it to place Zen beside your Agent-Native chat.",
+  },
+  "zen-ask-my-tabs": {
+    intro:
+      "Ask your assistant about the pages you choose, and see exactly what will be shared before anything is sent.",
+    points: [
+      "Pick the tabs that matter instead of sharing your whole browsing session.",
+      "Edit what goes to the assistant before you send it.",
+    ],
+    howTo:
+      "Choose the pages to ask about, review exactly what will be shared, then send.",
+  },
+  "zen-link-scrolling": {
+    intro:
+      "Scroll two versions of a document together in split view, so the matching places stay lined up as you read.",
+    points: [
+      "Both sides move together instead of you scrolling each one back to the same spot.",
+    ],
+    howTo:
+      "Open the two versions in split view with Link scrolling on, then scroll either side.",
+  },
+  "zen-smart-history": {
+    intro:
+      "Find a past visit again by searching your history for one site within a date range, without opening the full history list.",
+    points: [
+      "Search runs from the keyboard against your browser history for that one site.",
+      "Narrowing by date range cuts a long history down to the visit you remember.",
+    ],
+    howTo:
+      "Search your history for one site within a date range from the keyboard.",
+  },
+  "zen-tab-cleanup": {
+    intro:
+      "Close duplicate and idle tabs in one pass, and bring them back later when you actually need them.",
+    points: [
+      "Duplicates and tabs you have left idle stop crowding the tab bar in a single cleanup.",
+      "Closed tabs can be restored later rather than lost.",
+    ],
+    howTo:
+      "Run Archive idle tabs to close duplicate and idle tabs in one pass.",
+  },
+  "zen-website-redesign": {
+    intro:
+      "Give one site its own reading style, with a type size and contrast that stay saved for that site.",
+    points: [
+      "The setting is per site, so one hard-to-read page gets bigger, higher-contrast text without changing every other site.",
+    ],
+    howTo:
+      "Open the site, save its type size and contrast setting, and the style is kept for that site.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
