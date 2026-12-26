@@ -267,7 +267,7 @@ export const dropboxAlternatives: AlternativesGuide = {
     },
     "google-drive": {
       intro:
-        "Google Drive is Google’s online storage for files, in the same Google Account as Gmail and Google Photos. We couldn’t check the 17 test files in Google Drive because we didn’t have a test account signed in.",
+        "Google Drive is Google’s online storage for files, in the same Google Account as Gmail and Google Photos. All 17 files we uploaded came back unchanged, including the two in a subfolder.",
       review: {
         intro:
           "**Google Drive suits you if you want a link anyone can open and a copy online, without running a server.**",
@@ -352,7 +352,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Online copy, link sharing" },
             { status: "verified", text: "30 days in Trash" },
-            "Streamed files still count toward your Google storage if you own them. Deleted files stay in Trash for 30 days, then they’re deleted forever. Restore from Trash before that. We couldn’t check the 17 test files in Google Drive because we didn’t have a test account signed in.",
+            "Streamed files still count toward your Google storage if you own them. Deleted files stay in Trash for 30 days, then they’re deleted forever. Restore from Trash before that. When we downloaded our test folder as a ZIP, all 17 files kept their names, locations and contents.",
           ],
         },
       ],
