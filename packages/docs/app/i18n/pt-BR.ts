@@ -1231,6 +1231,8 @@ const ptBR = {
       alternativeInfo:
         "{{app}} é uma alternativa de código aberto ao {{product}}. Baixe de graça e personalize com o Agent-Native.",
       appInfo: "Baixe o {{app}} de graça e personalize com o Agent-Native.",
+      unavailable: "{{name}} não está disponível para instalação no momento.",
+      spedUp: "Gravação acelerada.",
       get: "Obter no Agent-Native",
       selectMod: "Na página de {{app}}, selecione “{{name}}” em Mods.",
       before: "Antes",

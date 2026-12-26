@@ -43,7 +43,7 @@ import {
   isReleasedMod,
   modImage,
   modCardPoster,
-  modVideo,
+  modCardVideo,
   modIcon,
   modsForApp,
   modsInGroup,
@@ -109,7 +109,7 @@ function ModTile({ mod }: { mod: Mod }) {
       summary={copy.summary(mod.id)}
       action={t("store.viewMod")}
       image={image}
-      video={modVideo(mod)}
+      video={modCardVideo(mod)}
       {...("width" in mod ? { dimensions: mod } : {})}
       badge={<AppBadge app={mod.app} size={40} />}
       badgeEnd
@@ -194,7 +194,7 @@ export function ModPreviewLink({
   thumbnails?: boolean | undefined;
 }) {
   const id = "mod-" + mod.id;
-  if (!thumbnails || !modVideo(mod))
+  if (!thumbnails || !modCardVideo(mod))
     return (
       <Link data-an-prefetch="viewport" id={id} to={to} className={className}>
         {children}
@@ -223,7 +223,7 @@ export function ModPreview({
   sizes: string;
   children: ReactNode;
 }) {
-  const clip = modVideo(mod);
+  const clip = modCardVideo(mod);
   const poster = modCardPoster(mod);
   return clip && poster ? (
     <StoreVideo clip={clip} poster={poster} sizes={sizes} alt="" />

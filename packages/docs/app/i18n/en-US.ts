@@ -1220,6 +1220,8 @@ const enUS = {
       alternativeInfo:
         "{{app}} is an open-source alternative to {{product}}. Download it for free and customize it with Agent-Native.",
       appInfo: "Download {{app}} for free and customize it with Agent-Native.",
+      unavailable: "{{name}} isn’t available to install right now.",
+      spedUp: "Recording sped up.",
       get: "Get it in Agent-Native",
       selectMod: "In the {{app}} listing, choose {{name}} under Mods.",
       before: "Before",

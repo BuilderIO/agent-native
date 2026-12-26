@@ -1214,6 +1214,8 @@ const jaJP = {
         "{{app}} は {{product}} に代わるオープンソースのアプリです。無料でダウンロードし、Agent-Native でカスタマイズできます。",
       appInfo:
         "{{app}} を無料でダウンロードし、Agent-Native でカスタマイズできます。",
+      unavailable: "{{name}}は現在インストールできません。",
+      spedUp: "録画は早送りしています。",
       get: "Agent-Native で入手",
       selectMod: "{{app}} のページで Mod から「{{name}}」を選びます。",
       before: "変更前",

@@ -1111,6 +1111,8 @@ const messages = {
       alternativeInfo:
         "{{app}} 是 {{product}} 的開放原始碼替代方案。你可以免費下載，並透過 Agent-Native 自訂功能。",
       appInfo: "免費下載 {{app}}，並透過 Agent-Native 自訂功能。",
+      unavailable: "「{{name}}」目前無法安裝。",
+      spedUp: "錄影已加速。",
       get: "在 Agent-Native 中取得",
       selectMod: "在 {{app}} 頁面的模組清單中選取「{{name}}」。",
       before: "修改前",

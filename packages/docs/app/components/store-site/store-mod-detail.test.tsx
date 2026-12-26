@@ -10,6 +10,7 @@ import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { pictureCredit } from "./guides/picture-credits";
 import { TerminalInstall } from "./store-command";
+import { withdrawnMods } from "./store-content";
 import { StoreModDetail } from "./store-mod-detail";
 import { isModIndexable, modDetail } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
@@ -29,6 +30,7 @@ import {
   modPicture,
   modPoster,
   mods,
+  modCardVideo,
   modVideo,
   publicMods,
 } from "./store-mods-data";
@@ -572,7 +574,7 @@ it.each(withPage.map((mod) => mod.id))(
   },
 );
 
-it.each(aloneMods.map((mod) => mod.id))(
+it.each(aloneMods.filter(modCardVideo).map((mod) => mod.id))(
   "shows the %s clip's small still on cards and rows",
   (id) => {
     const mod = findMod(id);
@@ -595,6 +597,32 @@ it.each(aloneMods.map((mod) => mod.id))(
 );
 
 // oracle-change: Match names in Univer now shows a clip instead of a pair of pictures.
+it("says when a mod can't be installed and plays its clip only on its own page", () => {
+  for (const id of withdrawnMods) {
+    const mod = findMod(id);
+    const { container } = render(
+      <SnackbarProvider>
+        <MemoryRouter>
+          <StoreModDetail mod={mod} />
+        </MemoryRouter>
+      </SnackbarProvider>,
+    );
+    expect(container.textContent).toContain("store.modDetail.unavailable");
+    expect(modCardVideo(mod)).toBeUndefined();
+  }
+});
+
+it("says that the Smooth brush recording was sped up", () => {
+  const { container } = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={findMod("photocraft-smooth-brush")} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(container.textContent).toContain("store.modDetail.spedUp");
+});
+
 it.each(["ghostty-toggle-tabs"])(
   "shows the verified pair for %s at its natural dimensions",
   (id) => {

@@ -1211,6 +1211,8 @@ const koKR = {
         "{{app}}은(는) {{product}}을(를) 대체할 수 있는 오픈 소스 앱입니다. 무료로 다운로드하고 Agent-Native로 맞춤 설정하세요.",
       appInfo:
         "{{app}}을(를) 무료로 다운로드하고 Agent-Native로 맞춤 설정하세요.",
+      unavailable: "{{name}}는 지금 설치할 수 없습니다.",
+      spedUp: "녹화 영상을 배속 처리했습니다.",
       get: "Agent-Native에서 받기",
       selectMod: "{{app}} 페이지의 모드에서 {{name}}을 선택하세요.",
       before: "변경 전",

@@ -2870,6 +2870,18 @@ for (const file of [
       " (MIT or Apache-2.0, web edition), with a made-up drawing of three circles. We trimmed static pauses, sped it up and added the pointer.",
   });
 }
+for (const file of [
+  "/store-preview/mods/photocraft-smooth-brush.mp4",
+  "/store-preview/mods/photocraft-smooth-brush-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "PhotoCraft",
+    href: "https://github.com/storytold/photocraft",
+    suffix:
+      " (MIT or Apache-2.0, revision 3d66f4ef) with the Smooth brush mod on a made-up sample image. Static pauses were trimmed, motion plays faster than real time, and a pointer overlay was added; no motion interpolation was used.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>

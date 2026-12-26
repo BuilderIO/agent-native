@@ -1097,6 +1097,8 @@ const zhCN = {
       alternativeInfo:
         "{{app}} 是 {{product}} 的开源替代方案。你可以免费下载，并通过 Agent-Native 进行自定义。",
       appInfo: "免费下载 {{app}}，并通过 Agent-Native 进行自定义。",
+      unavailable: "“{{name}}”目前无法安装。",
+      spedUp: "录像已加速。",
       get: "在 Agent-Native 中获取",
       selectMod: "在 {{app}} 页面上的模组列表中选择“{{name}}”。",
       before: "修改前",
