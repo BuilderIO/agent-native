@@ -575,6 +575,24 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Choose Event → Strum chords in the MIDI editor. Choose Apply strum to commit the change or press Escape to cancel.",
   },
+  "notecraft-show-backlinks": {
+    intro: "See where you’ve mentioned a page elsewhere in your notebooks.",
+    points: [
+      "Read the referring paragraph to see why you linked to the page, then jump back to that paragraph.",
+      "The list covers local links across open notebooks and leaves out web links.",
+    ],
+    howTo:
+      "Right-click a page in the notebook tree or a paragraph on the canvas and choose Show backlinks.",
+  },
+  "notecraft-find-broken-links": {
+    intro: "Find links to missing notebook pages before you share your notes.",
+    points: [
+      "You can check one page or section, a notebook or all open notebooks and jump to a link that needs repair.",
+      "The scan doesn’t create pages or check external websites.",
+    ],
+    howTo:
+      "Open notebook search, choose the area to check and select Find broken links.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
