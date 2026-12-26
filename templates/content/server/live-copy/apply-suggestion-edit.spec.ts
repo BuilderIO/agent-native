@@ -431,18 +431,95 @@ describe("applySuggestionEdit", () => {
     ];
 
     for (const fixture of fixtures) {
-      it(`accepts on ${fixture.name} and leaves the other blocks alone`, () => {
-        const doc = seededDoc(fixture.page);
-        const body = bodyOf(doc);
-        const before = doc.getXmlFragment("default").toArray();
-        expect(
-          accept(doc, suggestion(body, fixture.find, fixture.replace)),
-        ).toBeUndefined();
-        expect(bodyOf(doc)).toBe(body.replace(fixture.find, fixture.replace));
-        const after = doc.getXmlFragment("default").toArray();
-        expect(after).toHaveLength(before.length);
-        after.forEach((element, index) => expect(element).toBe(before[index]));
-      });
+      it.each([false, true])(
+        `accepts on ${fixture.name} and leaves the other blocks alone (empty final line %s)`,
+        (trailing) => {
+          const doc = seededDoc(fixture.page);
+          if (trailing) {
+            const fragment = doc.getXmlFragment("default");
+            fragment.insert(fragment.length, [new Y.XmlElement("paragraph")]);
+          }
+          const body = bodyOf(doc);
+          const before = doc.getXmlFragment("default").toArray();
+          expect(
+            accept(doc, suggestion(body, fixture.find, fixture.replace)),
+          ).toBeUndefined();
+          expect(bodyOf(doc)).toBe(body.replace(fixture.find, fixture.replace));
+          const after = doc.getXmlFragment("default").toArray();
+          expect(after).toHaveLength(before.length);
+          after.forEach((element, index) =>
+            expect(element).toBe(before[index]),
+          );
+        },
+      );
     }
+  });
+
+  it("accepts a suggestion into an empty cell of a resized table with a trailing empty paragraph and preserves colwidth", () => {
+    const tablePage = [
+      "Opening words of the page.",
+      "",
+      "| Name | Status |",
+      "| --- | --- |",
+      "| Alpha |  |",
+      "| Beta |  |",
+    ].join("\n");
+    const doc = seededDoc(tablePage);
+    const fragment = doc.getXmlFragment("default");
+    const table = fragment.get(1) as Y.XmlElement;
+    // Simulate column resize (`colwidth: [180]`) and TipTap's trailing empty paragraph.
+    doc.transact(() => {
+      for (const row of table.toArray()) {
+        if (!(row instanceof Y.XmlElement)) continue;
+        for (const cell of row.toArray()) {
+          if (cell instanceof Y.XmlElement) {
+            cell.setAttribute("colwidth", [180] as unknown as string);
+          }
+        }
+      }
+      fragment.insert(fragment.length, [new Y.XmlElement("paragraph")]);
+    });
+    const trailingBefore = fragment.get(fragment.length - 1);
+    const alphaRowBefore = table.get(1);
+
+    const peer = new Y.Doc();
+    Y.applyUpdate(peer, Y.encodeStateAsUpdate(doc));
+
+    const body = bodyOf(doc);
+    const find = "<tr>\n<td>Beta</td>\n<td></td>\n</tr>";
+    const replace = "<tr>\n<td>Beta</td>\n<td>Shipped</td>\n</tr>";
+    expect(body).toContain(find);
+
+    const sv = Y.encodeStateVector(doc);
+    expect(accept(doc, suggestion(body, find, replace))).toBeUndefined();
+    const update = Y.encodeStateAsUpdate(doc, sv);
+    Y.applyUpdate(peer, update);
+
+    expect(bodyOf(doc)).toContain("<td>Shipped</td>");
+    expect(bodyOf(peer)).toBe(bodyOf(doc));
+    expect(fragment.get(fragment.length - 1)).toBe(trailingBefore);
+    expect(table.get(1)).toBe(alphaRowBefore);
+
+    // Every table cell & header keeps its resized colwidth.
+    let cellCount = 0;
+    for (const row of table.toArray()) {
+      if (!(row instanceof Y.XmlElement)) continue;
+      for (const cell of row.toArray()) {
+        if (!(cell instanceof Y.XmlElement)) continue;
+        cellCount += 1;
+        expect(cell.getAttribute("colwidth")).toEqual([180]);
+      }
+    }
+    expect(cellCount).toBe(6);
+
+    // Accepting a plain-paragraph suggestion on the same page with trailing filler also works.
+    const body2 = bodyOf(doc);
+    expect(
+      accept(doc, suggestion(body2, "Opening words", "Updated opening")),
+    ).toBeUndefined();
+    expect(bodyOf(doc)).toContain("Updated opening of the page.");
+    expect(bodyOf(doc)).toContain("<td>Shipped</td>");
+
+    peer.destroy();
   });
 });

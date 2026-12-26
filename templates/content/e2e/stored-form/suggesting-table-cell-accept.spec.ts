@@ -7,7 +7,7 @@ import {
   expectEditorReady,
   getDocument,
 } from "../helpers";
-import { enterGateArm, knownLossOnArm } from "../live-body-gate";
+import { enterGateArm } from "../live-body-gate";
 
 test.describe.configure({ retries: 0, timeout: 120_000 });
 
@@ -128,67 +128,59 @@ const statusOf = (page: Page, name: string) =>
     .locator("td")
     .nth(1);
 
-test(
-  "accepts a suggestion typed into an empty cell of a resized table",
-  knownLossOnArm({
-    on: {
-      lane: "L7",
-      reason:
-        "On a switched page the live-copy writer refuses the accept as suggestion_unmappable (block layout), because the editor's empty line after a table that ends the page has no span in the stored Markdown; without that line it accepts, but rebuilds the table from Markdown and drops its column widths.",
-    },
-  }),
-  async ({ page }) => {
-    const id = await createPage(
-      page,
-      "Accept an empty cell",
-      canonicalizeNfm(BODY),
-    );
-    await enterGateArm(page, id);
-    await page.goto(`/page/${id}`, { waitUntil: "domcontentloaded" });
-    await expectEditorReady(page);
-    await resizeColumns(page);
-    expect(await everyColumnSized(page), "the resize").toBe(true);
+test("accepts a suggestion typed into an empty cell of a resized table", async ({
+  page,
+}) => {
+  const id = await createPage(
+    page,
+    "Accept an empty cell",
+    canonicalizeNfm(BODY),
+  );
+  await enterGateArm(page, id);
+  await page.goto(`/page/${id}`, { waitUntil: "domcontentloaded" });
+  await expectEditorReady(page);
+  await resizeColumns(page);
+  expect(await everyColumnSized(page), "the resize").toBe(true);
 
-    await page.getByRole("button", { name: "More page actions" }).click();
-    await page.getByRole("menuitem", { name: "Suggest edits" }).click();
-    await expect(
-      page.getByRole("button", { name: "Stop suggesting" }),
-    ).toBeVisible({ timeout: 30_000 });
-    await caretInLastEmptyCell(page);
-    await page.keyboard.type(TYPED, { delay: 40 });
-    await page.getByRole("button", { name: "Stop suggesting" }).click();
-    await expect(
-      page.getByRole("button", { name: "Stop suggesting" }),
-    ).toHaveCount(0, { timeout: 30_000 });
-    await expect(acceptButton(page)).toHaveCount(1, { timeout: 30_000 });
-    await expect
-      .poll(() => everyColumnSized(page), {
-        message: "the widths before the accept",
-        timeout: 30_000,
-      })
-      .toBe(true);
+  await page.getByRole("button", { name: "More page actions" }).click();
+  await page.getByRole("menuitem", { name: "Suggest edits" }).click();
+  await expect(
+    page.getByRole("button", { name: "Stop suggesting" }),
+  ).toBeVisible({ timeout: 30_000 });
+  await caretInLastEmptyCell(page);
+  await page.keyboard.type(TYPED, { delay: 40 });
+  await page.getByRole("button", { name: "Stop suggesting" }).click();
+  await expect(
+    page.getByRole("button", { name: "Stop suggesting" }),
+  ).toHaveCount(0, { timeout: 30_000 });
+  await expect(acceptButton(page)).toHaveCount(1, { timeout: 30_000 });
+  await expect
+    .poll(() => everyColumnSized(page), {
+      message: "the widths before the accept",
+      timeout: 30_000,
+    })
+    .toBe(true);
 
-    await acceptButton(page).click();
-    await expect
-      .poll(async () => (await getDocument(page, id)).content, {
-        message: "the saved page",
-        timeout: 30_000,
-      })
-      .toContain(TYPED);
-    await expect(acceptButton(page)).toHaveCount(0, { timeout: 30_000 });
-    await expect(page.getByText("were just edited")).toHaveCount(0);
-    await expect(statusOf(page, "Beta")).toHaveText(TYPED);
-    await expect(statusOf(page, "Alpha")).toHaveText("");
-    await expect
-      .poll(() => everyColumnSized(page), {
-        message: "the widths after the accept",
-        timeout: 30_000,
-      })
-      .toBe(true);
+  await acceptButton(page).click();
+  await expect
+    .poll(async () => (await getDocument(page, id)).content, {
+      message: "the saved page",
+      timeout: 30_000,
+    })
+    .toContain(TYPED);
+  await expect(acceptButton(page)).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.getByText("were just edited")).toHaveCount(0);
+  await expect(statusOf(page, "Beta")).toHaveText(TYPED);
+  await expect(statusOf(page, "Alpha")).toHaveText("");
+  await expect
+    .poll(() => everyColumnSized(page), {
+      message: "the widths after the accept",
+      timeout: 30_000,
+    })
+    .toBe(true);
 
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await expectEditorReady(page);
-    await expect(statusOf(page, "Beta")).toHaveText(TYPED);
-    await expect(statusOf(page, "Alpha")).toHaveText("");
-  },
-);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expectEditorReady(page);
+  await expect(statusOf(page, "Beta")).toHaveText(TYPED);
+  await expect(statusOf(page, "Alpha")).toHaveText("");
+});
