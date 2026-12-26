@@ -61,7 +61,12 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. A server, a log and a coding agent can sit side by side, and Ghostty dims the panes you aren’t typing in.\n\nSplit the window in any direction, drag a pane somewhere better and give each project its own tab. One person who runs up to 100 panes found leaving iTerm2 “much easier than I expected”.",
+            "Yes. A server, a log and a coding agent can sit side by side, and Ghostty dims the panes you aren’t typing in.",
+          ],
+        },
+        {
+          text: [
+            "Split the window in any direction, drag a pane somewhere better and give each project its own tab. One person who runs up to 100 panes found leaving iTerm2 “much easier than I expected”.",
           ],
         },
         {
@@ -199,7 +204,12 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and it’s handy if you only need a terminal for a moment.** Press a shortcut and it slides in at the edge of the screen. Run your command, press the shortcut again and it’s gone.\n\nGhostty calls this the quick terminal, and you choose the shortcut yourself in the settings file.",
+            "**Yes, and it’s handy if you only need a terminal for a moment.** Press a shortcut and it slides in at the edge of the screen. Run your command, press the shortcut again and it’s gone.",
+          ],
+        },
+        {
+          text: [
+            "Ghostty calls this the quick terminal, and you choose the shortcut yourself in the settings file.",
           ],
         },
         {
@@ -216,7 +226,12 @@ export const ghostty: AppGuide = {
         },
         {
           text: [
-            "On Linux it depends on your desktop. Ghostty’s guide lists some Wayland desktops, including KDE, but it won’t work on GNOME or X11.\n\nWarp can do this too, with limits of its own on some Linux desktops.",
+            "On Linux it depends on your desktop. Ghostty’s guide lists some Wayland desktops, including KDE, but it won’t work on GNOME or X11.",
+          ],
+        },
+        {
+          text: [
+            "Warp can do this too, with limits of its own on some Linux desktops.",
           ],
         },
       ],
@@ -236,8 +251,16 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "For now, yes. A settings window is planned, but it isn’t here yet.\n\n**A change is usually one line**, such as a new font size. The slow part is finding the option’s name the first time.\n\nGhostty can print its own explanation of each one.",
+            "For now, yes. A settings window is planned, but it isn’t here yet.",
           ],
+        },
+        {
+          text: [
+            "**A change is usually one line**, such as a new font size. The slow part is finding the option’s name the first time.",
+          ],
+        },
+        {
+          text: ["Ghostty can print its own explanation of each one."],
         },
         {
           images: [

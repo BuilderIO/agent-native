@@ -127,7 +127,7 @@ export const superhumanAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**This page covers the newer Agent-Native Mail web app, separate from the older open-source version; treat it as an early alpha to try, not yet a full Superhuman replacement.**",
+          "**This covers the newer web app, separate from the older open-source version: an early alpha to try beside Superhuman, not yet a replacement.**",
         good: [
           "**You can try it beside Superhuman.** Both work with Gmail accounts, so you don’t have to choose on day one.",
           "**You can work from the keyboard.** Move through conversations with the keyboard and see the thread as you reply.",
@@ -144,7 +144,7 @@ export const superhumanAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you cut off its access to your Gmail later?",
-            a: "**Yes, but that alone doesn’t erase anything.** Open your Google Account, find it in the list of linked apps and choose Remove access, which stops it reading your mail. Anything it has already stored stays until you ask for it to be deleted, and the privacy policy says how.",
+            a: "**Yes, but that alone doesn’t erase anything.** Open your Google Account, find it in linked apps and remove access to stop it reading your mail; stored data stays until you ask for deletion, as the privacy policy describes.",
             sources: [
               [
                 "Google’s help page",

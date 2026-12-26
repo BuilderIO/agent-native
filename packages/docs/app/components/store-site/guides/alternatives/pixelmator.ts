@@ -258,7 +258,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can PhotoCraft open RAW photos from my camera?",
-            a: "**Try a file from your camera first.** We brightened one Canon CR2 and saved it as a PSD in the app Get installs, but the RAW preview stayed blank until we switched to the editor.\n\nThe separate Mac command-line tool developed all ten RAW files we tried, including a Canon CR3. It lacked a color profile for one camera.",
+            a: "**Try a file from your camera first.** We brightened one Canon CR2 and saved it as a PSD in the app Get installs, but the RAW preview stayed blank, so we could see the change only in the editor.\n\nThe separate Mac command-line tool developed all ten RAW files we tried, including a Canon CR3. It lacked a color profile for one camera.",
             sources: [
               [
                 "Our RAW test in the web edition",
