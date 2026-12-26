@@ -312,6 +312,25 @@ describe("private preview document drafts", () => {
     expect(filed).toEqual([{ content }]);
   });
 
+  const listEditor = async (
+    documentId: string,
+    clientId: number,
+    row: { closed: boolean; email?: string },
+  ) => {
+    await loadAwarenessRowsStrict(documentId);
+    await getDbExec().execute({
+      sql: "INSERT INTO _collab_awareness (doc_id, client_id, state, last_seen, cleared, actor_email) VALUES (?, ?, ?, ?, ?, ?)",
+      args: [
+        documentId,
+        clientId,
+        "{}",
+        Date.now(),
+        row.closed,
+        row.email ?? null,
+      ],
+    });
+  };
+
   describe("Use saved version and what others hold unsaved", () => {
     const START = "Server body";
     const edit = async (
@@ -329,24 +348,6 @@ describe("private preview document drafts", () => {
     };
     const types = (documentId: string, text: string) =>
       edit(documentId, (words) => words.insert(words.length, text));
-    const listEditor = async (
-      documentId: string,
-      clientId: number,
-      row: { closed: boolean; email?: string },
-    ) => {
-      await loadAwarenessRowsStrict(documentId);
-      await getDbExec().execute({
-        sql: "INSERT INTO _collab_awareness (doc_id, client_id, state, last_seen, cleared, actor_email) VALUES (?, ?, ?, ?, ?, ?)",
-        args: [
-          documentId,
-          clientId,
-          "{}",
-          Date.now(),
-          row.closed,
-          row.email ?? null,
-        ],
-      });
-    };
     const read = async (documentId: string) => {
       const doc = new Y.Doc();
       Y.applyUpdate(doc, await getState(documentId));
@@ -409,10 +410,10 @@ describe("private preview document drafts", () => {
     });
 
     it.each([
-      ["nobody lists", null, START],
       ["the chooser closed", OWNER, START],
       ["someone else closed", COLLABORATOR, `${START} mine`],
-    ])("takes out the typing of an editor that %s", async (_, email, after) => {
+      ["isn't listed any more", null, `${START} mine`],
+    ])("knows the typing of an editor that %s", async (_, email, after) => {
       const documentId = await openPage();
       const writer = await types(documentId, " mine");
       if (email) await listEditor(documentId, writer, { closed: true, email });
@@ -541,6 +542,9 @@ describe("private preview document drafts", () => {
       const original = pageState(content + extra);
       await applyUpdate(documentId, original);
       const peer = await open();
+      // The draft's own tab closed before the choice.
+      for (const writer of peer.store.clients.keys())
+        await listEditor(documentId, writer, { closed: true, email: OWNER });
       expect(await choose()).toMatchObject({ status: "resolved" });
       // The same update can arrive again even after the choice succeeded.
       await applyUpdate(documentId, original);

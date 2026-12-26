@@ -1009,16 +1009,16 @@ export default defineAction({
               return claimExactDraft({
                 lease,
                 held: state?.adoptedBody ?? null,
-                // The chooser's own editor, or one that is gone and that isn't
-                // known to have been someone else's.
+                // The chooser's own editor, or one that said it closed and
+                // isn't known to have been someone else's. An editor that
+                // isn't listed can still be open, on a laptop that sleeps.
                 mayTakeOut: (writer) => {
                   if (writer === editorClientId) return true;
                   const row = editors.find((some) => some.clientId === writer);
                   return (
-                    !row ||
-                    (row.cleared === true &&
-                      (row.actorEmail === null ||
-                        row.actorEmail === userEmail.trim().toLowerCase()))
+                    row?.cleared === true &&
+                    (row.actorEmail === null ||
+                      row.actorEmail === userEmail.trim().toLowerCase())
                   );
                 },
               });
