@@ -400,7 +400,7 @@ export const wordAlternatives: AlternativesGuide = {
         good: [
           "**You stay in charge of the AI.** Its makers say that with Track Changes on, the AI’s edits arrive as tracked changes, so you review them the way you’d review a colleague in Word.",
           "**You pick whose AI it is.** Its makers say you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a model running on your own computer.",
-          "**It works offline without an account.** With the assistant closed, you edit files on your computer. An online assistant needs to see the text it works on.",
+          "**It works offline without an account.** GenOffice’s makers say you can close the assistant and edit files on your computer. An online assistant needs to see the text it works on.",
         ],
         bad: [
           "**First pages are its weak spot.** Several United Nations documents lost their letterhead or special first page in its PDFs, which matters most for official letters and reports.",
