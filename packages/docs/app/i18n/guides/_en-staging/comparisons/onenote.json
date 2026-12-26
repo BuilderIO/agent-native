@@ -3,8 +3,8 @@
   "id": "onenote",
   "units": {
     "alt:onenote:lead": {
-      "h": "d5a8cdac0336",
-      "en": "OneNote keeps typed notes and pen marks side by side. When you move a notebook to **NoteCraft** or **AFFiNE**, will the underlines still sit beneath the right words?"
+      "h": "a2bbc68cb711",
+      "en": "**NoteCraft’s desktop app keeps OneNote’s familiar notebooks and sections, but pen marks shifted when we moved pages.** Keep OneNote if an underline needs to stay under the right words, or try AFFiNE for a new whiteboard."
     },
     "alt:onenote:overview": {
       "h": "4662bf76c11d",
@@ -561,14 +561,6 @@
     "cmp:onenote:qa[4][2]": {
       "h": "6108bf063147",
       "en": "NoteCraft on what’s missing"
-    },
-    "gr:alternatives/onenote:AFFiNE:Performance.s": {
-      "h": "d449fa7bcba4",
-      "en": "We haven’t timed this, because we don’t have the same notebook set up in each app."
-    },
-    "gr:alternatives/onenote:AFFiNE:Performance.st": {
-      "h": "6cd49c0652e4",
-      "en": "Can't test yet"
     },
     "gr:alternatives/onenote:Microsoft OneNote:Compatibility.s": {
       "h": "f565e2a806c5",

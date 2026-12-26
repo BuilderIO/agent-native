@@ -638,14 +638,6 @@
       "h": "51e3a01219f2",
       "en": "Not tested"
     },
-    "gr:alternatives/claude-code:Codex CLI:Compatibility.s": {
-      "h": "2a89f3794867",
-      "en": "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across."
-    },
-    "gr:alternatives/claude-code:Codex CLI:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
-    },
     "gr:alternatives/claude-code:Codex CLI:User feedback.s": {
       "h": "bb7ca856d981",
       "en": "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Codex CLI."

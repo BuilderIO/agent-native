@@ -3,12 +3,12 @@
   "id": "indesign",
   "units": {
     "alt:indesign:lead": {
-      "h": "b293b64f7ef6",
-      "en": "**Scribus is the safer free choice for new print work, while DesignCraft is the free alternative whose command-line tool opened .indd files.** Neither can replace InDesign if a client expects an editable InDesign file back."
+      "h": "539bb7dbede2",
+      "en": "DesignCraft feels closest to InDesign when you lay out text and pictures. **Choose Scribus for new print work, and keep InDesign if a client expects an editable .indd file back.**"
     },
     "alt:indesign:overview": {
-      "h": "79b22f466e8a",
-      "en": "**Scribus** has more than twenty years of print work behind it, and its makers recommend its stable version for production. **DesignCraft** follows InDesign more closely and makes ebooks, but its makers still call it pre-alpha. Neither saves .indd files, and both struggle with InDesign layouts you bring over."
+      "h": "0748131cb837",
+      "en": "Scribus’s makers recommend the stable edition for production, while DesignCraft’s still call it pre-alpha. Only DesignCraft’s command-line tool opened our .indd files, and some text went missing."
     },
     "alt:indesign:orig.intro": {
       "h": "ceb9769c60f0",
@@ -211,8 +211,8 @@
       "en": "Scribus’s 1.6.x data sheet"
     },
     "alt:indesign:app:designcraft.intro": {
-      "h": "c7b9f81e16c4",
-      "en": "A free page layout app for Mac, Windows, Linux and the browser that follows InDesign closely."
+      "h": "8c849de3bee6",
+      "en": "DesignCraft uses familiar text frames and paragraph styles. Its separate command-line app lets an AI assistant lay out pages through MCP."
     },
     "alt:indesign:app:designcraft.slides[0].alt": {
       "h": "d7e79091162d",
@@ -235,8 +235,8 @@
       "en": "DesignCraft 0.22.0 showing a two-column field-notes layout with the Paragraph Styles panel open beside the page"
     },
     "alt:indesign:app:designcraft.rev.intro": {
-      "h": "70e9b3ede021",
-      "en": "DesignCraft feels closest to InDesign. Its 0.23.0 command-line tool was the only free option here that opened .indd files. Get installs the 0.22.0 web edition, where we haven’t tried .indd files."
+      "h": "68b681873179",
+      "en": "DesignCraft’s 0.23.0 command-line tool opened our .indd files. Get installs the 0.22.0 web edition, where we haven’t tried .indd files."
     },
     "alt:indesign:app:designcraft.rev.good[0]": {
       "h": "061178c4f126",
@@ -511,16 +511,16 @@
       "en": "Hacker News, 2026"
     },
     "cmp:indesign:trial.summary": {
-      "h": "18e4d6f4d820",
-      "en": "DesignCraft exported our 112-page book as a PDF in about 2.5 seconds. InDesign took nearly 15. Opening the book took about 4 seconds in DesignCraft and 11 in InDesign. DesignCraft also finished first when replacing a word in 52 places. We used IDML, the format the apps share. We haven’t timed native InDesign (.indd) files."
+      "h": "8fdffaf7dbb5",
+      "en": "DesignCraft saves the most time when you’re sending out proofs. Exporting a 112-page IDML book took about 2.5 seconds, compared with nearly 15 seconds in InDesign.\n\nThe book opened faster in DesignCraft, too. For small corrections the difference was harder to notice, with both apps replacing a word throughout the book in about a second."
     },
     "cmp:indesign:trial.method": {
       "h": "eb59c8218377",
       "en": "We timed each app on its own Mac mini of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2) on December 25, 2026. The two Macs were within 5% of each other in our standard speed check. We used Adobe InDesign 2027 (22.0.1.10) and DesignCraft 0.22.0 in Google Chrome 159 with an empty profile. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Separate readers checked the pictures without seeing the times. The book is a 69.8 MB IDML file with its pictures inside, made from a 28-page booklet repeated four times. Opening runs from the first click on File > Open until the first page has finished appearing. Replacing runs from the first click on Edit > Find/Change until the app has reported 52 replacements, its window is closed and the page has stopped changing. Exporting runs from the first click on File > Export until the PDF of the book with the replaced word is completely written. Starting the apps wasn’t timed. InDesign needs two extra clicks, and they count: OK after replacing (about 0.24 seconds) and Continue to Export in its Check Document window (about 0.9 seconds). Without them InDesign gets 38.1, still a D. The apps ran on two Macs, so we also tried both 5% faster and slower: InDesign gets 32.9 to 36.4, still a D, and DesignCraft stays an A. The letters also stay the same without any one round or any one job. Our clock ignores a picture change of up to 6 of 255 color levels. We set that before InDesign’s first round, when DesignCraft’s rounds were done but nobody had seen a time. With the older limit of 1 level InDesign gets 34.1, the same letters. We checked every PDF: 112 pages, all 52 replaced labels, texts, fonts and pictures. Pictures were compressed but not made smaller, and the PDF wasn’t tagged. Both apps had opened a 28-page file once before the clock started. We set aside two attempts per app, all through our own setup or clicks. InDesign: our setup failed twice before the first step of a round. DesignCraft: our operator stopped one, and in one our script’s click missed the “Case sensitive” box, so DesignCraft also replaced 12 lowercase words, as that setting tells it to. That attempt’s times weren’t opened or counted."
     },
     "cmp:indesign:add[0].summary": {
-      "h": "af2168fd553b",
-      "en": "On a 240-page illustrated book on Linux, DesignCraft exported the PDF in about 1.9 seconds while Scribus took 13.9. DesignCraft also finished first when opening the book (6.3 seconds against 10.5) and replacing a word in 2,510 places across one linked text (4.2 seconds against 8.9). We used IDML, the format both apps open."
+      "h": "b888ac8eedfa",
+      "en": "DesignCraft makes repeated proofing quicker on Linux, too. A 240-page illustrated book took about 2 seconds to export as a PDF in DesignCraft and 14 in Scribus.\n\nDesignCraft also opened the book faster and took about half as long to replace a word throughout the text."
     },
     "cmp:indesign:add[0].method": {
       "h": "43483b316eb8",

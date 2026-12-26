@@ -6,10 +6,6 @@
       "h": "f3081482104a",
       "en": "NoteCraft review: can it replace OneNote?"
     },
-    "rev:notecraft:desc": {
-      "h": "738a37003861",
-      "en": "NoteCraft’s desktop app saves notes in ordinary folders. We tried moving five OneNote notebooks and checked what happened to pictures, handwriting and page dates."
-    },
     "rev:notecraft:edition": {
       "h": "ec8d5f8dc84d",
       "en": "Tested December 2026 · NoteCraft 0.0.42 on a Mac (also runs on Windows and Linux, with an Android test version)"
@@ -18,9 +14,53 @@
       "h": "1c44cd391e95",
       "en": "If you like writing anywhere on a OneNote page but want files you can open outside the app, which version of NoteCraft should you get?"
     },
+    "rev:notecraft:choice": {
+      "h": "aafafb1f0acb",
+      "en": "A free, open-source notebook much like OneNote"
+    },
+    "rev:notecraft:reason": {
+      "h": "97637a842a15",
+      "en": "**NoteCraft’s own desktop app turns OneNote notebooks into ordinary files.** Keep the originals, especially if you write by hand."
+    },
+    "rev:notecraft:headline": {
+      "h": "654a223719c2",
+      "en": "How does NoteCraft feel next to OneNote?"
+    },
+    "rev:notecraft:body": {
+      "h": "cb23c9749daf",
+      "en": "**You can put a label beside a picture and move it later.** NoteCraft organizes pages into notebook sections and lets you start without an account."
+    },
+    "rev:notecraft:result": {
+      "h": "34a58d177117",
+      "en": "On a Mac, colored sections separate the pages. Search results stay beside the open page so you can follow a topic across notebooks."
+    },
+    "rev:notecraft:snag": {
+      "h": "30e21685e79b",
+      "en": "Don’t keep your only copy in the Agent-Native version. There, NoteCraft 0.0.34 froze when we opened File, failed to export a notebook and showed a recycle bin error when we deleted a page or section. The File menu worked in web version 0.0.42."
+    },
+    "rev:notecraft:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:notecraft:tradeoff": {
+      "h": "2bf670b6c2b1",
+      "en": "**A shared folder works if you take turns.** NoteCraft’s desktop app can’t combine simultaneous edits.\n\n**Stay with OneNote if you share a notebook through OneDrive or write on an iPad.** NoteCraft has no iPhone or iPad app."
+    },
+    "rev:notecraft:takeaway": {
+      "h": "b5240fca5560",
+      "en": "**Try NoteCraft’s own desktop app if you mostly type and want local files.** Keep the OneNote originals.\n\nNoteCraft skips password-protected sections and page dates, and we found no way to send an editable notebook back.\n\n**Stay with OneNote if you annotate slides or edit together.** An underline that moves by two lines can change the meaning of a note."
+    },
+    "rev:notecraft:feedback": {
+      "h": "2322e6686da7",
+      "en": "NoteCraft gets a C for Features. In Agent-Native Desktop, NoteCraft 0.0.34 gave an error when we tried to export from Send Page, so we couldn’t get a notebook out. The edition we offer also lacks audio recording and section locks.\n\nNoteCraft’s public list of bug reports is never scored, because people go there when something breaks. Bug-report quotes are not included in the user-report count."
+    },
+    "rev:notecraft:desc": {
+      "h": "738a37003861",
+      "en": "NoteCraft’s desktop app saves notes in ordinary folders. We tried moving five OneNote notebooks and checked what happened to pictures, handwriting and page dates."
+    },
     "rev:notecraft:v.intro": {
-      "h": "b8788cda8956",
-      "en": "**Choose NoteCraft’s own desktop app if you want a folder you can back up or move.** It saves each page with its pictures. The version we tried in Agent-Native kept notes inside the app, and we couldn’t export a notebook. If you share a notebook or write on an iPad, OneNote is the better fit."
+      "h": "a47b91e0917c",
+      "en": "**NoteCraft’s own desktop app lets you write anywhere on a page as in OneNote and back up the notebook as a folder.** We couldn’t export a notebook from the version we tried in Agent-Native."
     },
     "rev:notecraft:v.good[0]": {
       "h": "80ee82fbb760",
@@ -54,14 +94,6 @@
       "h": "f09f3f42d245",
       "en": "**Sending a notebook back is a problem.** We found a way to import OneNote sections, but no way to send an editable notebook back."
     },
-    "rev:notecraft:choice": {
-      "h": "aafafb1f0acb",
-      "en": "A free, open-source notebook much like OneNote"
-    },
-    "rev:notecraft:reason": {
-      "h": "97637a842a15",
-      "en": "**NoteCraft’s own desktop app turns OneNote notebooks into ordinary files.** Keep the originals, especially if you write by hand."
-    },
     "rev:notecraft:win.alt": {
       "h": "1abf500756b4",
       "en": "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page"
@@ -77,38 +109,6 @@
     "rev:notecraft:slides[1].alt": {
       "h": "85041ae6079e",
       "en": "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints"
-    },
-    "rev:notecraft:headline": {
-      "h": "654a223719c2",
-      "en": "How does NoteCraft feel next to OneNote?"
-    },
-    "rev:notecraft:body": {
-      "h": "cb23c9749daf",
-      "en": "**You can put a label beside a picture and move it later.** NoteCraft organizes pages into notebook sections and lets you start without an account."
-    },
-    "rev:notecraft:result": {
-      "h": "34a58d177117",
-      "en": "On a Mac, colored sections separate the pages. Search results stay beside the open page so you can follow a topic across notebooks."
-    },
-    "rev:notecraft:snag": {
-      "h": "30e21685e79b",
-      "en": "Don’t keep your only copy in the Agent-Native version. There, NoteCraft 0.0.34 froze when we opened File, failed to export a notebook and showed a recycle bin error when we deleted a page or section. The File menu worked in web version 0.0.42."
-    },
-    "rev:notecraft:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:notecraft:tradeoff": {
-      "h": "9c607b0b3485",
-      "en": "**A shared folder works if you take turns.** NoteCraft’s desktop app can’t combine simultaneous edits. OneNote lets you share a notebook through OneDrive. There’s no NoteCraft app for iPhone or iPad."
-    },
-    "rev:notecraft:takeaway": {
-      "h": "3823a8c114bb",
-      "en": "**Try NoteCraft’s own desktop app if you mostly type and want local files.** Keep the OneNote originals. NoteCraft skips password-protected sections and page dates, and we found no way to send an editable notebook back.\n\n**Stay with OneNote if you annotate slides or edit together.** An underline that moves by two lines can change the meaning of a note."
-    },
-    "rev:notecraft:feedback": {
-      "h": "2322e6686da7",
-      "en": "NoteCraft gets a C for Features. In Agent-Native Desktop, NoteCraft 0.0.34 gave an error when we tried to export from Send Page, so we couldn’t get a notebook out. The edition we offer also lacks audio recording and section locks.\n\nNoteCraft’s public list of bug reports is never scored, because people go there when something breaks. Bug-report quotes are not included in the user-report count."
     },
     "rev:notecraft:method[0][0]": {
       "h": "95b2a67b849d",
@@ -191,8 +191,8 @@
       "en": "How flexible is NoteCraft for visual notes?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "6904456ed7f8",
-      "en": "**NoteCraft suits plans and sketches that need labels beside pictures.** You can move the labels and pictures independently as the plan changes. In the Agent-Native version (0.0.34 web edition), typed notes were still there after a restart."
+      "h": "b67c3bf2f82c",
+      "en": "**NoteCraft suits plans and sketches that need labels beside pictures.** You can move the labels and pictures independently as the plan changes.\n\nIn the Agent-Native version (0.0.34 web edition), typed notes were still there after a restart."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -203,8 +203,8 @@
       "en": "Can NoteCraft replace a handwritten notebook?"
     },
     "rev:notecraft:story:writing-by-hand-in-notecraft.body": {
-      "h": "7314f486c198",
-      "en": "**Use NoteCraft for quick annotations and OneNote for long stretches of handwriting.** Quick marks such as an arrow or an underline stayed on the page after we restarted NoteCraft’s own Mac app. NoteCraft can’t sense pen pressure on a Mac. One person using an earlier Windows version reported that their palm left marks and the pen button did nothing."
+      "h": "a27a5dee92f5",
+      "en": "**Use NoteCraft for quick annotations and OneNote for long stretches of handwriting.** Quick marks such as an arrow or an underline stayed on the page after we restarted NoteCraft’s own Mac app.\n\nNoteCraft can’t sense pen pressure on a Mac.\n\nOne person using an earlier Windows version reported that their palm left marks and the pen button did nothing."
     },
     "rev:notecraft:story:writing-by-hand-in-notecraft.img[0].alt": {
       "h": "6afc8badcf1e",
@@ -227,8 +227,8 @@
       "en": "Can NoteCraft find my notes again?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "5677cefe5763",
-      "en": "**NoteCraft makes it easy to search typed notes.** Results stay beside the page while you read, so you can check several pages without starting over. On a Mac, our search found every page that mentioned the word. NoteCraft’s makers say it can also read printed words in Latin letters inside pictures after setup. We haven’t tried that."
+      "h": "a422fdc8c240",
+      "en": "**NoteCraft makes it easy to search typed notes.** Results stay beside the page while you read, so you can check several pages without starting over.\n\nOn a Mac, our search found every page that mentioned the word.\n\nNoteCraft’s makers say it can also read printed words in Latin letters inside pictures after setup. We haven’t tried that."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",

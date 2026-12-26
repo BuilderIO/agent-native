@@ -6,45 +6,13 @@
       "h": "bcfacfe94ed0",
       "en": "MarkText review: can a free app replace Typora in 2027?"
     },
-    "rev:marktext:desc": {
-      "h": "38c4923fd96e",
-      "en": "MarkText is a free, open-source Markdown editor that formats your writing in place, like Typora. See how its tables, folders and exports compare with Typora’s, what can change in your files when you edit them, and what to know before you open it on a Mac."
-    },
     "rev:marktext:edition": {
-      "h": "614d0e1bc010",
-      "en": "Tested December 2026 · MarkText 0.24.0 on Linux. We haven’t opened it on a Mac"
+      "h": "999092a0be9d",
+      "en": "Tested December 2026 on Linux. Not opened on a Mac"
     },
     "rev:marktext:intro": {
-      "h": "b1e899d924fb",
-      "en": "MarkText is a free Markdown editor for Mac, Windows and Linux that works much like Typora. After four quiet years, it’s being updated again."
-    },
-    "rev:marktext:v.intro": {
-      "h": "f06a7751d842",
-      "en": "**MarkText is a close match for Typora if you write simple notes.** Try a copy before you open a document with tables.\n\nIn two files we tested on Linux, saving a change to the title erased table text we hadn’t touched."
-    },
-    "rev:marktext:v.good[0]": {
-      "h": "aa8cb93075af",
-      "en": "**Simple notes look finished as you write.** Headings, bold text, links and lists turn into finished text as you type. Put your cursor back on a word and its symbols return."
-    },
-    "rev:marktext:v.good[1]": {
-      "h": "48ab8617f3ad",
-      "en": "**Code, formulas and diagrams appear in the page.** You see colored code, equations and flowcharts right in the document."
-    },
-    "rev:marktext:v.good[2]": {
-      "h": "fbf662b7a722",
-      "en": "**It costs nothing, and it’s being updated again.** New versions have been coming out since May 2026, after more than four years without one. Typora costs $14.99 once, before tax."
-    },
-    "rev:marktext:v.bad[0]": {
-      "h": "574f9d1822e1",
-      "en": "**Save a copy before editing tables.** On Linux, saving after a title change cut off text in 212 rows of one file and two rows of another. Editing in source view (Ctrl+E) first kept the text in both files."
-    },
-    "rev:marktext:v.bad[1]": {
-      "h": "61c0f3984f95",
-      "en": "**Your Mac may block it at first.** MarkText’s release notes say the Mac download is unsigned. A Mac’s command-line check rejected our copy."
-    },
-    "rev:marktext:v.bad[2]": {
-      "h": "c4c0264ef740",
-      "en": "**Check what you paste and export.** Two rows of tab-separated text we pasted into a table landed in one cell. A web page we saved on Linux had a picture link pointing to our own computer."
+      "h": "9ba4c1a8ea64",
+      "en": "MarkText is a free Markdown editor that works much like Typora, for people who want that clean-page writing without paying. It is being updated again after a four-year gap."
     },
     "rev:marktext:choice": {
       "h": "609e85a59fc8",
@@ -53,14 +21,6 @@
     "rev:marktext:reason": {
       "h": "faee7e891383",
       "en": "You write on one clean page and the Markdown symbols disappear as you type. **It’s free, open source and being updated again.**"
-    },
-    "rev:marktext:win.alt": {
-      "h": "163160b985a6",
-      "en": "MarkText with a folder search open. It lists matches for the word light in four files, beside the open page"
-    },
-    "rev:marktext:slides[0].alt": {
-      "h": "3fc4f2029929",
-      "en": "MarkText showing two equations in a chapter about how far light can travel"
     },
     "rev:marktext:headline": {
       "h": "87174e507103",
@@ -83,12 +43,52 @@
       "en": "Features"
     },
     "rev:marktext:tradeoff": {
-      "h": "8899c84b341b",
-      "en": "MarkText costs nothing and gives you Typora’s way of writing, and it can open several folders in one window. A Mac’s command-line check accepted Typora and rejected MarkText. MarkText also sometimes changes text or spacing outside the part you edited."
+      "h": "983e7611dd9d",
+      "en": "MarkText costs nothing, gives you Typora’s way of writing and can open several folders in one window, but a Mac’s check rejected its download while accepting Typora.\n\nMarkText also sometimes changes text or spacing outside the part you edited."
     },
     "rev:marktext:takeaway": {
-      "h": "c56d42056aea",
-      "en": "**Try MarkText for simple notes if you want Typora’s way of writing for free.** If you already use Typora on a Mac, we’d stay with it. The Mac’s built-in check accepted Typora and rejected the MarkText download. We tested MarkText on Linux.\n\n**Keep copies of tables in either app.** On a Mac, Typora also lost extra cells in rows wider than their headings when we edited the table and saved. Editing a paragraph below it left the cells alone."
+      "h": "018f54fbd7bb",
+      "en": "**Try MarkText for simple notes if you want Typora’s way of writing for free.** If you already use Typora on a Mac, we’d stay with it.\n\nA Mac’s check accepted Typora and rejected MarkText’s download, and we tested MarkText on Linux.\n\n**Keep copies of tables in either app.** On a Mac, Typora also lost extra cells in rows wider than their headings when we edited the table and saved.\n\nEditing a paragraph below it left the cells alone."
+    },
+    "rev:marktext:desc": {
+      "h": "f1130ff09f98",
+      "en": "MarkText is a free, open-source Markdown editor that formats your writing in place, like Typora. It suits simple notes, but check tables before you save, and its Mac download is rejected by Mac checks."
+    },
+    "rev:marktext:v.intro": {
+      "h": "69b1590acc2c",
+      "en": "**MarkText is a close match for Typora if you write simple notes.** Try it on copies first if your files have wide tables."
+    },
+    "rev:marktext:v.good[0]": {
+      "h": "aa8cb93075af",
+      "en": "**Simple notes look finished as you write.** Headings, bold text, links and lists turn into finished text as you type. Put your cursor back on a word and its symbols return."
+    },
+    "rev:marktext:v.good[1]": {
+      "h": "48ab8617f3ad",
+      "en": "**Code, formulas and diagrams appear in the page.** You see colored code, equations and flowcharts right in the document."
+    },
+    "rev:marktext:v.good[2]": {
+      "h": "8bc9a55f8cfc",
+      "en": "**It costs nothing, and it is being updated again.** After more than four years without a release, new versions have been coming since May 2026; Typora costs $14.99 once, before tax."
+    },
+    "rev:marktext:v.bad[0]": {
+      "h": "87dc70cf2be1",
+      "en": "**Save a copy before editing tables.** Saving after a title change can cut off text in rows wider than their headings, and editing in source view (Ctrl+E) first kept the text."
+    },
+    "rev:marktext:v.bad[1]": {
+      "h": "80e41891d176",
+      "en": "**Your Mac may block it at first.** MarkText’s release notes say the Mac download is unsigned. A Mac’s command-line check rejected it."
+    },
+    "rev:marktext:v.bad[2]": {
+      "h": "c4c0264ef740",
+      "en": "**Check what you paste and export.** Two rows of tab-separated text we pasted into a table landed in one cell. A web page we saved on Linux had a picture link pointing to our own computer."
+    },
+    "rev:marktext:win.alt": {
+      "h": "163160b985a6",
+      "en": "MarkText with a folder search open. It lists matches for the word light in four files, beside the open page"
+    },
+    "rev:marktext:slides[0].alt": {
+      "h": "3fc4f2029929",
+      "en": "MarkText showing two equations in a chapter about how far light can travel"
     },
     "rev:marktext:method[0][0]": {
       "h": "dd0593447d19",
@@ -151,16 +151,16 @@
       "en": "8 of 18 passed on Linux"
     },
     "rev:marktext:compat.table.row[0].c[1]": {
-      "h": "673e2623a14c",
-      "en": "Both apps save ordinary Markdown files in your own folders, so there is nothing to convert. MarkText can change more of a file than you did. On Linux, 8 of 18 public files passed. Typora itself got 7 of them right."
+      "h": "25c889341f72",
+      "en": "Both apps save ordinary Markdown files in your own folders, so there is nothing to convert. MarkText can change more of a file than you did. On Linux, 8 of 18 public files passed; Typora itself got 7 of them right."
     },
     "rev:marktext:compat.table.row[1].c[0]": {
       "h": "b57afe773953",
       "en": "Extra cells lost on save"
     },
     "rev:marktext:compat.table.row[1].c[1]": {
-      "h": "4dd2875bcc8c",
-      "en": "In version 0.24.0 on Linux, saving after a title change erased the extra cells in rows wider than their headings for good; Undo didn’t bring them back."
+      "h": "221858d7d932",
+      "en": "Saving after a title change erased the extra cells in rows wider than their headings for good; Undo didn’t bring them back."
     },
     "rev:marktext:compat.table.row[2].c[0]": {
       "h": "d4affdb95e51",
@@ -207,8 +207,8 @@
       "en": "Can MarkText save a PDF or a Word document?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "45a7c38cecfe",
-      "en": "**MarkText’s guide lists PDF export. Word files need an extra program.**\n\nFor a PDF or web page, the guide describes three styles and settings for paper size, margins, headers and footers. Both MarkText and Typora use a free helper called Pandoc for Word files.\n\nWe didn’t test PDF or Word export in MarkText.\n\n**Choose Typora if you need page numbers.** Its export guide shows how to add them.\n\nMarkText’s request for them is still open. We did export a web page on Linux, and one picture still pointed to our own computer.\n\nCheck those links before you publish."
+      "h": "326663d8acc3",
+      "en": "**MarkText’s guide lists PDF export. Word files need an extra program.**\n\nFor a PDF or web page, the guide describes three styles and settings for paper size, margins, headers and footers. Both MarkText and Typora use a free helper called Pandoc for Word files, and we haven’t tested either export.\n\n**Choose Typora if you need page numbers.** Its export guide shows how to add them.\n\nMarkText’s request for page numbers is still open. When we saved a web page on Linux, one picture link still pointed to our own computer, so check links before you publish."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -263,8 +263,8 @@
       "en": "Is MarkText still being updated?"
     },
     "rev:marktext:qa[1][1]": {
-      "h": "56eeb052bd83",
-      "en": "Yes, again. There was no finished release between March 2022 and May 2026. Version 0.24 came out on December 1, 2026."
+      "h": "9eda124ac798",
+      "en": "Yes, again. After a gap from March 2022 to May 2026, releases resumed, the latest in December 2026."
     },
     "rev:marktext:qa[1][2]": {
       "h": "e2dacc045f5a",
@@ -275,8 +275,8 @@
       "en": "Can I open MarkText on a Mac?"
     },
     "rev:marktext:qa[2][1]": {
-      "h": "e8ccac4471de",
-      "en": "MarkText offers a Mac version, but its release notes say the download is unsigned. A Mac’s own command-line check rejected our copy. We tested MarkText on Linux."
+      "h": "b5a171192f1e",
+      "en": "MarkText offers a Mac version, but its download is unsigned and a Mac’s check rejected it. We tested it on Linux."
     },
     "rev:marktext:qa[2][2]": {
       "h": "5e5e2f6e0e2d",
@@ -287,8 +287,8 @@
       "en": "Can MarkText handle long documents?"
     },
     "rev:marktext:qa[3][1]": {
-      "h": "8ba10105e901",
-      "en": "We haven’t measured its speed with them. Version 0.24 includes work to speed up large files, but someone using it still reports freezes while scrolling one."
+      "h": "1f6742f25376",
+      "en": "We haven’t measured long documents ourselves. Its makers say recent releases speed up large files, but one user still reports freezes while scrolling."
     },
     "rev:marktext:qa[3][2]": {
       "h": "870b1906fc54",
@@ -339,16 +339,16 @@
       "en": "Typora needs a free helper called Pandoc for this."
     },
     "rev:marktext:note:citations": {
-      "h": "427108302d05",
-      "en": "Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it. We found no link to a reference manager in MarkText 0.24.0, and a request for citations is still open."
+      "h": "a37f796fd722",
+      "en": "Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it. We found no link to a reference manager in MarkText, and a request for citations is still open."
     },
     "rev:marktext:note:one-document": {
       "h": "bdd7ed158dff",
       "en": "People have asked for this in both apps, and the requests are still open."
     },
     "rev:marktext:note:daily-count": {
-      "h": "b0e71f38fd5c",
-      "en": "Both count the words in a document. We found no daily total in MarkText 0.24.0’s code. Typora’s guide doesn’t mention one, and its code isn’t public, so we can’t rule it out."
+      "h": "26910e488abf",
+      "en": "Both count the words in a document. We found no daily total in MarkText’s code. Typora’s guide doesn’t mention one, and its code isn’t public, so we can’t rule it out."
     },
     "rev:marktext:note:format-in-place": {
       "h": "7b0fef41cb4a",
@@ -427,16 +427,16 @@
       "en": "How to set up a project in Zettlr"
     },
     "gr:reviews/marktext:MarkText:Performance.s": {
-      "h": "901377a7ebb1",
-      "en": "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it."
+      "h": "8f4e771be97e",
+      "en": "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it."
     },
     "gr:reviews/marktext:MarkText:Performance.st": {
       "h": "51e3a01219f2",
       "en": "Not tested"
     },
     "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "901377a7ebb1",
-      "en": "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it."
+      "h": "8f4e771be97e",
+      "en": "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it."
     },
     "gr:reviews/marktext:Typora:Performance.st": {
       "h": "51e3a01219f2",

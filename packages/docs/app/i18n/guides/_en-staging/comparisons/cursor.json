@@ -773,14 +773,6 @@
     "gr:alternatives/cursor:VS Code (OSS):Overall.st": {
       "h": "6cd49c0652e4",
       "en": "Can't test yet"
-    },
-    "gr:alternatives/cursor:Zed:Compatibility.s": {
-      "h": "36988f829f6e",
-      "en": "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check."
-    },
-    "gr:alternatives/cursor:Zed:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
     }
   }
 }

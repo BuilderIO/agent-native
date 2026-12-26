@@ -79,8 +79,8 @@
       "en": "Can DaVinci Resolve replace Audition?"
     },
     "alt:audition:orig.rev.qa[0].a": {
-      "h": "3efe2b29c873",
-      "en": "**It depends on how much repair you do.** Resolve’s free version has an audio section called Fairlight. One person moved there with their VST3 plug-ins and only misses Audition for fixing damaged recordings. Another found it cramped and clumsy."
+      "h": "546b5d93f896",
+      "en": "**It depends on how much repair you do.** Resolve’s free version has an audio section called Fairlight.\n\nOne person moved there with their VST3 plug-ins and only misses Audition for fixing damaged recordings. Another found it cramped and clumsy."
     },
     "alt:audition:orig.rev.qa[0].sources[0]": {
       "h": "607e30d70706",
@@ -95,8 +95,8 @@
       "en": "Can I keep using an old copy of Audition?"
     },
     "alt:audition:orig.rev.qa[1].a": {
-      "h": "ac31f8de80ee",
-      "en": "**It depends on your computer.** One former tester still worked in the CS6 version in 2022. Have a second app ready before you change computers."
+      "h": "92b6b2b62f20",
+      "en": "**It depends on your computer.** One former tester still worked in the CS6 version in 2022.\n\nHave a second app ready before you change computers."
     },
     "alt:audition:orig.rev.qa[1].sources[0]": {
       "h": "af0da14cdcc1",
@@ -133,14 +133,6 @@
     "alt:audition:app:audacity.slides[1].clip.alt": {
       "h": "a7a2e9d11fc9",
       "en": "A track of short made-up tones in Audacity. The playhead moves across the zoomed waveform while the level meter rises, then playback stops and returns to the start."
-    },
-    "alt:audition:app:audacity.slides[2].alt": {
-      "h": "fa9e298c1b4f",
-      "en": "A computer voice recording in Audacity 4 with the Tame sibilance window open, set to start at 5,500 hertz"
-    },
-    "alt:audition:app:audacity.slides[2].caption": {
-      "h": "263790550906",
-      "en": "Shown with our Tame sibilance mod."
     },
     "alt:audition:app:audacity.rev.intro": {
       "h": "15bc5906729b",
@@ -183,8 +175,8 @@
       "en": "Should I get Audacity 4 or stay on version 3?"
     },
     "alt:audition:app:audacity.rev.qa[0].a": {
-      "h": "551c5fca5984",
-      "en": "**It depends on the tools you use.** Version 4 is fine to start with. If you already have a routine that works in 3.7.9, keep it for now. A test version of 4.1, released on December 18, 2026, brings back some of the missing tools, though its makers say to open only copies of your projects in it."
+      "h": "3b0486dbd108",
+      "en": "**It depends on the tools you use.** Version 4 is fine to start with.\n\nIf you already have a routine that works in 3.7.9, keep it for now. A test version of 4.1, released on December 18, 2026, brings back some of the missing tools, though its makers say to open only copies of your projects in it."
     },
     "alt:audition:app:audacity.rev.qa[0].sources[0]": {
       "h": "ee41eed620b2",
@@ -195,8 +187,8 @@
       "en": "Which Audacity should I use to record a voice?"
     },
     "alt:audition:app:audacity.rev.qa[1].a": {
-      "h": "baabb5b35e5f",
-      "en": "**The download from Audacity’s site is the one to record with.** Its manual explains how to choose a microphone. Microphone recording has not been checked in the Agent-Native version."
+      "h": "fddb464a8eaa",
+      "en": "**The download from Audacity’s site is the one to record with.** Its manual explains how to choose a microphone.\n\nMicrophone recording has not been checked in the Agent-Native version."
     },
     "alt:audition:app:audacity.rev.qa[1].sources[0]": {
       "h": "8331dfc80bcb",
@@ -315,8 +307,8 @@
       "en": "Is SoundCraft good for a first podcast?"
     },
     "alt:audition:app:soundcraft.rev.qa[0].a": {
-      "h": "cb0b95369d67",
-      "en": "**No, start with Audacity.** SoundCraft’s menus and buttons left one Audacity user with no idea what to do. Come back to it when you have several voices and music to balance."
+      "h": "ab07625b3fd3",
+      "en": "**No, start with Audacity.** SoundCraft’s menus and buttons left one Audacity user with no idea what to do.\n\nCome back to it when you have several voices and music to balance."
     },
     "alt:audition:app:soundcraft.rev.qa[0].sources[0]": {
       "h": "7a3a820b4ab2",
@@ -327,8 +319,8 @@
       "en": "Can SoundCraft handle a two-hour interview?"
     },
     "alt:audition:app:soundcraft.rev.qa[1].a": {
-      "h": "09ae991e3418",
-      "en": "**It depends on the file.** On the Mac, our 44.1 kHz recording lost its ending in a 48 kHz session. When we made them match, all of it came in."
+      "h": "a18656b51b58",
+      "en": "**It depends on the file.** On the Mac, our 44.1 kHz recording lost its ending in a 48 kHz session.\n\nWhen we made them match, all of it came in."
     },
     "alt:audition:app:soundcraft.rev.qa[1].sources[0]": {
       "h": "148abb030b26",
@@ -394,17 +386,13 @@
       "h": "ccb21f20e016",
       "en": "Kevin MacLeod"
     },
-    "alt:audition:cred[1].text": {
-      "h": "1aa5395c3e61",
-      "en": "Audacity picture: shown with our Tame sibilance mod."
-    },
     "cmp:audition:takeaway": {
       "h": "08a59972b981",
       "en": "**Choose Audacity** if you record and clean up voices: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\n**Choose SoundCraft** if your recordings are already clean and you want to mix them properly with music.\n\n**Stay with Audition** if you rescue difficult recordings for a living, rely on particular plug-ins, or trade projects with a team that uses Adobe’s apps."
     },
     "cmp:audition:method": {
-      "h": "6c67932355f2",
-      "en": "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in Audacity opened in Audition with the edits intact. On Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.\n\nAll 20 recordings we edited in SoundCraft’s web edition opened in Audition with the edits intact.\n\nAudition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nAgent-Native installs SoundCraft’s web edition. On a Mac, we mixed six voice clips and three pieces of music. We exported the separate tracks with SoundCraft’s command-line tool.\n\nIn SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition. We didn’t judge the sound by ear.\n\nIn Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right. Nothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files. AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes. Recordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound, https://github.com/karolpiczak/ESC-50. We changed the volume.\n\nIn SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak: the waveforms went from 14 and 27 pixels to 29 each. No audio measurement was made, and we do not claim equal perceived loudness."
+      "h": "eaf136adfac5",
+      "en": "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in Audacity opened in Audition with the edits intact.\n\nOn Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.\n\nAll 20 recordings we edited in SoundCraft’s web edition opened in Audition with the edits intact.\n\nAudition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages.\n\nWe combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nAgent-Native installs SoundCraft’s web edition. On a Mac, we mixed six voice clips and three pieces of music.\n\nWe exported the separate tracks with SoundCraft’s command-line tool.\n\nIn SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition.\n\nWe didn’t judge the sound by ear.\n\nIn Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right.\n\nNothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files.\n\nAI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes.\n\nRecordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound, https://github.com/karolpiczak/ESC-50.\n\nWe changed the volume.\n\nIn SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak: the waveforms went from 14 and 27 pixels to 29 each. No audio measurement was made, and we do not claim equal perceived loudness."
     },
     "cmp:audition:row:recording.note": {
       "h": "b4b4000d119e",
@@ -461,6 +449,14 @@
     "cmp:audition:fb[0].miss": {
       "h": "660469a7c86f",
       "en": "**They miss owning it.**"
+    },
+    "cmp:audition:fb[0].q[0].text": {
+      "h": "31f0963e126d",
+      "en": "Audition suits me way better than audacity but I don't do anything remotely intensive enough with sound to warrant a hundreds-of-dollars a year subscription."
+    },
+    "cmp:audition:fb[0].q[0].source": {
+      "h": "6e6c66a79c4a",
+      "en": "Hacker News, December 18, 2023"
     },
     "cmp:audition:fb[1].love": {
       "h": "4d569a744953",
@@ -527,8 +523,8 @@
       "en": "Can Audacity remove fan noise without hurting the voice?"
     },
     "cmp:audition:qa[1][1]": {
-      "h": "ceb8072d3af0",
-      "en": "**Steady fan noise is the best case.** Audacity’s guide recommends taking a noise profile from a stretch with just the fan. Listen to what the filter would remove. If you hear words, reduce the strength."
+      "h": "0ea4cc01247d",
+      "en": "**Steady fan noise is the best case.** Audacity’s guide recommends taking a noise profile from a stretch with just the fan.\n\nListen to what the filter would remove. If you hear words, reduce the strength."
     },
     "cmp:audition:qa[1][2]": {
       "h": "4b6629ba6249",
@@ -539,8 +535,8 @@
       "en": "Can I use my VST plug-ins?"
     },
     "cmp:audition:qa[2][1]": {
-      "h": "b57cf0b79506",
-      "en": "**Audacity from its own site supports VST3.** The Agent-Native version of Audacity leaves out outside plug-ins. SoundCraft documents VST3 support in its desktop app. Our test Mac had none installed when we checked its web edition, so we don’t know whether they work there."
+      "h": "079098e2073c",
+      "en": "**Audacity from its own site supports VST3.** The Agent-Native version of Audacity leaves out outside plug-ins.\n\nSoundCraft documents VST3 support in its desktop app. Our test Mac had none installed when we checked its web edition, so we don’t know whether they work there."
     },
     "cmp:audition:qa[2][2]": {
       "h": "08f4c670bc1d",

@@ -3,12 +3,12 @@
   "id": "lucidchart",
   "units": {
     "alt:lucidchart:lead": {
-      "h": "8a71945b6e78",
-      "en": "**Lucidchart covers meetings, formal docs and databases in one app, while the free choices here each do one of those jobs well.** Existing diagrams take work to move, so these apps suit new diagrams best."
+      "h": "366270831986",
+      "en": "**Lucidchart is worth keeping if you need its paid Visio export or have diagrams you can’t afford to rebuild.** The free editors are easier to recommend for new work."
     },
     "alt:lucidchart:overview": {
-      "h": "d7da3a91db7f",
-      "en": "**Excalidraw** is for quick sketching together, **Mermaid Live Editor** turns plain text into diagrams you can track in code, and **drawDB** is built solely for database tables. **draw.io** is for formal diagrams that go to customers. Keep **Lucidchart** if you need its paid Visio export."
+      "h": "72f5856618fb",
+      "en": "Excalidraw suits group sketches, while Mermaid Live Editor turns text you can track in code into diagrams. Choose drawDB for database tables or draw.io for formal diagrams you send to clients."
     },
     "alt:lucidchart:orig.intro": {
       "h": "fbc0c9dfda71",
@@ -939,8 +939,8 @@
       "en": "No dated releases"
     },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
-      "h": "3b19ec672af9",
-      "en": "We haven’t tested this, because we don’t have a separate Lucidchart test account."
+      "h": "715958059c56",
+      "en": "We haven’t tested this. It needs a Lucidchart account."
     },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.st": {
       "h": "51e3a01219f2",

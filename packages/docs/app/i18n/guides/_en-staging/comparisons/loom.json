@@ -59,8 +59,8 @@
       "en": "How much does Loom cost?"
     },
     "alt:loom:orig.rev.qa[0].a": {
-      "h": "ace93cb0b73a",
-      "en": "The free plan covers 25 videos of up to five minutes each. Business costs $18 per person a month, and Business + AI costs $24 per person a month. Paying by the year is cheaper. These prices come from a review of December 10, 2026, so check Loom’s own price list before you pay."
+      "h": "3327332c19ee",
+      "en": "The free plan covers 25 videos of up to five minutes each. Business costs $18 per person a month, and Business + AI costs $24 per person a month.\n\nPaying by the year is cheaper. These prices come from a review of December 10, 2026, so check Loom’s own price list before you pay."
     },
     "alt:loom:orig.rev.qa[0].sources[0]": {
       "h": "ff4a24fdec0c",
@@ -95,8 +95,8 @@
       "en": "**Trim and tidy for free.** The free Studio editor includes trimming, splitting, blur masks and filler-word cleanup. Cap says local recordings have no time limit."
     },
     "alt:loom:app:cap.rev.good[1]": {
-      "h": "9598163bb409",
-      "en": "**A native app for your computer.** Cap runs on Mac, Windows and Linux. A separate Chrome extension records from the browser. Its code includes an iPhone app, but its download page lists no phone download."
+      "h": "a085fa5ef451",
+      "en": "**A native app for your computer.** Cap runs on Mac, Windows and Linux, and a separate Chrome extension records from the browser. Its code includes an iPhone app, but its download page lists no phone download."
     },
     "alt:loom:app:cap.rev.good[2]": {
       "h": "f5adbd42b4db",
@@ -135,8 +135,8 @@
       "en": "How long can I record for free?"
     },
     "alt:loom:app:cap.rev.qa[1].a": {
-      "h": "7738687b2266",
-      "en": "As long as you like on your own computer, Cap says. But the table on the same page lists unlimited local recordings only for paid plans, and we haven’t tried a long one. Free share links stop at five minutes each and 25 a month."
+      "h": "2fde4608a6b6",
+      "en": "As long as you like on your own computer, Cap says. But the table on the same page lists unlimited local recordings only for paid plans, and we haven’t tried a long one.\n\nFree share links stop at five minutes each and 25 a month."
     },
     "alt:loom:app:cap.rev.qa[1].sources[0]": {
       "h": "c8672e11aa3b",
@@ -179,8 +179,8 @@
       "en": "**Trim for free.** Adjust the ends of a cut on the timeline, with undo."
     },
     "alt:loom:app:clips.rev.good[1]": {
-      "h": "36b5c5e48f75",
-      "en": "**Bring over a public Loom video.** Clips saves a copy when Loom offers a downloadable MP4. Otherwise it uses Loom’s player. We haven’t tried an import."
+      "h": "0e1ef26db117",
+      "en": "**Bring over a public Loom video.** Clips saves a copy when Loom offers a downloadable MP4, and otherwise uses Loom’s player. We haven’t tried an import."
     },
     "alt:loom:app:clips.rev.bad[0]": {
       "h": "4cf3b355f5e3",
@@ -191,8 +191,8 @@
       "en": "How can I tell if I have my own copy of a Loom video?"
     },
     "alt:loom:app:clips.rev.qa[0].a": {
-      "h": "165ff4ae4e48",
-      "en": "If the video plays from Loom, you won’t see the Clips editor. Keep the original in Loom in that case. We haven’t tried an import ourselves."
+      "h": "c7926950f6a5",
+      "en": "If the video plays from Loom, you won’t see the Clips editor. Keep the original in Loom in that case.\n\nWe haven’t tried an import ourselves."
     },
     "alt:loom:app:clips.rev.qa[0].sources[0]": {
       "h": "e78fa5ed74e6",
@@ -207,8 +207,8 @@
       "en": "Can I run Clips on my own server?"
     },
     "alt:loom:app:clips.rev.qa[1].a": {
-      "h": "08e048dd1fa7",
-      "en": "Yes. Clips is open source. You’ll need a server to run it and somewhere to store your recordings."
+      "h": "43b516658683",
+      "en": "Yes. Clips is open source.\n\nYou’ll need a server to run it and somewhere to store your recordings."
     },
     "alt:loom:app:clips.rev.qa[1].sources[0]": {
       "h": "ede4619d81d0",
@@ -227,8 +227,8 @@
       "en": "Will your Loom videos open in Cap or Clips?"
     },
     "alt:loom:compat.body": {
-      "h": "f355614f41b2",
-      "en": "**Check the copy before you cancel Loom.** Play the moved video and try a trim. If it still plays from Loom, you don’t have your own copy yet. Cap’s Loom importer needs Cap Pro. Clips needs a server with storage you connect."
+      "h": "51ca31b47dbe",
+      "en": "**Check the copy before you cancel Loom.** Play the moved video and try a trim.\n\nIf it still plays from Loom, you don’t have your own copy yet. Cap’s Loom importer needs Cap Pro.\n\nClips needs a server with storage you connect."
     },
     "alt:loom:compat.evidence": {
       "h": "5d2ddf1cfc39",
@@ -239,8 +239,8 @@
       "en": "Keep the original in Loom until you’ve checked the copy."
     },
     "alt:loom:compat.table.caption": {
-      "h": "7afdbe62b387",
-      "en": "Clips’ beta file reader opened all 10 published screen recordings we tried. They were MP4s from Microsoft’s VS Code documentation, not from Loom, and we haven’t tried either Loom importer. We couldn’t run Cap’s editor on the test machine."
+      "h": "b94ae650be9f",
+      "en": "Clips’ beta file reader opened all 10 MP4 recordings from Microsoft’s VS Code documentation. We tried one of those recordings in Cap and it opened without a sign-in. We didn’t test either app’s Loom importer."
     },
     "alt:loom:compat.table.col[0]": {
       "h": "7244613426bf",
@@ -278,17 +278,13 @@
       "h": "9c34a9d4a7d5",
       "en": "Clips says it copies a public Loom video when Loom offers the MP4. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom’s free Starter plan includes no downloads."
     },
-    "alt:loom:cred[0].text": {
-      "h": "456002e99264",
-      "en": "Agent-Native Clips picture: shown with our Copy chapters mod."
-    },
     "cmp:loom:takeaway": {
-      "h": "2768a58a8445",
-      "en": "**Try Cap if you want a native recorder with a full local editor, or Agent-Native Clips if you want to connect your own storage.** Stay with Loom if you record on your phone or want Loom to look after the videos. Cap’s free plan is for personal use, so work recordings follow its paid desktop license or Cap Pro."
+      "h": "4828aac936d8",
+      "en": "**Try Cap if you want a native recorder with a full local editor, or Agent-Native Clips if you want to connect your own storage.** Stay with Loom if you record on your phone or want Loom to look after the videos.\n\nCap’s free plan is for personal use, so work recordings follow its paid desktop license or Cap Pro."
     },
     "cmp:loom:method": {
-      "h": "a103c4cd1bb2",
-      "en": "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026. We haven’t graded Loom on Customization.\n\nWhat we say about Loom’s features, plans and prices comes from ScreenOtter’s review of December 10, 2026. Its author tried Loom on a trial and took the plan details from Loom’s price list and help pages. ScreenOtter makes a rival recorder. We didn’t check Loom’s price list ourselves, so look at it before you pay. For Agent-Native Clips and Cap we used their public documentation and code, including Cap’s pricing code. For the 10 published recordings, we opened each MP4 in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. The picture width and height, the duration and three preview frames matched in every file. We didn’t test audio, uploads or Loom links. For the picture, we recorded a made-up web page in Cap 0.7.1 on a Mac on December 24, 2026, without signing in. We haven’t used a Loom or Cap account. We left sharing a video by link out of the feature table, because we couldn’t check it in Loom. We make Agent-Native Clips."
+      "h": "0b45ec076069",
+      "en": "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026.\n\nWe haven’t graded Loom on Customization.\n\nWhat we say about Loom’s features, plans and prices comes from ScreenOtter’s review of December 10, 2026. Its author tried Loom on a trial and took the plan details from Loom’s price list and help pages.\n\nScreenOtter makes a rival recorder. We didn’t check Loom’s price list ourselves, so look at it before you pay.\n\nFor Agent-Native Clips and Cap we used their public documentation and code, including Cap’s pricing code. For the 10 published recordings, we opened each MP4 in the Clips beta file reader in Chrome 159 on Ubuntu 24.04.\n\nThe picture width and height, the duration and three preview frames matched in every file. We didn’t test audio, uploads or Loom links.\n\nFor the picture, we recorded a made-up web page in Cap 0.7.1 on a Mac on December 24, 2026, without signing in. We haven’t used a Loom or Cap account.\n\nWe left sharing a video by link out of the feature table, because we couldn’t check it in Loom. We make Agent-Native Clips."
     },
     "cmp:loom:row:record.note": {
       "h": "2311dfbd6300",
@@ -379,8 +375,8 @@
       "en": "Can I bring my Loom videos to Agent-Native Clips?"
     },
     "cmp:loom:qa[0][1]": {
-      "h": "1654fd270a73",
-      "en": "**Yes, one public link at a time.** Clips copies the video when Loom makes the file available, along with any public transcript. When Loom doesn’t, the video still plays from Loom but can’t be edited in Clips, so keep the original there. We haven’t tried this ourselves."
+      "h": "177cb1e76612",
+      "en": "**Yes, one public link at a time.** Clips copies the video when Loom makes the file available, along with any public transcript.\n\nWhen Loom doesn’t, the video still plays from Loom but can’t be edited in Clips, so keep the original there. We haven’t tried this ourselves."
     },
     "cmp:loom:qa[0][2]": {
       "h": "e78fa5ed74e6",
@@ -439,8 +435,8 @@
       "en": "Can I record on my phone with Agent-Native Clips?"
     },
     "cmp:loom:qa[5][1]": {
-      "h": "3ea6fcf11e84",
-      "en": "**Not your phone’s screen.** On a phone, Clips’ website leaves out screen recording, and we couldn’t find a Clips phone app to install. We haven’t tried recording on a phone. If you do that often, stay with Loom."
+      "h": "63d2824fd362",
+      "en": "**Not your phone’s screen.** On a phone, Clips’ website leaves out screen recording, and we couldn’t find a Clips phone app to install.\n\nWe haven’t tried recording on a phone. If you do that often, stay with Loom."
     },
     "cmp:loom:qa[5][2]": {
       "h": "edbd686195c8",
@@ -477,14 +473,6 @@
     "gr:alternatives/loom:Loom:Performance.st": {
       "h": "6cd49c0652e4",
       "en": "Can't test yet"
-    },
-    "gr:alternatives/loom:Cap:Compatibility.s": {
-      "h": "085263fea199",
-      "en": "We couldn’t run Cap’s editor on the test machine to check whether it opened the same 10 MP4 recordings."
-    },
-    "gr:alternatives/loom:Cap:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
     },
     "gr:alternatives/loom:Cap:Performance.s": {
       "h": "e391b8d88106",

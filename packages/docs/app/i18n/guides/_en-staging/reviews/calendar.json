@@ -6,33 +6,9 @@
       "h": "a79714bd6092",
       "en": "Agent-Native Calendar review 2027: Worth adding to Google Calendar?"
     },
-    "rev:calendar:desc": {
-      "h": "3bee13f96d9a",
-      "en": "Agent-Native Calendar is a free app that works with your Google Calendar. See who it suits, what it can see and keep, and when Google Calendar already does the job."
-    },
     "rev:calendar:edition": {
       "h": "e02841abb056",
       "en": "Reviewed December 2026 · Alpha · Web version"
-    },
-    "rev:calendar:v.intro": {
-      "h": "5cf57a2ce5bb",
-      "en": "**If you just need a booking link, start with Google Calendar.** Its free personal accounts already include one booking page.\n\nThe reason to try Agent-Native Calendar is to add tools such as Focus Blocks to your existing schedule. We make this free alpha app.\n\nWe reviewed the newer web version, which also opens in Agent-Native Desktop and is separate from the open-source version."
-    },
-    "rev:calendar:v.good[0]": {
-      "h": "8a4d12d2d804",
-      "en": "**Keep your Google Calendar.** The app works with the calendar you already have, so there’s nothing to move. It’s designed to save your changes back to Google, but we haven’t checked that ourselves."
-    },
-    "rev:calendar:v.good[1]": {
-      "h": "578367d44b64",
-      "en": "**You can offer guests a choice of times, according to the listing.** We haven’t tested the booking page."
-    },
-    "rev:calendar:v.good[2]": {
-      "h": "d187e3bb1412",
-      "en": "**Google’s app still works beside it.** Keep it on your phone, with notifications on, for your alerts."
-    },
-    "rev:calendar:v.bad[0]": {
-      "h": "66238042b524",
-      "en": "**Check before taking paid bookings.** We couldn’t confirm whether Agent-Native Calendar lets you collect payments or ask guests your own questions."
     },
     "rev:calendar:choice": {
       "h": "707e54a567a8",
@@ -41,10 +17,6 @@
     "rev:calendar:reason": {
       "h": "b1e9de2d4485",
       "en": "Agent-Native Calendar suits Google Calendar users who like trying new tools early. **You can try it without moving to a new calendar.** If other people depend on your bookings, stay with Google Calendar for now."
-    },
-    "rev:calendar:win.alt": {
-      "h": "f00538e19e98",
-      "en": "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom"
     },
     "rev:calendar:headline": {
       "h": "9852ea4602ec",
@@ -67,16 +39,44 @@
       "en": "Features"
     },
     "rev:calendar:tradeoff": {
-      "h": "b22cee3cffc3",
-      "en": "**Google lets you ask guests questions when they book.** We couldn’t confirm that option or payment collection in Agent-Native Calendar. Google reserves reminders, payments and checks across several calendars for eligible paid plans. Working location and focus time need an eligible work or school Google Workspace account."
+      "h": "aafd1124cb9e",
+      "en": "**Google lets you ask guests questions when they book.** We couldn’t confirm that option or payment collection in Agent-Native Calendar.\n\nGoogle reserves reminders, payments and checks across several calendars for eligible paid plans. Working location and focus time need an eligible work or school Google Workspace account."
     },
     "rev:calendar:takeaway": {
-      "h": "aab8a7b57f47",
-      "en": "**Try Agent-Native Calendar if you already use Google Calendar, like testing new tools and have a spare Google account to test with.** Start with events you wouldn’t mind losing or sharing with another company.\n\n**Stay with Google Calendar if you take bookings from clients, charge for appointments, rely on a phone app or mainly keep a family calendar.** Its free booking page is the safer place to start. Some paid plans add reminders, and some of those add payments."
+      "h": "e9907a8618f6",
+      "en": "**Try Agent-Native Calendar if you already use Google Calendar, like testing new tools and have a spare Google account to test with.** Start with events you wouldn’t mind losing or sharing with another company.\n\n**Stay with Google Calendar if you take bookings from clients, charge for appointments, rely on a phone app or mainly keep a family calendar.** Its free booking page is the safer place to start.\n\nSome paid plans add reminders, and some of those add payments."
     },
     "rev:calendar:feedback": {
       "h": "ad808efb04e7",
       "en": "Builder.io makes Agent-Native Calendar and runs this site. We grade our own apps by the same rules as the others. Each app’s user feedback sources are listed with its reports."
+    },
+    "rev:calendar:desc": {
+      "h": "3bee13f96d9a",
+      "en": "Agent-Native Calendar is a free app that works with your Google Calendar. See who it suits, what it can see and keep, and when Google Calendar already does the job."
+    },
+    "rev:calendar:v.intro": {
+      "h": "5cf57a2ce5bb",
+      "en": "**If you just need a booking link, start with Google Calendar.** Its free personal accounts already include one booking page.\n\nThe reason to try Agent-Native Calendar is to add tools such as Focus Blocks to your existing schedule. We make this free alpha app.\n\nWe reviewed the newer web version, which also opens in Agent-Native Desktop and is separate from the open-source version."
+    },
+    "rev:calendar:v.good[0]": {
+      "h": "8a4d12d2d804",
+      "en": "**Keep your Google Calendar.** The app works with the calendar you already have, so there’s nothing to move. It’s designed to save your changes back to Google, but we haven’t checked that ourselves."
+    },
+    "rev:calendar:v.good[1]": {
+      "h": "578367d44b64",
+      "en": "**You can offer guests a choice of times, according to the listing.** We haven’t tested the booking page."
+    },
+    "rev:calendar:v.good[2]": {
+      "h": "d187e3bb1412",
+      "en": "**Google’s app still works beside it.** Keep it on your phone, with notifications on, for your alerts."
+    },
+    "rev:calendar:v.bad[0]": {
+      "h": "66238042b524",
+      "en": "**Check before taking paid bookings.** We couldn’t confirm whether Agent-Native Calendar lets you collect payments or ask guests your own questions."
+    },
+    "rev:calendar:win.alt": {
+      "h": "f00538e19e98",
+      "en": "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom"
     },
     "rev:calendar:method[0][0]": {
       "h": "11859dd9c403",

@@ -6,25 +6,65 @@
       "h": "96d3bf12df9d",
       "en": "Brave Browser review 2027: Is it worth switching from Chrome?"
     },
-    "rev:brave:desc": {
-      "h": "c4864ca7decb",
-      "en": "Brave suits Chrome users who want built-in ad blocking and access to the Chrome Web Store. Keep Chrome if you rely on Google to sync your devices."
-    },
     "rev:brave:edition": {
       "h": "1798002edeb1",
       "en": "December 2026 · Brave 1.101.67 for Mac · Based on documentation, plus our speed test of 1.101.68"
     },
     "rev:brave:intro": {
-      "h": "fe6ba23a0b63",
-      "en": "Brave offers Chrome users built-in ad blocking, but to share tabs and passwords with your phone through Brave Sync you’ll need Brave on both devices."
+      "h": "ac172128afd6",
+      "en": "Brave is a Chrome-like browser with ad blocking built in, for Chrome users who want fewer ads without giving up their extensions. The catch is sync: tabs and passwords are shared through Brave on each device, not through your Google Account."
+    },
+    "rev:brave:choice": {
+      "h": "e08cc72466cb",
+      "en": "A free, open-source browser that works like Chrome, with ad blocking"
+    },
+    "rev:brave:reason": {
+      "h": "732eada9e502",
+      "en": "Brave says it blocks third-party ads from the start, and it takes Chrome extensions."
+    },
+    "rev:brave:headline": {
+      "h": "7a46078a3a15",
+      "en": "What can I keep from Chrome?"
+    },
+    "rev:brave:body": {
+      "h": "d3e35f5ecd0b",
+      "en": "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side."
+    },
+    "rev:brave:result": {
+      "h": "d9b705a72b16",
+      "en": "Brave says you can install extensions from the Chrome Web Store. Try the ones you rely on before you move your whole setup."
+    },
+    "rev:brave:snag": {
+      "h": "2297df2ec097",
+      "en": "Brave won’t sync your passwords or tabs through your Google Account. It uses its own sync service."
+    },
+    "rev:brave:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:brave:tradeoff": {
+      "h": "91ff1df2b280",
+      "en": "**The biggest difference is what happens before you install an ad blocker.** Chrome filters out the most intrusive ads. Brave says Shields blocks third-party ads and trackers by default."
+    },
+    "rev:brave:takeaway": {
+      "h": "a095106f0021",
+      "en": "**Try Brave if you like Chrome’s layout and want fewer ads.** Keep Chrome installed while you check your sign-ins and the sites you use at work.\n\nStay with Chrome if your employer manages it or if you want your phone and computer to keep sharing tabs through Google.\n\nTry Zen if you want a separate space for each project and can use Firefox add-ons."
+    },
+    "rev:brave:feedback": {
+      "h": "2f465d2421f3",
+      "en": "This review compares Brave with Google Chrome. The Arc guide uses a different checklist."
+    },
+    "rev:brave:desc": {
+      "h": "c4864ca7decb",
+      "en": "Brave suits Chrome users who want built-in ad blocking and access to the Chrome Web Store. Keep Chrome if you rely on Google to sync your devices."
     },
     "rev:brave:v.intro": {
       "h": "bf7441191557",
       "en": "**Brave is worth trying if you want fewer ads and like the way Chrome works.** Before you make it your default, open a page on your computer and see if you can pick up where you left off on your phone. Signing in to Google alone won’t do it."
     },
     "rev:brave:v.good[0]": {
-      "h": "383dc2b79a25",
-      "en": "**Ad blocking is on from the start.** Shields blocks third-party ads and trackers without any setup."
+      "h": "1de928c44e5f",
+      "en": "**Ad blocking is on from the start.** Brave says Shields blocks third-party ads and trackers without any setup."
     },
     "rev:brave:v.good[1]": {
       "h": "efb7b182cb0e",
@@ -54,14 +94,6 @@
       "h": "c0305b399838",
       "en": "**Tab groups only go so far.** You get named tab groups, along the top or down the side. If you want a separate place for each project, look at Zen."
     },
-    "rev:brave:choice": {
-      "h": "e08cc72466cb",
-      "en": "A free, open-source browser that works like Chrome, with ad blocking"
-    },
-    "rev:brave:reason": {
-      "h": "28d579500d3f",
-      "en": "Brave blocks third-party ads from the start and takes Chrome extensions."
-    },
     "rev:brave:slides[0].alt": {
       "h": "77c9ffa1c576",
       "en": "A made-up Harbor picnic notes page in Brave. The page scrolls down past colored cards, pauses, then scrolls back to the top."
@@ -70,51 +102,23 @@
       "h": "77c9ffa1c576",
       "en": "A made-up Harbor picnic notes page in Brave. The page scrolls down past colored cards, pauses, then scrolls back to the top."
     },
-    "rev:brave:headline": {
-      "h": "7a46078a3a15",
-      "en": "What can I keep from Chrome?"
-    },
-    "rev:brave:body": {
-      "h": "d3e35f5ecd0b",
-      "en": "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side."
-    },
-    "rev:brave:result": {
-      "h": "d9b705a72b16",
-      "en": "Brave says you can install extensions from the Chrome Web Store. Try the ones you rely on before you move your whole setup."
-    },
-    "rev:brave:snag": {
-      "h": "2297df2ec097",
-      "en": "Brave won’t sync your passwords or tabs through your Google Account. It uses its own sync service."
-    },
-    "rev:brave:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:brave:tradeoff": {
-      "h": "1ac0cd87e221",
-      "en": "**The biggest difference is what happens before you install an ad blocker.** Chrome filters out the most intrusive ads. Shields blocks third-party ads and trackers by default."
-    },
-    "rev:brave:takeaway": {
-      "h": "0741099b928b",
-      "en": "**Try Brave if you like Chrome’s layout and want fewer ads.** Keep Chrome installed while you check your sign-ins and the sites you use at work.  Stay with Chrome if your employer manages it or if you want your phone and computer to keep sharing tabs through Google.  \n\nTry Zen if you want a separate space for each project and can use Firefox add-ons."
-    },
-    "rev:brave:feedback": {
-      "h": "2f465d2421f3",
-      "en": "This review compares Brave with Google Chrome. The Arc guide uses a different checklist."
-    },
     "rev:brave:perf": {
       "h": "0392e07bbe1e",
       "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
     },
     "rev:brave:method[0][0]": {
-      "h": "0d2d29699dbc",
-      "en": "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes. \n\nOur answers about importing bookmarks, syncing devices and blocking ads come from Brave. We didn’t verify playback with a Netflix account."
+      "h": "cf1ef947663f",
+      "en": "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes."
     },
     "rev:brave:method[1][0]": {
+      "h": "15e4a92ca173",
+      "en": "Our answers about importing bookmarks, syncing devices and blocking ads come from Brave. We didn’t verify playback with a Netflix account."
+    },
+    "rev:brave:method[2][0]": {
       "h": "36e091155fba",
       "en": "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome."
     },
-    "rev:brave:method[2][0]": {
+    "rev:brave:method[3][0]": {
       "h": "c6255beb4b62",
       "en": "Google Chrome is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way."
     },
@@ -125,6 +129,10 @@
     "rev:brave:cred[1].text": {
       "h": "2a3cf956b3d0",
       "en": "Brave’s Shields panel shows 0 blocked because this is our own test page."
+    },
+    "rev:brave:cred[2].text": {
+      "h": "bc6c3b1dbe24",
+      "en": "Brave (MPL-2.0) for the start page picture."
     },
     "rev:brave:compat.heading": {
       "h": "778f0f17cfb3",
@@ -147,8 +155,8 @@
       "en": "Your Google Account won’t carry your passwords and tabs into Brave, so plan for that before you switch."
     },
     "rev:brave:compat.table.caption": {
-      "h": "4c935c30d17a",
-      "en": "Based on Brave 1.101.67 and Google Chrome documentation; we didn’t try moving a Chrome profile."
+      "h": "fc2e13ed3652",
+      "en": "Based on Brave’s and Google Chrome’s documentation; we didn’t try moving a Chrome profile."
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -195,8 +203,8 @@
       "en": "Can I bring everything from Chrome?"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "f62a7c101105",
-      "en": "Not everything. Brave’s documentation covers importing bookmarks and installing extensions from the Chrome Web Store. \n\n**Your Google Account won’t keep the two browsers in sync**, though. To share tabs and passwords with your phone, install Brave there and link your devices with a private sync code."
+      "h": "cdb4b55ec010",
+      "en": "Not everything. Brave’s documentation covers importing bookmarks and installing extensions from the Chrome Web Store.\n\n**Your Google Account won’t keep the two browsers in sync**, though. To share tabs and passwords with your phone, install Brave there and link your devices with a private sync code."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
       "h": "68785a721717",
@@ -207,8 +215,8 @@
       "en": "Can it block ads without any setup?"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "24ab24cb1846",
-      "en": "**There’s nothing extra to install.** Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what it blocked on the page you’re reading. \n\nYou may still see ads on Brave’s own start page."
+      "h": "0d9c9887e2eb",
+      "en": "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what it blocked on the page you’re reading.\n\nYou may still see ads on Brave’s own start page."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
       "h": "24924880501c",
@@ -227,8 +235,8 @@
       "en": "Advanced options"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].t[0]": {
-      "h": "88d8b3b41d9a",
-      "en": "If a page stops working, turn Shields off for that site and try again. Advanced options let you change one thing at a time, such as scripts or third-party cookies. \n\nFor more control, Brave also offers its own copy of uBlock Origin, the blocker Chrome no longer runs."
+      "h": "e146c4c074d2",
+      "en": "If a page stops working, turn Shields off for that site and try again. Advanced options let you change one thing at a time, such as scripts or third-party cookies.\n\nFor more control, Brave also offers its own copy of uBlock Origin, the blocker Chrome no longer runs."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
       "h": "4fd522c2f398",
@@ -261,6 +269,14 @@
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[2].t[0]": {
       "h": "45fe48114449",
       "en": "**The browser itself can still show ads.** One person left Brave over ads on the start page."
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
+      "h": "be21f54dcef8",
+      "en": "Brave’s start page with a plain background and a search box. Stats below show 0 trackers and ads blocked, and a Rewards panel offers rewards that stay off until you start them"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
+      "h": "d0b3b9edd263",
+      "en": "Start page"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.heading": {
       "h": "a54e54b30dc7",
@@ -315,8 +331,8 @@
       "en": "Which ads does Brave block?"
     },
     "rev:brave:qa[2][1]": {
-      "h": "2e78c8c32aab",
-      "en": "Shields blocks third-party ads and trackers by default. Not every ad disappears: one user left Brave over ads on its start page."
+      "h": "ef7c4b4570e8",
+      "en": "Brave says Shields blocks third-party ads and trackers by default. Not every ad disappears: one user left Brave over ads on its start page."
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -419,8 +435,8 @@
       "en": "Brave links devices with a private code."
     },
     "rev:brave:note:ads-blocked-from-the-start": {
-      "h": "200e22f4ef7d",
-      "en": "Chrome blocks only very intrusive ads. Brave blocks third-party ads."
+      "h": "0330b1e7ba22",
+      "en": "Chrome blocks only very intrusive ads. Brave says Shields blocks third-party ads."
     },
     "rev:brave:note:the-original-ublock-origin": {
       "h": "2d07649b41e2",
@@ -463,12 +479,12 @@
       "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
     },
     "orig:google-chrome:perf.scope": {
-      "h": "7e2b39bc003a",
-      "en": "Three jobs, three rounds each on one rented Mac mini."
+      "h": "57778abae4c2",
+      "en": "Three jobs, three rounds each on one Mac mini."
     },
     "orig:google-chrome:perf.method": {
-      "h": "1accdc762480",
-      "en": "December 23, 2026 · We ran these tests on a rented Mac, not on one of our own: a Mac mini with M4, 16 GB and macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 and Zen 1.27.1b opened our own test pages, stored on that Mac, in new signed-out profiles. Each browser used one normal tab. Zen’s window was smaller than the other two, but the part we tested was the same size and fully visible in all three. Right before and after each job, we checked that nothing covered the part of the window we measured. Zen turns on a developer mode by itself for pages stored on the Mac. We turned it off for our test page. A macOS notice was probably on screen while we tested. It was outside all three browser windows. We repeated one round because a software updater was running. We checked all three browsers for running updaters the same way. For Chrome and Brave, we also checked whether the updater’s own log changed. We didn’t have that second check for Zen. We timed these browsers twice. We only use the second run, because in the first one Zen opened the pages in small windows and a tip covered part of the page."
+      "h": "1bd078dc1e7d",
+      "en": "December 23, 2026 · We ran these tests on a Mac mini with M4, 16 GB and macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 and Zen 1.27.1b opened our own test pages, stored on that Mac, in new signed-out profiles. Each browser used one normal tab. Zen’s window was smaller than the other two, but the part we tested was the same size and fully visible in all three. Right before and after each job, we checked that nothing covered the part of the window we measured. Zen turns on a developer mode by itself for pages stored on the Mac. We turned it off for our test page. A macOS notice was probably on screen while we tested. It was outside all three browser windows. We repeated one round because a software updater was running. We checked all three browsers for running updaters the same way. For Chrome and Brave, we also checked whether the updater’s own log changed. We didn’t have that second check for Zen. We timed these browsers twice. We only use the second run, because in the first one Zen opened the pages in small windows and a tip covered part of the page."
     },
     "orig:google-chrome:perf.limits": {
       "h": "c100211f37ed",

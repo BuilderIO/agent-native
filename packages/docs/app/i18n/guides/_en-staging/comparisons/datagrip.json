@@ -3,12 +3,12 @@
   "id": "datagrip",
   "units": {
     "alt:datagrip:lead": {
-      "h": "a9c094fa8478",
-      "en": "**DataGrip** is free for non-commercial use, but a subscription adds up if you only need it for the occasional query at work. Could **DBeaver Community** or **DbGate Community** take its place when you need to change a table or untangle a query?"
+      "h": "08289ab5f89d",
+      "en": "**DBeaver Community and DbGate Community let you query databases at work for free.** DataGrip needs a subscription for paid work, but it can show which queries a rename affects and write a script to bring two schemas into line."
     },
     "alt:datagrip:overview": {
-      "h": "f8c7ee618871",
-      "en": "**Both alternatives are free to use at paid work.** DBeaver covers the most kinds of database, and you can check the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes the matching join from your table links. DataGrip itself needs a subscription for paid work, and its edge is around schema change: it lists the queries a rename touches and writes the script that brings two schemas into line."
+      "h": "402a820c396f",
+      "en": "DBeaver covers the widest range of databases and shows the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes a join from the links between tables."
     },
     "alt:datagrip:orig.intro": {
       "h": "172a34f1b3ce",

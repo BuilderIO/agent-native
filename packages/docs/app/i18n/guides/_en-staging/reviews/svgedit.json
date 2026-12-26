@@ -6,13 +6,57 @@
       "h": "75f2f75ddeea",
       "en": "SVG-Edit review: A quick, free fix for SVG files in 2027"
     },
-    "rev:svgedit:desc": {
-      "h": "48099a51f9c7",
-      "en": "SVG-Edit is a small, free SVG editor in your browser for quick repairs to an icon or logo. New artwork, .ai files and print are where bigger editors differ."
-    },
     "rev:svgedit:edition": {
       "h": "cf5a3925a492",
       "en": "Tested December 2026 · SVG-Edit 7.5.0"
+    },
+    "rev:svgedit:intro": {
+      "h": "b8f28bd4d923",
+      "en": "If you use Illustrator to fix the occasional website icon, you’ll recognize the selection tools and color palette. SVG-Edit also lets you edit the markup a developer will use."
+    },
+    "rev:svgedit:choice": {
+      "h": "66997c5ce0c7",
+      "en": "A small, free SVG editor that runs in your browser"
+    },
+    "rev:svgedit:reason": {
+      "h": "ea71dd3c9855",
+      "en": "Open an icon in your browser and put a wrong color right. There’s nothing to install and no account to make."
+    },
+    "rev:svgedit:headline": {
+      "h": "8ff587759236",
+      "en": "How does SVG-Edit feel next to Illustrator?"
+    },
+    "rev:svgedit:body": {
+      "h": "019a9fa7f4bc",
+      "en": "**The color strip makes a quick change easy.** The settings follow the selected shape, though some of the icons take getting used to."
+    },
+    "rev:svgedit:result": {
+      "h": "8e958769a046",
+      "en": "Select a shape and pick a new color, and the rest of the icon stays as it was."
+    },
+    "rev:svgedit:snag": {
+      "h": "1c38ad26bc5f",
+      "en": "SVG-Edit can’t open .ai files. Ask for an SVG copy if someone sends you an Illustrator drawing."
+    },
+    "rev:svgedit:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:svgedit:tradeoff": {
+      "h": "df37185d8d1c",
+      "en": "SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator."
+    },
+    "rev:svgedit:takeaway": {
+      "h": "001d44433fc4",
+      "en": "**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it. Pick VectorCraft for new artwork you'll keep working on, and stay with Illustrator for client files and print."
+    },
+    "rev:svgedit:feedback": {
+      "h": "be12ddf9acb9",
+      "en": "Most of the opinions we found on SVG-Edit are about older versions. People call it handy for the occasional drawing. Some find it awkward to use, and one missed tools for combining shapes."
+    },
+    "rev:svgedit:desc": {
+      "h": "48099a51f9c7",
+      "en": "SVG-Edit is a small, free SVG editor in your browser for quick repairs to an icon or logo. New artwork, .ai files and print are where bigger editors differ."
     },
     "rev:svgedit:v.intro": {
       "h": "a8745ea22528",
@@ -38,14 +82,6 @@
       "h": "eb9ec9bea851",
       "en": "**Nobody knows who’ll look after it next.** The maintainer said in December 2026 that they’re stepping down and would like someone to take over. That doesn’t matter much for a quick fix. It does if you’re building it into your own website or business."
     },
-    "rev:svgedit:choice": {
-      "h": "66997c5ce0c7",
-      "en": "A small, free SVG editor that runs in your browser"
-    },
-    "rev:svgedit:reason": {
-      "h": "ea71dd3c9855",
-      "en": "Open an icon in your browser and put a wrong color right. There’s nothing to install and no account to make."
-    },
     "rev:svgedit:win.alt": {
       "h": "52351815a487",
       "en": "A poster of a sailboat at sunset in SVG-Edit"
@@ -61,38 +97,6 @@
     "rev:svgedit:slides[1].clip.alt": {
       "h": "15e8e93dc7b7",
       "en": "A made-up campsite drawing in SVG-Edit 7.5.0. The large green tent is selected and moves right, toward the lake, then back to its place."
-    },
-    "rev:svgedit:headline": {
-      "h": "8ff587759236",
-      "en": "How does SVG-Edit feel next to Illustrator?"
-    },
-    "rev:svgedit:body": {
-      "h": "9db112eba0f3",
-      "en": "**Recoloring an icon is straightforward.** The settings follow the selected shape, with a strip of colors along the bottom. Some buttons are hard to decipher until you try them."
-    },
-    "rev:svgedit:result": {
-      "h": "8e958769a046",
-      "en": "Select a shape and pick a new color, and the rest of the icon stays as it was."
-    },
-    "rev:svgedit:snag": {
-      "h": "1c38ad26bc5f",
-      "en": "SVG-Edit can’t open .ai files. Ask for an SVG copy if someone sends you an Illustrator drawing."
-    },
-    "rev:svgedit:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:svgedit:tradeoff": {
-      "h": "df37185d8d1c",
-      "en": "SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator."
-    },
-    "rev:svgedit:takeaway": {
-      "h": "001d44433fc4",
-      "en": "**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it. Pick VectorCraft for new artwork you'll keep working on, and stay with Illustrator for client files and print."
-    },
-    "rev:svgedit:feedback": {
-      "h": "be12ddf9acb9",
-      "en": "Most of the opinions we found on SVG-Edit are about older versions. People call it handy for the occasional drawing. Some find it awkward to use, and one missed tools for combining shapes."
     },
     "rev:svgedit:perf": {
       "h": "611cc2a25e85",
@@ -171,8 +175,8 @@
       "en": "Can SVG-Edit recolor an icon?"
     },
     "rev:svgedit:story:recolor-icon.body": {
-      "h": "3d63a0847d9f",
-      "en": "**Yes, and it’s the best reason to use it.** Click a part, then click a color along the bottom. For one icon, that’s quicker than installing Illustrator or learning VectorCraft. Use Open for your file, not Import."
+      "h": "9cb9b05df034",
+      "en": "**Yes, and it’s a good choice for one quick color change.** Open the SVG directly rather than importing it, then select the shape and pick a color from the strip."
     },
     "rev:svgedit:story:recolor-icon.img[0].alt": {
       "h": "1d9b62f3b503",
@@ -183,8 +187,8 @@
       "en": "Can you edit the SVG code in SVG-Edit?"
     },
     "rev:svgedit:story:edit-code.body": {
-      "h": "74d560dc575b",
-      "en": "**Yes, and it’s handy when a brand color has to be exact.** Paste in the color code and choose Apply Changes to see it. You’ll need to recognize the right line in the code, so pick from the color strip if close is good enough. The view returns to 100% afterward, so use Fit to see the whole icon again."
+      "h": "017f9394280e",
+      "en": "**Yes, you can give a developer an SVG with the exact brand color.** Edit the fill value in the source and apply it to see the result.\n\nThe editor returns to 100% zoom afterwards. Use Fit to see the whole icon again."
     },
     "rev:svgedit:story:edit-code.img[0].alt": {
       "h": "e6e525c0309b",

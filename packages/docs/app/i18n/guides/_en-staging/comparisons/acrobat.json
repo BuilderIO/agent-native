@@ -3,8 +3,8 @@
   "id": "acrobat",
   "units": {
     "alt:acrobat:lead": {
-      "h": "5bf72019e618",
-      "en": "Acrobat Pro charges a subscription for tools like combining PDFs and blacking out names. **PdfCraft** and **ONLYOFFICE** offer both for free. Which one suits your PDFs, and what happens to the rest of the page when you remove a name?"
+      "h": "e03cd489c6ec",
+      "en": "**PdfCraft for Mac lets you rearrange pages by thumbnail, much like Acrobat Pro.** Both PdfCraft and ONLYOFFICE offer free redaction, but a name hidden on the page can survive elsewhere in a PDF."
     },
     "alt:acrobat:overview": {
       "h": "c7ea2925d30b",

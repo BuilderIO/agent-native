@@ -3,12 +3,12 @@
   "id": "miro",
   "units": {
     "alt:miro:lead": {
-      "h": "db8df30f3755",
-      "en": "How much of a Miro workshop can you run for free? **Excalidraw** lets everyone sketch on the same board, while **Mermaid Live Editor** turns the steps you agree on into a diagram."
+      "h": "e9f203806780",
+      "en": "**Excalidraw lets guests sketch together for free, while Mermaid Live Editor turns the steps you agree on into a diagram.** Keep Miro on Starter or above if you need a timer and voting on the board."
     },
     "alt:miro:overview": {
-      "h": "191170639b58",
-      "en": "The split is between running the workshop together and keeping its outcome editable. Excalidraw lists live collaboration in its free editor, so everyone sketches on the same board; a Mermaid Live Editor link gives each person a separate copy to change alone. Timer and voting, the parts that run the meeting itself, are Miro features from Starter up."
+      "h": "0641bbb4b7d9",
+      "en": "Excalidraw lists live collaboration in the free editor. A Mermaid Live Editor link gives each person a separate copy to change."
     },
     "alt:miro:orig.intro": {
       "h": "3e775cfb1aab",
@@ -367,8 +367,8 @@
       "en": "Keep the original in Miro while anything still needs to move; plan to rebuild the live board."
     },
     "alt:miro:compat.table.caption": {
-      "h": "e2d4992d06d9",
-      "en": "Opening only: we tested published .mmd flowcharts, the format Miro exports for Mermaid diagrams, in both apps. We didn’t export boards from Miro itself, because our test account could only join an existing Miro team, and we didn’t check the return trip. General Miro boards still have no moving-over tool."
+      "h": "952bad1e0ae2",
+      "en": "Opening only: we tested published .mmd flowcharts, the format Miro exports for Mermaid diagrams, in both apps. We didn’t export boards from Miro itself, and we didn’t check the return trip. General Miro boards still have no moving-over tool."
     },
     "alt:miro:compat.table.col[0]": {
       "h": "edbcf263ca62",
@@ -667,8 +667,8 @@
       "en": "Not tested"
     },
     "gr:alternatives/miro:Miro:Compatibility.s": {
-      "h": "9a81b4536024",
-      "en": "We haven’t tested this, because our test account could only join an existing Miro team."
+      "h": "2eb83ebf38e7",
+      "en": "We haven’t tested this. It needs a Miro account."
     },
     "gr:alternatives/miro:Miro:Compatibility.st": {
       "h": "51e3a01219f2",

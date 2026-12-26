@@ -3,12 +3,12 @@
   "id": "lightroom",
   "units": {
     "alt:lightroom:lead": {
-      "h": "2f4c2b85c416",
-      "en": "A Lightroom library holds years of ratings, albums and edits along with the photos. **How much of that work can you take with you if you switch to darktable or LightCraft for free?**"
+      "h": "16fecde18edb",
+      "en": "LightCraft puts the photo strip and editing sliders where a Lightroom user expects them. **Before switching, check what happens to your ratings, albums and edits.**"
     },
     "alt:lightroom:overview": {
-      "h": "0ebe828818fc",
-      "en": "On one computer, darktable has had years of steady work and gives you more control, while LightCraft looks and works more like Lightroom. Neither follows you to a phone or shares albums online the way Lightroom does. RawTherapee sits apart: a free RAW developer that opens folders without a library. Try one on a shoot you’ve already finished, and compare skin tones and bright skies with your finished photos before you move the rest."
+      "h": "479afb379438",
+      "en": "Darktable offers detailed controls, while RawTherapee opens folders without building a library. None of these editors follows you to your phone or shares albums online the way Lightroom does."
     },
     "alt:lightroom:orig.intro": {
       "h": "b56bbe0796ee",
@@ -17,6 +17,18 @@
     "alt:lightroom:orig.slides[0].alt": {
       "h": "86a8ed973d5f",
       "en": "A misty purple heath at sunrise in Lightroom with light and color sliders on the right"
+    },
+    "alt:lightroom:orig.slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "en": "indygnome"
+    },
+    "alt:lightroom:orig.slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "en": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "alt:lightroom:orig.slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "en": "ESA/NASA & Albert Zijlstra"
     },
     "alt:lightroom:orig.slides[1].alt": {
       "h": "727fb8fd4e74",
@@ -134,9 +146,33 @@
       "h": "a48c16d13627",
       "en": "The heath photo in darktable with a yellow overlay across the sky and a mask panel on the right"
     },
+    "alt:lightroom:app:darktable.slides[1].credit[0]": {
+      "h": "a27a4e22587f",
+      "en": "indygnome"
+    },
+    "alt:lightroom:app:darktable.slides[1].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "en": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "alt:lightroom:app:darktable.slides[1].credit[2]": {
+      "h": "8addad66a108",
+      "en": "ESA/NASA & Albert Zijlstra"
+    },
     "alt:lightroom:app:darktable.slides[2].alt": {
       "h": "475309da4d64",
       "en": "Seven photos in darktable’s grid with star ratings under each one"
+    },
+    "alt:lightroom:app:darktable.slides[2].credit[0]": {
+      "h": "a27a4e22587f",
+      "en": "indygnome"
+    },
+    "alt:lightroom:app:darktable.slides[2].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "en": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "alt:lightroom:app:darktable.slides[2].credit[2]": {
+      "h": "8addad66a108",
+      "en": "ESA/NASA & Albert Zijlstra"
     },
     "alt:lightroom:app:darktable.rev.intro": {
       "h": "b4cbd5b9401d",
@@ -239,12 +275,24 @@
       "en": "darktable’s manual on using multiple computers"
     },
     "alt:lightroom:app:lightcraft.intro": {
-      "h": "bb8fd6b3a13c",
-      "en": "LightCraft is a free photo editor and organizer. We’ve paused Get because large RAW exports crash the web edition. In version 0.23.0, all five individual photos up to 42 megapixels exported at full size, but all four from 45 to 60 megapixels crashed on export. Our edits survived. The Mac app opened our Canon RAW files."
+      "h": "7911defbd54e",
+      "en": "**We’ve paused Get because LightCraft’s web edition crashed on large RAW exports, though our edits survived.** The Mac app opened our Canon RAW files."
     },
     "alt:lightroom:app:lightcraft.slides[0].alt": {
       "h": "939bdff5231e",
       "en": "The same misty heath in LightCraft with light and color sliders on the right"
+    },
+    "alt:lightroom:app:lightcraft.slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "en": "indygnome"
+    },
+    "alt:lightroom:app:lightcraft.slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "en": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "alt:lightroom:app:lightcraft.slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "en": "ESA/NASA & Albert Zijlstra"
     },
     "alt:lightroom:app:lightcraft.slides[1].alt": {
       "h": "74cc23636793",
@@ -315,8 +363,8 @@
       "en": "Does LightCraft work with my camera?"
     },
     "alt:lightroom:app:lightcraft.rev.qa[0].a": {
-      "h": "0d52166ac91c",
-      "en": "**Try your camera’s RAW files before moving a shoot.** LightCraft for Mac opened our Canon files. In the web edition (0.23.0), five photos up to 42 megapixels exported individually, but all four from 45 to 60 megapixels crashed the app. Even at 42 megapixels, six of eight batches containing that photo crashed. LightCraft lists only preview support for Nikon High Efficiency files, uncompressed files from some Nikon models and compressed Olympus and OM System files."
+      "h": "137213383afd",
+      "en": "**Try your camera’s RAW files before moving a shoot.** LightCraft for Mac opened our Canon files.\n\nIn web version 0.23.0, all five photos up to 42 megapixels exported individually at full size, but each of the four from 45 to 60 megapixels crashed the app. Even at 42 megapixels, six of eight batches containing that photo crashed.\n\nLightCraft lists only preview support for Nikon High Efficiency files, uncompressed files from some Nikon models and compressed Olympus and OM System files."
     },
     "alt:lightroom:app:lightcraft.rev.qa[0].sources[0]": {
       "h": "5b00265a51e3",
@@ -711,24 +759,28 @@
       "en": "Hacker News, 2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "440e001a6a71",
-      "en": "darktable brightened 20 raw photos in about a second and a half, a second quicker than Lightroom Classic. Exporting them as full-size JPEGs took about 16 seconds in darktable and about eight in Lightroom Classic. RawTherapee was far behind in both, with about sixteen and a half seconds and a little over a minute. Lightroom Classic took about five and a half seconds to show the new photos. RawTherapee and darktable took half a second or less. RawTherapee only opens the folder, while darktable and Lightroom Classic add the photos to their library. For a big export, Lightroom Classic saves the most time."
+      "h": "73136df5aa10",
+      "en": "darktable brightened 20 raw photos in about a second and a half, a second quicker than Lightroom Classic. Exporting them as full-size JPEGs took about 16 seconds in darktable and about eight in Lightroom Classic. RawTherapee was far behind in both, with about sixteen and a half seconds and a little over a minute. Lightroom Classic took about five and a half seconds to show the new photos. RawTherapee and darktable took half a second or less. RawTherapee only opens the folder, while darktable and Lightroom Classic add the photos to their library. LightCraft showed the new photos in about 4.4 seconds, quicker than Lightroom Classic, and brightened them in about six, quicker than RawTherapee. It took about six and a half minutes to export all 20 as full-size JPEGs. For a big export, Lightroom Classic saves the most time."
     },
     "cmp:lightroom:trial.method": {
-      "h": "d97483c6bfcc",
-      "en": "We timed darktable 5.8.0 and Lightroom Classic 16.1 on Dec 25, 2026, and RawTherapee 5.13 on Dec 24, 2026, on three Mac minis of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2). In a standard speed check, the three Macs were within 4% of each other. Each app got the same 20 raw photos from Canon, Sony, Nikon and Fujifilm cameras, did every job five times, and the middle time counts. JPEGs were saved at quality 90 in sRGB. The clock stops when the picture has stopped changing or the last file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the pictures without seeing the times. Showing new photos runs until all 20 thumbnails are finished. RawTherapee only opens the folder. darktable and Lightroom Classic add the photos to their library. Lightroom Classic’s time starts when our timer hands it the folder, because it doesn’t open the folder by itself. That handover counts in its time. RawTherapee’s starts with a click on its folder, and darktable’s with “add to library...”. The handover took 0.05 seconds. Without it, Lightroom Classic’s score is 32.3, still a D. Brightening means pasting +1.00 onto all 20 photos, until every thumbnail shows its new version. darktable shows the brighter photos as 1.70, because it gives every raw photo 0.70 by itself. We emptied RawTherapee’s saved thumbnails before every round. Lightroom Classic and darktable started every round with an empty library. We turned off the tooltips in Lightroom Classic and darktable, which otherwise appear while the pointer rests on a button. We chose eight photos in a row in darktable instead of its usual five, so that all 20 were on screen. The apps’ JPEG quality scales differ, so quality 90 isn’t exactly the same setting in all three. If any of the Macs were 5% faster or slower, all letters would stay the same. The timer was set to stop if another app took over, but we didn’t record whether something briefly covered the window. Lightroom Classic’s import settings were checked in practice, not again in every round."
+      "h": "e6dcb463e38b",
+      "en": "We timed darktable 5.8.0 and Lightroom Classic 16.1 on Dec 25, 2026, and RawTherapee 5.13 on Dec 24, 2026, on three Mac minis of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2). We timed our own Agent-Native web build of LightCraft 0.23.0 (published in Agent-Native Desktop 0.2.2233), which includes our patch for the large-RAW export crash; LightCraft’s own release doesn’t include that fix, and Get on this page is still paused. We ran it in Google Chrome 159.0.8154.113 on Dec 26, 2026, on a fourth Mac mini of the same model. In a standard speed check across all four Macs, processor speed stayed within 0.6% (0.05% single-core, 0.59% multi-core) and disk writes within 8.0%, inside our limits of 5% for the processor and 25% for the disk. RawTherapee was timed with an earlier build of our timer, with the same rules. Each app got the same 20 raw photos from Canon, Sony, Nikon and Fujifilm cameras. The middle time counts. All four apps did every job five times. JPEGs were saved at quality 90 in sRGB. The clock stops when the picture has stopped changing or the last file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the pictures without seeing the times. Showing new photos runs until all 20 thumbnails are finished. RawTherapee only opens the folder. darktable and Lightroom Classic add the photos to their library. Lightroom Classic’s time starts when our timer hands it the folder, because it doesn’t open the folder by itself. That handover counts in its time. RawTherapee’s starts with a click on its folder, and darktable’s with “add to library...”. The handover took 0.05 seconds. Without it, Lightroom Classic’s score is 32.3, still a D. Brightening means pasting +1.00 onto all 20 photos, until every thumbnail shows its new version. darktable shows the brighter photos as 1.70, because it gives every raw photo 0.70 by itself. We emptied RawTherapee’s saved thumbnails before every round. Lightroom Classic and darktable started every round with an empty library. LightCraft ran in Google Chrome 159.0.8154.113 as its web edition, starting with an empty library in Square Grid sorted by file name. We applied +1.00 exposure to one photo and pasted it onto all 20. It exported full-size sRGB JPEGs at quality 90 with no sharpening. We turned off the tooltips in Lightroom Classic and darktable, which otherwise appear while the pointer rests on a button. We chose eight photos in a row in darktable instead of its usual five, so that all 20 were on screen. The apps’ JPEG quality scales differ, so quality 90 isn’t exactly the same setting in all four. If any of the Macs were 5% faster or slower, all letters would stay the same. The timer was set to stop if another app took over, but we didn’t record whether something briefly covered the window. Lightroom Classic’s import settings were checked in practice, not again in every round."
     },
     "cmp:lightroom:trial.urn": {
-      "h": "55317472a616",
-      "en": "This speed grade is for Lightroom Classic, which we timed beside darktable and RawTherapee. It counts toward Lightroom’s overall score. LightCraft wasn’t in that test."
+      "h": "9d9ca3d9a36d",
+      "en": "This speed grade is for Lightroom Classic, which we timed beside darktable and RawTherapee. It counts toward Lightroom’s overall score."
     },
     "cmp:lightroom:trial.gn[Lightroom Classic]": {
-      "h": "a3c791fab722",
-      "en": "darktable earned a C, and Lightroom Classic and RawTherapee a D. darktable was quickest at brightening the photos, and Lightroom Classic at exporting them. Lightroom Classic took much longer than the others to show a new folder, and RawTherapee took much longer to brighten and export the photos. We timed Lightroom Classic, the desktop app covered by the same Adobe plan. The newer Lightroom app wasn’t timed, because it opens the signed-in account’s own library. Lightroom Classic’s speed grade counts toward Lightroom’s overall score."
+      "h": "8fa580e62da1",
+      "en": "darktable earned a C, and Lightroom Classic, RawTherapee and LightCraft a D. darktable was quickest at brightening the photos, and Lightroom Classic at exporting them. Lightroom Classic took the longest to show a new folder, RawTherapee the longest to brighten the photos, and LightCraft by far the longest to export them. We timed Lightroom Classic, the desktop app covered by the same Adobe plan. The newer Lightroom app wasn’t timed, because it opens the signed-in account’s own library. Lightroom Classic’s speed grade counts toward Lightroom’s overall score."
     },
     "cmp:lightroom:trial.gn[darktable]": {
       "h": "070c95e42937",
       "en": "darktable brightened 20 raw photos quickest, but needed about twice as long as Lightroom Classic to export them."
+    },
+    "cmp:lightroom:trial.gn[LightCraft]": {
+      "h": "4cd65ec2768d",
+      "en": "LightCraft showed the new photos quicker than Lightroom Classic and brightened them quicker than RawTherapee, but exporting 20 full-size JPEGs in Google Chrome 159.0.8154.113 took about six and a half minutes. We timed our own Agent-Native web build of LightCraft 0.23.0 (published in Agent-Native Desktop 0.2.2233), which includes our patch for the large-RAW export crash; LightCraft’s own release doesn’t include that fix, and Get on this page is still paused."
     },
     "cmp:lightroom:qa[0][0]": {
       "h": "a6a781d50690",
@@ -817,14 +869,6 @@
     "gr:alternatives/lightroom:LightCraft:Compatibility.st": {
       "h": "51e3a01219f2",
       "en": "Not tested"
-    },
-    "gr:alternatives/lightroom:LightCraft:Performance.s": {
-      "h": "f6ed21f6ebfd",
-      "en": "In Chrome, LightCraft’s web edition (0.23.0) stopped while exporting a batch of 20 raw photos and again with 12. We couldn’t grade its speed."
-    },
-    "gr:alternatives/lightroom:LightCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "en": "Not graded"
     },
     "gr:alternatives/lightroom:darktable:Compatibility.s": {
       "h": "1735f9dae127",

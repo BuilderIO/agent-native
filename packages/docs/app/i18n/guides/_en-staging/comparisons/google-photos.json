@@ -3,12 +3,12 @@
   "id": "google-photos",
   "units": {
     "alt:google-photos:lead": {
-      "h": "b4082ac3d5b8",
-      "en": "**Google Photos is still the easiest way to keep a family’s pictures backed up and searchable.** **Ente Photos** and **Immich** offer the same kind of search with more control: Ente encrypts your library and can store it for you, and Immich keeps everything on a server you look after."
+      "h": "f934f7f59835",
+      "en": "The timeline, albums and face groups in Ente Photos and Immich will feel familiar if you use Google Photos. **The biggest choice is who looks after your originals.**"
     },
     "alt:google-photos:overview": {
-      "h": "9e48470bc3ff",
-      "en": "**Ente is the easier move, because it can host your library for you, with 10 GB free.** Immich always needs your own server and suits big libraries kept by someone comfortable looking after one."
+      "h": "c545618bd813",
+      "en": "Ente can host an encrypted library for you with 10 GB free. For the full version of Immich, you supply a server and keep it backed up."
     },
     "alt:google-photos:orig.intro": {
       "h": "08445a376195",
@@ -142,9 +142,33 @@
       "h": "fe8a84cb08c2",
       "en": "The photo library in Ente Photos in a web browser, with 18 photos of animals, landscapes, plants and nebulas sorted by date"
     },
+    "alt:google-photos:app:ente.slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "en": "indygnome"
+    },
+    "alt:google-photos:app:ente.slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "en": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "alt:google-photos:app:ente.slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "en": "ESA/NASA & Albert Zijlstra"
+    },
     "alt:google-photos:app:ente.slides[1].alt": {
       "h": "6b1fdbbb19ef",
       "en": "An open album in Ente Photos in a web browser, with five photos of a fox, an owl, an old bus and two nebulas"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[0]": {
+      "h": "a27a4e22587f",
+      "en": "indygnome"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "en": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[2]": {
+      "h": "8addad66a108",
+      "en": "ESA/NASA & Albert Zijlstra"
     },
     "alt:google-photos:app:ente.rev.intro": {
       "h": "4a2865827662",
@@ -231,8 +255,8 @@
       "en": "Ente Photos on Google Takeout metadata"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "aa4d0245ffb7",
-      "en": "A free photo library you run on your own server, with phone apps, face search and shared albums. This guide covers the full version from immich.app. The Agent-Native version runs on one Intel or AMD Linux computer with Docker. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. We haven’t tried phone backup or shared albums in the Agent-Native version."
+      "h": "201db297b245",
+      "en": "The full version from immich.app offers phone backup, face search and shared albums on your own server. The Agent-Native edition works on one Intel or AMD Linux computer with Docker and has no face groups, map or search by description."
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -343,8 +367,8 @@
       "en": "Does the Agent-Native version of Immich back up my phone?"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "e507d51cc7e3",
-      "en": "We haven’t tried phone backup in the Agent-Native version. It runs on one computer and isn’t set up to accept connections from your phone."
+      "h": "51bf5d4e3afb",
+      "en": "We haven’t tried phone backup or shared albums in the Agent-Native version. It runs on one computer and isn’t set up to accept connections from your phone."
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
       "h": "5d96070bf410",
@@ -675,12 +699,12 @@
       "en": "Not tested"
     },
     "gr:alternatives/google-photos:Immich:Performance.s": {
-      "h": "0ebb75d23793",
-      "en": "We haven’t timed these two because we don’t have the same photo library set up in both."
+      "h": "3be9593c9ae7",
+      "en": "In our trial, Immich reported all 520 photos uploaded, but all 17 visible thumbnails showed errors when we reloaded the album immediately. Reloading after Immich finished making the thumbnails worked. We couldn’t tell from the upload count when the album was ready."
     },
     "gr:alternatives/google-photos:Immich:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "f83d298e6751",
+      "en": "Not graded"
     },
     "gr:alternatives/google-photos:Ente Photos:Compatibility.s": {
       "h": "0ba97ad02c8c",
@@ -691,12 +715,12 @@
       "en": "Not tested"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
-      "h": "c5427337f2f6",
-      "en": "We haven’t timed Ente Photos, because we don’t have the same photo library set up in both apps."
+      "h": "c91d9ba60066",
+      "en": "We planned to compare Ente Photos with Immich, but we couldn’t tell when the album was ready in Immich. Without a fair finish for one of the three tasks, we didn’t time either app."
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "f83d298e6751",
+      "en": "Not graded"
     }
   }
 }

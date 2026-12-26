@@ -3,8 +3,8 @@
   "id": "excel",
   "units": {
     "alt:excel:lead": {
-      "h": "de7ccd55fbe8",
-      "en": "Excel is the spreadsheet everyone knows, and for most people the desktop app means another subscription. We compared it with **GridCraft**, **LibreOffice Calc**, **GenOffice Sheets** and **Univer Sheets** to find out which free one could take over the workbook you open every week."
+      "h": "d5802f5bb6cb",
+      "en": "**GridCraft feels closest to Excel, while LibreOffice Calc covers more of the features we checked.** If you send a workbook back to someone using Excel, will the formulas, charts and formatting survive?"
     },
     "alt:excel:overview": {
       "h": "904586be472f",

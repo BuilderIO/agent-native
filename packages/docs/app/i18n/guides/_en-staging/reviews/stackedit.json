@@ -6,49 +6,13 @@
       "h": "25fd8f39916d",
       "en": "StackEdit review: is it still a good free Typora alternative in 2027?"
     },
-    "rev:stackedit:desc": {
-      "h": "027ceffe2e52",
-      "en": "StackEdit is a free Markdown editor in your browser, with your text and finished page side by side. Long documents and pictures stored beside your writing are where Typora differs."
-    },
     "rev:stackedit:edition": {
-      "h": "977c3789bc2a",
-      "en": "Tested December 22 and 23, 2026 · StackEdit on the web, signed out on a Mac"
+      "h": "2d35eb034f06",
+      "en": "Tested December 2026 on the web, signed out"
     },
     "rev:stackedit:intro": {
-      "h": "d27f889d6778",
-      "en": "StackEdit is a free Markdown editor that runs in your browser. Unlike Typora, it shows the writing pane and the finished page side by side."
-    },
-    "rev:stackedit:v.intro": {
-      "h": "b2c3f6e1caa8",
-      "en": "**StackEdit suits a short post you can finish in a browser tab.** Keep the original of anything longer.\n\nTwo files we imported lost everything after character 250,000, and a saved copy won’t bring the missing ending back."
-    },
-    "rev:stackedit:v.good[0]": {
-      "h": "e3017edfc008",
-      "en": "**You see your text and the finished page side by side.** The preview keeps up as you type, and the two sides scroll together, so mistakes are easy to spot."
-    },
-    "rev:stackedit:v.good[1]": {
-      "h": "75db7dd2bf70",
-      "en": "**There’s nothing to install, and you can start without an account.** It’s free to write in and to save as Markdown or a web page. Saving a PDF or a Word document needs a Google sign-in and a sponsorship, from $5 for three months, while Typora costs $14.99 once."
-    },
-    "rev:stackedit:v.good[2]": {
-      "h": "c3d856f87c30",
-      "en": "**You can write equations beside your text.** StackEdit’s math extension turns LaTeX commands into formulas in the preview."
-    },
-    "rev:stackedit:v.bad[0]": {
-      "h": "6df04a5df360",
-      "en": "**Long files can lose their endings.** StackEdit’s code limits a document to 250,000 characters, and two of our files were cut off there. Check the last paragraph before you replace the original."
-    },
-    "rev:stackedit:v.bad[1]": {
-      "h": "9bb4c85a5a28",
-      "en": "**Diagrams, formulas and some links can come out wrong.** Compare each file with the original before you rely on the copy."
-    },
-    "rev:stackedit:v.bad[2]": {
-      "h": "b3a71d93719e",
-      "en": "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026. A user reported losing notes in 2025 and another reported doubled letters and missing spaces in 2026."
-    },
-    "rev:stackedit:v.bad[3]": {
-      "h": "be2139443bd4",
-      "en": "**Check that your backup works.** People have reported Google blocking access to Drive. Try syncing a short note you can afford to lose and check that you can open the copy."
+      "h": "4486d88c3dad",
+      "en": "StackEdit is a free Markdown editor in your browser, for short pieces you can finish in one tab. You write on the left while the finished page builds beside it, so mistakes are easy to spot."
     },
     "rev:stackedit:choice": {
       "h": "7568466eeccd",
@@ -63,8 +27,8 @@
       "en": "How does StackEdit feel next to Typora?"
     },
     "rev:stackedit:body": {
-      "h": "fb1490384dac",
-      "en": "Typora’s guide shows how formatting replaces Markdown symbols as you type on a single page. StackEdit gives you two panes instead.\n\n**StackEdit makes mistakes easier to spot, because what you typed stays visible beside the finished page.** The two scroll together.\n\nIf symbols distract you, Typora is calmer."
+      "h": "637e0323bc72",
+      "en": "Typora’s guide shows how formatting replaces Markdown symbols as you type on a single page. **StackEdit gives you two panes instead.**\n\n**StackEdit makes mistakes easier to spot, because what you typed stays visible beside the finished page.** The two scroll together.\n\nIf symbols distract you, Typora is calmer."
     },
     "rev:stackedit:result": {
       "h": "7c8b963a05e9",
@@ -79,12 +43,48 @@
       "en": "Features"
     },
     "rev:stackedit:tradeoff": {
-      "h": "bdb0a3d8c2cf",
-      "en": "**For a table you’ll edit often, Typora is easier.** Its guide shows how to edit cells directly. StackEdit can insert an empty table, but you type between the vertical bars to fill it in."
+      "h": "823d0751c268",
+      "en": "**For a table you’ll edit often, Typora is easier.** Its guide shows how to edit cells directly.\n\nStackEdit can insert an empty table, but you type between the vertical bars to fill it in."
     },
     "rev:stackedit:takeaway": {
       "h": "e3b920b06e9e",
       "en": "**Choose StackEdit for short pieces you’ll save elsewhere**, such as a README, a blog post or a page of math. Stay with Typora if you keep pictures beside your files or work on long manuscripts."
+    },
+    "rev:stackedit:desc": {
+      "h": "027ceffe2e52",
+      "en": "StackEdit is a free Markdown editor in your browser, with your text and finished page side by side. Long documents and pictures stored beside your writing are where Typora differs."
+    },
+    "rev:stackedit:v.intro": {
+      "h": "4fb29b574e7a",
+      "en": "**StackEdit suits a short post you can finish in a browser tab.** Keep the original of anything longer.\n\nFiles past about 250,000 characters can lose their ending, and a saved copy won’t bring the missing text back."
+    },
+    "rev:stackedit:v.good[0]": {
+      "h": "e3017edfc008",
+      "en": "**You see your text and the finished page side by side.** The preview keeps up as you type, and the two sides scroll together, so mistakes are easy to spot."
+    },
+    "rev:stackedit:v.good[1]": {
+      "h": "23e5dcf5ea30",
+      "en": "**There’s nothing to install, and you can start without an account.** Writing and saving Markdown or a web page are free; saving PDF or Word needs a Google sign-in and a sponsorship from $5 for three months, while Typora costs $14.99 once."
+    },
+    "rev:stackedit:v.good[2]": {
+      "h": "c3d856f87c30",
+      "en": "**You can write equations beside your text.** StackEdit’s math extension turns LaTeX commands into formulas in the preview."
+    },
+    "rev:stackedit:v.bad[0]": {
+      "h": "0d472d8cc425",
+      "en": "**Long files can lose their endings.** Documents are limited to 250,000 characters, so check the last paragraph before you replace the original."
+    },
+    "rev:stackedit:v.bad[1]": {
+      "h": "9bb4c85a5a28",
+      "en": "**Diagrams, formulas and some links can come out wrong.** Compare each file with the original before you rely on the copy."
+    },
+    "rev:stackedit:v.bad[2]": {
+      "h": "5b57120b5dca",
+      "en": "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026, and users reported lost notes in 2025 and doubled letters with missing spaces in 2026."
+    },
+    "rev:stackedit:v.bad[3]": {
+      "h": "be2139443bd4",
+      "en": "**Check that your backup works.** People have reported Google blocking access to Drive. Try syncing a short note you can afford to lose and check that you can open the copy."
     },
     "rev:stackedit:method[0][0]": {
       "h": "d6a7c1732d9c",
@@ -123,16 +123,16 @@
       "en": "11 of 20 passed"
     },
     "rev:stackedit:compat.table.row[0].c[1]": {
-      "h": "d13607a1dc03",
-      "en": "Each file was edited once, exported as Markdown, and reopened; a pass also required the copy to look at least as good in Typora as the original. This check used 20 files; the Typora, MarkText and Zettlr counts cover 18 of them."
+      "h": "dc4c77a184ed",
+      "en": "A pass needed the same edit to survive export and reopening, and the saved copy to look at least as good in Typora as the original."
     },
     "rev:stackedit:compat.table.row[1].c[0]": {
       "h": "50848386a3ec",
       "en": "Cut at 250,000 characters"
     },
     "rev:stackedit:compat.table.row[1].c[1]": {
-      "h": "f32bd83e32d6",
-      "en": "Two long files kept only the first 250,000 characters when signed out (December 22, 2026, default settings). Check the end before replacing the original."
+      "h": "281ce843e3de",
+      "en": "Long files keep only the first 250,000 characters when signed out. Check the end before replacing the original."
     },
     "rev:stackedit:compat.table.row[2].c[0]": {
       "h": "3a574e3ebd11",
@@ -163,8 +163,12 @@
       "en": "Can you see the finished page while you write?"
     },
     "rev:stackedit:story:preview-while-you-write.b[0].t[0]": {
-      "h": "41824043aa86",
-      "en": "**Yes, and the two sides scroll together.** You type Markdown on the left while the finished page updates on the right. **Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it."
+      "h": "6be08438c2e0",
+      "en": "**Yes, and the two sides scroll together.** You type Markdown on the left while the finished page updates on the right."
+    },
+    "rev:stackedit:story:preview-while-you-write.b[1].t[0]": {
+      "h": "2f527b69d946",
+      "en": "**Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it."
     },
     "rev:stackedit:story:preview-while-you-write.clip.alt": {
       "h": "5e4505cae4b4",
@@ -175,32 +179,56 @@
       "en": "Is StackEdit good for pages with pictures and diagrams?"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "6bc0084dcb62",
-      "en": "**Not if they matter to the finished page.** StackEdit imports one Markdown file at a time, without the pictures stored beside it. Mermaid diagrams can show up as code, as all four did in one of our files. Check the reading view before you share a page. If you keep pictures next to your writing, Typora suits you better."
+      "h": "bad9ea488712",
+      "en": "**Not if they matter to the finished page.** StackEdit imports one Markdown file at a time, without the pictures stored beside it."
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
+      "h": "c22901bdf550",
+      "en": "Mermaid diagrams can show up as code, as all four did in one of our files. Check the reading view before you share a page."
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
+      "h": "9d1bf655ef67",
+      "en": "If you keep pictures next to your writing, Typora suits you better."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "en": "Can StackEdit show math equations?"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "35d215123c56",
-      "en": "**Yes, but check the result before sharing a page of math.** StackEdit’s math extension turns LaTeX commands into formulas beside your text. In one file, an error message appeared where a formula belonged. One user also reported that a shortcut defined in one equation didn’t work in the next."
+      "h": "7c4f331bdc81",
+      "en": "**Yes, but check the result before sharing a page of math.** StackEdit’s math extension turns LaTeX commands into formulas beside your text."
+    },
+    "rev:stackedit:story:math-in-stackedit.b[1].t[0]": {
+      "h": "e44fb01c4e81",
+      "en": "In one file, an error message appeared where a formula belonged. One user also reported that a shortcut defined in one equation didn’t work in the next."
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
       "en": "Does StackEdit sync with Google Drive or Dropbox?"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "be66691e5193",
-      "en": "**StackEdit lists both, but check the first copy before relying on sync.** Its welcome page says to choose “Save on” for each document. The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported that Google blocked Drive access. Open a short note from the destination before moving more work."
+      "h": "fee31b75371c",
+      "en": "**StackEdit lists both, but check the first copy before relying on sync.** Its welcome page says to choose “Save on” for each document."
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
+      "h": "61763e565067",
+      "en": "The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported that Google blocked Drive access."
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
+      "h": "52506e6a9380",
+      "en": "Open a short note from the destination before moving more work."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
       "en": "Will my notes be safe in StackEdit?"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
-      "h": "5ce32336cf15",
-      "en": "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters, exactly where two of our exported files ended. Check the last paragraph against the original before replacing it.\n\nStackEdit keeps notes in the browser where you wrote them. Save a Markdown copy elsewhere before you clear browser data or switch computers."
+      "h": "e5aea2d5f32a",
+      "en": "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters."
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
+      "h": "4894da359e8b",
+      "en": "Check the last paragraph against the original before replacing it.\n\nStackEdit keeps notes in the browser where you wrote them. Save a Markdown copy elsewhere before you clear browser data or switch computers."
     },
     "rev:stackedit:qa[0][0]": {
       "h": "2fe508e79a04",

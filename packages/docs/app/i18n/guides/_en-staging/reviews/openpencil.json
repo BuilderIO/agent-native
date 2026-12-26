@@ -6,10 +6,6 @@
       "h": "c9403486a40c",
       "en": "OpenPencil review 2027: Can it replace Figma?"
     },
-    "rev:openpencil:desc": {
-      "h": "c17bf64a2726",
-      "en": "OpenPencil opens and saves local Figma (.fig) files for free across Mac, Windows, Linux and the browser, without clickable multi-screen prototypes, Figma plugins or shared team libraries."
-    },
     "rev:openpencil:edition": {
       "h": "c4815e2d0f82",
       "en": "December 2026 · File checks in OpenPencil 0.18.0’s desktop app. Get installs a web edition inside Agent-Native."
@@ -18,38 +14,6 @@
       "h": "8b033493b835",
       "en": "If you use Figma, you’ll recognize the layers on the left and the settings for your selection on the right. You can edit a local .fig file without an account, but check the result in Figma before sending it back."
     },
-    "rev:openpencil:v.intro": {
-      "h": "bf24575fffbc",
-      "en": "OpenPencil is a free design app for Mac, Windows, Linux and the browser. **It’s handy when people send you designs to check, tweak or export.** You’ll feel its limits when you present a flow or build a design system."
-    },
-    "rev:openpencil:v.good[0]": {
-      "h": "2e74626fb2d1",
-      "en": "**There’s no conversion step.** OpenPencil works directly in Figma’s format. Use Save As to keep your changes separate from the original."
-    },
-    "rev:openpencil:v.good[1]": {
-      "h": "3962e0080901",
-      "en": "**You can work offline.** Local designs can be edited without signing in."
-    },
-    "rev:openpencil:v.good[2]": {
-      "h": "94a7ca1bbdb9",
-      "en": "**AI is optional.** OpenPencil’s guide says you can use your own paid AI key or, in the desktop app, a ChatGPT plan. We haven’t tried either, and you can leave AI chat off."
-    },
-    "rev:openpencil:v.bad[0]": {
-      "h": "eefa05c197f1",
-      "en": "**Clients can’t click through multi-screen flows.** Screen-to-screen prototype links aren’t supported yet. Single components like menus or switches can respond in preview and slides can present, but neither replaces a clickable prototype like Figma or FigCraft."
-    },
-    "rev:openpencil:v.bad[1]": {
-      "h": "ed1b2b55ca51",
-      "en": "**Check the design in Figma before signing off.** All 11 files we could judge looked different in OpenPencil, though 19 of 20 returned copies matched in Figma apart from our edit."
-    },
-    "rev:openpencil:v.bad[2]": {
-      "h": "4f602d07b041",
-      "en": "**Pictures can go missing.** In one design, OpenPencil drew two pictures as gray boxes and left out the Figma logo. In another file, it showed five bicycle riders as black silhouettes, while FigCraft showed their colored shirts."
-    },
-    "rev:openpencil:v.bad[3]": {
-      "h": "f528596f722c",
-      "en": "**Building a design system takes extra work.** You can’t search and replace text across a design or create new text and color styles. Shared Figma libraries don’t connect either."
-    },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
       "en": "A free, open-source Figma alternative for reviewing and editing Figma files"
@@ -57,18 +21,6 @@
     "rev:openpencil:reason": {
       "h": "345214d188ce",
       "en": "OpenPencil is handy for editing a copy of a Figma file. Keep Figma for clickable prototypes and shared team libraries."
-    },
-    "rev:openpencil:slides[0].alt": {
-      "h": "0bf34024dfb1",
-      "en": "A made-up Weekend ferry card in OpenPencil. Selecting the orange Boarding badge and clicking the plus beside Fill adds a gray fill that covers the orange. Undo in the Edit menu brings the orange back."
-    },
-    "rev:openpencil:slides[0].clip.alt": {
-      "h": "0bf34024dfb1",
-      "en": "A made-up Weekend ferry card in OpenPencil. Selecting the orange Boarding badge and clicking the plus beside Fill adds a gray fill that covers the orange. Undo in the Edit menu brings the orange back."
-    },
-    "rev:openpencil:slides[1].alt": {
-      "h": "465b3d864ef8",
-      "en": "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right."
     },
     "rev:openpencil:headline": {
       "h": "c0a022bbf5d6",
@@ -102,9 +54,57 @@
       "h": "8d80afced0d4",
       "en": "One person uses OpenPencil in place of Figma. Another found it slow for sketching."
     },
+    "rev:openpencil:desc": {
+      "h": "c17bf64a2726",
+      "en": "OpenPencil opens and saves local Figma (.fig) files for free across Mac, Windows, Linux and the browser, without clickable multi-screen prototypes, Figma plugins or shared team libraries."
+    },
+    "rev:openpencil:v.intro": {
+      "h": "bf24575fffbc",
+      "en": "OpenPencil is a free design app for Mac, Windows, Linux and the browser. **It’s handy when people send you designs to check, tweak or export.** You’ll feel its limits when you present a flow or build a design system."
+    },
+    "rev:openpencil:v.good[0]": {
+      "h": "2e74626fb2d1",
+      "en": "**There’s no conversion step.** OpenPencil works directly in Figma’s format. Use Save As to keep your changes separate from the original."
+    },
+    "rev:openpencil:v.good[1]": {
+      "h": "3962e0080901",
+      "en": "**You can work offline.** Local designs can be edited without signing in."
+    },
+    "rev:openpencil:v.good[2]": {
+      "h": "94a7ca1bbdb9",
+      "en": "**AI is optional.** OpenPencil’s guide says you can use your own paid AI key or, in the desktop app, a ChatGPT plan. We haven’t tried either, and you can leave AI chat off."
+    },
+    "rev:openpencil:v.bad[0]": {
+      "h": "eefa05c197f1",
+      "en": "**Clients can’t click through multi-screen flows.** Screen-to-screen prototype links aren’t supported yet. Single components like menus or switches can respond in preview and slides can present, but neither replaces a clickable prototype like Figma or FigCraft."
+    },
+    "rev:openpencil:v.bad[1]": {
+      "h": "ed1b2b55ca51",
+      "en": "**Check the design in Figma before signing off.** All 11 files we could judge looked different in OpenPencil, though 19 of 20 returned copies matched in Figma apart from our edit."
+    },
+    "rev:openpencil:v.bad[2]": {
+      "h": "4f602d07b041",
+      "en": "**Pictures can go missing.** In one design, OpenPencil drew two pictures as gray boxes and left out the Figma logo. In another file, it showed five bicycle riders as black silhouettes, while FigCraft showed their colored shirts."
+    },
+    "rev:openpencil:v.bad[3]": {
+      "h": "f528596f722c",
+      "en": "**Building a design system takes extra work.** You can’t search and replace text across a design or create new text and color styles. Shared Figma libraries don’t connect either."
+    },
+    "rev:openpencil:slides[0].alt": {
+      "h": "0bf34024dfb1",
+      "en": "A made-up Weekend ferry card in OpenPencil. Selecting the orange Boarding badge and clicking the plus beside Fill adds a gray fill that covers the orange. Undo in the Edit menu brings the orange back."
+    },
+    "rev:openpencil:slides[0].clip.alt": {
+      "h": "0bf34024dfb1",
+      "en": "A made-up Weekend ferry card in OpenPencil. Selecting the orange Boarding badge and clicking the plus beside Fill adds a gray fill that covers the orange. Undo in the Edit menu brings the orange back."
+    },
+    "rev:openpencil:slides[1].alt": {
+      "h": "128fbccdb97e",
+      "en": "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. The optional Export sets mod adds the PNG 1×, 2×, 3× and SVG button on the right."
+    },
     "rev:openpencil:perf": {
-      "h": "7b69ff45fc48",
-      "en": "FigCraft opened our large design in about 1.5 seconds, OpenPencil needed about 12.6. Copying everything on the page took FigCraft 0.6 seconds and OpenPencil 4.5, and exporting one frame as a large PNG 1.2 against 2 seconds. You’ll notice it most when you open big files. This was one design with 9,704 layers, so a small file may feel much closer. FigCraft ran in the browser from a copy on a rented Mac, so its times don’t include loading the web app. Figma and Agent-Native Design weren’t in this test."
+      "h": "0a64fb53a228",
+      "en": "If you switch between large files all day, FigCraft saves the most time when you open them. Our design opened in about 1.5 seconds in FigCraft and 12.6 in OpenPencil.\n\nFigCraft also copied the page faster, but the gap was smaller for a PNG export. Figma and Agent-Native Design weren’t in this test."
     },
     "rev:openpencil:method[0][0]": {
       "h": "30bef1721906",
@@ -555,16 +555,16 @@
       "en": "for teams that want an open-source design server and prototypes"
     },
     "orig:figma:perf.summary": {
-      "h": "7b69ff45fc48",
-      "en": "FigCraft opened our large design in about 1.5 seconds, OpenPencil needed about 12.6. Copying everything on the page took FigCraft 0.6 seconds and OpenPencil 4.5, and exporting one frame as a large PNG 1.2 against 2 seconds. You’ll notice it most when you open big files. This was one design with 9,704 layers, so a small file may feel much closer. FigCraft ran in the browser from a copy on a rented Mac, so its times don’t include loading the web app. Figma and Agent-Native Design weren’t in this test."
+      "h": "0a64fb53a228",
+      "en": "If you switch between large files all day, FigCraft saves the most time when you open them. Our design opened in about 1.5 seconds in FigCraft and 12.6 in OpenPencil.\n\nFigCraft also copied the page faster, but the gap was smaller for a PNG export. Figma and Agent-Native Design weren’t in this test."
     },
     "orig:figma:perf.scope": {
       "h": "4caf44f3fb55",
       "en": "Median times for three jobs on one design · December 25, 2026"
     },
     "orig:figma:perf.method": {
-      "h": "8deb3152cb41",
-      "en": "We timed OpenPencil 0.18.0 (its Mac app) and FigCraft 0.20.0 (in Chrome 159) on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2), without an internet connection. Both opened the same public design with 9,704 layers and 36 pictures. Each app did every job three times. OpenPencil’s times for opening were far apart, so both apps opened the design twice more. The middle time counts. Each app gets a tenth of a second per job without a deduction."
+      "h": "c44c71bc7fdc",
+      "en": "We timed OpenPencil 0.18.0 (its Mac app) and FigCraft 0.20.0 (in Chrome 159) on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2), without an internet connection. This was one design with 9,704 layers and 36 pictures, so small files may feel closer. FigCraft ran from a local copy, so its times don’t include loading the web app. Each app did every job three times. OpenPencil’s times for opening were far apart, so both apps opened the design twice more. The middle time counts. Each app gets a tenth of a second per job without a deduction."
     },
     "orig:figma:perf.limits": {
       "h": "3a7538203c91",
@@ -607,8 +607,8 @@
       "en": "Too few reports"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
-      "h": "42aeeae76c56",
-      "en": "Agent-Native Design’s production version needs a hosted database and sign-in settings, so we couldn’t time it running locally like FigCraft and OpenPencil."
+      "h": "d35216f65392",
+      "en": "We haven’t timed Agent-Native Design yet. We’re still checking that it can do the same three jobs as FigCraft and OpenPencil."
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
       "h": "51e3a01219f2",

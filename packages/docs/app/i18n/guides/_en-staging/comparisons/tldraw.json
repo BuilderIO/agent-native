@@ -3,12 +3,12 @@
   "id": "tldraw",
   "units": {
     "alt:tldraw:lead": {
-      "h": "94c5ec83067f",
-      "en": "Open **tldraw** or **Excalidraw** in a browser and you can start sketching for free. **AFFiNE** keeps the board in a workspace with your docs. What changes when you invite someone in or come back to the board next week?"
+      "h": "2a096fd63156",
+      "en": "**Both tldraw and Excalidraw let you start sketching in a browser for free.** The choice comes down to how you organize drawings and what you want to change later."
     },
     "alt:tldraw:overview": {
-      "h": "d2bcfb848158",
-      "en": "**Excalidraw turns a typed flowchart into boxes you can move.** In tldraw you can split one board into pages. AFFiNE keeps the drawing and your written notes in one doc."
+      "h": "a6300ff9a55c",
+      "en": "Keep several pages in one tldraw drawing or turn a typed flowchart into movable boxes in Excalidraw. AFFiNE keeps your drawing and written notes together in one document."
     },
     "alt:tldraw:orig.intro": {
       "h": "66e776ba53bc",

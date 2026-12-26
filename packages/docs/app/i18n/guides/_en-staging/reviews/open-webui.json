@@ -6,45 +6,13 @@
       "h": "5d9462e4891d",
       "en": "Open WebUI review 2027: Can it replace ChatGPT?"
     },
-    "rev:open-webui:desc": {
-      "h": "8c6b2ec30fb6",
-      "en": "Open WebUI runs local or hosted AI models in a free chat interface you control, trading ChatGPT’s built-in search, image tools and hosting for model choice and offline use."
-    },
     "rev:open-webui:edition": {
       "h": "4e8b174e218c",
       "en": "Documentation reviewed December 2026"
     },
     "rev:open-webui:intro": {
-      "h": "884bac358668",
-      "en": "Open WebUI lets you choose local or hosted models behind your chats instead of tying your history to one AI provider."
-    },
-    "rev:open-webui:v.intro": {
-      "h": "2558d802b059",
-      "en": "Open WebUI’s guides show how to chat with local or hosted models, compare two answers side by side and work offline with a local model. **The app is free, but you supply the models and look after the setup** instead of relying on OpenAI to run everything."
-    },
-    "rev:open-webui:v.good[0]": {
-      "h": "103eeb2ef811",
-      "en": "**You can switch models mid-chat.** The /model command changes which model answers next without starting a new thread."
-    },
-    "rev:open-webui:v.good[1]": {
-      "h": "00e6bdd4545f",
-      "en": "**You can chat offline.** Running the app with a local model works without internet access; hosted models still send your messages to their provider."
-    },
-    "rev:open-webui:v.good[2]": {
-      "h": "de2aa5edf085",
-      "en": "**One setup can serve a household.** A parent running Open WebUI at home gave their teenager a separate account. Note that Open WebUI warns administrators may be able to read other users’ chats."
-    },
-    "rev:open-webui:v.bad[0]": {
-      "h": "5ff5903b6379",
-      "en": "**You supply the model.** Local models use your hardware, and OpenAI bills API chats separately from ChatGPT Plus."
-    },
-    "rev:open-webui:v.bad[1]": {
-      "h": "08b5174ae3e3",
-      "en": "**Web search and images need extra setup.** An administrator must enable web search, and image generation requires connecting an external image service."
-    },
-    "rev:open-webui:v.bad[2]": {
-      "h": "68237d01d5ec",
-      "en": "**Mobile access depends on your server.** Phone use runs in a browser, so using it away from home requires remote access to your host machine."
+      "h": "fb4ab2ec9f86",
+      "en": "Open WebUI is a free chat app you run yourself, for people who want to choose their own model instead of using one provider’s. Run a model on your own computer and keep chats offline, or connect a hosted one."
     },
     "rev:open-webui:choice": {
       "h": "2b86dea2d16d",
@@ -55,16 +23,16 @@
       "en": "**You choose which model answers your questions**, whether running locally on your computer or through a hosted provider."
     },
     "rev:open-webui:headline": {
-      "h": "7479be553ed8",
-      "en": "What happens when you ask two models at once?"
+      "h": "3bce1d95cd3d",
+      "en": "Does Open WebUI feel familiar if you use ChatGPT?"
     },
     "rev:open-webui:body": {
-      "h": "f8e71728b530",
-      "en": "You can send one prompt to two models side by side, then **pick the reply you want to build on** before asking a follow-up."
+      "h": "375125007f6c",
+      "en": "**Yes. Its chat window will feel familiar, and its answers offer the same kind of second try.** Open an answer’s menu to try again, add detail or make it more concise, and step between versions with the arrows beside the count."
     },
     "rev:open-webui:result": {
-      "h": "926bb677fd2e",
-      "en": "The next message continues from the selected reply, giving both models that answer as context."
+      "h": "7ff788def2c1",
+      "en": "You can also send one prompt to two models side by side and pick the reply you want to build on. The next message then continues from that answer, with both models given it as context."
     },
     "rev:open-webui:snag": {
       "h": "f5b5540fedd7",
@@ -75,16 +43,48 @@
       "en": "Features: can Open WebUI replace ChatGPT?"
     },
     "rev:open-webui:tradeoff": {
-      "h": "92f726fb493e",
-      "en": "ChatGPT includes web search and image generation out of the box, while Open WebUI requires configuring both yourself. **The feature table covers the full version of Open WebUI**; the Agent-Native version leaves out document search."
+      "h": "10ede918192d",
+      "en": "ChatGPT includes web search and image generation out of the box, while Open WebUI needs configuring both yourself. **The feature table covers the full version of Open WebUI**; the version Get installs leaves out document search."
     },
     "rev:open-webui:takeaway": {
-      "h": "4e58e628bf65",
-      "en": "**Switch to Open WebUI if you want to run a model locally.** Try a question you know the answer to before you move your chats. Open WebUI warns that a shared server’s administrator may be able to read them.\n\n**Stay with ChatGPT if you want someone else to run the model.** OpenAI’s guide lists web search and image generation among its built-in tools."
+      "h": "266498d576de",
+      "en": "**Switch to Open WebUI if you want to run a model locally.** Try a question you know the answer to before you move your chats.\n\nOpen WebUI warns that a shared server’s administrator may be able to read them.\n\n**Stay with ChatGPT if you want someone else to run the model.** OpenAI’s guide lists web search and image generation among its built-in tools."
     },
     "rev:open-webui:activity": {
-      "h": "a30907adb1d0",
-      "en": "**Open WebUI gets steady work, and more of it lately.** Its public code changed at least 400 times in every month from June to November 2026, and more than 1,200 times in both October and November. The count includes automated changes."
+      "h": "50e19415217a",
+      "en": "**Open WebUI gets steady work, and more of it lately.** Its public code changed at least 400 times in every month from June to November 2026, and more than 1,200 times in both October and November, counting automated changes."
+    },
+    "rev:open-webui:desc": {
+      "h": "8c6b2ec30fb6",
+      "en": "Open WebUI runs local or hosted AI models in a free chat interface you control, trading ChatGPT’s built-in search, image tools and hosting for model choice and offline use."
+    },
+    "rev:open-webui:v.intro": {
+      "h": "6cd35f7be30b",
+      "en": "Open WebUI puts you in charge of the model behind your chats. **The app is free, but you supply the models and look after the setup** instead of relying on OpenAI to run everything."
+    },
+    "rev:open-webui:v.good[0]": {
+      "h": "103eeb2ef811",
+      "en": "**You can switch models mid-chat.** The /model command changes which model answers next without starting a new thread."
+    },
+    "rev:open-webui:v.good[1]": {
+      "h": "a004f43bdc6a",
+      "en": "**You can chat offline.** With a local model your chats stay on your computer; a hosted model still receives what you send it."
+    },
+    "rev:open-webui:v.good[2]": {
+      "h": "eb93c04330e0",
+      "en": "**One setup can serve a household.** Each person gets a separate account, though an administrator may be able to read other users’ chats."
+    },
+    "rev:open-webui:v.bad[0]": {
+      "h": "f271309bb024",
+      "en": "**You supply the model.** A local model uses your hardware, and hosted models bill separately from any ChatGPT plan."
+    },
+    "rev:open-webui:v.bad[1]": {
+      "h": "08b5174ae3e3",
+      "en": "**Web search and images need extra setup.** An administrator must enable web search, and image generation requires connecting an external image service."
+    },
+    "rev:open-webui:v.bad[2]": {
+      "h": "68237d01d5ec",
+      "en": "**Mobile access depends on your server.** Phone use runs in a browser, so using it away from home requires remote access to your host machine."
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -95,8 +95,8 @@
       "en": "default setup screen"
     },
     "rev:open-webui:method[0][2]": {
-      "h": "8dd0e4b87efd",
-      "en": " asks the first person to create an administrator account. We didn’t create one, so the chat import details come from the documentation."
+      "h": "db8e6f2fde17",
+      "en": " asks the first person to create an administrator account. We created one on an offline Linux server. We made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. We didn’t test direct ZIP import, attachments or moving chats back to ChatGPT."
     },
     "rev:open-webui:method[1][0]": {
       "h": "fcb56ccd1381",
@@ -111,6 +111,10 @@
       "en": "The activity chart counts code changes. The Development grade counts months with a dated release of the app."
     },
     "rev:open-webui:method[4][0]": {
+      "h": "03e9926f9894",
+      "en": "The desktop app needs 5 GB of disk space and macOS 12 or later, Windows 10 or later, or Linux."
+    },
+    "rev:open-webui:method[5][0]": {
       "h": "7e871e7a2efa",
       "en": "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort user reports. OpenAI makes GPT and ChatGPT, while Anthropic, Google and Meta make competing assistants."
     },
@@ -143,12 +147,12 @@
       "en": "What to expect"
     },
     "rev:open-webui:compat.table.row[0].c[0]": {
-      "h": "3f083d0a0463",
-      "en": "Documented, untested"
+      "h": "7e136b111e9e",
+      "en": "10 of 10 sample chats"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "6ba71d0f41ae",
-      "en": "Documented ZIP import turns edited messages and regenerated replies into branches; pictures and attachments don’t transfer."
+      "h": "a59a4b036325",
+      "en": "Unzip your export and choose conversations.json under Settings → Data Controls → Import Chats. Our test covered text only."
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -171,32 +175,36 @@
       "en": "Can Open WebUI give me a better answer?"
     },
     "rev:open-webui:story:another-try.b[0].t[0]": {
-      "h": "48cdc9932638",
-      "en": "**Yes, you can compare a new reply with the first without losing it.** Regenerate any answer, then step between its versions with the arrows beside the count. The Overview map shows where the conversation branched."
+      "h": "13240700eeed",
+      "en": "**Yes, you can compare a new reply with the first without losing it.** Regenerate any answer, then step between its versions with the arrows beside the count."
     },
-    "rev:open-webui:story:another-try.b[1].img[0].alt": {
+    "rev:open-webui:story:another-try.b[1].t[0]": {
+      "h": "e95999223ca3",
+      "en": "The Overview map shows where the conversation branched."
+    },
+    "rev:open-webui:story:another-try.b[2].img[0].alt": {
       "h": "eb697c6f9058",
       "en": "Open WebUI’s ‘Suggest a change’ menu, listing Try Again, Add Details and More Concise"
     },
-    "rev:open-webui:story:another-try.b[1].img[0].detail": {
-      "h": "d5530ea87440",
-      "en": "asking again"
+    "rev:open-webui:story:another-try.b[2].img[0].detail": {
+      "h": "172254a8e41e",
+      "en": "the Suggest a change menu"
     },
-    "rev:open-webui:story:another-try.b[1].img[1].alt": {
+    "rev:open-webui:story:another-try.b[2].img[1].alt": {
       "h": "ce3056acc2a7",
       "en": "A 2/2 counter between two arrows under the second answer in Open WebUI; the first answer is not visible"
     },
-    "rev:open-webui:story:another-try.b[1].img[1].detail": {
-      "h": "7d29844cc6ef",
-      "en": "both versions kept"
+    "rev:open-webui:story:another-try.b[2].img[1].detail": {
+      "h": "6f5250f7c779",
+      "en": "the 2/2 counter"
     },
-    "rev:open-webui:story:another-try.b[2].t[0]": {
+    "rev:open-webui:story:another-try.b[3].t[0]": {
       "h": "ecae76fc5fae",
       "en": "**On the plus side:** You can try a different direction and come back to the exact earlier reply. One regular user says branching “has spoiled me from using most other interfaces”."
     },
-    "rev:open-webui:story:another-try.b[3].t[0]": {
-      "h": "ababc1a09a46",
-      "en": "**The catch:** The same user notes the map’s jumps don’t always align cleanly. Retrying the same model can repeat the same error, and two models agreeing still does not verify the facts, so check important claims against a source."
+    "rev:open-webui:story:another-try.b[4].t[0]": {
+      "h": "ab3fe13ca791",
+      "en": "**The catch:** The same user notes the map’s jumps don’t always align cleanly. Retrying can repeat the same error, and two models agreeing still doesn’t verify the facts, so check important claims against a source."
     },
     "rev:open-webui:story:another-try.credit[0]": {
       "h": "949b2bad4e06",
@@ -223,14 +231,18 @@
       "en": "Can Open WebUI read my documents?"
     },
     "rev:open-webui:story:documents.b[0].t[0]": {
-      "h": "66a6bfb19d7f",
-      "en": "**Only the full version can search your files.** The Agent-Native version Get installs leaves out document search. In the full version you can attach a file and ask questions about it, or keep documents you use often together in a reusable collection and search across them."
+      "h": "d5e8066fd89f",
+      "en": "**Only the full version can search your files.** The Agent-Native version Get installs leaves out document search."
     },
     "rev:open-webui:story:documents.b[1].t[0]": {
+      "h": "0519834b1ec9",
+      "en": "In the full version you can attach a file and ask questions about it, or keep documents you use often together in a reusable collection and search across them."
+    },
+    "rev:open-webui:story:documents.b[2].t[0]": {
       "h": "3c03a36d2380",
       "en": "**On the plus side:** Inline citations link back to the source passage so you can verify answers."
     },
-    "rev:open-webui:story:documents.b[2].t[0]": {
+    "rev:open-webui:story:documents.b[3].t[0]": {
       "h": "33b78a977ef8",
       "en": "**The catch:** Retrieval can miss passages in long files. Sending the entire document requires enabling Preload files, and the whole text still has to fit in the model’s memory."
     },
@@ -251,8 +263,8 @@
       "en": "Is Open WebUI really free?"
     },
     "rev:open-webui:qa[0][1]": {
-      "h": "87ae933e009f",
-      "en": "**Yes, you can host it for free.** Hosted models and rented servers can cost extra. If more than 50 people use it in a rolling 30-day period, keep the Open WebUI name and logo unless you have written permission or an enterprise license."
+      "h": "dec2dc5aa7a0",
+      "en": "**Yes, you can host it for free.** Hosted models and rented servers can cost extra. Above 50 people in 30 days, keep the Open WebUI name and logo unless you have permission or an enterprise license."
     },
     "rev:open-webui:qa[0][2]": {
       "h": "0394042439e1",
@@ -263,8 +275,8 @@
       "en": "Is Open WebUI private?"
     },
     "rev:open-webui:qa[1][1]": {
-      "h": "56bfa9c3ac59",
-      "en": "**It depends on where you run it.** With the app and model on your own computer, you can keep a chat offline. A hosted model receives what you send it, and a shared server’s administrator may be able to read your chats."
+      "h": "4ecc6e40d2e3",
+      "en": "**It depends on where you run it.** With the app and a local model on your computer, chats can stay offline; a hosted model receives what you send it, and a shared server’s administrator may be able to read them."
     },
     "rev:open-webui:qa[1][2]": {
       "h": "0be522089fd6",
@@ -275,8 +287,8 @@
       "en": "What kind of computer do I need for Open WebUI?"
     },
     "rev:open-webui:qa[2][1]": {
-      "h": "423872dd8bde",
-      "en": "**The model determines how much memory you need.** The desktop app requires 5 GB of disk space and macOS 12 or later, Windows 10 or later, or Linux. Hosted models run on the provider’s servers instead."
+      "h": "47259d070a5a",
+      "en": "**The model decides how much memory you need.** Hosted models run on the provider’s servers instead."
     },
     "rev:open-webui:qa[2][2]": {
       "h": "930ffac2fb13",
@@ -287,8 +299,8 @@
       "en": "Can I use my ChatGPT plan inside Open WebUI?"
     },
     "rev:open-webui:qa[3][1]": {
-      "h": "5a4b62b1bb46",
-      "en": "**Not for ordinary chats.** OpenAI’s models work in Open WebUI through a developer account, which is billed separately from ChatGPT Plus. Your plan does work for coding, once you’ve set up OpenAI’s Codex agent and Open WebUI’s Open Terminal add-on."
+      "h": "6d54104f60a8",
+      "en": "**Not for ordinary chats.** OpenAI’s models work through a developer account, billed separately from ChatGPT Plus; your plan does work for coding, once OpenAI’s Codex agent and Open WebUI’s Open Terminal add-on are set up."
     },
     "rev:open-webui:qa[3][2]": {
       "h": "a5897d39b135",
@@ -299,8 +311,8 @@
       "en": "Can I go back to ChatGPT later?"
     },
     "rev:open-webui:qa[4][1]": {
-      "h": "d49ae5248624",
-      "en": "**Your chats can leave Open WebUI, but ChatGPT has no documented way to import them.** You get a file with every message. Pictures and attached files aren’t in it, so save those separately. Another copy of Open WebUI can read it."
+      "h": "17f0a0f51862",
+      "en": "**Your chats can leave, but ChatGPT cannot import them.** You get a file with every message, without pictures or attachments, so save those separately; another copy of Open WebUI can read the file."
     },
     "rev:open-webui:qa[4][2]": {
       "h": "0184e73ee6ff",
@@ -373,14 +385,6 @@
     "gr:reviews/open-webui:ChatGPT:Performance.st": {
       "h": "6cd49c0652e4",
       "en": "Can't test yet"
-    },
-    "gr:reviews/open-webui:Open WebUI:Compatibility.s": {
-      "h": "1f2f336c33f9",
-      "en": "Open WebUI’s default setup asks you to create an administrator account. We didn’t create one, so we couldn’t test importing our 10 sample chats."
-    },
-    "gr:reviews/open-webui:Open WebUI:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
     },
     "gr:reviews/open-webui:Open WebUI:Performance.s": {
       "h": "89796262c4e4",

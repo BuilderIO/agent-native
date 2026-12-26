@@ -6,41 +6,9 @@
       "h": "2f6dd37b6838",
       "en": "openDAW review: Can a free browser studio replace Ableton Live in 2027?"
     },
-    "rev:opendaw:desc": {
-      "h": "6dbc07571d1e",
-      "en": "openDAW is a free browser music studio with built-in instruments and clip launching, without VST plug-in support or multi-take vocal comping."
-    },
     "rev:opendaw:edition": {
       "h": "62d1076aaee2",
       "en": "Agent-Native version · openDAW Studio, build 8984bf5"
-    },
-    "rev:opendaw:v.intro": {
-      "h": "63bfa23e5ad1",
-      "en": "openDAW is a free browser-based music studio with built-in instruments and clip launching across Mac, Windows and Linux. Unlike Ableton Live, it can’t load VST plug-ins, and **the Agent-Native edition blocks microphone and MIDI keyboard input** while keeping its own copy of your projects."
-    },
-    "rev:opendaw:v.good[0]": {
-      "h": "93386c804ca7",
-      "en": "**Built-in instruments are free.** Drums, synths and effects come included with no extra installs or licenses."
-    },
-    "rev:opendaw:v.good[1]": {
-      "h": "f9935ffae516",
-      "en": "**Runs across Mac, Windows and Linux in the browser.** Everyone can use the same studio regardless of OS, and the website exports portable project bundles (.odb)."
-    },
-    "rev:opendaw:v.good[2]": {
-      "h": "d48b4cf5049b",
-      "en": "**Supports tempo automation.** Arrangements can shift tempo over time rather than staying locked to one BPM."
-    },
-    "rev:opendaw:v.bad[0]": {
-      "h": "008062e66503",
-      "en": "**Your VST plug-ins won’t load.** openDAW runs browser WebCLAP plug-ins instead, so songs built around VST synths need audio bounces or replacements."
-    },
-    "rev:opendaw:v.bad[1]": {
-      "h": "444171d90fe0",
-      "en": "**The Agent-Native version blocks hardware input.** Microphone and MIDI keyboard recording work only on the openDAW website."
-    },
-    "rev:opendaw:v.bad[2]": {
-      "h": "924d4c098ce3",
-      "en": "**The website and the Agent-Native version keep separate copies.** Save a project bundle (.odb) to keep a copy of your own."
     },
     "rev:opendaw:choice": {
       "h": "46f62d2ec96f",
@@ -78,9 +46,41 @@
       "h": "c6a734ceeebe",
       "en": "**Choose openDAW for beats and arrangements built around its own instruments.** Use the website to record a voice or play a MIDI keyboard.\n\n**Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**"
     },
+    "rev:opendaw:desc": {
+      "h": "6dbc07571d1e",
+      "en": "openDAW is a free browser music studio with built-in instruments and clip launching, without VST plug-in support or multi-take vocal comping."
+    },
+    "rev:opendaw:v.intro": {
+      "h": "63bfa23e5ad1",
+      "en": "openDAW is a free browser-based music studio with built-in instruments and clip launching across Mac, Windows and Linux. Unlike Ableton Live, it can’t load VST plug-ins, and **the Agent-Native edition blocks microphone and MIDI keyboard input** while keeping its own copy of your projects."
+    },
+    "rev:opendaw:v.good[0]": {
+      "h": "93386c804ca7",
+      "en": "**Built-in instruments are free.** Drums, synths and effects come included with no extra installs or licenses."
+    },
+    "rev:opendaw:v.good[1]": {
+      "h": "f9935ffae516",
+      "en": "**Runs across Mac, Windows and Linux in the browser.** Everyone can use the same studio regardless of OS, and the website exports portable project bundles (.odb)."
+    },
+    "rev:opendaw:v.good[2]": {
+      "h": "d48b4cf5049b",
+      "en": "**Supports tempo automation.** Arrangements can shift tempo over time rather than staying locked to one BPM."
+    },
+    "rev:opendaw:v.bad[0]": {
+      "h": "008062e66503",
+      "en": "**Your VST plug-ins won’t load.** openDAW runs browser WebCLAP plug-ins instead, so songs built around VST synths need audio bounces or replacements."
+    },
+    "rev:opendaw:v.bad[1]": {
+      "h": "444171d90fe0",
+      "en": "**The Agent-Native version blocks hardware input.** Microphone and MIDI keyboard recording work only on the openDAW website."
+    },
+    "rev:opendaw:v.bad[2]": {
+      "h": "924d4c098ce3",
+      "en": "**The website and the Agent-Native version keep separate copies.** Save a project bundle (.odb) to keep a copy of your own."
+    },
     "rev:opendaw:perf": {
-      "h": "8882351fc835",
-      "en": "Helio imported our 24,000-note MIDI song in 0.2 seconds, against openDAW’s 3.7 seconds, which includes opening the note editor. Selecting all 24,000 notes and moving them up one semitone took 0.3 seconds in Helio and 8.2 seconds in openDAW. Exporting the 125-second song as a 16-bit, 48 kHz stereo WAV with the same SoundFont took 0.6 seconds in Helio and 26.8 seconds in openDAW. We tested on Linux without a graphics card. Ableton Live wasn’t in this test because we don’t have a signed-in copy."
+      "h": "bf0244974757",
+      "en": "Helio imported our 24,000-note MIDI song in 0.2 seconds, against openDAW’s 3.7 seconds, which includes opening the note editor. Selecting all 24,000 notes and moving them up one semitone took 0.3 seconds in Helio and 8.2 seconds in openDAW. Exporting the 125-second song as a 16-bit, 48 kHz stereo WAV with the same SoundFont took 0.6 seconds in Helio and 26.8 seconds in openDAW. We tested on Linux without a graphics card. Ableton Live wasn’t in this test."
     },
     "rev:opendaw:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -147,14 +147,18 @@
       "en": "Can I make a beat without buying sounds?"
     },
     "rev:opendaw:story:beats.b[0].t[0]": {
-      "h": "47702a097ad9",
-      "en": "**Yes. Drums, synths and effects come with openDAW.** Here drums, sub bass and keys sit on the timeline, with the drum notes open in the editor below."
+      "h": "da99a5eedf4d",
+      "en": "**Yes. Drums, synths and effects come with openDAW.**"
     },
     "rev:opendaw:story:beats.b[1].t[0]": {
+      "h": "1d3cb307b83f",
+      "en": "Here drums, sub bass and keys sit on the timeline, with the drum notes open in the editor below."
+    },
+    "rev:opendaw:story:beats.b[2].t[0]": {
       "h": "fd532d5fff3f",
       "en": "**Stay with Ableton Live if your beats rely on a VST synth you already own.** openDAW can’t load it."
     },
-    "rev:opendaw:story:beats.b[2].img[0].alt": {
+    "rev:opendaw:story:beats.b[3].img[0].alt": {
       "h": "789322f20411",
       "en": "A beat in openDAW with drums, sub bass and keys on the timeline, and the drum notes open below with every second hi-hat selected"
     },
@@ -255,8 +259,8 @@
       "en": "Does openDAW work without the internet?"
     },
     "rev:opendaw:qa[2][1]": {
-      "h": "03f0409f9a23",
-      "en": "The Agent-Native version runs locally with software instruments and your own audio files. It blocks online samples and cloud services. One person who tried the website without a connection got a blank page."
+      "h": "b735e5d95c9a",
+      "en": "The Agent-Native version runs locally with software instruments and your own audio files. It blocks online samples and cloud services.\n\nOne person who tried the website without a connection got a blank page."
     },
     "rev:opendaw:qa[2][2]": {
       "h": "8c1086039d84",
@@ -399,8 +403,8 @@
       "en": "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "8882351fc835",
-      "en": "Helio imported our 24,000-note MIDI song in 0.2 seconds, against openDAW’s 3.7 seconds, which includes opening the note editor. Selecting all 24,000 notes and moving them up one semitone took 0.3 seconds in Helio and 8.2 seconds in openDAW. Exporting the 125-second song as a 16-bit, 48 kHz stereo WAV with the same SoundFont took 0.6 seconds in Helio and 26.8 seconds in openDAW. We tested on Linux without a graphics card. Ableton Live wasn’t in this test because we don’t have a signed-in copy."
+      "h": "bf0244974757",
+      "en": "Helio imported our 24,000-note MIDI song in 0.2 seconds, against openDAW’s 3.7 seconds, which includes opening the note editor. Selecting all 24,000 notes and moving them up one semitone took 0.3 seconds in Helio and 8.2 seconds in openDAW. Exporting the 125-second song as a 16-bit, 48 kHz stereo WAV with the same SoundFont took 0.6 seconds in Helio and 26.8 seconds in openDAW. We tested on Linux without a graphics card. Ableton Live wasn’t in this test."
     },
     "orig:ableton-live:perf.scope": {
       "h": "5c83404ed437",
@@ -411,8 +415,8 @@
       "en": "We timed Helio 3.18 (its native Linux desktop build from the official GitHub 3.18 release) and openDAW Studio (web release fd15acfc-48b9-4f13-b96c-326309ab7083 in Chrome for Testing 159.0.8154.112) on December 26, 2026, on the same Ubuntu 24.04 Linux machine (8 cores, 32 GB of memory, no graphics card). Helio rendered audio through a local 48 kHz dummy JACK server. Both apps worked on the same self-made CC0 Format 0 MIDI file (24,000 notes arranged as 2,000 twelve-note chords at 120 BPM, 125 seconds long) and the same self-made 3 KB CC0 sine-wave SoundFont loaded into each app’s built-in SoundFont player before timing started. Each app ran all three jobs three times in alternating order, one app open at a time with a fresh profile, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Importing runs from confirming the MIDI file until the piano roll stops changing for two seconds; in openDAW this adds the wait to import onto the timeline and the wait after double-clicking the region header to open the note editor. Transposing adds the wait for Ctrl+A and the wait for Up arrow in both apps until the piano roll stops changing for two seconds. Exporting times audio synthesis and writing the 24 MB WAV file to disk in both apps without counting file-dialog navigation: in Helio from clicking Render until the WAV file stops changing; in openDAW from clicking Export until the Save button appears plus from pressing Return in the save window until the WAV file stops changing."
     },
     "orig:ableton-live:perf.limits": {
-      "h": "a7f61670edb9",
-      "en": "We tested on Linux without a graphics card. Helio uses software rendering by default on desktop operating systems, and openDAW’s timeline, piano roll, MIDI editing and offline WAV mixdown run on 2D canvas and CPU audio rather than WebGL2. Ableton Live wasn’t timed because we don’t have a signed-in copy. After every round we verified the exported WAV (16-bit, 48 kHz stereo PCM, 125 seconds) and exported a check MIDI file confirming all 24,000 notes moved up one semitone with intact timing. Checking all 1,999 dense chords and 12-note frequency spectra showed neither app dropped notes; Helio’s default SoundFont gain ran louder (-6.67 dBFS RMS, 5.97% of peak samples clipped) than openDAW’s (-9.04 dBFS RMS, 0.35% clipped). An independent AI reader judged all 24 randomized end pictures without seeing any times and passed all 18 checkpoints, noting that openDAW’s piano roll shows part of the pitch range on screen and its pitch box doesn’t prove the shift on its own (confirmed by the exported MIDI check). A second independent AI agent recalculated the scores and leave-one-out ranges from the raw round files. Leaving out any single round keeps Helio at A (100 to 100) and openDAW at D (4.5 to 4.8), with Helio faster on all three jobs. This test covers only three MIDI and SoundFont jobs on one synthetic score; live recording, audio warping, VST plug-ins and multi-track mixing weren’t timed."
+      "h": "386080a5dfef",
+      "en": "We tested on Linux without a graphics card. Helio uses software rendering by default on desktop operating systems, and openDAW’s timeline, piano roll, MIDI editing and offline WAV mixdown run on 2D canvas and CPU audio rather than WebGL2. Ableton Live wasn’t timed. Helio’s default SoundFont gain exported a louder song than openDAW’s, with more clipping. This test covers only three MIDI and SoundFont jobs on one synthetic score; live recording, audio warping, VST plug-ins and multi-track mixing weren’t timed."
     },
     "orig:ableton-live:perf.evidence": {
       "h": "807d499e54d6",

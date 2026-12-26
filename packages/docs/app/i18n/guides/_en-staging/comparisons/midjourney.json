@@ -3,8 +3,8 @@
   "id": "midjourney",
   "units": {
     "alt:midjourney:lead": {
-      "h": "602f3416950c",
-      "en": "Midjourney can turn a sentence into a picture you’d happily frame. **InvokeAI** and **ComfyUI** make pictures for free on your own computer. InvokeAI gives you a form to fill in. ComfyUI shows you every step and lets you change it. **How much do you want to set up yourself?**"
+      "h": "dbf0525fcde2",
+      "en": "If you like starting with a prompt in Midjourney, InvokeAI gives you a familiar place to type and a canvas for corrections. Choose ComfyUI if you want to change the steps and reuse them on the next picture."
     },
     "alt:midjourney:overview": {
       "h": "58f3c9bd17b4",
@@ -55,8 +55,8 @@
       "en": "Chikorita"
     },
     "alt:midjourney:orig.rev.intro": {
-      "h": "41777e336b4f",
-      "en": "Chikorita asked Midjourney for a castle on a hill in England, with a forest and a sunset. That left Midjourney to decide what the castle looked like and how to light it. **It’s like handing a note to an artist with strong opinions.**"
+      "h": "08e88989f060",
+      "en": "Chikorita asked for an English castle on a hill at sunset, surrounded by forest. Midjourney chose the architecture and lighting."
     },
     "alt:midjourney:orig.rev.good[0]": {
       "h": "0506f29db838",

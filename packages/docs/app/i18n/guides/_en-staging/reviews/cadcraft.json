@@ -6,13 +6,53 @@
       "h": "43315a520856",
       "en": "CADCraft review: A free 2D drafting app compared with AutoCAD"
     },
-    "rev:cadcraft:desc": {
-      "h": "9a7c81006fd5",
-      "en": "CADCraft’s free web app suits DXF plans that won’t go back to AutoCAD. Keep AutoCAD if clients need editable drawings back, 3D models or linked sheet sets."
-    },
     "rev:cadcraft:edition": {
       "h": "987ffdd017c9",
       "en": "Tested December 2026 · CADCraft 0.21.0 web and 0.22.1 documentation · Pre-alpha"
+    },
+    "rev:cadcraft:choice": {
+      "h": "8221b1f957b3",
+      "en": "A free, open-source AutoCAD alternative for 2D drafting"
+    },
+    "rev:cadcraft:reason": {
+      "h": "0be064168815",
+      "en": "CADCraft’s web app is an option for a 2D plan that won’t go back to AutoCAD, if you can get a DXF. **Keep AutoCAD if a client needs an editable drawing back.**"
+    },
+    "rev:cadcraft:headline": {
+      "h": "1dd17c8df320",
+      "en": "How much of my AutoCAD drafting routine carries over?"
+    },
+    "rev:cadcraft:body": {
+      "h": "9cf2d14336bd",
+      "en": "**You can still type commands, draw at full size and organize a plan in layers.** The biggest change is how you exchange drawings, because the web edition needs a DXF instead of a DWG."
+    },
+    "rev:cadcraft:result": {
+      "h": "29d06b0780eb",
+      "en": "CADCraft lists DXF 2000 through 2018 as save options, so you’ll need another tool if the shop requires R12. Ask for a PDF of each sheet to check scale and note placement."
+    },
+    "rev:cadcraft:snag": {
+      "h": "76a591b2e907",
+      "en": "**Check notes that point to several places.** CADCraft’s documentation warns that separate arrows leading to the same note can merge."
+    },
+    "rev:cadcraft:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:cadcraft:tradeoff": {
+      "h": "13801ab32b2c",
+      "en": "**A sheet and a sheet set are different jobs.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager for organizing sheets across drawings and eTransmit for collecting linked files. Scores for DWG, linked tables and linked drawings include CADCraft’s desktop app; the web edition can’t attach linked drawings."
+    },
+    "rev:cadcraft:takeaway": {
+      "h": "9ab7658eb8fb",
+      "en": "**Consider CADCraft for personal 2D plans that don’t need to go back to AutoCAD.** Ask for DXF files if you start from someone else’s drawing. Save often and keep a backup.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** Keep it too if a routine you depend on needs Visual LISP."
+    },
+    "rev:cadcraft:feedback": {
+      "h": "633402a7644b",
+      "en": "We used CADCraft web 0.21.0 to fill the Jubilee back panel by Joshua Vasquez (CC BY 4.0), print a monochrome PDF and edit the hatch after reopening the DXF. We also tried attaching a DWG and a DXF as references."
+    },
+    "rev:cadcraft:desc": {
+      "h": "9a7c81006fd5",
+      "en": "CADCraft’s free web app suits DXF plans that won’t go back to AutoCAD. Keep AutoCAD if clients need editable drawings back, 3D models or linked sheet sets."
     },
     "rev:cadcraft:v.intro": {
       "h": "70dec9972b60",
@@ -42,14 +82,6 @@
       "h": "290ee227ba56",
       "en": "**Sending a drawing back to an AutoCAD office is risky.** None of the 20 public drawings we tried passed our test, though in 14 the drawing itself looked right in both apps. Visual LISP support has gaps too, and CADCraft can’t import AutoCAD’s binary plot styles."
     },
-    "rev:cadcraft:choice": {
-      "h": "8221b1f957b3",
-      "en": "A free, open-source AutoCAD alternative for 2D drafting"
-    },
-    "rev:cadcraft:reason": {
-      "h": "0be064168815",
-      "en": "CADCraft’s web app is an option for a 2D plan that won’t go back to AutoCAD, if you can get a DXF. **Keep AutoCAD if a client needs an editable drawing back.**"
-    },
     "rev:cadcraft:win.alt": {
       "h": "0f927c5b575b",
       "en": "Our sample plate in CADCraft with the left circle selected and Properties showing a radius of 49 and a diameter of 98"
@@ -70,41 +102,53 @@
       "h": "f17806278a58",
       "en": "Three circles on a CADCraft grid with Tool Sets, Layers and Properties open. The File menu opens, Save As… is highlighted, and the menu closes. The drawing is still marked as unsaved."
     },
-    "rev:cadcraft:headline": {
-      "h": "a8dde1d9c0c4",
-      "en": "Which DXF version should I ask for?"
-    },
-    "rev:cadcraft:body": {
-      "h": "2f0b0c574c9b",
-      "en": "**Agree on a DXF version with the shop before you draw.** CADCraft lists DXF 2000 through 2018 as save options. If the shop needs R12, you’ll need another way to supply it."
-    },
-    "rev:cadcraft:result": {
-      "h": "31c45006ef74",
-      "en": "For a drawing you’ll send back, ask for a PDF of each sheet too. It gives you a reference for checking the scale and placement of notes."
-    },
-    "rev:cadcraft:snag": {
-      "h": "76a591b2e907",
-      "en": "**Check notes that point to several places.** CADCraft’s documentation warns that separate arrows leading to the same note can merge."
-    },
-    "rev:cadcraft:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:cadcraft:tradeoff": {
-      "h": "13801ab32b2c",
-      "en": "**A sheet and a sheet set are different jobs.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager for organizing sheets across drawings and eTransmit for collecting linked files. Scores for DWG, linked tables and linked drawings include CADCraft’s desktop app; the web edition can’t attach linked drawings."
-    },
-    "rev:cadcraft:takeaway": {
-      "h": "9ab7658eb8fb",
-      "en": "**Consider CADCraft for personal 2D plans that don’t need to go back to AutoCAD.** Ask for DXF files if you start from someone else’s drawing. Save often and keep a backup.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** Keep it too if a routine you depend on needs Visual LISP."
-    },
-    "rev:cadcraft:feedback": {
-      "h": "a5c522b03a31",
-      "en": "We used CADCraft web 0.21.0 to fill the Jubilee back panel by Joshua Vasquez (CC BY 4.0), print a monochrome PDF and edit the hatch after reopening the DXF. We also tried attaching a DWG and a DXF as references. Other features come from CADCraft’s documentation and public code. For DWG, hatches, plot styles, 3D modeling, sheet layouts and DXF, we read the sources for the Agent-Native version, 0.21.0. We also used 0.22.1 documentation and code, including the desktop app for DWG, CSV links and linked drawings. We used Autodesk’s documentation for AutoCAD.\n\nFor compatibility, we used CADCraft web 0.21.0 and 20 public drawings. A drawing had to look right in CADCraft and again in AutoCAD, with the same page tabs and units. We counted only copies that kept our edit without any other changes. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change. CADCraft added an empty layer to 17 copies. In another, two lines under the drill notes were cut short. It couldn’t open the two DWGs, and none of the 20 passed. AutoCAD couldn’t open one of the copies CADCraft saved. In 14, the drawing itself looked right in both apps. The 20 drawings are public files showing machine parts, panels and building components, published by seven companies and open hardware projects. Most show a single part, and eight have fewer than 20 shapes. They don’t show how an app handles a full set of construction sheets. AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nEach feature counts equally, with half credit for partial support. Last updated December 2026."
-    },
     "rev:cadcraft:perf": {
       "h": "ed32492c5f41",
       "en": "CADCraft was faster than AutoCAD at all four jobs we counted on a heavy drawing with 300,000 lines and shapes. The one you’d really feel is moving the whole drawing: about two seconds in CADCraft, about eleven in AutoCAD. Zooming out and making a PDF took AutoCAD about a second longer each, and opening the file took about a second in both."
+    },
+    "rev:cadcraft:method[0][0]": {
+      "h": "a01cf9ab4ba8",
+      "en": "Other features come from CADCraft’s documentation and public code. For DWG, hatches, plot styles, 3D modeling, sheet layouts and DXF, we read the sources for the Agent-Native version, 0.21.0."
+    },
+    "rev:cadcraft:method[1][0]": {
+      "h": "c9a3cf964cd7",
+      "en": "We also used 0.22.1 documentation and code, including the desktop app for DWG, CSV links and linked drawings. We used Autodesk’s documentation for AutoCAD."
+    },
+    "rev:cadcraft:method[2][0]": {
+      "h": "16dda4ea5753",
+      "en": "For compatibility, we used CADCraft web 0.21.0 and 20 public drawings. A drawing had to look right in CADCraft and again in AutoCAD, with the same page tabs and units."
+    },
+    "rev:cadcraft:method[3][0]": {
+      "h": "707e3a2f688e",
+      "en": "We counted only copies that kept our edit without any other changes. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change."
+    },
+    "rev:cadcraft:method[4][0]": {
+      "h": "dbc2d349c2df",
+      "en": "CADCraft added an empty layer to 17 copies. In another, two lines under the drill notes were cut short."
+    },
+    "rev:cadcraft:method[5][0]": {
+      "h": "90722432ed6f",
+      "en": "It couldn’t open the two DWGs, and none of the 20 passed. AutoCAD couldn’t open one of the copies CADCraft saved."
+    },
+    "rev:cadcraft:method[6][0]": {
+      "h": "20999707d539",
+      "en": "In 14, the drawing itself looked right in both apps."
+    },
+    "rev:cadcraft:method[7][0]": {
+      "h": "17560baecadb",
+      "en": "The 20 drawings are public files showing machine parts, panels and building components, published by seven companies and open hardware projects."
+    },
+    "rev:cadcraft:method[8][0]": {
+      "h": "84558908757e",
+      "en": "Most show a single part, and eight have fewer than 20 shapes. They don’t show how an app handles a full set of construction sheets."
+    },
+    "rev:cadcraft:method[9][0]": {
+      "h": "2897d3d2e509",
+      "en": "AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
+    },
+    "rev:cadcraft:method[10][0]": {
+      "h": "b05f22977fb7",
+      "en": "Each feature counts equally, with half credit for partial support. Last updated December 2026."
     },
     "rev:cadcraft:compat.heading": {
       "h": "7a8bf9aa90ee",
@@ -191,8 +235,8 @@
       "en": "Is CADCraft a good fit for floor plans?"
     },
     "rev:cadcraft:story:floor-plan.b[0].t[0]": {
-      "h": "76a261234c66",
-      "en": "**Yes, for a standalone plan you can deliver as a DXF or PDF.** AutoCAD users can keep drafting with typed commands. Put furniture and dimensions on separate layers to print a clean outline for one trade and a furnished plan for another."
+      "h": "2e3d9a6e3507",
+      "en": "**Yes, for a standalone plan you can deliver as a DXF or PDF.** Put furniture and dimensions on separate layers to print a clean outline for one trade and a furnished plan for another."
     },
     "rev:cadcraft:story:floor-plan.b[1].img[0].alt": {
       "h": "f97237dbb74e",

@@ -6,13 +6,53 @@
       "h": "a1ae251a32a4",
       "en": "Agent-Native Clips review 2027: Can it replace Loom?"
     },
-    "rev:clips:desc": {
-      "h": "9c467c9094e0",
-      "en": "Agent-Native Clips lets you trim screen recordings for free. See when it’s worth setting up your own storage and when to stick with Loom."
-    },
     "rev:clips:edition": {
       "h": "b0c68745eb32",
       "en": "Reviewed December 2026 · Beta · Based on documentation and public code"
+    },
+    "rev:clips:choice": {
+      "h": "e56f77099048",
+      "en": "A free, open-source Loom alternative with share links"
+    },
+    "rev:clips:reason": {
+      "h": "c2bc98a72769",
+      "en": "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**"
+    },
+    "rev:clips:headline": {
+      "h": "65868d0ad998",
+      "en": "Does Agent-Native Clips feel like Loom?"
+    },
+    "rev:clips:body": {
+      "h": "0ea870454c77",
+      "en": "As in Loom, **you record your screen, stop and send a link.**\n\n**Each recording has its own page** where people can react or leave a comment at a particular moment in the video."
+    },
+    "rev:clips:result": {
+      "h": "471fdf5c6d15",
+      "en": "You can trim and split recordings on the timeline for free. Storage and AI features can cost extra."
+    },
+    "rev:clips:snag": {
+      "h": "026eb110208c",
+      "en": "We found no dedicated Clips phone app for screen recording; its release notes only describe recording camera video in the Agent-Native mobile app."
+    },
+    "rev:clips:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:clips:tradeoff": {
+      "h": "9d63088e91db",
+      "en": "Loom stores your videos for you.\n\n**Clips lets you trim recordings and add passwords for free.**\n\nIts free Chrome extension can include browser logs in bug reports. Loom charges for those features.\n\nLoom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup."
+    },
+    "rev:clips:takeaway": {
+      "h": "bcffea5511ca",
+      "en": "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay to trim.** Record a typical walkthrough and check that you can download it before moving your library.\n\n**Stay with Loom if you record on your phone or want storage taken care of.** If your team relies on transcripts, check a recording of your own voice in Clips before you switch."
+    },
+    "rev:clips:feedback": {
+      "h": "b18a2b1e3642",
+      "en": "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We haven’t used a Loom account or checked its price list ourselves. We make Agent-Native Clips, and used its public documentation and code."
+    },
+    "rev:clips:desc": {
+      "h": "9c467c9094e0",
+      "en": "Agent-Native Clips lets you trim screen recordings for free. See when it’s worth setting up your own storage and when to stick with Loom."
     },
     "rev:clips:v.intro": {
       "h": "c86a92e5a07f",
@@ -30,49 +70,9 @@
       "h": "4ad74d62a088",
       "en": "**New recordings are public by default** unless an admin changes the setting. You can limit a video to your team or make it private."
     },
-    "rev:clips:choice": {
-      "h": "e56f77099048",
-      "en": "A free, open-source Loom alternative with share links"
-    },
-    "rev:clips:reason": {
-      "h": "c2bc98a72769",
-      "en": "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**"
-    },
     "rev:clips:win.alt": {
       "h": "45fe5ce1736e",
       "en": "A checkout walkthrough playing in Agent-Native Clips, with a list of chapters below the video and two comments beside it"
-    },
-    "rev:clips:headline": {
-      "h": "65868d0ad998",
-      "en": "Does Agent-Native Clips feel like Loom?"
-    },
-    "rev:clips:body": {
-      "h": "dc32046ab616",
-      "en": "As in Loom, you record your screen, stop and send a link. **Each recording has its own page** where people can react or leave a comment at a particular moment in the video."
-    },
-    "rev:clips:result": {
-      "h": "471fdf5c6d15",
-      "en": "You can trim and split recordings on the timeline for free. Storage and AI features can cost extra."
-    },
-    "rev:clips:snag": {
-      "h": "026eb110208c",
-      "en": "We found no dedicated Clips phone app for screen recording; its release notes only describe recording camera video in the Agent-Native mobile app."
-    },
-    "rev:clips:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:clips:tradeoff": {
-      "h": "ea55eb9ab2af",
-      "en": "Loom stores your videos for you. **Clips lets you trim recordings and add passwords for free.**\n\nIts free Chrome extension can include browser logs in bug reports. Loom charges for those features.\n\nLoom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup."
-    },
-    "rev:clips:takeaway": {
-      "h": "bcffea5511ca",
-      "en": "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay to trim.** Record a typical walkthrough and check that you can download it before moving your library.\n\n**Stay with Loom if you record on your phone or want storage taken care of.** If your team relies on transcripts, check a recording of your own voice in Clips before you switch."
-    },
-    "rev:clips:feedback": {
-      "h": "1ed9e2ef435b",
-      "en": "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We didn’t check Loom’s price list ourselves. For Agent-Native Clips we used its public documentation and code. We haven’t used a Loom account. We make Agent-Native Clips."
     },
     "rev:clips:method[0][0]": {
       "h": "393e5634c60f",
@@ -151,18 +151,22 @@
       "en": "Can I cut a mistake off the start or end?"
     },
     "rev:clips:story:fix-a-mistake.b[0].t[0]": {
-      "h": "5148f48c79dc",
-      "en": "**Yes, and trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back. Loom charges for trimming."
+      "h": "11a3f54eef76",
+      "en": "**Yes, and trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back."
     },
     "rev:clips:story:fix-a-mistake.b[1].t[0]": {
+      "h": "a1c3e9925578",
+      "en": "Loom charges for trimming."
+    },
+    "rev:clips:story:fix-a-mistake.b[2].t[0]": {
       "h": "657f4b32ea5c",
       "en": "**A trim only changes what plays.** The cut parts are still in the original file, so if they show something private, export the edited video, check it and share a new upload of that."
     },
-    "rev:clips:story:fix-a-mistake.b[2].t[0]": {
+    "rev:clips:story:fix-a-mistake.b[3].t[0]": {
       "h": "375ad65be041",
       "en": "The editor is still a preview that you have to switch on."
     },
-    "rev:clips:story:fix-a-mistake.b[3].img[0].alt": {
+    "rev:clips:story:fix-a-mistake.b[4].img[0].alt": {
       "h": "1bfc7d95b343",
       "en": "The Agent-Native Clips editor with the first and last parts of a recording grayed out on the timeline"
     },
@@ -223,8 +227,8 @@
       "en": "Is Agent-Native Clips free?"
     },
     "rev:clips:qa[0][1]": {
-      "h": "3d613bbb6fa2",
-      "en": "**The app is, but storage and AI may not be.** You connect Builder.io, which has a free tier, or storage of your own. Transcripts and summaries can use AI credits."
+      "h": "23d043e3e885",
+      "en": "**The app is, but storage and AI may not be.** You connect Builder.io, which has a free tier, or storage of your own.\n\nTranscripts and summaries can use AI credits."
     },
     "rev:clips:qa[0][2]": {
       "h": "8b78c2dc025a",
@@ -235,8 +239,8 @@
       "en": "Is Agent-Native Clips finished?"
     },
     "rev:clips:qa[1][1]": {
-      "h": "981aa7fba93f",
-      "en": "**Not yet. It’s in beta**, so expect some rough edges. Record something short first and check the result before you rely on it."
+      "h": "2b322e04b3ea",
+      "en": "**Not yet. It’s in beta**, so expect some rough edges.\n\nRecord something short first and check the result before you rely on it."
     },
     "rev:clips:qa[1][2]": {
       "h": "fbcab94a5f1f",
@@ -259,8 +263,8 @@
       "en": "Can people watch without an account?"
     },
     "rev:clips:qa[3][1]": {
-      "h": "870cd893d656",
-      "en": "**Yes.** New recordings are public by default unless an admin changes the setting. Check the Share panel before sending. You can add a password or limit access to your team."
+      "h": "cb9a0f1ef235",
+      "en": "**Yes.** New recordings are public by default unless an admin changes the setting.\n\nCheck the Share panel before sending. You can add a password or limit access to your team."
     },
     "rev:clips:qa[3][2]": {
       "h": "333a1d661736",
@@ -271,8 +275,8 @@
       "en": "Is there a limit on how long I can record?"
     },
     "rev:clips:qa[4][1]": {
-      "h": "4ebc0cf98eb5",
-      "en": "**We found no fixed limit, but your storage may have one.** Clips’ release notes mention recordings longer than five minutes. We haven’t tried a long one, so test a full-length recording and download before you rely on it."
+      "h": "55be72d803e2",
+      "en": "**We found no fixed limit, but your storage may have one.** Clips’ release notes mention recordings longer than five minutes.\n\nWe haven’t tried a long one, so test a full-length recording and download before you rely on it."
     },
     "rev:clips:qa[4][2]": {
       "h": "8b78c2dc025a",
@@ -289,6 +293,14 @@
     "rev:clips:qa[5][2]": {
       "h": "7058f36dca49",
       "en": "Copy chapters for Clips"
+    },
+    "rev:clips:rep:fb[0].q[0].text": {
+      "h": "758b2e9efca5",
+      "en": "On clips.agent-native.com, playback fails for every clip in my workspace, which uses bring-your-own S3 storage (workspace S3_* keys)."
+    },
+    "rev:clips:rep:fb[0].q[0].source": {
+      "h": "d0d0e2d04a04",
+      "en": "GitHub issue, September 26, 2026"
     },
     "rev:clips:note:length": {
       "h": "3351c9a2d0f5",

@@ -6,17 +6,57 @@
       "h": "01174ae71f25",
       "en": "HyperFrames review: Can it replace After Effects in 2027?"
     },
-    "rev:hyperframes:desc": {
-      "h": "cc94f5c54688",
-      "en": "HyperFrames turns a web page into finished video, so the same animated template can be re-rendered with new words or numbers. Keep After Effects for compositing and .aep projects."
-    },
     "rev:hyperframes:edition": {
       "h": "f26c72b56df8",
       "en": "December 2026 · Based on HyperFrames documentation, source code and short MP4 exports"
     },
+    "rev:hyperframes:choice": {
+      "h": "1b147e594793",
+      "en": "A free, open-source video tool for people who’d rather change a number than move a keyframe"
+    },
+    "rev:hyperframes:reason": {
+      "h": "0d2144d6aa2f",
+      "en": "HyperFrames is for videos you’ll make again. One template can turn out a new version whenever the words or numbers change."
+    },
+    "rev:hyperframes:headline": {
+      "h": "f4e7ba4dc6d0",
+      "en": "How different is HyperFrames from After Effects?"
+    },
+    "rev:hyperframes:body": {
+      "h": "5bc8c556da50",
+      "en": "**Expect to learn a new way of working, unless you already build web pages.** There’s a preview and a timeline, but the web page behind them is the real project.\n\nIf you don’t know HTML, an AI agent can make the changes.\n\n**HyperFrames fits videos you make again and again.** Compositing work stays in After Effects."
+    },
+    "rev:hyperframes:result": {
+      "h": "930031311415",
+      "en": "**Plan to export from the command line.** That made MP4s in our tests.\n\nIn the editor you install with Get, both our MP4 exports failed on a Mac, because version 0.10.42 couldn’t find Chrome or download its own copy."
+    },
+    "rev:hyperframes:snag": {
+      "h": "02f1e55de487",
+      "en": "For command-line exports, HyperFrames lists FFmpeg and a browser as requirements."
+    },
+    "rev:hyperframes:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:hyperframes:tradeoff": {
+      "h": "71db1c371ec0",
+      "en": "HyperFrames animates web graphics, including 3D scenes.\n\n**It has no green-screen keyer, no After Effects expressions and no way to open an .aep**, and we found tools for hands and faces but no general motion tracker. For compositing, it’s the wrong tool."
+    },
+    "rev:hyperframes:takeaway": {
+      "h": "60559feaf7d5",
+      "en": "**Choose HyperFrames if you keep making the same video with new words or numbers, or you already work with a coding agent.** Weekly charts, product updates and personalized intros suit it perfectly.\n\nStay with After Effects for one-off pieces you shape by hand and eye, and for anything with green screen or real compositing."
+    },
+    "rev:hyperframes:feedback": {
+      "h": "f511cfc824df",
+      "en": "One developer got a first cut of a demo from an AI agent. Another user found it painfully slow to edit footage on Linux."
+    },
+    "rev:hyperframes:desc": {
+      "h": "cc94f5c54688",
+      "en": "HyperFrames turns a web page into finished video, so the same animated template can be re-rendered with new words or numbers. Keep After Effects for compositing and .aep projects."
+    },
     "rev:hyperframes:v.intro": {
-      "h": "64c5e3c3f990",
-      "en": "HyperFrames treats a video as a web page that moves. You write the page, or describe what you want and let an AI agent write it, and HyperFrames turns it into a finished movie. If you’ve ever built a website, that will feel natural. If you’ve spent years dragging layers around, it’ll feel like starting over."
+      "h": "a787fdabcfa8",
+      "en": "HyperFrames treats a video as a web page that you write, or describe to an AI agent, and turns it into a finished movie. If you’ve ever built a website, that will feel natural, but after years of dragging layers around it’ll feel like starting over."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "6bb52864095d",
@@ -27,8 +67,8 @@
       "en": "**An agent can get you a long way in one go.** One person let theirs look around their app and asked for a demo video. It still needed a lot of polishing, but the first try did enough to make the video feel possible."
     },
     "rev:hyperframes:v.good[2]": {
-      "h": "1e11ae746719",
-      "en": "**You can stay on your own computer.** HeyGen says its open-source command line tool and the browser editor it opens are free to use without signing in. You’ll need an account for HyperFrames Studio, whether you use it on HeyGen’s website or download the app. You’ll also need one for HeyGen’s voices and avatars."
+      "h": "86c9ad45a69f",
+      "en": "**You can stay on your own computer.** HeyGen says its open-source command line tool and the browser editor it opens are free to use without signing in. You’ll need an account for HyperFrames Studio, on HeyGen’s website or in the app, and for HeyGen’s voices and avatars."
     },
     "rev:hyperframes:v.bad[0]": {
       "h": "4eb10cb7c946",
@@ -42,53 +82,21 @@
       "h": "d57ea1a4f4ae",
       "en": "**Trimming by hand can be a chore.** One person who edited a whole video found the timeline painfully slow on a powerful Linux computer."
     },
-    "rev:hyperframes:choice": {
-      "h": "1b147e594793",
-      "en": "A free, open-source video tool for people who’d rather change a number than move a keyframe"
-    },
-    "rev:hyperframes:reason": {
-      "h": "0d2144d6aa2f",
-      "en": "HyperFrames is for videos you’ll make again. One template can turn out a new version whenever the words or numbers change."
-    },
-    "rev:hyperframes:headline": {
-      "h": "7690197683cb",
-      "en": "Can HyperFrames replace After Effects?"
-    },
-    "rev:hyperframes:body": {
-      "h": "562eed5ffed4",
-      "en": "**HyperFrames fits videos you make again and again.** Its guide shows how to select a title and change its size or font on the canvas, but the web page behind it is the real project. If you know HTML, that is freeing. If you do not, an AI agent can make the changes, and HyperFrames is built for that too. Compositing work stays in After Effects."
-    },
-    "rev:hyperframes:result": {
-      "h": "6caf85ed1a7c",
-      "en": "**Plan to export from the command line.** That made MP4s in our tests. In the editor you install with Get, both our MP4 exports failed on a Mac, because version 0.10.42 couldn’t find Chrome or download its own copy."
-    },
-    "rev:hyperframes:snag": {
-      "h": "02f1e55de487",
-      "en": "For command-line exports, HyperFrames lists FFmpeg and a browser as requirements."
-    },
-    "rev:hyperframes:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:hyperframes:tradeoff": {
-      "h": "88566dfa7ff6",
-      "en": "HyperFrames animates web graphics, including 3D scenes. **It has no green-screen keyer, no After Effects expressions and no way to open an .aep**, and we found tools for hands and faces but no general motion tracker. For compositing, it’s the wrong tool."
-    },
-    "rev:hyperframes:takeaway": {
-      "h": "af93647aa25a",
-      "en": "**Choose HyperFrames if you keep making the same video with new words or numbers, or you already work with a coding agent.** Weekly charts, product updates and personalized intros suit it perfectly. Stay with After Effects for one-off pieces you shape by hand and eye, and for anything with green screen or real compositing."
-    },
-    "rev:hyperframes:feedback": {
-      "h": "f511cfc824df",
-      "en": "One developer got a first cut of a demo from an AI agent. Another user found it painfully slow to edit footage on Linux."
-    },
     "rev:hyperframes:method[0][0]": {
       "h": "b9f27fe36549",
       "en": "After Effects is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
     "rev:hyperframes:method[1][0]": {
-      "h": "146079b8109c",
-      "en": "We checked HyperFrames features against its documentation and source code. We rendered short MP4s with its command-line tool and tried MP4 export twice in the editor Get installs, version 0.10.42, on a Mac. For After Effects projects, we scanned the 762 installed files of version 0.10.42 on Ubuntu 24.04.5 (x86_64) and found no .aep importer, checked that FFmpeg has no .aep reader, and opened the Studio editor, whose Assets import accepts only video, image, audio and fonts. That covers the command-line version and the Studio editor it opens, not the separate desktop app. HyperFrames can play Lottie animations exported from After Effects, which is a separate file."
+      "h": "cc77dc768b43",
+      "en": "We checked HyperFrames features against its documentation and source code. We rendered short MP4s with its command-line tool and tried MP4 export twice in the editor Get installs, version 0.10.42, on a Mac."
+    },
+    "rev:hyperframes:method[2][0]": {
+      "h": "445d9fc880a4",
+      "en": "For After Effects projects, we scanned the 762 installed files of version 0.10.42 on Ubuntu 24.04.5 (x86_64) and found no .aep importer, checked that FFmpeg has no .aep reader, and opened the Studio editor, whose Assets import accepts only video, image, audio and fonts. That covers the command-line version and the Studio editor it opens, not the separate desktop app."
+    },
+    "rev:hyperframes:method[3][0]": {
+      "h": "a7d7c483bca5",
+      "en": "HyperFrames can play Lottie animations exported from After Effects, which is a separate file."
     },
     "rev:hyperframes:compat.heading": {
       "h": "7fb692c301b4",
@@ -142,23 +150,55 @@
       "h": "2a4f82cdfd49",
       "en": "You’ll need FFmpeg and a browser. Both MP4 exports failed on a Mac in the editor you install with Get, version 0.10.42."
     },
+    "rev:hyperframes:story:your-footage.heading": {
+      "h": "0eda39791898",
+      "en": "Can you use your own footage, not just graphics?"
+    },
+    "rev:hyperframes:story:your-footage.b[0].t[0]": {
+      "h": "bac3204551d6",
+      "en": "**Yes. Your clips sit on a timeline under the title.** This short film has seven clips with a title over the first one."
+    },
+    "rev:hyperframes:story:your-footage.b[1].t[0]": {
+      "h": "621855bb965b",
+      "en": "The project is still a web page, so expect some changes to need code or an AI agent."
+    },
+    "rev:hyperframes:story:your-footage.b[2].img[0].alt": {
+      "h": "d26fa6a457f7",
+      "en": "A short film in HyperFrames, with the title Arctic Norway over a snowy river valley and seven clips on the timeline"
+    },
+    "rev:hyperframes:story:your-footage.credit[0]": {
+      "h": "4af16dbcf78f",
+      "en": "anotherview"
+    },
+    "rev:hyperframes:story:your-footage.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:hyperframes:story:your-footage.credit[2]": {
+      "h": "afce57636292",
+      "en": "CC BY 3.0"
+    },
     "rev:hyperframes:story:new-numbers.heading": {
       "h": "f969d68c0c49",
       "en": "Can you make the same video again with new numbers?"
     },
     "rev:hyperframes:story:new-numbers.b[0].t[0]": {
-      "h": "39f806350309",
-      "en": "Yes, if you build the chart as a template that takes its numbers from data. Put in next year’s figures and the numbers, bars and year change. **The layout stays put**, so you don’t have to build the chart again. An ordinary video won’t update this way."
+      "h": "710feb2ea861",
+      "en": "Yes, if you build the chart as a template that takes its numbers from data. Put in next year’s figures and the numbers, bars and year change."
     },
-    "rev:hyperframes:story:new-numbers.b[1].img[0].alt": {
+    "rev:hyperframes:story:new-numbers.b[1].t[0]": {
+      "h": "cc878372cc5a",
+      "en": "**The layout stays put**, so you don’t have to build the chart again. An ordinary video won’t update this way."
+    },
+    "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
       "h": "d2245d07ee33",
       "en": "A bar chart titled Harbor ferry riders in HyperFrames, rising from 310 in January to 780 in June 2025"
     },
-    "rev:hyperframes:story:new-numbers.b[1].img[1].alt": {
+    "rev:hyperframes:story:new-numbers.b[2].img[1].alt": {
       "h": "38d07b539b6f",
       "en": "The same bar chart with 2026 numbers, going from 520 in January to 870 in June"
     },
-    "rev:hyperframes:story:new-numbers.b[2].t[0]": {
+    "rev:hyperframes:story:new-numbers.b[3].t[0]": {
       "h": "d9ea51097aea",
       "en": "That suits a weekly sales report, or an intro you make for each person on a list. If you only need the video once, building a template is extra work."
     },
@@ -179,14 +219,18 @@
       "en": "Can you change a title without touching the code?"
     },
     "rev:hyperframes:story:without-code.b[0].t[0]": {
-      "h": "a04bd627cdad",
-      "en": "Yes, for simple changes. **Click the title in the preview, and its settings open on the right.** You’ll find the words there, along with the font, size, weight and spacing."
+      "h": "f46c7b237121",
+      "en": "Yes, for simple changes."
     },
-    "rev:hyperframes:story:without-code.b[1].img[0].alt": {
+    "rev:hyperframes:story:without-code.b[1].t[0]": {
+      "h": "02e68a98dc46",
+      "en": "**Click the title in the preview, and its settings open on the right.** You’ll find the words there, along with the font, size, weight and spacing."
+    },
+    "rev:hyperframes:story:without-code.b[2].img[0].alt": {
       "h": "303164d7c7c8",
       "en": "The title Harbor ferry riders selected in the HyperFrames preview, with its words, font, size and weight in the panel on the right"
     },
-    "rev:hyperframes:story:without-code.b[2].t[0]": {
+    "rev:hyperframes:story:without-code.b[3].t[0]": {
       "h": "27635213470d",
       "en": "Changing how things move can still mean opening the code."
     },
@@ -219,8 +263,8 @@
       "en": "Do I need to know how to code to use HyperFrames?"
     },
     "rev:hyperframes:qa[1][1]": {
-      "h": "d592fee0e236",
-      "en": "**No, but it helps.** You can describe a video to an AI agent and get a working project. Being able to read the page and change a word yourself saves a lot of back and forth."
+      "h": "b5d85c1200ac",
+      "en": "**No, but it helps.** You can describe a video to an AI agent and get a working project.\n\nBeing able to read the page and change a word yourself saves a lot of back and forth."
     },
     "rev:hyperframes:qa[1][2]": {
       "h": "f9b90d6c8ff2",
@@ -231,8 +275,8 @@
       "en": "Can I use HyperFrames without signing in?"
     },
     "rev:hyperframes:qa[2][1]": {
-      "h": "a01b1736827d",
-      "en": "**Yes, with the command line tool.** It makes videos on your own computer and opens a local editor, with no account. The Studio app asks for a free HeyGen account."
+      "h": "4f453d4f27da",
+      "en": "**Yes, with the command line tool.** It makes videos on your own computer and opens a local editor, with no account.\n\nThe Studio app asks for a free HeyGen account."
     },
     "rev:hyperframes:qa[2][2]": {
       "h": "61bd0f0c2372",
@@ -243,8 +287,8 @@
       "en": "Can HyperFrames export a transparent title?"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "cb10ef84fe7a",
-      "en": "**HyperFrames’ rendering guide lists MOV and WebM for transparent video.** Leave the background empty, and choose MOV if it’s going into Premiere Pro, Final Cut Pro or DaVinci Resolve. An MP4 fills the background in."
+      "h": "2221c702a982",
+      "en": "**HyperFrames’ rendering guide lists MOV and WebM for transparent video.** Leave the background empty, and choose MOV if it’s going into Premiere Pro, Final Cut Pro or DaVinci Resolve.\n\nAn MP4 fills the background in."
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",

@@ -6,13 +6,53 @@
       "h": "cf437c371492",
       "en": "LibreCAD review: Can it replace AutoCAD?"
     },
-    "rev:librecad:desc": {
-      "h": "f69efa9c2117",
-      "en": "LibreCAD draws 2D plans and parts you exchange as DXF and print as a scaled PDF sheet. See how its sheets, units and text survive a round trip."
-    },
     "rev:librecad:edition": {
       "h": "7ef990e10587",
       "en": "Tested December 2026 · LibreCAD 2.2.1.6 on Linux (Debian 13.7)"
+    },
+    "rev:librecad:choice": {
+      "h": "6313f0e3ea08",
+      "en": "A free, open-source AutoCAD alternative for 2D plans and parts"
+    },
+    "rev:librecad:reason": {
+      "h": "ae7285ed5d72",
+      "en": "LibreCAD suits 2D work you can finish on one sheet. You can draft from measurements and send a scaled PDF, but a client who expects an editable AutoCAD drawing back may need to change how you exchange files."
+    },
+    "rev:librecad:headline": {
+      "h": "aa76fd7b83b3",
+      "en": "How familiar is LibreCAD after AutoCAD?"
+    },
+    "rev:librecad:body": {
+      "h": "0589ba51e51b",
+      "en": "**You can still enter a point relative to the last one with @ and snap dimensions to endpoints.** Watch the shortcuts, though, because “tr” starts a circle tool in LibreCAD and “tm” trims a line."
+    },
+    "rev:librecad:result": {
+      "h": "a0cdb4a0dde9",
+      "en": "For a drawing with lots of layers, the Layer Tree keeps useful controls together. You can hide the furniture with the eye icon, or lock a section to select what’s underneath it."
+    },
+    "rev:librecad:snag": {
+      "h": "ef09c4424baa",
+      "en": "Snap to both endpoints before adding a dimension. By eye, we got 111 for a section that measured 110 with the endpoints selected."
+    },
+    "rev:librecad:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:librecad:tradeoff": {
+      "h": "a7570e13d394",
+      "en": "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes. Our saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first."
+    },
+    "rev:librecad:takeaway": {
+      "h": "2b9ce087b57c",
+      "en": "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and check a known dimension in the exported PDF. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** A readable plan doesn’t tell you what happened to the sheets. Keep the originals until the recipient has checked the copy."
+    },
+    "rev:librecad:feedback": {
+      "h": "ae4bf5c84aac",
+      "en": "We tested LibreCAD 2.2.1.6 on Linux."
+    },
+    "rev:librecad:desc": {
+      "h": "f69efa9c2117",
+      "en": "LibreCAD draws 2D plans and parts you exchange as DXF and print as a scaled PDF sheet. See how its sheets, units and text survive a round trip."
     },
     "rev:librecad:v.intro": {
       "h": "dc356a2c6a90",
@@ -42,14 +82,6 @@
       "h": "983603229ee1",
       "en": "**Proofread the part numbers.** LibreCAD displayed “Arial” inside the labels on a cutting plan. On a separate electrical drawing, Cyrillic letters appeared as diamonds on our system."
     },
-    "rev:librecad:choice": {
-      "h": "6313f0e3ea08",
-      "en": "A free, open-source AutoCAD alternative for 2D plans and parts"
-    },
-    "rev:librecad:reason": {
-      "h": "ae7285ed5d72",
-      "en": "LibreCAD suits 2D work you can finish on one sheet. You can draft from measurements and send a scaled PDF, but a client who expects an editable AutoCAD drawing back may need to change how you exchange files."
-    },
     "rev:librecad:win.alt": {
       "h": "96644ed64e72",
       "en": "A three-bedroom home with labeled rooms and a carport in LibreCAD, with glazing highlighted in the Layer Tree"
@@ -65,38 +97,6 @@
     "rev:librecad:slides[1].alt": {
       "h": "bec412a1564f",
       "en": "LibreCAD shows the furnished River House floor plan in green and cyan beside the Layer Tree"
-    },
-    "rev:librecad:headline": {
-      "h": "647660b42609",
-      "en": "Can I keep drawing from the keyboard?"
-    },
-    "rev:librecad:body": {
-      "h": "f7496c90a6f3",
-      "en": "**If you draft by measurement in AutoCAD, the keyboard will feel familiar.** You can enter a point relative to the last one with @ and snap dimensions to endpoints.\n\nSome shortcuts change meaning. Typing “tr” starts a circle tool in LibreCAD. Use “tm” for Trim."
-    },
-    "rev:librecad:result": {
-      "h": "a0cdb4a0dde9",
-      "en": "For a drawing with lots of layers, the Layer Tree keeps useful controls together. You can hide the furniture with the eye icon, or lock a section to select what’s underneath it."
-    },
-    "rev:librecad:snag": {
-      "h": "ef09c4424baa",
-      "en": "Snap to both endpoints before adding a dimension. By eye, we got 111 for a section that measured 110 with the endpoints selected."
-    },
-    "rev:librecad:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:librecad:tradeoff": {
-      "h": "a7570e13d394",
-      "en": "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes. Our saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first."
-    },
-    "rev:librecad:takeaway": {
-      "h": "2b9ce087b57c",
-      "en": "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and check a known dimension in the exported PDF. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** A readable plan doesn’t tell you what happened to the sheets. Keep the originals until the recipient has checked the copy."
-    },
-    "rev:librecad:feedback": {
-      "h": "b8141015d212",
-      "en": "We tested LibreCAD 2.2.1.6 on Linux. A script prepared our own starting drawings. We used the drawing tools for the edits, including snaps, layers, blocks, hatches and circular copies. AutoCAD features come from Autodesk’s documentation. Remaining details come from LibreCAD’s documentation and public source code.\n\nIn our first set of 20 drawings, we added a layer to each DXF we could open, then added a note to a fresh copy of each. All 18 readable DXFs kept the note. Four had lettering or layout problems. Six additional files included the three-bedroom house. All five DWG files we tried failed to open. We tried each at least twice. We inspected the reopened drawings in LibreCAD and used scripts to check notes, objects and layouts.\n\nFor compatibility, we used 20 public drawings. A drawing had to look right in LibreCAD and again in AutoCAD. We counted only copies that kept our edit without any other changes. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change. LibreCAD added unused line types to all 18 copies it saved and couldn’t open the two DWGs, so none of the 20 passed. AutoCAD couldn’t open one of the copies LibreCAD saved. In 12, the drawing itself looked right in both apps. LibreCAD also changed the units in three of those 12 and lost page tabs in four of the 18 copies. Our first view of two others showed only a corner, so we couldn’t judge how they looked. AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nFor the 1:50 scale check, a script measured a 13.5 m span at 270.065 mm in the A3 PDF, against 270 mm expected.\n\nThe Features grade compares LibreCAD with AutoCAD’s professional tools and gives every row equal weight. It doesn’t rate how well LibreCAD handles a simple 2D drawing. The comments quoted here come from Hacker News. Last updated December 2026."
     },
     "rev:librecad:perf": {
       "h": "fd64d92ba47d",
@@ -133,6 +133,66 @@
     "rev:librecad:perfText.short[05c15222c29f]": {
       "h": "1ce303a3b27f",
       "en": "Move everything"
+    },
+    "rev:librecad:method[0][0]": {
+      "h": "abd46d02fda6",
+      "en": "A script prepared our own starting drawings. We used the drawing tools for the edits, including snaps, layers, blocks, hatches and circular copies."
+    },
+    "rev:librecad:method[1][0]": {
+      "h": "538dea068d44",
+      "en": "AutoCAD features come from Autodesk’s documentation. Remaining details come from LibreCAD’s documentation and public source code."
+    },
+    "rev:librecad:method[2][0]": {
+      "h": "f83d2124bac5",
+      "en": "In our first set of 20 drawings, we added a layer to each DXF we could open, then added a note to a fresh copy of each. All 18 readable DXFs kept the note."
+    },
+    "rev:librecad:method[3][0]": {
+      "h": "bb3573df3209",
+      "en": "Four had lettering or layout problems. Six additional files included the three-bedroom house."
+    },
+    "rev:librecad:method[4][0]": {
+      "h": "4b0202621ba2",
+      "en": "All five DWG files we tried failed to open."
+    },
+    "rev:librecad:method[5][0]": {
+      "h": "da68c4d14bdc",
+      "en": "We tried each at least twice. We inspected the reopened drawings in LibreCAD and used scripts to check notes, objects and layouts."
+    },
+    "rev:librecad:method[6][0]": {
+      "h": "733c764c69e2",
+      "en": "For compatibility, we used 20 public drawings. A drawing had to look right in LibreCAD and again in AutoCAD."
+    },
+    "rev:librecad:method[7][0]": {
+      "h": "707e3a2f688e",
+      "en": "We counted only copies that kept our edit without any other changes. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change."
+    },
+    "rev:librecad:method[8][0]": {
+      "h": "5d06b52a5dff",
+      "en": "LibreCAD added unused line types to all 18 copies it saved and couldn’t open the two DWGs, so none of the 20 passed. AutoCAD couldn’t open one of the copies LibreCAD saved."
+    },
+    "rev:librecad:method[9][0]": {
+      "h": "b83b15645637",
+      "en": "In 12, the drawing itself looked right in both apps. LibreCAD also changed the units in three of those 12 and lost page tabs in four of the 18 copies."
+    },
+    "rev:librecad:method[10][0]": {
+      "h": "84373b8fd8a6",
+      "en": "Our first view of two others showed only a corner, so we couldn’t judge how they looked."
+    },
+    "rev:librecad:method[11][0]": {
+      "h": "2897d3d2e509",
+      "en": "AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
+    },
+    "rev:librecad:method[12][0]": {
+      "h": "dd6a4beb1130",
+      "en": "For the 1:50 scale check, a script measured a 13.5 m span at 270.065 mm in the A3 PDF, against 270 mm expected."
+    },
+    "rev:librecad:method[13][0]": {
+      "h": "2a09f942a6e1",
+      "en": "The Features grade compares LibreCAD with AutoCAD’s professional tools and gives every row equal weight. It doesn’t rate how well LibreCAD handles a simple 2D drawing."
+    },
+    "rev:librecad:method[14][0]": {
+      "h": "c336dee94253",
+      "en": "The comments quoted here come from Hacker News. Last updated December 2026."
     },
     "rev:librecad:compat.heading": {
       "h": "f1e9c9a94ca1",
@@ -191,8 +251,8 @@
       "en": "Can I change every copy of a symbol at once?"
     },
     "rev:librecad:story:repeated-symbols.body": {
-      "h": "8d3c06d184a2",
-      "en": "**Yes, provided the copies share a block.** That makes it easy to revise a symbol throughout a plan. LibreCAD’s manual warns that each insert from the Library Browser creates an independent block. Place subsequent copies from the Block List to keep them linked."
+      "h": "b2393d91d280",
+      "en": "**Yes, provided the copies share a block.** That makes it easy to revise a symbol throughout a plan.\n\nLibreCAD’s manual warns that each insert from the Library Browser creates an independent block. Place subsequent copies from the Block List to keep them linked."
     },
     "rev:librecad:story:repeated-symbols.img[0].alt": {
       "h": "c798c622822f",
@@ -203,12 +263,12 @@
       "en": "LibreCAD’s guide to linked blocks"
     },
     "rev:librecad:story:stretch-dimensions.heading": {
-      "h": "d6816fbc92d1",
-      "en": "Will dimensions follow an edit?"
+      "h": "96b5ce200ba3",
+      "en": "Can I trust the shape after stretching a drawing?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "3c858c781407",
-      "en": "**Check the shape and the dimension separately.** Include the dimension points when stretching a part. Even with the new measurement showing, edges that were square can end up sloping. We couldn’t confirm that dimensions follow edits automatically."
+      "h": "bfabb3f1f665",
+      "en": "**Check the shape even when the dimension looks right.** Include the dimension points when stretching a part.\n\nOur dimension changed from 37 to 47, but the square shoulders turned into slopes. We couldn’t confirm that dimensions follow edits automatically."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -223,8 +283,8 @@
       "en": "Can I export a floor plan to scale?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "b1690830e2d5",
-      "en": "**Yes, for a single sheet.** The scale was accurate in the exported PDF once the drawing units were correct. A mix-up between meters and millimeters can still look convincing in the preview. For a paper copy, print at actual size and check a known length with a ruler. We checked the PDF only."
+      "h": "2f338c011313",
+      "en": "**Yes, for a single sheet.** The scale was accurate in the exported PDF once the drawing units were correct.\n\nA mix-up between meters and millimeters can still look convincing in the preview. For a paper copy, print at actual size and check a known length with a ruler.\n\nWe checked the PDF only."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -235,12 +295,12 @@
       "en": "LibreCAD shows the River House drawing without furniture after saving the two-sheet example"
     },
     "rev:librecad:story:part-labels.heading": {
-      "h": "878d0be1272e",
-      "en": "Will the labels still make sense?"
+      "h": "84a380d3cd09",
+      "en": "Will the labels on a cutting plan stay readable?"
     },
     "rev:librecad:story:part-labels.body": {
-      "h": "d4fe648728de",
-      "en": "**Proofread labels before sending a drawing to a shop.** Font instructions appeared as extra text on a cutting plan, and some Cyrillic labels displayed as diamonds on our system. Ask for a reference PDF so you can distinguish a display problem from a wrong part number."
+      "h": "1def47d07176",
+      "en": "**We saw font instructions in the labels on a cutting plan and diamonds in place of some Cyrillic letters.** Ask for a reference PDF so you can distinguish a display problem from a wrong part number."
     },
     "rev:librecad:story:part-labels.img[0].alt": {
       "h": "d47b4c71d6a2",

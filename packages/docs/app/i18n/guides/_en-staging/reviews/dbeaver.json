@@ -6,10 +6,6 @@
       "h": "f904bd4ea88a",
       "en": "DBeaver review: Can it replace DataGrip or TablePlus?"
     },
-    "rev:dbeaver:desc": {
-      "h": "1d4d89ebaefd",
-      "en": "DBeaver Community is a free SQL editor that keeps several databases in one window. It draws links between tables and previews edits as SQL before they run. Renaming a column across queries needs care, and charts of query results are a paid extra."
-    },
     "rev:dbeaver:edition": {
       "h": "4e0600d6f6c9",
       "en": "Tested December 2026 · DBeaver Community 26.3.1 · On a Mac, with PostgreSQL"
@@ -18,34 +14,6 @@
       "h": "9b15c151d8ba",
       "en": "DBeaver Community has room for two tables and the query that joins them. That’s one tab more than free TablePlus allows. If you’re switching from DataGrip, what happens when you need to rename a column across several queries?"
     },
-    "rev:dbeaver:v.intro": {
-      "h": "4c2de97f79e0",
-      "en": "**Explore a PostgreSQL database, edit a row and read a query plan without leaving the app.** DBeaver Community does all three for free. The harder choice comes if you often change a database’s structure or turn query results into charts."
-    },
-    "rev:dbeaver:v.good[0]": {
-      "h": "07918c6c7162",
-      "en": "**You can keep related tables open.** Check both sides of a join while you work on the query in a third tab. Free TablePlus stops at two tabs."
-    },
-    "rev:dbeaver:v.good[1]": {
-      "h": "0e755735458d",
-      "en": "**You can find your way around a new database.** DBeaver draws a line between related tables. On PostgreSQL you can also see the steps the database plans to take when it runs your query."
-    },
-    "rev:dbeaver:v.good[2]": {
-      "h": "73965435af4b",
-      "en": "**You can catch a mistake before you save.** In the SQL preview, SET shows the new value and WHERE identifies the row. You can check both before the change reaches the database."
-    },
-    "rev:dbeaver:v.bad[0]": {
-      "h": "bce333bebbb5",
-      "en": "**The screen is busy.** Toolbars surround both the SQL editor and the results. If you like the space TablePlus leaves for your query, try hiding the buttons you rarely use."
-    },
-    "rev:dbeaver:v.bad[1]": {
-      "h": "7fc033bc4362",
-      "en": "**Some familiar tools cost extra.** DBeaver lists charts of query results and MongoDB support in Lite, at $113 a year. Comparing the rows in two whole tables takes Enterprise, at $255 a year, or Ultimate."
-    },
-    "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "en": "**Renaming a column takes more care.** JetBrains shows how DataGrip lists the queries a rename would affect. We couldn’t find an equivalent in DBeaver, so check your saved SQL for the old name."
-    },
     "rev:dbeaver:choice": {
       "h": "b969bf86b8b2",
       "en": "A free, open-source DataGrip and TablePlus alternative for Mac, Windows and Linux"
@@ -53,26 +21,6 @@
     "rev:dbeaver:reason": {
       "h": "e9f6cacf8610",
       "en": "DBeaver draws the links between tables and lets you check an edit before you save it. The window is busier than TablePlus, and DataGrip offers more help with changes across queries."
-    },
-    "rev:dbeaver:win.alt": {
-      "h": "9c2f70b2998c",
-      "en": "A query ranking airline routes by revenue in DBeaver, with its results below."
-    },
-    "rev:dbeaver:slides[0].alt": {
-      "h": "9f1e4d3c35be",
-      "en": "Nine tables of an airline database in DBeaver, with lines between the linked ones."
-    },
-    "rev:dbeaver:slides[1].alt": {
-      "h": "619bbab5e782",
-      "en": "A window in DBeaver showing the SQL that will change one flight to Delayed."
-    },
-    "rev:dbeaver:slides[2].alt": {
-      "h": "303db7330aa7",
-      "en": "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back."
-    },
-    "rev:dbeaver:slides[2].clip.alt": {
-      "h": "303db7330aa7",
-      "en": "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back."
     },
     "rev:dbeaver:headline": {
       "h": "d25c9b5c21a3",
@@ -103,14 +51,74 @@
       "en": "**Switch to DBeaver Community** if you need more than two tabs for everyday queries and edits, or want a free way to explore databases at work.\n\n**Keep DataGrip** if you often rename columns across queries or compare whole tables. It’s free for non-commercial use.\n\n**Keep TablePlus** if you like its simpler layout or often turn query results into charts."
     },
     "rev:dbeaver:feedback": {
-      "h": "d141e59bd007",
-      "en": "This review covers DBeaver Community for Mac. We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite. The feature comparison uses DataGrip as the reference. Most of DBeaver’s user feedback comes from Hacker News."
+      "h": "b5e1e12001f2",
+      "en": "This review covers DBeaver Community for Mac."
+    },
+    "rev:dbeaver:desc": {
+      "h": "1d4d89ebaefd",
+      "en": "DBeaver Community is a free SQL editor that keeps several databases in one window. It draws links between tables and previews edits as SQL before they run. Renaming a column across queries needs care, and charts of query results are a paid extra."
+    },
+    "rev:dbeaver:v.intro": {
+      "h": "4c2de97f79e0",
+      "en": "**Explore a PostgreSQL database, edit a row and read a query plan without leaving the app.** DBeaver Community does all three for free. The harder choice comes if you often change a database’s structure or turn query results into charts."
+    },
+    "rev:dbeaver:v.good[0]": {
+      "h": "07918c6c7162",
+      "en": "**You can keep related tables open.** Check both sides of a join while you work on the query in a third tab. Free TablePlus stops at two tabs."
+    },
+    "rev:dbeaver:v.good[1]": {
+      "h": "0e755735458d",
+      "en": "**You can find your way around a new database.** DBeaver draws a line between related tables. On PostgreSQL you can also see the steps the database plans to take when it runs your query."
+    },
+    "rev:dbeaver:v.good[2]": {
+      "h": "73965435af4b",
+      "en": "**You can catch a mistake before you save.** In the SQL preview, SET shows the new value and WHERE identifies the row. You can check both before the change reaches the database."
+    },
+    "rev:dbeaver:v.bad[0]": {
+      "h": "bce333bebbb5",
+      "en": "**The screen is busy.** Toolbars surround both the SQL editor and the results. If you like the space TablePlus leaves for your query, try hiding the buttons you rarely use."
+    },
+    "rev:dbeaver:v.bad[1]": {
+      "h": "7fc033bc4362",
+      "en": "**Some familiar tools cost extra.** DBeaver lists charts of query results and MongoDB support in Lite, at $113 a year. Comparing the rows in two whole tables takes Enterprise, at $255 a year, or Ultimate."
+    },
+    "rev:dbeaver:v.bad[2]": {
+      "h": "e75aff11cf34",
+      "en": "**Renaming a column takes more care.** JetBrains shows how DataGrip lists the queries a rename would affect. We couldn’t find an equivalent in DBeaver, so check your saved SQL for the old name."
+    },
+    "rev:dbeaver:win.alt": {
+      "h": "9c2f70b2998c",
+      "en": "A query ranking airline routes by revenue in DBeaver, with its results below."
+    },
+    "rev:dbeaver:slides[0].alt": {
+      "h": "9f1e4d3c35be",
+      "en": "Nine tables of an airline database in DBeaver, with lines between the linked ones."
+    },
+    "rev:dbeaver:slides[1].alt": {
+      "h": "619bbab5e782",
+      "en": "A window in DBeaver showing the SQL that will change one flight to Delayed."
+    },
+    "rev:dbeaver:slides[2].alt": {
+      "h": "303db7330aa7",
+      "en": "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back."
+    },
+    "rev:dbeaver:slides[2].clip.alt": {
+      "h": "303db7330aa7",
+      "en": "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back."
     },
     "rev:dbeaver:perf": {
       "h": "d92dfbd07c60",
       "en": "On PostgreSQL, DBeaver saved about 16 seconds exporting two million rows to CSV. DataGrip saved about 19 seconds loading 50,000 rows for browsing."
     },
     "rev:dbeaver:method[0][0]": {
+      "h": "95095e49f051",
+      "en": "We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite."
+    },
+    "rev:dbeaver:method[1][0]": {
+      "h": "af662a5db26c",
+      "en": "The feature comparison uses DataGrip as the reference. Most of DBeaver’s user feedback comes from Hacker News."
+    },
+    "rev:dbeaver:method[2][0]": {
       "h": "4a2958369d36",
       "en": "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community."
     },
@@ -227,14 +235,26 @@
       "en": "DBeaver’s AI chat"
     },
     "rev:dbeaver:qa[5][0]": {
+      "h": "7b06b50790a2",
+      "en": "Can a coding assistant use DBeaver through MCP?"
+    },
+    "rev:dbeaver:qa[5][1]": {
+      "h": "1a43ae94134a",
+      "en": "**DBeaver Community connects through DataDam, an online service you sign in to.** DBeaver’s guide puts a local MCP server in the paid editions."
+    },
+    "rev:dbeaver:qa[5][2]": {
+      "h": "7c3c68c35d40",
+      "en": "DBeaver’s DataDam MCP guide"
+    },
+    "rev:dbeaver:qa[6][0]": {
       "h": "388afddf8d3c",
       "en": "What can mods add to DBeaver?"
     },
-    "rev:dbeaver:qa[5][1]": {
+    "rev:dbeaver:qa[6][1]": {
       "h": "6aa6cc5ba1ab",
       "en": "**Compare results shows what changed between two open results.** It checks only the rows already loaded. Choose a column with unique values and no nulls in either result. Copy Mermaid turns selected tables and their links into a diagram you can paste into a README."
     },
-    "rev:dbeaver:qa[5][2]": {
+    "rev:dbeaver:qa[6][2]": {
       "h": "1347c93b2abc",
       "en": "Mods for DBeaver"
     },
@@ -331,8 +351,8 @@
       "en": "Can DBeaver handle everyday queries?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "23ea51d8dc59",
-      "en": "Yes. **You can read the results without leaving the SQL editor**, and DBeaver’s guide explains how to get suggestions for table and column names as you type. **Showing 50,000 rows can pause the app.** After we raised the row limit from its usual 200, DBeaver paused for about 20 seconds with PostgreSQL and about eight with SQLite, then recovered on its own. Raise the limit only as far as you need."
+      "h": "f3adc272756c",
+      "en": "**You can read the results without leaving the SQL editor**, and DBeaver’s guide explains how to get suggestions for table and column names as you type.\n\n**Showing 50,000 rows can pause the app.** After we raised the row limit from its usual 200, DBeaver paused for about 20 seconds with PostgreSQL and about eight with SQLite, then recovered on its own."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -363,12 +383,12 @@
       "en": ". Single runs, not a comparison."
     },
     "rev:dbeaver:st:fixing-data.heading": {
-      "h": "888e7d893508",
-      "en": "Can DBeaver stop me breaking live data?"
+      "h": "857f76371965",
+      "en": "Can I check a database edit before it goes live?"
     },
     "rev:dbeaver:st:fixing-data.body": {
-      "h": "64d27bd47c74",
-      "en": "It helps a lot, once you tell it which database is live. A changed cell waits until you save, and you can read the SQL first. **DBeaver’s guide says the Production setting marks the connection in red and asks you to confirm changes.** One person who works this way says, “I sorta stopped making unrecoverable mistakes.” Check the connection type before you edit live data. DataGrip and TablePlus also hold table edits until you submit them."
+      "h": "c8d5df8d8eba",
+      "en": "**You can read the SQL behind a changed cell before you save it.** DataGrip and TablePlus also hold table edits until you submit them.\n\nCheck the connection type before editing live data. DBeaver’s guide says the Production setting marks the connection in red and asks you to confirm changes.\n\nOne person who works this way says, “I sorta stopped making unrecoverable mistakes.”"
     },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",
@@ -423,8 +443,8 @@
       "en": "Can DBeaver show how my tables connect?"
     },
     "rev:dbeaver:st:database-diagram.body": {
-      "h": "36ab3b75524e",
-      "en": "Yes. **Follow the lines to see which columns connect two tables.** That saves guesswork when you write a join. DataGrip and TablePlus draw those links too."
+      "h": "06b41b096115",
+      "en": "**DBeaver shows which columns connect two tables, so you can see how to join them.** DataGrip and TablePlus draw those links too."
     },
     "rev:dbeaver:st:database-diagram.img[0].alt": {
       "h": "0b1014596609",
@@ -455,8 +475,8 @@
       "en": "Can DBeaver tell me why a query is slow?"
     },
     "rev:dbeaver:st:slow-query.body": {
-      "h": "18032fb78739",
-      "en": "It can show you where to look. DBeaver displays the plan PostgreSQL intends to use, but **the costs beside the steps are estimates.** DataGrip shows a similar tree. A visual query plan is still an open request in TablePlus. DBeaver’s guide says SQL Server and ClickHouse plans require a paid edition."
+      "h": "9450098a25cc",
+      "en": "**DBeaver shows which steps PostgreSQL expects to cost the most.** These are estimates, so the plan tells you where to investigate.\n\nDataGrip shows a similar tree, while a visual query plan is still an open request in TablePlus. DBeaver’s guide says SQL Server and ClickHouse plans require a paid edition."
     },
     "rev:dbeaver:st:slow-query.img[0].alt": {
       "h": "b16871462549",

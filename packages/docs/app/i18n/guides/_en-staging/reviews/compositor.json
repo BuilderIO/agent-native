@@ -6,17 +6,61 @@
       "h": "480afb1cb765",
       "en": "Compositor review: A free Mac photo editor compared with Photoshop"
     },
-    "rev:compositor:desc": {
-      "h": "4d008dba801d",
-      "en": "Compositor suits people with a newer Mac who want a simple photo editor and mostly share finished images. Keep Photoshop if you trade layered PSDs."
-    },
     "rev:compositor:edition": {
       "h": "9aadc6b94d87",
       "en": "Tested December 2026 · Compositor 2.1.1, with some checks from 1.9.5 · Apple silicon, macOS 26 or later"
     },
+    "rev:compositor:intro": {
+      "h": "5b02c3e6fe2c",
+      "en": "If you know Photoshop, you’ll recognize the tools on the left and layers on the right. Compositor leaves more space for the picture."
+    },
+    "rev:compositor:choice": {
+      "h": "53a8384295ae",
+      "en": "A free, open-source Photoshop alternative for Mac"
+    },
+    "rev:compositor:reason": {
+      "h": "0114cd63a590",
+      "en": "Compositor keeps the canvas uncluttered and the text in its own projects editable. You need Apple silicon and macOS 26 or later."
+    },
+    "rev:compositor:headline": {
+      "h": "da1344f7ba93",
+      "en": "How does Compositor feel next to Photoshop?"
+    },
+    "rev:compositor:body": {
+      "h": "f78ff73282b4",
+      "en": "**Photoshop’s tool strip and layer stack are easy to find here.** Select a headline and its size and alignment appear above the canvas."
+    },
+    "rev:compositor:result": {
+      "h": "f59f851be541",
+      "en": "Moving artwork around a poster feels much like Photoshop, and layers are easy to pick out in the panel. Use Import rather than Open Project to open a PSD file."
+    },
+    "rev:compositor:snag": {
+      "h": "d3905bd668a3",
+      "en": "Compositor warns you when it turns Smart Objects into ordinary image layers, so replacing a logo across mockups becomes a manual job. PhotoCraft kept Smart Objects in both small samples we tried."
+    },
+    "rev:compositor:proof": {
+      "h": "2c87233075bb",
+      "en": "changing-a-word-in-a-saved-compositor-project"
+    },
+    "rev:compositor:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:compositor:tradeoff": {
+      "h": "851712b69c2a",
+      "en": "Compositor covers type, layers, masks and color adjustments. **The file format matters when you share the design.** A Photoshop copy turns text into pixels and leaves out adjustment layers, including Curves."
+    },
+    "rev:compositor:takeaway": {
+      "h": "0b7e8bce003a",
+      "en": "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. Check every client PSD before you send it back. Text turns into pixels, and colors or lettering can change."
+    },
+    "rev:compositor:desc": {
+      "h": "4d008dba801d",
+      "en": "Compositor suits people with a newer Mac who want a simple photo editor and mostly share finished images. Keep Photoshop if you trade layered PSDs."
+    },
     "rev:compositor:v.intro": {
-      "h": "adceadd1b2f1",
-      "en": "Compositor is a free photo editor for people who like how Photoshop works but not how crowded it gets. It suits posters, podcast covers and other graphics you make yourself on a recent Mac. **Keep the whole project in Compositor and it’s a pleasant place to work.** When you send a layered file back to Photoshop, some parts can’t be edited anymore."
+      "h": "edb7f99ddeb2",
+      "en": "**Compositor is a good fit for posters and covers you’ll keep editing on a recent Mac.** If you need to hand the layers back to a Photoshop user, some will no longer be editable."
     },
     "rev:compositor:v.good[0]": {
       "h": "46418984ce1e",
@@ -42,14 +86,6 @@
       "h": "7073faa2d53c",
       "en": "**Your Mac may be too old for it.** Compositor needs Apple silicon and macOS 26 or later, and there’s no official version for Windows or Linux. If that rules you out, PhotoCraft is free and has a web version."
     },
-    "rev:compositor:choice": {
-      "h": "53a8384295ae",
-      "en": "A free, open-source Photoshop alternative for Mac"
-    },
-    "rev:compositor:reason": {
-      "h": "bcc662e7dd48",
-      "en": "Compositor takes a more Mac-like approach. There’s less to learn around the canvas, and its own projects keep text and images easy to revise. You’ll need Apple silicon and macOS 26 or later."
-    },
     "rev:compositor:win.alt": {
       "h": "1c11885b5099",
       "en": "The alpine lake photograph open in Compositor with the toolbar and Layers panel visible"
@@ -65,38 +101,6 @@
     "rev:compositor:slides[1].alt": {
       "h": "ec5903d2b3a0",
       "en": "Compositor with the sun moved to the left behind the Riviera coastline"
-    },
-    "rev:compositor:headline": {
-      "h": "da1344f7ba93",
-      "en": "How does Compositor feel next to Photoshop?"
-    },
-    "rev:compositor:body": {
-      "h": "24c3d746749a",
-      "en": "**There’s less to learn than in Photoshop.** You get a familiar strip of tools on the left and a layer stack on the right, with far fewer panels in between, so the photo has more room. The options above the canvas change with the tool, so type size and alignment are right there when you select a headline."
-    },
-    "rev:compositor:result": {
-      "h": "f59f851be541",
-      "en": "Moving artwork around a poster feels much like Photoshop, and layers are easy to pick out in the panel. Use Import rather than Open Project to open a PSD file."
-    },
-    "rev:compositor:snag": {
-      "h": "526643612ee4",
-      "en": "Smart Objects turn into ordinary image layers, though Compositor warns you first. You can still move the artwork, but replacing a logo across a set of mockups becomes a manual job. PhotoCraft kept them in the two small sample files we tried."
-    },
-    "rev:compositor:proof": {
-      "h": "2c87233075bb",
-      "en": "changing-a-word-in-a-saved-compositor-project"
-    },
-    "rev:compositor:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:compositor:tradeoff": {
-      "h": "851712b69c2a",
-      "en": "Compositor covers type, layers, masks and color adjustments. **The file format matters when you share the design.** A Photoshop copy turns text into pixels and leaves out adjustment layers, including Curves."
-    },
-    "rev:compositor:takeaway": {
-      "h": "0b7e8bce003a",
-      "en": "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. Check every client PSD before you send it back. Text turns into pixels, and colors or lettering can change."
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
@@ -251,28 +255,60 @@
       "en": "Should you connect ChatGPT or Claude?"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "dd6570df25fc",
-      "en": "**You don’t need to, so leave it until you have a reason.** Compositor’s documentation says ChatGPT or Claude can edit an open project for you, but we haven’t tried it. The price is some access to your AI apps: the standard Mac app has "
+      "h": "bd3a795dd68a",
+      "en": "**You only need the connection if you want an assistant to edit the open project.** We checked Compositor’s MCP server code for layer inspection and editing without connecting ChatGPT or Claude."
     },
-    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[1]": {
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
+      "h": "ff64d8023341",
+      "en": "The standard Mac app has "
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[1]": {
       "h": "6fe845a71c53",
       "en": "permission to change ChatGPT’s settings folder and read some of Claude’s settings"
     },
-    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[2]": {
-      "h": "d3fdb5bfee4f",
-      "en": ". That’s for the "
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[2]": {
+      "h": "0cad59edd2ab",
+      "en": ". The app uses those permissions for the "
     },
-    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[3]": {
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[3]": {
       "h": "beca264a1f45",
       "en": "Connect buttons in Settings"
     },
-    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[4]": {
-      "h": "c87380a452e1",
-      "en": ". If you’d rather keep those private, you can do everything else in this review without connecting either one."
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[4]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
+      "h": "230a09b8fed7",
+      "en": "You can do everything else in this review without connecting either one."
+    },
+    "rev:compositor:rep:fb[0].love": {
+      "h": "e4076cf15fc9",
+      "en": "Tools for professional work. Several people rate Photoshop well above GIMP. One likes **generative fill** for “routine things like adding an extra row of bricks to a wall”."
+    },
+    "rev:compositor:rep:fb[0].miss": {
+      "h": "7bdcaeb02fb3",
+      "en": "A **simpler interface** and a lower price. One person describes “Menus nested in menus nested in dialogue boxes”. Another is “really tired of shelling out $90/month for Photoshop, Illustrator and Acrobat”."
+    },
+    "rev:compositor:rep:fb[0].q[0].text": {
+      "h": "291278d3ba50",
+      "en": "The AI features in Photoshop are the best around in my experience and come in handy constantly for all sorts of touchup work."
+    },
+    "rev:compositor:rep:fb[0].q[0].source": {
+      "h": "eaaca2e33368",
+      "en": "Hacker News, April 11, 2025"
+    },
+    "rev:compositor:rep:fb[0].q[1].text": {
+      "h": "39d01edee049",
+      "en": "Briefly tried Photoshop again for the generative AI stuff and it was slow, unreliable and crashed multiple times."
+    },
+    "rev:compositor:rep:fb[0].q[1].source": {
+      "h": "b7e4ca5a40d2",
+      "en": "Hacker News, July 8, 2024"
     },
     "rev:compositor:st:color-adjustments.heading": {
-      "h": "a45b7d1e2535",
-      "en": "Color adjustments"
+      "h": "a45eb3791b87",
+      "en": "Will Photoshop colors survive the move?"
     },
     "rev:compositor:st:color-adjustments.body": {
       "h": "7cfdd4a6dd67",

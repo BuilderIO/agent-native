@@ -6,37 +6,9 @@
       "h": "d0f478912613",
       "en": "Agent-Native Mail review 2027: Can it replace Gmail’s inbox?"
     },
-    "rev:mail:desc": {
-      "h": "e387b69b7230",
-      "en": "Agent-Native Mail is a quieter inbox for the Gmail account you already have, and you can move through conversations with the keyboard. See what it can and cannot do beside Gmail."
-    },
     "rev:mail:edition": {
       "h": "e02841abb056",
       "en": "Reviewed December 2026 · Alpha · Web version"
-    },
-    "rev:mail:v.intro": {
-      "h": "29c3f906b3ba",
-      "en": "**Try Agent-Native Mail if you want a simpler view of one Gmail account.** You can keep your address, but connecting another app means giving it access to your mail.\n\nWe make Agent-Native Mail.\n\nThis review covers the newer web app, separate from the older open-source version, and draws on our listing and published examples."
-    },
-    "rev:mail:v.good[0]": {
-      "h": "b9e5fbe29f28",
-      "en": "**You can keep your address.** Our Mail page says you can use the Gmail account you already have."
-    },
-    "rev:mail:v.good[1]": {
-      "h": "70738c709809",
-      "en": "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply."
-    },
-    "rev:mail:v.bad[0]": {
-      "h": "9ef6f9cfcc00",
-      "en": "**It may not replace the Gmail app on your phone.** We haven’t confirmed a phone app, offline mail or several accounts in one list."
-    },
-    "rev:mail:v.bad[1]": {
-      "h": "3002039e8972",
-      "en": "**Disconnecting doesn’t delete what it stored.** Removing its access in your Google Account stops it reading your mail."
-    },
-    "rev:mail:v.bad[2]": {
-      "h": "a3daeebce549",
-      "en": "**Stored mail stays until you ask.** The privacy policy says you have to ask to have anything already stored deleted."
     },
     "rev:mail:choice": {
       "h": "fca984d77133",
@@ -45,18 +17,6 @@
     "rev:mail:reason": {
       "h": "db4436b41b34",
       "en": "**It works with the Gmail account you already have, so you can keep using Gmail beside it.** One account, a quieter list, and conversations you can move through from the keyboard."
-    },
-    "rev:mail:win.alt": {
-      "h": "474389cc801d",
-      "en": "Agent-Native Mail with the Priority Inbox mod, showing tabs for All, Important, Other and Studio above invented messages sorted into High, Medium and Low"
-    },
-    "rev:mail:slides[0].alt": {
-      "h": "c81159ba8829",
-      "en": "A reply in Agent-Native Mail, with a list showing that one of three questions hasn’t been answered"
-    },
-    "rev:mail:slides[0].caption": {
-      "h": "2c4be0a54110",
-      "en": "Shown with our Unanswered questions mod."
     },
     "rev:mail:headline": {
       "h": "aaec1702d1d7",
@@ -83,12 +43,52 @@
       "en": "**Gmail has filters, a reading pane, its own phone apps and offline mail in Chrome.** Some of those need switching on, and Gmail also summarizes long conversations for free in some languages.\n\nA question mark for Agent-Native Mail means we haven’t confirmed that feature. Gmail’s answers come from Google’s help pages."
     },
     "rev:mail:takeaway": {
-      "h": "ce88737ee5b3",
-      "en": "**Try Agent-Native Mail if you have one Gmail account, find Gmail’s page too busy and enjoy testing new tools.** Start with a spare Gmail account if you have one, and keep Gmail open beside it while you decide.\n\n**Stay with Gmail if you need several accounts together on your phone, offline mail or a phone app.** We haven’t confirmed any of those here. Stay, too, if you have mail you wouldn’t want another company to have access to. \n\nIf AI in Gmail is what bothers you, try turning it off in Gmail’s settings before you switch anything."
+      "h": "8e85a3834004",
+      "en": "**Try Agent-Native Mail if you have one Gmail account, find Gmail’s page too busy and enjoy testing new tools.** Start with a spare Gmail account if you have one, and keep Gmail open beside it while you decide.\n\n**Stay with Gmail if you need several accounts together on your phone, offline mail or a phone app.** We haven’t confirmed any of those here.\n\nStay, too, if you have mail you wouldn’t want another company to have access to.\n\nIf AI in Gmail is what bothers you, try turning it off in Gmail’s settings before you switch anything."
     },
     "rev:mail:feedback": {
-      "h": "e1094845505b",
-      "en": "Builder.io makes Agent-Native Mail and runs this site. Too many features in the table are still unknown, so its features aren’t graded yet. \n\nThe pictures show how the Split Reading Pane and Priority Inbox mods change the inbox. We haven’t tried those mods. We grade our own apps by the same rules as the others. Gmail’s feature descriptions come from Google’s help pages. The close-up of the Unanswered questions mod is cropped from our own picture and shows invented mail."
+      "h": "708754e8693e",
+      "en": "Builder.io makes Agent-Native Mail and runs this site. Too many features in the table are still unknown, so its features aren’t graded yet.\n\nThe pictures show how the Split Reading Pane and Priority Inbox mods change the inbox. We haven’t tried those mods. We grade our own apps by the same rules as the others. Gmail’s feature descriptions come from Google’s help pages. The close-up of the Unanswered questions mod is cropped from our own picture and shows invented mail."
+    },
+    "rev:mail:desc": {
+      "h": "e387b69b7230",
+      "en": "Agent-Native Mail is a quieter inbox for the Gmail account you already have, and you can move through conversations with the keyboard. See what it can and cannot do beside Gmail."
+    },
+    "rev:mail:v.intro": {
+      "h": "29c3f906b3ba",
+      "en": "**Try Agent-Native Mail if you want a simpler view of one Gmail account.** You can keep your address, but connecting another app means giving it access to your mail.\n\nWe make Agent-Native Mail.\n\nThis review covers the newer web app, separate from the older open-source version, and draws on our listing and published examples."
+    },
+    "rev:mail:v.good[0]": {
+      "h": "b9e5fbe29f28",
+      "en": "**You can keep your address.** Our Mail page says you can use the Gmail account you already have."
+    },
+    "rev:mail:v.good[1]": {
+      "h": "70738c709809",
+      "en": "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply."
+    },
+    "rev:mail:v.bad[0]": {
+      "h": "9ef6f9cfcc00",
+      "en": "**It may not replace the Gmail app on your phone.** We haven’t confirmed a phone app, offline mail or several accounts in one list."
+    },
+    "rev:mail:v.bad[1]": {
+      "h": "3002039e8972",
+      "en": "**Disconnecting doesn’t delete what it stored.** Removing its access in your Google Account stops it reading your mail."
+    },
+    "rev:mail:v.bad[2]": {
+      "h": "a3daeebce549",
+      "en": "**Stored mail stays until you ask.** The privacy policy says you have to ask to have anything already stored deleted."
+    },
+    "rev:mail:win.alt": {
+      "h": "474389cc801d",
+      "en": "Agent-Native Mail with the Priority Inbox mod, showing tabs for All, Important, Other and Studio above invented messages sorted into High, Medium and Low"
+    },
+    "rev:mail:slides[0].alt": {
+      "h": "c81159ba8829",
+      "en": "A reply in Agent-Native Mail, with a list showing that one of three questions hasn’t been answered"
+    },
+    "rev:mail:slides[0].caption": {
+      "h": "2c4be0a54110",
+      "en": "Shown with our Unanswered questions mod."
     },
     "rev:mail:method[0][0]": {
       "h": "758d614867c4",
@@ -191,8 +191,8 @@
       "en": "Can I read mail beside the list?"
     },
     "rev:mail:story:reading-pane.body": {
-      "h": "99b3a3fbd9da",
-      "en": "**Yes, and Gmail can already do it.** Turn on the reading pane in Gmail’s Inbox settings if that’s all you need.\n\nIn our published example, the optional Split Reading Pane mod keeps Agent-Native Mail’s inbox on the left and opens a conversation on the right. The sender and subject take up two short lines in the list. \n\nWe haven’t tried the mod."
+      "h": "b4a4c3eda658",
+      "en": "**Yes, and Gmail can already do it.** Turn on the reading pane in Gmail’s Inbox settings if that’s all you need.\n\nIn our published example, the optional Split Reading Pane mod keeps Agent-Native Mail’s inbox on the left and opens a conversation on the right. The sender and subject take up two short lines in the list.\n\nWe haven’t tried the mod."
     },
     "rev:mail:story:reading-pane.img[0].alt": {
       "h": "9d304311e419",
@@ -203,8 +203,8 @@
       "en": "Will my Gmail filters still work?"
     },
     "rev:mail:qa[0][1]": {
-      "h": "2c37316c1dfb",
-      "en": "**They should.** They’re set up in Gmail, and Google uses them to sort new mail. Our privacy policy says our Mail app can change Gmail settings, including filters. \n\nWe haven’t tested filters with it, so look through yours after you connect."
+      "h": "c777777b1d37",
+      "en": "**They should.** They’re set up in Gmail, and Google uses them to sort new mail. Our privacy policy says our Mail app can change Gmail settings, including filters.\n\nWe haven’t tested filters with it, so look through yours after you connect."
     },
     "rev:mail:qa[0][2]": {
       "h": "8ef1387ccb17",
@@ -215,8 +215,8 @@
       "en": "What can Agent-Native Mail read and keep?"
     },
     "rev:mail:qa[1][1]": {
-      "h": "59fd95e2db03",
-      "en": "**Our privacy policy says our Mail app can read your messages and attachments, send mail you write, and change labels and Gmail settings such as filters.** It doesn’t say which version it means. It says that information isn’t sold, used for ads or used to train general AI models. \n\nIt also says Mail looks up your contacts, that Google data can be shared with companies that help run the service, and that deleted information may stay in backups for a while. Don’t connect an account that holds mail you couldn’t share."
+      "h": "44eebe9fb336",
+      "en": "**Our privacy policy says our Mail app can read your messages and attachments, send mail you write, and change labels and Gmail settings such as filters.** It doesn’t say which version it means. It says that information isn’t sold, used for ads or used to train general AI models.\n\nIt also says Mail looks up your contacts, that Google data can be shared with companies that help run the service, and that deleted information may stay in backups for a while. Don’t connect an account that holds mail you couldn’t share."
     },
     "rev:mail:qa[1][2]": {
       "h": "3b497187f026",

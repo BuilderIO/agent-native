@@ -6,13 +6,53 @@
       "h": "b8fd47f7c98d",
       "en": "Mermaid Live Editor review: Can it replace Lucidchart?"
     },
-    "rev:mermaid:desc": {
-      "h": "8d5f4fb78cc0",
-      "en": "Mermaid Live Editor turns text into sequence diagrams, flowcharts and database diagrams that rearrange themselves as you type. See where manual layout still wins."
-    },
     "rev:mermaid:edition": {
       "h": "4f86757940ab",
       "en": "December 2026 · Mermaid Live Editor in a browser"
+    },
+    "rev:mermaid:choice": {
+      "h": "da686cc49b2a",
+      "en": "A free, open-source page that turns text into diagrams"
+    },
+    "rev:mermaid:reason": {
+      "h": "88eb14d7accc",
+      "en": "For diagrams that keep changing, **edit a line of text and the whole picture rearranges itself.** Save the text with your documentation so the next person can update it."
+    },
+    "rev:mermaid:headline": {
+      "h": "6a1c0ec26184",
+      "en": "How does Mermaid Live Editor feel after Lucidchart?"
+    },
+    "rev:mermaid:body": {
+      "h": "a33922555541",
+      "en": "**Mermaid redraws the diagram as you edit the text.** That saves you from moving boxes around when a step changes, but gives you less control over their positions than Lucidchart."
+    },
+    "rev:mermaid:result": {
+      "h": "80777c13115c",
+      "en": "Add a step in the middle of a Mermaid diagram and everything else moves to make room."
+    },
+    "rev:mermaid:snag": {
+      "h": "132538d5c24e",
+      "en": "Watch for typos. The last drawing can stay on screen, dimmed, so fix the line the editor marks before sharing the diagram."
+    },
+    "rev:mermaid:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:mermaid:tradeoff": {
+      "h": "426bc25892ba",
+      "en": "**Choose Mermaid Live Editor when the order of the steps matters more than the position of each box.** Lucidchart lists live collaboration, manual layout and PDF export, all useful if several people need to prepare a diagram for print."
+    },
+    "rev:mermaid:takeaway": {
+      "h": "d24132fd0b11",
+      "en": "**Switch to Mermaid Live Editor for sequences, database diagrams and small flowcharts that change often.** Keep the text with your project so the next person can update it. **Stay with Lucidchart if you need to arrange shapes by hand, exchange Visio files or edit together.**"
+    },
+    "rev:mermaid:feedback": {
+      "h": "681871a2794f",
+      "en": "We used Mermaid Live Editor 13.0.0 in a browser. The Lucidchart comparison comes from Lucid’s documentation and user reports."
+    },
+    "rev:mermaid:desc": {
+      "h": "8d5f4fb78cc0",
+      "en": "Mermaid Live Editor turns text into sequence diagrams, flowcharts and database diagrams that rearrange themselves as you type. See where manual layout still wins."
     },
     "rev:mermaid:v.intro": {
       "h": "02cd7341b82c",
@@ -50,14 +90,6 @@
       "h": "b7c08cd816a1",
       "en": "**There’s no PDF export.** If a colleague can’t open the SVG, send a PNG. One reader reported trouble using the SVG in PowerPoint and Inkscape."
     },
-    "rev:mermaid:choice": {
-      "h": "da686cc49b2a",
-      "en": "A free, open-source page that turns text into diagrams"
-    },
-    "rev:mermaid:reason": {
-      "h": "88eb14d7accc",
-      "en": "For diagrams that keep changing, **edit a line of text and the whole picture rearranges itself.** Save the text with your documentation so the next person can update it."
-    },
     "rev:mermaid:win.alt": {
       "h": "adae04593c3e",
       "en": "Mermaid Live Editor with typed lines on the left and a diagram of who tells whom about a late flight on the right"
@@ -94,59 +126,31 @@
       "h": "2148a93b1cd2",
       "en": "Mermaid Live Editor’s buttons for saving a diagram as a picture or text"
     },
-    "rev:mermaid:headline": {
-      "h": "6a1c0ec26184",
-      "en": "How does Mermaid Live Editor feel after Lucidchart?"
-    },
-    "rev:mermaid:body": {
-      "h": "a33922555541",
-      "en": "**Mermaid redraws the diagram as you edit the text.** That saves you from moving boxes around when a step changes, but gives you less control over their positions than Lucidchart."
-    },
-    "rev:mermaid:result": {
-      "h": "80777c13115c",
-      "en": "Add a step in the middle of a Mermaid diagram and everything else moves to make room."
-    },
-    "rev:mermaid:snag": {
-      "h": "132538d5c24e",
-      "en": "Watch for typos. The last drawing can stay on screen, dimmed, so fix the line the editor marks before sharing the diagram."
-    },
-    "rev:mermaid:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:mermaid:tradeoff": {
-      "h": "426bc25892ba",
-      "en": "**Choose Mermaid Live Editor when the order of the steps matters more than the position of each box.** Lucidchart lists live collaboration, manual layout and PDF export, all useful if several people need to prepare a diagram for print."
-    },
-    "rev:mermaid:takeaway": {
-      "h": "d24132fd0b11",
-      "en": "**Switch to Mermaid Live Editor for sequences, database diagrams and small flowcharts that change often.** Keep the text with your project so the next person can update it. **Stay with Lucidchart if you need to arrange shapes by hand, exchange Visio files or edit together.**"
-    },
-    "rev:mermaid:feedback": {
-      "h": "22a187f07bc5",
-      "en": "We used Mermaid Live Editor 13.0.0 in a browser. The Lucidchart comparison comes from Lucid’s documentation and user reports. For feedback on the editor, we leave out posts about the Mermaid language alone."
-    },
     "rev:mermaid:method[0][0]": {
+      "h": "0fd0653b2f88",
+      "en": "For feedback on the editor, we leave out posts about the Mermaid language alone."
+    },
+    "rev:mermaid:method[1][0]": {
       "h": "2e8df4e5a9db",
       "en": "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded."
     },
-    "rev:mermaid:method[1][0]": {
+    "rev:mermaid:method[2][0]": {
       "h": "9580325eb8bc",
       "en": "What we say about moving a Lucidchart diagram to Mermaid comes from Lucid’s own pages. One lists "
     },
-    "rev:mermaid:method[1][1]": {
+    "rev:mermaid:method[2][1]": {
       "h": "8efe879f8ac4",
       "en": "the plans that can connect an AI assistant"
     },
-    "rev:mermaid:method[1][2]": {
+    "rev:mermaid:method[2][2]": {
       "h": "4044a011a80a",
       "en": ". Another, from November 2026, says "
     },
-    "rev:mermaid:method[1][3]": {
+    "rev:mermaid:method[2][3]": {
       "h": "746ce0726c11",
       "en": "Lucid doesn’t currently export to Mermaid"
     },
-    "rev:mermaid:method[1][4]": {
+    "rev:mermaid:method[2][4]": {
       "h": "cdb4ee2aea69",
       "en": "."
     },
@@ -207,8 +211,8 @@
       "en": "Can Mermaid show who does what, and when?"
     },
     "rev:mermaid:story:sequence.b[0].t[0]": {
-      "h": "efbd5e8ec406",
-      "en": "**Mermaid is particularly good at showing handoffs.** In a sequence diagram the order of your text sets the order of events. You can revise an approval process without moving every later step by hand."
+      "h": "08034d8565b5",
+      "en": "**Mermaid makes handoffs easy to follow because events appear in the order you write them.** You can revise an approval process without moving every later step by hand."
     },
     "rev:mermaid:story:sequence.b[1].img[0].alt": {
       "h": "adae04593c3e",
@@ -223,8 +227,8 @@
       "en": "Can Mermaid draw a tidy flowchart?"
     },
     "rev:mermaid:story:flowchart.b[0].t[0]": {
-      "h": "20a2284d2d35",
-      "en": "**Yes, especially when responsibility changes hands.** Give each team a lane and readers can see who takes over at each decision. Lucidchart gives you more control if you need to position each box yourself."
+      "h": "a318bd25fa10",
+      "en": "**Separate lanes for each team make it clear who takes over at each decision.** Lucidchart gives you more control if you need to position each box yourself."
     },
     "rev:mermaid:story:flowchart.b[1].img[0].alt": {
       "h": "004050f73a27",
@@ -239,20 +243,20 @@
       "en": "Can Mermaid draw a database diagram?"
     },
     "rev:mermaid:story:database.b[0].t[0]": {
-      "h": "2936515d7592",
-      "en": "**Mermaid works well for documenting a database you already understand.** You describe the tables, keys and links in text. If you need the diagram built from the database itself, Lucidchart documents a direct way to do that."
+      "h": "2b1a1014512f",
+      "en": "**Mermaid works well when you can describe the tables, keys and links in text.** If you need the diagram built from the database itself, Lucidchart documents a direct way to do that."
     },
     "rev:mermaid:story:database.b[1].img[0].alt": {
       "h": "4f2e203e3a1a",
       "en": "Airports, flights, bookings and tickets as linked tables in Mermaid Live Editor"
     },
     "rev:mermaid:story:database.b[2].t[0]": {
-      "h": "6c7cfd564303",
-      "en": "**Works well:** Each link can carry a phrase such as “departs from”, which helps people who don’t read SQL."
+      "h": "67b8bf824df2",
+      "en": "Each link can carry a phrase such as “departs from”, which helps people who don’t read SQL."
     },
     "rev:mermaid:story:database.b[3].t[0]": {
-      "h": "fe697393be6e",
-      "en": "**Falls short:** A Mermaid diagram shows how the tables connect. You still need to write the SQL to create them."
+      "h": "0a4e2aec97a2",
+      "en": "You can keep the Mermaid text alongside your code, but you still need to write SQL to create the tables."
     },
     "rev:mermaid:story:database.credit[0]": {
       "h": "949b2bad4e06",
@@ -295,8 +299,8 @@
       "en": "**Works well:** An SVG stays sharp at any size."
     },
     "rev:mermaid:story:picture.b[3].t[0]": {
-      "h": "5e060bc127d6",
-      "en": "**Falls short:** One reader could open an SVG in a browser but couldn’t use it in PowerPoint or Inkscape. Try a PNG if that happens."
+      "h": "b9d743e8fdcc",
+      "en": "One reader could open an SVG in a browser but couldn’t use it in PowerPoint or Inkscape. Try a PNG if that happens."
     },
     "rev:mermaid:story:picture.credit[0]": {
       "h": "949b2bad4e06",
@@ -417,6 +421,14 @@
     "rev:mermaid:rep:fb[1].take": {
       "h": "d208caee45d5",
       "en": "**Edit the text and the diagram updates.** Save the text as well as the picture."
+    },
+    "rev:mermaid:rep:fb[1].q[0].text": {
+      "h": "94ee550ba9bc",
+      "en": "I also find mermaid.live to be great for embedding diagrams in GitHub PRs."
+    },
+    "rev:mermaid:rep:fb[1].q[0].source": {
+      "h": "56664789fe78",
+      "en": "Bluesky, March 21, 2025"
     },
     "rev:mermaid:note:flowcharts": {
       "h": "f9eb38809264",
@@ -551,8 +563,8 @@
       "en": "Undo moves"
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
-      "h": "3b19ec672af9",
-      "en": "We haven’t tested this, because we don’t have a separate Lucidchart test account."
+      "h": "715958059c56",
+      "en": "We haven’t tested this. It needs a Lucidchart account."
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.st": {
       "h": "51e3a01219f2",

@@ -3,12 +3,12 @@
   "id": "tinypng",
   "units": {
     "alt:tinypng:lead": {
-      "h": "777f7f08e927",
-      "en": "**If you want free batch compression without uploading files or hitting a 5 MB cap, MAZANOKE replaces TinyPNG’s website on your own device.** **Squoosh** is better when you want to inspect quality on one hero image before saving, while **TinyPNG** still wins for automated WordPress uploads."
+      "h": "b7a47f8b5c3c",
+      "en": "**MAZANOKE gives you TinyPNG’s batch workflow without uploading the pictures or hitting a 5 MB limit.** Squoosh is better for deciding how much detail to sacrifice in one image."
     },
     "alt:tinypng:overview": {
-      "h": "3feb87da9225",
-      "en": "**TinyPNG** picks the compression settings for you and adds a WordPress plug-in. **MAZANOKE** shrinks whole batches locally in your browser with a target size or quality slider. **Squoosh** gives you a side-by-side preview and newer formats like AVIF and JPEG XL."
+      "h": "4a5a8e72fb86",
+      "en": "Keep TinyPNG for automatic WordPress uploads. For a website where you control the image formats, Squoosh lets you preview AVIF or JPEG XL before saving."
     },
     "alt:tinypng:orig.intro": {
       "h": "2d46e538dd96",
@@ -387,8 +387,8 @@
       "en": "**Use MAZANOKE when a whole batch needs shrinking at once and you want the pictures to stay on your device.** Use Squoosh for the big photo at the top of a page, where you want to see what you’re giving up before you save. Use TinyPNG when a website should shrink its own uploads, or when you need a background removed. Squoosh’s main code last changed in August 2024, and MAZANOKE’s last stable release is from September 2026."
     },
     "cmp:tinypng:method": {
-      "h": "e9f4512d26b9",
-      "en": "We compared TinyPNG’s free website, the standard Squoosh web app and the MAZANOKE web app using the makers’ documentation and public code. The batch option in Squoosh requires the Compress multiple images mod in Agent-Native. MAZANOKE shrinks files in your browser on your device, at its hosted page or in a copy you run yourself. We ran our own copy of version 1.1.7 in Chrome on a rented Mac and left its settings alone, with the quality at 80%. We tried five photos and four small PNG symbols. The savings for the photos are the ones the app showed. For the symbols, we compared the file sizes ourselves.\n\nFor Development, we count months with a dated release of the app. Changes to the code don’t count as releases.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Squoosh.\n\nGoogle is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way."
+      "h": "e83dd6f60d5a",
+      "en": "We compared TinyPNG’s free website, the standard Squoosh web app and the MAZANOKE web app using the makers’ documentation and public code. The batch option in Squoosh requires the Compress multiple images mod in Agent-Native. MAZANOKE shrinks files in your browser on your device, at its hosted page or in a copy you run yourself. We ran our own copy of version 1.1.7 in Chrome on a Mac and left its settings alone, with the quality at 80%. We tried five photos and four small PNG symbols. The savings for the photos are the ones the app showed. For the symbols, we compared the file sizes ourselves.\n\nFor Development, we count months with a dated release of the app. Changes to the code don’t count as releases.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Squoosh.\n\nGoogle is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way."
     },
     "cmp:tinypng:row:shrink-jpeg-photos.note": {
       "h": "0d17de6ee48a",

@@ -6,45 +6,9 @@
       "h": "1916a5dad4e5",
       "en": "Super Productivity review: does Todoist know how long your day is?"
     },
-    "rev:super-productivity:desc": {
-      "h": "dd264397e2c8",
-      "en": "Super Productivity is a free to-do list with a timer and a daily planner that adds up your estimates. Adding tasks from your phone all day and shared projects are where Todoist differs."
-    },
     "rev:super-productivity:edition": {
       "h": "b6e9386a5b09",
       "en": "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android and web"
-    },
-    "rev:super-productivity:v.intro": {
-      "h": "f30774f04e86",
-      "en": "**Super Productivity suits someone who finishes the day wondering where the hours went.** Its guide describes a timer attached to each task, so you can compare the time you planned with the time you spent.\n\nTodoist takes less effort if all you need is a list of deadlines."
-    },
-    "rev:super-productivity:v.good[0]": {
-      "h": "f6288d9b6604",
-      "en": "**You can compare your estimate with the time you spent.** Super Productivity’s guide explains how to track time on a task. That helps if you bill by the hour."
-    },
-    "rev:super-productivity:v.good[1]": {
-      "h": "0b3ece728d88",
-      "en": "**You can see if the work will fit.** The planner adds up the time you estimate for each day. Leave a task without an estimate and you’ll need to allow for it yourself."
-    },
-    "rev:super-productivity:v.good[2]": {
-      "h": "36740073df1d",
-      "en": "**Nothing costs extra.** There’s no paid version, no ads and no account. You can also choose the reminder time for each task. On Todoist’s free plan, one setting decides how far ahead timed tasks remind you, and a separate reminder for one task takes Pro."
-    },
-    "rev:super-productivity:v.good[3]": {
-      "h": "826bf7a5edbd",
-      "en": "**There’s an importer made for Todoist.** The guide says it brings projects, tasks, labels and due dates, and most repeating tasks written in English keep repeating. Sections, reminders and finished tasks stay behind. Check a project or two before you cancel Todoist."
-    },
-    "rev:super-productivity:v.bad[0]": {
-      "h": "bed6e3ebaad4",
-      "en": "**The Agent-Native version keeps tasks on one computer.** To see the same list on your phone, get Super Productivity from its maker and set up syncing on each device."
-    },
-    "rev:super-productivity:v.bad[1]": {
-      "h": "76377e3ac66b",
-      "en": "**An iPhone reminder can arrive too late.** Super Productivity’s guide says you need to open the app on your phone before it picks up a reminder set on another device."
-    },
-    "rev:super-productivity:v.bad[2]": {
-      "h": "b5b7413b8326",
-      "en": "**It isn’t for shared projects.** The team feature is a test version that relies on a separate service, so stay with Todoist if you plan work with other people."
     },
     "rev:super-productivity:choice": {
       "h": "08de31679f00",
@@ -53,14 +17,6 @@
     "rev:super-productivity:reason": {
       "h": "ce34abd5ae21",
       "en": "Give each task a time estimate and the planner adds them up, so you can spot an overfilled day before it starts."
-    },
-    "rev:super-productivity:slides[0].alt": {
-      "h": "2efc2f6f80d4",
-      "en": "Three made-up tasks in Super Productivity’s Today view. Opening the detail panel for Draft field report sets its priority to High, then sets it back to None and closes the panel."
-    },
-    "rev:super-productivity:slides[0].clip.alt": {
-      "h": "2efc2f6f80d4",
-      "en": "Three made-up tasks in Super Productivity’s Today view. Opening the detail panel for Draft field report sets its priority to High, then sets it back to None and closes the panel."
     },
     "rev:super-productivity:headline": {
       "h": "5ac0303f8b3f",
@@ -89,6 +45,50 @@
     "rev:super-productivity:takeaway": {
       "h": "fc74cd7588a9",
       "en": "**Switch to Super Productivity if you bill by the hour, overfill your days or work mostly at one computer.** Stay with Todoist if you add tasks from your phone all day, or share projects with other people."
+    },
+    "rev:super-productivity:desc": {
+      "h": "dd4c39d76f1d",
+      "en": "Super Productivity is a free to-do list with a timer and a day planner that adds up your time estimates, for people who plan their work by the hour. It suits one person at one computer; Todoist fits better if you add tasks from your phone all day or share projects."
+    },
+    "rev:super-productivity:v.intro": {
+      "h": "4b6c46faf3dd",
+      "en": "**Super Productivity suits someone who finishes the day wondering where the hours went.** Its guide describes a timer on each task, so you can compare time planned with time spent.\n\nTodoist takes less effort if all you need is deadlines."
+    },
+    "rev:super-productivity:v.good[0]": {
+      "h": "18e793df6b64",
+      "en": "**You can compare your estimate with the time you spent.** Its guide explains time tracking on each task, which helps if you bill by the hour."
+    },
+    "rev:super-productivity:v.good[1]": {
+      "h": "9d859462feda",
+      "en": "**You can see if the work will fit.** The planner adds up your estimates for each day, and a task without an estimate adds nothing to the total, so allow for those yourself."
+    },
+    "rev:super-productivity:v.good[2]": {
+      "h": "365b87cc13cb",
+      "en": "**Nothing costs extra.** No paid version, ads or account, and you choose each task’s reminder time; Todoist’s free plan uses one reminder setting for all timed tasks, and a separate one per task takes Pro."
+    },
+    "rev:super-productivity:v.good[3]": {
+      "h": "ce7e77fa5ec8",
+      "en": "**There’s an importer made for Todoist.** Its guide says projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist."
+    },
+    "rev:super-productivity:v.bad[0]": {
+      "h": "bed6e3ebaad4",
+      "en": "**The Agent-Native version keeps tasks on one computer.** To see the same list on your phone, get Super Productivity from its maker and set up syncing on each device."
+    },
+    "rev:super-productivity:v.bad[1]": {
+      "h": "76377e3ac66b",
+      "en": "**An iPhone reminder can arrive too late.** Super Productivity’s guide says you need to open the app on your phone before it picks up a reminder set on another device."
+    },
+    "rev:super-productivity:v.bad[2]": {
+      "h": "b5b7413b8326",
+      "en": "**It isn’t for shared projects.** The team feature is a test version that relies on a separate service, so stay with Todoist if you plan work with other people."
+    },
+    "rev:super-productivity:slides[0].alt": {
+      "h": "2efc2f6f80d4",
+      "en": "Three made-up tasks in Super Productivity’s Today view. Opening the detail panel for Draft field report sets its priority to High, then sets it back to None and closes the panel."
+    },
+    "rev:super-productivity:slides[0].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "en": "Three made-up tasks in Super Productivity’s Today view. Opening the detail panel for Draft field report sets its priority to High, then sets it back to None and closes the panel."
     },
     "rev:super-productivity:method[0][0]": {
       "h": "8f73792b6b9c",
@@ -127,8 +127,8 @@
       "en": "Most comes across"
     },
     "rev:super-productivity:compat.table.row[0].c[1]": {
-      "h": "ba790b1760d1",
-      "en": "Super Productivity’s guide says sections, reminders, attached files, finished tasks and labels on subtasks stay behind. Priorities come across only if you choose how. The importer can’t read CSV files."
+      "h": "ef310aafa89e",
+      "en": "Its guide says sections, reminders, attached files, finished tasks and labels on subtasks stay behind, priorities come across only if you choose how, and CSV files can’t be read."
     },
     "rev:super-productivity:compat.table.row[1].c[0]": {
       "h": "ce6cddc89cb0",
@@ -151,10 +151,14 @@
       "en": "Will it stop you planning too much?"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "03489847047a",
-      "en": "**It can, provided you estimate the work.** Nine hours of tasks in an eight-hour day is a good reason to move something to tomorrow. A task without an estimate adds nothing to the total, even if it takes all afternoon."
+      "h": "fc20de7f42e4",
+      "en": "**It can, provided you estimate the work.** Nine hours of tasks in an eight-hour day is a good reason to move something to tomorrow."
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
+      "h": "3fc3fec062bd",
+      "en": "A task without an estimate adds nothing to the total, even if it takes all afternoon."
+    },
+    "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
       "en": "Todoist asks for less. You can list what’s due without guessing how long it takes, but giving tasks a length there needs Pro."
     },
@@ -167,18 +171,26 @@
       "en": "Is it useful if you bill by the hour?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "ad036d079267",
-      "en": "**Yes, that’s where it has the edge over Todoist.** The timer is built in, according to Super Productivity’s guide, so the task and the hours stay in one place. In Todoist, you’d add the Toggl Track browser extension and an account for it, and it works only in Todoist’s web app."
+      "h": "9615e17bdc78",
+      "en": "**Yes, that’s where it has the edge over Todoist.** The timer is built in, according to its guide, so task and hours stay in one place."
+    },
+    "rev:super-productivity:story:track-time.b[1].t[0]": {
+      "h": "db2d559b21cb",
+      "en": "In Todoist, you’d add the Toggl Track browser extension and an account for it, and it works only in Todoist’s web app."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
       "en": "Can you use it from your phone?"
     },
     "rev:super-productivity:story:use-on-a-phone.b[0].t[0]": {
-      "h": "9fb4f70d67b0",
-      "en": "**Choose Todoist if your phone is where you add most tasks.** Super Productivity has phone apps, but you set up syncing on each device yourself. Its guide says an iPhone picks up a reminder set on another device only after you open the app, so it can arrive too late."
+      "h": "74a5f51127ea",
+      "en": "**Choose Todoist if your phone is where you add most tasks.** Super Productivity has phone apps, but you set up syncing on each device yourself."
     },
     "rev:super-productivity:story:use-on-a-phone.b[1].t[0]": {
+      "h": "7b7f1c0077f0",
+      "en": "Its guide says an iPhone picks up a reminder set on another device only after you open the app, so it can arrive too late."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[2].t[0]": {
       "h": "a51021b084cc",
       "en": "The Agent-Native version keeps your tasks on one computer and can’t connect to a sync service. Get the full version from its maker if you want your phone to match."
     },
@@ -223,8 +235,8 @@
       "en": "Can Super Productivity remind me about a task?"
     },
     "rev:super-productivity:qa[3][1]": {
-      "h": "bc92a575ea55",
-      "en": "Yes, for free, and you choose when. On an iPhone, reminders you set on another device arrive only after you open the app. In Todoist, one setting covers every task for free, and a separate reminder for one task needs Pro."
+      "h": "96efa1858664",
+      "en": "Yes, for free, and you choose when. On iPhone, reminders set on another device arrive only after you open the app; in Todoist one setting covers every task for free, and a separate reminder per task needs Pro."
     },
     "rev:super-productivity:qa[3][2]": {
       "h": "224bb1be9799",

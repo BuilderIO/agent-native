@@ -6,13 +6,53 @@
       "h": "65f48c20c5fa",
       "en": "FreeCAD review: Can it replace SOLIDWORKS?"
     },
-    "rev:freecad:desc": {
-      "h": "8a43971c6863",
-      "en": "FreeCAD is a free, open-source CAD app for new parts, assemblies and milling jobs. Opening a customer’s SOLIDWORKS part is the harder side, so ask for STEP first."
-    },
     "rev:freecad:edition": {
       "h": "e715b24fcbd0",
       "en": "Tested December 2026 · FreeCAD 26.3.0 on Linux (Debian 13.7)"
+    },
+    "rev:freecad:choice": {
+      "h": "c40e4aed329f",
+      "en": "A free, open-source alternative to SOLIDWORKS for mechanical design"
+    },
+    "rev:freecad:reason": {
+      "h": "a8129860eeef",
+      "en": "FreeCAD is a good fit for designing parts you expect to resize. The harder question is whether your next revision starts from a FreeCAD sketch or a customer’s SOLIDWORKS file."
+    },
+    "rev:freecad:headline": {
+      "h": "e33791fc5c31",
+      "en": "How familiar is FreeCAD after SOLIDWORKS?"
+    },
+    "rev:freecad:body": {
+      "h": "d81a0bcd2f52",
+      "en": "**You can still build a part from a sketch, but the tools change with the job.** In FreeCAD you model in Part Design, make a drawing in TechDraw and plan cuts in CAM.\n\nWhat you select matters too. If a sheet metal tool stays gray, try selecting an edge instead of a face."
+    },
+    "rev:freecad:result": {
+      "h": "a6a6d6856f19",
+      "en": "For a shop drawing, start with a page template, add your views and dimensions, then export a PDF."
+    },
+    "rev:freecad:snag": {
+      "h": "15611854c74e",
+      "en": "A sheet can look finished before it is. The template comes with example material and tolerance values, and you still have to specify the hole threads and pocket depth."
+    },
+    "rev:freecad:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:freecad:tradeoff": {
+      "h": "907c8e6847d8",
+      "en": "**FreeCAD can take a new design well beyond the sketch.** You can make moving joints, draw the part and plan milling cuts. SOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place."
+    },
+    "rev:freecad:takeaway": {
+      "h": "5158b517a3b5",
+      "en": "**We’d switch for new parts we make ourselves.** FreeCAD let us revise the same part, put it on a sheet and see what the cutter would leave behind. Before moving older FreeCAD designs, try changing a dimension and checking every feature that depends on it.\n\n**We’d keep SOLIDWORKS for customers who send native parts back for revisions.** Ask whether a STEP solid is enough. If the next person needs to move a hole by editing your sketch, keep the original design in SOLIDWORKS."
+    },
+    "rev:freecad:feedback": {
+      "h": "0a316f331c84",
+      "en": "An AI agent worked in FreeCAD 26.3.0’s own window on Linux for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats."
+    },
+    "rev:freecad:desc": {
+      "h": "8a43971c6863",
+      "en": "FreeCAD is a free, open-source CAD app for new parts, assemblies and milling jobs. Opening a customer’s SOLIDWORKS part is the harder side, so ask for STEP first."
     },
     "rev:freecad:v.intro": {
       "h": "bc7bf690f1e9",
@@ -45,14 +85,6 @@
     "rev:freecad:v.bad[3]": {
       "h": "5032d200c613",
       "en": "**On a Mac, FreeCAD 26.3.0 crashed once in four attempts to double the size of a 4,000-part model.** The retry succeeded."
-    },
-    "rev:freecad:choice": {
-      "h": "c40e4aed329f",
-      "en": "A free, open-source alternative to SOLIDWORKS for mechanical design"
-    },
-    "rev:freecad:reason": {
-      "h": "a8129860eeef",
-      "en": "FreeCAD is a good fit for designing parts you expect to resize. The harder question is whether your next revision starts from a FreeCAD sketch or a customer’s SOLIDWORKS file."
     },
     "rev:freecad:win.alt": {
       "h": "363fb836fc74",
@@ -90,43 +122,39 @@
       "h": "558cebb19815",
       "en": "A gray bracket with two holes in FreeCAD. The view turns from an angle to straight above, then back."
     },
-    "rev:freecad:headline": {
-      "h": "4de3ac91b78b",
-      "en": "Where are the tools I know from SOLIDWORKS?"
-    },
-    "rev:freecad:body": {
-      "h": "2d6abc95e25f",
-      "en": "**FreeCAD groups tools by job.** Model the part in Part Design, make a drawing in TechDraw and plan the cuts in CAM.\n\nWhat you select matters too. If a sheet metal tool stays gray, try selecting an edge instead of a face."
-    },
-    "rev:freecad:result": {
-      "h": "a6a6d6856f19",
-      "en": "For a shop drawing, start with a page template, add your views and dimensions, then export a PDF."
-    },
-    "rev:freecad:snag": {
-      "h": "15611854c74e",
-      "en": "A sheet can look finished before it is. The template comes with example material and tolerance values, and you still have to specify the hole threads and pocket depth."
-    },
-    "rev:freecad:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:freecad:tradeoff": {
-      "h": "907c8e6847d8",
-      "en": "**FreeCAD can take a new design well beyond the sketch.** You can make moving joints, draw the part and plan milling cuts. SOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place."
-    },
-    "rev:freecad:takeaway": {
-      "h": "5158b517a3b5",
-      "en": "**We’d switch for new parts we make ourselves.** FreeCAD let us revise the same part, put it on a sheet and see what the cutter would leave behind. Before moving older FreeCAD designs, try changing a dimension and checking every feature that depends on it.\n\n**We’d keep SOLIDWORKS for customers who send native parts back for revisions.** Ask whether a STEP solid is enough. If the next person needs to move a hole by editing your sketch, keep the original design in SOLIDWORKS."
-    },
-    "rev:freecad:feedback": {
-      "h": "d4a5c45bf9d7",
-      "en": "An AI agent worked in FreeCAD 26.3.0’s own window on Linux for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats. Seventeen passed the geometry checks. The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks. A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.\n\nWe checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits. Each app’s user feedback sources are listed with its reports. Most of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026."
-    },
     "rev:freecad:perf": {
-      "h": "167b17a479e4",
-      "en": "SolidCraft opened our large model about seven seconds sooner on a Mac. It opened a STEP model of 4,000 identical drilled plates in about a second, compared with eight seconds in FreeCAD. FreeCAD doubled the model’s size about half a second sooner. Export took 0.7 seconds in SolidCraft and 1.4 in FreeCAD. We used SolidCraft 0.71.0 and FreeCAD 26.3.0 on macOS. Other designs may give different results."
+      "h": "3546f6b7f508",
+      "en": "SolidCraft saved the most time when opening a large model. The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job. We timed one model, so other designs may differ."
     },
     "rev:freecad:method[0][0]": {
+      "h": "6932e39696ec",
+      "en": "Seventeen passed the geometry checks."
+    },
+    "rev:freecad:method[1][0]": {
+      "h": "d7b428543563",
+      "en": "The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks."
+    },
+    "rev:freecad:method[2][0]": {
+      "h": "8e8ac0425c34",
+      "en": "A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation."
+    },
+    "rev:freecad:method[3][0]": {
+      "h": "0c1dab06c6d6",
+      "en": "We checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits."
+    },
+    "rev:freecad:method[4][0]": {
+      "h": "45ad372ac0f9",
+      "en": "Each app’s user feedback sources are listed with its reports."
+    },
+    "rev:freecad:method[5][0]": {
+      "h": "b52ae681f93c",
+      "en": "Most of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative."
+    },
+    "rev:freecad:method[6][0]": {
+      "h": "d6908d497898",
+      "en": "Last updated December 2026."
+    },
+    "rev:freecad:method[7][0]": {
       "h": "5924e05ed5cb",
       "en": "SOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
@@ -199,8 +227,8 @@
       "en": "How easy is it to revise a part?"
     },
     "rev:freecad:story:resize-a-part.body": {
-      "h": "171cdf24af71",
-      "en": "**FreeCAD works well for families of parts built from the same sketch.** Link a dimension to a spreadsheet and you can change sizes without redrawing the holes. In our plate, the recess stayed put and the threaded holes still went all the way through. Switching sizes meant changing which cell controlled the thickness.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native part we tried, and we haven’t verified that sketches or assembly mates transfer."
+      "h": "1db586ea8eea",
+      "en": "**FreeCAD works well for families of parts built from the same sketch.** Link a dimension to a spreadsheet and you can change sizes without redrawing the holes.\n\nIn our plate, the recess stayed put and the threaded holes still went all the way through. Switching sizes meant changing which cell controlled the thickness.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native part we tried, and we haven’t verified that sketches or assembly mates transfer."
     },
     "rev:freecad:story:resize-a-part.img[0].alt": {
       "h": "6467d3256200",
@@ -219,8 +247,8 @@
       "en": "Can I check how the parts fit together?"
     },
     "rev:freecad:story:moving-assembly.body": {
-      "h": "76956c1c39e6",
-      "en": "**You can check how parts move and where they overlap.** A joint can let a pin slide along its axis, and an exploded view helps someone assemble the parts. For a clearance check, select two parts at a particular position. We haven’t verified automatic collision detection throughout the motion."
+      "h": "b00c44668681",
+      "en": "**You can check how parts move and where they overlap.** A joint can let a pin slide along its axis, and an exploded view helps someone assemble the parts.\n\nFor a clearance check, select two parts at a particular position. We haven’t verified automatic collision detection throughout the motion."
     },
     "rev:freecad:story:moving-assembly.img[0].alt": {
       "h": "1585f041570d",
@@ -239,8 +267,8 @@
       "en": "Can I get a flat pattern for a sheet metal shop?"
     },
     "rev:freecad:story:flat-pattern.body": {
-      "h": "b620c52277c2",
-      "en": "**Yes, with the free SheetMetal add-on.** You can unfold a bent part and send a flat DXF to the shop. Our bracket kept all five holes, but we didn’t bend a physical part. Confirm the bend allowance with the shop before cutting."
+      "h": "2a7ac586fee1",
+      "en": "**Yes, with the free SheetMetal add-on.** You can unfold a bent part and send a flat DXF to the shop.\n\nOur bracket kept all five holes, but we didn’t bend a physical part. Confirm the bend allowance with the shop before cutting."
     },
     "rev:freecad:story:flat-pattern.img[0].alt": {
       "h": "c8dc95b2fd04",
@@ -251,8 +279,8 @@
       "en": "Can I plan the cuts for a CNC mill?"
     },
     "rev:freecad:story:milling.body": {
-      "h": "996d82419b86",
-      "en": "**FreeCAD is useful for spotting problems before you cut.** The simulation showed two slivers of stock left in the corners. The GRBL program covered the pocket and outside profile only, so the threaded holes still needed a separate operation. FreeCAD warned that the machine was missing. We haven’t verified those settings on a mill."
+      "h": "95bf18b1a015",
+      "en": "**FreeCAD is useful for spotting problems before you cut.** The simulation showed two slivers of stock left in the corners.\n\nThe GRBL program covered the pocket and outside profile only, so the threaded holes still needed a separate operation. FreeCAD warned that the machine was missing, and we haven’t verified those settings on a mill."
     },
     "rev:freecad:story:milling.img[0].alt": {
       "h": "b11c9ad41eef",
@@ -483,16 +511,16 @@
       "en": "Needs the Premium plan."
     },
     "orig:solidworks:perf.summary": {
-      "h": "167b17a479e4",
-      "en": "SolidCraft opened our large model about seven seconds sooner on a Mac. It opened a STEP model of 4,000 identical drilled plates in about a second, compared with eight seconds in FreeCAD. FreeCAD doubled the model’s size about half a second sooner. Export took 0.7 seconds in SolidCraft and 1.4 in FreeCAD. We used SolidCraft 0.71.0 and FreeCAD 26.3.0 on macOS. Other designs may give different results."
+      "h": "3546f6b7f508",
+      "en": "SolidCraft saved the most time when opening a large model. The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job. We timed one model, so other designs may differ."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
       "en": "Median times for three jobs with one model of 4,000 parts, three rounds each · December 25, 2026"
     },
     "orig:solidworks:perf.method": {
-      "h": "d1c6870e79b6",
-      "en": "We timed FreeCAD 26.3.0 and the SolidCraft 0.71.0 Mac app on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2) on December 25, 2026, with the same file. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the practice pictures without seeing the times. After every export we opened the file again and checked all 4,000 parts. The model is a 32.6 MB STEP file with 4,000 drilled plates, made by our own script. Opening runs from the last click in the import window until the whole model has finished appearing. Doubling the size adds up the waits after each click or key: until the enlarged preview shows, and after OK. In FreeCAD it also includes the wait for the scale fields after you confirm the origin. Exporting runs from the click on Save until the file is completely written. We haven’t timed SOLIDWORKS."
+      "h": "9a01649e6e0b",
+      "en": "We timed FreeCAD 26.3.0 and the SolidCraft 0.71.0 Mac app on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2) on December 25, 2026, with the same file. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the practice pictures without seeing the times. After every export we opened the file again and checked all 4,000 parts. The model is a 32.6 MB STEP file with 4,000 identical drilled plates, made by our own script. Opening runs from the last click in the import window until the whole model has finished appearing. Doubling the size adds up the waits after each click or key: until the enlarged preview shows, and after OK. In FreeCAD it also includes the wait for the scale fields after you confirm the origin. Exporting runs from the click on Save until the file is completely written. FreeCAD finished doubling the size about half a second sooner. Export took 0.7 seconds in SolidCraft and 1.4 in FreeCAD. We haven’t timed SOLIDWORKS."
     },
     "orig:solidworks:perf.limits": {
       "h": "b22af1377972",

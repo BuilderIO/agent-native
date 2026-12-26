@@ -503,8 +503,8 @@
       "en": "Where Typora runs"
     },
     "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "901377a7ebb1",
-      "en": "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it."
+      "h": "8f4e771be97e",
+      "en": "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it."
     },
     "gr:alternatives/typora:MarkText:Performance.st": {
       "h": "51e3a01219f2",

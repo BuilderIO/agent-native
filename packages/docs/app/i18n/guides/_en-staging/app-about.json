@@ -1,6 +1,5 @@
 {
   "kind": "app-about",
-  "count": 79,
   "units": {
     "app:opendesign:overview": {
       "h": "b06314c0ff2f",
@@ -607,8 +606,8 @@
       "en": "Tag a paragraph or add a to-do"
     },
     "app:wordcraft:overview": {
-      "h": "3daed92a07d4",
-      "en": "WordCraft is a free, open-source alternative to Microsoft Word for letters, essays, reports and longer documents. Familiar ribbon controls and Word document support make it easy to pick up an existing project."
+      "h": "3633dab93cd4",
+      "en": "WordCraft is a free, open-source word processor for solo writers who want Word’s familiar ribbon and tracked changes. You’ll need to exchange drafts to work with someone else."
     },
     "app:wordcraft:features.0": {
       "h": "750a71534993",
@@ -631,8 +630,8 @@
       "en": "Open and continue Word documents"
     },
     "app:gridcraft:overview": {
-      "h": "4ad50a2bd5e9",
-      "en": "GridCraft is a free, open-source alternative to Microsoft Excel for organizing data and calculating results. Build a budget or compare sales across months, with formulas and charts tied to the cells behind them."
+      "h": "c1a2e0b3f303",
+      "en": "GridCraft is a free, open-source spreadsheet editor for personal budgets and sales reports. It opens Excel workbooks with familiar tools for formulas and charts, but it can’t run Excel macros."
     },
     "app:gridcraft:features.0": {
       "h": "c140203c65f3",
@@ -703,8 +702,8 @@
       "en": "Deliver your presentation from the app"
     },
     "app:mailcraft:overview": {
-      "h": "87de7541e44d",
-      "en": "This offline demo of MailCraft lets you explore mail, appointments, contacts and tasks with sample messages. You can’t connect your Outlook inbox here."
+      "h": "cae0aead943b",
+      "en": "MailCraft opens with sample mail, appointments, contacts and tasks, and you can import mail saved as .eml or .mbox files. This version can’t connect to a live Gmail or Outlook account. MailCraft’s separate desktop app can."
     },
     "app:mailcraft:features.0": {
       "h": "e509163a580c",
@@ -723,8 +722,8 @@
       "en": "Keep the current conversation in view"
     },
     "app:mailcraft:features.4": {
-      "h": "fe34f7085345",
-      "en": "Explore the layout with a sample inbox"
+      "h": "f797ba36c86e",
+      "en": "Try the layout with sample mail, or import saved .eml and .mbox files"
     },
     "app:mailspring:overview": {
       "h": "cd646dbbe230",
@@ -1139,8 +1138,8 @@
       "en": "Map out how a system works"
     },
     "app:figcraft:overview": {
-      "h": "83df269ba7e5",
-      "en": "FigCraft is a free, open-source alternative to Figma for designing websites and apps. Lay out screens side by side, then turn them into a clickable prototype to test a journey like signing up before anyone writes code."
+      "h": "9de6fcdff725",
+      "en": "FigCraft is a free, open-source alternative to Figma for people designing websites and apps on their own. You can work offline and link screens into a clickable prototype, but a team that edits together live will need Figma."
     },
     "app:figcraft:features.0": {
       "h": "34df655668dc",

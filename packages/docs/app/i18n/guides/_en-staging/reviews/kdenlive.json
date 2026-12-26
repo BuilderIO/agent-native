@@ -6,10 +6,6 @@
       "h": "c7e22a3ea2a8",
       "en": "Kdenlive review: Can it replace Premiere Pro in 2027?"
     },
-    "rev:kdenlive:desc": {
-      "h": "fece2b1ceaca",
-      "en": "Kdenlive is a free video editor with color wheels, scopes and captions. See what happens to a Premiere timeline when you open it there."
-    },
     "rev:kdenlive:edition": {
       "h": "b2160867afb6",
       "en": "December 2026 · Kdenlive 26.12 · Seen on a Mac, also for Windows and Linux"
@@ -17,6 +13,50 @@
     "rev:kdenlive:intro": {
       "h": "f93c0e8a166c",
       "en": "If your next editor needs a Premiere Pro project, plan the handoff before you switch. Kdenlive 26.12.0 on Mac can’t open .prproj files directly."
+    },
+    "rev:kdenlive:choice": {
+      "h": "1cdf22cd0534",
+      "en": "A free, open-source Premiere Pro alternative for videos you finish yourself"
+    },
+    "rev:kdenlive:reason": {
+      "h": "50f52871a1e2",
+      "en": "Kdenlive gives you color wheels, scopes and captions without a subscription, on Mac, Windows and Linux. Some editors report crashes, so keep a second copy of your project."
+    },
+    "rev:kdenlive:headline": {
+      "h": "cc338ef7d0ce",
+      "en": "How does Kdenlive feel next to Premiere Pro?"
+    },
+    "rev:kdenlive:body": {
+      "h": "9c1261ffbc89",
+      "en": "**Like Premiere Pro, Kdenlive has separate workspaces for different jobs.** You can move from sorting footage to cutting, mixing sound and grading color within the same project."
+    },
+    "rev:kdenlive:result": {
+      "h": "cc15294a1c54",
+      "en": "Kdenlive’s manual covers the tools you reach for all day: ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences. It says you can switch cameras while the footage plays, by clicking a picture or pressing a number.\n\nWe haven’t spent long days editing in it. We’ve opened finished short films and moved individual cuts in Kdenlive on a Mac."
+    },
+    "rev:kdenlive:snag": {
+      "h": "e62c8f848254",
+      "en": "Older tutorials can send you to the wrong place, because Kdenlive reorganized its menus in December 2025. Look for one made since then.\n\nIf you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first."
+    },
+    "rev:kdenlive:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:kdenlive:tradeoff": {
+      "h": "d7d7966f0e06",
+      "en": "On paper, Kdenlive matches Premiere Pro on most of the everyday list, including multicam, proxies and steadying a shaky shot. Captions made from speech and cutting out a person are there too, but you have to set them up first.\n\n**The gaps show up when other people are involved.** Kdenlive 26.12.0 on Mac can’t open Premiere Pro projects.\n\nIts mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it."
+    },
+    "rev:kdenlive:takeaway": {
+      "h": "46e100b3409e",
+      "en": "**Choose Kdenlive if you make your own videos from start to finish** and want to stop renting an editor. It’s also the natural next step when a simple editor starts to feel small.\n\nMake one real video in it before you cancel anything.\n\n**Stay with Premiere Pro if clients or coworkers send you its projects**, or if your work leans on After Effects.\n\n**Stay with Final Cut Pro if you love its magnetic timeline**, because Kdenlive has nothing like it.\n\n**Stay with CapCut if you edit on your phone** or start from its ready-made videos."
+    },
+    "rev:kdenlive:feedback": {
+      "h": "45ad372ac0f9",
+      "en": "Each app’s user feedback sources are listed with its reports."
+    },
+    "rev:kdenlive:desc": {
+      "h": "fece2b1ceaca",
+      "en": "Kdenlive is a free video editor with color wheels, scopes and captions. See what happens to a Premiere timeline when you open it there."
     },
     "rev:kdenlive:v.intro": {
       "h": "dde9591fdb00",
@@ -39,20 +79,12 @@
       "en": "**Keep your own backup.** Some editors report crashes or choppy previews when they add effects. The manual says Kdenlive keeps older copies of your project, but keep one of your own somewhere else too."
     },
     "rev:kdenlive:v.bad[1]": {
-      "h": "30c662648f02",
-      "en": "**It’s a poor fit for shared projects.** On a Mac, Kdenlive 26.12.0 can’t open a Premiere Pro project directly. Its own timelines can lose work in other editors too. One OpenTimelineIO export opened in FilmCraft’s command-line tool with empty titles, and Kdenlive had left out the color adjustments."
+      "h": "a345ad3e9064",
+      "en": "**It’s a poor fit for shared projects.** On a Mac, Kdenlive 26.12.0 can’t open a Premiere Pro project directly. Its own timelines can lose work in other editors too: one OpenTimelineIO export opened in FilmCraft’s command-line tool with empty titles, and Kdenlive had left out the color adjustments."
     },
     "rev:kdenlive:v.bad[2]": {
       "h": "7cd6d800f6c8",
       "en": "**Two of its cleverest tools need setting up.** Before Kdenlive can turn speech into captions or cut a person out of a shot, its manual has you install Python, a free programming tool, and then download more on top. It gives no Python steps for the Mac."
-    },
-    "rev:kdenlive:choice": {
-      "h": "1cdf22cd0534",
-      "en": "A free, open-source Premiere Pro alternative for videos you finish yourself"
-    },
-    "rev:kdenlive:reason": {
-      "h": "50f52871a1e2",
-      "en": "Kdenlive gives you color wheels, scopes and captions without a subscription, on Mac, Windows and Linux. Some editors report crashes, so keep a second copy of your project."
     },
     "rev:kdenlive:win.alt": {
       "h": "e4c5037343b6",
@@ -94,67 +126,91 @@
       "h": "b1a9adefe3ee",
       "en": "Kdenlive with its audio mixer open"
     },
-    "rev:kdenlive:headline": {
-      "h": "cc338ef7d0ce",
-      "en": "How does Kdenlive feel next to Premiere Pro?"
+    "rev:kdenlive:slides[4].credit[0]": {
+      "h": "4af16dbcf78f",
+      "en": "anotherview"
     },
-    "rev:kdenlive:body": {
-      "h": "9c1261ffbc89",
-      "en": "**Like Premiere Pro, Kdenlive has separate workspaces for different jobs.** You can move from sorting footage to cutting, mixing sound and grading color within the same project."
-    },
-    "rev:kdenlive:result": {
-      "h": "edb127129f67",
-      "en": "Kdenlive’s manual covers the tools you reach for all day: ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences. It says you can switch cameras while the footage plays, by clicking a picture or pressing a number. We haven’t spent long days editing in it. We’ve opened finished short films and moved individual cuts in Kdenlive on a Mac."
-    },
-    "rev:kdenlive:snag": {
-      "h": "556cebfd096e",
-      "en": "Older tutorials can send you to the wrong place, because Kdenlive reorganized its menus in December 2025. Look for one made since then. If you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first."
-    },
-    "rev:kdenlive:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:kdenlive:tradeoff": {
-      "h": "ca44d733ebb9",
-      "en": "On paper, Kdenlive matches Premiere Pro on most of the everyday list, including multicam, proxies and steadying a shaky shot. Captions made from speech and cutting out a person are there too, but you have to set them up first. **The gaps show up when other people are involved.** Kdenlive 26.12.0 on Mac can’t open Premiere Pro projects. Its mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it."
-    },
-    "rev:kdenlive:takeaway": {
-      "h": "e7077137a8e5",
-      "en": "**Choose Kdenlive if you make your own videos from start to finish** and want to stop renting an editor. It’s also the natural next step when a simple editor starts to feel small. Make one real video in it before you cancel anything.\n\n**Stay with Premiere Pro if clients or coworkers send you its projects**, or if your work leans on After Effects. **Stay with Final Cut Pro if you love its magnetic timeline**, because Kdenlive has nothing like it. **Stay with CapCut if you edit on your phone** or start from its ready-made videos."
-    },
-    "rev:kdenlive:feedback": {
-      "h": "45ad372ac0f9",
-      "en": "Each app’s user feedback sources are listed with its reports."
+    "rev:kdenlive:slides[4].credit[1]": {
+      "h": "ccb21f20e016",
+      "en": "Kevin MacLeod"
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
       "en": "Premiere Pro is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
     "rev:kdenlive:method[1][0]": {
-      "h": "f10c1df59c49",
-      "en": "For Kdenlive’s Compatibility grade, we tried three Premiere projects published for a file converter, with our own stand-in footage, in Kdenlive 26.12.0 on macOS 26.6.2. Each time it said it couldn’t open the file. A Kdenlive project and a movie both opened normally. The 12 exported timelines don’t count toward the grade."
+      "h": "9405a767481e",
+      "en": "For Kdenlive’s Compatibility grade, we tried three Premiere projects published for a file converter, with our own stand-in footage, in Kdenlive 26.12.0 on macOS 26.6.2. Each time it said it couldn’t open the file."
     },
     "rev:kdenlive:method[2][0]": {
-      "h": "f89a3fbb9716",
-      "en": "Most rows in the feature table come from Kdenlive’s 26.12 manual and Adobe’s or Frame.io’s pages, and each links to its source. In Kdenlive we’ve seen the color wheels and scopes, the captions track and finished timelines on a Mac. We haven’t tried its speech captions, Object Mask, multicam or backups ourselves. We planned 20 different timelines using public video clips and built them with a script. In an order we’d set beforehand, we exported timelines from Premiere Pro and tested the first 12. They aren’t projects downloaded from other people. For Kdenlive, we compared each timeline with Premiere’s picture as soon as it opened. Nine already looked wrong, so they failed and we didn’t open them in Premiere again. In the others, we moved one cut in Kdenlive’s window on a Mac, exported the timeline and opened it in Premiere again. If we could see any other change there, it failed. A difference we could only find inside the file didn’t count. AI models compared the pictures. We took three of Kdenlive’s files back to Premiere. The clip locations in Kdenlive’s files didn’t work, not even on the Mac that made them, so we had to point Premiere to the clips again. We didn’t count that as a failure. This was OpenTimelineIO import and export in Kdenlive 26.12.0 with our 12 timelines. None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong when Kdenlive opened them. Five were missing their title, three showed a smaller picture at the wrong size or place, and one was missing a fade. The other three looked right in Kdenlive, and their shots, timing and our small edit came back right. Back in Premiere, though, their shots were smaller than in Premiere’s own version: all of them in two timelines, and some of them in the third. We checked whether pointing Premiere to the clips had caused that. It hadn’t: with the clips found from the start, the pictures were identical."
+      "h": "e600781f8d2b",
+      "en": "A Kdenlive project and a movie both opened normally. The 12 exported timelines don’t count toward the grade."
     },
     "rev:kdenlive:method[3][0]": {
+      "h": "a8a3c0f1b233",
+      "en": "Most rows in the feature table come from Kdenlive’s 26.12 manual and Adobe’s or Frame.io’s pages, and each links to its source. In Kdenlive we’ve seen the color wheels and scopes, the captions track and finished timelines on a Mac."
+    },
+    "rev:kdenlive:method[4][0]": {
+      "h": "d74847d1a176",
+      "en": "We haven’t tried its speech captions, Object Mask, multicam or backups ourselves. We planned 20 different timelines using public video clips and built them with a script."
+    },
+    "rev:kdenlive:method[5][0]": {
+      "h": "ffc882595843",
+      "en": "In an order we’d set beforehand, we exported timelines from Premiere Pro and tested the first 12. They aren’t projects downloaded from other people."
+    },
+    "rev:kdenlive:method[6][0]": {
+      "h": "e5fc2f8bb788",
+      "en": "For Kdenlive, we compared each timeline with Premiere’s picture as soon as it opened. Nine already looked wrong, so they failed and we didn’t open them in Premiere again."
+    },
+    "rev:kdenlive:method[7][0]": {
+      "h": "5c93409c7d4d",
+      "en": "In the others, we moved one cut in Kdenlive’s window on a Mac, exported the timeline and opened it in Premiere again. If we could see any other change there, it failed."
+    },
+    "rev:kdenlive:method[8][0]": {
+      "h": "559c5faba565",
+      "en": "A difference we could only find inside the file didn’t count. AI models compared the pictures."
+    },
+    "rev:kdenlive:method[9][0]": {
+      "h": "45416d36fa54",
+      "en": "We took three of Kdenlive’s files back to Premiere. The clip locations in Kdenlive’s files didn’t work, not even on the Mac that made them, so we had to point Premiere to the clips again."
+    },
+    "rev:kdenlive:method[10][0]": {
+      "h": "43cc49d67e16",
+      "en": "We didn’t count that as a failure. This was OpenTimelineIO import and export in Kdenlive 26.12.0 with our 12 timelines."
+    },
+    "rev:kdenlive:method[11][0]": {
+      "h": "fc019e35e2da",
+      "en": "None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong when Kdenlive opened them."
+    },
+    "rev:kdenlive:method[12][0]": {
+      "h": "b3681112b94e",
+      "en": "Five were missing their title, three showed a smaller picture at the wrong size or place, and one was missing a fade. The other three looked right in Kdenlive, and their shots, timing and our small edit came back right."
+    },
+    "rev:kdenlive:method[13][0]": {
+      "h": "8d6fb8a0e340",
+      "en": "Back in Premiere, though, their shots were smaller than in Premiere’s own version: all of them in two timelines, and some of them in the third. We checked whether pointing Premiere to the clips had caused that."
+    },
+    "rev:kdenlive:method[14][0]": {
+      "h": "87e8c1a5d573",
+      "en": "It hadn’t: with the clips found from the start, the pictures were identical."
+    },
+    "rev:kdenlive:method[15][0]": {
       "h": "9b9d16cb1016",
       "en": "For the OpenTimelineIO example, we used one 35-second film. We saved it from Kdenlive 26.12 as OpenTimelineIO and opened it with FilmCraft 0.21.1’s command-line tool, without its window."
     },
-    "rev:kdenlive:method[4][0]": {
+    "rev:kdenlive:method[16][0]": {
       "h": "ef02d567ba8d",
       "en": "We timed exports in Kdenlive 26.12.0 and Final Cut Pro 13.0.1 on one M5 Pro MacBook Pro in December 2026, three rounds each. We prepared the test projects beforehand. These projects are for speed only. They say nothing about how well files move between apps. "
     },
-    "rev:kdenlive:method[4][1]": {
+    "rev:kdenlive:method[16][1]": {
       "h": "1052a52cad97",
       "en": "See how we timed them"
     },
-    "rev:kdenlive:method[4][2]": {
+    "rev:kdenlive:method[16][2]": {
       "h": "cdb4ee2aea69",
       "en": "."
     },
-    "rev:kdenlive:method[5][0]": {
+    "rev:kdenlive:method[17][0]": {
       "h": "385c0fcd048d",
       "en": "The crash reports come from public posts and reviews. We haven’t reproduced them."
     },
@@ -163,8 +219,8 @@
       "en": "Can I bring my Premiere Pro or Final Cut Pro projects to Kdenlive?"
     },
     "rev:kdenlive:compat.body": {
-      "h": "92b36ca70c1c",
-      "en": "**Keep the original project and footage.** Premiere Pro can export a timeline as OpenTimelineIO, and Kdenlive’s manual lists that format for import. For a client, send the finished video as well."
+      "h": "b2dde9502275",
+      "en": "**Keep the original project and footage.** Premiere Pro can export a timeline as OpenTimelineIO, and Kdenlive’s manual lists that format for import.\n\nFor a client, send the finished video as well."
     },
     "rev:kdenlive:compat.evidence": {
       "h": "3b47e28dd47e",
@@ -231,16 +287,24 @@
       "en": "Can you trust Kdenlive with an important project?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "b15fda6ae8c2",
-      "en": "**Keep a backup you can open.** One editor has made documentaries in Kdenlive for seven years. Another reported losing work less often than in Premiere Pro. A third reported crashes in earlier versions."
+      "h": "f04cb0762c4e",
+      "en": "**Keep a backup you can open.** One editor has made documentaries in Kdenlive for seven years."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
+      "h": "cfda86f2b66b",
+      "en": "Another reported losing work less often than in Premiere Pro. A third reported crashes in earlier versions."
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
       "h": "6970b8ef4396",
       "en": "The manual says Kdenlive makes a backup each time you save, and keeps older ones from the last hour, day and week. To go back to one, choose Open Backup File in the File menu."
     },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "f7bcead39194",
-      "en": "**Don’t rely on autosave alone.** We haven’t tested crash recovery. Save often, and copy the project to another drive when you stop for the day."
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
+      "h": "14d1b67bee89",
+      "en": "**Don’t rely on autosave alone.** We haven’t tested crash recovery."
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[4].t[0]": {
+      "h": "d8f6e9b83a6f",
+      "en": "Save often, and copy the project to another drive when you stop for the day."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.heading": {
       "h": "29a463a50421",
@@ -251,14 +315,18 @@
       "en": "A caption selected in Kdenlive, shown over two people on a bridge, on the timeline and in a text box on the right"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[0]": {
-      "h": "edd6bfdc7630",
-      "en": "**Yes, but setting it up takes patience.** Kdenlive’s manual says it can listen to your video and write the captions on your own computer. We haven’t tried that part. You can also type captions, or open a caption file someone sends you."
+      "h": "d5373e894d96",
+      "en": "**Yes, but setting it up takes patience.** Kdenlive’s manual says it can listen to your video and write the captions on your own computer."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[2].t[0]": {
+      "h": "a04bf94db2c7",
+      "en": "We haven’t tried that part. You can also type captions, or open a caption file someone sends you."
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[3].t[0]": {
       "h": "f174917ab7b4",
       "en": "What works well: **You can see every caption lined up with the footage.** Pick one and its words and timing open beside the timeline, ready to fix."
     },
-    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[3].t[0]": {
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[4].t[0]": {
       "h": "cddd024908d9",
       "en": "What doesn’t: You need Python and a speech model, and the manual has Python steps for Windows and Linux but none for the Mac. Premiere Pro transcribed our clip, though we had to correct some words."
     },
@@ -283,16 +351,24 @@
       "en": "The Color layout in Kdenlive, with red, green and blue scopes and a vectorscope beside a frozen waterfall, and three color wheels on the right"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[1].t[0]": {
-      "h": "d857e478464e",
-      "en": "**Yes, for most videos, but be careful with 10-bit footage.** Separate wheels change the shadows, midtones and highlights, and the scopes show what each move does to the picture. If the brightest parts have already hit the top, you know that brightening the whole shot could wash out a pale sky."
+      "h": "484b6aee2d94",
+      "en": "**Yes, for most videos, but be careful with 10-bit footage.** Separate wheels change the shadows, midtones and highlights, and the scopes show what each move does to the picture."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[2].t[0]": {
+      "h": "633ceedbdb38",
+      "en": "If the brightest parts have already hit the top, you know that brightening the whole shot could wash out a pale sky."
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[3].t[0]": {
       "h": "0fb906f14805",
       "en": "What works well: **You can match two shots by looking at the scopes instead of guessing.** Kdenlive’s website says you can also load a ready-made look, called a LUT."
     },
-    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[3].t[0]": {
-      "h": "aed800debda8",
-      "en": "What doesn’t: **Think twice if you film in 10-bit so you can push the color later.** The manual says a finished video keeps that extra depth only if you use no effects or transitions, apart from a few it marks as safe. That’s a real limit for paid camera work."
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[0]": {
+      "h": "4ec7f44f1f55",
+      "en": "What doesn’t: **Think twice if you film in 10-bit so you can push the color later.** The manual says a finished video keeps that extra depth only if you use no effects or transitions, apart from a few it marks as safe."
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[5].t[0]": {
+      "h": "c8ed81f3a035",
+      "en": "That’s a real limit for paid camera work."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[0]": {
       "h": "4af16dbcf78f",
@@ -327,24 +403,32 @@
       "en": "Can Kdenlive cut out a person without a green screen?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "732a17782559",
-      "en": "Its manual says yes, with a tool called Object Mask. You click the person, or draw a box around them, and Kdenlive makes a mask for that part of the clip. We haven’t tried it, so test it on your own footage before you plan a shoot around it."
+      "h": "807addfb3101",
+      "en": "Its manual says yes, with a tool called Object Mask. You click the person, or draw a box around them, and Kdenlive makes a mask for that part of the clip."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
+      "h": "8800b3eb6574",
+      "en": "We haven’t tried it, so test it on your own footage before you plan a shoot around it."
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
       "h": "a3ec93db92b8",
       "en": "The manual says you can add a missed part or leave one out before you make the mask. If you do have a green screen, it lists separate tools for that."
     },
-    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "72ca548f10f9",
-      "en": "The catch is the setup. Like captions, it needs Python and an extra download first, and the manual has no Python steps for the Mac. Premiere Pro could outline a person on one frame, but we haven’t tried tracking them through a shot."
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
+      "h": "c7729155d60e",
+      "en": "The catch is the setup. Like captions, it needs Python and an extra download first, and the manual has no Python steps for the Mac."
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
+      "h": "db464b947f86",
+      "en": "Premiere Pro could outline a person on one frame, but we haven’t tried tracking them through a shot."
     },
     "rev:kdenlive:qa[0][0]": {
       "h": "9b2f3f1b238b",
       "en": "Is Kdenlive really free?"
     },
     "rev:kdenlive:qa[0][1]": {
-      "h": "02e3f9cab5ed",
-      "en": "Yes. It’s open source, made by a small, mostly volunteer team, and paid for by donations. There’s no paid version. Premiere Pro costs US$22.99 a month in the United States on a yearly plan, or about $276 a year."
+      "h": "21be6d378a81",
+      "en": "Yes. It’s open source, made by a small, mostly volunteer team, and paid for by donations.\n\nThere’s no paid version. Premiere Pro costs US$22.99 a month in the United States on a yearly plan, or about $276 a year."
     },
     "rev:kdenlive:qa[0][2]": {
       "h": "4166e74dc350",
@@ -367,8 +451,8 @@
       "en": "Can Kdenlive edit HDR video?"
     },
     "rev:kdenlive:qa[2][1]": {
-      "h": "d7ffc1f4b5bd",
-      "en": "We haven’t tested HDR. Kdenlive’s manual describes limits on which effects and transitions preserve 10-bit color. Check a short export before you promise an HDR delivery."
+      "h": "99f43a8a40f8",
+      "en": "We haven’t tested HDR. Kdenlive’s manual describes limits on which effects and transitions preserve 10-bit color.\n\nCheck a short export before you promise an HDR delivery."
     },
     "rev:kdenlive:qa[2][2]": {
       "h": "e59c9136fddd",
@@ -379,8 +463,8 @@
       "en": "Is Kdenlive a good replacement for Final Cut Pro?"
     },
     "rev:kdenlive:qa[3][1]": {
-      "h": "0cc5d720fcb3",
-      "en": "It is if you’re leaving the Mac or want something free. You’ll miss the magnetic timeline, finding a shot by describing it, and automatic framing for vertical video. We saw Kdenlive’s color wheels on a Mac. Its manual describes multicam editing and object tracking. On our Mac, exporting a five-minute film took 99 seconds in Kdenlive and 43 in Final Cut Pro."
+      "h": "9493cf24a04c",
+      "en": "It is if you’re leaving the Mac or want something free. You’ll miss the magnetic timeline, finding a shot by describing it, and automatic framing for vertical video.\n\nWe saw Kdenlive’s color wheels on a Mac. Its manual describes multicam editing and object tracking.\n\nOn our Mac, exporting a five-minute film took 99 seconds in Kdenlive and 43 in Final Cut Pro."
     },
     "rev:kdenlive:qa[3][2]": {
       "h": "53f703dd9dd4",
@@ -391,8 +475,8 @@
       "en": "Is Kdenlive a good replacement for CapCut?"
     },
     "rev:kdenlive:qa[4][1]": {
-      "h": "f81d6ac03f84",
-      "en": "On a computer, yes, if you want more control and don’t mind learning. It has a layout for vertical video, with guides for keeping text in view. There’s no phone app and no ready-made videos to fill in, and we couldn’t find a way to make a voice from text."
+      "h": "f85e46d8c8c6",
+      "en": "On a computer, yes, if you want more control and don’t mind learning. It has a layout for vertical video, with guides for keeping text in view.\n\nThere’s no phone app and no ready-made videos to fill in, and we couldn’t find a way to make a voice from text."
     },
     "rev:kdenlive:qa[4][2]": {
       "h": "602d315630cc",
@@ -403,8 +487,8 @@
       "en": "Is it safe to open a Kdenlive project from someone else?"
     },
     "rev:kdenlive:qa[5][1]": {
-      "h": "a37b7ebf77da",
-      "en": "Update first. Version 26.12 fixed two security holes that a harmful project file could use to damage your files or run code on your computer. Even then, only open projects from people you trust."
+      "h": "2d5d650185cc",
+      "en": "Update first. Version 26.12 fixed two security holes that a harmful project file could use to damage your files or run code on your computer.\n\nEven then, only open projects from people you trust."
     },
     "rev:kdenlive:qa[5][2]": {
       "h": "8760d711bd1d",
@@ -482,6 +566,14 @@
       "h": "3326713c8e62",
       "en": "Premiere Pro with its audio mixer open"
     },
+    "orig:premiere-pro:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "en": "anotherview"
+    },
+    "orig:premiere-pro:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "en": "Kevin MacLeod"
+    },
     "orig:premiere-pro:ch[0].fit": {
       "h": "fb2893e3e94f",
       "en": "for a full editor on Linux"
@@ -547,8 +639,8 @@
       "en": "No public record"
     },
     "gr:reviews/kdenlive:Premiere Pro:Performance.s": {
-      "h": "097bb4efb9ff",
-      "en": "We couldn’t finish a fair speed test of Premiere Pro."
+      "h": "3c9499cd5b83",
+      "en": "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs."
     },
     "gr:reviews/kdenlive:Premiere Pro:Performance.st": {
       "h": "51e3a01219f2",

@@ -83,8 +83,8 @@
       "en": "Does Ableton Live crash a lot?"
     },
     "alt:ableton-live:orig.rev.qa[0].a": {
-      "h": "55e5c38ba9f5",
-      "en": "**One report can’t tell you how often Live crashes.** A musician reports crashes in almost every session. Try a demanding set with your own plug-ins before you rely on Live on stage."
+      "h": "51a2511d7b9d",
+      "en": "**One report can’t tell you how often Live crashes.** A musician reports crashes in almost every session.\n\nTry a demanding set with your own plug-ins before you rely on Live on stage."
     },
     "alt:ableton-live:orig.rev.qa[0].sources[0]": {
       "h": "26a2664722ef",
@@ -99,8 +99,8 @@
       "en": "Can I pay for Ableton Live monthly?"
     },
     "alt:ableton-live:orig.rev.qa[1].a": {
-      "h": "12499bdc6805",
-      "en": "**Yes, for Suite.** With Ableton’s rent-to-own plan you can use Suite while you pay. You own it after the last payment."
+      "h": "7a0f243da330",
+      "en": "**Yes, for Suite.** With Ableton’s rent-to-own plan you can use Suite while you pay.\n\nYou own it after the last payment."
     },
     "alt:ableton-live:orig.rev.qa[1].sources[0]": {
       "h": "6d05c33e1f07",
@@ -199,8 +199,8 @@
       "en": "Can I start a song in openDAW and finish it in Ableton Live?"
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].a": {
-      "h": "5d27ca8e0645",
-      "en": "**Bring a mix into Live as audio.** You can record a vocal over it in Live. Keep the openDAW project if you want to change the notes or rebalance the instruments."
+      "h": "c1a400a4aa2d",
+      "en": "**Bring a mix into Live as audio.** You can record a vocal over it in Live.\n\nKeep the openDAW project if you want to change the notes or rebalance the instruments."
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].sources[0]": {
       "h": "4980b1d0e033",
@@ -315,8 +315,8 @@
       "en": "Do I need to read music to use Helio?"
     },
     "alt:ableton-live:app:helio.rev.qa[0].a": {
-      "h": "c137b9b53dd2",
-      "en": "**No.** You draw notes as bars on a grid, much like Live’s own note editor. If you do read music, you may miss the staff, because there isn’t one."
+      "h": "1c4a7833b13a",
+      "en": "**No.** You draw notes as bars on a grid, much like Live’s own note editor.\n\nIf you do read music, you may miss the staff, because there isn’t one."
     },
     "alt:ableton-live:app:helio.rev.qa[0].sources[0]": {
       "h": "6e44f5946d6f",
@@ -331,8 +331,8 @@
       "en": "Will my songs sync between Helio on my phone and my computer?"
     },
     "alt:ableton-live:app:helio.rev.qa[1].a": {
-      "h": "61e25a6b0b30",
-      "en": "**Move the file yourself.** Helio’s guide describes working offline. If you only want the notes on the other device, you can export them as MIDI."
+      "h": "a09739ca940f",
+      "en": "**Move the file yourself.** Helio’s guide describes working offline.\n\nIf you only want the notes on the other device, you can export them as MIDI."
     },
     "alt:ableton-live:app:helio.rev.qa[1].sources[0]": {
       "h": "6e44f5946d6f",
@@ -391,8 +391,8 @@
       "en": "MIDI for parts to rewrite"
     },
     "alt:ableton-live:compat.table.row[1].c[2]": {
-      "h": "869dd10766f8",
-      "en": "Helio 3.18’s code opens .helio and MIDI files. We found no Live Set reader. We built the app on a Mac but didn’t have a verified empty Live Set to try. Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio for use in an app such as openDAW."
+      "h": "f65b2bdb1467",
+      "en": "Helio 3.18’s code opens .helio and MIDI files, and we found no Live Set reader. We built the app on a Mac but didn’t have a verified empty Live Set to try. Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio for use in an app such as openDAW."
     },
     "alt:ableton-live:cred[0].text": {
       "h": "693cd19b74b9",
@@ -403,8 +403,8 @@
       "en": "**Choose openDAW** if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on any computer.\n\n**Choose Helio** if you write melodies first and worry about production later.\n\n**Stay with Ableton Live** if you build a performance from the best parts of several takes."
     },
     "cmp:ableton-live:method": {
-      "h": "38e9eb5a6f46",
-      "en": "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nHelio has no Development grade, because we couldn’t verify release dates for the versions on its change list.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages. A feedback score needs 10 firsthand reports. Bug trackers attract people with problems, so they’re quoted and never scored."
+      "h": "72e999a5d1ac",
+      "en": "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nHelio has no Development grade, because we couldn’t verify release dates for the versions on its change list.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages.\n\nA feedback score needs 10 firsthand reports. Bug trackers attract people with problems, so they’re quoted and never scored."
     },
     "cmp:ableton-live:row:microphone.note": {
       "h": "33d963bce063",
@@ -535,12 +535,12 @@
       "en": "Hacker News, 2023"
     },
     "cmp:ableton-live:trial.summary": {
-      "h": "8882351fc835",
-      "en": "Helio imported our 24,000-note MIDI song in 0.2 seconds, against openDAW’s 3.7 seconds, which includes opening the note editor. Selecting all 24,000 notes and moving them up one semitone took 0.3 seconds in Helio and 8.2 seconds in openDAW. Exporting the 125-second song as a 16-bit, 48 kHz stereo WAV with the same SoundFont took 0.6 seconds in Helio and 26.8 seconds in openDAW. We tested on Linux without a graphics card. Ableton Live wasn’t in this test because we don’t have a signed-in copy."
+      "h": "bf0244974757",
+      "en": "Helio imported our 24,000-note MIDI song in 0.2 seconds, against openDAW’s 3.7 seconds, which includes opening the note editor. Selecting all 24,000 notes and moving them up one semitone took 0.3 seconds in Helio and 8.2 seconds in openDAW. Exporting the 125-second song as a 16-bit, 48 kHz stereo WAV with the same SoundFont took 0.6 seconds in Helio and 26.8 seconds in openDAW. We tested on Linux without a graphics card. Ableton Live wasn’t in this test."
     },
     "cmp:ableton-live:trial.method": {
-      "h": "3bd1d276d822",
-      "en": "We timed Helio 3.18 (its native Linux desktop build from the official GitHub 3.18 release) and openDAW Studio (web release fd15acfc-48b9-4f13-b96c-326309ab7083 in Chrome for Testing 159.0.8154.112) on December 26, 2026, on the same Ubuntu 24.04 Linux machine (8 cores, 32 GB of memory, no graphics card). Helio rendered audio through a local 48 kHz dummy JACK server. Both apps worked on the same self-made CC0 Format 0 MIDI file (24,000 notes arranged as 2,000 twelve-note chords at 120 BPM, 125 seconds long) and the same self-made 3 KB CC0 sine-wave SoundFont loaded into each app’s built-in SoundFont player before timing started. Each app ran all three jobs three times in alternating order, one app open at a time with a fresh profile, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Importing runs from confirming the MIDI file until the piano roll stops changing for two seconds; in openDAW this adds the wait to import onto the timeline and the wait after double-clicking the region header to open the note editor. Transposing adds the wait for Ctrl+A and the wait for Up arrow in both apps until the piano roll stops changing for two seconds. Exporting times audio synthesis and writing the 24 MB WAV file to disk in both apps without counting file-dialog navigation: in Helio from clicking Render until the WAV file stops changing; in openDAW from clicking Export until the Save button appears plus from pressing Return in the save window until the WAV file stops changing. We tested on Linux without a graphics card. Helio uses software rendering by default on desktop operating systems, and openDAW’s timeline, piano roll, MIDI editing and offline WAV mixdown run on 2D canvas and CPU audio rather than WebGL2. Ableton Live wasn’t timed because we don’t have a signed-in copy. After every round we verified the exported WAV (16-bit, 48 kHz stereo PCM, 125 seconds) and exported a check MIDI file confirming all 24,000 notes moved up one semitone with intact timing. Checking all 1,999 dense chords and 12-note frequency spectra showed neither app dropped notes; Helio’s default SoundFont gain ran louder (-6.67 dBFS RMS, 5.97% of peak samples clipped) than openDAW’s (-9.04 dBFS RMS, 0.35% clipped). An independent AI reader judged all 24 randomized end pictures without seeing any times and passed all 18 checkpoints, noting that openDAW’s piano roll shows part of the pitch range on screen and its pitch box doesn’t prove the shift on its own (confirmed by the exported MIDI check). A second independent AI agent recalculated the scores and leave-one-out ranges from the raw round files. Leaving out any single round keeps Helio at A (100 to 100) and openDAW at D (4.5 to 4.8), with Helio faster on all three jobs. This test covers only three MIDI and SoundFont jobs on one synthetic score; live recording, audio warping, VST plug-ins and multi-track mixing weren’t timed."
+      "h": "fd5ac10ab1e3",
+      "en": "We timed Helio 3.18 (its native Linux desktop build from the official GitHub 3.18 release) and openDAW Studio (web release fd15acfc-48b9-4f13-b96c-326309ab7083 in Chrome for Testing 159.0.8154.112) on December 26, 2026, on the same Ubuntu 24.04 Linux machine (8 cores, 32 GB of memory, no graphics card). Helio rendered audio through a local 48 kHz dummy JACK server. Both apps worked on the same self-made CC0 Format 0 MIDI file (24,000 notes arranged as 2,000 twelve-note chords at 120 BPM, 125 seconds long) and the same self-made 3 KB CC0 sine-wave SoundFont loaded into each app’s built-in SoundFont player before timing started. Each app ran all three jobs three times in alternating order, one app open at a time with a fresh profile, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Importing runs from confirming the MIDI file until the piano roll stops changing for two seconds; in openDAW this adds the wait to import onto the timeline and the wait after double-clicking the region header to open the note editor. Transposing adds the wait for Ctrl+A and the wait for Up arrow in both apps until the piano roll stops changing for two seconds. Exporting times audio synthesis and writing the 24 MB WAV file to disk in both apps without counting file-dialog navigation: in Helio from clicking Render until the WAV file stops changing; in openDAW from clicking Export until the Save button appears plus from pressing Return in the save window until the WAV file stops changing. We tested on Linux without a graphics card. Helio uses software rendering by default on desktop operating systems, and openDAW’s timeline, piano roll, MIDI editing and offline WAV mixdown run on 2D canvas and CPU audio rather than WebGL2. Ableton Live wasn’t timed. Helio’s default SoundFont gain exported a louder song than openDAW’s, with more clipping. This test covers only three MIDI and SoundFont jobs on one synthetic score; live recording, audio warping, VST plug-ins and multi-track mixing weren’t timed."
     },
     "cmp:ableton-live:trial.gn[Ableton Live]": {
       "h": "b89f13cf6a1a",
@@ -607,8 +607,8 @@
       "en": "Can I record vocals in openDAW or Helio?"
     },
     "cmp:ableton-live:qa[4][1]": {
-      "h": "88689061e597",
-      "en": "**On the openDAW website, yes. In Helio, no.** The openDAW website can use your microphone and keeps every take on its own track. The Agent-Native version of openDAW can’t record. Helio works with notes, not recordings."
+      "h": "6906dbe4aacc",
+      "en": "**On the openDAW website, yes. In Helio, no.**\n\nThe openDAW website can use your microphone and keeps every take on its own track. The Agent-Native version of openDAW can’t record.\n\nHelio works with notes, not recordings."
     },
     "cmp:ableton-live:qa[4][2]": {
       "h": "e6e02cb6eae6",

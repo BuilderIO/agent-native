@@ -6,13 +6,57 @@
       "h": "c9663aed10f9",
       "en": "ComfyUI review: Is it worth leaving Midjourney for in 2027?"
     },
-    "rev:comfyui:desc": {
-      "h": "2826c3fec3ce",
-      "en": "ComfyUI lets you save the steps behind a picture and reuse them for free. Is that worth the extra setup when you can start with a sentence in Midjourney?"
-    },
     "rev:comfyui:edition": {
       "h": "43de31fa6245",
       "en": "Checked December 2026 · ComfyUI 0.49.0 documentation"
+    },
+    "rev:comfyui:intro": {
+      "h": "084504de9be9",
+      "en": "A prompt still works, but ComfyUI gives you the steps Midjourney normally handles for you. That extra setup pays off when you want to repeat an edit."
+    },
+    "rev:comfyui:choice": {
+      "h": "e0f3c0cf64d0",
+      "en": "A free, open-source picture maker that runs on your own computer"
+    },
+    "rev:comfyui:reason": {
+      "h": "b20976d8dff9",
+      "en": "If your shop gets a new batch of product photos every week, it’s worth setting up the edit once and keeping the recipe."
+    },
+    "rev:comfyui:headline": {
+      "h": "6c20ad522ba6",
+      "en": "How does ComfyUI feel next to Midjourney?"
+    },
+    "rev:comfyui:body": {
+      "h": "47b5cd1c1ec2",
+      "en": "**Start with a template if you’re used to typing a prompt in Midjourney.** In ComfyUI, each box handles part of the job and the lines show how the result moves from one step to the next."
+    },
+    "rev:comfyui:result": {
+      "h": "2a67f1241d3a",
+      "en": "If a ComfyUI PNG already contains the recipe, you can pick up where you left off. Drag the picture onto the canvas and the steps come back, ready to edit."
+    },
+    "rev:comfyui:snag": {
+      "h": "5e5df5a49d59",
+      "en": "The Agent-Native edition’s starter example needs no model. To turn words into pictures, you’ll need to supply the model files."
+    },
+    "rev:comfyui:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:comfyui:tradeoff": {
+      "h": "f0648792b525",
+      "en": "Midjourney lets you start with a few words and steer the style by ranking pictures. In ComfyUI you choose the model to suit the job, whether you’re drawing a comic, enlarging a photo or making a video."
+    },
+    "rev:comfyui:takeaway": {
+      "h": "38619bad49b0",
+      "en": "**Choose ComfyUI if you keep doing the same job.** Set up one product photo the way you want it. Then try the next one. If you can reuse the steps, the time you spent learning them starts to pay off.\n\n**Keep Midjourney if you’d rather spend the afternoon trying out book covers than choosing a model.** Midjourney Basic costs $10 a month. Before you cancel, see if you can make a cover you like in ComfyUI on your own computer."
+    },
+    "rev:comfyui:feedback": {
+      "h": "cc2c8a9399ec",
+      "en": "People like being able to save a recipe and change one step the next time they use it. The hard parts are learning how the boxes fit together and finding a model their computer can handle."
+    },
+    "rev:comfyui:desc": {
+      "h": "2826c3fec3ce",
+      "en": "ComfyUI lets you save the steps behind a picture and reuse them for free. Is that worth the extra setup when you can start with a sentence in Midjourney?"
     },
     "rev:comfyui:v.intro": {
       "h": "2e49671b7c74",
@@ -50,14 +94,6 @@
       "h": "780a77471f28",
       "en": "**An update can interrupt a job.** A Windows user reported problems with ComfyUI updates. If you have a deadline tomorrow, save the update for next week."
     },
-    "rev:comfyui:choice": {
-      "h": "e0f3c0cf64d0",
-      "en": "A free, open-source picture maker that runs on your own computer"
-    },
-    "rev:comfyui:reason": {
-      "h": "b20976d8dff9",
-      "en": "If your shop gets a new batch of product photos every week, it’s worth setting up the edit once and keeping the recipe."
-    },
     "rev:comfyui:win.alt": {
       "h": "681f53b233c3",
       "en": "ComfyUI’s resize step beside the smaller butterfly photo"
@@ -69,38 +105,6 @@
     "rev:comfyui:slides[0].caption": {
       "h": "d72a97fc6381",
       "en": "No AI model used."
-    },
-    "rev:comfyui:headline": {
-      "h": "6c20ad522ba6",
-      "en": "How does ComfyUI feel next to Midjourney?"
-    },
-    "rev:comfyui:body": {
-      "h": "1e75794de829",
-      "en": "In Midjourney, you start with a sentence. ComfyUI is a workbench. Each job sits in its own box, with lines carrying the result from one to the next. **Start with a template.** Change the words first, then follow the lines to see where the picture gets its size and style."
-    },
-    "rev:comfyui:result": {
-      "h": "2a67f1241d3a",
-      "en": "If a ComfyUI PNG already contains the recipe, you can pick up where you left off. Drag the picture onto the canvas and the steps come back, ready to edit."
-    },
-    "rev:comfyui:snag": {
-      "h": "5e5df5a49d59",
-      "en": "The Agent-Native edition’s starter example needs no model. To turn words into pictures, you’ll need to supply the model files."
-    },
-    "rev:comfyui:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:comfyui:tradeoff": {
-      "h": "f0648792b525",
-      "en": "Midjourney lets you start with a few words and steer the style by ranking pictures. In ComfyUI you choose the model to suit the job, whether you’re drawing a comic, enlarging a photo or making a video."
-    },
-    "rev:comfyui:takeaway": {
-      "h": "38619bad49b0",
-      "en": "**Choose ComfyUI if you keep doing the same job.** Set up one product photo the way you want it. Then try the next one. If you can reuse the steps, the time you spent learning them starts to pay off.\n\n**Keep Midjourney if you’d rather spend the afternoon trying out book covers than choosing a model.** Midjourney Basic costs $10 a month. Before you cancel, see if you can make a cover you like in ComfyUI on your own computer."
-    },
-    "rev:comfyui:feedback": {
-      "h": "cc2c8a9399ec",
-      "en": "People like being able to save a recipe and change one step the next time they use it. The hard parts are learning how the boxes fit together and finding a model their computer can handle."
     },
     "rev:comfyui:perf": {
       "h": "fd81fc7d1269",
@@ -183,12 +187,12 @@
       "en": "The Agent-Native starter example uses no model; generating pictures from words requires supplying model files separately."
     },
     "rev:comfyui:story:boxes.heading": {
-      "h": "33d5a3fb43ea",
-      "en": "What do all the boxes do?"
+      "h": "286beeef87c1",
+      "en": "How hard is it to change a workflow?"
     },
     "rev:comfyui:story:boxes.b[0].t[0]": {
-      "h": "33281d0c8920",
-      "en": "Read them from left to right. The first box opens a photo of a butterfly. The second, called Upscale Image, sets the new size, and the third shows the result. **Change the width or height in the middle box, then press Run to make the picture again.**"
+      "h": "66d22fe78835",
+      "en": "**Changing one step is easy once you know which box controls it.** In this three-step workflow, you can change the butterfly photo’s size in the middle box and keep the same input and preview."
     },
     "rev:comfyui:story:boxes.b[1].img[0].alt": {
       "h": "055b97a5afbb",
@@ -215,16 +219,16 @@
       "en": "Can you give a whole folder of photos the same treatment?"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "55f6189648b4",
-      "en": "Yes. A script can queue the same steps for each photo. **Check the results before you post them.** A square crop that frames a pair of shoes nicely might cut the handles off a handbag."
+      "h": "b1c9ae8d88a6",
+      "en": "**Yes, with a script to queue the steps for each photo.** Check the results before posting them because a square crop that suits shoes might cut the handles off a handbag."
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
       "en": "Can you change just one part of a picture?"
     },
     "rev:comfyui:story:one-area.b[0].t[0]": {
-      "h": "3c6efaf68182",
-      "en": "Suppose you want to change the color of a coat. **Paint over the coat in the mask editor** to mark the area. The mask tells ComfyUI where to work. You still need a separate step to change the color."
+      "h": "4a2a05133255",
+      "en": "**Yes, but marking the area and changing it are separate jobs.** For example, a mask tells ComfyUI where the coat is, and another step gives it a new color."
     },
     "rev:comfyui:qa[0][0]": {
       "h": "303b751dadc9",

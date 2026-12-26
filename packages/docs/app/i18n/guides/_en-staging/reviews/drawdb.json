@@ -6,13 +6,53 @@
       "h": "3fc6f3cb7aba",
       "en": "drawDB review: Can it replace dbdiagram.io?"
     },
-    "rev:drawdb:desc": {
-      "h": "682ad62854dc",
-      "en": "drawDB is a free, open-source database designer you can use in the browser without an account. Free diagrams stay in one browser, and live editing with colleagues costs extra."
-    },
     "rev:drawdb:edition": {
       "h": "904a8572c7ca",
       "en": "December 2026 · drawDB in a browser"
+    },
+    "rev:drawdb:choice": {
+      "h": "4204a23580ac",
+      "en": "A free, open-source dbdiagram.io alternative for designing databases"
+    },
+    "rev:drawdb:reason": {
+      "h": "3577d71e61f7",
+      "en": "**drawDB lets you design a database and save a picture without signing in.** For a team editing one diagram together, dbdiagram.io’s guest policy can make it cheaper."
+    },
+    "rev:drawdb:headline": {
+      "h": "f796bada09c1",
+      "en": "How does drawDB feel next to dbdiagram.io?"
+    },
+    "rev:drawdb:body": {
+      "h": "c2c67a6ba2d4",
+      "en": "If you already write DBML in dbdiagram.io, you can keep using it in drawDB. **You can work on the same design as text or as a list of tables.**"
+    },
+    "rev:drawdb:result": {
+      "h": "820a02f93679",
+      "en": "A new table can be added with the mouse or typed as DBML, then linked to the tables it relates to."
+    },
+    "rev:drawdb:snag": {
+      "h": "58aee90a7ad9",
+      "en": "Check your table groups and sticky notes after an import. They didn’t come through in our DBML example."
+    },
+    "rev:drawdb:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:drawdb:tradeoff": {
+      "h": "24538bfa34ed",
+      "en": "**Who needs to edit the diagram with you?** According to dbdiagram.io, one Personal Pro subscriber can invite up to four free editors to a diagram, at $8 a month with annual billing. Two drawDB Team Pro editors cost $28 a month on an annual plan. If you keep your design alongside your code, dbdiagram.io also offers a VS Code extension."
+    },
+    "rev:drawdb:takeaway": {
+      "h": "75b906721989",
+      "en": "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Save a project file as you go. **Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. Before moving a shared design, check the links and notes in a copy."
+    },
+    "rev:drawdb:feedback": {
+      "h": "8d48174410f0",
+      "en": "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view."
+    },
+    "rev:drawdb:desc": {
+      "h": "682ad62854dc",
+      "en": "drawDB is a free, open-source database designer you can use in the browser without an account. Free diagrams stay in one browser, and live editing with colleagues costs extra."
     },
     "rev:drawdb:v.intro": {
       "h": "e0ea606f05a6",
@@ -50,14 +90,6 @@
       "h": "4053d877325e",
       "en": "**A large import can briefly freeze drawDB.** In all six tests of the public version of drawDB 1.9.0, the app stopped responding for about 22 seconds after we imported our large diagram, then recovered without crashing. We don’t know why it paused. We didn’t check for this pause in the modified version that Get installs."
     },
-    "rev:drawdb:choice": {
-      "h": "4204a23580ac",
-      "en": "A free, open-source dbdiagram.io alternative for designing databases"
-    },
-    "rev:drawdb:reason": {
-      "h": "3577d71e61f7",
-      "en": "**drawDB lets you design a database and save a picture without signing in.** For a team editing one diagram together, dbdiagram.io’s guest policy can make it cheaper."
-    },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
       "en": "drawDB’s web editor with our own made-up botanic garden database of eleven linked tables: a list of the tables on the left and the diagram on the drawing"
@@ -78,59 +110,35 @@
       "h": "58b8963e96c6",
       "en": "drawDB export dialog for an invented harbor schema."
     },
-    "rev:drawdb:headline": {
-      "h": "f796bada09c1",
-      "en": "How does drawDB feel next to dbdiagram.io?"
-    },
-    "rev:drawdb:body": {
-      "h": "c2c67a6ba2d4",
-      "en": "If you already write DBML in dbdiagram.io, you can keep using it in drawDB. **You can work on the same design as text or as a list of tables.**"
-    },
-    "rev:drawdb:result": {
-      "h": "820a02f93679",
-      "en": "A new table can be added with the mouse or typed as DBML, then linked to the tables it relates to."
-    },
-    "rev:drawdb:snag": {
-      "h": "58aee90a7ad9",
-      "en": "Check your table groups and sticky notes after an import. They didn’t come through in our DBML example."
-    },
-    "rev:drawdb:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:drawdb:tradeoff": {
-      "h": "24538bfa34ed",
-      "en": "**Who needs to edit the diagram with you?** According to dbdiagram.io, one Personal Pro subscriber can invite up to four free editors to a diagram, at $8 a month with annual billing. Two drawDB Team Pro editors cost $28 a month on an annual plan. If you keep your design alongside your code, dbdiagram.io also offers a VS Code extension."
-    },
-    "rev:drawdb:takeaway": {
-      "h": "75b906721989",
-      "en": "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Save a project file as you go. **Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. Before moving a shared design, check the links and notes in a copy."
-    },
-    "rev:drawdb:feedback": {
-      "h": "37abb103d476",
-      "en": "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view. For dbdiagram.io’s features, we used its documentation, pricing page and user reports, and tried its automatic layout ourselves. We couldn’t verify whether dbdiagram.io can run on your own server, so we gave no point for that. Its Features grade is a C either way."
-    },
     "rev:drawdb:perf": {
       "h": "9241e80ca86e",
       "en": "For a database with 2,000 tables, drawDB let us get back to work sooner after reopening the diagram (26 seconds against 34 for ChartDB) or arranging the tables (7 seconds against 30). ChartDB was quicker after importing the SQL file, taking about 10 seconds against drawDB’s 32. In drawDB the diagram appeared within two seconds each time, but the page then stopped responding for a while. Our times include that wait. Small diagrams may feel very different. dbdiagram.io wasn’t in this test."
     },
     "rev:drawdb:method[0][0]": {
+      "h": "776aad8130f3",
+      "en": "For dbdiagram.io’s features, we used its documentation, pricing page and user reports, and tried its automatic layout ourselves."
+    },
+    "rev:drawdb:method[1][0]": {
+      "h": "97c794ba093d",
+      "en": "We couldn’t verify whether dbdiagram.io can run on your own server, so we gave no point for that. Its Features grade is a C either way."
+    },
+    "rev:drawdb:method[2][0]": {
       "h": "d2b94b2babcd",
       "en": "dbdiagram.io is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
-    "rev:drawdb:method[1][0]": {
+    "rev:drawdb:method[3][0]": {
       "h": "a6fef926528c",
       "en": "We used a script to turn 20 database designs from our own apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. In one design, a key made of three columns came back written on each column instead of on one line. dbdiagram.io still showed the same three key columns. We report the count without a letter because these files came from our script."
     },
-    "rev:drawdb:method[2][0]": {
+    "rev:drawdb:method[4][0]": {
       "h": "9ca545c48081",
       "en": "We started with 24 published designs, 19 in SQL and 5 in DBML. We took the DBML from the 16 designs dbdiagram.io opened and tried it in drawDB. For the 6 that opened, we renamed one column, exported DBML and tried to reopen each export in both editors. Only 2 of 16 came back complete. Only the published designs count toward the grade. Before loading dbdiagram.io, we blocked Sentry, Crisp and community.dbdiagram.io. Of those three, the page tried to contact only Sentry."
     },
-    "rev:drawdb:method[3][0]": {
+    "rev:drawdb:method[5][0]": {
       "h": "325e70e32e4e",
       "en": "Opening-only test, December 26, 2026: we opened the same 10 published DBML designs in drawDB and ChartDB on Linux and counted a design only when every table in the file appeared in the diagram. drawDB opened 7 and ChartDB opened 4. One published file held no tables, so we set it aside and froze a replacement schema with 4 tables before either editor was tested on it. This test opens files; it does not rename a column or export a copy back, so the round-trip counts above stay as they are."
     },
-    "rev:drawdb:method[4][0]": {
+    "rev:drawdb:method[6][0]": {
       "h": "e1224df17877",
       "en": "Features available only on a paid plan earn half a point each for both drawDB and dbdiagram.io."
     },
@@ -199,8 +207,8 @@
       "en": "Is drawDB easier to use with a mouse or with code?"
     },
     "rev:drawdb:story:type-or-click.b[0].t[0]": {
-      "h": "9a697beb4dc7",
-      "en": "**drawDB works well if you like to switch between typing and drawing.** In the web editor, we typed a crew table and linked it to the flights table. With the diagram beside the DBML text, you can see where the new table fits without drawing it again."
+      "h": "11e5627f7a5d",
+      "en": "**The diagram beside the DBML text lets you see where a new table fits without drawing it twice.** In the web editor, we typed a crew table and linked it to the flights table."
     },
     "rev:drawdb:story:type-or-click.b[1].img[0].alt": {
       "h": "6457c821296b",
@@ -211,12 +219,12 @@
       "en": "Will drawDB preserve my database structure?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "9068fd5f2ff0",
-      "en": "**drawDB can import the tables and leave out a view.** A view is a saved query. drawDB imported the two tables from our PostgreSQL file but left out the view. A SQLite user reported the same problem."
+      "h": "917f4dfd1fc4",
+      "en": "**drawDB imported both tables from our PostgreSQL file but left out the view, a saved query.** A SQLite user reported the same problem."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
-      "h": "7e877abb20fd",
-      "en": "**Try exported SQL on an empty database first.** One person reported MySQL errors after starting with a DBML file. Check the column types, default values and indexes before you use the SQL on a live database."
+      "h": "71411677e724",
+      "en": "One person reported MySQL errors after starting with a DBML file. Try the SQL on an empty database and check column types, defaults and indexes before using it on live data."
     },
     "rev:drawdb:story:sql.credit[0]": {
       "h": "ff360e203514",
@@ -231,14 +239,18 @@
       "en": "the MySQL report"
     },
     "rev:drawdb:story:empty-default.heading": {
-      "h": "ecaaf8c3b45e",
-      "en": "Can drawDB open your dbdiagram.io diagrams?"
+      "h": "28af15aa565d",
+      "en": "What can go missing when I import a dbdiagram.io diagram?"
     },
     "rev:drawdb:story:empty-default.b[0].t[0]": {
-      "h": "a60650e252c0",
-      "en": "**Only six of the 16 published DBML designs we tried opened.** Keep the original file even when the import succeeds. In our books table, the note column lost its default of an empty string. A default with a value survived. Check those values before generating SQL."
+      "h": "557544e987e1",
+      "en": "**Even an import that opens can lose a column’s default value.** In our books table, the note column lost its empty string, while a default containing text survived."
     },
-    "rev:drawdb:story:empty-default.b[1].img[0].alt": {
+    "rev:drawdb:story:empty-default.b[1].t[0]": {
+      "h": "c1210804f849",
+      "en": "Only six of the 16 published DBML designs we tried opened. Keep your original file and check the defaults before generating SQL."
+    },
+    "rev:drawdb:story:empty-default.b[2].img[0].alt": {
       "h": "df51fd741ffd",
       "en": "Our small made-up books table in the drawDB edition Get installs, with the settings for the note column open and the Default field empty"
     },
@@ -419,8 +431,8 @@
       "en": "Median time until the page was ready to use again, three rounds each · December 26, 2026"
     },
     "orig:dbdiagram-io:perf.method": {
-      "h": "64b79b1f6cd2",
-      "en": "We ran the public versions of drawDB 1.9.0 and ChartDB 1.21.0 locally from source. Get installs a slightly different version of drawDB. ChartDB’s website asks you to sign in during longer sessions. We disconnected the Mac from the internet and gave both apps the same made-up database of 2,000 tables, 7,999 columns and 1,999 links. We used Chrome 159 without a visible window on one rented Mac mini (M4, 10 cores, 16 GB of memory, macOS 27.0.1) on December 26, 2026. We used the middle of three times for each job and allowed a tenth of a second per job before deducting points."
+      "h": "36c907022e8d",
+      "en": "We ran the public versions of drawDB 1.9.0 and ChartDB 1.21.0 locally from source. Get installs a slightly different version of drawDB. ChartDB’s website asks you to sign in during longer sessions. We disconnected the Mac from the internet and gave both apps the same made-up database of 2,000 tables, 7,999 columns and 1,999 links. We used Chrome 159 without a visible window on one Mac mini (M4, 10 cores, 16 GB of memory, macOS 27.0.1) on December 26, 2026. We used the middle of three times for each job and allowed a tenth of a second per job before deducting points."
     },
     "orig:dbdiagram-io:perf.limits": {
       "h": "92c46bd0106d",

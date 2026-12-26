@@ -6,17 +6,61 @@
       "h": "b3dbda7cd380",
       "en": "PhotoCraft review 2027: Can it replace Photoshop?"
     },
-    "rev:photocraft:desc": {
-      "h": "08f769c42f0a",
-      "en": "PhotoCraft brings Photoshop’s layout, shortcuts and PSD workflow to a free early-alpha editor, without Photoshop plug-ins, Generative Fill or clean one-click cutouts."
-    },
     "rev:photocraft:edition": {
       "h": "cb4708307641",
       "en": "Tested December 2026 · PhotoCraft 0.24.6 (web and Mac) · Early alpha"
     },
     "rev:photocraft:intro": {
-      "h": "409dea1e3f80",
-      "en": "PhotoCraft mirrors Photoshop’s panels and shortcuts in a free editor, with early-alpha tradeoffs in plug-ins, cutouts, hard-brush curves and complex PSD layers."
+      "h": "cd5f66bf938c",
+      "en": "Photoshop users can keep their brush and move shortcuts, and the layers and masks are where you expect them. Try a copy of a layered file before trusting PhotoCraft with a client handoff."
+    },
+    "rev:photocraft:choice": {
+      "h": "8b24839d118a",
+      "en": "A free, open-source alternative to Photoshop"
+    },
+    "rev:photocraft:reason": {
+      "h": "c3a867c4834a",
+      "en": "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, keyboard shortcuts and layer controls cover much of the same ground. Photoshop plug-ins are the biggest exception."
+    },
+    "rev:photocraft:headline": {
+      "h": "7cb207ee3157",
+      "en": "How much Photoshop muscle memory carries over?"
+    },
+    "rev:photocraft:body": {
+      "h": "b4d2eadf1fc1",
+      "en": "**The brush and move shortcuts are the same as Photoshop’s, and each layer sits beside its mask.** You can start editing without relearning the basics."
+    },
+    "rev:photocraft:result": {
+      "h": "7d424380ffae",
+      "en": "Masks stay editable after you close a PhotoCraft project in the Mac app. If you cut away too much hair today, you can paint it back tomorrow without starting over."
+    },
+    "rev:photocraft:snag": {
+      "h": "0fb62d1553e0",
+      "en": "The picture on screen can lag behind your edit. In the Mac app, a mask we’d turned off still looked switched on, though the exported picture was right. Reopening the project fixes the view."
+    },
+    "rev:photocraft:proof": {
+      "h": "e2f90bee2916",
+      "en": "painting-on-a-saved-photocraft-mask"
+    },
+    "rev:photocraft:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:photocraft:tradeoff": {
+      "h": "2f9f63703fac",
+      "en": "Curves, masks and blend modes cover most everyday color work. **Batch retouching is harder to move.** Photoshop plug-ins won’t load, and actions can stop at a command PhotoCraft doesn’t support."
+    },
+    "rev:photocraft:takeaway": {
+      "h": "a5c0b2b9b1cd",
+      "en": "**Switch if you edit photos for yourself and can live with an early alpha.** Save often, because people still report crashes. PhotoCraft can also be a second editor for PSDs. Keep the original and check how each one looks first.\n\n**Stay with Photoshop if you depend on plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** When we swapped a picture in a warped Smart Object in PhotoCraft’s Mac app, the new picture came out flat. A free editor gets expensive quickly if you have to redo that work by hand."
+    },
+    "rev:photocraft:activity": {
+      "h": "f5077761216e",
+      "en": "The activity chart includes automated code changes. It doesn’t tell you how many new features shipped."
+    },
+    "rev:photocraft:desc": {
+      "h": "08f769c42f0a",
+      "en": "PhotoCraft brings Photoshop’s layout, shortcuts and PSD workflow to a free early-alpha editor, without Photoshop plug-ins, Generative Fill or clean one-click cutouts."
     },
     "rev:photocraft:v.intro": {
       "h": "13acb7c5bf7b",
@@ -41,14 +85,6 @@
     "rev:photocraft:v.bad[2]": {
       "h": "41170a37e23e",
       "en": "**Fast lines with a small, hard brush can look jagged.** A quick mouse stroke that was smooth in Photoshop came out as short, straight pieces in PhotoCraft’s Mac app. Big soft brushes were fine. We haven’t tested a pen, so try yours first if you draw for a living."
-    },
-    "rev:photocraft:choice": {
-      "h": "8b24839d118a",
-      "en": "A free, open-source alternative to Photoshop"
-    },
-    "rev:photocraft:reason": {
-      "h": "c3a867c4834a",
-      "en": "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, keyboard shortcuts and layer controls cover much of the same ground. Photoshop plug-ins are the biggest exception."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -93,42 +129,6 @@
     "rev:photocraft:ps[1].alt": {
       "h": "f06e94cf71f2",
       "en": "Smooth loops above a soft wave in Photoshop"
-    },
-    "rev:photocraft:headline": {
-      "h": "7cb207ee3157",
-      "en": "How much Photoshop muscle memory carries over?"
-    },
-    "rev:photocraft:body": {
-      "h": "b4d2eadf1fc1",
-      "en": "**The brush and move shortcuts are the same as Photoshop’s, and each layer sits beside its mask.** You can start editing without relearning the basics."
-    },
-    "rev:photocraft:result": {
-      "h": "7d424380ffae",
-      "en": "Masks stay editable after you close a PhotoCraft project in the Mac app. If you cut away too much hair today, you can paint it back tomorrow without starting over."
-    },
-    "rev:photocraft:snag": {
-      "h": "0fb62d1553e0",
-      "en": "The picture on screen can lag behind your edit. In the Mac app, a mask we’d turned off still looked switched on, though the exported picture was right. Reopening the project fixes the view."
-    },
-    "rev:photocraft:proof": {
-      "h": "e2f90bee2916",
-      "en": "painting-on-a-saved-photocraft-mask"
-    },
-    "rev:photocraft:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:photocraft:tradeoff": {
-      "h": "2f9f63703fac",
-      "en": "Curves, masks and blend modes cover most everyday color work. **Batch retouching is harder to move.** Photoshop plug-ins won’t load, and actions can stop at a command PhotoCraft doesn’t support."
-    },
-    "rev:photocraft:takeaway": {
-      "h": "a5c0b2b9b1cd",
-      "en": "**Switch if you edit photos for yourself and can live with an early alpha.** Save often, because people still report crashes. PhotoCraft can also be a second editor for PSDs. Keep the original and check how each one looks first.\n\n**Stay with Photoshop if you depend on plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** When we swapped a picture in a warped Smart Object in PhotoCraft’s Mac app, the new picture came out flat. A free editor gets expensive quickly if you have to redo that work by hand."
-    },
-    "rev:photocraft:activity": {
-      "h": "f5077761216e",
-      "en": "The activity chart includes automated code changes. It doesn’t tell you how many new features shipped."
     },
     "rev:photocraft:method[0][0]": {
       "h": "1c48a9b2eb7d",
@@ -374,9 +374,33 @@
       "h": "c46701fbec13",
       "en": "CC BY 4.0"
     },
+    "rev:photocraft:rep:fb[0].love": {
+      "h": "e4076cf15fc9",
+      "en": "Tools for professional work. Several people rate Photoshop well above GIMP. One likes **generative fill** for “routine things like adding an extra row of bricks to a wall”."
+    },
+    "rev:photocraft:rep:fb[0].miss": {
+      "h": "7bdcaeb02fb3",
+      "en": "A **simpler interface** and a lower price. One person describes “Menus nested in menus nested in dialogue boxes”. Another is “really tired of shelling out $90/month for Photoshop, Illustrator and Acrobat”."
+    },
+    "rev:photocraft:rep:fb[0].q[0].text": {
+      "h": "291278d3ba50",
+      "en": "The AI features in Photoshop are the best around in my experience and come in handy constantly for all sorts of touchup work."
+    },
+    "rev:photocraft:rep:fb[0].q[0].source": {
+      "h": "eaaca2e33368",
+      "en": "Hacker News, April 11, 2025"
+    },
+    "rev:photocraft:rep:fb[0].q[1].text": {
+      "h": "39d01edee049",
+      "en": "Briefly tried Photoshop again for the generative AI stuff and it was slow, unreliable and crashed multiple times."
+    },
+    "rev:photocraft:rep:fb[0].q[1].source": {
+      "h": "b7e4ca5a40d2",
+      "en": "Hacker News, July 8, 2024"
+    },
     "rev:photocraft:st:color-adjustments.heading": {
-      "h": "a45b7d1e2535",
-      "en": "Color adjustments"
+      "h": "7c3dcc86c51e",
+      "en": "Will a color adjustment look the same in Photoshop?"
     },
     "rev:photocraft:st:color-adjustments.body": {
       "h": "4f677ffdb0cf",

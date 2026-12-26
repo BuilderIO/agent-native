@@ -3,8 +3,8 @@
   "id": "google-sheets",
   "units": {
     "alt:google-sheets:lead": {
-      "h": "0d65b0ba5229",
-      "en": "**Google Sheets is hard to beat when several people work in one spreadsheet.** For a sheet only you use, a free app that keeps Excel files on your computer can do the job, as long as your formulas survive the move."
+      "h": "773ba5549497",
+      "en": "**Keep Google Sheets if your team edits one shared spreadsheet.** GridCraft and LibreOffice Calc let you work on a downloaded Excel file, but check your formulas before you rely on the copy."
     },
     "alt:google-sheets:overview": {
       "h": "f75bec5aadea",

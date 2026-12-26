@@ -3,8 +3,8 @@
   "id": "apple-notes",
   "units": {
     "alt:apple-notes:lead": {
-      "h": "0ebfb4a14953",
-      "en": "Apple Notes can hold a shopping list, a sketch and a scan of your receipt. Can **Memos** or **AFFiNE** take its place if you want to keep notes on your own server?"
+      "h": "c41d8ba45d89",
+      "en": "**Keep Apple Notes if you scan receipts or share shopping lists with family.** For notes on your own server, Memos puts quick entries in a stream and AFFiNE pairs writing with a whiteboard."
     },
     "alt:apple-notes:overview": {
       "h": "950b98862ec1",
@@ -505,14 +505,6 @@
     "cmp:apple-notes:qa[4][2]": {
       "h": "4432453aa03f",
       "en": "Memos in Apps & Mods"
-    },
-    "gr:alternatives/apple-notes:AFFiNE:Performance.s": {
-      "h": "7dc046f6f504",
-      "en": "We tried AFFiNE and Memos on Linux. Only pasting and importing notes took long enough to time, and we need three such jobs for a grade."
-    },
-    "gr:alternatives/apple-notes:AFFiNE:Performance.st": {
-      "h": "f83d298e6751",
-      "en": "Not graded"
     },
     "gr:alternatives/apple-notes:Apple Notes:Compatibility.s": {
       "h": "888cba28dacd",

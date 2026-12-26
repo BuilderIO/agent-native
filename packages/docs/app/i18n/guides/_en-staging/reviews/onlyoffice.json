@@ -6,17 +6,57 @@
       "h": "b646b6685143",
       "en": "ONLYOFFICE review: Can it replace Microsoft Word for free?"
     },
-    "rev:onlyoffice:desc": {
-      "h": "c26b150ee845",
-      "en": "ONLYOFFICE lets you edit Word files offline for free. We checked what happened to page breaks, comments and tracked changes when we saved a copy for someone using Word."
-    },
     "rev:onlyoffice:edition": {
       "h": "2e723ba8d418",
       "en": "Reviewed December 2026 · ONLYOFFICE Desktop Editors 10.0.0 on a Mac · With reports, contracts and published Word files"
     },
+    "rev:onlyoffice:choice": {
+      "h": "80616a80e575",
+      "en": "A free, tidy word processor for everyday Word files"
+    },
+    "rev:onlyoffice:reason": {
+      "h": "9cacb8682016",
+      "en": "ONLYOFFICE works in Word’s own format, and 18 of the 22 published Word files we converted with its command-line tool kept their page count. ONLYOFFICE says you can edit together through its cloud, another service or your own server."
+    },
+    "rev:onlyoffice:headline": {
+      "h": "dbd4bf9438e4",
+      "en": "What is ONLYOFFICE like if you know Word?"
+    },
+    "rev:onlyoffice:body": {
+      "h": "1b34720e1cb7",
+      "en": "**Each open document gets its own tab in the same window.** Look under Collaboration for tracked changes."
+    },
+    "rev:onlyoffice:result": {
+      "h": "2ca0a6ce67af",
+      "en": "You get a free app that opens a Word file and saves it as a Word file, without an account. The same download also has spreadsheets and slides."
+    },
+    "rev:onlyoffice:snag": {
+      "h": "a8140ef29417",
+      "en": "After a year of use, one person preferred ONLYOFFICE to LibreOffice but found few settings to adjust."
+    },
+    "rev:onlyoffice:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:onlyoffice:tradeoff": {
+      "h": "da75b9d2bc76",
+      "en": "**Styles, contents lists, footnotes, tracked changes and PDF tools are built in.** You’ll need plugins for grammar checks and citations, including Zotero or Mendeley for references.\n\nAI help needs your own account or local model. Dictation doesn’t work on desktop, and only online files have version history."
+    },
+    "rev:onlyoffice:takeaway": {
+      "h": "ffd9605fdc40",
+      "en": "**Choose ONLYOFFICE for everyday Word files** if you want to work offline for free. Try a document with comments and pictures.\n\nOpen the saved copy in Word and check that the comments still point to the right passages and the captions read correctly.\n\n**Stay with Word for desktop mail merge or VBA macros**, or if your team already shares documents through OneDrive or SharePoint. **Try LibreOffice Writer for a thesis** if you want a built-in bibliography."
+    },
+    "rev:onlyoffice:feedback": {
+      "h": "4e62e613721e",
+      "en": "Each app’s user feedback sources are listed with its reports. For ONLYOFFICE Document Editor, we left out reviews of the phone and tablet apps."
+    },
+    "rev:onlyoffice:desc": {
+      "h": "c26b150ee845",
+      "en": "ONLYOFFICE lets you edit Word files offline for free. We checked what happened to page breaks, comments and tracked changes when we saved a copy for someone using Word."
+    },
     "rev:onlyoffice:v.intro": {
-      "h": "1217818768fa",
-      "en": "**ONLYOFFICE is a good fit if you often get Word files by email.** You can edit them on your computer without an account. Nine of the 12 documents we checked looked right when we reopened them in Word. Look closely at captions and comments before sending yours back. This review covers the document editor."
+      "h": "f3faab59b1f4",
+      "en": "**ONLYOFFICE Document Editor has a familiar Word-style ribbon and works offline without an account.** Nine of 12 files looked right back in Word, so check captions and comments before you send yours."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "96ee055ec519",
@@ -41,14 +81,6 @@
     "rev:onlyoffice:v.bad[2]": {
       "h": "5133449b38c4",
       "en": "**Detailed styling may frustrate you.** One person says styles for single words or phrases don’t work properly. If you’re writing a thesis, test yours first. LibreOffice Writer has a built-in source list, and one person wrote a whole dissertation in it."
-    },
-    "rev:onlyoffice:choice": {
-      "h": "80616a80e575",
-      "en": "A free, tidy word processor for everyday Word files"
-    },
-    "rev:onlyoffice:reason": {
-      "h": "9cacb8682016",
-      "en": "ONLYOFFICE works in Word’s own format, and 18 of the 22 published Word files we converted with its command-line tool kept their page count. ONLYOFFICE says you can edit together through its cloud, another service or your own server."
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -78,41 +110,9 @@
       "h": "732869b4b85c",
       "en": "A made-up ferry schedule in ONLYOFFICE’s spreadsheet editor. Changing the bikes left from 6 to 10 updates the total from 23 to 27, then undo restores both."
     },
-    "rev:onlyoffice:headline": {
-      "h": "dbd4bf9438e4",
-      "en": "What is ONLYOFFICE like if you know Word?"
-    },
-    "rev:onlyoffice:body": {
-      "h": "755865ca2a5a",
-      "en": "**Several documents can share a window**, each in its own tab. The ribbon looked less crowded than Word’s in Microsoft’s pictures. Tracked changes live under Collaboration."
-    },
-    "rev:onlyoffice:result": {
-      "h": "2ca0a6ce67af",
-      "en": "You get a free app that opens a Word file and saves it as a Word file, without an account. The same download also has spreadsheets and slides."
-    },
-    "rev:onlyoffice:snag": {
-      "h": "a8140ef29417",
-      "en": "After a year of use, one person preferred ONLYOFFICE to LibreOffice but found few settings to adjust."
-    },
-    "rev:onlyoffice:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:onlyoffice:tradeoff": {
-      "h": "8d0deb320ffa",
-      "en": "Everyday tools like styles, contents lists, footnotes, tracked changes and PDFs are built in, **while many extras require plugins or online storage.** Citations (Zotero, Mendeley) and grammar checks are plugins, AI help requires your own account or local model, dictation doesn’t work on desktop, and version history applies only to online files."
-    },
-    "rev:onlyoffice:takeaway": {
-      "h": "a10dc912c84a",
-      "en": "**Choose ONLYOFFICE for everyday Word files** if you want to work offline for free. Try a document with comments and pictures. Open the saved copy in Word and check that the comments still point to the right passages and the captions read correctly.\n\n**Stay with Word for desktop mail merge or VBA macros**, or if your team already shares documents through OneDrive or SharePoint. **Try LibreOffice Writer for a thesis** if you want a built-in bibliography."
-    },
-    "rev:onlyoffice:feedback": {
-      "h": "4e62e613721e",
-      "en": "Each app’s user feedback sources are listed with its reports. For ONLYOFFICE Document Editor, we left out reviews of the phone and tablet apps."
-    },
     "rev:onlyoffice:perf": {
-      "h": "7dfa5916f380",
-      "en": "LibreOffice Writer opened an 836,000-word illustrated document fastest, in about two seconds. WordCraft took under three and Microsoft Word about eight. LibreOffice also saved fastest, though none of the four took even two seconds. Changing 5,168 matches in a 1.7-million-word document took ONLYOFFICE more than five minutes, and the other three only seconds."
+      "h": "bdb5695d0c5e",
+      "en": "**LibreOffice Writer opened and saved long illustrated documents fastest, while WordCraft was quickest at replacing text throughout a draft.** That edit took over five minutes in ONLYOFFICE and just seconds in Word and the other two editors."
     },
     "rev:onlyoffice:method[0][0]": {
       "h": "c7ab263b670f",
@@ -191,8 +191,8 @@
       "en": "Will the page breaks match Word’s when I make a PDF?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "64a791c82bba",
-      "en": "**Most PDFs kept the same page count, but passages can move.** Check the page numbers you give readers. PDFs from ONLYOFFICE’s command-line tool matched the page count of the authors’ PDFs from Word in 18 of 22 cases. Each of the other four gained or lost just one page, yet in three of those four at least half the words ended up on a different page.\n\nWordCraft also kept 18 of 22 page counts, LibreOffice Writer kept 15 and GenOffice Docs kept 18 of the 21 it finished. WordCraft did better at keeping text in place. In 13 files, at least 95% of words stayed within about 2 mm of their original positions. ONLYOFFICE managed that in seven.\n\nWe made these PDFs with the apps’ command-line tools on a Mac, including WordCraft 0.21.0. Get installs WordCraft’s web edition. A separate test of 1,000 files ranked ONLYOFFICE’s server version ahead of WordCraft 0.19.1, LibreOffice and GenOffice Docs."
+      "h": "9f53eb4f5565",
+      "en": "**Most PDFs kept the same page count, but passages can move.** Check the page numbers you give readers.\n\nPDFs from ONLYOFFICE’s command-line tool matched the page count of the authors’ PDFs from Word in 18 of 22 cases.\n\nEach of the other four gained or lost just one page, yet in three of those four at least half the words ended up on a different page.\n\nWordCraft also kept 18 of 22 page counts, LibreOffice Writer kept 15 and GenOffice Docs kept 18 of the 21 it finished. WordCraft did better at keeping text in place.\n\nIn 13 files, at least 95% of words stayed within about 2 mm of their original positions. ONLYOFFICE managed that in seven.\n\nWe made these PDFs with the apps’ command-line tools on a Mac, including WordCraft 0.21.0. Get installs WordCraft’s web edition.\n\nA separate test of 1,000 files ranked ONLYOFFICE’s server version ahead of WordCraft 0.19.1, LibreOffice and GenOffice Docs."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -231,8 +231,8 @@
       "en": "Can ONLYOFFICE handle comments and tracked changes?"
     },
     "rev:onlyoffice:story:reviewing.body": {
-      "h": "b258e4d47c57",
-      "en": "**It’s easy to work through a draft one comment at a time.** A list on the left pairs each note with its passage, much like Word’s comments list. Each reviewer gets a color, with Accept and Reject above the page. You can also compare or combine two drafts.\n\n**Keep a copy before you combine edits.** In some files we saved, tracked changes split into smaller pieces and hidden comments lost their links to the page. One person said their team left a couple of years ago after problems with changes and versions cost them several days of work."
+      "h": "2a386a79dd68",
+      "en": "**It’s easy to work through a draft one comment at a time.** A list on the left pairs each note with its passage, much like Word’s comments list.\n\nEach reviewer gets a color, with Accept and Reject above the page.\n\nYou can also compare or combine two drafts.\n\n**Keep a copy before you combine edits.** In some files we saved, tracked changes split into smaller pieces and hidden comments lost their links to the page.\n\nOne person said their team left a couple of years ago after problems with changes and versions cost them several days of work."
     },
     "rev:onlyoffice:story:reviewing.img[0].alt": {
       "h": "d1918b57769c",
@@ -259,8 +259,8 @@
       "en": "Can ONLYOFFICE replace Google Docs for writing together?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "2cc42a3e1a22",
-      "en": "**Yes, if your team has a shared place for documents.** ONLYOFFICE’s help describes co-authoring through its free cloud, Nextcloud, Dropbox or your own server, **either live or each time someone saves.** One user praised a full year of team editing, while a 2023 update broke another team’s file-server connection. We didn’t test it ourselves, so try it with your team before moving over."
+      "h": "a70c2004bac5",
+      "en": "**Yes, if your team has a shared place for documents.** ONLYOFFICE’s help describes co-authoring through its free cloud, Nextcloud, Dropbox or your own server, **either live or each time someone saves.** One user praised a full year of team editing, while a 2023 update broke another team’s file-server connection.\n\nWe didn’t test it ourselves, so try it with your team before moving over."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -287,8 +287,8 @@
       "en": "Can ONLYOFFICE handle a thesis or a long report?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "2993af299c86",
-      "en": "**We’d use it for a long report.** In a 336-page book, a change made with Find and Replace throughout the book and a refreshed contents list both came out right. The command-line tool kept a United Nations budget at 44 pages, though text moved within pages.\n\n**For a thesis, try a chapter with citations first.** ONLYOFFICE documents footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words and phrases. LibreOffice Writer has a built-in bibliography, and another person used it for a dissertation."
+      "h": "9d4cbeb90af7",
+      "en": "**We’d use it for a long report.** In a 336-page book, a change made with Find and Replace throughout the book and a refreshed contents list both came out right.\n\nThe command-line tool kept a United Nations budget at 44 pages, though text moved within pages.\n\n**For a thesis, try a chapter with citations first.** ONLYOFFICE documents footnotes, equations, a Headings panel and plugins for Zotero and Mendeley.\n\nOne person had trouble styling individual words and phrases.\n\nLibreOffice Writer has a built-in bibliography, and another person used it for a dissertation."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -543,16 +543,16 @@
       "en": "Table styles open above a table of coffee drinks in Microsoft Word for Mac"
     },
     "orig:word:perf.summary": {
-      "h": "7dfa5916f380",
-      "en": "LibreOffice Writer opened an 836,000-word illustrated document fastest, in about two seconds. WordCraft took under three and Microsoft Word about eight. LibreOffice also saved fastest, though none of the four took even two seconds. Changing 5,168 matches in a 1.7-million-word document took ONLYOFFICE more than five minutes, and the other three only seconds."
+      "h": "bdb5695d0c5e",
+      "en": "**LibreOffice Writer opened and saved long illustrated documents fastest, while WordCraft was quickest at replacing text throughout a draft.** That edit took over five minutes in ONLYOFFICE and just seconds in Word and the other two editors."
     },
     "orig:word:perf.scope": {
-      "h": "43d17ea25372",
-      "en": "Median times for three jobs in long illustrated Word documents, three rounds each · December 25, 2026"
+      "h": "e58abafd9f4f",
+      "en": "Word took the longest to open the book, but all four editors saved it in under two seconds."
     },
     "orig:word:perf.method": {
-      "h": "1ff9e8a8a81d",
-      "en": "December 25, 2026 · The book itself has 209,128 words and 13 pictures. We used longer versions built by repeating the book. The one we opened has 836,392 words, 49 pictures and about 1,300 pages. We added up four waits: for the Open command, for choosing the file, for the first page to be complete, and for a typed Return to show on it. The one for replacing has 1,672,744 words. We changed “mountain” to “icefield” 5,168 times, matching case and including words such as “mountains”. Both words were already filled in. We timed from the click on Replace All to the last change on screen, then checked the saved file for all 5,168 changes. The one for saving has 418,216 words and 25 pictures, and we first made 708 untimed replacements of “glacier” in it. We saved it under a new name as a .docx file. We timed from the last click or key that starts the save until the finished file was complete. Choosing the name and folder isn’t in the time. WordCraft’s web edition saves through Chrome’s save window. We checked the text, the replacements and the number of pictures, but not the formatting. Each app ran three times on its own Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2 (Word 16.118.1, WordCraft in Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). LibreOffice’s three saves come from a repeated series after another login disturbed the first one."
+      "h": "c12f3cd1ca7b",
+      "en": "December 25, 2026 · We used the median of three rounds per job. The book itself has 209,128 words and 13 pictures. We used longer versions built by repeating the book. The one we opened has 836,392 words, 49 pictures and about 1,300 pages. We added up four waits: for the Open command, for choosing the file, for the first page to be complete, and for a typed Return to show on it. The one for replacing has 1,672,744 words. We changed “mountain” to “icefield” 5,168 times, matching case and including words such as “mountains”. Both words were already filled in. We timed from the click on Replace All to the last change on screen, then checked the saved file for all 5,168 changes. The one for saving has 418,216 words and 25 pictures, and we first made 708 untimed replacements of “glacier” in it. We saved it under a new name as a .docx file. We timed from the last click or key that starts the save until the finished file was complete. Choosing the name and folder isn’t in the time. WordCraft’s web edition saves through Chrome’s save window. We checked the text, the replacements and the number of pictures, but not the formatting. Each app ran three times on its own Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2 (Word 16.118.1, WordCraft in Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). LibreOffice’s three saves come from a repeated series after another login disturbed the first one."
     },
     "orig:word:perf.limits": {
       "h": "f32acc7094d8",

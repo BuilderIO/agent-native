@@ -6,41 +6,13 @@
       "h": "faf3388cb38f",
       "en": "Immich review: Can it replace Google Photos in 2027?"
     },
-    "rev:immich:desc": {
-      "h": "7791f69dd1d7",
-      "en": "The full version of Immich backs up phone photos to a server you run and lets you find them by face or description."
-    },
     "rev:immich:edition": {
       "h": "64afc787af5a",
       "en": "December 2026 · Immich 4.0.1 · Full version, from its guides"
     },
-    "rev:immich:v.intro": {
-      "h": "69b3469c8496",
-      "en": "**Immich suits a family with a large photo collection and someone willing to look after it.** You supply the storage, install updates and keep backups. For phone backup and search by face or description, choose the full version. The Agent-Native edition is for browsing on one Linux computer."
-    },
-    "rev:immich:v.good[0]": {
-      "h": "0047c644a081",
-      "en": "**You can find a photo without remembering the date.** Immich’s guides describe how to name a face or search for a scene on your own server."
-    },
-    "rev:immich:v.good[1]": {
-      "h": "54806af98c46",
-      "en": "**There’s no subscription for storage on your own drive.** As your library grows, you can add more space. Allow for the cost of the computer, the drives and the electricity."
-    },
-    "rev:immich:v.good[2]": {
-      "h": "f7ab360ff8c1",
-      "en": "**Give each person a library.** Each family member can have an account on the same server. If you turn on partner sharing in Immich, you share your whole library. Google Photos also lets you limit what a partner sees by date or by who’s in the picture."
-    },
-    "rev:immich:v.bad[0]": {
-      "h": "014c00dbb1a2",
-      "en": "**You look after updates.** One user could see their photos again only after restoring a database backup and going back to an older version of Immich."
-    },
-    "rev:immich:v.bad[1]": {
-      "h": "90c39ad4581f",
-      "en": "**Back up the albums, too.** Immich keeps albums and people’s names in a database. Back that up as well as the files on your drive."
-    },
-    "rev:immich:v.bad[2]": {
-      "h": "c7f702ebac0c",
-      "en": "**Editing is limited.** The web editor has crop, rotate and flip controls. Google Photos also lets you adjust light and color."
+    "rev:immich:intro": {
+      "h": "90300c23c642",
+      "en": "If you use Google Photos, the timeline and albums will look familiar. With the full version of Immich, your family also needs someone to run the server."
     },
     "rev:immich:choice": {
       "h": "4d72c5faaeaa",
@@ -49,18 +21,6 @@
     "rev:immich:reason": {
       "h": "deff31a9b9fd",
       "en": "The full version puts your originals on a drive you own. You can give each family member a separate library on the same server."
-    },
-    "rev:immich:slides[0].alt": {
-      "h": "1a77d108cf62",
-      "en": "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar"
-    },
-    "rev:immich:slides[1].alt": {
-      "h": "6824363fc8da",
-      "en": "A Travel highlights album in Immich with lighthouse and desert photos grouped by day"
-    },
-    "rev:immich:slides[2].alt": {
-      "h": "e9213fdc05d7",
-      "en": "A lighthouse on a wooded headland open in Immich’s photo viewer"
     },
     "rev:immich:headline": {
       "h": "da2971d0db0c",
@@ -93,6 +53,50 @@
     "rev:immich:feedback": {
       "h": "97d0ad13ef5e",
       "en": "This review draws on Immich’s guides, release notes and user reports. The phone, face and shared album pictures come from Immich. We took the timeline, album and lighthouse pictures on our own test server."
+    },
+    "rev:immich:desc": {
+      "h": "7791f69dd1d7",
+      "en": "The full version of Immich backs up phone photos to a server you run and lets you find them by face or description."
+    },
+    "rev:immich:v.intro": {
+      "h": "f9b134194414",
+      "en": "**Immich suits a family with a lot of photos and someone willing to manage storage, updates and backups.** Choose the full version for phone backup and face search, or the Agent-Native edition for browsing on one Linux computer."
+    },
+    "rev:immich:v.good[0]": {
+      "h": "0047c644a081",
+      "en": "**You can find a photo without remembering the date.** Immich’s guides describe how to name a face or search for a scene on your own server."
+    },
+    "rev:immich:v.good[1]": {
+      "h": "54806af98c46",
+      "en": "**There’s no subscription for storage on your own drive.** As your library grows, you can add more space. Allow for the cost of the computer, the drives and the electricity."
+    },
+    "rev:immich:v.good[2]": {
+      "h": "f7ab360ff8c1",
+      "en": "**Give each person a library.** Each family member can have an account on the same server. If you turn on partner sharing in Immich, you share your whole library. Google Photos also lets you limit what a partner sees by date or by who’s in the picture."
+    },
+    "rev:immich:v.bad[0]": {
+      "h": "014c00dbb1a2",
+      "en": "**You look after updates.** One user could see their photos again only after restoring a database backup and going back to an older version of Immich."
+    },
+    "rev:immich:v.bad[1]": {
+      "h": "90c39ad4581f",
+      "en": "**Back up the albums, too.** Immich keeps albums and people’s names in a database. Back that up as well as the files on your drive."
+    },
+    "rev:immich:v.bad[2]": {
+      "h": "c7f702ebac0c",
+      "en": "**Editing is limited.** The web editor has crop, rotate and flip controls. Google Photos also lets you adjust light and color."
+    },
+    "rev:immich:slides[0].alt": {
+      "h": "1a77d108cf62",
+      "en": "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar"
+    },
+    "rev:immich:slides[1].alt": {
+      "h": "6824363fc8da",
+      "en": "A Travel highlights album in Immich with lighthouse and desert photos grouped by day"
+    },
+    "rev:immich:slides[2].alt": {
+      "h": "e9213fdc05d7",
+      "en": "A lighthouse on a wooded headland open in Immich’s photo viewer"
     },
     "rev:immich:method[0][0]": {
       "h": "2563d97d3ad6",
@@ -155,8 +159,8 @@
       "en": "Can Immich find a photo by face or description?"
     },
     "rev:immich:story:find-a-photo.b[0].t[0]": {
-      "h": "07a5fb89f1be",
-      "en": "**The full version can find people and scenes.** Immich’s guides say you can name a face or search for a scene like “sunrise on the beach”. The Agent-Native edition has both features turned off. On supported phones, Google’s Ask Photos can also answer questions like “Where did we eat in Lisbon?”"
+      "h": "ca4b457939f6",
+      "en": "**The full version can find people and scenes.** Immich’s guides say you can name a face or search for a scene like “sunrise on the beach”.\n\nThe Agent-Native edition has both features turned off. On supported phones, Google’s Ask Photos can also answer questions like “Where did we eat in Lisbon?”"
     },
     "rev:immich:story:find-a-photo.b[1].img[0].alt": {
       "h": "b3dc0d448a93",
@@ -167,8 +171,8 @@
       "en": "Does Immich back up phone photos automatically?"
     },
     "rev:immich:story:phone-backup.b[0].t[0]": {
-      "h": "e125ceaa6484",
-      "en": "**Yes, but don’t assume last night’s photos are safe.** Immich’s backup guide says new photos go up when you open the app and now and then in the background, over Wi-Fi unless you change it. iPhones decide when background apps may run, and some Android phones stop them to save battery. Open Immich every so often, especially after a trip and before you clear space on your phone. You choose which albums to back up."
+      "h": "729ecdd7d6d5",
+      "en": "**Yes, but check that the latest photos have arrived before clearing your phone.** Immich’s guide says the app backs up selected albums when you open it and periodically in the background, over Wi-Fi by default.\n\nAn iPhone decides when background apps can run, and some Android phones suspend them to save power. Open Immich after a trip and check the backup count."
     },
     "rev:immich:story:phone-backup.b[1].img[0].alt": {
       "h": "a05ffe85b937",
@@ -443,20 +447,20 @@
       "en": "Not tested"
     },
     "gr:reviews/immich:Immich:Performance.s": {
-      "h": "0ebb75d23793",
-      "en": "We haven’t timed these two because we don’t have the same photo library set up in both."
+      "h": "3be9593c9ae7",
+      "en": "In our trial, Immich reported all 520 photos uploaded, but all 17 visible thumbnails showed errors when we reloaded the album immediately. Reloading after Immich finished making the thumbnails worked. We couldn’t tell from the upload count when the album was ready."
     },
     "gr:reviews/immich:Immich:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "f83d298e6751",
+      "en": "Not graded"
     },
     "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "c5427337f2f6",
-      "en": "We haven’t timed Ente Photos, because we don’t have the same photo library set up in both apps."
+      "h": "c91d9ba60066",
+      "en": "We planned to compare Ente Photos with Immich, but we couldn’t tell when the album was ready in Immich. Without a fair finish for one of the three tasks, we didn’t time either app."
     },
     "gr:reviews/immich:Ente Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "f83d298e6751",
+      "en": "Not graded"
     }
   }
 }

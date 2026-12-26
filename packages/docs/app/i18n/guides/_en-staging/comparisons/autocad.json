@@ -3,12 +3,12 @@
   "id": "autocad",
   "units": {
     "alt:autocad:lead": {
-      "h": "8472fe8f4320",
-      "en": "Some AutoCAD users need more than a drawing they can print. Can CADCraft, LibreCAD or QCAD Community edit a plan and send it back in a format the next drafter can use?"
+      "h": "77a0a73693ef",
+      "en": "**If a client needs an editable DWG back, keep AutoCAD.** CADCraft, LibreCAD and QCAD Community all open DXF drawings, but none returned a drawing unchanged apart from our edit."
     },
     "alt:autocad:overview": {
-      "h": "109d5884ff14",
-      "en": "All three open DXF drawings, but none returned one unchanged apart from our edit. The Agent-Native version of CADCraft can’t open DWG files or attach linked drawings, though CADCraft’s documentation says the desktop app can do both. On Linux, LibreCAD and QCAD Community couldn’t open the DWG files we tried, and both lost sheet content when we saved a DXF."
+      "h": "d018850a2c08",
+      "en": "CADCraft’s web edition can’t open DWGs or attach linked drawings, though its documentation says the desktop app can do both. On Linux, LibreCAD and QCAD Community couldn’t open the DWGs we tried, and both lost sheet content when we saved a DXF."
     },
     "alt:autocad:orig.intro": {
       "h": "c6b0b2b43fa7",
@@ -373,6 +373,14 @@
     "alt:autocad:app:qcad.slides[1].alt": {
       "h": "ceee1c461c78",
       "en": "A keyboard plate in QCAD Community with an orange edge above the switch openings"
+    },
+    "alt:autocad:app:qcad.slides[1].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "en": "OLKB"
+    },
+    "alt:autocad:app:qcad.slides[1].credit[1]": {
+      "h": "70bf126df001",
+      "en": "QCAD"
     },
     "alt:autocad:app:qcad.slides[2].alt": {
       "h": "7650d8ca33c2",

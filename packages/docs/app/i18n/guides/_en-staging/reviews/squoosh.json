@@ -6,13 +6,57 @@
       "h": "e2dbeeadda31",
       "en": "Squoosh review: Can it replace TinyPNG in 2027?"
     },
-    "rev:squoosh:desc": {
-      "h": "6c5807f259a8",
-      "en": "Squoosh lets you shrink a photo in your browser and see how much detail you lose before you save it. TinyPNG handles up to 20 pictures per free session."
-    },
     "rev:squoosh:edition": {
       "h": "3bcc34a5467d",
       "en": "December 2026 · Squoosh web app"
+    },
+    "rev:squoosh:intro": {
+      "h": "2d6cdc5c3569",
+      "en": "Like TinyPNG, Squoosh lets you drop a picture into a browser. The difference is that you can see what the smaller file will look like before you save it."
+    },
+    "rev:squoosh:choice": {
+      "h": "3e274824885b",
+      "en": "A free, open-source TinyPNG alternative that works in your browser"
+    },
+    "rev:squoosh:reason": {
+      "h": "3acbaa02006a",
+      "en": "Squoosh shows what you lose before you save, and your picture stays on your computer. One picture at a time is the price of that control."
+    },
+    "rev:squoosh:headline": {
+      "h": "3903ca1bcdec",
+      "en": "How much control do you want over file size?"
+    },
+    "rev:squoosh:body": {
+      "h": "be6384e9e0c2",
+      "en": "**TinyPNG chooses the settings for you.** Squoosh lets you compare the compressed picture with the original as you adjust the quality.\n\nFor very large PNGs, try Browser PNG if OxiPNG stalls. With a 51-megapixel photo on squoosh.app, OxiPNG gave us no file within three minutes on either try."
+    },
+    "rev:squoosh:result": {
+      "h": "2d07e863b3b6",
+      "en": "If a photo is wider than your page needs, try resizing it before lowering the quality. Check fine details at the size people will see."
+    },
+    "rev:squoosh:snag": {
+      "h": "fc805df2ab06",
+      "en": "Squoosh opens one picture at a time, so a folder of fifty means fifty rounds of the same clicks."
+    },
+    "rev:squoosh:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:squoosh:tradeoff": {
+      "h": "eddbf5c70fe2",
+      "en": "Squoosh gives you control over quality, dimensions and format. **TinyPNG can also remove backgrounds and compress pictures as you add them to WordPress.**"
+    },
+    "rev:squoosh:takeaway": {
+      "h": "41c217d5cdf8",
+      "en": "**Use Squoosh for a photo you want to inspect closely or keep on your computer.** Keep TinyPNG for batches of product pictures or if you want WordPress to compress new uploads automatically."
+    },
+    "rev:squoosh:feedback": {
+      "h": "939b7b6abba5",
+      "en": "Most of Squoosh’s user feedback comes from Hacker News, Lemmy and YouTube."
+    },
+    "rev:squoosh:desc": {
+      "h": "6c5807f259a8",
+      "en": "Squoosh lets you shrink a photo in your browser and see how much detail you lose before you save it. TinyPNG handles up to 20 pictures per free session."
     },
     "rev:squoosh:v.intro": {
       "h": "ea6c2b621610",
@@ -42,61 +86,13 @@
       "h": "fbbca8807177",
       "en": "**AVIF can fail on some phones.** One person saw a memory error on an Android phone after switching to AVIF. Keep the original and try another format if that happens."
     },
-    "rev:squoosh:choice": {
-      "h": "3e274824885b",
-      "en": "A free, open-source TinyPNG alternative that works in your browser"
-    },
-    "rev:squoosh:reason": {
-      "h": "3acbaa02006a",
-      "en": "Squoosh shows what you lose before you save, and your picture stays on your computer. One picture at a time is the price of that control."
-    },
     "rev:squoosh:slides[0].alt": {
-      "h": "5d4cc3d66cf1",
-      "en": "Heceta Head Lighthouse open in Squoosh. Dragging the MozJPEG Quality slider from 75 down to 11 makes the right side blocky and cuts the file from 374 kB to 48.8 kB. Dragging it back to 75 restores the picture."
+      "h": "b3ad3d67bcf1",
+      "en": "A made-up harbor-photo.png image open in Squoosh. Turning Resize on and changing Width from 640 to 320 updates Height to 240 and drops the output from 3.83 kB to 1.91 kB, then turning Resize off restores the start."
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "en": "Heceta Head Lighthouse open in Squoosh. Dragging the MozJPEG Quality slider from 75 down to 11 makes the right side blocky and cuts the file from 374 kB to 48.8 kB. Dragging it back to 75 restores the picture."
-    },
-    "rev:squoosh:slides[1].alt": {
       "h": "b3ad3d67bcf1",
       "en": "A made-up harbor-photo.png image open in Squoosh. Turning Resize on and changing Width from 640 to 320 updates Height to 240 and drops the output from 3.83 kB to 1.91 kB, then turning Resize off restores the start."
-    },
-    "rev:squoosh:slides[1].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "en": "A made-up harbor-photo.png image open in Squoosh. Turning Resize on and changing Width from 640 to 320 updates Height to 240 and drops the output from 3.83 kB to 1.91 kB, then turning Resize off restores the start."
-    },
-    "rev:squoosh:headline": {
-      "h": "3903ca1bcdec",
-      "en": "How much control do you want over file size?"
-    },
-    "rev:squoosh:body": {
-      "h": "e1a1aeb1f640",
-      "en": "TinyPNG picks the settings for you. In Squoosh, **adjust the quality and compare the two versions** before you save. MozJPEG saves a JPEG and OxiPNG saves a PNG. For a very large photo, try Browser PNG if OxiPNG stalls. On squoosh.app, OxiPNG gave us no file within three minutes on either of two tries with a 51-megapixel photo."
-    },
-    "rev:squoosh:result": {
-      "h": "2d07e863b3b6",
-      "en": "If a photo is wider than your page needs, try resizing it before lowering the quality. Check fine details at the size people will see."
-    },
-    "rev:squoosh:snag": {
-      "h": "fc805df2ab06",
-      "en": "Squoosh opens one picture at a time, so a folder of fifty means fifty rounds of the same clicks."
-    },
-    "rev:squoosh:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:squoosh:tradeoff": {
-      "h": "eddbf5c70fe2",
-      "en": "Squoosh gives you control over quality, dimensions and format. **TinyPNG can also remove backgrounds and compress pictures as you add them to WordPress.**"
-    },
-    "rev:squoosh:takeaway": {
-      "h": "41c217d5cdf8",
-      "en": "**Use Squoosh for a photo you want to inspect closely or keep on your computer.** Keep TinyPNG for batches of product pictures or if you want WordPress to compress new uploads automatically."
-    },
-    "rev:squoosh:feedback": {
-      "h": "939b7b6abba5",
-      "en": "Most of Squoosh’s user feedback comes from Hacker News, Lemmy and YouTube."
     },
     "rev:squoosh:perf": {
       "h": "ee2f31209da4",
@@ -167,28 +163,32 @@
       "en": "How small can you make a photo before it looks blurry?"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "8d27cf695c0e",
-      "en": "**Start with the width you need on the page.** If the original is wider, resize it first. Then lower the quality and watch a sharp edge, such as a roof against the sky. If it starts to blur, move the slider back a little."
+      "h": "e7f9ae2a0302",
+      "en": "**Stop when fine edges start to break up.** On the lighthouse photo, lowering JPEG quality from 75 to 11 cut the file from 374 kB to 48.8 kB, but the image turned blocky."
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "d4db199dca6d",
       "en": "TinyPNG chooses the settings for you. Squoosh shows the picture changing as you move the slider, so you can decide whether the smaller file is worth the loss of detail."
+    },
+    "rev:squoosh:story:quality.clip.alt": {
+      "h": "5d4cc3d66cf1",
+      "en": "Heceta Head Lighthouse open in Squoosh. Dragging the MozJPEG Quality slider from 75 down to 11 makes the right side blocky and cuts the file from 374 kB to 48.8 kB. Dragging it back to 75 restores the picture."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "87d06d1b8b4f",
       "en": "Can Squoosh shrink a picture with a transparent background?"
     },
     "rev:squoosh:story:transparent.b[0].t[0]": {
-      "h": "6e1f79e19a4b",
-      "en": "**Yes. Choose OxiPNG or WebP to keep the background transparent.** JPEG can’t store transparency. If you turn on Reduce palette for a smaller PNG, check the edges of the logo and any soft shadows before you save."
+      "h": "f7ea75bf03d3",
+      "en": "**Use OxiPNG or WebP to keep a transparent background.** JPEG can’t store transparency, and reducing a PNG’s palette can change soft shadows, so check the edges before saving."
     },
     "rev:squoosh:story:many-images.heading": {
       "h": "37739b5a357b",
       "en": "Can Squoosh compress many images at once?"
     },
     "rev:squoosh:story:many-images.b[0].t[0]": {
-      "h": "d0fdcdf45fa0",
-      "en": "**TinyPNG is easier for a batch.** Its free website takes up to 20 pictures per session. Squoosh’s web app opens one at a time. In Agent-Native, the free Compress multiple images mod lets you check several pictures and save them together, but only as JPEGs. For transparent logos, stick to individual exports."
+      "h": "52537ba97ec2",
+      "en": "**TinyPNG is easier for a batch.** Its free website takes 20 pictures per session, while Squoosh’s web app takes one at a time.\n\nThe optional Compress multiple images mod in Agent-Native saves several pictures together, but only as JPEGs. Export transparent logos one at a time."
     },
     "rev:squoosh:story:many-images.b[1].img[0].alt": {
       "h": "5fc056b23685",

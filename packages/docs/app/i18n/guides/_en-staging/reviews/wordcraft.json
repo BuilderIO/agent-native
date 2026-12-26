@@ -6,41 +6,9 @@
       "h": "4bd2644d5c16",
       "en": "WordCraft review: Can it replace Microsoft Word or Google Docs?"
     },
-    "rev:wordcraft:desc": {
-      "h": "1bf429177df4",
-      "en": "WordCraft is a free word processor with Word’s tabs, styles and review tools, for documents you write and edit on your own. It can’t run Word macros or edit live with colleagues."
-    },
     "rev:wordcraft:edition": {
       "h": "cdb6cd4004c6",
       "en": "Reviewed December 2026 · WordCraft 0.21.0 on a Mac · With reports, contracts and published Word files"
-    },
-    "rev:wordcraft:v.intro": {
-      "h": "7133a017fefd",
-      "en": "**WordCraft suits a letter or report you write on your own.** If someone asks you to check the table on page 12, search for its title instead. Line breaks can differ from Word’s even when the page count is the same, so you may be looking at different pages."
-    },
-    "rev:wordcraft:v.good[0]": {
-      "h": "793ff3470a98",
-      "en": "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons."
-    },
-    "rev:wordcraft:v.good[1]": {
-      "h": "9588858cd824",
-      "en": "**Most documents kept their page count.** In a separate test, we compared PDFs from WordCraft’s command-line tool with the authors’ PDFs from Word. The page counts matched for 18 of 22 documents."
-    },
-    "rev:wordcraft:v.good[2]": {
-      "h": "9c79731218cb",
-      "en": "**You can organize a thesis by chapter.** WordCraft builds a contents list from your headings. Its documentation lists APA and MLA citations and support for Zotero. Try one chapter before moving a whole thesis."
-    },
-    "rev:wordcraft:v.bad[0]": {
-      "h": "18fd995f4f58",
-      "en": "**Keep your own copies.** WordCraft’s makers call it an alpha. People have reported crashes, and there’s no version history to fall back on. Save a dated copy before a big edit."
-    },
-    "rev:wordcraft:v.bad[1]": {
-      "h": "7e5c484ec2ee",
-      "en": "**It’s for one writer at a time.** You can’t join someone in the same document, so you’d swap copies and combine the changes. Macros made in Word won’t run either. If you rely on live editing or Word macros, stay with what you have."
-    },
-    "rev:wordcraft:v.bad[2]": {
-      "h": "c1dc5ff52d2d",
-      "en": "**Check your table of contents before printing.** A 44-page United Nations budget with long tables grew to 53 pages in the PDF from WordCraft’s Mac command-line tool."
     },
     "rev:wordcraft:choice": {
       "h": "9e0aa1e40c87",
@@ -49,6 +17,70 @@
     "rev:wordcraft:reason": {
       "h": "a74ffdd2399b",
       "en": "WordCraft puts Word’s tabs, styles and review tools in a free app. **It suits a solo writer who can check page breaks before sharing a finished draft.**"
+    },
+    "rev:wordcraft:headline": {
+      "h": "6bbd98744e2b",
+      "en": "Does WordCraft feel like Microsoft Word?"
+    },
+    "rev:wordcraft:body": {
+      "h": "f920311e3934",
+      "en": "Word users will recognize the margin comments and heading list. **Coming from Google Docs, expect more buttons and a separate file for each draft.**"
+    },
+    "rev:wordcraft:result": {
+      "h": "40a6c34832da",
+      "en": "You can open Word documents directly. WordCraft’s makers say the desktop app works offline and keeps files on your computer."
+    },
+    "rev:wordcraft:snag": {
+      "h": "9702edba8073",
+      "en": "Switching is harder if your team shares a single draft. In WordCraft, you’ll have to combine everyone’s edits yourself."
+    },
+    "rev:wordcraft:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:wordcraft:tradeoff": {
+      "h": "9c4e892ffc76",
+      "en": "**You can review changes offline and compare drafts in the desktop app**, according to WordCraft.\n\nIf you automate work in Word, keep a copy there. WordCraft says it preserves Word macros but runs only its own."
+    },
+    "rev:wordcraft:takeaway": {
+      "h": "578587c8710f",
+      "en": "**Choose WordCraft for solo writing** if you like Word’s layout and want a free desktop app, including on Linux. Try a copy of a document you know well and check the pages your readers will refer to.\n\n**Keep Word for precise page references or Word macros.** If several people write in the same draft every day, **Google Docs makes that easier** than passing copies around."
+    },
+    "rev:wordcraft:feedback": {
+      "h": "6afcbc811e4f",
+      "en": "We don’t count bug trackers or support forums here, because people usually go there to report problems. About half of WordCraft’s user feedback comes from posts on X."
+    },
+    "rev:wordcraft:desc": {
+      "h": "1bf429177df4",
+      "en": "WordCraft is a free word processor with Word’s tabs, styles and review tools, for documents you write and edit on your own. It can’t run Word macros or edit live with colleagues."
+    },
+    "rev:wordcraft:v.intro": {
+      "h": "118133187155",
+      "en": "**WordCraft is a free word processor for people who write letters and reports on their own.** Its tools feel familiar coming from Word, but you’ll need to check the layout before sharing a finished document."
+    },
+    "rev:wordcraft:v.good[0]": {
+      "h": "793ff3470a98",
+      "en": "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons."
+    },
+    "rev:wordcraft:v.good[1]": {
+      "h": "70439b4fb0f0",
+      "en": "**Most documents kept their page count** when we compared PDFs from WordCraft’s command-line tool with the authors’ PDFs from Word. Even then, a table can move to a different page."
+    },
+    "rev:wordcraft:v.good[2]": {
+      "h": "9c79731218cb",
+      "en": "**You can organize a thesis by chapter.** WordCraft builds a contents list from your headings. Its documentation lists APA and MLA citations and support for Zotero. Try one chapter before moving a whole thesis."
+    },
+    "rev:wordcraft:v.bad[0]": {
+      "h": "4cd5409c6f55",
+      "en": "**Save a dated copy before a big edit.** WordCraft is still in alpha, users have reported crashes and there’s no version history to fall back on."
+    },
+    "rev:wordcraft:v.bad[1]": {
+      "h": "1f840cd584dc",
+      "en": "**It’s for one writer at a time.** Keep Word if you need to edit together or run Word macros."
+    },
+    "rev:wordcraft:v.bad[2]": {
+      "h": "79d0f51c49ac",
+      "en": "**Check page references before printing.** Long tables stretched a budget by several pages, so search for the table title if a colleague points you to page 12."
     },
     "rev:wordcraft:win.alt": {
       "h": "334940d2daa0",
@@ -110,41 +142,9 @@
       "h": "199c9fffb533",
       "en": "Bolding the date line in an invented three-line letter in WordCraft."
     },
-    "rev:wordcraft:headline": {
-      "h": "6bbd98744e2b",
-      "en": "Does WordCraft feel like Microsoft Word?"
-    },
-    "rev:wordcraft:body": {
-      "h": "f920311e3934",
-      "en": "Word users will recognize the margin comments and heading list. **Coming from Google Docs, expect more buttons and a separate file for each draft.**"
-    },
-    "rev:wordcraft:result": {
-      "h": "40a6c34832da",
-      "en": "You can open Word documents directly. WordCraft’s makers say the desktop app works offline and keeps files on your computer."
-    },
-    "rev:wordcraft:snag": {
-      "h": "9702edba8073",
-      "en": "Switching is harder if your team shares a single draft. In WordCraft, you’ll have to combine everyone’s edits yourself."
-    },
-    "rev:wordcraft:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:wordcraft:tradeoff": {
-      "h": "d8e67581cadf",
-      "en": "**You can review changes offline in the desktop app.** WordCraft says that edition can also compare two drafts. If you automate work in Word, check which macros you need. WordCraft says it preserves Word macros but can run only its own."
-    },
-    "rev:wordcraft:takeaway": {
-      "h": "578587c8710f",
-      "en": "**Choose WordCraft for solo writing** if you like Word’s layout and want a free desktop app, including on Linux. Try a copy of a document you know well and check the pages your readers will refer to.\n\n**Keep Word for precise page references or Word macros.** If several people write in the same draft every day, **Google Docs makes that easier** than passing copies around."
-    },
-    "rev:wordcraft:feedback": {
-      "h": "6afcbc811e4f",
-      "en": "We don’t count bug trackers or support forums here, because people usually go there to report problems. About half of WordCraft’s user feedback comes from posts on X."
-    },
     "rev:wordcraft:perf": {
-      "h": "7dfa5916f380",
-      "en": "LibreOffice Writer opened an 836,000-word illustrated document fastest, in about two seconds. WordCraft took under three and Microsoft Word about eight. LibreOffice also saved fastest, though none of the four took even two seconds. Changing 5,168 matches in a 1.7-million-word document took ONLYOFFICE more than five minutes, and the other three only seconds."
+      "h": "bdb5695d0c5e",
+      "en": "**LibreOffice Writer opened and saved long illustrated documents fastest, while WordCraft was quickest at replacing text throughout a draft.** That edit took over five minutes in ONLYOFFICE and just seconds in Word and the other two editors."
     },
     "rev:wordcraft:method[0][0]": {
       "h": "3d6fa8efe176",
@@ -195,8 +195,8 @@
       "en": "What does WordCraft keep when you save a Word file?"
     },
     "rev:wordcraft:compat.body": {
-      "h": "8939ed9df25e",
-      "en": "**We found the text, comments, footnotes, tables and tracked changes inside files saved by WordCraft’s command-line tool.** We didn’t open those files in Word. That doesn’t guarantee the same layout. WordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place."
+      "h": "24234df83b57",
+      "en": "**We found the text, comments, footnotes, tables and tracked changes inside files saved by WordCraft’s command-line tool.** We didn’t open those files in Word.\n\nThat doesn’t guarantee the same layout.\n\nWordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place."
     },
     "rev:wordcraft:compat.evidence": {
       "h": "d5e1eb1794d6",
@@ -247,16 +247,20 @@
       "en": "Can WordCraft open Word files without changing the layout?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "b18c775c3eb2",
-      "en": "**WordCraft is risky when the layout has to match Word exactly.** Check the copy you send back in Word. Only four of 12 documents looked right in both apps. Five looked right in WordCraft’s web edition and nine looked right back in Word after a small edit.\n\nA page count can hide smaller shifts, but long tables can change the length of the whole document. In a separate PDF test with WordCraft’s command-line tool, a 44-page budget grew to 53 pages. It stayed at 44 in ONLYOFFICE."
+      "h": "bb279ba821c1",
+      "en": "**Open the saved copy in Word before you send it.** In our web editor check, most files looked right back in Word, but only a minority looked right in both apps."
+    },
+    "rev:wordcraft:story:word-files.b[1].t[0]": {
+      "h": "f35a2e762da1",
+      "en": "Look at table shading and page breaks in particular. When we made PDFs with the command-line tools, long tables stretched a budget from 44 to 53 pages in WordCraft, while ONLYOFFICE kept it at 44."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
       "en": "Can WordCraft handle comments and tracked changes?"
     },
     "rev:wordcraft:story:reviewing.body": {
-      "h": "8bd24f41e255",
-      "en": "**Yes, for a contract or an essay with a few reviewers.** Each person’s edits get their own color, and you can accept or reject each change. Crowded documents are harder: one reviewer reported that comments covered the text, so it was hard to tell which passage each note referred to.\n\n**Reviewers have to take turns.** In Word or Google Docs, they can work in the same file together. WordCraft passes copies around, and it says you need its desktop app to compare two drafts if someone forgot to track their edits."
+      "h": "dbeb6624c412",
+      "en": "**Yes, for a contract or an essay with a few reviewers.** Each person’s edits get their own color, and you can accept or reject each change.\n\nCrowded documents are harder: one reviewer reported that comments covered the text, so it was hard to tell which passage each note referred to.\n\n**Reviewers have to take turns.** In Word or Google Docs, they can work in the same file together.\n\nWordCraft passes copies around, and it says you need its desktop app to compare two drafts if someone forgot to track their edits."
     },
     "rev:wordcraft:story:reviewing.img[0].alt": {
       "h": "b670e409c68a",
@@ -279,8 +283,8 @@
       "en": "Can WordCraft lay out pictures and tables?"
     },
     "rev:wordcraft:story:pictures-and-tables.body": {
-      "h": "3b2435885831",
-      "en": "**WordCraft can handle a report or newsletter, but complex tables need a closer look.** You can merge cells, sort rows and repeat a table’s heading on each page. You can put a wide photo above two columns of text. WordCraft’s documentation explains how to wrap text around a picture and says **you can view a chart from Word, but you can’t edit it**. People have reported trouble changing table styles and keeping column widths in place. If brochures or forms are most of your work, build one real page in WordCraft before you cancel anything."
+      "h": "ebc210e9cf19",
+      "en": "**WordCraft can handle a report or newsletter, but complex tables need a closer look.** You can merge cells, sort rows and repeat a table’s heading on each page.\n\nYou can put a wide photo above two columns of text.\n\nWordCraft’s documentation explains how to wrap text around a picture and says **you can view a chart from Word, but you can’t edit it**. People have reported trouble changing table styles and keeping column widths in place.\n\nIf brochures or forms are most of your work, build one real page in WordCraft before you cancel anything."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
       "h": "d429b1d7cb0b",
@@ -315,8 +319,8 @@
       "en": "Can WordCraft handle a thesis or a long report?"
     },
     "rev:wordcraft:story:long-documents.body": {
-      "h": "5c9669a856fc",
-      "en": "**It has the tools, but don’t move a nearly finished thesis.** WordCraft builds a contents list from your headings, numbers your footnotes and captions, and sets equations. Its documentation lists APA, MLA, Chicago and IEEE citation styles.\n\n**Check your reference manager first.** WordCraft says it works with Zotero, but not with EndNote or Mendeley. Size matters too, because one user reported that a book full of figures was too large to open. Try your longest chapter with its figures in place before you decide."
+      "h": "f00ae3cadd70",
+      "en": "**It has the tools, but don’t move a nearly finished thesis.** WordCraft builds a contents list from your headings, numbers your footnotes and captions, and sets equations.\n\nIts documentation lists APA, MLA, Chicago and IEEE citation styles.\n\n**Check your reference manager first.** WordCraft says it works with Zotero, but not with EndNote or Mendeley.\n\nSize matters too, because one user reported that a book full of figures was too large to open.\n\nTry your longest chapter with its figures in place before you decide."
     },
     "rev:wordcraft:story:long-documents.img[0].alt": {
       "h": "d981cd7d2dcb",
@@ -347,8 +351,8 @@
       "en": "Is WordCraft really free?"
     },
     "rev:wordcraft:qa[0][1]": {
-      "h": "8ebe91bdd317",
-      "en": "**Yes, for work too.** WordCraft is open source, with no paid version. Microsoft Word costs $9.99 a month or $99.99 a year with Microsoft 365 Personal. Word for the web is free with a Microsoft account. Google Docs is free with a Google Account."
+      "h": "927c135c400c",
+      "en": "**Yes, for work too.** WordCraft is open source, with no paid version.\n\nMicrosoft 365 Personal costs $9.99 a month or $99.99 a year. Word for the web and Google Docs are free with their respective accounts."
     },
     "rev:wordcraft:qa[0][2]": {
       "h": "4a6589b88beb",
@@ -367,8 +371,8 @@
       "en": "How WordCraft recovers your work"
     },
     "rev:wordcraft:qa[2][0]": {
-      "h": "77b3644310ec",
-      "en": "Does WordCraft work well on Linux?"
+      "h": "ef13f01014d9",
+      "en": "Can I copy and paste on Linux?"
     },
     "rev:wordcraft:qa[2][1]": {
       "h": "19db7d11f340",
@@ -395,8 +399,8 @@
       "en": "Does WordCraft check spelling in my language?"
     },
     "rev:wordcraft:qa[4][1]": {
-      "h": "e75a0427e9f1",
-      "en": "**English spelling is built in.** WordCraft’s documentation lists dictionaries and language packs for other languages. If you work in Arabic or Chinese, check the page breaks too. We couldn’t match the original fonts in the two documents we tried."
+      "h": "aebe080653b1",
+      "en": "**English spelling is built in.** WordCraft lists dictionaries and language packs for other languages.\n\nCheck page breaks in Arabic and Chinese documents, too. We couldn’t match the original fonts in our examples."
     },
     "rev:wordcraft:qa[4][2]": {
       "h": "64c4134575a4",
@@ -615,16 +619,16 @@
       "en": "Table styles open above a table of coffee drinks in Microsoft Word for Mac"
     },
     "orig:word:perf.summary": {
-      "h": "7dfa5916f380",
-      "en": "LibreOffice Writer opened an 836,000-word illustrated document fastest, in about two seconds. WordCraft took under three and Microsoft Word about eight. LibreOffice also saved fastest, though none of the four took even two seconds. Changing 5,168 matches in a 1.7-million-word document took ONLYOFFICE more than five minutes, and the other three only seconds."
+      "h": "bdb5695d0c5e",
+      "en": "**LibreOffice Writer opened and saved long illustrated documents fastest, while WordCraft was quickest at replacing text throughout a draft.** That edit took over five minutes in ONLYOFFICE and just seconds in Word and the other two editors."
     },
     "orig:word:perf.scope": {
-      "h": "43d17ea25372",
-      "en": "Median times for three jobs in long illustrated Word documents, three rounds each · December 25, 2026"
+      "h": "e58abafd9f4f",
+      "en": "Word took the longest to open the book, but all four editors saved it in under two seconds."
     },
     "orig:word:perf.method": {
-      "h": "1ff9e8a8a81d",
-      "en": "December 25, 2026 · The book itself has 209,128 words and 13 pictures. We used longer versions built by repeating the book. The one we opened has 836,392 words, 49 pictures and about 1,300 pages. We added up four waits: for the Open command, for choosing the file, for the first page to be complete, and for a typed Return to show on it. The one for replacing has 1,672,744 words. We changed “mountain” to “icefield” 5,168 times, matching case and including words such as “mountains”. Both words were already filled in. We timed from the click on Replace All to the last change on screen, then checked the saved file for all 5,168 changes. The one for saving has 418,216 words and 25 pictures, and we first made 708 untimed replacements of “glacier” in it. We saved it under a new name as a .docx file. We timed from the last click or key that starts the save until the finished file was complete. Choosing the name and folder isn’t in the time. WordCraft’s web edition saves through Chrome’s save window. We checked the text, the replacements and the number of pictures, but not the formatting. Each app ran three times on its own Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2 (Word 16.118.1, WordCraft in Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). LibreOffice’s three saves come from a repeated series after another login disturbed the first one."
+      "h": "c12f3cd1ca7b",
+      "en": "December 25, 2026 · We used the median of three rounds per job. The book itself has 209,128 words and 13 pictures. We used longer versions built by repeating the book. The one we opened has 836,392 words, 49 pictures and about 1,300 pages. We added up four waits: for the Open command, for choosing the file, for the first page to be complete, and for a typed Return to show on it. The one for replacing has 1,672,744 words. We changed “mountain” to “icefield” 5,168 times, matching case and including words such as “mountains”. Both words were already filled in. We timed from the click on Replace All to the last change on screen, then checked the saved file for all 5,168 changes. The one for saving has 418,216 words and 25 pictures, and we first made 708 untimed replacements of “glacier” in it. We saved it under a new name as a .docx file. We timed from the last click or key that starts the save until the finished file was complete. Choosing the name and folder isn’t in the time. WordCraft’s web edition saves through Chrome’s save window. We checked the text, the replacements and the number of pictures, but not the formatting. Each app ran three times on its own Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2 (Word 16.118.1, WordCraft in Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). LibreOffice’s three saves come from a repeated series after another login disturbed the first one."
     },
     "orig:word:perf.limits": {
       "h": "f32acc7094d8",

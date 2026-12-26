@@ -6,41 +6,9 @@
       "h": "c542097d9808",
       "en": "SolidCraft review: A free 3D design app compared with SOLIDWORKS"
     },
-    "rev:solidcraft:desc": {
-      "h": "1ec5cc8b0ec7",
-      "en": "SolidCraft is a free, open-source CAD app for designing new parts to print. Editing existing SOLIDWORKS sketches and assemblies, and planning machining, are where it stops."
-    },
     "rev:solidcraft:edition": {
-      "h": "3c9d631f1884",
-      "en": "Reviewed December 2026 · SolidCraft 0.69.1 documentation and user reports"
-    },
-    "rev:solidcraft:v.intro": {
-      "h": "6a88f87ca3a2",
-      "en": "**SolidCraft is a good fit for new parts you plan to print.** Keep SOLIDWORKS if you need to edit a supplier’s original sketches or assembly mates."
-    },
-    "rev:solidcraft:v.good[0]": {
-      "h": "b0eac0a67c8e",
-      "en": "**SolidCraft’s file guide lists STL and 3MF export.** Check the dimensions in your slicer before you print."
-    },
-    "rev:solidcraft:v.good[1]": {
-      "h": "0bf87b3bf57a",
-      "en": "**Give the shop a drawing.** SolidCraft documents drawing sheets with several views and dimensions."
-    },
-    "rev:solidcraft:v.good[2]": {
-      "h": "d4a2f39cd7db",
-      "en": "**Users report making parts with AI.** SolidCraft’s documentation says its desktop chat works with Claude Code and Codex."
-    },
-    "rev:solidcraft:v.bad[0]": {
-      "h": "874dfe7ccb00",
-      "en": "**You’ll need a STEP copy.** SolidCraft’s file guide lists no way to open native SOLIDWORKS parts or assemblies."
-    },
-    "rev:solidcraft:v.bad[1]": {
-      "h": "9729b57a3886",
-      "en": "**Check which edition you need.** SolidCraft’s documentation reserves AI chat and sending parts straight to a slicer on your computer for the desktop app."
-    },
-    "rev:solidcraft:v.bad[2]": {
-      "h": "9bce0d6c6ce4",
-      "en": "**You’ll need another tool for milling.** SOLIDWORKS includes basic milling with a subscription, while SolidCraft lists machining on its roadmap."
+      "h": "72f2560678de",
+      "en": "Reviewed December 2026"
     },
     "rev:solidcraft:choice": {
       "h": "7a73f460387d",
@@ -82,15 +50,51 @@
       "h": "9018c5c3f5f4",
       "en": "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We also reopened a .sc design from the web version on a Mac and checked part files in SolidCraft 0.73.0 on Linux."
     },
+    "rev:solidcraft:desc": {
+      "h": "a94af6c76380",
+      "en": "SolidCraft is a free, open-source 3D design app for making parts to print. Choose SOLIDWORKS if you need to edit native assemblies or plan machining."
+    },
+    "rev:solidcraft:v.intro": {
+      "h": "4b8f0713d670",
+      "en": "**SolidCraft is a free 3D design app for people who want to sketch a part, adjust its dimensions and print it.** Keep SOLIDWORKS if you need to change a supplier’s original sketches or the way parts move together."
+    },
+    "rev:solidcraft:v.good[0]": {
+      "h": "0d88662f2777",
+      "en": "**Use your own slicer.** SolidCraft’s file guide lists STL and 3MF export."
+    },
+    "rev:solidcraft:v.good[1]": {
+      "h": "0bf87b3bf57a",
+      "en": "**Give the shop a drawing.** SolidCraft documents drawing sheets with several views and dimensions."
+    },
+    "rev:solidcraft:v.good[2]": {
+      "h": "d4a2f39cd7db",
+      "en": "**Users report making parts with AI.** SolidCraft’s documentation says its desktop chat works with Claude Code and Codex."
+    },
+    "rev:solidcraft:v.bad[0]": {
+      "h": "874dfe7ccb00",
+      "en": "**You’ll need a STEP copy.** SolidCraft’s file guide lists no way to open native SOLIDWORKS parts or assemblies."
+    },
+    "rev:solidcraft:v.bad[1]": {
+      "h": "f866485e25ef",
+      "en": "**You’ll need the desktop app for AI chat or a direct connection to your slicer.** In a browser, export a file for your slicer instead."
+    },
+    "rev:solidcraft:v.bad[2]": {
+      "h": "9bce0d6c6ce4",
+      "en": "**You’ll need another tool for milling.** SOLIDWORKS includes basic milling with a subscription, while SolidCraft lists machining on its roadmap."
+    },
     "rev:solidcraft:perf": {
-      "h": "167b17a479e4",
-      "en": "SolidCraft opened our large model about seven seconds sooner on a Mac. It opened a STEP model of 4,000 identical drilled plates in about a second, compared with eight seconds in FreeCAD. FreeCAD doubled the model’s size about half a second sooner. Export took 0.7 seconds in SolidCraft and 1.4 in FreeCAD. We used SolidCraft 0.71.0 and FreeCAD 26.3.0 on macOS. Other designs may give different results."
+      "h": "3546f6b7f508",
+      "en": "SolidCraft saved the most time when opening a large model. The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job. We timed one model, so other designs may differ."
     },
     "rev:solidcraft:method[0][0]": {
+      "h": "c849887e3564",
+      "en": "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app."
+    },
+    "rev:solidcraft:method[1][0]": {
       "h": "992d40bf72fb",
       "en": "SOLIDWORKS gets full marks for its own format in the Overall grade. We didn’t test it separately."
     },
-    "rev:solidcraft:method[1][0]": {
+    "rev:solidcraft:method[2][0]": {
       "h": "43fcab7af548",
       "en": "Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count."
     },
@@ -115,8 +119,8 @@
       "en": "What you bring"
     },
     "rev:solidcraft:compat.table.takeaway": {
-      "h": "f2ba8f595dfc",
-      "en": "Keep the SOLIDWORKS original; work from a STEP copy in SolidCraft."
+      "h": "067c06184813",
+      "en": "Keep the SOLIDWORKS original and work from a STEP copy in SolidCraft."
     },
     "rev:solidcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -191,8 +195,8 @@
       "en": "A section through a bearing plate in SolidCraft, with diagonal lines across the cut faces"
     },
     "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
-      "h": "0adc35ec57fc",
-      "en": "We saved this view in SolidCraft’s web edition (0.62.0). If a bolt needs to fit, check the hole’s diameter as well."
+      "h": "66b9ce273cf1",
+      "en": "Use the cut to check how far a hole extends. To tell whether a bolt will fit, check the diameter too."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "20a192fb804d",
@@ -267,8 +271,8 @@
       "en": "Why does Windows warn me when I install SolidCraft?"
     },
     "rev:solidcraft:qa[3][1]": {
-      "h": "8d8165dae30e",
-      "en": "**The Windows build is unsigned** in version 0.69.1. If your company blocks unsigned apps, the web version needs no installation."
+      "h": "274d13fc6612",
+      "en": "**The Windows build of SolidCraft 0.69.1 is unsigned.** If your company blocks unsigned apps, the web version needs no installation."
     },
     "rev:solidcraft:qa[3][2]": {
       "h": "40142dc3b9d6",
@@ -451,16 +455,16 @@
       "en": "Needs the Premium plan."
     },
     "orig:solidworks:perf.summary": {
-      "h": "167b17a479e4",
-      "en": "SolidCraft opened our large model about seven seconds sooner on a Mac. It opened a STEP model of 4,000 identical drilled plates in about a second, compared with eight seconds in FreeCAD. FreeCAD doubled the model’s size about half a second sooner. Export took 0.7 seconds in SolidCraft and 1.4 in FreeCAD. We used SolidCraft 0.71.0 and FreeCAD 26.3.0 on macOS. Other designs may give different results."
+      "h": "3546f6b7f508",
+      "en": "SolidCraft saved the most time when opening a large model. The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job. We timed one model, so other designs may differ."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
       "en": "Median times for three jobs with one model of 4,000 parts, three rounds each · December 25, 2026"
     },
     "orig:solidworks:perf.method": {
-      "h": "d1c6870e79b6",
-      "en": "We timed FreeCAD 26.3.0 and the SolidCraft 0.71.0 Mac app on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2) on December 25, 2026, with the same file. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the practice pictures without seeing the times. After every export we opened the file again and checked all 4,000 parts. The model is a 32.6 MB STEP file with 4,000 drilled plates, made by our own script. Opening runs from the last click in the import window until the whole model has finished appearing. Doubling the size adds up the waits after each click or key: until the enlarged preview shows, and after OK. In FreeCAD it also includes the wait for the scale fields after you confirm the origin. Exporting runs from the click on Save until the file is completely written. We haven’t timed SOLIDWORKS."
+      "h": "9a01649e6e0b",
+      "en": "We timed FreeCAD 26.3.0 and the SolidCraft 0.71.0 Mac app on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2) on December 25, 2026, with the same file. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the practice pictures without seeing the times. After every export we opened the file again and checked all 4,000 parts. The model is a 32.6 MB STEP file with 4,000 identical drilled plates, made by our own script. Opening runs from the last click in the import window until the whole model has finished appearing. Doubling the size adds up the waits after each click or key: until the enlarged preview shows, and after OK. In FreeCAD it also includes the wait for the scale fields after you confirm the origin. Exporting runs from the click on Save until the file is completely written. FreeCAD finished doubling the size about half a second sooner. Export took 0.7 seconds in SolidCraft and 1.4 in FreeCAD. We haven’t timed SOLIDWORKS."
     },
     "orig:solidworks:perf.limits": {
       "h": "b22af1377972",

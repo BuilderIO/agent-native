@@ -3,8 +3,8 @@
   "id": "photoshop",
   "units": {
     "alt:photoshop:lead": {
-      "h": "50c0895e4ec1",
-      "en": "PhotoCraft and Compositor open layered PSDs, but layers can look right and still lose editability. GIMP is the free desktop option with its own plug-in system."
+      "h": "2e827f08cf86",
+      "en": "PhotoCraft keeps Photoshop’s shortcuts and panels, Compositor gives the picture more room, and GIMP has its own plug-ins. **A layered PSD can look right in a free editor and still lose the parts a client needs to edit.**"
     },
     "alt:photoshop:overview": {
       "h": "1f699f899f0d",
@@ -123,8 +123,8 @@
       "en": "Adobe on preventing lost work"
     },
     "alt:photoshop:app:photocraft.intro": {
-      "h": "af33a7e21a75",
-      "en": "PhotoCraft keeps Photoshop’s panels, shortcuts and layer controls but is an early alpha without plug-ins."
+      "h": "723d9d2306bd",
+      "en": "PhotoCraft feels closest to Photoshop, but this early release doesn’t run Photoshop plug-ins. Developers can inspect files and export layers over MCP using PhotoCraft’s separate command-line app."
     },
     "alt:photoshop:app:photocraft.rev.intro": {
       "h": "ce8383a22b42",
@@ -255,8 +255,8 @@
       "en": "The reports from older Macs"
     },
     "alt:photoshop:app:compositor.intro": {
-      "h": "c619c5f4f576",
-      "en": "Compositor gives the canvas more room, but you need an Apple silicon Mac running macOS 26 or later."
+      "h": "f823fe7af517",
+      "en": "Compositor leaves more room for the canvas on Apple silicon Macs running macOS 26 or later. Its optional MCP connection lets an AI assistant edit the open project."
     },
     "alt:photoshop:app:compositor.rev.intro": {
       "h": "3d6919f9744d",
@@ -359,8 +359,8 @@
       "en": "The Camera Raw filter"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "0781ea050aa2",
-      "en": "GIMP is a free photo editor for Linux, Windows and macOS with its own plug-ins and scripting. We tried GIMP 3.2.2 on Linux. The Mac and Windows versions weren’t tried."
+      "h": "0ba82f0e1a70",
+      "en": "GIMP has its own plug-ins and scripting on Linux, Windows and macOS. We tried GIMP 3.2.2 on Linux only."
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "5bf33622ecb0",

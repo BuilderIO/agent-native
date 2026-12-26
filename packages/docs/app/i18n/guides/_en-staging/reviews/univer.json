@@ -6,10 +6,6 @@
       "h": "d6c4bc730aa8",
       "en": "Univer Sheets review: a free spreadsheet for your own app"
     },
-    "rev:univer:desc": {
-      "h": "44c77d8584b5",
-      "en": "Univer Sheets embeds a free spreadsheet in your own web app, with formulas, sorting, filtering, comments and color rules. Excel files, charts and live editing are paid features, from $99 a month."
-    },
     "rev:univer:edition": {
       "h": "532711d6fbe5",
       "en": "Reviewed December 2026 · Univer Sheets 1.6.3 · Compared with Microsoft Excel"
@@ -17,34 +13,6 @@
     "rev:univer:intro": {
       "h": "f4d4a9493aec",
       "en": "Univer Sheets puts a spreadsheet inside your web app. Here’s what’s free and **which everyday Excel tools you’d have to pay for**."
-    },
-    "rev:univer:v.intro": {
-      "h": "af6576cc6ed7",
-      "en": "**Univer Sheets is for building a spreadsheet into your own app.** The free tools can cover an order form or a price list. Excel file support is a paid feature, and commercial plans start at $99 a month."
-    },
-    "rev:univer:v.good[0]": {
-      "h": "0b20bb5c386a",
-      "en": "**It works inside your own page.** Developers can embed a spreadsheet in a web page and choose where to save the data."
-    },
-    "rev:univer:v.good[1]": {
-      "h": "4657d1f9a2a4",
-      "en": "**The core is free, even in a product you sell.** That covers formulas, sorting, filtering, comments and color rules."
-    },
-    "rev:univer:v.bad[0]": {
-      "h": "0dd18f6fb111",
-      "en": "**Univer lists Excel import and export as paid features** in a finished product. Its commercial plans start at $99 a month."
-    },
-    "rev:univer:v.bad[1]": {
-      "h": "1a295d8c1980",
-      "en": "**Charts and PivotTables cost extra too.** Univer also lists printing, version history and live editing as paid features."
-    },
-    "rev:univer:v.bad[2]": {
-      "h": "2fb4555ef414",
-      "en": "**You need to write code to get the most from it.** One developer who uses it calls it very powerful but hard to use, with too little documentation."
-    },
-    "rev:univer:v.bad[3]": {
-      "h": "08aff48e8102",
-      "en": "**Saving is your job.** Univer Sheets doesn’t store anything until a developer adds that. The Agent-Native version does save your sheet, but only on that computer."
     },
     "rev:univer:choice": {
       "h": "c7f4a4910bd1",
@@ -75,16 +43,48 @@
       "en": "Features"
     },
     "rev:univer:tradeoff": {
-      "h": "6b01275fc8b3",
-      "en": "The free version of Univer Sheets covers **formulas, sorting, filtering, comments and color rules**. Excel files, charts and live editing are in the commercial version. That’s a fair split if you’re building a product. It’s a poor one if you only want a spreadsheet, because LibreOffice Calc, GenOffice Sheets and GridCraft open Excel files for free."
+      "h": "27aa428cc752",
+      "en": "The free version of Univer Sheets covers **formulas, sorting, filtering, comments and color rules**. Excel files, charts and live editing are in the commercial version.\n\nDevelopers can write plugins for Univer, but it can’t run Excel macros. If you just need to open Excel files for free, try LibreOffice Calc, GenOffice Sheets or GridCraft."
     },
     "rev:univer:takeaway": {
-      "h": "902cbbe4ca83",
-      "en": "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits. Budget for the commercial version if they’ll expect charts or Excel files.\n\n**Stay with Excel if you just need a spreadsheet.** Univer lists opening and saving Excel files as paid features. If you want to stop paying for Excel, start with our guide to Excel alternatives instead."
+      "h": "fd6f115f1df6",
+      "en": "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits.\n\nBudget for the commercial version if they’ll expect charts or Excel files.\n\n**Stay with Excel if you just need a spreadsheet.** Univer lists opening and saving Excel files as paid features.\n\nIf you want to stop paying for Excel, start with our guide to Excel alternatives instead."
     },
     "rev:univer:feedback": {
       "h": "b85965741210",
       "en": "We don’t count bug reports here."
+    },
+    "rev:univer:desc": {
+      "h": "44c77d8584b5",
+      "en": "Univer Sheets embeds a free spreadsheet in your own web app, with formulas, sorting, filtering, comments and color rules. Excel files, charts and live editing are paid features, from $99 a month."
+    },
+    "rev:univer:v.intro": {
+      "h": "f1db46ee934c",
+      "en": "**Choose Univer Sheets to build an Excel-style price list or order form into your app.** The free tools cover formulas and filters, but Excel files require a commercial plan starting at $99 a month."
+    },
+    "rev:univer:v.good[0]": {
+      "h": "0b20bb5c386a",
+      "en": "**It works inside your own page.** Developers can embed a spreadsheet in a web page and choose where to save the data."
+    },
+    "rev:univer:v.good[1]": {
+      "h": "4657d1f9a2a4",
+      "en": "**The core is free, even in a product you sell.** That covers formulas, sorting, filtering, comments and color rules."
+    },
+    "rev:univer:v.bad[0]": {
+      "h": "0dd18f6fb111",
+      "en": "**Univer lists Excel import and export as paid features** in a finished product. Its commercial plans start at $99 a month."
+    },
+    "rev:univer:v.bad[1]": {
+      "h": "1a295d8c1980",
+      "en": "**Charts and PivotTables cost extra too.** Univer also lists printing, version history and live editing as paid features."
+    },
+    "rev:univer:v.bad[2]": {
+      "h": "2fb4555ef414",
+      "en": "**You need to write code to get the most from it.** One developer who uses it calls it very powerful but hard to use, with too little documentation."
+    },
+    "rev:univer:v.bad[3]": {
+      "h": "08aff48e8102",
+      "en": "**Saving is your job.** Univer Sheets doesn’t store anything until a developer adds that. The Agent-Native version does save your sheet, but only on that computer."
     },
     "rev:univer:method[0][0]": {
       "h": "aa002ef2757e",

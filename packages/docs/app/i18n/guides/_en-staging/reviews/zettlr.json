@@ -6,10 +6,6 @@
       "h": "be1fb14f677b",
       "en": "Zettlr review: is it a good free Typora alternative for long writing in 2027?"
     },
-    "rev:zettlr:desc": {
-      "h": "9f53ade27fd8",
-      "en": "Zettlr is a free, open-source writing app for papers, theses and books, with citations, chapters and linked notes in one place. Before you export to Word or PDF, check what it does to linked note names."
-    },
     "rev:zettlr:edition": {
       "h": "2a1a6275fbc2",
       "en": "Tested December 2026 · Zettlr 4.11.1 · On a Mac and on Linux"
@@ -17,6 +13,46 @@
     "rev:zettlr:intro": {
       "h": "d19b1bd6ec65",
       "en": "Zettlr is a free Markdown editor for longer work, with tools for citations, chapters, linked notes and Word files."
+    },
+    "rev:zettlr:choice": {
+      "h": "644461021962",
+      "en": "A free Typora alternative for papers, theses and books"
+    },
+    "rev:zettlr:reason": {
+      "h": "b282e5afbd83",
+      "en": "Zettlr keeps notes, sources and chapters in one place for free. **For a thesis, paper or book, that covers citations, linked notes and exporting the whole thing as one document.**"
+    },
+    "rev:zettlr:headline": {
+      "h": "9159c1df80c5",
+      "en": "How does Zettlr feel next to Typora?"
+    },
+    "rev:zettlr:body": {
+      "h": "75b446045dde",
+      "en": "The page itself is familiar. **Zettlr shows headings, pictures and tables as you type, but some symbols stay visible and some tables appear as plain text.**\n\nWhat’s around the page is different. Zettlr can show your files on one side, an outline on the other and a row of buttons on top.\n\nIt has a distraction-free mode for when you want them gone. Typora leaves you nearly alone with your words from the start."
+    },
+    "rev:zettlr:result": {
+      "h": "8d07fd684fed",
+      "en": "The outline is useful when you need to jump between sections of a long chapter. For a single page, you may prefer Typora’s simpler view."
+    },
+    "rev:zettlr:snag": {
+      "h": "2c1e9bc09201",
+      "en": "Check a page with a complicated table before you move a whole folder. Zettlr can leave the file intact and still make it hard to read."
+    },
+    "rev:zettlr:comparison": {
+      "h": "5697d03daef4",
+      "en": "Features"
+    },
+    "rev:zettlr:tradeoff": {
+      "h": "aa76eeca5fc9",
+      "en": "**Zettlr has a head start if your final draft goes to an editor in Word.** It includes Pandoc, the program Typora asks you to install separately for Word export.\n\nFor a typeset PDF, Zettlr’s guide recommends adding LaTeX."
+    },
+    "rev:zettlr:takeaway": {
+      "h": "8e7ad4de2026",
+      "en": "**Choose Zettlr if you’re writing a thesis, a paper or a book, or you keep notes that refer to each other.** Stay with Typora if you mostly write single pages and want as little on the screen as possible."
+    },
+    "rev:zettlr:desc": {
+      "h": "9f53ade27fd8",
+      "en": "Zettlr is a free, open-source writing app for papers, theses and books, with citations, chapters and linked notes in one place. Before you export to Word or PDF, check what it does to linked note names."
     },
     "rev:zettlr:v.intro": {
       "h": "66b6c0f4c90b",
@@ -46,14 +82,6 @@
       "h": "09f19f01898c",
       "en": "**A print layout takes extra setup.** Zettlr’s guide recommends a separate program called LaTeX for a PDF laid out like a printed paper."
     },
-    "rev:zettlr:choice": {
-      "h": "644461021962",
-      "en": "A free Typora alternative for papers, theses and books"
-    },
-    "rev:zettlr:reason": {
-      "h": "b282e5afbd83",
-      "en": "Zettlr keeps notes, sources and chapters in one place for free. **For a thesis, paper or book, that covers citations, linked notes and exporting the whole thing as one document.**"
-    },
     "rev:zettlr:win.alt": {
       "h": "9b075bec38c7",
       "en": "Zettlr with a chapter about Hokusai open, its files on the left and its headings on the right"
@@ -77,34 +105,6 @@
     "rev:zettlr:slides[3].alt": {
       "h": "e6ffe88f1eeb",
       "en": "Zettlr with a drawing, a diagram and a ring that shows 46 of 50 words written"
-    },
-    "rev:zettlr:headline": {
-      "h": "9159c1df80c5",
-      "en": "How does Zettlr feel next to Typora?"
-    },
-    "rev:zettlr:body": {
-      "h": "75b446045dde",
-      "en": "The page itself is familiar. **Zettlr shows headings, pictures and tables as you type, but some symbols stay visible and some tables appear as plain text.**\n\nWhat’s around the page is different. Zettlr can show your files on one side, an outline on the other and a row of buttons on top.\n\nIt has a distraction-free mode for when you want them gone. Typora leaves you nearly alone with your words from the start."
-    },
-    "rev:zettlr:result": {
-      "h": "8d07fd684fed",
-      "en": "The outline is useful when you need to jump between sections of a long chapter. For a single page, you may prefer Typora’s simpler view."
-    },
-    "rev:zettlr:snag": {
-      "h": "2c1e9bc09201",
-      "en": "Check a page with a complicated table before you move a whole folder. Zettlr can leave the file intact and still make it hard to read."
-    },
-    "rev:zettlr:comparison": {
-      "h": "5697d03daef4",
-      "en": "Features"
-    },
-    "rev:zettlr:tradeoff": {
-      "h": "04fa92e8f354",
-      "en": "**Zettlr has a head start if your final draft goes to an editor in Word.** It includes Pandoc, the program Typora asks you to install separately for Word export. For a typeset PDF, Zettlr’s guide recommends adding LaTeX."
-    },
-    "rev:zettlr:takeaway": {
-      "h": "8e7ad4de2026",
-      "en": "**Choose Zettlr if you’re writing a thesis, a paper or a book, or you keep notes that refer to each other.** Stay with Typora if you mostly write single pages and want as little on the screen as possible."
     },
     "rev:zettlr:method[0][0]": {
       "h": "26a1c2e88350",

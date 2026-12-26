@@ -3,12 +3,12 @@
   "id": "tableplus",
   "units": {
     "alt:tableplus:lead": {
-      "h": "1fbd6a6cae95",
-      "en": "Open two tables in free **TablePlus** and you’re out of tabs for the query that joins them. **DBeaver Community** and **DbGate Community** both give you room for all three, but what else changes when you switch?"
+      "h": "d99fdc96ac8d",
+      "en": "**DBeaver Community and DbGate Community give you more room to work than free TablePlus.** You can keep two tables and the query that joins them open together, while free TablePlus stops at two tabs."
     },
     "alt:tableplus:overview": {
-      "h": "fd91cfbde47b",
-      "en": "**DBeaver Community and DbGate Community both let you keep two tables and a query open at once.** DBeaver also shows PostgreSQL query plans as a tree, and **DbGate** includes MongoDB and Redis for free. TablePlus keeps a tidier window and can turn a query result straight into a chart in the Mac app."
+      "h": "931b302c6983",
+      "en": "DBeaver shows PostgreSQL query plans as a tree, and DbGate includes MongoDB and Redis for free. TablePlus keeps a tidier window and can turn a query result straight into a chart on Mac."
     },
     "alt:tableplus:orig.intro": {
       "h": "7409e580542d",
