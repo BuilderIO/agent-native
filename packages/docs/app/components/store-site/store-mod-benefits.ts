@@ -609,6 +609,27 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Right-click a start node, click a destination, and the shortest route is highlighted.",
   },
+  "deckcraft-estimate-pacing": {
+    intro:
+      "See which slides take longer to present than the time you set for them, before you run long in front of people.",
+    points: [
+      "The estimate uses 130 words per minute and each slide’s saved timing, or one minute for an untimed slide.",
+      "Choose a result to open its speaker notes, and step between results with Previous and Next.",
+      "The check makes no edits; run it again after editing your notes.",
+    ],
+    howTo:
+      "Right-click in speaker notes or choose Slide Show → Estimate pacing. Press Esc to return to your original selection.",
+  },
+  "deckcraft-flag-overflow": {
+    intro:
+      "Jump to the text boxes that still spill past their edges after auto-fit has shrunk everything it can.",
+    points: [
+      "The check uses the laid-out lines and the actual text frame after auto-fit, and selecting a result opens that text box on its slide.",
+      "It makes no edits; run it again after changing text or box sizes.",
+    ],
+    howTo:
+      "Open Slide Sorter → Flag overflow. Press Esc to return to your original selection.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
