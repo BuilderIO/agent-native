@@ -342,6 +342,21 @@ function sharedSpeed(slug: string, name: string) {
       source: "datagrip",
       note: "DbGate got its speed letter in our test with DataGrip. TablePlus wasn’t in that test.",
     };
+  if (slug === "miro" && name === "Excalidraw")
+    return {
+      source: "tldraw",
+      note: "Excalidraw got its speed grade in our test with tldraw on December 26, 2026. Both editors ran offline in our own test pages, not as the hosted services, with 3,240 seats per chart. Miro wasn’t in that test.",
+    };
+  if (slug === "lucidchart" && name === "Excalidraw")
+    return {
+      source: "tldraw",
+      note: "Excalidraw got its speed grade in our test with tldraw on December 26, 2026. Both editors ran offline in our own test pages, not as the hosted services, with 3,240 seats per chart. Lucidchart wasn’t in that test.",
+    };
+  if (slug === "omnigraffle" && name === "Excalidraw")
+    return {
+      source: "tldraw",
+      note: "Excalidraw got its speed grade in our test with tldraw on December 26, 2026. Both editors ran offline in our own test pages, not as the hosted services, with 3,240 seats per chart. OmniGraffle wasn’t in that test.",
+    };
 }
 
 function sourceSpeed(slug: string, name: string) {

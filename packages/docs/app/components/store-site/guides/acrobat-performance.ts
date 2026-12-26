@@ -1,6 +1,5 @@
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
   "In a 600-page PDF, PdfCraft took 1.7 seconds to save 56 pages as a new file, against Acrobat’s 4.8, and 2.6 seconds to add a 31-page PDF at the end, against 7.0. It was faster at both jobs however we counted. Turning, deleting and moving pages took about seven seconds in both, too close to name a faster app. Both speed grades are close calls.";
 const method =

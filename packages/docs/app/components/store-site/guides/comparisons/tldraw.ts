@@ -1,8 +1,10 @@
+import { tldrawTrial } from "../tldraw-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tldraw: GuideData = {
   slug: "tldraw",
+  trial: tldrawTrial,
   grid: {
     apps: ["tldraw", "Excalidraw", "AFFiNE"],
     rows: [

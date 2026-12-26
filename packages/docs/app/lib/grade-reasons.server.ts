@@ -622,11 +622,6 @@ export const gradeReasons: Partial<
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "We show Finder’s times without a grade. When we repeated Finder’s test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%.",
-        status: "Not graded",
-      },
     },
     RustyFiles: {
       Compatibility: {
@@ -797,13 +792,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
-        status: "Not tested",
-      },
-    },
-    Firefox: {
-      Performance: {
-        sentence:
-          "Mozilla’s download servers don’t allow automated downloads, so we didn’t install a current Firefox to time.",
         status: "Not tested",
       },
     },
@@ -1023,11 +1011,6 @@ export const gradeReasons: Partial<
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
       },
-      Performance: {
-        sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
-      },
     },
     Lucidchart: {
       Compatibility: {
@@ -1159,11 +1142,6 @@ export const gradeReasons: Partial<
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
       },
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
-        status: "Not tested",
-      },
     },
     "Mermaid Live Editor": {
       Development: {
@@ -1229,11 +1207,6 @@ export const gradeReasons: Partial<
         sentence:
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed Excalidraw against OmniGraffle, because Excalidraw couldn’t open OmniGraffle’s files as shapes we could edit.",
-        status: "Not tested",
       },
     },
     "Graphviz Online": {
@@ -1724,11 +1697,6 @@ export const gradeReasons: Partial<
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded Excalidraw and tldraw for speed. In a trial run with a 995-shape board, both apps finished every job in under half a second, too quick for a fair grade.",
-        status: "Not graded",
-      },
     },
     tldraw: {
       Compatibility: {
@@ -1741,16 +1709,11 @@ export const gradeReasons: Partial<
           "The release notes we found cover tools for developers, so they can’t tell us when the tldraw web app changed.",
         status: "No dated releases",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded Excalidraw and tldraw for speed. In a trial run with a 995-shape board, both apps finished every job in under half a second, too quick for a fair grade.",
-        status: "Not graded",
-      },
     },
     AFFiNE: {
       Performance: {
         sentence:
-          "We haven’t timed AFFiNE, because its import list has no entry for tldraw boards.",
+          "We tested two drawing editors inside our own web pages. We didn’t run AFFiNE’s workspace in those pages.",
         status: "Not tested",
       },
     },
@@ -1945,13 +1908,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
-        status: "Not tested",
-      },
-    },
-    Firefox: {
-      Performance: {
-        sentence:
-          "Mozilla’s download servers don’t allow automated downloads, so we didn’t install a current Firefox to time.",
         status: "Not tested",
       },
     },
@@ -2255,11 +2211,6 @@ export const gradeReasons: Partial<
         sentence:
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
-      },
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
-        status: "Not tested",
       },
     },
     Miro: {
@@ -2983,11 +2934,6 @@ export const gradeReasons: Partial<
         sentence:
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "We show Finder’s times without a grade. When we repeated Finder’s test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%.",
-        status: "Not graded",
       },
     },
     RustyFiles: {

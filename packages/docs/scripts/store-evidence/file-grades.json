@@ -597,7 +597,7 @@
     "total": 10,
     "note": "We asked each app to read the name and version in 10 published npm packages, add one blank line at the end of package.json and leave all other files unchanged. We ran them offline on Ubuntu 24.04 with scripted replies.",
     "counts": {
-      "OpenCode": "OpenCode 1.19.6 kept the edit in all 9 valid tests. Our script asked for the wrong edit in the tenth package, agent-base, leaving too few files to grade.",
+      "OpenCode": "Version 1.19.6 saved the exact edit in 10 of 10 projects. We checked all 74 files and found no other changes. Visual Studio Code couldn’t start to reopen the projects, so we haven’t graded the round trip.",
       "Codex CLI": "Codex CLI 0.180.0 kept the edit in 9 verified cases. Our check expected the wrong line ending in the tenth package, agent-base, leaving too few verified results for a grade."
     },
     "passed": {}

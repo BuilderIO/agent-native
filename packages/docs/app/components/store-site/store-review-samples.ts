@@ -40,7 +40,6 @@ export type ReviewSample = {
         bars: readonly Bar[];
       };
   releases: DatedReleases | undefined;
-  /** Edition note when the review grades a different edition than Get installs. */
   editionNote?: string;
   note:
     | { heading: string; text: string; reports?: Reports; anchor?: string }
@@ -115,7 +114,6 @@ const selections: Partial<Record<string, readonly [string, string, string]>> = {
   calendar: ["google-events", "booking", "focus"],
   "super-productivity": ["repeating", "subtasks", "share-project"],
 };
-/** When the review grades a different edition than the one Get installs. */
 const editionNotes: Partial<Record<string, string>> = {
   mailcraft: "Desktop app features: Get installs the web edition.",
 };
@@ -540,13 +538,14 @@ export function reviewSample(review: AppGuide): ReviewSample | undefined {
     apps: [...apps],
   });
   if (!table) throw new Error("Missing review rows: " + review.id);
+  const editionNote = editionNotes[review.id];
   return {
     apps,
     features,
     chart,
     releases,
     note,
-    editionNote: editionNotes[review.id],
+    ...(editionNote && { editionNote }),
     count: table.rows.length,
   };
 }
