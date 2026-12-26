@@ -350,8 +350,7 @@ export const gradeReasons: Partial<
     },
     "T3 Code": {
       Compatibility: {
-        sentence:
-          "We couldn’t test whether T3 Code kept our edits because it wasn’t installed on our test Mac.",
+        sentence: "We haven’t tested whether T3 Code keeps edits.",
         status: "Not tested",
       },
       Performance: {
@@ -615,7 +614,7 @@ export const gradeReasons: Partial<
     muCommander: {
       Compatibility: {
         sentence:
-          "All ten of our test copies stopped partway in muCommander. We don't know whether the app or our test Mac caused it, so we haven't graded it.",
+          "All ten file copies we tried in muCommander stopped partway. We don’t know why, so we haven’t graded it.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1754,8 +1753,7 @@ export const gradeReasons: Partial<
     },
     iTerm2: {
       Compatibility: {
-        sentence:
-          "We couldn’t use iTerm2’s menus on our test Mac to check all 18 colors in each theme.",
+        sentence: "We haven’t checked all 18 colors of each theme in iTerm2.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3002,8 +3000,7 @@ export const gradeReasons: Partial<
     },
     "T3 Code": {
       Compatibility: {
-        sentence:
-          "We couldn’t test whether T3 Code kept our edits because it wasn’t installed on our test Mac.",
+        sentence: "We haven’t tested whether T3 Code keeps edits.",
         status: "Not tested",
       },
       Performance: {
