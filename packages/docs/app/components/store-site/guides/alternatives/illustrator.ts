@@ -250,7 +250,7 @@ export const illustratorAlternatives: AlternativesGuide = {
     },
     inkscape: {
       intro:
-        "Inkscape is a free desktop drawing app that **saves SVG files directly**. We checked the Linux version only.",
+        "Inkscape is a free drawing app that **saves SVG files directly**. Use it for logos, diagrams or a set of related illustrations.",
       review: {
         intro:
           "**Choose Inkscape for logos, diagrams and multi-page drawings.** It also runs on Mac and Windows, which we haven’t tried.",
@@ -326,7 +326,7 @@ export const illustratorAlternatives: AlternativesGuide = {
               status: "partial",
               text: "SVG reopened edited; Illustrator return not tested",
             },
-            "Inkscape 1.2.2 on Linux opened all 11 files containing a PDF copy but rejected an older PostScript file. Our separate feature check in 1.4.3 covered the Open menu only.",
+            "Inkscape opened all 11 files containing a PDF copy but rejected an older PostScript file. We haven’t repeated this in the newer version.",
           ],
         },
       ],

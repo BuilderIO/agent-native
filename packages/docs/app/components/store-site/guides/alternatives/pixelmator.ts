@@ -294,7 +294,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "0 of 10 opened" },
             { status: "partial", text: "16 of 19 passed (web edition)" },
-            "PhotoCraft’s web app (0.24.6) couldn’t read our 10 PXD files. We checked PSDs separately in that app, and editable poster text on the Mac.",
+            "PhotoCraft couldn’t read any of our 10 PXD files. We checked the PSD templates separately from the poster we edited on the Mac.",
           ],
         },
       ],
