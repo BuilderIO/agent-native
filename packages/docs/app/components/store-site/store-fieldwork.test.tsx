@@ -618,6 +618,7 @@ it("grades Squoosh and MAZANOKE with their reason, and not TinyPNG", () => {
 });
 
 // oracle-change: InvokeAI and ComfyUI were timed on December 25. Midjourney makes its pictures on its own servers, so it stays untimed.
+// oracle-change: The note now leads with the two apps compared and keeps the public build date and Get distinction.
 it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
   const guide = alternatives.find((page) => page.slug === "midjourney");
   assert(guide);
@@ -632,7 +633,7 @@ it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
   const review = reviews.find((item) => item.id === "comfyui");
   assert(review);
   expect(reviewReport(review).score.performanceNote).toBe(
-    "We timed InvokeAI and ComfyUI with the same model on the same Mac. We timed ComfyUI’s own public code from Dec 16, 2026, not the modified copy that Get installs. Midjourney wasn’t in that test.",
+    "These grades compare only InvokeAI and ComfyUI using the same model on the same Mac. We used ComfyUI’s public code from Dec 16, 2026. Get installs a modified copy. Midjourney wasn’t timed.",
   );
 });
 

@@ -255,7 +255,7 @@ export const lucidchart: GuideData = {
         id: "phone",
         name: "Edit on a phone or tablet",
         values: ["partial", "verified", "unknown", "partial"],
-        note: "Lucidchart’s iPhone and iPad app needs the Team plan. Excalidraw’s code lets you select and drag shapes on phones and tablets. We haven’t confirmed mobile editing in Mermaid Live Editor. We emulated touch in drawDB on a tablet and a phone. We could drag a table on the tablet but saw no movement on the phone. A scripted rename survived a reload on both.",
+        note: "Lucidchart’s iPhone and iPad app needs the Team plan. Excalidraw’s code lets you select and drag shapes on phones and tablets. We haven’t confirmed mobile editing in Mermaid Live Editor. In our simulated-touch test of drawDB, we could drag a table at tablet size but not at phone size. A table renamed by a script kept its new name after a reload on both.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/16287878424852-Use-Lucidchart-on-the-iOS-mobile-app",
           "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/components/App.tsx#L7986-L8000",
@@ -409,7 +409,7 @@ export const lucidchart: GuideData = {
     ],
     [
       "Who should switch, and who should stay with Lucidchart?",
-      "**Leave Lucidchart if you only need one kind of diagram and don’t trade Visio files.** Pick Excalidraw for live sketching, Mermaid for text-based diagrams in docs or code, or drawDB for database tables. **Stay with Lucidchart** when a whole team needs one tool for client-ready decks, business icons and Visio exchange.",
+      "**Leave Lucidchart if you only need one kind of diagram and don’t trade Visio files.** Pick Excalidraw for live sketching, Mermaid for text-based diagrams in docs or code, or drawDB for database tables. **Stay with Lucidchart** when a whole team needs one tool for client-ready diagrams, business icons and Visio exchange.",
       "Everything in Lucidchart’s plans",
       "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
     ],
@@ -417,5 +417,5 @@ export const lucidchart: GuideData = {
   takeaway:
     "**Switch to Excalidraw** if your diagrams start as conversations and speed matters more than polish.\n\n**Switch to Mermaid Live Editor** if your diagrams belong in documents or code and change often.\n\n**Switch to drawDB** if you mostly design databases.\n\n**Stay with Lucidchart** if your team shares a library of formal diagrams, needs its cloud and business icons, or trades Visio files.",
   method:
-    "We removed Lucidchart’s Development grade because the release headings we saved covered several apps and didn’t show which months Lucidchart changed.\n\nWe used a made-up database in drawDB. We added a table with the mouse, typed a crew table and linked it to the flights table. Everything about Lucidchart comes from its own pages and from people who use it, because we haven’t used it ourselves yet. Quotes link to the original posts.\n\nWe couldn’t verify whether Lucidchart lets you draw without an account. That answer could change its Features grade, so we left Features and Overall ungraded.",
+    "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.\n\nIn drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We haven’t used Lucidchart ourselves. We relied on Lucid’s documentation and reports from people who use it.\n\nWe couldn’t verify whether Lucidchart lets you draw without an account. That answer could change its Features grade, so we left Features and Overall ungraded.",
 };

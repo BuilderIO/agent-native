@@ -841,7 +841,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/mermaid-rename-node-result.webp?v=91cf302fcc",
-      alt: "A made-up online shop flowchart in Mermaid Live Editor. Preview rename shows all five places where pay would become payment and leaves the labels alone. Then it closes without renaming anything.",
+      alt: "A made-up online shop flowchart in Mermaid Live Editor. Preview rename shows all five places where pay would become payment and leaves the labels alone. The editor applies the rename, then restores the original node ID.",
     },
   },
   "stackedit-check-anchors": {

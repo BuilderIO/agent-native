@@ -100,7 +100,7 @@ export const dbeaver: AppGuide = {
     "This review covers DBeaver Community for Mac, version 26.3.1. The feature comparison uses DataGrip as the reference. Most of DBeaver’s user feedback comes from Hacker News.",
   method: [
     [
-      "DBeaver’s Features grade went from a C to a B because we now give half a point for features its maker sells in paid editions. The free version didn’t change.",
+      "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community.",
     ],
   ],
   original: "datagrip",

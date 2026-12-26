@@ -62,7 +62,7 @@ export type Report = {
 };
 const featureIntros: Partial<Record<string, string>> = {
   photoshop:
-    "All three editors let you **blend layers, paint masks and adjust contrast**. The bigger differences show up on the next revision. PhotoCraft can send editable text back to Photoshop, while Compositor turns it into pixels and leaves adjustment layers out of the PSD. If you process a shoot with **Photoshop actions and plug-ins**, check those first. PhotoCraft can run some actions, but it can’t load your Photoshop plug-ins.",
+    "All three editors let you **blend layers, paint masks and adjust contrast**. The bigger differences show up on the next revision. PhotoCraft can send editable text back to Photoshop, while Compositor turns it into pixels and leaves adjustment layers out of the PSD. If you process a shoot with **Photoshop actions and plug-ins**, check those first. PhotoCraft can run some actions, but it can’t load your Photoshop plug-ins. GIMP isn’t in this table because we haven’t compared it feature by feature yet.",
   figma:
     "All three editors let you **reuse components**. For a clickable prototype you can send offline, choose FigCraft. For **live editing and a hosted team library**, choose Figma. The FigCraft and OpenPencil columns cover the Agent-Native versions.",
   miro: "For **live workshops**, Miro has the widest range of tools. Excalidraw is a good fit for **sketching together**, while Mermaid keeps **diagrams editable as text**.",

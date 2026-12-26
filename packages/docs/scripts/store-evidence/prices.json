@@ -229,6 +229,11 @@
     "note": "The desktop terminal is free under the MIT license.",
     "url": "https://github.com/ghostty-org/ghostty"
   },
+  "GIMP": {
+    "label": "Free",
+    "note": "GIMP is free and open source under the GPL. There is no subscription.",
+    "url": "https://github.com/GNOME/gimp/blob/master/desktop/org.gimp.GIMP.appdata.xml.in.in.in"
+  },
   "Gmail": {
     "label": "Free",
     "note": "Personal Gmail is free with a Google Account. Paid Google Workspace plans add business features.",

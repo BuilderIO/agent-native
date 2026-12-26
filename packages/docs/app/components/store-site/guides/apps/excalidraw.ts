@@ -66,7 +66,7 @@ export const excalidraw: AppGuide = {
           app: "Mermaid text source after editing the drawing",
           cells: [
             { status: "missing", text: "Source didn’t update" },
-            "We changed a label in a check with Excalidraw’s conversion library, and the original Mermaid text stayed the same.",
+            "Keep the Mermaid text up to date separately. When we edited a label after converting a diagram with Excalidraw’s library, the source text stayed the same.",
           ],
         },
       ],
@@ -258,7 +258,7 @@ export const excalidraw: AppGuide = {
     ],
     [
       "Does Excalidraw work offline?",
-      "**Excalidraw lists offline support for its web app.** We only checked that the drawing survived a reload while connected.",
+      "**Excalidraw lists offline support for its web app.** Our drawing survived a reload while we were online. We didn’t try reloading offline.",
       "Excalidraw’s features",
       "https://github.com/excalidraw/excalidraw",
     ],
