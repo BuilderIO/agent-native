@@ -232,7 +232,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   openslide: {
     alternative: "Pitch",
     overview:
-      "Open Slide is a free, open-source alternative to Pitch for building presentations as code. Write a slide as a React component or edit it on the canvas, then step through your deck in presentation mode.",
+      "Open Slide is a free, open-source presentation editor for new talks. Edit on the canvas here, or use the terminal edition to draft slides with a coding agent.",
     features: [
       "Write a slide as a React component",
       "Edit slides directly on the canvas",
