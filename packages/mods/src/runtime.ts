@@ -151,9 +151,10 @@ function boot() {
 }
 // Publish a populated directory. A contender cannot rename over a nonempty lease.
 function acquireLease(common: string) {
-  const commonReal = realpathSync(common);
+  const commonAbs = resolve(common);
+  const commonReal = realpathSync(commonAbs);
   check(
-    !lstatSync(common).isSymbolicLink() && commonReal === common,
+    !lstatSync(commonAbs).isSymbolicLink() && commonReal === commonAbs,
     "Refusing to acquire lease in redirected repository.",
     3,
   );
