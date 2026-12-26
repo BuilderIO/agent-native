@@ -1275,7 +1275,7 @@ function AppSections({
             {text?.review ? (
               <AppReview
                 text={{ ...text.review, intro: text.intro }}
-                slides={slides}
+                slides={gallery}
                 grades={
                   own && (
                     <PreviewGrades
