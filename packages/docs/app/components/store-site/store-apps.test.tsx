@@ -695,7 +695,7 @@ it("keeps Get on phones and links to Remap fonts only in Mods", () => {
   expect(links[0]?.closest("#mods")).toBeTruthy();
 });
 
-it("opens DBeaver’s gallery with query results and with its data credit", () => {
+it("shows DBeaver’s recording first and credits the query results when selected", () => {
   const app = storeApps.find((entry) => entry.id === "dbeaver");
   if (!app) throw new Error("Missing DBeaver");
   const { container } = render(
@@ -703,12 +703,21 @@ it("opens DBeaver’s gallery with query results and with its data credit", () =
       <AppDetail app={app} />
     </MemoryRouter>,
   );
+  // oracle-change: The ferry recording now precedes the credited query results.
   const previews = [
-    ...container.querySelectorAll("figure button[aria-pressed] img"),
-  ].map((image) => image.getAttribute("src"));
-  expect(previews[0]).toContain("/apps/dbeaver.webp?v=");
-  expect(previews).toHaveLength(3);
-  expect(new Set(previews).size).toBe(3);
+    ...container.querySelectorAll("figure button[aria-pressed]"),
+  ];
+  const sources = previews.map((button) =>
+    button.querySelector("img")?.getAttribute("src"),
+  );
+  expect(sources[0]).toContain("/apps/dbeaver-clip.webp?v=");
+  expect(sources[1]).toContain("/apps/dbeaver.webp?v=");
+  expect(sources).toHaveLength(4);
+  expect(new Set(sources).size).toBe(4);
+  const query = previews.at(1);
+  if (!query) throw new Error("Missing query results");
+  fireEvent.click(query);
+  expect(query.getAttribute("aria-pressed")).toBe("true");
   screen.getByRole("link", { name: "Postgres Professional" });
 });
 

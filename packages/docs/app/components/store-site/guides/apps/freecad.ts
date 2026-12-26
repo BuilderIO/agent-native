@@ -76,7 +76,7 @@ export const freecad: AppGuide = {
           app: "SOLIDWORKS part (.sldprt) in",
           cells: [
             { status: "missing", text: "Refused all 10 tried, opening only" },
-            "FreeCAD 26.3.0 on Linux refused all 10 published SOLIDWORKS parts we tried, valve included. We didn’t try a native SOLIDWORKS assembly.",
+            "In a rerun on Linux, FreeCAD 26.3.0 opened none of 10 verified SOLIDWORKS parts without plugins. It opened our STEP control file. We didn’t try a native SOLIDWORKS assembly.",
           ],
         },
         {
