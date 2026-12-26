@@ -218,10 +218,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "To draft slides with Claude Code or Codex, use the separate terminal edition. It needs Node.js and a terminal that stays open while you work.",
   ],
   pdfcraft: [
-    "PdfCraft is a free PDF editor for assembling documents to share. Saving puts a new copy in Downloads.",
-    "Combine files, rotate sideways pages and delete blanks. Keep signed originals because editing can invalidate a signature.",
+    "PdfCraft is a free PDF editor for combining files, rotating pages and removing blanks. Save puts a new copy in Downloads.",
+    "Keep signed originals because editing can invalidate a signature. Give the command-line tool a new filename or it will overwrite the original.",
     "Don’t rely on PdfCraft to redact sensitive information. Its Mac app can erase an entire photo and its command-line tool can leave hidden text in picture descriptions.",
-    "Give the command-line tool a new filename or it will overwrite the original.",
   ],
   univer: [
     "Univer Sheets is a free spreadsheet for lists and calculations on one Mac. It saves each edit automatically on that computer.",
@@ -235,8 +234,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   presenton: [
     "Presenton is a slide editor for people who want to start with an outline. You can write slides by hand or ask an AI model to draft them.",
-    "For a project update, review the outline first, then change the slide layouts and rewrite the text to put the next decision up front.",
-    "This local edition is in beta. To generate slides with AI, you’ll need to configure a model first.",
+    "For a project update, put the decision you need at the top of the outline. Then choose a layout for each slide and edit the text.",
+    "The version you install here is in beta. To generate slides with AI, you’ll need to configure a model first.",
   ],
   brave: [
     "Brave is a free browser built on the same engine as Chrome. Its Shields block third-party ads and trackers from the first page, and it installs extensions from the Chrome Web Store, including the full uBlock Origin in its own settings.",
