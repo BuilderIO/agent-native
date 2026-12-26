@@ -108,7 +108,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
+          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -125,7 +125,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
+          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
         status: "Can't test yet",
       },
     },
@@ -137,7 +137,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Umami against it.",
+          "Amplitude only works in a signed-in online account, so we haven’t timed Umami against it.",
         status: "Not tested",
       },
       "User feedback": {
@@ -434,7 +434,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Cursor is now Grok Build. We couldn’t open its terms page, so we don’t know whether we may publish speed tests.",
+          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
         status: "Not tested",
       },
     },
@@ -1871,7 +1871,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Cursor is now Grok Build. We couldn’t open its terms page, so we don’t know whether we may publish speed tests.",
+          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
         status: "Not tested",
       },
     },
@@ -2998,7 +2998,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
+          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -3015,7 +3015,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Amplitude’s terms rule out benchmark tests, so we haven’t timed Amplitude against PostHog.",
+          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
         status: "Can't test yet",
       },
     },
