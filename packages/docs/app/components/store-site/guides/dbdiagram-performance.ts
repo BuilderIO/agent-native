@@ -67,6 +67,7 @@ export const dbdiagramPerformance = {
   summary,
   method,
   limits,
-  scope: "Median times for three jobs, three rounds each · December 26, 2026",
+  scope:
+    "Median time until the page was ready to use again, three rounds each · December 26, 2026",
   evidence: "How we timed it, and every run",
 };
