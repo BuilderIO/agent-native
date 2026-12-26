@@ -4516,6 +4516,8 @@ const esES = {
       "Medimos cuánto tardaron Syncthing y Nextcloud en sincronizar dos carpetas locales en un mismo equipo Linux. Incluimos la espera hasta que cada aplicación detectó los cambios. No medimos la velocidad de la red ni probamos Dropbox o Google Drive.",
     databaseAppsTimed:
       "Nuestras notas de velocidad de drawDB y ChartDB comparan solo esas dos aplicaciones, con una única base de datos inventada de 2000 tablas. Ambas se ejecutaron en el navegador desde copias en un Mac. dbdiagram.io no formó parte de esa prueba.",
+    mailAppsTimed:
+      "Nuestras notas de velocidad de MailCraft y Thunderbird comparan solo esas dos aplicaciones, en Linux y con 100.000 mensajes inventados. Medimos la aplicación de escritorio de MailCraft, no la edición web que se instala desde aquí. Outlook no formó parte de esa prueba.",
     noteAppsTimed:
       "Nuestras notas de velocidad de AppFlowy y AFFiNE comparan solo esas dos aplicaciones, con documentos largos inventados en el mismo Mac. Notion no formó parte de esa prueba.",
   },

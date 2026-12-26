@@ -1,0 +1,19 @@
+app,task,round,ms
+MailCraft,"Open a folder of 100,000 messages",1,50
+MailCraft,"Open a folder of 100,000 messages",2,50
+MailCraft,"Open a folder of 100,000 messages",3,50
+MailCraft,"Sort 100,000 messages by sender",1,500
+MailCraft,"Sort 100,000 messages by sender",2,500
+MailCraft,"Sort 100,000 messages by sender",3,500
+MailCraft,Find one sender’s 250 messages,1,300
+MailCraft,Find one sender’s 250 messages,2,300
+MailCraft,Find one sender’s 250 messages,3,300
+Thunderbird,"Open a folder of 100,000 messages",1,2550
+Thunderbird,"Open a folder of 100,000 messages",2,2500
+Thunderbird,"Open a folder of 100,000 messages",3,2500
+Thunderbird,"Sort 100,000 messages by sender",1,2550
+Thunderbird,"Sort 100,000 messages by sender",2,2600
+Thunderbird,"Sort 100,000 messages by sender",3,2500
+Thunderbird,Find one sender’s 250 messages,1,2650
+Thunderbird,Find one sender’s 250 messages,2,2600
+Thunderbird,Find one sender’s 250 messages,3,2650

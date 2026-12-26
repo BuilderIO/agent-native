@@ -45,7 +45,7 @@ export const drawdb: AppGuide = {
   snag: "Check your table groups and sticky notes after an import. They didn’t come through in our DBML example.",
   comparison: "Features",
   tradeoff:
-    "**Who needs to edit the diagram with you?** According to dbdiagram.io, one Personal Pro subscriber can invite up to four free editors to a diagram, at $8 a month with annual billing. Two drawDB Team Pro editors cost $28 a month on an annual plan. If you keep your design alongside your code, dbdiagram.io also offers a VS Code extension.",
+    "**Two editors pay less with dbdiagram.io.** For $8 a month billed annually, one Personal Pro subscriber can invite up to four free editors to a diagram.\n\nTwo drawDB Team Pro editors cost $28 a month on an annual plan. If you keep your design alongside your code, dbdiagram.io also offers a VS Code extension.",
   performance: dbdiagramPerformance.summary,
   compatibility: {
     heading: "Can I take my design back to dbdiagram.io?",
@@ -136,7 +136,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**The diagram beside the DBML text lets you see where a new table fits without drawing it twice.** In the web editor, we typed a crew table and linked it to the flights table.",
+            "**Type a table once in DBML and it appears in the diagram.** In the web editor, we typed a crew table and linked it to the flights table.",
           ],
         },
         {
