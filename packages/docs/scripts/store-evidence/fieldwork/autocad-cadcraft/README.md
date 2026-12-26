@@ -1,5 +1,7 @@
 # AutoCAD and CADCraft speed test
 
+We’re checking this test again. Its times don’t count toward any grade for now.
+
 December 25, 2026. We timed AutoCAD 2027 (26.0.119.246, trial version) and CADCraft 0.21.0 on the same MacBook Pro (M5 Pro, 48 GB of memory, macOS 27.2). CADCraft ran in a test version of Chrome with an empty profile.
 
 The drawing is a 28.8 MB DXF file with 300,000 lines, circles, arcs and closed frames on six layers, made by our own script. This test covers that one heavy drawing.
@@ -20,7 +22,7 @@ Each app did every job three times and the middle time counts. [All 24 counted t
 
 For each job, we divide an app’s median by the fastest median plus a tenth of a second. If the result is below 1, we use 1. The score is 100 divided by the geometric mean of the four results. A job only counts if at least one app needed a second or more.
 
-Scores: CADCraft A (100) and AutoCAD D (32.24). The letters compare these two apps only. We haven’t timed LibreCAD or QCAD.
+Previously published scores (withdrawn): CADCraft A (100) and AutoCAD D (32.24). The letters compare these two apps only. We haven’t timed LibreCAD or QCAD.
 
 ## Not counted
 
@@ -34,7 +36,7 @@ We also saved the moved drawing as DXF. Both apps took well under a second, so t
 
 ## Details
 
-- A separate reader checked the pictures without seeing the times and confirmed where our timer stopped.
+- We’re rechecking how the pictures were assessed.
 - AutoCAD’s long wait when moving comes after you click the start point: about nine of its eleven seconds. Selecting everything took AutoCAD about half a second and CADCraft one second. We don’t know why the start point takes that long.
 - AutoCAD’s toolbar button for Move showed a hint box over the drawing in our first practice, so we used the menu. Opening that menu took under a thousandth of a second. AutoCAD’s grade is the same without it.
 - When you zoom out, AutoCAD glides to the new view, which takes most of its 1.2 seconds. CADCraft jumps there in one step. We left that setting as we found it. Even with no time counted for the glide, AutoCAD would still get a D.

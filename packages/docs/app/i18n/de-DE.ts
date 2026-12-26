@@ -4498,6 +4498,8 @@ const deDE = {
     reference: "Referenz-App",
     referenceNote:
       "Referenz-App (—): Diese App gibt das Dateiformat vor. Ihre 100 Punkte bei Kompatibilität zählen in „Gesamt“ mit. Sie sind aber kein Testergebnis und zählen nicht zum getesteten Anteil in Prozent.",
+    recheckAutoCAD:
+      "„Leistung“ zählt bei AutoCAD und CADCraft derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb ist die Bewertung von AutoCAD gestiegen und die von CADCraft gesunken.",
     borderline: "Grenzfall",
     borderlineNote:
       "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",
