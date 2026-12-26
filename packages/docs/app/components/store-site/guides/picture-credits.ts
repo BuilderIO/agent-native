@@ -594,8 +594,7 @@ credits.set("/store-preview/mods/squoosh-presets.mp4", {
     "Recorded in Squoosh (Apache-2.0) web edition running the Compression recipes mod on the Heceta Head Lighthouse photo (",
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011630340/",
-  suffix:
-    ", https://www.loc.gov/item/2011630340/). We captured it frame by frame, sped it up and added the pointer.",
+  suffix: "). We captured it frame by frame, sped it up and added the pointer.",
 });
 for (const clip of [
   "excalidraw-tidy-diagram-coast",

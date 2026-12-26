@@ -265,7 +265,7 @@ const siteClips: Record<string, ModClip> = {
     height: 800,
     alone: {
       poster: "/store-preview/mods/squoosh-presets-result.webp?v=23a468eca6",
-      alt: "Squoosh opens a lighthouse photo. The Web hero recipe saves it as AVIF at 221 kB, the Avatar recipe as WebP at 406 kB, then Web hero comes back and the start page returns.",
+      alt: "Squoosh opens a lighthouse photo. Web hero shows a 221 kB AVIF and Avatar shows a 406 kB WebP. The clip switches back to Web hero, then returns to the start page.",
     },
   },
   "super-productivity-focus3": {
