@@ -282,17 +282,123 @@ test("Interact controls stay inside the bottom toolbar at Damian's 1456×410 vie
     if (control.rect) expectInsideBar(snapshot, name);
   }
 
-  // At 410px tall the preview is limited by height. It takes the space the
-  // bottom toolbar used to reserve and ends one 24px gutter above the window's
-  // bottom edge, where it used to end 72px above it.
-  await expect
-    .poll(async () => {
-      const box = await page.locator(INTERACTIVE_FRAME).boundingBox();
-      return box ? 410 - (box.y + box.height) : null;
-    })
-    .toBeLessThan(48);
+  const previewDockGap = async () => {
+    const [frame, dock] = await Promise.all([
+      page.locator(INTERACTIVE_FRAME).boundingBox(),
+      page.locator("[data-design-bottom-toolbar-dock]").boundingBox(),
+    ]);
+    return frame && dock ? dock.y - (frame.y + frame.height) : null;
+  };
+  await expect.poll(previewDockGap).toBeGreaterThanOrEqual(0);
+  await expect.poll(previewDockGap).toBeLessThan(48);
 
   await cdpScreenshot(page, testInfo.outputPath("damian-interact.png"));
+});
+
+test("Interact keeps tall authored content reachable by scrolling the preview", async ({
+  app,
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  const cueText = "PAUSE / MOVE OVER THE POSTER TO RAISE THE TERRAIN";
+  const tallFixture = FIXTURE_HTML.replace(
+    "</main>",
+    `<p data-testid="interact-terrain-cue" style="margin:900px 0 0">${cueText}</p></main>`,
+  );
+  await app.open(await app.seed(tallFixture));
+  await enterInteractOnceSettled(page);
+
+  const cue = page
+    .locator(INTERACTIVE_FRAME)
+    .contentFrame()
+    .getByTestId("interact-terrain-cue");
+  const cueFitsPreview = () =>
+    cue.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      return (
+        rect.top >= 0 && rect.bottom <= document.documentElement.clientHeight
+      );
+    });
+
+  await expect(cue).toBeVisible();
+  await expect.poll(cueFitsPreview).toBe(false);
+  await page.locator(INTERACTIVE_FRAME).hover();
+  await page.mouse.wheel(0, 1200);
+  await expect.poll(cueFitsPreview).toBe(true);
+});
+
+test("Interact keeps the fitted preview reachable with Ask Agent open", async ({
+  app,
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await app.open(await app.seed(FIXTURE_HTML));
+  await page.waitForURL(/editorView=overview/);
+  const screenId = await page
+    .locator("[data-screen-shell]")
+    .getAttribute("data-frame-id");
+  if (!screenId) throw new Error("Interact screen is missing");
+  const interactUrl = new URL(page.url());
+  interactUrl.searchParams.set("editorView", "single");
+  interactUrl.searchParams.set("screen", screenId);
+  interactUrl.searchParams.set("mode", "interact");
+  await page.goto(interactUrl.toString());
+  await expect(
+    page.locator("iframe[data-design-preview-iframe]"),
+  ).toBeVisible();
+
+  await page.evaluate(() => {
+    window.dispatchEvent(
+      new CustomEvent("design:ask-agent-open", { detail: { mode: "ask" } }),
+    );
+  });
+  await expect(page.locator("[data-design-ask-agent-bar]")).toBeVisible();
+
+  const scrollState = () =>
+    page.evaluate(() => {
+      const frame = document.querySelector<HTMLElement>(
+        "iframe[data-design-preview-iframe]",
+      );
+      const canvas = document.querySelector<HTMLElement>(
+        '[data-hotkeys-scope="canvas"]',
+      );
+      const dock = document.querySelector<HTMLElement>(
+        "[data-design-bottom-toolbar-dock]",
+      );
+      if (!frame || !canvas || !dock) return null;
+      const overflowY = getComputedStyle(canvas).overflowY;
+      return {
+        frameBottom: frame.getBoundingClientRect().bottom,
+        canvasRect: canvas.getBoundingClientRect().toJSON(),
+        canvasScrollTop: canvas.scrollTop,
+        canvasCanScroll:
+          (overflowY === "auto" || overflowY === "scroll") &&
+          canvas.scrollHeight > canvas.clientHeight,
+        dockTop: dock.getBoundingClientRect().top,
+      };
+    });
+
+  await expect
+    .poll(async () => (await scrollState())?.canvasCanScroll ?? false)
+    .toBe(true);
+  const clipped = await scrollState();
+  if (!clipped) throw new Error("Interact preview or dock is missing");
+  expect(clipped.frameBottom).toBeGreaterThan(clipped.dockTop + 1);
+
+  await page.mouse.move(
+    clipped.canvasRect.x + 2,
+    clipped.canvasRect.y + clipped.canvasRect.height / 2,
+  );
+  await page.mouse.wheel(0, 1200);
+  await expect
+    .poll(async () => {
+      const state = await scrollState();
+      return state
+        ? state.canvasScrollTop > clipped.canvasScrollTop &&
+            state.frameBottom <= state.dockTop + 1
+        : false;
+    })
+    .toBe(true);
 });
 
 test("the Interact page starts below the right column head", async ({
