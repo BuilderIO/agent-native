@@ -15,6 +15,7 @@ vi.mock("../localization/core-messages.js", async (importOriginal) => {
   };
 });
 
+import { LOCALE_STORAGE_KEY } from "../localization/shared.js";
 import {
   AgentNativeI18nProvider,
   type AgentNativeI18nCatalog,
@@ -131,4 +132,50 @@ describe("AgentNativeI18nProvider locale loading", () => {
     });
     await vi.waitFor(() => expect(container.textContent).toBe("de-DE:Hallo"));
   });
+
+  it.each([
+    { initialLocale: "es-ES" as const, expected: "es-ES:Hola" },
+    { initialLocale: undefined, expected: "de-DE:Hallo" },
+  ])(
+    "after another tab stores German, shows $expected for initialLocale $initialLocale",
+    async ({ initialLocale, expected }) => {
+      vi.spyOn(window.navigator, "languages", "get").mockReturnValue(["en-US"]);
+      vi.spyOn(window.navigator, "language", "get").mockReturnValue("en-US");
+      loadCoreMessagesForLocaleMock.mockResolvedValue({});
+      const catalog: AgentNativeI18nCatalog = {
+        sourceLocale: "en-US",
+        messages: { greeting: "Hello" },
+        supportedLocales: ["en-US", "es-ES", "de-DE"],
+        loadMessages: async (locale) => ({
+          greeting: locale === "de-DE" ? "Hallo" : "Hola",
+        }),
+      };
+      await act(async () => {
+        root.render(
+          <AgentNativeI18nProvider
+            catalog={catalog}
+            initialLocale={initialLocale}
+            persistPreference={false}
+          >
+            <LocaleProbe />
+          </AgentNativeI18nProvider>,
+        );
+      });
+      await vi.waitFor(() =>
+        expect(container.textContent).toBe(
+          initialLocale ? "es-ES:Hola" : "en-US:Hello",
+        ),
+      );
+      await act(async () => {
+        window.dispatchEvent(
+          new StorageEvent("storage", {
+            key: LOCALE_STORAGE_KEY,
+            newValue: "de-DE",
+          }),
+        );
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      });
+      expect(container.textContent).toBe(expected);
+    },
+  );
 });

@@ -675,8 +675,11 @@ function I18nRuntime({
     };
   }, [persistPreference, sessionAuthenticated, supportedLocales]);
 
+  // A page that sets its own language and saves no preference keeps it, even
+  // when another tab stores a different one.
+  const followsOtherTabs = persistPreference || !initialLocale;
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !followsOtherTabs) return;
     const onStorage = (event: StorageEvent) => {
       if (event.key !== LOCALE_STORAGE_KEY || event.newValue == null) return;
       setPreferenceState(
@@ -686,7 +689,7 @@ function I18nRuntime({
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, [supportedLocales]);
+  }, [followsOtherTabs, supportedLocales]);
 
   useEffect(() => {
     if (!persistPreference || !sessionAuthenticated) return;
