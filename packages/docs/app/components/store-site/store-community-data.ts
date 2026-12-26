@@ -158,11 +158,13 @@ export function currentReports<T extends Reports>(
     return {
       ...item,
       ...rest,
-      sources: sources.map((source): Source => ({
-        ...source,
-        counts: triple(source.counts, name),
-        ...("finalCheck" in rest && { finalCheck: rest.finalCheck === true }),
-      })),
+      sources: sources.map(
+        (source): Source => ({
+          ...source,
+          counts: triple(source.counts, name),
+          ...("finalCheck" in rest && { finalCheck: rest.finalCheck === true }),
+        }),
+      ),
       searched: true,
       href: undefined,
     };

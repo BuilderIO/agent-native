@@ -1060,8 +1060,7 @@ export const gradeReasons: Partial<
   "alternatives/indesign": {
     DesignCraft: {
       Compatibility: {
-        sentence:
-          "16 layouts had clear results.",
+        sentence: "16 layouts had clear results.",
         status: "Not graded",
       },
     },
@@ -1603,8 +1602,7 @@ export const gradeReasons: Partial<
   "alternatives/pitch": {
     DeckCraft: {
       Compatibility: {
-        sentence:
-          "19 files had clear results.",
+        sentence: "19 files had clear results.",
         status: "Not graded",
       },
       "User feedback": {
@@ -1666,8 +1664,7 @@ export const gradeReasons: Partial<
   "alternatives/powerpoint": {
     DeckCraft: {
       Compatibility: {
-        sentence:
-          "19 files had clear results.",
+        sentence: "19 files had clear results.",
         status: "Not graded",
       },
       Performance: {
@@ -2483,8 +2480,7 @@ export const gradeReasons: Partial<
   "reviews/deckcraft": {
     DeckCraft: {
       Compatibility: {
-        sentence:
-          "19 files had clear results.",
+        sentence: "19 files had clear results.",
         status: "Not graded",
       },
       Performance: {
@@ -2514,8 +2510,7 @@ export const gradeReasons: Partial<
   "reviews/designcraft": {
     DesignCraft: {
       Compatibility: {
-        sentence:
-          "16 layouts had clear results.",
+        sentence: "16 layouts had clear results.",
         status: "Not graded",
       },
     },

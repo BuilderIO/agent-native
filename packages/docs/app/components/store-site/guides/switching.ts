@@ -34,7 +34,10 @@ const evidence =
 const templates = (app: string): FileCell | undefined => {
   const result = fileGrade("photoshop", app);
   return result?.total
-    ? { status: "partial", text: `${result.passed} of ${result.total} looked right` }
+    ? {
+        status: "partial",
+        text: `${result.passed} of ${result.total} looked right`,
+      }
     : undefined;
 };
 
