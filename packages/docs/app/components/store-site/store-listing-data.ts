@@ -612,7 +612,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   openpencil: {
     alternative: "Figma",
     overview:
-      "OpenPencil is a free, open-source alternative to Figma for opening a Figma file, pulling a component apart and trying a different layout. It gives you frames, reusable components and design tokens on a local canvas.",
+      "OpenPencil is a free, open-source editor for quick changes to a local Figma file. You can try layouts with reusable components and design tokens, but you’ll need Figma for shared team libraries.",
     features: [
       "Open a Figma file on a local canvas",
       "Build with frames and reusable components",

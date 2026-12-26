@@ -7,7 +7,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   openpencil: [
     "OpenPencil is a design editor that opens Figma files on your computer. You can explore a new direction in a local copy while your team keeps working in the original.",
     "Try a longer label on a button and use auto layout to let the button grow with the text. You can give the same button several states and share colors and spacing across the design.",
-    "Get installs the web edition. Check pictures and text in Figma before handing the file back, since they can look different or go missing. If your team relies on Figma’s cloud libraries, keep the shared file in Figma.",
+    "Get installs the web app. Check the design back in Figma for missing pictures or shifted text, and keep shared library work in Figma.",
   ],
   photocraft: [
     "PhotoCraft is a free, open-source photo editor for retouching portraits, combining photos and designing graphics. Its layers keep photos, text and artwork separate, so you can change one part of a composition without rebuilding the rest.",
