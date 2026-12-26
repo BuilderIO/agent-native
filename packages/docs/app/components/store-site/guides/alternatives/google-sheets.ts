@@ -249,7 +249,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     },
     libreoffice: {
       intro:
-        "**LibreOffice Calc is a free spreadsheet app that opens Excel files on your computer.** We haven’t tested an Excel file exported from Google Sheets in Calc, so check your totals before you switch.",
+        "**LibreOffice Calc is a free spreadsheet app that opens Excel files on your computer.** Calc’s file and speed grades come from our Excel tests. We haven’t tried a Google Sheets download in Calc, so check your totals before you switch.",
       slides: [
         {
           src: "/store-preview/guides/excel/dash-libreoffice.webp",
@@ -328,7 +328,6 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       icon: "libreoffice.png",
       href: "https://www.libreoffice.org/discover/calc/",
       action: "Visit LibreOffice Calc",
-      ungraded: true,
     },
   ],
   compatibility: {
@@ -356,14 +355,14 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         {
           app: "LibreOffice Calc",
           cells: [
-            { status: "partial", text: "Opens Excel downloads" },
+            { status: "partial", text: "Excel files tested separately" },
             { status: "partial", text: "Shared file, saved changes" },
             "In Google Sheets, download your spreadsheet as a Microsoft Excel file, then open the .xlsx file in Calc. Sharing, version history and Apps Script stay with the Google original, so check the totals and a saved copy.",
           ],
         },
       ],
       caption:
-        "GridCraft’s command-line tool opened 8 of 10 published Excel workbooks correctly. We checked opening only. We tested the Google Sheets formulas separately in small workbooks we made. Get installs the web edition.",
+        "GridCraft’s command-line tool opened 8 of 10 published Excel workbooks correctly. We checked opening only. Get installs the web edition. In a separate test, 7 of 20 Excel workbooks looked right in Calc and back in Excel with our edit intact. Neither file grade measures a Google Sheets download.",
     },
     body: "**Moving suits a sheet that’s finished or only yours.** A live team sheet loses its sharing, version history and Apps Script macros, because the Excel download is only a copy.",
     evidence: {

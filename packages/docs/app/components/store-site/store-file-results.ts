@@ -54,7 +54,9 @@ export function fileGrade(
   app: string,
   tests: FileResults = fileGrades,
 ) {
-  const test = tests[slug];
+  // Calc used the Excel round trip, not the opening-only test on the Sheets page.
+  const calcFromExcel = slug === "google-sheets" && app === "LibreOffice Calc";
+  const test = tests[calcFromExcel ? "excel" : slug];
   const passed = test?.passed[app];
   const count = test?.counts?.[app];
   // Without a total there is no grade, only the note.
@@ -68,7 +70,9 @@ export function fileGrade(
         label: test.label,
         // The set’s note says which files we tried. With no way to open them, we tried none.
         note: test.instead?.[app] ? undefined : test.note,
-        detail: test.notes?.[app],
+        detail: calcFromExcel
+          ? "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc."
+          : test.notes?.[app],
         instead: test.instead?.[app],
       }
     : undefined;
