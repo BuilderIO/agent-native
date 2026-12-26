@@ -1349,7 +1349,8 @@ it.each([
         assert(row, path + id);
         const note = "performanceNote" in row ? row.performanceNote : undefined;
         const translated =
-          note && page.translatedSpeedNotes.some((text) => text.includes(note));
+          typeof note === "string" &&
+          page.translatedSpeedNotes.some((text) => text.includes(note));
         expect(row.performance === null || Boolean(translated)).toBe(true);
         expect(html).not.toContain("FilmCraft got its speed letter");
       }

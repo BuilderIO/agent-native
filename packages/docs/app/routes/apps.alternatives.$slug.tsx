@@ -147,7 +147,7 @@ export async function loader({
         translatedNotes.add(name + ": " + note);
         return localizedSpeed(row, false, note);
       }
-      if (trial?.translatedNotes?.length) {
+      if (trial.translatedNotes?.length) {
         const { performanceNote: _note, ...score } = row;
         return score;
       }
