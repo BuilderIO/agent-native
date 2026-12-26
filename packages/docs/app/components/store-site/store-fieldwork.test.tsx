@@ -688,7 +688,6 @@ it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut 
     );
     expect(row?.performance).toBe(source.performance);
     expect(row?.performanceNote).toContain(startScreens);
-    // Once, not again from the CapCut test’s own note.
     expect(row?.performanceNote?.split(macApp)).toHaveLength(2);
   }
   const review = reviews.find((item) => item.id === "filmcraft");
