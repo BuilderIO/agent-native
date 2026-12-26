@@ -6,7 +6,7 @@ export const finder: GuideData = {
   slug: "finder",
   trial: finderTrial,
   gridIntro:
-    "All three cover everyday work.\n\n**RustyFiles is better for handling a lot of files at once. muCommander is better for moving files between two folders and connecting to a server. Finder is better connected to iCloud and the rest of your Mac.**",
+    "All three cover everyday work.\n\n**RustyFiles is better for handling a lot of files at once.** muCommander is **better for moving files between two folders and connecting to a server**. Finder is **better connected to iCloud and the rest of your Mac**.",
   grid: {
     apps: ["Finder", "RustyFiles", "muCommander"],
     rows: [
