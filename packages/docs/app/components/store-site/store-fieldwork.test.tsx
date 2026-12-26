@@ -423,12 +423,34 @@ it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
   expect(summary).toContain("We didn’t time dbdiagram.io.");
 });
 
+// oracle-change: MailCraft and Thunderbird have been timed. Outlook wasn’t in that test, so it stays untimed.
+it("grades MailCraft and Thunderbird from one mailbox, and not Outlook", () => {
+  const guide = alternatives.find((page) => page.slug === "outlook");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const row = (id: string) => rows.find((item) => item.id === id);
+  expect(row("mailcraft")?.performance).toBe(100);
+  expect(row("mailcraft")?.performanceNote).toContain(
+    "not the web edition that Get installs",
+  );
+  const thunderbird = rows.find((item) => item.app === "Thunderbird");
+  expect(thunderbird?.performance).toBeCloseTo(12.87, 2);
+});
+
 // oracle-change: The Typora guide has its own page now, without the ungraded StackEdit timings.
-it("leaves speed ungraded on the Typora guide", () => {
+it("grades MarkText and Zettlr on the Typora guide, leaving Typora ungraded", () => {
   const data = storeFieldwork("en-US", "typora");
   assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null, null]);
+  assert.isDefined(data.trial);
+  const ratios = speedRatios(data.grid.apps, data.trial);
+  const byApp = Object.fromEntries(
+    data.grid.apps.map((app, i) => [app, ratios.at(i) ?? null]),
+  );
+  expect(byApp.Typora).toBeNull();
+  expect(byApp.MarkText).toBeGreaterThan(1);
+  expect(byApp.Zettlr).toBeGreaterThan(1);
+  expect(storeFieldwork("fr-FR", "typora")).toBeUndefined();
 });
 
 // oracle-change: The paired query study has only two tasks, so it earns no grade. CSV export remains a separate diagnostic.

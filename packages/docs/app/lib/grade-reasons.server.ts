@@ -612,11 +612,6 @@ export const gradeReasons: Partial<
       },
     },
     Thunderbird: {
-      Performance: {
-        sentence:
-          "We haven’t timed Thunderbird, because we have no test mailbox with the same mail in all the apps.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Thunderbird.",
@@ -1141,11 +1136,6 @@ export const gradeReasons: Partial<
           "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about the MailCraft email app, so we haven’t graded user feedback.",
@@ -1160,16 +1150,11 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test.",
+          "We haven’t timed Outlook. Our mail test used made-up messages with no account.",
         status: "Not tested",
       },
     },
     Thunderbird: {
-      Performance: {
-        sentence:
-          "We haven’t timed Thunderbird against Outlook, because we have no test mailbox with the same mail in both apps.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Thunderbird.",
@@ -1422,11 +1407,6 @@ export const gradeReasons: Partial<
       },
     },
     Thunderbird: {
-      Performance: {
-        sentence:
-          "We haven’t timed Thunderbird against Superhuman, which needs a paid plan.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Thunderbird.",
@@ -1546,30 +1526,16 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/typora": {
-    MarkText: {
-      Performance: {
-        sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
-        status: "Not tested",
-      },
-    },
     Typora: {
       Performance: {
         sentence:
-          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
+          "We haven’t timed Typora for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
         status: "Not tested",
       },
       Development: {
         sentence:
           "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
         status: "No public record",
-      },
-    },
-    Zettlr: {
-      Performance: {
-        sentence:
-          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
-        status: "Not tested",
       },
     },
   },
@@ -2271,11 +2237,6 @@ export const gradeReasons: Partial<
           "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about the MailCraft email app, so we haven’t graded user feedback.",
@@ -2290,23 +2251,16 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test.",
+          "We haven’t timed Outlook. Our mail test used made-up messages with no account.",
         status: "Not tested",
       },
     },
   },
   "reviews/marktext": {
-    MarkText: {
-      Performance: {
-        sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
-        status: "Not tested",
-      },
-    },
     Typora: {
       Performance: {
         sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
+          "We haven’t timed Typora for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
         status: "Not tested",
       },
       Development: {
@@ -2955,20 +2909,13 @@ export const gradeReasons: Partial<
     Typora: {
       Performance: {
         sentence:
-          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
+          "We haven’t timed Typora for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
         status: "Not tested",
       },
       Development: {
         sentence:
           "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
         status: "No public record",
-      },
-    },
-    Zettlr: {
-      Performance: {
-        sentence:
-          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
-        status: "Not tested",
       },
     },
   },

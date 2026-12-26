@@ -331,11 +331,15 @@ export function Prices({
   return (
     <section id="prices" className={"grid gap-5 " + section}>
       <h2 className={heading}>{t("prices.heading")}</h2>
-      {english && plans && (
-        <p className="m-0 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
-          <Highlights text={plans} />
-        </p>
-      )}
+      {english &&
+        plans?.split("\n\n").map((paragraph) => (
+          <p
+            key={paragraph}
+            className="m-0 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]"
+          >
+            <Highlights text={paragraph} />
+          </p>
+        ))}
       <dl className="m-0 w-full divide-y divide-[var(--b-border-subtle)] rounded-xl border border-[var(--b-border-subtle)]">
         {names.map((name) => {
           const price = editorPrice(name);
