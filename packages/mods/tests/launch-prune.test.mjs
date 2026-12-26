@@ -6,18 +6,20 @@ import {
   mkdirSync,
   mkdtempSync,
   realpathSync,
-  symlinkSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
+import { hostname, tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
-import { pruneUnusedLaunchCopies } from "../src/apps.ts";
+import { prepareLaunchWorktree, pruneUnusedLaunchCopies } from "../src/apps.ts";
 import { rootOf } from "../src/runtime.ts";
 
 const cli = join(import.meta.dirname, "..", "src", "cli.ts");
+const posixProcessInspection =
+  process.platform === "darwin" || process.platform === "linux";
 const gitEnv = {
   GIT_AUTHOR_NAME: "Test",
   GIT_AUTHOR_EMAIL: "test@example.com",
@@ -106,43 +108,42 @@ function setupFixture(t) {
     return JSON.parse(res.stdout);
   }
 
-  function createLaunchCopy(commit, extraFile = "target/release/app-bin") {
-    const { common } = rootOf(repo);
-    const launchDir = join(common, "agent-native", "launch", commit);
-    mkdirSync(join(common, "agent-native", "launch"), { recursive: true });
-    git(repo, "worktree", "add", "--detach", launchDir, commit);
-    const artifact = join(launchDir, extraFile);
+  function createLauncherCopy(commit, extraFile = "target/release/app-bin") {
+    const prepared = prepareLaunchWorktree(repo, commit);
+    prepared.release();
+    const artifact = join(prepared.cwd, extraFile);
     mkdirSync(join(artifact, ".."), { recursive: true });
     writeFileSync(artifact, "compiled-binary-payload\n");
-    return launchDir;
+    return prepared.cwd;
   }
 
-  return { root, home, repo, base, env, makeMod, call, createLaunchCopy };
+  return { root, home, repo, base, env, makeMod, call, createLauncherCopy };
 }
 
-test("removing the last mod prunes unused compiled launch copies and states app stays installed", (t) => {
-  const { repo, makeMod, call, createLaunchCopy } = setupFixture(t);
+test("removing the last mod prunes launcher-owned unused launch copies and states app stays installed", (t) => {
+  if (!posixProcessInspection) {
+    return t.skip("Live process inspection requires macOS or Linux");
+  }
+  const { repo, makeMod, call, createLauncherCopy } = setupFixture(t);
   const modDir = makeMod("first");
   const added = call(["add", modDir, "--repo", repo]);
-  const launchDir = createLaunchCopy(added.commit);
+  const launchDir = createLauncherCopy(added.commit);
   const { common } = rootOf(repo);
-  const vscodeMarker = join(
+  const receiptFile = join(
     common,
     "agent-native",
-    "vscode",
-    "built",
-    added.commit,
+    "launch-owners",
+    added.commit + ".json",
   );
-  mkdirSync(join(vscodeMarker, ".."), { recursive: true });
-  writeFileSync(vscodeMarker, "true\n");
   assert.equal(existsSync(launchDir), true);
+  assert.equal(existsSync(receiptFile), true);
 
   const removed = call(["remove", "first", "--repo", repo]);
   assert.deepEqual(removed.mods, []);
   assert.match(removed.next, /app itself stays installed/i);
   assert.equal(existsSync(repo), true);
   assert.equal(existsSync(launchDir), false);
-  assert.equal(existsSync(vscodeMarker), false);
+  assert.equal(existsSync(receiptFile), false);
   assert.equal(
     git(repo, "worktree", "list", "--porcelain").includes(added.commit),
     false,
@@ -150,13 +151,13 @@ test("removing the last mod prunes unused compiled launch copies and states app 
 });
 
 test("removing a non-last mod keeps existing launch copies intact", (t) => {
-  const { repo, makeMod, call, createLaunchCopy } = setupFixture(t);
+  const { repo, makeMod, call, createLauncherCopy } = setupFixture(t);
   const firstMod = makeMod("first", "item.txt", "first\n");
   const secondMod = makeMod("second", "other.txt", "second\n");
   const one = call(["add", firstMod, "--repo", repo]);
-  const launchOne = createLaunchCopy(one.commit);
+  const launchOne = createLauncherCopy(one.commit);
   const two = call(["add", secondMod, "--repo", repo]);
-  const launchTwo = createLaunchCopy(two.commit);
+  const launchTwo = createLauncherCopy(two.commit);
 
   const removed = call(["remove", "second", "--repo", repo]);
   assert.equal(removed.mods.length, 1);
@@ -165,16 +166,16 @@ test("removing a non-last mod keeps existing launch copies intact", (t) => {
 });
 
 test("removing the last mod preserves a launch copy used by a running app (argv and cwd)", async (t) => {
-  if (process.platform !== "darwin" && process.platform !== "linux") {
+  if (!posixProcessInspection) {
     return t.skip("Running-process inspection requires macOS or Linux");
   }
-  const { repo, makeMod, call, createLaunchCopy } = setupFixture(t);
+  const { repo, makeMod, call, createLauncherCopy } = setupFixture(t);
   const firstMod = makeMod("first", "item.txt", "first\n");
   const secondMod = makeMod("second", "other.txt", "second\n");
   const one = call(["add", firstMod, "--repo", repo]);
-  const unusedLaunch = createLaunchCopy(one.commit);
+  const unusedLaunch = createLauncherCopy(one.commit);
   const two = call(["add", secondMod, "--repo", repo]);
-  const runningLaunch = createLaunchCopy(two.commit);
+  const runningLaunch = createLauncherCopy(two.commit);
 
   // Case A: running process references a binary path inside the launch copy.
   const procByArgv = spawn(
@@ -186,12 +187,12 @@ test("removing the last mod preserves a launch copy used by a running app (argv 
     ],
     { stdio: ["ignore", "pipe", "ignore"] },
   );
-  await once(procByArgv.stdout, "data");
   t.after(() => {
     try {
       procByArgv.kill("SIGKILL");
     } catch {}
   });
+  await once(procByArgv.stdout, "data");
 
   const removed = call(["remove", "first", "second", "--repo", repo]);
   assert.deepEqual(removed.mods, []);
@@ -210,12 +211,13 @@ test("removing the last mod preserves a launch copy used by a running app (argv 
       stdio: ["ignore", "pipe", "ignore"],
     },
   );
-  await once(procByCwd.stdout, "data");
   t.after(() => {
     try {
       procByCwd.kill("SIGKILL");
     } catch {}
   });
+  await once(procByCwd.stdout, "data");
+
   const whileCwdRunning = pruneUnusedLaunchCopies(repo, {
     keepCommit: removed.commit,
   });
@@ -225,79 +227,74 @@ test("removing the last mod preserves a launch copy used by a running app (argv 
   procByCwd.kill("SIGKILL");
 });
 
-test("pruneUnusedLaunchCopies fails closed when process inspection fails and protects zed built copies", (t) => {
-  const { repo, makeMod, call, createLaunchCopy } = setupFixture(t);
+test("pruneUnusedLaunchCopies fails closed on process-check failure and protects active launches", (t) => {
+  const { repo, makeMod, call, createLauncherCopy } = setupFixture(t);
   const modDir = makeMod("first");
   const added = call(["add", modDir, "--repo", repo]);
-  const launchDir = createLaunchCopy(added.commit);
-  const { common } = rootOf(repo);
-  const zedDir = join(common, "agent-native", "zed", "built", added.commit);
-  mkdirSync(join(zedDir, "My Editor.app", "Contents", "MacOS"), {
-    recursive: true,
-  });
-  writeFileSync(
-    join(zedDir, "My Editor.app", "Contents", "MacOS", "my-editor"),
-    "bin\n",
-  );
-  writeFileSync(
-    join(zedDir, "My Editor.app", "Contents", "Info.plist"),
-    "<plist><string>com.agentnative.myeditor</string></plist>\n",
-  );
+  const prepared = prepareLaunchWorktree(repo, added.commit);
+  t.after(() => prepared.release());
+  const launchDir = prepared.cwd;
 
-  // Simulate another commit so added.commit is unreferenced.
+  // Active launch handle is still open: remove must keep launchDir.
   const removed = call(["remove", "first", "--repo", repo]);
-  assert.equal(existsSync(launchDir), false);
-  assert.equal(existsSync(zedDir), false);
+  assert.deepEqual(removed.mods, []);
+  assert.equal(existsSync(launchDir), true);
 
-  // Recreate launch + zed copy to verify fail-closed and running-Zed protection.
-  const recreated = createLaunchCopy(added.commit);
-  mkdirSync(join(zedDir, "My Editor.app", "Contents", "MacOS"), {
-    recursive: true,
-  });
-  writeFileSync(
-    join(zedDir, "My Editor.app", "Contents", "Info.plist"),
-    "<plist><string>com.agentnative.myeditor</string></plist>\n",
-  );
-
+  // Release active launch, but fail process inspection: must still fail closed.
+  prepared.release();
   const failClosed = pruneUnusedLaunchCopies(repo, {
     keepCommit: removed.commit,
     runningProcesses: () => undefined,
   });
   assert.deepEqual(failClosed.pruned, []);
-  assert.equal(existsSync(recreated), true);
-  assert.equal(existsSync(zedDir), true);
+  assert.equal(existsSync(launchDir), true);
 
-  const zedRunning = pruneUnusedLaunchCopies(repo, {
-    keepCommit: removed.commit,
-    runningProcesses: () => ({
-      commands: [
-        join(zedDir, "My Editor.app", "Contents", "MacOS", "my-editor") +
-          " --user-data-dir /tmp/data",
-      ],
-      cwds: [],
+  // Unverifiable active-launch marker from another host also preserves the copy.
+  const { common } = rootOf(repo);
+  const foreignActive = join(
+    common,
+    "agent-native",
+    "launch-active",
+    "foreign.json",
+  );
+  writeFileSync(
+    foreignActive,
+    JSON.stringify({
+      schemaVersion: 1,
+      commit: added.commit,
+      pid: 999999,
+      host: hostname() + "-other",
+      boot: "other-boot",
     }),
+  );
+  const activeKept = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => ({ commands: [], cwds: [] }),
   });
-  assert.deepEqual(zedRunning.pruned, []);
-  assert.equal(existsSync(recreated), true);
-  assert.equal(existsSync(zedDir), true);
+  assert.deepEqual(activeKept.pruned, []);
+  assert.equal(existsSync(launchDir), true);
 
+  rmSync(foreignActive);
   const clean = pruneUnusedLaunchCopies(repo, {
     keepCommit: removed.commit,
     runningProcesses: () => ({ commands: [], cwds: [] }),
   });
   assert.deepEqual(clean.pruned, [added.commit]);
-  assert.equal(existsSync(recreated), false);
-  assert.equal(existsSync(zedDir), false);
+  assert.equal(existsSync(launchDir), false);
+
+  // Also ensure a fresh createLauncherCopy still works cleanly after prune.
+  const recreated = createLauncherCopy(added.commit);
+  assert.equal(existsSync(recreated), true);
 });
 
-test("removing the last mod preserves a launch copy pointed to by another install", (t) => {
-  const { root, repo, makeMod, call, createLaunchCopy } = setupFixture(t);
+test("removing the last mod preserves launch copies pointed to by another worktree, branch ref, or Desktop install", (t) => {
+  const { root, home, repo, makeMod, call, createLauncherCopy } =
+    setupFixture(t);
   const modDir = makeMod("first");
   const added = call(["add", modDir, "--repo", repo]);
-  const launchDir = createLaunchCopy(added.commit);
+  const launchDir = createLauncherCopy(added.commit);
 
-  // Create a second install (linked worktree sharing the same common dir)
-  // that points directly at the modded commit.
+  // 1. Linked worktree pointing to the modded commit protects launchDir.
   const secondInstall = join(root, "second-install");
   git(repo, "worktree", "add", "--detach", secondInstall, added.commit);
 
@@ -306,8 +303,7 @@ test("removing the last mod preserves a launch copy pointed to by another instal
   assert.match(removed.next, /app itself stays installed/i);
   assert.equal(existsSync(launchDir), true);
 
-  // Also verify another branch's mod ref protects the launch copy even after
-  // the second worktree moves off that commit.
+  // 2. Another branch's mod ref protects launchDir after secondInstall is removed.
   const otherRef = "refs/heads/agent-native/mods/0123456789abcdef";
   git(repo, "update-ref", otherRef, added.commit);
   git(repo, "worktree", "remove", "--force", secondInstall);
@@ -318,19 +314,45 @@ test("removing the last mod preserves a launch copy pointed to by another instal
   });
   assert.deepEqual(protectedByRef.pruned, []);
   assert.equal(existsSync(launchDir), true);
-
-  // Once no other install or mod ref points to it, pruning deletes it.
   git(repo, "update-ref", "-d", otherRef);
+
+  // 3. A Desktop-registered git worktree under .agent-native-desktop protects its commit.
+  const desktopBase = join(
+    home,
+    ".agent-native-desktop",
+    "userdata",
+    "launcher-packages",
+    "fixture",
+  );
+  mkdirSync(desktopBase, { recursive: true });
+  const desktopCheckout = join(desktopBase, "checkout");
+  git(repo, "worktree", "add", "--detach", desktopCheckout, added.commit);
+  writeFileSync(
+    join(desktopBase, "installed.json"),
+    JSON.stringify({ id: "fixture", name: "Fixture", root: desktopCheckout }),
+  );
+
+  // Re-add and remove via CLI with T3CODE_HOME pointing at this Desktop home.
+  const readded = call(["add", modDir, "--repo", repo]);
+  assert.equal(existsSync(launchDir), true);
+  const removedWithDesktop = call(["remove", "first", "--repo", repo]);
+  assert.deepEqual(removedWithDesktop.mods, []);
+  assert.equal(existsSync(launchDir), true);
+
+  // Cleanup Desktop worktree and verify prune now removes launchDir.
+  git(repo, "worktree", "remove", "--force", desktopCheckout);
+  rmSync(desktopBase, { recursive: true, force: true });
   const prunedNow = pruneUnusedLaunchCopies(repo, {
-    keepCommit: removed.commit,
+    keepCommit: readded.commit,
     runningProcesses: () => ({ commands: [], cwds: [] }),
   });
   assert.deepEqual(prunedNow.pruned, [added.commit]);
   assert.equal(existsSync(launchDir), false);
 });
 
-test("pruneUnusedLaunchCopies ignores symlinks and non-launcher directories", (t) => {
-  const { root, repo, makeMod, call } = setupFixture(t);
+test("pruneUnusedLaunchCopies preserves locked, legacy unverified, mismatched, symlinked, and unrelated stale worktrees", (t) => {
+  const { root, repo, base, makeMod, call, createLauncherCopy } =
+    setupFixture(t);
   const modDir = makeMod("first");
   const added = call(["add", modDir, "--repo", repo]);
   const removed = call(["remove", "first", "--repo", repo]);
@@ -338,39 +360,84 @@ test("pruneUnusedLaunchCopies ignores symlinks and non-launcher directories", (t
   const launchRoot = join(common, "agent-native", "launch");
   mkdirSync(launchRoot, { recursive: true });
 
-  // Case 1: symlink inside launch/ pointing outside must never be followed or deleted.
+  // 1. Symlink inside launch/ pointing outside must never be followed or deleted.
   const outsideTarget = join(root, "outside-keep");
   mkdirSync(outsideTarget, { recursive: true });
   writeFileSync(join(outsideTarget, "important.txt"), "keep\n");
-  const symlinkCommit = "a".repeat(40);
-  symlinkSync(outsideTarget, join(launchRoot, symlinkCommit));
+  symlinkSync(outsideTarget, join(launchRoot, "a".repeat(40)));
 
-  // Case 2: plain directory under launch/ that is not a launcher-created git worktree.
-  const foreignCommit = "b".repeat(40);
-  const foreignDir = join(launchRoot, foreignCommit);
+  // 2. Plain directory under launch/ without worktree or ownership receipt.
+  const foreignDir = join(launchRoot, "b".repeat(40));
   mkdirSync(foreignDir, { recursive: true });
   writeFileSync(join(foreignDir, "user-file.txt"), "keep\n");
 
-  // Case 3: zed/built directory without our My Editor bundle identifier.
-  const foreignZed = join(common, "agent-native", "zed", "built", added.commit);
-  mkdirSync(foreignZed, { recursive: true });
-  writeFileSync(join(foreignZed, "notes.txt"), "keep\n");
+  // 3. Manually created detached worktree (no launcher ownership receipt) -> preserved.
+  const manualLaunch = join(launchRoot, added.commit);
+  git(repo, "worktree", "add", "--detach", manualLaunch, added.commit);
 
-  const result = pruneUnusedLaunchCopies(repo, {
+  // 4. Unrelated temporarily unavailable worktree registration must NOT be pruned.
+  const stalePath = join(root, "offline-drive-worktree");
+  git(repo, "worktree", "add", "--detach", stalePath, base);
+  rmSync(stalePath, { recursive: true, force: true });
+
+  const pass1 = pruneUnusedLaunchCopies(repo, {
     keepCommit: removed.commit,
     runningProcesses: () => ({ commands: [], cwds: [] }),
   });
-  assert.deepEqual(result.pruned, []);
+  assert.deepEqual(pass1.pruned, []);
   assert.equal(existsSync(join(outsideTarget, "important.txt")), true);
   assert.equal(existsSync(join(foreignDir, "user-file.txt")), true);
-  assert.equal(existsSync(join(foreignZed, "notes.txt")), true);
+  assert.equal(existsSync(manualLaunch), true);
+  assert.equal(
+    git(repo, "worktree", "list", "--porcelain").includes(
+      "offline-drive-worktree",
+    ),
+    true,
+  );
+
+  // 5. Locked launcher-owned worktree must be preserved (no rmSync fallback).
+  git(repo, "worktree", "remove", "--force", manualLaunch);
+  const lockedLaunch = createLauncherCopy(added.commit);
+  git(repo, "worktree", "lock", lockedLaunch);
+
+  const passLocked = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => ({ commands: [], cwds: [] }),
+  });
+  assert.deepEqual(passLocked.pruned, []);
+  assert.equal(existsSync(lockedLaunch), true);
+
+  // 6. Unlocked launcher-owned worktree whose HEAD no longer matches directory name -> preserved.
+  git(repo, "worktree", "unlock", lockedLaunch);
+  git(lockedLaunch, "checkout", "--detach", base);
+  const passMismatch = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => ({ commands: [], cwds: [] }),
+  });
+  assert.deepEqual(passMismatch.pruned, []);
+  assert.equal(existsSync(lockedLaunch), true);
+
+  // Restore exact HEAD -> now prunes cleanly while keeping unrelated stale worktree intact.
+  git(lockedLaunch, "checkout", "--detach", added.commit);
+  const passClean = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => ({ commands: [], cwds: [] }),
+  });
+  assert.deepEqual(passClean.pruned, [added.commit]);
+  assert.equal(existsSync(lockedLaunch), false);
+  assert.equal(
+    git(repo, "worktree", "list", "--porcelain").includes(
+      "offline-drive-worktree",
+    ),
+    true,
+  );
 });
 
 test("pruneUnusedLaunchCopies keeps launch copies when registry state is unreadable", (t) => {
-  const { home, repo, makeMod, call, createLaunchCopy } = setupFixture(t);
+  const { home, repo, makeMod, call, createLauncherCopy } = setupFixture(t);
   const modDir = makeMod("first");
   const added = call(["add", modDir, "--repo", repo]);
-  const launchDir = createLaunchCopy(added.commit);
+  const launchDir = createLauncherCopy(added.commit);
   const appsDir = join(home, ".agent-native", "mods", "apps");
   mkdirSync(appsDir, { recursive: true });
   writeFileSync(join(appsDir, "corrupt.json"), "{not-valid-json");

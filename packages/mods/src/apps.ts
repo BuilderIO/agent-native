@@ -1,20 +1,26 @@
 import { spawn, spawnSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { once } from "node:events";
 import {
+  closeSync,
+  constants,
   cpSync,
   existsSync,
+  fstatSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
+  openSync,
   readdirSync,
   readFileSync,
   readlinkSync,
   realpathSync,
   renameSync,
   rmSync,
+  unlinkSync,
   writeFileSync,
 } from "node:fs";
-import { homedir } from "node:os";
+import { homedir, hostname } from "node:os";
 import { dirname, isAbsolute, join, sep } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
@@ -397,86 +403,86 @@ export async function openApp(
     3,
   );
   let cwd = app.root;
+  let releaseActiveLaunch: (() => void) | undefined;
   const native = app.launch[0] === "an-mod";
   const figcraft = app.id === "figcraft" && app.launch[0] === "cargo";
   if (native || figcraft || state.published || !managed) {
-    const { common } = rootOf(cwd);
-    cwd = join(common, "agent-native", "launch", state.commit);
-    if (!existsSync(cwd)) {
-      git(app.root, ["worktree", "add", "--detach", cwd, state.commit]);
-    }
-    check(
-      realpathSync(cwd) === cwd &&
-        rootOf(cwd).common === common &&
-        git(cwd, ["rev-parse", "HEAD"]) === state.commit,
-      "Launch checkout changed",
-      3,
-    );
+    const prepared = prepareLaunchWorktree(app.root, state.commit);
+    cwd = prepared.cwd;
+    releaseActiveLaunch = prepared.release;
   }
-  const runtime = appEnvironment(app, cwd);
-  const env: NodeJS.ProcessEnv = runtime ?? { ...process.env };
-  delete env.ELECTRON_RUN_AS_NODE;
-  if (app.id === "t3")
-    env.T3CODE_HOME = join(rootOf(app.root).common, "agent-native", "t3-home");
-  if (
-    app.setup[0] !== "cargo" &&
-    (state.published || !managed || runtime) &&
-    app.setup[0] &&
-    !existsSync(join(cwd, "node_modules"))
-  )
-    command(cwd, app.setup[0], app.setup.slice(1), { env });
-  const cargo = () => buildCargo(app, cwd, { ...env, ...cargoEnv });
-  const launch = native
-    ? nativeLaunch(app.id, cwd, rootOf(app.root).common, env)
-    : figcraft
-      ? [figCraftLaunch(cwd, rootOf(app.root).common, env, cargo)]
-      : app.launch[0] === "cargo"
-        ? [cargo()]
-        : app.id === "t3" && app.launch[2] === "dev"
-          ? [...app.launch, "--browser"]
-          : app.launch;
-  const [executable, ...args] = launch;
-  check(executable, "No known launch command");
-  const child = spawn(executable, args, {
-    cwd,
-    env,
-    detached: !foreground,
-    stdio: foreground ? ["ignore", 2, 2] : "ignore",
-  });
-  if (
-    app.id === "vscode" &&
-    state.mods.some((m) => m.id === "vscode-live-component")
-  )
-    console.error(
-      "In your trusted Vite project, start Live Component with:\n" +
-        liveComponentCommand(cwd),
-    );
-  const exited = once(child, "exit").then(([code, signal]) => {
-    if (code !== 0) throw new Error("App exited with " + (signal ?? code));
-  });
-  const markOpened = () => (managed ? opened(app) : undefined);
-  // A foreground launch has a definitive outcome, even after a slow startup.
-  if (foreground) {
-    await exited;
-    return {
-      state: "closed",
+  try {
+    const runtime = appEnvironment(app, cwd);
+    const env: NodeJS.ProcessEnv = runtime ?? { ...process.env };
+    delete env.ELECTRON_RUN_AS_NODE;
+    if (app.id === "t3")
+      env.T3CODE_HOME = join(
+        rootOf(app.root).common,
+        "agent-native",
+        "t3-home",
+      );
+    if (
+      app.setup[0] !== "cargo" &&
+      (state.published || !managed || runtime) &&
+      app.setup[0] &&
+      !existsSync(join(cwd, "node_modules"))
+    )
+      command(cwd, app.setup[0], app.setup.slice(1), { env });
+    const cargo = () => buildCargo(app, cwd, { ...env, ...cargoEnv });
+    const launch = native
+      ? nativeLaunch(app.id, cwd, rootOf(app.root).common, env)
+      : figcraft
+        ? [figCraftLaunch(cwd, rootOf(app.root).common, env, cargo)]
+        : app.launch[0] === "cargo"
+          ? [cargo()]
+          : app.id === "t3" && app.launch[2] === "dev"
+            ? [...app.launch, "--browser"]
+            : app.launch;
+    const [executable, ...args] = launch;
+    check(executable, "No known launch command");
+    const child = spawn(executable, args, {
       cwd,
+      env,
+      detached: !foreground,
+      stdio: foreground ? ["ignore", 2, 2] : "ignore",
+    });
+    if (
+      app.id === "vscode" &&
+      state.mods.some((m) => m.id === "vscode-live-component")
+    )
+      console.error(
+        "In your trusted Vite project, start Live Component with:\n" +
+          liveComponentCommand(cwd),
+      );
+    const exited = once(child, "exit").then(([code, signal]) => {
+      if (code !== 0) throw new Error("App exited with " + (signal ?? code));
+    });
+    const markOpened = () => (managed ? opened(app) : undefined);
+    // A foreground launch has a definitive outcome, even after a slow startup.
+    if (foreground) {
+      await exited;
+      return {
+        state: "closed",
+        cwd,
+        commit: state.commit,
+        lastOpenedAt: markOpened(),
+      };
+    }
+    // Background apps stay open. Allow their package manager to reject startup.
+    await Promise.race([exited, delay(2000, undefined, { ref: false })]);
+    child.unref();
+    const lastOpenedAt = markOpened();
+    return {
+      pid: child.pid,
+      cwd,
+      launch,
+      state: "started",
       commit: state.commit,
-      lastOpenedAt: markOpened(),
+      lastOpenedAt,
     };
+  } finally {
+    releaseActiveLaunch?.();
   }
-  // Background apps stay open. Allow their package manager to reject startup.
-  await Promise.race([exited, delay(2000, undefined, { ref: false })]);
-  child.unref();
-  const lastOpenedAt = markOpened();
-  return {
-    pid: child.pid,
-    cwd,
-    launch,
-    state: "started",
-    commit: state.commit,
-    lastOpenedAt,
-  };
 }
 
 export interface RunningUsage {
@@ -489,8 +495,45 @@ export interface PruneLaunchOptions {
   runningProcesses?: () => RunningUsage | undefined;
 }
 
+interface LaunchOwnerReceipt {
+  schemaVersion: 1;
+  kind: "launch-worktree";
+  commit: string;
+  path: string;
+  gitDir: string;
+}
+
+interface ActiveLaunchMarker {
+  schemaVersion: 1;
+  commit: string;
+  pid: number;
+  host: string;
+  boot: string | null;
+}
+
+interface WorktreeEntry {
+  path: string;
+  canonical: string;
+  head: string;
+  detached: boolean;
+  locked: boolean;
+  prunable: boolean;
+}
+
 const pathBefore = /[\s="'`:,]/;
 const pathAfter = /[/\\\s="'`:,]/;
+
+function currentBoot() {
+  try {
+    if (process.platform === "linux")
+      return readFileSync("/proc/sys/kernel/random/boot_id", "utf8").trim();
+    if (process.platform === "darwin")
+      return command("/", "/usr/sbin/sysctl", ["-n", "kern.boottime"]).trim();
+  } catch {
+    // coercion-ok: null boot token forces fail-closed preservation of active-launch markers
+  }
+  return null;
+}
 
 function realDirectory(path: string) {
   if (!existsSync(path)) return false;
@@ -545,6 +588,128 @@ function ownedRegularFile(dir: string, ...segments: string[]) {
     // coercion-ok: fail closed and treat unreadable files as non-owned
     return undefined;
   }
+}
+
+function unlinkOwnedRegularFile(parentDir: string, name: string) {
+  const file = ownedRegularFile(parentDir, name);
+  if (!file) return;
+  let fd: number | undefined;
+  try {
+    fd = openSync(file, constants.O_RDONLY | constants.O_NOFOLLOW);
+    const fdStat = fstatSync(fd);
+    const pathStat = lstatSync(file);
+    if (
+      !fdStat.isFile() ||
+      pathStat.isSymbolicLink() ||
+      fdStat.dev !== pathStat.dev ||
+      fdStat.ino !== pathStat.ino
+    )
+      return;
+    unlinkSync(file);
+  } catch {
+    // coercion-ok: receipt/marker cleanup is best-effort and never deletes unverified targets
+  } finally {
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        // coercion-ok: ignore close failure after unlink attempt
+      }
+    }
+  }
+}
+
+function resolveWorktreeGitDir(launchDir: string, common: string) {
+  const dotGit = ownedRegularFile(launchDir, ".git");
+  if (!dotGit) return undefined;
+  const worktreesDir = ownedSubdir(common, "worktrees");
+  if (!worktreesDir) return undefined;
+  try {
+    const text = readFileSync(dotGit, "utf8").trim();
+    if (!text.startsWith("gitdir:")) return undefined;
+    const rawGitDir = text.slice(7).trim();
+    if (!rawGitDir) return undefined;
+    const candidate = isAbsolute(rawGitDir)
+      ? rawGitDir
+      : join(launchDir, rawGitDir);
+    if (!realDirectory(candidate)) return undefined;
+    if (!candidate.startsWith(worktreesDir + sep)) return undefined;
+    const rel = candidate.slice(worktreesDir.length + sep.length);
+    if (!rel || rel.includes(sep)) return undefined;
+    const backPointer = ownedRegularFile(candidate, "gitdir");
+    if (!backPointer) return undefined;
+    const backRaw = readFileSync(backPointer, "utf8").trim();
+    const backResolved = isAbsolute(backRaw)
+      ? backRaw
+      : join(candidate, backRaw);
+    if (!existsSync(backResolved) || realpathSync(backResolved) !== dotGit)
+      return undefined;
+    return candidate;
+  } catch {
+    // coercion-ok: fail closed if bidirectional git worktree metadata cannot be verified
+    return undefined;
+  }
+}
+
+export function prepareLaunchWorktree(appRoot: string, commit: string) {
+  check(oid(commit), "Invalid launch commit");
+  const { root: repoRoot, common } = rootOf(appRoot);
+  return withLease(common, () => {
+    const launchParent = join(common, "agent-native", "launch");
+    const ownersParent = join(common, "agent-native", "launch-owners");
+    const activeParent = join(common, "agent-native", "launch-active");
+    for (const dir of [launchParent, ownersParent, activeParent]) {
+      mkdirSync(dir, { recursive: true, mode: 0o700 });
+    }
+    const launchRoot = ownedSubdir(common, "agent-native", "launch");
+    const ownersRoot = ownedSubdir(common, "agent-native", "launch-owners");
+    const activeRoot = ownedSubdir(common, "agent-native", "launch-active");
+    check(
+      launchRoot && ownersRoot && activeRoot,
+      "Refusing to use a redirected launch folder.",
+      3,
+    );
+    const cwd = join(launchRoot, commit);
+    const created = !existsSync(cwd);
+    if (created) {
+      git(repoRoot, ["worktree", "add", "--detach", cwd, commit]);
+    }
+    check(
+      ownedSubdir(launchRoot, commit) === cwd &&
+        rootOf(cwd).common === common &&
+        git(cwd, ["rev-parse", "HEAD"]) === commit,
+      "Launch checkout changed",
+      3,
+    );
+    if (created) {
+      const gitDir = resolveWorktreeGitDir(cwd, common);
+      check(gitDir, "Launch worktree metadata could not be verified", 3);
+      const receipt: LaunchOwnerReceipt = {
+        schemaVersion: 1,
+        kind: "launch-worktree",
+        commit,
+        path: cwd,
+        gitDir,
+      };
+      save(join(ownersRoot, commit + ".json"), receipt);
+    }
+    const markerName =
+      commit + "-" + process.pid + "-" + randomUUID() + ".json";
+    const marker: ActiveLaunchMarker = {
+      schemaVersion: 1,
+      commit,
+      pid: process.pid,
+      host: hostname(),
+      boot: currentBoot(),
+    };
+    save(join(activeRoot, markerName), marker);
+    return {
+      cwd,
+      release() {
+        unlinkOwnedRegularFile(activeRoot, markerName);
+      },
+    };
+  });
 }
 
 function oidDirectories(parent: string | undefined) {
@@ -627,9 +792,10 @@ function collectRunningUsage(): RunningUsage | undefined {
       typeof process.getuid === "function"
         ? String(process.getuid())
         : undefined;
+    // Inspect both cwd and txt (executable + mapped binaries) so argv cannot hide an active app.
     const lsofArgs = uid
-      ? ["-nP", "-a", "-u", uid, "-d", "cwd", "-F", "pn"]
-      : ["-nP", "-d", "cwd", "-F", "pn"];
+      ? ["-nP", "-a", "-u", uid, "-d", "cwd,txt", "-F", "pn"]
+      : ["-nP", "-d", "cwd,txt", "-F", "pn"];
     const lsof = spawnSync("/usr/sbin/lsof", lsofArgs, {
       encoding: "utf8",
       maxBuffer: 64 * 1024 * 1024,
@@ -655,9 +821,10 @@ function collectRunningUsage(): RunningUsage | undefined {
         if (uid !== undefined) {
           try {
             sameUser = lstatSync("/proc/" + entry).uid === uid;
-          } catch {
-            // coercion-ok: process exited while scanning /proc
-            continue;
+          } catch (error) {
+            const code = (error as NodeJS.ErrnoException).code;
+            if (code === "ENOENT" || code === "ESRCH") continue;
+            return undefined;
           }
         }
         for (const link of ["cwd", "exe"]) {
@@ -671,18 +838,11 @@ function collectRunningUsage(): RunningUsage | undefined {
         }
       }
     } catch {
-      // coercion-ok: fail closed when /proc cannot be read
+      // coercion-ok: fail closed when /proc cannot be inspected completely
       return undefined;
     }
   }
   return { commands, cwds };
-}
-
-interface WorktreeEntry {
-  path: string;
-  canonical: string;
-  head: string;
-  detached: boolean;
 }
 
 function listWorktrees(repoRoot: string): WorktreeEntry[] | undefined {
@@ -693,10 +853,15 @@ function listWorktrees(repoRoot: string): WorktreeEntry[] | undefined {
       let wtPath = "";
       let wtHead = "";
       let detached = false;
+      let locked = false;
+      let prunable = false;
       for (const line of block.split("\n")) {
         if (line.startsWith("worktree ")) wtPath = line.slice(9).trim();
         else if (line.startsWith("HEAD ")) wtHead = line.slice(5).trim();
         else if (line.trim() === "detached") detached = true;
+        else if (line === "locked" || line.startsWith("locked ")) locked = true;
+        else if (line === "prunable" || line.startsWith("prunable "))
+          prunable = true;
       }
       if (!wtPath) continue;
       let canonical = wtPath;
@@ -707,7 +872,14 @@ function listWorktrees(repoRoot: string): WorktreeEntry[] | undefined {
           // coercion-ok: keep git-reported path if worktree disappeared mid-scan
         }
       }
-      entries.push({ path: wtPath, canonical, head: wtHead, detached });
+      entries.push({
+        path: wtPath,
+        canonical,
+        head: wtHead,
+        detached,
+        locked,
+        prunable,
+      });
     }
     return entries;
   } catch {
@@ -716,57 +888,129 @@ function listWorktrees(repoRoot: string): WorktreeEntry[] | undefined {
   }
 }
 
-function isOwnedLaunchWorktree(
-  launchDir: string,
+function verifyOwnedLaunchWorktree(
+  commit: string,
+  launchRoot: string,
+  ownersRoot: string,
   common: string,
   worktrees: WorktreeEntry[],
 ) {
-  const registered = worktrees.find(
-    (w) => w.detached && (w.path === launchDir || w.canonical === launchDir),
-  );
-  if (!registered) return false;
-  const dotGit = ownedRegularFile(launchDir, ".git");
-  if (!dotGit) return false;
-  const worktreesDir = ownedSubdir(common, "worktrees");
-  if (!worktreesDir) return false;
+  const launchDir = ownedSubdir(launchRoot, commit);
+  if (!launchDir) return undefined;
+  const receiptFile = ownedRegularFile(ownersRoot, commit + ".json");
+  if (!receiptFile) return undefined;
+  let receipt: Partial<LaunchOwnerReceipt>;
   try {
-    const text = readFileSync(dotGit, "utf8").trim();
-    if (!text.startsWith("gitdir:")) return false;
-    const rawGitDir = text.slice(7).trim();
-    const gitDir = isAbsolute(rawGitDir)
-      ? rawGitDir
-      : join(launchDir, rawGitDir);
-    if (!realDirectory(gitDir)) return false;
-    return gitDir.startsWith(worktreesDir + sep);
+    receipt = json(receiptFile);
   } catch {
-    // coercion-ok: fail closed and keep directory if .git metadata cannot be verified
-    return false;
+    // coercion-ok: fail closed when ownership receipt cannot be parsed
+    return undefined;
   }
+  if (
+    receipt.schemaVersion !== 1 ||
+    receipt.kind !== "launch-worktree" ||
+    receipt.commit !== commit ||
+    receipt.path !== launchDir ||
+    typeof receipt.gitDir !== "string"
+  )
+    return undefined;
+  const registered = worktrees.find(
+    (w) =>
+      w.detached &&
+      !w.locked &&
+      !w.prunable &&
+      w.head === commit &&
+      (w.path === launchDir || w.canonical === launchDir),
+  );
+  if (!registered) return undefined;
+  const gitDir = resolveWorktreeGitDir(launchDir, common);
+  if (!gitDir || gitDir !== receipt.gitDir) return undefined;
+  if (existsSync(join(gitDir, "locked"))) return undefined;
+  const headFile = ownedRegularFile(gitDir, "HEAD");
+  if (!headFile) return undefined;
+  try {
+    if (readFileSync(headFile, "utf8").trim() !== commit) return undefined;
+  } catch {
+    // coercion-ok: fail closed when worktree HEAD file cannot be read
+    return undefined;
+  }
+  return { launchDir, gitDir, receiptName: commit + ".json" };
 }
 
-function isOwnedZedBundle(zedDir: string) {
+function activeLaunchCommits(common: string): Set<string> | undefined {
+  const activePath = join(common, "agent-native", "launch-active");
+  if (!existsSync(activePath)) return new Set();
+  const activeRoot = ownedSubdir(common, "agent-native", "launch-active");
+  if (!activeRoot) return undefined;
+  const active = new Set<string>();
+  const host = hostname();
+  const boot = currentBoot();
   try {
-    const entries = readdirSync(zedDir);
-    if (entries.length !== 1 || entries[0] !== "My Editor.app") return false;
-    const plist = ownedRegularFile(
-      zedDir,
-      "My Editor.app",
-      "Contents",
-      "Info.plist",
-    );
-    if (!plist) return false;
-    return readFileSync(plist, "utf8").includes("com.agentnative.myeditor");
+    for (const name of readdirSync(activeRoot)) {
+      if (!name.endsWith(".json")) continue;
+      const file = ownedRegularFile(activeRoot, name);
+      if (!file) return undefined;
+      let marker: Partial<ActiveLaunchMarker>;
+      try {
+        marker = json(file);
+      } catch {
+        // coercion-ok: fail closed when an active-launch marker cannot be parsed
+        return undefined;
+      }
+      if (marker.schemaVersion !== 1 || !marker.commit || !oid(marker.commit))
+        return undefined;
+      if (
+        marker.host === host &&
+        boot &&
+        marker.boot === boot &&
+        typeof marker.pid === "number" &&
+        Number.isSafeInteger(marker.pid) &&
+        marker.pid > 0
+      ) {
+        try {
+          process.kill(marker.pid, 0);
+          active.add(marker.commit);
+        } catch (error) {
+          const code = (error as NodeJS.ErrnoException).code;
+          if (code !== "ESRCH") active.add(marker.commit);
+        }
+      } else {
+        // Different host or unverifiable boot: keep the commit conservatively.
+        active.add(marker.commit);
+      }
+    }
   } catch {
-    // coercion-ok: fail closed and keep directory if bundle identity cannot be verified
-    return false;
+    // coercion-ok: fail closed when active-launch directory cannot be enumerated
+    return undefined;
+  }
+  return active;
+}
+
+// Read-only repo locator that works for both CLI and Desktop checkouts without assertCliPath.
+function inspectGitRepo(
+  dir: string,
+):
+  | { kind: "non-git" }
+  | { kind: "error" }
+  | { kind: "repo"; root: string; common: string } {
+  if (!existsSync(join(dir, ".git"))) return { kind: "non-git" };
+  try {
+    const top = realpathSync(git(dir, ["rev-parse", "--show-toplevel"]));
+    const common = realpathSync(
+      git(top, ["rev-parse", "--path-format=absolute", "--git-common-dir"]),
+    );
+    return { kind: "repo", root: top, common };
+  } catch {
+    // coercion-ok: signal error so caller fails closed rather than ignoring an uninspectable git install
+    return { kind: "error" };
   }
 }
 
 function referencedCommits(
   repoRoot: string,
   common: string,
-  launchRoot: string | undefined,
   worktrees: WorktreeEntry[],
+  ownedLaunchPaths: Set<string>,
   keepCommit?: string,
 ) {
   const keep = new Set<string>();
@@ -782,37 +1026,30 @@ function referencedCommits(
     const commit = line.trim();
     if (oid(commit)) keep.add(commit);
   }
-  const launchPrefix = launchRoot ? launchRoot + sep : undefined;
   for (const wt of worktrees) {
-    const inLaunch =
-      !!launchRoot &&
-      !!launchPrefix &&
-      (wt.path === launchRoot ||
-        wt.path.startsWith(launchPrefix) ||
-        wt.canonical === launchRoot ||
-        wt.canonical.startsWith(launchPrefix));
-    if (!inLaunch && oid(wt.head)) keep.add(wt.head);
+    if (
+      !ownedLaunchPaths.has(wt.path) &&
+      !ownedLaunchPaths.has(wt.canonical) &&
+      oid(wt.head)
+    )
+      keep.add(wt.head);
   }
+  const active = activeLaunchCommits(common);
+  if (!active) return undefined;
+  for (const commit of active) keep.add(commit);
   const cli = cliApps({ all: true });
   const desktopWarnings: string[] = [];
   const desktop = desktopApps(desktopWarnings);
   // Any unreadable app registration creates uncertainty about whether another install shares this repo.
   if (cli.warnings.length || desktopWarnings.length) return undefined;
   for (const inst of [...cli.apps, ...desktop]) {
-    if (!existsSync(inst.root)) continue;
-    let instRepo: { root: string; common: string };
+    if (!existsSync(inst.root)) return undefined;
+    const inspected = inspectGitRepo(inst.root);
+    if (inspected.kind === "error") return undefined;
+    if (inspected.kind === "non-git" || inspected.common !== common) continue;
     try {
-      instRepo = rootOf(inst.root);
-    } catch {
-      // coercion-ok: non-git Desktop app cannot share this repository's launch folder
-      continue;
-    }
-    if (instRepo.common !== common) continue;
-    try {
-      const instHead = git(instRepo.root, ["rev-parse", "HEAD"]);
+      const instHead = git(inspected.root, ["rev-parse", "HEAD"]);
       if (oid(instHead)) keep.add(instHead);
-      const instCommit = project(instRepo.root).status().commit;
-      if (oid(instCommit)) keep.add(instCommit);
     } catch {
       // coercion-ok: fail closed when a sibling install sharing common cannot be inspected
       return undefined;
@@ -821,122 +1058,148 @@ function referencedCommits(
   return keep;
 }
 
+function verifyNoFollowDirectoryHandle(
+  launchRoot: string,
+  commit: string,
+  expectedPath: string,
+) {
+  const uid =
+    typeof process.getuid === "function" ? process.getuid() : undefined;
+  let parentFd: number | undefined;
+  let dirFd: number | undefined;
+  try {
+    parentFd = openSync(
+      launchRoot,
+      constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW,
+    );
+    const parentFdStat = fstatSync(parentFd);
+    const parentPathStat = lstatSync(launchRoot);
+    if (
+      parentPathStat.isSymbolicLink() ||
+      parentFdStat.dev !== parentPathStat.dev ||
+      parentFdStat.ino !== parentPathStat.ino ||
+      (uid !== undefined && parentFdStat.uid !== uid) ||
+      (parentFdStat.mode & 0o002) !== 0
+    )
+      return false;
+
+    dirFd = openSync(
+      expectedPath,
+      constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW,
+    );
+    const dirFdStat = fstatSync(dirFd);
+    const dirPathStat = lstatSync(expectedPath);
+    if (
+      dirPathStat.isSymbolicLink() ||
+      dirFdStat.dev !== dirPathStat.dev ||
+      dirFdStat.ino !== dirPathStat.ino ||
+      (uid !== undefined && dirFdStat.uid !== uid) ||
+      (dirFdStat.mode & 0o002) !== 0
+    )
+      return false;
+
+    return ownedSubdir(launchRoot, commit) === expectedPath;
+  } catch {
+    // coercion-ok: fail closed if no-follow handle verification fails
+    return false;
+  } finally {
+    for (const fd of [dirFd, parentFd]) {
+      if (fd !== undefined) {
+        try {
+          closeSync(fd);
+        } catch {
+          // coercion-ok: ignore close failure after verification
+        }
+      }
+    }
+  }
+}
+
 export function pruneUnusedLaunchCopies(
   root: string,
   options: PruneLaunchOptions = {},
 ) {
-  const { root: repoRoot, common } = rootOf(root);
-  const launchRoot = ownedSubdir(common, "agent-native", "launch");
-  const zedBuiltRoot = ownedSubdir(common, "agent-native", "zed", "built");
-  const candidates = Array.from(
-    new Set([...oidDirectories(launchRoot), ...oidDirectories(zedBuiltRoot)]),
-  );
-  if (!candidates.length)
-    return { pruned: [] as string[], kept: [] as string[] };
   try {
+    const { root: repoRoot, common } = rootOf(root);
+    if (!existsSync(join(common, "agent-native", "launch")))
+      return { pruned: [] as string[], kept: [] as string[] };
     return withLease(common, () => {
+      const launchRoot = ownedSubdir(common, "agent-native", "launch");
+      const ownersRoot = ownedSubdir(common, "agent-native", "launch-owners");
+      const candidates = oidDirectories(launchRoot);
+      if (!candidates.length || !launchRoot || !ownersRoot)
+        return { pruned: [] as string[], kept: candidates };
       const worktrees = listWorktrees(repoRoot);
       if (!worktrees) return { pruned: [] as string[], kept: candidates };
+
+      const verified = new Map<
+        string,
+        { launchDir: string; gitDir: string; receiptName: string }
+      >();
+      const ownedLaunchPaths = new Set<string>();
+      for (const commit of candidates) {
+        const info = verifyOwnedLaunchWorktree(
+          commit,
+          launchRoot,
+          ownersRoot,
+          common,
+          worktrees,
+        );
+        if (info) {
+          verified.set(commit, info);
+          ownedLaunchPaths.add(info.launchDir);
+        }
+      }
+      if (!verified.size) return { pruned: [] as string[], kept: candidates };
+
       const keep = referencedCommits(
         repoRoot,
         common,
-        launchRoot,
         worktrees,
+        ownedLaunchPaths,
         options.keepCommit,
       );
       if (!keep) return { pruned: [] as string[], kept: candidates };
+
       const usage = (options.runningProcesses ?? collectRunningUsage)();
       if (!usage) return { pruned: [] as string[], kept: candidates };
+
       const pruned: string[] = [];
       const kept: string[] = [];
       for (const commit of candidates) {
-        if (keep.has(commit)) {
+        const info = verified.get(commit);
+        if (!info || keep.has(commit)) {
           kept.push(commit);
           continue;
         }
-        const launchDir = launchRoot
-          ? ownedSubdir(launchRoot, commit)
-          : undefined;
-        const zedDir = zedBuiltRoot
-          ? ownedSubdir(zedBuiltRoot, commit)
-          : undefined;
-        const canRemoveLaunch =
-          !!launchDir && isOwnedLaunchWorktree(launchDir, common, worktrees);
-        const canRemoveZed = !!zedDir && isOwnedZedBundle(zedDir);
-        if (
-          (launchDir && !canRemoveLaunch) ||
-          (zedDir && !canRemoveZed) ||
-          (!canRemoveLaunch && !canRemoveZed)
-        ) {
+        if (pathMatchesProcess(info.launchDir, usage)) {
           kept.push(commit);
           continue;
         }
         if (
-          (launchDir && pathMatchesProcess(launchDir, usage)) ||
-          (zedDir && pathMatchesProcess(zedDir, usage))
+          !verifyNoFollowDirectoryHandle(launchRoot, commit, info.launchDir)
         ) {
           kept.push(commit);
           continue;
         }
-        if (launchDir && canRemoveLaunch) {
-          try {
-            git(repoRoot, ["worktree", "remove", "--force", launchDir]);
-          } catch {
-            // coercion-ok: fall back to direct removal if git worktree remove rejects untracked build files
-          }
-          if (launchRoot && ownedSubdir(launchRoot, commit) === launchDir) {
-            try {
-              rmSync(launchDir, { recursive: true, force: true });
-            } catch {
-              // coercion-ok: leave partially removed directory tracked in kept below
-            }
-          }
+        try {
+          git(repoRoot, ["worktree", "remove", "--force", info.launchDir]);
+        } catch {
+          // coercion-ok: preserve the launch copy on every git removal failure (including locked worktrees)
+          kept.push(commit);
+          continue;
         }
-        if (zedDir && canRemoveZed) {
-          try {
-            rmSync(zedDir, { recursive: true, force: true });
-          } catch {
-            // coercion-ok: leave unremovable bundle tracked in kept below
-          }
-        }
-        if (
-          (!launchDir || !existsSync(launchDir)) &&
-          (!zedDir || !existsSync(zedDir))
-        ) {
-          for (const appId of ["vscode", "ghostty"]) {
-            const builtDir = ownedSubdir(
-              common,
-              "agent-native",
-              appId,
-              "built",
-            );
-            const marker = builtDir
-              ? ownedRegularFile(builtDir, commit)
-              : undefined;
-            if (!marker) continue;
-            try {
-              if (readFileSync(marker, "utf8").trim() === "true")
-                rmSync(marker, { force: true });
-            } catch {
-              // coercion-ok: stale build marker cleanup is best-effort
-            }
-          }
+        if (!existsSync(info.launchDir)) {
+          unlinkOwnedRegularFile(ownersRoot, info.receiptName);
           pruned.push(commit);
         } else {
           kept.push(commit);
         }
       }
-      if (pruned.length) {
-        try {
-          git(repoRoot, ["worktree", "prune"]);
-        } catch {
-          // coercion-ok: metadata prune is best-effort after worktree directories are removed
-        }
-      }
       return { pruned, kept };
     });
   } catch {
-    // coercion-ok: fail closed and skip pruning if writer lease is busy or unavailable
-    return { pruned: [] as string[], kept: candidates };
+    // coercion-ok: fail closed and never turn an already-committed mod removal into an error
+    return { pruned: [] as string[], kept: [] as string[] };
   }
 }
