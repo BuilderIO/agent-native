@@ -8,4 +8,4 @@ Separate mailing lists and automated notices from direct conversations inside yo
 
 ## Source and verification
 
-Apply `changes.patch` to the pinned MailCraft `v0.17.1` revision (`6fb3439400eccf50ff2627dd4f4383fc1e433c46`). Open the Inbox, enable **Split inbox** from the list arrangement menu, verify direct conversations and list mail separate cleanly with date headings intact, and press **Esc** to confirm the unified Inbox restores cleanly.
+Apply `changes.patch` to the pinned MailCraft `v0.19.0` revision (`04be4d35179ec6f015729dfd952b5d5ad43f08c3`). Open the Inbox, enable **Split inbox** from the list arrangement menu, verify direct conversations and list mail separate cleanly with date headings intact, and press **Esc** to confirm the unified Inbox restores cleanly.

@@ -1,8 +1,8 @@
 diff --git a/crates/ui-egui/src/mail_view.rs b/crates/ui-egui/src/mail_view.rs
-index cfe677c..b66cf45 100644
+index 9ce4583..01dde0b 100644
 --- a/crates/ui-egui/src/mail_view.rs
 +++ b/crates/ui-egui/src/mail_view.rs
-@@ -19,6 +19,7 @@ use crate::{MailApp, icons};
+@@ -21,6 +21,7 @@ use crate::{MailApp, icons};
  
  pub(crate) mod columns;
  mod server_rows;
@@ -10,7 +10,7 @@ index cfe677c..b66cf45 100644
  
  /// What a drag out of the message list carries: the messages to file in the folder they are
  /// let go over (`nav::folder_row` takes them).
-@@ -397,6 +398,15 @@ fn list_header(app: &mut MailApp, ui: &mut Ui) {
+@@ -465,6 +466,15 @@ fn list_header(app: &mut MailApp, ui: &mut Ui) {
          for f in Filter::ALL {
              crate::widgets::mi_check(ui, app, f.label(), f == filter, "view.filter", json!({"value": f}));
          }
@@ -26,7 +26,7 @@ index cfe677c..b66cf45 100644
      });
  
      // The tabs. A filter that has none (Flagged, Has Attachments, To Me) shows as a third one
-@@ -606,6 +616,7 @@ fn list(app: &mut MailApp, ui: &mut Ui) {
+@@ -674,6 +684,7 @@ fn list(app: &mut MailApp, ui: &mut Ui) {
      list_header(app, ui);
      // Gmail's categories, when they are tabs above a Gmail Inbox's list (#911).
      crate::gmail_tabs::row(app, ui);
@@ -34,7 +34,7 @@ index cfe677c..b66cf45 100644
      list_notices(app, ui);
      // Columns only where all of them fit, as the target falls back to its compact rows; the choice
      // stays on, and they come back when the list is wide enough. Decided here, for this frame's
-@@ -664,7 +675,8 @@ fn list_notices(app: &mut MailApp, ui: &mut Ui) {
+@@ -747,7 +758,8 @@ fn receiving_mail(app: &MailApp) -> bool {
  
  fn list_body(app: &mut MailApp, ui: &mut Ui, in_columns: bool) {
      let t = Tokens::get(ui.ctx());
@@ -44,7 +44,7 @@ index cfe677c..b66cf45 100644
      let one_line = app.session.prefs.one_line || in_columns;
      // The rows of a search on the server keep the height the preview lines ask for.
      let server_h = if in_columns { ONE_LINE_H } else { row_height(app.session.prefs.preview_lines) };
-@@ -686,6 +698,8 @@ fn list_body(app: &mut MailApp, ui: &mut Ui, in_columns: bool) {
+@@ -769,6 +781,8 @@ fn list_body(app: &mut MailApp, ui: &mut Ui, in_columns: bool) {
          ui.expand_to_include_rect(r);
          let msg = if searching {
              tl!("Nothing matches the search.")
@@ -52,7 +52,7 @@ index cfe677c..b66cf45 100644
 +            split_inbox::empty_message(ui.ctx())
          } else if app.session.view.filter != Filter::All {
              tl!("Nothing matches this filter.")
-         } else {
+         } else if receiving_mail(app) {
 diff --git a/crates/ui-egui/src/mail_view/split_inbox.rs b/crates/ui-egui/src/mail_view/split_inbox.rs
 new file mode 100644
 index 0000000..c98866b
