@@ -7,16 +7,16 @@ export const calendar: AppGuide = {
   title: "Agent-Native Calendar review 2027: Worth adding to Google Calendar?",
   description:
     "Agent-Native Calendar is a free app that works with your Google Calendar. See who it suits, what it can see and keep, and when Google Calendar already does the job.",
-  edition: "Reviewed December 2026 · Alpha · Web version",
+  edition: "Reviewed December 2026",
   choice: "A free calendar app that works with the Google Calendar you have",
   reason:
     "Agent-Native Calendar suits Google Calendar users who like trying new tools early. **You can try it without moving to a new calendar.** If other people depend on your bookings, stay with Google Calendar for now.",
   verdict: {
     intro:
-      "**If you just need a booking link, start with Google Calendar.** Its free personal accounts already include one booking page.\n\nThe reason to try Agent-Native Calendar is to add tools such as Focus Blocks to your existing schedule. We make this free alpha app.\n\nWe reviewed the newer web version, which also opens in Agent-Native Desktop and is separate from the open-source version.",
+      "**If you just need a booking link, start with Google Calendar.** Its free personal accounts already include one booking page.\n\nThe reason to try Agent-Native Calendar is to add tools such as Focus Blocks to your existing schedule. We make this free alpha app.\n\nWe reviewed the newer web version, separate from the open-source version.",
     good: [
       "**Keep your Google Calendar.** The app works with the calendar you already have, so there’s nothing to move. It’s designed to save your changes back to Google, but we haven’t checked that ourselves.",
-      "**You can offer guests a choice of times, according to the listing.** We haven’t tested the booking page.",
+      "**Guests can choose their own times on the booking page.** That’s according to the listing; we haven’t tested it.",
       "**Google’s app still works beside it.** Keep it on your phone, with notifications on, for your alerts.",
     ],
     bad: [
@@ -35,14 +35,14 @@ export const calendar: AppGuide = {
   headline: "What does Agent-Native Calendar look like?",
   body: "The weekly grid uses colored blocks much like Google Calendar. **The suggested times below it come from Focus Blocks**, an optional mod.",
   result:
-    "Connecting your Google account gives the app access to your calendar. If your calendar belongs to an employer or a school, ask them first, because they can block outside apps and may have rules about who sees your meetings.",
-  snag: "If your week includes recurring meetings, keep Google Calendar handy. Agent-Native Calendar rejected all four sample files with repeating events and directed us to Google Calendar instead.",
+    "Connecting your Google account gives the app access to your calendar. If it belongs to an employer or school, ask them first, because they can block outside apps and may have rules about who sees your meetings.",
+  snag: "If your week includes recurring meetings, keep Google Calendar handy. Agent-Native Calendar rejected every sample file with repeating events and directed us to Google Calendar instead.",
   comparison: "Features",
   tradeoff:
     "**Google lets you ask guests questions when they book.** We couldn’t confirm that option or payment collection in Agent-Native Calendar.\n\nGoogle reserves reminders, payments and checks across several calendars for eligible paid plans. Working location and focus time need an eligible work or school Google Workspace account.",
   compatibility: {
     heading: "Can I bring in Outlook or iCloud calendars?",
-    body: "**Keep Google Calendar on your phone if you combine schedules.** Its phone apps can show Outlook and iCloud calendars and let you add events there.\n\nThe web version accepts only public links. Keep private calendars private.\n\nWe couldn’t confirm support for calendars outside Google in Agent-Native Calendar.\n\nImporting a file is a separate question. Agent-Native Calendar accepted two files without recurring events.\n\nIt rejected all four files with recurring events and directed imports to Google Calendar instead.",
+    body: "**Keep Google Calendar on your phone if you combine schedules.** Its phone apps can show Outlook and iCloud calendars and let you add events there.\n\nThe web version accepts only public links. Keep private calendars private.\n\nWe couldn’t confirm support for calendars outside Google in Agent-Native Calendar.\n\nImporting a file is separate: files without recurring events were accepted, but every file with them was rejected and imports were directed to Google Calendar instead.",
     evidence: {
       label:
         "How Google Calendar’s phone apps work with Outlook and Apple calendars",
@@ -102,7 +102,7 @@ export const calendar: AppGuide = {
   questions: [
     [
       "Is Agent-Native Calendar free?",
-      "**The app itself is.** Agent-Native has no paid plans. Its assistant needs an AI account, which may cost money. Anything you already pay Google for stays the same.",
+      "**The app itself is.** Agent-Native has no paid plans, its assistant needs an AI account that may cost money, and anything you pay Google for stays the same.",
       "Agent-Native’s legal pages",
       "https://www.agent-native.com/legal",
     ],
@@ -114,7 +114,7 @@ export const calendar: AppGuide = {
     ],
     [
       "What does Agent-Native Calendar see and keep?",
-      "**Our privacy policy states that the Calendar app reads your calendar list, event details and free/busy times** (without specifying which version). Data isn’t sold, used for ads or used to train general AI models, though it can be shared with infrastructure providers and deleted data may stay in backups for a while. Don’t connect a Google account holding events you couldn’t share.",
+      "**Our privacy policy says the Calendar app reads your calendar list, event details and free/busy times, without specifying which version.** Data isn’t sold, used for ads or to train general AI models, though providers may share it and deleted data may linger in backups, so connect only shareable events.",
       "How Agent-Native handles Google data",
       "https://www.agent-native.com/privacy",
     ],

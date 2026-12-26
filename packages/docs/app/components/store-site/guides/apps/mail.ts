@@ -7,13 +7,13 @@ export const mail: AppGuide = {
   title: "Agent-Native Mail review 2027: Can it replace Gmail’s inbox?",
   description:
     "Agent-Native Mail is a quieter inbox for the Gmail account you already have, and you can move through conversations with the keyboard. See what it can and cannot do beside Gmail.",
-  edition: "Reviewed December 2026 · Alpha · Web version",
+  edition: "Reviewed December 2026",
   choice: "A free, early inbox for the Gmail account you already have",
   reason:
     "Agent-Native Mail is a free, early inbox for the Gmail account you already have, for people who find Gmail’s page too busy and want to move through conversations from the keyboard. Keep Gmail beside it: we haven’t confirmed a phone app, offline mail or several accounts in one list yet, and it is our own app.",
   verdict: {
     intro:
-      "**Try Agent-Native Mail if you want a simpler view of one Gmail account.** You can keep your address, but connecting another app means giving it access to your mail.\n\nWe make Agent-Native Mail.\n\nThis review covers the newer web app, separate from the older open-source version, and draws on our listing and published examples.",
+      "**Try Agent-Native Mail if you want a simpler view of one Gmail account.** You can keep your address, but connecting another app means giving it access to your mail.\n\nWe make Agent-Native Mail.\n\nThis review covers the newer web app, separate from the older open-source version.",
     good: [
       "**You can keep your address.** Our Mail page says you can use the Gmail account you already have.",
       "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply.",
@@ -85,7 +85,7 @@ export const mail: AppGuide = {
     },
   },
   takeaway:
-    "**Try Agent-Native Mail if you have one Gmail account, find Gmail’s page too busy and enjoy testing new tools.** Start with a spare Gmail account if you have one, and keep Gmail open beside it while you decide.\n\n**Stay with Gmail if you need several accounts together on your phone, offline mail or a phone app.** We haven’t confirmed any of those here.\n\nStay, too, if you have mail you wouldn’t want another company to have access to.\n\nIf AI in Gmail is what bothers you, try turning it off in Gmail’s settings before you switch anything.",
+    "**Try Agent-Native Mail if you have one Gmail account, find Gmail’s page too busy and enjoy testing new tools.** Start with a spare Gmail account if you have one, and keep Gmail open beside it while you decide.\n\n**Stay with Gmail if you need several accounts together on your phone, offline mail or a phone app.** We haven’t confirmed any of those here, and staying suits you too if you have mail you wouldn’t want another company to have access to.\n\nIf AI in Gmail is what bothers you, try turning it off in Gmail’s settings before you switch anything.",
   feedback:
     "Builder.io makes Agent-Native Mail and runs this site. Too many features in the table are still unknown, so its features aren’t graded yet.\n\nThe pictures show how the Split Reading Pane and Priority Inbox mods change the inbox. We haven’t tried those mods. We grade our own apps by the same rules as the others. Gmail’s feature descriptions come from Google’s help pages. The close-up of the Unanswered questions mod is cropped from our own picture and shows invented mail.",
   original: "gmail",
@@ -144,7 +144,7 @@ export const mail: AppGuide = {
     ],
     [
       "What can Agent-Native Mail read and keep?",
-      "**Our privacy policy says our Mail app can read your messages and attachments, send mail you write, and change labels and Gmail settings such as filters.** It doesn’t say which version it means. It says that information isn’t sold, used for ads or used to train general AI models.\n\nIt also says Mail looks up your contacts, that Google data can be shared with companies that help run the service, and that deleted information may stay in backups for a while. Don’t connect an account that holds mail you couldn’t share.",
+      "**Our privacy policy says our Mail app can read your messages and attachments, send mail you write, and change labels and Gmail settings such as filters.** It doesn’t say which version it means; the information isn’t sold, used for ads or used to train general AI models, and Mail also looks up your contacts.\n\nGoogle data can be shared with companies that help run the service, and deleted information may stay in backups for a while, so don’t connect an account with mail you couldn’t share.",
       "How Agent-Native handles Google data",
       "https://www.agent-native.com/privacy",
     ],
@@ -156,7 +156,7 @@ export const mail: AppGuide = {
     ],
     [
       "Will it free up my Gmail storage?",
-      "**No.** Your mail still counts toward your Google account’s storage limit, which is up to 15 GB for a free account. To get space back, delete large messages, or files in Google Drive and Google Photos, then empty the trash in each one.",
+      "**No.** Your mail still counts toward your Google account’s storage limit (15 GB free), so delete large messages or files in Drive and Photos, then empty the trash in each.",
       "What counts toward Google storage",
       "https://support.google.com/drive/answer/6374270?hl=en",
     ],
