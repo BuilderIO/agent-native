@@ -14,14 +14,7 @@ export const memos: AppGuide = {
   choice: "A free, open-source stream of quick notes",
   reason:
     "Write short notes with checklists, pictures and several tags, and keep them on a machine you run.",
-  slides: [
-    {
-      src: "/store-preview/guides/memos/memos-notes.png",
-      alt: "Memos with one note, Balcony garden, first jobs, a checklist of three tasks and the tags garden and spring in the sidebar",
-      width: 2880,
-      height: 1800,
-    },
-  ],
+  slides: [],
   originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
   verdict: {
     intro:
@@ -89,7 +82,7 @@ export const memos: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, if you can remember a detail about it.** Suppose you want a recipe that used lentils. Search within #dinner for the ingredient and you can ignore the rest of your notes. Apple Notes also lets you use tags, so that alone is little reason to switch.",
+            "**Yes, if you remember a word from the note.** In Memos for Agent-Native, searching for “notebook” brings up matching notes from a stationery shop and highlights the word in each one.",
           ],
         },
         {
@@ -112,17 +105,63 @@ export const memos: AppGuide = {
     },
     {
       kind: "story",
-      id: "share-a-list",
-      heading: "Can you share a list with your family?",
+      id: "organize-by-tag",
+      heading: "Can one note belong to two groups?",
       blocks: [
         {
           text: [
-            "**Keep that one in Apple Notes.** One Memos user reported that people they shared a checklist with couldn’t tick off items, which defeats the point of a shopping list.",
+            "**Yes. Give it two tags.** The balcony garden checklist in Memos has two ways in. Look under #garden when you’re planning outdoor jobs or #spring when you’re deciding what to do this season.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Memos",
+              src: "/store-preview/guides/memos/memos-notes.png",
+              alt: "Memos with one note, Balcony garden, first jobs, a checklist of three tasks and the tags garden and spring in the sidebar",
+              width: 2880,
+              height: 1800,
+            },
+            {
+              label: "Apple Notes",
+              src: "/store-preview/guides/apple-notes/notes-tags-photo.webp",
+              alt: "Apple Notes with #coast and #packing selected and two matching notes, Friday at the shore and Saturday picnic",
+              width: 2032,
+              height: 1072,
+            },
           ],
         },
         {
           text: [
-            "Sharing a note to read is a better fit. You can make a link that stops working after a day, a week or a month.",
+            "If you already use Apple Notes, you can do this there too. On our Mac, selecting #coast and #packing together narrowed the list to two notes. You can keep your folders as well.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "share-a-list",
+      heading: "Can I use Memos for a family checklist?",
+      blocks: [
+        {
+          text: [
+            "**Use Memos for your own checklist. Keep a shared one in Apple Notes.** If two of you are packing for a trip, you both need to tick things off as you go. Apple Notes lets you keep a photo of your destination right under the list.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Apple Notes",
+              src: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
+              alt: "Apple Notes on a Mac showing a checklist with two items ticked above a lighthouse photo",
+              width: 2032,
+              height: 1072,
+            },
+          ],
+        },
+        {
+          text: [
+            "One Memos user said the people they shared a checklist with couldn’t tick off items. A link works better when your family only needs to read the list. You can set it to expire after a day, a week or a month.",
           ],
         },
       ],
