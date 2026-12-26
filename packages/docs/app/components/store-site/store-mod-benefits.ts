@@ -535,6 +535,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Choose View → Tile Preview. Press Escape to return to the usual canvas.",
   },
+  "designcraft-size-cover": {
+    intro:
+      "Work out how wide to make a book cover so the front, spine and back fit together.",
+    points: [
+      "You can copy the full dimensions and fold positions for your printer without changing the book interior.",
+      "The estimate assumes a perfect-bound book with one trim size. Confirm the binding allowances with your printer.",
+    ],
+    howTo:
+      "Open the interior document and choose Layout → Size cover. Enter the thickness of one sheet and the bleed.",
+  },
+  "designcraft-weigh-copies": {
+    intro:
+      "Estimate how much paper you’ll carry for one booklet or a whole print run.",
+    points: [
+      "You can compare one-sided and two-sided printing using the actual page sizes. An odd final page still uses a sheet.",
+      "The estimate leaves out ink, binding and packaging.",
+    ],
+    howTo:
+      "Choose Layout → Weigh copies and enter the paper weight in grams per square meter, the number of copies and the sides to print.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
