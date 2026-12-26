@@ -100,9 +100,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "You type captions by hand, and only on the first video clip. This build has no hosted AI or automatic transcription.",
   ],
   comfyui: [
-    "ComfyUI is a visual tool for generating and editing images. Each box on the canvas handles one step. Connect the boxes once and you can reuse the whole sequence.",
+    "ComfyUI lets you build a series of steps for generating or editing pictures. Connect the boxes once and reuse them for each new image.",
     "For a product catalog, start with the sample that resizes a photo. Set the width you need, run it on one picture, then save those steps for the next product.",
-    "The sample runs without an AI model. To generate pictures from text, you’ll need your own model files. On a Mac, ComfyUI Desktop requires Apple silicon and at least 8 GB of memory.",
+    "The sample runs without an AI model, but generating pictures from text requires your own model files. ComfyUI Desktop on a Mac requires Apple silicon and at least 8 GB of memory.",
   ],
   compositor: [
     "Compositor is a free photo editor for making posters, covers and other layered graphics on a Mac.",
