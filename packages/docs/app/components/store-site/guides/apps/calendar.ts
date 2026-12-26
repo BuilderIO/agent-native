@@ -39,7 +39,7 @@ export const calendar: AppGuide = {
   snag: "If your week includes recurring meetings, keep Google Calendar handy. Agent-Native Calendar rejected all four sample files with repeating events and directed us to Google Calendar instead.",
   comparison: "Features",
   tradeoff:
-    "**Google lets you ask guests questions when they book.** We couldn’t confirm that option or payment collection in Agent-Native Calendar. Google reserves reminders, payments and checks across several calendars for eligible paid plans. Working location and focus time need an eligible work or school Google Workspace account.",
+    "**Google lets you ask guests questions when they book.** We couldn’t confirm that option or payment collection in Agent-Native Calendar.\n\nGoogle reserves reminders, payments and checks across several calendars for eligible paid plans. Working location and focus time need an eligible work or school Google Workspace account.",
   compatibility: {
     heading: "Can I bring in Outlook or iCloud calendars?",
     body: "**Keep Google Calendar on your phone if you combine schedules.** Its phone apps can show Outlook and iCloud calendars and let you add events there.\n\nThe web version accepts only public links. Keep private calendars private.\n\nWe couldn’t confirm support for calendars outside Google in Agent-Native Calendar.\n\nImporting a file is a separate question. Agent-Native Calendar accepted two files without recurring events.\n\nIt rejected all four files with recurring events and directed imports to Google Calendar instead.",
@@ -50,7 +50,7 @@ export const calendar: AppGuide = {
     },
   },
   takeaway:
-    "**Try Agent-Native Calendar if you already use Google Calendar, like testing new tools and have a spare Google account to test with.** Start with events you wouldn’t mind losing or sharing with another company.\n\n**Stay with Google Calendar if you take bookings from clients, charge for appointments, rely on a phone app or mainly keep a family calendar.** Its free booking page is the safer place to start. Some paid plans add reminders, and some of those add payments.",
+    "**Try Agent-Native Calendar if you already use Google Calendar, like testing new tools and have a spare Google account to test with.** Start with events you wouldn’t mind losing or sharing with another company.\n\n**Stay with Google Calendar if you take bookings from clients, charge for appointments, rely on a phone app or mainly keep a family calendar.** Its free booking page is the safer place to start.\n\nSome paid plans add reminders, and some of those add payments.",
   feedback:
     "Builder.io makes Agent-Native Calendar and runs this site. We grade our own apps by the same rules as the others. Each app’s user feedback sources are listed with its reports.",
   original: "google-calendar",
