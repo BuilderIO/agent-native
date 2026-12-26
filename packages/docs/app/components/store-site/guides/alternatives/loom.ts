@@ -2,9 +2,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
-  credits: [
-    { text: "Agent-Native Clips picture: shown with our Copy chapters mod." },
-  ],
   lead: "What happens when you make your 26th walkthrough? **Loom** caps its free library at 25 videos. **Cap** gives you a native recorder with a local editor, and **Agent-Native Clips** lets you connect your own storage.",
   overview:
     "Recording for work? Agent-Native Clips is free for that too, but you set up the storage yourself. Cap’s free plan covers personal use only, so check its paid desktop license first. Neither replaces Loom on a phone.",
@@ -41,7 +38,7 @@ export const loomAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "How much does Loom cost?",
-          a: "The free plan covers 25 videos of up to five minutes each. Business costs $18 per person a month, and Business + AI costs $24 per person a month. Paying by the year is cheaper. These prices come from a review of December 10, 2026, so check Loom’s own price list before you pay.",
+          a: "The free plan covers 25 videos of up to five minutes each. Business costs $18 per person a month, and Business + AI costs $24 per person a month.\n\nPaying by the year is cheaper. These prices come from a review of December 10, 2026, so check Loom’s own price list before you pay.",
           sources: [
             [
               "ScreenOtter’s Loom review, December 10, 2026. ScreenOtter makes a rival recorder",
@@ -79,7 +76,7 @@ export const loomAlternatives: AlternativesGuide = {
           "Cap records on your computer first. Studio Mode keeps the project local until you export a file or choose a shareable link; Instant Mode uploads as you record, so the link is ready when you stop. Cap’s code is open under AGPLv3 and MIT, and a copy you build yourself needs no paid license.",
         good: [
           "**Trim and tidy for free.** The free Studio editor includes trimming, splitting, blur masks and filler-word cleanup. Cap says local recordings have no time limit.",
-          "**A native app for your computer.** Cap runs on Mac, Windows and Linux. A separate Chrome extension records from the browser. Its code includes an iPhone app, but its download page lists no phone download.",
+          "**A native app for your computer.** Cap runs on Mac, Windows and Linux, and a separate Chrome extension records from the browser. Its code includes an iPhone app, but its download page lists no phone download.",
           "**You can bring Loom videos and your own storage.** On Cap Pro you can import Loom videos, and keep recordings in storage you rent yourself or in Google Drive. You can also run Cap on a server you run yourself.",
         ],
         bad: [
@@ -101,7 +98,7 @@ export const loomAlternatives: AlternativesGuide = {
           },
           {
             q: "How long can I record for free?",
-            a: "As long as you like on your own computer, Cap says. But the table on the same page lists unlimited local recordings only for paid plans, and we haven’t tried a long one. Free share links stop at five minutes each and 25 a month.",
+            a: "As long as you like on your own computer, Cap says. But the table on the same page lists unlimited local recordings only for paid plans, and we haven’t tried a long one.\n\nFree share links stop at five minutes each and 25 a month.",
             sources: [["Cap’s pricing", "https://cap.so/pricing"]],
           },
           {
@@ -139,7 +136,7 @@ export const loomAlternatives: AlternativesGuide = {
           "Loom stores your recordings for you; with Clips you connect your own storage. This review is based on Clips’ documentation, which shows no 25-video limit for connected storage.",
         good: [
           "**Trim for free.** Adjust the ends of a cut on the timeline, with undo.",
-          "**Bring over a public Loom video.** Clips saves a copy when Loom offers a downloadable MP4. Otherwise it uses Loom’s player. We haven’t tried an import.",
+          "**Bring over a public Loom video.** Clips saves a copy when Loom offers a downloadable MP4, and otherwise uses Loom’s player. We haven’t tried an import.",
         ],
         bad: [
           "**Storage can cost extra.** You can connect Builder.io, which has a free tier, or use your own S3-compatible storage. Check what you’ll pay as your library grows.",
@@ -147,7 +144,7 @@ export const loomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How can I tell if I have my own copy of a Loom video?",
-            a: "If the video plays from Loom, you won’t see the Clips editor. Keep the original in Loom in that case. We haven’t tried an import ourselves.",
+            a: "If the video plays from Loom, you won’t see the Clips editor. Keep the original in Loom in that case.\n\nWe haven’t tried an import ourselves.",
             sources: [
               [
                 "How Clips imports from Loom",
@@ -161,7 +158,7 @@ export const loomAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I run Clips on my own server?",
-            a: "Yes. Clips is open source. You’ll need a server to run it and somewhere to store your recordings.",
+            a: "Yes. Clips is open source.\n\nYou’ll need a server to run it and somewhere to store your recordings.",
             sources: [
               [
                 "Agent-Native’s license",
@@ -207,7 +204,7 @@ export const loomAlternatives: AlternativesGuide = {
       caption:
         "Clips’ beta file reader opened all 10 published screen recordings we tried. They were MP4s from Microsoft’s VS Code documentation, not from Loom, and we haven’t tried either Loom importer. We couldn’t run Cap’s editor on the test machine.",
     },
-    body: "**Check the copy before you cancel Loom.** Play the moved video and try a trim. If it still plays from Loom, you don’t have your own copy yet. Cap’s Loom importer needs Cap Pro. Clips needs a server with storage you connect.",
+    body: "**Check the copy before you cancel Loom.** Play the moved video and try a trim.\n\nIf it still plays from Loom, you don’t have your own copy yet. Cap’s Loom importer needs Cap Pro.\n\nClips needs a server with storage you connect.",
     evidence: {
       label: "Cap’s guide to moving from Loom",
       href: "https://cap.so/docs/migrating-to-cap",

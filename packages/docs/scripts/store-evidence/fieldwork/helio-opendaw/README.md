@@ -5,7 +5,7 @@
 - **Apps timed (one open at a time, fresh profile per run):**
   - **Helio 3.18:** native Linux Release64 build from official GitHub tag `3.18` (commit `3fd7a39bd60282003ffaed900eb648ac3fcdb710`, default desktop software renderer `useOpenGLRenderer = false`).
   - **openDAW Studio:** live production web app at `https://opendaw.studio/` (release uuid `fd15acfc-48b9-4f13-b96c-326309ab7083`, date `1798199018176`) in windowed Chrome for Testing `159.0.8154.112` with native GTK file dialogs. openDAW’s timeline, piano roll, MIDI editing and offline WAV mixdown use 2D canvas and CPU audio rather than WebGL2 (its WebGL2 contexts are only used by its optional Shadertoy device/video renderer).
-  - **Ableton Live:** not timed because we don’t have a signed-in copy.
+  - **Ableton Live:** not timed.
 - **Shared test files (self-made CC0):**
   - MIDI score: `dense-24k.mid` (SHA-256 `15b63b91b820e45246c64a8c96cf7884f297f2a15ef2dbf96fa199d23e1003dc`), Format 0 single-track MIDI, 24,000 notes (2,000 twelve-note chords, step 60 ticks, duration 40 ticks at 480 TPQ, exact integers at both Helio 960 TPQ and openDAW 96 TPQ), 120 BPM, 125.00 s, pitches MIDI 42 to 87 (F#2 to D#6), velocity 96.
   - SoundFont: `bench-sine.sf2` (SHA-256 `394c429ab52a1d992edcf36e6ca17c121359d4ab633b6e84f7e0ad70686a87ab`), 3,006-byte SoundFont 2.01 containing one looped 48 kHz 440.000 Hz sine wave (1,200 samples), key range 0 to 127, release ~62 ms, preset `BenchSine` (bank 0, preset 0), loaded into each app’s built-in SoundFont player before timing started.

@@ -120,7 +120,12 @@ export const filmcraft: AppGuide = {
         },
         {
           text: [
-            "We exported 12 timelines from Premiere instead, and none opened correctly. The clips stayed missing even after we showed FilmCraft where to find them. In this one, the clip plays on the left, but the edit can’t use it.",
+            "We exported 12 timelines from Premiere instead, and none opened correctly. The clips stayed missing even after we showed FilmCraft where to find them.",
+          ],
+        },
+        {
+          text: [
+            "In this one, the clip plays on the left, but the edit can’t use it.",
           ],
         },
         {
@@ -177,7 +182,7 @@ export const filmcraft: AppGuide = {
       kind: "images",
       id: "color",
       heading: "Can FilmCraft grade a shot without plug-ins?",
-      body: "**For basic correction, yes.** The scopes sit beside the shot, as they do in Premiere, so you can watch the highlights while you adjust the picture. The makers document separate wheels for shadows, midtones and highlights.\n\n**A look that depends on an OpenFX plug-in needs rebuilding.** FilmCraft’s makers say this release can’t load it.",
+      body: "**For basic correction, yes.** The scopes sit beside the shot, as they do in Premiere, so you can watch the highlights while you adjust the picture.\n\nThe makers document separate wheels for shadows, midtones and highlights.\n\n**A look that depends on an OpenFX plug-in needs rebuilding.** FilmCraft’s makers say this release can’t load it.",
       images: [
         {
           label: "FilmCraft for Mac",
@@ -307,7 +312,7 @@ export const filmcraft: AppGuide = {
   questions: [
     [
       "Is FilmCraft free?",
-      "Yes. FilmCraft is open source and has no subscription. Adobe’s US individual Premiere plan costs $22.99 a month with a yearly commitment, billed monthly.",
+      "Yes. FilmCraft is open source and has no subscription.\n\nAdobe’s US individual Premiere plan costs $22.99 a month with a yearly commitment, billed monthly.",
       "Adobe’s Premiere plans",
       "https://www.adobe.com/products/premiere/plans.html",
     ],
@@ -319,19 +324,19 @@ export const filmcraft: AppGuide = {
     ],
     [
       "Can I recover an edit after a crash?",
-      "FilmCraft’s makers say it keeps automatic saves and a journal of recent changes. We haven’t forced a crash to check recovery. Keep a separate copy of important projects.",
+      "FilmCraft’s makers say it keeps automatic saves and a journal of recent changes. We haven’t forced a crash to check recovery.\n\nKeep a separate copy of important projects.",
       "FilmCraft’s saving and recovery notes",
       "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md",
     ],
     [
       "Will my camera footage open on Windows or Linux?",
-      "Check your recording settings. The makers say 10-bit 4:2:2 H.264 and HEVC require a compatible Mac in version 0.21.1. Try a clip from each camera before committing to the edit.",
+      "Check your recording settings. The makers say 10-bit 4:2:2 H.264 and HEVC require a compatible Mac in version 0.21.1.\n\nTry a clip from each camera before committing to the edit.",
       "FilmCraft’s camera format limits",
       "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L68-L78",
     ],
     [
       "Can I bring a Final Cut Pro timeline into FilmCraft?",
-      "We opened 11 published FCPXML files in FilmCraft’s web edition. None kept the titles on the main timeline. Apple lists FCPXML 1.13 through 1.15 for export. FilmCraft 0.21.1 lists 1.9 through 1.11. Keep your library and original footage.",
+      "We opened 11 published FCPXML files in FilmCraft’s web edition. None kept the titles on the main timeline.\n\nApple lists FCPXML 1.13 through 1.15 for export. FilmCraft 0.21.1 lists 1.9 through 1.11.\n\nKeep your library and original footage.",
       "FilmCraft’s timeline formats",
       "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216-L224",
     ],

@@ -58,7 +58,7 @@ export const graphviz: AppGuide = {
     clipSlide(graphvizCircle),
   ],
   headline: "How does Graphviz Online feel after OmniGraffle?",
-  body: "**Graphviz suits diagrams where the connections matter more than the exact position of each box.** Describe what connects in DOT and the editor lays it out. OmniGraffle gives you more direct control over placement.",
+  body: "**In Graphviz Online you describe the connections in DOT and the editor lays out the diagram.** OmniGraffle gives you more control if each box needs to sit in a particular spot.",
   result:
     "Add a city to a Graphviz Online map by typing one line, and it finds a place for it.",
   snag: "Graphviz Online won’t let you drag a shape or label. Try another layout if a line crosses a heading.",
@@ -105,8 +105,11 @@ export const graphviz: AppGuide = {
   takeaway:
     "**Use Graphviz Online when you already have a list of connections** in a spreadsheet or a script. Keep the DOT text alongside the picture so you can update it. **Stay with OmniGraffle for floor plans, wireframes and diagrams where every line needs to sit in a particular place.**",
   feedback:
-    "We used Graphviz Online in a browser. An OmniGraffle trial required an account, so our comparison of its editing tools comes from the maker’s documentation and user reports. Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback sources are listed with its reports.",
+    "We used Graphviz Online in a browser. An OmniGraffle trial required an account, so our comparison of its editing tools comes from the maker’s documentation and user reports.",
   method: [
+    [
+      "Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback sources are listed with its reports.",
+    ],
     [
       "OmniGraffle is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
@@ -140,7 +143,7 @@ export const graphviz: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can change what stands out without rebuilding the diagram.** A circular layout gives each point a place around the edge. A network layout groups related points so you can see clusters.",
+            "**You can change what stands out without rebuilding the diagram.** A circle puts every city around the edge, while a network layout groups connected cities together.",
           ],
         },
         {
@@ -229,11 +232,11 @@ export const graphviz: AppGuide = {
     {
       kind: "story",
       id: "exact",
-      heading: "Can I put things exactly where I want them in Graphviz Online?",
+      heading: "When is OmniGraffle better for precise layouts?",
       blocks: [
         {
           text: [
-            "**You can’t drag shapes into place.** Graphviz’s documentation shows how to pin a shape by typing coordinates in some layouts. OmniGraffle’s own pictures show rulers, guides, units and scale next to its automatic layout.",
+            "**Choose OmniGraffle if you need rulers, guides and a drawing scale.** Graphviz Online won’t let you drag shapes into place, though Graphviz documents how to pin them with coordinates in some layouts.",
           ],
         },
         {
@@ -260,11 +263,11 @@ export const graphviz: AppGuide = {
     {
       kind: "story",
       id: "share",
-      heading: "Can I save or share a Graphviz Online map?",
+      heading: "Can I show the route map without the code?",
       blocks: [
         {
           text: [
-            "**Copy the page address to give someone an editable copy.** It holds the DOT text and your choice of layout. The code behind Share sends the diagram through two outside services to shorten the link. For sensitive work, keep the text in a file and share it only with the intended readers.",
+            "**You can hide the DOT text and give the map the whole window.** The circular layout makes it easy to trace routes from a city around the rim.",
           ],
         },
         {
@@ -280,12 +283,22 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Works well:** Download gives you an SVG that stays sharp at any size, or a PNG, which comes out smaller on an ordinary screen. In the Agent-Native Mac edition, downloading a picture doesn’t work yet, so use the website for that.",
+            "The website can export a scalable SVG or a PNG, which comes out smaller on an ordinary screen. In the Agent-Native Mac edition, downloading a picture doesn’t work yet, so use the website for that.",
           ],
         },
         {
           text: [
-            "**Falls short:** The plain home page opens with a sample. Bookmark your diagram or save the DOT text so you can find it again. **Fix any error before you reload.** In a copy we ran offline in Chrome 159, reloading erased changes made while an error was showing, with no warning. We didn’t test this in other browsers or the Agent-Native Mac edition.",
+            "For an editable copy, send the page address, which holds the DOT text and layout. The Share code uses two outside services to shorten the link, so send sensitive work privately as a file.",
+          ],
+        },
+        {
+          text: [
+            "Bookmark your diagram or save the DOT text because the home page opens with a sample. **Fix any error before you reload.**",
+          ],
+        },
+        {
+          text: [
+            "In a copy we ran offline in Chrome 159, reloading erased changes made while an error was showing, with no warning. We didn’t test this in other browsers or the Agent-Native Mac edition.",
           ],
         },
       ],

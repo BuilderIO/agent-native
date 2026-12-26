@@ -49,7 +49,7 @@ export const mailcraft: AppGuide = {
   snag: "The Agent-Native version opens a sample mailbox and can read .eml or .mbox files saved on this computer. To use your own account live, download the desktop app from MailCraft.",
   comparison: "Features",
   tradeoff:
-    "**MailCraft’s desktop app looks strongest for handling several inboxes on Linux.** Its makers describe a combined list, rules and Outlook archive imports. Check two things before you move a work account. MailCraft can’t open or save attachments from encrypted messages, and it can’t book a meeting room.",
+    "**MailCraft’s desktop app looks strongest for handling several inboxes on Linux.** Its makers describe a combined list, rules and Outlook archive imports.\n\nCheck two things before you move a work account. MailCraft can’t open or save attachments from encrypted messages, and it can’t book a meeting room.",
   compatibility: {
     heading: "Does MailCraft work with Gmail and Outlook.com?",
     table: {
@@ -95,7 +95,7 @@ export const mailcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Try MailCraft if you miss classic Outlook or want a desktop mail app on Linux.** In MailCraft’s desktop app, start with one account and send yourself a message. If you use Microsoft 365, answer a meeting invitation too. Keep Outlook installed while you check that your account works.\n\n**Stay with Outlook if you depend on Quick Steps or your employer won’t approve another mail app.**",
+    "**Try MailCraft if you miss classic Outlook or want a desktop mail app on Linux.** In MailCraft’s desktop app, start with one account and send yourself a message.\n\nIf you use Microsoft 365, answer a meeting invitation too. Keep Outlook installed while you check that your account works.\n\n**Stay with Outlook if you depend on Quick Steps or your employer won’t approve another mail app.**",
   feedback:
     "We used MailCraft’s documentation, release notes and list of known gaps, along with reports from people who use it. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. Our information about the desktop app comes from MailCraft’s documentation. We used Microsoft pages recorded by December 21, 2026, for Outlook. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it. The GitHub issue quotes shown here are not included in the user-report count.",
   original: "outlook",
@@ -184,12 +184,22 @@ export const mailcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**It depends on the address you send invitations from.** With a Microsoft 365 work account, MailCraft’s desktop guide describes checking when colleagues are free, inviting them, adding a Teams link and tracking replies. The app asks before sending updates or cancellations. We haven’t tried this, so test one invitation with a colleague first.",
+            "**It depends on the address you send invitations from.** With a Microsoft 365 work account, MailCraft’s desktop guide describes checking when colleagues are free, inviting them, adding a Teams link and tracking replies.",
           ],
         },
         {
           text: [
-            "For a personal Outlook.com account, keep using Outlook. MailCraft’s makers warn that invitations, replies and cancellations may never arrive. MailCraft can’t email invitations from a Gmail account or a calendar kept only on your computer.",
+            "The app asks before sending updates or cancellations. We haven’t tried this, so test one invitation with a colleague first.",
+          ],
+        },
+        {
+          text: [
+            "For a personal Outlook.com account, keep using Outlook. MailCraft’s makers warn that invitations, replies and cancellations may never arrive.",
+          ],
+        },
+        {
+          text: [
+            "MailCraft can’t email invitations from a Gmail account or a calendar kept only on your computer.",
           ],
         },
       ],

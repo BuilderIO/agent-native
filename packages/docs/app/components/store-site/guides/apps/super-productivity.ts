@@ -91,7 +91,12 @@ export const superProductivity: AppGuide = {
       blocks: [
         {
           text: [
-            "**It can, provided you estimate the work.** Nine hours of tasks in an eight-hour day is a good reason to move something to tomorrow. A task without an estimate adds nothing to the total, even if it takes all afternoon.",
+            "**It can, provided you estimate the work.** Nine hours of tasks in an eight-hour day is a good reason to move something to tomorrow.",
+          ],
+        },
+        {
+          text: [
+            "A task without an estimate adds nothing to the total, even if it takes all afternoon.",
           ],
         },
         {
@@ -109,7 +114,12 @@ export const superProductivity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, that’s where it has the edge over Todoist.** The timer is built in, according to Super Productivity’s guide, so the task and the hours stay in one place. In Todoist, you’d add the Toggl Track browser extension and an account for it, and it works only in Todoist’s web app.",
+            "**Yes, that’s where it has the edge over Todoist.** The timer is built in, according to Super Productivity’s guide, so the task and the hours stay in one place.",
+          ],
+        },
+        {
+          text: [
+            "In Todoist, you’d add the Toggl Track browser extension and an account for it, and it works only in Todoist’s web app.",
           ],
         },
       ],
@@ -121,7 +131,12 @@ export const superProductivity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Choose Todoist if your phone is where you add most tasks.** Super Productivity has phone apps, but you set up syncing on each device yourself. Its guide says an iPhone picks up a reminder set on another device only after you open the app, so it can arrive too late.",
+            "**Choose Todoist if your phone is where you add most tasks.** Super Productivity has phone apps, but you set up syncing on each device yourself.",
+          ],
+        },
+        {
+          text: [
+            "Its guide says an iPhone picks up a reminder set on another device only after you open the app, so it can arrive too late.",
           ],
         },
         {

@@ -272,7 +272,6 @@ it.each([
   const { container } = render(
     <UserFeedback id="reports" name="Example" reports={item} />,
   );
-  // Count-only cards, including a search with no reports, need no quote column.
   expect(hasFeedbackQuotes(item)).toBe(false);
   expect(container.querySelector("#reports")?.className).toContain(
     "md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]",

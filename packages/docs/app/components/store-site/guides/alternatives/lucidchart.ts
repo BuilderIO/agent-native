@@ -11,9 +11,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchartAlternatives: AlternativesGuide = {
   slug: "lucidchart",
-  lead: "**Lucidchart covers meetings, formal docs and databases in one app, while the free choices here each do one of those jobs well.** Existing diagrams take work to move, so these apps suit new diagrams best.",
+  lead: "**Lucidchart is worth keeping if you need its paid Visio export or have diagrams you can’t afford to rebuild.** The free editors are easier to recommend for new work.",
   overview:
-    "**Excalidraw** is for quick sketching together, **Mermaid Live Editor** turns plain text into diagrams you can track in code, and **drawDB** is built solely for database tables. **draw.io** is for formal diagrams that go to customers. Keep **Lucidchart** if you need its paid Visio export.",
+    "Excalidraw suits group sketches, while Mermaid Live Editor turns text you can track in code into diagrams. Choose drawDB for database tables or draw.io for formal diagrams you send to clients.",
   original: {
     intro:
       "Lucidchart is a web app for polished diagrams of almost every kind, built for teams.",

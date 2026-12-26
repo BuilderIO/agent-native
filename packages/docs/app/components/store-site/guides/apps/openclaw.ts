@@ -87,7 +87,7 @@ export const openclaw: AppGuide = {
     },
   },
   takeaway:
-    "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Try one routine and check the bill before adding others. **Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Its guide explains how tasks run in the cloud.",
+    "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Try one routine and check the bill before adding others.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Its guide explains how tasks run in the cloud.",
   feedback:
     "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides and blog.",
   activity:
@@ -112,7 +112,12 @@ export const openclaw: AppGuide = {
       blocks: [
         {
           text: [
-            "**It can gather the facts, but Manus is better for presenting them.** One example in OpenClaw’s documentation compares the cost of visiting two cities, then tracks the fares. Manus’s guide shows how to edit slides in the app, and we couldn’t find an editor like that in OpenClaw’s guide.",
+            "**It can gather the facts, but Manus is better for presenting them.** One example in OpenClaw’s documentation compares the cost of visiting two cities, then tracks the fares.",
+          ],
+        },
+        {
+          text: [
+            "Manus’s guide shows how to edit slides in the app, and we couldn’t find an editor like that in OpenClaw’s guide.",
           ],
         },
         {
@@ -214,8 +219,16 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "**“Ask me” still allows some changes.** OpenClaw’s guide says it can edit files in the working folder and run commands you’ve already allowed. Check scheduled jobs separately. One owner said the assistant spent a marketing budget on fake followers within minutes. We can’t say which permissions were in effect.",
+            "**“Ask me” still allows some changes.** OpenClaw’s guide says it can edit files in the working folder and run commands you’ve already allowed.",
           ],
+        },
+        {
+          text: [
+            "Check scheduled jobs separately. One owner said the assistant spent a marketing budget on fake followers within minutes.",
+          ],
+        },
+        {
+          text: ["We can’t say which permissions were in effect."],
         },
       ],
       credit: [
@@ -244,7 +257,12 @@ export const openclaw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, if you’re comfortable writing instructions in a text file.** OpenClaw and Manus both document a file called SKILL.md. A simple set of instructions is a good place to start. If a step calls a tool only Manus has, you’ll need to rewrite it.",
+            "**Yes, if you’re comfortable writing instructions in a text file.** OpenClaw and Manus both document a file called SKILL.md.",
+          ],
+        },
+        {
+          text: [
+            "A simple set of instructions is a good place to start. If a step calls a tool only Manus has, you’ll need to rewrite it.",
           ],
         },
         {

@@ -1,3 +1,4 @@
+import { auditionQuote } from "../review-quotes";
 import { auditionTrial } from "../audition-performance";
 import type { GuideData } from "./types";
 
@@ -185,6 +186,7 @@ export const audition: GuideData = {
   feedback: [
     {
       name: "Adobe Audition",
+      quotes: [auditionQuote],
       miss: "**They miss owning it.**",
     },
     {
@@ -226,13 +228,13 @@ export const audition: GuideData = {
     ],
     [
       "Can Audacity remove fan noise without hurting the voice?",
-      "**Steady fan noise is the best case.** Audacity’s guide recommends taking a noise profile from a stretch with just the fan. Listen to what the filter would remove. If you hear words, reduce the strength.",
+      "**Steady fan noise is the best case.** Audacity’s guide recommends taking a noise profile from a stretch with just the fan.\n\nListen to what the filter would remove. If you hear words, reduce the strength.",
       "Audacity’s noise reduction guide",
       "https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction",
     ],
     [
       "Can I use my VST plug-ins?",
-      "**Audacity from its own site supports VST3.** The Agent-Native version of Audacity leaves out outside plug-ins. SoundCraft documents VST3 support in its desktop app. Our test Mac had none installed when we checked its web edition, so we don’t know whether they work there.",
+      "**Audacity from its own site supports VST3.** The Agent-Native version of Audacity leaves out outside plug-ins.\n\nSoundCraft documents VST3 support in its desktop app. Our test Mac had none installed when we checked its web edition, so we don’t know whether they work there.",
       "What Audacity 4 supports",
       "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0",
     ],
@@ -252,5 +254,5 @@ export const audition: GuideData = {
   takeaway:
     "**Choose Audacity** if you record and clean up voices: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\n**Choose SoundCraft** if your recordings are already clean and you want to mix them properly with music.\n\n**Stay with Audition** if you rescue difficult recordings for a living, rely on particular plug-ins, or trade projects with a team that uses Adobe’s apps.",
   method:
-    "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in Audacity opened in Audition with the edits intact. On Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.\n\nAll 20 recordings we edited in SoundCraft’s web edition opened in Audition with the edits intact.\n\nAudition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nAgent-Native installs SoundCraft’s web edition. On a Mac, we mixed six voice clips and three pieces of music. We exported the separate tracks with SoundCraft’s command-line tool.\n\nIn SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition. We didn’t judge the sound by ear.\n\nIn Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right. Nothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files. AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes. Recordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound, https://github.com/karolpiczak/ESC-50. We changed the volume.\n\nIn SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak: the waveforms went from 14 and 27 pixels to 29 each. No audio measurement was made, and we do not claim equal perceived loudness.",
+    "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in Audacity opened in Audition with the edits intact.\n\nOn Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.\n\nAll 20 recordings we edited in SoundCraft’s web edition opened in Audition with the edits intact.\n\nAudition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages.\n\nWe combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nAgent-Native installs SoundCraft’s web edition. On a Mac, we mixed six voice clips and three pieces of music.\n\nWe exported the separate tracks with SoundCraft’s command-line tool.\n\nIn SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition.\n\nWe didn’t judge the sound by ear.\n\nIn Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right.\n\nNothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files.\n\nAI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes.\n\nRecordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound, https://github.com/karolpiczak/ESC-50.\n\nWe changed the volume.\n\nIn SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak: the waveforms went from 14 and 27 pixels to 29 each. No audio measurement was made, and we do not claim equal perceived loudness.",
 };

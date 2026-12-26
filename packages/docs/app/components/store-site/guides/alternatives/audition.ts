@@ -11,10 +11,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const auditionAlternatives: AlternativesGuide = {
   slug: "audition",
-  credits: [
-    works.macleod,
-    { text: "Audacity picture: shown with our Tame sibilance mod." },
-  ],
+  credits: [works.macleod],
   lead: "**Audacity and SoundCraft together can replace much of Adobe Audition for free, though neither does both halves of Audition’s job alone.** Audacity cleans up voices and SoundCraft mixes tracks with music; to move a project out of Audition, plan on exporting separate WAV files per track.",
   overview:
     "**Audacity** is the straightforward choice for recording, trimming and removing steady background noise. **SoundCraft** adds a Pro Tools-style mixer for clean tracks, though its makers still call it pre-alpha. Keep **Audition** for hard audio repairs or teams trading Adobe projects.",
@@ -66,7 +63,7 @@ export const auditionAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can DaVinci Resolve replace Audition?",
-          a: "**It depends on how much repair you do.** Resolve’s free version has an audio section called Fairlight. One person moved there with their VST3 plug-ins and only misses Audition for fixing damaged recordings. Another found it cramped and clumsy.",
+          a: "**It depends on how much repair you do.** Resolve’s free version has an audio section called Fairlight.\n\nOne person moved there with their VST3 plug-ins and only misses Audition for fixing damaged recordings. Another found it cramped and clumsy.",
           sources: [
             [
               "A user on moving to Resolve",
@@ -80,7 +77,7 @@ export const auditionAlternatives: AlternativesGuide = {
         },
         {
           q: "Can I keep using an old copy of Audition?",
-          a: "**It depends on your computer.** One former tester still worked in the CS6 version in 2022. Have a second app ready before you change computers.",
+          a: "**It depends on your computer.** One former tester still worked in the CS6 version in 2022.\n\nHave a second app ready before you change computers.",
           sources: [
             [
               "A former beta tester on Audition",
@@ -106,13 +103,6 @@ export const auditionAlternatives: AlternativesGuide = {
           credit: works.macleod,
         },
         clipSlide(audacityPlay),
-        {
-          src: "/store-preview/guides/audition/tame-sibilance-audacity.webp",
-          alt: "A computer voice recording in Audacity 4 with the Tame sibilance window open, set to start at 5,500 hertz",
-          caption: "Shown with our Tame sibilance mod.",
-          width: 1920,
-          height: 960,
-        },
       ],
       review: {
         intro:
@@ -138,7 +128,7 @@ export const auditionAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Should I get Audacity 4 or stay on version 3?",
-            a: "**It depends on the tools you use.** Version 4 is fine to start with. If you already have a routine that works in 3.7.9, keep it for now. A test version of 4.1, released on December 18, 2026, brings back some of the missing tools, though its makers say to open only copies of your projects in it.",
+            a: "**It depends on the tools you use.** Version 4 is fine to start with.\n\nIf you already have a routine that works in 3.7.9, keep it for now. A test version of 4.1, released on December 18, 2026, brings back some of the missing tools, though its makers say to open only copies of your projects in it.",
             sources: [
               [
                 "Audacity’s release notes",
@@ -148,7 +138,7 @@ export const auditionAlternatives: AlternativesGuide = {
           },
           {
             q: "Which Audacity should I use to record a voice?",
-            a: "**The download from Audacity’s site is the one to record with.** Its manual explains how to choose a microphone. Microphone recording has not been checked in the Agent-Native version.",
+            a: "**The download from Audacity’s site is the one to record with.** Its manual explains how to choose a microphone.\n\nMicrophone recording has not been checked in the Agent-Native version.",
             sources: [
               [
                 "Recording in Audacity",
@@ -217,7 +207,7 @@ export const auditionAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is SoundCraft good for a first podcast?",
-            a: "**No, start with Audacity.** SoundCraft’s menus and buttons left one Audacity user with no idea what to do. Come back to it when you have several voices and music to balance.",
+            a: "**No, start with Audacity.** SoundCraft’s menus and buttons left one Audacity user with no idea what to do.\n\nCome back to it when you have several voices and music to balance.",
             sources: [
               [
                 "An Audacity user on SoundCraft",
@@ -227,7 +217,7 @@ export const auditionAlternatives: AlternativesGuide = {
           },
           {
             q: "Can SoundCraft handle a two-hour interview?",
-            a: "**It depends on the file.** On the Mac, our 44.1 kHz recording lost its ending in a 48 kHz session. When we made them match, all of it came in.",
+            a: "**It depends on the file.** On the Mac, our 44.1 kHz recording lost its ending in a 48 kHz session.\n\nWhen we made them match, all of it came in.",
             sources: [
               [
                 "The bug with long recordings",

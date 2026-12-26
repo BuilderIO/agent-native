@@ -55,8 +55,8 @@ export const freecad: AppGuide = {
   ],
   originalLead:
     "/store-preview/guides/solidworks/control-panel-solidworks.webp",
-  headline: "Where are the tools I know from SOLIDWORKS?",
-  body: "**FreeCAD groups tools by job.** Model the part in Part Design, make a drawing in TechDraw and plan the cuts in CAM.\n\nWhat you select matters too. If a sheet metal tool stays gray, try selecting an edge instead of a face.",
+  headline: "How familiar is FreeCAD after SOLIDWORKS?",
+  body: "**You can still build a part from a sketch, but the tools change with the job.** In FreeCAD you model in Part Design, make a drawing in TechDraw and plan cuts in CAM.\n\nWhat you select matters too. If a sheet metal tool stays gray, try selecting an edge instead of a face.",
   result:
     "For a shop drawing, start with a page template, add your views and dimensions, then export a PDF.",
   snag: "A sheet can look finished before it is. The template comes with example material and tolerance values, and you still have to specify the hole threads and pocket depth.",
@@ -113,7 +113,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "resize-a-part",
       heading: "How easy is it to revise a part?",
-      body: "**FreeCAD works well for families of parts built from the same sketch.** Link a dimension to a spreadsheet and you can change sizes without redrawing the holes. In our plate, the recess stayed put and the threaded holes still went all the way through. Switching sizes meant changing which cell controlled the thickness.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native part we tried, and we haven’t verified that sketches or assembly mates transfer.",
+      body: "**FreeCAD works well for families of parts built from the same sketch.** Link a dimension to a spreadsheet and you can change sizes without redrawing the holes.\n\nIn our plate, the recess stayed put and the threaded holes still went all the way through. Switching sizes meant changing which cell controlled the thickness.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native part we tried, and we haven’t verified that sketches or assembly mates transfer.",
       images: [
         {
           label: "FreeCAD, constrained outline",
@@ -136,7 +136,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "moving-assembly",
       heading: "Can I check how the parts fit together?",
-      body: "**You can check how parts move and where they overlap.** A joint can let a pin slide along its axis, and an exploded view helps someone assemble the parts. For a clearance check, select two parts at a particular position. We haven’t verified automatic collision detection throughout the motion.",
+      body: "**You can check how parts move and where they overlap.** A joint can let a pin slide along its axis, and an exploded view helps someone assemble the parts.\n\nFor a clearance check, select two parts at a particular position. We haven’t verified automatic collision detection throughout the motion.",
       images: [
         {
           label: "FreeCAD, sliding pins",
@@ -159,7 +159,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "flat-pattern",
       heading: "Can I get a flat pattern for a sheet metal shop?",
-      body: "**Yes, with the free SheetMetal add-on.** You can unfold a bent part and send a flat DXF to the shop. Our bracket kept all five holes, but we didn’t bend a physical part. Confirm the bend allowance with the shop before cutting.",
+      body: "**Yes, with the free SheetMetal add-on.** You can unfold a bent part and send a flat DXF to the shop.\n\nOur bracket kept all five holes, but we didn’t bend a physical part. Confirm the bend allowance with the shop before cutting.",
       images: [
         {
           label: "FreeCAD, folded and flat",
@@ -172,7 +172,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "milling",
       heading: "Can I plan the cuts for a CNC mill?",
-      body: "**FreeCAD is useful for spotting problems before you cut.** The simulation showed two slivers of stock left in the corners. The GRBL program covered the pocket and outside profile only, so the threaded holes still needed a separate operation. FreeCAD warned that the machine was missing. We haven’t verified those settings on a mill.",
+      body: "**FreeCAD is useful for spotting problems before you cut.** The simulation showed two slivers of stock left in the corners.\n\nThe GRBL program covered the pocket and outside profile only, so the threaded holes still needed a separate operation. FreeCAD warned that the machine was missing, and we haven’t verified those settings on a mill.",
       images: [
         {
           label: "FreeCAD, cutter paths",
@@ -190,8 +190,23 @@ export const freecad: AppGuide = {
   takeaway:
     "**We’d switch for new parts we make ourselves.** FreeCAD let us revise the same part, put it on a sheet and see what the cutter would leave behind. Before moving older FreeCAD designs, try changing a dimension and checking every feature that depends on it.\n\n**We’d keep SOLIDWORKS for customers who send native parts back for revisions.** Ask whether a STEP solid is enough. If the next person needs to move a hole by editing your sketch, keep the original design in SOLIDWORKS.",
   feedback:
-    "An AI agent worked in FreeCAD 26.3.0’s own window on Linux for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats. Seventeen passed the geometry checks. The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks. A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.\n\nWe checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits. Each app’s user feedback sources are listed with its reports. Most of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
+    "An AI agent worked in FreeCAD 26.3.0’s own window on Linux for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats.",
   method: [
+    ["Seventeen passed the geometry checks."],
+    [
+      "The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks.",
+    ],
+    [
+      "A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.",
+    ],
+    [
+      "We checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits.",
+    ],
+    ["Each app’s user feedback sources are listed with its reports."],
+    [
+      "Most of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative.",
+    ],
+    ["Last updated December 2026."],
     [
       "SOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],

@@ -36,11 +36,11 @@ export const materialcraft: AppGuide = {
     alt: "Connected blocks and a glazed green tile on a rounded cube in MaterialCraft on Mac",
   },
   slides: [],
-  headline: "How does it feel next to Designer?",
-  body: "**A change to one block can affect the whole surface.** You can see the result on a model and turn a setting into a slider for later adjustments.",
+  headline: "How familiar is MaterialCraft after Substance 3D Designer?",
+  body: "**You still connect blocks to build a material and see the result on a model.** You can turn a setting into a slider, but you can’t send those controls to Painter as an SBSAR file.",
   result:
     "For a simple wall or painted surface, MaterialCraft covers the whole job. You can build the pattern, see it on a model, adjust it with sliders and save the images a game or 3D app needs.",
-  snag: "Check the pattern at the size you need. Dirt 4 gave an error at 1024 pixels with the Mac command-line tool. Try a smaller size or another pattern before building the rest of the material.",
+  snag: "Dirt 4 gave an error at 1024 pixels with the Mac command-line tool. Check the size you need before building the rest of the material.",
   comparison: "Features",
   tradeoff:
     "**MaterialCraft has the basic tools and a big library of ready-made parts.** Designer still wins on what happens afterward. Its SBSAR files carry your sliders into other apps. It also gives you more freedom with fonts.",
@@ -72,7 +72,7 @@ export const materialcraft: AppGuide = {
         },
       ],
     },
-    body: "**Keep your original Designer project.** MaterialCraft’s makers don’t promise that every change will transfer back. Check the pattern at the size you need. Dirt 4 gave an error at 1024 pixels with the Mac command-line tool.",
+    body: "**Keep the original Designer project because MaterialCraft’s makers don’t promise every change will transfer back.** Check the size you need, since Dirt 4 gave an error at 1024 pixels with the Mac command-line tool.",
     evidence: {
       label: "MaterialCraft’s file formats",
       href: "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
@@ -83,7 +83,7 @@ export const materialcraft: AppGuide = {
       kind: "images",
       id: "ready-made-parts",
       heading: "Do I need to draw every tile by hand?",
-      body: "**No. You can change the color of every tile at once.** In this glazed pattern, one block controls the color and another softens the edges. We built and rendered the pattern with MaterialCraft’s Mac command-line tool (0.5.0), then opened the project in the Mac app.\n\nFor a quicker start, try a library pattern at the size you need. The Mac command-line tool rendered 163 of 180 library items at 1024 pixels. The other 17 failed.",
+      body: "**One block changes the color of every tile in this glazed pattern, while another softens the edges.** We built and rendered the pattern with MaterialCraft’s Mac command-line tool (0.5.0), then opened the project in the Mac app.\n\nFor a quicker start, try a library pattern at the size you need. The Mac command-line tool rendered 163 of 180 library items at 1024 pixels and failed on the other 17.",
       images: [
         {
           label: "MaterialCraft, Mac editor",
@@ -154,7 +154,47 @@ export const materialcraft: AppGuide = {
   takeaway:
     "**Switch if you make your own materials and only need the finished images.** MaterialCraft suits game projects, 3D scenes and anyone learning how materials are built. If you already have Designer projects, open copies of the ones you care about most before you cancel anything.\n\n**Stay with Designer if other people adjust your materials.** The same goes if you sell them, or if a deadline depends on a detailed one. When MaterialCraft stops on a block, you’ll have to simplify it or make the material smaller, and even that doesn’t always help.",
   feedback:
-    "The features grade checks Designer and MaterialCraft against the same 18 tools. Get installs MaterialCraft’s web edition. For the features we tried, we used the web edition for Designer projects, and the Mac app and its command-line tool for the rest. We also used its makers’ documentation and source code. Every Designer row comes from Adobe’s documentation. We tried 12 Designer projects in MaterialCraft’s web edition (0.5.0) and Designer 16.1.2, both on Mac. Other people made and published all 12. Five are metals built from the same six blocks with different values. We opened each one in MaterialCraft within 15 minutes, changed one value, saved it as SBS and opened the copy in Designer next to the original with the same change. Partway through, we set a 30-minute limit for recalculating after the change. Two projects got a second try because the first ended without a result, and only the second counts. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers. Two of the 7, a stone and a rust, showed finer detail than the originals. MaterialCraft saves a picture size of 1024 px into the copy. Those originals set none, so Designer draws them at 256 px. The readers disagreed about the last one, a set of wood planks. The other five copies are the metals. They opened in Designer without the connections between their blocks, and our change wasn’t in place there. In MaterialCraft, their specular and gloss pictures were black, though the originals show colors in Designer. We didn’t score how the other seven looked inside MaterialCraft, because we hadn’t set the two apps to the same picture size or the same 3D light. That was our mistake, and we decided to leave that comparison out after seeing the readers’ answers. SBS is Designer’s own format, so we count its Compatibility as 100. We didn’t test compatibility separately. Bug reports illustrate specific problems and don’t count toward user feedback grades.",
+    "The features grade checks Designer and MaterialCraft against the same 18 tools. Get installs MaterialCraft’s web edition.",
+  method: [
+    [
+      "For the features we tried, we used the web edition for Designer projects, and the Mac app and its command-line tool for the rest. We also used its makers’ documentation and source code.",
+    ],
+    ["Every Designer row comes from Adobe’s documentation."],
+    [
+      "We tried 12 Designer projects in MaterialCraft’s web edition (0.5.0) and Designer 16.1.2, both on Mac.",
+    ],
+    [
+      "Other people made and published all 12. Five are metals built from the same six blocks with different values.",
+    ],
+    [
+      "We opened each one in MaterialCraft within 15 minutes, changed one value, saved it as SBS and opened the copy in Designer next to the original with the same change. Partway through, we set a 30-minute limit for recalculating after the change.",
+    ],
+    [
+      "Two projects got a second try because the first ended without a result, and only the second counts. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers.",
+    ],
+    [
+      "Two of the 7, a stone and a rust, showed finer detail than the originals.",
+    ],
+    [
+      "MaterialCraft saves a picture size of 1024 px into the copy. Those originals set none, so Designer draws them at 256 px.",
+    ],
+    ["The readers disagreed about the last one, a set of wood planks."],
+    [
+      "The other five copies are the metals. They opened in Designer without the connections between their blocks, and our change wasn’t in place there.",
+    ],
+    [
+      "In MaterialCraft, their specular and gloss pictures were black, though the originals show colors in Designer.",
+    ],
+    [
+      "We didn’t score how the other seven looked inside MaterialCraft, because we hadn’t set the two apps to the same picture size or the same 3D light. That was our mistake, and we decided to leave that comparison out after seeing the readers’ answers.",
+    ],
+    [
+      "SBS is Designer’s own format, so we count its Compatibility as 100. We didn’t test compatibility separately.",
+    ],
+    [
+      "Bug reports illustrate specific problems and don’t count toward user feedback grades.",
+    ],
+  ],
   original: "substance-3d-designer",
   studies: {},
   notes: {
@@ -226,6 +266,13 @@ export const materialcraft: AppGuide = {
     },
     {
       name: "Substance 3D Designer",
+      quotes: [
+        {
+          text: "I've done a bit of texturing with Substance Designer and really liked the approach, just not been doing this kind of 3D work lately.",
+          source: "Hacker News, July 4, 2021",
+          href: "https://news.ycombinator.com/item?id=27733108",
+        },
+      ],
     },
   ],
 };

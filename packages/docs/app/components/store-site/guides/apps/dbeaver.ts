@@ -99,9 +99,14 @@ export const dbeaver: AppGuide = {
   },
   takeaway:
     "**Switch to DBeaver Community** if you need more than two tabs for everyday queries and edits, or want a free way to explore databases at work.\n\n**Keep DataGrip** if you often rename columns across queries or compare whole tables. It’s free for non-commercial use.\n\n**Keep TablePlus** if you like its simpler layout or often turn query results into charts.",
-  feedback:
-    "This review covers DBeaver Community for Mac. We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite. The feature comparison uses DataGrip as the reference. Most of DBeaver’s user feedback comes from Hacker News.",
+  feedback: "This review covers DBeaver Community for Mac.",
   method: [
+    [
+      "We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite.",
+    ],
+    [
+      "The feature comparison uses DataGrip as the reference. Most of DBeaver’s user feedback comes from Hacker News.",
+    ],
     [
       "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community.",
     ],
@@ -110,7 +115,7 @@ export const dbeaver: AppGuide = {
   studies: {
     "everyday-query": {
       heading: "Can DBeaver handle everyday queries?",
-      body: "Yes. **You can read the results without leaving the SQL editor**, and DBeaver’s guide explains how to get suggestions for table and column names as you type. **Showing 50,000 rows can pause the app.** After we raised the row limit from its usual 200, DBeaver paused for about 20 seconds with PostgreSQL and about eight with SQLite, then recovered on its own. Raise the limit only as far as you need.",
+      body: "**You can read the results without leaving the SQL editor**, and DBeaver’s guide explains how to get suggestions for table and column names as you type.\n\n**Showing 50,000 rows can pause the app.** After we raised the row limit from its usual 200, DBeaver paused for about 20 seconds with PostgreSQL and about eight with SQLite, then recovered on its own.",
       images: [
         {
           label: "DBeaver",
@@ -140,8 +145,8 @@ export const dbeaver: AppGuide = {
       ],
     },
     "fixing-data": {
-      heading: "Can DBeaver stop me breaking live data?",
-      body: "It helps a lot, once you tell it which database is live. A changed cell waits until you save, and you can read the SQL first. **DBeaver’s guide says the Production setting marks the connection in red and asks you to confirm changes.** One person who works this way says, “I sorta stopped making unrecoverable mistakes.” Check the connection type before you edit live data. DataGrip and TablePlus also hold table edits until you submit them.",
+      heading: "Can I check a database edit before it goes live?",
+      body: "**You can read the SQL behind a changed cell before you save it.** DataGrip and TablePlus also hold table edits until you submit them.\n\nCheck the connection type before editing live data. DBeaver’s guide says the Production setting marks the connection in red and asks you to confirm changes.\n\nOne person who works this way says, “I sorta stopped making unrecoverable mistakes.”",
       images: [
         {
           label: "DBeaver, a change waiting",
@@ -194,7 +199,7 @@ export const dbeaver: AppGuide = {
     },
     "database-diagram": {
       heading: "Can DBeaver show how my tables connect?",
-      body: "Yes. **Follow the lines to see which columns connect two tables.** That saves guesswork when you write a join. DataGrip and TablePlus draw those links too.",
+      body: "**DBeaver shows which columns connect two tables, so you can see how to join them.** DataGrip and TablePlus draw those links too.",
       images: [
         {
           label: "DBeaver",
@@ -222,7 +227,7 @@ export const dbeaver: AppGuide = {
     },
     "slow-query": {
       heading: "Can DBeaver tell me why a query is slow?",
-      body: "It can show you where to look. DBeaver displays the plan PostgreSQL intends to use, but **the costs beside the steps are estimates.** DataGrip shows a similar tree. A visual query plan is still an open request in TablePlus. DBeaver’s guide says SQL Server and ClickHouse plans require a paid edition.",
+      body: "**DBeaver shows which steps PostgreSQL expects to cost the most.** These are estimates, so the plan tells you where to investigate.\n\nDataGrip shows a similar tree, while a visual query plan is still an open request in TablePlus. DBeaver’s guide says SQL Server and ClickHouse plans require a paid edition.",
       images: [
         {
           label: "DBeaver",
@@ -276,6 +281,12 @@ export const dbeaver: AppGuide = {
       "**Yes, if you connect an AI service or a local model.** DBeaver’s guide lists OpenAI, GitHub Copilot and Ollama as options for turning a question into SQL.",
       "DBeaver’s AI chat",
       "https://github.com/dbeaver/dbeaver/wiki/AI-chat",
+    ],
+    [
+      "Can a coding assistant use DBeaver through MCP?",
+      "**DBeaver Community connects through DataDam, an online service you sign in to.** DBeaver’s guide puts a local MCP server in the paid editions.",
+      "DBeaver’s DataDam MCP guide",
+      "https://github.com/dbeaver/dbeaver/wiki/DataDam-MCP",
     ],
     [
       "What can mods add to DBeaver?",

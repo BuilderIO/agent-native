@@ -5,9 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const solidworksAlternatives: AlternativesGuide = {
   slug: "solidworks",
-  lead: "**Neither SolidCraft nor FreeCAD replaces SOLIDWORKS for editing native SOLIDWORKS sketches and assemblies.** Moving works best for new parts: **FreeCAD** takes a design all the way to CNC toolpaths, while **SolidCraft** puts a modern modeling timeline in your browser.",
+  lead: "**Keep SOLIDWORKS if you need to edit the sketches or mates in an existing assembly.** For new parts, SolidCraft lets you model in a browser and FreeCAD can also plan the cuts for a CNC mill.",
   overview:
-    "**A STEP export carries the finished shape, not the sketches or mates behind it**, so revising a client’s SOLIDWORKS assembly still points you back to SOLIDWORKS. Between the free apps, FreeCAD goes further into machining and drawings, while SolidCraft suits 3D-printed parts and browser access.",
+    "A STEP copy carries the shape but leaves the design history behind. SolidCraft suits parts you plan to print, while FreeCAD goes further with shop drawings and machining.",
   original: {
     intro:
       "SOLIDWORKS Design Standard links parts to assemblies and the drawings a shop uses.",
