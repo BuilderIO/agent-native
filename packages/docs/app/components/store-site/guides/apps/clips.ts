@@ -106,6 +106,29 @@ export const clips: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "fix-a-mistake",
+      heading: "Can I cut a mistake off the start or end?",
+      blocks: [
+        {
+          text: [
+            "**Yes, and trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back. Loom charges for trimming. **A trim only changes what plays.** The cut parts are still in the original file, so if they show something private, export the edited video, check it and share a new upload of that. The editor is still a preview that you have to switch on.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Agent-Native Clips",
+              src: "/store-preview/guides/clips/clips-cut.webp",
+              alt: "The Agent-Native Clips editor with the first and last parts of a recording grayed out on the timeline",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "hide-private-details",
       heading: "Can I hide an email address in a recording?",
       blocks: [
