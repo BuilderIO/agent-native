@@ -68,7 +68,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can look up a price with XLOOKUP or narrow a list with FILTER.** Both worked, as did the other seven formulas we tried. When we changed a quantity, the total updated. Check Univer’s list if you rely on a particular Excel function.",
+            "**You can look up a price with XLOOKUP or narrow a list with FILTER.** Both worked, as did the other seven formulas we tried. When we changed a quantity, the total updated. Check Univer’s list of supported formulas if you rely on a particular Excel function.",
           ],
         },
       ],
@@ -116,7 +116,7 @@ export const univer: AppGuide = {
           app: "Excel workbook (.xlsx), free version",
           cells: [
             { status: "missing", text: "Paid feature" },
-            "Univer lists Excel import and export as commercial features, from $99 a month. The commercial version is untried here.",
+            "Univer lists Excel import and export as commercial features, from $99 a month. We haven’t tried the commercial version.",
           ],
         },
         {
