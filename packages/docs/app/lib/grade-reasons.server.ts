@@ -1369,6 +1369,11 @@ export const gradeReasons: Partial<
         sentence: "19 files had clear results.",
         status: "Not graded",
       },
+      Performance: {
+        sentence:
+          "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
+        status: "Not graded",
+      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
@@ -1395,7 +1400,7 @@ export const gradeReasons: Partial<
     "Microsoft PowerPoint": {
       Performance: {
         sentence:
-          "We haven’t graded PowerPoint for speed. In a trial run, two of the three jobs were too quick to time reliably.",
+          "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
         status: "Not graded",
       },
     },
@@ -2109,6 +2114,11 @@ export const gradeReasons: Partial<
         sentence: "19 files had clear results.",
         status: "Not graded",
       },
+      Performance: {
+        sentence:
+          "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
+        status: "Not graded",
+      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
@@ -2118,7 +2128,7 @@ export const gradeReasons: Partial<
     "Microsoft PowerPoint": {
       Performance: {
         sentence:
-          "We haven’t graded PowerPoint for speed. In a trial run, two of the three jobs were too quick to time reliably.",
+          "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
         status: "Not graded",
       },
     },
