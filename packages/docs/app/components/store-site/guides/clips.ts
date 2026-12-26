@@ -102,6 +102,15 @@ export const graphvizLayout: StudyClip = {
   alt: "A made-up list of ferry routes in Graphviz Online. Choosing circo in the Engine menu redraws the map with Harbor in the middle and the other stops around it. The map is moved and put back, then dot brings back the first layout.",
 };
 
+export const graphvizNetwork: StudyClip = {
+  src: "/store-preview/guides/graphviz-review/network-graphviz-clip.mp4?v=cacbb42aca",
+  poster:
+    "/store-preview/guides/graphviz-review/network-graphviz-clip.webp?v=4b48790314",
+  width: 1280,
+  height: 800,
+  alt: "Airline routes laid out as a network with the fdp engine in Graphviz Online, with the DOT text on the left and the graph on the right. Dragging pans the whole network inside the frame, then back to where it started.",
+};
+
 export const graphvizFormat: StudyClip = {
   src: "/store-preview/guides/graphviz-review/picture-graphviz-clip.mp4?v=cc5efe1645",
   poster:
