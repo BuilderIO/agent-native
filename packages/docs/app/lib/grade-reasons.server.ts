@@ -626,7 +626,7 @@ export const gradeReasons: Partial<
     muCommander: {
       Compatibility: {
         sentence:
-          "Two folder copies stalled in muCommander. When we tried again, its file panes wouldn’t open the test folders.",
+          "All ten of our test copies stopped partway in muCommander. We don't know whether the app or our test Mac caused it, so we haven't graded it.",
         status: "Not tested",
       },
       "User feedback": {
