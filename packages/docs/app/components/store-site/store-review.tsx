@@ -5,7 +5,12 @@ import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
-import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
+import {
+  ClipFigure,
+  GuideStudies,
+  InlineText,
+  paragraphs,
+} from "./guides/studies";
 import { reviewPictures, reviewWindows } from "./guides/study-pictures";
 import { switchingFor } from "./guides/switching";
 import { appClip } from "./store-app-clips";
@@ -399,8 +404,12 @@ export function StoreReview({
           />
           <HowWeGrade original={original.name}>
             <p className={text}>{review.edition}</p>
-            {review.feedback && <p className={text}>{review.feedback}</p>}
-            {review.method?.map((parts, i) => (
+            {review.feedback?.split("\n\n").map((part, i) => (
+              <p key={i} className={text}>
+                {part}
+              </p>
+            ))}
+            {review.method?.flatMap(paragraphs).map((parts, i) => (
               <p
                 key={i}
                 className={text + " [&_a]:underline! [&_a]:underline-offset-4"}

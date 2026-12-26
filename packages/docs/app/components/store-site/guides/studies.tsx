@@ -76,7 +76,7 @@ export function ClipFigure({ clip }: { clip: StudyClip }) {
 }
 
 /** A text block may carry several paragraphs; each becomes its own paragraph. */
-function paragraphs(parts: Inline[]): Inline[][] {
+export function paragraphs(parts: Inline[]): Inline[][] {
   const all: Inline[][] = [];
   let current: Inline[] = [];
   for (const part of parts) {
