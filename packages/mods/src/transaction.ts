@@ -373,6 +373,88 @@ export function project(dir: string) {
       to,
     ]);
   }
+  // Some apps commit files that their own filters would rewrite, such as media
+  // that skipped Git LFS. Git then reports them as changed although their bytes
+  // still match the commit.
+  function sameBytes(dir: string, against: string[], index?: string) {
+    const fields = git(
+      dir,
+      [
+        "diff",
+        "--raw",
+        "-z",
+        "--no-abbrev",
+        "--no-renames",
+        "--diff-filter=M",
+        ...against,
+      ],
+      undefined,
+      index,
+    ).split("\0");
+    const files: { mode: string; blob: string; path: string }[] = [];
+    for (let i = 0; i + 1 < fields.length; i += 2) {
+      const [from = "", mode = "", blob = ""] = (fields[i] ?? "").split(" ");
+      const path = fields[i + 1] ?? "";
+      if (from === ":" + mode && mode.startsWith("100"))
+        files.push({ mode, blob, path });
+    }
+    if (!files.length) return [];
+    const raw = git(dir, [
+      "hash-object",
+      "--no-filters",
+      "--",
+      ...files.map((f) => f.path),
+    ]).split("\n");
+    return files.filter((f, i) => raw[i] === f.blob);
+  }
+  function stage(dir: string, base: string, index?: string) {
+    git(dir, ["add", "-A", "--", "."], undefined, index);
+    const same = sameBytes(dir, ["--cached", base], index);
+    if (same.length)
+      git(
+        dir,
+        ["update-index", "-z", "--index-info"],
+        same.map((f) => f.mode + " " + f.blob + "\t" + f.path + "\0").join(""),
+        index,
+      );
+  }
+  const held = (dir: string) => dir + "-removing";
+  function restoreWorkspace(dir: string) {
+    if (existsSync(dir) || !existsSync(held(dir))) return;
+    git(root, ["worktree", "move", held(dir), dir]);
+  }
+  // Returns the folder that still holds edits, or nothing once it is removed.
+  function removeWorkspace(dir: string): string | undefined {
+    const files = (at: string) => {
+      const entries = git(at, [
+        "status",
+        "--porcelain",
+        "-z",
+        "--ignored",
+        "--untracked-files=all",
+      ]).split("\0");
+      const same = sameBytes(at, []).map((f) => " M " + f.path);
+      return { same, edits: entries.filter((e) => e && !same.includes(e)) };
+    };
+    const { same, edits } = files(dir);
+    if (edits.length) return dir;
+    if (!same.length) {
+      git(root, ["worktree", "remove", dir]);
+      return undefined;
+    }
+    // Git calls those files modified and only removes them by force. Take the
+    // folder away from its known path first, so a late save cannot land in it,
+    // and check it again there.
+    const away = held(dir);
+    if (existsSync(away)) return away;
+    git(root, ["worktree", "move", dir, away]);
+    if (files(away).edits.length) {
+      restoreWorkspace(dir);
+      return existsSync(away) ? away : dir;
+    }
+    git(root, ["worktree", "remove", "--force", away]);
+    return existsSync(dir) ? dir : undefined;
+  }
   function verify(
     o: Operation,
     step: Change,
@@ -384,7 +466,7 @@ export function project(dir: string) {
     // stage the working copy over a separate edit in the candidate.
     const staging = resolving ? index : undefined;
     if (resolving) git(dir, ["read-tree", o.cursor], undefined, staging);
-    git(dir, ["add", "-A", "--", "."], undefined, staging);
+    stage(dir, o.cursor, staging);
     const tree = git(dir, ["write-tree"], undefined, staging);
     const patch = delta(o.cursor, tree);
     check(
@@ -611,7 +693,7 @@ export function project(dir: string) {
         // stats so same-size edits within one clock tick are read again.
         rmSync(scratch);
         staged(["read-tree", o.cursor]);
-        staged(["add", "-A", "--", "."]);
+        stage(dir, o.cursor, scratch);
         check(
           staged(["write-tree"]) === after,
           "Candidate changed. Verify it again.",
@@ -716,28 +798,25 @@ export function project(dir: string) {
   }
   function finishPublished(o: Operation) {
     const dir = o.workspace;
+    restoreWorkspace(dir);
     if (!existsSync(dir)) return;
     const current = checkCandidate(o, true);
     // The detached checkout still points at the original base. Move only
     // its HEAD to the checked payload so Git can remove it without force.
     if (current !== o.cursor)
       git(dir, ["update-ref", "--no-deref", "HEAD", o.cursor, current]);
+    const left = removeWorkspace(dir);
     check(
-      !git(dir, [
-        "status",
-        "--porcelain",
-        "--ignored",
-        "--untracked-files=all",
-      ]),
+      !left,
       "Mods already published. Save the remaining edits in " +
-        dir +
+        left +
         " before retrying.",
       3,
     );
-    git(root, ["worktree", "remove", dir]);
   }
   function discardInterrupted(id: string, base: string) {
     const workspace = join(common, "agent-native", "candidates", id);
+    restoreWorkspace(workspace);
     // A journal may belong to a resolution the user is still editing.
     if (existsSync(journal(id)) || !existsSync(workspace)) return;
     const entry = "worktree " + workspace + "\0HEAD " + base + "\0detached";
@@ -746,16 +825,9 @@ export function project(dir: string) {
       git(root, ["worktree", "list", "--porcelain", "-z"])
         .split("\0\0")
         .includes(entry) &&
-      !git(workspace, [
-        "status",
-        "--porcelain",
-        "--ignored",
-        "--untracked-files=all",
-      ])
-    ) {
-      git(root, ["worktree", "remove", workspace]);
+      !removeWorkspace(workspace)
+    )
       rmSync(join(common, "agent-native", id + ".index"), { force: true });
-    }
   }
   function change(mods: Mod[], remove: string[] = [], plan = false) {
     return withLease(common, (id, directory) => {
@@ -843,7 +915,10 @@ export function project(dir: string) {
       guard(op);
       mkdirSync(candidates, { recursive: true });
       // A plan or an update check can reclaim the lease before the retry.
-      for (const abandoned of readdirSync(candidates))
+      const found = readdirSync(candidates).map((name) =>
+        name.replace(/-removing$/, ""),
+      );
+      for (const abandoned of new Set(found))
         if (
           /^[\da-f-]{36}$/.test(abandoned) &&
           existsSync(join(common, "agent-native", "dead-" + abandoned))

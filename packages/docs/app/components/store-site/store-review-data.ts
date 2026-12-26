@@ -1,14 +1,15 @@
+export const reviewLinkLabel = (name: string) => `Read our ${name} review`; // i18n-ignore: Only English pages link to the reviews.
+
 // The comparison and the individual reviews use the same test records.
 // These notes explain how those results affect a particular job.
 export const reviewCopy = {
   good: "The good",
   bad: "The bad",
   related: "Related guides", // i18n-ignore: English editorial reviews and their Markdown mirrors only.
-  link: "Read the review and benchmarks", // i18n-ignore: Only English listings and comparisons link to the reviews.
   guide: "Compare free Photoshop alternatives",
   original: "When to keep Photoshop",
   keep: "If a designer needs to replace a Smart Object or run your action set, keep the Photoshop master. This matters for Curves in Compositor too. Its PSD writer leaves out adjustment layers.",
-  outside: "We haven’t scored these apps in this comparison.",
+  outside: "These apps have no score in this comparison.",
   choices: [
     [
       "Photopea",

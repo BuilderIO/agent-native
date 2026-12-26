@@ -15,8 +15,6 @@ export const googlePhotos: OriginalGuide = {
     {
       src: "/store-preview/guides/google-photos/home-google-photos.webp",
       alt: "The Google Photos home screen on a phone, with memories above recent photos",
-      caption:
-        "Google Photos puts **memories at the top and your newest photos below**.",
       source: "https://www.google.com/photos/about/",
       width: 1800,
       height: 993,
@@ -24,8 +22,6 @@ export const googlePhotos: OriginalGuide = {
     {
       src: "/store-preview/guides/google-photos/documents-google-photos.webp",
       alt: "The Documents page in Google Photos, with groups for receipts, notes and recipes",
-      caption:
-        "Google Photos groups **screenshots, receipts and recipes** under Documents.",
       source: "https://www.google.com/photos/about/",
       width: 1168,
       height: 1000,
@@ -35,5 +31,28 @@ export const googlePhotos: OriginalGuide = {
     "Google gives you 15 GB free, shared with Gmail and Drive. In the US, 100 GB costs $1.99 a month and 5 TB costs $19.99. Checked December 2026.",
   choices: [],
   guideLink: "Compare the free Google Photos alternative",
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "immich-share-an-album",
+      heading: "Can relatives add pictures without an account?",
+      body: "Immich’s guide says you can let guests upload through a shared link. **Guest uploads start off, and everyone needs a way to reach your server.** You can give the link a password and an end date. The Agent-Native edition isn’t set up for other devices to connect, so relatives can’t use it that way.",
+      images: [
+        {
+          label: "Immich",
+          src: "/store-preview/guides/immich/shared-album-immich.webp",
+          alt: "A shared Immich album with an arrow pointing to the Share button at the top",
+          width: 1636,
+          height: 1908,
+        },
+      ],
+      credit: [
+        "Picture: ",
+        {
+          text: "Immich's sharing guide",
+          href: "https://docs.immich.app/features/sharing",
+        },
+      ],
+    },
+  ],
 };

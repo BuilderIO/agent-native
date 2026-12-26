@@ -4,14 +4,16 @@ import type { reviewReport } from "../../lib/store-review.server";
 import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
-import { needsCredit } from "./guides/picture-credits";
+import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
-import { appClip, openingWindow } from "./store-app-clips";
+import { reviewPictures, reviewWindows } from "./guides/study-pictures";
+import { switchingFor } from "./guides/switching";
+import { appClip } from "./store-app-clips";
 import { GoodAndBad } from "./store-app-review";
-import { FeedbackMethod, UserFeedback } from "./store-community";
+import { UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
-import { isReleased, storeApps } from "./store-content";
+import { englishTextExplainsPause, storeApps } from "./store-content";
 import { Customization } from "./store-customization";
 import { development } from "./store-development";
 import { Development } from "./store-development-chart";
@@ -22,8 +24,10 @@ import { appIcon, EvenIcon } from "./store-even-icon";
 import { PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
 import { gradePanels } from "./store-grade-preview";
+import type { GradeReasons } from "./store-grade-reasons";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import {
+  Credits,
   FileCompatibility,
   HowWeGrade,
   Prices,
@@ -39,6 +43,7 @@ import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
+import { developmentReasons, gradeColumns } from "./store-scoring";
 
 const text =
   "m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
@@ -47,14 +52,19 @@ const section =
 const heading = "m-0 text-2xl font-medium tracking-tight";
 const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
-  compare: "Compare more ",
-  alternatives: " alternatives side by side",
-  verdict: "Would we switch?", // i18n-ignore: English review routes only.
+  compare: "Compare other ",
+  alternatives: " alternatives",
+  verdict: "Should you switch?", // i18n-ignore: English review routes only.
 };
 
-// Reviews don't link to the app page, which credits every clip. These two show
+// Reviews don't link to the app page, which credits every clip. These show
 // their opening clip's credit further down, under a picture or another clip.
-const creditedBelow = new Set(["lightcraft", "vectorcraft"]);
+const creditedBelow = new Set([
+  "graphviz",
+  "lightcraft",
+  "syncthing",
+  "vectorcraft",
+]);
 
 export function StoreReview({
   review,
@@ -75,7 +85,12 @@ export function StoreReview({
   const trial = trials.at(0);
   const extras = trials.slice(1);
   const fieldwork = trial && { trial, additionalTrials: extras };
-  const { compatibility, pairs } = review;
+  const { compatibility } = review;
+  const switching = switchingFor(
+    review.original,
+    [review],
+    compatibility.samples ? undefined : compatibility,
+  );
   const reports = [
     {
       id: "reports-" + review.id,
@@ -97,7 +112,8 @@ export function StoreReview({
       { ...product, item: highlights.length ? { ...item, quotes: [] } : item },
     ];
   });
-  const windows = pairs?.windows ?? [openingWindow(review), original.window];
+  const windows = reviewWindows(review);
+  const pictures = reviewPictures(review);
   const timings =
     trial && original.performance && review.performance
       ? {
@@ -111,49 +127,60 @@ export function StoreReview({
       name: app.name,
       icon: appIcon(app),
       shot: windows[0],
-      slides: pairs ? [pairs.slides[0]] : review.slides,
+      slides: pictures.app,
     },
     {
       name: original.name,
       icon: original.icon,
       shot: windows[1],
-      slides: pairs
-        ? [pairs.slides[1]]
-        : [...original.slides].sort(
-            (a, b) =>
-              Number(b.src === review.originalLead) -
-              Number(a.src === review.originalLead),
-          ),
+      slides: pictures.original,
     },
   ];
   // One picture has no name under it, so the other app's never stands alone.
   const hero = editors.flatMap(({ name, icon, shot, slides }) => {
     if (!windows[0] || !shot) return [];
-    // A licensed opening slide already shows the maker and license below.
+    // The gallery below already credits an opening slide with a license of its
+    // own, and the app's opening clip when it is listed in creditedBelow.
     const first = slides.at(0);
-    const galleryCreditHref =
-      first?.src === shot.src && first.credit?.license
-        ? first.credit.href
+    const opening = first?.src === shot.src ? first : undefined;
+    const clipCreditHref =
+      opening && name === app.name && creditedBelow.has(app.id)
+        ? pictureCredit(shot.src)?.href
         : undefined;
-    const clip = name === app.name ? appClip(app) : undefined;
+    const galleryCreditHref = opening?.credit?.license
+      ? opening.credit.href
+      : clipCreditHref;
+    const clip = (name === app.name ? appClip(app) : undefined) ?? shot.clip;
     const creditsClip =
-      clip && needsCredit(clip.src) && !creditedBelow.has(app.id);
+      clip &&
+      !creditedBelow.has(app.id) &&
+      (needsCredit(clip.src) ||
+        (!slides.length &&
+          !!pictureCredit(clip.src.split("?").at(0) ?? clip.src)));
     const alt = clip?.alt ?? shot.alt;
-    return [{ name, icon, shot, alt, galleryCreditHref, creditsClip, clip }];
+    const caption = clip ? undefined : shot.caption;
+    return [
+      { name, icon, shot, alt, caption, galleryCreditHref, creditsClip, clip },
+    ];
   });
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
+  const studies = reviewSections(review);
+  const own = appGrades(
+    app,
+    review.name,
+    score,
+    fieldwork,
+    // An app nobody has reviewed yet has no reports to jump to.
+    reports.some(({ id }) => id === "reports-" + app.id)
+      ? "reports-" + app.id
+      : "scoring",
+  );
+  // Each section shows the same grade as the table. Overall isn’t in the cells.
+  const gradeFor = (column: keyof GradeReasons) =>
+    own.cells.at(gradeColumns.indexOf(column) - 1)?.value;
   const products = [
-    appGrades(
-      app,
-      review.name,
-      score,
-      fieldwork,
-      // An app nobody has reviewed yet has no reports to jump to.
-      reports.some(({ id }) => id === "reports-" + app.id)
-        ? "reports-" + app.id
-        : "scoring",
-    ),
+    own,
     originalGrades(
       original.name,
       original.name,
@@ -170,22 +197,24 @@ export function StoreReview({
             <div className={heroText(hero.length)}>
               <EvenIcon src={appIcon(app)} size={72} />
               <h1 className="m-0 text-balance text-[clamp(2.25rem,4.5vw,4.5rem)] font-medium leading-[1.06] tracking-[-0.04em]">
-                {app.name}
-                <span className="mt-2 block text-[clamp(1.25rem,2vw,2rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
-                  {review.choice}
-                </span>
+                {/* i18n-ignore: English review routes only. */}
+                {app.name} review
               </h1>
-              <p className="m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]">
-                {verdict ? (
-                  <Highlights text={verdict.intro} />
-                ) : (
-                  (review.intro ?? review.description)
-                )}
-              </p>
+              <span className="block text-[clamp(1.25rem,2vw,2rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
+                {review.choice}
+              </span>
+              {verdict?.intro !== "" && (
+                <p className="m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]">
+                  {verdict ? (
+                    <Highlights text={verdict.intro} />
+                  ) : (
+                    (review.intro ?? review.description)
+                  )}
+                </p>
+              )}
 
               <div className="flex flex-wrap items-center gap-5">
-                {/* The review already says why Get is paused. */}
-                {listed && isReleased(listed.id) && (
+                {listed && !englishTextExplainsPause(listed.id) && (
                   <StoreActions type="app" id={listed.id} />
                 )}
                 {outside && (
@@ -231,6 +260,7 @@ export function StoreReview({
               matrix: true,
               "file-compatibility": true,
               performance: Boolean(timings),
+              workflows: studies.length > 0,
               prices: true,
               reports: reports.length > 0,
               development: Boolean(development(review.name)),
@@ -276,12 +306,12 @@ export function StoreReview({
           <FeatureReport
             slug={review.original}
             intro={
-              <div className="mt-3 mb-5 grid gap-3">
+              <div className="grid gap-3">
                 <p className={text}>
                   <Highlights text={review.tradeoff} />
                 </p>
                 <Link
-                  to={`/apps/alternatives/${review.original}/#matrix`}
+                  to={`/apps/alternatives/${review.original}/`}
                   className={link}
                 >
                   {words.compare + original.name + words.alternatives}
@@ -291,15 +321,28 @@ export function StoreReview({
             grid={grid}
             score={guideScore(score).values[0] ?? null}
           />
-          <GuideStudies studies={reviewSections(review)} />
           {compatibility.samples ? (
-            <PsdFidelity solo={compatibility} />
+            <PsdFidelity
+              solo={compatibility}
+              switching={switching}
+              score={gradeFor("Compatibility")}
+            />
           ) : (
-            <FileCompatibility {...compatibility} />
+            <FileCompatibility
+              {...compatibility}
+              switching={switching}
+              score={gradeFor("Compatibility")}
+            />
           )}
           {timings && (
-            <EditorPerformance {...timings} extras={extras} slug={review.id} />
+            <EditorPerformance
+              {...timings}
+              extras={extras}
+              slug={review.id}
+              score={gradeFor("Performance")}
+            />
           )}
+          <GuideStudies studies={studies} />
           <Prices names={grid.apps} plans={original.plans} />
           {reports.length > 0 && (
             <section id="reports" className={section}>
@@ -307,12 +350,12 @@ export function StoreReview({
               {reports.map(({ item, ...product }) => (
                 <UserFeedback key={product.id} {...product} reports={item} />
               ))}
-              <FeedbackMethod />
             </section>
           )}
           <Development
             names={[review.name, original.name]}
             note={review.activity}
+            reasons={developmentReasons(products)}
           />
           <Customization
             names={grid.apps}
@@ -324,7 +367,7 @@ export function StoreReview({
               )
             }
           />
-          <ReviewMods appId={app.id} />
+          <ReviewMods appId={app.id} name={review.name} />
           <Recommendation heading={words.verdict} text={review.takeaway} />
           <ComparisonQuestions slug={review.id} />
 
@@ -358,6 +401,7 @@ export function StoreReview({
               </a>
             )}
           </HowWeGrade>
+          {review.credits && <Credits items={review.credits} />}
         </GridInner>
       </PageSection>
       <StoreDisclaimer />

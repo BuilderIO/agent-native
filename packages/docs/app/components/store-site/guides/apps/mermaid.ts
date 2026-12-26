@@ -7,14 +7,14 @@ export const mermaid: AppGuide = {
   path: "/apps/reviews/mermaid/",
   title: "Mermaid Live Editor review: Can it replace Lucidchart?",
   description:
-    "Mermaid Live Editor suits diagrams that change often, because you edit them as text. Keep Lucidchart to arrange shapes by hand or draw together.",
+    "Mermaid Live Editor turns text into sequence diagrams, flowcharts and database diagrams that rearrange themselves as you type. See where manual layout still wins.",
   edition: "December 2026 · Mermaid Live Editor in a browser",
   choice: "A free, open-source page that turns text into diagrams",
   reason:
-    "Mermaid Live Editor is for diagrams that keep changing. **Edit a line of text and the whole picture rearranges itself.** Lucidchart is better when the layout itself matters, because you place every shape.",
+    "For diagrams that keep changing, **edit a line of text and the whole picture rearranges itself.** Save the text with your documentation so the next person can update it.",
   verdict: {
     intro:
-      "When a flight runs late, who checks the crew’s hours and who tells the passengers? In Mermaid Live Editor you type each message in order and the browser lays out the diagram. **Add a step halfway through and everything moves to make room.**",
+      "When a flight runs late, who checks the crew’s hours and who tells the passengers? Type each message in order and Mermaid Live Editor lays out the diagram. Add a step and everything moves to make room. The tradeoff is placement: you can’t drag a box, and a shared link is a snapshot.",
     good: [
       "**It’s at its best showing who does what, and when.** List the messages in order and the layout takes care of itself. Numbered steps, notes and “either this or that” boxes take a short line each.",
       "**Start with a working diagram.** Load a sample from the sidebar and replace its labels with your own. The picture changes as you type.",
@@ -38,23 +38,21 @@ export const mermaid: AppGuide = {
     {
       src: "/store-preview/guides/mermaid-review/board-mermaid.webp",
       alt: "The late flight plan in Mermaid Live Editor, with its text on the left and a lane each for operations, crew and passengers on the right",
-      caption:
-        "Mermaid Live Editor gives each team a lane when you ask for one.",
     },
     {
       src: "/store-preview/guides/mermaid-review/database-mermaid.webp",
       alt: "Airports, flights, bookings and tickets as linked tables in Mermaid Live Editor",
-      caption:
-        "Links between tables in Mermaid Live Editor can carry plain phrases. The data is Postgres Professional’s Airlines demo.",
+      credit: {
+        text: "Airlines demo database by Postgres Professional, MIT",
+      },
     },
     {
       src: "/store-preview/guides/mermaid-review/export-mermaid.webp",
       alt: "Mermaid Live Editor’s buttons for saving a diagram as a picture or text",
-      caption: "The export menu lists PNG, SVG and Mermaid text.",
     },
   ],
   headline: "How does Mermaid Live Editor feel after Lucidchart?",
-  body: "Lucidchart’s guides start with a canvas and a library of shapes. Mermaid Live Editor opens with text beside a drawing. **Try changing a name in a sample diagram.** The drawing updates as you type, so you can learn the syntax one line at a time.",
+  body: "**Mermaid redraws the diagram as you edit the text.** That saves you from moving boxes around when a step changes, but gives you less control over their positions than Lucidchart.",
   result:
     "Add a step in the middle of a Mermaid diagram and everything else moves to make room.",
   snag: "A typo left the last drawing visible but dimmed. Fix the line the editor marks before sharing the diagram.",
@@ -63,7 +61,36 @@ export const mermaid: AppGuide = {
     "**Choose Mermaid Live Editor when the order of the steps matters more than the position of each box.** Lucidchart lists live collaboration, manual layout and PDF export, all useful if several people need to prepare a diagram for print.",
   compatibility: {
     heading: "Can I move diagrams between Mermaid Live Editor and Lucidchart?",
-    body: "**Save the Mermaid text as well as the picture.** Lucid says paid Lucidchart users can paste supported Mermaid text and edit it as code. “Disconnect from code” turns the diagram into shapes they can move. Swimlanes aren’t on Lucid’s list of supported types. We haven’t tried importing the text or turning it into shapes in Lucidchart. Going back is harder because Lucidchart’s export menu doesn’t list Mermaid.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep the Mermaid text with your project, and send a new link after every change.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Mermaid text into Lucidchart",
+          cells: [
+            { status: "unknown", text: "Documented, not tested here" },
+            "Lucid says paid Lucidchart users can paste supported Mermaid text and edit it as code. “Disconnect from code” turns the diagram into shapes they can move. Swimlanes aren’t on Lucid’s supported list. We haven’t tested this.",
+          ],
+        },
+        {
+          app: "Lucidchart diagrams back to Mermaid",
+          cells: [
+            { status: "missing", text: "No Mermaid export listed" },
+            "Lucidchart’s export menu doesn’t list Mermaid. Lucid describes converting diagrams with an AI assistant, but we haven’t verified what survives the move.",
+          ],
+        },
+        {
+          app: "Shared Mermaid link",
+          cells: [
+            { status: "partial", text: "Snapshot at share time" },
+            "The editor’s sharing notes say a link holds the diagram as it was when you shared it.",
+          ],
+        },
+      ],
+    },
+    body: "**Save the Mermaid text as well as the picture**, so the next person can update it. There’s no PDF export; send a PNG if a colleague can’t open the SVG.",
     evidence: {
       label: "How Lucidchart handles Mermaid text",
       href: "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",
@@ -137,7 +164,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, and it’s what Mermaid does best. **The order of events gives it all the layout it needs**, so there’s nothing to untangle. Use one to explain a handover, an approval or how two systems talk.",
+            "**Mermaid is particularly good at showing handoffs.** In a sequence diagram the order of your text sets the order of events. You can revise an approval process without moving every later step by hand.",
           ],
         },
         {
@@ -165,7 +192,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "**Give each team a lane when a flowchart gets hard to follow.** Start with “swimlane LR” to run the steps from left to right. In our flight delay plan that made it easier to see who takes over at each decision.",
+            "**Yes, especially when responsibility changes hands.** Give each team a lane and readers can see who takes over at each decision. Lucidchart gives you more control if you need to position each box yourself.",
           ],
         },
         {
@@ -191,7 +218,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "**Mermaid is a good fit for explaining a database.** Type or paste the tables, keys and links into the editor to make a picture for your documentation. Lucidchart’s help shows how to build one from an existing database.",
+            "**Mermaid works well for documenting a database you already understand.** You describe the tables, keys and links in text. If you need the diagram built from the database itself, Lucidchart documents a direct way to do that.",
           ],
         },
         {
@@ -237,7 +264,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **We downloaded a PNG and an SVG without signing in.** Keep a copy of the Mermaid text too, so you can edit the diagram later.",
+            "**Use SVG when the diagram needs to scale, and PNG when the recipient’s software struggles with SVG.** Neither export requires a sign-in. Keep the Mermaid source so you can revise the diagram later.",
           ],
         },
         {

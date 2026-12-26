@@ -18,11 +18,11 @@
   },
   "dbdiagram-io": {
     "label": "Diagrams moved out of dbdiagram.io",
-    "total": 12,
+    "total": 20,
     "passed": {},
     "counts": {
-      "drawDB": "0 of 12 diagrams came back complete. Four didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and six lost a setting for empty text fields. We made the files from our own apps’ database designs.",
-      "ChartDB": "0 of 12 diagrams came back complete. Six didn’t open, and six lost a setting for empty text fields. We made the files from our own apps’ database designs."
+      "drawDB": "1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people.",
+      "ChartDB": "1 of 20 diagrams came back complete. Seven didn’t open, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people."
     }
   },
   "audition": {
@@ -57,14 +57,14 @@
     "label": "Projects from other editors",
     "total": 7,
     "passed": {
+      "FilmCraft": 0,
+      "Kdenlive": 0,
       "Shotcut": 0
     },
     "instead": {
+      "FilmCraft": "FilmCraft’s web edition (0.21.1) doesn’t support Premiere Pro projects (.prproj)",
+      "Kdenlive": "Kdenlive 26.12.0 on Mac doesn’t support opening Premiere Pro project files (.prproj) directly",
       "Shotcut": "No way to open Premiere Pro projects"
-    },
-    "counts": {
-      "FilmCraft": "0 of 12 timelines exported from Premiere opened correctly in FilmCraft’s web edition. We made the timelines ourselves. There’s no grade, because we don’t have 20 by other people that we’re allowed to use.",
-      "Kdenlive": "0 of 12 timelines exported from Premiere came back right after a small edit in Kdenlive. We made the timelines ourselves."
     }
   },
   "capcut": {
@@ -184,7 +184,7 @@
       "Material Maker": 0
     },
     "counts": {
-      "MaterialCraft": "7 of the 12 saved copies opened in Designer with our change in place and no repair after all 12 projects had opened in MaterialCraft’s web edition, and 4 of those 7 looked right to both of our AI readers. Other people made and published all 12 projects. Five are built from the same blocks, and 12 projects are too few for a letter."
+      "MaterialCraft": "4 of 12 projects came back to Designer with our change in place and looked right to both of our AI readers. All 12 opened in MaterialCraft’s web edition, and 7 saved copies opened in Designer without repair. Other people made and published all 12 projects. Five are built from the same blocks, and 12 projects are too few for a letter."
     },
     "instead": {
       "Material Maker": "Can’t open Substance 3D Designer projects"
@@ -231,8 +231,16 @@
     "total": 22,
     "passed": {},
     "counts": {
-      "AFFiNE": "0 of 22 pages looked right in the app and back in Notion. We made the pages ourselves.",
+      "AFFiNE": "0 of 22 pages looked right in the app and back in Notion. We made the pages ourselves. A letter needs files made by other people.",
       "AppFlowy": "0 of 12 pages looked right once they were back in Notion. We made the pages ourselves. There’s no grade, because we don’t have 20 by other people that we’re allowed to use."
+    }
+  },
+  "apple-notes": {
+    "label": "Notes that looked right in the app and back in Apple Notes",
+    "total": 19,
+    "passed": {},
+    "counts": {
+      "AFFiNE": "None of the 19 notes we tested passed. We didn’t test the twentieth note. A note passes when it looks right in AFFiNE, keeps a small edit and looks right back in Apple Notes. A letter needs 20 notes."
     }
   },
   "word": {
@@ -240,19 +248,21 @@
     "total": 12,
     "passed": {},
     "counts": {
-      "WordCraft": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in WordCraft’s web edition. In one that didn’t, a table lost its black shading, so white headings came back black on white. In WordCraft itself, 5 of the 12 originals looked the way they do in Word.",
-      "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We haven’t checked how the originals look in Writer itself.",
-      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself.",
-      "GenOffice Docs": "11 of 12 GOV.UK documents came back right in Word after a script made one small edit with GenOffice’s command-line tool. In the twelfth, our edit inside a text box was never made. We haven’t checked how the originals look in GenOffice itself."
+      "WordCraft": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in WordCraft’s web edition. In one that didn’t, a table lost its black shading, so white headings came back black on white. In WordCraft itself, 5 of the 12 originals looked the way they do in Word. An app needs 20 different files for a letter, so we show only the count.",
+      "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We haven’t checked how the originals look in Writer itself. An app needs 20 different files for a letter, so we show only the count.",
+      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself. An app needs 20 different files for a letter, so we show only the count.",
+      "GenOffice Docs": "11 of 12 GOV.UK documents came back right in Word after a script made one small edit with GenOffice’s command-line tool. In the twelfth, our edit inside a text box was never made. We haven’t checked how the originals look in GenOffice itself. An app needs 20 different files for a letter, so we show only the count."
     }
   },
   "indesign": {
-    "label": "Layouts that reopened in InDesign with the change and looked right",
-    "total": 16,
-    "passed": {},
+    "label": "InDesign layouts that came through without mistakes",
+    "total": 20,
+    "passed": { "Scribus": 1 },
+    "notes": {
+      "Scribus": "We only opened these layouts, because Scribus can’t save IDML. Eighteen came in with mistakes and one was empty. In 15 of the 20, text showed in the wrong font although the right one was installed."
+    },
     "counts": {
-      "DesignCraft": "5 of 16 layouts passed. We give a letter only when at least 20 layouts have a clear result. Here 16 did. Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved. Four of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures.",
-      "Scribus": "0 of 14 layouts came in unchanged. Thirteen had mistakes and one was empty. We only opened these files, because Scribus can’t save IDML. We give a letter only when at least 20 layouts have a clear result."
+      "DesignCraft": "5 of 16 layouts passed. We give a letter only when at least 20 layouts have a clear result. Here 16 did. Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved. Four of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures."
     }
   }
 }

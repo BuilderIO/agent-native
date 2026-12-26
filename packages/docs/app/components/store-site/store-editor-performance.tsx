@@ -8,8 +8,10 @@ import {
   gradedTasks,
   matchedTasks,
   MeasurementsDownload,
+  separateTestExtras,
   type Trial,
 } from "./store-fieldwork";
+import { GradedHeading } from "./store-grade";
 import { Highlights } from "./store-highlights";
 
 // i18n-ignore: Only English reviews and the en-US Photoshop report render this chart.
@@ -26,12 +28,15 @@ export function EditorPerformance({
   slug,
   text,
   summary,
+  score,
 }: {
   trial: Trial;
   extras: Trial[];
   slug: string;
   text: PerformanceText;
   summary: string;
+  /** A review shows its app’s Performance grade. */
+  score?: number | null | undefined;
 }) {
   const names = trial.runs.map((r) => r.app);
   const notes = [
@@ -39,26 +44,33 @@ export function EditorPerformance({
   ];
   // The short view leaves out tasks that measure something small, like a shortcut.
   const graded = gradedTasks(names, trial, extras);
-  const rows = [trial, ...extras].flatMap((t) => {
+  const rowsFor = (t: Trial) => {
     const participants = t.runs.map((r) => r.app);
     return matchedTasks(participants, t).map((row) => ({
       ...row,
       names: participants,
     }));
-  });
+  };
+  const gradedExtras = separateTestExtras(trial, extras);
+  const hasGradedExtras = gradedExtras.length > 0;
+  const roundsOf = (t: Trial) => t.runs[0]?.tasks[0]?.ms.length ?? 0;
   return (
     <section
       id="performance"
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
-      <h2 className="m-0 text-2xl font-medium tracking-tight">{copy.title}</h2>
+      <GradedHeading value={score}>{copy.title}</GradedHeading>
       <p className="mt-3 mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]">
         <Highlights text={summary} />
       </p>
-      <div className="mt-3 mb-5 flex flex-wrap justify-between gap-2 text-sm text-[var(--b-text-secondary)]">
-        <span>{text.scope}</span>
-        <span>{copy.scale}</span>
-      </div>
+      {gradedExtras.map((extra) => (
+        <p
+          key={extra.source}
+          className="mt-0 mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]"
+        >
+          <Highlights text={extra.summary} />
+        </p>
+      ))}
       <ul className="m-0 mb-5 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
         {names.map((name) => (
           <li key={name} className="flex items-center gap-2">
@@ -69,6 +81,7 @@ export function EditorPerformance({
             <EditorLabel name={name} compact="inline" />
           </li>
         ))}
+        <li className="ms-auto text-[var(--b-text-secondary)]">{copy.scale}</li>
       </ul>
       {notes.map((note) => (
         <p
@@ -95,9 +108,9 @@ export function EditorPerformance({
                 return (
                   <span
                     key={row.task}
-                    className="grid min-w-0 flex-1 content-start gap-1.5"
+                    className="grid min-w-0 flex-1 grid-rows-[1fr] gap-1.5"
                   >
-                    <span className="mb-0.5 text-xs font-medium">
+                    <span className="mb-0.5 text-xs font-medium whitespace-pre-line">
                       {text.shortLabels?.[row.task] ?? row.task}
                     </span>
                     {row.values.map((value, i) => (
@@ -131,18 +144,53 @@ export function EditorPerformance({
             />
           </span>
         </summary>
-        <TimingChart names={names} rows={rows} showAll />
+        {hasGradedExtras && (
+          <p className="pt-4 text-sm font-medium">
+            {names.join(" and ")} · {roundsOf(trial)}{" "}
+            {roundsOf(trial) === 1 ? "round" : "rounds"}
+          </p>
+        )}
+        <TimingChart
+          names={names}
+          rows={[
+            trial,
+            ...extras.filter((t) => !gradedExtras.includes(t)),
+          ].flatMap(rowsFor)}
+          showAll
+        />
         <div className="mt-5 max-w-[78ch] space-y-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+          <p>{text.scope}</p>
           <p>{text.method}</p>
           <p>{text.limits}</p>
+          {gradedExtras.map((extra) => {
+            const extraNames = extra.runs.map((r) => r.app);
+            return (
+              <div key={extra.source} className="space-y-3">
+                <p className="font-medium text-[var(--b-text-primary)]">
+                  {extraNames.join(" and ")} · {roundsOf(extra)}{" "}
+                  {roundsOf(extra) === 1 ? "round" : "rounds"}
+                </p>
+                <TimingChart names={extraNames} rows={rowsFor(extra)} showAll />
+                <p>{extra.method}</p>
+              </div>
+            );
+          })}
 
           <div className="flex flex-wrap gap-x-5 gap-y-2 underline underline-offset-4">
-            <a href={trial.source}>{text.evidence}</a>
+            <a href={trial.source}>
+              {hasGradedExtras
+                ? names.join(" and ") + " " + text.evidence
+                : text.evidence}
+            </a>
             {extras
               .filter((t) => t.source.split("#")[0] !== trial.source)
               .map((extra) => (
                 <a key={extra.source} href={extra.source}>
-                  {text.evidence}
+                  {gradedExtras.includes(extra)
+                    ? extra.runs.map((r) => r.app).join(" and ") +
+                      " " +
+                      text.evidence
+                    : text.evidence}
                 </a>
               ))}
             <MeasurementsDownload
@@ -150,11 +198,14 @@ export function EditorPerformance({
               slug={slug}
             />
           </div>
+          <DataDate section="performance" />
         </div>
       </details>
-      <div className="mt-2">
-        <DataDate section="performance" />
-      </div>
+      {text.note && (
+        <p className="mt-3 mb-0 max-w-[74ch] text-sm text-[var(--b-text-secondary)]">
+          {text.note}
+        </p>
+      )}
     </section>
   );
 }

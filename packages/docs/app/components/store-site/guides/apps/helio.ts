@@ -7,11 +7,11 @@ export const helio: AppGuide = {
   path: "/apps/reviews/helio/",
   title: "Helio review: A free, calm place to write music in 2027",
   description:
-    "Helio suits people who think in melodies and chords and want a quiet place to work them out. Keep Ableton Live to record, perform or mix.",
+    "Helio is a free app for writing melodies and chords on one shared note grid. Recording voices or guitar and mixing happen in another app.",
   edition: "Tested December 2026 · Helio 3.18 for Mac",
   choice: "A free, quiet app for writing melodies and chords",
   reason:
-    "Helio puts the melody and bass on the same grid, with the notes of your scale lit up. Keep Live for vocals and guitar recordings.",
+    "Helio puts the melody and bass on the same grid, with the notes of your scale lit up. Vocals and guitar recordings happen elsewhere.",
   window: {
     src: "/store-preview/guides/helio/main-helio.webp",
     width: 2560,
@@ -22,13 +22,12 @@ export const helio: AppGuide = {
     {
       src: "/store-preview/guides/ableton-live/helio-main.webp",
       alt: "Four parts in different colors in Helio’s note editor, with A Dorian and A Ionian named along the top",
-      caption:
-        "Helio with the short tune it comes with. The scale is named along the top, and the rows behind the notes change when A Dorian becomes A Ionian.",
+      caption: "This short tune comes with Helio.",
     },
   ],
   verdict: {
     intro:
-      "Helio is closer to a composer’s notebook than a studio. Every part of the piece shares one grid, each in its own color, with the scale you’ve chosen lit up behind the notes. You write in Helio, then record and mix somewhere else.",
+      "Helio is closer to a composer’s notebook than a studio. You can see how the parts fit together as you write. Recording and mixing happen elsewhere.",
     good: [
       "**It helps you stay in key.** Name a scale and its rows turn lighter, so a wrong note stands out before you hear it. Helio’s chord menu also starts with chords that fit.",
       "**You can sketch on a phone.** Helio has mobile and desktop editions. If you start a tune on your phone, you’ll need to move the file to your computer yourself.",
@@ -41,16 +40,45 @@ export const helio: AppGuide = {
     ],
   },
   headline: "Can Helio replace Ableton Live?",
-  body: "**For writing, yes. For recording, performing or mixing, no.** Helio is mostly one big grid of notes. Every part of the piece sits on it together, each in its own color, so you can see how the melody moves against the bass. Tools stay small at the edges and most of them have a keyboard shortcut. If Ableton Live’s panels pull your attention away from the tune, this is a relief.",
+  body: "**Helio lets you see how a melody moves against the bass.** Each part has its own color on the same grid. You’ll still need another app to record, perform or mix.",
   result:
-    "In a short MIDI exercise on the Mac, we moved a note up and to the right. The exported melody kept the edited pitches, start times and lengths. Helio lowered the velocity of each note from 96 to 95. Check how your instrument responds if the accents matter.",
-  snag: "The same note can have different names in two editors. Helio labeled the highest note in our melody C5. If you’re comparing it with another editor, use its MIDI number, 72, to check the octave before you transpose anything.",
+    "Check the accents if you export a melody as MIDI. In a short exercise on the Mac, the edited pitches, start times and lengths all came through, but Helio lowered the velocity of each note from 96 to 95.",
+  snag: "The same note can have different names in two editors. Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything.",
   comparison: "Features",
   tradeoff:
     "**Helio can repeat a passage while you work on it.** Live lets you launch different groups of clips as you play. If you’re trying a new ending at your desk, Helio’s version history lets you keep the old one too.",
   compatibility: {
     heading: "Can I open my Ableton Live songs in Helio?",
-    body: "**Helio can open a MIDI file. We haven’t confirmed whether it can open a Live Set.** Export a melody from Live as MIDI if you want to work on its notes in Helio. Keep the Live Set for the recordings, instruments and effects. Our earlier Mac exercise used a separate MIDI file.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Move notes as MIDI, and keep the Live Set for everything recorded.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Live melody exported as MIDI, into Helio",
+          cells: [
+            { status: "unknown", text: "Not tried with a file from Live" },
+            "Helio can open a MIDI file, so export the clip from Live as MIDI. Our Mac exercise used a separate MIDI file.",
+          ],
+        },
+        {
+          app: "Ableton Live Set (.als)",
+          cells: [
+            { status: "unknown", text: "Unconfirmed" },
+            "We haven’t confirmed whether Helio can open one. Keep it for your recordings, instruments and effects.",
+          ],
+        },
+        {
+          app: "Edited melody out as MIDI",
+          cells: [
+            { status: "partial", text: "Pitches carry; velocity shifts" },
+            "That’s what we saw in our Mac exercise. Each note’s velocity went from 96 to 95.",
+          ],
+        },
+      ],
+    },
+    body: "",
     evidence: {
       label: "The separate MIDI exercise in Helio for Mac",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#editing-a-midi-note-in-opendaw-and-helio",
@@ -60,11 +88,19 @@ export const helio: AppGuide = {
     "**Choose Helio if you think in melodies and chords and want somewhere quiet to work them out**, if you use Linux, or if you’re curious about scales you’ve never played in. It’s free, so it costs nothing to use it beside Ableton Live. **Stay with Ableton Live for anything you have to record, perform or mix.** If you want beats and built-in sounds without paying, openDAW is the better free choice.",
   method: [
     [
-      "Ableton Live sets the standard for its own files, so we didn’t measure its A for compatibility.",
+      "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
       "We removed Helio’s Development grade because we couldn’t verify release dates for the versions on its change list.",
     ],
+  ],
+  credits: [
+    {
+      text: "Pictures: This short tune comes with Helio.",
+    },
+    {
+      text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+    },
   ],
   original: "ableton-live",
   stories: [
@@ -72,7 +108,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "scales",
       heading: "Can Helio help me write in a scale I don’t know?",
-      body: "**Follow the lighter rows.** In Helio’s example tune, the scale changes from A Dorian to A Ionian. The rows behind the notes change with it. The Custom scale mod adds Studio Blues, a scale you can edit yourself. Compare the two pictures and you’ll see that some of the notes moved too. Listen through the passage again after a scale change.",
+      body: "**Yes. Helio lights up the rows that belong to your scale**, so it’s easier to spot a note that doesn’t fit. A tune can change scale partway through, and the lighter rows change with it. The Custom scale mod adds Studio Blues, a scale you can edit yourself. Listen through the passage again after changing its scale, because some notes can move.",
       images: [
         {
           label: "Helio, its example tune",
@@ -105,7 +141,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "saving",
       heading: "Does Helio keep my work when I close it?",
-      body: "**Our edited melody came back when we reopened Helio on the Mac.** Before you rewrite a passage, save a version in the project. Then you can return to the earlier idea without keeping a folder full of copies. Keep a backup of the project somewhere else too.",
+      body: "**Yes. An edited melody was still there when we reopened Helio on the Mac.** Before you rewrite a passage, save a version in the project. Then you can return to the earlier idea without keeping a folder full of copies. Keep a backup of the project somewhere else too.",
       images: [
         {
           label: "Helio, before we closed it",

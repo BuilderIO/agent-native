@@ -7,9 +7,9 @@ export const notecraft: AppGuide = {
   path: "/apps/reviews/notecraft/",
   title: "NoteCraft review: can it replace OneNote?",
   description:
-    "NoteCraft’s own desktop app suits people who like OneNote’s pages but want files they can keep on their computer. Keep OneNote if you share notebooks or rely on handwriting.",
+    "NoteCraft’s desktop app mirrors OneNote’s freeform pages in local folders you control, without iOS apps, live co-editing or aligned OneNote ink imports.",
   intro:
-    "If you underline a sentence in OneNote, will the line still be under the right words in NoteCraft? We opened a converted notebook on a Mac to find out.",
+    "NoteCraft brings OneNote’s freeform pages into ordinary local folders, with tradeoffs in handwriting alignment, sharing and mobile support.",
   edition:
     "Tested December 2026 · NoteCraft 0.0.42 on a Mac (also runs on Windows and Linux, with an Android test version)",
   choice: "A free, open-source notebook much like OneNote",
@@ -25,37 +25,65 @@ export const notecraft: AppGuide = {
     {
       src: "/store-preview/guides/onenote/checklist-notecraft.webp",
       alt: "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints",
-      caption: "NoteCraft puts checklists, pictures and tables on one page.",
     },
   ],
   originalLead: "/store-preview/guides/onenote/official-onenote.webp",
   verdict: {
     intro:
-      "NoteCraft’s own Mac app feels familiar if you mostly type in OneNote. Your notes stay in folders you control. **Use that app for notes you want to keep.** In the Agent-Native version, your edits last only while the tab is open.",
+      "NoteCraft’s own Mac app mirrors OneNote’s notebook-and-page layout while saving each page in ordinary folders you control. The Agent-Native version keeps your notes inside the app instead, not as files you can open, and NoteCraft has no iPhone or iPad app. Two people can’t edit a notebook at the same time.",
     good: [
-      "**You can type anywhere on the page.** Click an empty spot and start. Each piece of text gets its own box that you can move, and pictures go wherever you like. Notebooks, sections and the ribbon are where a OneNote user would look for them.",
-      "**You can bring in old notebooks.** On a Mac, NoteCraft’s import tool converted all five OneNote notebooks we tried. The tool reported missing pictures or files in two notebooks. Keep the originals and check the pages that matter to you.",
+      "**You can bring in old notebooks.** On a Mac, NoteCraft’s import tool converted all five OneNote notebooks we tried. The tool reported missing pictures or files in two notebooks, so keep the originals and check the pages that matter to you.",
+      "**You can type anywhere on the page.** Text sits in movable boxes alongside pictures, with notebooks, sections and the ribbon where OneNote users expect them.",
       "**One search covers every notebook.** The results stay beside your page while you read, so you don’t lose your place.",
       "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures. To use a second computer, keep the notebook in a folder you sync through Dropbox or iCloud.",
     ],
     bad: [
-      "**Handwriting can shift.** In the notebook we opened in the Mac app, underlines and highlights sat about two lines above their words on both pages we checked. Keep OneNote if you annotate slides.",
+      "**Handwriting can shift.** In the notebook we opened in the Mac app, underlines and highlights sat about two lines above their words on both pages we checked, which breaks slide annotation.",
       "**Keep a backup.** The makers call NoteCraft an early version. Your computer may warn you about the download because it isn’t signed with a trusted certificate.",
       "**It’s hard to share or take with you.** In NoteCraft’s own desktop app, two people can use the same folder, but they have to take turns. There’s no iPhone or iPad app, and the Android one is a test version.",
       "**Sending a notebook back is a problem.** We found a way to import OneNote sections, but no way to send an editable notebook back.",
     ],
   },
   headline: "How does NoteCraft feel next to OneNote?",
-  body: "**NoteCraft puts notebooks, sections and pages down the side, with pens, tags and checklists in the ribbon.** On a Mac, click beside a picture to add a label, then drag the label wherever it fits. You can start without a NoteCraft account.",
+  body: "**You can put a label beside a picture and move it later.** NoteCraft organizes pages into notebook sections and lets you start without an account.",
   result:
     "NoteCraft’s own Mac app keeps each page in a folder with its pictures.",
-  snag: "The Agent-Native version runs in a tab. Closing it discards your edits.",
+  snag: "Keep a second copy of anything important. In Agent-Native Desktop 0.2.2099, NoteCraft 0.0.34 stopped responding when we opened File, wouldn’t export a notebook, and gave a recycle bin error when we deleted a page or section. The File menu worked in web version 0.0.42.",
   comparison: "Features",
   tradeoff:
     "NoteCraft’s own Mac app gives you OneNote’s layout in files you control. NoteCraft can’t merge simultaneous edits and has no iPhone or iPad app.",
   compatibility: {
     heading: "Can NoteCraft open my OneNote notebooks?",
-    body: "Yes. On a Mac, **NoteCraft’s import tool converted all five OneNote notebooks we tried.** Two held more than a thousand pictures each. The tool reported missing pictures or files in two notebooks. We opened one converted notebook in the Mac app and saw pen marks about two lines above their words on both pages we checked. Keep a copy in OneNote, especially if you use password-protected sections or need the original page dates. Neither comes across.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Check the pages that matter to you, especially pictures and handwriting, before you rely on an imported notebook.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "OneNote notebooks",
+          cells: [
+            { status: "partial", text: "5 of 5 converted" },
+            "In our Mac test, two held over a thousand pictures each and the import tool reported missing pictures or files in two. Pen marks sat about two lines above their words on both pages we checked in the Mac app.",
+          ],
+        },
+        {
+          app: "Password-protected sections & page dates",
+          cells: [
+            { status: "missing", text: "Skipped" },
+            "Neither password-protected sections nor original page dates come across on import.",
+          ],
+        },
+        {
+          app: "Sending an editable notebook back",
+          cells: [
+            { status: "unknown", text: "None found" },
+            "We found no way to send an editable notebook back to OneNote. NoteCraft’s Mac desktop app keeps each page in a local folder.",
+          ],
+        },
+      ],
+    },
+    body: "Keep a copy in OneNote, especially if you annotate by hand, use password-protected sections or need the original page dates.",
     evidence: {
       label: "What NoteCraft brings in from OneNote",
       href: "https://github.com/AlienTechSoftware/notecraft#readme",
@@ -64,7 +92,7 @@ export const notecraft: AppGuide = {
   takeaway:
     "**Try NoteCraft’s own desktop app if you mostly type and want your notes in local files.** Keep OneNote if you annotate slides or share notebooks with other people.",
   feedback:
-    "NoteCraft gets a C for Features because the edition we offer loses notes when you close the tab. That edition also lacks audio recording and section locks.\n\nNoteCraft’s public list of bug reports is never scored, because people go there when something breaks.",
+    "NoteCraft gets a C for Features. In our Desktop test with version 0.0.34, Send Page gave an error, so we couldn’t get a notebook out. The edition we offer also lacks audio recording and section locks.\n\nNoteCraft’s public list of bug reports is never scored, because people go there when something breaks.",
   original: "onenote",
   studies: {},
   stories: [
@@ -72,7 +100,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "typing-anywhere-in-notecraft",
       heading: "Can I type anywhere on a NoteCraft page?",
-      body: "Yes. **Click an empty spot in NoteCraft and start typing.** Each piece of text sits in its own box, which you can move, and pictures go wherever you like. NoteCraft felt buggy in our tests. In the Agent-Native version, which is the 0.0.34 web edition, pasting text stopped the app, and so did clicking File. Anything typed after pasting was lost.",
+      body: "Yes. **Text boxes and pictures can go anywhere on a page, and you can move them later.** That’s handy for a plan where each label belongs beside a picture. In the Agent-Native version (0.0.34 web edition), typed notes were still there after a restart.",
       images: [
         {
           label: "NoteCraft, a new note in an empty spot",
@@ -86,7 +114,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "writing-by-hand-in-notecraft",
       heading: "Can I write with a pen in NoteCraft?",
-      body: "You can draw an arrow or underline a word. In NoteCraft’s own Mac app, our pen marks were still there after a restart. **NoteCraft can’t sense pen pressure on a Mac.** One person using an earlier Windows version reported that their palm left marks and the pen button did nothing.",
+      body: "Yes, for quick marks such as an arrow or an underline. They were still there after we restarted NoteCraft’s own Mac app. **If you take handwritten notes all day, stay with OneNote for now.** NoteCraft can’t sense pen pressure on a Mac. One person using an earlier Windows version reported that their palm left marks and the pen button did nothing.",
       images: [
         {
           label: "NoteCraft, a note in red pen",
@@ -110,7 +138,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "searching-in-notecraft",
       heading: "Can NoteCraft find my notes again?",
-      body: "Yes. **Results stay beside your page while you read.** On a Mac, searching for “mountain” found all five pages that mentioned it. NoteCraft’s makers say it can also read printed words in Latin letters inside pictures after setup. We haven’t tried that.",
+      body: "Yes. **Results stay beside your page while you read**, so you can check several pages without starting over. On a Mac, our search found every page that mentioned the word. NoteCraft’s makers say it can also read printed words in Latin letters inside pictures after setup. We haven’t tried that.",
       images: [
         {
           label: "NoteCraft search",
@@ -148,7 +176,7 @@ export const notecraft: AppGuide = {
     ],
     [
       "What’s different about the Agent-Native version of NoteCraft?",
-      "The Agent-Native version runs in a tab, and your edits last only while that tab is open. For notes you want to keep, get the full app from NoteCraft’s GitHub page.",
+      "In our Mac tests with Agent-Native Desktop 0.2.2099, NoteCraft kept text and pen lines between restarts, inside the app rather than as folders you can open. If you type in the built-in Welcome notebook, look for your text under Welcome notes the next time you start. If you want your notes as files you can open, get the full app from NoteCraft’s GitHub page.",
       "NoteCraft in Apps & Mods",
       "https://www.agent-native.com/apps/store/notecraft/",
     ],
@@ -157,7 +185,7 @@ export const notecraft: AppGuide = {
     "open-onenote":
       "On a Mac, NoteCraft’s import tool converted all five notebooks. Pen marks sat about two lines too high on both pages we checked in the Mac app.",
     "take-out":
-      "OneNote’s web export works only for notebooks in a personal OneDrive. NoteCraft’s own desktop app already keeps each page in a folder. In Agent-Native, clicking File stopped the app in our tests.",
+      "OneNote’s web export works only for notebooks in a personal OneDrive. NoteCraft’s own desktop app already keeps each page in a folder. In our Desktop test with version 0.0.34, exporting from Send Page gave an error.",
     "ink-to-text":
       "NoteCraft’s text reader needs setup and is designed for print. We haven’t tried it on handwriting.",
     "search-pictures":
@@ -187,15 +215,16 @@ export const notecraft: AppGuide = {
       ".",
     ],
     [
-      "We used NoteCraft 0.0.42 on a Mac in December 2026 with notes of our own. We also ran its import tool on five course notebooks that students had shared publicly, and opened one of them in NoteCraft. We haven’t signed in to OneNote, so what we say about it comes from Microsoft’s help pages.",
+      "We used NoteCraft 0.0.42 on a Mac in December 2026 with notes of our own. We also ran its import tool on five course notebooks that students had shared publicly, and opened one of them in NoteCraft. On December 24, 2026, we tried NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 on a Mac. We quit and reopened it, clicked File and tried to export a notebook. We haven’t signed in to OneNote, so what we say about it comes from Microsoft’s help pages.",
     ],
-    [
-      "The exhibition is a sample plan. The prints are real works by Katsushika Hokusai, from ",
-      {
-        text: "The Met’s Open Access collection",
-        href: "https://www.metmuseum.org/art/collection/search/45434",
-      },
-      ".",
-    ],
+  ],
+  credits: [
+    {
+      text: "The exhibition is a sample plan. The prints are real works by Katsushika Hokusai.",
+    },
+    {
+      text: "Prints: The Met’s Open Access collection",
+      href: "https://www.metmuseum.org/art/collection/search/45434",
+    },
   ],
 };

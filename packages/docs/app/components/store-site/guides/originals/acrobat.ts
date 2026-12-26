@@ -15,40 +15,33 @@ export const acrobat: OriginalGuide = {
     {
       src: "/store-preview/guides/acrobat/document-acrobat.webp",
       alt: "Two pages about Naples at night from NASA’s Earth at Night in Acrobat Pro for Mac, with bookmarks on the right.",
-      caption:
-        "Acrobat Pro for Mac shows Naples across two pages of NASA’s Earth at Night. The bookmarks on the right take you to another chapter.",
+      caption: "The page comes from NASA’s Earth at Night.",
     },
     {
       src: "/store-preview/guides/acrobat/cover-acrobat.webp",
       alt: "The cover of Earth at Night in Acrobat Pro for Mac.",
-      caption:
-        "Acrobat Pro keeps the cover in view while you browse the book’s chapters.",
     },
     {
       src: "/store-preview/guides/acrobat/edit-acrobat.webp",
       alt: "Acrobat Pro in editing mode with boxes around the text and labels on a page about Mount Etna.",
-      caption:
-        "In Edit mode, Acrobat Pro draws boxes around the text, even on top of the Mount Etna photo.",
     },
     {
       src: "/store-preview/guides/acrobat/organize-acrobat.webp",
       alt: "Page thumbnails of Earth at Night in Acrobat Pro’s Organize pages view.",
-      caption:
-        "Acrobat Pro’s Organize pages lets you insert, replace, split, turn or delete pages.",
     },
   ],
   plans: "Acrobat Pro costs $19.99 a month on a yearly plan billed monthly.",
   choices: [
-    [
-      "Preview",
-      "https://support.apple.com/guide/preview/welcome/mac",
-      "for signing, marking up and combining PDFs on a Mac you already own",
-    ],
-    [
-      "Stirling PDF",
-      "https://github.com/Stirling-Tools/Stirling-PDF",
-      "for running PDF tools on your own server",
-    ],
+    {
+      name: "Preview",
+      href: "https://support.apple.com/guide/preview/welcome/mac",
+      fit: "for signing, marking up and combining PDFs on a Mac you already own",
+    },
+    {
+      name: "Stirling PDF",
+      href: "https://github.com/Stirling-Tools/Stirling-PDF",
+      fit: "for running PDF tools on your own server",
+    },
   ],
   guideLink: "Compare Acrobat alternatives",
   studies: [

@@ -12,8 +12,6 @@ export const substance3dDesigner: OriginalGuide = {
     {
       src: "/store-preview/guides/substance-3d-designer/stone-designer.webp",
       alt: "A stone material in Substance 3D Designer, shown as connected blocks, on a cylinder and as a flat image",
-      caption:
-        "A stone wall in Substance 3D Designer: the blocks that build it, the result on a model, and the flat image.",
       source:
         "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/home",
     },

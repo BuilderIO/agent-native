@@ -13,17 +13,16 @@ export const comfyui: AppGuide = {
   reason:
     "If your shop gets a new batch of product photos every week, it’s worth setting up the edit once and keeping the recipe.",
   window: {
-    src: "/store-preview/apps/comfyui-butterfly.webp",
+    src: "/store-preview/apps/comfyui-butterfly-2.webp",
     width: 2880,
     height: 1800,
-    alt: "ComfyUI connects a butterfly photo to a resize step and a preview",
+    alt: "ComfyUI’s resize step beside the smaller butterfly photo",
   },
   slides: [
     {
       src: "/store-preview/apps/comfyui-butterfly-2.webp",
       alt: "ComfyUI’s resize step beside the smaller butterfly photo",
-      caption:
-        "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
+      caption: "Starter resize workflow; no AI model is used here.",
       width: 2880,
       height: 1800,
     },
@@ -31,14 +30,45 @@ export const comfyui: AppGuide = {
   headline: "How does ComfyUI feel next to Midjourney?",
   body: "In Midjourney, you start with a sentence. ComfyUI is a workbench. Each job sits in its own box, with lines carrying the result from one to the next. **Start with a template.** Change the words first, then follow the lines to see where the picture gets its size and style.",
   result:
-    "Save the recipe inside a ComfyUI PNG and you can pick up where you left off. Drag the picture onto the canvas and the steps come back, ready to edit.",
+    "If a ComfyUI PNG already contains the recipe, you can pick up where you left off. Drag the picture onto the canvas and the steps come back, ready to edit.",
   snag: "The Agent-Native edition’s starter example needs no model. To turn words into pictures, you’ll need to supply the model files.",
   comparison: "Features",
   tradeoff:
     "Midjourney lets you start with a few words and steer the style by ranking pictures. In ComfyUI you choose the model to suit the job, whether you’re drawing a comic, enlarging a photo or making a video.",
   compatibility: {
     heading: "Can you use your Midjourney pictures in ComfyUI?",
-    body: "Yes, as finished pictures. **You can start a new edit with a Midjourney download.** You’ll have to build the steps yourself, though. A Midjourney picture doesn’t carry a ComfyUI recipe.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "You can edit finished Midjourney downloads in ComfyUI, but you’ll need to build the steps yourself and supply any AI models they use.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Midjourney image",
+          cells: [
+            { status: "partial", text: "Finished picture only" },
+            "You can start a new edit from a Midjourney download, but it carries no ComfyUI workflow to reopen.",
+          ],
+        },
+        {
+          app: "ComfyUI PNG with workflow",
+          cells: [
+            { status: "unknown", text: "Documented, not tested" },
+            "Dragging a workflow PNG onto the canvas restores its steps, as long as you still have the source photos, models and add-ons.",
+          ],
+        },
+        {
+          app: "Text-to-image models",
+          cells: [
+            { status: "missing", text: "Not bundled" },
+            "The Agent-Native starter example uses no model; generating pictures from words requires supplying model files separately.",
+          ],
+        },
+      ],
+      caption:
+        "Based on ComfyUI 0.49.0 documentation; we didn’t buy a Midjourney plan or test the Agent-Native modified copy.",
+    },
+    body: "**Keep your source photos and model files as well as the PNGs** if you might reopen a job later.",
     evidence: {
       label: "How ComfyUI saves a workflow",
       href: "https://docs.comfy.org/basic-concepts/workflow",
@@ -59,9 +89,46 @@ export const comfyui: AppGuide = {
       "We didn’t buy a Midjourney plan or test how closely either app follows a prompt or a reference picture.",
     ],
   ],
+  credits: [
+    {
+      text: "Pictures: No AI model is used here.",
+    },
+    {
+      text: "Midjourney pictures: Chikorita made the panorama and the cub with an older version, Midjourney 4.",
+    },
+  ],
   original: "midjourney",
   studies: {},
   stories: [
+    {
+      kind: "story",
+      id: "boxes",
+      heading: "What do all the boxes do?",
+      blocks: [
+        {
+          text: [
+            "Read them from left to right. The first box opens a photo of a butterfly. The second, called Upscale Image, sets the new size, and the third shows the result. **Change the width or height in the middle box, then press Run to make the picture again.**",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "ComfyUI",
+              detail: "0.49.0",
+              src: "/store-preview/apps/comfyui-butterfly.webp",
+              alt: "Three connected boxes in ComfyUI that open a butterfly photo, resize it to 960 by 640 and show the result",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+        {
+          text: [
+            "This small example only resizes a photo, so it doesn’t need an AI model. Making a picture from words takes more boxes and a model file.",
+          ],
+        },
+      ],
+    },
     {
       kind: "story",
       id: "recipe-in-picture",

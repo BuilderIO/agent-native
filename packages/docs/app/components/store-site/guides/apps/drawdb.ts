@@ -1,3 +1,4 @@
+import { clipSlide, drawdbEdit, drawdbSchema } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -7,45 +8,78 @@ export const drawdb: AppGuide = {
   path: "/apps/reviews/drawdb/",
   title: "drawDB review: Can it replace dbdiagram.io?",
   description:
-    "drawDB suits people who design databases on their own and don’t want an account. Keep dbdiagram.io to edit with colleagues or work inside VS Code.",
+    "drawDB is a free, open-source database designer you can use in the browser without an account. Free diagrams stay in one browser, and live editing with colleagues costs extra.",
   edition: "December 2026 · drawDB in a browser",
-  choice: "A free, open-source designer for databases",
+  choice:
+    "A free, open-source dbdiagram.io alternative for designing databases",
   reason:
     "**drawDB lets you design a database and save a picture without signing in.** For a team editing one diagram together, dbdiagram.io’s guest policy can make it cheaper.",
   verdict: {
     intro:
-      "In drawDB’s web editor, **you can add a table with the mouse or type it in DBML.** If a colleague needs to edit alongside you, compare the cost of two drawDB seats with the guest editors included in dbdiagram.io’s Personal Pro plan.",
+      "In drawDB’s web editor, **you can add a table with the mouse or type it in DBML.** Editing alongside a colleague is where the two pricing models differ: two drawDB Team Pro seats against one dbdiagram.io Personal Pro plan with guest editors included.",
     good: [
-      "**You can bring your DBML.** drawDB reads the text you use in dbdiagram.io. Check the result, because 4 of the 12 files we tried didn’t open in the drawDB edition Get installs. You can also start with the SQL that creates your tables.",
+      "**You can bring your DBML.** drawDB reads the text you use in dbdiagram.io, and you can also start with the SQL that creates your tables. Check the imported design before you rely on it, because 5 of the 20 database designs from our own apps didn’t open in the drawDB edition Get installs.",
       "**You can tidy up a busy diagram.** A layered layout arranges linked tables for you. Hide the link names before saving a picture if they get in the way.",
       "**You can group tables for free.** Gather related tables into a subject area and give them matching colors. dbdiagram.io lists groups and colored headers under Personal Pro.",
     ],
     bad: [
-      "**Live editing costs extra.** drawDB lists it under Team Pro, at $17 a month per person. A colleague who just needs to see the design can use a picture.",
+      "**Live editing costs extra.** drawDB lists it under Team Pro, at $17 a month per person, billed monthly. A colleague who just needs to see the design can use a picture.",
       "**Be careful with private designs.** Opening Share can put a copy online. Send a file directly if you need to control who sees it.",
       "**Free diagrams stay in one browser.** Clearing its data can erase your work. Keep a project file of your own and avoid editing the same diagram in two tabs.",
-      "**Check your imports.** The tables in our PostgreSQL file came through, but a view was missing. A SQLite user reported the same problem.",
+      "**Check your imports.** Ten of the 16 published DBML designs we tried didn’t open. The tables in our PostgreSQL file came through, but a view was missing. A SQLite user reported the same problem.",
     ],
   },
   window: {
-    src: "/store-preview/guides/drawdb-review/window-drawdb.webp",
-    width: 2880,
-    height: 1800,
-    alt: "drawDB’s web editor with our own made-up example of ten linked tables: a list of the tables on the left and the diagram on the drawing",
+    src: "/store-preview/apps/drawdb-clip.webp",
+    width: 1280,
+    height: 800,
+    alt: "drawDB’s web editor with our own made-up botanic garden database of eleven linked tables: a list of the tables on the left and the diagram on the drawing",
   },
-  slides: [],
+  slides: [clipSlide(drawdbSchema), clipSlide(drawdbEdit)],
   headline: "How does drawDB feel next to dbdiagram.io?",
-  body: "If you already write DBML in dbdiagram.io, you can keep typing in drawDB. **Switch between Structure and Code** to see the same design as a list of tables or as text.",
+  body: "If you already write DBML in dbdiagram.io, you can keep using it in drawDB. **You can work on the same design as text or as a list of tables.**",
   result:
-    "In a made-up database, we added a table with the mouse. We also typed a crew table and linked it to the flights table.",
+    "A new table can be added with the mouse or typed as DBML, then linked to the tables it relates to.",
   snag: "Check your table groups and sticky notes after an import. They didn’t come through in our DBML example.",
   comparison: "Features",
   tradeoff:
-    "**Who needs to edit the diagram with you?** According to dbdiagram.io, one Personal Pro subscriber can invite up to four free editors to a diagram. With annual billing, that costs $8 a month. Two drawDB Team Pro editors cost $28 a month on an annual plan. If you keep your design alongside your code, dbdiagram.io also offers a VS Code extension.",
+    "**Who needs to edit the diagram with you?** According to dbdiagram.io, one Personal Pro subscriber can invite up to four free editors to a diagram, at $8 a month with annual billing. Two drawDB Team Pro editors cost $28 a month on an annual plan. If you keep your design alongside your code, dbdiagram.io also offers a VS Code extension.",
   compatibility: {
     heading:
       "Can you edit a diagram in drawDB and take it back to dbdiagram.io?",
-    body: "**Keep a copy of your original DBML.** We tried to rename a column in 12 diagrams, and none came back complete. Four didn’t open in the drawDB edition Get installs. drawDB couldn’t reopen its own copy of two more. The other six lost a setting that starts some text fields empty. We made the files from our own apps’ database designs. drawDB’s DBML export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes, so save a drawDB project file to keep those too.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep a copy of your original DBML until the returned design has been checked.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Published DBML design, round trip",
+          cells: [
+            { status: "partial", text: "2 of 16 complete" },
+            "Only two exports were complete. The problems below can overlap. 10 of the 16 didn’t open in drawDB. We renamed a column in the other 6. Three of those exports wouldn’t reopen in drawDB or dbdiagram.io, and one lost its named composite key definitions. In two exports, an index still used the old column name.",
+          ],
+        },
+        {
+          app: "Own-app design after a column rename",
+          cells: [
+            { status: "partial", text: "1 of 20 complete" },
+            "Five didn’t open in the edition Get installs, drawDB couldn’t reopen its own copy of 2 more, and 12 lost the setting that starts some text fields empty.",
+          ],
+        },
+        {
+          app: "Notes, areas and sticky notes in a DBML export",
+          cells: [
+            {
+              status: "partial",
+              text: "Export code keeps table and column notes",
+            },
+            "drawDB’s DBML export code includes notes attached to tables and columns, while leaving out areas and sticky notes. Save a drawDB project file to keep those too.",
+          ],
+        },
+      ],
+    },
+    body: "**We couldn’t tell whether links between tables survive import.** Only four of our 20 designs had links, and drawDB couldn’t open any of those four.",
     evidence: {
       label: "What drawDB writes to a DBML file",
       href: "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportAs/dbml.js",
@@ -57,31 +91,39 @@ export const drawdb: AppGuide = {
     "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view. For dbdiagram.io’s features, we used its documentation, pricing page and user reports, and tried its automatic layout ourselves. We couldn’t verify whether dbdiagram.io can run on your own server, so we gave no point for that. Its Features grade is a C either way.",
   method: [
     [
-      "dbdiagram.io sets the standard for its own files, so we didn’t measure its A for compatibility.",
+      "dbdiagram.io is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We used a script to turn the database designs from 12 of our apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. We report the count without a letter because these files came from our script.",
+      "We used a script to turn 20 database designs from our own apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. In one design, a key made of three columns came back written on each column instead of on one line. dbdiagram.io still showed the same three key columns. We report the count without a letter because these files came from our script.",
+    ],
+    [
+      "We started with 24 published designs, 19 in SQL and 5 in DBML. We took the DBML from the 16 designs dbdiagram.io opened and tried it in drawDB. For the 6 that opened, we renamed one column, exported DBML and tried to reopen each export in both editors. Only 2 of 16 came back complete. We needed 20 published designs for a letter, so we report this count separately from the 20 designs from our own apps. Before loading dbdiagram.io, we blocked Sentry, Crisp and community.dbdiagram.io. Of those three, the page tried to contact only Sentry.",
     ],
     [
       "drawDB’s Features grade went from a B to a C because we now give half a point for features its maker sells in paid plans. The free version didn’t change. We count dbdiagram.io’s paid features the same way.",
     ],
+  ],
+  credits: [
+    {
+      text: "Opening clip: We made up the botanic garden database.",
+    },
   ],
   original: "dbdiagram-io",
   stories: [
     {
       kind: "story",
       id: "type-or-click",
-      heading: "Can I type or click to build a table in drawDB?",
+      heading: "Is drawDB easier to use with a mouse or with code?",
       blocks: [
         {
           text: [
-            "**Either works.** Click Add table to put a new table on the diagram. If you already write DBML, switch to Code. We typed a crew table with four columns and linked it to the flights table.",
+            "**Use the canvas to explore the design and DBML to write out relationships.** You can switch between them in the same editor, so you can check how a new link fits the rest of the diagram without drawing it twice.",
           ],
         },
         {
           images: [
             {
-              label: "drawDB web editor, typing our made-up example",
+              label: "drawDB web editor, DBML and diagram",
               src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",
               alt: "Our own made-up example in drawDB’s web editor: DBML text naming links between tables beside the diagram, with a crew_members table typed at the bottom",
               width: 2880,
@@ -126,7 +168,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Some of them.** Four of the 12 files we tried didn’t open in the drawDB edition Get installs. One setting can go missing even in files that open. In a small made-up example of our own, not one of the 12 files, the file set an empty default on a text column. The drawDB edition Get installs imported the column, but its Default field was empty, and exporting dropped the empty default. In a separate copy of the same file with a non-empty default instead, drawDB kept that value. The picture shows the column’s settings after the empty-default import.",
+            "**Keep the original DBML.** Ten of the 16 published designs we tried wouldn’t open. Even a successful import can change how a column behaves. An empty text default disappeared, while a default containing a value survived. Check defaults before generating SQL.",
           ],
         },
         {
@@ -149,7 +191,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Start with a layered layout.** In our example, that put related tables in rows. We hid the link names in the View menu and saved a PNG without signing in.",
+            "**A layered layout makes related tables easier to follow.** Hide link names if they cover the lines. For a presentation, you can export the simpler view as a PNG without signing in.",
           ],
         },
         {

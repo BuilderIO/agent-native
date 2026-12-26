@@ -248,11 +248,9 @@ it.each([undefined, "fr-FR"] as const)(
 it("keeps an app without an Overall in its place beside a graded one", () => {
   const guide = alternatives.find(({ slug }) => slug === "indesign");
   ok(guide);
-  // Scribus is first in the guide. Its file test holds its Overall back.
+  // oracle-change: Scribus has a file grade and an Overall now, so this stands in for it with an app that has no grades.
   const rows = guideScores(guide).rows.map((row) =>
-    row.id === "scribus"
-      ? { ...row, compatibility: undefined, testing: true }
-      : row,
+    row.id === "scribus" ? { ...row, app: "Example", features: null } : row,
   );
   const overall = (id: string) => {
     const row = rows.find((item) => item.id === id);
@@ -275,8 +273,6 @@ it("ranks each app against the original picked for it", () => {
       id,
       slug,
     });
-  const ids = rows.map(({ id }) => id);
-  expect(ids).toEqual(expect.arrayContaining(choices.fileTestInProgress));
   // oracle-change: Release eligibility now comes from the same product records as the grades.
   for (const row of rows) expect(development(row.app)).toBeDefined();
 });
@@ -291,7 +287,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     expect(html).toContain('href="/oss-benchmarks/methodology/');
     expect(html).not.toMatch(/href="\/oss-benchmarks\/(?!methodology\/)[a-z]/);
     for (const row of rows.filter((r) => r.slug === slug)) {
-      expect(row.own).toBe(["clips", "design"].includes(row.id));
+      // oracle-change: Our own apps follow the same rule, so rows no longer mark them.
       // oracle-change: An app with its own review has the grades and link from there.
       // oracle-change: A review against another original isn’t where the ranked grades are.
       const reviewed = reviewFor(row.id);
@@ -332,28 +328,29 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).toContain("Extensions with their own panels");
   expect(code).not.toContain("ms-vscode.extension-test-runner");
   const ossRow = code?.split('id="score-code-server"')[1]?.split("</tr>")[0];
-  // oracle-change: VS Code (OSS) has a speed grade now, so only Overall and Features are withheld in the editor’s score row.
+  // oracle-change: Development alone doesn’t make an Overall, so both cells say so.
   expect(ossRow?.match(/Can’t test yet/g)).toHaveLength(2);
   // oracle-change: 16 of 28 unconfirmed features prevent a VS Code (OSS) Features grade.
   expect(code).not.toContain('aria-label="VS Code (OSS) · Features');
-  // oracle-change: A missing Features grade also withholds Overall for VS Code (OSS).
   expect(code).not.toContain('aria-label="VS Code (OSS) · Overall');
   const guideText = code?.replace(/<[^>]+>/g, "");
   // oracle-change: The guide names the features we could not verify in the installed edition.
   expect(guideText).toContain(
     "Features (VS Code (OSS)): We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
   );
-  // oracle-change: Readers also get the reason that VS Code (OSS) has no Overall grade.
+  // oracle-change: The page says why Development alone isn’t enough.
   expect(guideText).toContain(
-    "Overall (VS Code (OSS)): VS Code (OSS) has no overall grade yet because its features grade is missing.",
+    "Overall (VS Code (OSS)): We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
   );
   // oracle-change: VS Code (OSS) was timed on December 24, 2026, so the reason it had no speed grade is gone.
   expect(guideText).not.toContain("Performance (VS Code (OSS)):");
   expect(guideText).toContain(
     "VS Code (OSS) ran inside Agent-Native, where the Store installs it, not as a separate desktop app.",
   );
-  // oracle-change: Zed still has every grade that counts toward Overall. Speed does not count toward Overall, so its letter stays B.
-  expect(code).toMatch(/aria-label="Zed · Overall · B · /);
+  // oracle-change: Speed counts now and Compatibility isn’t graded yet, so Zed’s score comes with a panel that says so.
+  expect(guideText).toMatch(
+    /Compatibility isn’t graded\. This score is a weighted average of its other grades\./,
+  );
   // oracle-change: A new test with larger files and all three editors replaces the one from December 23. The page rounds the scores to one decimal.
   expect(code).toContain(
     'aria-label="Visual Studio Code · Performance · D · 43.2/100"',
@@ -405,11 +402,12 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     // oracle-change: At 20 reports the product links to feedback even without a grade.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
     const editor = original === "Visual Studio Code";
-    expect(graded).toHaveLength(2);
+    // oracle-change: VS Code (OSS) has 40 reports and its first feedback grade.
+    expect(graded).toHaveLength(editor ? 3 : 2);
     expect(new Set(panels.map((panel) => panel[1]))).toEqual(
       new Set(
         editor
-          ? ["reports-original", "reports-code-server", "reports-zed"]
+          ? ["reports-original", "reports-zed", "reports-code-server"]
           : ["reports-original", "reports-photocraft"],
       ),
     );
@@ -420,8 +418,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(fig.indexOf('id="interface"')).toBeGreaterThan(0);
   // oracle-change: The picture-only .fig test is gone. The section returns with the guide’s own compatibility text.
   expect(fig).not.toContain("% diff");
-  // oracle-change: Figma’s A for its own format waits with the Compatibility column until an alternative is graded.
-  expect(fig).not.toContain(".fig is Figma’s own format");
+  // oracle-change: The Compatibility column shows even when only Figma has a grade, which says that it sets the standard.
+  expect(fig).toContain(".fig is Figma’s own format");
   expect(fig).not.toMatch(/(FigCraft|OpenPencil) · Compatibility · [A-D]/);
 });
 

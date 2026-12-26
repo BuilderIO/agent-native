@@ -15,8 +15,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/google-photos/home-google-photos.webp",
         alt: "The Google Photos home screen on a phone, with memories above recent photos",
-        caption:
-          "Google Photos puts **memories at the top and your newest photos below**.",
         source: "https://www.google.com/photos/about/",
         width: 1800,
         height: 993,
@@ -24,8 +22,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/google-photos/documents-google-photos.webp",
         alt: "The Documents page in Google Photos, with groups for receipts, notes and recipes",
-        caption:
-          "Google Photos groups **screenshots, receipts and recipes** under Documents.",
         source: "https://www.google.com/photos/about/",
         width: 1168,
         height: 1000,
@@ -127,9 +123,18 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           width: 1440,
           height: 900,
           alt: "The photo library in Ente Photos in a web browser, with 18 photos of animals, landscapes, plants and nebulas sorted by date",
-          caption: "Photos sorted by date in Ente Photos’ web app.",
           credit: {
             text: "Eagle owl: indygnome, CC BY 2.0. Bug Nebula: ESA/NASA and Albert Zijlstra, CC BY 4.0. Omega Nebula: ESA, NASA and J. Hester (Arizona State University), CC BY 4.0. All other photos: CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+          },
+        },
+        {
+          src: "/store-preview/guides/google-photos/album-ente.webp",
+          width: 1920,
+          height: 1200,
+          alt: "An open album in Ente Photos in a web browser, with five photos of a fox, an owl, an old bus and two nebulas",
+          credit: {
+            text: "Eagle owl: indygnome, CC BY 2.0. Bug Nebula: ESA/NASA and Albert Zijlstra, CC BY 4.0. Omega Nebula: ESA, NASA and J. Hester (Arizona State University), CC BY 4.0. Other photos: CC0",
             href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
           },
         },
@@ -202,6 +207,26 @@ export const googlePhotosAlternatives: AlternativesGuide = {
     immich: {
       intro:
         "A free photo library you run on your own server, with phone apps, face search and shared albums.",
+      slides: [
+        {
+          src: "/store-preview/apps/immich.webp?v=fa76fa589052",
+          width: 2880,
+          height: 1800,
+          alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
+        },
+        {
+          src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
+          width: 2880,
+          height: 1800,
+          alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
+        },
+        {
+          src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
+          width: 2880,
+          height: 1800,
+          alt: "A lighthouse on a wooded headland open in Immich’s photo viewer",
+        },
+      ],
       review: {
         intro:
           "The full version of Immich keeps your originals on a drive you control. **You also look after the server.** That matters when you want your phone to back up on holiday or a friend to open an album from home.",
@@ -292,10 +317,48 @@ export const googlePhotosAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can you bring your Google Photos library with you?",
-    body: "Google Takeout can put details like comments in separate files beside your pictures. **Keep the whole download together.** Immich’s guides recommend a community tool called immich-go that can read those extra files.\n\n**Check more than the photo count.** Pick a few pictures with captions, dates you changed and albums you share. Find them in Immich and check the details before deleting anything in Google Photos.\n\n**Keep a backup of Immich’s database, too.** Your original photos live on your drive, but the albums and names you give people in Immich live in the database. Ente Photos can also import a Google Takeout download. Its desktop app exports albums as folders, with photo details in separate files, while the web app cannot export.",
+    table: {
+      takeaway:
+        "Keep the Google copy until dates, captions and albums check out in the new library.",
+      columns: [
+        "Google Takeout library",
+        "Albums and details",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "Immich",
+          cells: [
+            { status: "partial", text: "Via immich-go" },
+            "Albums live in its database",
+            "immich-go is a separate community tool that reads the detail files beside your photos. Back up the database with the photos.",
+          ],
+        },
+        {
+          app: "Ente Photos",
+          cells: [
+            { status: "verified", text: "Desktop or website import" },
+            "Desktop exports albums as folders",
+            "Each photo needs the detail file Google made for it beside it. The web app can’t export albums.",
+          ],
+        },
+      ],
+      caption:
+        "Outcomes follow each maker's import guidance. We did not run a full Takeout import in either app for this guide.",
+    },
+    body: "**Keep the whole download together.** Google Takeout can put details like comments in separate files beside your pictures.\n\n**Check more than the photo count.** Find a few pictures with captions, dates you changed and albums you share in the new library.",
     evidence: {
       label: "Immich on importing with immich-go",
       href: "https://docs.immich.app/features/command-line-interface",
     },
   },
+  credits: [
+    {
+      text: "Immich pictures: These show the full Immich 4.0.1 server, which we set up for testing with a sample library. The dates beside the photos (“Sun, Sep 20”, “Sun, Sep 6”) and the end of the album’s date range (“Sep 20, 2026”) are made up. “Not backed up” and the storage numbers are what Immich shows for this test server.",
+    },
+    {
+      text: "Immich pictures: Full photo list",
+      href: "/store-preview/apps/immich-photo-credits.txt",
+    },
+  ],
 };

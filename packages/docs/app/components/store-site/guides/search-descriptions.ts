@@ -16,7 +16,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
     "PostHog is closest to Amplitude, with flags and error tracking. Umami suits a lighter tool on your own server. Keep Amplitude for product teams.",
   "apple-notes":
     "Memos suits a private stream of notes on your own server. AFFiNE suits people with Windows or Android too. Most people with an iPhone and a Mac can stay.",
-  arc: "Arc has stopped working, but keep it installed so Zen can import your spaces and pinned tabs. Brave suits people who want to keep their Chrome extensions.",
+  arc: "Keep Arc installed if you want to try Zen’s import for spaces and pinned tabs. Save unpinned links separately. Brave supports Chrome extensions.",
   audition:
     "Audacity suits recording and cleaning up speech. SoundCraft suits mixing narration with music. Keep Audition if you rely on your usual plug-ins.",
   autocad:
@@ -42,7 +42,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   figma:
     "FigCraft suits solo screens and prototypes. OpenPencil suits screens without prototypes. Keep Figma if your team shares libraries or relies on plugins.",
   "final-cut-pro":
-    "Choose Kdenlive for multicamera interviews or Shotcut for a single camera and captions. Keep Final Cut Pro if you still work in your existing libraries.",
+    "Kdenlive, Shotcut and FilmCraft all use tracks, so check that titles and music stay lined up. Keep Final Cut Pro for existing libraries.",
   finder:
     "RustyFiles suits sorting photos between two folders. muCommander suits servers and comparing folders. Keep Finder for iCloud, AirDrop and Smart Folders.",
   gmail:
@@ -60,7 +60,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   illustrator:
     "VectorCraft suits logos and print PDFs. SVG-Edit suits simple SVG files in a browser. Keep Illustrator if someone else needs to edit your AI files.",
   indesign:
-    "Scribus suits new print work. DesignCraft can open old InDesign files, but check every page. Keep InDesign if someone needs an editable .indd file.",
+    "Scribus suits new print work. Without the original fonts, DesignCraft’s command-line tool lost text in .indd files. Keep InDesign to save editable .indd files.",
   lightroom:
     "darktable suits deep RAW editing on one computer for free. LightCraft suits people who want a familiar layout. Keep Lightroom if you edit on your phone.",
   loom: "Cap suits people who want a native recorder with a local editor. Clips suits free commercial use with your own storage. Keep Loom for phone recording.",
@@ -78,13 +78,13 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   onenote:
     "NoteCraft’s own desktop app keeps notes on your computer. AFFiNE suits a fresh start and sketching. Keep OneNote if you write by hand or share notebooks.",
   outlook:
-    "Thunderbird suits several mail accounts in one free app. MailCraft suits classic layout and .pst files. Keep Outlook if work says no.",
+    "Thunderbird brings several inboxes together. MailCraft says its desktop app imports .pst files. The Agent-Native version opens a sample inbox.",
   photoshop:
     "PhotoCraft suits most people leaving Photoshop. Compositor is a simpler editor for newer Macs. Keep Photoshop for plug-ins, actions and Smart Object mockups.",
   pitch:
     "DeckCraft suits people with PowerPoint files to edit. Open Slide suits decks built with an AI agent. Keep Pitch to see who read your deck or to edit together.",
   pixelmator:
-    "Compositor suits posters and touch-ups on a recent Mac. PhotoCraft suits people who trade Photoshop files. Neither opens Pixelmator Pro’s own files.",
+    "Compositor suits touch-ups on a recent Mac. PhotoCraft suits people who exchange Photoshop files. Neither lists support for Pixelmator Pro’s PXD files.",
   powerpoint:
     "DeckCraft suits editing existing decks without a subscription. Open Slide suits AI-built decks. Keep PowerPoint if you depend on video in your slides.",
   "premiere-pro":
@@ -96,7 +96,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "substance-3d-designer":
     "Material Maker suits game materials; MaterialCraft mirrors Designer for flat image exports. Keep Substance Designer if artists need adjustable SBSAR files.",
   "substance-3d-painter":
-    "TextureCraft suits new 3D props; ArmorPaint is a paid one-time option past 1.0. Keep Substance Painter for existing SPP files, which none of them open.",
+    "Try TextureCraft for new 3D props. ArmorPaint is a one-time purchase. Keep Substance 3D Painter to edit existing SPP projects.",
   superhuman:
     "Thunderbird is a free desktop inbox for Gmail and other mail. Agent-Native Mail is a free web inbox for Gmail. Keep Superhuman for read receipts.",
   tableplus:

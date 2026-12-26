@@ -5,8 +5,8 @@ import {
   developmentLimits,
   developmentRule,
   developmentTitle,
-  newSince,
-  releaseSummary,
+  releaseLine,
+  type DevelopmentReasons,
   type ProductDevelopment,
 } from "./store-development";
 import { EditorLabel } from "./store-editor-label";
@@ -23,7 +23,7 @@ const text = {
   lines: " All line charts use the same scale.",
   method: "How we grade development",
   charts:
-    "We count changes on each project’s main branch, including automated changes. These counts don’t affect the grade.",
+    "The chart counts changes on each project’s main branch, including automated changes. It doesn’t affect the grade.",
   source: "Data and method",
 };
 const muted = "text-[var(--b-text-secondary)]";
@@ -48,8 +48,9 @@ export function chartPeak(items: readonly Charted[]) {
 
 function chartNote(charts: readonly Charted[]) {
   const lines = charts.filter(hasLine).length;
-  if (charts.length === 1)
-    return lines ? text.one + activityPeriod + "." : text.month;
+  const first = charts.at(0);
+  if (first && charts.length === 1)
+    return lines ? text.one + first.changes.period + "." : text.month;
   if (lines === charts.length) return text.scale + activityPeriod + text.shared;
   return text.mixed + (lines > 1 ? text.lines : "");
 }
@@ -109,17 +110,70 @@ export function ChangesLine({
   );
 }
 
+function Releases({
+  items,
+  reasons,
+  graded = false,
+}: {
+  items: ProductDevelopment[];
+  /** Shows each grade here, for apps without a chart to show it. */
+  graded?: boolean;
+  reasons?: DevelopmentReasons | undefined;
+}) {
+  return (
+    <ul className="mt-3 mb-0 grid list-none gap-1 p-0">
+      {items.map((item) => (
+        <li key={item.name}>
+          {item.releases?.source ? (
+            <a className={link} href={item.releases.source}>
+              {item.name}
+            </a>
+          ) : (
+            item.name
+          )}
+          {item.releases?.secondSource && (
+            <>
+              {" "}
+              (
+              <a className={link} href={item.releases.secondSource}>
+                second source
+              </a>
+              )
+            </>
+          )}
+          {graded && item.score !== null && (
+            <>
+              {" "}
+              <Grade value={item.score} />
+            </>
+          )}
+          {": " + releaseLine(item, reasons)}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Development({
   names,
   note,
+  reasons,
 }: {
   names: readonly string[];
+  /** Why apps have no grade. */
+  reasons?: DevelopmentReasons;
   note?: string | undefined;
 }) {
   const items = names.map(development).filter((item) => item !== undefined);
   if (!items.length) return null;
   const charts = items.filter(hasChanges);
   const peak = chartPeak(charts);
+  // A chart already shows the app and its grade. The other apps get a line.
+  const inOpen = items.filter(
+    (item) =>
+      !hasChanges(item) || (item.score === null && reasons?.has(item.name)),
+  );
+  const charted = items.filter((item) => !inOpen.includes(item));
   return (
     <section
       id="development"
@@ -144,7 +198,7 @@ export function Development({
             {charts.map((item) => (
               <li
                 key={item.name}
-                className="row-span-3 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0"
+                className="row-span-2 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0"
               >
                 <div className="mb-2 flex flex-col items-start justify-end gap-x-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
                   <a
@@ -155,57 +209,28 @@ export function Development({
                   </a>
                   <Grade value={item.score} />
                 </div>
-                <ChangesLine item={item} peak={peak} />
-                <div
-                  className={"mt-2 grid gap-1 text-sm leading-normal " + muted}
-                >
-                  {[newSince(item), item.changes.scope].map(
-                    (line) =>
-                      line && (
-                        <p key={line} className="m-0">
-                          {line}
-                        </p>
-                      ),
-                  )}
-                </div>
+                <ChangesLine
+                  item={item}
+                  peak={peak}
+                  alone={charts.length === 1}
+                />
               </li>
             ))}
           </ul>
           <p className={"mt-4 mb-0 text-sm " + muted}>{chartNote(charts)}</p>
         </>
       )}
-      <details
-        className={"mt-4 max-w-[80ch] text-sm leading-relaxed " + muted}
-        open={!charts.length}
-      >
+      {inOpen.length > 0 && (
+        <div className={"max-w-[80ch] text-sm leading-relaxed " + muted}>
+          <Releases items={inOpen} reasons={reasons} graded />
+        </div>
+      )}
+      <details className={"mt-4 max-w-[80ch] text-sm leading-relaxed " + muted}>
         <summary className="w-fit cursor-pointer">{text.method}</summary>
         <p className="mt-3 mb-0">
           {developmentRule} {developmentLimits}
         </p>
-        <ul className="mt-3 mb-0 grid list-none gap-1 p-0">
-          {items.map((item) => (
-            <li key={item.name}>
-              {item.releases?.source ? (
-                <a className={link} href={item.releases.source}>
-                  {item.name}
-                </a>
-              ) : (
-                item.name
-              )}
-              {item.releases?.secondSource && (
-                <>
-                  {" "}
-                  (
-                  <a className={link} href={item.releases.secondSource}>
-                    second source
-                  </a>
-                  )
-                </>
-              )}
-              {": " + releaseSummary(item)}
-            </li>
-          ))}
-        </ul>
+        {charted.length > 0 && <Releases items={charted} />}
         {charts.length > 0 && (
           <p className="mt-3 mb-0">
             {text.charts}{" "}

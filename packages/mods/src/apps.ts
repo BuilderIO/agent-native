@@ -201,6 +201,7 @@ export async function install(
     !installed(id, dir, false),
     "Already installed. Use open " + id + " or specify a different --dir.",
   );
+  if (!known && cargoCommands(remote.repo)) requireCargo(id, dir);
   const parent = appHome(dir);
   assertCliPath(parent);
   mkdirSync(parent, { recursive: true });
@@ -264,6 +265,63 @@ export async function install(
           : "Inspect the project's README for launch instructions.",
   };
 }
+function cargoMessage(id: string) {
+  return (
+    (id === "figcraft" ? "FigCraft" : "PhotoCraft") +
+    " needs Rust 1.95 or later and Cargo. Install them from https://rustup.rs and retry."
+  );
+}
+
+export function cargoTools(id: string, directory?: string) {
+  if (!cargoCommands("storytold/" + id)) return;
+  const cwd = directory && existsSync(directory) ? directory : homedir();
+  const env: NodeJS.ProcessEnv = { ...process.env, RUSTUP_AUTO_INSTALL: "0" };
+  if (!env.RUSTUP_TOOLCHAIN) {
+    const active = spawnSync("rustup", ["show", "active-toolchain"], {
+      cwd,
+      env,
+      encoding: "utf8",
+      timeout: 10000,
+    });
+    const name = active.status === 0 && active.stdout.trim().split(/\s+/)[0];
+    if (name) env.RUSTUP_TOOLCHAIN = name;
+  }
+  return {
+    env: {
+      RUSTUP_AUTO_INSTALL: env.RUSTUP_AUTO_INSTALL,
+      RUSTUP_TOOLCHAIN: env.RUSTUP_TOOLCHAIN,
+    },
+    warning: cargoWarning(id, cwd, env),
+  };
+}
+
+function cargoWarning(id: string, cwd: string, env: NodeJS.ProcessEnv) {
+  const probe = (tool: string) =>
+    spawnSync(tool, ["--version"], {
+      cwd,
+      env,
+      encoding: "utf8",
+      timeout: 10000,
+    });
+  const rust = probe("rustc");
+  const version = /^rustc (\d+)\.(\d+)\./.exec(rust.stdout);
+  if (
+    rust.status === 0 &&
+    version &&
+    (Number(version[1]) > 1 ||
+      (version[1] === "1" && Number(version[2]) >= 95)) &&
+    probe("cargo").status === 0
+  )
+    return;
+  return cargoMessage(id);
+}
+
+export function requireCargo(id: string, directory?: string) {
+  const tools = cargoTools(id, directory);
+  if (tools?.warning) throw new Failure(1, tools.warning);
+  return tools?.env;
+}
+
 // Cargo checks its cache on repeat launches. Wait for the actual binary rather
 // than counting a still-running compiler as a successful background launch.
 function buildCargo(
@@ -285,11 +343,7 @@ function buildCargo(
     },
   );
   if (build.error && "code" in build.error && build.error.code === "ENOENT")
-    throw new Failure(
-      1,
-      name +
-        " needs Rust and Cargo. Install them from https://rustup.rs and retry.",
-    );
+    throw new Failure(1, cargoMessage(app.id));
   if (build.error) throw build.error;
   check(
     build.status === 0,
@@ -316,8 +370,19 @@ export async function openApp(
   foreground = false,
   expectedCommit?: string,
   managed = true,
+  cargoEnv?: NodeJS.ProcessEnv,
 ) {
   check(app.launch.length, "No known launch command");
+  if (app.launch[0] === "cargo") {
+    cargoEnv ??= requireCargo(app.id, dirname(app.root));
+    if (cargoEnv) {
+      const warning = cargoWarning(app.id, app.root, {
+        ...process.env,
+        ...cargoEnv,
+      });
+      if (warning) throw new Failure(1, warning);
+    }
+  }
   const state = project(app.root).status();
   check(
     !expectedCommit || expectedCommit === state.commit,
@@ -353,9 +418,7 @@ export async function openApp(
     !existsSync(join(cwd, "node_modules"))
   )
     command(cwd, app.setup[0], app.setup.slice(1), { env });
-  // Keep rustup proxies from provisioning missing toolchains during probes or builds.
-  if (app.launch[0] === "cargo") env.RUSTUP_AUTO_INSTALL = "0";
-  const cargo = () => buildCargo(app, cwd, env);
+  const cargo = () => buildCargo(app, cwd, { ...env, ...cargoEnv });
   const launch = native
     ? nativeLaunch(app.id, cwd, rootOf(app.root).common, env)
     : figcraft

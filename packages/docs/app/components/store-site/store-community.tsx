@@ -1,57 +1,155 @@
-import { Fragment, useState, type ReactNode } from "react";
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
+import { IconChevronDown } from "@tabler/icons-react";
+import { Fragment, useId, useState, type ReactNode } from "react";
 
 import type { ReviewQuote } from "./guides/types";
 import { LeadQuote, MoreQuotes } from "./store-app-review";
 import {
   benchmarkFeedback,
   countedReports,
-  directory,
-  feedbackLabels,
+  evidenceLink,
   feedbackSummary,
+  reportsNeeded,
   type Reports,
 } from "./store-community-data";
-import { DataDate } from "./store-data-date";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 
 const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
-const labels = ["positive", "mixed", "negative"];
 
-function FeedbackBar({
-  counts,
-  text,
-  plus,
-  phoneNote,
-}: ReturnType<typeof feedbackSummary>) {
+const note = "m-0 text-[var(--b-text-secondary)]";
+const sourceLink = "underline underline-offset-4";
+
+/** How many reports there are of each kind, or that there are none. */
+export function FeedbackBar({ reports }: { reports: Reports }) {
+  const t = useT();
+  const { counts } = feedbackSummary(reports);
+  if (!counts)
+    return (
+      <p className={note + " text-sm"}>
+        {reports.searched
+          ? t("feedback.noReports")
+          : t("feedback.fewReports", { reportsNeeded })}
+      </p>
+    );
+  const kinds = [
+    t("feedback.barPositive"),
+    t("feedback.barMixed"),
+    t("feedback.barNegative"),
+  ];
   return (
     <div className="text-sm">
-      <div className="flex items-center gap-3">
-        {counts && (
-          <div
-            role="img"
-            aria-label={counts.map((n, i) => n + " " + labels[i]).join(", ")}
-            className="flex h-2.5 min-w-0 flex-1 gap-px overflow-hidden rounded-sm"
-          >
-            {counts.map((n, i) =>
-              n ? (
-                <span key={i} className={colors[i]} style={{ flex: n }} />
-              ) : null,
-            )}
-          </div>
+      <div
+        role="img"
+        aria-label={counts.map((n, i) => n + " " + kinds[i]).join(", ")}
+        className="flex h-2.5 gap-px overflow-hidden rounded-sm"
+      >
+        {counts.map((n, i) =>
+          n ? <span key={i} className={colors[i]} style={{ flex: n }} /> : null,
         )}
-        <span className="shrink-0 tabular-nums">{text}</span>
       </div>
-      {[phoneNote, plus].map(
-        (note) =>
-          note && (
-            <p key={note} className="mt-2 mb-0 text-[var(--b-text-secondary)]">
-              {note}
-            </p>
-          ),
-      )}
+      <ul
+        aria-hidden
+        className="mt-2 mb-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 tabular-nums"
+      >
+        {counts.map((n, i) => (
+          <li key={i} className="flex items-center gap-1.5">
+            <span className={"size-2.5 rounded-sm " + colors[i]} />
+            {n + " " + kinds[i]}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
+
+/**
+ * A small “83 reports” button, and the panel it opens: where the reports come
+ * from, then the posts we don’t score. Both are missing without any reports.
+ */
+export function useReportSources(reports: Reports | undefined) {
+  const t = useT();
+  const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const summary = reports && feedbackSummary(reports);
+  if (!reports || !summary?.counts) return {};
+  const { sources, href } = reports;
+  const { counts, unscored, phoneNote } = summary;
+  const total = counts.reduce((sum, n) => sum + n, 0);
+  const { count } = benchmarkFeedback(sources);
+  const english = locale === "en-US";
+  const button = (
+    <button
+      type="button"
+      aria-expanded={open}
+      aria-controls={id}
+      onClick={() => setOpen(!open)}
+      className="flex min-h-7 cursor-pointer items-center gap-1 text-xs whitespace-nowrap text-[var(--b-text-secondary)] tabular-nums hover:text-[var(--b-text-primary)]"
+    >
+      {t(total === 1 ? "feedback.reportsCountOne" : "feedback.reportsCount", {
+        total,
+      })}
+      <IconChevronDown
+        size={14}
+        aria-hidden
+        className={"transition-transform " + (open ? "rotate-180" : "")}
+      />
+    </button>
+  );
+  const panel = (
+    <div
+      id={id}
+      hidden={!open}
+      className="mt-2 gap-2 text-sm not-[[hidden]]:grid"
+    >
+      {sources.length > 0 && (
+        <p className={note}>
+          {t("feedback.from", { sources: "" }).replace(/\s+$/, "") + " "}
+          {sources.map(({ label, href, counts }, i) => (
+            <Fragment key={label}>
+              {i > 0 && ", "}
+              {evidenceLink(href) ? (
+                <a href={href} className={sourceLink}>
+                  {label}
+                </a>
+              ) : (
+                label
+              )}
+              {" (" + counts.reduce((sum, n) => sum + n, 0) + ")"}
+            </Fragment>
+          ))}
+        </p>
+      )}
+      {english && phoneNote && <p className={note}>{phoneNote}</p>}
+      {count && (
+        <p className={note}>
+          {english
+            ? countedReports(count)
+            : t(count === 1 ? "feedback.countedOne" : "feedback.countedMany", {
+                count,
+                reportsNeeded,
+              })}
+        </p>
+      )}
+      {english && unscored && (
+        <p className={note}>
+          <strong className="font-medium text-[var(--b-text-primary)]">
+            {unscoredLabel}
+          </strong>{" "}
+          {unscored}
+        </p>
+      )}
+      {evidenceLink(href) && (
+        <a href={href} className={"w-fit " + sourceLink}>
+          {t("feedback.evidence")}
+        </a>
+      )}
+    </div>
+  );
+  return { button, panel };
+}
+const unscoredLabel = "Not scored:"; // i18n-ignore: English comparison guides.
 
 export function UserFeedback({
   id,
@@ -68,87 +166,65 @@ export function UserFeedback({
   reports: Reports;
   level?: "h3" | "h4";
 }) {
-  const { sources, love, miss, takeaway, quotes = [], href } = reports;
-  const { score, count } = benchmarkFeedback(sources);
+  const t = useT();
+  const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
+  const english = locale === "en-US";
+  const { sources, love, miss, takeaway, quotes = [] } = reports;
+  const { score } = benchmarkFeedback(sources);
+  const reportSources = useReportSources(reports);
   const [open, setOpen] = useState(false);
   const panel = id + "-more";
-  const summary = feedbackSummary(reports);
   const Label = Heading === "h3" ? "h4" : "h5";
   const label = "mt-0 mb-1.5 text-base font-medium";
   const body = "m-0 leading-relaxed text-[var(--b-text-secondary)]";
   const topics = [
-    [feedbackLabels.love, love],
-    [feedbackLabels.miss, miss],
+    [t("feedback.love"), love],
+    [t("feedback.miss"), miss],
   ] as const;
   return (
     <div
       id={id}
       className={
-        "grid min-w-0 scroll-mt-32 gap-x-9 gap-y-6 rounded-xl border border-[var(--b-border-subtle)] p-5 sm:p-6 " +
-        (quotes.length || highlights.length
+        "grid min-w-0 scroll-mt-32 gap-x-9 gap-y-6 border-[var(--b-border-subtle)] max-sm:[div+&]:border-t max-sm:[div+&]:pt-6 sm:rounded-xl sm:border sm:p-6 " +
+        (english && (quotes.length || highlights.length)
           ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)]"
-          : "md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]")
+          : english
+            ? "md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]"
+            : "")
       }
     >
       <div className="min-w-0">
         <Heading className="mt-0 mb-3 flex items-center gap-2.5 text-base font-medium">
           {icon}
-          {article.people + name}
+          {t("feedback.title", { name })}
           <Grade value={score} />
         </Heading>
-        {(summary.counts || !count) && <FeedbackBar {...summary} />}
-        {count && (
-          <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
-            {countedReports(count)}
-          </p>
-        )}
-        {summary.counts && sources.length > 0 && (
-          <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
-            {article.from}
-            {sources.map(({ label, href }, i) => (
-              <Fragment key={label}>
-                {i > 0 && ", "}
-                {href ? (
-                  <a href={href} className="underline underline-offset-4">
-                    {label}
-                  </a>
-                ) : (
-                  label
-                )}
-              </Fragment>
-            ))}
-          </p>
-        )}
-        {href && (
-          <a
-            href={href}
-            className="mt-3 inline-block text-sm underline underline-offset-4"
-          >
-            {article.evidence}
-          </a>
-        )}
+        <FeedbackBar reports={reports} />
+        <div className="mt-1">{reportSources.button}</div>
+        {reportSources.panel}
       </div>
-      <div className="grid min-w-0 content-start gap-4">
-        {topics.map(
-          ([heading, text]) =>
-            text && (
-              <div key={heading}>
-                <Label className={label}>{heading}</Label>
-                <p className={body}>
-                  <Highlights text={text} />
-                </p>
-              </div>
-            ),
-        )}
-        {takeaway && !love && !miss && (
-          <p className={body}>
-            <Highlights text={takeaway} />
-          </p>
-        )}
-      </div>
-      {quotes.length > 0 && (
+      {english && (
+        <div className="grid min-w-0 content-start gap-4">
+          {topics.map(
+            ([heading, text]) =>
+              text && (
+                <div key={heading}>
+                  <Label className={label}>{heading}</Label>
+                  <p className={body}>
+                    <Highlights text={text} />
+                  </p>
+                </div>
+              ),
+          )}
+          {takeaway && !love && !miss && (
+            <p className={body}>
+              <Highlights text={takeaway} />
+            </p>
+          )}
+        </div>
+      )}
+      {english && quotes.length > 0 && (
         <div className="min-w-0">
-          <Label className={label}>{article.quotes}</Label>
           <ul className="m-0 grid list-none gap-2.5 p-0">
             {quotes.map((quote) => (
               <li key={quote.href + quote.text} className={body}>
@@ -164,7 +240,7 @@ export function UserFeedback({
           </ul>
         </div>
       )}
-      {highlights.length > 0 && (
+      {english && highlights.length > 0 && (
         <>
           <div className="min-w-0">
             <LeadQuote
@@ -185,25 +261,3 @@ export function UserFeedback({
     </div>
   );
 }
-export function FeedbackMethod() {
-  return (
-    <div className="flex flex-wrap justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
-      <a
-        href={directory + "README.md"}
-        className="underline underline-offset-4"
-      >
-        {article.sources}
-      </a>
-      <DataDate section="sentiment" />
-    </div>
-  );
-}
-
-// Editorial content for the English comparison edition.
-const article = {
-  people: "What people say about ",
-  quotes: "In their words",
-  from: "From ",
-  sources: "Methodology and sources",
-  evidence: "Read the reports",
-};

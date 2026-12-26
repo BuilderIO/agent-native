@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const times =
-  "Replacing 390,000 matches took VS Code 1.1 seconds, VS Code (OSS) 4.6 and Zed 1.7. Sorting 1,560,000 lines took VS Code 5.9, VS Code (OSS) 10.4 and Zed 0.6. Changing 10,000 matches at once took 1.6, 4.8 and 1.1.";
+  "VS Code finished Replace All first on large files. Zed saved several seconds when sorting more than a million lines and also led on simultaneous edits. VS Code (OSS) inside Agent-Native took longest on all three.";
 // These go right at the result.
 const tested =
   "VS Code (OSS) ran inside Agent-Native, where the Store installs it, not as a separate desktop app. We used made-up text files of about 47 and 95 MB. The results don’t describe everyday small files. We didn’t time starting the apps, opening files, typing, extensions or projects with many files.";
@@ -82,9 +82,9 @@ export const vsCodeTrial: Trial = {
 };
 
 export const vsCodePerformance = {
-  summary: times + " " + tested,
+  summary: times,
   scope: "Three jobs, five rounds each on one rented Mac mini.",
-  method: "December 24, 2026 · " + method,
+  method: "December 24, 2026 · " + tested + " " + method,
   limits,
   evidence: "How we score speed",
   shortLabels: {

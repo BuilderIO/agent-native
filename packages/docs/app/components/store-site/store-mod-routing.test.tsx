@@ -5,7 +5,6 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 
 import sourceLock from "../../../../../mods/source-lock.json" with { type: "json" };
-import { nativeApps } from "../../../../mods/src/native-apps";
 import index from "../../../public/mods/index.json" with { type: "json" };
 import { socialCards } from "../../../scripts/social-cards";
 import deDE from "../../i18n/de-DE";
@@ -19,9 +18,16 @@ import commandMods from "./store-command-mods.json" with { type: "json" };
 import { isReleased, storeApps } from "./store-content";
 import { storeModMeta } from "./store-meta";
 import * as eligibility from "./store-mod-details";
-import { installCommand, publicHost } from "./store-mod-hosts";
+import { installCommand, needsTerminal, publicHost } from "./store-mod-hosts";
 import { modName, modSummary } from "./store-mods-copy";
-import { isReleasedMod, modPicture, mods, modsForApp } from "./store-mods-data";
+import {
+  isReleasedMod,
+  modPicture,
+  mods,
+  modsForApp,
+  modVideo,
+  publicMods,
+} from "./store-mods-data";
 import {
   buildModPages,
   buildStorePages,
@@ -45,15 +51,13 @@ const cards = new Map(
 );
 function cardFor(id: string) {
   const card = cards.get("mods/" + id);
-  if (!card) throw new Error("Missing mod card " + id);
+  if (!card) return undefined;
   return card.pictures
     ? site + "/store-preview/social/" + card.key + ".jpg?v=test"
     : agentNativeSocialImageUrl(card.title, card.subtitle);
 }
-const { hasModDetail, isModIndexable, modDetail } = eligibility;
-const published = mods.filter(hasModDetail);
-const byCommand = published.filter((mod) => installCommand(mod));
-const inDesktop = published.filter((mod) => !installCommand(mod));
+const { isModIndexable, modDetail } = eligibility;
+const published = publicMods;
 async function openMod(id: string) {
   const router = createMemoryRouter(
     [{ path: "/apps/mods/:slug", loader, Component: Detail }],
@@ -74,52 +78,24 @@ async function openMod(id: string) {
     heading: await screen.findByRole("heading", { level: 1 }),
   };
 }
-function installLinks(mod: (typeof mods)[number]) {
-  return {
-    link: screen.queryByRole("link", {
-      name: "openApp" in mod ? "store.open" : "store.openInAgentNative",
-    }),
-    primary: screen.queryByRole("link", { name: "store.modDetail.get" }),
-  };
-}
-
-it("covers mods installed by command and mods installed in Desktop", () => {
-  expect(byCommand).not.toHaveLength(0);
-  expect(inDesktop).not.toHaveLength(0);
-});
-
-// oracle-change: a mod that Desktop can't install shows its command.
-it.each(byCommand)("shows the command for $id", async (mod) => {
-  await openMod(mod.id);
-  expect(installLinks(mod)).toEqual({ link: null, primary: null });
-  expect(document.querySelector("header code")?.textContent).toBe(
-    "$ " + installCommand(mod),
-  );
-});
-
-// oracle-change: a mod the Desktop release doesn't include yet has no Get or Open link.
-it.each(inDesktop.filter((mod) => !isReleasedMod(mod)))(
-  "shows no way to get $id yet",
+// oracle-change: the command opens from a button beside Get, or on its own where Desktop can't install the mod.
+it.each(published)(
+  "offers $id only the ways it can be installed",
   async (mod) => {
     await openMod(mod.id);
-    expect(installLinks(mod)).toEqual({ link: null, primary: null });
-  },
-);
-
-it.each(inDesktop.filter(isReleasedMod))(
-  "offers $id in Desktop",
-  async (mod) => {
-    await openMod(mod.id);
-    const { link, primary } = installLinks(mod);
+    const primary = screen.queryByRole("link", { name: "store.modDetail.get" });
+    const desktop = isReleasedMod(mod) && !needsTerminal(mod);
     expect(primary?.getAttribute("href")).toBe(
-      "/download/#store=mod/" + mod.id,
+      desktop ? "/download/#store=mod/" + mod.id : undefined,
     );
-    expect(link?.nextElementSibling).toBe(primary);
-    expect(link?.getAttribute("href")).toBe(
-      "openApp" in mod
-        ? "agentnative-app://store/app/" + mod.app
-        : "agentnative-app://store/mod/" + mod.id,
-    );
+    // oracle-change: beside Get, one icon shows left of it at sm and one right of it below that.
+    const icons = !installCommand(mod) ? 0 : desktop ? 2 : 1;
+    expect(
+      screen.queryAllByRole("button", { name: "store.terminalInstall" }),
+    ).toHaveLength(icons);
+    // oracle-change: the link into Desktop is inside the Get dialog.
+    expect(document.querySelector('a[href^="agentnative-app:"]')).toBeNull();
+    expect(document.querySelector("header code")).toBeNull();
   },
 );
 
@@ -158,15 +134,16 @@ it.each(published)(
         siblings.some((item) => card.id === "mod-" + item.id),
       ),
     ).toBe(true);
+    const card = cardFor(mod.id);
     const head = meta({
-      loaderData: { mod, card: cardFor(mod.id) },
+      loaderData: { mod, ...(card && { card }) },
       matches: [],
       params: { slug: mod.id },
       location: router.state.location,
     });
     expect(head).toContainEqual({
       property: "og:image",
-      content: cardFor(mod.id),
+      content: card ?? agentNativeSocialImageUrl(modName(mod.id)),
     });
     expect(JSON.stringify(head)).not.toContain("unrelated");
     expect(
@@ -200,29 +177,33 @@ it.each(published)(
   },
 );
 
-it("lists every source mod of a native app as installed by command", () => {
-  const listed = Object.keys(sourceLock).filter((path) => {
-    const [app, id] = path.split("/");
-    return (
-      nativeApps.some((native) => native.id === app) &&
-      mods.some((mod) => mod.id === id)
-    );
-  });
+// oracle-change: every source mod has a command now, beside Get where Desktop can install it.
+it("lists every source mod with its command", () => {
+  const listed = index.mods
+    .slice(0, mods.length)
+    .filter(({ source }) => source)
+    .map(({ id }) => id);
   expect(listed.length).toBeGreaterThan(0);
-  expect(
-    commandMods
-      .map((id) => mods.find((mod) => mod.id === id)?.app + "/" + id)
-      .sort(),
-    "Run pnpm --filter @agent-native/mod catalog",
-  ).toEqual(listed.sort());
+  expect(commandMods, "Run pnpm --filter @agent-native/mod catalog").toEqual(
+    listed,
+  );
   const pages = buildStorePages(undefined);
   for (const id of commandMods) {
-    const page = pages.find((entry) => entry.path === "/apps/mods/" + id + "/");
+    const mod = mods.find((entry) => entry.id === id);
+    if (!mod) throw new Error(id);
     // oracle-change: a page shows its command once a release includes the mod.
-    expect(page?.markdown.includes("~~~sh\nnpx an-mod@latest ")).toBe(
-      isReleased(id),
+    const markdown = pages
+      .filter((entry) => entry.path === "/apps/mods/" + id + "/")
+      .map((page) => ({
+        command: page.markdown.includes("~~~sh\nnpx an-mod@latest "),
+        download: page.markdown.includes("/download/"),
+      }));
+    expect(markdown).toEqual(
+      markdown.map(() => ({
+        command: isReleasedMod(mod),
+        download: isReleasedMod(mod) && !needsTerminal(mod),
+      })),
     );
-    expect(page?.markdown).not.toContain("/download/");
     expect(index.mods.find((mod) => mod.id === id)?.url).toBe(
       site + "/apps/mods/" + id + "/",
     );
@@ -234,8 +215,28 @@ it("publishes the flowchart result", () => {
   const flowchart = pages.find(
     (page) => page.path === "/apps/mods/excalidraw-tidy-diagram/",
   );
-  expect(flowchart?.markdown).toContain("excalidraw-tidy-diagram.webp");
+  // oracle-change: a clip that plays alone shows its own still in the markdown.
+  expect(flowchart?.markdown).toContain(
+    "excalidraw-tidy-diagram-coast-result.webp",
+  );
   expect(flowchart?.markdown).toContain("#store=mod/excalidraw-tidy-diagram");
+});
+
+it("shows only the clip's still in the markdown of mods whose clip plays alone", () => {
+  const pages = buildModPages("en-US", enUS);
+  const shown = publicMods.flatMap((mod) => {
+    const still = modVideo(mod)?.alone;
+    const page = pages.find((item) => item.path === storeModPath(mod));
+    return still && page ? [{ still, markdown: page.markdown }] : [];
+  });
+  expect(shown.length).toBeGreaterThan(0);
+  for (const { still, markdown } of shown) {
+    const pictures = markdown
+      .split("\n")
+      .filter((line) => line.startsWith("!["));
+    expect(pictures).toHaveLength(1);
+    expect(pictures[0]).toContain(`![${still.alt}](${still.poster})`);
+  }
 });
 
 it("adds the code that the translated steps mention to their markdown", () => {
@@ -285,22 +286,19 @@ it("indexes only complete records and shares cards while retaining original scre
   );
   for (const mod of published) {
     const detail = modDetail(mod);
-    if (!detail) throw new Error(mod.id);
-    const tags = storeModMeta(mod, undefined, true, undefined, cardFor(mod.id));
+    const card = cardFor(mod.id);
+    const tags = storeModMeta(mod, undefined, true, undefined, card);
     const path = "/apps/mods/" + mod.id + "/";
     expect(storeModMeta(mod, undefined, false)).toContainEqual({
       name: "robots",
       content: "noindex",
     });
-    const image = site + detail.screenshot;
-    expect(tags).toContainEqual({
-      property: "og:image",
-      content: cardFor(mod.id),
-    });
-    expect(tags).toContainEqual({
-      name: "twitter:image",
-      content: cardFor(mod.id),
-    });
+    const pictures = [{ property: "og:image" }, { name: "twitter:image" }];
+    expect(tags).toEqual(
+      expect.arrayContaining(
+        detail ? pictures.map((tag) => ({ ...tag, content: card })) : [],
+      ),
+    );
     const indexable = isModIndexable(mod);
     expect(
       tags.filter((tag) => "name" in tag && tag.name === "robots"),
@@ -321,7 +319,8 @@ it("indexes only complete records and shares cards while retaining original scre
         : [],
     );
     expect(tags.some((tag) => "script:ld+json" in tag)).toBe(indexable);
-    if (!indexable) continue;
+    if (!indexable || !detail) continue;
+    const image = site + detail.screenshot;
     const page = pages.find((entry) => entry.path === path);
     const app = publicHost(mod.app);
     if (!app) throw new Error(mod.app);
@@ -353,7 +352,7 @@ it("indexes only complete records and shares cards while retaining original scre
 // oracle-change: Comparison intent belongs to app pages. Mod snippets describe the task.
 it.each(published)("keeps $id focused on its own workflow", (mod) => {
   const { title, description, detail, name, app } = storeModPage(mod);
-  const task = "id" in detail ? detail.task : name;
+  const task = detail && "id" in detail ? detail.task : name;
   expect(title.startsWith(name)).toBe(true);
   expect(title).toContain(task);
   expect(title).toContain(app.name);
@@ -372,12 +371,13 @@ it.each(published)("keeps $id focused on its own workflow", (mod) => {
   );
 });
 
-it("returns a 404 for missing and unillustrated slugs", () => {
+// oracle-change: every mod of a listed app has a page. A retired app's mods don't.
+it("returns a 404 for missing slugs and retired apps' mods", () => {
   const request = new Request(site + "/apps/mods/unknown/");
   for (const slug of [
     "unknown",
     "../install",
-    ...mods.filter((mod) => !hasModDetail(mod)).map((mod) => mod.id),
+    ...mods.filter((mod) => !publicMod(mod.id)).map((mod) => mod.id),
   ]) {
     expect(loader({ request, params: { slug } })).toMatchObject({
       data: null,
@@ -463,9 +463,7 @@ it("keeps the CLI index aligned with Store labels and reachable listing URLs", (
   const listings = index.mods.slice(0, mods.length);
   expect(listings.map(({ id }) => id)).toEqual(mods.map(({ id }) => id));
   for (const mod of mods) {
-    const path = publicMod(mod.id)
-      ? storeModPath(mod)
-      : "/apps/?tab=mods&mod=" + mod.id;
+    const path = publicMod(mod.id) ? storeModPath(mod) : "/apps/mods/";
     expect(listings.find((entry) => entry.id === mod.id)).toMatchObject({
       app: mod.app,
       title: modName(mod.id),
@@ -490,7 +488,7 @@ it("indexes each pinned source mod once and routes unlisted packages to GitHub",
   }
 });
 
-it("leaves NoteCraft's download links out of every plain-text page", () => {
+it("links to NoteCraft's download and leaves held apps out of every plain-text page", () => {
   const text = [
     ...buildStorePages(undefined),
     ...buildAlternativesPages("true"),
@@ -498,5 +496,10 @@ it("leaves NoteCraft's download links out of every plain-text page", () => {
     .map((page) => page.markdown)
     .join("\n");
   expect(text).toContain("#store=app/appflowy");
-  expect(text).not.toMatch(/#store=(app|mod)\/notecraft/);
+  // oracle-change: NoteCraft can be installed again, so its links are back.
+  expect(text).toContain("#store=app/notecraft");
+  expect(text).not.toContain("#store=mod/notecraft");
+  expect(text).not.toContain("an-mod@latest notecraft");
+  for (const { id } of storeApps.filter((app) => !isReleased(app.id)))
+    expect(text).not.toMatch(new RegExp("#store=(app|mod)/" + id));
 });

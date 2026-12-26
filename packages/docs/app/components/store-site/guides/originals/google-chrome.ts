@@ -7,15 +7,22 @@ export const googleChrome: OriginalGuide = {
   slug: "google-chrome",
   name: "Google Chrome",
   icon: "/store-preview/brands/google-chrome.png",
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/google-chrome/chrome-tabs.webp",
+      alt: "Google Chrome with five tabs across the top, three of them in a blue Winter trip tab group, showing an invented Larkhollow Journal article with a coastal lighthouse photo",
+      width: 1440,
+      height: 900,
+    },
+  ],
   plans:
     "Google Chrome is free on computers and phones. Some of its Gemini features need a paid Google AI plan. Checked in December 2026.",
   choices: [
-    [
-      "Firefox",
-      "https://www.firefox.com/",
-      "for a mainstream browser that isn’t built on Chrome’s engine",
-    ],
+    {
+      name: "Firefox",
+      href: "https://www.firefox.com/",
+      fit: "for a mainstream browser that isn’t built on Chrome’s engine",
+    },
   ],
   guideLink: "Best Google Chrome alternatives",
   studies: [],

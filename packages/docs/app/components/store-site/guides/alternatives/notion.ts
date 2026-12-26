@@ -3,9 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const notionAlternatives: AlternativesGuide = {
   slug: "notion",
+  credits: [
+    {
+      text: "AFFiNE board and page pictures: The launch plan is made up, and the catalogue plan including the suppliers and prices is made up.",
+    },
+  ],
   lead: "Notion can turn a list of deadlines into a board for your team or a calendar for you. Can **AppFlowy** or **AFFiNE** do the same if you want to keep your notes on your own computer?",
   overview:
-    "**AppFlowy comes closest to Notion for tables and calendars.** AFFiNE lets you spread your notes out on a whiteboard. Both let you start without an account. Before you move a shared project, check who can edit it and what happens to the dates in your tables.",
+    "AppFlowy and AFFiNE both let you start without an account and keep work on your own computer, but they divide Notion’s jobs differently. AppFlowy has tables, boards and calendars of its own; AFFiNE puts a whiteboard on the same page as the writing. In our tests, neither brought Notion pages over and back without damage. AppFlowy’s guide uses its cloud to import a whole workspace. Before you move a shared project, check who can edit it and what happens to the dates and layout.",
   original: {
     intro:
       "Notion is a shared workspace where notes, plans and databases are all made from the same building blocks.",
@@ -13,7 +18,6 @@ export const notionAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/notion/official-notion.webp",
         alt: "Notion with a marketing calendar and a campaign page open beside it",
-        caption: "Notion, a campaign page open beside a shared calendar.",
         source:
           "https://notion.notion.site/Media-Kit-205535b1d9c4440497a3d7a2ac096286",
         width: 1800,
@@ -22,7 +26,7 @@ export const notionAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Notion is a set of blocks you stack into whatever you need. A paragraph, a photo, a checklist or a whole table are all pieces you can drag around. One page might be meeting notes, and the next a calendar your team plans from. Expect to spend some time arranging before it feels like yours.",
+        "Notion is a set of blocks you stack into whatever you need. Expect to spend some time arranging before it feels like yours.",
       good: [
         "**One table can suit everybody.** Notion’s guide shows how you can work from a board while a colleague uses a calendar. You’re both editing the same entries.",
         "**You choose who can edit a page.** Notion’s sharing settings let you invite a guest to comment on a draft or give a teammate permission to edit it.",
@@ -86,40 +90,33 @@ export const notionAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/notion/plan-appflowy.webp",
           alt: "AppFlowy with part of Hokusai’s Great Wave, a checklist and a table of prints on one page",
-          caption:
-            "AppFlowy keeps the checklist and the table beside the exhibition notes.",
         },
         {
           src: "/store-preview/guides/notion/grid-appflowy.webp",
           alt: "AppFlowy with eight Hokusai prints in a table, with colored tags for room and status",
-          caption: "AppFlowy shows each print’s room and status in the table.",
         },
         {
           src: "/store-preview/guides/notion/board-appflowy.webp",
           alt: "AppFlowy with the same prints as cards, grouped by framed, at conservation and to frame",
-          caption: "AppFlowy groups the same prints into columns by status.",
         },
         {
           src: "/store-preview/guides/notion/calendar-appflowy.webp",
           alt: "AppFlowy with exhibition tasks on a calendar for March 2027",
-          caption: "AppFlowy puts dated tasks on the calendar.",
         },
         {
           src: "/store-preview/guides/notion/print-appflowy.webp",
           alt: "AppFlowy with the exhibition plan’s title above Hokusai’s Great Wave",
-          caption: "AppFlowy, the top of the exhibition plan.",
         },
         {
           src: "/store-preview/guides/notion/export-appflowy.webp",
           alt: "AppFlowy’s export menu with PDF, HTML, Markdown and Copy to clipboard",
-          caption: "AppFlowy, saving a page as PDF, web page or Markdown.",
         },
       ],
       review: {
         intro:
-          "AppFlowy will look familiar if you’ve used Notion: pages down the side, a clean sheet to write on, and tables that can turn into boards. The difference is how it starts. You open it, skip the sign-in, and everything you write stays on your computer until you choose otherwise.",
+          "AppFlowy differs from Notion in where the work lives. It stays on your computer, with no sign-in needed to start.",
         good: [
-          "**One list can do several jobs.** In AppFlowy we turned a table of prints into a board grouped by status. Dated tasks can go on a calendar, too.",
+          "**One list can do several jobs.** In AppFlowy, a table of prints can become a board grouped by status. Dated tasks can go on a calendar, too.",
           "**You can take your work out one page at a time.** AppFlowy offers PDF, web page and Markdown exports. AppFlowy saved the pictures alongside the Markdown file and exported tables as CSV.",
           "**You can link tables and write formulas.** AppFlowy describes both in its release notes. If you import a CSV file, you’ll need to set up the formulas again.",
         ],
@@ -171,7 +168,31 @@ export const notionAlternatives: AlternativesGuide = {
     affine: {
       intro:
         "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/tldraw/board-affine.webp",
+          width: 1920,
+          height: 959,
+          alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
+          caption: "The launch plan is made up.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
+        {
+          src: "/store-preview/guides/notion/page-affine.webp",
+          width: 1300,
+          height: 959,
+          alt: "A page called Spring catalogue plan in AFFiNE, with a checklist, a small price table and a photo of an old bus",
+          caption:
+            "We made up this catalogue plan, including the suppliers and prices.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
+      ],
       review: {
         intro:
           "AFFiNE lets you switch between a document and a whiteboard on the same page. If you use Notion for writing and Miro for planning, AFFiNE puts both jobs in one window.",
@@ -215,6 +236,49 @@ export const notionAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can you move a Notion workspace to AppFlowy or AFFiNE?",
+    table: {
+      takeaway:
+        "Move one page or project at a time, and keep the original in Notion until the copy checks out.",
+      columns: [
+        "Notion pages / workspace",
+        "Back into Notion",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "AppFlowy",
+          cells: [
+            {
+              status: "partial",
+              text: "Individual files in our test, no account",
+            },
+            { status: "missing", text: "0 of 12 pages looked right" },
+            "Every date in our sample CSVs appeared a day early in AppFlowy (US Pacific). Pictures beside sample Markdown didn’t appear.",
+          ],
+        },
+        {
+          app: "AFFiNE",
+          cells: [
+            {
+              status: "partial",
+              text: "Text opened, but layout and databases were lost",
+            },
+            { status: "missing", text: "0 of 22 pages looked right" },
+            "Databases were missing on all three pages that had one. Our test Mac was offline, but the tables were in the file we imported. AFFiNE marks its Notion import as experimental.",
+          ],
+        },
+      ],
+      caption:
+        "We made the sample pages ourselves. The two apps got different kinds of Notion export, so don’t compare their counts.",
+    },
+    body: "**Compare each moved page, especially its dates, with the original** before you delete anything.",
+    evidence: {
+      label: "Notion’s export formats",
+      href: "https://www.notion.com/help/export-your-content",
     },
   },
   outside: [

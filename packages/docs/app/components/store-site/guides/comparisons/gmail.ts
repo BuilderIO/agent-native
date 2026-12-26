@@ -46,7 +46,7 @@ export const gmail: GuideData = {
         note: "In Gmail, turn on the reading pane in the Inbox settings. In Agent-Native Mail, there’s the Split Reading Pane mod. A published picture shows it, but we haven’t tried it. Thunderbird shows the open message beside the list, with a splitter you can move.",
         sources: [
           "https://support.google.com/mail/answer/9499937?hl=en",
-          "https://www.agent-native.com/apps/?tab=mods&mod=mail-split-pane",
+          "https://www.agent-native.com/apps/mods/mail-split-pane/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/base/content/about3Pane.xhtml",
         ],
         mod: "Split Reading Pane",
@@ -69,7 +69,7 @@ export const gmail: GuideData = {
         note: "Gmail has set tabs such as Promotions and Social. Agent-Native Mail has an Add Split button for making your own. Thunderbird has no automatic Promotions tabs. Its saved search folders and tags split mail into groups you set up.",
         sources: [
           "https://support.google.com/mail/answer/3094499?hl=en",
-          "https://www.agent-native.com/apps/?tab=mods&mod=mail-split-pane",
+          "https://www.agent-native.com/apps/mods/mail-split-pane/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/virtualFolderProperties.ftl",
         ],
       },

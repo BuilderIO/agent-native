@@ -5,7 +5,7 @@ export const openclaw: AppGuide = {
   id: "openclaw",
   name: "OpenClaw",
   path: "/apps/reviews/openclaw/",
-  title: "OpenClaw review: should you run your own assistant in 2027?",
+  title: "OpenClaw review: Should you run your own assistant in 2027?",
   description:
     "OpenClaw suits people who want to set up recurring jobs on a computer they manage. Manus hosts the assistant for you.",
   edition: "Documentation reviewed December 2026",
@@ -14,16 +14,16 @@ export const openclaw: AppGuide = {
     "**You control the schedule and permissions.** The Agent-Native version leaves out schedules and chat apps.",
   verdict: {
     intro:
-      "One traveler used OpenClaw to post daily plans in a WhatsApp group. Before you put it in charge of a job, **check what it can reach**. OpenClaw’s guide explains which settings allow file changes and commands.",
+      "OpenClaw’s documentation describes an assistant you run yourself with your own local or hosted models, keeping memory in files you can read and edit. Manus runs tasks in the cloud for you. With OpenClaw, **you look after the computer, the model bill and what the assistant can reach**.",
     good: [
-      "**The full version can run recurring jobs.** OpenClaw’s guide explains how to put a task on a schedule. One person gets the price of silver every morning. The Agent-Native version leaves out schedules and chat apps.",
-      "**You choose where the model runs.** OpenClaw’s guide describes using a local model or a hosted provider. The full version lists WhatsApp, iMessage and Discord among its chat connections.",
-      "**You can read and edit its memory.** OpenClaw keeps notes in files you control. One person keeps a history of those files so they can see what changed.",
+      "**The full version runs recurring jobs.** Scheduled tasks can post updates automatically (one user pulls daily silver prices each morning). The Agent-Native version turns schedules and chat apps off.",
+      "**You choose where the model runs.** Supports local models or hosted providers, with WhatsApp, iMessage and Discord connections documented in the full version.",
+      "**You can read and edit its memory.** OpenClaw keeps notes in files you control, so you can track changes in version control.",
     ],
     bad: [
-      "**Check what “Ask me” allows.** OpenClaw’s guide says it can still change files in its working folder. Check permissions for scheduled jobs separately.",
-      "**You have to look after it.** OpenClaw’s guide recommends a computer that stays on for scheduled jobs. “Every update something broke,” says one person who gave up.",
-      "**You do the finishing yourself.** Manus shows how to edit slides and websites on screen. We found no equivalent visual editor in OpenClaw’s documentation.",
+      "**“Ask me” still allows working-folder edits.** Documented behavior lets it modify files in its working folder, and scheduled jobs need separate permission checks.",
+      "**You maintain the machine and updates.** Scheduled jobs need a computer that stays on, and one user who gave up reported “every update something broke.”",
+      "**You do the finishing yourself.** Manus includes on-screen slide and website editors, while we found no equivalent visual editor in OpenClaw’s documentation.",
     ],
   },
   window: {
@@ -36,8 +36,7 @@ export const openclaw: AppGuide = {
     {
       src: "/store-preview/guides/manus/openclaw-chat.webp",
       alt: "OpenClaw with a chat about overdue invoices on the left and a dashboard with a chart and customer list on the right",
-      caption:
-        "OpenClaw’s own example, sending reminders about late invoices and building a page to track them.",
+      caption: "This is OpenClaw’s own example.",
       source: "https://openclaw.ai/",
       width: 1728,
       height: 980,
@@ -47,13 +46,42 @@ export const openclaw: AppGuide = {
   body: "Manus’s example puts a finished video beside a list of files. OpenClaw’s example shows a conversation about unpaid invoices **beside a dashboard for tracking them**.",
   result:
     "OpenClaw’s example shows the customer list and chart alongside the request that produced them.",
-  snag: "OpenClaw’s setup guide asks you to choose a model and connect the chat apps you want. You also need to decide which permissions to give it.",
+  snag: "Before running real jobs, you must choose a model, connect your chat apps and configure file and command permissions.",
   comparison: "Features: can OpenClaw replace Manus?",
   tradeoff:
-    "OpenClaw’s Features and Overall grades went from an A to a B because the edition Get installs has schedules and chat apps turned off. OpenClaw from its own site has both. Manus also shows how to edit slides and websites in the app. We couldn’t find a comparable editor in OpenClaw’s guide.",
+    "The edition Get installs turns off schedules and chat apps, while OpenClaw’s own download includes both. Manus’s documentation also shows how to edit slides and websites in the app, but we couldn’t find a comparable editor in OpenClaw’s guide.",
   compatibility: {
     heading: "Can you bring your work from Manus?",
-    body: "Download your reports, slides and notes from Manus and put them in OpenClaw’s working folder. Both apps use the same format for skills, but a skill that relies on a Manus tool needs editing. **Plan to reconnect your accounts and set up schedules again.** A finished report doesn’t carry over the task that made it.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Download your finished files from Manus, then plan to reconnect accounts and rebuild schedules in OpenClaw.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Finished reports, slides & notes",
+          cells: [
+            { status: "partial", text: "Manual download" },
+            "Download files from Manus into OpenClaw’s working folder; a finished report doesn’t carry over the task that made it.",
+          ],
+        },
+        {
+          app: "Skills (SKILL.md)",
+          cells: [
+            { status: "unknown", text: "Documented, not tested" },
+            "Both makers document the same format, so you can reuse simple instructions. A skill that relies on a Manus tool needs editing.",
+          ],
+        },
+        {
+          app: "Connected accounts & schedules",
+          cells: [
+            { status: "missing", text: "Must rebuild" },
+            "Reconnect accounts and set up schedules again; the Agent-Native version turns schedules and chat apps off.",
+          ],
+        },
+      ],
+    },
+    body: "Check permissions and read any third-party skill before turning it on, and test one recurring routine before moving the rest.",
     evidence: {
       label: "How OpenClaw skills work",
       href: "https://docs.openclaw.ai/tools/skills",
@@ -76,6 +104,11 @@ export const openclaw: AppGuide = {
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer assistants that compete with OpenClaw and Manus.",
     ],
   ],
+  credits: [
+    {
+      text: "Pictures: This is OpenClaw’s own example.",
+    },
+  ],
   original: "manus",
   stories: [
     {
@@ -85,7 +118,7 @@ export const openclaw: AppGuide = {
       blocks: [
         {
           text: [
-            "OpenClaw’s own example compares the cost of visiting two cities, then tracks the fares. **If you need to present your research**, Manus’s guide shows how to edit slides in the app.",
+            "It can, according to its documentation. One example compares the cost of visiting two cities, then tracks the fares. **If you need to present your research**, Manus’s guide shows how to edit slides in the app.",
           ],
         },
         {
@@ -101,12 +134,12 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** In OpenClaw’s example, the fare alert appears in the same conversation as the trip comparison.",
+            "In OpenClaw’s example, the fare alert appears in the same conversation as the trip comparison.",
           ],
         },
         {
           text: [
-            "**Falls short:** Quality depends on the model you connect. Check prices yourself before you book.",
+            "Quality depends on the model you connect. Check prices yourself before you book.",
           ],
         },
       ],
@@ -131,7 +164,7 @@ export const openclaw: AppGuide = {
       blocks: [
         {
           text: [
-            "OpenClaw’s guide explains how to schedule a recurring task in the full version and send the result to a chat. **The Agent-Native version has schedules turned off.** Manus’s free plan allows two schedules.",
+            "The full version can schedule recurring tasks and send results to chat, while **the Agent-Native version turns schedules off.** Manus’s free plan includes two schedules.",
           ],
         },
         {
@@ -147,12 +180,12 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** One person uses OpenClaw to get the price of silver each morning.",
+            "One person uses OpenClaw to get the price of silver each morning.",
           ],
         },
         {
           text: [
-            "**The catch:** OpenClaw recommends a computer that stays on for scheduled work.",
+            "OpenClaw recommends a computer that stays on for scheduled work.",
           ],
         },
       ],
@@ -182,12 +215,12 @@ export const openclaw: AppGuide = {
       blocks: [
         {
           text: [
-            "OpenClaw’s guide says that with Full access, the assistant can change files and run commands without asking. **Choose “Read only” to let its file tools read files in the working folder without changing them.**",
+            "With Full access, the assistant can change files and run commands without asking. **Choose “Read only” to restrict file tools to reading without edits.**",
           ],
         },
         {
           text: [
-            "**The catch:** OpenClaw’s guide says “Ask me” still lets it edit files in its working folder and run commands you’ve already allowed. One owner says it spent a marketing budget on fake followers within minutes.",
+            "“Ask me” still permits editing files in the working folder and running previously allowed commands. One owner reported it spent a marketing budget on fake followers within minutes.",
           ],
         },
       ],
@@ -217,7 +250,7 @@ export const openclaw: AppGuide = {
       blocks: [
         {
           text: [
-            "OpenClaw’s guide describes a skill as a set of instructions for a job. Both makers document the same SKILL.md format, so you can reuse simple instructions. A skill that calls a tool only Manus has will need editing.",
+            "Skills store reusable task instructions in SKILL.md, a format both makers document. Simple instructions carry over, while skills calling Manus-only tools need editing.",
           ],
         },
         {
@@ -233,12 +266,12 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** OpenClaw’s guide shows how to put a short set of instructions in a text file called SKILL.md.",
+            "Skills are plain SKILL.md text files you can inspect and edit directly.",
           ],
         },
         {
           text: [
-            "**Falls short:** Anyone can publish one. OpenClaw’s own advice is to read other people’s before you turn them on.",
+            "Anyone can publish one. OpenClaw’s own advice is to read other people’s before you turn them on.",
           ],
         },
       ],
@@ -261,7 +294,7 @@ export const openclaw: AppGuide = {
   questions: [
     [
       "Is OpenClaw safe?",
-      "Start with a separate computer or user account and give it only the files it needs. OpenClaw’s guide says “Read only” stops file edits and commands in that chat. Check scheduled jobs separately.",
+      "Use a separate computer or user account and expose only the files it needs. “Read only” is documented to block file edits and commands in that chat, while scheduled jobs require separate checks.",
       "OpenClaw security",
       "https://docs.openclaw.ai/gateway/security",
     ],

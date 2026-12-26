@@ -400,6 +400,18 @@ export function isDocumentUpdateSuperseded(
   return (result as DocumentUpdateSupersededResponse)?.superseded === true;
 }
 
+export function isDocumentUpdateDisplacedPreserved(
+  result: Document | DocumentUpdateResult,
+): boolean {
+  return (
+    ("bodyIntentOutcome" in result &&
+      result.bodyIntentOutcome?.status === "displaced-preserved") ||
+    ("browserSaveAttempt" in result &&
+      (result as { browserSaveAttempt?: { result?: string } })
+        .browserSaveAttempt?.result === "displaced-preserved")
+  );
+}
+
 export function mergeDocumentIntoDocumentCache(
   old: unknown,
   document: Document,
@@ -1949,7 +1961,11 @@ export function useUpdateDocument(options?: { saveOrigin?: "recovery" }) {
           void queryClient
             .cancelQueries(pageReads)
             .then(() => queryClient.invalidateQueries(pageReads));
-        } else if (bodyMovedElsewhere || refreshNote) {
+        } else if (
+          bodyMovedElsewhere ||
+          refreshNote ||
+          isDocumentUpdateDisplacedPreserved(data)
+        ) {
           void queryClient.invalidateQueries(pageReads);
         }
         if (editedSource) {

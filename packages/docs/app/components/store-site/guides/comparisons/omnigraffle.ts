@@ -333,7 +333,7 @@ export const omnigraffle: GuideData = {
     ],
     [
       "Who should switch, and who should stay with OmniGraffle?",
-      "**Switch to Excalidraw for quick flowcharts and rough wireframes**, or if your colleagues aren’t all on a Mac. Switch to Graphviz Online if you mostly map connections and don’t mind typing. **Stay with OmniGraffle if you draw to scale** or care how every line meets.",
+      "**Cross-platform teams and quick sketches favor the free tools; precision and scale favor OmniGraffle.** If you need formal shapes on Windows as well as Mac, look at draw.io too, which is closer in style than either browser tool here.",
       "Everything in OmniGraffle Standard and Pro",
       "https://www.omnigroup.com/omnigraffle/specs/",
     ],
@@ -341,5 +341,5 @@ export const omnigraffle: GuideData = {
   takeaway:
     "**Switch to Excalidraw** if you use OmniGraffle for quick flowcharts and rough wireframes, or if your colleagues aren’t all on a Mac.\n\n**Switch to Graphviz Online** if you mostly map connections, such as systems, routes or family trees, and don’t mind typing.\n\n**Stay with OmniGraffle** if you draw to scale or care about how every line meets. Nothing on this page matches it for that.",
   method:
-    "OmniGraffle sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nIn Excalidraw, we turned Mermaid text into three boxes and two arrows. We also tried two OmniGraffle files and an SVG that other people had made in OmniGraffle and shared publicly. Excalidraw refused both files, and the SVG arrived as one flat picture. In Graphviz Online, we compared layouts. Everything else about OmniGraffle comes from its own pages and from people who use it. We tried to open one DOT file in it without an account, and it didn’t open. Its pictures are courtesy of the Omni Group and show the maker’s own diagrams. OmniGraffle is a trademark of the Omni Group. The routes come from the Airlines demo database by Postgres Professional. Quotes link to the original posts.",
+    "OmniGraffle is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nIn Excalidraw, we turned Mermaid text into three boxes and two arrows. We also tried two OmniGraffle files and an SVG that other people had made in OmniGraffle and shared publicly. Excalidraw refused both files, and the SVG arrived as one flat picture. In Graphviz Online, we compared layouts. Everything else about OmniGraffle comes from its own pages and from people who use it. We tried to open one DOT file in it without an account, and it didn’t open. Its pictures are courtesy of the Omni Group and show the maker’s own diagrams. OmniGraffle is a trademark of the Omni Group. The routes come from the Airlines demo database by Postgres Professional. Quotes link to the original posts.",
 };

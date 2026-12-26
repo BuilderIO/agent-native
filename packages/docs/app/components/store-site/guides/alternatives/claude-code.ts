@@ -3,9 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const claudeCodeAlternatives: AlternativesGuide = {
   slug: "claude-code",
-  lead: "Claude Code, OpenCode and Codex CLI can all edit your project and run its tests. If you switch to **OpenCode** for its free models, or to **Codex CLI** to use your ChatGPT plan, can you keep your project instructions and still run jobs overnight?",
+  credits: [
+    {
+      text: "Codex CLI pictures: Codex CLI wrote and ran eight tests with a small AI model on the same Mac. Earlier tries failed, and one broke the shop’s code. The shop is made up. We started Codex CLI in read-only mode, so it asks before it changes a file; one picture already says “Edited”, but we didn’t apply the change.",
+    },
+  ],
+  lead: "**OpenCode** offers free models and a choice of providers. **Codex CLI** can use a supported ChatGPT plan, API credit or a local model.",
   overview:
-    "In the makers’ screenshots, **Claude Code puts the test it wrote beside the file you’re working on** in VS Code. **OpenCode puts the test results beside the changes** in its desktop app. Codex CLI works in a terminal, and its makers say you can also open a session in its desktop app or on Codex Cloud. You can see what changed without leaving the conversation in any of them.",
+    "All three edit your project, run its tests and show what changed without leaving the conversation. Claude Code can do this beside your file in VS Code, and OpenCode in its desktop app. Codex CLI works in a terminal, and its makers say you can also continue in its desktop app or on Codex Cloud.",
   original: {
     intro:
       "Claude Code is Anthropic’s coding agent for Claude models. You can use it with a paid Claude plan starting with Pro, or pay for API usage.",
@@ -13,8 +18,6 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/claude-code/claude-code-editor.webp",
         alt: "VS Code with a TypeScript file in the middle and a Claude Code conversation on the right that has written a test file",
-        caption:
-          "Claude Code writes a test for the currency function open in VS Code.",
         source: "https://code.claude.com/docs/en/vs-code",
         width: 2440,
         height: 1236,
@@ -22,8 +25,6 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/claude-code/claude-code-sessions.webp",
         alt: "Claude Code in a terminal with one session needing input, one working and two completed",
-        caption:
-          "Claude Code puts a question about a failed request above the jobs that can carry on without you.",
         source: "https://code.claude.com/docs/en/agent-view",
         width: 1872,
         height: 680,
@@ -31,16 +32,17 @@ export const claudeCodeAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "When several jobs are running, the one that needs an answer can be easy to miss. Claude Code’s terminal view groups those questions at the top, above work in progress and finished jobs.",
+        "When several jobs are running, the one that needs an answer can be easy to miss. Claude Code’s terminal view groups those questions together.",
       good: [
         "**It can remember the little things.** One developer says Claude Code remembers the terms they use and tracks details they’d otherwise overlook.",
         "**You can close your laptop.** Anthropic says its cloud service runs scheduled jobs for you. Local desktop schedules still need your computer on.",
         "**You can review code inside your editor.** Anthropic’s VS Code example shows the conversation, the original function and the new test together.",
+        "**You can see what’s waiting.** When several jobs need your input, Claude Code groups their questions in the terminal.",
       ],
       bad: [
         "**Chat and coding share an allowance.** Anthropic says using Claude on the web can leave you with less of your plan for Claude Code.",
         "**Instructions can get overlooked.** One developer says Claude Code started missing rules as the conversation filled up. Put limits on commands in your permissions too.",
-        "**Undo can miss a change.** Anthropic says its checkpoints skip files changed only by shell commands and most edits by helper agents. Commit first if you’ll need a way back.",
+        "**Undo can miss a change.** Anthropic says its checkpoints skip files changed only by shell commands and most edits by helper agents, so a Git commit is the way back.",
       ],
       quotes: [
         {
@@ -82,7 +84,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
         {
           q: "Why are you being charged when you already pay for a plan?",
-          a: "Check how Claude Code signed in. Anthropic says a saved API key can put usage on a separate bill. Also check whether you’ve turned on paid usage credits for work beyond your plan’s limit.",
+          a: "The sign-in decides the bill: Anthropic says a saved API key can put usage on a separate bill, and paid usage credits add work beyond your plan’s limit.",
           sources: [
             [
               "Claude Code with a paid plan",
@@ -109,22 +111,17 @@ export const claudeCodeAlternatives: AlternativesGuide = {
   },
   apps: {
     opencode: {
-      intro:
-        "OpenCode is a free, open-source coding agent that works with more than 200 model providers, according to its maker.",
+      intro: "OpenCode lets you switch models without leaving the project.",
       slides: [
         {
           src: "/store-preview/guides/claude-code/opencode-session.webp",
           alt: "OpenCode in a terminal with added lines in green, a removed line in red and passing tests below",
-          caption:
-            "OpenCode shows the new discount calculation in green and the old one in red. The test results sit just below.",
           source:
             "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
         },
         {
           src: "/store-preview/guides/claude-code/opencode-desktop.webp",
           alt: "OpenCode desktop app with a finished dark mode request on the left and the new code on the right",
-          caption:
-            "OpenCode’s desktop app shows which files changed to add dark mode and whether the tests passed.",
           source:
             "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
           width: 1540,
@@ -135,12 +132,12 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         intro:
           "You can keep working in the same project when you change models. One developer switches models depending on the task and the limits of each plan.",
         good: [
-          "**You can start for free.** OpenCode offers free models. One developer says they’ve built working products with those and an occasional paid subscription.",
+          "**You can start for free.** OpenCode offers free models, and its maker lists more than 200 model providers. One developer says they’ve built working products with those and an occasional paid subscription.",
           "**You can use a model on your own computer.** One developer reports using OpenCode with Ollama for this. Try a task you know well before trusting a new model with a bigger job.",
           "**You can keep project instructions.** OpenCode’s guide says it normally reads CLAUDE.md if the folder has no AGENTS.md. Its Claude Agent mode skips those Claude Code instructions.",
         ],
         bad: [
-          "**A local model can struggle.** One developer says their model stopped in the middle of jobs. Check the changes and run your tests before you move on.",
+          "**A local model can struggle.** One developer says their model stopped in the middle of jobs, so check the changes and run your tests before you move on.",
           "**Free models have different terms.** OpenCode lists how each provider can use what you send. Check before you open a client’s project.",
           "**Overnight jobs need a computer that stays on.** OpenCode’s documentation and code show how to run its server on another machine. You have to look after that machine yourself.",
         ],
@@ -208,7 +205,24 @@ export const claudeCodeAlternatives: AlternativesGuide = {
     "codex-cli": {
       intro:
         "Codex CLI is OpenAI’s open-source terminal coding agent, set apart by a local-model mode that needs no account and cloud sessions that run while your computer is off.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/claude-code/codex-session.webp",
+          alt: "Codex CLI in a terminal with a request to test a currency function, eight passing tests and a short answer",
+          caption:
+            "Codex CLI wrote and ran eight tests with a small AI model on the same Mac. Earlier tries failed, and one broke the shop’s code. The shop is made up.",
+          width: 1920,
+          height: 948,
+        },
+        {
+          src: "/store-preview/guides/claude-code/codex-change.webp",
+          alt: "Codex CLI in a terminal with one removed and one added line in a price function, and a question with three answers about making the edit",
+          caption:
+            "We started Codex CLI in read-only mode, so it asks before it changes a file. **It already says “Edited”, but we didn’t apply the change.** A small AI model on the same Mac wrote it with help from our instructions. The shop is made up.",
+          width: 1617,
+          height: 797,
+        },
+      ],
       review: {
         intro:
           "Its makers say Codex CLI runs locally on your computer. You sign in with ChatGPT or an API key for OpenAI’s models, or point it at a model server on your own computer.",
@@ -218,7 +232,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           "**Familiar controls carry over in part.** It reads AGENTS.md project instructions, lets you choose approval and sandbox settings, and lists skills, helper agents, connected tools, hooks and plugins in its terminal.",
         ],
         bad: [
-          "**There is no undo for file edits.** Pressing Esc twice steps back in the chat, but it does not put the files back. Keep your work in Git so you can go back.",
+          "**There is no undo for file edits.** Pressing Esc twice steps back in the chat, but it does not put the files back. Git is the way back for file edits.",
           "**Providers you add must connect in OpenAI’s own format.** Codex builds in OpenAI, Amazon Bedrock, Google Cloud Vertex AI and local Ollama or LM Studio. A provider you add yourself has to connect that way; the older chat format no longer works.",
           "**CLAUDE.md is not read by default.** Codex reads AGENTS.md. You can add CLAUDE.md as a fallback filename in its settings, but its makers do not do that for you.",
         ],
@@ -245,6 +259,43 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can you bring your project instructions and settings?",
+    table: {
+      takeaway:
+        "Carry instructions as AGENTS.md where you can, and let Git be the undo.",
+      columns: [
+        "Project instructions (CLAUDE.md)",
+        "Git project and undo",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "OpenCode",
+          cells: [
+            { status: "partial", text: "Reads CLAUDE.md when no AGENTS.md" },
+            { status: "partial", text: "Undo needs a Git project" },
+            "OpenCode uses AGENTS.md if a folder has both, and its Claude Agent mode skips Claude Code instructions. Undo skips ignored files and new files over 2 MB.",
+          ],
+        },
+        {
+          app: "Codex CLI",
+          cells: [
+            { status: "partial", text: "Only if you add it in settings" },
+            { status: "missing", text: "No undo for file edits" },
+            "Codex CLI reads AGENTS.md. CLAUDE.md can be added as a fallback filename in settings and is then read when AGENTS.md is missing. Pressing Esc twice steps back only in the chat, so Git is the way back for file edits.",
+          ],
+        },
+      ],
+      caption:
+        "All three work directly on your code, so there’s no project file to convert. Each app has its own way to set up permissions, skills and hooks.",
+    },
+    body: "**Check permission rules after moving.** In OpenCode the last matching rule wins. **Overnight jobs differ:** Claude cloud tasks and Codex Cloud sessions run while your computer is off, and OpenCode needs a machine you keep on.",
+    evidence: {
+      label: "Claude Code’s permission modes",
+      href: "https://code.claude.com/docs/en/permission-modes",
     },
   },
   outside: [

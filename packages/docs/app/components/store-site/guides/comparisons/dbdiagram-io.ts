@@ -33,7 +33,7 @@ export const dbdiagramIo: GuideData = {
         id: "mouse",
         name: "Build tables with the mouse",
         values: ["partial", "verified", "verified"],
-        note: "In dbdiagram.io, you link tables with the mouse and add tables in text. In drawDB, you can click Add table. In ChartDB you can add a table, an area or a note from the canvas menu.",
+        note: "In dbdiagram.io, you link tables with the mouse and add tables in text. In drawDB, you can add a table. In ChartDB you can add a table, an area or a note from the canvas menu.",
         sources: [
           "https://docs.dbdiagram.io/relationships",
           "https://www.drawdb.app/",
@@ -88,7 +88,7 @@ export const dbdiagramIo: GuideData = {
         id: "auto-arrange",
         name: "Arrange tables for you",
         values: ["verified", "verified", "verified"],
-        note: "In drawDB, we used a layered layout to arrange linked tables. In dbdiagram.io, we tried the Left-right layout on a small diagram with four tables, without signing in. It rearranged them. We didn’t try it on a larger diagram. ChartDB has a reorder button that arranges linked tables for you.",
+        note: "In drawDB, a layered layout arranges linked tables. In dbdiagram.io, the Left-right layout rearranged a small four-table diagram without signing in; larger diagrams weren’t checked. ChartDB has a reorder button that arranges linked tables for you.",
         sources: [
           "",
           "https://github.com/drawdb-io/drawdb/blob/main/src/utils/autoArrange.js",
@@ -156,7 +156,7 @@ export const dbdiagramIo: GuideData = {
         id: "migrations",
         name: "SQL for what changed",
         values: ["missing", "partial", "partial"],
-        note: "drawDB writes the SQL that updates a database from one saved version to the next. It lists saved versions in a paid plan, Solo Pro. It’s an open request for dbdiagram.io’s text format. ChartDB’s hosted Team plan lists database migration. The open-source editor shows a diff when you edit DBML, but we found no migration SQL export in its code.",
+        note: "drawDB writes the SQL that updates a database from one saved version to the next. It lists saved versions in a paid plan, Solo Pro. dbdiagram.io’s text format has no migration SQL. ChartDB’s hosted Team plan lists database migration. The open-source editor shows a diff when you edit DBML, but we found no migration SQL export in its code.",
         sources: [
           "https://github.com/holistics/dbml/issues/61",
           "https://github.com/drawdb-io/drawdb#readme",
@@ -233,7 +233,7 @@ export const dbdiagramIo: GuideData = {
         id: "vs-code",
         name: "Work in VS Code",
         values: ["verified", "missing", "missing"],
-        note: "dbdiagram.io’s extension shows the live diagram beside your file. It’s an open request for drawDB. We found no VS Code extension in ChartDB’s code.",
+        note: "dbdiagram.io’s extension shows the live diagram beside your file. drawDB has no VS Code extension. No VS Code extension was found in ChartDB’s code either.",
         sources: [
           "https://docs.dbdiagram.io/vs-code-extension",
           "https://github.com/drawdb-io/drawdb/issues/85",
@@ -277,7 +277,7 @@ export const dbdiagramIo: GuideData = {
         id: "self-host",
         name: "Run it on your own server",
         values: ["unknown", "verified", "verified"],
-        note: "You can run drawDB on your own server with Docker, without its paid features. We couldn’t verify whether dbdiagram.io offers that option. You can run ChartDB on your own server with Docker too.",
+        note: "You can run drawDB on your own server with Docker, without its paid features. Whether dbdiagram.io offers self-hosting could not be verified from its documentation. You can run ChartDB on your own server with Docker too.",
         sources: [
           "",
           "https://www.drawdb.app/pricing",
@@ -288,7 +288,7 @@ export const dbdiagramIo: GuideData = {
         id: "no-account",
         name: "Export without an account",
         values: ["missing", "verified", "verified"],
-        note: "One dbdiagram.io user reports needing to sign in to export. We saved a PNG from drawDB without an account. ChartDB’s makers say you can use all features without an account, and the open-source editor keeps diagrams in your browser.",
+        note: "One dbdiagram.io user reports needing to sign in to export. drawDB saved a PNG with no account. ChartDB’s makers say you can use all features without an account, and the open-source editor keeps diagrams in your browser.",
         sources: [
           "https://news.ycombinator.com/item?id=43810270",
           "https://www.drawdb.app/pricing",
@@ -336,13 +336,13 @@ export const dbdiagramIo: GuideData = {
   questions: [
     [
       "Can ChartDB open my dbdiagram.io diagram?",
-      "Sometimes. In our test, 6 of 12 files didn’t open in ChartDB, although its makers list DBML as an import method. For two of them, it said the text was fine, but Import did nothing. The other six opened and kept their tables, fields, types and keys, but lost a setting that starts some text fields empty. Keep your original DBML until you’ve checked the copy.",
+      "**Not reliably.** Although ChartDB lists DBML import, 7 of 20 app designs failed to open, including two where ChartDB reported the text was fine but Import did nothing. The 13 that opened kept their tables, fields, types and keys (though 12 lost a setting that starts some text fields empty), and none had links between tables, so whether links survive is untested.",
       "ChartDB’s import choices in its code",
       "https://github.com/chartdb/chartdb/blob/ee95448d154cfdcf65264c45745f440c0480ef84/src/dialogs/import-database-dialog/import-database-dialog.tsx",
     ],
     [
       "Can drawDB open my dbdiagram.io diagram?",
-      "Sometimes. In our test, 4 of 12 files didn’t open in the drawDB edition Get installs, so keep your original DBML. In earlier examples in drawDB’s web editor, table colors and notes on tables and columns came through, but groups and sticky notes didn’t.",
+      "**Only partially, so check the copy before you switch.** Using DBML from the 16 published designs dbdiagram.io could open, only 2 came back complete after a rename in drawDB, and only 1 of 20 app designs did in the edition Get installs (where 12 lost a setting that starts some text fields empty). Keep your original DBML either way.",
       "How dbdiagram.io’s text works",
       "https://dbml.dbdiagram.io/docs/",
     ],
@@ -372,7 +372,7 @@ export const dbdiagramIo: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to drawDB** if you design databases on your own by typing DBML, want SQL without signing up, or like to mix typing with clicking. It redraws as you type. Keep your original DBML until you’ve checked your copy: 4 of the 12 files we tried didn’t open in the drawDB edition Get installs.\n\n**Switch to ChartDB** if you start from SQL files or a live database and want SQL back at the end. It imports SQL files, DBML and the result of one query in your database, and writes SQL back without an account. Check your copy if you bring DBML: 6 of the 12 files we tried didn’t open. You can add tables, areas and notes with the mouse.\n\n**Stay with dbdiagram.io** if you work on diagrams with a few colleagues, keep DBML files in VS Code, or publish documentation from the same text. For a small group, one paid account there can cost less than a drawDB seat for everyone.\n\nNot sure? Bring one real diagram into drawDB or ChartDB. You don’t need an account for either to find out.",
+    "**Switch to drawDB** if you design databases on your own by typing DBML, want SQL without signing up, or like to mix typing with clicking. It redraws as you type. Keep your original DBML until you’ve checked your copy: only 2 of 16 published diagrams came back complete after a rename in drawDB.\n\n**Switch to ChartDB** if you start from SQL files or a live database and want SQL back at the end. It imports SQL files, DBML and the result of one query in your database, and writes SQL back without an account. Check your copy if you bring DBML: 7 of 20 designs didn’t open. You can add tables, areas and notes with the mouse.\n\n**Stay with dbdiagram.io** if you work on diagrams with a few colleagues, keep DBML files in VS Code, or publish documentation from the same text. For a small group, one paid account there can cost less than a drawDB seat for everyone.\n\nNot sure? Bring one real diagram into drawDB or ChartDB. You don’t need an account for either to find out.",
   method:
-    "dbdiagram.io sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nWe added tables to a made-up database in drawDB’s web editor without signing in. We also imported a PostgreSQL file and saved a diagram as a PNG. For dbdiagram.io’s features, we used its documentation, pricing page and user reports, and tried its automatic layout ourselves. We couldn’t verify whether dbdiagram.io can run on your own server, so we gave no point for that. Its Features grade is a C either way.\n\nWe used a script to turn the database designs from 12 of our apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. We report the count without a letter because these files came from our script.\n\ndrawDB’s Features grade went from a B to a C because we now give half a point for features its maker sells in paid plans. The free version didn’t change. We count dbdiagram.io’s paid features the same way.\n\nWhat we say about ChartDB comes from its code, documentation, issue list and pricing page, read on December 24, 2026. For the pictures, we ran its open-source version 1.21.0, opened a made-up airline database and exported it as SQL. We also ran our own copy of that version for the file test. We pasted in the DBML text of the same 12 diagrams, renamed a column, reloaded the page and copied the DBML back out. We compared it with the original and opened it in ChartDB again, but not in dbdiagram.io. Two files stopped at the “Checks” blocks dbdiagram.io writes, two at “<?”, the sign it uses for some links between tables, and two at an index that uses a formula. We haven’t tested its other features ourselves. Its hosted Team plan is where its makers list collaboration, migration, versioning and its AI assistant, so those rows are partial. The free hosted plan allows one database with up to 10 tables. Running your own copy with Docker avoids that limit.",
+    "dbdiagram.io is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nWe added tables to a made-up database in drawDB’s web editor without signing in. We also imported a PostgreSQL file and saved a diagram as a PNG. For dbdiagram.io’s features, we used its documentation, pricing page and user reports, and tried its automatic layout ourselves. We couldn’t verify whether dbdiagram.io can run on your own server, so we gave no point for that. Its Features grade is a C either way.\n\nWe used a script to turn 20 database designs from our own apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. In one design, a key made of three columns came back from drawDB written on each column instead of on one line. dbdiagram.io still showed the same three key columns. We report the count without a letter because these files came from our script.\n\nWe started with 24 published designs, 19 in SQL and 5 in DBML. We took the DBML from the 16 designs dbdiagram.io opened and tried it in drawDB. For the 6 that opened, we renamed one column, exported DBML and tried to reopen each export in both editors. Only 2 of 16 came back complete. We needed 20 published designs for a letter, so we report this count separately from the 20 designs from our own apps. Before loading dbdiagram.io, we blocked Sentry, Crisp and community.dbdiagram.io. Of those three, the page tried to contact only Sentry.\n\ndrawDB’s Features grade went from a B to a C because we now give half a point for features its maker sells in paid plans. The free version didn’t change. We count dbdiagram.io’s paid features the same way.\n\nWhat we say about ChartDB comes from its code, documentation, issue list and pricing page, read on December 24, 2026. For the pictures, we ran its open-source version 1.21.0, opened a made-up airline database and exported it as SQL. We also ran our own copy of that version for the file test. We pasted in the DBML text of the 20 database designs from our own apps, renamed a column, reloaded the page and copied the DBML back out. We compared it with the original and opened it in ChartDB again, but not in dbdiagram.io. Two files stopped at the “Checks” blocks dbdiagram.io writes, three at “<?”, the sign it uses for some links between tables, and two at an index that uses a formula. We haven’t tested its other features ourselves. Its hosted Team plan is where its makers list collaboration, migration, versioning and its AI assistant, so those rows are partial. The free hosted plan allows one database with up to 10 tables. Running your own copy with Docker avoids that limit.",
 };

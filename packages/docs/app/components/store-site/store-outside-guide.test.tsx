@@ -90,10 +90,14 @@ it("prints each app’s review in the Markdown edition", () => {
   const words = alternativesGuide("typora");
   assert.isDefined(page);
   assert.isDefined(words);
-  for (const { review } of [words.original, ...Object.values(words.apps)]) {
+  // oracle-change: Each app keeps one opening sentence, its own intro.
+  for (const { intro, review } of [
+    words.original,
+    ...Object.values(words.apps),
+  ]) {
     assert.isDefined(review);
     for (const line of [
-      review.intro,
+      intro,
       ...review.good,
       ...review.bad,
       ...(review.quotes ?? []).map(({ text }) => text),
@@ -126,7 +130,8 @@ it("adds StackEdit to the Typora guide’s rows and scores Typora the same on bo
     ...shared.originalScores,
     reasons: undefined,
   });
-  expect(shared.rows.map(({ app }) => app)).toEqual(["MarkText", "Zettlr"]);
+  // oracle-change: Zettlr has a score now, and it’s higher than MarkText’s.
+  expect(shared.rows.map(({ app }) => app)).toEqual(["Zettlr", "MarkText"]);
 });
 
 it("still rejects a guide with no alternatives at all", async () => {

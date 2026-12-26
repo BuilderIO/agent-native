@@ -21,8 +21,8 @@ The mods list, mod page, app page, review and comparison page each have one shar
 
 ## Reviewing comparisons
 
-Read the whole rendered article at desktop and phone widths. From the opening alone, can a newcomer explain the choice and why each tool might suit them? Introduce the problem before recommending anything. Compare the same everyday tasks side by side, then show an example that makes the difference visible. Put setup details, exceptions and FAQs where the reader needs them. Keep consequential limits near the decision they affect.
+Read the whole rendered article at desktop and phone widths. From the opening alone, can a newcomer explain the choice and why each tool might suit them? Introduce the problem before recommending anything. Compare the same everyday tasks side by side. Say how good each app is at the job, compared with the app the reader knows, and who should care. Use an example only to back that judgment. Put setup details, exceptions and FAQs where the reader needs them. Keep consequential limits near the decision they affect.
 
 Check claims against primary sources and real use. Translate test findings into consequences for readers. Keep test procedures in the evidence. Read just the headings and highlighted phrases in order, then read the transitions aloud. Compare against a strong independent article and identify what this one helps a reader decide more easily. Revise the weakest part and inspect the full page again, including other guides that share the layout.
 
-Give readers a reason to trust a recommendation. Where a feature table leaves a hard choice, walk through one familiar situation and explain what would change your pick. Distinguish a recommendation from a firsthand observation. Credit outside experiences directly. Skip the extra paragraph when the example or table already does that job.
+Give readers a reason to trust a recommendation. Distinguish a recommendation from a firsthand observation. Credit outside experiences directly. Skip the extra paragraph when the example or table already does that job.

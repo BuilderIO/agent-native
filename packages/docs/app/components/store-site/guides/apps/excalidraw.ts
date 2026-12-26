@@ -1,3 +1,4 @@
+import { clipSlide, excalidrawPlan, excalidrawStroke } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -7,21 +8,21 @@ export const excalidraw: AppGuide = {
   path: "/apps/reviews/excalidraw/",
   title: "Excalidraw review 2027: Can it replace Miro?",
   description:
-    "Excalidraw turns a short flowchart into boxes you can move. Miro offers voting and a timer for workshops on paid plans.",
+    "Excalidraw is a free whiteboard with a hand-drawn look that turns a short flowchart into boxes you can move. Miro offers voting and a timer for workshops on paid plans.",
   intro:
-    "You’re on a call about a late flight that changes the crew’s plans. Can you move one step in the diagram without redrawing the connections? And where will you find the drawing after the call?",
+    "Excalidraw turns a simple Mermaid flowchart into boxes and arrows your team can rearrange. That makes it handy for working out a plan together. Miro has more tools for turning the plan into a board of tasks.",
   edition: "December 23, 2026 · Free Excalidraw web editor",
-  choice: "A free, open-source whiteboard with a hand-drawn look",
+  choice: "A free, open-source Miro alternative with a hand-drawn look",
   reason:
-    "**You can rearrange a flowchart without redrawing its arrows.** Excalidraw suits a small group working out a plan. Miro lists votes and a timer on its paid plans.",
+    "**Choose Excalidraw for a quick sketch.** Miro has more tools for running a workshop and tracking the work afterward.",
   verdict: {
     intro:
-      "Excalidraw opens without an account, with one short row of tools above the drawing. **Move a step in a flowchart and its arrows follow.** For a workshop with timed rounds and voting, Miro’s paid plans cover more of the meeting.",
+      "Excalidraw is quick to join because guests can follow a link without setting up an account. The bigger decision is whether you need to come back to several boards after the meeting.",
     good: [
-      "**You can start with text.** We typed a short flight plan into the Mermaid tool and got three boxes joined by two arrows.",
-      "**One step can stand out.** We turned the middle box blue, straightened its edges and switched to a plain font. The other boxes kept their style.",
-      "**Search finds a step by name.** Searching for “crew” picked out one box in our plan.",
-      "**The browser remembers your work.** When we reloaded online, the middle box was still in its new position and both arrows were attached.",
+      "**Start from an outline.** Convert a short Mermaid flowchart into shapes you can edit.",
+      "**Highlight one decision.** Change a single box’s color and outline without restyling the whole diagram.",
+      "**Share a static copy.** PNG and SVG exports let someone see the diagram without opening the editor.",
+      "**Pick up where you left off.** A moved box and its attached arrows stayed in place after an online reload.",
     ],
     bad: [
       "**Save a file before you start another board.** Free Excalidraw keeps one drawing in the browser, and clearing browser data can erase it. Excalidraw offers online folders with Plus.",
@@ -30,18 +31,47 @@ export const excalidraw: AppGuide = {
       "**Keep your Miro originals.** If you still need to change a board, keep it in Miro and start your next sketch in Excalidraw.",
     ],
   },
-  slides: [],
+  slides: [clipSlide(excalidrawStroke)],
   headline: "How does Excalidraw feel next to Miro?",
-  body: "**Select a box and its color, line and font controls appear.** Click away and the space goes back to the drawing. Miro lists tables and documents among its board tools. In Excalidraw you’ll need another place to track tasks after the meeting.",
+  body: "**Excalidraw keeps the canvas clear until you select a shape to edit.** Miro lists tables and documents among its board tools. In Excalidraw you’ll need another place to track tasks after the meeting.",
   result:
-    "Arrows in Excalidraw hold on to their boxes, so you can rearrange a plan without redrawing the lines.",
+    "Search helps you find the right step to revise without scanning the entire drawing.",
   snag: "One user reports arrows attaching to the wrong box. Excalidraw’s own tool hint suggests holding Ctrl to stop that.",
   comparison: "Features",
   tradeoff:
-    "**Excalidraw covers the drawing part of a meeting.** Its project page lists shared drawing and sticky notes. Miro lists templates, task boards and slides as well, with voting and a timer from Starter up.",
+    "Excalidraw’s shape libraries give you a starting point for a sketch. Miro goes further with templates, task boards and slides, so a team can run more of the project on the same board.",
   compatibility: {
     heading: "Can a teammate pick up your Excalidraw drawing?",
-    body: "**Keep the drawing file for your teammate.** The export menu offered PNG and SVG, with an option to include drawing data in the PNG. We didn’t check whether the picture would reopen for editing.\n\nWe haven’t tested Miro’s own files in Excalidraw, because our test account could only join an existing Miro team.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Send the drawing file itself, because we didn’t check whether an exported picture reopens for editing.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Drawing sent to a teammate (PNG/SVG export)",
+          cells: [
+            { status: "unknown", text: "Reopening not checked" },
+            "Export offers PNG and SVG, with an option to include drawing data in the PNG.",
+          ],
+        },
+        {
+          app: "Miro board files",
+          cells: [
+            { status: "unknown", text: "Not tested" },
+            "We haven’t checked whether you can import a Miro board into Excalidraw.",
+          ],
+        },
+        {
+          app: "Mermaid text source after editing the drawing",
+          cells: [
+            { status: "missing", text: "Source didn’t update" },
+            "We changed a label in a check with Excalidraw’s conversion library, and the original Mermaid text stayed the same.",
+          ],
+        },
+      ],
+    },
+    body: "",
     evidence: {
       label: "What each Excalidraw plan can export",
       href: "https://plus.excalidraw.com/pricing",
@@ -50,7 +80,7 @@ export const excalidraw: AppGuide = {
   takeaway:
     "**Choose Excalidraw to work out a plan with a small group.** You can move the steps as the plan changes. Excalidraw lists live collaboration on its free plan. **Keep Miro for workshops with votes and a timer**, or when the team needs to return to a board full of tasks and documents.",
   feedback:
-    "We used the free Excalidraw web editor without signing in. We drew a short flight plan of our own. For shared sessions and offline work, we checked Excalidraw’s documentation and code. What we say about Miro comes from its own pages and the people who use it. Prices come from each maker’s plans. Excalidraw’s user feedback grade comes from Hacker News, where programmers gather.",
+    "We used the free Excalidraw web editor without signing in. For shared sessions and offline work, we checked Excalidraw’s documentation and code. What we say about Miro comes from its own pages and the people who use it. Prices come from each maker’s plans. Most of Excalidraw’s user feedback comes from Hacker News, where programmers gather.",
   method: [
     [
       "We removed Miro’s Development grade because we could verify releases for only eight of the past 12 months.",
@@ -64,21 +94,21 @@ export const excalidraw: AppGuide = {
     {
       kind: "story",
       id: "join-without-signing-up",
-      heading: "Can a team draw together in Excalidraw?",
+      heading: "Is the free version enough for a team meeting?",
       blocks: [
         {
           text: [
-            "**Excalidraw lists live collaboration on its free plan.** One user describes using it for remote job interviews. Miro says visitors can look on its free plan and edit without an account from Starter up.",
+            "**Excalidraw is easier for a quick sketch with guests.** They can join by link and draw without an account. One user describes sketching with colleagues in real time. We haven’t checked whether guests can return later to edit the same drawing. Miro lists visitor editing from Starter up, but its paid workshop tools save you from keeping time and counting votes by hand.",
           ],
         },
         {
           text: [
-            "Excalidraw says the session is encrypted end to end, so the server can’t read the drawing.",
+            "Excalidraw documents end-to-end encryption for shared sessions. We checked its documentation and code without running a shared session.",
           ],
         },
         {
           text: [
-            "**Falls short:** For a client who only needs to look, Excalidraw lists a read-only link. A live view-only link requires Plus.",
+            "For a client who only needs to look, Excalidraw offers a read-only link. A live view-only link requires Plus.",
           ],
         },
       ],
@@ -86,21 +116,21 @@ export const excalidraw: AppGuide = {
     {
       kind: "story",
       id: "typed-flowchart",
-      heading: "Can Excalidraw turn text into a flowchart?",
+      heading: "Can you turn a written plan into an editable diagram?",
       blocks: [
         {
           text: [
-            "Yes. **Enter a simple flowchart in the Mermaid tool and you can adjust the layout by hand.** Start with the steps you already have in your notes.",
+            "Yes, if you start with a simple Mermaid flowchart. **Excalidraw gives you shapes you can rearrange together.**",
           ],
         },
         {
           text: [
-            "**Works well:** We moved the middle box in a three-step flowchart. Both arrows followed it.",
+            "For a presentation, you can finish the diagram on the canvas. For a diagram that lives in a document, keep the Mermaid text as your master copy.",
           ],
         },
         {
           text: [
-            "**Falls short:** In a check with Excalidraw’s conversion library, changing a label didn’t update the original Mermaid text. Keep the source if a teammate maintains the diagram in a document.",
+            "If you change the plan, update that text and convert it again. Edits to labels didn’t flow back to the source in our check with Excalidraw’s conversion library.",
           ],
         },
       ],
@@ -116,7 +146,7 @@ export const excalidraw: AppGuide = {
     {
       kind: "story",
       id: "customer-ready",
-      heading: "Can Excalidraw make a diagram for a customer?",
+      heading: "Is a sketch clear enough to send to a client?",
       blocks: [
         {
           text: [
@@ -125,12 +155,12 @@ export const excalidraw: AppGuide = {
         },
         {
           text: [
-            "**Works well:** You can straighten the lines and change the font on just one box.",
+            "Use a different outline or color to draw attention to the part you need the client to review.",
           ],
         },
         {
           text: [
-            "**Falls short:** You can’t bold one word in a label. If a deadline needs to stand out, put it in its own box.",
+            "You can’t make one word bold inside a label. Give a deadline its own box if it needs to stand out.",
           ],
         },
       ],
@@ -146,11 +176,11 @@ export const excalidraw: AppGuide = {
     {
       kind: "story",
       id: "many-drawings",
-      heading: "Can Excalidraw keep lots of drawings organized?",
+      heading: "Where should you keep a collection of drawings?",
       blocks: [
         {
           text: [
-            "**Save a separate file for each drawing you want to keep.** Free Excalidraw remembers one drawing in the browser, and clearing browser data can erase it. Excalidraw lists folders and cloud storage under Plus. Miro’s free plan lets you edit three boards.",
+            "**Miro is easier if you revisit the same boards every week.** Its free plan keeps three boards editable. Free Excalidraw remembers one drawing in the browser, so save a file for each project before starting another. Online folders require Plus.",
           ],
         },
       ],
@@ -167,6 +197,19 @@ export const excalidraw: AppGuide = {
         },
         ".",
       ],
+    },
+    {
+      kind: "story",
+      id: "arrows-stay-attached",
+      heading: "How easy is it to rearrange a flowchart?",
+      blocks: [
+        {
+          text: [
+            "**Excalidraw works well while the plan is changing.** Attached arrows follow a step when you move it, so you can rearrange a flow without reconnecting each box. Miro is a better fit if the team also needs to track the resulting tasks on the board.",
+          ],
+        },
+      ],
+      clip: excalidrawPlan,
     },
   ],
   notes: {

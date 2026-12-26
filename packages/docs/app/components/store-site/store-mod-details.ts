@@ -8,17 +8,13 @@ type ModFrame = {
   height: number;
 };
 
-export type ModArtwork = ModFrame & {
-  listing?: { narrow: ModFrame; wide: ModFrame };
+export type ModComparisonDetail = ModFrame & {
   focus: {
     before?: [number, number];
     after: [number, number];
     width: number;
     height: number;
   };
-};
-
-export type ModComparisonDetail = ModArtwork & {
   key: keyof typeof enUS.store.modImages;
   workflow: string;
   before: string;
@@ -37,7 +33,12 @@ const details: Partial<
     key: "figcraft",
     width: 2880,
     height: 1800,
-    focus: { before: [1159, 1543], after: [0, 38], width: 620, height: 257 },
+    focus: {
+      before: [916, 1319],
+      after: [0, 38],
+      width: 1160,
+      height: 481,
+    },
     theme: "light",
     discussion: {
       url: "https://forum.figma.com/ask-the-community-7/restore-the-old-top-tool-bar-18803",
@@ -65,53 +66,6 @@ const details: Partial<
     screenshot: modPicture("hyperframes-linked-narration-after"),
   },
 };
-
-// A useful single capture can illustrate a card without qualifying for a separate page.
-const cardArt: Partial<Record<Mod["id"], Omit<ModArtwork, "screenshot">>> = {
-  "figcraft-classic-tools": {
-    width: 2880,
-    height: 1800,
-    focus: { after: [0, 38], width: 620, height: 257 },
-  },
-  "excalidraw-code-window": {
-    width: 2880,
-    height: 1800,
-    focus: { after: [1195, 500], width: 1685, height: 640 },
-  },
-  "super-productivity-focus3": {
-    width: 2880,
-    height: 1800,
-    focus: { after: [780, 0], width: 1840, height: 880 },
-  },
-  "squoosh-batch-compression": {
-    width: 1170,
-    height: 942,
-    focus: { after: [0, 0], width: 1170, height: 942 },
-    listing: {
-      narrow: {
-        screenshot: "/store-preview/mods/squoosh-batch-compression-narrow.webp",
-        width: 1170,
-        height: 1716,
-      },
-      wide: {
-        screenshot: "/store-preview/mods/squoosh-batch-compression-wide.webp",
-        width: 2484,
-        height: 1035,
-      },
-    },
-  },
-  "opencode-review": {
-    width: 960,
-    height: 600,
-    focus: { after: [0, 0], width: 960, height: 390 },
-  },
-};
-
-export function modArtwork(mod: Mod): ModArtwork | undefined {
-  const art = cardArt[mod.id];
-  const screenshot = modImage(mod);
-  return art && screenshot ? { ...art, screenshot } : details[mod.id];
-}
 
 type GuideId = keyof typeof enUS.store.modGuides;
 const discussions: Partial<Record<GuideId, string>> = {
@@ -178,6 +132,8 @@ const comparisons: Partial<
     }
   >
 > = {
+  // Keep this comparison out of search until verified in released Desktop.
+  "photocraft-keep-the-warp": { step: "before", width: 1600, height: 1000 },
   "excalidraw-tidy-diagram": {
     step: "before",
     width: 2880,
@@ -228,22 +184,25 @@ const comparisons: Partial<
   },
   "univer-match-names": {
     step: "after",
-    width: 1440,
-    height: 900,
+    width: 2240,
+    height: 1400,
     verifiedInApp: true,
   },
   "univer-unpivot-columns": {
     step: "after",
-    width: 1440,
-    height: 900,
+    width: 2240,
+    height: 1400,
     verifiedInApp: true,
   },
+  // Unverified until the released Desktop build has it, so search skips the page.
+  "photocraft-smooth-brush": { step: "before", width: 1600, height: 1000 },
 };
 
 const detailSizes: Partial<Record<GuideId, [number, number]>> = {
   "appflowy-export-markdown": [1920, 1200],
   "dbeaver-copy-mermaid": [1440, 900],
   "excalidraw-paste-table": [2048, 1280],
+  "mailcraft-split-inbox": [2240, 1400],
   "opendaw-strip-silence": [1440, 900],
   "openpencil-merge-shades": [1280, 800],
   "openslide-print-handouts": [2880, 1800],
@@ -310,12 +269,8 @@ export function modDetail(mod: Mod, copy = enUS.store) {
   };
 }
 
-export function hasModDetail(mod: Mod) {
-  return !!modDetail(mod);
-}
-
 export function hasPublicModPage(mod: Mod) {
-  return hasModDetail(mod) && !!publicHost(mod.app);
+  return !!publicHost(mod.app);
 }
 
 export function isModIndexable(mod: Mod) {

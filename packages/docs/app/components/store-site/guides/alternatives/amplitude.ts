@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const amplitudeAlternatives: AlternativesGuide = {
   slug: "amplitude",
+  credits: [
+    {
+      text: "PostHog funnel and dashboard pictures: PostHog’s own demo project with made-up data, on a server we ran ourselves (the self-hosted version), not PostHog Cloud. The version in our Store connects to PostHog Cloud instead.",
+    },
+    {
+      text: "Umami dashboard, funnel and sources pictures: the shop and its numbers are made up, and the visits are made up.",
+    },
+  ],
   lead: "Amplitude’s free plan covers twice as many events as **PostHog’s**, and Umami charges nothing when you run it yourself. When signups drop, which one helps you find out whether a bug got in the way?",
   overview:
     "Amplitude and PostHog show how to go from a signup chart to a recorded visit. **Amplitude can show you which step lost the most people,** and PostHog groups errors into issues your engineers can pick up. Umami has funnels, retention charts and recordings too, and you can keep them all on your own server.",
@@ -12,7 +20,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
     slides: [],
     review: {
       intro:
-        "Start with a question like “Where do people give up during signup?” Once your team has set up tracking, you can change the chart to explore what happened.",
+        "Amplitude answers product questions like “Where do people give up during signup?” once tracking is set up, and charts can be changed to explore what happened.",
       good: [
         "**Follow the people who left.** Amplitude’s funnel guide shows how to see which paths people took instead of finishing signup.",
         "**You can bring the whole team.** Even the free plan has no limit on teammates, and one company says it’s the only analytics tool its engineers, designers and operators all took to.",
@@ -79,10 +87,27 @@ export const amplitudeAlternatives: AlternativesGuide = {
     posthog: {
       intro:
         "PostHog is a mostly open source toolkit for engineers that puts product analytics, session replay, feature flags and error tracking in one place. Its enterprise features have a separate, paid license, and PostHog Cloud includes them.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/amplitude/funnel-posthog.webp",
+          alt: "A PostHog chart of how many people went from the homepage to the signup page and then signed up",
+          caption:
+            "This is PostHog’s own demo project, with made-up data, on a server we ran ourselves. The version in our Store connects to PostHog Cloud instead.",
+          width: 1920,
+          height: 1018,
+        },
+        {
+          src: "/store-preview/guides/amplitude/dashboard-posthog.webp",
+          alt: "A PostHog dashboard with a line of weekly signups, a map of signups by country, a three-step activation chart and a table of returning users",
+          caption:
+            "This is also PostHog’s demo project on our own server, not PostHog Cloud.",
+          width: 1920,
+          height: 1500,
+        },
+      ],
       review: {
         intro:
-          "If signups fall, you can open a recording of a visit and look for an error. PostHog puts those tools beside your charts, along with feature flags for trying out a fix.",
+          "When signups fall, a recording of a visit can show an error, with feature flags beside the charts for trying a fix.",
         good: [
           "**Give the bug an owner.** Amplitude shows errors in recordings and charts. PostHog’s guide also explains how to group errors into issues and assign them to an engineer.",
           "**Ask for a chart in plain English.** PostHog says its Cloud assistant can build a chart from your events. One user who usually dislikes AI in products loves it here.",
@@ -165,19 +190,24 @@ export const amplitudeAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/amplitude/dashboard-umami.webp",
           alt: "A week of visitors and page views in Umami for an invented furniture shop",
-          caption:
-            "One page shows a week of visitors and views. The shop and its numbers are made up.",
+          caption: "The shop and its numbers are made up.",
         },
         {
           src: "/store-preview/guides/amplitude/funnel-umami.webp",
           alt: "A three-step signup funnel in Umami, from 794 visitors down to 249",
-          caption:
-            "See the step where people give up. In this made-up shop, most people who start signing up don’t finish.",
+          caption: "The shop is made up.",
+        },
+        {
+          src: "/store-preview/guides/amplitude/sources-umami.webp",
+          width: 1600,
+          height: 821,
+          alt: "Two lists in Umami, with the most visited pages on the left and the sites visitors came from on the right",
+          caption: "The visits are made up.",
         },
       ],
       review: {
         intro:
-          "Umami starts from your website’s traffic and grows into product questions. Add events for steps like “Started signup”, then open a funnel, a saved cohort or a recording when numbers fall.",
+          "Umami starts from your website’s traffic and grows into product questions: events for steps like “Started signup” feed funnels, saved cohorts and recordings when numbers fall.",
         good: [
           "**Your data stays on your server for free.** Umami’s makers say self-hosting is always free, and the self-hosted version includes funnels, journeys, retention, simple cohorts and replays.",
           "**Recordings hide private details by default.** Umami masks every form field, and its strict setting masks all text on the page as well. You can also block whole sections from recording.",
@@ -186,7 +216,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
         bad: [
           "**Retention only counts daily returns.** Umami groups people by the day they first visited. You can’t start a retention chart from a chosen event or switch it to weeks or months.",
           "**Journeys show the top paths only.** Umami’s journey report uses 3 to 7 steps you choose first, so it shows less of what people did before a signup than Amplitude’s Journeys.",
-          "**We found no feature flags.** If you turn new features on for some people first, you need a separate tool for that.",
+          "**There are no feature flags.** If you turn new features on for some people first, you need a separate tool for that.",
         ],
         questions: [
           {
@@ -233,11 +263,48 @@ export const amplitudeAlternatives: AlternativesGuide = {
       },
     },
   },
+  compatibility: {
+    heading: "Can you bring your Amplitude setup with you?",
+    table: {
+      takeaway:
+        "Set up tracking in the new tool, and keep Amplitude until the new dashboards match.",
+      columns: [
+        "Tracked events",
+        "Saved charts and dashboards",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "PostHog",
+          cells: [
+            { status: "verified", text: "Import, up to a year at a time" },
+            { status: "missing", text: "Make them again" },
+            "PostHog’s guide covers the event import. You need a paid PostHog plan to run it, though the import itself is free. Cohorts have to be made again too.",
+          ],
+        },
+        {
+          app: "Umami",
+          cells: [
+            { status: "unknown", text: "Not confirmed" },
+            { status: "unknown", text: "Not confirmed" },
+            "We haven’t confirmed a way to bring Amplitude data into Umami. Plan to add your events and build your funnels again.",
+          ],
+        },
+      ],
+      caption:
+        "These tools read activity from a website or app, so there’s no project file to move between them.",
+    },
+    body: "**Set a spending limit before you add a card to PostHog.** A busy site can pass the free limit sooner than you expect.",
+    evidence: {
+      label: "PostHog’s guide to migrating from Amplitude",
+      href: "https://posthog.com/docs/migrate/migrate-from-amplitude",
+    },
+  },
   outside: [
     {
       id: "umami",
       name: "Umami",
-      icon: "umami.png",
+      icon: "umami.png?v=690c9f7baf",
       href: "https://umami.is/",
       action: "Visit Umami",
     },

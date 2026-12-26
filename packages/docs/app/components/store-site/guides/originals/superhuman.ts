@@ -12,12 +12,16 @@ export const superhuman: OriginalGuide = {
   plans:
     "Superhuman Mail has no free plan. Starter costs $30 per person a month, or $25 a month billed yearly. Business costs $40, or $33 a month billed yearly, and adds automatic drafts and questions about your mail. US prices, checked December 2026.",
   choices: [
-    ["Shortwave", "https://www.shortwave.com/", "for an inbox built around AI"],
-    [
-      "Mimestream",
-      "https://mimestream.com/",
-      "for a fast Gmail app made for the Mac",
-    ],
+    {
+      name: "Shortwave",
+      href: "https://www.shortwave.com/",
+      fit: "for an inbox built around AI",
+    },
+    {
+      name: "Mimestream",
+      href: "https://mimestream.com/",
+      fit: "for a fast Gmail app made for the Mac",
+    },
   ],
   guideLink: "See free Superhuman alternatives",
   studies: [],

@@ -4,6 +4,7 @@ import { afterEach, expect, it } from "vitest";
 
 import projects from "../../../scripts/store-evidence/activity/repos.json";
 import {
+  activityPeriod,
   development,
   developmentMarkdown,
   months,
@@ -140,6 +141,47 @@ it("starts each chart in the month the project began and keeps later zeros", () 
   expect(view.getByText(/All line charts use the same scale/)).toBeTruthy();
 });
 
+it("names only the months a lone project has, and the shared months for several", () => {
+  const lone = "October to November 2026";
+  const names = ["Microsoft Excel", "GridCraft"];
+  const view = render(<Development names={names} />);
+  expect(
+    view.getByText(`Changes to its public code per month, ${lone}.`),
+  ).toBeTruthy();
+  // A chart of its own fills the width.
+  const points = () =>
+    view
+      .getAllByRole("img")
+      .at(0)
+      ?.querySelector("polyline")
+      ?.getAttribute("points");
+  expect(points()).toMatch(/^2\.0,.* 198\.0,/);
+  expect(developmentMarkdown(names)).toContain(
+    `Changes to public code per month, ${lone}:`,
+  );
+
+  const several = [...names, "Univer Sheets"];
+  view.rerender(<Development names={several} />);
+  expect(
+    view.getByText(
+      `Changes to each project’s public code per month, ${activityPeriod}, all on the same scale.`,
+    ),
+  ).toBeTruthy();
+  expect(points()).not.toMatch(/^2\.0,/);
+  expect(developmentMarkdown(several)).toContain(
+    `Changes to public code per month, ${activityPeriod}:`,
+  );
+  expect(activityPeriod).toBe("June to November 2026");
+});
+
+it("shows a grade beside an app that has no chart", () => {
+  const view = render(<Development names={["FigCraft", "Figma"]} />);
+  const figma = view.getByRole("link", { name: "Figma" }).closest("li");
+  expect(figma?.textContent).toBe(
+    "Figma A100: a public release in each of the last 12 months",
+  );
+});
+
 it("draws public projects on one scale and leaves out private code", () => {
   const names = ["Microsoft Excel", "GridCraft", "Univer Sheets"];
   const view = render(<Development names={names} />);
@@ -168,10 +210,28 @@ it("draws public projects on one scale and leaves out private code", () => {
 it("shows the evidence straight away when there is nothing to chart", () => {
   const view = render(<Development names={["Microsoft Excel"]} />);
   expect(view.queryByRole("img")).toBeNull();
-  expect(view.getByRole("group").hasAttribute("open")).toBe(true);
+  // oracle-change: The releases stand on their own now, and the grading rule stays closed.
+  expect(view.getByRole("group").hasAttribute("open")).toBe(false);
+  expect(
+    view.getByText("Microsoft Excel: Couldn’t check").closest("details"),
+  ).toBeNull();
   expect(render(<Development names={["Unknown"]} />).container.innerHTML).toBe(
     "",
   );
+});
+
+it("gives the reason for a missing grade in place of the status, on the page and in Markdown", () => {
+  const name = "Microsoft Excel";
+  const reason = "We confirmed 24 updates, but not when each came out.";
+  const reasons = new Map([[name, reason]]);
+  expect(development(name)?.score).toBeNull();
+  const view = render(<Development names={[name]} reasons={reasons} />);
+  const line = view.getByText(new RegExp(reason));
+  expect(line.closest("details")).toBeNull();
+  const markdown = developmentMarkdown([name], reasons).join("\n");
+  expect(markdown).toContain(reason);
+  for (const text of [line.textContent, markdown])
+    expect(text).not.toContain("Couldn’t check");
 });
 
 it("puts the grades and the charts in Markdown", () => {

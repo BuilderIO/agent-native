@@ -65,17 +65,14 @@ import {
 import {
   appValues,
   gradeColumns,
-  benchmarkFields,
   fileNotes,
   gradesMarkdown,
   gradeText,
-  inTest,
   missingFileNote,
-  notCountedText,
   overallValue,
   rankApps,
-  rankingFields,
   rankingNote,
+  testedText,
   unrankedNote,
 } from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
@@ -839,33 +836,30 @@ function benchmarkPages() {
   const result = rankApps(benchmarkRows().map(guideScore));
   const unranked = [
     unrankedNote(result),
-    ...[...choices.notRanked, ...choices.waitingForFiles].map(({ why }) => why),
+    ...choices.notRanked.map(({ why }) => why),
   ]
     .filter(Boolean)
     .join(" ");
-  const fields = rankingFields(result);
-  const waiting = result.testing.map((row) => ({ ...row, rank: null }));
-  const ranking = [...result.ranked, ...waiting].map((row) => {
+  const ranking = result.ranked.map((row) => {
     const grades = appValues(row);
-    const testing = row.hold === "testing";
-    // A row on hold lists only the grades it has.
     const others = gradesMarkdown(
       grades,
-      gradeColumns.map(
-        (label, i) =>
-          i > 0 &&
-          (testing
-            ? grades.cells[i - 1]?.value != null
-            : fields.includes(label)),
-      ),
+      gradeColumns.map((_, i) => i > 0),
     ).map((line) => {
       const months =
         line.startsWith("- Development") && releaseMonths(row.project);
-      return line.slice(2) + (months ? ` (a release in ${months})` : "");
+      const text = line.slice(2) + (months ? ` (a release in ${months})` : "");
+      if (!row.reports || !line.startsWith("- User feedback")) return text;
+      const count = ` (${row.reports} ${row.reports === 1 ? "report" : "reports"})`;
+      return text.includes("/100")
+        ? text.replace("/100", "/100" + count)
+        : text + count;
     });
     return [
       `- ${row.rank === null ? "" : `#${row.rank} · `}[${row.app}](${benchmarkHref(row)}), compared with ${row.original}`,
-      "Overall · " + (testing ? inTest : gradeText(overallValue(grades))),
+      "Overall · " +
+        gradeText(overallValue(grades)) +
+        (row.score === null ? "" : " · " + testedText(row.measured)),
       ...others,
       ...(connections[row.id] ? [connections[row.id]] : []),
     ].join("; ");
@@ -881,14 +875,12 @@ function benchmarkPages() {
         "",
         "## Rankings",
         "",
-        ...[rankingNote(result), notCountedText(benchmarkFields)].flatMap(
-          (note) => (note ? [note, ""] : []),
-        ),
+        ...[rankingNote(result)].flatMap((note) => (note ? [note, ""] : [])),
         ...ranking,
         "",
-        ...fileNotes(
-          [...result.ranked, ...result.testing].map((row) => appValues(row)),
-        ).flatMap((note) => [note, ""]),
+        ...fileNotes(result.ranked.map((row) => appValues(row))).flatMap(
+          (note) => [note, ""],
+        ),
         missingFileNote,
         "",
         ...(unranked ? [unranked, ""] : []),

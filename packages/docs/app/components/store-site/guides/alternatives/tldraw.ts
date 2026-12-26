@@ -1,14 +1,43 @@
+import { clipSlide, excalidrawPlan, excalidrawStroke } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tldrawAlternatives: AlternativesGuide = {
   slug: "tldraw",
+  credits: [
+    {
+      text: "AFFiNE board picture: The launch plan is made up.",
+    },
+    {
+      text: "Excalidraw launch-plan clip: The launch plan is made up.",
+    },
+  ],
   lead: "Open **tldraw** or **Excalidraw** in a browser and you can start sketching for free. **AFFiNE** keeps the board in a workspace with your docs. What changes when you invite someone in or come back to the board next week?",
   overview:
     "**Excalidraw turns a typed flowchart into boxes you can move.** In tldraw you can split one board into pages. AFFiNE keeps the drawing and your written notes in one doc.",
   compatibility: {
     heading: "Can I keep editing a tldraw board if I paste it into Excalidraw?",
-    body: "**Keep the original in tldraw.** Pasting into Excalidraw left only plain text. If you want to move a box or reconnect an arrow there, you’ll need to redraw it.",
+    table: {
+      takeaway: "Keep editing the original board in tldraw.",
+      columns: ["Pasted board", "What to expect"],
+      rows: [
+        {
+          app: "Excalidraw",
+          cells: [
+            { status: "missing", text: "Shapes lost" },
+            "Only plain text arrived when we pasted tldraw boards. Boxes and arrows need redrawing there.",
+          ],
+        },
+        {
+          app: "AFFiNE",
+          cells: [
+            { status: "unknown", text: "Not tried" },
+            "We haven’t tried moving a tldraw board into AFFiNE.",
+          ],
+        },
+      ],
+    },
+    body: "**If someone only needs to see the board, send a picture.** tldraw’s web export menu offers SVG and PNG.",
     evidence: {
       label: "How we grade whiteboard transfers",
       href: "/oss-benchmarks/methodology/#scoring",
@@ -19,8 +48,7 @@ export const tldrawAlternatives: AlternativesGuide = {
       "tldraw is a free whiteboard that lets you keep several pages in one drawing.",
     slides: [],
     review: {
-      intro:
-        "**You can start drawing before you sign in.** tldraw opens to a blank canvas with the tools at the bottom and style controls on the right.",
+      intro: "**You can start drawing before you sign in.**",
       good: [
         "**You can give each idea a page.** Keep alternatives side by side in the same file without zooming out to hunt for them.",
         "**A free account adds comments.** tldraw also lists a board library and view-only links that reflect later edits. Excalidraw reserves those features for Plus.",
@@ -100,10 +128,9 @@ export const tldrawAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free browser whiteboard that opens without an account. It gets a C overall, held back because it can’t open tldraw files.",
-      slides: [],
+      slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
-        intro:
-          "Excalidraw puts the tools at the top. **Select a box to change its look.** We turned one box blue, straightened its edges and switched to a plain font.",
+        intro: "",
         good: [
           "**Arrows follow the boxes.** We moved the middle box in a flowchart, and both arrows stayed connected.",
           "**Its makers say they can’t read a live session.** Excalidraw says the drawing is encrypted end to end.",
@@ -190,8 +217,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           width: 1920,
           height: 959,
           alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
-          caption:
-            "One AFFiNE board can hold notes, a checklist, a photo and boxes joined by arrows.",
+          caption: "The launch plan is made up.",
           credit: {
             text: "Photo: Pablo Garcia Saldaña, CC0",
             href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
@@ -200,7 +226,7 @@ export const tldrawAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "AFFiNE puts the board inside your workspace. **Switch a doc to Edgeless, its whiteboard mode,** and the page becomes an endless canvas with frames, arrows and notes. We only made the board in the picture. The rest comes from its makers’ docs and code.",
+          "AFFiNE puts the board inside your workspace, in Edgeless whiteboard mode, with frames, arrows and notes. We only made the board in the picture; the rest comes from its makers’ docs and code.",
         good: [
           "**Notes and sketches share one doc.** Turn a page into a whiteboard and back, so the plan and the drawing stay together.",
           "**Your boards live in a workspace list.** They can stay on your computer, or up to three people can draw together live in a free cloud workspace.",

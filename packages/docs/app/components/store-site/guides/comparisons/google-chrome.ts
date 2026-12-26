@@ -4,6 +4,9 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleChrome: GuideData = {
   slug: "google-chrome",
+  links: [
+    { label: "Brave's feature list", href: "https://brave.com/features/" },
+  ],
   trial: browserTrial,
   gridIntro:
     "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. What it can’t copy is the Google Account. Zen is a different kind of browser: strong on organizing tabs, with real gaps for video and phones.",
@@ -33,6 +36,17 @@ export const googleChrome: GuideData = {
         ],
       },
       {
+        id: "translate",
+        name: "Translate a page",
+        values: ["verified", "verified", "verified"],
+        note: "Chrome, Brave and Zen translate a whole page without an add-on.",
+        sources: [
+          "https://library.etbi.ie/ps/it/browsers2",
+          "https://brave.com/blog/brave-translate-expansion/",
+          "https://docs.zen-browser.app/user-manual/translate",
+        ],
+      },
+      {
         id: "import-your-bookmarks",
         name: "Import your bookmarks",
         values: ["verified", "verified", "verified"],
@@ -44,6 +58,18 @@ export const googleChrome: GuideData = {
         note: "",
       },
       {
+        id: "profiles",
+        name: "Keep people or work apart",
+        values: ["verified", "unknown", "verified"],
+        note: "Chrome keeps bookmarks, history and sign-ins separate. In Zen, each profile had its own bookmarks and history, and a made-up sign-in on a local page stayed separate in each profile after a restart. We haven’t confirmed all three in Brave, tested Zen sign-ins on real sites, or switched Zen profiles from a menu.",
+        sources: [
+          "https://taboverview.com/blog/chrome-profiles",
+          "https://community.brave.com/t/move-brave-profiles-to-a-new-computer/110393",
+          "",
+        ],
+        tested: [2],
+      },
+      {
         id: "tab-groups",
         name: "Tab groups",
         values: ["verified", "verified", "verified"],
@@ -52,6 +78,17 @@ export const googleChrome: GuideData = {
           "https://github.com/chromium/chromium/blob/ed314cdfeffb12f31d1c58212da593393b58576e/chrome/browser/ui/views/tabs/tab_group_header.cc",
           "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md",
           "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/folders/ZenFolders.mjs#L455-L478",
+        ],
+      },
+      {
+        id: "reading-list",
+        name: "Save a page to read later",
+        values: ["verified", "verified", "unknown"],
+        note: "Chrome and Brave have a separate reading list for pages saved to read later. Zen saves bookmarks. We haven’t confirmed a separate reading list.",
+        sources: [
+          "https://www.tabrecap.com/guides/save-tabs-in-chrome",
+          "https://github.com/brave/brave-core/pull/13769",
+          "https://docs.zen-browser.app/user-manual/bookmarks",
         ],
       },
       {
@@ -265,5 +302,5 @@ export const googleChrome: GuideData = {
   takeaway:
     "Stay with Chrome if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It installs extensions from the Chrome Web Store**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs, you work mainly at a computer, and you don’t watch streaming services in your browser.",
   method:
-    "Last updated December 2026. The feature table covers Google Chrome, Brave and Zen. Its answers come from each maker’s website, documentation, release notes and public code, not from our own tests. Where we couldn’t find an answer there, we say so. Zen’s video answer is for Mac and Windows.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "Last updated December 2026. The feature table covers Google Chrome, Brave and Zen. We used the makers’ websites, documentation, release notes and public code, along with independent guides. We checked Zen’s profiles ourselves in Zen 1.27.1b on a Mac. Where we couldn’t find an answer there, we say so. Zen’s video answer is for Mac and Windows.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

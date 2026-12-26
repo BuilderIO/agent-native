@@ -100,4 +100,4 @@ faqs:
     - q: 我怎麼知道答案是對的？
       a: 檢查背後的查詢。請 agent 顯示它的 SQL，或在儀表板圖表上開啟 **檢視 SQL**。你也可以問它用了哪些資料表和篩選條件。沒有執行即時查詢時，agent 會把數字標為 **Unverified**。
     - q: 這和把 CSV 匯出後問 ChatGPT 有什麼不同？
-      a: 聊天助理根據你匯出的檔案回答，所以每個新問題都得重新匯出。Analytics 直接查詢你的資料倉儲、使用團隊的指標定義，並把你還會用到的答案保留在儀表板上。這就是 [agentic 應用程式](https://www.agent-native.com/articles/what-is-an-agent-native-app/)：擁有 agent 的智慧，也有應用程式的直覺易用。
+      a: 聊天助理根據你匯出的檔案回答，所以每個新問題都得重新匯出。Analytics 直接查詢你的資料倉儲、使用團隊的指標定義，並把你還會用到的答案保留在儀表板上。這就是 [agentic 應用程式](https://www.agent-native.com/docs/what-is-agent-native/)：擁有 agent 的智慧，也有應用程式的直覺易用。

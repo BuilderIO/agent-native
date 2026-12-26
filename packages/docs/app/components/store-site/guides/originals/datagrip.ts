@@ -16,45 +16,38 @@ export const datagrip: OriginalGuide = {
     {
       src: "/store-preview/guides/datagrip/completion-datagrip.webp",
       alt: "DataGrip suggesting four matching columns while a condition is being typed.",
-      caption: "DataGrip puts matching columns first as you type.",
     },
     {
       src: "/store-preview/guides/datagrip/edit-datagrip.webp",
       alt: "A flight status changed to Delayed and highlighted in DataGrip’s table editor.",
-      caption:
-        "DataGrip highlights a changed flight and waits for you to submit it.",
     },
     {
       src: "/store-preview/guides/datagrip/diagram-datagrip.webp",
       alt: "The tables of an airline database and the links between them, drawn by DataGrip.",
-      caption:
-        "DataGrip draws the airline database so you can see how its tables connect.",
     },
     {
       src: "/store-preview/guides/datagrip/plan-datagrip.webp",
       alt: "A query plan shown as a tree with costs in DataGrip.",
-      caption:
-        "DataGrip shows the steps in a query plan and what the database expects each to cost.",
     },
   ],
   plans:
     "DataGrip is **free for non-commercial use**. For commercial work, an individual subscription costs $109 for the first year, $87 for the second and $65 a year after that, or $10.90 a month. JetBrains announced new prices starting February 1, 2027. Prices checked December 2026.",
   choices: [
-    [
-      "Beekeeper Studio",
-      "https://www.beekeeperstudio.io/",
-      "for a simple view of your query and the rows it returns",
-    ],
-    [
-      "pgAdmin",
-      "https://www.pgadmin.org/",
-      "for a picture of how PostgreSQL runs a query",
-    ],
-    [
-      "HeidiSQL",
-      "https://www.heidisql.com/",
-      "for editing MySQL tables, if you’re comfortable saving a change as you move to the next row",
-    ],
+    {
+      name: "Beekeeper Studio",
+      href: "https://www.beekeeperstudio.io/",
+      fit: "for a simple view of your query and the rows it returns",
+    },
+    {
+      name: "pgAdmin",
+      href: "https://www.pgadmin.org/",
+      fit: "for a picture of how PostgreSQL runs a query",
+    },
+    {
+      name: "HeidiSQL",
+      href: "https://www.heidisql.com/",
+      fit: "for editing MySQL tables, if you’re comfortable saving a change as you move to the next row",
+    },
   ],
   guideLink: "Compare DataGrip alternatives",
   performance: datagripPerformance,

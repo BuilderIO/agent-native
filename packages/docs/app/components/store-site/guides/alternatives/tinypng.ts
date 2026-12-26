@@ -1,26 +1,37 @@
+import {
+  clipSlide,
+  squooshColors,
+  squooshQuality,
+  squooshResize,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tinypngAlternatives: AlternativesGuide = {
   slug: "tinypng",
-  lead: "TinyPNG shrinks a whole batch of pictures in one go. **MAZANOKE does that in your browser, on your own device**, with no account and nothing to upload. **Squoosh lets you see what you’re giving up for a smaller file**, one picture at a time.",
+  credits: [
+    {
+      text: "Squoosh butterfly clip: We cut the right side to eight colors on purpose. This isn’t Squoosh’s usual quality. In the lighthouse clip, we only changed the Quality setting.",
+    },
+  ],
+  lead: "**If you want free batch compression without uploading files or hitting a 5 MB cap, MAZANOKE replaces TinyPNG’s website on your own device.** **Squoosh** is better when you want to inspect quality on one hero image before saving, while **TinyPNG** still wins for automated WordPress uploads.",
   overview:
-    "TinyPNG chooses the settings for you. **MAZANOKE applies one set of settings to a batch** and shows the old and new sizes for each finished picture. **Squoosh lets you adjust the quality** and compare your original with the smaller copy.",
+    "**TinyPNG** picks the compression settings for you and adds a WordPress plug-in. **MAZANOKE** shrinks whole batches locally in your browser with a target size or quality slider. **Squoosh** gives you a side-by-side preview and newer formats like AVIF and JPEG XL.",
   original: {
     intro:
       "A website that shrinks a batch of pictures for you, with nothing to set.",
     review: {
       intro:
-        "TinyPNG compresses a batch of pictures for you. **There’s no quality setting to adjust.**",
+        "TinyPNG is the zero-fiddling choice when you trust its automatic compression or want a website to shrink uploads on its own.",
       good: [
-        "**A whole batch takes one drag.** TinyPNG’s free website takes up to 20 pictures at once. Download them together when they’re done.",
-        "**Keep a logo’s background transparent.** TinyPNG reduces the number of colors in a PNG. Check the edges of your logo before you publish.",
-        "**Shrink pictures as you publish.** TinyPNG’s WordPress plug-in can compress each new picture as you add it to your site.",
+        "**One drag handles a batch with no settings to pick.** TinyPNG’s free site takes up to 20 pictures at once, and one user prefers its JPEG and PNG results over Photoshop’s export at the same size.",
+        "**Logos keep their transparent backgrounds.** TinyPNG shrinks PNGs by trimming their color palette while keeping transparency.",
+        "**WordPress sites can shrink uploads automatically.** Its plug-in compresses each new image as you publish, which neither browser tool here does.",
       ],
       bad: [
-        "**The free website stops at 5 MB per picture.** A larger photo needs another tool or a paid plan.",
-        "**There’s no quality slider.** If a color or an edge looks wrong, you can’t ask TinyPNG to compress the picture a little less.",
-        "**Your pictures leave your computer.** TinyPNG says it can keep uploads for up to 48 hours. Check with your client before uploading an unreleased design.",
+        "**The free site caps files at 5 MB each** and limits format conversions to three per session, so big photos push you to another tool or a paid plan.",
+        "**You can’t tune the compression.** There’s no quality slider if an edge or gradient looks rough.",
+        "**Your images leave your computer.** TinyPNG says it can keep uploads for up to 48 hours; for confidential or unreleased work, check with your client or use a local tool.",
       ],
       quotes: [
         {
@@ -65,32 +76,36 @@ export const tinypngAlternatives: AlternativesGuide = {
           width: 1440,
           height: 1006,
           alt: "Five finished photos in MAZANOKE, each with its new file size, the percentage saved and a Download button, and Download all above them",
-          caption:
-            "Five photos after one run in MAZANOKE, with the new size and the saving beside each one.",
           credit: {
             text: "Eagle owl: indygnome, CC BY 2.0. Both heath photos: Kees, CC0. Fox: Jonatan Pie, CC0. Bus: Pablo Garcia Saldaña, CC0",
             href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
             license: "https://creativecommons.org/licenses/by/2.0/",
           },
         },
+        {
+          src: "/store-preview/guides/tinypng/settings-mazanoke.webp",
+          width: 1600,
+          height: 933,
+          alt: "MAZANOKE’s settings, with a quality slider at 80%, a choice to keep or limit the dimensions, and JPG, PNG, WebP and ICO to convert to",
+        },
       ],
       review: {
         intro:
-          "MAZANOKE shrinks **many pictures in one run**, in your browser and on your own device. Set a quality, a target file size, or a limit in pixels for the longer side, then download the finished pictures.",
+          "MAZANOKE is the closest direct replacement for TinyPNG’s batch drop-zone, without the 5 MB file limit or cloud uploads.",
         good: [
-          "**A batch is one go.** Choose or drop several pictures at once and MAZANOKE works through the list. Download them one by one or all together in one zip file.",
-          "**Your pictures stay with you.** The shrinking happens on your device, with no account to make and no picture to upload. Once the app has loaded, it can keep working offline.",
-          "**Ask for a target.** Set a quality number, a largest file size, or a limit in pixels for the longer side, and the same settings apply to the whole batch. It can open iPhone HEIC photos too.",
+          "**Whole batches finish in one run.** Choose or drop several pictures at once, apply one quality number, max file size or pixel limit for the longer side, and download them individually or as a single zip.",
+          "**Photos never leave your device.** Everything runs locally in the browser with no account, works offline once loaded, and opens iPhone HEIC files directly.",
+          "**Default settings shrank our test photos, though small icons grew.** Our five photos came out smaller at 80% quality, while small PNG symbols got bigger, so check the saving in the list before downloading.",
         ],
         bad: [
-          "**You cannot watch the picture change as you move the slider.** MAZANOKE shows each finished copy with its old and new sizes after the run. To try a different quality, change the setting and run the pictures again.",
-          "**No AVIF or JPEG XL save option.** MAZANOKE saves JPG, PNG, WebP or ICO. A picture in AVIF or JPEG XL can go in, but there is no choice to save it back in that format.",
-          "**A logo drawing does not stay a drawing.** MAZANOKE turns an SVG file into a PNG picture, so it cannot be enlarged forever without losing sharpness. Keep the original SVG for logos.",
+          "**There’s no live preview as you adjust quality.** You see the new file sizes only after the batch runs, so dialing in a tricky photo takes repeat runs.",
+          "**Output formats stop at JPG, PNG, WebP and ICO.** It can open AVIF and JPEG XL, but can’t save back to either format.",
+          "**SVG logos turn into flat PNGs.** Exporting an SVG rasterizes it into pixels, so keep the original SVG whenever a logo needs to scale.",
         ],
         questions: [
           {
             q: "How much smaller do pictures get in MAZANOKE?",
-            a: "It depends on the picture. With the standard settings, our five photos came out 8% to 62% smaller. Four small symbols, saved as PNGs with at most 256 colors, came out 9% to 20% bigger. Check the saving in the list before you download.",
+            a: "It depends on the picture. At the standard settings, five photos came out 8% to 62% smaller. Four small symbols, saved as PNGs with at most 256 colors, came out 9% to 20% bigger. Check the saving in the list before you download.",
             sources: [
               [
                 "The MAZANOKE version we tried",
@@ -132,18 +147,23 @@ export const tinypngAlternatives: AlternativesGuide = {
     squoosh: {
       intro:
         "A free web app that shrinks one picture on your own computer while you compare before and after.",
+      slides: [
+        clipSlide(squooshColors),
+        clipSlide(squooshQuality),
+        clipSlide(squooshResize),
+      ],
       review: {
         intro:
-          "Squoosh lets you **compare two versions of a picture** before you save. Try a lower quality setting and look closely at fine details.",
+          "Squoosh is the tool to reach for on a single important photo where file size and visual detail both matter.",
         good: [
-          "**You see the damage before you save.** Zoom in on hair, leaves or a face and lower the quality until it shows. Then go back up a little.",
-          "**Resize a photo for the page.** If the original is wider than you need, enter the width in pixels and check the new file size before you download.",
-          "**Your picture stays with you.** Squoosh works in your browser, even offline once it’s loaded. Its privacy notes say it reports file sizes to Google Analytics.",
+          "**The split preview catches damage before you save.** Zoom in on hair, leaves or type and drag the divider while you lower quality or compare WebP against AVIF.",
+          "**Resizing and modern formats are built in.** You can enter a target pixel width and export WebP, AVIF or JPEG XL while watching the file size drop.",
+          "**Pictures stay in your browser.** It runs offline once loaded, though its privacy notes say it sends file-size metrics to Google Analytics.",
         ],
         bad: [
-          "**Twenty pictures means twenty rounds.** The free Compress multiple images mod adds batch processing to Squoosh in Agent-Native, but it saves only JPEGs.",
-          "**Check the file size before you save.** A high quality setting can leave you with a bigger file than the original.",
-          "**Logos need an extra step.** JPEG can’t keep a transparent background. Choose WebP or OxiPNG instead.",
+          "**It’s built for one image at a time.** The free Compress multiple images mod adds batch runs in Agent-Native, but saves only JPEGs, not transparent PNGs.",
+          "**The controls can overwhelm casual users.** One user noted that its many encoder sliders can produce odd results, and a high quality setting can make a file larger than the original.",
+          "**Development looks stalled.** Squoosh’s main code hasn’t changed since August 2024, and one user notes it feels abandoned.",
         ],
         quotes: [
           {
@@ -217,7 +237,30 @@ export const tinypngAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can Squoosh open iPhone photos and other formats?",
-    body: "Squoosh relies on your browser to read HEIC photos. **If a photo won’t open, export a JPEG copy first.** For an SVG logo, keep the original drawing. Squoosh saves a picture made of pixels, so you can’t enlarge it indefinitely without losing sharpness. MAZANOKE opens HEIC photos itself and can save them as JPG, PNG or WebP. An SVG logo also comes out of MAZANOKE as a PNG picture, so keep the original drawing there too.",
+    table: {
+      takeaway: "Keep the original SVG for logos either way.",
+      columns: ["HEIC photo", "SVG logo", "What to expect"],
+      rows: [
+        {
+          app: "MAZANOKE",
+          cells: [
+            { status: "verified", text: "Opens HEIC itself" },
+            { status: "partial", text: "Saved back as PNG" },
+            "Saves JPG, PNG, WebP or ICO. An SVG comes out as a PNG picture, so it cannot be enlarged indefinitely.",
+          ],
+        },
+        {
+          app: "Squoosh",
+          cells: [
+            { status: "partial", text: "Browser dependent" },
+            { status: "partial", text: "Saved back as pixels" },
+            "You compare the original with the smaller copy in your browser before you download.",
+          ],
+        },
+      ],
+      caption: "HEIC opening in Squoosh depends on your browser.",
+    },
+    body: "**If a photo will not open in Squoosh, export a JPEG copy first.** Neither app saves an SVG logo back as a drawing.",
     evidence: {
       label: "Why HEIC depends on your browser",
       href: "https://github.com/GoogleChromeLabs/squoosh/issues/1466",

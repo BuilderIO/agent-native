@@ -3,9 +3,29 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const arcAlternatives: AlternativesGuide = {
   slug: "arc",
+  credits: [
+    {
+      text: "Zen picture: Both pages in this picture of Zen 1.27b are made up.",
+    },
+    {
+      text: "Brave pictures: Taken in Brave 1.101.68 on an invented local magazine called Larkhollow Journal (larkhollow.localhost). The Shields panel shows 0 blocked because it is our own local test page, not a measure of how much Brave blocks.",
+    },
+    {
+      text: "Photo: Sunrise Over Moraine Lake by Andrew Svk, Unsplash License",
+      href: "https://unsplash.com/photos/00VPCxkLBbo",
+    },
+    {
+      text: "Photo: Matterhorn by Tingwei Zhang, Unsplash License, cropped",
+      href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+    },
+    {
+      text: "Photo: Heceta Head Lighthouse, Carol M. Highsmith Archive, Library of Congress, cropped",
+      href: "https://www.loc.gov/item/2011630340/",
+    },
+  ],
   lead: "Arc no longer opens websites on a Mac or Windows PC, but you may still have years of tabs on your computer. Can **Zen** or **Brave** bring back the way you worked?",
   overview:
-    "**Keep Arc installed until you’ve checked your new browser.** Open Arc’s signed-out screen and save your list of links. Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but plan to rebuild your spaces as tab groups.",
+    "Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but spaces come back as tab groups you rebuild yourself. **Arc’s own list of links is the fallback for both**, covering the tabs neither importer takes.",
   original: {
     intro:
       "Arc put tabs in a sidebar and sorted them into spaces. **The Mac and Windows apps stopped working on December 22, 2026.**",
@@ -15,7 +35,6 @@ export const arcAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/arc/arc-library.webp",
         alt: "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar",
-        caption: "Arc’s Library with Downloads selected.",
         source: "https://arc.net/",
         width: 2568,
         height: 1824,
@@ -23,7 +42,7 @@ export const arcAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Arc kept the sites you used every day above a line in the sidebar and cleared away the tabs below it. If you still have Arc, save the list of links from its signed-out screen. It’s a way to find pages again even if your new browser skips a tab.",
+        "Arc kept the sites you used every day above a line in the sidebar and cleared away the tabs below it. Its signed-out screen holds a list of links, a way to find pages again even if your new browser skips a tab.",
       good: [
         "**Old tabs tidied themselves.** Drag a tab above the line and it stayed. Leave it below and Arc put it away after a time you chose.",
         "**Links knew where to open.** You could send every GitHub link to your work space, for example, and it would always open there.",
@@ -64,7 +83,7 @@ export const arcAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can you rescue the passwords you saved in Arc?",
-          a: "Arc’s list of links leaves passwords out. The Browser Company says Dia can import them from an installed copy of Arc. Zen’s import code also covers passwords, but we couldn’t try it. Check that you can sign in to the sites you need before removing Arc.",
+          a: "Arc’s list of links leaves passwords out. The Browser Company says Dia can import them from an installed copy of Arc. Zen’s import code also covers passwords, but that import has not been tried here. Sign-ins need checking before Arc is removed.",
           sources: [
             ["Arc’s farewell page", "https://arc.net/"],
             [
@@ -96,15 +115,27 @@ export const arcAlternatives: AlternativesGuide = {
         "An open source browser built on Firefox, with a sidebar, spaces and link previews that Arc users will recognize.",
       good: "**Your projects can keep their spaces.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. You can give each space its own sign-ins and open a link over the page you’re reading.",
       bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app. Zen says protected video such as Netflix won’t play in the Mac and Windows release we reviewed.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/apps/zen.webp",
+          alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
+          caption: "Both pages in this picture of Zen 1.27b are made up.",
+          width: 2176,
+          height: 1360,
+          credit: {
+            text: "Photos: The Blue Marble, NASA/Apollo 17 crew. Earthrise, NASA/Bill Anders. Public domain",
+            href: "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+          },
+        },
+      ],
       review: {
         intro:
-          "Open Zen and much of it is where Arc left it: tabs in a sidebar, a space for each project, a link you can peek at without leaving the page. Underneath it’s Firefox, so your Chrome extensions and a few websites won’t carry over as neatly as your habits.",
+          "Zen will feel familiar: sidebar tabs, a space for each project and link previews without leaving the page. Underneath it’s Firefox, so Chrome extensions and a few websites won’t carry over as neatly as your habits.",
         good: [
-          "**Your pinned tabs can come with you.** Zen’s release notes and code describe an import for spaces, pinned tabs, folders and tab names. It skips unpinned tabs, so save Arc’s list of links too. We couldn’t try the import ourselves.",
+          "**Your pinned tabs can come with you.** Zen’s release notes and code describe an import for spaces, pinned tabs, folders and tab names. Unpinned tabs are skipped, and Arc’s list of links covers them. We couldn’t try the import ourselves.",
           "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control.",
           "**You can still peek at a link.** In a pinned tab, a link to another site opens over the page. Close the panel to return to what you were reading.",
-          "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
+          "**You can start with an ad blocker.** The full uBlock Origin can be installed during setup, preselected when available.",
         ],
         bad: [
           "**Your Chrome extensions stay behind.** Many have a Firefox version, but not all. One person who moved and stayed says the extensions are sometimes worse.",
@@ -144,7 +175,7 @@ export const arcAlternatives: AlternativesGuide = {
             sources: [
               [
                 "Archive idle tabs",
-                "https://www.agent-native.com/apps/?tab=mods&mod=zen-tab-cleanup",
+                "https://www.agent-native.com/apps/mods/zen-tab-cleanup/",
               ],
             ],
           },
@@ -177,7 +208,26 @@ export const arcAlternatives: AlternativesGuide = {
         "An open source browser on the same engine as Arc and Chrome, with ad blocking built in.",
       good: "**You can install Chrome extensions again.** Brave also lets you put tabs down the side and open two pages side by side.",
       bad: "**You’ll need to rebuild your spaces on Mac.** Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. You can group your tabs by project instead.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/google-chrome/brave-tabs.webp",
+          alt: "Brave with five tabs down the left sidebar, showing an invented magazine called Larkhollow Journal with photos of a lake, a mountain peak and a coastal lighthouse",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/store-preview/guides/google-chrome/brave-shields.webp",
+          alt: "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
+          alt: "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies",
+          width: 1440,
+          height: 900,
+        },
+      ],
       review: {
         intro:
           "If a Chrome extension is the one thing you can’t give up, Brave lets you install it from the same store Arc used. You can put your tabs down the side and group them by project.",
@@ -188,7 +238,7 @@ export const arcAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Check how you open work links.** Brave can send a link to a container, but only after you turn on its experimental “Enable Traffic Control” flag, which is off by default.",
-          "**Keep a copy of your links.** Use Arc’s list to reopen the pages you need in Brave and put them into groups.",
+          "**Arc spaces don’t come across.** Arc’s list of links is the way back to the pages you need, rebuilt into Brave tab groups.",
           "**You may still see ads on the start page.** One person says that was enough to make them leave.",
         ],
         quotes: [
@@ -242,6 +292,41 @@ export const arcAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can you bring your Arc tabs and setup?",
+    table: {
+      takeaway:
+        "Save Arc’s list of links before switching, and check sign-ins before removing Arc.",
+      columns: [
+        "Spaces and pinned tabs",
+        "Passwords and saved links",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "Zen",
+          cells: [
+            { status: "unknown", text: "Described by Zen, not tried" },
+            { status: "unknown", text: "In its import code, not tried" },
+            "Zen’s release notes and code describe importing spaces, pinned tabs, folders and tab names. Unpinned tabs are skipped, and Arc’s list of links covers them.",
+          ],
+        },
+        {
+          app: "Brave",
+          cells: [
+            { status: "missing", text: "Spaces aren’t imported" },
+            { status: "unknown", text: "Not confirmed" },
+            "Open the pages you need from Arc’s list of links and put them into tab groups yourself. The list leaves passwords out. You can install your Chrome extensions again from the same store.",
+          ],
+        },
+      ],
+    },
+    body: "**Keep Arc installed until you’ve checked your new browser.** Zen imports from an installed copy of Arc.",
+    evidence: {
+      label: "Zen’s migration code",
+      href: "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/migration/ZenProfileMigrators.sys.mjs",
     },
   },
 };

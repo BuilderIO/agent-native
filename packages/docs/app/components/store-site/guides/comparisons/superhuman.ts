@@ -23,7 +23,7 @@ export const superhuman: GuideData = {
         note: "Agent-Native Mail has an Add Split button for making your own tabs. Thunderbird has no automatic groups. Its saved search folders and tags split mail into groups you set up.",
         sources: [
           "https://superhuman.com/plans/mail",
-          "https://www.agent-native.com/apps/?tab=mods&mod=mail-split-pane",
+          "https://www.agent-native.com/apps/mods/mail-split-pane/",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/virtualFolderProperties.ftl",
         ],
       },
@@ -31,7 +31,7 @@ export const superhuman: GuideData = {
         id: "keyboard",
         name: "Clear mail from the keyboard",
         values: ["verified", "verified", "partial"],
-        note: "Our listing says you can work through your inbox from the keyboard. Thunderbird has shortcuts, including a button for its filter bar, but it is not built around clearing mail from the keyboard alone.",
+        note: "Agent-Native Mail’s listing says you can work through your inbox from the keyboard. Thunderbird has shortcuts, including a button for its filter bar, but it is not built around clearing mail from the keyboard alone.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005701270541-Keyboard-Shortcuts-in-Superhuman-Mail",
           "https://www.agent-native.com/apps/store/mail/",
@@ -42,7 +42,7 @@ export const superhuman: GuideData = {
         id: "snooze",
         name: "Snooze a message",
         values: ["verified", "unknown", "missing"],
-        note: "We haven’t confirmed this in Agent-Native Mail. We found no snooze for a message in Thunderbird. You can archive it or leave it unread.",
+        note: "Not confirmed in Agent-Native Mail. No snooze for a message was found in Thunderbird. You can archive it or leave it unread.",
         sources: [
           "https://superhuman.com/plans/mail",
           "",
@@ -53,7 +53,7 @@ export const superhuman: GuideData = {
         id: "send-later",
         name: "Send later",
         values: ["verified", "unknown", "partial"],
-        note: "We haven’t confirmed this in Agent-Native Mail. Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
+        note: "Not confirmed in Agent-Native Mail. Thunderbird’s Send Later saves a message to send later instead of sending it now. No pick-a-time option was found in the built-in app.",
         sources: [
           "https://superhuman.com/plans/mail",
           "",
@@ -64,7 +64,7 @@ export const superhuman: GuideData = {
         id: "reminders",
         name: "Reminders if nobody replies",
         values: ["verified", "unknown", "missing"],
-        note: "We haven’t confirmed this in Agent-Native Mail. We found no remind-me-if-nobody-replies option in Thunderbird. Its reminders are for calendar events and for a forgotten attachment while you write.",
+        note: "Not confirmed in Agent-Native Mail. No remind-me-if-nobody-replies option was found in Thunderbird. Its reminders are for calendar events and for a forgotten attachment while you write.",
         sources: [
           "https://superhuman.com/plans/mail",
           "",
@@ -75,7 +75,7 @@ export const superhuman: GuideData = {
         id: "auto-archive",
         name: "File unwanted mail automatically",
         values: ["verified", "unknown", "verified"],
-        note: "We haven’t confirmed this in Agent-Native Mail. Thunderbird’s filters can file new mail into folders as it arrives.",
+        note: "Not confirmed in Agent-Native Mail. Thunderbird’s filters can file new mail into folders as it arrives.",
         sources: [
           "https://superhuman.com/plans/mail",
           "",
@@ -86,7 +86,7 @@ export const superhuman: GuideData = {
         id: "offline",
         name: "Work offline",
         values: ["verified", "unknown", "verified"],
-        note: "We haven’t tried this in Agent-Native Mail yet. Thunderbird can start offline and keeps copies of your mail on the computer.",
+        note: "Not tried in Agent-Native Mail yet. Thunderbird can start offline and keeps copies of your mail on the computer.",
         sources: [
           "https://superhuman.com/plans/mail",
           "",
@@ -97,7 +97,7 @@ export const superhuman: GuideData = {
         id: "snippets",
         name: "Snippets for text you reuse",
         values: ["verified", "unknown", "partial"],
-        note: "We haven’t confirmed this in Agent-Native Mail. Thunderbird can save a message as a template and reply with that template. That reuses a whole message, not a snippet dropped into any reply.",
+        note: "Not confirmed in Agent-Native Mail. Thunderbird can save a message as a template and reply with that template. That reuses a whole message, not a snippet dropped into any reply.",
         sources: [
           "https://superhuman.com/plans/mail",
           "",
@@ -108,7 +108,7 @@ export const superhuman: GuideData = {
         id: "block",
         name: "Unsubscribe and block senders",
         values: ["verified", "unknown", "partial"],
-        note: "We haven’t confirmed this in Agent-Native Mail. Thunderbird shows an Unsubscribe button for mailing lists. Blocking a sender means making a filter rule of your own.",
+        note: "Not confirmed in Agent-Native Mail. Thunderbird shows an Unsubscribe button for mailing lists. Blocking a sender means making a filter rule of your own.",
         sources: [
           "https://superhuman.com/plans/mail",
           "",
@@ -119,7 +119,7 @@ export const superhuman: GuideData = {
         id: "summaries",
         name: "Summaries of long conversations",
         values: ["verified", "unknown", "missing"],
-        note: "We haven’t confirmed this in Agent-Native Mail. We found no built-in written summaries in Thunderbird. Its Message Summary pane only lists the messages you selected.",
+        note: "Not confirmed in Agent-Native Mail. No built-in written summaries were found in Thunderbird. Its Message Summary pane only lists the messages you selected.",
         sources: [
           "https://superhuman.com/plans/mail",
           "",
@@ -130,7 +130,7 @@ export const superhuman: GuideData = {
         id: "ask",
         name: "Ask questions about your mail",
         values: ["partial", "unknown", "missing"],
-        note: "Superhuman needs its Business plan. We haven’t confirmed this in Agent-Native Mail. We found no built-in way to ask questions about your mail in Thunderbird.",
+        note: "Superhuman needs its Business plan. Not confirmed in Agent-Native Mail. No built-in way to ask questions about your mail was found in Thunderbird.",
         sources: [
           "https://superhuman.com/plans/mail",
           "",
@@ -141,7 +141,7 @@ export const superhuman: GuideData = {
         id: "auto-drafts",
         name: "Replies drafted before you open the message",
         values: ["partial", "unknown", "missing"],
-        note: "Superhuman needs its Business plan. We haven’t confirmed this in Agent-Native Mail yet. We found no built-in replies drafted before you ask in Thunderbird.",
+        note: "Superhuman needs its Business plan. Not confirmed in Agent-Native Mail yet. No built-in replies drafted before you ask were found in Thunderbird.",
         sources: [
           "https://superhuman.com/plans/mail",
           "",
@@ -163,7 +163,7 @@ export const superhuman: GuideData = {
         id: "share",
         name: "Share a conversation and comment on it",
         values: ["verified", "unknown", "partial"],
-        note: "We haven’t confirmed this in Agent-Native Mail. Thunderbird can copy a link to a message, but it opens in a mail app, not on a web page, and nobody can comment on it.",
+        note: "Not confirmed in Agent-Native Mail. Thunderbird can copy a link to a message, but it opens in a mail app, not on a web page, and nobody can comment on it.",
         sources: [
           "https://superhuman.com/plans/mail",
           "",

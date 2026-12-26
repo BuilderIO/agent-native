@@ -24,6 +24,7 @@ import { Input } from "../website-redesign/ds/input";
 import { isLinuxOnly } from "./store-content";
 import { readStoreDestination } from "./store-destination";
 import { useModCopy } from "./store-mods-copy";
+import { getLink } from "./store-setup";
 
 function Platforms({
   windows,
@@ -273,8 +274,12 @@ export function DesktopLinkDialog({
   hash,
   label,
   makeMod = false,
+  outline = makeMod,
+  link,
 }: {
   makeMod?: boolean;
+  outline?: boolean | undefined;
+  link?: boolean | undefined;
   hash: string;
   label: string;
 }) {
@@ -282,10 +287,14 @@ export function DesktopLinkDialog({
   return (
     <Dialog>
       <DialogTrigger
-        className={buttonClassName({
-          variant: makeMod ? "secondary" : "cta",
-          className: "max-w-full whitespace-normal! text-center",
-        })}
+        className={
+          link
+            ? getLink
+            : buttonClassName({
+                variant: outline ? "secondary" : "cta",
+                className: "max-w-full whitespace-normal! text-center",
+              })
+        }
       >
         {label}
       </DialogTrigger>

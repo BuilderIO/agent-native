@@ -62,7 +62,7 @@ export const comparedFiles: Partial<Record<string, Files>> = {
 const possessive = (name: string) =>
   name.replace(/^(Adobe|Microsoft) /, "") + (name.endsWith("s") ? "’" : "’s");
 
-/** Why the original gets an A we didn’t measure, or nothing if it doesn’t. */
+/** Why the original is the reference for these files, or nothing if it isn’t. */
 export function standardFor(slug: string, name: string) {
   const files = comparedFiles[slug];
   if (!files?.own) return;

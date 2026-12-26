@@ -9,16 +9,11 @@ import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { pictureCredit } from "./guides/picture-credits";
-import { InstallCommand } from "./store-command";
+import { TerminalInstall } from "./store-command";
 import { StoreModDetail } from "./store-mod-detail";
-import {
-  hasModDetail,
-  isModIndexable,
-  modArtwork,
-  modDetail,
-} from "./store-mod-details";
+import { isModIndexable, modDetail } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
-import { installCommand } from "./store-mod-hosts";
+import { installCommand, needsTerminal } from "./store-mod-hosts";
 import {
   ModHost,
   ModPromoGrid,
@@ -26,14 +21,16 @@ import {
   ModsBrowser,
   ReviewMods,
 } from "./store-mods";
+import { modName, modSummary } from "./store-mods-copy";
 import {
   isReleasedMod,
   modCardPoster,
   modImage,
   modPicture,
+  modPoster,
   mods,
-  modsForApp,
   modVideo,
+  publicMods,
 } from "./store-mods-data";
 import { StoreVideo } from "./store-video";
 
@@ -61,7 +58,7 @@ function missingFiles(images: string[]) {
   );
 }
 
-it.each(mods.filter((mod) => hasModDetail(mod) && !installCommand(mod)))(
+it.each(mods.filter((mod) => modDetail(mod) && !needsTerminal(mod)))(
   "links $id to its host and exact Desktop entry",
   (mod) => {
     const { container } = render(
@@ -70,14 +67,14 @@ it.each(mods.filter((mod) => hasModDetail(mod) && !installCommand(mod)))(
       </MemoryRouter>,
     );
     const heroes = container.querySelectorAll('article a img[loading="eager"]');
-    // oracle-change: Merge shades keeps the instructions without a gallery, and
-    // a clip that plays alone takes the place of the before and after pair.
-    const bare = mod.id === "svgedit-merge-shades";
+    // oracle-change: a clip that plays alone takes the place of the before and
+    // after pair, and Merge shades shows its clip above the instructions.
+    const shades = mod.id === "svgedit-merge-shades";
     const pictures = !modVideo(mod)?.alone && modDetail(mod)?.before ? 2 : 1;
-    expect(heroes).toHaveLength(bare ? 0 : pictures);
+    expect(heroes).toHaveLength(pictures);
     expect(
       screen.queryAllByText(/Choose Merge shades from the SVG-Edit menu/),
-    ).toHaveLength(bare ? 1 : 0);
+    ).toHaveLength(shades ? 1 : 0);
     for (const hero of heroes) {
       expect(hero.getAttribute("decoding")).toBe("async");
       expect(hero.closest("a")?.getAttribute("href")).toBe(
@@ -96,20 +93,13 @@ it.each(mods.filter((mod) => hasModDetail(mod) && !installCommand(mod)))(
         ?.querySelector('img[src^="/store-preview/icons/"]')
         ?.getAttribute("alt"),
     ).toBe("");
-    // oracle-change: a mod the Desktop release doesn't include yet has no Open link.
+    // oracle-change: Desktop links live in the Get dialog, which store-setup.test.tsx checks for every mod.
+    expect(container.querySelector('a[href^="agentnative-app:"]')).toBeNull();
     expect(
       screen
-        .queryByRole("link", {
-          name: "openApp" in mod ? "store.open" : "store.openInAgentNative",
-        })
+        .queryByRole("link", { name: "store.modDetail.get" })
         ?.getAttribute("href"),
-    ).toBe(
-      !isReleasedMod(mod)
-        ? undefined
-        : "openApp" in mod
-          ? "agentnative-app://store/app/" + mod.app
-          : "agentnative-app://store/mod/" + mod.id,
-    );
+    ).toBe(isReleasedMod(mod) ? "/download/#store=mod/" + mod.id : undefined);
     // oracle-change: The note about simulated audio is gone. The new pictures show the whole editor with narration files that play.
     const narration = ["", "-after"].map((step) =>
       modPicture(`hyperframes-linked-narration${step}`),
@@ -123,7 +113,8 @@ it.each(mods.filter((mod) => hasModDetail(mod) && !installCommand(mod)))(
   },
 );
 
-it.each(mods.filter((mod) => installCommand(mod)))(
+// oracle-change: the command opens from a button instead of filling the header.
+it.each(mods.filter((mod) => installCommand(mod) && needsTerminal(mod)))(
   "gives $id a command to copy and no way into Desktop, on phones too",
   async (mod) => {
     const command = "npx an-mod@latest " + mod.app + " " + mod.id;
@@ -145,9 +136,14 @@ it.each(mods.filter((mod) => installCommand(mod)))(
           </MemoryRouter>
         </SnackbarProvider>,
       );
-      expect(container.querySelector("header code")?.textContent).toBe(
-        "$ " + command,
-      );
+      const open = screen.getByRole("button", {
+        name: "store.terminalInstall",
+      });
+      expect(open.textContent).toBe("store.terminalInstall");
+      fireEvent.click(open);
+      expect(
+        screen.getByRole("dialog").querySelector("code")?.textContent,
+      ).toBe("$ " + command);
       fireEvent.click(screen.getByRole("button", { name: "common.copyCode" }));
       await screen.findByText("common.copied");
       expect(writeText).toHaveBeenCalledWith(command);
@@ -166,53 +162,62 @@ it.each(mods.filter((mod) => installCommand(mod)))(
   },
 );
 
-it("says what a mod needs under its command and nothing when it has no such line", () => {
-  const line =
-    "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.";
-  for (const id of ["vscode-canvas", "vscode-live-component"]) {
-    const { container, unmount } = render(
-      <SnackbarProvider>
-        <MemoryRouter>
-          <StoreModDetail mod={findMod(id)} />
-        </MemoryRouter>
-      </SnackbarProvider>,
-    );
-    expect(
-      container.querySelector('header [role="group"] + p')?.textContent,
-    ).toBe(
-      id === "vscode-canvas"
-        ? line
-        : line + " Works with React projects that use Vite.",
-    );
-    unmount();
-  }
-  const workbench = render(
+function openTerminal(id: string) {
+  const view = render(
     <SnackbarProvider>
       <MemoryRouter>
-        <StoreModDetail mod={findMod("vscode-agent-workbench")} />
+        <StoreModDetail mod={findMod(id)} />
       </MemoryRouter>
     </SnackbarProvider>,
   );
-  expect(
-    workbench.container.querySelector('header [role="group"] + p')?.textContent,
-  ).toContain("Chat needs your own agent, and most need you to sign in.");
-  workbench.unmount();
-  const bare = render(
+  const [open] = screen.getAllByRole("button", {
+    name: "store.terminalInstall",
+  });
+  assert(open);
+  fireEvent.click(open);
+  return { ...view, text: screen.getByRole("dialog").textContent };
+}
+
+it("says what a mod needs with its command and nothing when it has no such line", () => {
+  const line =
+    "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.";
+  for (const [id, needs] of [
+    ["vscode-canvas", line],
+    ["vscode-code-move", line],
+    ["vscode-pr-map", "Private pull requests don’t open from their address."],
+    ["vscode-peel-stack", "Compare the branches on your Mac instead."],
+    [
+      "vscode-live-component",
+      line + " Works with React projects that use Vite.",
+    ],
+    [
+      "vscode-agent-workbench",
+      "Chat needs your own agent, and most need you to sign in.",
+    ],
+  ] as const) {
+    const { text, unmount } = openTerminal(id);
+    expect(text).toContain(needs);
+    unmount();
+  }
+  const { text, unmount } = openTerminal("excalidraw-tidy-diagram");
+  expect(text).toBe("$ npx an-mod@latest excalidraw excalidraw-tidy-diagram");
+  unmount();
+});
+
+it("keeps the command behind an icon beside Get where Desktop installs the mod", () => {
+  const command = "npx an-mod@latest excalidraw excalidraw-tidy-diagram";
+  render(
     <SnackbarProvider>
-      <InstallCommand command="npx an-mod@latest ghostty example" />
+      <TerminalInstall command={command} beside />
     </SnackbarProvider>,
   );
-  expect(bare.container.querySelector("code")).toBeTruthy();
-  expect(bare.container.querySelector("p")).toBeNull();
-  bare.unmount();
-  const desktop = render(
-    <MemoryRouter>
-      <StoreModDetail mod={findMod("ghostty-toggle-tabs")} />
-    </MemoryRouter>,
-  );
-  expect(desktop.container.querySelector("header")?.textContent).not.toContain(
-    "Mac only",
-  );
+  const button = screen.getByRole("button", { name: "store.terminalInstall" });
+  expect(button.textContent).toBe("");
+  expect(screen.queryByRole("dialog")).toBeNull();
+  fireEvent.click(button);
+  expect(screen.getByRole("dialog").textContent).toBe("$ " + command);
+  fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+  expect(screen.queryByRole("dialog")).toBeNull();
 });
 
 it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits its photographs", () => {
@@ -234,26 +239,25 @@ it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits i
 it("offers View mod for Explode layers and Get mod for FigCraft's other mods", () => {
   render(
     <MemoryRouter>
-      <ReviewMods appId="figcraft" />
+      <ReviewMods appId="figcraft" name="FigCraft" />
     </MemoryRouter>,
   );
   expect(
     screen.getAllByText("View mod").map((link) => link.getAttribute("href")),
   ).toEqual(["/apps/mods/figcraft-explode-layers/"]);
-  expect(screen.getAllByText("Get mod")).toHaveLength(
-    modsForApp("figcraft").length - 1,
-  );
+  // oracle-change: FigCraft's other mods are icons under its four large ones.
+  expect(screen.getAllByText("Get mod")).toHaveLength(3);
 });
 
 it("shows NoteCraft's mods without Get buttons or an invitation to install", () => {
   render(
     <MemoryRouter>
-      <ReviewMods appId="notecraft" />
+      <ReviewMods appId="notecraft" name="NoteCraft" />
     </MemoryRouter>,
   );
   expect(screen.getAllByText("View mod")).toHaveLength(2);
   expect(screen.queryByText("Get mod")).toBeNull();
-  expect(screen.queryByRole("link", { name: "make your own" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Make your own mod" })).toBeNull();
 });
 
 it("plays Darkroom in the main image slot and keeps its poster link separate from pause", () => {
@@ -370,11 +374,12 @@ it("compares the selected mod and hands its public ID to Desktop", () => {
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
     "Classic UI",
   );
+  // oracle-change: Get carries the public ID, and its dialog holds the Desktop link.
   expect(
     screen
-      .getByRole("link", { name: "store.openInAgentNative" })
+      .getByRole("link", { name: "store.modDetail.get" })
       .getAttribute("href"),
-  ).toBe("agentnative-app://store/mod/figcraft-classic-tools");
+  ).toBe("/download/#store=mod/figcraft-classic-tools");
   expect(screen.getByText(/View → Panels/)).toBeTruthy();
   const shots = () =>
     screen.getAllByRole("img").map((img) => img.getAttribute("src"));
@@ -386,9 +391,8 @@ it("compares the selected mod and hands its public ID to Desktop", () => {
 });
 
 it("keeps unillustrated listings and incomplete comparisons out of search", () => {
-  const iconOnly = findMod("appflowy-assistant");
-  expect(hasModDetail(iconOnly)).toBe(false);
-  const illustrated = mods.filter(hasModDetail);
+  expect(isModIndexable(findMod("appflowy-assistant"))).toBe(false);
+  const illustrated = mods.filter((mod) => modDetail(mod));
   expect(illustrated.map((mod) => mod.id)).toEqual(
     expect.arrayContaining([
       "figcraft-classic-tools",
@@ -419,49 +423,29 @@ it("keeps unillustrated listings and incomplete comparisons out of search", () =
   expect(isModIndexable(findMod("hyperframes-linked-narration"))).toBe(false);
 });
 
-function renderListing(id: string) {
-  const selected = findMod(id);
-  render(
-    <MemoryRouter>
-      <ModsBrowser
-        term=""
-        selected={selected}
-        appId={selected.app}
-        action={() => null}
-      />
-    </MemoryRouter>,
-  );
-  return screen
-    .getByRole("article")
-    .querySelector('a[href^="/store-preview/mods/"]');
-}
-
-// oracle-change: the batch clip now plays in the listing, so the responsive
-// pair of screenshots no longer shows there.
-it("plays the batch clip in place of its screenshots in the listing", () => {
-  const prefix = "/store-preview/mods/squoosh-batch-compression-";
-  renderListing("squoosh-batch-compression");
-  const article = screen.getByRole("article");
-  expect(article.querySelectorAll("video")).toHaveLength(1);
-  expect(article.querySelector("picture source")).toBeNull();
-  const poster = modVideo(findMod("squoosh-batch-compression"))?.alone?.poster;
-  expect(article.querySelector(`img[src="${poster}"]`)).toBeTruthy();
-  for (const name of ["narrow.webp", "wide.webp"]) {
-    expect(article.querySelector(`img[src="${prefix + name}"]`)).toBeNull();
-  }
-});
-
-it("pairs the Classic toolbar close-up with a populated editor", () => {
-  const listing = renderListing("figcraft-classic-tools");
-  expect(
-    Array.from(listing?.querySelectorAll("img") ?? [], (image) =>
-      image.getAttribute("src"),
-    ),
-  ).toEqual([
-    modPicture("figcraft-classic-tools"),
-    modPicture("figcraft-classic-tools"),
-  ]);
-});
+// oracle-change: these mods have a page now, with the same header as every other mod.
+it.each(publicMods.filter((mod) => !modDetail(mod)))(
+  "shows $id with its summary and its clip or uncropped picture",
+  (mod) => {
+    const { container } = render(
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      modName(mod.id),
+    );
+    expect(container.textContent).toContain(modSummary(mod.id));
+    const image = modPoster(mod);
+    const shown = [
+      ...container.querySelectorAll('a[href^="/store-preview/"] img'),
+    ].map((item) => item.getAttribute("src"));
+    expect(shown).toEqual(image ? [image] : []);
+    expect(container.querySelectorAll("video")).toHaveLength(
+      modVideo(mod) ? 1 : 0,
+    );
+  },
+);
 
 it.each([
   [
@@ -505,17 +489,53 @@ it.each(credited)("shows the photo credit of $id once", ({ id, credit }) => {
   expect(container.textContent.split(credit.maker)).toHaveLength(2);
 });
 
-// These two mods have no page of their own, so the list is the only place for a credit.
 it.each([
   [
     "squoosh-batch-compression",
     "Photos: snapdragons, Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division; mountain by Tingwei Zhang on Unsplash. Both cropped. Butterfly drawn by us.",
   ],
   ["mail-split-pane", undefined],
-])("credits the clip the mods list shows for %s", (id, text) => {
-  renderListing(id);
-  const credit = screen.getByRole("article").querySelector("bdi");
+])("credits the clip or picture of %s", (id, text) => {
+  const { container } = render(
+    <MemoryRouter>
+      <StoreModDetail mod={findMod(id)} />
+    </MemoryRouter>,
+  );
+  const credit = container.querySelector("bdi");
   expect(credit?.textContent).toBe(text);
+});
+
+it.each(["mail-split-pane"])(
+  "outlines what %s adds and links to the clean picture",
+  (id) => {
+    const { container } = render(
+      <MemoryRouter>
+        <StoreModDetail mod={findMod(id)} />
+      </MemoryRouter>,
+    );
+    const outline = container.querySelector("[data-mod-outline]");
+    expect(outline?.closest("a")?.getAttribute("href")).toBe(
+      modImage(findMod(id)),
+    );
+    expect(outline?.getAttribute("aria-hidden")).toBe("true");
+  },
+);
+
+it("outlines a still tile and leaves a clip alone", () => {
+  const { container } = render(
+    <MemoryRouter>
+      <ModRows
+        thumbnails
+        list={[
+          findMod("mail-split-pane"),
+          findMod("figcraft-stress-test-text"),
+        ]}
+      />
+    </MemoryRouter>,
+  );
+  const outlines = container.querySelectorAll("[data-mod-outline]");
+  expect(outlines).toHaveLength(1);
+  expect(outlines[0]?.closest("#mod-mail-split-pane")).not.toBeNull();
 });
 
 it("credits the photo under the excalidraw-dark clip", () => {
@@ -535,44 +555,10 @@ it("credits the photo under the excalidraw-dark clip", () => {
   );
 });
 
-it("frames feature close-ups within the original Store captures", () => {
-  const featured = mods.filter((mod) => modArtwork(mod));
-  expect(featured.length).toBeGreaterThanOrEqual(7);
-  const { container } = render(
-    <MemoryRouter>
-      <ModPromoGrid list={featured} />
-    </MemoryRouter>,
-  );
-  for (const mod of featured) {
-    const art = modArtwork(mod);
-    if (!art) throw new Error(`Missing artwork for ${mod.id}`);
-    const { focus, width, height, screenshot } = art;
-    // oracle-change: a card with a clip that plays alone shows the clip's still.
-    const image = modVideo(mod)?.alone ? modCardPoster(mod) : screenshot;
-    expect(container.querySelector(`img[src="${image}"]`)).toBeTruthy();
-    expect(missingFiles([screenshot])).toEqual([]);
-    const origins = [focus.after, focus.before ?? focus.after];
-    for (const [x, y] of origins) {
-      expect(x).toBeGreaterThanOrEqual(0);
-      expect(y).toBeGreaterThanOrEqual(0);
-      expect(x + focus.width).toBeLessThanOrEqual(width);
-      expect(y + focus.height).toBeLessThanOrEqual(height);
-    }
-  }
-});
-
 const aloneMods = mods.filter((mod) => modVideo(mod)?.alone);
 const withPage = aloneMods.filter((mod) => {
   const detail = modDetail(mod);
   return !!detail && "id" in detail;
-});
-
-// oracle-change: Batch and Today three have no page of their own, so only their
-// listings and cards play the clip.
-it("gives every clip that plays alone a page, except Batch and Today three", () => {
-  expect(
-    aloneMods.filter((mod) => !withPage.includes(mod)).map((mod) => mod.id),
-  ).toEqual(["squoosh-batch-compression", "super-productivity-focus3"]);
 });
 
 it.each(withPage.map((mod) => mod.id))(
@@ -633,32 +619,31 @@ it.each(aloneMods.map((mod) => mod.id))(
   },
 );
 
-it.each([
-  "ghostty-toggle-tabs",
-  "univer-match-names",
-  "univer-unpivot-columns",
-])("shows the verified pair for %s at its natural dimensions", (id) => {
-  const mod = findMod(id);
-  const detail = modDetail(mod);
-  if (!detail || !("id" in detail) || !detail.before) throw new Error(id);
-  render(
-    <MemoryRouter>
-      <StoreModDetail mod={mod} />
-    </MemoryRouter>,
-  );
-  for (const [step, frame] of [
-    ["before", detail.before],
-    ["after", detail],
-  ] as const) {
-    const image = screen.getByAltText(frame.alt);
-    expect(
-      image.closest("figure")?.querySelector("figcaption")?.textContent,
-    ).toBe("store.modDetail." + step);
-    expect(image.getAttribute("src")).toBe(frame.screenshot);
-    expect(image.getAttribute("width")).toBe(String(frame.width));
-    expect(image.getAttribute("height")).toBe(String(frame.height));
-  }
-});
+it.each(["ghostty-toggle-tabs", "univer-match-names"])(
+  "shows the verified pair for %s at its natural dimensions",
+  (id) => {
+    const mod = findMod(id);
+    const detail = modDetail(mod);
+    if (!detail || !("id" in detail) || !detail.before) throw new Error(id);
+    render(
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>,
+    );
+    for (const [step, frame] of [
+      ["before", detail.before],
+      ["after", detail],
+    ] as const) {
+      const image = screen.getByAltText(frame.alt);
+      expect(
+        image.closest("figure")?.querySelector("figcaption")?.textContent,
+      ).toBe("store.modDetail." + step);
+      expect(image.getAttribute("src")).toBe(frame.screenshot);
+      expect(image.getAttribute("width")).toBe(String(frame.width));
+      expect(image.getAttribute("height")).toBe(String(frame.height));
+    }
+  },
+);
 
 it.each([
   "Paste table",
@@ -669,12 +654,7 @@ it.each([
 ])("puts the named mod first for %s", (term) => {
   render(
     <MemoryRouter>
-      <ModsBrowser
-        term={term}
-        appId="all"
-        selected={undefined}
-        action={() => null}
-      />
+      <ModsBrowser term={term} appId="all" />
     </MemoryRouter>,
   );
   const first = screen.getAllByRole("link").at(0);

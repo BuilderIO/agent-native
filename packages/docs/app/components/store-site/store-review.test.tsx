@@ -17,13 +17,15 @@ import {
 import { highlightsFor } from "./guides/highlights";
 import { inlineMarkdown, studyMarkdown } from "./guides/markdown";
 import { GuideStudies, InlineText } from "./guides/studies";
+import { reviewWindows } from "./guides/study-pictures";
 import type { Inline } from "./guides/types";
-import { appClip, openingWindow } from "./store-app-clips";
+import { appClip } from "./store-app-clips";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
-import { isReleased, storeApps } from "./store-content";
+import { isPaused, isReleased, storeApps } from "./store-content";
 import { Prices } from "./store-guide-parts";
+import { modIntro } from "./store-mod-ideas";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
 import { decodeHtml } from "./store-test-pages";
@@ -74,12 +76,13 @@ it.each(reviews)(
     expect(html.includes('href="/download/#store=app/' + review.id + '"')).toBe(
       listed && isReleased(review.id),
     );
+    expect(/Get is paused while|paused Get (for|because)/.test(shown)).toBe(
+      isPaused(review.id),
+    );
     // oracle-change: A review can bring its own matched pair of windows.
     // oracle-change: A review without a window can open with its app's clip instead.
-    const pair = review.pairs?.windows ?? [
-      openingWindow(review),
-      original.window,
-    ];
+    // oracle-change: Without a window, a product opens with the first picture its review shows.
+    const pair = reviewWindows(review);
     // oracle-change: The other app's window never stands alone, because one picture has no name under it.
     // oracle-change: An app's loop starts on its own first frame, in the place of its window.
     // oracle-change: Every review with a window plays its app's loop there.
@@ -94,7 +97,8 @@ it.each(reviews)(
     for (const src of windows.slice(0, 1)) {
       const hero = html.split(">").find((tag) => tag.includes(`src="${src}"`));
       expect(hero).toContain('loading="eager"');
-      expect(hero).toContain('decoding="async"');
+      // oracle-change: A window's sharper picture is decoded before it replaces the small one.
+      expect(hero).toContain('decoding="sync"');
     }
     expect(shown).toContain(review.headline);
     const intro = html.split('id="interface"')[1]?.split("</p>")[0];
@@ -157,8 +161,10 @@ it.each(reviews)(
       listed,
     );
     // oracle-change: The review explains mods in its own words.
-    expect(html.includes("Mods change how an app looks or works.")).toBe(
-      listed,
+    // oracle-change: The introduction is about this app, not about mods in general.
+    // oracle-change: An app whose mods aren’t out yet has no introduction.
+    expect(decodeHtml((mods ?? "").replace(/<[^>]+>/g, ""))).toContain(
+      listed ? modIntro(review.id, review.name) : "",
     );
     const md = buildReviewPages(guideScore, siteUrl).find(
       (r) => r.path === review.path,
@@ -181,10 +187,7 @@ it.each(reviews)(
     );
     const quotes = highlightsFor(review.id);
     expect(prose.includes("user report highlight")).toBe(quotes.length > 0);
-    // One set of quotes or the other, never both.
-    expect(prose.split("In their words").length - 1).toBeLessThanOrEqual(
-      quotes.length ? 1 : 2,
-    );
+    // oracle-change: The “In their words” heading is gone, so there is nothing left to count.
     expect(prose).not.toContain("**");
     for (const { text, url } of quotes) {
       expect(prose).toContain(text);
@@ -192,6 +195,10 @@ it.each(reviews)(
       expect(md).toContain(`(${url})`);
     }
     expect(md).toContain(review.result);
+    // oracle-change: While Get is paused, the Markdown page links to the app without offering it.
+    expect(
+      md?.includes(`[Get ${review.name}](/apps/store/${review.id}/)`),
+    ).toBe(listed && isReleased(review.id));
     expect(md).toContain("### " + original.name + "\n\n- ");
     expect(md?.includes("## Performance")).toBe(timed);
     const related = html
@@ -275,9 +282,13 @@ it.each(reviews)(
     );
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
-    // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
-    // oracle-change: Both apps are new and have no file grade, so only Features counts.
-    expect(overall?.toFixed(1)).toBe(photo ? "72.2" : "38.9");
+    // oracle-change: User feedback counts now, and only PhotoCraft has that grade. Both apps are new and have no file grade.
+    const [features = null, , , , feedback = null] = values;
+    assert(features !== null);
+    expect(feedback !== null).toBe(photo);
+    expect(overall).toBeCloseTo(
+      feedback === null ? features : (features * 40 + feedback * 10) / 50,
+    );
     // oracle-change: No photo editor has a speed grade, so neither review shows a time.
     expect(values[2]).toBeNull();
     expect(md).not.toContain("- Performance · ");
@@ -361,6 +372,7 @@ it("shows a study’s clip as a still with its caption and credit", () => {
   );
   assert(study?.kind === "images" && study.clip);
   const { clip } = study;
+  assert.isDefined(clip.caption);
   const html = renderToStaticMarkup(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <GuideStudies studies={[study]} />
@@ -382,6 +394,7 @@ it("shows a review’s own clip under its pictures, with its caption and credit"
   const review = reviews.find(({ id }) => id === "lightcraft");
   assert(review?.clip);
   const { clip, path } = review;
+  assert.isDefined(clip.caption);
   const report = loader({
     params: { slug: review.id },
     request: new Request(siteUrl + path),
@@ -419,4 +432,43 @@ it("separates two links in a row and leaves a sentence with links alone", () => 
   expect(inlineMarkdown([cursor, zed])).toBe(
     "[Cursor](https://example.com/cursor) · [Zed](https://example.com/zed)",
   );
+});
+
+it("shows a review's credits outside Sources and grading, and none when it has none", () => {
+  const siteUrl = "https://www.agent-native.com";
+  const render = (id: string) => {
+    const found = reviews.find((entry) => entry.id === id);
+    assert.isDefined(found);
+    const report = loader({
+      params: { slug: id },
+      request: new Request(siteUrl + found.path),
+    });
+    assert("score" in report);
+    return decodeHtml(
+      renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="en-US"
+        >
+          <MemoryRouter initialEntries={[found.path]}>
+            <StoreReview {...report} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      ),
+    );
+  };
+  const line =
+    "Red hour clip: This is our own build with mods in it, not an untouched download. The pointer was drawn in and follows the real mouse.";
+  const figcraft = render("figcraft");
+  expect(figcraft.split(line)).toHaveLength(2);
+  const credits = figcraft.split('id="credits"')[1]?.split("</section>")[0];
+  assert.isDefined(credits);
+  expect(credits).toContain(line);
+  const scoring = figcraft.split('id="scoring"')[1]?.split('id="credits"')[0];
+  assert.isDefined(scoring);
+  expect(scoring).toContain("</details>");
+  expect(scoring).not.toContain(line);
+  const bare = reviews.find((entry) => !entry.credits);
+  assert.isDefined(bare);
+  expect(render(bare.id)).not.toContain('id="credits"');
 });

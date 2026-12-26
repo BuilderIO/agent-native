@@ -5,7 +5,7 @@ import type { AppClip } from "./store-app-clips";
 import { EvenIcon } from "./store-even-icon";
 import { Highlights } from "./store-highlights";
 import { PictureCredit } from "./store-picture-credit";
-import { StoreScreenshot } from "./store-tiles";
+import { cardSizes, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
 type EditorWindow = {
@@ -35,16 +35,20 @@ export function EditorWindows({
   note?: string | undefined;
 }) {
   const [active, setActive] = useState(0);
+  // Only the edges of a window behind show, so a small copy does until it has
+  // been in front. The sharper one is decoded before it takes over, so the
+  // window never flashes empty.
+  const [opened, setOpened] = useState([0]);
   const step = 13 / Math.max(1, windows.length - 1);
   const offset = (windows.length - 1) * step;
   // A clip's credit takes the place of its still's. App pages credit every clip.
   const credited = windows.flatMap(
-    ({ name, shot, clip, galleryCreditHref, creditsClip }) => {
+    ({ name, shot, clip, galleryCreditHref, creditsClip }, i) => {
       const credit = pictureCredit(shot.src);
       if (!creditsClip && (!credit || credit.href === galleryCreditHref))
         return [];
       const src = clip ? (clip.src.split("?")[0] ?? clip.src) : shot.src;
-      return pictureCredit(src) ? [{ name, src }] : [];
+      return pictureCredit(src) ? [{ name, src, front: i === active }] : [];
     },
   );
   return (
@@ -70,37 +74,39 @@ export function EditorWindows({
               zIndex: windows.length - depth,
             },
           };
-          const still = (
-            <StoreScreenshot
-              src={picture.src}
-              width={picture.width}
-              height={picture.height}
-              hero
-              alt={alt}
-              className={
-                "h-full w-full rounded-lg object-contain" +
-                (pictureCredit(picture.src)?.lightBackground ? " bg-white" : "")
-              }
-            />
-          );
+          const sizes = opened.includes(i) ? cardSizes : "200px";
           // The playback button can't sit inside the link to the picture.
           return clip ? (
             <div key={name} {...box}>
-              {depth === 0 ? (
-                <StoreVideo hero clip={clip} poster={picture.src} alt={alt} />
-              ) : (
-                still
-              )}
+              <StoreVideo
+                hero
+                zoom
+                still={depth !== 0}
+                sizes={sizes}
+                decoding="sync"
+                clip={clip}
+                poster={picture.src}
+                alt={alt}
+              />
             </div>
           ) : (
-            <a
-              key={name}
-              href={depth === 0 ? picture.src : undefined}
-              target="_blank"
-              rel="noreferrer"
-              {...box}
-            >
-              {still}
+            <a key={name} href={depth === 0 ? picture.src : undefined} {...box}>
+              <StoreScreenshot
+                src={picture.src}
+                width={picture.width}
+                height={picture.height}
+                hero
+                fetchPriority={i === 0 ? "high" : undefined}
+                sizes={sizes}
+                decoding="sync"
+                alt={alt}
+                className={
+                  "h-full w-full rounded-lg object-contain" +
+                  (pictureCredit(picture.src)?.lightBackground
+                    ? " bg-white"
+                    : "")
+                }
+              />
             </a>
           );
         })}
@@ -117,7 +123,10 @@ export function EditorWindows({
               type="button"
               key={name}
               aria-pressed={active === i}
-              onClick={() => setActive(i)}
+              onClick={() => {
+                setActive(i);
+                setOpened([...opened, i]);
+              }}
               className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm text-[var(--b-text-secondary)] hover:bg-white/5 aria-pressed:bg-white/10 light:hover:bg-black/4 light:aria-pressed:bg-black/7 aria-pressed:text-[var(--b-text-primary)]"
             >
               <EvenIcon src={icon} size={22} />
@@ -127,10 +136,15 @@ export function EditorWindows({
         </div>
       )}
       {credited.length > 0 && (
-        <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-[var(--b-text-secondary)]">
-          {credited.map(({ name, src }) => (
-            <span key={src}>
-              {windows.length > 1 && name + " · "}
+        <div className="mt-2 grid grid-cols-1 text-center text-sm text-[var(--b-text-secondary)]">
+          {credited.map(({ name, src, front }) => (
+            <span
+              key={name}
+              aria-hidden={!front}
+              className={
+                "col-start-1 row-start-1" + (front ? "" : " invisible")
+              }
+            >
               <PictureCredit src={src} />
             </span>
           ))}

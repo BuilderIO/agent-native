@@ -33,14 +33,14 @@ it("uses each Excel file result on the guide and the reviews", () => {
       ]),
     ),
   ).toEqual({ gridcraft: 6, libreoffice: 7, genoffice: 8 });
+  // oracle-change: Scores no longer have a hold, so there is none to check here or below.
   for (const result of scores(["gridcraft", "libreoffice", "genoffice"])) {
-    expect(result.hold).toBeUndefined();
     expect(result.score).not.toBeNull();
   }
   // oracle-change: Univer Sheets can’t open Excel files, so it has a zero and no file count.
   const none = {
-    hold: undefined,
-    complete: true,
+    // oracle-change: Its speed and user feedback have no grade, and both count now.
+    complete: false,
     compatibility: {
       passed: 0,
       note: undefined,
@@ -49,13 +49,17 @@ it("uses each Excel file result on the guide and the reviews", () => {
   };
   expect(scores(["univer"])).toMatchObject([none]);
   // oracle-change: GridCraft has no file count here now. Its score so far includes the added formatting and printing rows.
+  // oracle-change: Printing counts as partly there, because Print did nothing in Agent-Native Desktop.
+  // oracle-change: Three everyday rows are new; GridCraft hasn't confirmed cross-sheet formulas, so its score is 9 of 16.
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
   if (!gridcraft) throw new Error("Missing GridCraft");
   const counted = guideScore(gridcraft);
-  expect(counted.hold).toBeUndefined();
   expect(counted.complete).toBe(false);
-  expect(counted.score).toBeCloseTo(57.69, 2);
+  // oracle-change: Its speed counts now, so the score is worked out here from the grades it has.
+  const [features, files, speed, , feedback] = counted.values;
+  expect([features, files, feedback]).toEqual([56.25, null, null]);
+  expect(counted.score).toBeCloseTo((56.25 * 40 + (speed ?? 0) * 20) / 60, 2);
   for (const row of sheets.filter((item) => item.id !== "gridcraft"))
     expect(guideScore(row)).toMatchObject(none);
   const scoreOf = (id: string) => {
@@ -100,8 +104,6 @@ async function guideHtml(slug: string) {
 it("says beside GridCraft’s speed grade which edition we timed", async () => {
   const note =
     "We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.";
-  const apart =
-    " Performance and user feedback don’t count toward the overall grade yet.";
   const review = reviewFor("gridcraft");
   assert.isDefined(review);
   const guide = await guideHtml("excel");
@@ -111,7 +113,7 @@ it("says beside GridCraft’s speed grade which edition we timed", async () => {
   ]) {
     // oracle-change: In the details right under the table, which holds only grades.
     const under = html.split("About these grades")[1]?.split("</details>")[0];
-    expect(under).toContain(note + apart);
+    expect(under).toContain(note);
     const speed = html.split('id="performance"')[1]?.split("<details")[0];
     expect(speed).toContain(note);
   }
@@ -123,7 +125,7 @@ it("says beside GridCraft’s speed grade which edition we timed", async () => {
   ];
   for (const path of ["/apps/alternatives/excel/", review.path]) {
     const page = pages.find((item) => item.path === path)?.markdown;
-    expect(page).toContain(note + apart);
+    expect(page).toContain(note);
     expect(page?.split(note)).toHaveLength(3);
   }
   // oracle-change: Google Sheets now shows GridCraft’s Excel speed grade and its edition note.

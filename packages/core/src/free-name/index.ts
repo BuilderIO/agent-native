@@ -15,15 +15,17 @@ export interface NameTakenDetails {
   suggestion: string;
 }
 
-function splitExtension(name: string): { stem: string; extension: string } {
-  const dot = name.lastIndexOf(".");
-  // A leading dot (".env") is part of the name, not an extension.
+function splitName(name: string, kind: FreeNameOptions["kind"]) {
+  // Upload retries must find previously numbered files, including archive-2.001.
+  const dot = kind === "title" ? -1 : name.lastIndexOf(".");
   return dot > 0
     ? { stem: name.slice(0, dot), extension: name.slice(dot) }
     : { stem: name, extension: "" };
 }
 
 export interface FreeNameOptions {
+  /** Filenames keep their last extension by default. Titles are numbered at the end. */
+  kind?: "filename" | "title";
   /**
    * What goes between the name and its number: "-" by default, so
    * "home-2.html". A slug whose alphabet has no "-" passes "_".
@@ -40,12 +42,12 @@ export interface FreeNameOptions {
 export function nextFreeName(
   preferred: string,
   taken: ReadonlySet<string> | ((name: string) => boolean),
-  { separator = "-" }: FreeNameOptions = {},
+  { separator = "-", kind }: FreeNameOptions = {},
 ): string {
   const isTaken =
     typeof taken === "function" ? taken : (name: string) => taken.has(name);
   if (!isTaken(preferred)) return preferred;
-  const { stem, extension } = splitExtension(preferred);
+  const { stem, extension } = splitName(preferred, kind);
   for (let suffix = 2; ; suffix += 1) {
     const candidate = `${stem}${separator}${suffix}${extension}`;
     if (!isTaken(candidate)) return candidate;
@@ -55,15 +57,15 @@ export function nextFreeName(
 /**
  * Whether `name` is `preferred` or one of the names {@link nextFreeName}
  * would pick for it, such as "home-3.html" for "home.html". Pass the same
- * `separator` the names were picked with.
+ * options the names were picked with.
  */
 export function isFreeNameFor(
   name: string,
   preferred: string,
-  { separator = "-" }: FreeNameOptions = {},
+  { separator = "-", kind }: FreeNameOptions = {},
 ): boolean {
   if (name === preferred) return true;
-  const { stem, extension } = splitExtension(preferred);
+  const { stem, extension } = splitName(preferred, kind);
   const prefix = `${stem}${separator}`;
   if (!name.startsWith(prefix) || !name.endsWith(extension)) return false;
   const suffix = name.slice(prefix.length, name.length - extension.length);

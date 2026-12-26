@@ -41,6 +41,7 @@ function footerColumns(
         { label: t("store.browseAll"), href: path("/apps") },
         { label: t("guides.mods"), href: path("/apps/mods") },
         { label: t("alternatives.hub"), href: path("/apps/alternatives") },
+        { label: t("store.reviews"), href: path("/apps/reviews/") },
         { label: t("homepage.footer.download"), href: download },
         { label: t("homepage.footer.docs"), href: path("/docs/desktop") },
       ],

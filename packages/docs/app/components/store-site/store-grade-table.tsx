@@ -1,3 +1,4 @@
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconArrowDown } from "@tabler/icons-react";
 import { Fragment, type ReactNode } from "react";
 
@@ -12,7 +13,7 @@ import { development } from "./store-development";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
-import { Grade, gradeColors } from "./store-grade";
+import { Grade, gradeColors, gradeStatusLabel } from "./store-grade";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { validSeries } from "./store-performance-reading";
 import { GuideQuestion } from "./store-question-columns";
@@ -24,23 +25,37 @@ import {
   originalValues,
   overallValue,
   pendingText,
+  type GradeTextCopy,
   type GradeValue,
   type OriginalScores,
   type ProductGrades,
   type RankingRows,
 } from "./store-scoring";
 
-const copy = {
-  app: "App",
-  table: "Grades for each app",
-  about: "About these grades",
-  method: "How we grade",
-  columns: [...gradeColumns, "Price", "Customization"],
-  levels: {
-    source: "Full source",
-    extensions: "Extensions",
-    settings: "Settings",
-  } as Record<string, string>,
+const columnKeys = [...gradeColumns, "Price", "Customization"];
+export const columnTextKeys: Record<string, string> = {
+  Overall: "col.overall",
+  Features: "col.features",
+  Compatibility: "col.compatibility",
+  Performance: "col.performance",
+  "User feedback": "col.userFeedback",
+  Development: "col.development",
+  Price: "grades.price",
+  Customization: "grades.customization",
+};
+const statusTextKeys: Record<string, string> = {
+  "Not tested": "status.notTested",
+  "Not graded": "status.notGraded",
+  "Not compared": "status.notCompared",
+  "Can't test yet": "status.cantTestYet",
+  "Can’t test yet": "status.cantTestYet",
+  "Doesn't apply": "status.doesNotApply",
+  "Doesn’t apply": "status.doesNotApply",
+  "Too few reports": "status.tooFewReports",
+  New: "status.new",
+  "No dated releases": "status.noDatedReleases",
+  "No public record": "status.couldntCheck",
+  "No longer available": "status.noLongerAvailable",
 };
 
 type GradePanels = ReturnType<typeof gradePanels>;
@@ -78,13 +93,14 @@ export function originalGrades(
 }
 
 function linked(
-  { overall, overallReason, pending, original, cells }: ProductGrades,
+  { overall, overallReason, pending, measured, original, cells }: ProductGrades,
   anchors: string[],
 ) {
   return {
     overall,
     overallReason,
     pending,
+    measured,
     original,
     cells: cells.map((item, i) => ({ ...item, href: anchors[i] ?? "scoring" })),
   };
@@ -128,20 +144,57 @@ function filesAnchor({ slug }: RankingRows[number]) {
   return slug === "photoshop" ? "file-compatibility" : "scoring";
 }
 
-const cell =
-  "flex min-h-14 items-center px-3 py-2 no-underline! hover:bg-[var(--b-bg-raised)]";
+const deadOnTranslatedPages = new Set([
+  "matrix",
+  "performance",
+  "development",
+  "extension-catalog",
+  "file-compatibility",
+]);
+const unlinked = "flex min-h-14 items-center px-3 py-2 ";
+const cell = unlinked + "no-underline! hover:bg-[var(--b-bg-raised)]";
+// The third column runs past the edge of a phone, so “Can’t test yet” takes two lines there.
+const besideEdge = " min-[360px]:max-[460px]:max-w-12";
 const plain =
   "text-xs leading-snug whitespace-normal wrap-anywhere text-[var(--b-text-secondary)]";
 
 export function GradeTable({
   products,
   panels,
+  matrixLive,
+  notes = [],
 }: {
   products: GradedProduct[];
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
+  /** The feature table renders on this translated page, so its links are live. */
+  matrixLive?: boolean;
+  /** More to know about these grades, in the reader’s language. */
+  notes?: string[];
 }) {
-  const { shown, files, details, note, reasons } = gradeCoverage(products);
+  const t = useT();
+  const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
+  const english = locale === "en-US";
+  const textCopy: GradeTextCopy = {
+    notGraded: t("status.notGraded"),
+    notYetGraded: t("grades.notYetGraded"),
+    discontinued: t("grades.noLongerAvailable"),
+    doesNotApply: t("grades.doesNotApply"),
+    reference: t("grades.reference"),
+    borderline: t("grades.borderline"),
+    roundOmitted: t("grades.roundOmitted"),
+    rangeJoiner: t("grades.rangeTo"),
+    statusLabel: (status) =>
+      statusTextKeys[status]
+        ? t(statusTextKeys[status])
+        : gradeStatusLabel(status),
+  };
+  const { shown, files, details, note, reasons, reference } =
+    gradeCoverage(products);
+  const everyNote = [
+    ...(reference ? [t("grades.referenceNote")] : []),
+    ...notes,
+  ];
   const lines = (notes: typeof reasons) =>
     notes.map(({ label, sentence }) => (
       <p
@@ -152,14 +205,16 @@ export function GradeTable({
       </p>
     ));
   const about = details.length + files.length + reasons.length > 0 || note;
-  const labels = copy.columns.filter((_, i) => shown[i] ?? true);
+  const labels = columnKeys.filter((_, i) => shown[i] ?? true);
+  const columnLabels = columnKeys.map((key) => t(columnTextKeys[key] ?? key));
   return (
     <div>
       <div
         role="region"
-        aria-label={copy.table}
+        aria-label={t("grades.tableLabel")}
         tabIndex={0}
         className="overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]"
+        style={{ background: moreColumns }}
       >
         <table
           className="my-0 w-full border-separate border-spacing-0 text-sm min-[360px]:max-[400px]:[--narrower:40px]"
@@ -169,7 +224,10 @@ export function GradeTable({
         >
           <thead>
             <tr className="text-xs text-[var(--b-text-secondary)]">
-              {[copy.app, ...labels].map((label, i) => (
+              {[
+                t("grades.app"),
+                ...labels.map((key) => t(columnTextKeys[key] ?? key)),
+              ].map((label, i) => (
                 <th
                   key={label}
                   scope="col"
@@ -192,16 +250,27 @@ export function GradeTable({
                 product={product}
                 shown={shown}
                 panels={panels?.(product)}
+                english={english}
+                textCopy={textCopy}
+                methodLabel={t("grades.howWeGrade")}
+                levelLabels={{
+                  source: t("grades.levelFullSource"),
+                  extensions: t("grades.levelExtensions"),
+                  settings: t("grades.levelSettings"),
+                }}
+                columnLabels={columnLabels}
+                unverified={t("features.unverified")}
+                matrixLive={matrixLive}
               />
             ))}
           </tbody>
         </table>
       </div>
-      {about && (
-        <GuideQuestion question={copy.about}>
+      {((english && about) || everyNote.length > 0) && (
+        <GuideQuestion question={t("grades.about")}>
           <div className="pb-6">
-            {lines(details)}
-            {files.map((text) => (
+            {english && lines(details)}
+            {[...everyNote, ...(english ? files : [])].map((text) => (
               <p
                 key={text}
                 className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
@@ -209,8 +278,8 @@ export function GradeTable({
                 {text}
               </p>
             ))}
-            {lines(reasons)}
-            {note && (
+            {english && lines(reasons)}
+            {english && note && (
               <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
                 {note}
               </p>
@@ -221,6 +290,18 @@ export function GradeTable({
     </div>
   );
 }
+
+// A shadow at each side that has more columns. The covers scroll with the table
+// and hide the shadow where it ends.
+const cover = "var(--b-bg-page) 40%, transparent) ";
+const shade =
+  "color-mix(in srgb, var(--b-text-primary) 22%, transparent), transparent) ";
+const moreColumns = [
+  `linear-gradient(to left, ${cover}right / 48px 100% no-repeat local`,
+  `linear-gradient(to right, ${cover}left / 48px 100% no-repeat local`,
+  `linear-gradient(to left, ${shade}right / 16px 100% no-repeat scroll`,
+  `linear-gradient(to right, ${shade}left / 16px 100% no-repeat scroll`,
+].join(", ");
 
 // On a phone the app and its overall grade fit side by side, and the rest scrolls.
 // From 360px to 400px the app column and the table are 40px narrower, so the widest grades fit beside it.
@@ -260,10 +341,24 @@ function Row({
   product,
   shown,
   panels,
+  english,
+  textCopy,
+  methodLabel,
+  levelLabels,
+  columnLabels,
+  unverified,
+  matrixLive,
 }: {
   product: GradedProduct;
   shown: boolean[];
   panels?: GradePanels | undefined;
+  english: boolean;
+  textCopy: GradeTextCopy;
+  methodLabel: string;
+  levelLabels: Record<string, string>;
+  columnLabels: string[];
+  unverified: string;
+  matrixLive?: boolean;
 }) {
   const { id, name, listed, icon, href, pending, cells } = product;
   const price = prices[listed];
@@ -277,7 +372,7 @@ function Row({
       price && priceGrade(price.label),
     ],
     [
-      custom && copy.levels[custom],
+      custom && levelLabels[custom],
       "#customization",
       custom && customizationGrades[custom],
     ],
@@ -308,20 +403,25 @@ function Row({
         (item, i) => {
           if (!shown[i]) return [];
           const { value, href, soFar } = item;
-          // This A has no number, and an unfinished score can change, so both
-          // always come with their reason.
-          const reason =
-            item.standard ??
-            (soFar && pending ? pendingText(pending, name) : undefined);
+          // The reference app has no letter, and an unfinished score can change,
+          // so both always come with their reason.
+          const reason = english
+            ? (item.standard ??
+              (soFar && pending ? pendingText(pending, name) : undefined))
+            : undefined;
           // A borderline score’s range is under the table.
-          const text = gradeText({ ...item, range: undefined });
-          const column = copy.columns[i] ?? "";
+          const text = gradeText(
+            { ...item, range: undefined },
+            english ? undefined : textCopy,
+            columnKeys[i],
+          );
+          const column = columnKeys[i] ?? "";
           const panel =
             panels?.find((entry) => entry.label === column) ??
             (reason && {
               label: column,
               href: "#" + href,
-              go: copy.method,
+              go: methodLabel,
               panel: (
                 <p className="m-0 text-sm text-[var(--b-text-secondary)]">
                   {reason}
@@ -330,13 +430,23 @@ function Row({
             });
           const grade =
             value == null ? (
-              <span className={plain}>{text}</span>
+              <span
+                className={
+                  plain + (english && column === "Features" ? besideEdge : "")
+                }
+              >
+                {text}
+              </span>
             ) : (
-              <Grade value={value} standard={Boolean(item.standard)} bare />
+              <Grade
+                value={value}
+                field={column}
+                reference={item.standard && textCopy.reference}
+              />
             );
           return (
             <td
-              key={copy.columns[i]}
+              key={columnKeys[i]}
               className={"p-0" + above + (shown.indexOf(true) < i ? line : "")}
             >
               {panel ? (
@@ -348,17 +458,17 @@ function Row({
                 >
                   {grade}
                 </GradeLink>
-              ) : value == null ? (
-                <span
-                  className={"flex min-h-14 items-center px-3 py-2 " + plain}
-                >
-                  {text}
-                </span>
+              ) : value == null ||
+                (!english &&
+                  !item.performanceHref &&
+                  deadOnTranslatedPages.has(href) &&
+                  !(href === "matrix" && matrixLive)) ? (
+                <span className={unlinked}>{grade}</span>
               ) : (
                 <a
                   href={item.performanceHref ?? "#" + href}
                   className={cell}
-                  aria-label={[name, copy.columns[i], text].join(" · ")}
+                  aria-label={[name, columnLabels[i], text].join(" · ")}
                 >
                   {grade}
                 </a>
@@ -367,25 +477,31 @@ function Row({
           );
         },
       )}
-      {extras.map(([text, target, grade]) => (
-        <td key={target} className={"p-0" + above + line}>
-          {text && (
-            <a
-              href={target}
-              className={
-                cell +
-                " " +
-                (grade
-                  ? "text-sm leading-snug font-medium whitespace-normal wrap-anywhere " +
-                    gradeColors[grade]
-                  : plain)
-              }
-            >
-              {text}
-            </a>
-          )}
-        </td>
-      ))}
+      {extras.map(([text, target, grade]) => {
+        // “Free” says it all. Other prices link to their details.
+        const linked = target === "#prices" ? price?.label !== "Free" : english;
+        const cls =
+          (linked ? cell + " " : unlinked) +
+          (grade
+            ? "text-sm leading-snug font-medium whitespace-normal wrap-anywhere " +
+              gradeColors[grade]
+            : plain);
+        return (
+          <td key={target} className={"p-0" + above + line}>
+            {text ? (
+              linked ? (
+                <a href={target} className={cls}>
+                  {text}
+                </a>
+              ) : (
+                <span className={cls}>{text}</span>
+              )
+            ) : (
+              <span className={unlinked + plain}>{unverified}</span>
+            )}
+          </td>
+        );
+      })}
     </tr>
   );
 }

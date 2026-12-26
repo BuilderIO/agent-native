@@ -76,8 +76,8 @@ export const fileResult = (app: string) =>
     // A count without a letter isn’t a result.
     .find((result) => result?.total);
 export function guideScore(row: RankingRows[number]) {
-  const compatibility =
-    fileGrade(row.slug, row.app) ??
-    (row.slug === "vs-code" ? results.get(row.app) : undefined);
-  return fitScore({ ...row, compatibility }, defaults);
+  return fitScore(
+    { ...row, compatibility: fileGrade(row.slug, row.app) },
+    defaults,
+  );
 }

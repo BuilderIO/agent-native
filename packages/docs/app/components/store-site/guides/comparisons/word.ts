@@ -1,8 +1,10 @@
+import { wordTrial } from "../word-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const word: GuideData = {
   slug: "word",
+  trial: wordTrial,
   grid: {
     apps: [
       "Microsoft Word",
@@ -12,6 +14,20 @@ export const word: GuideData = {
       "GenOffice Docs",
     ],
     rows: [
+      {
+        id: "word-files",
+        name: "Open and save Word files",
+        values: ["verified", "verified", "verified", "verified", "verified"],
+        note: "All five open a .docx, change it and save it back as .docx.",
+        sources: [
+          "#scoring",
+          "#scoring",
+          "#scoring",
+          "#scoring",
+          "https://github.com/genspark-ai/genoffice/blob/v0.15.259/apps/shell/src/renderer/src/i18n/help/topics/docs.en.md?plain=1#L3",
+        ],
+        tested: [0, 1, 2, 3],
+      },
       {
         id: "spelling-and-grammar",
         name: "Spelling and grammar",
@@ -94,6 +110,20 @@ export const word: GuideData = {
         tested: [1, 2, 3, 4],
       },
       {
+        id: "print",
+        name: "Print a document",
+        values: ["verified", "partial", "verified", "verified", "verified"],
+        note: "All five let you choose which pages to print. In Word, ONLYOFFICE and GenOffice Docs, we saw that choice in the print window but didn’t print. In Agent-Native Desktop, nothing happened when we pressed Print in WordCraft. The same web edition did print pages 2 and 3 to a PDF in Chrome.",
+        sources: [
+          "https://support.microsoft.com/en-us/word/print-a-document-in-word-for-mac",
+          "#scoring",
+          "https://github.com/LibreOffice/help/blob/7decc199d5601038108cf04c2e265853d5c83a12/source/text/shared/01/01130000.xhp#L49",
+          "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/tools-and-settings/save-print-download",
+          "https://github.com/genspark-ai/genoffice/blob/v0.15.259/apps/shell/src/renderer/src/i18n/help/topics/docs.en.md?plain=1#L88-L90",
+        ],
+        tested: [1],
+      },
+      {
         id: "tracked-changes",
         name: "Tracked changes",
         values: ["verified", "verified", "verified", "verified", "verified"],
@@ -105,13 +135,13 @@ export const word: GuideData = {
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/review",
           "https://github.com/genspark-ai/genoffice#readme",
         ],
-        tested: [1, 2, 3, 4],
+        tested: [1, 2, 3],
       },
       {
         id: "pdf-export",
         name: "PDF export",
         values: ["verified", "partial", "verified", "verified", "verified"],
-        note: "In WordCraft, we tried File → Export → PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
+        note: "WordCraft’s Mac app exported our short document to PDF. In the web edition, PDF export did nothing for our document, though saving as .docx worked. For GenOffice Docs, we made PDFs with its command-line tool.",
         sources: [
           "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
           "",
@@ -264,7 +294,7 @@ export const word: GuideData = {
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/page-formatting/set-page-parameters",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/docs.en.md",
         ],
-        tested: [0, 1, 2, 3, 4],
+        tested: [0, 1, 2, 3],
       },
       {
         id: "equations",
@@ -274,7 +304,7 @@ export const word: GuideData = {
         sources: [
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/word-online#equations",
           "https://github.com/storytold/wordcraft/blob/main/docs/target-app-parity.md",
-          "https://help.libreoffice.org/latest/en-US/text/smath/main0000.html",
+          "https://help.libreoffice.org/latest/en-US/text/shared/01/04160300.html",
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/insert-equation",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/docs.en.md",
         ],
@@ -283,10 +313,9 @@ export const word: GuideData = {
         id: "ai-writing-help",
         name: "AI writing help",
         values: ["verified", "partial", "verified", "partial", "verified"],
-        tested: [0],
-        note: "In Word for Mac, the Copilot button opened a panel that offers to edit your document. We didn’t send it a request, so we can’t say how well it writes or which plan you need. ONLYOFFICE needs an AI service or a model on your own computer that you connect yourself. GenOffice Docs lets you sign in with Genspark or connect another AI. Some services charge for use. LibreOffice Writer’s free LibreThinker extension includes an AI assistant you can use without connecting your own model. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
+        note: "In Word for Mac, the Copilot button opened a panel that offers to edit your document. Copilot can draft and rewrite text in Word for Mac with an eligible Microsoft 365 subscription or Copilot license. We didn’t try it. ONLYOFFICE needs an AI service or a model on your own computer that you connect yourself. GenOffice Docs lets you sign in with Genspark or connect another AI. Some services charge for use. LibreOffice Writer’s free LibreThinker extension includes an AI assistant you can use without connecting your own model. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
         sources: [
-          "",
+          "https://support.microsoft.com/en-us/word/copilot/draft-and-add-content-with-copilot-in-word",
           "https://github.com/storytold/wordcraft/blob/main/docs/mcp.md",
           "https://extensions.libreoffice.org/en/extensions/show/99471",
           "https://helpcenter.onlyoffice.com/desktop/desktop-using-ai/desktop-setting-ai",
@@ -438,13 +467,13 @@ export const word: GuideData = {
   questions: [
     [
       "What is the best free alternative to Microsoft Word?",
-      "**Start with LibreOffice Writer for documents of your own.** It has more of Word’s features than the other three. For a familiar layout, try WordCraft and ONLYOFFICE side by side. WordCraft feels closer to Word. In 13 of 22 files, its Mac command-line tool kept at least 95% of the words within about 2 mm of where Word put them. ONLYOFFICE did that in seven. WordCraft is still an alpha, so keep your original files. ONLYOFFICE’s server edition scored higher in a separate benchmark, and ONLYOFFICE has been around for years. GenOffice Docs suits people who want an AI assistant in the page.",
+      "**Start with LibreOffice Writer for documents of your own.** It has more of Word’s features than the other three. For a familiar layout, try WordCraft and ONLYOFFICE side by side. WordCraft feels closer to Word. In 13 of 22 files, WordCraft kept at least 95% of the words within about 2 mm of where Word put them. ONLYOFFICE did that in seven. WordCraft is still an alpha, so keep your original files. ONLYOFFICE’s server edition scored higher in a separate benchmark, and ONLYOFFICE has been around for years. GenOffice Docs suits people who want an AI assistant in the page.",
       "Every feature we compared",
       "#matrix",
     ],
     [
       "Will my tracked changes survive?",
-      "**We found existing tracked changes in all four apps’ saved copies.** We also made a new edit in a file with tracking on. WordCraft, LibreOffice Writer and ONLYOFFICE saved it as a tracked change, but GenOffice Docs’ command-line tool saved it as plain text. We didn’t check how tracked changes look in Word. Send one test file to your colleague before you rely on it.",
+      "**Existing tracked changes were present in all four apps’ saved copies.** With tracking on, WordCraft, LibreOffice Writer and ONLYOFFICE tracked our new edit. GenOffice Docs’ command-line tool saved it as plain text. We didn’t check how the changes look in Word. Send one edited copy to your colleague before you rely on it.",
       "Tracked changes in ONLYOFFICE",
       "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/review",
     ],
@@ -474,7 +503,7 @@ export const word: GuideData = {
     ],
   ],
   method:
-    "Word sets the standard for its own files, so we didn't measure its A for compatibility.\n\nWordCraft’s Features grade went from a B to a C because PDF export and comparing two drafts now count as partly there. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app.\n\nWe couldn’t verify a full year of dated releases for Word, so we removed its Development grade.\n\nWe tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. We couldn’t confirm whether Word runs on Linux. That counts as zero, and either answer leaves its Features letter the same.\n\nTo compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. For WordCraft that was version 0.21.0’s command-line tool on a Mac. GenOffice Docs finished 21, and the others finished all 22. We compared the pages with PDFs their authors made in Word. WordCraft and ONLYOFFICE kept the page count in 18 of 22 files, GenOffice Docs in 18 of the 21 it finished and LibreOffice Writer in 15 of 22. We left out an Arabic and a Chinese file because we couldn’t match their fonts. Agent-Native installs WordCraft’s web edition, which we haven’t put through those 22-file checks. We tested its Export menu separately. We also exported a short document to PDF in WordCraft’s Mac app, version 0.21.0. A separate benchmark ranked ONLYOFFICE’s server edition first and an older WordCraft, 0.19.1, second among these four.\n\nWe took 20 Word documents published on GOV.UK, the UK government’s website. An AI agent picked the web pages for 18 of them itself, and a fixed rule picked the other two. Of the 12 that count, the agent picked 11. Both lists of pages were fixed before any app saved a copy. We later replaced three documents that contained email addresses with others from the same page lists that passed our checks. Some apps had already saved copies of those three by then, but we hadn’t opened those three in Word. A script made one small edit in each document and saved it. We used WordCraft 0.21.0’s web edition, which Agent-Native installs, ONLYOFFICE 10.0.0’s own window and LibreOffice Writer 26.8.4 without a window. For GenOffice Docs 0.15.259, we used its command-line tool, not the window you’d work in. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs. An app needs 20 different files for a letter, so we show only the count.\n\nThe count shows whether a document came back right in Word, not whether it looked right in the app. AI models compared the pages without knowing which app had saved them. After our first count, we added a check. In eight of those 12 documents, the edit itself could have moved something, so we made the same edit in Word and compared again. A change that Word makes too doesn’t count against an app. We set that rule before we saw the new results. One AI model, Claude Opus 5.6, did this second comparison. It changed five results. One document now passes in all four apps, and another now fails in WordCraft.\n\nIn WordCraft itself, 5 of the 12 originals looked the way they do in Word. Of those five, four also came back right. For this check we used a WordCraft command that loads the Mac’s own fonts. You have to add it to the toolbar yourself. We haven’t checked how the originals look in LibreOffice Writer, ONLYOFFICE or GenOffice Docs, so this number doesn’t show whether WordCraft does better or worse than they do.\n\nIn an earlier check of editing and saving, we used ONLYOFFICE’s own window, a script that ran LibreOffice Writer without opening a window, and the command-line tools for WordCraft and GenOffice Docs. ONLYOFFICE sometimes dropped spaces from picture captions or lost the link between a hidden comment and the page. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs.\n\nLibreOffice Writer’s user feedback grade went from a C to a D after we read the reports again. We added three that were negative, removed one that was also negative and judged two others less favorably. The score fell from about 51 to about 46, and a C needs 50. The change comes from our count, not from a new version of Writer.",
+    "Word is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nWordCraft’s Features grade went from a B to a C because PDF export and comparing two drafts now count as partly there. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app.\n\nWe couldn’t verify a full year of dated releases for Word, so we removed its Development grade.\n\nWe tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. On December 24, we looked for the choice of pages in the print windows of Word, ONLYOFFICE 10.0.0 and GenOffice Docs 0.15.259, without printing. The same day, we tried printing from WordCraft 0.21.0’s web edition in Agent-Native Desktop 0.2.2068 and in Chrome. We couldn’t confirm whether Word runs on Linux. That counts as zero, and either answer leaves its Features letter the same.\n\nTo compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. For WordCraft that was version 0.21.0’s command-line tool on a Mac. GenOffice Docs finished 21, and the others finished all 22. We compared the pages with PDFs their authors made in Word. WordCraft and ONLYOFFICE kept the page count in 18 of 22 files, GenOffice Docs in 18 of the 21 it finished and LibreOffice Writer in 15 of 22. We left out an Arabic and a Chinese file because we couldn’t match their fonts. Agent-Native installs WordCraft’s web edition, which we haven’t put through those 22-file checks. We tested its Export menu separately. We also exported a short document to PDF in WordCraft’s Mac app, version 0.21.0. A separate benchmark ranked ONLYOFFICE’s server edition first and an older WordCraft, 0.19.1, second among these four.\n\nWe took 20 Word documents published on GOV.UK, the UK government’s website. An AI agent picked the web pages for 18 of them itself, and a fixed rule picked the other two. Of the 12 that count, the agent picked 11. Both lists of pages were fixed before any app saved a copy. We later replaced three documents that contained email addresses with others from the same page lists that passed our checks. Some apps had already saved copies of those three by then, but we hadn’t opened those three in Word. A script made one small edit in each document and saved it. We used WordCraft 0.21.0’s web edition, which Agent-Native installs, ONLYOFFICE 10.0.0’s own window and LibreOffice Writer 26.8.4 without a window. For GenOffice Docs 0.15.259, we used its command-line tool, not the window you’d work in. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs. An app needs 20 different files for a letter, so we show only the count.\n\nThe count shows whether a document came back right in Word, not whether it looked right in the app. AI models compared the pages without knowing which app had saved them. After our first count, we added a check. In eight of those 12 documents, the edit itself could have moved something, so we made the same edit in Word and compared again. A change that Word makes too doesn’t count against an app. We set that rule before we saw the new results. One AI model, Claude Opus 5.6, did this second comparison. It changed five results. One document now passes in all four apps, and another now fails in WordCraft.\n\nIn WordCraft itself, 5 of the 12 originals looked the way they do in Word. Of those five, four also came back right. For this check we used a WordCraft command that loads the Mac’s own fonts. You have to add it to the toolbar yourself. We haven’t checked how the originals look in LibreOffice Writer, ONLYOFFICE or GenOffice Docs, so this number doesn’t show whether WordCraft does better or worse than they do.\n\nIn an earlier check of editing and saving, we used ONLYOFFICE’s own window, a script that ran LibreOffice Writer without opening a window, and the command-line tools for WordCraft and GenOffice Docs. ONLYOFFICE sometimes dropped spaces from picture captions or lost the link between a hidden comment and the page. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs.\n\nLibreOffice Writer’s user feedback grade went from a C to a D after we read the reports again. We added three that were negative, removed one that was also negative and judged two others less favorably. The score fell from about 51 to about 46, and a C needs 50. The change comes from our count, not from a new version of Writer.",
   takeaway:
     "**For documents of your own, start with LibreOffice Writer.** For a familiar layout, try WordCraft and ONLYOFFICE side by side. **Stay with Word if other people edit your documents every day**, if you depend on macros, or if a page number in the wrong place has consequences.",
 };

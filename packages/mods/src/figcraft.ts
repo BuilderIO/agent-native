@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process";
 import {
   copyFileSync,
   mkdirSync,
@@ -170,21 +169,6 @@ export function figCraftLaunch(
   env: NodeJS.ProcessEnv,
   build: () => string,
 ) {
-  const rust = spawnSync("rustc", ["--version"], {
-    cwd,
-    env,
-    encoding: "utf8",
-    timeout: 10000,
-  });
-  const version = /^rustc (\d+)\.(\d+)\./.exec(rust.stdout);
-  check(
-    rust.status === 0 &&
-      version &&
-      (Number(version[1]) > 1 ||
-        (version[1] === "1" && Number(version[2]) >= 95)),
-    "FigCraft needs Rust 1.95 or later and Cargo. Install them from https://rustup.rs and retry.",
-    1,
-  );
   return withLease(common, () => {
     const config = privateDirectory(
       join(common, "agent-native/figcraft/config"),

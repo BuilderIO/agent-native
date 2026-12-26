@@ -51,7 +51,8 @@ const esES = {
         "Edita una tabla Markdown y un bloque de código mientras revisas la vista previa.",
       "google-chrome":
         "Prueba el inicio de sesión y el pago con el bloqueo de rastreadores activo.",
-      onenote: "Los cambios en NoteCraft se pierden al cerrar la pestaña.",
+      onenote:
+        "NoteCraft guarda tus notas dentro de la aplicación, en tu ordenador.",
       "google-sheets":
         "Prueba fórmulas y filtros. Esta versión de Univer no importa ni exporta archivos de Excel.",
       "vs-code":
@@ -161,6 +162,12 @@ const esES = {
     cliSetup: "Ver la guía de la habilidad y la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades del agente",
+    macApp: "App para Mac.",
+    ownBuild: "Nuestra propia compilación con mods.",
+    ownBuildPointer:
+      "Nuestra propia compilación con mods. El puntero del clip se dibujó después y sigue el movimiento del ratón real.",
+    testServer:
+      "El servidor completo de Immich, configurado por nosotros para hacer pruebas. Algunas fechas son inventadas.",
     fullComparison: "Leer la comparación completa",
     modsIntro:
       "Los mods te permiten añadir funciones o cambiar el aspecto y el funcionamiento de la app.",
@@ -197,6 +204,14 @@ const esES = {
           "Abre una cuenta, quita las búsquedas y los filtros y elige Find possible duplicates en el menú de la cuenta. Los pagos o ingresos con el mismo beneficiario, fecha e importe aparecen uno debajo del otro. Lee las notas antes de borrar nada, porque dos entradas idénticas pueden ser reales. Repite la comprobación después de un cambio.",
         alt: "Everyday Card filtrada para mostrar tres pares de pagos iguales a un cine, una gasolinera y una tienda de alimentación.",
       },
+      "mailcraft-split-inbox": {
+        task: "Lee primero los mensajes personales y deja los boletines para después",
+        workflow:
+          "Abre el menú By Date encima de tus mensajes y elige Split inbox. Cambia entre Direct y Lists en la parte superior de la bandeja de entrada. Lee primero los mensajes personales y después los boletines y avisos automáticos. Pulsa Esc para volver a verlo todo junto. Tus mensajes no se mueven de sitio.",
+        alt: "Bandeja de entrada de ejemplo de MailCraft en la pestaña Direct, con mensajes de compañeros y sin boletines.",
+        detailAlt:
+          "La misma bandeja en la pestaña Lists, con boletines y avisos automáticos.",
+      },
       "figcraft-swatch-pinning": {
         task: "Ten los colores de tu marca a un clic",
         workflow:
@@ -210,10 +225,10 @@ const esES = {
         alt: "Un póster de festival seleccionado, con filas de exportación PNG a 1x, 2x y 3x bajo un botón Presets cerrado.",
       },
       "code-server-modern-workbench": {
-        task: "Pregunta por un bucle sin salir de él",
+        task: "Pregunta por una función sin salir de ella",
         workflow:
-          "Resalta las líneas 22–28 de route.ts y pulsa Cmd+K, o Ctrl+K en Windows y Linux. Escribe tu pregunta, comprueba la etiqueta @route.ts:22-28 y pulsa Return. El panel Agents se abre con tu pregunta ya escrita, lista para que la envíes. Esc cierra el cuadro.",
-        alt: "Un cuadro de preguntas sobre un bucle resaltado, con la etiqueta @route.ts:22-28, que pide protegerse contra segmentos de longitud cero.",
+          "Resalta las líneas 24–27 de welcome.ts y pulsa Cmd+K, o Ctrl+K en Windows y Linux. Escribe tu pregunta, comprueba la etiqueta @welcome.ts:24-27 y pulsa Return. El panel Agents se abre con tu pregunta ya escrita, lista para que la envíes. Esc cierra el cuadro.",
+        alt: "Un cuadro de preguntas sobre una función resaltada, con la etiqueta @welcome.ts:24-27.",
       },
       "excalidraw-select-branch": {
         task: "Cambia el color de una parada en el diagrama de un viaje por carretera",
@@ -239,6 +254,22 @@ const esES = {
           "En el panel Edit, haz clic en Crop. Arrastra las esquinas y los bordes del marco para ajustarlo a la arista, o arrastra por dentro para moverlo. Si arrastras por fuera, dibujas un marco nuevo. Fíjate en el tamaño que aparece debajo, como 640 × 440 px. Haz clic en Apply para recortar los dos lados o pulsa Escape para dejar la foto como estaba. Para recuperar la foto entera, vuelve a hacer clic en Crop y después en Reset y Apply.",
         alt: "La foto de una montaña en Squoosh, recortada a una parte de su arista, con 640 × 440 junto a Crop en el panel Edit.",
       },
+      "photocraft-keep-the-warp": {
+        task: "Sustituir una imagen deformada conservando su curva",
+        workflow:
+          "Abre el PSD, selecciona el objeto inteligente deformado y elige Sustituir contenido. Elige la nueva imagen y sigue la misma curva. Deshacer devuelve la imagen anterior y Rehacer la nueva. Guarda el PSD y ábrelo de nuevo: la curva sigue ahí. La onda de este ejemplo usa una malla de deformación de 4×2.",
+        alt: "Sheet — En PhotoCraft, una nebulosa verde y dorada sigue la misma onda tras Sustituir contenido en un objeto inteligente deformado.",
+        beforeAlt:
+          "Sin el mod, la nueva nebulosa de la capa Sheet queda plana.",
+      },
+      "photocraft-smooth-brush": {
+        task: "Dibuja curvas rápidas con menos esquinas visibles",
+        workflow:
+          "Elige un pincel duro pequeño y ajusta el Suavizado al 10 %. Dibuja un bucle rápido en la foto: la curva queda más redondeada y se ven menos ángulos. Dibuja una esquina pronunciada o una línea con Mayús+clic para comprobar las partes rectas: los segmentos rectos se mantienen rectos, y una esquina pronunciada puede ser ligeramente más redondeada que sin el mod. Luego deshaz el trazo. La curva también se aplica cuando el Suavizado está al 0 %. Las líneas de lápiz no se curvan. Si desactivas el espaciado o activas la acumulación, PhotoCraft conserva sus trazos habituales.",
+        alt: "En PhotoCraft, un floreo cursivo negro dibujado rápidamente con un pincel pequeño sobre el cielo de la foto del faro de Montara. Con Smooth brush la curva queda más redondeada.",
+        beforeAlt:
+          "En PhotoCraft sin Smooth brush, el mismo floreo negro muestra esquinas donde se unen las posiciones del ratón.",
+      },
       "photocraft-check-fringes": {
         task: "Encuentra halos alrededor de un recorte",
         workflow:
@@ -248,8 +279,8 @@ const esES = {
       "lightcraft-focus-peaking": {
         task: "Comprueba qué detalles han salido nítidos",
         workflow:
-          "Abre una foto en Loupe y elige View → Loupe Overlay → Focus Peaking. En este paisaje de los Teton, el color ámbar recorre las cumbres, los bordes de las nubes y la orilla del río. Pulsa Z para ampliar y vuelve a pulsarla para alejar. Las marcas siguen el desplazamiento y el zoom. Pulsa Esc para desactivarlas. La foto y sus ediciones no cambian.",
-        alt: "Una foto en blanco y negro de la cordillera Teton bajo nubes densas, con finas marcas de color ámbar en las cumbres, las crestas, los bordes de las nubes y el río.",
+          "Abre una foto en Loupe y elige View → Loupe Overlay → Focus Peaking. Las marcas de color ámbar recorren los bordes más nítidos de los árboles y los reflejos del agua, mientras que las zonas más suaves quedan sin marcar. Pulsa Esc para desactivarlas. La foto y sus ediciones no cambian.",
+        alt: "Una foto de paisaje en LightCraft con árboles de hoja perenne reflejados en un lago y marcas de enfoque de color ámbar en los bordes de los árboles y en los reflejos del agua.",
       },
       "lightcraft-blink-compare": {
         task: "Alterna entre dos versiones de la foto de una montaña",
@@ -366,12 +397,12 @@ const esES = {
         alt: "El mismo marco inclinado en 3D con espacio entre las capas.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Comprueba si los colores del gráfico se distinguen",
+        task: "Comprobar si una página tiene colores que se confunden",
         workflow:
-          "Abre View → Color vision y elige Deuteranopia. Compara los cuatro paneles. Si se parecen demasiado, añade un patrón o una etiqueta directa. Vuelve a Normal para comprobar la paleta original.",
-        alt: "Un gráfico de ingresos diarios con la vista previa Deuteranopia, donde las barras verdes se ven grises.",
+          "Abre View → Color vision y elige Deuteranopia. Compara el botón y las fotos con el original. Si algo solo destaca por su color, añade una etiqueta o un icono. Vuelve a Normal para revisar la paleta original.",
+        alt: "Una página de viajes en la vista previa de Deuteranopia, con el botón rojo y las flores rojas en tono oliva.",
         beforeAlt:
-          "El gráfico original de ingresos diarios en modo Normal, con barras grises antes y verdes después.",
+          "La misma página de viajes en modo Normal, con un botón rojo, un cielo rosado sobre el desierto y flores rojas y amarillas.",
         link: "Herramientas de visión del color usadas por diseñadores de Figma",
       },
       "figcraft-stress-test-text": {
@@ -422,12 +453,12 @@ const esES = {
         link: "Cómo los usuarios de Ableton cortan pausas de clips grabados",
       },
       "openpencil-merge-shades": {
-        task: "Unifica los colores de un conjunto de iconos",
+        task: "Unifica tonos casi iguales en las formas seleccionadas",
         workflow:
-          "Selecciona los marcos de los iconos y elige Edit → Merge shades. OpenPencil compara los rellenos y trazos sólidos visibles y usa el tono más frecuente de cada grupo. Comprueba los contornos sobre los fondos. Si una diferencia sutil era intencional, deshaz la fusión en un paso.",
+          "Selecciona las formas y elige Edit → Merge shades. OpenPencil compara los rellenos y trazos sólidos visibles y usa el tono más frecuente de cada grupo. Si una diferencia sutil era intencional, deshaz la fusión en un paso.",
         alt: "Los seis fondos de iconos seleccionados en OpenPencil ahora tienen el mismo relleno gris (#404040).",
         detailAlt:
-          "Seis iconos de navegación seleccionados con fondos gris carbón iguales y trazos blancos.",
+          "Tres muestras Harbor blue seleccionadas en OpenPencil, unificadas en un solo relleno 2563EB.",
         link: "Un debate de Figma sobre limpiar colores similares",
       },
       "openpencil-remap-fonts": {
@@ -456,6 +487,36 @@ const esES = {
           "Pulsa Comando-I para abrir el chat. Selecciona código y pulsa Comando-L para adjuntarlo. Pulsa Comando-E para cambiar entre el editor y la ventana Agents. El proyecto que se muestra es inventado.",
         alt: "El editor con un diseño oscuro y compacto y un proyecto inventado llamado tide-clock. Los archivos están a la izquierda, tide.ts en el centro y un chat vacío a la derecha.",
       },
+      "vscode-code-move": {
+        intro:
+          "El código que pasa a otro archivo parece una gran eliminación y una gran adición. Míralo deslizarse a su nuevo sitio y luego lee lo que queda.",
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos.",
+        task: "Revisar código que pasó a otro archivo",
+        workflow:
+          "Abre un diff con varios archivos y pulsa Opción-F7. Las líneas movidas se pliegan en una fila en ambos archivos. Haz clic en el nombre de un archivo para ir al otro extremo. Las líneas que además se editaron siguen a la vista.",
+        alt: "Una comparación en VS Code en la que una clase pasó a su propio archivo. El bloque se desliza del archivo antiguo al nuevo y se pliega en una fila que indica de dónde viene. Después vuelven las líneas.",
+      },
+      "vscode-pr-map": {
+        intro:
+          "Abre una pull request y mira cada archivo modificado como un recuadro, agrupado por carpeta. Cuanto mayor es el cambio, mayor es el recuadro.",
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, y Git. Las pull requests privadas no se abren desde su dirección. En ese caso, compara las ramas en tu Mac.",
+        task: "Orientarte en una pull request grande",
+        workflow:
+          "Elige Pull Request Map: Open Comparison en la paleta de comandos y pega la dirección de una pull request pública. Pulsa Control-Comando-M para ver el mapa. Haz clic en un recuadro para abrir su diff y pulsa Opción-Comando-R para marcar el archivo como revisado.",
+        alt: "Un mapa de los 192 archivos modificados en una pull request de VS Code, agrupados por carpeta. Está elegido el nombre throwIfCanceled y los archivos que lo usan siguen iluminados. Uno de ellos se abre como diff y después vuelve el mapa.",
+      },
+      "vscode-peel-stack": {
+        intro:
+          "Mira una pila de pull requests como un solo diff y después lo que cambió cada una por separado.",
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, y Git. Las pull requests privadas no se abren desde su dirección. En ese caso, compara las ramas en tu Mac.",
+        task: "Revisar pull requests que dependen unas de otras",
+        workflow:
+          "Elige Git: Peel the Stack en la paleta de comandos y pega la dirección de una pull request pública de la pila. Pulsa Intro para ver el diff combinado. Tira de un número hacia la derecha y arrastra hacia abajo para recorrer las pull requests una a una.",
+        alt: "Una lista de 21 pull requests de PyTorch se pliega en un solo diff combinado. El puntero saca el primer número y baja, y el diff muestra una pull request cada vez. Después vuelve a abrirse la lista.",
+      },
       "vscode-canvas": {
         requires:
           "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos.",
@@ -465,10 +526,10 @@ const esES = {
         alt: "En VS Code, tres carteles de faros y tres archivos de código comparten un lienzo. Unas líneas unen index.html con los dos archivos que carga. La vista se acerca al cartel de Heceta Head y vuelve a alejarse.",
       },
       "openpencil-spacing-guides": {
-        task: "Comprueba el espaciado entre planes de precios",
+        task: "Mide los espacios entre las formas de una fila",
         workflow:
-          "Selecciona juntas las tarjetas de precios y elige View → Compare gaps o pulsa Alt+Shift+R. Lee las distancias en píxeles entre tarjetas adyacentes. Si la mayoría coincide, la excepción destaca. Compara los espacios a ambos lados del plan destacado antes de moverlo.",
-        alt: "Una fila de cuatro tarjetas de precios seleccionadas juntas con el plan Pro destacado.",
+          "Selecciona juntas las formas y elige View → Compare gaps o pulsa Alt+Shift+R. Lee las distancias en píxeles entre formas contiguas. Los espacios iguales llevan etiquetas grises y el que es distinto, una roja. Comprueba qué forma está fuera de lugar antes de moverla.",
+        alt: "Cuatro cuadrados de colores seleccionados en fila, con etiquetas grises en dos espacios de 24 píxeles y una roja en uno de 40 píxeles.",
       },
       "openpencil-stress-test-text": {
         task: "Encuentra texto que desborda un diseño traducido",
@@ -516,7 +577,7 @@ const esES = {
         task: "Unificar colores de relleno casi idénticos en un SVG",
         workflow:
           "Elige Merge shades en el menú de SVG-Edit. Revisa la vista previa y desmarca los rellenos sólidos que quieras mantener separados. Pulsa Merge para aplicar los grupos marcados o Esc para cancelar. Con Deshacer recuperas todos los tonos en un paso.",
-        alt: "El cuadro Merge shades de SVG-Edit agrupa los colores similares de un cartel de May Milton.",
+        alt: "El cuadro Merge shades de SVG-Edit agrupa cinco formas de tres azules parecidos.",
       },
       "squoosh-limit-size": {
         task: "Comprime un JPEG para ajustarlo a un límite de 50 KB",
@@ -558,10 +619,10 @@ const esES = {
       "univer-unpivot-columns": {
         task: "Traslada columnas mensuales a filas",
         workflow:
-          "Selecciona la tabla de ventas y elige Unpivot columns en el menú contextual. Mantén Customer y Region como identificadores. Nombra las dos columnas nuevas Date y Sales y comprueba la vista previa antes de crear la hoja. Cada mes tiene ahora su propia fila con el cliente aún adjunto.",
-        alt: "En la nueva hoja de ventas, cada cliente tiene una fila por mes.",
+          "Selecciona la tabla y elige Unpivot columns en el menú contextual. Mantén Item como identificador, comprueba la vista previa en directo y haz clic en Create sheet. Cada mes tiene ahora su propia fila con Item, Date y Value en una hoja nueva, y la original no cambia.",
+        alt: "En la hoja nueva, cada artículo tiene una fila por mes con las columnas Item, Date y Value.",
         beforeAlt:
-          "Columnas mensuales de ventas junto a una vista previa de los campos Customer, Region, Date y Sales.",
+          "Columnas mensuales junto al panel Unpivot columns con su vista previa.",
         link: "Un debate de Excel sobre convertir informes mensuales en filas",
       },
       "zed-compare-syntax": {
@@ -601,16 +662,16 @@ const esES = {
       "code-server-vertical-tabs": {
         task: "Encuentra un editor abierto en una lista vertical de pestañas",
         workflow:
-          "Abre la vista Tabs en la barra lateral y escribe parte de un nombre de archivo en Filter open tabs. Los resultados permanecen agrupados por editor, así que dos archivos llamados index.ts se distinguen por el grupo al que pertenecen. Selecciona la entrada para volver al archivo.",
-        alt: "Una lista vertical de archivos de TypeScript abiertos dividida en dos grupos de editor junto al archivo activo.",
+          "Abre la vista Tabs en la barra lateral y escribe parte de un nombre de archivo, como .test, en Filter open tabs. En la lista solo quedan los archivos que coinciden, como cart.test.ts y tax.test.ts. Selecciona una entrada para ir a ese archivo.",
+        alt: "Una lista vertical de archivos de TypeScript abiertos, filtrada a cart.test.ts y tax.test.ts, junto al archivo activo.",
         detailAlt:
           "La barra lateral «Tabs» agrupa seis archivos por panel del editor. Los archivos orbit.ts y planets.ts están abiertos uno junto al otro.",
       },
       "excalidraw-export-grid": {
         task: "Exportar un dibujo con la cuadrícula",
         workflow:
-          "Abre Export image y activa Include grid. Comprueba el plano en la vista previa y guárdalo como PNG o SVG. También puedes copiar el PNG directamente en un documento. El fondo y el modo oscuro se ajustan por separado.",
-        alt: "Vista previa de un plano con la cuadrícula activada.",
+          "Abre Export image y activa Include grid. Comprueba tus formas con las líneas de la cuadrícula en la vista previa y guarda el dibujo como PNG o SVG. También puedes copiar el PNG directamente en un documento. El fondo y el modo oscuro se ajustan por separado.",
+        alt: "Un rectángulo redondeado y una elipse en la vista previa de exportación de Excalidraw con la cuadrícula activada.",
         link: "Por qué los usuarios de Excalidraw piden exportar la cuadrícula",
       },
     },
@@ -626,10 +687,10 @@ const esES = {
       },
       pireel: {
         overview:
-          "Recorta y organiza clips en una línea de tiempo, da formato a los subtítulos y exporta un MP4. Esta versión no incluye IA alojada ni transcripción.",
+          "Recorta y organiza clips en una línea de tiempo, añade subtítulos a mano al primer clip de vídeo y exporta un MP4. Esta versión no incluye IA alojada ni transcripción automática.",
         features: {
           "0": "Importar clips de vídeo",
-          "1": "Dar formato a los subtítulos",
+          "1": "Editar el texto de los subtítulos",
           "2": "Exportar un MP4",
         },
       },
@@ -641,6 +702,10 @@ const esES = {
           "1": "Cambiar la distribución",
           "2": "Revisar el esquema",
         },
+      },
+      lightcraft: {
+        overview:
+          "LightCraft es una alternativa gratuita y de código abierto a Lightroom para ordenar una sesión y editar fotos sin modificar los originales. Amplía dos tomas a la vez o alterna entre ellas con el mod opcional Comparación parpadeante para ver cuál es más nítida. Puedes guardar tus elegidas en una hoja de contactos en PDF con los nombres de archivo, lista para imprimir.\n\nPara archivos RAW o un catálogo de Lightroom Classic, usa la versión independiente de LightCraft. Las colecciones inteligentes pasan a ser álbumes normales que ya no se actualizan solos. Pusimos la descarga en pausa porque la edición web se cerró repetidamente al exportar archivos RAW grandes.",
       },
     },
     modNames: {
@@ -673,12 +738,15 @@ const esES = {
       "jspaint-mirror-brush": "Pincel espejo",
       "jspaint-tile-preview": "Vista en mosaico",
       "deckcraft-estimate-pacing": "Estimar duración",
+      "vscode-code-move": "Ver el código en movimiento",
       "vscode-canvas": "Lienzo",
       "deckcraft-flag-overflow": "Marcar desbordes",
       "wordcraft-find-repeats": "Buscar repeticiones",
       "wordcraft-check-acronyms": "Revisar siglas",
       "vscode-live-component": "Componente en vivo",
       "vscode-agent-workbench": "Espacio de trabajo de agentes",
+      "vscode-pr-map": "Mapa de pull requests",
+      "vscode-peel-stack": "Desplegar la pila",
       "designcraft-size-cover": "Calcular cubierta",
       "designcraft-weigh-copies": "Pesar ejemplares",
       "cadcraft-total-paths": "Sumar trazados",
@@ -706,7 +774,9 @@ const esES = {
       "solidcraft-compare-blanks": "Comparar bloques",
       "texturecraft-check-seams": "Revisar costuras",
       "texturecraft-budget-maps": "Presupuesto de mapas",
+      "photocraft-keep-the-warp": "Mantener la curvatura",
       "photocraft-check-fringes": "Revisar halos",
+      "photocraft-smooth-brush": "Pincel suave",
       "posthog-rotate-dashboards": "Alternar paneles",
       "opendesign-comments": "Comentarios de diseño",
       "opendesign-check-tap-targets": "Revisar áreas táctiles",
@@ -734,9 +804,9 @@ const esES = {
       "drawdb-find-unindexed-keys":
         "Encuentra claves externas sin un índice que coincida.",
       "actual-budget-check-balances":
-        "Compara los saldos de un archivo de YNAB con sus movimientos antes de importarlo.",
+        "Compara los saldos de las cuentas con los movimientos en una exportación JSON completa de YNAB antes de importarla.",
       "actual-budget-find-repeats":
-        "Muestra movimientos con la misma cuenta, beneficiario, fecha e importe.",
+        "Detecta posibles pagos e ingresos repetidos por cuenta, beneficiario, fecha e importe.",
       "stackedit-paste-table":
         "Pega un rango de celdas en el editor para crear una tabla Markdown.",
       "stackedit-check-anchors":
@@ -744,7 +814,7 @@ const esES = {
       "mermaid-rename-node":
         "Revisa todas las líneas afectadas antes de cambiar el ID de un nodo.",
       "mermaid-number-edges":
-        "Consulta los números de linkStyle y salta de una arista a su código.",
+        "Haz clic en el número junto a una flecha de un diagrama de flujo para ir a su línea de código.",
       "plannotator-check-overlaps":
         "Salta entre ediciones que afectan a las mismas palabras antes de enviar tus comentarios.",
       "plannotator-check-anchors":
@@ -754,23 +824,23 @@ const esES = {
       "open-webui-collect-code":
         "Descarga en orden todos los bloques de código de una respuesta en un archivo Markdown.",
       "svgedit-select-matching-paint":
-        "Selecciona formas visibles desbloqueadas con el mismo relleno sólido o trazo sin tocar degradados ni estilos heredados.",
+        "Selecciona formas visibles y desbloqueadas con el mismo color de relleno o de contorno.",
       "svgedit-merge-shades":
         "Revisa los colores de relleno similares, elige qué tonos combinar y deshaz todos los cambios de una vez.",
       "graphviz-trace-branch":
         "Haz clic derecho en cualquier nodo renderizado para atenuar los nodos inalcanzables sin reescribir tu fuente DOT. Pulsa Escape para limpiar.",
       "graphviz-shortest-route":
-        "Haz clic derecho en un nodo inicial y elige un destino para resaltar la ruta con menos aristas dirigidas entre ellos. Pulsa Escape para limpiar.",
+        "Haz clic derecho en un nodo inicial, elige un destino y verás resaltada la ruta con menos conexiones.",
       "jsoncrack-create-patch":
-        "Abre Tools para generar y exportar una lista de ediciones JSON Patch RFC 6902 frente al JSON pegado.",
+        "Compara dos versiones de tu JSON y copia o descarga los cambios como un parche.",
       "jsoncrack-find-outliers":
         "Haz clic derecho en un arreglo para saltar a objetos con claves faltantes o tipos de valor inconsistentes. Pulsa Escape para limpiar.",
       "dbeaver-compare-results":
-        "Encuentra celdas añadidas, eliminadas y modificadas en dos resultados SQL abiertos.",
+        "Empareja dos resultados SQL por una columna única para encontrar celdas añadidas, eliminadas y modificadas.",
       "figcraft-check-tap-zones":
-        "Audita tamaños de objetivos táctiles y solapamientos en Dev Mode.",
+        "Encuentra zonas táctiles pequeñas y mira cuáles se solaparían al ampliarlas.",
       "openpencil-preview-breakpoints":
-        "Compara el mismo pago en móvil, tableta y escritorio antes de que un botón quede fuera de la pantalla.",
+        "Compara un marco con diseño automático en anchos de móvil, tableta y escritorio, lado a lado.",
       "openslide-speaker-teleprompter":
         "Lee las notas del orador con desplazamiento automático sin perder de vista la siguiente diapositiva ni el tiempo transcurrido.",
       "hyperframes-zoom-clicks":
@@ -784,7 +854,9 @@ const esES = {
       "jspaint-tile-preview":
         "Previsualiza patrones continuos en una cuadrícula 3x3 en vivo mientras pintas el mosaico central.",
       "deckcraft-estimate-pacing":
-        "Detecta las diapositivas cuyas notas del orador tardan más en leerse que el tiempo asignado.",
+        "Encuentra diapositivas cuyas notas tardan más en leerse en voz alta que el tiempo que tienen asignado.",
+      "vscode-code-move":
+        "Mira cómo el código movido viaja a su nuevo archivo y luego lee lo que queda.",
       "vscode-canvas":
         "Edita los archivos abiertos en tarjetas conectadas por sus importaciones.",
       "deckcraft-flag-overflow":
@@ -797,14 +869,18 @@ const esES = {
         "Arrastra un número en el código de React y observa cómo cambia el componente justo debajo.",
       "vscode-agent-workbench":
         "Ten el chat junto al código y cambia a la ventana independiente Agents con un diseño oscuro y compacto.",
+      "vscode-pr-map":
+        "Mira cada archivo de una pull request como un recuadro y amplía su diff.",
+      "vscode-peel-stack":
+        "Lee una pila de pull requests como un solo diff y luego saca una cualquiera.",
       "designcraft-size-cover":
         "Calcula el lomo, los pliegues y el tamaño total de la cubierta para un libro encuadernado con cola.",
       "designcraft-weigh-copies":
         "Estima el peso del papel de un ejemplar o de toda la tirada.",
       "cadcraft-total-paths":
-        "Suma las longitudes de los trazados por capa y copia los totales para presupuestar el corte.",
+        "Suma las longitudes de líneas, arcos, círculos y polilíneas ligeras por capa para presupuestar el corte. Los bloques se omiten.",
       "cadcraft-group-circles":
-        "Compara los diámetros de los círculos y copia las coordenadas de los centros por capa.",
+        "Compara los círculos sueltos por diámetro y copia las coordenadas de sus centros por capa.",
       "filmcraft-copy-chapters":
         "Previsualiza los marcadores de la línea de tiempo como capítulos de YouTube y copia las marcas de tiempo.",
       "filmcraft-zoom-clicks":
@@ -822,13 +898,13 @@ const esES = {
       "materialcraft-trace-impact":
         "Consulta la ruta más corta desde el nodo seleccionado hasta cada salida afectada.",
       "effectcraft-find-gaps":
-        "Ve a los fotogramas del área de trabajo sin capas visuales activas.",
+        "Encuentra huecos en el área de trabajo donde no hay ninguna capa visual activa.",
       "effectcraft-find-busy-frames":
-        "Ve a los tramos con más capas visibles y comprueba cuáles se superponen.",
+        "Salta a las partes del área de trabajo donde se superponen más capas visuales.",
       "notecraft-show-backlinks":
-        "Abre los párrafos de otras páginas de tus cuadernos que enlazan con la página actual.",
+        "Salta a los párrafos de otras páginas que enlazan con la página actual.",
       "notecraft-find-broken-links":
-        "Explora tus cuadernos desde la búsqueda y enumera destinos locales sin resolver sin crear páginas nuevas.",
+        "Encuentra enlaces a páginas que faltan en la parte del cuaderno en la que buscas.",
       "mailcraft-split-inbox":
         "Separa las listas de correo y avisos automáticos de las conversaciones directas en tu Bandeja de entrada.",
       "mailcraft-check-audience":
@@ -838,25 +914,29 @@ const esES = {
       "vectorcraft-compare-gaps":
         "Marca el único espacio irregular en una fila de formas seleccionadas directamente en el lienzo.",
       "vectorcraft-flag-fractional-edges":
-        "Enumera las formas cuyos bordes caen entre píxeles enteros a tu escala de exportación antes de exportar.",
+        "Encuentra formas cuyos bordes caen entre píxeles al tamaño de exportación elegido.",
       "lightcraft-focus-peaking":
         "Resalta los bordes nítidos para comprobar el enfoque.",
       "lightcraft-blink-compare":
         "Alterna entre dos tomas con exactamente el mismo desplazamiento y zoom para que destaquen los pequeños cambios de enfoque y exposición.",
       "solidcraft-check-bed-fit":
-        "Comprueba un sólido en las seis orientaciones de ejes frente al volumen de impresión y el margen lateral.",
+        "Comprueba si una pieza cabe en tu impresora 3D en seis orientaciones distintas.",
       "solidcraft-compare-blanks":
-        "Compara tocho rectangular y barra redonda con creces, volumen retirado y aprovechamiento por sólido.",
+        "Compara cuánto material quitarías de un bloque rectangular o de una barra redonda.",
       "texturecraft-check-seams":
-        "Compara los bordes opuestos de un canal compuesto con gradientes cercanos y marca las peores costuras.",
+        "Encuentra bordes que no encajan y podrían dejar costuras visibles al repetir una textura.",
       "texturecraft-budget-maps":
-        "Estima la memoria por conjunto y canal con niveles mip, comparando formatos a resolución completa y media.",
+        "Compara la memoria gráfica estimada que usan tus texturas a resolución completa y a la mitad.",
+      "photocraft-keep-the-warp":
+        "Mantén una deformación de 4 × 2, 2 × 4 o 4 × 4 al usar Replace Contents en un objeto inteligente.",
       "photocraft-check-fringes":
-        "Detecta halos claros y oscuros en Seleccionar y aplicar máscara.",
+        "Encuentra halos claros u oscuros alrededor de un recorte y salta a cada uno en Select and Mask.",
+      "photocraft-smooth-brush":
+        "Haz los trazos rápidos más redondeados y menos dentados.",
       "posthog-rotate-dashboards":
-        "Muestra por turnos los paneles de producto, ingresos y fiabilidad a pantalla completa en una sola pantalla para el equipo.",
+        "Elige qué paneles rotan en una pantalla compartida y cada cuánto cambian.",
       "opendesign-comments":
-        "Menciona a @Claude en un comentario de OpenDesign.",
+        "Menciona a @Claude en un comentario para recibir opiniones sin salir de tu diseño.",
       "opendesign-check-tap-targets":
         "Encuentra botones y enlaces pequeños al tamaño actual de la vista previa.",
       "presenton-comments": "Pide a @Claude que mejore una diapositiva.",
@@ -864,11 +944,11 @@ const esES = {
       "pireel-import-captions":
         "Importa un SRT como subtítulos editables en la línea de tiempo.",
       "pireel-correct-all":
-        "Corrige un nombre o una frase en los subtítulos sin alterar los tiempos.",
+        "Reemplaza el texto repetido dentro de cada subtítulo sin alterar los tiempos.",
       "musescore-find-parallels":
-        "Recorre quintas y octavas paralelas entre dos partes usando la selección nativa.",
+        "Encuentra quintas y octavas paralelas donde dos partes tocan notas sueltas que empiezan a la vez.",
       "musescore-check-page-turns":
-        "Salta a los saltos de página con muy poco silencio para pasar la hoja.",
+        "Encuentra los cambios de página en los que el músico no tiene tiempo suficiente para pasarla.",
       "audacity-detect-plosives":
         "Marca los pops y golpes de una grabación de voz para que puedas corregir cada uno.",
       "audacity-tame-sibilance":
@@ -877,7 +957,7 @@ const esES = {
       "excalidraw-code-window":
         "Resalta la sintaxis de fragmentos de código en un dibujo de Excalidraw.",
       "super-productivity-focus3":
-        "Fija tres prioridades para hoy. Las tareas urgentes siguen visibles al plegar el resto.",
+        "Marca tres tareas con una estrella en Today para plegar el resto y mantener visibles las urgentes.",
       "squoosh-batch-compression":
         "Compara los tamaños de los archivos y guarda los JPEG por separado o juntos en un archivo ZIP.",
       "opencode-review":
@@ -887,23 +967,23 @@ const esES = {
       "photocraft-history-wipe":
         "Arrastra el separador para comparar el lienzo con una versión fijada en el historial.",
       "pdfcraft-compare-ocr":
-        "Compara el texto incrustado con un nuevo escaneo y elige qué áreas sustituir.",
+        "Compara el texto de un PDF escaneado con una nueva pasada de OCR y aplica solo las correcciones que elijas.",
       "hyperframes-linked-narration":
         "Escucha una nueva toma y sustituye el subtítulo y el audio a la vez.",
       "appflowy-export-markdown":
-        "Exporta una página o un espacio de AppFlowy a Markdown con los encabezados, las listas de verificación, las tablas y el código intactos.",
+        "Exporta páginas o espacios a Markdown con encabezados, listas de tareas, tablas sencillas y código.",
       "excalidraw-paste-table":
         "Pega celdas copiadas de una hoja de cálculo y conviértelas de una vez en una tabla editable en la pizarra.",
       "univer-compare-sheets":
         "Consulta exactamente qué precios han cambiado entre dos versiones de un presupuesto.",
       "univer-formula-auditor":
-        "Sigue una fórmula paso a paso y resalta las celdas que usa y las que afecta.",
+        "Recorre una fórmula paso a paso y resalta sus entradas y las celdas que usan directamente su resultado.",
       "univer-match-names":
         "Empareja «Acme, Inc.» con «ACME Incorporated» en dos listas y deja las coincidencias ambiguas para que las revises.",
       "univer-split-rows":
         "Convierte una lista de invitados separada por comas en una fila por persona y copia los detalles del evento a cada fila.",
       "univer-unpivot-columns":
-        "Convierte doce columnas mensuales en una lista ordenada de fechas y ventas, con cada cliente todavía asociado a sus datos.",
+        "Convierte columnas mensuales en filas de fechas y ventas, y conserva el nombre de cada cliente.",
       "excalidraw-tidy-diagram":
         "Convierte un diagrama de flujo enredado en filas fáciles de leer sin desconectar sus flechas.",
       "excalidraw-slides":
@@ -911,9 +991,9 @@ const esES = {
       "appflowy-assistant":
         "Pregunta sobre el texto seleccionado en una página.",
       "excalidraw-agent-mentions":
-        "Etiqueta a @Claude o @ChatGPT en un diagrama.",
+        "Menciona a @Claude o @ChatGPT en un comentario del diagrama para preguntar qué pasos faltan.",
       "excalidraw-export-grid":
-        "Conserva el papel cuadriculado detrás de un plano al guardarlo como PNG.",
+        "Conserva la cuadrícula detrás de tu dibujo al exportarlo como PNG o SVG.",
       "excalidraw-highlight-words":
         "Marca solo la fecha límite en amarillo sin dividir un párrafo en cuadros separados.",
       "excalidraw-insert-equation":
@@ -925,13 +1005,13 @@ const esES = {
       "appflowy-agent-mentions":
         "Pregunta en un comentario a @Claude o @ChatGPT sobre una nota o el texto seleccionado.",
       "excalidraw-select-branch":
-        "Arrastra una rama de decisión entera de una sola vez sin alterar el resto del diagrama de flujo.",
+        "Arrastra en bloque una rama del diagrama de flujo sin mover las formas compartidas con otras ramas.",
       "gridcraft-compare-sheets":
         "Resalta los valores modificados, añadidos y eliminados entre dos hojas.",
       "gridcraft-unpivot-columns":
         "Convierte las columnas mensuales en filas en una hoja nueva y mantén la original intacta.",
       "hyperframes-copy-chapters":
-        "Pega una lista terminada de títulos de capítulos y marcas de tiempo directamente en la descripción de un vídeo.",
+        "Copia los títulos y las marcas de tiempo de los capítulos para la descripción de tu vídeo.",
       "memos-carry-unfinished":
         "Inicia un borrador vinculado solo con las tareas sin marcar de una nota.",
       "memos-split-headings":
@@ -939,9 +1019,9 @@ const esES = {
       "univer-highlight-duplicates":
         "Detecta valores o filas repetidos y copia datos limpios a una hoja nueva.",
       "univer-quick-pivot":
-        "Convierte una hoja de ventas en totales por región y mes con un clic.",
+        "Elige cómo agrupar las ventas por región y mes, y pon los totales en una hoja nueva.",
       "posthog-pin-baseline":
-        "Fija los números de un panel y consulta cuánto cambia cada uno tras una actualización.",
+        "Fija los valores de las tarjetas numéricas cargadas y mira qué cambia al actualizar el panel.",
       "univer-keep-latest":
         "Conserva la fila más reciente de cada ID y guarda las anteriores como referencia.",
       "design-check-tap-zones":
@@ -949,7 +1029,7 @@ const esES = {
       "design-stress-text":
         "Alarga las etiquetas un 35 % sin cambiar el diseño.",
       "figcraft-simulate-colorblindness":
-        "Compara cuatro modos de visión del color.",
+        "Mira cómo se ve tu diseño con cuatro tipos de daltonismo sin cambiar sus colores.",
       "openpencil-merge-shades":
         "Iguala rellenos y trazos similares en un conjunto de iconos usando el tono más común de cada grupo.",
       "openpencil-simulate-colorblindness":
@@ -966,7 +1046,8 @@ const esES = {
         "Encuentra los elementos que hacen que una página local se salga del borde de la ventana gráfica.",
       "figcraft-compare-gaps":
         "Detecta el único espacio irregular en una fila de tarjetas.",
-      "figcraft-export-presets": "Tres tamaños PNG en un paso",
+      "figcraft-export-presets":
+        "Añade a la vez exportaciones PNG de 1x, 2x y 3x a una capa o un marco.",
       "figcraft-merge-shades":
         "Convierte seis grises casi idénticos en un solo relleno uniforme en toda la selección.",
       "figcraft-stress-test-text":
@@ -976,9 +1057,9 @@ const esES = {
       "openpencil-agent-mentions":
         "Etiqueta a @Claude o @ChatGPT en un comentario de diseño para que edite el texto o la maquetación.",
       "openpencil-remap-fonts":
-        "Cambia la tipografía de una página y sustituye la Semibold que falta por Medium de una sola vez.",
+        "Cambia de tipografía y elige sustitutos para los grosores que faltan.",
       "openpencil-spacing-guides":
-        "Mide el espacio entre tarjetas de precios en píxeles antes de mover nada.",
+        "Mide el espacio entre formas en píxeles antes de mover nada.",
       "openpencil-stress-test-text":
         "Previsualiza etiquetas más largas y con acentos en una copia de tu marco para detectar texto cortado antes de traducir.",
       "openslide-agent-mentions":
@@ -988,19 +1069,19 @@ const esES = {
       "openslide-skip-slides":
         "Presenta la versión corta de una charla sin borrar las diapositivas técnicas de tu presentación.",
       "openslide-speaker-notes":
-        "Antes de presentar, mira qué diapositivas se alargan demasiado.",
+        "Fija un límite de tiempo para cada diapositiva y mira cuáles se alargan al ensayar.",
       "pdfcraft-agent-mentions":
         "Pregunta en un comentario del PDF a @Claude o @ChatGPT sobre una cláusula.",
       "storybook-story-jump":
-        "Salta directamente desde la barra superior a cualquier historia de tu índice local de Storybook.",
+        "Elige cualquier historia en la barra superior para abrirla en tu Storybook local.",
       "storybook-viewport-bar":
-        "Comprueba si una historia se sale del ancho seleccionado.",
+        "Comprueba si una historia cabe en móvil, tableta y pantalla a todo el ancho.",
       "comfyui-compare-workflows":
         "Abre Workflow para comparar semillas, pasos, samplers y conexiones con otro archivo JSON.",
       "comfyui-trace-inputs":
         "Haz clic derecho en un nodo para seleccionar todo lo que lo alimenta. Pulsa Esc para quitar la selección.",
       "openpencil-export-sets":
-        "Añade con un clic PNG a 1x, 2x y 3x, además de SVG. Expórtalos juntos en un ZIP.",
+        "Exporta cada capa seleccionada como SVG y en tres tamaños PNG en un solo ZIP.",
       "clips-copy-chapters":
         "Previsualiza y copia los capítulos editados como marcas de tiempo de YouTube.",
       "clips-loop-selection":
@@ -1008,12 +1089,13 @@ const esES = {
       "opendaw-strip-silence":
         "Elimina los silencios entre tomas de voz y mantén cada frase a tempo.",
       "photocraft-separate-texture":
-        "Retoca la textura y el tono de la piel por separado.",
+        "Divide una capa de foto en textura y tono para retocar cada una por separado.",
       "super-productivity-freshstart":
-        "Mueve a la vez los planes que no cumpliste sin cambiar las fechas límite.",
-      "photocraft-darkroom": "Edita de borde a borde en PhotoCraft.",
+        "Reprograma juntas las tareas atrasadas sin mover sus fechas límite.",
+      "photocraft-darkroom":
+        "Da más espacio a tu foto con un espacio de trabajo oscuro y paneles flotantes.",
       "photocraft-agent-mentions":
-        "Etiqueta a Claude o Codex en un comentario de foto.",
+        "Pregunta a @Claude o @Codex sobre una capa y recibe la respuesta en su hilo de comentarios.",
       "brave-ask-my-tabs":
         "Reúne en una sola pregunta las pestañas que elijas y revisa las fuentes y la redacción antes de compartirla.",
       "compositor-compare-edits":
@@ -1023,19 +1105,19 @@ const esES = {
       "helio-custom-scale":
         "Añade una escala de blues que puedes editar. Úsala si aún no has añadido escalas personalizadas.",
       "opendaw-select-alternates":
-        "Selecciona de una vez uno de cada dos golpes de charles y suaviza juntos los contratiempos.",
+        "Selecciona una de cada dos, tres o cuatro notas para editarlas juntas.",
       "squoosh-choose-background":
         "Coloca un logotipo transparente sobre el color exacto de la marca antes de exportar un JPEG.",
       "squoosh-crop-freely":
         "Dibuja un recorte alrededor de la parte que quieres conservar y compara ambos codificadores con esa misma imagen.",
       "squoosh-limit-size":
-        "Ajusta un JPEG a un límite de tamaño, como 50 KB, sin ir probando con el control deslizante de calidad.",
+        "Ajusta automáticamente la calidad de JPEG, WebP o AVIF para no superar un tamaño de archivo.",
       "squoosh-presets":
         "Elige una receta para imágenes web, avatares o publicaciones en redes sociales y ajusta después la calidad.",
       "zen-agent-split-view":
-        "Coloca Zen junto a tu ventana completa de chat de Agent-Native.",
+        "Abre Agent-Native junto a la página actual en la barra lateral de Zen.",
       "zen-ask-my-tabs":
-        "Elige páginas y edita exactamente lo que llega a tu asistente.",
+        "Elige las pestañas sobre las que quieres preguntar y revisa lo que compartirás con tu asistente.",
       "zen-link-scrolling":
         "Desplázate a la vez por dos versiones de un documento en la vista dividida.",
       "zen-snooze-tabs":
@@ -1055,7 +1137,7 @@ const esES = {
       "syncthing-test-ignores":
         "Pega rutas relativas en Ignore Patterns para ver la primera regla coincidente antes de guardar.",
       "immich-compare-details":
-        "Haz zoom en la misma cara en dos fotos a la vez y elige la mejor expresión.",
+        "Amplía y desplaza dos fotos a la vez para comparar el mismo punto lado a lado.",
       "immich-rank-sharpness":
         "Mira cuál de varias fotos casi idénticas tiene el detalle más nítido antes de decidir qué conservas.",
       "dbeaver-copy-mermaid":
@@ -1070,10 +1152,13 @@ const esES = {
         "Busca archivos abiertos por grupo de editor en una barra lateral vertical.",
       "mail-priority-inbox": "Muestra primero las conversaciones importantes.",
       "calendar-conflict-preview":
-        "Revisa los solapamientos y prueba otra hora.",
-      "mail-split-pane": "Lee el correo junto a tu bandeja de entrada.",
-      inbox: "Encuentra chats que necesitan una respuesta.",
-      "calendar-focus-blocks": "Bloquea tiempo de concentración",
+        "Mira qué eventos se solapan y prueba hasta dos horarios alternativos antes de guardar.",
+      "mail-split-pane":
+        "Mantén la bandeja de entrada a la izquierda y lee la conversación seleccionada a la derecha.",
+      inbox:
+        "Mira qué chats esperan una respuesta, la revisión de un plan o una aprobación.",
+      "calendar-focus-blocks":
+        "Elige cuánto tiempo necesitas para concentrarte y encuentra huecos libres en tu calendario.",
       "mail-compose-dock":
         "Escribe un borrador mientras revisas tu bandeja de entrada.",
       "mail-unanswered-questions":
@@ -1086,7 +1171,7 @@ const esES = {
       "codeedit-review-changes":
         "Recorre los cambios de código desde la barra de menús y marca lo que ya has revisado.",
       "ghostty-assistant-handoff":
-        "Captura con Cmd+Shift+A el historial de desplazamiento de la terminal o la salida en pantalla para un asistente.",
+        "Pulsa Cmd+Shift+A para copiar la ruta de un archivo con el historial del terminal o Cmd+Option+A para incluir solo la pantalla actual.",
       "ghostty-fix-this-error":
         "Selecciona un error y pulsa ⇧⌘I para preguntar a Agent-Native cómo solucionarlo.",
       "ghostty-natural-language-terminal":
@@ -1094,9 +1179,9 @@ const esES = {
       "lapce-review-changes":
         "Recorre los cambios de código desde la barra de menús y marca lo que ya has revisado.",
       "openclaw-prompt-preflight":
-        "Detecta una acción arriesgada en tu prompt antes de que se ejecute.",
+        "Revisa los avisos sobre comandos arriesgados en tu prompt antes de enviarlo.",
       "openclaw-session-brief-export":
-        "Lleva un resumen claro de esta sesión a otro espacio de trabajo.",
+        "Copia fragmentos de tu primera petición y de los últimos mensajes en una nota de traspaso editable.",
       "opencode-diff-bookmarks":
         "Fija fragmentos de diff para volver a ellos y lleva la cuenta de los archivos revisados en todo tu espacio de trabajo.",
       "zed-agent-tasks":
@@ -1128,8 +1213,11 @@ const esES = {
       },
     },
     freeAlternative: "Alternativa gratuita y de código abierto a {{product}}",
+    terminalInstall: "Instalar desde el terminal",
     getPaused:
       "La descarga está en pausa mientras corregimos un fallo con las fotos RAW.",
+    getPausedSaving:
+      "La descarga está en pausa mientras corregimos el guardado en la app para Mac.",
     excalidrawIntro:
       "Dibuja un diagrama de flujo en una pizarra compartida. Añade Tidy diagram para alinear las formas conectadas o pega celdas de una hoja de cálculo como tabla editable.",
     otherAlternatives: "Otras alternativas a {{product}}",
@@ -1140,7 +1228,7 @@ const esES = {
     photocraftIntro:
       "Edita fotos con capas y máscaras. Añade a PhotoCraft en Agent-Native un separador que puedes arrastrar para comparar tus cambios con una versión anterior.",
     modDetail: {
-      about: "Más sobre {{app}}",
+      about: "Sobre {{app}}",
       more: "Más mods para {{app}}",
       alternativeInfo:
         "{{app}} es una alternativa de código abierto a {{product}}. Descárgala gratis y personalízala con Agent-Native.",
@@ -1186,7 +1274,7 @@ const esES = {
     utilities: "Navegadores y utilidades",
     develop: "Desarrollo",
     modsShelf: "Mods gratis",
-    title: "Personaliza apps de código abierto con tu agente de IA.",
+    title: "Apps que se adaptan a cada persona.",
     tagline:
       "Apps gratuitas de código abierto que puedes hacer tuyas. Dile a tu agente de IA qué cambiar o instala mods de la comunidad. Funciona con tu plan de Claude o ChatGPT.",
     demo: "Instala dos mods en FigCraft y pide a Claude una herramienta para editar solo el texto.",
@@ -1196,6 +1284,7 @@ const esES = {
       "Con el framework de Agent-Native, personas y agentes usan las mismas herramientas y datos para personalizar la aplicación juntos.",
     download: "Descargar para macOS",
     apps: "Aplicaciones",
+    reviews: "Análisis",
     intro:
       "Explora apps gratuitas y de código abierto en las que puedes personalizar cualquier parte.",
     search: "Buscar aplicaciones",
@@ -1270,7 +1359,7 @@ const esES = {
       materialcraft: "Crea materiales procedurales en 3D.",
       solidcraft: "Modela piezas 3D paramétricas.",
       notecraft:
-        "Escribe y dibuja notas. Los cambios se pierden al cerrar la pestaña.",
+        "Escribe y dibuja notas. Tus páginas se quedan en la aplicación.",
       mailcraft:
         "Explora correo, calendarios y contactos de muestra sin conexión.",
       artcraft: "Crea imágenes y vídeos con IA.",
@@ -1289,7 +1378,8 @@ const esES = {
       stackedit: "Escribe Markdown con vista previa en vivo.",
       svgedit: "Dibuja iconos y edita SVG.",
       jspaint: "Pinta con pinceles de píxeles clásicos.",
-      graphviz: "Renderiza grafos DOT y exporta diagramas.",
+      graphviz:
+        "Renderiza grafos DOT y visualiza el diagrama mientras escribes.",
       memos: "Toma notas rápidas en un cuaderno privado.",
       "open-webui":
         "Chatea con los modelos de IA que conectes, en un espacio privado.",
@@ -1420,6 +1510,23 @@ const esES = {
   feedback: {
     label: "Comentarios",
     placeholder: "Cuéntanos qué mejoraría esta documentación.",
+    title: "Lo que dicen los usuarios sobre {{name}}",
+    from: "De {{sources}}",
+    sourcesMethod: "Metodología y fuentes",
+    evidence: "Leer las publicaciones",
+    love: "A los usuarios les encanta",
+    miss: "Lo que echan en falta los usuarios",
+    barPositive: "positivos",
+    barMixed: "mixtos",
+    barNegative: "negativos",
+    countedOne:
+      "Una publicación hasta ahora. Una nota necesita {{reportsNeeded}} publicaciones.",
+    countedMany:
+      "{{count}} publicaciones de primera mano hasta ahora. Una nota necesita {{reportsNeeded}} publicaciones.",
+    reportsCount: "{{total}} publicaciones",
+    reportsCountOne: "{{total}} publicación",
+    noReports: "No se contó ninguna publicación en esta muestra.",
+    fewReports: "Una nota necesita {{reportsNeeded}} publicaciones.",
   },
   demoVideo: {
     visualPlanningAria: "Demo de planificación visual de Agent-Native",
@@ -1915,7 +2022,7 @@ const esES = {
       body: "El agente y la UI comparten las mismas capacidades. Usa tu propio LLM y despliega donde quieras.",
     },
     footer: {
-      tagline: "Tus apps deberían adaptarse a ti.",
+      tagline: "Apps que se adaptan a cada persona.",
       framework: "Framework",
       resources: "Recursos",
       community: "Comunidad",
@@ -4279,10 +4386,17 @@ const esES = {
     formsIntegrations: "Uso entre apps",
     docsComponents: "Docs Components",
     formsDevelopers: "Guía para desarrolladores",
+    onThisPage: "En esta página",
+    apps: "Apps",
+    sections: "Secciones",
+    sourcesAndGrading: "Fuentes y evaluación",
+    license: "Licencia",
+    credits: "Créditos",
+    relatedLinks: "Enlaces relacionados",
   },
   desktopHome: {
-    title: "Tus apps deberían {{word}} a ti.",
-    word: "adaptarse",
+    title: "Apps que se {{word}} a cada persona.",
+    word: "adaptan",
     intro:
       "Instala apps gratuitas y de código abierto, y cámbialas con tu propio agente de IA o con mods de la comunidad.",
     explore: "Explorar apps",
@@ -4329,6 +4443,93 @@ const esES = {
     endBody: "Porque no hay dos personas que usen una app de la misma forma.",
     source: "Agent-Native Desktop es {{link}}.",
     sourceLink: "gratuito y de código abierto",
+  },
+  speed: {
+    separateTests:
+      "{{shared}} aparece en dos comparaciones. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
+  },
+  grades: {
+    app: "App",
+    tableLabel: "Notas de cada app",
+    about: "Sobre estas notas",
+    notGraded: "Sin nota",
+    howWeGrade: "Cómo ponemos las notas",
+    price: "Precio",
+    customization: "Personalización",
+    levelFullSource: "Código fuente completo",
+    levelExtensions: "Extensiones",
+    levelSettings: "Ajustes",
+    notYetGraded: "Aún sin nota",
+    noLongerAvailable: "Ya no está disponible",
+    doesNotApply: "No se aplica",
+    reference: "App de referencia",
+    referenceNote:
+      "App de referencia (—): esta app define el formato de archivo. Sus 100 puntos en Compatibilidad cuentan en General, pero no son el resultado de una prueba y no cuentan en el porcentaje probado.",
+    borderline: "en el límite",
+    roundOmitted: "con una ronda omitida",
+    rangeTo: "a",
+  },
+  col: {
+    overall: "General",
+    features: "Funciones",
+    compatibility: "Compatibilidad",
+    performance: "Rendimiento",
+    userFeedback: "Opiniones de los usuarios",
+    development: "Desarrollo",
+  },
+  status: {
+    notTested: "Sin probar",
+    notGraded: "Sin nota",
+    notCompared: "Sin comparar",
+    cantTestYet: "Aún no se puede probar",
+    tooFewReports: "Muy pocas publicaciones",
+    new: "Nuevo",
+    noDatedReleases: "Sin lanzamientos con fecha",
+    couldntCheck: "No se pudo comprobar",
+    doesNotApply: "No se aplica",
+    noLongerAvailable: "Ya no está disponible",
+  },
+  section: {
+    interface: "Las apps",
+    recommendation: "¿Deberías cambiarte?",
+    questions: "Preguntas frecuentes",
+    matrix: "Funciones",
+    fileCompatibility: "Compatibilidad",
+    performance: "Rendimiento",
+    workflows: "¿Qué tal es en la práctica?",
+    prices: "Precio",
+    reports: "Opiniones de los usuarios",
+    development: "Desarrollo",
+    customization: "Personalización",
+    editorMods: "Mods",
+    mods: "Mods",
+    scoring: "Cómo ponemos las notas",
+  },
+  prices: {
+    heading: "¿Cuánto cuesta?",
+  },
+  features: {
+    showAllFeatures: "Mostrar todas las {{count}} funciones",
+    showAllTasks: "Mostrar todas las {{count}} tareas",
+    heading: "Comparativa de funciones",
+    feature: "Función",
+    supported: "Compatible",
+    partial: "Parcial",
+    unavailable: "No disponible",
+    unverified: "Sin verificar",
+    withMod: "Con mod",
+    showSummary: "Mostrar resumen",
+    seeFullReport: "Ver todas las funciones",
+    permalink: "Enlace a esta función",
+    scroll: "Desliza la tabla para ver todas las apps.",
+    method: "Cómo comprobamos qué funciones hay",
+    diagramTests: "Resultados de la biblioteca de diagramas",
+    handsOn: "Prueba práctica",
+    source: "Fuente",
+    mod: "Mod",
+    additionalHeading: "Funciones adicionales",
+    showFirstFeatures: "Mostrar las primeras {{limit}} funciones",
+    showFirstTasks: "Mostrar las primeras {{limit}} tareas",
   },
 } satisfies PluralLocaleMessages;
 

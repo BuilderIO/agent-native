@@ -18,40 +18,32 @@ export const vsCode: OriginalGuide = {
       width: 1760,
       height: 1100,
       alt: "The scheduling project and round-robin.ts in VS Code",
-      caption:
-        "VS Code marks changed lines beside the code and modified files in the file tree.",
     },
     {
       src: "/store-preview/guides/vs-code/d-vs-main.webp",
       alt: "VS Code with a project open.",
-      caption:
-        "VS Code puts the file tree on the left and open files in tabs above the code.",
     },
     {
       src: "/store-preview/guides/vs-code/d-vs-git.webp",
       alt: "Reviewing changes in VS Code.",
-      caption: "Old and new code side by side, before you commit.",
     },
     {
       src: "/store-preview/guides/vs-code/d-vs-debug.webp",
       alt: "Debugging in VS Code.",
-      caption:
-        "The yellow line shows where the program paused. The call stack is on the left.",
     },
     {
       src: "/store-preview/guides/vs-code/d-vs-term.webp",
       alt: "Terminal in VS Code.",
-      caption: "The terminal sits right under your code.",
     },
   ],
   plans:
     "VS Code is free for Windows, macOS and Linux. AI plans are optional. Checked December 2026.",
   choices: [
-    [
-      "VSCodium",
-      "https://vscodium.com/",
-      "for a desktop app built from the same open core",
-    ],
+    {
+      name: "VSCodium",
+      href: "https://vscodium.com/",
+      fit: "for a desktop app built from the same open core",
+    },
   ],
   guideLink: "Compare VS Code alternatives",
   performance: vsCodePerformance,
@@ -59,8 +51,8 @@ export const vsCode: OriginalGuide = {
     {
       kind: "images",
       id: "merge-conflicts",
-      heading: "Merge conflicts",
-      body: "VS Code shows both versions above the result. Zed lets you pick a side in the file.",
+      heading: "What happens when two people change the same line?",
+      body: "**VS Code gives you more help with a messy conflict.** It puts the two versions side by side, with the result below, so you can take a piece from each. Zed marks the clash inside the file and offers three buttons: keep one, keep the other or keep both. That’s quicker when one side is plainly right.",
       images: [
         {
           label: "VS Code",
@@ -78,8 +70,8 @@ export const vsCode: OriginalGuide = {
     {
       kind: "images",
       id: "git",
-      heading: "Git",
-      body: "VS Code shows one file’s changes. Zed stacks the README above the TypeScript file, with old and new lines side by side in each.",
+      heading: "Can you check your changes before you commit?",
+      body: "Yes, in both. The difference shows when you’ve touched several files. VS Code can show several changed files together too, but here it has one file open, with the old lines on the left and the new ones on the right. **Zed puts every changed file on one page**, so you scroll from the README straight into the code.",
       images: [
         {
           label: "VS Code",
@@ -97,8 +89,8 @@ export const vsCode: OriginalGuide = {
     {
       kind: "images",
       id: "debugging",
-      heading: "Debugging",
-      body: "VS Code puts the call stack on the left. Zed puts it below the paused line.",
+      heading: "Can you pause your code and look around?",
+      body: "Yes. We stopped the same script on the same line in both editors. **Zed keeps the debugger in one panel under your code.** VS Code splits it, with the call stack and breakpoints down the left and the console below.",
       images: [
         {
           label: "VS Code",
@@ -116,8 +108,8 @@ export const vsCode: OriginalGuide = {
     {
       kind: "images",
       id: "terminal",
-      heading: "Terminal",
-      body: "VS Code and Zed both show a terminal below the code.",
+      heading: "Can you run commands without leaving the editor?",
+      body: "Yes. Both open a terminal under your code. We ran the same small script in each, and the answer appeared right below the file we were editing.",
       images: [
         {
           label: "VS Code",
@@ -135,8 +127,8 @@ export const vsCode: OriginalGuide = {
     {
       kind: "images",
       id: "finding-files",
-      heading: "Finding files",
-      body: "Type part of a filename in VS Code or Zed to see matching files.",
+      heading: "Can you find a file from a few letters of its name?",
+      body: "Type a few letters of its name in either one. **Zed casts a wider net.** For “slot”, VS Code listed five files. Zed’s list was longer and included looser matches such as time.ts. The file we wanted, slots.ts, was first in VS Code and second in Zed, under the file we already had open.",
       images: [
         {
           label: "VS Code",
@@ -154,8 +146,8 @@ export const vsCode: OriginalGuide = {
     {
       kind: "images",
       id: "side-by-side-files",
-      heading: "Side-by-side files",
-      body: "VS Code and Zed both keep separate tabs on each side of a split window.",
+      heading: "Can you keep two files open next to each other?",
+      body: "Yes. Split the window and each side gets its own tabs, so you can read the rules on one side while you change the code that uses them on the other.",
       images: [
         {
           label: "VS Code",

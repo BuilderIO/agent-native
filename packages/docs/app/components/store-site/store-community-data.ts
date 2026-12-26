@@ -127,6 +127,8 @@ type Source = Feedback["sources"][number] & { href?: string };
 export type Reports = Omit<Feedback, "period" | "sources" | "href"> & {
   sources: Source[];
   href?: string | undefined;
+  /** We looked for reports, so none means that we found none. */
+  searched?: boolean;
 };
 
 function isRecounted(name: string): name is keyof typeof recounts {
@@ -141,7 +143,7 @@ function triple(counts: number[], name: string) {
 }
 
 export const feedbackMeaning =
-  "This shows how positive people’s posts about the app are. People post more often when something annoys them, so scores tend to run low.";
+  "These reports describe individual experiences. They don’t represent everyone who uses the app.";
 
 // Tables shorten "Brave Browser" to "Brave". The counts keep the full name.
 const countedName = (name: string) =>
@@ -163,6 +165,7 @@ export function currentReports<T extends Reports>(
           ...("finalCheck" in rest && { finalCheck: rest.finalCheck === true }),
         }),
       ),
+      searched: true,
       href: undefined,
     };
   }
@@ -196,17 +199,17 @@ export function communitySample(id: Id) {
   };
 }
 
-export const minimumVisibleReports = 20;
-export function feedbackSummary({ sources, bugReports }: Reports) {
+/** The counts show from the first report on. A letter needs more. */
+export function feedbackSummary({ sources, bugReports, searched }: Reports) {
   const counts = [0, 1, 2].map((i) =>
     sources.reduce((sum, source) => sum + (source.counts[i] ?? 0), 0),
   );
   const total = counts.reduce((a, b) => a + b, 0);
-  if (total < minimumVisibleReports)
+  if (!total)
     return {
       counts: undefined,
-      text: fewReports,
-      plus: undefined,
+      text: searched ? noReports : fewReports,
+      unscored: undefined,
       phoneNote: undefined,
     };
   const mobile = sources
@@ -228,18 +231,13 @@ export function feedbackSummary({ sources, bugReports }: Reports) {
         ? `${n} bug report${s} on GitHub`
         : `${n} support post${s} on ${label}`;
     });
-  const plus =
-    left.length > 0
-      ? "plus " +
-        [left.slice(0, -1).join(", "), left.at(-1)]
-          .filter(Boolean)
-          .join(" and ") +
-        ", which we don’t score"
-      : undefined;
+  const unscored =
+    [left.slice(0, -1).join(", "), left.at(-1)].filter(Boolean).join(" and ") ||
+    undefined;
   return {
     counts,
-    text: total + " reports",
-    plus,
+    text: total + (total === 1 ? " report" : " reports"),
+    unscored,
     phoneNote,
   };
 }
@@ -257,15 +255,22 @@ export function feedbackMarkdown({
     [feedbackLabels.love, love],
     [feedbackLabels.miss, miss],
   ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
-  const { counts, text, plus, phoneNote } = feedbackSummary(reports);
+  const { counts, text, unscored, phoneNote } = feedbackSummary(reports);
   const { score, count } = benchmarkFeedback(reports.sources);
-  const names = reports.sources.map(({ label }) => label).join(", ");
+  const names = reports.sources
+    .map(({ label, href }) =>
+      evidenceLink(href) ? `[${label}](${href})` : label,
+    )
+    .join(", ");
   return [
     [
       score !== null
         ? letterGrade(score) + " (" + display(score) + ")"
         : notGraded,
-      ...(counts || !count ? [text + (plus ? ", " + plus : "")] : []),
+      text + (unscored ? `, plus ${unscored}, which we don’t score` : ""),
+      ...(counts
+        ? [counts.map((n, i) => n + " " + reportKinds[i]).join(", ")]
+        : []),
       ...(counts && names ? ["Sources: " + names] : []),
     ].join(" · "),
     ...(count ? [countedReports(count)] : []),
@@ -285,8 +290,11 @@ export function feedbackFor(
   if (own) return currentReports<Reports>(own);
   const name = names.find((entry) => pilotIds[entry]);
   const id = name && pilotIds[name];
-  if (!id) return;
-  return { ...communitySample(id), name };
+  if (id) return { ...communitySample(id), name };
+  // An app can have counted reports without a text of its own.
+  const counted = names.find((entry) => isRecounted(countedName(entry)));
+  if (!counted) return;
+  return currentReports<Reports>({ name: counted, sources: [] });
 }
 
 export function isSupportSource(label: string) {
@@ -303,11 +311,16 @@ type Counted = Pick<Source, "label" | "counts" | "finalCheck">;
 /** Why there’s no letter: a search found too few reports, or none. */
 export type FeedbackGap = "few";
 
-const reportsNeeded = 40;
+export const reportsNeeded = 40;
 export const fewReports = `A grade needs ${reportsNeeded} reports.`;
+export const noReports = "No reports counted in this sample.";
+export const reportKinds = ["positive", "mixed", "negative"];
+/** A source without a full address shows as plain text. */
+export const evidenceLink = (href?: string) =>
+  href?.startsWith("https://") ? href : undefined;
 /** The details behind a missing grade, once we’ve counted anyone. */
 export const countedReports = (n: number) =>
-  `We’ve counted ${n === 1 ? "one person’s report" : n + " people’s reports"}. A grade needs ${reportsNeeded}.`;
+  `${n === 1 ? "One person’s report" : n + " firsthand reports"} so far. A grade needs ${reportsNeeded}.`;
 
 function pool(sources: readonly Counted[]) {
   const [positive, mixed, negative] = [0, 1, 2].map((i) =>

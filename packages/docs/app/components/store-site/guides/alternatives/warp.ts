@@ -1,9 +1,15 @@
+import { clipSlide, ghosttySplit } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const warpAlternatives: AlternativesGuide = {
   slug: "warp",
-  lead: "In **Warp**, you can send a teammate a link to a failed command and its output. **Ghostty** covers more in our table and runs on Mac and Linux, and **iTerm2** is for Mac users who want settings they can click through. Neither Ghostty nor iTerm2 sends a viewable link to your output, so you will copy the output or save it to a file instead.",
+  credits: [
+    {
+      text: "iTerm2 picture: This needs shell integration.",
+    },
+  ],
+  lead: "In **Warp**, you can send a teammate a link to a failed command and its output. **Ghostty** covers more in our table and runs on Mac and Linux, and **iTerm2** is for Mac users who want settings they can click through. Neither Ghostty nor iTerm2 sends a viewable link to your output.",
   overview:
     "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. With Ghostty you select what one command printed. With iTerm2 you can click a command and search only its output. Its Share button sends a link that runs the command elsewhere, so your output isn’t in it.",
   original: {
@@ -13,23 +19,19 @@ export const warpAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/warp/blocks-mac.png",
         alt: "Warp highlights the command cat bakery-notes.txt and its output beside the open block menu",
-        caption:
-          "Warp keeps the command and its output in one block. The menu offers to copy either part or share the block.",
         width: 1392,
         height: 912,
       },
       {
         src: "/store-preview/guides/warp/editor-mac.png",
         alt: "A find command wraps onto a second line in Warp’s text box below the bakery notes",
-        caption:
-          "Warp wraps a long command onto a second line so you can edit it before you run it.",
         width: 1392,
         height: 912,
       },
     ],
     review: {
       intro:
-        "Warp looks more like a chat app than an old-fashioned terminal. You type in a proper text box at the bottom, and each command lands above it in its own box, together with whatever it printed. An AI agent sits close by, and you can switch it off.",
+        "Warp looks more like a chat app than an old-fashioned terminal. Each command lands in its own box, together with whatever it printed. An AI agent sits close by, and you can switch it off.",
       good: [
         "**You can fix a typo with the mouse.** Warp’s guide says you can click into the middle of a long command and edit it like a sentence, even over SSH.",
         "**Results stay with the command that made them.** Copy or search one command’s output without selecting it from a wall of text.",
@@ -107,33 +109,28 @@ export const warpAlternatives: AlternativesGuide = {
       intro:
         "Ghostty is a free, open-source terminal for Mac and Linux that opens straight to your shell.",
       slides: [
+        clipSlide(ghosttySplit),
         {
           src: "/store-preview/guides/warp/ghostty-search.webp",
           alt: "Ghostty with a search box for reftable, one of four matches picked out in orange and the rest in yellow",
-          caption:
-            "Ghostty highlights every match for a word in earlier output.",
           width: 2236,
           height: 1584,
         },
         {
           src: "/store-preview/guides/warp/ghostty-palette.webp",
           alt: "Ghostty’s command palette open over a Git log, with split typed and four matching actions",
-          caption:
-            "Ghostty’s command palette finds an action and shows its shortcut.",
           width: 2600,
           height: 1600,
         },
         {
           src: "/store-preview/guides/warp/ghostty-splits.webp",
           alt: "One Ghostty window with a Git log on the left, a list of changed files at the top right and git status below it",
-          caption: "Ghostty with three panes open in the same project.",
           width: 2600,
           height: 1600,
         },
       ],
       review: {
-        intro:
-          "Open Ghostty and you get a window, a prompt and nothing asking for your attention. There’s no sign-up and no AI. It feels like the terminal your computer came with, with better tabs, split panes and text that looks right from the start.",
+        intro: "Ghostty opens at a prompt with no sign-up and no AI.",
         good: [
           "**It’s ready before you’ve set anything up.** The font, colors and special symbols are already sensible. One daily user’s whole settings file is three lines long.",
           "**Your own prompt comes back.** Ghostty doesn’t replace your prompt, so it looks the way you set it up, and your shell’s aliases work as before.",
@@ -199,23 +196,20 @@ export const warpAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/warp/iterm2-command.webp",
           alt: "iTerm2 with a finished test run picked out as one block, with a row of buttons at its top right, and the Git log above it dimmed",
-          caption:
-            "With shell integration on, one click in iTerm2 selects a command and everything it printed.",
+          caption: "This needs shell integration.",
           width: 1920,
           height: 960,
         },
         {
           src: "/store-preview/guides/warp/iterm2-split.webp",
           alt: "An iTerm2 window with two panes, a Git log and a test run on the left and the details of one commit on the right",
-          caption:
-            "iTerm2 with two panes open side by side in the same project.",
           width: 1920,
           height: 960,
         },
       ],
       review: {
         intro:
-          "Open iTerm2 and you get a familiar Mac window with tabs, panes and a Settings window full of switches and menus. Install its shell integration once and it learns your prompts and command history, so it can mark each command, suggest commands as you type and let you click a command to search only inside its output. Where Ghostty stays quiet and asks you to edit a settings file, iTerm2 puts the controls in front of you.",
+          "With shell integration, iTerm2 learns your prompts and command history, so it can mark each command and suggest commands as you type. Where Ghostty asks you to edit a settings file, iTerm2 puts the controls in front of you.",
         good: [
           "**Settings you can click through.** Profiles, keys, colors and alerts sit in Settings windows you open with the mouse, unlike Ghostty, where a change means editing a text file.",
           "**History that suggests, and one command selected on its own.** With shell integration, iTerm2 records your command history and can show suggestions as you type. Click a command and it draws a line around the command and its output, then restricts Find, Filter and Select All to that region. Ghostty can select one command’s output, but it has no such click-to-restrict region.",
@@ -259,11 +253,48 @@ export const warpAlternatives: AlternativesGuide = {
       },
     },
   },
+  compatibility: {
+    heading: "Can I still share output and find old commands?",
+    table: {
+      takeaway:
+        "Neither app sends a link to your output, so copy the output itself to share an error.",
+      columns: ["Output link", "Old output and commands", "What to expect"],
+      rows: [
+        {
+          app: "Ghostty",
+          cells: [
+            { status: "missing", text: "No viewable link" },
+            {
+              status: "verified",
+              text: "50 MB of output per terminal by default",
+            },
+            "You select what one command printed. Ghostty’s release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal.",
+          ],
+        },
+        {
+          app: "iTerm2",
+          cells: [
+            { status: "missing", text: "Link only runs the command" },
+            {
+              status: "verified",
+              text: "Command history, with shell integration",
+            },
+            "Its Share button makes a link such as iterm2:/command?c=date. The other person’s iTerm2 offers to run that command; your output is not in it.",
+          ],
+        },
+      ],
+    },
+    body: "**To show someone an error, copy the output.** In Ghostty you can also save it to a file.",
+    evidence: {
+      label: "Ghostty 1.4’s scrollback limit",
+      href: "https://ghostty.org/docs/install/release-notes/1-4-0",
+    },
+  },
   outside: [
     {
       id: "iterm2",
       name: "iTerm2",
-      icon: "iterm2.png",
+      icon: "iterm2.png?v=8d1522c389",
       href: "https://iterm2.com/",
       action: "Visit iTerm2",
     },

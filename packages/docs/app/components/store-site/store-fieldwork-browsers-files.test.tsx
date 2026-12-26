@@ -88,11 +88,38 @@ it("shows the measured app and its result before standalone timings", () => {
   expect(speedRatios(data.grid.apps, trial)).toEqual([null, null, null]);
 });
 
-it("times the two Mac file commands separately from the earlier copy check", () => {
-  // oracle-change: The Finder guide no longer shows timings, so the same recorded runs live here.
+it("grades RustyFiles and muCommander and leaves Finder ungraded on both pages", () => {
+  const guide = alternatives.find((page) => page.slug === "finder");
+  const review = reviewFor("rustyfiles");
+  assert(guide && review);
+  const comparison = guideScores(guide);
+  const page = reviewReport(review);
+  for (const scores of [comparison.originalScores, page.originalScores]) {
+    expect(scores.performance).toBeNull();
+  }
+  const rusty = comparison.rows.find((row) => row.id === "rustyfiles");
+  for (const scores of [rusty, page.score]) {
+    expect(scores?.performance).toBeCloseTo(70.33, 2);
+    expect(scores?.performanceRange).toBeUndefined();
+  }
+  const mu = comparison.rows.find((row) => row.id === "mucommander");
+  expect(mu?.performance).toBeCloseTo(31.77, 2);
+  expect(mu?.performanceRange).toBeUndefined();
+  expect(page.trials[0]?.runs).toEqual(comparison.fieldwork?.trial?.runs);
+  expect(
+    page.trials[0]?.runs.map((run) => run.tasks.map((t) => t.ms.length)),
+  ).toEqual([
+    [5, 5, 5],
+    [5, 5, 5],
+    [3, 3, 3],
+  ]);
+});
+
+it("keeps the earlier two-command check separate from the graded trial", () => {
+  // oracle-change: The new three-job trial replaces the untimed state.
   const data = storeFieldwork("en-US", "finder");
   assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
+  assert.isDefined(data.trial);
   const trial = commandTrial;
   // oracle-change: muCommander is now a third app on this page, and it wasn’t in this test.
   const apps = data.grid.apps.filter((app) => app !== "muCommander");

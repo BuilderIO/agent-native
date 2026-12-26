@@ -1,8 +1,26 @@
+import { clipSlide, gridcraftEdit, gridcraftFill } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const excelAlternatives: AlternativesGuide = {
   slug: "excel",
+  credits: [
+    {
+      text: "Univer Sheets bird-counts picture: Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+    },
+    {
+      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable picture is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
+    },
+    {
+      text: "Excel Project Planner picture: This is Microsoft’s own Project Planner template.",
+    },
+    {
+      text: "LibreOffice Calc picture: The same Excel file opened in LibreOffice Calc. The bars and numbers carry over, under a different set of toolbars. Striped bars are filled in solid here too.",
+    },
+    {
+      text: "GenOffice Sheets pictures: The same Excel file opened in GenOffice Sheets. The plan’s numbers are there, but the colored bars are missing and the box that sets the highlighted period is solid black. The colors and charts come through; the small trend lines in the last column are drawn flat.",
+    },
+  ],
   lead: "Excel is the spreadsheet everyone knows, and for most people the desktop app means another subscription. We compared it with **GridCraft**, **LibreOffice Calc**, **GenOffice Sheets** and **Univer Sheets** to find out which free one could take over the workbook you open every week.",
   overview:
     "**LibreOffice Calc covers the most Excel features on our list.** GridCraft looks and works the most like Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for developers building a spreadsheet into an app.",
@@ -11,16 +29,8 @@ export const excelAlternatives: AlternativesGuide = {
       "The original, from Microsoft: **the spreadsheet every other one gets measured against**, and still the only one here with everything on our list.",
     slides: [
       {
-        src: "/store-preview/guides/excel/dash-excel.webp",
-        alt: "Microsoft’s Project Planner template open in Microsoft Excel",
-        caption:
-          "Microsoft’s own Project Planner template in **Excel**. The colored bars are drawn by rules that follow the plan’s numbers.",
-      },
-      {
         src: "/store-preview/guides/excel/excel-dashboard.webp",
         alt: "A sales dashboard with three charts and data bars open in Microsoft Excel",
-        caption:
-          "A sales dashboard in **Excel**, with charts, data bars, growth arrows and small trend lines on one sheet.",
       },
     ],
     review: {
@@ -32,7 +42,7 @@ export const excelAlternatives: AlternativesGuide = {
         "**It goes where you go.** There’s an Excel for Windows, Mac, the web and your phone.",
       ],
       bad: [
-        "**Excel can change your codes.** When we typed MAR1 in Excel for Mac, it became March 1. The code 00123 lost its first two zeros.",
+        "**Excel can change your codes.** Excel for Mac can turn product codes into dates or drop leading zeros. In our sheet, MAR1 became March 1 and 00123 became 123.",
         "**The desktop app costs money.** Microsoft 365 Personal is $9.99 a month. You can use Excel on the web for free.",
         "**Check Windows macros on a Mac.** One Excel user says a workbook that ran on Windows opened on the Mac without running its macros or showing an error.",
       ],
@@ -76,20 +86,19 @@ export const excelAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/excel/dash-libreoffice.webp",
           alt: "The same Project Planner file open in LibreOffice Calc",
-          caption:
-            "The same Excel file opened in **LibreOffice Calc**. The bars and numbers carry over, under a different set of toolbars. Striped bars are filled in solid here too.",
+          caption: "The file is Microsoft’s Project Planner template.",
         },
       ],
       review: {
         intro:
-          "LibreOffice Calc gives you two rows of small buttons and a sidebar where Excel has a ribbon. **Much of what you need is there, but not where you’d reach for it.** If you never got on with the ribbon, that may suit you fine.",
+          "**Much of what you need is there, but not where you’d reach for it in Excel.** If you never got on with the ribbon, that may suit you fine.",
         good: [
           "**You get a whole office suite for free,** with a word processor and slides beside the spreadsheet.",
           "**It’s the only free app here that can run Excel macros,** though not all of them.",
-          "**It’s less eager to make dates.** When a script entered the part number 1-2 in Calc, it stayed as text. Excel for Mac and GenOffice Sheets treated it as a date.",
+          "**It’s less eager to make dates.** In our test, the part number 1-2 stayed as text in Calc. Excel for Mac and GenOffice Sheets treated it as a date.",
         ],
         bad: [
-          "**Check the copy in Excel.** We saved workbooks in Calc with a script. Of 20 copies, seven kept our edit and looked right in both apps.",
+          "**Check the copy in Excel.** Of 20 Excel files edited and saved in Calc, seven kept the edit and looked right in both apps.",
           "**Large sheets can slow it down.** One person found Calc slow with many rows and prone to crashes.",
           "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
         ],
@@ -120,7 +129,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Do Excel macros really run in LibreOffice Calc?",
-            a: "Some do. LibreOffice’s documentation says it supports part of Excel’s macro language. Your security settings determine which macros can run. When we changed and saved a workbook in LibreOffice with a script, the macros were still there, but LibreOffice had rewritten that part of the file. We haven’t checked that they still run in Excel, so keep the original.",
+            a: "Some do. LibreOffice’s documentation says it supports part of Excel’s macro language. Your security settings determine which macros can run. In the one workbook a script changed and saved in LibreOffice, the macros were still there, but LibreOffice had rewritten that part of the file. We haven’t checked that they still run in Excel, so keep the original.",
             sources: [
               [
                 "LibreOffice on Microsoft Office files",
@@ -158,16 +167,26 @@ export const excelAlternatives: AlternativesGuide = {
     gridcraft: {
       intro:
         "A free, open-source spreadsheet that looks **so much like Excel you may check the title bar**.",
-      slides: [],
+      slides: [
+        clipSlide(gridcraftEdit),
+        clipSlide(gridcraftFill),
+        {
+          src: "/store-preview/interfaces/local-gridcraft.webp",
+          alt: "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row",
+          caption: "GridCraft in Chrome. The bird counts are made up.",
+          width: 1440,
+          height: 920,
+        },
+      ],
       review: {
         intro:
-          "**GridCraft puts the ribbon above the formula bar and the sheet tabs at the bottom**, just like Excel. Agent-Native installs the web version, which runs on your computer. We timed the separate Mac app.",
+          "**GridCraft works much like Excel**, with the Agent-Native web edition running on your computer. We timed the separate Mac app.",
         good: [
           "**It goes well past the basics.** Our PivotTable in GridCraft’s Mac app matched Excel’s totals. GridCraft’s documentation also lists Flash Fill and Forecast Sheet.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
-          "**Check the saved workbook in Excel.** We saved workbooks in GridCraft’s web version. Of 20 copies, six kept our edit and looked right in both GridCraft and Excel. One person saw a repair prompt for a workbook with pictures. Check your pictures and PivotTable fields.",
+          "**Check the saved workbook in Excel.** Of 20 files edited and saved in GridCraft’s web version, six kept the edit and looked right in both apps. One person saw a repair prompt for a workbook with pictures, so check yours, especially pictures and PivotTable fields.",
           "**Some reported bugs can cost you work.** Deleting rows while a filter is on also deletes the hidden ones, so clear the filter first. One person lost work when GridCraft closed without asking to save.",
           "**Saving can be awkward.** In GridCraft’s own Mac app, Save As can leave out XLSX or close the app.",
           "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
@@ -259,27 +278,19 @@ export const excelAlternatives: AlternativesGuide = {
         "The spreadsheet in GenOffice, a free office suite from Genspark with **an AI agent beside every document**.",
       slides: [
         {
-          src: "/store-preview/guides/excel/dash-genoffice.webp",
-          alt: "The same Project Planner file open in GenOffice Sheets, without its colored bars",
-          caption:
-            "The same Excel file opened in **GenOffice Sheets**. The plan’s numbers are there, but the colored bars are missing and the box that sets the highlighted period is solid black.",
-        },
-        {
           src: "/store-preview/guides/excel/genoffice-dashboard.webp",
           alt: "A sales dashboard with charts and data bars open in GenOffice Sheets",
-          caption:
-            "A sales dashboard in **GenOffice Sheets**, where the colors and charts come through. The small trend lines in the last column are drawn flat.",
         },
       ],
       review: {
         intro:
-          "The ribbon in GenOffice Sheets is close to Excel’s, so **you won’t hunt for much**, and an AI agent sits beside the sheet. It’s only months old, so keep a backup.",
+          "GenOffice Sheets pairs a familiar Excel layout with an AI assistant. It’s only months old, so keep a backup.",
         good: [
           "**Its command-line tool kept the macros** in the files we saved. GenOffice Sheets can’t run them.",
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
         ],
         bad: [
-          "**Check the copy in Excel.** We saved workbooks with GenOffice’s command-line tool. Of 20 copies, eight kept our edit and looked right in both apps. Most saved copies looked right back in Excel, but only 9 of the 20 workbooks looked right in GenOffice Sheets itself. We haven’t tested saving from the app’s window.",
+          "**Check the copy in Excel.** Of 20 files edited and saved with GenOffice’s command-line tool, eight kept the edit and looked right in both apps. Most saved copies looked right back in Excel, but only 9 of the 20 workbooks looked right in GenOffice Sheets itself. We haven’t tested saving from the app’s window.",
           "**A designed workbook can be hard to read on screen.** In some templates, black areas hid the text in GenOffice Sheets. The colors stayed in the copies we saved with its command-line tool.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",
         ],
@@ -338,7 +349,16 @@ export const excelAlternatives: AlternativesGuide = {
     univer: {
       intro:
         "A free spreadsheet for the browser that **developers can put inside their own web apps**.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/workflows/office-univer.webp",
+          alt: "Univer Sheets with a table of bird counts for eight places and a formula that adds up each row",
+          caption:
+            "Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+          width: 1440,
+          height: 915,
+        },
+      ],
       review: {
         intro:
           "Univer Sheets is **mostly a building block for developers**, who can fit its code into their own product. The Agent-Native version runs as an app of its own.",
@@ -392,7 +412,7 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       caption: "We finished 20 workbooks in each app.",
     },
-    body: "We changed one cell in each workbook and opened the saved copy in Excel. **Check a copy of your own workbook before you send it.** We used GridCraft’s web version, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. We haven’t tested saving from GenOffice Sheets’ window.\n\nUniver lists Excel import and export as paid features.",
+    body: "**Check a copy in Excel before sending it.** Even a one-cell edit means saving the whole workbook. We reopened copies saved by GridCraft’s web edition, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. We didn’t test saving from the GenOffice Sheets window.\n\nUniver lists Excel import and export as paid features.",
     evidence: {
       label: "What Univer’s paid version adds",
       href: "https://univer.ai/pricing/",

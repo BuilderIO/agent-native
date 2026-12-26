@@ -30,8 +30,13 @@ import { job } from "../src/updates.ts";
 const cli = resolve("src/cli.ts");
 const git = (cwd, ...args) =>
   execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
-function setup(t, runnable = false) {
-  const home = realpathSync(mkdtempSync(join(tmpdir(), "an-mods-")));
+function setup(
+  t,
+  runnable = false,
+  files = {},
+  prefix = join(tmpdir(), "an-mods-"),
+) {
+  const home = realpathSync(mkdtempSync(prefix));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const repo = join(home, "fixture");
   mkdirSync(repo);
@@ -39,6 +44,10 @@ function setup(t, runnable = false) {
   const file = join(repo, "item.txt");
   writeFileSync(file, "original\n");
   writeFileSync(join(repo, "README.md"), "baseline\n");
+  for (const [name, text] of Object.entries(files)) {
+    mkdirSync(join(repo, name, ".."), { recursive: true });
+    writeFileSync(join(repo, name), text);
+  }
   if (runnable) {
     writeFileSync(
       join(repo, "package.json"),
@@ -210,6 +219,108 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
     git(root, "show", one.branch + ":item.txt"),
     "first and second changed",
   );
+});
+test("apps can commit files that their own filter rules would rewrite", (t) => {
+  const { home, call, mod, base } = setup(t, false, {
+    ".gitattributes": "*.bin filter=media -text\nitem.txt filter=media\n",
+    "clip.bin": "raw\n",
+  });
+  const { root } = call([
+    "install",
+    "example/fixture@" + base,
+    "--dir",
+    join(home, "my apps"),
+  ]);
+  git(root, "config", "filter.media.clean", "sed s/raw/pointer/");
+  git(root, "config", "filter.media.smudge", "cat");
+  git(root, "config", "filter.media.required", "true");
+  const run = (args, code) => call(args, code, root);
+  const one = run(["add", mod("first")]);
+  const clash = run(["add", mod("second")], 4);
+  writeFileSync(join(clash.candidate, "item.txt"), "first and second raw\n");
+  run(["resolve", clash.operation, "--verify"]);
+  const two = run(["resolve", clash.operation, "--commit"]);
+  assert.equal(git(root, "show", two.commit + ":clip.bin"), "raw");
+  // Files the mod changes still go through the app's own filters.
+  assert.equal(
+    git(root, "show", two.commit + ":item.txt"),
+    "first and second pointer",
+  );
+  assert.ok(!existsSync(clash.candidate));
+  assert.equal(run(["remove", "second"]).payload, one.payload);
+});
+test("a save during cleanup survives in apps with files their filters would rewrite", (t) => {
+  for (const place of ["path", "folder"]) {
+    const { home, repo, call, mod, env } = setup(t, false, {
+      ".gitattributes": "*.bin filter=media -text\n",
+      "clip.bin": "raw\n",
+    });
+    const [first, second] = [mod("first"), mod("second")];
+    git(repo, "config", "filter.media.clean", "sed s/raw/pointer/");
+    git(repo, "config", "filter.media.smudge", "cat");
+    call(["add", first], 0, repo);
+    const clash = call(["add", second], 4, repo);
+    writeFileSync(join(clash.candidate, "item.txt"), "first and second\n");
+    call(["resolve", clash.operation, "--verify"], 0, repo);
+    utimesSync(join(clash.candidate, "clip.bin"), 1e9, 1e9);
+    // Save the filtered file after the cleanup has read its bytes: into the
+    // checkout before it moves, or to its old path right after.
+    const wrapper = join(home, "git");
+    writeFileSync(
+      wrapper,
+      `#!/bin/sh
+export PATH="$ORIGINAL_PATH"
+if [ "$1 $2" = "worktree move" ] && [ ! -e "$HOME/moved" ]; then
+  touch "$HOME/moved"
+  if [ "$PLACE" = folder ]; then echo late edit > "$3/clip.bin"; exec git "$@"; fi
+  git "$@" || exit 1
+  mkdir -p "$3" && echo late edit > "$3/clip.bin"
+  exit 0
+fi
+exec git "$@"
+`,
+      { mode: 0o755 },
+    );
+    env.ORIGINAL_PATH = env.PATH;
+    env.PATH = home + ":" + env.PATH;
+    env.PLACE = place;
+    const { error } = call(["resolve", clash.operation, "--commit"], 3, repo);
+    assert.match(error, /Save the remaining edits/);
+    assert.equal(
+      readFileSync(join(clash.candidate, "clip.bin"), "utf8"),
+      "late edit\n",
+    );
+  }
+});
+test("an app's own merge rules still ask for a manual resolution", (t) => {
+  const text = (changes = {}) =>
+    [..."abcdefghij"].map((l) => (changes[l] ?? l) + "\n").join("");
+  const { home, repo, call, mod, base } = setup(t, false, {
+    ".gitattributes": "manual.txt merge=binary\n",
+    "manual.txt": text(),
+    "merged.txt": text(),
+  });
+  const { root } = call([
+    "install",
+    "example/fixture@" + base,
+    "--dir",
+    join(home, "my apps"),
+  ]);
+  const edit = (id, target, line) => {
+    const dir = mod(id, target);
+    writeFileSync(join(repo, target), text({ [line]: id }));
+    writeFileSync(
+      join(dir, "changes.patch"),
+      git(repo, "diff", "--full-index") + "\n",
+    );
+    git(repo, "checkout", "--", target);
+    return dir;
+  };
+  // Neighboring edits need a three-way merge. Only one file allows it.
+  call(["add", edit("merged-one", "merged.txt", "c")], 0, root);
+  call(["add", edit("merged-two", "merged.txt", "e")], 0, root);
+  call(["add", edit("manual-one", "manual.txt", "c")], 0, root);
+  call(["add", edit("manual-two", "manual.txt", "e")], 4, root);
 });
 test("conflict resolution preserves separately staged edits in the detached candidate", (t) => {
   const { repo, call, mod, home, env } = setup(t);
@@ -721,7 +832,7 @@ test("the singular alias and VS Code search lead to the published listing", (t) 
     );
     assert.equal(
       result.mods[0].url,
-      "https://www.agent-native.com/apps/?tab=mods&mod=code-server-route-comments",
+      "https://www.agent-native.com/apps/mods/code-server-route-comments/",
     );
   }
 });
@@ -2430,11 +2541,20 @@ test("app and mod command installs, runs and reopens the same branch while the c
   assert.match(run("fixture", ["--plan"], 3).error, /--repo/);
 });
 
+function mockRust(home, env) {
+  env.PATH = home + ":/usr/bin:/bin";
+  for (const tool of ["rustc", "cargo"])
+    writeFileSync(join(home, tool), "#!/bin/sh\necho " + tool + " 1.95.0\n", {
+      mode: 0o755,
+    });
+}
+
 test("PhotoCraft waits for a successful Cargo build and opens the reported executable", (t) => {
   if (process.platform === "win32") return t.skip("Uses a POSIX Cargo fixture");
   const { home, env, call, repo, base } = setup(t);
   git(home, "clone", "-q", "--bare", repo, "photocraft.git");
   env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
+  mockRust(home, env);
   const app = call(["install", "storytold/photocraft@" + base]);
   const cargo = join(home, "cargo");
   const binary = join(home, "PhotoCraft binary");
@@ -2448,6 +2568,7 @@ test("PhotoCraft waits for a successful Cargo build and opens the reported execu
   writeFileSync(
     cargo,
     `#!/bin/sh
+[ "$1" = --version ] && exit 0
 [ "$*" = "build --release --locked -p photocraft --message-format=json-render-diagnostics" ] || exit 2
 echo '${artifact}'
 exit "$BUILD_STATUS"
@@ -2512,6 +2633,140 @@ test("VS Code refuses each stock identity field, including mixed Cursor profiles
   }
 });
 
+test("My Code keeps the 103-byte socket boundary and a compact profile across moves", async (t) => {
+  if (process.platform === "win32") return t.skip("macOS paths");
+  const { codeLaunch, codeUserData } = await import("../src/native.ts");
+  const root = realpathSync(mkdtempSync("/tmp/an-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const commonAt = (home) => join(home, ".agent-native/apps/vscode/.git");
+  const socket = (data) => Buffer.byteLength(join(data, "1.15-main.sock"));
+  // Give the real temporary homes exactly the byte length of the Mac paths.
+  for (const [name, bytes] of [
+    ["a".repeat(25), 103],
+    ["b".repeat(26), 104],
+    ["界".repeat(9), 105],
+    ["d".repeat(34), 112],
+  ]) {
+    const size = Buffer.byteLength("/Users/" + name);
+    const prefix = join(root, name[0]);
+    const home = prefix + "x".repeat(size - Buffer.byteLength(prefix));
+    const common = commonAt(home);
+    mkdirSync(common, { recursive: true });
+    const profile = join(common, "agent-native/vscode");
+    const regular = join(profile, "data");
+    assert.equal(socket(regular), bytes);
+    // A failed older launch can leave the default directory empty.
+    if (bytes === 112) mkdirSync(regular, { recursive: true });
+    const data = codeUserData(common);
+    assert.equal(data, bytes === 103 ? regular : join(common, "an-vscode"));
+    assert.ok(socket(data) <= 103);
+    const env = { HOME: home };
+    const args = codeLaunch("/build", profile, "/app", env, data);
+    assert.deepEqual(args.slice(2, 8), [
+      "--user-data-dir",
+      data,
+      "--extensions-dir",
+      join(profile, "extensions"),
+      "--shared-data-dir",
+      join(profile, "shared"),
+    ]);
+    assert.equal(env.HOME, home);
+    writeFileSync(join(data, "settings"), "keep");
+    assert.equal(codeUserData(common), data);
+    if (bytes === 103) {
+      const deep = join(root, "moved-deeper-than-before");
+      renameSync(home, deep);
+      assert.throws(
+        () => codeUserData(commonAt(deep)),
+        /existing profile.*--dir/,
+      );
+    }
+    if (bytes === 112) {
+      const moved = join(root, "moved");
+      renameSync(home, moved);
+      const again = codeUserData(commonAt(moved));
+      assert.equal(again, join(commonAt(moved), "an-vscode"));
+      assert.equal(readFileSync(join(again, "settings"), "utf8"), "keep");
+    }
+  }
+});
+
+test("My Code recovers an empty compact directory left before the profile choice", async (t) => {
+  if (process.platform === "win32") return t.skip("macOS paths");
+  const { codeUserData } = await import("../src/native.ts");
+  const root = realpathSync(mkdtempSync("/tmp/an-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const width =
+    112 -
+    Buffer.byteLength(join(root, "agent-native/vscode/data/1.15-main.sock")) -
+    1;
+  for (const scenario of ["occupied", "empty", "regular"]) {
+    const common = join(
+      root,
+      scenario === "regular" ? scenario : scenario.padEnd(width, "x"),
+    );
+    const compact = join(common, "an-vscode");
+    const profile = join(common, "agent-native/vscode");
+    const choice = join(profile, "user-data.json");
+    const regular = join(profile, "data");
+    mkdirSync(compact, { recursive: true });
+    if (scenario !== "regular")
+      assert.equal(Buffer.byteLength(join(regular, "1.15-main.sock")), 112);
+    if (scenario === "occupied") {
+      const draft = join(compact, "draft");
+      writeFileSync(draft, "unsaved");
+      assert.throws(() => codeUserData(common), /ambiguous/);
+      assert.equal(existsSync(choice), false);
+      assert.equal(readFileSync(draft, "utf8"), "unsaved");
+      continue;
+    }
+    const expected = scenario === "regular" ? regular : compact;
+    assert.equal(codeUserData(common), expected);
+    assert.equal(
+      JSON.parse(readFileSync(choice, "utf8")),
+      scenario === "regular" ? "regular" : "compact",
+    );
+    assert.equal(codeUserData(common), expected);
+    rmSync(expected, { recursive: true });
+    assert.throws(() => codeUserData(common), /missing/);
+  }
+});
+
+test("My Code preserves legacy data, refuses redirects and explains when no socket fits", async (t) => {
+  if (process.platform === "win32") return t.skip("macOS paths");
+  const { codeUserData } = await import("../src/native.ts");
+  const root = realpathSync(mkdtempSync("/tmp/an-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const common = join(root, "c".repeat(70 - Buffer.byteLength(root) - 1));
+  const profile = join(common, "agent-native/vscode");
+  const data = join(profile, "data");
+  const compact = join(common, "an-vscode");
+  mkdirSync(data, { recursive: true });
+  writeFileSync(join(data, "draft"), "unsaved");
+  assert.throws(
+    () => codeUserData(common),
+    (e) => e.message.includes(data) && /installed.*--dir/.test(e.message),
+  );
+  assert.equal(readFileSync(join(data, "draft"), "utf8"), "unsaved");
+  assert.equal(existsSync(compact), false);
+  const deep = join(root, "x".repeat(100));
+  mkdirSync(deep);
+  assert.throws(() => codeUserData(deep), /installed.*--dir/);
+  assert.equal(existsSync(join(deep, "an-vscode")), false);
+  const other = join(root, "outside");
+  mkdirSync(other);
+  for (const path of [compact, data, profile]) {
+    rmSync(path, { recursive: true, force: true });
+    symlinkSync(other, path);
+    assert.throws(() => codeUserData(common), /redirected/);
+    rmSync(path);
+  }
+  mkdirSync(profile);
+  symlinkSync(join(other, "missing"), join(profile, "user-data.json"));
+  assert.throws(() => codeUserData(common), /regular file/);
+  assert.deepEqual(readdirSync(other), []);
+});
+
 test("VS Code preserves caller settings unless the test profile is explicit", async () => {
   const { codeLaunch } = await import("../src/native.ts");
   const user = {
@@ -2522,7 +2777,7 @@ test("VS Code preserves caller settings unless the test profile is explicit", as
   };
   for (const mode of [undefined, "0", "1"]) {
     const env = { ...user, AN_MOD_TEST_PROFILE: mode };
-    const args = codeLaunch("/build", "/profile", "/app", env);
+    const args = codeLaunch("/build", "/profile", "/app", env, "/profile/data");
     const testProfile = mode === "1";
     assert.equal(args.includes("--use-mock-keychain"), testProfile);
     assert.equal(args.includes("--password-store=basic"), testProfile);
@@ -2546,7 +2801,7 @@ test("VS Code preserves caller settings unless the test profile is explicit", as
     ]);
   }
   const inherited = {};
-  codeLaunch("/build", "/profile", "/app", inherited);
+  codeLaunch("/build", "/profile", "/app", inherited, "/profile/data");
   assert.equal("GIT_CONFIG_GLOBAL" in inherited, false);
 });
 
@@ -2605,7 +2860,13 @@ if [ "$1" = --version ]; then echo v24.22.3; else exec "${process.execPath}" "$@
 
 test("VS Code checks the bundle even on repeat opens and isolates all profile paths", (t) => {
   if (process.platform !== "darwin") return t.skip("macOS bundle fixture");
-  const { home, env, call, repo } = setup(t);
+  // macOS runner temp directories can exceed even the compact socket limit.
+  const { home, env, call, repo } = setup(
+    t,
+    false,
+    {},
+    "/private/tmp/an-mods-vscode-profile-",
+  );
   const product = {
     nameShort: "Code - OSS",
     nameLong: "Code - OSS",
@@ -2696,7 +2957,7 @@ esac
   const lines = readFileSync(join(home, "args"), "utf8").split("\n");
   assert.equal(lines[0], join(profile, "home"));
   for (const [flag, folder] of [
-    ["--user-data-dir", "data"],
+    ["--user-data-dir", "../../an-vscode"],
     ["--extensions-dir", "extensions"],
     ["--shared-data-dir", "shared"],
   ]) {
@@ -3084,7 +3345,10 @@ void test("bundled Excalidraw, Ghostty, VS Code, Zed and FigCraft mods plan offl
     ["ghostty", "ghostty-tag-agent", "ghostty-org/ghostty"],
     ["vscode", "vscode-agent-workbench", "microsoft/vscode"],
     ["vscode", "vscode-canvas", "microsoft/vscode"],
+    ["vscode", "vscode-code-move", "microsoft/vscode"],
     ["vscode", "vscode-live-component", "microsoft/vscode"],
+    ["vscode", "vscode-peel-stack", "microsoft/vscode"],
+    ["vscode", "vscode-pr-map", "microsoft/vscode"],
     ["zed", "zed-test-screenshot", "zed-industries/zed"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
     ["figcraft", "figcraft-explode-layers", "storytold/figcraft"],
@@ -3452,11 +3716,8 @@ test("a committed mods file that can't be read names where it is and how to fix 
   assert.equal(call(["status"], 0, repo).mods[0].id, "first");
 });
 
-test("FigCraft upgrades old installs, isolates the build and opens only its own Cargo artifact", (t) => {
-  if (process.platform === "win32")
-    return t.skip("Uses POSIX fixture binaries");
-  const { home, env, call, repo } = setup(t);
-  const files = {
+function figCraftSources() {
+  return {
     "apps/figcraft/src/main.rs":
       'else { "ai.storyteller.figcraft" }\nfig.set_startup_update_check(true);\n' +
       "if let Some(root) = launch_profile::current().root() {\n" +
@@ -3473,6 +3734,168 @@ test("FigCraft upgrades old installs, isolates the build and opens only its own 
     "crates/ui-egui/src/agents.rs":
       'pub const LAUNCHER_APP_ID: &str = "figcraft";\nconst APP_NAME: &str = "FigCraft";',
   };
+}
+
+for (const id of ["figcraft", "photocraft"])
+  test(id + " checks Rust and Cargo before installing a Store mod", (t) => {
+    if (process.platform === "win32")
+      return t.skip("Uses POSIX fixture binaries");
+    const { home, env, call, repo, mod, base } = setup(
+      t,
+      false,
+      id === "figcraft"
+        ? figCraftSources()
+        : { "rust-toolchain.toml": '[toolchain]\nchannel = "1.100.0"\n' },
+    );
+    const dir = mod("custom");
+    const app = {
+      id,
+      name: id,
+      repo: "storytold/" + id,
+      base,
+    };
+    const manifest = JSON.parse(readFileSync(join(dir, "mod.json"), "utf8"));
+    manifest.app = app.id;
+    manifest.target.repo = app.repo;
+    const objects = join(home, ".agent-native/mods/objects");
+    mkdirSync(objects, { recursive: true });
+    function cache(text) {
+      const digest = hash(text);
+      writeFileSync(join(objects, digest), text);
+      return digest;
+    }
+    const patch = cache(readFileSync(join(dir, "changes.patch"), "utf8"));
+    const source = {
+      id: manifest.id,
+      version: 1,
+      base,
+      patch,
+      identity: patch,
+      manifest: cache(JSON.stringify(manifest)),
+    };
+    env.AGENT_NATIVE_MODS_CATALOG = join(home, "index.json");
+    writeFileSync(
+      env.AGENT_NATIVE_MODS_CATALOG,
+      JSON.stringify({
+        schemaVersion: 1,
+        desktop: base,
+        apps: [app],
+        mods: [{ ...manifest, source }],
+      }),
+    );
+    git(home, "clone", "-q", "--bare", repo, id + ".git");
+    env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
+    env.PATH = home + ":/usr/bin:/bin";
+    const args = [app.id, manifest.id, "--foreground"];
+    writeFileSync(join(home, "cargo"), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+    const rustc = join(home, "rustc");
+    function expectNoInstall() {
+      const message = call(args, 1).error;
+      assert.match(message, /Rust 1\.95.*Cargo.*rustup\.rs/);
+      assert.equal(existsSync(join(home, ".agent-native/mods/apps")), false);
+      assert.equal(existsSync(join(home, ".agent-native/apps")), false);
+      const plan = call([...args, "--plan"]);
+      assert.equal(plan.installed, false);
+      assert.equal(plan.warning, message);
+      return message;
+    }
+    writeFileSync(rustc, "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+    const first = expectNoInstall();
+    assert.equal(call(["install", id], 1).error, first);
+    assert.equal(call(["install", app.repo + "@" + base], 1).error, first);
+    assert.equal(expectNoInstall(), first);
+    writeFileSync(
+      rustc,
+      '#!/bin/sh\n[ "$RUSTUP_AUTO_INSTALL" = 0 ] && echo rustc 1.95.0\n',
+    );
+    expectNoInstall();
+
+    writeFileSync(
+      join(home, "cargo"),
+      `#!/bin/sh
+[ "$1" = "--version" ] && exit 0
+[ "$BUILD_OK" = yes ] || exit 1
+[ "$RUSTUP_AUTO_INSTALL" = 0 ] && [ "$RUSTUP_TOOLCHAIN" = "$EXPECTED_TOOLCHAIN" ] || exit 2
+mkdir -p target/release
+printf '#!/bin/sh\\necho "\${RUSTUP_TOOLCHAIN-unset} \${RUSTUP_AUTO_INSTALL-unset}" > "$HOME/ran"\\n' > target/release/${id}
+chmod +x target/release/${id}
+printf '{"reason":"compiler-artifact","target":{"name":"${id}","kind":["bin"]},"executable":"%s"}\\n' "$PWD/target/release/${id}"
+`,
+    );
+    delete env.RUSTUP_TOOLCHAIN;
+    delete env.RUSTUP_AUTO_INSTALL;
+    writeFileSync(
+      join(home, "rustup"),
+      `#!/bin/sh
+[ "$RUSTUP_AUTO_INSTALL" = 0 ] && [ "$*" = "show active-toolchain" ] || exit 1
+[ ! -f rust-toolchain.toml ] || exit 1
+echo '1.96.0-test-host (default)'
+`,
+      { mode: 0o755 },
+    );
+    const caller = join(home, "other-project");
+    mkdirSync(caller);
+    writeFileSync(
+      rustc,
+      `#!/bin/sh
+if [ -f rust-toolchain.toml ] && [ -z "$RUSTUP_TOOLCHAIN" ]; then exit 1; fi
+if [ "$PWD" = "$HOME/other-project" ]; then echo rustc 1.80.0; else echo rustc 1.96.0; fi
+`,
+    );
+    assert.equal(call([...args, "--plan"], 0, caller).warning, undefined);
+    assert.equal(call([...args, "--dir", caller, "--plan"]).warning, first);
+    git(
+      repo,
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/" + app.repo + ".git",
+    );
+    assert.equal(call([...args, "--repo", repo, "--plan"]).warning, undefined);
+    assert.match(call(args, 1, caller).error, /failed to build/);
+    const registry = join(home, ".agent-native/mods/apps");
+    const records = readdirSync(registry);
+    assert.equal(records.length, 1);
+    const file = join(registry, records[0]);
+    const saved = readFileSync(file, "utf8");
+    const { root } = JSON.parse(saved);
+    const stack = call(["status"], 0, root);
+    const head = git(root, "rev-parse", "HEAD");
+    const trees = git(root, "worktree", "list", "--porcelain");
+    writeFileSync(rustc, "#!/bin/sh\necho rustc 1.94.0\n");
+    assert.equal(call(["open", id], 1).error, first);
+    assert.equal(call(args, 1).error, first);
+    const plan = call([...args, "--plan"]);
+    assert.equal(plan.installed, true);
+    assert.equal(plan.warning, first);
+    assert.equal(readFileSync(file, "utf8"), saved);
+    assert.equal(git(root, "worktree", "list", "--porcelain"), trees);
+    assert.equal(git(root, "rev-parse", "HEAD"), head);
+    assert.equal(existsSync(join(home, "ran")), false);
+    writeFileSync(rustc, "#!/bin/sh\necho rustc 1.95.0\n");
+    env.BUILD_OK = "yes";
+    env.EXPECTED_TOOLCHAIN = "1.96.0-test-host";
+    const result = call(args);
+    assert.equal(result.state, "closed");
+    assert.equal(result.root, root);
+    assert.equal(result.commit, stack.commit);
+    assert.deepEqual(call(["status"], 0, root).mods, stack.mods);
+    const launched = () => readFileSync(join(home, "ran"), "utf8").trim();
+    assert.equal(launched(), "unset unset");
+    assert.deepEqual(readdirSync(registry), records);
+    assert.equal(call([...args, "--repo", repo]).state, "closed");
+    assert.equal(launched(), "unset unset");
+    env.RUSTUP_AUTO_INSTALL = "1";
+    env.RUSTUP_TOOLCHAIN = env.EXPECTED_TOOLCHAIN = "my-toolchain";
+    assert.equal(call(["open", id, "--foreground"]).state, "closed");
+    assert.equal(launched(), "my-toolchain 1");
+  });
+
+test("FigCraft upgrades old installs, isolates the build and opens only its own Cargo artifact", (t) => {
+  if (process.platform === "win32")
+    return t.skip("Uses POSIX fixture binaries");
+  const { home, env, call, repo } = setup(t);
+  const files = figCraftSources();
   for (const [path, text] of Object.entries(files)) {
     mkdirSync(join(repo, path, ".."), { recursive: true });
     writeFileSync(join(repo, path), text);
@@ -3481,6 +3904,7 @@ test("FigCraft upgrades old installs, isolates the build and opens only its own 
   execFileSync("git", ["commit", "-qm", "Desktop sources"], { cwd: repo, env });
   git(home, "clone", "-q", "--bare", repo, "figcraft.git");
   env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
+  mockRust(home, env);
   const app = call([
     "install",
     "storytold/figcraft@" + git(repo, "rev-parse", "HEAD"),
@@ -3515,6 +3939,7 @@ test("FigCraft upgrades old installs, isolates the build and opens only its own 
     join(home, "cargo"),
     `#!/bin/sh
 set -eu
+if [ "$*" = "--version" ]; then echo "cargo 1.95.0"; exit 0; fi
 [ "$*" = "build --release --locked -p figcraft --message-format=json-render-diagnostics" ]
 [ "$FIGCRAFT_BUILD_CHANNEL" = stable ]
 [ "$CARGO_TARGET_DIR" = "$PWD/target" ]

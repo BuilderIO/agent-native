@@ -77,8 +77,10 @@ import pdfcraftOcr from "../../../mods/pdfcraft/pdfcraft-ocr/mod.json" with { ty
 import pdfcraftSplitSpreads from "../../../mods/pdfcraft/pdfcraft-split-spreads/mod.json" with { type: "json" };
 import photocraftCheckFringes from "../../../mods/photocraft/photocraft-check-fringes/mod.json" with { type: "json" };
 import photocraftHistory from "../../../mods/photocraft/photocraft-history/mod.json" with { type: "json" };
+import photocraftKeepTheWarp from "../../../mods/photocraft/photocraft-keep-the-warp/mod.json" with { type: "json" };
 import photocraftLayerNames from "../../../mods/photocraft/photocraft-layer-names/mod.json" with { type: "json" };
 import photocraftSeparateTexture from "../../../mods/photocraft/photocraft-separate-texture/mod.json" with { type: "json" };
+import photocraftSmoothBrush from "../../../mods/photocraft/photocraft-smooth-brush/mod.json" with { type: "json" };
 import pireelCorrect from "../../../mods/pireel/pireel-correct-all/mod.json" with { type: "json" };
 import pireelImport from "../../../mods/pireel/pireel-import-captions/mod.json" with { type: "json" };
 import posthogPinBaseline from "../../../mods/posthog/posthog-pin-baseline/mod.json" with { type: "json" };
@@ -116,7 +118,10 @@ import vectorcraftCompareGaps from "../../../mods/vectorcraft/vectorcraft-compar
 import vectorcraftFlagFractionalEdges from "../../../mods/vectorcraft/vectorcraft-flag-fractional-edges/mod.json" with { type: "json" };
 import vscodeAgentWorkbench from "../../../mods/vscode/vscode-agent-workbench/mod.json" with { type: "json" };
 import vscodeCanvas from "../../../mods/vscode/vscode-canvas/mod.json" with { type: "json" };
+import vscodeCodeMove from "../../../mods/vscode/vscode-code-move/mod.json" with { type: "json" };
 import vscodeLiveComponent from "../../../mods/vscode/vscode-live-component/mod.json" with { type: "json" };
+import vscodePeelStack from "../../../mods/vscode/vscode-peel-stack/mod.json" with { type: "json" };
+import vscodePrMap from "../../../mods/vscode/vscode-pr-map/mod.json" with { type: "json" };
 import wordcraftCheckAcronyms from "../../../mods/wordcraft/wordcraft-check-acronyms/mod.json" with { type: "json" };
 import wordcraftFindRepeats from "../../../mods/wordcraft/wordcraft-find-repeats/mod.json" with { type: "json" };
 import zedTestScreenshot from "../../../mods/zed/zed-test-screenshot/mod.json" with { type: "json" };
@@ -133,7 +138,7 @@ export const sourcePackages = {
   },
   "vscode-agent-workbench": {
     manifest: vscodeAgentWorkbench,
-    patchId: "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9",
+    patchId: "c206de86997373d9835a622150ead6dfbdca0f1129995e615e774d5e324e8f8a",
   },
   "vscode-canvas": {
     manifest: vscodeCanvas,
@@ -142,6 +147,18 @@ export const sourcePackages = {
   "vscode-live-component": {
     manifest: vscodeLiveComponent,
     patchId: "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa",
+  },
+  "vscode-code-move": {
+    manifest: vscodeCodeMove,
+    patchId: "91e32edd7d49ee91b04815e6f3502dcf2ee0081e3e10251936ec919e98e9c587",
+  },
+  "vscode-pr-map": {
+    manifest: vscodePrMap,
+    patchId: "87f5aa47955ca4d78827956186153a18d786aadd63c919f546d923e3e6b2f4b4",
+  },
+  "vscode-peel-stack": {
+    manifest: vscodePeelStack,
+    patchId: "a246f650e44030f71e68de768f0b88155c2e49b434977a8343ad80eb0401a8a6",
   },
   "presenton-flag-overflow": {
     manifest: presentonFlagOverflow,
@@ -207,7 +224,10 @@ export const sourcePackages = {
   },
   "openpencil-remap-fonts": {
     manifest: openpencilRemapFonts,
-    patchId: "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264",
+    patchId: "d8c0531a968b1aabc245921f4b70dadfb65240f9ed4c03bdcf608d395269c1d1",
+    previousPatchIds: [
+      "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264",
+    ],
   },
   "openpencil-stress-test-text": {
     manifest: openpencilStressTestText,
@@ -398,6 +418,14 @@ export const sourcePackages = {
     manifest: photocraftCheckFringes,
     patchId: "8ae23052d0b8cf0c868434cefa316cd102882e02135ab7cd1e1ae17baa1299e1",
   },
+  "photocraft-keep-the-warp": {
+    manifest: photocraftKeepTheWarp,
+    patchId: "e0e849e365e67882613b121b72f3b0d67779252ea57936e66f7f3c3ac6998440",
+  },
+  "photocraft-smooth-brush": {
+    manifest: photocraftSmoothBrush,
+    patchId: "93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb",
+  },
   "pdfcraft-agent-mentions": {
     manifest: pdfcraftAgentMentions,
     patchId: "a43c1da607e0bbe21cb061ddd6b3887b770aa43dacf73aeae3645815e48bc092",
@@ -511,12 +539,16 @@ export const sourcePackages = {
   },
   "notecraft-show-backlinks": {
     manifest: notecraftShowBacklinks,
-    patchId: "62e4d21ea55fb05a1c07c34b884d2d1232b49c37595cb99890cb9220412bf15f",
+    patchId: "8223783ca366d60939604841e97b9c201a37d1b6edf4795e801eea486c1d24d0",
+    previousPatchIds: [
+      "62e4d21ea55fb05a1c07c34b884d2d1232b49c37595cb99890cb9220412bf15f",
+    ],
   },
   "notecraft-find-broken-links": {
     manifest: notecraftFindBrokenLinks,
-    patchId: "da18e42578d9ef948815b5ff86c71341b59e4f6dfc9e06644e74543f2d7b4f96",
+    patchId: "17c5302056bb994eb1ed1c8afb05b27eea2593852ea3a5857c8fa2c89069eb07",
     previousPatchIds: [
+      "da18e42578d9ef948815b5ff86c71341b59e4f6dfc9e06644e74543f2d7b4f96",
       "4916df6043c5dc2fc48c6898e540caabbedd4cb9d950f838310078ba67d0cf75",
     ],
   },

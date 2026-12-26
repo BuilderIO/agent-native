@@ -3,7 +3,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const conductorAlternatives: AlternativesGuide = {
   slug: "conductor",
-  lead: "**Conductor** gives each coding task a separate copy of your project. **T3 Code** and **Emdash** do the same for free on Mac, Windows and Linux. Conductor’s Overall grade went from an A to a B because working with your laptop closed needs its paid Cloud plan.",
+  credits: [
+    {
+      text: "Emdash task list picture: we made up this shop and its six tasks, and made the changes by hand, without an AI agent.",
+    },
+  ],
+  lead: "**Conductor** gives each coding task a separate copy of your project. **Emdash** does that automatically for free on Mac, Windows and Linux, and **T3 Code** offers separate worktrees as an option. Working with your laptop closed needs Conductor’s paid Cloud plan; the free apps need a computer of your own that stays on.",
   overview:
     "**T3 Code lists conversations, while Conductor and Emdash list tasks as workspaces.** Conductor puts the pull request beside the chat so you can see what’s left before you merge. T3 Code brings a conversation back to the top when an agent needs an answer. Emdash gives each task its own copy of the project, with the changes and pull request in the same window.",
   original: {
@@ -13,8 +18,6 @@ export const conductorAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/conductor/conductor-workspace.webp",
         alt: "Conductor window with a list of workspaces, a finished request in the chat and a green Ready to merge bar",
-        caption:
-          "Conductor keeps workspaces on the left, the chat in the middle and the pull request on the right.",
         source: "https://www.conductor.build/",
         width: 2798,
         height: 1344,
@@ -22,8 +25,6 @@ export const conductorAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/conductor/conductor-artifact.webp",
         alt: "A checkout design open in Conductor with a comment on one step and a panel for publishing a link",
-        caption:
-          "Conductor can open a design an agent made, so you can comment on it or share a link.",
         source: "https://www.conductor.build/changelog",
         width: 2880,
         height: 1440,
@@ -31,9 +32,9 @@ export const conductorAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Conductor turns coding with AI into something like running a small team. You give each job its own workspace, named after a city, and check in on them from a list down the side. When one looks right, you review the changes and merge without leaving the window.",
+        "**Conductor is the smoothest Mac setup for juggling agent worktrees through to a merged pull request, though cloud runs cost extra and users have reported crashes and restarts.**",
       good: [
-        "**You can run two versions of your app at once.** Conductor’s docs say each local workspace gets its own copy of the project and ten ports for running servers.",
+        "**You can run two versions of your app at once.** Conductor’s docs say each local workspace gets its own copy of the project and its own set of ports for running servers.",
         "**It tells you what’s left before you merge.** Failing tests, unanswered comments and your own to-dos are collected in one Checks tab.",
         "**You can close things without losing them.** Archive a finished workspace, and it can come back later with its chats.",
       ],
@@ -71,15 +72,15 @@ export const conductorAlternatives: AlternativesGuide = {
       link: ["Visit Conductor", "https://www.conductor.build/"],
       questions: [
         {
-          q: "Do you pay for Claude again inside Conductor?",
-          a: "No. It uses the sign-in already on your Mac, so your Claude Pro or Max plan carries over. If you signed in to Claude Code with an API key, it uses that instead, and you pay for each use.",
+          q: "Can you use your existing Claude plan inside Conductor?",
+          a: "**Yes, without paying twice.** It uses the sign-in already on your Mac, so your Claude Pro or Max plan carries over. If you signed in to Claude Code with an API key, it uses that instead, and you pay for each use.",
           sources: [
             ["Conductor’s FAQ", "https://www.conductor.build/docs/faq"],
           ],
         },
         {
-          q: "Does Conductor copy your .env file into each workspace?",
-          a: "Yes, on your Mac, if Git ignores it. Add any other private files under “Files to copy” in the project’s settings. If you write your own list, put .env* on it too, because your list replaces the usual one.",
+          q: "Does Conductor copy your .env and other private files?",
+          a: "**Git-ignored .env files copy by default on your Mac; other private files must be added explicitly.** List them under “Files to copy” in the project’s settings, and include .env* too because a custom list replaces the default.",
           sources: [
             [
               "Conductor on files to copy",
@@ -88,8 +89,8 @@ export const conductorAlternatives: AlternativesGuide = {
           ],
         },
         {
-          q: "Can Conductor read your chats?",
-          a: "It depends on where the work runs. Chats from work on your Mac stay on your Mac and go straight to the AI company you use. Chats from cloud work are kept on Conductor’s servers. Either way, it collects usage data and crash logs.",
+          q: "How private are your chats in Conductor?",
+          a: "**Local chats stay between your Mac and your AI provider; cloud chats sit on Conductor’s servers.** Either way, Conductor collects usage data and crash logs.",
           sources: [
             [
               "Conductor on privacy",
@@ -108,15 +109,12 @@ export const conductorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/conductor/t3-thread.webp",
           alt: "T3 Code with a list of threads on the left and a request being worked on by four agents",
-          caption:
-            "T3 Code lists threads on the left. Here, one request is shared among four agents.",
           source: "https://t3.codes/",
         },
         {
           src: "/store-preview/guides/conductor/t3-phone.webp",
           alt: "T3 Code on a desktop with a finished request, and a phone in front of it showing Allow and Decline buttons",
-          caption:
-            "The work runs on the computer. Here the phone shows a request for permission to run a command.",
+          caption: "The work runs on the computer.",
           source: "https://github.com/pingdotgg/t3code",
           width: 2000,
           height: 1367,
@@ -124,8 +122,6 @@ export const conductorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/conductor/t3-tablet.webp",
           alt: "T3 Code on an iPad with conversations from several projects on the left and a task summary on the right",
-          caption:
-            "T3 Code’s iPad app puts chats from several projects next to the one you’re reading.",
           source:
             "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824",
           width: 2752,
@@ -134,7 +130,7 @@ export const conductorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "T3 Code treats your agents like an inbox. Start a few conversations, get on with something else, and the ones that need you come back to the top. You can answer from your desk or your phone, but the work itself always happens on a computer you keep running.",
+          "**T3 Code suits developers who want one free inbox across desktop and phone, though it’s still a beta and needs a computer left awake.**",
         good: [
           "**You can put a task aside without stopping it.** T3 Code’s guide says a snoozed conversation keeps running and comes back early if the agent needs an answer.",
           "**You can change agents mid-chat.** T3 Code’s docs say long conversations get shortened and attachments stay behind, so resend any files the next agent needs.",
@@ -142,7 +138,7 @@ export const conductorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It needs a computer that’s awake.** Close the last window and the desktop app stops its server too, unless you’ve set up the background service.",
-          "**New tasks can change the same files.** T3 Code starts in your current copy of the project. Choose New worktree for a separate copy and Supervised to have the agent ask before editing.",
+          "**New tasks can change the same files.** T3 Code starts in your current copy of the project; choose New worktree for a separate copy, and Supervised to have the agent ask before editing.",
           "**It’s still a beta, and it can feel like one.** One person gave up after a short try because of bugs. Another who switched misses how neatly Conductor cleans up old copies of a project.",
         ],
         quotes: [
@@ -173,8 +169,8 @@ export const conductorAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Can you use T3 Code from your phone when you’re out?",
-            a: "Yes. On your computer, turn on T3 Connect under Sharing & access. Sign in with the same account on your phone and leave the computer awake. The free plan covers three computers, and your phone doesn’t count toward that limit.",
+            q: "How well does T3 Code work from your phone?",
+            a: "**Well enough to check in and answer agents, as long as your computer stays awake.** Turn on T3 Connect under Sharing & access on your computer and sign in with the same account on your phone. The free plan covers three computers, and your phone doesn’t count toward that limit.",
             sources: [
               [
                 "T3 Code on remote access",
@@ -183,8 +179,8 @@ export const conductorAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Does T3 Code clean up old copies of your project?",
-            a: "Yes, once you turn it on. Under Worktrees, open Cleanup and choose when to remove copies. If you keep files that Git ignores, such as .env, choose Any local files to protect them too.",
+            q: "Does T3 Code clean up old worktrees automatically?",
+            a: "**Yes, once you turn it on.** Under Worktrees, open Cleanup and choose when to remove copies. If you keep files that Git ignores, such as .env, choose Any local files to protect them too.",
             sources: [
               [
                 "T3 Code’s cleanup settings",
@@ -194,7 +190,7 @@ export const conductorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you turn off T3 Code’s usage reports?",
-            a: "Yes. On a Mac or Linux, add export DO_NOT_TRACK=1 to your shell profile. On Windows, add DO_NOT_TRACK=1 to your environment variables. Then restart the app. The reports cover things like which model you used, not your prompts or files.",
+            a: "**Yes, with an environment variable.** On a Mac or Linux, add export DO_NOT_TRACK=1 to your shell profile. On Windows, add DO_NOT_TRACK=1 to your environment variables. Then restart the app. The reports cover things like which model you used, not your prompts or files.",
             sources: [
               [
                 "T3 Code on usage data",
@@ -212,15 +208,21 @@ export const conductorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/conductor/emdash-main.webp",
           alt: "Emdash with two tasks on the left, a changed checkout button in the middle and the list of changed files on the right",
-          caption:
-            "Each task has its own copy of the project. **Read the changes in the middle and commit them on the right.**",
           width: 2032,
           height: 1071,
+        },
+        {
+          src: "/store-preview/guides/conductor/emdash-tasks.webp",
+          alt: "Emdash’s task list with six tasks for a made-up shop and the number of lines added and removed in each",
+          caption:
+            "We made up this shop and its six tasks, and made the changes by hand, without an AI agent.",
+          width: 1920,
+          height: 1013,
         },
       ],
       review: {
         intro:
-          "Emdash works much like Conductor. Each task gets its own copy of the project and its own branch. You review the changes, create the pull request and merge it without leaving the app. It works on your own computer or on a remote machine over SSH, which means a secure connection to another computer.",
+          "**Emdash is the closest free equivalent to Conductor’s per-task workspaces on Mac, Windows and Linux, as long as you work on one repository at a time and don’t need a phone app.**",
         good: [
           "**Each task starts in its own copy.** Two agents can’t overwrite each other’s files. Conductor does this too. In T3 Code, you choose it for each conversation or make it the default.",
           "**It is free, and you can start without an Emdash account.** The first screen offers to connect GitHub for pull requests, and you can choose Skip for now.",
@@ -233,8 +235,8 @@ export const conductorAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Do you need an Emdash account to start?",
-            a: "No. The first screen asks you to connect GitHub, for pull requests and issues, and offers Skip for now. You can connect later in Settings. Pull requests may need that connection.",
+            q: "What do you need to get started with Emdash?",
+            a: "**No Emdash account, just the coding agents you already have.** The first screen offers to connect GitHub for pull requests and issues, and you can choose Skip for now and connect later in Settings. Pull requests may need that connection.",
             sources: [
               [
                 "Emdash’s first screen",
@@ -243,8 +245,8 @@ export const conductorAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can Emdash keep working with your laptop closed?",
-            a: "Only through a remote machine. You can run a project over SSH on a server or another computer that stays on, and close your laptop. Work on your own laptop stops when it closes.",
+            q: "Can Emdash keep working after you close your laptop?",
+            a: "**Only through a remote machine.** You can run a project over SSH on a server or another computer that stays on, then close your laptop. Work on your own laptop stops when it closes.",
             sources: [
               [
                 "Emdash on remote projects",
@@ -253,8 +255,8 @@ export const conductorAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Does Emdash send your code to its servers?",
-            a: "Its makers say no. The app keeps its data on your computer. The agents you run may send code and prompts to their own makers.",
+            q: "Does Emdash keep your code off its servers?",
+            a: "**Its makers say yes.** The app keeps its data on your computer, though the agents you run may send code and prompts to their own makers.",
             sources: [
               [
                 "Emdash on privacy",
@@ -264,6 +266,43 @@ export const conductorAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can you bring your projects to T3 Code or Emdash?",
+    table: {
+      takeaway:
+        "Commit or push each workspace, then open the same project in the new app.",
+      columns: [
+        "Git project",
+        "Work with your laptop closed",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "T3 Code",
+          cells: [
+            { status: "verified", text: "Same Git repository" },
+            { status: "partial", text: "Needs a computer that stays on" },
+            "Setup scripts are skipped when an agent makes the copy, unless that agent has Full access. Recent Claude Code and Codex conversations can be imported, though we haven’t tried that with chats started in Conductor.",
+          ],
+        },
+        {
+          app: "Emdash",
+          cells: [
+            { status: "verified", text: "Same Git repository" },
+            { status: "partial", text: "Needs a remote machine" },
+            "Each Emdash project holds one repository. Setup commands belong in Emdash’s own settings file, and .env files are no longer copied into each task by itself, so list them there.",
+          ],
+        },
+      ],
+      caption:
+        "Both tools work directly on your code, so you can switch without converting a project file. Conductor Cloud work moves back to your Mac first with “Transfer to local”.",
+    },
+    body: "**Your setup scripts and buttons don’t move across unchanged.** You can run more than one of these apps on the same project while you decide, using a separate branch for each.",
+    evidence: {
+      label: "Emdash on remote projects",
+      href: "https://github.com/generalaction/emdash/blob/v1.2.24/README.md",
     },
   },
   outside: [

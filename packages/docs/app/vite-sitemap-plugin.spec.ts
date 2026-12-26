@@ -32,7 +32,7 @@ import { isReleased, storeApps } from "./components/store-site/store-content";
 import { listingCopy } from "./components/store-site/store-listing-copy";
 import { unlistedHosts } from "./components/store-site/store-mod-hosts";
 import { modSummary } from "./components/store-site/store-mods-copy";
-import { mods } from "./components/store-site/store-mods-data";
+import { mods, modVideo } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
 import { rankApps } from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
@@ -152,8 +152,7 @@ describe("docs agent web generation", () => {
       expect(reviewed && !byPath.has(review)).toBe(false);
       const destination = reviewed ? review : path + "#score-" + id;
       // oracle-change: Apps without a place yet are listed by name.
-      const { ranked, testing } = rankApps([guideScore(row)]);
-      const placed = ranked.length + testing.length > 0;
+      const placed = rankApps([guideScore(row)]).ranked.length > 0;
       expect(index?.includes("(" + destination + ")")).toBe(placed);
       expect(placed || index?.includes(app.replace(/^Agent-Native /, ""))).toBe(
         true,
@@ -167,36 +166,32 @@ describe("docs agent web generation", () => {
         // oracle-change: Every score has a letter, and an unfinished one says what’s missing.
         guideScore(row).score !== null,
       );
-      const { score, complete } = guideScore(row);
-      expect(/- Overall · [A-D] · [\d.]+\/100\. /.test(scores)).toBe(
-        score !== null && !complete,
+      const { score, measured } = guideScore(row);
+      // oracle-change: Every score that isn’t fully tested says how much is.
+      expect(/- Overall · [A-D] · [\d.]+\/100 · \d+% tested/.test(scores)).toBe(
+        score !== null && measured < 100,
       );
       expect(/- Performance · [A-D] · /.test(scores)).toBe(
         performance !== null,
       );
     }
-    // A grade nobody has yet has no field. An app on hold lists only the grades it has.
+    // A grade nobody has yet has no field.
     const rows = index
       ?.split("\n")
       .filter((line) => / compared with /.test(line));
-    // oracle-change: Comparison pages keep adding apps, so the index must list exactly the ranked and waiting ones.
-    const { ranked, testing } = rankApps(benchmarkRows().map(guideScore));
+    // oracle-change: Comparison pages keep adding apps, so the index must list exactly the ranked ones.
+    const { ranked } = rankApps(benchmarkRows().map(guideScore));
     expect(ranked).not.toHaveLength(0);
-    expect(testing).not.toHaveLength(0);
-    expect(rows).toHaveLength(ranked.length + testing.length);
-    // oracle-change: Every ranked app shows the field once ten of them have a speed grade. Before that, none does.
+    expect(rows).toHaveLength(ranked.length);
+    // oracle-change: Performance counts toward Overall, so every ranked app shows the field.
     const timed = ranked.filter(({ performance }) => performance !== null);
     expect(timed).not.toHaveLength(0);
     expect(
       rows?.filter((line) => line.includes("; Performance · ")),
-    ).toHaveLength(timed.length < 10 ? 0 : ranked.length);
-    const held = rows?.filter((line) =>
-      line.includes("Waiting for a file grade"),
-    );
-    expect(held).toHaveLength(testing.length);
-    expect(held?.join()).not.toMatch(
-      /; (Performance|User feedback|Compatibility) · /,
-    );
+    ).toHaveLength(ranked.length);
+    // oracle-change: No app is on hold any more, so every line has a letter and a place.
+    for (const line of rows ?? [])
+      expect(line).toMatch(/^- #\d+ · .*; Overall · [A-D] · /);
     // oracle-change: A single full month earns a Development grade with proof of updates. RustyFiles has no full month yet.
     expect(index).toContain("Development · New");
     expect(index).toContain(
@@ -225,8 +220,8 @@ describe("docs agent web generation", () => {
       // oracle-change: Both editors have fewer than six full months, so Development doesn’t count toward Overall yet.
       expect(review).toContain(
         editor === "photocraft"
-          ? "- Overall · C · 72.2/100. "
-          : "- Overall · D · 38.9/100. ",
+          ? "- Overall · C · 71.7/100 · 50% tested. "
+          : "- Overall · D · 38.9/100 · 40% tested. ",
       );
     }
     const pilot = "/apps/alternatives/conductor/";
@@ -272,7 +267,8 @@ describe("docs agent web generation", () => {
       "scripts/store-evidence/psd-import/mac-apps/README.md",
     );
     expect(study).not.toContain("/store-preview/samples/psd/results.csv");
-    expect(study).not.toContain("/psd-import/handoff/README.md");
+    // oracle-change: What people can bring along includes the trip back to Photoshop.
+    expect(study).toContain("/psd-import/handoff/README.md");
   });
   it(
     "includes docs markdown mirrors for the start page and every section",
@@ -306,29 +302,47 @@ describe("docs agent web generation", () => {
     for (const locale of DOCS_LOCALES) {
       const guides = storeMessages[locale].store.modGuides;
       expect(Object.keys(guides).sort()).toEqual([...ids].sort());
-      // oracle-change: The pending SVG-Edit comparison must stay out of every public mirror.
-      const { "svgedit-merge-shades": pending, ...published } = guides;
-      expect(pending.workflow).toBeTruthy();
-      expect(
-        byPath.has(
-          sitePathForLocale("/apps/mods/svgedit-merge-shades/", locale),
-        ),
-      ).toBe(false);
+      // oracle-change: These comparisons await verification in released Desktop.
+      const {
+        "svgedit-merge-shades": shades,
+        "photocraft-keep-the-warp": warp,
+        "photocraft-smooth-brush": brush,
+        ...published
+      } = guides;
+      for (const [id, guide] of Object.entries({
+        "svgedit-merge-shades": shades,
+        "photocraft-keep-the-warp": warp,
+        "photocraft-smooth-brush": brush,
+      })) {
+        expect(guide.workflow).toBeTruthy();
+        const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
+        expect(byPath.has(path)).toBe(false);
+      }
       for (const [id, guide] of Object.entries(published)) {
         const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
         const page = byPath.get(path);
         expect(page?.title).toContain(guide.task);
         expect(page?.markdown).toContain(guide.workflow);
-        expect(page?.markdown).toContain("![" + guide.alt + "]");
+        const mod = mods.find((entry) => entry.id === id);
+        const still = mod && modVideo(mod)?.alone;
+        // oracle-change: A clip that plays alone shows its own still here too.
+        expect(page?.markdown).toContain(
+          still ? "](" + still.poster + ")" : "![" + guide.alt + "]",
+        );
         const discussion =
           "link" in guide ? "[" + guide.link + "](https://" : undefined;
         const sources =
           page?.markdown?.match(/\[[^\]\n]+\]\(https:\/\//g) ?? [];
         // oracle-change: Pictures with photographs by others name their source.
-        const credit = pictureCredit("/store-preview/mods/" + id + ".webp");
+        const credit = pictureCredit(
+          still?.poster.split("?")[0] ?? "/store-preview/mods/" + id + ".webp",
+        );
         expect(page?.markdown).toContain(credit?.maker ?? "");
         expect(sources).toEqual([
           ...(credit?.href ? ["[" + credit.maker + "](https://"] : []),
+          ...(credit?.more ?? []).flatMap((item) =>
+            item.href ? ["[" + item.maker + "](https://"] : [],
+          ),
           ...(discussion ? [discussion] : []),
         ]);
         expect(page?.markdown).toContain(

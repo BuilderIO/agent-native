@@ -8,7 +8,7 @@ import { useModCopy } from "./store-mods-copy";
 import { mods } from "./store-mods-data";
 import { modHref, modsIntroId } from "./store-pages";
 import { useStorePath } from "./store-site-flag";
-import { AppIcon, smallerCopies, StoreScreenshot } from "./store-tiles";
+import { AppIcon, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
 const mod = mods.find((entry) => entry.id === "photocraft-darkroom");
@@ -66,7 +66,6 @@ function ModExample() {
               hero
               fetchPriority="high"
               src={before}
-              srcSet={smallerCopies(before, 1920)}
               sizes="(min-width: 1024px) 260px, 40vw"
               width={1600}
               height={1000}
@@ -82,7 +81,6 @@ function ModExample() {
                 zoom={false}
                 clip={clip}
                 poster={after}
-                srcSet={smallerCopies(after, 1920)}
                 sizes="(min-width: 1024px) 500px, 76vw"
                 alt={t("store.modsWhat.darkroomAfter")}
               />

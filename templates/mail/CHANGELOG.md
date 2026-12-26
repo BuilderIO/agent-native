@@ -3,6 +3,12 @@
 All notable user-facing changes to Agent-Native Mail are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-24
+
+### Improved
+
+- When another app's agent asks to send, cancel or change a queued or scheduled email, the approval page shows its subject and recipients, not only its ID.
+
 ## 2026-12-20
 
 ### Fixed

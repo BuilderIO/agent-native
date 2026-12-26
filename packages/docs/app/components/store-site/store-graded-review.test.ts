@@ -79,14 +79,17 @@ it("keeps DBeaver’s DataGrip grade and range beside separate TablePlus times",
     runs: [run("DataGrip", fast), run("DBeaver", [1200, 1230, 1250])],
   };
   const before = [data.trial, table.trial];
+  // oracle-change: Speed counts toward Overall now, so DBeaver no longer comes first.
+  const dbeaver = ({ rows }: ReturnType<typeof guideScores>) =>
+    rows.find(({ app }) => app === "DBeaver");
   const compare = () => {
     try {
       Object.assign(table, { trial: mysql });
       Object.assign(data, { trial: undefined });
-      const missing = guideScores(guide).rows[0]?.performance;
+      const missing = dbeaver(guideScores(guide))?.performance;
       Object.assign(data, { trial: postgres });
       const page = guideScores(guide);
-      const db = guideScores(source).rows.at(0);
+      const db = dbeaver(guideScores(source));
       return { missing, page, db };
     } finally {
       Object.assign(data, { trial: before[0] });
@@ -99,6 +102,6 @@ it("keeps DBeaver’s DataGrip grade and range beside separate TablePlus times",
   expect(page.fieldwork?.trial?.runs).toEqual(mysql.runs);
   expect(db?.performance).toBeCloseTo(89.43, 2);
   expect(db?.performanceRange).toBeDefined();
-  expect(page.rows.at(0)?.performance).toBe(db?.performance);
-  expect(page.rows.at(0)?.performanceRange).toEqual(db?.performanceRange);
+  expect(dbeaver(page)?.performance).toBe(db?.performance);
+  expect(dbeaver(page)?.performanceRange).toEqual(db?.performanceRange);
 });

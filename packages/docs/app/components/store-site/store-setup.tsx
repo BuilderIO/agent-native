@@ -23,16 +23,23 @@ import {
 } from "../ui/dialog";
 import { Button, buttonClassName } from "../website-redesign/ds/button";
 import { type App, isLinuxOnly } from "./store-content";
-import { useStorePath } from "./store-site-flag";
+import { useModCopy } from "./store-mods-copy";
+import { modIcon, type Mod } from "./store-mods-data";
 import { AppIcon } from "./store-tiles";
 
 type SetupProps = (
-  | { makeMod: true; app: App | undefined; search?: never }
-  | { makeMod?: false; app: App; search: boolean }
+  | { makeMod: true; app: App | undefined; mod?: never; search?: never }
+  | { makeMod?: false; app: App; mod?: Mod | undefined; search: boolean }
 ) & {
+  hidePublisherLink?: boolean | undefined;
+  outline?: boolean | undefined;
+  link?: boolean | undefined;
   desktop: string;
   download: string;
 };
+/** A Get that reads as a link. */
+export const getLink =
+  "inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] underline! underline-offset-4 max-sm:min-h-11";
 const secondary =
   "text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline";
 
@@ -69,6 +76,29 @@ function focusDownloadTitle(title: HTMLHeadingElement | null) {
   title?.focus();
 }
 
+function ListingIcon({
+  app,
+  mod,
+  size,
+}: {
+  app: App;
+  mod: Mod | undefined;
+  size: number;
+}) {
+  if (!mod) return <AppIcon app={app} size={size} />;
+  return (
+    <img
+      src={modIcon(mod)}
+      alt=""
+      width={size}
+      height={size}
+      loading="lazy"
+      decoding="async"
+      className="shrink-0 rounded-[22%]"
+    />
+  );
+}
+
 function PublisherLink({ app }: { app: App }) {
   const t = useT();
   const website = app.url.startsWith("https://") ? app.url : undefined;
@@ -92,7 +122,9 @@ function PublisherLink({ app }: { app: App }) {
 
 function SetupSteps({
   makeMod,
+  hidePublisherLink,
   app,
+  mod,
   desktop,
   download,
   search,
@@ -103,6 +135,7 @@ function SetupSteps({
   macKind: ReturnType<typeof useMacInstaller>;
 }) {
   const t = useT();
+  const copy = useModCopy();
   const { channel, downloadOptions, manifest, manifestError, retry } = release;
   const [selected, setSelected] = useState<DownloadOption>();
   const ua = navigator.userAgent;
@@ -123,6 +156,17 @@ function SetupSteps({
     : choices[0];
   const alternatives = macKind ? [] : choices.filter((o) => o !== primary);
   const name = { app: app?.name ?? "" };
+  const title = mod ? { app: copy.name(mod.id) } : name;
+  // Desktop opens these mods from their app's listing, not one of their own.
+  const selectMod =
+    mod && "openApp" in mod
+      ? t("store.modDetail.selectMod", { ...name, name: copy.name(mod.id) })
+      : undefined;
+  const openMod = search
+    ? t("downloadPage.findApp", name)
+    : selectMod
+      ? t("store.open", name)
+      : t("store.openInAgentNative");
   const [choosing, setChoosing] = useState(false);
   function started(option: DownloadOption) {
     setSelected(option);
@@ -174,6 +218,17 @@ function SetupSteps({
           {withInstallerVersion(t(option.primaryLabelKey), option)}
         </a>
       ))}
+      {manifestError && (
+        <p
+          role="alert"
+          className="mt-3 text-center text-sm text-[var(--b-text-secondary)]"
+        >
+          {t("downloadPage.cached", { version: manifest.version })}{" "}
+          <button className="cursor-pointer underline" onClick={retry}>
+            {t("downloadPage.retry")}
+          </button>
+        </p>
+      )}
       {platform === "mac" && alternatives.length > 0 && (
         <p className="mt-3 text-sm text-[var(--b-text-secondary)]">
           {t("downloadPage.chooseMac")}
@@ -206,20 +261,24 @@ function SetupSteps({
     return (
       <>
         <DialogTitle className="m-0 pe-7 text-[1.6875rem] font-semibold leading-tight tracking-tight">
-          {t("downloadPage.getApp", name)}
+          {t("downloadPage.getApp", title)}
         </DialogTitle>
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="flex flex-1 items-center gap-4">
             <div className="relative h-[60px] w-[67px] shrink-0">
-              <AppIcon app={app} size={56} />
+              <ListingIcon app={app} mod={mod} size={56} />
               <div className="absolute right-0 bottom-0">
                 <AgentNativeIcon />
               </div>
             </div>
             <div>
-              <h3 className={heading}>{t("downloadPage.setupApp", name)}</h3>
-              <DialogDescription className={explanation}>
-                {t("downloadPage.setupIntro", name)}
+              {!mod && (
+                <h3 className={heading}>{t("downloadPage.setupApp", name)}</h3>
+              )}
+              <DialogDescription className={mod ? "text-base" : explanation}>
+                {mod
+                  ? copy.summary(mod.id)
+                  : t("downloadPage.setupIntro", name)}
               </DialogDescription>
             </div>
           </div>
@@ -242,18 +301,21 @@ function SetupSteps({
         {multiple && choosing && (
           <div className="mt-5 text-center">{installer}</div>
         )}
-        <PublisherLink app={app} />
+        {!hidePublisherLink && !mod && <PublisherLink app={app} />}
         <div className={centered}>
           <span>{t("downloadPage.alreadyInstalled")}</span>
           <a
             className={link + " inline-flex items-center gap-1"}
             href={desktop}
           >
-            {search
-              ? t("downloadPage.findApp", name)
-              : t("downloadPage.openListing", name)}
+            {mod
+              ? openMod
+              : search
+                ? t("downloadPage.findApp", name)
+                : t("downloadPage.openListing", name)}
             <IconArrowUpRight size={16} aria-hidden />
           </a>
+          {selectMod && <span className="w-full">{selectMod}</span>}
           {!primary && other}
         </div>
       </>
@@ -364,15 +426,19 @@ function SetupSteps({
             2
           </span>
           <div className="min-w-0 flex-1">
-            <h3 className={heading}>{t("downloadPage.continueApp", name)}</h3>
+            <h3 className={heading}>{t("downloadPage.continueApp", title)}</h3>
             <DialogDescription className={explanation}>
-              {t("downloadPage.returnHere", name)}
+              {mod
+                ? (selectMod ?? copy.summary(mod.id))
+                : t("downloadPage.returnHere", name)}
             </DialogDescription>
             <Button className={cta + " mt-4"} href={desktop} variant="cta">
-              <AppIcon app={app} size={26} />
-              {search
-                ? t("downloadPage.findApp", name)
-                : t("downloadPage.openApp", name)}
+              <ListingIcon app={app} mod={mod} size={26} />
+              {mod
+                ? openMod
+                : search
+                  ? t("downloadPage.findApp", name)
+                  : t("downloadPage.openApp", name)}
             </Button>
           </div>
         </li>
@@ -386,7 +452,6 @@ function SetupSteps({
 }
 
 export function StoreSetup(props: SetupProps) {
-  const path = useStorePath();
   const t = useT();
   const [open, setOpen] = useState(false);
   const macKind = useMacInstaller();
@@ -401,15 +466,15 @@ export function StoreSetup(props: SetupProps) {
         onFocus={() => setWarm(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className={buttonClassName({
-          variant: props.makeMod ? "secondary" : "cta",
-          className: "max-w-full whitespace-normal! text-center",
-        })}
-        href={
-          props.makeMod
-            ? path("/docs/mods") + "#make-your-own-mod"
-            : props.download
+        className={
+          props.link
+            ? getLink
+            : buttonClassName({
+                variant: props.makeMod || props.outline ? "secondary" : "cta",
+                className: "max-w-full whitespace-normal! text-center",
+              })
         }
+        href={props.download}
         onClick={(event) => {
           if (
             event.defaultPrevented ||
@@ -429,12 +494,15 @@ export function StoreSetup(props: SetupProps) {
             <IconPlus size={16} aria-hidden />
             {t("downloadPage.makeMod")}
           </>
+        ) : props.mod ? (
+          t("store.modDetail.get")
         ) : (
           t("downloadPage.getApp", { app: props.app.name })
         )}
       </a>
       <DialogContent
         data-store-app={props.app?.id}
+        data-store-mod={props.mod?.id}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           trigger.current?.focus();

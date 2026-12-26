@@ -1,4 +1,5 @@
 import { guideData, sharedEntry } from "./guides/comparisons";
+import { additionalFeatures } from "./store-additional-features-data";
 import { dataDate } from "./store-data-date";
 import { groupReport } from "./store-group-report-data";
 import { relatedFeatures } from "./store-related-features";
@@ -40,7 +41,7 @@ export const labels = {
   partial: "Partial",
   missing: "Unavailable",
   unknown: "Unverified",
-  mod: "With mod",
+  mod: "With a mod",
 } as const;
 export type Status = keyof typeof labels;
 type Feature = readonly [
@@ -135,7 +136,7 @@ const reports: Partial<Record<string, Report>> = {
         "mod",
         "verified",
         "In Photoshop, choose View > Quick Compare and drag the divider to see what changed since you opened the image. PhotoCraft’s History wipe mod lets you pick an earlier edit.",
-        "/apps/?tab=mods&mod=photocraft-history-wipe",
+        "/apps/mods/photocraft-history-wipe/",
         adobe +
           "get-started/learn-the-basics/compare-edits-with-quick-compare.html",
         "History wipe",
@@ -145,7 +146,7 @@ const reports: Partial<Record<string, Report>> = {
         "Text and masks in saved PSDs",
         "partial",
         "verified",
-        "We changed Nice to Lyon in PhotoCraft’s Mac app. The city name stayed editable in Photoshop. We haven’t checked whether a painted mask stays editable there.",
+        "In one poster saved by PhotoCraft for Mac, the edited text stayed editable in Photoshop. We haven’t checked whether Photoshop can still edit a mask painted in PhotoCraft.",
         posterType,
         posterType,
       ],
@@ -356,40 +357,180 @@ export function featuresNote(rows: FeatureGrid["rows"]) {
 export function featureReportMarkdown(
   slug: string,
   report = featureReport(slug),
+  localizedNames?: readonly string[],
 ) {
   if (!report) return [];
-  const introduction = featureIntro(slug);
+  const introduction = localizedNames ? undefined : featureIntro(slug);
   return [
     "## " + reportCopy.heading,
     "",
     ...(introduction ? [introduction, ""] : []),
-    featuresNote(report.rows),
+    ...(localizedNames ? [] : [featuresNote(report.rows), ""]),
+    "[How we check feature support](" + evidenceUrl + "#feature-checks)",
     "",
-    "[How we verify features](" + evidenceUrl + "#feature-checks)",
-    "",
-    ...report.rows.flatMap(({ name, values, note, sources, mod, tested }) => [
-      "### " + name,
-      "",
-      ...report.apps.map((app, i) => {
-        const status = values.at(i);
-        if (!status) throw new Error(`Missing feature status: ${app}/${name}`);
-        const text =
-          app +
-          " · " +
-          (status === "mod"
-            ? app === "Compositor"
-              ? "Compare edits"
-              : mod
-            : labels[status]) +
-          (tested?.includes(i) ? " (hands-on)" : "");
-        return (
-          "- " + (sources[i] ? "[" + text + "](" + sources[i] + ")" : text)
-        );
-      }),
-      "",
-      ...(note ? [note, ""] : []),
-    ]),
+    ...report.rows.flatMap(
+      ({ name, values, note, sources, mod, tested }, rowIndex) => [
+        "### " + (localizedNames?.[rowIndex] ?? name),
+        "",
+        ...report.apps.map((app, i) => {
+          const status = values.at(i);
+          if (!status)
+            throw new Error(`Missing feature status: ${app}/${name}`);
+          const text =
+            app +
+            " · " +
+            (status === "mod"
+              ? app === "Compositor"
+                ? "Compare edits"
+                : mod
+              : labels[status]) +
+            (tested?.includes(i) ? " (hands-on)" : "");
+          return (
+            "- " + (sources[i] ? "[" + text + "](" + sources[i] + ")" : text)
+          );
+        }),
+        "",
+        ...(note && !localizedNames ? [note, ""] : []),
+      ],
+    ),
     reportCopy.date,
     "",
   ];
+}
+
+export type FeatureRowTranslation = { english: string; name: string };
+export type FeatureRowRegistry = Partial<
+  Record<string, Partial<Record<string, FeatureRowTranslation>>>
+>;
+type TrackerEntry = NonNullable<(typeof additionalFeatures)[string]>;
+export type AssembledFeatureRows = {
+  report: FeatureGrid;
+  rows: (FeatureGrid["rows"][number] & { tracker?: boolean })[];
+  combined: TrackerEntry | undefined;
+  tracker: TrackerEntry | undefined;
+  appendix: TrackerEntry | undefined;
+};
+export const statusTextKeys: Record<Status, string> = {
+  verified: "features.supported",
+  mod: "features.withMod",
+  partial: "features.partial",
+  missing: "features.unavailable",
+  unknown: "features.unverified",
+};
+/** The one assembly every edition renders: grid rows, combined extras, tracker appendix. */
+export function assembleFeatureRows(
+  slug: string,
+  grid?: FeatureGrid,
+): AssembledFeatureRows | undefined {
+  const report = grid ?? featureReport(slug);
+  if (!report) return undefined;
+  const tracker = sharedEntry(additionalFeatures, slug);
+  // A two-column checklist is only comparable when both products line up.
+  const combined =
+    tracker &&
+    report.apps.length === 2 &&
+    report.apps.includes(tracker.app) &&
+    report.apps.includes(tracker.reference)
+      ? tracker
+      : undefined;
+  const rows = (
+    combined
+      ? report.rows.concat(
+          combined.rows.map((row, i) => ({
+            id: "extra-" + (i + 1),
+            name: row.feature,
+            note: row.note,
+            sources: report.apps.map((name) =>
+              name === combined.app ? row.url : row.originalUrl,
+            ),
+            values: report.apps.map(
+              (name): Status =>
+                name === combined.app
+                  ? row.status
+                  : row.originalUrl
+                    ? "verified"
+                    : "unknown",
+            ),
+            tracker: true,
+          })),
+        )
+      : report.rows
+  ) as AssembledFeatureRows["rows"];
+  const appendix =
+    !combined && tracker && report.apps.includes(tracker.app)
+      ? tracker
+      : undefined;
+  return { report, rows, combined, tracker, appendix };
+}
+export function featureRowKey(row: {
+  id: string;
+  name: string;
+  tracker?: boolean;
+}) {
+  return row.tracker ? "tracker:" + row.name : row.id;
+}
+/**
+ * Localized row names, or undefined when any row lacks a valid translation.
+ * A missing row never renders partially: the caller omits the whole table.
+ */
+export function resolveLocalizedFeatureRows(
+  locale: string,
+  slug: string,
+  rows: readonly { id: string; name: string; tracker?: boolean }[],
+  registry: FeatureRowRegistry,
+): string[] | undefined {
+  if (locale === "en-US") return rows.map((row) => row.name);
+  const guide = registry[slug];
+  if (!guide) return undefined;
+  const names: string[] = [];
+  for (const row of rows) {
+    const entry = guide[featureRowKey(row)];
+    if (!entry || entry.english !== row.name) return undefined;
+    names.push(entry.name);
+  }
+  return names;
+}
+export function missingFeatureTranslations(
+  locale: string,
+  slug: string,
+  rows: readonly { id: string; name: string; tracker?: boolean }[],
+  registry: FeatureRowRegistry,
+) {
+  if (locale === "en-US") return [];
+  const guide = registry[slug];
+  return rows.flatMap((row) => {
+    const entry = guide?.[featureRowKey(row)];
+    return !entry || entry.english !== row.name
+      ? [{ rowId: featureRowKey(row), english: row.name }]
+      : [];
+  });
+}
+const warnedMissing = new Set<string>();
+/** Print what is missing; a missing translation must never block the English page from shipping. */
+export function warnMissingFeatureTranslations(
+  locale: string,
+  slug: string,
+  rows: readonly { id: string; name: string; tracker?: boolean }[],
+  registry: FeatureRowRegistry,
+) {
+  for (const { rowId, english } of missingFeatureTranslations(
+    locale,
+    slug,
+    rows,
+    registry,
+  )) {
+    const key = locale + "|" + slug + "|" + rowId + "|" + english;
+    if (warnedMissing.has(key)) continue;
+    warnedMissing.add(key);
+    console.warn(
+      "MISSING_TRANSLATION locale=" +
+        locale +
+        " guide=" +
+        slug +
+        " row=" +
+        rowId +
+        " english=" +
+        JSON.stringify(english),
+    );
+  }
 }

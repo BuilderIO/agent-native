@@ -9,8 +9,6 @@ export const claudeCode: OriginalGuide = {
     {
       src: "/store-preview/guides/claude-code/claude-code-editor.webp",
       alt: "VS Code with a TypeScript file in the middle and a Claude Code conversation on the right that has written a test file",
-      caption:
-        "Claude Code writes a test for the currency function open in VS Code.",
       source: "https://code.claude.com/docs/en/vs-code",
       width: 2440,
       height: 1236,
@@ -18,8 +16,6 @@ export const claudeCode: OriginalGuide = {
     {
       src: "/store-preview/guides/claude-code/claude-code-sessions.webp",
       alt: "Claude Code in a terminal with one session needing input, one working and two completed",
-      caption:
-        "Claude Code puts a question about a failed request above the jobs that can carry on without you.",
       source: "https://code.claude.com/docs/en/agent-view",
       width: 1872,
       height: 680,
@@ -28,27 +24,79 @@ export const claudeCode: OriginalGuide = {
   plans:
     "Claude Code is included with Claude Pro at $20 a month or $200 a year, and with the $100 and $200 plans. API accounts pay by use. Checked December 2026.",
   choices: [
-    [
-      "Antigravity CLI",
-      "https://antigravity.google/product/antigravity-cli",
-      "for working in the terminal with Google’s models",
-    ],
+    {
+      name: "Antigravity CLI",
+      href: "https://antigravity.google/product/antigravity-cli",
+      fit: "for working in the terminal with Google’s models",
+    },
   ],
   guideLink: "See Claude Code alternatives",
   performance: {
     summary:
-      "**In our scripted terminal test, Claude Code was quicker at reading and changing files. OpenCode was quicker at searching.** Reading 200 files one at a time took Claude Code 10 seconds and OpenCode 40, counting only the apps’ own time. Finding 100 phrases in a big project took OpenCode 5.7 seconds and Claude Code 7.4. No AI model ran, and a model’s thinking time would come on top. Counting the half-second wait our test gave each scripted reply would raise OpenCode’s speed grade from D to B, though the gap in seconds stays about the same.",
+      "Claude Code and Codex CLI were neck and neck. Both saved about 19 seconds over OpenCode when reading 200 files, but searches were close across all three. Scripted replies leave out the time an AI model spends thinking.",
     scope:
-      "The apps’ own time on three scripted terminal jobs, three rounds each, on one M2 Pro Mac. No AI model ran.",
+      "The apps’ own time on three scripted terminal jobs, three rounds each. No AI model ran.",
     method:
-      "On December 23, 2026, we ran Claude Code 2.1.355 and OpenCode 2.6.7 in a terminal and switched which went first each round. A stand-in for the AI model on the same Mac gave both the same scripted replies. We timed from pressing Return to the last reply on screen, then took out the half second each scripted reply waited. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that.",
+      "On December 25, 2026, we ran Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 in a terminal, one after the other on the same Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Each app ran three rounds, and we threw none out. Each app read 40 TypeScript files from VS Code in full, added “and contributors” to one copyright line in each, and ran git diff --stat to sum up the changes. In two more jobs, each app read 200 other VS Code files in full, one at a time, and searched Git’s source code for the same 100 phrases in five batches of 20. We checked the searches against 1,066 expected matches. These batches are larger than most individual coding requests. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A server on that same Mac sent scripted replies. We subtracted the time each app spent waiting for those replies. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that.",
     limits:
-      "These times say nothing about how good the code is or how fast a model answers. The grade leaves out the half-second wait we gave each scripted reply. With those waits counted, OpenCode would get a B instead of a D. In the two file jobs, each file read and each change was a separate step. This version of Claude Code offered no separate search tool, so our script had it run its built-in search program as a terminal command, once per phrase. Starting each one is part of its time. OpenCode used its built-in search and kept its undo snapshots on, as it comes.",
+      "We didn’t time starting the apps or typing the prompt. With a real AI model you also wait for its replies, so the difference will feel smaller. This test says nothing about how fast or how good a model’s answers are. We timed Codex CLI after the other two and worked out all three grades again. That moved Claude Code from 100 to 99.",
     evidence: "How we timed it, and every run",
-    shortLabels: {
-      "Read 40 files and change them": "Change 40 files",
-      "Search a large project for 100 phrases": "Find 100 phrases",
-    },
   },
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "opencode-review",
+      heading: "Can you undo every change in a large edit?",
+      body: "**Commit before handing over a large edit.** OpenCode says its undo needs Git and skips ignored files and new files over 2 MB. Anthropic says Claude Code can miss changes made only by shell commands and most edits by helper agents.",
+      images: [
+        {
+          label: "OpenCode",
+          src: "/store-preview/guides/opencode-review/opencode-changes.webp",
+          alt: "Changes to a file in OpenCode’s terminal app, with removed lines in red, added lines in green and five passing tests below",
+          width: 2130,
+          height: 1270,
+        },
+        {
+          label: "Claude Code",
+          src: "/store-preview/guides/opencode-review/claude-code-review.webp",
+          alt: "Claude Code’s desktop app listing changes file by file, with removed lines in red and added lines in green",
+          width: 1800,
+          height: 1073,
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "OpenCode’s desktop app",
+          href: "https://opencode.ai/desktop",
+        },
+        ", ",
+        {
+          text: "Claude Code’s desktop app",
+          href: "https://code.claude.com/docs/en/desktop",
+        },
+        ", ",
+        {
+          text: "How undo works in OpenCode",
+          href: "https://opencode.ai/docs/snapshots/",
+        },
+        ", ",
+        {
+          text: "How undo works in Claude Code",
+          href: "https://code.claude.com/docs/en/checkpointing",
+        },
+        ", ",
+        {
+          text: "OpenCode’s own picture",
+          href: "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
+        },
+        ", ",
+        {
+          text: "Claude Code’s own picture",
+          href: "https://claude.com/resources/articles/preview-review-and-merge-with-claude-code",
+        },
+        ".",
+      ],
+    },
+  ],
 };

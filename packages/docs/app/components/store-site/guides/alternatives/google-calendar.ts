@@ -3,9 +3,20 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleCalendarAlternatives: AlternativesGuide = {
   slug: "google-calendar",
+  credits: [
+    {
+      text: "Google Calendar picture: This needs a paid plan.",
+    },
+    {
+      text: "Thunderbird pictures: The studio and its mail are made up, and the events are made up.",
+    },
+    {
+      text: "Agent-Native Calendar picture: Our published picture shows the Focus Blocks mod suggesting three free slots, with invented events. We haven’t tried the mod.",
+    },
+  ],
   lead: "Google Calendar already lets people book time with you. **Thunderbird** is a free calendar app that can show your Google events on your computer. We make **Agent-Native Calendar**, which works with those same calendars. **What do you gain by opening a second app, and when is Google Calendar enough?**",
   overview:
-    "Try Thunderbird first if you want a free desktop calendar that can show your Google events, with no new account. Try Agent-Native Calendar if you’re curious about its mods and can use a Google account with nothing important in it. Stay with Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
+    "Thunderbird is a free desktop calendar that can show your Google events, with no new account. Agent-Native Calendar works with the same calendars and can be changed with mods. It’s an alpha, so try it with a Google account that has nothing important in it. There’s less reason to leave Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
   original: {
     intro:
       "People use Google Calendar to share schedules at home and at work, and there’s a free version.",
@@ -13,22 +24,20 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
         alt: "Google’s illustration of setting bookable hours in Google Calendar",
-        caption: "Setting bookable hours in Google Calendar.",
         source:
           "https://workspace.google.com/resources/appointment-scheduling/",
       },
       {
         src: "/store-preview/guides/google-calendar-alternatives/google-calendar-conflict-check-by-google.webp",
         alt: "Google’s illustration of choosing which calendars block a booking in Google Calendar",
-        caption:
-          "Choosing which calendars block a booking in Google Calendar, on a paid plan.",
+        caption: "This needs a paid plan.",
         source:
           "https://workspace.google.com/resources/appointment-scheduling/",
       },
     ],
     review: {
       intro:
-        "Google Calendar is a grid of colored blocks, one color for each calendar you keep. Click an empty hour, type a name and it’s booked. You can lay your family’s calendar over your own and see the clash before you agree to anything.",
+        "Google Calendar overlays several calendars — your family’s beside your own, say — so you can see the clash before you agree to anything.",
       good: [
         "**A household can run on it.** Make a calendar, share it, and everyone sees the dentist and the school play. One person says it “works way better” than what they used before.",
         "**It gets your attention.** Reminders pop up on your phone and computer.",
@@ -88,14 +97,12 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/google-calendar/calendar-thunderbird.webp",
           alt: "A working week in Thunderbird’s calendar with events from three calendars in three colors",
-          caption:
-            "Three calendars share one week, each in its own color. The events are made up.",
+          caption: "The events are made up.",
         },
         {
           src: "/store-preview/guides/google-calendar/mail-thunderbird.webp",
           alt: "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right",
-          caption:
-            "Folders, messages and the open order side by side in Thunderbird on Linux. The studio and its mail are made up.",
+          caption: "The studio and its mail are made up.",
         },
       ],
       review: {
@@ -157,7 +164,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp",
           alt: "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom",
           caption:
-            "Our published picture of Agent-Native Calendar shows the Focus Blocks mod suggesting three free slots. We haven’t tried the mod.",
+            "The published picture of Agent-Native Calendar shows the Focus Blocks mod suggesting three free slots, with invented events. The mod itself is untested.",
         },
       ],
       review: {
