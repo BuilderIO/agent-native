@@ -1214,9 +1214,13 @@ export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
 
+// Keep the package pinned for existing installs, but stop offering it on the site and in Desktop.
+export const withdrawnMods = new Set(["photocraft-smooth-brush"]);
+
 // Listed here before a Desktop or an-mod release includes them. An app ID also holds
 // its mods. Remove an ID to bring Get back.
 const unreleased = new Set([
+  ...withdrawnMods,
   "excalidraw-run-diagram",
   "figcraft-explode-layers",
   "notecraft-find-broken-links",
