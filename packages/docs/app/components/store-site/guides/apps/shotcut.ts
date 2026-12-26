@@ -167,48 +167,6 @@ export const shotcut: AppGuide = {
   stories: [
     {
       kind: "story",
-      id: "can-you-trust-shotcut-with-a-long-project",
-      heading: "Can you trust Shotcut with a long project?",
-      blocks: [
-        {
-          text: [
-            "**Try a short project first.** We haven’t edited a full film by hand in Shotcut.",
-          ],
-        },
-        {
-          text: [
-            "One reviewer reported stuttering when playing a clip with text or an effect.",
-          ],
-        },
-        {
-          text: [
-            "Shotcut’s public code shows it keeps a recovery copy as you work and offers it when you reopen a project after a crash. It also keeps an older copy about once a day, **but only when you save.**",
-          ],
-        },
-        {
-          text: [
-            "Change Backup to Hourly in the settings and save often, so you have something recent to go back to.",
-          ],
-        },
-        {
-          text: [
-            "**Close your project before quitting.** Shotcut crashed every time we quit with a project open.",
-          ],
-        },
-        {
-          text: [
-            "Our saved work was intact, and it didn’t crash when we closed the project first.",
-          ],
-        },
-        {
-          text: [
-            "Keep a separate copy of your project and its footage. We didn’t test whether Shotcut could recover a long edit after a crash.",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "story",
       id: "sound",
       heading: "Can Shotcut keep music from drowning out a voice?",
       blocks: [
@@ -268,6 +226,48 @@ export const shotcut: AppGuide = {
     },
     {
       kind: "story",
+      id: "can-you-trust-shotcut-with-a-long-project",
+      heading: "Can you trust Shotcut with a long project?",
+      blocks: [
+        {
+          text: [
+            "**Try a short project first.** We haven’t edited a full film by hand in Shotcut.",
+          ],
+        },
+        {
+          text: [
+            "One reviewer reported stuttering when playing a clip with text or an effect.",
+          ],
+        },
+        {
+          text: [
+            "Shotcut’s public code shows it keeps a recovery copy as you work and offers it when you reopen a project after a crash. It also keeps an older copy about once a day, **but only when you save.**",
+          ],
+        },
+        {
+          text: [
+            "Change Backup to Hourly in the settings and save often, so you have something recent to go back to.",
+          ],
+        },
+        {
+          text: [
+            "**Close your project before quitting.** Shotcut crashed every time we quit with a project open.",
+          ],
+        },
+        {
+          text: [
+            "Our saved work was intact, and it didn’t crash when we closed the project first.",
+          ],
+        },
+        {
+          text: [
+            "Keep a separate copy of your project and its footage. We didn’t test whether Shotcut could recover a long edit after a crash.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "vertical",
       heading: "Can Shotcut turn a wide video into one for TikTok or Reels?",
       blocks: [
@@ -319,6 +319,28 @@ export const shotcut: AppGuide = {
     },
     {
       kind: "story",
+      id: "multicam",
+      heading: "Can Shotcut edit an interview filmed with two cameras?",
+      blocks: [
+        {
+          text: [
+            "Not the way Premiere Pro does. Shotcut’s feature list describes aligning clips by sound.",
+          ],
+        },
+        {
+          text: [
+            "We found no multicam switcher, so you cut between angles by hand on separate tracks. That’s fine for a short interview.",
+          ],
+        },
+        {
+          text: [
+            "If you film with several cameras every week, stay with Premiere Pro. Kdenlive’s manual describes switching between angles during playback, but we haven’t tried it.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "tracking",
       heading: "Can text follow something moving in Shotcut?",
       blocks: [
@@ -361,28 +383,6 @@ export const shotcut: AppGuide = {
         },
       ],
       credit: [...creditParts([works.fjords, works.macleod])],
-    },
-    {
-      kind: "story",
-      id: "multicam",
-      heading: "Can Shotcut edit an interview filmed with two cameras?",
-      blocks: [
-        {
-          text: [
-            "Not the way Premiere Pro does. Shotcut’s feature list describes aligning clips by sound.",
-          ],
-        },
-        {
-          text: [
-            "We found no multicam switcher, so you cut between angles by hand on separate tracks. That’s fine for a short interview.",
-          ],
-        },
-        {
-          text: [
-            "If you film with several cameras every week, stay with Premiere Pro. Kdenlive’s manual describes switching between angles during playback, but we haven’t tried it.",
-          ],
-        },
-      ],
     },
   ],
   questions: [
