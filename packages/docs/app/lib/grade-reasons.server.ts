@@ -1744,8 +1744,8 @@ export const gradeReasons: Partial<
     Cursor: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "When we opened Cursor without an account, we saw only the sign-in screen. We couldn’t check whether it saved our edit in the 10 projects.",
+        status: "Not tested",
       },
       Development: {
         sentence:
