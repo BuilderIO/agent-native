@@ -1,3 +1,4 @@
+import { clipSlide, materialcraftAtomic } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -34,6 +35,7 @@ export const materialcraft: AppGuide = {
     alt: "Connected blocks and a glazed green tile on a rounded cube in MaterialCraft on Mac",
   },
   slides: [
+    clipSlide(materialcraftAtomic),
     {
       src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
       alt: "A green glazed tile and the blocks that build it in MaterialCraft on Mac",

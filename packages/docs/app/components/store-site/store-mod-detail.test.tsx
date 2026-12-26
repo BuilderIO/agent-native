@@ -594,7 +594,8 @@ it.each(aloneMods.map((mod) => mod.id))(
   },
 );
 
-it.each(["ghostty-toggle-tabs", "univer-match-names"])(
+// oracle-change: Match names in Univer now shows a clip instead of a pair of pictures.
+it.each(["ghostty-toggle-tabs"])(
   "shows the verified pair for %s at its natural dimensions",
   (id) => {
     const mod = findMod(id);

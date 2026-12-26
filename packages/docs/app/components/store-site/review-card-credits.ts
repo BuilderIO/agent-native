@@ -40,9 +40,6 @@ export const reviewCardCredits: Partial<
     note: "Self-hosted version, demo data.",
   },
   "/store-preview/guides/premiere-pro/main-shotcut.webp": { credits: [fjords] },
-  "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp": {
-    note: "Mac app.",
-  },
   "/store-preview/mods/mail-priority-inbox.webp": {
     note: "Shown with our priority inbox mod.",
   },

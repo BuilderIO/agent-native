@@ -1060,7 +1060,8 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
     // oracle-change: Thunderbird adds a third screenshot to the Outlook guide.
     const count = { tinypng: 1, lucidchart: 2, miro: 1, outlook: 3 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
-    expect(Boolean(screenshots[0]?.includes("/mermaid-review/"))).toBe(
+    // oracle-change: Mermaid opens both guides with the first picture of its new clip.
+    expect(Boolean(screenshots[0]?.includes("/mermaid-clip"))).toBe(
       slug === "miro" || slug === "lucidchart",
     );
     for (const screenshot of screenshots) {
