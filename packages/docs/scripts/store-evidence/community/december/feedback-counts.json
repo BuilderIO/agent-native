@@ -1535,14 +1535,31 @@
   },
   "Compositor": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "OS X Daily",
+        "counts": [2, 1, 0],
+        "href": "https://osxdaily.com/2026/09/21/check-out-compositor-for-mac-a-free-lightweight-photoshop-alternative/"
+      }
+    ],
     "bugReports": {
       "GitHub": 28
     }
   },
   "Concat": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "note",
+        "counts": [0, 1, 0],
+        "href": "https://note.com/uminami24/n/n22247cae0688"
+      },
+      {
+        "label": "NodeLoc",
+        "counts": [0, 1, 0],
+        "href": "https://www.nodeloc.com/t/topic/116619"
+      }
+    ],
     "bugReports": {
       "GitHub": 60
     }
