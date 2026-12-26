@@ -757,8 +757,9 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We couldn’t find a fair way to time these apps against each other. Google Calendar works with Google’s servers, so our times would partly measure the internet connection.",
+        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
@@ -778,8 +779,9 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We couldn’t find a fair way to time these apps against each other. Google Calendar works with Google’s servers, so our times would partly measure the internet connection.",
+        status: "Can't test yet",
       },
     },
     Thunderbird: {
@@ -2031,8 +2033,9 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We couldn’t find a fair way to time these apps against each other. Google Calendar works with Google’s servers, so our times would partly measure the internet connection.",
+        status: "Can't test yet",
       },
     },
   },
