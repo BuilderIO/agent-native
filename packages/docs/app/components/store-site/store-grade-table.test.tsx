@@ -1639,6 +1639,46 @@ it.each([
   },
 );
 
+it.each([
+  [
+    "midjourney",
+    "Midjourney makes its pictures on its own servers, so we only timed apps that run on your own computer.",
+  ],
+  [
+    "tinypng",
+    "TinyPNG shrinks pictures on its own servers, so we only timed apps that work on your own computer.",
+  ],
+  [
+    "solidworks",
+    "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
+  ],
+] as const)(
+  "says why %s has no speed grade in its Performance panel",
+  (slug, note) => {
+    const guide = alternatives.find((entry) => entry.slug === slug);
+    assert(guide);
+    const scores = guideScores(guide);
+    expect(scores.originalScores.performance).toBeNull();
+    const product = originalGrades(
+      guide.name,
+      guide.name,
+      "",
+      scores.originalScores,
+      "reports-original",
+    );
+    const trial = scores.fieldwork?.trial;
+    assert(trial);
+    const panel = gradePanels({
+      product,
+      products: [product],
+      trials: [trial],
+    }).find((item) => item.label === "Performance");
+    const text = render(<>{panel?.panel}</>).container.textContent;
+    expect(text).toContain("has no speed grade");
+    expect(text).toContain(note);
+  },
+);
+
 it("shows localized grade labels with the original first", async () => {
   const guide = alternatives.find((entry) => entry.slug === "lightroom");
   assert.isDefined(guide);

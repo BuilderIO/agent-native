@@ -975,3 +975,14 @@ svgedit-select-matching-paint-result.webp
 Recorded in SVG-Edit 7.5.0 (MIT), Agent-Native web edition, with our Select
 matching paint mod, using a made-up sample drawing. We trimmed pauses and
 added the pointer.
+figcraft-check-tap-zones.mp4
+figcraft-check-tap-zones-result.webp
+figcraft-check-tap-zones-result-800.webp
+  Recorded in FigCraft 0.20.0 (MIT OR Apache-2.0) with the Check tap zones mod on our own made-up coffee order screen; the shop and prices are made up. We added the pointer overlay and kept the 48 px audit result as the poster.
+  Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910. Cleveland Museum of Art, CC0 (1991.314.1).
+  https://clevelandart.org/art/1991.314.1
+
+wordcraft-find-repeats.mp4
+wordcraft-find-repeats-result.webp
+wordcraft-find-repeats-result-800.webp
+  Recorded in WordCraft 0.21.0 (MIT OR Apache-2.0) with the Find repeats mod on a made-up Pilot rollout plan document. We added the pointer overlay and kept the highlighted match as the poster.

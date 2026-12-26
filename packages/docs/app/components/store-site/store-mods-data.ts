@@ -759,6 +759,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "A Harbor week note in Memos. Carry unfinished creates a new memo with its three open tasks, then the new memo is deleted.",
     },
   },
+  "wordcraft-find-repeats": {
+    src: "/store-preview/mods/wordcraft-find-repeats.mp4?v=54f0d14b96",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/wordcraft-find-repeats-result.webp?v=ba488627a4",
+      alt: "A made-up Pilot rollout plan in WordCraft. Choosing Review, Find repeats opens the side panel, selects the first repeated paragraph, clicks Next to highlight the matching copy in the document, then presses Escape to close the panel.",
+    },
+  },
   "wordcraft-check-acronyms": {
     src: "/store-preview/mods/wordcraft-check-acronyms.mp4?v=796fb3cc4d",
     width: 1280,
@@ -1025,6 +1035,16 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/pdfcraft-compare-ocr-result.webp?v=8424183b2c",
       alt: "OCR Verify open on a two-page scan with Compare embedded text turned on. Running OCR lists two word differences, applies one replacement, and undoes it back to the start.",
+    },
+  },
+  "figcraft-check-tap-zones": {
+    src: "/store-preview/mods/figcraft-check-tap-zones.mp4?v=2a049cbf54",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-check-tap-zones-result.webp?v=096cf7be98",
+      alt: "A made-up coffee order screen in FigCraft Dev Mode. Clicking Check tap zones and switching to 48 px highlights four undersized hotspots with amber dashed outlines and size badges, then Escape clears the outlines.",
     },
   },
   "figcraft-compare-gaps": {
