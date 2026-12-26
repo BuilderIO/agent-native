@@ -29,6 +29,8 @@ export const MAX_A2A_IDEMPOTENCY_KEY_CHARS = 128;
 const A2A_IDEMPOTENCY_INDEX = "idx_a2a_tasks_owner_scope_idempotency";
 const A2A_ORG_IDEMPOTENCY_INDEX = "idx_a2a_tasks_org_scope_idempotency";
 const A2A_RECOVERY_INDEX = "idx_a2a_tasks_recovery_created";
+const A2A_CONTEXT_HISTORY_INDEX = "idx_a2a_tasks_context_history";
+const MAX_A2A_CONTEXT_HISTORY_TASKS = 12;
 export const A2A_PERSONAL_OWNER_SCOPE = "__personal__";
 export const A2A_ORG_ID_OWNER_SCOPE_PREFIX = "__a2a_org_id__:";
 const MAX_TASK_LIST_PAGE_SIZE = 100;
@@ -137,6 +139,20 @@ export const a2aTasksStore = defineStore({
         );
         await ensureIndexExists(A2A_RECOVERY_INDEX, createRecoveryIndexSql);
         await ensureTableExists("a2a_approvals", createApprovalsSql);
+      },
+    },
+    {
+      name: "conversation-context-history",
+      run: async () => {
+        await ensureColumnExists(
+          "a2a_tasks",
+          "agent_id",
+          `ALTER TABLE a2a_tasks ADD COLUMN IF NOT EXISTS agent_id TEXT`,
+        );
+        await ensureIndexExists(
+          A2A_CONTEXT_HISTORY_INDEX,
+          `CREATE INDEX IF NOT EXISTS ${A2A_CONTEXT_HISTORY_INDEX} ON a2a_tasks (agent_id, lower(owner_email), lower(owner_scope), context_id, created_at, id) WHERE status_state IN ('completed', 'input-required')`,
+        );
       },
     },
   ],
@@ -435,6 +451,7 @@ export async function createTask(
   metadata?: Record<string, unknown>,
   ownerEmail?: string | null,
   ownerScope?: string | null,
+  agentId?: string | null,
 ): Promise<Task> {
   assertA2APersistablePayload(message, "A2A task message");
   assertA2APersistablePayload(metadata, "A2A task metadata");
@@ -454,7 +471,7 @@ export async function createTask(
   };
 
   await client.execute({
-    sql: `INSERT INTO a2a_tasks (id, context_id, status_state, status_timestamp, history, artifacts, metadata, owner_email, owner_scope, idempotency_key, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    sql: `INSERT INTO a2a_tasks (id, context_id, status_state, status_timestamp, history, artifacts, metadata, owner_email, owner_scope, agent_id, idempotency_key, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     args: [
       id,
       contextId ?? null,
@@ -465,6 +482,7 @@ export async function createTask(
       metadata ? JSON.stringify(metadata) : null,
       ownerEmail ?? null,
       ownerScope ?? "",
+      agentId ?? null,
       null,
       now,
       now,
@@ -481,6 +499,7 @@ export async function createOrReuseTask(
   ownerEmail: string | null,
   ownerScope: string | null,
   idempotencyKey: string | undefined,
+  agentId?: string | null,
 ): Promise<{ task: Task; reused: boolean }> {
   assertA2APersistablePayload(message, "A2A task message");
   assertA2APersistablePayload(metadata, "A2A task metadata");
@@ -496,6 +515,7 @@ export async function createOrReuseTask(
         metadata,
         ownerEmail,
         ownerScope,
+        agentId,
       ),
       reused: false,
     };
@@ -512,7 +532,7 @@ export async function createOrReuseTask(
     const now = Date.now();
     const timestamp = new Date().toISOString();
     await client.execute({
-      sql: `INSERT INTO a2a_tasks (id, context_id, status_state, status_timestamp, history, artifacts, metadata, owner_email, owner_scope, idempotency_key, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING`,
+      sql: `INSERT INTO a2a_tasks (id, context_id, status_state, status_timestamp, history, artifacts, metadata, owner_email, owner_scope, agent_id, idempotency_key, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING`,
       args: [
         id,
         contextId ?? null,
@@ -523,6 +543,7 @@ export async function createOrReuseTask(
         metadata ? JSON.stringify(metadata) : null,
         normalizedOwner,
         normalizedScope,
+        agentId ?? null,
         idempotencyKey,
         now,
         now,
@@ -1082,6 +1103,36 @@ export async function listTasksPage(
         ? { createdAt: Number(lastRow.created_at), id: String(lastRow.id) }
         : null,
   };
+}
+
+export async function getA2AConversationHistory(
+  taskId: string,
+  agentId: string,
+): Promise<Message[][]> {
+  if (!agentId.trim()) return [];
+
+  await ensureTable();
+  const { rows } = await getDbExec().execute(sql`
+    SELECT previous.history
+    FROM a2a_tasks AS current
+    JOIN a2a_tasks AS previous
+      ON previous.agent_id = current.agent_id
+      AND lower(previous.owner_email) = lower(current.owner_email)
+      AND lower(previous.owner_scope) = lower(current.owner_scope)
+      AND previous.context_id = current.context_id
+    WHERE current.id = ${sql.value(taskId)}
+      AND current.agent_id = ${sql.value(agentId)}
+      AND current.owner_email IS NOT NULL
+      AND current.owner_email <> ''
+      AND current.owner_scope <> ''
+      AND current.context_id IS NOT NULL
+      AND current.context_id <> ''
+      AND previous.status_state IN (${taskSql("completed")}, ${taskSql("input-required")})
+      AND (previous.created_at < current.created_at OR (previous.created_at = current.created_at AND previous.id < current.id))
+    ORDER BY previous.created_at DESC, previous.id DESC
+    LIMIT ${sql.value(MAX_A2A_CONTEXT_HISTORY_TASKS)}
+  `);
+  return rows.map((row) => JSON.parse(row.history as string) as Message[]);
 }
 
 export async function listTasks(contextId?: string): Promise<Task[]> {

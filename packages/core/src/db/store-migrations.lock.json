@@ -21,6 +21,10 @@
     {
       "name": "baseline",
       "checksum": null
+    },
+    {
+      "name": "conversation-context-history",
+      "checksum": null
     }
   ],
   "agent_harness_sessions": [
