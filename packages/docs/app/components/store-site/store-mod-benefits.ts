@@ -593,6 +593,25 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open notebook search, choose the area to check and select Find broken links.",
   },
+  "opendesign-comments": {
+    intro:
+      "Get feedback on a design comment without losing the thread it came from.",
+    points: [
+      "You can review the exact text before sending it to a connected assistant or cancel to keep it local.",
+      "The assistant’s reply comes back to the comment you asked about.",
+    ],
+    howTo:
+      "On your comment, choose Ask @Claude. Review the text before choosing Send to @Claude.",
+  },
+  "opendesign-check-tap-targets": {
+    intro: "Find buttons and links that may be hard to tap in a narrow layout.",
+    points: [
+      "You can step through the highlighted controls at the current preview width, then resize to check another layout.",
+      "The 24 and 44 pixel guides check size only. You’ll still need to judge spacing and other ways to reach the same action.",
+    ],
+    howTo:
+      "Open an HTML preview and choose Check tap targets. Press Escape to clear the highlights.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
