@@ -26,3 +26,17 @@ Read the whole rendered article at desktop and phone widths. From the opening al
 Check claims against primary sources and real use. Translate test findings into consequences for readers. Keep test procedures in the evidence. Read just the headings and highlighted phrases in order, then read the transitions aloud. Compare against a strong independent article and identify what this one helps a reader decide more easily. Revise the weakest part and inspect the full page again, including other guides that share the layout.
 
 Give readers a reason to trust a recommendation. Distinguish a recommendation from a firsthand observation. Credit outside experiences directly. Skip the extra paragraph when the example or table already does that job.
+
+## Writing and pictures
+
+These apply to listings, mods, reviews, comparisons, rankings and their Markdown versions.
+
+- Lead with what a buyer asks first, such as how familiar the app feels coming from the original. Save single shortcuts and settings for the details.
+- Aim for two sentences or fewer in a paragraph. Never drop a limit, failure or safety warning to get there.
+- Back every comparison with a specific difference you checked. If the original is the safer choice, name the feature that makes it so.
+- On apps used by designers and developers, cover developer handoff. Say what each side offers, including MCP where it matters.
+- Prefer what we saw by using the app or reading its code to “according to its docs”. Keep the attribution until someone has checked, and never present a claim from the docs as something we tested.
+- A picture or clip must show what its heading and text claim, at a size people can read on the page. Use a clip for motion and a still for a result.
+- Use polished, realistic examples instead of test files.
+- Leave out notes that don’t help a reader decide, such as which build a picture came from. Keep warnings, sources, dates and required credits. If a picture shows something a mod adds, name the mod where you describe that feature.
+- Fix a missing icon in the shared data and an uneven layout in the shared component. Check the layout with full, partial and missing data, such as when only one app has user quotes.
