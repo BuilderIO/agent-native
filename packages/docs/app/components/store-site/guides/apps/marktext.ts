@@ -20,7 +20,7 @@ export const marktext: AppGuide = {
     ],
     bad: [
       "**Save a copy before editing tables.** On Linux, saving after a title change cut off text in 212 rows of one file and two rows of another. Editing in source view (Ctrl+E) first kept the text in both files.",
-      "**Your Mac may block it at first.** MarkText’s release notes say the Mac download is unsigned. A Mac’s command-line check rejected our copy.",
+      "**Your Mac may block it at first.** MarkText’s release notes say the Mac download is unsigned. A Mac’s command-line check rejected it.",
       "**Check what you paste and export.** Two rows of tab-separated text we pasted into a table landed in one cell. A web page we saved on Linux had a picture link pointing to our own computer.",
     ],
   },
@@ -218,7 +218,7 @@ export const marktext: AppGuide = {
     ],
     [
       "Can I open MarkText on a Mac?",
-      "MarkText offers a Mac version, but its release notes say the download is unsigned. A Mac’s own command-line check rejected our copy. We tested MarkText on Linux.",
+      "MarkText offers a Mac version, but its release notes say the download is unsigned. A Mac’s own command-line check rejected it. We tested MarkText on Linux.",
       "MarkText 0.24.0 release notes",
       "https://github.com/marktext/marktext/releases/tag/v0.24.0",
     ],

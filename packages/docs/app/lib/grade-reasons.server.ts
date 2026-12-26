@@ -115,13 +115,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/apple-notes": {
-    AFFiNE: {
-      Performance: {
-        sentence:
-          "We tried AFFiNE and Memos on Linux. Only pasting and importing notes took long enough to time, and we need three such jobs for a grade.",
-        status: "Not graded",
-      },
-    },
     "Apple Notes": {
       Compatibility: {
         sentence:
@@ -398,13 +391,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
         status: "Can't test yet",
-      },
-    },
-    Zed: {
-      Compatibility: {
-        sentence:
-          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
-        status: "Not tested",
       },
     },
   },
@@ -1171,13 +1157,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/onenote": {
-    AFFiNE: {
-      Performance: {
-        sentence:
-          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
-        status: "Can't test yet",
-      },
-    },
     "Microsoft OneNote": {
       Compatibility: {
         sentence:
@@ -1661,7 +1640,7 @@ export const gradeReasons: Partial<
     MarkText: {
       Performance: {
         sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
+          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
         status: "Not tested",
       },
     },
@@ -1720,13 +1699,6 @@ export const gradeReasons: Partial<
         sentence:
           "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
         status: "Not graded",
-      },
-    },
-    Zed: {
-      Compatibility: {
-        sentence:
-          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
-        status: "Not tested",
       },
     },
   },
@@ -2420,14 +2392,14 @@ export const gradeReasons: Partial<
     MarkText: {
       Performance: {
         sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
+          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
         status: "Not tested",
       },
     },
     Typora: {
       Performance: {
         sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
+          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
         status: "Not tested",
       },
       Development: {
@@ -3062,13 +3034,6 @@ export const gradeReasons: Partial<
         sentence:
           "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
         status: "Not graded",
-      },
-    },
-    Zed: {
-      Compatibility: {
-        sentence:
-          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
-        status: "Not tested",
       },
     },
     Cursor: {

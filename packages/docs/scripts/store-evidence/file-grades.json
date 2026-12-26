@@ -826,6 +826,9 @@
     "label": "Projects that kept the exact edit",
     "total": 10,
     "passed": {},
+    "counts": {
+      "Zed": "0 of 10 projects kept our extra blank line at the end of package.json. Zed 1.33.0 defaults to one final newline, so we don’t grade that edit. All other content stayed intact."
+    },
     "separate": {
       "VS Code (OSS)": {
         "method": "save",
