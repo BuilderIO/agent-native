@@ -217,7 +217,7 @@ export const afterEffects: GuideData = {
     ],
     [
       "Can I send an EffectCraft project back to someone using After Effects?",
-      "**You can save an .aep, but check it in After Effects before you send it.** When we chose the missing clips again and saved our 20 test projects, every one lost video layers or showed color bars in After Effects.",
+      "**You can save an .aep, but check it in After Effects before you send it.** When we chose the missing clips again and saved our 20 test projects, eight lost video layers in EffectCraft and the other 12 showed color bars in After Effects.",
       "What EffectCraft writes to an .aep",
       "https://github.com/storytold/effectcraft/blob/main/docs/aep-export.md",
     ],
