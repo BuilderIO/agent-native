@@ -1,5 +1,6 @@
 import type { PluralLocaleMessages } from "./en-US";
 export { default as about } from "./guides/ja-JP/app-about.json";
+export { default as modBenefits } from "./guides/ja-JP/mod-benefits.json";
 
 const jaJP = {
   alternatives: {

@@ -2029,6 +2029,29 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
 };
 
+const localizedBenefits: Record<
+  string,
+  Partial<Record<Mod["id"], ModBenefits>>
+> = {};
+
+export function registerLocaleModBenefits(
+  locale: string,
+  units: Partial<Record<string, { t: string }>>,
+) {
+  const resolved: Partial<Record<Mod["id"], ModBenefits>> = {};
+  for (const [id, base] of Object.entries(benefits)) {
+    const key = `mod:${id}:`;
+    const intro = units[key + "intro"]?.t;
+    const howTo = units[key + "howTo"]?.t;
+    if (!intro || !howTo) continue;
+    const points = base.points.map(
+      (point, index) => units[key + "points." + index]?.t || point,
+    );
+    resolved[id as Mod["id"]] = { intro, points, howTo };
+  }
+  localizedBenefits[locale] = resolved;
+}
+
 export function modBenefits(id: Mod["id"], locale: string) {
-  return locale === "en-US" ? benefits[id] : undefined;
+  return locale === "en-US" ? benefits[id] : localizedBenefits[locale]?.[id];
 }
