@@ -37,9 +37,9 @@ Clip on the DeckCraft app page, recorded by us on Dec 24, 2026. The poster is th
   Photo by Tingwei Zhang on Unsplash. Cropped.
   https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
 
-Clip on the PdfCraft app page, recorded by us on Dec 26, 2026. The poster is the clip's first frame.
+Clip on the PdfCraft app page, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/pdfcraft-clip.mp4, pdfcraft-clip.webp
-  Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0) web edition organizing the TravelGuide photo pages. We captured it frame by frame, sped it up and added the pointer.
+  Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0, web edition). We trimmed static pauses, sped it up and added the pointer.
   https://github.com/storytold/pdfcraft
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630340/
