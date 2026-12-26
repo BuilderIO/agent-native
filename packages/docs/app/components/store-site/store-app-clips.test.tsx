@@ -84,7 +84,8 @@ it("plays an app’s clip in place of its first picture only", () => {
   expect(posters.filter((img) => img.closest("button"))).toHaveLength(1);
   const stills = posters.filter((img) => !img.closest("button"));
   expect(stills).toHaveLength(1);
-  const still = stills[0];
+  const still = stills.at(0);
+  if (!still) throw new Error("Missing the clip’s first picture");
   expect(still.getAttribute("alt")).toBe(clip.alt);
   expect(still.getAttribute("loading")).toBe("eager");
   // The other pictures don’t open on their own, so this one doesn’t either.
