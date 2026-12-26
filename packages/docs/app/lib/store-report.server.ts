@@ -314,9 +314,12 @@ const comparedApps = new Set(
   [
     ...alternatives.flatMap(({ apps, slug }) => [
       ...apps.flatMap(({ aliases = [] }) => aliases),
-      ...[...apps, ...(alternativesGuide(slug)?.outside ?? [])].flatMap(
-        ({ id, name }) => [id, name],
-      ),
+      ...[
+        ...apps,
+        ...(alternativesGuide(slug)?.outside ?? []).filter(
+          ({ ungraded }) => !ungraded,
+        ),
+      ].flatMap(({ id, name }) => [id, name]),
     ]),
     ...reviews.flatMap(({ id, name }) => [id, name]),
   ].map(identity),
@@ -394,7 +397,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
       ({ name }) => name === row.app,
     );
     const id = app?.id ?? outside?.id;
-    if (!id) return [];
+    if (!id || outside?.ungraded) return [];
     const sources = products[index]?.sources ?? [];
     const feedback = benchmarkFeedback(sources);
     return [

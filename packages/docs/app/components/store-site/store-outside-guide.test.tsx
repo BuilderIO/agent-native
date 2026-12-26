@@ -40,6 +40,7 @@ async function typoraPage(locale?: string) {
 
 afterEach(() => {
   vi.doUnmock("./guides");
+  vi.doUnmock("./guides/alternatives/vs-code");
   vi.resetModules();
 });
 
@@ -150,5 +151,81 @@ it("still rejects a guide with no alternatives at all", async () => {
   });
   await expect(import("./store-alternatives-data")).rejects.toThrow(
     "No alternatives on the typora page",
+  );
+});
+
+it("puts an app we don’t grade last and leaves every score and rank as it was", async () => {
+  const load = async () => {
+    const { alternativesGuide, inPageOrder } = await import("./guides");
+    const { alternatives } = await import("./store-alternatives-data");
+    const { appGrades } = await import("./store-grade-table");
+    const { guideScore } = await import("./store-file-results");
+    const { rankApps } = await import("./store-scoring");
+    const report = await import("../../lib/store-report.server");
+    const pages = await import("../../lib/alternatives-pages.server");
+    const { ranked } = rankApps(report.benchmarkRows().map(guideScore));
+    return {
+      outside: alternativesGuide("vs-code")?.outside ?? [],
+      sort: (apps: { id: string }[]) =>
+        inPageOrder("vs-code", apps, report.pageOrders()).map(({ id }) => id),
+      appGrades,
+      ranks: ranked.map(({ app, rank, score }) => [app, rank, score]),
+      scores: alternatives.map((guide) => {
+        const { rows, originalScores } = report.guideScores(guide);
+        return [guide.slug, rows, originalScores];
+      }),
+      pages: () => pages.buildAlternativesPages(undefined),
+    };
+  };
+  const before = await load();
+  vi.resetModules();
+  // Figma has a guide, a release history and its own file format, and none of them may count here.
+  vi.doMock("./guides/alternatives/vs-code", async (original) => {
+    const { vsCodeAlternatives: guide } =
+      await original<typeof import("./guides/alternatives/vs-code")>();
+    return {
+      vsCodeAlternatives: {
+        ...guide,
+        apps: { figma: { intro: "A design app." }, ...guide.apps },
+        outside: [
+          {
+            id: "figma",
+            name: "Figma",
+            icon: "figma.png",
+            href: "https://www.figma.com/",
+            action: "Visit Figma",
+            ungraded: true,
+          },
+        ],
+      },
+    };
+  });
+  const after = await load();
+  expect(after.ranks).toEqual(before.ranks);
+  expect(after.scores).toEqual(before.scores);
+  const [figma] = after.outside;
+  assert.isDefined(figma);
+  expect(after.sort([figma, { id: "zed" }, { id: "code-server" }])).toEqual([
+    ...before.sort([{ id: "zed" }, { id: "code-server" }]),
+    "figma",
+  ]);
+  const { overall, overallReason, cells } = after.appGrades(
+    figma,
+    "Figma",
+    undefined,
+    undefined,
+    "reports",
+  );
+  expect(overall).toBeNull();
+  expect(overallReason?.status).toBe("Not graded");
+  for (const { value, reason } of cells)
+    expect([value, reason?.status]).toEqual([null, "Not graded"]);
+  const markdown =
+    after.pages().find((entry) => entry.path === "/apps/alternatives/vs-code/")
+      ?.markdown ?? "";
+  const heading = "### [Figma](https://www.figma.com/)";
+  expect(markdown).toContain(heading + "\n\n- Overall · Not graded");
+  expect(markdown.lastIndexOf(heading)).toBeGreaterThan(
+    markdown.lastIndexOf("### [Zed]"),
   );
 });

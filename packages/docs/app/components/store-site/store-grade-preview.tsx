@@ -768,7 +768,8 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   const sources = useReportSources(props.reports);
   const graded = gradePanels(props).filter(({ label, value, tally }) =>
     value === null
-      ? tally ||
+      ? (props.product.ungraded && label === "Overall") ||
+        tally ||
         (label === "User feedback" && bar) ||
         (label === "Development" && item?.changes)
       : shown[gradeColumns.findIndex((grade) => grade === label)],

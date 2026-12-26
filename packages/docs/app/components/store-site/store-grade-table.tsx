@@ -2,6 +2,7 @@ import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconArrowDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
+import type { OutsideApp } from "./guides/types";
 import {
   customizationGrades,
   options,
@@ -26,6 +27,7 @@ import {
   originalValues,
   overallValue,
   pendingText,
+  ungradedValues,
   type GradeTextCopy,
   type GradeValue,
   type OriginalScores,
@@ -109,7 +111,15 @@ export function originalGrades(
 }
 
 function linked(
-  { overall, overallReason, pending, measured, original, cells }: ProductGrades,
+  {
+    overall,
+    overallReason,
+    pending,
+    measured,
+    original,
+    ungraded,
+    cells,
+  }: ProductGrades,
   anchors: string[],
 ) {
   return {
@@ -118,12 +128,13 @@ function linked(
     pending,
     measured,
     original,
+    ungraded,
     cells: cells.map((item, i) => ({ ...item, href: anchors[i] ?? "scoring" })),
   };
 }
 
 export function appGrades(
-  app: Pick<App, "id" | "name" | "icon">,
+  app: Pick<App, "id" | "name" | "icon"> & Pick<OutsideApp, "ungraded">,
   listed: string,
   row: RankingRows[number] | undefined,
   fieldwork: Fieldwork | undefined,
@@ -136,13 +147,18 @@ export function appGrades(
     listed,
     href,
     icon: <EvenIcon src={appIcon(app)} size={28} />,
-    ...linked(appValues(row && guideScore(row), development(app.name)?.score), [
-      "matrix",
-      row ? filesAnchor(row) : "scoring",
-      row && isTimed(row, fieldwork) ? "performance" : "scoring",
-      feedbackId,
-      "development",
-    ]),
+    ...linked(
+      app.ungraded
+        ? ungradedValues(app.name)
+        : appValues(row && guideScore(row), development(app.name)?.score),
+      [
+        "matrix",
+        row ? filesAnchor(row) : "scoring",
+        row && isTimed(row, fieldwork) ? "performance" : "scoring",
+        feedbackId,
+        "development",
+      ],
+    ),
   };
 }
 
@@ -443,7 +459,12 @@ function Row({
               ),
             });
           const grade =
-            value == null ? (
+            product.ungraded && i > 0 ? (
+              <span className={plain}>
+                <span aria-hidden>—</span>
+                <span className="sr-only">{text}</span>
+              </span>
+            ) : value == null ? (
               <span
                 className={
                   plain + (english && column === "Features" ? besideEdge : "")
