@@ -1088,6 +1088,40 @@ describe("vector gradient fills", () => {
     expect(html).not.toMatch(/<path d="M0 0[^>]*fill="none"/);
   });
 
+  it("paints each region of a vector with its own fill and winding rule", () => {
+    const solid = (r: number, g: number, b: number) => ({
+      type: "SOLID",
+      visible: true,
+      color: { r, g, b, a: 1 },
+    });
+    const html = renderFrame(
+      vectorDoc([solid(1, 1, 1)], {
+        fillGeometry: [
+          { commandsBlob: 0, windingRule: "NONZERO", styleID: 1 },
+          { commandsBlob: 0, windingRule: "ODD", styleID: 0 },
+          { commandsBlob: 0, windingRule: "NONZERO", styleID: 2 },
+          { commandsBlob: 0, windingRule: "NONZERO", styleID: 3 },
+        ],
+        vectorData: {
+          styleOverrideTable: [
+            { styleID: 1, fillPaints: [solid(1, 0, 0)] },
+            { styleID: 2, strokeCap: "ROUND" },
+            { styleID: 3, fillPaints: [] },
+          ],
+        },
+      }),
+    );
+    const regions = [
+      ...html.matchAll(/<path [^>]*fill-rule="(\w+)" fill="([^"]+)"/g),
+    ].map((match) => [match[1], match[2]]);
+    expect(regions).toEqual([
+      ["nonzero", "rgb(255, 0, 0)"],
+      ["evenodd", "rgb(255, 255, 255)"],
+      ["nonzero", "rgb(255, 255, 255)"],
+      ["nonzero", "none"],
+    ]);
+  });
+
   it("gives two instances of the same gradient vector distinct def ids", () => {
     const doc = vectorDoc([linearPaint]) as {
       nodeChanges: Array<Record<string, unknown>>;
