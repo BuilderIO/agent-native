@@ -34,6 +34,21 @@ import {
 } from "./store-scoring";
 
 const columnKeys = [...gradeColumns, "Price", "Customization"];
+
+/** Turns [text](address) into a link. */
+function Linked({ text }: { text: string }) {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part) => {
+    const [, label, href] = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part) ?? [];
+    return href ? (
+      <a key={part} className="underline underline-offset-4" href={href}>
+        {label}
+      </a>
+    ) : (
+      part
+    );
+  });
+}
+
 export const columnTextKeys: Record<string, string> = {
   Overall: "col.overall",
   Features: "col.features",
@@ -202,7 +217,8 @@ export function GradeTable({
         key={label + sentence}
         className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
       >
-        <strong className="font-medium">{label}:</strong> {sentence}
+        <strong className="font-medium">{label}:</strong>{" "}
+        <Linked text={sentence} />
       </p>
     ));
   const about = details.length + files.length + reasons.length > 0 || note;

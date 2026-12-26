@@ -6,6 +6,7 @@ import {
   within,
 } from "@testing-library/react";
 import type { ReactNode } from "react";
+import { MemoryRouter } from "react-router";
 import { afterEach, assert, it, expect } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
@@ -14,6 +15,7 @@ import {
   storeFieldwork,
 } from "../../lib/store-fieldwork.server";
 import { guideScores } from "../../lib/store-report.server";
+import { reviewReport } from "../../lib/store-review.server";
 import { reviews } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
@@ -26,6 +28,7 @@ import {
   type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
+import { appGrades, GradeTable } from "./store-grade-table";
 
 afterEach(cleanup);
 
@@ -465,8 +468,8 @@ it.each([
   );
 });
 
-// oracle-change: CapCut and Shotcut completed three rounds of four jobs on December 24.
-it("grades only the timed pair on CapCut and explains the Opening message", () => {
+// oracle-change: Kdenlive joined CapCut and Shotcut on December 25, with the same four jobs.
+it("grades the three timed apps on CapCut and explains the Opening message", () => {
   const guide = alternatives.find((page) => page.slug === "capcut");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -474,8 +477,11 @@ it("grades only the timed pair on CapCut and explains the Opening message", () =
   assert(trial);
   expect(originalScores.performance).toBe(100);
   const timed = rows.filter((row) => row.performance !== null);
-  expect(timed.map((row) => row.app)).toEqual(["Shotcut"]);
-  expect(timed.at(0)?.performance).toBeCloseTo(43.23, 2);
+  expect(timed.map((row) => row.app).sort()).toEqual(["Kdenlive", "Shotcut"]);
+  const speed = (app: string) =>
+    timed.find((row) => row.app === app)?.performance;
+  expect(speed("Shotcut")).toBeCloseTo(43.23, 2);
+  expect(speed("Kdenlive")).toBeCloseTo(27.07, 2);
   expect(trial.pairedGradeNotice).toContain("B for CapCut and C for Shotcut");
   const view = render(
     <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
@@ -490,6 +496,31 @@ it("grades only the timed pair on CapCut and explains the Opening message", () =
   expect(
     view.getByText(/Shotcut’s opening time includes that message\./),
   ).toBeTruthy();
+});
+
+it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {
+  for (const id of ["kdenlive", "shotcut"]) {
+    const review = reviews.find((item) => item.id === id);
+    assert(review);
+    const { score } = reviewReport(review);
+    expect([id, score.performance]).toEqual([id, null]);
+    const app = { id, name: review.name, icon: id + ".png" };
+    const { container } = render(
+      <MemoryRouter>
+        <GradeTable
+          products={[
+            appGrades(app, review.name, score, undefined, "reports-" + id),
+          ]}
+        />
+      </MemoryRouter>,
+    );
+    const link = container.querySelector(
+      'a[href="/apps/alternatives/capcut/#performance"]',
+    );
+    expect(link?.closest("p")?.textContent).toContain(
+      `We graded ${review.name}’s speed in our CapCut comparison.`,
+    );
+  }
 });
 
 // oracle-change: Pitch now has a timed trial for Open Slide and DeckCraft.
