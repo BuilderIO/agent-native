@@ -5,6 +5,7 @@ export const opendaw: AppGuide = {
   id: "opendaw",
   name: "openDAW",
   path: "/apps/reviews/opendaw/",
+  opensWithClip: true,
   title:
     "openDAW review: Can a free browser studio replace Ableton Live in 2027?",
   description:
@@ -25,7 +26,7 @@ export const opendaw: AppGuide = {
     bad: [
       "**Your VST plug-ins won’t load.** openDAW runs browser WebCLAP plug-ins instead, so songs built around VST synths need audio bounces or replacements.",
       "**The Agent-Native version blocks hardware input.** Microphone and MIDI keyboard recording work only on the openDAW website.",
-      "**The website and the Agent-Native version keep separate copies.** The Agent-Native version saves projects in its own profile, and its Mac app can’t save a project bundle (.odb) until we fix saving.",
+      "**The website and the Agent-Native version keep separate copies.** The Agent-Native version saves projects in its own profile. Save a project bundle (.odb) to keep a copy of your own.",
     ],
   },
   headline: "How does openDAW work next to Ableton Live?",
@@ -61,8 +62,8 @@ export const opendaw: AppGuide = {
         {
           app: "Project bundle (.odb)",
           cells: [
-            { status: "partial", text: "Website only" },
-            "Export a bundle on the openDAW website to move between computers; the Agent-Native Mac app can’t save one until we fix saving.",
+            { status: "partial", text: "Can be saved" },
+            "The openDAW website and the Agent-Native Mac app can both save one. We haven’t checked whether it opens with its sounds on another Mac.",
           ],
         },
       ],
@@ -106,7 +107,7 @@ export const opendaw: AppGuide = {
       blocks: [
         {
           text: [
-            "The openDAW website exports portable project bundles (.odb) that keep notes editable alongside a finished audio mix. The Agent-Native version stores projects and imported sounds in its own profile, and its Mac app can’t save a bundle until we fix saving.",
+            "Save the song as a project bundle (.odb). The openDAW website and the Agent-Native Mac app can both do that, and the notes stay editable. The Agent-Native version otherwise keeps projects and imported sounds in its own profile. We haven’t checked whether a bundle opens with its sounds on another Mac, so save a finished audio mix too.",
           ],
         },
       ],

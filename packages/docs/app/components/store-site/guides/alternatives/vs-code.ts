@@ -1,3 +1,4 @@
+import { clipSlide, zedEdit } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -185,6 +186,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/vs-code/d-zed-main.webp",
           alt: "Zed open on the scheduling project, with round-robin.ts code in the middle and the project files on the right",
         },
+        clipSlide(zedEdit),
         {
           src: "/store-preview/guides/vs-code/d-zed-git.webp",
           alt: "Reviewing changes in Zed.",

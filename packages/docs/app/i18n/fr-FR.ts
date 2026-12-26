@@ -180,8 +180,7 @@ const frFR = {
       intro:
         "Les mods ajoutent des fonctions à une application ou changent son apparence. Choisis-en un ci-dessous, ou dis à ton agent IA ce que tu veux.",
       all: "Tous",
-      title:
-        "Les mods changent l’apparence et le fonctionnement d’une application",
+      title: "Personnalisez vos applications open source avec des mods",
       body: "Ajoute un mod créé par quelqu’un d’autre, ou décris la modification voulue et demande à ton agent de la faire. Tu peux retirer un mod quand tu veux, ou partager le tien pour que d’autres l’utilisent. Les mods fonctionnent avec de nombreuses applications gratuites et open source d’Apps et mods.",
       developers:
         "Pour les développeurs, c’est comme un gestionnaire de paquets pour les modifications du code source d’une application.",
@@ -971,6 +970,8 @@ const frFR = {
         "Ancrez les outils en haut, avec les calques à gauche et les options de conception à droite.",
       "photocraft-history-wipe":
         "Faites glisser le séparateur pour comparer la zone de travail avec une version épinglée dans l’historique.",
+      "photocraft-clean-cutout":
+        "Détourez un sujet avec votre Mac. Si la fourrure remplit la photo et que votre Mac ne détecte aucun sujet, PhotoCraft utilise son détourage habituel.",
       "pdfcraft-compare-ocr":
         "Comparez le texte d’un PDF scanné avec une nouvelle reconnaissance OCR et n’appliquez que les corrections choisies.",
       "hyperframes-linked-narration":
@@ -1240,6 +1241,8 @@ const frFR = {
         "{{app}} est une alternative open source à {{product}}. Téléchargez-la gratuitement et personnalisez-la avec Agent-Native.",
       appInfo:
         "Téléchargez {{app}} gratuitement et personnalisez-la avec Agent-Native.",
+      unavailable: "{{name}} ne peut pas être installé pour le moment.",
+      spedUp: "Enregistrement accéléré.",
       get: "Obtenir dans Agent-Native",
       selectMod:
         "Sur la fiche de {{app}}, choisissez « {{name}} » dans les mods.",
@@ -1286,6 +1289,7 @@ const frFR = {
     tagline:
       "Des applis libres et gratuites que vous pouvez faire vôtres. Dites à votre agent IA quoi changer ou installez des mods de la communauté. Fonctionne avec votre abonnement Claude ou ChatGPT.",
     demo: "Installez deux mods dans FigCraft et demandez à Claude un outil pour ne modifier que le texte.",
+    appsPageTitle: "Applications open source gratuites à personnaliser",
     browseAll: "Voir toutes les applications",
     mods: "Mods gratuits",
     framework:
@@ -1425,6 +1429,8 @@ const frFR = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "Guides pratiques pour travailler avec des agents IA",
+    articlesPage: "Page {{page}}",
     recipeWhen: "Quand",
     howOften: "À quelle fréquence",
     filterRole: "Rôle",
@@ -1534,9 +1540,9 @@ const frFR = {
     love: "Ce que les utilisateurs adorent",
     miss: "Ce que les utilisateurs regrettent",
     countedOne:
-      "Nous avons pris en compte l’avis d’une personne. Une note nécessite {{reportsNeeded}} avis.",
+      "L’avis d’une seule personne. Une note nécessite {{reportsNeeded}} avis.",
     countedMany:
-      "Nous avons pris en compte les avis de {{count}} personnes. Une note nécessite {{reportsNeeded}} avis.",
+      "{{count}} avis de première main. Une note nécessite {{reportsNeeded}} avis.",
     reportsCount: "{{total}} avis",
     reportsCountOne: "{{total}} avis",
     noReports: "Aucun avis comptabilisé dans cet échantillon.",
@@ -1556,6 +1562,7 @@ const frFR = {
     label: "Thème : {{theme}}",
   },
   docs: {
+    app: "Application",
     navigateAria: "Parcourir les docs",
     pages: "Sommaire",
     onThisPage: "Sur cette page",
@@ -3741,6 +3748,9 @@ const frFR = {
     },
   },
   downloadPage: {
+    metaTitle: "Télécharger Agent-Native pour ordinateur",
+    metaDescription:
+      "Installez des applications open source et personnalisez-les avec des mods. Vérifiez la disponibilité de l’application pour Mac, Windows et Linux.",
     getApp: "Obtenir {{app}}",
     alreadyInstalled: "Vous avez déjà Agent-Native ?",
     makeMod: "Créer votre propre mod",
@@ -4473,8 +4483,18 @@ const frFR = {
     sourceLink: "gratuit et open source",
   },
   speed: {
+    pictureAppsTimed:
+      "Nos notes de vitesse pour InvokeAI et ComfyUI comparent uniquement ces deux applications, avec le même modèle sur le même Mac. Chaque image a tout de même pris au moins une minute dans les deux. Nous avons chronométré ComfyUI à partir du code public de son éditeur daté du 16 décembre 2026, et non la copie modifiée qu’installe notre bouton Obtenir. Midjourney ne faisait pas partie de ce test.",
     separateTests:
-      "Nous avons testé {{shared}} deux fois. Sa note vient du test avec {{other}}. La note pour {{extra}} vient d'un test distinct contre {{shared}}.",
+      "{{shared}} figure dans deux comparaisons. Sa note vient du test avec {{other}}. La note pour {{extra}} vient d'un test distinct contre {{shared}}.",
+    timedVersion:
+      "Nous avons chronométré {{app}} {{timed}}. Nous n’avons pas chronométré la version {{checked}}, utilisée pour la plupart des vérifications de cette page.",
+    timedMacDocs:
+      "Nous avons chronométré {{app}} {{timed}} sur Mac. La plupart des autres vérifications de cette page proviennent de sa documentation pour la version {{checked}}.",
+    lightroomClassicTimed:
+      "Nous avons chronométré Lightroom Classic, l’application de bureau comprise dans le même abonnement Adobe. Nous n’avons pas chronométré la nouvelle application Lightroom, car elle ouvre la bibliothèque du compte connecté. La note de vitesse de Lightroom Classic compte dans le score global de Lightroom.",
+    lightroomClassicGrade:
+      "darktable a obtenu un C, Lightroom Classic et RawTherapee un D. darktable a été le plus rapide pour éclaircir les photos, et Lightroom Classic pour les exporter. Lightroom Classic a mis beaucoup plus de temps que les autres à afficher un nouveau dossier, et RawTherapee a mis beaucoup plus de temps à éclaircir et à exporter les photos.",
   },
   grades: {
     app: "Application",
@@ -4494,6 +4514,8 @@ const frFR = {
     referenceNote:
       "Application de référence (—) : c’est elle qui définit le format de fichier. Son score de 100 en Compatibilité compte dans Global, mais ce n’est pas un résultat de test et il n’entre pas dans le pourcentage testé.",
     borderline: "limite",
+    borderlineNote:
+      "{{column}} ({{app}}): Cette note est limite. Le score va de {{low}} à {{high}} avec une série exclue.",
     roundOmitted: "avec une série exclue",
     rangeTo: "à",
   },
@@ -4522,19 +4544,29 @@ const frFR = {
     matrix: "Fonctionnalités",
     fileCompatibility: "Compatibilité",
     performance: "Performance",
-    workflows: "Flux de travail",
+    workflows: "Qu’en est-il à l’usage ?",
     prices: "Prix",
     reports: "Avis des utilisateurs",
     development: "Développement",
     customization: "Personnalisation",
     editorMods: "Mods",
     mods: "Mods",
-    recommendation: "Changerions-nous d’outil ?",
+    recommendation: "Faut-il changer d’outil ?",
     questions: "FAQ",
     scoring: "Comment nous notons",
   },
   prices: {
     heading: "Combien ça coûte ?",
+    free: "Gratuit",
+    freeTier: "Offre gratuite",
+    freeNonCommercial: "Gratuit pour un usage non commercial",
+    freeAppHosted: "App gratuite, 10 Go hébergés gratuitement",
+    freeServerExtra: "Logiciel gratuit, serveur en supplément",
+    includedWithMac: "Inclus avec le Mac",
+    unavailable: "Indisponible",
+    perMonth: "{{price}} par mois",
+    perYear: "{{price}} par an",
+    once: "{{price}} une seule fois",
   },
   features: {
     showAllFeatures: "Afficher les {{count}} fonctionnalités",
@@ -4547,12 +4579,12 @@ const frFR = {
     unverified: "Non vérifié",
     withMod: "Avec un mod",
     showSummary: "Afficher le résumé",
-    seeFullReport: "Voir le rapport complet",
+    seeFullReport: "Voir toutes les fonctionnalités",
     permalink: "Lien vers cette fonctionnalité",
     scroll:
       "Faites défiler le tableau horizontalement pour voir toutes les applications.",
-    method: "Comment nous vérifions les fonctionnalités",
-    diagramTests: "Tests de la bibliothèque de diagrammes",
+    method: "Comment nous vérifions la prise en charge des fonctionnalités",
+    diagramTests: "Résultats de la bibliothèque de diagrammes",
     handsOn: "Essai pratique",
     source: "Source",
     mod: "Mod",

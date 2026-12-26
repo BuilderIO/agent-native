@@ -143,7 +143,7 @@ function triple(counts: number[], name: string) {
 }
 
 export const feedbackMeaning =
-  "This shows how positive people’s posts about the app are. People post more often when something annoys them, so scores tend to run low.";
+  "These reports describe individual experiences. They don’t represent everyone who uses the app.";
 
 // Tables shorten "Brave Browser" to "Brave". The counts keep the full name.
 const countedName = (name: string) =>
@@ -320,7 +320,7 @@ export const evidenceLink = (href?: string) =>
   href?.startsWith("https://") ? href : undefined;
 /** The details behind a missing grade, once we’ve counted anyone. */
 export const countedReports = (n: number) =>
-  `We’ve counted ${n === 1 ? "one person’s report" : n + " people’s reports"}. A grade needs ${reportsNeeded}.`;
+  `${n === 1 ? "One person’s report" : n + " firsthand reports"}. A grade needs ${reportsNeeded}.`;
 
 function pool(sources: readonly Counted[]) {
   const [positive, mixed, negative] = [0, 1, 2].map((i) =>

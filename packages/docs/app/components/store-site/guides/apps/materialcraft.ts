@@ -1,3 +1,4 @@
+import { clipSlide, materialcraftAtomic } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -34,10 +35,12 @@ export const materialcraft: AppGuide = {
     alt: "Connected blocks and a glazed green tile on a rounded cube in MaterialCraft on Mac",
   },
   slides: [
+    clipSlide(materialcraftAtomic),
     {
       src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
       alt: "A green glazed tile and the blocks that build it in MaterialCraft on Mac",
-      caption: "This is MaterialCraft 0.5.0 on Mac.",
+      caption:
+        "A green glazed tile and the blocks that build it in MaterialCraft on Mac.",
     },
     {
       src: "/store-preview/guides/substance-3d-designer/tile-render-materialcraft.webp",
@@ -100,6 +103,23 @@ export const materialcraft: AppGuide = {
         },
       ],
       credit: [],
+    },
+    {
+      kind: "story",
+      id: "share-a-material",
+      heading: "Can someone else adjust your material later?",
+      blocks: [
+        {
+          text: [
+            "**Teammates can adjust your material in MaterialCraft or in TextureCraft’s desktop app.** Anyone can open your project in a browser without an account. To use the sliders in TextureCraft, they need both desktop apps installed.",
+          ],
+        },
+        {
+          text: [
+            "MaterialCraft can’t export an SBSAR file, so you can’t pass those sliders on to someone using Substance 3D Painter or a game engine plug-in. You can send finished texture images instead.",
+          ],
+        },
+      ],
     },
   ],
   takeaway:

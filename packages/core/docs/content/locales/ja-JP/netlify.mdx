@@ -1,13 +1,13 @@
 ---
-title: "Netlify"
-description: "Netlify CLI を使って、スタンドアロンの Agent-Native アプリを Netlify にデプロイし、スケールツーゼロ データベース向けの keep-warm を設定します。"
+title: "AI チャットアプリを Netlify にデプロイする"
+description: "本番データベースに接続し、Netlify CLI を使って HTTPS アドレスでアプリを公開します。Netlify は静的ファイルを配信し、サーバーコードを関数として実行します。"
 ---
 
-# Netlify
+# AI チャットアプリを Netlify にデプロイする {#netlify}
 
-Netlify がアプリをホストしてくれるため、サーバーを用意したり動かし続けたりする必要はありません。ビルドによって、アプリは Netlify が直接配信する静的ファイルと、Netlify が必要に応じて実行する関数に変換されます。また、Netlify はアプリに HTTPS 対応の公開アドレスを割り当てます。
+[Agent-Native の Chat テンプレート](/docs/template-chat) には、ログイン、会話履歴の保存、AI エージェントが実行できるサンプルアクションが含まれています。
 
-このガイドでは、スタンドアロン アプリを 1 つ、ゼロからデプロイする手順を説明します。アプリを作成し、本番用のデータベースと 2 つのシークレットを用意し、そのための Netlify サイトを作成し、データベースを準備してから、ビルドしてデプロイします。
+本番データベースに接続し、Netlify CLI を使って HTTPS アドレスでアプリを公開します。Netlify は静的ファイルを配信し、サーバーコードを関数として実行します。
 
 <Callout tone="info">
 

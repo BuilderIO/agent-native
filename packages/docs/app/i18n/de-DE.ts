@@ -177,7 +177,7 @@ const deDE = {
       intro:
         "Mods geben einer App neue Funktionen oder ändern ihr Aussehen. Hol dir unten einen Mod oder sag deinem KI-Agenten, was du möchtest.",
       all: "Alle",
-      title: "Mods ändern, wie eine App aussieht und funktioniert",
+      title: "Open-Source-Apps mit Mods anpassen",
       body: "Füge einen Mod hinzu, den jemand anderes erstellt hat, oder beschreibe die gewünschte Änderung und lass sie von deinem Agenten umsetzen. Du kannst einen Mod jederzeit entfernen oder deinen eigenen mit anderen teilen. Mods funktionieren mit vielen der kostenlosen Open-Source-Apps in Apps & Mods.",
       developers:
         "Für Entwickler ist es wie ein Paketmanager für Änderungen am Quellcode einer App.",
@@ -966,6 +966,8 @@ const deDE = {
         "Docke die Werkzeuge oben an, mit den Ebenen links und den Designoptionen rechts.",
       "photocraft-history-wipe":
         "Ziehe die Trennlinie, um die Arbeitsfläche mit einem angehefteten Stand im Verlauf zu vergleichen.",
+      "photocraft-clean-cutout":
+        "Stelle ein Motiv mit deinem Mac frei. Füllt Fell das Bild und erkennt dein Mac kein Motiv, nutzt PhotoCraft seine normale Funktion zum Freistellen.",
       "pdfcraft-compare-ocr":
         "Vergleiche den Text eines gescannten PDFs mit einer neuen Texterkennung und übernimm nur die Korrekturen, die du auswählst.",
       "hyperframes-linked-narration":
@@ -1235,6 +1237,8 @@ const deDE = {
         "{{app}} ist eine Open-Source-Alternative zu {{product}}. Lade die App kostenlos herunter und passe sie mit Agent-Native an.",
       appInfo:
         "Lade {{app}} kostenlos herunter und passe die App mit Agent-Native an.",
+      unavailable: "„{{name}}“ kann derzeit nicht installiert werden.",
+      spedUp: "Aufnahme beschleunigt.",
       get: "In Agent-Native holen",
       selectMod: "Wähle im Eintrag für {{app}} unter Mods „{{name}}“.",
       before: "Vorher",
@@ -1280,6 +1284,7 @@ const deDE = {
     tagline:
       "Kostenlose Open-Source-Apps, die du dir zu eigen machst. Sag deinem KI-Agenten, was er ändern soll, oder installiere Community-Mods. Funktioniert mit deinem Claude- oder ChatGPT-Abo.",
     demo: "Installiere zwei FigCraft-Mods und bitte Claude um ein Werkzeug nur für Text.",
+    appsPageTitle: "Kostenlose Open-Source-Apps zum Anpassen",
     browseAll: "Alle Apps ansehen",
     mods: "Kostenlose Mods",
     framework:
@@ -1412,6 +1417,8 @@ const deDE = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "Praktische Anleitungen für die Arbeit mit KI-Agenten",
+    articlesPage: "Seite {{page}}",
     recipeWhen: "Wann",
     howOften: "Wie oft",
     filterRole: "Rolle",
@@ -1520,9 +1527,9 @@ const deDE = {
     barMixed: "gemischt",
     barNegative: "negativ",
     countedOne:
-      "Wir haben den Nutzerbericht einer Person gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+      "Ein Nutzerbericht. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
     countedMany:
-      "Wir haben die Nutzerberichte von {{count}} Personen gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+      "{{count}} Nutzerberichte aus erster Hand. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
     reportsCount: "{{total}} Nutzerberichte",
     reportsCountOne: "{{total}} Nutzerbericht",
     noReports: "In dieser Stichprobe wurden keine Nutzerberichte gezählt.",
@@ -1543,6 +1550,7 @@ const deDE = {
     label: "Design: {{theme}}",
   },
   docs: {
+    app: "App",
     navigateAria: "Docs navigieren",
     pages: "Seiten",
     onThisPage: "Auf dieser Seite",
@@ -3723,6 +3731,9 @@ const deDE = {
     },
   },
   downloadPage: {
+    metaTitle: "Agent-Native Desktop herunterladen",
+    metaDescription:
+      "Installiere Open-Source-Apps und passe sie mit Mods an. Prüfe, ob die Desktop-App für Mac, Windows oder Linux verfügbar ist.",
     getApp: "{{app}} holen",
     alreadyInstalled: "Hast du Agent-Native schon?",
     makeMod: "Eigenen Mod erstellen",
@@ -4451,8 +4462,18 @@ const deDE = {
     sourceLink: "kostenlos und Open Source",
   },
   speed: {
+    pictureAppsTimed:
+      "Unsere Bewertungen für die Geschwindigkeit von InvokeAI und ComfyUI vergleichen nur diese beiden Apps, mit demselben Modell auf demselben Mac. Jedes Bild dauerte in beiden trotzdem mindestens eine Minute. Gemessen haben wir ComfyUI aus dem öffentlichen Code des Herstellers vom 16. Dezember 2026, nicht die angepasste Kopie, die unser „Holen“-Button installiert. Midjourney war nicht Teil dieses Tests.",
     separateTests:
-      "Wir haben {{shared}} zweimal getestet. Die Bewertung stammt aus dem Test mit {{other}}. Die Bewertung von {{extra}} stammt aus einem separaten Test gegen {{shared}}.",
+      "{{shared}} kommt in zwei Vergleichen vor. Die Bewertung stammt aus dem Test mit {{other}}. Die Bewertung von {{extra}} stammt aus einem separaten Test gegen {{shared}}.",
+    timedVersion:
+      "Wir haben die Geschwindigkeit von {{app}} {{timed}} gemessen. Version {{checked}}, die für die meisten Prüfungen auf dieser Seite verwendet wurde, haben wir nicht gemessen.",
+    timedMacDocs:
+      "Wir haben die Geschwindigkeit von {{app}} {{timed}} auf einem Mac gemessen. Die meisten übrigen Prüfungen auf dieser Seite stammen aus der Dokumentation zu Version {{checked}}.",
+    lightroomClassicTimed:
+      "Wir haben die Geschwindigkeit von Lightroom Classic gemessen, der Desktop-App aus demselben Adobe-Abo. Die neuere Lightroom-App haben wir nicht gemessen, weil sie die eigene Bibliothek des angemeldeten Kontos öffnet. Die Bewertung für die Geschwindigkeit von Lightroom Classic zählt zur Gesamtwertung von Lightroom.",
+    lightroomClassicGrade:
+      "darktable hat ein C erhalten, Lightroom Classic und RawTherapee ein D. Beim Aufhellen der Fotos war darktable am schnellsten, beim Exportieren Lightroom Classic. Lightroom Classic brauchte viel länger als die anderen, um einen neuen Ordner anzuzeigen, und RawTherapee brauchte viel länger, um die Fotos aufzuhellen und zu exportieren.",
   },
   grades: {
     app: "App",
@@ -4472,6 +4493,8 @@ const deDE = {
     referenceNote:
       "Referenz-App (—): Diese App gibt das Dateiformat vor. Ihre 100 Punkte bei Kompatibilität zählen in „Gesamt“ mit. Sie sind aber kein Testergebnis und zählen nicht zum getesteten Anteil in Prozent.",
     borderline: "Grenzfall",
+    borderlineNote:
+      "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",
     roundOmitted: "mit einer ausgelassenen Runde",
     rangeTo: "bis",
   },
@@ -4500,19 +4523,29 @@ const deDE = {
     matrix: "Funktionen",
     fileCompatibility: "Kompatibilität",
     performance: "Leistung",
-    workflows: "Arbeitsabläufe",
+    workflows: "Wie arbeitet es sich damit?",
     prices: "Preis",
     reports: "Nutzer-Feedback",
     development: "Entwicklung",
     customization: "Anpassung",
     editorMods: "Mods",
     mods: "Mods",
-    recommendation: "Würden wir wechseln?",
+    recommendation: "Lohnt sich der Wechsel?",
     questions: "FAQs",
     scoring: "Wie wir bewerten",
   },
   prices: {
     heading: "Was kostet es?",
+    free: "Kostenlos",
+    freeTier: "Gratis-Tarif",
+    freeNonCommercial: "Kostenlos für nicht kommerzielle Nutzung",
+    freeAppHosted: "Kostenlose App, 10 GB Hosting gratis",
+    freeServerExtra: "Kostenlose Software, Server extra",
+    includedWithMac: "Beim Mac dabei",
+    unavailable: "Nicht erhältlich",
+    perMonth: "{{price}} pro Monat",
+    perYear: "{{price}} pro Jahr",
+    once: "{{price}} einmalig",
   },
   features: {
     showAllFeatures: "Alle {{count}} Funktionen anzeigen",
@@ -4525,11 +4558,11 @@ const deDE = {
     unverified: "Nicht geprüft",
     withMod: "Mit Mod",
     showSummary: "Zusammenfassung zeigen",
-    seeFullReport: "Vollständigen Bericht ansehen",
+    seeFullReport: "Alle Funktionen ansehen",
     permalink: "Link zu dieser Funktion",
     scroll: "Wische über die Tabelle, um alle Apps zu sehen.",
-    method: "So prüfen wir Funktionen",
-    diagramTests: "Tests der Diagrammbibliothek",
+    method: "So prüfen wir, was unterstützt wird",
+    diagramTests: "Ergebnisse der Diagrammbibliothek",
     handsOn: "Selbst getestet",
     source: "Quelle",
     mod: "Mod",

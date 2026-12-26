@@ -1,3 +1,4 @@
+import { clipSlide, materialcraftAtomic } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -147,6 +148,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           alt: "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",
           caption: "This is MaterialCraft 0.5.0 on Mac.",
         },
+        clipSlide(materialcraftAtomic),
         {
           src: "/store-preview/guides/substance-3d-designer/tile-render-materialcraft.webp",
           alt: "A glazed green tile material on a preview ball, rendered in MaterialCraft",

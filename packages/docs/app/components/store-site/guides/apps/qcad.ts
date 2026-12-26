@@ -65,7 +65,7 @@ export const qcad: AppGuide = {
   compatibility: {
     heading: "Can I send an edited drawing back to AutoCAD?",
     table: {
-      rowLabel: "What you bring",
+      rowLabel: "AutoCAD round trip (18 DXFs, 2 DWGs)",
       takeaway:
         "Agree on DXF 2000 with the recipient before sending drawings back.",
       columns: ["Result", "What to expect"],

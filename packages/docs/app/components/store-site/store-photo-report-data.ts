@@ -41,7 +41,7 @@ export const labels = {
   partial: "Partial",
   missing: "Unavailable",
   unknown: "Unverified",
-  mod: "With mod",
+  mod: "With a mod",
 } as const;
 export type Status = keyof typeof labels;
 type Feature = readonly [
@@ -366,7 +366,7 @@ export function featureReportMarkdown(
     "",
     ...(introduction ? [introduction, ""] : []),
     ...(localizedNames ? [] : [featuresNote(report.rows), ""]),
-    "[How we verify features](" + evidenceUrl + "#feature-checks)",
+    "[How we check feature support](" + evidenceUrl + "#feature-checks)",
     "",
     ...report.rows.flatMap(
       ({ name, values, note, sources, mod, tested }, rowIndex) => [

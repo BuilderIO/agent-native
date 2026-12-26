@@ -300,6 +300,55 @@ export function connectionPoolRegressionSuite(postgresUrl: string) {
   }, 60_000);
 
   it(
+    "backs up a collaborator's live words with one database connection",
+    async () => {
+      const { saveYDocState, uint8ArrayToBase64 } =
+        await import("@agent-native/core/collab");
+      const { pageState } =
+        await import("./_adopt-document-snapshot.test-fixture.js");
+      const { default: adopt } = await import("./adopt-document-snapshot.js");
+      const live = pageState("Only in the editor.");
+      await saveYDocState(documentId, live, "Only in the editor.");
+      // oracle-change: Seed an eligible replacement, since revision zero
+      // must never overwrite active typing.
+      await database
+        .getDb()
+        .update(database.schema.documents)
+        .set({ bodyRevision: 1 })
+        .where(eq(database.schema.documents.id, documentId));
+      await getDbExec().execute({
+        sql: "UPDATE _collab_docs SET updated_at = ? WHERE doc_id = ?",
+        args: ["2000-01-01T00:00:00.000Z", documentId],
+      });
+      const result = await asUser(WRITER, () =>
+        adopt.run(
+          {
+            id: documentId,
+            revision: revisionToken(1, BODY),
+            adoptionUpdateBase64: uint8ArrayToBase64(pageState(BODY, live)),
+          },
+          { caller: "frontend", userEmail: WRITER },
+        ),
+      );
+      expect(result.status).toBe("adopted");
+      const { documentVersions } = database.schema;
+      const versions = await database
+        .getDb()
+        .select({
+          content: documentVersions.content,
+          ownerEmail: documentVersions.ownerEmail,
+        })
+        .from(documentVersions)
+        .where(eq(documentVersions.documentId, documentId))
+        .limit(2);
+      expect(versions).toEqual([
+        { content: "Only in the editor.", ownerEmail: OWNER },
+      ]);
+    },
+    TIMEOUT,
+  );
+
+  it(
     "links an existing related row through the frontend on the held connection",
     async () => {
       const source = await collection("Tasks");

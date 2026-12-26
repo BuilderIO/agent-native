@@ -281,13 +281,22 @@ export async function doesOnly(
   from: string,
   to: string,
   changes: readonly FileChange[],
-  mods?: string,
+  unedited?: string | readonly (readonly [string, string])[],
 ) {
+  const pairs: readonly (readonly [string, string])[] =
+    typeof unedited === "string" ? [[from, unedited]] : (unedited ?? []);
+  const isUnedited = async (path: string) => {
+    for (const [one, two] of pairs)
+      if ((await fileId(repo, one, path)) === (await fileId(repo, two, path)))
+        return true;
+    return false;
+  };
   const paths = await changedPaths(repo, from, to);
   for (const path of new Set([...paths, ...changes.map((c) => c.path)])) {
+    // Nobody but the mods changed this file, so no line in it is a person's.
+    if (await isUnedited(path)) continue;
     const now = await fileId(repo, from, path);
     const next = await fileId(repo, to, path);
-    if (mods && now === (await fileId(repo, mods, path))) continue;
     const change = changes.find((c) => c.path === path);
     if (!change) return false;
     if (now === change.before && next === change.after) continue;
@@ -508,4 +517,22 @@ export async function separateLines(
     ]);
   }
   return repo.tree();
+}
+
+/** Whether a patch was made from exactly these files, so its lines can't be anywhere else. */
+export async function madeFrom(repo: Repo, tree: string, patch: string) {
+  for (const part of patch.split(/^(?=diff --git )/m)) {
+    const path = /^diff --git a\/(.+) b\/\1$/m.exec(part)?.[1];
+    if (!path) {
+      if (part.trim()) return false;
+      continue;
+    }
+    const id = /^index ([a-f0-9]{7,40})\.\./m.exec(part)?.[1];
+    const now = (await fileId(repo, tree, path))?.split(" ")[2];
+    const same = now
+      ? id && now.startsWith(id)
+      : /^new file mode /m.test(part) && Boolean(id) && !/[^0]/.test(id);
+    if (!same) return false;
+  }
+  return true;
 }

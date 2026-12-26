@@ -377,3 +377,29 @@ it("does not put a live edit in twice when a proposal lacks it", async () => {
     await pglite.close();
   }
 });
+
+it("publishes nothing when a required pre-adoption write fails", async () => {
+  const docId = "adopt:failed-backup";
+  const { pglite, emit } = await setUp(docId);
+  const manager = await import("./ydoc-manager.js");
+  try {
+    await expect(
+      manager.adoptSnapshotOnce(docId, proposal(10), "revision-2", {
+        beforeCommit: async ({ committed }) => {
+          // oracle-change: The guard now receives the committed document instead of encoded bytes.
+          expect(xmlBody(Y.encodeStateAsUpdate(committed))).toBe(
+            "<paragraph>Alpha</paragraph>",
+          );
+          throw new Error("History unavailable");
+        },
+      }),
+    ).rejects.toThrow("History unavailable");
+    expect(emit).not.toHaveBeenCalled();
+    expect(xmlBody(await manager.getState(docId))).toBe(
+      "<paragraph>Alpha</paragraph>",
+    );
+  } finally {
+    manager.releaseDoc(docId);
+    await pglite.close();
+  }
+});

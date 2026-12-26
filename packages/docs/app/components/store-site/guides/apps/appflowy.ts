@@ -1,3 +1,4 @@
+import { appflowyCrew, clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -9,7 +10,7 @@ export const appflowy: AppGuide = {
   description:
     "AppFlowy suits people who like how Notion works but want their notes on their own computer. Keep Notion if other people depend on your workspace.",
   intro:
-    "AppFlowy brings Notion-style pages, tables and boards offline without an account, though local imports can shift dates and drop nearby image links.",
+    "AppFlowy lets you keep a project on your computer and see the same tasks on a board or a calendar. How much of a Notion workspace can you bring with you?",
   edition:
     "Tested December 2026 · AppFlowy 0.15.3 on a Mac, without an account (also runs on Windows, Linux, iPhone, iPad, Android and in a browser)",
   choice: "A free, open-source workspace much like Notion",
@@ -32,11 +33,12 @@ export const appflowy: AppGuide = {
       caption:
         "Without an account, AppFlowy imports text, Markdown and CSV files.",
     },
+    clipSlide(appflowyCrew),
   ],
   originalLead: "/store-preview/guides/notion/official-notion.webp",
   verdict: {
     intro:
-      "AppFlowy gives you Notion’s mix of pages, tables and boards without an account, and your work stays on your own computer. It suits one person at a desk much better than a team.",
+      "**AppFlowy is a good place to start a personal project offline.** Moving a shared project takes more care. Dates shifted in our local spreadsheet imports, and none of the 12 pages we sent back to Notion looked right there, even though every edit survived.",
     good: [
       "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline.",
       "**One list can be a table, a board and a calendar.** Add a board or a calendar to a table and it shows the same rows, so there’s only one list to keep up to date. AppFlowy’s guide says tables can also link to each other and use formulas. We haven’t tried either.",
@@ -51,19 +53,19 @@ export const appflowy: AppGuide = {
     ],
   },
   headline: "How does AppFlowy feel next to Notion?",
-  body: "If you know Notion, you can skip the tour. **AppFlowy opens straight to a page with no sign-up, mixing nested pages, pictures, checklists and tables.**",
+  body: "**A project can start as a page of notes.** Nest a page for each part of the work and put a checklist beside a picture, just as you would in Notion.",
   result:
-    "The same list of tasks can fill a board or a calendar without making a second copy.",
+    "When the checklist needs deadlines, a table gives you a calendar view as well as a place to record each task.",
   snag: "Without an account, we couldn’t use AppFlowy’s timeline or forms.",
   comparison: "Features",
   tradeoff:
-    "AppFlowy gives you Notion’s mix of pages and tables on your own computer. Sharing takes more setup. AppFlowy publishes its app as open source and licenses its sync server separately.",
+    "**Decide who needs access before you move.** Notion’s free plan lets you invite up to ten guests. AppFlowy’s free cloud plan is for one person. Its separate free server allows up to three guests, but it doesn’t work with the desktop or mobile apps.",
   compatibility: {
     heading: "Can you bring your Notion pages into AppFlowy?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Try one small Notion project first and compare its dates, pictures and round-trip Markdown formatting.",
+        "Try one small project first. Check deadlines and pictures in AppFlowy, then open an exported page in Notion to see whether the formatting holds.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -134,7 +136,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "getting-work-out-of-appflowy",
       heading: "Can you get your work out of AppFlowy again?",
-      body: "**Yes, but not everything in one go.** Individual pages export as PDF, HTML or Markdown, with pictures in a companion folder. Tables save as PDF or CSV. The Export Markdown mod can save a whole workspace as nested folders, but it skips attachments, chats and databases.",
+      body: "**Yes, but plan on some cleanup if you go back to Notion.** All 12 pages we returned as Markdown ZIP files kept our edits. None looked right. Notion showed formatting marks such as ## where we expected a subheading. We didn’t try importing the unpacked files separately.\n\nFor a copy to read, save a page as a PDF or HTML. Markdown exports put pictures in a companion folder. Tables save as PDF or CSV. The Export Markdown mod saves a whole workspace as nested folders but skips attachments, chats and databases.",
       images: [
         {
           label: "AppFlowy export menu",
@@ -153,7 +155,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "tables-boards-and-calendars-in-appflowy",
       heading: "Can one AppFlowy table be a board and a calendar too?",
-      body: "**Yes, so there’s only one list to keep up to date.** Group tasks by status on a board, or see their deadlines on a calendar. Timeline views need AppFlowy Pro.",
+      body: "**Yes. Put a task on the board by status and find it on the calendar by deadline.** Both views use the same row, so you only have to update it once. We could use both without an account. A timeline is a separate view that requires Pro in AppFlowy’s cloud.",
       images: [
         {
           label: "AppFlowy board",

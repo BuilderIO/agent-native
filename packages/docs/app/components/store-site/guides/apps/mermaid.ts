@@ -1,3 +1,4 @@
+import { clipSlide, mermaidTickets } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -35,6 +36,7 @@ export const mermaid: AppGuide = {
     alt: "Mermaid Live Editor with typed lines on the left and a diagram of who tells whom about a late flight on the right",
   },
   slides: [
+    clipSlide(mermaidTickets),
     {
       src: "/store-preview/guides/mermaid-review/board-mermaid.webp",
       alt: "The late flight plan in Mermaid Live Editor, with its text on the left and a lane each for operations, crew and passengers on the right",
@@ -71,7 +73,7 @@ export const mermaid: AppGuide = {
           app: "Mermaid text into Lucidchart",
           cells: [
             { status: "unknown", text: "Documented, not tested here" },
-            "Lucid says paid Lucidchart users can paste supported Mermaid text and edit it as code. “Disconnect from code” turns the diagram into shapes they can move. Swimlanes aren’t on Lucid’s supported list. We haven’t tested this, because we don’t have a separate Lucidchart test account.",
+            "Lucid says paid Lucidchart users can paste supported Mermaid text and edit it as code. “Disconnect from code” turns the diagram into shapes they can move. Swimlanes aren’t on Lucid’s supported list. We haven’t tested this.",
           ],
         },
         {

@@ -10,6 +10,7 @@ import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { pictureCredit } from "./guides/picture-credits";
 import { TerminalInstall } from "./store-command";
+import { withdrawnMods } from "./store-content";
 import { StoreModDetail } from "./store-mod-detail";
 import { isModIndexable, modDetail } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
@@ -29,7 +30,7 @@ import {
   modPicture,
   modPoster,
   mods,
-  modsForApp,
+  modCardVideo,
   modVideo,
   publicMods,
 } from "./store-mods-data";
@@ -101,16 +102,11 @@ it.each(mods.filter((mod) => modDetail(mod) && !needsTerminal(mod)))(
         .queryByRole("link", { name: "store.modDetail.get" })
         ?.getAttribute("href"),
     ).toBe(isReleasedMod(mod) ? "/download/#store=mod/" + mod.id : undefined);
-    // oracle-change: The note about simulated audio is gone. The new pictures show the whole editor with narration files that play.
-    const narration = ["", "-after"].map((step) =>
-      modPicture(`hyperframes-linked-narration${step}`),
+    // oracle-change: Linked narration plays its clip in place of its two pictures.
+    const alone = modVideo(mod)?.alone;
+    expect(alone ? heroes[0]?.getAttribute("src") : undefined).toBe(
+      alone?.poster,
     );
-    const shown = [...heroes].map((hero) => hero.getAttribute("src") ?? "");
-    const expected =
-      mod.id === "hyperframes-linked-narration"
-        ? narration
-        : shown.filter((src) => !narration.includes(src));
-    expect(shown).toEqual(expected);
   },
 );
 
@@ -237,18 +233,15 @@ it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits i
   );
 });
 
-it("offers View mod for Explode layers and Get mod for FigCraft's other mods", () => {
+// oracle-change: FigCraft's four large mods all have a clip now, so Explode layers is a small icon.
+it("offers Get mod for FigCraft's four large mods", () => {
   render(
     <MemoryRouter>
       <ReviewMods appId="figcraft" name="FigCraft" />
     </MemoryRouter>,
   );
-  expect(
-    screen.getAllByText("View mod").map((link) => link.getAttribute("href")),
-  ).toEqual(["/apps/mods/figcraft-explode-layers/"]);
-  expect(screen.getAllByText("Get mod")).toHaveLength(
-    modsForApp("figcraft").length - 1,
-  );
+  expect(screen.queryByText("View mod")).toBeNull();
+  expect(screen.getAllByText("Get mod")).toHaveLength(4);
 });
 
 it("shows NoteCraft's mods without Get buttons or an invitation to install", () => {
@@ -449,34 +442,16 @@ it.each(publicMods.filter((mod) => !modDetail(mod)))(
   },
 );
 
-it.each([
-  [
-    "excalidraw-slides",
-    "Photo: Carol M. Highsmith Archive, Library of Congress",
-    "https://www.loc.gov/item/2011630359/",
-  ],
-])("credits the photos under the still picture of %s", (id, text, link) => {
-  const mod = findMod(id);
-  const { container } = render(
-    <MemoryRouter>
-      <StoreModDetail mod={mod} />
-    </MemoryRouter>,
-  );
-  const picture = container.querySelector(`a[href="${modImage(mod)}"]`);
-  const credit = picture?.nextElementSibling;
-  expect(credit?.textContent).toBe(text);
-  expect(credit?.querySelector("a")?.getAttribute("href")).toBe(link);
-});
-
 const credited = mods.flatMap((mod) => {
   const picture = modDetail(mod)?.screenshot.split("?")[0] ?? "";
   const credit = pictureCredit(picture);
   return credit && !modVideo(mod)?.alone ? [{ id: mod.id, credit }] : [];
 });
 
+// oracle-change: Present frames shows its clip, with the recording credit, in place of the still.
 it("covers the credit under a clip and under a still", () => {
   expect(credited.map(({ id }) => id)).toEqual(
-    expect.arrayContaining(["vscode-canvas", "excalidraw-slides"]),
+    expect.arrayContaining(["vscode-canvas", "photocraft-keep-the-warp"]),
   );
 });
 
@@ -599,7 +574,7 @@ it.each(withPage.map((mod) => mod.id))(
   },
 );
 
-it.each(aloneMods.map((mod) => mod.id))(
+it.each(aloneMods.filter(modCardVideo).map((mod) => mod.id))(
   "shows the %s clip's small still on cards and rows",
   (id) => {
     const mod = findMod(id);
@@ -621,7 +596,34 @@ it.each(aloneMods.map((mod) => mod.id))(
   },
 );
 
-it.each(["ghostty-toggle-tabs", "univer-match-names"])(
+it("says when a mod can't be installed and plays its clip only on its own page", () => {
+  for (const id of withdrawnMods) {
+    const mod = findMod(id);
+    const { container } = render(
+      <SnackbarProvider>
+        <MemoryRouter>
+          <StoreModDetail mod={mod} />
+        </MemoryRouter>
+      </SnackbarProvider>,
+    );
+    expect(container.textContent).toContain("store.modDetail.unavailable");
+    expect(modCardVideo(mod)).toBeUndefined();
+  }
+});
+
+it("says that the Smooth brush recording was sped up", () => {
+  const { container } = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={findMod("photocraft-smooth-brush")} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(container.textContent).toContain("store.modDetail.spedUp");
+});
+
+// oracle-change: Match names in Univer now shows a clip instead of a pair of pictures.
+it.each(["ghostty-toggle-tabs"])(
   "shows the verified pair for %s at its natural dimensions",
   (id) => {
     const mod = findMod(id);

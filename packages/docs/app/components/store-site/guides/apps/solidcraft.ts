@@ -1,3 +1,4 @@
+import { solidworksPerformance } from "../solidworks-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -37,6 +38,7 @@ export const solidcraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**What happens after you model the part?** SolidCraft’s documentation lists a built-in workspace for rendering. SOLIDWORKS lists photorealistic rendering on Professional and Premium. For machining, SOLIDWORKS includes basic milling with a subscription, while SolidCraft lists it on its roadmap.",
+  performance: solidworksPerformance.summary,
   compatibility: {
     heading: "Can I bring my SOLIDWORKS parts with me?",
     table: {
@@ -62,7 +64,7 @@ export const solidcraft: AppGuide = {
         {
           app: "Part out for printing (STL/3MF)",
           cells: [
-            { status: "verified", text: "Export listed" },
+            { status: "verified", text: "Documented export" },
             "SolidCraft’s file guide lists STL and 3MF export. Check dimensions in your slicer before printing.",
           ],
         },
@@ -120,7 +122,7 @@ export const solidcraft: AppGuide = {
   takeaway:
     "**Try SolidCraft for new parts you plan to print.** Start with an enclosure or bracket, change a dimension and check the drawing before sending it out. For hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind. If you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
   feedback:
-    "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We relied on those guides for features and file support. SOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall. Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count. Last updated December 2026.",
+    "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We relied on those guides for features and file support, with one exception: we reopened a .sc design saved from the web version on a Mac. SOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall. Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count. Last updated December 2026.",
   original: "solidworks",
   studies: {},
   notes: {

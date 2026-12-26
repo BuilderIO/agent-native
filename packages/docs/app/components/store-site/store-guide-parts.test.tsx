@@ -122,8 +122,8 @@ it("credits a picture’s author instead of calling it a publisher image", () =>
   const view = render(
     <InterfaceGallery slides={[{ ...slide, source: "/photo", credit }]} />,
   );
-  // oracle-change: The label now says "Publisher image", because some of these pictures are illustrations.
-  expect(view.queryByText("Publisher image")).toBeNull();
+  // oracle-change: The label now says "Image from the publisher", because some of these pictures are illustrations.
+  expect(view.queryByText("Image from the publisher")).toBeNull();
   expect(
     view.getByRole("link", { name: "Kees, CC BY-SA 4.0" }).getAttribute("href"),
   ).toBe("/photo");
@@ -225,7 +225,7 @@ it("keeps the artist and updates the linked maker with the selected picture", ()
   expect(view.getByRole("link", { name: "OpenAI" }).getAttribute("href")).toBe(
     "https://apps.apple.com/us/app/chatgpt/id6448311069",
   );
-  expect(view.queryByText("Publisher image")).toBeNull();
+  expect(view.queryByText("Image from the publisher")).toBeNull();
   fireEvent.click(view.getByRole("button", { name: "Sample" }));
   expect(view.queryByRole("link", { name: "OpenAI" })).toBeNull();
 });

@@ -214,15 +214,18 @@ const speedGraded = new Set<string>(ranking.speedGrades);
 const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
 
 /** Apps whose posts on X all come from a day or two. */
-const xDates = new Map([
-  ["Codex CLI", " from December 20 and 21, 2026"],
-  ["Hermes Agent", " from December 21, 2026"],
+const xDates = new Map([["Codex CLI", " from December 20 and 21, 2026"]]);
+/** The source without which an app would have too few reports for a grade. */
+const neededSources = new Map([
+  ["ONLYOFFICE Spreadsheet Editor", "Lemmy"],
+  ["SoundCraft", "YouTube"],
 ]);
 /** Sources whose reports change an app’s letter. */
 const decidingSources = new Map([
   ["darktable", { label: "Cameraderie", text: "Cameraderie" }],
   ["SolidCraft", { label: "YouTube", text: "six YouTube videos" }],
   ["Thunderbird", { label: "Talk Photography", text: "Talk Photography" }],
+  ["WordCraft", { label: "X", text: "X" }],
 ]);
 
 function feedbackSource(
@@ -245,6 +248,10 @@ function feedbackSource(
     return `All ${singleSource.total} reports come from ${singleSource.label}.`;
   const reports = (items: Feedback["sources"]) =>
     items.flatMap(({ counts }) => counts).reduce((a, b) => a + b, 0);
+  const needed = neededSources.get(name);
+  const fromNeeded = reports(sources.filter(({ label }) => label === needed));
+  if (fromNeeded > 0 && total - fromNeeded < reportsNeeded)
+    return `${fromNeeded} of the ${total} reports come from ${needed}. Without them, there wouldn’t be enough for a grade.`;
   const onX = reports(sources.filter(({ label }) => label === "X"));
   if (onX > 0 && total - onX < reportsNeeded)
     return onX === 1
@@ -356,14 +363,17 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
       : [];
   const speed = (index: number) => {
     const name = grid.apps[index] ?? "";
+    const timed = trial?.timedAs?.[name] ?? name;
     const shared = sharedSpeed(guide.slug, name);
     const from = shared && sourceSpeed(shared.source, name);
-    const result = shared ? from?.result : speeds[participants.indexOf(name)];
+    const result = shared ? from?.result : speeds[participants.indexOf(timed)];
     const note =
       result &&
       (shared?.note
         ? [shared.note, from?.note].filter(Boolean).join(" ")
-        : trial?.gradeNotes?.[name]);
+        : index === original && review && !participants.includes(review.name)
+          ? (trial?.untimedReviewNote ?? trial?.gradeNotes?.[timed])
+          : trial?.gradeNotes?.[timed]);
     return {
       ...(result &&
         shared?.note && {

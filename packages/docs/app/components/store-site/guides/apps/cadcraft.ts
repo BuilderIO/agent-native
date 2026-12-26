@@ -1,3 +1,5 @@
+import { autocadPerformance } from "../autocad-performance";
+import { cadcraftMenu, clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -42,6 +44,7 @@ export const cadcraft: AppGuide = {
       caption:
         "Sample two-vent plate in CADCraft’s web edition, with the selected circle’s radius shown in Properties.",
     },
+    clipSlide(cadcraftMenu),
   ],
   headline: "Which DXF version should I ask for?",
   body: "**Agree on a DXF version with the shop before you draw.** CADCraft lists DXF 2000 through 2018 as save options. If the shop needs R12, you’ll need another way to supply it.",
@@ -51,10 +54,11 @@ export const cadcraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**A sheet and a sheet set are different jobs.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager for organizing sheets across drawings and eTransmit for collecting linked files. Scores for DWG, linked tables and linked drawings include CADCraft’s desktop app; the web edition can’t attach linked drawings.",
+  performance: autocadPerformance.summary,
   compatibility: {
     heading: "Can a colleague carry on in AutoCAD?",
     table: {
-      rowLabel: "What you bring",
+      rowLabel: "AutoCAD round trip (18 DXFs, 2 DWGs)",
       takeaway:
         "Keep the original DWG and ask colleagues to check a sample DXF, one edit and every layout tab in AutoCAD before relying on it.",
       columns: ["Result", "What to expect"],
@@ -110,7 +114,7 @@ export const cadcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, for a plan you can deliver as a DXF or PDF.** AutoCAD users can keep drafting with typed commands. Put furniture and dimensions on separate layers to print a clean outline for one trade and a furnished plan for another.",
+            "**Yes, for a standalone plan you can deliver as a DXF or PDF.** AutoCAD users can keep drafting with typed commands. Put furniture and dimensions on separate layers to print a clean outline for one trade and a furnished plan for another.",
           ],
         },
         {

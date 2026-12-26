@@ -188,6 +188,7 @@ export function createTransaction(errors: {
                 ? `${name} overlaps your saved changes. Your current version was kept. Review the changes before updating.`
                 : `${name} conflicts with the other changes. Review the selection and try again.`,
             cause,
+            ...((removing || operation === "update") && { unclearPlace: true }),
           });
         }
       }
@@ -206,10 +207,17 @@ export function createTransaction(errors: {
           await repo.indexed(["read-tree", tree]);
           return apply(patch, false).then(() => repo.tree(), patchMismatch);
         };
+        // The list can be older than the source. A mod that isn't in it explains nothing.
+        const installed: string[] = [];
+        for (const patch of change.installed ?? []) {
+          await repo.indexed(["read-tree", before]);
+          if (await apply(patch, true).then(() => true, patchMismatch))
+            installed.push(patch);
+        }
         for (const [i, { id, name, from, to }] of steps.entries()) {
           let others = base;
           for (const patch of [
-            ...(change.installed ?? []),
+            ...installed,
             ...patches.slice(i + 1).map((item) => item.patch),
           ])
             others = (await on(others, patch)) ?? others;
@@ -225,7 +233,7 @@ export function createTransaction(errors: {
               from,
               to,
               await changesBetween(repo, present, target),
-              present,
+              [[from, present]],
             ));
           if (!certain)
             throw errors.conflict({

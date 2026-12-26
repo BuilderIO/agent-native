@@ -47,11 +47,11 @@ export const lightcraftNightfall: StudyClip = {
 };
 
 export const effectcraftIntro: StudyClip = {
-  src: "/store-preview/apps/effectcraft-clip.mp4?v=6ace62dbad",
-  poster: "/store-preview/apps/effectcraft-clip.webp?v=66371f8029",
+  src: "/store-preview/apps/effectcraft-clip.mp4?v=a502d90cad",
+  poster: "/store-preview/apps/effectcraft-clip.webp?v=47755f5771",
   width: 1280,
-  height: 778,
-  alt: "EffectCraft editor: dragging the playhead unbuilds the glowing rings and title to a half-built start, then builds them back to the finished title.",
+  height: 800,
+  alt: "EffectCraft with its own intro title. Dragging the playhead back shows the letters and rings still coming in, then dragging it forward brings back the finished title.",
 };
 
 export const hyperframesFilm: StudyClip = {
@@ -381,4 +381,211 @@ export const squooshResize: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up harbor-photo.png image open in Squoosh. Turning Resize on and changing Width from 640 to 320 updates Height to 240 and drops the output from 3.83 kB to 1.91 kB, then turning Resize off restores the start.",
+};
+
+export const ghosttySplit: StudyClip = {
+  src: "/store-preview/apps/ghostty-clip.mp4?v=ea5f85a741",
+  poster: "/store-preview/apps/ghostty-clip.webp?v=2e58689265",
+  width: 1280,
+  height: 800,
+  alt: "Ghostty with a list of harbor files and three passing checks. The window splits in two, with a fresh prompt on the right. Then the right side closes.",
+  caption: "The harbor project is made up.",
+};
+
+export const musescorePlay: StudyClip = {
+  src: "/store-preview/apps/musescore-clip.mp4?v=b560362bfa",
+  poster: "/store-preview/apps/musescore-clip.webp?v=a7777a14bc",
+  width: 1280,
+  height: 800,
+  alt: "A piano score called Harbor Prelude Study in MuseScore Studio. A blue line moves through the first bars as it plays, then playback goes back to the start.",
+  caption: "The piano study is made up.",
+};
+
+export const zedEdit: StudyClip = {
+  src: "/store-preview/apps/zed-clip.mp4?v=2caab4d485",
+  poster: "/store-preview/apps/zed-clip.webp?v=c1fd0f97ce",
+  width: 1280,
+  height: 800,
+  alt: "A TypeScript file about a harbor open in Zed, with the project files on the right. A short phrase is typed at the end of line two, then undone.",
+  caption: "The harbor project is made up.",
+};
+
+export const t3Compose: StudyClip = {
+  src: "/store-preview/apps/t3-clip.mp4?v=45d6976b57",
+  poster: "/store-preview/apps/t3-clip.webp?v=14faa11535",
+  width: 1280,
+  height: 800,
+  alt: "T3 Code’s New chat screen, with app cards below the message box. One line about sailing on Saturday is typed, then cleared without being sent.",
+  caption: "The message is made up.",
+};
+
+export const audacityPlay: StudyClip = {
+  src: "/store-preview/apps/audacity-clip.mp4?v=04329ee938",
+  poster: "/store-preview/apps/audacity-clip.webp?v=6f58f0a182",
+  width: 1280,
+  height: 800,
+  alt: "A track of short made-up tones in Audacity. The playhead moves across the zoomed waveform while the level meter rises, then playback stops and returns to the start.",
+  caption: "The recording is made up.",
+};
+
+export const braveScroll: StudyClip = {
+  src: "/store-preview/apps/brave-clip.mp4?v=290bcb2bd2",
+  poster: "/store-preview/apps/brave-clip.webp?v=9f7cddf280",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Harbor picnic notes page in Brave. The page scrolls down past colored cards, pauses, then scrolls back to the top.",
+  caption: "The Harbor picnic page is made up.",
+};
+
+export const zenScroll: StudyClip = {
+  src: "/store-preview/apps/zen-clip.mp4?v=a9c024b466",
+  poster: "/store-preview/apps/zen-clip.webp?v=6c82e1849a",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Harbor Home page in Zen, with the tabs in a sidebar on the left. The page scrolls down through numbered notes, pauses, then returns to the top.",
+  caption: "The Harbor Home page is made up.",
+};
+
+export const notecraftDrag: StudyClip = {
+  src: "/store-preview/apps/notecraft-clip.mp4?v=fd191ffacb",
+  poster: "/store-preview/apps/notecraft-clip.webp?v=537cd0c037",
+  width: 1280,
+  height: 800,
+  alt: "A Heceta Head note in NoteCraft, with a lighthouse photo below one line of text. The photo is dragged down and to the right, then back to where it started.",
+  caption: "The note is made up.",
+};
+
+export const designcraftMagazine: StudyClip = {
+  src: "/store-preview/apps/designcraft-clip.mp4?v=9ee16ce366",
+  poster: "/store-preview/apps/designcraft-clip.webp?v=f7205bd8d8",
+  width: 1280,
+  height: 800,
+  alt: "The cover of a sample magazine in DesignCraft. Opening the Pages panel switches to a two-page article spread, then returns to the cover.",
+  caption: "The magazine is DesignCraft’s own sample.",
+};
+
+export const opendawPlay: StudyClip = {
+  src: "/store-preview/apps/opendaw-clip.mp4?v=6a4acf5a53",
+  poster: "/store-preview/apps/opendaw-clip.webp?v=9e5319b8c5",
+  width: 1280,
+  height: 800,
+  alt: "A made-up eight-note hi-hat pattern in openDAW Studio. Pressing play moves the playhead across the timeline and piano roll while the level meter rises, then playback stops and rewinds to bar one.",
+  caption: "The pattern is made up.",
+};
+
+export const plannotatorComment: StudyClip = {
+  src: "/store-preview/apps/plannotator-clip.mp4?v=d57a0d8f99",
+  poster: "/store-preview/apps/plannotator-clip.webp?v=8fa1c91da9",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Harbor ferry rollout plan in Plannotator. Selecting a phrase adds a comment card in the Annotations panel on the right, then the annotation is deleted.",
+  caption: "The plan is made up.",
+};
+
+export const opencutTimeline: StudyClip = {
+  src: "/store-preview/apps/opencut-clip.mp4?v=1fa6761e07",
+  poster: "/store-preview/apps/opencut-clip.webp?v=6c02f26474",
+  width: 1280,
+  height: 800,
+  alt: "OpenCut Classic with three color-card clips in Assets. Dragging an amber clip and a text overlay onto the timeline plays them together, then deleting the clips restores the empty timeline.",
+  caption: "The color cards are made up.",
+};
+
+export const affineBoard: StudyClip = {
+  src: "/store-preview/apps/affine-clip.mp4?v=8c837ec2de",
+  poster: "/store-preview/apps/affine-clip.webp?v=9481108c09",
+  width: 1280,
+  height: 800,
+  alt: "A local Harbor Ferry Ops page in AFFiNE with a three-card Kanban board. Dragging a card from No Status to Todo updates both column counts and adds a Todo badge, then Undo moves it back.",
+  caption: "The workspace is made up.",
+};
+
+export const materialcraftAtomic: StudyClip = {
+  src: "/store-preview/apps/materialcraft-clip.mp4?v=da151ce04f",
+  poster: "/store-preview/apps/materialcraft-clip.webp?v=00d4b8c29b",
+  width: 1280,
+  height: 800,
+  alt: "The built-in Atomic node graph in MaterialCraft with the 3D Rounded cube and 2D preview open. Dragging in the 3D view rotates the shaded cube, then dragging back restores the starting angle.",
+  caption: "This is MaterialCraft’s own Atomic sample.",
+};
+
+export const mermaidTickets: StudyClip = {
+  src: "/store-preview/apps/mermaid-clip.mp4?v=f4e1a1daea",
+  poster: "/store-preview/apps/mermaid-clip.webp?v=c97f747913",
+  width: 1280,
+  height: 800,
+  alt: "A made-up support-ticket flowchart in Mermaid Live Editor. Typing three lines adds a yellow Ship fix box and Post reply box at the bottom, then Undo removes them back to the start.",
+  caption: "The support process is made up.",
+};
+
+export const storybookThemes: StudyClip = {
+  src: "/store-preview/apps/storybook-clip.mp4?v=3539f714c1",
+  poster: "/store-preview/apps/storybook-clip.webp?v=a8395b99ac",
+  width: 1280,
+  height: 800,
+  alt: "A made-up PromoCard component in Storybook. Switching the theme control from Sunset to Ocean shifts the card from orange to blue, then clicking Sunset returns it to the start.",
+  caption: "The card is made up.",
+};
+
+export const marimoGarden: StudyClip = {
+  src: "/store-preview/apps/marimo-clip.mp4?v=6fd3fc54e3",
+  poster: "/store-preview/apps/marimo-clip.webp?v=6e0e15c347",
+  width: 1280,
+  height: 800,
+  alt: "A made-up balcony-garden bar chart in marimo. Dragging the sunshine slider from 20 to 47 grows all five plant bars live, then dragging back to 20 restores the starting heights.",
+  caption: "The garden numbers are made up.",
+};
+
+export const pixeloramaHeart: StudyClip = {
+  src: "/store-preview/apps/pixelorama-clip.mp4?v=3b3068532f",
+  poster: "/store-preview/apps/pixelorama-clip.webp?v=a836a921a9",
+  width: 1280,
+  height: 800,
+  alt: "A blank 64 by 64 canvas in Pixelorama with horizontal symmetry turned on. Drawing one side of a pixel heart mirrors the other half live, then Undo clears the canvas.",
+};
+
+export const cadcraftMenu: StudyClip = {
+  src: "/store-preview/apps/cadcraft-clip.mp4?v=4236395546",
+  poster: "/store-preview/apps/cadcraft-clip.webp?v=e03c486696",
+  width: 1280,
+  height: 800,
+  alt: "Three circles on a CADCraft grid with Tool Sets, Layers and Properties open. The pointer opens the File menu, moves down to Save, then clicks File again to close the menu without saving.",
+  caption: "The drawing is made up.",
+};
+
+export const freecadBracket: StudyClip = {
+  src: "/store-preview/apps/freecad-clip.mp4?v=d8457ca171",
+  poster: "/store-preview/apps/freecad-clip.webp?v=7dc560cb6d",
+  width: 1280,
+  height: 800,
+  alt: "A gray bracket with two holes in FreeCAD. The view turns from an angle to straight above, then back.",
+  caption: "The bracket is made up.",
+};
+
+export const onlyofficeSchedule: StudyClip = {
+  src: "/store-preview/apps/onlyoffice-clip.mp4?v=afaf9c5d5d",
+  poster: "/store-preview/apps/onlyoffice-clip.webp?v=bb732928f2",
+  width: 1280,
+  height: 800,
+  alt: "A made-up ferry schedule in ONLYOFFICE’s spreadsheet editor. Changing the bikes left from 6 to 10 updates the total from 23 to 27, then undo restores both.",
+  caption:
+    "The same download has a spreadsheet editor. The schedule is made up.",
+};
+
+export const codeeditFerry: StudyClip = {
+  src: "/store-preview/apps/codeedit-clip.mp4?v=b6f6dca02d",
+  poster: "/store-preview/apps/codeedit-clip.webp?v=b2b36c9549",
+  width: 1280,
+  height: 800,
+  alt: "A made-up ferry schedule file in CodeEdit. The comment “Harbor crossing check” is typed at the end, then undone.",
+  caption: "The ferry schedule is made up.",
+};
+
+export const appflowyCrew: StudyClip = {
+  src: "/store-preview/apps/appflowy-clip.mp4?v=a449a82126",
+  poster: "/store-preview/apps/appflowy-clip.webp?v=e4767b5c8b",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Harbor Crew checklist in AppFlowy. “Check bikes on MV Alder” is checked off, then unchecked.",
+  caption: "The checklist is made up.",
 };

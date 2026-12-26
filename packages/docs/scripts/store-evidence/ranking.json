@@ -46,17 +46,24 @@
   ],
   "speedGrades": [
     "excel",
+    "midjourney",
     "vs-code",
     "claude-code",
     "google-chrome",
     "arc",
+    "audition",
     "warp",
     "datagrip",
     "tableplus",
     "finder",
     "capcut",
     "pitch",
+    "indesign",
+    "pixelmator",
+    "solidworks",
     "illustrator",
-    "word"
+    "word",
+    "autocad",
+    "lightroom"
   ]
 }

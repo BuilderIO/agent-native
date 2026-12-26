@@ -5,9 +5,10 @@
   color: var(--b-text-primary);
 }
 
-/* The Featured card: the picture in its own shape, beside the text when there is room. */
+/* The Featured card: the picture beside the text when there is room. */
 .store-hero {
   display: flex;
+  height: 100%;
   flex-direction: column;
   gap: 12px;
 }

@@ -179,7 +179,7 @@ const enUS = {
       intro:
         "Mods add features to an app or change how it looks. Get one below, or tell your AI agent what you want.",
       all: "All",
-      title: "Mods change how an app looks and works",
+      title: "Customize Open-Source Apps with Mods",
       body: "Add a mod someone else made, or describe a change and have your agent make it. Remove a mod any time, or share your own with others. Mods work with many of the free, open-source apps in Apps & Mods.",
       developers:
         "For developers, it’s like a package manager for edits to an app’s source code.",
@@ -963,6 +963,8 @@ const enUS = {
         "Dock tools across the top, with Layers on the left and Design on the right.",
       "photocraft-history-wipe":
         "Drag a divider to compare the canvas with a pinned history state.",
+      "photocraft-clean-cutout":
+        "Cut out a subject with your Mac. If fur fills the photo and your Mac finds no subject, PhotoCraft uses its normal cutout.",
       "pdfcraft-compare-ocr":
         "Compare a scanned PDF’s text with a fresh OCR pass and apply only the corrections you choose.",
       "hyperframes-linked-narration":
@@ -1218,6 +1220,8 @@ const enUS = {
       alternativeInfo:
         "{{app}} is an open-source alternative to {{product}}. Download it for free and customize it with Agent-Native.",
       appInfo: "Download {{app}} for free and customize it with Agent-Native.",
+      unavailable: "{{name}} isn’t available to install right now.",
+      spedUp: "Recording sped up.",
       get: "Get it in Agent-Native",
       selectMod: "In the {{app}} listing, choose {{name}} under Mods.",
       before: "Before",
@@ -1262,6 +1266,7 @@ const enUS = {
     tagline:
       "Free, open-source apps you can make your own. Tell your AI agent what to change, or install mods from the community. Works with your Claude or ChatGPT plan.",
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
+    appsPageTitle: "Free Open-Source Apps You Can Customize",
     browseAll: "Browse all apps",
     mods: "Free mods",
     framework:
@@ -1379,6 +1384,8 @@ const enUS = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "Practical Guides to Working with AI Agents",
+    articlesPage: "Page {{page}}",
     recipeWhen: "When",
     howOften: "How often",
     filterRole: "Role",
@@ -1481,10 +1488,9 @@ const enUS = {
     sourcesMethod: "Methodology and sources",
     title: "What people say about {{name}}",
     from: "From {{sources}}",
-    countedOne:
-      "We’ve counted one person’s report. A grade needs {{reportsNeeded}}.",
+    countedOne: "One person’s report. A grade needs {{reportsNeeded}}.",
     countedMany:
-      "We’ve counted {{count}} people’s reports. A grade needs {{reportsNeeded}}.",
+      "{{count}} firsthand reports. A grade needs {{reportsNeeded}}.",
     reportsCount: "{{total}} reports",
     reportsCountOne: "{{total}} report",
     noReports: "No reports counted in this sample.",
@@ -1504,6 +1510,7 @@ const enUS = {
     label: "Theme: {{theme}}",
   },
   docs: {
+    app: "App",
     navigateAria: "Navigate docs",
     pages: "Pages",
     onThisPage: "On this page",
@@ -3650,6 +3657,9 @@ const enUS = {
     },
   },
   downloadPage: {
+    metaTitle: "Download Agent-Native Desktop",
+    metaDescription:
+      "Get the desktop app to install open-source apps and customize them with mods. Check availability for Mac, Windows and Linux.",
     getApp: "Get {{app}}",
     alreadyInstalled: "Already have Agent-Native?",
     makeMod: "Make your own mod",
@@ -4372,8 +4382,18 @@ const enUS = {
     sourceLink: "free and open source",
   },
   speed: {
+    pictureAppsTimed:
+      "Our speed grades for InvokeAI and ComfyUI compare those two apps only, with the same model on the same Mac. Each picture still took at least a minute in both. We timed ComfyUI’s own public code from Dec 16, 2026, not the modified copy that Get installs. Midjourney wasn’t in that test.",
     separateTests:
-      "We tested {{shared}} twice. Its grade comes from the {{other}} test. {{extra}}’s grade comes from a separate test against {{shared}}.",
+      "{{shared}} appears in two comparisons. Its grade comes from the {{other}} test. {{extra}}’s grade comes from a separate test against {{shared}}.",
+    timedVersion:
+      "We timed {{app}} {{timed}}. We haven’t timed {{checked}}, the version used for most checks on this page.",
+    timedMacDocs:
+      "We timed {{app}} {{timed}} on a Mac. Most other checks on this page come from its {{checked}} documentation.",
+    lightroomClassicTimed:
+      "We timed Lightroom Classic, the desktop app covered by the same Adobe plan. The newer Lightroom app wasn’t timed, because it opens the signed-in account’s own library. Lightroom Classic’s speed grade counts toward Lightroom’s overall score.",
+    lightroomClassicGrade:
+      "darktable earned a C, and Lightroom Classic and RawTherapee a D. darktable was quickest at brightening the photos, and Lightroom Classic at exporting them. Lightroom Classic took much longer than the others to show a new folder, and RawTherapee took much longer to brighten and export the photos.",
   },
   grades: {
     app: "App",
@@ -4393,6 +4413,8 @@ const enUS = {
     referenceNote:
       "Reference app (—). This app defines the file format. Its Compatibility score of 100 counts toward Overall, but it isn’t a test result and doesn’t count toward the percentage tested.",
     borderline: "borderline",
+    borderlineNote:
+      "{{column}} ({{app}}): This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",
     roundOmitted: "with one round left out",
     rangeTo: "to",
   },
@@ -4421,19 +4443,29 @@ const enUS = {
     matrix: "Features",
     fileCompatibility: "Compatibility",
     performance: "Performance",
-    workflows: "Workflows",
+    workflows: "What’s it like to use?",
     prices: "Price",
     reports: "User feedback",
     development: "Development",
     customization: "Customization",
     editorMods: "Mods",
     mods: "Mods",
-    recommendation: "Would we switch?",
+    recommendation: "Should you switch?",
     questions: "FAQs",
     scoring: "How we grade",
   },
   prices: {
     heading: "What does it cost?",
+    free: "Free",
+    freeTier: "Free tier",
+    freeNonCommercial: "Free for non-commercial use",
+    freeAppHosted: "Free app, 10 GB hosted free",
+    freeServerExtra: "Free software, server extra",
+    includedWithMac: "Included with Mac",
+    unavailable: "Unavailable",
+    perMonth: "{{price}}/mo",
+    perYear: "{{price}}/yr",
+    once: "{{price}} once",
   },
   features: {
     showAllFeatures: "Show all {{count}} features",
@@ -4444,13 +4476,13 @@ const enUS = {
     partial: "Partial",
     unavailable: "Unavailable",
     unverified: "Unverified",
-    withMod: "With mod",
+    withMod: "With a mod",
     showSummary: "Show summary",
-    seeFullReport: "See the full report",
+    seeFullReport: "See all features",
     permalink: "Link to this feature",
     scroll: "Swipe across the table to see all the apps.",
-    method: "How we verify features",
-    diagramTests: "Diagram library tests",
+    method: "How we check feature support",
+    diagramTests: "Diagram library results",
     handsOn: "Hands-on",
     source: "Source",
     mod: "Mod",

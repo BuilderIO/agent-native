@@ -1,3 +1,4 @@
+import { cadcraftMenu, clipSlide } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -108,6 +109,7 @@ export const autocadAlternatives: AlternativesGuide = {
           caption:
             "We drew this plate with two vents for CADCraft 0.21.0 on the web.",
         },
+        clipSlide(cadcraftMenu),
         {
           src: "/store-preview/guides/autocad/plan-cadcraft.webp",
           width: 1559,
@@ -358,7 +360,7 @@ export const autocadAlternatives: AlternativesGuide = {
           },
           {
             q: "Does QCAD Community have a time limit?",
-            a: "**No.** QCAD’s download includes a Professional trial that runs for 15 minutes at a time. On a separate Mac copy of QCAD 3.33.1, we removed the trial files before first launch and macOS wouldn’t open the app. We haven’t tried removing them after launch or in newer versions.",
+            a: "**No.** QCAD’s download includes a Professional trial that runs for 15 minutes at a time.",
             sources: [["QCAD downloads", "https://www.qcad.org/en/download"]],
           },
           {

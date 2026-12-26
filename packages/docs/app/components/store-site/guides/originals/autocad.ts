@@ -1,3 +1,4 @@
+import { autocadPerformance } from "../autocad-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -8,6 +9,7 @@ export const autocad: OriginalGuide = {
   plans:
     "Autodesk lists AutoCAD at $2,095 a year or $260 a month for one US seat, with a 15-day trial. Checked December 2026.",
   guideLink: "See free AutoCAD alternatives",
+  performance: autocadPerformance,
   slides: [
     {
       src: "/store-preview/guides/autocad/office-plan-autocad.webp",

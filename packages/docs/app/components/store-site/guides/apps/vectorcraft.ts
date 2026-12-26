@@ -1,3 +1,4 @@
+import { illustratorPerformance } from "../illustrator-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -52,9 +53,9 @@ export const vectorcraft: AppGuide = {
     ],
   },
   headline: "How does VectorCraft feel next to Illustrator?",
-  body: "Illustrator users will recognize many of the tools in VectorCraft. **Some users report missed pen strokes and crashes**, which can interrupt a drawing.",
+  body: "**You can start drawing without relearning where everything is.** Illustrator users will recognize many of the tools and panels in VectorCraft.",
   result:
-    "Tracing a photo takes some cleanup. In 16 colors, the orange on a butterfly turned brown and fine details looked speckled. You can still split the trace into shapes and recolor them one at a time.",
+    "You can drag a single point to reshape a curve, and preview one ink at a time before a print job. We haven’t printed from VectorCraft.",
   snag: "Effects and some brushes arrive in VectorCraft as plain shapes. It can save .ai too, but layers and effects may not survive the trip. Its makers call it about 70% ready for professional work.",
   comparison: "Features",
   notes: {
@@ -86,8 +87,7 @@ export const vectorcraft: AppGuide = {
   },
   tradeoff:
     "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description.",
-  performance:
-    "**VectorCraft was faster at opening the map and at saving it. Turning one island black took similar times.** Opening the map took VectorCraft 3.5 seconds and SVG-Edit 4.6. Turning one island black took VectorCraft 1.1 seconds and SVG-Edit 1.3. Saving the map as an SVG took 1.7 and 2.3 seconds. Both ran in Chrome.",
+  performance: illustratorPerformance.summary,
   compatibility: {
     heading: "Will your Illustrator files open in VectorCraft?",
     table: {
@@ -153,7 +153,7 @@ export const vectorcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Our logo has two mountains and a sun inside a ring. **Each part is still its own shape**, so you can move the sun or recolor one mountain without redrawing the rest. When you want a single outline, Pathfinder joins shapes together or cuts one out of another. The panel has the name Illustrator users will look for.",
+            "**Yes, and it’s a better free choice for a new logo than SVG-Edit.** Every part stays its own shape, so moving one piece or changing one color doesn’t mean redrawing the rest. When you want a single outline, Pathfinder joins shapes together or cuts one out of another, which SVG-Edit can’t do. The panel has the name Illustrator users will look for.",
           ],
         },
         {
@@ -168,15 +168,17 @@ export const vectorcraft: AppGuide = {
           ],
         },
         {
-          text: ["Send the finished logo as an SVG or PDF."],
+          text: [
+            "Send a PDF if the client only needs to view or print the logo. If they expect an editable .ai file, do the job in Illustrator.",
+          ],
         },
       ],
     },
     {
       kind: "images",
       id: "trace-a-photo",
-      heading: "Can you edit a photo as separate shapes?",
-      body: "**Yes, but don’t expect a detailed photo to look the same.** In 16 colors, the orange on a butterfly turned brown and fine details looked speckled. Expand splits the trace into shapes, so you can pick one patch with the white arrow and change its color. Our photo was 2,000 pixels wide. The app recommends 1,500, so shrink yours first.",
+      heading: "Is image tracing good enough to use?",
+      body: "**For a stylized picture, yes. For a faithful copy, no.** In 16 colors, the orange on a butterfly turned brown and fine details looked speckled. You can clean it up, because Expand splits the trace into shapes and you can recolor one patch at a time, but that’s slow on a busy photo. Start with something simple, and shrink it first: VectorCraft recommends a picture no wider than 1,500 pixels.",
       images: [
         {
           label: "After Image Trace",
@@ -197,6 +199,18 @@ export const vectorcraft: AppGuide = {
           href: "https://creativecommons.org/publicdomain/zero/1.0/",
         },
         ". We traced the photograph in VectorCraft.",
+      ],
+    },
+    {
+      kind: "story",
+      id: "pen-tablet",
+      heading: "Is VectorCraft good for drawing with a pen tablet?",
+      blocks: [
+        {
+          text: [
+            "**Don’t rely on it yet.** On VectorCraft’s public bug list, people report pens that don’t click or don’t change the width of a line, though one Linux user says a later update fixed theirs. If you draw letters or illustrations by hand, spend an afternoon with your own tablet before you move any work. It matters much less for logos and icons you build from shapes with a mouse. We’re going by those reports, because we haven’t tried a tablet ourselves.",
+          ],
+        },
       ],
     },
   ],

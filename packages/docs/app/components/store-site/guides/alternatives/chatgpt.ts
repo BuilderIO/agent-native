@@ -13,7 +13,7 @@ export const chatgptAlternatives: AlternativesGuide = {
   ],
   lead: "ChatGPT comes with a model ready to answer your first question. **Open WebUI** covers nearly everything in our table, with a server to set up and a model to connect. **Jan** is a normal desktop app you download and open, with a model that runs on your own computer.",
   overview:
-    "OpenAI lists **web search and image generation** among ChatGPT’s built-in tools. Open WebUI’s guide walks you through setting up both and shows how to **compare two models’ answers** side by side. Jan’s guide covers web search, projects and a default model that downloads on first launch.",
+    "OpenAI lists **web search and image generation** among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can **compare two models’ answers** side by side. Jan’s projects let every chat in them ask about the same files.",
   original: {
     intro:
       "ChatGPT is OpenAI’s hosted assistant. You can start with a question, a photo or a voice message.",
@@ -35,7 +35,7 @@ export const chatgptAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "OpenAI supplies the model and runs it for you. Its examples show how a photo of a menu can turn into a translation, or a few words into a picture.",
+        "**ChatGPT is still the easiest of the three to start with**, because OpenAI supplies the model and runs it, so translating a photo or making an image takes no setup.",
       good: [
         "**You can search before you sign in.** OpenAI says you can ask ChatGPT to look something up on the web without an account.",
         "**You can explore a spreadsheet.** OpenAI’s guide shows how ChatGPT runs Python on your data. On the web, you can point to a spot on an interactive chart to see the value.",
@@ -75,8 +75,8 @@ export const chatgptAlternatives: AlternativesGuide = {
       link: ["Visit ChatGPT", "https://chatgpt.com/"],
       questions: [
         {
-          q: "Does turning off memory make ChatGPT forget you?",
-          a: "Not completely. Your old chats stay, and it can learn from them again if you turn memory back on. “Delete and turn off memory” clears what it had remembered, but you delete the chats themselves separately.",
+          q: "How much control do you have over what ChatGPT remembers?",
+          a: "**Less than the off switch suggests.** Turning memory off keeps your old chats, and ChatGPT can learn from them again if you turn it back on. “Delete and turn off memory” clears what it had remembered, but the chats themselves have to be deleted separately. If privacy is why you’re looking elsewhere, delete those too.",
           sources: [
             [
               "ChatGPT’s memory",
@@ -85,8 +85,8 @@ export const chatgptAlternatives: AlternativesGuide = {
           ],
         },
         {
-          q: "Can you keep going when ChatGPT says your chat is full?",
-          a: "Not in that chat, unless you’re offered an upgrade. ChatGPT can only keep so much of one conversation in mind, and long messages fill it sooner. Start a new chat and paste in the part you’re working on. Deleting memories or other chats won’t help.",
+          q: "How well does ChatGPT handle long conversations?",
+          a: "**Only up to a point.** ChatGPT can keep just so much of one conversation in mind, and long messages fill it sooner. Once a chat is full, you can’t continue it unless you’re offered an upgrade, and deleting memories or other chats won’t help. Start a new chat and paste in the part you’re working on.",
           sources: [
             [
               "ChatGPT’s free plan",
@@ -95,8 +95,8 @@ export const chatgptAlternatives: AlternativesGuide = {
           ],
         },
         {
-          q: "Does free ChatGPT run out?",
-          a: "It depends on what you’re doing. Everyday text messages have no set limit, though OpenAI can step in against abuse. Uploads, images and data analysis each have their own limit, and ChatGPT tells you when you can try again.",
+          q: "How far does the free plan go?",
+          a: "**Far enough for everyday questions.** Ordinary text messages have no set limit, though OpenAI can step in against abuse. Uploads, images and data analysis each have their own limit, so if you mostly make pictures or analyze files, expect to wait at times. ChatGPT tells you when you can try again.",
           sources: [
             [
               "ChatGPT’s free plan",
@@ -123,7 +123,7 @@ export const chatgptAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Open WebUI’s guide shows how to change models halfway through a chat. If you switch to a hosted model, the messages you send it go to its provider.",
+          "**Open WebUI suits a household or a small team that wants one shared chat app and has someone willing to look after it.**",
         good: [
           "**You can get a second opinion.** Open WebUI’s guide shows two models answering the same question side by side.",
           "**The family can share it.** One parent runs it on a home server, and their teenager has a separate account that stays on the home network.",
@@ -162,8 +162,8 @@ export const chatgptAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Can whoever runs Open WebUI read your chats?",
-            a: "Yes. Open WebUI’s documentation says an admin can open other people’s chats unless that option is turned off for everyone. Someone with database access can still read them. Tell people before they start using a shared copy.",
+            q: "How private is a shared Open WebUI?",
+            a: "**Only as private as the person who runs it.** Open WebUI’s documentation says an admin can open other people’s chats unless that option is turned off for everyone, and someone with database access can still read them. That may be fine for a family server. On a shared copy at work, tell people before they start.",
             sources: [
               [
                 "Open WebUI’s roles",
@@ -172,8 +172,8 @@ export const chatgptAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can you talk to Open WebUI from your phone?",
-            a: "Yes, if your phone can reach the computer running Open WebUI. Use an HTTPS address so the browser can ask for microphone access.",
+            q: "How well does Open WebUI work on a phone?",
+            a: "**It works in the phone’s browser, as long as the phone can reach the computer running Open WebUI.** That’s a step down from ChatGPT’s app if you chat on the go. To talk out loud, use an HTTPS address so the browser can ask for microphone access.",
             sources: [
               [
                 "Open WebUI’s voice help",
@@ -186,7 +186,7 @@ export const chatgptAlternatives: AlternativesGuide = {
     },
     jan: {
       intro:
-        "Jan is a desktop app you download and open, with a model that runs on your own computer.",
+        "Jan is a desktop app for Mac, Windows and Linux. It can also connect to cloud models with a provider’s key.",
       slides: [
         {
           src: "/store-preview/guides/chatgpt/chat-jan.webp",
@@ -206,7 +206,7 @@ export const chatgptAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Jan’s guide says it downloads a default model on first launch, so you can chat without connecting anything first. Local models stay on your computer. If you switch to a cloud model, the messages you send it go to that provider.",
+          "**Jan is the easiest way to keep your chats on your own computer, as long as you can live with a small model that sometimes gets facts wrong.**",
         good: [
           "**It opens and works.** Its own 2.8 GB model downloads, and answers come without a server, an account or a key.",
           "**Web search needs no key.** Jan’s guide says built-in web search is on by default and works with no API key, with a model that can use tools.",
@@ -219,8 +219,8 @@ export const chatgptAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Can you start chatting without an account or a server?",
-            a: "Yes. Download the desktop app, open it, and wait for the default model to download on first launch. Jan’s guide then walks you through typing your first message. No account is needed for local models.",
+            q: "How good are Jan’s answers?",
+            a: "**Fine for a quick list, but don’t lean on it for facts you can’t check.** If the starter model isn’t enough, Jan’s Hub marks which of its models fit your computer’s memory. You can also connect a cloud model with a provider’s API key, though your messages then go to that provider.",
             sources: [
               [
                 "Jan’s quickstart guide",
@@ -229,8 +229,8 @@ export const chatgptAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Does web search in Jan need a key?",
-            a: "Not by default. Jan’s guide says built-in web search is on by default and uses a free search service that needs no key. It works with a model that supports tool use, and you turn it on or off from the chat toolbar. On our 16 GB Mac it stopped with an error, so turn it off if that happens to you.",
+            q: "Can Jan search the web for you?",
+            a: "**Not reliably with the starter model.** Jan’s guide says built-in web search is on by default and uses a free service that needs no key, with a model that can use tools. On a 16 GB Mac, the starter model ran out of room instead of answering. If that happens, turn search off from the chat toolbar and check facts yourself.",
             sources: [
               [
                 "Jan’s web search guide",
@@ -239,18 +239,8 @@ export const chatgptAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can a model run on your own computer?",
-            a: "Yes. Jan’s default model downloads on first launch, and you can download more local models in the app. Local models run entirely on your machine, with no API key. Cloud models need a provider’s API key, and your messages go to that provider.",
-            sources: [
-              [
-                "Jan’s quickstart guide",
-                "https://jan.ai/docs/desktop/quickstart",
-              ],
-            ],
-          },
-          {
-            q: "Can Jan make images or talk out loud?",
-            a: "No, not in the stable desktop app. Its makers still have open requests for built-in image generation and for voice input with a chat button. A vision model can look at a picture you add, but Jan cannot make one for you.",
+            q: "What will you miss from ChatGPT?",
+            a: "**Pictures, voice and memory.** The stable desktop app can’t make an image, talk out loud or remember you between chats, though a vision model can look at a picture you add. Its makers have open requests for image making and voice input. There’s no phone app either.",
             sources: [
               [
                 "Jan image generation request",

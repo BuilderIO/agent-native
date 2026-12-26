@@ -668,3 +668,249 @@ soundcraft-strum-chords.mp4
 soundcraft-strum-chords-result.webp
 soundcraft-strum-chords-result-800.webp
   Recorded in SoundCraft 0.21.0 (MIT or Apache-2.0), Agent-Native web edition, with our Strum chords mod (the Select alternates command also appears in the Event menu), using the built-in Midnight Groove demo project. We trimmed pauses and added the pointer.
+
+filmcraft-zoom-clicks.mp4
+filmcraft-zoom-clicks-result.webp
+filmcraft-zoom-clicks-result-800.webp
+  Recorded in FilmCraft 0.21.1 (MIT or Apache-2.0) web edition with Zoom clicks mod, using the built-in Demo Project and three invented CSV click rows; added the pointer overlay.
+
+cadcraft-group-circles.mp4
+cadcraft-group-circles-result.webp
+cadcraft-group-circles-result-800.webp
+  Recorded in CADCraft 0.21.0 (MIT or Apache-2.0) web edition with Group circles mod (Total paths command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.
+
+cadcraft-total-paths.mp4
+cadcraft-total-paths-result.webp
+cadcraft-total-paths-result-800.webp
+  Recorded in CADCraft 0.21.0 (MIT or Apache-2.0) web edition with Total paths mod (Group circles command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.
+
+openpencil-stress-test-text.mp4
+openpencil-stress-test-text-result.webp
+openpencil-stress-test-text-result-800.webp
+  Recorded in OpenPencil (MIT, local web build) with Stress test text mod (Export sets button also visible in the Export panel), using an invented Harbor trips board; trimmed static pauses and added the pointer overlay.
+
+pireel-correct-all.mp4
+pireel-correct-all-result.webp
+pireel-correct-all-result-800.webp
+  Recorded in Pireel Studio 0.1.0 (AGPL-3.0-only) web edition with Find and replace mod (Import captions button also visible in the transcript toolbar), using an invented Harbor Route slide and captions; trimmed static pauses and added the pointer overlay.
+
+excalidraw-insert-equation.mp4
+excalidraw-insert-equation-result.webp
+excalidraw-insert-equation-result-800.webp
+  Recorded in Excalidraw (MIT, local web build) with Insert equation mod, using an invented standard-deviation board and LaTeX formula; trimmed static pauses and added the pointer overlay.
+
+plannotator-check-overlaps.mp4
+plannotator-check-overlaps-result.webp
+plannotator-check-overlaps-result-800.webp
+  Recorded in Plannotator 0.29.29 (Apache-2.0) with Check overlaps mod (Check anchors button also visible in the toolbar), using an invented Harbor app plan document; trimmed static pauses and added the pointer overlay.
+
+plannotator-check-anchors.mp4
+plannotator-check-anchors-result.webp
+plannotator-check-anchors-result-800.webp
+  Recorded in Plannotator 0.29.29 (Apache-2.0) with Check anchors mod, using an invented Harbor app plan document; trimmed static pauses and added the pointer overlay.
+
+memos-split-headings.mp4
+memos-split-headings-result.webp
+memos-split-headings-result-800.webp
+  Recorded in Memos 26.11.3 (MIT) with Split headings mod (shows the split preview step only, no memo created), using invented harbor notes; trimmed static pauses and added the pointer overlay.
+
+memos-carry-unfinished.mp4
+memos-carry-unfinished-result.webp
+memos-carry-unfinished-result-800.webp
+  Recorded in Memos 26.11.3 (MIT) with Carry unfinished mod, using invented harbor notes; trimmed static pauses and added the pointer overlay.
+
+wordcraft-check-acronyms.mp4
+wordcraft-check-acronyms-result.webp
+wordcraft-check-acronyms-result-800.webp
+  Recorded in WordCraft 0.21.0 (MIT) with the Check acronyms mod, using the built-in Studio handbook sample plus two made-up sentences. The Find repeats mod’s button is also visible. We trimmed static pauses and added the pointer.
+
+effectcraft-find-gaps.mp4
+effectcraft-find-gaps-result.webp
+effectcraft-find-gaps-result-800.webp
+  Recorded in EffectCraft 0.26.0 (MIT or Apache-2.0) with the Find gaps mod, using the built-in EffectCraft Intro sample. We soloed one layer first to make the gaps. The Find busy frames mod is briefly visible in the menu. We trimmed static pauses.
+
+designcraft-size-cover.mp4
+designcraft-size-cover-result.webp
+designcraft-size-cover-result-800.webp
+  Recorded in DesignCraft 0.22.0 (open source) with the Size cover mod, using the built-in Quarterly Spring Issue sample. The Weigh copies mod is briefly visible in the menu. We trimmed static pauses.
+
+designcraft-weigh-copies.mp4
+designcraft-weigh-copies-result.webp
+designcraft-weigh-copies-result-800.webp
+  Recorded in DesignCraft 0.22.0 (open source) with the Weigh copies mod, using the built-in Quarterly Spring Issue sample. The Size cover mod is briefly visible in the menu. We trimmed static pauses.
+
+filmcraft-copy-chapters.mp4
+filmcraft-copy-chapters-result.webp
+filmcraft-copy-chapters-result-800.webp
+  Recorded in FilmCraft (MIT or Apache-2.0, web build) with the Copy chapters mod, using the built-in Demo Project with three markers. We trimmed static pauses.
+
+hyperframes-copy-chapters.mp4
+hyperframes-copy-chapters-result.webp
+hyperframes-copy-chapters-result-800.webp
+  Recorded in HyperFrames Studio (open source web build) with the Copy chapters mod, using a made-up Harbor Route scene. We trimmed static pauses.
+
+hyperframes-linked-narration.mp4
+hyperframes-linked-narration-result.webp
+hyperframes-linked-narration-result-800.webp
+  Recorded in HyperFrames Studio (open source web build) with the Linked narration mod, using a made-up Harbor Route scene. We trimmed static pauses.
+
+mailcraft-check-audience.mp4
+mailcraft-check-audience-result.webp
+mailcraft-check-audience-result-800.webp
+  Recorded in MailCraft 0.17.1 (open source web build) with the Check audience mod, using the built-in demo mailbox and two made-up addresses. Nothing was sent. We trimmed static pauses and added the pointer.
+
+solidcraft-check-bed-fit.mp4
+solidcraft-check-bed-fit-result.webp
+solidcraft-check-bed-fit-result-800.webp
+  Recorded in SolidCraft 0.62.0 (open source) with the Check bed fit mod, using the built-in Sample Plate. The Compare blanks mod’s button is also visible. We trimmed static pauses.
+
+solidcraft-compare-blanks.mp4
+solidcraft-compare-blanks-result.webp
+solidcraft-compare-blanks-result-800.webp
+  Recorded in SolidCraft 0.62.0 (open source) with the Compare blanks mod, using the built-in Sample Plate. The Check bed fit mod’s button is also visible. We trimmed static pauses and added the pointer.
+
+pdfcraft-split-spreads.mp4
+pdfcraft-split-spreads-result.webp
+pdfcraft-split-spreads-result-800.webp
+  Recorded in PdfCraft (open source web build) with the Split spreads mod, using a made-up PDF. We trimmed static pauses.
+
+mermaid-number-edges.mp4
+mermaid-number-edges-result.webp
+mermaid-number-edges-result-800.webp
+  Recorded in Mermaid Live Editor (Mermaid 13.0.0, MIT) with the Number edges mod, using a made-up flowchart. We trimmed static pauses and added the pointer.
+
+mermaid-rename-node.mp4
+mermaid-rename-node-result.webp
+mermaid-rename-node-result-800.webp
+  Recorded in Mermaid Live Editor (Mermaid 13.0.0, MIT) with the Preview rename mod, using a made-up flowchart. We added the pointer.
+
+stackedit-check-anchors.mp4
+stackedit-check-anchors-result.webp
+stackedit-check-anchors-result-800.webp
+  Recorded in StackEdit (Apache-2.0, web build) with the Check anchors mod, using a made-up note. We trimmed static pauses and added the pointer.
+
+stackedit-paste-table.mp4
+stackedit-paste-table-result.webp
+stackedit-paste-table-result-800.webp
+  Recorded in StackEdit (Apache-2.0, web build) with the Paste table mod, using a made-up note. We trimmed static pauses and added the pointer.
+
+pdfcraft-interleave-scans.mp4
+pdfcraft-interleave-scans-result.webp
+pdfcraft-interleave-scans-result-800.webp
+  Recorded in PdfCraft (open source web build) with the Interleave scans mod, using made-up PDFs. We trimmed static pauses and sped it up.
+
+opendesign-check-tap-targets.mp4
+opendesign-check-tap-targets-result.webp
+opendesign-check-tap-targets-result-800.webp
+  Recorded in OpenDesign 0.27.4 (Apache-2.0) with the Check tap targets mod, using a made-up Harbor Ferries page. We trimmed static pauses, doubled the speed and added the pointer.
+
+openslide-print-handouts.mp4
+openslide-print-handouts-result.webp
+openslide-print-handouts-result-800.webp
+  Recorded in OpenSlide 2.6.0 (MIT) with the Print handouts mod, using the built-in Product Launch Brief deck. The print preview is shown directly, without the browser’s print window. We trimmed static pauses, tripled the speed and added the pointer.
+
+excalidraw-slides.mp4
+excalidraw-slides-result.webp
+excalidraw-slides-result-800.webp
+  Recorded in Excalidraw (MIT) with the Present frames mod, using a made-up Harbor board with three frames. We trimmed static pauses, sped it up and added the pointer.
+
+code-server-route-comments.mp4
+code-server-route-comments-result.webp
+code-server-route-comments-result-800.webp
+  Recorded in code-server 4.151.0 (MIT) with the Route comments mod, using a made-up TypeScript file. The suggested edit is a sample sent by a stand-in on the same computer, not a live AI answer, so the clip says nothing about how fast an AI answers. We trimmed static pauses and added the pointer.
+
+jsoncrack-create-patch.mp4
+jsoncrack-create-patch-result.webp
+jsoncrack-create-patch-result-800.webp
+  Recorded in JSON Crack (Apache-2.0) with the Create patch mod, using made-up Harbor sailings. We added the pointer.
+
+jsoncrack-find-outliers.mp4
+jsoncrack-find-outliers-result.webp
+jsoncrack-find-outliers-result-800.webp
+  Recorded in JSON Crack (Apache-2.0) with the Find outliers mod, using made-up Harbor sailings. We trimmed static pauses and added the pointer.
+
+gridcraft-compare-sheets.mp4
+gridcraft-compare-sheets-result.webp
+gridcraft-compare-sheets-result-800.webp
+  Recorded in GridCraft 0.20.0 (MIT or Apache-2.0) with the Compare sheets mod, using a made-up workbook with two sheets. We trimmed static pauses, sped it up and added the pointer.
+
+materialcraft-find-dead-ends.mp4
+materialcraft-find-dead-ends-result.webp
+materialcraft-find-dead-ends-result-800.webp
+  Recorded in MaterialCraft 0.5.0 (MIT or Apache-2.0) with the Find dead ends mod, using the built-in Atomic sample. The Trace impact mod is also listed in the Tools menu. We trimmed static pauses, sped it up and added the pointer.
+
+opendaw-select-alternates.mp4
+opendaw-select-alternates-result.webp
+opendaw-select-alternates-result-800.webp
+  Recorded in openDAW Studio (AGPL-3.0-or-later, web build) with the Select alternates mod, using a made-up hi-hat pattern of eight notes. We trimmed static pauses and added the pointer.
+
+drawdb-copy-join.mp4
+drawdb-copy-join-result.webp
+drawdb-copy-join-result-800.webp
+  Recorded in drawDB (AGPL-3.0) with the Copy join mod, using a made-up ferry bookings database with five tables. The Find unindexed keys mod’s button is also visible. We added the pointer.
+
+pdfcraft-compare-ocr.mp4
+pdfcraft-compare-ocr-result.webp
+pdfcraft-compare-ocr-result-800.webp
+  Recorded in PdfCraft (open source web build) with the Compare scanned text mod, using a made-up two-page scan and text recognition that runs on the computer. We trimmed static pauses, sped it up and added the pointer.
+
+figcraft-compare-gaps.mp4
+figcraft-compare-gaps-result.webp
+figcraft-compare-gaps-result-800.webp
+  Recorded in FigCraft (MIT or Apache-2.0, web build) with the Compare gaps mod, using a made-up row of four squares. We added the pointer.
+
+figcraft-export-presets.mp4
+figcraft-export-presets-result.webp
+figcraft-export-presets-result-800.webp
+  Recorded in FigCraft (MIT or Apache-2.0, web build) with the Export presets mod, using a made-up rectangle. We trimmed static pauses and added the pointer.
+
+figcraft-merge-shades.mp4
+figcraft-merge-shades-result.webp
+figcraft-merge-shades-result-800.webp
+  Recorded in FigCraft (MIT or Apache-2.0, web build) with the Merge shades mod, using three made-up blue rectangles. We trimmed static pauses and added the pointer.
+
+figcraft-swatch-pinning.mp4
+figcraft-swatch-pinning-result.webp
+figcraft-swatch-pinning-result-800.webp
+  Recorded in FigCraft (MIT or Apache-2.0, web build) with the Pinned Swatches mod, using a made-up rectangle. We added the pointer.
+
+gridcraft-unpivot-columns.mp4
+gridcraft-unpivot-columns-result.webp
+gridcraft-unpivot-columns-result-800.webp
+  Recorded in GridCraft 0.20.0 (MIT or Apache-2.0) with the Unpivot columns mod, using a made-up table. We trimmed static pauses, sped it up and added the pointer.
+
+drawdb-find-unindexed-keys.mp4
+drawdb-find-unindexed-keys-result.webp
+drawdb-find-unindexed-keys-result-800.webp
+  Recorded in drawDB (AGPL-3.0) with the Find unindexed keys mod, using a made-up ferry bookings database with five tables. The Copy join mod’s button is also visible. We added the pointer.
+
+opendesign-comments.mp4
+opendesign-comments-result.webp
+opendesign-comments-result-800.webp
+  Recorded in OpenDesign 0.27.4 (Apache-2.0) with the Design feedback mod, using a made-up Harbor Ferries page. The comment was deleted and the preview reloaded to reset the count. No AI was called. We trimmed static pauses, sped it up and added the pointer.
+
+univer-match-names.mp4
+univer-match-names-result.webp
+univer-match-names-result-800.webp
+  Recorded in Univer Sheets 1.6.3 (Apache-2.0) with the Match names mod, using a made-up guest list. The Formula ideas button and right-click items from other mods are also visible. We trimmed static pauses, sped it up and added the pointer.
+
+super-productivity-quick-capture.mp4
+super-productivity-quick-capture-result.webp
+super-productivity-quick-capture-result-800.webp
+  Recorded in Super Productivity 20.3.2 (MIT) with the Quick capture mod, using made-up tasks. We trimmed static pauses, sped it up and added the pointer.
+
+super-productivity-freshstart.mp4
+super-productivity-freshstart-result.webp
+super-productivity-freshstart-result-800.webp
+  Recorded in Super Productivity 20.3.2 (MIT) with the Reschedule overdue tasks mod, using made-up tasks dated the day before. We trimmed static pauses, sped it up and added the pointer.
+
+photocraft-smooth-brush.mp4
+photocraft-smooth-brush-result.webp
+photocraft-smooth-brush-result-800.webp
+  Recorded in PhotoCraft (MIT or Apache-2.0, revision 3d66f4ef) with the Smooth brush mod on a made-up sample image. We trimmed static pauses, sped it up and added the pointer.
+
+syncthing-sync-help.mp4
+syncthing-sync-help-result.webp
+syncthing-sync-help-result-800.webp
+  Recorded in Syncthing 2.2.0 (MPL-2.0) with the Copy a sync report mod, using a made-up device and folder. We slowed the app’s animations while recording and added the pointer.
+  https://github.com/syncthing/syncthing

@@ -1,3 +1,4 @@
+import { affineBoard, clipSlide } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -169,6 +170,7 @@ export const notionAlternatives: AlternativesGuide = {
       intro:
         "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
       slides: [
+        clipSlide(affineBoard),
         {
           src: "/store-preview/guides/tldraw/board-affine.webp",
           width: 1920,

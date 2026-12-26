@@ -1,3 +1,4 @@
+import { midjourneyPerformance } from "../midjourney-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -49,6 +50,7 @@ export const midjourney: OriginalGuide = {
     "Midjourney’s Basic plan costs $10 a month, or $96 if you pay for a year.",
   choices: [],
   guideLink: "Compare the free Midjourney alternative",
+  performance: midjourneyPerformance,
   studies: [],
   window: {
     src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
