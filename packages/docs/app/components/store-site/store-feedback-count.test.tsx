@@ -229,7 +229,8 @@ it.each(["word", "google-docs"])(
       alternatives.find((guide) => guide.slug === slug) ?? assert.fail(slug),
     ).rows.find(({ app }) => app === "GenOffice Docs");
     assert(row);
-    expect(row.feedback).toBeCloseTo(73.08, 2);
+    // oracle-change: Four more reports bring Docs to 9 positive, 7 mixed and 1 negative.
+    expect(row.feedback).toBeCloseTo(73.53, 2);
     expect(guideData(slug)?.method).toContain(
       `We found ${row.reports} firsthand reports about GenOffice Docs.`,
     );

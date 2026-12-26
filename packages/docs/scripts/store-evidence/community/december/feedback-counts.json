@@ -800,6 +800,26 @@
       "GitHub": 45
     }
   },
+  "Cap": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 1],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Product Hunt",
+        "counts": [2, 3, 3],
+        "href": "https://www.producthunt.com/products/cap-3/reviews"
+      },
+      {
+        "label": "Reddit",
+        "counts": [0, 0, 1],
+        "href": "https://www.reddit.com/r/opensource/comments/1oqza7t/"
+      }
+    ]
+  },
   "CapCut": {
     "finalCheck": true,
     "sources": [
@@ -1515,14 +1535,31 @@
   },
   "Compositor": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "OS X Daily",
+        "counts": [2, 1, 0],
+        "href": "https://osxdaily.com/2026/09/21/check-out-compositor-for-mac-a-free-lightweight-photoshop-alternative/"
+      }
+    ],
     "bugReports": {
       "GitHub": 28
     }
   },
   "Concat": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "note",
+        "counts": [0, 1, 0],
+        "href": "https://note.com/uminami24/n/n22247cae0688"
+      },
+      {
+        "label": "NodeLoc",
+        "counts": [0, 1, 0],
+        "href": "https://www.nodeloc.com/t/topic/116619"
+      }
+    ],
     "bugReports": {
       "GitHub": 60
     }
@@ -2136,6 +2173,26 @@
         "label": "X",
         "counts": [7, 5, 1],
         "href": "https://x.com/"
+      },
+      {
+        "label": "Heo",
+        "counts": [0, 1, 0],
+        "href": "https://blog.zhheo.com/p/mbroswpd.html"
+      },
+      {
+        "label": "GeekPark",
+        "counts": [0, 1, 0],
+        "href": "https://www.geekpark.net/news/368744"
+      },
+      {
+        "label": "Hidden Logic Lab",
+        "counts": [1, 0, 0],
+        "href": "https://www.hiddenlogiclab.com/reviews/genoffice"
+      },
+      {
+        "label": "note",
+        "counts": [1, 0, 0],
+        "href": "https://note.com/happy_hound3166/n/nfdba731cefbf"
       }
     ],
     "bugReports": {
@@ -2149,6 +2206,21 @@
         "label": "YouTube",
         "counts": [0, 1, 3],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Heo",
+        "counts": [1, 0, 0],
+        "href": "https://blog.zhheo.com/p/mbroswpd.html"
+      },
+      {
+        "label": "Hidden Logic Lab",
+        "counts": [0, 1, 0],
+        "href": "https://www.hiddenlogiclab.com/reviews/genoffice"
+      },
+      {
+        "label": "note",
+        "counts": [1, 1, 0],
+        "href": "https://note.com/"
       }
     ],
     "bugReports": {
@@ -3271,6 +3343,21 @@
     "bugReports": {
       "GitHub": 9
     }
+  },
+  "MAZANOKE": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Reddit",
+        "counts": [3, 1, 0],
+        "href": "https://www.reddit.com/r/selfhosted/comments/1jl3rm7/"
+      },
+      {
+        "label": "Computer King",
+        "counts": [0, 1, 0],
+        "href": "https://en.kocpc.com.tw/archives/29656"
+      }
+    ]
   },
   "Memos": {
     "finalCheck": true,
