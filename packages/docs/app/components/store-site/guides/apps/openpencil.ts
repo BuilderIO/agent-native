@@ -129,7 +129,7 @@ export const openpencil: AppGuide = {
       "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We tried 21 designs in OpenPencil 0.18.0’s desktop app. We saved 20 copies in the Mac app. One design timed out in the Linux desktop app, and we left the repeat out of the count. Figma opened all 20 returned copies without repair. The edited heading was exact, in place and still editable in each one. Apart from that edit, 19 of 20 matched the original in the views we checked in Figma. We could judge the first view in OpenPencil for only 11 of 20, and all eleven showed differences. We can’t say how often a design looked right both ways.",
+      "We tried 21 designs in OpenPencil 0.18.0’s desktop app. We saved 20 copies in the Mac app. One design timed out in the Linux desktop app, and we left the repeat out of the count. Figma opened all 20 returned copies without repair. The edited heading was exact, in place and still editable in each one. Apart from that edit, 19 of 20 matched the original in the views we checked in Figma. We could judge the first view in OpenPencil for only 11 of 20, and all eleven showed differences. Those eleven and the timeout count as failures. We left the other nine out because we couldn’t check how they first looked in OpenPencil.",
     ],
     [
       "We checked the originals and returned copies in Figma in Safari with Figma’s font helper running. We used Safari because we couldn’t complete desktop sign-in in our setup. For two designs, the Mac we used to edit them and the Mac we used to check them had different versions of Avenir and Avenir Next.",

@@ -9,9 +9,9 @@ export const onenote: GuideData = {
       {
         id: "write-anywhere",
         name: "Type anywhere on the page",
-        values: ["unknown", "verified", "partial"],
+        values: ["verified", "verified", "partial"],
         sources: [
-          "",
+          "https://my.cumbria.ac.uk/Student-Life/Learning/Skills-Cumbria/Digital-Skills/Microsoft-Office/OneNote/",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/README.md#L61-L63",
         ],
@@ -21,9 +21,9 @@ export const onenote: GuideData = {
       {
         id: "search-all",
         name: "Search every notebook at once",
-        values: ["unknown", "verified", "verified"],
+        values: ["verified", "verified", "verified"],
         sources: [
-          "",
+          "https://ask.captechu.edu/ask-capitol-knowledge-base/advising/guide-to-onenote/",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://affine.pro/download",
         ],
@@ -43,9 +43,9 @@ export const onenote: GuideData = {
       {
         id: "tables",
         name: "Tables",
-        values: ["unknown", "verified", "verified"],
+        values: ["verified", "verified", "verified"],
         sources: [
-          "",
+          "https://github.com/msiemens/onenote.rs/blob/11026f2f811250eaa288529a7b8e2effb7a88766/crates/parser/src/onenote/table.rs",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
         ],
@@ -66,12 +66,13 @@ export const onenote: GuideData = {
       {
         id: "offline",
         name: "Work without the internet",
-        values: ["unknown", "verified", "verified"],
+        values: ["partial", "verified", "verified"],
         sources: [
-          "",
+          "https://github.com/obsidianmd/obsidian-help/blob/e985dd640686d3bc88bb70b7ed2a788b72eb38e4/en/Import%20notes/Import%20from%20Microsoft%20OneNote.md",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://affine.pro/download",
         ],
+        note: "OneNote for Windows can keep a local notebook. We couldn’t confirm which cloud notebooks you can edit offline.",
       },
       {
         id: "edit-together",
@@ -87,9 +88,9 @@ export const onenote: GuideData = {
       {
         id: "record-audio",
         name: "Record sound in your notes",
-        values: ["unknown", "partial", "partial"],
+        values: ["verified", "partial", "partial"],
         sources: [
-          "",
+          "https://td.byui.edu/TDClient/79/ITHelpCenter/KB/ArticleDet?ID=11806",
           "https://github.com/AlienTechSoftware/notecraft/blob/v0.0.34/docs/gaps.md#L798-L816",
           "https://docs.affine.pro/features/meeting-macos",
         ],
@@ -98,20 +99,20 @@ export const onenote: GuideData = {
       {
         id: "ink-to-text",
         name: "Turn handwriting into text",
-        values: ["unknown", "partial", "unknown"],
+        values: ["verified", "partial", "unknown"],
         sources: [
-          "",
+          "https://vteo.vt.edu/tutorials/onenote-getting-started-guide.html",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/gaps.md",
           "",
         ],
-        note: "NoteCraft needs its text reader set up first, and that’s made for printed text, so expect mistakes. We haven’t tried it. We found no command for it in AFFiNE 0.27.4’s public code or English menu text, but AFFiNE’s docs don’t say either way. We haven’t checked whether its AI chat can read a photo of handwriting.",
+        note: "OneNote’s desktop app can turn pen strokes into typed text. NoteCraft needs its text reader set up first, and that’s made for printed text, so expect mistakes. We haven’t tried it. We couldn’t confirm that AFFiNE turns handwriting into typed text in its menus, documentation or public code.",
       },
       {
         id: "history",
         name: "Go back to an older version",
-        values: ["unknown", "verified", "verified"],
+        values: ["verified", "verified", "verified"],
         sources: [
-          "",
+          "https://td.byui.edu/TDClient/79/ITHelpCenter/KB/ArticleDet?ID=11806",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://affine.pro/pricing",
         ],
@@ -120,9 +121,9 @@ export const onenote: GuideData = {
       {
         id: "search-pictures",
         name: "Find words inside pictures",
-        values: ["unknown", "partial", "missing"],
+        values: ["verified", "partial", "missing"],
         sources: [
-          "",
+          "https://atus.wwu.edu/kb/onenote-capture-organize-and-search-notes-any-device",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/common/reader/src/reader.ts#L719-L725",
         ],
@@ -131,13 +132,13 @@ export const onenote: GuideData = {
       {
         id: "password",
         name: "Lock notes with a password",
-        values: ["unknown", "partial", "missing"],
+        values: ["verified", "partial", "missing"],
         sources: [
-          "",
+          "https://github.com/obsidianmd/obsidian-help/blob/e985dd640686d3bc88bb70b7ed2a788b72eb38e4/en/Import%20notes/Import%20from%20Microsoft%20OneNote.md",
           "https://github.com/AlienTechSoftware/notecraft/blob/v0.0.34/docs/feature-parity.md?plain=1#L36",
           "https://github.com/toeverything/AFFiNE/discussions/13683",
         ],
-        note: "NoteCraft’s desktop app can lock a section, but the Agent-Native version can’t. Neither can import OneNote’s password-protected sections. We found no password lock for notes in AFFiNE 0.27.4’s public code, and a request for one is still open.",
+        note: "OneNote locks a section at a time. NoteCraft’s desktop app can lock a section, but the Agent-Native version can’t. Neither can import OneNote’s password-protected sections. We found no password lock for notes in AFFiNE 0.27.4’s public code, and a request for one is still open.",
       },
       {
         id: "open-onenote",
@@ -166,9 +167,9 @@ export const onenote: GuideData = {
       {
         id: "phone",
         name: "iPhone and Android apps",
-        values: ["unknown", "partial", "verified"],
+        values: ["verified", "partial", "verified"],
         sources: [
-          "",
+          "https://my.cumbria.ac.uk/Student-Life/Learning/Skills-Cumbria/Digital-Skills/Microsoft-Office/OneNote/",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://affine.pro/download",
         ],
@@ -188,14 +189,14 @@ export const onenote: GuideData = {
       {
         id: "own-computer",
         name: "Keep your notes on your own computer",
-        values: ["unknown", "verified", "verified"],
+        values: ["partial", "verified", "verified"],
         sources: [
-          "",
+          "https://github.com/obsidianmd/obsidian-help/blob/e985dd640686d3bc88bb70b7ed2a788b72eb38e4/en/Import%20notes/Import%20from%20Microsoft%20OneNote.md",
           "https://github.com/BuilderIO/agent-native-desktop/blob/dd099032b55b13b37e2228d987d3d7eaa51f42d2/apps/desktop/src/electron/NoteFilesGuest.ts",
           "https://affine.pro/download",
         ],
         tested: [1],
-        note: "NoteCraft’s own desktop app keeps each page in a folder on your computer. In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts, inside the app.",
+        note: "OneNote for Windows lets you keep a notebook on your computer. That option isn’t available on a Mac. NoteCraft’s own desktop app keeps each page in a folder on your computer. In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts, inside the app.",
       },
       {
         id: "no-account",
@@ -207,16 +208,18 @@ export const onenote: GuideData = {
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/utils/first-app-data.ts#L74-L95",
         ],
         tested: [1],
+        note: "We found instructions for starting an older Windows edition without signing in, but couldn’t confirm that for the current version.",
       },
       {
         id: "linux",
         name: "An app for Linux",
-        values: ["unknown", "verified", "verified"],
+        values: ["missing", "verified", "verified"],
         sources: [
-          "",
+          "https://atus.wwu.edu/kb/onenote-capture-organize-and-search-notes-any-device",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://affine.pro/download",
         ],
+        note: "On Linux, use OneNote in a browser. Microsoft doesn’t offer a native Linux app.",
       },
       {
         id: "open-source",
@@ -308,5 +311,5 @@ export const onenote: GuideData = {
   takeaway:
     "**Switch to NoteCraft’s own desktop app** if you want your notes as files on your own computer, or need to open old OneNote notebooks. The Agent-Native version keeps your notes inside the app instead. Keep the originals until you trust the copy.\n\n**Switch to AFFiNE** if you’re starting fresh and like to sketch as well as write.\n\n**Who should stay with OneNote?** Stay if you write by hand or share notebooks with others. If your notebooks belong to your school or employer, check whether you can take a copy before you switch.",
   method:
-    "We removed OneNote’s Features grade because we couldn’t confirm 13 features, including audio recording and password protection.\n\nNoteCraft gets a C for Features. In Agent-Native Desktop, NoteCraft 0.0.34 gave an error when we tried to export from Send Page, so we couldn’t get a notebook out. The edition we offer also lacks audio recording and section locks.\n\nWe couldn’t verify a full year of dated releases for OneNote, so we removed its Development grade.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nWe used NoteCraft 0.0.42 on a Mac with notes of our own. We also ran its import tool on five real course notebooks that students had shared publicly, and opened one of the five in NoteCraft. Because those notebooks belong to other people, we don’t show them. For AFFiNE we used its published code and documentation. We made the AFFiNE board and page in the pictures ourselves, in version 0.27.4 on a Mac. On December 24, 2026, we tried NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 on a Mac. We quit and reopened it, clicked File and tried to export a notebook. We haven’t signed in to OneNote, so what we say about it comes from Microsoft’s help pages and the people who use it. We left sorting notes into notebooks and sections out of the feature table, because we couldn’t check it in OneNote. The OneNote picture is Microsoft’s own.\n\nEach report is one person describing their own use. Each app’s user feedback sources are listed with its reports. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "We used university guides and documentation for importing OneNote notebooks. We couldn’t confirm whether you can start the current version without an account.\n\nNoteCraft gets a C for Features. In Agent-Native Desktop, NoteCraft 0.0.34 gave an error when we tried to export from Send Page, so we couldn’t get a notebook out. The edition we offer also lacks audio recording and section locks.\n\nHomebrew lists a new version of OneNote for Mac in each of the 12 months we checked.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nWe used NoteCraft 0.0.42 on a Mac with notes of our own. We also ran its import tool on five real course notebooks that students had shared publicly, and opened one of the five in NoteCraft. Because those notebooks belong to other people, we don’t show them. For AFFiNE we used its published code and documentation. We made the AFFiNE board and page in the pictures ourselves, in version 0.27.4 on a Mac. On December 24, 2026, we tried NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 on a Mac. We quit and reopened it, clicked File and tried to export a notebook. We didn’t sign in to OneNote. We left sorting notes into notebooks and sections out of the feature table, because we couldn’t check it in OneNote. The OneNote picture is Microsoft’s own.\n\nEach report is one person describing their own use. Each app’s user feedback sources are listed with its reports. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 10 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

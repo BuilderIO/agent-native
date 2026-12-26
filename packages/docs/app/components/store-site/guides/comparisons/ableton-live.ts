@@ -108,12 +108,12 @@ export const abletonLive: GuideData = {
       {
         id: "controller",
         name: "Knobs and pads on a MIDI controller",
-        values: ["verified", "partial", "unknown"],
-        note: "In Ableton Live you can link a knob or pad to almost anything on screen. The openDAW website can link them too. The Agent-Native version can’t. We couldn’t confirm whether Helio can link knobs or pads.",
+        values: ["verified", "partial", "missing"],
+        note: "In Ableton Live you can link a knob or pad to almost anything on screen. The openDAW website can link them too. The Agent-Native version can’t. Helio’s code passes knob and pad moves on to your instrument, but we found no way to link them to its own controls.",
         sources: [
           "https://www.ableton.com/en/manual/midi-and-key-remote-control/",
           "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
-          "https://github.com/helio-fm/helio-sequencer/blob/3.18/Docs/getting-started.md?plain=1#L270-L310",
+          "https://github.com/helio-fm/helio-sequencer/blob/3.18/Source/Core/Audio/Instruments/Instrument.cpp#L1065-L1068",
         ],
       },
       {
@@ -261,5 +261,5 @@ export const abletonLive: GuideData = {
   takeaway:
     "**Choose openDAW** if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on any computer.\n\n**Choose Helio** if you write melodies first and worry about production later.\n\n**Stay with Ableton Live** if you build a performance from the best parts of several takes.",
   method:
-    "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nHelio has no Development grade, because we couldn’t verify release dates for the versions on its change list.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages. A feedback score needs 40 firsthand reports, and openDAW and Helio don’t have that many. Bug trackers attract people with problems, so they’re quoted and never scored.",
+    "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nHelio has no Development grade, because we couldn’t verify release dates for the versions on its change list.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages. A feedback score needs 10 firsthand reports. Bug trackers attract people with problems, so they’re quoted and never scored.",
 };

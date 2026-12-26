@@ -581,7 +581,6 @@ note(
   "/store-preview/guides/hyperframes-review/hyperframes-chart-2026.webp",
   "/store-preview/guides/hyperframes-review/hyperframes-title.webp",
   "/store-preview/guides/effectcraft-review/effectcraft-title.webp",
-  "/store-preview/guides/effectcraft-review/effectcraft-3d.webp",
 );
 note(
   "store.modDetail.spedUp",
@@ -649,6 +648,10 @@ note(
   "/store-preview/mods/photocraft-smooth-brush-result.webp",
   "/store-preview/apps/effectcraft-clip.mp4",
   "/store-preview/apps/effectcraft-clip.webp",
+  "/store-preview/guides/effectcraft-review/effectcraft-3d-clip.mp4",
+  "/store-preview/guides/effectcraft-review/effectcraft-3d-clip.webp",
+  "/store-preview/guides/pdfcraft-review/pdfcraft-compare-ocr-before.mp4",
+  "/store-preview/guides/pdfcraft-review/pdfcraft-compare-ocr-before.webp",
   "/store-preview/guides/gridcraft/pivot-gridcraft-clip.mp4",
   "/store-preview/guides/gridcraft/pivot-gridcraft-clip.webp",
   "/store-preview/guides/gridcraft/formula-gridcraft-clip.mp4",

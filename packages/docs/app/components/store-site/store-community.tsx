@@ -21,15 +21,24 @@ const note = "m-0 text-[var(--b-text-secondary)]";
 const sourceLink = "underline underline-offset-4";
 
 /** How many reports there are of each kind, or that there are none. */
-export function FeedbackBar({ reports }: { reports: Reports }) {
+export function FeedbackBar({
+  reports,
+  compact = false,
+}: {
+  reports: Reports;
+  compact?: boolean;
+}) {
   const t = useT();
-  const { counts } = feedbackSummary(reports);
+  const { counts, finding } = feedbackSummary(reports);
+  if (!counts && compact) return null;
   if (!counts)
     return (
       <p className={note + " text-sm"}>
-        {reports.searched
-          ? t("feedback.noReports")
-          : t("feedback.fewReports", { reportsNeeded })}
+        {finding
+          ? t(`feedback.${finding}`)
+          : reports.searched
+            ? t("feedback.noReports")
+            : t("feedback.fewReports", { reportsNeeded })}
       </p>
     );
   const kinds = [
@@ -38,11 +47,16 @@ export function FeedbackBar({ reports }: { reports: Reports }) {
     t("feedback.barNegative"),
   ];
   return (
-    <div className="text-sm">
+    <div
+      className={compact ? "text-xs text-[var(--b-text-secondary)]" : "text-sm"}
+    >
       <div
         role="img"
         aria-label={counts.map((n, i) => n + " " + kinds[i]).join(", ")}
-        className="flex h-2.5 gap-px overflow-hidden rounded-sm"
+        className={
+          "flex gap-px overflow-hidden rounded-sm " +
+          (compact ? "h-1.5 opacity-80" : "h-2.5")
+        }
       >
         {counts.map((n, i) =>
           n ? <span key={i} className={colors[i]} style={{ flex: n }} /> : null,
@@ -50,15 +64,23 @@ export function FeedbackBar({ reports }: { reports: Reports }) {
       </div>
       <ul
         aria-hidden
-        className="mt-2 mb-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 tabular-nums"
+        className={
+          "mb-0 flex list-none flex-wrap gap-y-1 p-0 tabular-nums " +
+          (compact ? "mt-1 gap-x-2" : "mt-2 gap-x-4")
+        }
       >
         {counts.map((n, i) => (
           <li key={i} className="flex items-center gap-1.5">
-            <span className={"size-2.5 rounded-sm " + colors[i]} />
+            {!compact && (
+              <span className={"size-2.5 rounded-sm " + colors[i]} />
+            )}
             {n + " " + kinds[i]}
           </li>
         ))}
       </ul>
+      {finding && !compact && (
+        <p className={note}>{t(`feedback.${finding}`)}</p>
+      )}
     </div>
   );
 }
@@ -75,7 +97,7 @@ export function useReportSources(reports: Reports | undefined) {
   const summary = reports && feedbackSummary(reports);
   if (!reports || !summary?.counts) return {};
   const { sources, href } = reports;
-  const { counts, unscored, phoneNote } = summary;
+  const { counts, unscored, phoneNote, mobile } = summary;
   const total = counts.reduce((sum, n) => sum + n, 0);
   const { count } = benchmarkFeedback(sources);
   const english = locale === "en-US";
@@ -121,8 +143,10 @@ export function useReportSources(reports: Reports | undefined) {
           ))}
         </p>
       )}
-      {english && phoneNote && <p className={note}>{phoneNote}</p>}
-      {count && (
+      {phoneNote && mobile && (
+        <p className={note}>{t("feedback.mobileReports", { mobile, total })}</p>
+      )}
+      {count && !summary.finding && (
         <p className={note}>
           {english
             ? countedReports(count)

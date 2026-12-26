@@ -78,8 +78,8 @@ export const mermaid: AppGuide = {
         {
           app: "Lucidchart diagrams back to Mermaid",
           cells: [
-            { status: "missing", text: "No Mermaid export listed" },
-            "Lucidchart’s export menu doesn’t list Mermaid. Lucid describes converting diagrams with an AI assistant, but we haven’t verified what survives the move.",
+            { status: "partial", text: "Via Lucid MCP, not tested" },
+            "Lucidchart’s export menu doesn’t list Mermaid. Lucid’s MCP server can export an existing diagram as Mermaid code to save as .mmd, but we didn’t use that route, so we haven’t verified what survives. The opening step itself works: all 10 published .mmd flowcharts we opened with Open MMD file rendered in this editor.",
           ],
         },
         {
@@ -131,7 +131,7 @@ export const mermaid: AppGuide = {
     offline:
       "In Lucidchart, open the diagram before you lose the connection and keep the tab open. To work offline in Mermaid Live Editor, run a local copy.",
     phone:
-      "Lucidchart’s iPhone and iPad app needs the Team plan. We couldn’t verify mobile editing in Mermaid Live Editor.",
+      "Lucidchart’s iPhone and iPad app needs the Team plan. Mermaid Live Editor lets you edit the diagram text on a phone.",
     confluence:
       "Lucidchart needs the Team plan. Mermaid’s makers have a separate Confluence app that asks for an account.",
     "open-source": "Mermaid Live Editor uses the MIT license.",

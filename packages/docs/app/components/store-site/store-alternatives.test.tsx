@@ -158,7 +158,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   // The note under the pictures says they come from the Mac app.
   expect(html.split('id="interface"')[0]).not.toContain("<video");
   expect(html).toContain("lake-compositor.webp");
-  expect(html).toContain("photoshop-color-off.webp");
+  // oracle-change: The four-editor guide pairs the lake in Compositor with the Photoshop window.
+  expect(html).toContain("lake-photoshop-window.webp");
   // oracle-change: A three-way comparison offers both reviews without a single-app hero.
   expect(html).toContain('href="/apps/reviews/photocraft/"');
   expect(html).toContain('href="/apps/reviews/compositor/"');
@@ -279,10 +280,11 @@ it("keeps app links and visible switching advice in the generated guides", async
       name: "Example",
       sources: [{ label: "Reddit", counts: [count, 0, 0], href: "" }],
     });
-  for (const n of [1, 2, 19, 20, 39])
+  for (const n of [1, 2, 9])
     expect(reports(n)).toBe(
       `Not yet graded · ${n} report${n === 1 ? "" : "s"} · ${n} positive, 0 mixed, 0 negative · Sources: Reddit`,
     );
+  expect(reports(10)).toContain("A (100) · 10 reports · ");
   expect(reports(40)).toContain("A (100) · 40 reports · ");
   for (const { markdown } of pages)
     expect(markdown).not.toMatch(/Scored reports · 0\b/);
@@ -408,14 +410,15 @@ it("includes the editable drawing pairs in every translated edition and keeps th
   ).toEqual([]);
 });
 
-it("leads the Figma guide with FigCraft, its mods and everyone’s price", async () => {
+// oracle-change: FigCraft and OpenPencil now have measured Compatibility grades of 0, so Agent-Native Design (no Compatibility grade) leads the Figma guide.
+it("leads the Figma guide with Agent-Native Design, FigCraft’s mods and everyone’s price", async () => {
   const path = "/apps/alternatives/figma/";
   const page = await loader({
     params: { slug: "figma" },
     request: new Request(siteUrl + path),
   });
   if (!("title" in page)) throw new Error("Expected a comparison");
-  expect(page.items[0]?.path).toBe("/apps/store/figcraft/");
+  expect(page.items[0]?.path).toBe("/apps/store/design/");
   expect(
     page.tasks.filter((t) => t.mod.app === "figcraft").map((t) => t.mod.id),
   ).toEqual(modsForApp("figcraft").map((m) => m.id));

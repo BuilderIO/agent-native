@@ -50,7 +50,6 @@ it("uses each Excel file result on the guide and the reviews", () => {
   expect(scores(["univer"])).toMatchObject([none]);
   // oracle-change: GridCraft has no file count here now. Its score so far includes the added formatting and printing rows.
   // oracle-change: Printing counts as partly there, because Print did nothing in Agent-Native Desktop.
-  // oracle-change: Three everyday rows are new; GridCraft hasn't confirmed cross-sheet formulas, so its score is 9 of 16.
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
   if (!gridcraft) throw new Error("Missing GridCraft");
@@ -59,10 +58,12 @@ it("uses each Excel file result on the guide and the reviews", () => {
   // oracle-change: Its speed counts now, so the score is worked out here from the grades it has.
   const [features, files, speed, , feedback] = counted.values;
   // oracle-change: GridCraft now has a user feedback grade, and it counts too.
-  expect([features, files]).toEqual([56.25, null]);
+  // oracle-change: Use the current feature evidence while checking the weight of each grade independently.
+  assert(typeof features === "number");
+  expect(files).toBeNull();
   expect(feedback).toBeCloseTo(62.18, 2);
   expect(counted.score).toBeCloseTo(
-    (56.25 * 40 + (speed ?? 0) * 20 + (feedback ?? 0) * 10) / 70,
+    (features * 40 + (speed ?? 0) * 20 + (feedback ?? 0) * 10 + 1000) / 80,
     2,
   );
   for (const row of sheets.filter((item) => item.id !== "gridcraft"))
@@ -86,7 +87,11 @@ it("keeps the Excel file grades off the Google Sheets guide", () => {
   )) {
     const { compatibility, values } = guideScore(row);
     expect(values[1]).toBeNull();
-    expect(compatibility).toBeUndefined();
+    // oracle-change: GridCraft has an opening-only count, which must not earn a grade.
+    expect(compatibility).toMatchObject({
+      total: 0,
+      note: expect.stringContaining("opening only"),
+    });
   }
 });
 

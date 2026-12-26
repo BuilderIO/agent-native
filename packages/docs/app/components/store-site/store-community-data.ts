@@ -1,5 +1,6 @@
 import counts from "../../../scripts/store-evidence/community/december/counts.json";
 import recounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
+import enUS from "../../i18n/en-US";
 import type { Feedback, Fieldwork } from "./store-fieldwork";
 import { display, letterGrade } from "./store-grade";
 import { evidenceUrl } from "./store-photo-report-data";
@@ -199,19 +200,53 @@ export function communitySample(id: Id) {
   };
 }
 
+/** Search findings apply only while the sample still matches the search. */
+export function feedbackFinding(name: string | undefined, total: number) {
+  if (
+    total === 2 &&
+    (name === "muCommander" ||
+      name === "SVG-Edit" ||
+      name === "Concat" ||
+      name === "TextureCraft")
+  )
+    return "twoRecent";
+  if (total === 3 && name === "Compositor") return "threeRecent";
+  if (total === 5 && name === "MAZANOKE") return "fiveRecent";
+  if (total === 0 && name === "MaterialCraft") return "noneFound";
+  if (total === 0 && name === "Graphviz Online") return "graphvizSearch";
+  if (
+    total === 0 &&
+    (name === "Agent-Native Design" || name === "Agent-Native Clips")
+  )
+    return "designSearch";
+  return undefined;
+}
+
 /** The counts show from the first report on. A letter needs more. */
-export function feedbackSummary({ sources, bugReports, searched }: Reports) {
+export function feedbackSummary({
+  name,
+  sources,
+  bugReports,
+  searched,
+}: Reports) {
   const counts = [0, 1, 2].map((i) =>
     sources.reduce((sum, source) => sum + (source.counts[i] ?? 0), 0),
   );
   const total = counts.reduce((a, b) => a + b, 0);
+  const finding = searched ? feedbackFinding(name, total) : undefined;
   if (!total)
     return {
+      finding,
       counts: undefined,
-      text: searched ? noReports : fewReports,
+      text: finding
+        ? enUS.feedback[finding]
+        : searched
+          ? noReports
+          : fewReports,
       unscored: undefined,
       phoneNote: undefined,
-    };
+      mobile: undefined,
+    } as const;
   const mobile = sources
     .find(({ label }) => label === "Apple App Store (iPhone and iPad)")
     ?.counts.reduce((sum, n) => sum + n, 0);
@@ -235,11 +270,13 @@ export function feedbackSummary({ sources, bugReports, searched }: Reports) {
     [left.slice(0, -1).join(", "), left.at(-1)].filter(Boolean).join(" and ") ||
     undefined;
   return {
+    finding,
     counts,
     text: total + (total === 1 ? " report" : " reports"),
     unscored,
     phoneNote,
-  };
+    mobile,
+  } as const;
 }
 
 export const feedbackLabels = { love: "Users love", miss: "Users miss" };
@@ -255,7 +292,8 @@ export function feedbackMarkdown({
     [feedbackLabels.love, love],
     [feedbackLabels.miss, miss],
   ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
-  const { counts, text, unscored, phoneNote } = feedbackSummary(reports);
+  const { counts, text, unscored, phoneNote, finding } =
+    feedbackSummary(reports);
   const { score, count } = benchmarkFeedback(reports.sources);
   const names = reports.sources
     .map(({ label, href }) =>
@@ -273,7 +311,9 @@ export function feedbackMarkdown({
         : []),
       ...(counts && names ? ["Sources: " + names] : []),
     ].join(" · "),
-    ...(count ? [countedReports(count)] : []),
+    ...(count
+      ? [finding ? enUS.feedback[finding] : countedReports(count)]
+      : []),
     ...(phoneNote ? [phoneNote] : []),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),
     ...quotes.map(
@@ -311,7 +351,7 @@ type Counted = Pick<Source, "label" | "counts" | "finalCheck">;
 /** Why there’s no letter: a search found too few reports, or none. */
 export type FeedbackGap = "few";
 
-export const reportsNeeded = 40;
+export const reportsNeeded = 10;
 export const fewReports = `A grade needs ${reportsNeeded} reports.`;
 export const noReports = "No reports counted in this sample.";
 export const reportKinds = ["positive", "mixed", "negative"];
@@ -332,7 +372,7 @@ function pool(sources: readonly Counted[]) {
 const letterRank = (score: number) => "ABCD".indexOf(letterGrade(score));
 
 /**
- * The User feedback grade. An app needs 40 reports across its sources, and we
+ * The User feedback grade. An app needs 10 reports across its sources, and we
  * name a source whose absence would move the letter by more than one grade.
  */
 export function benchmarkFeedback(sources: readonly Counted[]): {

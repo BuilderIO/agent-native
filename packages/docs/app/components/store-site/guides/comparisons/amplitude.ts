@@ -4,7 +4,7 @@ import type { GuideData } from "./types";
 export const amplitude: GuideData = {
   slug: "amplitude",
   gridIntro:
-    "Umami’s features come from its documentation and have no test grade.",
+    "Umami’s free self-hosted edition includes funnels, retention reports and session replays.",
   grid: {
     apps: ["Amplitude", "PostHog", "Umami"],
     rows: [
@@ -66,12 +66,12 @@ export const amplitude: GuideData = {
       {
         id: "export-data",
         name: "Export chart data",
-        values: ["verified", "verified", "unknown"],
-        note: "Amplitude and PostHog export a chart’s numbers as a CSV file. Umami Cloud exports a site’s raw data. We haven’t confirmed an export of the numbers behind one chart.",
+        values: ["verified", "verified", "partial"],
+        note: "Amplitude and PostHog export a chart’s numbers as a CSV file. Umami lets you download a breakdown report or an expanded metrics table as a CSV.",
         sources: [
           "https://amplitude.com/docs/analytics/charts/review-chart-data",
           "https://posthog.com/docs/getting-started/data-import-export",
-          "https://docs.umami.is/docs/cloud/export-data",
+          "https://github.com/umami-software/umami/blob/v3.5.1/src/components/metrics/MetricsExpandedTable.tsx#L27-L69",
         ],
       },
       {
@@ -246,5 +246,5 @@ export const amplitude: GuideData = {
   takeaway:
     "**Stay with Amplitude** if product managers and marketers do most of the digging, if you fit in the free plan, or if your team already trusts its charts. Rebuilding that trust takes longer than moving the data.\n\n**Choose PostHog** if engineers will run it, if you want an error tracker beside your charts, or if you need feature flags. For most teams leaving Amplitude, PostHog is the closer match: its cohorts and retention charts are more flexible, and it has flags. **Choose Umami** if you want a lighter tool on your own server, with funnels, simple cohorts, error issues and recordings and no event bill. Its retention charts only count daily returns after a first visit, and it has no feature flags, so pair it with a separate flags tool if you need them.\n\n**If you’re leaving only because of price,** estimate Amplitude’s and PostHog’s bills with last month’s event count first. The answer may surprise you.",
   method:
-    "Features, limits and prices come from each company’s own documentation and pricing page. We haven’t loaded the same events into the apps.\n\nMost of PostHog’s user feedback comes from Hacker News. Support posts and bug reports don’t count toward a grade. The bill at 5 million events uses Amplitude’s and PostHog’s published rates. Umami’s rows come from its own documentation, pricing page and code at version 3.5.1. For Umami’s pictures, we ran version 3.5.1 ourselves and filled it with made-up visits. We haven’t tried its error collection or recordings. PostHog’s pictures show a December 2026 build that we ran on our own server on December 23, 2026, with the demo data it comes with. The guide describes PostHog Cloud, which our Store’s version connects to.",
+    "Features, limits and prices come from each company’s own documentation and pricing page. For bringing history over, we made 10 events in Amplitude’s Export API format and tried them on Linux on December 26, 2026. PostHog’s importer converted all 10 with their times and properties kept; we made the events ourselves, so that is a count, not a letter, and we did not run a PostHog server to check them stored there. Umami has no way to import Amplitude events.\n\nMost of PostHog’s user feedback comes from Hacker News. Support posts and bug reports don’t count toward a grade. The bill at 5 million events uses Amplitude’s and PostHog’s published rates. Umami’s rows come from its own documentation, pricing page and code at version 3.5.1. For Umami’s pictures, we ran version 3.5.1 ourselves and filled it with made-up visits. We haven’t tried its error collection or recordings. PostHog’s pictures show a December 2026 build that we ran on our own server on December 23, 2026, with the demo data it comes with. The guide describes PostHog Cloud, which our Store’s version connects to.",
 };

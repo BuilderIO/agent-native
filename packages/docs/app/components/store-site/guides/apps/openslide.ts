@@ -88,13 +88,13 @@ export const openslide: AppGuide = {
       "PowerPoint is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. We couldn’t confirm editing a deck together live. It counts as zero, and either answer leaves its Features letter the same.",
+      "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. Google’s comparison with PowerPoint confirms that people can edit a deck together on SharePoint or OneDrive. We didn’t try that ourselves.",
     ],
     [
       "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a D overall. In the other direction, we exported three text slides from the Agent-Native version of Open Slide 2.6.0 in Chrome and checked text order and line breaks in PowerPoint for Mac 16.118. We didn’t test image-only export.",
     ],
     [
-      "We couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.",
+      "Homebrew lists a new version of PowerPoint for Mac in each of the 12 months we checked.",
     ],
   ],
   credits: [{ text: "Agent panel picture: an earlier version of Open Slide." }],

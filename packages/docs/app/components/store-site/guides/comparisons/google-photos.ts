@@ -9,8 +9,8 @@ export const googlePhotos: GuideData = {
       {
         id: "automatic-phone-backup",
         name: "Automatic phone backup",
-        values: ["verified", "unknown", "partial"],
-        note: "Google Photos and the full version of Immich can back up photos automatically on iPhone and Android once you turn on backup. In Immich, you choose which albums to include. We haven’t tried this in the Agent-Native version of Immich. Ente Photos backs up selected phone albums in the background in original quality, but Ente says background sync is not currently consistent on iOS and some Android phones, and a large first iPhone backup may need the app kept open.",
+        values: ["verified", "partial", "partial"],
+        note: "Google Photos and the full version of Immich can back up photos automatically on iPhone and Android once you turn on backup. In Immich, you choose which albums to include. Your phone can’t connect to the copy of Immich that Get installs. Ente Photos backs up selected phone albums in the background in original quality, but Ente says background sync is not currently consistent on iOS and some Android phones, and a large first iPhone backup may need the app kept open.",
         sources: [
           "https://support.google.com/photos/answer/6193313?hl=en",
           "https://docs.immich.app/features/mobile-backup",
@@ -20,10 +20,10 @@ export const googlePhotos: GuideData = {
       {
         id: "timeline",
         name: "Find photos by date",
-        values: ["unknown", "verified", "verified"],
-        note: "Immich groups photos by month and day in date order, and its scrubber jumps to a month or year. We haven’t confirmed that you can jump to a month or year in Google Photos. In Ente Photos, type a date, month or year in the search bar.",
+        values: ["verified", "verified", "verified"],
+        note: "Immich groups photos by month and day in date order, and its scrubber jumps to a month or year. In Google Photos, search for the date the picture was taken. A scan may have the date it was scanned instead. In Ente Photos, type a date, month or year in the search bar.",
         sources: [
-          "",
+          "https://support.google.com/photos/answer/6306652?hl=en",
           "https://github.com/immich-app/immich/blob/v3.4.3/web/src/lib/components/timeline/Scrubber.svelte#L336-L341",
           "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/features/search-and-discovery/index.md",
         ],
@@ -53,8 +53,8 @@ export const googlePhotos: GuideData = {
       {
         id: "albums-that-several-people-add-to",
         name: "Albums that several people add to",
-        values: ["verified", "unknown", "verified"],
-        note: "In the full version of Immich, people with an account on your server can add photos. You can also let guests upload through a link. We haven’t tried this in the Agent-Native version of Immich. Ente Photos lets collaborators add photos to a shared album, and a public link can allow adding photos too.",
+        values: ["verified", "partial", "verified"],
+        note: "In the full version of Immich, people with an account on your server can add photos. You can also let guests upload through a link. The copy that Get installs doesn’t accept connections from other devices. Ente Photos lets collaborators add photos to a shared album, and a public link can allow adding photos too.",
         sources: [
           "https://support.google.com/photos/answer/6131416?hl=en",
           "https://docs.immich.app/features/sharing",
@@ -279,5 +279,5 @@ export const googlePhotos: GuideData = {
   takeaway:
     "**Stay with Google Photos if you want to forget about it.** If the family relies on you and you don't want to be the one who fixes things at night, a couple of dollars a month is a fair trade.\n\n**Choose Ente Photos if you want your phone backed up without running a server on day one.** Its hosted plan starts with 10 GB free, and you can move to your own server later. **Choose Immich if you have a lot of photos and you're comfortable with computers.** Large libraries, many videos or a wish to own your memories all point here. Plan for a second copy in another place from day one.\n\n**Use Google Photos alongside one of them for a while.** Let the app you open most make the decision.",
   method:
-    "We compared the full version of Immich and Ente Photos with Google Photos using the makers’ guides, public code and plan details. Ente Photos is not offered in Agent-Native, so its full hosted and self-hosted versions count in full where they do the job. For Immich, Get installs a smaller edition that we make. A feature that only the full version has counts as partly. We haven’t tried phone backup or shared albums in the Agent-Native version, so those two are unknown and count as nothing.\n\nThe Google Photos pictures are Google’s own, from its Google Photos page. We cropped the main one. We took both pictures of Ente Photos on December 24, 2026, in its web app, connected to a copy of Ente’s server that we ran ourselves. The photos in them have open licenses.\n\nFor Development, we counted months with a dated release from December 2025 through November 2026. Immich had releases in 9 of those 12 months. Ente Photos desktop releases appeared in 11 of those 12 months.\n\nFor features, a full yes counts as one, partly as half and no as nothing. Google Photos scores 12.5 of 16. Immich scores 8.5 of 16. Ente Photos scores 12.5 of 16.\n\nEach app’s user feedback sources are listed with its reports. A product only gets a grade when we have at least 40 of them in total. We don't turn public bug lists into scores, because people go there to report problems.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.\n\nGoogle Photos is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.\n\nFor the feature list on this page, we confirmed 12 of 16 features in full for Google Photos, five in full and seven in part for Immich, and nine in full and seven in part for Ente Photos.",
+    "We compared the full version of Immich and Ente Photos with Google Photos using the makers’ guides, public code and plan details. Ente Photos is not offered in Agent-Native, so its full hosted and self-hosted versions count in full where they do the job. For Immich, Get installs a smaller edition that we make. A feature that only the full version has counts as partly. Phone backup and shared albums each get half credit because the bundled server accepts connections only from the same computer. We checked the server settings without uploading photos from a phone or inviting anyone.\n\nThe Google Photos pictures are Google’s own, from its Google Photos page. We cropped the main one. We took both pictures of Ente Photos on December 24, 2026, in its web app, connected to a copy of Ente’s server that we ran ourselves. The photos in them have open licenses.\n\nFor Development, we counted months with a dated release from December 2025 through November 2026. Immich had releases in 9 of those 12 months. Ente Photos desktop releases appeared in 11 of those 12 months.\n\nFor features, a full yes counts as one, partly as half and no as nothing. Google Photos scores 13.5 of 16. Immich scores 9.5 of 16. Ente Photos scores 12.5 of 16.\n\nEach app’s user feedback sources are listed with its reports. A product only gets a grade when we have at least 10 of them in total. We don't turn public bug lists into scores, because people go there to report problems.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.\n\nGoogle Photos is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.\n\nFor the feature list on this page, we confirmed 13 of 16 features in full for Google Photos, five in full and nine in part for Immich, and nine in full and seven in part for Ente Photos.",
 };

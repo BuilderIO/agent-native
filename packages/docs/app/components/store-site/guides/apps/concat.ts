@@ -173,7 +173,7 @@ export const concat: AppGuide = {
         },
       ],
       caption:
-        "We didn’t grade the MP4 exchange or test encrypted or complex CapCut projects, real vertical phone footage, 4K camera footage or HDR.",
+        "We didn’t grade the MP4 exchange or test encrypted or complex CapCut projects, real vertical phone footage, 4K camera footage or HDR. Concat has no Compatibility grade for CapCut projects because we found no set of 10 independently published CapCut projects we may use for this test.",
     },
     body: "**Keep the original CapCut project.** Only the basic cut is likely to come across. Concat’s import code skips effects, filters, transitions, stickers, keyframes and masks. On a Mac, all three clips from a simple CapCut 10.0.0 project arrived in order. Deleting the middle one left a gap in the timeline.\n\n**Select the individual project folder.** Choosing its parent folder gives an error.",
     evidence: {

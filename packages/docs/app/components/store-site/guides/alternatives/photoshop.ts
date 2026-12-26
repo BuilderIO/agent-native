@@ -8,7 +8,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     "Get installs PhotoCraft’s web edition. Most examples below show what you can do in its Mac app.",
   lead: "PhotoCraft and Compositor open layered PSDs, but layers can look right and still lose editability. GIMP is the free desktop option with its own plug-in system.",
   overview:
-    "Compositor flattened Smart Objects in the file we checked. Photoshop remains the stronger choice for plug-ins, actions and fine hair selections.",
+    "Compositor flattened the Smart Objects in both small sample files that had them. Photoshop remains the stronger choice for plug-ins, actions and fine hair selections.",
   original: {
     intro:
       "Photoshop is worth keeping if clients expect layered files back with Smart Objects they can still edit.",
@@ -219,7 +219,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Check colors and line endings after import.** Compositor 2.1.1 turned parts of a Hubble photo yellow and cut off the last letter of a city name on a poster.",
-          "**Keep the Compositor project for revisions.** A PSD can look right in Photoshop yet lose an adjustment or turn a shape into pixels. Our template’s Smart Objects became ordinary pictures. Compositor 1.9.5 turned a poster headline into pixels too, so correcting a spelling meant retyping it.",
+          "**Keep the Compositor project for revisions.** A PSD can look right in Photoshop yet lose an adjustment or turn a shape into pixels. Smart Objects in two small sample files became ordinary pictures. Compositor 1.9.5 turned a poster headline into pixels too, so correcting a spelling meant retyping it.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
         quotes: [
@@ -255,7 +255,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Will Compositor open all my PSDs?",
-            a: "Some PSDs won’t open, and others may look different. Version 2.1.1 turned down our 32-bit files. Its code accepts 8-bit and 16-bit files in RGB or CMYK, but not grayscale, though its README still says 8-bit RGB only. Before importing most of our files, it listed what it would change or leave out, so read that list. In our template, Smart Objects became ordinary pictures.",
+            a: "Some PSDs won’t open, and others may look different. Version 2.1.1 turned down our 32-bit files. Its code accepts 8-bit and 16-bit files in RGB or CMYK, but not grayscale, though its README still says 8-bit RGB only. Before importing most of our files, it listed what it would change or leave out, so read that list. In the two sample files with Smart Objects, they became ordinary pictures.",
             sources: [
               [
                 "What Compositor imports",
@@ -344,7 +344,6 @@ export const photoshopAlternatives: AlternativesGuide = {
       icon: "image-editor.svg",
       href: "https://www.gimp.org/",
       action: "Visit GIMP",
-      ungraded: true,
     },
   ],
 };

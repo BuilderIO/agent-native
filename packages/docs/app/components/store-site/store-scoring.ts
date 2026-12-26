@@ -1,9 +1,8 @@
 import type { guideScores } from "../../lib/store-report.server";
-import type { FeedbackGap } from "./store-community-data";
+import type { benchmarkFeedback, FeedbackGap } from "./store-community-data";
 import {
   development,
   releaseGradeNotes,
-  tooEarlyForOverall,
   type DevelopmentReasons,
 } from "./store-development";
 import {
@@ -24,6 +23,7 @@ import {
 import { countsTowardFeatures, type Status } from "./store-photo-report-data";
 
 export type RankingRows = ReturnType<typeof guideScores>["rows"];
+export const filesNeeded = 10;
 export type FileResult = {
   passed: number;
   total: number;
@@ -121,21 +121,15 @@ function overallGrade(
   weights: Weights,
   {
     compares,
-    early,
     assumed,
   }: {
     compares: boolean;
-    /** Its Development grade covers too few months to count yet. */
-    early?: boolean;
     /** Its Compatibility grade is the reference’s 100, which we didn’t measure. */
     assumed?: boolean;
   },
 ) {
   const applies = (i: number) => i !== 1 || compares;
-  const has = (i: number) =>
-    applies(i) &&
-    values[i] != null &&
-    !(early && benchmarkFields[i] === "Development");
+  const has = (i: number) => applies(i) && values[i] != null;
   // Some projects never get a Development grade, so a score doesn’t wait for it.
   const missing = benchmarkFields.filter(
     (field, i) => field !== "Development" && applies(i) && values[i] == null,
@@ -165,13 +159,13 @@ function overallGrade(
 
 export function fitScore(row: RankedApp, weights: Weights) {
   const project = development(row.app);
-  const early = tooEarlyForOverall(row.app);
   const compares = comparesFiles(row.slug);
   const compatibility = compares ? row.compatibility : undefined;
   const total = row.supported + row.partial + row.missing + row.unknown;
   const values = [
     row.features,
-    compatibility?.total
+    compatibility &&
+    (compatibility.total >= filesNeeded || compatibility.instead)
       ? (compatibility.passed * 100) / compatibility.total
       : null,
     row.performance,
@@ -182,8 +176,7 @@ export function fitScore(row: RankedApp, weights: Weights) {
     ...row,
     compatibility,
     values,
-    ...overallGrade(values, weights, { compares, early }),
-    early,
+    ...overallGrade(values, weights, { compares }),
     project,
     total,
     compares,
@@ -253,19 +246,17 @@ export type GradeValue = {
   value: number | null | undefined;
   applies?: boolean;
   gap?: FeedbackGap | undefined;
-  /** How many reports there are, when they’re too few for a grade. */
+  /** Number of firsthand reports. */
   count?: number | undefined;
   gone?: boolean | undefined;
   /** A borderline speed grade’s lowest and highest score. */
   range?: ScoreRange | undefined;
   /** What readers need to know beside this grade. Shown under the table. */
   note?: string | undefined;
-  /** The original’s measured result for the panel behind its grade. */
+  /** The measured result for the panel behind its grade. */
   fileResult?: FileResult | undefined;
   /** Why this is an A by definition. Unset when we measured the grade. */
   standard?: string | undefined;
-  /** Shown, but too short a record to count toward Overall yet. */
-  early?: boolean | undefined;
   /** A score without every grade that counts, so it can still change. */
   soFar?: boolean | undefined;
   /** How much of an Overall we’ve tested, from 0 to 100. */
@@ -364,7 +355,7 @@ export function originalValues(
   const gone = scores?.discontinued;
   const resultFiles = scores?.compatibility;
   const measured =
-    resultFiles && resultFiles.total >= 20 ? resultFiles : undefined;
+    resultFiles && resultFiles.total >= filesNeeded ? resultFiles : undefined;
   const standard = measured ? undefined : scores?.standard;
   const files = measured
     ? (measured.passed * 100) / measured.total
@@ -378,10 +369,8 @@ export function originalValues(
     gone ? null : (scores?.development ?? null),
     scores?.feedback ?? null,
   ];
-  const early = scores?.name ? tooEarlyForOverall(scores.name) : false;
   const result = overallGrade(values, weights, {
     compares: scores?.compares ?? true,
-    early,
     assumed: Boolean(standard),
   });
   return explain(
@@ -413,7 +402,7 @@ export function originalValues(
           count: scores?.feedbackCount,
           sourceNote: scores?.feedbackSource,
         },
-        { value: values[3], gone, early },
+        { value: values[3], gone },
       ],
     },
     scores?.reasons,
@@ -435,10 +424,11 @@ export const developmentReasons = (
     }),
   );
 
-/** An app outside the feature table has no result, but can have a release history. */
+/** An app outside the feature table can still have releases and user feedback. */
 export function appValues(
   result: ReturnType<typeof fitScore> | undefined,
   releases?: number | null,
+  reports?: ReturnType<typeof benchmarkFeedback>,
 ): ProductGrades {
   const [features, files, speed, project = releases, feedback] =
     result?.values ?? [];
@@ -456,6 +446,7 @@ export function appValues(
           value: files,
           applies: result?.compares ?? true,
           note: result?.compatibility?.note,
+          fileResult: result?.compatibility,
         },
         {
           value: speed,
@@ -464,12 +455,12 @@ export function appValues(
           note: result?.performanceNote,
         },
         {
-          value: feedback,
-          gap: result?.feedbackGap,
-          count: result?.feedbackCount,
+          value: reports ? reports.score : feedback,
+          gap: result?.feedbackGap ?? reports?.gap,
+          count: result?.feedbackCount ?? reports?.total,
           sourceNote: result?.feedbackSource,
         },
-        { value: project, early: result?.early },
+        { value: project },
       ],
     },
     result?.reasons,
@@ -512,7 +503,7 @@ export const weightsText = () =>
       ),
     ),
   ).replace(" for ", " count for ") +
-  ". An app needs a features grade to get a score. Missing grades share their weight among the available grades. A paid reference app gets 100 for its own file format when there’s no measured result. That credit doesn’t count toward the percentage tested. Ranked apps never get this credit. A score can still change when a missing grade comes in. “70% tested” means the grades we have make up 70% of the full weight. Development doesn’t count until an app has six full months on record. A file count without a letter doesn’t count. A starts at 90, B at 75 and C at 50. Lower scores get D, except that a Compatibility score of exactly zero gets F.";
+  ". An app needs a features grade to get a score. Missing grades share their weight among the available grades. A paid reference app gets 100 for its own file format when there’s no measured result. That credit doesn’t count toward the percentage tested. Ranked apps never get this credit. A score can still change when a missing grade comes in. “70% tested” means the grades we have make up 70% of the full weight. A file count without a letter doesn’t count. A starts at 90, B at 75 and C at 50. Lower scores get D, except that a Compatibility score of exactly zero gets F.";
 
 /** Why an app's Features score can differ between pages. A review names the app it replaces. */
 export const featuresText = (original?: string) =>
@@ -649,8 +640,7 @@ const gradeDetails = (products: ProductGrades[], shown: boolean[]) =>
     if (!shown[i]) return [];
     if (item.value == null) return [];
     const counted = gradeColumns.filter(
-      (_, at) =>
-        at > 0 && cells[at - 1]?.value != null && !cells[at - 1]?.early,
+      (_, at) => at > 0 && cells[at - 1]?.value != null,
     );
     return [
       // The reasons after this say why the other grades are missing.
@@ -716,6 +706,13 @@ export function gradeNotesMarkdown({
 /** Names the grades only the original has. */
 const leadOnlyNote = ({ name }: ProductGrades, alone: readonly string[]) =>
   `Only ${name} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`;
+
+export function gradeSample({ value, fileResult, count }: GradeValue) {
+  if (count) return count + (count === 1 ? " report" : " reports");
+  if (value != null && fileResult?.total && !fileResult.instead)
+    return `${fileResult.passed} of ${fileResult.total} files`;
+  return undefined;
+}
 
 /** A file count without a letter, such as “9 of 12” or “None of the 19”. Its note opens with it. */
 export const fileTally = ({ value, note }: GradeValue) =>

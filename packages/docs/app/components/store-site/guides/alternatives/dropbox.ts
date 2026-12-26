@@ -267,7 +267,7 @@ export const dropboxAlternatives: AlternativesGuide = {
     },
     "google-drive": {
       intro:
-        "Google Drive is Google’s online storage for files, in the same Google Account as Gmail and Google Photos. We haven’t tried Google Drive yet.",
+        "Google Drive is Google’s online storage for files, in the same Google Account as Gmail and Google Photos. We haven’t tried Google Drive: it needs a Google account sign-in, and we have no approved test account for it.",
       review: {
         intro:
           "**Google Drive suits you if you want a link anyone can open and a copy online, without running a server.**",
@@ -377,7 +377,6 @@ export const dropboxAlternatives: AlternativesGuide = {
       icon: "folder.svg",
       href: "https://drive.google.com/",
       action: "Visit Google Drive",
-      ungraded: true,
     },
   ],
 };
