@@ -13,6 +13,7 @@ import {
 const fsMock = vi.hoisted(() => ({ readFileSync: vi.fn() }));
 vi.mock("node:fs", async (importOriginal) => {
   const orig = await importOriginal<typeof import("node:fs")>();
+  fsMock.readFileSync.mockImplementation(orig.readFileSync);
   return { ...orig, readFileSync: fsMock.readFileSync };
 });
 
@@ -22,7 +23,7 @@ function bundle(overrides: GuideI18nBundle = {}): GuideI18nBundle {
 
 beforeEach(() => {
   vi.resetModules();
-  fsMock.readFileSync.mockReset();
+  fsMock.readFileSync.mockClear();
 });
 
 describe("guides-i18n.server", () => {
