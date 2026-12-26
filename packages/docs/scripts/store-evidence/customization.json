@@ -289,6 +289,11 @@
     "note": "Modify the web gallery or change how the self-hosted server processes uploaded photos.",
     "url": "https://github.com/immich-app/immich"
   },
+  "Inkscape": {
+    "level": "source",
+    "note": "Inkscape’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/inkscape/inkscape"
+  },
   "InvokeAI": {
     "level": "source",
     "note": "Change the app’s own code, or add your own steps to workflows.",
