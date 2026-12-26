@@ -369,7 +369,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t time Conductor because our test profile lacked the default keychain it needed to open its database.",
+          "We couldn’t time Conductor 0.107.2 because its first screen only let us continue by signing up, so we couldn’t open a project without an account.",
         status: "Not tested",
       },
     },
@@ -380,8 +380,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
+        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
         status: "Not tested",
       },
     },
@@ -392,8 +391,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
+        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3159,7 +3157,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t time Conductor because our test profile lacked the default keychain it needed to open its database.",
+          "We couldn’t time Conductor 0.107.2 because its first screen only let us continue by signing up, so we couldn’t open a project without an account.",
         status: "Not tested",
       },
     },
@@ -3170,8 +3168,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
+        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
         status: "Not tested",
       },
     },
