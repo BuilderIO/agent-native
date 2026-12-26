@@ -1600,7 +1600,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on MuseScore Studio and LilyPond with Frescobaldi, because from one MusicXML score they share fewer than three same-work jobs: Frescobaldi opens the file as text with no engraved score, and LilyPond makes its PDF and MIDI only while engraving.",
+          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
         status: "Not tested",
       },
     },
@@ -1619,7 +1619,7 @@ export const gradeReasons: Partial<
     "LilyPond and Frescobaldi": {
       Performance: {
         sentence:
-          "We haven’t run our speed test on LilyPond with Frescobaldi and MuseScore Studio, because LilyPond builds a score from typed text: Frescobaldi opens a MusicXML file as text with no engraved score, and its PDF and MIDI come only from engraving that text.",
+          "LilyPond builds a score from typed text, so it has no click-to-change step like Sibelius for our speed test to time.",
         status: "Not tested",
       },
     },
@@ -1966,6 +1966,22 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/vs-code": {
+    Cursor: {
+      Compatibility: {
+        sentence:
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
+      },
+      Development: {
+        sentence:
+          "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
+        status: "No public record",
+      },
+      Performance: {
+        sentence: "Cursor wasn’t in our speed test with VS Code.",
+        status: "Not tested",
+      },
+    },
     "VS Code (OSS)": {
       Features: {
         sentence:
@@ -2850,7 +2866,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on MuseScore Studio and LilyPond with Frescobaldi, because from one MusicXML score they share fewer than three same-work jobs: Frescobaldi opens the file as text with no engraved score, and LilyPond makes its PDF and MIDI only while engraving.",
+          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
         status: "Not tested",
       },
     },

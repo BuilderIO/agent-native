@@ -45,8 +45,10 @@ it.each(["vs-code", "miro"])(
     ok(report);
     ok(guide);
 
+    // oracle-change: The VS Code table now compares Cursor, which we don't offer to install.
+    const outside = slug === "vs-code" ? (guide.outside ?? []) : [];
     expect(report.apps.slice(1).sort()).toEqual(
-      guide.apps.map((x) => x.name).sort(),
+      [...guide.apps, ...outside].map((x) => x.name).sort(),
     );
     for (const row of report.rows) {
       expect(row.values).toHaveLength(report.apps.length);
@@ -705,15 +707,15 @@ it("distinguishes the tested button handoff from full design system support", as
   // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
   const editors = guideData("vs-code")?.grid;
   ok(editors);
-  expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed"]);
+  expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed", "Cursor"]);
   for (const [id, values] of [
-    ["vscode-extensions", ["verified", "partial", "missing"]],
+    ["vscode-extensions", ["verified", "partial", "missing", "partial"]],
     // oracle-change: The VS Code revision in code-server 4.150.0 implements webview panels,
     // an .ipynb editor and a three-way merge editor. Running notebook cells remains unchecked.
-    ["panels", ["verified", "verified", "missing"]],
-    ["notebooks", ["verified", "verified", "partial"]],
-    ["merge", ["verified", "verified", "partial"]],
-    ["browser", ["verified", "verified", "missing"]],
+    ["panels", ["verified", "verified", "missing", "verified"]],
+    ["notebooks", ["verified", "verified", "partial", "verified"]],
+    ["merge", ["verified", "verified", "partial", "partial"]],
+    ["browser", ["verified", "verified", "missing", "partial"]],
   ] as const)
     expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);
   // oracle-change: Excalidraw now has its own sticky note tool, and the checked Miro guide counts it.

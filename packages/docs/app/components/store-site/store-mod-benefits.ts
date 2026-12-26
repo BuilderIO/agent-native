@@ -1132,7 +1132,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Use Select element in the browser toolbar, click the element on the page, then describe the change in the composer. Press Esc to cancel the pick.",
   },
-  "inbox": {
+  inbox: {
     intro:
       "Inbox sits above Pinned and Recents and gathers questions, approvals and plan reviews waiting across projects. Each waiting chat appears once, and answering it in its own chat returns it to its usual place.",
     points: [
@@ -1148,7 +1148,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Move selected missed day plans to today or a later date in one go, without changing any deadline. The selection bar shows how many selected tasks can move.",
     points: [
       "Tasks with a deadline, repeat rule, scheduled time or reminder stay put.",
-    "Choose Undo in the confirmation to restore the original dates. Tasks deleted, completed, rescheduled or given a fixed commitment since the move are skipped.",
+      "Choose Undo in the confirmation to restore the original dates. Tasks deleted, completed, rescheduled or given a fixed commitment since the move are skipped.",
       "Date choices start at today.",
     ],
     howTo:

@@ -65,7 +65,6 @@ const possessive = (name: string) =>
 const work: Partial<Record<string, string>> = {
   amplitude: "Dashboards",
   "apple-notes": "Notes",
-  arc: "Spaces",
   audition: "Multitrack sessions",
   capcut: "Video projects",
   chatgpt: "Conversations",
