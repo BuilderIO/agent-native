@@ -158,12 +158,13 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     "verified",
     "verified",
   ]);
-  // oracle-change: The row names the FilmCraft web export in fewer words. The method keeps the seconds we checked.
+  // oracle-change: The row names the FilmCraft web export in fewer words.
   expect(watermark?.note).toContain(
     "We saw none in our desktop exports from Concat, Kdenlive and Shotcut, or in a free 720p export from FilmCraft 0.21.1’s web edition.",
   );
+  // oracle-change: The method says what FilmCraft does with captions instead of listing the seconds we checked.
   expect(guideData("capcut")?.method).toContain(
-    "We checked the words and sound at two and seven seconds. We checked those frames for watermarks too.",
+    "FilmCraft’s web edition imports and exports captions as SRT files, and it can burn them into MP4 and MOV exports. We also tried a gradual slowdown, green background removal and DeNoise on synthetic vowels.",
   );
   for (const [slug, id] of [
     // oracle-change: The checked guides call this row captions and don't always list FilmCraft last.
