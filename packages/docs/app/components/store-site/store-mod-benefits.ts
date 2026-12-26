@@ -379,6 +379,18 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Add speaker notes to your slides, then choose Present → Speaker teleprompter from the arrow beside Present.",
   },
+  "hyperframes-zoom-clicks": {
+    intro:
+      "Turn a recording click log into zoom keyframes that move in on each clicked control. You supply the log in a set format, and existing position, scale or rotation edits on the recording must be removed first.",
+    points: [
+      "Accept a JSON array with numeric time, x and y fields, or a CSV with header time,x,y, up to 20,000 rows.",
+      "Times are seconds from the start of the original recording and coordinates are pixels from its top-left corner; trimmed or retimed clips use their visible source range.",
+      "Rapid clicks within 0.85 seconds share one zoom centered on the first click, and clicks outside the visible range are skipped.",
+      "Studio Undo removes the whole import in one step.",
+    ],
+    howTo:
+      "Select a recording, right-click its clip or a keyframe, choose Zoom clicks…, then select the click log saved alongside the recording.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
