@@ -575,8 +575,6 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["dbdiagram-io", "ChartDB", 4, 10, true],
     ["vs-code", "VS Code (OSS)", 10, 10, false],
     ["cursor", "VS Code (OSS)", 10, 10, false],
-    ["vs-code", "Zed", 0, 10, false],
-    ["cursor", "Zed", 0, 10, false],
     ["claude-code", "OpenCode", 10, 10, false],
     // oracle-change: ONLYOFFICE has a return-only grade on the Word guide.
     ["word", "ONLYOFFICE Document Editor", 9, 12, false],
@@ -598,6 +596,12 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     expect(scored.counted).not.toContain("Compatibility");
     expect(rankApps([scored], [0, 100, 0, 0, 0]).ranked[0]?.rank).toBeNull();
   }
+  // oracle-change: An extra blank line tests Zed’s newline setting.
+  for (const slug of ["cursor", "vs-code"])
+    expect(fileGrade(slug, "Zed")).toMatchObject({
+      total: 0,
+      note: expect.stringContaining("0 of 10 projects"),
+    });
   expect(fileGrade("dbdiagram-io", "drawDB")).toMatchObject({
     passed: 2,
     total: 16,
