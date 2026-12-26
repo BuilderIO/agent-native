@@ -356,7 +356,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "opendaw-strip-silence": {
     intro:
-      "Cut quiet gaps out of a recording while keeping each phrase in time with the other tracks.",
+      "**Cut quiet gaps out of a recording** while keeping each phrase in time with the other tracks.",
     points: [
       "The shaded parts show what will go. Lower Threshold if a quiet syllable would be cut.",
       "Raise Min gap to keep short pauses and use Fade to soften the cuts.",
@@ -366,7 +366,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "opendaw-select-alternates": {
     intro:
-      "Soften every other hi-hat hit without picking out the offbeats one by one.",
+      "**Soften every other hi-hat hit** without picking out the offbeats one by one.",
     points: [
       "Start with one note to count hits of that pitch, or select a passage to limit the pattern.",
       "Drag one selected point down in the Velocity lane to soften the selected hits together.",
@@ -474,7 +474,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Open a story in your local Storybook and choose Check fit in the toolbar.",
   },
   "clips-copy-chapters": {
-    intro: "Copy a chapter list with timestamps that match the edited video.",
+    intro:
+      "Copy a chapter list with **timestamps that match the edited video**.",
     points: [
       "You can paste the list straight into a video description without calculating new times after cuts.",
       "The list skips hidden chapters and adds an introduction at zero if the first chapter starts later.",
@@ -483,7 +484,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "clips-loop-selection": {
     intro:
-      "Replay a tricky line of speech without dragging the playhead back each time.",
+      "**Replay a tricky line of speech** without dragging the playhead back each time.",
     points: [
       "You can mark the passage by selecting its words in the transcript.",
       "Playback returns to the first selected word each time the passage ends.",
@@ -587,7 +588,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "soundcraft-select-alternates": {
     intro:
-      "Give a steady MIDI beat a softer offbeat without selecting each note by hand.",
+      "**Give a steady MIDI beat a softer offbeat** without selecting each note by hand.",
     points: [
       "SoundCraft counts each pitch separately, so a kick between two hi-hat hits won’t throw off the pattern.",
       "Press Escape before editing to get your previous selection back, or undo a velocity change afterward.",
@@ -597,7 +598,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "soundcraft-strum-chords": {
     intro:
-      "Make a MIDI chord sound more like a strum by spreading its notes a little apart.",
+      "**Make a MIDI chord sound more like a strum** by spreading its notes a little apart.",
     points: [
       "Choose whether the low or high note starts first and set the gap in ticks.",
       "Select notes to limit the edit. With no selection, the edit applies to all chords in the clip.",
@@ -644,7 +645,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "musescore-find-parallels": {
     intro:
-      "Find possible parallel fifths and octaves without coloring the notes in your score.",
+      "**Find possible parallel fifths and octaves** without coloring the notes in your score.",
     points: [
       "Step through the flagged pairs in the score and decide which passages need another look.",
       "The check compares notes that start together in two single-note parts. Without a selection it uses the first two staves.",
@@ -654,7 +655,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "musescore-check-page-turns": {
     intro:
-      "Find page turns that leave a player too little time to turn the sheet.",
+      "**Find page turns that leave a player too little time** to turn the sheet.",
     points: [
       "You can choose how many beats of rest you need and jump to the awkward turns in the part.",
       "The check adds the rests on both sides of a break. A note tied across the break leaves no free beats.",
@@ -1140,7 +1141,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "helio-arpeggio-patterns": {
     intro:
-      "Play a selected chord as a pattern instead of writing the notes out one by one.",
+      "**Play a selected chord as a pattern** instead of writing the notes out one by one.",
     points: [
       "You can pick Up, Down, Up and down, Alberti or Sparkle, all built from the chord’s lowest three tones.",
     ],
@@ -1148,7 +1149,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "helio-custom-scale": {
     intro:
-      "Add a scale of your own to Helio’s scale picker, starting from an editable blues scale.",
+      "**Add a scale of your own** to Helio’s scale picker, starting from an editable blues scale.",
     points: [
       "Use this if you haven’t added custom scales yet; the starting blues scale can be edited to your own notes.",
     ],
@@ -1344,7 +1345,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "audacity-detect-plosives": {
     intro:
-      "Label the pops and thumps in a voice recording so you can fix each one where it happens.",
+      "**Label the pops and thumps in a voice recording** so you can fix each one where it happens.",
     points: [
       "It compares energy in the 20–70 Hz band with the voice above 150 Hz and labels likely pops on a new label track.",
       "Review the results, since rumble and low voices can also trigger the detector. Your audio is never changed.",
@@ -1354,7 +1355,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "audacity-tame-sibilance": {
     intro:
-      "Soften harsh S and SH sounds in a voice recording without turning the whole voice down.",
+      "**Soften harsh S and SH sounds** in a voice recording without turning the whole voice down.",
     points: [
       "The voice splits at a crossover (5500 Hz by default) and only the upper band is turned down when it passes the threshold.",
       "Set the reduction to zero to bypass processing. Undo in Audacity restores the original audio.",
@@ -1602,7 +1603,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "hyperframes-linked-narration": {
     intro:
-      "Listen to a new take of a spoken line, then swap it in along with its caption. One Undo brings both back.",
+      "Listen to a new take of a spoken line, then **swap it in along with its caption**. One Undo brings both back.",
     points: [
       "Takes that run past the next cue or the end of the composition are blocked, with the overrun shown in seconds, so you choose a shorter take before anything is replaced.",
       "You pick a .wav, .mp3, .m4a, .ogg or .webm file, and choose another file if it conflicts with an existing take.",
@@ -1723,7 +1724,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "hyperframes-zoom-clicks": {
     intro:
-      "Zoom in on each click in a screen recording, so viewers can see what you’re pointing at.",
+      "Zoom in on each click in a screen recording, so **viewers can see what you’re pointing at**.",
     points: [
       "You need a log of the clicks, and you must remove any position, scale or rotation edits on the recording first. The log can be a JSON array with numeric time, x and y fields, or a CSV with header time,x,y, up to 20,000 rows.",
       "Times are seconds from the start of the original recording and coordinates are pixels from its top-left corner; trimmed or retimed clips use their visible source range.",
@@ -1936,7 +1937,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "filmcraft-copy-chapters": {
     intro:
-      "Turn your timeline markers into a chapter list for YouTube, with a warning if YouTube won’t accept it.",
+      "**Turn your timeline markers into a chapter list for YouTube**, with a warning if YouTube won’t accept it.",
     points: [
       "Titles come from the marker name, then its comment, then a numbered Chapter title.",
       "YouTube needs at least three chapters, the first at 00:00, and at least 10 seconds per chapter including the last one to the end of the sequence. Copy timestamps stays disabled until those rules pass.",
@@ -1947,7 +1948,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "filmcraft-zoom-clicks": {
     intro:
-      "Zoom in on each click in a screen recording, so viewers can see what you’re pointing at.",
+      "Zoom in on each click in a screen recording, so **viewers can see what you’re pointing at**.",
     points: [
       "You see the numbered click path before you apply it. The zooms stay as Scale and Position keyframes you can edit in Motion, and one undo removes them all.",
       "Paste CSV rows as seconds,x,y with the header optional, with x and y from 0 to 1 starting at the top left. Use up to 500 clicks at least 0.1 seconds apart.",
@@ -1959,7 +1960,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "effectcraft-find-gaps": {
     intro:
-      "Find stretches where nothing is on screen, before you render. Select one to jump to its first frame.",
+      "**Find stretches where nothing is on screen**, before you render. Select one to jump to its first frame.",
     points: [
       "Each result in the work area shows the frame range and how many frames are empty.",
       "The check follows layer timing plus enabled and solo switches only. It does not inspect pixels or opacity, so a fully transparent layer still counts as covering its frames.",
@@ -1971,7 +1972,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "effectcraft-find-busy-frames": {
     intro:
-      "Find the crowded moments in an animation, where several layers are on screen at once. Select one to jump straight to it.",
+      "**Find the crowded moments in an animation**, where several layers are on screen at once. Select one to jump straight to it.",
     points: [
       "Each result in the work area shows where at least two layers overlap, how many there are and their names.",
       "Spans are ranked by simultaneous layer count, with ties in time order, so the first result is the peak.",

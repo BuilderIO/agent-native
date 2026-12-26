@@ -21,7 +21,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   hyperframes: [
     "HyperFrames is a free, open-source tool that turns web pages into videos. You combine footage, sound and captions with graphics built in HTML, CSS and JavaScript, or ask an AI agent to make the changes.",
-    "It’s at its best with a video you make again and again. Build a weekly sales chart once, put in the new figures and render it again. The numbers and bars change while the layout stays put.",
+    "It’s at its best with **a video you make again and again**. Build a weekly sales chart once, put in the new figures and render it again. The numbers and bars change while the layout stays put.",
     "Plan to export from the command line, which needs FFmpeg and a browser. MP4 export can fail in the editor that Get installs. HyperFrames can’t open After Effects projects.",
   ],
   t3: [
@@ -55,43 +55,43 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Agent-Native opens DBeaver in a separate workspace, so your existing connections stay untouched. Charts of query results require a paid edition.",
   ],
   audacity: [
-    "Audacity is a free, open-source audio editor for cleaning up and cutting speech. It suits podcasts, voice-overs and interviews with one or two voices.",
+    "Audacity is a free, open-source audio editor for **cleaning up and cutting speech**. It suits podcasts, voice-overs and interviews with one or two voices.",
     "Say an interview has a fan humming behind it. Pick a few seconds of the fan on its own and noise reduction uses them to clean the rest. Then cut the rambling answers, dip the music under the introduction and export an MP3.",
     "This edition needs a Mac with Apple silicon, and outside plug-ins and cloud sharing are off. If you want to record with a microphone, use the download from Audacity’s site, because we haven’t confirmed recording here. Keep a backup of older projects, since Audacity 3 can’t open them once version 4 has converted them.",
   ],
   clips: [
-    "Agent-Native Clips is a free, open-source screen recorder for walkthroughs, demos and feedback. Record your screen, stop and send a link. Teammates can watch when it suits them.",
+    "Agent-Native Clips is a free, open-source screen recorder for walkthroughs, demos and feedback. Record your screen, stop and send a link. **Teammates can watch when it suits them.**",
     "Say a customer can’t find a setting. Record yourself opening it, trim the slow start and send the page. They can react or leave a comment at the exact moment they got lost.",
     "Clips is in beta, and you connect storage for your videos yourself. New recordings are public by default, so change that setting before you share anything private. On Linux, Clips can’t capture the computer’s own sound.",
   ],
   effectcraft: [
-    "EffectCraft is a free, open-source app for motion graphics and visual effects. Stack video, artwork and type in layers, then use keyframes to decide when each one moves.",
+    "EffectCraft is a free, open-source app for **motion graphics and visual effects**. Stack video, artwork and type in layers, then use keyframes to decide when each one moves.",
     "Try an opening title for your channel. Slide the name in, let the logo follow half a second later and use the Graph Editor to ease both to a gentle stop.",
     "EffectCraft is an alpha, and its makers don’t recommend it for client work yet. H.264 export can fail, so choose ProRes if that happens. After Effects plug-ins and .ffx presets won’t run.",
   ],
   filmcraft: [
-    "FilmCraft is a free, open-source video editor with your source clip, your cut and the timeline all in view. If you’ve used Premiere Pro, the layout and trim tools should look familiar.",
+    "FilmCraft is a free, open-source video editor with your source clip, your cut and the timeline all in view. If you’ve used Premiere Pro, **the layout and trim tools should look familiar**.",
     "Start with an interview. Cut the pauses, cover the joins with supporting footage and lay music underneath. Then import an SRT file for the captions.",
     "FilmCraft is an alpha, so try a short video and keep copies before you take on paid work. It can’t open Premiere Pro projects, and a 4K export can stop partway, so leave time to try again.",
   ],
   helio: [
-    "Helio is a free, open-source app for writing melodies and chords. Every part shares one note grid, so you can see how the tune moves against the bass.",
+    "Helio is a free, open-source app for writing melodies and chords. Every part shares one note grid, so **you can see how the tune moves against the bass**.",
     "Pick a scale and its rows light up, which makes a wrong note easy to spot. Sketch a verse, save that version, then try a bolder ending. You can always go back to the first one.",
     "Helio works with notes, so you’ll need another app to record a voice or guitar and mix the song. This edition needs a Mac with Apple silicon.",
   ],
   musescore: [
     "MuseScore Studio is free, open-source software for writing sheet music, from a song for one instrument to a full orchestral score. You can hear each note as you enter it, so a wrong pitch stands out early.",
-    "Say you’re arranging a piece for a school orchestra. Write the full score and every player gets a linked part in its own tab, ready to check and print or save as a PDF.",
+    "Say you’re arranging a piece for a school orchestra. Write the full score and **every player gets a linked part in its own tab**, ready to check and print or save as a PDF.",
     "Look over page turns and expression marks before you print, especially in a score you’ve imported. MuseScore Studio can’t open Sibelius files directly, so export those as MusicXML first. This edition needs a Mac with Apple silicon.",
   ],
   opendaw: [
-    "openDAW is a free, open-source music studio with its own drums, synths and effects. Build a beat, write a melody in the piano roll and arrange the parts into a song.",
+    "openDAW is a free, open-source music studio with its own drums, synths and effects. **Build a beat, write a melody in the piano roll and arrange the parts into a song.**",
     "Try two bass lines against the same drum pattern. Keep each idea as a clip, launch them in groups and decide which one belongs in the chorus.",
     "This first build is for developers who already have Node.js and a nightly Rust toolchain set up. It blocks microphones and MIDI keyboards, so use the openDAW website to record. VST plug-ins won’t load. Projects here are separate from the website, so save a project bundle to keep your own copy.",
   ],
   soundcraft: [
     "SoundCraft is a free, open-source mixing studio for podcasts, spoken shows and music. Each voice and instrument gets its own track and its own strip in the mixer.",
-    "Bring in two clean voice recordings and a theme tune. Balance the voices, draw the music down whenever someone speaks and use the maximizer to make a quiet episode louder.",
+    "Bring in two clean voice recordings and a theme tune. **Balance the voices, draw the music down whenever someone speaks** and use the maximizer to make a quiet episode louder.",
     "SoundCraft’s makers still call it pre-alpha. It can’t record from a microphone here, so record in another app first. Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before you export the whole show.",
   ],
   pireel: [
