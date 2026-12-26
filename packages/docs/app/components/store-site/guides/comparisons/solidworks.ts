@@ -178,7 +178,7 @@ export const solidworks: GuideData = {
         id: "iges-files",
         name: "IGES files",
         values: ["verified", "verified", "verified"],
-        note: "Both IGES files imported as faces in FreeCAD on Linux. Those surfaces could move and survive a save, but they did not become solid parts.",
+        note: "Both IGES files we tried came into FreeCAD on Linux as faces. Those surfaces could move and survive a save, but they did not become solid parts.",
         sources: [
           "https://help.solidworks.com/2024/english/SolidWorks/sldworks/c_IGES_Files_igs_iges.htm?id=18.16.16",
           "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",

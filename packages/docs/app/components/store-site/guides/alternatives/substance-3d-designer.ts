@@ -140,7 +140,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     materialcraft: {
       intro:
         "A free app laid out like Designer, with a large library and a lot still being finished.",
-      good: "**You can build a glazed tile from simple shapes with MaterialCraft’s Mac command-line tool.**",
+      good: "**Your Designer habits carry over.** MaterialCraft’s guide describes how to search for a block, connect it and adjust it in a panel on the right.",
       bad: "**Check fine detail at the size you need.** Dirt 4 gave us an error at 1024 pixels in MaterialCraft’s Mac command-line tool. Try a smaller pattern before committing to a large surface.",
       slides: [
         {

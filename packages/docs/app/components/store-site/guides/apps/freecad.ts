@@ -279,7 +279,7 @@ export const freecad: AppGuide = {
     "exploded-views":
       "We reopened the assembly with both source documents open. The saved exploded view separated the pins again.",
     "iges-files":
-      "A script in FreeCAD moved and saved surfaces from both IGES files. Neither came in as a solid.",
+      "A script in FreeCAD moved and saved surfaces from both IGES files we tried. Neither came in as a solid.",
     "mesh-import":
       "We moved STL meshes in FreeCAD. OBJ support comes from the file guides.",
     "3mf-printing":
