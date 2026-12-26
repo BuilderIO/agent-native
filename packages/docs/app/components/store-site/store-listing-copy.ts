@@ -79,7 +79,7 @@ export function useListingCopy(id: string): Listing | undefined {
     }),
     features: base.features.map((feature, index) =>
       t(`${key}.features.${index}`, {
-        defaultValue: pack?.[`app:${id}:f:${index}`]?.t || feature,
+        defaultValue: pack?.[`app:${id}:features.${index}`]?.t || feature,
       }),
     ),
   };
