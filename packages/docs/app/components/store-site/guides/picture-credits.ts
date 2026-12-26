@@ -32,6 +32,16 @@ credit(
   "/store-preview/guides/ableton-live/ableton-live-main.webp",
 );
 credit(
+  { text: "PdfCraft", href: "https://github.com/storytold/pdfcraft" },
+  "/store-preview/mods/pdfcraft-agent-mentions.mp4",
+  "/store-preview/mods/pdfcraft-agent-mentions-result.webp",
+);
+credit(
+  { text: "FigCraft", href: "https://github.com/storytold/figcraft" },
+  "/store-preview/mods/figcraft-classic-tools.mp4",
+  "/store-preview/mods/figcraft-classic-tools-result.webp",
+);
+credit(
   {
     text: "Adobe",
     href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/home",
@@ -666,6 +676,12 @@ note(
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.webp",
   "/store-preview/guides/graphviz-review/picture-graphviz-clip.mp4",
   "/store-preview/guides/graphviz-review/picture-graphviz-clip.webp",
+  "/store-preview/guides/graphviz-review/network-graphviz-clip.mp4",
+  "/store-preview/guides/graphviz-review/network-graphviz-clip.webp",
+  "/store-preview/mods/figcraft-check-tap-zones.mp4",
+  "/store-preview/mods/figcraft-check-tap-zones-result.webp",
+  "/store-preview/mods/wordcraft-find-repeats.mp4",
+  "/store-preview/mods/wordcraft-find-repeats-result.webp",
   "/store-preview/mods/openpencil-remap-fonts.mp4",
   "/store-preview/mods/openpencil-remap-fonts-result.webp",
 );

@@ -819,7 +819,9 @@ it.each([
       const cell = appValues(guideScore(row)).cells[1];
       ok(cell);
       expect(cell.value).toBe(0);
-      expect(cell.fileResult?.detail).toContain("0 of " + total + " designs passed");
+      expect(cell.fileResult?.detail).toContain(
+        "0 of " + total + " designs passed",
+      );
       expect(gradeSample(cell)).toBe("0 of " + total + " files");
     }
   },

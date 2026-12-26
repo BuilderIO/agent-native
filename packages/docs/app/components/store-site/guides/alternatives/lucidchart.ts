@@ -419,7 +419,10 @@ export const lucidchartAlternatives: AlternativesGuide = {
         {
           app: "Excalidraw",
           cells: [
-            { status: "partial", text: "Mermaid text opens, Lucid route not tested" },
+            {
+              status: "partial",
+              text: "Mermaid text opens, Lucid route not tested",
+            },
             { status: "missing", text: "Can’t write SQL" },
             "Lucid’s MCP server can export a diagram as Mermaid code, which you could paste into Excalidraw for plain boxes and lines. We tested the opening step with 10 published .mmd flowcharts, all of which opened as editable shapes. We didn’t use the MCP route, so no Lucidchart-made file was tested.",
           ],
@@ -427,7 +430,10 @@ export const lucidchartAlternatives: AlternativesGuide = {
         {
           app: "Mermaid Live Editor",
           cells: [
-            { status: "partial", text: "Mermaid text opens, Lucid route not tested" },
+            {
+              status: "partial",
+              text: "Mermaid text opens, Lucid route not tested",
+            },
             { status: "missing", text: "Draws tables, can’t write SQL" },
             "The same Mermaid text opens here with Open MMD file. All 10 published .mmd flowcharts we tried rendered. You change the diagram by editing the text, and you can’t drag the shapes. We didn’t use Lucid’s MCP route, so no Lucidchart-made file was tested.",
           ],

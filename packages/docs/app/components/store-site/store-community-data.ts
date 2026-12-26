@@ -233,7 +233,7 @@ export function feedbackSummary({
     sources.reduce((sum, source) => sum + (source.counts[i] ?? 0), 0),
   );
   const total = counts.reduce((a, b) => a + b, 0);
-  const finding = searched && feedbackFinding(name, total);
+  const finding = searched ? feedbackFinding(name, total) : undefined;
   if (!total)
     return {
       finding,
@@ -246,7 +246,7 @@ export function feedbackSummary({
       unscored: undefined,
       phoneNote: undefined,
       mobile: undefined,
-    };
+    } as const;
   const mobile = sources
     .find(({ label }) => label === "Apple App Store (iPhone and iPad)")
     ?.counts.reduce((sum, n) => sum + n, 0);
@@ -276,7 +276,7 @@ export function feedbackSummary({
     unscored,
     phoneNote,
     mobile,
-  };
+  } as const;
 }
 
 export const feedbackLabels = { love: "Users love", miss: "Users miss" };

@@ -38,15 +38,12 @@ function missingPictures(content: unknown) {
 }
 
 it("counts each alternative separately and locates the original on either side of a grid", () => {
-  // Figma is in the second column. Its nine supported rows give two sets
-  // of nine checks, even when both alternatives support the same task.
-  // oracle-change: Each app has its own counts, and every row in the list counts.
-  expect(countsFor("figma")).toMatchObject([
-    { app: "FigCraft" },
-    // oracle-change: Agent-Native Design has a score now, so it’s in order with the others.
-    { app: "Agent-Native Design" },
-    { app: "OpenPencil" },
-  ]);
+  // oracle-change: The alternatives change rank as evidence arrives. Each must occur exactly once.
+  expect(
+    countsFor("figma")
+      .map((row) => row.app)
+      .sort(),
+  ).toEqual(["Agent-Native Design", "FigCraft", "OpenPencil"]);
   // oracle-change: The checked AutoCAD guide counts CADCraft’s desktop app, which opens and saves DWG with limits. LibreCAD and QCAD Community opened none of the DWG files we tried.
   // oracle-change: QCAD sells DWG support in Professional, so the row is partial for Community.
   expect(
@@ -59,8 +56,8 @@ it("counts each alternative separately and locates the original on either side o
     storeFieldwork("en-US", "lightroom")?.grid?.rows.find(
       (row) => row.id === "move-a-classic-catalog",
     )?.values,
-    // oracle-change: The Lightroom guide now covers darktable too. It reads some edits beside each photo, not the catalog.
-  ).toEqual(["partial", "partial", "partial"]);
+    // oracle-change: RawTherapee reads folders but has no Classic catalog importer.
+  ).toEqual(["partial", "partial", "partial", "missing"]);
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
       (row) => row.id === "open-aep",
