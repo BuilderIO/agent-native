@@ -13,14 +13,13 @@ export const dbeaver: AppGuide = {
     "DBeaver Community is a free SQL editor that keeps several databases in one window. It draws links between tables and previews edits as SQL before they run. Renaming a column across queries needs care, and charts of query results are a paid extra.",
   intro:
     "DBeaver Community has room for two tables and the query that joins them. That’s one tab more than free TablePlus allows. If you’re switching from DataGrip, what happens when you need to rename a column across several queries?",
-  edition:
-    "Tested December 2026 · DBeaver Community 26.3.1 · On a Mac, with PostgreSQL",
+  edition: "Tested December 2026",
   choice: "A free, open-source alternative to DataGrip and TablePlus",
   reason:
     "DBeaver draws the links between tables and lets you check an edit before you save it. The window is busier than TablePlus, and DataGrip offers more help with changes across queries.",
   verdict: {
     intro:
-      "**Explore a PostgreSQL database, edit a row and read a query plan without leaving the app.** DBeaver Community does all three for free. The harder choice comes if you often change a database’s structure or turn query results into charts.",
+      "**DBeaver Community is a free database app for writing SQL, exploring tables and checking edits at work.** DataGrip offers more help when you rename columns across queries, and TablePlus puts charts beside your results.",
     good: [
       "**You can keep related tables open.** Check both sides of a join while you work on the query in a third tab. Free TablePlus stops at two tabs.",
       "**You can find your way around a new database.** DBeaver draws a line between related tables. On PostgreSQL you can also see the steps the database plans to take when it runs your query.",
@@ -50,7 +49,7 @@ export const dbeaver: AppGuide = {
     clipSlide(dbeaverFerries),
   ],
   originalLead: "/store-preview/guides/dbeaver/query-datagrip.webp",
-  headline: "How does DBeaver feel next to DataGrip and TablePlus?",
+  headline: "Will DBeaver feel familiar?",
   body: "**You can keep your query and its results in view together.** DBeaver gives each its own controls, so the window feels busier than TablePlus.",
   result:
     "The diagram is a good place to start with a database you don’t know. Follow the line between two tables and you can see which columns to use in a join.",
@@ -60,7 +59,7 @@ export const dbeaver: AppGuide = {
     "**Look closely at what you need to compare.** DBeaver’s guide says Community can show where two schemas differ. Generating a script to make them match or checking whether the tables hold the same rows requires Enterprise or Ultimate. JetBrains documents both tools in DataGrip.",
   performance: datagripPerformance.summary,
   compatibility: {
-    heading: "Can you bring your DataGrip or TablePlus setup to DBeaver?",
+    heading: "Can I bring my database connections over?",
     table: {
       rowLabel: "What you bring",
       takeaway:
@@ -101,7 +100,7 @@ export const dbeaver: AppGuide = {
   feedback: "This review covers DBeaver Community for Mac.",
   method: [
     [
-      "We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite.",
+      "We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite.\n\nThe waits were about 20 seconds with PostgreSQL and about eight with SQLite.",
     ],
     [
       "The feature comparison uses DataGrip as the reference. Most of DBeaver’s user feedback comes from Hacker News.",
@@ -114,7 +113,7 @@ export const dbeaver: AppGuide = {
   studies: {
     "everyday-query": {
       heading: "Can DBeaver handle everyday queries?",
-      body: "**You can read the results without leaving the SQL editor**, and DBeaver’s guide explains how to get suggestions for table and column names as you type.\n\n**Showing 50,000 rows can pause the app.** After we raised the row limit from its usual 200, DBeaver paused for about 20 seconds with PostgreSQL and about eight with SQLite, then recovered on its own.",
+      body: "**You can read the results without leaving the SQL editor**, and DBeaver’s guide explains how to get suggestions for table and column names as you type.\n\n**Filter large results before loading them.** When we raised the row limit, DBeaver paused on both PostgreSQL and SQLite before recovering on its own.",
       images: [
         {
           label: "DBeaver",

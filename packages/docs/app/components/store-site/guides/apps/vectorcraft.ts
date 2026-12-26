@@ -36,22 +36,22 @@ export const vectorcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "VectorCraft is a free drawing app for logos, icons, posters and maps, with a layout familiar to Illustrator users. **It’s at its best when you hand over a finished PDF or SVG.** Its makers warn that layers and live effects may not survive saving to .ai, and that some brushes and effects arrive as plain shapes. The first version only came out in October 2026, so keep copies of anything you care about.",
+      "VectorCraft is a free drawing app for people making logos, icons, posters and maps. **Choose it when you can deliver a PDF or SVG** and keep Illustrator if a client expects editable .ai files.",
     good: [
-      "**You can try your old .ai files.** VectorCraft’s makers say it opens many of them, though we haven’t tested that. Try the original before asking someone for an SVG copy.",
-      "**It goes well past basic shapes.** You can trace a photo into shapes you can edit. The makers also list gradient mesh and several artboards in one file.",
+      "**Try a copy of your .ai file first.** VectorCraft says it opens many Illustrator files, though we haven’t tested that.",
+      "**You can trace a photo into editable shapes.** Its makers also list gradient mesh and multiple artboards.",
       "**You can clear a busy drawing out of your way.** Switch off a layer to hide a whole scene, or a group to hide a single object.",
     ],
     bad: [
-      "**Keep the original Illustrator file.** VectorCraft can save .ai, but its makers warn that layers and live effects may be lost. On import, some brushes and effects become plain shapes you can no longer adjust as before. Of 20 drawings exported from Illustrator as SVG, 11 looked right in VectorCraft and back in Illustrator with our edit intact. Eight failed and one result was unclear.",
-      "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line, though one Linux user says a later update fixed theirs. Crashes come up there too. The makers call VectorCraft an alpha and put it at about 70% ready for professional work.",
+      "**Keep the original Illustrator file.** The makers warn that brushes and effects can turn into plain shapes on import and that a saved .ai can lose layers and effects.",
+      "**Back up your work and test your tablet first.** People report crashes, missed clicks and strokes that ignore pen pressure.",
     ],
   },
   headline: "How does VectorCraft feel next to Illustrator?",
   body: "**You can start drawing without relearning where everything is.** Illustrator users will recognize many of the tools and panels in VectorCraft.",
   result:
     "You can drag a single point to reshape a curve, and preview one ink at a time before a print job. We haven’t printed from VectorCraft.",
-  snag: "Effects and some brushes arrive in VectorCraft as plain shapes. It can save .ai too, but layers and effects may not survive the trip. Its makers call it about 70% ready for professional work.",
+  snag: "VectorCraft’s makers call it an alpha and estimate it’s about 70% ready for professional work. The first release was in October 2026.",
   comparison: "Features",
   notes: {
     "open-ai-files":
@@ -121,7 +121,7 @@ export const vectorcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** Its makers say it can open many older .ai files. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.",
+    "**Pick VectorCraft for your own artwork if you can deliver a PDF or SVG.** Keep Illustrator for editable .ai files or daily tablet work.",
   feedback:
     "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and pen strokes that don’t register.",
   method: [
@@ -129,7 +129,7 @@ export const vectorcraft: AppGuide = {
       "Illustrator is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We tried Image Trace and Expand in the web edition of VectorCraft 0.25.3. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation. We haven’t tested gradient mesh or several artboards in one file.",
+      "We tried Image Trace with 16 colors and Expand on a 2,000-pixel-wide butterfly image in VectorCraft 0.25.3 for the web. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation. We haven’t tested gradient mesh or several artboards in one file.",
     ],
     [
       "VectorCraft’s user feedback grade comes from 46 reports. Of those, 37 are YouTube comments, and 20 of the comments are under a single video.",
@@ -170,10 +170,27 @@ export const vectorcraft: AppGuide = {
       ],
     },
     {
+      kind: "story",
+      id: "pen-tablet",
+      heading: "Will your pen tablet work?",
+      blocks: [
+        {
+          text: [
+            "**Try your tablet before moving a lettering or illustration job.** People on VectorCraft’s bug tracker report missed clicks and lines that ignore pressure, though one Linux user says an update fixed theirs.",
+          ],
+        },
+        {
+          text: [
+            "We haven’t tested a tablet ourselves. For logos built with a mouse, this matters much less.",
+          ],
+        },
+      ],
+    },
+    {
       kind: "images",
       id: "trace-a-photo",
       heading: "Is image tracing good enough to use?",
-      body: "**Yes for a stylized illustration, no for a faithful copy.** With 16 colors, the orange on our 2,000-pixel butterfly turned brown and the fine details looked speckled.\n\nExpand lets you recolor the shapes individually, but that’s slow on a busy photo. VectorCraft recommends starting with an image no wider than 1,500 pixels.",
+      body: "**Tracing works better for stylized artwork than a faithful copy.** The orange on our butterfly turned brown and fine details looked speckled.\n\nExpand lets you recolor individual shapes, but that’s slow on a busy photo. VectorCraft recommends starting with an image no wider than 1,500 pixels.",
       images: [
         {
           label: "After Image Trace",
@@ -181,18 +198,6 @@ export const vectorcraft: AppGuide = {
           alt: "VectorCraft 0.25.3 showing the traced butterfly with a brown patch on its upper wing",
           width: 1760,
           height: 1100,
-        },
-      ],
-    },
-    {
-      kind: "story",
-      id: "pen-tablet",
-      heading: "Is VectorCraft good for drawing with a pen tablet?",
-      blocks: [
-        {
-          text: [
-            "**Try your tablet before moving a lettering or illustration job.** People on VectorCraft’s bug tracker report missed clicks and lines that ignore pressure, though one Linux user says an update fixed theirs.\n\nWe haven’t tested a tablet ourselves. For logos built with a mouse, this matters much less.",
-          ],
         },
       ],
     },
@@ -212,7 +217,7 @@ export const vectorcraft: AppGuide = {
     ],
     [
       "Can I send a VectorCraft file to someone with Illustrator?",
-      "Send a PDF for viewing or printing. For edits, send an SVG after checking it in Illustrator. Of 20 drawings, 11 survived the trip, eight failed and one result was unclear. VectorCraft also saves .ai files, but layers and effects can go missing.",
+      "Send a PDF for viewing or printing, or check an SVG in Illustrator before sending it for edits. VectorCraft also saves .ai files, but layers and effects can go missing.",
       "What VectorCraft still lacks",
       "https://github.com/storytold/vectorcraft/blob/main/docs/gaps.md",
     ],
@@ -224,7 +229,7 @@ export const vectorcraft: AppGuide = {
     ],
     [
       "Does it work on an iPad?",
-      "Illustrator has an iPad app. VectorCraft doesn't. It runs on Mac, Windows, Linux and in a desktop browser.",
+      "Unlike Illustrator, VectorCraft has no iPad app. It runs on desktop computers and in a desktop browser.",
       "Where VectorCraft runs",
       "https://github.com/storytold/vectorcraft#readme",
     ],

@@ -49,6 +49,8 @@ Before we looked at a round's times, a script compared the last picture of every
 
 We worked out the grades again without each app's rounds one at a time, without the opening job, and with 17 ms and 57 ms added for every fade our timer could have ended early. No grade changed.
 
-Our own checks ran on the same Mac. They used 9% to 12% of one of its ten processor cores while decks opened, 5% to 11% during the pictures and up to 5% during the export, most of it with Pitch. Taking that share off each time changes no grade. A harsher version of this check takes off all the processor time our checks used, including the seconds before and after each wait. For some jobs that is more than the whole wait, so we did not use its result, which would lower Open Slide's grade.
+Our own checks ran on the same Mac. They used 9% to 12% of one of its ten processor cores while decks opened, 5% to 11% during the pictures and up to 5% during the export, most of it with Pitch. Taking that share off each time changes no grade, and Open Slide stays quickest at every job.
+
+Before the test, we had written down a harsher version of this check. It takes off all the processor time our checks used, including the seconds before and after each wait. With it, Open Slide would get a C instead of an A, and the other two would still get a D. For some jobs it takes off more than the whole wait, so it can't be a real limit for that wait. We decided not to use it after we had seen the times.
 
 A log kept about four times a second showed no other program in front of the browser during the rounds. It could miss something shorter.
