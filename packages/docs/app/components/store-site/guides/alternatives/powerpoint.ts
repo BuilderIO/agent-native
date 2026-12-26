@@ -18,7 +18,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     { text: "Open Slide picture: our Agent-Native version." },
   ],
-  lead: "**DeckCraft opens your existing PowerPoint decks with the tabs and speaker notes where you expect them.** Google Slides lets colleagues edit together, while Open Slide suits a new talk you want to draft with a coding agent.",
+  lead: "**Try DeckCraft to update an existing PowerPoint talk, Google Slides to edit with a team or Open Slide to draft a new deck with a coding agent.** Keep PowerPoint if your presentation depends on video or complex animation.",
   overview:
     "**DeckCraft** opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. **Open Slide** suits a new talk, especially if you already use Claude Code or Codex. **Google Slides** lets a team edit together in a browser and return a PowerPoint file.",
   original: {
@@ -48,7 +48,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "PowerPoint is the reference for its own files, so a deck from a colleague or client looks the way its author meant.",
+        "PowerPoint is the safest choice when a client needs to keep editing a deck with video, charts or complex animations.",
       good: [
         "**It doubles as a quick diagram tool.** One user draws business and technical diagrams right on the slide, without opening another app.",
         "**Research talks are its home ground.** One person who has worked in computer vision labs for years calls it the best tool for research presentations.",
@@ -83,7 +83,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       ],
       questions: [
         {
-          q: "How can I see all my slides at once in PowerPoint for Mac?",
+          q: "How can I see all my slides at once?",
           a: "**Use Slide Sorter.** It puts the whole deck in a grid so you can check the order without paging through the talk.",
           sources: [
             [
@@ -128,8 +128,8 @@ export const powerpointAlternatives: AlternativesGuide = {
         intro:
           "DeckCraft is the closest free match for PowerPoint’s window, though the web edition Get installs can’t use your computer’s fonts, and the pictures here show the Mac app.",
         good: [
-          "**PowerPoint users can start right away.** In DeckCraft for Mac, you click a heading to edit it on the slide, with your notes underneath.",
-          "**Reordering a talk is quick.** On the Mac, open the slide sorter and drag a slide to its new spot.",
+          "**PowerPoint users can start right away.** Click a heading to edit it on the slide, with your notes underneath.",
+          "**Reordering a talk is quick.** Open the slide sorter and drag a slide to its new spot.",
         ],
         bad: [
           "**The show itself is the weak spot.** People have reported video that won’t start, a space bar that stops moving the slides on, and private notes visible in a shared screen. Rehearse on the computer you’ll present from.",
@@ -225,7 +225,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           "**A finished deck can be a web page.** Put it on any web host and send a link, so nobody needs PowerPoint to see it.",
         ],
         bad: [
-          "**Your old decks stay behind.** We found no PowerPoint importer in Open Slide 2.6.0, so an existing talk has to be rebuilt or kept in PowerPoint.",
+          "**Your old decks stay behind.** We found no PowerPoint importer in Open Slide, so an existing talk has to be rebuilt or kept in PowerPoint.",
           "**PowerPoint copies need tidying.** Two users report lost animations in its exports, and another says tables are hard to edit.",
           "**Nothing checks the layout for you.** In the terminal version, your agent needs a browser tool to see its slides. Without one, text can run past the edge and nobody notices until you present.",
         ],
@@ -293,17 +293,17 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     "google-slides": {
       intro:
-        "Google Slides is Google’s presentation app in the browser, for editing together with other people. It opened all 11 PowerPoint decks we tried.",
+        "Google Slides lets a team edit one presentation in a browser. It opened every PowerPoint file we tried, but we didn’t check the layout or send edits back.",
       review: {
         intro:
-          "**Slides is where a deck gets built together in a browser, then saved as a PowerPoint file.**",
+          "Choose Slides if you want to review a deck together instead of passing copies around.",
         good: [
-          "**Your PowerPoint file stays a PowerPoint file.** Upload it to Drive and edit it in Slides: Google says changes auto-save to the file in its original Office format, so a colleague in PowerPoint still gets a .pptx, not a conversion.",
-          "**Several people can build it at once, with comments and a way back.** Collaborators can edit, comment and take assigned tasks in real time, and version history shows who changed what, in color, with one-click restore of an earlier version.",
-          "**It presents with live captions, and works offline once set up.** Present from Slides with captions from your voice in Chrome, Edge or Safari, type speaker notes by voice, and turn on offline access beforehand to create and edit with no connection.",
+          "**You can keep the PowerPoint file format.** Google says edits in Slides save back to the original .pptx in Drive.",
+          "**You can recover an earlier draft.** Version history shows each person’s edits in color, and collaborators can leave comments and assign tasks.",
+          "**You can present with live captions** in Chrome, Edge or Safari and dictate speaker notes. Set up offline access before you travel to create and edit without a connection.",
         ],
         bad: [
-          "**Embedded charts and videos become pictures.** SmartArt becomes a Google Drawing, and macros don’t work. That happens when you edit the PowerPoint file in Slides, not only if you convert it.",
+          "**Embedded charts and videos become pictures even without converting the file.** SmartArt becomes a Google Drawing, and macros don’t work.",
           "**Presenting extras sit behind paid plans.** Recording a presentation inside Slides, presenting from Meet with Slides controls in one place, and speaker spotlight are premium features on some Workspace Business and Enterprise plans.",
         ],
         questions: [
@@ -379,7 +379,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       caption:
         "DeckCraft’s web edition cannot use your computer’s fonts. In a separate comparison with its command-line tool, the words matched in 25 of 26 decks and speaker notes matched in all 26. All 1,108 animations remained, but the files stored some of them differently in five decks.",
     },
-    body: "**DeckCraft opened our PowerPoint files, but 7 of 19 published decks had layout or symbol problems in the web edition.** Open Slide can’t import them. Google Slides opened a separate set of 11 decks, and we could reach the last slide in each. The Slides grade covers opening files only. We didn’t check the layout or reopen edits in PowerPoint.",
+    body: "**Open the deck and check line breaks and symbols before presenting.** DeckCraft opened our files, but some slides looked different, and Open Slide can’t import a PowerPoint deck.\n\nGoogle Slides opened every file in a separate set. We checked only that we could reach the last slide, so the grade says nothing about layout or how edits look back in PowerPoint.",
     evidence: {
       label: "DeckCraft’s documentation",
       href: "https://github.com/storytold/deckcraft#readme",
