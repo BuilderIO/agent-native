@@ -51,3 +51,13 @@ In the [OS X Daily review and discussion](https://osxdaily.com/2026/09/21/check-
 ## Concat
 
 Both [Nami’s editing test](https://note.com/uminami24/n/n22247cae0688) and [Evan’s NodeLoc post](https://www.nodeloc.com/t/topic/116619) were mixed. We also checked Hacker News, Reddit and independent reviews for jub0t’s editor. Reports about the separate browser compressor, mobile builds and export bugs alone did not count.
+
+## MAZANOKE
+
+- [Reddit launch discussion](https://www.reddit.com/r/selfhosted/comments/1jl3rm7/) · Positive on March 28, 2025 (interface and animations) and September 24, 2025 (switching from ConvertX). Mixed on August 17, 2026 (web development and keeping metadata).
+- [Reddit version 1.1.0 discussion](https://www.reddit.com/r/selfhosted/comments/1k19scv/) · Positive about setup on an Orange Pi. We counted the setup once across release discussions.
+- [Computer King](https://en.kocpc.com.tw/archives/29656) · Mixed about batch compression and resource use. Hacker News and AlternativeTo yielded no more firsthand verdicts.
+
+## TextureCraft
+
+Searches for Storytold’s painting app on Hacker News, Reddit, Product Hunt, AlternativeTo and the wider web found listings, automated launch checks and workflow descriptions that didn’t establish a personal verdict on the editor. We kept the two existing YouTube reports.

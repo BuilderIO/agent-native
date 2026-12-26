@@ -3344,6 +3344,21 @@
       "GitHub": 9
     }
   },
+  "MAZANOKE": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Reddit",
+        "counts": [3, 1, 0],
+        "href": "https://www.reddit.com/r/selfhosted/comments/1jl3rm7/"
+      },
+      {
+        "label": "Computer King",
+        "counts": [0, 1, 0],
+        "href": "https://en.kocpc.com.tw/archives/29656"
+      }
+    ]
+  },
   "Memos": {
     "finalCheck": true,
     "sources": [
