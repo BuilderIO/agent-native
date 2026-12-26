@@ -183,11 +183,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Round off the corners that can appear when you draw a quick curve with a small brush.",
     points: [
-      "Compare a fast loop with a slow one to see where the stroke changes.",
+      "Compare the same path with and without Smooth brush to see the rounder bends.",
       "The Pencil keeps its own stroke behavior.",
     ],
     howTo:
-      "If you already have the mod, try a small hard brush with smoothing set to 10%.",
+      "Set smoothing to 10%, choose a small hard brush and draw a quick loop along the coast.",
   },
   "photocraft-agent-mentions": {
     intro:

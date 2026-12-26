@@ -226,6 +226,9 @@ export interface FigNode {
   vectorData?: {
     normalizedSize?: { x: number; y: number };
     vectorNetworkBlob?: number;
+    styleOverrideTable?: Array<
+      { styleID?: number } & Pick<FigNode, "fillPaints" | "styleIdForFill">
+    >;
   };
   variableConsumptionMap?: {
     entries?: Array<{
@@ -840,10 +843,21 @@ function resolveStyleNode(
  * black regardless of where the style is actually applied. The text node's
  * own `fillPaints` is the source of truth for color.
  */
-function effectiveFillPaints(node: FigNode, ctx: Ctx): Paint[] | undefined {
+function effectiveFillPaints(
+  node: Pick<FigNode, "fillPaints" | "styleIdForFill">,
+  ctx: Ctx,
+): Paint[] | undefined {
   const style = resolveStyleNode(node.styleIdForFill, ctx);
   if (style?.fillPaints?.length) return style.fillPaints;
   return node.fillPaints;
+}
+
+function regionFillOverride(node: FigNode, styleID: number | undefined) {
+  if (!styleID) return undefined;
+  return node.vectorData?.styleOverrideTable?.find(
+    (entry) =>
+      entry.styleID === styleID && (entry.fillPaints || entry.styleIdForFill),
+  );
 }
 
 function effectiveStrokePaints(node: FigNode, ctx: Ctx): Paint[] | undefined {
@@ -2964,11 +2978,24 @@ function emitSvgBody(
     const d = decodePathCommands(ctx.blobs[g.commandsBlob]);
     if (!d) continue;
     emittedFlat = true;
-    const attrs = [`d="${d}"`, `fill-rule="${fillRule}"`];
-    if (fillPaint) {
-      attrs.push(`fill="${fillPaint.color}"`);
-      if (fillPaint.opacity !== undefined)
-        attrs.push(`fill-opacity="${fillPaint.opacity}"`);
+    const override = regionFillOverride(node, g.styleID);
+    const regionPaint = override
+      ? paintToSvgFill(
+          effectiveFillPaints(override, ctx),
+          node,
+          ctx,
+          "fill",
+          defs,
+        )
+      : fillPaint;
+    const attrs = [
+      `d="${d}"`,
+      `fill-rule="${g.windingRule === "ODD" ? "evenodd" : "nonzero"}"`,
+    ];
+    if (regionPaint) {
+      attrs.push(`fill="${regionPaint.color}"`);
+      if (regionPaint.opacity !== undefined)
+        attrs.push(`fill-opacity="${regionPaint.opacity}"`);
     } else {
       attrs.push(`fill="none"`);
     }
