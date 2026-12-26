@@ -1,4 +1,5 @@
 import { clipSlide, photocraftBrightness, photocraftBrushClip } from "../clips";
+import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
 import { photoshopReports } from "../review-quotes";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -28,6 +29,7 @@ export const photocraft: AppGuide = {
   },
   edition:
     "Tested December 2026 · PhotoCraft 0.24.6 (web and Mac) · Early alpha",
+  performance: photocraftCompositorPerformance.summary,
   choice: "A free, open-source alternative to Photoshop",
   reason:
     "PhotoCraft keeps familiar Photoshop shortcuts and layer controls, but Photoshop plug-ins won’t run.",

@@ -41,9 +41,14 @@ export type ReviewSample = {
       };
   releases: DatedReleases | undefined;
   editionNote?: string;
-  note:
-    | { heading: string; text: string; reports?: Reports; anchor?: string }
-    | undefined;
+  userNote?: ReviewNote;
+  note: ReviewNote | undefined;
+};
+type ReviewNote = {
+  heading: string;
+  text: string;
+  reports?: Reports;
+  anchor?: string;
 };
 type DatedReleases = {
   since: string;
@@ -493,9 +498,33 @@ const advice: Partial<Record<string, string>> = {
   drawdb:
     "Start a diagram from SQL or DBML. Editing together in real time costs extra.",
   mailcraft:
-    "Keep a classic Outlook layout. Check whether your employer allows other mail apps.",
+    "Browse exported mail in a familiar Outlook layout. Connecting a live inbox requires the separate desktop app.",
   clips:
     "Adjust a cut after making it. New recordings are public by default unless an admin changes that.",
+};
+
+// Short summaries of the app's own reports, separate from our verdict.
+const userNotes: Partial<Record<string, string>> = {
+  designcraft:
+    "One user liked making fillable PDF forms. Another reported freezes when adding pictures and text.",
+  cadcraft:
+    "One user draws with an AI assistant. Another struggled to switch layouts after opening a drawing in AutoCAD.",
+  texturecraft:
+    "One Windows user couldn’t launch the app. A pen user found it hard to drag in a straight line.",
+  audacity:
+    "People like how quickly they can trim a recording, but some have lost recordings.",
+  univer:
+    "One developer liked the spreadsheet engine’s power but wanted clearer documentation.",
+  deckcraft:
+    "One user liked how well it ran on a modest laptop. Another saw private presenter notes appear on the shared screen.",
+  openslide:
+    "One user liked how exported slides looked but found the tables hard to edit in PowerPoint.",
+  pdfcraft:
+    "One user cancelled Acrobat after switching. Others reported blurry text or trouble printing.",
+  drawdb:
+    "One user imported every table from a SQLite database, but the views were missing.",
+  mailcraft:
+    "One user connected a test account to the desktop app. Another couldn’t sign in because their employer blocked third-party apps.",
 };
 
 function reviewNote({ id, name }: AppGuide): ReviewSample["note"] {
@@ -503,7 +532,7 @@ function reviewNote({ id, name }: AppGuide): ReviewSample["note"] {
   if (reports) {
     const item = feedbackFor(undefined, name);
     return {
-      heading: "What users say",
+      heading: reviewSampleCopy.feedback,
       text: reports,
       ...(item ? { reports: item, anchor: "#reports-" + id } : {}),
     };
@@ -539,12 +568,23 @@ export function reviewSample(review: AppGuide): ReviewSample | undefined {
   });
   if (!table) throw new Error("Missing review rows: " + review.id);
   const editionNote = editionNotes[review.id];
+  const text = userNotes[review.id];
+  const userNote =
+    text && note && review.reports?.some((item) => item.name === review.name)
+      ? {
+          heading: reviewSampleCopy.feedback,
+          text,
+          anchor: "#reports-" + review.id,
+          reports: feedbackFor(undefined, review.name),
+        }
+      : undefined;
   return {
     apps,
     features,
     chart,
     releases,
     note,
+    userNote,
     ...(editionNote && { editionNote }),
     count: table.rows.length,
   };
@@ -556,6 +596,9 @@ export const reviewSampleCopy = {
   features: "Features",
   development: "Active development",
   users: "Read more from users",
+  readMore: "Read more",
+  feedback: "What users say",
+  results: "See file results",
   count: (record: DatedReleases) =>
     `${record.dates.length} releases since ${record.since}`,
 };
@@ -576,14 +619,38 @@ export function releasesByMonth({ dates }: DatedReleases) {
 /** Opens the review with every row of its table showing. */
 export const allFeaturesPath = (review: string) => review + "#feature-table";
 
+export function sampleNotes({
+  userNote,
+  note,
+}: Pick<ReviewSample, "userNote" | "note">) {
+  return [userNote, note].flatMap((item) => {
+    if (!item) return [];
+    const action = item.anchor
+      ? { label: reviewSampleCopy.users, anchor: item.anchor }
+      : item.heading !== reviewSampleCopy.feedback
+        ? { label: reviewSampleCopy.readMore, anchor: "#recommendation" }
+        : undefined;
+    return [{ ...item, action }];
+  });
+}
+
 /** The same sample for the page's Markdown edition. */
 export function reviewSampleMarkdown(
-  { apps, features, count, chart, releases, note, editionNote }: ReviewSample,
+  {
+    apps,
+    features,
+    count,
+    chart,
+    releases,
+    note,
+    userNote,
+    editionNote,
+  }: ReviewSample,
   labels: Record<Status, string>,
   path: string,
 ) {
   const copy = reviewSampleCopy;
-  const counts = note?.reports && feedbackSummary(note.reports).counts;
+
   return [
     "## " + copy.heading(apps[0]),
     "",
@@ -605,20 +672,21 @@ export function reviewSampleMarkdown(
           "",
         ]
       : []),
-    ...(note
-      ? [
-          "### " + note.heading,
+    ...sampleNotes({ userNote, note }).flatMap(
+      ({ heading, text, reports, action }) => {
+        const counts = reports && feedbackSummary(reports).counts;
+        return [
+          "### " + heading,
           "",
-          note.text,
+          text,
           "",
           ...(counts
             ? [counts.map((n, i) => n + " " + reportKinds[i]).join(", "), ""]
             : []),
-          ...(note.anchor
-            ? [`[${copy.users}](${path}${note.anchor})`, ""]
-            : []),
-        ]
-      : []),
+          ...(action ? [`[${action.label}](${path}${action.anchor})`, ""] : []),
+        ];
+      },
+    ),
     ...(releases
       ? ["### " + copy.development, "", copy.count(releases), ""]
       : []),
