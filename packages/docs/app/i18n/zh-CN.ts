@@ -1124,7 +1124,7 @@ const zhCN = {
     media: "音频和视频",
     popularMods: "热门模组",
     searchMods: "搜索模组",
-    viewMod: "查看模组",
+    viewDetails: "查看",
     linuxOnly: "仅限 Linux",
     overview: "概览",
     sort: "排序方式",

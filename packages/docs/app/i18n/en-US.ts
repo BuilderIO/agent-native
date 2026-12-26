@@ -1246,7 +1246,7 @@ const enUS = {
     media: "Audio and video",
     popularMods: "Popular mods",
     searchMods: "Search mods",
-    viewMod: "View mod",
+    viewDetails: "View",
     linuxOnly: "Linux only",
     overview: "Overview",
     sort: "Sort by",

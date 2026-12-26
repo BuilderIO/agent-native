@@ -119,7 +119,7 @@ it("gives two large cards to each app with four or more mods, clips first", () =
 
 it("marks Linux-only mods in a review", () => {
   for (const [appId, count] of [
-    // oracle-change: Only an app's four large mods have a button and a note.
+    // oracle-change: Only an app's four large mods have a note.
     ["immich", 4],
     ["squoosh", 0],
   ] as const) {
@@ -128,10 +128,11 @@ it("marks Linux-only mods in a review", () => {
         <ReviewMods appId={appId} name={appId} />
       </MemoryRouter>,
     );
-    expect(queryAllByText("Get mod")).toHaveLength(
-      Math.min(4, modsForApp(appId).length),
+    // oracle-change: Every mod has a View button, and the note ends the summary.
+    expect(queryAllByText("store.viewDetails")).toHaveLength(
+      modsForApp(appId).length,
     );
-    expect(queryAllByText("Linux only")).toHaveLength(count);
+    expect(queryAllByText(/store\.linuxOnly$/)).toHaveLength(count);
     cleanup();
   }
 });
@@ -226,7 +227,8 @@ it("keeps every OpenPencil mod reachable on app and mod pages", () => {
       list.filter((mod) => mod !== current),
     );
     expect(container.querySelectorAll("[data-mods=large] > *")).toHaveLength(4);
-    expect(container.querySelectorAll("[data-mods=icons] > *")).toHaveLength(
+    // oracle-change: The other mods are compact rows, no longer icons.
+    expect(container.querySelectorAll("[data-mods=rows] > *")).toHaveLength(
       list.length - 4 - Number(Boolean(current)),
     );
     unmount();

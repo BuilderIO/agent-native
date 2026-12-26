@@ -1240,7 +1240,7 @@ const jaJP = {
     media: "音声と動画",
     popularMods: "人気のMod",
     searchMods: "Modを検索",
-    viewMod: "Modを見る",
+    viewDetails: "見る",
     linuxOnly: "Linux専用",
     overview: "概要",
     sort: "並べ替え",

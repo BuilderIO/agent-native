@@ -16,6 +16,7 @@ import {
 } from "./store-mod-examples";
 import { type HostApp, hostApp } from "./store-mod-hosts";
 import { ModOutline } from "./store-mod-outline";
+import { ModIcon } from "./store-mods";
 import { useModCopy } from "./store-mods-copy";
 import {
   modIcon,
@@ -137,15 +138,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
     <article className="flex min-w-0 flex-col gap-6">
       <header className="flex flex-wrap items-center justify-between gap-5">
         <div className="flex min-w-0 items-center gap-4">
-          <img
-            src={modIcon(mod)}
-            alt=""
-            width={56}
-            height={56}
-            loading="lazy"
-            decoding="async"
-            className="shrink-0 rounded-xl"
-          />
+          <ModIcon mod={mod} size={56} />
           <div className="min-w-0">
             <h1 className="m-0 text-balance text-[length:var(--b-t-heading-3)] font-medium leading-tight tracking-[-0.035em]">
               {name}

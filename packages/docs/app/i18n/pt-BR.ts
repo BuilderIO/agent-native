@@ -1258,7 +1258,7 @@ const ptBR = {
     media: "Áudio e vídeo",
     popularMods: "Mods populares",
     searchMods: "Buscar mods",
-    viewMod: "Ver mod",
+    viewDetails: "Ver",
     linuxOnly: "Somente para Linux",
     overview: "Visão geral",
     sort: "Ordenar por",

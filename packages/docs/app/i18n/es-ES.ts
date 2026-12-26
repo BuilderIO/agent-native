@@ -1262,7 +1262,7 @@ const esES = {
     media: "Audio y vídeo",
     popularMods: "Mods populares",
     searchMods: "Buscar mods",
-    viewMod: "Ver mod",
+    viewDetails: "Ver",
     linuxOnly: "Solo para Linux",
     overview: "Resumen",
     sort: "Ordenar por",
