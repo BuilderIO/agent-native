@@ -9,7 +9,7 @@ export const opencode: AppGuide = {
   description:
     "OpenCode lets you switch between local and hosted AI models in the terminal or desktop app. Check which project instructions it reads before you leave Claude Code.",
   intro:
-    "OpenCode is a free, open-source coding agent for people who want to choose their model job by job, local or hosted, in the terminal or on the desktop. The main reason to pause is the setup you own: project instructions, permissions and any computer it runs on are yours to look after, unlike jobs Anthropic hosts for Claude Code.",
+    "OpenCode is a free coding agent that lets you bring your own AI provider, local or hosted. **What do you gain by choosing the model yourself, and what setup lands on you?**",
   verdict: {
     intro:
       "**Model choice is the best reason to switch to OpenCode.** Before you give it a job, check your project instructions. If a folder has both CLAUDE.md and AGENTS.md, Claude Code gives CLAUDE.md priority.\n\nOpenCode gives AGENTS.md priority.",
@@ -54,7 +54,7 @@ export const opencode: AppGuide = {
   snag: "More choice means more to decide. Before your first real job you’ll want to pick a model, read its terms and set your permissions.",
   comparison: "Features: can OpenCode replace Claude Code?",
   tradeoff:
-    "Both makers document project instructions, permissions, skills and helper agents. **The biggest difference for overnight work is who keeps a computer running.** Anthropic hosts Claude Code’s cloud schedules.\n\nIts desktop schedules and /loop need your computer on. OpenCode’s server can run elsewhere if you give it access to the project.",
+    "Both makers document project instructions, permissions, skills and helper agents. **The biggest difference for overnight work is who keeps a computer running.** Anthropic hosts Claude Code’s cloud schedules.\n\nIts desktop schedules and /loop need your computer on. OpenCode’s server can run elsewhere if you give it access to the project. With OpenCode, your project instructions, permissions and the computer it runs on are yours to look after.",
   stories: [
     {
       kind: "story",

@@ -15,7 +15,7 @@ export const arc: GuideData = {
     },
   },
   gridIntro:
-    "**Zen feels closer to Arc.** Brave runs Chrome extensions and has phone apps.",
+    "Arc’s sidebar and spaces are gone with the apps shut down. **Which browser brings back the way you worked, tabs and all?**",
   grid: {
     apps: ["Arc", "Zen", "Brave"],
     rows: [

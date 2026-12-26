@@ -141,7 +141,7 @@ export const claudeCode: GuideData = {
     ],
   },
   gridIntro:
-    "**All three apps support project instructions, permissions, skills and helper agents.** Claude Code and OpenCode describe limits on what each can undo, and Codex CLI has no undo for file edits. OpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off, and Codex CLI can open a session on Codex Cloud.",
+    "Three coding agents promise to do the work from a prompt. **Which one fits how you want to choose models, hand over work and check changes?**",
   trial: {
     fullGroup: true,
     summary:
