@@ -8,3 +8,7 @@ December 24, 2026 · We timed four jobs on the same PostgreSQL 16.4 database: ru
 | -------- | -------- | --------------------- |
 | DataGrip | 54.81, C | 54.60 to 55.22        |
 | DBeaver  | 61.89, C | 61.80 to 61.92        |
+
+## Limit of this test
+
+We checked only once during a step.

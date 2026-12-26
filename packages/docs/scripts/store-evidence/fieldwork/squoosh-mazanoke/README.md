@@ -30,3 +30,4 @@ Scores: Squoosh B (75.5) and MAZANOKE D (27.6). The PNG job decides both grades.
 - The pictures we took didn’t show MAZANOKE’s settings, so our script read them before each job instead.
 - We chose these larger jobs after most jobs in an earlier version finished in under a second. We knew from untimed looks that MAZANOKE’s PNG takes long.
 - An earlier test had made Squoosh wait longer than a person has to. We threw those times out and tested again.
+- We checked that the app was in front before our actions, but didn’t record the screen throughout, so a brief interruption could have gone unnoticed.

@@ -5,7 +5,7 @@ December 25, 2026. We timed AutoCAD 2027 (26.0.119.246, trial version) and CADCr
 The drawing is a 28.8 MB DXF file with 300,000 lines, circles, arcs and closed frames on six layers, made by our own script. This test covers that one heavy drawing.
 
 - **Opening:** from pressing Open in the file window until the whole drawing has finished appearing.
-- **Zooming out:** from one click on the zoom-to-everything command until the picture has finished changing. The drawing starts zoomed in on one small part.
+- **Zooming out:** from one click on the zoom-to-everything command until the picture has finished changing.
 - **Moving:** the waits after each input, added up: select all, choose Move, click a start point and click the target. AutoCAD’s Move sits in a menu, so opening that menu is a fifth input.
 - **PDF:** from the last click or Return until the PDF of the moved drawing is completely written.
 
@@ -46,3 +46,5 @@ We also saved the moved drawing as DXF. Both apps took well under a second, so t
 - With one app 5% faster and the other 5% slower, AutoCAD gets 29.5 or 35.3, still a D, and CADCraft still gets an A.
 - Without any one round of either app, AutoCAD gets 31.9 to 32.8. Without any one job, it gets 23.1 to 38.7. Both are always a D.
 - No round was thrown out and neither app crashed in a counted round. Before any practice, AutoCAD stopped answering once after we pressed Cancel in its settings. Our own helper was operating it, so we can’t rule out our tool.
+- In all three AutoCAD rounds, the zoom test started with the unit one above the planned one in view, so its zoom start differed from the plan. We didn’t measure whether that changes the time.
+- The window list was recorded only at the start of the test in each round, not throughout.
