@@ -6,7 +6,7 @@ import { display, gradeStatusLabel, letterGrade } from "./store-grade";
 export const { months } = snapshot;
 export const developmentTitle = "Active development";
 export const developmentRule =
-  "We count the share of full months with at least one dated release in the past year, starting when the app came out. We need a record covering every month, and a month with no release counts as zero. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Its grade shows right away and counts toward Overall after six full months.";
+  "We count the share of full months with at least one dated release in the past year, starting when the app came out. We need a record covering every month, and a month with no release counts as zero. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Every grade counts toward Overall. Short records are less certain.";
 export const developmentLimits =
   "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. We exclude blog posts, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes and releases of a library or package alone.";
 
@@ -120,12 +120,6 @@ export function development(product: string) {
 export type ProductDevelopment = NonNullable<ReturnType<typeof development>>;
 
 const fullRecord = 6;
-/** A grade from fewer than six full months shows, but doesn’t count toward Overall yet. */
-export function tooEarlyForOverall(product: string) {
-  const releases = development(product)?.releases;
-  return releases !== undefined && releases.counted < fullRecord;
-}
-
 /** The release line of one app, ending in a period only when more follows. */
 export function releaseLine(
   item: ProductDevelopment,
@@ -160,7 +154,7 @@ export function newSince({ releases, score }: ProductDevelopment) {
           : counted === 2
             ? "both of its full months"
             : `all ${counted} of its full months`);
-  return `${since} It had ${record} so far. This grade counts toward Overall after six full months.`;
+  return `${since} It had ${record} so far.`;
 }
 
 export function releaseMonths(project: ProductDevelopment | undefined) {

@@ -29,7 +29,7 @@ Choose a test to see its setup, measurements and checks on the result.
 
 ## Community feedback
 
-**Current grades.** The [counts by app and source](../community/december/feedback-counts.json) supersede the earlier samples below. A rechecked grade needs 40 firsthand reports in total. Positive reports earn one point, mixed reports half and negative reports zero. We also leave each source out in turn. If that moves the letter by more than one step, we show no grade. Bug trackers and support forums don’t count toward the grade.
+**Current grades.** The [counts by app and source](../community/december/feedback-counts.json) supersede the earlier samples below. A grade needs 10 firsthand reports. Small samples are less certain. Positive reports earn one point, mixed reports half and negative reports zero. We also leave each source out in turn. If that moves the letter by more than one step, we name the source. Bug trackers and support forums don’t count toward the grade.
 
 **What the report covers.** We count reports about a specific app. A general review of an office suite doesn’t count for any individual app in it. We use the maker’s own listing for Linux app store reviews.
 

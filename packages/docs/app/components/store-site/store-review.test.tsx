@@ -284,12 +284,16 @@ it.each(reviews)(
     );
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
-    // oracle-change: User feedback counts now, and only PhotoCraft has that grade. Both apps are new and have no file grade.
+    // oracle-change: Both template results and short Development records count. Only PhotoCraft has a feedback grade.
     const [features = null, , , , feedback = null] = values;
     assert(features !== null);
     expect(feedback !== null).toBe(photo);
     expect(overall).toBeCloseTo(
-      feedback === null ? features : (features * 40 + feedback * 10) / 50,
+      (features * 40 +
+        ((photo ? 16 : 10) / 19) * 2000 +
+        1000 +
+        (feedback ?? 0) * 10) /
+        (photo ? 80 : 70),
     );
     // oracle-change: No photo editor has a speed grade, so neither review shows a time.
     expect(values[2]).toBeNull();
@@ -297,7 +301,7 @@ it.each(reviews)(
     // oracle-change: The page gives the full release date and says how short the record is.
     expect(
       html.includes(
-        "First released on October 2, 2026. It had a public update in its only full month so far. This grade counts toward Overall after six full months.",
+        "First released on October 2, 2026. It had a public update in its only full month so far.",
       ),
     ).toBe(photo);
     expect(timed).toBe(false);

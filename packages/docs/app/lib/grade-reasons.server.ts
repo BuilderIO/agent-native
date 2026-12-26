@@ -30,7 +30,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Helio music sequencer, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Helio music sequencer, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -47,7 +47,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for openDAW.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for openDAW.",
         status: "Too few reports",
       },
     },
@@ -96,7 +96,7 @@ export const gradeReasons: Partial<
     EffectCraft: {
       Compatibility: {
         sentence:
-          "We built these 20 projects ourselves, and we couldn’t find 20 by other people that we’re allowed to use, so there’s no file grade.",
+          "We built these 20 projects ourselves, and we couldn’t find 10 by other people that we’re allowed to use, so there’s no file grade.",
         status: "Not graded",
       },
       Performance: {
@@ -132,7 +132,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We couldn’t verify the 40 firsthand opinions about Amplitude needed for a user feedback grade.",
+          "We couldn’t verify the 10 firsthand opinions about Amplitude needed for a user feedback grade.",
         status: "Too few reports",
       },
     },
@@ -161,7 +161,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Umami.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Umami.",
         status: "Too few reports",
       },
     },
@@ -317,7 +317,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Concat video editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Concat video editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -378,7 +378,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Jan.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Jan.",
         status: "Too few reports",
       },
     },
@@ -406,7 +406,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Codex CLI.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Codex CLI.",
         status: "Too few reports",
       },
     },
@@ -449,7 +449,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Emdash.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Emdash.",
         status: "Too few reports",
       },
     },
@@ -520,7 +520,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DbGate.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for DbGate.",
         status: "Too few reports",
       },
     },
@@ -533,7 +533,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for dbdiagram.io.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for dbdiagram.io.",
         status: "Too few reports",
       },
     },
@@ -545,7 +545,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for drawDB.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for drawDB.",
         status: "Too few reports",
       },
     },
@@ -557,7 +557,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for ChartDB.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for ChartDB.",
         status: "Too few reports",
       },
     },
@@ -605,7 +605,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Nextcloud.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Nextcloud.",
         status: "Too few reports",
       },
     },
@@ -619,7 +619,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions about GenOffice Sheets needed to grade user feedback.",
+          "We haven’t verified the 10 firsthand opinions about GenOffice Sheets needed to grade user feedback.",
         status: "Too few reports",
       },
     },
@@ -637,7 +637,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -656,14 +656,14 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Agent-Native Design.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Design.",
         status: "Too few reports",
       },
     },
     FigCraft: {
       Compatibility: {
         sentence:
-          "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. That’s too few to grade compatibility.",
+          "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. We couldn’t check the other nine designs.",
         status: "Not graded",
       },
     },
@@ -676,12 +676,12 @@ export const gradeReasons: Partial<
     OpenPencil: {
       Compatibility: {
         sentence:
-          "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. That’s too few to grade compatibility.",
+          "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. We couldn’t check the other nine designs.",
         status: "Not graded",
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -764,7 +764,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for muCommander.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for muCommander.",
         status: "Too few reports",
       },
     },
@@ -798,7 +798,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
         status: "Too few reports",
       },
     },
@@ -832,7 +832,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Thunderbird.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Thunderbird.",
         status: "Too few reports",
       },
     },
@@ -865,7 +865,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Agent-Native Calendar.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Calendar.",
         status: "Too few reports",
       },
     },
@@ -898,7 +898,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Thunderbird.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Thunderbird.",
         status: "Too few reports",
       },
     },
@@ -1031,7 +1031,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Ente Photos.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Ente Photos.",
         status: "Too few reports",
       },
     },
@@ -1069,7 +1069,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -1078,7 +1078,7 @@ export const gradeReasons: Partial<
     "SVG-Edit": {
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for SVG-Edit.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for SVG-Edit.",
         status: "Too few reports",
       },
     },
@@ -1088,7 +1088,7 @@ export const gradeReasons: Partial<
     DesignCraft: {
       Compatibility: {
         sentence:
-          "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
+          "16 layouts had clear results.",
         status: "Not graded",
       },
     },
@@ -1100,7 +1100,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Scribus.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Scribus.",
         status: "Too few reports",
       },
     },
@@ -1133,7 +1133,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for darktable.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for darktable.",
         status: "Too few reports",
       },
     },
@@ -1152,7 +1152,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Agent-Native Clips screen recorder, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Agent-Native Clips screen recorder, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -1181,7 +1181,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Cap.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Cap.",
         status: "Too few reports",
       },
     },
@@ -1261,7 +1261,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for drawDB.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for drawDB.",
         status: "Too few reports",
       },
     },
@@ -1352,7 +1352,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for InvokeAI.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for InvokeAI.",
         status: "Too few reports",
       },
     },
@@ -1438,7 +1438,7 @@ export const gradeReasons: Partial<
     Notion: {
       Compatibility: {
         sentence:
-          "We haven’t graded this, because we don’t have 20 pages by other people that we’re allowed to use.",
+          "We haven’t graded this, because we don’t have 10 pages by other people that we’re allowed to use.",
         status: "Not tested",
       },
       Performance: {
@@ -1479,7 +1479,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Graphviz Online editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Graphviz Online editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -1507,7 +1507,7 @@ export const gradeReasons: Partial<
     "Microsoft OneNote": {
       Compatibility: {
         sentence:
-          "We haven’t graded this, because we don’t have 20 OneNote notebooks by other people that we’re allowed to use.",
+          "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use.",
         status: "Not tested",
       },
       Development: {
@@ -1544,7 +1544,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for NoteCraft.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for NoteCraft.",
         status: "Too few reports",
       },
     },
@@ -1553,7 +1553,7 @@ export const gradeReasons: Partial<
     MailCraft: {
       Compatibility: {
         sentence:
-          "We haven’t tested this, because we don’t have 20 Outlook drafts by other people that we’re allowed to use.",
+          "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
       Performance: {
@@ -1563,14 +1563,14 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the MailCraft email app, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the MailCraft email app, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
     "Microsoft Outlook": {
       Compatibility: {
         sentence:
-          "We haven’t tested this, because we don’t have 20 Outlook drafts by other people that we’re allowed to use.",
+          "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
       Development: {
@@ -1597,7 +1597,7 @@ export const gradeReasons: Partial<
     Thunderbird: {
       Compatibility: {
         sentence:
-          "We haven’t tested this, because we don’t have 20 Outlook drafts by other people that we’re allowed to use.",
+          "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
       Performance: {
@@ -1607,7 +1607,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Thunderbird.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Thunderbird.",
         status: "Too few reports",
       },
     },
@@ -1626,7 +1626,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Compositor photo editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Compositor photo editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -1641,19 +1641,19 @@ export const gradeReasons: Partial<
     DeckCraft: {
       Compatibility: {
         sentence:
-          "We give a letter only when at least 20 files have a clear result. Here 19 did.",
+          "19 files had clear results.",
         status: "Not graded",
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
     "Open Slide": {
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -1670,7 +1670,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Pitch presentation app, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Pitch presentation app, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -1684,7 +1684,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Compositor photo editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Compositor photo editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -1704,7 +1704,7 @@ export const gradeReasons: Partial<
     DeckCraft: {
       Compatibility: {
         sentence:
-          "We give a letter only when at least 20 files have a clear result. Here 19 did.",
+          "19 files had clear results.",
         status: "Not graded",
       },
       Performance: {
@@ -1714,7 +1714,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -1738,7 +1738,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -1815,7 +1815,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for LilyPond and Frescobaldi.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for LilyPond and Frescobaldi.",
         status: "Too few reports",
       },
     },
@@ -1868,7 +1868,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for MaterialCraft.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for MaterialCraft.",
         status: "Too few reports",
       },
     },
@@ -1919,7 +1919,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for TextureCraft.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for TextureCraft.",
         status: "Too few reports",
       },
     },
@@ -1953,7 +1953,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
         status: "Too few reports",
       },
     },
@@ -1997,7 +1997,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Thunderbird.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Thunderbird.",
         status: "Too few reports",
       },
     },
@@ -2025,7 +2025,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DbGate.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for DbGate.",
         status: "Too few reports",
       },
     },
@@ -2063,7 +2063,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for MAZANOKE.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for MAZANOKE.",
         status: "Too few reports",
       },
     },
@@ -2230,7 +2230,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for iTerm2.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for iTerm2.",
         status: "Too few reports",
       },
     },
@@ -2264,7 +2264,7 @@ export const gradeReasons: Partial<
     Notion: {
       Compatibility: {
         sentence:
-          "We haven’t graded this, because we don’t have 20 pages by other people that we’re allowed to use.",
+          "We haven’t graded this, because we don’t have 10 pages by other people that we’re allowed to use.",
         status: "Not tested",
       },
       Performance: {
@@ -2334,7 +2334,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Agent-Native Calendar.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Calendar.",
         status: "Too few reports",
       },
     },
@@ -2369,7 +2369,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Agent-Native Clips screen recorder, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Agent-Native Clips screen recorder, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -2462,7 +2462,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Compositor photo editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Compositor photo editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -2501,7 +2501,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Concat video editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Concat video editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -2526,7 +2526,7 @@ export const gradeReasons: Partial<
     DeckCraft: {
       Compatibility: {
         sentence:
-          "We give a letter only when at least 20 files have a clear result. Here 19 did.",
+          "19 files had clear results.",
         status: "Not graded",
       },
       Performance: {
@@ -2536,7 +2536,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -2557,7 +2557,7 @@ export const gradeReasons: Partial<
     DesignCraft: {
       Compatibility: {
         sentence:
-          "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
+          "16 layouts had clear results.",
         status: "Not graded",
       },
     },
@@ -2570,7 +2570,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for dbdiagram.io.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for dbdiagram.io.",
         status: "Too few reports",
       },
     },
@@ -2582,7 +2582,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for drawDB.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for drawDB.",
         status: "Too few reports",
       },
     },
@@ -2603,7 +2603,7 @@ export const gradeReasons: Partial<
     EffectCraft: {
       Compatibility: {
         sentence:
-          "We built these 20 projects ourselves, and we couldn’t find 20 by other people that we’re allowed to use, so there’s no file grade.",
+          "We built these 20 projects ourselves, and we couldn’t find 10 by other people that we’re allowed to use, so there’s no file grade.",
         status: "Not graded",
       },
       Performance: {
@@ -2663,7 +2663,7 @@ export const gradeReasons: Partial<
     FigCraft: {
       Compatibility: {
         sentence:
-          "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. That’s too few to grade compatibility.",
+          "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. We couldn’t check the other nine designs.",
         status: "Not graded",
       },
     },
@@ -2751,7 +2751,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Graphviz Online editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Graphviz Online editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -2797,7 +2797,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Helio music sequencer, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Helio music sequencer, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -2938,7 +2938,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
         status: "Too few reports",
       },
     },
@@ -2964,7 +2964,7 @@ export const gradeReasons: Partial<
     MailCraft: {
       Compatibility: {
         sentence:
-          "We haven’t tested this, because we don’t have 20 Outlook drafts by other people that we’re allowed to use.",
+          "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2974,14 +2974,14 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the MailCraft email app, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the MailCraft email app, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
     "Microsoft Outlook": {
       Compatibility: {
         sentence:
-          "We haven’t tested this, because we don’t have 20 Outlook drafts by other people that we’re allowed to use.",
+          "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
       Development: {
@@ -3040,7 +3040,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for MaterialCraft.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for MaterialCraft.",
         status: "Too few reports",
       },
     },
@@ -3169,7 +3169,7 @@ export const gradeReasons: Partial<
     "Microsoft OneNote": {
       Compatibility: {
         sentence:
-          "We haven’t graded this, because we don’t have 20 OneNote notebooks by other people that we’re allowed to use.",
+          "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use.",
         status: "Not tested",
       },
       Development: {
@@ -3206,7 +3206,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for NoteCraft.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for NoteCraft.",
         status: "Too few reports",
       },
     },
@@ -3314,7 +3314,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for openDAW.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for openDAW.",
         status: "Too few reports",
       },
     },
@@ -3329,12 +3329,12 @@ export const gradeReasons: Partial<
     OpenPencil: {
       Compatibility: {
         sentence:
-          "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. That’s too few to grade compatibility.",
+          "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. We couldn’t check the other nine designs.",
         status: "Not graded",
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -3360,7 +3360,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
@@ -3414,7 +3414,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We couldn’t verify the 40 firsthand opinions about Amplitude needed for a user feedback grade.",
+          "We couldn’t verify the 10 firsthand opinions about Amplitude needed for a user feedback grade.",
         status: "Too few reports",
       },
     },
@@ -3600,7 +3600,7 @@ export const gradeReasons: Partial<
     "SVG-Edit": {
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for SVG-Edit.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for SVG-Edit.",
         status: "Too few reports",
       },
     },
@@ -3683,7 +3683,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for TextureCraft.",
+          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for TextureCraft.",
         status: "Too few reports",
       },
     },
@@ -3703,7 +3703,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We verified fewer than 40 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
+          "We verified fewer than 10 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
         status: "Too few reports",
       },
     },
