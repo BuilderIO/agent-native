@@ -1738,7 +1738,7 @@
     "sources": [
       {
         "label": "YouTube",
-        "counts": [2, 1, 4],
+        "counts": [2, 1, 6],
         "href": "https://www.youtube.com/"
       },
       {
@@ -2006,7 +2006,13 @@
   },
   "GenOffice Sheets": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 2],
+        "href": "https://www.youtube.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 48
     }
@@ -2931,6 +2937,11 @@
         "label": "Mac Power Users",
         "counts": [2, 0, 0],
         "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [0, 0, 1],
+        "href": "https://www.youtube.com/"
       }
     ]
   },
@@ -2941,6 +2952,11 @@
         "label": "Hacker News",
         "counts": [1, 0, 0],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [1, 2, 9],
+        "href": "https://www.youtube.com/"
       }
     ],
     "bugReports": {
@@ -4609,6 +4625,11 @@
         "label": "X",
         "counts": [1, 0, 0],
         "href": "https://x.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 0],
+        "href": "https://www.youtube.com/"
       }
     ],
     "bugReports": {

@@ -11,6 +11,7 @@ import {
   separateTestExtras,
   type Trial,
 } from "./store-fieldwork";
+import { GradedHeading } from "./store-grade";
 import { Highlights } from "./store-highlights";
 
 // i18n-ignore: Only English reviews and the en-US Photoshop report render this chart.
@@ -27,12 +28,15 @@ export function EditorPerformance({
   slug,
   text,
   summary,
+  score,
 }: {
   trial: Trial;
   extras: Trial[];
   slug: string;
   text: PerformanceText;
   summary: string;
+  /** A review shows its app’s Performance grade. */
+  score?: number | null | undefined;
 }) {
   const names = trial.runs.map((r) => r.app);
   const notes = [
@@ -55,7 +59,7 @@ export function EditorPerformance({
       id="performance"
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
-      <h2 className="m-0 text-2xl font-medium tracking-tight">{copy.title}</h2>
+      <GradedHeading value={score}>{copy.title}</GradedHeading>
       <p className="mt-3 mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]">
         <Highlights text={summary} />
       </p>
@@ -96,9 +100,9 @@ export function EditorPerformance({
                 return (
                   <span
                     key={row.task}
-                    className="grid min-w-0 flex-1 content-start gap-1.5"
+                    className="grid min-w-0 flex-1 grid-rows-[1fr] gap-1.5"
                   >
-                    <span className="mb-0.5 text-xs font-medium">
+                    <span className="mb-0.5 text-xs font-medium whitespace-pre-line">
                       {text.shortLabels?.[row.task] ?? row.task}
                     </span>
                     {row.values.map((value, i) => (
@@ -189,6 +193,11 @@ export function EditorPerformance({
           <DataDate section="performance" />
         </div>
       </details>
+      {text.note && (
+        <p className="mt-3 mb-0 max-w-[74ch] text-sm text-[var(--b-text-secondary)]">
+          {text.note}
+        </p>
+      )}
     </section>
   );
 }

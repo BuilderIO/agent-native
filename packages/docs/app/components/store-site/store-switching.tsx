@@ -4,6 +4,7 @@ import type { Switching } from "./guides/switching";
 import type { Inline } from "./guides/types";
 import { BesideTable } from "./store-beside-table";
 import { FileTable } from "./store-file-table";
+import { GradedHeading } from "./store-grade";
 import { Highlights } from "./store-highlights";
 
 // i18n-ignore: English comparison guides and reviews.
@@ -28,10 +29,13 @@ function Note({ parts }: { parts: Inline[] }) {
 /** What people can take along to another app: the consequence, a small table, then how we know. */
 export function SwitchingAnswer({
   switching: { heading, table, rest, notes },
+  score,
   method,
   children,
 }: {
   switching: Switching;
+  /** A review shows its app’s Compatibility grade. */
+  score?: number | null | undefined;
   /** How the page’s own test worked, first in the details. */
   method?: string | undefined;
   /** More results, under the table. */
@@ -39,7 +43,9 @@ export function SwitchingAnswer({
 }) {
   return (
     <>
-      <h2 className="m-0 text-2xl font-medium tracking-tight">{heading}</h2>
+      <GradedHeading value={score} field="Compatibility">
+        {heading}
+      </GradedHeading>
       <BesideTable
         lead={
           <p className="m-0 max-w-[72ch] text-base leading-relaxed">

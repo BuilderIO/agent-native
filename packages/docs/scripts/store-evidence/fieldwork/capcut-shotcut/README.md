@@ -13,16 +13,16 @@ All four jobs counted. The table rounds to hundredths of a second. The calculati
 
 ## Seconds per round
 
-| Job                        | App                                      | Round 1 | Round 2 | Round 3 | Median |
-| -------------------------- | ---------------------------------------- | ------- | ------- | ------- | ------ |
-| Open the project           | CapCut                                   | 1.18    | 1.17    | 1.18    | 1.18   |
-|                            | Shotcut (includes the “Opening” message) | 5.42    | 4.94    | 4.92    | 4.94   |
-| Import ten clips and music | CapCut                                   | 1.17    | 1.19    | 1.20    | 1.19   |
-|                            | Shotcut                                  | 2.19    | 2.13    | 2.16    | 2.16   |
-| Eight jumps, added up      | CapCut                                   | 0.49    | 0.49    | 0.48    | 0.49   |
-|                            | Shotcut                                  | 3.19    | 3.19    | 3.27    | 3.19   |
-| Export one minute          | CapCut                                   | 4.83    | 4.86    | 4.84    | 4.84   |
-|                            | Shotcut                                  | 8.83    | 8.85    | 8.82    | 8.83   |
+| Job                                                   | App                                      | Round 1 | Round 2 | Round 3 | Median |
+| ----------------------------------------------------- | ---------------------------------------- | ------- | ------- | ------- | ------ |
+| Open a 10-minute 1080p project                        | CapCut                                   | 1.18    | 1.17    | 1.18    | 1.18   |
+|                                                       | Shotcut (includes the “Opening” message) | 5.42    | 4.94    | 4.92    | 4.94   |
+| Import 10 one-minute clips and a 10-minute soundtrack | CapCut                                   | 1.17    | 1.19    | 1.20    | 1.19   |
+|                                                       | Shotcut                                  | 2.19    | 2.13    | 2.16    | 2.16   |
+| Jump to 8 points in a 10-minute edit                  | CapCut                                   | 0.49    | 0.49    | 0.48    | 0.49   |
+|                                                       | Shotcut                                  | 3.19    | 3.19    | 3.27    | 3.19   |
+| Export 1 minute of 1080p video                        | CapCut                                   | 4.83    | 4.86    | 4.84    | 4.84   |
+|                                                       | Shotcut                                  | 8.83    | 8.85    | 8.82    | 8.83   |
 
 - **Counted:** three rounds. The kit asks for rounds 4 and 5 if an app's slowest round in a job is more than 15% over its quickest. It didn't.
 - **Who went first:** CapCut in rounds 1 and 3, Shotcut in round 2.
@@ -30,12 +30,12 @@ All four jobs counted. The table rounds to hundredths of a second. The calculati
 
 ## What each job is
 
-Both apps got the same clips and the same edit, built by hand in each. Before every job the app was closed, its project and settings were put back, and it was started again. Starting the app isn't in the times.
+Both apps got the same ten generated one-minute 1080p clips, at 25 frames a second, each with its own color, white blocks and tones, and the same ten-minute WAV soundtrack: 11 files, 661,675,888 bytes in all. We built the same edit by hand in each app, with the clips back to back, the music and one title. Before every job the app was closed, its project and settings were put back, and it was started again. Starting the app isn't in the times.
 
-- **Open the project:** a ten-minute 1080p edit, 25 frames a second, ten clips, one title and music. We timed the project opening from the first click until the window settled. Shotcut required a double-click with 60 ms between clicks.
-- **Import ten clips and music:** into an empty project. Four waits added up: the import menu, the file window, the click on the first file, and confirming until the app has finished.
-- **Eight jumps:** eight clicks along the timeline of the ten-minute edit. Each wait ends when the preview stops changing. The eight waits are added up.
-- **Export one minute:** a one-minute version of the edit, as a 1080p H.264 file. From the step that opens the export view until the last change to the finished file.
+- **Open a 10-minute 1080p project:** from the first click on the recent project until the window stops changing. That includes Shotcut’s double-click, with 60 ms between clicks, and its fading “Opening” message. It measures the screen, not when the app is ready for another click.
+- **Import 10 one-minute clips and a 10-minute soundtrack:** into an empty project. Four waits added up: the import menu, the file list, the click on the first file, and confirming until the app has finished. That includes the hover icon in CapCut.
+- **Jump to 8 points in a 10-minute edit:** eight clicks along the timeline. Each wait ends when the full-quality preview stops changing. The eight waits are added up.
+- **Export 1 minute of 1080p video:** the first minute of the edit, as an H.264 MP4 file. We add up the waits from the step that opens the export view until the last change to the finished file. Pauses between our clicks aren't in the time.
 
 ## How we measured
 

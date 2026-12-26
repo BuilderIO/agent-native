@@ -24,6 +24,7 @@ import { appIcon, EvenIcon } from "./store-even-icon";
 import { PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
 import { gradePanels } from "./store-grade-preview";
+import type { GradeReasons } from "./store-grade-reasons";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import {
   Credits,
@@ -42,7 +43,7 @@ import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
-import { developmentReasons } from "./store-scoring";
+import { developmentReasons, gradeColumns } from "./store-scoring";
 
 const text =
   "m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
@@ -165,17 +166,21 @@ export function StoreReview({
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
   const studies = reviewSections(review);
+  const own = appGrades(
+    app,
+    review.name,
+    score,
+    fieldwork,
+    // An app nobody has reviewed yet has no reports to jump to.
+    reports.some(({ id }) => id === "reports-" + app.id)
+      ? "reports-" + app.id
+      : "scoring",
+  );
+  // Each section shows the same grade as the table. Overall isn’t in the cells.
+  const gradeFor = (column: keyof GradeReasons) =>
+    own.cells.at(gradeColumns.indexOf(column) - 1)?.value;
   const products = [
-    appGrades(
-      app,
-      review.name,
-      score,
-      fieldwork,
-      // An app nobody has reviewed yet has no reports to jump to.
-      reports.some(({ id }) => id === "reports-" + app.id)
-        ? "reports-" + app.id
-        : "scoring",
-    ),
+    own,
     originalGrades(
       original.name,
       original.name,
@@ -317,12 +322,25 @@ export function StoreReview({
             score={guideScore(score).values[0] ?? null}
           />
           {compatibility.samples ? (
-            <PsdFidelity solo={compatibility} switching={switching} />
+            <PsdFidelity
+              solo={compatibility}
+              switching={switching}
+              score={gradeFor("Compatibility")}
+            />
           ) : (
-            <FileCompatibility {...compatibility} switching={switching} />
+            <FileCompatibility
+              {...compatibility}
+              switching={switching}
+              score={gradeFor("Compatibility")}
+            />
           )}
           {timings && (
-            <EditorPerformance {...timings} extras={extras} slug={review.id} />
+            <EditorPerformance
+              {...timings}
+              extras={extras}
+              slug={review.id}
+              score={gradeFor("Performance")}
+            />
           )}
           <GuideStudies studies={studies} />
           <Prices names={grid.apps} plans={original.plans} />

@@ -153,6 +153,8 @@ const deadOnTranslatedPages = new Set([
 ]);
 const unlinked = "flex min-h-14 items-center px-3 py-2 ";
 const cell = unlinked + "no-underline! hover:bg-[var(--b-bg-raised)]";
+// The third column runs past the edge of a phone, so “Can’t test yet” takes two lines there.
+const besideEdge = " min-[360px]:max-[460px]:max-w-12";
 const plain =
   "text-xs leading-snug whitespace-normal wrap-anywhere text-[var(--b-text-secondary)]";
 
@@ -212,6 +214,7 @@ export function GradeTable({
         aria-label={t("grades.tableLabel")}
         tabIndex={0}
         className="overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]"
+        style={{ background: moreColumns }}
       >
         <table
           className="my-0 w-full border-separate border-spacing-0 text-sm min-[360px]:max-[400px]:[--narrower:40px]"
@@ -287,6 +290,18 @@ export function GradeTable({
     </div>
   );
 }
+
+// A shadow at each side that has more columns. The covers scroll with the table
+// and hide the shadow where it ends.
+const cover = "var(--b-bg-page) 40%, transparent) ";
+const shade =
+  "color-mix(in srgb, var(--b-text-primary) 22%, transparent), transparent) ";
+const moreColumns = [
+  `linear-gradient(to left, ${cover}right / 48px 100% no-repeat local`,
+  `linear-gradient(to right, ${cover}left / 48px 100% no-repeat local`,
+  `linear-gradient(to left, ${shade}right / 16px 100% no-repeat scroll`,
+  `linear-gradient(to right, ${shade}left / 16px 100% no-repeat scroll`,
+].join(", ");
 
 // On a phone the app and its overall grade fit side by side, and the rest scrolls.
 // From 360px to 400px the app column and the table are 40px narrower, so the widest grades fit beside it.
@@ -415,7 +430,13 @@ function Row({
             });
           const grade =
             value == null ? (
-              <span className={plain}>{text}</span>
+              <span
+                className={
+                  plain + (english && column === "Features" ? besideEdge : "")
+                }
+              >
+                {text}
+              </span>
             ) : (
               <Grade
                 value={value}
@@ -437,12 +458,11 @@ function Row({
                 >
                   {grade}
                 </GradeLink>
-              ) : value == null ? (
-                <span className={unlinked + plain}>{text}</span>
-              ) : !english &&
-                !item.performanceHref &&
-                deadOnTranslatedPages.has(href) &&
-                !(href === "matrix" && matrixLive) ? (
+              ) : value == null ||
+                (!english &&
+                  !item.performanceHref &&
+                  deadOnTranslatedPages.has(href) &&
+                  !(href === "matrix" && matrixLive)) ? (
                 <span className={unlinked}>{grade}</span>
               ) : (
                 <a
