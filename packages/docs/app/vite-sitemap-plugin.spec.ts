@@ -182,6 +182,9 @@ describe("docs agent web generation", () => {
       .filter((line) => / compared with /.test(line));
     // oracle-change: Comparison pages keep adding apps, so the index must list exactly the ranked ones.
     const { ranked } = rankApps(benchmarkRows().map(guideScore));
+    expect(rows?.find((line) => line.includes("[MAZANOKE]"))).toMatch(
+      /; Performance · D · 27\.\d\/100 \(The PNG job decides this grade\./,
+    );
     expect(ranked).not.toHaveLength(0);
     expect(rows).toHaveLength(ranked.length);
     // oracle-change: Performance counts toward Overall, so every ranked app shows the field.

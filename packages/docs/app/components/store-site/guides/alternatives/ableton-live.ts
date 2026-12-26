@@ -1,3 +1,4 @@
+import { clipSlide, opendawPlay } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -104,7 +105,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         "**Two people can work on the same song.** The openDAW manual describes live rooms on the website. The Agent-Native version keeps projects on your computer and leaves out live rooms.",
       good: "openDAW gives you a proper timeline, a mixer, a generous set of instruments and effects, loop launching and automation that reaches even the tempo. You can **save a finished mix as audio**.",
       bad: "**openDAW uses WebCLAP plug-ins instead of VSTs.** Export parts that rely on a VST synth as audio before moving them. The Agent-Native version can’t use a microphone or a MIDI keyboard.",
-      slides: [],
+      slides: [clipSlide(opendawPlay)],
       review: {
         intro:
           "openDAW is the closer free match to Live’s beat-making and mixing workflow, though the Agent-Native version leaves out microphones, MIDI keyboards and live rooms that the website version offers.",

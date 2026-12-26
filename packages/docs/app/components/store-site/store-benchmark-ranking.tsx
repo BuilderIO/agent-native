@@ -474,6 +474,9 @@ type Listed = Ranked & {
 };
 const head = "pb-3 align-bottom font-medium";
 const box = rule + " py-3";
+/** Marks a letter that opens an explanation. */
+const explained =
+  "inline-flex border-b border-dotted border-[var(--b-text-secondary)]";
 
 /** One grade in the table, or the reason there is none. */
 function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
@@ -516,8 +519,11 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
         files.note,
         value === null && r.score !== null && outsideOverall,
       ]
-    : field === "Performance" && value !== null && r.performanceRange
-      ? [borderlineNote(r.performanceRange)]
+    : field === "Performance" && value !== null
+      ? [
+          r.performanceRange && borderlineNote(r.performanceRange),
+          r.performanceNote,
+        ]
       : [
           reason?.sentence ??
             (field === "User feedback" && value === null && fewReports),
@@ -560,7 +566,12 @@ function NarrowGrades({ item: r, hidden }: { item: Listed; hidden: boolean }) {
                     key={grade.field}
                     className="flex flex-wrap items-baseline gap-x-2"
                   >
-                    {grade.field} {shown(grade)}
+                    {grade.field}{" "}
+                    {grade.value !== null && grade.details ? (
+                      <span className={explained}>{shown(grade)}</span>
+                    ) : (
+                      shown(grade)
+                    )}
                     {grade.reports && <span>{grade.reports}</span>}
                   </span>
                 ))}
@@ -674,6 +685,10 @@ function Row({
         const grade =
           value === null ? (
             <span className={fine}>{status}</span>
+          ) : details ? (
+            <span className={explained}>
+              <Grade value={value} field={field} />
+            </span>
           ) : (
             <Grade value={value} field={field} />
           );

@@ -1,8 +1,10 @@
+import { pixelmatorTrial } from "../pixelmator-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmator: GuideData = {
   slug: "pixelmator",
+  trial: pixelmatorTrial,
   grid: {
     apps: ["Pixelmator Pro", "Compositor", "PhotoCraft"],
     rows: [
@@ -243,10 +245,10 @@ export const pixelmator: GuideData = {
         id: "work-with-video",
         name: "Trim and color a video clip",
         values: ["verified", "partial", "missing"],
-        note: "In Pixelmator Pro's subscription version, we trimmed a 10-second clip to 6 seconds, turned it gray and played it back. We didn't export it or check the sound. Compositor can place and play MP4 and MOV clips in a design, but it doesn't list video among its export formats. PhotoCraft reads animated GIF and WebP files, not video.",
+        note: "In Pixelmator Pro's subscription version, we trimmed a 10-second clip to 6 seconds, turned it gray and played it back. We didn't export it or check the sound. Compositor can place and play MP4 and MOV clips in a design. According to its release notes, version 2.2 can also export them as a MOV with your color adjustments and sound. We found nothing in its notes about shortening a clip, and we haven’t tried this ourselves. PhotoCraft reads animated GIF and WebP files, not video.",
         sources: [
           "",
-          "https://github.com/robbietilton/Compositor/releases/tag/v1.7.2",
+          "https://github.com/robbietilton/Compositor/releases/tag/v2.2",
           "https://github.com/storytold/photocraft/blob/e843793ed899253194a5a771b2064d0d8d70d59e/docs/file-format-parity.md",
         ],
         tested: [0],

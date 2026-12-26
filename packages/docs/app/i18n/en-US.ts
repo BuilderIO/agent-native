@@ -963,6 +963,8 @@ const enUS = {
         "Dock tools across the top, with Layers on the left and Design on the right.",
       "photocraft-history-wipe":
         "Drag a divider to compare the canvas with a pinned history state.",
+      "photocraft-clean-cutout":
+        "Cut out a subject with your Mac. If fur fills the photo and your Mac finds no subject, PhotoCraft uses its normal cutout.",
       "pdfcraft-compare-ocr":
         "Compare a scanned PDF’s text with a fresh OCR pass and apply only the corrections you choose.",
       "hyperframes-linked-narration":
@@ -1218,6 +1220,8 @@ const enUS = {
       alternativeInfo:
         "{{app}} is an open-source alternative to {{product}}. Download it for free and customize it with Agent-Native.",
       appInfo: "Download {{app}} for free and customize it with Agent-Native.",
+      unavailable: "{{name}} isn’t available to install right now.",
+      spedUp: "Recording sped up.",
       get: "Get it in Agent-Native",
       selectMod: "In the {{app}} listing, choose {{name}} under Mods.",
       before: "Before",
@@ -1484,9 +1488,9 @@ const enUS = {
     sourcesMethod: "Methodology and sources",
     title: "What people say about {{name}}",
     from: "From {{sources}}",
-    countedOne: "One person’s report so far. A grade needs {{reportsNeeded}}.",
+    countedOne: "One person’s report. A grade needs {{reportsNeeded}}.",
     countedMany:
-      "{{count}} firsthand reports so far. A grade needs {{reportsNeeded}}.",
+      "{{count}} firsthand reports. A grade needs {{reportsNeeded}}.",
     reportsCount: "{{total}} reports",
     reportsCountOne: "{{total}} report",
     noReports: "No reports counted in this sample.",
@@ -4378,8 +4382,24 @@ const enUS = {
     sourceLink: "free and open source",
   },
   speed: {
+    imageShrinkersTimed:
+      "We timed Squoosh and MAZANOKE with a 51-megapixel photo, and the PNG job decides both speed grades. Squoosh took about 2 seconds and MAZANOKE about 1 minute 45 seconds, but Squoosh keeps every pixel, while MAZANOKE reduces the colors. Without that job, Squoosh would get a C and MAZANOKE an A, and MAZANOKE’s Overall would be a C instead of a D. We timed squoosh.app, not the slightly changed copy that Get installs. TinyPNG wasn’t in that test.",
+    pictureAppsTimed:
+      "Our speed grades for InvokeAI and ComfyUI compare those two apps only, with the same model on the same Mac. Each picture still took at least a minute in both. We timed ComfyUI’s own public code from Dec 16, 2026, not the modified copy that Get installs. Midjourney wasn’t in that test.",
     separateTests:
       "{{shared}} appears in two comparisons. Its grade comes from the {{other}} test. {{extra}}’s grade comes from a separate test against {{shared}}.",
+    timedVersion:
+      "We timed {{app}} {{timed}}. We haven’t timed {{checked}}, the version used for most checks on this page.",
+    timedMacDocs:
+      "We timed {{app}} {{timed}} on a Mac. Most other checks on this page come from its {{checked}} documentation.",
+    lightroomClassicTimed:
+      "We timed Lightroom Classic, the desktop app covered by the same Adobe plan. The newer Lightroom app wasn’t timed, because it opens the signed-in account’s own library. Lightroom Classic’s speed grade counts toward Lightroom’s overall score.",
+    lightroomClassicGrade:
+      "darktable earned a C, and Lightroom Classic and RawTherapee a D. darktable was quickest at brightening the photos, and Lightroom Classic at exporting them. Lightroom Classic took much longer than the others to show a new folder, and RawTherapee took much longer to brighten and export the photos.",
+    designAppsTimed:
+      "Our speed grades for FigCraft and OpenPencil compare those two apps only, with one large design of 9,704 layers. With a small file, they may feel much closer. FigCraft ran in the browser from a copy on a rented Mac, so its times don’t include loading the web app. Figma and Agent-Native Design weren’t in that test.",
+    databaseAppsTimed:
+      "Our speed grades for drawDB and ChartDB compare those two apps only, with one made-up database of 2,000 tables. Both ran in the browser from copies on a rented Mac. dbdiagram.io wasn’t in that test.",
   },
   grades: {
     app: "App",
@@ -4398,7 +4418,11 @@ const enUS = {
     reference: "Reference app",
     referenceNote:
       "Reference app (—). This app defines the file format. Its Compatibility score of 100 counts toward Overall, but it isn’t a test result and doesn’t count toward the percentage tested.",
+    recheckAutoCAD:
+      "Speed doesn’t count toward Overall for AutoCAD and CADCraft right now, because we’re checking that test again. That’s the only reason AutoCAD’s grade went up and CADCraft’s went down.",
     borderline: "borderline",
+    borderlineNote:
+      "{{column}} ({{app}}): This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",
     roundOmitted: "with one round left out",
     rangeTo: "to",
   },
@@ -4440,6 +4464,16 @@ const enUS = {
   },
   prices: {
     heading: "What does it cost?",
+    free: "Free",
+    freeTier: "Free tier",
+    freeNonCommercial: "Free for non-commercial use",
+    freeAppHosted: "Free app, 10 GB hosted free",
+    freeServerExtra: "Free software, server extra",
+    includedWithMac: "Included with Mac",
+    unavailable: "Unavailable",
+    perMonth: "{{price}}/mo",
+    perYear: "{{price}}/yr",
+    once: "{{price}} once",
   },
   features: {
     showAllFeatures: "Show all {{count}} features",

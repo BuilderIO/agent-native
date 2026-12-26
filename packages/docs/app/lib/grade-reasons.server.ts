@@ -285,7 +285,12 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    AutoCAD: {},
+    AutoCAD: {
+      Performance: checkingAutoCAD(),
+    },
+    CADCraft: {
+      Performance: checkingAutoCAD(),
+    },
   },
   "alternatives/capcut": {
     CapCut: {
@@ -336,10 +341,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence: "We didn’t time Kdenlive in the CapCut and Shotcut test.",
         status: "Not tested",
       },
     },
@@ -532,7 +533,7 @@ export const gradeReasons: Partial<
   "alternatives/dbdiagram-io": {
     "dbdiagram.io": {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence: "We haven’t timed dbdiagram.io.",
         status: "Not tested",
       },
       "User feedback": {
@@ -547,10 +548,6 @@ export const gradeReasons: Partial<
           "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
         status: "Not graded",
       },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for drawDB.",
@@ -562,11 +559,6 @@ export const gradeReasons: Partial<
         sentence:
           "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed ChartDB. dbdiagram.io didn’t show our whole 41-table diagram, so we couldn’t check that both apps had finished the same picture.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -679,28 +671,17 @@ export const gradeReasons: Partial<
           "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. That’s too few to grade compatibility.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
-        status: "Not graded",
-      },
     },
     Figma: {
       Performance: {
-        sentence:
-          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
-        status: "Not graded",
+        sentence: "We haven’t timed Figma.",
+        status: "Not tested",
       },
     },
     OpenPencil: {
       Compatibility: {
         sentence:
           "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. That’s too few to grade compatibility.",
-        status: "Not graded",
-      },
-      Performance: {
-        sentence:
-          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
       },
       "User feedback": {
@@ -1099,13 +1080,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/illustrator": {
-    "Adobe Illustrator": {
-      Performance: {
-        sentence:
-          "We haven’t timed Illustrator yet. When we do, we’ll work out all the scores again.",
-        status: "Not tested",
-      },
-    },
     "SVG-Edit": {
       "User feedback": {
         sentence:
@@ -1116,21 +1090,11 @@ export const gradeReasons: Partial<
     VectorCraft: {},
   },
   "alternatives/indesign": {
-    "Adobe InDesign": {
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
-      },
-    },
     DesignCraft: {
       Compatibility: {
         sentence:
           "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
       },
     },
     Scribus: {
@@ -1153,11 +1117,6 @@ export const gradeReasons: Partial<
           "We haven’t checked whether Lightroom keeps adjustments editable when exported raw photos are reopened.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "We haven't timed importing, adjusting and exporting the same set of raw photos in Lightroom and LightCraft yet.",
-        status: "Not tested",
-      },
     },
     LightCraft: {
       Compatibility: {
@@ -1176,11 +1135,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t checked whether darktable keeps adjustments editable when photos are reopened in another app.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We couldn’t grade darktable’s speed because we couldn’t rule out that our own checks slowed it down.",
-        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -1367,11 +1321,6 @@ export const gradeReasons: Partial<
           "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Midjourney makes pictures on its own servers, while ComfyUI normally uses your computer, so a timing would mostly compare the machines.",
-        status: "Can't test yet",
-      },
     },
     Midjourney: {
       Features: {
@@ -1404,11 +1353,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "A finished Midjourney picture doesn’t contain InvokeAI settings. We haven’t tested how well prompts and reference pictures come across.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Midjourney makes pictures on its own servers and InvokeAI on your computer, so a time would mostly compare the machines and the models.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1743,10 +1687,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this. We didn’t make the set of Pixelmator Pro files we’d need to test it.",
         status: "Not graded",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about the Compositor photo editor, so we haven’t graded user feedback.",
@@ -1761,12 +1701,6 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence: "PhotoCraft wasn’t part of our Pixelmator Pro speed test.",
-        status: "Not tested",
-      },
-    },
-    "Pixelmator Pro": {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
     },
@@ -1898,11 +1832,6 @@ export const gradeReasons: Partial<
           "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
-        status: "Can't test yet",
-      },
     },
     SOLIDWORKS: {
       Development: {
@@ -1920,11 +1849,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
-        status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
         status: "Can't test yet",
       },
     },
@@ -2118,10 +2042,6 @@ export const gradeReasons: Partial<
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
-      },
     },
     TinyPNG: {
       Compatibility: {
@@ -2145,10 +2065,6 @@ export const gradeReasons: Partial<
         sentence:
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2245,7 +2161,8 @@ export const gradeReasons: Partial<
     },
     Typora: {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
         status: "Not tested",
       },
       Development: {
@@ -2256,7 +2173,8 @@ export const gradeReasons: Partial<
     },
     Zettlr: {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
         status: "Not tested",
       },
     },
@@ -2391,7 +2309,12 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/cadcraft": {
-    AutoCAD: {},
+    AutoCAD: {
+      Performance: checkingAutoCAD(),
+    },
+    CADCraft: {
+      Performance: checkingAutoCAD(),
+    },
   },
   "reviews/calendar": {
     "Agent-Native Calendar": {
@@ -2505,11 +2428,6 @@ export const gradeReasons: Partial<
         sentence:
           "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Midjourney makes pictures on its own servers, while ComfyUI normally uses your computer, so a timing would mostly compare the machines.",
-        status: "Can't test yet",
       },
     },
     Midjourney: {
@@ -2646,28 +2564,18 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/designcraft": {
-    "Adobe InDesign": {
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
-      },
-    },
     DesignCraft: {
       Compatibility: {
         sentence:
           "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
         status: "Not graded",
       },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
-      },
     },
   },
   "reviews/drawdb": {
     "dbdiagram.io": {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence: "We haven’t timed dbdiagram.io.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2681,10 +2589,6 @@ export const gradeReasons: Partial<
         sentence:
           "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2772,17 +2676,11 @@ export const gradeReasons: Partial<
           "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. That’s too few to grade compatibility.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
-        status: "Not graded",
-      },
     },
     Figma: {
       Performance: {
-        sentence:
-          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
-        status: "Not graded",
+        sentence: "We haven’t timed Figma.",
+        status: "Not tested",
       },
     },
   },
@@ -2812,11 +2710,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
-        status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD.",
         status: "Can't test yet",
       },
     },
@@ -2979,8 +2872,9 @@ export const gradeReasons: Partial<
   "reviews/kdenlive": {
     Kdenlive: {
       Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not tested",
+        sentence:
+          "We graded Kdenlive’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
+        status: "Not graded",
       },
     },
     "Premiere Pro": {
@@ -2996,6 +2890,9 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/librecad": {
+    AutoCAD: {
+      Performance: checkingAutoCAD(),
+    },
     LibreCAD: {
       Performance: {
         sentence:
@@ -3009,11 +2906,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t checked whether Lightroom keeps adjustments editable when exported raw photos are reopened.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We didn’t time Lightroom against LightCraft because LightCraft’s web edition (0.23.0) stopped while exporting raw photos before the timed test.",
         status: "Not tested",
       },
     },
@@ -3443,20 +3335,14 @@ export const gradeReasons: Partial<
   "reviews/openpencil": {
     Figma: {
       Performance: {
-        sentence:
-          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
-        status: "Not graded",
+        sentence: "We haven’t timed Figma.",
+        status: "Not tested",
       },
     },
     OpenPencil: {
       Compatibility: {
         sentence:
           "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. That’s too few to grade compatibility.",
-        status: "Not graded",
-      },
-      Performance: {
-        sentence:
-          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
       },
       "User feedback": {
@@ -3559,6 +3445,9 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/qcad": {
+    AutoCAD: {
+      Performance: checkingAutoCAD(),
+    },
     "QCAD Community": {
       Performance: {
         sentence:
@@ -3613,7 +3502,7 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "We haven’t finished a fair speed test of Shotcut for this comparison.",
+          "We graded Shotcut’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
         status: "Not graded",
       },
     },
@@ -3637,11 +3526,6 @@ export const gradeReasons: Partial<
           "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as SolidCraft.",
-        status: "Can't test yet",
-      },
     },
   },
   "reviews/soundcraft": {
@@ -3663,10 +3547,6 @@ export const gradeReasons: Partial<
         sentence:
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
       },
     },
     TinyPNG: {
@@ -3733,13 +3613,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/svgedit": {
-    "Adobe Illustrator": {
-      Performance: {
-        sentence:
-          "We haven’t timed Illustrator yet. When we do, we’ll work out all the scores again.",
-        status: "Not tested",
-      },
-    },
     "SVG-Edit": {
       "User feedback": {
         sentence:
@@ -3852,13 +3725,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/vectorcraft": {
-    "Adobe Illustrator": {
-      Performance: {
-        sentence:
-          "We haven’t timed Illustrator yet. When we do, we’ll work out all the scores again.",
-        status: "Not tested",
-      },
-    },
     VectorCraft: {},
   },
   "reviews/vikunja": {
@@ -3949,7 +3815,8 @@ export const gradeReasons: Partial<
   "reviews/zettlr": {
     Typora: {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
         status: "Not tested",
       },
       Development: {
@@ -3960,9 +3827,23 @@ export const gradeReasons: Partial<
     },
     Zettlr: {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
         status: "Not tested",
       },
     },
   },
 };
+
+function checkingAutoCAD(): NonNullable<GradeReasons["Performance"]> {
+  return {
+    sentence:
+      "We’re checking our speed test of AutoCAD and CADCraft again, so we’ve removed their speed grades for now.",
+    status: "Not graded",
+    overallNote: {
+      key: "grades.recheckAutoCAD",
+      english:
+        "Speed doesn’t count toward Overall for AutoCAD and CADCraft right now, because we’re checking that test again. That’s the only reason AutoCAD’s grade went up and CADCraft’s went down.",
+    },
+  };
+}

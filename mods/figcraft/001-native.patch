@@ -3,7 +3,7 @@ new file mode 100644
 index 0000000..a94df5a
 --- /dev/null
 +++ b/apps/figcraft-web/agent-native.js
-@@ -0,0 +1,442 @@
+@@ -0,0 +1,485 @@
 +// Part of the editor build. Only its embedding desktop may establish the channel.
 +(() => {
 +  const session = crypto.randomUUID();
@@ -19,6 +19,8 @@ index 0000000..a94df5a
 +  // A deleted pin’s ID can be reused on another page in the same document.
 +  const pinKey = (doc, page, thread) => [session, doc, page, thread].join(":");
 +  const replies = new Map();
++  // Only this session's successful user posts can establish a follow-up.
++  const recipients = new Map();
 +  const deliveries = new Map();
 +  let connection;
 +  let wake;
@@ -51,7 +53,8 @@ index 0000000..a94df5a
 +    if (key) lastSnapshot = key;
 +    canvas = key;
 +    target = key && inView && document.visibilityState === "visible" ? crypto.randomUUID() : null;
-+    connection?.postMessage({ type: "canvas", target, sameSnapshot });
++    const [, , documentId, page] = key.split(":");
++    connection?.postMessage({ type: "canvas", target, sameSnapshot, documentId, page });
 +  }
 +  function current(request) {
 +    return target && request.target === target && Number.isSafeInteger(request.expires) &&
@@ -185,17 +188,29 @@ index 0000000..a94df5a
 +    assistants: [],
 +    names: () => JSON.stringify(assistants().map((a) => a.name)),
 +    selected: (raw) => api.selection(JSON.parse(raw)),
-+    response(doc, thread, page) {
++    response(doc, thread, page, owner) {
 +      const prefix = pinKey(doc, page, thread) + ":";
-+      return [...replies]
-+        .filter(([key]) => key.startsWith(prefix))
-+        .map(([, text]) => text)
-+        .join("\n\n");
++      return JSON.stringify([...replies]
++        .filter(([key, row]) => key.startsWith(prefix) && row.owner === owner)
++        .map(([, row]) => row));
 +    },
-+    comment(name, doc, thread, prompt, page) {
-+      const target = assistants().find((a) => a.name === name);
-+      if (!target) return;
++    stopMention(id) {
++      const delivery = deliveries.get(id);
++      if (!delivery || !replies.get(delivery.key)?.working) return;
++      deliveries.delete(id);
++      const row = replies.get(delivery.key);
++      replies.set(delivery.key, { ...row, working: false, text: "Stopped" });
++      connection?.postMessage({ type: "stopMention", deliveryId: id });
++      wake?.();
++    },
++    comment(name, doc, thread, prompt, page, x, y, owner, index) {
 +      const source = pinKey(doc, page, thread);
++      const previous = recipients.get(source);
++      const target = name
++        ? assistants().find((a) => a.name === name)
++        : previous?.owner === owner && assistants().find((a) => a.handle === previous?.handle);
++      if (!target) return;
++      name = target.name;
 +      const deliveryId = crypto.randomUUID();
 +      const key = source + ":" + deliveryId;
 +      const posted = prompt;
@@ -210,10 +225,15 @@ index 0000000..a94df5a
 +          "\nIf proposing a frame background color, give a single six-digit hex color in your answer. It can be previewed locally.";
 +      }
 +      deliveries.set(deliveryId, { key, doc, page, thread, name, posted, frame, generation: colorVariantsGeneration });
-+      replies.set(key, name + " · Sending…");
-+      void api.mention({ handle: target.handle, source, deliveryId, prompt }).then((ok) => {
++      const row = { name, owner, index, deliveryId, created: Math.floor(Date.now() / 1000) };
++      replies.set(key, { ...row, text: "Sending…" });
++      void api.mention({
++        handle: target.handle, source, deliveryId, prompt,
++        ...(Number.isFinite(x) && Number.isFinite(y) && { pin: { documentId: doc, page, x, y } }),
++      }).then(({ ok, recipient } = {}) => {
++        if (ok) recipients.set(source, { owner, handle: recipient || target.handle });
 +        if (!deliveries.has(deliveryId)) return;
-+        replies.set(key, ok ? name + " · Thinking…" : "Couldn't reach " + name);
++        replies.set(key, { ...row, working: !!ok, text: ok ? "Working…" : "Couldn't reach " + name });
 +        if (!ok) deliveries.delete(deliveryId);
 +      });
 +    },
@@ -253,13 +273,13 @@ index 0000000..a94df5a
 +        return Promise.resolve(false);
 +      const id = ++sequence;
 +      return new Promise((resolve) => {
-+        const timeout = setTimeout(() => {
++        const timeout = mention.handle === "connect-agent" ? undefined : setTimeout(() => {
 +          pending.delete(id);
 +          resolve(false);
 +        }, 30000);
-+        pending.set(id, (ok) => {
++        pending.set(id, (ok, recipient) => {
 +          clearTimeout(timeout);
-+          resolve(ok);
++          resolve({ ok, recipient });
 +        });
 +        connection.postMessage({ type: "mention", mention, id }, []);
 +      });
@@ -278,6 +298,11 @@ index 0000000..a94df5a
 +    if (creation) api.finishContent(false, canvas);
 +    if (edit) api.finishEdit(false);
 +    connection?.close();
++    recipients.clear();
++    replies.clear();
++    deliveries.clear();
++    for (const finish of pending.values()) finish(false);
++    pending.clear();
 +    connection = event.ports[0];
 +    api.assistants = [];
 +    setMods(false, false);
@@ -320,24 +345,34 @@ index 0000000..a94df5a
 +      if (data.type === "readElements") {
 +        const reply = (ok, body) => port.postMessage({ type: "editResult", id: data.id, ok, data: body });
 +        if (!current(data) || !window.figcraft?.request) return reply(false);
-+        // Every node on every page with its own size, so clipped and off-screen objects are exact.
-+        window.figcraft.request("document.inspect", { depth: 16, allPages: true, fields: ["name","type","absoluteBounds","x","y","width","height","clip"] }).then((doc) => {
++        // Keep pin reads on their original page. Ordinary side chats can inspect every page.
++        window.figcraft.request("document.inspect", { depth: 16, allPages: !data.pinned, fields: ["name","type","absoluteBounds","x","y","width","height","clip", ...(data.pinned ? ["fills", "opacity", "visible"] : [])] }).then((doc) => {
 +          if (!current(data) || !Array.isArray(doc?.pages)) return reply(false);
 +          let truncated = !!doc.truncated;
 +          const selected = new Set((doc.selection ?? []).map(String));
 +          const elements = [];
-+          const walk = (nodes, page, depth) => {
++          const walk = (nodes, page, depth, parentOpaque = true) => {
 +            for (const n of nodes ?? []) {
 +              if (elements.length >= 2000) { truncated = true; return; }
 +              if (n.childCount > (n.children?.length ?? 0)) truncated = true;
 +              const b = n.absoluteBounds ?? {};
++              // Share a visible solid colour, never image data, paint URLs or a guessed gradient.
++              const opaque = parentOpaque && n.visible !== false && (n.opacity ?? 1) === 1;
++              const paint = data.pinned && opaque && n.type !== "LINE" && Array.isArray(n.fills)
++                ? n.fills.findLast(p => p && p.visible !== false && p.opacity !== 0)
++                : undefined;
++              const fill = paint?.type === "solid" && (paint.opacity ?? 1) === 1 && typeof paint.color === "string" &&
++                /^#[0-9a-f]{6}$/i.test(paint.color) ? paint.color.toUpperCase() : undefined;
 +              elements.push({ id: String(n.id), name: String(n.name ?? "").slice(0, 96), type: n.type, page, depth, selected: selected.has(String(n.id)),
 +                x: b.x ?? n.x, y: b.y ?? n.y, width: n.width ?? b.width, height: n.height ?? b.height,
-+                ...(n.clip ? { clip: true } : {}) });
-+              walk(n.children, page, depth + 1);
++                ...(fill && { fill }), ...(n.clip ? { clip: true } : {}) });
++              walk(n.children, page, depth + 1, opaque);
 +            }
 +          };
-+          for (const page of doc.pages) {
++          // Other pages still appear at depth zero with a child count.
++          const pages = data.pinned ? doc.pages.filter(p => String(p.id) === canvas.split(":")[3]) : doc.pages;
++          if (data.pinned && pages.length !== 1) return reply(false);
++          for (const page of pages) {
 +            if (page.childCount > (page.children?.length ?? 0)) truncated = true;
 +            walk(page.children, String(page.name ?? "").slice(0, 96), 0);
 +          }
@@ -354,6 +389,12 @@ index 0000000..a94df5a
 +        if (!delivery) return;
 +        deliveries.delete(data.deliveryId);
 +        const { key, doc, page, thread, name, posted, frame } = delivery;
++        const showReply = () => {
++          const row = replies.get(key);
++          if (!row) return;
++          replies.set(key, { ...row, working: false, text: data.text, created: Math.floor(Date.now() / 1000) });
++          wake?.();
++        };
 +        const run = (command, params) => window.figcraft.request("engine.execute", {
 +          document: Number(doc),
 +          command,
@@ -362,7 +403,9 @@ index 0000000..a94df5a
 +        // Only a live original post can receive a native reply. Loading or undoing never sends.
 +        return run("comment.list", { page }).then(async ({ comments }) => {
 +          const root = comments.find(c => String(c.id) === thread);
-+          if (!root || ![root, ...root.replies].some(m => m.text === posted)) return;
++          if (!root || ![root, ...root.replies].some(m => m.text === posted)) return replies.delete(key);
++          // Keep the design edit at the top of native Undo.
++          if (data.edited) return showReply();
 +          await run("comment.reply", {
 +            id: Number(thread),
 +            author: name + " (assistant)",
@@ -370,10 +413,10 @@ index 0000000..a94df5a
 +          });
 +          const colors = mods.colorVariants && delivery.generation === colorVariantsGeneration && data.text.match(/#[0-9a-f]{6}\b/gi);
 +          if (frame && colors?.length === 1) suggestions.set(frame, colors[0]);
-+        }).then(() => replies.delete(key), () => replies.set(key, name + " · " + data.text));
++        }).then(() => { if (!data.edited) replies.delete(key); }, showReply);
 +      }
 +      if (data.type === "result") {
-+        pending.get(data.id)?.(data.ok === true);
++        pending.get(data.id)?.(data.ok === true, data.recipient);
 +        pending.delete(data.id);
 +      }
 +    };
@@ -463,7 +506,7 @@ diff --git a/apps/figcraft-web/src/web.rs b/apps/figcraft-web/src/web.rs
 index b741a54..3329aa7 100644
 --- a/apps/figcraft-web/src/web.rs
 +++ b/apps/figcraft-web/src/web.rs
-@@ -5,6 +5,251 @@ use figcraft_engine::cmd::file::FileSnapshot;
+@@ -5,6 +5,253 @@ use figcraft_engine::cmd::file::FileSnapshot;
  use figcraft_ui_egui::{ContentsFuture, Delivery, FigApp, Services, TextFuture};
  use wasm_bindgen::JsCast as _;
 
@@ -486,11 +529,13 @@ index b741a54..3329aa7 100644
 +    #[wasm_bindgen(js_namespace = agentNative, js_name = names)]
 +    fn assistant_names_json() -> String;
 +    #[wasm_bindgen(js_namespace = agentNative, js_name = comment)]
-+    fn notify_assistant(name: &str, doc: &str, thread: &str, text: &str, page: &str);
++    fn notify_assistant(name: &str, doc: &str, thread: &str, text: &str, page: &str, x: f64, y: f64, owner: &str, index: usize);
 +    #[wasm_bindgen(js_namespace = agentNative, js_name = selected)]
 +    fn report_selection(data: &str);
 +    #[wasm_bindgen(js_namespace = agentNative, js_name = response)]
-+    fn response(doc: &str, thread: &str, page: &str) -> String;
++    fn response(doc: &str, thread: &str, page: &str, owner: &str) -> String;
++    #[wasm_bindgen(js_namespace = agentNative, js_name = stopMention)]
++    fn stop_mention(id: &str);
 +    #[wasm_bindgen(js_namespace = agentNative, js_name = colorVariantsEnabled)]
 +    fn color_variants_enabled() -> bool;
 +    #[wasm_bindgen(js_namespace = agentNative, js_name = photoCopyEnabled)]
@@ -715,7 +760,7 @@ index b741a54..3329aa7 100644
  const CANVAS_ID: &str = "figcraft_canvas";
  const LOADING_ID: &str = "figcraft_loading";
  /// What the page shows once it stopped on an internal error (styled in `index.html`).
-@@ -69,6 +314,9 @@ pub fn start() {
+@@ -69,6 +316,9 @@ pub fn start() {
                  options,
                  Box::new(move |cc| {
                      // The UI runtime FigCraft's egui UI is hosted by; the page owns the canvas, so it has no window system.
@@ -725,7 +770,7 @@ index b741a54..3329aa7 100644
                      figcraft_ui_egui::framework::install_headless(&cc.egui_ctx);
                      if let Some(rs) = &cc.wgpu_render_state {
                          log::info!("figcraft-web: wgpu backend {:?}", rs.adapter.get_info().backend);
-@@ -275,6 +523,7 @@ impl eframe::App for WebShell {
+@@ -275,6 +525,7 @@ impl eframe::App for WebShell {
      /// so hidden tabs still advance autosave, live and control deadlines without painting, and
      /// report unsaved changes to the host. `FigApp::ui` does not repeat it.
      fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
@@ -733,7 +778,7 @@ index b741a54..3329aa7 100644
          // Every frame, hidden or not, starts here: what the last one left is what a panic keeps.
          UNSAVED.with(|u| u.try_borrow_mut().map(|mut u| u.follow(&self.fig.session))).ok();
          // Files the host sent join the app's own open queue (a dropped file's), and its answers to
-@@ -317,6 +566,9 @@ impl eframe::App for WebShell {
+@@ -317,6 +568,9 @@ impl eframe::App for WebShell {
      fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
          self.fig.control_queue.extend(crate::api::take_requests());
          self.fig.ui(ui);
@@ -743,7 +788,7 @@ index b741a54..3329aa7 100644
          // The fonts on this computer that text asked for this frame are read; once one is in,
          // auto-sizing text measured in a fallback fits it.
          crate::local_fonts::load_wanted(ui.ctx());
-@@ -380,11 +632,41 @@ impl Services for WebServices {
+@@ -380,11 +634,42 @@ impl Services for WebServices {
          if let Some(bridge) = &self.host {
              return bridge.post_document(name, bytes, file, now_ms(), &self.ctx);
          }
@@ -758,10 +803,11 @@ index b741a54..3329aa7 100644
      fn host_file(&self) -> Option<String> {
          self.host.as_ref()?.host_file()
      }
-+    fn assistant_response(&self, doc: u64, thread: u64, page: u64) -> String { response(&doc.to_string(), &thread.to_string(), &page.to_string()) }
++    fn assistant_response(&self, doc: u64, thread: u64, page: u64, owner: &str) -> String { response(&doc.to_string(), &thread.to_string(), &page.to_string(), owner) }
++    fn stop_assistant(&self, id: &str) { stop_mention(id); }
 +    fn assistant_names(&self) -> Vec<String> { serde_json::from_str(&assistant_names_json()).unwrap_or_default() }
-+    fn mention_assistant(&self, name: &str, doc: u64, thread: u64, text: &str, page: u64) {
-+        notify_assistant(name, &doc.to_string(), &thread.to_string(), text, &page.to_string());
++    fn mention_assistant(&self, name: &str, doc: u64, thread: u64, text: &str, page: u64, at: (f64, f64), owner: &str, index: usize) {
++        notify_assistant(name, &doc.to_string(), &thread.to_string(), text, &page.to_string(), at.0, at.1, owner, index);
 +    }
 +    fn color_variants_enabled(&self) -> bool { color_variants_enabled() }
 +    fn photo_copy_enabled(&self) -> bool { photo_copy_enabled() }
@@ -790,7 +836,7 @@ diff --git a/crates/ui-egui/src/canvas/comments.rs b/crates/ui-egui/src/canvas/c
 index 527de58..922214a 100644
 --- a/crates/ui-egui/src/canvas/comments.rs
 +++ b/crates/ui-egui/src/canvas/comments.rs
-@@ -848,6 +848,29 @@ fn escape(app: &mut FigApp, ctx: &egui::Context) -> bool {
+@@ -848,6 +848,37 @@ fn escape(app: &mut FigApp, ctx: &egui::Context) -> bool {
      true
  }
 
@@ -802,7 +848,7 @@ index 527de58..922214a 100644
 +}
 +
 +// Deliver on a successful user post only. Loading, syncing and editing a file cannot send.
-+fn notify_assistants(app: &FigApp, id: u64, text: &str) {
++fn notify_assistants(app: &FigApp, id: u64, text: &str, reply: bool) {
 +    if app.control_synthetic { return; }
 +    let Ok(ds) = app.session.ds() else { return };
 +    let Some(pin) = ds.doc.comment(id) else { return };
@@ -810,9 +856,17 @@ index 527de58..922214a 100644
 +    let names = app.services.assistant_names();
 +    let refs = names.iter().map(String::as_str).collect::<Vec<_>>();
 +    let ranges = mention_ranges(text, &refs);
++    let owner = json!([me(app), pin.first.author, pin.first.created, pin.first.text]).to_string();
++    let send = |name: &str| app.services.mention_assistant(
++        name, ds.uid, id, text, pin.page.0, pin.position(&ds.doc), &owner, pin.messages().count() - 1,
++    );
++    if reply && !text.contains('@') && !text.trim().is_empty() {
++        send("");
++        return;
++    }
 +    for name in names.iter().filter(|n| !people.iter().any(|p| p.eq_ignore_ascii_case(n))) {
 +        if ranges.iter().any(|r| text[r.clone()].trim_start_matches('@').eq_ignore_ascii_case(name)) {
-+            app.services.mention_assistant(name, ds.uid, id, text, pin.page.0);
++            send(name);
 +        }
 +    }
 +}
@@ -820,7 +874,7 @@ index 527de58..922214a 100644
  /// The draft's composer next to its pin at `at` (screen), kept inside `bounds`; posting adds the
  /// comment (on `page` when given, else the current one) and shows its thread. The editor and the
  /// presenter both draw it here.
-@@ -857,7 +880,7 @@ fn escape(app: &mut FigApp, ctx: &egui::Context) -> bool {
+@@ -857,7 +888,7 @@ fn escape(app: &mut FigApp, ctx: &egui::Context) -> bool {
  fn draft_composer(app: &mut FigApp, ctx: &egui::Context, at: Pos2, bounds: Rect, target: Option<(NodeId, NodeId)>) {
      let Some((x, y, mut text)) = app.ui.comments.draft.clone() else { return };
      let t = Tokens::get(ctx);
@@ -829,37 +883,59 @@ index 527de58..922214a 100644
      let me = me(app);
      let mut pick = std::mem::take(&mut app.ui.comments.mention);
      let mut post = false;
-@@ -878,6 +901,7 @@ fn draft_composer(app: &mut FigApp, ctx: &egui::Context, at: Pos2, bounds: Rect,
+@@ -878,6 +909,7 @@ fn draft_composer(app: &mut FigApp, ctx: &egui::Context, at: Pos2, bounds: Rect,
              app.ui.comments.draft = None;
              if let Some(id) = r.get("id").and_then(Value::as_u64) {
                  app.ui.comments.show(id);
-+                notify_assistants(app, id, text.trim());
++                notify_assistants(app, id, text.trim(), false);
              }
          } else if let Some(d) = &mut app.ui.comments.draft {
              d.2 = text;
-@@ -915,7 +939,8 @@ pub fn thread(app: &mut FigApp, ctx: &egui::Context, id: u64, anchor: Pos2, boun
+@@ -915,7 +947,10 @@ pub fn thread(app: &mut FigApp, ctx: &egui::Context, id: u64, anchor: Pos2, boun
          app.ui.comments.close();
          return;
      };
 -    let people = ds.doc.comment_people();
-+    let response = app.services.assistant_response(ds.uid, id, c.page.0);
++    let owner = json!([me(app), c.first.author, c.first.created, c.first.text]).to_string();
++    let response = app.services.assistant_response(ds.uid, id, c.page.0, &owner);
++    let answers: Vec<Value> = serde_json::from_str(&response).unwrap_or_default();
 +    let people = with_assistants(app, ds.doc.comment_people());
      let me = me(app);
      if c.is_unread(&me) && !previewing {
          app.run("comment.markRead", json!({"id": id}));
-@@ -969,6 +994,11 @@ pub fn thread(app: &mut FigApp, ctx: &egui::Context, id: u64, anchor: Pos2, boun
+@@ -969,6 +1004,31 @@ pub fn thread(app: &mut FigApp, ctx: &egui::Context, id: u64, anchor: Pos2, boun
                  for (i, m) in c.messages().enumerate() {
                      message(ui, &cx, i, m, &mut editing, &mut pick, &mut act);
++                    for row in answers.iter().filter(|r| r["index"].as_u64() == Some(i as u64)) {
++                        let name = row["name"].as_str().unwrap_or("Agent");
++                        let text = row["text"].as_str().unwrap_or_default();
++                        let working = row["working"].as_bool().unwrap_or(false);
++                        ui.horizontal(|ui| {
++                            let (r, _) = ui.allocate_exact_size(vec2(24.0, 24.0), Sense::hover());
++                            avatar(ui.painter(), r.center(), 12.0, name);
++                            ui.add_space(4.0);
++                            ui.label(egui::RichText::new(name).font(semibold(12.0)).color(t.text));
++                            let when = ago(row["created"].as_u64().unwrap_or_default());
++                            ui.label(egui::RichText::new(when).font(regular(11.0)).color(t.text_tertiary));
++                            if working {
++                                ui.spinner();
++                                if ui.small_button(tr("Stop")).clicked() && !app.control_synthetic
++                                    && let Some(delivery) = row["deliveryId"].as_str() {
++                                    app.services.stop_assistant(delivery);
++                                }
++                            }
++                        });
++                        ui.horizontal(|ui| {
++                            ui.add_space(36.0);
++                            ui.add(egui::Label::new(rich_text(text, &[], t.text, t.accent_text, ui.available_width())).wrap());
++                        });
++                        ui.ctx().request_repaint_after(std::time::Duration::from_secs(1));
++                    }
                  }
-+                if !response.is_empty() {
-+                    ui.separator();
-+                    ui.label(&response);
-+                    ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
-+                }
              });
              if composer(ui, reply_id(id), &mut reply, tr("Reply"), &people, &me, &mut pick) {
                  act = Some(Act::Run("comment.reply", json!({"id": id, "text": reply.trim()})));
-@@ -999,9 +1029,13 @@ pub fn thread(app: &mut FigApp, ctx: &egui::Context, id: u64, anchor: Pos2, boun
+@@ -999,9 +1059,13 @@ pub fn thread(app: &mut FigApp, ctx: &egui::Context, id: u64, anchor: Pos2, boun
          }
          Some(Act::Run(cmd, p)) => {
              let thread_deleted = cmd == "comment.delete" && p.get("reply").is_none();
@@ -868,7 +944,7 @@ index 527de58..922214a 100644
                  match cmd {
 -                    "comment.reply" => app.ui.comments.reply.clear(),
 +                    "comment.reply" => {
-+                        notify_assistants(app, id, &posted);
++                        notify_assistants(app, id, &posted, true);
 +                        app.ui.comments.reply.clear();
 +                    },
                      "comment.edit" => {
@@ -925,13 +1001,14 @@ diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
 index f0defc5..4a53d0d 100644
 --- a/crates/ui-egui/src/services.rs
 +++ b/crates/ui-egui/src/services.rs
-@@ -47,6 +47,16 @@ pub trait Services {
+@@ -47,6 +47,17 @@ pub trait Services {
      fn pick_folder(&mut self, _title: &str) -> DialogFuture {
          Box::pin(std::future::ready(None))
      }
-+    fn assistant_response(&self, _doc: u64, _thread: u64, _page: u64) -> String { String::new() }
++    fn assistant_response(&self, _doc: u64, _thread: u64, _page: u64, _owner: &str) -> String { String::new() }
++    fn stop_assistant(&self, _id: &str) {}
 +    fn assistant_names(&self) -> Vec<String> { Vec::new() }
-+    fn mention_assistant(&self, _name: &str, _doc: u64, _thread: u64, _text: &str, _page: u64) {}
++    fn mention_assistant(&self, _name: &str, _doc: u64, _thread: u64, _text: &str, _page: u64, _at: (f64, f64), _owner: &str, _index: usize) {}
 +    fn color_variants_enabled(&self) -> bool { false }
 +    fn photo_copy_enabled(&self) -> bool { false }
 +    fn preview_layout(&self, _doc: u64, _id: u64) {}

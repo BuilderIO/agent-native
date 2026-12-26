@@ -118,25 +118,26 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         quotes: [
           {
             text: "I am really liking EffectCraft! It works great for me.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/effectcraft/issues/1845",
             kind: "good",
           },
           {
             text: "EffectCraft has been a game changer for those of us working on older macOS versions who can't run newer versions of After Effects.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/effectcraft/issues/1542",
             kind: "good",
           },
           {
             text: "When rendering with the GPU, VRAM use climbs with every frame rendered and is not released.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/effectcraft/issues/879",
             kind: "bad",
           },
           {
             text: "In windows it performs just like AE or even better it's fast and snappy but in linux oh lord there is always a delay when draging around…",
-            source: "GitHub, 2026, from someone who finds it snappy on Windows",
+            source:
+              "GitHub, 2026, from someone who finds it snappy on Windows (not included in the count)",
             url: "https://github.com/storytold/effectcraft/issues/3378",
             kind: "bad",
           },
@@ -194,7 +195,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           },
           {
             text: "…editing in timeline is painfully slow - and it is still useful for small edits as you know.",
-            source: "GitHub, 2026, on Linux",
+            source: "GitHub, 2026, on Linux (not included in the count)",
             url: "https://github.com/heygen-com/hyperframes/issues/6927",
             kind: "bad",
           },

@@ -1,3 +1,4 @@
+import { clipSlide, zedEdit } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -28,7 +29,7 @@ export const cursorAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Cursor’s newer window **puts an agent chat first**. The editor is there when you want to write the code yourself, and it looks a lot like VS Code.",
+        "**Cursor’s Tab suggestions are the hardest thing to replace, and the main drawback is a bill that can grow past the monthly fee.**",
       good: [
         "**Tab guesses where you’re going.** One user describes it filling in names across files and adding Python imports with a tap of Tab. Some people who tried leaving missed it.",
         "**You can take back a bad AI edit.** Cursor’s documentation says it saves a point before each big change, so you can return to it and ask again.",
@@ -62,8 +63,8 @@ export const cursorAlternatives: AlternativesGuide = {
       link: ["Visit Cursor", "https://cursor.com/"],
       questions: [
         {
-          q: "Why is Cursor called Grok Build now?",
-          a: "SpaceX bought Cursor in August 2026, and Cursor became Grok Build on November 30. Its makers say the core app works as it did before. We call it Cursor here because that’s the name most people know.",
+          q: "What changed when Cursor became Grok Build?",
+          a: "**Not much, according to its makers.** SpaceX bought Cursor in August 2026, and it became Grok Build on November 30. The makers say the core app works as it did before. We call it Cursor here because that’s the name most people know.",
           sources: [
             [
               "The makers’ announcement",
@@ -72,8 +73,8 @@ export const cursorAlternatives: AlternativesGuide = {
           ],
         },
         {
-          q: "Can I use Claude or GPT in Cursor’s agent on the Plus plan?",
-          a: "No. On new individual plans, Cursor’s agent offers only Grok Build’s own models with Free and Plus. Third-party models start on the $30 monthly Premium plan and use prepaid credit at the provider’s API rates. Older Cursor plans keep their terms.",
+          q: "What does Cursor really cost?",
+          a: "**More than the plan price if you want other companies’ models.** On new individual plans, Free and Plus give Cursor’s agent only Grok Build’s own models. Claude, GPT and other third-party models start on the $30 monthly Premium plan and draw on prepaid credit at the provider’s API rates. Older Cursor plans keep their terms.",
           sources: [
             [
               "Cursor’s models and pricing",
@@ -83,8 +84,8 @@ export const cursorAlternatives: AlternativesGuide = {
           ],
         },
         {
-          q: "Can I keep writing code while an agent works?",
-          a: "Yes. Cursor’s guide describes a separate agents window. One developer keeps it open alongside the editor on the same project and switches between the two.",
+          q: "How well do the editor and the agents fit together?",
+          a: "**Well, if you’re happy with two windows.** Cursor’s guide describes a separate agents window, and one developer keeps it open beside the editor on the same project, switching between the two. If you mostly write the code yourself, the editor still looks a lot like VS Code.",
           sources: [
             ["Cursor’s agents window", "https://cursor.com/blog/cursor-3"],
             [
@@ -106,15 +107,15 @@ export const cursorAlternatives: AlternativesGuide = {
         "**VS Code (OSS) shares Cursor’s VS Code roots.** In the Agent-Native version, mods let you change the layout or move your tabs to the side.",
       review: {
         intro:
-          "**The layout will feel familiar if you use Cursor.** The version in Apps & Mods runs code-server on your computer and opens inside Agent-Native. You can also host code-server yourself to work from another device.",
+          "**VS Code (OSS) is the easiest move for your hands and your extensions, but plan to add your own AI tools rather than expect Cursor’s.**",
         good: [
-          "**The extension catalog is familiar.** Cursor and code-server both use Open VSX, so look up your favorites there before you move.",
-          "**You can bring your own AI account for suggestions.** The free Twinny extension accepts keys from Mistral, DeepSeek and OpenRouter. Those providers may charge for use.",
+          "**The extension catalog is familiar.** Cursor and code-server both use Open VSX, so what you installed from there in Cursor can be installed again.",
+          "**You can bring your own AI account for suggestions** through the free Twinny extension.",
           "**You can work from a tablet if you host code-server yourself.** One developer used an iPad and keyboard on a long bus commute.",
         ],
         bad: [
           "**Remote access takes setup.** If you host code-server yourself, you need to keep that computer on and control who can connect.",
-          "**Cursor’s own extensions stay behind.** Cursor supplies replacements for some Microsoft tools. Check your language tools in Open VSX before you switch.",
+          "**Cursor’s own extensions stay behind.** Cursor supplies replacements for some Microsoft tools, and those won’t come with you.",
           "**iPads can be fussy.** Safari may pause the tab when you switch apps, and then you lose your connection.",
         ],
         quotes: [
@@ -139,19 +140,13 @@ export const cursorAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Does the Agent-Native version include Copilot?",
-            a: "We couldn’t confirm whether the version Get installs includes Copilot. Check before switching if you rely on it.",
+            q: "What AI help do you get in VS Code (OSS)?",
+            a: "**Less than in Cursor, and you put it together yourself.** We couldn’t confirm whether the version Get installs includes Copilot, so check before switching if you rely on it. The free Twinny extension takes a Mistral, DeepSeek or OpenRouter key for suggestions as you type, though those providers may charge for use.",
             sources: [
               [
                 "The Agent-Native version",
                 "https://www.agent-native.com/apps/store/code-server/",
               ],
-            ],
-          },
-          {
-            q: "Can I use my own key for code suggestions?",
-            a: "The free Twinny extension lets you use a Mistral, DeepSeek or OpenRouter key for suggestions as you type. Your provider may charge for use.",
-            sources: [
               [
                 "Twinny’s supported providers",
                 "https://docs.twinny.dev/providers/hosted-apis/",
@@ -159,8 +154,8 @@ export const cursorAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "How do I protect a server I host myself?",
-            a: "Anyone who signs in can run commands on the host. The setup guide recommends keeping the server private and connecting over SSH, or using HTTPS with a password.",
+            q: "Is hosting it yourself worth the effort?",
+            a: "**It is if you want to code from a tablet or any browser while the work runs on another machine.** The catch is security, because anyone who signs in can run commands on the host. The setup guide recommends keeping the server private and connecting over SSH, or using HTTPS with a password.",
             sources: [
               [
                 "code-server’s setup guide",
@@ -169,8 +164,8 @@ export const cursorAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can I open the editor in its own desktop window?",
-            a: "The version of VS Code (OSS) in Apps & Mods opens inside Agent-Native. VSCodium opens in its own window. Both are built from VS Code’s open core.",
+            q: "Can it run as an ordinary desktop app?",
+            a: "**Not the version in Apps & Mods, which opens inside Agent-Native.** If you want VS Code’s open core in its own window, VSCodium does that.",
             sources: [["VSCodium", "https://vscodium.com/"]],
           },
         ],
@@ -184,6 +179,7 @@ export const cursorAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/cursor/d-zed-main.webp",
           alt: "Zed with a project open.",
         },
+        clipSlide(zedEdit),
         {
           src: "/store-preview/guides/cursor/c-zed-agent.webp",
           alt: "Zed with several agents, a chat and a code file.",
@@ -200,7 +196,7 @@ export const cursorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Zed starts with your code, and **the agent stays out of the way until you open it**. After Cursor, it can feel like someone turned the volume down.",
+          "**Zed is the better pick if you already pay for Claude Code or Codex and want a fast editor around it, but if you rely on Cursor’s Tab, you may miss it.**",
         good: [
           "**People praise how fast it feels.** One person who switched says it doesn’t lag or eat all their memory.",
           "**Your favorite agent can move in.** Zed’s documentation says Claude Code, Codex and even Cursor’s own agent run in its panel, and you sign in to each with your own account.",
@@ -209,7 +205,7 @@ export const cursorAlternatives: AlternativesGuide = {
         bad: [
           "**Cursor Tab stays in Cursor.** Zed suggests edits too, but one developer went back to Cursor for the way Tab picks up a change across files.",
           "**Zed doesn’t supply a cloud machine.** Its guide describes running agents on your computer or one you connect to. Cursor’s cloud agents keep working after you close your laptop. On new individual plans, they start at $30 a month with Premium.",
-          "**VS Code extensions don’t run here.** Zed’s own can’t add a custom panel, so some of them can’t be rebuilt for it at all.",
+          "**Extensions that add a panel have no place in Zed.** Its own extensions can’t add one, so a database browser or live preview won’t come across.",
         ],
         quotes: [
           {
@@ -233,15 +229,15 @@ export const cursorAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Can I keep my Cursor shortcuts?",
-            a: "Yes. Zed has a built-in set of Cursor shortcuts. Open the Command Palette, run “zed: toggle base keymap selector” and choose Cursor.",
+            q: "How hard is it to move from Cursor to Zed?",
+            a: "**Your habits move more easily than your setup.** Zed has a built-in set of Cursor shortcuts: open the Command Palette, run “zed: toggle base keymap selector” and choose Cursor. Your VS Code extensions won’t come along, so rebuild what you can from Zed’s own catalog of languages and themes.",
             sources: [
               ["Zed on shortcuts", "https://zed.dev/docs/key-bindings"],
             ],
           },
           {
-            q: "Can I use my ChatGPT or Claude plan in Zed?",
-            a: "Yes, in different ways. ChatGPT Plus and Pro work with Zed’s own agent. For a Claude plan, run Claude Code inside Zed and sign in there.",
+            q: "Can you use the AI plan you already pay for?",
+            a: "**Yes, and that’s one of the best reasons to try Zed.** ChatGPT Plus and Pro work with Zed’s own agent. For a Claude plan, run Claude Code inside Zed and sign in there.",
             sources: [
               [
                 "Zed on using a plan you have",
@@ -254,8 +250,8 @@ export const cursorAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Are Zed’s suggestions free?",
-            a: "Zed lists its own unlimited predictions on the $10 Pro plan. On the free plan, you can connect another provider, such as GitHub Copilot, or use a local model.",
+            q: "Can Zed’s suggestions replace Cursor Tab?",
+            a: "**Several people who tried both say no.** Zed lists its own unlimited predictions on the $10 Pro plan, and on the free plan you can connect another provider, such as GitHub Copilot, or use a local model.",
             sources: [
               ["Zed’s plans", "https://zed.dev/docs/account/plans-and-pricing"],
               ["Zed on suggestions", "https://zed.dev/docs/ai/edit-prediction"],

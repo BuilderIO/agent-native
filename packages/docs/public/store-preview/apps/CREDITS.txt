@@ -6,12 +6,9 @@ their respective owners and identify the pictured software. No endorsement is im
 AppFlowy 0.15.3 with our own sample page (our own picture, Dec 23, 2026).
 
 Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's first frame.
-  /store-preview/apps/designcraft-clip.mp4, designcraft-clip.png
+  /store-preview/apps/designcraft-clip.png
   Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630359/
-  /store-preview/apps/effectcraft-clip.mp4, effectcraft-clip.webp
-  Sample project: EffectCraft Intro, included with EffectCraft. Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors, MIT License.
-  https://github.com/storytold/effectcraft
   /store-preview/apps/filmcraft-clip.mp4, filmcraft-clip.png
   FilmCraft's built-in demo project, by the FilmCraft contributors, MIT or Apache-2.0.
   https://github.com/storytold/filmcraft
@@ -40,8 +37,10 @@ Clip on the DeckCraft app page, recorded by us on Dec 24, 2026. The poster is th
   Photo by Tingwei Zhang on Unsplash. Cropped.
   https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
 
-Clip on the PdfCraft app page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
+Clip on the PdfCraft app page, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/pdfcraft-clip.mp4, pdfcraft-clip.webp
+  Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0, web edition). We trimmed static pauses, sped it up and added the pointer.
+  https://github.com/storytold/pdfcraft
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630340/
   Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
@@ -123,8 +122,10 @@ Clip on the Excalidraw app page, recorded by us on Dec 24, 2026. The poster is t
   /store-preview/apps/excalidraw-clip.mp4, excalidraw-clip.webp
   Excalidraw as published, without our mods, on a sample launch plan board.
 
-Clip on the WordCraft app page and the Word and Google Docs comparison pages, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
+Clip on the WordCraft app page and the Word and Google Docs comparison pages, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/word/wordcraft-report-clip.mp4, wordcraft-report-clip.webp
+  Recorded in WordCraft 0.21.0 (MIT or Apache-2.0, web edition). We captured it frame by frame and sped it up.
+  https://github.com/storytold/wordcraft
   Photo: Yosemite Valley, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011634720/
 
@@ -2745,3 +2746,140 @@ musescore-clip-960.webp
 
 /store-preview/guides/amplitude/dashboard-posthog.webp
   Captured on our own server running PostHog's demo project with sample data. The Store version connects to PostHog Cloud.
+
+zed-clip.mp4
+zed-clip.webp
+zed-clip-640.webp
+zed-clip-960.webp
+  Recorded in Zed 1.33.0 (GPL-3.0-or-later) on macOS, editing a made-up TypeScript harbor project.
+
+t3-clip.mp4
+t3-clip.webp
+t3-clip-640.webp
+t3-clip-960.webp
+  Recorded in T3 Code (MIT) in Agent-Native Desktop 0.2.2150 on macOS, with a made-up message that wasn’t sent. We trimmed static pauses.
+
+audacity-clip.mp4
+audacity-clip.webp
+audacity-clip-640.webp
+audacity-clip-960.webp
+  Recorded in Audacity 4.0.2 (GPL-3.0-only) on macOS, playing made-up tones.
+
+brave-clip.mp4
+brave-clip.webp
+brave-clip-640.webp
+brave-clip-960.webp
+  Recorded in Brave Browser 1.101.68 (MPL-2.0) on macOS, showing a made-up page.
+
+zen-clip.mp4
+zen-clip.webp
+zen-clip-640.webp
+zen-clip-960.webp
+  Recorded in Zen Browser 1.27.1b (MPL-2.0) on macOS, showing a made-up page. We trimmed static pauses.
+
+notecraft-clip.mp4
+notecraft-clip.webp
+notecraft-clip-640.webp
+notecraft-clip-960.webp
+  Recorded in NoteCraft (open source web build), with a made-up note. Photo: Heceta Head Lighthouse by Carol M. Highsmith, Library of Congress, https://www.loc.gov/item/2011630340/ (no known restrictions).
+
+designcraft-clip.mp4
+designcraft-clip.webp
+designcraft-clip-640.webp
+designcraft-clip-960.webp
+  Recorded in DesignCraft (open source web build), showing its built-in Quarterly Spring Issue sample. We trimmed static pauses, sped it up and added the pointer.
+
+opendaw-clip.mp4
+opendaw-clip.webp
+opendaw-clip-640.webp
+opendaw-clip-960.webp
+  Recorded in openDAW Studio (AGPL-3.0-or-later, web build), playing a made-up hi-hat pattern of eight notes. We trimmed static pauses and added the pointer.
+
+plannotator-clip.mp4
+plannotator-clip.webp
+plannotator-clip-640.webp
+plannotator-clip-960.webp
+  Recorded in Plannotator 0.29.29 (MIT or Apache-2.0), with a made-up ferry rollout plan. Nothing was sent. We added the pointer.
+
+opencut-clip.mp4
+opencut-clip.webp
+opencut-clip-640.webp
+opencut-clip-960.webp
+  Recorded in OpenCut Classic (MIT, the version before its rewrite), running on a local development server with made-up color cards. We trimmed static pauses and added the pointer.
+
+affine-clip.mp4
+affine-clip.webp
+affine-clip-640.webp
+affine-clip-960.webp
+  Recorded in AFFiNE (MIT core, web app run from its source code at revision b809da93, not a numbered release), with a made-up Harbor Ferry Ops workspace. We trimmed static pauses and added the pointer.
+
+materialcraft-clip.mp4
+materialcraft-clip.webp
+materialcraft-clip-640.webp
+materialcraft-clip-960.webp
+  Recorded in MaterialCraft 0.5.0 (MIT or Apache-2.0, web edition), showing its built-in Atomic sample. We trimmed static pauses, sped it up and added the pointer.
+
+mermaid-clip.mp4
+mermaid-clip.webp
+mermaid-clip-640.webp
+mermaid-clip-960.webp
+  Recorded in Mermaid Live Editor 13.0.0 (MIT), with a made-up support-ticket flowchart. We added the pointer.
+
+storybook-clip.mp4
+storybook-clip.webp
+storybook-clip-640.webp
+storybook-clip-960.webp
+  Recorded in Storybook 11.1.0 (MIT), with a made-up PromoCard component. We sped it up slightly and added the pointer.
+
+marimo-clip.mp4
+marimo-clip.webp
+marimo-clip-640.webp
+marimo-clip-960.webp
+  Recorded in marimo 0.26.1 (Apache-2.0) in read-only app mode, with a made-up balcony garden notebook. We sped it up slightly and added the pointer.
+
+pixelorama-clip.mp4
+pixelorama-clip.webp
+pixelorama-clip-640.webp
+pixelorama-clip-960.webp
+  Recorded in Pixelorama 1.2.5 (MIT), drawing on a blank 64 × 64 canvas with horizontal symmetry turned on.
+
+cadcraft-clip.mp4
+cadcraft-clip.webp
+cadcraft-clip-640.webp
+cadcraft-clip-960.webp
+  Recorded in CADCraft 0.21.0 (MIT or Apache-2.0, web edition), with a made-up drawing of three circles. We trimmed static pauses, sped it up and added the pointer.
+
+freecad-clip.mp4
+freecad-clip.webp
+freecad-clip-640.webp
+freecad-clip-960.webp
+  Recorded in FreeCAD 26.3.0 (LGPL-2.0-or-later) on a Mac, with a made-up bracket. Shown at real speed.
+  https://github.com/FreeCAD/FreeCAD
+
+onlyoffice-clip.mp4
+onlyoffice-clip.webp
+onlyoffice-clip-640.webp
+onlyoffice-clip-960.webp
+  Recorded in ONLYOFFICE Desktop Editors 10.0.0 (AGPL-3.0 with added notice terms) on a Mac, with a made-up ferry schedule. Shown at real speed.
+  https://github.com/ONLYOFFICE/DesktopEditors
+
+appflowy-clip.mp4
+appflowy-clip.webp
+appflowy-clip-640.webp
+appflowy-clip-960.webp
+  Recorded in AppFlowy 0.15.3 (AGPL-3.0) on a Mac without an account, with a made-up checklist. Shown at real speed.
+  https://github.com/AppFlowy-IO/AppFlowy
+
+effectcraft-clip.mp4
+effectcraft-clip.webp
+effectcraft-clip-640.webp
+effectcraft-clip-960.webp
+  Recorded in EffectCraft 0.26.0 (MIT or Apache-2.0, web edition), showing its own EffectCraft Intro sample. Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors. We added the pointer.
+  https://github.com/storytold/effectcraft
+
+dbeaver-clip.mp4
+dbeaver-clip.webp
+dbeaver-clip-640.webp
+dbeaver-clip-960.webp
+  Recorded in DBeaver Community 26.3.1 (Apache-2.0) on a Mac, with a made-up ferry table. We trimmed static pauses and sped it up.
+  https://github.com/dbeaver/dbeaver

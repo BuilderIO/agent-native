@@ -196,8 +196,8 @@ export const dropbox: GuideData = {
   ],
   questions: [
     [
-      "Is it safe to rely on?",
-      "Dropbox says **the free Basic plan keeps deleted files for 30 days.**\n\nSyncthing’s guide warns that **deleting a photo can remove it from the other computers too.** Turn on versioning for each folder you want to protect. Look for a recovery copy on a device that received the deletion. The device where you deleted the file won’t save one.\n\nNone of them replaces a real backup. If you leave Dropbox, set one up on the same day.\n\nNextcloud keeps deleted files in a trash bin and keeps earlier versions on the server, so a mistaken deletion can be restored there. That still is not a separate backup.",
+      "How safe are my files in each one?",
+      "Dropbox says **the free Basic plan keeps deleted files for 30 days.** Nextcloud keeps deleted files in a trash bin and earlier versions on the server.\n\nSyncthing’s guide warns that **deleting a photo can remove it from the other computers too.** Look for a recovery copy on a device that received the deletion, if versioning is on there. The device where you deleted the file won’t save one.\n\nNone of them replaces a separate backup.",
       "Syncthing’s guide to file versioning",
       "https://docs.syncthing.net/users/versioning.html",
     ],

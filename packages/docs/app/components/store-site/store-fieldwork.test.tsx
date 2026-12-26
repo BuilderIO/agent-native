@@ -6,6 +6,7 @@ import {
   within,
 } from "@testing-library/react";
 import type { ReactNode } from "react";
+import { MemoryRouter } from "react-router";
 import { afterEach, assert, it, expect } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
@@ -14,6 +15,7 @@ import {
   storeFieldwork,
 } from "../../lib/store-fieldwork.server";
 import { guideScores } from "../../lib/store-report.server";
+import { reviewReport } from "../../lib/store-review.server";
 import { reviews } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
@@ -26,6 +28,8 @@ import {
   type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
+import { appGrades, GradeTable } from "./store-grade-table";
+import { gradeCoverage, originalValues } from "./store-scoring";
 
 afterEach(cleanup);
 
@@ -278,7 +282,6 @@ it("keeps sources and feature cells aligned with the products in each English gu
 
 // oracle-change: The sync, file command and terminal tests moved whole to store-fieldwork-browsers-files and store-fieldwork-code-ai-data.
 it.each([
-  // oracle-change: The checked Figma guide has no timings. The next test keeps them off the page.
   {
     slug: "photoshop",
     apps: ["Photoshop", "Compositor"],
@@ -310,11 +313,37 @@ it.each([
     expect(run.tasks.map(({ ms }) => ms.length)).toEqual([6, 6]);
 });
 
-it("shows no speed chart in the Figma guide", () => {
-  const data = storeFieldwork("en-US", "figma");
-  assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
-  expect(data.additionalTrials ?? []).toEqual([]);
+// oracle-change: FigCraft and OpenPencil were timed on December 25. Figma wasn’t in that test, so it stays untimed.
+it("grades FigCraft and OpenPencil from one design, and not Figma", () => {
+  const guide = alternatives.find((page) => page.slug === "figma");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
+  expect(speed("figcraft")).toBe(100);
+  expect(speed("openpencil")).toBeCloseTo(22.933, 3);
+  expect(speed("design")).toBeNull();
+  const summary = fieldwork?.trial?.summary;
+  expect(summary).toContain("This was one design with 9,704 layers");
+  expect(summary).toContain("don’t include loading the web app");
+  expect(summary).toContain(
+    "Figma and Agent-Native Design weren’t in this test.",
+  );
+});
+
+// oracle-change: drawDB and ChartDB have been timed. dbdiagram.io wasn’t in that test, so it stays untimed.
+it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
+  const guide = alternatives.find((page) => page.slug === "dbdiagram-io");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
+  const summary = fieldwork?.trial?.summary;
+  expect(speed("drawdb")).toBeCloseTo(68.2928, 2);
+  expect(speed("chartdb")).toBeCloseTo(55.6566, 2);
+  expect(summary).toContain("ChartDB was quicker after importing the SQL file");
+  expect(summary).toContain("Small diagrams may feel very different.");
+  expect(summary).toContain("dbdiagram.io wasn’t in this test.");
 });
 
 // oracle-change: The Typora guide has its own page now, without the ungraded StackEdit timings.
@@ -374,33 +403,31 @@ it("grades the four timed word processors on Word and leaves GenOffice Docs ungr
   expect(speed("GenOffice Docs")).toBeNull();
 });
 
-// oracle-change: AutoCAD and CADCraft completed the December 25 test. LibreCAD and QCAD weren’t in it.
-it("grades AutoCAD and CADCraft on one heavy drawing and leaves LibreCAD and QCAD ungraded", () => {
+// oracle-change: The December 25 speed test of AutoCAD and CADCraft is being checked again, so neither has a speed grade.
+it("gives AutoCAD and CADCraft no speed grade while their test is checked again", () => {
   const guide = alternatives.find((page) => page.slug === "autocad");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(32.24, 2);
-  expect(originalScores).not.toHaveProperty("performanceRange");
-  const speed = (app: string) =>
-    rows.find((row) => row.app === app)?.performance;
-  expect(speed("CADCraft")).toBe(100);
-  expect(speed("LibreCAD")).toBeNull();
-  expect(speed("QCAD Community")).toBeNull();
-  expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
-    4, 4,
+  expect(fieldwork?.trial).toBeUndefined();
+  expect(originalScores.performance).toBeNull();
+  expect(rows.map(({ performance }) => performance)).toEqual([
+    null,
+    null,
+    null,
   ]);
-  const noteOn = (id: string) =>
-    guideScores(
+  // AutoCAD’s Overall shows in every one of these reviews, so each says what changed it.
+  for (const id of ["cadcraft", "librecad", "qcad"]) {
+    const { originalScores } = guideScores(
       guide,
       reviews.find((review) => review.id === id),
-    ).originalScores.performanceNote;
-  // AutoCAD’s grade shows in these reviews too, so they say where it’s from.
-  for (const id of ["librecad", "qcad"])
-    expect(noteOn(id)).toBe(
-      "AutoCAD’s speed grade comes from our comparison with CADCraft. We haven’t timed LibreCAD or QCAD.",
     );
-  expect(noteOn("cadcraft")).toBeUndefined();
-  expect(originalScores.performanceNote).toBeUndefined();
+    expect(originalScores.performanceNote).toBeUndefined();
+    expect(
+      gradeCoverage([originalValues(originalScores)]).overallNotes.map(
+        ({ key }) => key,
+      ),
+    ).toEqual(["grades.recheckAutoCAD"]);
+  }
 });
 
 // oracle-change: The Sibelius comparison covers First only, separate from the full product grid.
@@ -445,7 +472,6 @@ it.each([
   // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
   // oracle-change: The checked Loom and Outlook guides have no timing section.
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
-  // oracle-change: The checked TinyPNG guide has no timing section, which is tested with the other photo guides.
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {
   const data = storeFieldwork("en-US", slug);
   assert.isDefined(data?.grid);
@@ -465,8 +491,8 @@ it.each([
   );
 });
 
-// oracle-change: CapCut and Shotcut completed three rounds of four jobs on December 24.
-it("grades only the timed pair on CapCut and explains the Opening message", () => {
+// oracle-change: Kdenlive joined CapCut and Shotcut on December 25, with the same four jobs.
+it("grades the three timed apps on CapCut and explains the Opening message", () => {
   const guide = alternatives.find((page) => page.slug === "capcut");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -474,8 +500,11 @@ it("grades only the timed pair on CapCut and explains the Opening message", () =
   assert(trial);
   expect(originalScores.performance).toBe(100);
   const timed = rows.filter((row) => row.performance !== null);
-  expect(timed.map((row) => row.app)).toEqual(["Shotcut"]);
-  expect(timed.at(0)?.performance).toBeCloseTo(43.23, 2);
+  expect(timed.map((row) => row.app).sort()).toEqual(["Kdenlive", "Shotcut"]);
+  const speed = (app: string) =>
+    timed.find((row) => row.app === app)?.performance;
+  expect(speed("Shotcut")).toBeCloseTo(43.23, 2);
+  expect(speed("Kdenlive")).toBeCloseTo(27.07, 2);
   expect(trial.pairedGradeNotice).toContain("B for CapCut and C for Shotcut");
   const view = render(
     <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
@@ -490,6 +519,31 @@ it("grades only the timed pair on CapCut and explains the Opening message", () =
   expect(
     view.getByText(/Shotcut’s opening time includes that message\./),
   ).toBeTruthy();
+});
+
+it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {
+  for (const id of ["kdenlive", "shotcut"]) {
+    const review = reviews.find((item) => item.id === id);
+    assert(review);
+    const { score } = reviewReport(review);
+    expect([id, score.performance]).toEqual([id, null]);
+    const app = { id, name: review.name, icon: id + ".png" };
+    const { container } = render(
+      <MemoryRouter>
+        <GradeTable
+          products={[
+            appGrades(app, review.name, score, undefined, "reports-" + id),
+          ]}
+        />
+      </MemoryRouter>,
+    );
+    const link = container.querySelector(
+      'a[href="/apps/alternatives/capcut/#performance"]',
+    );
+    expect(link?.closest("p")?.textContent).toContain(
+      `We graded ${review.name}’s speed in our CapCut comparison.`,
+    );
+  }
 });
 
 // oracle-change: Pitch now has a timed trial for Open Slide and DeckCraft.
@@ -522,16 +576,122 @@ it("grades iTerm2 against Warp without changing the Warp and Ghostty grades", ()
   expect(speedRatios(["Warp", "iTerm2"], extra)[0]).toBe(1);
 });
 
-// oracle-change: VectorCraft and SVG-Edit completed the December 24 map test; Illustrator has not been timed yet.
-it("grades VectorCraft and SVG-Edit on Illustrator and leaves Illustrator ungraded", () => {
+// oracle-change: Illustrator joined the map test on December 25, so all three scores were worked out again.
+it("grades Illustrator, VectorCraft and SVG-Edit on one map", () => {
   const guide = alternatives.find((page) => page.slug === "illustrator");
   assert(guide);
-  const { originalScores, rows } = guideScores(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(84.0653, 4);
+  const speed = (app: string) => rows.find((row) => row.app === app);
+  expect(speed("VectorCraft")?.performance).toBe(100);
+  expect(speed("SVG-Edit")?.performance).toBeCloseTo(80.731, 4);
+  // The work between steps is told for all three apps, never for one alone.
+  expect(fieldwork?.trial?.method).toContain(
+    "All three apps kept using the processor between steps",
+  );
+  expect(fieldwork?.trial?.method).not.toContain("SVG-Edit also kept working");
+});
+
+// oracle-change: Squoosh and MAZANOKE were timed on December 25. TinyPNG works on its own servers, so it stays untimed.
+it("grades Squoosh and MAZANOKE with their reason, and not TinyPNG", () => {
+  const guide = alternatives.find((page) => page.slug === "tinypng");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
   expect(originalScores.performance).toBeNull();
-  const timed = rows.filter((row) => row.performance !== null);
-  expect(timed.map((row) => row.app)).toEqual(["VectorCraft", "SVG-Edit"]);
-  expect(timed[0]?.performance).toBe(100);
-  expect(timed[1]?.performance).toBeCloseTo(80.895, 2);
+  const app = (id: string) => rows.find((row) => row.id === id);
+  expect(app("squoosh")?.performance).toBeCloseTo(75.53, 1);
+  expect(app("mazanoke")?.performance).toBeCloseTo(27.65, 1);
+  const reason =
+    "The PNG job decides this grade. Without it, Squoosh would get a C.";
+  // oracle-change: Each note now gives only its own app’s grade without the PNG job.
+  expect(app("squoosh")?.performanceNote).toContain(reason);
+  expect(app("mazanoke")?.performanceNote).toBe(
+    "The PNG job decides this grade. Without it, MAZANOKE would get an A, and its Overall would be a C instead of a D.",
+  );
+  expect(fieldwork?.trial?.summary).toContain(
+    "Squoosh keeps every pixel, while MAZANOKE reduces the colors and saves a file a third the size.",
+  );
+  const review = reviews.find((item) => item.id === "squoosh");
+  assert(review);
+  expect(reviewReport(review).score.performanceNote).toContain(reason);
+});
+
+// oracle-change: InvokeAI and ComfyUI were timed on December 25. Midjourney makes its pictures on its own servers, so it stays untimed.
+it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
+  const guide = alternatives.find((page) => page.slug === "midjourney");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
+  expect(speed("invokeai")).toBeCloseTo(99.87, 2);
+  expect(speed("comfyui")).toBeCloseTo(94.476, 2);
+  expect(fieldwork?.trial?.summary).toContain(
+    "On this Mac, each picture still took at least a minute in both.",
+  );
+  const review = reviews.find((item) => item.id === "comfyui");
+  assert(review);
+  expect(reviewReport(review).score.performanceNote).toBe(
+    "We timed InvokeAI and ComfyUI with the same model on the same Mac. We timed ComfyUI’s own public code from Dec 16, 2026, not the modified copy that Get installs. Midjourney wasn’t in that test.",
+  );
+});
+
+// oracle-change: Lightroom Classic and darktable were timed beside RawTherapee on December 25. The page lists Lightroom Classic as Adobe Lightroom.
+it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
+  const guide = alternatives.find((page) => page.slug === "lightroom");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(32.1733, 4);
+  expect(originalScores.performanceNote).toContain(
+    "We timed Lightroom Classic, the desktop app covered by the same Adobe plan.",
+  );
+  const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
+  expect(speed("darktable")).toBeCloseTo(67.8991, 4);
+  expect(speed("lightcraft")).toBeNull();
+  assert(fieldwork?.trial);
+  const names = ["darktable", "Lightroom Classic", "RawTherapee"];
+  expect(
+    matchedTasks(names, fieldwork.trial).map(({ values }) => values),
+  ).toEqual([
+    [495, 5579, 196],
+    [1527, 2592, 16574],
+    [16073, 8314, 66213],
+  ]);
+  const review = reviews.find((item) => item.id === "lightcraft");
+  assert(review);
+  const report = reviewReport(review);
+  expect(report.score.performance).toBeNull();
+  expect(report.originalScores.performanceNote).toBe(
+    "This speed grade is for Lightroom Classic, which we timed beside darktable and RawTherapee. It counts toward Lightroom’s overall score. LightCraft wasn’t in that test.",
+  );
+});
+
+// oracle-change: SolidCraft and FreeCAD completed the December 25 test. SOLIDWORKS only runs on Windows and wasn’t in it.
+it("grades SolidCraft and FreeCAD on one model and leaves SOLIDWORKS ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "solidworks");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("SolidCraft")).toBeCloseTo(97.476, 2);
+  expect(speed("FreeCAD")).toBeCloseTo(42.466, 2);
+  assert(fieldwork?.trial);
+  expect(
+    matchedTasks(["SolidCraft", "FreeCAD"], fieldwork.trial).map(
+      ({ values }) => values,
+    ),
+  ).toEqual([
+    [1023.5, 7943.2],
+    [5126.8, 4648.3],
+    [657, 1398.1],
+  ]);
+  for (const id of ["solidcraft", "freecad"]) {
+    const review = reviews.find((item) => item.id === id);
+    assert(review);
+    expect(reviewReport(review).score.performanceNote).toMatch(
+      /^We timed (SolidCraft 0\.71\.0|FreeCAD 26\.3\.0) on a Mac\./,
+    );
+  }
 });
 
 // oracle-change: Audacity and SoundCraft completed the December 25 test; Audition has not been timed yet.
@@ -556,7 +716,7 @@ it("grades Audacity and SoundCraft on Audition with the wait our timer misses, a
   ]);
 });
 
-// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD left this list when it was timed on December 25.
+// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25.
 it.each([
   "acrobat",
   "amplitude",
@@ -564,7 +724,6 @@ it.each([
   "notion",
   "onenote",
   "powerpoint",
-  "solidworks",
   "substance-3d-painter",
   "todoist",
 ])("publishes no timing or speed grade for %s", (slug) => {
@@ -575,6 +734,57 @@ it.each([
   expect(speedRatios(data.grid.apps, data.trial)).toEqual(
     data.grid.apps.map(() => null),
   );
+});
+
+// oracle-change: InDesign and DesignCraft completed the December 25 test. Scribus wasn’t in it.
+it("grades InDesign and DesignCraft on one long book and leaves Scribus ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "indesign");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(34.556, 3);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("DesignCraft")).toBe(100);
+  expect(speed("Scribus")).toBeNull();
+  assert(fieldwork?.trial);
+  expect(
+    matchedTasks(["Adobe InDesign", "DesignCraft"], fieldwork.trial).map(
+      ({ values }) => values,
+    ),
+  ).toEqual([
+    [11390.4, 4209.4],
+    [1178, 624.7],
+    [14602.1, 2488.7],
+  ]);
+});
+
+// oracle-change: Pixelmator Pro and Compositor completed the December 25 test. PhotoCraft wasn’t in it.
+it("grades Pixelmator Pro and Compositor on one large picture and names the version timed", () => {
+  const guide = alternatives.find((page) => page.slug === "pixelmator");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(86.008, 3);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("Compositor")).toBeCloseTo(85.26, 3);
+  expect(speed("PhotoCraft")).toBeNull();
+  assert(fieldwork?.trial);
+  expect(fieldwork.trial.timedVersions).toEqual([
+    { app: "Compositor", timed: "1.9.5", checked: "2.1.1" },
+  ]);
+  expect(
+    matchedTasks(["Pixelmator Pro", "Compositor"], fieldwork.trial).map(
+      ({ values }) => values,
+    ),
+  ).toEqual([
+    [1805.8, 2643.4],
+    [2728.1, 1635.7],
+    [1191.1, 1501.9],
+  ]);
+  // Compositor’s own review and rank come from the Photoshop comparison.
+  const review = reviews.find(({ id }) => id === "compositor");
+  assert(review);
+  expect(reviewReport(review).score.performance).toBeNull();
 });
 
 it("keeps additional tasks outside a matched comparison and withholds invalid measurements", () => {
@@ -748,7 +958,7 @@ it.each([
   );
 });
 
-it("omits database timings from both the archive and the guide", () => {
+it("keeps the old database timings out of the archive and the guide", () => {
   // oracle-change: The browser timings were withdrawn from both datasets.
   const recorded = recordedFieldwork("dbdiagram-io");
   assert.isDefined(recorded?.grid);
@@ -756,7 +966,8 @@ it("omits database timings from both the archive and the guide", () => {
   expect(recorded.additionalTrials).toBeUndefined();
   const data = storeFieldwork("en-US", "dbdiagram-io");
   assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
+  // oracle-change: The guide has a new test of drawDB and ChartDB.
+  expect(data.trial).toEqual(guideData("dbdiagram-io")?.trial);
   expect(data.additionalTrials).toBeUndefined();
 });
 

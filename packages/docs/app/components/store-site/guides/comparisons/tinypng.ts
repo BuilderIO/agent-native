@@ -1,8 +1,10 @@
+import { tinypngTrial } from "../tinypng-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tinypng: GuideData = {
   slug: "tinypng",
+  trial: tinypngTrial,
   grid: {
     apps: ["TinyPNG", "Squoosh", "MAZANOKE"],
     rows: [
@@ -21,11 +23,11 @@ export const tinypng: GuideData = {
         id: "shrink-pngs-and-keep-the-transparent-background",
         name: "Shrink PNGs and keep the transparent background",
         values: ["verified", "verified", "verified"],
-        note: "TinyPNG reduces the number of colors for you. In Squoosh, turn on Reduce palette to do the same, or leave it off to keep every color. MAZANOKE’s PNG choice preserves sharpness, colors and transparency. Check soft edges at full size.",
+        note: "TinyPNG reduces the number of colors for you. In Squoosh, turn on Reduce palette to do the same, or leave it off to keep every color. MAZANOKE’s PNG choice keeps transparency but reduces the number of colors. Check soft edges at full size.",
         sources: [
           "https://tinypng.com/compress/png",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/client/lazy-app/Compress/Options/index.tsx",
-          "https://github.com/civilblur/mazanoke/blob/v1.1.7/index.html",
+          "https://github.com/civilblur/mazanoke/blob/v1.1.7/assets/vendor/browser-image-compression.js",
         ],
       },
       {
@@ -66,7 +68,7 @@ export const tinypng: GuideData = {
         id: "convert-to-webp",
         name: "Convert to WebP",
         values: ["verified", "verified", "verified"],
-        note: "The free TinyPNG plan includes three conversions a session. MAZANOKE can save a whole batch as WebP.",
+        note: "The free TinyPNG plan includes three conversions a session. MAZANOKE can save a whole batch as WebP. In Squoosh, with a very large photo (51 megapixels), choosing WebP before the photo had finished loading gave us no file and no message, three times out of three. Our script was faster than most people would be, and it worked every time once the photo had loaded. In MAZANOKE, with the same photo, choosing WebP right after adding it gave us a JPEG with a .webp name in 2 of 8 tries. Our script was faster than most people would be. In MAZANOKE, choose the format before you add the photo. In Squoosh, wait until the photo has loaded.",
         sources: [
           "https://tinypng.com/pricing/web",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/webP/shared/meta.ts",

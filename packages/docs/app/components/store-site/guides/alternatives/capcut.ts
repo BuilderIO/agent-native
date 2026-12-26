@@ -466,7 +466,7 @@ export const capcutAlternatives: AlternativesGuide = {
           "**Keep captions editable.** In FilmCraft’s Mac app, we corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file.",
         ],
         bad: [
-          "**Don’t count on a rough cut from another editor.** Premiere timelines opened in FilmCraft’s web edition without their clip links: none of the 12 exported timelines opened correctly there. FilmCraft’s command-line tool did open a Kdenlive timeline with its media links intact.",
+          "**Check any rough cut you import.** FilmCraft’s makers call it an alpha. Check the clips, titles and transitions before you continue editing. Premiere timelines opened in FilmCraft’s web edition without their clip links: none of the 12 exported timelines opened correctly there. FilmCraft’s command-line tool did open a Kdenlive timeline with its media links intact.",
           "**Bring a caption file or type the words.** FilmCraft’s documentation says automatic transcription is disabled in version 0.21.1.",
           "**Keep a copy of your titles.** We saved an edit as XML and AAF with FilmCraft’s command-line tool. When we reopened both files there, the title was missing.",
         ],

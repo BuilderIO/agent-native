@@ -964,6 +964,8 @@ const ptBR = {
         "Fixe as ferramentas no topo, com as camadas à esquerda e as opções de design à direita.",
       "photocraft-history-wipe":
         "Arraste a divisória para comparar a tela com uma versão fixada no histórico.",
+      "photocraft-clean-cutout":
+        "Recorte o objeto com o Mac. Se os pelos ocuparem a foto toda e o Mac não detectar o assunto, o PhotoCraft usará o recorte padrão.",
       "pdfcraft-compare-ocr":
         "Compare o texto de um PDF digitalizado com um novo OCR e aplique só as correções que escolher.",
       "hyperframes-linked-narration":
@@ -1229,6 +1231,8 @@ const ptBR = {
       alternativeInfo:
         "{{app}} é uma alternativa de código aberto ao {{product}}. Baixe de graça e personalize com o Agent-Native.",
       appInfo: "Baixe o {{app}} de graça e personalize com o Agent-Native.",
+      unavailable: "{{name}} não está disponível para instalação no momento.",
+      spedUp: "Gravação acelerada.",
       get: "Obter no Agent-Native",
       selectMod: "Na página de {{app}}, selecione “{{name}}” em Mods.",
       before: "Antes",
@@ -1514,9 +1518,10 @@ const ptBR = {
     from: "De {{sources}}",
     sourcesMethod: "Metodologia e fontes",
     evidence: "Ler os relatos",
-    countedOne: "Um relato até agora. Uma nota precisa de {{reportsNeeded}}.",
+    countedOne:
+      "O relato de uma pessoa. Uma nota precisa de {{reportsNeeded}}.",
     countedMany:
-      "{{count}} relatos em primeira mão até agora. Uma nota precisa de {{reportsNeeded}}.",
+      "{{count}} relatos em primeira mão. Uma nota precisa de {{reportsNeeded}}.",
     reportsCount: "{{total}} relatos",
     reportsCountOne: "{{total}} relato",
     noReports: "Nenhum relato contado nesta amostra.",
@@ -4432,8 +4437,24 @@ const ptBR = {
     sourceLink: "gratuito e de código aberto",
   },
   speed: {
+    imageShrinkersTimed:
+      "Cronometramos o Squoosh e o MAZANOKE com uma foto de 51 megapixels, e a tarefa de PNG decide as duas notas de velocidade. O Squoosh levou cerca de 2 segundos e o MAZANOKE cerca de 1 minuto e 45 segundos, mas o Squoosh mantém cada pixel, enquanto o MAZANOKE reduz as cores. Sem essa tarefa, o Squoosh teria um C e o MAZANOKE um A, e a nota em Geral do MAZANOKE seria um C em vez de um D. Cronometramos o squoosh.app, não a cópia levemente modificada que o nosso botão Obter instala. O TinyPNG não participou desse teste.",
+    pictureAppsTimed:
+      "Nossas notas de velocidade do InvokeAI e do ComfyUI comparam apenas esses dois aplicativos, com o mesmo modelo no mesmo Mac. Mesmo assim, cada imagem levou pelo menos um minuto nos dois. Cronometramos o ComfyUI a partir do código público do próprio criador, de 16 de dezembro de 2026, não a cópia modificada que o nosso botão Obter instala. O Midjourney não participou desse teste.",
     separateTests:
       "{{shared}} aparece em duas comparações. Sua nota vem do teste com {{other}}. A nota de {{extra}} vem de um teste separado contra {{shared}}.",
+    timedVersion:
+      "Cronometramos {{app}} {{timed}}. Não cronometramos a versão {{checked}}, usada na maioria das verificações desta página.",
+    timedMacDocs:
+      "Cronometramos {{app}} {{timed}} em um Mac. A maioria das demais verificações desta página vem da documentação da versão {{checked}}.",
+    lightroomClassicTimed:
+      "Cronometramos o Lightroom Classic, o aplicativo para computador incluído no mesmo plano da Adobe. Não cronometramos o aplicativo Lightroom mais recente, porque ele abre a biblioteca da conta conectada. A nota de velocidade do Lightroom Classic conta para a pontuação geral do Lightroom.",
+    lightroomClassicGrade:
+      "O darktable recebeu um C, e o Lightroom Classic e o RawTherapee receberam um D. O darktable foi o mais rápido para clarear as fotos, e o Lightroom Classic, para exportá-las. O Lightroom Classic demorou muito mais que os outros para mostrar uma pasta nova, e o RawTherapee demorou muito mais para clarear e exportar as fotos.",
+    designAppsTimed:
+      "Nossas notas de velocidade do FigCraft e do OpenPencil comparam apenas esses dois aplicativos, com um único design grande de 9.704 camadas. Com um arquivo pequeno, a diferença pode parecer bem menor. O FigCraft rodou no navegador a partir de uma cópia em um Mac alugado, então os tempos não incluem o carregamento do aplicativo web. O Figma e o Agent-Native Design não participaram desse teste.",
+    databaseAppsTimed:
+      "Nossas notas de velocidade do drawDB e do ChartDB comparam apenas esses dois aplicativos, com um único banco de dados inventado de 2.000 tabelas. Os dois rodaram no navegador a partir de cópias em um Mac alugado. O dbdiagram.io não participou desse teste.",
   },
   grades: {
     app: "App",
@@ -4452,7 +4473,11 @@ const ptBR = {
     reference: "App de referência",
     referenceNote:
       "App de referência (—): este app define o formato de arquivo. Os 100 pontos dele em Compatibilidade contam em Geral, mas não são resultado de um teste e não entram na porcentagem testada.",
+    recheckAutoCAD:
+      "No momento, Desempenho não conta em Geral para AutoCAD e CADCraft porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual a nota do AutoCAD subiu e a do CADCraft caiu.",
     borderline: "no limite",
+    borderlineNote:
+      "{{column}} ({{app}}): Esta nota está no limite. A pontuação varia de {{low}} a {{high}} com uma rodada omitida.",
     roundOmitted: "com uma rodada omitida",
     rangeTo: "a",
   },
@@ -4494,6 +4519,16 @@ const ptBR = {
   },
   prices: {
     heading: "Quanto custa?",
+    free: "Grátis",
+    freeTier: "Plano grátis",
+    freeNonCommercial: "Grátis para uso não comercial",
+    freeAppHosted: "App grátis com 10 GB de hospedagem grátis",
+    freeServerExtra: "Software grátis, servidor à parte",
+    includedWithMac: "Incluído no Mac",
+    unavailable: "Indisponível",
+    perMonth: "{{price}} por mês",
+    perYear: "{{price}} por ano",
+    once: "{{price}} uma única vez",
   },
   features: {
     showAllFeatures: "Mostrar todos os {{count}} recursos",

@@ -1060,7 +1060,8 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
     // oracle-change: Thunderbird adds a third screenshot to the Outlook guide.
     const count = { tinypng: 1, lucidchart: 2, miro: 1, outlook: 3 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
-    expect(Boolean(screenshots[0]?.includes("/mermaid-review/"))).toBe(
+    // oracle-change: Mermaid opens both guides with the first picture of its new clip.
+    expect(Boolean(screenshots[0]?.includes("/mermaid-clip"))).toBe(
       slug === "miro" || slug === "lucidchart",
     );
     for (const screenshot of screenshots) {
@@ -1135,6 +1136,36 @@ it("says which edition of Pixelmator Pro has the grade", async () => {
   expect(originalValues(page.originalScores).cells[0]?.value).not.toBeNull();
   expect(html.split('id="interface"')[0]).toContain(edition);
   expect(markdown).toContain(edition);
+  const timed =
+    "We timed Compositor 1.9.5. We haven’t timed 2.1.1, the version used for most checks on this page.";
+  expect(html.split('id="interface"')[0]).toContain(timed);
+  expect(markdown?.split("## Top alternatives")[0]).toContain(timed);
+});
+
+it("names the version we timed in the reader’s language", async () => {
+  const page = await loader({
+    params: { slug: "pixelmator", locale: "de-de" },
+    request: new Request(siteUrl + "/de-de/apps/alternatives/pixelmator/"),
+  });
+  if (!("title" in page)) throw new Error("Missing Pixelmator Pro guide");
+  const messages = await loadDocsMessages("de-DE");
+  if (!messages) throw new Error("Missing German catalog");
+  const html = decodeHtml(
+    renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="de-DE"
+        initialMessages={messages}
+      >
+        <MemoryRouter initialEntries={["/de-de/apps/alternatives/pixelmator/"]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    ),
+  );
+  expect(html).toContain(
+    "Wir haben die Geschwindigkeit von Compositor 1.9.5 gemessen.",
+  );
 });
 
 it("shows the alternatives first and the original app last", async () => {
@@ -1225,5 +1256,46 @@ it.each([
     expect(html.split("<table")[0]).toContain(poster);
     const section = html.split(`id="option-${id}"`).at(1);
     expect(section?.split("</section>")[0]).toContain(poster);
+  },
+);
+
+it.each([
+  [
+    "arc",
+    "Leistung (Brave Browser): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen 49.5 und 50.3.",
+  ],
+  [
+    "solidworks",
+    "Wir haben die Geschwindigkeit von SolidCraft 0.71.0 auf einem Mac gemessen.",
+  ],
+  [
+    "lightroom",
+    "Wir haben die Geschwindigkeit von Lightroom Classic gemessen, der Desktop-App aus demselben Adobe-Abo.",
+  ],
+])(
+  "says what readers need to know about the speed grades on the German %s page",
+  async (slug, note) => {
+    const path = "/de-de/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      params: { slug, locale: "de-de" },
+      request: new Request(siteUrl + path),
+    });
+    if (!("title" in page)) throw new Error("Missing guide: " + slug);
+    const messages = await loadDocsMessages("de-DE");
+    if (!messages) throw new Error("Missing German catalog");
+    const html = decodeHtml(
+      renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="de-DE"
+          initialMessages={messages}
+        >
+          <MemoryRouter initialEntries={[path]}>
+            <StoreAlternatives page={page} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      ),
+    );
+    expect(html).toContain(note);
   },
 );

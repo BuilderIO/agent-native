@@ -146,7 +146,7 @@ export const finder: GuideData = {
           "https://github.com/gelenmedya/rustyfiles#readme",
           "https://www.mucommander.com/",
         ],
-        note: "In Finder, Connect to Server in the Go menu takes a server’s address. We didn’t connect to one. RustyFiles’ yes comes from its documentation. We didn’t try it there either. muCommander’s makers say it connects to FTP, SFTP, SMB and NFS servers.",
+        note: "In Finder, Connect to Server in the Go menu takes a server’s address, with no connection made for this guide. RustyFiles’ yes comes from its documentation, also untested here. muCommander’s makers say it connects to FTP, SFTP, SMB and NFS servers.",
       },
       {
         id: "look-inside-a-zip-without-unpacking-it",
@@ -248,14 +248,14 @@ export const finder: GuideData = {
   ],
   questions: [
     [
-      "Can I trust it with my files?",
-      "Finder has decades behind it.\n\nRustyFiles deserves more care. **Use it to look, sort and rename, and check the result after a big copy or a ZIP.** Keep a backup, as you should with any file manager. When you move something important, count the files at the other end before you delete the first copy.\n\nDownload it only from Apps & Mods (called Store in older versions), rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner.",
+      "Can I trust RustyFiles with my files?",
+      "Finder has decades behind it.\n\nRustyFiles deserves more care. **Use it to look, sort and rename, and check the result after a big copy or a ZIP.** Keep a backup, as you should with any file manager. When you move something important, count the files at the other end before you delete the first copy.",
       "RustyFiles’ source and releases",
       "https://github.com/gelenmedya/rustyfiles",
     ],
     [
       "Is RustyFiles safe?",
-      "Its source is public and it doesn’t need an account. Its Mac version is a beta, so keep a backup. Download it only from Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
+      "Its source is public and it doesn’t need an account. Download it only from Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
       "The maker’s warning about the lookalike site",
       "https://github.com/gelenmedya/rustyfiles/issues/1204",
     ],
@@ -273,7 +273,7 @@ export const finder: GuideData = {
     ],
     [
       "Can I look inside a ZIP before unpacking it?",
-      "Yes, in RustyFiles and muCommander. Double-click the ZIP and browse it like a folder, then copy out only what you need.",
+      "Yes, in RustyFiles and muCommander. Double-click the ZIP to browse it like a folder.",
       "RustyFiles’ documentation",
       "https://github.com/gelenmedya/rustyfiles#readme",
     ],
@@ -291,7 +291,7 @@ export const finder: GuideData = {
     ],
   ],
   takeaway:
-    "Which one is best depends on what you do with your files.\n\nStay with Finder if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\nAdd RustyFiles if you sort photos, deliver projects or often work between two folders. **Add it, don’t switch to it.** Keep a backup and check copies before deleting originals.\n\nAdd muCommander if you move files between folders all day or connect to servers. **Comparing two folders is built in.** We found no AirDrop or Smart Folders in muCommander, so Finder still does those jobs. It isn’t in Apps & Mods.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in Apps & Mods and we haven’t graded it.",
+    "Which one is best depends on what you do with your files.\n\nStay with Finder if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\nAdd RustyFiles if you sort photos, deliver projects or often work between two folders. **Add it, don’t switch to it.**\n\nAdd muCommander if you move files between folders all day or connect to servers. **Comparing two folders is built in.** It isn’t in Apps & Mods.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in Apps & Mods and we haven’t graded it.",
   method:
     "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.\n\nLast updated December 2026. We used Apple’s guide and support pages for Finder’s features. We also tried four things ourselves in Finder 26.3 on macOS 26.3.1. We turned on Calculate all sizes and sorted folders by size, and we opened nested folders in columns. We also gave a file a green tag. The Green tag in the sidebar showed nothing at first, and listed the file after we had copied it to the desktop. On the desktop, we previewed a file and moved it into a new folder, but we didn’t rearrange icons. On December 24, 2026, in Finder 27.3, we moved a file to the Trash and found another by its name and by a word inside it. We also typed a server’s address into Connect to Server, but didn’t connect. The comments about column view come from Mac users. RustyFiles answers come from its documentation, public source and open bug reports, and from using version 1.3.3 on a Mac. Agent-Native installs 1.3.0. We checked its code and documentation for the features in the table. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as its public code shows. The Agent-Native version, 1.3.0, has the same code. The open bug report about ZIPs and skipped files is issue 4021 on RustyFiles’ GitHub page. A grade needs at least 40 reports in total, and bug reports don’t count. Reports include older versions. Finder’s picture comes from an earlier folder copy test in Finder 26.4. The photographs in RustyFiles’ pictures are NASA’s. For muCommander we read its website and the source code for version 1.6.2. We opened version 1.6.2 on December 24, 2026, only to take its two pictures. In them we marked files and opened a ZIP, but we didn’t test its other features. Some of the dates in its file lists are made up." +
     "\n\n" +

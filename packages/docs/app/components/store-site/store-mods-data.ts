@@ -7,6 +7,7 @@ import {
   isListed,
   isReleased,
   groupForApp,
+  withdrawnMods,
 } from "./store-content";
 import { publicHost, unlistedHosts } from "./store-mod-hosts";
 
@@ -15,7 +16,14 @@ import { publicHost, unlistedHosts } from "./store-mod-hosts";
  * and after pictures, over a still of its finished result. Cards and rows start on
  * that still too, so the picture matches the clip.
  */
-export type ModClip = StoreClip & { alone?: { poster: string; alt: string } };
+export type ModClip = StoreClip & {
+  alone?: {
+    poster: string;
+    alt: string;
+    /** The recording plays faster than the app does. The page says so. */
+    spedUp?: boolean;
+  };
+};
 
 const siteClips: Record<string, ModClip> = {
   "excalidraw-code-window": {
@@ -133,23 +141,23 @@ const siteClips: Record<string, ModClip> = {
     height: 720,
   },
   "photocraft-separate-texture": {
-    src: "/store-preview/mods/photocraft-separate-texture.mp4?v=f2c38596fc",
+    src: "/store-preview/mods/photocraft-separate-texture.mp4?v=8116308ed5",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/photocraft-separate-texture-result.webp?v=02c82076af",
-      alt: "In PhotoCraft, a generated picture of an orange with water drops and leaves is split into Tone and Texture layers, then the step is undone.",
+        "/store-preview/mods/photocraft-separate-texture-result.webp?v=10969ea3b5",
+      alt: "In PhotoCraft, a generated picture of an orange with water drops is split into Tone and Texture layers. The texture shows in gray first. Then the step is undone.",
     },
   },
   "photocraft-check-fringes": {
-    src: "/store-preview/mods/photocraft-check-fringes.mp4?v=41dd111f3f",
+    src: "/store-preview/mods/photocraft-check-fringes.mp4?v=782f651f60",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/photocraft-check-fringes-result.webp?v=0588d83e6d",
-      alt: "In PhotoCraft's Select and Mask, Check fringes is ticked and blue boxes outline the light halo along the Heceta Head coastline. Then the window closes and the photo looks as before.",
+        "/store-preview/mods/photocraft-check-fringes-result.webp?v=b53b3109f8",
+      alt: "In PhotoCraft’s Select and Mask, Check fringes shows the light edge along the Heceta Head coastline on a dark background, then on a light one. Then it is turned off.",
     },
   },
   "vectorcraft-compare-gaps": {
@@ -706,11 +714,413 @@ const siteClips: Record<string, ModClip> = {
       alt: "A Harbor week note in Memos. Carry unfinished creates a new memo with its three open tasks, then the new memo is deleted.",
     },
   },
+  "wordcraft-check-acronyms": {
+    src: "/store-preview/mods/wordcraft-check-acronyms.mp4?v=796fb3cc4d",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/wordcraft-check-acronyms-result.webp?v=49c79994a1",
+      alt: "The Open Studio Handbook in WordCraft. Check acronyms opens a side panel and highlights the acronym API, which is never spelled out, then the panel closes.",
+    },
+  },
+  "effectcraft-find-gaps": {
+    src: "/store-preview/mods/effectcraft-find-gaps.mp4?v=e5c486547a",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/effectcraft-find-gaps-result.webp?v=4f977799b0",
+      alt: "A sample video in EffectCraft with only the Lower Third layer showing. Find gaps lists two empty stretches and jumps to the first one, then the panel closes.",
+    },
+  },
+  "designcraft-size-cover": {
+    src: "/store-preview/mods/designcraft-size-cover.mp4?v=4428145854",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/designcraft-size-cover-result.webp?v=2111e315a2",
+      alt: "The cover of a sample magazine in DesignCraft. Size cover opens a dialog with the full cover size and spine width, then closes without changing the layout.",
+    },
+  },
+  "designcraft-weigh-copies": {
+    src: "/store-preview/mods/designcraft-weigh-copies.mp4?v=1154541488",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/designcraft-weigh-copies-result.webp?v=6f7480824c",
+      alt: "The cover of a sample magazine in DesignCraft. Weigh copies estimates 4.826 kg for 500 two-sided copies, then the dialog closes without changing the layout.",
+    },
+  },
+  "filmcraft-copy-chapters": {
+    src: "/store-preview/mods/filmcraft-copy-chapters.mp4?v=1c735c0bec",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/filmcraft-copy-chapters-result.webp?v=d364bb7067",
+      alt: "A timeline in FilmCraft with three chapter markers. Copy chapters lists all three timestamps, ready to copy for YouTube, then the dialog closes.",
+    },
+  },
+  "hyperframes-copy-chapters": {
+    src: "/store-preview/mods/hyperframes-copy-chapters.mp4?v=c985d7be16",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/hyperframes-copy-chapters-result.webp?v=081946a8f1",
+      alt: "A made-up Harbor Route scene in HyperFrames. Copy chapters lists six scene and narration timestamps, and the button changes to Copied. Then the dialog closes.",
+    },
+  },
+  "hyperframes-linked-narration": {
+    src: "/store-preview/mods/hyperframes-linked-narration.mp4?v=f6987da573",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/hyperframes-linked-narration-result.webp?v=e12d14aa74",
+      alt: "A made-up Harbor Route scene in HyperFrames. The Narration panel changes a caption and replaces its audio clip, then brings the original back.",
+    },
+  },
+  "mailcraft-check-audience": {
+    src: "/store-preview/mods/mailcraft-check-audience.mp4?v=05e426488a",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/mailcraft-check-audience-result.webp?v=1ebea89088",
+      alt: "A reply about a release checklist in MailCraft. Two people are added, and Check audience warns that one address is outside the company. Then the draft is thrown away without being sent.",
+    },
+  },
+  "solidcraft-check-bed-fit": {
+    src: "/store-preview/mods/solidcraft-check-bed-fit.mp4?v=c3e68ec271",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/solidcraft-check-bed-fit-result.webp?v=c4a35a6940",
+      alt: "A plate with holes in SolidCraft. Check bed fit shows that the part fits the printer bed in all six positions. The clearance is changed to 25 mm, then the dialog closes.",
+    },
+  },
+  "solidcraft-compare-blanks": {
+    src: "/store-preview/mods/solidcraft-compare-blanks.mp4?v=6cc39e5e1d",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/solidcraft-compare-blanks-result.webp?v=90dc371f99",
+      alt: "A plate with holes in SolidCraft. Compare blanks compares cutting the part from a rectangular block or a round bar, with the share of material used. Then the dialog closes.",
+    },
+  },
+  "pdfcraft-split-spreads": {
+    src: "/store-preview/mods/pdfcraft-split-spreads.mp4?v=24ebd3a7f0",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pdfcraft-split-spreads-result.webp?v=c996dfae97",
+      alt: "A made-up PDF with two spreads in PdfCraft. Split spreads shows where each one will be cut into a blue left page and a green right page, then the dialog closes without changing the file.",
+    },
+  },
+  "mermaid-number-edges": {
+    src: "/store-preview/mods/mermaid-number-edges.mp4?v=3e25a76d50",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/mermaid-number-edges-result.webp?v=4c5530b50e",
+      alt: "A made-up online shop flowchart in Mermaid Live Editor. Number edges puts a number on every arrow, and clicking one highlights its line in the code. Then the numbers are cleared.",
+    },
+  },
+  "mermaid-rename-node": {
+    src: "/store-preview/mods/mermaid-rename-node.mp4?v=edcedc9bb6",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/mermaid-rename-node-result.webp?v=91cf302fcc",
+      alt: "A made-up online shop flowchart in Mermaid Live Editor. Preview rename shows all five places where pay would become payment and leaves the labels alone. Then it closes without renaming anything.",
+    },
+  },
+  "stackedit-check-anchors": {
+    src: "/store-preview/mods/stackedit-check-anchors.mp4?v=52c0c5a134",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/stackedit-check-anchors-result.webp?v=b24f5c7e24",
+      alt: "A made-up Harbor Guide note in StackEdit, with the text next to its preview. Check anchors lists three links to headings that don’t exist, then the dialog closes.",
+    },
+  },
+  "stackedit-paste-table": {
+    src: "/store-preview/mods/stackedit-paste-table.mp4?v=876421ff94",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/stackedit-paste-table-result.webp?v=97392257a6",
+      alt: "A made-up Harbor fares note in StackEdit, with the text next to its preview. Pasted spreadsheet cells become a table, then undo removes it.",
+    },
+  },
+  "pdfcraft-interleave-scans": {
+    src: "/store-preview/mods/pdfcraft-interleave-scans.mp4?v=579cd536cd",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pdfcraft-interleave-scans-result.webp?v=3041ef5b38",
+      alt: "A made-up Harbor PDF in PdfCraft. Interleave scans previews how three front pages and three reversed back pages will alternate into a six-page file, creates the combined file, and closes it without saving.",
+    },
+  },
+  "opendesign-check-tap-targets": {
+    src: "/store-preview/mods/opendesign-check-tap-targets.mp4?v=9df47d973f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/opendesign-check-tap-targets-result.webp?v=218f9c643c",
+      alt: "A made-up Harbor Ferries page in OpenDesign. Check tap targets lists five controls smaller than 44 by 44 pixels and draws a guide box around Print timetable, then closes.",
+    },
+  },
+  "openslide-print-handouts": {
+    src: "/store-preview/mods/openslide-print-handouts.mp4?v=bf3764741d",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openslide-print-handouts-result.webp?v=333041ad65",
+      alt: "A sample slide deck in OpenSlide. Print handouts formats the slides into handout pages with thumbnails and ruled note lines, then returns to the editor.",
+    },
+  },
+  "excalidraw-slides": {
+    src: "/store-preview/mods/excalidraw-slides.mp4?v=7d046effa4",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/excalidraw-slides-result.webp?v=8ce5c7fe5c",
+      alt: "Three made-up Harbor frames on an Excalidraw board. Presentation mode steps full-screen from Harbor Plan to Ferry Routes to Saturday Schedule, then returns to the full board.",
+    },
+  },
+  "code-server-route-comments": {
+    src: "/store-preview/mods/code-server-route-comments.mp4?v=6fed0ef9f8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/code-server-route-comments-result.webp?v=6b73dd4b97",
+      alt: "A made-up TypeScript file in code-server with a comment addressed to Claude. Choosing Review with Claude opens a side-by-side diff proposing padded hours and minutes, then closes without applying it.",
+    },
+  },
+  "jsoncrack-create-patch": {
+    src: "/store-preview/mods/jsoncrack-create-patch.mp4?v=ff494cd0ce",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/jsoncrack-create-patch-result.webp?v=e6aa4b59bf",
+      alt: "Made-up Harbor sailings JSON next to its node graph in JSON Crack. Create patch compares a pasted target JSON and generates a two-step JSON Patch to copy, then closes.",
+    },
+  },
+  "jsoncrack-find-outliers": {
+    src: "/store-preview/mods/jsoncrack-find-outliers.mp4?v=7ff7a3c1f5",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/jsoncrack-find-outliers-result.webp?v=b1689c04f9",
+      alt: "Six made-up Harbor sailings next to their node graph in JSON Crack. Find outliers highlights a sailing that is missing the minutes field in a bar at the top right, then clears.",
+    },
+  },
+  "gridcraft-compare-sheets": {
+    src: "/store-preview/mods/gridcraft-compare-sheets.mp4?v=ffac59e156",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/gridcraft-compare-sheets-result.webp?v=a0799ea874",
+      alt: "A made-up two-sheet table in GridCraft. Compare sheets highlights the two cells that differ from Sheet2 and shows a summary bar at the top, then clears the highlights.",
+    },
+  },
+  "materialcraft-find-dead-ends": {
+    src: "/store-preview/mods/materialcraft-find-dead-ends.mp4?v=be74a5805e",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/materialcraft-find-dead-ends-result.webp?v=707ae91079",
+      alt: "A sample node graph and shaded cube preview in MaterialCraft. Find dead ends opens a panel in the top right confirming every branch reaches an output, then closes.",
+    },
+  },
+  "opendaw-select-alternates": {
+    src: "/store-preview/mods/opendaw-select-alternates.mp4?v=d7e767cfc4",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/opendaw-select-alternates-result.webp?v=6559ae851d",
+      alt: "A made-up eight-note hi-hat pattern in openDAW Studio. Select alternates highlights every second note, flips the selection to the other notes, then clears it.",
+    },
+  },
+  "drawdb-copy-join": {
+    src: "/store-preview/mods/drawdb-copy-join.mp4?v=47e04fbdd5",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/drawdb-copy-join-result.webp?v=c9c54714c1",
+      alt: "A made-up five-table Harbor ferry schema in drawDB. Copy join picks bookings and harbors, shows the three-table SQL join to copy, and closes back to the diagram.",
+    },
+  },
+  "pdfcraft-compare-ocr": {
+    src: "/store-preview/mods/pdfcraft-compare-ocr.mp4?v=b3a3ce109f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pdfcraft-compare-ocr-result.webp?v=8424183b2c",
+      alt: "OCR Verify open on a two-page scan with Compare embedded text turned on. Running OCR lists two word differences, applies one replacement, and undoes it back to the start.",
+    },
+  },
+  "figcraft-compare-gaps": {
+    src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=5a3c17b8d2",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-compare-gaps-result.webp?v=e57f1b5c16",
+      alt: "Four squares in a row on a FigCraft canvas. Selecting them and opening Compare gaps labels the two 24 pixel gaps and highlights the wider 40 pixel gap in red, then clears the selection.",
+    },
+  },
+  "figcraft-export-presets": {
+    src: "/store-preview/mods/figcraft-export-presets.mp4?v=d4e479d17f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-export-presets-result.webp?v=bfb0267cc4",
+      alt: "A selected rectangle in FigCraft. Opening Export presets checks PNG 1x and SVG in the preset menu, updates the Export summary, then removes the export row.",
+    },
+  },
+  "figcraft-merge-shades": {
+    src: "/store-preview/mods/figcraft-merge-shades.mp4?v=119a3b5d21",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-merge-shades-result.webp?v=569b6c4d4d",
+      alt: "Three blue rectangles selected in FigCraft. Edit, Merge shades groups two similar blues in a dialog, merges them to one shade, and undoes the change back to the original colors.",
+    },
+  },
+  "figcraft-swatch-pinning": {
+    src: "/store-preview/mods/figcraft-swatch-pinning.mp4?v=2a8e75fcb8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-swatch-pinning-result.webp?v=1fa09a0af6",
+      alt: "The fill color picker open for a rectangle in FigCraft. Right-clicking the swatch pins it with a blue outline, then right-clicking again unpins it back to the start.",
+    },
+  },
+  "gridcraft-unpivot-columns": {
+    src: "/store-preview/mods/gridcraft-unpivot-columns.mp4?v=a2004dc7b8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/gridcraft-unpivot-columns-result.webp?v=206fb6f27c",
+      alt: "A two-row monthly table on Sheet1 in GridCraft. Data, Unpivot Columns creates a six-row unpivoted table on a new sheet, then Undo removes the new sheet back to the start.",
+    },
+  },
+  "drawdb-find-unindexed-keys": {
+    src: "/store-preview/mods/drawdb-find-unindexed-keys.mp4?v=5d269652fd",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/drawdb-find-unindexed-keys-result.webp?v=9415b3ba12",
+      alt: "A five-table ferry schema in drawDB. Find unindexed keys opens a report listing the two foreign keys missing indexes, then closes back to the diagram.",
+    },
+  },
+  "opendesign-comments": {
+    src: "/store-preview/mods/opendesign-comments.mp4?v=68349c0c53",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/opendesign-comments-result.webp?v=f4d1a9c5d9",
+      alt: "In an OpenDesign preview of Harbor Ferries, a click on the booking button in comment mode opens a feedback card. A note is typed, posted and then deleted. The comment count returns to zero.",
+    },
+  },
+  "univer-match-names": {
+    src: "/store-preview/mods/univer-match-names.mp4?v=1ea7c35ad4",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/univer-match-names-result.webp?v=f784754790",
+      alt: "A guest list on Sheet1 in Univer Sheets. Right-clicking and choosing Match names opens the Match names sidebar and creates a Matched Names sheet showing matched, tie, and unmatched rows, then Undo removes the new sheet.",
+    },
+  },
+  "super-productivity-quick-capture": {
+    src: "/store-preview/mods/super-productivity-quick-capture.mp4?v=be4c0126d1",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/super-productivity-quick-capture-result.webp?v=1f1fdf57db",
+      alt: "Three made-up tasks on Today in Super Productivity. Quick capture parses a typed task with a project, time, and duration, shows a Task added toast with Undo, then Undo removes it back to the start.",
+    },
+  },
+  "super-productivity-freshstart": {
+    src: "/store-preview/mods/super-productivity-freshstart.mp4?v=edefa775f9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/super-productivity-freshstart-result.webp?v=13651e7241",
+      alt: "Two made-up overdue tasks in Super Productivity. Selecting both and choosing Reschedule moves them to today with a confirmation bar and Undo button, then Undo restores them to the previous day.",
+    },
+  },
+  "zed-compare-syntax": {
+    src: "/store-preview/mods/zed-compare-syntax.mp4?v=a11dbacf73",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/zed-compare-syntax-result.webp?v=559a6a32e3",
+      alt: "A made-up ferry file in Zed. Compare syntax opens a panel below the code. It says one expression changed, from “North” to “South”. Then the panel closes.",
+    },
+  },
+  "syncthing-sync-help": {
+    src: "/store-preview/mods/syncthing-sync-help.mp4?v=30a1f82e2b",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/syncthing-sync-help-result.webp?v=b9f0dc4c36",
+      alt: "Syncthing with a made-up Harbor Schedules folder. Copy a sync report in the Help menu opens a short report without folder names, paths or device IDs. Copy changes to Copied, then Close returns to the start.",
+    },
+  },
+  "photocraft-smooth-brush": {
+    src: "/store-preview/mods/photocraft-smooth-brush.mp4?v=0c3e56b7bf",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/photocraft-smooth-brush-result.webp?v=d8e1e33a46",
+      alt: "Drawing four loops in PhotoCraft with the Smooth brush mod; the line stays round.",
+      spedUp: true,
+    },
+  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
   const clips: Record<string, StoreClip> = videos;
   return siteClips[mod.id] ?? clips[mod.id];
+}
+
+/** Cards and rows hold back the clip of a mod people can’t install. */
+export function modCardVideo(mod: Mod) {
+  return withdrawnMods.has(mod.id) ? undefined : modVideo(mod);
 }
 
 export const mods = [
@@ -1650,7 +2060,8 @@ export function modPoster(mod: Mod) {
 /** Cards and rows show an 800 pixel copy of that still. Export it again with the still. */
 export function modCardPoster(mod: Mod) {
   return (
-    modVideo(mod)?.alone?.poster.replace(".webp", "-800.webp") ?? modImage(mod)
+    modCardVideo(mod)?.alone?.poster.replace(".webp", "-800.webp") ??
+    modImage(mod)
   );
 }
 

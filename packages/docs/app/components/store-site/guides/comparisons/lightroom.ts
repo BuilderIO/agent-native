@@ -1,8 +1,10 @@
+import { lightroomTrial } from "../lightroom-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroom: GuideData = {
   slug: "lightroom",
+  trial: lightroomTrial,
   grid: {
     apps: ["Adobe Lightroom", "LightCraft", "darktable"],
     rows: [
@@ -31,11 +33,11 @@ export const lightroom: GuideData = {
       {
         id: "light-and-color",
         name: "Adjust light and color",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "verified", "verified"],
         note: "In Lightroom and LightCraft, you can change exposure, contrast, highlights, shadows and saturation for the whole photo. We set exposure, highlights, shadows and vibrance in both of their Mac apps. In LightCraft’s web edition, version 0.23.0, we raised the exposure of nine RAW photos, one at a time. In darktable, exposure, contrast and saturation sit in separate modules.",
         sources: [
           "https://www.agent-native.com/store-preview/guides/lightroom/edit-lightroom.webp",
-          "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md?plain=1#L187",
+          "https://github.com/storytold/lightcraft/blob/v0.23.0/docs/parity-checklist.md?plain=1#L188-L204",
           "https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/filmic-rgb/",
         ],
         tested: [0, 1],
@@ -43,11 +45,11 @@ export const lightroom: GuideData = {
       {
         id: "white-balance",
         name: "Fix white balance",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "verified", "verified"],
         note: "In Lightroom and LightCraft, you can change the temperature and tint, or pick a neutral point with the eyedropper. The Temp slider was tried in the 0.22.0 web edition, not 0.23.0. darktable has sliders for both, plus presets.",
         sources: [
           "https://www.agent-native.com/store-preview/guides/lightroom/edit-lightroom.webp",
-          "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md?plain=1#L200",
+          "https://github.com/storytold/lightcraft/blob/v0.23.0/docs/parity-checklist.md?plain=1#L199-L202",
           "https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/white-balance/",
         ],
       },
@@ -201,7 +203,7 @@ export const lightroom: GuideData = {
         id: "merge-photos",
         name: "Merge photos into an HDR or panorama",
         values: ["verified", "partial", "partial"],
-        note: "LightCraft does both. Its one-switch noise cleanup won't run on the merged photo, so clean up grain with the ordinary sliders. darktable can merge bracketed RAW photos into one HDR photo. For panoramas, you need a separate app.",
+        note: "LightCraft does both, but its makers list gaps in HDR merging. Its one-switch noise cleanup won't run on the merged photo, so clean up grain with the ordinary sliders. If your JPEGs don't record their exposure times, it merges them without undoing the brightness changes your camera made. darktable can merge bracketed RAW photos into one HDR photo. For panoramas, you need a separate app.",
         sources: [
           "https://helpx.adobe.com/lightroom-cc/using/hdr-panorama.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L364",

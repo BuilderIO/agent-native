@@ -270,10 +270,10 @@ it("keeps Zen and Zed in large tiles and branded apps in rows after hydration", 
     </ShellSettledProvider>,
   );
   const checkTiles = () => {
+    // oracle-change: a tile with a clip has the link in its title, not around it.
     for (const id of ["zen", "zed"]) {
-      expect(
-        container.querySelector(`a[href$="/store/${id}/"] h3`),
-      ).toBeTruthy();
+      const link = `a[href$="/store/${id}/"]`;
+      expect(container.querySelector(`${link} h3, h3 ${link}`)).toBeTruthy();
     }
     for (const id of ["storybook", ...Object.keys(firstPartyNames)]) {
       const row = container.querySelector(`a[href$="/store/${id}/"]`);
@@ -371,6 +371,17 @@ it.each(["design", "clips"])(
     );
   },
 );
+
+it("shows the clip of an app that has no listing picture", () => {
+  const listing = apps.find((app) => app.id === "opencut");
+  if (!listing) throw new Error("Missing listing");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={listing} />
+    </MemoryRouter>,
+  );
+  expect(container.innerHTML).toContain("/store-preview/apps/opencut-clip.");
+});
 
 it("says which apps are built with Agent-Native", () => {
   const labels = new Map<string, string>();

@@ -8,7 +8,7 @@ import {
 import type { ReactNode } from "react";
 import { afterEach, assert, expect, it, vi } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import {
   benchmarkRows,
   guideScores,
@@ -28,6 +28,7 @@ import { gradePanels, PreviewGrades } from "./store-grade-preview";
 import type { GradeReasons } from "./store-grade-reasons";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import { featureReportMarkdown } from "./store-photo-report-data";
+import { Price, priceText } from "./store-price";
 import {
   appValues,
   comparesFiles,
@@ -143,6 +144,33 @@ it("wraps a price between words and after hyphens, but never inside an amount", 
     "commercial",
     "use",
   ]);
+});
+
+it("shows every price in the reader’s language, with its amount from left to right", async () => {
+  const arabic = await loadDocsMessages("ar-SA");
+  const labels = Object.values(prices).flatMap((price) =>
+    price ? [price.label] : [],
+  );
+  expect(labels.filter((label) => !priceText(label).key)).toEqual([]);
+  const shown = (initialLocale: "ar-SA" | "en-US", label: string) => {
+    const view = testingRender(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={initialLocale}
+        {...(initialLocale === "ar-SA" && { initialMessages: arabic })}
+      >
+        <Price label={label} />
+      </AgentNativeI18nProvider>,
+    );
+    const amounts = [...view.container.querySelectorAll('[dir="ltr"]')];
+    return [view.container.textContent, ...amounts.map((a) => a.textContent)];
+  };
+  expect(shown("ar-SA", "$2,820/yr")).toEqual(["$2,820 سنويًا", "$2,820"]);
+  expect(shown("ar-SA", "Free")).toEqual(["مجاني"]);
+  for (const label of new Set(labels)) {
+    expect(shown("en-US", label)[0]).toBe(label);
+    expect(shown("ar-SA", label)[0]).not.toMatch(/Free|once|\/mo|\/yr/);
+  }
 });
 
 it("colors every price by one rule, and customization beside it", () => {
@@ -1667,4 +1695,38 @@ it("says Unverified, without a grade or a link, when we have no Customization an
     expect(last("Cap")?.textContent).not.toBe(label);
     view.unmount();
   }
+});
+
+it("says in the open why AutoCAD’s and CADCraft’s Overall leaves speed out", async () => {
+  const guide = alternatives.find(({ slug }) => slug === "autocad");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  const products = [
+    originalValues(originalScores),
+    ...rows.map((entry) => appValues(guideScore(entry))),
+  ].map((product) => {
+    const name = product.name ?? "";
+    const cells = product.cells.map((cell) => ({ ...cell, href: "scoring" }));
+    return { ...product, name, listed: name, icon: null, cells };
+  });
+  const coverage = gradeCoverage(products);
+  const [note] = coverage.overallNotes;
+  assert.isDefined(note);
+  expect(coverage.overallNotes).toHaveLength(1);
+  expect(gradeNotesMarkdown(coverage).startsWith(note.english)).toBe(true);
+  const view = render(<GradeTable products={products} />);
+  expect(view.getByText(note.english).closest("details")).toBeNull();
+  cleanup();
+  const french = render(<GradeTable products={products} />, "fr-FR");
+  expect(
+    await french.findByText(/^Pour le moment, Performance ne compte pas/),
+  ).toBeDefined();
+  cleanup();
+  const graded = products.map((product) => ({
+    ...product,
+    cells: product.cells.map((cell) => ({ ...cell, value: 80 })),
+  }));
+  expect(
+    render(<GradeTable products={graded} />).queryByText(note.english),
+  ).toBeNull();
 });

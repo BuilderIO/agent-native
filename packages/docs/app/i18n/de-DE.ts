@@ -966,6 +966,8 @@ const deDE = {
         "Docke die Werkzeuge oben an, mit den Ebenen links und den Designoptionen rechts.",
       "photocraft-history-wipe":
         "Ziehe die Trennlinie, um die Arbeitsfläche mit einem angehefteten Stand im Verlauf zu vergleichen.",
+      "photocraft-clean-cutout":
+        "Stelle ein Motiv mit deinem Mac frei. Füllt Fell das Bild und erkennt dein Mac kein Motiv, nutzt PhotoCraft seine normale Funktion zum Freistellen.",
       "pdfcraft-compare-ocr":
         "Vergleiche den Text eines gescannten PDFs mit einer neuen Texterkennung und übernimm nur die Korrekturen, die du auswählst.",
       "hyperframes-linked-narration":
@@ -1235,6 +1237,8 @@ const deDE = {
         "{{app}} ist eine Open-Source-Alternative zu {{product}}. Lade die App kostenlos herunter und passe sie mit Agent-Native an.",
       appInfo:
         "Lade {{app}} kostenlos herunter und passe die App mit Agent-Native an.",
+      unavailable: "„{{name}}“ kann derzeit nicht installiert werden.",
+      spedUp: "Aufnahme beschleunigt.",
       get: "In Agent-Native holen",
       selectMod: "Wähle im Eintrag für {{app}} unter Mods „{{name}}“.",
       before: "Vorher",
@@ -1523,9 +1527,9 @@ const deDE = {
     barMixed: "gemischt",
     barNegative: "negativ",
     countedOne:
-      "Bisher ein Nutzerbericht. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+      "Ein Nutzerbericht. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
     countedMany:
-      "Bisher {{count}} Nutzerberichte aus erster Hand. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+      "{{count}} Nutzerberichte aus erster Hand. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
     reportsCount: "{{total}} Nutzerberichte",
     reportsCountOne: "{{total}} Nutzerbericht",
     noReports: "In dieser Stichprobe wurden keine Nutzerberichte gezählt.",
@@ -4458,8 +4462,24 @@ const deDE = {
     sourceLink: "kostenlos und Open Source",
   },
   speed: {
+    imageShrinkersTimed:
+      "Wir haben Squoosh und MAZANOKE mit einem 51-Megapixel-Foto gemessen, und die PNG-Aufgabe entscheidet über beide Geschwindigkeitsnoten. Squoosh brauchte etwa 2 Sekunden und MAZANOKE etwa 1 Minute und 45 Sekunden, aber Squoosh behält jeden Bildpunkt, während MAZANOKE die Farben reduziert. Ohne diese Aufgabe bekäme Squoosh ein C und MAZANOKE ein A, und „Gesamt“ für MAZANOKE wäre ein C statt ein D. Gemessen haben wir squoosh.app, nicht die leicht angepasste Kopie, die unser „Holen“-Button installiert. TinyPNG war nicht Teil dieses Tests.",
+    pictureAppsTimed:
+      "Unsere Bewertungen für die Geschwindigkeit von InvokeAI und ComfyUI vergleichen nur diese beiden Apps, mit demselben Modell auf demselben Mac. Jedes Bild dauerte in beiden trotzdem mindestens eine Minute. Gemessen haben wir ComfyUI aus dem öffentlichen Code des Herstellers vom 16. Dezember 2026, nicht die angepasste Kopie, die unser „Holen“-Button installiert. Midjourney war nicht Teil dieses Tests.",
     separateTests:
       "{{shared}} kommt in zwei Vergleichen vor. Die Bewertung stammt aus dem Test mit {{other}}. Die Bewertung von {{extra}} stammt aus einem separaten Test gegen {{shared}}.",
+    timedVersion:
+      "Wir haben die Geschwindigkeit von {{app}} {{timed}} gemessen. Version {{checked}}, die für die meisten Prüfungen auf dieser Seite verwendet wurde, haben wir nicht gemessen.",
+    timedMacDocs:
+      "Wir haben die Geschwindigkeit von {{app}} {{timed}} auf einem Mac gemessen. Die meisten übrigen Prüfungen auf dieser Seite stammen aus der Dokumentation zu Version {{checked}}.",
+    lightroomClassicTimed:
+      "Wir haben die Geschwindigkeit von Lightroom Classic gemessen, der Desktop-App aus demselben Adobe-Abo. Die neuere Lightroom-App haben wir nicht gemessen, weil sie die eigene Bibliothek des angemeldeten Kontos öffnet. Die Bewertung für die Geschwindigkeit von Lightroom Classic zählt zur Gesamtwertung von Lightroom.",
+    lightroomClassicGrade:
+      "darktable hat ein C erhalten, Lightroom Classic und RawTherapee ein D. Beim Aufhellen der Fotos war darktable am schnellsten, beim Exportieren Lightroom Classic. Lightroom Classic brauchte viel länger als die anderen, um einen neuen Ordner anzuzeigen, und RawTherapee brauchte viel länger, um die Fotos aufzuhellen und zu exportieren.",
+    designAppsTimed:
+      "Unsere Bewertungen für die Geschwindigkeit von FigCraft und OpenPencil vergleichen nur diese beiden Apps, mit einem großen Design aus 9.704 Ebenen. Bei einer kleinen Datei kann der Unterschied viel geringer wirken. FigCraft lief im Browser von einer Kopie auf einem gemieteten Mac, deshalb enthalten die Zeiten nicht das Laden der Web-App. Figma und Agent-Native Design waren nicht Teil dieses Tests.",
+    databaseAppsTimed:
+      "Unsere Bewertungen für die Geschwindigkeit von drawDB und ChartDB vergleichen nur diese beiden Apps, mit einer erfundenen Datenbank aus 2.000 Tabellen. Beide liefen im Browser von Kopien auf einem gemieteten Mac. dbdiagram.io war nicht Teil dieses Tests.",
   },
   grades: {
     app: "App",
@@ -4478,7 +4498,11 @@ const deDE = {
     reference: "Referenz-App",
     referenceNote:
       "Referenz-App (—): Diese App gibt das Dateiformat vor. Ihre 100 Punkte bei Kompatibilität zählen in „Gesamt“ mit. Sie sind aber kein Testergebnis und zählen nicht zum getesteten Anteil in Prozent.",
+    recheckAutoCAD:
+      "„Leistung“ zählt bei AutoCAD und CADCraft derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb ist die Bewertung von AutoCAD gestiegen und die von CADCraft gesunken.",
     borderline: "Grenzfall",
+    borderlineNote:
+      "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",
     roundOmitted: "mit einer ausgelassenen Runde",
     rangeTo: "bis",
   },
@@ -4520,6 +4544,16 @@ const deDE = {
   },
   prices: {
     heading: "Was kostet es?",
+    free: "Kostenlos",
+    freeTier: "Gratis-Tarif",
+    freeNonCommercial: "Kostenlos für nicht kommerzielle Nutzung",
+    freeAppHosted: "Kostenlose App, 10 GB Hosting gratis",
+    freeServerExtra: "Kostenlose Software, Server extra",
+    includedWithMac: "Beim Mac dabei",
+    unavailable: "Nicht erhältlich",
+    perMonth: "{{price}} pro Monat",
+    perYear: "{{price}} pro Jahr",
+    once: "{{price}} einmalig",
   },
   features: {
     showAllFeatures: "Alle {{count}} Funktionen anzeigen",

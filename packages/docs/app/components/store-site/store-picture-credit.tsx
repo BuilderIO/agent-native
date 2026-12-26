@@ -3,9 +3,9 @@ import { Fragment } from "react";
 
 import { pictureCredit, picturePrefix } from "./guides/picture-credits";
 
-/** The one look for the credit of a picture or clip. The color comes from around it. */
+/** The one look for the credit of a picture or clip: small and quiet, but still readable. */
 export const creditText =
-  "text-xs leading-normal font-normal [&_a]:underline! [&_a]:decoration-current/40! [&_a]:underline-offset-2 [&_a]:hover:decoration-current!";
+  "text-[11px] leading-normal font-normal text-[var(--b-text-tertiary)] [&_a]:underline! [&_a]:decoration-current/60! [&_a]:underline-offset-2 [&_a]:hover:decoration-current!";
 
 /** A clip's credit is filed under its MP4 without the `?v=` version. */
 export function ClipCredit({
@@ -18,7 +18,7 @@ export function ClipCredit({
   const file = src.split("?")[0] ?? src;
   if (!pictureCredit(file)) return null;
   return (
-    <p className={`m-0 text-[var(--b-text-secondary)] ${className}`}>
+    <p className={`m-0 ${creditText} ${className}`}>
       <PictureCredit src={file} />
     </p>
   );

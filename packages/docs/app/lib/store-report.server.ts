@@ -363,16 +363,17 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
       : [];
   const speed = (index: number) => {
     const name = grid.apps[index] ?? "";
+    const timed = trial?.timedAs?.[name] ?? name;
     const shared = sharedSpeed(guide.slug, name);
     const from = shared && sourceSpeed(shared.source, name);
-    const result = shared ? from?.result : speeds[participants.indexOf(name)];
+    const result = shared ? from?.result : speeds[participants.indexOf(timed)];
     const note =
       result &&
       (shared?.note
         ? [shared.note, from?.note].filter(Boolean).join(" ")
         : index === original && review && !participants.includes(review.name)
-          ? (trial?.untimedReviewNote ?? trial?.gradeNotes?.[name])
-          : trial?.gradeNotes?.[name]);
+          ? (trial?.untimedReviewNote ?? trial?.gradeNotes?.[timed])
+          : trial?.gradeNotes?.[timed]);
     return {
       ...(result &&
         shared?.note && {

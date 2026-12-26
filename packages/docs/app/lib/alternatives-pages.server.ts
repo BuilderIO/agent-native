@@ -514,6 +514,15 @@ export function buildAlternativesPages(
                     : null;
                   return found ? [found.sentence, ""] : [];
                 })(),
+                ...(fieldwork?.trial?.timedVersions ?? []).flatMap(
+                  ({ app, timed, checked, others }) =>
+                    others
+                      ? []
+                      : [
+                          `We timed ${app} ${timed}. We haven’t timed ${checked}, the version used for most checks on this page.`,
+                          "",
+                        ],
+                ),
                 "",
                 link(
                   benchmarkMethodology.title,

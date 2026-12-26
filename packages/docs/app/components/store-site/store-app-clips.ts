@@ -1,15 +1,28 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
   actualBudgetRegister,
+  cadcraftMenu,
+  marimoGarden,
+  materialcraftAtomic,
+  mermaidTickets,
+  pixeloramaHeart,
+  storybookThemes,
+  audacityPlay,
+  braveScroll,
   codeServerEdit,
+  designcraftMagazine,
   effectcraftIntro,
   excalidrawPlan,
   ghosttySplit,
   markmapTree,
   memosExplore,
   musescorePlay,
+  notecraftDrag,
+  opencutTimeline,
+  opendawPlay,
   openpencilCard,
   openslideDeck,
+  plannotatorComment,
   graphvizEdit,
   gridcraftEdit,
   hyperframesFilm,
@@ -19,7 +32,10 @@ import {
   squooshColors,
   superProductivityTasks,
   syncthingFolder,
+  t3Compose,
   wordcraftReport,
+  zedEdit,
+  zenScroll,
 } from "./guides/clips";
 import type { AppGuide, GuideWindow } from "./guides/types";
 import type { App } from "./store-content";
@@ -33,6 +49,8 @@ export type AppClip = StoreClip & { poster: string; alt: string };
 
 const clips: Record<string, AppClip> = {
   "actual-budget": actualBudgetRegister,
+  audacity: audacityPlay,
+  brave: braveScroll,
   "code-server": codeServerEdit,
   compositor: {
     src: "/store-preview/apps/compositor-clip.mp4?v=13c3516f56",
@@ -48,6 +66,7 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "A travel slideshow in DeckCraft. The Point Montara slide is dragged from second to third place in the slide list, then back to second.",
   },
+  designcraft: designcraftMagazine,
   drawdb: {
     src: "/store-preview/apps/drawdb-clip.mp4?v=2c70572cf3",
     poster: "/store-preview/apps/drawdb-clip.webp?v=31a1274f72",
@@ -61,8 +80,12 @@ const clips: Record<string, AppClip> = {
   markmap: markmapTree,
   memos: memosExplore,
   musescore: musescorePlay,
+  notecraft: notecraftDrag,
+  opencut: opencutTimeline,
+  opendaw: opendawPlay,
   openpencil: openpencilCard,
   openslide: openslideDeck,
+  plannotator: plannotatorComment,
   figcraft: {
     src: "/store-preview/apps/figcraft-clip.mp4?v=f3ff9a90af",
     poster: "/store-preview/apps/figcraft-clip.webp?v=99ffbff398",
@@ -88,8 +111,8 @@ const clips: Record<string, AppClip> = {
     alt: "A dark photo of the Matterhorn in LightCraft gets brighter as the Exposure slider moves right, then returns to the start.",
   },
   pdfcraft: {
-    src: "/store-preview/apps/pdfcraft-clip.mp4?v=61d74030f2",
-    poster: "/store-preview/apps/pdfcraft-clip.webp?v=c4eaa7cd6e",
+    src: "/store-preview/apps/pdfcraft-clip.mp4?v=c9960d6350",
+    poster: "/store-preview/apps/pdfcraft-clip.webp?v=ad9d000c7b",
     width: 1280,
     height: 800,
     alt: "PdfCraft's Organize pages view with six photo pages. The Point Montara page is dragged from second to third place, then back to second.",
@@ -156,7 +179,16 @@ const clips: Record<string, AppClip> = {
     alt: "Univer Sheets with comma-separated guest lists in one column. Six of the seven lists are selected, and Split rows puts each of those guests on their own row in a new sheet. Then Sheet1 comes back.",
   },
   syncthing: syncthingFolder,
+  t3: t3Compose,
   wordcraft: wordcraftReport,
+  zed: zedEdit,
+  zen: zenScroll,
+  materialcraft: materialcraftAtomic,
+  mermaid: mermaidTickets,
+  storybook: storybookThemes,
+  marimo: marimoGarden,
+  pixelorama: pixeloramaHeart,
+  cadcraft: cadcraftMenu,
 };
 
 export function appClip(app: Pick<App, "id">): AppClip | undefined {

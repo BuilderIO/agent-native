@@ -966,6 +966,8 @@ const esES = {
         "Fija las herramientas arriba, con las capas a la izquierda y el diseño a la derecha.",
       "photocraft-history-wipe":
         "Arrastra el separador para comparar el lienzo con una versión fijada en el historial.",
+      "photocraft-clean-cutout":
+        "Recorta un sujeto con tu Mac. Si el pelaje llena la foto y tu Mac no detecta ningún sujeto, PhotoCraft usa su recorte habitual.",
       "pdfcraft-compare-ocr":
         "Compara el texto de un PDF escaneado con una nueva pasada de OCR y aplica solo las correcciones que elijas.",
       "hyperframes-linked-narration":
@@ -1233,6 +1235,8 @@ const esES = {
       alternativeInfo:
         "{{app}} es una alternativa de código abierto a {{product}}. Descárgala gratis y personalízala con Agent-Native.",
       appInfo: "Descarga {{app}} gratis y personalízala con Agent-Native.",
+      unavailable: "{{name}} no está disponible para instalar en este momento.",
+      spedUp: "Grabación acelerada.",
       get: "Obtener en Agent-Native",
       selectMod: "En la ficha de {{app}}, elige «{{name}}» en Mods.",
       before: "Antes",
@@ -1523,9 +1527,9 @@ const esES = {
     barMixed: "mixtos",
     barNegative: "negativos",
     countedOne:
-      "Una publicación hasta ahora. Una nota necesita {{reportsNeeded}} publicaciones.",
+      "La publicación de una persona. Una nota necesita {{reportsNeeded}} publicaciones.",
     countedMany:
-      "{{count}} publicaciones de primera mano hasta ahora. Una nota necesita {{reportsNeeded}} publicaciones.",
+      "{{count}} publicaciones de primera mano. Una nota necesita {{reportsNeeded}} publicaciones.",
     reportsCount: "{{total}} publicaciones",
     reportsCountOne: "{{total}} publicación",
     noReports: "No se contó ninguna publicación en esta muestra.",
@@ -4452,8 +4456,24 @@ const esES = {
     sourceLink: "gratuito y de código abierto",
   },
   speed: {
+    imageShrinkersTimed:
+      "Medimos Squoosh y MAZANOKE con una foto de 51 megapíxeles, y la tarea de PNG decide las dos notas de velocidad. Squoosh tardó unos 2 segundos y MAZANOKE alrededor de 1 minuto y 45 segundos, pero Squoosh conserva cada píxel, mientras que MAZANOKE reduce los colores. Sin esa tarea, Squoosh tendría una C y MAZANOKE una A, y la nota en General de MAZANOKE sería una C en vez de una D. Medimos squoosh.app, no la copia ligeramente modificada que instala nuestro botón Obtener. TinyPNG no formó parte de esa prueba.",
+    pictureAppsTimed:
+      "Nuestras notas de velocidad de InvokeAI y ComfyUI comparan solo esas dos aplicaciones, con el mismo modelo en el mismo Mac. Aun así, cada imagen tardó al menos un minuto en ambas. Medimos ComfyUI con el código público de su propio creador del 16 de diciembre de 2026, no la copia modificada que instala nuestro botón Obtener. Midjourney no formó parte de esa prueba.",
     separateTests:
       "{{shared}} aparece en dos comparaciones. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
+    timedVersion:
+      "Medimos la velocidad de {{app}} {{timed}}. No hemos medido la versión {{checked}}, usada en la mayoría de las comprobaciones de esta página.",
+    timedMacDocs:
+      "Medimos la velocidad de {{app}} {{timed}} en un Mac. La mayoría de las demás comprobaciones de esta página proceden de su documentación de la versión {{checked}}.",
+    lightroomClassicTimed:
+      "Medimos la velocidad de Lightroom Classic, la aplicación de escritorio incluida en el mismo plan de Adobe. No medimos la aplicación Lightroom más reciente, porque abre la biblioteca de la cuenta con la que se ha iniciado sesión. La nota de velocidad de Lightroom Classic cuenta para la puntuación general de Lightroom.",
+    lightroomClassicGrade:
+      "darktable obtuvo una C, y Lightroom Classic y RawTherapee, una D. darktable fue el más rápido al aclarar las fotos, y Lightroom Classic, al exportarlas. Lightroom Classic tardó mucho más que los demás en mostrar una carpeta nueva, y RawTherapee tardó mucho más en aclarar y exportar las fotos.",
+    designAppsTimed:
+      "Nuestras notas de velocidad de FigCraft y OpenPencil comparan solo esas dos aplicaciones, con un único diseño grande de 9704 capas. Con un archivo pequeño, la diferencia puede notarse mucho menos. FigCraft se ejecutó en el navegador desde una copia en un Mac alquilado, así que sus tiempos no incluyen la carga de la aplicación web. Figma y Agent-Native Design no formaron parte de esa prueba.",
+    databaseAppsTimed:
+      "Nuestras notas de velocidad de drawDB y ChartDB comparan solo esas dos aplicaciones, con una única base de datos inventada de 2000 tablas. Ambas se ejecutaron en el navegador desde copias en un Mac alquilado. dbdiagram.io no formó parte de esa prueba.",
   },
   grades: {
     app: "App",
@@ -4472,7 +4492,11 @@ const esES = {
     reference: "App de referencia",
     referenceNote:
       "App de referencia (—): esta app define el formato de archivo. Sus 100 puntos en Compatibilidad cuentan en General, pero no son el resultado de una prueba y no cuentan en el porcentaje probado.",
+    recheckAutoCAD:
+      "En este momento, Rendimiento no cuenta en General para AutoCAD y CADCraft porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que la nota de AutoCAD subió y la de CADCraft bajó.",
     borderline: "en el límite",
+    borderlineNote:
+      "{{column}} ({{app}}): Esta nota está en el límite. La puntuación va de {{low}} a {{high}} con una ronda omitida.",
     roundOmitted: "con una ronda omitida",
     rangeTo: "a",
   },
@@ -4514,6 +4538,16 @@ const esES = {
   },
   prices: {
     heading: "¿Cuánto cuesta?",
+    free: "Gratis",
+    freeTier: "Plan gratis",
+    freeNonCommercial: "Gratis para uso no comercial",
+    freeAppHosted: "App gratis con 10 GB alojados gratis",
+    freeServerExtra: "Software gratis, servidor aparte",
+    includedWithMac: "Incluido con Mac",
+    unavailable: "No disponible",
+    perMonth: "{{price}} al mes",
+    perYear: "{{price}} al año",
+    once: "{{price}} una sola vez",
   },
   features: {
     showAllFeatures: "Mostrar todas las {{count}} funciones",

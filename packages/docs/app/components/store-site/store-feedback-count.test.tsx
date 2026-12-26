@@ -7,6 +7,7 @@ import { afterEach, assert, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { benchmarkRows, guideScores } from "../../lib/store-report.server";
+import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
 import {
@@ -61,8 +62,7 @@ const scores = (item: Reports): OriginalScores => {
 const product = (item: Reports) =>
   originalGrades(item.name, item.name, "", scores(item), "reports");
 // oracle-change: The page lead reworded this text.
-const counted = (n: number) =>
-  `${n} firsthand reports so far. A grade needs 40.`;
+const counted = (n: number) => `${n} firsthand reports. A grade needs 40.`;
 
 // oracle-change: The cell says only that there are too few reports. The details give the number, from the first report on.
 // oracle-change: Fewer than 40 reports no longer bring the column. The counts are in the details further down.
@@ -70,7 +70,7 @@ it.each([
   {
     counts: [[1, 0, 0]],
     cell: "Too few reports",
-    reason: "One person’s report so far. A grade needs 40.",
+    reason: "One person’s report. A grade needs 40.",
   },
   { counts: [[12, 2, 5]], cell: "Too few reports", reason: counted(19) },
   {
@@ -230,6 +230,20 @@ it("says when a grade leans on one source", () => {
     "Without the 18 reports from Cameraderie, darktable would score 51.2 (C) from 41 reports.",
   );
 });
+
+it.each(["word", "google-docs"])(
+  "names the counted GenOffice Docs reports on the %s page",
+  (slug) => {
+    const row = guideScores(
+      alternatives.find((guide) => guide.slug === slug) ?? assert.fail(slug),
+    ).rows.find(({ app }) => app === "GenOffice Docs");
+    assert(row);
+    expect(row.feedback).toBeNull();
+    expect(guideData(slug)?.method).toContain(
+      `We found ${row.reports} firsthand reports about GenOffice Docs.`,
+    );
+  },
+);
 
 it("counts the reports of an app that has no feedback text of its own", () => {
   const row = benchmarkRows().find(({ app }) => app === "LibreCAD");

@@ -1,3 +1,4 @@
+import { figmaPerformance } from "../figma-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -52,5 +53,6 @@ export const figma: OriginalGuide = {
     },
   ],
   guideLink: "Compare the free Figma alternatives",
+  performance: figmaPerformance,
   studies: [],
 };

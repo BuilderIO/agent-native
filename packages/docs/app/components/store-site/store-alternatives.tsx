@@ -67,6 +67,7 @@ import { appIcon, brandIcon, EvenIcon } from "./store-even-icon";
 import { ExtensionCatalog } from "./store-extension-catalog";
 import {
   type Fieldwork,
+  type Trial,
   hasGuideTimings,
   trialNames,
   WorkflowTrial,
@@ -113,7 +114,7 @@ import { modHref, modsHub } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { type FeatureGrid, featureReport } from "./store-photo-report-data";
-import { PictureCredit } from "./store-picture-credit";
+import { creditText, PictureCredit } from "./store-picture-credit";
 import { recommendationFor } from "./store-recommendations";
 import { reviewCopy, reviewLinkLabel } from "./store-review-data";
 import {
@@ -137,6 +138,8 @@ type Page = ReturnType<typeof comparisonPage> & {
     | { shared: string; other: string; extra: string; sentence: string }
     | null
     | undefined;
+  timedVersions?: Trial["timedVersions"];
+  speedNotes?: readonly string[];
 };
 const panel =
   "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
@@ -1287,7 +1290,7 @@ function AppSections({
                         className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
                       />
                       {illustration.src && pictureCredit(illustration.src) && (
-                        <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
+                        <p className={"mt-3 mb-0 " + creditText}>
                           <PictureCredit src={illustration.src} />
                         </p>
                       )}
@@ -1492,6 +1495,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 other: page.separateTests.other,
                 extra: page.separateTests.extra,
               }),
+            ...(page.timedVersions ?? []).flatMap(({ others, ...version }) => {
+              if (!others) return [t("speed.timedVersion", version)];
+              if (page.locale === "en-US") return [];
+              return [t("speed.timedMacDocs", version)];
+            }),
+            ...(page.speedNotes ?? []).map((key) => t(key)),
           ].filter((note) => typeof note === "string")}
         />
       )}

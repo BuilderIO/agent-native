@@ -1,4 +1,5 @@
 import { clipSlide, openpencilBadge } from "../clips";
+import { figmaPerformance } from "../figma-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -24,7 +25,8 @@ export const openpencil: AppGuide = {
     ],
     bad: [
       "**Clients can’t click through multi-screen flows.** Screen-to-screen prototype links aren’t supported yet. Single components like menus or switches can respond in preview and slides can present, but neither replaces a clickable prototype like Figma or FigCraft.",
-      "**A design may not look right while you work on it.** All 11 Figma files we could judge looked different when we opened them in OpenPencil’s command-line tool. The copies held up better: 19 of 20 matched the original back in Figma, apart from our edit. In a separate check on a Mac, OpenPencil 0.18.0 showed all five bicycle riders in one Figma file as solid black silhouettes. In FigCraft 0.20.0’s web app we could see the spokes and colored shirts. In the Figma Admin Dashboard Template, OpenPencil 0.18.0 showed gray boxes in place of both cover screenshots and omitted the Figma logo. FigCraft 0.20.0 showed all three. OpenPencil’s guide still warns that text, colors and parts of components can change even when untouched.",
+      "**A design may not look right while you work on it.** All 11 Figma files we could judge looked different when we opened them in OpenPencil’s command-line tool. The copies held up better: 19 of 20 matched the original back in Figma, apart from our edit. OpenPencil’s guide still warns that text, colors and parts of components can change even when untouched.",
+      "**Pictures can go missing.** In a second design, which we didn’t time, OpenPencil drew two pictures as gray boxes and left out the Figma logo. In a third file, it showed five bicycle riders as black silhouettes, while FigCraft showed their colored shirts.",
       "**Building a design system takes extra work.** You can’t search and replace text across a design or create new text and color styles. Shared Figma libraries don’t connect either.",
     ],
   },
@@ -84,6 +86,7 @@ export const openpencil: AppGuide = {
     comments: "Both let you pin a comment to the spot you mean.",
     "shape-tools": "Both draw rectangles, ellipses, lines and custom shapes.",
   },
+  performance: figmaPerformance.summary,
   compatibility: {
     heading: "Can a teammate pick up the file in Figma?",
     table: {

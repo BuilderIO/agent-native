@@ -1,3 +1,4 @@
+import { indesignPerformance } from "../indesign-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -23,5 +24,6 @@ export const indesign: OriginalGuide = {
     "InDesign costs $22.99 a month on a yearly plan in the US, with a 7-day free trial. Checked December 2026.",
   choices: [],
   guideLink: "Compare the free InDesign alternative",
+  performance: indesignPerformance,
   studies: [],
 };

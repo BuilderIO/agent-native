@@ -951,6 +951,8 @@ const jaJP = {
         "ツールを上部に固定し、左にレイヤー、右にデザイン設定を表示します。",
       "photocraft-history-wipe":
         "仕切りをドラッグして、キャンバスと履歴に固定した状態を比較できます。",
+      "photocraft-clean-cutout":
+        "Mac で被写体を切り抜きます。写真全体が動物の毛で覆われ、Mac が被写体を検出できない場合は、PhotoCraft の通常の切り抜きを使います。",
       "pdfcraft-compare-ocr":
         "スキャンしたPDFのテキストを新しいOCR結果と比べ、選んだ修正だけを反映できます。",
       "hyperframes-linked-narration":
@@ -1212,6 +1214,8 @@ const jaJP = {
         "{{app}} は {{product}} に代わるオープンソースのアプリです。無料でダウンロードし、Agent-Native でカスタマイズできます。",
       appInfo:
         "{{app}} を無料でダウンロードし、Agent-Native でカスタマイズできます。",
+      unavailable: "{{name}}は現在インストールできません。",
+      spedUp: "録画は早送りしています。",
       get: "Agent-Native で入手",
       selectMod: "{{app}} のページで Mod から「{{name}}」を選びます。",
       before: "変更前",
@@ -1489,9 +1493,9 @@ const jaJP = {
     love: "ユーザーが評価する点",
     miss: "ユーザーが物足りなく感じる点",
     countedOne:
-      "レポートは現在1件です。評価には{{reportsNeeded}}件のレポートが必要です。",
+      "1人のレポートです。評価には{{reportsNeeded}}件のレポートが必要です。",
     countedMany:
-      "実体験のレポートは現在{{count}}件です。評価には{{reportsNeeded}}件のレポートが必要です。",
+      "実体験のレポートは{{count}}件です。評価には{{reportsNeeded}}件のレポートが必要です。",
     reportsCount: "{{total}} 件のレポート",
     reportsCountOne: "{{total}} 件のレポート",
     noReports: "このサンプルで集計したレポートはありません。",
@@ -4396,8 +4400,24 @@ const jaJP = {
     sourceLink: "無料のオープンソース",
   },
   speed: {
+    imageShrinkersTimed:
+      "SquooshとMAZANOKEの速度は5,100万画素の写真で計測し、どちらのグレードもPNGの作業で決まりました。Squooshは約2秒、MAZANOKEは約1分45秒でしたが、Squooshはすべてのピクセルを保ち、MAZANOKEは色数を減らします。この作業を除くと、SquooshはC、MAZANOKEはAになり、MAZANOKEの総合もDではなくCになります。計測したのはsquoosh.appで、当サイトの「入手」ボタンでインストールされる、少し変更された版ではありません。TinyPNGはこのテストに含まれていません。",
+    pictureAppsTimed:
+      "InvokeAIとComfyUIの速度のグレードは、同じMacで同じモデルを使い、この2つのアプリだけを比べたものです。それでも、どちらのアプリでも1枚につき少なくとも1分かかりました。計測したのは、開発元が公開している2026年12月16日時点のコードのComfyUIで、当サイトの「入手」ボタンでインストールされる変更版ではありません。Midjourneyはこのテストに含まれていません。",
     separateTests:
       "{{shared}}は2つの比較に含まれています。そのグレードは{{other}}とのテストに基づいています。{{extra}}のグレードは{{shared}}との別のテストに基づいています。",
+    timedVersion:
+      "速度を計測したのは{{app}} {{timed}}です。このページのほとんどの確認に使ったバージョン{{checked}}は計測していません。",
+    timedMacDocs:
+      "Mac上で{{app}} {{timed}}の速度を計測しました。このページのその他の確認のほとんどはバージョン{{checked}}のドキュメントに基づいています。",
+    lightroomClassicTimed:
+      "速度を計測したのは、同じAdobeプランに含まれるデスクトップアプリのLightroom Classicです。新しい方のLightroomアプリは、サインイン中のアカウント自身のライブラリを開くため、計測していません。Lightroom Classicの速度のグレードは、Lightroomの総合スコアに反映されます。",
+    lightroomClassicGrade:
+      "darktableはC、Lightroom ClassicとRawTherapeeはDでした。写真を明るくする処理はdarktableが、書き出しはLightroom Classicが最も速く終わりました。新しいフォルダーの表示にはLightroom Classicがほかの2つよりはるかに長くかかり、写真を明るくする処理と書き出しにはRawTherapeeがはるかに長くかかりました。",
+    designAppsTimed:
+      "FigCraftとOpenPencilの速度のグレードは、9,704レイヤーの大きなデザイン1つを使い、この2つのアプリだけを比べたものです。小さなファイルでは、差がずっと小さく感じられるかもしれません。FigCraftはレンタルしたMacに置いたコピーをブラウザで動かしたため、計測時間にWebアプリの読み込みは含まれていません。FigmaとAgent-Native Designはこのテストに含まれていません。",
+    databaseAppsTimed:
+      "drawDBとChartDBの速度のグレードは、2,000個のテーブルを持つ架空のデータベース1つを使い、この2つのアプリだけを比べたものです。どちらもレンタルしたMacに置いたコピーをブラウザで動かしました。dbdiagram.ioはこのテストに含まれていません。",
   },
   grades: {
     app: "アプリ",
@@ -4416,7 +4436,11 @@ const jaJP = {
     reference: "基準となるアプリ",
     referenceNote:
       "基準となるアプリ（—）：ファイル形式を定めているのはこのアプリです。互換性の100点は総合に反映されますが、テスト結果ではないため、テスト済みの割合には含まれません。",
+    recheckAutoCAD:
+      "このテストを再確認しているため、現在AutoCAD、CADCraftでは「パフォーマンス」が「総合」に反映されていません。AutoCADのグレードが上がり、CADCraftのグレードが下がった理由はそれだけです。",
     borderline: "ボーダーライン",
+    borderlineNote:
+      "{{column}}（{{app}}）：このグレードはボーダーラインです。1ラウンドを除くとスコアは {{low}} 〜 {{high}} です。",
     roundOmitted: "1ラウンドを除く",
     rangeTo: "〜",
   },
@@ -4458,6 +4482,16 @@ const jaJP = {
   },
   prices: {
     heading: "料金はいくらですか？",
+    free: "無料",
+    freeTier: "無料プランあり",
+    freeNonCommercial: "非営利目的は無料",
+    freeAppHosted: "アプリは無料、ホスティングは 10 GB まで無料",
+    freeServerExtra: "ソフトウェアは無料、サーバーは別料金",
+    includedWithMac: "Macに付属",
+    unavailable: "入手不可",
+    perMonth: "月額 {{price}}",
+    perYear: "年額 {{price}}",
+    once: "買い切り {{price}}",
   },
   features: {
     showAllFeatures: "{{count}} 件の機能をすべて表示",

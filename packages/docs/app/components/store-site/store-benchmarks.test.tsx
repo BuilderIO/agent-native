@@ -265,8 +265,26 @@ it("explains a borderline speed grade and an ungraded report count when you sele
   // oracle-change: The details say how many people’s reports we counted, not the share that are positive.
   expect(page).toContain(
     // oracle-change: The page lead reworded this text.
-    "20 firsthand reports so far. A grade needs 40.",
+    "20 firsthand reports. A grade needs 40.",
   );
+});
+
+it("opens the reason for MAZANOKE’s speed grade from its letter", () => {
+  const view = show(
+    <Ranking rows={benchmarkRows().map(guideScore)} notes={[]}>
+      {null}
+    </Ranking>,
+  );
+  const row = view
+    .getByRole("rowheader", {
+      hidden: true,
+      name: (label) => label.startsWith("MAZANOKE Compared with"),
+    })
+    .closest("tr");
+  const reason =
+    "The PNG job decides this grade. Without it, MAZANOKE would get an A, and its Overall would be a C instead of a D.";
+  expect(row?.textContent).toContain(reason);
+  expect(row?.nextElementSibling?.textContent).toContain(reason);
 });
 
 it("says a file count without a letter is not part of the Overall", () => {
@@ -622,7 +640,8 @@ it("says how much of each app is tested, without touching its score", () => {
   // An untested file grade is a gap, except where there’s nothing to bring along.
   expect(share("opencode")).toBe(80);
   // oracle-change: Squoosh now has 43 reports, so its user feedback counts.
-  expect(share("squoosh")).toBe(75);
+  // oracle-change: Its speed grade counts since December 25, so nothing is missing.
+  expect(share("squoosh")).toBe(100);
 });
 
 it("ranks every open source app once, with unfinished scores marked", () => {
@@ -780,8 +799,12 @@ it("updates the ranking without inventing scores for apps with no weighted evide
       performance === null ? [] : [[app, performance.toFixed(1)]],
     ),
   ).toEqual([
-    // oracle-change: VectorCraft and SVG-Edit were timed on one map in Chrome on December 24. With a tenth of a second of leeway per job, SVG-Edit is a B at 80.895, shown rounded.
-    ["SVG-Edit", "80.9"],
+    // oracle-change: DesignCraft was timed against InDesign on December 25.
+    ["DesignCraft", "100.0"],
+    // oracle-change: Squoosh and MAZANOKE were timed on December 25.
+    ["Squoosh", "75.5"],
+    // oracle-change: Illustrator joined the map test on December 25, which moved SVG-Edit from 80.9 to 80.7.
+    ["SVG-Edit", "80.7"],
     ["VectorCraft", "100.0"],
     // oracle-change: Codex CLI joined the December 25 test and all three grades were worked out again. OpenCode stayed a D at 48.53, shown rounded.
     ["OpenCode", "48.5"],
@@ -792,12 +815,19 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Ghostty", "100.0"],
     // oracle-change: DBeaver has been timed against DataGrip.
     ["DBeaver", "61.9"],
+    // oracle-change: drawDB and ChartDB were timed on December 26.
+    ["drawDB", "68.3"],
     // oracle-change: Word, WordCraft, LibreOffice Writer and ONLYOFFICE were timed on December 25.
     ["ONLYOFFICE Document Editor", "6.9"],
     // oracle-change: Open Slide was timed against DeckCraft on December 24. DeckCraft's ranking row comes from PowerPoint, so it keeps no speed grade there.
     ["Open Slide", "100.0"],
     ["WordCraft", "82.6"],
     ["Brave", "49.3"],
+    // oracle-change: ComfyUI and InvokeAI were timed on December 25.
+    ["ComfyUI", "94.5"],
+    // oracle-change: FigCraft and OpenPencil were timed on December 25.
+    ["FigCraft", "100.0"],
+    ["OpenPencil", "22.9"],
     // oracle-change: RustyFiles was timed against Finder on December 24.
     ["RustyFiles", "70.3"],
     ["Zen", "100.0"],
@@ -806,8 +836,13 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     // oracle-change: Audacity and SoundCraft were timed on December 25.
     ["Audacity", "96.2"],
     ["SoundCraft", "44.4"],
-    // oracle-change: CADCraft was timed against AutoCAD on December 25.
-    ["CADCraft", "100.0"],
+    // oracle-change: SolidCraft and FreeCAD were timed on December 25.
+    ["SolidCraft", "97.5"],
+    ["FreeCAD", "42.5"],
+    // oracle-change: darktable was timed beside Lightroom Classic and RawTherapee on December 25.
+    ["darktable", "67.9"],
+    ["InvokeAI", "99.9"],
+    ["MAZANOKE", "27.6"],
     // oracle-change: iTerm2 was timed against Warp on December 25, in its own comparison.
     ["iTerm2", "16.5"],
     // oracle-change: The December 25 test timed Codex CLI for the first time.
@@ -816,6 +851,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["LibreOffice Calc", "77.0"],
     // oracle-change: DbGate was timed against DataGrip on December 24, in its own test.
     ["DbGate", "100.0"],
+    ["ChartDB", "55.7"],
     // oracle-change: muCommander was timed on December 25, in its own session.
     ["muCommander", "31.8"],
   ]);

@@ -320,7 +320,7 @@ export const evidenceLink = (href?: string) =>
   href?.startsWith("https://") ? href : undefined;
 /** The details behind a missing grade, once we’ve counted anyone. */
 export const countedReports = (n: number) =>
-  `${n === 1 ? "One person’s report" : n + " firsthand reports"} so far. A grade needs ${reportsNeeded}.`;
+  `${n === 1 ? "One person’s report" : n + " firsthand reports"}. A grade needs ${reportsNeeded}.`;
 
 function pool(sources: readonly Counted[]) {
   const [positive, mixed, negative] = [0, 1, 2].map((i) =>

@@ -883,6 +883,8 @@ const messages = {
         "將工具固定在頂端，左側顯示圖層，右側顯示設計選項。",
       "photocraft-history-wipe":
         "拖曳分隔線，比較目前的畫布與釘選在歷史記錄中的版本。",
+      "photocraft-clean-cutout":
+        "用 Mac 為主體去背。如果動物毛髮占滿畫面，Mac 無法辨識主體，PhotoCraft 就會使用一般去背功能。",
       "pdfcraft-compare-ocr":
         "將掃描版 PDF 的文字與新的 OCR 結果比較，只套用你選擇的修正。",
       "hyperframes-linked-narration": "試聽新錄音，一次替換字幕和對應的音訊。",
@@ -1109,6 +1111,8 @@ const messages = {
       alternativeInfo:
         "{{app}} 是 {{product}} 的開放原始碼替代方案。你可以免費下載，並透過 Agent-Native 自訂功能。",
       appInfo: "免費下載 {{app}}，並透過 Agent-Native 自訂功能。",
+      unavailable: "「{{name}}」目前無法安裝。",
+      spedUp: "錄影已加速。",
       get: "在 Agent-Native 中取得",
       selectMod: "在 {{app}} 頁面的模組清單中選取「{{name}}」。",
       before: "修改前",
@@ -1370,10 +1374,9 @@ const messages = {
     barPositive: "正面",
     barMixed: "正面與負面混合",
     barNegative: "負面",
-    countedOne:
-      "目前有 1 則使用者貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
+    countedOne: "1 位使用者的貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     countedMany:
-      "目前有 {{count}} 則親身使用貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
+      "{{count}} 則親身使用貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     reportsCount: "{{total}} 則使用者貼文",
     reportsCountOne: "{{total}} 則使用者貼文",
     noReports: "此樣本中沒有計入任何使用者貼文。",
@@ -4184,8 +4187,24 @@ const messages = {
     sourceLink: "免費且開源",
   },
   speed: {
+    imageShrinkersTimed:
+      "我們用一張 5100 萬像素的相片測試了 Squoosh 和 MAZANOKE 的速度，PNG 這一項決定了兩款應用程式的速度評分。Squoosh 花了約 2 秒，MAZANOKE 花了約 1 分 45 秒，但 Squoosh 保留每一個像素，而 MAZANOKE 會減少顏色數量。如果不算這一項，Squoosh 會得 C，MAZANOKE 會得 A，MAZANOKE 的「整體」評分也會是 C，而不是 D。我們測試的是 squoosh.app，而不是點選我們的「取得」按鈕後安裝的略有改動的版本。TinyPNG 沒有參加這項測試。",
+    pictureAppsTimed:
+      "InvokeAI 和 ComfyUI 的速度評分只比較這兩款應用程式，測試時在同一台 Mac 上使用同一個模型。即便如此，兩款應用程式產生每張圖片都至少花了一分鐘。我們測試的 ComfyUI 來自其開發者 2026 年 12 月 16 日的公開程式碼，而不是點選我們的「取得」按鈕後安裝的修改版。Midjourney 沒有參加這項測試。",
     separateTests:
       "{{shared}} 出現在兩項比較中。它的評分來自與 {{other}} 的測試。{{extra}} 的評分來自與 {{shared}} 比較的獨立測試。",
+    timedVersion:
+      "我們對 {{app}} {{timed}} 進行了測速，尚未對本頁多數檢查所使用的 {{checked}} 版本測速。",
+    timedMacDocs:
+      "我們在 Mac 上對 {{app}} {{timed}} 進行了測速。本頁其餘檢查大多來自其 {{checked}} 版本文件。",
+    lightroomClassicTimed:
+      "我們測速的是 Lightroom Classic，也就是同一個 Adobe 方案所包含的桌面應用程式。較新的 Lightroom 應用程式會開啟已登入帳號自己的圖庫，因此沒有測速。Lightroom Classic 的速度評分計入 Lightroom 的總分。",
+    lightroomClassicGrade:
+      "darktable 的評分是 C，Lightroom Classic 和 RawTherapee 的評分都是 D。調亮照片時 darktable 最快，匯出照片時 Lightroom Classic 最快。顯示新資料夾時，Lightroom Classic 花的時間比另外兩款長得多；調亮和匯出照片時，RawTherapee 花的時間長得多。",
+    designAppsTimed:
+      "FigCraft 和 OpenPencil 的速度評分只比較這兩款應用程式，測試用的是一個有 9,704 個圖層的大型設計檔案。如果檔案較小，兩者的差距可能會小得多。FigCraft 在瀏覽器中執行，使用的是一台租用的 Mac 上的副本，因此它的時間不包括載入網頁應用程式的時間。Figma 和 Agent-Native Design 沒有參加這項測試。",
+    databaseAppsTimed:
+      "drawDB 和 ChartDB 的速度評分只比較這兩款應用程式，測試用的是一個虛構的、有 2,000 張資料表的資料庫。兩者都在瀏覽器中執行，使用的是一台租用的 Mac 上的副本。dbdiagram.io 沒有參加這項測試。",
   },
   grades: {
     app: "應用程式",
@@ -4204,7 +4223,11 @@ const messages = {
     reference: "基準應用程式",
     referenceNote:
       "基準應用程式（—）：檔案格式由這款應用程式定義。它在「相容性」一項的 100 分會計入「整體」，但這不是測試結果，也不計入已測試的百分比。",
+    recheckAutoCAD:
+      "目前，「效能」不計入 AutoCAD和CADCraft 的「整體」評分，因為我們正在重新核對這項測試。這就是 AutoCAD 的等級上升、而 CADCraft 的等級下降的唯一原因。",
     borderline: "臨界",
+    borderlineNote:
+      "{{column}}（{{app}}）：這項評分處於臨界。略去一輪後，分數介於 {{low}} 至 {{high}} 之間。",
     roundOmitted: "略去一輪",
     rangeTo: "至",
   },
@@ -4246,6 +4269,16 @@ const messages = {
   },
   prices: {
     heading: "價格如何？",
+    free: "免費",
+    freeTier: "有免費版",
+    freeNonCommercial: "非商業用途免費",
+    freeAppHosted: "應用程式免費，含 10 GB 免費託管空間",
+    freeServerExtra: "軟體免費，伺服器另外收費",
+    includedWithMac: "Mac 內建",
+    unavailable: "無法取得",
+    perMonth: "每月 {{price}}",
+    perYear: "每年 {{price}}",
+    once: "單次付費 {{price}}",
   },
   features: {
     showAllFeatures: "顯示全部 {{count}} 個功能",

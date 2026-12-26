@@ -3,6 +3,17 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const claudeCode: GuideData = {
   slug: "claude-code",
+  links: [
+    {
+      label: "Claude Code setup",
+      href: "https://code.claude.com/docs/en/setup",
+    },
+    { label: "Codex CLI", href: "https://learn.chatgpt.com/docs/codex/cli" },
+    {
+      label: "ChatGPT desktop app for Windows",
+      href: "https://learn.chatgpt.com/docs/windows/windows-app",
+    },
+  ],
   grid: {
     apps: ["Claude Code", "OpenCode", "Codex CLI"],
     rows: [
@@ -284,7 +295,7 @@ export const claudeCode: GuideData = {
       "Does it work on Windows?",
       "All three do, in the terminal and as a desktop app.",
       "OpenCode downloads",
-      "https://opencode.ai/",
+      "https://opencode.ai/download",
     ],
     [
       "Can I use Codex CLI without an OpenAI account?",

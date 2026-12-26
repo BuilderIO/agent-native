@@ -950,6 +950,8 @@ const koKR = {
         "도구를 상단에 고정하고 왼쪽에 레이어를, 오른쪽에 디자인 설정을 표시하세요.",
       "photocraft-history-wipe":
         "구분선을 드래그해 캔버스와 작업 내역에 고정한 버전을 비교하세요.",
+      "photocraft-clean-cutout":
+        "Mac으로 피사체를 오려냅니다. 동물의 털이 사진을 가득 채워 Mac이 피사체를 찾지 못하면 PhotoCraft의 기본 오려내기 기능을 사용합니다.",
       "pdfcraft-compare-ocr":
         "스캔한 PDF의 텍스트를 새 OCR 결과와 비교하고 선택한 수정만 적용하세요.",
       "hyperframes-linked-narration":
@@ -1209,6 +1211,8 @@ const koKR = {
         "{{app}}은(는) {{product}}을(를) 대체할 수 있는 오픈 소스 앱입니다. 무료로 다운로드하고 Agent-Native로 맞춤 설정하세요.",
       appInfo:
         "{{app}}을(를) 무료로 다운로드하고 Agent-Native로 맞춤 설정하세요.",
+      unavailable: "{{name}}는 지금 설치할 수 없습니다.",
+      spedUp: "녹화 영상을 배속 처리했습니다.",
       get: "Agent-Native에서 받기",
       selectMod: "{{app}} 페이지의 모드에서 {{name}}을 선택하세요.",
       before: "변경 전",
@@ -1473,9 +1477,9 @@ const koKR = {
     love: "사용자가 좋아하는 점",
     miss: "사용자가 아쉬워하는 점",
     countedOne:
-      "지금까지 후기는 1개입니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
+      "한 사람의 후기입니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
     countedMany:
-      "지금까지 직접 써 본 사람의 후기는 {{count}}개입니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
+      "직접 써 본 사람의 후기는 {{count}}개입니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
     reportsCount: "후기 {{total}}개",
     reportsCountOne: "후기 {{total}}개",
     noReports: "이 표본에서 집계된 후기가 없습니다.",
@@ -4354,8 +4358,24 @@ const koKR = {
     sourceLink: "무료 오픈 소스",
   },
   speed: {
+    imageShrinkersTimed:
+      "Squoosh와 MAZANOKE의 속도는 5,100만 화소 사진으로 측정했으며, PNG 작업이 두 앱의 속도 등급을 결정했습니다. Squoosh는 약 2초, MAZANOKE는 약 1분 45초가 걸렸지만, Squoosh는 모든 픽셀을 유지하고 MAZANOKE는 색상 수를 줄입니다. 이 작업을 빼면 Squoosh는 C, MAZANOKE는 A가 되고, MAZANOKE의 종합 등급도 D가 아니라 C가 됩니다. 측정한 것은 squoosh.app이며, 저희 ‘받기’ 버튼으로 설치되는 조금 수정된 버전이 아닙니다. TinyPNG는 이 테스트에 포함되지 않았습니다.",
+    pictureAppsTimed:
+      "InvokeAI와 ComfyUI의 속도 등급은 같은 Mac에서 같은 모델로 이 두 앱만 비교한 결과입니다. 그래도 두 앱 모두 이미지 한 장에 최소 1분이 걸렸습니다. 측정한 것은 개발사가 공개한 2026년 12월 16일 자 코드의 ComfyUI이며, 저희 ‘받기’ 버튼으로 설치되는 수정된 버전이 아닙니다. Midjourney는 이 테스트에 포함되지 않았습니다.",
     separateTests:
       "{{shared}} 앱은 두 가지 비교에 포함됩니다. 이 앱의 등급은 {{other}} 테스트에서 나온 것입니다. {{extra}}의 등급은 {{shared}} 대비 별도 테스트에서 나온 것입니다.",
+    timedVersion:
+      "{{app}} {{timed}} 버전의 속도를 측정했습니다. 이 페이지에서 대부분의 확인에 사용한 {{checked}} 버전은 측정하지 않았습니다.",
+    timedMacDocs:
+      "Mac에서 {{app}} {{timed}} 버전의 속도를 측정했습니다. 이 페이지의 다른 확인 항목은 대부분 {{checked}} 버전 문서를 바탕으로 합니다.",
+    lightroomClassicTimed:
+      "같은 Adobe 요금제에 포함된 데스크톱 앱인 Lightroom Classic의 속도를 측정했습니다. 새로운 Lightroom 앱은 로그인한 계정의 라이브러리를 열기 때문에 측정하지 않았습니다. Lightroom Classic의 속도 등급은 Lightroom의 종합 점수에 반영됩니다.",
+    lightroomClassicGrade:
+      "darktable은 C, Lightroom Classic과 RawTherapee는 D를 받았습니다. 사진을 밝게 하는 작업은 darktable이, 내보내기는 Lightroom Classic이 가장 빨랐습니다. 새 폴더를 표시하는 데는 Lightroom Classic이 다른 두 앱보다 훨씬 오래 걸렸고, 사진을 밝게 하고 내보내는 데는 RawTherapee가 훨씬 오래 걸렸습니다.",
+    designAppsTimed:
+      "FigCraft와 OpenPencil의 속도 등급은 레이어가 9,704개인 큰 디자인 하나로 이 두 앱만 비교한 결과입니다. 작은 파일에서는 차이가 훨씬 작게 느껴질 수 있습니다. FigCraft는 임대한 Mac에 둔 사본을 브라우저에서 실행했으므로, 측정 시간에 웹 앱을 불러오는 시간은 포함되지 않습니다. Figma와 Agent-Native Design은 이 테스트에 포함되지 않았습니다.",
+    databaseAppsTimed:
+      "drawDB와 ChartDB의 속도 등급은 테이블이 2,000개인 가상의 데이터베이스 하나로 이 두 앱만 비교한 결과입니다. 두 앱 모두 임대한 Mac에 둔 사본을 브라우저에서 실행했습니다. dbdiagram.io는 이 테스트에 포함되지 않았습니다.",
   },
   grades: {
     app: "앱",
@@ -4374,7 +4394,11 @@ const koKR = {
     reference: "기준 앱",
     referenceNote:
       "기준 앱(—): 이 앱이 파일 형식을 정합니다. 호환성 점수 100점은 종합에 반영되지만, 테스트 결과가 아니므로 테스트한 비율에는 포함되지 않습니다.",
+    recheckAutoCAD:
+      "해당 테스트를 다시 확인하고 있어 현재 AutoCAD 및 CADCraft에서는 성능이 종합에 반영되지 않습니다. AutoCAD의 등급이 올라가고 CADCraft의 등급이 내려간 이유는 그것뿐입니다.",
     borderline: "경계선상",
+    borderlineNote:
+      "{{column}}({{app}}): 이 등급은 경계선상에 있습니다. 한 회차를 제외하면 점수는 {{low}}~{{high}}입니다.",
     roundOmitted: "한 회차를 제외함",
     rangeTo: "~",
   },
@@ -4416,6 +4440,16 @@ const koKR = {
   },
   prices: {
     heading: "가격은 얼마인가요?",
+    free: "무료",
+    freeTier: "무료 요금제",
+    freeNonCommercial: "비상업적 용도는 무료",
+    freeAppHosted: "무료 앱, 10 GB 호스팅 무료",
+    freeServerExtra: "소프트웨어 무료, 서버 비용 별도",
+    includedWithMac: "Mac에 포함",
+    unavailable: "이용할 수 없음",
+    perMonth: "월 {{price}}",
+    perYear: "연 {{price}}",
+    once: "1회 결제 {{price}}",
   },
   features: {
     showAllFeatures: "모든 기능 {{count}}개 표시",

@@ -1,4 +1,4 @@
-import { clipSlide, soundcraftZoom } from "../clips";
+import { audacityPlay, clipSlide, soundcraftZoom } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -17,9 +17,9 @@ export const auditionAlternatives: AlternativesGuide = {
       text: "Audacity picture: Tame sibilance is our mod. It doesn’t come with Audacity.",
     },
   ],
-  lead: "Audition lets you clean up a voice and mix it with music in the same app. Audacity has tools for steady background noise and SoundCraft has a full mixer, but **can either take an episode from a noisy recording to a finished show?**",
+  lead: "**Audacity and SoundCraft together can replace much of Adobe Audition for free, though neither does both halves of Audition’s job alone.** Audacity cleans up voices and SoundCraft mixes tracks with music; to move a project out of Audition, plan on exporting separate WAV files per track.",
   overview:
-    "Audacity covers recording and cleaning up voices. SoundCraft covers balancing already-clean recordings against music, with a proper mixer. **Audition is the one that repairs difficult recordings and trades projects with a team that uses Adobe’s apps**, and neither free app carries an Audition session over, so a move means WAV files per track.",
+    "**Audacity** is the straightforward choice for recording, trimming and removing steady background noise. **SoundCraft** adds a Pro Tools-style mixer for clean tracks, though its makers still call it pre-alpha. Keep **Audition** for hard audio repairs or teams trading Adobe projects.",
   original: {
     intro:
       "Audition is Adobe’s audio editor for podcasts, dialogue and broadcast, on Mac and Windows. **Its strength is having the repair bench and the mixing desk side by side**, so you never leave to fix one bad word.",
@@ -53,10 +53,10 @@ export const auditionAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Audition lets you see a recording as well as hear it: its spectral view shows when a sound occurs and which frequencies it covers, then a second view mixes the cleaned recording with everything else.",
+        "Audition puts spectral repair and a full multitrack mixer in one app, so you can fix a bad sound and balance the episode without switching tools.",
       good: [
-        "**You can pick out a beep under a voice.** In the spectral view, you can draw a box around one beep without selecting the whole word.",
-        "**You can process a folder at once.** Adobe’s batch tools let you apply the same changes to a series of recordings.",
+        "**Surgical repair sits right beside the mix.** In the spectral view you can box a single beep under a voice without cutting the whole word, then switch straight to multitrack.",
+        "**Repetitive cleanup can run in batches.** Adobe’s batch tools apply the same edits across a whole folder of recordings, something missing in Audacity 4.0.",
       ],
       bad: [
         "**Even occasional repairs cost a subscription.** Adobe doesn’t sell a one-time license for the current version.",
@@ -117,6 +117,7 @@ export const auditionAlternatives: AlternativesGuide = {
             text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
           },
         },
+        clipSlide(audacityPlay),
         {
           src: "/store-preview/guides/audition/tame-sibilance-audacity.webp",
           alt: "A computer voice recording in Audacity 4 with the Tame sibilance window open, set to start at 5,500 hertz",
@@ -127,14 +128,16 @@ export const auditionAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Audacity is for recording something or tidying it up: see the sound, fix the bad part. A few old tools have not come back in the redesign.",
+          "Audacity is still the quickest free tool for recording and tidying up voices, though its version 4 redesign left out several longtime features and the Agent-Native version omits outside plug-ins.",
         good: [
-          "**You can lower music under a voice.** The volume line on the theme can dip while the narrator speaks.",
-          "**You can switch computers.** One longtime user works on Mac, Windows and Linux.",
+          "**Everyday voice editing is low-friction.** One REAPER user still keeps Audacity for recording voice clips with less hassle, and you can dip music under speech on a volume line.",
+          "**Steady hiss can be reduced for free.** Its manual explains how to sample a stretch of background noise and clean the rest of the recording.",
+          "**It moves cleanly between platforms.** One longtime user runs it across Mac, Windows and Linux.",
         ],
         bad: [
-          "**Something you rely on may be missing.** A teacher who used the tape-style speed change in class couldn’t find it in version 4, so a routine built on it needs a workaround or an older version.",
-          "**Unusual microphones are a risk.** One person with an 8-channel mic could only choose one or two channels in version 4.",
+          "**Version 4.0 leaves out some version 3 tools.** Batch macros, the mixer panel and MIDI tracks aren’t in 4.0, and one teacher couldn’t find the tape-style speed change, so an existing routine may need 3.7.9 for now.",
+          "**Multi-channel mics can hit limits.** One person with an 8-channel microphone could only choose one or two channels in version 4.",
+          "**Stability is a recurring complaint.** Users report crashes and lost work, so save backups on long recordings.",
         ],
         quotes: [
           {
@@ -190,16 +193,17 @@ export const auditionAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro: "Agent-Native installs SoundCraft’s web edition.",
+        intro:
+          "SoundCraft brings a real multitrack mixer for free, though Get installs its web edition (which can’t record from a microphone or clean up steady hiss), and its makers still call it pre-alpha.",
         good: [
-          "**A whole episode can come together in it.** On a Mac, we used the maximizer to bring the mix of speech and music to −16 LUFS.",
-          "**The voice and music can leave separately.** On a Mac, SoundCraft’s command-line tool exported them as separate files, and together they matched the full mix as it was before we made it louder.",
-          "**An AI agent can work the controls.** One audio engineer found that this ran smoothly in real work.",
+          "**Full mixes and separate stems hold up.** On a Mac, its maximizer brought a speech-and-music mix to −16 LUFS, and its command-line tool exported separate voice and music files that matched the pre-maximized mix.",
+          "**Its mixer is documented for full shows.** Its documentation covers track effects chains, shared reverb sends and group faders.",
+          "**An AI agent can drive the controls.** One audio engineer reported that its MCP link worked smoothly in real workflows.",
         ],
         bad: [
-          "**It can drop the end of a long recording.** On a Mac, version 0.21.0 silently dropped the last 22 minutes of a nearly two-hour file. Check the length after import.",
-          "**Look at what’s selected before you export.** On the Mac we left one clip selected and got 20 seconds of a four-minute show.",
-          "**You find out the loudness last.** It shows the number only after you export, so expect to go around a few times.",
+          "**Long recordings can lose their ending silently.** On a Mac, version 0.21.0 dropped the last 22 minutes of a nearly two-hour file without warning when sample rates didn’t match, so check file length after import.",
+          "**Exporting has sharp edges.** Leaving one clip selected exported only 20 seconds of a four-minute show on a Mac, and loudness only appears after export.",
+          "**It feels early and unfamiliar.** One Audacity user found nothing intuitive in its menus, and a DAW user said it isn’t close to Reaper in usability yet.",
         ],
         quotes: [
           {
@@ -273,7 +277,7 @@ export const auditionAlternatives: AlternativesGuide = {
       caption:
         "We haven’t tried the transfer from Audition into either app. Export a WAV for each track from the same starting point and place them all at the start of the new project.",
     },
-    body: "**Keep the Audition session if you need editable cuts, fades or effects.**",
+    body: "**Volume edits in short mono WAV files survived the trip back to Audition in both apps**, though Audacity added faint noise and SoundCraft saved 16-bit files as 24-bit. Keep the Audition session itself whenever you still need editable multitrack cuts, fades or effects.",
     evidence: {
       label: "Exporting from Audition",
       href: "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",

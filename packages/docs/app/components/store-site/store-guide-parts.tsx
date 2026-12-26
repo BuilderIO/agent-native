@@ -19,6 +19,7 @@ import type { GradedProduct } from "./store-grade-table";
 import { Highlights } from "./store-highlights";
 import { StoreActions } from "./store-open";
 import { creditText } from "./store-picture-credit";
+import { Price } from "./store-price";
 import { featuresText, weightsText } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 import { SwitchingAnswer } from "./store-switching";
@@ -162,7 +163,7 @@ function AppsMenu({
     };
   }, [open]);
   return (
-    <div className="hidden lg:block">
+    <div className="hidden xl:block">
       <button
         ref={button}
         type="button"
@@ -259,15 +260,16 @@ export function SectionNav({
       {label}
     </option>
   ));
+  // All 13 links fit from 1280 px. Narrower windows get the menu.
   // The shadow hides rings that reach past the sides of the page as they scroll by.
   return (
     <nav
       ref={nav}
       aria-label={t("nav.onThisPage")}
-      className="sticky top-16 z-30 -mt-4 flex gap-5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] shadow-[-8px_0_var(--b-bg-page),8px_0_var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
+      className="sticky top-16 z-30 -mt-4 flex gap-3.5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] shadow-[-8px_0_var(--b-bg-page),8px_0_var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
     >
       <select
-        className="w-full min-w-0 bg-[var(--b-bg-page)] text-base text-[var(--b-text-primary)] lg:hidden"
+        className="w-full min-w-0 bg-[var(--b-bg-page)] text-base text-[var(--b-text-primary)] xl:hidden"
         aria-label={t("nav.onThisPage")}
         value={
           listed.length > 0 && active === "interface" ? app.slice(1) : active
@@ -304,7 +306,7 @@ export function SectionNav({
       {others.map(([id, label]) => (
         <a
           key={id}
-          className="hidden lg:block hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)] last:ms-auto last:text-[var(--b-text-link)]"
+          className="hidden xl:block hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)] last:ms-auto last:text-[var(--b-text-link)]"
           aria-current={active === id ? "location" : undefined}
           href={"#" + id}
         >
@@ -367,10 +369,10 @@ export function Prices({
                     />
                   )}
                 {free ? (
-                  price.label
+                  <Price label={price.label} />
                 ) : (
                   <a className="underline! underline-offset-4" href={price.url}>
-                    {price.label}
+                    <Price label={price.label} />
                   </a>
                 )}
               </dd>
@@ -483,12 +485,7 @@ export function Credits({ items }: { items: Credit[] }) {
   return (
     <section id="credits" className={"grid gap-4 " + section}>
       <h2 className={heading}>{t("nav.credits")}</h2>
-      <ul
-        className={
-          "m-0 list-none space-y-1.5 p-0 text-[var(--b-text-secondary)] " +
-          creditText
-        }
-      >
+      <ul className={"m-0 list-none space-y-1.5 p-0 " + creditText}>
         {items.map((item) => (
           <li key={item.text}>
             <CreditLine {...item} />
