@@ -771,7 +771,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "In our trial, Immich uploaded all 520 photos, but the album showed errors until we reloaded it after Immich finished making the thumbnails. We couldn’t compare upload speeds because the self-hosted Ente server didn’t accept the whole batch.",
+          "In a practice run with 300 photos, Immich and Ente both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
         status: "Not graded",
       },
     },
@@ -783,7 +783,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "In one untimed trial, a self-hosted Ente server with the default rate limit accepted 400 of 520 photos in one batch. It refused the other 120 as too many requests. The web app’s code marks those uploads as failed and retries them only when asked. We couldn’t compare upload speeds with Immich.",
+          "A self-hosted Ente server with the default rate limit accepted only 400 of 520 photos in one batch, so we practiced with 300. At that size Ente and Immich both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
         status: "Not graded",
       },
     },
@@ -2164,14 +2164,14 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "In our trial, Immich uploaded all 520 photos, but the album showed errors until we reloaded it after Immich finished making the thumbnails. We couldn’t compare upload speeds because the self-hosted Ente server didn’t accept the whole batch.",
+          "In a practice run with 300 photos, Immich and Ente both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
         status: "Not graded",
       },
     },
     "Ente Photos": {
       Performance: {
         sentence:
-          "In one untimed trial, a self-hosted Ente server with the default rate limit accepted 400 of 520 photos in one batch. It refused the other 120 as too many requests. The web app’s code marks those uploads as failed and retries them only when asked. We couldn’t compare upload speeds with Immich.",
+          "A self-hosted Ente server with the default rate limit accepted only 400 of 520 photos in one batch, so we practiced with 300. At that size Ente and Immich both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
         status: "Not graded",
       },
     },
