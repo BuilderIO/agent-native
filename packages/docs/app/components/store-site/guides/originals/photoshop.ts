@@ -107,8 +107,8 @@ export const photoshop: OriginalGuide = {
       more: {
         heading: "Layers and Smart Objects",
         body: "If a client needs to swap a product shot next week, a Smart Object keeps the original artwork available inside the layout. In the two small sample files with Smart Objects, PhotoCraft kept them as Smart Objects. Compositor turned them into ordinary image layers. You can still move the pictures, but you lose the link to the originals.",
-        label: "See the layer comparison",
-        href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#opening-photocrafts-revision-in-photoshop",
+        label: "See the file results",
+        href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md#results",
       },
     },
     {
