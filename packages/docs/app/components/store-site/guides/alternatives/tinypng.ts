@@ -105,7 +105,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How much smaller do pictures get in MAZANOKE?",
-            a: "It depends on the picture. At the standard settings, five photos came out 8% to 62% smaller. Four small symbols, saved as PNGs with at most 256 colors, came out 9% to 20% bigger. Check the saving in the list before you download.",
+            a: "Check the size before you download, especially for icons. At the standard settings our five photos shrank by 8% to 62%. Four small symbols grew by 9% to 20% when saved as PNGs with up to 256 colors.",
             sources: [
               [
                 "The MAZANOKE version we tried",
