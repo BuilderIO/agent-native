@@ -18,11 +18,6 @@ export const gradeReasons: Partial<
           "We didn’t have MIDI files exported from Ableton Live to check how edits in Helio held up.",
         status: "Can't test yet",
       },
-      Development: {
-        sentence:
-          "Helio's GitHub change list has version numbers without dates, and we couldn't check its website for dated releases.",
-        status: "No dated releases",
-      },
       Performance: {
         sentence:
           "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app.",
@@ -32,8 +27,8 @@ export const gradeReasons: Partial<
     openDAW: {
       Development: {
         sentence:
-          "We found release dates for parts of openDAW but none for the music app itself.",
-        status: "No dated releases",
+          "openDAW’s first dated release notes came out on November 30, 2026, and we found no dated releases of the app before that.",
+        status: "No public record",
       },
       Performance: {
         sentence:
@@ -74,7 +69,7 @@ export const gradeReasons: Partial<
     "Adobe After Effects": {
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to Adobe After Effects on desktop.",
+          "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
         status: "No public record",
       },
       Performance: {
@@ -255,7 +250,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
+          "We couldn’t open Adobe’s release notes and found no other list that dates every Adobe Audition update.",
         status: "No public record",
       },
     },
@@ -282,16 +277,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
-        status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "The release dates we found cover mobile devices, leaving us without a complete record for CapCut on desktop.",
-        status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn’t confirm whether CapCut can exchange editable timelines with other editors, and the answer could change its grade.",
         status: "Not tested",
       },
     },
@@ -1061,8 +1046,7 @@ export const gradeReasons: Partial<
   "alternatives/indesign": {
     DesignCraft: {
       Compatibility: {
-        sentence:
-          "16 layouts had clear results.",
+        sentence: "16 layouts had clear results.",
         status: "Not graded",
       },
     },
@@ -1604,8 +1588,7 @@ export const gradeReasons: Partial<
   "alternatives/pitch": {
     DeckCraft: {
       Compatibility: {
-        sentence:
-          "19 files had clear results.",
+        sentence: "19 files had clear results.",
         status: "Not graded",
       },
       "User feedback": {
@@ -1667,8 +1650,7 @@ export const gradeReasons: Partial<
   "alternatives/powerpoint": {
     DeckCraft: {
       Compatibility: {
-        sentence:
-          "19 files had clear results.",
+        sentence: "19 files had clear results.",
         status: "Not graded",
       },
       Performance: {
@@ -1724,7 +1706,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to Premiere Pro on desktop.",
+          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
         status: "No public record",
       },
       Performance: {
@@ -1755,11 +1737,6 @@ export const gradeReasons: Partial<
       },
     },
     Sibelius: {
-      Development: {
-        sentence:
-          "Avid dates the desktop release of Sibelius 2026.6 to June 25, but leaves other versions undated.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
@@ -1790,7 +1767,7 @@ export const gradeReasons: Partial<
     SOLIDWORKS: {
       Development: {
         sentence:
-          "We couldn’t verify when SOLIDWORKS issued desktop updates because its service pack calendar was unavailable.",
+          "We couldn’t open the SOLIDWORKS service pack calendar and found no other complete list of its update dates.",
         status: "No public record",
       },
       Performance: {
@@ -2241,7 +2218,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
+          "We couldn’t open Adobe’s release notes and found no other list that dates every Adobe Audition update.",
         status: "No public record",
       },
     },
@@ -2440,16 +2417,6 @@ export const gradeReasons: Partial<
           "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "The release dates we found cover mobile devices, leaving us without a complete record for CapCut on desktop.",
-        status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn’t confirm whether CapCut can exchange editable timelines with other editors, and the answer could change its grade.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We haven’t timed Concat against CapCut.",
         status: "Not tested",
@@ -2491,8 +2458,7 @@ export const gradeReasons: Partial<
   "reviews/deckcraft": {
     DeckCraft: {
       Compatibility: {
-        sentence:
-          "19 files had clear results.",
+        sentence: "19 files had clear results.",
         status: "Not graded",
       },
       Performance: {
@@ -2522,8 +2488,7 @@ export const gradeReasons: Partial<
   "reviews/designcraft": {
     DesignCraft: {
       Compatibility: {
-        sentence:
-          "16 layouts had clear results.",
+        sentence: "16 layouts had clear results.",
         status: "Not graded",
       },
     },
@@ -2558,7 +2523,7 @@ export const gradeReasons: Partial<
     "Adobe After Effects": {
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to Adobe After Effects on desktop.",
+          "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
         status: "No public record",
       },
       Performance: {
@@ -2659,7 +2624,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to Premiere Pro on desktop.",
+          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
         status: "No public record",
       },
       Performance: {
@@ -2680,7 +2645,7 @@ export const gradeReasons: Partial<
     SOLIDWORKS: {
       Development: {
         sentence:
-          "We couldn’t verify when SOLIDWORKS issued desktop updates because its service pack calendar was unavailable.",
+          "We couldn’t open the SOLIDWORKS service pack calendar and found no other complete list of its update dates.",
         status: "No public record",
       },
       Performance: {
@@ -2759,11 +2724,6 @@ export const gradeReasons: Partial<
           "We didn’t have MIDI files exported from Ableton Live to check how edits in Helio held up.",
         status: "Can't test yet",
       },
-      Development: {
-        sentence:
-          "Helio's GitHub change list has version numbers without dates, and we couldn't check its website for dated releases.",
-        status: "No dated releases",
-      },
       Performance: {
         sentence:
           "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app.",
@@ -2775,7 +2735,7 @@ export const gradeReasons: Partial<
     "Adobe After Effects": {
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to Adobe After Effects on desktop.",
+          "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
         status: "No public record",
       },
       Performance: {
@@ -2846,7 +2806,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to Premiere Pro on desktop.",
+          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
         status: "No public record",
       },
       Performance: {
@@ -3129,11 +3089,6 @@ export const gradeReasons: Partial<
       },
     },
     Sibelius: {
-      Development: {
-        sentence:
-          "Avid dates the desktop release of Sibelius 2026.6 to June 25, but leaves other versions undated.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
@@ -3294,8 +3249,8 @@ export const gradeReasons: Partial<
     openDAW: {
       Development: {
         sentence:
-          "We found release dates for parts of openDAW but none for the music app itself.",
-        status: "No dated releases",
+          "openDAW’s first dated release notes came out on November 30, 2026, and we found no dated releases of the app before that.",
+        status: "No public record",
       },
       Performance: {
         sentence:
@@ -3460,7 +3415,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to Premiere Pro on desktop.",
+          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
         status: "No public record",
       },
       Performance: {
@@ -3480,7 +3435,7 @@ export const gradeReasons: Partial<
     SOLIDWORKS: {
       Development: {
         sentence:
-          "We couldn’t verify when SOLIDWORKS issued desktop updates because its service pack calendar was unavailable.",
+          "We couldn’t open the SOLIDWORKS service pack calendar and found no other complete list of its update dates.",
         status: "No public record",
       },
       Performance: {
@@ -3505,7 +3460,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
+          "We couldn’t open Adobe’s release notes and found no other list that dates every Adobe Audition update.",
         status: "No public record",
       },
     },

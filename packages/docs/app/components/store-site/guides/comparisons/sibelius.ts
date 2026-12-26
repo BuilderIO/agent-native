@@ -104,10 +104,10 @@ export const sibelius: GuideData = {
       {
         id: "transpose",
         name: "Transpose a score or part",
-        values: ["unknown", "verified", "verified"],
-        note: "LilyPond transposes music by an interval in code. MuseScore Studio transposes a selection, or the whole score if nothing is selected.",
+        values: ["verified", "verified", "verified"],
+        note: "Sibelius transposes a selection or the whole score, by key or by interval. LilyPond transposes music by an interval in code. MuseScore Studio transposes a selection, or the whole score if nothing is selected.",
         sources: [
-          "",
+          "https://www.scoringnotes.com/news/sibelius-for-mobile-adds-transpose/",
           "https://handbook.musescore.org/notation/pitch/transposition",
           "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/pitches.itely",
         ],
