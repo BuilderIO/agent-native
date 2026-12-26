@@ -479,6 +479,23 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Right-click a section link in the preview and choose Check anchors.",
   },
+  "open-webui-compare-answers": {
+    intro: "See exactly what changed between two answers to the same prompt.",
+    points: [
+      "Compare words to spot a small wording change or switch to lines to review a longer rewrite.",
+      "You can pick which other reply to compare without copying either answer out of the chat.",
+    ],
+    howTo:
+      "Save the chat, choose Compare answers beside a reply and pick another reply under Compare with.",
+  },
+  "open-webui-collect-code": {
+    intro: "Save all the code blocks in one reply as a single Markdown file.",
+    points: [
+      "The blocks stay in the order you read them, so setup commands and examples stay together.",
+      "Numbered headings help you find each block, with file extensions based on the language labels.",
+    ],
+    howTo: "Choose Collect code on a reply that contains code blocks.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
