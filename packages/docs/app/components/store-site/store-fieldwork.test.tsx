@@ -335,6 +335,40 @@ it("grades FigCraft and OpenPencil from one design, and not Figma", () => {
   );
 });
 
+it("grades the two embedded whiteboards across eight charts and leaves AFFiNE untimed", () => {
+  const guide = alternatives.find((page) => page.slug === "tldraw");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBe(100);
+  expect(rows.find((row) => row.app === "Excalidraw")?.performance).toBe(100);
+  expect(rows.find((row) => row.app === "AFFiNE")?.performance).toBeNull();
+});
+
+it.each(["miro", "lucidchart", "omnigraffle"])(
+  "attributes Excalidraw’s speed to tldraw on the %s guide",
+  (slug) => {
+    const guide = alternatives.find((page) => page.slug === slug);
+    assert(guide);
+    const row = guideScores(guide).rows.find(
+      (item) => item.app === "Excalidraw",
+    );
+    const source = alternatives.find((page) => page.slug === "tldraw");
+    assert(source);
+    const result = guideScores(source).rows.find(
+      (item) => item.app === "Excalidraw",
+    );
+    assert(result?.performance != null);
+    expect(row?.performance).toBe(result.performance);
+    expect(row?.performanceNote).toContain("ran offline");
+    expect(row?.performanceHref).toBe("/apps/alternatives/tldraw/#performance");
+    expect(row?.performanceNote).toContain(
+      `${guide.name} wasn’t in that test.`,
+    );
+    expect(row?.performanceNote).toContain("3,240 seats per chart");
+    expect(row?.performanceNote).not.toContain("AFFiNE");
+  },
+);
+
 // oracle-change: drawDB and ChartDB have been timed. dbdiagram.io wasn’t in that test, so it stays untimed.
 it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
   const guide = alternatives.find((page) => page.slug === "dbdiagram-io");
@@ -434,6 +468,22 @@ it("grades AutoCAD and CADCraft on one heavy drawing and leaves LibreCAD and QCA
     );
   expect(noteOn("cadcraft")).toBeUndefined();
   expect(originalScores.performanceNote).toBeUndefined();
+});
+
+// oracle-change: Adobe Acrobat and PdfCraft completed the December 26 test. ONLYOFFICE wasn’t in it.
+it("grades Adobe Acrobat and PdfCraft on one 600-page PDF and leaves ONLYOFFICE ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "acrobat");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(52.52, 2);
+  expect(originalScores).not.toHaveProperty("performanceRange");
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("PdfCraft")).toBeCloseTo(98.36, 2);
+  expect(speed("ONLYOFFICE Document Editor")).toBeNull();
+  expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
+    3, 3,
+  ]);
 });
 
 // oracle-change: The Sibelius comparison covers First only, separate from the full product grid.
@@ -737,9 +787,8 @@ it("grades Adobe Audition, Audacity and SoundCraft with the wait our timer misse
   ]);
 });
 
-// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25.
+// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25, Acrobat when its comparison was timed on December 26.
 it.each([
-  "acrobat",
   "amplitude",
   "apple-notes",
   "notion",

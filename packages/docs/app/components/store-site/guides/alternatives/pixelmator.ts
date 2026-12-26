@@ -7,7 +7,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
   slug: "pixelmator",
   lead: "Pixelmator Pro for Mac can be bought outright or rented with Apple Creator Studio. **Compositor** and **PhotoCraft** are free, but neither lists support for Pixelmator’s PXD files. What happens to the work you already have?",
   overview:
-    "**Neither free editor lists PXD support.** Keep your original files. If you already have a Photoshop copy, open it in the free app and check the type and colors before you switch. Compositor suits posters on a recent Mac; PhotoCraft also runs on Windows and Linux.",
+    "**Neither free editor opened any of our 10 Pixelmator Pro files.** Keep your original files. If you already have a Photoshop copy, open it in the free app and check the type and colors before you switch. Compositor suits posters on a recent Mac; PhotoCraft also runs on Windows and Linux.",
   original: {
     intro:
       "Apple sells Pixelmator Pro for Mac on its own and also includes it in Apple Creator Studio.",
@@ -283,17 +283,17 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         {
           app: "Compositor",
           cells: [
-            { status: "unknown", text: "No PXD support listed" },
+            { status: "missing", text: "0 of 10 opened" },
             { status: "partial", text: "10 of 19 passed in 1.9.5" },
-            "Keep your .pxd original. Compositor’s documentation lists no PXD support and we haven’t tried opening one. All ten PSDs that passed in 1.9.5 came back less editable. We haven’t repeated that test in 2.1.1.",
+            "Compositor 2.1.1 couldn’t read any of the 10 PXD files. All ten PSDs that passed in 1.9.5 came back less editable. We haven’t repeated that test in 2.1.1.",
           ],
         },
         {
           app: "PhotoCraft",
           cells: [
-            { status: "unknown", text: "No PXD support listed" },
+            { status: "missing", text: "0 of 10 opened" },
             { status: "partial", text: "16 of 19 passed (web edition)" },
-            "We have not tested opening a .pxd file in PhotoCraft; its documentation lists no PXD support. The count is from the web edition, version 0.24.6. In the Mac app, poster text stayed editable in Photoshop.",
+            "PhotoCraft’s web edition 0.24.6 didn’t recognize the PXD format. We tested PSDs separately in the same edition. In the Mac app, poster text stayed editable in Photoshop.",
           ],
         },
       ],

@@ -18,7 +18,7 @@ After every job, a script checked the names, sizes, contents and executable mark
 
 December 25, 2026 · We timed muCommander 1.6.2 in three rounds on another M4 Mac mini with 10 cores and 16 GB of memory, also on macOS 26.6.2. We used the same files, packed again for muCommander. RustyFiles gets a C (70.3) and muCommander a D (31.8).
 
-We show Finder's times without a grade. When we repeated Finder's test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%. The other two grades would stay the same even with a 20% difference.
+When we repeated Finder's test on a second Mac of the same model, it was 5 to 9% faster in every job. Finder's grade is close: leaving out round 2 or round 4 would make it a D instead of a C, and the scores without single rounds run from 49.1 to 54.5. The other two grades would stay the same even with a 20% difference in Finder's times.
 
 Our window checks ran in all three tests, but we didn't record how much time they took.
 

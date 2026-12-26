@@ -493,7 +493,7 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
         "",
         copy.description,
         "",
-        `- Replaces or augments: ${copy.replaces}`,
+        `- ${copy.replaces}`,
         `- CLI: \`${template.cliCommand}\``,
         template.demoUrl
           ? (newerHosted.has(template.slug)

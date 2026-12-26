@@ -27,6 +27,9 @@ const tones = {
 function Features({ sample, to }: { sample: ReviewSample; to: string }) {
   return (
     <div className="grid content-start gap-2">
+      {sample.editionNote && (
+        <p className={"m-0 text-sm " + muted}>{sample.editionNote}</p>
+      )}
       <table className="my-0 w-full table-fixed border-collapse text-start text-[15px]">
         <thead>
           <tr className={"border-b " + line}>

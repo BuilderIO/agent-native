@@ -16,7 +16,7 @@ export const gradeReasons: Partial<
     Helio: {
       Compatibility: {
         sentence:
-          "We didn’t have MIDI files exported from Ableton Live to check how edits in Helio held up.",
+          "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio.",
         status: "Can't test yet",
       },
       Performance: {
@@ -39,20 +39,8 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/acrobat": {
-    "Adobe Acrobat": {
-      Performance: {
-        sentence:
-          "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
-        status: "Not graded",
-      },
-    },
-    PdfCraft: {
-      Performance: {
-        sentence:
-          "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
-        status: "Not graded",
-      },
-    },
+    "Adobe Acrobat": {},
+    PdfCraft: {},
     "ONLYOFFICE Document Editor": {
       Performance: {
         sentence:
@@ -75,11 +63,6 @@ export const gradeReasons: Partial<
       },
     },
     EffectCraft: {
-      Compatibility: {
-        sentence:
-          "We built these 20 projects ourselves, and we couldn’t find 10 by other people that we’re allowed to use, so there’s no file grade.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
@@ -151,8 +134,8 @@ export const gradeReasons: Partial<
     AFFiNE: {
       Performance: {
         sentence:
-          "We haven’t timed AFFiNE here, because our Apple Notes test ended without a speed grade.",
-        status: "Can't test yet",
+          "We tried AFFiNE and Memos on Linux. Only pasting and importing notes took long enough to time, and we need three such jobs for a grade.",
+        status: "Not graded",
       },
     },
     "Apple Notes": {
@@ -305,7 +288,7 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "We made 10 sample chats from published recipes but didn’t finish importing them into Open WebUI.",
+          "Open WebUI’s default setup asks you to create an administrator account. We didn’t create one, so we couldn’t test importing our 10 sample chats.",
         status: "Not tested",
       },
       Performance: {
@@ -451,7 +434,7 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+          "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We couldn’t reopen them in Visual Studio Code to finish the test.",
         status: "Not tested",
       },
     },
@@ -571,7 +554,7 @@ export const gradeReasons: Partial<
     "GenOffice Sheets": {
       Performance: {
         sentence:
-          "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
+          "We haven’t timed GenOffice Sheets. In our 120,000-row workbook, the version we used on December 22, 2026, didn’t recalculate and refused to sort or refresh the PivotTable, so it couldn’t do the same jobs as Excel.",
         status: "Not tested",
       },
       "User feedback": {
@@ -627,11 +610,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/final-cut-pro": {
     FilmCraft: {
-      Compatibility: {
-        sentence:
-          "We couldn’t find 10 published Final Cut projects with their footage to try in FilmCraft.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "FilmCraft gets no speed grade. Its web edition stopped working twice with 4K files while we prepared the test.",
@@ -641,7 +619,7 @@ export const gradeReasons: Partial<
     "Final Cut Pro": {
       Performance: {
         sentence:
-          "We couldn’t finish a fair speed test of Final Cut Pro on December 24.",
+          "Kdenlive quit twice while we were setting up the speed test on December 24, and we don’t know why. The next day we tried another Mac, where we weren’t signed in to the App Store. Final Cut Pro asked for a subscription there, so we couldn’t grade its speed.",
         status: "Not graded",
       },
     },
@@ -657,11 +635,6 @@ export const gradeReasons: Partial<
         sentence:
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "We show Finder’s times without a grade. When we repeated Finder’s test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%.",
-        status: "Not graded",
       },
     },
     RustyFiles: {
@@ -1052,11 +1025,6 @@ export const gradeReasons: Partial<
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
       },
-      Performance: {
-        sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
-      },
     },
     Lucidchart: {
       Compatibility: {
@@ -1188,11 +1156,6 @@ export const gradeReasons: Partial<
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
       },
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
-        status: "Not tested",
-      },
     },
     "Mermaid Live Editor": {
       Development: {
@@ -1258,11 +1221,6 @@ export const gradeReasons: Partial<
         sentence:
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed Excalidraw against OmniGraffle, because Excalidraw couldn’t open OmniGraffle’s files as shapes we could edit.",
-        status: "Not tested",
       },
     },
     "Graphviz Online": {
@@ -1355,7 +1313,7 @@ export const gradeReasons: Partial<
     Thunderbird: {
       Performance: {
         sentence:
-          "We haven’t timed Thunderbird against Outlook, because we don’t have a separate Microsoft mailbox for testing.",
+          "We haven’t timed Thunderbird against Outlook, because we have no test mailbox with the same mail in both apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1424,22 +1382,12 @@ export const gradeReasons: Partial<
   },
   "alternatives/pixelmator": {
     Compositor: {
-      Compatibility: {
-        sentence:
-          "We found only three published Pixelmator Pro files to test and we need ten before we can give a grade.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence: enUS.feedback.threeRecent,
         status: "Too few reports",
       },
     },
     PhotoCraft: {
-      Compatibility: {
-        sentence:
-          "We found only three published Pixelmator Pro files to test and we need ten before we can give a grade.",
-        status: "Not graded",
-      },
       Performance: {
         sentence: "PhotoCraft wasn’t part of our Pixelmator Pro speed test.",
         status: "Not tested",
@@ -1473,6 +1421,11 @@ export const gradeReasons: Partial<
         sentence:
           "Google’s announcements don’t show when Slides updates reached everyone in each of the 12 months.",
         status: "No public record",
+      },
+      Performance: {
+        sentence:
+          "We couldn’t find a fair way to time Google Slides against the other apps here. It works with Google’s servers, so our times would partly measure the internet connection.",
+        status: "Can't test yet",
       },
     },
     "Microsoft PowerPoint": {
@@ -1604,11 +1557,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/substance-3d-painter": {
     ArmorPaint: {
-      Compatibility: {
-        sentence:
-          "We didn’t have a copy of ArmorPaint available to try opening a Painter project.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We tried our own build of ArmorPaint on Linux. We haven’t bought the Mac app or timed it against Painter.",
@@ -1629,11 +1577,6 @@ export const gradeReasons: Partial<
       },
     },
     TextureCraft: {
-      Compatibility: {
-        sentence:
-          "TextureCraft lists no support for Painter projects, and we couldn’t get a project we had permission to test.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
@@ -1768,11 +1711,6 @@ export const gradeReasons: Partial<
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded Excalidraw and tldraw for speed. In a trial run with a 995-shape board, both apps finished every job in under half a second, too quick for a fair grade.",
-        status: "Not graded",
-      },
     },
     tldraw: {
       Compatibility: {
@@ -1785,16 +1723,11 @@ export const gradeReasons: Partial<
           "The release notes we found cover tools for developers, so they can’t tell us when the tldraw web app changed.",
         status: "No dated releases",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded Excalidraw and tldraw for speed. In a trial run with a 995-shape board, both apps finished every job in under half a second, too quick for a fair grade.",
-        status: "Not graded",
-      },
     },
     AFFiNE: {
       Performance: {
         sentence:
-          "We haven’t timed AFFiNE, because its import list has no entry for tldraw boards.",
+          "We tested two drawing editors inside our own web pages. We didn’t run AFFiNE’s workspace in those pages.",
         status: "Not tested",
       },
     },
@@ -1888,7 +1821,7 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+          "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We couldn’t reopen them in Visual Studio Code to finish the test.",
         status: "Not tested",
       },
     },
@@ -2019,7 +1952,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2092,7 +2026,7 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+          "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We couldn’t reopen them in Visual Studio Code to finish the test.",
         status: "Not tested",
       },
     },
@@ -2101,6 +2035,13 @@ export const gradeReasons: Partial<
         sentence:
           "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
         status: "Not graded",
+      },
+    },
+    Cursor: {
+      Performance: {
+        sentence:
+          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
+        status: "Not tested",
       },
     },
   },
@@ -2271,11 +2212,6 @@ export const gradeReasons: Partial<
       },
     },
     EffectCraft: {
-      Compatibility: {
-        sentence:
-          "We built these 20 projects ourselves, and we couldn’t find 10 by other people that we’re allowed to use, so there’s no file grade.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
@@ -2289,11 +2225,6 @@ export const gradeReasons: Partial<
         sentence:
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
-      },
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
-        status: "Not tested",
       },
     },
     Miro: {
@@ -2431,7 +2362,7 @@ export const gradeReasons: Partial<
     Helio: {
       Compatibility: {
         sentence:
-          "We didn’t have MIDI files exported from Ableton Live to check how edits in Helio held up.",
+          "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2821,7 +2752,7 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "We made 10 sample chats from published recipes but didn’t finish importing them into Open WebUI.",
+          "Open WebUI’s default setup asks you to create an administrator account. We didn’t create one, so we couldn’t test importing our 10 sample chats.",
         status: "Not tested",
       },
       Performance: {
@@ -2960,20 +2891,8 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/pdfcraft": {
-    "Adobe Acrobat": {
-      Performance: {
-        sentence:
-          "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
-        status: "Not graded",
-      },
-    },
-    PdfCraft: {
-      Performance: {
-        sentence:
-          "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
-        status: "Not graded",
-      },
-    },
+    "Adobe Acrobat": {},
+    PdfCraft: {},
   },
   "reviews/photocraft": {
     "Adobe Photoshop": {
@@ -3019,6 +2938,13 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
+    Umami: {
+      Performance: {
+        sentence:
+          "Amplitude only works in a signed-in online account, so we haven’t timed Umami against it.",
+        status: "Not tested",
+      },
+    },
   },
   "reviews/qcad": {
     "QCAD Community": {
@@ -3040,11 +2966,6 @@ export const gradeReasons: Partial<
         sentence:
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "We show Finder’s times without a grade. When we repeated Finder’s test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%.",
-        status: "Not graded",
       },
     },
     RustyFiles: {
@@ -3264,11 +3185,6 @@ export const gradeReasons: Partial<
       },
     },
     TextureCraft: {
-      Compatibility: {
-        sentence:
-          "TextureCraft lists no support for Painter projects, and we couldn’t get a project we had permission to test.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
@@ -3336,6 +3252,13 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
+        status: "Not tested",
+      },
+    },
+    Cursor: {
+      Performance: {
+        sentence:
+          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
         status: "Not tested",
       },
     },

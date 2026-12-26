@@ -424,7 +424,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "FilmCraft’s list is for version 0.21.1. We haven’t opened a Final Cut Pro project in it.",
+        "FilmCraft 0.21.1 read all 11 FCPXML files we tried. None kept the titles on the main timeline. Ten timelines had no video items and one kept three nested clips.",
     },
     body: "**Before you switch, save captions as SRT and back up the footage.** A finished movie lets you check the cut, but it won’t give you back the separate shots, titles and audio tracks.",
     evidence: {

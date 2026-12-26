@@ -1,3 +1,4 @@
+import { acrobatPerformance } from "../acrobat-performance";
 import {
   clipSlide,
   pdfcraftOcr,
@@ -70,6 +71,7 @@ export const pdfcraft: AppGuide = {
   comparison: "Features: can PdfCraft replace Acrobat?",
   tradeoff:
     "PdfCraft covers reading, commenting and rearranging pages, **but can’t add a trusted signing timestamp** like Acrobat or scan directly from a paper scanner without a separate app.",
+  performance: acrobatPerformance.summary,
   compatibility: {
     heading: "What changes when you save a PDF in PdfCraft?",
     table: {

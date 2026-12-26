@@ -37,7 +37,14 @@ export const effectcraft: AppGuide = {
       columns: ["Result", "What to expect"],
       rows: [
         {
-          app: "After Effects project (.aep) in the web edition",
+          app: "Published After Effects projects (.aep)",
+          cells: [
+            { status: "partial", text: "13 of 16 matched on opening" },
+            "All 16 opened. Three differed in nested composition settings, preview resolution or composition size and duration. These small files had no external footage.",
+          ],
+        },
+        {
+          app: "Our video projects after relinking and saving",
           cells: [
             { status: "missing", text: "0 of 20 intact" },
             "Videos stay missing until you choose each clip again. After we did that and saved, 8 of the 20 projects had lost video layers.",
@@ -74,7 +81,7 @@ export const effectcraft: AppGuide = {
       "After Effects is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We built 20 different projects in After Effects from public video clips. They aren’t projects downloaded from other people. In EffectCraft’s web edition (0.26.0), the videos in the projects we made were missing until we chose each clip again.",
+      "We graded opening only, using 16 small projects from Fortiche’s py-aep collection. We compared 40 compositions with their published data. Separately, we built 20 different projects in After Effects from public video clips. They aren’t projects downloaded from other people. In EffectCraft’s web edition (0.26.0), the videos in the projects we made were missing until we chose each clip again.",
     ],
     [
       "For the file check, we opened each project in EffectCraft’s web edition (0.26.0), chose each missing clip again, edited a title and moved a keyframe. We saved each project and reopened it in EffectCraft. A missing video layer meant the project failed. We opened 13 of the 20 saved copies in After Effects, including one that had lost a video layer. We didn’t open the other seven in After Effects because they had already lost video layers in EffectCraft. The title and the moved keyframe stayed editable in all 13. Two AI models that didn’t know which file was which compared the pictures for the 12 projects that kept their video layers. Both rejected all 12. We first opened the saved copies from a separate folder. We then opened those 12 again from the folder with the original projects, leaving the clips where the originals expect them. After Effects showed the same color bars. In a separate check, After Effects opened a simple practice project with the moved keyframe still editable. That project wasn’t one of the 20. We ran the same 20 projects twice. The count comes from the first run, where we chose the missing clips again. After seeing that result, we ran them again and left the missing clips alone.",

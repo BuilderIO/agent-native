@@ -81,7 +81,7 @@ export const texturecraft: AppGuide = {
           app: "Painter project (.spp)",
           cells: [
             { status: "missing", text: "No SPP reader" },
-            "The roadmap entry for 0.6.1, last reviewed on November 25, 2026, says the app has no SPP reader and can’t save to SPP.",
+            "TextureCraft’s command-line tool rejected all 12 Painter projects. Its roadmap says there’s no SPP reader.",
           ],
         },
         {
@@ -174,7 +174,7 @@ export const texturecraft: AppGuide = {
   takeaway:
     "**Try TextureCraft on a new prop** if you want to paint and mask materials for free. Start with a model the size you normally work on. Save the project, reopen it and check an export in the app where you’ll use it.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls.",
   feedback:
-    "We checked the same 16 features for Painter and TextureCraft. We used TextureCraft 0.7.4’s command-line tool for layers and masks, edge wear, baking and rendering, then opened the finished camera on Mac. We also painted and exported textures in TextureCraft 0.7.3 on Mac. We used the makers’ documentation, release notes and public code for the other rows. We took Painter’s features from Adobe’s documentation.\n\nFull support earns one point and partial support earns half. We count unknowns as missing and again with those rows omitted. We show the lower score only if the letter stays the same and no more than one in five rows is unknown. SPP is Painter’s own format, so we count its Compatibility as 100. We didn’t test compatibility separately. We haven’t tried opening a Painter project in TextureCraft web 0.7.3. Neither app has a performance grade.\n\nBug reports illustrate problems and don’t count toward user feedback grades.",
+    "We checked the same 16 features for Painter and TextureCraft. We used TextureCraft 0.7.4’s command-line tool for layers and masks, edge wear, baking and rendering, then opened the finished camera on Mac. We also painted and exported textures in TextureCraft 0.7.3 on Mac. We used the makers’ documentation, release notes and public code for the other rows. We took Painter’s features from Adobe’s documentation.\n\nFull support earns one point and partial support earns half. We count unknowns as missing and again with those rows omitted. We show the lower score only if the letter stays the same and no more than one in five rows is unknown. Painter is the reference for SPP files. We tested opening 12 published projects with TextureCraft’s 0.7.3 command-line tool on Linux. It rejected all 12. We didn’t repeat this test in the web edition. Neither app has a performance grade.\n\nBug reports illustrate problems and don’t count toward user feedback grades.",
   method: [
     [
       {

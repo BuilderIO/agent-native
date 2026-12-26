@@ -1,3 +1,4 @@
+import { acrobatPerformance } from "../acrobat-performance";
 import type { OriginalGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -44,6 +45,7 @@ export const acrobat: OriginalGuide = {
     },
   ],
   guideLink: "Compare Acrobat alternatives",
+  performance: acrobatPerformance,
   studies: [
     {
       kind: "images",

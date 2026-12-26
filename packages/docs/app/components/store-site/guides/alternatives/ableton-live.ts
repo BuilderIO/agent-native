@@ -258,7 +258,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "No .als loader in its code" },
             { status: "partial", text: "MIDI for parts to rewrite" },
-            "Helio 3.18’s source opens .helio and MIDI files; no loader for a Live Set appears in the code, and we could not try one ourselves because the maker publishes no release build we may use. Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio for use in an app such as openDAW.",
+            "Helio 3.18’s code opens .helio and MIDI files. We found no Live Set reader. We built the app on a Mac but didn’t have a verified empty Live Set to try. Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio for use in an app such as openDAW.",
           ],
         },
       ],

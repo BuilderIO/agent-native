@@ -53,10 +53,11 @@
     }
   },
   "after-effects": {
-    "label": "Projects that opened correctly",
-    "total": 20,
+    "label": "After Effects projects that matched the composition checks",
+    "total": 16,
     "passed": {
-      "HyperFrames": 0
+      "HyperFrames": 0,
+      "EffectCraft": 13
     },
     "totals": {
       "HyperFrames": 1
@@ -65,11 +66,11 @@
       "HyperFrames": "HyperFrames 0.10.42 can’t open After Effects projects (.aep)"
     },
     "notes": {
-      "HyperFrames": "Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64). None of the 762 installed files has a .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. HyperFrames can play Lottie animations exported from After Effects, which is a separate file."
+      "HyperFrames": "Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64). None of the 762 installed files has a .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. HyperFrames can play Lottie animations exported from After Effects, which is a separate file.",
+      "EffectCraft": "EffectCraft 0.26.0 opened all 16 in Chrome 159 on macOS 26.6.2. We checked names, dimensions, frame rates, durations, layer counts, backgrounds, work areas and nested composition settings. Three files differed from the published data. One lost two settings for nested compositions, one used automatic resolution and one opened at 1920 × 1080 instead of 100 × 100. Every import warned about frame numbering. That warning alone didn’t count as a failure."
     },
-    "counts": {
-      "EffectCraft": "0 of 20 projects opened correctly. We made the projects ourselves. There’s no grade, because we don’t have 10 by other people that we’re allowed to use."
-    }
+    "openingOnly": true,
+    "note": "Graded on 16 small After Effects projects published by Fortiche in py-aep, with 40 compositions and no external footage. We compared the imported compositions with the accompanying data. We didn’t test rendered frames or saving back to After Effects."
   },
   "dbdiagram-io": {
     "label": "Published designs that came back complete",
@@ -190,15 +191,24 @@
     }
   },
   "final-cut-pro": {
-    "label": "Projects from other editors",
+    "label": "FCPXML projects that kept their titles",
     "total": 1,
     "passed": {
       "Kdenlive": 0,
-      "Shotcut": 0
+      "Shotcut": 0,
+      "FilmCraft": 0
     },
     "instead": {
       "Kdenlive": "No way to open Final Cut Pro projects",
       "Shotcut": "No way to open Final Cut Pro projects"
+    },
+    "openingOnly": true,
+    "totals": {
+      "FilmCraft": 11
+    },
+    "note": "Graded on 11 published FCPXML projects from TheAcharya’s OpenFCPXMLKit. Each had titles and needed no external footage. The files used versions 1.9, 1.11, 1.13 and 1.14. We checked the imported timeline without sending it back to Final Cut Pro.",
+    "notes": {
+      "FilmCraft": "FilmCraft 0.21.1 in Chrome 159 on macOS 26.6.2 read all 11 files. Ten timelines had no video items. The other kept three nested clips but lost the two titles on the main timeline."
     }
   },
   "autocad": {
@@ -321,14 +331,34 @@
       "openDAW": "Can’t open Ableton Live Sets"
     }
   },
-  "substance-3d-painter": {
-    "label": "Substance 3D Painter projects (.spp)",
-    "total": 1,
+  "pixelmator": {
+    "label": "Pixelmator Pro files that opened, opening only",
+    "total": 10,
+    "openingOnly": true,
     "passed": {
+      "Compositor": 0,
+      "PhotoCraft": 0
+    },
+    "note": "Graded on 10 published Pixelmator Pro files (.pxd) from four public projects. We tested opening on an Apple silicon Mac running macOS 27.3.1. We checked the contents of each file archive before testing.",
+    "notes": {
+      "Compositor": "Compositor 2.1.1 said it couldn’t read any of the 10 images. Its list of supported image types omits PXD. A PNG opened in the same session.",
+      "PhotoCraft": "PhotoCraft’s web edition 0.24.6 in Chrome 159 rejected each file as an unrecognized type. Its file importer reports that error when it can’t identify the image format."
+    }
+  },
+  "substance-3d-painter": {
+    "label": "Substance 3D Painter projects that opened, opening only",
+    "total": 12,
+    "openingOnly": true,
+    "passed": {
+      "TextureCraft": 0,
+      "ArmorPaint": 0,
       "Material Maker": 0
     },
-    "instead": {
-      "Material Maker": "Can’t open Substance 3D Painter projects"
+    "note": "Graded on 12 published Painter projects (.spp) from MozillaReality and Project Customer. We verified each download against its published size and checksum, then tried the same 12 files in each app on Ubuntu 24.04.",
+    "notes": {
+      "TextureCraft": "TextureCraft 0.7.3’s command-line tool rejected all 12 as an unsupported format. Its roadmap says it has no SPP reader. The tool opened an OBJ model.",
+      "ArmorPaint": "We built ArmorPaint from source, version 26.11. Its project reader expects .arm files. It reported an unknown format for all 12 Painter projects and imported a PNG texture.",
+      "Material Maker": "Material Maker 1.8 accepts .ptex and .mmpp projects. Dropping each of the 12 Painter files into the editor left the blank project unchanged. Its sample .ptex project opened."
     }
   },
   "substance-3d-designer": {
@@ -567,7 +597,7 @@
     "total": 10,
     "note": "We asked each app to read the name and version in 10 published npm packages, add one blank line at the end of package.json and leave all other files unchanged. We ran them offline on Ubuntu 24.04 with scripted replies.",
     "counts": {
-      "OpenCode": "OpenCode 1.19.6 kept the edit in all 9 valid tests. Our script asked for the wrong edit in the tenth package, agent-base, leaving too few files to grade.",
+      "OpenCode": "Version 1.19.6 saved the exact edit in 10 of 10 projects. We checked all 74 files and found no other changes. Visual Studio Code couldn’t start to reopen the projects, so we haven’t graded the round trip.",
       "Codex CLI": "Codex CLI 0.180.0 kept the edit in 9 verified cases. Our check expected the wrong line ending in the tenth package, agent-base, leaving too few verified results for a grade."
     },
     "passed": {}
