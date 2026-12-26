@@ -30,24 +30,6 @@ export const syncthing: AppGuide = {
       height: 1330,
       alt: "Ignore Patterns for the Earth from Above folder, with /Archive and *.tmp on separate lines",
     },
-    {
-      src: "/store-preview/guides/dropbox/syncthing-dec23-recent.png",
-      width: 1800,
-      height: 816,
-      alt: "Recent changes from Studio Mac, including three entries for Captions.txt and a deletion for Red Dunes.jpg",
-    },
-    {
-      src: "/store-preview/guides/dropbox/syncthing-dec23-versioning.png",
-      width: 1800,
-      height: 1490,
-      alt: "Staggered File Versioning with a maximum age of 365 days and a cleanup interval of 3,600 seconds",
-    },
-    {
-      src: "/store-preview/guides/dropbox/syncthing-dec23-versions.png",
-      width: 1800,
-      height: 820,
-      alt: "Restore Versions lists Captions.txt and Red Dunes.jpg with neither selected",
-    },
   ],
   headline: "How do I share a folder?",
   body: "**Start with the two computers you want to connect.** Syncthing’s setup guide says to add the laptop’s device ID on the desktop and the desktop’s ID on the laptop. Share a folder from one computer, then accept it on the other and choose where to save it.\n\nDropbox is simpler when a file has to reach a client. On a Mac, you can copy a link from Finder, and the client can open it in a browser.",
@@ -164,6 +146,18 @@ export const syncthing: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "Syncthing",
+              detail: "Two copies on one Mac",
+              src: "/store-preview/guides/dropbox/syncthing-dec23-recent.png",
+              alt: "Recent changes from Studio Mac, including three entries for Captions.txt and a deletion for Red Dunes.jpg",
+              width: 1800,
+              height: 816,
+            },
+          ],
+        },
+        {
           text: [
             "One Syncthing user on Hacker News describes keeping a home server online. If it keeps a copy and stays on, the desktop and laptop can each connect to it at different times.",
           ],
@@ -205,6 +199,26 @@ export const syncthing: AppGuide = {
         {
           text: [
             "**Only if you turned on versioning beforehand.** Syncthing’s versioning guide says a device can save an older copy when it receives a change from another device. It’s off by default, and you choose it separately for each folder on each device.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Syncthing",
+              detail: "Versioning setting",
+              src: "/store-preview/guides/dropbox/syncthing-dec23-versioning.png",
+              alt: "Staggered File Versioning with a maximum age of 365 days and a cleanup interval of 3,600 seconds",
+              width: 1800,
+              height: 1490,
+            },
+            {
+              label: "Syncthing",
+              detail: "Restore Versions",
+              src: "/store-preview/guides/dropbox/syncthing-dec23-versions.png",
+              alt: "Restore Versions lists Captions.txt and Red Dunes.jpg with neither selected",
+              width: 1800,
+              height: 820,
+            },
           ],
         },
         {
