@@ -2170,9 +2170,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
     },
     TinyPNG: {
@@ -2199,9 +2198,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -3757,9 +3755,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
     },
     TinyPNG: {
