@@ -1,6 +1,7 @@
 import { ActionContractError } from "@agent-native/core";
 import { defineAction } from "@agent-native/core/action";
 import {
+  loadAwarenessRowsStrict,
   withPreparedYDocMutation,
   type PreparedYDocMutationLease,
 } from "@agent-native/core/collab";
@@ -17,6 +18,7 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { isLiveBodyWriterPage } from "../server/lib/live-body-writer.js";
 import { updateToPage } from "../server/lib/live-page.js";
+import { takesOutOthersText } from "../server/lib/open-editors.js";
 import { compareLiveBody, materializeLiveBody } from "../shared/live-body.js";
 import { withContentRecoverySaveContext } from "./_content-save-outcomes.js";
 import {
@@ -75,12 +77,18 @@ function readsAs(live: Y.Doc, content: string): boolean {
   }
 }
 
-/** Brings a live copy that reads `draft` to `saved`; null if that fails. */
-function updateFromDraft(
+/**
+ * Brings a live copy that reads `draft` to `saved`; null if that fails, or if
+ * it would take out what someone else is typing. A draft is what its editor
+ * showed, so it can hold that too, and that person hasn't chosen anything.
+ */
+async function updateFromDraft(
+  documentId: string,
   live: Y.Doc,
   draft: string,
   saved: string,
-): Uint8Array | null {
+  editorClientId: number | undefined,
+): Promise<Uint8Array | null> {
   const update = updateToPage(live, draft, saved);
   if (!update) return null;
   const copy = new Y.Doc();
@@ -88,7 +96,10 @@ function updateFromDraft(
     Y.applyUpdate(copy, Y.encodeStateAsUpdate(live));
     Y.applyUpdate(copy, update);
     const after = compareLiveBody(materializeLiveBody(copy), saved);
-    return after === "match" || after === "equivalent" ? update : null;
+    if (after !== "match" && after !== "equivalent") return null;
+    return (await takesOutOthersText(documentId, live, copy, editorClientId))
+      ? null
+      : update;
   } finally {
     copy.destroy();
   }
@@ -143,6 +154,8 @@ export default defineAction({
       choice: z.literal("use_saved"),
       ...exactDraft,
       expectedDocumentUpdatedAt: z.string().min(1),
+      // The Yjs client of the editor the choice was made in, if one is open.
+      editorClientId: z.number().int().nonnegative().optional(),
     }),
     z.object({
       choice: z.literal("save_separately"),
@@ -495,10 +508,12 @@ export default defineAction({
           assertAgentsMayEditPageText(currentDocument, ctx);
           // The choice stands without this too, so a page it can't be done on
           // is no reason to refuse the choice.
-          const update = updateFromDraft(
+          const update = await updateFromDraft(
+            args.documentId,
             live.doc,
             draft.content,
             currentDocument.content,
+            input.choice === "use_saved" ? input.editorClientId : undefined,
           );
           if (update) {
             Y.applyUpdate(live.doc, update);
@@ -1019,15 +1034,18 @@ export default defineAction({
     }
 
     if (args.choice === "use_saved") {
-      const claimed =
+      const changesLiveCopy =
         input.choice === "use_saved" &&
-        !(await isLiveBodyWriterPage(args.documentId))
-          ? await withPreparedYDocMutation(
-              args.documentId,
-              undefined,
-              claimExactDraft,
-            )
-          : await claimExactDraft();
+        !(await isLiveBodyWriterPage(args.documentId));
+      // Creates the presence table, which the transaction can't do itself.
+      if (changesLiveCopy) await loadAwarenessRowsStrict(args.documentId);
+      const claimed = changesLiveCopy
+        ? await withPreparedYDocMutation(
+            args.documentId,
+            undefined,
+            claimExactDraft,
+          )
+        : await claimExactDraft();
       if (claimed.status === "document_conflict") return claimed;
       if (claimed.status === "resolved")
         return { status: "resolved" as const, choice: args.choice };

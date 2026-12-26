@@ -1515,6 +1515,7 @@ export function useResolvePreviewDocumentDraft() {
       expectedDraftTitle: string;
       expectedDraftContent: string;
       expectedDocumentUpdatedAt?: string;
+      editorClientId?: number;
     }
   >("resolve-preview-document-draft", {
     invalidates: (result, { documentId }) => [

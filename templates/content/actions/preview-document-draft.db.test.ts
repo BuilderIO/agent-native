@@ -4,7 +4,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { ActionContractError } from "@agent-native/core";
-import { applyUpdate, getState } from "@agent-native/core/collab";
+import {
+  applyUpdate,
+  getState,
+  loadAwarenessRowsStrict,
+} from "@agent-native/core/collab";
+import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -305,6 +310,75 @@ describe("private preview document drafts", () => {
       .where(eq(schema.documentVersions.documentId, documentId));
     expect(filed).toEqual([{ content }]);
   });
+
+  it.each([
+    { peer: "open", asked: "from its editor", kept: true },
+    { peer: "open", asked: "without an editor", kept: true },
+    { peer: "closed", asked: "from its editor", kept: false },
+    { peer: "gone for 20 s", asked: "from its editor", kept: false },
+    { peer: "none", asked: "from its editor", kept: false },
+  ])(
+    "Use saved version leaves another open editor's typing alone (peer $peer, asked $asked)",
+    async ({ peer, asked, kept }) => {
+      const documentId = await createDocument();
+      await applyUpdate(documentId, pageState("Server body"));
+      const type = async (at: "start" | "end", text: string) => {
+        const doc = new Y.Doc();
+        Y.applyUpdate(doc, await getState(documentId));
+        const line = doc.getXmlFragment("default").get(0);
+        const words = line instanceof Y.XmlElement ? line.get(0) : null;
+        if (!(words instanceof Y.XmlText)) throw new Error("No text to edit");
+        words.insert(at === "start" ? 0 : words.length, text);
+        await applyUpdate(documentId, Y.encodeStateAsUpdate(doc));
+        return doc;
+      };
+      const chooser = await type("end", " mine");
+      const other = peer === "none" ? null : await type("start", "bee ");
+      await loadAwarenessRowsStrict(documentId);
+      const present = (doc: Y.Doc, ago: number, cleared: boolean) =>
+        getDbExec().execute({
+          sql: "INSERT INTO _collab_awareness (doc_id, client_id, state, last_seen, cleared) VALUES (?, ?, ?, ?, ?)",
+          args: [documentId, doc.clientID, "{}", Date.now() - ago, cleared],
+        });
+      await present(chooser, 0, false);
+      if (other)
+        await present(other, peer === "open" ? 0 : 20_000, peer === "closed");
+
+      const content = `${other ? "bee " : ""}Server body mine`;
+      const draft = {
+        ...payload(content),
+        deferredReason: "conflict" as const,
+      };
+      await asUser(OWNER, () =>
+        updateDraft.run({
+          operation: "upsert",
+          documentId,
+          expectedVersion: null,
+          draft,
+        }),
+      );
+      expect(
+        await asUser(OWNER, () =>
+          resolveDraft.run({
+            choice: "use_saved",
+            documentId,
+            expectedDraftVersion: 1,
+            expectedDraftTitle: draft.title,
+            expectedDraftContent: content,
+            expectedDocumentUpdatedAt: documentUpdatedAt(documentId),
+            ...(asked === "from its editor"
+              ? { editorClientId: chooser.clientID }
+              : {}),
+          }),
+        ),
+      ).toMatchObject({ status: "resolved" });
+      const live = new Y.Doc();
+      Y.applyUpdate(live, await getState(documentId));
+      expect(materializeLiveBody(live)).toMatchObject({
+        markdown: kept ? content : "Server body",
+      });
+    },
+  );
 
   it.each(["", " and a peer edit"])(
     "Use saved version retires only the reviewed typing (extra %j)",
