@@ -484,6 +484,7 @@ credit(
   libraryOfCongress("/store-preview/apps/CREDITS.txt"),
   "/store-preview/apps/figcraft-clip.mp4",
   "/store-preview/guides/figcraft/figcraft-cards-clip.mp4",
+  "/store-preview/guides/figcraft/figcraft-cards-widths.webp",
 );
 credit(
   libraryOfCongress("/store-preview/mods/CREDITS.txt"),
@@ -582,8 +583,11 @@ note(
   "/store-preview/guides/figcraft/figcraft-component-before.webp",
   "/store-preview/guides/figcraft/figcraft-component-after.webp",
   "/store-preview/guides/figcraft/figcraft-prototype-link.webp",
+  "/store-preview/guides/figcraft/figcraft-prototype-link-close.webp",
   "/store-preview/guides/figcraft/figcraft-prototype-play.webp",
   "/store-preview/guides/figcraft/figcraft-developer.webp",
+  "/store-preview/guides/figcraft/figcraft-button-css.webp",
+  "/store-preview/guides/figcraft/figcraft-order-button.webp",
   "/store-preview/guides/figcraft/figcraft-component-before-close.webp",
   "/store-preview/guides/figcraft/figcraft-component-after-close.webp",
   "/store-preview/guides/figcraft/figcraft-prototype-play-close.webp",
