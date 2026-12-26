@@ -4,21 +4,61 @@
       "h": "a4deb1175129",
       "t": "FigCraft 评测 2027：它能取代 Figma 吗？"
     },
-    "rev:figcraft:desc": {
-      "h": "d0f28a27dc4e",
-      "t": "FigCraft 是一款免费的开源设计应用，可离线运行。它支持绘图、制作原型和向开发者交付设计，但导入 Figma 文件时可能会丢失注释和图案填充。"
-    },
     "rev:figcraft:edition": {
       "h": "7e475123c125",
       "t": "测试于 2026 年 12 月 · FigCraft 网页版 0.20.0 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "fb3e8a7286f1",
-      "t": "如果您熟悉 Figma，在 FigCraft 中绘制画框并将它链接到下一个界面会让您觉得很熟悉。更大的问题是，您的团队能否处理您发回去的文件。"
+      "h": "55ed79ec3338",
+      "t": "FigCraft 可让您免费离线设计网站并制作应用原型。它最适合不需要可编辑 Figma 文件的个人项目。"
+    },
+    "rev:figcraft:choice": {
+      "h": "49a6d049000b",
+      "t": "免费的开源 Figma 替代品"
+    },
+    "rev:figcraft:reason": {
+      "h": "50246142f937",
+      "t": "FigCraft 的指南介绍了如何绘制界面、将它链接到下一个界面，以及如何向开发者交付尺寸标注和代码。您可以离线设计。"
+    },
+    "rev:figcraft:headline": {
+      "h": "1fdb2a1b8b3e",
+      "t": "FigCraft 用起来和 Figma 相比怎么样？"
+    },
+    "rev:figcraft:body": {
+      "h": "5cf2e198cc2a",
+      "t": "**如果您熟悉 Figma，绘制画框并连接屏幕会很容易上手。**选中一个按钮后，您可以在右侧面板中找到它的尺寸、位置和圆角半径。"
+    },
+    "rev:figcraft:result": {
+      "h": "e2b893e9c305",
+      "t": "与 Figma 相比，分享作品需要更多安排。互相传递文件时，请先商量好谁手里的是最新版本。"
+    },
+    "rev:figcraft:snag": {
+      "h": "33b1d4071c95",
+      "t": "FigCraft 仍处于 alpha 阶段。请备份客户正等待交付的所有内容。"
+    },
+    "rev:figcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:figcraft:tradeoff": {
+      "h": "bf4cbe0c1450",
+      "t": "**FigCraft 支持绘图、组件和布局，但不具备 Dev Mode 的全部工具。**它的 AI 助手需要桌面应用，因此 Agent-Native 网页版中没有此功能。"
+    },
+    "rev:figcraft:takeaway": {
+      "h": "5dc0a15e6557",
+      "t": "**如果您独自设计并准备开始新项目，可以切换到 FigCraft。**作品集、个人项目或应用创意都很适合作为起点。\n\n**如果您依赖插件、团队共用组件库，或客户要求最终交付 Figma 文件，请继续使用 Figma。**"
+    },
+    "rev:figcraft:feedback": {
+      "h": "6371f99bd47f",
+      "t": "一位评测者总能在 FigCraft 中找到 Figma 常用工具的位置。"
+    },
+    "rev:figcraft:desc": {
+      "h": "d0f28a27dc4e",
+      "t": "FigCraft 是一款免费的开源设计应用，可离线运行。它支持绘图、制作原型和向开发者交付设计，但导入 Figma 文件时可能会丢失注释和图案填充。"
     },
     "rev:figcraft:v.intro": {
-      "h": "0ffc2a01c132",
-      "t": "如果您习惯使用 Figma，这些工具会让您觉得很熟悉，而且您可以离线设计。**更大的变化在于与团队分享作品，或将设计发回 Figma 时。**"
+      "h": "e05f89020051",
+      "t": "FigCraft 是一款免费的应用，可让您离线设计网站并制作可点击的原型。**它比起需要共同编辑或跨文件共享组件的团队，更适合个人设计师**。"
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -37,20 +77,12 @@
       "t": "**导入 Figma 文件时可能会丢失部分设计内容。**图标可能会消失，而且 FigCraft 表示，其 Figma 导出会遗漏评论、尺寸标注、开发者备注和图案填充。"
     },
     "rev:figcraft:v.bad[1]": {
-      "h": "b4452a5b84ae",
-      "t": "**别指望能在 Agent-Native 网页版中实时协作设计。**FigCraft 表示，网页版无法主持协作会话，而 Agent-Native 版本会阻止外部服务器连接。"
+      "h": "07bea257504e",
+      "t": "**您需要轮流操作。**通过 Get 安装的版本无法托管实时协作会话，也无法连接外部团队服务器。"
     },
     "rev:figcraft:v.bad[2]": {
       "h": "e0aa99369b10",
       "t": "**Figma 插件无法运行。**切换之前，先想好如何完成您现在依赖插件处理的工作。"
-    },
-    "rev:figcraft:choice": {
-      "h": "e29991056442",
-      "t": "适用于 Mac、Windows 和 Linux 的免费开源 Figma 替代品"
-    },
-    "rev:figcraft:reason": {
-      "h": "50246142f937",
-      "t": "FigCraft 的指南介绍了如何绘制界面、将它链接到下一个界面，以及如何向开发者交付尺寸标注和代码。您可以离线设计。"
     },
     "rev:figcraft:slides[0].alt": {
       "h": "7a6a036a9def",
@@ -76,41 +108,9 @@
       "h": "d2cd4e4e2472",
       "t": "在 FigCraft 原型播放器中打开的商品界面：Pot of House Filter"
     },
-    "rev:figcraft:headline": {
-      "h": "1fdb2a1b8b3e",
-      "t": "FigCraft 用起来和 Figma 相比怎么样？"
-    },
-    "rev:figcraft:body": {
-      "h": "6d9fa5e95ea8",
-      "t": "**协作意味着需要互相发送文件。**在 Agent-Native 网页版中，没有所有人都能打开的共享画布，因此要先约定好当前使用的是哪个版本。"
-    },
-    "rev:figcraft:result": {
-      "h": "ff2d35a1c342",
-      "t": "这里也无法使用共享组件库。"
-    },
-    "rev:figcraft:snag": {
-      "h": "33b1d4071c95",
-      "t": "FigCraft 仍处于 alpha 阶段。请备份客户正等待交付的所有内容。"
-    },
-    "rev:figcraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:figcraft:tradeoff": {
-      "h": "bf4cbe0c1450",
-      "t": "**FigCraft 支持绘图、组件和布局，但不具备 Dev Mode 的全部工具。**它的 AI 助手需要桌面应用，因此 Agent-Native 网页版中没有此功能。"
-    },
-    "rev:figcraft:takeaway": {
-      "h": "5dc0a15e6557",
-      "t": "**如果您独自设计并准备开始新项目，可以切换到 FigCraft。**作品集、个人项目或应用创意都很适合作为起点。\n\n**如果您依赖插件、团队共用组件库，或客户要求最终交付 Figma 文件，请继续使用 Figma。**"
-    },
-    "rev:figcraft:feedback": {
-      "h": "6371f99bd47f",
-      "t": "一位评测者总能在 FigCraft 中找到 Figma 常用工具的位置。"
-    },
     "rev:figcraft:perf": {
-      "h": "7b69ff45fc48",
-      "t": "FigCraft 打开我们的大型设计约需 1.5 秒，OpenPencil 约需 12.6 秒。复制页面上的所有内容，FigCraft 用时 0.6 秒，OpenPencil 用时 4.5 秒；将一个画框导出为大型 PNG，分别用时 1.2 秒和 2 秒。打开大文件时，您最容易感受到这种差别。这次测试使用的是一个包含 9,704 个图层的设计，因此小文件的表现可能会接近得多。FigCraft 在租用的 Mac 上通过浏览器运行，计时不包括加载网页应用的时间。本次测试未包含 Figma 和 Agent-Native Design。"
+      "h": "0a64fb53a228",
+      "t": "如果您整天在大型文件之间切换，FigCraft 打开文件时能为您节省最多时间。我们的设计在 FigCraft 中约 1.5 秒打开，在 OpenPencil 中则为 12.6 秒。\n\nFigCraft 复制页面也更快，不过导出 PNG 时差距较小。本次测试未包含 Figma 和 Agent-Native Design。"
     },
     "rev:figcraft:method[0][0]": {
       "h": "30bef1721906",
@@ -261,8 +261,8 @@
       "t": "FigCraft 中的旅行页面，包含一张标题卡片和六张行程卡片。页面变窄时，卡片换行并排列成较少的列；页面再次变宽时，布局也随之调整。"
     },
     "rev:figcraft:story:change-every-button.heading": {
-      "h": "6baaaa7b82ba",
-      "t": "更新设计有多容易？"
+      "h": "49eaa7fd47d4",
+      "t": "能否一次更新按钮在所有位置的显示？"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
       "h": "0f8eb3d5825d",
@@ -361,8 +361,8 @@
       "t": "FigCraft 可以离线使用吗？"
     },
     "rev:figcraft:qa[1][1]": {
-      "h": "5955dff7faa5",
-      "t": "**可以。**您可以离线设计，并将文件保存在自己的电脑上。在线共享时，信息会发送到服务器。"
+      "h": "a7a9fca720cd",
+      "t": "**可以，您可以离线设计，并将文件保存在自己的电脑上。**在线分享会将信息发送到服务器。"
     },
     "rev:figcraft:qa[1][2]": {
       "h": "8911fbf7e60e",
@@ -517,16 +517,16 @@
       "t": "适合想要使用开源设计服务器和原型的团队"
     },
     "orig:figma:perf.summary": {
-      "h": "7b69ff45fc48",
-      "t": "FigCraft 打开我们的大型设计文件约用了 1.5 秒，OpenPencil 约用了 12.6 秒。复制页面上的所有内容，FigCraft 用了 0.6 秒，OpenPencil 用了 4.5 秒；将一个画板导出为大型 PNG，FigCraft 用了 1.2 秒，OpenPencil 用了 2 秒。打开大文件时，您最容易感受到速度差异。这次测试使用的是一个包含 9,704 个图层的设计，因此小文件的体验可能会接近得多。FigCraft 在租用的 Mac 上通过浏览器运行，因此其用时不包括加载网页应用的时间。本次测试未包含 Figma 和 Agent-Native Design。"
+      "h": "0a64fb53a228",
+      "t": "如果您整天在大型文件之间切换，FigCraft 打开文件时能为您节省最多时间。我们的设计在 FigCraft 中约 1.5 秒打开，在 OpenPencil 中则为 12.6 秒。\n\nFigCraft 复制页面也更快，不过导出 PNG 时差距较小。本次测试未包含 Figma 和 Agent-Native Design。"
     },
     "orig:figma:perf.scope": {
       "h": "4caf44f3fb55",
       "t": "同一设计中三项任务的中位用时 · December 25, 2026"
     },
     "orig:figma:perf.method": {
-      "h": "8deb3152cb41",
-      "t": "我们于 Dec 25, 2026 在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上测试了 OpenPencil 0.18.0（Mac 应用）和 FigCraft 0.20.0（在 Chrome 159 中运行），测试期间未连接互联网。两款应用打开了同一个包含 9,704 个图层和 36 张图片的公开设计。每款应用的每项任务都测试了三次。OpenPencil 打开文件的用时差异较大，因此两款应用都又打开了该设计两次。我们采用中间值。每款应用每项任务的得分为 0.1 秒，不扣分。"
+      "h": "c44c71bc7fdc",
+      "t": "我们于 Dec 25, 2026，在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上离线测试了 OpenPencil 0.18.0（其 Mac 应用）和 FigCraft 0.20.0（在 Chrome 159 中运行）。测试使用了一个包含 9,704 个图层和 36 张图片的设计，因此小文件的体验差距可能更小。FigCraft 使用本地副本运行，因此测试时间不包括加载网页应用的时间。每款应用都将每项任务执行了三次。OpenPencil 的打开时间差异较大，因此两款应用都又打开设计两次。我们取中间值。每款应用每项任务耗时在十分之一秒以内，即可获得满分。"
     },
     "orig:figma:perf.limits": {
       "h": "3a7538203c91",
@@ -545,8 +545,8 @@
       "t": "未测试"
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.s": {
-      "h": "42aeeae76c56",
-      "t": "Agent-Native Design 的正式版本需要托管数据库和登录设置，因此我们无法像测试 FigCraft 和 OpenPencil 那样在本地运行并计时。"
+      "h": "d35216f65392",
+      "t": "我们还没有测试 Agent-Native Design 的耗时。目前仍在确认它能否完成 FigCraft 和 OpenPencil 的相同三项任务。"
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.st": {
       "h": "51e3a01219f2",
