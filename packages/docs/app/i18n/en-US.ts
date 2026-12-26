@@ -1503,6 +1503,7 @@ const enUS = {
     label: "Theme: {{theme}}",
   },
   docs: {
+    app: "App",
     navigateAria: "Navigate docs",
     pages: "Pages",
     onThisPage: "On this page",

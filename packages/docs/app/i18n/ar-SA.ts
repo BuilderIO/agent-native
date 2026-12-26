@@ -1487,6 +1487,7 @@ const arSA = {
     label: "السمة: {{theme}}",
   },
   docs: {
+    app: "التطبيق",
     navigateAria: "تصفح الوثائق",
     pages: "الصفحات",
     onThisPage: "في هذه الصفحة",

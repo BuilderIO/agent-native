@@ -1533,6 +1533,7 @@ const ptBR = {
     label: "Tema: {{theme}}",
   },
   docs: {
+    app: "App",
     navigateAria: "Navegar pelos docs",
     pages: "Páginas",
     onThisPage: "Nesta página",

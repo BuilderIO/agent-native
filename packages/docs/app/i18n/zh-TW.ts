@@ -1390,6 +1390,7 @@ const messages = {
     label: "主題：{{theme}}",
   },
   docs: {
+    app: "應用程式",
     navigateAria: "瀏覽檔案",
     pages: "頁面",
     onThisPage: "本頁面內容",
