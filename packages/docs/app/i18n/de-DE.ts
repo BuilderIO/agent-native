@@ -1370,7 +1370,7 @@ const deDE = {
       gridcraft: "Erstelle Budgets und Umsatzdiagramme in einer Tabelle.",
       texturecraft: "Male Texturen auf 3D-Modelle.",
       materialcraft:
-        "Baue aus Bausteinen nahtlos wiederholbare Texturen für 3D-Modelle.",
+        "Baue aus Bausteinen wiederholbare Texturen für 3D-Modelle.",
       solidcraft: "Konstruiere Teile für den 3D-Druck aus bemaßten Skizzen.",
       notecraft:
         "Schreibe und skizziere Notizen. Deine Seiten bleiben in der App.",
