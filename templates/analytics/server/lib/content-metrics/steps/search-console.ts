@@ -41,12 +41,12 @@ const METRICS = [
  */
 const LOOKBACK_DAYS = 5;
 const MAX_DAYS_PER_RUN = BACKFILL_DAYS + LOOKBACK_DAYS;
-const MAX_ROWS_PER_SITE = 500_000;
+export const MAX_ROWS_PER_SITE = 500_000;
 const HISTORY_DAYS_PER_REQUEST = 30;
 
 type DateRange = { startDate: string; endDate: string };
 
-function requestRanges(range: DateRange): DateRange[] {
+export function requestRanges(range: DateRange): DateRange[] {
   const ranges: DateRange[] = [];
   for (
     let startDate = range.startDate;
@@ -93,6 +93,23 @@ export function sitePageRegex(site: SearchConsoleSite): string | undefined {
   return site.pathPrefix
     ? `^https?://[^/]+${escapeRegex(site.pathPrefix)}`
     : undefined;
+}
+
+export function newSearchConsolePage(
+  key: string,
+  page: string,
+  siteUrl: string,
+): ContentItemInput {
+  return {
+    source: "search_console",
+    externalId: key,
+    url: page.replace(/#.*$/s, ""),
+    title: null,
+    author: null,
+    authors: [],
+    publishedAt: null,
+    metadata: { siteUrl },
+  };
 }
 
 /** Whether a page URL belongs to a Domain or URL-prefix property. */
@@ -180,24 +197,9 @@ export const searchConsoleStep: ContentStep = {
           if (!key) continue;
           let item: ItemRef | undefined = byKey.get(key);
           if (!item) {
-            const url = page.replace(/#.*$/s, "");
-            const created: StoredContentItem = {
-              source: "search_console",
-              externalId: key,
-              url,
-              publishedAt: null,
-            };
+            const created = newSearchConsolePage(key, page, site.siteUrl);
             byKey.set(key, created);
-            newPages.set(key, {
-              source: "search_console",
-              externalId: key,
-              url,
-              title: null,
-              author: null,
-              authors: [],
-              publishedAt: null,
-              metadata: { siteUrl: site.siteUrl },
-            });
+            newPages.set(key, created);
             item = created;
           }
           values.add(item, date, SEARCH_CONSOLE_CLICKS_METRIC, row.clicks);

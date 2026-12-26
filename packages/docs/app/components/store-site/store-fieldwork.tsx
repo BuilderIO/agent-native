@@ -42,6 +42,8 @@ export type Trial = {
       rounds?: number[];
       /** How many repeated actions each time adds up. One unless the job repeats. */
       actions?: 1 | 4 | 7 | 8 | 20;
+      /** A wait our timer misses in every round. It counts in the grade, and the page shows the measured times. */
+      addedMs?: number;
     }[];
   }[];
   images: { app?: string; src: string; alt: string; caption?: string }[];
@@ -220,16 +222,17 @@ const fewestTasks = 3;
 
 type GradedTask = Pick<
   ReturnType<typeof gradedTasks>[number],
-  "names" | "actions" | "values"
+  "names" | "actions" | "values" | "series"
 >;
 
 function ratiosFor(names: readonly string[], rows: readonly GradedTask[]) {
   return names.map((name) => {
-    const ratios = rows.flatMap(({ names: apps, actions, values }) => {
+    const ratios = rows.flatMap(({ names: apps, actions, values, series }) => {
       if (!apps.includes(name)) return [];
-      const time = values.at(apps.indexOf(name));
+      const times = values.map((ms, i) => ms + (series.at(i)?.addedMs ?? 0));
+      const time = times.at(apps.indexOf(name));
       if (time === undefined) throw new Error("Missing matched time");
-      const fullCredit = Math.min(...values) + allowanceMs * actions;
+      const fullCredit = Math.min(...times) + allowanceMs * actions;
       return [Math.max(1, time / fullCredit)];
     });
     // Apps are compared on the same tasks, so one that skipped any stays ungraded.

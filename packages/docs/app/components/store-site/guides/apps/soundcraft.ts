@@ -1,3 +1,4 @@
+import { auditionPerformance } from "../audition-performance";
 import { clipSlide, soundcraftZoom } from "../clips";
 import type { AppGuide } from "../types";
 
@@ -38,6 +39,7 @@ export const soundcraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "SoundCraft mixes better than it repairs. **It has a de-esser and a noise gate, but nothing that learns a fan or a hum and takes it out.** The Agent-Native version can’t record from a microphone either, so do your recording and cleanup somewhere else.",
+  performance: auditionPerformance.summary,
   compatibility: {
     heading: "Can I bring in my Audition sessions?",
     table: {
@@ -103,6 +105,11 @@ export const soundcraft: AppGuide = {
       text: "Test recordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound. We changed the volume.",
       href: "https://github.com/karolpiczak/ESC-50",
       license: "https://creativecommons.org/licenses/by/3.0/",
+    },
+    {
+      text: "Speed test: “Frost Waltz” and “Reawakening” by Kevin MacLeod (incompetech.com), CC BY 4.0, cut and mixed by us. The LibriVox reading of “Farthest North” by Charles Lanman.",
+      href: "https://incompetech.com",
+      license: "https://creativecommons.org/licenses/by/4.0/",
     },
   ],
   original: "audition",
@@ -198,6 +205,7 @@ export const soundcraft: AppGuide = {
     ],
     bad: [
       "**Check that long recordings are all there.** On a Mac with version 0.21.0, our recording of nearly two hours came in 22 minutes short and nothing told us. We saw this with a 44.1 kHz recording in a 48 kHz session. Choose the recording’s rate, often 44.1 kHz, when you create the session.",
+      "**One export failed in rehearsal.** In a browser session we’d already used for other rehearsals, one untimed export of a 30-minute recording stopped with “audio I/O failed: out of memory” on December 24, but it worked in a fresh session and in all five timed rounds. We don’t know why.",
       "**Check the level of a mono voice.** In our Linux test, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower. If you want the clips without mixer effects, use Export Clips as Files instead.",
       "**You’ll need a second app for rescue work.** A noise gate can hush the gaps between words, but nothing here learns a fan or a hum and takes it out. Clean the voice in Audacity, then bring it over as WAV.",
       "**You’re left to work it out yourself.** On GitHub in October 2026, a newcomer who knew Audacity couldn’t find any help files and found the menus confusing. Its makers call it pre-alpha, so keep your original recordings.",

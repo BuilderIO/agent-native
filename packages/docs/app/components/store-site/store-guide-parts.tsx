@@ -14,7 +14,7 @@ import { storeApps } from "./store-content";
 import { DataDate } from "./store-data-date";
 import { storeDestination } from "./store-destination";
 import { FileTable } from "./store-file-table";
-import { Grade } from "./store-grade";
+import { Grade, GradedHeading } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Highlights } from "./store-highlights";
 import { StoreActions } from "./store-open";
@@ -393,8 +393,11 @@ export function FileCompatibility({
   body,
   evidence,
   switching,
+  score,
   children,
 }: Omit<Compatibility, "samples"> & {
+  /** A review shows its app’s Compatibility grade. */
+  score?: number | null | undefined;
   /** What people can bring along. It replaces the written answer for the same apps. */
   switching?: Switching | undefined;
   /** More results, under the table. */
@@ -403,7 +406,9 @@ export function FileCompatibility({
   if (switching)
     return (
       <section id="file-compatibility" className={"grid gap-4 " + section}>
-        <SwitchingAnswer switching={switching}>{children}</SwitchingAnswer>
+        <SwitchingAnswer switching={switching} score={score}>
+          {children}
+        </SwitchingAnswer>
       </section>
     );
   const text = (
@@ -426,7 +431,9 @@ export function FileCompatibility({
   );
   return (
     <section id="file-compatibility" className={"grid gap-4 " + section}>
-      <h2 className={heading}>{title}</h2>
+      <GradedHeading value={score} field="Compatibility">
+        {title}
+      </GradedHeading>
       {table ? (
         <BesideTable
           fits={table.columns.length < 4}

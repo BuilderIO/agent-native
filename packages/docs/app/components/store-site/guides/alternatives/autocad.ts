@@ -358,7 +358,7 @@ export const autocadAlternatives: AlternativesGuide = {
           },
           {
             q: "Does QCAD Community have a time limit?",
-            a: "**No.** QCAD’s download includes a Professional trial that runs for 15 minutes at a time. On a separate Mac copy of QCAD 3.33.1, we removed the trial files before first launch and macOS wouldn’t open the app. We haven’t tried removing them after launch or in newer versions.",
+            a: "**No.** QCAD’s download includes a Professional trial that runs for 15 minutes at a time.",
             sources: [["QCAD downloads", "https://www.qcad.org/en/download"]],
           },
           {

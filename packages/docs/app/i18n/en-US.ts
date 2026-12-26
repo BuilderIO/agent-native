@@ -4372,7 +4372,7 @@ const enUS = {
   },
   speed: {
     separateTests:
-      "We tested {{shared}} twice. Its grade comes from the {{other}} test. {{extra}}’s grade comes from a separate test against {{shared}}.",
+      "{{shared}} appears in two comparisons. Its grade comes from the {{other}} test. {{extra}}’s grade comes from a separate test against {{shared}}.",
   },
   grades: {
     app: "App",
