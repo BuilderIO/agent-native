@@ -47,7 +47,6 @@ export const capcut: GuideData = {
           "https://www.shotcut.org/features/",
           "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/target-app-parity.md?plain=1#L115",
         ],
-        tested: [2],
       },
       {
         id: "noise",
@@ -116,7 +115,7 @@ export const capcut: GuideData = {
           "https://www.shotcut.org/blog/new-release-26.8.1/",
           "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md",
         ],
-        tested: [1, 4],
+        tested: [1],
       },
       {
         id: "phone",

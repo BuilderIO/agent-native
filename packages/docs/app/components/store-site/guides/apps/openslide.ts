@@ -107,7 +107,7 @@ export const openslide: AppGuide = {
       kind: "images",
       id: "agent",
       heading: "Can AI build the whole deck for you?",
-      body: "Yes, in the terminal version, according to its documentation. You describe a deck, the agent drafts it slide by slide, and you pin notes for revisions. It uses your existing Claude Code or Codex login, so there’s no separate AI bill. **Look at every slide before you present.** An agent can check the layout only if it has a browser tool. Without one, text can run off a slide. We haven’t judged the slides it makes.\n\nThe Agent-Native version has no agent panel, though you can pin your own comments to parts of a slide and save changes on your Mac.",
+      body: "**It can write a first draft, but you still have to check every slide.** In the terminal version, you describe a deck, the agent drafts it slide by slide, and you pin notes for revisions. It uses your existing Claude Code or Codex login, so there’s no separate AI bill. That’s from Open Slide’s documentation, because we haven’t judged the slides it makes.\n\nText can run off a slide if the agent has no browser tool to check the layout with. The Agent-Native version has no agent panel, though you can pin your own comments to parts of a slide and save changes on your Mac.",
       images: [
         {
           label: "Open Slide 2.6.0 · Agent-Native version",
@@ -133,6 +133,23 @@ export const openslide: AppGuide = {
           href: "https://www.loc.gov/item/2013632217/",
         },
         ". Cropped and tinted blue on the slide. No known restrictions on publication.",
+      ],
+    },
+    {
+      kind: "story",
+      id: "share-the-deck",
+      heading: "Can you give the finished deck to someone else?",
+      blocks: [
+        {
+          text: [
+            "**Yes if they only need to watch it.** Open Slide’s export guide covers a small web page or a PDF, so your audience doesn’t need the app. Make the PDF in Chrome, because Safari can’t.",
+          ],
+        },
+        {
+          text: [
+            "**Be careful if they need to edit it in PowerPoint.** Release notes describe an editable PowerPoint export, but two users report losing animations and another says tables are hard to edit. We haven’t tried it. If a client expects a PPTX, build the deck in PowerPoint.",
+          ],
+        },
       ],
     },
   ],

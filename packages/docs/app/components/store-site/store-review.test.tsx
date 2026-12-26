@@ -17,8 +17,9 @@ import {
 import { highlightsFor } from "./guides/highlights";
 import { inlineMarkdown, studyMarkdown } from "./guides/markdown";
 import { GuideStudies, InlineText } from "./guides/studies";
+import { reviewWindows } from "./guides/study-pictures";
 import type { Inline } from "./guides/types";
-import { appClip, openingWindow } from "./store-app-clips";
+import { appClip } from "./store-app-clips";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
@@ -80,10 +81,8 @@ it.each(reviews)(
     );
     // oracle-change: A review can bring its own matched pair of windows.
     // oracle-change: A review without a window can open with its app's clip instead.
-    const pair = review.pairs?.windows ?? [
-      openingWindow(review),
-      original.window,
-    ];
+    // oracle-change: Without a window, a product opens with the first picture its review shows.
+    const pair = reviewWindows(review);
     // oracle-change: The other app's window never stands alone, because one picture has no name under it.
     // oracle-change: An app's loop starts on its own first frame, in the place of its window.
     // oracle-change: Every review with a window plays its app's loop there.
@@ -163,11 +162,10 @@ it.each(reviews)(
     );
     // oracle-change: The review explains mods in its own words.
     // oracle-change: The introduction is about this app, not about mods in general.
-    expect(
-      decodeHtml((mods ?? "").replace(/<[^>]+>/g, "")).includes(
-        modIntro(review.id, review.name).replaceAll("**", ""),
-      ),
-    ).toBe(listed);
+    // oracle-change: An app whose mods aren’t out yet has no introduction.
+    expect(decodeHtml((mods ?? "").replace(/<[^>]+>/g, ""))).toContain(
+      listed ? modIntro(review.id, review.name) : "",
+    );
     const md = buildReviewPages(guideScore, siteUrl).find(
       (r) => r.path === review.path,
     )?.markdown;

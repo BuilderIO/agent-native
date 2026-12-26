@@ -149,7 +149,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/midjourney/kettle-invokeai.webp",
           alt: "InvokeAI with a prompt and size settings on the left, a picture of a blue kettle on a wooden table in the middle and a gallery on the right",
           caption:
-            "We asked InvokeAI for a blue enamel kettle in soft window light. It made this picture on a Mac with the Juggernaut XL v9 model.",
+            "InvokeAI made this blue enamel kettle in soft window light on a Mac with the Juggernaut XL v9 model.",
           width: 1920,
           height: 960,
         },

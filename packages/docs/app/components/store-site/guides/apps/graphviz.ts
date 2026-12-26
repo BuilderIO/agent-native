@@ -19,7 +19,7 @@ export const graphviz: AppGuide = {
     good: [
       "**One list gives you several pictures.** Type in some airline routes, and one menu turns them into a circle of cities, then a loose network. The circle makes each city’s routes easier to follow, and the network pulls neighbors together.",
       "**Your list can come from somewhere else.** If the names are already in a spreadsheet, you add arrows, quotation marks and a line above and below the list. One researcher has a statistics program write the text.",
-      "**A link carries an editable copy.** Anyone with the page address can open the diagram and change their copy without an account. Keep that address private if the diagram is sensitive.",
+      "**A link carries an editable copy.** Anyone with the page address can open the diagram and change their copy without an account. Keep that address private if the diagram is sensitive, because Share sends the diagram through two outside services. For sensitive work, keep it in a local file.",
       "**Automatic layout is free.** OmniGraffle’s maker says it uses Graphviz for automatic layout too. The Mac app adds tools for finishing the drawing by hand.",
     ],
     bad: [
@@ -91,7 +91,7 @@ export const graphviz: AppGuide = {
           app: "Diagram out (PNG or SVG)",
           cells: [
             { status: "partial", text: "PNG and SVG, no PDF" },
-            "Send either one to anyone who only needs to see the map. In our Mac app, downloading a picture doesn’t work yet, so use the website for that.",
+            "Send either one to anyone who only needs to see the map. In the Agent-Native Mac edition, downloading a picture doesn’t work yet, so use the website for that.",
           ],
         },
       ],
@@ -277,7 +277,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Works well:** Download gives you an SVG that stays sharp at any size, or a PNG, which comes out smaller on an ordinary screen. In our Mac app, downloading a picture doesn’t work yet, so use the website for that.",
+            "**Works well:** Download gives you an SVG that stays sharp at any size, or a PNG, which comes out smaller on an ordinary screen. In the Agent-Native Mac edition, downloading a picture doesn’t work yet, so use the website for that.",
           ],
         },
         {

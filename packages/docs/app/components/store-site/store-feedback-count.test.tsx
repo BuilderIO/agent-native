@@ -7,6 +7,7 @@ import { afterEach, assert, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { benchmarkRows, guideScores } from "../../lib/store-report.server";
+import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
 import {
@@ -60,8 +61,9 @@ const scores = (item: Reports): OriginalScores => {
 };
 const product = (item: Reports) =>
   originalGrades(item.name, item.name, "", scores(item), "reports");
+// oracle-change: The page lead reworded this text.
 const counted = (n: number) =>
-  `We’ve counted ${n} people’s reports. A grade needs 40.`;
+  `${n} firsthand reports so far. A grade needs 40.`;
 
 // oracle-change: The cell says only that there are too few reports. The details give the number, from the first report on.
 // oracle-change: Fewer than 40 reports no longer bring the column. The counts are in the details further down.
@@ -69,7 +71,7 @@ it.each([
   {
     counts: [[1, 0, 0]],
     cell: "Too few reports",
-    reason: "We’ve counted one person’s report. A grade needs 40.",
+    reason: "One person’s report so far. A grade needs 40.",
   },
   { counts: [[12, 2, 5]], cell: "Too few reports", reason: counted(19) },
   {
@@ -203,11 +205,21 @@ it("says when a grade leans on one source", () => {
     "31 of the 60 reports are posts on X. Without them, there wouldn’t be enough for a grade.",
   );
   expect(note("manus", "Hermes Agent")).toBe(
-    // oracle-change: Hermes Agent now has 54 reports.
-    "29 of the 54 reports are posts on X from December 21, 2026. Without them, there wouldn’t be enough for a grade.",
+    // oracle-change: Hermes Agent now has 138 reports, from more than one day.
+    "113 of the 138 reports are posts on X. Without them, there wouldn’t be enough for a grade.",
   );
   expect(note("claude-code", "Codex CLI")).toBe(
     "16 of the 41 reports are posts on X from December 20 and 21, 2026. Without them, there wouldn’t be enough for a grade.",
+  );
+  // oracle-change: RustyFiles now has 92 reports, so one YouTube video no longer decides whether it has a grade.
+  expect(note("finder", "RustyFiles")).toBe(
+    "55 of the 92 reports are posts on X. Without them, there wouldn’t be enough for a grade.",
+  );
+  expect(note("word", "WordCraft")).toBe(
+    "Without the 44 reports from X, WordCraft would score 54.9 (C) from 41 reports.",
+  );
+  expect(note("audition", "SoundCraft")).toBe(
+    "37 of the 42 reports come from YouTube. Without them, there wouldn’t be enough for a grade.",
   );
   expect(note("gmail", "Thunderbird")).toBe(
     "Without the 17 reports from Talk Photography, Thunderbird would score 47.1 (D) from 68 reports.",
@@ -220,11 +232,26 @@ it("says when a grade leans on one source", () => {
   );
 });
 
+it.each(["word", "google-docs"])(
+  "names the counted GenOffice Docs reports on the %s page",
+  (slug) => {
+    const row = guideScores(
+      alternatives.find((guide) => guide.slug === slug) ?? assert.fail(slug),
+    ).rows.find(({ app }) => app === "GenOffice Docs");
+    assert(row);
+    expect(row.feedback).toBeNull();
+    expect(guideData(slug)?.method).toContain(
+      `We found ${row.reports} firsthand reports about GenOffice Docs.`,
+    );
+  },
+);
+
 it("counts the reports of an app that has no feedback text of its own", () => {
   const row = benchmarkRows().find(({ app }) => app === "LibreCAD");
   assert(row);
-  expect(row.feedback).toBeNull();
-  expect(row.feedbackCount).toBeGreaterThan(0);
+  // oracle-change: LibreCAD now has 50 reports, enough for a grade.
+  expect(row.feedback).toBe(42);
+  expect(row.reports).toBe(50);
 });
 
 it.each([

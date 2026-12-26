@@ -398,7 +398,8 @@ function createRenderer(locale: DocsLocale) {
       displayHtml = rendered.replace(/\s*\{#[\w-]+\}\s*$/, "");
     } else {
       displayHtml = rendered;
-      const plain = rendered.replace(/<[^>]+>/g, "");
+      // The page's contents list makes its ids from the text before escaping.
+      const plain = rendered.replace(/<[^>]+>|&(?:amp|lt|gt|quot|#39);/g, "");
       id = slugifyHeading(plain);
     }
     const tag = `h${depth}`;

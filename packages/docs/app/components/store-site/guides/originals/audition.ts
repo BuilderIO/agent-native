@@ -1,3 +1,4 @@
+import { auditionPerformance } from "../audition-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -8,6 +9,7 @@ export const audition: OriginalGuide = {
   plans:
     "Audition comes with an Adobe subscription, on its own or with the rest of Adobe’s apps. You can’t buy it outright. Adobe’s own plans page has the current price.",
   guideLink: "See every Audition alternative",
+  performance: auditionPerformance,
   slides: [
     {
       src: "/store-preview/guides/audition/audition-main.webp",

@@ -124,7 +124,7 @@ export const wordAlternatives: AlternativesGuide = {
         intro:
           "WordCraft is the closest of the four to Word’s look, but Get installs its web edition, which doesn’t have the Mac app’s draft comparison.",
         good: [
-          "**It keeps a layout closer to Word than the others.** In PDFs its command-line tool made from the same documents, WordCraft most often kept words near their original positions. A report you open is less likely to reflow, though line breaks can still move.",
+          "**It keeps a layout closer to Word than the others.** In PDFs its command-line tool made from the same documents, WordCraft most often kept words near their original positions.",
           "**Reviewing a contract feels like Word.** Each reviewer’s edits get their own color, with comments beside the text, and tracked changes were still in the files its command-line tool saved.",
           "**Citations are built in.** WordCraft’s documentation lists styles including APA and MLA and describes how to use a Zotero library.",
         ],
@@ -319,7 +319,7 @@ export const wordAlternatives: AlternativesGuide = {
           "**Word users will feel at home.** Home, Insert and Layout sit along the top, with a sample of each style on the Home tab.",
         ],
         bad: [
-          "**Saved files need a proofread.** Some documents saved from it came back with small damage to captions and comments, which is easy to miss in a long report.",
+          "**Check captions and comments.** In some documents saved from ONLYOFFICE, words ran together in picture captions and some hidden comments lost their links to the page.",
           "**Mail merge needs an online document.** ONLYOFFICE’s help says you can’t merge a list of names into a letter stored on your computer.",
           "**One team lost days of work.** They left after bugs in how it tracked document versions. Keep a backup before you combine several drafts.",
         ],
@@ -404,7 +404,7 @@ export const wordAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**First pages are its weak spot.** Several United Nations documents lost their letterhead or special first page in its PDFs, which matters most for official letters and reports.",
-          "**It can break the review trail.** In a document with tracking on, a new edit was saved as ordinary text, so a reviewer could miss it. Test a tracked edit before you trust it with a contract.",
+          "**It can break the review trail.** In a document with tracking on, its command-line tool saved a new edit as ordinary text, so a reviewer could miss it. Test a tracked edit before you trust it with a contract.",
           "**It’s for one writer at a time.** It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [

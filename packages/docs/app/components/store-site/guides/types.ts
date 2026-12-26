@@ -82,7 +82,9 @@ export type PerformanceText = {
   method: string;
   limits: string;
   evidence: string;
-  /** Short chart labels for long task names. */
+  /** What readers need to know about the test itself. Always shown, under the chart. */
+  note?: string;
+  /** Short chart labels for long task names. A line break starts a second line. */
   shortLabels?: Record<string, string>;
 };
 
@@ -145,9 +147,11 @@ export type GuideSlide = {
   src: string;
   alt: string;
   /** Only what the picture can’t show, such as made-up data or a modded build. */
-  caption?: string;
+  caption?: string | undefined;
   source?: string;
   credit?: Credit;
+  /** Everyone behind a picture that several people made, shown under it. */
+  credits?: Inline[];
   /** Pixel size, for close-ups that aren’t 8:5. */
   width?: number;
   height?: number;

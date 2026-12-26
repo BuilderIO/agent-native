@@ -23,6 +23,8 @@ export type Trial = {
   source: string;
   /** What readers need to know beside an app’s speed grade, by app. */
   gradeNotes?: Partial<Record<string, string>>;
+  /** Said about the original’s speed grade in reviews of apps we didn’t time. */
+  untimedReviewNote?: string;
   /** Apps whose times we show without a grade. Their times still count as the fastest. */
   timesOnly?: readonly string[];
   /** Apps timed in a session of their own, so their rounds have their own numbers. */
@@ -40,6 +42,8 @@ export type Trial = {
       rounds?: number[];
       /** How many repeated actions each time adds up. One unless the job repeats. */
       actions?: 1 | 4 | 7 | 8 | 20;
+      /** A wait our timer misses in every round. It counts in the grade, and the page shows the measured times. */
+      addedMs?: number;
     }[];
   }[];
   images: { app?: string; src: string; alt: string; caption?: string }[];
@@ -218,16 +222,17 @@ const fewestTasks = 3;
 
 type GradedTask = Pick<
   ReturnType<typeof gradedTasks>[number],
-  "names" | "actions" | "values"
+  "names" | "actions" | "values" | "series"
 >;
 
 function ratiosFor(names: readonly string[], rows: readonly GradedTask[]) {
   return names.map((name) => {
-    const ratios = rows.flatMap(({ names: apps, actions, values }) => {
+    const ratios = rows.flatMap(({ names: apps, actions, values, series }) => {
       if (!apps.includes(name)) return [];
-      const time = values.at(apps.indexOf(name));
+      const times = values.map((ms, i) => ms + (series.at(i)?.addedMs ?? 0));
+      const time = times.at(apps.indexOf(name));
       if (time === undefined) throw new Error("Missing matched time");
-      const fullCredit = Math.min(...values) + allowanceMs * actions;
+      const fullCredit = Math.min(...times) + allowanceMs * actions;
       return [Math.max(1, time / fullCredit)];
     });
     // Apps are compared on the same tasks, so one that skipped any stays ungraded.
@@ -417,7 +422,12 @@ const labels: Record<string, string> = {
 function sampleCount({ ms, attempts }: Measurement) {
   return attempts === undefined
     ? ms.length + " " + (ms.length === 1 ? copy.run : copy.runs)
-    : [ms.length, copy.of, attempts, copy.validated].join(" ");
+    : [
+        ms.length,
+        copy.of,
+        attempts,
+        attempts === 1 ? copy.validatedOne : copy.validated,
+      ].join(" ");
 }
 
 export function separateTests(trial: Trial, extras: Trial[]) {
@@ -435,7 +445,7 @@ export function separateTests(trial: Trial, extras: Trial[]) {
     shared,
     other,
     extra,
-    sentence: `We tested ${shared} twice. Its grade comes from the ${other} test. ${extra}’s grade comes from a separate test against ${shared}.`,
+    sentence: `${shared} appears in two comparisons. Its grade comes from the one with ${other}. ${extra} gets its grade from a separate comparison with ${shared}.`,
   };
 }
 
@@ -621,9 +631,10 @@ const copy = {
   csv: "measurements (CSV)",
   matched:
     "These times cover only the steps shown. Small differences may reflect background activity.",
-  extra: "These additional tasks lack matching runs across all apps.",
+  extra:
+    "These extra tasks weren’t timed under matching conditions in every app.",
   separate:
-    "No task has three valid runs in every app. These medians cover separate tests.",
+    "No task has three valid runs in every app. The medians below come from separate tests.",
   independent:
     "Each median covers a separate test. Times can’t be compared across apps.",
   missing: "No comparable timing for ",
@@ -633,4 +644,5 @@ const copy = {
   median: "ms median",
   of: "of",
   validated: "attempts verified",
+  validatedOne: "attempt verified",
 };

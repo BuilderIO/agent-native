@@ -4,7 +4,7 @@ import type { Trial } from "../store-fieldwork";
 const summary =
   "If you zip big folders a lot, RustyFiles is the clear pick: about 3 seconds where Finder and muCommander took more than 20. Finder is the fastest at unpacking and only a few seconds behind RustyFiles at copying. muCommander took about 24 seconds to copy the folder, compared with Finder’s 13. It took about twice as long to unpack. We tested with a folder of 86,602 files, so that’s where you’d feel it.";
 const method =
-  "December 24 and 25, 2026 · We timed Finder on macOS 26.6.2 and RustyFiles 1.3.0 on December 24, five rounds each, and muCommander 1.6.2 on December 25, three rounds, on M4 Mac minis with 10 cores and 16 GB of memory. A script clicked the controls. We measured from mouse release to the last file written. We tested Finder and RustyFiles on one Mac mini and muCommander on another of the same model, on consecutive days, all with macOS 26.6.2. We show Finder’s times without a grade. When we repeated Finder’s test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%. The other two grades would stay the same even with a 20% difference. We used the same files, packed again for muCommander. We timed copying the folder, making a ZIP and unpacking a ZIP. Timing ended at the last file write. Our window checks ran in all three tests, but we didn’t record how much time they took. We repeated the first unpack for Finder and RustyFiles because other programs used different amounts of processor time. Finder went first in rounds 1, 3 and 5. In round 1, during Finder’s turn other programs used 17.2% of the Mac, and during RustyFiles’ turn 4.0%. RustyFiles’ five times for compressing ranged from 2.6 to 5.9 seconds. We don’t know why. In rounds 1 and 2, both apps also took longer to unpack than in the later rounds. For the first unpack, we used the repeat for both apps. Each time shown is the middle one of the accepted rounds.";
+  "December 24 and 25, 2026 · We timed Finder on macOS 26.6.2 and RustyFiles 1.3.0 on December 24, five rounds each, and muCommander 1.6.2 on December 25, three rounds, on M4 Mac minis with 10 cores and 16 GB of memory. A script clicked the controls. We measured from mouse release to the last file written. We tested Finder and RustyFiles on one Mac mini and muCommander on another of the same model, on consecutive days, all with macOS 26.6.2. We show Finder’s times without a grade. When we repeated Finder’s test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%. The other two grades would stay the same even with a 20% difference. We made the ZIP to unpack with the Mac’s own zip command. For muCommander we packed it again, with the same contents and different timestamps. The folder is the source code of Linux 6.12: 86,602 files in 5,758 folders, 1.48 GB. This folder has far more small files than most people transfer at once. For copying, we dragged it to an empty second disk image and timed from letting go of the folder. For compressing, we timed from Finder’s Compress command, RustyFiles’ Compress to ZIP or muCommander’s Pack button. For unpacking, we timed from Finder’s Open, RustyFiles’ Extract smartly or muCommander’s Unpack button. Timing ended at the last file write. Setting up, moving through menus and checking the finished files aren’t in the times. Our window checks ran in all three tests, but we didn’t record how much time they took. We repeated the first unpack for Finder and RustyFiles because other programs used different amounts of processor time. Finder went first in rounds 1, 3 and 5. In round 1, during Finder’s turn other programs used 17.2% of the Mac, and during RustyFiles’ turn 4.0%. RustyFiles’ five times for compressing ranged from 2.6 to 5.9 seconds. We don’t know why. In rounds 1 and 2, both apps also took longer to unpack than in the later rounds. For the first unpack, we used the repeat for both apps. Each time shown is the middle one of the accepted rounds.";
 const limits =
   "We checked names, sizes, contents and executable marks. We didn’t compare dates, other permissions or extended attributes. Finder was already running. RustyFiles was started fresh each round, signed out, with default settings and its update check off. Finder’s time for unpacking includes starting Archive Utility. RustyFiles needs one more menu step to unpack. Menus aren’t counted for either app.";
 
@@ -31,7 +31,7 @@ export const finderTrial: Trial = {
       app: "Finder",
       tasks: [
         {
-          task: "Copy a folder",
+          task: "Copy 86,602 files",
           ms: [
             13330.748797999999, 15395.904034000001, 13805.139616, 12582.751222,
             12335.608779,
@@ -39,7 +39,7 @@ export const finderTrial: Trial = {
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Compress it to a ZIP",
+          task: "Compress 86,602 files into a ZIP",
           ms: [
             23518.048088, 19603.399426, 21078.563097000002, 19704.862607,
             21183.19396,
@@ -47,7 +47,7 @@ export const finderTrial: Trial = {
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Unpack a ZIP",
+          task: "Unpack 86,602 files from a ZIP",
           ms: [
             12739.905612, 14064.293582999999, 10692.801507, 10657.142483,
             10695.034544,
@@ -60,7 +60,7 @@ export const finderTrial: Trial = {
       app: "RustyFiles",
       tasks: [
         {
-          task: "Copy a folder",
+          task: "Copy 86,602 files",
           ms: [
             10843.271635000001, 12990.124767000001, 9985.840855,
             9998.413301999999, 10294.271192,
@@ -68,12 +68,12 @@ export const finderTrial: Trial = {
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Compress it to a ZIP",
+          task: "Compress 86,602 files into a ZIP",
           ms: [3281.057233, 5864.22844, 2885.759994, 4549.489009, 2562.401563],
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Unpack a ZIP",
+          task: "Unpack 86,602 files from a ZIP",
           ms: [
             46745.24957199999, 46558.909197, 30782.343206999998, 30733.002794,
             31035.8997,
@@ -86,17 +86,17 @@ export const finderTrial: Trial = {
       app: "muCommander",
       tasks: [
         {
-          task: "Copy a folder",
+          task: "Copy 86,602 files",
           ms: [24136.55444, 23821.863622999997, 23807.891842999998],
           rounds: [1, 2, 3],
         },
         {
-          task: "Compress it to a ZIP",
+          task: "Compress 86,602 files into a ZIP",
           ms: [22474.667521, 22368.103467, 22374.321217],
           rounds: [1, 2, 3],
         },
         {
-          task: "Unpack a ZIP",
+          task: "Unpack 86,602 files from a ZIP",
           ms: [22298.823017, 22188.755577, 22158.515553],
           rounds: [1, 2, 3],
         },
@@ -113,9 +113,4 @@ export const finderPerformance = {
   scope:
     "Five rounds for Finder and RustyFiles, three for muCommander · December 24 and 25, 2026",
   evidence: "See all timings",
-  shortLabels: {
-    "Copy a folder": "Copy",
-    "Compress it to a ZIP": "Compress",
-    "Unpack a ZIP": "Unpack",
-  },
 };

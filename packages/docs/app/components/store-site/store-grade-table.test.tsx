@@ -8,7 +8,7 @@ import {
 import type { ReactNode } from "react";
 import { afterEach, assert, expect, it, vi } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import {
   benchmarkRows,
   guideScores,
@@ -28,6 +28,7 @@ import { gradePanels, PreviewGrades } from "./store-grade-preview";
 import type { GradeReasons } from "./store-grade-reasons";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import { featureReportMarkdown } from "./store-photo-report-data";
+import { Price, priceText } from "./store-price";
 import {
   appValues,
   comparesFiles,
@@ -143,6 +144,33 @@ it("wraps a price between words and after hyphens, but never inside an amount", 
     "commercial",
     "use",
   ]);
+});
+
+it("shows every price in the reader’s language, with its amount from left to right", async () => {
+  const arabic = await loadDocsMessages("ar-SA");
+  const labels = Object.values(prices).flatMap((price) =>
+    price ? [price.label] : [],
+  );
+  expect(labels.filter((label) => !priceText(label).key)).toEqual([]);
+  const shown = (initialLocale: "ar-SA" | "en-US", label: string) => {
+    const view = testingRender(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={initialLocale}
+        {...(initialLocale === "ar-SA" && { initialMessages: arabic })}
+      >
+        <Price label={label} />
+      </AgentNativeI18nProvider>,
+    );
+    const amounts = [...view.container.querySelectorAll('[dir="ltr"]')];
+    return [view.container.textContent, ...amounts.map((a) => a.textContent)];
+  };
+  expect(shown("ar-SA", "$2,820/yr")).toEqual(["$2,820 سنويًا", "$2,820"]);
+  expect(shown("ar-SA", "Free")).toEqual(["مجاني"]);
+  for (const label of new Set(labels)) {
+    expect(shown("en-US", label)[0]).toBe(label);
+    expect(shown("ar-SA", label)[0]).not.toMatch(/Free|once|\/mo|\/yr/);
+  }
 });
 
 it("colors every price by one rule, and customization beside it", () => {

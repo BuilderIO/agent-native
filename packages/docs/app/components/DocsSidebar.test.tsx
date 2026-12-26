@@ -94,11 +94,11 @@ describe("DocsSidebar", () => {
     expect(missing).toEqual([]);
   });
 
-  // oracle-change: The docs have three sections. Mods is a page in Apps and the CLI is a group in Skills.
-  it("has exactly Apps, Skills and Framework at the top level", () => {
+  // oracle-change: App names the single desktop client in the docs navigation.
+  it("has exactly App, Skills and Framework at the top level", () => {
     const sections = getDocsNavSections("en-US");
     expect(sections.map(({ title, to }) => [title, to])).toEqual([
-      ["Apps", "/docs/desktop/"],
+      ["App", "/docs/desktop/"],
       ["Skills", "/docs/skills/"],
       ["Framework", "/docs/getting-started/"],
     ]);

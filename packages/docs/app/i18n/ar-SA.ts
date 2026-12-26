@@ -158,7 +158,7 @@ const arSA = {
       intro:
         "تضيف التعديلات ميزات إلى التطبيق أو تغيّر مظهره. احصل على أحدها أدناه، أو أخبر وكيل الذكاء الاصطناعي بما تريده.",
       all: "الكل",
-      title: "تغيّر التعديلات مظهر التطبيق وطريقة عمله",
+      title: "خصّص التطبيقات مفتوحة المصدر باستخدام التعديلات",
       body: "أضف تعديلًا أنشأه شخص آخر، أو صِف التغيير الذي تريده ودع وكيلك ينفّذه. يمكنك إزالة التعديل متى شئت، أو مشاركة تعديلك ليستخدمه الآخرون. تعمل التعديلات مع كثير من التطبيقات المجانية مفتوحة المصدر في «التطبيقات والتعديلات».",
       developers:
         "بالنسبة إلى المطوّرين، يشبه الأمر مدير حزم للتغييرات في الشفرة المصدرية للتطبيق.",
@@ -1236,6 +1236,7 @@ const arSA = {
     tagline:
       "تطبيقات مجانية مفتوحة المصدر يمكنك جعلها خاصة بك. أخبر وكيل الذكاء الاصطناعي بما تريد تغييره، أو ثبّت تعديلات المجتمع. يعمل مع خطة Claude أو ChatGPT لديك.",
     demo: "ثبّت تعديلين في FigCraft واطلب من Claude أداة لتعديل النص فقط.",
+    appsPageTitle: "تطبيقات مجانية مفتوحة المصدر يمكنك تخصيصها",
     browseAll: "تصفّح كل التطبيقات",
     mods: "تعديلات مجانية",
     framework:
@@ -1353,6 +1354,8 @@ const arSA = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "أدلة عملية للعمل مع وكلاء الذكاء الاصطناعي",
+    articlesPage: "الصفحة {{page}}",
     recipeWhen: "متى",
     howOften: "معدل التكرار",
     filterRole: "الدور",
@@ -1465,9 +1468,9 @@ const arSA = {
     love: "يحبّ المستخدمون",
     miss: "يفتقد المستخدمون",
     countedOne:
-      "لقد احتسبنا تعليقًا من شخص واحد. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
+      "تعليق واحد حتى الآن. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
     countedMany:
-      "لقد احتسبنا {{count}} من التعليقات. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
+      "{{count}} من التعليقات عن تجربة فعلية حتى الآن. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
     reportsCount: "{{total}} من التعليقات",
     reportsCountOne: "{{total}} تعليق",
     noReports: "لم تُحتسب أي تعليقات في هذه العيّنة.",
@@ -1487,6 +1490,7 @@ const arSA = {
     label: "السمة: {{theme}}",
   },
   docs: {
+    app: "التطبيق",
     navigateAria: "تصفح الوثائق",
     pages: "الصفحات",
     onThisPage: "في هذه الصفحة",
@@ -3618,6 +3622,9 @@ const arSA = {
     },
   },
   downloadPage: {
+    metaTitle: "تنزيل Agent-Native للكمبيوتر",
+    metaDescription:
+      "ثبّت تطبيقات مفتوحة المصدر وخصّصها بالتعديلات. تحقّق من توفّر تطبيق سطح المكتب لأنظمة Mac وWindows وLinux.",
     getApp: "احصل على {{app}}",
     alreadyInstalled: "هل لديك Agent-Native بالفعل؟",
     makeMod: "أنشئ تعديلك الخاص",
@@ -4336,7 +4343,7 @@ const arSA = {
   },
   speed: {
     separateTests:
-      "اختبرنا {{shared}} مرتين. تأتي درجته من الاختبار مع {{other}}، بينما تأتي درجة {{extra}} من اختبار منفصل مقابل {{shared}}.",
+      "يظهر {{shared}} في مقارنتين. تأتي درجته من الاختبار مع {{other}}، بينما تأتي درجة {{extra}} من اختبار منفصل مقابل {{shared}}.",
   },
   grades: {
     app: "التطبيق",
@@ -4384,19 +4391,29 @@ const arSA = {
     matrix: "الميزات",
     fileCompatibility: "التوافق",
     performance: "الأداء",
-    workflows: "سير العمل",
+    workflows: "كيف تبدو تجربة الاستخدام؟",
     prices: "السعر",
     reports: "آراء المستخدمين",
     development: "التطوير",
     customization: "التخصيص",
     editorMods: "التعديلات",
     mods: "التعديلات",
-    recommendation: "هل ننتقل؟",
+    recommendation: "هل ينبغي أن تنتقل؟",
     questions: "الأسئلة الشائعة",
     scoring: "كيف نقيّم",
   },
   prices: {
     heading: "كم تكلفته؟",
+    free: "مجاني",
+    freeTier: "خطة مجانية",
+    freeNonCommercial: "مجاني للاستخدام غير التجاري",
+    freeAppHosted: "تطبيق مجاني مع استضافة 10 GB مجانًا",
+    freeServerExtra: "برنامج مجاني والخادم بتكلفة إضافية",
+    includedWithMac: "مضمّن مع Mac",
+    unavailable: "غير متاح",
+    perMonth: "{{price}} شهريًا",
+    perYear: "{{price}} سنويًا",
+    once: "{{price}} لمرة واحدة",
   },
   features: {
     showAllFeatures: "إظهار جميع الميزات ({{count}})",
@@ -4409,11 +4426,11 @@ const arSA = {
     unverified: "غير مُتحقّق منه",
     withMod: "مع تعديل",
     showSummary: "إظهار الملخص",
-    seeFullReport: "عرض التقرير الكامل",
+    seeFullReport: "عرض كل الميزات",
     permalink: "رابط لهذه الميزة",
     scroll: "اسحب عبر الجدول لرؤية كل التطبيقات.",
-    method: "كيف نتحقق من الميزات",
-    diagramTests: "اختبارات مكتبة المخططات",
+    method: "كيف نتحقق من دعم الميزات",
+    diagramTests: "نتائج مكتبة المخططات",
     handsOn: "تجربة عملية",
     source: "مصدر",
     mod: "تعديل",

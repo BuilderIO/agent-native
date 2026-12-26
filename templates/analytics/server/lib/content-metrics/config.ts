@@ -17,6 +17,7 @@ export const CONTENT_COLLECTION_STEPS = [
   "ga4",
   "daily_dev",
   "search_console",
+  "search_console_ai",
   "search_console_queries",
   "signups",
   "agent_native_signups",
@@ -203,6 +204,7 @@ export const contentCollectionConfigSchema = z.object({
       historyMonths: searchConsoleHistoryMonthsSchema.default(16),
     })
     .default({ enabled: false, sites: [], historyMonths: 16 }),
+  searchConsoleAi: stepToggleSchema.default({ enabled: true }),
   searchConsoleQueries: stepToggleSchema
     .extend({ perPage: searchConsoleQueriesPerPageSchema.default(25) })
     .default({ enabled: true, perPage: 25 }),
@@ -253,6 +255,8 @@ export function stepEnabled(
       return config.dailyDev.enabled;
     case "search_console":
       return config.searchConsole.enabled;
+    case "search_console_ai":
+      return config.searchConsole.enabled && config.searchConsoleAi.enabled;
     case "search_console_queries":
       return (
         config.searchConsole.enabled && config.searchConsoleQueries.enabled
@@ -341,6 +345,7 @@ export function contentStepConfigFingerprint(
         ? ga4ConfigFingerprint(config.ga4.propertyId)
         : null;
     case "search_console":
+    case "search_console_ai":
       return searchConsoleConfigFingerprint(config.searchConsole.sites);
     case "search_console_queries":
       return searchConsoleQueriesConfigFingerprint(

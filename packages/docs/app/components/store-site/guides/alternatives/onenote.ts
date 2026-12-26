@@ -1,3 +1,4 @@
+import { clipSlide, notecraftDrag } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -104,6 +105,7 @@ export const onenoteAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/onenote/page-notecraft.webp",
           alt: "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page",
         },
+        clipSlide(notecraftDrag),
         {
           src: "/store-preview/guides/onenote/anywhere-notecraft.webp",
           alt: "NoteCraft with a new text box in an empty part of a page of prints",
@@ -262,7 +264,7 @@ export const onenoteAlternatives: AlternativesGuide = {
         {
           app: "NoteCraft",
           cells: [
-            { status: "partial", text: "5 of 5 converted in our test" },
+            { status: "partial", text: "5 of 5 converted" },
             { status: "missing", text: "No editable return found" },
             "The import reported missing pictures or files in two notebooks. In the one we opened, underlines and highlights sat about two lines above their words on both pages we checked.",
           ],

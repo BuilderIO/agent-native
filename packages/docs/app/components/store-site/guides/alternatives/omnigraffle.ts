@@ -12,9 +12,9 @@ export const omnigraffleAlternatives: AlternativesGuide = {
       text: "Excalidraw clip: The launch plan is made up.",
     },
   ],
-  lead: "Do you use OmniGraffle to place every shape yourself or to arrange a tangle of connections? **Excalidraw** and **Graphviz Online** each take on one of those jobs in a browser.",
+  lead: "**Neither free tool here matches OmniGraffle’s combination of scale drawing, layers and hand-tuned automatic layouts.** **Excalidraw** covers quick collaborative flowcharts in a browser, and **Graphviz Online** draws network maps from a text list of connections.",
   overview:
-    "Excalidraw lets you place each box by hand; Graphviz Online draws a network from a list of connections. OmniGraffle’s Mac app combines automatic layout with precise adjustments and a drawing scale. Think about whether you place steps by hand, untangle connections or draw plans to measure. Then check what happens to your existing files, because Excalidraw can’t open them.",
+    "**Excalidraw** is for fast, shared sketching in a browser without an account, and can’t open OmniGraffle files. **Graphviz Online** runs the same automatic layout engine behind OmniGraffle from DOT text, and we found no DOT export in OmniGraffle.",
   original: {
     intro:
       "OmniGraffle is a precise drawing app for diagrams, wireframes and plans on the Mac, iPhone and iPad.",
@@ -37,16 +37,16 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "In the Omni Group’s examples, **you can keep several versions of a plan in one file.**",
+        "OmniGraffle is the choice for Mac users who care about precision, scale and polish, though its features here come from Omni’s pages and users apart from our DOT import check.",
       good: [
-        "**You can draw to scale.** OmniGraffle’s inspector lets you set what an inch on the page represents. You can check whether a sofa fits before you move it.",
-        "**You can adjust an automatic layout.** The Omni Group describes using the Graphviz engine to arrange a diagram. You can then drag individual boxes to make a crowded junction easier to read.",
-        "**You can separate parts of a drawing.** The Omni Group shows multiple layers on each canvas. Put labels on a layer of their own if you need the same plan with and without them.",
+        "**Scale drawing and layers are built in.** Omni’s documentation shows setting real-world drawing scale and putting labels on separate layers on a canvas.",
+        "**Automatic layouts stay editable by hand.** Omni says the Graphviz engine can arrange a tangle of nodes first, and then you drag individual boxes to tidy crowded junctions.",
+        "**Owners praise its polish.** One owner calls it their favorite ever for hand-laid diagrams, and another still misses it years after leaving macOS.",
       ],
       bad: [
-        "**Editing requires an Apple device.** OmniGraffle runs on Mac, iPhone and iPad. For colleagues on Windows, the Omni Group lists PDF export for sharing a finished page and the older Visio format in Pro.",
-        "**SVG export requires Pro.** The Omni Group also reserves Visio support, tables and presentation mode for Pro. The one-time Mac purchase costs $100 more than Standard.",
-        "**A Mac purchase leaves out the iPad.** The Omni Group sells the iPhone and iPad app separately. Its yearly subscription covers all three devices.",
+        "**It locks you into Apple hardware.** OmniGraffle runs only on Mac, iPhone and iPad, so colleagues on Windows get pictures, PDFs or older Visio exports from Pro.",
+        "**Key exports sit behind the Pro tier.** SVG export, Visio support, tables and presentation mode all require Pro, which adds $100 to the one-time Mac price.",
+        "**One-time purchases split Mac and iPad.** A one-time Mac purchase doesn’t include the iPhone and iPad app.",
       ],
       quotes: [
         {
@@ -117,19 +117,20 @@ export const omnigraffleAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free browser whiteboard for drawing with colleagues on other computers. It cannot open OmniGraffle files, so a switch means redrawing, not converting.",
+        "Excalidraw is a free browser whiteboard for drawing with colleagues on any computer.",
       slides: [clipSlide(excalidrawPlan)],
       review: {
-        intro: "",
+        intro:
+          "Excalidraw trades OmniGraffle’s precision and polish for instant, cross-platform collaboration with no sign-up.",
         good: [
-          "**You can start without an account.** Excalidraw also lists live collaboration in the free editor.",
-          "**Arrows follow the boxes.** Move a step to another row and the attached lines move with it.",
-          "**The free editor offers SVG.** The same menu offers PNG. OmniGraffle lists SVG export under Pro.",
+          "**Anyone on any computer can join immediately.** No account is required, and Excalidraw lists end-to-end encrypted live collaboration on its free tier.",
+          "**Flowcharts stay connected as you edit.** Drag a box to a new row and its attached arrows follow cleanly.",
+          "**SVG export is free.** Both SVG and PNG export are in the free menu, whereas OmniGraffle reserves SVG for Pro.",
         ],
         bad: [
-          "**There’s no drawing scale.** Excalidraw has no rulers or measurement units for checking whether a floor plan will fit.",
-          "**Keep your OmniGraffle files.** Excalidraw can’t open them. When we dropped in an SVG saved from OmniGraffle, it arrived as one flat picture, so its shapes couldn’t be edited.",
-          "**Free Excalidraw keeps one drawing in the browser.** Use a frame for each topic or save separate files. Clearing browser data can erase the current drawing.",
+          "**There’s no drawing scale or formal polish.** You get no rulers or real-world units for floor plans, and one user warns its sketchy look feels unprofessional for customer-facing diagrams.",
+          "**Existing OmniGraffle drawings don’t come over.** Excalidraw can’t open OmniGraffle files, and an SVG exported from OmniGraffle arrived as one flat, uneditable picture.",
+          "**Managing multiple drawings is clumsy.** The free editor keeps one drawing in browser storage, which clearing browser data can erase.",
         ],
         quotes: [
           {
@@ -222,16 +223,16 @@ export const omnigraffleAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "You describe the connections in a text format called DOT. **Keep the DOT file alongside the picture** so you can add a route or change the layout later.",
+          "Graphviz Online gives you the same automatic layout engine OmniGraffle uses, free in any browser, if you’re willing to write connections as plain text.",
         good: [
-          "**You can try different layouts without redrawing.** The same list of airline routes gives you a circle of airports or a network that groups connected airports together.",
-          "**Other programs can write the list for you.** One researcher had their statistics software write out the links, then pasted them in to get a figure.",
-          "**You can use the same layout engine for free.** The Omni Group says Graphviz powers its automatic layouts. Graphviz Online lets you try them in a browser without an account.",
+          "**Switching layouts doesn’t mean redrawing.** The same DOT list of connections can render as a circle, a clustered network or a spread-out graph.",
+          "**Other tools can generate the diagram for you.** A spreadsheet or statistics program can write out the DOT connection list for you to paste straight in.",
+          "**No account or Mac is required.** You get OmniGraffle’s underlying layout engine in any browser for free.",
         ],
         bad: [
-          "**You can’t drag a label out of the way.** You have to change the DOT text or try another layout. OmniGraffle lets you make that last adjustment by hand.",
-          "**Everything is typed.** Colors, shapes and fonts are all words in a small language called DOT, and there are no buttons to help you learn them.",
-          "**A large map can fail to draw.** One person reported in 2022 that a large diagram failed in the web editor. Try a section of your network before moving the whole map.",
+          "**You can’t nudge a single box or label.** Unlike OmniGraffle, every tweak has to be typed in DOT text or solved by switching layout algorithms.",
+          "**Flowcharts aren’t its strong suit.** Everything is styled in text with no visual buttons, and in our flowchart, a few lines took long detours.",
+          "**Very large networks can fail in the browser.** One user reported a large diagram failing in the web editor, so test a slice first.",
         ],
         quotes: [
           {
@@ -310,7 +311,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
       caption:
         "OmniGraffle lists support for DOT files, but we couldn’t verify a way to send editable diagrams in the other direction.",
     },
-    body: "**Export a finished PDF or picture for readers** whenever the original must stay editable.",
+    body: "**Treat a move off OmniGraffle as a redraw, and export a finished PDF or picture for readers** whenever the original still needs to stay editable.",
     evidence: {
       label: "Excalidraw’s plans for migration tools",
       href: "https://plus.excalidraw.com/roadmap",
