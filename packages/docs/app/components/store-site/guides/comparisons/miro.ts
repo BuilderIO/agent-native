@@ -336,5 +336,5 @@ export const miro: GuideData = {
   takeaway:
     "**Switch to Excalidraw** if you mostly sketch, explain and brainstorm in small groups.\n\n**Switch to Mermaid Live Editor** if your diagrams belong next to code or documents and change often.\n\n**Use both** if you think out loud first and write it down later. Excalidraw can open Mermaid’s text.\n\n**Stay with Miro** if you run workshops, invite many guests, or keep long-lived boards that a whole team relies on. Its votes, templates and connections to other tools have no free match here.",
   method:
-    "We left Miro’s Development ungraded because its release notes and Homebrew’s version history leave gaps in January and March 2026.\n\nWe used the free web versions of Excalidraw and Mermaid Live Editor. We checked Miro’s features from its own pages. For moving and zooming, we used Miro’s public flowchart preview.",
+    "Miro had updates in at least 11 of the 12 months. Homebrew records version 0.11.134 on March 1, 2026. We couldn’t verify January, but either way the grade is A.\n\nWe used the free web versions of Excalidraw and Mermaid Live Editor. We checked Miro’s features from its own pages. For moving and zooming, we used Miro’s public flowchart preview.",
 };

@@ -1146,11 +1146,6 @@ export const gradeReasons: Partial<
           "We haven’t tested this, because our test account could only join an existing Miro team.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Miro keeps its boards online, so a time would include Miro’s servers and your connection.",
@@ -2172,11 +2167,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested this, because our test account could only join an existing Miro team.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026.",
-        status: "No public record",
       },
       Performance: {
         sentence:

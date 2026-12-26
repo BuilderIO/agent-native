@@ -458,7 +458,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "What we say about Lucidchart comes from Lucid’s documentation. We tested opening published Mermaid .mmd files in Excalidraw and Mermaid Live Editor, and published SQL files in drawDB (opening only). For draw.io, we used 10 published VDX diagrams exported from Lucidchart. We didn’t use Lucid’s MCP conversion.",
+        "What we say about Lucidchart comes from Lucid’s documentation. The opening grades use published Mermaid files for Excalidraw and Mermaid Live Editor, and sample SQL files for drawDB. None came from Lucidchart. For draw.io, we used 10 published VDX diagrams exported from Lucidchart. We didn’t use Lucid’s MCP conversion.",
     },
     body: "**Expect some rework when you move.** With draw.io, you can try copying and pasting the diagram. Going back, Lucidchart can import draw.io files, but editing them requires a paid plan. Going back with Mermaid also requires a paid plan, and Lucidchart’s 11 listed Mermaid types don’t include swimlanes.",
     evidence: {

@@ -553,8 +553,8 @@
     "source": "https://miro.com/whats-new/",
     "secondSource": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/m/miro.rb",
     "counted": 12,
-    "released": 10,
-    "unknown": 2
+    "released": 11,
+    "unknown": 1
   },
   "muCommander": {
     "source": "https://github.com/mucommander/mucommander/releases",
