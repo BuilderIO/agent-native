@@ -1015,11 +1015,6 @@ export const gradeReasons: Partial<
       },
     },
     "draw.io": {
-      Compatibility: {
-        sentence:
-          "We haven’t checked whether shapes and connectors stay editable when you copy a Lucidchart diagram into draw.io.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed draw.io on the same diagrams as Lucidchart.",

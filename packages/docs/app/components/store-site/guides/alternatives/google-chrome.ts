@@ -268,7 +268,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
             sources: [
               [
                 "Mozilla on Firefox Sync",
-                "https://support.mozilla.org/en-US/kb/sync-bookmarks-logins-and-browsing-history-firefox",
+                "https://www.firefox.com/en-US/features/sync/",
               ],
             ],
           },

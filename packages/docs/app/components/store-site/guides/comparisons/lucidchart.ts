@@ -327,7 +327,7 @@ export const lucidchart: GuideData = {
     ],
   },
   gridIntro:
-    "We checked draw.io’s public code and documentation without running the app. Its Visio export is limited to the Atlassian edition.",
+    "We checked draw.io’s features in its public code and documentation. We also tried opening 10 Lucidchart VDX exports in the web editor. Its Visio export is limited to the Atlassian edition.",
   feedback: [
     {
       name: "Lucidchart",
@@ -405,7 +405,7 @@ export const lucidchart: GuideData = {
     ],
     [
       "Which free app is closest to Lucidchart?",
-      "**draw.io**, because it’s built around formal shapes and templates, and it’s free too. We haven’t tried it yet. Excalidraw is the pick when you want to sketch a flow together live, and its look is much more casual.",
+      "**draw.io**, because it’s built around formal shapes and templates, and it’s free too. Our hands-on test covered only opening VDX files. Excalidraw is the pick when you want to sketch a flow together live, and its look is much more casual.",
       "draw.io",
       "https://www.drawio.com/",
     ],
