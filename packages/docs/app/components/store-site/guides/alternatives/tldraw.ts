@@ -23,8 +23,8 @@ export const tldrawAlternatives: AlternativesGuide = {
         {
           app: "AFFiNE",
           cells: [
-            { status: "unknown", text: "Not tried" },
-            "We haven’t tried moving a tldraw board into AFFiNE.",
+            { status: "missing", text: "Can’t open tldraw files" },
+            "AFFiNE’s Import list has Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx and Snapshot, with no tldraw entry. We fed a .tldr board file to its Markdown import in a local workspace and it failed with “No file selected”, leaving no new document.",
           ],
         },
       ],

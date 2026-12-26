@@ -1890,11 +1890,6 @@ export const gradeReasons: Partial<
       },
     },
     AFFiNE: {
-      Compatibility: {
-        sentence:
-          "We added AFFiNE on December 24, 2026, and haven’t tested how its boards transfer to or from tldraw and Excalidraw.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed AFFiNE, because its import list has no entry for tldraw boards.",

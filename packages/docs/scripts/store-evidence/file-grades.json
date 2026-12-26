@@ -190,10 +190,12 @@
     "label": "Boards that stayed editable",
     "total": 20,
     "passed": {
-      "Excalidraw": 0
+      "Excalidraw": 0,
+      "AFFiNE": 0
     },
     "instead": {
-      "Excalidraw": "Can’t open tldraw files"
+      "Excalidraw": "Can’t open tldraw files",
+      "AFFiNE": "Can’t open tldraw files"
     }
   },
   "powerpoint": {
