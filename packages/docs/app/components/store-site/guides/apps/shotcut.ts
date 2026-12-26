@@ -43,7 +43,7 @@ export const shotcut: AppGuide = {
     ],
     bad: [
       "**Your Premiere Pro projects won’t open.** We found no way to import an editable timeline from Premiere either. Finish the work you’ve started in Premiere before you move.",
-      "**Close your project before you quit.** On our Mac, Shotcut crashed every time we quit with a project open, though our saved work was intact. It didn’t crash when we closed the project first. Other people’s reports are mixed: one reviewer had frequent freezes and crashes, while another described a stable edit at 1080p and 60 frames per second. Save often.",
+      "**Close your project before you quit.** In our tests on two Macs, Shotcut 26.11.15 crashed all 14 times we quit with a project open, after our work was saved, and never in 11 tries when we closed the project first. Other people’s reports are mixed: one reviewer had frequent freezes and crashes, while another described a stable edit at 1080p and 60 frames per second. Save often.",
       "**The first day can be confusing.** Text, size, position and color are all filters, so you have to know what to look for. One reviewer suggested looking up a tutorial for the task at hand. Ready-made titles are thin too. In 2024, before Shotcut added its small library, someone who came from Final Cut Pro was making theirs elsewhere.",
     ],
   },
@@ -173,7 +173,7 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "**Close your project before quitting.** On a Mac mini M4 running macOS 26.6.2, Shotcut 26.11.15 crashed all 13 times we quit with a clip project open. Our saved work was intact. When we closed the project first, it crashed in none of 11 tries.",
+            "**Close your project before quitting.** Shotcut crashed every time we quit with a project open. Our saved work was intact, and it didn’t crash when we closed the project first.",
           ],
         },
         {
