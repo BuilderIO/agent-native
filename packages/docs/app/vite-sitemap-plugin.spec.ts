@@ -147,11 +147,12 @@ describe("docs agent web generation", () => {
       );
     }
     for (const row of benchmarkRows()) {
-      const { id, slug, app, performance } = row;
+      const { id, slug, app } = row;
       const path = "/apps/alternatives/" + slug + "/";
       const review = "/apps/reviews/" + id + "/";
       // oracle-change: An app links to its review when the review compares it with the same original. The rest link to that original’s guide.
-      const reviewed = reviewFor(id)?.original === slug;
+      const entry = reviewFor(id);
+      const reviewed = entry?.original === slug;
       expect(reviewed && !byPath.has(review)).toBe(false);
       const destination = reviewed ? review : path + "#score-" + id;
       // oracle-change: Apps without a place yet are listed by name.
@@ -165,9 +166,7 @@ describe("docs agent web generation", () => {
       const scores = (page ?? own)?.split("### ")[0];
       assert.isDefined(scores);
       // oracle-change: The pages keep a grade from the paired CapCut test that the overview leaves out.
-      const onPage = ["kdenlive", "shotcut"].includes(id)
-        ? reviewReport(reviewFor(id)!).score
-        : row;
+      const onPage = reviewed ? reviewReport(entry).score : row;
       // oracle-change: A line is left out while no product on the page has that grade.
       expect(/- Overall · [A-D] · /.test(scores)).toBe(
         // oracle-change: Every score has a letter, and an unfinished one says what’s missing.
@@ -180,7 +179,7 @@ describe("docs agent web generation", () => {
       );
       // oracle-change: These pages show a grade from the paired CapCut test that the overview leaves out.
       expect(/- Performance · [A-D] · /.test(scores)).toBe(
-        performance !== null || ["kdenlive", "shotcut"].includes(id),
+        onPage.performance !== null,
       );
     }
     // A grade nobody has yet has no field.
