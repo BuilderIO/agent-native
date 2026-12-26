@@ -4471,6 +4471,8 @@ const ptBR = {
       "Testamos apenas o tldraw e o Excalidraw em páginas de teste locais que criamos, com 3.240 assentos por mapa. O AFFiNE ficou fora do teste.",
     databaseAppsTimed:
       "Nossas notas de velocidade do drawDB e do ChartDB comparam apenas esses dois aplicativos, com um único banco de dados inventado de 2.000 tabelas. Os dois rodaram no navegador a partir de cópias em um Mac alugado. O dbdiagram.io não participou desse teste.",
+    noteAppsTimed:
+      "Nossas notas de velocidade do AppFlowy e do AFFiNE comparam apenas esses dois aplicativos, com documentos longos inventados no mesmo Mac alugado. O Notion não participou desse teste.",
   },
   grades: {
     app: "App",

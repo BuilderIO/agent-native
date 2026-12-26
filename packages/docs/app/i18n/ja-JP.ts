@@ -4431,6 +4431,8 @@ const jaJP = {
       "自作のローカルテストページで、各座席表に3,240席を配置して、tldraw と Excalidraw だけをテストしました。AFFiNE は今回のテストに含まれていません。",
     databaseAppsTimed:
       "drawDBとChartDBの速度のグレードは、2,000個のテーブルを持つ架空のデータベース1つを使い、この2つのアプリだけを比べたものです。どちらもレンタルしたMacに置いたコピーをブラウザで動かしました。dbdiagram.ioはこのテストに含まれていません。",
+    noteAppsTimed:
+      "AppFlowyとAFFiNEの速度のグレードは、レンタルした同じMacで架空の長い文書を使い、この2つのアプリだけを比べたものです。Notionはこのテストに含まれていません。",
   },
   grades: {
     app: "アプリ",
