@@ -46,7 +46,7 @@ export const openWebui: AppGuide = {
       blocks: [
         {
           text: [
-            "You can regenerate any reply and step between versions, while **the Overview map shows where the conversation branched.**",
+            "**Open WebUI handles a second try without losing the first answer.** You can regenerate any reply and step between its versions, while the Overview map shows where the conversation branched.",
           ],
         },
         {

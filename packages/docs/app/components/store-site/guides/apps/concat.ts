@@ -73,8 +73,8 @@ export const concat: AppGuide = {
     {
       kind: "images",
       id: "correct-captions",
-      heading: "Can I fix automatic captions without generating them again?",
-      body: "Yes. **Replace all lets you fix a repeated mistake once**, and you can export the corrected words and timings as a separate SRT file.\n\nIf a line is hard to read, enlarge it or add a translucent background in the Text panel. Do it there, because changing the style in the caption-generation panel leaves the captions you already have unchanged.",
+      heading: "How much work is it to fix automatic captions?",
+      body: "**Not much if Concat gets the same word wrong throughout.** Replace all fixes every one at once, and you can save the corrected captions as an SRT file for another app.\n\nYou can also make them larger or put a dark strip behind them. Style them in the Text panel, because a new style in the caption-generation panel doesn’t change captions you already have.",
       images: [
         {
           label: "Concat on Linux, corrected words",
@@ -92,8 +92,8 @@ export const concat: AppGuide = {
     {
       kind: "images",
       id: "speed-curves",
-      heading: "What moves when I speed up a clip?",
-      body: "**Captions move with the voiceover, but the next clip may not.** Concat’s Hero speed curve speeds up the start and end and slows the middle. When we used it on a narration, the captions shifted to match, though we haven’t checked the timing by ear.\n\nThe next clip doesn’t close up by itself. The Montage curve made one of our clips shorter and left an empty gap after it. Drag the next clip left if you want it to start right away.",
+      heading: "What happens to your edit when you change a clip’s speed?",
+      body: "**Captions keep up with the voice, but you may have to close gaps yourself.** When we sped up and slowed down a narration, its captions shifted to match. We haven’t checked the timing by ear.\n\nThe next clip doesn’t move over when one gets shorter. One of our clips left an empty gap after it, so you’d have to drag the next one into place.",
       images: [
         {
           label: "Concat on Linux, voiceover",
@@ -111,8 +111,8 @@ export const concat: AppGuide = {
     {
       kind: "images",
       id: "vertical-video",
-      heading: "Can I use one edit for vertical and wide video?",
-      body: "Yes, but **check the framing shot by shot.** In a wide layout, vertical clips get black bars at the sides unless you enlarge them.\n\nKeyframes on Scale and Position let you zoom and pan to reframe a shot. We’ve only exported a vertical version, and it was made from animated photos, so try a recording from your own phone before you switch.",
+      heading: "Can you make one video for both TikTok and YouTube?",
+      body: "**Yes, but expect to reframe it shot by shot.** In a wide video, vertical clips get black bars at the sides unless you enlarge them. You can zoom and pan within a shot to keep the subject in view.\n\nWe’ve only exported a vertical version, and it was made from animated photos, so try a recording from your own phone before you switch.",
       images: [
         {
           label: "Concat on Linux, vertical crop",
@@ -130,8 +130,8 @@ export const concat: AppGuide = {
     {
       kind: "images",
       id: "background-removal",
-      heading: "Can I replace a background?",
-      body: "Test a few frames before relying on color keying. Removing an uneven blue sky with Concat’s eyedropper cleared most of it, but **streaks remained around the launch towers**. We didn’t test an actual green screen or Concat’s automatic cutout for people.\n\nIf you just want to show a second picture over the first, a mask is simpler. Our circular inset stayed in place after we reopened the project.",
+      heading: "How well does Concat replace a background?",
+      body: "**Don’t count on it for an uneven background.** Concat cleared most of a blue sky, but streaks remained around the launch towers. We didn’t test an actual green screen or its automatic cutout for people.\n\nIf you just want a second picture over the first, a mask is simpler. Our circular inset stayed in place after we reopened the project.",
       images: [
         {
           label: "Concat on Linux, circular mask",
