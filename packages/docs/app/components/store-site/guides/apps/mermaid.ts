@@ -57,7 +57,7 @@ export const mermaid: AppGuide = {
   body: "**Mermaid redraws the diagram as you edit the text.** That saves you from moving boxes around when a step changes, but gives you less control over their positions than Lucidchart.",
   result:
     "Add a step in the middle of a Mermaid diagram and everything else moves to make room.",
-  snag: "A typo left the last drawing visible but dimmed. Fix the line the editor marks before sharing the diagram.",
+  snag: "Watch for typos. The last drawing can stay on screen, dimmed, so fix the line the editor marks before sharing the diagram.",
   comparison: "Features",
   tradeoff:
     "**Choose Mermaid Live Editor when the order of the steps matters more than the position of each box.** Lucidchart lists live collaboration, manual layout and PDF export, all useful if several people need to prepare a diagram for print.",
@@ -139,7 +139,7 @@ export const mermaid: AppGuide = {
   },
   method: [
     [
-      "We removed Lucidchart’s Development grade because the release headings we saved covered several apps and didn’t show which months Lucidchart changed.",
+      "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.",
     ],
     [
       "We couldn’t verify whether Lucidchart lets you draw without an account. That answer could change its Features grade, so we left Features and Overall ungraded.",
