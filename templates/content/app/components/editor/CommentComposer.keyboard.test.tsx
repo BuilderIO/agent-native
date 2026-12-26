@@ -363,6 +363,70 @@ describe("CommentComposer rich recipient", () => {
     ).toBe(false);
   });
 
+  it("switches the addressed model without changing a person with the same name", async () => {
+    const person = { name: "GPT-5.6 Luna", email: "luna@example.test" };
+    const agent = {
+      kind: "agent" as const,
+      name: person.name,
+      model: "gpt-5-6-luna",
+      engine: "builder",
+      provider: "Builder",
+    };
+    const saved = vi.fn();
+    function Draft() {
+      const [value, setValue] = useState("Ask @GPT-5.6 Luna and @GPT-5.6 Luna");
+      const [mentions, setMentions] = useState<MentionEntry[]>([person, agent]);
+      const [aiDraft, setAiDraft] = useState<CommentAiDraft | null>({
+        selection: agent,
+        mode: "suggest",
+      });
+      return (
+        <TestCommentComposer
+          value={value}
+          onChange={setValue}
+          mentions={mentions}
+          onMentionsChange={setMentions}
+          aiDraft={aiDraft}
+          onAiDraftChange={setAiDraft}
+          aiModelStorageKey="comment-ai:switch"
+          onAiSubmit={(payload) => saved(value, mentions, payload)}
+          onSubmit={submit}
+        />
+      );
+    }
+    await act(async () => root.render(<Draft />));
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 20)));
+    const recipient = '[data-mention-ref-type="content-comment-ai-recipient"]';
+    await act(async () =>
+      editor().querySelector<HTMLElement>(recipient)?.click(),
+    );
+    const option = [
+      ...document.querySelectorAll<HTMLElement>(
+        '[data-comment-ai-model-list] [role="option"]',
+      ),
+    ].find((item) => item.textContent.includes("Claude Sonnet 5"));
+    expect(option).toBeDefined();
+    await act(async () => option?.click());
+    expect(editor().querySelectorAll(recipient)).toHaveLength(1);
+    await act(async () => {
+      editor().dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Enter",
+          cancelable: true,
+          bubbles: true,
+        }),
+      );
+    });
+    expect(saved).toHaveBeenCalledExactlyOnceWith(
+      "Ask @GPT-5.6 Luna and @Claude Sonnet 5",
+      [
+        person,
+        expect.objectContaining({ kind: "agent", model: "claude-sonnet-5" }),
+      ],
+      expect.objectContaining({ model: "claude-sonnet-5", intent: "suggest" }),
+    );
+  });
+
   it("preserves the AI recipient while controlled text is restored", async () => {
     const initialAi: CommentAiDraft = {
       selection: {
@@ -574,7 +638,11 @@ describe("CommentComposer rich recipient", () => {
     const before = document.createRange();
     before.setStart(editor(), 0);
     before.setEndBefore(chips[0]!);
-    expect(before.toString()).toBe("See `@GPT-5.6 Luna`, then ask ");
+    expect(before.toString()).toBe("See @GPT-5.6 Luna, then ask ");
+    expect(editor().querySelector("code")?.textContent).toBe("@GPT-5.6 Luna");
+    expect(
+      editor().querySelector("code [data-review-mention-chip]"),
+    ).toBeNull();
   });
 
   it("restores a saved AI draft's chip at its whole name, after a longer name", async () => {

@@ -110,6 +110,22 @@ describe("CommentComposer people who share a name", () => {
     expect(saved.mentions).toEqual([]);
   });
 
+  it("waits for a pick when a second typed name exactly matches a previous recipient", async () => {
+    const previous = { ...second, name: "Sam" };
+    await act(async () =>
+      root.render(<Owner value="@Sam" mentions={[previous]} />),
+    );
+    await settle();
+    await focusEditor("end");
+    await typeRichEditorText(editor(), " and @Sam");
+    expect(chips()).toEqual([second.email]);
+    expect(saved.mentions).toEqual([previous]);
+    expect(options()).toHaveLength(2);
+    await act(async () => options()[0]?.click());
+    await settle();
+    expect(saved.mentions).toEqual([previous, first]);
+  });
+
   it("gives a restored draft back each person's chip, unchanged", async () => {
     await act(async () =>
       root.render(

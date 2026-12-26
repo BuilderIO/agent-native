@@ -67,9 +67,11 @@ describe("CommentComposer tagging a T3 Code agent", () => {
   function Owner({
     requests,
     discussion,
+    tagOnly = false,
   }: {
     requests: T3AgentRequest[];
     discussion?: string;
+    tagOnly?: boolean;
   }) {
     const [value, setValue] = useState("");
     const [mentions, setMentions] = useState<MentionEntry[]>([]);
@@ -91,6 +93,7 @@ describe("CommentComposer tagging a T3 Code agent", () => {
           }}
         >
           <TestCommentComposer
+            t3TagOnly={tagOnly}
             value={value}
             onChange={setValue}
             mentions={mentions}
@@ -128,7 +131,11 @@ describe("CommentComposer tagging a T3 Code agent", () => {
 
   async function tag(
     agent: "Claude Code" | "Codex",
-    props: { requests: T3AgentRequest[]; discussion?: string },
+    props: {
+      requests: T3AgentRequest[];
+      discussion?: string;
+      tagOnly?: boolean;
+    },
   ) {
     await act(async () => root.render(<Owner {...props} />));
     await settle();
@@ -151,6 +158,21 @@ describe("CommentComposer tagging a T3 Code agent", () => {
         container.querySelector("[data-t3-thread-picker]")?.textContent ?? "",
     };
   }
+
+  it("labels a suggestion tag without borrowing a private thread", async () => {
+    const tagged = await tag("Claude Code", {
+      requests: [pageAnswer],
+      tagOnly: true,
+    });
+    expect(saved).toContainEqual(
+      expect.objectContaining({ kind: "agent", model: "claude-code" }),
+    );
+    expect(tagged.thread).toBeNull();
+    expect(tagged.picker).toBe("");
+    expect(container.textContent).toContain(
+      "This tag won’t start an agent run.",
+    );
+  });
 
   it("R1: a reply defaults to the thread still answering its discussion", async () => {
     const tagged = await tag("Claude Code", {

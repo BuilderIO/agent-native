@@ -2,7 +2,13 @@ import { uploadEditorImage } from "@agent-native/core/client/uploads";
 import type { ReviewComment } from "@agent-native/core/review/types";
 import { Button } from "@agent-native/toolkit/ui/button";
 import { IconX } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 
 /** As many images as the server keeps on one comment. */
 export const MAX_REVIEW_COMMENT_IMAGES = 5;
@@ -222,7 +228,16 @@ export function useReviewCommentImageUpload({
   // Files still uploading for `target`, so a second batch doesn't take their
   // places. Ones for an earlier target don't count, even once it's back: a
   // new `round` starts each time the count does.
-  const pendingRef = useRef({ target, round: 0, count: 0 });
+  const pendingRef = useRef(pending);
+  useLayoutEffect(() => {
+    if (pendingRef.current.target === target) return;
+    pendingRef.current = {
+      target,
+      round: pendingRef.current.round + 1,
+      count: 0,
+    };
+    setPending(pendingRef.current);
+  }, [target]);
   const mountedRef = useRef(true);
   useEffect(() => {
     mountedRef.current = true;
@@ -237,12 +252,6 @@ export function useReviewCommentImageUpload({
   const addFiles = (files: readonly File[]): boolean => {
     if (disabled || !latest.current.onImagesChange) return false;
     const batchTarget = latest.current.target;
-    if (pendingRef.current.target !== batchTarget)
-      pendingRef.current = {
-        target: batchTarget,
-        round: pendingRef.current.round + 1,
-        count: 0,
-      };
     const room = limit - imagesRef.current.length - pendingRef.current.count;
     const selected = files
       .filter((file) => file.type.startsWith("image/"))
@@ -259,12 +268,11 @@ export function useReviewCommentImageUpload({
     void Promise.allSettled(
       selected.map((file) => latest.current.upload(file)),
     ).then((results) => {
-      if (pendingRef.current.round === round)
-        pendingRef.current = {
-          ...pendingRef.current,
-          count: pendingRef.current.count - selected.length,
-        };
-      if (!mountedRef.current) return;
+      if (!mountedRef.current || pendingRef.current.round !== round) return;
+      pendingRef.current = {
+        ...pendingRef.current,
+        count: pendingRef.current.count - selected.length,
+      };
       setPending(pendingRef.current);
       if (latest.current.target !== batchTarget) return;
       const uploaded = results.flatMap((result) =>
@@ -290,20 +298,59 @@ export function useReviewCommentImageUpload({
   return { uploading: pendingCount > 0, remaining, addFiles };
 }
 
+export function ReviewCommentImagePicker({
+  accept = "image/*",
+  disabled,
+  onFiles,
+  children,
+}: {
+  accept?: string;
+  disabled: boolean;
+  onFiles: (files: readonly File[]) => void;
+  children: (open: () => void) => ReactNode;
+}) {
+  const input = useRef<HTMLInputElement>(null);
+  return (
+    <>
+      {children(() => input.current?.click())}
+      <input
+        ref={input}
+        type="file"
+        accept={accept}
+        multiple
+        disabled={disabled}
+        data-review-image-input=""
+        tabIndex={-1}
+        aria-hidden="true"
+        className="hidden"
+        onChange={(event) => {
+          const files = Array.from(event.currentTarget.files ?? []);
+          event.currentTarget.value = "";
+          if (files.length && !disabled) onFiles(files);
+        }}
+      />
+    </>
+  );
+}
+
 export function ReviewCommentImageStrip({
   images,
   onRemove,
+  focusEditor,
   removeLabel = "Remove image",
   disabled = false,
 }: {
   images: readonly ReviewCommentImage[];
   onRemove?: ((index: number) => void) | undefined;
+  focusEditor?: () => void;
   removeLabel?: string | undefined;
   disabled?: boolean | undefined;
 }) {
+  const strip = useRef<HTMLDivElement>(null);
   if (!images.length) return null;
   return (
     <div
+      ref={strip}
       data-review-composer-images=""
       className="flex flex-wrap items-center gap-1.5"
     >
@@ -325,7 +372,26 @@ export function ReviewCommentImageStrip({
               size="icon"
               className="absolute right-0.5 top-0.5 size-5 opacity-0 shadow-sm transition-opacity focus-visible:opacity-100 group-hover:opacity-100"
               disabled={disabled}
-              onClick={() => onRemove(index)}
+              onClick={(event) => {
+                const button = event.currentTarget;
+                const doc = button.ownerDocument;
+                onRemove(index);
+                if (!focusEditor) return;
+                requestAnimationFrame(() => {
+                  if (
+                    doc.activeElement !== doc.body &&
+                    doc.activeElement !== button
+                  )
+                    return;
+                  const buttons =
+                    strip.current?.querySelectorAll<HTMLButtonElement>(
+                      "button",
+                    );
+                  const next = buttons?.[Math.min(index, buttons.length - 1)];
+                  if (next) next.focus();
+                  else if (images.length === 1) focusEditor();
+                });
+              }}
               aria-label={`${removeLabel}: ${image.name}`}
             >
               <IconX className="size-3" />
