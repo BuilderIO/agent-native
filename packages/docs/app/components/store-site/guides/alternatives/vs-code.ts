@@ -362,7 +362,6 @@ export const vsCodeAlternatives: AlternativesGuide = {
       icon: "cursor.png",
       href: "https://cursor.com/",
       action: "Visit Cursor",
-      ungraded: true,
     },
   ],
   compatibility: {
