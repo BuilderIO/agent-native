@@ -4175,6 +4175,10 @@ const zhCN = {
       "我们对 {{app}} {{timed}} 进行了测速，尚未对本页大多数检查所用的 {{checked}} 版本测速。",
     timedMacDocs:
       "我们在 Mac 上对 {{app}} {{timed}} 进行了测速。本页其余检查大多来自其 {{checked}} 版本文档。",
+    lightroomClassicTimed:
+      "我们测速的是 Lightroom Classic，即同一 Adobe 套餐包含的桌面应用。较新的 Lightroom 应用会打开已登录账户自己的图库，因此没有测速。Lightroom Classic 的速度评分计入 Lightroom 的总分。",
+    lightroomClassicGrade:
+      "Lightroom Classic 和 RawTherapee 的评分都是 D。显示新文件夹时，Lightroom Classic 用时长得多；调亮和导出照片时，RawTherapee 用时长得多。",
   },
   grades: {
     app: "应用",

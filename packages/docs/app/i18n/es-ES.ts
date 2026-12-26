@@ -4460,6 +4460,10 @@ const esES = {
       "Medimos la velocidad de {{app}} {{timed}}. No hemos medido la versión {{checked}}, usada en la mayoría de las comprobaciones de esta página.",
     timedMacDocs:
       "Medimos la velocidad de {{app}} {{timed}} en un Mac. La mayoría de las demás comprobaciones de esta página proceden de su documentación de la versión {{checked}}.",
+    lightroomClassicTimed:
+      "Medimos la velocidad de Lightroom Classic, la aplicación de escritorio incluida en el mismo plan de Adobe. No medimos la aplicación Lightroom más reciente, porque abre la biblioteca de la cuenta con la que se ha iniciado sesión. La nota de velocidad de Lightroom Classic cuenta para la puntuación general de Lightroom.",
+    lightroomClassicGrade:
+      "Lightroom Classic y RawTherapee obtuvieron una D. Lightroom Classic tardó mucho más en mostrar una carpeta nueva, mientras que RawTherapee tardó mucho más en aclarar y exportar las fotos.",
   },
   grades: {
     app: "App",

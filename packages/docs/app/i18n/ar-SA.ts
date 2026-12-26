@@ -4349,6 +4349,10 @@ const arSA = {
       "قسنا سرعة {{app}} {{timed}}. لم نقس سرعة الإصدار {{checked}} المستخدَم في معظم فحوصات هذه الصفحة.",
     timedMacDocs:
       "قسنا سرعة {{app}} {{timed}} على جهاز Mac. أمّا معظم الفحوصات الأخرى في هذه الصفحة فتستند إلى وثائق الإصدار {{checked}}.",
+    lightroomClassicTimed:
+      "قسنا سرعة Lightroom Classic، وهو تطبيق سطح المكتب المشمول في خطة Adobe نفسها. لم نقس سرعة تطبيق Lightroom الأحدث، لأنه يفتح مكتبة الحساب المسجَّل دخوله. وتُحتسب درجة سرعة Lightroom Classic ضمن النتيجة الإجمالية لتطبيق Lightroom.",
+    lightroomClassicGrade:
+      "حصل كل من Lightroom Classic وRawTherapee على الدرجة D. استغرق Lightroom Classic وقتًا أطول بكثير لعرض مجلد جديد، بينما استغرق RawTherapee وقتًا أطول بكثير لتفتيح الصور وتصديرها.",
   },
   grades: {
     app: "التطبيق",

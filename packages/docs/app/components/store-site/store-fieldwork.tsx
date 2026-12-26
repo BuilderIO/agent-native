@@ -31,6 +31,10 @@ export type Trial = {
     /** Most other checks come from its documentation. English pages say so in gradeNotes. */
     others?: "docs";
   }[];
+  /** The edition we timed, for an app the page lists under another name. */
+  timedAs?: Partial<Record<string, string>>;
+  /** What translated pages say about the speed grades. English pages say it in gradeNotes. */
+  translatedNotes?: readonly string[];
   /** Said about the original’s speed grade in reviews of apps we didn’t time. */
   untimedReviewNote?: string;
   /** Apps whose times we show without a grade. Their times still count as the fastest. */

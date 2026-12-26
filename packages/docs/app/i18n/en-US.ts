@@ -4386,6 +4386,10 @@ const enUS = {
       "We timed {{app}} {{timed}}. We haven’t timed {{checked}}, the version used for most checks on this page.",
     timedMacDocs:
       "We timed {{app}} {{timed}} on a Mac. Most other checks on this page come from its {{checked}} documentation.",
+    lightroomClassicTimed:
+      "We timed Lightroom Classic, the desktop app covered by the same Adobe plan. The newer Lightroom app wasn’t timed, because it opens the signed-in account’s own library. Lightroom Classic’s speed grade counts toward Lightroom’s overall score.",
+    lightroomClassicGrade:
+      "Lightroom Classic and RawTherapee both earned a D. Lightroom Classic took much longer to show a new folder, while RawTherapee took much longer to brighten and export the photos.",
   },
   grades: {
     app: "App",

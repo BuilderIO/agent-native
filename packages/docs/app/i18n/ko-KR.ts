@@ -4362,6 +4362,10 @@ const koKR = {
       "{{app}} {{timed}} 버전의 속도를 측정했습니다. 이 페이지에서 대부분의 확인에 사용한 {{checked}} 버전은 측정하지 않았습니다.",
     timedMacDocs:
       "Mac에서 {{app}} {{timed}} 버전의 속도를 측정했습니다. 이 페이지의 다른 확인 항목은 대부분 {{checked}} 버전 문서를 바탕으로 합니다.",
+    lightroomClassicTimed:
+      "같은 Adobe 요금제에 포함된 데스크톱 앱인 Lightroom Classic의 속도를 측정했습니다. 새로운 Lightroom 앱은 로그인한 계정의 라이브러리를 열기 때문에 측정하지 않았습니다. Lightroom Classic의 속도 등급은 Lightroom의 종합 점수에 반영됩니다.",
+    lightroomClassicGrade:
+      "Lightroom Classic과 RawTherapee는 모두 D를 받았습니다. 새 폴더를 표시하는 데는 Lightroom Classic이 훨씬 오래 걸렸고, 사진을 밝게 하고 내보내는 데는 RawTherapee가 훨씬 오래 걸렸습니다.",
   },
   grades: {
     app: "앱",

@@ -1132,11 +1132,6 @@ export const gradeReasons: Partial<
           "We haven’t checked whether Lightroom keeps adjustments editable when exported raw photos are reopened.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "We haven't timed importing, adjusting and exporting the same set of raw photos in Lightroom and LightCraft yet.",
-        status: "Not tested",
-      },
     },
     LightCraft: {
       Compatibility: {
@@ -2954,11 +2949,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t checked whether Lightroom keeps adjustments editable when exported raw photos are reopened.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We didn’t time Lightroom against LightCraft because LightCraft’s web edition (0.23.0) stopped while exporting raw photos before the timed test.",
         status: "Not tested",
       },
     },
