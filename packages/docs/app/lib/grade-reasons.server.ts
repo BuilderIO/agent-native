@@ -454,7 +454,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/datagrip": {
-    },
     DataGrip: {
       Compatibility: {
         sentence:
@@ -1487,8 +1486,7 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "We couldn’t finish a fair speed test of Premiere Pro.",
+        sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
         status: "Not graded",
       },
     },
@@ -1702,7 +1700,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/tableplus": {
-    },
     TablePlus: {
       Compatibility: {
         sentence:
