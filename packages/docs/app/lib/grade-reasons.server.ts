@@ -814,13 +814,6 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    Firefox: {
-      Performance: {
-        sentence:
-          "Mozilla’s download servers don’t allow automated downloads, so we didn’t install a current Firefox to time.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/google-docs": {
     "GenOffice Docs": {
@@ -1738,11 +1731,6 @@ export const gradeReasons: Partial<
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
         status: "No dated releases",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded Excalidraw and tldraw for speed. In a trial run with a 995-shape board, both apps finished every job in under half a second, too quick for a fair grade.",
-        status: "Not graded",
-      },
     },
     tldraw: {
       Compatibility: {
@@ -1755,16 +1743,11 @@ export const gradeReasons: Partial<
           "The release notes we found cover tools for developers, so they can’t tell us when the tldraw web app changed.",
         status: "No dated releases",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded Excalidraw and tldraw for speed. In a trial run with a 995-shape board, both apps finished every job in under half a second, too quick for a fair grade.",
-        status: "Not graded",
-      },
     },
     AFFiNE: {
       Performance: {
         sentence:
-          "We haven’t timed AFFiNE, because its import list has no entry for tldraw boards.",
+          "We tested two drawing editors inside our own web pages. We didn’t run AFFiNE’s workspace in those pages.",
         status: "Not tested",
       },
     },
@@ -1959,13 +1942,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
-        status: "Not tested",
-      },
-    },
-    Firefox: {
-      Performance: {
-        sentence:
-          "Mozilla’s download servers don’t allow automated downloads, so we didn’t install a current Firefox to time.",
         status: "Not tested",
       },
     },
