@@ -14,8 +14,7 @@ export const designcraft: AppGuide = {
     "DesignCraft gives you familiar tools for arranging type and pictures across multiple pages. How well it replaces InDesign depends on who needs to edit the finished layout.",
   edition:
     "December 2026 · We tried the 0.22.0 web edition that Get installs and DesignCraft’s 0.23.0 command-line tool.",
-  choice:
-    "A free, open-source alternative to InDesign for print and digital publishing",
+  choice: "A free, open-source alternative to InDesign",
   reason:
     "DesignCraft lets you lay out articles, reuse styles and publish a PDF without an Adobe subscription.",
   window: {
@@ -30,7 +29,7 @@ export const designcraft: AppGuide = {
     good: [
       "**Redesign a whole issue at once.** Change a heading style once and every heading that uses it follows.",
       "**Move pictures without rebuilding the columns.** The text wraps around the picture and flows into the next linked frame.",
-      "**Quick PDF proofs.** Even a 112-page book took about 2.5 seconds to export.",
+      "**Fast PDF exports.** We could proof a whole book again in a few seconds after a correction.",
     ],
     bad: [
       "**Imported text can disappear.** We lost headings when fonts were missing, and DesignCraft skips endnotes without warning.",
@@ -172,7 +171,15 @@ export const designcraft: AppGuide = {
         {
           text: [
             "A character style gives you finer control. You can highlight a name or a quotation without changing the rest of the paragraph.",
+          ],
+        },
+        {
+          text: [
             "For a recurring logo or page number, put it on a parent page. Move it once and the change carries through to every page that uses that layout.",
+          ],
+        },
+        {
+          text: [
             "**The part that takes time is checking the fit.** Make a headline bigger and you may need to move a picture or shorten the opening paragraph to keep the first page balanced.",
           ],
         },

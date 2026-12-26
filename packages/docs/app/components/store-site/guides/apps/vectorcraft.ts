@@ -15,8 +15,7 @@ export const vectorcraft: AppGuide = {
     "VectorCraft is a free, open-source drawing app with Illustrator’s layout, tools and shortcuts for logos, icons, posters and maps. Its makers say it opens many .ai files, but layers and live effects may not survive saving back to .ai.",
   edition:
     "Tested December 2026 · VectorCraft 0.25.3, the web edition Get installs",
-  choice:
-    "A free, open-source Illustrator alternative for Mac, Windows, Linux and the browser",
+  choice: "A free, open-source alternative to Illustrator",
   reason:
     "VectorCraft puts the tools, panels and shortcuts where an Illustrator user expects them, and its makers say it opens many .ai files.",
   window: {
