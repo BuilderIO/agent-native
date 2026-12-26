@@ -1,0 +1,592 @@
+{
+  "units": {
+    "alt:todoist:lead": {
+      "h": "bdb08032c8e9",
+      "t": "اكتب «call the framer every other Tuesday» فيحولها Todoist إلى مهمة متكررة. هل يمكن لـ **Super Productivity** أن يساعدك في إدراج تلك المكالمة في يوم مزدحم، أم تفضل مشاركة المشروع مع شخص في **Vikunja**؟"
+    },
+    "alt:todoist:overview": {
+      "h": "518b9fa9779b",
+      "t": "يضيف Super Productivity مؤقتًا وخطة لكل يوم، ويحتفظ بمهامك على أجهزتك الخاصة. يدعم Vikunja المشاريع المشتركة مع أشخاص آخرين. كلاهما يعرض مستوردات Todoist، رغم أننا لم ننقل حسابًا حقيقيًا. تحقق من التواريخ والتكرارات والتصنيفات بعد الاستيراد."
+    },
+    "alt:todoist:orig.intro": {
+      "h": "64ea71131212",
+      "t": "Todoist قائمة مهام تحول الجملة المكتوبة إلى مهمة بتاريخ."
+    },
+    "alt:todoist:orig.rev.intro": {
+      "h": "74591c374ee5",
+      "t": "Todoist قائمة بسيطة تكتب فيها جملًا. اكتب «water the plants every Friday» فتحصل على مهمة متكررة مع التاريخ محددًا بالفعل. ثم يجمع عرض Today ما يستحق من جميع مشاريعك، فتتمكن من تجاهل كل شيء آخر حتى الغد."
+    },
+    "alt:todoist:orig.rev.good[0]": {
+      "h": "4cfd12212ec5",
+      "t": "**تتطلب إضافة مهمة جملة واحدة.** يمكن أن يذهب التاريخ والوقت والتكرار كلها في السطر نفسه، وصولًا إلى «every third Friday»."
+    },
+    "alt:todoist:orig.rev.good[1]": {
+      "h": "a2f61cc21113",
+      "t": "**إنه يتذكر عنك.** يقول شخص إن المهام المتكررة والمهام البعيدة في المستقبل هي ما يبقيه على Todoist."
+    },
+    "alt:todoist:orig.rev.good[2]": {
+      "h": "7206a994f309",
+      "t": "**يمكنك نطق قائمتك بصوت عالٍ.** يستمع وضع Ramble في Todoist أثناء حديثك ويقسم ما تقوله إلى مهام منفصلة. تشمل الخطة المجانية عشر جلسات شهريًا، مشتركة مع أداة الالتقاط الأخرى في Todoist."
+    },
+    "alt:todoist:orig.rev.bad[0]": {
+      "h": "9251d61d74e5",
+      "t": "**يمكن أن تنفد مشاريعك بسرعة.** تتوقف الخطة المجانية عند خمسة مشاريع شخصية وخمسة مشاريع للفريق، ويُحتسب المشروع داخل مشروع آخر أيضًا."
+    },
+    "alt:todoist:orig.rev.bad[1]": {
+      "h": "be86476b2f58",
+      "t": "**لا يمكنك إخفاء مهمة حتى يحين وقت بدئها.** ليس لدى Todoist تواريخ بدء. نصيحته الخاصة هي إضافة مهمة ثانية بعنوان «start» بتاريخ أبكر، وهو أمر مزعج إذا كنت تخطط لأشهر قادمة."
+    },
+    "alt:todoist:orig.rev.bad[2]": {
+      "h": "8e821477d1a4",
+      "t": "**تصل المشاريع الكبيرة إلى حد لا يرفعه الدفع.** في كل خطة، يتسع المشروع لـ 300 مهمة مفتوحة و20 قسمًا. بعد ذلك عليك تقسيمه."
+    },
+    "alt:todoist:orig.rev.q[0].text": {
+      "h": "c1ec9cd117d4",
+      "t": "المهام المتكررة أو المهام البعيدة جدًا في المستقبل هي ما جعلني مرتبطًا بـ Todoist."
+    },
+    "alt:todoist:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:todoist:orig.rev.q[1].text": {
+      "h": "2de32f3ee17d",
+      "t": "أقضي ساعات قليلة جيدة أسبوعيًا في محاولة التحايل على غياب تواريخ البدء في Todoist هاها."
+    },
+    "alt:todoist:orig.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:todoist:orig.rev.qa[0].q": {
+      "h": "6536ed8958d9",
+      "t": "ماذا يحدث لمشاريعي إذا توقفت عن دفع Todoist Pro؟"
+    },
+    "alt:todoist:orig.rev.qa[0].a": {
+      "h": "4d3b33c6c42d",
+      "t": "يعتمد على عدد المشاريع التي لديك. تبقى المشاريع الشخصية الخمسة كما هي. أي مشروع بعد ذلك يصبح للعرض فقط، فتتمكن من قراءته لكن لا تغييره."
+    },
+    "alt:todoist:orig.rev.qa[0].sources[0]": {
+      "h": "efafdbd6ceff",
+      "t": "صفحة مساعدة Todoist"
+    },
+    "alt:todoist:orig.rev.qa[1].q": {
+      "h": "45ea9f04bd80",
+      "t": "هل يمكن لـ Todoist تذكيري قبل استحقاق مهمة؟"
+    },
+    "alt:todoist:orig.rev.qa[1].a": {
+      "h": "0566e1f55452",
+      "t": "نعم. تحصل أي مهمة بتاريخ ووقت على تذكير تلقائي، وفي الإعدادات تختار كم تقدمًا يأتي. تحديد تذكير مختلف لمهمة واحدة يحتاج Pro أو Business."
+    },
+    "alt:todoist:orig.rev.qa[1].sources[0]": {
+      "h": "efafdbd6ceff",
+      "t": "صفحة مساعدة Todoist"
+    },
+    "alt:todoist:orig.rev.qa[1].sources[1]": {
+      "h": "efafdbd6ceff",
+      "t": "صفحة مساعدة Todoist"
+    },
+    "alt:todoist:orig.rev.qa[2].q": {
+      "h": "63bf7cc3356e",
+      "t": "هل يعمل Todoist مع Google Calendar وOutlook؟"
+    },
+    "alt:todoist:orig.rev.qa[2].a": {
+      "h": "09624c7b3a17",
+      "t": "نعم، حتى في الخطة المجانية، التي تربط حساب تقويم واحدًا. تظهر أحداثك بجانب مهامك في Today وUpcoming. سحب المهام حول تقويم أسبوعي داخل Todoist ميزة مدفوعة."
+    },
+    "alt:todoist:orig.rev.qa[2].sources[0]": {
+      "h": "efafdbd6ceff",
+      "t": "صفحة مساعدة Todoist"
+    },
+    "alt:todoist:app:super-productivity.intro": {
+      "h": "03d430a22aa9",
+      "t": "Super Productivity قائمة مهام مجانية مع مؤقت على كل مهمة وخطة لكل يوم."
+    },
+    "alt:todoist:app:super-productivity.slides[0].alt": {
+      "h": "2e33db863653",
+      "t": "قائمة اليوم في Super Productivity مع ثلاث مهام مختلقة. يضع المؤشر علامة على المهمة الأولى فتنتقل إلى Completed Tasks، ثم يزيل العلامة فتعود إلى Today."
+    },
+    "alt:todoist:app:super-productivity.slides[0].clip.alt": {
+      "h": "2e33db863653",
+      "t": "قائمة اليوم في Super Productivity مع ثلاث مهام مختلقة. يضع المؤشر علامة على المهمة الأولى فتنتقل إلى Completed Tasks، ثم يزيل العلامة فتعود إلى Today."
+    },
+    "alt:todoist:app:super-productivity.slides[1].alt": {
+      "h": "2efc2f6f80d4",
+      "t": "ثلاث مهام مختلقة في عرض اليوم في Super Productivity. فتح لوحة تفاصيل Draft field report يحدد أولويتها إلى High، ثم يعيدها إلى None ويغلق اللوحة."
+    },
+    "alt:todoist:app:super-productivity.slides[1].caption": {
+      "h": "5e9269fa56b0",
+      "t": "المهام مختلقة."
+    },
+    "alt:todoist:app:super-productivity.slides[1].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "ثلاث مهام مختلقة في عرض اليوم في Super Productivity. فتح لوحة تفاصيل Draft field report يحدد أولويتها إلى High، ثم يعيدها إلى None ويغلق اللوحة."
+    },
+    "alt:todoist:app:super-productivity.slides[1].clip.caption": {
+      "h": "5e9269fa56b0",
+      "t": "المهام مختلقة."
+    },
+    "alt:todoist:app:super-productivity.slides[2].alt": {
+      "h": "61cafe0a8937",
+      "t": "مهام اليوم في Super Productivity، كل منها مع مشروع وتقدير زمني، وتقدير اليوم كله أعلاهما"
+    },
+    "alt:todoist:app:super-productivity.slides[2].caption": {
+      "h": "26cfd4e5b126",
+      "t": "المهام في هذه الصورة من Super Productivity 20.3.2 مختلقة."
+    },
+    "alt:todoist:app:super-productivity.slides[3].alt": {
+      "h": "16cf894a8e7a",
+      "t": "مخطط Super Productivity مع ثلاثة أيام جنبًا إلى جنب والساعات المخططة والمتاحة لكل يوم"
+    },
+    "alt:todoist:app:super-productivity.slides[3].caption": {
+      "h": "fa568ae64843",
+      "t": "هذه المهام مختلقة أيضًا."
+    },
+    "alt:todoist:app:super-productivity.rev.intro": {
+      "h": "3ae988e534a0",
+      "t": "Super Productivity قائمة مهام مع ساعة إيقاف فيها. تخمن مدة كل مهمة، وتبدأ المؤقت عندما تبدأ، ويستمر في العد أثناء عملك. بنهاية اليوم لديك سجل بأين ذهبت ساعاتك وقائمة بما أُنجز."
+    },
+    "alt:todoist:app:super-productivity.rev.good[0]": {
+      "h": "cecb5f8d49d8",
+      "t": "**يمكنك معرفة ما إذا كان عمل اليوم سيتسع.** يقول دليل Super Productivity إن المخطط يجمع تقديراتك لكل يوم."
+    },
+    "alt:todoist:app:super-productivity.rev.good[1]": {
+      "h": "f21dd871653a",
+      "t": "**تحصل على كل شيء مجانًا، دون حساب.** المهام المتكررة والتذكيرات والمؤقت وجلسات التركيز ليست محجوبة لخطة مدفوعة. لا توجد خطة مدفوعة كهذه."
+    },
+    "alt:todoist:app:super-productivity.rev.good[2]": {
+      "h": "6bd825e881f7",
+      "t": "**يمكن لمشاريع Todoist الخاصة بك أن تأتي معك.** يقول دليله إن المستورد يجلب المهام المفتوحة والمهام الفرعية والتصنيفات وتواريخ الاستحقاق. تختار المشاريع التي تأخذها، ولا يغير أبدًا ما هو موجود بالفعل في Super Productivity. يحتاج المستورد إلى مفتاح من إعدادات Todoist ولا يمكنه قراءة ملفات CSV."
+    },
+    "alt:todoist:app:super-productivity.rev.bad[0]": {
+      "h": "d9ded8e64feb",
+      "t": "**نسخة Agent-Native لا تتمزامن.** لاستخدام القائمة نفسها على هاتفك وحاسوبك، احصل على التطبيقات من موقع Super Productivity واربط كل جهاز بخدمة مزامنة."
+    },
+    "alt:todoist:app:super-productivity.rev.bad[1]": {
+      "h": "9789869f2c2f",
+      "t": "**ينقل النقل بعض ترتيبك إلى وضع مسطح.** تنتهي المشاريع التي كانت داخل مشاريع أخرى جنبًا إلى جنب، وتفقد المهام الفرعية تصنيفاتها."
+    },
+    "alt:todoist:app:super-productivity.rev.bad[2]": {
+      "h": "068b2ed7b435",
+      "t": "**تطبيق iPhone يحتاج إلى فتحه.** لا يصل التذكير الذي حددته على حاسوبك إلى iPhone إلا بعد فتح التطبيق هناك."
+    },
+    "alt:todoist:app:super-productivity.rev.q[0].text": {
+      "h": "c16c57cdf797",
+      "t": "إنه يجعل تتبع وقتي والتخطيط ليومي أسهل بكثير."
+    },
+    "alt:todoist:app:super-productivity.rev.q[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "alt:todoist:app:super-productivity.rev.q[1].text": {
+      "h": "5334d4ef9eea",
+      "t": "عند وضع التركيز، يؤدي تصغير التطبيق إلى تعطله واختفائه."
+    },
+    "alt:todoist:app:super-productivity.rev.q[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[0].q": {
+      "h": "22b0fdfdfe0e",
+      "t": "هل ستستمر مهام Todoist المتكررة في التكرار في Super Productivity؟"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[0].a": {
+      "h": "0d7a7c0a786d",
+      "t": "في الغالب. القواعد المكتوبة بالإنجليزية، مثل «every 3 days» أو «every Monday and Friday»، تصبح مهام متكررة. التكرارات بالساعة، والقواعد بلغات أخرى، والتكرارات على المهام الفرعية تحتفظ فقط بتاريخها التالي، مع حفظ القاعدة القديمة في ملاحظات المهمة."
+    },
+    "alt:todoist:app:super-productivity.rev.qa[0].sources[0]": {
+      "h": "fa51c1d50053",
+      "t": "دليل Super Productivity"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].q": {
+      "h": "6905b8e5c158",
+      "t": "هل يمكنني استخدام Super Productivity على هاتفي وحاسوبي معًا؟"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].a": {
+      "h": "b30d621cae48",
+      "t": "نعم، بعد إعداد المزامنة على كليهما. يصف صانعوه مسار Dropbox بأنه مستقر. تشفر خدمتهم الخاصة كل شيء بكلمة مرور تحتفظ بها وحدك، لكنها ما زالت قيد الاختبار. تحتفظ نسخة Agent-Native بمهامك على حاسوب واحد، لذا لهذا ستحصل على التطبيقات من موقع Super Productivity الخاص."
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
+      "h": "fa51c1d50053",
+      "t": "دليل Super Productivity"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].sources[1]": {
+      "h": "1cb6b36b0905",
+      "t": "صفحة التطبيق"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[2].q": {
+      "h": "508889d98e9d",
+      "t": "ماذا يبقى خلفي عند الاستيراد من Todoist؟"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[2].a": {
+      "h": "6c745e581ef6",
+      "t": "الأقسام والتذكيرات والمهام المنتهية والملفات المرفقة لا تنتقل، ولا الأشخاص الذين عُينت لهم المهام. لا تأتي الأولويات إلا إذا طلبتها في المعاينة. تصل التعليقات كملاحظات على المهمة."
+    },
+    "alt:todoist:app:super-productivity.rev.qa[2].sources[0]": {
+      "h": "fa51c1d50053",
+      "t": "دليل Super Productivity"
+    },
+    "alt:todoist:app:vikunja.intro": {
+      "h": "3f2589de2e1b",
+      "t": "Vikunja تطبيق مهام مجاني لشخص واحد أو فريق كامل، يمكنك تشغيله على خادمك الخاص."
+    },
+    "alt:todoist:app:vikunja.slides[0].alt": {
+      "h": "588e66a7e159",
+      "t": "Vikunja مع مهام المعرض كبطاقات على لوحة"
+    },
+    "alt:todoist:app:vikunja.slides[1].alt": {
+      "h": "e0b62e15486c",
+      "t": "Vikunja مع مهام المعرض كقائمة"
+    },
+    "alt:todoist:app:vikunja.slides[2].alt": {
+      "h": "f0ac7fa97c24",
+      "t": "Vikunja مع عشر مهام معرض كأعمدة على خط زمني من 21 إلى 30 ديسمبر"
+    },
+    "alt:todoist:app:vikunja.slides[3].alt": {
+      "h": "e01ddd65537d",
+      "t": "Vikunja مع مهام المعرض في جدول"
+    },
+    "alt:todoist:app:vikunja.rev.intro": {
+      "h": "aa7a0c02c814",
+      "t": "Vikunja أقرب إلى لوحة مشاريع صغيرة منه إلى قائمة مهام في الجيب. تفتح مشروعًا في متصفحك. يعمل على خادم، إما خادمك أو خادم يعتني به صانعوه مقابل رسم شهري."
+    },
+    "alt:todoist:app:vikunja.rev.good[0]": {
+      "h": "07b43399a143",
+      "t": "**يمكنك مشاركة مشروع عبر رابط.** لا يحتاج الضيوف إلى حساب. لتعيين مهام لزملاء الفريق على خدمة Vikunja المستضافة، اختر خطة Family أو Organization."
+    },
+    "alt:todoist:app:vikunja.rev.good[1]": {
+      "h": "404d1a7d7d77",
+      "t": "**ما زال بإمكانك كتابة المهام كما تتحدث.** اكتب «every 2 weeks» أو «next monday at 10:00» فيتعرف Vikunja على التكرار والتاريخ والوقت، ويلتقط التصنيفات وأولوية واحدة."
+    },
+    "alt:todoist:app:vikunja.rev.good[2]": {
+      "h": "e47a827b703e",
+      "t": "**يمكنك تشغيله على خادمك الخاص مجانًا.** على خادمك الخاص، المشاريع والمهام والأشخاص غير محدودة. بعض الإضافات، مثل المؤقت المدمج، تحتاج إلى إضافة مدفوعة ما زالت في اختبار خاص."
+    },
+    "alt:todoist:app:vikunja.rev.bad[0]": {
+      "h": "ff3abbff4c0a",
+      "t": "**لا بد أن يحتفظ شخص بالخادم عاملًا.** التحديثات والنسخ الاحتياطية مسؤوليتك. إذا فضلت عدم ذلك، تبدأ الاستضافة من €4 شهريًا لشخص واحد و€10 لأسرة تصل إلى خمسة أشخاص."
+    },
+    "alt:todoist:app:vikunja.rev.bad[1]": {
+      "h": "70760cb7f7ea",
+      "t": "**لم يصبح جاهزًا لهاتفك بعد.** تطبيق Android نسخة تجريبية، وتطبيق iPhone ما زال قادمًا. حتى ذلك الحين ستستخدمه في متصفح الهاتف."
+    },
+    "alt:todoist:app:vikunja.rev.bad[2]": {
+      "h": "828ab00b1fe3",
+      "t": "**المهام المتكررة أبسط من مهام Todoist.** يمكنه التكرار كل أسبوعين أو في اليوم 15 من كل شهر. «Every two weeks on Tuesday» و«the first Tuesday of the month» لا يعملان بعد. كتابة «every 2 weeks» تحدد أيضًا اليوم كتاريخ استحقاق."
+    },
+    "alt:todoist:app:vikunja.rev.q[0].text": {
+      "h": "c358c90413c3",
+      "t": "قبل سنوات قليلة انتقلت إلى استضافة Vikunja ذاتيًا ولم أنظر إلى الوراء حقًا."
+    },
+    "alt:todoist:app:vikunja.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:todoist:app:vikunja.rev.q[1].text": {
+      "h": "6ee2a50ca77c",
+      "t": "استخدمت Vikunja محليًا لنفسي أيضًا، لكن تجربة الاستخدام ليست الأفضل حقًا وليست مدفوعة بلوحة المفاتيح، وهو أمر مؤسف قليلًا."
+    },
+    "alt:todoist:app:vikunja.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].q": {
+      "h": "9421405cb25c",
+      "t": "هل يمكن لـ Vikunja استيراد حساب Todoist الخاص بي؟"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].a": {
+      "h": "513c9d5a6a9f",
+      "t": "نعم، لكن على خادمك الخاص يبدأ خيار Todoist مطفأ. على من يشغل الخادم تشغيله بمفتاح من موقع مطور Todoist. يدرج دليل Vikunja أيضًا استيرادات CSV. مع ملف CSV من صفين بتخطيط Todoist، كانت اختيارات أعمدة Vikunja الخاصة ستعطي مهمتين دون عنوانين ودون تواريخ، لذا حدد عمودي العنوان وتاريخ الاستحقاق أولًا. مع تحديدهما، وصلت الأسماء والتاريخ العادي فعليًا، وبقي تصنيف مكتوب @Rooms في العنوان، ووصل «every Friday» دون تاريخ ودون تكرار ودون تحذير."
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
+      "h": "77254703d0be",
+      "t": "دليل Vikunja"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[1]": {
+      "h": "77254703d0be",
+      "t": "دليل Vikunja"
+    },
+    "alt:todoist:app:vikunja.rev.qa[1].q": {
+      "h": "1f5d05de4cc0",
+      "t": "هل أحتاج إلى أن أكون تقنيًا لاستخدام Vikunja؟"
+    },
+    "alt:todoist:app:vikunja.rev.qa[1].a": {
+      "h": "1ac33068c8b9",
+      "t": "لا تحتاج للاستخدام، لكن لا بد أن يعدّه شخص ما. إذا لم يكن أحد في منزلك أو فريقك يشغل خادمًا، فادفع مقابل النسخة المستضافة، التي تأتي مع تجربة 14 يومًا. تطلب طريقة دفع مقدمًا."
+    },
+    "alt:todoist:app:vikunja.rev.qa[1].sources[0]": {
+      "h": "96e2c9d9561b",
+      "t": "أسعار Vikunja"
+    },
+    "alt:todoist:app:vikunja.rev.qa[2].q": {
+      "h": "43dce9b84147",
+      "t": "هل سيذكّرني Vikunja عندما يحين شيء؟"
+    },
+    "alt:todoist:app:vikunja.rev.qa[2].a": {
+      "h": "5e02b44c22e2",
+      "t": "نعم، داخل Vikunja وعبر البريد الإلكتروني إذا فعّلت ذلك وتمكن خادمك من إرسال البريد. يمكنك تحديد عدد التذكيرات التي تريدها على مهمة، مثل قبل يومين وبعد ساعة مرة أخرى."
+    },
+    "alt:todoist:app:vikunja.rev.qa[2].sources[0]": {
+      "h": "77254703d0be",
+      "t": "دليل Vikunja"
+    },
+    "alt:todoist:out:vikunja.action": {
+      "h": "08e355e1d4e5",
+      "t": "زيارة Vikunja"
+    },
+    "alt:todoist:compat.heading": {
+      "h": "70f6b7c45685",
+      "t": "هل يمكنني إحضار مشاريعي ومهامي في Todoist؟"
+    },
+    "alt:todoist:compat.body": {
+      "h": "a1e126ffecd2",
+      "t": "**انقل مشروعًا واحدًا أولًا وقارنه بالأصل.** لم يُختبر أي من التطبيقين بحساب Todoist حقيقي. أسقط استيراد CSV في Vikunja، عند تجربته بملف من صفين مصنوع بتخطيط Todoist، التاريخ والتكرار من مهمة مستحقة «every Friday» دون أي تحذير."
+    },
+    "alt:todoist:compat.evidence": {
+      "h": "9b0137d3a04b",
+      "t": "دليل Vikunja للاستيراد والتصدير"
+    },
+    "alt:todoist:compat.table.takeaway": {
+      "h": "bf649fe067eb",
+      "t": "استورد، ثم تحقق من التواريخ والتكرارات والتصنيفات قبل الاعتماد على القائمة."
+    },
+    "alt:todoist:compat.table.col[0]": {
+      "h": "7bb0ccfb7d7b",
+      "t": "استيراد Todoist"
+    },
+    "alt:todoist:compat.table.col[1]": {
+      "h": "170026b832ed",
+      "t": "استيراد CSV"
+    },
+    "alt:todoist:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ماذا تتوقع"
+    },
+    "alt:todoist:compat.table.row[0].c[0]": {
+      "h": "2159f538bbfd",
+      "t": "يُعرض مستورد"
+    },
+    "alt:todoist:compat.table.row[0].c[1]": {
+      "h": "7eb209905b18",
+      "t": "لا يمكنه قراءة ملفات CSV"
+    },
+    "alt:todoist:compat.table.row[0].c[2]": {
+      "h": "d9de4bc2b8d3",
+      "t": "يقول دليله إن المهام المفتوحة والتصنيفات وتواريخ الاستحقاق تنتقل. تبقى الأقسام والتذكيرات والملفات المرفقة خلفك."
+    },
+    "alt:todoist:compat.table.row[1].c[0]": {
+      "h": "2159f538bbfd",
+      "t": "يُعرض مستورد"
+    },
+    "alt:todoist:compat.table.row[1].c[1]": {
+      "h": "9e2777d243f4",
+      "t": "الأعمدة تحدد النتيجة"
+    },
+    "alt:todoist:compat.table.row[1].c[2]": {
+      "h": "f52fd1353624",
+      "t": "على خادمك الخاص يبدأ خيار Todoist مطفأ. مع اختيارات أعمدة CSV الخاصة بـ Vikunja، ستصل المهام دون عناوين ودون تواريخ."
+    },
+    "alt:todoist:cred[0].text": {
+      "h": "358a0115aae2",
+      "t": "صور Super Productivity: المهام مختلقة. تُظهر الصور الثابتة الإصدار 20.3.2."
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist مجاني مع خمسة مشاريع شخصية وخمسة مشاريع للفريق. تكلف Pro $5 شهريًا عند الدفع سنويًا، أو $7 شهريًا. تكلف Business $8 للشخص شهريًا عند الدفع سنويًا، أو $10 شهريًا. الضريبة إضافية. كل خطة تتسع لـ 300 مهمة مفتوحة في المشروع. تم التحقق في ديسمبر 2026."
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "انظر بدائل Todoist"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "انظر Todoist على موقعه"
+    },
+    "cmp:todoist:takeaway": {
+      "h": "cf619938b66d",
+      "t": "**انتقل إلى Super Productivity** إذا كنت تحاسب بالساعة، أو تفقد أثر يومك، أو تريد أكثر من مجرد قائمة.\n\n**انتقل إلى Vikunja** إذا كنت تشارك المشاريع وتريدها على خادمك الخاص.\n\n**من ينبغي أن يبقى مع Todoist؟** ابقَ إذا كنت تضيف معظم المهام من هاتفك، أو إذا كانت العائلة وزملاء العمل يشاركونك القوائم بالفعل. هذه هي الأجزاء الصعبة الاستبدال. إذا كانت الخطة المجانية تؤدي عملها، فلا شيء تكسبه بالمغادرة."
+    },
+    "cmp:todoist:method": {
+      "h": "e5c8fbc79a35",
+      "t": "يأتي وصفنا لـ Super Productivity من أدلته. استخدمنا Vikunja 2.9.1 في متصفح على Mac، على نسختنا المحلية الخاصة بمهام مختلقة. ما نقوله عن مشاركته واستضافته المدفوعة وتذكيرات البريد الإلكتروني وتطبيقات الهاتف يأتي من صفحات صانعه. ما نقوله عن استيراد ملف CSV يأتي من صفين صنعناهما بتخطيط Todoist، لا ملف محفوظ بواسطة Todoist. المعرض في صور Vikunja الخاصة بنا هو خطة نموذجية. لم نسجل الدخول إلى Todoist، لذا ما نقوله عنه يأتي من صفحات مساعدته وصفحة أسعاره والأشخاص الذين يستخدمونه. لم ننقل حساب Todoist حقيقيًا أيضًا. يصف دليل كل تطبيق مستورده لـ Todoist. تأتي الأسعار من صفحات كل صانع الخاصة.\n\nكل تقرير هو شخص يصف استخدامه الخاص. تُدرج مصادر كل تطبيق مع تقاريره. تُظهر التقارير أنماطًا، لا ما يفكر فيه الجميع. تحتسب النتيجة الثناء نقطة واحدة والمشاعر المختلطة نصف نقطة، لذا فإن 100 تعني ثناء الجميع. لا يحصل التطبيق على درجة إلا بعد حصولنا على 40 تقريرًا عنه، وقوائم تقارير الأخطاء لا تُحتسب أبدًا، لأن الأشخاص يذهبون إليها عندما يتعطل شيء ما."
+    },
+    "cmp:todoist:row:typed-dates.note": {
+      "h": "e4788f0314b6",
+      "t": "يفهم Super Productivity «every friday» أو «next tuesday 10am» فقط مع @ في المقدمة."
+    },
+    "cmp:todoist:row:repeating.note": {
+      "h": "1db1abfe22aa",
+      "t": "يمكن لـ Vikunja التكرار كل أسبوعين أو في اليوم نفسه كل شهر، لكن ليس في الجمعة الثالثة. عندما كتبنا «every 2 weeks» في Vikunja، حدد التكرار وحدد أيضًا اليوم كتاريخ استحقاق."
+    },
+    "cmp:todoist:row:projects.note": {
+      "h": "752f07359582",
+      "t": "تعيش المهام في مشاريع منفصلة. تشمل الخطة المجانية في Todoist المشاريع الشخصية ومشاريع الفريق."
+    },
+    "cmp:todoist:row:custom-reminders.note": {
+      "h": "a3a11530b1a1",
+      "t": "في الخطة المجانية في Todoist، تحصل كل مهمة ذات وقت على تذكير، وإعداد واحد يحدد كم تقدمًا تأتي كلها. التذكير المنفصل لمهمة واحدة يحتاج Pro. يذكّرك Vikunja داخل التطبيق أو عبر البريد الإلكتروني."
+    },
+    "cmp:todoist:row:priorities.note": {
+      "h": "75b8efeb9f5c",
+      "t": "يعطي كل تطبيق للمهمة مستوى أولوية. لدى Todoist أربعة مستويات، ولدى Super Productivity مستويات High وMedium وLow، ويتراوح Vikunja من Unset إلى Do Now."
+    },
+    "cmp:todoist:row:calendar.note": {
+      "h": "4cabe8eef88a",
+      "t": "تقويم Todoist يحتاج إلى Pro. في Super Productivity، فعّل Schedule في الإعدادات أولًا. ليس لدى Vikunja تقويم مدمج. طلب الأشخاص واحدًا."
+    },
+    "cmp:todoist:row:share-project.note": {
+      "h": "1a886972d694",
+      "t": "تقبل الخطة المجانية في Todoist خمسة أشخاص في مشروع شخصي وما يصل إلى 250 في كل من مشاريع الفرق الخمسة. ميزة الفريق في Super Productivity نسخة تجريبية تحتاج إلى خدمة منفصلة. استضافة Vikunja تحتاج إلى خطة Family أو Organization."
+    },
+    "cmp:todoist:row:search-tasks.note": {
+      "h": "3c7591ed3fea",
+      "t": "البحث يجد المهام بالكلمات فيها عبر جميع المشاريع، لا المشروع المفتوح لديك فقط."
+    },
+    "cmp:todoist:row:deadlines.note": {
+      "h": "dc3b0b32c9e0",
+      "t": "في Todoist، المواعيد النهائية تحتاج إلى Pro."
+    },
+    "cmp:todoist:row:plan-day.note": {
+      "h": "d191e6c23669",
+      "t": "يجمع Super Productivity الساعات المخططة لكل يوم. يتيح Todoist Pro إعطاء المهام مدة ووضعها على تقويم. ليس لدى Vikunja تقديرات زمنية للمهام."
+    },
+    "cmp:todoist:row:saved-filters.note": {
+      "h": "88381d16935a",
+      "t": "تحفظ الخطة المجانية في Todoist ثلاثة. في Super Productivity، فعّل Views في الإعدادات أولًا."
+    },
+    "cmp:todoist:row:assign.note": {
+      "h": "3641b320ba80",
+      "t": "Super Productivity مخطط لشخص واحد."
+    },
+    "cmp:todoist:row:attachments.note": {
+      "h": "6eba06909988",
+      "t": "تقبل الخطة المجانية في Todoist ملفات تصل إلى 5 MB."
+    },
+    "cmp:todoist:row:import.note": {
+      "h": "a4b9384b681f",
+      "t": "يفتح Todoist ملفات CSV وقوائم Microsoft To Do. لدى التطبيقين الآخرين أيضًا مستورد Todoist."
+    },
+    "cmp:todoist:row:widget.note": {
+      "h": "dc38671f6ac5",
+      "t": "وصلت ودجة iPhone في Super Productivity في ديسمبر 2026. ودجة Vikunja في نسخته التجريبية لـ Android."
+    },
+    "cmp:todoist:row:focus-timer.note": {
+      "h": "9e7e88cc79e4",
+      "t": "تبدأ إضافة 2day في Todoist جلسات تركيز 25 دقيقة من مهمة وتذكّرك بأخذ فترات راحة. في Super Productivity، فعّل وضع التركيز في الإعدادات أولًا. تطبيق منفصل لـ Vikunja على iPhone وiPad وMac، يُسمى mDone، لديه مؤقت تركيز، لكن صفحته لا تذكر الفترات الراحة."
+    },
+    "cmp:todoist:row:time-tracking.note": {
+      "h": "1bd993647117",
+      "t": "يحتاج Todoist إلى إضافة متصفح Toggl Track وحساب لهذا، ويعمل فقط في تطبيق ويب Todoist. يقول Toggl إنك لا تحتاج إلى إحدى خططه المدفوعة. لدى Vikunja مؤقت في Pro، إضافة مدفوعة لمن يشغلون خادمهم الخاص. ما زال في اختبار خاص، مع قائمة انتظار."
+    },
+    "cmp:todoist:row:offline.note": {
+      "h": "e35e40ee56bb",
+      "t": "تحتفظ النسخة التجريبية لـ Android في Vikunja بنسخة من مهامك. في المتصفح، يحتاج Vikunja إلى خادمه."
+    },
+    "cmp:todoist:row:phone.note": {
+      "h": "694635948d0a",
+      "t": "تطبيق Vikunja لـ Android نسخة تجريبية. تطبيق iPhone الخاص به لم يصدر بعد."
+    },
+    "cmp:todoist:row:same-everywhere.note": {
+      "h": "ffdf91da7742",
+      "t": "في Super Productivity، تُفعّل خدمة مزامنة على كل جهاز."
+    },
+    "cmp:todoist:row:own-data.note": {
+      "h": "bfef1d3c0f33",
+      "t": "يحتفظ Todoist بمهامك في سحابته الخاصة."
+    },
+    "cmp:todoist:fb[0].love": {
+      "h": "0a80651225e1",
+      "t": "**يتذكر Todoist ما هو قادم.** يقول شخص إن المهام المتكررة والمهام البعيدة في المستقبل جعلته «مرتبطًا بـ Todoist»."
+    },
+    "cmp:todoist:fb[0].miss": {
+      "h": "66052f90986a",
+      "t": "**تواريخ البدء.** يقضي شخص ساعات قليلة أسبوعيًا في التحايل على غيابها."
+    },
+    "cmp:todoist:fb[0].q[0].text": {
+      "h": "c1ec9cd117d4",
+      "t": "المهام المتكررة أو المهام البعيدة جدًا في المستقبل هي ما جعلني مرتبطًا بـ Todoist."
+    },
+    "cmp:todoist:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:todoist:fb[0].q[1].text": {
+      "h": "2de32f3ee17d",
+      "t": "أقضي ساعات قليلة جيدة أسبوعيًا في محاولة التحايل على غياب تواريخ البدء في Todoist هاها."
+    },
+    "cmp:todoist:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:todoist:fb[1].love": {
+      "h": "2a152e7772e6",
+      "t": "**يساعد Super Productivity في التخطيط لليوم.** يقول شخص إن ذلك وتتبع وقته يصبحان أسهل بكثير معه."
+    },
+    "cmp:todoist:fb[1].miss": {
+      "h": "83377aab0699",
+      "t": "**وضع تركيز أكثر استقرارًا.** في عام 2026، قال شخص إن التطبيق يتعطل عند تصغيره في وضع التركيز."
+    },
+    "cmp:todoist:fb[1].q[0].text": {
+      "h": "c16c57cdf797",
+      "t": "إنه يجعل تتبع وقتي والتخطيط ليومي أسهل بكثير."
+    },
+    "cmp:todoist:fb[1].q[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "cmp:todoist:fb[1].q[1].text": {
+      "h": "5334d4ef9eea",
+      "t": "عند وضع التركيز، يؤدي تصغير التطبيق إلى تعطله واختفائه."
+    },
+    "cmp:todoist:fb[1].q[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "gr:alternatives/todoist:Super Productivity:Compatibility.s": {
+      "h": "5e8f4f803bb1",
+      "t": "لم نقيم هذا. لدى Super Productivity استيراد Todoist، لكنه يحتاج إلى مفتاح لحساب Todoist، ولم نجربه."
+    },
+    "gr:alternatives/todoist:Super Productivity:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/todoist:Super Productivity:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "لم نوقّت هذه التطبيقات."
+    },
+    "gr:alternatives/todoist:Super Productivity:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/todoist:Todoist:Compatibility.s": {
+      "h": "206d362d470f",
+      "t": "لم نقيم هذا. لم نختبر حفظ الملفات في Todoist وإعادة فتحها."
+    },
+    "gr:alternatives/todoist:Todoist:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/todoist:Todoist:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "لم نوقّت هذه التطبيقات."
+    },
+    "gr:alternatives/todoist:Todoist:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/todoist:Vikunja:Compatibility.s": {
+      "h": "3e7c09e68f08",
+      "t": "لم نقيم هذا. يمكن لـ Vikunja إحضار مهام Todoist، لكن دليله لا يدرج تصديرًا يمكن لـ Todoist فتحه."
+    },
+    "gr:alternatives/todoist:Vikunja:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/todoist:Vikunja:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "لم نوقّت هذه التطبيقات."
+    },
+    "gr:alternatives/todoist:Vikunja:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    }
+  }
+}

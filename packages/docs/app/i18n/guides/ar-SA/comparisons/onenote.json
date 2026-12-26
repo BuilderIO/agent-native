@@ -1,0 +1,636 @@
+{
+  "units": {
+    "alt:onenote:lead": {
+      "h": "d5a8cdac0336",
+      "t": "يحفظ OneNote الملاحظات المكتوبة وعلامات القلم جنبًا إلى جنب. وعندما تنقل دفتر ملاحظات إلى **NoteCraft** أو **AFFiNE**، هل ستظل الخطوط تحت الكلمات الصحيحة؟"
+    },
+    "alt:onenote:overview": {
+      "h": "4662bf76c11d",
+      "t": "يضع تطبيق سطح المكتب الخاص بـ NoteCraft دفتر ملاحظات بأسلوب OneNote فوق مجلدات عادية، لذا تبقى صفحاتك قابلة للقراءة بدونه. ويمكن أن تنزاح علامات القلم أثناء النقل، ولم نجد طريقة للعودة إلى دفتر OneNote قابل للتحرير. أما AFFiNE فهو بداية جديدة وليس نقلًا: كتابة وسبورة بيضاء في صفحة واحدة، دون بنية دفاتر لتنقلها. وعلى أي حال، تبقى النسخ الأصلية في OneNote حتى يتم فحص الصفحة المنقولة."
+    },
+    "alt:onenote:orig.intro": {
+      "h": "ca1b2dfc97a9",
+      "t": "ينظم Microsoft OneNote الملاحظات في دفاتر ملاحظات وأقسام وصفحات. وتطبيق الويب مجاني مع حساب Microsoft."
+    },
+    "alt:onenote:orig.slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "t": "OneNote على Mac مع ملاحظات مكتوبة بخط اليد حول مخطط لطائر الطنان"
+    },
+    "alt:onenote:orig.rev.intro": {
+      "h": "a96fb21763ae",
+      "t": "يحفظ OneNote الملاحظات أثناء الكتابة ويزامنها عبر الأجهزة."
+    },
+    "alt:onenote:orig.rev.good[0]": {
+      "h": "532f7e4e6fce",
+      "t": "**يمكنك مشاركة دفتر ملاحظات كامل.** احفظ مشروعًا في OneDrive وامنح فريقك الوصول إلى الصفحات نفسها."
+    },
+    "alt:onenote:orig.rev.good[1]": {
+      "h": "803e6ccb7956",
+      "t": "**الكتابة اليدوية والكتابة تتشاركان الصفحة.** يمكنك رسم مخطط إلى جانب ملاحظاتك أو وضع دائرة حول تفصيل بخط اليد."
+    },
+    "alt:onenote:orig.rev.good[2]": {
+      "h": "3c99e56f3903",
+      "t": "**يمكنك الاحتفاظ بدفتر ملاحظات لسنوات.** استخدم أحدهم الدفتر نفسه لمدة 20 سنة ويقول إنه يبقى متزامنًا عبر الحواسيب والهواتف."
+    },
+    "alt:onenote:orig.rev.bad[0]": {
+      "h": "45db27e85a8b",
+      "t": "**إخراج دفتر ملاحظات كامل يحتاج بعض العمل.** يصدّر الموقع فقط دفاتر الملاحظات المحفوظة في OneDrive شخصي، وليس تلك الموجودة في حساب عمل أو مدرسة."
+    },
+    "alt:onenote:orig.rev.bad[1]": {
+      "h": "fa133dfc2a6e",
+      "t": "**من السهل فقدان تتبع صفحة.** استمر أحدهم في تجربة OneNote ووجد صعوبة في البقاء منظمًا."
+    },
+    "alt:onenote:orig.rev.q[0].text": {
+      "h": "db3b6e8ea2ca",
+      "t": "لم أتمكن أبدًا من جعل OneNote يعمل من أجلي. لا أستطيع التنظيم داخله. يبدو أنه يتحول دائمًا إلى فوضى، وقد حاولت مرات عديدة"
+    },
+    "alt:onenote:orig.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:onenote:orig.rev.q[1].text": {
+      "h": "52f9c07d5cb0",
+      "t": "استخدمت OneNote لبعض الوقت لكنني أدركت أن هناك احتكارًا لأنه يحفظ ملاحظاته بتنسيقه الخاص."
+    },
+    "alt:onenote:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:onenote:orig.rev.q[2].text": {
+      "h": "5df06eda1843",
+      "t": "حياتي موجودة هناك - 20 سنة من المهام والقوائم والأفكار والأفكار الجديدة، دائمًا تتطور، متزامنة تمامًا عبر الحواسيب والهاتف"
+    },
+    "alt:onenote:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:onenote:orig.rev.qa[0].q": {
+      "h": "4567e76507f6",
+      "t": "كيف يمكنني مشاركة صفحة واحدة دون مشاركة دفتر الملاحظات؟"
+    },
+    "alt:onenote:orig.rev.qa[0].a": {
+      "h": "5797dad662d4",
+      "t": "أرسل نسخة PDF من الصفحة. ورابط الصفحة لا يصل إلا إلى الأشخاص الذين لديهم بالفعل وصول إلى دفتر الملاحظات، لذا فهو لا يشارك صفحة خارج الفريق."
+    },
+    "alt:onenote:orig.rev.qa[0].sources[0]": {
+      "h": "8d28c14711da",
+      "t": "حفظ صفحة OneNote بصيغة PDF على Mac"
+    },
+    "alt:onenote:orig.rev.qa[0].sources[1]": {
+      "h": "7effa8fec78b",
+      "t": "مشاركة دفتر ملاحظات OneNote"
+    },
+    "alt:onenote:orig.rev.qa[1].q": {
+      "h": "e6917dba5d72",
+      "t": "إذا صدّرت دفتر ملاحظات OneNote، هل يمكنني فتحه مجددًا لاحقًا؟"
+    },
+    "alt:onenote:orig.rev.qa[1].a": {
+      "h": "afaed80f667d",
+      "t": "نعم، على Windows. فك ضغط التنزيل، ثم افتح ملف جدول محتويات OneNote في OneNote. ويمكن لتطبيق سطح المكتب الخاص بـ NoteCraft أيضًا تحويل ملفات أقسام OneNote وحزم دفاتر الملاحظات."
+    },
+    "alt:onenote:orig.rev.qa[1].sources[0]": {
+      "h": "eaeacb1ef9ee",
+      "t": "صفحة مساعدة Microsoft"
+    },
+    "alt:onenote:orig.rev.qa[1].sources[1]": {
+      "h": "fcf030439991",
+      "t": "دليل NoteCraft لنقل الملاحظات"
+    },
+    "alt:onenote:orig.rev.qa[2].q": {
+      "h": "26f65e840866",
+      "t": "لماذا صنع OneNote نسختين من صفحة؟"
+    },
+    "alt:onenote:orig.rev.qa[2].a": {
+      "h": "3ed76c738eba",
+      "t": "ربما غيّر شخصان الفقرة نفسها في الوقت نفسه. قارن الصفحتين وانسخ أي نص مفقود إلى التي تريد الاحتفاظ بها قبل حذف الأخرى."
+    },
+    "alt:onenote:orig.rev.qa[2].sources[0]": {
+      "h": "eaeacb1ef9ee",
+      "t": "صفحة مساعدة Microsoft"
+    },
+    "alt:onenote:app:notecraft.intro": {
+      "h": "d91b0797e2c8",
+      "t": "يضع تطبيق سطح المكتب الخاص بـ NoteCraft تخطيط OneNote المألوف فوق مجلدات عادية على جهازك."
+    },
+    "alt:onenote:app:notecraft.slides[0].alt": {
+      "h": "1abf500756b4",
+      "t": "NoteCraft مع مطبوعتين لهوكوساي وملاحظات مكتوبة وعبارة \"hang higher\" مكتوبة بقلم أحمر في صفحة واحدة"
+    },
+    "alt:onenote:app:notecraft.slides[1].alt": {
+      "h": "507bac0d8036",
+      "t": "ملاحظة Heceta Head في NoteCraft، مع صورة لمنارة أسفل سطر نص واحد. تُسحب الصورة لأسفل وإلى اليمين، ثم تعود إلى حيث بدأت."
+    },
+    "alt:onenote:app:notecraft.slides[1].clip.alt": {
+      "h": "507bac0d8036",
+      "t": "ملاحظة Heceta Head في NoteCraft، مع صورة لمنارة أسفل سطر نص واحد. تُسحب الصورة لأسفل وإلى اليمين، ثم تعود إلى حيث بدأت."
+    },
+    "alt:onenote:app:notecraft.slides[2].alt": {
+      "h": "9659fad838c5",
+      "t": "NoteCraft مع مربع نص جديد في جزء فارغ من صفحة مطبوعات"
+    },
+    "alt:onenote:app:notecraft.slides[3].alt": {
+      "h": "85041ae6079e",
+      "t": "NoteCraft مع قائمة مهام وموجة هوكوساي العظيمة وجدول مطبوعات"
+    },
+    "alt:onenote:app:notecraft.slides[4].alt": {
+      "h": "131bdfcd44c9",
+      "t": "NoteCraft مع خمس نتائج بحث عن \"mountain\" إلى جانب صفحة"
+    },
+    "alt:onenote:app:notecraft.rev.intro": {
+      "h": "7345cb0b8e8c",
+      "t": "**في Agent-Native Desktop، يحتفظ NoteCraft بملاحظاتك على جهاز Mac بين مرات التشغيل.** تبقى داخل التطبيق، وليس في ملفات يمكنك فتحها."
+    },
+    "alt:onenote:app:notecraft.rev.good[0]": {
+      "h": "4f06c2101bcd",
+      "t": "**يمكنك إحضار دفاتر ملاحظات قديمة.** حوّلت أداة Mac الخاصة بـ NoteCraft دفاتر OneNote الخمسة كلها التي جرّبناها. وحذرت من صور أو ملفات مفقودة في دفترين، لذا تحقق من الصفحات التي تعتمد عليها."
+    },
+    "alt:onenote:app:notecraft.rev.good[1]": {
+      "h": "099423544e3c",
+      "t": "**يمكنك قراءة ملاحظاتك دون NoteCraft.** يحفظ تطبيق سطح المكتب الخاص بـ NoteCraft كل صفحة في مجلد مع نصها وصورها."
+    },
+    "alt:onenote:app:notecraft.rev.good[2]": {
+      "h": "5c56d8eeb24d",
+      "t": "**أنت تختار أين تحفظ كل دفتر ملاحظات.** في تطبيق سطح المكتب الخاص بـ NoteCraft، يمكنك حفظ المجلد على جهاز واحد أو مزامنته عبر Dropbox أو iCloud. لا تحتاج إلى حساب NoteCraft."
+    },
+    "alt:onenote:app:notecraft.rev.bad[0]": {
+      "h": "1dd038ae0742",
+      "t": "**يمكن أن تهبط الكتابة اليدوية في المكان الخطأ.** في تطبيق Mac، جلست الخطوط والتظليلات فوق كلماتها بنحو سطرين في الصفحتين اللتين فحصناهما في دفتر مستورد واحد."
+    },
+    "alt:onenote:app:notecraft.rev.bad[1]": {
+      "h": "709f94672096",
+      "t": "**اختر تطبيق سطح المكتب الخاص بـ NoteCraft إذا احتجت صفحاتك كملفات.** في Agent-Native Desktop، تجمّد NoteCraft 0.0.34 عند فتح File ورفض تصدير دفتر ملاحظات. عملت قائمة File في إصدار الويب 0.0.42."
+    },
+    "alt:onenote:app:notecraft.rev.bad[2]": {
+      "h": "477933db0414",
+      "t": "**احتفظ بنسخة احتياطية.** يصف صانعو NoteCraft بأنه إصدار مبكر. وإذا شاركت دفتر ملاحظات، تناوبا التحرير لأن NoteCraft لا يجيد دمج التغييرات."
+    },
+    "alt:onenote:app:notecraft.rev.bad[3]": {
+      "h": "bafbc73bf336",
+      "t": "**احتفظ بنسخ OneNote الأصلية.** وجدنا طريقة لاستيراد أقسام OneNote، لكن لا طريقة لإعادة دفتر قابل للتحرير."
+    },
+    "alt:onenote:app:notecraft.rev.q[0].text": {
+      "h": "740cf56b9254",
+      "t": "وجدت أخيرًا بديلًا لـ OneNote. للأسف، لا أستطيع استخدامه بعد لأن دعم اللمس والقلم لا يعمل بشكل صحيح"
+    },
+    "alt:onenote:app:notecraft.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:onenote:app:notecraft.rev.q[1].text": {
+      "h": "2c75be0583dc",
+      "t": "أحب NoteCraft وكل التطوير والتحسينات التي أُدخلت على OneNote حتى الآن."
+    },
+    "alt:onenote:app:notecraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:onenote:app:notecraft.rev.q[2].text": {
+      "h": "992521dbf37f",
+      "t": "يمكن أن تحتوي الصفحات على عناوين مكررة، ومحتوى الصفحة هو محتوى صفحة سابقة."
+    },
+    "alt:onenote:app:notecraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:onenote:app:notecraft.rev.q[3].text": {
+      "h": "72f6d0237a8e",
+      "t": "يتيح OneNote المحاذاة لليسار والوسط واليمين والضبط، أستخدمها وأفتقدها هنا."
+    },
+    "alt:onenote:app:notecraft.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:onenote:app:notecraft.rev.qa[0].q": {
+      "h": "d00653443b7a",
+      "t": "هل يأتي كل شيء من OneNote إلى NoteCraft؟"
+    },
+    "alt:onenote:app:notecraft.rev.qa[0].a": {
+      "h": "5f86a6c0da22",
+      "t": "لا. يتخطى تطبيق سطح المكتب الخاص بـ NoteCraft الأقسام المحمية بكلمة مرور وتواريخ الصفحات. ويمكن أن تختفي العلامات في الأقسام ذات الصور أو الملفات أو الكتابة اليدوية. اقرأ رسائل الاستيراد وقارن الصفحات التي تحتاجها مع النسخ الأصلية."
+    },
+    "alt:onenote:app:notecraft.rev.qa[0].sources[0]": {
+      "h": "6b374f23f2c2",
+      "t": "توثيق NoteCraft"
+    },
+    "alt:onenote:app:notecraft.rev.qa[1].q": {
+      "h": "df3bebb79111",
+      "t": "هل يمكنني تدوين ملاحظات بخط اليد في NoteCraft؟"
+    },
+    "alt:onenote:app:notecraft.rev.qa[1].a": {
+      "h": "749a2f758913",
+      "t": "يمكنك رسم سهم أو الكتابة في الهامش. وعلى Mac، لا يستطيع NoteCraft استشعار قوة الضغط. وذكر أحدهم يستخدم إصدار Windows سابق أن راحة يده تركت علامات أثناء الكتابة."
+    },
+    "alt:onenote:app:notecraft.rev.qa[1].sources[0]": {
+      "h": "6b374f23f2c2",
+      "t": "توثيق NoteCraft"
+    },
+    "alt:onenote:app:notecraft.rev.qa[1].sources[1]": {
+      "h": "8f300c34d9cb",
+      "t": "تقرير خطأ في NoteCraft"
+    },
+    "alt:onenote:app:notecraft.rev.qa[2].q": {
+      "h": "47e15d9cb070",
+      "t": "هل يمكنني مشاركة دفتر ملاحظات NoteCraft مع شخص ما؟"
+    },
+    "alt:onenote:app:notecraft.rev.qa[2].a": {
+      "h": "2df039476deb",
+      "t": "نعم، في تطبيق سطح المكتب الخاص بـ NoteCraft، إذا تناوبتما التحرير. ضع دفتر الملاحظات في مجلد مشترك ويمكن لأي منكما فتحه. لا يجيد NoteCraft دمج التغييرات عندما تحرران الصفحة نفسها معًا."
+    },
+    "alt:onenote:app:notecraft.rev.qa[2].sources[0]": {
+      "h": "6b374f23f2c2",
+      "t": "توثيق NoteCraft"
+    },
+    "alt:onenote:app:affine.intro": {
+      "h": "8ef98c433e4b",
+      "t": "AFFiNE هو مساحة عمل مجانية يمكن أن تتحول فيها الصفحة إلى سبورة بيضاء وتعود مجددًا."
+    },
+    "alt:onenote:app:affine.slides[0].alt": {
+      "h": "ac91f1570ec6",
+      "t": "لوحة باسم Spring launch plan في AFFiNE، مع ثلاث ملاحظات ملونة وقائمة مهام وصورة لحافلة قديمة وثلاثة صناديق تصلها أسهم"
+    },
+    "alt:onenote:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "صفحة باسم Spring catalogue plan في AFFiNE، مع قائمة مهام وجدول أسعار صغير وصورة لحافلة قديمة"
+    },
+    "alt:onenote:app:affine.rev.intro": {
+      "h": "0a203f5676db",
+      "t": "يجمع AFFiNE بين المستندات والسبورة البيضاء. استخدم الصفحة للتفاصيل واللوحة لرسم كيفية ترابطها."
+    },
+    "alt:onenote:app:affine.rev.good[0]": {
+      "h": "df9a871ee382",
+      "t": "**تحصل على اللوحة المفتوحة دون فوضى.** احفظ الصفحة مستندًا نظيفًا، وانتقل إلى اللوحة فقط عندما تريد الرسم أو توزيع الأشياء."
+    },
+    "alt:onenote:app:affine.rev.good[1]": {
+      "h": "1642bcb33a6d",
+      "t": "**يمكنك العمل دون حساب.** يحتفظ تطبيق سطح المكتب بمساحة عمل على جهازك."
+    },
+    "alt:onenote:app:affine.rev.good[2]": {
+      "h": "4b09dd91ad27",
+      "t": "**احتفظ بالتفاصيل معًا.** يمكنك وضع قائمة مهام وجدول في الصفحة نفسها."
+    },
+    "alt:onenote:app:affine.rev.bad[0]": {
+      "h": "a1f0d30bc849",
+      "t": "**احتفظ بدفتر الملاحظات الأصلي.** يسرد تطبيق سطح المكتب الخاص بـ AFFiNE استيراد OneNote على أنه تجريبي. جرّبه بنسخة."
+    },
+    "alt:onenote:app:affine.rev.bad[1]": {
+      "h": "6755872dd075",
+      "t": "**علامات دفاتر ملاحظاتك ليس لها مقابل.** لا توجد دفاتر مقسمة إلى أقسام ملونة. ستعيد بناء ذلك الترتيب باستخدام المجلدات والعلامات والروابط."
+    },
+    "alt:onenote:app:affine.rev.qa[0].q": {
+      "h": "a155f3ab549a",
+      "t": "هل يمكنني الكتابة بخط اليد في AFFiNE؟"
+    },
+    "alt:onenote:app:affine.rev.qa[0].a": {
+      "h": "c4567c8b352c",
+      "t": "يمكنك الرسم على السبورة البيضاء. وإذا كتبت بين سطور الملاحظات المطبوعة، فإن OneNote هو الأنسب."
+    },
+    "alt:onenote:app:affine.rev.qa[0].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "صفحة تنزيل AFFiNE"
+    },
+    "alt:onenote:app:affine.rev.qa[1].q": {
+      "h": "757f5582097c",
+      "t": "هل ستتزامن ملاحظات AFFiNE الخاصة بي مجانًا؟"
+    },
+    "alt:onenote:app:affine.rev.qa[1].a": {
+      "h": "0c2de652f132",
+      "t": "نعم، بمجرد إنشاء حساب. تمنحك الخطة المجانية 10 GB، بحد 10 MB للملف الواحد. وتملأ الهاتف والجهاز اللوحي والكمبيوتر خانات الأجهزة الثلاث كلها."
+    },
+    "alt:onenote:app:affine.rev.qa[1].sources[0]": {
+      "h": "18405e739cf2",
+      "t": "أسعار AFFiNE"
+    },
+    "alt:onenote:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "زيارة AFFiNE"
+    },
+    "alt:onenote:compat.heading": {
+      "h": "685bf0111fa9",
+      "t": "هل يمكنك نقل دفتر ملاحظات OneNote إلى NoteCraft أو AFFiNE؟"
+    },
+    "alt:onenote:compat.body": {
+      "h": "058e05dd54bb",
+      "t": "**اقرأ رسائل استيراد NoteCraft** وقارن الصفحات التي تحتاجها مع النسخ الأصلية."
+    },
+    "alt:onenote:compat.evidence": {
+      "h": "fcf030439991",
+      "t": "دليل NoteCraft لنقل الملاحظات"
+    },
+    "alt:onenote:compat.table.takeaway": {
+      "h": "2156441df0ed",
+      "t": "انقل نسخة، واحتفظ بأصل OneNote حتى تقارنه صفحة بصفحة."
+    },
+    "alt:onenote:compat.table.caption": {
+      "h": "fb836b7862bd",
+      "t": "وجدنا طريقة لاستيراد أقسام OneNote إلى NoteCraft، لكن لا طريقة لإعادة دفتر قابل للتحرير."
+    },
+    "alt:onenote:compat.table.col[0]": {
+      "h": "4b55819b0389",
+      "t": "دفتر ملاحظات OneNote"
+    },
+    "alt:onenote:compat.table.col[1]": {
+      "h": "a29cffdcc73e",
+      "t": "العودة إلى OneNote"
+    },
+    "alt:onenote:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ما تتوقعه"
+    },
+    "alt:onenote:compat.table.row[0].c[0]": {
+      "h": "96d6b0cfe8ea",
+      "t": "5 من 5 حُوّلت"
+    },
+    "alt:onenote:compat.table.row[0].c[1]": {
+      "h": "27617d109fef",
+      "t": "لم يُعثر على عودة قابلة للتحرير"
+    },
+    "alt:onenote:compat.table.row[0].c[2]": {
+      "h": "74b0704d62f1",
+      "t": "أبلغ الاستيراد عن صور أو ملفات مفقودة في دفترين. وفي الذي فتحناه، جلست الخطوط والتظليلات بنحو سطرين فوق كلماتها في الصفحتين اللتين فحصناهما."
+    },
+    "alt:onenote:compat.table.row[1].c[0]": {
+      "h": "f6ef148414de",
+      "t": "الاستيراد مدرج على أنه تجريبي"
+    },
+    "alt:onenote:compat.table.row[1].c[1]": {
+      "h": "3376bd93b5d9",
+      "t": "لم يُجرّب"
+    },
+    "alt:onenote:compat.table.row[1].c[2]": {
+      "h": "24896010701e",
+      "t": "ليس لدى AFFiNE دفاتر مقسمة إلى أقسام. جرّبه بنسخة، وتوقع إعادة بناء الترتيب باستخدام المجلدات والعلامات والروابط."
+    },
+    "orig:onenote:plans": {
+      "h": "562322637080",
+      "t": "OneNote للويب مجاني مع حساب Microsoft. تم التحقق في ديسمبر 2026."
+    },
+    "orig:onenote:guideLink": {
+      "h": "43ceb6c6eaf9",
+      "t": "اطّلع على بدائل Microsoft OneNote"
+    },
+    "orig:onenote:slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "t": "OneNote على Mac مع ملاحظات مكتوبة بخط اليد حول مخطط لطائر الطنان"
+    },
+    "cmp:onenote:takeaway": {
+      "h": "7190911432b8",
+      "t": "**انتقل إلى تطبيق سطح المكتب الخاص بـ NoteCraft** إذا أردت ملاحظاتك كملفات على جهازك الخاص، أو احتجت فتح دفاتر OneNote قديمة. إصدار Agent-Native يحتفظ بملاحظاتك داخل التطبيق بدلًا من ذلك. احتفظ بالنسخ الأصلية حتى تثق بالنسخة. **انتقل إلى AFFiNE** إذا كنت تبدأ من جديد وتحب الرسم إضافة إلى الكتابة. **من ينبغي أن يبقى في OneNote؟** ابقَ إذا كتبت بخط اليد أو شاركت دفاتر مع الآخرين. وإذا كانت دفاترك تابعة لمدرستك أو جهة عملك، تحقق مما إذا كان يمكنك أخذ نسخة قبل الانتقال."
+    },
+    "cmp:onenote:method": {
+      "h": "b338a8a96612",
+      "t": "حذفنا درجة ميزات OneNote لأننا لم نتمكن من تأكيد 13 ميزة، بما في ذلك التسجيل الصوتي والحماية بكلمة مرور. يحصل NoteCraft على C للميزات. في Agent-Native Desktop، أعطى NoteCraft 0.0.34 خطأ عند محاولة التصدير من Send Page، لذا لم نتمكن من إخراج دفتر ملاحظات. والإصدار الذي نقدمه يفتقر أيضًا إلى التسجيل الصوتي وأقفال الأقسام. لم نتمكن من التحقق من سنة كاملة من الإصدارات المؤرخة لـ OneNote، لذا حذفنا درجة تطويره. انخفضت درجة تطوير AFFiNE من C إلى D بعد استبعاد المعاينات وتحديثات الهاتف وأرقام الإصدارات دون ملاحظات إصدار. استخدمنا NoteCraft 0.0.42 على Mac مع ملاحظات خاصة بنا. وشغّلنا أيضًا أداة الاستيراد الخاصة به على خمسة دفاتر مقررات حقيقية شاركها طلاب علنًا، وفتحنا واحدًا من الخمسة في NoteCraft. وبما أن تلك الدفاتر تخص أشخاصًا آخرين، لا نعرضها. بالنسبة لـ AFFiNE استخدمنا كوده المنشور وتوثيقه. صنعنا لوحة وصفحة AFFiNE في الصور بأنفسنا، في الإصدار 0.27.4 على Mac. وفي 24 ديسمبر 2026، جرّبنا NoteCraft 0.0.34 في Agent-Native Desktop 0.2.2099 على Mac. أقلعنا التطبيق وأعدنا فتحه ونقرنا File وحاولنا تصدير دفتر ملاحظات. لم نسجل الدخول إلى OneNote، لذا ما نقوله عنه يأتي من صفحات مساعدة Microsoft والأشخاص الذين يستخدمونه. تركنا فرز الملاحظات إلى دفاتر وأقسام خارج جدول الميزات، لأننا لم نتمكن من فحصه في OneNote. صورة OneNote هي صورة Microsoft نفسها. كل تقرير هو شخص يصف استخدامه الخاص. مصادر آراء المستخدمين لكل تطبيق مدرجة مع تقاريره. تحسب الدرجة المديح واحدًا والمشاعر المختلطة نصفًا، لذا 100 تعني مديح الجميع. ولا يحصل التطبيق على درجة إلا بعد أن يكون لدينا 40 تقريرًا عنه، وقوائم تقارير الأخطاء لا تُحسب أبدًا، لأن الأشخاص يذهبون إليها عندما يتعطل شيء ما. المعرض في صورنا خطة نموذجية. المطبوعات أعمال حقيقية لـ Katsushika Hokusai، من مجموعة Open Access في The Met."
+    },
+    "cmp:onenote:row:write-anywhere.note": {
+      "h": "ccc27b957ee6",
+      "t": "يقدم AFFiNE ذلك على سبورته البيضاء، وليس في صفحة عادية."
+    },
+    "cmp:onenote:row:handwriting.note": {
+      "h": "970aee494941",
+      "t": "على Mac، لا يستشعر NoteCraft قوة الضغط. أقلام AFFiNE موجودة على سبورته البيضاء. وفي تطبيقي AFFiNE على الهاتف والجهاز اللوحي، الرسم هناك متوقف حتى تفعّله ضمن الميزات التجريبية."
+    },
+    "cmp:onenote:row:edit-together.note": {
+      "h": "4fec02b25ce1",
+      "t": "يحتاج AFFiNE إلى سحابته أو خادمك الخاص. لا يجيد NoteCraft دمج تحريرات شخصين."
+    },
+    "cmp:onenote:row:record-audio.note": {
+      "h": "28cf7179659d",
+      "t": "يسجل تطبيق سطح المكتب الخاص بـ NoteCraft الصوت، لكن إصدار Agent-Native لا يستطيع. يسجل AFFiNE الاجتماعات، على Mac فقط."
+    },
+    "cmp:onenote:row:ink-to-text.note": {
+      "h": "93a1e7cf87c3",
+      "t": "يحتاج NoteCraft إلى إعداد قارئ النص الخاص به أولًا، وهو مصمم للنص المطبوع، لذا توقع أخطاء. لم نجرّبه. لم نجد أمرًا له في الكود العام أو نص القائمة الإنجليزية لـ AFFiNE 0.27.4، لكن وثائق AFFiNE لا تقول ذلك أو عكسه. لم نتحقق مما إذا كان دردشة الذكاء الاصطناعي الخاصة به تستطيع قراءة صورة كتابة يدوية."
+    },
+    "cmp:onenote:row:history.note": {
+      "h": "f829a92ee5bb",
+      "t": "تحتفظ سحابة AFFiNE المجانية بسبعة أيام."
+    },
+    "cmp:onenote:row:search-pictures.note": {
+      "h": "45eedc80dd00",
+      "t": "يقرأ NoteCraft الكلمات المطبوعة بالحروف اللاتينية، بمجرد إعداد قارئ النص الخاص به. لم نجرّب هذا. تغطي بحث AFFiNE تعليق الصورة، وليس الكلمات الموجودة فيها."
+    },
+    "cmp:onenote:row:password.note": {
+      "h": "82f4b14055b6",
+      "t": "يمكن لتطبيق سطح المكتب الخاص بـ NoteCraft قفل قسم، لكن إصدار Agent-Native لا يستطيع. ولا يستطيع أي منهما استيراد أقسام OneNote المحمية بكلمة مرور. لم نجد قفلًا بكلمة مرور للملاحظات في الكود العام لـ AFFiNE 0.27.4، وطلب واحد ما زال مفتوحًا."
+    },
+    "cmp:onenote:row:open-onenote.note": {
+      "h": "a0d417e402c6",
+      "t": "على Mac، حوّلت أداة الاستيراد الخاصة بـ NoteCraft الدفاتر الخمسة كلها التي أعطيناها إياها لكنها حذرت من صور أو ملفات مفقودة في دفترين. وجلست علامات القلم بنحو سطرين أعلى من اللازم في الصفحتين اللتين فحصناهما. يسرد AFFiNE استيراد OneNote على أنه تجريبي في تطبيق سطح المكتب الخاص به. لم نجرّبه."
+    },
+    "cmp:onenote:row:take-out.note": {
+      "h": "a7c703ab2e9c",
+      "t": "يعمل تصدير ويب OneNote فقط لدفاتر الملاحظات في OneDrive شخصي. في تطبيق سطح المكتب الخاص بـ NoteCraft، لكل صفحة مجلد ملفات خاص بها. في Agent-Native Desktop، تجمّد NoteCraft 0.0.34 عند فتح File وأعطى خطأ عند محاولة التصدير من Send Page. عملت قائمة File في إصدار الويب 0.0.42. يحفظ AFFiNE الصفحات المنفردة كملفات عادية، ويمكن لتطبيق سطح المكتب الخاص به نسخ مساحة عمل كاملة احتياطيًا."
+    },
+    "cmp:onenote:row:phone.note": {
+      "h": "7ebf18a1cf14",
+      "t": "لدى NoteCraft إصدار اختبار على Android ولا شيء لـ iPhone أو iPad."
+    },
+    "cmp:onenote:row:browser.note": {
+      "h": "17b7e5d2a90e",
+      "t": "عرض المتصفح الخاص بـ NoteCraft لا يحتفظ بأي شيء بمجرد إغلاق علامة التبويب."
+    },
+    "cmp:onenote:row:own-computer.note": {
+      "h": "c05354238067",
+      "t": "يحفظ تطبيق سطح المكتب الخاص بـ NoteCraft كل صفحة في مجلد على جهازك. في Agent-Native Desktop، يحتفظ NoteCraft بملاحظاتك على Mac بين مرات التشغيل، داخل التطبيق."
+    },
+    "cmp:onenote:row:open-source.note": {
+      "h": "90677956a249",
+      "t": "محرر AFFiNE مفتوح المصدر. خادمه وبعض الكود الأصلي لتطبيق سطح المكتب لهما تراخيص منفصلة."
+    },
+    "cmp:onenote:fb[0].love": {
+      "h": "c176f6ec109d",
+      "t": "**ملاحظات تبقى متزامنة في كل مكان.** لدى أحدهم 20 سنة من القوائم والأفكار فيه، \"متزامنة تمامًا عبر الحواسيب والهاتف\"."
+    },
+    "cmp:onenote:fb[0].miss": {
+      "h": "6e551ce7c859",
+      "t": "**طريق أسهل للخروج.** شعر أحدهم بالاحتكار، لأن OneNote يحفظ الملاحظات بتنسيقه الخاص."
+    },
+    "cmp:onenote:fb[0].q[0].text": {
+      "h": "5df06eda1843",
+      "t": "حياتي موجودة هناك - 20 سنة من المهام والقوائم والأفكار والأفكار الجديدة، دائمًا تتطور، متزامنة تمامًا عبر الحواسيب والهاتف"
+    },
+    "cmp:onenote:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:onenote:fb[0].q[1].text": {
+      "h": "52f9c07d5cb0",
+      "t": "استخدمت OneNote لبعض الوقت لكنني أدركت أن هناك احتكارًا لأنه يحفظ ملاحظاته بتنسيقه الخاص."
+    },
+    "cmp:onenote:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:onenote:fb[1].love": {
+      "h": "a279f34f7877",
+      "t": "**يقول أحدهم إن NoteCraft هو بديل OneNote الذي وجده أخيرًا**، رغم أنه ينتظر أن يعمل دعم اللمس والقلم الخاص به. ويحب آخر ما يضيفه فوق OneNote."
+    },
+    "cmp:onenote:fb[1].miss": {
+      "h": "3a0509e94413",
+      "t": "**إحضار الدفاتر كاملة.** في إصدار سابق، فقد أحدهم بعض النص والروابط والصور عند الاستيراد. هذه الاقتباسات تأتي من قائمة الأخطاء الخاصة به، حيث يذهب الأشخاص عندما يتعطل شيء ما."
+    },
+    "cmp:onenote:fb[1].q[0].text": {
+      "h": "260707768b28",
+      "t": "أحب التطبيق! وجدت أخيرًا بديلًا لـ OneNote. للأسف، لا أستطيع استخدامه بعد لأن دعم اللمس والقلم لا يعمل بشكل صحيح"
+    },
+    "cmp:onenote:fb[1].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:onenote:fb[1].q[1].text": {
+      "h": "2c75be0583dc",
+      "t": "أحب NoteCraft وكل التطوير والتحسينات التي أُدخلت على OneNote حتى الآن."
+    },
+    "cmp:onenote:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:onenote:fb[1].q[2].text": {
+      "h": "6fce35d47664",
+      "t": "بعد الاستيراد، يحتوي NoteCraft على جزء فقط من المحتوى الأصلي. بعض النص والروابط والصور مفقودة"
+    },
+    "cmp:onenote:fb[1].q[2].source": {
+      "h": "b01f0a7f4587",
+      "t": "GitHub, 2026، عن إصدار سابق"
+    },
+    "cmp:onenote:qa[0][0]": {
+      "h": "e842b3ae54f6",
+      "t": "هل OneNote مجاني؟"
+    },
+    "cmp:onenote:qa[0][1]": {
+      "h": "4dc687b8e7d4",
+      "t": "نعم. OneNote للويب مجاني مع حساب Microsoft."
+    },
+    "cmp:onenote:qa[0][2]": {
+      "h": "6f3b27e34c64",
+      "t": "OneNote"
+    },
+    "cmp:onenote:qa[1][0]": {
+      "h": "7919e59a10c9",
+      "t": "هل يستطيع أي تطبيق مجاني فتح ملفات OneNote؟"
+    },
+    "cmp:onenote:qa[1][1]": {
+      "h": "5b753e498569",
+      "t": "نعم. يفتح تطبيق NoteCraft لجهازك أقسام OneNote ودفاتر كاملة، رغم أن علامات القلم قد تنزاح."
+    },
+    "cmp:onenote:qa[1][2]": {
+      "h": "90e754cb0768",
+      "t": "NoteCraft على GitHub"
+    },
+    "cmp:onenote:qa[2][0]": {
+      "h": "ba87e1ea5329",
+      "t": "ما أفضل بديل مجاني لـ OneNote؟"
+    },
+    "cmp:onenote:qa[2][1]": {
+      "h": "9e777d7c3063",
+      "t": "تطبيق سطح المكتب الخاص بـ NoteCraft إذا كان لديك دفاتر قديمة أو تحب تخطيط OneNote. وAFFiNE لبداية جديدة."
+    },
+    "cmp:onenote:qa[2][2]": {
+      "h": "7cadf54261fb",
+      "t": "NoteCraft، ميزة بميزة"
+    },
+    "cmp:onenote:qa[3][0]": {
+      "h": "544817d417bc",
+      "t": "هل يمكنني تصدير دفتر ملاحظات OneNote من العمل؟"
+    },
+    "cmp:onenote:qa[3][1]": {
+      "h": "dd59cfe426ff",
+      "t": "ليس من إصدار الويب. تصديره يعمل فقط لدفاتر الملاحظات في OneDrive شخصي، وليس تلك الموجودة في حساب عمل أو مدرسة. اسأل جهة عملك قبل نقل ملاحظات العمل إلى حساب شخصي."
+    },
+    "cmp:onenote:qa[3][2]": {
+      "h": "6d20ccdbd48c",
+      "t": "حدود تصدير دفاتر Microsoft"
+    },
+    "cmp:onenote:qa[4][0]": {
+      "h": "0a7d94a04407",
+      "t": "هل NoteCraft آمن للملاحظات المهمة؟"
+    },
+    "cmp:onenote:qa[4][1]": {
+      "h": "694843215643",
+      "t": "احتفظ بنسخة احتياطية، لأنه برنامج مبكر وصانعوه يقولون ذلك. وهذا أسهل في تطبيق سطح المكتب الخاص بـ NoteCraft، الذي يخزن ملاحظاتك كملفات عادية يمكنك نسخها. إصدار Agent-Native يحتفظ بها داخل التطبيق، ولم نتمكن من تصدير دفتر ملاحظات منه."
+    },
+    "cmp:onenote:qa[4][2]": {
+      "h": "6108bf063147",
+      "t": "NoteCraft عن النواقص"
+    },
+    "gr:alternatives/onenote:AFFiNE:Compatibility.s": {
+      "h": "176e9135483f",
+      "t": "وجدنا طريقة لاستيراد أقسام OneNote، لكن لا طريقة لإعادة دفتر قابل للتحرير."
+    },
+    "gr:alternatives/onenote:AFFiNE:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار بعد"
+    },
+    "gr:alternatives/onenote:AFFiNE:Performance.s": {
+      "h": "d449fa7bcba4",
+      "t": "لم نقِس توقيت هذا، لأن ليس لدينا دفتر الملاحظات نفسه معدًا في كل تطبيق."
+    },
+    "gr:alternatives/onenote:AFFiNE:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار بعد"
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Compatibility.s": {
+      "h": "8dc4c7721a68",
+      "t": "لم نمنح هذا درجة، لأن ليس لدينا 20 دفتر OneNote لأشخاص آخرين مسموح لنا باستخدامها."
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Development.s": {
+      "h": "a881f036cec1",
+      "t": "لم نتمكن من فحص سنة كاملة من الإصدارات المؤرخة لـ OneNote."
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Development.st": {
+      "h": "5f1009f86533",
+      "t": "لا سجل عام"
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Features.s": {
+      "h": "d5db78109041",
+      "t": "لم نتمكن من تأكيد ما يكفي من ميزاته لمنح درجة عادلة."
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار بعد"
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Overall.s": {
+      "h": "4d4454d71255",
+      "t": "لم نتمكن من التحقق من ميزات كافية أو اختبار دفتر مصدّر لمنح OneNote درجة إجمالية."
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار بعد"
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Performance.s": {
+      "h": "d449fa7bcba4",
+      "t": "لم نقِس توقيت هذا، لأن ليس لدينا دفتر الملاحظات نفسه معدًا في كل تطبيق."
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار بعد"
+    },
+    "gr:alternatives/onenote:NoteCraft:Compatibility.s": {
+      "h": "176e9135483f",
+      "t": "وجدنا طريقة لاستيراد أقسام OneNote، لكن لا طريقة لإعادة دفتر قابل للتحرير."
+    },
+    "gr:alternatives/onenote:NoteCraft:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار بعد"
+    },
+    "gr:alternatives/onenote:NoteCraft:Performance.s": {
+      "h": "d449fa7bcba4",
+      "t": "لم نقِس توقيت هذا، لأن ليس لدينا دفتر الملاحظات نفسه معدًا في كل تطبيق."
+    },
+    "gr:alternatives/onenote:NoteCraft:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن الاختبار بعد"
+    },
+    "gr:alternatives/onenote:NoteCraft:User feedback.s": {
+      "h": "2bf903c44c00",
+      "t": "لم نتحقق من الآراء المباشرة الأربعين اللازمة لمنح درجة آراء المستخدمين لـ NoteCraft."
+    },
+    "gr:alternatives/onenote:NoteCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدًا"
+    }
+  }
+}

@@ -1,0 +1,636 @@
+{
+  "units": {
+    "alt:tldraw:lead": {
+      "h": "94c5ec83067f",
+      "t": "افتح **tldraw** أو **Excalidraw** في متصفح وابدأ الرسم مجانًا. يحتفظ **AFFiNE** باللوحة في مساحة عمل مع مستنداتك. ماذا يتغير عندما تدعو شخصًا أو تعود إلى اللوحة الأسبوع المقبل؟"
+    },
+    "alt:tldraw:overview": {
+      "h": "d2bcfb848158",
+      "t": "**يحول Excalidraw مخططًا انسيابيًا مكتوبًا إلى مربعات يمكنك نقلها.** في tldraw يمكنك تقسيم لوحة واحدة إلى صفحات. يحتفظ AFFiNE بالرسم وملاحظاتك المكتوبة في مستند واحد."
+    },
+    "alt:tldraw:orig.intro": {
+      "h": "66e776ba53bc",
+      "t": "tldraw لوحة بيضاء مجانية تتيح الاحتفاظ بعدة صفحات في رسم واحد."
+    },
+    "alt:tldraw:orig.rev.intro": {
+      "h": "a4ed91fafa46",
+      "t": "**يمكنك بدء الرسم قبل تسجيل الدخول.**"
+    },
+    "alt:tldraw:orig.rev.good[0]": {
+      "h": "4b89ddd2d39c",
+      "t": "**يمكنك إعطاء كل فكرة صفحة.** احتفظ بالبدائل جنبًا إلى جنب في الملف نفسه دون التكبير للخارج للبحث عنها."
+    },
+    "alt:tldraw:orig.rev.good[1]": {
+      "h": "50daa5523f37",
+      "t": "**يضيف الحساب المجاني التعليقات.** يدرج tldraw أيضًا مكتبة لوحات وروابط للعرض فقط تعكس التعديلات اللاحقة. يحفظ Excalidraw تلك الميزات لـ Plus."
+    },
+    "alt:tldraw:orig.rev.good[2]": {
+      "h": "4fcfc0a01b74",
+      "t": "**يوجد خيار دون اتصال.** يقول tldraw إن تطبيق سطح المكتب المجاني يعمل بملفات على حاسوبك دون حساب."
+    },
+    "alt:tldraw:orig.rev.bad[0]": {
+      "h": "7542278f803d",
+      "t": "**احفظ رسمك قبل التسجيل.** أبلغ مستخدم عن فقدان الملفات في تخزين المتصفح عند انضمامه إلى خدمة tldraw السحابية."
+    },
+    "alt:tldraw:orig.rev.bad[1]": {
+      "h": "e1fdcdef8923",
+      "t": "**ضع إشارة مرجعية على اللوحات التي تريد إعادة زيارتها.** اضطر مستخدم للبحث في سجل متصفحه عن مشروع نسي وضع إشارة مرجعية عليه."
+    },
+    "alt:tldraw:orig.rev.bad[2]": {
+      "h": "7cc62d31d043",
+      "t": "**تختار من لوحة ألوان محددة.** إذا احتاج مخطط إلى ألوان شركتك الدقيقة، يتيح Excalidraw إدخال رمز لون."
+    },
+    "alt:tldraw:orig.rev.q[0].text": {
+      "h": "f0eec77a2590",
+      "t": "له إحساس جميل شبه مرسوم يدويًا، عارض وودود لهذا النوع من الرسومات."
+    },
+    "alt:tldraw:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:orig.rev.q[1].text": {
+      "h": "ee487a0c4d23",
+      "t": "أنا مستخدم سعيد لـ tldraw كلوحة بيضاء منذ زمن طويل."
+    },
+    "alt:tldraw:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:orig.rev.q[2].text": {
+      "h": "779c6672fcaa",
+      "t": "اشتركت للتو في سحابة tldraw وفقدت كل الملفات من تخزين المتصفح :'("
+    },
+    "alt:tldraw:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:tldraw:orig.rev.q[3].text": {
+      "h": "0744e769ea8c",
+      "t": "أحب tldraw، لكن أعترف أنني أكثر من مرة اضطررت للمرور بسجل الويب للعثور على مشروع نسيت وضع إشارة مرجعية عليه"
+    },
+    "alt:tldraw:orig.rev.q[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tldraw:orig.rev.link": {
+      "h": "dc56654633db",
+      "t": "زيارة tldraw"
+    },
+    "alt:tldraw:orig.rev.qa[0].q": {
+      "h": "addb51ebd9cc",
+      "t": "هل يعمل tldraw دون اتصال؟"
+    },
+    "alt:tldraw:orig.rev.qa[0].a": {
+      "h": "5a64c01432df",
+      "t": "يقول tldraw إن تطبيق سطح المكتب المجاني يعمل دون اتصال. إذا كنت بعيدًا عن Wi-Fi، احفظ ملفًا محليًا قبل المغادرة."
+    },
+    "alt:tldraw:orig.rev.qa[0].sources[0]": {
+      "h": "e385447d0b7b",
+      "t": "tldraw على تطبيق سطح المكتب الخاص به"
+    },
+    "alt:tldraw:orig.rev.qa[1].q": {
+      "h": "9b52180f2f9a",
+      "t": "هل يمكنني حفظ لوحة tldraw كـ PDF؟"
+    },
+    "alt:tldraw:orig.rev.qa[1].a": {
+      "h": "f5408c0d4e66",
+      "t": "تعرض قائمة تصدير الويب SVG وPNG. يدرج رمز tldraw أيضًا أمر Print، فابحث عن Save as PDF في مربع حوار الطباعة بحاسوبك."
+    },
+    "alt:tldraw:orig.rev.qa[1].sources[0]": {
+      "h": "f82070cd082a",
+      "t": "طلب تصدير PDF"
+    },
+    "alt:tldraw:orig.rev.qa[1].sources[1]": {
+      "h": "f7d081773831",
+      "t": "قائمة أوامر tldraw"
+    },
+    "alt:tldraw:orig.rev.qa[2].q": {
+      "h": "2893b822461d",
+      "t": "هل يمكن لفريق تشغيل tldraw بشكل خاص؟"
+    },
+    "alt:tldraw:orig.rev.qa[2].a": {
+      "h": "428f9de74adf",
+      "t": "يصف tldraw خادمًا للفرق لتشغيله على شبكتها الخاصة. يسمي إعلانه هذا إصدارًا مبكرًا ويمنح مفتاح الترخيص المجاني مدة 90 يومًا."
+    },
+    "alt:tldraw:orig.rev.qa[2].sources[0]": {
+      "h": "e385447d0b7b",
+      "t": "tldraw على تطبيق سطح المكتب الخاص به"
+    },
+    "alt:tldraw:app:excalidraw.intro": {
+      "h": "5b07060e7017",
+      "t": "Excalidraw لوحة بيضاء مجانية في المتصفح تُفتح دون حساب. يحصل على C إجمالًا، معاقًا لأنه لا يستطيع فتح ملفات tldraw."
+    },
+    "alt:tldraw:app:excalidraw.slides[0].alt": {
+      "h": "31aef7811ff5",
+      "t": "خطة إطلاق في Excalidraw. يُسحب مربع Build إلى اليمين والخلف، وتبقى أسهمه متصلة."
+    },
+    "alt:tldraw:app:excalidraw.slides[0].caption": {
+      "h": "968eb461a96e",
+      "t": "خطة الإطلاق مختلقة."
+    },
+    "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
+      "h": "31aef7811ff5",
+      "t": "خطة إطلاق في Excalidraw. يُسحب مربع Build إلى اليمين والخلف، وتبقى أسهمه متصلة."
+    },
+    "alt:tldraw:app:excalidraw.slides[0].clip.caption": {
+      "h": "968eb461a96e",
+      "t": "خطة الإطلاق مختلقة."
+    },
+    "alt:tldraw:app:excalidraw.slides[1].alt": {
+      "h": "9eff4aec2802",
+      "t": "مربعان مستديران محددان في Excalidraw. النقر على عينة الحد الأزرق يجعل كلا الإطارين أزرقين، ثم النقر على الأسود يعيدهما."
+    },
+    "alt:tldraw:app:excalidraw.slides[1].clip.alt": {
+      "h": "9eff4aec2802",
+      "t": "مربعان مستديران محددان في Excalidraw. النقر على عينة الحد الأزرق يجعل كلا الإطارين أزرقين، ثم النقر على الأسود يعيدهما."
+    },
+    "alt:tldraw:app:excalidraw.rev.good[0]": {
+      "h": "5c243b90f27d",
+      "t": "**يمكنك إعادة ترتيب مخطط انسيابي دون إعادة توصيل الأسهم.** عندما نقلنا المربع الأوسط في مخطط انسيابي، بقي السهمان متصلين."
+    },
+    "alt:tldraw:app:excalidraw.rev.good[1]": {
+      "h": "24d4a1c54982",
+      "t": "**يقول صانعوه إنهم لا يستطيعون قراءة جلسة مباشرة.** يقول Excalidraw إن الرسم مشفر من الطرف إلى الطرف."
+    },
+    "alt:tldraw:app:excalidraw.rev.good[2]": {
+      "h": "01d75d816cd8",
+      "t": "**يمكنك وضع المحرر في منتجك الخاص.** يستخدم Excalidraw رخصة MIT. يتطلب دليل ترخيص tldraw مفتاحًا للمنتجات المباشرة، بما في ذلك مشاريع الهواة."
+    },
+    "alt:tldraw:app:excalidraw.rev.bad[0]": {
+      "h": "4a4fc495eb2b",
+      "t": "**يحتفظ Excalidraw المجاني برسم واحد في وقت واحد.** تضيف Plus قائمة محفوظة من اللوحات. لا توجد صفحات. حفظ الملفات مسؤوليتك."
+    },
+    "alt:tldraw:app:excalidraw.rev.bad[1]": {
+      "h": "100d6445e76b",
+      "t": "**لدى التسميات خيارات تنسيق أقل.** يوثق tldraw النص الغامق والقوائم والروابط داخل التسمية. في Excalidraw لا يمكنك جعل كلمة واحدة فقط غامقة."
+    },
+    "alt:tldraw:app:excalidraw.rev.bad[2]": {
+      "h": "81a02870916b",
+      "t": "**واصل تحرير اللوحات الحالية في tldraw.** فقدنا المربعات والأسهم عند لصق اللوحات في Excalidraw."
+    },
+    "alt:tldraw:app:excalidraw.rev.q[0].text": {
+      "h": "08e95faf9251",
+      "t": "يساعد الأسلوب المسودي لـ Excalidraw في التعبير عن فكرة عدم الرسمية…"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[1].text": {
+      "h": "e085521c5322",
+      "t": "…المظهر المرسوم يدويًا يجعل التصاميم واضحة كمسودات خشنة لا مخططات، وهو خاص ويُحمّل فورًا."
+    },
+    "alt:tldraw:app:excalidraw.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[2].text": {
+      "h": "027e19b8d80d",
+      "t": "أغلقت علامة تبويب وأعدت فتحها وما زال رسمي هناك، على الأرجح من localStorage."
+    },
+    "alt:tldraw:app:excalidraw.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[3].text": {
+      "h": "9eb09db14953",
+      "t": "كان سيكون رائعًا لو جعل Excalidraw إدارة مشاهد متعددة أسهل."
+    },
+    "alt:tldraw:app:excalidraw.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[4].text": {
+      "h": "9e1a29021a2f",
+      "t": "نعم، استخدمت Excalidraw لفترة، لكن بمجرد زوال حداثة المظهر المرسوم يدويًا، يكون برنامج رسم أساسيًا جدًا حقًا."
+    },
+    "alt:tldraw:app:excalidraw.rev.q[4].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[0].q": {
+      "h": "74e589479b2d",
+      "t": "هل يمكنني إرسال رابط Excalidraw لا يستطيع الناس إلا النظر إليه؟"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[0].a": {
+      "h": "83e001086a5d",
+      "t": "يدرج Excalidraw روابط للقراءة فقط في المحرر المجاني. تضع خططه الروابط المباشرة للعرض فقط تحت Plus."
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[0].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "صفحة مشروع Excalidraw"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[0].sources[1]": {
+      "h": "6ee2e474d15e",
+      "t": "خطط Excalidraw"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[1].q": {
+      "h": "936225417d81",
+      "t": "هل يمكنني مواصلة تحرير PNG أرسله من Excalidraw؟"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[1].a": {
+      "h": "b5ce5e600892",
+      "t": "تعرض قائمة PNG خيار «Include drawing data». لم نتحقق مما إذا كان PNG سيُعاد فتحه للتحرير. احتفظ بملف رسمك أيضًا."
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
+      "h": "9303c16b6f7a",
+      "t": "كيف يحتفظ مستخدم Excalidraw بـ PNG قابل للتحرير"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[2].q": {
+      "h": "f0f21260894f",
+      "t": "هل يعمل Excalidraw دون اتصال؟"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[2].a": {
+      "h": "e816b40ba06d",
+      "t": "تدرج صفحة مشروع Excalidraw دعم العمل دون اتصال لتطبيق الويب الخاص به."
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[2].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "صفحة مشروع Excalidraw"
+    },
+    "alt:tldraw:app:affine.intro": {
+      "h": "10f29de47a91",
+      "t": "AFFiNE مساحة عمل مجانية حيث يمكن لكل مستند التبديل بين صفحة ولوحة بيضاء، وتحتفظ اللوحة بملاحظاتك وصورك وروابطك معًا."
+    },
+    "alt:tldraw:app:affine.slides[0].alt": {
+      "h": "ac91f1570ec6",
+      "t": "لوحة تسمى خطة إطلاق الربيع في AFFiNE، مع ثلاث ملاحظات ملونة وقائمة تحقق وصورة حافلة قديمة وثلاثة مربعات موصولة بأسهم"
+    },
+    "alt:tldraw:app:affine.slides[0].caption": {
+      "h": "968eb461a96e",
+      "t": "خطة الإطلاق مختلقة."
+    },
+    "alt:tldraw:app:affine.slides[0].credit.text": {
+      "h": "a161a99eaa69",
+      "t": "صورة: Pablo Garcia Saldaña، CC0"
+    },
+    "alt:tldraw:app:affine.rev.intro": {
+      "h": "766f42d74f05",
+      "t": "يضع AFFiNE اللوحة داخل مساحة عملك، في وضع اللوحة البيضاء Edgeless، مع إطارات وأسهم وملاحظات. صنعنا اللوحة في الصورة فقط؛ الباقي يأتي من مستندات صانعيه ورمزه."
+    },
+    "alt:tldraw:app:affine.rev.good[0]": {
+      "h": "f7c63bf087c6",
+      "t": "**تشارك الملاحظات والرسومات مستندًا واحدًا.** حوّل صفحة إلى لوحة بيضاء وبالعكس، لتبقى الخطة والرسم معًا."
+    },
+    "alt:tldraw:app:affine.rev.good[1]": {
+      "h": "dabe79175c1e",
+      "t": "**تعيش لوحاتك في قائمة مساحة عمل.** يمكنها البقاء على حاسوبك، أو يمكن لما يصل إلى ثلاثة أشخاص الرسم معًا مباشرة في مساحة عمل سحابية مجانية."
+    },
+    "alt:tldraw:app:affine.rev.good[2]": {
+      "h": "7d6a14ece1ea",
+      "t": "**يمكنك تشغيله على خادمك الخاص.** ذلك مجاني حتى عشرة أشخاص. معظم AFFiNE مفتوح المصدر بموجب رخصة MIT، بما في ذلك اللوحة البيضاء. الخادم وبعض أجزاء سطح المكتب لهما رخصة AFFiNE الخاصة، والفرق الأكبر تحتاج إلى رخصة مدفوعة."
+    },
+    "alt:tldraw:app:affine.rev.bad[0]": {
+      "h": "765cebefc06c",
+      "t": "**يحتاج الضيوف إلى حساب للرسم.** تدعوهم عبر البريد الإلكتروني. الرابط وحده يسمح للناس بالنظر فقط."
+    },
+    "alt:tldraw:app:affine.rev.bad[1]": {
+      "h": "679a4b6c4935",
+      "t": "**الذكاء الاصطناعي إضافة مدفوعة.** تكلف AFFiNE AI للمستندات واللوحات البيضاء $8.90 شهريًا عند الدفع سنويًا."
+    },
+    "alt:tldraw:app:affine.rev.bad[2]": {
+      "h": "d61912a7faf6",
+      "t": "**قوالب، لا مكتبات أشكال.** يعرض AFFiNE قوالب لوحات جاهزة للتكرار. لدى Excalidraw مكتبة عامة من مجموعات أشكال يشاركها الناس."
+    },
+    "alt:tldraw:app:affine.rev.qa[0].q": {
+      "h": "9af579f75e1d",
+      "t": "هل يمكن للناس الرسم على لوحة AFFiNE الخاصة بي من رابط؟"
+    },
+    "alt:tldraw:app:affine.rev.qa[0].a": {
+      "h": "19eea8ade771",
+      "t": "لا دون الانضمام. ادعُ الناس عبر البريد الإلكتروني إلى مساحة العمل ويقبلون ليصبحوا أعضاء. يمكن لأي شخص لديه الرابط عرض صفحة مشتركة دون تسجيل دخول."
+    },
+    "alt:tldraw:app:affine.rev.qa[0].sources[0]": {
+      "h": "2a68f7d87267",
+      "t": "كيف تعمل مساحات عمل AFFiNE"
+    },
+    "alt:tldraw:app:affine.rev.qa[0].sources[1]": {
+      "h": "5370a8f8b0a5",
+      "t": "متتبع مشكلات AFFiNE حول عرض الروابط دون تسجيل دخول"
+    },
+    "alt:tldraw:app:affine.rev.qa[1].q": {
+      "h": "5c5c9dfab3a3",
+      "t": "هل يعمل AFFiNE دون اتصال؟"
+    },
+    "alt:tldraw:app:affine.rev.qa[1].a": {
+      "h": "be0a5998d3f0",
+      "t": "يصف صانعوه عميل سطح المكتب بأنه ممكّن للعمل دون اتصال، مع تخزين بياناتك على جهازك."
+    },
+    "alt:tldraw:app:affine.rev.qa[1].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "صفحة تنزيل AFFiNE"
+    },
+    "alt:tldraw:app:affine.rev.qa[2].q": {
+      "h": "82d375a32295",
+      "t": "هل يمكنني حفظ لوحة AFFiNE كـ PDF؟"
+    },
+    "alt:tldraw:app:affine.rev.qa[2].a": {
+      "h": "b6ecb1f642d9",
+      "t": "نعم. يحفظ المحرر ملف PDF للوحة. تحتوي الصفحة صورة للوحة، لا أشكالًا قابلة للتحرير."
+    },
+    "alt:tldraw:app:affine.rev.qa[2].sources[0]": {
+      "h": "48bf83365c4b",
+      "t": "رمز تصدير لوحة محرر AFFiNE"
+    },
+    "alt:tldraw:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "زيارة AFFiNE"
+    },
+    "alt:tldraw:compat.heading": {
+      "h": "d2ce98efad95",
+      "t": "هل يمكنني مواصلة تحرير لوحة tldraw إذا لصقتها في Excalidraw؟"
+    },
+    "alt:tldraw:compat.body": {
+      "h": "e886ac5b8920",
+      "t": "**إذا احتاج شخص إلى رؤية اللوحة فقط، فأرسل صورة.** تعرض قائمة تصدير الويب في tldraw صيغتي SVG وPNG."
+    },
+    "alt:tldraw:compat.evidence": {
+      "h": "42d3663ae8ec",
+      "t": "كيف نقيّم نقل اللوحات البيضاء"
+    },
+    "alt:tldraw:compat.table.takeaway": {
+      "h": "30c614524516",
+      "t": "واصل تحرير اللوحة الأصلية في tldraw."
+    },
+    "alt:tldraw:compat.table.col[0]": {
+      "h": "3fe4b3f5d587",
+      "t": "لوحة ملصقة"
+    },
+    "alt:tldraw:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ماذا تتوقع"
+    },
+    "alt:tldraw:compat.table.row[0].c[0]": {
+      "h": "c5538b5aacb6",
+      "t": "فُقدت الأشكال"
+    },
+    "alt:tldraw:compat.table.row[0].c[1]": {
+      "h": "e4096ea31480",
+      "t": "كل لوحات الـ 20 التي لصقناها من tldraw وصلت كنص عادي فقط. ستحتاج إلى إعادة رسم المربعات والأسهم في Excalidraw."
+    },
+    "alt:tldraw:compat.table.row[1].c[0]": {
+      "h": "3376bd93b5d9",
+      "t": "لم تتم تجربته"
+    },
+    "alt:tldraw:compat.table.row[1].c[1]": {
+      "h": "af3204b77718",
+      "t": "لم نحاول نقل لوحة tldraw إلى AFFiNE."
+    },
+    "alt:tldraw:cred[0].text": {
+      "h": "98837f3b91e4",
+      "t": "صورة لوحة AFFiNE: خطة الإطلاق مختلقة."
+    },
+    "alt:tldraw:cred[1].text": {
+      "h": "2ecfa3637935",
+      "t": "مقطع خطة إطلاق Excalidraw: خطة الإطلاق مختلقة."
+    },
+    "orig:tldraw:plans": {
+      "h": "50dac0b4cb0e",
+      "t": "يدرج tldraw لوحتي الويب وسطح المكتب كـ **مجانية**. يضيف الحساب المجاني التعليقات وقائمة لوحات محفوظة. يحتاج المطورون الذين يستخدمون مجموعة الأدوات في منتج مباشر إلى ترخيص. تم التحقق في ديسمبر 2026."
+    },
+    "orig:tldraw:guideLink": {
+      "h": "c5fb3f25f142",
+      "t": "قارن بدائل tldraw"
+    },
+    "cmp:tldraw:takeaway": {
+      "h": "121669e38407",
+      "t": "**انتقل إلى Excalidraw** إذا أردت الرسم مع الناس الآن دون حسابات، أو إذا كنت تضيف لوحة بيضاء إلى منتجك الخاص، أو إذا أعجبك مظهر القلم الحقيقي.\n\n**اختر AFFiNE** إذا أردت أن تعيش اللوحة مع ملاحظاتك، أو الاحتفاظ بعدة مستندات في مساحة عمل واحدة، أو تشغيل مساحة العمل كلها على خادمك الخاص (مجاني حتى عشرة أشخاص). ذكاؤه الاصطناعي إضافة مدفوعة، ويحتاج الضيوف إلى حساب للرسم معك.\n\n**ابقَ مع tldraw** إذا كنت تقسم لوحاتك إلى صفحات، أو غالبًا ترسل روابط يجب أن ينظر إليها الناس فقط. إنه مجاني، فلا فاتورة تهرب منها.\n\nواصل تحرير لوحات tldraw الحالية في tldraw. الرسم هو عمل Excalidraw الكامل، ولا يحتاج أحد إلى حساب. يحقق AFFiNE أداء أفضل قليلًا في الميزات لأنه لديه أيضًا نص منسق وفيديو وتصدير PDF مجاني."
+    },
+    "cmp:tldraw:method": {
+      "h": "1e448d23be6c",
+      "t": "اختبرنا Excalidraw بلوحات من tldraw. لم نقيّم توافق tldraw نفسه، لذا درجة الإجمالي تأتي من درجاته الأخرى.\n\nفي 23 ديسمبر 2026، استخدمنا tldraw في متصفح دون تسجيل دخول. حفظنا ثلاثة مربعات موسومة كـ SVG. عرضت القائمة أيضًا PNG.\n\nاستخدمنا Excalidraw 0.18.1، الإصدار الذي يبني عليه Get. رفض أمر Open فيه لوحة tldraw الأصلية التي جربناها، فنسخنا 20 لوحة من tldraw ولصقناها في Excalidraw. أعدنا بناء اللوحات الـ 20 بأنفسنا في tldraw من مخططات منشورة. للوحة 18، استخدمنا الاحتياطية التي اخترناها مسبقًا لأننا لم نستطع إنشاء الأصلية في tldraw. حفظنا كل اللوحات الـ 20 وأعدنا فتحها في Excalidraw. لصقنا 19 منها مجددًا في tldraw وتحققنا منها هناك. منعت قائمة تلك الخطوة للوحة 11، التي فقدت أشكالها بالفعل في Excalidraw. لا يستطيع Excalidraw فتح ملفات tldraw. ارتفعت درجة ميزات Excalidraw من C إلى B لأننا الآن نمنح نصف نقطة لكل من التعليقات وقائمة اللوحات المحفوظة وتصدير PDF، وهي ما يبيعه صانعه في Plus. انخفضت الرسم بالذكاء الاصطناعي من نقطة كاملة إلى نصف نقطة، لأن النسخة المجانية تحدها بعشرة طلبات يوميًا. النسخة المجانية لم تتغير.\n\nترتبط الاقتباسات بالمنشورات الأصلية. تأتي الأسعار من صفحة كل صانع الخاصة.\n\nاستخدمنا AFFiNE 0.27.4 على Mac لصنع لوحة واحدة، ونقلنا مربعًا لمعرفة ما إذا كان سهمه سيتبعه. إجاباته الأخرى تأتي من مستندات صانعيه ورمزه وصفحة أسعاره ومتتبع مشكلاته، وتم التحقق منها في 24 ديسمبر 2026."
+    },
+    "cmp:tldraw:row:arrows.note": {
+      "h": "5461f54aa2b5",
+      "t": "يشرح دليل tldraw كيفية إرفاق سهم بشكل. في Excalidraw، يتبع السهم المربع عند نقله. في AFFiNE، تبع السهم أيضًا المربع الذي نقلناه."
+    },
+    "cmp:tldraw:row:sticky-notes.note": {
+      "h": "36d39014d835",
+      "t": "لدى الثلاثة جميعًا أداة ملاحظة لاصقة."
+    },
+    "cmp:tldraw:row:rich-text.note": {
+      "h": "c0a741a54e6a",
+      "t": "إنه طلب مفتوح لـ Excalidraw. يمكن لتعديل Highlight words تمييز كلمات قليلة بالأصفر. يدعم نص AFFiNE الغامق والقوائم والروابط."
+    },
+    "cmp:tldraw:row:frames.note": {
+      "h": "0401c20d61d3",
+      "t": "تجمع الإطارات جزءًا من اللوحة لتنقله أو تصدره وحده. لدى AFFiNE إطارات أيضًا."
+    },
+    "cmp:tldraw:row:images.note": {
+      "h": "8b07c875ca04",
+      "t": "أسقط صورة على أي من اللوحات الثلاث."
+    },
+    "cmp:tldraw:row:live.note": {
+      "h": "11e71fd3d1fa",
+      "t": "لا يحتاج الضيوف إلى حساب في tldraw أو Excalidraw. في AFFiNE، يمكن لما يصل إلى ثلاثة أشخاص الرسم معًا مباشرة في مساحة عمل سحابية مجانية، ويحتاج كل منهم إلى حساب."
+    },
+    "cmp:tldraw:row:export-image.note": {
+      "h": "c7729b1f05f9",
+      "t": "يحفظ tldraw SVG، ويعرض Excalidraw PNG وSVG، ويحفظ تصدير محرر AFFiNE PNG للوحة."
+    },
+    "cmp:tldraw:row:pen.note": {
+      "h": "f10ef5e343f2",
+      "t": "يشمل رمز Excalidraw إعداد ضغط للخطوط الحرة. وكذلك AFFiNE."
+    },
+    "cmp:tldraw:row:pages.note": {
+      "h": "a85eb498aa17",
+      "t": "إنه طلب مفتوح لـ Excalidraw. استخدم إطارًا لكل موضوع بدلًا من ذلك، وتعديل Present frames للتنقل عبرها. يحتفظ AFFiNE بعدة مستندات منفصلة في مساحة عمل واحدة، لا صفحات داخل ملف لوحة واحد."
+    },
+    "cmp:tldraw:row:any-color.note": {
+      "h": "3231367c0299",
+      "t": "لدى tldraw لوحة ألوان محددة. يقبل Excalidraw رمز لون. يقبل منتقي لون شكل AFFiNE لونًا مخصصًا."
+    },
+    "cmp:tldraw:row:libraries.note": {
+      "h": "5075e104ca54",
+      "t": "لدى Excalidraw مجموعة عامة كبيرة صنعها مستخدموه. ما زال tldraw يبني مجموعته الخاصة. يعرض AFFiNE قوالب لوحات جاهزة للتكرار، لا مكتبة عامة من مجموعات أشكال."
+    },
+    "cmp:tldraw:row:comments.note": {
+      "h": "3526f0ba689e",
+      "t": "يحتفظ Excalidraw بالتعليقات لـ Plus. في AFFiNE، فعّل المزامنة أولًا."
+    },
+    "cmp:tldraw:row:view-only.note": {
+      "h": "e27b68c11c6a",
+      "t": "تعكس روابط العرض فقط في tldraw التعديلات اللاحقة. يرسل Excalidraw المجاني نسخة ثابتة. يتيح AFFiNE لأي شخص لديه الرابط عرض صفحة مشتركة دون تسجيل دخول."
+    },
+    "cmp:tldraw:row:board-list.note": {
+      "h": "c8d1d103b5e2",
+      "t": "يحتفظ Excalidraw المجاني برسم واحد في متصفحك. تضيف Plus رسومات ومجلدات غير محدودة. يدرج AFFiNE مستنداتك ولوحاتك في مساحة عمل على جهازك أو في السحابة."
+    },
+    "cmp:tldraw:row:export-pdf.note": {
+      "h": "96bbcf9c0a7a",
+      "t": "إنه طلب مفتوح لـ tldraw. يحتفظ Excalidraw به لـ Plus. يحفظ AFFiNE ملف PDF، لكن الصفحة تحتوي صورة للوحة، لا أشكالًا قابلة للتحرير."
+    },
+    "cmp:tldraw:row:mermaid.note": {
+      "h": "d45491b9c4ad",
+      "t": "الصق نص Mermaid في tldraw أو Excalidraw وحرر النتيجة. يعرض AFFiNE معاينة Mermaid في كتلة رمز، لا مربعات يمكنك نقلها."
+    },
+    "cmp:tldraw:row:videos.note": {
+      "h": "910a17f132c5",
+      "t": "إنه طلب مفتوح لـ Excalidraw. يشغل AFFiNE ملف فيديو صغيرًا على اللوحة."
+    },
+    "cmp:tldraw:row:web-embeds.note": {
+      "h": "38eb23096e4d",
+      "t": "تحول الثلاثة الروابط من المواقع المدعومة إلى نوافذ مباشرة. يضمّن AFFiNE أيضًا صفحات ويب مثل YouTube وFigma."
+    },
+    "cmp:tldraw:row:ai.note": {
+      "h": "570248a9ef91",
+      "t": "لدى Excalidraw هذا مدمجًا، مع عشرة طلبات مجانية يوميًا. تسمح Plus بالمزيد. يفعله tldraw عبر تطبيق الذكاء الاصطناعي الخاص بك، مثل ChatGPT. AFFiNE AI إضافة مدفوعة للمستندات واللوحات البيضاء."
+    },
+    "cmp:tldraw:row:agents.note": {
+      "h": "c08732215459",
+      "t": "يمكن لوكيل فتح لوحات tldraw وتحريرها مجانًا. يصنع اتصال Excalidraw المجاني رسومات جديدة، والوصول إلى محفوظاتك يحتاج Plus. يتيح AFFiNE لوكيل ذكاء اصطناعي إنشاء كتل على اللوحة، لكنه لا يستطيع اختيار مكانها بعد."
+    },
+    "cmp:tldraw:row:encrypted.note": {
+      "h": "0452cecfe56b",
+      "t": "يشفر Excalidraw الجلسات المباشرة من الطرف إلى الطرف. لا يعد tldraw بهذا لموقعه، لكن تطبيق سطح المكتب يحتفظ بالملفات على حاسوبك الخاص. بالنسبة لـ AFFiNE، تشفير الملفات على حاسوبك ما زال طلبًا مفتوحًا."
+    },
+    "cmp:tldraw:row:offline.note": {
+      "h": "592a12497da3",
+      "t": "لعمل دون اتصال، يعرض tldraw تطبيق سطح مكتب. يقول صانعو Excalidraw إن تطبيق الويب يعمل دون اتصال. يعمل تطبيق سطح المكتب في AFFiNE دون اتصال بملفات على جهازك."
+    },
+    "cmp:tldraw:row:no-account.note": {
+      "h": "e34bd903ad9c",
+      "t": "tldraw وExcalidraw يُفتحان مباشرة على لوحة فارغة. يرسم تطبيق سطح المكتب المجاني في AFFiNE في مساحة عمل محلية دون حساب. يطلب تطبيق الويب تسجيل دخولك."
+    },
+    "cmp:tldraw:row:live-no-account.note": {
+      "h": "a6f6eca9dd47",
+      "t": "يحتاج موقع tldraw إلى تسجيل دخول المالك. يمكن لتطبيق سطح المكتب المشاركة مع أشخاص على الشبكة نفسها، دون حساب. في AFFiNE، ينضم الناس إلى مساحة عمل سحابية عبر البريد الإلكتروني ويحتاجون إلى حساب."
+    },
+    "cmp:tldraw:row:self-host.note": {
+      "h": "6b0a2edbaa90",
+      "t": "يشمل خادم tldraw الرسم المباشر لكنه معاينة مبكرة بمفتاح 90 يومًا. خادم Excalidraw مجاني للأبد لكنه يترك الرسم المباشر. خادم AFFiNE إصدار منفصل تثبته بنفسك. مجاني حتى عشرة أشخاص."
+    },
+    "cmp:tldraw:row:in-product.note": {
+      "h": "ccb39b2c8e6d",
+      "t": "Excalidraw مجاني في أي منتج. يحتاج tldraw إلى ترخيص بمجرد إطلاق منتجك، رغم أنه قد يمنح ترخيصًا مجانيًا لمشروع غير تجاري. محرر AFFiNE مرخص بـ MIT، لكن رمز خادمه وبعض رمز سطح المكتب الأصلي يستخدمان رخصة AFFiNE الخاصة."
+    },
+    "cmp:tldraw:fb[0].love": {
+      "h": "e9007bba8160",
+      "t": "**يحب الناس سرعة بدء الرسم في tldraw**، ومدى عمله الجيد مع القلم. يصف شخصان مشاركة لوحة مع وكلاء برمجة."
+    },
+    "cmp:tldraw:fb[0].miss": {
+      "h": "5fb1c0581b84",
+      "t": "**العثور على العمل القديم والاحتفاظ به نقطة إزعاج.** فقد بعض الأشخاص لوحات، بما فيهم من أنشأ حسابًا للتو."
+    },
+    "cmp:tldraw:fb[0].q[0].text": {
+      "h": "f0eec77a2590",
+      "t": "له إحساس جميل شبه مرسوم يدويًا، عارض وودود لهذا النوع من الرسومات."
+    },
+    "cmp:tldraw:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:tldraw:fb[0].q[1].text": {
+      "h": "799805cf69d4",
+      "t": "دعم ممتاز للقلم واللمس."
+    },
+    "cmp:tldraw:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tldraw:fb[0].q[2].text": {
+      "h": "a345b61d8c0b",
+      "t": "أحب tldraw، لكن أعترف أنني أكثر من مرة اضطررت للمرور بسجل الويب للعثور على مشروع نسيت وضع إشارة مرجعية عليه"
+    },
+    "cmp:tldraw:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:tldraw:fb[0].q[3].text": {
+      "h": "b09ae8c9ab0f",
+      "t": "لماذا يصبح tldraw أكثر مركزية ويتطلب ترخيصًا خاصًا..."
+    },
+    "cmp:tldraw:fb[0].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:tldraw:fb[1].love": {
+      "h": "bf2f8768eace",
+      "t": "**يحب الناس قلة التفكير المطلوب في Excalidraw.** بعضهم يحب أسلوبه المرسوم يدويًا."
+    },
+    "cmp:tldraw:fb[1].miss": {
+      "h": "33e93e1c0687",
+      "t": "**بعضهم يتجاوزه.** آخرون يعانون في تتبع الرسومات. انتقل شخص إلى draw.io لأن المظهر بدا عارضيًا جدًا للعملاء."
+    },
+    "cmp:tldraw:fb[1].q[0].text": {
+      "h": "60cde23deafd",
+      "t": "مجموعته الصغيرة من الأدوات والألوان الافتراضية مثالية لي عندما أحتاج رسم مخطط"
+    },
+    "cmp:tldraw:fb[1].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:tldraw:fb[1].q[1].text": {
+      "h": "0cf117bb5964",
+      "t": "أستخدم excalidraw كثيرًا ويصعب إدارة رسومات مختلفة."
+    },
+    "cmp:tldraw:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:tldraw:fb[1].q[2].text": {
+      "h": "80c2dff53313",
+      "t": "يبدو غير احترافي جدًا أيضًا، فإذا اضطررت لكتابة مخططات موجهة للعملاء، ستواجه تشتتًا في الأدوات."
+    },
+    "cmp:tldraw:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "gr:alternatives/tldraw:Excalidraw:Development.s": {
+      "h": "f82d7b4ce3c8",
+      "t": "تغطي الإصدارات المؤرخة التي وجدناها مكتبة رسومات Excalidraw وخدمتها المدفوعة، دون ترك سجل مؤرخ لتطبيق الويب المجاني."
+    },
+    "gr:alternatives/tldraw:Excalidraw:Development.st": {
+      "h": "987258b91c64",
+      "t": "لا توجد إصدارات مؤرخة"
+    },
+    "gr:alternatives/tldraw:Excalidraw:Performance.s": {
+      "h": "6d63002788d1",
+      "t": "لم نقيّم Excalidraw وtldraw من حيث السرعة. في تجربة بلوحة 995 شكلًا، أنهى كلا التطبيقين كل عمل في أقل من نصف ثانية، وهو أسرع من أن يكون عادلًا للدرجة."
+    },
+    "gr:alternatives/tldraw:Excalidraw:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "لم يتم التقييم"
+    },
+    "gr:alternatives/tldraw:tldraw:Compatibility.s": {
+      "h": "d5deac8cfaf7",
+      "t": "استخدمنا لوحات tldraw الخاصة لاختبار Excalidraw ولم نقيّم tldraw نفسه عليها."
+    },
+    "gr:alternatives/tldraw:tldraw:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/tldraw:tldraw:Development.s": {
+      "h": "9d63f72d1652",
+      "t": "تغطي ملاحظات الإصدار التي وجدناها أدوات للمطورين، لذا لا تستطيع إخبارنا بمتى تغير تطبيق ويب tldraw."
+    },
+    "gr:alternatives/tldraw:tldraw:Development.st": {
+      "h": "987258b91c64",
+      "t": "لا توجد إصدارات مؤرخة"
+    },
+    "gr:alternatives/tldraw:tldraw:Performance.s": {
+      "h": "6d63002788d1",
+      "t": "لم نقيّم Excalidraw وtldraw من حيث السرعة. في تجربة بلوحة 995 شكلًا، أنهى كلا التطبيقين كل عمل في أقل من نصف ثانية، وهو أسرع من أن يكون عادلًا للدرجة."
+    },
+    "gr:alternatives/tldraw:tldraw:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "لم يتم التقييم"
+    },
+    "gr:alternatives/tldraw:AFFiNE:Compatibility.s": {
+      "h": "b74b76c3f995",
+      "t": "أضفنا AFFiNE في 24 ديسمبر 2026، ولم نختبر كيفية انتقال لوحاته من tldraw وExcalidraw وإليهما."
+    },
+    "gr:alternatives/tldraw:AFFiNE:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/tldraw:AFFiNE:Performance.s": {
+      "h": "4c109e9b63e8",
+      "t": "لم نوقّت AFFiNE، لأن قائمة استيراده لا تدرج لوحات tldraw."
+    },
+    "gr:alternatives/tldraw:AFFiNE:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    }
+  }
+}

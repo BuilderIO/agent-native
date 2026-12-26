@@ -1,0 +1,800 @@
+{
+  "units": {
+    "alt:powerpoint:lead": {
+      "h": "a49ef0a6ee1a",
+      "t": "**Se sua próxima palestra é uma atualização dos slides do ano passado, o DeckCraft é o app gratuito para experimentar.** O Open Slide é para começar do zero, idealmente com um agente de codificação de IA escrevendo os slides."
+    },
+    "alt:powerpoint:overview": {
+      "h": "aa1441b15cc9",
+      "t": "**O DeckCraft** abre e salva arquivos do PowerPoint, com as abas, miniaturas e notas do apresentador onde os usuários do PowerPoint esperam. **O Open Slide** serve para uma palestra nova, especialmente se você já usa Claude Code ou Codex. **O Google Slides** permite que uma equipe edite junta em um navegador e devolva um arquivo do PowerPoint."
+    },
+    "alt:powerpoint:orig.intro": {
+      "h": "71928f0db42d",
+      "t": "O PowerPoint é o app de apresentações da Microsoft para escrever, arranjar e apresentar slides."
+    },
+    "alt:powerpoint:orig.slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "Um slide de galáxia de uma palestra da NASA no PowerPoint para Mac, com a faixa no topo, miniaturas à esquerda e notas abaixo."
+    },
+    "alt:powerpoint:orig.slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "A capa da palestra da NASA no PowerPoint para Mac."
+    },
+    "alt:powerpoint:orig.slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "O título do slide da galáxia selecionado no PowerPoint para Mac, com sua fonte mostrada na faixa."
+    },
+    "alt:powerpoint:orig.slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "Todos os 31 slides da apresentação da NASA como uma grade no PowerPoint para Mac."
+    },
+    "alt:powerpoint:orig.slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "A aba Transições no PowerPoint para Mac com Fade escolhido para o slide da galáxia."
+    },
+    "alt:powerpoint:orig.rev.intro": {
+      "h": "837693e5d5a6",
+      "t": "O PowerPoint é a referência para seus próprios arquivos, então uma apresentação de um colega ou cliente parece do jeito que seu autor quis."
+    },
+    "alt:powerpoint:orig.rev.good[0]": {
+      "h": "cf4fb97b95c4",
+      "t": "**Ele também funciona como uma ferramenta rápida de diagramas.** Um usuário desenha diagramas de negócios e técnicos direto no slide, sem abrir outro app."
+    },
+    "alt:powerpoint:orig.rev.good[1]": {
+      "h": "884360e71302",
+      "t": "**Palestras de pesquisa são seu terreno.** Uma pessoa que trabalhou em laboratórios de visão computacional por anos o chama de a melhor ferramenta para apresentações de pesquisa."
+    },
+    "alt:powerpoint:orig.rev.bad[0]": {
+      "h": "a356271795cb",
+      "t": "**Algumas configurações exigem caça.** Um usuário descreve conferir três ou quatro lugares por opções como o espaço ao redor do texto em uma tabela."
+    },
+    "alt:powerpoint:orig.rev.bad[1]": {
+      "h": "5e148151b078",
+      "t": "**Slides do Copilot precisam de conserto à mão.** Um usuário achou marcadores desalinhados e partes do slide saindo da tela."
+    },
+    "alt:powerpoint:orig.rev.q[0].text": {
+      "h": "b4d1ae3f1a71",
+      "t": "O MS PowerPoint é o melhor para fazer slides para palestras/aulas. Também usei Keynote e Impress a sério."
+    },
+    "alt:powerpoint:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:powerpoint:orig.rev.q[1].text": {
+      "h": "4569bf0f9e71",
+      "t": "Às vezes me pego caçando em 3 ou 4 desses lugares por alguma opção obscura (por exemplo, preenchimento de tabela)."
+    },
+    "alt:powerpoint:orig.rev.q[1].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:powerpoint:orig.rev.q[2].text": {
+      "h": "836a6f85eb24",
+      "t": "Os marcadores estavam desalinhados, e várias coisas simplesmente saíam da tela."
+    },
+    "alt:powerpoint:orig.rev.q[2].source": {
+      "h": "f7b5c1db13a2",
+      "t": "Hacker News, 2025, sobre slides feitos pelo Copilot"
+    },
+    "alt:powerpoint:orig.rev.link": {
+      "h": "fdca6f3587c0",
+      "t": "Visite o Microsoft PowerPoint"
+    },
+    "alt:powerpoint:orig.rev.qa[0].q": {
+      "h": "3f65dae18275",
+      "t": "Como posso ver todos os meus slides de uma vez no PowerPoint para Mac?"
+    },
+    "alt:powerpoint:orig.rev.qa[0].a": {
+      "h": "1c7273d68a86",
+      "t": "**Use o Classificador de Slides.** Ele coloca a apresentação inteira em uma grade para você conferir a ordem sem folhear a palestra."
+    },
+    "alt:powerpoint:orig.rev.qa[0].sources[0]": {
+      "h": "1211fee59248",
+      "t": "Nossa captura do Classificador de Slides no PowerPoint para Mac"
+    },
+    "alt:powerpoint:app:deckcraft.intro": {
+      "h": "4f184d4328bb",
+      "t": "O DeckCraft abre e salva arquivos do PowerPoint, com as abas, miniaturas e notas do apresentador onde os usuários do PowerPoint esperam."
+    },
+    "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft aberto em uma apresentação de viagem, com miniaturas à esquerda e o slide de título no meio."
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+      "h": "4ffa4094d973",
+      "t": "O slide de capa da NASA no DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
+      "h": "781b4750a7c8",
+      "t": "Uma caixa de texto selecionada em um slide da NASA no DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[3].alt": {
+      "h": "f443db4604c4",
+      "t": "A apresentação da NASA como uma grade de miniaturas no DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[4].alt": {
+      "h": "f2a76993e3df",
+      "t": "A aba Transições no DeckCraft acima de um slide da NASA."
+    },
+    "alt:powerpoint:app:deckcraft.rev.intro": {
+      "h": "a217481367ab",
+      "t": "O DeckCraft é a correspondência gratuita mais próxima da janela do PowerPoint, embora a edição web que o Get instala não possa usar as fontes do seu computador, e as imagens aqui mostram o app para Mac."
+    },
+    "alt:powerpoint:app:deckcraft.rev.good[0]": {
+      "h": "0fbb41159d47",
+      "t": "**Usuários do PowerPoint podem começar direto.** No DeckCraft para Mac, você clica em um título para editá-lo no slide, com suas notas embaixo."
+    },
+    "alt:powerpoint:app:deckcraft.rev.good[1]": {
+      "h": "8e411996602a",
+      "t": "**Reordenar uma palestra é rápido.** No Mac, abra o classificador de slides e arraste um slide para seu novo lugar."
+    },
+    "alt:powerpoint:app:deckcraft.rev.bad[0]": {
+      "h": "2f1596fbcca9",
+      "t": "**O próprio show é o ponto fraco.** Pessoas relataram vídeo que não inicia, uma barra de espaço que para de avançar os slides, e notas privadas visíveis em uma tela compartilhada. Ensaiem no computador de onde você vai apresentar."
+    },
+    "alt:powerpoint:app:deckcraft.rev.bad[1]": {
+      "h": "1b61a6ff4c4e",
+      "t": "**Espere consertar alguns slides.** Quando apresentações publicadas falharam na edição web, as falhas usuais foram texto quebrando para uma linha extra e símbolos aparecendo como caixas vazias."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[0].text": {
+      "h": "c7f7d2c68726",
+      "t": "E ele é muito melhor em abrir arquivos pptx..."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[0].source": {
+      "h": "e3a25ff8673c",
+      "t": "Hacker News, 2026, comparando o DeckCraft com LibreOffice e OnlyOffice"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[1].text": {
+      "h": "3bcb447be743",
+      "t": "As transições parecem com engasgos, atrasos, e menos fluidez que o esperado."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (não incluído na contagem)"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[2].text": {
+      "h": "47824299be04",
+      "t": "Eu queria mostrar uma apresentação do meu professor universitário, mas ela não aparece corretamente no DeckCraft, enquanto no MS PowerPoint está perfeita."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (não incluído na contagem)"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].q": {
+      "h": "18be10b366af",
+      "t": "Minhas apresentações em PowerPoint vão parecer iguais no DeckCraft?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].a": {
+      "h": "bb20ba127123",
+      "t": "**Confira as fontes primeiro.** A edição web não pode usar as fontes do seu computador. Se um título não couber mais, experimente o app para desktop com a fonte original instalada."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].sources[0]": {
+      "h": "66914afce769",
+      "t": "Um relato de erro sobre os slides de um professor"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].sources[1]": {
+      "h": "bbb33b2f76dc",
+      "t": "Documentação do DeckCraft"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].q": {
+      "h": "169f1d990842",
+      "t": "Minhas animações do PowerPoint vão tocar no DeckCraft?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].a": {
+      "h": "c5847235360c",
+      "t": "**Depende do efeito.** A documentação do DeckCraft lista 64 efeitos de animação. Clique por qualquer slide que se constrói em etapas antes do dia."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft sobre o que falta"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].q": {
+      "h": "1c72abafe87b",
+      "t": "O DeckCraft pode abrir arquivos .ppt antigos?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].a": {
+      "h": "d75b36e48b14",
+      "t": "**Sim, mas eles perdem muito.** Animações, som e vídeo são descartados, e tabelas e gráficos não podem ser editados normalmente. Se puder, salve-os como PPTX no PowerPoint primeiro."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft sobre o que falta"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].q": {
+      "h": "4b557525846a",
+      "t": "Posso transformar uma apresentação do DeckCraft em um vídeo?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].a": {
+      "h": "1cf1e5e9ee63",
+      "t": "**Não, não como um arquivo de vídeo normal.** Ele salva um GIF animado com uma imagem por slide, sem transições. Para um vídeo de verdade, grave sua tela enquanto apresenta."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft sobre o que falta"
+    },
+    "alt:powerpoint:app:openslide.intro": {
+      "h": "b3a999706eb5",
+      "t": "O Open Slide é um editor gratuito de slides no navegador cuja versão de terminal permite que um agente de IA escreva os slides como código."
+    },
+    "alt:powerpoint:app:openslide.slides[0].alt": {
+      "h": "09c90eec24aa",
+      "t": "Open Slide com uma apresentação inventada Product Launch Brief. Clicar no slide dois abre o slide de tração, depois clicar no slide um volta à capa."
+    },
+    "alt:powerpoint:app:openslide.slides[0].clip.alt": {
+      "h": "09c90eec24aa",
+      "t": "Open Slide com uma apresentação inventada Product Launch Brief. Clicar no slide dois abre o slide de tração, depois clicar no slide um volta à capa."
+    },
+    "alt:powerpoint:app:openslide.slides[1].alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide com a amostra integrada Product Launch Brief. Abrir a barra de Notas mostra notas do apresentador para o slide 1, anexa Ship Feb 18. ao fim, remove essa adição e fecha o painel de Notas."
+    },
+    "alt:powerpoint:app:openslide.slides[1].clip.alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide com a amostra integrada Product Launch Brief. Abrir a barra de Notas mostra notas do apresentador para o slide 1, anexa Ship Feb 18. ao fim, remove essa adição e fecha o painel de Notas."
+    },
+    "alt:powerpoint:app:openslide.slides[2].alt": {
+      "h": "7547d97f1714",
+      "t": "Um comentário dizendo Adicionar o ponto de encontro fixado ao título do nosso slide Coast walk no Open Slide"
+    },
+    "alt:powerpoint:app:openslide.slides[2].credit.text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:powerpoint:app:openslide.rev.intro": {
+      "h": "40a2e8bb4e55",
+      "t": "O Open Slide faz mais sentido se você já trabalha com Claude Code ou Codex, e seu lado de IA precisa da versão de terminal, não a que o Get instala."
+    },
+    "alt:powerpoint:app:openslide.rev.good[0]": {
+      "h": "654b6e26317c",
+      "t": "**Você pode entregar uma lista de edições de uma vez.** A documentação do Open Slide diz que na versão de terminal você fixa notas nos slides e seu agente as trabalha juntas."
+    },
+    "alt:powerpoint:app:openslide.rev.good[1]": {
+      "h": "eceb66cd1ff8",
+      "t": "**Suas notas ficam à vista.** A janela do apresentador mostra suas notas do apresentador enquanto você apresenta."
+    },
+    "alt:powerpoint:app:openslide.rev.good[2]": {
+      "h": "a4ba9ec9954a",
+      "t": "**Uma apresentação pronta pode ser uma página web.** Coloque-a em qualquer hospedeiro web e envie um link, então ninguém precisa do PowerPoint para vê-la."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[0]": {
+      "h": "1fccb9ce7577",
+      "t": "**Suas apresentações antigas ficam para trás.** Não encontramos importador de PowerPoint no Open Slide 2.6.0, então uma palestra existente precisa ser refeita ou mantida no PowerPoint."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[1]": {
+      "h": "be19959fbe34",
+      "t": "**Cópias em PowerPoint precisam de arrumação.** Dois usuários relatam animações perdidas em suas exportações, e outro diz que tabelas são difíceis de editar."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[2]": {
+      "h": "e6a5f7398813",
+      "t": "**Nada confere o layout por você.** Na versão de terminal, seu agente precisa de uma ferramenta de navegador para ver seus slides. Sem uma, o texto pode passar da borda e ninguém percebe até você apresentar."
+    },
+    "alt:powerpoint:app:openslide.rev.q[0].text": {
+      "h": "7351ae623c03",
+      "t": "A exportação atual está fina visualmente, só torna as tabelas difíceis de editar depois da geração .pptx..."
+    },
+    "alt:powerpoint:app:openslide.rev.q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (não incluído na contagem)"
+    },
+    "alt:powerpoint:app:openslide.rev.q[1].text": {
+      "h": "0a7b1ee5b419",
+      "t": "Quando várias pessoas revisam uma apresentação na mesma instância auto-hospedada do Open Slide, é difícil saber quem deixou cada comentário."
+    },
+    "alt:powerpoint:app:openslide.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (não incluído na contagem)"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].q": {
+      "h": "017394ee1fb4",
+      "t": "Preciso pagar por IA para usar o Open Slide?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].a": {
+      "h": "c812db89d5b7",
+      "t": "**Depende do seu agente.** O próprio Open Slide é gratuito. A versão de terminal usa seu acesso ao Claude Code ou Codex, então não há chave separada para configurar. Sem um agente você ainda pode editar uma apresentação à mão."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Documentação do Open Slide"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].q": {
+      "h": "e6e049b169f0",
+      "t": "O Open Slide pode fazer slides em retrato ou 4:3?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].a": {
+      "h": "4f34ecd29300",
+      "t": "**Não.** Todo slide é em tela larga, 1920 por 1080. Já houve pedidos por outros formatos de slide."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].sources[0]": {
+      "h": "365edbaca906",
+      "t": "Problema 404 do Open Slide"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].sources[1]": {
+      "h": "2ac7aabe8add",
+      "t": "Documentação do Open Slide"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].q": {
+      "h": "ae9ff9c86769",
+      "t": "Posso apresentar do Open Slide em uma videochamada?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].a": {
+      "h": "dd56012f3b28",
+      "t": "**Sim, mas ensaie a chamada.** Um apresentador relata que, se a aba compartilhada sai da tela cheia, o show acaba e sua janela do apresentador para de controlar os slides."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].sources[0]": {
+      "h": "e324884418ac",
+      "t": "Problema 661 do Open Slide"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].q": {
+      "h": "efd1b04e3c87",
+      "t": "O Open Slide é bom para slides com código ou matemática?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].a": {
+      "h": "48292b67273d",
+      "t": "**Depende. Código funciona, mas fórmulas são um ponto fraco.** Seu agente precisa colorir código à mão, e um professor que precisa de frações e somas de verdade as achou quase impossíveis."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].sources[0]": {
+      "h": "19f1dad96a16",
+      "t": "Problema 467 do Open Slide"
+    },
+    "alt:powerpoint:app:google-slides.intro": {
+      "h": "1f7165ef3110",
+      "t": "O Google Slides é o app de apresentações do Google no navegador, para editar junto com outras pessoas. Ainda não experimentamos o Google Slides."
+    },
+    "alt:powerpoint:app:google-slides.rev.intro": {
+      "h": "305439029729",
+      "t": "**O Slides é onde uma apresentação é construída junta em um navegador, depois salva como um arquivo do PowerPoint.**"
+    },
+    "alt:powerpoint:app:google-slides.rev.good[0]": {
+      "h": "bf5a4a11aecd",
+      "t": "**Seu arquivo do PowerPoint continua um arquivo do PowerPoint.** Envie-o ao Drive e edite-o no Slides: o Google diz que as alterações salvam automaticamente no arquivo em seu formato Office original, então um colega no PowerPoint ainda recebe um .pptx, não uma conversão."
+    },
+    "alt:powerpoint:app:google-slides.rev.good[1]": {
+      "h": "b78e6d7a4e52",
+      "t": "**Várias pessoas podem construí-la ao mesmo tempo, com comentários e um jeito de voltar.** Colaboradores podem editar, comentar e assumir tarefas atribuídas em tempo real, e o histórico de versões mostra quem mudou o quê, em cor, com restauração em um clique de uma versão anterior."
+    },
+    "alt:powerpoint:app:google-slides.rev.good[2]": {
+      "h": "613535338ae7",
+      "t": "**Ele apresenta com legendas ao vivo, e funciona offline depois de configurado.** Apresente do Slides com legendas da sua voz no Chrome, Edge ou Safari, dite notas do apresentador por voz, e ative o acesso offline antes para criar e editar sem conexão."
+    },
+    "alt:powerpoint:app:google-slides.rev.bad[0]": {
+      "h": "a026f40af78f",
+      "t": "**Gráficos e vídeos incorporados viram imagens.** O SmartArt vira um Desenho do Google, e macros não funcionam. Isso acontece quando você edita o arquivo do PowerPoint no Slides, não só se você o converte."
+    },
+    "alt:powerpoint:app:google-slides.rev.bad[1]": {
+      "h": "4a0c4442d09c",
+      "t": "**Extras de apresentação ficam atrás de planos pagos.** Gravar uma apresentação dentro do Slides, apresentar do Meet com controles do Slides em um lugar só, e o destaque do apresentador são recursos premium em alguns planos Workspace Business e Enterprise."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].q": {
+      "h": "64914bcac78f",
+      "t": "Posso continuar trabalhando em formato PowerPoint?"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].a": {
+      "h": "f28e4599e181",
+      "t": "**Sim, sem converter.** Clique duas vezes no .pptx no Drive, escolha Abrir com o Google Slides, e as edições salvam de volta no arquivo Office original. Editá-lo no Slides transforma gráficos e vídeos incorporados em imagens e SmartArt em um Desenho, e macros não funcionam lá. Converta-o para uma cópia do Slides só quando precisar de complementos ou Apps Script."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].sources[0]": {
+      "h": "ef463e862257",
+      "t": "Google sobre trabalhar com arquivos do Office"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].sources[1]": {
+      "h": "3f1ee7d6313e",
+      "t": "Google sobre mudar do PowerPoint para o Slides"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].q": {
+      "h": "e15961a4d08e",
+      "t": "O que acontece quando meu armazenamento do Google enche?"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].a": {
+      "h": "dd8b4f4c0149",
+      "t": "**Você não pode criar novas apresentações nem editar arquivos afetados até liberar espaço ou comprar mais armazenamento.** Os 15 GB gratuitos são compartilhados entre Gmail, Drive e Fotos."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].sources[0]": {
+      "h": "c67cbd48b40d",
+      "t": "Google sobre como seu armazenamento funciona"
+    },
+    "alt:powerpoint:out:google-slides.action": {
+      "h": "ab7554be4826",
+      "t": "Visite o Google Slides"
+    },
+    "alt:powerpoint:compat.heading": {
+      "h": "6e4dce29bee4",
+      "t": "Suas apresentações em PowerPoint vão abrir?"
+    },
+    "alt:powerpoint:compat.body": {
+      "h": "b19e0c6c4533",
+      "t": "**O DeckCraft abriu nossos arquivos do PowerPoint, mas 7 de 19 apresentações publicadas tiveram problemas de layout ou símbolos na edição web.** O Open Slide não pode importá-los. O Google diz que o Slides pode editá-los direto, mas não conferimos quão bem os layouts sobrevivem."
+    },
+    "alt:powerpoint:compat.evidence": {
+      "h": "bbb33b2f76dc",
+      "t": "Documentação do DeckCraft"
+    },
+    "alt:powerpoint:compat.table.takeaway": {
+      "h": "94bf35520031",
+      "t": "Guarde seus originais em PowerPoint até a cópia do DeckCraft ser aberta e conferida."
+    },
+    "alt:powerpoint:compat.table.caption": {
+      "h": "96c4760e2321",
+      "t": "A edição web do DeckCraft não pode usar as fontes do seu computador. Em uma comparação separada com sua ferramenta de linha de comando, as palavras coincidiram em 25 de 26 apresentações e as notas do apresentador coincidiram em todas as 26. Todas as 1,108 animações permaneceram, mas os arquivos guardaram algumas delas de forma diferente em cinco apresentações."
+    },
+    "alt:powerpoint:compat.table.col[0]": {
+      "h": "7dbd312626e6",
+      "t": "Arquivo do PowerPoint (.pptx)"
+    },
+    "alt:powerpoint:compat.table.col[1]": {
+      "h": "9413fbd35a7c",
+      "t": "Arquivo .ppt antigo"
+    },
+    "alt:powerpoint:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "alt:powerpoint:compat.table.row[0].c[0]": {
+      "h": "39256c69e213",
+      "t": "12 de 19 passaram"
+    },
+    "alt:powerpoint:compat.table.row[0].c[1]": {
+      "h": "47a13a5b9272",
+      "t": "Abre, com perdas"
+    },
+    "alt:powerpoint:compat.table.row[0].c[2]": {
+      "h": "c8e26b00adac",
+      "t": "Na edição web 0.20.0 do DeckCraft, 12 de 19 apresentações pareceram certas nos slides que conferimos. De volta ao PowerPoint, todas as 19 mantiveram nossa edição e 18 pareceram certas. Arquivos .ppt antigos perdem animações, som e vídeo no DeckCraft."
+    },
+    "alt:powerpoint:compat.table.row[1].c[0]": {
+      "h": "38f12553b332",
+      "t": "Nenhum jeito encontrado"
+    },
+    "alt:powerpoint:compat.table.row[1].c[1]": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "alt:powerpoint:compat.table.row[1].c[2]": {
+      "h": "5f62b32e42ed",
+      "t": "Comece essas palestras de novo, ou guarde-as no PowerPoint ou no DeckCraft."
+    },
+    "alt:powerpoint:compat.table.row[2].c[0]": {
+      "h": "5b6699606df3",
+      "t": "Abre e edita .pptx"
+    },
+    "alt:powerpoint:compat.table.row[2].c[1]": {
+      "h": "2eb93e0576bf",
+      "t": "Abre .ppt também"
+    },
+    "alt:powerpoint:compat.table.row[2].c[2]": {
+      "h": "2149037bc060",
+      "t": "As edições salvam de volta no arquivo Office original. Editar no Slides transforma gráficos e vídeos incorporados em imagens, SmartArt em um Desenho, e macros não funcionam."
+    },
+    "alt:powerpoint:cred[0].text": {
+      "h": "d2cff8144ba1",
+      "t": "Imagem do Open Slide: nossa versão Agent-Native."
+    },
+    "orig:powerpoint:plans": {
+      "h": "c9eac3d3ed07",
+      "t": "O Microsoft 365 Personal inclui o PowerPoint para desktop por $9.99 por mês ou $99.99 por ano. O PowerPoint na web é gratuito. Verificado em dezembro de 2026."
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "Comparar alternativas ao PowerPoint"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "Um slide de galáxia da NASA aberto no PowerPoint para Mac, com a faixa no topo e miniaturas à esquerda"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "Um slide de galáxia de uma palestra da NASA no PowerPoint para Mac, com a faixa no topo, miniaturas à esquerda e notas abaixo."
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "A capa da palestra da NASA no PowerPoint para Mac."
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "O título do slide da galáxia selecionado no PowerPoint para Mac, com sua fonte mostrada na faixa."
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "Todos os 31 slides da apresentação da NASA como uma grade no PowerPoint para Mac."
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "A aba Transições no PowerPoint para Mac com Fade escolhido para o slide da galáxia."
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "para um pacote completo e gratuito de escritório que abre arquivos do PowerPoint"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "para palestras refinadas em um Mac, iPhone ou iPad"
+    },
+    "cmp:powerpoint:gridIntro": {
+      "h": "190ed57c201f",
+      "t": "**Das duas alternativas que testamos, só o DeckCraft abre e salva arquivos do PowerPoint.** O Open Slide não tem importador de PowerPoint, então comece-o de uma apresentação em branco ou de slides que seu agente escreve como código. O Google Slides não está nesta tabela porque ainda não o comparamos recurso por recurso."
+    },
+    "cmp:powerpoint:takeaway": {
+      "h": "c2e88ef01c33",
+      "t": "**Fique com o PowerPoint** se você depende de vídeo. Se você só apresenta de vez em quando, experimente a versão gratuita para web antes de pagar.  **Escolha o DeckCraft** se você quer parar de pagar e manter suas apresentações existentes. Confira cada apresentação antes de apresentar, porque 7 de 19 não passaram certas em nosso teste. Ele serve para quem escreve seus próprios slides e apresenta do próprio computador.  **Escolha o Open Slide** se você começa a maioria das apresentações do zero, já usa um agente de codificação de IA e se importa mais com design que com arquivos do PowerPoint."
+    },
+    "cmp:powerpoint:method": {
+      "h": "a9bcd51a0d21",
+      "t": "O PowerPoint é a referência para seu próprio formato, então não o testamos separadamente. Ele conta como nota máxima no Geral.  Em 23 de dezembro de 2026, experimentamos macros, mudar uma fonte e imprimir materiais no PowerPoint para Mac 16.118. Em 24 de dezembro, adicionamos uma imagem e um gráfico lá. Não pudemos confirmar editar uma apresentação junta ao vivo. Isso conta como zero, e qualquer resposta deixa sua nota de Recursos igual.  Não encontramos jeito de importar arquivos do PowerPoint para o Open Slide, então demos zero em Compatibilidade e um D no Geral a ele.  Não pudemos verificar um ano completo de lançamentos datados do PowerPoint, então removemos sua nota de Desenvolvimento.  O Agent-Native instala a edição web do DeckCraft, versão 0.20.0. Testamos isso no Chrome com 19 arquivos publicados do PowerPoint: 12 passaram. Um arquivo passou só se ele pareceu certo no DeckCraft, o PowerPoint abriu a cópia salva do DeckCraft com nossa edição no lugar, e essa cópia pareceu certa no PowerPoint. Por etapa, 12 de 19 pareceram certos no DeckCraft, todos os 19 abriram no PowerPoint com a edição no lugar, e 18 das 19 cópias pareceram certas no PowerPoint. Toda apresentação que falhou, falhou na primeira etapa. As falhas mais comuns foram texto que quebrou para linhas extras e se sobrepôs a outra coisa, e símbolos que apareceram como caixas vazias. Uma fonte diferente sozinha não contava como falha. A edição web substituiu algumas fontes mesmo quando instaladas, como Arial, e seu botão Reescanear fontes instaladas não carregou nada em nosso teste. Não provamos que fontes causaram nenhuma falha. Dois modelos de IA avaliaram cada um imagens de cinco slides em cada apresentação, não todos os slides. Onde discordaram, um terceiro modelo decidiu. Duas das sete apresentações que falharam falharam só por causa de uma imagem decidida por 2 a 1. Planejávamos 20 apresentações, mas poucas demais passaram em nossas verificações de direitos de imagem e detalhes privados. Então isso é uma contagem, não uma nota. Quando juntamos os dois conjuntos, os resultados de 8 apresentações anteriores já eram conhecidos, e quatro delas tinham usado uma lista de edições mais antiga. Uma apresentação rodou em um segundo Mac.  Em uma verificação anterior e separada, salvamos 26 apresentações em PowerPoint com a ferramenta de linha de comando do DeckCraft 0.20.0 e comparamos seus conteúdos antes e depois. Ela não testou a edição web, então não conta para a nota. As apresentações vieram da NASA e de projetos públicos no GitHub, incluindo aulas, palestras em conferências e slides em chinês. As palavras coincidiram em 25, as notas em todas as 26, e todas as 1,108 animações ainda estavam lá, embora em cinco apresentações algumas tivessem mudado por dentro. Três apresentações salvas de novo da janela do DeckCraft coincidiram exatamente com os arquivos da ferramenta. Depois abrimos todas as 26 no PowerPoint para Mac e olhamos de perto alguns slides de uma apresentação. Em 24 também mudamos uma palavra, salvamos e abrimos a apresentação de novo. Isso funcionou em 23. Em uma apresentação em chinês, o PowerPoint removeu conteúdo que não conseguia ler. Esses totais deixam de fora quatro outras apresentações que também executamos, porque não podemos compartilhar esses arquivos. Não encontramos importador de PowerPoint no código-fonte 2.6.0 do Open Slide. Experimentamos um arquivo na versão Agent-Native usando o Chrome. Não avaliamos slides que um agente de IA escreve.  As fontes de feedback dos usuários de cada app estão listadas com seus relatos. Também citamos problemas no GitHub para ilustrar problemas, mas eles não contam para uma nota. Os preços foram verificados no site de cada fabricante."
+    },
+    "cmp:powerpoint:row:slide-layouts.note": {
+      "h": "da2b700a8d64",
+      "t": "O Open Slide tem temas em vez de layouts com espaços reservados. Seu agente constrói cada página."
+    },
+    "cmp:powerpoint:row:pictures-and-charts.note": {
+      "h": "99ab593385c3",
+      "t": "No PowerPoint para Mac, colocamos uma imagem e um gráfico em um slide, e o gráfico mudou quando mudamos seus números. O DeckCraft insere imagens e gráficos, mas editar os dados de um gráfico é só parcial. A versão de terminal do Open Slide insere imagens, e seus gráficos são escritos como código. Inserir imagens está desativado na versão Agent-Native."
+    },
+    "cmp:powerpoint:row:themes.note": {
+      "h": "a06bacd38ec1",
+      "t": "O Microsoft PowerPoint e o DeckCraft dão a uma apresentação inteira um visual só com um tema ou mestre que define cores, fontes e layouts. Na versão de terminal do Open Slide, nomeie um tema e o agente usa suas fontes e cores por toda a apresentação."
+    },
+    "cmp:powerpoint:row:editable-pptx-files.note": {
+      "h": "a984072a23f9",
+      "t": "O DeckCraft abre e salva PPTX. O Open Slide não pode abrir arquivos do PowerPoint, então uma apresentação existente fica no PowerPoint ou no DeckCraft."
+    },
+    "cmp:powerpoint:row:shapes.note": {
+      "h": "540db34251c9",
+      "t": "O Microsoft PowerPoint e o DeckCraft adicionam formas com texto, alinham-nas e mudam qual está na frente. O Open Slide alinha e empilha formas. Não confirmamos digitar dentro de uma."
+    },
+    "cmp:powerpoint:row:tables.note": {
+      "h": "617cb703d42c",
+      "t": "O Microsoft PowerPoint e o DeckCraft inserem uma tabela editável em um slide. Não confirmamos uma tabela editável no Open Slide."
+    },
+    "cmp:powerpoint:row:presenter-view.note": {
+      "h": "8a369a245873",
+      "t": "O DeckCraft abre a visualização do apresentador como uma janela separada. Arraste-o para a tela certa antes de começar."
+    },
+    "cmp:powerpoint:row:pdf-export.note": {
+      "h": "98d7f8595f2f",
+      "t": "O DeckCraft pode adicionar notas ou materiais. O Open Slide não pode exportar um PDF do Safari."
+    },
+    "cmp:powerpoint:row:slide-comments.note": {
+      "h": "25818b95f5ac",
+      "t": "O Open Slide fixa comentários a um elemento para seu agente poder agir sobre eles."
+    },
+    "cmp:powerpoint:row:hidden-slides.note": {
+      "h": "5df000cb946d",
+      "t": "O Open Slide não pode fazer isso sozinho. O mod Skip slides adiciona isso, mas só na versão Agent-Native do Open Slide."
+    },
+    "cmp:powerpoint:row:slide-transitions.note": {
+      "h": "e0c18ba317c2",
+      "t": "Alguns efeitos parecem diferentes no DeckCraft. Ensaiem os que importam."
+    },
+    "cmp:powerpoint:row:print-handouts.note": {
+      "h": "272f0dca8b9e",
+      "t": "O DeckCraft imprime por um PDF. Escolha materiais, depois escolha sua impressora no visualizador de PDF que abre. O Open Slide não pode fazer isso sozinho. O mod Print handouts adiciona uma página com espaço para notas, mas só na versão Agent-Native. No PowerPoint para Mac, Arquivo > Imprimir oferece materiais com 2, 3, 4, 6 ou 9 slides por página. Salvamos um material de três por página como um PDF, com linhas para notas ao lado de cada slide. Não imprimimos em papel nem experimentamos os outros layouts."
+    },
+    "cmp:powerpoint:row:live-editing.note": {
+      "h": "7b8bfc8be609",
+      "t": "Com o DeckCraft e o Open Slide, revezem-se com o arquivo."
+    },
+    "cmp:powerpoint:row:font-replacement.note": {
+      "h": "5aefe3809424",
+      "t": "O DeckCraft muda só a fonte que você nomeia, então repita para cada uma. O Open Slide faz isso no painel Design. No PowerPoint para Mac, Substituir Fontes mudou uma fonte para outra em toda a nossa apresentação de teste de seis slides em uma etapa. A apresentação não tinha notas, gráficos nem formas agrupadas."
+    },
+    "cmp:powerpoint:row:macro-decks.note": {
+      "h": "4d573eb29d24",
+      "t": "O DeckCraft não suporta arquivos PPTM. Se você tem uma cópia PPTX sem macros, use essa. No PowerPoint para Mac, uma macro que escrevemos nós mesmos rodou depois do aviso usual e ainda estava lá depois de salvar. Não experimentamos macros feitas no Windows."
+    },
+    "cmp:powerpoint:fb[0].love": {
+      "h": "31353397a24e",
+      "t": "As pessoas gostam do PowerPoint por **diagramas rápidos** e por alinhar coisas. Uma pessoa na academia o chama de \"a melhor ferramenta para preparar apresentações de pesquisa\"."
+    },
+    "cmp:powerpoint:fb[0].miss": {
+      "h": "ef1d8ebda256",
+      "t": "As pessoas reclamam de **controles complicados**, slides fracos do Copilot e uma versão web que fica aquém."
+    },
+    "cmp:powerpoint:fb[0].q[0].text": {
+      "h": "d1cb37fdbb23",
+      "t": "Sou fã do Powerpoint da Microsoft porque posso usá-lo para desenhar rapidamente qualquer tipo de diagrama de negócios ou técnico que eu queira."
+    },
+    "cmp:powerpoint:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:powerpoint:fb[0].q[1].text": {
+      "h": "e14e51497d3c",
+      "t": "Trabalho na academia há anos (em laboratórios de visão computacional) e posso dizer com confiança que o PowerPoint é a melhor ferramenta para preparar apresentações de pesquisa."
+    },
+    "cmp:powerpoint:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:powerpoint:fb[1].love": {
+      "h": "78335dcdc0c0",
+      "t": "Um fã gosta de **como o DeckCraft lida com arquivos do PowerPoint** em um laptop modesto."
+    },
+    "cmp:powerpoint:fb[1].miss": {
+      "h": "c171427715df",
+      "t": "As pessoas relatam **problemas na hora do show**, de transições picotadas a notas aparecendo em uma tela compartilhada. A maioria destes vem da lista pública de problemas do DeckCraft, onde as pessoas vão quando algo quebra."
+    },
+    "cmp:powerpoint:fb[1].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "Tenho que fazer apresentações em PowerPoint o tempo todo em um laptop fraco e posso dizer que o DeckCraft roda muito melhor que o LibreOffice"
+    },
+    "cmp:powerpoint:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:powerpoint:fb[1].q[1].text": {
+      "h": "a754251aa254",
+      "t": "Obrigado pelo DeckCraft e por tornar a CLI tão fácil de automatizar."
+    },
+    "cmp:powerpoint:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[1].q[2].text": {
+      "h": "81420e651c05",
+      "t": "Quando estou apresentando com o modo apresentador e compartilho só a tela dedicada aos meus slides, ele também mostra na tela compartilhada a janela de notas do apresentador"
+    },
+    "cmp:powerpoint:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[2].love": {
+      "h": "0d438eecf3d3",
+      "t": "Desenvolvedores elogiam a **exportação em PDF do Open Slide** e a ideia por trás dela. O elogio que citamos vem de sua lista pública de problemas."
+    },
+    "cmp:powerpoint:fb[2].miss": {
+      "h": "8c2f5d39ba59",
+      "t": "Duas pessoas relatam **animações perdidas no caminho para o PowerPoint**, e outra diz que tabelas são difíceis de editar lá. Esses relatos vêm da lista pública de problemas do Open Slide, onde as pessoas vão quando algo quebra."
+    },
+    "cmp:powerpoint:fb[2].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "Olá, obrigado por este ótimo framework de slides."
+    },
+    "cmp:powerpoint:fb[2].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[2].q[1].text": {
+      "h": "7bfdbb41628c",
+      "t": "o exportador de PDF do open-slide é realmente bom nisso"
+    },
+    "cmp:powerpoint:fb[2].q[1].source": {
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026, sobre fontes e sombras"
+    },
+    "cmp:powerpoint:fb[2].q[2].text": {
+      "h": "e21e7cbe98aa",
+      "t": "A exportação atual está fina visualmente, só torna as tabelas difíceis de editar depois da geração .pptx"
+    },
+    "cmp:powerpoint:fb[2].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:qa[0][0]": {
+      "h": "b5b48604891f",
+      "t": "Qual é a melhor alternativa gratuita ao PowerPoint?"
+    },
+    "cmp:powerpoint:qa[0][1]": {
+      "h": "e786d33acb89",
+      "t": "**Destes dois, o DeckCraft, se você tem arquivos do PowerPoint para abrir.** Experimente primeiro a versão gratuita própria da Microsoft se você só precisa de edição básica. LibreOffice Impress, Google Slides e Keynote também abrem arquivos do PowerPoint."
+    },
+    "cmp:powerpoint:qa[0][2]": {
+      "h": "4a5a757134ee",
+      "t": "Recursos do DeckCraft"
+    },
+    "cmp:powerpoint:qa[1][0]": {
+      "h": "a4e32205eee2",
+      "t": "Posso abrir um PPTX sem o PowerPoint?"
+    },
+    "cmp:powerpoint:qa[1][1]": {
+      "h": "e1d6b3a8ad14",
+      "t": "**Sim.** O DeckCraft abre arquivos PPTX em Mac, Windows e Linux. Ele tem uma versão para navegador também, mas essa falta de fontes, então use o app para desktop. Não encontramos jeito de abri-los no Open Slide."
+    },
+    "cmp:powerpoint:qa[1][2]": {
+      "h": "24f934d6f921",
+      "t": "Formatos que o DeckCraft abre"
+    },
+    "cmp:powerpoint:qa[2][0]": {
+      "h": "45948fbc5dfc",
+      "t": "Minhas animações e notas do apresentador vão sobreviver?"
+    },
+    "cmp:powerpoint:qa[2][1]": {
+      "h": "3a0b6233302d",
+      "t": "**No DeckCraft, notas e transições ficam no arquivo.** As animações também, mas o DeckCraft não toca cada efeito do jeito que o PowerPoint toca. Percorra o show uma vez."
+    },
+    "cmp:powerpoint:qa[2][2]": {
+      "h": "269d625ba0c9",
+      "t": "Como o DeckCraft toca animações"
+    },
+    "cmp:powerpoint:qa[3][0]": {
+      "h": "0fc565a2f45a",
+      "t": "O Open Slide pode fazer um arquivo do PowerPoint para minha equipe?"
+    },
+    "cmp:powerpoint:qa[3][1]": {
+      "h": "ac8ae2657817",
+      "t": "**Sim, editáveis**, segundo as notas de lançamento do Open Slide. As pessoas relatam que animações e tabelas nem sempre passam limpas."
+    },
+    "cmp:powerpoint:qa[3][2]": {
+      "h": "3cdca098e62c",
+      "t": "Notas de lançamento do Open Slide"
+    },
+    "cmp:powerpoint:qa[4][0]": {
+      "h": "e2e7d7ab0ac0",
+      "t": "Posso apresentar sem conexão com a internet?"
+    },
+    "cmp:powerpoint:qa[4][1]": {
+      "h": "9d02c67f6e5b",
+      "t": "**O app para desktop do DeckCraft roda no seu computador.** O Open Slide também roda localmente, embora seu agente de IA precise de conexão."
+    },
+    "cmp:powerpoint:qa[4][2]": {
+      "h": "cfc2a6905f2e",
+      "t": "Downloads do DeckCraft"
+    },
+    "cmp:powerpoint:qa[5][0]": {
+      "h": "4954df25a035",
+      "t": "Mudar vai me afastar do Copilot?"
+    },
+    "cmp:powerpoint:qa[5][1]": {
+      "h": "3c0f3b59d86c",
+      "t": "**O Copilot some nos dois, mas só o DeckCraft mantém a IA fora do caminho.** Ele não tem assistente integrado, e um agente externo só pode usá-lo se você conectar um. O Open Slide é construído ao redor do seu próprio agente de IA, então espere mais IA lá, não menos. Você ainda pode editar seus slides à mão."
+    },
+    "cmp:powerpoint:qa[5][2]": {
+      "h": "4a5a757134ee",
+      "t": "Recursos do DeckCraft"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Compatibility.s": {
+      "h": "a1927ee5b9f9",
+      "t": "Damos uma nota só quando pelo menos 20 arquivos têm um resultado claro. Aqui 19 tiveram."
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Não avaliada"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Performance.s": {
+      "h": "082c607f281d",
+      "t": "Não avaliamos PowerPoint e DeckCraft por velocidade. Em uma rodada de teste, dois dos três trabalhos foram rápidos demais para cronometrar com confiabilidade."
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Não avaliada"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:User feedback.s": {
+      "h": "aa7450865ffb",
+      "t": "Verificamos menos de 40 opiniões em primeira mão sobre criar apresentações no DeckCraft, então não avaliamos o feedback dos usuários."
+    },
+    "gr:alternatives/powerpoint:DeckCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Relatos insuficientes"
+    },
+    "gr:alternatives/powerpoint:Microsoft PowerPoint:Development.s": {
+      "h": "7ae944d694b0",
+      "t": "Não pudemos conferir um ano completo de lançamentos datados do PowerPoint."
+    },
+    "gr:alternatives/powerpoint:Microsoft PowerPoint:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sem registro público"
+    },
+    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
+      "h": "082c607f281d",
+      "t": "Não avaliamos PowerPoint e DeckCraft por velocidade. Em uma rodada de teste, dois dos três trabalhos foram rápidos demais para cronometrar com confiabilidade."
+    },
+    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Não avaliada"
+    },
+    "gr:alternatives/powerpoint:Open Slide:Performance.s": {
+      "h": "d014c7cf6e37",
+      "t": "Não cronometramos o Open Slide aqui, porque ele não pode abrir arquivos do PowerPoint."
+    },
+    "gr:alternatives/powerpoint:Open Slide:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Ainda não testável"
+    },
+    "gr:alternatives/powerpoint:Open Slide:User feedback.s": {
+      "h": "b740887808c6",
+      "t": "Verificamos menos de 40 opiniões em primeira mão sobre o editor de apresentações Open Slide, então não avaliamos o feedback dos usuários."
+    },
+    "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Relatos insuficientes"
+    }
+  }
+}

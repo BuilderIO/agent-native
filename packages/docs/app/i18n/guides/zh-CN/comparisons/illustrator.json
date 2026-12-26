@@ -1,0 +1,668 @@
+{
+  "units": {
+    "alt:illustrator:lead": {
+      "h": "68d4d8704baa",
+      "t": "VectorCraft 和 SVG-Edit 都能修简单的 logo。但当客户发来 Illustrator 文件，或印厂向你要这种文件时，会怎样？**VectorCraft** 有日常绘图工具，它的开发方说它能打开 .ai 文件。**SVG-Edit** 是修改现有 SVG 的小编辑器。**Inkscape** 是围绕 SVG 构建的免费矢量编辑器。"
+    },
+    "alt:illustrator:overview": {
+      "h": "a314490f60d2",
+      "t": "Illustrator 和 VectorCraft 网页版布局相同，都能隐藏或锁定单个图层。**SVG-Edit 在浏览器中打开。它需要 Illustrator 图稿的 SVG 副本。**"
+    },
+    "alt:illustrator:orig.intro": {
+      "h": "fdab4e27d09b",
+      "t": "专业 logo、包装和印刷的标准，原生支持 .ai 文件。"
+    },
+    "alt:illustrator:orig.rev.good[0]": {
+      "h": "aeba796d5175",
+      "t": "**熟悉的工具很难放弃。** 有人说快捷键已经刻进脑子里，而且真的享受使用它。"
+    },
+    "alt:illustrator:orig.rev.good[1]": {
+      "h": "40b6739c6c35",
+      "t": "**可以交出源文件。** 如果印厂或代理商要 .ai 文件，Illustrator 能直接保存一个。"
+    },
+    "alt:illustrator:orig.rev.good[2]": {
+      "h": "2ce4007dc909",
+      "t": "**它能和 Adobe 的其他软件好好相处。** 在这里画一个形状，在 After Effects 里让它动起来，或者放进 InDesign 页面。如果你用其中两三个应用，那很难割舍。"
+    },
+    "alt:illustrator:orig.rev.bad[0]": {
+      "h": "f43e5796233b",
+      "t": "**一年用两次容易忘。** 如果一年打开两次，请预期要重新查怎么用。界面可能也跟上次不一样了。"
+    },
+    "alt:illustrator:orig.rev.bad[1]": {
+      "h": "ee551f661079",
+      "t": "**没有买断版。** 只要你想在里面编辑，就要一直付费。一位偶尔用户和整天用的人付一样的钱。"
+    },
+    "alt:illustrator:orig.rev.q[0].text": {
+      "h": "a013d7aef21c",
+      "t": "快捷键、工作流都刻进我的脑子里了。我真的很享受用它。"
+    },
+    "alt:illustrator:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:illustrator:orig.rev.q[1].text": {
+      "h": "69f4a7d8d48f",
+      "t": "作为偶尔用户，我以前能挺熟练地用他们的工具，现在却觉得几乎没法用了。"
+    },
+    "alt:illustrator:orig.rev.q[1].source": {
+      "h": "881964397738",
+      "t": "Hacker News, 2025, 关于 Photoshop 和 Illustrator"
+    },
+    "alt:illustrator:orig.rev.link": {
+      "h": "dfc30414b27b",
+      "t": "访问 Adobe Illustrator"
+    },
+    "alt:illustrator:orig.rev.qa[0].q": {
+      "h": "c972e7894502",
+      "t": "Illustrator 有免费版吗？"
+    },
+    "alt:illustrator:orig.rev.qa[0].a": {
+      "h": "787b8c3a4183",
+      "t": "没有。完整应用有七天免费试用。开始前把结束日期记在日历上。"
+    },
+    "alt:illustrator:orig.rev.qa[0].sources[0]": {
+      "h": "37ed0ebc314a",
+      "t": "Illustrator 套餐"
+    },
+    "alt:illustrator:orig.rev.qa[1].q": {
+      "h": "6b537502de48",
+      "t": "提前取消 Illustrator 要花钱吗？"
+    },
+    "alt:illustrator:orig.rev.qa[1].a": {
+      "h": "7eb8bb788b66",
+      "t": "取决于你选的套餐。按月付的年付套餐在前 14 天后取消有费用：剩下的半年的一半。取消前先确认你在哪种套餐。"
+    },
+    "alt:illustrator:orig.rev.qa[1].sources[0]": {
+      "h": "a200603147ef",
+      "t": "Adobe 关于取消"
+    },
+    "alt:illustrator:orig.rev.qa[2].q": {
+      "h": "014aa47ad5b0",
+      "t": ".ai 文件能在其他应用打开吗？"
+    },
+    "alt:illustrator:orig.rev.qa[2].a": {
+      "h": "07c76ed4c59d",
+      "t": "取决于保存方式。Adobe 建议在 .ai 文件里保留一份 PDF 副本，哪怕这样，其他应用也可能无法编辑全部内容。如果你要离开 Illustrator，请先保存作品的 SVG 和 PDF 副本。"
+    },
+    "alt:illustrator:orig.rev.qa[2].sources[0]": {
+      "h": "f10a709eb55c",
+      "t": "Adobe 关于 .ai 文件"
+    },
+    "alt:illustrator:app:vectorcraft.intro": {
+      "h": "83ae02a3c1d2",
+      "t": "免费绘图应用，支持 Mac、Windows、Linux 和浏览器，把 Illustrator 的工具放在你预期的位置。"
+    },
+    "alt:illustrator:app:vectorcraft.slides[0].alt": {
+      "h": "5a6d68dae916",
+      "t": "VectorCraft 0.25.3，几何山日 logo 被选中，Pathfinder 面板在画板旁打开"
+    },
+    "alt:illustrator:app:vectorcraft.rev.intro": {
+      "h": "ae2e6596be73",
+      "t": "**你的习惯能跟着你走**，连许多快捷键也一样。VectorCraft 才几个月大，所以边用边保存。"
+    },
+    "alt:illustrator:app:vectorcraft.rev.good[0]": {
+      "h": "b8ad00789128",
+      "t": "**VectorCraft 的开发方列出了 .ai 支持。** 你可以先试着打开源文件，再向对方要 SVG 副本。"
+    },
+    "alt:illustrator:app:vectorcraft.rev.good[1]": {
+      "h": "07882ae2f264",
+      "t": "**它有你最先会想念的工具。** 它的开发方列出了 Pathfinder、渐变网格、图像描摹和同一文件里的多个画板。浏览器版意味着你不用装任何东西就能先看看。"
+    },
+    "alt:illustrator:app:vectorcraft.rev.bad[0]": {
+      "h": "e3d2bc36c8b9",
+      "t": "**回到 Illustrator 是弱项。** VectorCraft 能保存 .ai，但它的开发方还不把它称作可靠。"
+    },
+    "alt:illustrator:app:vectorcraft.rev.bad[1]": {
+      "h": "a926726d51b2",
+      "t": "**它还没完成，开发方自己也说了。** 他们称它为 alpha，大约 70% 可以投入实际工作。人们已经在公开缺陷列表里报告了崩溃。"
+    },
+    "alt:illustrator:app:vectorcraft.rev.bad[2]": {
+      "h": "a90801734f2e",
+      "t": "**数位板时好时坏。** 它的公开缺陷列表里有画笔不点击、或不改变线条宽度的报告。"
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[0].text": {
+      "h": "bae440e98ad3",
+      "t": "我找了十多年 Illustrator 的替代品。肌肉记忆和具体工作流最终胜出。VectorCraft 非常接近。"
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[1].text": {
+      "h": "50597c75d37c",
+      "t": "自从试过 VectorCraft，我几乎不可能再想用 Inkscape 了。"
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:illustrator:app:vectorcraft.rev.clip.alt": {
+      "h": "c386c1c13f68",
+      "t": "VectorCraft 中一幅扁平彩色的帆船海报，帆船在一轮淡太阳前。指针把绿帆的一个点往右拖，帆在太阳上鼓起来，然后回到最初的形状。"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[0].q": {
+      "h": "8d686fa34120",
+      "t": "VectorCraft 能把我的 logo 图片变成干净的图稿吗？"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[0].a": {
+      "h": "33454d33873b",
+      "t": "对一张清晰简单的图，试试开发方建议的 1,500 像素宽以内的 Image Trace。下面蝴蝶示例展示了更大的照片可能是什么样。"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[0].sources[0]": {
+      "h": "a75465d96e22",
+      "t": "VectorCraft 与 Illustrator 对比"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[1].q": {
+      "h": "f30f35612756",
+      "t": "VectorCraft 能打开 Affinity 文件吗？"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[1].a": {
+      "h": "c567ae850d10",
+      "t": "能，这是它开发方的说法。它读取带图层和文字的 Affinity Designer 和 Publisher 文件。它不能保存这种文件，所以这是单程。"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[1].sources[0]": {
+      "h": "acf18fdda454",
+      "t": "VectorCraft 当前状态"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[2].q": {
+      "h": "1455dc92b0ab",
+      "t": "不安装能用 VectorCraft 吗？"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[2].a": {
+      "h": "dd0c92d3a5b6",
+      "t": "可以。它有浏览器版。日常使用有 Mac、Windows 和 Linux 应用。"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[2].sources[0]": {
+      "h": "602cf0448d19",
+      "t": "VectorCraft 项目页"
+    },
+    "alt:illustrator:app:svgedit.intro": {
+      "h": "da329e95f288",
+      "t": "小巧免费的绘图编辑器，在浏览器打开，只做一件事：改 SVG 文件。"
+    },
+    "alt:illustrator:app:svgedit.slides[0].alt": {
+      "h": "52351815a487",
+      "t": "SVG-Edit 中日落时的帆船海报"
+    },
+    "alt:illustrator:app:svgedit.slides[0].credit.text": {
+      "h": "2dc2b566aed3",
+      "t": "我们的 Tidal 海报在 SVG-Edit 中。截图和插图由 Agent-Native 提供。"
+    },
+    "alt:illustrator:app:svgedit.slides[1].alt": {
+      "h": "c3e1dce803c7",
+      "t": "SVG-Edit 7.5.0 中选中露营图标的绿色前帐篷，底部是调色板"
+    },
+    "alt:illustrator:app:svgedit.slides[1].caption": {
+      "h": "7d40c7a7a20e",
+      "t": "在 SVG-Edit 7.5.0 底部调色板给图形换色。"
+    },
+    "alt:illustrator:app:svgedit.slides[1].credit.text": {
+      "h": "9e0cd5999ee6",
+      "t": "图标：美国国家公园管理局，公共领域"
+    },
+    "alt:illustrator:app:svgedit.slides[2].alt": {
+      "h": "15e8e93dc7b7",
+      "t": "SVG-Edit 7.5.0 中虚构的营地图。大绿帐篷被选中，往右朝湖边移动，然后回到原位。"
+    },
+    "alt:illustrator:app:svgedit.slides[2].clip.alt": {
+      "h": "15e8e93dc7b7",
+      "t": "SVG-Edit 7.5.0 中虚构的营地图。大绿帐篷被选中，往右朝湖边移动，然后回到原位。"
+    },
+    "alt:illustrator:app:svgedit.rev.good[0]": {
+      "h": "82d42c01508d",
+      "t": "**两分钟就能搞定。** 不用装东西，也不用账户。打开文件，改个颜色，保存，关掉标签页。"
+    },
+    "alt:illustrator:app:svgedit.rev.good[1]": {
+      "h": "146988ef459e",
+      "t": "**可以手打确切的值。** 打开图背后的代码，手动改宽度或颜色。当网站需要某个精确色值时很方便。"
+    },
+    "alt:illustrator:app:svgedit.rev.good[2]": {
+      "h": "e46c3be205c5",
+      "t": "**Illustrator 能打开 SVG 文件。** 两个应用都支持这个格式，所以简单修改可以带回 Illustrator。"
+    },
+    "alt:illustrator:app:svgedit.rev.good[3]": {
+      "h": "e537144313fe",
+      "t": "**免费的 Select matching paint 模组增加一个菜单命令**，它会选中填充色或描边色相同、且可见未锁定的图形。"
+    },
+    "alt:illustrator:app:svgedit.rev.bad[0]": {
+      "h": "b80dbdd7f989",
+      "t": "**打不开 .ai 文件。** 得有人先把图存为 SVG，所以它单独救不了旧的 Illustrator 成果。"
+    },
+    "alt:illustrator:app:svgedit.rev.bad[1]": {
+      "h": "f97b6b6dd420",
+      "t": "**可能没人维护太久。** 现任维护者计划停手，正在找人接手。它还能用，但别指望太多新东西。"
+    },
+    "alt:illustrator:app:svgedit.rev.q[0].text": {
+      "h": "0c17bd058aec",
+      "t": "它是个老项目了，但我需要画点 SVG（不常需要）时用它还挺好。"
+    },
+    "alt:illustrator:app:svgedit.rev.q[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News, 2015"
+    },
+    "alt:illustrator:app:svgedit.rev.q[1].text": {
+      "h": "d2928634b18a",
+      "t": "非常好用的在线矢量绘图工具。"
+    },
+    "alt:illustrator:app:svgedit.rev.q[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News, 2013"
+    },
+    "alt:illustrator:app:svgedit.rev.q[2].text": {
+      "h": "ac0d3bbab7cd",
+      "t": "缺少减去、相加、求交等图形运算的重要功能"
+    },
+    "alt:illustrator:app:svgedit.rev.q[2].source": {
+      "h": "040561a087db",
+      "t": "Hacker News, 2010"
+    },
+    "alt:illustrator:app:svgedit.rev.q[3].text": {
+      "h": "951c972dbe0e",
+      "t": "SVG Edit 的界面不太友好。"
+    },
+    "alt:illustrator:app:svgedit.rev.q[3].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum, 2023"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[0].q": {
+      "h": "195ca3bcbac2",
+      "t": "我的文字在 SVG-Edit 里会一样吗？"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[0].a": {
+      "h": "a417c1b4efa4",
+      "t": "取决于字体。如果字体不存在，你会看到替代字体。对于 logo，请在 Illustrator 里先把字母转成轮廓再存 SVG。这样你不能再改字，请保留一份带活文字的副本。"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[0].sources[0]": {
+      "h": "426874587a52",
+      "t": "Adobe 关于文字转轮廓"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[1].q": {
+      "h": "3bcec35cdaac",
+      "t": "SVG-Edit 能做给印厂的 PDF 吗？"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[1].a": {
+      "h": "230cf85a1c74",
+      "t": "SVG-Edit 在 PDF 里放的是你图稿的扁平图片，所以放大时边缘可能变软。请问印厂可不可以，或者在 VectorCraft 或 Illustrator 里做 PDF。"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[1].sources[0]": {
+      "h": "b4b8fa8908db",
+      "t": "SVG-Edit 的 PDF 代码"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].q": {
+      "h": "0462d0266b79",
+      "t": "SVG-Edit 够好用来设计 logo 吗？"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].a": {
+      "h": "1cdb9260e916",
+      "t": "不够，不能从零开始。你无法从一个形状里抠掉另一个，而大多数 logo 早晚需要这一步。它更适合修已有的 logo。VectorCraft 也免费，而且有这些工具。"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].sources[0]": {
+      "h": "fe58869ef74f",
+      "t": "SVG-Edit 工具列表"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].sources[1]": {
+      "h": "602cf0448d19",
+      "t": "VectorCraft 项目页"
+    },
+    "alt:illustrator:app:inkscape.intro": {
+      "h": "4111840b6dd9",
+      "t": "Inkscape 是面向 Windows、Mac 和 Linux 的免费矢量绘图程序，以 SVG 为原生格式。我们在 Linux 上试了 Inkscape 1.4.3。没有试 Mac 或 Windows 版。"
+    },
+    "alt:illustrator:app:inkscape.rev.intro": {
+      "h": "8f859b19508b",
+      "t": "**Inkscape 是老牌免费选择，能把 logo、图标和结构图画成矢量。**"
+    },
+    "alt:illustrator:app:inkscape.rev.good[0]": {
+      "h": "85069a0dba3a",
+      "t": "**图形可以合并和切割。** 在我们的测试中，合并和差集各得到一条可编辑路径，拖动曲线点会同时重塑曲线两边。"
+    },
+    "alt:illustrator:app:inkscape.rev.good[1]": {
+      "h": "bc34ec212c61",
+      "t": "**多页放在一个文件里。** Inkscape 把它们叫作页面，两张测试页在保存和重新打开后都还在，一页单独导出过。"
+    },
+    "alt:illustrator:app:inkscape.rev.good[2]": {
+      "h": "97ebf7a9d48c",
+      "t": "**图片可以描摹成图形。** 在我们的测试中，描摹一张扁平图片得到了可逐个换色的独立图形。"
+    },
+    "alt:illustrator:app:inkscape.rev.bad[0]": {
+      "h": "27e4117c8eb2",
+      "t": "**不能保存 .ai 文件。** 它的打开窗口列出 Adobe Illustrator 文件，但我们没有真实的 .ai 文件来试，所以请保留原件，交换 SVG 或 PDF。"
+    },
+    "alt:illustrator:app:inkscape.rev.bad[1]": {
+      "h": "70e2827178e3",
+      "t": "**没有带评论的分享链接。** 菜单里没找到分享或评论命令，所以请发 PDF 供审阅。"
+    },
+    "alt:illustrator:app:inkscape.rev.bad[2]": {
+      "h": "e55d2f254420",
+      "t": "**共享文字样式需要一些 CSS。** 我们给两个标题用了同一个 CSS 类，一次改了两者的大小。文字面板里没找到命名的样式。"
+    },
+    "alt:illustrator:app:inkscape.rev.qa[0].q": {
+      "h": "f558f41c468c",
+      "t": "从 Inkscape 交出去该交什么？"
+    },
+    "alt:illustrator:app:inkscape.rev.qa[0].a": {
+      "h": "6b87eb18d7a2",
+      "t": "**SVG，或对方需要时的 PDF。** SVG 是 Inkscape 的原生格式，图形和文字在那里保持可编辑。在我们的测试中，PDF 保留了活图形和文字，而不是压平为图片。把你的 .ai 原件放在任何搬运副本旁边。"
+    },
+    "alt:illustrator:app:inkscape.rev.qa[0].sources[0]": {
+      "h": "73066bcd8cc1",
+      "t": "Inkscape 项目 README"
+    },
+    "alt:illustrator:out:inkscape.action": {
+      "h": "6e22f31061fa",
+      "t": "访问 Inkscape"
+    },
+    "alt:illustrator:compat.heading": {
+      "h": "eb4b7e5f3112",
+      "t": "你的 Illustrator 文件能打开吗？"
+    },
+    "alt:illustrator:compat.body": {
+      "h": "9bf8b9eeca10",
+      "t": "**保留原始 .ai 文件。** 一旦效果变成普通图形，你就不能再把它当效果调整。在 VectorCraft 里，留意文字后面的粉色框和地图纯色区域上的细线。SVG 失败大多源于此。\n\n**对 SVG-Edit，导出 SVG 前把 logo 文字转成轮廓。** 保留一份可编辑文字的副本。"
+    },
+    "alt:illustrator:compat.evidence": {
+      "h": "5475403f046b",
+      "t": "VectorCraft 能读能写什么"
+    },
+    "alt:illustrator:compat.table.takeaway": {
+      "h": "d91285c466ec",
+      "t": "把 .ai 原件放在任何搬运副本旁边。"
+    },
+    "alt:illustrator:compat.table.caption": {
+      "h": "7d9230c827c4",
+      "t": "VectorCraft 和 SVG-Edit 的计数覆盖从 Illustrator 导出为 SVG 的 20 张已发表图稿。每张图必须在编辑器里、以及带着我们的改动回到 Illustrator 后看起来都对。VectorCraft 的 .ai 支持来自其文档。"
+    },
+    "alt:illustrator:compat.table.col[0]": {
+      "h": "79fed054655b",
+      "t": ".ai 文件导入"
+    },
+    "alt:illustrator:compat.table.col[1]": {
+      "h": "4a50e94894fc",
+      "t": "可编辑 .ai 导回"
+    },
+    "alt:illustrator:compat.table.col[2]": {
+      "h": "8e927173100f",
+      "t": "SVG 来回"
+    },
+    "alt:illustrator:compat.table.col[3]": {
+      "h": "7ef84dcd839c",
+      "t": "预期效果"
+    },
+    "alt:illustrator:compat.table.row[0].c[0]": {
+      "h": "1012d7975926",
+      "t": "能打开 .ai（开发方所称）"
+    },
+    "alt:illustrator:compat.table.row[0].c[1]": {
+      "h": "39d7f5288278",
+      "t": "能存 .ai，但不可靠"
+    },
+    "alt:illustrator:compat.table.row[0].c[2]": {
+      "h": "92c043558798",
+      "t": "20 张图通过 11 张"
+    },
+    "alt:illustrator:compat.table.row[0].c[3]": {
+      "h": "8b77bf8f8245",
+      "t": "一些笔刷和效果会变成普通图形。八张 SVG 失败，一张结果不清楚。"
+    },
+    "alt:illustrator:compat.table.row[1].c[0]": {
+      "h": "3340a18108ef",
+      "t": "打不开 .ai"
+    },
+    "alt:illustrator:compat.table.row[1].c[1]": {
+      "h": "be5d66fb428e",
+      "t": "没有 .ai 导出"
+    },
+    "alt:illustrator:compat.table.row[1].c[2]": {
+      "h": "19e708fd5551",
+      "t": "20 张图通过 13 张"
+    },
+    "alt:illustrator:compat.table.row[1].c[3]": {
+      "h": "c7193973525c",
+      "t": "需要先有 SVG 副本。它的 PDF 里是扁平图片，放大时边缘可能变软。"
+    },
+    "alt:illustrator:compat.table.row[2].c[0]": {
+      "h": "727e4cbab10c",
+      "t": "列为可打开，未测试"
+    },
+    "alt:illustrator:compat.table.row[2].c[1]": {
+      "h": "54c1de4b0947",
+      "t": "Save As 列表里没有 .ai"
+    },
+    "alt:illustrator:compat.table.row[2].c[2]": {
+      "h": "e3e4df42cd13",
+      "t": "SVG 重新打开已编辑；回到 Illustrator 未测试"
+    },
+    "alt:illustrator:compat.table.row[2].c[3]": {
+      "h": "05bfb0629685",
+      "t": "把 .ai 原件放在任何搬运副本旁边。交换 SVG 或 PDF。"
+    },
+    "alt:illustrator:cred[0].text": {
+      "h": "a16e6463cfb4",
+      "t": "VectorCraft Pathfinder 图片：VectorCraft 0.25.3，我们自己的 logo 打开着 Pathfinder。"
+    },
+    "alt:illustrator:cred[1].text": {
+      "h": "7b99c4470764",
+      "t": "SVG-Edit 图片：在 SVG-Edit 7.5.0 底部调色板给图形换色。"
+    },
+    "orig:illustrator:plans": {
+      "h": "b7e6fa8904a8",
+      "t": "Illustrator 在美国年付套餐每月 $22.99，含 7 天免费试用。核查于 2026 年 12 月。"
+    },
+    "orig:illustrator:guideLink": {
+      "h": "7a6114a516fd",
+      "t": "对比全部免费 Illustrator 替代品"
+    },
+    "orig:illustrator:perf.summary": {
+      "h": "611cc2a25e85",
+      "t": "我们的 35 MB 地图在 Illustrator 和 VectorCraft 中约 3.5 秒打开，在 SVG-Edit 中 4.6 秒。三者存为 SVG 都不到 2.5 秒，VectorCraft 最快 1.7 秒。这是一张异常详细的地图。简单的 logo 感觉可能不同。我们用的是 VectorCraft 和 SVG-Edit 的网页版。"
+    },
+    "orig:illustrator:perf.scope": {
+      "h": "e54cb4173b8e",
+      "t": "一张地图三项工作的中位时间，每项五轮 · 2026 年 12 月 24 日和 25 日"
+    },
+    "orig:illustrator:perf.method": {
+      "h": "199d2fedc476",
+      "t": "2026 年 12 月 24 日，我们在搭载 M4 芯片、10 核、16 GB 的 Mac mini 上计时了 VectorCraft 0.25.3（网页版）和 SVG-Edit 7.5.0，运行 macOS 26.6.2 和 Chrome 159。两者都在同一台 Mac 上的小服务器以 Chrome 运行，轮流进行。12 月 25 日，我们在另一台同型号、同 macOS 的 Mac mini 上给 Adobe Illustrator 31.0.1 计时。每个应用每项工作做五次，取中间时间。我们在一张 35 MB 的地图上计时三项单独工作，每次用新的副本：打开它、把一个岛改黑、把地图存为 SVG。我们始终点击可见的命令，不计启动应用的时间。地图是生成的岛屿图片，8,100 × 5,400，含 19,529 块不规则斑块，每块 112 个点，四个方角标记。这张地图的细节远超普通 logo 或图标。打开时间从第一次点菜单开始，经过把地图适配窗口、选中一块斑块并清除选中。我们打开测试地图，然后打开另一张地图。只有测试地图的最后一次打开计入。颜色时间从拖出选中岛屿框开始，经过改变填充、取消选中、选中一块已改斑块并清除。保存时间从第一次点保存菜单开始，经过选项到文件的最后一次变化。我们等两秒确认文件完成，以及重新打开检查编辑，这些不计入时间。保存的副本保留原色。我们还把地图上一个岛分组了。三者都不到一秒，所以不计入。SVG-Edit 打开时包含两次点击把图适配窗口。VectorCraft 是自己做的。我们给任何在最快者十分之一秒之内的应用满分，只计算超出那十分之一秒的额外等待。"
+    },
+    "orig:illustrator:perf.limits": {
+      "h": "dfef344e1bd0",
+      "t": "三者去掉同一轮时，SVG-Edit 得 73.4 到 81.1。只去掉 VectorCraft 第 1、3 或 4 轮中单独一轮时，SVG-Edit 得 73.2 到 73.6，即 C。去掉任何一轮都不会改变 Illustrator 的 B（77.0 到 85.4）。因 Illustrator 在另一台 Mac 上运行加减 5% 时，Illustrator 得 81.0 到 87.0，VectorCraft 得 99.1 到 100，SVG-Edit 得 79.2 到 81.1。字母不变。三者都在结果可见后步骤之间继续使用处理器。我们在结果出现时停表。完整一轮中，那些后台工作在 Illustrator 用约 28 到 30 秒处理器时间，VectorCraft 用 23 到 25 秒，SVG-Edit 用 10 到 11 秒。每项工作我们给十分之一秒余量。如果改为每次点击给，三个都得 A。VectorCraft 两轮打开地图约 2.1 秒，另三轮 3.5 秒。我们不知道为什么。不算我们自己检查花的时间时，Illustrator 得 85.5，VectorCraft 得 99.6，SVG-Edit 得 80.5，字母不变。一位独立读者不看时间检查了图片。按读者的图片而非我们时钟的停止点，字母不变（Illustrator 82.0 到 84.1，SVG-Edit 78.7 到 84.0，VectorCraft 100）。我们再次检查了打开步骤中 macOS 的打开窗口，因为我们的时钟只盯着那里的按钮行。一位独立读者发现那次变化属于这项工作。Illustrator 的一些步骤中最后一张图仍相差 255 级亮度中的一两级，在我们时钟的限制之内。如果每一步最后一张图未被证明稳定的话，在三个应用里都多花 57 毫秒，Illustrator 和 SVG-Edit 都保持 B。如果只在某些应用多花，Illustrator 得 78.4 到 93.4，SVG-Edit 得 77.1 到 90.7，所以任何一个都可能到 A，但都不会低于 B。"
+    },
+    "orig:illustrator:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "我们如何计时，以及全部运行结果"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.heading": {
+      "h": "b648c9305a01",
+      "t": "描摹照片后能编辑单一颜色吗？"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
+      "h": "6ed41a43bf00",
+      "t": "**展开描摹后，单个斑块就可编辑了。** 我们在 VectorCraft 改了蝴蝶翅膀上的一块斑块。16 色描摹把橙色变成棕色，细部带斑点。我们的照片宽 2,000 像素，超过了应用建议的 1,500。"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
+      "h": "d12dbbf84d84",
+      "t": "VectorCraft 0.25.3 显示描摹出的蝴蝶，上翅有一块棕色斑块"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.credit[0]": {
+      "h": "46adc3f51d22",
+      "t": "Chlosyne lacinia"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.credit[1]": {
+      "h": "fced26045820",
+      "t": "，作者 Wilfredo Rodríguez (Wilfredor)，"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.credit[3]": {
+      "h": "8262b9449c87",
+      "t": "。我们在 VectorCraft 中描摹了这张照片。"
+    },
+    "cmp:illustrator:gridIntro": {
+      "h": "4b276345b572",
+      "t": "VectorCraft 覆盖 logo、图标、海报和地图，带渐变网格、图像描摹和同一文件多个画板。它没有给客户审阅的链接，也不能从文字描述绘图。SVG-Edit 覆盖图形、曲线、文字、图层和渐变。它无法从一个形状里抠出另一个、描摹图片，或处理多个画板。Inkscape 不在这张表里，因为我们还没逐项比较它。"
+    },
+    "cmp:illustrator:takeaway": {
+      "h": "bfb69b201f6b",
+      "t": "**如果你自己做 logo、图标、海报或地图，交付 PDF 或 SVG，请换到 VectorCraft。** 它的开发方说它能打开许多旧 .ai 文件。如果客户期待拿回可编辑的 .ai 文件，或你整天用数位板画图，请留在 Illustrator。\n\n**偶尔修一下用 SVG-Edit：换个颜色、一条曲线、图标里一个词。** 它的维护者正在交棒寻找接手者，所以别靠它做生意。"
+    },
+    "cmp:illustrator:method": {
+      "h": "2f44997f90f9",
+      "t": "Illustrator 是它自身格式的参照，所以我们没有单独测试它。在总体中它算满分。\n\n我们用 Illustrator 打开每张已发表图稿，导出为 SVG 给其他应用。20 张里有 14 张本来就是 SVG。20 张导出图中有 7 张在重新于 Illustrator 打开时已经看起来不一样了。我们不计 Illustrator 自家版本的 SVG 也会显示的差异。那决定了每个应用中的两张图。没有那条规则，SVG-Edit 仍保持 C，VectorCraft 会有 9/20 通过而不是 11。两个不同的 AI 模型比较了图片。它们不同意时，另一位读者用与前两者之一相同的模型决定。在 SVG-Edit 中，20 张里有 15 张看起来对，其中 14 张保留了我们的编辑，13 张回到 Illustrator 后也看起来对。在 VectorCraft 中，12 张看起来对，12 张都保留了编辑，11 张回到 Illustrator 后也看起来对。第十二张我们无法确定，它在 VectorCraft 里看起来对，但回到 Illustrator 的副本上读者意见分裂，所以 VectorCraft 有 19 个明确结果，没有字母评级。两个应用在不同 Mac 的桌面浏览器运行，所以装的字体不同；Illustrator 在一台 Mac 上重新打开保存的副本。一张图只有在应用里看起来对、在 Illustrator 里重新打开无修复提示、编辑在位、且在那里看起来仍对，才算通过。一张图被排除，因为它也是集中另一张图的一部分，总数剩 20。\n\n关于 VectorCraft 的 .ai 支持，说法来自其开发方文档。"
+    },
+    "cmp:illustrator:row:open-ai-files.note": {
+      "h": "94a4f929447c",
+      "t": "VectorCraft 的开发方说它能打开许多 .ai 文件。带效果、多填充或某些笔刷的对象进来时会变成普通图形。SVG-Edit 需要 SVG。"
+    },
+    "cmp:illustrator:row:draw-and-reshape-curves.note": {
+      "h": "769d957369a4",
+      "t": "在 VectorCraft 中用 Direct Selection 移动一个点，相邻曲线也会跟着动。在 SVG-Edit 中钢笔叫 Path 工具。"
+    },
+    "cmp:illustrator:row:combine-and-cut-shapes.note": {
+      "h": "60d35445e1d5",
+      "t": "Illustrator 和 VectorCraft 把它称作 Pathfinder。SVG-Edit 没有对应工具。"
+    },
+    "cmp:illustrator:row:gradients.note": {
+      "h": "471180a1a890",
+      "t": "三者都能做线性渐变和径向渐变。"
+    },
+    "cmp:illustrator:row:several-artboards-in-one-file.note": {
+      "h": "b28f71c224e6",
+      "t": "SVG-Edit 一次只处理一张画布。"
+    },
+    "cmp:illustrator:row:text-styles-you-can-reuse.note": {
+      "h": "6f5a7da10256",
+      "t": "改一次样式，所有使用它的标题都会跟着变。SVG-Edit 逐段单独格式化文字。"
+    },
+    "cmp:illustrator:row:export-artwork.note": {
+      "h": "8cad50b59a76",
+      "t": "VectorCraft 和 SVG-Edit 以 SVG、PNG 和 PDF 保存图稿。SVG-Edit 的 PDF 是扁平图片。我们尚未确认 Adobe Illustrator 有 PNG 导出。"
+    },
+    "cmp:illustrator:row:turn-a-picture-into-vector-shapes.note": {
+      "h": "07bb173b640d",
+      "t": "Illustrator 和 VectorCraft 都把它称作 Image Trace。"
+    },
+    "cmp:illustrator:row:save-an-ai-file-someone-else-can-edit.note": {
+      "h": "8c5785b10fd5",
+      "t": "VectorCraft 能存 .ai，但它的开发方把真实文件里的图层和活效果列为不可靠。SVG-Edit 导出 SVG、PNG 和扁平 PDF，不导出 .ai。"
+    },
+    "cmp:illustrator:row:edit-svg-files.note": {
+      "h": "0843ba6e480f",
+      "t": "在 VectorCraft 里隐藏一个组只藏这个组，其余画面仍可见。在 SVG-Edit 里你可以取消分组一张结构图来改标签。"
+    },
+    "cmp:illustrator:row:share-a-link-for-comments.note": {
+      "h": "9e9219369d9b",
+      "t": "Illustrator 能在网页链接上收集评论，公开链接的审阅者不需要 Adobe 账户。其他应用请发 PDF。"
+    },
+    "cmp:illustrator:row:see-each-ink-before-printing.note": {
+      "h": "3961956fb8ae",
+      "t": "VectorCraft 的 Separations Preview 能隐藏单个油墨；青色以不同深浅的灰色出现。我们没有真的打印这张图。"
+    },
+    "cmp:illustrator:row:pdf-x-files-for-printers.note": {
+      "h": "2df38180ccee",
+      "t": "请问印厂要用哪个 PDF/X 版本。SVG-Edit 在它的 PDF 里放扁平图片。"
+    },
+    "cmp:illustrator:row:gradient-mesh.note": {
+      "h": "bef5f11aac9d",
+      "t": "网格让颜色在表面上混合，适合逼真图稿里的柔和阴影。"
+    },
+    "cmp:illustrator:row:draw-from-a-written-description.note": {
+      "h": "95482133f8a4",
+      "t": "Illustrator 能从文字提示生成图形和场景。另两个没有内置办法做这件事。"
+    },
+    "cmp:illustrator:row:3d-shapes.note": {
+      "h": "6f4b6f1b8caa",
+      "t": "VectorCraft 能做阴影 3D 形状，但没有逼真光照和 Adobe 的 3D 表面纹理。"
+    },
+    "cmp:illustrator:fb[0].love": {
+      "h": "3e0c67db9425",
+      "t": "**其他应用很难匹配它。** 有些人留下是因为烂熟于心。"
+    },
+    "cmp:illustrator:fb[0].miss": {
+      "h": "6429dc910a5f",
+      "t": "**崩溃和费用**是常见抱怨。新手也觉得难学。"
+    },
+    "cmp:illustrator:fb[0].q[0].text": {
+      "h": "a013d7aef21c",
+      "t": "快捷键、工作流都刻进我的脑子里了。我真的很享受用它。"
+    },
+    "cmp:illustrator:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:illustrator:fb[1].love": {
+      "h": "4b9f93e693bf",
+      "t": "**它感觉很接近 Illustrator**，所以旧习惯能带过来。"
+    },
+    "cmp:illustrator:fb[1].miss": {
+      "h": "533d9b02a77e",
+      "t": "**数位板和稳定性。** 在它的公开缺陷列表上，人们报告崩溃和笔触无反应。"
+    },
+    "cmp:illustrator:fb[1].q[0].text": {
+      "h": "bae440e98ad3",
+      "t": "我找了十多年 Illustrator 的替代品。肌肉记忆和具体工作流最终胜出。VectorCraft 非常接近。"
+    },
+    "cmp:illustrator:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:illustrator:fb[2].love": {
+      "h": "eed4e6d967e3",
+      "t": "**偶尔画点东西**它不折腾就能搞定。"
+    },
+    "cmp:illustrator:fb[2].miss": {
+      "h": "5fabaf84697a",
+      "t": "**更好用的控件。** 有人也想念合并和切割图形的工具。这些评论大多关于旧版本。"
+    },
+    "cmp:illustrator:fb[2].q[0].text": {
+      "h": "0c17bd058aec",
+      "t": "它是个老项目了，但我需要画点 SVG（不常需要）时用它还挺好。"
+    },
+    "cmp:illustrator:fb[2].q[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News, 2015"
+    },
+    "cmp:illustrator:fb[2].q[1].text": {
+      "h": "d2928634b18a",
+      "t": "非常好用的在线矢量绘图工具。"
+    },
+    "cmp:illustrator:fb[2].q[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News, 2013"
+    },
+    "cmp:illustrator:fb[2].q[2].text": {
+      "h": "ac0d3bbab7cd",
+      "t": "缺少减去、相加、求交等图形运算的重要功能"
+    },
+    "cmp:illustrator:fb[2].q[2].source": {
+      "h": "040561a087db",
+      "t": "Hacker News, 2010"
+    },
+    "cmp:illustrator:fb[2].q[3].text": {
+      "h": "951c972dbe0e",
+      "t": "SVG Edit 的界面不太友好。"
+    },
+    "cmp:illustrator:fb[2].q[3].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum, 2023"
+    },
+    "cmp:illustrator:trial.summary": {
+      "h": "611cc2a25e85",
+      "t": "我们的 35 MB 地图在 Illustrator 和 VectorCraft 中约 3.5 秒打开，在 SVG-Edit 中 4.6 秒。三者存为 SVG 都不到 2.5 秒，VectorCraft 最快 1.7 秒。这是一张异常详细的地图。简单的 logo 感觉可能不同。我们用的是 VectorCraft 和 SVG-Edit 的网页版。"
+    },
+    "cmp:illustrator:trial.method": {
+      "h": "71a420e7d3a4",
+      "t": "2026 年 12 月 24 日，我们在搭载 M4 芯片、10 核、16 GB 的 Mac mini 上计时了 VectorCraft 0.25.3（网页版）和 SVG-Edit 7.5.0，运行 macOS 26.6.2 和 Chrome 159。两者都在同一台 Mac 上的小服务器以 Chrome 运行，轮流进行。12 月 25 日，我们在另一台同型号、同 macOS 的 Mac mini 上给 Adobe Illustrator 31.0.1 计时。每个应用每项工作做五次，取中间时间。我们在一张 35 MB 的地图上计时三项单独工作，每次用新的副本：打开它、把一个岛改黑、把地图存为 SVG。我们始终点击可见的命令，不计启动应用的时间。地图是生成的岛屿图片，8,100 × 5,400，含 19,529 块不规则斑块，每块 112 个点，四个方角标记。这张地图的细节远超普通 logo 或图标。打开时间从第一次点菜单开始，经过把地图适配窗口、选中一块斑块并清除选中。我们打开测试地图，然后打开另一张地图。只有测试地图的最后一次打开计入。颜色时间从拖出选中岛屿框开始，经过改变填充、取消选中、选中一块已改斑块并清除。保存时间从第一次点保存菜单开始，经过选项到文件的最后一次变化。我们等两秒确认文件完成，以及重新打开检查编辑，这些不计入时间。保存的副本保留原色。我们还把地图上一个岛分组了。三者都不到一秒，所以不计入。SVG-Edit 打开时包含两次点击把图适配窗口。VectorCraft 是自己做的。我们给任何在最快者十分之一秒之内的应用满分，只计算超出那十分之一秒的额外等待。三者去掉同一轮时，SVG-Edit 得 73.4 到 81.1。只去掉 VectorCraft 第 1、3 或 4 轮中单独一轮时，SVG-Edit 得 73.2 到 73.6，即 C。去掉任何一轮都不会改变 Illustrator 的 B（77.0 到 85.4）。因 Illustrator 在另一台 Mac 上运行加减 5% 时，Illustrator 得 81.0 到 87.0，VectorCraft 得 99.1 到 100，SVG-Edit 得 79.2 到 81.1。字母不变。三者都在结果可见后步骤之间继续使用处理器。我们在结果出现时停表。完整一轮中，那些后台工作在 Illustrator 用约 28 到 30 秒处理器时间，VectorCraft 用 23 到 25 秒，SVG-Edit 用 10 到 11 秒。每项工作我们给十分之一秒余量。如果改为每次点击给，三个都得 A。VectorCraft 两轮打开地图约 2.1 秒，另三轮 3.5 秒。我们不知道为什么。不算我们自己检查花的时间时，Illustrator 得 85.5，VectorCraft 得 99.6，SVG-Edit 得 80.5，字母不变。一位独立读者不看时间检查了图片。按读者的图片而非我们时钟的停止点，字母不变（Illustrator 82.0 到 84.1，SVG-Edit 78.7 到 84.0，VectorCraft 100）。我们再次检查了打开步骤中 macOS 的打开窗口，因为我们的时钟只盯着那里的按钮行。一位独立读者发现那次变化属于这项工作。Illustrator 的一些步骤中最后一张图仍相差 255 级亮度中的一两级，在我们时钟的限制之内。如果每一步最后一张图未被证明稳定的话，在三个应用里都多花 57 毫秒，Illustrator 和 SVG-Edit 都保持 B。如果只在某些应用多花，Illustrator 得 78.4 到 93.4，SVG-Edit 得 77.1 到 90.7，所以任何一个都可能到 A，但都不会低于 B。"
+    },
+    "gr:alternatives/illustrator:SVG-Edit:User feedback.s": {
+      "h": "5e440b42ba3f",
+      "t": "我们还没有核实 SVG-Edit 评分用户反馈所需的 40 条一手意见。"
+    },
+    "gr:alternatives/illustrator:SVG-Edit:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告太少"
+    }
+  }
+}

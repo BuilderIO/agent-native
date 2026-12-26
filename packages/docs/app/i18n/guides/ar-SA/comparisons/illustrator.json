@@ -1,0 +1,668 @@
+{
+  "units": {
+    "alt:illustrator:lead": {
+      "h": "68d4d8704baa",
+      "t": "يمكن لكل من VectorCraft و SVG-Edit إصلاح شعار بسيط. لكن ماذا يحدث عندما يرسل إليك عميل ملف Illustrator، أو يطلب منك طابع ملفًا؟ **VectorCraft** لديه الأدوات للرسم اليومي، ويقول صانعوه إنه يفتح ملفات .ai. و**SVG-Edit** محرر صغير لتغيير ملف SVG موجود. و**Inkscape** محرر متجهات مجاني مبني حول SVG."
+    },
+    "alt:illustrator:overview": {
+      "h": "a314490f60d2",
+      "t": "يشارك إصدار الويب من Illustrator وVectorCraft التخطيط نفسه، ويتيح كلاهما إخفاء الطبقات الفردية أو قفلها. **يفتح SVG-Edit في متصفحك. ويحتاج إلى نسخة SVG من رسم Illustrator.**"
+    },
+    "alt:illustrator:orig.intro": {
+      "h": "fdab4e27d09b",
+      "t": "المعيار للشعارات والتغليف والطباعة الاحترافية، مع دعم أصلي لملفات .ai."
+    },
+    "alt:illustrator:orig.rev.good[0]": {
+      "h": "aeba796d5175",
+      "t": "**الأدوات المألوفة من الصعب التخلي عنها.** يقول أحد الأشخاص إن الاختصارات محفورة في ذهنه، وإنه يستمتع حقًا باستخدامه."
+    },
+    "alt:illustrator:orig.rev.good[1]": {
+      "h": "40b6739c6c35",
+      "t": "**يمكنك تسليم الملف الأصلي.** إذا طلب طابع أو وكالة ملف .ai، يحفظ Illustrator ملفًا مباشرة."
+    },
+    "alt:illustrator:orig.rev.good[2]": {
+      "h": "2ce4007dc909",
+      "t": "**إنه يتعامل جيدًا مع بقية تطبيقات Adobe.** ارسم شكلًا هنا وحرّكه في After Effects، أو ضعه في صفحة InDesign. إذا كنت تستخدم اثنين أو ثلاثة من تلك التطبيقات، فمن الصعب التخلي عن ذلك."
+    },
+    "alt:illustrator:orig.rev.bad[0]": {
+      "h": "f43e5796233b",
+      "t": "**من السهل نسيانه بين المشاريع.** إذا فتحته مرتين في السنة، فتوقع أن تضطر إلى البحث عن الأشياء مرة أخرى. وقد تكون الشاشة قد تغيرت منذ المرة الماضية أيضًا."
+    },
+    "alt:illustrator:orig.rev.bad[1]": {
+      "h": "ee551f661079",
+      "t": "**لا يوجد إصدار تملكه ببساطة.** تستمر في الدفع طالما أردت التحرير فيه. يدفع أحد المستخدمين العرضيين المبلغ نفسه لمن يقضي اليوم كله فيه."
+    },
+    "alt:illustrator:orig.rev.q[0].text": {
+      "h": "a013d7aef21c",
+      "t": "الاختصارات، وسير العمل كلها محفورة في ذهني. أستمتع به حقًا."
+    },
+    "alt:illustrator:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:illustrator:orig.rev.q[1].text": {
+      "h": "69f4a7d8d48f",
+      "t": "بصفتي مستخدمًا عابرًا، كنت أستطيع استخدام أدواتهم بكفاءة إلى حد ما، لكنني الآن أجدها شبه غير قابلة للاستخدام."
+    },
+    "alt:illustrator:orig.rev.q[1].source": {
+      "h": "881964397738",
+      "t": "Hacker News, 2025، عن Photoshop و Illustrator"
+    },
+    "alt:illustrator:orig.rev.link": {
+      "h": "dfc30414b27b",
+      "t": "زيارة Adobe Illustrator"
+    },
+    "alt:illustrator:orig.rev.qa[0].q": {
+      "h": "c972e7894502",
+      "t": "هل يوجد إصدار مجاني من Illustrator؟"
+    },
+    "alt:illustrator:orig.rev.qa[0].a": {
+      "h": "787b8c3a4183",
+      "t": "لا. توجد نسخة تجريبية مجانية لمدة سبعة أيام من التطبيق الكامل. ضع تاريخ الانتهاء في تقويمك قبل أن تبدأها."
+    },
+    "alt:illustrator:orig.rev.qa[0].sources[0]": {
+      "h": "37ed0ebc314a",
+      "t": "خطط Illustrator"
+    },
+    "alt:illustrator:orig.rev.qa[1].q": {
+      "h": "6b537502de48",
+      "t": "هل يكلفك شيء إلغاء Illustrator مبكرًا؟"
+    },
+    "alt:illustrator:orig.rev.qa[1].a": {
+      "h": "7eb8bb788b66",
+      "t": "يعتمد ذلك على الخطة التي اخترتها. الخطة السنوية التي تدفعها شهريًا لها رسوم بعد أول 14 يومًا: نصف ما تبقى من السنة. تحقق من خطتك قبل الإلغاء."
+    },
+    "alt:illustrator:orig.rev.qa[1].sources[0]": {
+      "h": "a200603147ef",
+      "t": "Adobe بشأن الإلغاء"
+    },
+    "alt:illustrator:orig.rev.qa[2].q": {
+      "h": "014aa47ad5b0",
+      "t": "هل سيفتح ملف .ai في تطبيقات أخرى؟"
+    },
+    "alt:illustrator:orig.rev.qa[2].a": {
+      "h": "07c76ed4c59d",
+      "t": "يعتمد ذلك على كيفية حفظه. توصي Adobe بالاحتفاظ بنسخة PDF داخل ملف .ai، وحتى عندئذ قد لا يتمكن تطبيق آخر من تحريره كله. إذا كنت على وشك ترك Illustrator، احفظ نسخ SVG وPDF من عملك أولًا."
+    },
+    "alt:illustrator:orig.rev.qa[2].sources[0]": {
+      "h": "f10a709eb55c",
+      "t": "Adobe بشأن ملفات .ai"
+    },
+    "alt:illustrator:app:vectorcraft.intro": {
+      "h": "83ae02a3c1d2",
+      "t": "تطبيق رسم مجاني لأنظمة Mac وWindows وLinux والمتصفح يضع أدوات Illustrator حيث تتوقعها."
+    },
+    "alt:illustrator:app:vectorcraft.slides[0].alt": {
+      "h": "5a6d68dae916",
+      "t": "VectorCraft 0.25.3 مع شعار هندسي لجبل وشمس محدد ولوحة Pathfinder مفتوحة بجانب لوحة الرسم"
+    },
+    "alt:illustrator:app:vectorcraft.rev.intro": {
+      "h": "ae2e6596be73",
+      "t": "**تنتقل عاداتك معك**، وصولًا إلى العديد من الاختصارات. VectorCraft عمره أشهر فقط، لذا احفظ أثناء العمل."
+    },
+    "alt:illustrator:app:vectorcraft.rev.good[0]": {
+      "h": "b8ad00789128",
+      "t": "**يذكر صانعو VectorCraft دعم .ai.** يمكنك محاولة فتح الأصل قبل طلب نسخة SVG."
+    },
+    "alt:illustrator:app:vectorcraft.rev.good[1]": {
+      "h": "07882ae2f264",
+      "t": "**لديه الأدوات التي ستفتقدها أولًا.** يذكر صانعوه Pathfinder وgradient mesh وتتبع الصور والعديد من لوحات الرسم في ملف واحد. إصدار المتصفح يعني أنه يمكنك إلقاء نظرة قبل تثبيت أي شيء."
+    },
+    "alt:illustrator:app:vectorcraft.rev.bad[0]": {
+      "h": "e3d2bc36c8b9",
+      "t": "**العودة إلى Illustrator هي نقطة الضعف.** يمكن لـ VectorCraft حفظ .ai، لكن صانعيه لا يصفون ذلك بأنه موثوق بعد."
+    },
+    "alt:illustrator:app:vectorcraft.rev.bad[1]": {
+      "h": "a926726d51b2",
+      "t": "**لم يكتمل، وصانعوه يقولون ذلك.** يصفونه بأنه إصدار alpha، جاهز بنسبة 70% تقريبًا للعمل الحقيقي. وقد أبلغ أشخاص عن أعطال في قائمة الأخطاء العامة الخاصة به."
+    },
+    "alt:illustrator:app:vectorcraft.rev.bad[2]": {
+      "h": "a90801734f2e",
+      "t": "**أقراص الرسم خليط بين الجيد والسيئ.** تحتوي قائمة الأخطاء العامة الخاصة به على تقارير عن أقلام لا تنقر أو لا تغير عرض خط."
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[0].text": {
+      "h": "bae440e98ad3",
+      "t": "قضيت أكثر من عقد أبحث عن بديل لـ Illustrator. الذاكرة العضلية وسير العمل المحددة انتصرت. VectorCraft قريب للغاية."
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[1].text": {
+      "h": "50597c75d37c",
+      "t": "من الصعب جدًا أن أتخيل استخدام Inkscape مرة أخرى منذ أن جربت VectorCraft."
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:illustrator:app:vectorcraft.rev.clip.alt": {
+      "h": "c386c1c13f68",
+      "t": "VectorCraft مع ملصق مسطح وملون لقارب شراعي أمام شمس شاحبة. يسحب المؤشر نقطة واحدة من الشراع الأخضر إلى اليمين، فيمتلئ الشراع فوق الشمس، ثم يعود إلى شكله الأول."
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[0].q": {
+      "h": "8d686fa34120",
+      "t": "هل يمكن لـ VectorCraft تحويل صورة شعاري إلى رسم نظيف؟"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[0].a": {
+      "h": "33454d33873b",
+      "t": "جرّب Image Trace على صورة حادة وبسيطة بما لا يزيد عن 1,500 بكسل عرضًا كما يوصي الصانعون. يوضح مثال الفراشة أدناه كيف يمكن أن تبدو صورة أكبر."
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[0].sources[0]": {
+      "h": "a75465d96e22",
+      "t": "مقارنة VectorCraft مع Illustrator"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[1].q": {
+      "h": "f30f35612756",
+      "t": "هل يمكن لـ VectorCraft فتح ملفات Affinity؟"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[1].a": {
+      "h": "c567ae850d10",
+      "t": "نعم، وفقًا لصانعيه. يقرأ ملفات Affinity Designer وPublisher مع طبقاتها ونصوصها. ولا يمكنه حفظها، لذا الرحلة في اتجاه واحد."
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[1].sources[0]": {
+      "h": "acf18fdda454",
+      "t": "الوضع الحالي لـ VectorCraft"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[2].q": {
+      "h": "1455dc92b0ab",
+      "t": "هل يمكنني استخدام VectorCraft دون تثبيته؟"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[2].a": {
+      "h": "dd0c92d3a5b6",
+      "t": "نعم. لديه إصدار متصفح. وللعمل اليومي توجد تطبيقات لأنظمة Mac وWindows وLinux."
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[2].sources[0]": {
+      "h": "602cf0448d19",
+      "t": "صفحة مشروع VectorCraft"
+    },
+    "alt:illustrator:app:svgedit.intro": {
+      "h": "da329e95f288",
+      "t": "محرر رسم صغير ومجاني يفتح في متصفحك ويفعل شيئًا واحدًا: تغيير ملفات SVG."
+    },
+    "alt:illustrator:app:svgedit.slides[0].alt": {
+      "h": "52351815a487",
+      "t": "ملصق لقارب شراعي عند الغروب في SVG-Edit"
+    },
+    "alt:illustrator:app:svgedit.slides[0].credit.text": {
+      "h": "2dc2b566aed3",
+      "t": "ملصق Tidal الخاص بنا في SVG-Edit. لقطة الشاشة والعمل الفني من Agent-Native."
+    },
+    "alt:illustrator:app:svgedit.slides[1].alt": {
+      "h": "c3e1dce803c7",
+      "t": "الخيمة الأمامية الخضراء لأيقونة مخيم محددة في SVG-Edit 7.5.0، مع لوحة الألوان على طول الأسفل"
+    },
+    "alt:illustrator:app:svgedit.slides[1].caption": {
+      "h": "7d40c7a7a20e",
+      "t": "تُعاد تلوين الأشكال من اللوحة على طول أسفل SVG-Edit 7.5.0."
+    },
+    "alt:illustrator:app:svgedit.slides[1].credit.text": {
+      "h": "9e0cd5999ee6",
+      "t": "الأيقونة: U.S. National Park Service، ملك عام"
+    },
+    "alt:illustrator:app:svgedit.slides[2].alt": {
+      "h": "15e8e93dc7b7",
+      "t": "رسم مخيم من اختراعنا في SVG-Edit 7.5.0. الخيمة الخضراء الكبيرة محددة وتتحرك إلى اليمين باتجاه البحيرة، ثم تعود إلى مكانها."
+    },
+    "alt:illustrator:app:svgedit.slides[2].clip.alt": {
+      "h": "15e8e93dc7b7",
+      "t": "رسم مخيم من اختراعنا في SVG-Edit 7.5.0. الخيمة الخضراء الكبيرة محددة وتتحرك إلى اليمين باتجاه البحيرة، ثم تعود إلى مكانها."
+    },
+    "alt:illustrator:app:svgedit.rev.good[0]": {
+      "h": "82d42c01508d",
+      "t": "**يمكنك الانتهاء في غضون دقائق.** لا يوجد شيء لتثبيته ولا حساب. افتح الملف، غيّر لونًا، احفظ، وأغلق التبويب."
+    },
+    "alt:illustrator:app:svgedit.rev.good[1]": {
+      "h": "146988ef459e",
+      "t": "**يمكنك كتابة الإجابة الدقيقة.** افتح الكود خلف الرسم وغيّر عرضًا أو لونًا يدويًا. هذا مفيد عندما يحتاج موقع إلكتروني إلى درجة لونية دقيقة واحدة."
+    },
+    "alt:illustrator:app:svgedit.rev.good[2]": {
+      "h": "e46c3be205c5",
+      "t": "**يمكن لـ Illustrator فتح ملفات SVG.** يدعم كلا التطبيقين هذا التنسيق، لذا يمكنك إعادة تعديل بسيط إلى Illustrator."
+    },
+    "alt:illustrator:app:svgedit.rev.good[3]": {
+      "h": "e537144313fe",
+      "t": "**يضيف تعديل Select matching paint المجاني أمر قائمة** يحدد الأشكال المرئية غير المقفلة التي لها لون تعبئة أو حد خارجي نفسه."
+    },
+    "alt:illustrator:app:svgedit.rev.bad[0]": {
+      "h": "b80dbdd7f989",
+      "t": "**لن يفتح ملف .ai.** يجب أن يحفظ شخص ما الرسم بصيغة SVG أولًا، لذا لا يمكنه إنقاذ عمل Illustrator القديم وحده."
+    },
+    "alt:illustrator:app:svgedit.rev.bad[1]": {
+      "h": "f97b6b6dd420",
+      "t": "**قد لا تتم العناية به طويلًا.** يخطط المشرف الحالي للتوقف ويطلب من شخص ما تولي الأمر. لا يزال يعمل، لكن لا تتوقع الكثير من الجديد."
+    },
+    "alt:illustrator:app:svgedit.rev.q[0].text": {
+      "h": "0c17bd058aec",
+      "t": "إنه مشروع أقدم لكنه يعمل جيدًا بالنسبة لي عندما أحتاج إلى رسم بعض SVG (ليس كثيرًا)."
+    },
+    "alt:illustrator:app:svgedit.rev.q[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News, 2015"
+    },
+    "alt:illustrator:app:svgedit.rev.q[1].text": {
+      "h": "d2928634b18a",
+      "t": "أداة مفيدة للغاية على الإنترنت لرسم المتجهات."
+    },
+    "alt:illustrator:app:svgedit.rev.q[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News, 2013"
+    },
+    "alt:illustrator:app:svgedit.rev.q[2].text": {
+      "h": "ac0d3bbab7cd",
+      "t": "يفتقد ميزات مهمة لطرح الأشكال وجمعها وتقاطعها، إلخ."
+    },
+    "alt:illustrator:app:svgedit.rev.q[2].source": {
+      "h": "040561a087db",
+      "t": "Hacker News, 2010"
+    },
+    "alt:illustrator:app:svgedit.rev.q[3].text": {
+      "h": "951c972dbe0e",
+      "t": "واجهة SVG Edit ليست سهلة الاستخدام حقًا."
+    },
+    "alt:illustrator:app:svgedit.rev.q[3].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum, 2023"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[0].q": {
+      "h": "195ca3bcbac2",
+      "t": "هل سيبدو نصي كما هو في SVG-Edit؟"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[0].a": {
+      "h": "a417c1b4efa4",
+      "t": "يعتمد ذلك على الخط. إذا لم يكن موجودًا، سترى خطًا آخر. بالنسبة لشعار، حوّل الحروف إلى مخططات خارجية في Illustrator قبل حفظ SVG. لن تتمكن من إعادة كتابتها، لذا احتفظ بنسخة بنص حي."
+    },
+    "alt:illustrator:app:svgedit.rev.qa[0].sources[0]": {
+      "h": "426874587a52",
+      "t": "Adobe بشأن تحويل النص إلى مخططات خارجية"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[1].q": {
+      "h": "3bcec35cdaac",
+      "t": "هل يمكن لـ SVG-Edit إنشاء PDF لطابع؟"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[1].a": {
+      "h": "230cf85a1c74",
+      "t": "يضع SVG-Edit صورة مسطحة من رسمك داخل PDF، لذا يمكن أن تصبح الحواف ناعمة عند تكبيرها. اسأل طابعك عما إذا كان ذلك يعمل، أو اصنع PDF في VectorCraft أو Illustrator."
+    },
+    "alt:illustrator:app:svgedit.rev.qa[1].sources[0]": {
+      "h": "b4b8fa8908db",
+      "t": "كود PDF في SVG-Edit"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].q": {
+      "h": "0462d0266b79",
+      "t": "هل SVG-Edit جيد بما يكفي لتصميم شعار؟"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].a": {
+      "h": "1cdb9260e916",
+      "t": "لا، ليس من الصفر. لا يمكنك قطع شكل من آخر، ومعظم الشعارات تحتاج إلى ذلك عاجلًا أم آجلًا. إنه أفضل لإصلاح شعار لديك بالفعل. VectorCraft مجاني أيضًا ولديه الأدوات."
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].sources[0]": {
+      "h": "fe58869ef74f",
+      "t": "قائمة أدوات SVG-Edit"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].sources[1]": {
+      "h": "602cf0448d19",
+      "t": "صفحة مشروع VectorCraft"
+    },
+    "alt:illustrator:app:inkscape.intro": {
+      "h": "4111840b6dd9",
+      "t": "Inkscape برنامج رسم متجهات مجاني لأنظمة Windows وMac وLinux يستخدم SVG كتنسيقه الأصلي. جربنا Inkscape 1.4.3 على Linux. لم نجرب إصداري Mac أو Windows."
+    },
+    "alt:illustrator:app:inkscape.rev.intro": {
+      "h": "8f859b19508b",
+      "t": "**Inkscape هو الخيار المجاني الراسخ منذ زمن طويل لرسم الشعارات والأيقونات والمخططات كمتجهات.**"
+    },
+    "alt:illustrator:app:inkscape.rev.good[0]": {
+      "h": "85069a0dba3a",
+      "t": "**يمكن جمع الأشكال وقطعها.** في اختبارنا، أعطى الاتحاد والفرق كل منهما مسارًا واحدًا قابلًا للتحرير، وأدى سحب نقطة منحنى إلى إعادة تشكيل جانبي المنحنى."
+    },
+    "alt:illustrator:app:inkscape.rev.good[1]": {
+      "h": "bc34ec212c61",
+      "t": "**تعيش عدة صفحات في ملف واحد.** يسميها Inkscape صفحات، ونجت صفحتا الاختبار من الحفظ وإعادة الفتح، مع تصدير صفحة واحدة وحدها."
+    },
+    "alt:illustrator:app:inkscape.rev.good[2]": {
+      "h": "97ebf7a9d48c",
+      "t": "**يمكن تتبع صورة إلى أشكال.** في اختبارنا، أعطى تتبع صورة مسطحة أشكالًا منفصلة يمكن إعادة تلوينها واحدًا تلو الآخر."
+    },
+    "alt:illustrator:app:inkscape.rev.bad[0]": {
+      "h": "27e4117c8eb2",
+      "t": "**لا يحفظ ملفات .ai.** تسرد نافذة الفتح الخاصة به ملفات Adobe Illustrator، لكن لم يكن لدينا ملف .ai حقيقي للتجربة، لذا احتفظ بأصلك وتبادل SVG أو PDF."
+    },
+    "alt:illustrator:app:inkscape.rev.bad[1]": {
+      "h": "70e2827178e3",
+      "t": "**لا يوجد رابط مشاركة للتعليقات.** لم نجد أي أمر مشاركة أو تعليق في القوائم، لذا أرسل PDF للمراجعة."
+    },
+    "alt:illustrator:app:inkscape.rev.bad[2]": {
+      "h": "e55d2f254420",
+      "t": "**تأخذ أنماط النص المشتركة بعض CSS.** أعطينا عنوانين الفئة CSS نفسها وغيّرنا حجميهما دفعة واحدة. لم نجد أي أنماط مسماة في لوحة النص."
+    },
+    "alt:illustrator:app:inkscape.rev.qa[0].q": {
+      "h": "f558f41c468c",
+      "t": "ما الذي يجب أن أسلمه من Inkscape؟"
+    },
+    "alt:illustrator:app:inkscape.rev.qa[0].a": {
+      "h": "6b87eb18d7a2",
+      "t": "**ملف SVG، أو PDF إذا احتاج المستلم واحدًا.** SVG هو التنسيق الأصلي لـ Inkscape، لذا تبقى الأشكال والنص قابلة للتحرير هناك. في اختبارنا، احتفظ PDF بالأشكال والنص الحية بدل تسطيحها إلى صورة. احتفظ بأصلك .ai بجانب أي نسخة تنقلها."
+    },
+    "alt:illustrator:app:inkscape.rev.qa[0].sources[0]": {
+      "h": "73066bcd8cc1",
+      "t": "README مشروع Inkscape"
+    },
+    "alt:illustrator:out:inkscape.action": {
+      "h": "6e22f31061fa",
+      "t": "زيارة Inkscape"
+    },
+    "alt:illustrator:compat.heading": {
+      "h": "eb4b7e5f3112",
+      "t": "هل ستفتح ملفات Illustrator الخاصة بك؟"
+    },
+    "alt:illustrator:compat.body": {
+      "h": "9bf8b9eeca10",
+      "t": "**احتفظ بملف .ai الأصلي.** بمجرد أن يصبح التأثير شكلًا عاديًا، لا يمكنك تعديله كتأثير. في VectorCraft، ابحث عن صناديق وردية خلف النص وخطوط رفيعة عبر مناطق صلبة من الخرائط. كانت تلك مسؤولة عن معظم إخفاقات SVG.\n\n**بالنسبة لـ SVG-Edit، حوّل نص الشعار إلى مخططات خارجية قبل تصدير SVG.** احتفظ بنسخة بنص قابل للتحرير."
+    },
+    "alt:illustrator:compat.evidence": {
+      "h": "5475403f046b",
+      "t": "ما الذي يقرأه VectorCraft ويكتبه"
+    },
+    "alt:illustrator:compat.table.takeaway": {
+      "h": "d91285c466ec",
+      "t": "احتفظ بأصلي .ai بجانب أي نسخة تنقلها."
+    },
+    "alt:illustrator:compat.table.caption": {
+      "h": "7d9230c827c4",
+      "t": "تغطي أعداد VectorCraft وSVG-Edit 20 رسمًا منشورًا صُدّرت من Illustrator بصيغة SVG. كان يجب أن يبدو كل رسم صحيحًا في المحرر وبالعودة إلى Illustrator، مع بقاء تعديلنا سليمًا. يأتي دعم VectorCraft لـ .ai من وثائقه."
+    },
+    "alt:illustrator:compat.table.col[0]": {
+      "h": "79fed054655b",
+      "t": "ملفات .ai الواردة"
+    },
+    "alt:illustrator:compat.table.col[1]": {
+      "h": "4a50e94894fc",
+      "t": "ملفات .ai القابلة للتحرير عند الإخراج"
+    },
+    "alt:illustrator:compat.table.col[2]": {
+      "h": "8e927173100f",
+      "t": "SVG ذهابًا وإيابًا"
+    },
+    "alt:illustrator:compat.table.col[3]": {
+      "h": "7ef84dcd839c",
+      "t": "ماذا تتوقع"
+    },
+    "alt:illustrator:compat.table.row[0].c[0]": {
+      "h": "1012d7975926",
+      "t": "يفتح .ai (وفق صانعيه)"
+    },
+    "alt:illustrator:compat.table.row[0].c[1]": {
+      "h": "39d7f5288278",
+      "t": "يحفظ .ai، لكن ليس بشكل موثوق"
+    },
+    "alt:illustrator:compat.table.row[0].c[2]": {
+      "h": "92c043558798",
+      "t": "نجح 11 من 20 رسمًا"
+    },
+    "alt:illustrator:compat.table.row[0].c[3]": {
+      "h": "8b77bf8f8245",
+      "t": "تتحول بعض الفرش والتأثيرات إلى أشكال عادية. فشل ثمانية ملفات SVG وكانت نتيجة واحدة غير واضحة."
+    },
+    "alt:illustrator:compat.table.row[1].c[0]": {
+      "h": "3340a18108ef",
+      "t": "لا يمكنه فتح .ai"
+    },
+    "alt:illustrator:compat.table.row[1].c[1]": {
+      "h": "be5d66fb428e",
+      "t": "لا يوجد تصدير .ai"
+    },
+    "alt:illustrator:compat.table.row[1].c[2]": {
+      "h": "19e708fd5551",
+      "t": "نجح 13 من 20 رسمًا"
+    },
+    "alt:illustrator:compat.table.row[1].c[3]": {
+      "h": "c7193973525c",
+      "t": "يحتاج إلى نسخة SVG أولًا. يحتوي PDF الخاص به على صورة مسطحة، لذا يمكن أن تصبح الحواف ناعمة عند التكبير."
+    },
+    "alt:illustrator:compat.table.row[2].c[0]": {
+      "h": "727e4cbab10c",
+      "t": "مدرج للفتح، ولم يتم اختباره"
+    },
+    "alt:illustrator:compat.table.row[2].c[1]": {
+      "h": "54c1de4b0947",
+      "t": "لا يوجد .ai في قائمة حفظ باسم"
+    },
+    "alt:illustrator:compat.table.row[2].c[2]": {
+      "h": "e3e4df42cd13",
+      "t": "أُعيد فتح SVG بعد التعديل؛ لم يتم اختبار العودة إلى Illustrator"
+    },
+    "alt:illustrator:compat.table.row[2].c[3]": {
+      "h": "05bfb0629685",
+      "t": "احتفظ بأصلي .ai بجانب أي نسخة تنقلها. تبادل SVG أو PDF."
+    },
+    "alt:illustrator:cred[0].text": {
+      "h": "a16e6463cfb4",
+      "t": "صورة Pathfinder في VectorCraft: VectorCraft 0.25.3، شعارنا مع Pathfinder مفتوحًا."
+    },
+    "alt:illustrator:cred[1].text": {
+      "h": "7b99c4470764",
+      "t": "صورة SVG-Edit: تُعاد تلوين الأشكال من اللوحة على طول أسفل SVG-Edit 7.5.0."
+    },
+    "orig:illustrator:plans": {
+      "h": "b7e6fa8904a8",
+      "t": "يكلف Illustrator $22.99 شهريًا على خطة سنوية في الولايات المتحدة، مع نسخة تجريبية مجانية لمدة 7 أيام. تم التحقق في ديسمبر 2026."
+    },
+    "orig:illustrator:guideLink": {
+      "h": "7a6114a516fd",
+      "t": "قارن جميع بدائل Illustrator المجانية"
+    },
+    "orig:illustrator:perf.summary": {
+      "h": "611cc2a25e85",
+      "t": "فتحت خريطتنا التي حجمها 35 MB في حوالي 3.5 ثانية في Illustrator وVectorCraft، و4.6 ثانية في SVG-Edit. استغرق حفظها بصيغة SVG أقل من 2.5 ثانية في التطبيقات الثلاثة، وكان VectorCraft الأسرع عند 1.7 ثانية. هذه خريطة مفصلة بشكل غير معتاد. قد يبدو شعار بسيط مختلفًا. استخدمنا إصداري الويب من VectorCraft وSVG-Edit."
+    },
+    "orig:illustrator:perf.scope": {
+      "h": "e54cb4173b8e",
+      "t": "الأزمنة الوسيطة لثلاث مهام على خريطة واحدة، خمس جولات لكل منها · ديسمبر 24 و25، 2026"
+    },
+    "orig:illustrator:perf.method": {
+      "h": "199d2fedc476",
+      "t": "في ديسمبر 24، 2026، قسنا زمن VectorCraft 0.25.3 (إصدار الويب) وSVG-Edit 7.5.0 على Mac mini بشريحة M4 و10 أنوية و16 GB، يعمل بنظامي macOS 26.6.2 وChrome 159. عمل كلاهما في Chrome من خادم صغير على نفس جهاز Mac، بالتناوب. في ديسمبر 25، قسنا Adobe Illustrator 31.0.1 على Mac mini آخر من الطراز نفسه وبنظام macOS نفسه. نفذ كل تطبيق كل مهمة خمس مرات ويُحتسب الزمن الأوسط. قسنا ثلاث مهام منفصلة على خريطة حجمها 35 MB، كل منها على نسخة جديدة: فتحها، وتحويل جزيرة واحدة إلى الأسود وحفظ الخريطة بصيغة SVG. نقرنا دائمًا على الأوامر المرئية ولم نقس بدء التطبيقات. الخريطة صورة مولدة لجزر، 8,100 × 5,400، مع 19,529 رقعة غير منتظمة من 112 نقطة لكل منها وأربع علامات زوايا مربعة. تحتوي هذه الخريطة على تفاصيل أكثر بكثير من شعار أو أيقونة معتادة. يمتد زمن الفتح من أول نقرة على القائمة عبر ملاءمة الخريطة للنافذة، وتحديد رقعة واحدة وإلغاء التحديد. فتحنا خريطة الاختبار، ثم خريطة مختلفة. احتُسب فقط الفتح الأخير لخريطة الاختبار. يمتد زمن اللون من سحب تحديد حول الجزيرة عبر تغيير تعبئتها، وإلغاء التحديد، وتحديد رقعة متغيرة واحدة وإلغائها. يمتد زمن الحفظ من أول نقرة على قائمة الحفظ عبر الخيارات إلى آخر تغيير على الملف. الثانيتان اللتان ننتظرهما للتأكد من انتهاء الملف، وإعادة فتحه للتحقق من التعديلات، ليستا في الزمن. النسخة المحفوظة لها الألوان الأصلية. جمعنا أيضًا جزيرة واحدة على الخريطة. استغرق ذلك أقل من ثانية في التطبيقات الثلاثة، لذا لا يُحتسب. يشمل الفتح في SVG-Edit نقرتين لملاءمة الرسم للنافذة. يلاءمه VectorCraft بنفسه. نمنح النقاط الكاملة لأي تطبيق ضمن عُشر ثانية من الأسرع، ولا نحتسب إلا الانتظار الإضافي بعد ذلك."
+    },
+    "orig:illustrator:perf.limits": {
+      "h": "dfef344e1bd0",
+      "t": "عندما استبعدنا الجولة نفسها للتطبيقات الثلاثة، حصل SVG-Edit على ما بين 73.4 و81.1. وعندما استبعدنا فقط الجولة الأولى أو الثالثة أو الرابعة لـ VectorCraft، واحدة تلو الأخرى، حصل SVG-Edit على ما بين 73.2 و73.6، أي C. لا يغير استبعاد أي جولة واحدة أبدًا درجة Illustrator وهي B (77.0 إلى 85.4). مع خصم 5% أو إضافتها لأن Illustrator عمل على Mac آخر، يحصل Illustrator على 81.0 إلى 87.0، وVectorCraft على 99.1 إلى 100 وSVG-Edit على 79.2 إلى 81.1. لا تتغير أي درجة حرفية. استمرت التطبيقات الثلاثة في استخدام المعالج بين الخطوات بعد ظهور النتيجة. أوقفنا توقيت كل خطوة عندما ظهرت نتيجتها. على مدى جولة كاملة، استخدم ذلك العمل في الخلفية حوالي 28 إلى 30 ثانية من زمن المعالج في Illustrator، و23 إلى 25 في VectorCraft و10 إلى 11 في SVG-Edit. نمنح كل مهمة عُشر ثانية من الهامش. لو احتُسب لكل نقرة بدلًا من ذلك، لحصلت التطبيقات الثلاثة كلها على A. فتح VectorCraft الخريطة في حوالي 2.1 ثانية في جولتين و3.5 ثانية في الجولات الثلاث الأخرى. لا نعرف السبب. دون الزمن الذي استغرقته فحوصاتنا الخاصة، يحصل Illustrator على 85.5، وVectorCraft على 99.6 وSVG-Edit على 80.5، بالدرجات نفسها. تحقق قارئ منفصل من الصور دون رؤية الأزمنة. بالاستناد إلى صور القارئ بدل نهاية ساعتنا، لا تتغير أي درجة (Illustrator 82.0 إلى 84.1، وSVG-Edit 78.7 إلى 84.0، وVectorCraft 100). تحققنا من نافذة Open في macOS في خطوة واحدة من الفتح مرة أخرى، لأن ساعتنا راقبت فقط صف أزرارها هناك. وجد قارئ منفصل أن التغيير ينتمي إلى المهمة. في بعض خطوات Illustrator لا تزال الصورة الأخيرة تختلف بمستوى أو مستويين من 255 مستوى سطوع، وهو ضمن حد ساعتنا. لو استغرق كل خطوة لم يُثبت استقرار صورتها الأخيرة 57 ملي ثانية إضافية في التطبيقات الثلاثة، لاحتفظ Illustrator وSVG-Edit بدرجتهما B. لو حدث ذلك في بعض التطبيقات فقط، لحصل Illustrator على 78.4 إلى 93.4 وSVG-Edit على 77.1 إلى 90.7، لذا يمكن لأي منهما الوصول إلى A لكن لا ينخفض أبدًا عن B."
+    },
+    "orig:illustrator:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "كيف قسنا الزمن، وكل تشغيل"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.heading": {
+      "h": "b648c9305a01",
+      "t": "هل يمكنك تحرير لون واحد بعد تتبع صورة؟"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
+      "h": "6ed41a43bf00",
+      "t": "**جعل توسيع التتبع الرقع الفردية قابلة للتحرير.** غيّرنا رقعة واحدة على جناح الفراشة في VectorCraft. حوّل تتبع 16 لونًا البرتقالي إلى بني ونقّش التفاصيل الدقيقة. كانت صورتنا بعرض 2,000 بكسل، وهو أعلى من 1,500 الموصى به من التطبيق."
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
+      "h": "d12dbbf84d84",
+      "t": "VectorCraft 0.25.3 يعرض الفراشة المتتبعة مع رقعة بنية على جناحها العلوي"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.credit[0]": {
+      "h": "46adc3f51d22",
+      "t": "Chlosyne lacinia"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.credit[1]": {
+      "h": "fced26045820",
+      "t": " بقلم Wilfredo Rodríguez (Wilfredor)، "
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.credit[3]": {
+      "h": "8262b9449c87",
+      "t": ". تتبعنا الصورة في VectorCraft."
+    },
+    "cmp:illustrator:gridIntro": {
+      "h": "4b276345b572",
+      "t": "يغطي VectorCraft الشعارات والأيقونات والملصقات والخرائط، مع gradient mesh وتتبع الصور والعديد من لوحات الرسم في ملف واحد. ليس لديه روابط مراجعة للعملاء ولا يمكنه الرسم من وصف مكتوب. يغطي SVG-Edit الأشكال والمنحنيات والنص والطبقات والتدرجات. لا يمكنه قطع شكل من آخر، أو تتبع صورة أو العمل على عدة لوحات رسم. Inkscape ليس في هذا الجدول لأننا لم نقارنه ميزة بميزة بعد."
+    },
+    "cmp:illustrator:takeaway": {
+      "h": "bfb69b201f6b",
+      "t": "**انتقل إلى VectorCraft إذا كنت تصنع شعاراتك أو أيقوناتك أو ملصقاتك أو خرائطك وتسلم PDF أو SVG.** يقول صانعوه إنه يمكنه فتح العديد من ملفات .ai الأقدم. ابقَ مع Illustrator إذا توقع العملاء استلام ملف .ai قابل للتحرير، أو إذا كنت ترسم طوال اليوم بلوح رسم.\n\n**استخدم SVG-Edit للإصلاح العرضي: لون، أو منحنى، أو كلمة في أيقونة.** مشرفه يتنحى ويبحث عن من يتولى الأمر، لذا لا تبنِ عملًا عليه."
+    },
+    "cmp:illustrator:method": {
+      "h": "2f44997f90f9",
+      "t": "Illustrator هو المرجع لتنسيقه الخاص، لذا لم نختبره منفصلًا. يُحتسب علامات كاملة في الإجمالي.\n\nفتحنا كل رسم منشور في Illustrator وصدّرناه بصيغة SVG للتطبيقات الأخرى. أربعة عشر من 20 كانت بالفعل ملفات SVG. سبعة من 20 رسمًا مصدّرًا بدت مختلفة بالفعل عندما أعدنا فتحها في Illustrator. لم نحتسب الاختلافات التي يعرضها إصدار Illustrator نفسه من SVG أيضًا. حسم ذلك رسمين في كل تطبيق. دون تلك القاعدة، لاحتفظ SVG-Edit بـ C ولأصبح لدى VectorCraft 9 من 20 نجاحًا بدل 11. قارن نموذجا ذكاء اصطناعي مختلفان الصور. وعندما اختلفا، حسم قارئ آخر الأمر، باستخدام النموذج نفسه كأحد الأولين. في SVG-Edit، بدت 15 من 20 رسمًا صحيحة، واحتفظت 14 من تلك بتعديلنا، وبدت 13 أيضًا صحيحة بالعودة إلى Illustrator. في VectorCraft، بدت 12 صحيحة، واحتفظت الـ 12 كلها بتعديلنا، وبدت 11 أيضًا صحيحة بالعودة إلى Illustrator. لم نتمكن من الجزم بالنسبة للثاني عشر، الذي بدا صحيحًا في VectorCraft لكن قارئينا انقسموا حول النسخة بالعودة إلى Illustrator، لذا لدى VectorCraft 19 نتيجة واضحة ولا درجة حرفية. عمل التطبيقان في متصفحات سطح مكتب على أجهزة Mac منفصلة، لذا اختلفت خطوطهما المثبتة؛ أعاد Illustrator فتح النسخ المحفوظة على جهاز Mac واحد. نجح رسم فقط إذا بدا صحيحًا في التطبيق، وأُعيد فتحه في Illustrator دون مطالبة إصلاح مع بقاء تعديلنا، ولا يزال يبدو صحيحًا هناك. تُرك رسم واحد لأن جزءًا أيضًا من رسم آخر في المجموعة، مما ترك 20.\n\nما نقوله عن دعم VectorCraft لـ .ai يأتي من وثائق صانعيه."
+    },
+    "cmp:illustrator:row:open-ai-files.note": {
+      "h": "94a4f929447c",
+      "t": "يقول صانعو VectorCraft إنه يفتح العديد من ملفات .ai. تأتي الأشياء ذات التأثيرات أو التعبئات المتعددة أو بعض الفرش كأشكال عادية. يحتاج SVG-Edit إلى SVG."
+    },
+    "cmp:illustrator:row:draw-and-reshape-curves.note": {
+      "h": "769d957369a4",
+      "t": "يؤدي نقل نقطة واحدة في VectorCraft باستخدام Direct Selection إلى نقل المنحنى المجاور أيضًا. في SVG-Edit تُسمى أداة القلم أداة المسار Path tool."
+    },
+    "cmp:illustrator:row:combine-and-cut-shapes.note": {
+      "h": "60d35445e1d5",
+      "t": "يسمي Illustrator وVectorCraft هذا Pathfinder. لا يوجد في SVG-Edit أداة مطابقة."
+    },
+    "cmp:illustrator:row:gradients.note": {
+      "h": "471180a1a890",
+      "t": "تصنع التطبيقات الثلاثة تدرجات خطية وشعاعية."
+    },
+    "cmp:illustrator:row:several-artboards-in-one-file.note": {
+      "h": "b28f71c224e6",
+      "t": "يعمل SVG-Edit على لوحة رسم واحدة في كل مرة."
+    },
+    "cmp:illustrator:row:text-styles-you-can-reuse.note": {
+      "h": "6f5a7da10256",
+      "t": "غيّر النمط مرة واحدة وسيتبع كل عنوان يستخدمه. ينسق SVG-Edit كل قطعة نص وحدها."
+    },
+    "cmp:illustrator:row:export-artwork.note": {
+      "h": "8cad50b59a76",
+      "t": "يحفظ VectorCraft وSVG-Edit العمل الفني بصيغة SVG وPNG وPDF. PDF في SVG-Edit صورة مسطحة. لم نؤكد تصدير PNG في Adobe Illustrator."
+    },
+    "cmp:illustrator:row:turn-a-picture-into-vector-shapes.note": {
+      "h": "07bb173b640d",
+      "t": "يسمي Illustrator وVectorCraft هذا Image Trace."
+    },
+    "cmp:illustrator:row:save-an-ai-file-someone-else-can-edit.note": {
+      "h": "8c5785b10fd5",
+      "t": "يمكن لـ VectorCraft حفظ .ai، لكن صانعيه يدرجان الطبقات والتأثيرات الحية في الملفات الحقيقية على أنها غير موثوقة. يصدّر SVG-Edit SVG وPNG وPDF مسطحًا، لكن ليس .ai."
+    },
+    "cmp:illustrator:row:edit-svg-files.note": {
+      "h": "0843ba6e480f",
+      "t": "يؤدي إخفاء مجموعة في VectorCraft إلى إخفاء تلك المجموعة فقط وترك بقية المشهد مرئيًا. في SVG-Edit يمكنك فك تجميع مخطط لتغيير تسمية."
+    },
+    "cmp:illustrator:row:share-a-link-for-comments.note": {
+      "h": "9e9219369d9b",
+      "t": "يمكن لـ Illustrator جمع التعليقات على رابط ويب، ولا يحتاج المراجعون إلى حساب Adobe لرابط عام. مع الآخرين، أرسل PDF."
+    },
+    "cmp:illustrator:row:see-each-ink-before-printing.note": {
+      "h": "3961956fb8ae",
+      "t": "يمكن لمعاينة الفصل في VectorCraft إخفاء أحبار فردية؛ يظهر السماوي بدرجات من الرمادي. لم نطبع الرسم."
+    },
+    "cmp:illustrator:row:pdf-x-files-for-printers.note": {
+      "h": "2df38180ccee",
+      "t": "اسأل الطابع عن إصدار PDF/X الذي يستخدمه. يضع SVG-Edit صورة مسطحة داخل PDF الخاص به."
+    },
+    "cmp:illustrator:row:gradient-mesh.note": {
+      "h": "bef5f11aac9d",
+      "t": "يمزج الشبكي الألوان عبر سطح، لتظليل ناعم في رسوم واقعية."
+    },
+    "cmp:illustrator:row:draw-from-a-written-description.note": {
+      "h": "95482133f8a4",
+      "t": "يمكن لـ Illustrator صنع أشكال ومشاهد من مطالبات نصية. لا توجد لدى الآخرين طريقة مدمجة للقيام بذلك."
+    },
+    "cmp:illustrator:row:3d-shapes.note": {
+      "h": "6f4b6f1b8caa",
+      "t": "يصنع VectorCraft أشكال 3D مظللة، لكن دون إضاءة واقعية أو قوام أسطح 3D من Adobe."
+    },
+    "cmp:illustrator:fb[0].love": {
+      "h": "3e0c67db9425",
+      "t": "**تكافح التطبيقات الأخرى لمطابقته.** يبقى بعض الأشخاص لأنه يعرفونه عن ظهر قلب."
+    },
+    "cmp:illustrator:fb[0].miss": {
+      "h": "6429dc910a5f",
+      "t": "**الأعطال والتكلفة** شكاوى شائعة. يجد المبتدئون أيضًا صعوبة في تعلمه."
+    },
+    "cmp:illustrator:fb[0].q[0].text": {
+      "h": "a013d7aef21c",
+      "t": "الاختصارات، وسير العمل كلها محفورة في ذهني. أستمتع به حقًا."
+    },
+    "cmp:illustrator:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:illustrator:fb[1].love": {
+      "h": "4b9f93e693bf",
+      "t": "**يبدو قريبًا من Illustrator**، لذا تنتقل العادات القديمة."
+    },
+    "cmp:illustrator:fb[1].miss": {
+      "h": "533d9b02a77e",
+      "t": "**أقراص الرسم والاستقرار.** في قائمة أخطائه العامة، يبلغ الناس عن أعطال وضربات قلم لا تُسجل."
+    },
+    "cmp:illustrator:fb[1].q[0].text": {
+      "h": "bae440e98ad3",
+      "t": "قضيت أكثر من عقد أبحث عن بديل لـ Illustrator. الذاكرة العضلية وسير العمل المحددة انتصرت. VectorCraft قريب للغاية."
+    },
+    "cmp:illustrator:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:illustrator:fb[2].love": {
+      "h": "eed4e6d967e3",
+      "t": "**يتعامل مع الرسم العرضي** دون عناء."
+    },
+    "cmp:illustrator:fb[2].miss": {
+      "h": "5fabaf84697a",
+      "t": "**ضوابط أسهل في الاستخدام.** افتقد شخص ما أيضًا أدوات لجمع الأشكال وقطعها. معظم هذه التعليقات حول إصدارات أقدم."
+    },
+    "cmp:illustrator:fb[2].q[0].text": {
+      "h": "0c17bd058aec",
+      "t": "إنه مشروع أقدم لكنه يعمل جيدًا بالنسبة لي عندما أحتاج إلى رسم بعض SVG (ليس كثيرًا)."
+    },
+    "cmp:illustrator:fb[2].q[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News, 2015"
+    },
+    "cmp:illustrator:fb[2].q[1].text": {
+      "h": "d2928634b18a",
+      "t": "أداة مفيدة للغاية على الإنترنت لرسم المتجهات."
+    },
+    "cmp:illustrator:fb[2].q[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News, 2013"
+    },
+    "cmp:illustrator:fb[2].q[2].text": {
+      "h": "ac0d3bbab7cd",
+      "t": "يفتقد ميزات مهمة لطرح الأشكال وجمعها وتقاطعها، إلخ."
+    },
+    "cmp:illustrator:fb[2].q[2].source": {
+      "h": "040561a087db",
+      "t": "Hacker News, 2010"
+    },
+    "cmp:illustrator:fb[2].q[3].text": {
+      "h": "951c972dbe0e",
+      "t": "واجهة SVG Edit ليست سهلة الاستخدام حقًا."
+    },
+    "cmp:illustrator:fb[2].q[3].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum, 2023"
+    },
+    "cmp:illustrator:trial.summary": {
+      "h": "611cc2a25e85",
+      "t": "فتحت خريطتنا التي حجمها 35 MB في حوالي 3.5 ثانية في Illustrator وVectorCraft، و4.6 ثانية في SVG-Edit. استغرق حفظها بصيغة SVG أقل من 2.5 ثانية في التطبيقات الثلاثة، وكان VectorCraft الأسرع عند 1.7 ثانية. هذه خريطة مفصلة بشكل غير معتاد. قد يبدو شعار بسيط مختلفًا. استخدمنا إصداري الويب من VectorCraft وSVG-Edit."
+    },
+    "cmp:illustrator:trial.method": {
+      "h": "71a420e7d3a4",
+      "t": "في ديسمبر 24، 2026، قسنا زمن VectorCraft 0.25.3 (إصدار الويب) وSVG-Edit 7.5.0 على Mac mini بشريحة M4 و10 أنوية و16 GB، يعمل بنظامي macOS 26.6.2 وChrome 159. عمل كلاهما في Chrome من خادم صغير على نفس جهاز Mac، بالتناوب. في ديسمبر 25، قسنا Adobe Illustrator 31.0.1 على Mac mini آخر من الطراز نفسه وبنظام macOS نفسه. نفذ كل تطبيق كل مهمة خمس مرات ويُحتسب الزمن الأوسط. قسنا ثلاث مهام منفصلة على خريطة حجمها 35 MB، كل منها على نسخة جديدة: فتحها، وتحويل جزيرة واحدة إلى الأسود وحفظ الخريطة بصيغة SVG. نقرنا دائمًا على الأوامر المرئية ولم نقس بدء التطبيقات. الخريطة صورة مولدة لجزر، 8,100 × 5,400، مع 19,529 رقعة غير منتظمة من 112 نقطة لكل منها وأربع علامات زوايا مربعة. تحتوي هذه الخريطة على تفاصيل أكثر بكثير من شعار أو أيقونة معتادة. يمتد زمن الفتح من أول نقرة على القائمة عبر ملاءمة الخريطة للنافذة، وتحديد رقعة واحدة وإلغاء التحديد. فتحنا خريطة الاختبار، ثم خريطة مختلفة. احتُسب فقط الفتح الأخير لخريطة الاختبار. يمتد زمن اللون من سحب تحديد حول الجزيرة عبر تغيير تعبئتها، وإلغاء التحديد، وتحديد رقعة متغيرة واحدة وإلغائها. يمتد زمن الحفظ من أول نقرة على قائمة الحفظ عبر الخيارات إلى آخر تغيير على الملف. الثانيتان اللتان ننتظرهما للتأكد من انتهاء الملف، وإعادة فتحه للتحقق من التعديلات، ليستا في الزمن. النسخة المحفوظة لها الألوان الأصلية. جمعنا أيضًا جزيرة واحدة على الخريطة. استغرق ذلك أقل من ثانية في التطبيقات الثلاثة، لذا لا يُحتسب. يشمل الفتح في SVG-Edit نقرتين لملاءمة الرسم للنافذة. يلاءمه VectorCraft بنفسه. نمنح النقاط الكاملة لأي تطبيق ضمن عُشر ثانية من الأسرع، ولا نحتسب إلا الانتظار الإضافي بعد ذلك. عندما استبعدنا الجولة نفسها للتطبيقات الثلاثة، حصل SVG-Edit على ما بين 73.4 و81.1. وعندما استبعدنا فقط الجولة الأولى أو الثالثة أو الرابعة لـ VectorCraft، واحدة تلو الأخرى، حصل SVG-Edit على ما بين 73.2 و73.6، أي C. لا يغير استبعاد أي جولة واحدة أبدًا درجة Illustrator وهي B (77.0 إلى 85.4). مع خصم 5% أو إضافتها لأن Illustrator عمل على Mac آخر، يحصل Illustrator على 81.0 إلى 87.0، وVectorCraft على 99.1 إلى 100 وSVG-Edit على 79.2 إلى 81.1. لا تتغير أي درجة حرفية. استمرت التطبيقات الثلاثة في استخدام المعالج بين الخطوات بعد ظهور النتيجة. أوقفنا توقيت كل خطوة عندما ظهرت نتيجتها. على مدى جولة كاملة، استخدم ذلك العمل في الخلفية حوالي 28 إلى 30 ثانية من زمن المعالج في Illustrator، و23 إلى 25 في VectorCraft و10 إلى 11 في SVG-Edit. نمنح كل مهمة عُشر ثانية من الهامش. لو احتُسب لكل نقرة بدلًا من ذلك، لحصلت التطبيقات الثلاثة كلها على A. فتح VectorCraft الخريطة في حوالي 2.1 ثانية في جولتين و3.5 ثانية في الجولات الثلاث الأخرى. لا نعرف السبب. دون الزمن الذي استغرقته فحوصاتنا الخاصة، يحصل Illustrator على 85.5، وVectorCraft على 99.6 وSVG-Edit على 80.5، بالدرجات نفسها. تحقق قارئ منفصل من الصور دون رؤية الأزمنة. بالاستناد إلى صور القارئ بدل نهاية ساعتنا، لا تتغير أي درجة (Illustrator 82.0 إلى 84.1، وSVG-Edit 78.7 إلى 84.0، وVectorCraft 100). تحققنا من نافذة Open في macOS في خطوة واحدة من الفتح مرة أخرى، لأن ساعتنا راقبت فقط صف أزرارها هناك. وجد قارئ منفصل أن التغيير ينتمي إلى المهمة. في بعض خطوات Illustrator لا تزال الصورة الأخيرة تختلف بمستوى أو مستويين من 255 مستوى سطوع، وهو ضمن حد ساعتنا. لو استغرق كل خطوة لم يُثبت استقرار صورتها الأخيرة 57 ملي ثانية إضافية في التطبيقات الثلاثة، لاحتفظ Illustrator وSVG-Edit بدرجتهما B. لو حدث ذلك في بعض التطبيقات فقط، لحصل Illustrator على 78.4 إلى 93.4 وSVG-Edit على 77.1 إلى 90.7، لذا يمكن لأي منهما الوصول إلى A لكن لا ينخفض أبدًا عن B."
+    },
+    "gr:alternatives/illustrator:SVG-Edit:User feedback.s": {
+      "h": "5e440b42ba3f",
+      "t": "لم نتحقق من الآراء المباشرة الـ 40 اللازمة لتقييم آراء المستخدمين لـ SVG-Edit."
+    },
+    "gr:alternatives/illustrator:SVG-Edit:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدًا"
+    }
+  }
+}

@@ -1,0 +1,580 @@
+{
+  "units": {
+    "alt:typora:lead": {
+      "h": "3a05a79e9fd3",
+      "t": "Typora は書きながら Markdown を完成ページとして表示します。**MarkText** や **Zettlr** は無料で同じビューを与え、編集するときにファイルの残りをそのままにできますか？"
+    },
+    "alt:typora:overview": {
+      "h": "460c116564c6",
+      "t": "**MarkText は Typora の完成ページビューを保ちます。** Linux では MarkText で見出しを変えると、触っていない表のテキストが失われました。**Zettlr はテキストを無傷に保ちました。** そして引用と章のツールを追加します。Zettlr では一部の表が依然としてコードのように見えました。"
+    },
+    "alt:typora:orig.intro": {
+      "h": "7ad6c9caae52",
+      "t": "Typora は有料の Markdown エディタで、入力する様子で文章が完成形を取ります。"
+    },
+    "alt:typora:orig.slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "企画 Thirty-six Views of Mount Fuji、北斎の Great Wave とチェックリストをタイトルとする Typora"
+    },
+    "alt:typora:orig.slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "北斎の版画8点、それらのサイズ、部屋、ステータスを示す表を持つ Typora"
+    },
+    "alt:typora:orig.slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "壁ラベルの上に北斎の Red Fuji と、部屋の番号付きリストを持つ Typora"
+    },
+    "alt:typora:orig.slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "サイドバーの一致ファイルと、開いたドキュメントでハイライトされた検索語を持つ Typora"
+    },
+    "alt:typora:orig.rev.intro": {
+      "h": "da0f91b6107c",
+      "t": "**Typora は依然として、$14.99 の一回払いでここで最も洗練された単一ページ Markdown エディタですが、複数章の書籍エクスポートと組み込み引用を省いています。**"
+    },
+    "alt:typora:orig.rev.good[0]": {
+      "h": "547bc4986363",
+      "t": "**書きながらページが見えます。** 画像、チェックリスト、書式付きテキストが1つの綺麗なページに並び、Typora のガイドでは表セルへ直接入力する方法が示されています。"
+    },
+    "alt:typora:orig.rev.good[1]": {
+      "h": "ea7e8e4f9d32",
+      "t": "**表を再入力せずに並べ替えられます。** Typora の表ガイドでは、列をドラッグして新しい順序にする方法が示されています。"
+    },
+    "alt:typora:orig.rev.good[2]": {
+      "h": "a7e378b9d63c",
+      "t": "**一回払いです。** Typora は3台のデバイスで1人向けに税別 $14.99 とし、15日間の無料トライアルが付きます。"
+    },
+    "alt:typora:orig.rev.bad[0]": {
+      "h": "84c64eee8464",
+      "t": "**章のフォルダは分かれたままです。** Typora のガイドではフォルダの検索方法が示されています。すべての章を1ドキュメントとしてエクスポートしてほしいというリクエストは依然として開かれています。"
+    },
+    "alt:typora:orig.rev.bad[1]": {
+      "h": "08395b6d112c",
+      "t": "**Zotero 接続には追加セットアップが必要です。** Typora には組み込みリンクがありません。無料アドオンは別プラグインシステムと Zotero の Better BibTeX を必要とします。試していません。"
+    },
+    "alt:typora:orig.rev.bad[2]": {
+      "h": "e3f1fa6539b5",
+      "t": "**表を編集する前に列を数えてください。** Mac の Typora 無料トライアルでは、見出しよりセルの多い行でセルを編集して保存するとテキストが消えました。表の下の段落を編集しても余分なテキストは影響を受けませんでした。"
+    },
+    "alt:typora:orig.rev.bad[3]": {
+      "h": "364c366b0375",
+      "t": "**すべて置換では一部を見逃すことがあります。** 一致5,149件のドキュメントでは、Typora の［すべて置換］は2回目まで118件を変えずに残しました。Zettlr は一度にすべてを変えました。"
+    },
+    "alt:typora:orig.rev.q[0].text": {
+      "h": "b601af63e4af",
+      "t": "Typora は外にある最高の Markdown 作成体験で、私の意見では Obsidian をも凌駕しています。"
+    },
+    "alt:typora:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:typora:orig.rev.q[1].text": {
+      "h": "6b4c5cddd51e",
+      "t": "使った $15 としては最高です。"
+    },
+    "alt:typora:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:typora:orig.rev.q[2].text": {
+      "h": "527ad62fd014",
+      "t": "Typora や Coda など試しましたが、制限が多すぎて、もっさりして感じました。"
+    },
+    "alt:typora:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:typora:orig.rev.qa[0].q": {
+      "h": "f184321d0177",
+      "t": "Typora を離れても写真は表示されますか？"
+    },
+    "alt:typora:orig.rev.qa[0].a": {
+      "h": "197af2caa436",
+      "t": "**通常の Markdown 画像リンクは表示されます。ただし、そのフォルダも一緒に持っていく場合に限ります。** Typora が文章の横のフォルダへ写真をコピーした場合、同じ名前でそのフォルダも移動してください。HTML タグでサイズ指定した写真は Zettlr でコードとして表示されることがあるため、それを使うページを確認してください。"
+    },
+    "alt:typora:orig.rev.qa[0].sources[0]": {
+      "h": "6db2528466c9",
+      "t": "Typora のガイド"
+    },
+    "alt:typora:orig.rev.qa[1].q": {
+      "h": "9a78392f3751",
+      "t": "Typora で共同作業できますか？"
+    },
+    "alt:typora:orig.rev.qa[1].a": {
+      "h": "f36b7c5e81bb",
+      "t": "**同時にはできません。** ドキュメントは通常のファイルであるため、共有 Dropbox フォルダや Google Drive フォルダに置いて交代できます。"
+    },
+    "alt:typora:orig.rev.qa[1].sources[0]": {
+      "h": "6db2528466c9",
+      "t": "Typora のガイド"
+    },
+    "alt:typora:app:marktext.intro": {
+      "h": "ed26063dea33",
+      "t": "MarkText は、Typora のように文章をその場で書式設定する無料 Markdown エディタです。"
+    },
+    "alt:typora:app:marktext.slides[0].alt": {
+      "h": "0b65c693c232",
+      "t": "ダークテーマの MarkText。1ページに見出し、表、コードブロック、数式があります"
+    },
+    "alt:typora:app:marktext.slides[1].alt": {
+      "h": "6277935f8c39",
+      "t": "ダークテーマの MarkText。潮汐についての草案の横にファイルとセクション見出しがあります"
+    },
+    "alt:typora:app:marktext.rev.intro": {
+      "h": "dfa627009bc2",
+      "t": "**MarkText は無料で Typora のライブ書式付きページに最も近づきますが、Linux での表保存バグと Mac 起動の可能性のある遮断があるため、まずコピーで作業する必要があります。**"
+    },
+    "alt:typora:app:marktext.rev.good[0]": {
+      "h": "500f15d1384b",
+      "t": "**Markdown ソースへ切り替えられます。** ほとんどの書式マークは入力すると消えます。表が間違って見える場合は、保存前にソースビューへ切り替えてください。"
+    },
+    "alt:typora:app:marktext.rev.good[1]": {
+      "h": "03c863f2cb89",
+      "t": "**集中を助けます。** フォーカスモードは、現在の段落以外を薄くし、タイプライターモードはその段落を画面中央へ移動させます。"
+    },
+    "alt:typora:app:marktext.rev.good[2]": {
+      "h": "6266e3f43104",
+      "t": "**無料で、ロック解除するものはありません。** トライアルや、コンピュータ間で移動するライセンスもなく、誰もがコードを読んだり変更したりできます。"
+    },
+    "alt:typora:app:marktext.rev.bad[0]": {
+      "h": "084f4fa51b1a",
+      "t": "**警告なしに表テキストを失うことがあります。** Linux では MarkText 0.24.0 は、見出しより広い表行の余分なセルを隠しました。書式付きページでタイトルを変更して保存すると、それらは永久に消えました。元に戻すでも戻りませんでした。まずコピーで作業してください。ソースビューでの編集（Linux では Ctrl+E）ではテキストが保たれました。"
+    },
+    "alt:typora:app:marktext.rev.bad[1]": {
+      "h": "bd0d638da922",
+      "t": "**公開前にウェブページを確認してください。** エクスポートしたページは、あなたのコンピュータにしか存在しない写真へリンクすることがあります。そのページを他所で開く人は、その写真のコピーとそれを指すリンクが必要になります。"
+    },
+    "alt:typora:app:marktext.rev.bad[2]": {
+      "h": "6b121637f2fd",
+      "t": "**Word ファイルには追加セットアップが必要です。** MarkText のガイドによれば、Pandoc という無料ツールをインストールし、設定でそのメニューをオンにする必要があります。"
+    },
+    "alt:typora:app:marktext.rev.bad[3]": {
+      "h": "777859f20a15",
+      "t": "**Mac が最初に MarkText を遮断することがあります。** Mac のコマンドラインチェックが MarkText ダウンロードを拒否したため、Linux で MarkText をテストしました。"
+    },
+    "alt:typora:app:marktext.rev.q[0].text": {
+      "h": "375ee4c74466",
+      "t": "VS Code と MarkText の間を行き来しています。完璧に仕事をしてくれます。"
+    },
+    "alt:typora:app:marktext.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:typora:app:marktext.rev.q[1].text": {
+      "h": "f4decbe04d70",
+      "t": "Mark Text はかなりバグがあり、データ喪失で何度も苛立ったため勧められません。"
+    },
+    "alt:typora:app:marktext.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "alt:typora:app:marktext.rev.qa[0].q": {
+      "h": "7bfecdf1a222",
+      "t": "MarkText は再び積極的にメンテナンスされていますか？"
+    },
+    "alt:typora:app:marktext.rev.qa[0].a": {
+      "h": "443eec6525ee",
+      "t": "**はい。長い休止の後に再開しました。** 4年以上の中断を経て、MarkText は2026年5月に完成版のリリースを再開し、バージョン 0.24.0 は2026年12月1日に出ました。"
+    },
+    "alt:typora:app:marktext.rev.qa[0].sources[0]": {
+      "h": "e2dacc045f5a",
+      "t": "MarkText のリリース"
+    },
+    "alt:typora:app:marktext.rev.qa[1].q": {
+      "h": "a54b0d0a234f",
+      "t": "Typora フォルダを MarkText へ移すのはどれほど簡単ですか？"
+    },
+    "alt:typora:app:marktext.rev.qa[1].a": {
+      "h": "85eb786e1e98",
+      "t": "**ファイルについてはシンプルですが、Typora のテーマは置いていかれます。**［ファイル］、続いて［フォルダを開く］を選ぶとファイルをサイドに表示でき、代わりに MarkText 自身のテーマから選べます。"
+    },
+    "alt:typora:app:marktext.rev.qa[1].sources[0]": {
+      "h": "1c601622487f",
+      "t": "MarkText のガイド"
+    },
+    "alt:typora:app:marktext.rev.qa[1].sources[1]": {
+      "h": "1c601622487f",
+      "t": "MarkText のガイド"
+    },
+    "alt:typora:app:marktext.rev.qa[1].sources[2]": {
+      "h": "1c601622487f",
+      "t": "MarkText のガイド"
+    },
+    "alt:typora:app:zettlr.intro": {
+      "h": "10dc9ce00233",
+      "t": "Zettlr は、出典、脚注、締切とともに書く人向けの無料 Markdown エディタです。"
+    },
+    "alt:typora:app:zettlr.slides[0].alt": {
+      "h": "e180f52445a1",
+      "t": "左に4章、1つ目に北斎の Great Wave、右に目次を表示する Zettlr"
+    },
+    "alt:typora:app:zettlr.slides[1].alt": {
+      "h": "b6a7d9266f45",
+      "t": "4ファイルにわたる「mountain」の一致6件を開いた章の横に表示する Zettlr"
+    },
+    "alt:typora:app:zettlr.slides[2].alt": {
+      "h": "6623ce291375",
+      "t": "HTML に設定されたエクスポートメニューを章の上に開いた Zettlr"
+    },
+    "alt:typora:app:zettlr.rev.intro": {
+      "h": "c47682da1de7",
+      "t": "**Zettlr は論文、書籍、引用付き作業ではより強い選択ですが、セットアップが多くかかり、一部の Markdown 記号や表が無地のテキストのように見えます。**"
+    },
+    "alt:typora:app:zettlr.rev.good[0]": {
+      "h": "881f4b473caf",
+      "t": "**フォルダが書籍になることがあります。** Zettlr のガイドによれば、各章を別ファイルに保ち、フォルダをプロジェクトに変え、選んだ順序で1つの完成ドキュメントとして保存できます。"
+    },
+    "alt:typora:app:zettlr.rev.good[1]": {
+      "h": "6bb4c1581565",
+      "t": "**書きながら出典を引用できます。** Linux では @ と著者名の一部を入力すると、ライブラリから一致エントリが現れ、Zettlr のガイドでは Zotero からエクスポートしたライブラリの接続方法が説明されています。"
+    },
+    "alt:typora:app:zettlr.rev.good[2]": {
+      "h": "e7199efc2915",
+      "t": "**Word エクスポートに追加インストールは不要です。** Zettlr のガイドによれば、Typora では別売りインストールが必要なツールである Pandoc が含まれます。Word ドキュメントを Markdown に変えることもできます。"
+    },
+    "alt:typora:app:zettlr.rev.bad[0]": {
+      "h": "46eddc643581",
+      "t": "**印刷した論文のようなレイアウトの PDF には追加セットアップが必要です。** Zettlr のガイドによれば、単独ではシンプルな PDF を作ります。レイアウトをより制御するには、通常 LaTeX という無料プログラムが必要です。"
+    },
+    "alt:typora:app:zettlr.rev.bad[1]": {
+      "h": "c01fb2b5417d",
+      "t": "**学習が必要です。** 引用、プロジェクト、エクスポートプロファイルにはそれぞれ設定があります。書き込むページだけが欲しい場合、それは通り過ぎることが多いものになります。"
+    },
+    "alt:typora:app:zettlr.rev.bad[2]": {
+      "h": "b5c346ea589c",
+      "t": "**表が未完成に見えることがあります。** Linux では Zettlr は一部の表を無地テキストとして表示しました。"
+    },
+    "alt:typora:app:zettlr.rev.q[0].text": {
+      "h": "1b3561cd0c08",
+      "t": "私は主な対象読者ではありませんが、最後の SF 小説（The Grandmaster's Gamble）を完全に Zettlr と Pandoc で書きました。"
+    },
+    "alt:typora:app:zettlr.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:typora:app:zettlr.rev.q[1].text": {
+      "h": "dc21fc51d117",
+      "t": "Zettlr は本当に気に入っていますが、Markdown が背後で変わってドキュメントを開いたままにすると、いつもクラッシュしてしまいます。"
+    },
+    "alt:typora:app:zettlr.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:typora:app:zettlr.rev.q[2].text": {
+      "h": "1979d4cf6d53",
+      "t": "全体として、科学的なノート取りや Zettelkasten には本当によいツールだと思います。ただし博士課程を辞めたため、最近はあまり使っていません。"
+    },
+    "alt:typora:app:zettlr.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:typora:app:zettlr.rev.qa[0].q": {
+      "h": "85e62a7c5ad0",
+      "t": "Zettlr のビューは Typora のものにどれほど近いですか？"
+    },
+    "alt:typora:app:zettlr.rev.qa[0].a": {
+      "h": "75ab3332f10c",
+      "t": "**それほどシームレスではありません。** どの要素を完成形で表示するかは選べますが、テストでは一部の Markdown 記号が目に見えるままで、HTML タグでサイズ指定した写真はコードとして現れました。"
+    },
+    "alt:typora:app:zettlr.rev.qa[0].sources[0]": {
+      "h": "e1160b280cef",
+      "t": "Zettlr のガイド"
+    },
+    "alt:typora:app:zettlr.rev.qa[1].q": {
+      "h": "683aa46e49f3",
+      "t": "Zettlr からエクスポートするには LaTeX が必要ですか？"
+    },
+    "alt:typora:app:zettlr.rev.qa[1].a": {
+      "h": "67028fda96a8",
+      "t": "**印刷形式の PDF にのみ必要です。** 通常の Markdown で書き、Word、ウェブページ、シンプルな PDF へ単独で保存できます。印刷した論文のようなレイアウトの PDF には、通常 LaTeX が必要です。"
+    },
+    "alt:typora:app:zettlr.rev.qa[1].sources[0]": {
+      "h": "e1160b280cef",
+      "t": "Zettlr のガイド"
+    },
+    "alt:typora:app:zettlr.rev.qa[2].q": {
+      "h": "d880114dfc68",
+      "t": "Zettlr は Zotero とどれほどよく同期しますか？"
+    },
+    "alt:typora:app:zettlr.rev.qa[2].a": {
+      "h": "9e655936b206",
+      "t": "**Better BibTeX を追加すればよく同期します。** その無料プラグインで Zotero ライブラリをエクスポートするときに［常に更新］を選び、ファイルが変わると Zettlr が気づきます。なければ、新しい出典ごとに再エクスポートすることになります。"
+    },
+    "alt:typora:app:zettlr.rev.qa[2].sources[0]": {
+      "h": "e1160b280cef",
+      "t": "Zettlr のガイド"
+    },
+    "alt:typora:out:marktext.action": {
+      "h": "9d94b7733190",
+      "t": "MarkText にアクセス"
+    },
+    "alt:typora:out:zettlr.action": {
+      "h": "0b071c5f7057",
+      "t": "Zettlr にアクセス"
+    },
+    "alt:typora:compat.heading": {
+      "h": "b96f03e8e8f4",
+      "t": "Typora フォルダを MarkText や Zettlr で開けますか？"
+    },
+    "alt:typora:compat.body": {
+      "h": "1b73749c2a7d",
+      "t": "**MarkText では Word ファイルに追加セットアップが必要です。** MarkText のガイドによれば、Pandoc をインストールし、設定でそのメニューをオンにします。表が広い場合はまずコピーで作業してください。"
+    },
+    "alt:typora:compat.evidence": {
+      "h": "1c601622487f",
+      "t": "MarkText のガイド"
+    },
+    "alt:typora:compat.table.takeaway": {
+      "h": "9fb0e257d4ff",
+      "t": "Markdown ファイルは移ります。テーマと一部の表の詳細は変更なしではついてきません。"
+    },
+    "alt:typora:compat.table.caption": {
+      "h": "930b74616ec4",
+      "t": "Linux では、公開 Markdown ファイル18件のうち MarkText で合格したのは8件、Zettlr で合格したのは3件でした。Typora 自身はそのうち7件を正しく得ました。"
+    },
+    "alt:typora:compat.table.col[0]": {
+      "h": "f8ca1b5f4f2e",
+      "t": "Markdown フォルダ"
+    },
+    "alt:typora:compat.table.col[1]": {
+      "h": "e3fe2a3fe52c",
+      "t": "表"
+    },
+    "alt:typora:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "期待できること"
+    },
+    "alt:typora:compat.table.row[0].c[0]": {
+      "h": "73891669dc3d",
+      "t": "フォルダを開く"
+    },
+    "alt:typora:compat.table.row[0].c[1]": {
+      "h": "dacdab16b1b8",
+      "t": "余分なセルが危険"
+    },
+    "alt:typora:compat.table.row[0].c[2]": {
+      "h": "a94666a5e730",
+      "t": "［ファイル］、続いて［フォルダを開く］を選んでください。Typora のテーマはついてきません。Linux では書式付きビューが余分な表セルを隠し、保存時に消しました。ソースビューでは無傷に保ちました。"
+    },
+    "alt:typora:compat.table.row[1].c[0]": {
+      "h": "73891669dc3d",
+      "t": "フォルダを開く"
+    },
+    "alt:typora:compat.table.row[1].c[1]": {
+      "h": "d8200d84843e",
+      "t": "一部の表がコードのように見える"
+    },
+    "alt:typora:compat.table.row[1].c[2]": {
+      "h": "f86a07f3ecce",
+      "t": "Linux では見出しを変えてもファイルの残りは無傷でした。切り替える前に、写真と表付きの章を試してください。"
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora は税別 $14.99 の一回払いで、3台のデバイスで1人向けです。15日間無料です。2026年12月に確認しました。"
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "Typora の代替ソフトを見る"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "企画 Thirty-six Views of Mount Fuji、北斎の Great Wave とチェックリストをタイトルとする Typora"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "北斎の版画8点、それらのサイズ、部屋、ステータスを示す表を持つ Typora"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "壁ラベルの上に北斎の Red Fuji と、部屋の番号付きリストを持つ Typora"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "サイドバーの一致ファイルと、開いたドキュメントでハイライトされた検索語を持つ Typora"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "オープンソースにこだわらない場合、リンクしたノート用"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "複数章を1ドキュメントとしてエクスポートできますか？"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlr では章とその順序を選べます。** ノートはエクスポートに現れずに同じフォルダに留まれます。章を追加したり名前を変えたりした場合は、一覧を手で更新してください。Typora でのこの機能リクエストは依然として開かれています。"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "左に4章、右に開いた章の目次を表示する［プレビュー］の Zettlr"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "Zettlr でプロジェクトを設定する方法"
+    },
+    "cmp:typora:takeaway": {
+      "h": "c8fc48c5aae7",
+      "t": "**Typora の動作が好きでオープンソースが欲しい場合は MarkText へ切り替えてください。** ファイルに表がある場合はまずコピーで試してください。\n\n**論文、書籍、出典付きの何かを書いている場合は Zettlr へ切り替えてください。**\n\n**Typora のままにすべき人は誰ですか？** 買って楽しんでいるなら留まってください。洗練され、依然としてアップデートされ、ファイルが決してロックされません。いつでも気が変わります。"
+    },
+    "cmp:typora:method": {
+      "h": "2b3617040347",
+      "t": "Mac で Typora 1.14.18 の企画展プランと Zettlr 4.11.1 の4章ガイドを開きました。Linux では MarkText 0.24.0 と Zettlr 4.11.1 で表の多くの機能を試し、MarkText からウェブページを保存しました。Linux では、同じ公開ファイル20件のそれぞれで MarkText と Zettlr の見出しを変え、ファイルを保存して、コマンドラインツールで元ファイルと比較しました。MarkText は表からテキストを失いました。Zettlr はテキストを無傷に保ちました。ファイル20件を編集しましたが、数えるのは18件です。2件は別のものの中国語とアラビア語翻訳であり、Vue の入門です。18件のうち1件は短い脚注サンプルのみです。ファイルが合格するには、テストしたエディタで正しく見え、私たちの編集を所定に置いて保存したコピーが新しい問題なく Typora で開く必要がありました。また、各元のファイルを Typora で開き、最初の見出しを変えて、保存して開き直しました。Typora が同じものを表示する場合でも、欠落や誤ったテキスト、表、リンク、コードのような目に見える不具合を数えました。フォント、色、間隔の違い、ファイルと一緒に提供されなかったりオンラインで読み込めなかったりする写真、{width=200px} のような写真設定、GitHub でも無地テキストとして表示される ::: ボックスのようなウェブサイト固有のマークは数えませんでした。AI モデルがスクリーンショットを判定しました。写真、設定、マークの扱いは最初のラウンドの後に決め、その後他の AI モデルに影響を受けたファイルを MarkText と Typora で再判定させました。以前の結果は見せていません。Zettlr では、そのファイルは HTML がテキストとして表示されたため失敗し、再判定しませんでした。他のエディタで保存されて Typora で開き直したコピーについては、変わったものだけを数えました。Linux では MarkText の Focus モードと Typewriter モードが説明どおりに一緒に機能しました。MarkText を Mac で使うこと、大きなドキュメント向け修正のテスト、Word ファイルの保存はしていません。その1つのウェブページを除き、他の形式への保存については作成者のガイドから言っています。MarkText の開く写真と、そのアウトラインを示す写真の両方を撮りました。MarkText 自身の写真は表とコードを示します。Typora の写真はフォルダ検索を示します。表でテストしたと書いていない場合は、答えは作成者のガイド、アプリのコード、GitHub の公開リクエスト、または Typora の Zotero アドオンについてはそのアドオン自体のページから得ています。Apple の行については、MarkText を開かずに3つのダウンロードすべてで Mac 自身のコマンドラインチェックを実行しました。料金は各作成者自身のページから得ています。\n\n各レポートは、自分の使い方を説明する1人のものです。各アプリの出典は、そのレポートとともに挙げられています。レポートはパターンを示し、みんなの考えを示すものではありません。壊れたときに人々が行くため、バグレポート一覧は決して採点しません。Typora レポートの多くは Hacker News から得ており、そこはプログラマーを引きつけます。\n\n写真の企画展はサンプルプランです。版画は Katsushika Hokusai の本物の作品であり、The Met の Open Access コレクションからのものです。"
+    },
+    "cmp:typora:row:format-in-place.note": {
+      "h": "eefb18ef67df",
+      "t": "3つすべてが入力する様子で文章を書式設定します。MarkText と Zettlr は私たちのファイルで一部の記号を目に見えるままにしました。"
+    },
+    "cmp:typora:row:tables.note": {
+      "h": "494652e81699",
+      "t": "MarkText は見出しより広い表行からテキストを失うことがあります。タブ区切りテキスト2行を貼り付けると、すべてが1セルに入りました。"
+    },
+    "cmp:typora:row:export-pdf.note": {
+      "h": "66e11979ec71",
+      "t": "Zettlr は単独でシンプルな PDF を作ります。印刷した論文のようなレイアウトには、通常 LaTeX という別のプログラムが必要です。"
+    },
+    "cmp:typora:row:export-word.note": {
+      "h": "c7e10d90e80d",
+      "t": "Typora と MarkText では、これに Pandoc という無料ヘルパーが必要です。MarkText では設定でそのメニューもオンにします。Zettlr には組み込まれています。"
+    },
+    "cmp:typora:row:footnotes.note": {
+      "h": "6df6ece0922b",
+      "t": "MarkText では、その Markdown 優先設定でオンにします。"
+    },
+    "cmp:typora:row:citations.note": {
+      "h": "bbef8f0c5dc0",
+      "t": "Typora には組み込みがありません。typora-plugin-zotero という無料アドオンが Typora と Zotero を接続するよう設計されています。別プラグインシステムと Better BibTeX という Zotero プラグインが必要で、どちらも手で設定します。試していません。MarkText 0.24.0 では文献管理へのリンクは見つからず、引用リクエストは依然として開かれています。Zettlr では、まず Zotero ライブラリをファイルへ保存します。"
+    },
+    "cmp:typora:row:one-document.note": {
+      "h": "7da3e0d5af87",
+      "t": "Zettlr ではフォルダが1つのプロジェクトになることがあります。Typora と MarkText では人々がこれを求めており、リクエストは依然として開かれています。"
+    },
+    "cmp:typora:row:slides.note": {
+      "h": "35bc5bedbc6e",
+      "t": "Zettlr のスライドはブラウザで開きます。Typora ではこれに Pandoc が必要です。"
+    },
+    "cmp:typora:row:daily-count.note": {
+      "h": "d51b5e11ce25",
+      "t": "Typora と MarkText はドキュメントの単語数を数えます。MarkText 0.24.0 のコードでは日次合計は見つかりませんでした。Typora のガイドには言及がなく、コードは公開されていないため、否定はできません。"
+    },
+    "cmp:typora:row:phone.note": {
+      "h": "97e34693087d",
+      "t": "3つすべてコンピュータ専用です。"
+    },
+    "cmp:typora:row:mac-check.note": {
+      "h": "4b6ed88b5642",
+      "t": "Mac 自身のコマンドラインチェックは Typora と Zettlr を合格させ、MarkText を拒否しました。MarkText の作成者は、開く前に Terminal コマンドを実行するよう伝えます。"
+    },
+    "cmp:typora:fb[0].love": {
+      "h": "51b460986cf1",
+      "t": "**Typora は入力する様子で完成ページを表示します。** 障害になるものが少ない点を人々が愛しています。その数学と、貼り付けた写真の扱いも称賛を得ます。"
+    },
+    "cmp:typora:fb[0].q[0].text": {
+      "h": "e32463d4223c",
+      "t": "Typora は外にある最高の Markdown 作成体験で、私の意見では Obsidian をも凌駕しています。Markdown と関わるたびに使えたらと思います。"
+    },
+    "cmp:typora:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:typora:fb[0].q[1].text": {
+      "h": "518a1d24fdd9",
+      "t": "Typora で入力する代わりに考えてノートを取るのは神の贈り物です。使った $15 としては最高です。Markdown でチェック可能なリスト項目として TODO を書き、1つずつ消していくことや、同じ md で異なる見出しのもとにノートを追跡することは、素晴らしく機能します。"
+    },
+    "cmp:typora:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "cmp:typora:qa[0][0]": {
+      "h": "3acb64132636",
+      "t": "Typora は無料ですか？"
+    },
+    "cmp:typora:qa[0][1]": {
+      "h": "81999feafce8",
+      "t": "いいえ。15日間無料で試せます。その後は税別 $14.99 の一回払いです。"
+    },
+    "cmp:typora:qa[0][2]": {
+      "h": "7a8881a33145",
+      "t": "Typora の料金"
+    },
+    "cmp:typora:qa[1][0]": {
+      "h": "da450ceb7f44",
+      "t": "Typora はオープンソースですか？"
+    },
+    "cmp:typora:qa[1][1]": {
+      "h": "82053a3fad78",
+      "t": "いいえ。MarkText と Zettlr はオープンソースです。"
+    },
+    "cmp:typora:qa[1][2]": {
+      "h": "0c80e8d4af91",
+      "t": "GitHub 上の Typora"
+    },
+    "cmp:typora:qa[2][0]": {
+      "h": "b2f55b3c1f56",
+      "t": "最良の無料 Typora 代替ソフトは何ですか？"
+    },
+    "cmp:typora:qa[2][1]": {
+      "h": "c119ea3c22df",
+      "t": "**MarkText が同じ単一で綺麗なページに最も近いマッチです。** ただし Linux では見出しを変えて保存すると表の一部が失われたため、まずコピーで試してください。**Zettlr は長い作業や学術的な作業ではよりよい選択です。**"
+    },
+    "cmp:typora:qa[2][2]": {
+      "h": "9964a33f0263",
+      "t": "Zettlr"
+    },
+    "cmp:typora:qa[3][0]": {
+      "h": "c654b53f351e",
+      "t": "Typora ファイルを別のアプリで開けますか？"
+    },
+    "cmp:typora:qa[3][1]": {
+      "h": "7115903a52a4",
+      "t": "はい。それらは通常の Markdown ファイルであるため、ほぼどの Markdown エディタでも開けます。"
+    },
+    "cmp:typora:qa[3][2]": {
+      "h": "40a0116928ea",
+      "t": "Typora クイックスタート"
+    },
+    "cmp:typora:qa[4][0]": {
+      "h": "885e5cf835c8",
+      "t": "Typora は iPhone や Android で機能しますか？"
+    },
+    "cmp:typora:qa[4][1]": {
+      "h": "e74d9ea09ede",
+      "t": "いいえ。Mac、Windows、Linux 向けです。"
+    },
+    "cmp:typora:qa[4][2]": {
+      "h": "bbbc057c39df",
+      "t": "Typora が動作する場所"
+    },
+    "gr:alternatives/typora:MarkText:Performance.s": {
+      "h": "901377a7ebb1",
+      "t": "MarkText のリリースノートでは Mac ダウンロードが未署名であり、Mac 自身のコマンドラインチェックが私たちのコピーを拒否したため、計測しませんでした。"
+    },
+    "gr:alternatives/typora:MarkText:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/typora:Typora:Performance.s": {
+      "h": "2ee38b374d64",
+      "t": "評価用に Typora と Zettlr の速度は計測していません。一回限りの1.8 MB の書籍でのチェックでは、各コマンドの約1.25秒後に確認しました。両方のエディタともその時点でテキストを挿入し、書籍全体で単語を置換していました。Zettlr はテキスト全体の切り取りもしていました。Typora はそのステップをまだ作業中でした。Typora は私たちの3.7 MB ファイルを開きませんでした。"
+    },
+    "gr:alternatives/typora:Typora:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/typora:Typora:Development.s": {
+      "h": "e6d09f6b428f",
+      "t": "Typora は2026年4月にバージョン1.13を、7月に1.14を公開しましたが、その一覧では一部のアップデートに日付がありません。"
+    },
+    "gr:alternatives/typora:Typora:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:alternatives/typora:Zettlr:Performance.s": {
+      "h": "2ee38b374d64",
+      "t": "評価用に Typora と Zettlr の速度は計測していません。一回限りの1.8 MB の書籍でのチェックでは、各コマンドの約1.25秒後に確認しました。両方のエディタともその時点でテキストを挿入し、書籍全体で単語を置換していました。Zettlr はテキスト全体の切り取りもしていました。Typora はそのステップをまだ作業中でした。Typora は私たちの3.7 MB ファイルを開きませんでした。"
+    },
+    "gr:alternatives/typora:Zettlr:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}

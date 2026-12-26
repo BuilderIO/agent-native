@@ -1,0 +1,836 @@
+{
+  "units": {
+    "alt:autocad:lead": {
+      "h": "8472fe8f4320",
+      "t": "بعض مستخدمي AutoCAD يحتاجون أكثر من رسم يستطيعون طباعته. هل يستطيع CADCraft أو LibreCAD أو QCAD Community تحرير مخطط وإعادته بتنسيق يستطيعه المسوّد التالي استخدامه؟"
+    },
+    "alt:autocad:overview": {
+      "h": "109d5884ff14",
+      "t": "تفتح التطبيقات الثلاثة كلها رسوم DXF، لكن أيًا منها لم يُعد واحدًا دون تغيير سوى تحريرنا. لا تستطيع نسخة Agent-Native من CADCraft فتح ملفات DWG أو إرفاق رسوم مرتبطة، رغم أن وثائق CADCraft تقول إن تطبيق سطح المكتب يستطيع كليهما. على Linux، لم يستطع LibreCAD وQCAD Community فتح ملفات DWG التي جربناها، وفقد كلاهما محتوى ورقيات عندما حفظنا DXF."
+    },
+    "alt:autocad:orig.intro": {
+      "h": "c6b0b2b43fa7",
+      "t": "يتيح لك AutoCAD كتابة الأوامر أسفل الرسم."
+    },
+    "alt:autocad:orig.good": {
+      "h": "017c4cd09fe0",
+      "t": "**احتفظ بالرسم في DWG.** عندما يريد عميل ملف AutoCAD قابلًا للتحرير عودة، يمكنك العمل بالتنسيق الأصلي. تجمع أداة eTransmit من Autodesk الرسم مع ملفاته المرتبطة."
+    },
+    "alt:autocad:orig.bad": {
+      "h": "a1e112a3a8ab",
+      "t": "**الاشتراك يتراكم.** تدرج Autodesk مقعدًا أمريكيًا واحدًا بسعر 2,095 $ سنويًا أو 260 $ مدفوعة شهريًا. توفر Autodesk أيضًا تجربة 15 يومًا."
+    },
+    "alt:autocad:orig.slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "مخطط طابق مكتب في AutoCAD for Mac مع صفوف مكاتب وكراسٍ خضراء مختارة ولوحة أشكال متكررة"
+    },
+    "alt:autocad:orig.rev.intro": {
+      "h": "599de25ae27a",
+      "t": "إذا عرفت الاختصارات بالفعل، يمكنك بدء خط أو قص جدار دون الوصول إلى قائمة."
+    },
+    "alt:autocad:orig.rev.good[0]": {
+      "h": "017c4cd09fe0",
+      "t": "**احتفظ بالرسم في DWG.** عندما يريد عميل ملف AutoCAD قابلًا للتحرير عودة، يمكنك العمل بالتنسيق الأصلي. تجمع أداة eTransmit من Autodesk الرسم مع ملفاته المرتبطة."
+    },
+    "alt:autocad:orig.rev.good[1]": {
+      "h": "f27dd6bec2ec",
+      "t": "**ارسم من لوحة المفاتيح.** يحب مستخدم كيف يتيح AutoCAD لهم كتابة الأوامر أثناء الرسم."
+    },
+    "alt:autocad:orig.rev.good[2]": {
+      "h": "022cf07766a1",
+      "t": "**أدر الورقيات عبر الرسوم.** تجمّع إدارة مجموعات الورقيات من Autodesk ورقيات مشروع كامل، حتى عندما تعيش في ملفات منفصلة."
+    },
+    "alt:autocad:orig.rev.bad[0]": {
+      "h": "a1e112a3a8ab",
+      "t": "**الاشتراك يتراكم.** تدرج Autodesk مقعدًا أمريكيًا واحدًا بسعر 2,095 $ سنويًا أو 260 $ مدفوعة شهريًا. توفر Autodesk أيضًا تجربة 15 يومًا."
+    },
+    "alt:autocad:orig.rev.bad[1]": {
+      "h": "f5f426a6f921",
+      "t": "**تعلم الأوامر يستغرق وقتًا.** ما يزال مستخدم جديد يشعر بالضياع بعد يومين من الدروس."
+    },
+    "alt:autocad:orig.rev.q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "أحب شخصيًا تكامل لوحة المفاتيح وسطر الأوامر في AutoCAD، يجعله سير عمل فعالًا وملموسًا"
+    },
+    "alt:autocad:orig.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:autocad:orig.rev.q[1].text": {
+      "h": "6010c482781d",
+      "t": "جربت تعلم أساسيات AutoCAD لكن بعد يومين من الدروس ما أزال أشعر بالإرهاق."
+    },
+    "alt:autocad:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:autocad:orig.rev.link": {
+      "h": "6d42f5705baa",
+      "t": "زيارة AutoCAD"
+    },
+    "alt:autocad:orig.rev.qa[0].q": {
+      "h": "62e4125bbe8d",
+      "t": "هل يمكنني الدفع مقابل شهر واحد فقط من AutoCAD؟"
+    },
+    "alt:autocad:orig.rev.qa[0].a": {
+      "h": "bcdc9f7d9e2a",
+      "t": "**نعم.** تدرج Autodesk اشتراكًا أمريكيًا شهريًا بسعر 260 $. الرقم الشهري الأقل على الخطة السنوية متوسط على السنة."
+    },
+    "alt:autocad:orig.rev.qa[0].sources[0]": {
+      "h": "2ae14561c825",
+      "t": "تسعير Autodesk في الولايات المتحدة"
+    },
+    "alt:autocad:orig.rev.qa[1].q": {
+      "h": "d099e0886881",
+      "t": "كيف أرسل DWG مع الرسوم التي يرتبط بها؟"
+    },
+    "alt:autocad:orig.rev.qa[1].a": {
+      "h": "cd40d266d659",
+      "t": "**استخدم eTransmit.** تقول Autodesk إنه يجمع الرسم وتابعياته في حزمة. تحقق من قائمة الملفات للمسح والمراجع الأخرى التي يحتاجها متلقيك."
+    },
+    "alt:autocad:orig.rev.qa[1].sources[0]": {
+      "h": "a98e30f143ce",
+      "t": "Autodesk حول حزم الرسوم"
+    },
+    "alt:autocad:orig.rev.qa[2].q": {
+      "h": "54933a9a7599",
+      "t": "هل يمكنني طلب DXF يستطيع QCAD Community قراءته؟"
+    },
+    "alt:autocad:orig.rev.qa[2].a": {
+      "h": "f22cc0a2208b",
+      "t": "**نعم.** اطلب من مستخدم AutoCAD حفظ نسخة DXF واختيار نسخة 2000. يسميه QCAD اسم R15."
+    },
+    "alt:autocad:orig.rev.qa[2].sources[0]": {
+      "h": "bc9e891cb128",
+      "t": "AutoCAD Save As"
+    },
+    "alt:autocad:orig.rev.qa[2].sources[1]": {
+      "h": "5b28ada950c0",
+      "t": "تنسيقات QCAD"
+    },
+    "alt:autocad:app:cadcraft.intro": {
+      "h": "319a944b2ca4",
+      "t": "يحتفظ CADCraft بعادة AutoCAD لسطر أوامر أسفل الرسم ولوحة Properties على اليمين."
+    },
+    "alt:autocad:app:cadcraft.good": {
+      "h": "5b9ff742ed07",
+      "t": "**أظهر مخططًا بمقياس.** يُظهر دليل CADCraft كيفية وضع عرض مقيّس لرسم على ورقة."
+    },
+    "alt:autocad:app:cadcraft.bad": {
+      "h": "064055adef65",
+      "t": "**لا تستطيع نسخة Agent-Native فتح DWG.** اطلب DXF بدلًا من ذلك. لا يوجد حفظ تلقائي في تطبيق الويب أيضًا، لذا علامة تبويب غير محفوظة عمل مفقود."
+    },
+    "alt:autocad:app:cadcraft.slides[0].alt": {
+      "h": "3bd69a56820d",
+      "t": "لوحتنا النموذجية في CADCraft مع الدائرة اليسرى مختارة ونصف قطرها 49 ظاهر على اليمين"
+    },
+    "alt:autocad:app:cadcraft.slides[1].alt": {
+      "h": "a7308acc73ed",
+      "t": "ثلاث دوائر على شبكة CADCraft مع Tool Sets وLayers وProperties مفتوحة. يفتح المؤشر قائمة File، يتحرك للأسفل إلى Save، ثم ينقر File مجددًا لإغلاق القائمة دون حفظ."
+    },
+    "alt:autocad:app:cadcraft.slides[1].clip.alt": {
+      "h": "a7308acc73ed",
+      "t": "ثلاث دوائر على شبكة CADCraft مع Tool Sets وLayers وProperties مفتوحة. يفتح المؤشر قائمة File، يتحرك للأسفل إلى Save، ثم ينقر File مجددًا لإغلاق القائمة دون حفظ."
+    },
+    "alt:autocad:app:cadcraft.slides[2].alt": {
+      "h": "c6613d3983ac",
+      "t": "مخطط طابق صغير في CADCraft مع أبعاده وقائمة الطبقات بجانبه"
+    },
+    "alt:autocad:app:cadcraft.rev.intro": {
+      "h": "ddc241359823",
+      "t": "يثبّت Agent-Native الطبعة الإلكترونية من CADCraft، التي تعمل من DXF. تطبيق سطح المكتب هو الطبعة الموثقة لملفات DWG والرسوم المرتبطة."
+    },
+    "alt:autocad:app:cadcraft.rev.good[0]": {
+      "h": "26b48fbb7fdd",
+      "t": "**أظهر مخططًا بمقياس.** يصف دليل CADCraft كيفية ضبط مقياس عرض على ورقة. يمكنك الاحتفاظ بالرسم نفسه بحجمه الكامل."
+    },
+    "alt:autocad:app:cadcraft.rev.good[1]": {
+      "h": "01f9258c015f",
+      "t": "**املأ لوحة دون تغطية الثقوب.** في CADCraft web 0.21.0، بقيت الثقوب واضحة وبقيت التظليل قابلًا للتحرير بعد إعادة فتح DXF. طبعت قطعة أحادية اللون التظليل السماوي بالأسود على صفحة A4 واحدة."
+    },
+    "alt:autocad:app:cadcraft.rev.bad[0]": {
+      "h": "b2d45f8e6be5",
+      "t": "**لا تستطيع نسخة Agent-Native فتح DWG.** اطلب DXF بدلًا من ذلك. لا يوجد حفظ تلقائي في تطبيق الويب، لذا احفظ كثيرًا."
+    },
+    "alt:autocad:app:cadcraft.rev.bad[1]": {
+      "h": "874de971bc2e",
+      "t": "**اطلب رسمًا مكتفيًا ذاتيًا.** يوثق CADCraft الرسوم المرتبطة فقط لتطبيق سطح المكتب الخاص به. يرفض تطبيق الويب مرفق DWG لصالح DXF، وDXF مرتبط يُفتح في علامة منفصلة بدلًا من ذلك."
+    },
+    "alt:autocad:app:cadcraft.rev.bad[2]": {
+      "h": "90bba9a7b28a",
+      "t": "**احتفظ بنسخة من إعدادات قطعتك.** يقول CADCraft إنه لا يستطيع قراءة ملفات CTB أو STB الثنائية من AutoCAD، التي تتحكم في كيفية ظهور الخطوط على الورق."
+    },
+    "alt:autocad:app:cadcraft.rev.q[0].text": {
+      "h": "01a433e00a87",
+      "t": "إنه الآن محركي اليومي لمشاريعي الخاصة"
+    },
+    "alt:autocad:app:cadcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:autocad:app:cadcraft.rev.q[1].text": {
+      "h": "d7aad936b177",
+      "t": "أقوده عبر جسر MCP، ونهج الوكيل أولًا هو تمامًا ما تفتقده مهنتنا."
+    },
+    "alt:autocad:app:cadcraft.rev.q[1].source": {
+      "h": "52f27b8ed201",
+      "t": "GitHub, 2026, حول استخدام وكيل ذكاء اصطناعي"
+    },
+    "alt:autocad:app:cadcraft.rev.q[2].text": {
+      "h": "dc2ddee48ac9",
+      "t": "الرسوم ذات التخطيطات المتعددة المحفوظة بواسطة CADCraft كـ DWG تُفتح في AutoCAD 2026، لكن التبديل بين التخطيطات يتوقف عن العمل. في CADCraft الملف نفسه يعمل."
+    },
+    "alt:autocad:app:cadcraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:autocad:app:cadcraft.rev.q[3].text": {
+      "h": "dd09ebbff68e",
+      "t": "نقص التنعيم يجعل تسميات النص غير مقروءة جدًا بسرعة."
+    },
+    "alt:autocad:app:cadcraft.rev.q[3].source": {
+      "h": "da3b80a980be",
+      "t": "GitHub, 2026, حول التكبير الخاطئ"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[0].q": {
+      "h": "aa7b2a9e84ec",
+      "t": "ما طبعة CADCraft التي أستخدمها لـ DWG؟"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[0].a": {
+      "h": "dacbfe598f20",
+      "t": "**استخدم تطبيق سطح المكتب على نسخة.** تحتاج طبعة المتصفح DXF. يقول صانعو CADCraft إن تطبيق سطح المكتب قد يسقط بعض الكائنات عندما يحفظ DWG."
+    },
+    "alt:autocad:app:cadcraft.rev.qa[0].sources[0]": {
+      "h": "0c5fd7ebdd26",
+      "t": "تنسيقات ملفات CADCraft"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[0].sources[1]": {
+      "h": "a5b0dd9d21ac",
+      "t": "حدود CADCraft المعروفة"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[1].q": {
+      "h": "82673b5199fb",
+      "t": "هل ستعمل روتينات AutoLISP الخاصة بي في CADCraft؟"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[1].a": {
+      "h": "eb49d4aec5fc",
+      "t": "**تحقق من الأوامر التي تستخدمها روتيناتك.** تدرج خارطة طريق CADCraft Visual LISP وحوارات مخصصة مكتوبة بـ DCL والمفاعلات كغير منتهية. جرّب الروتينات التي يعتمد عليها مكتبك قبل التبديل."
+    },
+    "alt:autocad:app:cadcraft.rev.qa[1].sources[0]": {
+      "h": "6e95123e96bd",
+      "t": "خارطة طريق CADCraft"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[2].q": {
+      "h": "dce94a3f76dd",
+      "t": "هل يحفظ CADCraft نسخة من DWG قبل استبداله؟"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[2].a": {
+      "h": "fd8ac015e06a",
+      "t": "**نعم، لحفظ سريع على سطح المكتب.** تقول ملاحظات CADCraft إن QSAVE يسأل قبل استبدال DWG ويحتفظ بالملف القديم كنسخة .bak. احتفظ بأصلك الخاص أيضًا."
+    },
+    "alt:autocad:app:cadcraft.rev.qa[2].sources[0]": {
+      "h": "ed43fd0d0b7a",
+      "t": "تحذير حفظ CADCraft"
+    },
+    "alt:autocad:app:librecad.intro": {
+      "h": "00afb298d8a7",
+      "t": "LibreCAD هو تطبيق مسوّدة ثنائي الأبعاد مجاني لمخططات يمكنك تبادلها كـ DXF."
+    },
+    "alt:autocad:app:librecad.good": {
+      "h": "316ff8b2b508",
+      "t": "**ابدأ بـ DXF إذا احتجت الطبقات.** أدرج LibreCAD على Linux الطبقات في مخطط منزل بثلاث غرف نوم، منها الزجاج."
+    },
+    "alt:autocad:app:librecad.bad": {
+      "h": "1beb18457e89",
+      "t": "**اطلب DXF قبل أن تبدأ.** يصف LibreCAD دعم DWG الخاص به بأنه أساسي، ولم يُفتح أي من DWGs الخمسة التي جربناها على Linux."
+    },
+    "alt:autocad:app:librecad.slides[0].alt": {
+      "h": "96644ed64e72",
+      "t": "منزل بثلاث غرف نوم بغرف مُسماة ومظلة سيارة في LibreCAD، مع تمييز الزجاج في شجرة الطبقات"
+    },
+    "alt:autocad:app:librecad.slides[0].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "مساهمو floorplan-suite"
+    },
+    "alt:autocad:app:librecad.slides[1].alt": {
+      "h": "c798c622822f",
+      "t": "متصفح المكتبة في LibreCAD بجانب مخطط بثلاثة رموز غرس دائرية على الهامش الأيمن"
+    },
+    "alt:autocad:app:librecad.slides[2].alt": {
+      "h": "b990baea857f",
+      "t": "تُظهر معاينة LibreCAD أحادية اللون مخطط River House المؤثث على ورقة واحدة"
+    },
+    "alt:autocad:app:librecad.rev.good[0]": {
+      "h": "316ff8b2b508",
+      "t": "**ابدأ بـ DXF إذا احتجت الطبقات.** أدرج LibreCAD على Linux الطبقات في مخطط منزل بثلاث غرف نوم، منها الزجاج."
+    },
+    "alt:autocad:app:librecad.rev.good[1]": {
+      "h": "e416302287ef",
+      "t": "**حرّر رمزًا مرة لتحديث كل نسخة.** في LibreCAD على Linux، ظهرت حلقة أُضيفت إلى رمز نبات واحد في النسخ الثلاث كلها، حتى بعد إعادة فتح الرسم."
+    },
+    "alt:autocad:app:librecad.rev.bad[0]": {
+      "h": "1beb18457e89",
+      "t": "**اطلب DXF قبل أن تبدأ.** يصف LibreCAD دعم DWG الخاص به بأنه أساسي، ولم يُفتح أي من DWGs الخمسة التي جربناها على Linux."
+    },
+    "alt:autocad:app:librecad.rev.bad[1]": {
+      "h": "10c8b670ddc0",
+      "t": "**احتفظ بـ PDF لكل ورقة.** بعد حفظ رسم وإعادة فتحه في LibreCAD، وجدنا تخطيطًا فارغًا واحدًا بدل الورقتين المسماتين."
+    },
+    "alt:autocad:app:librecad.rev.q[0].text": {
+      "h": "44f15dd0b33c",
+      "t": "لا حساب، لا خدمة خلفية، مجاني تمامًا."
+    },
+    "alt:autocad:app:librecad.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:autocad:app:librecad.rev.q[1].text": {
+      "h": "16c5d151b662",
+      "t": "أيضًا، librecad رائع لعمل 2d ومخططات المنازل وعروض الملفات المسقطة إلخ."
+    },
+    "alt:autocad:app:librecad.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:autocad:app:librecad.rev.q[2].text": {
+      "h": "9f0cb18d40f9",
+      "t": "لم يستطع LibreCAD فتح ملف dwg الخاص بي حتى لأنه كان نسخة أحدث."
+    },
+    "alt:autocad:app:librecad.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:autocad:app:librecad.rev.q[3].text": {
+      "h": "4369ae094330",
+      "t": "ما يزال LibreCAD يفتقد وظائف التجميع والكتل القوية، ويمكن أن يكون النص أفضل مقارنة بـ DTEXT/MTEXT في AutoCAD."
+    },
+    "alt:autocad:app:librecad.rev.q[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:autocad:app:librecad.rev.qa[0].q": {
+      "h": "6f6a11aaf429",
+      "t": "هل يمكنني استخدام DWG لن يفتحه LibreCAD؟"
+    },
+    "alt:autocad:app:librecad.rev.qa[0].a": {
+      "h": "41332a29a44b",
+      "t": "**جرّب نسخة DXF.** توصي أسئلة LibreCAD الشائعة بتحويل الرسم إذا فشل الاستيراد. اطلب DXF 2000 من المُرسل إذا كنت تعمل أيضًا مع QCAD Community."
+    },
+    "alt:autocad:app:librecad.rev.qa[0].sources[0]": {
+      "h": "38b0be5427cf",
+      "t": "نصيحة ملفات LibreCAD"
+    },
+    "alt:autocad:app:librecad.rev.qa[0].sources[1]": {
+      "h": "5b28ada950c0",
+      "t": "تنسيقات QCAD"
+    },
+    "alt:autocad:app:librecad.rev.qa[1].q": {
+      "h": "b15f6b12cc3a",
+      "t": "هل سيحدّث تغيير باب واحد البقية في LibreCAD؟"
+    },
+    "alt:autocad:app:librecad.rev.qa[1].a": {
+      "h": "c7a5d19b7b7b",
+      "t": "**نعم، إذا كانت مثيلات للكتلة نفسها.** أدخلها من قائمة الكتل. يقول LibreCAD إن الاستيرادات المتكررة من ملف منفصل تنشئ كتلًا مستقلة."
+    },
+    "alt:autocad:app:librecad.rev.qa[1].sources[0]": {
+      "h": "26bd56c17ace",
+      "t": "دليل كتل LibreCAD"
+    },
+    "alt:autocad:app:librecad.rev.qa[2].q": {
+      "h": "6b468a610d74",
+      "t": "هل يمكنني الطباعة بمقياس من LibreCAD؟"
+    },
+    "alt:autocad:app:librecad.rev.qa[2].a": {
+      "h": "ab24f839845f",
+      "t": "**نعم، إلى PDF.** اضبط وحدات الرسم أولًا، اختر مقياسًا مثل 1:50 في معاينة الطباعة، ثم صدّر. قِس طولًا معروفًا على المطبوعة للتحقق من المقياس."
+    },
+    "alt:autocad:app:librecad.rev.qa[2].sources[0]": {
+      "h": "e4c00d2e6f2a",
+      "t": "أسئلة LibreCAD الشائعة"
+    },
+    "alt:autocad:app:qcad.intro": {
+      "h": "e9de5424b3d2",
+      "t": "QCAD Community هو الطبعة ثنائية الأبعاد المجانية من QCAD."
+    },
+    "alt:autocad:app:qcad.good": {
+      "h": "0cc6cfd69cec",
+      "t": "**احمِ طبقة أثناء الرسم.** اقفل طبقة الزجاج فلا تستطيع تحديدها بالخطأ. يمكنك أيضًا إخفاءها وإعادتها."
+    },
+    "alt:autocad:app:qcad.bad": {
+      "h": "86c94b240092",
+      "t": "**اطلب DXF قبل انتهاء تجربتك.** لم يستطع QCAD Community على Linux فتح أي DWG جربناه. إذا فُتح DWG في تجربة Professional، احفظ نسخة DXF بينما تستطيع."
+    },
+    "alt:autocad:app:qcad.slides[0].alt": {
+      "h": "f0f7287d8f08",
+      "t": "مخطط طابق Garden House مفتوح في QCAD Community مع طبقة الزجاج مختارة في قائمة الطبقات"
+    },
+    "alt:autocad:app:qcad.slides[0].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "alt:autocad:app:qcad.slides[1].alt": {
+      "h": "ceee1c461c78",
+      "t": "لوحة مفاتيح في QCAD Community بحافة برتقالية فوق فتحات المفاتيح"
+    },
+    "alt:autocad:app:qcad.slides[2].alt": {
+      "h": "7650d8ca33c2",
+      "t": "يُظهر QCAD مخطط Garden House بالأسود على ورقة A3 معلّمة 1:50"
+    },
+    "alt:autocad:app:qcad.slides[2].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "alt:autocad:app:qcad.rev.intro": {
+      "h": "dafeb00ba922",
+      "t": "QCAD Community لرسوم ثنائية الأبعاد تشاركها كـ DXF. على Linux، فتح رسوم DXF أحدث، لكن Save As عرض فقط DXF 2000 (R15)."
+    },
+    "alt:autocad:app:qcad.rev.good[0]": {
+      "h": "0cc6cfd69cec",
+      "t": "**احمِ طبقة أثناء الرسم.** اقفل طبقة الزجاج فلا تستطيع تحديدها بالخطأ. يمكنك أيضًا إخفاءها وإعادتها."
+    },
+    "alt:autocad:app:qcad.rev.good[1]": {
+      "h": "bf80f60509ce",
+      "t": "**ابدأ الأدوات بحرفين.** يدرج QCAD اختصارات من حرفين لـ Community. على Linux، اختار TR مستطيلًا، لذا استخدم أداة Trim لتقصير خط."
+    },
+    "alt:autocad:app:qcad.rev.bad[0]": {
+      "h": "86c94b240092",
+      "t": "**اطلب DXF قبل انتهاء تجربتك.** لم يستطع QCAD Community على Linux فتح أي DWG جربناه. إذا فُتح DWG في تجربة Professional، احفظ نسخة DXF بينما تستطيع."
+    },
+    "alt:autocad:app:qcad.rev.bad[1]": {
+      "h": "4951e96a908c",
+      "t": "**تحقق من الورقيات قبل إرسال الملف.** أعيد فتح كلا الورقتين اللتين وضعنا مخططًا عليهما فارغتين في QCAD Community على Linux. منافذ الورقيات والرسوم المرتبطة تتطلب QCAD Professional."
+    },
+    "alt:autocad:app:qcad.rev.q[0].text": {
+      "h": "eb76f137959c",
+      "t": "ما أحبه في qcad هو مدى قيادته بلوحة المفاتيح."
+    },
+    "alt:autocad:app:qcad.rev.q[0].source": {
+      "h": "9d8e3685a111",
+      "t": "Hacker News, 2024, طبعة QCAD غير محددة"
+    },
+    "alt:autocad:app:qcad.rev.q[1].text": {
+      "h": "28dea8fccb6c",
+      "t": "لكن qcad مباشر جدًا في الاستخدام، يعمل على Linux، وبسعر معقول."
+    },
+    "alt:autocad:app:qcad.rev.q[1].source": {
+      "h": "f741a7490a39",
+      "t": "Hacker News, 2026, طبعة QCAD غير محددة"
+    },
+    "alt:autocad:app:qcad.rev.qa[0].q": {
+      "h": "49a04cc6952b",
+      "t": "هل يعني فتح ملف في تجربة QCAD أن Community يستطيع قراءته؟"
+    },
+    "alt:autocad:app:qcad.rev.qa[0].a": {
+      "h": "1132b4a5b471",
+      "t": "**لا.** تتضمن التجربة مستورد DWG من Professional. على Linux، فتح Community بعض ملفات DXF 2018 لكنه استطاع حفظ DXF 2000 (R15) فقط. احتفظ بالأصل إذا احتجت تنسيقًا أحدث."
+    },
+    "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
+      "h": "5d671adf56c4",
+      "t": "طبعات QCAD"
+    },
+    "alt:autocad:app:qcad.rev.qa[0].sources[1]": {
+      "h": "0e33bcade83d",
+      "t": "تنزيلات QCAD"
+    },
+    "alt:autocad:app:qcad.rev.qa[1].q": {
+      "h": "350ee0ff09bc",
+      "t": "هل لدى QCAD Community حد زمني؟"
+    },
+    "alt:autocad:app:qcad.rev.qa[1].a": {
+      "h": "947231e2fc5c",
+      "t": "**لا.** يتضمن تنزيل QCAD تجربة Professional تعمل 15 دقيقة في كل مرة."
+    },
+    "alt:autocad:app:qcad.rev.qa[1].sources[0]": {
+      "h": "0e33bcade83d",
+      "t": "تنزيلات QCAD"
+    },
+    "alt:autocad:app:qcad.rev.qa[2].q": {
+      "h": "bcb7baa91c36",
+      "t": "هل أختار QCAD Community أو LibreCAD لملفات DWG؟"
+    },
+    "alt:autocad:app:qcad.rev.qa[2].a": {
+      "h": "a58c0820e8cb",
+      "t": "**اطلب DXF بدلًا من ذلك.** لم يفتح LibreCAD ولا QCAD Community أي DWG جربناه على Linux. إذا احتاج شخص DWG عودة، ستحتاج تطبيقًا آخر، مثل AutoCAD."
+    },
+    "alt:autocad:app:qcad.rev.qa[2].sources[0]": {
+      "h": "efd84f76d98e",
+      "t": "أسئلة LibreCAD الشائعة"
+    },
+    "alt:autocad:app:qcad.rev.qa[2].sources[1]": {
+      "h": "bac94a35fec2",
+      "t": "قائمة ميزات QCAD"
+    },
+    "alt:autocad:out:librecad.action": {
+      "h": "d58fd775c52a",
+      "t": "زيارة LibreCAD"
+    },
+    "alt:autocad:out:qcad.action": {
+      "h": "42ec9603b24f",
+      "t": "زيارة QCAD"
+    },
+    "alt:autocad:compat.heading": {
+      "h": "d92e9d1db713",
+      "t": "هل يمكنني إرسال الرسم عودة لشخص يستخدم AutoCAD؟"
+    },
+    "alt:autocad:compat.body": {
+      "h": "a12492aa45c0",
+      "t": "**احتفظ بـ DWG الأصلي.** إذا كان DXF مقبولًا، أرسل نسخة بتحرير واحد واطلب من المتلقي فتحها في AutoCAD وتجربة تغيير تحريرك والتبديل بين التخطيطات والتحقق من الرسوم المرتبطة. تحتاج نسخة Agent-Native من CADCraft إلى DXF، ويحذر صانعوها أن تطبيق سطح المكتب المنفصل قد يفقد كائنات عند حفظ DWG. أفاد مستخدم أن DWG حُفظ بواسطة CADCraft فُتح في AutoCAD لكنه أتاح لهم تبديل التخطيطات مرة واحدة فقط."
+    },
+    "alt:autocad:compat.evidence": {
+      "h": "5c86c40bcca3",
+      "t": "اقرأ تقرير تخطيطات CADCraft"
+    },
+    "alt:autocad:compat.table.takeaway": {
+      "h": "4eac82d5aa0a",
+      "t": "اتفقوا على تنسيق عودة أولًا، وأرسلوا PDF لكل ورقة مع DXF."
+    },
+    "alt:autocad:compat.table.caption": {
+      "h": "340ba39e68b0",
+      "t": "بدأت التطبيقات الثلاثة كلها بالرسوم العامة العشرين نفسها. قد يبدو رسم صحيحًا في AutoCAD حتى عندما تغيّرت وحداته أو طبقاته."
+    },
+    "alt:autocad:compat.table.col[0]": {
+      "h": "bb90152769d2",
+      "t": "ملف DWG"
+    },
+    "alt:autocad:compat.table.col[1]": {
+      "h": "d2d61cff97a3",
+      "t": "رسم DXF"
+    },
+    "alt:autocad:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ماذا تتوقع"
+    },
+    "alt:autocad:compat.table.row[0].c[0]": {
+      "h": "fd9e5286f742",
+      "t": "تطبيق سطح المكتب موثق، الطبعة الإلكترونية تحتاج DXF"
+    },
+    "alt:autocad:compat.table.row[0].c[1]": {
+      "h": "14f50feaae0a",
+      "t": "فُتح 18 من 20 رسمًا"
+    },
+    "alt:autocad:compat.table.row[0].c[2]": {
+      "h": "98343d4cad27",
+      "t": "بدا أربعة عشر رسمًا صحيحًا في كلا التطبيقين، لكن أي واحد لم يعد بتحريرنا فقط. أضاف CADCraft طبقة فارغة إلى 17 نسخة. قُصّ خطان تحت ملاحظات الحفر في رسم واحد. لم يستطع AutoCAD فتح نسخة محفوظة واحدة."
+    },
+    "alt:autocad:compat.table.row[1].c[0]": {
+      "h": "15bf4a1d94b3",
+      "t": "لم يُفتح أي من DWGs الخاصة بنا على Linux"
+    },
+    "alt:autocad:compat.table.row[1].c[1]": {
+      "h": "14f50feaae0a",
+      "t": "فُتح 18 من 20 رسمًا"
+    },
+    "alt:autocad:compat.table.row[1].c[2]": {
+      "h": "231980470abe",
+      "t": "لم يعد أي واحد بتحريرنا فقط. من الرسوم الاثنتي عشرة التي بدت صحيحة في كلا التطبيقين، غيّرت ثلاثة الوحدات. اكتسبت كل نسخة محفوظة أنواع خطوط غير مستخدمة، وفقدت أربع علامات تبويب صفحات ولم يستطع AutoCAD فتح واحدة."
+    },
+    "alt:autocad:compat.table.row[2].c[0]": {
+      "h": "15bf4a1d94b3",
+      "t": "لم يُفتح أي من DWGs الخاصة بنا على Linux"
+    },
+    "alt:autocad:compat.table.row[2].c[1]": {
+      "h": "14f50feaae0a",
+      "t": "فُتح 18 من 20 رسمًا"
+    },
+    "alt:autocad:compat.table.row[2].c[2]": {
+      "h": "08d534af8a92",
+      "t": "بدت اثنتا عشرة رسمًا صحيحة في كلا التطبيقين، لكن أي واحد لم يعد بتحريرنا فقط. من النسخ الـ 18 التي حفظها QCAD، اكتسبت 14 علامة تبويب صفحة فارغة و17 اكتسبت أنواع خطوط غير مستخدمة. لم يستطع AutoCAD فتح نسخة واحدة."
+    },
+    "orig:autocad:plans": {
+      "h": "a86823428aaa",
+      "t": "تدرج Autodesk AutoCAD بسعر 2,095 $ سنويًا أو 260 $ شهريًا لمقعد أمريكي واحد، مع تجربة 15 يومًا. تم التحقق في ديسمبر 2026."
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "انظر بدائل AutoCAD المجانية"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "مخطط طابق مكتب في AutoCAD for Mac مع صفوف مكاتب وكراسٍ خضراء مختارة ولوحة أشكال متكررة"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "ed32492c5f41",
+      "t": "كان CADCraft أسرع من AutoCAD في الأعمال الأربعة كلها التي عددناها على رسم ثقيل بـ 300,000 خط وشكل. الذي ستشعر به حقًا هو نقل الرسم كله: حوالي ثانيتين في CADCraft، حوالي إحدى عشرة في AutoCAD. استغرق التكبير الخاطئ وصنع PDF في AutoCAD حوالي ثانية أطول لكل، وفتح الملف حوالي ثانية في كليهما."
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "t": "أوقات وسيطة لأربعة أعمال في رسم واحد بـ 300,000 كائن، ثلاث جولات لكل · 25 ديسمبر 2026"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "t": "وقّتنا كلا التطبيقين على MacBook Pro نفسه (M5 Pro، ذاكرة 48 GB، macOS 27.2) في 25 ديسمبر 2026: AutoCAD 2027 (26.0.119.246، نسخة تجريبية) وCADCraft 0.21.0 في نسخة اختبار من Chrome بملف فارغ. الرسم ملف DXF بحجم 28.8 MB بـ 300,000 خط ودوائر وأقواس وإطارات مغلقة على ست طبقات، صنعه نصنا الخاص. فعل كل تطبيق كل عمل ثلاث مرات والوقت الأوسط يُحسب. يتوقف المؤقت عندما تتوقف الصورة عن التغيير أو يكتمل الملف. يحصل كل تطبيق على عُشر ثانية لكل عمل دون خصم، ويُحسب عمل فقط إذا احتاج تطبيق واحد على الأقل ثانية أو أكثر. تحقق قارئ منفصل من الصور دون رؤية الأوقات وأكّد أين توقف مؤقتنا. الفتح يعمل من الضغط على Open في نافذة الملف حتى يظهر الرسم كله. التكبير الخاطئ يعمل من نقرة واحدة على أمر التكبير للكل حتى تتوقف الصورة عن التغيير. للنقل، نجمع الانتظارات بعد كل إدخال: حدد الكل، اختر Move، انقر نقطة بداية وانقر الهدف. يُظهر PDF الرسم المنقول، ووقته يعمل من آخر نقرة أو Return حتى يُكتب الملف كاملًا. حفظنا أيضًا الرسم المنقول كـ DXF. استغرق كلا التطبيقين أقل من ثانية بكثير، لذا لا يُحسب."
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "t": "يأتي الانتظار الطويل في AutoCAD عند النقل بعد النقر على نقطة البداية: حوالي تسع من ثوانيه الإحدى عشرة. استغرق تحديد كل شيء حوالي نصف ثانية في AutoCAD وثانية واحدة في CADCraft. لا نعرف لماذا تستغرق نقطة البداية كل ذلك الوقت. اخترنا Move من قائمة AutoCAD، لأن زر شريط أدواته أظهر مربع تلميح فوق الرسم في تدريبنا الأول. فتح تلك القائمة استغرق أقل من ألفية ثانية، ودرجة AutoCAD نفسها دونه. عندما تكبّر خاطئًا، ينزلق AutoCAD إلى العرض الجديد، ما يستغرق معظم ثوانيه الـ 1.2. يقفز CADCraft هناك بخطوة واحدة. تركنا ذلك الإعداد كما وجدناه. حتى دون وقت محسوب للانزلاق، سيحصل AutoCAD ما يزال على D. لم يُظهر CADCraft الرسم كله فور الفتح. احتاج نقرة إضافية واحدة لتناسبه على الشاشة، وتلك النقرة تُحسب. أظهر AutoCAD الرسم كله دفعة واحدة. واصل CADCraft العمل بين خطوات النقل في الجولة 2، لمدة 1.9 ثانية. تضمين تلك الـ 1.9 ثانية في الجولة 2 سيترك الوسيط وكلتا الدرجتين دون تغيير. أزال برنامج آخر ملفات على جهاز Mac هذا حتى 30 ثانية قبل جولة CADCraft الثانية. بقي حمل البرامج الأخرى داخل حدنا، لذا تُحسب الجولة. عملت فحوصاتنا الخاصة أثناء جزء من الفتح في كلا التطبيقين، حوالي 8% من الوقت في AutoCAD و5% في CADCraft. بإزالتها، الدرجات نفسها. لم تُرمَ أي جولة ولم ينهار أي تطبيق في جولة محسوبة. تقارن الحروف هذين التطبيقين فقط. في جولات AutoCAD الثلاث كلها، بدأ اختبار التكبير مكبّرًا على جزء الرسم فوق الذي خططنا له مباشرة. لم نقس ما إذا كان ذلك يغيّر الوقت. سُجّلت قائمة النوافذ فقط عند بداية الاختبار في كل جولة، لا طوالها."
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "كيف وقّتناه، وكل تشغيل"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "افتح رسمًا بـ 300,000 كائن"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "هل يعني قياس جديد أن الجزء ما يزال يناسب؟"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "t": "**تحقق من المخطط بالإضافة إلى الرقم.** ترك تمددنا الأول في LibreCAD القياس القديم في مكانه. غيّر التالي 37 إلى 47، لكن الحواف المستقيمة أصبحت مائلة. ضمّن النقاط التي تعرّف البعد عند تحديد ما يُمدّد."
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "القسم على اليمين في LibreCAD فيه خطوة مستقيمة وبعد 37"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "يُقرأ القسم في LibreCAD الآن 47، مع أكتاف مائلة حيث كانت الخطوة مربعة"
+    },
+    "cmp:autocad:gridIntro": {
+      "h": "ba36d315ef70",
+      "t": "**تحقق من تنسيقات الملفات أولًا، ثم الأدوات التي تستخدمها لإنهاء ورقة.** لا تستطيع نسخة Agent-Native من CADCraft فتح DWG أو تحميل رسوم مرتبطة. تتضمن الدرجات لـ DWG والجداول المرتبطة والرسوم المرتبطة تطبيق سطح المكتب (0.22.1). يحصل QCAD Community على نصف رصيد لخمس أدوات تتطلب QCAD Professional. تغطي هذه ملفات DWG والنسخ على مسار وأنماط الأبعاد ومنافذ الورقيات والرسوم المرتبطة. تقيس هذه الصفوف كل تطبيق مقابل أدوات AutoCAD الاحترافية. للمخططات البسيطة ثنائية الأبعاد، انظر أولًا إلى الطبقات والكتل والالتقاطات وDXF."
+    },
+    "cmp:autocad:takeaway": {
+      "h": "ff4101930e6d",
+      "t": "**احتفظ بـ AutoCAD** إذا توقّع العملاء DWGs قابلة للتحرير، أو نمذجت ثلاثي الأبعاد أو أدرت ورقيات عبر الرسوم.\n\n**جرّب CADCraft** لمخططات 2D شخصية لا تحتاج العودة إلى AutoCAD. ملفات DXF هي الطريق للدخول من متصفح، والحفظ كثيرًا يهم لأن تطبيق الويب لا يملك حفظًا تلقائيًا.\n\n**جرّب LibreCAD** لعمل DXF بورقة واحدة، خاصة إذا أعدت استخدام الرموز أو احتجت PDF مقيّسًا. احتفظ بنسخة من التخطيطات الأصلية.\n\n**جرّب QCAD Community** للمسودة بلوحة المفاتيح إذا قبل فريقك DXF 2000. احتفظ بالأصل إذا تلقيت رسومًا أحدث، وتحقق من الورقيات بعد الحفظ."
+    },
+    "cmp:autocad:method": {
+      "h": "313530ff3b85",
+      "t": "استخدمنا وثائق Autodesk لـ AutoCAD. استخدمنا CADCraft web 0.21.0 لملء اللوحة الخلفية Jubilee بواسطة Joshua Vasquez (CC BY 4.0)، وطباعة PDF أحادي اللون وتحرير التظليل بعد إعادة فتح DXF. كما جربنا إرفاق DWG وDXF كمراجع. استخدمنا مصادر ويب 0.21.0 لـ DWG والتظليلات وأنماط القطع ونمذجة 3D وتخطيطات الورقيات وDXF. كما قرأنا وثائق سطح المكتب 0.22.1 لـ DWG وروابط CSV والرسوم المرتبطة. الصفوف الأخرى تستخدم مصادر 0.22.1.\n\nاختبرنا LibreCAD 2.2.1.6 وQCAD Community 27.1.0.0 في نوافذهما على Linux. بنينا طبعة QCAD المجانية من المصدر مع تغييرات شفرة صغيرة لتوافق Linux وQt.\n\nلفحوصات ميزات Linux الخاصة بنا، جربنا كل DWG مرتين على الأقل. لم يستطع LibreCAD فتح أي من خمسة DWGs، منها رسما R14. لم يستطع QCAD Community فتح أي من ملفات R14 الثلاثة التي جربناها. تحققنا من DXFs المحفوظة في كل تطبيق واستخدمنا نصوصًا لفحص محتوى الورقيات. في كليهما جربنا أيضًا الالتقاطات والطبقات والكتل والتظليلات والملاحظات المنسقة وملفات PDF بالأبيض والأسود والنسخ الدائرية. تأتي تفاصيل ميزات أخرى من وثائق الصانعين وشفرتهم العامة.\n\nتُحسب كل ميزة بالتساوي، مع نصف رصيد للدعم الجزئي. لـ LibreCAD وQCAD Community، علّمنا ميزة مفقودة عندما لم نجدها في وثائق الصانع أو الشفرة العامة للنسخة التي اختبرناها. إذا باع QCAD ميزة فقط في Professional، تُحسب دعمًا جزئيًا، رغم أن Community لا تتضمنها.\n\nللتوافق، استخدمنا مجموعة الرسوم العشرين نفسها لـ CADCraft web 0.21.0 وQCAD Community وLibreCAD. الرسوم العشرون ملفات عامة تُظهر أجزاء آلات ولوحات ومكونات بناء، نشرتها سبع شركات ومشاريع أجهزة مفتوحة. معظمها يُظهر جزءًا واحدًا، وثمانية فيها أقل من 20 شكلًا. لا تُظهر كيف يتعامل تطبيق مع مجموعة كاملة من ورقيات البناء. كان على رسم أن يبدو صحيحًا في التطبيق الذي اختبرناه ومجددًا في AutoCAD. عددنا فقط النسخ التي احتفظت بتحريرنا دون تغييرات أخرى. الإدخالات غير المستخدمة التي يضيفها أو يسقطها تطبيق، مثل طبقة فارغة أو نوع خط زائد، تُحسب تغييرًا. أضاف LibreCAD أنواع خطوط غير مستخدمة إلى النسخ الـ 18 كلها التي حفظها ولم يستطع فتح DWGs الاثنين، لذا لم تنجح أي من العشرين. في 12، بدا الرسم نفسه صحيحًا في كلا التطبيقين. غيّر LibreCAD أيضًا الوحدات في ثلاثة من تلك الـ 12 وفقد علامات تبويب صفحات في أربع من النسخ الـ 18. أظهرت نظرتنا الأولى لاثنين آخرين زاوية فقط، فلم نستطع الحكم على مظهرهما. لم يستطع QCAD Community فتح DWGs الاثنين أيضًا، ولم تنجح أي من العشرين. في 12، بدا الرسم نفسه صحيحًا في كلا التطبيقين. أضاف QCAD Community علامة تبويب صفحة فارغة إلى 14 نسخة، منها تلك الـ 12، وأنواع خطوط غير مستخدمة إلى 17 من النسخ الـ 18 التي حفظها. أضاف CADCraft طبقة فارغة إلى 17 نسخة. في أخرى، قُصّ خطان تحت ملاحظات الحفر. لم يستطع فتح DWGs الاثنين، ولم تنجح أي من العشرين. في 14، بدا الرسم نفسه صحيحًا في كلا التطبيقين. لم يستطع AutoCAD فتح نسخة واحدة من كل من هذه التطبيقات الثلاثة. AutoCAD هو المرجع لتنسيقه الخاص، لذا لم نختبره منفصلًا. يُحسب بعلامة كاملة في الإجمالي.\n\nلم نقس السرعة. يقيس التطوير حصة الأشهر الكاملة مع إصدار عام منذ الإطلاق، حتى اثني عشر شهرًا. تقارير الأخطاء لا تُحسب نحو آراء المستخدمين. آخر تحديث ديسمبر 2026."
+    },
+    "cmp:autocad:row:dwg-files.note": {
+      "h": "3e8c6cc80181",
+      "t": "تقول وثائق CADCraft إن تطبيق سطح المكتب الخاص به (0.22.1) يقرأ ملفات DWG لكنه قد يفقد كائنات عند الحفظ. رفض CADCraft web 0.21.0 الـ DWG الذي حاولنا إرفاقه واقترح DXF. لدى LibreCAD مستورد DWG أساسي، لكن أيًا من ملفاتنا الخمسة لم يُفتح على Linux. لم يستطع QCAD Community على Linux فتح أي DWG جربناه. يحتفظ QCAD بـ DWG لـ Professional."
+    },
+    "cmp:autocad:row:object-snaps.note": {
+      "h": "e539a40dd4b5",
+      "t": "تدرج التطبيقات الأربعة كلها الالتقاطات لنقاط النهاية ونقاط المنتصف والمراكز والتقاطعات. على Linux التقطنا لنقاط النهاية في LibreCAD والتقاطعات في QCAD Community. لدى AutoCAD أيضًا التقاطات 3D، تفتقدها التطبيقات المجانية الثلاثة."
+    },
+    "cmp:autocad:row:layer-controls.note": {
+      "h": "d685b7119e76",
+      "t": "يستطيع AutoCAD وCADCraft إخفاء الطبقات وعزلها وقفلها. عمل الإخفاء والقفل في كلا تطبيقي Linux. لعزل طبقة، لدى LibreCAD Show Active Layer Only ويُدرج QCAD أمرًا مشابهًا لـ Community."
+    },
+    "cmp:autocad:row:reusable-blocks.note": {
+      "h": "e97008064b5e",
+      "t": "حرّر كتلة في أي من هذه التطبيقات فتتحدث نسخها. صح ذلك في LibreCAD وQCAD Community على Linux. فقط AutoCAD يستطيع إنشاء كتل ديناميكية، رغم أن CADCraft يستطيع ضبط الموجودة. يحتفظ QCAD بسمات الكتل لـ Professional."
+    },
+    "cmp:autocad:row:dimension-styles.note": {
+      "h": "af8ec5e25915",
+      "t": "يحفظ AutoCAD وCADCraft كلاهما أنماط أبعاد مسماة. يدرج QCAD أنماط الأبعاد كميزة Professional. يضبط LibreCAD حجم البعد ووحداته ودقته للرسم كله، دون أنماط مسماة للتبديل بينها."
+    },
+    "cmp:autocad:row:hatches.note": {
+      "h": "916d7cb726ae",
+      "t": "في CADCraft web 0.21.0، ملأ تظليل ANSI31 اللوحة وأبقى الثقوب واضحة. تدرج الوثائق 23 نمطًا لكن لا معاينة في حوار التظليل. على Linux، ملأ LibreCAD وQCAD Community منطقة وأبقيا فتحاتها واضحة. في تطبيقي Linux حددنا المخططات بأنفسنا. لم نختبر الملء التلقائي لمناطق معقدة في LibreCAD، ويحتفظ QCAD بها لـ Professional."
+    },
+    "cmp:autocad:row:sheet-layouts.note": {
+      "h": "512043052d20",
+      "t": "يدعم AutoCAD العروض المقيّسة. تُظهر وثائق 0.21.0 من CADCraft كيف يمكن لورقة عرض رسم بمقياس. على Linux فقد LibreCAD وQCAD Community كلاهما محتوى ورقيات بعد الحفظ. يستطيع LibreCAD مقياس مطبوعة لكن لا أداة لوضع عروض مقيّسة على ورقة. يحتفظ QCAD بها لـ Professional."
+    },
+    "cmp:autocad:row:grid-and-circle-copies.note": {
+      "h": "8190178d17e8",
+      "t": "يستطيع LibreCAD وQCAD Community صنع كليهما، لكن لا يستطيعان تغيير عدد نمط دائري وتباعده بعد ذلك، لأن نسخه كائنات منفصلة. يستطيعان تغيير كتلة مكررة في صفوف وأعمدة. يتيح AutoCAD وCADCraft تغيير العدد والتباعد لأي نمط."
+    },
+    "cmp:autocad:row:path-arrays.note": {
+      "h": "819f3778e8f3",
+      "t": "يستطيع CADCraft وضع نسخ على مسار، لكنها لا تتحدث عندما يتغير المسار. يستطيع LibreCAD وQCAD Community تكرار كتلة في صفوف وأعمدة. لم نجد طريقة لنشر نسخ على مسار في LibreCAD، ويحتفظ QCAD بها لـ Professional."
+    },
+    "cmp:autocad:row:formatted-notes.note": {
+      "h": "b74a4c1cb0ca",
+      "t": "لا يُظهر محرر نص CADCraft الموضع النهائي لعلامات التبويب والمسافات البادئة والأعمدة أثناء الكتابة. يستطيع LibreCAD وQCAD Community تغيير الخطوط وتباعد الأسطر، لكن أي محرر لا يملك عناصر تحكم لعلامات التبويب والمسافات البادئة والأعمدة."
+    },
+    "cmp:autocad:row:dxf-files.note": {
+      "h": "b8511bd8cf9f",
+      "t": "أعدنا فتح DXF المحفوظ في CADCraft web 0.21.0، وحددنا التظليل وغيّرنا مقياسه إلى 3. يوثق CADCraft عمليات حفظ DXF من 2000 حتى 2018. لا يستطيع حفظ R12، وخطوط منفصلة تصل عدة أسهم بملاحظة واحدة قد تندمج. على Linux، حفظ LibreCAD نسخة DXF 2007. فتح QCAD Community بعض رسوم DXF 2018 لكنه عرض فقط DXF 2000 (R15) للحفظ. فقد كلا تطبيقي Linux محتوى على ورقيات."
+    },
+    "cmp:autocad:row:plot-styles.note": {
+      "h": "47e1efdb0da3",
+      "t": "في CADCraft web 0.21.0، حوّل monochrome.ctb التظليل السماوي إلى أسود في PDF من صفحة واحدة. تقول الوثائق إن CADCraft لا يستطيع قراءة ملفات CTB أو STB الثنائية من AutoCAD. يستطيع LibreCAD وQCAD Community طباعة رسم ملوّن بالأبيض والأسود. أي منهما لا يملك أمرًا لتحميل ملفات CTB أو STB."
+    },
+    "cmp:autocad:row:drawing-packages.note": {
+      "h": "9ac0d7cddc8b",
+      "t": "مع CADCraft أو LibreCAD أو QCAD Community، تجمع الملفات المرتبطة بنفسك قبل إرسال رسم."
+    },
+    "cmp:autocad:row:linked-drawings.note": {
+      "h": "afd4a06ebb09",
+      "t": "يستطيع AutoCAD إرفاق رسم وإعادة تحميله وتفريغه. يوثق CADCraft تلك الأوامر لتطبيق سطح المكتب الخاص به (0.22.1)، الذي ينسى أي رسوم فرّغتها عندما تغلق الملف. في CADCraft web 0.21.0، فُتح DXF الذي حاولنا ربطه في علامة ثانية. لم يدرج أي رسم مرجعًا. يحتفظ QCAD بالمراجع الخارجية لـ Professional. ينسخ LibreCAD رسمًا مستوردًا إلى الملف ككتلة، دون رابط عودة إلى الأصل."
+    },
+    "cmp:autocad:row:sheet-set-manager.note": {
+      "h": "08394c880216",
+      "t": "يستطيع CADCraft تخطيط ورقيات فردية لكنه يفتقد مدير مجموعات ورقيات AutoCAD لتنظيم عدة رسوم. ليس لدى LibreCAD وQCAD Community أداة مجموعة ورقيات أيضًا."
+    },
+    "cmp:autocad:row:drawing-comparison.note": {
+      "h": "ae82c1b27783",
+      "t": "يُبرز AutoCAD وCADCraft التغييرات. يقارن AutoCAD مساحة النموذج فقط. يقارن CADCraft علامة التبويب الحالية، لذا تحقق من كل تخطيط منفصلًا. ليس لدى LibreCAD وQCAD Community أداة لهذا الغرض."
+    },
+    "cmp:autocad:row:trace-overlays.note": {
+      "h": "bf9e3c73a0ee",
+      "t": "يفتقد CADCraft أداة Trace في AutoCAD لتعليم رسم دون تغيير الأصل. يفتقدها LibreCAD وQCAD Community أيضًا. التعليم على طبقة منفصلة ما يزال يغيّر الرسم."
+    },
+    "cmp:autocad:row:linked-tables.note": {
+      "h": "ebde180a49ba",
+      "t": "يربط تطبيق سطح مكتب CADCraft (0.22.1) ملفات CSV. لا يستطيع ربط نطاق Excel أو كتابة التغييرات عودة. يستطيع LibreCAD استيراد نقاط من ملف نصي ويستطيع QCAD Community الرسم من CSV. لم نجد طريقة لإبقاء جدول مرتبطًا بالملف في أي منهما."
+    },
+    "cmp:autocad:row:geometric-constraints.note": {
+      "h": "0a58faed190b",
+      "t": "يستطيع AutoCAD وCADCraft إبقاء الخطوط متوازية أثناء تحريكها. يستطيع LibreCAD وQCAD Community رسم خط متوازٍ، لكن لا يُبقيانه متوازيًا بعد تحريره."
+    },
+    "cmp:autocad:row:3d-modeling.note": {
+      "h": "abb5c47a3ff1",
+      "t": "تدرج وثائق CADCraft 0.21.0 المجسمات والأسطح ثلاثية الأبعاد كمفقودة. LibreCAD وQCAD Community أداتا مسودة 2D."
+    },
+    "cmp:autocad:fb[0].love": {
+      "h": "7deb7eecac5b",
+      "t": "يحب مستخدم **كتابة الأوامر** أثناء الرسم."
+    },
+    "cmp:autocad:fb[0].miss": {
+      "h": "d7755201afb4",
+      "t": "ما يزال مبتدئ يشعر **بالإرهاق بعد يومين** من الدروس."
+    },
+    "cmp:autocad:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "أحب شخصيًا تكامل لوحة المفاتيح وسطر الأوامر في AutoCAD، يجعله سير عمل فعالًا وملموسًا"
+    },
+    "cmp:autocad:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:autocad:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "جربت تعلم أساسيات AutoCAD لكن بعد يومين من الدروس ما أزال أشعر بالإرهاق."
+    },
+    "cmp:autocad:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:autocad:fb[1].love": {
+      "h": "21d06e843ac7",
+      "t": "اختار مستخدم CADCraft لمشاريع شخصية. يصف آخر الرسم عبر وكيل ذكاء اصطناعي."
+    },
+    "cmp:autocad:fb[1].miss": {
+      "h": "11db2c1f1c37",
+      "t": "استطاع مستخدم فتح DWG حُفظ بواسطة CADCraft في AutoCAD لكنه استطاع تبديل التخطيطات مرة واحدة فقط. أفاد آخر بمشكلة في قراءة التسميات عند التكبير الخاطئ في CADCraft."
+    },
+    "cmp:autocad:fb[1].q[0].text": {
+      "h": "01a433e00a87",
+      "t": "إنه الآن محركي اليومي لمشاريعي الخاصة"
+    },
+    "cmp:autocad:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:autocad:fb[1].q[1].text": {
+      "h": "d7aad936b177",
+      "t": "أقوده عبر جسر MCP، ونهج الوكيل أولًا هو تمامًا ما تفتقده مهنتنا."
+    },
+    "cmp:autocad:fb[1].q[1].source": {
+      "h": "52f27b8ed201",
+      "t": "GitHub, 2026, حول استخدام وكيل ذكاء اصطناعي"
+    },
+    "cmp:autocad:fb[1].q[2].text": {
+      "h": "dc2ddee48ac9",
+      "t": "الرسوم ذات التخطيطات المتعددة المحفوظة بواسطة CADCraft كـ DWG تُفتح في AutoCAD 2026، لكن التبديل بين التخطيطات يتوقف عن العمل. في CADCraft الملف نفسه يعمل."
+    },
+    "cmp:autocad:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:autocad:fb[1].q[3].text": {
+      "h": "dd09ebbff68e",
+      "t": "نقص التنعيم يجعل تسميات النص غير مقروءة جدًا بسرعة."
+    },
+    "cmp:autocad:fb[1].q[3].source": {
+      "h": "da3b80a980be",
+      "t": "GitHub, 2026, حول التكبير الخاطئ"
+    },
+    "cmp:autocad:trial.summary": {
+      "h": "ed32492c5f41",
+      "t": "كان CADCraft أسرع من AutoCAD في الأعمال الأربعة كلها التي عددناها على رسم ثقيل بـ 300,000 خط وشكل. الذي ستشعر به حقًا هو نقل الرسم كله: حوالي ثانيتين في CADCraft، حوالي إحدى عشرة في AutoCAD. استغرق التكبير الخاطئ وصنع PDF في AutoCAD حوالي ثانية أطول لكل، وفتح الملف حوالي ثانية في كليهما."
+    },
+    "cmp:autocad:trial.method": {
+      "h": "d893dfb9ae25",
+      "t": "وقّتنا كلا التطبيقين على MacBook Pro نفسه (M5 Pro، ذاكرة 48 GB، macOS 27.2) في 25 ديسمبر 2026: AutoCAD 2027 (26.0.119.246، نسخة تجريبية) وCADCraft 0.21.0 في نسخة اختبار من Chrome بملف فارغ. الرسم ملف DXF بحجم 28.8 MB بـ 300,000 خط ودوائر وأقواس وإطارات مغلقة على ست طبقات، صنعه نصنا الخاص. فعل كل تطبيق كل عمل ثلاث مرات والوقت الأوسط يُحسب. يتوقف المؤقت عندما تتوقف الصورة عن التغيير أو يكتمل الملف. يحصل كل تطبيق على عُشر ثانية لكل عمل دون خصم، ويُحسب عمل فقط إذا احتاج تطبيق واحد على الأقل ثانية أو أكثر. تحقق قارئ منفصل من الصور دون رؤية الأوقات وأكّد أين توقف مؤقتنا. الفتح يعمل من الضغط على Open في نافذة الملف حتى يظهر الرسم كله. التكبير الخاطئ يعمل من نقرة واحدة على أمر التكبير للكل حتى تتوقف الصورة عن التغيير. للنقل، نجمع الانتظارات بعد كل إدخال: حدد الكل، اختر Move، انقر نقطة بداية وانقر الهدف. يُظهر PDF الرسم المنقول، ووقته يعمل من آخر نقرة أو Return حتى يُكتب الملف كاملًا. حفظنا أيضًا الرسم المنقول كـ DXF. استغرق كلا التطبيقين أقل من ثانية بكثير، لذا لا يُحسب. يأتي الانتظار الطويل في AutoCAD عند النقل بعد النقر على نقطة البداية: حوالي تسع من ثوانيه الإحدى عشرة. استغرق تحديد كل شيء حوالي نصف ثانية في AutoCAD وثانية واحدة في CADCraft. لا نعرف لماذا تستغرق نقطة البداية كل ذلك الوقت. اخترنا Move من قائمة AutoCAD، لأن زر شريط أدواته أظهر مربع تلميح فوق الرسم في تدريبنا الأول. فتح تلك القائمة استغرق أقل من ألفية ثانية، ودرجة AutoCAD نفسها دونه. عندما تكبّر خاطئًا، ينزلق AutoCAD إلى العرض الجديد، ما يستغرق معظم ثوانيه الـ 1.2. يقفز CADCraft هناك بخطوة واحدة. تركنا ذلك الإعداد كما وجدناه. حتى دون وقت محسوب للانزلاق، سيحصل AutoCAD ما يزال على D. لم يُظهر CADCraft الرسم كله فور الفتح. احتاج نقرة إضافية واحدة لتناسبه على الشاشة، وتلك النقرة تُحسب. أظهر AutoCAD الرسم كله دفعة واحدة. واصل CADCraft العمل بين خطوات النقل في الجولة 2، لمدة 1.9 ثانية. تضمين تلك الـ 1.9 ثانية في الجولة 2 سيترك الوسيط وكلتا الدرجتين دون تغيير. أزال برنامج آخر ملفات على جهاز Mac هذا حتى 30 ثانية قبل جولة CADCraft الثانية. بقي حمل البرامج الأخرى داخل حدنا، لذا تُحسب الجولة. عملت فحوصاتنا الخاصة أثناء جزء من الفتح في كلا التطبيقين، حوالي 8% من الوقت في AutoCAD و5% في CADCraft. بإزالتها، الدرجات نفسها. لم تُرمَ أي جولة ولم ينهار أي تطبيق في جولة محسوبة. تقارن الحروف هذين التطبيقين فقط. في جولات AutoCAD الثلاث كلها، بدأ اختبار التكبير مكبّرًا على جزء الرسم فوق الذي خططنا له مباشرة. لم نقس ما إذا كان ذلك يغيّر الوقت. سُجّلت قائمة النوافذ فقط عند بداية الاختبار في كل جولة، لا طوالها."
+    },
+    "cmp:autocad:trial.urn": {
+      "h": "7c70241e7cf9",
+      "t": "تأتي درجة سرعة AutoCAD من مقارنتنا مع CADCraft. لم نقس LibreCAD أو QCAD."
+    },
+    "cmp:autocad:qa[0][0]": {
+      "h": "1f17388fe4d1",
+      "t": "هل تستطيع نسخة Agent-Native من CADCraft فتح DWG؟"
+    },
+    "cmp:autocad:qa[0][1]": {
+      "h": "8a72a085e9da",
+      "t": "لا. يستخدم Agent-Native طبعة متصفح CADCraft. اطلب نسخة DXF أو افتح نسخة من DWG في تطبيق سطح مكتب CADCraft."
+    },
+    "cmp:autocad:qa[0][2]": {
+      "h": "ac34635230d9",
+      "t": "تنسيقات ملفات CADCraft"
+    },
+    "cmp:autocad:qa[1][0]": {
+      "h": "ed966a3c6d6c",
+      "t": "كيف أطبع مخطط CADCraft بمقياس؟"
+    },
+    "cmp:autocad:qa[1][1]": {
+      "h": "eb96ff85cfde",
+      "t": "اضبط مقياس العرض على تخطيط ورقة وصدّر تلك الورقة إلى PDF. يقول مشرفو CADCraft إن التصدير من مساحة النموذج يناسب الرسم مع الصفحة. اطبع PDF بالحجم الفعلي مع إيقاف المقياس، ثم قِس طولًا معروفًا على الورق."
+    },
+    "cmp:autocad:qa[1][2]": {
+      "h": "37333f945770",
+      "t": "شرح CADCraft لمقياس الطباعة"
+    },
+    "cmp:autocad:qa[2][0]": {
+      "h": "81aa4847a1a8",
+      "t": "ما DXF الذي أطلبه إذا استخدمنا تطبيقات مسوّدة مختلفة؟"
+    },
+    "cmp:autocad:qa[2][1]": {
+      "h": "eb57bfbc5db6",
+      "t": "جرّب DXF 2000 (R15) أولًا. يدرجه LibreCAD ويستطيع CADCraft حفظه. فتح QCAD Community على Linux بعض DXFs الأحدث لكنه حفظ فقط R15. اطلب من المتلقي التحقق من الأبعاد والطبقات والورقيات."
+    },
+    "cmp:autocad:qa[2][2]": {
+      "h": "03d6c2669edf",
+      "t": "تنسيقات ملفات QCAD"
+    },
+    "cmp:autocad:qa[3][0]": {
+      "h": "49460c151b16",
+      "t": "هل يمكنني نمذجة مجسم في هذه التطبيقات المجانية؟"
+    },
+    "cmp:autocad:qa[3][1]": {
+      "h": "29a3e7cc9077",
+      "t": "يدعم AutoCAD المجسمات ثلاثية الأبعاد. CADCraft وLibreCAD وQCAD Community لمسودة 2D. رسم متساوي القياس في LibreCAD ما يزال رسمًا مسطحًا."
+    },
+    "cmp:autocad:qa[3][2]": {
+      "h": "0f5b9565a85b",
+      "t": "LibreCAD حول الرسم ثنائي الأبعاد"
+    },
+    "cmp:autocad:qa[4][0]": {
+      "h": "71f084a93cde",
+      "t": "هل CADCraft جاهز لعمل العميل؟"
+    },
+    "cmp:autocad:qa[4][1]": {
+      "h": "0ff915c2b285",
+      "t": "ما يزال صانعوه يسمونه ما قبل alpha. احتفظ بـ DWG الأصلي الخاص بك، اعمل على نسخة وتحقق من النتيجة في AutoCAD قبل وعد عميل بملف قابل للتحرير."
+    },
+    "cmp:autocad:qa[4][2]": {
+      "h": "6e95123e96bd",
+      "t": "خارطة طريق CADCraft"
+    },
+    "gr:alternatives/autocad:LibreCAD:Performance.s": {
+      "h": "bafcc833beb8",
+      "t": "تركنا LibreCAD خارج اختبار سرعة AutoCAD، لأن تطبيق Mac الخاص به غير موقع من صانعه."
+    },
+    "gr:alternatives/autocad:LibreCAD:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/autocad:QCAD Community:Performance.s": {
+      "h": "e74de45ee6ea",
+      "t": "تركنا QCAD خارج اختبار سرعة AutoCAD، لأن تنزيله يُفتح بتجربة من نسخة Professional المدفوعة."
+    },
+    "gr:alternatives/autocad:QCAD Community:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    }
+  }
+}

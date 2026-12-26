@@ -1,0 +1,836 @@
+{
+  "units": {
+    "alt:autocad:lead": {
+      "h": "8472fe8f4320",
+      "t": "AutoCAD ユーザーの中には、印刷できる図面以上のものが必要な人もいます。CADCraft、LibreCAD、QCAD Community は、平面図を編集して、次の製図担当者が使える形式で送り返せますか？"
+    },
+    "alt:autocad:overview": {
+      "h": "109d5884ff14",
+      "t": "3つとも DXF 図面を開きますが、私たちの編集以外は変更なしで返したものはありません。CADCraft の Agent-Native 版は DWG ファイルを開けず、リンクした図面を添付することもできません。ただし CADCraft のドキュメントによれば、デスクトップアプリは両方できます。Linux では LibreCAD と QCAD Community は試した DWG ファイルを開けず、どちらも DXF を保存したときにシート内容を失いました。"
+    },
+    "alt:autocad:orig.intro": {
+      "h": "c6b0b2b43fa7",
+      "t": "AutoCAD では、図面の下にコマンドを入力できます。"
+    },
+    "alt:autocad:orig.good": {
+      "h": "017c4cd09fe0",
+      "t": "**図面は DWG のまま保ちます。** クライアントが編集可能な AutoCAD ファイルを希望するとき、元の形式で作業できます。Autodesk の eTransmit ツールは、図面とリンクファイルをまとめて梱包します。"
+    },
+    "alt:autocad:orig.bad": {
+      "h": "a1e112a3a8ab",
+      "t": "**サブスクリプションがかさみます。** Autodesk は米国での1シートを年額 $2,095、月払い $260 としています。Autodesk は15日間のトライアルも提供しています。"
+    },
+    "alt:autocad:orig.slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "Mac 版 AutoCAD のオフィスの平面図。机の列、選択された緑の椅子、繰り返し図形のパレットが表示されています"
+    },
+    "alt:autocad:orig.rev.intro": {
+      "h": "599de25ae27a",
+      "t": "ショートカットを知っていれば、メニューに手を伸ばさずに線を引いたり壁をトリムしたりできます。"
+    },
+    "alt:autocad:orig.rev.good[0]": {
+      "h": "017c4cd09fe0",
+      "t": "**図面は DWG のまま保ちます。** クライアントが編集可能な AutoCAD ファイルを希望するとき、元の形式で作業できます。Autodesk の eTransmit ツールは、図面とリンクファイルをまとめて梱包します。"
+    },
+    "alt:autocad:orig.rev.good[1]": {
+      "h": "f27dd6bec2ec",
+      "t": "**キーボードから描きます。** AutoCAD では描きながらコマンドを入力できる点が好きなユーザーがいます。"
+    },
+    "alt:autocad:orig.rev.good[2]": {
+      "h": "022cf07766a1",
+      "t": "**図面をまたいでシートを管理します。** Autodesk の Sheet Set Manager は、別ファイルにあってもプロジェクト全体のシートをまとめます。"
+    },
+    "alt:autocad:orig.rev.bad[0]": {
+      "h": "a1e112a3a8ab",
+      "t": "**サブスクリプションがかさみます。** Autodesk は米国での1シートを年額 $2,095、月払い $260 としています。Autodesk は15日間のトライアルも提供しています。"
+    },
+    "alt:autocad:orig.rev.bad[1]": {
+      "h": "f5f426a6f921",
+      "t": "**コマンドを覚えるには時間がかかります。** チュートリアルを2日受けても、まだ迷っていると感じる新規ユーザーがいました。"
+    },
+    "alt:autocad:orig.rev.q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "個人的に、AutoCAD のキーボード／コマンドライン連携が大好きです。効率的で「触覚的」なワークフローを実現します。"
+    },
+    "alt:autocad:orig.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:autocad:orig.rev.q[1].text": {
+      "h": "6010c482781d",
+      "t": "AutoCAD の基本を学ぼうとしましたが、チュートリアルを2日受けても、まだ圧倒されていました。"
+    },
+    "alt:autocad:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:autocad:orig.rev.link": {
+      "h": "6d42f5705baa",
+      "t": "AutoCAD にアクセス"
+    },
+    "alt:autocad:orig.rev.qa[0].q": {
+      "h": "62e4125bbe8d",
+      "t": "AutoCAD を1か月だけ購入できますか？"
+    },
+    "alt:autocad:orig.rev.qa[0].a": {
+      "h": "bcdc9f7d9e2a",
+      "t": "**はい。** Autodesk は月額の米国サブスクリプションを $260 としています。年次プランの低い月額は、1年を通した平均です。"
+    },
+    "alt:autocad:orig.rev.qa[0].sources[0]": {
+      "h": "2ae14561c825",
+      "t": "Autodesk の米国の料金"
+    },
+    "alt:autocad:orig.rev.qa[1].q": {
+      "h": "d099e0886881",
+      "t": "リンクしている図面と一緒に DWG を送るにはどうすればよいですか？"
+    },
+    "alt:autocad:orig.rev.qa[1].a": {
+      "h": "cd40d266d659",
+      "t": "**eTransmit を使ってください。** Autodesk によれば、図面とその依存ファイルをパッケージにまとめます。受信者に必要な測量資料やその他の参照がファイル一覧にあるか確認してください。"
+    },
+    "alt:autocad:orig.rev.qa[1].sources[0]": {
+      "h": "a98e30f143ce",
+      "t": "図面パッケージに関する Autodesk"
+    },
+    "alt:autocad:orig.rev.qa[2].q": {
+      "h": "54933a9a7599",
+      "t": "QCAD Community で読める DXF を頼めますか？"
+    },
+    "alt:autocad:orig.rev.qa[2].a": {
+      "h": "f22cc0a2208b",
+      "t": "**はい。** AutoCAD ユーザーに DXF コピーを保存してもらい、2000 バージョンを選択してください。QCAD ではこれを R15 と呼びます。"
+    },
+    "alt:autocad:orig.rev.qa[2].sources[0]": {
+      "h": "bc9e891cb128",
+      "t": "AutoCAD の名前を付けて保存"
+    },
+    "alt:autocad:orig.rev.qa[2].sources[1]": {
+      "h": "5b28ada950c0",
+      "t": "QCAD の形式"
+    },
+    "alt:autocad:app:cadcraft.intro": {
+      "h": "319a944b2ca4",
+      "t": "CADCraft は、図面の下のコマンドラインと右側の［プロパティ］パネルという AutoCAD の習慣を保っています。"
+    },
+    "alt:autocad:app:cadcraft.good": {
+      "h": "5b9ff742ed07",
+      "t": "**平面図を縮尺付きで表示します。** CADCraft のガイドでは、図面の縮尺ビューをシートに置く方法が紹介されています。"
+    },
+    "alt:autocad:app:cadcraft.bad": {
+      "h": "064055adef65",
+      "t": "**Agent-Native 版は DWG を開けません。** 代わりに DXF を頼んでください。ウェブアプリにはオートセーブもないため、未保存のタブを失うと作業が失われます。"
+    },
+    "alt:autocad:app:cadcraft.slides[0].alt": {
+      "h": "3bd69a56820d",
+      "t": "CADCraft のサンプルプレート。左の円が選択され、右に半径 49 が表示されています"
+    },
+    "alt:autocad:app:cadcraft.slides[1].alt": {
+      "h": "a7308acc73ed",
+      "t": "CADCraft のグリッド上の3つの円。［Tool Sets］［Layers］［Properties］が開いています。ポインタが［File］メニューを開き、［Save］まで下へ移動し、保存せずに閉じるため再度［File］をクリックします。"
+    },
+    "alt:autocad:app:cadcraft.slides[1].clip.alt": {
+      "h": "a7308acc73ed",
+      "t": "CADCraft のグリッド上の3つの円。［Tool Sets］［Layers］［Properties］が開いています。ポインタが［File］メニューを開き、［Save］まで下へ移動し、保存せずに閉じるため再度［File］をクリックします。"
+    },
+    "alt:autocad:app:cadcraft.slides[2].alt": {
+      "h": "c6613d3983ac",
+      "t": "寸法付きの小さな平面図を表示した CADCraft と、その横のレイヤー一覧"
+    },
+    "alt:autocad:app:cadcraft.rev.intro": {
+      "h": "ddc241359823",
+      "t": "Agent-Native は DXF で動作する CADCraft のウェブ版をインストールします。デスクトップアプリが DWG ファイルとリンク図面向けにドキュメント化されている版です。"
+    },
+    "alt:autocad:app:cadcraft.rev.good[0]": {
+      "h": "26b48fbb7fdd",
+      "t": "**平面図を縮尺付きで表示します。** CADCraft のガイドでは、シート上のビューの縮尺を設定する方法が説明されています。図面自体は実寸のままにできます。"
+    },
+    "alt:autocad:app:cadcraft.rev.good[1]": {
+      "h": "01f9258c015f",
+      "t": "**穴を覆わずにパネルを塗りつぶします。** CADCraft web 0.21.0 では、穴はクリアなままで、DXF を開き直した後もハッチを編集できました。モノクロプロットでは、シアンのハッチが A4 用紙1枚に黒で印刷されました。"
+    },
+    "alt:autocad:app:cadcraft.rev.bad[0]": {
+      "h": "b2d45f8e6be5",
+      "t": "**Agent-Native 版は DWG を開けません。** 代わりに DXF を頼んでください。ウェブアプリにはオートセーブがないため、頻繁に保存してください。"
+    },
+    "alt:autocad:app:cadcraft.rev.bad[1]": {
+      "h": "874de971bc2e",
+      "t": "**自己完結した図面を頼んでください。** CADCraft はリンク図面をデスクトップアプリのみでドキュメント化しています。ウェブアプリは DWG 添付を拒否して DXF を促し、リンクした DXF は別タブで開きます。"
+    },
+    "alt:autocad:app:cadcraft.rev.bad[2]": {
+      "h": "90bba9a7b28a",
+      "t": "**プロット設定のコピーを保ってください。** CADCraft によれば、線が紙上でどう見えるかを制御する AutoCAD のバイナリ CTB ファイルや STB ファイルは読めません。"
+    },
+    "alt:autocad:app:cadcraft.rev.q[0].text": {
+      "h": "01a433e00a87",
+      "t": "今では自分のプロジェクトの日常使いのツールになっています。"
+    },
+    "alt:autocad:app:cadcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:autocad:app:cadcraft.rev.q[1].text": {
+      "h": "d7aad936b177",
+      "t": "MCP ブリッジ経由で操作していますが、エージェントファーストというアプローチは、まさに私たちの業界に欠けているものです。"
+    },
+    "alt:autocad:app:cadcraft.rev.q[1].source": {
+      "h": "52f27b8ed201",
+      "t": "GitHub、2026年、AI エージェントの使用について"
+    },
+    "alt:autocad:app:cadcraft.rev.q[2].text": {
+      "h": "dc2ddee48ac9",
+      "t": "複数のレイアウトを持つ図面を CADCraft が DWG として保存すると AutoCAD 2026 で開きますが、レイアウト間の切り替えが止まります。同じファイルでも CADCraft では機能します。"
+    },
+    "alt:autocad:app:cadcraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:autocad:app:cadcraft.rev.q[3].text": {
+      "h": "dd09ebbff68e",
+      "t": "アンチエイリアスがないため、文字ラベルがすぐにかなり読みづらくなります。"
+    },
+    "alt:autocad:app:cadcraft.rev.q[3].source": {
+      "h": "da3b80a980be",
+      "t": "GitHub、2026年、縮小表示について"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[0].q": {
+      "h": "aa7b2a9e84ec",
+      "t": "DWG にはどの CADCraft 版を使えばよいですか？"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[0].a": {
+      "h": "dacbfe598f20",
+      "t": "**コピーに対してデスクトップアプリを使ってください。** ブラウザ版には DXF が必要です。CADCraft の作成者によれば、デスクトップアプリは DWG を保存するときに一部のオブジェクトを落とすことがあります。"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[0].sources[0]": {
+      "h": "0c5fd7ebdd26",
+      "t": "CADCraft のファイル形式"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[0].sources[1]": {
+      "h": "a5b0dd9d21ac",
+      "t": "CADCraft の既知の制限"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[1].q": {
+      "h": "82673b5199fb",
+      "t": "AutoLISP ルーチンは CADCraft で動きますか？"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[1].a": {
+      "h": "eb49d4aec5fc",
+      "t": "**ルーチンが使うコマンドを確認してください。** CADCraft のロードマップには、Visual LISP、DCL で書かれたカスタムダイアログ、リアクターが未完了として挙げられています。切り替える前に、オフィスが依存するルーチンを試してください。"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[1].sources[0]": {
+      "h": "6e95123e96bd",
+      "t": "CADCraft のロードマップ"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[2].q": {
+      "h": "dce94a3f76dd",
+      "t": "DWG を置き換える前に CADCraft はバックアップしますか？"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[2].a": {
+      "h": "fd8ac015e06a",
+      "t": "**はい。デスクトップのクイックセーブについてはそうです。** CADCraft の注記によれば、QSAVE は DWG を置き換える前に確認し、古いファイルを .bak コピーとして保持します。自分の元のファイルも保持してください。"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[2].sources[0]": {
+      "h": "ed43fd0d0b7a",
+      "t": "CADCraft の保存時の警告"
+    },
+    "alt:autocad:app:librecad.intro": {
+      "h": "00afb298d8a7",
+      "t": "LibreCAD は、DXF としてやり取りできる平面図向けの無料 2D 製図アプリです。"
+    },
+    "alt:autocad:app:librecad.good": {
+      "h": "316ff8b2b508",
+      "t": "**レイヤーが必要なら DXF から始めてください。** Linux 版 LibreCAD は、3ベッドルームの住宅の平面図で、ガラスを含めレイヤーを一覧しました。"
+    },
+    "alt:autocad:app:librecad.bad": {
+      "h": "1beb18457e89",
+      "t": "**始める前に DXF を頼んでください。** LibreCAD は DWG サポートを基本的なものと説明しており、Linux で試した DWG 5件のうち開けたものはありませんでした。"
+    },
+    "alt:autocad:app:librecad.slides[0].alt": {
+      "h": "96644ed64e72",
+      "t": "ラベル付きの部屋とカーポートのある3ベッドルームの住宅。LibreCAD で、［レイヤーツリー］でガラスが強調されています"
+    },
+    "alt:autocad:app:librecad.slides[0].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "floorplan-suite contributors"
+    },
+    "alt:autocad:app:librecad.slides[1].alt": {
+      "h": "c798c622822f",
+      "t": "LibreCAD の［ライブラリブラウザ］。右余白に3つの丸い植栽シンボルが並ぶ平面図の横に表示されています"
+    },
+    "alt:autocad:app:librecad.slides[2].alt": {
+      "h": "b990baea857f",
+      "t": "LibreCAD のモノクロプレビューで、家具付きの River House 平面図が1シートに表示されています"
+    },
+    "alt:autocad:app:librecad.rev.good[0]": {
+      "h": "316ff8b2b508",
+      "t": "**レイヤーが必要なら DXF から始めてください。** Linux 版 LibreCAD は、3ベッドルームの住宅の平面図で、ガラスを含めレイヤーを一覧しました。"
+    },
+    "alt:autocad:app:librecad.rev.good[1]": {
+      "h": "e416302287ef",
+      "t": "**シンボルを1回編集するとすべてのコピーが更新されます。** Linux 版 LibreCAD では、1つの植栽シンボルに追加したリングが3つのコピーすべてに現れ、図面を開き直した後もそうでした。"
+    },
+    "alt:autocad:app:librecad.rev.bad[0]": {
+      "h": "1beb18457e89",
+      "t": "**始める前に DXF を頼んでください。** LibreCAD は DWG サポートを基本的なものと説明しており、Linux で試した DWG 5件のうち開けたものはありませんでした。"
+    },
+    "alt:autocad:app:librecad.rev.bad[1]": {
+      "h": "10c8b670ddc0",
+      "t": "**各シートの PDF を保ってください。** LibreCAD で図面を保存して開き直したところ、名前付きシート2枚の代わりに空のレイアウトが1つ見つかりました。"
+    },
+    "alt:autocad:app:librecad.rev.q[0].text": {
+      "h": "44f15dd0b33c",
+      "t": "アカウントなし、バックグラウンドサービスなし、完全無料です。"
+    },
+    "alt:autocad:app:librecad.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:autocad:app:librecad.rev.q[1].text": {
+      "h": "16c5d151b662",
+      "t": "また、librecad は 2D の作業、住宅の平面図、投影断面図などに最適です。"
+    },
+    "alt:autocad:app:librecad.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:autocad:app:librecad.rev.q[2].text": {
+      "h": "9f0cb18d40f9",
+      "t": "LibreCAD は、私の dwg を開けませんでした。新しいバージョンだったからです。"
+    },
+    "alt:autocad:app:librecad.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:autocad:app:librecad.rev.q[3].text": {
+      "h": "4369ae094330",
+      "t": "LibreCAD には依然として強力なグループ化やブロック機能が不足しており、文字も AutoCAD の DTEXT/MTEXT と比べると改善の余地があります。"
+    },
+    "alt:autocad:app:librecad.rev.q[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "alt:autocad:app:librecad.rev.qa[0].q": {
+      "h": "6f6a11aaf429",
+      "t": "LibreCAD が開けない DWG をどう使えますか？"
+    },
+    "alt:autocad:app:librecad.rev.qa[0].a": {
+      "h": "41332a29a44b",
+      "t": "**DXF コピーを試してください。** LibreCAD の FAQ では、インポートに失敗したら図面を変換するよう勧めています。QCAD Community とも作業する場合は、送信側に DXF 2000 を頼んでください。"
+    },
+    "alt:autocad:app:librecad.rev.qa[0].sources[0]": {
+      "h": "38b0be5427cf",
+      "t": "LibreCAD のファイルに関する助言"
+    },
+    "alt:autocad:app:librecad.rev.qa[0].sources[1]": {
+      "h": "5b28ada950c0",
+      "t": "QCAD の形式"
+    },
+    "alt:autocad:app:librecad.rev.qa[1].q": {
+      "h": "b15f6b12cc3a",
+      "t": "1つのドアを変更すると LibreCAD の他のドアも更新されますか？"
+    },
+    "alt:autocad:app:librecad.rev.qa[1].a": {
+      "h": "c7a5d19b7b7b",
+      "t": "**はい。同じブロックのインスタンスであればそうです。**［ブロック一覧］から挿入してください。LibreCAD によれば、別ファイルからの繰り返しインポートでは独立したブロックが作られます。"
+    },
+    "alt:autocad:app:librecad.rev.qa[1].sources[0]": {
+      "h": "26bd56c17ace",
+      "t": "LibreCAD のブロックガイド"
+    },
+    "alt:autocad:app:librecad.rev.qa[2].q": {
+      "h": "6b468a610d74",
+      "t": "LibreCAD から縮尺どおりに印刷できますか？"
+    },
+    "alt:autocad:app:librecad.rev.qa[2].a": {
+      "h": "ab24f839845f",
+      "t": "**はい。PDF へです。** まず図面単位を設定し、印刷プレビューで 1:50 のような縮尺を選んで、エクスポートします。印刷物で既知の長さを測って縮尺を確認してください。"
+    },
+    "alt:autocad:app:librecad.rev.qa[2].sources[0]": {
+      "h": "e4c00d2e6f2a",
+      "t": "LibreCAD のよくある質問"
+    },
+    "alt:autocad:app:qcad.intro": {
+      "h": "e9de5424b3d2",
+      "t": "QCAD Community は QCAD の無料 2D 版です。"
+    },
+    "alt:autocad:app:qcad.good": {
+      "h": "0cc6cfd69cec",
+      "t": "**描いている間、レイヤーを保護します。** ガラスのレイヤーをロックすると、間違って選択することができません。非表示にして戻すこともできます。"
+    },
+    "alt:autocad:app:qcad.bad": {
+      "h": "86c94b240092",
+      "t": "**トライアルが終わる前に DXF を頼んでください。** Linux 版 QCAD Community は試した DWG のどれも開けませんでした。Professional のトライアルで DWG が開く場合は、できるうちに DXF コピーを保存してください。"
+    },
+    "alt:autocad:app:qcad.slides[0].alt": {
+      "h": "f0f7287d8f08",
+      "t": "QCAD Community で開いた Garden House 平面図。レイヤー一覧でガラスのレイヤーが選択されています"
+    },
+    "alt:autocad:app:qcad.slides[0].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "alt:autocad:app:qcad.slides[1].alt": {
+      "h": "ceee1c461c78",
+      "t": "QCAD Community のキーボードプレート。スイッチ開口部の上にオレンジ色の縁があります"
+    },
+    "alt:autocad:app:qcad.slides[2].alt": {
+      "h": "7650d8ca33c2",
+      "t": "QCAD は 1:50 と記された A3 シートに Garden House 平面図を黒で表示しています"
+    },
+    "alt:autocad:app:qcad.slides[2].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "alt:autocad:app:qcad.rev.intro": {
+      "h": "dafeb00ba922",
+      "t": "QCAD Community は DXF として共有する 2D 図面向けです。Linux では新しい DXF 図面を開きましたが、［名前を付けて保存］では DXF 2000 (R15) のみが提示されました。"
+    },
+    "alt:autocad:app:qcad.rev.good[0]": {
+      "h": "0cc6cfd69cec",
+      "t": "**描いている間、レイヤーを保護します。** ガラスのレイヤーをロックすると、間違って選択することができません。非表示にして戻すこともできます。"
+    },
+    "alt:autocad:app:qcad.rev.good[1]": {
+      "h": "bf80f60509ce",
+      "t": "**ツールは2文字で始めます。** QCAD は Community 向けの2文字ショートカットを挙げています。Linux では TR で矩形が選択されたため、線を短くするには［Trim］ツールを使ってください。"
+    },
+    "alt:autocad:app:qcad.rev.bad[0]": {
+      "h": "86c94b240092",
+      "t": "**トライアルが終わる前に DXF を頼んでください。** Linux 版 QCAD Community は試した DWG のどれも開けませんでした。Professional のトライアルで DWG が開く場合は、できるうちに DXF コピーを保存してください。"
+    },
+    "alt:autocad:app:qcad.rev.bad[1]": {
+      "h": "4951e96a908c",
+      "t": "**ファイルを送る前にシートを確認してください。** 平面図を置いた2枚のシートはどちらも Linux 版 QCAD Community で空として開き直されました。シートのビューポートとリンク図面には QCAD Professional が必要です。"
+    },
+    "alt:autocad:app:qcad.rev.q[0].text": {
+      "h": "eb76f137959c",
+      "t": "qcad の好きなところは、キーボード中心である点です。"
+    },
+    "alt:autocad:app:qcad.rev.q[0].source": {
+      "h": "9d8e3685a111",
+      "t": "Hacker News、2024年、QCAD 版は不明"
+    },
+    "alt:autocad:app:qcad.rev.q[1].text": {
+      "h": "28dea8fccb6c",
+      "t": "でも qcad はとても扱いやすく、Linux で動き、手頃な価格です。"
+    },
+    "alt:autocad:app:qcad.rev.q[1].source": {
+      "h": "f741a7490a39",
+      "t": "Hacker News、2026年、QCAD 版は不明"
+    },
+    "alt:autocad:app:qcad.rev.qa[0].q": {
+      "h": "49a04cc6952b",
+      "t": "QCAD のトライアルでファイルが開いたら、Community でも読めますか？"
+    },
+    "alt:autocad:app:qcad.rev.qa[0].a": {
+      "h": "1132b4a5b471",
+      "t": "**いいえ。** トライアルには Professional の DWG インポーターが含まれます。Linux では Community は一部の DXF 2018 ファイルを開きましたが、保存は DXF 2000 (R15) のみでした。新しい形式が必要な場合は元のファイルを保持してください。"
+    },
+    "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
+      "h": "5d671adf56c4",
+      "t": "QCAD の各版"
+    },
+    "alt:autocad:app:qcad.rev.qa[0].sources[1]": {
+      "h": "0e33bcade83d",
+      "t": "QCAD のダウンロード"
+    },
+    "alt:autocad:app:qcad.rev.qa[1].q": {
+      "h": "350ee0ff09bc",
+      "t": "QCAD Community には時間制限がありますか？"
+    },
+    "alt:autocad:app:qcad.rev.qa[1].a": {
+      "h": "947231e2fc5c",
+      "t": "**いいえ。** QCAD のダウンロードには、1回15分間動く Professional のトライアルが含まれます。"
+    },
+    "alt:autocad:app:qcad.rev.qa[1].sources[0]": {
+      "h": "0e33bcade83d",
+      "t": "QCAD のダウンロード"
+    },
+    "alt:autocad:app:qcad.rev.qa[2].q": {
+      "h": "bcb7baa91c36",
+      "t": "DWG ファイルには QCAD Community と LibreCAD のどちらを選ぶべきですか？"
+    },
+    "alt:autocad:app:qcad.rev.qa[2].a": {
+      "h": "a58c0820e8cb",
+      "t": "**代わりに DXF を頼んでください。** LibreCAD も QCAD Community も、Linux で試した DWG のどれも開けませんでした。DWG を返送する必要がある場合は、AutoCAD のような別のアプリが必要になります。"
+    },
+    "alt:autocad:app:qcad.rev.qa[2].sources[0]": {
+      "h": "efd84f76d98e",
+      "t": "LibreCAD の FAQ"
+    },
+    "alt:autocad:app:qcad.rev.qa[2].sources[1]": {
+      "h": "bac94a35fec2",
+      "t": "QCAD の機能一覧"
+    },
+    "alt:autocad:out:librecad.action": {
+      "h": "d58fd775c52a",
+      "t": "LibreCAD にアクセス"
+    },
+    "alt:autocad:out:qcad.action": {
+      "h": "42ec9603b24f",
+      "t": "QCAD にアクセス"
+    },
+    "alt:autocad:compat.heading": {
+      "h": "d92e9d1db713",
+      "t": "図面を AutoCAD ユーザーに送り返せますか？"
+    },
+    "alt:autocad:compat.body": {
+      "h": "a12492aa45c0",
+      "t": "**元の DWG を保ってください。** DXF で問題ない場合は、編集を1つ入れたコピーを送り、受信者に AutoCAD で開いてもらい、編集を変更してみて、レイアウトを切り替え、リンク図面を確認するよう頼んでください。CADCraft の Agent-Native 版には DXF が必要で、その作成者は別のデスクトップアプリが DWG 保存時にオブジェクトを失うことがあると警告しています。CADCraft が保存した DWG が AutoCAD で開いたものの、レイアウトを1回しか切り替えられなかったと報告したユーザーもいます。"
+    },
+    "alt:autocad:compat.evidence": {
+      "h": "5c86c40bcca3",
+      "t": "CADCraft のレイアウト報告を読む"
+    },
+    "alt:autocad:compat.table.takeaway": {
+      "h": "4eac82d5aa0a",
+      "t": "まず返送形式を決め、DXF と一緒に各シートの PDF を送ってください。"
+    },
+    "alt:autocad:compat.table.caption": {
+      "h": "340ba39e68b0",
+      "t": "3つのアプリすべてが同じ公開図面20件から始めました。単位やレイヤーが変わっていても、図面が AutoCAD で正しく見えることがあります。"
+    },
+    "alt:autocad:compat.table.col[0]": {
+      "h": "bb90152769d2",
+      "t": "DWG ファイル"
+    },
+    "alt:autocad:compat.table.col[1]": {
+      "h": "d2d61cff97a3",
+      "t": "DXF 図面"
+    },
+    "alt:autocad:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "期待できること"
+    },
+    "alt:autocad:compat.table.row[0].c[0]": {
+      "h": "fd9e5286f742",
+      "t": "デスクトップアプリをドキュメント化。ウェブ版は DXF が必要"
+    },
+    "alt:autocad:compat.table.row[0].c[1]": {
+      "h": "14f50feaae0a",
+      "t": "20件の図面のうち18件を開いた"
+    },
+    "alt:autocad:compat.table.row[0].c[2]": {
+      "h": "98343d4cad27",
+      "t": "14件の図面が両方のアプリで正しく見えましたが、私たちの編集のみで戻ったものはありません。CADCraft は17件のコピーに空のレイヤーを追加しました。1件の図面では、ドリル注記の下の2本の線が短く切れていました。AutoCAD は保存コピー1件を開けませんでした。"
+    },
+    "alt:autocad:compat.table.row[1].c[0]": {
+      "h": "15bf4a1d94b3",
+      "t": "私たちの DWG のどれも Linux では開かなかった"
+    },
+    "alt:autocad:compat.table.row[1].c[1]": {
+      "h": "14f50feaae0a",
+      "t": "20件の図面のうち18件を開いた"
+    },
+    "alt:autocad:compat.table.row[1].c[2]": {
+      "h": "231980470abe",
+      "t": "私たちの編集のみで戻ったものはありません。両方のアプリで正しく見えた12件の図面のうち、3件は単位が変わっていました。保存コピーすべてに未使用の線種が追加され、4件はページレイアウトタブを失い、AutoCAD は1件を開けませんでした。"
+    },
+    "alt:autocad:compat.table.row[2].c[0]": {
+      "h": "15bf4a1d94b3",
+      "t": "私たちの DWG のどれも Linux では開かなかった"
+    },
+    "alt:autocad:compat.table.row[2].c[1]": {
+      "h": "14f50feaae0a",
+      "t": "20件の図面のうち18件を開いた"
+    },
+    "alt:autocad:compat.table.row[2].c[2]": {
+      "h": "08d534af8a92",
+      "t": "12件の図面が両方のアプリで正しく見えましたが、私たちの編集のみで戻ったものはありません。QCAD が保存した18件のコピーのうち、14件に空のページレイアウトタブが追加され、17件に未使用の線種が追加されました。AutoCAD はコピー1件を開けませんでした。"
+    },
+    "orig:autocad:plans": {
+      "h": "a86823428aaa",
+      "t": "Autodesk は AutoCAD を米国1シートで年額 $2,095、月額 $260 とし、15日間のトライアルを付けています。2026年12月に確認しました。"
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "無料の AutoCAD 代替ソフトを見る"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "Mac 版 AutoCAD のオフィスの平面図。机の列、選択された緑の椅子、繰り返し図形のパレットが表示されています"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "ed32492c5f41",
+      "t": "CADCraft は、300,000本の線と図形を持つ重い図面で数えた4つの作業すべてで AutoCAD より速かったです。最も体感できるのは図面全体の移動で、CADCraft では約2秒、AutoCAD では約11秒でした。縮小表示と PDF 作成では AutoCAD がそれぞれ約1秒長くかかり、ファイルを開く時間は両方とも約1秒でした。"
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "t": "300,000オブジェクトの図面1件における4つの作業の中央時間、各3ラウンド · 2026年12月25日"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "t": "2026年12月25日に同じ MacBook Pro（M5 Pro、メモリ48 GB、macOS 27.2）で両方のアプリを計測しました。AutoCAD 2027（26.0.119.246、トライアル版）と、空のプロファイルを持つテスト版 Chrome での CADCraft 0.21.0 です。図面は私たちのスクリプトで作った28.8 MB の DXF ファイルで、6つのレイヤーに300,000本の線、円、弧、閉じた枠があります。各アプリはすべての作業を3回行い、中央の時間を数えます。時計は、画面が変わらなくなったとき、またはファイルが完成したときに止まります。各アプリには作業ごとに0.1秒の猶予があり、少なくとも1つのアプリが1秒以上かかった場合にのみ作業を数えます。別の読み手が時間を見ずに写真を確認し、私たちのタイマーが止まった場所を確認しました。開く作業はファイルウィンドウで［開く］を押してから、図面全体が表示し終わるまでです。縮小表示は［すべてを表示］コマンドを1回クリックしてから、画面の変化が終わるまでです。移動については、各入力後の待ち時間を合計します。すべて選択し、［移動］を選び、開始点をクリックし、目標をクリックします。PDF は移動した図面を示し、その時間は最後のクリックまたは Return からファイルが完全に書き込まれるまでです。移動した図面を DXF として保存もしました。両方のアプリとも1秒をはるかに下回ったため、これは数えません。"
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "t": "移動時の AutoCAD の長い待ち時間は、開始点をクリックした後に来ます。11秒のうち約9秒です。すべて選択するのに AutoCAD は約0.5秒、CADCraft は1秒かかりました。開始点にそれほど時間がかかる理由は分かりません。最初の練習ではツールバーボタンが図面の上にヒントボックスを表示したため、AutoCAD のメニューから［移動］を選びました。そのメニューを開くのに1,000分の1秒未満で、なくても AutoCAD の評価は同じです。縮小すると、AutoCAD は新しいビューへ滑らかに移動します。これに1.2秒の大部分がかかります。CADCraft は1ステップでジャンプします。その設定は見つけたままにしました。滑らかな移動の時間を数えなくても、AutoCAD は依然として D になるでしょう。CADCraft は開いた直後には図面全体を表示しませんでした。画面に収めるにはもう1回クリックが必要で、そのクリックは数えます。AutoCAD は図面全体を一度に表示しました。CADCraft はラウンド2の移動のステップの間、1.9秒間作業を続けていました。ラウンド2にその1.9秒を含めても、中央値と両方の評価は変わりません。別のプログラムは、CADCraft のラウンド2の30秒前までこの Mac でファイルを削除していました。他のプログラムの負荷は私たちの上限内に留まっていたため、そのラウンドは数えます。私たち自身のチェックは両方のアプリで開く作業の一部で、AutoCAD では時間の約8％、CADCraft では5％の間動いていました。これを除いても評価は同じです。除外したラウンドはありませんし、数えたラウンドでクラッシュしたアプリもありません。文字評価はこの2つのアプリのみを比較します。AutoCAD の3ラウンドすべてで、縮小テストは計画した部分のすぐ上にある図面部分にズームインした状態から始まりました。それが時間を変えるかどうかは測定していません。ウィンドウ一覧は各ラウンドのテスト開始時にのみ記録し、途中では記録しませんでした。"
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "300,000オブジェクトの図面を開く"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "新しい測定値は、部品がまだ合うことを意味しますか？"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "t": "**数値だけでなく輪郭も確認してください。** LibreCAD での最初のストレッチでは古い測定値が残りました。次は37が47に変わりましたが、直立した縁が傾斜しました。ストレッチする対象を選ぶときは、その寸法を定義する点も含めてください。"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "LibreCAD の右側の断面。直立した段差と寸法37があります"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "47と読み取れるようになった LibreCAD の断面。段差があった場所に傾斜した肩があります"
+    },
+    "cmp:autocad:gridIntro": {
+      "h": "ba36d315ef70",
+      "t": "**まずファイル形式を確認し、次にシートを仕上げるツールを確��してください。** CADCraft の Agent-Native 版は DWG を開けず、リンク図面も読み込めません。DWG、リンク表、リンク図面のスコアにはデスクトップアプリ（0.22.1）が含まれます。QCAD Community は、QCAD Professional が必要な5つのツールで半点を取得します。これらは DWG ファイル、経路に沿ったコピー、寸法スタイル、シートのビューポート、リンク図面をカバーします。これらの行は、すべてのアプリを AutoCAD のプロフェッショナルツールで測ります。単純な 2D 平面図については、まずレイヤー、ブロック、スナップ、DXF を見てください。"
+    },
+    "cmp:autocad:takeaway": {
+      "h": "ff4101930e6d",
+      "t": "**AutoCAD を保持してください**。クライアントが編集可能な DWG を期待する場合、3D でモデリングする場合、図面をまたいでシートを管理する場合です。\n\n**CADCraft を試してください**。AutoCAD に戻す必要のない個人の 2D 平面図向けです。ブラウザからは DXF ファイルが入口で、ウェブアプリにはオートセーブがないため頻繁に保存することが重要です。\n\n**LibreCAD を試してください**。1シートの DXF 作業、特にシンボルの再利用や縮尺付き PDF が必要な場合です。元のレイアウトのコピーを保ってください。\n\n**QCAD Community を試してください**。チームが DXF 2000 を受け入れる場合のキーボード製図向けです。新しい図面を受け取る場合は元のファイルを保ち、保存後はシートを確認してください。"
+    },
+    "cmp:autocad:method": {
+      "h": "313530ff3b85",
+      "t": "AutoCAD については Autodesk のドキュメントを使いました。CADCraft web 0.21.0 で Joshua Vasquez（CC BY 4.0）による Jubilee バックパネルを塗りつぶし、モノクロ PDF を印刷し、DXF を開き直した後にハッチを編集しました。また DWG と DXF を参照として添付しようとしました。DWG、ハッチ、プロットスタイル、3D モデリング、シートレイアウト、DXF については web 0.21.0 のソースを使いました。また DWG、CSV リンク、リンク図面については 0.22.1 デスクトップドキュメントも読みました。他の行は 0.22.1 のソースを使います。\n\nLinux のウィンドウで LibreCAD 2.2.1.6 と QCAD Community 27.1.0.0 をテストしました。無料の QCAD 版は、Linux と Qt の互換性のために少量のコード変更を加えてソースからビルドしました。\n\nLinux の機能確認では、各 DWG を少なくとも2回試しました。LibreCAD は、R14 図面2件を含む DWG 5件のどれも開けませんでした。QCAD Community は試した R14 ファイル3件のどれも開けませんでした。保存した DXF を各アプリで確認し、スクリプトでシート内容を調べました。両方でスナップ、レイヤー、ブロック、ハッチ、書式付き注記、白黒 PDF、円形コピーも試しました。その他の機能の詳細は作成者のドキュメントと公開ソースコードから得ています。\n\n各機能は等しく数え、部分的なサポートには半点を与えます。LibreCAD と QCAD Community については、テストしたバージョンの作成者ドキュメントにも公開ソースコードにも見つからなかった機能を欠落としてマークしました。QCAD がその機能のいずれかを Professional でのみ販売する場合は、Community に含まれなくても部分的なサポートとして数えます。\n\n互換性については、同じ図面20件のセットを CADCraft web 0.21.0、QCAD Community、LibreCAD で使いました。20件の図面は、7つの企業とオープンハードウェアプロジェクトが公開した、機械部品、パネル、建築部品を示す公開ファイルです。大部分は単一部品を示し、8件は図形20個未満です。アプリが施工図一式をどう扱うかは示しません。図面はテストしたアプリでも AutoCAD でも正しく見える必要がありました。他の変更なしで私たちの編集を保持したコピーだけを数えました。空のレイヤーや余分な線種のように、アプリが追加または落とす未使用エントリは変更として数えます。LibreCAD は保存した18件すべてのコピーに未使用の線種を追加し、DWG 2件を開けなかったため、20件のどれも合格しませんでした。12件では図面自体が両方のアプリで正しく見えました。LibreCAD はその12件のうち3件で単位を変え、18件のコピーのうち4件でページレイアウトタブを失いました。他の2件の最初の表示では角しか見えなかったため、どう見えるか判定できませんでした。QCAD Community も DWG 2件を開けず、20件のどれも合格しませんでした。12件では図面自体が両方のアプリで正しく見えました。QCAD Community はその12件を含む14件のコピーに空のページレイアウトタブを追加し、保存した18件のコピーのうち17件に未使用の線種を追加しました。CADCraft は17件のコピーに空のレイヤーを追加しました。別の1件では、ドリル注記の下の2本の線が短く切れていました。DWG 2件を開けず、20件のどれも合格しませんでした。14件では図面自体が両方のアプリで正しく見えました。AutoCAD はこれら3つのアプリそれぞれからのコピー1件ずつを開けませんでした。AutoCAD は自形式の参照です。そのため個別にはテストせず、総合では満点として数えます。\n\n速度は測定していませんでした。開発は、公開リリースのある満月の割合を、発売以降最大12か月まで測ります。バグ報告はユーザーフィードバックには含まれません。2026年12月に最終更新しました。"
+    },
+    "cmp:autocad:row:dwg-files.note": {
+      "h": "3e8c6cc80181",
+      "t": "CADCraft のドキュメントによれば、デスクトップアプリ（0.22.1）は DWG ファイルを読みますが、保存時にオブジェクトを失うことがあります。CADCraft web 0.21.0 は添付しようとした DWG を拒否し、DXF を提案しました。LibreCAD には基本的な DWG インポーターがありますが、Linux では私たちのファイル5件のどれも開きませんでした。Linux 版 QCAD Community は試した DWG のどれも開けませんでした。QCAD は DWG を Professional のために予約しています。"
+    },
+    "cmp:autocad:row:object-snaps.note": {
+      "h": "e539a40dd4b5",
+      "t": "4つのアプリすべてが、端点、中点、中心、交点のスナップを挙げています。Linux では LibreCAD の端点と QCAD Community の交点にスナップしました。AutoCAD には 3D スナップもありますが、無料の3つのアプリにはありません。"
+    },
+    "cmp:autocad:row:layer-controls.note": {
+      "h": "d685b7119e76",
+      "t": "AutoCAD と CADCraft はレイヤーを非表示、単独表示、ロックできます。非表示とロックは両方の Linux アプリで機能しました。レイヤーを単独表示するには、LibreCAD には［アクティブレイヤーのみ表示］があり、QCAD は Community 向けの同様のコマンドを挙げています。"
+    },
+    "cmp:autocad:row:reusable-blocks.note": {
+      "h": "e97008064b5e",
+      "t": "これらのアプリのいずれかでブロックを編集すると、そのコピーが更新されます。それは Linux 版 LibreCAD と QCAD Community でも成り立ちました。ダイナミックブロックを作れるのは AutoCAD のみですが、CADCraft は既存のものを調整できます。QCAD はブロック属性を Professional のために予約しています。"
+    },
+    "cmp:autocad:row:dimension-styles.note": {
+      "h": "af8ec5e25915",
+      "t": "AutoCAD と CADCraft はどちらも名前付き寸法スタイルを保存します。QCAD は寸法スタイルを Professional の機能として挙げています。LibreCAD は図面全体の寸法サイズ、単位、精度を設定し、切り替え用の名前付きスタイルはありません。"
+    },
+    "cmp:autocad:row:hatches.note": {
+      "h": "916d7cb726ae",
+      "t": "CADCraft web 0.21.0 では ANSI31 ハッチがパネルを塗りつぶし、穴をクリアに保ちました。ドキュメントには23のパターンが挙げられていますが、ハッチダイアログにプレビューはありません。Linux では LibreCAD と QCAD Community が領域を塗りつぶし、その開口部をクリアに保ちました。2つの Linux アプリでは輪郭を自分で選択しました。LibreCAD で複雑な領域の自動塗りつぶしはテストしておらず、QCAD はそれらを Professional のために予約しています。"
+    },
+    "cmp:autocad:row:sheet-layouts.note": {
+      "h": "512043052d20",
+      "t": "AutoCAD は縮尺ビューをサポートします。CADCraft の 0.21.0 ドキュメントでは、シートが図面を縮尺付きで表示する方法が示されています。Linux では LibreCAD と QCAD Community の両方が、保存後にシート内容を失いました。LibreCAD は印刷物を縮尺できますが、シート上に縮尺ビューを配置するツールはありません。QCAD はそれらを Professional のために予約しています。"
+    },
+    "cmp:autocad:row:grid-and-circle-copies.note": {
+      "h": "8190178d17e8",
+      "t": "LibreCAD と QCAD Community は両方を作れますが、円形パターンの個数と間隔を後から変更できません。コピーが別オブジェクトだからです。行と列で繰り返されるブロックは変更できます。AutoCAD と CADCraft では、どちらのパターンの個数と間隔も変更できます。"
+    },
+    "cmp:autocad:row:path-arrays.note": {
+      "h": "819f3778e8f3",
+      "t": "CADCraft は経路に沿ってコピーを配置できますが、経路が変わっても更新されません。LibreCAD と QCAD Community はブロックを��と列で繰り返せます。LibreCAD で経路に沿ってコピーを広げる方法は見つからず、QCAD はそれを Professional のために予約しています。"
+    },
+    "cmp:autocad:row:formatted-notes.note": {
+      "h": "b74a4c1cb0ca",
+      "t": "CADCraft のテキストエディタは、入力中にタブ、字下げ、列の最終配置を表示しません。LibreCAD と QCAD Community はフォントと行間を変更できますが、どちらのエディタにもタブ、字下げ、列のコントロールはありません。"
+    },
+    "cmp:autocad:row:dxf-files.note": {
+      "h": "b8511bd8cf9f",
+      "t": "保存した DXF を CADCraft web 0.21.0 で開き直し、ハッチを選択して縮尺を3に変更しました。CADCraft は2000から2018までの DXF 保存をドキュメント化しています。R12 は保存できず、1つの注記に複数の矢印をつなぐ別々の線が合体することがあります。Linux では LibreCAD が DXF 2007 コピーを保存しました。QCAD Community は一部の DXF 2018 図面を開きましたが、保存では DXF 2000 (R15) のみを提示しました。両方の Linux アプリとも用紙シートで内容を失いました。"
+    },
+    "cmp:autocad:row:plot-styles.note": {
+      "h": "47e1efdb0da3",
+      "t": "CADCraft web 0.21.0 では、monochrome.ctb がシアンのハッチを1ページの PDF で黒に変えました。ドキュメントによれば、CADCraft は AutoCAD のバイナリ CTB ファイルや STB ファイルを読めません。LibreCAD と QCAD Community はカラー図面を白黒で印刷できます。どちらにも CTB ファイルや STB ファイルを読み込むコマンドはありません。"
+    },
+    "cmp:autocad:row:drawing-packages.note": {
+      "h": "9ac0d7cddc8b",
+      "t": "CADCraft、LibreCAD、QCAD Community では、図面を送る前にリンクファイルを自分で集める必要があります。"
+    },
+    "cmp:autocad:row:linked-drawings.note": {
+      "h": "afd4a06ebb09",
+      "t": "AutoCAD は図面を添付、再読み込み、アンロードできます。CADCraft はデスクトップアプリ（0.22.1）向けにそれらのコマンドをドキュメント化していますが、ファイルを開いたときに、どの図面をアンロードしたかを忘れます。CADCraft web 0.21.0 では、リンクしようとした DXF は2つ目のタブで開きました。どちらの図面も参照を挙げていませんでした。QCAD は外部参照を Professional のために予約しています。LibreCAD はインポートした図面をブロックとしてファイル内にコピーし、元のファイルへのリンクはありません。"
+    },
+    "cmp:autocad:row:sheet-set-manager.note": {
+      "h": "08394c880216",
+      "t": "CADCraft は個々のシートをレイアウトできますが、複数の図面を整理する AutoCAD の Sheet Set Manager がありません。LibreCAD と QCAD Community にもシートセットツールはありません。"
+    },
+    "cmp:autocad:row:drawing-comparison.note": {
+      "h": "ae82c1b27783",
+      "t": "AutoCAD と CADCraft は変更を強調表示します。AutoCAD はモデル空間だけを比較します。CADCraft は現在のタブを比較するため、各レイアウトを個別に確認してください。LibreCAD と QCAD Community にはこのためのツールはありません。"
+    },
+    "cmp:autocad:row:trace-overlays.note": {
+      "h": "bf9e3c73a0ee",
+      "t": "CADCraft には、元の図面を変えずに図面に注記する AutoCAD の Trace ツールがありません。LibreCAD と QCAD Community にもありません。別レイヤーで注記しても図面は変わってしまいます。"
+    },
+    "cmp:autocad:row:linked-tables.note": {
+      "h": "ebde180a49ba",
+      "t": "CADCraft のデスクトップアプリ（0.22.1）は CSV ファイルをリンクします。Excel の範囲をリンクしたり、変更を書き戻したりはできません。LibreCAD はテキストファイルから点を取り込め、QCAD Community は CSV から描画できます。どちらでも表をファイルにリンクしたまま保つ方法は見つかりませんでした。"
+    },
+    "cmp:autocad:row:geometric-constraints.note": {
+      "h": "0a58faed190b",
+      "t": "AutoCAD と CADCraft は、移動中も線を平行に保てます。LibreCAD と QCAD Community は平行線を描けますが、編集した後は平行に保ちません。"
+    },
+    "cmp:autocad:row:3d-modeling.note": {
+      "h": "abb5c47a3ff1",
+      "t": "CADCraft の 0.21.0 ドキュメントでは、3D ソリッドとサーフェスが欠落していると挙げられています。LibreCAD と QCAD Community は 2D 製図ツールです。"
+    },
+    "cmp:autocad:fb[0].love": {
+      "h": "7deb7eecac5b",
+      "t": "描きながら**コマンドを入力**するのが好きなユーザーがいます。"
+    },
+    "cmp:autocad:fb[0].miss": {
+      "h": "d7755201afb4",
+      "t": "初心者はチュートリアルを**2日受けてもまだ圧倒されていた**と感じています。"
+    },
+    "cmp:autocad:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "個人的に、AutoCAD のキーボード／コマンドライン連携が大好きです。効率的で「触覚的」なワークフローを実現します。"
+    },
+    "cmp:autocad:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "cmp:autocad:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "AutoCAD の基本を学ぼうとしましたが、チュートリアルを2日受けても、まだ圧倒されていました。"
+    },
+    "cmp:autocad:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:autocad:fb[1].love": {
+      "h": "21d06e843ac7",
+      "t": "CADCraft ユーザーは個人プロジェクトのために選びました。別のユーザーは AI エージェントを通して描く様子を説明しています。"
+    },
+    "cmp:autocad:fb[1].miss": {
+      "h": "11db2c1f1c37",
+      "t": "CADCraft が保存した DWG を AutoCAD で開けたものの、レイアウトを1回しか切り替えられなかったユーザーもいます。別のユーザーは CADCraft で縮小したときにラベルが読みづらいと報告しました。"
+    },
+    "cmp:autocad:fb[1].q[0].text": {
+      "h": "01a433e00a87",
+      "t": "今では自分のプロジェクトの日常使いのツールになっています。"
+    },
+    "cmp:autocad:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:autocad:fb[1].q[1].text": {
+      "h": "d7aad936b177",
+      "t": "MCP ブリッジ経由で操作していますが、エージェントファーストというアプローチは、まさに私たちの業界に欠けているものです。"
+    },
+    "cmp:autocad:fb[1].q[1].source": {
+      "h": "52f27b8ed201",
+      "t": "GitHub、2026年、AI エージェントの使用について"
+    },
+    "cmp:autocad:fb[1].q[2].text": {
+      "h": "dc2ddee48ac9",
+      "t": "複数のレイアウトを持つ図面を CADCraft が DWG として保存すると AutoCAD 2026 で開きますが、レイアウト間の切り替えが止まります。同じファイルでも CADCraft では機能します。"
+    },
+    "cmp:autocad:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "cmp:autocad:fb[1].q[3].text": {
+      "h": "dd09ebbff68e",
+      "t": "アンチエイリアスがないため、文字ラベルがすぐにかなり読みづらくなります。"
+    },
+    "cmp:autocad:fb[1].q[3].source": {
+      "h": "da3b80a980be",
+      "t": "GitHub、2026年、縮小表示について"
+    },
+    "cmp:autocad:trial.summary": {
+      "h": "ed32492c5f41",
+      "t": "CADCraft は、300,000本の線と図形を持つ重い図面で数えた4つの作業すべてで AutoCAD より速かったです。最も体感できるのは図面全体の移動で、CADCraft では約2秒、AutoCAD では約11秒でした。縮小表示と PDF 作成では AutoCAD がそれぞれ約1秒長くかかり、ファイルを開く時間は両方とも約1秒でした。"
+    },
+    "cmp:autocad:trial.method": {
+      "h": "d893dfb9ae25",
+      "t": "2026年12月25日に同じ MacBook Pro（M5 Pro、メモリ48 GB、macOS 27.2）で両方のアプリを計測しました。AutoCAD 2027（26.0.119.246、トライアル版）と、空のプロファイルを持つテスト版 Chrome での CADCraft 0.21.0 です。図面は私たちのスクリプトで作った28.8 MB の DXF ファイルで、6つのレイヤーに300,000本の線、円、弧、閉じた枠があります。各アプリはすべての作業を3回行い、中央の時間を数えます。時計は、画面が変わらなくなったとき、またはファイルが完成したときに止まります。各アプリには作業ごとに0.1秒の猶予があり、少なくとも1つのアプリが1秒以上かかった場合にのみ作業を数えます。別の読み手が時間を見ずに写真を確認し、私たちのタイマーが止まった場所を確認しました。開く作業はファイルウィンドウで［開く］を押してから、図面全体が表示し終わるまでです。縮小表示は［すべてを表示］コマンドを1回クリックしてから、画面の変化が終わるまでです。移動については、各入力後の待ち時間を合計します。すべて選択し、［移動］を選び、開始点をクリックし、目標をクリックします。PDF は移動した図面を示し、その時間は最後のクリックまたは Return からファイルが完全に書き込まれるまでです。移動した図面を DXF として保存もしました。両方のアプリとも1秒をはるかに下回ったため、これは数えません。移動時の AutoCAD の長い待ち時間は、開始点をクリックした後に来ます。11秒のうち約9秒です。すべて選択するのに AutoCAD は約0.5秒、CADCraft は1秒かかりました。開始点にそれほど時間がかかる理由は分かりません。最初の練習ではツールバーボタンが図面の上にヒントボックスを表示したため、AutoCAD のメニューから［移動］を選びました。そのメニューを開くのに1,000分の1秒未満で、なくても AutoCAD の評価は同じです。縮小すると、AutoCAD は新しいビューへ滑らかに移動します。これに1.2秒の大部分がかかります。CADCraft は1ステップでジャンプします。その設定は見つけたままにしました。滑らかな移動の時間を数えなくても、AutoCAD は依然として D になるでしょう。CADCraft は開いた直後には図面全体を表示しませんでした。画面に収めるにはもう1回クリックが必要で、そのクリックは数えます。AutoCAD は図面全体を一度に表示しました。CADCraft はラウンド2の移動のステップの間、1.9秒間作業を続けていました。ラウンド2にその1.9秒を含めても、中央値と両方の評価は変わりません。別のプログラムは、CADCraft のラウンド2の30秒前までこの Mac でファイルを削除していました。他のプログラムの負荷は私たちの上限内に留まっていたため、そのラウンドは数えます。私たち自身のチェックは両方のアプリで開く作業の一部で、AutoCAD では時間の約8％、CADCraft では5％の間動いていました。これを除いても評価は同じです。除外したラウンドはありませんし、数えたラウンドでクラッシュしたアプリもありません。文字評価はこの2つのアプリのみを比較します。AutoCAD の3ラウンドすべてで、縮小テストは計画した部分のすぐ上にある図面部分にズームインした状態から始まりました。それが時間を変えるかどうかは測定していません。ウィンドウ一覧は各ラウンドのテスト開始時にのみ記録し、途中では記録しませんでした。"
+    },
+    "cmp:autocad:trial.urn": {
+      "h": "7c70241e7cf9",
+      "t": "AutoCAD の速度評価は CADCraft との比較から得ています。LibreCAD と QCAD は計測していません。"
+    },
+    "cmp:autocad:qa[0][0]": {
+      "h": "1f17388fe4d1",
+      "t": "CADCraft の Agent-Native 版は DWG を開けますか？"
+    },
+    "cmp:autocad:qa[0][1]": {
+      "h": "8a72a085e9da",
+      "t": "いいえ。Agent-Native は CADCraft のブラウザ版を使います。DXF コピーを頼むか、CADCraft のデスクトップアプリで DWG のコピーを開いてください。"
+    },
+    "cmp:autocad:qa[0][2]": {
+      "h": "ac34635230d9",
+      "t": "CADCraft のファイル形式"
+    },
+    "cmp:autocad:qa[1][0]": {
+      "h": "ed966a3c6d6c",
+      "t": "CADCraft の平面図を縮尺どおりに印刷するにはどうすればよいですか？"
+    },
+    "cmp:autocad:qa[1][1]": {
+      "h": "eb96ff85cfde",
+      "t": "シートレイアウトでビューの縮尺を設定し、そのシートを PDF へエクスポートします。CADCraft のメンテナーによれば、モデル空間からエクスポートすると図面がページに収まるようになります。PDF を縮尺なしで実寸で印刷し、紙上で既知の長さを測ってください。"
+    },
+    "cmp:autocad:qa[1][2]": {
+      "h": "37333f945770",
+      "t": "CADCraft の印刷縮尺に関する説明"
+    },
+    "cmp:autocad:qa[2][0]": {
+      "h": "81aa4847a1a8",
+      "t": "異なる製図アプリを使う場合、どの DXF を頼むべきですか？"
+    },
+    "cmp:autocad:qa[2][1]": {
+      "h": "eb57bfbc5db6",
+      "t": "まず DXF 2000 (R15) を試してください。LibreCAD はそれを挙げており、CADCraft も保存できます。Linux 版 QCAD Community は新しい DXF の一部を開きましたが、保存は R15 のみでした。受信者に寸法、レイヤー、シートを確認してもらってください。"
+    },
+    "cmp:autocad:qa[2][2]": {
+      "h": "03d6c2669edf",
+      "t": "QCAD のファイル形式"
+    },
+    "cmp:autocad:qa[3][0]": {
+      "h": "49460c151b16",
+      "t": "これらの無料アプリで立体をモデリングできますか？"
+    },
+    "cmp:autocad:qa[3][1]": {
+      "h": "29a3e7cc9077",
+      "t": "AutoCAD は 3D ソリッドをサポートします。CADCraft、LibreCAD、QCAD Community は 2D 製図向けです。LibreCAD のアイソメ図も平らな図面です。"
+    },
+    "cmp:autocad:qa[3][2]": {
+      "h": "0f5b9565a85b",
+      "t": "2次元で描くことに関する LibreCAD"
+    },
+    "cmp:autocad:qa[4][0]": {
+      "h": "71f084a93cde",
+      "t": "CADCraft はクライアント業務の準備ができていますか？"
+    },
+    "cmp:autocad:qa[4][1]": {
+      "h": "0ff915c2b285",
+      "t": "作成者は依然として pre-alpha と呼んでいます。元の DWG を保持し、コピーで作業して、クライアントに編集可能なファイルを約束する前に AutoCAD で結果を確認してください。"
+    },
+    "cmp:autocad:qa[4][2]": {
+      "h": "6e95123e96bd",
+      "t": "CADCraft のロードマップ"
+    },
+    "gr:alternatives/autocad:LibreCAD:Performance.s": {
+      "h": "bafcc833beb8",
+      "t": "LibreCAD の Mac アプリは作成者によって署名されていないため、AutoCAD の速度テストから除外しました。"
+    },
+    "gr:alternatives/autocad:LibreCAD:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/autocad:QCAD Community:Performance.s": {
+      "h": "e74de45ee6ea",
+      "t": "QCAD のダウンロードでは有料の Professional 版のトライアルが開くため、QCAD を AutoCAD の速度テストから除外しました。"
+    },
+    "gr:alternatives/autocad:QCAD Community:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}

@@ -1,0 +1,668 @@
+{
+  "units": {
+    "alt:illustrator:lead": {
+      "h": "68d4d8704baa",
+      "t": "VectorCraft와 SVG-Edit은 각각 간단한 로고를 고칠 수 있습니다. 하지만 고객이 Illustrator 파일을 보내거나 인쇄업체가 그것을 요구하면 어떻게 될까요? 일상 그림용 도구는 **VectorCraft**에 있고, 만든 쪽은 .ai 파일을 연다고 말합니다. **SVG-Edit**은 기존 SVG를 바꾸는 작은 편집기입니다. **Inkscape**는 SVG를 중심으로 만든 무료 벡터 편집기입니다."
+    },
+    "alt:illustrator:overview": {
+      "h": "a314490f60d2",
+      "t": "Illustrator와 VectorCraft 웹 버전은 같은 레이아웃을 공유하고, 둘 다 개별 레이어를 숨기거나 잠글 수 있게 합니다. **SVG-Edit은 브라우저에서 열립니다. Illustrator 그림의 SVG 사본이 필요합니다.**"
+    },
+    "alt:illustrator:orig.intro": {
+      "h": "fdab4e27d09b",
+      "t": ".ai 파일 네이티브 지원과 함께 전문 로고, 패키징, 인쇄의 표준입니다."
+    },
+    "alt:illustrator:orig.rev.good[0]": {
+      "h": "aeba796d5175",
+      "t": "**익숙한 도구는 포기하기 어렵습니다.** 한 사람은 단축키가 뇌에 새겨졌고 정말 쓰는 즐거움이 있다고 말합니다."
+    },
+    "alt:illustrator:orig.rev.good[1]": {
+      "h": "40b6739c6c35",
+      "t": "**원본을 그대로 넘길 수 있습니다.** 인쇄업체나 에이전시가 .ai 파일을 요구하면 Illustrator가 직접 저장합니다."
+    },
+    "alt:illustrator:orig.rev.good[2]": {
+      "h": "2ce4007dc909",
+      "t": "**Adobe 나머지 제품과 잘 어울립니다.** 여기서 도형을 그리고 After Effects에서 애니메이션화하거나 InDesign 페이지에 넣으세요. 그런 앱 두세 개를 쓰면 포기하기 어렵습니다."
+    },
+    "alt:illustrator:orig.rev.bad[0]": {
+      "h": "f43e5796233b",
+      "t": "**프로젝트 사이에는 잊기 쉽습니다.** 일 년에 두 번 연다면 다시 찾아봐야 할 것으로 예상하세요. 화면도 지난번과 달라졌을 수 있습니다."
+    },
+    "alt:illustrator:orig.rev.bad[1]": {
+      "h": "ee551f661079",
+      "t": "**그냥 내 것으로 사는 버전은 없습니다.** 편집하고 싶을 때는 계속 내야 합니다. 가끔 쓰는 사람도 하루 종일 쓰는 사람과 똑같이 냅니다."
+    },
+    "alt:illustrator:orig.rev.q[0].text": {
+      "h": "a013d7aef21c",
+      "t": "단축키와 워크플로가 전부 제 뇌에 새겨졌습니다. 정말 즐겁습니다."
+    },
+    "alt:illustrator:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:illustrator:orig.rev.q[1].text": {
+      "h": "69f4a7d8d48f",
+      "t": "가끔 쓰는 사용자로서 예전에는 도구를 꽤 능숙하게 쓸 수 있었는데, 이제는 거의 쓸 수 없게 됐습니다."
+    },
+    "alt:illustrator:orig.rev.q[1].source": {
+      "h": "881964397738",
+      "t": "Hacker News, 2025, about Photoshop and Illustrator"
+    },
+    "alt:illustrator:orig.rev.link": {
+      "h": "dfc30414b27b",
+      "t": "Adobe Illustrator 방문하기"
+    },
+    "alt:illustrator:orig.rev.qa[0].q": {
+      "h": "c972e7894502",
+      "t": "Illustrator 무료 버전이 있나요?"
+    },
+    "alt:illustrator:orig.rev.qa[0].a": {
+      "h": "787b8c3a4183",
+      "t": "아니요. 전체 앱의 7일 무료 체험이 있습니다. 시작하기 전에 종료일을 캘린더에 넣으세요."
+    },
+    "alt:illustrator:orig.rev.qa[0].sources[0]": {
+      "h": "37ed0ebc314a",
+      "t": "Illustrator 요금제"
+    },
+    "alt:illustrator:orig.rev.qa[1].q": {
+      "h": "6b537502de48",
+      "t": "Illustrator를 일찍 취소하는 데 비용이 드나요?"
+    },
+    "alt:illustrator:orig.rev.qa[1].a": {
+      "h": "7eb8bb788b66",
+      "t": "고른 요금제에 따라 다릅니다. 월 단위로 내는 연간 요금제는 처음 14일 뒤에 수수료가 있습니다. 남은 기간의 절반입니다. 취소하기 전에 어떤 요금제에 있는지 확인하세요."
+    },
+    "alt:illustrator:orig.rev.qa[1].sources[0]": {
+      "h": "a200603147ef",
+      "t": "취소에 대한 Adobe 안내"
+    },
+    "alt:illustrator:orig.rev.qa[2].q": {
+      "h": "014aa47ad5b0",
+      "t": ".ai 파일이 다른 앱에서 열릴까요?"
+    },
+    "alt:illustrator:orig.rev.qa[2].a": {
+      "h": "07c76ed4c59d",
+      "t": "어떻게 저장했는지에 따라 다릅니다. Adobe는 .ai 파일 안에 PDF 사본을 유지하라고 권하며, 그래도 다른 앱이 전부를 편집하지 못할 수 있습니다. Illustrator를 떠나려 한다면 먼저 작업본의 SVG와 PDF 사본을 저장하세요."
+    },
+    "alt:illustrator:orig.rev.qa[2].sources[0]": {
+      "h": "f10a709eb55c",
+      "t": ".ai 파일에 대한 Adobe 안내"
+    },
+    "alt:illustrator:app:vectorcraft.intro": {
+      "h": "83ae02a3c1d2",
+      "t": "Mac, Windows, Linux, 브라우저용 무료 그림 앱으로, Illustrator 도구를 기대하는 자리에 둡니다."
+    },
+    "alt:illustrator:app:vectorcraft.slides[0].alt": {
+      "h": "5a6d68dae916",
+      "t": "아트보드 옆에 Pathfinder 패널이 열린 채 선택한 기하학적 산-태양 로고가 있는 VectorCraft 0.25.3 화면"
+    },
+    "alt:illustrator:app:vectorcraft.rev.intro": {
+      "h": "ae2e6596be73",
+      "t": "**습관이 그대로 따라옵니다.** 단축키 다수까지 포함해서입니다. VectorCraft는 나온 지 몇 달뿐이니 진행하며 저장하세요."
+    },
+    "alt:illustrator:app:vectorcraft.rev.good[0]": {
+      "h": "b8ad00789128",
+      "t": "**VectorCraft 만든 쪽이 .ai 지원을 나열합니다.** SVG 사본을 요청하기 전에 원본 열기를 시험해 볼 수 있습니다."
+    },
+    "alt:illustrator:app:vectorcraft.rev.good[1]": {
+      "h": "07882ae2f264",
+      "t": "**먼저 그리워할 도구가 있습니다.** 만든 쪽은 Pathfinder, 그라데이션 메시, 이미지 트레이싱, 파일 하나의 아트보드 여럿을 나열합니다. 브라우저 버전이라 설치 전에 둘러볼 수 있습니다."
+    },
+    "alt:illustrator:app:vectorcraft.rev.bad[0]": {
+      "h": "e3d2bc36c8b9",
+      "t": "**Illustrator로 돌아가는 것이 약한 부분입니다.** VectorCraft는 .ai로 저장할 수 있지만 만든 쪽은 아직 신뢰할 만하다고 부르지 않습니다."
+    },
+    "alt:illustrator:app:vectorcraft.rev.bad[1]": {
+      "h": "a926726d51b2",
+      "t": "**완성되지 않았고 만든 쪽도 그렇게 말합니다.** alpha라고 부르며 실제 작업 준비가 약 70%입니다. 사람들이 공개 버그 목록에 충돌을 보고했습니다."
+    },
+    "alt:illustrator:app:vectorcraft.rev.bad[2]": {
+      "h": "a90801734f2e",
+      "t": "**그림용 태블릿은 복불복입니다.** 공개 버그 목록에는 클릭이 안 되거나 선 너비를 바꾸지 않는 펜 보고가 있습니다."
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[0].text": {
+      "h": "bae440e98ad3",
+      "t": "10년 넘게 Illustrator 대안을 찾았는데 근육 기억과 특정 워크플로가 이겼습니다. VectorCraft가 무척 가깝습니다."
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[1].text": {
+      "h": "50597c75d37c",
+      "t": "VectorCraft를 시험한 뒤로 Inkscape를 다시 쓴다고 상상하기가 매우 어렵습니다."
+    },
+    "alt:illustrator:app:vectorcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:illustrator:app:vectorcraft.rev.clip.alt": {
+      "h": "c386c1c13f68",
+      "t": "창백한 태양 앞에 돛단배가 있는 평면의 컬러풀한 포스터인 VectorCraft 화면. 포인터가 초록 돛의 점 하나를 오른쪽으로 끌고, 돛이 태양 위로 부풀어 오른 뒤 첫 모양으로 돌아갑니다."
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[0].q": {
+      "h": "8d686fa34120",
+      "t": "VectorCraft가 제 로고 사진을 깔끔한 그림으로 바꿀 수 있나요?"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[0].a": {
+      "h": "33454d33873b",
+      "t": "선명하고 간단한 사진에 만든 쪽이 권장하는 가로 1,500픽셀 이하로 Image Trace를 시험해 보세요. 아래 나비 예시는 더 큰 사진이 어떻게 나올 수 있는지 보여 줍니다."
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[0].sources[0]": {
+      "h": "a75465d96e22",
+      "t": "Illustrator와 비교한 VectorCraft"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[1].q": {
+      "h": "f30f35612756",
+      "t": "VectorCraft가 Affinity 파일을 열 수 있나요?"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[1].a": {
+      "h": "c567ae850d10",
+      "t": "네, 만든 쪽에 따르면 그렇습니다. Affinity Designer와 Publisher 파일을 레이어와 텍스트와 함께 읽습니다. 저장할 수는 없어 일방통행입니다."
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[1].sources[0]": {
+      "h": "acf18fdda454",
+      "t": "VectorCraft 현재 상태"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[2].q": {
+      "h": "1455dc92b0ab",
+      "t": "설치하지 않고 VectorCraft를 쓸 수 있나요?"
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[2].a": {
+      "h": "dd0c92d3a5b6",
+      "t": "네. 브라우저 버전이 있습니다. 일상 작업에는 Mac, Windows, Linux 앱이 있습니다."
+    },
+    "alt:illustrator:app:vectorcraft.rev.qa[2].sources[0]": {
+      "h": "602cf0448d19",
+      "t": "VectorCraft 프로젝트 페이지"
+    },
+    "alt:illustrator:app:svgedit.intro": {
+      "h": "da329e95f288",
+      "t": "브라우저에서 열려 SVG 파일 바꾸기 하나만 하는 작고 무료인 그림 편집기입니다."
+    },
+    "alt:illustrator:app:svgedit.slides[0].alt": {
+      "h": "52351815a487",
+      "t": "SVG-Edit의 일몰 돛단배 포스터"
+    },
+    "alt:illustrator:app:svgedit.slides[0].credit.text": {
+      "h": "2dc2b566aed3",
+      "t": "SVG-Edit의 저희 Tidal 포스터. 스크린샷과 작품은 Agent-Native 제작입니다."
+    },
+    "alt:illustrator:app:svgedit.slides[1].alt": {
+      "h": "c3e1dce803c7",
+      "t": "아래쪽을 따라 색상 팔레트가 있는 SVG-Edit 7.5.0에서 선택한 야영장 아이콘의 초록 앞 텐트"
+    },
+    "alt:illustrator:app:svgedit.slides[1].caption": {
+      "h": "7d40c7a7a20e",
+      "t": "도형은 SVG-Edit 7.5.0 아래쪽 팔레트에서 다시 색칠됩니다."
+    },
+    "alt:illustrator:app:svgedit.slides[1].credit.text": {
+      "h": "9e0cd5999ee6",
+      "t": "아이콘: U.S. National Park Service, 공개 도메인"
+    },
+    "alt:illustrator:app:svgedit.slides[2].alt": {
+      "h": "15e8e93dc7b7",
+      "t": "SVG-Edit 7.5.0의 가상 야영장 그림. 큰 초록 텐트가 선택되어 호수 쪽 오른쪽으로 옮겨간 뒤 제자리로 돌아갑니다."
+    },
+    "alt:illustrator:app:svgedit.slides[2].clip.alt": {
+      "h": "15e8e93dc7b7",
+      "t": "SVG-Edit 7.5.0의 가상 야영장 그림. 큰 초록 텐트가 선택되어 호수 쪽 오른쪽으로 옮겨간 뒤 제자리로 돌아갑니다."
+    },
+    "alt:illustrator:app:svgedit.rev.good[0]": {
+      "h": "82d42c01508d",
+      "t": "**몇 분이면 끝낼 수 있습니다.** 설치할 것도 계정도 없습니다. 파일을 열고 색을 바꾸고 저장한 뒤 탭을 닫으세요."
+    },
+    "alt:illustrator:app:svgedit.rev.good[1]": {
+      "h": "146988ef459e",
+      "t": "**정확한 답을 직접 입력할 수 있습니다.** 그림 뒤 코드를 열고 너비나 색상을 손으로 바꾸세요. 웹사이트에 정확한 색조가 필요할 때 편리합니다."
+    },
+    "alt:illustrator:app:svgedit.rev.good[2]": {
+      "h": "e46c3be205c5",
+      "t": "**Illustrator는 SVG 파일을 열 수 있습니다.** 두 앱 모두 형식을 지원하니 간단한 편집을 Illustrator로 가져갈 수 있습니다."
+    },
+    "alt:illustrator:app:svgedit.rev.good[3]": {
+      "h": "e537144313fe",
+      "t": "**무료 Select matching paint 모드가 메뉴 명령을 더합니다.** 같은 채우기나 윤곽선 색상의 보이는 잠기지 않은 도형을 선택합니다."
+    },
+    "alt:illustrator:app:svgedit.rev.bad[0]": {
+      "h": "b80dbdd7f989",
+      "t": "**.ai 파일을 열지 못합니다.** 누군가 먼저 그림을 SVG로 저장해야 하니 오래된 Illustrator 작업을 혼자서는 구하지 못합니다."
+    },
+    "alt:illustrator:app:svgedit.rev.bad[1]": {
+      "h": "f97b6b6dd420",
+      "t": "**오래 돌보지 못할 수 있습니다.** 현재 유지보수자가 그만둘 계획이고 인수할 사람을 찾고 있습니다. 여전히 동작하지만 새로움을 기대하지 마세요."
+    },
+    "alt:illustrator:app:svgedit.rev.q[0].text": {
+      "h": "0c17bd058aec",
+      "t": "오래된 프로젝트지만 SVG를 그려야 할 때(자주는 아닙니다) 저에게는 꽤 잘 동작합니다."
+    },
+    "alt:illustrator:app:svgedit.rev.q[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News, 2015"
+    },
+    "alt:illustrator:app:svgedit.rev.q[1].text": {
+      "h": "d2928634b18a",
+      "t": "벡터 그리기에 매우 편리한 온라인 도구입니다."
+    },
+    "alt:illustrator:app:svgedit.rev.q[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News, 2013"
+    },
+    "alt:illustrator:app:svgedit.rev.q[2].text": {
+      "h": "ac0d3bbab7cd",
+      "t": "도형 빼기, 더하기, 교차 등에 필요한 중요한 기능이 빠져 있습니다"
+    },
+    "alt:illustrator:app:svgedit.rev.q[2].source": {
+      "h": "040561a087db",
+      "t": "Hacker News, 2010"
+    },
+    "alt:illustrator:app:svgedit.rev.q[3].text": {
+      "h": "951c972dbe0e",
+      "t": "SVG Edit 인터페이스는 정말 사용자 친화적이지 않습니다."
+    },
+    "alt:illustrator:app:svgedit.rev.q[3].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum, 2023"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[0].q": {
+      "h": "195ca3bcbac2",
+      "t": "SVG-Edit에서 제 텍스트가 똑같이 보일까요?"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[0].a": {
+      "h": "a417c1b4efa4",
+      "t": "글꼴에 따라 다릅니다. 없으면 다른 글꼴이 보입니다. 로고라면 SVG를 저장하기 전에 Illustrator에서 글자를 윤곽선으로 바꾸세요. 다시 입력할 수는 없으니 라이브 텍스트 사본을 보관하세요."
+    },
+    "alt:illustrator:app:svgedit.rev.qa[0].sources[0]": {
+      "h": "426874587a52",
+      "t": "텍스트 윤곽선에 대한 Adobe 안내"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[1].q": {
+      "h": "3bcec35cdaac",
+      "t": "SVG-Edit이 인쇄업체용 PDF를 만들 수 있나요?"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[1].a": {
+      "h": "230cf85a1c74",
+      "t": "SVG-Edit은 PDF 안에 그림의 평면 그림을 넣으니 확대하면 가장자리가 부드러워질 수 있습니다. 인쇄업체에 괜찮은지 묻거나 VectorCraft나 Illustrator에서 PDF를 만드세요."
+    },
+    "alt:illustrator:app:svgedit.rev.qa[1].sources[0]": {
+      "h": "b4b8fa8908db",
+      "t": "SVG-Edit의 PDF 코드"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].q": {
+      "h": "0462d0266b79",
+      "t": "SVG-Edit이 로고 디자인에 충분한가요?"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].a": {
+      "h": "1cdb9260e916",
+      "t": "아니요, 처음부터는 아닙니다. 도형 하나를 다른 도형에서 잘라낼 수 없고 대부분의 로고는 언젠가 그게 필요합니다. 이미 가진 로고를 고치는 데 더 낫습니다. VectorCraft도 무료이고 도구가 있습니다."
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].sources[0]": {
+      "h": "fe58869ef74f",
+      "t": "SVG-Edit 도구 목록"
+    },
+    "alt:illustrator:app:svgedit.rev.qa[2].sources[1]": {
+      "h": "602cf0448d19",
+      "t": "VectorCraft 프로젝트 페이지"
+    },
+    "alt:illustrator:app:inkscape.intro": {
+      "h": "4111840b6dd9",
+      "t": "Inkscape는 SVG를 네이티브 형식으로 쓰는 Windows, Mac, Linux용 무료 벡터 그림 프로그램입니다. Linux에서 Inkscape 1.4.3을 시험했습니다. Mac이나 Windows 버전은 시험하지 않았습니다."
+    },
+    "alt:illustrator:app:inkscape.rev.intro": {
+      "h": "8f859b19508b",
+      "t": "**Inkscape는 로고, 아이콘, 도표를 벡터로 그리는 오래 자리잡은 무료 선택입니다.**"
+    },
+    "alt:illustrator:app:inkscape.rev.good[0]": {
+      "h": "85069a0dba3a",
+      "t": "**도형을 결합하고 자를 수 있습니다.** 저희 시험에서 합집합과 차집합 각각 편집 가능한 경로 하나를 냈고, 곡선 점을 끌면 곡선 양쪽이 다시 모양이 됐습니다."
+    },
+    "alt:illustrator:app:inkscape.rev.good[1]": {
+      "h": "bc34ec212c61",
+      "t": "**여러 페이지가 파일 하나에 삽니다.** Inkscape는 페이지라고 부르고, 시험 페이지 둘은 저장하고 다시 여는 데서 살아남았으며 한 페이지는 따로 내보냈습니다."
+    },
+    "alt:illustrator:app:inkscape.rev.good[2]": {
+      "h": "97ebf7a9d48c",
+      "t": "**그림을 도형으로 트레이스할 수 있습니다.** 저희 시험에서 평면 그림을 트레이스하면 하나씩 다시 색칠할 수 있는 별도 도형이 나왔습니다."
+    },
+    "alt:illustrator:app:inkscape.rev.bad[0]": {
+      "h": "27e4117c8eb2",
+      "t": "**.ai 파일을 저장하지 않습니다.** 열기 창에는 Adobe Illustrator 파일이 나열되지만 시험할 실제 .ai 파일이 없었으니 원본을 보관하고 SVG나 PDF를 교환하세요."
+    },
+    "alt:illustrator:app:inkscape.rev.bad[1]": {
+      "h": "70e2827178e3",
+      "t": "**댓글용 공유 링크가 없습니다.** 메뉴에서 공유나 댓글 명령을 찾지 못했으니 검토용 PDF를 보내세요."
+    },
+    "alt:illustrator:app:inkscape.rev.bad[2]": {
+      "h": "e55d2f254420",
+      "t": "**공유 텍스트 스타일에는 CSS가 어느 정도 필요합니다.** 제목 둘에 같은 CSS 클래스를 주고 크기를 한 번에 바꿨습니다. 텍스트 패널에서 이름 붙은 스타일은 찾지 못했습니다."
+    },
+    "alt:illustrator:app:inkscape.rev.qa[0].q": {
+      "h": "f558f41c468c",
+      "t": "Inkscape에서 무엇을 넘겨야 하나요?"
+    },
+    "alt:illustrator:app:inkscape.rev.qa[0].a": {
+      "h": "6b87eb18d7a2",
+      "t": "**SVG이거나, 받는 쪽이 필요하면 PDF입니다.** SVG는 Inkscape 네이티브 형식이라 도형과 텍스트가 거기서 편집 가능하게 남습니다. 저희 시험에서 PDF는 그림으로 납작해지기보다 라이브 도형과 텍스트를 유지했습니다. 옮기는 사본 옆에 .ai 원본을 보관하세요."
+    },
+    "alt:illustrator:app:inkscape.rev.qa[0].sources[0]": {
+      "h": "73066bcd8cc1",
+      "t": "Inkscape 프로젝트 README"
+    },
+    "alt:illustrator:out:inkscape.action": {
+      "h": "6e22f31061fa",
+      "t": "Inkscape 방문하기"
+    },
+    "alt:illustrator:compat.heading": {
+      "h": "eb4b7e5f3112",
+      "t": "제 Illustrator 파일이 열릴까요?"
+    },
+    "alt:illustrator:compat.body": {
+      "h": "9bf8b9eeca10",
+      "t": "**원본 .ai 파일을 보관하세요.** 효과가 일반 도형이 되면 효과로 조정할 수 없습니다. VectorCraft에서는 텍스트 뒤 분홍 상자와 지도 단색 영역을 가로지르는 얇은 선을 찾으세요. 그것들이 SVG 실패 대부분을 차지했습니다.\n\n**SVG-Edit용으로는 SVG를 내보내기 전에 로고 텍스트를 윤곽선으로 바꾸세요.** 편집 가능한 텍스트 사본을 보관하세요."
+    },
+    "alt:illustrator:compat.evidence": {
+      "h": "5475403f046b",
+      "t": "VectorCraft가 읽고 쓰는 것"
+    },
+    "alt:illustrator:compat.table.takeaway": {
+      "h": "d91285c466ec",
+      "t": "옮기는 사본 옆에 .ai 원본을 보관하세요."
+    },
+    "alt:illustrator:compat.table.caption": {
+      "h": "7d9230c827c4",
+      "t": "VectorCraft와 SVG-Edit 개수는 Illustrator에서 SVG로 내보낸 공개 그림 20개를 다룹니다. 각 그림은 편집기에서와 Illustrator에서, 저희 변경이 온전한 채로 제대로 보여야 했습니다. VectorCraft의 .ai 지원은 문서에서 왔습니다."
+    },
+    "alt:illustrator:compat.table.col[0]": {
+      "h": "79fed054655b",
+      "t": ".ai 파일 가져오기"
+    },
+    "alt:illustrator:compat.table.col[1]": {
+      "h": "4a50e94894fc",
+      "t": "편집 가능한 .ai로 되돌리기"
+    },
+    "alt:illustrator:compat.table.col[2]": {
+      "h": "8e927173100f",
+      "t": "SVG 왕복"
+    },
+    "alt:illustrator:compat.table.col[3]": {
+      "h": "7ef84dcd839c",
+      "t": "기대할 내용"
+    },
+    "alt:illustrator:compat.table.row[0].c[0]": {
+      "h": "1012d7975926",
+      "t": ".ai 엽니다 (만든 쪽)"
+    },
+    "alt:illustrator:compat.table.row[0].c[1]": {
+      "h": "39d7f5288278",
+      "t": ".ai 저장하지만 신뢰할 만하지 않음"
+    },
+    "alt:illustrator:compat.table.row[0].c[2]": {
+      "h": "92c043558798",
+      "t": "그림 20개 중 11개 통과"
+    },
+    "alt:illustrator:compat.table.row[0].c[3]": {
+      "h": "8b77bf8f8245",
+      "t": "일부 브러시와 효과는 일반 도형이 됩니다. SVG 여덟 개가 실패했고 결과 하나는 불분명했습니다."
+    },
+    "alt:illustrator:compat.table.row[1].c[0]": {
+      "h": "3340a18108ef",
+      "t": ".ai 열 수 없음"
+    },
+    "alt:illustrator:compat.table.row[1].c[1]": {
+      "h": "be5d66fb428e",
+      "t": ".ai 내보내기 없음"
+    },
+    "alt:illustrator:compat.table.row[1].c[2]": {
+      "h": "19e708fd5551",
+      "t": "그림 20개 중 13개 통과"
+    },
+    "alt:illustrator:compat.table.row[1].c[3]": {
+      "h": "c7193973525c",
+      "t": "먼저 SVG 사본이 필요합니다. PDF에는 평면 그림이 들어가 확대하면 가장자리가 부드러워질 수 있습니다."
+    },
+    "alt:illustrator:compat.table.row[2].c[0]": {
+      "h": "727e4cbab10c",
+      "t": "열기용으로 나열, 시험하지 않음"
+    },
+    "alt:illustrator:compat.table.row[2].c[1]": {
+      "h": "54c1de4b0947",
+      "t": "다른 이름으로 저장 목록에 .ai 없음"
+    },
+    "alt:illustrator:compat.table.row[2].c[2]": {
+      "h": "e3e4df42cd13",
+      "t": "SVG 다시 열어 편집함. Illustrator 복귀는 시험하지 않음"
+    },
+    "alt:illustrator:compat.table.row[2].c[3]": {
+      "h": "05bfb0629685",
+      "t": "옮기는 사본 옆에 .ai 원본을 보관하세요. SVG나 PDF를 교환하세요."
+    },
+    "alt:illustrator:cred[0].text": {
+      "h": "a16e6463cfb4",
+      "t": "VectorCraft Pathfinder 그림: VectorCraft 0.25.3, Pathfinder를 연 저희 자체 로고입니다."
+    },
+    "alt:illustrator:cred[1].text": {
+      "h": "7b99c4470764",
+      "t": "SVG-Edit 그림: 도형은 SVG-Edit 7.5.0 아래쪽 팔레트에서 다시 색칠됩니다."
+    },
+    "orig:illustrator:plans": {
+      "h": "b7e6fa8904a8",
+      "t": "Illustrator는 미국에서 연간 요금제 월 $22.99이며 7일 무료 체험을 제공합니다. 2026년 12월에 확인했습니다."
+    },
+    "orig:illustrator:guideLink": {
+      "h": "7a6114a516fd",
+      "t": "무료 Illustrator 대안 전부 비교"
+    },
+    "orig:illustrator:perf.summary": {
+      "h": "611cc2a25e85",
+      "t": "저희 35 MB 지도는 Illustrator와 VectorCraft에서 약 3.5초, SVG-Edit에서 4.6초에 열렸습니다. SVG로 저장하는 데는 셋 모두 2.5초 미만, VectorCraft가 1.7초로 가장 빨랐습니다. 비정상적으로 상세한 지도 하나입니다. 간단한 로고는 다르게 느껴질 수 있습니다. VectorCraft와 SVG-Edit 웹 에디션을 썼습니다."
+    },
+    "orig:illustrator:perf.scope": {
+      "h": "e54cb4173b8e",
+      "t": "지도 하나에서 작업 세 가지의 중간 시간, 라운드마다 다섯 번 · 2026년 12월 24일 및 25일"
+    },
+    "orig:illustrator:perf.method": {
+      "h": "199d2fedc476",
+      "t": "2026년 12월 24일에 M4 칩, 코어 10개, 16 GB Mac mini에서 macOS 26.6.2와 Chrome 159로 VectorCraft 0.25.3(웹 에디션)과 SVG-Edit 7.5.0을 측정했습니다. 둘 다 같은 Mac의 작은 서버에서 Chrome으로 실행됐고 번갈아 썼습니다. 12월 25일에는 같은 모델의 다른 Mac mini에서 같은 macOS로 Adobe Illustrator 31.0.1을 측정했습니다. 각 앱은 모든 작업을 다섯 번 했고 가운데 시간이 셉니다. 35 MB 지도에서 별도 작업 세 가지를 각각 새 사본으로 측정했습니다. 열기, 섬 하나를 검게 바꾸기, 지도를 SVG로 저장입니다. 항상 보이는 명령을 클릭했고 앱 시작은 측정하지 않았습니다. 지도는 섬들의 생성 그림으로 8,100 × 5,400에, 점 112개짜리 불규칙 패치 19,529개와 네 개의 정사각형 모서리 표시를 갖습니다. 이 지도는 전형적인 로고나 아이콘보다 훨씬 상세합니다. 열기 시간은 첫 메뉴 클릭부터 지도를 창에 맞추고 패치 하나를 선택하고 선택을 지우는 데까지 돕니다. 시험 지도를 연 뒤 다른 지도를 열었습니다. 시험 지도의 최종 열기만 셉니다. 색상 시간은 섬 주위에 선택 영역을 끌기부터 채우기를 바꾸고 선택 해제를 하고 바뀐 패치 하나를 선택하고 지우는 데까지 돕니다. 저장 시간은 저장 메뉴 첫 클릭부터 옵션들을 거쳐 파일 마지막 변경까지 돕니다. 파일이 끝났는지 확인하려고 기다리는 2초와 편집 확인을 위해 다시 여는 것은 시간에 포함되지 않습니다. 저장한 사본은 원본 색상을 갖습니다. 지도에서 섬 하나도 그룹화했습니다. 셋 모두 1초 미만이었으니 세지 않습니다. SVG-Edit에서 열기에는 그림을 창에 맞추는 클릭이 두 번 포함됩니다. VectorCraft는 스스로 맞춥니다. 가장 빠른 것보다 0.1초 이내인 앱에는 만점을 주며 그 너머 추가 대기만 셉니다."
+    },
+    "orig:illustrator:perf.limits": {
+      "h": "dfef344e1bd0",
+      "t": "셋 모두에 같은 라운드를 빼면 SVG-Edit은 73.4에서 81.1 사이였습니다. VectorCraft의 첫째, 셋째, 넷째 라운드만 하나씩 빼면 SVG-Edit은 73.2에서 73.6 사이로 C였습니다. 라운드 하나를 빼도 Illustrator의 B(77.0에서 85.4)는 바뀌지 않습니다. Illustrator가 다른 Mac에서 실행됐기 때문에 5%를 빼거나 더하면 Illustrator가 81.0에서 87.0, VectorCraft가 99.1에서 100, SVG-Edit이 79.2에서 81.1입니다. 글자는 바뀌지 않습니다. 셋 모두 결과 뒤 단계 사이에도 프로세서를 계속 썼습니다. 각 단계는 결과가 나타날 때 측정을 멈췄습니다. 전체 라운드에 걸쳐 그 백그라운드 작업이 Illustrator에서 약 28초에서 30초, VectorCraft에서 23초에서 25초, SVG-Edit에서 10초에서 11초 프로세서 시간을 썼습니다. 모든 작업에 0.1초 여유를 줍니다. 클릭마다로 세면 셋 모두 A를 받았을 것입니다. VectorCraft는 지도 여는 데 라운드 둘에서는 약 2.1초, 다른 셋에서는 3.5초였습니다. 이유는 모릅니다. 저희 자체 확인이 쓴 시간을 빼면 Illustrator가 85.5, VectorCraft가 99.6, SVG-Edit이 80.5로 같은 글자입니다. 별도 판독자가 시간을 보지 않고 그림을 확인했습니다. 저희 시계 끝 대신 판독자 그림으로 가면 글자는 바뀌지 않습니다(Illustrator 82.0에서 84.1, SVG-Edit 78.7에서 84.0, VectorCraft 100). 열기 한 단계에서 macOS 열기 창을 다시 확인했는데, 저희 시계가 거기 버튼 행만 지켜봤기 때문입니다. 별도 판독자는 그 변경이 작업에 속한다고 찾았습니다. Illustrator의 일부 단계에서 마지막 그림이 여전히 255 밝기 단계 중 한두 단계 차이였는데 이는 저희 시계 한도 안에 있습니다. 마지막 그림이 정착한 것으로 증명되지 않은 모든 단계가 셋 모두에서 57밀리초 더 걸렸다면 Illustrator와 SVG-Edit 모두 B를 유지했을 것입니다. 일부 앱에서만 그랬다면 Illustrator가 78.4에서 93.4, SVG-Edit이 77.1에서 90.7이니 어느 쪽이든 A에 닿을 수 있지만 B 아래로는 떨어지지 않았을 것입니다."
+    },
+    "orig:illustrator:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방식과 모든 실행 기록"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.heading": {
+      "h": "b648c9305a01",
+      "t": "사진을 트레이스한 뒤 단일 색상을 편집할 수 있나요?"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
+      "h": "6ed41a43bf00",
+      "t": "**트레이스 확장은 개별 패치를 편집 가능하게 만들었습니다.** VectorCraft에서 나비 날개의 패치 하나를 바꿨습니다. 16색 트레이스는 주황을 갈색으로 바꾸고 미세한 디테일을 점박이로 만들었습니다. 저희 사진은 가로 2,000픽셀이었고 앱 권장 1,500픽셀보다 위였습니다."
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
+      "h": "d12dbbf84d84",
+      "t": "윗날개에 갈색 패치가 있는 트레이스한 나비를 보여 주는 VectorCraft 0.25.3 화면"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.credit[0]": {
+      "h": "46adc3f51d22",
+      "t": "Chlosyne lacinia"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.credit[1]": {
+      "h": "fced26045820",
+      "t": " Wilfredo Rodríguez (Wilfredor) 저, "
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.credit[3]": {
+      "h": "8262b9449c87",
+      "t": ". VectorCraft에서 사진을 트레이스했습니다."
+    },
+    "cmp:illustrator:gridIntro": {
+      "h": "4b276345b572",
+      "t": "VectorCraft는 그라데이션 메시, 이미지 트레이싱, 파일 하나 아트보드 여럿과 함께 로고, 아이콘, 포스터, 지도를 다룹니다. 고객용 검토 링크가 없고 글로 쓴 설명에서 그릴 수는 없습니다. SVG-Edit은 도형, 곡선, 텍스트, 레이어, 그라디언트를 다룹니다. 도형 하나를 다른 도형에서 자르거나, 그림을 트레이스하거나, 아트보드 여럿에서 작업할 수는 없습니다. Inkscape는 아직 기능별로 비교하지 않아 이 표에 포함되지 않았습니다."
+    },
+    "cmp:illustrator:takeaway": {
+      "h": "bfb69b201f6b",
+      "t": "**자신의 로고, 아이콘, 포스터, 지도를 만들고 PDF나 SVG로 넘긴다면 VectorCraft로 전환하세요.** 만든 쪽은 오래된 .ai 파일 다수를 열 수 있다고 말합니다. 고객이 편집 가능한 .ai 파일을 되돌려 받기를 기대하거나 하루 종일 태블릿으로 그림을 그린다면 Illustrator에 남으세요.\n\n**가끔 고칠 때 - 아이콘의 색, 곡선, 단어를 고칠 때 SVG-Edit을 쓰세요.** 유지보수자가 물러나 인수할 사람을 찾고 있으니 그 위에 사업을 세우지 마세요."
+    },
+    "cmp:illustrator:method": {
+      "h": "2f44997f90f9",
+      "t": "Illustrator는 자체 형식의 기준이라 별도로 시험하지 않았습니다. 종합에서는 만점으로 셉니다.\n\n각 공개 그림을 Illustrator에서 열고 다른 앱용으로 SVG로 내보냈습니다. 20개 중 열네 개는 이미 SVG였습니다. 내보낸 그림 20개 중 일곱 개는 Illustrator에서 다시 열자 이미 다르게 보였습니다. Illustrator 자체 SVG 버전에서도 보이는 차이는 세지 않았습니다. 그것이 각 앱에서 그림 둘을 정했습니다. 그 규칙이 없으면 SVG-Edit은 C를 유지하고 VectorCraft는 통과 11개 대신 20개 중 9개를 가졌을 것입니다. AI 모델 둘이 그림을 비교했습니다. 의견이 갈린 곳은 같은 모델 중 하나를 쓴 다른 판독자가 정했습니다. SVG-Edit에서는 그림 20개 중 열다섯 개가 제대로 보였고, 그중 열네 개가 저희 편집을 유지했고, 열세 개는 Illustrator에서 돌아와서도 제대로 보였습니다. VectorCraft에서는 열두 개가 제대로 보였고 열두 개 모두 저희 편집을 유지했고 열한 개는 Illustrator에서 돌아와서도 제대로 보였습니다. 열둘째에 대해서는 판단할 수 없었는데, VectorCraft에서는 제대로 보였지만 Illustrator 사본에서는 판독자 의견이 갈려 VectorCraft는 명확한 결과 19개와 글자 없음이 됐습니다. 두 앱은 별도 Mac의 데스크톱 브라우저에서 실행됐으니 설치 폰트가 달랐고, Illustrator는 저장한 사본을 Mac 하나에서 다시 열었습니다. 그림은 앱에서 제대로 보이고, 저희 편집이 제자리에 있는 채 수리 프롬프트 없이 Illustrator에서 다시 열리고, 거기서도 여전히 제대로 보여야 통과했습니다. 그림 하나는 이 집합의 다른 그림 일부이기도 해 제외되어 20개가 남았습니다.\n\nVectorCraft의 .ai 지원에 대해 저희가 말하는 내용은 만든 쪽 문서에서 왔습니다."
+    },
+    "cmp:illustrator:row:open-ai-files.note": {
+      "h": "94a4f929447c",
+      "t": "VectorCraft 만든 쪽은 .ai 파일 다수를 연다고 말합니다. 효과가 있는 객체, 채우기 여럿, 일부 브러시는 일반 도형으로 들어옵니다. SVG-Edit은 SVG가 필요합니다."
+    },
+    "cmp:illustrator:row:draw-and-reshape-curves.note": {
+      "h": "769d957369a4",
+      "t": "VectorCraft에서 직접 선택으로 점 하나를 옮기면 이웃 곡선도 함께 옮겨집니다. SVG-Edit에서 펜은 Path 도구라고 부릅니다."
+    },
+    "cmp:illustrator:row:combine-and-cut-shapes.note": {
+      "h": "60d35445e1d5",
+      "t": "Illustrator와 VectorCraft는 이것을 Pathfinder라고 부릅니다. SVG-Edit에는 맞는 도구가 없습니다."
+    },
+    "cmp:illustrator:row:gradients.note": {
+      "h": "471180a1a890",
+      "t": "셋 모두 선형과 방사형 그라디언트를 만듭니다."
+    },
+    "cmp:illustrator:row:several-artboards-in-one-file.note": {
+      "h": "b28f71c224e6",
+      "t": "SVG-Edit은 한 번에 캔버스 하나에서 작업합니다."
+    },
+    "cmp:illustrator:row:text-styles-you-can-reuse.note": {
+      "h": "6f5a7da10256",
+      "t": "스타일을 한 번 바꾸면 그것을 쓰는 모든 제목이 따라옵니다. SVG-Edit은 텍스트 조각마다 따로 형식을 잡습니다."
+    },
+    "cmp:illustrator:row:export-artwork.note": {
+      "h": "8cad50b59a76",
+      "t": "VectorCraft와 SVG-Edit은 작품을 SVG, PNG, PDF로 저장합니다. SVG-Edit PDF는 평면 그림입니다. Adobe Illustrator의 PNG 내보내기는 확인하지 못했습니다."
+    },
+    "cmp:illustrator:row:turn-a-picture-into-vector-shapes.note": {
+      "h": "07bb173b640d",
+      "t": "Illustrator와 VectorCraft 모두 이것을 Image Trace라고 부릅니다."
+    },
+    "cmp:illustrator:row:save-an-ai-file-someone-else-can-edit.note": {
+      "h": "8c5785b10fd5",
+      "t": "VectorCraft는 .ai로 저장할 수 있지만 만든 쪽은 실제 파일의 레이어와 라이브 효과를 신뢰할 수 없음으로 나열합니다. SVG-Edit은 SVG, PNG, 평면 PDF를 내보내지만 .ai는 내보내지 않습니다."
+    },
+    "cmp:illustrator:row:edit-svg-files.note": {
+      "h": "0843ba6e480f",
+      "t": "VectorCraft에서 그룹을 숨기면 그 그룹만 숨고 장면 나머지는 보이게 남습니다. SVG-Edit에서는 도표를 그룹 해제해 레이블을 바꿀 수 있습니다."
+    },
+    "cmp:illustrator:row:share-a-link-for-comments.note": {
+      "h": "9e9219369d9b",
+      "t": "Illustrator는 웹 링크에 댓글을 모을 수 있고 공개 링크에서는 리뷰어에게 Adobe 계정이 필요하지 않습니다. 다른 것들로는 PDF를 보내세요."
+    },
+    "cmp:illustrator:row:see-each-ink-before-printing.note": {
+      "h": "3961956fb8ae",
+      "t": "VectorCraft의 Separations Preview는 개별 잉크를 숨길 수 있고 시안은 회색조로 나타납니다. 그림을 인쇄하지는 않았습니다."
+    },
+    "cmp:illustrator:row:pdf-x-files-for-printers.note": {
+      "h": "2df38180ccee",
+      "t": "인쇄업체에 어떤 PDF/X 버전을 쓸지 물으세요. SVG-Edit은 PDF 안에 평면 그림을 넣습니다."
+    },
+    "cmp:illustrator:row:gradient-mesh.note": {
+      "h": "bef5f11aac9d",
+      "t": "메시는 표면을 가로질러 색상을 섞어 사실적인 그림에서 부드러운 음영을 냅니다."
+    },
+    "cmp:illustrator:row:draw-from-a-written-description.note": {
+      "h": "95482133f8a4",
+      "t": "Illustrator는 텍스트 프롬프트에서 도형과 장면을 만들 수 있습니다. 다른 둘에는 그렇게 하는 내장 방법이 없습니다."
+    },
+    "cmp:illustrator:row:3d-shapes.note": {
+      "h": "6f4b6f1b8caa",
+      "t": "VectorCraft는 음영 넣은 3D 도형을 만들지만 사실적인 조명이나 Adobe의 3D 표면 질감은 없습니다."
+    },
+    "cmp:illustrator:fb[0].love": {
+      "h": "3e0c67db9425",
+      "t": "**다른 앱은 따라가기 어렵습니다.** 어떤 사람들은 외우다시피 알기 때문에 남습니다."
+    },
+    "cmp:illustrator:fb[0].miss": {
+      "h": "6429dc910a5f",
+      "t": "**충돌과 가격**은 흔한 불만입니다. 초보자는 배우기 어렵다고도 합니다."
+    },
+    "cmp:illustrator:fb[0].q[0].text": {
+      "h": "a013d7aef21c",
+      "t": "단축키와 워크플로가 전부 제 뇌에 새겨졌습니다. 정말 즐겁습니다."
+    },
+    "cmp:illustrator:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:illustrator:fb[1].love": {
+      "h": "4b9f93e693bf",
+      "t": "**Illustrator와 가깝게 느껴집니다.** 그래서 오래된 습관이 그대로 넘어옵니다."
+    },
+    "cmp:illustrator:fb[1].miss": {
+      "h": "533d9b02a77e",
+      "t": "**그림용 태블릿과 안정성.** 공개 버그 목록에서 사람들이 충돌과 등록되지 않는 펜 스트로크를 보고합니다."
+    },
+    "cmp:illustrator:fb[1].q[0].text": {
+      "h": "bae440e98ad3",
+      "t": "10년 넘게 Illustrator 대안을 찾았는데 근육 기억과 특정 워크플로가 이겼습니다. VectorCraft가 무척 가깝습니다."
+    },
+    "cmp:illustrator:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:illustrator:fb[2].love": {
+      "h": "eed4e6d967e3",
+      "t": "**가끔 그리는 그림을** 번거로움 없이 다룹니다."
+    },
+    "cmp:illustrator:fb[2].miss": {
+      "h": "5fabaf84697a",
+      "t": "**쓰기 더 쉬운 컨트롤.** 한 사람은 도형 결합과 자르기 도구도 그리워했습니다. 이 댓글 대부분은 오래된 버전에 대한 것입니다."
+    },
+    "cmp:illustrator:fb[2].q[0].text": {
+      "h": "0c17bd058aec",
+      "t": "오래된 프로젝트지만 SVG를 그려야 할 때(자주는 아닙니다) 저에게는 꽤 잘 동작합니다."
+    },
+    "cmp:illustrator:fb[2].q[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News, 2015"
+    },
+    "cmp:illustrator:fb[2].q[1].text": {
+      "h": "d2928634b18a",
+      "t": "벡터 그리기에 매우 편리한 온라인 도구입니다."
+    },
+    "cmp:illustrator:fb[2].q[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News, 2013"
+    },
+    "cmp:illustrator:fb[2].q[2].text": {
+      "h": "ac0d3bbab7cd",
+      "t": "도형 빼기, 더하기, 교차 등에 필요한 중요한 기능이 빠져 있습니다"
+    },
+    "cmp:illustrator:fb[2].q[2].source": {
+      "h": "040561a087db",
+      "t": "Hacker News, 2010"
+    },
+    "cmp:illustrator:fb[2].q[3].text": {
+      "h": "951c972dbe0e",
+      "t": "SVG Edit 인터페이스는 정말 사용자 친화적이지 않습니다."
+    },
+    "cmp:illustrator:fb[2].q[3].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum, 2023"
+    },
+    "cmp:illustrator:trial.summary": {
+      "h": "611cc2a25e85",
+      "t": "저희 35 MB 지도는 Illustrator와 VectorCraft에서 약 3.5초, SVG-Edit에서 4.6초에 열렸습니다. SVG로 저장하는 데는 셋 모두 2.5초 미만, VectorCraft가 1.7초로 가장 빨랐습니다. 비정상적으로 상세한 지도 하나입니다. 간단한 로고는 다르게 느껴질 수 있습니다. VectorCraft와 SVG-Edit 웹 에디션을 썼습니다."
+    },
+    "cmp:illustrator:trial.method": {
+      "h": "71a420e7d3a4",
+      "t": "2026년 12월 24일에 M4 칩, 코어 10개, 16 GB Mac mini에서 macOS 26.6.2와 Chrome 159로 VectorCraft 0.25.3(웹 에디션)과 SVG-Edit 7.5.0을 측정했습니다. 둘 다 같은 Mac의 작은 서버에서 Chrome으로 실행됐고 번갈아 썼습니다. 12월 25일에는 같은 모델의 다른 Mac mini에서 같은 macOS로 Adobe Illustrator 31.0.1을 측정했습니다. 각 앱은 모든 작업을 다섯 번 했고 가운데 시간이 셉니다. 35 MB 지도에서 별도 작업 세 가지를 각각 새 사본으로 측정했습니다. 열기, 섬 하나를 검게 바꾸기, 지도를 SVG로 저장입니다. 항상 보이는 명령을 클릭했고 앱 시작은 측정하지 않았습니다. 지도는 섬들의 생성 그림으로 8,100 × 5,400에, 점 112개짜리 불규칙 패치 19,529개와 네 개의 정사각형 모서리 표시를 갖습니다. 이 지도는 전형적인 로고나 아이콘보다 훨씬 상세합니다. 열기 시간은 첫 메뉴 클릭부터 지도를 창에 맞추고 패치 하나를 선택하고 선택을 지우는 데까지 돕니다. 시험 지도를 연 뒤 다른 지도를 열었습니다. 시험 지도의 최종 열기만 셉니다. 색상 시간은 섬 주위에 선택 영역을 끌기부터 채우기를 바꾸고 선택 해제를 하고 바뀐 패치 하나를 선택하고 지우는 데까지 돕니다. 저장 시간은 저장 메뉴 첫 클릭부터 옵션들을 거쳐 파일 마지막 변경까지 돕니다. 파일이 끝났는지 확인하려고 기다리는 2초와 편집 확인을 위해 다시 여는 것은 시간에 포함되지 않습니다. 저장한 사본은 원본 색상을 갖습니다. 지도에서 섬 하나도 그룹화했습니다. 셋 모두 1초 미만이었으니 세지 않습니다. SVG-Edit에서 열기에는 그림을 창에 맞추는 클릭이 두 번 포함됩니다. VectorCraft는 스스로 맞춥니다. 가장 빠른 것보다 0.1초 이내인 앱에는 만점을 주며 그 너머 추가 대기만 셉니다."
+    },
+    "gr:alternatives/illustrator:SVG-Edit:User feedback.s": {
+      "h": "5e440b42ba3f",
+      "t": "SVG-Edit의 사용자 피드백을 평가하는 데 필요한 직접 의견 40개를 확인하지 못했습니다."
+    },
+    "gr:alternatives/illustrator:SVG-Edit:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서가 너무 적음"
+    }
+  }
+}

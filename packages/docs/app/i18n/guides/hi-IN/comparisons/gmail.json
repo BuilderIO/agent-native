@@ -1,0 +1,508 @@
+{
+  "units": {
+    "alt:gmail:lead": {
+      "h": "1df9b26adf12",
+      "t": "Gmail प्रचार और सोशल अपडेट को टैब में रखता है। **क्या आपके कंप्यूटर पर कोई मुफ़्त ऐप आप के लिये बेहतर रहेगा, या ब्राउज़र में शांत इनबॉक्स?**"
+    },
+    "alt:gmail:overview": {
+      "h": "f8bc3c964f5e",
+      "t": "Thunderbird एक मुफ़्त डेस्कटॉप ऐप है जो आपके Gmail अकाउंट से जुड़ता है, ऑफ़लाइन काम करता है और कई अकाउंट को एक साथ लाता है। Agent-Native Mail हल्का वेब विकल्प है, और यह अभी अल्फ़ा में है। यदि आप Gmail के फ़ोन ऐप पर निर्भर हैं, तो छोड़ने की वजह कम है।"
+    },
+    "alt:gmail:orig.intro": {
+      "h": "93ef853db50b",
+      "t": "Gmail Google की मुफ़्त मेल सेवा है, जिसमें स्पैम फ़िल्टरिंग, लेबल और स्वचालित छंटाई पहले से शामिल है।"
+    },
+    "alt:gmail:orig.slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "Gmail कंपोज़ विंडो का Google का चित्रण, जिसमें एक संदेश लिखा जा रहा है"
+    },
+    "alt:gmail:orig.rev.intro": {
+      "h": "9bc72ef69c56",
+      "t": "Gmail लेबल और Promotions तथा Social जैसे टैब से मेल छांटता है। फ़ोल्डर में मेल रखने के बजाय, आप उसे आर्काइव करते हैं और बाद में खोजते हैं, और टैब आपकी मुख्य सूची से कुछ शोर बाहर रखते हैं।"
+    },
+    "alt:gmail:orig.rev.good[0]": {
+      "h": "6c49ca681890",
+      "t": "**यह स्पैम पकड़ने में अच्छा है।** जिन लोगों ने दस या बीस साल से एक ही पता इस्तेमाल किया है, वे भी कहते हैं कि बहुत कम कचरा अंदर आता है, हालाँकि कुछ को लगता है कि कुछ अंदर आया है।"
+    },
+    "alt:gmail:orig.rev.good[1]": {
+      "h": "75c7417c387d",
+      "t": "**एक संदेश पर कई लेबल हो सकते हैं।** उड़ान की रसीद Travel और Taxes दोनों के नीचे रह सकती है, और फ़िल्टर मेल आते ही आपके लिये उन लेबल को जोड़ सकता है।"
+    },
+    "alt:gmail:orig.rev.good[2]": {
+      "h": "27cb47846554",
+      "t": "**यह कुछ सेट करने से पहले ही काम करता है।** आपका अकाउंट, पता और मेल एक ही जगह हैं, वेब पर और आपके फ़ोन पर। Gmail से जुड़ने वाला ऐप फिर भी उस पर निर्भर रहता है।"
+    },
+    "alt:gmail:orig.rev.bad[0]": {
+      "h": "a421b5a3aa3b",
+      "t": "**व्यापक खोज वह संदेश दबा सकती है जो आप चाहते हैं।** उसे from: से एक प्रेषक तक सीमित करके देखें, या has:attachment से केवल फ़ाइलों वाले संदेश खोजें।"
+    },
+    "alt:gmail:orig.rev.bad[1]": {
+      "h": "41013b73e23e",
+      "t": "**आपको इसकी AI शायद पसंद न आए।** यदि केवल यही बात परेशान करती है, तो पहले सेटिंग में उसे बंद करके देखें।"
+    },
+    "alt:gmail:orig.rev.bad[2]": {
+      "h": "0052f1e703fd",
+      "t": "**भरा हुआ अकाउंट आपका मेल रोक देता है।** Gmail Drive और Photos के साथ 15 GB साझा करता है। छुट्टी के वीडियो से उसे भर दें, तो जगह खाली करने या भुगतान करने तक आप ईमेल भेज या प्राप्त नहीं कर सकते।"
+    },
+    "alt:gmail:orig.rev.q[0].text": {
+      "h": "d13d5543b4f9",
+      "t": "किसी मुख्य शब्द की खोज से सैकड़ों असंबंधित ईमेल मिलेंगे।"
+    },
+    "alt:gmail:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:gmail:orig.rev.qa[0].q": {
+      "h": "b849edf0885c",
+      "t": "क्या मैं Gmail में AI बंद कर सकता हूँ?"
+    },
+    "alt:gmail:orig.rev.qa[0].a": {
+      "h": "9166d3ac932e",
+      "t": "हाँ, ज़्यादातर। दो सेटिंग हैं। “Smart features in Google Workspace” Gemini के सारांश और मसौदों को कवर करता है। “Smart features in Gmail, Chat, and Meet” Smart Compose को कवर करता है, लेकिन उसे बंद करने से Promotions और Social जैसे टैब भी हट जाते हैं।"
+    },
+    "alt:gmail:orig.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google का सहायता पृष्ठ"
+    },
+    "alt:gmail:orig.rev.qa[1].q": {
+      "h": "b7faa455137c",
+      "t": "क्या मैं कुछ और आज़माने से पहले अपना सारा Gmail डाउनलोड कर सकता हूँ?"
+    },
+    "alt:gmail:orig.rev.qa[1].a": {
+      "h": "1e0648f831a9",
+      "t": "हाँ। Google का Takeout पृष्ठ आपके मेल की कॉपी बनाता है और मूल को वहीं छोड़ देता है। Gmail से जुड़ने वाला ऐप आपका मेल स्थानांतरित नहीं करता, इसलिए यह बैकअप है, कोई ज़रूरी कदम नहीं।"
+    },
+    "alt:gmail:orig.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google का सहायता पृष्ठ"
+    },
+    "alt:gmail:app:thunderbird.intro": {
+      "h": "79443fcd5bd6",
+      "t": "Thunderbird Mozilla का एक मुफ़्त डेस्कटॉप मेल ऐप है जो आपके मौजूदा अकाउंटों से जुड़ता है और आपके कंप्यूटर पर आपके मेल की कॉपियाँ रखता है।"
+    },
+    "alt:gmail:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "t": "Thunderbird, बाईं ओर फ़ोल्डर, बीच में ऑर्डरों की सूची और दाईं ओर खुला एक ऑर्डर"
+    },
+    "alt:gmail:app:thunderbird.slides[1].alt": {
+      "h": "6a76a8f6b778",
+      "t": "Thunderbird की Filter Rules विंडो, ऑर्डरों के बारे में संदेशों को एक फ़ोल्डर में ले जाने और उन्हें टैग करने के लिये सेट की गई"
+    },
+    "alt:gmail:app:thunderbird.rev.intro": {
+      "h": "cab9e3f93d57",
+      "t": "Thunderbird Windows, Mac और Linux पर चलता है। आप अपना Gmail पता रखते हैं: यह आपके Gmail अकाउंट से जुड़ता है और आपके Gmail लेबल पढ़ता है। इसके अपने टैग, फ़िल्टर और सहेजे खोज फ़ोल्डर ही मेल छांटने का तरीका हैं।"
+    },
+    "alt:gmail:app:thunderbird.rev.good[0]": {
+      "h": "3b320dab987d",
+      "t": "**इस कंप्यूटर पर एक ही जगह कई अकाउंट।** Unified Folders अकाउंटों को एक सूची में लाता है, और टैग तथा सहेजे खोज फ़ोल्डर मेल को आपके चुने समूहों में फिर से बांटते हैं।"
+    },
+    "alt:gmail:app:thunderbird.rev.good[1]": {
+      "h": "46c2a065703c",
+      "t": "**कनेक्शन टूटने पर भी यह काम करता रहता है।** Thunderbird आपके मेल की कॉपियाँ आपके कंप्यूटर पर रखता है और ऑफ़लाइन शुरू हो सकता है। ऑफ़लाइन लिखे संदेश भेजे जाने की प्रतीक्षा करते हैं।"
+    },
+    "alt:gmail:app:thunderbird.rev.good[2]": {
+      "h": "43095dfe91a3",
+      "t": "**मुफ़्त, कोई अकाउंट बनाने की ज़रूरत नहीं।** ऐप ओपन सोर्स है और इसकी कोई लागत नहीं है। आपका Gmail अकाउंट वहीं रहता है, अपने स्टोरेज और अपने फ़िल्टरों के साथ।"
+    },
+    "alt:gmail:app:thunderbird.rev.bad[0]": {
+      "h": "630932afc2f6",
+      "t": "**बाद में भेजना कोई घड़ी नहीं है।** इसका Send Later बटन संदेश को अभी भेजने के बजाय बाद में भेजने के लिये सहेजता है। हमें अंतर्निहित ऐप में समय चुनने का विकल्प नहीं मिला।"
+    },
+    "alt:gmail:app:thunderbird.rev.bad[1]": {
+      "h": "016ec5d09a70",
+      "t": "**अभी iPhone ऐप नहीं है।** Thunderbird का Android ऐप है। इसका iPhone ऐप अभी बनाया जा रहा है, इसलिए iPhone उपयोगकर्ता उसके साथ Gmail या कोई अन्य मेल ऐप रखते हैं।"
+    },
+    "alt:gmail:app:thunderbird.rev.bad[2]": {
+      "h": "655dc2139db7",
+      "t": "**कोई अंतर्निहित सारांश या स्नूज़ नहीं।** हमें कोई अंतर्निहित लिखित सारांश या स्नूज़ नहीं मिला। इसका एकमात्र सारांश पेन आपके चुने संदेशों की सूची देता है, और संदेश को इसके बजाय आर्काइव किया जा सकता है।"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].q": {
+      "h": "3e2281226bd2",
+      "t": "क्या मेरे Gmail लेबल Thunderbird में भी काम करेंगे?"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].a": {
+      "h": "982ed2d3a5db",
+      "t": "Thunderbird आपके Gmail लेबल पढ़ता है। इसके अपने भी टैग हैं, जैसे Important और Work।"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "50dd6900f21d",
+      "t": "Thunderbird का Gmail लेबल के लिये कोड"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].q": {
+      "h": "46ce382d9cc7",
+      "t": "क्या Thunderbird किसी चुने समय पर संदेश भेज सकता है?"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].a": {
+      "h": "a5369d1625f7",
+      "t": "अंतर्निहित ऐप में नहीं। Send Later संदेश को अभी भेजने के बजाय बाद में भेजने के लिये सहेजता है। हमें अंतर्निहित ऐप में समय चुनने का विकल्प नहीं मिला।"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "79cbfeeb41e4",
+      "t": "Thunderbird के भेजने वाले स्ट्रिंग"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].q": {
+      "h": "3dbbd1c68267",
+      "t": "क्या मुझे अपना मेल Gmail से बाहर ले जाना होगा?"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].a": {
+      "h": "169e47f00dd2",
+      "t": "नहीं। Thunderbird आपके मौजूदा अकाउंट से जुड़ता है, इसलिए Gmail मेल के लिये आयात करने को कुछ नहीं है। यह इस कंप्यूटर पर कॉपियाँ रखता है ताकि आप ऑफ़लाइन पढ़ सकें, और मूल Gmail में रहते हैं।"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].sources[0]": {
+      "h": "1280d04bdbba",
+      "t": "Thunderbird की अकाउंट स्क्रीन स्ट्रिंग"
+    },
+    "alt:gmail:app:mail.intro": {
+      "h": "7433b9a393e3",
+      "t": "हम Agent-Native Mail बनाते हैं, आपके Gmail अकाउंट के लिये एक मुफ़्त इनबॉक्स। यह अभी अल्फ़ा में है।"
+    },
+    "alt:gmail:app:mail.slides[0].alt": {
+      "h": "daa98b2d53f5",
+      "t": "Agent-Native Mail का इनबॉक्स, High, Medium और Low में छांटे संदेशों के साथ, All, Important, Other और Studio के टैब के नीचे"
+    },
+    "alt:gmail:app:mail.slides[0].caption": {
+      "h": "614b529a73ab",
+      "t": "हमारे Priority Inbox मॉड के साथ दिखाया गया।"
+    },
+    "alt:gmail:app:mail.slides[1].alt": {
+      "h": "5ef1fd45a529",
+      "t": "Agent-Native Mail में एक उत्तर, Unanswered questions मॉड के साथ, जो बताता है कि उत्तर में क्या शामिल नहीं हुआ"
+    },
+    "alt:gmail:app:mail.slides[1].caption": {
+      "h": "2c4be0a54110",
+      "t": "हमारे Unanswered questions मॉड के साथ दिखाया गया।"
+    },
+    "alt:gmail:app:mail.rev.intro": {
+      "h": "a7df3ef1a82c",
+      "t": "यह पृष्ठ नए Agent-Native Mail वेब ऐप को कवर करता है। यह पुराने ओपन-सोर्स संस्करण से अलग है।"
+    },
+    "alt:gmail:app:mail.rev.good[0]": {
+      "h": "3b267525af68",
+      "t": "**आप अपना पता और अपना मेल रखते हैं।** यह Gmail से जुड़ता है, इसलिए आयात करने को कुछ नहीं है और किसी को आपके लिये नया पता नहीं चाहिए।"
+    },
+    "alt:gmail:app:mail.rev.good[1]": {
+      "h": "c94b5f48a462",
+      "t": "**आपके Gmail फ़िल्टर फिर भी चलने चाहिए।** Google उन्हें आने वाले मेल पर लागू करता है। हमने उन्हें Agent-Native Mail के साथ परखा नहीं है, इसलिए जुड़ने के बाद अपने फ़िल्टर जाँच लें।"
+    },
+    "alt:gmail:app:mail.rev.good[2]": {
+      "h": "70738c709809",
+      "t": "**आप कीबोर्ड से काम कर सकते हैं।** हमारी सूची कहती है कि आप कीबोर्ड से बातचीत में घूम सकते हैं और जवाब देते समय थ्रेड देख सकते हैं।"
+    },
+    "alt:gmail:app:mail.rev.bad[0]": {
+      "h": "bd494a12f4db",
+      "t": "**डिस्कनेक्ट करने से उसका सहेजा हुआ मिटता नहीं है।** इसकी गोपनीयता नीति कहती है कि उसे हटवाने के लिये आपको संपर्क करना होगा।"
+    },
+    "alt:gmail:app:mail.rev.qa[0].q": {
+      "h": "3402e7b5db21",
+      "t": "क्या Agent-Native Mail इस्तेमाल करने से मेरा Gmail स्टोरेज खाली होगा?"
+    },
+    "alt:gmail:app:mail.rev.qa[0].a": {
+      "h": "5cffb2987a5b",
+      "t": "नहीं। आपका मेल Gmail में रहता है, इसलिए वह आपके Google स्टोरेज में गिना जाता है। मुफ़्त व्यक्तिगत अकाउंट में 15 GB तक शामिल है, जो Gmail, Drive और Photos द्वारा साझा किया जाता है। जगह वापस पाने के लिये बड़े संदेश मिटाएँ, या Drive और Photos में फ़ाइलें मिटाएँ, और फिर ट्रैश खाली करें।"
+    },
+    "alt:gmail:app:mail.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google का सहायता पृष्ठ"
+    },
+    "alt:gmail:app:mail.rev.qa[1].q": {
+      "h": "142c525ee61a",
+      "t": "क्या मैं बाद में उसकी मेरे Gmail तक पहुँच काट सकता हूँ?"
+    },
+    "alt:gmail:app:mail.rev.qa[1].a": {
+      "h": "cfa6f02fc107",
+      "t": "हाँ। अपना Google Account खोलें, लिंक किए ऐपों की सूची में उसे खोजें और Remove access चुनें। इससे वह आपका मेल पढ़ना बंद कर देता है। यह ऐप द्वारा पहले से सहेजी कोई चीज़ नहीं मिटाता, इसलिए वह भी मांगें। गोपनीयता नीति बताती है कैसे।"
+    },
+    "alt:gmail:app:mail.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google का सहायता पृष्ठ"
+    },
+    "alt:gmail:app:mail.rev.qa[1].sources[1]": {
+      "h": "59ff769a3501",
+      "t": "Agent-Native की गोपनीयता नीति"
+    },
+    "alt:gmail:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "Thunderbird पर जाएँ"
+    },
+    "alt:gmail:cred[0].text": {
+      "h": "25c23df5bcad",
+      "t": "Agent-Native Mail की तस्वीरें: हमारे Priority Inbox और Unanswered questions मॉडों के साथ दिखाया गया।"
+    },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "t": "Gmail 15 GB स्टोरेज के साथ मुफ़्त है, जो Google Drive और Google Photos के साथ साझा किया जाता है। 100 GB की लागत प्रति माह $1.99 है। काम के लिये Google Workspace प्रति व्यक्ति प्रति माह $7 से शुरू होता है, सालाना बिल किया जाता है। US मूल्य, दिसंबर 2026 में जाँचे गए।"
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "t": "मुफ़्त Gmail विकल्प देखें"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "Gmail कंपोज़ विंडो का Google का चित्रण, जिसमें एक संदेश लिखा जा रहा है"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "t": "नए पते पर नए मेलबॉक्स के लिये"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "t": "यदि आप अपना Gmail पता इस्तेमाल करते रहना चाहते हैं, तो Thunderbird और Agent-Native Mail आपका मौजूदा इनबॉक्स खोलते हैं।"
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "t": "मुफ़्त योजना में एक पता है और प्रति दिन 150 संदेशों की अनुमति है। स्टोरेज 500 MB से शुरू होता है और Mail सेटअप चरण पूरे करने पर 1 GB तक बढ़ सकता है।"
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "दिसंबर 2026"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "t": "Proton की योजना विवरण"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "t": "विज्ञापन रहित भुगतान मेल के लिये"
+    },
+    "cmp:gmail:takeaway": {
+      "h": "07d66622c079",
+      "t": "**यदि आप अपने Gmail अकाउंट के लिये मुफ़्त डेस्कटॉप ऐप चाहते हैं, तो पहले Thunderbird आज़माएँ।** यह ऑफ़लाइन काम करता है और अकाउंटों को एक साथ लाता है। **यदि आप उसी इनबॉक्स का अलग वेब दृश्य चाहते हैं, तो Agent-Native Mail आज़माएँ।** यदि आप उसके फ़ोन ऐप पर निर्भर हैं, तो Gmail में रहें।"
+    },
+    "cmp:gmail:method": {
+      "h": "db842dba3f05",
+      "t": "हमने Gmail का Development ग्रेड हटा दिया, क्योंकि ब्लॉग पोस्ट, मोबाइल अपडेट और सीमित रोलआउट वेब रिलीज़ का पूरा रिकॉर्ड नहीं देते।\n\nGmail के उत्तर Google के सहायता पृष्ठों से आते हैं। यह पृष्ठ नए Agent-Native Mail वेब ऐप को कवर करता है। हमने Apps & Mods में उसकी सूची और प्रकाशित मॉड तस्वीरें इस्तेमाल कीं। जिस चीज़ की हम पुष्टि नहीं कर सके, उसे unknown चिह्नित किया गया है, और उसकी सुविधाओं को ग्रेड देने के लिये बहुत कुछ unknown है। हम Agent-Native Mail बनाते हैं।\n\nThunderbird के उत्तर उसके सार्वजनिक कोड और रिलीज़ तिथियों से आते हैं। तस्वीरों के लिये, हमने Linux पर बनाए गए मेल और इवेंटों के साथ Thunderbird 153.9, उसकी दीर्घकालिक रिलीज़, खोली। हमने कोई अकाउंट नहीं जोड़ा और उसकी सुविधाएँ नहीं परखीं।\n\nसंगतता यहाँ लागू नहीं होती। तीनों ऐप एक ही मेलबॉक्स खोलते हैं, और किसी के पास दूसरे ऐप द्वारा खोला जाने वाला अपना फ़ाइल प्रारूप नहीं है।\n\nGemini मॉडल ने इस पृष्ठ पर उपयोगकर्ता समीक्षाएँ छांटने में मदद की। उसका निर्माता, Google, Gmail भी बनाता है।\n\nGmail Google LLC का ट्रेडमार्क है। यह मार्गदर्शिका किसी भी तरह से Google द्वारा समर्थित या उससे संबद्ध नहीं है।"
+    },
+    "cmp:gmail:row:accounts.note": {
+      "h": "d7fb0ad4e9c6",
+      "t": "Gmail के फ़ोन ऐप में All inboxes दृश्य है। कंप्यूटर पर, आप अकाउंटों के बीच बदलते हैं। हमने इसकी पुष्टि Agent-Native Mail में नहीं की है। Thunderbird का Unified Folders मोड अकाउंटों को एक सूची में लाता है।"
+    },
+    "cmp:gmail:row:search-mail.note": {
+      "h": "a5e7ee88590e",
+      "t": "Gmail प्रेषक, विषय पंक्ति और संदेशों के अंदर के शब्दों से खोजता है। हमने इसकी पुष्टि Agent-Native Mail में नहीं की है। Thunderbird खुले फ़ोल्डर को प्रेषक, प्राप्तकर्ताओं, विषय या मुख्य भाग से फ़िल्टर करता है, और वही खोज सभी फ़ोल्डरों में जारी रह सकती है।"
+    },
+    "cmp:gmail:row:attach-files.note": {
+      "h": "47564ce2f7cc",
+      "t": "Gmail में आप लिखते समय फ़ाइलें संलग्न करते हैं, और आपको मिली संलग्न फ़ाइलें डाउनलोड कर सकते हैं। हमने इसकी पुष्टि Agent-Native Mail में नहीं की है। Thunderbird लिखते समय फ़ाइलें संलग्न करता है।"
+    },
+    "cmp:gmail:row:reading-pane.note": {
+      "h": "a1af5c45e812",
+      "t": "Gmail में, Inbox सेटिंग में रीडिंग पेन चालू करें। Agent-Native Mail में Split Reading Pane मॉड है। प्रकाशित तस्वीर उसे दिखाती है, लेकिन हमने उसे आज़माया नहीं है। Thunderbird खुला संदेश सूची के बगल में दिखाता है, स्थानांतरित करने योग्य स्प्लिटर के साथ।"
+    },
+    "cmp:gmail:row:labels.note": {
+      "h": "f13f8468c34d",
+      "t": "हमने इसकी पुष्टि Agent-Native Mail में नहीं की है। Thunderbird आपके Gmail लेबल पढ़ता है। इसके अपने भी टैग हैं, जैसे Important और Work।"
+    },
+    "cmp:gmail:row:tabs.note": {
+      "h": "e4a508df354e",
+      "t": "Gmail में Promotions और Social जैसे तय टैब हैं। Agent-Native Mail में अपने टैब बनाने के लिये Add Split बटन है। Thunderbird में कोई स्वचालित Promotions टैब नहीं हैं। इसके सहेजे खोज फ़ोल्डर और टैग मेल को आपके बनाए समूहों में बांटते हैं।"
+    },
+    "cmp:gmail:row:rules.note": {
+      "h": "72081ed2aa96",
+      "t": "Gmail फ़िल्टर इस्तेमाल करता है। हमने इसकी पुष्टि Agent-Native Mail में नहीं की है। Thunderbird के संदेश फ़िल्टर नए मेल आने पर चल सकते हैं।"
+    },
+    "cmp:gmail:row:snooze.note": {
+      "h": "2b485ca152f1",
+      "t": "हमने इसकी पुष्टि Agent-Native Mail में नहीं की है। हमें Thunderbird में किसी संदेश के लिये स्नूज़ नहीं मिला। आप उसे आर्काइव कर सकते हैं या अपठित छोड़ सकते हैं।"
+    },
+    "cmp:gmail:row:send-later.note": {
+      "h": "5a513ef2bb0d",
+      "t": "हमने इसकी पुष्टि Agent-Native Mail में नहीं की है। Thunderbird का Send Later संदेश को अभी भेजने के बजाय बाद में भेजने के लिये सहेजता है। हमें अंतर्निहित ऐप में समय चुनने का विकल्प नहीं मिला।"
+    },
+    "cmp:gmail:row:offline.note": {
+      "h": "198ce0cbc262",
+      "t": "Gmail Chrome में ऑफ़लाइन काम करता है, एक बार आप उसे चालू कर दें। हमने इसकी पुष्टि Agent-Native Mail में नहीं की है। Thunderbird ऑफ़लाइन शुरू हो सकता है और कंप्यूटर पर आपके मेल की कॉपियाँ रखता है।"
+    },
+    "cmp:gmail:row:summaries.note": {
+      "h": "335cda3843e2",
+      "t": "Gmail समर्थित भाषाओं में स्मार्ट सुविधाएँ चालू होने पर लंबी बातचीत का मुफ़्त सारांश देता है। हमने इसकी पुष्टि Agent-Native Mail में नहीं की है। हमें Thunderbird में कोई अंतर्निहित लिखित सारांश नहीं मिला। इसका Message Summary पेन केवल आपके चुने संदेशों की सूची देता है।"
+    },
+    "cmp:gmail:row:shortcuts.note": {
+      "h": "09a707bb526c",
+      "t": "Gmail के कई शॉर्टकट तब तक बंद रहते हैं जब तक आप उन्हें Settings में चालू न करें। हमारी सूची कहती है कि आप कीबोर्ड से अपने इनबॉक्स में काम कर सकते हैं। Thunderbird अपने ऐप मेनू में Keyboard Shortcuts सूचीबद्ध करता है।"
+    },
+    "cmp:gmail:row:share.note": {
+      "h": "75ccc1a7870e",
+      "t": "हमने इसकी पुष्टि Agent-Native Mail में नहीं की है। Thunderbird किसी संदेश का लिंक कॉपी कर सकता है, लेकिन वह वेब पृष्ठ पर नहीं, किसी मेल ऐप में खुलता है।"
+    },
+    "cmp:gmail:row:phone.note": {
+      "h": "f8a3278837e1",
+      "t": "Gmail के अपने Android और iPhone ऐप हैं। हमने इसकी पुष्टि Agent-Native Mail में नहीं की है। Thunderbird का Android ऐप है, लेकिन इसका iPhone ऐप अभी बनाया जा रहा है।"
+    },
+    "cmp:gmail:row:address.note": {
+      "h": "eb7ff5be40bc",
+      "t": "हमारा Mail पृष्ठ कहता है कि आप अपने Gmail अकाउंट का इस्तेमाल जारी रख सकते हैं। Thunderbird आपके मौजूदा Gmail अकाउंट से जुड़ता है, उसके “All Mail” फ़ोल्डर समेत।"
+    },
+    "cmp:gmail:fb[0].love": {
+      "h": "2c96925d0922",
+      "t": "**लेबल, श्रेणियाँ और काम करने के लिये सरल वेब पृष्ठ।** कुछ लोग अब भी Gmail के स्पैम फ़िल्टर को अपना इस्तेमाल किया सर्वोत्तम कहते हैं।"
+    },
+    "cmp:gmail:fb[0].miss": {
+      "h": "6067498381fc",
+      "t": "**शांत इनबॉक्स।** कुछ लोगों को Gmail का लेआउट उलझन भरा लगता है या AI संकेत और विज्ञापन पसंद नहीं आते। एक कहता है कि खोज पहले से ख़राब हो गई है।"
+    },
+    "cmp:gmail:fb[0].q[0].text": {
+      "h": "4423ca48c792",
+      "t": "वैसे, Gmail सचमुच असली स्पैम रोकता है, जबकि मेरे साझा-होस्टिंग सर्वर पर SpamAssassin के साथ आज़माई कोई चीज़ कभी काम नहीं की।"
+    },
+    "cmp:gmail:fb[0].q[0].source": {
+      "h": "aa5374dcd3d6",
+      "t": "Hacker News, अप्रैल 2025"
+    },
+    "cmp:gmail:qa[0][0]": {
+      "h": "7a5f4bca719d",
+      "t": "क्या मुझे नया ईमेल पता चाहिए?"
+    },
+    "cmp:gmail:qa[0][1]": {
+      "h": "16e46496a820",
+      "t": "**नहीं।** Agent-Native Mail आपके पास पहले से मौजूद Gmail अकाउंट के लिये बनाया गया है, और Thunderbird भी उससे जुड़ता है। आपकी अनुमति से Agent-Native Mail आपके संदेश और संलग्न फ़ाइलें पढ़ सकता है, आपके लिखे मेल भेज सकता है, और लेबल तथा सेटिंग बदल सकता है। आप वह पहुँच अपने Google Account में हटा सकते हैं।"
+    },
+    "cmp:gmail:qa[0][2]": {
+      "h": "3b497187f026",
+      "t": "Agent-Native Google डेटा कैसे संभालता है"
+    },
+    "cmp:gmail:qa[1][0]": {
+      "h": "242dec3ccd0c",
+      "t": "क्या मेरे Gmail फ़िल्टर फिर भी काम करेंगे?"
+    },
+    "cmp:gmail:qa[1][1]": {
+      "h": "40b02f09192b",
+      "t": "**उन्हें करना चाहिए, क्योंकि वे आपके Gmail अकाउंट में चलते हैं।** हमारी गोपनीयता नीति कहती है कि Agent-Native Mail Gmail सेटिंग बदल सकता है, फ़िल्टर समेत। हमने उसके साथ फ़िल्टर परखे नहीं हैं, इसलिए जुड़ने के बाद अपने फ़िल्टर जाँच लें।"
+    },
+    "cmp:gmail:qa[1][2]": {
+      "h": "f9e5431e0f7c",
+      "t": "Gmail फ़िल्टर कैसे चलाता है"
+    },
+    "cmp:gmail:qa[2][0]": {
+      "h": "ab8a3fe9e61c",
+      "t": "क्या मैं Gmail में AI बंद कर सकता हूँ?"
+    },
+    "cmp:gmail:qa[2][1]": {
+      "h": "7aa6601b180f",
+      "t": "**ज़्यादातर, और इसके लिये आपको ऐप बदलने की ज़रूरत नहीं है।** Google Workspace में स्मार्ट सुविधाएँ बंद करने से Gemini के सारांश और मसौदे रुक जाते हैं। लिखते समय सुझाया टेक्स्ट रोकने के लिये, Gmail की अपनी सेटिंग में Smart Compose बंद करें। यदि आप Promotions और Social टैब रखना चाहते हैं, तो Gmail, Chat और Meet की व्यापक स्मार्ट सुविधाओं वाली सेटिंग चालू रखें।"
+    },
+    "cmp:gmail:qa[2][2]": {
+      "h": "4980f01326d9",
+      "t": "Gmail की स्मार्ट सुविधा सेटिंग"
+    },
+    "cmp:gmail:qa[3][0]": {
+      "h": "291a2fe62e4a",
+      "t": "क्या मैं अपने पुराने Gmail संदेशों की कॉपी सहेज सकता हूँ?"
+    },
+    "cmp:gmail:qa[3][1]": {
+      "h": "5d2cce4288cd",
+      "t": "**हाँ, Google Takeout से।** यह आपके मेल का डाउनलोड देता है और मूल Gmail में छोड़ देता है। कोई Google अकाउंट बंद करने से पहले एक बना लें।"
+    },
+    "cmp:gmail:qa[3][2]": {
+      "h": "cd09d1e1e9f0",
+      "t": "अपना Google डेटा डाउनलोड कैसे करें"
+    },
+    "cmp:gmail:qa[4][0]": {
+      "h": "000d1bb745fe",
+      "t": "क्या मैं Outlook या iCloud मेल के साथ Agent-Native Mail इस्तेमाल कर सकता हूँ?"
+    },
+    "cmp:gmail:qa[4][1]": {
+      "h": "5f25be990bc2",
+      "t": "**नहीं।** 23 दिसंबर, 2026 को लाइव संस्करण केवल Gmail से जुड़ता है। Gmail का फ़ोन ऐप Outlook, iCloud और Yahoo अकाउंट जोड़ सकता है।"
+    },
+    "cmp:gmail:qa[4][2]": {
+      "h": "0b8c5f127f7e",
+      "t": "Gmail ऐप में दूसरा अकाउंट जोड़ें"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "तीनों एक ही मेलबॉक्स खोलते हैं। हमने परखा नहीं है कि नियम, हस्ताक्षर और सेटिंग कितनी अच्छी तरह आते हैं।"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "परखा नहीं गया"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "t": "हम Agent-Native Desktop में Mail ऐप का पूरा रिलीज़ इतिहास सत्यापित नहीं कर सके।"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Features.s": {
+      "h": "2029ab55ef0d",
+      "t": "हम Agent-Native Mail के लिये जाँची 15 सुविधाओं में से 11 सत्यापित नहीं कर सके।"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी परखा नहीं जा सकता"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "t": "हम Agent-Native Mail की सुविधाओं या डेवलपमेंट को ग्रेड नहीं दे सके, इसलिए उसे कोई समग्र ग्रेड नहीं मिला है।"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी परखा नहीं जा सकता"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Performance.s": {
+      "h": "7994323d4ef4",
+      "t": "हमने इन दोनों का समय नहीं नापा है, क्योंकि हमारे पास न्यायपूर्ण तुलना के लिये काफ़ी मेल वाला परीक्षण मेलबॉक्स नहीं है।"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परखा नहीं गया"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
+      "h": "26a9fce3cdf2",
+      "t": "हमने Agent-Native Mail के लिये उपयोगकर्ता प्रतिक्रिया को ग्रेड देने हेतु ज़रूरी 40 प्रथम-हस्त राय सत्यापित नहीं की हैं।"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "बहुत कम रिपोर्टें"
+    },
+    "gr:alternatives/gmail:Gmail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "तीनों एक ही मेलबॉक्स खोलते हैं। हमने परखा नहीं है कि नियम, हस्ताक्षर और सेटिंग कितनी अच्छी तरह आते हैं।"
+    },
+    "gr:alternatives/gmail:Gmail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "परखा नहीं गया"
+    },
+    "gr:alternatives/gmail:Gmail:Development.s": {
+      "h": "2cb908aa5fc8",
+      "t": "मोबाइल अपडेट और क्रमिक रोलआउट की घोषणाएँ हमें वेब पर Gmail रिलीज़ का पूरा रिकॉर्ड नहीं देतीं।"
+    },
+    "gr:alternatives/gmail:Gmail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
+    },
+    "gr:alternatives/gmail:Gmail:Performance.s": {
+      "h": "7994323d4ef4",
+      "t": "हमने इन दोनों का समय नहीं नापा है, क्योंकि हमारे पास न्यायपूर्ण तुलना के लिये काफ़ी मेल वाला परीक्षण मेलबॉक्स नहीं है।"
+    },
+    "gr:alternatives/gmail:Gmail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परखा नहीं गया"
+    },
+    "gr:alternatives/gmail:Thunderbird:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "तीनों एक ही मेलबॉक्स खोलते हैं। हमने परखा नहीं है कि नियम, हस्ताक्षर और सेटिंग कितनी अच्छी तरह आते हैं।"
+    },
+    "gr:alternatives/gmail:Thunderbird:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "परखा नहीं गया"
+    },
+    "gr:alternatives/gmail:Thunderbird:Performance.s": {
+      "h": "5e22f8c4f504",
+      "t": "हमने Thunderbird का समय नहीं नापा है, क्योंकि हमारे पास सभी ऐपों में वही मेल वाला परीक्षण मेलबॉक्स नहीं है।"
+    },
+    "gr:alternatives/gmail:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परखा नहीं गया"
+    },
+    "gr:alternatives/gmail:Thunderbird:User feedback.s": {
+      "h": "73700a6d5bf0",
+      "t": "हमने Thunderbird के लिये उपयोगकर्ता प्रतिक्रिया को ग्रेड देने हेतु ज़रूरी 40 प्रथम-हस्त राय सत्यापित नहीं की हैं।"
+    },
+    "gr:alternatives/gmail:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "बहुत कम रिपोर्टें"
+    }
+  }
+}

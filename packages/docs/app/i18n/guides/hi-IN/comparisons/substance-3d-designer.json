@@ -1,0 +1,548 @@
+{
+ "units": {
+  "alt:substance-3d-designer:lead": {
+   "h": "2100e122f0eb",
+   "t": "Substance 3D Designer आपको गणित से ईंटों की दीवार बनाने देता है, फिर ईंटों के बारे में अपना मन बदलने देता है। यह आज़ादी इसके तैयार हिस्सों के विशाल संग्रह से आती है, और मुफ़्त ऐप्स की अपनी लाइब्रेरियाँ हैं।"
+  },
+  "alt:substance-3d-designer:overview": {
+   "h": "24f614e33578",
+   "t": "Material Maker का रिकॉर्ड ज़्यादा लंबा है, इसके सार्वजनिक संस्करण 2018 से हैं। MaterialCraft Designer जैसा ज़्यादा दिखता है, लेकिन **यह नया है (पहली बार नवंबर 2026 में रिलीज़ हुआ) और कुछ विस्तृत सामग्री एरर के साथ रुक जाती है**।"
+  },
+  "alt:substance-3d-designer:orig.intro": {
+   "h": "3f54e85912a9",
+   "t": "Adobe का वह ऐप जिससे आप ऐसी सामग्री बना सकते हैं जिसे आप लगातार समायोजित कर सकते हैं, गोल पत्थरों से लेकर कपड़े तक।"
+  },
+  "alt:substance-3d-designer:orig.good": {
+   "h": "c051409a66a4",
+   "t": "**आप किसी को स्लाइडरों वाली सामग्री दे सकते हैं।** वे Substance 3D Painter और दूसरे ऐप्स में घिसाव या रंग बदलते हैं, बिना यह देखे कि यह कैसे बनी।"
+  },
+  "alt:substance-3d-designer:orig.bad": {
+   "h": "efcf7c7b5b17",
+   "t": "**इसे सीखने में असली समय लगता है, और Adobe से इसे ख़रीदने का मतलब है एक बंडल।** Substance 3D Collection की लागत $59.99 प्रति माह है। Steam पर, Designer और Painter वाली Indie योजना $24.99 प्रति माह है, या आप 2026 संस्करण $199.99 में ख़रीद सकते हैं, मार्च 2027 तक अपडेट के साथ।"
+  },
+  "alt:substance-3d-designer:orig.slides[0].alt": {
+   "h": "60277c905aa5",
+   "t": "Substance 3D Designer में पत्थर की सामग्री, जुड़े ब्लॉकों के रूप में दिखाई गई, सिलेंडर पर और सपाट छवि के रूप में"
+  },
+  "alt:substance-3d-designer:orig.rev.intro": {
+   "h": "ba5d3f7dd956",
+   "t": "Substance 3D Designer में आप ईंटों की दीवार कभी नहीं पेंट करते। आप ब्लॉक जोड़ते हैं: एक ईंट पैटर्न बनाता है, दूसरा किनारे चिप करता है, तीसरा गंदगी जोड़ता है। शुरुआत के पास कोई ब्लॉक बदलें और उसके बाद की हर चीज़ उसी के अनुसार बदलती है। जब यह काम करता है तो संतोष होता है और जब रेखाओं का जाल बड़ा हो जाता है तो उलझन होती है।"
+  },
+  "alt:substance-3d-designer:orig.rev.good[0]": {
+   "h": "3eeadb1421af",
+   "t": "**आप जो बनाते हैं वह अंतिम नहीं होता।** एक हफ़्ते बाद पैटर्न का आकार बदलें, और ऊपर जोड़ा घिसाव वहीं रहता है।"
+  },
+  "alt:substance-3d-designer:orig.rev.good[1]": {
+   "h": "228b323969d3",
+   "t": "**Painter में आपकी सामग्री अपने नियंत्रण बनाए रखती है।** जो भी आपकी सामग्री से पेंट करता है वह फिर भी वे स्लाइडर हिला सकता है जिन्हें आपने साझा करना चुना।"
+  },
+  "alt:substance-3d-designer:orig.rev.bad[0]": {
+   "h": "5a3035947bd0",
+   "t": "**बड़ी सामग्री मेहनत लेती है।** एक कलाकार कहता है कि जटिल सामग्री बनाने में बहुत मेहनत लगती है। शुरुआत से ही अपने ब्लॉकों को नाम दें और समूहित करें।"
+  },
+  "alt:substance-3d-designer:orig.rev.bad[1]": {
+   "h": "8886fef55514",
+   "t": "**Adobe इसे केवल सदस्यता के हिस्से के रूप में बेचता है।** Steam फिर भी एक बार का संस्करण बेचता है।"
+  },
+  "alt:substance-3d-designer:orig.rev.link": {
+   "h": "042f127294dc",
+   "t": "Substance 3D Designer देखें"
+  },
+  "alt:substance-3d-designer:orig.rev.qa[0].q": {
+   "h": "041936836643",
+   "t": "क्या मैं Substance 3D Designer एक बार ख़रीद सकता हूँ?"
+  },
+  "alt:substance-3d-designer:orig.rev.qa[0].a": {
+   "h": "487b72813933",
+   "t": "**हाँ, Steam पर।** 2026 संस्करण US में $199.99 का है। Adobe की अपनी साइट इसे सदस्यता के हिस्से के रूप में बेचती है।"
+  },
+  "alt:substance-3d-designer:orig.rev.qa[0].sources[0]": {
+   "h": "05a5d4a3782a",
+   "t": "Steam पर Designer"
+  },
+  "alt:substance-3d-designer:orig.rev.qa[0].sources[1]": {
+   "h": "6e5ac63fda46",
+   "t": "Designer पर Adobe"
+  },
+  "alt:substance-3d-designer:orig.rev.qa[1].q": {
+   "h": "9b06e637ba61",
+   "t": "क्या Substance 3D Designer Linux पर काम करता है?"
+  },
+  "alt:substance-3d-designer:orig.rev.qa[1].a": {
+   "h": "d5c9f0806810",
+   "t": "**हाँ, Steam के माध्यम से।** Steam Linux संस्करण सूचीबद्ध करता है।"
+  },
+  "alt:substance-3d-designer:orig.rev.qa[1].sources[0]": {
+   "h": "05a5d4a3782a",
+   "t": "Steam पर Designer"
+  },
+  "alt:substance-3d-designer:app:material-maker.intro": {
+   "h": "cd8822db5597",
+   "t": "एक मुफ़्त ऐप जहाँ आप सामग्री बनाने के लिए बिल्डिंग ब्लॉक जोड़ते हैं और काम करते समय उसे मॉडल पर देखते हैं।"
+  },
+  "alt:substance-3d-designer:app:material-maker.good": {
+   "h": "e84691fd8151",
+   "t": "**आप अपने स्वयं के बनाने के बजाय पैटर्न और नॉइज़ से शुरुआत कर सकते हैं।** इसकी लाइब्रेरी उन्हें आपके ब्लॉकों के पास सूचीबद्ध करती है, और पूर्वावलोकन परिणाम को सपाट और मॉडल पर दिखाते हैं। यह Unity, Unreal और Godot के लिए एक्सपोर्ट करता है, और आपकी सामग्री को 3D मॉडल पर पेंट कर सकता है।"
+  },
+  "alt:substance-3d-designer:app:material-maker.bad": {
+   "h": "5b4e83a3527a",
+   "t": "**आपको अपनी Designer सामग्री फिर से शुरू करनी होगी।** इसके दस्तावेज़ उन फ़ाइलों में Designer की फ़ाइलें सूचीबद्ध नहीं करते जिन्हें यह खोलता है। Blender के लिए, इसका मैन्युअल कहता है कि यह छवियाँ एक्सपोर्ट करता है और आप उन्हें स्वयं जोड़ते हैं।"
+  },
+  "alt:substance-3d-designer:app:material-maker.slides[0].alt": {
+   "h": "53bfcb5bc307",
+   "t": "Material Maker में ईंट और लकड़ी की दीवार, बीच में जुड़े ब्लॉकों के साथ, पैटर्न सपाट छवि के रूप में और तैयार दीवार घन पर"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.intro": {
+   "h": "ee59fc3345d2",
+   "t": "Material Maker उसी विचार पर बना है जिस पर Designer बना है: किसी पैटर्न को रंग या नॉइज़ से जोड़ें और परिणाम मॉडल पर देखें। यह Godot गेम इंजन से बना है। एक व्यक्ति को यह Designer से आसान और अधिक आनंददायक लगा।"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.good[0]": {
+   "h": "d1da95f98dc9",
+   "t": "**काम करते समय पैटर्न को मॉडल पर देखें।** Material Maker सपाट छवि उसके साथ दिखाता है, ताकि आप वह दोहराव देख सकें जो किसी कोने के आसपास अजीब लगता है।"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.bad[0]": {
+   "h": "107e220d94fb",
+   "t": "**Painter को आपके स्लाइडर नहीं मिलेंगे।** Material Maker SBSAR फ़ाइलें नहीं बनाता जो Designer देता है, इसलिए जो भी आपकी सामग्री से पेंट करता है उसे तैयार छवियाँ मिलती हैं।"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.bad[1]": {
+   "h": "2f002ce78dea",
+   "t": "**इसकी पेंटिंग बुनियादी है।** आप मॉडल पर पेंट कर सकते हैं, लेकिन एक प्रशंसक कहता है कि यह पूरा पेंटिंग ऐप नहीं है। विस्तृत काम के लिए दूसरे ऐप की योजना बनाएँ।"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.q[0].text": {
+   "h": "17b9a6da5cd3",
+   "t": "आश्चर्य की बात है, मुझे इसका इस्तेमाल बहुत आसान और आनंददायक लगा।"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.q[0].source": {
+   "h": "6c28bd25fb65",
+   "t": "Hacker News, 2023"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.q[1].text": {
+   "h": "2458dc4d7a5b",
+   "t": "यह मुफ़्त और शानदार है।"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.q[1].source": {
+   "h": "c129f189b2ed",
+   "t": "Hacker News, 2025"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.qa[0].q": {
+   "h": "36150a3eb872",
+   "t": "क्या Material Maker मुफ़्त है यदि Steam पर इसकी कीमत लगती है?"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.qa[0].a": {
+   "h": "86e492c20e8b",
+   "t": "**हाँ।** आप इसे itch.io या GitHub से मुफ़्त डाउनलोड कर सकते हैं। $14.99 वाला Steam संस्करण वहाँ है यदि आप परियोजना का समर्थन करना चाहते हैं।"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.qa[0].sources[0]": {
+   "h": "f6fd6a32c73a",
+   "t": "Material Maker डाउनलोड"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.qa[0].sources[1]": {
+   "h": "909988663310",
+   "t": "Steam पर Material Maker"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.qa[1].q": {
+   "h": "13fee76c6c6c",
+   "t": "क्या Material Maker की सामग्री मेरे गेम इंजन में तुरंत काम करेगी?"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.qa[1].a": {
+   "h": "75763229ac53",
+   "t": "**यह इंजन पर निर्भर करता है।** Unity और Godot तैयार सामग्री लेते हैं। Unreal Engine 5 के लिए, पहले एक सेटिंग बदलें, और फिर एक स्क्रिप्ट आपके लिए सामग्री बनाती है। Unreal Engine 4 में आप इसे हाथ से जोड़ते हैं।"
+  },
+  "alt:substance-3d-designer:app:material-maker.rev.qa[1].sources[0]": {
+   "h": "740acc30d1ae",
+   "t": "Material Maker एक्सपोर्ट पर"
+  },
+  "alt:substance-3d-designer:app:materialcraft.intro": {
+   "h": "81809a98470d",
+   "t": "एक मुफ़्त ऐप जो Designer की तरह व्यवस्थित है, बड़ी लाइब्रेरी के साथ और बहुत कुछ अभी भी पूरा होना बाक़ी है।"
+  },
+  "alt:substance-3d-designer:app:materialcraft.good": {
+   "h": "4771daa8c692",
+   "t": "**आपकी Designer आदतें काम आती हैं।** MaterialCraft की गाइड बताती है कि ब्लॉक कैसे खोजें, उसे जोड़ें और दाईं ओर पेनल में समायोजित करें।"
+  },
+  "alt:substance-3d-designer:app:materialcraft.bad": {
+   "h": "e57f693df12e",
+   "t": "**आपको जिस आकार की ज़रूरत है उस पर बारीक विवरण जाँचें।** Dirt 4 ने MaterialCraft के Mac कमांड-लाइन टूल में 1024 पिक्सेल पर हमें एरर दिया। बड़ी सतह पर तय होने से पहले छोटा पैटर्न आज़माएँ।"
+  },
+  "alt:substance-3d-designer:app:materialcraft.slides[0].alt": {
+   "h": "58ef3c1b6bab",
+   "t": "MaterialCraft में चमकदार हरी टाइल, ऊपर उसके जुड़े ब्लॉकों के साथ, गोल घन पर टाइल और नीचे उसकी छवियों में से एक"
+  },
+  "alt:substance-3d-designer:app:materialcraft.slides[1].alt": {
+   "h": "73148ce02f05",
+   "t": "MaterialCraft में अंतर्निहित Atomic नोड ग्राफ़, 3D Rounded घन और 2D पूर्वावलोकन खुला हुआ। 3D व्यू में खींचने से छायांकित घन घूमता है, फिर वापस खींचने से शुरुआती कोण वापस आ जाता है।"
+  },
+  "alt:substance-3d-designer:app:materialcraft.slides[1].clip.alt": {
+   "h": "73148ce02f05",
+   "t": "MaterialCraft में अंतर्निहित Atomic नोड ग्राफ़, 3D Rounded घन और 2D पूर्वावलोकन खुला हुआ। 3D व्यू में खींचने से छायांकित घन घूमता है, फिर वापस खींचने से शुरुआती कोण वापस आ जाता है।"
+  },
+  "alt:substance-3d-designer:app:materialcraft.slides[2].alt": {
+   "h": "098ba3f232a3",
+   "t": "MaterialCraft में रेंडर की गई, पूर्वावलोकन गेंद पर चमकदार हरी टाइल सामग्री"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.intro": {
+   "h": "77d5dcb520cd",
+   "t": "MaterialCraft केवल कुछ हफ़्ते पुराना है। अपने Designer प्रोजेक्टों का बैकअप रखें।"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
+   "h": "b96a7da7e5c5",
+   "t": "**आपकी आदतें काम आती हैं।** इसके दस्तावेज़ काम करने का वही तरीका बताते हैं: स्पेस बार से ब्लॉक खोजें, उसे जोड़ें, और दाईं ओर पेनल में समायोजित करें।"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.good[1]": {
+   "h": "2d79347f7003",
+   "t": "**इसकी ज़्यादातर लाइब्रेरी काम करती है।** Mac कमांड-लाइन टूल के साथ, 180 पैटर्न, नॉइज़ और सामग्रियों में से 163 ने 1024 पिक्सेल पर काम किया।"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.good[2]": {
+   "h": "1eead798c37a",
+   "t": "**एक AI एजेंट आपके लिए सामग्री बना सकता है।** इसके कमांड एजेंट के लिए खुले हैं, इसलिए किसी सतह का वर्णन करें और फिर ब्लॉकों को स्वयं बदलें।"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.bad[0]": {
+   "h": "2bcffa7c8868",
+   "t": "**कुछ तैयार नॉइज़ बड़े आकारों पर टूट जाते हैं।** छोटा पूर्वावलोकन में सही लगने वाला पैटर्न रिज़ॉल्यूशन बढ़ाने पर विफल हो सकता है।"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.bad[1]": {
+   "h": "783da9306930",
+   "t": "**प्रोजेक्ट पेज पहले की लाइब्रेरी दिखाता है।** किसी ख़ास सामग्री पर भरोसा करने से पहले वर्तमान सूची जाँचें।"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.q[0].text": {
+   "h": "081c4f63b2c1",
+   "t": "…कुछ लाइब्रेरी नॉइज़ उच्च पैमानों पर विफल होते हैं"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.q[0].source": {
+   "h": "48ad4fd271f6",
+   "t": "GitHub, 2026, संस्करण 0.5 पर"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.qa[0].q": {
+   "h": "7bf264f1b336",
+   "t": "क्या MaterialCraft में चमकीला गुलाबी ब्लॉक मेरी ग़लती है?"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.qa[0].a": {
+   "h": "13cd5daccb81",
+   "t": "**नहीं, इसका मतलब है ब्लॉक विफल हुआ।** कुछ नॉइज़ अंतर्निहित सीमा से टकराते हैं। एक उपयोगकर्ता ने बताया कि Dirt 4 ने 512 पिक्सेल पर काम किया और 1024 पर विफल हुआ। छोटा आकार या अलग नॉइज़ आज़माएँ।"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[0]": {
+   "h": "d788b854fea3",
+   "t": "MaterialCraft issue 409"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[1]": {
+   "h": "09e7a64ed1e2",
+   "t": "MaterialCraft issue 548"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.qa[1].q": {
+   "h": "c28c4e3c730f",
+   "t": "क्या कोई मेरी MaterialCraft सामग्री को बिना MaterialCraft के समायोजित कर सकता है?"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.qa[1].a": {
+   "h": "c3192dc24aea",
+   "t": "**नहीं।** TextureCraft की गाइड कहती है कि आप जुड़ी सामग्री को उसके डेस्कटॉप ऐप में समायोजित कर सकते हैं, लेकिन केवल यदि MaterialCraft भी इंस्टॉल हो। Painter फ़ाइल पढ़ नहीं सकता, इसलिए जिसके पास दोनों ऐप नहीं हैं उसे तैयार छवियाँ भेजें।"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.qa[1].sources[0]": {
+   "h": "6128f93f5904",
+   "t": "MaterialCraft के दस्तावेज़"
+  },
+  "alt:substance-3d-designer:app:materialcraft.rev.qa[1].sources[1]": {
+   "h": "cd50762d7034",
+   "t": "TextureCraft की जुड़ी सामग्रियों की गाइड"
+  },
+  "alt:substance-3d-designer:out:material-maker.action": {
+   "h": "e191b2a09695",
+   "t": "Material Maker देखें"
+  },
+  "alt:substance-3d-designer:compat.heading": {
+   "h": "8240ba7b95e2",
+   "t": "क्या मैं अपने Designer प्रोजेक्ट ला सकता हूँ?"
+  },
+  "alt:substance-3d-designer:compat.body": {
+   "h": "c03df5c5e4bd",
+   "t": "**कॉपी पर काम करें और मूल SBS फ़ाइल को उसके resources फ़ोल्डर के साथ रखें।** किसी प्रोजेक्ट को फिर खोलने पर विवरण का स्तर जाँचें। दो कॉपियों ने बारीक विवरण दिखाया, और MaterialCraft ने 1024 पिक्सेल का आकार सहेजा जहाँ मूलों ने कोई आकार नहीं बताया था।"
+  },
+  "alt:substance-3d-designer:compat.evidence": {
+   "h": "681317bd2c7b",
+   "t": "SBSAR फ़ाइलों पर Adobe"
+  },
+  "alt:substance-3d-designer:compat.table.takeaway": {
+   "h": "5b26ec09dbab",
+   "t": "लाइब्रेरी ले जाने से पहले एक कॉपी नए ऐप में ले जाएँ और वापस लाएँ।"
+  },
+  "alt:substance-3d-designer:compat.table.col[0]": {
+   "h": "d10f2545fa08",
+   "t": "Designer SBS अंदर"
+  },
+  "alt:substance-3d-designer:compat.table.col[1]": {
+   "h": "8b8b47653af0",
+   "t": "वापस Designer में"
+  },
+  "alt:substance-3d-designer:compat.table.col[2]": {
+   "h": "7ef84dcd839c",
+   "t": "क्या उम्मीद करें"
+  },
+  "alt:substance-3d-designer:compat.table.row[0].c[0]": {
+   "h": "688fbff3b7fa",
+   "t": "Native SBS"
+  },
+  "alt:substance-3d-designer:compat.table.row[0].c[1]": {
+   "h": "b7c23f259a17",
+   "t": "बदलने को कुछ नहीं"
+  },
+  "alt:substance-3d-designer:compat.table.row[0].c[2]": {
+   "h": "9627774c54d7",
+   "t": "SBSAR फ़ाइलें स्लाइडर दूसरे ऐप्स तक ले जाती हैं, बनाने के चरण नहीं। जब निर्माण स्वयं बदलना हो तो SBS प्रोजेक्ट माँगें।"
+  },
+  "alt:substance-3d-designer:compat.table.row[1].c[0]": {
+   "h": "286245e9e117",
+   "t": "12 में से 12 खुले"
+  },
+  "alt:substance-3d-designer:compat.table.row[1].c[1]": {
+   "h": "17d7d9b0a688",
+   "t": "12 में से 7 ने हमारा बदलाव रखा"
+  },
+  "alt:substance-3d-designer:compat.table.row[1].c[2]": {
+   "h": "2e18d0d30d6e",
+   "t": "MaterialCraft के वेब संस्करण ने सभी 12 प्रोजेक्ट खोले। सात कॉपियाँ Designer में बिना मरम्मत फिर खुलीं और उन्होंने हमारा बदलाव रखा। दोनों AI पाठकों ने सहमति दी कि उन सात में से चार ठीक दिखीं। अन्य पाँच प्रोजेक्ट, एक ही ब्लॉकों से बने सभी धातु, उन्होंने हमारा बदलाव और ब्लॉकों के बीच संबंध खो दिए। MaterialCraft के निर्माता हर बदलाव के स्थानांतरित होने का वादा नहीं करते।"
+  },
+  "alt:substance-3d-designer:compat.table.row[2].c[0]": {
+   "h": "6a3d19ed8004",
+   "t": "SBS सूचीबद्ध नहीं"
+  },
+  "alt:substance-3d-designer:compat.table.row[2].c[1]": {
+   "h": "69c21b82dd81",
+   "t": "वापस भेजने के लिए कोई SBS फ़ाइल नहीं"
+  },
+  "alt:substance-3d-designer:compat.table.row[2].c[2]": {
+   "h": "9f0a4cdbec86",
+   "t": "इसका कोड केवल अपने दो प्रोजेक्ट प्रकार लोड करता है। वहाँ सामग्री फिर से बनाएँ; Unity, Unreal और Godot के एक्सपोर्ट इसके मैन्युअल में सूचीबद्ध हैं।"
+  },
+  "orig:substance-3d-designer:plans": {
+   "h": "8c4e2d30e16c",
+   "t": "Adobe Designer को Substance 3D Collection में $59.99 प्रति माह बेचता है। Steam पर, Designer और Painter वाली Indie योजना $24.99 प्रति माह है, या आप 2026 संस्करण एक बार $199.99 में ख़रीद सकते हैं, मार्च 2027 तक अपडेट के साथ। दिसंबर 2026 में जाँचा गया।"
+  },
+  "orig:substance-3d-designer:guideLink": {
+   "h": "2a1c9e1c98de",
+   "t": "Substance 3D Designer के सभी विकल्प देखें"
+  },
+  "orig:substance-3d-designer:slides[0].alt": {
+   "h": "60277c905aa5",
+   "t": "Substance 3D Designer में पत्थर की सामग्री, जुड़े ब्लॉकों के रूप में दिखाई गई, सिलेंडर पर और सपाट छवि के रूप में"
+  },
+  "cmp:substance-3d-designer:gridIntro": {
+   "h": "780d495c1d6f",
+   "t": "**MaterialCraft के पास ज़्यादातर रोज़मर्रा के टूल और बड़ी लाइब्रेरी है। Designer बाद में अलग है**, क्योंकि इसकी SBSAR फ़ाइलें आपके स्लाइडर दूसरे ऐप्स तक ले जाती हैं। Material Maker के पास भी ज़्यादातर बनाने के टूल हैं, लेकिन SBS उन प्रोजेक्ट प्रकारों में से एक नहीं है जो यह सूचीबद्ध करता है।"
+  },
+  "cmp:substance-3d-designer:takeaway": {
+   "h": "ca8f34632ae4",
+   "t": "**Substance 3D Designer पर बने रहें** यदि दूसरे लोग आपकी सामग्री समायोजित करते हैं, या यदि आप इसकी लाइब्रेरी पर निर्भर हैं।\n\n**Material Maker देखें** यदि आप गेम या अपने स्वयं के 3D काम के लिए सामग्री बनाते हैं और आपके पास लाने के लिए Designer प्रोजेक्ट नहीं हैं। यह Unity, Unreal और Godot के लिए एक्सपोर्ट करता है। पहले छोटा प्रोजेक्ट आज़माएँ। Linux पर, Material Maker फिर से आज़माने पर काम करने से पहले एक बार क्रैश हुआ। इसके Blender एक्सपोर्ट की सभी छह छवियाँ खुलीं।\n\n**MaterialCraft आज़माएँ** यदि आप Designer जैसी लेआउट में शुरू से सामग्री बनाना चाहते हैं और आपको केवल तैयार छवियों की ज़रूरत है।"
+  },
+  "cmp:substance-3d-designer:method": {
+   "h": "902ca7907362",
+   "t": "हमने Substance 3D Designer की सुविधाएँ Adobe के दस्तावेज़ों से लीं। SBS Designer का अपना फ़ॉर्मैट है, इसलिए हम इसकी संगतता 100 गिनते हैं। हमने संगतता का अलग परीक्षण नहीं किया। Get MaterialCraft का वेब संस्करण स्थापित करता है। हमने टाइल और छवि एक्सपोर्ट के लिए Mac ऐप और कमांड-लाइन टूल इस्तेमाल किया। हमने निर्माताओं के दस्तावेज़ और सोर्स कोड भी जाँचे। हमने MaterialCraft के वेब संस्करण (0.5.0) और Designer 16.1.2 में 12 Designer प्रोजेक्ट आज़माए, दोनों Mac पर। सभी 12 अन्य लोगों ने बनाए और प्रकाशित किए। पाँच धातु हैं जो अलग-अलग मानों के साथ उन्हीं छह ब्लॉकों से बनी हैं। हमने प्रत्येक को MaterialCraft में 15 मिनट के भीतर खोला, एक मान बदला, उसे SBS के रूप में सहेजा और उसी बदलाव वाली कॉपी को Designer में मूल के पास खोला। बीच में, हमने बदलाव के बाद फिर हिसाब लगाने के लिए 30 मिनट की सीमा रखी। दो प्रोजेक्टों को दूसरा प्रयास मिला क्योंकि पहला बिना परिणाम के समाप्त हुआ, और केवल दूसरा गिना जाता है। सभी 12 MaterialCraft में खुले, सहेजी 12 कॉपियों में से 7 Designer में हमारे बदलाव के साथ और बिना मरम्मत खुले, और उन 7 में से 4 दोनों AI पाठकों को ठीक दिखीं। 7 में से दो, एक पत्थर और एक जंग, मूलों से बारीक विवरण दिखाए। MaterialCraft कॉपी में 1024 px का तस्वीर आकार सहेजता है। उन मूलों ने कोई आकार नहीं रखा था, इसलिए Designer उन्हें 256 px पर बनाता है। पाठक अंतिम वाले, लकड़ी के तख़्तों के सेट, पर असहमत हुए। अन्य पाँच कॉपियाँ धातु हैं। वे Designer में अपने ब्लॉकों के बीच संबंधों के बिना खुले, और हमारा बदलाव वहाँ मौजूद नहीं था। MaterialCraft में, उनकी specular और gloss तस्वीरें काली थीं, हालाँकि मूल Designer में रंग दिखाते हैं। हमने यह ग्रेड नहीं दिया कि अन्य सात MaterialCraft के अंदर कैसे दिखीं, क्योंकि हमने दोनों ऐप्स को एक ही तस्वीर आकार या एक ही 3D रोशनी पर नहीं रखा था। यह हमारी ग़लती थी, और पाठकों के जवाब देखने के बाद हमने वह तुलना छोड़ने का निर्णय लिया। अक्षर ग्रेड के लिए हमें कम से कम 20 विविध प्रोजेक्ट चाहिए, इसलिए हम केवल गिनती दिखाते हैं। हमने MaterialCraft के 180 तैयार पैटर्न, नॉइज़ और सामग्री भी उसके कमांड-लाइन टूल से आज़माए। 163 ने काम किया। अन्य 17 ने नहीं किया।\n\nहमने Material Maker 1.8 को Linux और Mac पर जाँचा। Linux पर हमने जुड़े ब्लॉक, लाइब्रेरी, 3D पूर्वावलोकन, SVG कलाकृति, एक्सपोर्ट, SBSAR प्रकाशन और समायोज्य सामग्री जाँचे। Mac पर हमने ग्राफ़ बुकमार्क खोजे। हमने वहाँ एक SBS फ़ाइल खोलने की भी कोशिश की, जो हमने स्वयं MaterialCraft से बनाई थी, और कुछ नहीं खुला। Material Maker का कोड केवल अपने दो प्रोजेक्ट फ़ाइल प्रकार लोड करता है, इसलिए इसका संगतता स्कोर 0 है। प्रत्येक पंक्ति कहती है कि हमने क्या आज़माया, और बाक़ी उसके दस्तावेज़ों और सोर्स कोड से आता है। हम सुविधा स्कोर दो बार निकालते हैं, पहले अज्ञात को छोड़कर और फिर उन्हें गायब गिनकर। यदि अक्षर मेल खाते हैं, तो हम कम स्कोर इस्तेमाल करते हैं। यदि अक्षर अलग हैं या पाँच सुविधाओं में से एक से अधिक अज्ञात है तो हम कोई ग्रेड नहीं देते। प्रदर्शन को ग्रेड नहीं दिया जाता क्योंकि हमने इन ऐप्स का समय एक ही सामग्री पर नहीं नापा है।"
+  },
+  "cmp:substance-3d-designer:row:connected-blocks.note": {
+   "h": "e60dfcbba702",
+   "t": "तीनों इस तरह काम करते हैं। आप एक ब्लॉक को अगले से जोड़ते हैं जब तक सामग्री ठीक न दिखे।"
+  },
+  "cmp:substance-3d-designer:row:3d-preview.note": {
+   "h": "408e06a13053",
+   "t": "तीनों काम करते समय सामग्री को मॉडल पर दिखाते हैं। Linux पर एक Material Maker प्रोजेक्ट फिर खोलने से मॉडल गुलाबी हो गया जबकि सपाट छवि ठीक रही। हमें नहीं पता क्यों।"
+  },
+  "cmp:substance-3d-designer:row:sbs-projects.note": {
+   "h": "55da65490828",
+   "t": "MaterialCraft के वेब संस्करण में आज़माए सभी 12 Designer प्रोजेक्ट वहाँ खुले। सहेजी कॉपियों में से, 7 Designer में बदलाव के साथ और बिना मरम्मत फिर खुले, और उन 7 में से 4 उन्हें आँकने के लिए इस्तेमाल दोनों AI पाठकों को ठीक दिखीं। MaterialCraft के निर्माता हर बदलाव के वापस जाने का वादा नहीं करते, इसलिए मूल रखें और कॉपी पर काम करें। SBS उन प्रोजेक्ट प्रकारों में से एक नहीं है जो Material Maker सूचीबद्ध करता है।"
+  },
+  "cmp:substance-3d-designer:row:ready-made-blocks.note": {
+   "h": "54d175ba12c2",
+   "t": "MaterialCraft के पास बड़ी लाइब्रेरी है। उसके 180 पैटर्न, नॉइज़ और तैयार सामग्रियों में से 163 Mac पर उसके कमांड-लाइन टूल से 1024 पिक्सेल पर काम किए। अन्य 17 ने नहीं किया। हमने Linux पर Material Maker में ईंट पैटर्न बदला।"
+  },
+  "cmp:substance-3d-designer:row:image-export.note": {
+   "h": "d4fa60aa6745",
+   "t": "Designer और MaterialCraft PNG, TGA, EXR और अधिक सहेजते हैं। Mac ऐप में, हमने ऊँचाई मानचित्र 16-bit PNG के रूप में एक्सपोर्ट किया। Material Maker के Blender एक्सपोर्ट ने हमें Linux पर PNG और EXR छवियाँ दीं।"
+  },
+  "cmp:substance-3d-designer:row:publish-sbsar.note": {
+   "h": "e2fc710da7f8",
+   "t": "MaterialCraft इसके बजाय अपनी MCMAT फ़ाइल सहेजता है। इसके निर्माता TextureCraft को वह ऐप बताते हैं जो उसे पढ़ता है। Material Maker का एक्सपोर्ट मेनू भी SBSAR सूचीबद्ध नहीं करता।"
+  },
+  "cmp:substance-3d-designer:row:frames-and-comments.note": {
+   "h": "c266711802c0",
+   "t": "बड़े प्रोजेक्ट के हिस्सों को लेबल करें। MaterialCraft की गाइड फ़्रेम और टिप्पणियों का वर्णन करती है। Material Maker का मैन्युअल टिप्पणी बॉक्स का वर्णन करता है जो आपके चुने ब्लॉकों को घेरता है।"
+  },
+  "cmp:substance-3d-designer:row:svg-artwork.note": {
+   "h": "0d006ef57de5",
+   "t": "Designer और MaterialCraft SVG का टेक्स्ट छोड़ देते हैं जब तक आप उसे पहले आकृतियों में न बदलें। Designer ग्रेडिएंट का भी समर्थन नहीं करता, और MaterialCraft जुड़ी तस्वीरें छोड़ देता है। Linux पर, Material Maker ने हमारी तस्वीर का त्रिकोण और ग्रेडिएंट रखा लेकिन उसका टेक्स्ट खो दिया।"
+  },
+  "cmp:substance-3d-designer:row:adjust-in-painter.note": {
+   "h": "8e231ab4fbe5",
+   "t": "Designer के स्लाइडर Substance 3D Painter में काम करते हैं। MaterialCraft के TextureCraft के डेस्कटॉप ऐप में काम करते हैं यदि दोनों ऐप इंस्टॉल हों, लेकिन TextureCraft का ब्राउज़र संस्करण उन्हें केवल दिखाता है। Material Maker में रंग नियंत्रण फिर जोड़ने के बाद, ईंटें पीले से नीली हो गईं। यह Linux पर एक बार क्रैश हुआ, फिर फिर से चलाने पर काम किया। हमने Material Maker से समायोज्य सामग्री किसी दूसरे ऐप में नहीं ले गए हैं।"
+  },
+  "cmp:substance-3d-designer:row:blur.note": {
+   "h": "ff022012d450",
+   "t": "छवि या मास्क को नरम करें। हमने इसे MaterialCraft के वेब संस्करण में इस्तेमाल किया।"
+  },
+  "cmp:substance-3d-designer:row:sharpen.note": {
+   "h": "8c884cc08c99",
+   "t": "बारीक विवरण उभारें।"
+  },
+  "cmp:substance-3d-designer:row:directional-blur.note": {
+   "h": "97786c43478e",
+   "t": "आपके चुने कोण के साथ विवरण नरम करें।"
+  },
+  "cmp:substance-3d-designer:row:outside-fonts.note": {
+   "h": "44614a976b99",
+   "t": "MaterialCraft प्रोजेक्ट के साथ सहेजा फ़ॉन्ट इस्तेमाल करता है। यदि फ़ॉन्ट गायब है, तो यह बिना चेतावनी दूसरा फ़ॉन्ट रख देता है। फ़ॉन्ट जोड़ने का कोई कमांड नहीं मिला। Material Maker TTF और OTF फ़ॉन्ट खोलता है।"
+  },
+  "cmp:substance-3d-designer:row:navigation-pins.note": {
+   "h": "f6a761d6560a",
+   "t": "चिह्नित स्थानों के बीच कूदें। Mac पर Material Maker ग्राफ़ में किसी स्थान को बुकमार्क करने का कोई तरीका नहीं मिला।"
+  },
+  "cmp:substance-3d-designer:row:channel-shuffle.note": {
+   "h": "3339ef545c66",
+   "t": "कई मास्कों को एक छवि में पैक करें।"
+  },
+  "cmp:substance-3d-designer:row:fx-maps.note": {
+   "h": "5313970beeef",
+   "t": "नियम से आकृतियाँ बिखेरें और दोहराएँ। हमने MaterialCraft के कमांड-लाइन टूल के साथ दो FX-Maps इस्तेमाल किए। Material Maker प्रत्येक कॉपी के स्थान, आकार और कोण को बदलने के लिए छवि इस्तेमाल कर सकता है, लेकिन हम पुष्टि नहीं कर सके कि प्रत्येक कॉपी के लिए अलग नियम चलते हैं।"
+  },
+  "cmp:substance-3d-designer:row:pixel-functions.note": {
+   "h": "7b791a4c96d1",
+   "t": "प्रत्येक पिक्सेल का हिसाब स्वयं लगाएँ।"
+  },
+  "cmp:substance-3d-designer:row:value-functions.note": {
+   "h": "76022eae9f61",
+   "t": "एक मान का हिसाब लगाएँ और उसे कहीं भी इस्तेमाल करें। Material Maker के ज़्यादातर दशमलव-संख्या फ़ील्ड सूत्र स्वीकार करते हैं। हम पुष्टि नहीं कर सके कि पूरे प्रोजेक्ट में हिसाब किया परिणाम साझा करने का कोई तरीका है।"
+  },
+  "cmp:substance-3d-designer:fb[0].miss": {
+   "h": "3797274f2eb0",
+   "t": "एक कलाकार कहता है कि जटिल सामग्री बनाने में बहुत मेहनत लगती है।"
+  },
+  "cmp:substance-3d-designer:fb[0].q[0].text": {
+   "h": "9ac24506dd10",
+   "t": "सच कहूँ तो SD में जटिल सामग्री बनाने में बहुत ज़्यादा मेहनत लगती है।"
+  },
+  "cmp:substance-3d-designer:fb[0].q[0].source": {
+   "h": "d558ec2c8ab0",
+   "t": "Blender Artists, 2017"
+  },
+  "cmp:substance-3d-designer:fb[1].miss": {
+   "h": "383304c40a91",
+   "t": "एक व्यक्ति ने बताया कि कुछ लाइब्रेरी नॉइज़ उच्च पैमानों पर विफल होते हैं।"
+  },
+  "cmp:substance-3d-designer:fb[1].q[0].text": {
+   "h": "b2b0894225b4",
+   "t": "कुछ लाइब्रेरी नॉइज़ उच्च पैमानों पर विफल होते हैं"
+  },
+  "cmp:substance-3d-designer:fb[1].q[0].source": {
+   "h": "8bdfbd742036",
+   "t": "GitHub, 2026"
+  },
+  "cmp:substance-3d-designer:qa[0][0]": {
+   "h": "b15c561718ba",
+   "t": "क्या कोई और मेरी बनाई सामग्री समायोजित कर सकता है?"
+  },
+  "cmp:substance-3d-designer:qa[0][1]": {
+   "h": "9db6fb5307d2",
+   "t": "**यदि आपकी टीम SBSAR फ़ाइलों के साथ काम करती है, तो Designer पर बने रहें।** यह केवल आपके चुने नियंत्रणों वाली फ़ाइल प्रकाशित करता है। Material Maker तैयार छवियाँ एक्सपोर्ट करता है। इसके एक सामग्री प्रकार Godot, Unity और Unreal के लिए लाइव शेडर भी एक्सपोर्ट करता है, लेकिन Godot और Unity संस्करणों में आपके अपने स्लाइडर निश्चित मान बन जाते हैं। MaterialCraft का अपना फ़ॉर्मैट है, और इसके निर्माता कहते हैं कि इससे दोनों ऐप इंस्टॉल होने पर TextureCraft के डेस्कटॉप ऐप में स्लाइडर काम करते रहते हैं।"
+  },
+  "cmp:substance-3d-designer:qa[0][2]": {
+   "h": "2606bd6df946",
+   "t": "Material Maker के लाइव शेडर"
+  },
+  "cmp:substance-3d-designer:qa[1][0]": {
+   "h": "b491d65bbbf1",
+   "t": "कौन सा मुफ़्त ऐप Designer के सबसे क़रीब है?"
+  },
+  "cmp:substance-3d-designer:qa[1][1]": {
+   "h": "8771aa7fcbb4",
+   "t": "MaterialCraft सबसे क़रीब दिखता है और SBS आयात सूचीबद्ध करता है। Material Maker उसी विचार पर काम करता है और ज़्यादा समय से है।"
+  },
+  "cmp:substance-3d-designer:qa[1][2]": {
+   "h": "180621b9b135",
+   "t": "GitHub पर MaterialCraft"
+  },
+  "cmp:substance-3d-designer:qa[2][0]": {
+   "h": "ccc3d45507f0",
+   "t": "क्या मैं मुफ़्त ऐप में SBSAR संपादित कर सकता हूँ?"
+  },
+  "cmp:substance-3d-designer:qa[2][1]": {
+   "h": "dca08ee3758c",
+   "t": "SBSAR में केवल वे नियंत्रण होते हैं जो उसके लेखक ने चुने। पैटर्न स्वयं बदलने के लिए, मूल SBS प्रोजेक्ट माँगें।"
+  },
+  "cmp:substance-3d-designer:qa[2][2]": {
+   "h": "681317bd2c7b",
+   "t": "SBSAR फ़ाइलों पर Adobe"
+  },
+  "cmp:substance-3d-designer:qa[3][0]": {
+   "h": "d63c584e517c",
+   "t": "क्या मैं इन सामग्रियों को Blender में इस्तेमाल कर सकता हूँ?"
+  },
+  "cmp:substance-3d-designer:qa[3][1]": {
+   "h": "7f9e8c86fbc4",
+   "t": "हाँ। छवियाँ एक्सपोर्ट करें और उन्हें Blender के शेडर संपादक में जोड़ें।"
+  },
+  "cmp:substance-3d-designer:qa[3][2]": {
+   "h": "ec8ac4da4ba2",
+   "t": "Material Maker की एक्सपोर्ट गाइड"
+  },
+  "cmp:substance-3d-designer:qa[4][0]": {
+   "h": "87ff10765116",
+   "t": "क्या मुझे Designer के साथ Painter भी चाहिए?"
+  },
+  "cmp:substance-3d-designer:qa[4][1]": {
+   "h": "064d1a836ee2",
+   "t": "केवल यदि आप मॉडलों पर हाथ से पेंट करना चाहते हैं। Adobe का $59.99 Substance 3D Collection दोनों शामिल करता है, और Steam पर $24.99 Indie योजना भी।"
+  },
+  "cmp:substance-3d-designer:qa[4][2]": {
+   "h": "114020d3688e",
+   "t": "Substance 3D Painter विकल्प"
+  },
+  "cmp:substance-3d-designer:qa[5][0]": {
+   "h": "4afe2be954db",
+   "t": "मेरा MaterialCraft प्रोजेक्ट दूसरे कंप्यूटर पर अपनी छवियाँ क्यों खो बैठा?"
+  },
+  "cmp:substance-3d-designer:qa[5][1]": {
+   "h": "0fd535463bf8",
+   "t": "SBS प्रोजेक्ट अपनी छवियाँ उसके पास अलग “resources” फ़ोल्डर में रखता है। SBS फ़ाइल और वह फ़ोल्डर एक साथ भेजें, या इसके बजाय MCRAFT प्रोजेक्ट सहेजें, जो सब कुछ एक फ़ाइल में पैक करता है।"
+  },
+  "cmp:substance-3d-designer:qa[5][2]": {
+   "h": "180621b9b135",
+   "t": "GitHub पर MaterialCraft"
+  },
+  "gr:alternatives/substance-3d-designer:Material Maker:Performance.s": {
+   "h": "57903760df10",
+   "t": "हमने इन ऐप्स का समय एक ही सामग्री पर नहीं नापा है।"
+  },
+  "gr:alternatives/substance-3d-designer:Material Maker:Performance.st": {
+   "h": "51e3a01219f2",
+   "t": "परीक्षण नहीं किया गया"
+  },
+  "gr:alternatives/substance-3d-designer:MaterialCraft:Development.s": {
+   "h": "6c968f0b846d",
+   "t": "MaterialCraft पहली बार नवंबर 2026 में आया, इसलिए जाँचने के लिए रिलीज़ों का कोई पूरा महीना अभी नहीं है।"
+  },
+  "gr:alternatives/substance-3d-designer:MaterialCraft:Development.st": {
+   "h": "18fdd549b2ed",
+   "t": "नया"
+  },
+  "gr:alternatives/substance-3d-designer:MaterialCraft:Performance.s": {
+   "h": "9f74506b1408",
+   "t": "हमने इन ऐप्स का समय नहीं नापा है, क्योंकि निष्पक्ष परीक्षण के लिए हमारे पास Substance की दूसरी साइन-इन कॉपी नहीं है।"
+  },
+  "gr:alternatives/substance-3d-designer:MaterialCraft:Performance.st": {
+   "h": "51e3a01219f2",
+   "t": "परीक्षण नहीं किया गया"
+  },
+  "gr:alternatives/substance-3d-designer:MaterialCraft:User feedback.s": {
+   "h": "88ad48be2b07",
+   "t": "हमने MaterialCraft के लिए उपयोगकर्ता प्रतिक्रिया को ग्रेड देने के लिए ज़रूरी 40 प्रत्यक्ष राय सत्यापित नहीं की हैं।"
+  },
+  "gr:alternatives/substance-3d-designer:MaterialCraft:User feedback.st": {
+   "h": "a1854e1350e4",
+   "t": "बहुत कम रिपोर्टें"
+  },
+  "gr:alternatives/substance-3d-designer:Substance 3D Designer:Performance.s": {
+   "h": "9f74506b1408",
+   "t": "हमने इन ऐप्स का समय नहीं नापा है, क्योंकि निष्पक्ष परीक्षण के लिए हमारे पास Substance की दूसरी साइन-इन कॉपी नहीं है।"
+  },
+  "gr:alternatives/substance-3d-designer:Substance 3D Designer:Performance.st": {
+   "h": "51e3a01219f2",
+   "t": "परीक्षण नहीं किया गया"
+  }
+ }
+}

@@ -1,0 +1,576 @@
+{
+  "units": {
+    "alt:outlook:lead": {
+      "h": "9d9d2b9ec529",
+      "t": "Thunderbird는 계정 여럿을 한 번에 다루는 무료 메일 및 캘린더 앱입니다. MailCraft는 고전 Outlook의 폴더, 읽기 창, 리본을 되살립니다. **Thunderbird나 MailCraft가 업무 메일과 오래된 Outlook 보관함을 다룰 수 있을까요?**"
+    },
+    "alt:outlook:overview": {
+      "h": "fee425006ff0",
+      "t": "Thunderbird와 MailCraft 모두 월 요금 없이 메일과 캘린더를 함께 두지만 반대 끝에서 시작합니다. Thunderbird는 Gmail, Outlook.com, Microsoft 365 업무 계정 메일을 한 목록에 보여 줄 수 있고 Google 캘린더도 보여 줄 수 있습니다. MailCraft는 고전 Outlook 레이아웃을 다시 만들며 만든 쪽은 데스크톱 앱이 오래된 .pst 보관함을 가져온다고 말합니다."
+    },
+    "alt:outlook:orig.intro": {
+      "h": "5aa73f64427a",
+      "t": "Outlook은 연락처와 할 일을 같은 곳에 둔 Microsoft의 메일 및 캘린더 앱입니다."
+    },
+    "alt:outlook:orig.slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "Focused와 Other가 선택된 Microsoft Outlook 메시지 목록 설정"
+    },
+    "alt:outlook:orig.rev.intro": {
+      "h": "6feaccfa6343",
+      "t": "**하루가 회의 초대 중심으로 돌아간다면 Outlook을 이기기 어렵지만, 검색과 동기화에 불만이 모입니다.**"
+    },
+    "alt:outlook:orig.rev.good[0]": {
+      "h": "3f45788e8955",
+      "t": "**메일과 캘린더가 함께 삽니다.** 초대가 도착하면 그날 다른 일정을 보고 답변합니다. 한 사람은 그 이유만으로 휴대폰을 옮겼고 돌아가고 싶지 않다고 합니다."
+    },
+    "alt:outlook:orig.rev.good[1]": {
+      "h": "d8805bbcd987",
+      "t": "**중요 메일을 나머지와 분리할 수 있습니다.** 집중 받은편지함은 메시지를 Focused와 Other 둘로 그룹화합니다."
+    },
+    "alt:outlook:orig.rev.good[2]": {
+      "h": "16263b905c63",
+      "t": "**클릭 한 번으로 여러 일을 할 수 있습니다.** Outlook의 빠른 단계는 반복하는 행동을 그룹화하게 합니다."
+    },
+    "alt:outlook:orig.rev.bad[0]": {
+      "h": "6b94400b4db1",
+      "t": "**중요 메일이 보이지 않을 수 있습니다.** 집중 받은편지함을 쓰고 메시지를 못 찾으면 도착하지 않았다고 짐작하기 전에 Other를 보세요."
+    },
+    "alt:outlook:orig.rev.bad[1]": {
+      "h": "fad4c4327081",
+      "t": "**오래된 이메일을 찾기가 고역일 수 있습니다.** 사람들은 검색이 있다고 아는 메시지를 놓친다고 말합니다."
+    },
+    "alt:outlook:orig.rev.bad[2]": {
+      "h": "628f8eb937b4",
+      "t": "**메일 도착이 멈출 수 있습니다.** 일부 리뷰어는 로그인이나 동기화 문제를 설명합니다. 메시지가 없는 것 같으면 Outlook을 다시 설치하기 전에 웹 받은편지함을 확인하세요."
+    },
+    "alt:outlook:orig.rev.q[0].text": {
+      "h": "54579989defb",
+      "t": "메일과 캘린더 앱이 분리된 것을 싫어해서 휴대폰에서는 Apple Mail+Calendar에서 Outlook iOS 앱으로 옮겼습니다. 몇 년째 쓰고 있고 돌아갈 상상은 못 합니다."
+    },
+    "alt:outlook:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:outlook:orig.rev.qa[0].q": {
+      "h": "8eb3b91ff7f8",
+      "t": "Outlook을 떠나면 무엇을 포기하나요?"
+    },
+    "alt:outlook:orig.rev.qa[0].a": {
+      "h": "36ee908fa74d",
+      "t": "**주로 클릭을 아끼는 단축키입니다.** MailCraft에는 빠른 단계가 없어 클릭 한 번으로 하던 일이 여럿이 되고, Thunderbird에서도 클릭 한 번 동등한 것을 찾지 못했습니다. MailCraft에는 자동 집중 받은편지함이 없고 Thunderbird는 직접 설정한 필터에 의존합니다. 전환하기 전에 며칠 손으로 그 일들을 시험해 보세요."
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "33c0973e5020",
+      "t": "MailCraft 빠진 기능 목록"
+    },
+    "alt:outlook:orig.rev.qa[1].q": {
+      "h": "220ada3e8f8a",
+      "t": "다른 것을 시험하는 동안 Outlook을 유지할 수 있나요?"
+    },
+    "alt:outlook:orig.rev.qa[1].a": {
+      "h": "0a6952d14d8b",
+      "t": "**네, 그게 전환하는 가장 안전한 방법입니다.** Microsoft 365와 Gmail처럼 서버에 둔 메일은 Outlook과 MailCraft 데스크톱 앱에 동시에 나타납니다. 결정하기 전에 한동안 둘 다 실행하세요."
+    },
+    "alt:outlook:orig.rev.qa[1].sources[0]": {
+      "h": "d6d8def42958",
+      "t": "MailCraft 문서"
+    },
+    "alt:outlook:app:thunderbird.intro": {
+      "h": "fa5071c146c4",
+      "t": "Thunderbird는 Windows, Mac, Linux용 무료 오픈 소스 메일 및 캘린더 앱입니다. 캘린더는 Google Calendar와 다른 서비스 캘린더를 보여 줄 수 있습니다."
+    },
+    "alt:outlook:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "t": "왼쪽에 폴더, 가운데에 주문 목록, 오른쪽에 열린 주문 하나가 보이는 Thunderbird 화면"
+    },
+    "alt:outlook:app:thunderbird.slides[0].caption": {
+      "h": "d2df74dd51b4",
+      "t": "스튜디오와 그 메일은 가상의 자료입니다."
+    },
+    "alt:outlook:app:thunderbird.slides[1].alt": {
+      "h": "b7021eff9ee4",
+      "t": "세 색으로 세 캘린더 일정이 있는 Thunderbird 캘린더의 주간 일정"
+    },
+    "alt:outlook:app:thunderbird.slides[1].caption": {
+      "h": "74be8d4236d2",
+      "t": "일정은 가상의 자료입니다."
+    },
+    "alt:outlook:app:thunderbird.slides[2].alt": {
+      "h": "6a76a8f6b778",
+      "t": "주문 관련 메시지를 폴더로 이동하고 태그를 지정하도록 설정된 Thunderbird 필터 규칙 창"
+    },
+    "alt:outlook:app:thunderbird.rev.intro": {
+      "h": "fc801845b100",
+      "t": "**Thunderbird는 계정 여럿과 Google 캘린더를 다루는 사람에게 맞지만, 메일을 대신 정리해 주지는 않습니다.**"
+    },
+    "alt:outlook:app:thunderbird.rev.good[0]": {
+      "h": "4591fcb5ae5c",
+      "t": "**목록 하나가 계정 여럿을 담을 수 있습니다.** 통합 폴더는 Gmail과 업무 메일 포함 모든 받은편지함을 한 목록에 보여 줄 수 있습니다."
+    },
+    "alt:outlook:app:thunderbird.rev.good[1]": {
+      "h": "b478e7750088",
+      "t": "**캘린더 초대는 이메일로 동작합니다.** Thunderbird는 일정 만들 때 게스트에게 이메일할 수 있고 사람들이 보낸 초대를 동기화된 캘린더에 저장할 수 있습니다."
+    },
+    "alt:outlook:app:thunderbird.rev.good[2]": {
+      "h": "6da2edd35cba",
+      "t": "**비용이 없고 새 계정이 필요하지 않습니다.** 앱은 무료입니다. 이미 가진 메일과 캘린더 계정만 필요합니다."
+    },
+    "alt:outlook:app:thunderbird.rev.bad[0]": {
+      "h": "341e0477e79d",
+      "t": "**오래된 .pst 파일만으로는 부족합니다.** Thunderbird는 같은 Windows 컴퓨터에서 Outlook 자체를 통해서만 Outlook 메일을 가져옵니다. 사본을 확인하기 전까지 원본 파일을 보관하세요."
+    },
+    "alt:outlook:app:thunderbird.rev.bad[1]": {
+      "h": "962853f86be7",
+      "t": "**메일 정리는 당신 차례입니다.** Thunderbird에는 직접 설정한 필터가 있습니다. Outlook 같은 자동 집중 받은편지함은 찾지 못했고 메시지 스누즈도 찾지 못했습니다."
+    },
+    "alt:outlook:app:thunderbird.rev.bad[2]": {
+      "h": "88730fbb1d46",
+      "t": "**휴대폰은 여전히 도움이 필요합니다.** Thunderbird에는 Android 앱이 있지만 iPhone 앱은 아직 만들어지는 중입니다. 휴대폰 캘린더 알림도 다른 앱에 설정해 두세요."
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].q": {
+      "h": "0fef4cea4ca8",
+      "t": "Thunderbird는 캘린더를 얼마나 잘 다루나요?"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].a": {
+      "h": "139bec9675e9",
+      "t": "**Google Calendar를 쓴다면 잘 맞습니다.** Thunderbird는 자체 캘린더에서 Google 일정을 보고 바꿀 수 있고 일정은 Google Calendar에 남습니다. 초대에서는 일정 만들 때 게스트에게 이메일할 수 있습니다."
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "8895db7ff26f",
+      "t": "Google 캘린더용 Thunderbird 코드"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].q": {
+      "h": "003db7a26a85",
+      "t": "Thunderbird가 업무 계정과 동작할까요?"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].a": {
+      "h": "ac55992dcec8",
+      "t": "**고용주가 다른 메일 앱을 허용한다면 네.** Thunderbird는 Microsoft 365 업무 계정을 설정해 Gmail과 Outlook.com 옆 한 목록에 보여 줄 수 있습니다. 메일 받기는 보내기가 동작함을 증명하지 않으니 의존하기 전에 시험 메시지를 보내세요."
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "4c12479b4fe9",
+      "t": "Microsoft 365용 Thunderbird 계정 설정"
+    },
+    "alt:outlook:app:mailcraft.intro": {
+      "h": "ea070b7d15be",
+      "t": "MailCraft는 Windows, Mac, Linux용 무료 오픈 소스 메일 및 캘린더 앱입니다. Apps & Mods에서 고전 Outlook 레이아웃을 둘러볼 수 있습니다. 자신의 사서함을 연결하려면 MailCraft에서 데스크톱 앱을 다운로드하세요."
+    },
+    "alt:outlook:app:mailcraft.slides[0].alt": {
+      "h": "8fab026ebd3d",
+      "t": "위쪽 리본, 왼쪽 폴더, 오른쪽 열린 메시지가 있는 MailCraft 표본 받은편지함"
+    },
+    "alt:outlook:app:mailcraft.slides[0].caption": {
+      "h": "ba562788d57b",
+      "t": "이는 MailCraft 표본 받은편지함입니다."
+    },
+    "alt:outlook:app:mailcraft.slides[1].alt": {
+      "h": "13aea84086d6",
+      "t": "오래된 Outlook 파일 내용이 어디로 갈지 선택지가 있는 MailCraft 가져오기 창"
+    },
+    "alt:outlook:app:mailcraft.slides[1].caption": {
+      "h": "412979088103",
+      "t": "MailCraft 만든 쪽이 표본 .pst 파일 가져오기 옵션을 보여 줍니다. 자신의 파일을 가져오려면 데스크톱 앱을 쓰세요."
+    },
+    "alt:outlook:app:mailcraft.slides[2].alt": {
+      "h": "574a3d03d394",
+      "t": "MailCraft 캘린더의 가상의 회의 일주일"
+    },
+    "alt:outlook:app:mailcraft.slides[2].caption": {
+      "h": "834fb06c2f06",
+      "t": "이는 MailCraft 표본 캘린더입니다."
+    },
+    "alt:outlook:app:mailcraft.rev.intro": {
+      "h": "a3dabaa9a1cf",
+      "t": "**MailCraft는 고전 Outlook을 그리워하는 사람을 위한 것이고, 진짜 시험은 직장 로그인 허용 여부입니다.**"
+    },
+    "alt:outlook:app:mailcraft.rev.good[0]": {
+      "h": "bd0ccdf84c57",
+      "t": "**데스크톱 앱이 오래된 Outlook 보관함을 열 수 있습니다.** MailCraft는 .pst 파일에서 메일, 연락처, 캘린더 항목, 할 일을 가져온다고 말합니다."
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "ee0951ad045a",
+      "t": "**데스크톱 앱에서 회의를 계획할 수 있습니다.** Microsoft 365 업무 계정으로 MailCraft는 초대 보내고 답변하고 동료가 언제 비는지 보고 Teams 링크를 더할 수 있다고 말합니다."
+    },
+    "alt:outlook:app:mailcraft.rev.good[2]": {
+      "h": "6f341c10bade",
+      "t": "**새 Outlook에서 탈출구입니다.** 고전 레이아웃을 유지하고 비용이 없으며 Windows, Mac, Linux에서 실행됩니다."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[0]": {
+      "h": "d99ad76daa3e",
+      "t": "**회사가 들이지 않을 수 있습니다.** 사람 한 사람의 업무 계정은 고용주가 외부 앱을 허용하지 않아 거부했습니다. 먼저 IT 팀에 물으세요."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[1]": {
+      "h": "86f168547baa",
+      "t": "**받기뿐만 아니라 보내기도 되는지 확인하세요.** MailCraft 만든 쪽은 일부 Outlook.com 계정에서는 나가는 메일이 받은편지함에 묶일 수 있다고 경고합니다. 전환하기 전에 데스크톱 앱에서 자신에게 시험 메시지를 보내세요."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[2]": {
+      "h": "5c948ee38f15",
+      "t": "**일상 도구 일부가 없습니다.** 스누즈 버튼, 빠른 단계, 집중 받은편지함이 없고 메일을 .pst로 다시 저장할 수 없습니다."
+    },
+    "alt:outlook:app:mailcraft.rev.q[0].text": {
+      "h": "330ad7bd855a",
+      "t": "오늘 아침 Outlook은 “Trying to connect”에 묶여 있었지만 MailCraft는 연결되어 문제없이 동작했습니다."
+    },
+    "alt:outlook:app:mailcraft.rev.q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:outlook:app:mailcraft.rev.q[1].text": {
+      "h": "89e4395288e0",
+      "t": "제 조직 Microsoft 365 테넌트는 맞춤(타사) 앱을 허용하지 않아 업무 계정으로 MailCraft에 로그인할 수 없습니다."
+    },
+    "alt:outlook:app:mailcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:outlook:app:mailcraft.rev.q[2].text": {
+      "h": "240a868c25a5",
+      "t": "여러 다른 이메일 계정 사용자로서 한동안 쓰고 있는데 성능과 깔끔한 UI, 전체 접근 방식에 정말 감탄했습니다."
+    },
+    "alt:outlook:app:mailcraft.rev.q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:outlook:app:mailcraft.rev.q[3].text": {
+      "h": "5664ff7ef715",
+      "t": "제 pop3 계정 전부를 mailcraft에 설정하고 싶었지만 불가능한 것 같습니다. (pop3만 있습니다)"
+    },
+    "alt:outlook:app:mailcraft.rev.q[3].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].q": {
+      "h": "cc6fd15eb4b5",
+      "t": "MailCraft가 오래된 Outlook 보관함에 좋은 집인가요?"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].a": {
+      "h": "5a1e21ef2b91",
+      "t": "**가능하지만 일방통행 이동으로 보세요.** MailCraft 만든 쪽은 데스크톱 앱이 .pst 파일을 가져온다고 말하지만 저희는 시험하지 않았습니다. 가져오기는 별도 사본이라 Outlook에서 나중 변경은 넘어오지 않고 MailCraft는 메일을 .pst로 다시 저장할 수 없습니다. 원본 파일을 보관하세요."
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
+      "h": "d6d8def42958",
+      "t": "MailCraft 문서"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].q": {
+      "h": "4f621a806852",
+      "t": "MailCraft는 책상을 떠나서 얼마나 잘 동작하나요?"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].a": {
+      "h": "97cf6e1d5de6",
+      "t": "**Outlook만큼은 아닙니다.** Microsoft 계정만 받는 Android 앱이 있고 iPhone용은 없으며 거기서는 내장 Mail 앱을 씁니다. 컴퓨터에서는 MailCraft가 실행 중일 때만 회의 알림이 나타나지만 설정으로 창을 닫을 때 백그라운드에서 계속 실행되게 할 수 있습니다. 회의를 놓치면 안 된다면 휴대폰 캘린더 알림을 켜 두세요."
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].sources[0]": {
+      "h": "176d1e0b20f8",
+      "t": "Google Play의 MailCraft"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].sources[1]": {
+      "h": "d6d8def42958",
+      "t": "MailCraft 문서"
+    },
+    "alt:outlook:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "Thunderbird 방문하기"
+    },
+    "alt:outlook:compat.heading": {
+      "h": "4ab6841756c0",
+      "t": "Outlook 메일과 보관함을 옮길 수 있나요?"
+    },
+    "alt:outlook:compat.body": {
+      "h": "f97f33c357be",
+      "t": "**서버 메일은 스스로 옮겨집니다.** Microsoft 365나 Gmail 계정을 연결하면 그 메일이 스스로 내려오니 .pst 파일은 컴퓨터에 저장한 메일에만 중요합니다."
+    },
+    "alt:outlook:compat.evidence": {
+      "h": "d6d8def42958",
+      "t": "MailCraft 문서"
+    },
+    "alt:outlook:compat.table.takeaway": {
+      "h": "a608a7a8a57b",
+      "t": "사본을 확인하기 전까지 원본 .pst를 보관하고 업무 계정에 의존하기 전에 보내기를 시험하세요."
+    },
+    "alt:outlook:compat.table.caption": {
+      "h": "3d56ce53e34a",
+      "t": "MailCraft 데스크톱 .pst 가져오기는 시험하지 않았습니다. Agent-Native 버전은 표본 받은편지함을 엽니다. 자신의 .pst를 가져오려면 데스크톱 앱이 필요합니다."
+    },
+    "alt:outlook:compat.table.col[0]": {
+      "h": "8afea86dc948",
+      "t": "오래된 .pst 보관함"
+    },
+    "alt:outlook:compat.table.col[1]": {
+      "h": "aeaab58fd2a7",
+      "t": "서버 메일 (Microsoft 365 / Gmail)"
+    },
+    "alt:outlook:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "기대할 내용"
+    },
+    "alt:outlook:compat.table.row[0].c[0]": {
+      "h": "5a94064aabc7",
+      "t": "같은 Windows PC에서 Outlook을 통해서만"
+    },
+    "alt:outlook:compat.table.row[0].c[1]": {
+      "h": "9d09144691ef",
+      "t": "한 목록에 계정 여럿"
+    },
+    "alt:outlook:compat.table.row[0].c[2]": {
+      "h": "82c10e9aef56",
+      "t": "고용주가 여전히 다른 메일 앱을 허용해야 할 수 있고, 업무 계정은 받기뿐 아니라 보낼 수 있어야 합니다."
+    },
+    "alt:outlook:compat.table.row[1].c[0]": {
+      "h": "2a97b62fa263",
+      "t": "저희가 시험하지 않음. 만든 쪽은 데스크톱 앱이 가져온다고 말함"
+    },
+    "alt:outlook:compat.table.row[1].c[1]": {
+      "h": "bfcc14cf4248",
+      "t": "데스크톱 앱이 같은 서버 메일을 보여 줄 수 있음 (문서)"
+    },
+    "alt:outlook:compat.table.row[1].c[2]": {
+      "h": "216ec6e05ae4",
+      "t": "가져온 .pst는 별도 사본이라 나중 변경이 넘어오지 않습니다. 빠른 단계에는 동등한 것이 없습니다."
+    },
+    "alt:outlook:cred[0].text": {
+      "h": "efcc2c0ea579",
+      "t": "Thunderbird 그림: 스튜디오와 그 메일은 가상의 자료이고 일정도 가상의 자료입니다."
+    },
+    "alt:outlook:cred[1].text": {
+      "h": "97bd2c8e9909",
+      "t": "MailCraft 그림: MailCraft 표본 받은편지함과 표본 캘린더. MailCraft 만든 쪽이 표본 .pst 파일 가져오기 옵션을 보여 줍니다. 자신의 파일을 가져오려면 데스크톱 앱을 쓰세요."
+    },
+    "orig:outlook:plans": {
+      "h": "82727664e8c6",
+      "t": "Mac용 Outlook은 개인 용도로 무료입니다. Microsoft는 요금으로 광고 없는 이메일을 제공합니다. Microsoft 365 Personal은 Word와 Excel을 포함하며 미국에서 월 $9.99 또는 연 $99.99입니다. 가격은 2026년 12월에 확인했습니다."
+    },
+    "orig:outlook:guideLink": {
+      "h": "e4093939fba2",
+      "t": "무료 Outlook 대안 보기"
+    },
+    "orig:outlook:slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "Focused와 Other가 선택된 Microsoft Outlook 메시지 목록 설정"
+    },
+    "orig:outlook:ch[0].fit": {
+      "h": "943d52a602bf",
+      "t": "자체 휴대폰 앱과 함께 메일과 캘린더에 어울립니다"
+    },
+    "orig:outlook:ch[1].fit": {
+      "h": "1c1c61bbc167",
+      "t": "작은 회사 메일을 Microsoft에서 옮기는 데 어울립니다"
+    },
+    "cmp:outlook:takeaway": {
+      "h": "077ad18fd1cf",
+      "t": "**계정 여럿용 무료 메일 및 캘린더 앱을 원한다면 Thunderbird부터 시험하세요. 고전 Outlook이 그리워하거나 오래된 .pst 파일을 열어야 한다면 MailCraft 데스크톱 앱을 시험하고 그 기간 동안 Outlook을 유지하세요.** 고용주가 다른 메일 앱을 승인하지 않는다면 Outlook에 남으세요."
+    },
+    "cmp:outlook:method": {
+      "h": "f048d2479d6d",
+      "t": "Microsoft 도움말 페이지와 MailCraft 문서, 릴리스 노트, 알려진 빈틈 목록을 비교했습니다. Outlook 기능을 충분히 확인해 공정한 등급을 줄 수 없어 Outlook의 Features 등급을 제거했습니다. Agent-Native 버전 0.17.1에서는 .pst 가져오기 명령을 골랐습니다. MailCraft는 브라우저가 파일을 가져올 수 없다고 말했습니다. 파일을 선택하거나 계정을 연결하지는 않았습니다. 로그온, 메일 보내기, 회의 주선에 대해서는 문서와 사용자 보고서에 의존했습니다. Thunderbird 답변은 현재 안정 릴리스에서 만든 쪽 코드를 따릅니다. 그림은 가상 메일과 일정으로 Linux에서 Thunderbird 153.9 장기 릴리스를 열어 찍었습니다. 계정을 연결하거나 기능을 시험하지는 않았습니다. Outlook에서 확인할 수 없어 메일 검색과 파일 첨부는 기능 표에서 제외했습니다."
+    },
+    "cmp:outlook:row:all-inboxes.note": {
+      "h": "4d8516cdd836",
+      "t": "Windows용 새 Outlook은 2026년 말에 이를 얻었습니다. MailCraft에서는 모든 받은편지함이라고 부릅니다. Thunderbird 통합 폴더 모드는 계정을 한 목록에 모읍니다."
+    },
+    "cmp:outlook:row:focused.note": {
+      "h": "52a3e5d19a26",
+      "t": "Outlook은 집중 받은편지함이라고 부릅니다. 어떤 계정에 있는지는 확인할 수 없었습니다. MailCraft는 프로모션 같은 Gmail 자체 그룹을 보여 줄 수 있지만 Gmail 계정에 한합니다. Thunderbird에서는 이런 자동 정렬을 찾지 못했습니다. 직접 설정한 필터로 메일을 정렬할 수 있습니다."
+    },
+    "cmp:outlook:row:invites.note": {
+      "h": "e888fc8a126b",
+      "t": "MailCraft는 Microsoft 365 업무 계정으로 초대를 보내고 답장을 추적합니다. Exchange 서버는 미리보기이고 Outlook.com 계정 초대는 도착하지 않을 수 있으며 컴퓨터에 둔 캘린더에서는 이메일하지 않습니다. Thunderbird는 일정 만들 때 게스트에게 이메일하고 사람들이 보낸 초대를 저장합니다."
+    },
+    "cmp:outlook:row:rules.note": {
+      "h": "9d4296505ed4",
+      "t": "MailCraft에서는 Microsoft 계정 규칙이 실행할 수 있을 때 Microsoft 서버에 남습니다. 다른 것은 자신의 컴퓨터에서 실행되니 앱을 열어 두세요. Thunderbird 메시지 필터는 새 메일이 도착할 때 실행할 수 있습니다."
+    },
+    "cmp:outlook:row:snooze.note": {
+      "h": "21175864d721",
+      "t": "MailCraft에는 아직 스누즈 버튼이 없지만 메시지에 리마인더를 설정할 수 있습니다. Thunderbird에서는 메시지 스누즈를 찾지 못했습니다. 보관하거나 읽지 않은 상태로 둘 수 있습니다."
+    },
+    "cmp:outlook:row:send-later.note": {
+      "h": "8615cff5d07a",
+      "t": "MailCraft는 메시지를 보낼 시간이 될 때까지 컴퓨터에 둡니다. 그때 앱이 닫혀 있으면 메시지는 다음으로 MailCraft를 열 때 늦게 나갑니다. Thunderbird의 나중에 보내기는 지금 보내지 않고 나중에 보내도록 메시지를 저장합니다. 내장 앱에서는 시간을 고르는 옵션을 찾지 못했습니다."
+    },
+    "cmp:outlook:row:other-mail.note": {
+      "h": "cdab5eab1b26",
+      "t": "MailCraft는 Gmail, Yahoo 및 메일 앱 흔한 표준인 IMAP을 쓴 다른 메일과 연동됩니다. 거기서 쓴 초안은 그 컴퓨터에 남으니 휴대폰에서 찾지 못합니다. Thunderbird도 Gmail과 IMAP을 쓴 다른 메일과 연동됩니다."
+    },
+    "cmp:outlook:row:google-calendar.note": {
+      "h": "7d7bec66159e",
+      "t": "MailCraft는 웹 링크에서 하나만 보여 줄 수 있어 거기서 바꿀 수는 없습니다. Thunderbird는 애드온 없이 Google 일정을 보고 바꿀 수 있습니다. 일정은 Google Calendar에 남습니다."
+    },
+    "cmp:outlook:row:shared.note": {
+      "h": "059ea482c80a",
+      "t": "MailCraft에서는 이를 위해 업무나 학교 계정이 필요합니다. Microsoft 365와 연동되지만 아직 Exchange 서버와는 연동되지 않습니다. Thunderbird는 메일 서버가 접근을 주는 공유 폴더를 보여 줄 수 있습니다. 공유 사서함이 포함되는지는 서버에 따라 다릅니다."
+    },
+    "cmp:outlook:row:rooms.note": {
+      "h": "d8dcd3e5b523",
+      "t": "MailCraft는 사람들이 언제 비는지 보여 줄 수 있지만 회의실은 보여 주지 못합니다. Thunderbird에서는 회의실을 게스트로 더할 수 있지만 둘러보고 예약할 회의실 목록은 없습니다."
+    },
+    "cmp:outlook:row:encrypted.note": {
+      "h": "ef25ab4a771e",
+      "t": "MailCraft 데스크톱 앱은 메일에 서명하고 암호화할 수 있지만 아직 암호화 메시지에 첨부된 파일을 열거나 저장할 수는 없습니다. Thunderbird는 메일에 서명하고 암호화할 수 있습니다. 먼저 자신의 키나 인증서를 설정합니다."
+    },
+    "cmp:outlook:row:pst.note": {
+      "h": "52ee6bbd1fef",
+      "t": "MailCraft 데스크톱 앱은 파일을 가져오지만 저장할 수는 없습니다. Agent-Native 버전은 가져올 수 없습니다. Thunderbird는 같은 Windows 컴퓨터에서 Outlook 자체를 통해 가져옵니다. .pst 파일 하나만으로는 부족합니다."
+    },
+    "cmp:outlook:row:m365.note": {
+      "h": "86cff8cd373b",
+      "t": "MailCraft 데스크톱 앱은 연결할 수 있지만 회사가 먼저 승인해야 할 수 있습니다. Agent-Native 버전은 할 수 없습니다. Thunderbird에서는 Microsoft 365 계정을 설정할 수 있습니다. 보내기가 동작하는지는 확인하지 못했으니 업무에 의존하기 전에 확인하세요."
+    },
+    "cmp:outlook:row:outlook-com.note": {
+      "h": "dbd2374a1458",
+      "t": "MailCraft는 이 메일을 받을 수 있습니다. 많은 새 계정에서 Microsoft가 다른 앱에서 보내기를 껐으니 메시지가 받은편지함에 기다립니다. 보내는 회의 초대와 답장이 도착하지 않을 수 있습니다. Thunderbird는 Microsoft 로그인으로 Outlook.com과 Hotmail 계정에 로그인할 수 있습니다. 계정에서 보내기가 동작하는지 의존하기 전에 확인하세요."
+    },
+    "cmp:outlook:row:phone.note": {
+      "h": "135640f155b4",
+      "t": "MailCraft에는 Microsoft 계정 전용 Android 앱이 있고 iPhone용은 없습니다. Thunderbird에는 Android 앱이 있지만 iPhone 앱은 아직 만들어지는 중입니다. 휴대폰 알림도 다른 앱에 설정해 두세요."
+    },
+    "cmp:outlook:row:linux.note": {
+      "h": "20dd248c4499",
+      "t": "MailCraft에는 자체 Linux 앱이 있습니다. Thunderbird도 Windows와 Mac처럼 있습니다."
+    },
+    "cmp:outlook:fb[0].love": {
+      "h": "9cf1cdc45f87",
+      "t": "**한곳에 메일과 캘린더.** 한 사람은 그 이유로 휴대폰 Outlook으로 전환했고 돌아가는 상상을 못 합니다."
+    },
+    "cmp:outlook:fb[0].miss": {
+      "h": "c176f863f5c7",
+      "t": "**믿을 수 있는 메일과 검색입니다.** 한 사람은 새 Outlook을 일부 계정과 동기화하지 못했습니다. 다른 한 사람은 정확한 단어를 입력해도 검색이 메시지를 찾지 못한다고 말합니다."
+    },
+    "cmp:outlook:fb[0].q[0].text": {
+      "h": "54579989defb",
+      "t": "메일과 캘린더 앱이 분리된 것을 싫어해서 휴대폰에서는 Apple Mail+Calendar에서 Outlook iOS 앱으로 옮겼습니다. 몇 년째 쓰고 있고 돌아갈 상상은 못 합니다."
+    },
+    "cmp:outlook:fb[0].q[0].source": {
+      "h": "27d663b72438",
+      "t": "Hacker News, October 2025"
+    },
+    "cmp:outlook:fb[0].q[1].text": {
+      "h": "5976ec85d59c",
+      "t": "새 Outlook을 일부 이메일 계정과 동기화조차 못 했습니다."
+    },
+    "cmp:outlook:fb[0].q[1].source": {
+      "h": "65fb754378fe",
+      "t": "Hacker News, June 2026"
+    },
+    "cmp:outlook:fb[0].q[2].text": {
+      "h": "b12e40d4141e",
+      "t": "네이티브 검색이 메시지에 있는 정확한 문자열을 검색하거나 발신자나 수신자 같은 다른 필터로 검색할 때 찾지 못해 업무에서 pro Microsoft copilot 구독을 Outlook과 Teams 검색용으로만 가지고 있습니다."
+    },
+    "cmp:outlook:fb[0].q[2].source": {
+      "h": "648ef51ac3d6",
+      "t": "Hacker News, November 2026"
+    },
+    "cmp:outlook:fb[1].love": {
+      "h": "ec9e631c5ecb",
+      "t": "**Outlook이 못 할 때 연결하기.** 한 사람은 Outlook이 연결되지 않던 아침에 MailCraft가 동작했습니다."
+    },
+    "cmp:outlook:fb[1].miss": {
+      "h": "c14009155e05",
+      "t": "**직장에서 로그인하기.** 한 사람은 직장이 Microsoft 365에서 타사 앱을 막아 로그인하지 못했습니다. 보고서 대부분은 MailCraft 자체 문제 트래커에서 오는데 사람들이 뭔가 망가질 때 가는 곳이라, 얼마나 자주인지는 아니라 무엇이 잘못될 수 있는지를 보여 줍니다."
+    },
+    "cmp:outlook:fb[1].q[0].text": {
+      "h": "4e6741bf202f",
+      "t": "오늘 아침 Outlook은 “Trying to connect”에 묶여 있었지만 MailCraft는 연결되어 문제없이 동작했습니다. 전환을 막는 기능 하나는 KnowBe4 Phish Alert Button (PAB) 지원 부족입니다."
+    },
+    "cmp:outlook:fb[1].q[0].source": {
+      "h": "bac57ac38f0c",
+      "t": "GitHub, December 2026 (not included in the count)"
+    },
+    "cmp:outlook:fb[1].q[1].text": {
+      "h": "89e4395288e0",
+      "t": "제 조직 Microsoft 365 테넌트는 맞춤(타사) 앱을 허용하지 않아 업무 계정으로 MailCraft에 로그인할 수 없습니다."
+    },
+    "cmp:outlook:fb[1].q[1].source": {
+      "h": "bac57ac38f0c",
+      "t": "GitHub, December 2026 (not included in the count)"
+    },
+    "gr:alternatives/outlook:MailCraft:Compatibility.s": {
+      "h": "4ba75b1a043b",
+      "t": "쓸 수 있도록 허용된 다른 사람의 Outlook 초안 20개가 없어 시험하지 않았습니다."
+    },
+    "gr:alternatives/outlook:MailCraft:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 시험할 수 없음"
+    },
+    "gr:alternatives/outlook:MailCraft:Performance.s": {
+      "h": "deeb0c1836c4",
+      "t": "이 앱들을 측정하지 않았습니다. MailCraft 만든 쪽은 Mac 앱에 아직 Apple 인증서로 서명하지 않았다고 말해 속도 시험용으로 설치하지 않았습니다."
+    },
+    "gr:alternatives/outlook:MailCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "시험하지 않음"
+    },
+    "gr:alternatives/outlook:MailCraft:User feedback.s": {
+      "h": "8f8726437ae5",
+      "t": "MailCraft 이메일 앱에 대한 직접 의견 40개보다 적음을 확인했으니 사용자 피드백은 평가하지 않았습니다."
+    },
+    "gr:alternatives/outlook:MailCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서가 너무 적음"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Compatibility.s": {
+      "h": "4ba75b1a043b",
+      "t": "쓸 수 있도록 허용된 다른 사람의 Outlook 초안 20개가 없어 시험하지 않았습니다."
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 시험할 수 없음"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Development.s": {
+      "h": "8bd844fe7312",
+      "t": "Outlook의 날짜가 찍힌 출시 1년 전체를 확인할 수 없었습니다."
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Features.s": {
+      "h": "d5db78109041",
+      "t": "공정한 등급을 줄 만큼 기능을 충분히 확인할 수 없었습니다."
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 시험할 수 없음"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Overall.s": {
+      "h": "152a9311feee",
+      "t": "Outlook에 종합 등급을 줄 만큼 기능을 충분히 확인하거나 내보낸 초안이 편집 가능하게 남는지 시험할 수 없었습니다."
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 시험할 수 없음"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
+      "h": "deeb0c1836c4",
+      "t": "이 앱들을 측정하지 않았습니다. MailCraft 만든 쪽은 Mac 앱에 아직 Apple 인증서로 서명하지 않았다고 말해 속도 시험용으로 설치하지 않았습니다."
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "시험하지 않음"
+    },
+    "gr:alternatives/outlook:Thunderbird:Compatibility.s": {
+      "h": "4ba75b1a043b",
+      "t": "쓸 수 있도록 허용된 다른 사람의 Outlook 초안 20개가 없어 시험하지 않았습니다."
+    },
+    "gr:alternatives/outlook:Thunderbird:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 시험할 수 없음"
+    },
+    "gr:alternatives/outlook:Thunderbird:Performance.s": {
+      "h": "18dc1f47e490",
+      "t": "시험용 별도 Microsoft 사서함이 없어 Thunderbird를 Outlook과 비교해 측정하지 않았습니다."
+    },
+    "gr:alternatives/outlook:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "시험하지 않음"
+    },
+    "gr:alternatives/outlook:Thunderbird:User feedback.s": {
+      "h": "73700a6d5bf0",
+      "t": "Thunderbird의 사용자 피드백을 평가하는 데 필요한 직접 의견 40개를 확인하지 못했습니다."
+    },
+    "gr:alternatives/outlook:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서가 너무 적음"
+    }
+  }
+}
