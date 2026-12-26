@@ -344,6 +344,55 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Right-click a hi-hat in the Piano Roll and choose Select alternates → Every 2nd.",
   },
+  "immich-library-shortcuts": {
+    intro:
+      "Jump between Photos, Albums and Favorites without reaching for the sidebar.",
+    points: [
+      "You can also jump back to these views from Archive or Explore.",
+      "The shortcuts pause while you type, use a dialog or have photos selected.",
+    ],
+    howTo:
+      "Press Alt + Shift with 1 for Photos, 2 for Albums or 3 for Favorites.",
+  },
+  "immich-selection-focus": {
+    intro: "See which photos you’ve picked in a crowded grid.",
+    points: [
+      "Unselected thumbnails fade as soon as you select a photo.",
+      "You can still see a dimmed photo clearly by pointing at it or moving keyboard focus to it.",
+    ],
+    howTo:
+      "Select a photo in the grid, then move across the other thumbnails to check your choices.",
+  },
+  "immich-thumbnail-privacy": {
+    intro:
+      "Blur thumbnails while sharing your screen so you can reveal one photo at a time.",
+    points: [
+      "You can browse the grid without showing every picture at once.",
+      "The blur only covers thumbnails. It doesn’t change or protect the original files.",
+    ],
+    howTo:
+      "Point at a thumbnail or move keyboard focus to it to see the picture.",
+  },
+  "immich-compare-details": {
+    intro:
+      "Compare the same detail in two photos side by side, even when you zoom in.",
+    points: [
+      "You can check whether a face is in focus in both shots by moving the two views together.",
+      "Double-click either photo to reset the view.",
+    ],
+    howTo:
+      "Select two photos and choose Compare details from the selection menu. Scroll to zoom and drag to pan.",
+  },
+  "immich-rank-sharpness": {
+    intro:
+      "Find a promising shot in a group of similar photos before you decide which ones to keep.",
+    points: [
+      "You can put the sharpest-looking previews first, then restore the original order.",
+      "The ranking uses thumbnails, so check fine details in the full photos before deleting anything.",
+    ],
+    howTo:
+      "Open Group options and choose Rank sharpness. Choose Restore original order to undo the sort.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
