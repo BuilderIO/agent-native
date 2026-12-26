@@ -1966,6 +1966,22 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/vs-code": {
+    Cursor: {
+      Compatibility: {
+        sentence:
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
+      },
+      Development: {
+        sentence:
+          "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
+        status: "No public record",
+      },
+      Performance: {
+        sentence: "Cursor wasn’t in our speed test with VS Code.",
+        status: "Not tested",
+      },
+    },
     "VS Code (OSS)": {
       Features: {
         sentence:
