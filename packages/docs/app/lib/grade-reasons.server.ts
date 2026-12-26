@@ -2493,6 +2493,13 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
+    Kdenlive: {
+      Performance: {
+        sentence:
+          "We graded Kdenlive’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
+        status: "Not graded",
+      },
+    },
   },
   "reviews/librecad": {
     LibreCAD: {
@@ -3025,6 +3032,13 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
         status: "Not tested",
+      },
+    },
+    Shotcut: {
+      Performance: {
+        sentence:
+          "We graded Shotcut’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
+        status: "Not graded",
       },
     },
   },

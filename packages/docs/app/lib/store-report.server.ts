@@ -274,6 +274,9 @@ function feedbackSource(
     : `Without ${swayingSource}, this letter would differ by more than one grade.`;
 }
 
+/** The limit the CapCut comparison states beside its speed grades. */
+const capcutLimit = () => storeFieldwork("en-US", "capcut")?.trial?.scope;
+
 // Recompute from the complete source test, including its other participants.
 function sharedSpeed(slug: string, name: string) {
   if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
@@ -299,12 +302,12 @@ function sharedSpeed(slug: string, name: string) {
   if (slug === "final-cut-pro" && (name === "Kdenlive" || name === "Shotcut"))
     return {
       source: "capcut",
-      note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement.`,
+      note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement. ${capcutLimit()}`,
     };
   if (slug === "premiere-pro" && (name === "Kdenlive" || name === "Shotcut"))
     return {
       source: "capcut",
-      note: `${name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
+      note: `${name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${capcutLimit()}`,
     };
   if (slug === "lucidchart" && name === "drawDB")
     return {
@@ -590,6 +593,18 @@ export function benchmarkRows() {
     const listed = storeApps.find((app) => app.id === row.id);
     if (listed && !listed.source) return [];
     if (ranking.notRanked.some(({ id }) => id === row.id)) return [];
+    // A paired test’s grades only make sense together, so a grade borrowed from
+    // one stays off the overview, where its partner and its limit aren’t shown.
+    const source = sharedSpeed(row.slug, row.app)?.source;
+    if (source && storeFieldwork("en-US", source)?.trial?.pairedGradeNotice) {
+      const {
+        performanceHref: _href,
+        performanceNote: _note,
+        performanceRange: _range,
+        ...rest
+      } = row;
+      return [{ ...rest, performance: null }];
+    }
     return [row];
   });
 }
