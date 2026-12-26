@@ -713,6 +713,25 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open a presentation and choose Flag overflow. Press Escape to return to the slide you started from.",
   },
+  "audacity-detect-plosives": {
+    intro:
+      "Label the pops and thumps in a voice recording so you can fix each one where it happens.",
+    points: [
+      "It compares energy in the 20–70 Hz band with the voice above 150 Hz and labels likely pops on a new label track.",
+      "Review the results, since rumble and low voices can also trigger the detector. Your audio is never changed.",
+    ],
+    howTo:
+      "Choose Analyze → Nyquist → Agent Native → Detect plosives. Undo in Audacity removes the label track.",
+  },
+  "audacity-tame-sibilance": {
+    intro:
+      "Soften harsh S and SH sounds in a voice recording without turning the whole voice down.",
+    points: [
+      "The voice splits at a crossover (5500 Hz by default) and only the upper band is turned down when it passes the threshold.",
+      "Set the reduction to zero to bypass processing. Undo in Audacity restores the original audio.",
+    ],
+    howTo: "Choose Effect → Nyquist → Agent Native → Tame sibilance and Apply.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
