@@ -532,6 +532,74 @@
       "h": "80936101dc2d",
       "t": "Wir haben SRT-Dateien in Premiere Pro importiert und exportiert. Laut Dokumentation unterstützt Shotcut SRT."
     },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "t": "Premiere Pro kostet in den USA bei einem Jahresabo mit monatlicher Abrechnung $22.99 pro Monat. Geprüft im Dezember 2026."
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "t": "Die besten kostenlosen Premiere Pro-Alternativen 2027"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "Premiere Pro mit dem Reisefilm aus der Arktis in Norwegen"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "Premiere Pro mit seinen Farbwerkzeugen neben einem gefrorenen Wasserfall"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Premiere Pro mit Untertiteln zu einer Szene aus Tears of Steel"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "Premiere Pro mit geöffnetem Audiomixer"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "fb2893e3e94f",
+      "t": "für einen vollwertigen Editor unter Linux"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "766c3c92273a",
+      "t": "zum Schneiden langer Aufnahmen ohne Qualitätsverlust"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "t": "Passen Titel und Motiv beide auf einen Smartphone-Bildschirm?"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "7ae689a3aab7",
+      "t": "**Wer ein Querformatvideo in einen vertikalen Rahmen füllt, schneidet etwa zwei Drittel der Bildbreite ab.** In FilmCraft für Mac zeigt der Arbeitsbereich „Vertical“, ob der Titel noch passt. Die Entwickler nennen die automatische Neuausrichtung näherungsweise, prüfen Sie daher, ob das Motiv durchgehend im Bild bleibt."
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "Ein vertikales Polarlichtvideo in FilmCraft mit einem dreizeiligen Titel"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "Europäische Weltraumorganisation"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "t": "Es lief nicht nur vollkommen stabil, sondern bot bei 1080p60fps auch ein hervorragendes Schnitt-Erlebnis."

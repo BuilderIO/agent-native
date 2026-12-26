@@ -249,16 +249,16 @@
       "t": "Ein in Kdenlive ausgewählter Untertitel über zwei Personen auf einer Brücke, in der Zeitleiste und in einem Textfeld rechts"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[0]": {
-      "h": "93fcb3dc658f",
-      "t": "Ja, sobald Sie es eingerichtet haben. Laut Kdenlive-Handbuch kann das Programm Ihr Video anhören und die Untertitel auf Ihrem eigenen Computer erstellen. Diesen Teil haben wir nicht ausprobiert. Sie können Untertitel auch selbst eingeben oder eine Untertiteldatei öffnen, die Ihnen jemand schickt."
+      "h": "edd6bfdc7630",
+      "t": "**Ja, aber die Einrichtung erfordert Geduld.** Laut Kdenlive-Handbuch kann das Programm Ihr Video abhören und die Untertitel auf Ihrem eigenen Computer erstellen. Diesen Teil haben wir nicht ausprobiert. Sie können Untertitel auch selbst eingeben oder eine Untertiteldatei öffnen, die Ihnen jemand schickt."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[2].t[0]": {
       "h": "f174917ab7b4",
       "t": "Was gut funktioniert: **Sie sehen jeden Untertitel passend zum Videomaterial.** Wählen Sie einen aus, und Text und Timing werden neben der Zeitleiste angezeigt, sodass Sie sie direkt bearbeiten können."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[3].t[0]": {
-      "h": "de5f59aad643",
-      "t": "Was nicht so gut funktioniert: Beim ersten Mal brauchen Sie Geduld. Sie benötigen Python und ein Sprachmodell. Das Handbuch enthält Anleitungen für Python unter Windows und Linux, aber keine für den Mac. Premiere Pro hat unseren Clip transkribiert, allerdings mussten wir einige Wörter korrigieren."
+      "h": "cddd024908d9",
+      "t": "Was nicht funktioniert: Sie benötigen Python und ein Sprachmodell. Das Handbuch enthält Python-Anleitungen für Windows und Linux, aber keine für den Mac. Premiere Pro hat unser Video transkribiert, allerdings mussten wir einige Wörter korrigieren."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
       "h": "1e549c5316aa",
@@ -281,8 +281,8 @@
       "t": "Das Farb-Layout in Kdenlive mit Rot-, Grün- und Blau-Wellenformen sowie einem Vektorskop neben einem eingefrorenen Wasserfall und drei Farbrädern rechts"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[1].t[0]": {
-      "h": "d22e9b1a0634",
-      "t": "Ja, für die meisten Videos. Mit den separaten Farbrädern ändern Sie Schatten, Mitteltöne und Lichter. Die Messanzeigen zeigen, wie sich jede Änderung auf das Bild auswirkt. Wenn die hellsten Bereiche bereits den oberen Rand erreicht haben, sehen Sie, dass eine Aufhellung der gesamten Aufnahme einen blassen Himmel auswaschen könnte."
+      "h": "d857e478464e",
+      "t": "**Ja, für die meisten Videos, aber seien Sie bei 10-Bit-Aufnahmen vorsichtig.** Separate Regler ändern die Schatten, Mitteltöne und Lichter. Die Scopes zeigen, wie sich jede Änderung auf das Bild auswirkt. Wenn die hellsten Bereiche bereits den Maximalwert erreicht haben, wissen Sie, dass das Aufhellen der ganzen Aufnahme einen blassen Himmel auswaschen könnte."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[2].t[0]": {
       "h": "0fb906f14805",
@@ -443,6 +443,74 @@
     "rev:kdenlive:note:srt": {
       "h": "4460aeeef341",
       "t": "In Premiere Pro haben wir SRT-Dateien importiert und exportiert. In Kdenlive haben wir die eingebetteten Untertitel des Films in der Zeitleiste gesehen."
+    },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "t": "Premiere Pro kostet in den USA im Jahresabo mit monatlicher Abrechnung $22.99 pro Monat. Stand: Dezember 2026."
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "t": "Die besten kostenlosen Alternativen zu Premiere Pro 2027"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "Premiere Pro mit geöffnetem Reisefilm über die Arktis in Norwegen"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "Premiere Pro mit den Farbwerkzeugen neben einem gefrorenen Wasserfall"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Premiere Pro mit Untertiteln zu einer Szene aus Tears of Steel"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "Premiere Pro mit geöffnetem Audiomixer"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "fb2893e3e94f",
+      "t": "für einen vollwertigen Editor unter Linux"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "766c3c92273a",
+      "t": "zum Kürzen langer Aufnahmen ohne Qualitätsverlust"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "t": "Passen Titel und Motiv beide auf einen Smartphone-Bildschirm?"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "7ae689a3aab7",
+      "t": "**Wenn Sie ein Hochformat mit einer breiten Aufnahme füllen, wird etwa zwei Drittel der Bildbreite abgeschnitten.** In FilmCraft für Mac zeigt der Arbeitsbereich „Vertical“, ob der Titel weiterhin passt. Die Entwickler bezeichnen die automatische Anpassung des Bildausschnitts als ungefähr, prüfen Sie also, ob das Motiv durchgehend im Bild bleibt."
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "Ein vertikales Aurora-Video in FilmCraft mit einem dreizeiligen Titel"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "Europäische Weltraumorganisation"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
     },
     "hl:kdenlive[0].text": {
       "h": "6eca5aee47c4",

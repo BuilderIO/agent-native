@@ -17,16 +17,16 @@
       "t": "Zen bietet ehemaligen Arc-Nutzern eine vertraute Seitenleiste für ihre Projekte. Um alle Tabs zu übertragen, ist jedoch ein zusätzlicher Schritt nötig."
     },
     "rev:zen:v.intro": {
-      "h": "a20eabbd308c",
-      "t": "**Zen ist eine gute Wahl, wenn Sie Ihren Tag mit den Spaces von Arc organisiert haben.** In den Versionshinweisen und im Code wird beschrieben, wie Sie Ordner und angeheftete Tabs übernehmen. Wir konnten den Import nicht selbst ausprobieren. Speichern Sie Ihre nicht angehefteten Links separat und suchen Sie nach Firefox-Versionen Ihrer Chrome-Erweiterungen."
+      "h": "095d3c1c5dc4",
+      "t": "**Zen ist eine gute Wahl, wenn Sie Ihren Tag mit den Spaces von Arc organisiert haben.** In den Versionshinweisen und im Code wird beschrieben, wie Sie Ordner und angeheftete Tabs übernehmen. Wir konnten den Import nicht selbst ausprobieren. \n\nSpeichern Sie Ihre nicht angehefteten Links separat und suchen Sie nach Firefox-Versionen Ihrer Chrome-Erweiterungen."
     },
     "rev:zen:v.good[0]": {
       "h": "e99f996d961e",
       "t": "**Jedes Projekt kann einen eigenen Space haben.** Laut Zen können Sie die Tabs, angehefteten Tabs und Ordner für jedes Projekt zusammenhalten. Weisen Sie jedem Space einen eigenen Container zu, damit Ihre geschäftlichen und privaten Anmeldungen getrennt bleiben."
     },
     "rev:zen:v.good[1]": {
-      "h": "39362592f961",
-      "t": "**Sie können einen Link kurz ansehen und Ihre aktuelle Seite beibehalten.** Glance öffnet ihn in einem Bereich über der Seite, die Sie gerade lesen. In einem normalen Tab halten Sie die Umschalttaste gedrückt und klicken. In einem angehefteten Tab öffnen Links zu anderen Websites die Vorschau ohne Tastenkürzel."
+      "h": "7d7d08bb5145",
+      "t": "**Sie können einen Link ansehen und behalten dabei den Überblick.** Glance öffnet ihn in einem Fenster über der Seite, die Sie gerade lesen. Halten Sie in einem normalen Tab die Umschalttaste gedrückt und klicken Sie. \n\nIn einem angehefteten Tab funktioniert das bei Links zu anderen Websites ohne Tastenkürzel."
     },
     "rev:zen:v.good[2]": {
       "h": "454696fa27ad",
@@ -49,8 +49,8 @@
       "t": "**Es gibt keine Zen-App für Smartphones.** Laut Zen können Sie mit Firefox auf Ihrem Smartphone über ein Mozilla-Konto Lesezeichen, Passwörter und Verlauf mit Zen teilen."
     },
     "rev:zen:v.bad[3]": {
-      "h": "5198e69543b1",
-      "t": "**Hoher Speicherverbrauch und Probleme mit Websites schrecken manche ab.** Ein Nutzer berichtet von hohem Speicherverbrauch. Ein anderer ist zu Arc zurückgekehrt, weil interaktive Websites falsch dargestellt wurden. Probieren Sie Zen erst mit den Tabs aus, die Sie an einem normalen Tag geöffnet haben."
+      "h": "ae37695c299f",
+      "t": "**Hoher Speicherverbrauch und Probleme mit Websites schrecken manche ab.** Eine Person berichtet von hohem Speicherverbrauch. Eine andere ist zu Arc zurückgekehrt, weil interaktive Websites falsch dargestellt wurden. \n\nProbieren Sie Zen mit den Tabs eines normalen Arbeitstags aus, bevor Sie sich festlegen."
     },
     "rev:zen:choice": {
       "h": "dcfd15cb73ba",
@@ -59,6 +59,14 @@
     "rev:zen:reason": {
       "h": "2f998d568422",
       "t": "Zen legt die Tabs jedes Projekts in einen eigenen Space und hält Ihre geschäftlichen und privaten Anmeldungen getrennt."
+    },
+    "rev:zen:slides[0].alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Eine erfundene Harbor-Home-Seite in Zen, mit den Tabs in einer Seitenleiste links. Die Seite scrollt an nummerierten Notizen nach unten, hält kurz an und springt dann wieder nach oben."
+    },
+    "rev:zen:slides[0].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Eine erfundene Harbor-Home-Seite in Zen, mit den Tabs in einer Seitenleiste links. Die Seite scrollt an nummerierten Notizen nach unten, hält kurz an und springt dann wieder nach oben."
     },
     "rev:zen:headline": {
       "h": "b346db9df19a",
@@ -85,8 +93,8 @@
       "t": "Zen bietet Spaces, Ordner, geteilte Ansicht und Linkvorschauen. Sie benötigen Firefox-Erweiterungen als Ersatz für Chrome-Erweiterungen. Laut Zen lassen sich geschützte Videos in der von uns getesteten Mac- und Windows-Version nicht abspielen."
     },
     "rev:zen:takeaway": {
-      "h": "a60bfe6e17f6",
-      "t": "**Probieren Sie Zen aus, wenn Sie die Arc-Seitenleiste zurückhaben möchten.** Beginnen Sie mit einem Projekt und prüfen Sie, ob die dafür benötigten Websites und Anmeldungen funktionieren.\n\nNutzen Sie zusätzlich einen zweiten Browser, wenn Sie auf Mac oder Windows geschützte Videos ansehen oder eine Chrome-Erweiterung benötigen, für die es keine Firefox-Version gibt.\n\nWenn Sie denselben Browser auf Smartphone und Computer nutzen möchten, probieren Sie stattdessen Brave aus."
+      "h": "5f77d0aea5ba",
+      "t": "**Probieren Sie Zen aus, wenn Sie Ihre Arc-Seitenleiste zurückhaben möchten.** Beginnen Sie mit einem Projekt und prüfen Sie, ob die dafür benötigten Websites und Anmeldungen funktionieren.  Nutzen Sie einen zweiten Browser, wenn Sie auf Mac oder Windows geschützte Videos ansehen oder eine Chrome-Erweiterung ohne Firefox-Alternative benötigen.  \n\nWenn Sie denselben Browser auf Smartphone und Computer verwenden möchten, probieren Sie stattdessen Brave aus."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -117,8 +125,8 @@
       "t": " zeigt, welche Tabs übersprungen werden."
     },
     "rev:zen:method[1][0]": {
-      "h": "c5e03f644a42",
-      "t": "Zuletzt aktualisiert im Dezember 2026. Dieser Test behandelt Zen 1.27.1b für Mac. Für Anmeldungen und Streaming haben wir die Dokumentation und Versionshinweise von Zen verwendet. Den Code haben wir geprüft, um festzustellen, was aus Arc importiert wird und wie Zen während der Einrichtung uBlock Origin anbietet."
+      "h": "050098af3fbb",
+      "t": "Zuletzt aktualisiert im Dezember 2026. Dieser Testbericht behandelt Zen 1.27.1b für Mac. \n\nFür Anmeldungen und Streaming haben wir die Dokumentation und Versionshinweise von Zen verwendet. Anhand des Codes haben wir geprüft, was aus Arc importiert wird und wie Zen während der Einrichtung uBlock Origin anbietet."
     },
     "rev:zen:compat.heading": {
       "h": "f59913f62bbb",
@@ -153,8 +161,8 @@
       "t": "Dokumentiert, hier nicht ausprobiert"
     },
     "rev:zen:compat.table.row[0].c[1]": {
-      "h": "46d6254e076c",
-      "t": "In den Versionshinweisen und im Code von Zen wird dieser Import beschrieben. Wählen Sie „All profiles“, wenn Sie mehr als ein Profil verwendet haben. Wir konnten den Import nicht selbst ausprobieren."
+      "h": "8f53189f306e",
+      "t": "In den Versionshinweisen und im Code von Zen wird dieser Import beschrieben. Wählen Sie „All profiles“, wenn Sie mehr als ein Profil verwendet haben. \n\nWir konnten den Import nicht selbst ausprobieren."
     },
     "rev:zen:compat.table.row[1].c[0]": {
       "h": "015492db8f77",
@@ -245,8 +253,8 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "694799aa1e13",
-      "t": "Sie wählen einen Teil einer Webadresse und den Bereich, in dem passende Links geöffnet werden sollen. Das Beispiel zeigt Zen 1.28b. In 1.27.1b haben wir das nicht geprüft."
+      "h": "f6837d6d75c8",
+      "t": "Sie wählen einen Teil einer Webadresse und den Space aus, in dem passende Links geöffnet werden sollen. Das Beispiel zeigt Zen 1.28b. \n\nWir haben das in 1.27.1b nicht überprüft."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -277,16 +285,16 @@
       "t": "Kann ich damit Netflix abspielen?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "9f3c94b4fb76",
-      "t": "**Verwenden Sie Netflix auf Mac oder Windows in einem zweiten Browser.** Laut Zen-FAQ kann die von uns geprüfte Version keine geschützten Videos von Netflix oder Prime Video abspielen. In den Versionshinweisen wird eine Fehlerbehebung in der Vorschauversion beschrieben. Wir haben sie nicht ausprobiert."
+      "h": "864f47160d2a",
+      "t": "**Nutzen Sie für Netflix auf Mac oder Windows einen zweiten Browser.** Laut den FAQs von Zen kann die von uns getestete Version geschützte Videos von Netflix oder Prime Video nicht abspielen. In den Versionshinweisen wird eine Fehlerbehebung in der Vorschauversion beschrieben. \n\nWir haben sie nicht ausprobiert."
     },
     "rev:zen:qa[0][0]": {
       "h": "795aa8d4bf97",
       "t": "Wie kann ich Tabs wiederherstellen, die ich in Arc nicht angeheftet habe?"
     },
     "rev:zen:qa[0][1]": {
-      "h": "c02ca40f4a9b",
-      "t": "Öffnen Sie Arc und exportieren Sie auf dem abgemeldeten Bildschirm die Linkliste. Bewahren Sie die Liste auf, während Sie Ihre neuen Bereiche prüfen. Passwörter sind darin nicht enthalten. Prüfen Sie daher auch, ob Sie sich bei den benötigten Websites anmelden können."
+      "h": "b76ce62d3922",
+      "t": "Öffnen Sie Arc und exportieren Sie die Linkliste über den abgemeldeten Bildschirm. Behalten Sie die Liste, während Sie Ihre neuen Spaces überprüfen. \n\nPasswörter sind darin nicht enthalten. Prüfen Sie deshalb auch, ob Sie sich bei den benötigten Websites anmelden können."
     },
     "rev:zen:qa[0][2]": {
       "h": "cd8666522215",
@@ -443,6 +451,58 @@
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",
       "t": "Beim Zen-Import werden angeheftete Tabs übernommen."
+    },
+    "orig:arc:plans": {
+      "h": "6e8f8ca7b2cd",
+      "t": "Arc war kostenlos. The Browser Company zufolge wurde die Entwicklung für Mac und Windows am 22. Dezember 2026 eingestellt."
+    },
+    "orig:arc:guideLink": {
+      "h": "4fca86b0a46e",
+      "t": "Die besten Arc-Alternativen"
+    },
+    "orig:arc:win.alt": {
+      "h": "e56aea1988b0",
+      "t": "Arcs Library mit ausgewählten Downloads und Easels, Spaces und Boosts in der Seitenleiste"
+    },
+    "orig:arc:slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "Arcs Library mit ausgewählten Downloads und Easels, Spaces und Boosts in der Seitenleiste"
+    },
+    "orig:arc:ch[0].fit": {
+      "h": "5528e7cc7757",
+      "t": "vom Entwickler von Arc, zum Importieren von Spaces und Passwörtern"
+    },
+    "orig:arc:perf.summary": {
+      "h": "0392e07bbe1e",
+      "t": "Zen erstellte eine Seite mit Vorschaubildern mehr als dreimal so schnell wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle bearbeitete Zen zuerst. Chrome und Brave lagen bei allen drei Aufgaben dicht beieinander, trotz ihrer unterschiedlichen Bewertungen."
+    },
+    "orig:arc:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "Drei Aufgaben, jeweils drei Durchläufe auf einem gemieteten Mac mini."
+    },
+    "orig:arc:perf.method": {
+      "h": "1accdc762480",
+      "t": "23. Dezember 2026 · Wir haben diese Tests auf einem gemieteten Mac durchgeführt, nicht auf einem unserer eigenen: einem Mac mini mit M4, 16 GB und macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 und Zen 1.27.1b öffneten unsere eigenen, auf diesem Mac gespeicherten Testseiten in neuen abgemeldeten Profilen. Jeder Browser verwendete einen normalen Tab. Das Fenster von Zen war kleiner als die beiden anderen, aber der getestete Bereich war in allen drei Browsern gleich groß und vollständig sichtbar. Direkt vor und nach jeder Aufgabe haben wir geprüft, dass nichts den gemessenen Bereich des Fensters verdeckte. Zen aktiviert für Seiten, die auf dem Mac gespeichert sind, automatisch einen Entwicklermodus. Für unsere Testseite haben wir ihn ausgeschaltet. Während des Tests war wahrscheinlich ein macOS-Hinweis auf dem Bildschirm. Er befand sich außerhalb aller drei Browserfenster. Wir haben einen Durchlauf wiederholt, weil ein Software-Updater lief. Alle drei Browser haben wir auf dieselbe Weise auf laufende Updater geprüft. Bei Chrome und Brave haben wir zusätzlich geprüft, ob sich das Protokoll des Updaters selbst geändert hatte. Diese zweite Prüfung konnten wir bei Zen nicht durchführen. Wir haben die Zeiten dieser Browser zweimal gemessen. Wir verwenden nur den zweiten Durchlauf, weil Zen die Seiten beim ersten Mal in kleinen Fenstern öffnete und ein Hinweis einen Teil der Seite verdeckte."
+    },
+    "orig:arc:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "Die Zeiten umfassen weder den Browserstart noch das Laden von Websites oder den Tabwechsel. Ein Durchlauf wurde nach Chrome abgebrochen, weil ein Software-Updater lief. Seine Zeit zählt nicht, und wir haben den gesamten Durchlauf wiederholt."
+    },
+    "orig:arc:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "Alle Browserzeiten ansehen"
+    },
+    "orig:arc:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "Handbuch öffnen"
+    },
+    "orig:arc:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "Suchen und sortieren"
+    },
+    "orig:arc:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "Vorschaubilder zeichnen"
     },
     "hl:zen[0].text": {
       "h": "8d4bd6b2db00",

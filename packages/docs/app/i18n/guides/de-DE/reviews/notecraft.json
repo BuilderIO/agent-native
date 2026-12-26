@@ -185,24 +185,24 @@
       "t": "Wir haben keine Möglichkeit gefunden, ein bearbeitbares Notizbuch zurück an OneNote zu senden. Die Mac-Desktop-App von NoteCraft speichert jede Seite in einem lokalen Ordner."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
-      "h": "d52bb576f282",
-      "t": "Kann ich an beliebiger Stelle auf einer NoteCraft-Seite tippen?"
+      "h": "09b6953c3b80",
+      "t": "Wie flexibel ist NoteCraft für visuelle Notizen?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "b1ce0fd69b73",
-      "t": "Ja. **Textfelder und Bilder können überall auf einer Seite stehen und später verschoben werden.** Das ist praktisch für einen Plan, bei dem jede Beschriftung neben ein Bild gehört. In der Agent-Native-Version (Webausgabe 0.0.34) waren getippte Notizen nach einem Neustart noch vorhanden."
+      "h": "6904456ed7f8",
+      "t": "**NoteCraft eignet sich für Pläne und Skizzen, bei denen Beschriftungen neben Bildern stehen sollen.** Sie können Beschriftungen und Bilder unabhängig voneinander verschieben, wenn sich der Plan ändert. In der Agent-Native-Version (0.0.34 Web-Ausgabe) waren getippte Notizen nach einem Neustart noch da."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
       "t": "NoteCraft mit einem neuen Textfeld in einem freien Bereich einer Seite mit Drucken"
     },
     "rev:notecraft:story:writing-by-hand-in-notecraft.heading": {
-      "h": "4f3b77f63122",
-      "t": "Kann ich in NoteCraft mit einem Stift schreiben?"
+      "h": "d95a3523be42",
+      "t": "Kann NoteCraft ein handschriftliches Notizbuch ersetzen?"
     },
     "rev:notecraft:story:writing-by-hand-in-notecraft.body": {
-      "h": "5d75ecf0401c",
-      "t": "Ja, für schnelle Markierungen wie einen Pfeil oder eine Unterstreichung. Sie waren nach dem Neustart der eigenen Mac-App von NoteCraft noch vorhanden. **Wenn Sie den ganzen Tag handschriftliche Notizen machen, bleiben Sie vorerst bei OneNote.** NoteCraft erkennt auf einem Mac keinen Stiftdruck. Eine Person, die eine frühere Windows-Version nutzte, berichtete, dass ihre Handfläche Markierungen hinterließ und die Stifttaste nichts bewirkte."
+      "h": "7314f486c198",
+      "t": "**Verwenden Sie NoteCraft für schnelle Anmerkungen und OneNote für längere handschriftliche Notizen.** Schnelle Markierungen wie ein Pfeil oder eine Unterstreichung waren nach dem Neustart der Mac-App von NoteCraft noch auf der Seite. NoteCraft kann den Stiftdruck auf einem Mac nicht erkennen. Eine Person, die eine ältere Windows-Version nutzte, berichtete, dass ihre Handfläche Spuren hinterließ und die Stifttaste nichts bewirkte."
     },
     "rev:notecraft:story:writing-by-hand-in-notecraft.img[0].alt": {
       "h": "6afc8badcf1e",
@@ -225,8 +225,8 @@
       "t": "Findet NoteCraft meine Notizen wieder?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "9ab99acda65e",
-      "t": "Ja. **Die Ergebnisse bleiben beim Lesen neben Ihrer Seite**, sodass Sie mehrere Seiten prüfen können, ohne von vorn anzufangen. Auf einem Mac fand unsere Suche jede Seite, auf der das Wort vorkam. Die Entwickler von NoteCraft sagen, dass die App nach der Einrichtung auch gedruckte Wörter in lateinischer Schrift innerhalb von Bildern lesen kann. Das haben wir nicht ausprobiert."
+      "h": "5677cefe5763",
+      "t": "**Getippte Notizen lassen sich mit NoteCraft leicht durchsuchen.** Die Ergebnisse bleiben beim Lesen neben der Seite sichtbar, sodass Sie mehrere Seiten prüfen können, ohne von vorn anzufangen. Auf einem Mac fand unsere Suche jede Seite, auf der das Wort vorkam. Laut den Entwicklern von NoteCraft kann die App nach der Einrichtung auch gedruckte Wörter in lateinischen Buchstaben in Bildern erkennen. Wir haben das nicht ausprobiert."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -319,6 +319,18 @@
     "rev:notecraft:note:handwriting": {
       "h": "80f559e14d22",
       "t": "Auf einem Mac erkennt NoteCraft nicht, wie fest Sie drücken."
+    },
+    "orig:onenote:plans": {
+      "h": "562322637080",
+      "t": "OneNote für das Web ist mit einem Microsoft-Konto kostenlos. Geprüft im Dezember 2026."
+    },
+    "orig:onenote:guideLink": {
+      "h": "43ceb6c6eaf9",
+      "t": "Alternativen zu Microsoft OneNote ansehen"
+    },
+    "orig:onenote:slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "t": "OneNote für Mac mit handschriftlichen Notizen rund um eine Kolibri-Zeichnung"
     },
     "gr:reviews/notecraft:Microsoft OneNote:Compatibility.s": {
       "h": "f565e2a806c5",

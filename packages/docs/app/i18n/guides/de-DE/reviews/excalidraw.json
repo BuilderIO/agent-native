@@ -61,12 +61,20 @@
       "t": "**Wählen Sie Excalidraw für eine schnelle Skizze.** Miro bietet mehr Werkzeuge, um einen Workshop durchzuführen und die anschließende Arbeit nachzuverfolgen."
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "9eff4aec2802",
-      "t": "Zwei ausgewählte abgerundete Kästchen in Excalidraw. Ein Klick auf das blaue Farbfeld für die Linienfarbe färbt die Umrisse beider Kästchen blau. Ein Klick auf Schwarz färbt sie wieder schwarz."
+      "h": "67bcebf83586",
+      "t": "In Excalidraw eingegebener Mermaid-Text wird zu einem Flussdiagramm für die Eventplanung. Das Feld Book the hall wird verschoben und in Reserve the hall umbenannt. Die Pfeile bleiben dabei verbunden."
     },
     "rev:excalidraw:slides[0].clip.alt": {
+      "h": "67bcebf83586",
+      "t": "In Excalidraw eingegebener Mermaid-Text wird zu einem Flussdiagramm für die Eventplanung. Das Feld Book the hall wird verschoben und in Reserve the hall umbenannt. Die Pfeile bleiben dabei verbunden."
+    },
+    "rev:excalidraw:slides[1].alt": {
       "h": "9eff4aec2802",
-      "t": "Zwei ausgewählte abgerundete Kästchen in Excalidraw. Ein Klick auf das blaue Farbfeld für die Linienfarbe färbt die Umrisse beider Kästchen blau. Ein Klick auf Schwarz färbt sie wieder schwarz."
+      "t": "Zwei ausgewählte abgerundete Felder in Excalidraw. Ein Klick auf das blaue Farbfeld für die Kontur färbt beide Umrisse blau. Ein Klick auf Schwarz färbt sie wieder zurück."
+    },
+    "rev:excalidraw:slides[1].clip.alt": {
+      "h": "9eff4aec2802",
+      "t": "Zwei ausgewählte abgerundete Felder in Excalidraw. Ein Klick auf das blaue Farbfeld für die Kontur färbt beide Umrisse blau. Ein Klick auf Schwarz färbt sie wieder zurück."
     },
     "rev:excalidraw:headline": {
       "h": "a78c6de1b911",
@@ -101,8 +109,8 @@
       "t": "Wir haben den kostenlosen Web-Editor von Excalidraw ohne Anmeldung verwendet. Für gemeinsame Sitzungen und die Offline-Nutzung haben wir die Dokumentation und den Code von Excalidraw geprüft. Unsere Aussagen zu Miro beruhen auf den eigenen Seiten des Anbieters und den Erfahrungen der Nutzer. Die Preise stammen aus den Tarifen der jeweiligen Anbieter. Das meiste Nutzer-Feedback zu Excalidraw stammt von Hacker News, wo sich Programmierer austauschen."
     },
     "rev:excalidraw:method[0][0]": {
-      "h": "be5a38959392",
-      "t": "Wir haben Miro bei Entwicklung nicht bewertet, da es in den Versionshinweisen und im Versionsverlauf von Homebrew im Januar und März 2026 Lücken gibt."
+      "h": "7953db50480d",
+      "t": "Miro wurde in mindestens 11 der 12 Monate aktualisiert. Homebrew verzeichnet Version 0.11.134 vom 1. März 2026. Den Januar konnten wir nicht überprüfen, aber so oder so lautet die Bewertung A."
     },
     "rev:excalidraw:compat.heading": {
       "h": "874b2fe02e1e",
@@ -173,8 +181,8 @@
       "t": "Können Sie einen schriftlichen Plan in ein bearbeitbares Diagramm umwandeln?"
     },
     "rev:excalidraw:story:typed-flowchart.b[0].t[0]": {
-      "h": "f62773db77a9",
-      "t": "Ja, wenn Sie mit einem einfachen Mermaid-Flussdiagramm beginnen. **Excalidraw bietet Ihnen Formen, die Sie gemeinsam neu anordnen können.**"
+      "h": "8cbdb6319cd6",
+      "t": "**Ja, für ein einfaches Mermaid-Flussdiagramm.** In diesem Eventplan können Sie den Schritt zum Buchen des Saals verschieben und umbenennen, ohne die Pfeile neu zu zeichnen."
     },
     "rev:excalidraw:story:typed-flowchart.b[1].t[0]": {
       "h": "483941231a8e",
@@ -209,12 +217,8 @@
       "t": "**Eine Skizze kann nützliches Feedback ermöglichen, bevor das Design feststeht.** Ein Excalidraw-Nutzer sagt, der Look „macht klar, dass Entwürfe grob und keine Baupläne sind“. Für eine endgültige Übergabe können Sie die Linien begradigen und eine schlichte Schrift auswählen."
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "544b0e4ab2fa",
-      "t": "Verwenden Sie einen anderen Umriss oder eine andere Farbe, um den Teil hervorzuheben, den der Kunde prüfen soll."
-    },
-    "rev:excalidraw:story:customer-ready.b[2].t[0]": {
       "h": "7ad3df5d564a",
-      "t": "Sie können kein einzelnes Wort in einer Beschriftung fett formatieren. Geben Sie einer Frist ein eigenes Kästchen, wenn sie hervorstechen soll."
+      "t": "Ein einzelnes Wort innerhalb einer Beschriftung können Sie nicht fett formatieren. Geben Sie einer Frist ein eigenes Feld, wenn sie hervorstechen soll."
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -261,8 +265,8 @@
       "t": "Wie einfach lässt sich ein Flussdiagramm neu anordnen?"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "cb2389ea4dc9",
-      "t": "**Excalidraw eignet sich gut, wenn sich der Plan noch ändert.** Verbundene Pfeile folgen einem Schritt, wenn Sie ihn verschieben. So können Sie einen Ablauf neu anordnen, ohne jede Box erneut zu verbinden. Miro passt besser, wenn Ihr Team auch die daraus entstehenden Aufgaben auf dem Board verfolgen möchte."
+      "h": "e1a77a12f101",
+      "t": "**Sie können ein Flussdiagramm neu anordnen, ohne jedes Feld wieder verbinden zu müssen.** In diesem Startplan folgen die Pfeile dem Build-Schritt, wenn Sie ihn verschieben. Miro eignet sich besser, wenn das Team auch die daraus entstehenden Aufgaben auf dem Board verfolgen muss."
     },
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "31aef7811ff5",
@@ -456,6 +460,26 @@
       "h": "1c0615c05cbb",
       "t": "Excalidraw verwendet die MIT-Lizenz."
     },
+    "orig:miro:plans": {
+      "h": "9ef800c17d05",
+      "t": "Mit Miros kostenlosem Tarif können Sie drei Boards bearbeiten. Miro führt Abstimmungen und einen Timer in seinem kostenpflichtigen Starter-Tarif auf."
+    },
+    "orig:miro:guideLink": {
+      "h": "f9f8298ab311",
+      "t": "Alternativen zu Miro ansehen"
+    },
+    "orig:miro:ch[0].fit": {
+      "h": "c7c0c3ab9e79",
+      "t": "für formelle Diagramme, die an Kunden gehen"
+    },
+    "orig:miro:ch[1].fit": {
+      "h": "45ff9c66694b",
+      "t": "für ein weiteres schnelles Whiteboard, das sich ohne Konto öffnen lässt"
+    },
+    "orig:miro:ch[2].fit": {
+      "h": "955d4c03e755",
+      "t": "für Teams, die bereits mit Figma arbeiten"
+    },
     "hl:excalidraw[0].text": {
       "h": "06b62cede5f7",
       "t": "Ich kann mit meinen Kolleginnen und Kollegen in Echtzeit schnelle Skizzen machen …"
@@ -504,14 +528,6 @@
       "h": "987258b91c64",
       "t": "Keine datierten Veröffentlichungen"
     },
-    "gr:reviews/excalidraw:Excalidraw:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "Miro speichert seine Boards online. Daher würde eine Messung auch Miros Server und Ihre Verbindung einbeziehen."
-    },
-    "gr:reviews/excalidraw:Excalidraw:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:reviews/excalidraw:Miro:Compatibility.s": {
       "h": "9a81b4536024",
       "t": "Wir haben das nicht getestet, da unser Testkonto nur einem bestehenden Miro-Team beitreten konnte."
@@ -519,14 +535,6 @@
     "gr:reviews/excalidraw:Miro:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
-    },
-    "gr:reviews/excalidraw:Miro:Development.s": {
-      "h": "bbbec3ef6960",
-      "t": "Wir haben Miro-Updates aus zehn Monaten gefunden, konnten aber nicht bestätigen, ob im Januar oder März 2026 welche veröffentlicht wurden."
-    },
-    "gr:reviews/excalidraw:Miro:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Keine öffentlichen Einträge"
     },
     "gr:reviews/excalidraw:Miro:Performance.s": {
       "h": "6b2c0a7ce7e1",

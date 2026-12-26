@@ -408,6 +408,118 @@
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
+    "orig:lightroom:plans": {
+      "h": "451ef1dad60b",
+      "t": "Der US-Jahresplan von Adobe kostet **$11.99 pro Monat** und umfasst Lightroom, Lightroom Classic und 1 TB Online-Speicher. Die App fürs Smartphone kannst du kostenlos herunterladen. Kostenpflichtige Upgrades sind verfügbar. Preise geprüft im Dezember 2026."
+    },
+    "orig:lightroom:guideLink": {
+      "h": "ee8612879576",
+      "t": "Kostenlose Lightroom-Alternativen vergleichen"
+    },
+    "orig:lightroom:win.alt": {
+      "h": "86a8ed973d5f",
+      "t": "Eine neblige, violette Heidelandschaft bei Sonnenaufgang in Lightroom, rechts die Regler für Licht und Farbe"
+    },
+    "orig:lightroom:slides[0].alt": {
+      "h": "86a8ed973d5f",
+      "t": "Eine neblige, violette Heidelandschaft bei Sonnenaufgang in Lightroom, rechts die Regler für Licht und Farbe"
+    },
+    "orig:lightroom:slides[1].alt": {
+      "h": "727fb8fd4e74",
+      "t": "Zwei Fotos einer Heidelandschaft bei Sonnenaufgang nebeneinander in Lightroom"
+    },
+    "orig:lightroom:slides[2].alt": {
+      "h": "c90402500d4a",
+      "t": "Das Foto der Heidelandschaft in Lightroom mit roter Überlagerung über dem Himmel und einer Liste von Masken"
+    },
+    "orig:lightroom:slides[3].alt": {
+      "h": "be6a8b6f0a13",
+      "t": "Ein Raster mit Studio-Porträts in Lightroom neben den Steuerelementen für Assisted Culling"
+    },
+    "orig:lightroom:slides[4].alt": {
+      "h": "b702e4a10ff2",
+      "t": "Dasselbe Foto einer Muschel in Lightroom auf einem Desktop, einem Tablet und einem Smartphone geöffnet"
+    },
+    "orig:lightroom:ch[0].fit": {
+      "h": "e6437b3ed5f9",
+      "t": "zum Organisieren einer großen Fotosammlung"
+    },
+    "orig:lightroom:perf.summary": {
+      "h": "440e001a6a71",
+      "t": "darktable hellte 20 RAW-Fotos in etwa anderthalb Sekunden auf, eine Sekunde schneller als Lightroom Classic. Der Export als JPEGs in voller Größe dauerte in darktable etwa 16 Sekunden und in Lightroom Classic etwa acht. RawTherapee lag bei beiden Aufgaben deutlich zurück: mit etwa sechzehneinhalb Sekunden und etwas mehr als einer Minute. Lightroom Classic brauchte etwa fünfeinhalb Sekunden, um die neuen Fotos anzuzeigen. RawTherapee und darktable brauchten höchstens eine halbe Sekunde. RawTherapee öffnet nur den Ordner, während darktable und Lightroom Classic die Fotos zu ihrer Bibliothek hinzufügen. Bei einem großen Export spart Lightroom Classic am meisten Zeit."
+    },
+    "orig:lightroom:perf.scope": {
+      "h": "88906e3a4010",
+      "t": "Medianzeiten für drei Aufgaben mit 20 RAW-Fotos, jeweils fünf Durchläufe · 24. und 25. Dezember 2026"
+    },
+    "orig:lightroom:perf.method": {
+      "h": "0a4bb5899821",
+      "t": "Wir haben darktable 5.8.0 und Lightroom Classic 16.1 am 25. Dezember 2026 sowie RawTherapee 5.13 am 24. Dezember 2026 auf drei Mac minis desselben Modells getestet (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Bei einem standardisierten Geschwindigkeitstest lagen die drei Macs höchstens 4 % auseinander. Jede App erhielt dieselben 20 RAW-Fotos von Canon-, Sony-, Nikon- und Fujifilm-Kameras. Jede Aufgabe wurde fünfmal ausgeführt, gewertet wurde die mittlere Zeit. Die JPEGs wurden mit Qualität 90 in sRGB gespeichert. Die Zeitmessung endet, sobald sich das Bild nicht mehr verändert oder die letzte Datei fertig ist. Für jede Aufgabe erhält eine App ohne Abzug eine Zehntelsekunde. Eine separate Person prüfte die Bilder, ohne die Zeiten zu kennen."
+    },
+    "orig:lightroom:perf.limits": {
+      "h": "abfc6cdcf2bc",
+      "t": "Das Anzeigen neuer Fotos wird gemessen, bis alle 20 Vorschaubilder fertig sind. RawTherapee öffnet nur den Ordner. darktable und Lightroom Classic fügen die Fotos zu ihrer Bibliothek hinzu. Die Zeit von Lightroom Classic beginnt, sobald unser Timer den Ordner an die App übergibt, da die App den Ordner nicht selbst öffnet. Diese Übergabe zählt mit. Bei RawTherapee beginnt die Zeit mit einem Klick auf den Ordner, bei darktable mit „add to library...“. Die Übergabe dauerte 0.05 Sekunden. Ohne sie läge die Wertung von Lightroom Classic bei 32.3, weiterhin eine D. Beim Aufhellen wird +1.00 auf alle 20 Fotos angewendet, bis jedes Vorschaubild die neue Version zeigt. darktable zeigt die aufgehellten Fotos mit 1.70 an, da es jedem RAW-Foto selbstständig 0.70 hinzufügt. Vor jedem Durchlauf haben wir die gespeicherten Vorschaubilder von RawTherapee geleert. Lightroom Classic und darktable starteten jeden Durchlauf mit einer leeren Bibliothek. In Lightroom Classic und darktable haben wir die Tooltips deaktiviert, die sonst erscheinen, wenn der Mauszeiger auf einer Schaltfläche stehen bleibt. In darktable haben wir statt der üblichen fünf acht Fotos hintereinander ausgewählt, damit alle 20 auf dem Bildschirm zu sehen waren. Die JPEG-Qualitätsskalen der Apps unterscheiden sich, daher entspricht Qualität 90 nicht exakt derselben Einstellung in allen drei Apps. Wäre einer der Macs 5 % schneller oder langsamer, würden alle Buchstabennoten gleich bleiben. Der Timer war so eingestellt, dass er stoppt, wenn eine andere App in den Vordergrund tritt. Wir haben jedoch nicht erfasst, ob kurzzeitig etwas das Fenster verdeckt hat. Die Importeinstellungen von Lightroom Classic wurden praktisch überprüft, aber nicht in jedem Durchlauf erneut."
+    },
+    "orig:lightroom:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir die Zeit gemessen, mit allen Durchläufen"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.heading": {
+      "h": "a319afab01c1",
+      "t": "Kannst du den Himmel abdunkeln, ohne die Blumen zu verändern?"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.body": {
+      "h": "70aeb19b08d2",
+      "t": "**Mit einem Verlauf klingt die Anpassung oberhalb der Blumen aus.** Die rote Überlagerung in LightCraft für Mac zeigt, wo der Himmel abgedunkelt wird."
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.img[0].alt": {
+      "h": "76a8fb44a96a",
+      "t": "Das Foto der Heidelandschaft in LightCraft mit roter Überlagerung über dem Himmel und einem Bedienfeld mit Maskenwerkzeugen"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA und J. Hester (Arizona State University)"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
     "gr:reviews/lightcraft:Adobe Lightroom:Compatibility.s": {
       "h": "fc6f02fe9c28",
       "t": "Wir haben nicht geprüft, ob Lightroom Anpassungen bearbeitbar lässt, wenn exportierte RAW-Fotos erneut geöffnet werden."

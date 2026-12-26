@@ -13,8 +13,8 @@
       "t": "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android und Web"
     },
     "rev:super-productivity:v.intro": {
-      "h": "f17726345766",
-      "t": "**Super Productivity passt zu dir, wenn du dich am Ende des Tages fragst, wo die Zeit geblieben ist.** Die Anleitung beschreibt einen Timer für jede Aufgabe. So kannst du die geplante Zeit mit der tatsächlich benötigten vergleichen. Todoist erfordert weniger Aufwand, wenn du nur eine Liste mit Fristen brauchst."
+      "h": "f30774f04e86",
+      "t": "**Super Productivity eignet sich für alle, die sich am Ende des Tages fragen, wo die Stunden geblieben sind.** Der Leitfaden beschreibt einen Timer für jede Aufgabe. So können Sie die geplante Zeit mit der tatsächlich benötigten vergleichen.\n\nTodoist erfordert weniger Aufwand, wenn Sie nur eine Liste mit Fristen brauchen."
     },
     "rev:super-productivity:v.good[0]": {
       "h": "f6288d9b6604",
@@ -65,8 +65,8 @@
       "t": "Was verrät dir der Timer, das eine Aufgabenliste nicht kann?"
     },
     "rev:super-productivity:body": {
-      "h": "8231e8a2bc71",
-      "t": "**Eine Aufgabe kann pünktlich fertig werden und trotzdem doppelt so lange dauern wie erwartet.** Angenommen, du hast für die Prüfung eines Angebots eine halbe Stunde eingeplant. Wenn der Timer eine Stunde anzeigt, weißt du, wo die zusätzliche halbe Stunde geblieben ist."
+      "h": "f8bbd88ea1b0",
+      "t": "**Eine Aufgabe kann pünktlich erledigt sein und trotzdem doppelt so lange dauern wie erwartet.** Angenommen, Sie planen eine halbe Stunde ein, um einen Vorschlag zu prüfen.\n\nWenn der Timer eine Stunde anzeigt, wissen Sie, wo die zusätzliche halbe Stunde geblieben ist."
     },
     "rev:super-productivity:result": {
       "h": "dcfdf08851d7",
@@ -97,8 +97,8 @@
       "t": "Kannst du deine Todoist-Aufgaben in Super Productivity übernehmen?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "437133a31627",
-      "t": "Der Importer verbindet sich über einen Schlüssel mit deinem Konto, den du in den Todoist-Einstellungen kopierst. **Behandle diesen Schlüssel wie ein Passwort.** Super Productivity zeigt dir die gefundenen Daten, bevor etwas hinzugefügt wird."
+      "h": "d1a5d055b9bb",
+      "t": "Der Importer verbindet sich mit Ihrem Konto über einen Schlüssel, den Sie in den Einstellungen von Todoist kopieren. **Behandeln Sie diesen Schlüssel wie ein Passwort.**\n\nSuper Productivity zeigt Ihnen vor dem Hinzufügen, was gefunden wurde."
     },
     "rev:super-productivity:compat.evidence": {
       "h": "ec2e2d8646d8",
@@ -271,6 +271,18 @@
     "rev:super-productivity:note:import": {
       "h": "2af2637db8cd",
       "t": "Todoist öffnet CSV-Dateien und Listen aus Microsoft To Do. In der Anleitung von Super Productivity wird beschrieben, wie Sie Daten aus Todoist importieren."
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist ist kostenlos und umfasst fünf persönliche und fünf Team-Projekte. Pro kostet bei jährlicher Zahlung $5 pro Monat oder $7 bei monatlicher Zahlung. Business kostet bei jährlicher Zahlung $8 pro Person und Monat oder $10 bei monatlicher Zahlung. Steuern kommen hinzu. Jeder Tarif erlaubt 300 offene Aufgaben pro Projekt. Stand: Dezember 2026."
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "Todoist-Alternativen ansehen"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "Todoist auf der Website ansehen"
     },
     "hl:super-productivity[0].text": {
       "h": "c16c57cdf797",

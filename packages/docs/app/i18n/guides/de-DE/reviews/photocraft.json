@@ -68,6 +68,14 @@
       "h": "06dad348b9e9",
       "t": "Eine Eule, deren Hintergrund in PhotoCraft größtenteils noch sichtbar ist"
     },
+    "rev:photocraft:slides[3].alt": {
+      "h": "315eff785501",
+      "t": "Eine Blattform in einer erfundenen Tuschezeichnung in PhotoCraft ausfüllen."
+    },
+    "rev:photocraft:slides[3].clip.alt": {
+      "h": "315eff785501",
+      "t": "Eine Blattform in einer erfundenen Tuschezeichnung in PhotoCraft ausfüllen."
+    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "Ein geschichtetes Weltraumplakat in PhotoCraft mit sichtbarem Ebenenbedienfeld"
@@ -424,65 +432,181 @@
       "h": "4c067a4c65ac",
       "t": "Typografievergleich ansehen"
     },
-    "rev:photocraft:qa[0][0]": {
-      "h": "c7027f0d1464",
-      "t": "Kann ich eine PhotoCraft-Datei an jemanden schicken, der Photoshop verwendet?"
+    "orig:photoshop:plans": {
+      "h": "f62b7c325b25",
+      "t": "Das Photography-Abo von Adobe umfasst Photoshop und Lightroom und kostet im US-Jahresabo $19.99 pro Monat, monatlich abgerechnet. Wenn Sie das Abo für Lightroom behalten, sparen Sie durch den Wechsel des Editors nichts. Preise geprüft im Dezember 2026."
     },
-    "rev:photocraft:qa[0][1]": {
-      "h": "bdd9391b26a6",
-      "t": "**Schicken Sie eine PSD-Datei und ein Referenzbild mit.** Die PSD-Datei enthält Ebenen, die Ihre Kollegin oder Ihr Kollege bearbeiten kann. Anhand einer PNG-Datei lässt sich erkennen, ob eine Überschrift verrutscht ist oder sich die Farbe geändert hat, bevor die Bearbeitung beginnt."
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "Kostenlose Photoshop-Alternativen vergleichen"
     },
-    "rev:photocraft:qa[0][2]": {
-      "h": "77223535879a",
-      "t": "Reiseplakat ansehen"
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "Photoshop mit demselben Foto eines Alpensees geöffnet"
     },
-    "rev:photocraft:qa[1][0]": {
-      "h": "572f883c0dd3",
-      "t": "Kann ich meine Photoshop-Plug-ins weiterverwenden?"
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Ein Sonnenuntergang in Photoshop mit geöffneten Eigenschaften für „Curves“"
     },
-    "rev:photocraft:qa[1][1]": {
-      "h": "d869bab0790a",
-      "t": "**Photoshop-Plug-ins lassen sich in PhotoCraft nicht laden.** Wenn Sie für Retuschen oder den Stapel-Export auf eines angewiesen sind, prüfen Sie vor dem Wechsel, ob PhotoCraft ein entsprechendes Werkzeug bietet."
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Riviera-Poster mit denselben Ebenen in Photoshop"
     },
-    "rev:photocraft:qa[1][2]": {
-      "h": "48909e38b5f7",
-      "t": "Werkzeuge vergleichen"
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "zum Bearbeiten im Browser ohne Installation"
     },
-    "rev:photocraft:qa[2][0]": {
-      "h": "938db79a3fac",
-      "t": "Kann ich eine Maske ändern, nachdem ich ein Projekt erneut geöffnet habe?"
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "zum Zeichnen und digitalen Malen"
     },
-    "rev:photocraft:qa[2][1]": {
-      "h": "ace4fa0f68a1",
-      "t": "**Ja.** In der Mac-App von PhotoCraft haben wir ein gespeichertes Projekt erneut geöffnet und dieselbe Maske weiter bemalt. Wenn die Arbeitsfläche veraltet wirkt, öffnen Sie das Projekt erneut, um sie zu aktualisieren."
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "Wie genau stimmen die Farben überein?"
     },
-    "rev:photocraft:qa[2][2]": {
-      "h": "617f846ce27b",
-      "t": "Vergleich der Bildbearbeitungsprogramme ansehen"
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "Alle drei Mac-Apps behielten die 12 Ebenen in diesem Hubble-Foto bei. Nur zwei behielten die Farben bei. Photoshop gab das Original exakt wieder, und PhotoCrafts Version war kaum davon zu unterscheiden. Compositor färbte den Nebel gelb. Jeder Pixel im PNG hatte einen Blauwert von null."
     },
-    "rev:photocraft:qa[3][0]": {
-      "h": "40c4166c32a2",
-      "t": "Kann PhotoCraft einen Hintergrund entfernen?"
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Grüne und goldene Wolken im Käfernebel, identisch mit dem Original in Photoshop"
     },
-    "rev:photocraft:qa[3][1]": {
-      "h": "3885535f91ff",
-      "t": "In der Mac-App von PhotoCraft blieb nach einem Klick ein Großteil des Hintergrunds um unsere Eule erhalten. Ein Rahmen half, aber die Kanten mussten wir trotzdem noch bereinigen."
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "Dieselben grünen Schatten und goldenen Lichter in PhotoCraft"
     },
-    "rev:photocraft:qa[3][2]": {
-      "h": "df6c6447ef65",
-      "t": "Freistellungen vergleichen"
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Die Wolken und Schatten werden in Compositor gelb"
     },
-    "rev:photocraft:qa[4][0]": {
-      "h": "0d1739c18369",
-      "t": "Kann ich das Bild in einem Smart Object austauschen?"
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
     },
-    "rev:photocraft:qa[4][1]": {
-      "h": "5a78ed52349e",
-      "t": "**Ja, bei dem mehrschichtigen Poster, das wir ausprobiert haben.** In der Mac-App von PhotoCraft aktualisierte ein Austausch beide Kopien und erhielt Maske und Weichzeichnung. Wenn das Bild in eine Form gebogen ist, etwa eine wehende Flagge, kann PhotoCraft das neue Bild ohne Warnung flach einsetzen. Verwenden Sie für solche Dateien weiterhin Photoshop."
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
     },
-    "rev:photocraft:qa[4][2]": {
-      "h": "565c47e8d8d9",
-      "t": "Sieh dir an, wie die Funktionen im Vergleich abschneiden"
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "Beide Farbtests ansehen"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "Können Sie eine Photoshop-Vorlage weiterbearbeiten?"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "Ein Reiseplakat sollte sich leicht wiederverwenden lassen. Ändern Sie die Stadt und behalten Sie das Design bei. Als wir in den Mac-Apps Nizza durch Lyon ersetzten, exportierten Photoshop und PhotoCraft den vollständigen Namen. Compositors PNG endete bei LYO."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "Auch in Photoshop kann eine fehlende Schriftart das Layout verändern. Hier war Arial Bold auf demselben Mac für alle drei Apps installiert. PhotoCrafts PSD behielt den Namen zur Bearbeitung in Photoshop bei. Compositor 1.9.5 wandelte ihn in ein Bild um, samt fehlendem Buchstaben."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "Riviera-Reiseplakat mit NICE über dem Datum, unter den Hügeln und der untergehenden Sonne"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "Bearbeitbares Poster herunterladen (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "LYON in Photoshop mittig über dem Datum"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "Alle vier Buchstaben von LYON in PhotoCraft über dem Datum"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "In Compositor erscheint über dem Datum nur LYO"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "Originalschrift und Exporte vergleichen"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "Ebenen und Smart Objects"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "Wenn ein Kunde nächste Woche ein Produktfoto austauschen muss, bleibt mit einem Smart Object das Originalmotiv im Layout verfügbar. In den beiden kleinen Beispieldateien mit Smart Objects behielt PhotoCraft sie als Smart Objects bei. Compositor wandelte sie in gewöhnliche Bildebenen um. Sie können die Bilder weiterhin verschieben, verlieren aber die Verknüpfung zu den Originalen."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "Dateiergebnisse ansehen"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "Bei welcher Freistellung bleiben die feinen Federn erhalten?"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop behielt die feinen Federn um das Gesicht der Eule mit einem Klick bei. **PhotoCraft ließ einen Großteil des Hintergrunds stehen.** Ein Rahmen um die Eule half, schnitt aber feine Federn ab. Compositor entfernte fast den gesamten Hintergrund. Ein schmaler Rand und ein Fleck zwischen den Ohrfedern blieben zurück. Das sind die Mac-Apps PhotoCraft 0.24.6 und Compositor 2.1.1."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Eine in Photoshop sauber freigestellte Eule, deren Ebenenmaske im Eigenschaftenbereich zu sehen ist"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "Dieselbe Eule in PhotoCraft nach einem Klick, der größte Teil des Hintergrunds ist noch vorhanden"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "Die Eule in PhotoCraft nach dem Ziehen eines Rahmens um sie herum, mit Hintergrund hinter dem Kopf und zwischen den Ohren"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "Dieselbe in Compositor freigestellte Eule, mit einem Hintergrundfleck zwischen den Federn des linken Ohrs"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "Wie viel Arbeit bleibt nach dem Entfernen eines großen Objekts?"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**Sehen Sie sich den Hügel hinter dem Bus an.** Die Wüste in Photoshop wirkt größtenteils glaubwürdig. Compositor schnitt den Hügel scharf ab und verwischte den Himmel. PhotoCraft wiederholte Felsmuster und ließ eine Kontur zurück, die noch bereinigt werden muss. Kleine helle Sterne vor einem weichen Hintergrund wurden in allen drei Mac-Apps sauber entfernt."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Ein verlassener Bus in der Wüste, in Compositor mit dem Lasso umrandet"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Der Bus in Photoshop durch Wüstenboden ersetzt"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Der Bus in Compositor durch Wüstenboden ersetzt, mit scharf abgeschnittenem Hügel und einem hellen, verwischten Himmelsfleck"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "Der Bus in PhotoCraft mit grob wiederholtem Fels bedeckt"
     },
     "hl:photocraft[0].text": {
       "h": "0e6a6dd56e5a",

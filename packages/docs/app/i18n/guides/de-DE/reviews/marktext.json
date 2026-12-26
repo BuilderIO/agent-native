@@ -17,8 +17,8 @@
       "t": "MarkText ist ein kostenloser Markdown-Editor für Mac, Windows und Linux, der ähnlich wie Typora funktioniert. Nach vier Jahren Pause wird die App wieder aktualisiert."
     },
     "rev:marktext:v.intro": {
-      "h": "edf6590fe51e",
-      "t": "**MarkText ist eine gute Alternative zu Typora, wenn Sie einfache Notizen schreiben.** Testen Sie die App zuerst mit einer Kopie, bevor Sie ein Dokument mit Tabellen öffnen. Bei zwei Dateien, die wir unter Linux getestet haben, wurde beim Speichern einer Titeländerung Text aus Tabellen gelöscht, den wir nicht bearbeitet hatten."
+      "h": "f06a7751d842",
+      "t": "**MarkText ist eine gute Alternative zu Typora, wenn Sie einfache Notizen schreiben.** Testen Sie es erst mit einer Kopie, bevor Sie ein Dokument mit Tabellen öffnen.\n\nIn zwei Dateien, die wir unter Linux getestet haben, wurde beim Speichern einer Änderung am Titel Text aus Tabellen gelöscht, den wir nicht angerührt hatten."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -65,8 +65,8 @@
       "t": "Ist MarkText wirklich wie Typora?"
     },
     "rev:marktext:body": {
-      "h": "a47df764e206",
-      "t": "Die App basiert auf derselben Idee. **Sie schreiben auf einer Seite, und Markdown wird direkt an Ort und Stelle in fertig formatierten Text umgewandelt.** In beiden Apps können Sie alles außer dem gerade bearbeiteten Abschnitt abblenden. Eine Person, die Typora gekauft hatte, nannte MarkText 2022 „vielleicht zu 85 % fertig“."
+      "h": "2da0666a850c",
+      "t": "Beide Apps folgen demselben Prinzip. **Sie schreiben auf einer Seite, und Markdown wird direkt an Ort und Stelle in fertigen Text umgewandelt.**\n\nIn beiden Apps können Sie alles außer dem gerade bearbeiteten Abschnitt abblenden. Eine Person, die Typora gekauft hatte, nannte MarkText 2022 „vielleicht zu 85 % fertig“."
     },
     "rev:marktext:result": {
       "h": "42553c699cee",
@@ -173,8 +173,8 @@
       "t": "Kann MarkText Tabellen ohne die Zeichen bearbeiten?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
-      "h": "44c54618eb54",
-      "t": "**Ja, bei selbst erstellten Tabellen, weniger gut bei eingefügten.** Wählen Sie die gewünschte Anzahl an Zeilen und Spalten und geben Sie dann Text in die Zellen ein. Mit der Tabulatortaste wechseln Sie zur nächsten Zelle. Laut Anleitung können Sie Zeilen und Spalten per Ziehen neu anordnen. Als wir zwei Zeilen einfachen Text mit Tabulatoren zwischen den Werten einfügten, landete alles in einer einzigen Zelle. Auch in Typora können Sie die Tabellengröße auswählen und Text in die Zellen eingeben. Tabellen sind also kein Grund für einen Wechsel."
+      "h": "8595e2ddfafc",
+      "t": "**Ja, für selbst erstellte Tabellen, weniger für eingefügte.** Sie wählen die Größe der Tabelle und schreiben direkt in die Zellen, ohne sichtbare Markdown-Symbole. Außerdem können Sie Zeilen und Spalten per Ziehen neu anordnen.\n\nEingefügter Text mit Tabulatoren kann in einer einzigen Zelle landen. Prüfen Sie eingefügte Tabellen daher, bevor Sie sich darauf verlassen. Auch in Typora können Sie eine Größe wählen und in die Zellen schreiben. Tabellen sind also kein Grund für einen Wechsel."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
       "h": "541b4f938d6c",
@@ -189,8 +189,8 @@
       "t": "Kann ich in MarkText einen ganzen Ordner mit Notizen verwalten?"
     },
     "rev:marktext:story:folders-in-marktext.body": {
-      "h": "c039c99ec43e",
-      "t": "Ja. **Öffnen Sie einen Ordner, und seine Dateien erscheinen neben Ihrer Seite. Sie können sie alle auf einmal durchsuchen.** Klicken Sie auf einen Treffer, um die Datei zu öffnen. Dateien werden in Tabs geöffnet. In der neuesten Version können Sie einem Fenster mehrere Ordner hinzufügen. Wie Typora unterstützt MarkText keine Verknüpfungen zwischen Notizen in der Form [[note name]]. Nutzer fragen seit Jahren in beiden Apps danach. Für miteinander verknüpfte Notizen können Sie Zettlr ausprobieren."
+      "h": "700edd34dc99",
+      "t": "**Öffnen Sie einen Ordner, und seine Dateien erscheinen neben Ihrer Seite. Sie können sie gemeinsam durchsuchen.** Klicken Sie auf einen Treffer, um die Datei zu öffnen.\n\nDateien werden in Tabs geöffnet. In der neuesten Version können Sie einem Fenster mehr als einen Ordner hinzufügen.\n\nWie Typora unterstützt MarkText keine Verknüpfungen zwischen Notizen im Format [[note name]]. Nutzerinnen und Nutzer wünschen sich diese Funktion in beiden Apps seit Jahren. Wenn Sie Notizen miteinander verknüpfen möchten, sehen Sie sich Zettlr an."
     },
     "rev:marktext:story:folders-in-marktext.credit[0]": {
       "h": "a3e52a22bfcb",
@@ -205,8 +205,8 @@
       "t": "Kann MarkText eine PDF- oder Word-Datei speichern?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "1f3f0dc40cd3",
-      "t": "**Laut Anleitung unterstützt MarkText den PDF-Export. Für Word-Dateien ist ein zusätzliches Programm nötig.** Für PDFs und Webseiten beschreibt die Anleitung drei Stile sowie Einstellungen für Papiergröße, Ränder, Kopf- und Fußzeilen. MarkText und Typora verwenden für Word-Dateien das kostenlose Hilfsprogramm Pandoc. Den PDF- oder Word-Export in MarkText haben wir nicht getestet.\n\n**Wählen Sie Typora, wenn Sie Seitenzahlen brauchen.** Die Exportanleitung erklärt, wie Sie sie hinzufügen. Der Wunsch nach Seitenzahlen für MarkText ist noch offen. Eine Webseite haben wir unter Linux exportiert. Dabei verwies ein Bild weiterhin auf unseren eigenen Computer. Prüfen Sie diese Links, bevor Sie die Seite veröffentlichen."
+      "h": "45a7c38cecfe",
+      "t": "**Laut Anleitung unterstützt MarkText den PDF-Export. Für Word-Dateien brauchen Sie ein zusätzliches Programm.**\n\nFür PDF-Dateien oder Webseiten beschreibt die Anleitung drei Stile sowie Einstellungen für Papiergröße, Ränder, Kopf- und Fußzeilen. MarkText und Typora verwenden beide das kostenlose Hilfsprogramm Pandoc für Word-Dateien.\n\nWir haben den PDF- oder Word-Export in MarkText nicht getestet.\n\n**Wählen Sie Typora, wenn Sie Seitenzahlen brauchen.** Die Exportanleitung zeigt, wie Sie sie hinzufügen.\n\nDie Anfrage für Seitenzahlen in MarkText ist noch offen. Wir haben unter Linux eine Webseite exportiert, und ein Bild verwies weiterhin auf unseren eigenen Computer.\n\nPrüfen Sie solche Links, bevor Sie etwas veröffentlichen."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -225,8 +225,8 @@
       "t": "Sind meine Dateien in MarkText sicher?"
     },
     "rev:marktext:story:files-in-marktext.body": {
-      "h": "62d5774d95bb",
-      "t": "Bewahren Sie Kopien auf, denn hier hat MarkText Schwierigkeiten. **Wenn Sie eine Zeile ändern, können sich an anderer Stelle Leerzeilen und Abstände ändern.** Das ist lästig, wenn Sie Dateien über Git teilen, wo jede Änderung protokolliert wird.\n\n**Bei Tabellen ist das Risiko größer.** Unter Linux gingen in zwei technischen Dateien die Enden von Tabellenzeilen verloren: 212 Zeilen und etwa 8.000 Wörter in der einen Datei, zwei Zeilen in der anderen. In beiden Fällen stand ein | innerhalb einer Zelle. Der Text fehlte bereits beim Öffnen. Durch das Speichern nach einer reinen Titeländerung wurde er endgültig entfernt. Bei einem erneuten Versuch passierte dasselbe. Wenn wir zuerst in der Quelltextansicht (Ctrl+E) bearbeiteten, blieb der Text erhalten.\n\nMarkText hat auch schon ganze Änderungen verloren. Versionen bis 0.23 konnten geschlossen werden, ohne nach dem Speichern zu fragen. Der Text war beim nächsten Öffnen meist wieder da, doch eine Person berichtete, ihn zweimal verloren zu haben. Laut den Entwicklern fragt Version 0.24 jetzt nach. Unter Linux erschien eine nicht gespeicherte Überschrift wieder, nachdem wir Version 0.24.0 zum Beenden gezwungen hatten. Speichern Sie alles, bevor Sie von 0.23 aktualisieren, denn die neue Version stellt nicht gespeicherten Text nicht automatisch wieder her. Er befindet sich möglicherweise noch in einer Datei, die die alte Version auf Ihrem Computer hinterlassen hat. Die automatische Speicherung ist zunächst ausgeschaltet."
+      "h": "be4255b16c17",
+      "t": "**Speichern Sie alles, bevor Sie von 0.23 aktualisieren.** Versionen bis einschließlich 0.23 konnten sich schließen, ohne nach dem Speichern zu fragen. Nicht gespeicherter Text aus der alten Version wird in der neuen nicht automatisch wiederhergestellt.\n\nNutzerinnen und Nutzer haben berichtet, dass dabei ganze Bearbeitungen verloren gingen, bei einer Person sogar zweimal, obwohl der Text beim nächsten Start von MarkText meist wieder auftauchte. Laut den Entwicklern fragt Version 0.24 vor dem Schließen nun nach.\n\nUnter Linux wurde eine nicht gespeicherte Überschrift in Version 0.24.0 wiederhergestellt, nachdem wir das Programm zum Beenden gezwungen hatten. Auto Save ist weiterhin deaktiviert, bis Sie es einschalten. Text aus der alten Version kann außerdem noch in einer Datei auf Ihrem Computer liegen.\n\nWenn Sie eine Zeile ändern, können sich an anderer Stelle Leerzeilen und Abstände ändern. Das ist lästig, wenn Sie Dateien über Git teilen, wo jede Änderung aufgezeichnet wird. Bewahren Sie daher Kopien auf.\n\n**Bei Tabellen ist das Risiko größer.** Unter Linux gingen in zwei technischen Dateien die Enden von Tabellenzeilen verloren. In beiden Fällen stand ein | in einer Zelle: In einer Datei fehlten die Enden von 212 Zeilen und etwa 8,000 Wörtern, in der anderen zwei Zeilen.\n\nDer Text fehlte bereits beim Öffnen. Durch das Speichern einer Änderung nur am Titel wurde er endgültig gelöscht. Beim erneuten Speichern trat dasselbe Ergebnis auf. Wenn wir zuerst in der Quellansicht (Ctrl+E) bearbeiteten, blieb der Text erhalten."
     },
     "rev:marktext:story:files-in-marktext.img[0].alt": {
       "h": "65f53d617b08",
@@ -379,6 +379,50 @@
     "rev:marktext:note:phone": {
       "h": "948c037d1eb0",
       "t": "Beide sind nur für Computer verfügbar."
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora kostet einmalig $14.99 vor Steuern und gilt für eine Person auf drei Geräten. Die App ist 15 Tage kostenlos. Stand: Dezember 2026."
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "Alternativen zu Typora ansehen"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "Typora mit einem Ausstellungsplan mit dem Titel Thirty-six Views of Mount Fuji, Hokusais Großer Welle und einer Checkliste"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "Typora mit einer Tabelle aus acht Hokusai-Drucken, ihren Größen, Räumen und ihrem Status"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "Typora mit Hokusais Red Fuji über der Beschriftung daneben und einer nummerierten Liste von Räumen"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "Typora mit passenden Dateien in der Seitenleiste und dem hervorgehobenen Suchbegriff im geöffneten Dokument"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "für verknüpfte Notizen, wenn Open Source für Sie keine Rolle spielt"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "Können Sie mehrere Kapitel als ein Dokument exportieren?"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**In Zettlr können Sie die Kapitel und ihre Reihenfolge auswählen.** Notizen können im selben Ordner bleiben, ohne im Export zu erscheinen. Wenn Sie ein Kapitel hinzufügen oder umbenennen, müssen Sie die Liste von Hand aktualisieren. Die Anfrage für diese Funktion in Typora ist noch offen."
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Zettlr in der Vorschau mit vier Kapiteln links und dem Inhaltsverzeichnis des geöffneten Kapitels rechts"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "So richten Sie ein Projekt in Zettlr ein"
     },
     "gr:reviews/marktext:MarkText:Performance.s": {
       "h": "901377a7ebb1",

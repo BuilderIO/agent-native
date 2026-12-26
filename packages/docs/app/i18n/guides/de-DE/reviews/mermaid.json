@@ -500,6 +500,54 @@
       "h": "2605746ac3d2",
       "t": "Mermaid Live Editor steht unter der MIT-Lizenz."
     },
+    "orig:lucidchart:plans": {
+      "h": "6cb25b758301",
+      "t": "Im kostenlosen Tarif von Lucidchart können Sie drei Diagramme bearbeiten."
+    },
+    "orig:lucidchart:guideLink": {
+      "h": "41918947e2aa",
+      "t": "Lucidchart-Alternativen ansehen"
+    },
+    "orig:lucidchart:ch[0].fit": {
+      "h": "2323f7304df6",
+      "t": "für Büros, die täglich Visio-Dateien austauschen"
+    },
+    "orig:lucidchart:ch[1].fit": {
+      "h": "da34e12f32ef",
+      "t": "für präzise Zeichnungen auf einem Mac"
+    },
+    "orig:lucidchart:perf.summary": {
+      "h": "2932cb5c9626",
+      "t": "Excalidraw war bei allen drei Aufgaben schneller. Bei einem Diagramm mit 3,240 Sitzplätzen dauerte das Öffnen etwa 31 ms weniger, das Verschieben aller Sitzplätze etwa 49 ms weniger. Den Unterschied beim Rückgängigmachen würden Sie wahrscheinlich am ehesten bemerken. In Excalidraw dauerte es pro Diagramm etwa 0.17 Sekunden, in draw.io 0.37 Sekunden. Zwei Rückgängig-Aktionen in Excalidraw dauerten in Runde eins jeweils etwa 0.4 Sekunden. Beide Ergebnisse sind berücksichtigt."
+    },
+    "orig:lucidchart:perf.scope": {
+      "h": "289b1890d2c8",
+      "t": "Median der Gesamtzeit für acht Sitzpläne über drei Runden · 26. Dezember 2026"
+    },
+    "orig:lucidchart:perf.method": {
+      "h": "0614264b7f17",
+      "t": "Am 26. Dezember 2026 haben wir unsere lokalen Kopien des vollständigen draw.io-Webeditors 33.0.9 und von Excalidraw 0.18.1 offline in unseren Testseiten ausgeführt. Wir haben headless Chrome 159.0.8154.113 auf einem M4 Mac mini mit 10 CPU-Kernen, 16 GB Arbeitsspeicher und macOS 26.6.2 verwendet. Wir haben abwechselnd den jeweils anderen Editor zuerst getestet. Jede angegebene Zeit ist der mittlere Gesamtwert aus drei Runden mit jeweils acht Diagrammen. Unterschiede von bis zu 100 ms pro Diagramm haben wir als gleich gewertet. Daher hat nur die Zeit zum Rückgängigmachen draw.io Punkte gekostet."
+    },
+    "orig:lucidchart:perf.limits": {
+      "h": "8ca6560a2e5a",
+      "t": "Wir haben jede Aktion so lange gemessen, bis das fertige Diagramm angezeigt wurde und die Seite wieder reagierte. Vor der Messung des Ziehens haben wir die Sitzplätze ausgewählt. Beim Öffnen ist die Chrome-Rückfrage enthalten, ob ein bearbeitetes draw.io-Diagramm verlassen werden soll. Wir haben sie automatisch bestätigt. Das dauerte in einer separaten Prüfung etwa 11 ms pro Rückfrage und änderte die Bewertung nicht. Lucidchart war nicht Teil dieses Tests. Die Ergebnisse gelten nicht für gehostete Dienste, die draw.io-Desktop-App oder Diagramme mit Text und Verbindungslinien."
+    },
+    "orig:lucidchart:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "orig:lucidchart:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "Diagramme öffnen"
+    },
+    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "Sitzplätze verschieben"
+    },
+    "orig:lucidchart:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "Verschiebungen rückgängig machen"
+    },
     "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
       "h": "3b19ec672af9",
       "t": "Wir haben das nicht getestet, da wir kein separates Lucidchart-Testkonto haben."

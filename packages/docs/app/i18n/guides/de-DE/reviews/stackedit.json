@@ -17,8 +17,8 @@
       "t": "StackEdit ist ein kostenloser Markdown-Editor, der im Browser läuft. Anders als Typora zeigt er den Schreibbereich und die fertige Seite nebeneinander."
     },
     "rev:stackedit:v.intro": {
-      "h": "3056948ecbc2",
-      "t": "**StackEdit eignet sich für einen kurzen Beitrag, den Sie in einem Browser-Tab fertigstellen können.** Bewahren Sie das Original längerer Dokumente auf. Bei zwei importierten Dateien ging alles nach Zeichen 250,000 verloren. Eine gespeicherte Kopie bringt den fehlenden Schluss nicht zurück."
+      "h": "b2c3f6e1caa8",
+      "t": "**StackEdit eignet sich für einen kurzen Beitrag, den Sie in einem Browser-Tab fertigstellen können.** Bewahren Sie das Original auf, wenn der Text länger ist.\n\nBei zwei importierten Dateien fehlte alles nach Zeichen 250,000. Auch eine gespeicherte Kopie bringt den fehlenden Schluss nicht zurück."
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",
@@ -61,8 +61,8 @@
       "t": "Wie fühlt sich StackEdit im Vergleich zu Typora an?"
     },
     "rev:stackedit:body": {
-      "h": "ba9ca7a35c7c",
-      "t": "Typoras Anleitung zeigt, wie beim Tippen auf einer einzelnen Seite Formatierungen die Markdown-Symbole ersetzen. StackEdit bietet zwei Bereiche. **Sie schreiben links und sehen rechts die fertige Seite**, beide scrollen gemeinsam. Wenn Sie genau sehen möchten, was Sie getippt haben, fallen Ihnen in StackEdit Fehler leicht auf. Wenn Sie Symbole ablenken, ist Typora übersichtlicher."
+      "h": "fb1490384dac",
+      "t": "Die Anleitung von Typora zeigt, wie beim Tippen auf einer einzelnen Seite die Formatierung die Markdown-Zeichen ersetzt. StackEdit bietet Ihnen stattdessen zwei Bereiche.\n\n**In StackEdit lassen sich Fehler leichter erkennen, weil Ihr eingegebener Text neben der fertig formatierten Seite sichtbar bleibt.** Beide Bereiche scrollen gemeinsam.\n\nWenn Sie die Zeichen ablenken, ist Typora übersichtlicher."
     },
     "rev:stackedit:result": {
       "h": "7c8b963a05e9",
@@ -161,8 +161,8 @@
       "t": "Sehen Sie beim Schreiben die fertige Seite?"
     },
     "rev:stackedit:story:preview-while-you-write.b[0].t[0]": {
-      "h": "d61f69cac67b",
-      "t": "**Ja, beide Seiten scrollen gemeinsam.** Sie tippen links Markdown, während rechts die fertige Seite aktualisiert wird. So können Sie eine Zeile zu einer Checkliste hinzufügen und sie gleich abhaken. **Bilder, die neben einer Markdown-Datei gespeichert sind, werden nicht mit übernommen.** Prüfen Sie deshalb Seiten mit Bildern, bevor Sie sie teilen."
+      "h": "41824043aa86",
+      "t": "**Ja, und beide Seiten scrollen gemeinsam.** Sie tippen links Markdown, während sich rechts die fertige Seite aktualisiert. **Bilder, die neben einer Markdown-Datei gespeichert sind, werden nicht mit übernommen**, prüfen Sie daher eine Seite mit Bildern, bevor Sie sie teilen."
     },
     "rev:stackedit:story:preview-while-you-write.clip.alt": {
       "h": "5e4505cae4b4",
@@ -299,6 +299,50 @@
     "rev:stackedit:rep:fb[0].q[3].source": {
       "h": "816df8a68d4a",
       "t": "GitHub, 2025"
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora kostet einmalig $14.99 zuzüglich Steuern, für eine Person auf drei Geräten. Sie können es 15 Tage kostenlos nutzen. Stand: Dezember 2026."
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "Alternativen zu Typora ansehen"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "Typora mit einem Ausstellungsplan mit dem Titel Thirty-six Views of Mount Fuji, Hokusais Great Wave und einer Checkliste"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "Typora mit einer Tabelle mit acht Druckgrafiken von Hokusai, ihren Größen, Räumen und ihrem Status"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "Typora mit Hokusais Red Fuji über dem zugehörigen Wandtext und einer nummerierten Raumliste"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "Typora mit passenden Dateien in der Seitenleiste und dem hervorgehobenen Suchbegriff im geöffneten Dokument"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "für verknüpfte Notizen, wenn Ihnen Open Source nicht wichtig ist"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "Können Sie mehrere Kapitel als ein Dokument exportieren?"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Mit Zettlr können Sie die Kapitel und ihre Reihenfolge auswählen.** Notizen können im selben Ordner bleiben, ohne im Export zu erscheinen. Wenn Sie ein Kapitel hinzufügen oder umbenennen, müssen Sie die Liste manuell aktualisieren. Die Anfrage für diese Funktion in Typora ist noch offen."
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Zettlr in der Vorschau mit vier Kapiteln links und dem Inhaltsverzeichnis des geöffneten Kapitels rechts"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "So richten Sie ein Projekt in Zettlr ein"
     },
     "hl:stackedit[0].text": {
       "h": "c9338d31988f",

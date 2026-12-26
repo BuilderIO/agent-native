@@ -157,12 +157,20 @@
       "t": "Univer Sheets speichert nichts, bis ein Entwickler diese Funktion ergänzt. Lege fest, wo Änderungen gespeichert werden, bevor Kunden die App nutzen."
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "684f5d7b19de",
-      "t": "Kannst du Univer Sheets in deine eigene Webseite einbauen?"
+      "h": "d65d2998674c",
+      "t": "Eignet sich Univer Sheets für Angebote und Budgets?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
-      "h": "b5715a986f22",
-      "t": "**Ja, und das ist der Hauptgrund, Univer zu wählen.** Entwickler können das Tabellenblatt in eine Webseite einbauen und ihren eigenen Speicher bereitstellen. Das bedeutet auch zusätzlichen Aufwand: Univer speichert für deine Kunden nichts, bis du festlegst, wohin die Änderungen gehen. Wenn du nur selbst eine Tabellenkalkulation brauchst, ist GridCraft unkomplizierter."
+      "h": "b0261079c720",
+      "t": "**Univer eignet sich gut als Angebotstool auf Ihrer Website.** Ein Möbelhändler kann die Einzelposten in einer Tabelle verwalten und daneben den Preis und die Anzahlung anzeigen. In unserem Beispiel beträgt die Gesamtsumme $3,140 und die Anzahlung von 30% $942."
+    },
+    "rev:univer:story:in-your-own-page.b[1].img[0].alt": {
+      "h": "a2076cf24c31",
+      "t": "Ein Möbelangebot mit Einzelposten in Univer Sheets, einer Gesamtsumme von $3,140, einer Anzahlung von $942 und einer Schaltfläche Send quote neben der Tabelle"
+    },
+    "rev:univer:story:in-your-own-page.b[2].t[0]": {
+      "h": "141b62137ce5",
+      "t": "Ihr Entwickler muss weiterhin für die Speicherung sorgen. Die Schaltfläche Send quote gehört zu unserer Beispielseite. Wir haben das Versenden eines Angebots nicht getestet. Für ein privates Budget ist GridCraft mit weniger Aufwand verbunden und öffnet Excel-Dateien kostenlos."
     },
     "rev:univer:story:in-your-own-page.credit[0]": {
       "h": "c707ee4ecc24",
@@ -177,12 +185,20 @@
       "t": "."
     },
     "rev:univer:story:formulas.heading": {
-      "h": "dbe88c49b8be",
-      "t": "Funktionieren deine Formeln in Univer Sheets?"
+      "h": "0877f17a30b9",
+      "t": "Kann ich mich bei alltäglichen Berechnungen auf Univer verlassen?"
     },
     "rev:univer:story:formulas.b[0].t[0]": {
-      "h": "832883aa5e05",
-      "t": "**Mit XLOOKUP kannst du einen Preis nachschlagen, mit FILTER eine Liste eingrenzen.** Beide funktionierten, ebenso die sieben anderen Formeln, die wir ausprobiert haben. Als wir eine Menge änderten, wurde die Summe aktualisiert. Prüfe Univers Liste der unterstützten Formeln, wenn du auf eine bestimmte Excel-Funktion angewiesen bist."
+      "h": "972f53e81ace",
+      "t": "**Die kostenlose Version deckt gewöhnliche Summen und Preisabfragen ab.** In unserer Vogelzählung addiert die Spalte Annual die vier Jahreszeiten für jeden Ort. So lassen sich Standorte leicht vergleichen."
+    },
+    "rev:univer:story:formulas.b[1].img[0].alt": {
+      "h": "3b79e8f7175d",
+      "t": "Vogelzählungen nach Ort und Jahreszeit auf unserer Univer-Sheets-Testseite, mit =SUM(B2:E2) in der Spalte Annual"
+    },
+    "rev:univer:story:formulas.b[2].t[0]": {
+      "h": "90e07004d254",
+      "t": "Die Version in Apps & Mods sieht etwas anders aus. In einem separaten Test funktionierten XLOOKUP und FILTER ebenso wie die sieben anderen Formeln, die wir ausprobiert haben. Als wir eine Menge änderten, wurde die Summe aktualisiert. Prüfen Sie die Liste der unterstützten Formeln von Univer, wenn Sie auf eine bestimmte Excel-Funktion angewiesen sind."
     },
     "rev:univer:story:formulas.credit[0]": {
       "h": "c707ee4ecc24",
@@ -195,6 +211,30 @@
     "rev:univer:story:formulas.credit[2]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:univer:story:filters.heading": {
+      "h": "5feb30875e19",
+      "t": "Eignet sich Univer für Verkaufsberichte?"
+    },
+    "rev:univer:story:filters.b[0].t[0]": {
+      "h": "6cf06d5d48c3",
+      "t": "**Die kostenlose Version eignet sich gut zum Vergleichen von Bestellungen und Prüfen regionaler Summen.** Orangefarbene Balken heben die größten Bestellungen hervor. Dieselbe Tabelle zeigt insgesamt 22,574 Umsatz und 9,698 im Süden."
+    },
+    "rev:univer:story:filters.b[1].img[0].alt": {
+      "h": "046c14e2c86c",
+      "t": "Umsätze mit orangefarbenen Balken in der Spalte Total und separaten Summen für alle Umsätze und den Süden"
+    },
+    "rev:univer:story:filters.b[2].t[0]": {
+      "h": "4929b4777f28",
+      "t": "Mit einem Regionsfilter lässt sich die Liste auf die Bestellungen hinter den Zahlen eingrenzen. Hier sind nur noch drei Verkäufe aus dem Westen zu sehen."
+    },
+    "rev:univer:story:filters.b[3].img[0].alt": {
+      "h": "bf00f6ad7262",
+      "t": "Eine Verkaufsliste in Univer Sheets, gefiltert auf drei Zeilen aus der Region West"
+    },
+    "rev:univer:story:filters.b[4].t[0]": {
+      "h": "27fbbb2928d4",
+      "t": "Mit SUMIF können Sie kostenlos eine regionale Summe berechnen. Wenn Sie für eine monatliche Besprechung eine PivotTable oder ein Diagramm benötigen, berechnet Univer für beides Gebühren."
     },
     "rev:univer:story:what-costs-extra.heading": {
       "h": "2e50b98ff382",
@@ -331,6 +371,122 @@
     "rev:univer:note:cell-formulas": {
       "h": "1c5c9b303ab9",
       "t": "Neun in Univer Sheets getestete Formeln lieferten die richtigen Ergebnisse. Prüfen Sie die Liste der unterstützten Funktionen, bevor Sie eine Arbeitsmappe übertragen."
+    },
+    "orig:excel:plans": {
+      "h": "ccd46cd776d7",
+      "t": "Microsoft 365 Personal kostet $9.99 im Monat oder $99.99 im Jahr. Excel im Web ist kostenlos. Stand: Dezember 2026."
+    },
+    "orig:excel:guideLink": {
+      "h": "66c77e2f27a5",
+      "t": "Excel-Alternativen vergleichen"
+    },
+    "orig:excel:win.alt": {
+      "h": "43e8eb2d0bd8",
+      "t": "Ein Verkaufs-Dashboard mit drei Diagrammen und Datenbalken in Microsoft Excel"
+    },
+    "orig:excel:slides[0].alt": {
+      "h": "715fb0dbb876",
+      "t": "Microsofts Vorlage Project Planner in Microsoft Excel"
+    },
+    "orig:excel:perf.summary": {
+      "h": "f17d1ffae2ff",
+      "t": "LibreOffice Calc lag beim Neuberechnen, Filtern und Sortieren vorn. Excel speicherte die Arbeitsmappe und aktualisierte eine PivotTable am schnellsten. Das Sortieren dauerte in Excel fast zehn Sekunden, in Calc und GridCraft für Mac jeweils weniger als drei."
+    },
+    "orig:excel:perf.scope": {
+      "h": "b665c5e04e7b",
+      "t": "Bewertet wurden Neuberechnung, Filtern, Sortieren, Aktualisieren einer PivotTable und Speichern einer großen Arbeitsmappe in den Mac-Apps auf einem M4 Max. Wir haben Excel, LibreOffice Calc und die Mac-App von GridCraft gemessen. Agent-Native installiert die Webversion von GridCraft."
+    },
+    "orig:excel:perf.method": {
+      "h": "55ea758c12af",
+      "t": "Fünf Aufgaben fließen in die Bewertung ein: Neuberechnen, Filtern, Sortieren, Aktualisieren einer PivotTable und Speichern. Für jede Aufgabe nehmen wir das mittlere Ergebnis aus mindestens drei Durchläufen und vergleichen es mit der schnellsten App. Aufgaben, die bei jeder App weniger als eine Sekunde dauern, lassen wir aus. Apps, die höchstens eine Zehntelsekunde langsamer als die schnellste sind, erhalten die volle Punktzahl; gewertet wird nur die darüber hinausgehende Wartezeit. Die Regel für kleine Unterschiede haben wir nach diesen Durchläufen festgelegt. Ohne sie bekäme Excel eine D und LibreOffice Calc eine C. GridCraft bekäme weiterhin eine D. Wir bilden das geometrische Mittel der fünf Verhältnisse und berechnen daraus die Punktzahl als 100 geteilt durch diesen Wert. Eine niedrige Punktzahl bedeutet also, dass die App hier langsamer als die schnellste war, nicht dass sie sich langsam bedienen lässt. Wir haben auch das Starten jeder App und das Öffnen der Arbeitsmappe gemessen. Diese Zeiten zählen jedoch nicht zur Bewertung, da jede App in ihrer eigenen Fenstergröße geöffnet wurde. Bei den anderen fünf Aufgaben waren alle Fenster gleich groß. Bis zum 23. Dezember zählten die Öffnungszeiten mit. Ohne sie änderte sich Excels Punktzahl von 63.9 auf 58.4, GridCrafts von 34.3 auf 29.0 und die von LibreOffice Calc von 75.7 auf 77.0. Keine Note änderte sich. Skripte führten jeden Befehl aus: an Excel über AppleScript aus einem anderen Programm, an LibreOffice Calc über ein darin ausgeführtes Makro und an GridCraft über den eigenen Steuerungsport. Jeder Weg hat eine eigene Verzögerung, daher haben wir einen Befehl gemessen, der nur eine Zelle auswählt, und diese Zeit abgezogen: 0.07 Sekunden für Excel, 0.05 für LibreOffice Calc und 0.04 für GridCraft. Beim Speichern zogen wir die Zeit bis zur Rückkehr des Befehls ab: 0.03 Sekunden für Excel und fast nichts für die beiden anderen. Außerdem haben wir die Rate durch Eingabe geändert. In jeder App lag der Median innerhalb von 12% des Skriptwerts. Die anderen Aufgaben haben wir auf diese Weise nicht geprüft."
+    },
+    "orig:excel:perf.limits": {
+      "h": "a1bb2db03642",
+      "t": "Vor der Messung des Starts und Öffnens der Arbeitsmappe war jede App geschlossen. Diese Aufgabe endet, wenn der erste Zellbildschirm vollständig angezeigt wird und die App eine Frage zur letzten Zeile beantworten kann. Die PivotTable-Aufgabe endet, wenn die fertige Tabelle auf dem Bildschirm zu sehen ist. Für beide haben wir gespeicherte Bilder verwendet, weil sich Excels Bildlaufleiste und macOS-Mitteilungen nach Abschluss der Arbeit weiter auf dem Bildschirm änderten. Beim Vergleich bleiben Unterschiede unberücksichtigt, die zu schwach sichtbar sind, ebenso der Streifen, in dem Excels Bildlaufleiste erscheint, und der Bildschirmbereich, in dem Mitteilungen eingeblendet werden. Neuberechnen, Filtern und Sortieren enden mit der letzten Änderung in den Zellen. Speichern endet, wenn der Befehl zurückgekehrt ist und sich die Datei nicht mehr ändert. Für Starten und Öffnen gibt es vier Durchläufe, für die PivotTable drei, jeweils am Abend. Für die anderen Aufgaben gibt es fünf Durchläufe: vier am Nachmittag und einen am Abend. Einige Zeiten schwankten stark. Excel berechnete im besten Fall in 0.48 Sekunden neu und im schlechtesten in 0.85. LibreOffice Calc erhält seine B mit etwa zwei Punkten Vorsprung. Keine Note ändert sich, wenn wir einen einzelnen Durchlauf weglassen. Wir haben eine sehr große Arbeitsmappe auf einem Mac getestet, daher können die Unterschiede bei kleineren Dateien gering ausfallen. Excel lief mit deaktiviertem AutoSave und geladenem Acrobat-Add-in von Adobe. Wir haben nicht gemessen, ob das Add-in Excel verlangsamt. Die Dateikompatibilität haben wir mit einer neueren Version von LibreOffice geprüft, 26.8.4. Wir haben vor und nach jedem Schritt die aktive App geprüft, aber nicht dazwischen."
+    },
+    "orig:excel:perf.evidence": {
+      "h": "97e9f32ec85e",
+      "t": "Testdetails und Messwerte"
+    },
+    "orig:excel:perf.short[af5abd4a9845]": {
+      "h": "bcad85e7033f",
+      "t": "Starten und Öffnen (ohne Bewertung)"
+    },
+    "orig:excel:perf.short[d55cafa9ee32]": {
+      "h": "071b97585777",
+      "t": "Neuberechnen"
+    },
+    "orig:excel:perf.short[9c6136bf73b2]": {
+      "h": "638e249f4a15",
+      "t": "Filtern"
+    },
+    "orig:excel:perf.short[19c9fa319d6c]": {
+      "h": "bec69036aa27",
+      "t": "Sortieren"
+    },
+    "orig:excel:perf.short[a49b05cacda1]": {
+      "h": "623d606d5a83",
+      "t": "PivotTable"
+    },
+    "orig:excel:perf.short[f12cc7f317d6]": {
+      "h": "1509f561f241",
+      "t": "Speichern"
+    },
+    "orig:excel:st:project-planner.heading": {
+      "h": "a188a7e19d18",
+      "t": "Sieht Ihre Excel-Arbeitsmappe genauso aus?"
+    },
+    "orig:excel:st:project-planner.body": {
+      "h": "4791c0793b02",
+      "t": "**Probieren Sie zuerst Ihre aufwendig gestaltete Arbeitsmappe aus.** Wir haben Microsofts eigene Vorlage Project Planner in LibreOffice Calc und GenOffice Sheets geöffnet. Calc behielt die farbigen Balken bei, die den Fortschritt jeder Aufgabe zeigen, füllte aber die gestreiften Balken aus, wie Sie in der Bewertung auf dieser Seite sehen können. GenOffice Sheets behielt die Zahlen bei, verlor jedoch alle Balken. Das Feld zur Auswahl eines Zeitraums wurde vollständig schwarz.\n\n**Eine Datei, die auf dem Bildschirm falsch aussieht, kann im Hintergrund trotzdem intakt sein.** Wir haben 20 Arbeitsmappen mit dem Befehlszeilentool von GenOffice bearbeitet, und die meisten gespeicherten Kopien sahen in Excel korrekt aus. Öffnen Sie eine Kopie in Excel, bevor Sie entscheiden, dass die Formatierung verloren ist."
+    },
+    "orig:excel:st:project-planner.img[0].alt": {
+      "h": "bd913c8b50ae",
+      "t": "Dieselbe Datei in GenOffice Sheets mit den Aufgabenzahlen, aber ohne Balken, und einem schwarzen Feld anstelle des Zeitraums"
+    },
+    "orig:excel:st:project-planner.credit[0]": {
+      "h": "021cd4f27a23",
+      "t": "Vorlage: Microsoft"
+    },
+    "orig:excel:st:sales-dashboard.heading": {
+      "h": "c8531357a7dc",
+      "t": "Sind Ihre Diagramme weiterhin korrekt?"
+    },
+    "orig:excel:st:sales-dashboard.body": {
+      "h": "3cabdb29f36e",
+      "t": "**Gewöhnliche Diagramme wurden in GenOffice Sheets korrekt übernommen.** Vergleichen Sie das Verkaufs-Dashboard in den Bewertungen von Excel und GenOffice auf dieser Seite. Die Balken-, Linien- und Kreisdiagramme sowie die Schattierung hinter den Summen blieben erhalten. Sehen Sie sich jedoch die letzte Spalte an. Die kleinen Sparklines sind flach, sodass Sie nicht sehen können, wie sich die einzelnen Regionen im Jahresverlauf verändert haben.\n\n**Ungewöhnlichere Diagramme sollten Sie genauer prüfen.** Ein Pareto-Diagramm blieb sowohl in LibreOffice Calc als auch in GenOffice Sheets leer, und ein Trichterdiagramm wurde in Calc schräg dargestellt. Laut der Dokumentation von GridCraft können Sie keine Fehlerbalken hinzufügen und nicht festlegen, wo eine Achse beginnt und endet."
+    },
+    "orig:excel:st:sales-dashboard.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "orig:excel:st:sales-dashboard.credit[1]": {
+      "h": "b7a55aaab484",
+      "t": "was GenOffice Sheets unterstützt"
+    },
+    "orig:excel:st:sales-dashboard.credit[2]": {
+      "h": "6201111b83a0",
+      "t": " und "
+    },
+    "orig:excel:st:sales-dashboard.credit[3]": {
+      "h": "c4a6000a1c30",
+      "t": "Dokumentation zu Diagrammen in GridCraft"
+    },
+    "orig:excel:st:pivottable-totals.heading": {
+      "h": "adcac699d696",
+      "t": "Können Sie weiterhin eine PivotTable erstellen?"
+    },
+    "orig:excel:st:pivottable-totals.body": {
+      "h": "82d1dc0ebc35",
+      "t": "**Ja, und die Mac-App von GridCraft stimmte bei den Summen bis auf den Dollar mit Excel überein.** Wir haben dieselbe Verkaufsliste in beiden Apps nach Region und Monat zusammengefasst. Excel gruppierte die Daten für uns nach Monaten. In GridCraft verschieben Sie das Datum in den Bereich Columns und wählen selbst Group by Months aus. Das Bild zeigt GridCrafts Webversion 0.20.0, die Agent-Native installiert.\n\n**Prüfen Sie die Kopie, wenn sie wieder in Excel geöffnet werden soll.** Die PivotTable, die wir in GridCrafts Mac-App gespeichert haben, wurde dort mit den richtigen Zahlen, aber ohne Dollarzeichen geöffnet. Auch LibreOffice Calc bietet PivotTables und hat in unserem Geschwindigkeitstest eine aktualisiert. In GenOffice Sheets haben wir sie nicht ausprobiert. Univer Sheets kann mit einem kostenlosen Mod eine einmalige Zusammenfassung erstellen."
+    },
+    "orig:excel:st:pivottable-totals.img[0].alt": {
+      "h": "0503b3f38118",
+      "t": "Eine PivotTable in Excel, die Umsätze nach Region und Monat summiert, mit einer Gesamtsumme von $147,567"
+    },
+    "orig:excel:st:pivottable-totals.img[1].alt": {
+      "h": "645992b16433",
+      "t": "Dieselbe PivotTable in GridCrafts Webversion mit derselben Gesamtsumme von $147,567"
     },
     "gr:reviews/univer:Univer Sheets:Performance.s": {
       "h": "0b55850977f4",

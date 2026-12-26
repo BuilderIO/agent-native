@@ -13,8 +13,8 @@
       "t": "Geprüft im Dezember 2026 · Agent-Native-Version 0.17.1"
     },
     "rev:mailcraft:v.intro": {
-      "h": "e3f2b242097f",
-      "t": "**Mit der Version in Agent-Native kannst du das Layout mit Beispiel-E-Mails ausprobieren.** Sie kann auch E-Mails öffnen, die du auf diesem Computer als .eml- oder .mbox-Dateien gespeichert hast. Eine Verbindung zu einem aktiven Posteingang sowie das Senden und Empfangen von E-Mails sind damit nicht möglich. Dafür brauchst du die kostenlose Open-Source-Desktop-App von MailCraft für Windows, Mac oder Linux. Laut den Entwicklern unterstützt sie Outlook-Archive und Microsoft 365-Geschäftskonten. Wir haben weder ein Konto verbunden noch ein Archiv importiert."
+      "h": "ba79fec431ce",
+      "t": "**Mit der Version in Agent-Native können Sie das Layout mit Beispiel-E-Mails ausprobieren.** Sie kann auch E-Mails öffnen, die Sie auf diesem Computer als .eml- oder .mbox-Dateien gespeichert haben. Sie kann sich aber nicht mit einem aktiven Posteingang verbinden und keine E-Mails senden oder empfangen.\n\nDafür benötigen Sie die kostenlose Open-Source-Desktop-App MailCraft für Windows, Mac oder Linux. Laut den Entwicklern unterstützt sie Outlook-Archive und Microsoft 365-Geschäftskonten.\n\nWir haben kein Konto verbunden und kein Archiv importiert."
     },
     "rev:mailcraft:v.good[0]": {
       "h": "a6a3aae34b46",
@@ -56,13 +56,29 @@
       "h": "574a3d03d394",
       "t": "Eine Woche mit erfundenen Besprechungen im MailCraft-Kalender"
     },
+    "rev:mailcraft:slides[1].alt": {
+      "h": "fbf4ec8f5918",
+      "t": "Der integrierte Demo-Posteingang von MailCraft 0.17.1 beim Scrollen. Die Aufnahme ist beschleunigt und zeigt einen Mauszeiger."
+    },
+    "rev:mailcraft:slides[1].caption": {
+      "h": "6af48e7875d6",
+      "t": "Der integrierte Demo-Posteingang, kein echter Posteingang."
+    },
+    "rev:mailcraft:slides[1].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "Der integrierte Demo-Posteingang von MailCraft 0.17.1 beim Scrollen. Die Aufnahme ist beschleunigt und zeigt einen Mauszeiger."
+    },
+    "rev:mailcraft:slides[1].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "Der integrierte Demo-Posteingang, kein echter Posteingang."
+    },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
       "t": "Fühlt sich MailCraft wie Outlook an?"
     },
     "rev:mailcraft:body": {
-      "h": "b5598073cc4a",
-      "t": "**Die Entwickler von MailCraft zeigen eine vertraute Ansicht für alle, die das klassische Outlook kennen.** Die Agent-Native-Version öffnet ein Beispielpostfach in diesem Layout, sodass du die Anordnung ausprobieren kannst. Auch als .eml- oder .mbox-Dateien gespeicherte E-Mails lassen sich darin öffnen."
+      "h": "a7fd006a645a",
+      "t": "**Die Entwickler von MailCraft zeigen eine vertraute Ansicht für alle, die das klassische Outlook genutzt haben.** Die Agent-Native-Version öffnet ein Beispielpostfach in diesem Layout, damit Sie die Anordnung ausprobieren können.\n\nAuch als .eml- oder .mbox-Dateien gespeicherte E-Mails lassen sich damit öffnen."
     },
     "rev:mailcraft:result": {
       "h": "e4e8d3549123",
@@ -93,8 +109,8 @@
       "t": "Funktioniert MailCraft mit Gmail und Outlook.com?"
     },
     "rev:mailcraft:compat.body": {
-      "h": "3d4c838f0a49",
-      "t": "**Teste bei Microsoft 365 eine Einladung, bevor du dich darauf verlässt.** Bei allen anderen Konten verwaltest du deine Besprechungen weiterhin in der App, die du bisher verwendest. Laut MailCraft lassen sich iCloud-, Fastmail- und Nextcloud-Kalender anzeigen, aber nicht ändern."
+      "h": "a6fa6373e3e9",
+      "t": "**Testen Sie mit Microsoft 365 eine Einladung, bevor Sie sich darauf verlassen.** Bei allen anderen Konten sollten Sie Ihre Besprechungen weiterhin in der App verwalten, die Sie bereits verwenden.\n\nLaut MailCraft lassen sich Kalender von iCloud, Fastmail und Nextcloud anzeigen, aber nicht bearbeiten."
     },
     "rev:mailcraft:compat.evidence": {
       "h": "49af6c2c05ef",
@@ -153,8 +169,8 @@
       "t": "Kann ich jahrelange alte E-Mails übernehmen?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "bde0e835e7c0",
-      "t": "**Prüfe zuerst, wo deine alten E-Mails gespeichert sind.** Sind sie noch auf dem Server, verbinde das Konto in der Desktop-App von MailCraft. Gibt es nur noch eine Outlook-.pst-Datei, kann die Desktop-App sie laut MailCraft importieren und anzeigen, welche Inhalte übernommen wurden. Eine .ost-Datei kann sie nicht öffnen.\n\n**Bewahre das Originalarchiv auf.** Die importierten E-Mails sind eine separate Kopie. Änderungen werden nicht an Outlook übertragen, und MailCraft kann keine neue .pst-Datei speichern. Wir haben den Import in der Desktop-App nicht ausprobiert. Beim Importbefehl der Agent-Native-Version steht, dass der Browser das nicht kann."
+      "h": "c76dcd26a518",
+      "t": "**Mit der Desktop-App von MailCraft können Sie ein altes Outlook-Archiv importieren. Das Ergebnis bleibt jedoch eine separate Kopie.** Prüfen Sie zuerst, wo Ihre alten E-Mails gespeichert sind.\n\nSind sie noch auf dem Server, verbinden Sie das Konto in der Desktop-App von MailCraft. Wenn die einzige Kopie eine Outlook-.pst-Datei ist, kann die Desktop-App sie laut MailCraft importieren und anzeigen, welche Inhalte übernommen wurden.\n\nEine .ost-Datei kann sie nicht öffnen.\n\n**Behalten Sie das Originalarchiv.** Bei den importierten E-Mails handelt es sich um eine separate Kopie.\n\nÄnderungen werden nicht zurück nach Outlook übernommen, und MailCraft kann keine neue .pst-Datei speichern. Wir haben den Desktop-Import nicht ausprobiert.\n\nDer Importbefehl in der Agent-Native-Version weist darauf hin, dass der Browser den Import nicht ausführen kann."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "9d55ac04bb58",
@@ -181,16 +197,8 @@
       "t": "Kann die App Newsletter von echten Personen fernhalten?"
     },
     "rev:mailcraft:story:newsletters.body": {
-      "h": "4f9161ad1da6",
-      "t": "**Gmail-Nutzer haben es leichter.** Laut der Anleitung von MailCraft zeigt die Desktop-App die eigenen Gmail-Kategorien, darunter „Werbung“ und „Soziale Netzwerke“. Bei anderen Konten beschreiben die Versionshinweise, wie du eine Regel erstellst, indem du mit der rechten Maustaste auf einen Newsletter klickst.\n\nDie getrennten Tabs für Personen und Mailinglisten im Bild stammen von unserem Split inbox-Mod. Es ist Teil des Beispielposteingangs in Agent-Native. Für deine eigenen E-Mails musst du in der Desktop-App weiterhin Regeln einrichten."
-    },
-    "rev:mailcraft:story:newsletters.img[0].alt": {
-      "h": "2deade9060f6",
-      "t": "Beispielposteingang von MailCraft mit getrennten Tabs „Direct“ und „Lists“ über den Nachrichten"
-    },
-    "rev:mailcraft:story:newsletters.credit[0]": {
-      "h": "ce2bc54f5c0a",
-      "t": "Mit unserem Split inbox-Mod angezeigt."
+      "h": "c1d5562f1f97",
+      "t": "**Gmail-Nutzer haben einen Vorsprung.** Laut der Anleitung von MailCraft zeigt die Desktop-App die eigenen Kategorien von Gmail an, darunter „Werbung“ und „Soziale Netzwerke“.\n\nFür andere Konten beschreiben die Versionshinweise, wie Sie eine Regel erstellen, indem Sie mit der rechten Maustaste auf einen Newsletter klicken.\n\nIhre eigenen E-Mail-Regeln müssen Sie weiterhin in der Desktop-App einrichten."
     },
     "rev:mailcraft:qa[0][0]": {
       "h": "29ea1fa382f6",
@@ -295,6 +303,26 @@
     "rev:mailcraft:rep:fb[0].q[2].source": {
       "h": "ffeace8ab3c9",
       "t": "GitHub, Dezember 2026"
+    },
+    "orig:outlook:plans": {
+      "h": "82727664e8c6",
+      "t": "Outlook für Mac ist für die private Nutzung kostenlos. Microsoft bietet werbefreie E-Mails gegen Gebühr an. Microsoft 365 Personal umfasst Word und Excel und kostet in den USA $9.99 pro Monat oder $99.99 pro Jahr. Preise geprüft im Dezember 2026."
+    },
+    "orig:outlook:guideLink": {
+      "h": "e4093939fba2",
+      "t": "Kostenlose Outlook-Alternativen ansehen"
+    },
+    "orig:outlook:slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "Einstellungen der Nachrichtenliste in Microsoft Outlook mit ausgewählten Optionen „Relevant“ und „Sonstige“"
+    },
+    "orig:outlook:ch[0].fit": {
+      "h": "943d52a602bf",
+      "t": "für E-Mail und Kalender mit eigenen Smartphone-Apps"
+    },
+    "orig:outlook:ch[1].fit": {
+      "h": "1c1c61bbc167",
+      "t": "für den Umzug der E-Mails eines kleinen Unternehmens weg von Microsoft"
     },
     "gr:reviews/mailcraft:MailCraft:Compatibility.s": {
       "h": "fe143b860de8",

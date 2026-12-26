@@ -17,8 +17,8 @@
       "t": "Mit OpenCode können Sie für eine Programmieraufgabe ein lokales Modell und für die nächste ein gehostetes Modell verwenden, alles im selben Projekt."
     },
     "rev:opencode:v.intro": {
-      "h": "f43fbe49099a",
-      "t": "**Die Modellauswahl ist der beste Grund, zu OpenCode zu wechseln.** Prüfen Sie Ihre Projektanweisungen, bevor Sie ihm eine Aufgabe geben. Wenn ein Ordner sowohl CLAUDE.md als auch AGENTS.md enthält, hat CLAUDE.md bei Claude Code Vorrang. Bei OpenCode hat AGENTS.md Vorrang."
+      "h": "df94aaefe202",
+      "t": "**Die Modellwahl ist der beste Grund, zu OpenCode zu wechseln.** Bevor Sie einen Auftrag erteilen, prüfen Sie die Projektanweisungen. Wenn ein Ordner sowohl CLAUDE.md als auch AGENTS.md enthält, hat Claude Code Vorrang für CLAUDE.md. \n\nOpenCode gibt AGENTS.md Vorrang."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -81,12 +81,12 @@
       "t": "Funktionen: Kann OpenCode Claude Code ersetzen?"
     },
     "rev:opencode:tradeoff": {
-      "h": "b26ebdc585f5",
-      "t": "Beide Anbieter dokumentieren Projektanweisungen, Berechtigungen, Skills und Helfer-Agenten. **Der größte Unterschied bei Aufgaben über Nacht ist, wer dafür sorgt, dass ein Computer eingeschaltet bleibt.** Anthropic hostet die Cloud-Zeitpläne von Claude Code. Für Zeitpläne in der Desktop-App und /loop muss Ihr Computer eingeschaltet sein. Der OpenCode-Server kann anderswo laufen, wenn Sie ihm Zugriff auf das Projekt geben."
+      "h": "114a896212c6",
+      "t": "Beide Anbieter dokumentieren Projektanweisungen, Berechtigungen, Skills und Hilfsagenten. **Der größte Unterschied bei der Arbeit über Nacht ist, wer einen Computer am Laufen hält.** Anthropic hostet die Cloud-Zeitpläne von Claude Code. \n\nDie Zeitpläne in der Desktop-App und /loop benötigen einen eingeschalteten Computer. Der Server von OpenCode kann anderswo laufen, wenn Sie ihm Zugriff auf das Projekt geben."
     },
     "rev:opencode:takeaway": {
-      "h": "f9e16d4f18f9",
-      "t": "**Wechseln Sie zu OpenCode**, wenn Sie für jede Aufgabe ein anderes Modell auswählen oder ein Modell lokal ausführen möchten. Probieren Sie es mit einer kleinen Änderung in einem öffentlichen Projekt aus, prüfen Sie anschließend die Änderungen und führen Sie Ihre Tests aus.\n\n**Bleiben Sie bei Claude Code**, wenn Sie sich auf Ihre bestehende Claude-Einrichtung verlassen oder möchten, dass Anthropic Aufgaben ausführt, während Ihr Computer ausgeschaltet ist."
+      "h": "169cdc4ed403",
+      "t": "**Wechseln Sie zu OpenCode**, wenn Sie für jeden Auftrag ein anderes Modell wählen oder eines lokal ausführen möchten. Probieren Sie es mit einer kleinen Änderung in einem öffentlichen Projekt aus, prüfen Sie anschließend die Änderungen und führen Sie Ihre Tests aus.  \n\n**Bleiben Sie bei Claude Code**, wenn Sie Ihre bestehende Claude-Konfiguration nutzen oder möchten, dass Anthropic Aufträge ausführt, während Ihr Computer ausgeschaltet ist."
     },
     "rev:opencode:activity": {
       "h": "277c54d47c05",
@@ -137,8 +137,8 @@
       "t": "."
     },
     "rev:opencode:method[4][0]": {
-      "h": "71d4f576e3c3",
-      "t": "Anthropic entwickelt Claude Code und das Claude-Modell, das den Entwurf dieser Bewertung verfasst hat. OpenAIs GPT hat ihn überarbeitet. Googles Gemini und Metas Muse haben dabei geholfen, Nutzerberichte zu sortieren. OpenAI, Google und Meta entwickeln ebenfalls Programmierwerkzeuge."
+      "h": "f91bbb028ddb",
+      "t": "Anthropic entwickelt Claude Code und das Claude-Modell, das diesen Testbericht entworfen hat. OpenAI hat ihn mit GPT bearbeitet. \n\nGoogles Gemini und Metas Muse haben beim Sortieren von Nutzerberichten geholfen. OpenAI, Google und Meta entwickeln ebenfalls Coding-Tools."
     },
     "rev:opencode:cred[0].text": {
       "h": "3c9ec0c36f59",
@@ -341,8 +341,8 @@
       "t": "Können Sie Änderungen prüfen, bevor Sie sie übernehmen?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "7e9d29ea72fe",
-      "t": "Ja, und die beiden Desktop-Apps sind sich in diesem Punkt ähnlich. Beide Anbieter geben an, dass ihre Apps geänderte Dateien neben dem Chat anzeigen, Kommentare zu einzelnen Zeilen für Korrekturen durch den Agenten ermöglichen und einen Browser enthalten. **Das Rückgängigmachen hat in beiden Apps Einschränkungen.** Sichern Sie Ihre Arbeit daher vor einer größeren Aufgabe mit einem Commit."
+      "h": "2366e9d52eda",
+      "t": "Ja, und die beiden Desktop-Apps sind sich in diesem Punkt ähnlich. Beide Anbieter geben an, dass ihre Apps geänderte Dateien neben dem Chat anzeigen, Kommentare zu einer Zeile für Korrekturen durch den Agenten ermöglichen und einen Browser enthalten. \n\n**Die Rückgängig-Funktion hat in beiden Apps Lücken**, daher sollten Sie Ihre Arbeit vor einem großen Auftrag committen."
     },
     "rev:opencode:story:review.b[1].img[0].alt": {
       "h": "814fb8bcc426",
@@ -417,8 +417,8 @@
       "t": "Ist OpenCode wirklich kostenlos?"
     },
     "rev:opencode:qa[0][1]": {
-      "h": "b8cfc64078d3",
-      "t": "**Die App ist kostenlos und quelloffen.** Einige Modelle sind ebenfalls kostenlos. OpenCode gibt für den Go-Tarif einen Preis von $10 pro Monat vor Steuern an. Claude Pro umfasst Claude Code für $20 pro Monat. Die API-Nutzung wird separat abgerechnet."
+      "h": "07cdeefa8d7e",
+      "t": "**Die App ist kostenlos und quelloffen.** Einige Modelle sind ebenfalls kostenlos. OpenCode gibt den Preis für seinen Go-Tarif mit $10 pro Monat vor Steuern an. \n\nClaude Pro umfasst Claude Code für $20 pro Monat. Die API-Nutzung wird separat abgerechnet."
     },
     "rev:opencode:qa[0][2]": {
       "h": "ea77a4915db3",
@@ -471,6 +471,114 @@
     "rev:opencode:qa[4][2]": {
       "h": "058c7e8ff5dd",
       "t": "OpenCodes eigenständiger Server"
+    },
+    "orig:claude-code:plans": {
+      "h": "97cec41bb633",
+      "t": "Claude Code ist in Claude Pro für $20 pro Monat oder $200 pro Jahr sowie in den Tarifen für $100 und $200 enthalten. API-Konten zahlen nach Nutzung. Geprüft im Dezember 2026."
+    },
+    "orig:claude-code:guideLink": {
+      "h": "ae756f08eeef",
+      "t": "Alternativen zu Claude Code ansehen"
+    },
+    "orig:claude-code:slides[0].alt": {
+      "h": "ee6e11ac2cda",
+      "t": "VS Code mit einer TypeScript-Datei in der Mitte und einer Claude-Code-Unterhaltung rechts, in der eine Testdatei geschrieben wurde"
+    },
+    "orig:claude-code:slides[1].alt": {
+      "h": "0d598f781cf4",
+      "t": "Claude Code in einem Terminal: eine Sitzung wartet auf Eingabe, eine ist aktiv und zwei sind abgeschlossen"
+    },
+    "orig:claude-code:ch[0].fit": {
+      "h": "9d248eeb598a",
+      "t": "für die Arbeit im Terminal mit Googles Modellen"
+    },
+    "orig:claude-code:perf.summary": {
+      "h": "65570e41819f",
+      "t": "Claude Code und Codex CLI lagen gleichauf. Beide sparten beim Lesen von 200 Dateien etwa 19 Sekunden gegenüber OpenCode. Die Suchzeiten lagen bei allen drei Apps nah beieinander. Skriptgesteuerte Antworten lassen die Denkzeit eines KI-Modells außer Acht."
+    },
+    "orig:claude-code:perf.scope": {
+      "h": "5894715ae997",
+      "t": "Die reine Laufzeit der Apps bei drei skriptgesteuerten Terminal-Aufträgen, jeweils in drei Durchläufen. Es lief kein KI-Modell."
+    },
+    "orig:claude-code:perf.method": {
+      "h": "b2ccb821d580",
+      "t": "Am 25. Dezember 2026 führten wir Codex CLI 0.180.0, Claude Code 2.1.355 und OpenCode 2.6.7 nacheinander in einem Terminal auf demselben Mac mini mit M4-Chip, 10 Kernen und 16 GB aus. Darauf lief macOS 26.6.2. Jede App durchlief drei Runden, und wir ließen keinen Durchlauf aus. Jede App las 40 TypeScript-Dateien aus VS Code vollständig ein, fügte in jeder eine „and contributors“-Ergänzung zu einer Copyright-Zeile hinzu und fasste die Änderungen mit git diff --stat zusammen. Bei zwei weiteren Aufträgen las jede App jeweils 200 andere VS-Code-Dateien vollständig und nacheinander ein und durchsuchte den Quellcode von Git nach denselben 100 Ausdrücken, aufgeteilt in fünf Gruppen zu je 20. Wir prüften die Suchergebnisse anhand von 1,066 erwarteten Treffern. Diese Gruppen sind größer als die meisten einzelnen Coding-Aufträge. Für jede Runde verwendeten wir ein frisches Profil und eine frische Projektkopie. Die Zeitmessung begann mit dem Drücken der Eingabetaste und endete nach der letzten Antwort. Ein Server auf demselben Mac schickte skriptgesteuerte Antworten. Die Wartezeit jeder App auf diese Antworten zogen wir ab. Wir deaktivierten den automatischen Download der Plugin-Liste von Claude Code, weil jede Runde mit einem frischen Profil begann. Aufträge, die bei jeder App weniger als eine Sekunde dauern, lassen wir aus. Apps, die höchstens ein Zehntel einer Sekunde langsamer als die schnellste sind, erhalten die volle Punktzahl. Dabei zählt nur die zusätzliche Wartezeit darüber hinaus."
+    },
+    "orig:claude-code:perf.limits": {
+      "h": "ad81603d335f",
+      "t": "Wir haben weder den Start der Apps noch die Eingabe des Prompts gemessen. Bei einem echten KI-Modell warten Sie außerdem auf dessen Antworten. Wir haben nicht gemessen, wie viel Zeit Sie bei einem echten Coding-Auftrag sparen würden. Dieser Test sagt nichts darüber aus, wie schnell oder gut die Antworten eines Modells sind. Wir haben Codex CLI nach den anderen beiden Apps gemessen und anschließend alle drei Bewertungen neu berechnet. Dadurch sank Claude Code von 100 auf 99."
+    },
+    "orig:claude-code:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, mit allen Durchläufen"
+    },
+    "orig:claude-code:st:opencode-review.heading": {
+      "h": "a0fb374d4194",
+      "t": "Können Sie bei einer großen Bearbeitung jede Änderung rückgängig machen?"
+    },
+    "orig:claude-code:st:opencode-review.body": {
+      "h": "e4e044560c2c",
+      "t": "**Committen Sie, bevor Sie eine große Bearbeitung übergeben.** OpenCode gibt an, dass die Rückgängig-Funktion Git benötigt und ignorierte Dateien sowie neue Dateien über 2 MB auslässt. Anthropic zufolge kann Claude Code Änderungen übersehen, die nur durch Shell-Befehle vorgenommen wurden, sowie die meisten Änderungen von Hilfsagenten."
+    },
+    "orig:claude-code:st:opencode-review.img[0].alt": {
+      "h": "814fb8bcc426",
+      "t": "Änderungen an einer Datei in der Terminal-App von OpenCode: entfernte Zeilen rot, hinzugefügte Zeilen grün und darunter fünf erfolgreiche Tests"
+    },
+    "orig:claude-code:st:opencode-review.img[1].alt": {
+      "h": "8704cfe5a79a",
+      "t": "Die Desktop-App von Claude Code zeigt Änderungen für jede Datei einzeln an: entfernte Zeilen rot und hinzugefügte Zeilen grün"
+    },
+    "orig:claude-code:st:opencode-review.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "orig:claude-code:st:opencode-review.credit[1]": {
+      "h": "028a2feaf329",
+      "t": "Desktop-App von OpenCode"
+    },
+    "orig:claude-code:st:opencode-review.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[3]": {
+      "h": "258c6f07722e",
+      "t": "Desktop-App von Claude Code"
+    },
+    "orig:claude-code:st:opencode-review.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[5]": {
+      "h": "9b27d0109b7e",
+      "t": "So funktioniert die Rückgängig-Funktion in OpenCode"
+    },
+    "orig:claude-code:st:opencode-review.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[7]": {
+      "h": "b120bbb47af2",
+      "t": "So funktioniert die Rückgängig-Funktion in Claude Code"
+    },
+    "orig:claude-code:st:opencode-review.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[9]": {
+      "h": "bb5da23f0127",
+      "t": "Abbildung von OpenCode"
+    },
+    "orig:claude-code:st:opencode-review.credit[10]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[11]": {
+      "h": "12e24fd410f1",
+      "t": "Abbildung von Claude Code"
+    },
+    "orig:claude-code:st:opencode-review.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "hl:opencode[0].text": {
       "h": "7e4c9a4bf4d4",

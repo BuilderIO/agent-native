@@ -52,6 +52,14 @@
       "h": "52351815a487",
       "t": "Ein Poster mit einem Segelboot bei Sonnenuntergang in SVG-Edit"
     },
+    "rev:svgedit:slides[1].alt": {
+      "h": "15e8e93dc7b7",
+      "t": "Eine ausgedachte Campingplatz-Zeichnung in SVG-Edit 7.5.0. Das große grüne Zelt ist ausgewählt und bewegt sich nach rechts zum See und dann zurück an seinen Platz."
+    },
+    "rev:svgedit:slides[1].clip.alt": {
+      "h": "15e8e93dc7b7",
+      "t": "Eine ausgedachte Campingplatz-Zeichnung in SVG-Edit 7.5.0. Das große grüne Zelt ist ausgewählt und bewegt sich nach rechts zum See und dann zurück an seinen Platz."
+    },
     "rev:svgedit:headline": {
       "h": "8ff587759236",
       "t": "Wie schlägt sich SVG-Edit im Vergleich zu Illustrator?"
@@ -284,6 +292,46 @@
       "h": "1f963bb89af9",
       "t": "SVG-Edit bietet lineare und radiale Farbverläufe."
     },
+    "orig:illustrator:plans": {
+      "h": "b7e6fa8904a8",
+      "t": "Illustrator kostet in den USA mit Jahresabo $22.99 pro Monat und bietet eine 7-tägige kostenlose Testversion. Stand: Dezember 2026."
+    },
+    "orig:illustrator:guideLink": {
+      "h": "7a6114a516fd",
+      "t": "Alle kostenlosen Illustrator-Alternativen im Vergleich"
+    },
+    "orig:illustrator:perf.summary": {
+      "h": "611cc2a25e85",
+      "t": "Unsere 35 MB große Karte wurde in Illustrator und VectorCraft in etwa 3.5 Sekunden geöffnet, in SVG-Edit dauerte es 4.6 Sekunden. Das Speichern als SVG dauerte bei allen drei Apps weniger als 2.5 Sekunden. Am schnellsten war VectorCraft mit 1.7 Sekunden. Das ist eine ungewöhnlich detaillierte Karte. Bei einem einfachen Logo kann das anders aussehen. Wir haben die Webversionen von VectorCraft und SVG-Edit verwendet."
+    },
+    "orig:illustrator:perf.scope": {
+      "h": "e54cb4173b8e",
+      "t": "Medianzeiten für drei Aufgaben auf einer Karte, je fünf Durchläufe · 24. und 25. Dezember 2026"
+    },
+    "orig:illustrator:perf.method": {
+      "h": "199d2fedc476",
+      "t": "Am 24. Dezember 2026 haben wir VectorCraft 0.25.3 (Webversion) und SVG-Edit 7.5.0 auf einem Mac mini mit M4-Chip, 10 Kernen und 16 GB Arbeitsspeicher unter macOS 26.6.2 und Chrome 159 gemessen. Beide liefen abwechselnd in Chrome über einen kleinen Server auf demselben Mac. Am 25. Dezember haben wir Adobe Illustrator 31.0.1 auf einem anderen Mac mini desselben Modells mit demselben macOS gemessen. Jede App erledigte jede Aufgabe fünfmal. Der mittlere Wert zählt. Wir haben drei separate Aufgaben auf einer 35 MB großen Karte gemessen, jeweils mit einer frischen Kopie: die Karte öffnen, eine Insel schwarz färben und die Karte als SVG speichern. Wir haben immer auf sichtbare Befehle geklickt und das Starten der Apps nicht gemessen. Die Karte ist ein generiertes Inselbild mit 8,100 × 5,400 Pixeln, 19,529 unregelmäßigen Flächen mit je 112 Punkten und vier quadratischen Eckmarkierungen. Diese Karte ist viel detaillierter als ein typisches Logo oder Symbol. Die Öffnungszeit beginnt mit dem ersten Klick im Menü und endet, wenn die Karte an das Fenster angepasst, eine Fläche ausgewählt und die Auswahl aufgehoben ist. Wir haben die Testkarte und dann eine andere Karte geöffnet. Nur das letzte Öffnen der Testkarte zählte. Die Farbzeit beginnt damit, dass wir einen Auswahlrahmen um die Insel ziehen, und endet, nachdem wir ihre Füllung geändert, die Auswahl aufgehoben, eine geänderte Fläche ausgewählt und die Auswahl wieder aufgehoben haben. Die Speicherzeit beginnt mit dem ersten Klick auf das Speichermenü und endet mit der letzten Änderung an der Datei. Die zwei Sekunden, die wir warten, um sicherzugehen, dass die Datei fertig ist, und das erneute Öffnen zur Kontrolle der Änderungen zählen nicht mit. Die gespeicherte Kopie behält die ursprünglichen Farben. Wir haben außerdem eine Insel auf der Karte gruppiert. Das dauerte in allen drei Apps weniger als eine Sekunde und zählt daher nicht mit. Beim Öffnen in SVG-Edit sind zwei Klicks nötig, um die Zeichnung an das Fenster anzupassen. VectorCraft passt sie automatisch an. Die volle Punktzahl gibt es für jede App, die höchstens eine Zehntelsekunde langsamer als die schnellste ist. Es zählt nur die zusätzliche Wartezeit darüber hinaus."
+    },
+    "orig:illustrator:perf.limits": {
+      "h": "dfef344e1bd0",
+      "t": "Wenn wir für alle drei Apps dieselbe Runde wegließen, läge die Bewertung von SVG-Edit zwischen 73.4 und 81.1. Wenn wir jeweils nur VectorCrafts erste, dritte oder vierte Runde wegließen, läge SVG-Edit zwischen 73.2 und 73.6, also bei C. Das Weglassen einer beliebigen Runde ändert Illustrators B nie (77.0 bis 85.4). Werden wegen Illustrators Einsatz auf einem anderen Mac 5% abgezogen oder hinzugefügt, liegt Illustrator bei 81.0 bis 87.0, VectorCraft bei 99.1 bis 100 und SVG-Edit bei 79.2 bis 81.1. Keine Note ändert sich. Alle drei Apps nutzten den Prozessor zwischen den Schritten weiter, nachdem das Ergebnis sichtbar war. Wir stoppten die Zeit für jeden Schritt, sobald sein Ergebnis erschien. Über eine ganze Runde hinweg beanspruchte diese Hintergrundarbeit etwa 28 bis 30 Sekunden Prozessorzeit in Illustrator, 23 bis 25 in VectorCraft und 10 bis 11 in SVG-Edit. Wir gewähren jeder Aufgabe eine Toleranz von einer Zehntelsekunde. Würden wir stattdessen jeden Klick einzeln zählen, bekämen alle drei Apps ein A. VectorCraft öffnete die Karte in zwei Runden in etwa 2.1 Sekunden und in den anderen drei in 3.5 Sekunden. Wir wissen nicht, warum. Ohne die Zeit für unsere eigenen Kontrollen käme Illustrator auf 85.5, VectorCraft auf 99.6 und SVG-Edit auf 80.5, bei denselben Noten. Eine separate Leserin oder ein separater Leser prüfte die Bilder, ohne die Zeiten zu kennen. Würden wir uns statt am Ende unserer Zeitmessung an den Bildern orientieren, änderte sich keine Note (Illustrator 82.0 bis 84.1, SVG-Edit 78.7 bis 84.0, VectorCraft 100). Bei einem Schritt des erneuten Öffnens haben wir das macOS-Fenster „Öffnen“ geprüft, weil unsere Zeitmessung dort nur dessen Schaltflächenzeile erfasste. Eine separate Leserin oder ein separater Leser stellte fest, dass die Änderung zur Aufgabe gehörte. Bei einigen Schritten in Illustrator unterschied sich das letzte Bild noch um ein oder zwei von 255 Helligkeitsstufen, was innerhalb der Toleranz unserer Zeitmessung liegt. Hätte jeder Schritt, bei dem nicht nachgewiesen ist, dass das letzte Bild stabil war, in allen drei Apps weitere 57 Millisekunden gedauert, hätten Illustrator und SVG-Edit beide ihr B behalten. Wäre das nur bei einigen Apps der Fall gewesen, läge Illustrator bei 78.4 bis 93.4 und SVG-Edit bei 77.1 bis 90.7. Beide könnten also ein A erreichen, würden aber nie unter ein B fallen."
+    },
+    "orig:illustrator:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, einschließlich jedes Durchlaufs"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.heading": {
+      "h": "b648c9305a01",
+      "t": "Kann man nach dem Nachzeichnen eines Fotos eine einzelne Farbe bearbeiten?"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
+      "h": "6ed41a43bf00",
+      "t": "**Durch das Erweitern der Nachzeichnung ließen sich einzelne Flächen bearbeiten.** In VectorCraft haben wir eine Fläche auf dem Schmetterlingsflügel geändert. Bei der Nachzeichnung mit 16 Farben wurde Orange zu Braun, und feine Details wurden fleckig. Unser Foto war 2,000 Pixel breit und damit größer als die von der App empfohlenen 1,500 Pixel."
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
+      "h": "d12dbbf84d84",
+      "t": "VectorCraft 0.25.3 mit dem nachgezeichneten Schmetterling und einer braunen Fläche auf dem oberen Flügel"
+    },
     "hl:svgedit[0].text": {
       "h": "0c17bd058aec",
       "t": "Es ist ein älteres Projekt, aber es funktioniert für mich ziemlich gut, wenn ich einmal SVG zeichnen muss (was nicht oft vorkommt)."
@@ -307,6 +355,10 @@
     "hl:svgedit[2].source": {
       "h": "b790d9018dc6",
       "t": "LightBurn Software Forum, 2023"
+    },
+    "gr:reviews/svgedit:SVG-Edit:User feedback.s": {
+      "h": "efd76d68fb17",
+      "t": "Wir haben außerdem zwei aktuelle Erfahrungsberichte gefunden. Für eine Bewertung sind das zu wenige."
     },
     "gr:reviews/svgedit:SVG-Edit:User feedback.st": {
       "h": "a1854e1350e4",

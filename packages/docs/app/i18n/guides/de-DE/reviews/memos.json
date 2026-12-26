@@ -52,10 +52,6 @@
       "h": "37cb42b5b09f",
       "t": "Schreiben Sie kurze Notizen mit Checklisten, Bildern und mehreren Tags und speichern Sie sie auf einem Gerät, das Sie selbst betreiben."
     },
-    "rev:memos:slides[0].alt": {
-      "h": "319c4f6d6fad",
-      "t": "Memos mit einer Notiz, Balkongarten, erste Aufgaben, einer Checkliste mit drei Aufgaben und den Tags garden und spring in der Seitenleiste"
-    },
     "rev:memos:headline": {
       "h": "9000129383c1",
       "t": "Wie schlägt sich Memos im Vergleich zu Apple Notes?"
@@ -153,8 +149,8 @@
       "t": "Eignet sich Memos, um alte Notizen wiederzufinden?"
     },
     "rev:memos:story:find-a-note.b[0].t[0]": {
-      "h": "63ae9c555e89",
-      "t": "**Ja, wenn Sie sich an ein Detail erinnern.** Angenommen, Sie suchen ein Rezept mit Linsen. Suchen Sie innerhalb von #dinner nach der Zutat und können die übrigen Notizen ausblenden. Auch Apple Notes unterstützt Tags. Allein deshalb lohnt sich der Wechsel kaum."
+      "h": "16c9fcdae0d1",
+      "t": "**Memos findet eine kurze Notiz anhand eines Wortes, an das Sie sich erinnern.** In Agent-Native werden passende Wörter in den Ergebnissen hervorgehoben. So können Sie eine Liste ähnlicher Notizen auf einen Blick eingrenzen."
     },
     "rev:memos:story:find-a-note.b[1].img[0].alt": {
       "h": "27c398a9584c",
@@ -164,25 +160,49 @@
       "h": "84f0c973eb7e",
       "t": "Für ein paar kurze Notizen, die Sie gelegentlich nachschlagen, eignet sich ein Stream gut. Wenn Sie dieselben langen Dokumente immer wieder überarbeiten, finden Sie mit den Ordnern in Apple Notes leichter dorthin zurück."
     },
+    "rev:memos:story:organize-by-tag.heading": {
+      "h": "b993a83a1341",
+      "t": "Wie gut organisiert Memos Notizen?"
+    },
+    "rev:memos:story:organize-by-tag.b[0].t[0]": {
+      "h": "a04a99e22370",
+      "t": "**Mit Memos lässt sich eine Notiz mehreren Orten zuordnen.** Eine Checkliste für den Garten kann sowohl unter dem Projekt als auch unter der Jahreszeit stehen. Sie müssen nur eine Liste aktuell halten."
+    },
+    "rev:memos:story:organize-by-tag.b[1].img[0].alt": {
+      "h": "319c4f6d6fad",
+      "t": "Memos mit einer Notiz „Balkongarten, erste Aufgaben“, einer Checkliste mit drei Aufgaben und den Tags „Garten“ und „Frühling“ in der Seitenleiste"
+    },
+    "rev:memos:story:organize-by-tag.b[1].img[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notes mit ausgewählten Tags #coast und #packing und zwei passenden Notizen: Freitag am Ufer und Picknick am Samstag"
+    },
+    "rev:memos:story:organize-by-tag.b[2].t[0]": {
+      "h": "0a79c2587abf",
+      "t": "Auch in Apple Notes können Sie eine Suche mit mehreren Tags eingrenzen. Wenn Sie zusätzlich getrennte Ordner für Arbeit und Zuhause brauchen, bietet Apple Notes beides."
+    },
     "rev:memos:story:share-a-list.heading": {
-      "h": "0be23fbddf96",
-      "t": "Können Sie eine Liste mit Ihrer Familie teilen?"
+      "h": "894d1120b76a",
+      "t": "Kann ich Memos für eine Familien-Checkliste verwenden?"
     },
     "rev:memos:story:share-a-list.b[0].t[0]": {
-      "h": "74e784741bc3",
-      "t": "**Lassen Sie diese Liste in Apple Notes.** Eine Person, die Memos nutzt, berichtete, dass andere eine geteilte Checkliste nicht abhaken konnten. Damit ist eine Einkaufsliste kaum zu gebrauchen."
+      "h": "f123df76aea9",
+      "t": "**Führen Sie eine gemeinsame Packliste in Apple Notes.** Für Ihre eigenen Besorgungen reicht Memos aus, aber eine Familie muss sehen können, was jemand anderes bereits eingepackt hat."
     },
-    "rev:memos:story:share-a-list.b[1].t[0]": {
-      "h": "39fb3cd7eda6",
-      "t": "Notizen lassen sich besser zum Lesen teilen. Sie können einen Link erstellen, der nach einem Tag, einer Woche oder einem Monat nicht mehr funktioniert."
+    "rev:memos:story:share-a-list.b[1].img[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Apple Notes auf einem Mac mit einer Checkliste, in der zwei Punkte abgehakt sind, über einem Leuchtturmfoto"
+    },
+    "rev:memos:story:share-a-list.b[2].t[0]": {
+      "h": "ca8922e6de56",
+      "t": "Ein Memos-Nutzer sagte, dass die Personen, mit denen er eine Checkliste geteilt hatte, die Punkte nicht abhaken konnten. Ein Link ist besser, wenn Ihre Familie die Liste nur lesen muss. Sie können festlegen, dass er nach einem Tag, einer Woche oder einem Monat abläuft."
     },
     "rev:memos:story:look-after-memos.heading": {
       "h": "4760bfd1f298",
       "t": "Wie viel Aufwand ist der Betrieb von Memos?"
     },
     "rev:memos:story:look-after-memos.b[0].t[0]": {
-      "h": "a3fa4106c19a",
-      "t": "**Wenn Sie Memos selbst betreiben, ist der Browser auf Ihrem Smartphone darauf angewiesen, dass der Computer eingeschaltet ist.** Ist er ausgeschaltet, erreicht der Browser Ihre Notizen nicht. Sichern Sie vor einem Update die Datenbank und die Anhänge. Beim Export fehlen Konten und Einstellungen. Lesen Sie auch die Anleitung für Upgrades. Eine Person konnte Memos nicht öffnen, nachdem sie eine erforderliche Version übersprungen hatte."
+      "h": "c59994ca9065",
+      "t": "**Wenn Sie Memos selbst betreiben, müssen Sie sich um einen Server und dessen Sicherungen kümmern.** Der Browser auf Ihrem Smartphone ist darauf angewiesen, dass dieser Computer eingeschaltet ist. Ist er ausgeschaltet, kann der Browser Ihre Notizen nicht aufrufen. Sichern Sie vor einem Update die Datenbank und Anhänge. Beim Export werden Konten und Einstellungen ausgelassen. Lesen Sie auch die Upgrade-Anleitung. Eine Person konnte Memos nicht öffnen, nachdem sie eine erforderliche Version übersprungen hatte."
     },
     "rev:memos:story:look-after-memos.b[1].t[0]": {
       "h": "cd45be2c59a9",
@@ -275,6 +295,22 @@
     "rev:memos:note:record-audio": {
       "h": "c3970f9a0c51",
       "t": "Apple Notes schreibt auch auf, was gesagt wurde. Das kann Memos ebenfalls, wenn der Administrator einen KI-Dienst verbindet."
+    },
+    "orig:apple-notes:plans": {
+      "h": "525137320cbd",
+      "t": "Apple Notes ist auf jedem Mac, iPhone und iPad kostenlos. Zusätzlicher iCloud-Speicher kostet extra. Stand: Dezember 2026."
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "t": "Alternativen zu Apple Notes ansehen"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Apple Notes auf einem Mac mit einer Checkliste, in der zwei Punkte abgehakt sind, über einem Leuchtturmfoto"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notes mit ausgewählten Tags #coast und #packing und zwei passenden Notizen: Freitag am Ufer und Picknick am Samstag"
     },
     "gr:reviews/memos:Apple Notes:Compatibility.s": {
       "h": "888cba28dacd",

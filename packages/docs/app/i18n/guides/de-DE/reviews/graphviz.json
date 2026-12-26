@@ -100,6 +100,14 @@
       "h": "58300d39f7bf",
       "t": "Graphviz Online mit ausgeblendetem Text: zu sehen sind ein Kreis aus Städten und ihre Flugverbindungen. Das Format wechselt von SVG zu PNG. Dadurch wird das Bild deutlich größer angezeigt. Anschließend wird zurückgewechselt."
     },
+    "rev:graphviz:slides[6].alt": {
+      "h": "38b2f8e14a4d",
+      "t": "Flugrouten als Kreis aus Städten in Graphviz Online dargestellt."
+    },
+    "rev:graphviz:slides[6].clip.alt": {
+      "h": "38b2f8e14a4d",
+      "t": "Flugrouten als Kreis aus Städten in Graphviz Online dargestellt."
+    },
     "rev:graphviz:headline": {
       "h": "9689874037a0",
       "t": "Wie fühlt sich Graphviz Online nach OmniGraffle an?"
@@ -496,6 +504,42 @@
       "h": "6091367ddf4a",
       "t": "Graphviz Online verwendet die BSD-Lizenz."
     },
+    "orig:omnigraffle:plans": {
+      "h": "01b7d096e90c",
+      "t": "OmniGraffle für Mac kostet einmalig $149.99 für Standard oder $249.99 für Pro. Spätere Versionen gibt es vergünstigt. Die App für iPhone und iPad ist separat erhältlich und kostet einmalig $59.99 oder $119.99. Ein Abonnement kostet $129.99 pro Jahr und umfasst Pro für Mac, iPhone und iPad. Es gibt eine kostenlose 14-tägige Testphase. Stand: Dezember 2026."
+    },
+    "orig:omnigraffle:guideLink": {
+      "h": "094f20970b23",
+      "t": "Alternativen zu OmniGraffle ansehen"
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "1c7a8f8c8453",
+      "t": "Eine Darstellung von OmniGraffle vom Hersteller mit einem großen, farbcodierten Prozessdiagramm"
+    },
+    "orig:omnigraffle:slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "t": "Ein großes, farbcodiertes Prozessdiagramm in OmniGraffle mit Linealen an den Rändern"
+    },
+    "orig:omnigraffle:slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "t": "Drei in OmniGraffle gezeichnete Smartphone-Bildschirme, links eine Liste mit Arbeitsflächen und Ebenen"
+    },
+    "orig:omnigraffle:slides[2].alt": {
+      "h": "45d744b69ca9",
+      "t": "Das Seitenmenü von OmniGraffle mit Einstellungen für Einheiten, Maßstab, Raster und automatisches Layout neben einem Logo"
+    },
+    "orig:omnigraffle:ch[0].fit": {
+      "h": "22cdd368ddb1",
+      "t": "für eine kostenlose App mit formalen Formen, die auf jedem Computer funktioniert"
+    },
+    "orig:omnigraffle:ch[1].fit": {
+      "h": "e9268445620c",
+      "t": "für formale Diagramme, die ein ganzes Team gemeinsam bearbeitet"
+    },
+    "orig:omnigraffle:ch[2].fit": {
+      "h": "6f24b2e49e8a",
+      "t": "für Wireframes und App-Designs"
+    },
     "gr:reviews/graphviz:Graphviz Online:Development.s": {
       "h": "b57379e3c5fa",
       "t": "Wir haben keine datierten Veröffentlichungen für Graphviz Online selbst gefunden, den hier verwendeten Web-Editor."
@@ -511,6 +555,10 @@
     "gr:reviews/graphviz:Graphviz Online:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
+    },
+    "gr:reviews/graphviz:Graphviz Online:User feedback.s": {
+      "h": "6faf9950de38",
+      "t": "Wir haben Berichte über Graphviz gefunden, aber keine von aktuellen Nutzern, die ihre Erfahrungen mit diesem Webeditor beschreiben."
     },
     "gr:reviews/graphviz:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",

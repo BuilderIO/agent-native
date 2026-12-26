@@ -356,6 +356,34 @@
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
     },
+    "orig:tinypng:plans": {
+      "h": "93148311a36b",
+      "t": "Die kostenlose Website von TinyPNG verarbeitet bis zu 20 Bilder pro Sitzung, jeweils bis zu 5 MB, und bietet drei Formatkonvertierungen. Web Pro kostet $3.25 pro Monat und Web Ultra $12.42 pro Monat. Beide werden jährlich bezahlt. Geprüft im Dezember 2026."
+    },
+    "orig:tinypng:guideLink": {
+      "h": "3b3fe13070f7",
+      "t": "Die kostenlose Alternative zu TinyPNG im Vergleich"
+    },
+    "orig:tinypng:perf.summary": {
+      "h": "ee2f31209da4",
+      "t": "MAZANOKE speicherte ein 51-Megapixel-Foto schneller als Squoosh als WebP: 2.7 Sekunden gegenüber 4.4 bei voller Größe. Bei PNG ist es umgekehrt. Squoosh brauchte etwa 2 Sekunden, MAZANOKE etwa 1 Minute 45 Sekunden. Die beiden Dateien sind allerdings nicht identisch: Squoosh behält jeden Pixel bei, während MAZANOKE die Farben reduziert und eine Datei speichert, die ein Drittel so groß ist. Dieser eine Job entscheidet über MAZANOKEs D: Ohne ihn bekäme MAZANOKE ein A und Squoosh ein C. Squooshs PNG war 75.1 MB groß, MAZANOKEs 25.1 MB. Für PNG verwendeten wir Squooshs Browser PNG, da OxiPNG bei zwei von zwei Versuchen mit diesem Foto innerhalb von drei Minuten keine Datei lieferte."
+    },
+    "orig:tinypng:perf.scope": {
+      "h": "694dea681fb9",
+      "t": "Medianzeiten für drei Aufgaben, jeweils drei Durchläufe · 25. Dezember 2026"
+    },
+    "orig:tinypng:perf.method": {
+      "h": "ce536d7fb503",
+      "t": "Wir haben Squoosh (squoosh.app) und MAZANOKE 1.1.7 am 25. Dez. 2026 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) in Chrome 159 gemessen. Beide erhielten dasselbe Foto, ein 51-Megapixel-JPEG mit 10 MB, und arbeiteten nach dem Laden ohne Netzwerkverbindung. Jede App führte jeden Job dreimal aus. Gewertet wurde die mittlere Zeit. Kein Job wich zwischen den Durchläufen um mehr als 3% ab. Für jeden Job erhält jede App eine Zehntelsekunde ohne Abzug."
+    },
+    "orig:tinypng:perf.limits": {
+      "h": "def50c244f48",
+      "t": "Jeder Job beginnt mit der Übergabe des Fotos und endet, sobald die fertige Datei auf dem Datenträger liegt. Bei beiden Jobs in voller Größe bleibt das Foto bei 8,256 x 6,192 Pixeln. Beim dritten wird es auf 6,000 x 4,500 verkleinert. Für beide WebP-Jobs gilt Qualität 80. Die beiden PNG-Dateien entstehen nicht auf dieselbe Weise: Squoosh behält jeden Pixel bei, MAZANOKE reduziert die Farben. Wenn Sie in WebP konvertieren, sind die PNG-Zeiten für Sie nicht relevant. Squoosh vergisst seine Einstellungen bei jedem neuen Foto, daher zählt ihre Auswahl zur Zeit. Unser Skript nahm diese Auswahl vor, sobald das Foto angezeigt wurde. MAZANOKE behält seine Einstellungen bei und startet sofort, deshalb haben wir sie vorher festgelegt. Die eigenen Prüfungen unseres Skripts beanspruchten etwa 0.2 Sekunden jeder Squoosh-Zeit. Ohne sie blieben beide Noten gleich. Für PNG verwendeten wir Squooshs „Browser PNG“. Qualität 80 bedeutet in den beiden Apps nicht dasselbe. Die WebP-Dateien waren fast gleich groß: 2.9 MB bei voller Größe und 1.6 MB bei 6,000 Pixeln. Wir prüften außerdem, ob die fertigen Bilder ähnlich aussahen. Auf den aufgenommenen Bildern waren MAZANOKEs Einstellungen nicht zu sehen, deshalb las unser Skript sie vor jedem Job aus. Wir wählten diese größeren Jobs, nachdem die meisten Jobs in einer früheren Version in weniger als einer Sekunde abgeschlossen waren. Aus nicht zeitlich gemessenen Tests wussten wir, dass MAZANOKEs PNG lange dauert. Bei einem früheren Test hatte Squoosh länger warten müssen als nötig. Diese Zeiten verwarfen wir und testeten erneut. Wir prüften, ob die App vor unseren Eingaben im Vordergrund war, zeichneten den Bildschirm aber nicht durchgehend auf. Eine kurze Unterbrechung hätte daher unbemerkt bleiben können."
+    },
+    "orig:tinypng:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, mit allen Durchläufen"
+    },
     "hl:squoosh[0].text": {
       "h": "347604a87c15",
       "t": "Die Standardeinstellung, MozJPEG bei 75% Qualität, verkleinerte das Bild um mehr als die Hälfte auf 2.24MB. Selbst bei hoher Vergrößerung war kein sichtbarer Qualitätsverlust zu erkennen."

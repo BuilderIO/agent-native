@@ -17,8 +17,8 @@
       "t": "Vikunja ist eine Open-Source-To-do-App, die Sie auf Ihrem eigenen Server betreiben oder gegen Bezahlung hosten lassen können. Sie können Projekte mit anderen teilen und als Liste, Board, Tabelle oder Zeitachse anzeigen."
     },
     "rev:vikunja:v.intro": {
-      "h": "0b8f73bf232b",
-      "t": "Mit Vikunja kann ein Team kostenlos unbegrenzt viele Projekte und Aufgaben auf einem eigenen Server teilen. **Jemand muss diesen Server betreiben, aktualisieren und sichern. Alternativ können Sie ihn für einen Haushalt für €10 im Monat hosten lassen.** Die Handy-Apps sind noch nicht fertig."
+      "h": "146de94f29f0",
+      "t": "Vikunja ermöglicht es einem Team, kostenlos unbegrenzt viele Projekte und Aufgaben auf einem eigenen Server zu teilen. **Jemand muss diesen Server betreiben, aktualisieren und sichern. Oder Sie zahlen €10 im Monat, damit Vikunja für einen Haushalt gehostet wird.**\n\nDie Handy-Apps sind noch nicht fertig."
     },
     "rev:vikunja:v.good[0]": {
       "h": "3fd9a103816f",
@@ -69,8 +69,8 @@
       "t": "Wie schneidet Vikunja im Vergleich zu Todoist ab?"
     },
     "rev:vikunja:body": {
-      "h": "743cdb10df6d",
-      "t": "Für alltägliche Listen sind die beiden ähnlich. **Sie geben eine Aufgabe mit Datum in einfachen Worten ein, versehen sie mit einem Label und haken sie ab.** Laut Vikunja-Anleitung können Sie sogar die Eingabekürzel von Todoist verwenden, sobald Sie sie in den Einstellungen auswählen. Der Unterschied liegt darin, wo Ihre Aufgaben gespeichert werden. Todoist legt sie in der eigenen Cloud ab. Vikunja speichert sie auf einem Server, den Sie oder eine Person Ihres Vertrauens betreiben, oder bei einem kostenpflichtigen Hosting-Anbieter in Europa. Für Mac, Windows und Linux gibt es Vikunja-Desktop-Apps, die sich mit diesem Server verbinden."
+      "h": "45b3cf2f7d9e",
+      "t": "Für alltägliche Listen sind sie fast gleichwertig. **Vikunja macht es ungefähr so einfach wie Todoist.**\n\nLaut Anleitung von Vikunja können Sie sogar die Eingabe-Kurzbefehle von Todoist verwenden, sobald Sie diese in den Einstellungen auswählen. Der Unterschied liegt darin, wo Ihre Aufgaben gespeichert sind.\n\nTodoist speichert sie in seiner eigenen Cloud. Vikunja speichert sie auf einem Server, den Sie oder eine Person Ihres Vertrauens betreibt, oder beim kostenpflichtigen Hosting in Europa.\n\nVikunja bietet Desktop-Apps für Mac, Windows und Linux, die sich mit diesem Server verbinden."
     },
     "rev:vikunja:result": {
       "h": "b43bb6ff2574",
@@ -145,8 +145,8 @@
       "t": "Kann ich ein Projekt in Vikunja teilen?"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "3c9a5a28af84",
-      "t": "**Ja, aber die kostenlose Freigabe von Todoist reicht möglicherweise schon aus.** Bei Todoist können bis zu fünf Personen auf jedes von fünf persönlichen Projekten zugreifen. Dazu kommen fünf Teamprojekte. Vikunja lohnt sich, wenn Ihnen das nicht mehr reicht oder Sie die Aufgaben auf Ihrem eigenen Server speichern möchten. Dort ist das Teilen mit beliebig vielen Personen kostenlos.\n\nLaut Vikunja-Anleitung können Sie mit einer Person, einem Team oder über einen Link teilen, der auch ohne Konto funktioniert. Sie legen für jede Freigabe fest, ob die Person nur ansehen oder auch Aufgaben hinzufügen kann. Einen Link können Sie mit einem Passwort schützen oder löschen, um den Zugriff zu beenden. Wir haben selbst kein Projekt geteilt.\n\n**Prüfen Sie den Tarif, wenn Sie das kostenpflichtige Hosting nutzen möchten.** Beim Tarif für €4 ist das Teilen nur per Link möglich. Das Teilen zwischen Konten gibt es ab €10 im Monat für bis zu fünf Personen."
+      "h": "a1d901048418",
+      "t": "**Ja, aber die kostenlose Freigabe von Todoist reicht vielleicht schon aus.** Bei Todoist können bis zu fünf Personen auf jedes von fünf persönlichen Projekten zugreifen. Dazu kommen fünf Teamprojekte.\n\nVikunja ist sinnvoll, wenn Ihnen das nicht mehr reicht oder Sie Ihre Aufgaben auf einem eigenen Server speichern möchten. Dort ist die Freigabe für beliebig viele Personen kostenlos.\n\nLaut Anleitung von Vikunja können Sie Inhalte für eine Person, ein Team oder über einen Link freigeben, der ohne Konto funktioniert. Sie legen fest, ob andere nur ansehen oder auch Aufgaben hinzufügen können. Einen Link können Sie mit einem Passwort schützen oder löschen, um den Zugriff zu beenden.\n\nWir haben selbst kein Projekt freigegeben.\n\n**Prüfen Sie den Tarif, wenn Sie das kostenpflichtige Hosting nutzen möchten.** Im €4-Tarif ist die Freigabe nur per Link möglich.\n\nDie Freigabe zwischen Konten gibt es ab €10 im Monat für bis zu fünf Personen."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
       "h": "90f93832aaad",
@@ -165,8 +165,8 @@
       "t": "Kann Vikunja meine Aufgaben auf einer Zeitachse anzeigen?"
     },
     "rev:vikunja:story:timeline-in-vikunja.body": {
-      "h": "65629831ac2c",
-      "t": "**Ja, und dafür müssen Sie nichts bezahlen.** Jedes Projekt lässt sich als Liste, Board, Tabelle oder Zeitachse anzeigen. Mit einem Klick wechseln Sie zwischen den Ansichten. In der Zeitachse, die bei Vikunja Gantt heißt, wird jede Aufgabe als Balken von ihrem Start- bis zu ihrem Enddatum dargestellt. Laut Vikunja-Anleitung können Sie einen Balken ziehen, um die Datumsangaben zu ändern. Wenn Sie in Wochen und Monaten planen, sollten Sie wissen, dass Vikunja keinen Kalender enthält. Todoist hat einen, aber nur in den kostenpflichtigen Tarifen."
+      "h": "61f97a28fb10",
+      "t": "**Ja, und Sie müssen dafür nichts bezahlen.** Jedes Projekt kann eine Liste, ein Board, eine Tabelle oder eine Zeitleiste sein. Mit einem Klick wechseln Sie zwischen den Ansichten.\n\nIn der Zeitleiste, die bei Vikunja Gantt heißt, wird jede Aufgabe als Balken von ihrem Start bis zu ihrem Ende angezeigt. Laut Anleitung von Vikunja können Sie einen Balken ziehen, um die zugehörigen Daten zu ändern.\n\nWenn Sie in Wochen und Monaten planen, beachten Sie: In Vikunja gibt es keinen Kalender. Todoist bietet einen, aber nur in den kostenpflichtigen Tarifen."
     },
     "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
       "h": "09a74b7623ae",
@@ -189,8 +189,8 @@
       "t": "Kann Vikunja Aufgaben wiederholen und mich erinnern?"
     },
     "rev:vikunja:story:repeating-in-vikunja.body": {
-      "h": "97f4bbdc0613",
-      "t": "**Für „every 2 weeks“ geeignet, aber nicht für „every third Friday“.** Geben Sie beim Anlegen einer Aufgabe eine Wiederholung oder ein Datum sowie Label und Priorität ein. Vikunja legt diese Angaben fest. Prüfen Sie anschließend das Fälligkeitsdatum, denn „every 2 weeks“ setzt es ebenfalls auf heute. Laut Vikunja-Anleitung kann eine Aufgabe an demselben Tag jedes Monats wiederholt werden. Komplexere Regeln werden noch nicht unterstützt. Wenn Sie darauf angewiesen sind, bleiben Sie bei Todoist.\n\n**Erinnerungen sind kostenlos, für E-Mails ist jedoch eine Einrichtung nötig.** Laut Anleitung können Sie einer Aufgabe mehrere Erinnerungen hinzufügen. Sie erscheinen in der App. Für E-Mail-Erinnerungen muss der Server entsprechend eingerichtet sein. Vikunja zufolge erinnert auch die Android-Testversion auf Ihrem Handy. Bei Todoist brauchen Sie für eine einzelne Erinnerung einen kostenpflichtigen Tarif."
+      "h": "909d4ac4c5e5",
+      "t": "**Für „alle 2 Wochen“ geeignet, aber nicht für „jeden dritten Freitag“.** Prüfen Sie danach das Fälligkeitsdatum, denn „alle 2 Wochen“ setzt es ebenfalls auf heute.\n\nLaut Anleitung von Vikunja kann eine Aufgabe an jedem Monat am selben Tag wiederholt werden. Komplexere Regeln werden noch nicht unterstützt. Bleiben Sie bei Todoist, wenn Sie darauf angewiesen sind.\n\n**Erinnerungen sind kostenlos, aber E-Mails müssen eingerichtet werden.** Laut Anleitung können Sie einer Aufgabe mehrere Erinnerungen hinzufügen. Sie erscheinen in der App.\n\nFür E-Mails muss der Server zum Versenden eingerichtet sein. Vikunja sagt, dass Sie die Android-Testversion auch auf Ihrem Handy an Aufgaben erinnern kann.\n\nBei Todoist ist für eine separate Erinnerung an eine einzelne Aufgabe ein kostenpflichtiger Tarif erforderlich."
     },
     "rev:vikunja:story:repeating-in-vikunja.img[0].alt": {
       "h": "1816a58d66ea",
@@ -213,8 +213,8 @@
       "t": "Wie aufwendig ist es, Vikunja selbst zu betreiben?"
     },
     "rev:vikunja:story:running-vikunja.body": {
-      "h": "b50819d4d9b1",
-      "t": "**Wenn Ihr Haushalt auf Vikunja angewiesen ist, muss jemand den Server online und auf dem neuesten Stand halten.** Laut Vikunja-Anleitung sollten Sie sowohl die Datenbank als auch die angehängten Dateien sichern. Wenn Sie diese Arbeit lieber dem Hersteller überlassen möchten, kostet der gehostete Family-Tarif für bis zu fünf Personen €10 im Monat."
+      "h": "6bbb5c368b1e",
+      "t": "**Wenn Ihr Haushalt auf Vikunja angewiesen ist, muss jemand den Server online und auf dem neuesten Stand halten.** Laut Anleitung von Vikunja müssen sowohl die Datenbank als auch die angehängten Dateien gesichert werden.\n\nWenn Sie diese Arbeit lieber dem Anbieter überlassen möchten, kostet der gehostete Family-Tarif €10 im Monat für bis zu fünf Personen."
     },
     "rev:vikunja:story:running-vikunja.credit[0]": {
       "h": "ca8e92035459",
@@ -363,6 +363,18 @@
     "rev:vikunja:note:import": {
       "h": "a7b587f2045f",
       "t": "Todoist öffnet CSV-Dateien und Listen aus Microsoft To Do. Laut Vikunjas Anleitung lassen sich auch Daten aus Todoist, Trello, TickTick und anderen Apps importieren. Bei einer CSV-Datei mit zwei Zeilen im Todoist-Format hätten Vikunjas voreingestellte Spalten zwei Aufgaben ohne Titel und Datum ergeben. Nachdem wir in der App die Spalten für Titel und Fälligkeitsdatum festgelegt und die Priorität weggelassen hatten, wurden beide Namen und das einfache Datum übernommen. Ein als @Rooms geschriebener Eintrag blieb im Titel, und „every Friday“ wurde ohne Datum und Wiederholung und ohne Warnung übernommen."
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist ist mit fünf persönlichen und fünf Teamprojekten kostenlos. Pro kostet $5 im Monat bei jährlicher Zahlung oder $7 bei monatlicher Zahlung. Business kostet $8 pro Person und Monat bei jährlicher Zahlung oder $10 bei monatlicher Zahlung. Steuern kommen hinzu. Jeder Tarif erlaubt 300 offene Aufgaben pro Projekt. Stand: Dezember 2026."
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "Todoist-Alternativen ansehen"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "Todoist auf der Website ansehen"
     },
     "gr:reviews/vikunja:Todoist:Compatibility.s": {
       "h": "206d362d470f",

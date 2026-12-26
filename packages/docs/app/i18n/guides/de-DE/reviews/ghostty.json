@@ -5,8 +5,8 @@
       "t": "Ghostty im Test 2027: Kann es Warp ersetzen?"
     },
     "rev:ghostty:desc": {
-      "h": "c25105be3f47",
-      "t": "Ghostty ist ein kostenloses Open-Source-Terminal für Mac und Linux mit Tabs, Bereichen und Suchfunktion. Sie brauchen kein Konto. Hilfe beim Schreiben von Befehlen, das Teilen von Blöcken und eine Windows-Version sind die Punkte, in denen sich Warp unterscheidet."
+      "h": "a2e275ed7d2d",
+      "t": "Ghostty ist ein kostenloses Open-Source-Terminal für Mac und Linux mit Tabs, geteilten Fenstern und Suche. Sie brauchen kein Konto. \n\nHilfe beim Schreiben von Befehlen, das Teilen von Blöcken und eine Windows-Version: Darin unterscheidet sich Warp."
     },
     "rev:ghostty:edition": {
       "h": "a1a7551e99e2",
@@ -17,8 +17,8 @@
       "t": "Warp zeigt jeden Befehl in einem eigenen Feld an, mit einem Menü zum Suchen oder Teilen des Ergebnisses. Wie finden Sie denselben Fehler in Ghostty, wenn er in einem langen Log verborgen ist?"
     },
     "rev:ghostty:v.intro": {
-      "h": "bfb3459630af",
-      "t": "Ghostty ist ein kostenloses Terminal für Mac und Linux. Anders als Warp überlässt es das Schreiben von Befehlen Ihnen und Ihrer Shell. Beide funktionieren ohne Konto."
+      "h": "2004fa73b0f9",
+      "t": "Ghostty ist ein kostenloses Terminal für Mac und Linux. Anders als bei Warp schreiben Sie Ihre Befehle selbst, unterstützt von Ihrer Shell. \n\nBeide funktionieren ohne Konto."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -29,12 +29,12 @@
       "t": "**Sie können einen Fehler in einem langen Log finden.** Auf dem Mac hebt die Suche jeden sichtbaren Treffer hervor und markiert den aktuellen in einer anderen Farbe. Laut Ghosttys Versionshinweisen hat Version 1.4 das standardmäßige Verlaufslimit von 10 MB auf 50 MB pro Terminal erhöht."
     },
     "rev:ghostty:v.good[2]": {
-      "h": "edace85ad6ed",
-      "t": "**Ghostty kann sich über Ihren anderen Apps einblenden.** Legen Sie ein Tastenkürzel fest, und Ghostty erscheint für einen schnellen Befehl und wird danach wieder ausgeblendet. Das funktioniert auf dem Mac und einigen Linux-Desktops, aber nicht unter GNOME oder X11. Warp kann das ebenfalls."
+      "h": "07534d3b0d99",
+      "t": "**Es kann sich über Ihre anderen Apps legen.** Weisen Sie ihm eine Tastenkombination zu, und Ghostty erscheint für einen schnellen Befehl und verschwindet danach wieder. Das funktioniert auf dem Mac und einigen Linux-Desktops, aber nicht unter GNOME oder X11. \n\nWarp kann das auch."
     },
     "rev:ghostty:v.bad[0]": {
-      "h": "6b4493555c58",
-      "t": "**Bei Befehlen sind Sie auf sich gestellt.** Manche Shells, etwa fish, schlagen beim Tippen die Fortsetzung vor. Wir konnten aber nicht bestätigen, ob Ghostty das selbst tut. Ohne einen Mac-Mod, dessen Installation etwas Aufwand erfordert, kann Ghostty keinen Befehl aus einer Beschreibung erstellen. Warp kann beides und lässt Sie einen langen Befehl wie einen Absatz bearbeiten."
+      "h": "58198fba3ba7",
+      "t": "**Bei Befehlen sind Sie auf sich gestellt.** Einige Shells wie fish schlagen beim Tippen die Fortsetzung vor. Wir konnten aber nicht bestätigen, ob Ghostty das selbst kann. Ohne einen Mac-Mod, dessen Installation etwas Aufwand erfordert, kann es keinen Befehl aus einer Beschreibung erstellen. \n\nWarp kann beides und lässt Sie einen langen Befehl wie einen Absatz bearbeiten."
     },
     "rev:ghostty:v.bad[1]": {
       "h": "0288e9431fd2",
@@ -89,12 +89,12 @@
       "t": "Funktionen: Kann Ghostty Warp ersetzen?"
     },
     "rev:ghostty:tradeoff": {
-      "h": "f89035d37e3b",
-      "t": "Ghostty deckt die alltägliche Arbeit im Terminal ab, mit Tabs, Bereichen, Suchfunktion und Designs. **Was Ihnen fehlt, ist Hilfe beim Befehl selbst.** In Ghostty können Sie in einen Befehl klicken, um die Einfügemarke zu verschieben, sofern Ihre Shell das unterstützt. Alles Weitere liegt bei der Shell. Auf dem Mac kann ein Mod einen Befehl aus einer Beschreibung erstellen, aber dafür müssen Sie Ghostty selbst kompilieren."
+      "h": "c5cd4165ae31",
+      "t": "Ghostty deckt die tägliche Arbeit im Terminal ab, mit Tabs, geteilten Fenstern, Suche und Designs. **Was Ihnen fehlt, ist Hilfe beim Befehl selbst.** In Ghostty können Sie innerhalb eines Befehls klicken, um die Cursorposition zu ändern, sofern Ihre Shell das unterstützt. Alles Weitere übernimmt die Shell. \n\nAuf dem Mac kann ein Mod aus einer Beschreibung einen Befehl erstellen. Dafür müssen Sie Ghostty jedoch selbst kompilieren."
     },
     "rev:ghostty:takeaway": {
-      "h": "6423d9313fa2",
-      "t": "**Wechseln Sie zu Ghostty, wenn Sie Warps Zusatzfunktionen immer wieder ausschalten.** Es passt zu Menschen, die ihre Shell kennen, überwiegend auf dem Mac arbeiten und einen Coding-Agenten wie Claude Code gern in einem schlichten Fenster ausführen. Wenn Sie Linux verwenden, überlegen Sie, wie oft Sie ein Fenster mit vielen Bereichen erneut öffnen.\n\n**Bleiben Sie bei Warp, wenn Sie sich auf das Textfeld verlassen**, Ergebnisse mit Ihrem Team teilen oder Windows verwenden."
+      "h": "0786b5fa6e44",
+      "t": "**Wechseln Sie zu Ghostty, wenn Sie die Zusatzfunktionen von Warp immer wieder ausschalten.** Es passt zu Menschen, die ihre Shell kennen, hauptsächlich am Mac arbeiten und einen Coding-Agenten wie Claude Code gern in einem schlichten Fenster ausführen. Wenn Sie Linux nutzen, überlegen Sie, wie oft Sie ein Fenster mit vielen geteilten Bereichen erneut öffnen.  \n\n**Bleiben Sie bei Warp, wenn Sie auf das Texteingabefeld angewiesen sind**, Ergebnisse mit Ihrem Team teilen oder Windows verwenden."
     },
     "rev:ghostty:activity": {
       "h": "30df9c2c12f0",
@@ -105,12 +105,12 @@
       "t": "Ghostty verarbeitete ein riesiges Server-Log in etwa einer Minute. Warp brauchte über sechs Minuten. Ghostty war auch mit der farbigen Ausgabe und dem japanischen Text schneller fertig, jeweils im Vollbildmodus ohne Scrollback."
     },
     "rev:ghostty:method[0][0]": {
-      "h": "fc5b3f6a3b6f",
-      "t": "Im Dezember 2026 haben wir Ghostty 1.4.0 auf einem M2 Pro Mac mit Warp Stable verglichen. In Ghostty haben wir die Suchfunktion, geteilte Bereiche und die Befehlspalette selbst ausprobiert. Die übrigen Ghostty-Funktionen, alles zu Linux und alles zu Warp außer der Geschwindigkeit stammen aus der Dokumentation der jeweiligen Anbieter und von Menschen, die die Programme nutzen. Wir haben beide Terminals auf einem gemieteten Mac zeitlich gemessen."
+      "h": "4c30f8811c3d",
+      "t": "Im Dezember 2026 haben wir Ghostty 1.4.0 auf einem Mac mit M2 Pro mit Warp Stable verglichen. In Ghostty haben wir selbst die Suche, geteilte Fenster und die Befehlspalette ausprobiert. \n\nDie übrigen Funktionen von Ghostty, alles zu Linux und alles zu Warp außer der Geschwindigkeit stammen aus der Dokumentation der jeweiligen Anbieter und von Menschen, die die Programme nutzen. Beide Terminals haben wir auf einem gemieteten Mac gemessen."
     },
     "rev:ghostty:method[1][0]": {
-      "h": "9d8fa0b7aab5",
-      "t": "Für die Bewertung der Entwicklung haben wir die Monate mit datierten öffentlichen Releases von Dezember 2025 bis November 2026 gezählt. Warp hat in allen zwölf Monaten ein Release veröffentlicht. Ghosttys Testversionen zählen nicht."
+      "h": "bdd03b63d9b5",
+      "t": "Für Entwicklung haben wir die Monate mit datierten öffentlichen Releases von Dezember 2025 bis November 2026 gezählt. Warp veröffentlichte in allen zwölf Monaten eine Version. \n\nGhosttys Test-Builds zählen nicht."
     },
     "rev:ghostty:method[2][0]": {
       "h": "e28cebe6a0ef",
@@ -177,8 +177,8 @@
       "t": "Kann Ghostty mehrere Aufgaben gleichzeitig im Blick behalten?"
     },
     "rev:ghostty:story:panes.b[0].t[0]": {
-      "h": "93b8b78112bd",
-      "t": "Ja. Ein Server, ein Log und ein Coding-Agent können nebeneinander stehen. Ghostty dimmt die Bereiche, in die Sie gerade nicht tippen. Teilen Sie das Fenster in beliebiger Richtung, ziehen Sie einen Bereich an eine passendere Stelle und geben Sie jedem Projekt einen eigenen Tab. Eine Person, die bis zu 100 Bereiche verwendet, fand den Wechsel von iTerm2 „viel einfacher als erwartet“."
+      "h": "3d222e0043eb",
+      "t": "Ja. Ein Server, ein Log und ein Coding-Agent können nebeneinander laufen. Ghostty dimmt die Bereiche, in denen Sie gerade nicht tippen. \n\nTeilen Sie das Fenster in beliebiger Richtung, ziehen Sie einen Bereich an eine passendere Stelle und geben Sie jedem Projekt einen eigenen Tab. Eine Person, die bis zu 100 Bereiche gleichzeitig nutzt, fand den Wechsel von iTerm2 „much easier than I expected“."
     },
     "rev:ghostty:story:panes.b[1].img[0].alt": {
       "h": "eda3fc157508",
@@ -313,8 +313,8 @@
       "t": "Kann Ghostty über deinen anderen Apps eingeblendet werden?"
     },
     "rev:ghostty:story:quick-terminal.b[0].t[0]": {
-      "h": "906c8be0301e",
-      "t": "**Ja, und das ist praktisch, wenn du nur kurz ein Terminal brauchst.** Drücke einen Shortcut, und das Terminal gleitet am Bildschirmrand ins Bild. Führe deinen Befehl aus und drücke den Shortcut erneut, um es auszublenden. Ghostty nennt das Quick Terminal. Den Shortcut legst du selbst in der Einstellungsdatei fest."
+      "h": "b0650b806a69",
+      "t": "**Ja, und es ist praktisch, wenn Sie das Terminal nur kurz brauchen.** Drücken Sie eine Tastenkombination, und es gleitet am Bildschirmrand ins Bild. Führen Sie Ihren Befehl aus, drücken Sie die Tastenkombination erneut, und es verschwindet. \n\nGhostty nennt das Schnellterminal. Die Tastenkombination legen Sie selbst in der Einstellungsdatei fest."
     },
     "rev:ghostty:story:quick-terminal.b[1].img[0].alt": {
       "h": "75a8264ba263",
@@ -325,8 +325,8 @@
       "t": "für Mac"
     },
     "rev:ghostty:story:quick-terminal.b[2].t[0]": {
-      "h": "97729d00f11c",
-      "t": "Unter Linux hängt es von deiner Desktop-Umgebung ab. In Ghosttys Anleitung sind einige Wayland-Desktops aufgeführt, darunter KDE. Mit GNOME oder X11 funktioniert es nicht. Warp kann das ebenfalls, hat aber auf manchen Linux-Desktops eigene Einschränkungen."
+      "h": "7e5208be2e4e",
+      "t": "Unter Linux hängt es von Ihrem Desktop ab. Ghosttys Anleitung führt einige Wayland-Desktops auf, darunter KDE. Unter GNOME oder X11 funktioniert es nicht. \n\nWarp kann das ebenfalls, hat aber auf einigen Linux-Desktops eigene Einschränkungen."
     },
     "rev:ghostty:story:quick-terminal.credit[0]": {
       "h": "c707ee4ecc24",
@@ -345,8 +345,8 @@
       "t": "Musst du eine Datei bearbeiten, um Ghosttys Einstellungen zu ändern?"
     },
     "rev:ghostty:story:settings.b[0].t[0]": {
-      "h": "a779ee4c2533",
-      "t": "Im Moment ja. Ein Einstellungsfenster ist geplant, aber noch nicht verfügbar. **Eine Änderung besteht meist aus einer Zeile**, zum Beispiel einer neuen Schriftgröße. Beim ersten Mal musst du erst herausfinden, wie die Option heißt. Ghostty kann jede Option selbst erklären."
+      "h": "320b28297f4e",
+      "t": "Im Moment ja. Ein Einstellungsfenster ist geplant, aber noch nicht verfügbar. \n\n**Eine Änderung besteht meist aus einer Zeile**, etwa einer neuen Schriftgröße. Beim ersten Mal kostet es am meisten Zeit, den Namen der Option zu finden. \n\nGhostty kann die Erklärung zu jeder Option selbst ausgeben."
     },
     "rev:ghostty:story:settings.b[1].img[0].alt": {
       "h": "94ed09a4a371",
@@ -385,8 +385,8 @@
       "t": "Ist Ghostty wirklich kostenlos?"
     },
     "rev:ghostty:qa[0][1]": {
-      "h": "7bf0f540dea0",
-      "t": "**Ja, eine kostenpflichtige Version gibt es nicht.** Der Code steht unter der MIT-Lizenz zur Verfügung. Auch Warps Terminal ist kostenlos, und du kannst auf ein Konto verzichten. Der Build-Tarif kostet $20 im Monat und umfasst die Nutzung von KI."
+      "h": "2a2dfa42ce3d",
+      "t": "**Ja, und es gibt keine kostenpflichtige Version.** Der Quellcode steht unter der MIT-Lizenz zur Verfügung. Auch Warps Terminal ist kostenlos, und Sie können auf ein Konto verzichten. \n\nDer Build-Tarif kostet $20 im Monat und enthält KI-Nutzung."
     },
     "rev:ghostty:qa[0][2]": {
       "h": "b8342c8e1cae",
@@ -397,8 +397,8 @@
       "t": "Hat Ghostty KI?"
     },
     "rev:ghostty:qa[1][1]": {
-      "h": "8ab44652da8e",
-      "t": "**Nicht integriert.** Du kannst jeden Coding-Agent darin ausführen, zum Beispiel Claude Code oder Codex. Auf dem Mac wandelt der Mod Suggest commands eine Beschreibung in einen Befehl um, den du vor der Ausführung prüfen kannst. Dafür brauchst du ein angemeldetes Codex- oder Claude-Code-Konto und musst Ghostty selbst kompilieren."
+      "h": "c4353a3d6a5c",
+      "t": "**Nicht integriert.** Sie können darin jeden Coding-Agenten ausführen, zum Beispiel Claude Code oder Codex. Auf dem Mac wandelt der Mod Suggest commands eine Beschreibung in einen Befehl um, den Sie vor der Ausführung prüfen können. \n\nDafür müssen Sie bei Codex oder Claude Code angemeldet sein und Ghostty selbst kompilieren."
     },
     "rev:ghostty:qa[1][2]": {
       "h": "f36af7add717",
@@ -415,6 +415,102 @@
     "rev:ghostty:qa[2][2]": {
       "h": "f0c017bbe9f0",
       "t": "Neu in Ghostty 1.4"
+    },
+    "orig:warp:plans": {
+      "h": "3780f1b84c94",
+      "t": "Warps Terminal ist kostenlos. Der Build-Tarif inklusive KI-Nutzung kostet $20 im Monat oder bei jährlicher Zahlung $18 im Monat. Stand: Dezember 2026."
+    },
+    "orig:warp:guideLink": {
+      "h": "6cf963135322",
+      "t": "Alternativen zu Warp ansehen"
+    },
+    "orig:warp:slides[0].alt": {
+      "h": "d71ec782ea31",
+      "t": "Warp hebt den Befehl cat bakery-notes.txt und seine Ausgabe neben dem geöffneten Blockmenü hervor"
+    },
+    "orig:warp:slides[1].alt": {
+      "h": "b90a070ba56b",
+      "t": "Ein find-Befehl läuft in Warps Texteingabefeld unter den Bäckerei-Notizen in einer zweiten Zeile weiter"
+    },
+    "orig:warp:ch[0].fit": {
+      "h": "aedd196adac1",
+      "t": "für alle, die am Mac oder unter Linux hauptsächlich im Terminal arbeiten"
+    },
+    "orig:warp:ch[1].fit": {
+      "h": "c4117b38f8ed",
+      "t": "für ein Terminal auf Mac, Linux und Windows"
+    },
+    "orig:warp:perf.summary": {
+      "h": "d49a2e431c64",
+      "t": "Ghostty verarbeitete ein riesiges Server-Log in etwa einer Minute. Warp brauchte über sechs Minuten. Auch die farbige Ausgabe und den japanischen Text verarbeitete Ghostty schneller. Alles lief im Vollbildmodus ohne Scrollback."
+    },
+    "orig:warp:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "Drei Aufgaben, je drei Durchläufe auf einem gemieteten Mac mini."
+    },
+    "orig:warp:perf.method": {
+      "h": "8b296f1c4bdd",
+      "t": "23. Dezember 2026 · Wir haben gemessen, wie lange jedes Terminal für drei riesige Textströme brauchte: ein Server-Log mit etwa 403 Millionen Zeilen (31.8 GB), eine farbige Testausgabe (6.8 GB) und eine japanische Produktliste (12.9 GB). Beide liefen im Vollbildmodus, in dem das Terminal frühere Zeilen nicht zum Zurückscrollen speichert. Warp zeigt die Ausgabe normalerweise in Blöcken an. Das haben wir nicht gemessen. Kurze Ausgaben, Tippen, Scrollen und Startzeit haben wir ebenfalls nicht gemessen. Die Tests liefen auf einem gemieteten Mac, nicht auf einem unserer eigenen: einem Mac mini mit M4, 16 GB und macOS 26.6.2. Warp 0.2026.12.16.08.18.00 und Ghostty 1.4.0, beide abgemeldet. Drei Durchläufe, abwechselnd mit dem jeweils anderen Terminal begonnen. Die Zeitmessung lief vom ersten an das Terminal gesendeten Text bis zu dessen Antwort nach der letzten Zeile. Das bedeutet nicht, dass die Darstellung auf dem Bildschirm dann vollständig war. Beide Apps hatten denselben Textbereich mit 128 Spalten und 47 Zeilen. Dafür haben wir Warps Tab-Seitenleiste ausgeblendet und die Fenstergröße angepasst. Warps Fenster war 63 Pixel höher. Einen Durchlauf haben wir für beide Apps verworfen und wiederholt, weil macOS währenddessen Aktivität in seinen Mitteilungen aufzeichnete. Nach einem Fehler in unserer Methode haben wir die Übung wiederholt."
+    },
+    "orig:warp:perf.limits": {
+      "h": "bb2f3b0a872b",
+      "t": "macOS zeichnete während des dritten gewerteten Durchlaufs Aktualisierungsaktivität auf. Unsere Aufzeichnungen zeigen nicht, bei welcher Aufgabe. Warp wurde standardmäßig mit einem zweiten, ungenutzten Tab geöffnet. Den Prozessorverbrauch dieses Tabs haben wir nicht separat gemessen. Eine frühere Reihe mit drei Durchläufen wurde verworfen, bevor jemand die Zeiten ablas, weil zwei Mitteilungen von macOS eine Ecke von Warps Textbereich überlagerten."
+    },
+    "orig:warp:perf.evidence": {
+      "h": "951bf020461f",
+      "t": "Alle Terminal-Zeitmessungen ansehen"
+    },
+    "orig:warp:perf.short[d13fe89e6130]": {
+      "h": "5d6f6973ac58",
+      "t": "Server-Log"
+    },
+    "orig:warp:perf.short[5fa9be506336]": {
+      "h": "36554d621d22",
+      "t": "Farbige Testausgabe"
+    },
+    "orig:warp:perf.short[332169e4a632]": {
+      "h": "a11eea1593a6",
+      "t": "Japanischer Text"
+    },
+    "orig:warp:st:ghostty-output.heading": {
+      "h": "d3a151668403",
+      "t": "Kann ein Teammitglied das Ergebnis lesen, ohne den Befehl auszuführen?"
+    },
+    "orig:warp:st:ghostty-output.body": {
+      "h": "ab456702eb7a",
+      "t": "**Warp kann einen Befehl und seine Ausgabe auf einer Seite bereitstellen, die alle mit dem Link lesen können.** Prüfen Sie vorher, ob die Ausgabe private Details enthält. In Ghostty können Sie mit der Shell-Integration die Ausgabe eines Befehls auswählen und kopieren, um sie sich selbst zu senden."
+    },
+    "orig:warp:st:ghostty-output.img[0].alt": {
+      "h": "55c06dc392eb",
+      "t": "Die Ausgabe eines Git-Logs in Ghostty, mit grünen und roten Markierungen neben jeder geänderten Datei und der Eingabeaufforderung am unteren Rand"
+    },
+    "orig:warp:st:ghostty-output.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "orig:warp:st:ghostty-output.credit[1]": {
+      "h": "243c86238fe1",
+      "t": "Ausgabe in Ghostty auswählen"
+    },
+    "orig:warp:st:ghostty-output.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:warp:st:ghostty-output.credit[3]": {
+      "h": "e97b7d3d6d64",
+      "t": "Farben beim Kopieren in Ghostty beibehalten"
+    },
+    "orig:warp:st:ghostty-output.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:warp:st:ghostty-output.credit[5]": {
+      "h": "de18a6c007bd",
+      "t": "Einen Block aus Warp teilen"
+    },
+    "orig:warp:st:ghostty-output.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "hl:ghostty[0].text": {
       "h": "03ae59fca62f",

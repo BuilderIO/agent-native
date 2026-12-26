@@ -332,6 +332,42 @@
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
+    "orig:google-photos:plans": {
+      "h": "7339c4a85fec",
+      "t": "Google bietet Ihnen 15 GB kostenlos, gemeinsam für Gmail und Drive. In den USA kosten 100 GB $1.99 pro Monat und 5 TB $19.99. Stand: Dezember 2026."
+    },
+    "orig:google-photos:guideLink": {
+      "h": "28c8b507fe05",
+      "t": "Kostenlose Google-Photos-Alternative vergleichen"
+    },
+    "orig:google-photos:win.alt": {
+      "h": "edff80f58fc6",
+      "t": "Der Startbildschirm von Google Fotos auf einem Smartphone, mit Erinnerungen über den neuesten Fotos"
+    },
+    "orig:google-photos:slides[0].alt": {
+      "h": "edff80f58fc6",
+      "t": "Der Startbildschirm von Google Fotos auf einem Smartphone, mit Erinnerungen über den neuesten Fotos"
+    },
+    "orig:google-photos:slides[1].alt": {
+      "h": "326060a33b96",
+      "t": "Die Seite „Dokumente“ in Google Fotos mit Sammlungen für Quittungen, Notizen und Rezepte"
+    },
+    "orig:google-photos:st:immich-share-an-album.heading": {
+      "h": "10c01521622e",
+      "t": "Können Angehörige ohne Konto Fotos hinzufügen?"
+    },
+    "orig:google-photos:st:immich-share-an-album.body": {
+      "h": "2a656ff65d1a",
+      "t": "Laut Anleitung von Immich können Sie Gästen erlauben, über einen geteilten Link Fotos hochzuladen. **Gäste-Uploads sind anfangs deaktiviert, und alle müssen Ihren Server erreichen können.** Sie können den Link mit einem Passwort und einem Ablaufdatum versehen. Die Agent-Native-Edition ist nicht dafür eingerichtet, dass andere Geräte eine Verbindung herstellen. Angehörige können sie daher nicht auf diese Weise nutzen."
+    },
+    "orig:google-photos:st:immich-share-an-album.img[0].alt": {
+      "h": "0f4e12f4f790",
+      "t": "Ein geteiltes Immich-Album mit einem Pfeil auf die Schaltfläche „Teilen“ oben"
+    },
+    "orig:google-photos:st:immich-share-an-album.credit[0]": {
+      "h": "9412e72e0be9",
+      "t": "Immich"
+    },
     "hl:immich[0].text": {
       "h": "5032ee64c954",
       "t": "Es ist ein großartiges Gefühl, meine Fotos auf meinem NAS zu sichern und mich nicht mit meinen 15GB kostenlosem Speicherplatz herumschlagen oder Google für mehr Speicher bezahlen zu müssen."

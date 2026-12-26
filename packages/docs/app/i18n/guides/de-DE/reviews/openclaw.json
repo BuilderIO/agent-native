@@ -13,8 +13,8 @@
       "t": "Dokumentation geprüft im Dezember 2026"
     },
     "rev:openclaw:v.intro": {
-      "h": "2e9e5b109c9a",
-      "t": "**Für wiederkehrende Aufgaben wählen Sie den Download direkt von OpenClaw.** In der Edition von Agent-Native sind Zeitpläne und Chat-Apps deaktiviert. Bei beiden Editionen wählen Sie das Modell, zahlen anfallende Nutzungsgebühren und bestimmen, worauf der Assistent zugreifen kann. Manus kümmert sich für Sie um den Computer."
+      "h": "02a9f51f7f72",
+      "t": "**Für regelmäßig wiederkehrende Aufgaben empfiehlt sich der Download direkt von OpenClaw.** In der Version von Agent-Native sind Zeitpläne und Chat-Apps deaktiviert.\n\nBei beiden Versionen wählen Sie das Modell aus, zahlen gegebenenfalls Nutzungsgebühren und entscheiden, worauf der Assistent zugreifen kann. Manus übernimmt die Bedienung des Computers für Sie."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -97,8 +97,8 @@
       "t": "OpenClaw erhält für Zeitpläne und Chat-Apps jeweils die halbe Punktzahl, da die von uns angebotene Edition beide Funktionen deaktiviert."
     },
     "rev:openclaw:method[1][0]": {
-      "h": "b3a41c80b1f3",
-      "t": "Wir haben Manus bei der Entwicklung nicht bewertet, da in der Update-Liste die Jahreszahlen fehlen und die Versionsgeschichte von Homebrew im Mai 2026 beginnt."
+      "h": "0aa2e3a8e15e",
+      "t": "9to5Mac berichtete am 17. März 2026 über den Start der Manus-Desktop-App. Homebrew verzeichnete Aktualisierungen von Mai bis November. Für vier weitere Monate konnten wir keine Aktualisierungen bestätigen, deshalb haben wir die Entwicklung nicht bewertet."
     },
     "rev:openclaw:method[2][0]": {
       "h": "650742775936",
@@ -372,6 +372,58 @@
       "h": "624a8a419ac1",
       "t": "OpenClaw auf einem anderen Rechner ausführen"
     },
+    "orig:manus:plans": {
+      "h": "7c7afcb99033",
+      "t": "Manus ist kostenlos. Sie erhalten täglich 300 Credits, bis zu 1.500 im Monat, für das einfachste Modell. Pro kostet ab $20 im Monat für 4.000 Credits. Bei jährlicher Zahlung gibt es 17% Rabatt. Stand: Dezember 2026."
+    },
+    "orig:manus:guideLink": {
+      "h": "39ab42db4b3b",
+      "t": "Alternativen zu Manus ansehen"
+    },
+    "orig:manus:slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "t": "Manus mit einer Liste abgeschlossener Dateien links und einem Video von zwei Personen in einem Garten rechts"
+    },
+    "orig:manus:slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "t": "Das Manus-Modellmenü mit vier Auswahlmöglichkeiten neben einer Liste externer Modellanbieter, die Sie verbinden können"
+    },
+    "orig:manus:slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Manus-Automatisierungsbildschirm mit Auswahlmöglichkeiten für einen Zeitplan, eine ausgelöste Aufgabe und eine erweiterte Automatisierung"
+    },
+    "orig:manus:st:openclaw-skills.heading": {
+      "h": "2190ddad290e",
+      "t": "Können Sie Anweisungen aus einem Manus-Skill wiederverwenden?"
+    },
+    "orig:manus:st:openclaw-skills.body": {
+      "h": "61475e42c96b",
+      "t": "Beide Anbieter dokumentieren das SKILL.md-Format. **Einfache Anweisungen lassen sich auf OpenClaw übertragen.** Prüfen Sie, ob Aufrufe von Tools enthalten sind, die nur Manus bereitstellt. Diese Teile müssen Sie neu schreiben."
+    },
+    "orig:manus:st:openclaw-skills.img[0].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Manus-Skills-Seite mit einem Menü mit den Optionen Build with Manus, Upload a skill, Add from official und Import from GitHub"
+    },
+    "orig:manus:st:openclaw-skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "orig:manus:st:openclaw-skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "t": "So funktionieren OpenClaw-Skills"
+    },
+    "orig:manus:st:openclaw-skills.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:manus:st:openclaw-skills.credit[3]": {
+      "h": "3412a3eee184",
+      "t": "Bei Manus können Sie einen Skill erstellen, indem Sie ihn beschreiben, oder einen hochladen"
+    },
+    "orig:manus:st:openclaw-skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "hl:openclaw[0].text": {
       "h": "925ec93ae9ad",
       "t": "Es hat für alle in unserer WhatsApp-Gruppe einen Tagesplan gepostet und die ganze „Kleinarbeit“ erledigt, die ich als Person, die den „Freundesgruppen“-Trip bucht, hasse."
@@ -413,8 +465,8 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/openclaw:Manus:Development.s": {
-      "h": "2ec00d30fd67",
-      "t": "Homebrew führt neue Manus-Versionen ab Mai 2026 auf, aber wir konnten die fünf Monate davor nicht überprüfen."
+      "h": "76616b6aff40",
+      "t": "9to5Mac berichtete über den Start der Desktop-App im März, und Homebrew führt Aktualisierungen von Mai bis November auf. Für die übrigen vier Monate konnten wir keine Aktualisierungen bestätigen."
     },
     "gr:reviews/openclaw:Manus:Development.st": {
       "h": "5f1009f86533",

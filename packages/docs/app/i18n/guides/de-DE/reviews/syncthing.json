@@ -76,25 +76,13 @@
       "h": "15e4ee61c4f6",
       "t": "Ignoriermuster für den Ordner Earth from Above, mit /Archive und *.tmp in separaten Zeilen"
     },
-    "rev:syncthing:slides[3].alt": {
-      "h": "23cef250380d",
-      "t": "Letzte Änderungen von Studio Mac, darunter drei Einträge für Captions.txt und eine Löschung von Red Dunes.jpg"
-    },
-    "rev:syncthing:slides[4].alt": {
-      "h": "2fbe9c9337c7",
-      "t": "Gestaffelte Dateiversionierung mit einem Höchstalter von 365 Tagen und einem Bereinigungsintervall von 3,600 Sekunden"
-    },
-    "rev:syncthing:slides[5].alt": {
-      "h": "6da58a4c07b0",
-      "t": "Unter Restore Versions werden Captions.txt und Red Dunes.jpg angezeigt, ohne dass eine Datei ausgewählt ist"
-    },
     "rev:syncthing:headline": {
       "h": "3afab08713c8",
       "t": "Wie teile ich einen Ordner?"
     },
     "rev:syncthing:body": {
-      "h": "a718a4825e52",
-      "t": "**Beginnen Sie mit den beiden Computern, die Sie verbinden möchten.** Laut Einrichtungsanleitung von Syncthing fügen Sie die Geräte-ID des Laptops auf dem Desktop und die ID des Desktops auf dem Laptop hinzu. Teilen Sie einen Ordner von einem Computer aus und nehmen Sie ihn dann auf dem anderen an. Wählen Sie dort aus, wo er gespeichert werden soll.\n\nDropbox ist einfacher, wenn eine Datei einen Kunden erreichen muss. Auf einem Mac können Sie im Finder einen Link kopieren, den der Kunde im Browser öffnen kann."
+      "h": "21566c78773a",
+      "t": "**Beginnen Sie mit den beiden Computern, die Sie verbinden möchten.** Laut der Einrichtungsanleitung von Syncthing fügen Sie die Geräte-ID des Laptops auf dem Desktop und die Geräte-ID des Desktops auf dem Laptop hinzu. Geben Sie einen Ordner auf einem Computer frei, nehmen Sie ihn dann auf dem anderen an und wählen Sie einen Speicherort.  \n\nDropbox ist einfacher, wenn eine Datei einen Kunden erreichen soll. Auf einem Mac können Sie im Finder einen Link kopieren, den der Kunde im Browser öffnen kann."
     },
     "rev:syncthing:result": {
       "h": "a1cc10315503",
@@ -113,16 +101,16 @@
       "t": "Laut Dropbox wird eine Online-Kopie gespeichert, auf die Sie von einem anderen Computer zugreifen können. Bei Syncthing bestimmen Sie, welche Geräte jeden Ordner speichern und welche Änderungen zurücksenden dürfen."
     },
     "rev:syncthing:takeaway": {
-      "h": "7dc1ad5b44b1",
-      "t": "**Wechseln Sie zu Syncthing**, wenn Sie Dateien hauptsächlich zwischen Ihren eigenen Computern übertragen und diese oft gleichzeitig online sind. Wenn sich ihre Onlinezeiten selten überschneiden, kann ein Heimserver die aktuelle Kopie für Sie bereithalten. Berücksichtigen Sie die Kosten, falls Sie dafür einen kaufen müssten.\n\n**Behalten Sie Dropbox**, wenn Sie Links an Kunden senden, Dateien auf geliehenen Computern öffnen oder reine Online-Ordner nutzen möchten, um Speicherplatz zu sparen.\n\nTesten Sie vor dem Wechsel einen Ordner, den Sie offline verfügbar gemacht haben. Bewahren Sie eine separate Sicherungskopie auf und aktivieren Sie die Versionierung auf den Geräten, die Änderungen empfangen."
+      "h": "cff2ca6d0792",
+      "t": "**Wechseln Sie zu Syncthing**, wenn Sie Dateien hauptsächlich zwischen Ihren eigenen Computern übertragen und diese oft gleichzeitig online sind. Wenn sie selten gleichzeitig online sind, kann ein Heimserver die jeweils aktuelle Kopie für Sie bereithalten. \n\nBerücksichtigen Sie die Kosten, falls Sie dafür einen Server kaufen müssten.  **Bleiben Sie bei Dropbox**, wenn Sie Kunden Links senden, Dateien auf fremden Computern öffnen oder reine Online-Ordner nutzen möchten, um Speicherplatz zu sparen.  \n\nTesten Sie vor dem Wechsel einen Ordner, den Sie offline verfügbar gemacht haben. Bewahren Sie ein separates Backup auf und aktivieren Sie die Versionsverwaltung auf den Geräten, die Änderungen empfangen."
     },
     "rev:syncthing:method[0][0]": {
       "h": "c5e06adece35",
       "t": "Wir haben die Entwicklungsbewertung von Dropbox entfernt, weil wir nicht bestätigen konnten, ob sich die Dateisynchronisierungs-App im Juli, August oder September geändert hat."
     },
     "rev:syncthing:method[1][0]": {
-      "h": "630a255a4aed",
-      "t": "Wir haben mit einem Skript zwei lokale Kopien von Syncthing 2.2.0 auf einem Mac eingerichtet. In einem der drei freigegebenen Ordner haben wir die Ignorierregeln geprüft. Syncthing zeigte jeweils eine Version für die Bildunterschrift und die gelöschte JPEG-Datei an. Wir haben keine der beiden Dateien wiederhergestellt. Die Funktionstabelle basiert auf der Dokumentation von Syncthing sowie den Hilfe- und Preisseiten von Dropbox."
+      "h": "41f58fc95831",
+      "t": "Wir haben ein Skript verwendet, um zwei lokale Kopien von Syncthing 2.2.0 auf einem Mac einzurichten. In einem der drei freigegebenen Ordner haben wir die Ignorierregeln geprüft. \n\nSyncthing zeigte jeweils eine Version für die Untertiteldatei und das gelöschte JPEG an. Wir haben keine der beiden Dateien wiederhergestellt. \n\nDie Funktionstabelle basiert auf der Dokumentation von Syncthing sowie den Hilfe- und Preisseiten von Dropbox."
     },
     "rev:syncthing:method[2][0]": {
       "h": "6dc611a2e4d9",
@@ -181,8 +169,8 @@
       "t": " handhabt."
     },
     "rev:syncthing:method[4][0]": {
-      "h": "983e9ee98e02",
-      "t": "Bilder: Sie zeigen zwei Kopien von Syncthing auf einem Mac, Studio (aufgeführt als Studio Mac) und Laptop genannt. Auf Studio Mac haben wir Ignorierregeln für einen Ordner festgelegt. Der Unterordner Archive und eine .tmp-Datei blieben in dieser Kopie. Die drei Einträge für Captions.txt umfassen die erste Synchronisierung und zwei spätere Änderungen. Wir haben keine der beiden Dateien wiederhergestellt. Auf Laptop haben wir einen Entwurf zum Ordner mit Nur-Empfang hinzugefügt. Elf Sekunden nach dem Hinzufügen war der Entwurf auf Studio nicht vorhanden."
+      "h": "7a3a8ee24dd1",
+      "t": "Bilder: Sie zeigen zwei Kopien von Syncthing auf einem Mac, benannt als Studio (angezeigt als Studio Mac) und Laptop. Auf Studio Mac haben wir für einen Ordner Ignorierregeln festgelegt. Der Unterordner Archive und eine .tmp-Datei blieben auf dieser Kopie. \n\nDie drei Einträge für Captions.txt zeigen die erste Synchronisierung und zwei spätere Änderungen. Wir haben keine der beiden Dateien wiederhergestellt. \n\nWir haben auf dem Laptop einen Entwurf im Nur-Empfangen-Ordner hinzugefügt. Elf Sekunden nach dem Hinzufügen des Entwurfs war er auf Studio nicht vorhanden."
     },
     "rev:syncthing:compat.heading": {
       "h": "65663ba70e12",
@@ -241,8 +229,8 @@
       "t": "Die Versionierung muss vorher aktiviert sein"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "a40fc6e762e9",
-      "t": "Aktivieren Sie die Versionierung für jeden Ordner auf dem empfangenden Gerät. Eigene Löschungen werden nicht gespeichert. Syncthing führte eine ältere Kopie des gelöschten JPEGs auf, aber wir haben nicht versucht, sie wiederherzustellen."
+      "h": "11b7c935bd97",
+      "t": "Aktivieren Sie die Versionsverwaltung für jeden Ordner auf dem Empfangsgerät. Eigene Löschungen werden dadurch nicht gespeichert. \n\nSyncthing zeigte eine ältere Kopie des von uns gelöschten JPEG an, aber wir haben nicht versucht, sie wiederherzustellen."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",
@@ -252,13 +240,21 @@
       "h": "261b775492d2",
       "t": "Bei zwei Computern **müssen beide gleichzeitig online sein**. Wenn Sie ein Foto auf Ihrem Desktop bearbeiten, während Ihr Laptop im Ruhezustand ist, lassen Sie den Desktop eingeschaltet, bis der Laptop das Foto empfangen kann."
     },
-    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].t[0]": {
-      "h": "3873550876b2",
-      "t": "Ein Syncthing-Nutzer auf Hacker News berichtet, dass er einen Heimserver dauerhaft online hält. Wenn darauf eine Kopie liegt und er eingeschaltet bleibt, können sich Desktop und Laptop zu unterschiedlichen Zeiten damit verbinden."
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
+      "h": "23cef250380d",
+      "t": "Aktuelle Änderungen von Studio Mac, darunter drei Einträge für Captions.txt und eine Löschung von Red Dunes.jpg"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].detail": {
+      "h": "6ae9280b1d31",
+      "t": "Zwei Kopien auf einem Mac"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[2].t[0]": {
+      "h": "3873550876b2",
+      "t": "Ein Syncthing-Nutzer auf Hacker News beschreibt, wie er einen Heimserver ständig online hält. Wenn darauf eine Kopie liegt und der Server eingeschaltet bleibt, können sich Desktop und Laptop zu unterschiedlichen Zeiten damit verbinden."
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[3].t[0]": {
       "h": "80e96d1b1d54",
-      "t": "Laut Dropbox bleibt eine hochgeladene Kopie online verfügbar, nachdem Sie den Computer heruntergefahren haben. Sie müssen keinen Server zu Hause laufen lassen."
+      "t": "Laut Dropbox bleibt eine hochgeladene Kopie online verfügbar, auch nachdem Sie den Computer heruntergefahren haben. Sie müssen keinen Server zu Hause laufen lassen."
     },
     "rev:syncthing:story:can-two-people-edit-the-same-file.heading": {
       "h": "eba8e955e3dd",
@@ -284,11 +280,27 @@
       "h": "9a8b6851998b",
       "t": "**Nur, wenn Sie die Versionierung vorher aktiviert haben.** Laut der Anleitung zur Syncthing-Versionierung kann ein Gerät eine ältere Kopie speichern, wenn es eine Änderung von einem anderen Gerät empfängt. Die Funktion ist standardmäßig ausgeschaltet und muss für jeden Ordner auf jedem Gerät einzeln aktiviert werden."
     },
-    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].t[0]": {
-      "h": "81d7eb1c69ac",
-      "t": "Wenn Sie ein Foto auf Ihrem Desktop löschen, suchen Sie auf dem Laptop danach. Der Laptop kann das Foto behalten, wenn dort die Versionierung aktiviert war, als die Löschung eintraf. Der Desktop speichert keine Kopie der eigenen Löschung."
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[0].alt": {
+      "h": "2fbe9c9337c7",
+      "t": "Gestaffelte Dateiversionierung mit einem Höchstalter von 365 Tagen und einem Bereinigungsintervall von 3,600 Sekunden"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[0].detail": {
+      "h": "ef28077ef1c2",
+      "t": "Einstellung für die Versionsverwaltung"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[1].alt": {
+      "h": "6da58a4c07b0",
+      "t": "Restore Versions zeigt Captions.txt und Red Dunes.jpg an, ohne dass eine Datei ausgewählt ist"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[1].detail": {
+      "h": "65c9d45b4d4d",
+      "t": "Restore Versions"
     },
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[2].t[0]": {
+      "h": "0d0042904a29",
+      "t": "Wenn Sie ein Foto auf Ihrem Desktop löschen, suchen Sie auf dem Laptop danach. Der Laptop kann das Foto behalten, wenn dort die Versionsverwaltung aktiviert war, als die Löschung eintraf. \n\nDer Desktop speichert keine Kopie der eigenen Löschung."
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[3].t[0]": {
       "h": "a3759f5b1e4e",
       "t": "Laut Dropbox bewahrt der kostenlose Basic-Tarif gelöschte Dateien automatisch 30 Tage lang auf."
     },
@@ -411,6 +423,30 @@
     "rev:syncthing:rep:fb[0].q[3].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News, 2023"
+    },
+    "orig:dropbox:plans": {
+      "h": "6330249a3be0",
+      "t": "Dropbox bietet mit Basic 2 GB kostenlos. Für eine Person umfasst Plus 2 TB zum regulären US-Preis von $11.99 pro Monat oder $9.99 pro Monat bei jährlicher Abrechnung. Stand: Dezember 2026."
+    },
+    "orig:dropbox:guideLink": {
+      "h": "890f04dc57b5",
+      "t": "Die besten Dropbox-Alternativen"
+    },
+    "orig:dropbox:slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "Ein Dropbox-Ordner im Webbrowser mit einem Teamordner, einem Foto einer rosafarbenen Hibiskusblüte und einem PDF"
+    },
+    "orig:dropbox:slides[1].alt": {
+      "h": "57d991258527",
+      "t": "Dropbox auf einem Mac: Ein Ordner wird online verschoben, um Speicherplatz freizugeben"
+    },
+    "orig:dropbox:slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "Dropbox: Teilen über einen Rechtsklick"
+    },
+    "orig:dropbox:slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "Dropbox: Eine gelöschte Datei wiederherstellen"
     },
     "hl:syncthing[0].text": {
       "h": "891960efcdfa",

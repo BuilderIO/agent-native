@@ -292,53 +292,181 @@
       "h": "e71770fb5ef9",
       "t": "Text- und Exporteinstellungen vergleichen"
     },
-    "rev:compositor:qa[0][0]": {
-      "h": "78393e6132a2",
-      "t": "Welches Format sollte ich für ein Design verwenden, das ich später aktualisieren möchte?"
+    "orig:photoshop:plans": {
+      "h": "f62b7c325b25",
+      "t": "Der Photography-Tarif von Adobe umfasst Photoshop und Lightroom und kostet bei einem Jahresabo in den USA $19.99 pro Monat, zahlbar monatlich. Wenn Sie den Tarif wegen Lightroom behalten, sparen Sie durch den Wechsel des Editors nichts. Preise geprüft im Dezember 2026."
     },
-    "rev:compositor:qa[0][1]": {
-      "h": "cbf507f38e33",
-      "t": "**Behalten Sie das Compositor-Projekt.** Beim PSD-Export kann eine Überschrift in ein Bild umgewandelt werden. Eine Designerin oder ein Designer muss sie dann möglicherweise in Photoshop neu setzen."
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "Kostenlose Photoshop-Alternativen vergleichen"
     },
-    "rev:compositor:qa[0][2]": {
-      "h": "d5da11772fce",
-      "t": "Schrift vergleichen"
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "Photoshop mit demselben Foto eines Bergsees geöffnet"
     },
-    "rev:compositor:qa[1][0]": {
-      "h": "220b89ba2dc6",
-      "t": "Warum haben sich die Farben beim Import einer PSD geändert?"
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Ein Sonnenuntergang in Photoshop mit geöffneten Kurveneigenschaften"
     },
-    "rev:compositor:qa[1][1]": {
-      "h": "97d3bdf0797d",
-      "t": "**Eine Einstellungsebene kann sich in einem anderen Editor anders verhalten.** Unser Hubble-Bild behielt alle Ebenen, doch die Farben änderten sich sofort beim Öffnen. Vergleichen Sie Ihr Design mit einem Referenzexport aus Photoshop."
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Riviera-Poster mit denselben Ebenen in Photoshop"
     },
-    "rev:compositor:qa[1][2]": {
-      "h": "9c93f552decf",
-      "t": "Farben vergleichen"
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "zum Bearbeiten im Browser, ohne etwas zu installieren"
     },
-    "rev:compositor:qa[2][0]": {
-      "h": "50e2260fe6b1",
-      "t": "Kann Compositor eine Photoshop-Datei auf einem Mac öffnen?"
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "zum Zeichnen und digitalen Malen"
     },
-    "rev:compositor:qa[2][1]": {
-      "h": "d5875a5dcf6b",
-      "t": "**Verwenden Sie für eine PSD die Importfunktion.** Compositor übernahm alle fünf Ebenen des ursprünglichen Reiseplakats. Bei komplexeren Designs gingen jedoch Einstellungsebenen und bearbeitbare Smart Objects verloren."
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "Wie genau stimmen die Farben überein?"
     },
-    "rev:compositor:qa[2][2]": {
-      "h": "842b1fbc9649",
-      "t": "Importiertes Poster ansehen"
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "Alle drei Mac-Apps behielten die 12 Ebenen in diesem Hubble-Foto bei. Nur zwei behielten die Farben bei. Photoshop gab das Original exakt wieder, und PhotoCrafts Version war kaum davon zu unterscheiden. Compositor färbte den Nebel gelb. Jeder Pixel in der PNG-Datei hatte einen Blauwert von null."
     },
-    "rev:compositor:qa[3][0]": {
-      "h": "7a9ddb92784c",
-      "t": "Brauche ich für Compositor einen neuen Mac?"
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Grüne und goldene Wolken im Bugnebel, identisch mit dem Original in Photoshop"
     },
-    "rev:compositor:qa[3][1]": {
-      "h": "bb6c24924b7d",
-      "t": "**Sie benötigen Apple Silicon und macOS 26 oder neuer.** Damit sind Intel-Macs ausgeschlossen, selbst wenn eine ältere Photoshop-Version auf Ihrem Mac noch läuft."
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "Dieselben grünen Schatten und goldenen Lichter in PhotoCraft"
     },
-    "rev:compositor:qa[3][2]": {
-      "h": "0dafc069d962",
-      "t": "Systemanforderungen der App prüfen"
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Die Wolken und Schatten werden in Compositor gelb"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "Beide Farbtests ansehen"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "Können Sie eine Photoshop-Vorlage weiterbearbeiten?"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "Ein Reiseplakat sollte sich leicht wiederverwenden lassen. Ändern Sie die Stadt, behalten Sie das Design bei. Als wir in den Mac-Apps Nice durch Lyon ersetzten, exportierten Photoshop und PhotoCraft den vollständigen Namen. Compositors PNG endete bei LYO."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "Auch eine fehlende Schrift kann das Layout in Photoshop verändern. Hier war Arial Bold auf demselben Mac für alle drei Apps installiert. PhotoCrafts PSD behielt den Namen zur Bearbeitung in Photoshop bei. Compositor 1.9.5 wandelte ihn in ein Bild um, einschließlich des fehlenden Buchstabens."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "Riviera-Reiseplakat mit NICE über dem Datum, unter den Hügeln und der untergehenden Sonne"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "Bearbeitbares Poster herunterladen (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "LYON in Photoshop mittig über dem Datum"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "Alle vier Buchstaben von LYON über dem Datum in PhotoCraft"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "In Compositor erscheint über dem Datum nur LYO"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "Originalschrift und Exporte vergleichen"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "Ebenen und Smartobjekte"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "Wenn ein Kunde nächste Woche ein Produktfoto austauschen muss, bleibt das Originalbild dank eines Smartobjekts im Layout verfügbar. In den beiden kleinen Beispieldateien mit Smartobjekten behielt PhotoCraft sie als Smartobjekte bei. Compositor wandelte sie in normale Bildebenen um. Sie können die Bilder weiterhin verschieben, verlieren aber die Verknüpfung zu den Originalen."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "Dateiergebnisse ansehen"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "Bei welcher Freistellung bleiben die feinen Federn erhalten?"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop behielt mit einem Klick die feinen Federn um das Gesicht der Eule bei. **PhotoCraft ließ einen großen Teil des Hintergrunds stehen.** Ein um die Eule gezogenes Rechteck half, schnitt aber feine Federn ab. Compositor entfernte fast den gesamten Hintergrund, ließ jedoch einen schmalen Rand und einen Fleck zwischen den Ohrfedern stehen. Das sind die Mac-Apps PhotoCraft 0.24.6 und Compositor 2.1.1."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Eine in Photoshop sauber freigestellte Eule, deren Ebenenmaske im Eigenschaftenbereich angezeigt wird"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "Dieselbe Eule in PhotoCraft nach einem Klick, mit dem größten Teil des Hintergrunds noch daran"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "Die Eule in PhotoCraft, nachdem ein Rechteck um sie gezogen wurde, mit zurückgebliebenem Hintergrund hinter dem Kopf und zwischen den Ohren"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "Dieselbe in Compositor freigestellte Eule, mit einem Hintergrundfleck zwischen den Federn des linken Ohrs"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "Wie viel Arbeit bleibt nach dem Entfernen eines großen Objekts?"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**Sehen Sie sich den Hügel hinter dem Bus an.** Die Wüste in Photoshop wirkt größtenteils glaubwürdig. Compositor schnitt den Hügel scharf ab und verwischte den Himmel. PhotoCraft wiederholte Felsbereiche und ließ eine Kontur zurück, die bereinigt werden muss. Kleine helle Sterne vor einem weichen Hintergrund wurden in allen drei Mac-Apps sauber entfernt."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Ein verlassener Bus in der Wüste, in Compositor mit dem Lasso umrandet"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Der Bus in Photoshop durch Wüstenboden ersetzt"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Der Bus in Compositor durch Wüstenboden ersetzt, mit scharf abgeschnittenem Hügel und einem hellen, verwischten Fleck am Himmel"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "Der Bus in PhotoCraft mit grob wiederholten Felsstrukturen überdeckt"
     },
     "hl:compositor[0].text": {
       "h": "624937724c76",
@@ -363,6 +491,10 @@
     "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "gr:reviews/compositor:Compositor:User feedback.s": {
+      "h": "6d03d5571f93",
+      "t": "Wir haben außerdem drei aktuelle Erfahrungsberichte gefunden, zu wenige für eine Bewertung."
     },
     "gr:reviews/compositor:Compositor:User feedback.st": {
       "h": "a1854e1350e4",

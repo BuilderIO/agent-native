@@ -52,22 +52,6 @@
       "h": "20982bd3dd60",
       "t": "Für neue Vorträge im Breitbildformat: Die Agent-Native-Version ermöglicht die manuelle Bearbeitung auf dem Gerät, die Terminal-Version arbeitet mit Claude Code oder Codex zusammen."
     },
-    "rev:openslide:slides[0].alt": {
-      "h": "58423fb03528",
-      "t": "Open Slide mit der integrierten Beispieldatei Product Launch Brief. Beim Öffnen der Notizenleiste werden die Sprechernotizen für Folie 1 angezeigt. Am Ende wird Ship Feb 18. ergänzt, der Zusatz wieder entfernt und das Notizen-Panel geschlossen."
-    },
-    "rev:openslide:slides[0].clip.alt": {
-      "h": "58423fb03528",
-      "t": "Open Slide mit der integrierten Beispieldatei Product Launch Brief. Beim Öffnen der Notizenleiste werden die Sprechernotizen für Folie 1 angezeigt. Am Ende wird Ship Feb 18. ergänzt, der Zusatz wieder entfernt und das Notizen-Panel geschlossen."
-    },
-    "rev:openslide:slides[1].alt": {
-      "h": "92b2ce864315",
-      "t": "Das Agent-Panel von Open Slide. Claude Code setzt gerade die Bitte um, das Titelblatt wärmer wirken zu lassen."
-    },
-    "rev:openslide:slides[1].caption": {
-      "h": "33d14f9809fe",
-      "t": "Eine frühere Version."
-    },
     "rev:openslide:headline": {
       "h": "470b94cca218",
       "t": "Wo beginnen Sie einen Vortrag in Open Slide?"
@@ -165,16 +149,16 @@
       "t": "Wir haben einen Export mit drei Folien in PowerPoint für Mac geöffnet. Die neun Textfelder waren bearbeitbar. Über komplexe Layouts, Tabellen oder Animationen sagt das wenig aus."
     },
     "rev:openslide:story:agent.heading": {
-      "h": "2a4062ec33b0",
-      "t": "Kann KI die gesamte Präsentation für Sie erstellen?"
+      "h": "30bb2b0d3bce",
+      "t": "Wie viel vom Design kann ich der KI überlassen?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "dc50d6c29ef7",
-      "t": "**Sie kann einen ersten Entwurf erstellen, aber Sie müssen jede Folie prüfen.** In der Terminal-Version beschreiben Sie die Präsentation. Der Agent entwirft sie Folie für Folie, und Sie heften Notizen für Überarbeitungen an. Dabei wird Ihr vorhandener Claude-Code- oder Codex-Login verwendet. Es gibt also keine separate KI-Rechnung. Diese Angaben stammen aus der Dokumentation von Open Slide, denn wir haben die erstellten Folien nicht bewertet.\n\nText kann über den Folienrand laufen, wenn der Agent kein Browser-Tool hat, mit dem er das Layout prüfen kann. Die Agent-Native-Version hat kein Agent-Panel. Sie können jedoch eigene Kommentare an Folienteile anheften und Änderungen auf Ihrem Mac speichern."
+      "h": "0d187d35b032",
+      "t": "**Die Terminal-Version kann einen Foliensatz entwerfen, aber Sie müssen das Layout noch überprüfen.** Sie können Änderungen am Design in Alltagssprache anfordern, zum Beispiel ein wärmeres Erscheinungsbild für ein Titelblatt. Die hier gezeigte frühere Version zeigt Claude Code bei der Umsetzung dieser Bitte. Die Agent-Native-Version hat kein Agentenpanel.\n\nLaut der Anleitung von Open Slide können Sie sich mit Ihrem Claude-Code- oder Codex-Konto anmelden, um einen Foliensatz zu entwerfen und Überarbeitungen vorzunehmen. Wir haben die erstellten Folien nicht bewertet. Prüfen Sie, ob der Text in die Folien passt, besonders wenn der Agent keinen Browser hat, um das Layout zu überprüfen."
     },
     "rev:openslide:story:agent.img[0].alt": {
-      "h": "7547d97f1714",
-      "t": "Ein Kommentar mit dem Text Add the meeting point, angeheftet an den Titel unserer Folie Coast walk in Open Slide"
+      "h": "92b2ce864315",
+      "t": "Das Agentenpanel von Open Slide: Claude Code setzt gerade die Bitte um, das Titelblatt wärmer wirken zu lassen"
     },
     "rev:openslide:story:agent.credit[0]": {
       "h": "216317a2a829",
@@ -188,13 +172,41 @@
       "h": "153f2b08e66b",
       "t": "So prüfen Agenten ihre Folien"
     },
-    "rev:openslide:story:agent.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
+    "rev:openslide:story:pin-a-comment.heading": {
+      "h": "7e34ea173d54",
+      "t": "Eignet sich Open Slide dafür, einen Foliensatz gemeinsam zu besprechen?"
     },
-    "rev:openslide:story:agent.credit[4]": {
+    "rev:openslide:story:pin-a-comment.body": {
+      "h": "20f8bb3b9be0",
+      "t": "**Es eignet sich besser für abwechselndes Arbeiten als für gemeinsames Bearbeiten.** In einem lokalen Build von Open Slide 2.6.0 für Agent-Native konnten wir direkt am Folientitel eine Erinnerung an einen fehlenden Treffpunkt anheften. So bleibt der Hinweis neben dem Text, der überarbeitet werden muss.\n\nDie Agent-Native-Version speichert Kommentare auf Ihrem Computer. Wenn ein Team gleichzeitig am selben Foliensatz arbeiten muss, ist Google Slides besser geeignet. In der Terminal-Version von Open Slide können Kommentare einem Programmieragenten stattdessen eine Reihe von Überarbeitungen vorgeben."
+    },
+    "rev:openslide:story:pin-a-comment.img[0].alt": {
+      "h": "7547d97f1714",
+      "t": "Ein Kommentar mit dem Text „Treffpunkt hinzufügen“ am Titel unserer Folie „Spaziergang an der Küste“ in Open Slide"
+    },
+    "rev:openslide:story:pin-a-comment.credit[0]": {
       "h": "3d804dca5c21",
       "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "rev:openslide:story:speaker-notes.heading": {
+      "h": "d4dbe3640e0a",
+      "t": "Eignet sich Open Slide gut für Präsentationen?"
+    },
+    "rev:openslide:story:speaker-notes.b[0].t[0]": {
+      "h": "84230c2a6ca5",
+      "t": "**Es eignet sich für Vorträge, die Sie mit Sprechernotizen halten.** Ein Starttermin kann in Ihren Notizen stehen, während das Publikum eine klare Titelfolie sieht. Wenn Sie den Foliensatz anschließend weitergeben, sollten Sie den Termin auf einer Folie angeben, die sich auch ohne Ihren Vortrag verstehen lässt."
+    },
+    "rev:openslide:story:speaker-notes.b[1].t[0]": {
+      "h": "a709fcc298b7",
+      "t": "Machen Sie vor einem Videoanruf eine Probe. Eine vortragende Person berichtete, dass das Verlassen des Vollbildmodus den Vortrag beendete, und empfahl, den Referentenmodus in einem Fenster zu verwenden."
+    },
+    "rev:openslide:story:speaker-notes.credit[0]": {
+      "h": "9dcdafe8fa18",
+      "t": "Bericht einer vortragenden Person"
+    },
+    "rev:openslide:story:speaker-notes.clip.alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide mit dem integrierten Beispielsatz „Product Launch Brief“. Beim Öffnen der Notizenleiste werden die Sprechernotizen für Folie 1 angezeigt, „Ship Feb 18.“ am Ende ergänzt, dieser Zusatz wieder entfernt und das Notizenpanel geschlossen."
     },
     "rev:openslide:story:share-the-deck.heading": {
       "h": "2fa5aee6cb30",
@@ -355,6 +367,46 @@
     "rev:openslide:note:font-replacement": {
       "h": "174bb0b9effd",
       "t": "Im Design-Bereich von Open Slide können Sie die Schriftarten auf Folien ändern, die für die gemeinsame Nutzung erstellt wurden."
+    },
+    "orig:powerpoint:plans": {
+      "h": "c9eac3d3ed07",
+      "t": "Microsoft 365 Personal enthält die Desktopversion von PowerPoint für $9.99 pro Monat oder $99.99 pro Jahr. PowerPoint im Web ist kostenlos. Stand: Dezember 2026."
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "Alternativen zu PowerPoint vergleichen"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "Eine NASA-Galaxienfolie in PowerPoint für Mac, mit Menüband oben und Miniaturansichten links"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "Eine Galaxienfolie aus einem NASA-Vortrag in PowerPoint für Mac, mit Menüband oben, Miniaturansichten links und Notizen unten."
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "Das Titelblatt des NASA-Vortrags in PowerPoint für Mac."
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "Der Titel der ausgewählten Galaxienfolie in PowerPoint für Mac, mit angezeigter Schriftart im Menüband."
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "Alle 31 Folien des NASA-Foliensatzes als Raster in PowerPoint für Mac."
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "Die Registerkarte „Übergänge“ in PowerPoint für Mac, mit „Überblenden“ für die Galaxienfolie ausgewählt."
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "für eine vollständige, kostenlose Office-Suite, die PowerPoint-Dateien öffnet"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "für ausgefeilte Vorträge auf dem Mac, iPhone oder iPad"
     },
     "gr:reviews/openslide:Microsoft PowerPoint:Performance.s": {
       "h": "c4ac2c64c60a",

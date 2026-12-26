@@ -304,6 +304,26 @@
       "h": "c719a9b63eed",
       "t": "HyperFrames kann keine After Effects-Plug-ins ausführen. Rendern Sie die Einstellung in After Effects und fügen Sie sie als Videomaterial ein."
     },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "After Effects ist einzeln oder zusammen mit den übrigen Adobe-Apps im Adobe-Abonnement enthalten. Sie können es nicht dauerhaft kaufen. Den aktuellen Preis finden Sie auf der Adobe-Seite mit den Abos."
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "Alle Alternativen zu After Effects ansehen"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "Ein Film über die arktische Region Norwegens ist in After Effects geöffnet. Links sind die Effektsteuerungen zu sehen, über einem verschneiten Fluss steht der Titel und unten sind die Ebenen angeordnet."
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "Ein Diagramm zu den Tageslichtstunden in After Effects, darunter ist der Graph Editor geöffnet"
+    },
     "hl:hyperframes[0].text": {
       "h": "a9f0580528c3",
       "t": "Danach war noch viel Feinschliff nötig, aber der Anfang war die 80%, die ich brauchte, damit sich das Ganze machbar anfühlte."

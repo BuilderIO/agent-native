@@ -324,6 +324,38 @@
       "h": "2d867642d8b9",
       "t": "Sibelius Ultimate trägt seine Ergebnisse in die Partitur ein. Der Mod Find parallels für MuseScore Studio geht sie zwischen zwei einstimmigen Stimmen durch."
     },
+    "orig:sibelius:plans": {
+      "h": "917b9d8b7c60",
+      "t": "Sibelius First ist für Partituren mit bis zu acht Notenzeilen kostenlos. Zum Bearbeiten größerer Partituren benötigen Sie eine kostenpflichtige Version. Die aktuellen Preise finden Sie auf der Seite von Avid. Stand: Dezember 2026."
+    },
+    "orig:sibelius:guideLink": {
+      "h": "dd0235db5035",
+      "t": "Die kostenlose Sibelius-Alternative ansehen"
+    },
+    "orig:sibelius:slides[0].alt": {
+      "h": "188dcc5afcc9",
+      "t": "Sibelius Ultimate mit geöffneter Partitur für zwei Gitarren, mit Noten und Tabulatur unter den Notationswerkzeugen"
+    },
+    "orig:sibelius:slides[0].caption": {
+      "h": "7d42e899bc6f",
+      "t": "Die kostenpflichtige Ultimate-Version. Sibelius ist eine Marke von Avid, das mit diesem Ratgeber nicht verbunden ist."
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
+      "h": "18655a7998ac",
+      "t": "Was sollten Sie vor dem Drucken einer Stimme prüfen?"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.body": {
+      "h": "0dc4330a06d8",
+      "t": "**Zoomen Sie auf die Wörter und Dynamikangaben.** Bögen und Dynamikangaben wurden beim MusicXML-Import in MuseScore Studio übernommen, aber das Wort „sempre“ landete über „pp“. Die Partitur stammte aus einer früheren Version von MuseScore. Eine Partitur aus Sibelius haben wir nicht ausprobiert."
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "t": "Erste Seite der Grosse Fuge in MuseScore Studio"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "t": "Überlappende sempre- und pp-Angaben in MuseScore Studio"
+    },
     "hl:musescore[0].text": {
       "h": "0b88937225ce",
       "t": "Ich habe überlegt, Lilypond zu verwenden, aber die automatische Wiedergabe in Musescore gefällt mir sehr gut, ebenso wie die fehlende Verzögerung zwischen dem Platzieren der Noten und dem Anzeigen des Ergebnisses."

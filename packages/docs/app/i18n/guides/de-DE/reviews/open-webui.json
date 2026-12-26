@@ -85,20 +85,32 @@
       "t": "**Open WebUI wird kontinuierlich weiterentwickelt, zuletzt sogar noch intensiver.** Der öffentlich zugängliche Code wurde in jedem Monat von Juni bis November 2026 mindestens 400-mal geändert, im Oktober und November sogar jeweils mehr als 1.200-mal. Die Anzahl umfasst auch automatisierte Änderungen."
     },
     "rev:open-webui:method[0][0]": {
-      "h": "fcb56ccd1381",
-      "t": "Die Angaben zu Funktionen und Einschränkungen stammen aus der Dokumentation von Open WebUI und OpenAI. Die Beispiele zur Nutzung der Apps stammen von Hacker News."
+      "h": "981015cd512d",
+      "t": "Open WebUI’s "
+    },
+    "rev:open-webui:method[0][1]": {
+      "h": "ce7d8a880dba",
+      "t": "Standard-Einrichtungsbildschirm"
+    },
+    "rev:open-webui:method[0][2]": {
+      "h": "8dd0e4b87efd",
+      "t": " fordert die erste Person auf, ein Administratorkonto zu erstellen. Wir haben keins erstellt, daher stammen die Details zum Chat-Import aus der Dokumentation."
     },
     "rev:open-webui:method[1][0]": {
-      "h": "b2ebe964c5ff",
-      "t": "Wir haben geprüft, welche Funktionen die Apps bieten. Wie gut eine Antwort ist, hängt vom gewählten Modell ab."
+      "h": "fcb56ccd1381",
+      "t": "Die Funktionen und Einschränkungen hier stammen aus der Dokumentation von Open WebUI und OpenAI. Die Beispiele dafür, wie Menschen die Apps nutzen, stammen von Hacker News."
     },
     "rev:open-webui:method[2][0]": {
-      "h": "452183266835",
-      "t": "Das Aktivitätsdiagramm zählt Codeänderungen. Für die Bewertung der Entwicklung zählen die Monate mit einer datierten Veröffentlichung der App."
+      "h": "b2ebe964c5ff",
+      "t": "Wir haben geprüft, welche Funktionen die Apps bieten. Die Qualität einer Antwort hängt vom gewählten Modell ab."
     },
     "rev:open-webui:method[3][0]": {
+      "h": "452183266835",
+      "t": "Das Aktivitätsdiagramm zählt Codeänderungen. Bei der Entwicklungsbewertung zählen Monate mit einem datierten App-Release."
+    },
+    "rev:open-webui:method[4][0]": {
       "h": "7e871e7a2efa",
-      "t": "Claude hat diesen Test entworfen, GPT hat ihn bearbeitet, und Gemini und Muse haben beim Sortieren der Nutzerberichte geholfen. GPT und ChatGPT stammen von OpenAI. Anthropic, Google und Meta entwickeln konkurrierende Assistenten."
+      "t": "Claude hat diese Bewertung entworfen, GPT hat sie bearbeitet, und Gemini und Muse haben beim Sortieren der Nutzerberichte geholfen. OpenAI entwickelt GPT und ChatGPT, während Anthropic, Google und Meta konkurrierende Assistenten entwickeln."
     },
     "rev:open-webui:compat.heading": {
       "h": "6ccd99195477",
@@ -157,16 +169,32 @@
       "t": "Kann Open WebUI mir eine bessere Antwort geben?"
     },
     "rev:open-webui:story:another-try.b[0].t[0]": {
-      "h": "8f29c56d786d",
-      "t": "Sie können jede Antwort neu erstellen und zwischen Versionen wechseln. **Die Übersichtskarte zeigt, an welchen Stellen sich der Gesprächsverlauf verzweigt hat.**"
+      "h": "48cdc9932638",
+      "t": "**Ja, Sie können eine neue Antwort mit der ersten vergleichen, ohne sie zu verlieren.** Lassen Sie eine beliebige Antwort erneut generieren und wechseln Sie dann mit den Pfeilen neben der Zahl zwischen den Versionen. Die Übersichts-Karte zeigt, wo sich die Unterhaltung verzweigt hat."
     },
-    "rev:open-webui:story:another-try.b[1].t[0]": {
-      "h": "c496c725e537",
-      "t": "**Der Vorteil:** Durch Verzweigungen können Sie zwei Richtungen verfolgen und zurückkehren, ohne den Kontext zu verlieren. Ein regelmäßiger Nutzer sagt, die Funktion „hat mich für die meisten anderen Oberflächen verdorben“."
+    "rev:open-webui:story:another-try.b[1].img[0].alt": {
+      "h": "eb697c6f9058",
+      "t": "Das Menü „Suggest a change“ von Open WebUI mit den Optionen Try Again, Add Details und More Concise"
+    },
+    "rev:open-webui:story:another-try.b[1].img[0].detail": {
+      "h": "d5530ea87440",
+      "t": "erneut fragen"
+    },
+    "rev:open-webui:story:another-try.b[1].img[1].alt": {
+      "h": "ce3056acc2a7",
+      "t": "Ein Zähler mit 2/2 zwischen zwei Pfeilen unter der zweiten Antwort in Open WebUI; die erste Antwort ist nicht sichtbar"
+    },
+    "rev:open-webui:story:another-try.b[1].img[1].detail": {
+      "h": "7d29844cc6ef",
+      "t": "beide Versionen behalten"
     },
     "rev:open-webui:story:another-try.b[2].t[0]": {
-      "h": "9ccc64b8db96",
-      "t": "**Der Haken:** Derselbe Nutzer merkt an, dass die Sprünge auf der Karte nicht immer genau passen. Wenn Sie dasselbe Modell erneut fragen, kann es auch denselben Fehler wiederholen. Fragen Sie daher ein zweites Modell, wenn es auf die Fakten ankommt."
+      "h": "ecae76fc5fae",
+      "t": "**Der Vorteil:** Sie können eine andere Richtung ausprobieren und zur exakt vorherigen Antwort zurückkehren. Ein regelmäßiger Nutzer sagt, dass ihn das Verzweigen „bei den meisten anderen Oberflächen verdorben hat“."
+    },
+    "rev:open-webui:story:another-try.b[3].t[0]": {
+      "h": "ababc1a09a46",
+      "t": "**Der Haken:** Derselbe Nutzer merkt an, dass die Sprünge auf der Karte nicht immer genau passen. Wenn Sie dasselbe Modell erneut fragen, kann derselbe Fehler wieder auftreten. Und auch wenn zwei Modelle übereinstimmen, sind die Fakten damit nicht bestätigt. Prüfen Sie wichtige Aussagen daher anhand einer Quelle."
     },
     "rev:open-webui:story:another-try.credit[0]": {
       "h": "949b2bad4e06",
@@ -193,8 +221,8 @@
       "t": "Kann Open WebUI meine Dokumente lesen?"
     },
     "rev:open-webui:story:documents.b[0].t[0]": {
-      "h": "506d274a98a3",
-      "t": "Sie können Dateien anhängen und Fragen dazu stellen. Die vollständige Version unterstützt außerdem wiederverwendbare Dokumentsammlungen. **In der Agent-Native-Version fehlt die Dokumentsuche.**"
+      "h": "66a6bfb19d7f",
+      "t": "**Nur die Vollversion kann Ihre Dateien durchsuchen.** Die über Get installierte Version von Agent-Native bietet keine Dokumentensuche. In der Vollversion können Sie eine Datei anhängen und Fragen dazu stellen oder häufig verwendete Dokumente in einer wiederverwendbaren Sammlung zusammenfassen und darin suchen."
     },
     "rev:open-webui:story:documents.b[1].t[0]": {
       "h": "3c03a36d2380",
@@ -276,6 +304,26 @@
       "h": "0184e73ee6ff",
       "t": "Chats aus Open WebUI exportieren"
     },
+    "orig:chatgpt:plans": {
+      "h": "91a4a5147187",
+      "t": "ChatGPT ist mit Einschränkungen kostenlos. In den USA kostet Go $8 pro Monat und kann Werbung anzeigen. Plus kostet $20 und Pro beginnt bei $100 pro Monat. Stand: Dezember 2026."
+    },
+    "orig:chatgpt:guideLink": {
+      "h": "6f087ec9dafd",
+      "t": "ChatGPT-Alternativen ansehen"
+    },
+    "orig:chatgpt:slides[0].alt": {
+      "h": "373852c23402",
+      "t": "Eine ChatGPT-Unterhaltung mit einem Foto einer spanischen Speisekarte, der Bitte, sie zu übersetzen, und den ersten Gerichten auf Englisch"
+    },
+    "orig:chatgpt:slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "Eine ChatGPT-Unterhaltung mit einer generierten außerirdischen Landschaft und darunter einem tropischen Strand, der auf eine zweite Anfrage hin erstellt wurde"
+    },
+    "orig:chatgpt:ch[0].fit": {
+      "h": "a416696adc3d",
+      "t": "zum Hosten einer Chat-App für eine Gruppe, mit vielen Modellanbietern an einem Ort"
+    },
     "hl:open-webui[0].text": {
       "h": "331ddcf0de52",
       "t": "Ich nutze Open WebUI schon eine Weile und bin begeistert. Es ist eine bessere ChatGPT-Oberfläche als ChatGPT selbst!"
@@ -325,8 +373,8 @@
       "t": "Noch nicht testbar"
     },
     "gr:reviews/open-webui:Open WebUI:Compatibility.s": {
-      "h": "07275254bb05",
-      "t": "Wir haben 10 Beispiel-Chats anhand veröffentlichter Rezepte erstellt, den Import in Open WebUI aber nicht abgeschlossen."
+      "h": "1f2f336c33f9",
+      "t": "Bei der Standardeinrichtung von Open WebUI sollen Sie ein Administratorkonto erstellen. Wir haben keins erstellt und konnten daher den Import unserer 10 Beispiel-Chats nicht testen."
     },
     "gr:reviews/open-webui:Open WebUI:Compatibility.st": {
       "h": "51e3a01219f2",

@@ -21,8 +21,8 @@
       "t": "**Brave ist einen Versuch wert, wenn Sie weniger Werbung möchten und gerne so arbeiten wie mit Chrome.** Bevor Sie Brave zum Standardbrowser machen, öffnen Sie eine Seite am Computer und prüfen Sie, ob Sie auf dem Smartphone dort weitermachen können, wo Sie aufgehört haben. Nur bei Google anzumelden reicht dafür nicht."
     },
     "rev:brave:v.good[0]": {
-      "h": "1de928c44e5f",
-      "t": "**Der Werbeblocker ist von Anfang an aktiv.** Laut Brave blockiert Shields ohne Einrichtung Werbung und Tracker von Drittanbietern."
+      "h": "383dc2b79a25",
+      "t": "**Werbeblocker sind von Anfang an aktiviert.** Shields blockiert Werbung und Tracker von Drittanbietern, ohne dass Sie etwas einrichten müssen."
     },
     "rev:brave:v.good[1]": {
       "h": "efb7b182cb0e",
@@ -60,6 +60,14 @@
       "h": "28d579500d3f",
       "t": "Brave blockiert Werbung von Drittanbietern von Anfang an und unterstützt Chrome-Erweiterungen."
     },
+    "rev:brave:slides[0].alt": {
+      "h": "77c9ffa1c576",
+      "t": "Eine erfundene Notizseite für ein Picknick am Hafen in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält kurz an und scrollt dann wieder nach oben."
+    },
+    "rev:brave:slides[0].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Eine erfundene Notizseite für ein Picknick am Hafen in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält kurz an und scrollt dann wieder nach oben."
+    },
     "rev:brave:headline": {
       "h": "7a46078a3a15",
       "t": "Was kann ich aus Chrome übernehmen?"
@@ -81,12 +89,12 @@
       "t": "Funktionen"
     },
     "rev:brave:tradeoff": {
-      "h": "91ff1df2b280",
-      "t": "**Der größte Unterschied zeigt sich, bevor Sie einen Werbeblocker installieren.** Chrome filtert die aufdringlichste Werbung heraus. Laut Brave blockiert Shields standardmäßig Werbung und Tracker von Drittanbietern."
+      "h": "1ac0cd87e221",
+      "t": "**Der größte Unterschied zeigt sich, bevor Sie einen Werbeblocker installieren.** Chrome filtert die aufdringlichste Werbung heraus. Shields blockiert Werbung und Tracker von Drittanbietern standardmäßig."
     },
     "rev:brave:takeaway": {
-      "h": "a095106f0021",
-      "t": "**Probieren Sie Brave aus, wenn Ihnen das Layout von Chrome gefällt und Sie weniger Werbung möchten.** Lassen Sie Chrome installiert, während Sie Ihre Anmeldungen und die Websites prüfen, die Sie bei der Arbeit nutzen.\n\nBleiben Sie bei Chrome, wenn Ihr Arbeitgeber den Browser verwaltet oder Sie Tabs weiterhin über Google zwischen Smartphone und Computer teilen möchten.\n\nProbieren Sie Zen aus, wenn Sie für jedes Projekt einen eigenen Bereich möchten und Firefox-Add-ons verwenden können."
+      "h": "0741099b928b",
+      "t": "**Probieren Sie Brave aus, wenn Ihnen das Layout von Chrome gefällt und Sie weniger Werbung möchten.** Lassen Sie Chrome installiert, während Sie Ihre Anmeldungen und die Websites prüfen, die Sie bei der Arbeit nutzen.  Bleiben Sie bei Chrome, wenn Ihr Arbeitgeber den Browser verwaltet oder Sie möchten, dass Ihr Smartphone und Ihr Computer weiterhin über Google Tabs teilen.  \n\nProbieren Sie Zen aus, wenn Sie für jedes Projekt einen eigenen Bereich möchten und Firefox-Add-ons verwenden können."
     },
     "rev:brave:feedback": {
       "h": "2f465d2421f3",
@@ -97,8 +105,8 @@
       "t": "Zen zeigte eine Seite mit Vorschaubildern mehr als dreimal so schnell an wie Chrome und Brave. Außerdem waren der lange Leitfaden und die große Tabelle dort zuerst fertig. Bei allen drei Aufgaben lagen Chrome und Brave nahe beieinander, obwohl sie unterschiedlich bewertet wurden."
     },
     "rev:brave:method[0][0]": {
-      "h": "4fb5c0d30a0c",
-      "t": "Zuletzt aktualisiert im Dezember 2026. Wir haben Brave 1.101.67 und Google Chrome 159.0.8154.113 für Mac anhand der Dokumentation und Versionshinweise der Browser verglichen. Unsere Angaben zum Import von Lesezeichen, zur Gerätesynchronisierung und zum Blockieren von Werbung stammen von Brave. Die Wiedergabe mit einem Netflix-Konto haben wir nicht geprüft."
+      "h": "0d2d29699dbc",
+      "t": "Zuletzt aktualisiert im Dezember 2026. Wir haben Brave 1.101.67 und Google Chrome 159.0.8154.113 für Mac anhand der Dokumentation und Versionshinweise der Browser verglichen. \n\nUnsere Antworten zum Importieren von Lesezeichen, Synchronisieren von Geräten und Blockieren von Werbung basieren auf Brave. Die Wiedergabe mit einem Netflix-Konto haben wir nicht überprüft."
     },
     "rev:brave:method[1][0]": {
       "h": "36e091155fba",
@@ -185,8 +193,8 @@
       "t": "Kann ich alles aus Chrome übernehmen?"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "ca297d5dd4e1",
-      "t": "Nicht alles. In der Dokumentation von Brave wird beschrieben, wie Sie Lesezeichen importieren und Erweiterungen aus dem Chrome Web Store installieren. **Ihr Google-Konto synchronisiert die beiden Browser jedoch nicht.** Um Tabs und Passwörter mit Ihrem Smartphone zu teilen, installieren Sie Brave dort und verknüpfen Ihre Geräte mit einem privaten Synchronisierungscode."
+      "h": "f62a7c101105",
+      "t": "Nicht alles. Die Dokumentation von Brave beschreibt, wie Sie Lesezeichen importieren und Erweiterungen aus dem Chrome Web Store installieren. \n\n**Ihr Google-Konto synchronisiert die beiden Browser jedoch nicht.** Um Tabs und Passwörter mit Ihrem Smartphone zu teilen, installieren Sie Brave dort und verknüpfen Sie Ihre Geräte mit einem privaten Sync-Code."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
       "h": "68785a721717",
@@ -197,8 +205,8 @@
       "t": "Kann der Browser ohne Einrichtung Werbung blockieren?"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "09f2e41764a9",
-      "t": "**Sie müssen nichts zusätzlich installieren.** Laut Brave blockiert Shields standardmäßig Werbung und Tracker von Drittanbietern. Klicken Sie auf den Löwen in der Adressleiste, um zu sehen, was auf der geöffneten Seite blockiert wurde. Auf der Brave-Startseite sehen Sie möglicherweise weiterhin Werbung."
+      "h": "24ab24cb1846",
+      "t": "**Sie müssen nichts zusätzlich installieren.** Shields blockiert Werbung und Tracker von Drittanbietern standardmäßig. Klicken Sie auf den Löwen in der Adressleiste, um zu sehen, was auf der gerade geöffneten Seite blockiert wurde. \n\nAuf der eigenen Startseite von Brave kann weiterhin Werbung erscheinen."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
       "h": "24924880501c",
@@ -217,8 +225,8 @@
       "t": "Erweiterte Optionen"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].t[0]": {
-      "h": "4e846f2ddd45",
-      "t": "Wenn eine Seite nicht mehr funktioniert, deaktivieren Sie Shields für diese Website und versuchen Sie es erneut. In den erweiterten Optionen können Sie einzelne Einstellungen ändern, etwa für Skripte oder Cookies von Drittanbietern. Für mehr Kontrolle bietet Brave auch eine eigene Version von uBlock Origin an, das Chrome nicht mehr ausführt."
+      "h": "88d8b3b41d9a",
+      "t": "Wenn eine Seite nicht mehr funktioniert, deaktivieren Sie Shields für diese Website und versuchen Sie es erneut. In den erweiterten Optionen können Sie einzelne Einstellungen ändern, zum Beispiel Skripte oder Drittanbieter-Cookies. \n\nWenn Sie mehr Kontrolle möchten, bietet Brave auch eine eigene Version von uBlock Origin an, dem Blocker, den Chrome nicht mehr ausführt."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
       "h": "4fd522c2f398",
@@ -305,8 +313,8 @@
       "t": "Welche Werbung blockiert Brave?"
     },
     "rev:brave:qa[2][1]": {
-      "h": "ef7c4b4570e8",
-      "t": "Laut Brave blockiert Shields standardmäßig Werbung und Tracker von Drittanbietern. Nicht jede Werbung verschwindet: Eine Person wechselte wegen Werbung auf der Startseite von Brave weg."
+      "h": "2e78c8c32aab",
+      "t": "Shields blockiert Werbung und Tracker von Drittanbietern standardmäßig. Trotzdem verschwindet nicht jede Werbung: Ein Nutzer wechselte wegen der Werbung auf der Startseite von Brave."
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -435,6 +443,50 @@
     "rev:brave:note:two-pages-side-by-side": {
       "h": "4c87ebba7fe6",
       "t": "Beide Browser unterstützen die geteilte Ansicht."
+    },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome ist auf Computern und Smartphones kostenlos. Für einige Gemini-Funktionen benötigen Sie einen kostenpflichtigen Google AI-Tarif. Geprüft im Dezember 2026."
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "Die besten Alternativen zu Google Chrome"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome mit fünf Tabs oben, drei davon in einer blauen Tabgruppe „Winter trip“, mit einem erfundenen Artikel aus dem Larkhollow Journal und dem Foto eines Leuchtturms an der Küste"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "0392e07bbe1e",
+      "t": "Zen zeichnete eine Seite mit Miniaturansichten mehr als dreimal so schnell wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren damit zuerst fertig. Bei allen drei Aufgaben lagen Chrome und Brave dicht beieinander, obwohl ihre Bewertungen unterschiedlich ausfielen."
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "Drei Aufgaben, jeweils drei Durchgänge auf einem gemieteten Mac mini."
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1accdc762480",
+      "t": "23. Dezember 2026 · Wir haben diese Tests auf einem gemieteten Mac durchgeführt, nicht auf einem unserer eigenen: einem Mac mini mit M4, 16 GB und macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 und Zen 1.27.1b öffneten unsere eigenen Testseiten, die auf diesem Mac gespeichert waren, in neuen Profilen ohne Anmeldung. Jeder Browser verwendete einen normalen Tab. Das Fenster von Zen war kleiner als die beiden anderen, aber der von uns getestete Bereich war in allen drei Browsern gleich groß und vollständig sichtbar. Direkt vor und nach jeder Aufgabe prüften wir, dass nichts den gemessenen Fensterbereich verdeckte. Zen aktiviert für auf dem Mac gespeicherte Seiten selbst einen Entwicklermodus. Für unsere Testseite schalteten wir ihn aus. Während des Tests war wahrscheinlich ein macOS-Hinweis auf dem Bildschirm. Er lag außerhalb aller drei Browserfenster. Einen Durchgang wiederholten wir, weil ein Software-Updater lief. Auf laufende Updater prüften wir alle drei Browser auf dieselbe Weise. Bei Chrome und Brave prüften wir außerdem, ob sich das Protokoll des Updaters selbst geändert hatte. Diese zweite Prüfung konnten wir bei Zen nicht vornehmen. Wir haben die Browser zweimal gemessen. Wir verwenden nur den zweiten Durchlauf, weil Zen im ersten die Seiten in kleinen Fenstern öffnete und ein Hinweis einen Teil der Seite verdeckte."
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "Die Zeiten umfassen weder das Starten eines Browsers noch das Laden von Websites oder den Wechsel zwischen Tabs. Ein Durchgang wurde nach Chrome abgebrochen, weil ein Software-Updater lief. Seine Zeit rechnen wir nicht mit und haben den gesamten Durchgang wiederholt."
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "Alle Browserzeiten ansehen"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "Ein Handbuch öffnen"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "Suchen und sortieren"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "Miniaturansichten zeichnen"
     },
     "hl:brave[0].text": {
       "h": "b24d82db8f8d",

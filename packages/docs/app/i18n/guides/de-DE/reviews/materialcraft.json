@@ -48,22 +48,6 @@
       "h": "2217bb9b3095",
       "t": "Verbundene Blöcke und eine glasierte grüne Kachel auf einem abgerundeten Würfel in MaterialCraft auf dem Mac"
     },
-    "rev:materialcraft:slides[0].alt": {
-      "h": "73148ce02f05",
-      "t": "Der integrierte Atomic-Node-Graph in MaterialCraft mit geöffnetem 3D Rounded cube und 2D preview. Durch Ziehen in der 3D-Ansicht dreht sich der schattierte Würfel. Ziehen Sie zurück, kehrt er zum Ausgangswinkel zurück."
-    },
-    "rev:materialcraft:slides[0].clip.alt": {
-      "h": "73148ce02f05",
-      "t": "Der integrierte Atomic-Node-Graph in MaterialCraft mit geöffnetem 3D Rounded cube und 2D preview. Durch Ziehen in der 3D-Ansicht dreht sich der schattierte Würfel. Ziehen Sie zurück, kehrt er zum Ausgangswinkel zurück."
-    },
-    "rev:materialcraft:slides[1].alt": {
-      "h": "8f44f01fd1c1",
-      "t": "Eine grün glasierte Kachel und die Blöcke, aus denen sie in MaterialCraft auf dem Mac erstellt wird"
-    },
-    "rev:materialcraft:slides[2].alt": {
-      "h": "618ced8f8adb",
-      "t": "Eine grün glasierte Kachel auf einer abgerundeten Oberfläche"
-    },
     "rev:materialcraft:headline": {
       "h": "e434f78749c6",
       "t": "Wie schlägt sich die App im Vergleich zu Designer?"
@@ -95,6 +79,10 @@
     "rev:materialcraft:feedback": {
       "h": "b17d125d65ce",
       "t": "Die Funktionsbewertung vergleicht Designer und MaterialCraft anhand derselben 18 Werkzeuge. Über Get wird die Webversion von MaterialCraft installiert. Für die getesteten Funktionen verwendeten wir die Webversion für Designer-Projekte und die Mac-App samt Befehlszeilentool für alles Weitere. Außerdem nutzten wir die Dokumentation und den Quellcode der Entwickler. Alle Angaben zu Designer stammen aus der Adobe-Dokumentation. Wir testeten 12 Designer-Projekte in der Webversion von MaterialCraft (0.5.0) und in Designer 16.1.2, beides auf dem Mac. Alle 12 Projekte wurden von anderen erstellt und veröffentlicht. Fünf davon sind Metalle, die aus denselben sechs Blöcken mit unterschiedlichen Werten erstellt wurden. Wir öffneten jedes Projekt innerhalb von 15 Minuten in MaterialCraft, änderten einen Wert, speicherten es als SBS und öffneten die Kopie in Designer neben dem Original mit derselben Änderung. Im Verlauf des Tests setzten wir für die Neuberechnung nach der Änderung ein Limit von 30 Minuten. Zwei Projekte erhielten einen zweiten Versuch, weil der erste ohne Ergebnis endete. Es zählt nur der zweite Versuch. Alle 12 Projekte ließen sich in MaterialCraft öffnen. 7 der 12 gespeicherten Kopien ließen sich in Designer mit unserer Änderung und ohne Reparatur öffnen, und 4 dieser 7 sahen für beide unserer KI-Leser korrekt aus. Zwei der 7, ein Stein und ein Rost, zeigten feinere Details als die Originale. MaterialCraft speichert in der Kopie eine Bildgröße von 1024 px. Bei den Originalen war keine Größe festgelegt, daher rendert Designer sie mit 256 px. Bei der letzten Datei, einem Satz Holzbretter, waren sich die Leser uneinig. Die übrigen fünf Kopien sind die Metalle. Sie ließen sich in Designer ohne die Verbindungen zwischen ihren Blöcken öffnen, und unsere Änderung war dort nicht enthalten. In MaterialCraft waren ihre Specular- und Gloss-Bilder schwarz, obwohl die Originale in Designer Farben zeigen. Wir bewerteten nicht, wie die übrigen sieben Dateien in MaterialCraft aussahen, weil wir die beiden Apps nicht auf dieselbe Bildgröße und dasselbe 3D-Licht eingestellt hatten. Das war unser Fehler. Nachdem wir die Antworten der Leser gesehen hatten, ließen wir diesen Vergleich weg. SBS ist das eigene Format von Designer, daher bewerten wir dessen Kompatibilität mit 100. Die Kompatibilität haben wir nicht gesondert getestet. Fehlerberichte veranschaulichen konkrete Probleme und fließen nicht in die Bewertungen für Nutzer-Feedback ein."
+    },
+    "rev:materialcraft:perf": {
+      "h": "d713f2f0fea3",
+      "t": "Material Maker war bei allen drei Aufgaben unter Linux mit einer NVIDIA-L4-Grafikkarte schneller. Das Öffnen unseres 4096 Pixel großen Materialgraphen in einer 512-Pixel-Vorschau dauerte in Material Maker 3.9 Sekunden und in MaterialCraft 6.5 Sekunden. Eine Begrenzung von Levels bei 2048 Pixeln zu ändern, dauerte in Material Maker auf der GPU 0.04 Sekunden, in MaterialCraft dagegen 8.7 Sekunden. MaterialCraft berechnet Materialien auf einem Prozessor-Thread in WebAssembly. Der Export von drei 4096-Pixel-Maps dauerte in Material Maker 25.4 Sekunden und in MaterialCraft 37.8 Sekunden. Substance 3D Designer haben wir nicht gemessen, weil wir keine zweite angemeldete Kopie haben."
     },
     "rev:materialcraft:compat.heading": {
       "h": "40b7de4932a7",
@@ -141,16 +129,36 @@
       "t": "MaterialCraft kann keine SBSAR-Datei öffnen oder eine für Painter oder das Substance-Plug-in einer Game-Engine erstellen. Wenn Sie nur eine veröffentlichte SBSAR-Datei haben, bitten Sie um das SBS-Projekt, damit Sie die Blöcke bearbeiten können."
     },
     "rev:materialcraft:story:ready-made-parts.heading": {
-      "h": "eef920fae4fe",
-      "t": "Kann ich mit etwas Fertigem anfangen?"
+      "h": "27338a62a6c7",
+      "t": "Muss ich jede Kachel von Hand zeichnen?"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "4f823a68d656",
-      "t": "**Ja, und das meiste funktioniert.** Beginnen Sie mit einem Muster aus der Bibliothek oder kombinieren Sie Blöcke, um ein eigenes zu erstellen. Das Mac-Befehlszeilentool renderte 163 von 180 Bibliothekselementen mit 1024 Pixeln. Die übrigen 17 schlugen fehl.\n\nUm eine Kachel von Grund auf zu erstellen, wiederholen Sie Formen mit FX-Maps, fügen dann Farbe hinzu und mildern die Kanten mit einer Unschärfe ab."
+      "h": "3385ac2b0a17",
+      "t": "**Nein. Sie können die Farbe aller Kacheln auf einmal ändern.** Bei diesem glasierten Muster steuert ein Block die Farbe, ein anderer macht die Kanten weicher. Wir haben das Muster mit dem Mac-Kommandozeilentool von MaterialCraft (0.5.0) erstellt und gerendert und das Projekt anschließend in der Mac-App geöffnet.\n\nFür einen schnelleren Einstieg probieren Sie ein Bibliotheksmuster in der gewünschten Größe aus. Das Mac-Kommandozeilentool hat 163 von 180 Bibliothekselementen mit 1024 Pixeln gerendert. Die übrigen 17 schlugen fehl."
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
+      "h": "f46c83da3c61",
+      "t": "Verbundene Blöcke über einer glasierten grünen Kachel auf einem abgerundeten Würfel in MaterialCraft auf dem Mac"
+    },
+    "rev:materialcraft:story:ready-made-parts.img[1].alt": {
       "h": "2b23198f4728",
       "t": "Grüne Kacheln mit glasierter Oberfläche auf einer abgerundeten Fläche"
+    },
+    "rev:materialcraft:story:check-the-finish.heading": {
+      "h": "799569e01c2a",
+      "t": "Wie sieht die Oberfläche an einer Ecke aus?"
+    },
+    "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
+      "h": "0ea853ef0586",
+      "t": "**In der 3D-Vorschau lässt sich der Glanz entlang einer Kante gut beurteilen.** Die Webversion von MaterialCraft zeigt dasselbe Material flach und um einen abgerundeten Würfel gelegt. Während sich der Würfel dreht, sehen Sie, wie das Licht auf die Ecken fällt."
+    },
+    "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
+      "h": "8fe7c1f1d65e",
+      "t": "Die flache Ansicht eignet sich besser, um das Muster zu prüfen. Für die endgültige Entscheidung probieren Sie die Oberfläche auf Ihrem eigenen Modell unter der Beleuchtung Ihrer Szene aus."
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "73148ce02f05",
+      "t": "Der integrierte Atomic-Node-Graph in MaterialCraft mit geöffneter 3D Rounded cube- und 2D-Vorschau. Ziehen in der 3D-Ansicht dreht den schattierten Würfel. Ziehen Sie anschließend zurück, kehrt er zum Ausgangswinkel zurück."
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",
@@ -161,8 +169,16 @@
       "t": "**Teammitglieder können Ihr Material in MaterialCraft oder in der Desktop-App TextureCraft anpassen.** Jede Person kann Ihr Projekt ohne Konto im Browser öffnen. Für die Schieberegler in TextureCraft müssen beide Desktop-Apps installiert sein."
     },
     "rev:materialcraft:story:share-a-material.b[1].t[0]": {
+      "h": "4745a9399f15",
+      "t": "Diese Steinmauer zeigt, warum Sie das Projekt vielleicht teilen möchten. Mit drei Reglern kann ein Teammitglied die Anzahl der Steine über die Mauer, die Oberflächenkörnung und den Abstand zwischen den Steinen anpassen."
+    },
+    "rev:materialcraft:story:share-a-material.b[2].img[0].alt": {
+      "h": "748949bf1687",
+      "t": "Steinmauer auf einem Zylinder und in einer flachen Vorschau neben dem Graphen, mit Stones across auf 11, Surface grain auf 0.55 und Gap width auf 2.50"
+    },
+    "rev:materialcraft:story:share-a-material.b[3].t[0]": {
       "h": "24e807714acd",
-      "t": "MaterialCraft kann keine SBSAR-Datei exportieren. Daher können Sie die Schieberegler nicht an andere weitergeben, die Substance 3D Painter oder ein Plug-in für eine Game-Engine verwenden. Sie können stattdessen fertige Texturbilder senden."
+      "t": "MaterialCraft kann keine SBSAR-Datei exportieren. Deshalb können Sie diese Regler nicht an jemanden weitergeben, der Substance 3D Painter oder ein Game-Engine-Plug-in verwendet. Stattdessen können Sie fertige Texturbilder senden."
     },
     "rev:materialcraft:qa[0][0]": {
       "h": "2a5b60a42237",
@@ -288,6 +304,38 @@
       "h": "6b1eff67c9e4",
       "t": "Springen Sie zwischen markierten Stellen hin und her."
     },
+    "orig:substance-3d-designer:plans": {
+      "h": "8c4e2d30e16c",
+      "t": "Adobe verkauft Designer in der Substance 3D Collection für $59.99 pro Monat. Bei Steam kostet der Indie-Tarif mit Designer und Painter $24.99 pro Monat. Alternativ können Sie die Version 2026 einmalig für $199.99 kaufen, mit Updates bis März 2027. Stand: Dezember 2026."
+    },
+    "orig:substance-3d-designer:guideLink": {
+      "h": "2a1c9e1c98de",
+      "t": "Alle Alternativen zu Substance 3D Designer ansehen"
+    },
+    "orig:substance-3d-designer:slides[0].alt": {
+      "h": "60277c905aa5",
+      "t": "Ein Steinmaterial in Substance 3D Designer, als verbundene Blöcke, auf einem Zylinder und als flaches Bild dargestellt"
+    },
+    "orig:substance-3d-designer:perf.summary": {
+      "h": "d713f2f0fea3",
+      "t": "Material Maker war bei allen drei Aufgaben unter Linux mit einer NVIDIA-L4-Grafikkarte schneller. Das Öffnen unseres 4096 Pixel großen Materialgraphen in einer 512-Pixel-Vorschau dauerte in Material Maker 3.9 Sekunden und in MaterialCraft 6.5 Sekunden. Eine Begrenzung von Levels bei 2048 Pixeln zu ändern, dauerte in Material Maker auf der GPU 0.04 Sekunden, in MaterialCraft dagegen 8.7 Sekunden. MaterialCraft berechnet Materialien auf einem Prozessor-Thread in WebAssembly. Der Export von drei 4096-Pixel-Maps dauerte in Material Maker 25.4 Sekunden und in MaterialCraft 37.8 Sekunden. Substance 3D Designer haben wir nicht gemessen, weil wir keine zweite angemeldete Kopie haben."
+    },
+    "orig:substance-3d-designer:perf.scope": {
+      "h": "f30e6dc7a6d3",
+      "t": "Medianzeiten für drei Materialaufgaben mit 4096 Pixeln unter Linux (NVIDIA L4), jeweils fünf Durchläufe · 26. Dezember 2026"
+    },
+    "orig:substance-3d-designer:perf.method": {
+      "h": "743ebf1d62cc",
+      "t": "Wir haben am 26. Dezember 2026 Material Maker 1.8 (native Linux-Version mit Vulkan auf der NVIDIA L4) und MaterialCraft Web 0.5.0 (in Chrome for Testing 159.0.8154.112 mit hardwarebeschleunigtem OpenGL über --use-angle=gl auf derselben NVIDIA L4) auf demselben Ubuntu-24.04-Linux-Rechner getestet (16 virtuelle CPUs, 64 GB Arbeitsspeicher, NVIDIA-L4-GPU). Beide Apps verwendeten denselben selbst erstellten Graphen aus zwei 4096x4096 großen 8-Bit-PNG-Bitmaps über Levels/Tones und einen Multiply-Mischmodus, um BaseColour-, Height- und Roughness-Maps zu erzeugen. MaterialCraft berechnet intern mit 16 Bit pro Kanal auf einem CPU-Thread in WebAssembly und exportiert 8-Bit-Raw-PNGs in einer unkomprimierten ZIP-Datei. Material Maker rendert Node-Graphen standardmäßig auf der GPU mit 16-Bit-Gleitkommazahlen pro Kanal (rgba16f) und exportiert drei separate 8-Bit-PNG-Dateien. Jede App führte alle drei Aufgaben fünfmal in wechselnder Reihenfolge aus. Dabei war jeweils nur eine App in einem neuen Prozess geöffnet, und gewertet wurde die mittlere Zeit. Für jede Aufgabe erhält die App ohne Abzug eine Zehntelsekunde. Eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte. Die Zeit fürs Öffnen messen wir ab dem Bestätigen der Projektdatei, bis die 512-Pixel-Vorschau vollständig gezeichnet ist und sich zwei Sekunden lang nicht mehr verändert. Beim Ändern einer Levels-Begrenzung setzen wir das maximale Red-Ausgangssignal der Farbeingabe von 0.90 auf 0.00 und verwenden eine 2048-Pixel-Vorschau. Die Zeit endet, wenn sich die Vorschau mit dem neu eingefärbten Ergebnis zwei Sekunden lang nicht mehr verändert. Beim Export messen wir ab dem Klick auf Export/Open, bis sich die Ausgabedateien zwei Sekunden lang nicht mehr verändern, in einer neuen Sitzung ohne vorherigen Export."
+    },
+    "orig:substance-3d-designer:perf.limits": {
+      "h": "19779db06a89",
+      "t": "Wir haben unter Linux mit einer NVIDIA-L4-Grafikkarte getestet, nicht unter macOS oder Windows. Substance 3D Designer haben wir nicht gemessen, weil wir keine zweite angemeldete Kopie haben. Unsere Regel vor dem Test sah drei Durchläufe vor. Wir erhöhten sie auf fünf, weil die GPU-Bearbeitung von Levels in Material Maker zwischen den Durchläufen zwischen 35.2 und 55.7 Millisekunden dauerte. Die Spannweite von 20.5 Millisekunden entspricht einem Bild bei einer Aufnahme mit 50 fps (58.2 %, deutlich unter 100 ms). Alle anderen Aufgaben blieben über alle fünf Durchläufe hinweg innerhalb von 1.9 %. Wir beurteilten alle 30 gewerteten Endbilder selbst, bevor wir uns die Zeiten ansahen. Außerdem verglichen wir jede exportierte 4096x4096-Map Pixel für Pixel mit unserem eigenen Skript: In jedem Durchlauf stimmte jede 4096x4096-Map bei allen 150,994,944 RGB-Kanälen bis auf höchstens 1 von 255 Stufen mit der gerundeten 8-Bit-Berechnung unseres Skripts überein. Gegenüber der ungerundeten Gleitkommaberechnung betrug die größte Abweichung bei MaterialCraft 0.503 Stufen und bei Material Maker 1.24 Stufen. Einen Start von Durchlauf 3 brachen wir während der zweiten Aufgabe aus einem Grund ab, der nichts mit einer der beiden Apps zu tun hatte, und wiederholten danach den gesamten Durchlauf. Lässt man einen beliebigen einzelnen Durchlauf weg, erhält Material Maker die Note A (100 bis 100) und MaterialCraft die Note D (18.6 bis 19.0). Verschiebt man die beiden anhand von Bildern gemessenen Aufgaben um 17 oder 57 Millisekunden, kommt MaterialCraft auf 16.7 bis 21.0, weiterhin Note D. Material Maker bleibt bei allen drei Aufgaben am schnellsten. Dieser Test umfasst einen Bitmap-basierten Levels- und Multiply-Graphen. Prozedurale Rauschmuster, FX-Maps und größere Projekte mit mehreren Graphen können andere Ergebnisse liefern."
+    },
+    "orig:substance-3d-designer:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen: jeder Durchlauf"
+    },
     "gr:reviews/materialcraft:MaterialCraft:Development.s": {
       "h": "6c968f0b846d",
       "t": "MaterialCraft erschien erstmals im November 2026. Daher gibt es noch keinen vollständigen Monat an Veröffentlichungen, den wir überprüfen könnten."
@@ -296,21 +344,17 @@
       "h": "18fdd549b2ed",
       "t": "Neu"
     },
-    "gr:reviews/materialcraft:MaterialCraft:Performance.s": {
-      "h": "9f74506b1408",
-      "t": "Wir haben diese Apps nicht zeitlich gemessen, weil uns keine zweite angemeldete Substance-Kopie für einen fairen Test zur Verfügung steht."
-    },
-    "gr:reviews/materialcraft:MaterialCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+    "gr:reviews/materialcraft:MaterialCraft:User feedback.s": {
+      "h": "2b19445fa344",
+      "t": "Wir haben keine Erfahrungsberichte aus erster Hand gefunden, die wir bewerten konnten."
     },
     "gr:reviews/materialcraft:MaterialCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
     },
     "gr:reviews/materialcraft:Substance 3D Designer:Performance.s": {
-      "h": "9f74506b1408",
-      "t": "Wir haben diese Apps nicht zeitlich gemessen, weil uns keine zweite angemeldete Substance-Kopie für einen fairen Test zur Verfügung steht."
+      "h": "062100bd5fc4",
+      "t": "Wir haben Substance 3D Designer nicht gemessen, weil uns keine zweite angemeldete Kopie für einen fairen Test zur Verfügung steht."
     },
     "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
       "h": "51e3a01219f2",

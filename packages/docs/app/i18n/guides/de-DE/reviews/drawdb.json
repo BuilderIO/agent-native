@@ -61,26 +61,18 @@
       "t": "Der Webeditor von drawDB mit unserer frei erfundenen Datenbank für einen botanischen Garten mit elf verknüpften Tabellen: links eine Tabellenliste und im Zeichenbereich das Diagramm"
     },
     "rev:drawdb:slides[0].alt": {
-      "h": "7011cd84bfa8",
-      "t": "drawDB mit dem integrierten Datenbankschema aus zwölf Tabellen. Die Karte der Tabelle hosts wird nach unten und links gezogen, während sich ihre Verknüpfungslinien in Echtzeit neu zeichnen. Anschließend wird sie an ihre ursprüngliche Position zurückgezogen."
+      "h": "2337ff22bc11",
+      "t": "Das erfundene Schema eines botanischen Gartens in drawDB. Wenn Sie die Tabelle „gardens“ in der Seitenleiste aufklappen und auf Add column klicken, erscheint eine fünfte Zeile auf der Tabellenkarte und Problems steigt von 0 auf 2. Nach dem Rückgängigmachen und Zuklappen ist das Schema wieder im Ausgangszustand."
     },
     "rev:drawdb:slides[0].clip.alt": {
-      "h": "7011cd84bfa8",
-      "t": "drawDB mit dem integrierten Datenbankschema aus zwölf Tabellen. Die Karte der Tabelle hosts wird nach unten und links gezogen, während sich ihre Verknüpfungslinien in Echtzeit neu zeichnen. Anschließend wird sie an ihre ursprüngliche Position zurückgezogen."
+      "h": "2337ff22bc11",
+      "t": "Das erfundene Schema eines botanischen Gartens in drawDB. Wenn Sie die Tabelle „gardens“ in der Seitenleiste aufklappen und auf Add column klicken, erscheint eine fünfte Zeile auf der Tabellenkarte und Problems steigt von 0 auf 2. Nach dem Rückgängigmachen und Zuklappen ist das Schema wieder im Ausgangszustand."
     },
     "rev:drawdb:slides[1].alt": {
-      "h": "2337ff22bc11",
-      "t": "Das frei erfundene Schema eines botanischen Gartens in drawDB. Beim Aufklappen der Tabelle gardens in der Seitenleiste und Klicken auf Add column wird der Tabellenkarte eine fünfte Zeile hinzugefügt und Problems steigt von 0 auf 2. Rückgängig machen und Zuklappen versetzt das Schema wieder in den Ausgangszustand."
-    },
-    "rev:drawdb:slides[1].clip.alt": {
-      "h": "2337ff22bc11",
-      "t": "Das frei erfundene Schema eines botanischen Gartens in drawDB. Beim Aufklappen der Tabelle gardens in der Seitenleiste und Klicken auf Add column wird der Tabellenkarte eine fünfte Zeile hinzugefügt und Problems steigt von 0 auf 2. Rückgängig machen und Zuklappen versetzt das Schema wieder in den Ausgangszustand."
-    },
-    "rev:drawdb:slides[2].alt": {
       "h": "58b8963e96c6",
       "t": "Exportdialog von drawDB für ein erfundenes Hafenschema."
     },
-    "rev:drawdb:slides[2].clip.alt": {
+    "rev:drawdb:slides[1].clip.alt": {
       "h": "58b8963e96c6",
       "t": "Exportdialog von drawDB für ein erfundenes Hafenschema."
     },
@@ -205,20 +197,20 @@
       "t": "Lässt sich drawDB leichter mit der Maus oder mit Code bedienen?"
     },
     "rev:drawdb:story:type-or-click.b[0].t[0]": {
-      "h": "e353c62ca054",
-      "t": "**Nutzen Sie die Zeichenfläche, um das Design zu erkunden, und DBML, um Verknüpfungen zu formulieren.** Sie können im selben Editor zwischen beiden wechseln und so prüfen, wie eine neue Verknüpfung ins übrige Diagramm passt, ohne sie zweimal einzeichnen zu müssen."
+      "h": "9a697beb4dc7",
+      "t": "**drawDB eignet sich gut, wenn Sie zwischen Tippen und Zeichnen wechseln möchten.** Im Webeditor haben wir eine Tabelle für die Besatzung eingegeben und mit der Tabelle „flights“ verknüpft. Wenn das Diagramm neben dem DBML-Text angezeigt wird, sehen Sie, wo die neue Tabelle hingehört, ohne sie erneut zeichnen zu müssen."
     },
     "rev:drawdb:story:type-or-click.b[1].img[0].alt": {
       "h": "6457c821296b",
       "t": "Unser eigenes frei erfundenes Beispiel im Webeditor von drawDB: DBML-Text mit Verknüpfungen zwischen Tabellen neben dem Diagramm, darunter eine unten eingegebene Tabelle crew_members"
     },
     "rev:drawdb:story:sql.heading": {
-      "h": "57d14ac9858d",
-      "t": "Was sollte ich beim Import und Export von SQL prüfen?"
+      "h": "b8ea8cc03f5b",
+      "t": "Behält drawDB meine Datenbankstruktur bei?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "914bd7e33bfa",
-      "t": "**Achten Sie auf fehlende Ansichten.** Eine Ansicht ist eine gespeicherte Abfrage. drawDB importierte die beiden Tabellen aus unserer PostgreSQL-Datei, ließ die Ansicht jedoch aus. Eine SQLite-Nutzerin oder ein SQLite-Nutzer berichtete vom selben Problem."
+      "h": "9068fd5f2ff0",
+      "t": "**drawDB kann die Tabellen importieren und eine View auslassen.** Eine View ist eine gespeicherte Abfrage. drawDB hat die beiden Tabellen aus unserer PostgreSQL-Datei importiert, die View jedoch ausgelassen. Ein SQLite-Nutzer hat dasselbe Problem gemeldet."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "7e877abb20fd",
@@ -241,36 +233,40 @@
       "t": "Kann drawDB Ihre dbdiagram.io-Diagramme öffnen?"
     },
     "rev:drawdb:story:empty-default.b[0].t[0]": {
-      "h": "b13caac0a637",
-      "t": "**Behalten Sie das ursprüngliche DBML bei.** Zehn der 16 veröffentlichten Designs, die wir ausprobiert haben, ließen sich nicht öffnen. Selbst ein erfolgreicher Import kann das Verhalten einer Spalte verändern. Ein leerer Text-Standardwert verschwand, ein Standardwert mit Inhalt blieb erhalten. Prüfen Sie die Standardwerte, bevor Sie SQL generieren."
+      "h": "a60650e252c0",
+      "t": "**Nur sechs der 16 veröffentlichten DBML-Designs, die wir ausprobiert haben, ließen sich öffnen.** Bewahren Sie die Originaldatei auf, auch wenn der Import funktioniert. In unserer Tabelle „books“ ging beim Feld „note“ der Standardwert einer leeren Zeichenfolge verloren. Ein Standardwert mit Inhalt blieb erhalten. Prüfen Sie diese Werte, bevor Sie SQL generieren."
     },
     "rev:drawdb:story:empty-default.b[1].img[0].alt": {
       "h": "df51fd741ffd",
       "t": "Unsere kleine, ausgedachte Büchertabelle in der drawDB-Version, die über Get installiert wird, mit geöffneten Einstellungen für die Notizspalte und leerem Feld Default"
     },
     "rev:drawdb:story:arrange.heading": {
-      "h": "4cdc628a015a",
-      "t": "Wie kann ich ein vollgepacktes Diagramm übersichtlicher machen?"
+      "h": "19c0be41aa25",
+      "t": "Kann ich ein unübersichtliches Diagramm für eine Präsentation vereinfachen?"
     },
     "rev:drawdb:story:arrange.b[0].t[0]": {
-      "h": "1ff44f0c8914",
-      "t": "**Mit einer Ebenenstruktur lassen sich zusammengehörige Tabellen leichter verfolgen.** Blenden Sie die Verknüpfungsnamen aus, wenn sie die Linien verdecken. Für eine Präsentation können Sie die einfachere Ansicht als PNG exportieren, ohne sich anzumelden."
+      "h": "8cfc3ea72561",
+      "t": "**Ja. Sie können die Tabellen auseinanderziehen, ohne sie erneut zu verbinden.** In diesem Diagramm mit zwölf Tabellen bleiben die Verknüpfungen bestehen, während eine Tabelle von ihren Nachbartabellen wegbewegt wird."
     },
     "rev:drawdb:story:arrange.b[1].t[0]": {
-      "h": "7a0c7d3bd704",
-      "t": "Wenn Sie nur einen Teil der Datenbank zeigen möchten, können Sie laut den Versionshinweisen von drawDB einen ganzen Themenbereich auf einmal verschieben oder ausblenden."
+      "h": "d8da2c17da77",
+      "t": "Wenn sich weiterhin zu viele Linien kreuzen, probieren Sie ein Layout mit Ebenen aus oder blenden Sie die Namen der Verknüpfungen aus. Sie können auch einen ganzen Themenbereich ausblenden und ohne Anmeldung ein einfacheres PNG für eine Präsentation exportieren."
     },
     "rev:drawdb:story:arrange.credit[0]": {
       "h": "e458ce8d0fba",
       "t": "Die Versionshinweise von drawDB"
+    },
+    "rev:drawdb:story:arrange.clip.alt": {
+      "h": "7011cd84bfa8",
+      "t": "drawDB mit dem integrierten Datenbankschema aus zwölf Tabellen. Die Tabellenkarte „hosts“ wird nach links unten gezogen, während sich ihre Beziehungslinien live neu zeichnen, und anschließend an ihre Ausgangsposition zurückgezogen."
     },
     "rev:drawdb:story:share.heading": {
       "h": "eb76d0bb5f38",
       "t": "Kann ich ein drawDB-Diagramm privat teilen?"
     },
     "rev:drawdb:story:share.b[0].t[0]": {
-      "h": "dd4d943f4d88",
-      "t": "**Senden Sie direkt eine Datei oder ein Bild.** Der Code von drawDB zeigt, dass beim Öffnen von Share eine Kopie online gestellt werden kann, bevor Sie den Link versenden. Laut dbdiagram.io sind neue Diagramme zunächst privat."
+      "h": "514cefc1b2f2",
+      "t": "**Für ein privates Diagramm ist es sicherer, die Datei direkt zu senden.** Der Code von drawDB zeigt, dass beim Öffnen von Share eine Kopie online gestellt werden kann, bevor Sie den Link senden. Laut dbdiagram.io sind neue Diagramme zunächst privat."
     },
     "rev:drawdb:story:share.credit[0]": {
       "h": "6d490c2eb895",
@@ -403,6 +399,46 @@
     "rev:drawdb:rep:fb[1].q[0].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "orig:dbdiagram-io:plans": {
+      "h": "47bae4b76e62",
+      "t": "dbdiagram.io ist **für zehn Diagramme kostenlos** und umfasst einen Editor, private Diagramme und beliebig viele Betrachter. Bei jährlicher Zahlung kostet Personal Pro $8 pro Monat. Enthalten sind unbegrenzt viele Diagramme, ein Versionsverlauf, passwortgeschützte Links und die Möglichkeit, gemeinsam mit einigen anderen Personen zu bearbeiten. Team kostet bei jährlicher Zahlung $75 pro Monat für drei Editoren. Studierende, Lehrkräfte und Forschende können Personal Pro ein Jahr lang kostenlos nutzen. Preise geprüft im Dezember 2026."
+    },
+    "orig:dbdiagram-io:guideLink": {
+      "h": "dc93e4743069",
+      "t": "Alternativen zu dbdiagram.io vergleichen"
+    },
+    "orig:dbdiagram-io:perf.summary": {
+      "h": "9241e80ca86e",
+      "t": "Bei einer Datenbank mit 2,000 Tabellen konnten wir mit drawDB nach dem erneuten Öffnen des Diagramms (26 Sekunden gegenüber 34 bei ChartDB) oder dem Anordnen der Tabellen (7 Sekunden gegenüber 30) schneller weiterarbeiten. Nach dem Import der SQL-Datei war ChartDB schneller: etwa 10 Sekunden gegenüber 32 bei drawDB. In drawDB wurde das Diagramm jedes Mal innerhalb von zwei Sekunden angezeigt, danach reagierte die Seite jedoch eine Weile nicht. Unsere Zeiten berücksichtigen diese Wartezeit. Bei kleinen Diagrammen kann der Unterschied ganz anders ausfallen. dbdiagram.io war nicht Teil dieses Tests."
+    },
+    "orig:dbdiagram-io:perf.scope": {
+      "h": "aecd04a902a6",
+      "t": "Medianzeit, bis die Seite wieder einsatzbereit war, jeweils drei Durchläufe · December 26, 2026"
+    },
+    "orig:dbdiagram-io:perf.method": {
+      "h": "64b79b1f6cd2",
+      "t": "Wir haben die öffentlichen Versionen von drawDB 1.9.0 und ChartDB 1.21.0 lokal aus dem Quellcode ausgeführt. Get installiert eine leicht abweichende Version von drawDB. Auf der Website von ChartDB werden Sie bei längeren Sitzungen zur Anmeldung aufgefordert. Wir haben den Mac vom Internet getrennt und beiden Apps dieselbe erfundene Datenbank mit 2,000 Tabellen, 7,999 Spalten und 1,999 Verknüpfungen gegeben. Am December 26, 2026 haben wir Chrome 159 ohne sichtbares Fenster auf einem gemieteten Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 27.0.1) verwendet. Für jeden Vorgang nahmen wir den mittleren von drei Zeitwerten und zogen pro Vorgang ein Zehntel einer Sekunde ab, bevor wir Punkte vergaben."
+    },
+    "orig:dbdiagram-io:perf.limits": {
+      "h": "92c46bd0106d",
+      "t": "Jede Zeitmessung beginnt mit dem Klick auf Import, mit dem Neuladen oder mit dem ersten Klick zum Anordnen. Sie endet, sobald die Seite wieder einsatzbereit ist: Das fertige Diagramm ist zu sehen, die Seite reagiert und in den folgenden zwei Sekunden tritt kein Hänger von mehr als einer Sekunde auf. Tritt einer auf, zählt auch seine Dauer. In drawDB wurde das fertige Diagramm schneller angezeigt: nach 1.5 Sekunden beim Import, 1.7 Sekunden nach dem Neuladen und 1.3 Sekunden beim Anordnen. In ChartDB dauerte es 10.1, 34.4 und 29.7 Sekunden. Diese Zeiten fließen nicht in die Bewertungen ein. In drawDB reagiert die Seite nach dem Erscheinen des Diagramms nicht mehr: etwa 6 und dann 22 Sekunden nach einem Import, etwa 24 Sekunden nach dem Neuladen und etwa 5 Sekunden nach dem Anordnen. Auch in ChartDB reagiert die Seite beim Neuladen und Anordnen länger als 20 Sekunden nicht, noch bevor das Diagramm fertig ist. Nach dem Neuladen zeigt ChartDB die Tabellenrahmen nach etwa 12 Sekunden, aber noch ohne Spalten. Das Anordnen startete nicht mit demselben Bild. drawDB begann mit den ungeordneten 2,000 Tabellen, ChartDB mit dem eigenen langen Streifen nach dem SQL-Import, da sich dort kein gespeichertes Layout laden lässt. In drawDB ist ein Klick nötig, in ChartDB zwei. Wir haben den Diagrammbereich und die Reaktion der Seite gemessen. Auswahlrahmen, Tooltips und Statustexte zählen nicht. Ohne Internet fehlten einige Symbole in drawDB und die Webschriftart von ChartDB. Tabellen und Verknüpfungen waren vollständig. Separate KI-Prüfer verglichen die Bilder, ohne die Apps oder Zeiten zu kennen."
+    },
+    "orig:dbdiagram-io:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, mit allen Durchläufen"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.heading": {
+      "h": "aef457dcd20b",
+      "t": "Was kann verloren gehen, selbst wenn sich das Diagramm öffnen lässt?"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.body": {
+      "h": "be1eb07cf7ff",
+      "t": "**Eine leere Zeichenfolge und kein Standardwert sind unterschiedliche Einstellungen.** In unserer DBML-Beispieldatei ließ die von Agent-Native installierte drawDB-Version einen leeren Standardwert für eine Textspalte weg. Einen nicht leeren Wert in einer zweiten Kopie behielt sie bei. Prüfen Sie die Spalteneinstellungen, bevor Sie das Diagramm verwenden."
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
+      "h": "df51fd741ffd",
+      "t": "Unsere kleine erfundene Tabelle „books“ in der drawDB-Version, die Get installiert. Die Einstellungen für die Spalte „note“ sind geöffnet, das Feld Default ist leer."
     },
     "gr:reviews/drawdb:dbdiagram.io:Performance.s": {
       "h": "069845512edb",

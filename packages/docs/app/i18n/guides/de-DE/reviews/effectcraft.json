@@ -48,6 +48,14 @@
       "h": "4cac7522a472",
       "t": "Laut Dokumentation bietet EffectCraft Ebenen, Keyframes und einen Graph-Editor ähnlich wie After Effects. Ihre Plug-ins können Sie nicht mitnehmen."
     },
+    "rev:effectcraft:slides[0].alt": {
+      "h": "d80aa2aa22d1",
+      "t": "Größe einer erfundenen Harbor-Nights-Titelebene in EffectCraft von 72px auf 92px erhöhen."
+    },
+    "rev:effectcraft:slides[0].clip.alt": {
+      "h": "d80aa2aa22d1",
+      "t": "Größe einer erfundenen Harbor-Nights-Titelebene in EffectCraft von 72px auf 92px erhöhen."
+    },
     "rev:effectcraft:headline": {
       "h": "f090c8414057",
       "t": "Kann EffectCraft After Effects ersetzen?"
@@ -85,8 +93,8 @@
       "t": "After Effects ist die Referenz für sein eigenes Dateiformat, daher haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
     },
     "rev:effectcraft:method[1][0]": {
-      "h": "dfa97499248d",
-      "t": "Wir haben 20 verschiedene Projekte in After Effects mit öffentlichen Videoclips erstellt. Es handelt sich nicht um Projekte, die wir von anderen heruntergeladen haben. In EffectCrafts Webversion (0.26.0) fehlten die Videos in den von uns erstellten Projekten, bis wir jeden Clip erneut ausgewählt hatten."
+      "h": "2e97fa4e3937",
+      "t": "Wir haben nur das Öffnen bewertet und dafür 16 kleine Projekte aus Fortiches Sammlung py-aep verwendet. Wir haben 40 Kompositionen mit ihren veröffentlichten Daten verglichen. Separat haben wir in After Effects 20 verschiedene Projekte aus öffentlichen Videoclips erstellt. Es sind keine Projekte, die wir von anderen heruntergeladen haben. In der Web-Version von EffectCraft (0.26.0) fehlten die Videos in den von uns erstellten Projekten, bis wir jeden Clip erneut ausgewählt haben."
     },
     "rev:effectcraft:method[2][0]": {
       "h": "d1bcd536a331",
@@ -129,28 +137,36 @@
       "t": "Das können Sie erwarten"
     },
     "rev:effectcraft:compat.table.row[0].c[0]": {
+      "h": "0d18483eb9e5",
+      "t": "13 von 16 ließen sich öffnen und stimmten überein"
+    },
+    "rev:effectcraft:compat.table.row[0].c[1]": {
+      "h": "d878daea1d04",
+      "t": "Alle 16 ließen sich öffnen. Bei drei Projekten gab es Abweichungen bei den Einstellungen verschachtelter Kompositionen, der Vorschauauflösung oder der Größe und Dauer der Komposition. Diese kleinen Dateien enthielten kein externes Videomaterial."
+    },
+    "rev:effectcraft:compat.table.row[1].c[0]": {
       "h": "4093d35c32c3",
       "t": "0 von 20 intakt"
     },
-    "rev:effectcraft:compat.table.row[0].c[1]": {
-      "h": "7a8c413bb470",
-      "t": "Videos fehlen, bis Sie jeden Clip erneut auswählen. Nachdem wir das getan und gespeichert hatten, fehlten in 8 der 20 Projekte Videoebenen."
-    },
-    "rev:effectcraft:compat.table.row[1].c[0]": {
-      "h": "4313794497c3",
-      "t": "Bei keinem der 12 wurde das Video angezeigt"
-    },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "69ed72561b00",
-      "t": "In den 12 Projekten mit erhaltenen Videoebenen zeigte After Effects anstelle des Videos Farbbalken."
+      "h": "7a8c413bb470",
+      "t": "Die Videos fehlen, bis Sie jeden Clip erneut auswählen. Nachdem wir das getan und gespeichert hatten, fehlten in 8 der 20 Projekte die Videoebenen."
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
+      "h": "4313794497c3",
+      "t": "In keinem der 12 Projekte war das Video zu sehen"
+    },
+    "rev:effectcraft:compat.table.row[2].c[1]": {
+      "h": "69ed72561b00",
+      "t": "In den 12 Projekten, deren Videoebenen erhalten geblieben waren, zeigte After Effects statt des Videos Farbbalken an."
+    },
+    "rev:effectcraft:compat.table.row[3].c[0]": {
       "h": "75ec63744b00",
       "t": "Videos in allen 20 sichtbar"
     },
-    "rev:effectcraft:compat.table.row[2].c[1]": {
+    "rev:effectcraft:compat.table.row[3].c[1]": {
       "h": "84f949af8c40",
-      "t": "Nachdem nur ein Titel und ein Keyframe geändert wurden, zeigte After Effects die Videos weiterhin an. Öffnen Sie die gespeicherte Kopie auf dem Computer, auf dem After Effects die Originalclips findet."
+      "t": "Auch nachdem wir nur einen Titel und einen Keyframe geändert hatten, waren die Videos in After Effects weiterhin zu sehen. Öffnen Sie die gespeicherte Kopie auf dem Computer, auf dem After Effects die Originalclips findet."
     },
     "rev:effectcraft:story:easing.heading": {
       "h": "af33430b87a8",
@@ -336,6 +352,26 @@
       "h": "e0e7c0d8a133",
       "t": "EffectCraft kann keine After-Effects-Plug-ins ausführen. Rendern Sie die Einstellung in After Effects und importieren Sie sie als Filmmaterial."
     },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "After Effects ist in einem Adobe-Abo enthalten, einzeln oder zusammen mit den übrigen Adobe-Apps. Sie können es nicht dauerhaft kaufen. Den aktuellen Preis finden Sie auf der Preisseite von Adobe."
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "Alle After-Effects-Alternativen ansehen"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "Ein Film über die arktische Region Norwegens in After Effects, links die Effektsteuerung, der Titel über einem verschneiten Fluss und unten die Ebenen"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "Ein Diagramm der Tageslichtstunden in After Effects mit geöffnetem Graph-Editor darunter"
+    },
     "hl:effectcraft[0].text": {
       "h": "c4a16d672246",
       "t": "EffectCraft ist für alle, die mit älteren macOS-Versionen arbeiten und neuere After-Effects-Versionen nicht ausführen können, eine echte Bereicherung."
@@ -367,14 +403,6 @@
     "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "t": "Nicht verglichen"
-    },
-    "gr:reviews/effectcraft:EffectCraft:Compatibility.s": {
-      "h": "85a4487f6c75",
-      "t": "Wir haben diese 20 Projekte selbst erstellt und keine 10 Projekte anderer Personen gefunden, die wir verwenden dürfen. Daher gibt es keine Bewertung für Dateien."
-    },
-    "gr:reviews/effectcraft:EffectCraft:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.s": {
       "h": "ab12a37f5b37",

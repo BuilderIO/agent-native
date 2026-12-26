@@ -344,6 +344,78 @@
       "h": "60333f4f0a7c",
       "t": "Beide Apps haben einen De-Esser integriert."
     },
+    "orig:audition:plans": {
+      "h": "9153fc28e867",
+      "t": "Audition ist in einem Adobe-Abo enthalten, einzeln oder zusammen mit den übrigen Adobe-Apps. Sie können es nicht dauerhaft kaufen. Den aktuellen Preis finden Sie auf der Adobe-Preisseite."
+    },
+    "orig:audition:guideLink": {
+      "h": "6fdfaea49b33",
+      "t": "Alle Audition-Alternativen ansehen"
+    },
+    "orig:audition:slides[0].alt": {
+      "h": "f395cf94894f",
+      "t": "Eine kommentierte Folge in Auditions Multitrack-Ansicht, mit Sprachclips auf einer Spur und Musik auf drei weiteren"
+    },
+    "orig:audition:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:slides[1].alt": {
+      "h": "a2ab6a725072",
+      "t": "Auditions Spektralansicht einer Sprachaufnahme, mit einem von zwei hellen Balken ausgewählt"
+    },
+    "orig:audition:slides[2].alt": {
+      "h": "1a4209a4241d",
+      "t": "Auditions Mixer während der Wiedergabe einer Folge, mit hohem Pegel für die Sprecherstimme und niedrigerem für die Musik"
+    },
+    "orig:audition:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:perf.summary": {
+      "h": "d405afa48f46",
+      "t": "Wenn Sie in SoundCraft eine halbstündige Aufnahme begrenzen und exportieren, müssen Sie mit einer längeren Wartezeit rechnen: etwa 49 Sekunden, gegenüber etwa sieben Sekunden bei Audition und Audacity. Das Öffnen der halbstündigen Aufnahme dauerte in Audition etwa 2,5 Sekunden, in SoundCraft 2,8 und in Audacity 3,2 Sekunden. Das Mischen von 12 zweiminütigen Spuren dauerte in Audacity etwa 2,8 Sekunden, in Audition 3,2 und in SoundCraft 4,7 Sekunden."
+    },
+    "orig:audition:perf.scope": {
+      "h": "171f83ad8584",
+      "t": "Medianzeiten für drei Aufgaben mit einer halbstündigen Aufnahme und zwölf kurzen Spuren, jeweils fünf Durchläufe · 25.–26. Dezember 2026"
+    },
+    "orig:audition:perf.method": {
+      "h": "8a33e6697b18",
+      "t": "Wir haben die Apps auf drei Mac minis desselben Modells gemessen (M4, 16 GB Arbeitsspeicher, macOS 26.6.2): Adobe Audition 27.0.1, Audacity 4.0.2 und SoundCraft 0.21.0 in Chrome, jeweils eine App pro Gerät. Jede App führte jede Aufgabe fünfmal aus; gewertet wurde die mittlere Zeit. Die Hauptauswertung verwendet bei allen drei Apps das Ende, das der Timer selbst erfasst: Er stoppt, wenn sich das Bild nicht mehr verändert oder die Datei fertig ist. Pro Aufgabe werden jeder App 0,1 Sekunden ohne Abzug gutgeschrieben. Eine Aufgabe wird nur gewertet, wenn mindestens eine App eine Sekunde oder länger brauchte. Eine separate Person prüfte die Bilder, ohne die Zeiten zu kennen, und bestätigte, wann unser Timer stoppte. Wir addieren die Wartezeiten der App. Beim Öffnen beginnt die Messung mit dem ersten Klick auf das Menü File und endet, wenn die gesamte Wellenform angezeigt wird; dabei werden zwei Klicks gewertet. Beim Begrenzen beginnt sie mit der Auswahl der gesamten Aufnahme, läuft über den Limiter und die Exportfenster und endet, wenn die neue WAV-Datei vollständig geschrieben ist. Beim Mischen beginnt sie mit dem ersten Klick auf das Menü File und endet, wenn die neue Datei vollständig geschrieben ist. Das Importieren und Ausrichten der Spuren wird nicht mitgezählt, ebenso wenig die Zeit fürs Tippen oder Bewegen des Zeigers. Die Aufnahme ist eine 30 Minuten lange Stereo-WAV-Datei mit 518 MB, 48 kHz und 24 Bit. Für den Mix werden 12 Stereo-WAV-Dateien mit je 35 MB verwendet."
+    },
+    "orig:audition:perf.limits": {
+      "h": "0a6ec6e6be20",
+      "t": "Die Hauptauswertung verwendet bei allen drei Apps das Ende, das der Timer selbst erfasst. Eine zweite Auswertung mit nachweislich verwendeten Ausnahmen für die macOS-Dialogfenster „Öffnen“ und „Sichern“ ergibt dieselben Buchstaben und dieselbe schnellste App für jede Aufgabe (Audition 97.7, A; Audacity 94.1, A; SoundCraft 43.3, D). Bei Audacity ließ sich die Ausnahme für die Schritte Begrenzen und Mischen nicht prüfen; dort wird das Timer-Ende verwendet. Audition und Audacity liegen beim Begrenzen weniger als 0.03 Sekunden auseinander (6.93 gegenüber 6.95 Sekunden), daher benennen wir dort keine schnellere App. Wäre ein Gerät um 5 % schneller oder langsamer, läge Audacitys Wert zwischen 87.2 (B) und 95.9 (A), während Audition bei A (92.1 bis 100) und SoundCraft bei D (39.2 bis 47.4) bliebe. Wenn ein beliebiger Durchlauf ausgelassen wird, bleiben alle drei Buchstaben unverändert. In Audition beantwortete unser Skript während der Durchläufe die kurzen Prüfungen auf dem Bildschirm, ohne Bilder zu öffnen. Danach verglichen wir die Bilder aller Durchläufe anhand der Pixelanzahl mit den Übungsdurchläufen. Eine unabhängige Person prüfte außerdem die fertigen Aufgabenbilder und Speicherschritte aus allen fünf Durchläufen; es gab keine Fehler. Audition brauchte in Durchlauf 5 zum Öffnen 5.38 Sekunden und zum Mischen 6.51 Sekunden, sowie in Durchlauf 1 zum Begrenzen 8.96 Sekunden; gewertet wird die mittlere Zeit. Der Limiter war in allen drei Apps zuvor auf −6 dB eingestellt. SoundCraft importierte die Aufnahme in eine leere Sitzung; Audition und Audacity öffneten sie direkt. Vor der Bewertung werden SoundCraft für die Aufgabe Begrenzen und für das Mischen jeweils 0.11 Sekunden hinzugerechnet. Das Fortschrittszeichen verschwindet kurz bevor das Speicherfenster erscheint; unser Timer beobachtet dieses Zeichen. Das haben wir vor dem ersten Übungsdurchlauf festgelegt. Die Tabelle zeigt die gemessenen Zeiten. SoundCrafts D ist größtenteils auf die Aufgabe Begrenzen zurückzuführen. Ohne diese Aufgabe würde die App 75.5 Punkte und damit ein B erhalten. Ein Audacity-Durchlauf wurde vor den gewerteten Durchläufen verworfen: Unsere eigene Prüfung des Ausgabeordners stoppte ihn, bevor die Eingabe begann. Bei Audition und SoundCraft wurde kein Durchlauf verworfen, und keine der drei Apps stürzte während eines gewerteten Durchlaufs ab."
+    },
+    "orig:audition:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.heading": {
+      "h": "af2f04872760",
+      "t": "Wie halten Sie die Musik leiser als den Sprecher?"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.body": {
+      "h": "fcaee2a2cf0f",
+      "t": "Die weißen Linien zeigen, wo die Musik unter der Sprecherstimme leiser wird. **Verschieben Sie einen Punkt in SoundCraft, um eine Überblendung anzupassen.**"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.img[0].alt": {
+      "h": "2cbea8efae76",
+      "t": "Lautstärkelinien, die unter der Sprecherstimme auf zwei Musikspuren in SoundCraft abfallen"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[0]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
     "gr:reviews/soundcraft:Adobe Audition:Development.s": {
       "h": "34df1488d852",
       "t": "Wir konnten die Versionshinweise von Adobe nicht öffnen und haben keine andere Liste gefunden, die jedes Update von Adobe Audition mit Datum aufführt."

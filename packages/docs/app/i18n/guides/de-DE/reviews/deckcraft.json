@@ -165,12 +165,12 @@
       "t": "Animationen und Links können verloren gehen. Wandeln Sie wichtige Elemente zuerst in PowerPoint um."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.heading": {
-      "h": "f3da32aa6136",
-      "t": "Eignet sich DeckCraft gut für Präsentationen?"
+      "h": "6f8886d84190",
+      "t": "Kann ich mich bei einer Präsentation vor Publikum auf DeckCraft verlassen?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "fa24d52c9235",
-      "t": "Das kann sein, aber **üben Sie auf dem Computer, den Sie verwenden werden.** DeckCrafts Dokumentation führt 64 Animationseffekte auf und schließt WMV-Videos aus. Nutzer haben von einem Absturz auf einem MacBook Pro mit Touch Bar und einem Video berichtet, das unter Linux nicht startete. **Prüfen Sie, was Ihr Publikum sieht.** Ein Präsentierender zeigte versehentlich seine Notizen, weil beide Fenster auf demselben Bildschirm erschienen. Verschieben Sie die Notizen vor Beginn auf Ihren eigenen Bildschirm."
+      "h": "a6645d14e045",
+      "t": "**Für einen einfachen Vortrag ja. Wenn Sie auf Videos oder Animationen angewiesen sind, proben Sie auf dem Präsentationscomputer.** Mit den vertrauten Steuerelementen für Folienübergänge lässt sich leicht planen, wie eine Folie in die nächste übergeht. In der Dokumentation von DeckCraft sind 64 Animationseffekte aufgeführt, WMV-Videos werden jedoch ausgeschlossen. Nutzer haben von einem Absturz auf einem MacBook Pro mit Touch Bar und einem Video berichtet, das unter Linux nicht startete. **Prüfen Sie, was Ihr Publikum sieht.** Ein Vortragender teilte versehentlich seine Notizen, als beide Fenster auf demselben Bildschirm angezeigt wurden. Verschieben Sie die Notizen vor dem Start auf Ihren eigenen Bildschirm."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -225,12 +225,12 @@
       "t": "Videos und Referentenansicht"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "08ccbd9b29d1",
-      "t": "Zeigt DeckCraft Schriftarten korrekt an?"
+      "h": "70886989e0a2",
+      "t": "Sehen meine PowerPoint-Folien in DeckCraft genauso aus?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
-      "h": "2cd7657d3ac2",
-      "t": "**Das hängt von der Version ab.** Die über Get installierte Webversion kann keine Schriftarten auf Ihrem Computer verwenden. Laut DeckCrafts Dokumentation kann sie statt arabischer oder hebräischer Buchstaben Kästchen anzeigen. DeckCraft für Mac verwendet installierte Schriftarten, allerdings berichtete ein Nutzer von Problemen mit einer arabischen Schriftart. Prüfen Sie in der Sortieransicht alle Folien auf zu enge Überschriften und öffnen Sie diese Folien dann, um die kleineren Beschriftungen zu kontrollieren."
+      "h": "2429a4a3f3e0",
+      "t": "**In der Webversion kann sich das Layout ändern, besonders wenn Ihre Präsentation benutzerdefinierte Schriftarten verwendet.** Überladene Überschriften fallen in der Foliensortierung auf, kleinere Beschriftungen müssen Sie genauer prüfen. Die Webversion kann bei der Installation die Schriftarten auf Ihrem Computer nicht verwenden. Laut Dokumentation von DeckCraft können statt arabischer oder hebräischer Buchstaben Kästchen angezeigt werden. DeckCraft für Mac verwendet installierte Schriftarten, allerdings hat ein Nutzer Probleme mit einer arabischen Schriftart gemeldet."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
       "h": "9c9ffee6b34b",
@@ -261,12 +261,12 @@
       "t": "Webschriften und Sprachunterstützung in DeckCraft"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
-      "h": "2503885f3e12",
-      "t": "Kann ich in DeckCraft Text, Bilder und Formen kopieren und einfügen?"
+      "h": "025cf040af31",
+      "t": "Wie einfach lässt sich Material aus anderen Präsentationen wiederverwenden?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "a7b496024e39",
-      "t": "**Verwenden Sie die Tastatur und verlassen Sie sich nicht auf die Schaltfläche „Paste“.** In Version 0.20 fügen die Schaltfläche „Paste“ und „Paste“ per Rechtsklick nichts ein, was Sie aus einer anderen App kopiert haben. Außerdem kann dadurch ausgewählter Text gelöscht werden. Text sollte sich mit Ctrl+V oder Cmd+V einfügen lassen. Wenn etwas verschwindet, drücken Sie Undo.\n\n**Aus älteren Präsentationen einen Vortrag zusammenzustellen, dauert lange.** Zwischen zwei DeckCraft-Fenstern lassen sich keine Folien und Formen kopieren. Auch ein Bericht, wonach kopierte Bilder auf mehreren Systemen nicht angekommen sind, ist noch offen. Verwenden Sie daher die Schaltfläche „Picture“, wenn es bei Ihnen nicht klappt. Das Einfügen aus anderen Apps haben wir selbst nicht getestet."
+      "h": "038ca1b28438",
+      "t": "**Eine Überschrift zu überarbeiten ist einfacher, als aus alten Folien einen neuen Vortrag zusammenzustellen.** Für Text aus einer anderen App ist die Tastenkombination zuverlässiger als die Schaltfläche „Paste“ oder „Paste“ per Rechtsklick. In DeckCraft 0.20 können beide den markierten Text löschen, ohne den aus einer anderen App kopierten Inhalt einzufügen. Drücken Sie in diesem Fall „Undo“.\n\nFolien und Formen lassen sich nicht zwischen zwei DeckCraft-Fenstern kopieren. Auch ein Bericht, wonach kopierte Bilder auf mehreren Systemen nicht ankamen, ist noch offen. Verwenden Sie daher die Schaltfläche „Picture“, falls das bei Ihnen passiert. Das Einfügen aus anderen Apps haben wir selbst nicht getestet."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -416,19 +416,51 @@
       "h": "253f2389037f",
       "t": "DeckCraft für Mac ändert jeweils nur eine Schriftart. Prüfen Sie nach jeder Änderung kleine Beschriftungen."
     },
+    "orig:powerpoint:plans": {
+      "h": "c9eac3d3ed07",
+      "t": "Microsoft 365 Personal umfasst die Desktopversion von PowerPoint für $9.99 pro Monat oder $99.99 pro Jahr. PowerPoint im Web ist kostenlos. Stand: Dezember 2026."
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "PowerPoint-Alternativen vergleichen"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "Eine NASA-Galaxienfolie in PowerPoint für Mac, mit Menüband oben und Miniaturansichten links"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "Eine Galaxienfolie aus einem NASA-Vortrag in PowerPoint für Mac, mit Menüband oben, Miniaturansichten links und Notizen darunter."
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "Das Titelblatt des NASA-Vortrags in PowerPoint für Mac."
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "Der Titel der ausgewählten Galaxienfolie in PowerPoint für Mac, mit angezeigter Schriftart im Menüband."
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "Alle 31 Folien der NASA-Präsentation als Raster in PowerPoint für Mac."
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "Die Registerkarte „Transitions“ in PowerPoint für Mac, mit „Fade“ für die Galaxienfolie ausgewählt."
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "für eine vollständige, kostenlose Office-Suite, die PowerPoint-Dateien öffnet"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "für ausgefeilte Vorträge auf einem Mac, iPhone oder iPad"
+    },
     "gr:reviews/deckcraft:DeckCraft:Compatibility.s": {
       "h": "d5e8c8bf4cdc",
       "t": "Für 19 Dateien lagen eindeutige Ergebnisse vor."
     },
     "gr:reviews/deckcraft:DeckCraft:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
-    },
-    "gr:reviews/deckcraft:DeckCraft:Performance.s": {
-      "h": "082c607f281d",
-      "t": "Wir haben PowerPoint und DeckCraft nicht nach Geschwindigkeit bewertet. Bei einem Testlauf waren zwei der drei Aufgaben zu schnell erledigt, um die Zeit zuverlässig zu messen."
-    },
-    "gr:reviews/deckcraft:DeckCraft:Performance.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
     },
@@ -441,8 +473,8 @@
       "t": "Zu wenige Berichte"
     },
     "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.s": {
-      "h": "082c607f281d",
-      "t": "Wir haben PowerPoint und DeckCraft nicht nach Geschwindigkeit bewertet. Bei einem Testlauf waren zwei der drei Aufgaben zu schnell erledigt, um die Zeit zuverlässig zu messen."
+      "h": "1f2aaa9cc3aa",
+      "t": "Wir haben PowerPoint nicht auf Geschwindigkeit bewertet. Bei einem Probelauf waren zwei der drei Aufgaben zu schnell, um sie zuverlässig zu messen."
     },
     "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",

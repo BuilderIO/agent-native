@@ -121,8 +121,8 @@
       "t": "Wir haben 20 auf GOV.UK, der Website der britischen Regierung, veröffentlichte Word-Dokumente verwendet. Ein KI-Agent wählte die Webseiten für 18 davon selbst aus, für die anderen beiden galt eine feste Regel. Von den 12 gewerteten Dokumenten wählte der Agent 11 aus. Beide Seitenlisten wurden festgelegt, bevor eine App eine Kopie speicherte. Später ersetzten wir drei Dokumente mit E-Mail-Adressen durch andere aus denselben Seitenlisten, die unsere Prüfungen bestanden. Einige Apps hatten bis dahin bereits Kopien dieser drei gespeichert, aber wir hatten diese drei noch nicht in Word geöffnet. Ein Skript nahm in jedem Dokument eine kleine Änderung vor und speicherte es. Wir verwendeten das eigene Fenster von ONLYOFFICE 10.0.0. Wir öffneten die gespeicherten Kopien in Microsoft Word und verglichen ihre Seiten mit den Originalen. Nur 12 Dokumente zählen, weil die anderen acht Schriftarten verwenden, die nicht auf beiden unserer Test-Macs vorhanden waren."
     },
     "rev:onlyoffice:method[2][0]": {
-      "h": "8781fd8c097e",
-      "t": "Bei WordCraft und GenOffice Docs musste ein Dokument im Editor richtig aussehen und in Word korrekt wiedergegeben werden. Für Writer und ONLYOFFICE zeigen wir nur, wie viele Dokumente in Word richtig wiedergegeben wurden. KI-Modelle verglichen die Seiten, ohne zu wissen, welche App sie gespeichert hatte. Nach unserer ersten Auswertung ergänzten wir eine Prüfung. In acht dieser 12 Dokumente hätte die Änderung selbst etwas verschieben können. Deshalb nahmen wir dieselbe Änderung in Word vor und verglichen erneut. Eine Änderung, die auch Word verursacht, wird einer App nicht angelastet. Wir legten diese Regel fest, bevor wir die neuen Ergebnisse sahen. Ein KI-Modell, Claude Opus 5.6, führte diesen zweiten Vergleich durch. Dadurch kam ein Dokument zur Wertung von ONLYOFFICE hinzu. Wir haben nicht geprüft, wie die Originale in ONLYOFFICE selbst aussehen."
+      "h": "5a8445774f4d",
+      "t": "Bei WordCraft, GenOffice Docs und LibreOffice Writer musste ein Dokument im Editor richtig aussehen und auch in Word wieder korrekt angezeigt werden. Für ONLYOFFICE zeigen wir nur, wie viele Dokumente korrekt zurückkamen. KI-Modelle verglichen die Seiten, ohne zu wissen, mit welcher App sie gespeichert worden waren. Nach unserer ersten Zählung fügten wir eine Prüfung hinzu. Bei acht dieser 12 Dokumente hätte die Bearbeitung selbst etwas verschieben können. Deshalb nahmen wir dieselbe Änderung in Word vor und verglichen erneut. Eine Änderung, die Word ebenfalls vornimmt, wird einer App nicht angelastet. Diese Regel legten wir fest, bevor wir die neuen Ergebnisse sahen. Ein KI-Modell, Claude Opus 5.6, führte diesen zweiten Vergleich durch. Es fügte ONLYOFFICEs Zählung ein Dokument hinzu. Wir haben nicht geprüft, wie die Originale in ONLYOFFICE selbst aussehen."
     },
     "rev:onlyoffice:method[3][0]": {
       "h": "3a4b3f76cbc0",
@@ -189,8 +189,8 @@
       "t": "Stimmen die Seitenumbrüche mit Word überein, wenn ich ein PDF erstelle?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "9c7831ff1b7d",
-      "t": "**Prüfen Sie die Seitenzahlen, die Sie Ihren Lesern nennen.** PDFs aus dem Befehlszeilentool von ONLYOFFICE hatten in 18 von 22 Fällen dieselbe Seitenzahl wie die PDFs, die die Autoren aus Word erstellt hatten. Jedes der übrigen vier hatte nur eine Seite mehr oder weniger. In drei dieser vier Dokumente landete jedoch mindestens die Hälfte der Wörter auf einer anderen Seite.\n\nAuch WordCraft behielt bei 18 von 22 Dateien die Seitenzahl bei, LibreOffice Writer bei 15 und GenOffice Docs bei 18 der 21 Dateien, die es fertigstellte. WordCraft platzierte den Text genauer. In 13 Dateien blieben mindestens 95% der Wörter innerhalb von etwa 2 mm ihrer ursprünglichen Position. ONLYOFFICE schaffte das bei sieben.\n\nWir haben diese PDFs auf einem Mac mit den Befehlszeilentools der Apps erstellt, darunter WordCraft 0.21.0. Get installiert die Webversion von WordCraft. In einem separaten Test mit 1,000 Dateien lag die Serverversion von ONLYOFFICE vor WordCraft 0.19.1, LibreOffice und GenOffice Docs."
+      "h": "64a791c82bba",
+      "t": "**Die meisten PDFs behielten dieselbe Seitenzahl, aber Textstellen können verrutschen.** Prüfen Sie die Seitenzahlen, die Sie Ihren Lesern nennen. PDFs aus dem Kommandozeilen-Tool von ONLYOFFICE hatten in 18 von 22 Fällen dieselbe Seitenzahl wie die PDFs der Autoren aus Word. Jedes der übrigen vier Dokumente hatte nur eine Seite mehr oder weniger. Doch bei drei dieser vier landeten mindestens die Hälfte der Wörter auf einer anderen Seite.\n\nWordCraft behielt ebenfalls bei 18 von 22 Dokumenten die Seitenzahl bei, LibreOffice Writer bei 15 und GenOffice Docs bei 18 der 21 fertiggestellten Dokumente. WordCraft hielt den Text besser an Ort und Stelle. In 13 Dateien blieben mindestens 95 % der Wörter innerhalb von etwa 2 mm ihrer ursprünglichen Position. ONLYOFFICE schaffte das bei sieben.\n\nWir erstellten diese PDFs mit den Kommandozeilen-Tools der Apps auf einem Mac, darunter WordCraft 0.21.0. Get installiert die Webversion von WordCraft. Ein separater Test mit 1.000 Dateien stufte die Serverversion von ONLYOFFICE vor WordCraft 0.19.1, LibreOffice und GenOffice Docs ein."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -257,8 +257,8 @@
       "t": "Kann ONLYOFFICE Google Docs für die gemeinsame Arbeit am Text ersetzen?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "621bdf6349be",
-      "t": "Das geht, sobald Sie einen gemeinsamen Speicherort eingerichtet haben. Laut der ONLYOFFICE-Hilfe können Sie gemeinsam an Dokumenten arbeiten, wenn Sie die kostenlose Cloud, Nextcloud, Dropbox oder Ihren eigenen Server nutzen, **entweder live oder immer dann, wenn jemand speichert.** Eine Person lobte ein ganzes Jahr gemeinsamer Teamarbeit an Dokumenten. Bei einem anderen Team funktionierte nach einem Update von 2023 die Verbindung zum Dateiserver nicht mehr. Wir haben es selbst nicht getestet. Probieren Sie es mit Ihrem Team aus, bevor Sie umsteigen."
+      "h": "2cc42a3e1a22",
+      "t": "**Ja, wenn Ihr Team einen gemeinsamen Ablageort für Dokumente hat.** In der Hilfe von ONLYOFFICE wird die gemeinsame Bearbeitung über die kostenlose Cloud, Nextcloud, Dropbox oder den eigenen Server beschrieben, **entweder live oder jedes Mal, wenn jemand speichert.** Ein Nutzer lobte ein ganzes Jahr gemeinsamer Bearbeitung im Team, während ein Update von 2023 bei einem anderen Team die Verbindung zum Dateiserver unterbrach. Wir haben es nicht selbst getestet. Probieren Sie es mit Ihrem Team aus, bevor Sie umsteigen."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -515,6 +515,150 @@
     "rev:onlyoffice:note:pdf-export": {
       "h": "981e2a5aae03",
       "t": "Mit beiden Apps können Sie ein PDF für Leser erstellen, die es nicht bearbeiten möchten."
+    },
+    "orig:word:plans": {
+      "h": "20e10c7368c2",
+      "t": "Microsoft 365 Personal umfasst die Desktopversion von Word und kostet in den USA für eine Person $9.99 pro Monat oder $99.99 pro Jahr. Word für das Web ist mit einem Microsoft-Konto kostenlos."
+    },
+    "orig:word:guideLink": {
+      "h": "a150695a46d6",
+      "t": "Kostenlose Alternativen zu Microsoft Word im Vergleich"
+    },
+    "orig:word:win.alt": {
+      "h": "e34472ba8b5a",
+      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+    },
+    "orig:word:slides[0].alt": {
+      "h": "e34472ba8b5a",
+      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+    },
+    "orig:word:slides[1].alt": {
+      "h": "8543bacd7bde",
+      "t": "Kommentare von zwei Personen neben einem Artikel in Microsoft Word für Mac"
+    },
+    "orig:word:slides[2].alt": {
+      "h": "08a21845d242",
+      "t": "Tabellenformatvorlagen sind über einer Tabelle mit Kaffeegetränken in Microsoft Word für Mac geöffnet"
+    },
+    "orig:word:perf.summary": {
+      "h": "7dfa5916f380",
+      "t": "LibreOffice Writer öffnete ein illustriertes Dokument mit 836.000 Wörtern am schnellsten, in etwa zwei Sekunden. WordCraft brauchte weniger als drei und Microsoft Word etwa acht. Auch beim Speichern war LibreOffice am schnellsten, obwohl keines der vier Programme auch nur zwei Sekunden brauchte. Das Ändern von 5.168 Treffern in einem Dokument mit 1,7 Millionen Wörtern dauerte bei ONLYOFFICE mehr als fünf Minuten, bei den anderen drei nur wenige Sekunden."
+    },
+    "orig:word:perf.scope": {
+      "h": "43d17ea25372",
+      "t": "Medianzeiten für drei Aufgaben in langen illustrierten Word-Dokumenten, jeweils drei Durchläufe · December 25, 2026"
+    },
+    "orig:word:perf.method": {
+      "h": "1ff9e8a8a81d",
+      "t": "December 25, 2026 · Das Buch selbst umfasst 209,128 Wörter und 13 Bilder. Wir verwendeten längere Versionen, die durch Wiederholung des Buchs entstanden. Das geöffnete Dokument umfasst 836,392 Wörter, 49 Bilder und etwa 1,300 Seiten. Wir addierten vier Wartezeiten: auf den Befehl Open, auf die Dateiauswahl, bis die erste Seite vollständig angezeigt wurde und bis ein eingegebenes Return darauf erschien. Das Dokument für das Ersetzen umfasst 1,672,744 Wörter. Wir ersetzten 5,168-mal „mountain“ durch „icefield“, unter Beachtung der Groß- und Kleinschreibung und einschließlich Wörtern wie „mountains“. Beide Wörter waren bereits eingetragen. Wir stoppten die Zeit ab dem Klick auf Replace All bis zur letzten Änderung auf dem Bildschirm und prüften dann die gespeicherte Datei auf alle 5,168 Änderungen. Das Dokument für das Speichern umfasst 418,216 Wörter und 25 Bilder. Zuvor nahmen wir darin 708 nicht zeitgemessene Ersetzungen von „glacier“ vor. Wir speicherten es unter einem neuen Namen als .docx-Datei. Die Zeitmessung begann mit dem letzten Klick oder Tastendruck, der den Speichervorgang startet, und endete, sobald die Datei vollständig gespeichert war. Die Auswahl von Name und Ordner ist nicht in der Zeit enthalten. Die Webversion von WordCraft speichert über das Speichern-Fenster von Chrome. Wir prüften den Text, die Ersetzungen und die Anzahl der Bilder, aber nicht die Formatierung. Jede App lief dreimal auf einem eigenen Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 (Word 16.118.1, WordCraft in Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Die drei Speicherdurchläufe von LibreOffice stammen aus einer wiederholten Reihe, nachdem eine weitere Anmeldung den ersten Durchlauf gestört hatte."
+    },
+    "orig:word:perf.limits": {
+      "h": "f32acc7094d8",
+      "t": "Der Test sagt nichts darüber aus, wie gut die Formatierung erhalten bleibt. In LibreOffice erschien das neue Wort nach etwa einer halben Sekunde auf der Seite. Unsere Zeitmessung dauerte länger, weil LibreOffice danach die rote Rechtschreibprüfungslinie darunter einblendete. Wir messen bis zur letzten sichtbaren Änderung. Würden wir nur bis zum Erscheinen des neuen Wortes messen, bekäme LibreOffice eine A und WordCraft eine C. Beide B-Noten sind also knapp."
+    },
+    "orig:word:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "orig:word:perf.note": {
+      "h": "8accc3bc24d7",
+      "t": "Alle vier Apps verwendeten dasselbe illustrierte Buch, The Range of Light. Wir wiederholten es, um ungewöhnlich lange Dokumente zu erstellen, damit die Unterschiede groß genug für eine Zeitmessung sind."
+    },
+    "orig:word:perf.short[47fa83cc68d0]": {
+      "h": "262d4e22496b",
+      "t": "Illustriertes Dokument öffnen\n836,000 Wörter · 49 Bilder"
+    },
+    "orig:word:perf.short[520f4c636c06]": {
+      "h": "85cc307e7221",
+      "t": "Alle 5,168 Treffer ersetzen\n1.7 Millionen Wörter"
+    },
+    "orig:word:perf.short[9ebde265ba77]": {
+      "h": "bf3e284012ab",
+      "t": "Neue .docx-Datei speichern\n418,000 Wörter · 25 Bilder"
+    },
+    "orig:word:st:word-file-layout.heading": {
+      "h": "7f54081eede7",
+      "t": "Sehen Ihre Word-Dateien danach noch genauso aus?"
+    },
+    "orig:word:st:word-file-layout.body": {
+      "h": "7b6054fa911a",
+      "t": "**Prüfen Sie, wo die Seitenumbrüche liegen.** PDFs, die in jedem Editor aus denselben Dokumenten erstellt wurden, wurden mit den Word-Originalen verglichen. WordCraft hielt Wörter am häufigsten nahe an ihren ursprünglichen Positionen. LibreOffice Writer verschob hier in einem Dokument die erste Zeile auf die vorherige Seite. In einigen PDFs aus GenOffice Docs fehlte der Briefkopf. Prüfen Sie daher bei einem Brief die erste Seite.\n\n**Eine bearbeitete Kopie kann in Word anders aussehen.** In einem Dokument, das in LibreOffice Writer bearbeitet und gespeichert wurde, begannen die Fußnoten bei 8 statt bei 1. In Dateien, die mit ONLYOFFICE gespeichert wurden, verloren ausgeblendete Kommentare manchmal ihre Verknüpfung zur Seite, und Wörter liefen in Bildunterschriften zusammen. Behalten Sie Ihr Original, wenn Sie Änderungen hin und her übergeben müssen."
+    },
+    "orig:word:st:word-file-layout.img[0].alt": {
+      "h": "e36c846bb8da",
+      "t": "Seite 2 des Leitfadens zur Lizenzierung einer Bibliothek, wie Microsoft Word sie anordnet"
+    },
+    "orig:word:st:word-file-layout.img[1].alt": {
+      "h": "e80ae27e230d",
+      "t": "Dieselbe Seite in LibreOffice Writer, wobei die erste Zeile auf die vorherige Seite gerutscht ist und eine Anmerkung am Seitenende, die Word auf die nächste Seite setzt"
+    },
+    "orig:word:st:word-file-layout.img[2].alt": {
+      "h": "6fccfc127a62",
+      "t": "Dieselbe Seite in ONLYOFFICE, mit jeder Zeile an der Stelle wie in Word"
+    },
+    "orig:word:st:word-file-layout.img[3].alt": {
+      "h": "aa66a2f7ff29",
+      "t": "Dieselbe Seite in GenOffice Docs, mit jeder Zeile an der Stelle wie in Word"
+    },
+    "orig:word:st:word-file-layout.credit[0]": {
+      "h": "404f2ffcaf7e",
+      "t": "University of Alberta Library"
+    },
+    "orig:word:st:word-file-layout.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:word:st:word-file-layout.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:word:st:word-file-layout.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:word:st:word-file-layout.credit[4]": {
+      "h": "e24ad2a526ba",
+      "t": "Separater Benchmark"
+    },
+    "orig:word:st:word-file-layout.credit[5]": {
+      "h": "b74af9bbb299",
+      "t": ", dessen Autor auch ein Konkurrenztool entwickelt"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.heading": {
+      "h": "b027754c7b4b",
+      "t": "Was sollten Sie bei einer WordCraft-Tabelle prüfen?"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.body": {
+      "h": "dc080beae671",
+      "t": "WordCraft kann eine Überschrift auf jeder Seite wiederholen, Zellen verbinden und Zeilen sortieren. **Prüfen Sie vor dem Versenden eines Berichts die Spaltenbreiten.** Nutzer berichten, dass sich Breiten verschieben und Tabellenformatvorlagen schwer zu ändern sind."
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.img[0].alt": {
+      "h": "d429b1d7cb0b",
+      "t": "Eine Tabelle mit Reisedaten in WordCraft, darüber die geöffneten Tabellenwerkzeuge."
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[1]": {
+      "h": "652c9d686fdf",
+      "t": ". Die Tabellenprobleme sind gemeldete offene Fälle: "
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[2]": {
+      "h": "4950bfec9577",
+      "t": "Tabellenformatvorlagen"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[3]": {
+      "h": "6201111b83a0",
+      "t": " und "
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[4]": {
+      "h": "0e4b5f08a787",
+      "t": "Spaltenbreiten"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }

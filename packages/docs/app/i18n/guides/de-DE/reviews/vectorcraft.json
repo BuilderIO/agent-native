@@ -316,6 +316,46 @@
       "h": "df6b3c3005a5",
       "t": "VectorCraft bietet lineare und radiale Verläufe."
     },
+    "orig:illustrator:plans": {
+      "h": "b7e6fa8904a8",
+      "t": "Illustrator kostet in den USA bei einem Jahresabo $22.99 pro Monat. Eine 7-tägige kostenlose Testversion ist enthalten. Stand: Dezember 2026."
+    },
+    "orig:illustrator:guideLink": {
+      "h": "7a6114a516fd",
+      "t": "Alle kostenlosen Illustrator-Alternativen im Vergleich"
+    },
+    "orig:illustrator:perf.summary": {
+      "h": "611cc2a25e85",
+      "t": "Unsere 35 MB große Karte wurde in Illustrator und VectorCraft in etwa 3,5 Sekunden geöffnet, in SVG-Edit dauerte es 4,6 Sekunden. Das Speichern als SVG dauerte bei allen drei Apps weniger als 2,5 Sekunden. VectorCraft war mit 1,7 Sekunden am schnellsten. Die Karte ist ungewöhnlich detailliert. Bei einem einfachen Logo kann das Ergebnis anders ausfallen. Wir haben die Webversionen von VectorCraft und SVG-Edit verwendet."
+    },
+    "orig:illustrator:perf.scope": {
+      "h": "e54cb4173b8e",
+      "t": "Medianzeiten für drei Aufgaben mit einer Karte, jeweils fünf Durchläufe · 24. und 25. Dezember 2026"
+    },
+    "orig:illustrator:perf.method": {
+      "h": "199d2fedc476",
+      "t": "Am 24. Dezember 2026 haben wir VectorCraft 0.25.3 (Webversion) und SVG-Edit 7.5.0 auf einem Mac mini mit M4-Chip, 10 Kernen und 16 GB RAM getestet. Darauf liefen macOS 26.6.2 und Chrome 159. Beide Apps liefen in Chrome über einen kleinen Server auf demselben Mac und waren abwechselnd an der Reihe. Am 25. Dezember haben wir Adobe Illustrator 31.0.1 auf einem weiteren Mac mini desselben Modells mit derselben macOS-Version getestet. Jede App führte jede Aufgabe fünfmal aus. Gewertet wurde jeweils der mittlere Messwert. Wir haben drei separate Aufgaben mit einer 35 MB großen Karte gemessen, jeweils mit einer frischen Kopie: die Karte öffnen, eine Insel schwarz färben und die Karte als SVG speichern. Dabei haben wir immer sichtbare Befehle angeklickt und die Startzeit der Apps nicht gemessen. Die Karte ist ein generiertes Inselbild mit 8,100 × 5,400 Pixeln, 19,529 unregelmäßigen Flächen mit jeweils 112 Punkten und vier quadratischen Eckmarkierungen. Sie ist viel detaillierter als ein typisches Logo oder Symbol. Die Öffnungszeit beginnt mit dem ersten Klick auf ein Menü und endet, sobald die Karte ans Fenster angepasst, eine Fläche ausgewählt und die Auswahl aufgehoben wurde. Wir öffneten zuerst die Testkarte und dann eine andere Karte. Gewertet wurde nur das abschließende Öffnen der Testkarte. Die Farbänderung beginnt damit, dass wir einen Auswahlrahmen um die Insel ziehen, und endet, nachdem wir die Füllfarbe geändert, die Auswahl aufgehoben, eine geänderte Fläche ausgewählt und die Auswahl wieder aufgehoben haben. Die Speicherzeit beginnt mit dem ersten Klick auf das Speichermenü und endet mit der letzten Änderung an der Datei. Die zwei Sekunden, die wir warten, um sicherzugehen, dass die Datei fertig ist, und das erneute Öffnen zur Prüfung der Änderungen zählen nicht zur Messzeit. Die gespeicherte Kopie behält die ursprünglichen Farben. Außerdem haben wir eine Insel auf der Karte gruppiert. Das dauerte in allen drei Apps weniger als eine Sekunde und wurde deshalb nicht gewertet. Beim Öffnen in SVG-Edit sind zwei Klicks nötig, um die Zeichnung ans Fenster anzupassen. VectorCraft passt sie automatisch an. Volle Punktzahl gibt es für jede App, die höchstens eine Zehntelsekunde langsamer ist als die schnellste. Gewertet wird nur die zusätzliche Wartezeit darüber hinaus."
+    },
+    "orig:illustrator:perf.limits": {
+      "h": "dfef344e1bd0",
+      "t": "Wenn wir für alle drei Apps denselben Durchlauf wegließen, läge SVG-Edit zwischen 73.4 und 81.1 Punkten. Wenn wir nur VectorCrafts ersten, dritten oder vierten Durchlauf wegließen, jeweils einzeln, läge SVG-Edit zwischen 73.2 und 73.6 Punkten, also bei C. Das Weglassen eines beliebigen einzelnen Durchlaufs ändert Illustrators B nie (77.0 bis 85.4). Ziehen wir wegen des anderen Macs 5% ab oder schlagen wir 5% auf, erhält Illustrator 81.0 bis 87.0, VectorCraft 99.1 bis 100 und SVG-Edit 79.2 bis 81.1. Keine Note ändert sich. Alle drei Apps belasteten den Prozessor auch nach sichtbarem Ergebnis zwischen den Arbeitsschritten weiter. Wir beendeten die Messung jedes Schritts, sobald dessen Ergebnis sichtbar war. Über einen ganzen Durchlauf hinweg beanspruchte diese Hintergrundarbeit den Prozessor in Illustrator etwa 28 bis 30 Sekunden, in VectorCraft 23 bis 25 Sekunden und in SVG-Edit 10 bis 11 Sekunden. Bei jeder Aufgabe gewähren wir eine Toleranz von einer Zehntelsekunde. Würden wir stattdessen jeden Klick einzeln werten, bekämen alle drei Apps ein A. VectorCraft öffnete die Karte in zwei Durchläufen in etwa 2,1 Sekunden und in den anderen drei in 3,5 Sekunden. Wir wissen nicht, warum. Ohne die Zeit, die unsere eigenen Prüfungen beanspruchten, käme Illustrator auf 85.5 Punkte, VectorCraft auf 99.6 und SVG-Edit auf 80.5. Die Noten blieben gleich. Eine unabhängige Person prüfte die Bilder, ohne die Zeiten zu kennen. Würden wir statt des Endzeitpunkts unserer Messung die Bilder dieser Person zugrunde legen, änderte sich keine Note (Illustrator 82.0 bis 84.1, SVG-Edit 78.7 bis 84.0, VectorCraft 100). Bei einem Schritt des erneuten Öffnens prüften wir das Öffnen-Fenster von macOS, weil unsere Messung dort nur dessen Schaltflächenzeile erfasst hatte. Eine unabhängige Person stellte fest, dass die Änderung zur Aufgabe gehörte. Bei einigen Illustrator-Schritten unterschied sich das letzte Bild noch um eine oder zwei von 255 Helligkeitsstufen. Das liegt innerhalb der Toleranz unserer Messung. Hätte jeder Schritt, bei dem nicht nachweislich feststand, dass das letzte Bild fertig war, in allen drei Apps 57 Millisekunden länger gedauert, hätten Illustrator und SVG-Edit ihr B behalten. Wäre das nur bei einigen Apps der Fall gewesen, käme Illustrator auf 78.4 bis 93.4 und SVG-Edit auf 77.1 bis 90.7. Beide könnten also ein A erreichen, aber nie unter ein B fallen."
+    },
+    "orig:illustrator:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.heading": {
+      "h": "b648c9305a01",
+      "t": "Kannst du nach dem Nachzeichnen eines Fotos eine einzelne Farbe bearbeiten?"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
+      "h": "6ed41a43bf00",
+      "t": "**Durch Erweitern der Nachzeichnung ließen sich einzelne Flächen bearbeiten.** In VectorCraft haben wir eine Fläche auf dem Schmetterlingsflügel geändert. Bei der Nachzeichnung mit 16 Farben wurde Orange zu Braun, und feine Details wurden fleckig. Unser Foto war 2,000 Pixel breit und damit größer als die von der App empfohlenen 1,500 Pixel."
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
+      "h": "d12dbbf84d84",
+      "t": "VectorCraft 0.25.3 zeigt den nachgezeichneten Schmetterling mit einer braunen Fläche auf dem oberen Flügel"
+    },
     "hl:vectorcraft[0].text": {
       "h": "bae440e98ad3",
       "t": "Über ein Jahrzehnt lang habe ich nach einer Illustrator-Alternative gesucht. Muskelgedächtnis und bestimmte Arbeitsabläufe gaben den Ausschlag. VectorCraft kommt dem Original extrem nahe."

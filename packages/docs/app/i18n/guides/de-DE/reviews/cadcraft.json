@@ -49,20 +49,24 @@
       "t": "CADCrafts Web-App eignet sich für einen 2D-Plan, der nicht zurück in AutoCAD muss, wenn Sie eine DXF-Datei bekommen können. **Behalten Sie AutoCAD, wenn Kundinnen und Kunden eine bearbeitbare Zeichnung zurückbrauchen.**"
     },
     "rev:cadcraft:win.alt": {
-      "h": "3bd69a56820d",
-      "t": "Unsere Beispielplatte in CADCraft mit ausgewähltem linken Kreis und dem rechts angezeigten Radius 49"
+      "h": "0f927c5b575b",
+      "t": "Unsere Beispielplatte in CADCraft mit ausgewähltem linken Kreis und den Eigenschaften, die einen Radius von 49 und einen Durchmesser von 98 anzeigen"
     },
     "rev:cadcraft:slides[0].alt": {
-      "h": "3bd69a56820d",
-      "t": "Unsere Beispielplatte in CADCraft mit ausgewähltem linken Kreis und dem rechts angezeigten Radius 49"
+      "h": "76be905536fe",
+      "t": "Zoom durch eine Türöffnung zu bemaßten Glasflächen in einem erfundenen Studio-Grundriss in CADCraft und wieder zurück."
+    },
+    "rev:cadcraft:slides[0].clip.alt": {
+      "h": "76be905536fe",
+      "t": "Zoom durch eine Türöffnung zu bemaßten Glasflächen in einem erfundenen Studio-Grundriss in CADCraft und wieder zurück."
     },
     "rev:cadcraft:slides[1].alt": {
-      "h": "a7308acc73ed",
-      "t": "Drei Kreise auf einem CADCraft-Raster, mit geöffneten Bereichen Tool Sets, Layers und Properties. Der Zeiger öffnet das Menü File, geht nach unten zu Save und klickt dann erneut auf File, um das Menü ohne Speichern zu schließen."
+      "h": "f17806278a58",
+      "t": "Drei Kreise auf einem CADCraft-Raster mit geöffneten Werkzeuggruppen, Ebenen und Eigenschaften. Das Menü File öffnet sich, Save As… wird hervorgehoben und das Menü schließt sich. Die Zeichnung ist weiterhin als ungespeichert markiert."
     },
     "rev:cadcraft:slides[1].clip.alt": {
-      "h": "a7308acc73ed",
-      "t": "Drei Kreise auf einem CADCraft-Raster, mit geöffneten Bereichen Tool Sets, Layers und Properties. Der Zeiger öffnet das Menü File, geht nach unten zu Save und klickt dann erneut auf File, um das Menü ohne Speichern zu schließen."
+      "h": "f17806278a58",
+      "t": "Drei Kreise auf einem CADCraft-Raster mit geöffneten Werkzeuggruppen, Ebenen und Eigenschaften. Das Menü File öffnet sich, Save As… wird hervorgehoben und das Menü schließt sich. Die Zeichnung ist weiterhin als ungespeichert markiert."
     },
     "rev:cadcraft:headline": {
       "h": "a8dde1d9c0c4",
@@ -164,6 +168,22 @@
       "h": "8c471aa1d5d4",
       "t": "Bei unserem Web-Test öffnete der Versuch, eine DXF zu verknüpfen, einen separaten Tab ohne Referenz. Laut CADCraft-Dokumentation sind Verknüpfungen auf dem Desktop möglich. Beim Schließen der Datei vergisst die App jedoch, welche Verknüpfungen Sie entladen haben."
     },
+    "rev:cadcraft:story:check-a-hole.heading": {
+      "h": "d7e05fc179b1",
+      "t": "Kann ich die Maße prüfen, bevor ich eine Zeichnung an die Werkstatt schicke?"
+    },
+    "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
+      "h": "7dcfb8a1259e",
+      "t": "**Ja. CADCraft zeigt die Größe einer Bohrung auch dann an, wenn die Zeichnung dafür keine Maßangabe enthält.** In der Web-Version (0.21.0) konnten wir den Durchmesser der linken Öffnung auf dieser Platte direkt in den Eigenschaften ablesen."
+    },
+    "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
+      "h": "58b62d826de8",
+      "t": "Die Bohrung ist 98 Zeichnungseinheiten breit. Prüfen Sie vor der Bestellung eines Teils mit einer Bohrung von 98 mm, ob die Zeichnung Millimeter verwendet."
+    },
+    "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
+      "h": "7b3962586c36",
+      "t": "Der linke Kreis auf einer Platte mit zwei Lüftungsöffnungen ist in CADCraft ausgewählt. In den Eigenschaften stehen Durchmesser 98.0000 und Radius 49."
+    },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
       "t": "Eignet sich CADCraft für Grundrisse?"
@@ -177,16 +197,16 @@
       "t": "Ein kleiner Studiogrundriss in CADCraft mit Maßen und der daneben angezeigten Ebenenliste"
     },
     "rev:cadcraft:story:floor-plan.b[2].t[0]": {
-      "h": "723d5920142b",
-      "t": "Die Web-Version speichert nicht automatisch. Speichern Sie beim Arbeiten eine DXF-Kopie, damit Ihre Zeichnung beim Schließen des Tabs nicht verloren geht."
+      "h": "8b5048fc9493",
+      "t": "Wenn der Architekt eine separate Zeichnung als verknüpften Hintergrund schickt, lässt sie sich in der Web-Version nicht einbinden. Bitten Sie um eine einzelne DXF-Datei mit eingebettetem Hintergrund."
     },
     "rev:cadcraft:qa[0][0]": {
       "h": "323c019a25fd",
       "t": "Speichert CADCraft meine Arbeit automatisch?"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "be0f33f66a33",
-      "t": "**Automatisches Speichern von DXF-Dateien wird nur für die Desktop-App aufgeführt.** Speichern Sie im Browser während der Arbeit eine Kopie."
+      "h": "49a11d66711c",
+      "t": "**Die Web-Version speichert nicht automatisch.** Speichern Sie Ihre DXF-Datei während der Arbeit und prüfen Sie vor dem Schließen des Tabs, ob die Datei auf Ihrem Computer liegt. Nur die Desktop-App zeigt automatische DXF-Speicherungen an."
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",
@@ -383,6 +403,58 @@
     "rev:cadcraft:note:drawing-comparison": {
       "h": "4b29bef0e661",
       "t": "AutoCAD vergleicht den Modellbereich, CADCraft den aktuellen Tab. Prüfen Sie daher jedes Layout einzeln."
+    },
+    "orig:autocad:plans": {
+      "h": "a86823428aaa",
+      "t": "Laut Autodesk kostet AutoCAD 2,095 $ pro Jahr oder 260 $ pro Monat für einen US-Arbeitsplatz. Eine Testversion ist 15 Tage lang verfügbar. Stand: Dezember 2026."
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "Kostenlose AutoCAD-Alternativen ansehen"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "Bürogrundriss in AutoCAD für Mac mit Schreibtischreihen, ausgewählten grünen Stühlen und einer Palette wiederholter Formen"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "ed32492c5f41",
+      "t": "CADCraft war bei allen vier Aufgaben schneller als AutoCAD. Wir haben sie anhand einer umfangreichen Zeichnung mit 300,000 Linien und Formen gemessen. Den größten Unterschied merkt man beim Verschieben der gesamten Zeichnung: etwa zwei Sekunden in CADCraft und etwa elf in AutoCAD. Für das Herauszoomen und Erstellen einer PDF brauchte AutoCAD jeweils etwa eine Sekunde länger. Das Öffnen der Datei dauerte bei beiden etwa eine Sekunde."
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "t": "Medianzeiten für vier Aufgaben in einer Zeichnung mit 300,000 Objekten, je drei Durchläufe · 25. Dezember 2026"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "t": "Wir haben beide Apps am 25. Dezember 2026 auf demselben MacBook Pro (M5 Pro, 48 GB Arbeitsspeicher, macOS 27.2) gemessen: AutoCAD 2027 (26.0.119.246, Testversion) und CADCraft 0.21.0 in einer Testversion von Chrome mit leerem Profil. Die Zeichnung ist eine 28.8 MB große DXF-Datei mit 300,000 Linien, Kreisen, Bögen und geschlossenen Rahmen auf sechs Ebenen, erstellt mit unserem eigenen Skript. Jede App führte jede Aufgabe dreimal aus. Gewertet wurde die mittlere Zeit. Die Zeitmessung endet, sobald sich das Bild nicht mehr verändert oder die Datei fertig ist. Für jede Aufgabe erhält eine App eine Zehntelsekunde ohne Abzug. Eine Aufgabe wird nur gewertet, wenn mindestens eine App eine Sekunde oder länger brauchte. Eine separate Person prüfte die Bilder, ohne die Zeiten zu kennen, und bestätigte, wann unsere Zeitmessung endete. Beim Öffnen läuft die Zeit ab dem Klick auf Open im Dateifenster, bis die gesamte Zeichnung angezeigt wird. Beim Herauszoomen läuft sie ab einem Klick auf den Befehl zum Anzeigen der gesamten Zeichnung, bis sich das Bild nicht mehr verändert. Beim Verschieben addieren wir die Wartezeiten nach jeder Eingabe: alles auswählen, Move wählen, auf einen Startpunkt und dann auf den Zielpunkt klicken. Die PDF zeigt die verschobene Zeichnung. Die Zeitmessung dafür beginnt nach dem letzten Klick oder Return und endet, sobald die Datei vollständig geschrieben ist. Wir haben die verschobene Zeichnung auch als DXF gespeichert. Beide Apps brauchten deutlich weniger als eine Sekunde, daher wird das nicht gewertet."
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "t": "AutoCADs lange Wartezeit beim Verschieben entsteht, nachdem Sie den Startpunkt anklicken: etwa neun seiner elf Sekunden. Alles auszuwählen dauerte bei AutoCAD etwa eine halbe Sekunde und bei CADCraft eine Sekunde. Wir wissen nicht, warum die Auswahl des Startpunkts so lange dauert. Wir haben im Menü von AutoCAD „Verschieben“ gewählt, weil die Schaltfläche in der Symbolleiste bei unserer ersten Übung ein Hinweisfeld über der Zeichnung anzeigte. Das Öffnen des Menüs dauerte weniger als eine Tausendstelsekunde, und AutoCAD erhält dieselbe Note auch ohne diese Zeit. Beim Herauszoomen gleitet AutoCAD zur neuen Ansicht, was den Großteil seiner 1.2 Sekunden ausmacht. CADCraft springt mit einem Schritt dorthin. Wir haben diese Einstellung so belassen, wie wir sie vorgefunden haben. Selbst wenn wir für das Gleiten keine Zeit anrechnen würden, bekäme AutoCAD weiterhin ein D. CADCraft zeigte direkt nach dem Öffnen nicht die gesamte Zeichnung. Es war ein weiterer Klick nötig, um sie auf dem Bildschirm einzupassen, und dieser Klick wird mitgezählt. AutoCAD zeigte die gesamte Zeichnung sofort. CADCraft arbeitete zwischen den Schritten des Verschiebens in Runde 2 weiter, und zwar 1.9 Sekunden lang. Würden diese 1.9 Sekunden in Runde 2 mitgerechnet, blieben der Median und beide Noten unverändert. Ein anderes Programm entfernte Dateien auf diesem Mac bis 30 Sekunden vor Runde 2 von CADCraft. Die Auslastung durch andere Programme blieb innerhalb unseres Grenzwerts, daher zählt die Runde. Unsere eigenen Prüfungen liefen während eines Teils des Öffnens in beiden Apps, etwa 8% der Zeit bei AutoCAD und 5% bei CADCraft. Ohne diese Zeiten bleiben die Noten gleich. Keine Runde wurde ausgeschlossen und keine der beiden Apps stürzte in einer gewerteten Runde ab. Die Buchstaben vergleichen nur diese beiden Apps. In allen drei AutoCAD-Runden begann der Zoomtest mit einer vergrößerten Ansicht des Zeichnungsteils direkt oberhalb des geplanten Bereichs. Wir haben nicht gemessen, ob sich dadurch die Zeit verändert. Die Fensterliste wurde in jeder Runde nur zu Beginn des Tests aufgezeichnet, nicht durchgehend."
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "Eine Zeichnung mit 300,000 Objekten öffnen"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "Passt das Teil nach einer neuen Messung noch?"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "t": "**Prüfen Sie neben der Zahl auch den Umriss.** Bei unserem ersten Streckversuch in LibreCAD blieb das alte Maß stehen. Beim nächsten änderte sich 37 zu 47, doch die senkrechten Kanten waren nun schräg. Wählen Sie beim Strecken auch die Punkte aus, die das Maß festlegen."
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "Der rechte Abschnitt in LibreCAD hat einen senkrechten Absatz und das Maß 37"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "Im Abschnitt in LibreCAD steht jetzt 47. Die Schultern sind schräg, wo der Absatz vorher rechtwinklig war"
     }
   }
 }

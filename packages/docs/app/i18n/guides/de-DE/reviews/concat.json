@@ -197,8 +197,8 @@
       "t": "Ein fertiges Video lässt sich zwischen den beiden Apps übertragen. Wir haben aber keine Möglichkeit gefunden, eine bearbeitbare Zeitleiste zurück an CapCut zu senden."
     },
     "rev:concat:compat.table.caption": {
-      "h": "025c13918602",
-      "t": "Wir haben den Austausch von MP4-Dateien nicht bewertet und keine verschlüsselten oder komplexen CapCut-Projekte, echten Smartphone-Aufnahmen im Hochformat, 4K-Kameraaufnahmen oder HDR getestet. Concat erhält keine Kompatibilitätsbewertung für CapCut-Projekte, weil wir keine Sammlung aus 10 unabhängig veröffentlichten CapCut-Projekten gefunden haben, die wir für diesen Test verwenden dürfen."
+      "h": "3f63017aa8a9",
+      "t": "Unser 18-sekündiger Schnitt war das einzige von uns getestete Projekt, das aus CapCut stammte. Das Linux-Beispiel wurde mit einem Skript erstellt. Wir haben es nie in CapCut geöffnet. Wir konnten keine 10 veröffentlichten Projekte mit ihrem Originalmaterial finden und haben diesen Import deshalb nicht bewertet. Den Austausch über MP4 haben wir nicht bewertet. Verschlüsselte oder komplexe Projekte, vertikale Handyvideos, 4K-Kameraaufnahmen oder HDR haben wir nicht getestet."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -213,8 +213,8 @@
       "t": "Einseitiger Import"
     },
     "rev:concat:compat.table.row[0].c[1]": {
-      "h": "1a7df0e3d30a",
-      "t": "Auf einem Mac öffnete Concat ein CapCut-10.0.0-Projekt mit allen drei Clips in der richtigen Reihenfolge. Unter Linux blieb ein bearbeiteter Titel erhalten, nachdem wir ein separates CapCut-Projektformat erneut geöffnet hatten, das ein Skript erstellt hatte. Die fünf Szenen, zwei Audioclips und sechs Textblöcke wurden ebenfalls übernommen."
+      "h": "534c8f003c29",
+      "t": "Auf einem Mac öffnete Concat unser CapCut-Projekt aus Version 10.0.0 mit allen drei Clips in der richtigen Reihenfolge. Unter Linux blieb ein bearbeiteter Titel erhalten, als wir ein separates CapCut-Format-Projekt erneut öffneten, das mit einem Skript erstellt worden war. Auch die fünf Einstellungen, zwei Audioclips und sechs Textblöcke wurden übernommen."
     },
     "rev:concat:compat.table.row[1].c[0]": {
       "h": "01aa68a7f543",
@@ -233,12 +233,12 @@
       "t": "Auf einem Mac wurde ein 22-sekündiges Concat-Video in CapCut geöffnet. Nachdem wir es dort geschnitten und die Lautstärke geändert hatten, ließ es sich wieder in Concat öffnen. Im Video-Exportfenster von Concat gibt es keine Option für eine separate Untertiteldatei. Deshalb haben wir eine eigene Datei in CapCut verwendet."
     },
     "rev:concat:story:correct-captions.heading": {
-      "h": "ce9095107f25",
-      "t": "Kann ich automatische Untertitel korrigieren, ohne sie erneut zu erstellen?"
+      "h": "df5f3fdc3f4f",
+      "t": "Wie viel Arbeit ist es, automatische Untertitel zu korrigieren?"
     },
     "rev:concat:story:correct-captions.body": {
-      "h": "d4ae3efa6eb1",
-      "t": "Ja. **Mit Replace all können Sie einen wiederholten Fehler einmal korrigieren**. Außerdem können Sie den korrigierten Text samt Zeitangaben als separate SRT-Datei exportieren.\n\nWenn eine Zeile schwer zu lesen ist, vergrößern Sie sie oder fügen Sie im Textbereich einen durchscheinenden Hintergrund hinzu. Nehmen Sie die Änderung dort vor, denn wenn Sie den Stil im Bereich für die Untertitelerstellung ändern, bleiben bereits vorhandene Untertitel unverändert."
+      "h": "ca71c59fc6bb",
+      "t": "**Nicht viel, wenn Concat dasselbe Wort immer wieder falsch erkennt.** Mit „Alle ersetzen“ korrigieren Sie alle Vorkommen auf einmal. Sie können die korrigierten Untertitel als SRT-Datei für eine andere App speichern.\n\nSie können sie auch vergrößern oder einen dunklen Streifen dahinterlegen. Gestalten Sie sie im Textfenster, denn ein neuer Stil im Fenster zur Untertitelerstellung ändert bereits vorhandene Untertitel nicht."
     },
     "rev:concat:story:correct-captions.img[0].alt": {
       "h": "25ab5a0ec1f0",
@@ -253,12 +253,12 @@
       "t": "NASA"
     },
     "rev:concat:story:speed-curves.heading": {
-      "h": "6e5fe90420e1",
-      "t": "Was passiert, wenn ich einen Clip beschleunige?"
+      "h": "610c16d7c0be",
+      "t": "Was passiert mit Ihrem Schnitt, wenn Sie die Geschwindigkeit eines Clips ändern?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "09c07dd777fa",
-      "t": "**Die Untertitel bewegen sich mit dem Voice-over, der nächste Clip möglicherweise nicht.** Die Hero-Geschwindigkeitskurve von Concat beschleunigt Anfang und Ende und verlangsamt die Mitte. Als wir sie auf eine Erzählspur angewendet haben, wurden die Untertitel automatisch angepasst. Ob das Timing beim Anhören stimmt, haben wir allerdings nicht geprüft.\n\nDer nächste Clip rückt nicht automatisch nach. Durch die Montage-Kurve wurde einer unserer Clips kürzer, sodass danach eine leere Lücke blieb. Ziehen Sie den nächsten Clip nach links, wenn er direkt anschließen soll."
+      "h": "bd8ae05d0af2",
+      "t": "**Die Untertitel bleiben mit der Stimme synchron, aber Lücken müssen Sie möglicherweise selbst schließen.** Als wir eine Erzählung beschleunigten und verlangsamten, verschoben sich die Untertitel passend dazu. Wir haben die Synchronität nicht nach Gehör überprüft.\n\nDer nächste Clip rückt nicht nach, wenn ein Clip kürzer wird. Bei einem unserer Clips blieb danach eine Lücke. Sie müssten den nächsten Clip an die richtige Stelle ziehen."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",
@@ -273,12 +273,12 @@
       "t": "NASA"
     },
     "rev:concat:story:vertical-video.heading": {
-      "h": "4c28cb1845f3",
-      "t": "Kann ich denselben Schnitt für Hoch- und Querformat verwenden?"
+      "h": "64425a3e5b77",
+      "t": "Können Sie ein Video für TikTok und YouTube erstellen?"
     },
     "rev:concat:story:vertical-video.body": {
-      "h": "d6aa71b55f59",
-      "t": "Ja, aber **prüfen Sie den Bildausschnitt für jede Einstellung einzeln.** Im Querformat erscheinen bei Hochformat-Clips schwarze Balken an den Seiten, wenn Sie sie nicht vergrößern.\n\nMit Keyframes für Scale und Position können Sie heranzoomen und schwenken, um den Bildausschnitt anzupassen. Wir haben nur eine Hochformat-Version exportiert, die aus animierten Fotos bestand. Probieren Sie daher erst eine Aufnahme von Ihrem eigenen Smartphone aus, bevor Sie wechseln."
+      "h": "44c08eb9bd9f",
+      "t": "**Ja, aber rechnen Sie damit, jede Einstellung einzeln neu auszurichten.** In einem Querformatvideo haben vertikale Clips seitlich schwarze Balken, sofern Sie sie nicht vergrößern. Sie können innerhalb einer Einstellung zoomen und schwenken, damit das Motiv im Bild bleibt.\n\nWir haben nur eine vertikale Version exportiert, die aus animierten Fotos bestand. Testen Sie deshalb eine Aufnahme von Ihrem eigenen Handy, bevor Sie wechseln."
     },
     "rev:concat:story:vertical-video.img[0].alt": {
       "h": "f5648d129376",
@@ -293,12 +293,12 @@
       "t": "NASA"
     },
     "rev:concat:story:background-removal.heading": {
-      "h": "9a95bc4d87f4",
-      "t": "Kann ich einen Hintergrund ersetzen?"
+      "h": "3973a62dea2b",
+      "t": "Können Sie in Concat ein Bild über Ihr Video legen?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "274252533da2",
-      "t": "Testen Sie einige Einzelbilder, bevor Sie sich auf die Farbauswahl verlassen. Mit der Pipette von Concat konnten wir einen ungleichmäßigen blauen Himmel größtenteils entfernen, aber **um die Starttürme blieben Streifen zurück**. Einen echten Greenscreen und Concat’s automatische Freistellung von Personen haben wir nicht getestet.\n\nWenn Sie nur ein zweites Bild über dem ersten anzeigen möchten, ist eine Maske einfacher. Unser kreisförmiger Ausschnitt blieb an seiner Position, nachdem wir das Projekt erneut geöffnet hatten."
+      "h": "a1f0e1d3d173",
+      "t": "**Ja, für ein einfaches Bildelement im Bild.** Mit einer Maske können Sie ein Foto kreisförmig zuschneiden und über die Einstellung legen. Bei uns war es nach dem erneuten Öffnen des Projekts noch an Ort und Stelle. Mit einem zweiten Video, etwa einer Webcam-Aufnahme, haben wir es nicht ausprobiert.\n\n**Verlassen Sie sich nicht darauf, dass Concat einen ungleichmäßigen Hintergrund ersetzt.** Es entfernte den Großteil eines blauen Himmels, doch um die Starttürme blieben Streifen zurück. Einen echten Greenscreen oder die automatische Freistellung von Personen haben wir nicht getestet."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
@@ -457,8 +457,8 @@
       "t": "Laut CapCut kann ein kostenloser Web-Export in 4K ein Wasserzeichen enthalten. Bei einem Film, den wir auf einem Mac mit den Standardeinstellungen aus Concat exportiert haben, war am Anfang, in der Mitte und am Ende kein Wasserzeichen zu sehen. Einen 4K-Export haben wir dafür nicht geprüft."
     },
     "rev:concat:note:exchange": {
-      "h": "61f264cbaa77",
-      "t": "Auf einem Mac öffnete Concat ein CapCut-Projekt der Version 10.0.0 mit allen drei Clips in der richtigen Reihenfolge. Unter Linux blieb ein bearbeiteter Titel nach dem erneuten Öffnen in einem separaten CapCut-Format-Projekt erhalten, das mit einem Skript erstellt wurde. Wir haben keine Möglichkeit gefunden, eine bearbeitbare Zeitleiste zurück an CapCut zu senden."
+      "h": "a954c68903d0",
+      "t": "Auf einem Mac öffnete Concat unser CapCut-Projekt aus Version 10.0.0 mit allen drei Clips in der richtigen Reihenfolge. Unter Linux blieb ein bearbeiteter Titel erhalten, als wir ein separates CapCut-Format-Projekt erneut öffneten, das mit einem Skript erstellt worden war. Wir haben keine Möglichkeit gefunden, eine bearbeitbare Timeline zurück an CapCut zu senden."
     },
     "rev:concat:note:srt": {
       "h": "2442a43181a3",
@@ -475,6 +475,58 @@
     "rev:concat:note:keyframes": {
       "h": "f453991593b0",
       "t": "Beide unterstützen Positions- und Größen-Keyframes, um Einstellungen heranzuzoomen und darin zu schwenken (in Concat überprüft)."
+    },
+    "orig:capcut:plans": {
+      "h": "33fe6fce48f9",
+      "t": "CapCut hat einen kostenlosen Tarif. Am 22. Dezember 2026 wurde Pro bei einem Besuch für $17.99 pro Monat oder $149.99 pro Jahr angezeigt, bei einem anderen für $19.99 pro Monat oder $179.99 pro Jahr. Melden Sie sich an, um Ihren Preis zu prüfen."
+    },
+    "orig:capcut:guideLink": {
+      "h": "672d3b79a336",
+      "t": "Die besten kostenlosen CapCut-Alternativen 2027"
+    },
+    "orig:capcut:slides[0].alt": {
+      "h": "777d50d0b7cb",
+      "t": "Der Desktop-Editor von CapCut mit einem Skateboarder in der Vorschau, Clips links, Einstellungen rechts und der Timeline darunter"
+    },
+    "orig:capcut:slides[1].alt": {
+      "h": "041fc09cbb96",
+      "t": "CapCut mit einem Untertitel über einer sprechenden Frau und vergrößerter Untertitelliste rechts"
+    },
+    "orig:capcut:ch[0].fit": {
+      "h": "766c3c92273a",
+      "t": "zum Kürzen langer Aufnahmen ohne Qualitätsverlust"
+    },
+    "orig:capcut:ch[1].fit": {
+      "h": "6cc83702008b",
+      "t": "zum Bearbeiten im Desktop-Browser, wenn Sie gern eine Beta-Version nutzen"
+    },
+    "orig:capcut:ch[2].fit": {
+      "h": "fb2893e3e94f",
+      "t": "für einen vollwertigen Editor unter Linux"
+    },
+    "orig:capcut:ch[3].fit": {
+      "h": "8766844a389f",
+      "t": "wenn Sie die Überarbeitung eines Browser-Editors verfolgen möchten. Die frühere funktionierende Version ist archiviert"
+    },
+    "orig:capcut:ch[4].fit": {
+      "h": "e9fb167cfa5b",
+      "t": "für Windows, Linux oder Intel-Macs. Laut Projektbeschreibung muss die Version für Apple-Chips noch verbessert werden"
+    },
+    "orig:capcut:st:concat-correct-captions.heading": {
+      "h": "b065e0584a4c",
+      "t": "Bleiben Untertitelkorrekturen nach dem erneuten Öffnen erhalten?"
+    },
+    "orig:capcut:st:concat-correct-captions.body": {
+      "h": "033ea6b9b12f",
+      "t": "Concat verstand zwei Wörter falsch, und „Alle ersetzen“ korrigierte beide. Wir vergrößerten eine Zeile und legten einen durchscheinenden Hintergrund dahinter. **Beide Änderungen waren nach dem erneuten Öffnen des Projekts noch vorhanden.** Ein separater SRT-Export enthält die korrigierten Wörter und Zeitangaben."
+    },
+    "orig:capcut:st:concat-correct-captions.img[0].alt": {
+      "h": "01b75c0dab6b",
+      "t": "Das korrigierte Wort „universe“ in größerer Schrift auf einem dunklen, durchscheinenden Streifen über der Rakete"
+    },
+    "orig:capcut:st:concat-correct-captions.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
     },
     "gr:reviews/concat:CapCut:Compatibility.s": {
       "h": "a1031b091935",
@@ -493,8 +545,8 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "c8e59c57accc",
-      "t": "Wir haben eine MP4-Datei aus Concat in CapCut mit separat bereitgestellten Untertiteln ausprobiert. Das reicht nicht für eine Bewertung."
+      "h": "29e951f6f47c",
+      "t": "Wir haben ein Projekt getestet, das wir selbst in CapCut erstellt haben. Für eine Bewertung brauchen wir 10 von anderen veröffentlichte Projekte mit ihrem Originalmaterial."
     },
     "gr:reviews/concat:Concat:Compatibility.st": {
       "h": "f83d298e6751",
@@ -507,6 +559,10 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "gr:reviews/concat:Concat:User feedback.s": {
+      "h": "efd76d68fb17",
+      "t": "Wir haben außerdem zwei aktuelle Berichte aus erster Hand gefunden. Das reicht nicht für eine Bewertung."
     },
     "gr:reviews/concat:Concat:User feedback.st": {
       "h": "a1854e1350e4",

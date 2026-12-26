@@ -109,10 +109,18 @@
       "t": "NASA"
     },
     "rev:pdfcraft:slides[5].alt": {
-      "h": "a813b78ade76",
-      "t": "PdfCraft für Mac mit einem Absatz über einem Foto des Ätna ausgewählt."
+      "h": "23884d1c08c4",
+      "t": "Einen Teil einer PDF-Seite in PdfCraft schwärzen."
     },
-    "rev:pdfcraft:slides[5].credit.text": {
+    "rev:pdfcraft:slides[5].clip.alt": {
+      "h": "23884d1c08c4",
+      "t": "Einen Teil einer PDF-Seite in PdfCraft schwärzen."
+    },
+    "rev:pdfcraft:slides[6].alt": {
+      "h": "a813b78ade76",
+      "t": "PdfCraft für Mac mit markiertem Absatz über einem Foto des Ätna."
+    },
+    "rev:pdfcraft:slides[6].credit.text": {
       "h": "06552eff6885",
       "t": "NASA"
     },
@@ -147,6 +155,10 @@
     "rev:pdfcraft:activity": {
       "h": "5a9683698c35",
       "t": "PdfCraft wurde erstmals im Oktober 2026 veröffentlicht. Die Entwickler bezeichnen den Desktop-Editor weiterhin als Alpha-Version."
+    },
+    "rev:pdfcraft:perf": {
+      "h": "6ffe368e0588",
+      "t": "In einer 600-seitigen PDF brauchte PdfCraft 1.7 Sekunden, um 56 Seiten als neue Datei zu speichern. Acrobat brauchte dafür 4.8 Sekunden. Eine 31-seitige PDF am Ende anzufügen dauerte bei PdfCraft 2.6 Sekunden, bei Acrobat 7.0. PdfCraft war bei beiden Aufgaben schneller, unabhängig davon, wie wir gezählt haben. Seiten zu drehen, zu löschen und zu verschieben dauerte bei beiden etwa sieben Sekunden. Der Unterschied war zu gering, um eine schnellere App zu benennen. Bei beiden Leistungsnoten war das Ergebnis knapp."
     },
     "rev:pdfcraft:method[0][0]": {
       "h": "587805e33202",
@@ -225,8 +237,8 @@
       "t": "Kann PdfCraft Seiten zusammenfügen, aufteilen und neu anordnen?"
     },
     "rev:pdfcraft:story:pages.body": {
-      "h": "99d66c3854e1",
-      "t": "**Ja, aber sehen Sie sich die Seiten danach genau an.** In der Mac-App wird jede Seite als Miniaturansicht angezeigt. So können Sie erkennen, wenn eine Seite in der falschen Reihenfolge steht. Der Rezensent von XDA bezeichnet „Organize pages“ als „wahrscheinlich eines der Werkzeuge, auf die ich am häufigsten zurückgreife“. In der Web-Version behielten alle 23 PDFs beide Seitenänderungen bei, aber nur zehn sahen eindeutig richtig aus. Sechs wiesen Unterschiede auf, und bei den übrigen sieben konnten wir es nicht feststellen.\n\n**Prüfen Sie auch den Text, wenn andere darin suchen oder ihn kopieren sollen.** Wir haben ein Buch mit dem Befehlszeilen-Tool in zehn Dateien aufgeteilt. Die Seiten sahen gleich aus, aber ein Teil des zugrunde liegenden Textes hatte sich geändert, etwa durch einen fehlenden Titel oder einen anderen Bindestrich."
+      "h": "aa18e390aded",
+      "t": "**Seiten lassen sich leicht neu anordnen. Prüfen Sie aber, wie die fertige PDF aussieht.** In der Mac-App wird jede Seite als Miniaturansicht angezeigt. So erkennen Sie, wenn eine Seite an der falschen Stelle steht. Der Tester von XDA nennt „Seiten organisieren“ „wahrscheinlich eines der Werkzeuge, auf die ich mich am meisten verlasse“. Alle 23 PDFs behielten in der Webversion beide Seitenänderungen bei, aber nur zehn sahen eindeutig richtig aus. Bei sechs gab es Unterschiede, und bei den übrigen sieben konnten wir es nicht feststellen.\n\n**Prüfen Sie auch den Text, wenn andere darin suchen oder ihn kopieren sollen.** Mit dem Kommandozeilenwerkzeug teilten wir ein Buch in zehn Dateien auf. Die Seiten sahen gleich aus, aber Teile des zugrunde liegenden Texts hatten sich geändert, etwa ein fehlender Titel oder ein anderer Bindestrich."
     },
     "rev:pdfcraft:story:pages.img[0].alt": {
       "h": "7b65abc66796",
@@ -452,21 +464,93 @@
       "h": "6ad735c0b522",
       "t": "Wir haben das Befehlszeilentool von PdfCraft auf einem Mac für getippte und zertifikatsbasierte Unterschriften verwendet. In der Dokumentation sind auch gezeichnete Unterschriften aufgeführt."
     },
-    "gr:reviews/pdfcraft:Adobe Acrobat:Performance.s": {
-      "h": "f6c5fbba77c5",
-      "t": "Wir haben Adobe Acrobat und PdfCraft nicht nach Geschwindigkeit bewertet. Wir haben drei Aufgaben in fünf Durchläufen gemessen, aber das Ergebnis änderte sich je nachdem, wie wir zwei Dinge zählten: Arbeit, die die Apps zwischen unseren Schritten erledigten, und kleine späte Änderungen auf dem Bildschirm."
+    "orig:acrobat:plans": {
+      "h": "d5afbebd330b",
+      "t": "Acrobat Pro kostet bei einem Jahresabo mit monatlicher Abrechnung $19.99 pro Monat."
     },
-    "gr:reviews/pdfcraft:Adobe Acrobat:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
+    "orig:acrobat:guideLink": {
+      "h": "5a8d91f27bf7",
+      "t": "Alternativen zu Acrobat vergleichen"
     },
-    "gr:reviews/pdfcraft:PdfCraft:Performance.s": {
-      "h": "f6c5fbba77c5",
-      "t": "Wir haben Adobe Acrobat und PdfCraft nicht nach Geschwindigkeit bewertet. Wir haben drei Aufgaben in fünf Durchläufen gemessen, aber das Ergebnis änderte sich je nachdem, wie wir zwei Dinge zählten: Arbeit, die die Apps zwischen unseren Schritten erledigten, und kleine späte Änderungen auf dem Bildschirm."
+    "orig:acrobat:win.alt": {
+      "h": "5729ff6059c8",
+      "t": "Zwei Seiten aus „Earth at Night“ der NASA sind in Acrobat Pro für Mac geöffnet, rechts die Lesezeichen."
     },
-    "gr:reviews/pdfcraft:PdfCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
+    "orig:acrobat:slides[0].alt": {
+      "h": "d30a60ef3d49",
+      "t": "Zwei Seiten über das nächtliche Neapel aus „Earth at Night“ der NASA in Acrobat Pro für Mac, rechts die Lesezeichen."
+    },
+    "orig:acrobat:slides[1].alt": {
+      "h": "02f43366b834",
+      "t": "Das Cover von „Earth at Night“ in Acrobat Pro für Mac."
+    },
+    "orig:acrobat:slides[2].alt": {
+      "h": "9b193550c53f",
+      "t": "Acrobat Pro im Bearbeitungsmodus mit Rahmen um den Text und Beschriftungen auf einer Seite über den Ätna."
+    },
+    "orig:acrobat:slides[3].alt": {
+      "h": "480e82375573",
+      "t": "Seitenminiaturen in der Ansicht „Seiten organisieren“ von Acrobat Pro mit „Earth at Night“."
+    },
+    "orig:acrobat:ch[0].fit": {
+      "h": "a3f3e2cfbf5c",
+      "t": "zum Signieren, Kommentieren und Zusammenführen von PDFs auf einem Mac, den Sie bereits besitzen"
+    },
+    "orig:acrobat:ch[1].fit": {
+      "h": "f35bb9e91396",
+      "t": "um PDF-Werkzeuge auf Ihrem eigenen Server auszuführen"
+    },
+    "orig:acrobat:perf.summary": {
+      "h": "6ffe368e0588",
+      "t": "In einer 600-seitigen PDF brauchte PdfCraft 1.7 Sekunden, um 56 Seiten als neue Datei zu speichern. Acrobat brauchte dafür 4.8 Sekunden. Eine 31-seitige PDF am Ende anzufügen dauerte bei PdfCraft 2.6 Sekunden, bei Acrobat 7.0. PdfCraft war bei beiden Aufgaben schneller, unabhängig davon, wie wir gezählt haben. Seiten zu drehen, zu löschen und zu verschieben dauerte bei beiden etwa sieben Sekunden. Der Unterschied war zu gering, um eine schnellere App zu benennen. Bei beiden Leistungsnoten war das Ergebnis knapp."
+    },
+    "orig:acrobat:perf.scope": {
+      "h": "a67d4a36111a",
+      "t": "Medianzeiten für drei Aufgaben in einer 600-seitigen PDF, jeweils drei Durchläufe · 26. Dezember 2026"
+    },
+    "orig:acrobat:perf.method": {
+      "h": "2c97cb273cba",
+      "t": "Am 26. Dezember 2026 haben wir drei Aufgaben in einer 600-seitigen PDF gemessen: 56 Seiten als neue Datei speichern, eine 31-seitige PDF am Ende anfügen sowie Seiten drehen, löschen und verschieben. Beide Apps liefen auf demselben Mac mini mit 10 Kernen, 16 GB Arbeitsspeicher und macOS 26.6.2. Adobe Acrobat 26.003.22210 lief als Mac-App, die generativen KI-Funktionen waren ausgeschaltet. PdfCraft 0.23.2 lief abgemeldet in Google Chrome 159 von einer Kopie, die auf diesem Mac gespeichert war. Jede App führte jede Aufgabe dreimal aus. Die Apps wechselten sich dabei mit dem ersten Durchlauf ab, und wir werteten jeweils die mittlere Zeit. Jede App erhält pro Aufgabe eine Toleranz von einer Zehntelsekunde, ohne Abzug. Eine Aufgabe zählt nur, wenn mindestens eine App dafür eine Sekunde oder länger brauchte. Die Zeitmessung beginnt mit unserem Klick und endet, wenn das Ergebnis auf dem Bildschirm erscheint und sich nicht mehr verändert. Kleine Änderungen am Ende zählen bei beiden Apps. Ein Speichervorgang endet, wenn die gespeicherte Datei vollständig ist und sich nicht mehr verändert. Weitere Arbeiten, die die App danach noch auf dem Bildschirm ausführte, haben wir nicht gezählt. Unsere eigenen Tastatureingaben und Mausbewegungen zählen nicht mit. Acrobat fragt, wo neue Seiten eingefügt werden sollen. Nach jedem Start stellten wir das auf „Last“, bevor die Zeitmessung begann. PdfCraft fragt nicht nach. Neue Seiten werden hinter den ausgewählten Seiten eingefügt. Deshalb wählten wir zuerst „All pages“ aus; die Reaktion auf diese beiden Klicks zählt mit. Um 20 Seiten zu verschieben, musste man in PdfCraft zweimal klicken, um kleinere Seitenminiaturen anzuzeigen, und einmal die Tabulatortaste drücken. Die Reaktion darauf zählt mit. Eine separate KI-Lesehilfe prüfte die aufgezeichneten Bilder, ohne die Zeiten zu kennen. Wir haben das Öffnen einer Datei, Scrollen, Suchen, Textbearbeitung, Formulare und Unterschriften nicht gemessen. Die PDFs sind „Earth at Night“ und „Expanding Our View“ der NASA. Die NASA unterstützt diesen Test nicht."
+    },
+    "orig:acrobat:perf.limits": {
+      "h": "a469640d1e6d",
+      "t": "Dies ist unser zweiter Test dieser beiden Apps. Beim ersten Test gab es keine Note, weil das Ergebnis davon abhing, wie wir zwei Dinge zählten: die Arbeit, die Apps zwischen den Schritten ausführten, und kleine spätere Änderungen auf dem Bildschirm. Danach änderten wir unsere Zählregel. Die Zeiten aus dem ersten Test kannten wir bereits, als wir das taten. Vor dem zweiten Test hielten wir die neue Regel schriftlich fest und führten beide Apps noch einmal von Anfang an aus. Keine Zeit aus dem ersten Test wurde verwendet. Beide Apps erledigten zwischen unseren Schritten auch eigene Arbeiten, während wir nicht auf sie warteten. Diese Zeit rechneten wir nicht zu den Messzeiten hinzu: etwa 3.3 Sekunden in Acrobat beim Speichern von Seiten und bis zu 1.7 Sekunden beim Organisieren, sowie etwa 3.3 Sekunden in PdfCraft beim Organisieren. Rechnet man diese Zeit hinzu, bekäme Acrobat eine D-Note und PdfCraft behielte seine A-Note. Unsere Stoppuhr beobachtet den Bildschirm, indem sie Bilder vergleicht. Vor den gewerteten Durchläufen wollten wir, dass jeder Bildvergleich in PdfCraft höchstens 11 Tausendstelsekunden dauerte. Zwei waren langsamer: 11.4 und 13. Bei einer frühen Übung mit Acrobat dauerte einer 24.6. Vor dem ersten gewerteten Durchlauf änderten wir diese Regel, ohne Zeiten gesehen zu haben: Statt abzubrechen, berechnen wir, wie viel die langsamen Vergleiche zu jedem Schritt beitragen könnten, und ermitteln die Noten noch einmal ohne diesen Anteil. Sie könnten pro Schritt höchstens 0.06 Sekunden in Acrobat und 0.08 in PdfCraft ausmachen. Zieht man sie ab, erhält Acrobat eine C- oder D-Note, und PdfCraft behält seine A-Note. Beim Drehen, Löschen und Verschieben von Seiten könnte PdfCraft dann etwas schneller oder etwas langsamer als Acrobat sein. Bei dieser Aufgabe lässt sich daher keine schnellere App benennen. Das Dateifenster von Acrobat öffnete sich in dem Ordner, in dem unser Test seine eigenen Dateien speichert. Die Liste wuchs deshalb von 9 Einträgen in Durchlauf 1 auf 15 und dann 21. Ab Durchlauf 2 passte die Liste nicht mehr vollständig ins Fenster. Die Liste von PdfCraft umfasste immer 5 Einträge. Eine längere Liste kann Acrobat nur Zeit kosten. Das bemerkten wir nach Durchlauf 1 und beschlossen, auch ohne Kenntnis der Zeiten, die Berechnung ohne diesen Schritt zu wiederholen. Beide Noten blieben gleich. Einige Bilder wurden in einem angemeldeten Konto aufgenommen. Deshalb deckten wir private Details mit grauen Kästen ab, bevor die Lesehilfe sie sah. Bei 9 von Acrobats 105 Schritten und 3 von PdfCrafts 96 Schritten verdeckte ein Kasten das Ergebnis. In diesen Fällen verglich ein Skript die nicht verdeckten Bildbereiche und bestätigte, wann unsere Stoppuhr angehalten hatte. Von Acrobats neun Fällen wussten wir vor der Auswertung. Die drei Fälle bei PdfCraft entdeckten wir erst dabei und legten fest, wie wir sie behandeln, solange die Zeiten noch verborgen waren. Bei 14 weiteren Schritten verdeckte ein Kasten einen Teil einer Änderung. Hier bestimmte das Skript, wann sich das Bild nicht mehr änderte. Sechs Schritte, die die erste Lesehilfe nicht beurteilen konnte, gingen einmal an eine zweite Lesehilfe, der wir den Grund nicht nannten. Außerdem berechneten wir die Noten mit dem ersten Bild, das für die Lesehilfe bereits fertig aussah, auch wenn sich danach noch etwas Kleines änderte. Bei den 12 verdeckten Schritten probierten wir sowohl den Stoppzeitpunkt unserer Stoppuhr als auch das allererste Bild aus. In allen acht Berechnungen erhält PdfCraft eine B-Note und Acrobat eine B- oder C-Note. Mit 0.1 Sekunden Toleranz pro Klick oder Tastendruck, wie wir es zuerst geplant hatten, bleiben beide Noten gleich. Sie bleiben auch gleich, wenn wir einen der drei Durchläufe weglassen. Während der Zeitmessung war kein anderes Fenster über einer der Apps zu sehen. macOS suchte während der Durchläufe nicht nach Updates, und kein Durchlauf wurde verworfen. Die Noten vergleichen nur diese beiden Apps. ONLYOFFICE haben wir nicht gemessen."
+    },
+    "orig:acrobat:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, mit allen Durchläufen"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.heading": {
+      "h": "9a4f4124dd5d",
+      "t": "Was bleibt nach dem Schwärzen einer Seite übrig?"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.body": {
+      "h": "7d22d5cd4036",
+      "t": "**Prüfen Sie, was nach dem Schwärzen eines Namens übrig bleibt.** Als wir „Ätna“ in der Mac-App von PdfCraft entfernten, verschwand das ganze Foto hinter der Beschriftung. Acrobat Pro behielt das Foto bei, entfernte aber an anderer Stelle im Buch einige Wörter aus der Umgebung.\n\n**Das Wort blieb in verborgenen Bildbeschreibungen erhalten**, in einer Kopie aus PdfCrafts Kommandozeilenwerkzeug, auch nach der Bereinigung. Bei ausgeschalteter Bereinigung ließ Acrobat Pro das Wort ebenfalls stehen. Mit der standardmäßig eingeschalteten Bereinigung entfernte Acrobat das Wort überall, wo wir nachgesehen haben. Allerdings verloren 155 der 200 Buchseiten ihren auswählbaren Text."
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[0].alt": {
+      "h": "9fca459605cb",
+      "t": "Eine Seite über den Ätna mit einem Nachtfoto von Lava und Lichtern der Stadt"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[1].alt": {
+      "h": "8f743e45c4ca",
+      "t": "Dieselbe Seite nach dem Schwärzen in PdfCraft für Mac. Der Name ist geschwärzt, und das Foto fehlt."
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[2].alt": {
+      "h": "81c79600ee31",
+      "t": "Dieselbe Seite nach dem Schwärzen in Acrobat Pro. Der Name ist geschwärzt, und das Foto ist noch da."
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[2]": {
+      "h": "f624ec9eb981",
+      "t": "PdfCrafts offenes Issue zu Bildern"
     }
   }
 }

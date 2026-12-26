@@ -96,6 +96,42 @@
       "h": "656820ae877a",
       "t": "Wir haben QCAD Community 27.1.0.0 unter Linux aus dem Quellcode erstellt und kleine Anpassungen für unsere Qt-Konfiguration vorgenommen. Mit einem Skript haben wir eigene Ausgangszeichnungen vorbereitet und die Änderungen anschließend im QCAD-Fenster vorgenommen. Im Bild unseres Grundrisses haben wir die Verglasung cyan eingefärbt, damit sie sich von den Wänden abhebt. Wir haben Ebenen, Blöcke, Fangfunktionen, Schraffuren, kreisförmige Kopien, den Papierbereich und den Dateiaustausch ausprobiert. In einem A3-PDF mit 1:50 maß eine Strecke von 13.6 m 272.1 mm statt der erwarteten 272 mm. Wir haben es nicht auf Papier ausgedruckt. Weitere Angaben zu Funktionen stammen aus der QCAD-Funktionsliste und dem öffentlichen Quellcode sowie aus der Dokumentation von Autodesk.\n\nIn unserem ersten Satz mit 20 Zeichnungen haben wir in 18 DXF-Dateien eine Farbe oder Ebene geändert und die R15-Kopien erneut in QCAD geöffnet. Alle behielten die Änderung bei. Wir haben die Ansichten verglichen und die Zeichnungsdaten mit einem Skript geprüft. Eine Datei verlor die Verknüpfungen zu Blockattributen. Beide DWG-Dateien schlugen jeweils zweimal fehl.\n\nFür die Kompatibilität musste eine Zeichnung in QCAD und anschließend in AutoCAD mit ausschließlich unserer Änderung richtig aussehen. Nicht verwendete Einträge, die eine App hinzufügt oder entfernt, etwa eine leere Ebene oder ein zusätzliches Linientyp-Muster, gelten als Änderung. QCAD Community öffnete 18 unserer 20 öffentlichen Zeichnungen, konnte aber die beiden DWG-Dateien nicht öffnen. Keine der 20 bestand den Test. AutoCAD konnte eine von QCAD gespeicherte Kopie nicht öffnen. Bei 12 Zeichnungen sah die Zeichnung selbst in beiden Apps richtig aus. QCAD fügte 14 Kopien einen leeren Blattreiter hinzu, darunter diese 12, und 17 der 18 gespeicherten Kopien nicht verwendete Linientypen. AutoCAD ist die Referenz für das eigene Format, daher haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl.\n\nDie Bewertung der Funktionen vergleicht QCAD Community mit den professionellen Werkzeugen von AutoCAD und gewichtet jede Zeile gleich. Fünf Zeilen erhalten einen halben Punkt, weil QCAD diese Funktionen in Professional anbietet: DWG-Dateien, Kopien entlang eines Pfads, Bemaßungsstile, Blattansichtsfenster und verknüpfte Zeichnungen. Sie sind in Community nicht enthalten. Die Bewertung zeigt nicht, wie gut QCAD Community mit einer einfachen 2D-Zeichnung zurechtkommt. Die beiden zu QCAD zitierten Personen gaben nicht an, welche Edition sie verwendeten. Zuletzt aktualisiert im Dezember 2026."
     },
+    "rev:qcad:perf": {
+      "h": "fd64d92ba47d",
+      "t": "Unter Linux öffnete CADCraft die Zeichnung in 3.4 Sekunden und passte sie viermal in 1.6 Sekunden an den Bildschirm an. LibreCAD verschob alles am schnellsten in 4.4 Sekunden, gegenüber 7 Sekunden bei CADCraft und fast 2 Minuten bei QCAD Community."
+    },
+    "rev:qcad:perfText.summary": {
+      "h": "fd64d92ba47d",
+      "t": "Unter Linux öffnete CADCraft die Zeichnung in 3.4 Sekunden und passte sie viermal in 1.6 Sekunden an den Bildschirm an. LibreCAD verschob alles am schnellsten in 4.4 Sekunden, gegenüber 7 Sekunden bei CADCraft und fast 2 Minuten bei QCAD Community."
+    },
+    "rev:qcad:perfText.scope": {
+      "h": "5fb123218d91",
+      "t": "Medianzeiten für drei Aufgaben in einer Zeichnung mit 300,000 Objekten, jeweils drei Durchläufe · 26. Dezember 2026"
+    },
+    "rev:qcad:perfText.method": {
+      "h": "b8d3eaaeda2e",
+      "t": "Am 26. Dezember 2026 haben wir jede Aufgabe dreimal auf demselben Ubuntu-24.04-Cloud-Computer mit 16 virtuellen CPUs und einer NVIDIA L4 ausgeführt. LibreCAD 2.2.1.7 und QCAD Community 3.33.1 haben wir aus dem öffentlich zugänglichen Code der Entwickler erstellt. Beide verwendeten Qt 5.15.13. Wir nutzten dieselbe 28.8 MB große DXF-Datei mit 300,000 Objekten auf sechs Ebenen. Beim Öffnen stoppten wir die Zeit, sobald die gesamte Zeichnung sichtbar war, einschließlich des zusätzlichen Befehls „Zoom Auto“ in LibreCAD. Für das Anpassen an den Bildschirm addierten wir die Wartezeiten von vier Ansichten aus Nahaufnahmen. Für das Verschieben addierten wir die Wartezeiten für Alles auswählen, Verschieben auswählen, Start- und Endpunkt eingeben und bestätigen, einschließlich des Öffnens des Menüs in LibreCAD. Wir verschoben alles um 420 Einheiten nach rechts und 297 nach oben. Nach jedem Befehl stoppten wir die Zeit, sobald sich die letzte sichtbare Änderung abgeschlossen hatte. CADCraft 0.21.0 führten wir auf demselben Linux-Computer in Chrome for Testing 159.0.8154.112 aus. QCAD und CADCraft zeigten beim Öffnen die gesamte Zeichnung."
+    },
+    "rev:qcad:perfText.limits": {
+      "h": "26700de2da76",
+      "t": "Alle drei Durchläufe wurden berücksichtigt. Gemessen wurde eine große Zeichnung."
+    },
+    "rev:qcad:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen und alle Durchläufe"
+    },
+    "rev:qcad:perfText.short[cf892898046e]": {
+      "h": "2ae0db4c2931",
+      "t": "Zeichnung öffnen"
+    },
+    "rev:qcad:perfText.short[213e31f31244]": {
+      "h": "1bd1afb26bd3",
+      "t": "Viermal an den Bildschirm anpassen"
+    },
+    "rev:qcad:perfText.short[05c15222c29f]": {
+      "h": "1ce303a3b27f",
+      "t": "Alles verschieben"
+    },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
       "t": "Kann ich eine bearbeitete Zeichnung an AutoCAD zurücksenden?"
@@ -416,13 +452,57 @@
       "h": "9fc8aa0d9bfe",
       "t": "QCAD Community kann Zeichnungen über die Befehlszeile zusammenführen, bietet aber kein Werkzeug, das die Unterschiede hervorhebt."
     },
-    "gr:reviews/qcad:QCAD Community:Performance.s": {
-      "h": "e74de45ee6ea",
-      "t": "Wir haben QCAD aus dem AutoCAD-Geschwindigkeitstest herausgelassen, weil der Download mit einer Testversion der kostenpflichtigen Professional-Version startet."
+    "orig:autocad:plans": {
+      "h": "a86823428aaa",
+      "t": "Autodesk gibt für AutoCAD einen Preis von $2,095 pro Jahr oder $260 pro Monat für einen US-Arbeitsplatz an, mit einer 15-tägigen Testversion. Stand: Dezember 2026."
     },
-    "gr:reviews/qcad:QCAD Community:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "Kostenlose AutoCAD-Alternativen ansehen"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "Ein Bürogrundriss in AutoCAD für Mac mit Schreibtischreihen, ausgewählten grünen Stühlen und einer Palette mit wiederholten Formen"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "ed32492c5f41",
+      "t": "CADCraft war bei allen vier Aufgaben, die wir mit einer umfangreichen Zeichnung aus 300,000 Linien und Formen gemessen haben, schneller als AutoCAD. Am deutlichsten fällt das Verschieben der gesamten Zeichnung auf: etwa zwei Sekunden in CADCraft, etwa elf in AutoCAD. Herauszoomen und ein PDF erstellen dauerten in AutoCAD jeweils etwa eine Sekunde länger. Das Öffnen der Datei dauerte bei beiden etwa eine Sekunde."
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "t": "Medianzeiten für vier Aufgaben in einer Zeichnung mit 300,000 Objekten, jeweils drei Durchläufe · 25. Dezember 2026"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "t": "Am 25. Dezember 2026 haben wir beide Apps auf demselben MacBook Pro (M5 Pro, 48 GB Arbeitsspeicher, macOS 27.2) gemessen: AutoCAD 2027 (26.0.119.246, Testversion) und CADCraft 0.21.0 in einer Testversion von Chrome mit leerem Profil. Die Zeichnung ist eine 28.8 MB große DXF-Datei mit 300,000 Linien, Kreisen, Bögen und geschlossenen Rahmen auf sechs Ebenen, erstellt mit unserem eigenen Skript. Jede App führte jede Aufgabe dreimal aus; gewertet wurde die mittlere Zeit. Die Zeitmessung endet, wenn sich das Bild nicht mehr verändert oder die Datei vollständig erstellt ist. Pro Aufgabe erhält jede App eine Toleranz von einem Zehntel einer Sekunde ohne Abzug. Eine Aufgabe wird nur gewertet, wenn mindestens eine App eine Sekunde oder länger brauchte. Eine separate Person prüfte die Bilder, ohne die Zeiten zu sehen, und bestätigte, wann unsere Zeitmessung endete. Beim Öffnen messen wir vom Klick auf „Open“ im Dateifenster bis zum vollständigen Erscheinen der Zeichnung. Beim Herauszoomen messen wir vom einmaligen Klick auf den Befehl zum Anzeigen der gesamten Zeichnung bis zum Ende der Bildänderung. Beim Verschieben addieren wir die Wartezeiten nach jeder Eingabe: Alles auswählen, „Move“ auswählen, auf einen Startpunkt und dann auf den Zielpunkt klicken. Das PDF zeigt die verschobene Zeichnung. Die Zeit dafür messen wir vom letzten Klick oder Drücken der Eingabetaste bis zum vollständigen Schreiben der Datei. Außerdem speicherten wir die verschobene Zeichnung als DXF. Beide Apps brauchten dafür deutlich weniger als eine Sekunde, deshalb wird dieser Vorgang nicht gewertet."
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "t": "Die lange Wartezeit beim Verschieben in AutoCAD beginnt nach dem Klick auf den Startpunkt: etwa neun der insgesamt elf Sekunden. Alles auszuwählen dauerte in AutoCAD etwa eine halbe Sekunde und in CADCraft eine Sekunde. Wir wissen nicht, warum die Auswahl des Startpunkts so lange dauert. In AutoCAD wählten wir „Move“ im Menü aus, weil die Schaltfläche in der Symbolleiste bei unserem ersten Probelauf ein Hinweisfenster über der Zeichnung einblendete. Das Öffnen des Menüs dauerte weniger als eine Tausendstelsekunde. Ohne diese Zeit wäre die Bewertung von AutoCAD gleich. Beim Herauszoomen gleitet AutoCAD zur neuen Ansicht. Das macht den größten Teil der 1.2 Sekunden aus. CADCraft springt in einem Schritt dorthin. Wir ließen diese Einstellung unverändert. Selbst wenn die Gleitbewegung nicht mitgezählt würde, bekäme AutoCAD weiterhin eine D. CADCraft zeigte die gesamte Zeichnung nicht direkt nach dem Öffnen. Die Zeichnung musste mit einem zusätzlichen Klick an den Bildschirm angepasst werden, und dieser Klick wurde mitgezählt. AutoCAD zeigte die gesamte Zeichnung sofort. Zwischen den Schritten des Verschiebens arbeitete CADCraft in Durchlauf 2 noch 1.9 Sekunden weiter. Würden wir diese 1.9 Sekunden in Durchlauf 2 einrechnen, blieben Medianzeit und beide Bewertungen unverändert. Ein anderes Programm entfernte auf diesem Mac Dateien bis 30 Sekunden vor Durchlauf 2 von CADCraft. Die Auslastung durch andere Programme blieb innerhalb unseres Grenzwerts, deshalb zählt der Durchlauf. Unsere eigenen Prüfungen liefen während eines Teils des Öffnens in beiden Apps, etwa 8% der Zeit in AutoCAD und 5% in CADCraft. Ohne diese Zeit wären die Bewertungen gleich. Kein Durchlauf wurde ausgeschlossen und keine der Apps stürzte während eines gewerteten Durchlaufs ab. Die Buchstaben vergleichen nur diese beiden Apps. In allen drei Durchläufen von AutoCAD startete der Zoom-Test mit einer Nahansicht des Zeichnungsteils direkt über dem geplanten Bereich. Wir haben nicht gemessen, ob sich dadurch die Zeit verändert. Die Fensterliste wurde in jedem Durchlauf nur zu Beginn des Tests erfasst, nicht fortlaufend."
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen und alle Durchläufe"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "Eine Zeichnung mit 300,000 Objekten öffnen"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "Passt das Teil nach einer neuen Messung noch?"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "t": "**Prüfen Sie neben der Zahl auch die Kontur.** Bei unserem ersten Streckversuch in LibreCAD blieb das alte Maß erhalten. Beim nächsten änderte sich 37 zu 47, doch die senkrechten Kanten waren jetzt schräg. Wählen Sie beim Strecken auch die Punkte aus, die das Maß festlegen."
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "Der rechte Abschnitt in LibreCAD hat einen senkrechten Absatz und ein Maß von 37"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "Der Abschnitt in LibreCAD zeigt jetzt 47; die Schultern sind schräg, wo der Absatz zuvor rechtwinklig war"
     }
   }
 }
