@@ -328,9 +328,8 @@ it("says a file count without a letter is not part of the Overall", () => {
   // oracle-change: AFFiNE opened ten published pages. AppFlowy still has a count for pages we wrote.
   expect(line("AFFiNE")).toContain("10 of 10 files");
   expect(line("AFFiNE")).not.toContain(outsideOverall);
-  expect(line("AppFlowy")).toContain(
-    "A letter needs files made by other people. " + outsideOverall,
-  );
+  expect(line("AppFlowy")).toContain("0 of 12 pages");
+  expect(line("AppFlowy")).toContain(outsideOverall);
   // GridCraft’s file grade has a letter, so it does count.
   expect(line("GridCraft")).not.toContain(outsideOverall);
 });
