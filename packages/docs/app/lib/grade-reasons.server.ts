@@ -305,7 +305,7 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "We built 10 published recipe chats in Open WebUI’s import format and checked them against its code, but we didn’t finish a live import in this round.",
+          "We made 10 sample chats from published recipes but didn’t finish importing them into Open WebUI.",
         status: "Not tested",
       },
       Performance: {
@@ -315,6 +315,11 @@ export const gradeReasons: Partial<
       },
     },
     Gemini: {
+      Compatibility: {
+        sentence:
+          "We couldn’t check whether past chats carry over because we didn’t have a Google test account for Gemini.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "We couldn’t confirm which months Google released Gemini updates to everyone.",
@@ -383,7 +388,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Compatibility: {
         sentence:
-          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
+          "We couldn’t test whether T3 Code kept our edits because it wasn’t installed on our test Mac.",
         status: "Not tested",
       },
       Performance: {
@@ -395,7 +400,7 @@ export const gradeReasons: Partial<
     Emdash: {
       Compatibility: {
         sentence:
-          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
+          "We couldn’t select the project folders in Emdash because the Mac’s file picker required an extra permission to control it.",
         status: "Not tested",
       },
       Performance: {
@@ -441,15 +446,15 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+        status: "Not tested",
       },
     },
     Zed: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
+        status: "Not tested",
       },
     },
   },
@@ -662,7 +667,7 @@ export const gradeReasons: Partial<
     muCommander: {
       Compatibility: {
         sentence:
-          "muCommander works with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
+          "Two folder copies stalled in muCommander. When we tried again, its file panes wouldn’t open the test folders.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1871,8 +1876,8 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+        status: "Not tested",
       },
     },
     "Visual Studio Code": {
@@ -1885,8 +1890,8 @@ export const gradeReasons: Partial<
     Zed: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
+        status: "Not tested",
       },
     },
   },
@@ -1908,8 +1913,8 @@ export const gradeReasons: Partial<
     iTerm2: {
       Compatibility: {
         sentence:
-          "All three run the same shell commands. We haven’t graded how well themes, shortcuts and settings come across.",
-        status: "Not graded",
+          "We couldn’t use iTerm2’s menus on our test Mac to check all 18 colors in each theme.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2075,8 +2080,8 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+        status: "Not tested",
       },
     },
     "Visual Studio Code": {
@@ -2790,7 +2795,7 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "We built 10 published recipe chats in Open WebUI’s import format and checked them against its code, but we didn’t finish a live import in this round.",
+          "We made 10 sample chats from published recipes but didn’t finish importing them into Open WebUI.",
         status: "Not tested",
       },
       Performance: {
@@ -3186,7 +3191,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Compatibility: {
         sentence:
-          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
+          "We couldn’t test whether T3 Code kept our edits because it wasn’t installed on our test Mac.",
         status: "Not tested",
       },
       Performance: {
@@ -3276,8 +3281,8 @@ export const gradeReasons: Partial<
     Zed: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
+        status: "Not tested",
       },
     },
   },
