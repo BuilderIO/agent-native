@@ -78,34 +78,56 @@ export function ChangesLine({
     );
   const skipped = alone ? 0 : start;
   const steps = Math.max(1, skipped + commits.length - 1);
+  const startX = 2 + (skipped * 196) / steps;
+  const startY = 46 - (44 * (commits[0] ?? 0)) / peak;
   const points = commits.map((count, i) =>
     [
       (2 + ((skipped + i) * 196) / steps).toFixed(1),
       (46 - (44 * count) / peak).toFixed(1),
     ].join(","),
   );
+  const started = period.split(" to ")[0] ?? period;
   return (
-    <div
-      role="img"
-      aria-label={`Changes to ${item.name}’s public code per month, ${period}: ${changesText(item)}`}
-      className="h-12 border-b border-[var(--b-border-subtle)] text-[var(--b-text-link)]"
-    >
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 200 48"
-        preserveAspectRatio="none"
-        className="block size-full"
+    <div className="min-w-0">
+      <div
+        role="img"
+        aria-label={`Changes to ${item.name}’s public code per month, ${period}: ${changesText(item)}`}
+        className="h-12 border-b border-[var(--b-border-subtle)] text-[var(--b-text-link)]"
       >
-        <polyline
-          points={points.join(" ")}
-          vectorEffect="non-scaling-stroke"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-        />
-      </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 200 48"
+          preserveAspectRatio="none"
+          className="block size-full"
+        >
+          {skipped > 0 && (
+            <line
+              x1={startX.toFixed(1)}
+              y1={startY.toFixed(1)}
+              x2={startX.toFixed(1)}
+              y2="48"
+              vectorEffect="non-scaling-stroke"
+              stroke="currentColor"
+              strokeOpacity="0.28"
+              strokeWidth="1"
+            />
+          )}
+          <polyline
+            points={points.join(" ")}
+            vectorEffect="non-scaling-stroke"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
+      {skipped > 0 && (
+        <p className="mt-1.5 mb-0 text-right text-xs text-[var(--b-text-secondary)]">
+          Since {started}
+        </p>
+      )}
     </div>
   );
 }

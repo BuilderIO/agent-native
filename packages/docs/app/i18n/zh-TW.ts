@@ -1183,6 +1183,7 @@ const messages = {
       "透過 Agent-Native 框架，讓人與代理共用工具和資料，一起自訂應用程式。",
     download: "下載 macOS 版",
     apps: "應用程式",
+    reviewHeading: "{{app}} 評測",
     reviews: "評測",
     intro: "瀏覽免費應用程式（大多數開源），看看哪些可以用模組修改。",
     search: "搜尋應用程式",

@@ -29,7 +29,7 @@ Both apps ran offline on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS
 
 Compositor was faster on all three jobs. The clearest gap was exporting the full-size PNG (1.57 s vs 3.33 s), while opening the 604 MB PSD (2.58 s vs 3.07 s) and writing the layered PSD (3.87 s vs 4.17 s) were closer. Every spread across the three rounds was under 10%.
 
-For each job we gave full credit through 100 ms above the faster median. We divided each median by that limit, treating ratios below one as one. Each score is 100 divided by the geometric mean of the three ratios. PhotoCraft lands at 74.66, just under a B (75), and stays a C if any single round is left out.
+For each job we gave full credit through 100 ms above the faster median. We divided each median by that limit, treating ratios below one as one. Each score is 100 divided by the geometric mean of the three ratios. PhotoCraft lands at 74.66, just under a B (75), and stays a C if any single round is left out. In Compositor, a faint trace of the open dialog was still fading when our timer counted the picture as ready. Its opening time may be up to about 53 ms too short, and PhotoCraft’s grade could then be a B. The details are under “Checking where opening ended”.
 
 | Rounds included | Compositor | PhotoCraft for the web |
 | --------------- | ---------: | ---------------------: |
@@ -37,6 +37,33 @@ For each job we gave full credit through 100 ms above the faster median. We divi
 | 2 and 3         |     100.00 |                  73.60 |
 | 1 and 3         |     100.00 |                  74.92 |
 | 1 and 2         |     100.00 |                  74.36 |
+
+## Checking where opening ended
+
+We set the end rule before the counted rounds. The timer stops at the last visible change, clicks `Tile02` at the first picture that matches the one from practice, and leaves out a response to that click if it takes 100 ms or less. PhotoCraft finished responding, including a faint fade in its layer list, after 80.9, 60.8 and 56.6 ms, so none of that is in its time. Compositor took 235.3, 219.8 and 222.4 ms, which all counts.
+
+An independent reader then picked the start and end pictures of round 1 without seeing any times. We compared the opening pictures of rounds 2 and 3 ourselves.
+
+- **PhotoCraft:** 8 of 10 picks matched the timer exactly. One in the opening job was 33.1 ms earlier, within our 50 ms limit. One in the unscored warm-up job was 51.0 ms earlier, 1 ms over it. A second reader compared those two pictures and found the later one more complete, so the timer’s end stands.
+- **Compositor:** 6 of 9 matched exactly. Two were 34.8 ms (opening) and 15.8 ms (unscored warm-up) earlier. The reader rejected the third, the picture our timer had counted as ready in the opening job, because a faint trace of the open dialog was still over the canvas.
+
+We measured that trace against the finished canvas in all three Compositor rounds:
+
+| Round | Strongest difference | Gone by                                                                             |
+| ----- | -------------------: | ----------------------------------------------------------------------------------- |
+| 1     |                 3.1% | the next saved picture, at most 53.3 ms later                                       |
+| 2     |                 2.7% | the next saved picture, at most 48.9 ms later                                       |
+| 3     |                 0.8% | the next saved picture, 219 ms later and after the layer click, so we can’t date it |
+
+The timer allows a difference of 6 out of 255 (2.4%) in any color channel at any point. It compares with the picture from practice, while this table compares with the finished canvas. We checked all three Compositor rounds against the picture from practice, and the largest differences were 3, 2 and 4 out of 255, so the timer kept to its limit. The picture from practice had a faint trace of the dialog too, which is why the traces in rounds 1 and 2 passed.
+
+| Compositor opening time             | PhotoCraft score |
+| ----------------------------------- | ---------------: |
+| As timed                            |        74.66 (C) |
+| Most we could add to rounds 1 and 2 |        74.79 (C) |
+| About 53 ms added to all three      |        75.15 (B) |
+
+A B needs round 3 to be too short as well, and the pictures don’t show that, so the C stands.
 
 ## Run notes and uncounted attempts
 

@@ -1285,6 +1285,7 @@ const koKR = {
       "Agent-Native 프레임워크로 사람과 에이전트가 같은 도구와 데이터를 사용해 함께 앱을 맞춤 설정합니다.",
     download: "macOS용 다운로드",
     apps: "앱",
+    reviewHeading: "{{app}} 리뷰",
     reviews: "리뷰",
     intro:
       "대부분 오픈 소스인 무료 앱을 둘러보고, 모드로 바꿀 수 있는 앱을 확인하세요.",

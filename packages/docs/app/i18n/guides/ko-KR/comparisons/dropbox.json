@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "6e629666c984",
-      "t": "사진을 Dropbox에 저장하면 빌린 컴퓨터에서도 열거나 고객에게 링크를 보낼 수 있습니다. **Nextcloud**도 그렇게 하지만 서버를 직접 운영하거나 회사에 맡겨 운영해야 합니다. 필요한 게 자체 노트북과 데스크톱에 같은 폴더뿐이라면 **Syncthing**이 서버 없이 무료로 그걸 합니다."
+      "h": "50c00b8a944a",
+      "t": "Dropbox에 사진을 저장하면 다른 사람의 컴퓨터에서 열거나 고객에게 링크를 보낼 수 있습니다. **Nextcloud**도 같은 일을 하지만, **직접 서버를 운영하거나 서버 운영을 업체에 맡겨야 합니다**. 내 노트북과 데스크톱에서 같은 폴더만 쓰면 된다면, **Syncthing**을 사용하면 서버 없이 무료로 동기화할 수 있습니다."
     },
     "alt:dropbox:overview": {
       "h": "7cff3a0b7a54",
@@ -329,8 +329,8 @@
       "t": "무엇을 어디에 동기화할지 얼마나 제어하나요?"
     },
     "alt:dropbox:app:syncthing.rev.qa[2].a": {
-      "h": "91e87da52498",
-      "t": "**폴더마다 넉넉하게요.** 폴더마다 어떤 기기가 받을지 고르고 .stignore 파일은 그 안의 파일을 건너뜁니다. 받기 전용 폴더는 편집을 되돌리지 않고 업데이트를 받습니다. Mac 한 대의 Syncthing 2.2.0 사본 두 개로 새 초안이 열한 초 뒤에도 다른 사본에 없었습니다. Finder에서 파일을 보고 열 때만 다운로드하는 것은 못하는데 Dropbox 온라인 전용 파일은 됩니다."
+      "h": "4e66da232e95",
+      "t": "**폴더별로 세밀하게 설정할 수 있습니다.** 폴더마다 동기화할 기기를 선택할 수 있고, .stignore 파일로 폴더 안의 특정 파일을 제외할 수 있습니다. 받기 전용 폴더는 업데이트를 받기만 하고 내 편집 내용은 다른 기기로 보내지 않습니다. 한 Mac에서 Syncthing 두 개를 실행했을 때, 새 초안이 다른 쪽에 나타나지 않은 채 11초가 지났습니다. Dropbox의 온라인 전용 파일처럼 Finder에서 파일을 보고, 열 때만 다운로드하는 기능은 없습니다."
     },
     "alt:dropbox:app:syncthing.rev.qa[2].sources[0]": {
       "h": "66b21927ef59",
@@ -341,8 +341,8 @@
       "t": "온라인 전용 파일 관련 Dropbox 안내"
     },
     "alt:dropbox:app:google-drive.intro": {
-      "h": "9ae8e1577783",
-      "t": "Google Drive는 Gmail, Google Photos와 같은 Google 계정에 있는 Google의 온라인 파일 저장소입니다. Google Drive는 아직 시험하지 않았습니다."
+      "h": "e93560b27cba",
+      "t": "Google Drive는 Gmail 및 Google 포토와 같은 Google 계정에서 사용하는 Google의 온라인 파일 저장 공간입니다. 하위 폴더에 있던 파일을 포함해 업로드한 파일이 변경 없이 다시 저장되어 있었습니다."
     },
     "alt:dropbox:app:google-drive.rev.intro": {
       "h": "872f73a49671",
@@ -489,92 +489,68 @@
       "t": "휴지통에 30일"
     },
     "alt:dropbox:compat.table.row[3].c[2]": {
-      "h": "d4da6ac9d83e",
-      "t": "스트리밍 파일은 소유하면 Google 저장 공간에 여전히 포함됩니다. 지운 파일은 휴지통에 30일 남았다가 영구 삭제됩니다. 그 전에 휴지통에서 복원하세요."
-    },
-    "orig:dropbox:plans": {
-      "h": "6330249a3be0",
-      "t": "Dropbox는 Basic에 2 GB 무료를 제시합니다. 한 사람 기준 Plus에는 정기 미국 가격 월 $11.99나 연 단위 결제 월 $9.99로 2 TB가 포함됩니다. 2026년 12월에 확인했습니다."
-    },
-    "orig:dropbox:guideLink": {
-      "h": "890f04dc57b5",
-      "t": "최고의 Dropbox 대안"
-    },
-    "orig:dropbox:slides[0].alt": {
-      "h": "45f1fd908c96",
-      "t": "팀 폴더, 분홍 히비스커스 사진, PDF가 있는 웹 브라우저의 Dropbox 폴더"
-    },
-    "orig:dropbox:slides[1].alt": {
-      "h": "57d991258527",
-      "t": "공간을 비우려고 폴더를 온라인으로 옮기는 Mac의 Dropbox"
-    },
-    "orig:dropbox:slides[2].alt": {
-      "h": "37a937173a7d",
-      "t": "오른쪽 클릭으로 공유하는 Dropbox"
-    },
-    "orig:dropbox:slides[3].alt": {
-      "h": "efb9fa6cf311",
-      "t": "지운 파일을 되돌리는 Dropbox"
+      "h": "dd61197b1d1a",
+      "t": "스트리밍 파일도 소유자가 본인이라면 Google 저장용량을 차지합니다. 삭제한 파일은 휴지통에 30일 동안 보관된 후 영구 삭제됩니다. 그 전에 휴지통에서 복원할 수 있습니다. 테스트 폴더를 ZIP으로 다운로드했을 때 17개 파일 모두 이름, 위치, 내용이 그대로 유지되었습니다."
     },
     "cmp:dropbox:gridIntro": {
-      "h": "304eebc29cf5",
-      "t": "Dropbox, Syncthing, Nextcloud 모두 컴퓨터 간 파일을 맞추고 오프라인에서 작동합니다. **Nextcloud는 링크와 온라인 사본에서 Dropbox에 가장 가깝지만** 서버를 운영하거나 호스팅 회사를 내어 두어야 합니다. Syncthing은 개인 정보와 공간에서 앞서고 운영할 서버가 없습니다. Google Drive는 아직 기능별 비교를 하지 않아 이 표에 없습니다."
+      "h": "8849ce16c017",
+      "t": "Dropbox, Syncthing, Nextcloud는 모두 컴퓨터 간에 파일을 동기화하고 오프라인에서도 작동합니다. **Nextcloud는 링크와 온라인 파일 복사본 면에서 Dropbox와 가장 비슷하지만**, 서버를 직접 운영하거나 호스팅 업체에 비용을 내야 합니다. Syncthing은 서버를 운영할 필요가 없어 개인정보 보호와 저장 공간 면에서 앞섭니다. Google Drive는 Google의 저장용량 제한 안에서 링크와 온라인 파일 복사본 기능을 제공해 Dropbox와 비슷합니다."
     },
     "cmp:dropbox:takeaway": {
-      "h": "d60200215cf0",
-      "t": "고객이 매일 링크를 열고 빌린 컴퓨터에서 일하며 모든 것을 맡기고 싶다면 Dropbox에 머무세요.\n\nDropbox 스타일 링크와 온라인 사본을 원하고 서버를 직접 운영하거나 호스팅 회사에 월별로 낼 수 있다면 Nextcloud를 고르세요. 소프트웨어는 무료지만 서버는 아닙니다. 앱 및 모드에 없습니다.\n\n대부분 당신과 당신 컴퓨터만 쓰고 개인 정보가 가장 중요하며 집 무언가가 켜져 있을 수 있다면 Syncthing을 고르세요. 서버가 필요 없습니다.\n\n맞으면 둘을 다 쓰세요. **공유하는 파일은 Nextcloud로, 자기 컴퓨터 사이 무거운 폴더는 Syncthing으로요.**"
+      "h": "4b51e92e5d4d",
+      "t": "고객이 매일 링크를 열고, 다른 사람의 컴퓨터에서도 작업하며, 모든 것을 알아서 처리해 주길 원한다면 **Dropbox를 계속 사용하세요**.\n\nDropbox처럼 링크와 온라인 파일 복사본을 사용하고 싶고, 직접 서버를 운영하거나 호스팅 업체에 매달 비용을 낼 수 있다면 Nextcloud를 선택하세요. 소프트웨어는 무료지만 서버는 무료가 아닙니다. 앱 및 모드에는 없습니다.\n\n주로 내 컴퓨터끼리 파일을 주고받고, 개인정보 보호가 가장 중요하며, 집에 기기를 켜둘 수 있다면 Syncthing을 선택하세요. 서버는 필요하지 않습니다.\n\n필요에 따라 둘 이상을 함께 사용해도 좋습니다. **공유할 파일은 Nextcloud에, 내 컴퓨터 간 대용량 폴더는 Syncthing에 두세요.**"
     },
     "cmp:dropbox:method": {
-      "h": "c5a716de9fe0",
-      "t": "7월, 8월, 9월에 파일 동기화 앱이 바뀌었는지 확인하지 못해 Dropbox 개발 등급을 제외했습니다.\n\n2026년 12월 마지막 업데이트입니다. 기능 표는 Dropbox 도움말과 가격 페이지, Syncthing과 Nextcloud 문서를 기반으로 하고 2026년 12월 24일에 읽었습니다. Dropbox에서 확인할 수 없어 공유 폴더에서 작업하고 파일 검색은 기능 표에서 제외했습니다. 사진을 찍으려고 Nextcloud 35.0.4를 두 번 실행했습니다. 답은 제작자 매뉴얼에서 왔습니다. 기기가 오프라인일 때나 두 사람이 같은 파일을 편집할 때는 사용자 보고서를 참고했습니다."
+      "h": "77b2f1a011d9",
+      "t": "마지막 업데이트: 2026년 12월. 기능 표는 제작사의 도움말 및 문서 페이지를 바탕으로 작성했으며, 해당 페이지는 2026년 12월 24일에 확인했습니다. Dropbox에서는 공유 폴더 작업과 파일 검색을 확인할 수 없어 기능 표에서 제외했습니다. Nextcloud 35.0.4를 두 번 실행해 스크린샷을 찍었습니다. Nextcloud에 관한 답변은 제작사의 설명서를 참고했습니다. 기기가 오프라인일 때나 두 사람이 같은 파일을 편집할 때의 동작은 사용자 의견을 참고했습니다."
     },
     "cmp:dropbox:row:a-copy-online-even-with-your-computers-off.note": {
-      "h": "ce759ac03456",
-      "t": "Nextcloud: 네, 고른 서버에서요. 그 서버를 켜 두거나 호스팅 회사에 맡기세요."
+      "h": "a48c7505cfa2",
+      "t": "Nextcloud: 선택한 서버에서 사용할 수 있습니다. 서버를 계속 켜 두거나 호스팅 업체에 비용을 내야 합니다. Google Drive: 파일은 Google 클라우드에 저장되며 컴퓨터와 동기화됩니다."
     },
     "cmp:dropbox:row:a-download-link-for-anyone.note": {
-      "h": "ce33ae2cac35",
-      "t": "Syncthing은 페어링한 기기 사이 폴더를 공유합니다. 고객은 링크를 여는 것만으로 파일을 다운로드할 수 없습니다. Nextcloud: 공개 링크는 누구나 자기 서버 계정 없이 보고 다운로드하게 합니다."
+      "h": "a1cf87059ac1",
+      "t": "Syncthing은 연결된 기기 간에 폴더를 공유합니다. 링크를 열기만 해서는 파일을 다운로드할 수 없습니다. Nextcloud: 공개 링크를 통해 서버 계정 없이도 누구나 파일을 보고 다운로드할 수 있습니다. Google Drive: 링크가 있는 사람은 누구나 파일을 열 수 있으며, 뷰어, 댓글 작성자 또는 편집자 권한을 설정할 수 있습니다."
     },
     "cmp:dropbox:row:work-offline.note": {
-      "h": "63173d252035",
-      "t": "Syncthing은 로컬 사본을 둡니다. 오프라인에서 작업하고 기기가 다시 연결되면 변경을 동기화할 수 있습니다. Nextcloud: 다운로드해 둔 파일은 오프라인에서도 쓸 수 있고 클래식 동기화는 로컬 사본을 둡니다."
+      "h": "6148e71821cb",
+      "t": "Syncthing은 로컬 복사본을 보관합니다. 오프라인에서도 작업할 수 있고 기기가 다시 연결되면 변경 사항을 동기화합니다. Nextcloud: 다운로드해 둔 파일은 오프라인에서도 사용할 수 있으며, 기본 동기화 방식은 로컬 복사본을 보관합니다. Google Drive: 미러링한 파일은 오프라인에서도 사용할 수 있고, 스트리밍 파일도 오프라인에서 사용할 수 있도록 설정할 수 있습니다."
     },
     "cmp:dropbox:row:earlier-versions-and-deleted-files.note": {
-      "h": "c65f408bde66",
-      "t": "Dropbox: Basic에서 30일입니다. Syncthing: 켜면 다른 기기에서 온 변경만 저장합니다. Nextcloud: 지운 파일은 복원할 수 있는 휴지통으로 가고 서버는 바꾼 파일 이전 버전을 둡니다."
+      "h": "fd179906bb9f",
+      "t": "Dropbox: Basic은 30일입니다. Syncthing: 직접 켜야 하며, 다른 기기에서 들어온 변경 사항만 저장합니다. Nextcloud: 삭제된 파일은 복원할 수 있는 휴지통으로 이동하고, 서버는 변경된 파일의 이전 버전을 보관합니다. Google Drive: 삭제된 파일은 휴지통에 30일 동안 보관되며, 업로드한 파일은 '영구 보관'을 선택하지 않는 한 이전 버전이 유지됩니다."
     },
     "cmp:dropbox:row:share-without-letting-others-make-changes.note": {
-      "h": "47414f8c9307",
-      "t": "Syncthing: 페어링한 기기 변경을 자기 사본에서 막으려면 폴더를 보내기 전용으로 설정하세요. Nextcloud: 공개 폴더 링크는 보고 다운로드만 되게 읽기 전용으로 할 수 있습니다."
+      "h": "3a5de6886fa9",
+      "t": "Syncthing: 폴더를 '보내기 전용'으로 설정하면 연결된 기기에서 생긴 변경 사항이 내 복사본에 반영되지 않습니다. Nextcloud: 공개 폴더 링크는 보기 및 다운로드만 가능한 읽기 전용으로 설정할 수 있습니다. Google Drive: 뷰어는 파일을 수정하거나 댓글을 달거나 다른 사람과 공유할 수 없습니다."
     },
     "cmp:dropbox:row:files-that-stay-online-until-you-open-them.note": {
-      "h": "5b921f238598",
-      "t": "Syncthing: 온라인 전용 파일은 없습니다. 별도 Mac 앱인 Synctrain은 고른 파일만 다운로드하게 합니다. 시험해 보지는 않았습니다. Nextcloud: Mac에서는 File Provider가 파일을 온라인으로 보여 주고 열 때 다운로드합니다. 클래식 동기화는 고른 폴더를 복사합니다."
+      "h": "84abd339df71",
+      "t": "Syncthing: 온라인 전용 파일은 없습니다. 별도 Mac 앱인 Synctrain을 사용하면 원하는 파일만 다운로드할 수 있습니다. 사용해 보지는 않았습니다. Nextcloud: Mac에서는 File Provider를 통해 파일을 온라인에 표시하고 열 때 다운로드할 수 있습니다. 기본 동기화는 선택한 폴더를 복사합니다. Google Drive: 파일을 스트리밍하면 컴퓨터 저장 공간을 거의 사용하지 않으며, 미러링하면 전체 복사본을 다운로드합니다."
     },
     "cmp:dropbox:row:choose-what-each-computer-keeps.note": {
-      "h": "2429ade69a87",
-      "t": "Syncthing: 규칙 목록으로요. Nextcloud: 컴퓨터마다 동기화할 것을 고르거나 Mac에서 File Provider로 열기 전까지 파일을 온라인에 두세요."
+      "h": "5fe2851fba61",
+      "t": "Syncthing: 규칙 목록으로 설정합니다. Nextcloud: 컴퓨터마다 동기화할 항목을 선택하거나 Mac에서 File Provider를 사용해 파일을 열 때까지 온라인에 둘 수 있습니다. Google Drive: 폴더 전체를 미러링하거나 특정 스트리밍 파일을 오프라인에서 사용할 수 있도록 설정할 수 있습니다."
     },
     "cmp:dropbox:row:iphone-and-ipad-app.note": {
-      "h": "bbbb890a3a2b",
-      "t": "Syncthing: 다른 개발자가 만들었습니다. Nextcloud: iPhone과 iPad 앱을 직접 만듭니다."
+      "h": "55f1c68f406f",
+      "t": "Syncthing: 다른 개발자가 만들었습니다. Nextcloud: iPhone 및 iPad 앱을 직접 만듭니다. Google Drive: iPhone 및 iPad 앱을 직접 만듭니다."
     },
     "cmp:dropbox:row:android-app.note": {
-      "h": "0a27191ae7bc",
-      "t": "Syncthing: 다른 개발자가 만들었습니다. Nextcloud: Android 앱을 만들지만 매뉴얼에 따르면 Android 양방향 동기화는 아직 완전히 구현되지 않았습니다."
+      "h": "6b4e1274b9d8",
+      "t": "Syncthing: 다른 개발자가 만들었습니다. Nextcloud: Android 앱을 직접 만들지만, 설명서에 따르면 Android 양방향 동기화는 아직 완전히 구현되지 않았습니다. Google Drive: Android 앱을 직접 만듭니다."
     },
     "cmp:dropbox:row:straight-across-your-home-or-office-network.note": {
-      "h": "48c573aed9da",
-      "t": "Dropbox: Dropbox가 권하는 Mac 버전에는 없습니다. Nextcloud: 컴퓨터가 서로 직접이 아니라 서버와 동기화합니다. 집 서버는 그 전송을 네트워크 안에 둡니다."
+      "h": "e0e6cd250639",
+      "t": "Dropbox: Dropbox가 권장하는 Mac 버전에는 없습니다. Nextcloud: 컴퓨터는 서로 직접 연결되지 않고 서버와 동기화됩니다. 집에 서버를 두면 파일 전송이 집 안 네트워크에서 이뤄집니다. Google Drive가 네트워크 안의 컴퓨터끼리 직접 동기화되는지는 확인하지 못했습니다."
     },
     "cmp:dropbox:row:no-storage-limit.note": {
-      "h": "df52dd2d44c9",
-      "t": "Nextcloud: 자체 서버에서는 디스크가 한도를 정하고 관리자가 계정 크기 한도인 할당량을 정할 수 있습니다. 호스팅 회사에서는 그 요금제가 한도를 정합니다."
+      "h": "e64b4fe54bf9",
+      "t": "Nextcloud: 직접 운영하는 서버에서는 디스크 용량이 한도를 정하며, 관리자가 계정의 용량 제한인 할당량을 설정할 수 있습니다. 호스팅 업체를 이용하면 해당 업체의 요금제가 한도를 정합니다. Google Drive: Drive, Gmail, 포토가 함께 사용하는 무료 용량은 15 GB입니다. 더 많은 공간을 사용하려면 유료 요금제가 필요합니다."
     },
     "cmp:dropbox:row:files-stay-off-a-companys-servers.note": {
-      "h": "3a6f9b179aaf",
-      "t": "Nextcloud: 직접 운영하는 서버에서는 파일이 Nextcloud 서버에서 떨어져 남습니다. 호스팅 회사에서는 그 회사가 대신 듭니다."
+      "h": "e7cac0e99832",
+      "t": "Nextcloud: 직접 운영하거나 비용을 내는 서버에 복사본을 보관하므로 Nextcloud 서버에는 파일이 저장되지 않습니다. 호스팅 업체를 이용하면 해당 업체가 파일을 보관합니다. Google Drive: 설계상 파일은 Google 클라우드에 저장됩니다."
     },
     "cmp:dropbox:fb[0].love": {
       "h": "837603795218",
@@ -817,20 +793,28 @@
       "t": "테스트하지 않음"
     },
     "gr:alternatives/dropbox:Nextcloud:Performance.s": {
-      "h": "e2e4acb7e987",
-      "t": "동기화 시간이 대부분 서버와 인터넷 연결을 잴 것이라 Nextcloud 시간을 재지 않았습니다."
+      "h": "bc543bc32349",
+      "t": "Nextcloud는 직접 운영하거나 비용을 내는 서버에 복사본을 보관하므로, 동기화 시간은 대부분 해당 서버와 인터넷 연결 속도를 반영합니다."
     },
     "gr:alternatives/dropbox:Nextcloud:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
     "gr:alternatives/dropbox:Nextcloud:User feedback.s": {
-      "h": "b68ebfa7ed80",
-      "t": "Nextcloud 사용자 피드백 등급에 필요한 직접 경험 의견 40개를 아직 확인하지 못했습니다."
+      "h": "6a3005237c0c",
+      "t": "Nextcloud의 사용자 피드백 등급을 산정하는 데 필요한 실제 사용자 의견 10개를 아직 확인하지 못했습니다."
     },
     "gr:alternatives/dropbox:Nextcloud:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고서 부족"
+    },
+    "gr:alternatives/dropbox:Google Drive:Performance.s": {
+      "h": "3c227610b22c",
+      "t": "Google Drive는 Google 서버를 통해 동기화하므로, 동기화 시간은 대부분 해당 서버와 인터넷 연결 속도를 반영합니다."
+    },
+    "gr:alternatives/dropbox:Google Drive:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
     }
   }
 }

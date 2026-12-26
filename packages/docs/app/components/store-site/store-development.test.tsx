@@ -189,6 +189,7 @@ it("names only the months a lone project has, and the shared months for several"
   expect(
     view.getByText(`Changes to its public code per month, ${lone}.`),
   ).toBeTruthy();
+  expect(view.queryByText("Since October")).toBeNull();
   // A chart of its own fills the width.
   const points = () =>
     view
@@ -208,6 +209,7 @@ it("names only the months a lone project has, and the shared months for several"
       `Changes to each project’s public code per month, ${activityPeriod}, all on the same scale.`,
     ),
   ).toBeTruthy();
+  expect(view.getByText("Since October")).toBeTruthy();
   expect(points()).not.toMatch(/^2\.0,/);
   expect(developmentMarkdown(several)).toContain(
     `Changes to public code per month, ${activityPeriod}:`,

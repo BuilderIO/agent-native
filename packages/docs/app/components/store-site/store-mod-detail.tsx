@@ -145,7 +145,7 @@ export function StoreModDetail({
     <article className="flex min-w-0 flex-col gap-6">
       <header className="flex flex-wrap items-center justify-between gap-5">
         <div className="flex min-w-0 items-center gap-4">
-          <ModIcon mod={mod} size={56} />
+          <ModIcon mod={mod} size={56} showHost={false} />
           <div className="min-w-0">
             <h1 className="m-0 text-balance text-[length:var(--b-t-heading-3)] font-medium leading-tight tracking-[-0.035em]">
               {name}

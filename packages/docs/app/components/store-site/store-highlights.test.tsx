@@ -4,9 +4,14 @@ import { MemoryRouter } from "react-router";
 import { assert, describe, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
+import { reviewSections } from "./guides";
+import { figcraft } from "./guides/apps/figcraft";
+import { GuideStudies } from "./guides/studies";
+import { Prices } from "./store-guide-parts";
 import { Highlights, stripHighlights } from "./store-highlights";
 import { pageMeta, storeModMeta } from "./store-meta";
 import { StoreModDetail } from "./store-mod-detail";
+import { ModRows } from "./store-mods";
 import { mods } from "./store-mods-data";
 import { storeAppPage, storeModPage } from "./store-pages";
 import { matchesSearch } from "./store-search";
@@ -74,5 +79,69 @@ describe("store Highlights and plain-text stripping", () => {
     expect(
       matchesSearch("offline prototypes", ["**Offline** **prototypes**"]),
     ).toBe(true);
+  });
+
+  it("places price immediately after the product name and Get after price in Prices", () => {
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <Prices names={["DesignCraft", "Adobe InDesign"]} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const namePos = html.indexOf(">DesignCraft<");
+    const pricePos = html.indexOf(">Free<");
+    const getPos = html.indexOf("Get DesignCraft");
+    expect(namePos).toBeGreaterThan(-1);
+    expect(pricePos).toBeGreaterThan(namePos);
+    expect(getPos).toBeGreaterThan(pricePos);
+  });
+
+  it("omits the redundant corner host badge on StoreModDetail hero while preserving card/row badges", () => {
+    const mod = mods.find((entry) => entry.id === "figcraft-classic-tools");
+    assert.isDefined(mod);
+    const detailHtml = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <StoreModDetail mod={mod} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    expect(detailHtml).not.toContain("data-host-badge");
+
+    const rowHtml = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <ModRows list={[mod]} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    expect(rowHtml).toContain("data-host-badge");
+  });
+
+  // oracle-change: Keep questions aligned down the left edge across all illustrated stories.
+  it("keeps both pictures on the right and their questions first in reading order", () => {
+    const studies = reviewSections(figcraft).slice(0, 2);
+    const [first, second] = studies;
+    assert.isDefined(first);
+    assert.isDefined(second);
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <GuideStudies studies={studies} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const firstHeading = html.indexOf(first.heading);
+    const firstMedia = html.indexOf("mentor-queue-original");
+    const secondHeading = html.indexOf(second.heading);
+    const secondMedia = html.indexOf("<video");
+    expect(firstHeading).toBeGreaterThanOrEqual(0);
+    expect(firstHeading).toBeLessThan(firstMedia);
+    expect(firstMedia).toBeLessThan(secondHeading);
+    expect(secondHeading).toBeLessThan(secondMedia);
+    expect(html).toContain("lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]");
+    expect(html.match(/lg:col-start-2/g)).toHaveLength(2);
+    expect(html).not.toContain("lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]");
   });
 });

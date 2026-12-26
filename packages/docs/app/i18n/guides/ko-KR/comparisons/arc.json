@@ -1,0 +1,764 @@
+{
+  "units": {
+    "alt:arc:lead": {
+      "h": "589bc693873f",
+      "t": "Arc는 더 이상 Mac이나 Windows PC에서 웹사이트를 열 수 없지만, 컴퓨터에는 몇 년 동안 쌓인 탭이 남아 있을 수 있습니다. **Zen**이나 **Brave**로 예전처럼 다시 작업할 수 있을까요?"
+    },
+    "alt:arc:overview": {
+      "h": "a3e0034bd980",
+      "t": "Zen은 스페이스, 폴더, 고정 탭을 가져올 수 있다고 합니다. Brave에서는 Chrome 확장 프로그램을 사용할 수 있지만, **스페이스는 직접 다시 만들어야 하는 탭 그룹으로 가져옵니다**. **두 브라우저 모두 Arc 자체 링크 목록을 대안으로 사용할 수 있습니다**. 어느 쪽에서도 가져오지 못한 탭까지 포함합니다."
+    },
+    "alt:arc:orig.intro": {
+      "h": "b01a337216a0",
+      "t": "Arc는 탭을 사이드바에 두고 스페이스별로 정리했습니다. **Mac과 Windows 앱은 더 이상 작동하지 않습니다.**"
+    },
+    "alt:arc:orig.good": {
+      "h": "8d45e3499570",
+      "t": "**탭을 남겨 둘지 정리할지 선택할 수 있었습니다.** 고정 탭은 그대로 남고, 나머지는 자동으로 정리됐으며, 생활의 각 영역을 별도의 스페이스로 나눌 수 있었습니다."
+    },
+    "alt:arc:orig.bad": {
+      "h": "ca3d25420063",
+      "t": "**사용하려면 계정이 필요했고, 개발사는 다른 일로 옮겨 갔습니다.** 서비스 종료보다 훨씬 전에 활발한 개발이 멈췄습니다. 가입 화면을 넘지 못한 사람도 있었습니다."
+    },
+    "alt:arc:orig.slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "사이드바에서 Easels, Spaces, Boosts를 볼 수 있고 Downloads가 선택된 Arc 라이브러리"
+    },
+    "alt:arc:orig.rev.intro": {
+      "h": "312e80f30f1d",
+      "t": "**사람들이 그리워하는 건 Arc의 자동 정리 사이드바와 스페이스입니다. 앱이 종료된 지금은 탭을 꺼내는 게 우선입니다.**"
+    },
+    "alt:arc:orig.rev.good[0]": {
+      "h": "a01cc2e870cd",
+      "t": "**오래된 탭은 알아서 정리됐습니다.** 탭을 구분선 위로 끌어 놓으면 그대로 남았습니다. 아래에 두면 설정한 시간이 지난 뒤 Arc가 정리했습니다."
+    },
+    "alt:arc:orig.rev.good[1]": {
+      "h": "b09ab17c0cda",
+      "t": "**링크마다 열릴 위치를 지정할 수 있었습니다.** 예를 들어 모든 GitHub 링크를 업무용 스페이스에서 열도록 설정하면 항상 그곳에서 열렸습니다."
+    },
+    "alt:arc:orig.rev.good[2]": {
+      "h": "c1bc974b46d5",
+      "t": "**링크를 잠깐 확인해도 탭이 하나 더 생기지 않았습니다.** 메일이나 다른 앱의 링크를 열면 별도의 작은 창이 떴고, 창을 남기거나 닫을 수 있었습니다."
+    },
+    "alt:arc:orig.rev.bad[0]": {
+      "h": "32cfabfc4a4d",
+      "t": "**계정은 폐쇄됐습니다.** The Browser Company는 계정에 연결된 개인 데이터를 30일 이내에 삭제한다고 합니다. 이제 Arc가 컴퓨터에 저장한 자료만 남습니다."
+    },
+    "alt:arc:orig.rev.bad[1]": {
+      "h": "237055c22938",
+      "t": "**웹을 둘러보려면 계정이 필요했습니다.** 가입 화면에서 포기한 사람도 있었고, 주로 쓰는 브라우저로 이용하던 한 사람은 계정이 필수가 되자 떠났습니다."
+    },
+    "alt:arc:orig.rev.bad[2]": {
+      "h": "ddc45ce8c38d",
+      "t": "**서비스 종료 훨씬 전부터 개발이 멈췄습니다.** 회사는 다음 브라우저 개발로 옮겨 갔습니다. Windows 버전은 Mac 버전보다 뒤처졌고, Linux 버전은 나오지 않았습니다."
+    },
+    "alt:arc:orig.rev.q[0].text": {
+      "h": "a719a5fb23de",
+      "t": "제 사고방식에 정말 잘 맞아요. 처음 발견했을 때 신세계가 열렸다고 해도 과장이 아닙니다."
+    },
+    "alt:arc:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:arc:orig.rev.q[1].text": {
+      "h": "e6e45b1151e8",
+      "t": "…탭을 위로 끌어 올리면 저장되는 방식이 좋아요(북마크 같지만 실제로 제가 쓰게 되더라고요)"
+    },
+    "alt:arc:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:arc:orig.rev.q[2].text": {
+      "h": "aad564832d0d",
+      "t": "계정이 필수로 추가되기 전까지 Arc를 주 브라우저로 사용했어요."
+    },
+    "alt:arc:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:arc:orig.rev.q[3].text": {
+      "h": "e3052413b0a9",
+      "t": "탭이 위쪽이 아니라 옆에 있는 레이아웃에 도저히 익숙해지지 않았어요."
+    },
+    "alt:arc:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:arc:orig.rev.link": {
+      "h": "25f0914b735e",
+      "t": "Arc 방문하기"
+    },
+    "alt:arc:orig.rev.qa[0].q": {
+      "h": "64e753f0693a",
+      "t": "Arc에 저장한 비밀번호를 복구할 수 있나요?"
+    },
+    "alt:arc:orig.rev.qa[0].a": {
+      "h": "59347e28bc85",
+      "t": "**가능할 수도 있지만, Arc의 링크 목록에서는 복구할 수 없습니다. 비밀번호는 목록에 포함되지 않기 때문입니다.** The Browser Company는 설치된 Arc에서 Dia로 비밀번호를 가져올 수 있다고 합니다. Zen의 가져오기 코드에도 비밀번호 지원이 있지만, 저희는 직접 가져오기를 시도하지 않았습니다. Arc를 삭제하기 전에 로그인 정보를 확인하세요."
+    },
+    "alt:arc:orig.rev.qa[0].sources[0]": {
+      "h": "7fa7125cb937",
+      "t": "Arc의 작별 안내 페이지"
+    },
+    "alt:arc:orig.rev.qa[0].sources[1]": {
+      "h": "d42488e0b3b4",
+      "t": "Zen의 가져오기 코드"
+    },
+    "alt:arc:orig.rev.qa[0].sources[2]": {
+      "h": "c8996740fcd9",
+      "t": "Zen이 사용하는 Firefox의 가져오기 코드"
+    },
+    "alt:arc:orig.rev.qa[1].q": {
+      "h": "cf36800f3f56",
+      "t": "Arc 데이터 사본을 요청할 수 있나요?"
+    },
+    "alt:arc:orig.rev.qa[1].a": {
+      "h": "a1ea145aab01",
+      "t": "**아니요.** 회사는 더 이상 Arc 사용자를 식별하거나 데이터를 가져올 수 없다고 합니다. 이제 남은 것은 Arc가 본인 컴퓨터에 저장한 자료뿐입니다."
+    },
+    "alt:arc:orig.rev.qa[1].sources[0]": {
+      "h": "7fa7125cb937",
+      "t": "Arc의 작별 안내 페이지"
+    },
+    "alt:arc:orig.rev.qa[2].q": {
+      "h": "3e991aa1f73c",
+      "t": "Dia는 이름만 바꾼 Arc인가요?"
+    },
+    "alt:arc:orig.rev.qa[2].a": {
+      "h": "aadde30e9590",
+      "t": "**아니요.** The Browser Company에 따르면 Dia는 Arc의 스페이스를 프로필로, 폴더를 탭 그룹으로 바꾸고 링크 열기 규칙도 가져옵니다. 원하면 사이드바를 켤 수 있습니다."
+    },
+    "alt:arc:orig.rev.qa[2].sources[0]": {
+      "h": "7fa7125cb937",
+      "t": "Arc의 작별 안내 페이지"
+    },
+    "alt:arc:app:zen.intro": {
+      "h": "427ff51c69de",
+      "t": "Firefox 기반의 오픈 소스 브라우저로, Arc 사용자에게 익숙한 사이드바와 스페이스, 링크 미리보기를 제공합니다."
+    },
+    "alt:arc:app:zen.good": {
+      "h": "ce90a2bcaae1",
+      "t": "**프로젝트별 스페이스를 그대로 가져올 수 있습니다.** Zen은 Arc의 스페이스, 고정 탭, 폴더, 탭 이름을 가져온다고 합니다. 각 스페이스에 별도의 로그인 정보를 지정하고, 읽고 있는 페이지 위에서 링크를 열 수도 있다고 합니다."
+    },
+    "alt:arc:app:zen.bad": {
+      "h": "76efd4044e10",
+      "t": "**Chrome 확장 프로그램은 가져올 수 없습니다.** Zen은 Firefox 부가 기능을 사용하며 휴대폰 앱이 없습니다. 저희가 검토한 Mac 및 Windows 버전에서는 Netflix 같은 보호된 동영상이 재생되지 않는다고 Zen은 안내합니다."
+    },
+    "alt:arc:app:zen.slides[0].alt": {
+      "h": "a5115b13e8f0",
+      "t": "Zen에서 나란히 표시된 두 페이지. 한 페이지에는 지구 전체 사진이, 다른 페이지에는 달 위로 보이는 지구 사진이 있으며 왼쪽 사이드바에 탭이 표시됨"
+    },
+    "alt:arc:app:zen.slides[0].credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "NASA/Apollo 17 승무원"
+    },
+    "alt:arc:app:zen.slides[0].credit[1]": {
+      "h": "23a3bd8b5611",
+      "t": "NASA/Bill Anders"
+    },
+    "alt:arc:app:zen.slides[1].alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Zen에서 만든 Harbor Home 페이지 예시. 왼쪽 사이드바에 탭이 표시됩니다. 페이지가 번호가 매겨진 메모를 지나 아래로 스크롤되고 잠시 멈춘 뒤 맨 위로 돌아갑니다."
+    },
+    "alt:arc:app:zen.slides[1].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Zen에서 만든 Harbor Home 페이지 예시. 왼쪽 사이드바에 탭이 표시됩니다. 페이지가 번호가 매겨진 메모를 지나 아래로 스크롤되고 잠시 멈춘 뒤 맨 위로 돌아갑니다."
+    },
+    "alt:arc:app:zen.rev.intro": {
+      "h": "293d103534f6",
+      "t": "**Chrome 확장 프로그램 없이도 괜찮다면, 지금 설치할 수 있는 브라우저 중 Zen이 Arc와 가장 비슷합니다.**"
+    },
+    "alt:arc:app:zen.rev.good[0]": {
+      "h": "124cbbeef774",
+      "t": "**고정 탭을 가져갈 수 있습니다.** Zen의 릴리스 노트와 코드에는 스페이스, 고정 탭, 폴더, 탭 이름을 가져오는 기능이 설명되어 있지만, 저희는 직접 시험해 보지 못했습니다."
+    },
+    "alt:arc:app:zen.rev.good[1]": {
+      "h": "d1f40e73c8c8",
+      "t": "**링크를 원하는 곳에서 열 수 있습니다.** Zen의 릴리스 노트에는 Arc의 Air Traffic Control과 비슷하게 사이트를 지정한 스페이스에서 여는 방법이 나와 있습니다. 예시는 저희가 검토한 1.27.1b보다 나중 버전인 Zen 1.28b 기준입니다."
+    },
+    "alt:arc:app:zen.rev.good[2]": {
+      "h": "f18999c6c27e",
+      "t": "**링크를 미리 볼 수 있습니다.** 고정 탭에서 다른 사이트 링크를 열면 현재 페이지 위에 표시됩니다. 패널을 닫으면 읽던 페이지로 돌아갑니다."
+    },
+    "alt:arc:app:zen.rev.good[3]": {
+      "h": "2fa5b4277217",
+      "t": "**광고 차단기를 설치하고 시작할 수 있습니다.** 설정 중에 정식 uBlock Origin을 설치할 수 있으며, 사용 가능한 경우 미리 선택되어 있습니다."
+    },
+    "alt:arc:app:zen.rev.bad[0]": {
+      "h": "9726e070b367",
+      "t": "**Chrome 확장 프로그램은 가져올 수 없습니다.** Firefox 버전이 있는 확장 프로그램도 많지만 전부 그런 것은 아닙니다. 옮긴 뒤 계속 사용 중인 한 사람은 확장 프로그램이 가끔 더 불편하다고 합니다."
+    },
+    "alt:arc:app:zen.rev.bad[1]": {
+      "h": "d44aa1be3e37",
+      "t": "**Netflix용으로 브라우저를 하나 더 두세요.** 저희가 검토한 Mac 및 Windows 버전에서는 Netflix, Disney+, Prime Video, Spotify 웹 플레이어가 작동하지 않는다고 Zen은 안내합니다. 수정 사항은 프리뷰 버전에 포함됐다고 릴리스 노트에 나와 있습니다."
+    },
+    "alt:arc:app:zen.rev.bad[2]": {
+      "h": "06bbaf6b1ce2",
+      "t": "**매일 쓰는 사이트를 확인해 보세요.** 한 사람은 Zen에서 인터랙티브 사이트가 제대로 표시되지 않아 Arc로 돌아갔습니다. 또 다른 사람은 Zen이 가끔 메모리를 많이 사용한다고 합니다."
+    },
+    "alt:arc:app:zen.rev.q[0].text": {
+      "h": "8d4bd6b2db00",
+      "t": "Firefox 기반이지만 Arc를 거의 그대로 대체할 수 있어 적극 추천합니다."
+    },
+    "alt:arc:app:zen.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:arc:app:zen.rev.q[1].text": {
+      "h": "b80b16b55b99",
+      "t": "…Zen으로 바꿨는데 제가 필요로 하는 기능은 거의 다 갖춰져 있었고, 그 뒤로는 돌아보지 않았어요."
+    },
+    "alt:arc:app:zen.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:arc:app:zen.rev.q[2].text": {
+      "h": "9dec1045ba05",
+      "t": "Zen을 정말 좋아하고 싶은데 가끔 RAM을 전부 잡아먹어요."
+    },
+    "alt:arc:app:zen.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:arc:app:zen.rev.q[3].text": {
+      "h": "c9f837c67544",
+      "t": "대안으로 Zen 브라우저를 써 보는데 기능이 많이 빠져 있어요."
+    },
+    "alt:arc:app:zen.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:arc:app:zen.rev.qa[0].q": {
+      "h": "0d09a4e5cdf6",
+      "t": "Zen도 Arc처럼 오래된 탭을 정리하나요?"
+    },
+    "alt:arc:app:zen.rev.qa[0].a": {
+      "h": "5379bb348973",
+      "t": "**자동으로 정리하지는 않습니다.** 고정 탭과 일반 탭은 따로 관리되지만, 일반 탭은 직접 닫을 때까지 남습니다. Archive idle tabs 모드는 사용하지 않은 탭을 찾아 정리하기 전에 사용자 동의를 받습니다."
+    },
+    "alt:arc:app:zen.rev.qa[0].sources[0]": {
+      "h": "8d7cdb40a9ed",
+      "t": "유휴 탭 보관"
+    },
+    "alt:arc:app:zen.rev.qa[1].q": {
+      "h": "c5ff586d1913",
+      "t": "Zen은 업무용 브라우징과 개인용 브라우징을 얼마나 잘 분리해 주나요?"
+    },
+    "alt:arc:app:zen.rev.qa[1].a": {
+      "h": "2e3538350063",
+      "t": "**로그인 정보는 분리되지만, 다시 로그인해야 할 수 있어요.** Zen의 가져오기 코드를 보면 “All profiles”를 선택할 때 추가 Arc 프로필마다 별도의 컨테이너가 만들어져요. 로그인 정보는 분리되지만, 컨테이너끼리 방문 기록과 확장 프로그램을 공유해요."
+    },
+    "alt:arc:app:zen.rev.qa[1].sources[0]": {
+      "h": "d42488e0b3b4",
+      "t": "Zen의 가져오기 코드"
+    },
+    "alt:arc:app:zen.rev.qa[1].sources[1]": {
+      "h": "e3894d4d4404",
+      "t": "워크스페이스와 컨테이너에 관한 Zen의 설명"
+    },
+    "alt:arc:app:zen.rev.qa[2].q": {
+      "h": "f2fada78b60d",
+      "t": "Zen은 휴대폰과 어떻게 연동되나요?"
+    },
+    "alt:arc:app:zen.rev.qa[2].a": {
+      "h": "843341d1ac7c",
+      "t": "**Firefox를 통해서만 연동돼요.** Zen에는 휴대폰 앱이 없지만, FAQ에 따르면 두 기기에서 같은 Mozilla 계정으로 로그인하면 휴대폰의 Firefox와 북마크, 비밀번호, 방문 기록을 공유할 수 있어요."
+    },
+    "alt:arc:app:zen.rev.qa[2].sources[0]": {
+      "h": "77abc0e987b6",
+      "t": "동기화에 관한 Zen FAQ"
+    },
+    "alt:arc:app:brave.intro": {
+      "h": "9ca472970945",
+      "t": "Arc 및 Chrome과 같은 엔진을 사용하는 오픈 소스 브라우저로, 광고 차단 기능이 내장되어 있어요."
+    },
+    "alt:arc:app:brave.good": {
+      "h": "4eb82e8b043a",
+      "t": "**Chrome 확장 프로그램을 다시 설치할 수 있어요.** Brave에서는 탭을 옆으로 배치하고 페이지 두 개를 나란히 열 수도 있어요."
+    },
+    "alt:arc:app:brave.bad": {
+      "h": "cf1a47a0e3da",
+      "t": "**Mac에서 스페이스를 다시 구성해야 해요.** Brave 코드에는 Mac 가져오기 기능으로 가져오는 항목이 나와 있는데, Arc 스페이스는 포함되어 있지 않아요. 대신 프로젝트별로 탭을 그룹화할 수 있어요."
+    },
+    "alt:arc:app:brave.slides[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "왼쪽 사이드바에 탭 다섯 개가 세로로 배치된 Brave. 호수, 산봉우리, 해안 등대 사진이 있는 가상의 잡지 Larkhollow Journal이 표시되어 있어요."
+    },
+    "alt:arc:app:brave.slides[1].alt": {
+      "h": "24924880501c",
+      "t": "로컬 Larkhollow Journal 페이지 위에 Shields 패널을 연 Brave. Shields가 켜져 있고 차단된 추적기, 광고 등이 0개로 표시되어 있어요."
+    },
+    "alt:arc:app:brave.slides[2].alt": {
+      "h": "46833aaba8a3",
+      "t": "로컬 Larkhollow Journal 페이지 위에 Shields 고급 옵션을 연 Brave. 추적기와 광고, HTTPS 업그레이드, 스크립트, 핑거프린팅, 서드파티 쿠키 제어 항목이 표시되어 있어요."
+    },
+    "alt:arc:app:brave.rev.intro": {
+      "h": "26f7996529f2",
+      "t": "**Chrome 확장 프로그램을 포기할 수 없거나 휴대폰에서도 같은 브라우저를 쓰고 싶다면 Brave가 더 나은 선택이지만, 스페이스는 직접 다시 구성해야 해요.**"
+    },
+    "alt:arc:app:brave.rev.good[0]": {
+      "h": "2c049c22e41d",
+      "t": "**Chrome 웹 스토어를 사용할 수 있어요.** Brave의 확장 프로그램 설정에서는 원래 uBlock Origin도 설치할 수 있어요."
+    },
+    "alt:arc:app:brave.rev.good[1]": {
+      "h": "8b516d1e738c",
+      "t": "**휴대폰에서도 Brave를 사용할 수 있어요.** Brave에 따르면 연결된 기기끼리 북마크, 방문 기록, 비밀번호, 열린 탭을 공유할 수 있어요."
+    },
+    "alt:arc:app:brave.rev.good[2]": {
+      "h": "bc34b2dbfda6",
+      "t": "**광고를 차단하기 위해 확장 프로그램을 설치할 필요가 없어요.** Brave에 따르면 Shields는 기본적으로 서드파티 광고와 추적기를 차단해요."
+    },
+    "alt:arc:app:brave.rev.bad[0]": {
+      "h": "ee7585caecbd",
+      "t": "**업무 링크를 어떻게 여는지 확인하세요.** Brave에서는 컨테이너로 링크를 보낼 수 있지만, 기본적으로 꺼져 있는 실험 기능인 “Enable Traffic Control”을 켜야 해요."
+    },
+    "alt:arc:app:brave.rev.bad[1]": {
+      "h": "227a38a4af9c",
+      "t": "**Arc 스페이스는 가져올 수 없어요.** Arc의 링크 목록에서 필요한 페이지를 찾아 Brave의 탭 그룹으로 다시 구성하면 돼요."
+    },
+    "alt:arc:app:brave.rev.bad[2]": {
+      "h": "f63fc3769200",
+      "t": "**시작 페이지에 광고가 표시될 수 있어요.** 한 사용자는 그 때문에 Brave를 그만 쓰게 됐다고 해요."
+    },
+    "alt:arc:app:brave.rev.q[0].text": {
+      "h": "a3b2b252438c",
+      "t": "빠르고 배터리 소모도 적어요. Brave를 쓰면서 광고를 하나도 못 봤어요. 기능이 내장되어 있어서 신경 쓸 필요도 없어요."
+    },
+    "alt:arc:app:brave.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:arc:app:brave.rev.q[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "제가 알기로 Brave는 Chromium 기반 브라우저 중 UBlock Origin에 중요한 Manifest V2를 계속 지원하는 유일한 브라우저예요. 제 사용 방식에는 꼭 필요해요."
+    },
+    "alt:arc:app:brave.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:arc:app:brave.rev.q[2].text": {
+      "h": "899461998427",
+      "t": "전에는 캡차나 Cloudflare 보호 화면이 뜨지 않던 웹사이트에서도 이제 그런 화면이 자주 나타나기 시작했어요."
+    },
+    "alt:arc:app:brave.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:arc:app:brave.rev.q[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "시작 화면에 광고를 넣기 시작한 뒤로 Brave를 그만 썼어요."
+    },
+    "alt:arc:app:brave.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:arc:app:brave.rev.qa[0].q": {
+      "h": "9eef978d0471",
+      "t": "Brave를 쓰려면 계정이 필요한가요?"
+    },
+    "alt:arc:app:brave.rev.qa[0].a": {
+      "h": "a8868b97b566",
+      "t": "**아니요. 동기화할 때도 필요하지 않아요.** Brave에 따르면 비공개 코드로 기기를 연결하고, 각 기기는 공유할 데이터를 보내기 전에 암호화해요."
+    },
+    "alt:arc:app:brave.rev.qa[0].sources[0]": {
+      "h": "04a264695208",
+      "t": "Brave 동기화 방식"
+    },
+    "alt:arc:app:brave.rev.qa[1].q": {
+      "h": "723e0211f35c",
+      "t": "암호화폐 기능을 무시하고 Brave를 쓸 수 있나요?"
+    },
+    "alt:arc:app:brave.rev.qa[1].a": {
+      "h": "2713dd34cd4b",
+      "t": "**네.** 지갑과 리워드 프로그램은 직접 켜기 전까지 아무것도 하지 않아요. Brave를 오랫동안 사용한 한 사람은 암호화폐 거래를 한 적이 없고, 관련 기능이 사용을 방해하지 않는다고 해요."
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[0]": {
+      "h": "199eda0d8bcc",
+      "t": "Brave Rewards"
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[1]": {
+      "h": "e8cc0813617a",
+      "t": "Brave Wallet"
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[2]": {
+      "h": "7ee23a2d8139",
+      "t": "오랫동안 사용한 사용자"
+    },
+    "alt:arc:compat.heading": {
+      "h": "58d67c21934f",
+      "t": "Arc 탭과 설정을 가져올 수 있나요?"
+    },
+    "alt:arc:compat.body": {
+      "h": "68849c4dc888",
+      "t": "**새 브라우저를 확인할 때까지 Arc를 설치된 상태로 두세요.** Zen은 설치된 Arc에서 데이터를 가져와요."
+    },
+    "alt:arc:compat.evidence": {
+      "h": "9b6ac96df1f5",
+      "t": "Zen의 마이그레이션 코드"
+    },
+    "alt:arc:compat.table.takeaway": {
+      "h": "aa509eb2df24",
+      "t": "전환하기 전에 Arc의 링크 목록을 저장하고, Arc를 제거하기 전에 로그인 상태를 확인하세요."
+    },
+    "alt:arc:compat.table.col[0]": {
+      "h": "0fa3af097843",
+      "t": "스페이스와 고정 탭"
+    },
+    "alt:arc:compat.table.col[1]": {
+      "h": "5570a59ade33",
+      "t": "비밀번호와 저장한 링크"
+    },
+    "alt:arc:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 동작"
+    },
+    "alt:arc:compat.table.row[0].c[0]": {
+      "h": "a40124bd38c9",
+      "t": "Zen 설명 기준, 직접 확인하지 않음"
+    },
+    "alt:arc:compat.table.row[0].c[1]": {
+      "h": "7f7e83305f1b",
+      "t": "가져오기 코드에 명시됨, 직접 확인하지 않음"
+    },
+    "alt:arc:compat.table.row[0].c[2]": {
+      "h": "6aa11924c0fd",
+      "t": "Zen의 릴리스 노트와 코드에는 스페이스, 고정 탭, 폴더, 탭 이름을 가져온다고 나와 있어요. 고정하지 않은 탭은 건너뛰며, Arc의 링크 목록에서 확인할 수 있어요."
+    },
+    "alt:arc:compat.table.row[1].c[0]": {
+      "h": "a945af4a0097",
+      "t": "스페이스는 가져오지 않음"
+    },
+    "alt:arc:compat.table.row[1].c[1]": {
+      "h": "bc1c29a467ae",
+      "t": "확인되지 않음"
+    },
+    "alt:arc:compat.table.row[1].c[2]": {
+      "h": "136be1465d58",
+      "t": "Arc의 링크 목록에서 필요한 페이지를 열고 직접 탭 그룹에 넣으세요. 링크 목록에는 비밀번호가 포함되지 않아요. 같은 스토어에서 Chrome 확장 프로그램을 다시 설치할 수 있어요."
+    },
+    "alt:arc:cred[0].text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:arc:cred[1].text": {
+      "h": "2a3cf956b3d0",
+      "t": "자체 테스트 페이지이므로 Brave의 Shields 패널에는 차단된 항목이 0개로 표시돼요."
+    },
+    "cmp:arc:gridIntro": {
+      "h": "014e91e6ce88",
+      "t": "**Zen은 Arc와 더 비슷한 느낌이에요.** Brave에서는 Chrome 확장 프로그램을 사용할 수 있고 휴대폰 앱도 있어요."
+    },
+    "cmp:arc:takeaway": {
+      "h": "e3b1a11e7023",
+      "t": "스페이스 때문에 Arc를 사용했다면 Zen을 선택하세요. **먼저 사용해 볼 브라우저로 Zen을 추천해요.**\n\nChrome 확장 프로그램에 의존하거나 휴대폰에서도 같은 브라우저를 쓰고 싶다면 Brave를 선택하세요.\n\nArc에서 비밀번호와 확장 프로그램을 가져오고 같은 회사의 브라우저를 계속 쓰고 싶다면 Dia를 선택하세요."
+    },
+    "cmp:arc:method": {
+      "h": "e8be60c7d0dd",
+      "t": "마지막 업데이트: 2026년 12월. 기능 표에서는 Arc, Zen, Brave를 다룹니다. 답변은 제작사 웹사이트, 문서, 릴리스 노트, 공개 코드와 Arc에 관한 공개 보고서를 바탕으로 작성했습니다. 2026년 12월 23일에 Brave 1.101.68에서 이전 탭, 링크 미리보기, 선택한 공간에서 링크 열기를 직접 테스트했습니다. 2026년 12월 23일에는 Zen 1.27.1b에서 Glance를 직접 사용해 봤습니다. Shift-click을 하자 테스트 링크가 페이지 위에 열렸습니다. Arc 종료에 관한 내용은 종료 당일에 확인한 제작사 웹사이트에서 가져왔습니다. Arc가 이미 종료된 상태라 Arc를 사용하거나 Zen으로 가져오기를 시도할 수 없었습니다. Arc에서 확인할 수 없어 북마크와 컴퓨터 간 동기화는 기능 표에서 제외했습니다. Zen의 가져오기 항목은 릴리스 노트와 소스 코드를 바탕으로 했습니다. 목록에는 일부 Arc 사용자가 원하는 Arc 공간 가져오기와 같은 항목이 반영되어 있어, 이 등급은 Chrome 페이지의 등급과 다릅니다. Zen의 동영상 관련 답변은 Mac과 Windows에 해당합니다. Arc 공간 관련 Brave의 ‘아니요’ 답변은 버전 1.101.67의 Mac 가져오기 코드에서 확인했습니다. 위의 기능 13개 중 Brave에서 아직 확인되지 않은 항목 1개는 확인될 때까지 0점으로 계산합니다."
+    },
+    "cmp:arc:row:a-space-for-each-project.note": {
+      "h": "7954db48262c",
+      "t": "Brave: 이름을 지정할 수 있는 탭 그룹."
+    },
+    "cmp:arc:row:different-sign-ins-side-by-side.note": {
+      "h": "add0aaf0ff88",
+      "t": "Brave에는 컨테이너가 있지만 기본적으로 꺼져 있어요. 두 번째 프로필 창을 사용할 수도 있어요."
+    },
+    "cmp:arc:row:folders-for-tabs.note": {
+      "h": "adf266bb1cbc",
+      "t": "Brave: 탭 그룹."
+    },
+    "cmp:arc:row:peek-at-a-link-without-leaving-the-page.note": {
+      "h": "936e242f632f",
+      "t": "Zen: Glance라는 기능이에요. Brave에서는 마우스를 올리거나 오른쪽 클릭 메뉴를 열거나 Shift-click을 해도 미리보기가 나타나지 않았어요. 다만 분할 보기로 페이지 옆에 링크를 열 수 있어요. Option-click이나 가운데 클릭은 테스트하지 않았어요."
+    },
+    "cmp:arc:row:chrome-extensions.note": {
+      "h": "bd31459968d5",
+      "t": "Zen: Firefox 부가 기능을 사용해요."
+    },
+    "cmp:arc:row:old-tabs-cleared-away.note": {
+      "h": "744c8f5e2c02",
+      "t": "Zen: 사용하지 않는 탭을 보관 처리해요. Brave 설정에서 “archive”, “close”, “inactive”를 검색했지만 오래된 탭을 자동으로 닫거나 보관하는 옵션은 찾지 못했어요. Memory Saver는 탭을 유지하면서 메모리를 확보해요."
+    },
+    "cmp:arc:row:pinned-tabs-that-stay-put.note": {
+      "h": "b2fd40a25209",
+      "t": "Brave: 닫기 단축키를 누르면 고정 탭도 닫힙니다. 변경이 예정되어 있습니다."
+    },
+    "cmp:arc:row:links-that-open-in-the-right-space.note": {
+      "h": "6f612cf8e7c5",
+      "t": "Brave: 기본적으로 꺼져 있는 실험용 플래그를 켜야만 사용할 수 있습니다. 규칙 하나를 설정하자 테스트 링크가 올바른 컨테이너에서 열렸습니다."
+    },
+    "cmp:arc:row:two-pages-side-by-side.note": {
+      "h": "a064a52c7f58",
+      "t": "Zen: 최대 4개입니다."
+    },
+    "cmp:arc:row:change-how-a-site-looks.note": {
+      "h": "973de7061c7b",
+      "t": "Zen: Boosts라고도 합니다. Brave: 확장 프로그램을 사용합니다."
+    },
+    "cmp:arc:row:netflix-and-other-protected-video.note": {
+      "h": "939586de33a7",
+      "t": "Zen은 버전 1.28b에서 보호된 동영상을 재생할 수 있다고 합니다. 직접 테스트하지는 않았습니다. Brave는 보호된 동영상에 Netflix가 사용하는 구성 요소인 Widevine을 설치하기 전에 확인을 요청한다고 합니다. Arc에서는 이 점을 확인하지 못했습니다."
+    },
+    "cmp:arc:row:your-arc-spaces-imported.note": {
+      "h": "d3ef42d8b295",
+      "t": "Brave의 코드에는 Mac 가져오기 도구가 옮기는 항목이 나와 있는데, Arc 스페이스는 포함되어 있지 않습니다. Arc: 이 내용은 Arc를 떠나는 경우에 관한 것이므로 해당하지 않습니다."
+    },
+    "cmp:arc:fb[0].love": {
+      "h": "bd22666ddc63",
+      "t": "**탭을 다루는 방식.**"
+    },
+    "cmp:arc:fb[0].miss": {
+      "h": "381f383c96dc",
+      "t": "**장기 프로젝트를 진행할 때 탭이 사라지는 점을 불편해하는 사용자도 있습니다.**"
+    },
+    "cmp:arc:fb[0].q[0].text": {
+      "h": "27dca654fec0",
+      "t": "처음 알게 됐을 때 정말 놀라웠어요"
+    },
+    "cmp:arc:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:arc:fb[0].q[1].text": {
+      "h": "e323376c7b4e",
+      "t": "탭 관리 기능이 정말 많이 그리웠어요"
+    },
+    "cmp:arc:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:arc:fb[0].q[2].text": {
+      "h": "1017d716fb9c",
+      "t": "오래 진행 중인 프로젝트가 너무 많아요"
+    },
+    "cmp:arc:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:arc:fb[1].love": {
+      "h": "e77e7460b690",
+      "t": "**Arc 같은 느낌입니다.**"
+    },
+    "cmp:arc:fb[1].miss": {
+      "h": "b9e7e0fb0d2b",
+      "t": "**속도와 제대로 표시되는 사이트.** Zen은 Firefox 엔진을 사용하므로 일부 사이트가 제대로 표시되지 않을 수 있습니다."
+    },
+    "cmp:arc:fb[1].q[0].text": {
+      "h": "ee82122657af",
+      "t": "Firefox 기반이지만 Arc를 거의 그대로 대체할 수 있어요"
+    },
+    "cmp:arc:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:arc:fb[1].q[1].text": {
+      "h": "c394c82bf621",
+      "t": "사용자 경험이 마음에 들어요. 여러 면에서는 Arc보다도 더 좋습니다. 하지만 M1 Max에서 쓰기에는 너무 느려요"
+    },
+    "cmp:arc:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:arc:fb[1].q[2].text": {
+      "h": "69bbcfce49bb",
+      "t": "Firefox 엔진에서는 거의 모든 대화형 웹사이트가 보기 좋지 않아요"
+    },
+    "cmp:arc:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:arc:fb[2].love": {
+      "h": "9ef2668987ba",
+      "t": "**익숙한 환경**과 계속 사용할 수 있는 확장 프로그램."
+    },
+    "cmp:arc:fb[2].miss": {
+      "h": "a272b568ea13",
+      "t": "**더 간편한 시작.**"
+    },
+    "cmp:arc:fb[2].q[0].text": {
+      "h": "dd1682fd0eff",
+      "t": "일단 Brave를 선택했어요. uBlock Origin을 포기할 수 없거든요"
+    },
+    "cmp:arc:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:arc:fb[2].q[1].text": {
+      "h": "65ffb2954cfa",
+      "t": "Brave 자체 기능을 대부분 끄고 나니 만족스럽게 쓰고 있어요"
+    },
+    "cmp:arc:fb[2].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:arc:trial.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**Zen은 Chrome과 Brave보다 3배 넘게 빠르게 썸네일 페이지를 그렸습니다.** 긴 설명서와 큰 표도 가장 먼저 표시했습니다. 등급은 달랐지만 Chrome과 Brave는 세 항목 모두에서 비슷한 결과를 보였습니다."
+    },
+    "cmp:arc:trial.method": {
+      "h": "1bd078dc1e7d",
+      "t": "2026년 12월 23일 · M4, 16 GB, macOS 26.6.2가 설치된 Mac mini에서 테스트했습니다. Chrome 159.0.8154.113, Brave 1.101.68, Zen 1.27.1b를 새로 만든 로그인하지 않은 프로필에서 실행하고, 해당 Mac에 저장된 자체 테스트 페이지를 열었습니다. 각 브라우저에서 일반 탭 하나를 사용했습니다. Zen 창은 나머지 두 브라우저보다 작았지만, 테스트한 영역은 세 브라우저 모두 같은 크기였고 완전히 보였습니다. 각 작업 직전과 직후에 측정한 창 영역을 가리는 항목이 없는지 확인했습니다. Zen은 Mac에 저장된 페이지에서 개발자 모드를 자동으로 켭니다. 테스트 페이지에서는 이 기능을 껐습니다. 테스트 중 macOS 알림이 화면에 표시되었을 가능성이 있습니다. 알림은 세 브라우저 창 바깥에 있었습니다. 소프트웨어 업데이트 프로그램이 실행 중이어서 한 차례 다시 측정했습니다. 세 브라우저 모두 같은 방식으로 업데이트 프로그램 실행 여부를 확인했습니다. Chrome과 Brave에서는 업데이트 프로그램 자체 로그가 변경되었는지도 확인했습니다. Zen에서는 이 두 번째 확인을 하지 못했습니다. 브라우저를 두 차례 측정했습니다. 첫 번째 실행에서는 Zen이 작은 창으로 페이지를 열고 안내 문구가 페이지 일부를 가렸기 때문에 두 번째 결과만 사용했습니다."
+    },
+    "cmp:arc:trial.gn[Zen]": {
+      "h": "0ecaab76f49a",
+      "t": "Chrome, Brave, Zen을 서로 비교해 측정했습니다. 이번 테스트에는 Arc가 포함되지 않았으므로 등급으로 Arc와의 차이를 알 수 없습니다."
+    },
+    "cmp:arc:trial.gn[Brave]": {
+      "h": "0ecaab76f49a",
+      "t": "Chrome, Brave, Zen을 서로 비교해 측정했습니다. 이번 테스트에는 Arc가 포함되지 않았으므로 등급으로 Arc와의 차이를 알 수 없습니다."
+    },
+    "cmp:arc:qa[0][0]": {
+      "h": "131ffde6f024",
+      "t": "Arc를 삭제하기 전에 무엇을 해야 하나요?"
+    },
+    "cmp:arc:qa[0][1]": {
+      "h": "de833232ed99",
+      "t": "**옮기는 동안 Arc를 설치된 상태로 두세요.** 제작사는 모든 계정을 폐쇄했고 30일 이내에 개인 데이터를 삭제한다고 밝혔지만, 기기에 저장된 Arc 데이터는 그대로 남습니다. 새 브라우저로 가져오세요. Arc 프로필을 따로 사용했다면 Zen에서 “All profiles”를 선택하세요. 그런 다음 Arc를 한 번 열어 보세요. 로그인하지 않은 화면에서도 탭을 링크 목록으로 내보낼 수 있으니 이것도 저장해 두세요.\n\n**Arc 계정에만 저장되어 있던 항목은 이미 접근할 수 없을 수도 있습니다.** Easels에 작업을 저장했다면 공유했거나 다른 곳에 저장한 사본을 찾아보세요. 링크 목록에는 해당 항목이 포함되지 않을 수 있습니다."
+    },
+    "cmp:arc:qa[0][2]": {
+      "h": "cd8666522215",
+      "t": "The Browser Company의 공지"
+    },
+    "cmp:arc:qa[1][0]": {
+      "h": "5b66b0614b01",
+      "t": "스페이스도 정말 옮겨지나요?"
+    },
+    "cmp:arc:qa[1][1]": {
+      "h": "255d46eb11eb",
+      "t": "Zen은 Arc가 설치된 상태라면 고정 탭, 폴더, 이름을 바꾼 탭과 함께 스페이스도 가져올 수 있다고 합니다. Arc가 이미 종료된 상태라 직접 시도해 보지는 못했습니다. **고정하지 않은 탭은 옮겨지지 않으므로** 링크 목록에서 가져오세요. 5단계보다 깊은 폴더는 한 단계로 합쳐지고, 즐겨찾기는 Zen에서 맨 위에 표시되는 사이트 모음인 Essentials로 바뀝니다.\n\nBrave의 Mac 가져오기 도구는 Arc 스페이스를 옮기지 않으므로 Arc의 링크 목록을 사용해 프로젝트마다 탭 그룹을 다시 만들어야 합니다. 시간을 넉넉히 잡으세요. 오래된 탭을 정리하기 좋은 기회이기도 합니다."
+    },
+    "cmp:arc:qa[1][2]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen 출시 노트"
+    },
+    "cmp:arc:qa[2][0]": {
+      "h": "9d134953a0cd",
+      "t": "Dia는 어떤가요?"
+    },
+    "cmp:arc:qa[2][1]": {
+      "h": "81bb859806e5",
+      "t": "Dia는 Arc 제작사가 Arc를 대체하기 위해 만든 브라우저입니다. The Browser Company에 따르면 Dia는 Mac과 Windows에서 비밀번호, 방문 기록, 스페이스, 폴더, 고정 탭, 확장 프로그램을 가져올 수 있습니다. 스페이스는 Dia에서 프로필로 바뀝니다. AI 기능 없이 무료로 사용할 수 있으며, 유료 요금제는 월 $10부터 시작합니다. 오픈 소스가 아니므로 여기서 등급을 매기지 않았습니다."
+    },
+    "cmp:arc:qa[2][2]": {
+      "h": "b47bdeea7e86",
+      "t": "Dia 요금제"
+    },
+    "cmp:arc:qa[3][0]": {
+      "h": "1c03096eef57",
+      "t": "Arc를 계속 사용할 수 있나요?"
+    },
+    "cmp:arc:qa[3][1]": {
+      "h": "fd2096aa42df",
+      "t": "아니요. 2026년 12월 22일에 Mac과 Windows에서 작동을 멈췄고 계정도 폐쇄되었습니다. Arc Search는 iPhone에서 기본 브라우저로 계속 사용할 수 있습니다. Android 버전은 Play Store에서 내려갔습니다. 아직 설치되어 있다면 설정에서 열린 탭을 내보내세요."
+    },
+    "cmp:arc:qa[3][2]": {
+      "h": "cd8666522215",
+      "t": "The Browser Company의 공지"
+    },
+    "cmp:arc:qa[4][0]": {
+      "h": "6614f57f3412",
+      "t": "탭을 아직 내보낼 수 있나요?"
+    },
+    "cmp:arc:qa[4][1]": {
+      "h": "c461bf271979",
+      "t": "네, Arc가 아직 설치되어 있다면 가능합니다. Zen 또는 Dia로 가져온 다음 Arc를 열고 링크 목록도 내보내세요."
+    },
+    "cmp:arc:qa[4][2]": {
+      "h": "cd8666522215",
+      "t": "The Browser Company의 공지"
+    },
+    "cmp:arc:qa[5][0]": {
+      "h": "61fe29e6ee31",
+      "t": "Zen은 Arc와 같은 사람들이 만들었나요?"
+    },
+    "cmp:arc:qa[5][1]": {
+      "h": "e6cbb7bb3c18",
+      "t": "아니요. Firefox 기반의 독립 오픈 소스 프로젝트입니다. Dia는 Arc 제작사가 만들었습니다."
+    },
+    "cmp:arc:qa[5][2]": {
+      "h": "9390977bb7e4",
+      "t": "Zen 소스 코드"
+    },
+    "cmp:arc:qa[6][0]": {
+      "h": "151762d330e0",
+      "t": "Zen도 종료될까요?"
+    },
+    "cmp:arc:qa[6][1]": {
+      "h": "e1d390ea000e",
+      "t": "종료되지 않는다고 장담할 수는 없습니다. 하지만 소스 코드가 공개되어 있어 다른 사람들이 이어서 개발할 수 있습니다. Arc에서는 불가능했던 일입니다."
+    },
+    "cmp:arc:qa[6][2]": {
+      "h": "9390977bb7e4",
+      "t": "Zen 소스 코드"
+    },
+    "cmp:arc:qa[7][0]": {
+      "h": "c10f34e7c353",
+      "t": "Boosts를 대신할 기능은 무엇인가요?"
+    },
+    "cmp:arc:qa[7][1]": {
+      "h": "31f53ec8f1e1",
+      "t": "Zen 출시 노트에 사이트의 모양을 바꾸는 자체 기능인 Boosts가 소개되어 있습니다. Arc에서 Zen으로 가져올 수 있는 항목에는 Boosts가 없으므로 다시 설정해야 합니다."
+    },
+    "cmp:arc:qa[7][2]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen 출시 노트"
+    },
+    "gr:alternatives/arc:Arc:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "Arc는 2026년 12월 22일에 종료되었으며, 북마크와 설정을 옮기는 테스트를 할 설치본이 없었습니다."
+    },
+    "gr:alternatives/arc:Arc:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/arc:Arc:Development.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc는 2026년 12월 22일에 Mac과 Windows에서 작동을 멈췄습니다."
+    },
+    "gr:alternatives/arc:Arc:Development.st": {
+      "h": "4bc7f76d36ad",
+      "t": "더 이상 사용할 수 없음"
+    },
+    "gr:alternatives/arc:Arc:Features.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc는 2026년 12월 22일 Mac과 Windows에서 작동을 멈췄습니다."
+    },
+    "gr:alternatives/arc:Arc:Features.st": {
+      "h": "4bc7f76d36ad",
+      "t": "더 이상 이용할 수 없음"
+    },
+    "gr:alternatives/arc:Arc:Overall.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc는 2026년 12월 22일 Mac과 Windows에서 작동을 멈췄습니다."
+    },
+    "gr:alternatives/arc:Arc:Overall.st": {
+      "h": "4bc7f76d36ad",
+      "t": "더 이상 이용할 수 없음"
+    },
+    "gr:alternatives/arc:Arc:Performance.s": {
+      "h": "ba844dc90fd0",
+      "t": "Arc는 2026년 12월 22일 Mac과 Windows에서 작동을 멈춰서 시간을 측정할 수 없었습니다."
+    },
+    "gr:alternatives/arc:Arc:Performance.st": {
+      "h": "4bc7f76d36ad",
+      "t": "더 이상 이용할 수 없음"
+    },
+    "gr:alternatives/arc:Brave:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "Arc는 2026년 12월 22일 서비스를 종료했으며, 북마크와 설정을 가져오는 테스트에 사용할 설치된 사본이 없었습니다."
+    },
+    "gr:alternatives/arc:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/arc:Zen:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "Arc는 2026년 12월 22일 서비스를 종료했으며, 북마크와 설정을 가져오는 테스트에 사용할 설치된 사본이 없었습니다."
+    },
+    "gr:alternatives/arc:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    }
+  }
+}

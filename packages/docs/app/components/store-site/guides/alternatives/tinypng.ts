@@ -70,7 +70,7 @@ export const tinypngAlternatives: AlternativesGuide = {
   apps: {
     mazanoke: {
       intro:
-        "A free web app that **shrinks a batch of pictures in your browser**, on your own device, with no account and nothing to upload.",
+        "MAZANOKE **shrinks a batch of pictures in your browser**. There’s no sign-up and nothing to upload.",
       slides: [
         {
           src: "/store-preview/guides/tinypng/batch-mazanoke.webp",
@@ -144,7 +144,7 @@ export const tinypngAlternatives: AlternativesGuide = {
     },
     squoosh: {
       intro:
-        "A free web app that shrinks one picture on your own computer while you **compare before and after**.",
+        "Squoosh lets you **compare before and after** as you compress one picture at a time on your computer.",
       slides: [
         clipSlide(squooshColors),
         clipSlide(squooshQuality),

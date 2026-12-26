@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "b4082ac3d5b8",
-      "t": "**Google Photos 仍是备份家人照片并让它们可搜索的最省事方式。** **Ente Photos** 和 **Immich** 提供同类搜索，但控制权更多：Ente 加密你的库并可替你托管，Immich 把一切放在你自己照看的服务器上。"
+      "h": "9f9aad7be804",
+      "t": "**选择 Ente Photos 加密备份全家人的照片**，无需管理服务器；如果您想把原图存到自己的硬盘上，可以选择 Immich。这两款完整应用都提供熟悉的时间线、相册和人脸分组。"
     },
     "alt:google-photos:overview": {
-      "h": "9e48470bc3ff",
-      "t": "**Ente 是更容易的搬法，因为它能替你托管图库，有 10 GB 免费额度。** Immich 永远需要你自己的服务器，适合由懂服务器的人保管的大图库。"
+      "h": "ea445216d57e",
+      "t": "Ente 提供最多 10 GB 的免费存储空间。Immich 完整版需要有人运行服务器，并为照片库保留第二份副本。"
     },
     "alt:google-photos:orig.intro": {
-      "h": "08445a376195",
-      "t": "Google 的照片库，手机和网页都能用，搜索能凭半记得的细节找到一张图。"
+      "h": "91f36df39653",
+      "t": "Google 为手机和网页提供的照片库，支持**根据依稀记得的细节搜索照片**。"
     },
     "alt:google-photos:orig.slides[0].alt": {
       "h": "edff80f58fc6",
@@ -21,12 +21,12 @@
       "t": "Google Photos 的文档页面，有收据、笔记和食谱的分组"
     },
     "alt:google-photos:orig.rev.intro": {
-      "h": "61b509383518",
-      "t": "Google Photos 对你几乎没要求：备份一开，新照片自己离开手机，**你不用整理任何相册就能搜索它们。**"
+      "h": "73d49c96be1c",
+      "t": "开启备份后，Google Photos 会自动上传新照片。**无需整理任何相册，也能通过搜索找到照片。**"
     },
     "alt:google-photos:orig.rev.good[0]": {
-      "h": "00d641a6b19f",
-      "t": "**搜索是人们留下来的原因。** 输入地点或“beach”这样的主题，它就能找到那张图。在有人脸分组的地方，你可以给一张脸起名，按人搜索。"
+      "h": "b10d2adbfc42",
+      "t": "**按地点、主题或人物搜索。**输入“beach”查找一次旅行；支持人脸分组时，也可以按人脸名称搜索。"
     },
     "alt:google-photos:orig.rev.good[1]": {
       "h": "3f946885a324",
@@ -37,8 +37,8 @@
       "t": "**家庭共享能自己运行。** 一位家长共享的相册会自动加入女儿的照片，并送到她祖父母的相框里。"
     },
     "alt:google-photos:orig.rev.bad[0]": {
-      "h": "60419a7c44bd",
-      "t": "**空间用完可能挡住邮件。** Photos 与 Gmail 和 Drive 共用 15 GB 免费空间。填满后备份会停，Gmail 也可能停。"
+      "h": "78a2662e7afa",
+      "t": "**空间不足可能导致电子邮件无法使用。**Gmail 和 Drive 与照片共用免费的 15 GB 空间。空间用满后，照片备份会停止，Gmail 也可能无法使用。"
     },
     "alt:google-photos:orig.rev.bad[1]": {
       "h": "8fe774b78011",
@@ -105,8 +105,8 @@
       "t": "我停付存储费，Google 会删我的照片吗？"
     },
     "alt:google-photos:orig.rev.qa[1].a": {
-      "h": "ed7a5eaecb26",
-      "t": "看你存了多少。超过免费的 15 GB，新照片就停止备份。超额两年，Google 可能删掉里面的东西。它说至少提前三个月警告。"
+      "h": "d29cf824dd87",
+      "t": "超过免费的 15 GB 后，新照片将停止备份。超过限额两年后，Google 可能会删除已有文件，并表示会至少提前三个月发出通知。"
     },
     "alt:google-photos:orig.rev.qa[1].sources[0]": {
       "h": "4bd2d4396d3a",
@@ -117,8 +117,8 @@
       "t": "我能一次下载 Google Photos 的全部内容吗？"
     },
     "alt:google-photos:orig.rev.qa[2].a": {
-      "h": "dc6b4cedcce9",
-      "t": "可以。在 Google Takeout 里选择 Google Photos。一人把整个图库拿了回来，另一人报告照片缺失。"
+      "h": "06a2c3ed43bc",
+      "t": "在 Google Takeout 中选择 Google Photos，即可申请导出整个照片库。有人成功取回了所有内容，也有人报告照片缺失。"
     },
     "alt:google-photos:orig.rev.qa[2].sources[0]": {
       "h": "aafc93253ae5",
@@ -133,52 +133,76 @@
       "t": "另一篇 Hacker News 帖子"
     },
     "alt:google-photos:app:ente.intro": {
-      "h": "183de27b4966",
-      "t": "一款加密照片库，有手机备份、人脸分组和共享相册，由 Ente 托管或在自己的服务器运行。"
+      "h": "6dd24cfd6d72",
+      "t": "**带手机备份功能的加密照片库**，支持人脸分组和共享相册，可由 Ente 托管，也可在自己的服务器上运行。"
     },
     "alt:google-photos:app:ente.slides[0].alt": {
       "h": "fe8a84cb08c2",
       "t": "网页浏览器里的 Ente Photos 照片库，按日期排着 18 张动物、风景、植物和星云照片"
     },
+    "alt:google-photos:app:ente.slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:google-photos:app:ente.slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "欧洲航天局、NASA 和 J. Hester（亚利桑那州立大学）"
+    },
+    "alt:google-photos:app:ente.slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
     "alt:google-photos:app:ente.slides[1].alt": {
       "h": "6b1fdbbb19ef",
       "t": "网页浏览器里打开的 Ente Photos 相册，有狐狸、猫头鹰、老巴士和两张星云共五张照片"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "欧洲航天局、NASA 和 J. Hester（亚利桑那州立大学）"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
     },
     "alt:google-photos:app:ente.rev.intro": {
       "h": "4a2865827662",
       "t": "Ente Photos 最接近 Google Photos 那种放手不管的感觉，因为**Ente 能替你托管图库并保持加密。**"
     },
     "alt:google-photos:app:ente.rev.good[0]": {
-      "h": "e0d3b961a2e5",
-      "t": "**可以选备份哪些相册。** Ente 说新照片会在后台以原始画质上传。在 iPhone 和部分 Android 手机上，这类上传可能不稳定。"
+      "h": "e9116f34eea3",
+      "t": "**选择要备份的相册。**Ente 表示会在后台上传原图，但在 iPhone 和部分 Android 手机上，上传可能不稳定。"
     },
     "alt:google-photos:app:ente.rev.good[1]": {
-      "h": "3cbd2b9edf15",
-      "t": "**搜索感觉像 Google 的。** Magic search 按你输入的描述找物体、场景和颜色，相似的脸会被分组方便你给人起名。两者都要先在手机或桌面应用里打开开关。"
+      "h": "9494b78185d1",
+      "t": "**按人物、物体、场景或颜色查找照片。**请先在手机或桌面应用中启用人脸分组和 Magic 搜索。"
     },
     "alt:google-photos:app:ente.rev.good[2]": {
       "h": "0dd5ebad6a98",
       "t": "**家人可以往相册里加照片。** 有 Ente 账户的人能以协作者身份往共享相册贡献自己的照片，其他人则可通过链接查看。"
     },
     "alt:google-photos:app:ente.rev.bad[0]": {
-      "h": "9c0321c94fee",
-      "t": "**免费空间有限。** 免费套餐总共放 10 GB。再多要么付费，要么自己跑服务器和硬盘。"
+      "h": "8be9edfc5f15",
+      "t": "**免费方案提供 10 GB 空间。**超出后，您可以付费购买存储空间，也可以使用自己的服务器和硬盘。"
     },
     "alt:google-photos:app:ente.rev.bad[1]": {
       "h": "7f3d90d08afe",
       "t": "**网页应用功能少。** 人脸分组和 Magic search 在手机和桌面应用里运行，不在托管网页应用里。"
     },
     "alt:google-photos:app:ente.rev.bad[2]": {
-      "h": "fafbeeb7b0a1",
-      "t": "**编辑很基础。** 可以裁剪、摆正、调光和颜色，加涂画、文字或贴纸，存为副本。没有只模糊照片一部分的工具。"
+      "h": "f96b0cc6e5cc",
+      "t": "**基本编辑会另存为副本。**您可以裁剪、拉直、调整光线和颜色，还可以添加涂鸦、文字或贴纸，但无法只模糊某个区域。"
     },
     "alt:google-photos:app:ente.rev.qa[0].q": {
       "h": "a3d9c9338a5f",
       "t": "我能和没有 Ente 账户的人共享照片吗？"
     },
     "alt:google-photos:app:ente.rev.qa[0].a": {
-      "h": "ce0acb3053bd",
-      "t": "可以。Ente 让你用链接共享照片，任何人都能在浏览器打开，不用应用不用账户。还可以给链接加密码并设结束日期，到期链接失效。"
+      "h": "dabe4cff61a9",
+      "t": "可以。任何拥有链接的人都能在浏览器中打开，无需安装应用或登录。您可以为链接设置密码和到期日期。"
     },
     "alt:google-photos:app:ente.rev.qa[0].sources[0]": {
       "h": "76006d8657c9",
@@ -205,8 +229,8 @@
       "t": "我搜什么、我的人脸分组谁能看到？"
     },
     "alt:google-photos:app:ente.rev.qa[2].a": {
-      "h": "bee077fa3cbb",
-      "t": "在手机或桌面应用里打开识别功能并让它们在设备上扫完照片后，Magic search 和人脸识别都在你的设备上运行。它们不在网页应用里。Ente 的指南说，你的照片和搜索词不会以未加密形式离开设备。"
+      "h": "cf69b7d6e459",
+      "t": "在手机或电脑上启用 Magic 搜索和人脸识别后，应用会在本地处理照片。Ente 表示，照片和搜索词都不会以未加密的形式离开设备。"
     },
     "alt:google-photos:app:ente.rev.qa[2].sources[0]": {
       "h": "e5cf5f32873f",
@@ -221,16 +245,16 @@
       "t": "我能把 Google Photos 图库搬进 Ente Photos 吗？"
     },
     "alt:google-photos:app:ente.rev.qa[3].a": {
-      "h": "ed9b0b088d5f",
-      "t": "可以，在 Ente 桌面应用或官网，不在手机应用里。把 Google Takeout 下载的每一部分解压到同一个文件夹，子文件夹保持原样。Ente 需要每张照片旁边有 Google 为它生成的详情文件。"
+      "h": "589136652185",
+      "t": "请使用 Ente 桌面应用或网站，因为手机应用无法导入 Takeout。将所有压缩包解压到同一个文件夹，并保留子文件夹结构，让每张照片都与对应的详情文件放在一起。"
     },
     "alt:google-photos:app:ente.rev.qa[3].sources[0]": {
       "h": "75445a775127",
       "t": "Ente Photos 关于 Google Takeout 元数据"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "aa4d0245ffb7",
-      "t": "一款在自己服务器上运行的免费照片库，有手机应用、人脸搜索和共享相册。本指南介绍的是 immich.app 的完整版。Agent-Native 版本运行在一台 Intel 或 AMD Linux 电脑上，用 Docker。按描述搜照片、人脸分组和地图都关着。它没为其他设备连接做设置。Agent-Native 版本的手机备份和共享相册我们还没试。"
+      "h": "d60ed0ab77f1",
+      "t": "immich.app 提供的完整版支持**在自己的服务器上进行手机备份、人脸搜索和共享相册**。Agent-Native 版本可在一台安装 Docker 的 Intel 或 AMD Linux 电脑上运行，不支持人脸分组、地图或按描述搜索。"
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -249,20 +273,20 @@
       "t": "Immich 在你掌控的硬盘上给了你 Google Photos 的舒适，但**你成了那个让服务器保持运行的人。**"
     },
     "alt:google-photos:app:immich.rev.good[0]": {
-      "h": "85ee7f7cece1",
-      "t": "**找照片很熟悉。** Immich 的指南描述了按脸或主题搜索和浏览地图。一位用户留着 Google Photos 只为编辑。"
+      "h": "45d0f1a26158",
+      "t": "**查找照片的方式很熟悉。**Immich 的指南介绍了按人脸或主题搜索以及浏览地图的功能，不过有位用户仍会使用 Google Photos 编辑照片。"
     },
     "alt:google-photos:app:immich.rev.good[1]": {
-      "h": "d2f5eb1ebbcf",
-      "t": "**不用新订阅也能加存储。** Immich 对你自己硬盘上的空间不收月费。电脑、电费和图库第二份副本的预算要留好。"
+      "h": "15bd0c845828",
+      "t": "**使用自己的硬盘无需支付月度存储费。**请为电脑、电费和照片库的第二份副本留出预算。"
     },
     "alt:google-photos:app:immich.rev.good[2]": {
       "h": "c17ed9a3cecc",
       "t": "**朋友不用加入也能加照片。** Immich 的共享指南说，可以给相册链接打开访客上传。"
     },
     "alt:google-photos:app:immich.rev.bad[0]": {
-      "h": "94ec7d5c7959",
-      "t": "**软件要自己照看。** Immich 推荐 Linux，更新要你读了发布说明自己装。几位用户觉得更新棘手。"
+      "h": "ea3fd8ec3867",
+      "t": "**您需要自行处理更新，几位用户觉得这有些棘手。**Immich 推荐使用 Linux，并建议更新前阅读版本说明。"
     },
     "alt:google-photos:app:immich.rev.bad[1]": {
       "h": "53160140b46e",
@@ -329,8 +353,8 @@
       "t": "Immich 需要贵电脑吗？"
     },
     "alt:google-photos:app:immich.rev.qa[1].a": {
-      "h": "a42ddfbdb01f",
-      "t": "Immich 开发商推荐 8 GB 内存。他们要求至少 6 GB，不过关掉人脸识别等功能，4 GB 也能跑。备份空间也要留。"
+      "h": "0b9ecfee8dd1",
+      "t": "开发者建议使用 8 GB 内存，最低需要 6 GB；如果关闭人脸识别等功能，4 GB 也可能够用。也请为备份预留空间。"
     },
     "alt:google-photos:app:immich.rev.qa[1].sources[0]": {
       "h": "b1ceb1d77bab",
@@ -341,16 +365,16 @@
       "t": "Agent-Native 版 Immich 会备份我的手机吗？"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "e507d51cc7e3",
-      "t": "Agent-Native 版本的手机备份我们还没试。它运行在一台电脑上，没设置为接收手机连接。"
+      "h": "51bf5d4e3afb",
+      "t": "我们尚未在 Agent-Native 版本中试用手机备份或共享相册。它只能在一台电脑上运行，且未配置为接受手机连接。"
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
-      "h": "c2dfcd78e2e2",
-      "t": "“应用和模组”里的 Immich"
+      "h": "5d96070bf410",
+      "t": "捆绑服务器的网络设置"
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[1]": {
-      "h": "e8b8ef53a750",
-      "t": "Immich 关于手机备份"
+      "h": "f5abf10f7f5a",
+      "t": "Immich 的手机备份代码"
     },
     "alt:google-photos:out:ente.action": {
       "h": "288f27b2f01d",
@@ -361,16 +385,16 @@
       "t": "你能把 Google Photos 图库带走吗？"
     },
     "alt:google-photos:compat.body": {
-      "h": "1ee33a929f01",
-      "t": "**Ente 是更容易的搬法，因为桌面应用或官网会自己导入 Takeout 下载。** Immich 需要单独的命令行工具，适合已经会照看服务器的人。"
+      "h": "4103aa34ea19",
+      "t": "迁移到 Ente 更简单，因为它的桌面应用或网站可以直接导入 Takeout 下载内容。Immich 需要单独使用命令行工具，更适合已经熟悉服务器操作的人。"
     },
     "alt:google-photos:compat.evidence": {
       "h": "589bd0d31ed8",
       "t": "Immich 用 immich-go 导入"
     },
     "alt:google-photos:compat.table.takeaway": {
-      "h": "2426b2c29278",
-      "t": "日期、说明和相册在新图库里核对无误之前，保留 Google 那份。"
+      "h": "8e19c5e9b1da",
+      "t": "**确认日期、说明文字和相册在新照片库中无误后，再删除 Google 中的副本。**"
     },
     "alt:google-photos:compat.table.caption": {
       "h": "eb307b0c1bed",
@@ -416,61 +440,25 @@
       "h": "351cb7e54b99",
       "t": "Immich 照片：Library of Congress"
     },
-    "orig:google-photos:plans": {
-      "h": "7339c4a85fec",
-      "t": "Google 免费给 15 GB，与 Gmail 和 Drive 共用。美国价格 100 GB 每月 $1.99，5 TB $19.99。2026 年 12 月核查。"
-    },
-    "orig:google-photos:guideLink": {
-      "h": "28c8b507fe05",
-      "t": "对比免费的 Google Photos 替代品"
-    },
-    "orig:google-photos:win.alt": {
-      "h": "edff80f58fc6",
-      "t": "手机上的 Google Photos 主页，回忆在最近照片上方"
-    },
-    "orig:google-photos:slides[0].alt": {
-      "h": "edff80f58fc6",
-      "t": "手机上的 Google Photos 主页，回忆在最近照片上方"
-    },
-    "orig:google-photos:slides[1].alt": {
-      "h": "326060a33b96",
-      "t": "Google Photos 的文档页面，有收据、笔记和食谱的分组"
-    },
-    "orig:google-photos:st:immich-share-an-album.heading": {
-      "h": "10c01521622e",
-      "t": "亲戚不用账户也能加图片吗？"
-    },
-    "orig:google-photos:st:immich-share-an-album.body": {
-      "h": "2a656ff65d1a",
-      "t": "Immich 的指南说，可以通过共享链接让访客上传。**访客上传默认关着，人人都需要能连到你的服务器。** 链接可以加密码和结束日期。Agent-Native 版没有为其他设备连接做设置，所以亲戚无法那样用。"
-    },
-    "orig:google-photos:st:immich-share-an-album.img[0].alt": {
-      "h": "0f4e12f4f790",
-      "t": "一个共享 Immich 相册，箭头指向顶部的共享按钮"
-    },
-    "orig:google-photos:st:immich-share-an-album.credit[0]": {
-      "h": "9412e72e0be9",
-      "t": "Immich"
-    },
     "cmp:google-photos:gridIntro": {
       "h": "2acb5cd3d2b1",
       "t": "**搜一张脸或“red car”这样的一句话，取决于版本。** 两者在 Immich 的 Agent-Native 版本里都关着。Ente Photos 打开识别后在手机和桌面应用里两者都有，Google Photos 则不是每个地区都有人脸分组。"
     },
     "cmp:google-photos:takeaway": {
-      "h": "d4b6d0ea3a65",
-      "t": "**想要忘掉它，用 Google Photos。** 家里人靠你，你又不想半夜当修理工，每月几美元算公平交易。\n\n**第一天不想运行服务器又想手机备份，就选 Ente Photos。** 托管套餐从 10 GB 免费起，以后能改自己的服务器。**照片很多、电脑玩得溜，就选 Immich。** 大图库、很多视频、或想拥有自己的回忆，都指向这里。从第一天起就计划第二份副本放别处。\n\n**先和其中一款并行用一阵子 Google Photos。** 让最常开的应用来做决定。"
+      "h": "91e34835e1e3",
+      "t": "如果您想自动备份照片，又不想维护服务器，可以继续使用 Google Photos。如果家人都依赖您，而您不想半夜起来处理问题，每月花几美元是值得的。\n\n如果您想先备份手机照片，但暂时不想运行服务器，可以选择 Ente Photos。它的托管方案从免费的 10 GB 开始，之后也可以迁移到自己的服务器。如果您的照片很多，而且熟悉电脑操作，可以选择 Immich。照片库很大、视频很多，或是希望自己掌管回忆，都适合选它。从一开始就为存放在其他地方的第二份副本做好规划。\n\n**可以先将 Google Photos 与其中一款应用一起使用一段时间。**再根据您最常打开的应用来决定。"
     },
     "cmp:google-photos:method": {
-      "h": "29a4ee454655",
-      "t": "我们用厂商的指南、公开代码和套餐详情，把 Immich 完整版和 Ente Photos 与 Google Photos 对比。Ente Photos 在 Agent-Native 里不提供，所以它的完整托管版和自托管版在干活时全额计数。Immich 这边，Get 装的是我们做的小一号版本。仅完整版有的功能记一半。我们还没试 Agent-Native 版本的手机备份和共享相册，所以这两项未知，计零。\n\nGoogle Photos 图片是 Google 自家的，来自它的 Google Photos 页面。我们裁了主图。Ente Photos 两张图我们于 2026 年 12 月 24 日在它的网页应用里拍的，连接的是我们自己运行的一份 Ente 服务器副本。图里照片有开放许可证。\n\n开发方面，我们数了 2025 年 12 月到 2026 年 11 月有带日期发布的月份。Immich 在那 12 个月里有 9 个月发布。Ente Photos 桌面发布出现在 12 个月里的 11 个月。\n\n功能方面，完全是计 1，部分计一半，不是计零。Google Photos 得 16 分里的 12.5 分。Immich 得 16 分里的 8.5 分。Ente Photos 得 16 分里的 12.5 分。\n\n每款应用的用户反馈来源都列在它的报告旁。一款产品总计至少有 40 条才会得等级。我们不把公开缺陷清单变成分数，因为人们是去报问题。\n\n一个 Gemini 模型帮助我们整理了本页的用户评价。它的开发商 Google 也开发了 Google Photos。\n\nGoogle Photos 是 Google LLC 的商标。本指南不以任何方式获得 Google 的背书，也不与之关联。\n\n本页的功能清单，我们确认 Google Photos 16 项功能里有 12 项完整具备，Immich 5 项完整、7 项部分具备，Ente Photos 9 项完整、7 项部分具备。"
+      "h": "d6f027bd6f41",
+      "t": "我们使用开发者提供的指南、公开代码和套餐详情，对比了 Immich 和 Ente Photos 的完整版本与 Google Photos。Agent-Native 不提供 Ente Photos，因此在能完成相应任务时，我们将其完整托管版和自托管版都按完整版本计入。对于 Immich，Get 会安装我们制作的精简版。只有完整版本具备的功能按部分计入。手机备份和共享相册各计半分，因为捆绑的服务器只接受来自同一台电脑的连接。我们检查了服务器设置，但没有从手机上传照片，也没有邀请任何人。\n\nGoogle Photos 的图片来自 Google Photos 页面，由 Google 提供。我们裁剪了主图。Ente Photos 的两张图片均拍摄于 2026年12月24日，拍摄地点是其网页应用，连接到我们自行运行的一份 Ente 服务器副本。图片中的照片均采用开放许可。\n\n在“开发”方面，我们统计了 2025年12月至 2026年11月期间每个月是否有注明日期的版本发布。Immich 在这 12 个月中有 9 个月发布了版本。Ente Photos 桌面版在这 12 个月中有 11 个月发布了版本。\n\n在功能评分中，完整支持计 1 分，部分支持计半分，不支持不计分。Google Photos 得分为 16 分中的 13.5 分。Immich 得分为 16 分中的 9.5 分。Ente Photos 得分为 16 分中的 12.5 分。\n\n每款应用的用户反馈来源都列在其报告中。只有总数至少达到 10 条时，我们才会给产品评级。我们不会把公开的漏洞列表转换成评分，因为人们会在那里报告问题。\n\n本页的用户评价由 Gemini 模型协助分类。其开发者 Google 也开发了 Google Photos。\n\nGoogle Photos 是 Google LLC 的商标。本指南未经 Google 认可，也与 Google 没有任何关联。\n\n对于本页的功能列表，我们确认 Google Photos 有 16 项功能中的 13 项完全支持；Immich 有 5 项完全支持、9 项部分支持；Ente Photos 有 9 项完全支持、7 项部分支持。"
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
-      "h": "a25a489dcf61",
-      "t": "打开备份后，Google Photos 和 Immich 完整版能在 iPhone 和 Android 上自动备份照片。Immich 里你可以选包含哪些相册。Agent-Native 版 Immich 我们还没试这一点。Ente Photos 在后台以原始画质备份选定的相册，但 Ente 说在 iOS 和一些 Android 手机上后台同步目前不稳定，iPhone 首次大备份可能要保持应用开着。"
+      "h": "b527b9429e96",
+      "t": "在 iPhone 和 Android 手机上开启备份后，Google Photos 和 Immich 完整版都可以自动备份照片。在 Immich 中，您可以选择要包含的相册。您的手机无法连接到 Get 安装的 Immich 副本。Ente Photos 会在后台以原画质备份所选手机相册，但 Ente 表示，目前 iOS 和部分 Android 手机上后台同步不够稳定；首次备份内容较多时，iPhone 可能需要保持应用打开。"
     },
     "cmp:google-photos:row:timeline.note": {
-      "h": "3ec92b491775",
-      "t": "Immich 按日期顺序把照片按月和日分组，滑动条能跳到某个月份或年份。我们还没有确认 Google Photos 能否跳到月份或年份。在 Ente Photos 里，在搜索栏输入日期、月份或年份。"
+      "h": "20fe233009e4",
+      "t": "Immich 按日期顺序，按月和日整理照片；时间轴滑块可跳转到某个月或某一年。在 Google Photos 中，您可以搜索照片的拍摄日期。扫描件的日期可能会显示为扫描日期。在 Ente Photos 中，可以在搜索栏输入日期、月份或年份。"
     },
     "cmp:google-photos:row:search-by-what-s-in-the-photo.note": {
       "h": "34a9f367a850",
@@ -481,8 +469,8 @@
       "t": "Google 不是每个地区都提供这项。Immich 的 Agent-Native 版本这项关着，所以需要完整版。Ente Photos 打开识别功能并让它在设备上扫完照片后，在手机和桌面应用里把相似的脸分组，然后让你给每个人起名。不在网页应用里。"
     },
     "cmp:google-photos:row:albums-that-several-people-add-to.note": {
-      "h": "e0574a940be4",
-      "t": "Immich 完整版里，你服务器上有账户的人能加照片。也可以通过链接允许访客上传。Agent-Native 版 Immich 我们还没试这一点。Ente Photos 让协作者往共享相册加照片，公开链接也可以允许加照片。"
+      "h": "220ca3f8aab5",
+      "t": "在 Immich 完整版中，您邀请的编辑者可以添加照片。您也可以允许访客通过链接上传照片。Get 安装的副本不接受其他设备的连接。Ente Photos 允许协作者向共享相册添加照片，也可以通过公开链接允许他人添加照片。"
     },
     "cmp:google-photos:row:editing.note": {
       "h": "208053046959",
@@ -609,12 +597,12 @@
       "t": "我能在我的 iPhone 和伴侣的 Android 上用 Immich 吗？"
     },
     "cmp:google-photos:qa[1][1]": {
-      "h": "ef4b61abdb39",
-      "t": "可以。两者都有应用，每人都有自己的账户和图库。"
+      "h": "146310dcab8e",
+      "t": "可以，只要使用运行在服务器上的完整版，并确保两部手机都能连接到服务器。Get 安装的版本只接受来自同一台电脑的连接。"
     },
     "cmp:google-photos:qa[1][2]": {
-      "h": "e42f468232bc",
-      "t": "Immich 的手机应用"
+      "h": "f5abf10f7f5a",
+      "t": "Immich 的手机备份代码"
     },
     "cmp:google-photos:qa[2][0]": {
       "h": "fddadbb3fbdb",
@@ -701,44 +689,36 @@
       "t": "未测试"
     },
     "gr:alternatives/google-photos:Immich:Compatibility.s": {
-      "h": "f514e1e16dc3",
-      "t": "我们还没有测试从 Google Photos 搬照片到 Immich。"
+      "h": "ceeb718f9fb5",
+      "t": "我们无法为 Google Photos 导入测试搭建独立的 Immich 照片库。"
     },
     "gr:alternatives/google-photos:Immich:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
     },
     "gr:alternatives/google-photos:Immich:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "我们没有给两者计时，因为同一套图库没有装进两个应用里。"
+      "h": "32ffbabfc537",
+      "t": "在我们的试用中，Immich 上传了全部 520 张照片，但相册一直显示错误，直到 Immich 完成缩略图制作后我们重新加载相册。我们无法比较上传速度，因为自托管的 Ente 服务器未能接收整批照片。"
     },
     "gr:alternatives/google-photos:Immich:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
     },
     "gr:alternatives/google-photos:Ente Photos:Compatibility.s": {
-      "h": "301370bc98de",
-      "t": "我们没有测试从 Google Photos 搬照片到 Ente Photos。"
+      "h": "0ba97ad02c8c",
+      "t": "我们在 Ente Photos 中看到了缩略图，但测试照片库在我们逐张检查原尺寸照片前就被删除了。"
     },
     "gr:alternatives/google-photos:Ente Photos:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
-      "h": "c5427337f2f6",
-      "t": "我们没有给 Ente Photos 计时，因为同一套图库没有装进两个应用里。"
+      "h": "932f2fd1ce72",
+      "t": "在一次不计时的试用中，使用默认速率限制的自托管 Ente 服务器单次接收了 520 张照片中的 400 张。由于请求过多，其余 120 张被拒绝。网页应用代码会将这些上传标记为失败，并且只有在收到请求后才会重试。我们无法与 Immich 比较上传速度。"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
-    "gr:alternatives/google-photos:Ente Photos:User feedback.s": {
-      "h": "7848887cb964",
-      "t": "我们还没有核实到给 Ente Photos 用户反馈评分所需的 40 条一手意见。"
-    },
-    "gr:alternatives/google-photos:Ente Photos:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
+      "h": "f83d298e6751",
+      "t": "未评分"
     }
   }
 }

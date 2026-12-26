@@ -344,38 +344,30 @@ export function Prices({
             (item) => item.id === review?.id || item.name === name,
           );
           const free = price.label === "Free";
+          const action =
+            free && app && storeDestination({ type: "app", id: app.id }) ? (
+              <StoreActions type="app" id={app.id} hidePublisherLink outline />
+            ) : null;
           return (
             <div
-              className="grid gap-x-6 gap-y-2 px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-5"
+              className={
+                "grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-5 gap-y-2 px-4 py-4 sm:px-5 md:items-center md:gap-x-6 " +
+                (english
+                  ? "md:grid-cols-[minmax(9.5rem,12.5rem)_minmax(6rem,10.5rem)_minmax(0,1fr)_auto]"
+                  : "md:grid-cols-[minmax(9.5rem,14rem)_minmax(0,1fr)_auto]")
+              }
               key={name}
             >
-              <div className="grid min-w-0 gap-1">
-                <dt className="font-medium">
-                  {review ? (
-                    <a className="hover:underline" href={review.path}>
-                      {name}
-                    </a>
-                  ) : (
-                    name
-                  )}
-                </dt>
-                {english && (
-                  <dd className="m-0 max-w-[68ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-                    <Highlights text={price.note} />
-                  </dd>
+              <dt className="min-w-0 font-medium">
+                {review ? (
+                  <a className="hover:underline" href={review.path}>
+                    {name}
+                  </a>
+                ) : (
+                  name
                 )}
-              </div>
-              <dd className="m-0 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium sm:justify-end">
-                {free &&
-                  app &&
-                  storeDestination({ type: "app", id: app.id }) && (
-                    <StoreActions
-                      type="app"
-                      id={app.id}
-                      hidePublisherLink
-                      outline
-                    />
-                  )}
+              </dt>
+              <dd className="m-0 text-end text-sm font-medium tabular-nums md:text-start">
                 {free ? (
                   <Price label={price.label} />
                 ) : (
@@ -384,6 +376,16 @@ export function Prices({
                   </a>
                 )}
               </dd>
+              {english && (
+                <dd className="col-span-2 m-0 min-w-0 max-w-[56ch] text-sm leading-relaxed text-[var(--b-text-secondary)] md:col-span-1">
+                  <Highlights text={price.note} />
+                </dd>
+              )}
+              {action && (
+                <dd className="col-span-2 m-0 flex items-center md:col-span-1 md:justify-end">
+                  {action}
+                </dd>
+              )}
             </div>
           );
         })}

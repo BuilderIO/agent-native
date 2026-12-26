@@ -101,7 +101,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         "**PhotoCraft feels closest to Photoshop**, but this early release doesn’t run Photoshop plug-ins. Developers can inspect files and export layers over MCP using PhotoCraft’s separate command-line app.",
       review: {
         intro:
-          "**Photoshop users will recognize the panels and shortcuts.** Get installs the web app, but we used the Mac app for poster text, brushes, cutouts and masks.",
+          "**Photoshop users will recognize the panels and shortcuts.** We tried poster text, brushes, cutouts and masks on the Mac.",
         good: [
           "**A teammate can carry on in Photoshop.** We changed the city name on a poster and saved a PSD, and Photoshop could still edit the text with its font, size and spacing intact.",
           "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and its documentation says it works offline.",

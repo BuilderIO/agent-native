@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "6320b77c2217",
-      "t": "在 Google Docs 里，你能看着合著者编辑你刚写的那一段。哪款免费编辑器能让你继续一起写？把草稿移到自己电脑上又能得到什么？"
+      "h": "910c51e6fde2",
+      "t": "**如果您依赖分享链接并一起编辑草稿，请继续使用 Google Docs。**连接服务后，ONLYOFFICE 也能做到这一点；LibreOffice Writer 和 WordCraft 则让独立写作者更能掌控打印页面。"
     },
     "alt:google-docs:overview": {
-      "h": "b8aa36398be6",
-      "t": "**ONLYOFFICE** 通过共享的在线服务提供实时编辑。单人写作方面，**LibreOffice Writer** 能组织论文，**WordCraft** 有熟悉的 Word 选项卡，**GenOffice Docs** 提供 AI 助手。四款都不需要 Google Account。"
+      "h": "4278d9174558",
+      "t": "**ONLYOFFICE 通过共享在线服务支持实时编辑。**独立写作时，LibreOffice Writer 可用于整理论文，WordCraft 提供熟悉的 Word 选项卡，GenOffice Docs 则配有 AI 助手。这四款应用都无需 Google 账号即可使用。"
     },
     "alt:google-docs:orig.intro": {
-      "h": "d0a06bf5f3a6",
-      "t": "Google Docs 是浏览器里的免费文字处理应用，为多人在同一页上工作而设计。"
+      "h": "99db3d2f66d8",
+      "t": "Google Docs 是一款免费的浏览器文字处理器，适合**多人协作编辑同一页面**。"
     },
     "alt:google-docs:orig.slides[0].alt": {
       "h": "3d60dfe020c5",
@@ -125,8 +125,8 @@
       "t": "Google 的帮助页面"
     },
     "alt:google-docs:app:wordcraft.intro": {
-      "h": "af417ffac9a0",
-      "t": "WordCraft 是一款从零写起的免费开源文字处理应用，外观和用法都像 Word，运行在你的电脑上。"
+      "h": "2c35b7f3658d",
+      "t": "WordCraft 是一款免费的开源文字处理器，可在自己的电脑上写作。**评审者轮流编辑副本。**"
     },
     "alt:google-docs:app:wordcraft.slides[0].alt": {
       "h": "573352d1e3fe",
@@ -173,8 +173,8 @@
       "t": "WordCraft 里一份带宽幅星云照片的新闻简报"
     },
     "alt:google-docs:app:wordcraft.rev.intro": {
-      "h": "1ca6d8ded157",
-      "t": "我们在 Mac 上用 WordCraft 的命令行工具检查了文件。Get 安装的是网页版。"
+      "h": "f35c32a0fd92",
+      "t": "WordCraft 适合需要编号图表、脚注和参考书目的报告。Get 会安装网页版编辑器，我们可以在其中保存 Word 文件，但无法导出 PDF。"
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
       "h": "cd1e2a6a2817",
@@ -193,8 +193,8 @@
       "t": "**这是早期版本。** WordCraft 的制作者称它为 alpha。大改之前先存一份副本，尤其是在赶截止日期时。"
     },
     "alt:google-docs:app:wordcraft.rev.bad[1]": {
-      "h": "310fddf7d7bf",
-      "t": "**长表格会增加页数。** 一份 44 页的联合国预算，在 WordCraft 的 Mac 命令行工具生成的 PDF 里变成了 53 页。打印大报告前先检查分页。"
+      "h": "ce1bb135ba43",
+      "t": "**打印前请检查分页。**在 WordCraft 命令行工具生成的 PDF 中，长表格让一份联合国预算增加了九页。"
     },
     "alt:google-docs:app:wordcraft.rev.bad[2]": {
       "h": "c92c4202afb8",
@@ -241,8 +241,8 @@
       "t": "WordCraft 能打开我的 Google Docs 吗？"
     },
     "alt:google-docs:app:wordcraft.rev.qa[1].a": {
-      "h": "ac8687628959",
-      "t": "在 Google Docs 里选 File，再选 Download，再选 Microsoft Word。把那份副本在 WordCraft 里打开。副本的修改不会出现在原来的 Google 文档里。"
+      "h": "d520ad62302d",
+      "t": "从 Google Docs 下载 Microsoft Word 副本，然后用 WordCraft 打开。对副本所做的更改不会显示在原文件中。"
     },
     "alt:google-docs:app:wordcraft.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -253,8 +253,8 @@
       "t": "WordCraft 的文档"
     },
     "alt:google-docs:app:libreoffice-writer.intro": {
-      "h": "b30173504410",
-      "t": "LibreOffice Writer 是老牌的免费文字处理应用，适合写书、论文和其他长篇作品。"
+      "h": "466ac01a0f4d",
+      "t": "LibreOffice Writer 是一款历史悠久的免费文字处理器，**适合编写书籍、论文和其他长篇内容**。"
     },
     "alt:google-docs:app:libreoffice-writer.slides[0].alt": {
       "h": "93730494350f",
@@ -281,8 +281,8 @@
       "t": "**它能扛住几百页。** 一人整篇学位论文就是在它里面写的，另一人说在里面写小说是一种享受。改一个标题样式，每章都跟着变。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[1]": {
-      "h": "ef4b989dc9af",
-      "t": "**你可以批量做个性化信件。** 我们在 Linux 上试的时候，Writer 从一份列表里填入了姓名和地址。打印整批之前先检查地址顺序。"
+      "h": "e30d35d202a4",
+      "t": "**Writer 可以个性化批量信件。**它根据我们的名单填入了姓名和地址，但打印前请检查地址顺序。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -297,8 +297,8 @@
       "t": "**在用过 Docs 之后它看起来有点挤。** 按钮小而且多。一开始要花时间找。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.bad[2]": {
-      "h": "45377d796e85",
-      "t": "**你需要检查校对设置。** 我们在 Linux 上试的时候，Writer 抓住了拼写错误，却漏了两处语法错误。其帮助说明了如何打开 LanguageTool 做语法检查。"
+      "h": "242ad22938c1",
+      "t": "**请检查校对设置。**Writer 能发现拼写错误，但漏掉了语法错误；它的帮助文档说明了如何启用 LanguageTool 进行语法检查。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.q[0].text": {
       "h": "1a4af8dce540",
@@ -365,8 +365,8 @@
       "t": "LibreOffice 的许可证页面"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "1e7818c94131",
-      "t": "ONLYOFFICE 是一款免费办公套件，可在你的电脑上用，也能接入云服务或你自己的服务器。"
+      "h": "a5fa15c2e2b6",
+      "t": "ONLYOFFICE 是一套免费的电脑办公软件，也可以**连接云服务或您自己的服务器**。"
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -393,8 +393,8 @@
       "t": "**你们仍然可以一起写。** 其制作者说，一旦接入 Dropbox、Nextcloud 或你自己的服务器，就能有多人在一个文档里同时输入。"
     },
     "alt:google-docs:app:onlyoffice.rev.good[1]": {
-      "h": "db8112db756a",
-      "t": "**大多数文档页数保持不变。** ONLYOFFICE 命令行工具生成的 PDF 里，22 份文档中有 18 份和作者用 Word 生成的 PDF 页数一致。一家竞品制作者单独做了 1,000 个文件的测试，在这四款里把它服务器版排第一。"
+      "h": "a33a6c48d07b",
+      "t": "**大多数 PDF 保留了原来的页数。**另一款竞品工具的开发商单独进行了一项比较，将 ONLYOFFICE 服务器版排在这四款产品的首位。"
     },
     "alt:google-docs:app:onlyoffice.rev.good[2]": {
       "h": "d4c9a2ddb121",
@@ -405,8 +405,8 @@
       "t": "**共享不再是一键的事了。** 每个人都需要能访问同一个云服务，或者有人得照看一台服务器。在 Docs 里，你发个链接就行。"
     },
     "alt:google-docs:app:onlyoffice.rev.bad[1]": {
-      "h": "9131e21085f9",
-      "t": "**检查题注和评论。** 在从 ONLYOFFICE 桌面窗口保存的文件里，有些图片题注的词挤在了一起，有些隐藏评论失去了与页面的链接。"
+      "h": "578eaf105d21",
+      "t": "**请检查题注和批注。**一些保存的文件中，图片题注里的文字连在了一起，或是隐藏批注不再指向正确的段落。"
     },
     "alt:google-docs:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -469,8 +469,8 @@
       "t": "ONLYOFFICE 官网"
     },
     "alt:google-docs:app:genoffice-docs.intro": {
-      "h": "e761a4ec7303",
-      "t": "GenOffice Docs 是你电脑上的一款免费文字处理应用，带一个能直接编辑文档的 AI 助手。"
+      "h": "72c2c230411f",
+      "t": "GenOffice Docs 是一款免费的电脑文字处理器，配有**可直接编辑文档的 AI 助手**。"
     },
     "alt:google-docs:app:genoffice-docs.slides[0].alt": {
       "h": "8aa81648c3ad",
@@ -541,8 +541,8 @@
       "t": "GenOffice 会把我的文档发到外面吗？"
     },
     "alt:google-docs:app:genoffice-docs.rev.qa[1].a": {
-      "h": "6936fb158b3b",
-      "t": "光编辑时不会。你向在线助手求助时，它需要的文字会发送给那家公司，如果你是在 Genspark 登录的，还会经过 Genspark。这个应用还会报告它的使用情况，不含文件名或内容，你可以在设置里关掉。"
+      "h": "59af6ff38139",
+      "t": "GenOffice 表示，单独编辑时文件会留在您的电脑上。如果您登录了 Genspark，在线助手会通过 Genspark 接收所需文本。\n\n使用报告不包含文件名和内容，您可以在 Settings 中将其关闭。"
     },
     "alt:google-docs:app:genoffice-docs.rev.qa[1].sources[0]": {
       "h": "dd866e756af7",
@@ -561,8 +561,8 @@
       "t": "GitHub 上的 GenOffice"
     },
     "alt:google-docs:compat.heading": {
-      "h": "e631d61e0afa",
-      "t": "草稿能移到你电脑上的文件里吗？"
+      "h": "cc0ff4ab349f",
+      "t": "我可以随身带走草稿吗？"
     },
     "alt:google-docs:compat.body": {
       "h": "d7566a203a9d",
@@ -644,81 +644,17 @@
       "h": "86ea9fa7d2af",
       "t": "Google Docs 图片：只有部分付费套餐有视频通话。"
     },
-    "orig:google-docs:plans": {
-      "h": "d8a35e160948",
-      "t": "Google Docs 用 Google Account 就免费。包括 Gemini 在内的一些功能需要付费套餐，该套餐也覆盖 Google 其他工作应用。2026 年 12 月核查。"
-    },
-    "orig:google-docs:guideLink": {
-      "h": "5841f64642e9",
-      "t": "查看免费的 Google Docs 替代应用对比"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "Google Docs 页面旁是 Pages 和 Pageless 之间的选择"
-    },
-    "orig:google-docs:slides[0].alt": {
-      "h": "3d60dfe020c5",
-      "t": "Google Docs 页面旁是 Pages 和 Pageless 之间的选择"
-    },
-    "orig:google-docs:slides[1].alt": {
-      "h": "cc76423e072f",
-      "t": "视频通话期间同一份 Google Docs 文档里的两个命名光标"
-    },
-    "orig:google-docs:slides[1].caption": {
-      "h": "58defe1e306a",
-      "t": "只有部分付费套餐有视频通话。"
-    },
-    "orig:google-docs:slides[2].alt": {
-      "h": "8618ccfafa38",
-      "t": "Google Docs 里指派给队友的一条评论"
-    },
-    "orig:google-docs:slides[3].alt": {
-      "h": "efeb18158eec",
-      "t": "按作者列出的 Google Docs 文档早期版本"
-    },
-    "orig:google-docs:slides[4].alt": {
-      "h": "02283cac0eb0",
-      "t": "Google Docs 的共享窗口，包含查看者、评论者和编辑者角色"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.heading": {
-      "h": "f45c5a59f5eb",
-      "t": "搬一篇论文时，引用能保留下来吗？"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.body": {
-      "h": "1b2daf55dd54",
-      "t": "**先看你用的是哪款参考文献管理器。** WordCraft 文档列出了 Zotero 支持，并排除了 EndNote 和 Mendeley。WordCraft 能根据标题做目录，并给脚注编号。一位读者报告有一本书图片太多打不开，所以请连图片一起试一章。"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
-      "h": "d981cd7d2dcb",
-      "t": "WordCraft 里一份报告的第一页，有一张宽照片和三个关键图表。"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
-      "h": "d90bd13847fb",
-      "t": "WordCraft 里一篇带两个公式和一张表的短科学论文。"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
-      "h": "3d804dca5c21",
-      "t": "Carol M. Highsmith Archive, Library of Congress"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
-      "h": "2916797175d1",
-      "t": "。参见"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
-      "h": "51e1e20a39d7",
-      "t": "关于带图书籍的报告"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
+    "cmp:google-docs:gridIntro": {
+      "h": "6407bf2f7938",
+      "t": "对于共享草稿，**ONLYOFFICE 需要连接服务才能实时编辑**。在 WordCraft 中，评审者轮流编辑副本。"
     },
     "cmp:google-docs:takeaway": {
-      "h": "2a74d645dc58",
-      "t": "**看你是自己写还是和别人一起写。** 自己写，长篇选 LibreOffice Writer，看重 Word 式页面选 WordCraft。一起写，选 ONLYOFFICE，并接入云服务或你自己的服务器。**大多数日子都和别人一起写的话，还是留在 Google Docs。**"
+      "h": "30e0d6344036",
+      "t": "**如果您每天都要协作，请继续使用 Google Docs。**如果团队可以连接共享服务，也可以试试 ONLYOFFICE。\n\n独立写作时，长篇报告可选 Writer，偏好 Word 风格页面可选 WordCraft。GenOffice Docs 配有 AI 助手，但请确认评审者能看到您的修改。"
     },
     "cmp:google-docs:method": {
-      "h": "5f2e593ea1fc",
-      "t": "对比行和页的分页，我们用四款替代应用各自的命令行工具试了 22 个已发布的 Word 文件。GenOffice Docs 完成了 21 个，其余都完成了全部 22 个。WordCraft 用的是 0.21.0 版的命令行工具，在 Mac 上运行。Agent-Native 安装的是 WordCraft 网页版，我们没有用那 22 个文件检查它。我们单独测了它的 Export 菜单。我们还在 Mac 应用 WordCraft 0.21.0 里把短文档导出成了 PDF。编辑和保存用的是 ONLYOFFICE 自家窗口、一个不开窗口运行 LibreOffice Writer 的脚本，以及 WordCraft 和 GenOffice Docs 的命令行工具。我们还没有试在 ONLYOFFICE 里一起写，也没试 GenOffice Docs 的 AI 助手。Google Docs 靠的是 Google 自己的文档和人们的报告。\n\n我们只在报告专门讨论某款编辑器或评估它独有功能时，才算它关于某编辑器的报告。关于办公套件的泛泛评论不算。我们找到了 13 份关于 GenOffice Docs 的一手报告。要给用户反馈评分需要 40 份，所以它的总体分数基于其他已评分的类别。\n\n一个 Gemini 模型帮助整理了本页的用户评价，它的制作者 Google 也做 Google Docs。\n\nGoogle Docs 是 Google LLC 的商标。本指南不以任何方式得到 Google 的背书或关联。"
+      "h": "f127fa925495",
+      "t": "我们在 Mac 上使用 WordCraft 的命令行工具制作 PDF。联合国预算文件从 44 页增加到 53 页。\n\n在 Linux 上，Writer 填入了姓名和地址，但漏掉了两处语法错误。我们检查了在 ONLYOFFICE 桌面窗口中保存的文件里的隐藏评论和图片说明。\n\nONLYOFFICE 命令行工具生成的 PDF 有 22 份文件中有 18 份与作者标注的页数一致。另一款工具的开发商在一项单独的 1,000 份文件测试中比较了服务器版。\n\n兼容性方面，我们只检查了文件能否打开。我们使用了 12 份 GOV.UK 发布的 DOCX 文件，并将其版式与 Word 中的版式进行比较。Google Docs 可以将文档下载为这种格式，但我们没有用 Google Docs 处理这些文件。我们在 Mac 上使用了 WordCraft 0.21.0 网页版和 GenOffice Docs 0.15.259。对于 LibreOffice Writer 26.8.4.1，我们检查了它在 Linux 上生成的 PDF，没有打开窗口。替代字体可能导致了一些行和分页符的变化。\n\nGoogle 的发布说明并不总会注明更新何时推送给所有用户，因此我们无法确认 Google Docs 一整年的发布日期。\n\n为了比较行和分页符，我们用四款替代工具各自的命令行工具测试了 22 份已发布的 Word 文件。GenOffice Docs 完成了 21 份，其余工具都完成了 22 份。WordCraft 使用的是 Mac 上的 0.21.0 版命令行工具。Agent-Native 安装的是 WordCraft 网页版，我们没有用这 22 份文件对它进行测试。我们单独测试了它的 Export 菜单。我们还在 WordCraft Mac 应用的 0.21.0 版中将一份短文档导出为 PDF。编辑和保存方面，我们使用了 ONLYOFFICE 自带的窗口、一个无需打开窗口即可运行 LibreOffice Writer 的脚本，以及 WordCraft 和 GenOffice Docs 的命令行工具。我们没有尝试在 ONLYOFFICE 中协同写作，也没有尝试 GenOffice Docs 中的 AI 助手。对于 Google Docs，我们参考了 Google 自己的文档和用户反馈。\n\n只有当报告明确讨论某款编辑器，或评估该编辑器独有的功能时，我们才将其计入该编辑器的报告。关于办公套件的一般评论不计入。我们找到了 17 份关于 GenOffice Docs 的亲身使用报告。\n\n本页的用户评价由 Gemini 模型协助分类。它的开发商 Google 也开发了 Google Docs。\n\nGoogle Docs 是 Google LLC 的商标。本指南与 Google 没有任何关联，也未得到 Google 的认可。"
     },
     "cmp:google-docs:row:spelling-and-grammar.note": {
       "h": "246e7d0e6826",
@@ -977,8 +913,8 @@
       "t": "Google Docs 最好的免费替代应用是什么？"
     },
     "cmp:google-docs:qa[0][1]": {
-      "h": "cb78deb9e68b",
-      "t": "**看你是自己写还是和别人一起写。** 自己写，长篇选 LibreOffice Writer，看重 Word 式页面选 WordCraft。一起写，选 ONLYOFFICE，并接入云服务或你自己的服务器。"
+      "h": "1d51180c030b",
+      "t": "**独立写作时，长篇报告可以试试 LibreOffice Writer，喜欢熟悉的 Word 工具则可以试试 WordCraft。**ONLYOFFICE 通过云服务或您自己的服务器支持实时编辑。"
     },
     "cmp:google-docs:qa[0][2]": {
       "h": "b7173fd4e18a",
@@ -1032,17 +968,9 @@
       "h": "b3f39a11a93e",
       "t": "Google Docs 包含什么"
     },
-    "gr:alternatives/google-docs:GenOffice Docs:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "第一次测试时，我们分不清差异是来自应用还是来自替换字体。第二次测试在设置阶段停住了，没法检查字体，也没法给任何文件评分。"
-    },
-    "gr:alternatives/google-docs:GenOffice Docs:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "b3a46b9ce833",
-      "t": "我们还没有把这些编辑器与 Google Docs 做计时对比。"
+      "h": "543232642982",
+      "t": "由于无法在实际使用中可靠地计时完成这三项任务所需的时间，我们没有让 GenOffice Docs 参加速度测试。"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
       "h": "51e3a01219f2",
@@ -1065,60 +993,20 @@
       "t": "无公开记录"
     },
     "gr:alternatives/google-docs:Google Docs:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "我们还没有给这些应用计时。"
+      "h": "36f321eeb748",
+      "t": "我们没能找到公平比较这些应用速度的方法。Google Docs 使用 Google 的服务器，因此我们的计时结果也会受到网络连接的影响。"
     },
     "gr:alternatives/google-docs:Google Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "第一次测试时，我们分不清差异是来自应用还是来自替换字体。第二次测试在设置阶段停住了，没法检查字体，也没法给任何文件评分。"
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Performance.s": {
-      "h": "b3a46b9ce833",
-      "t": "我们还没有把这些编辑器与 Google Docs 做计时对比。"
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
     },
     "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "第一次测试时，我们分不清差异是来自应用还是来自替换字体。第二次测试在设置阶段停住了，没法检查字体，也没法给任何文件评分。"
+      "h": "086ba879a6c0",
+      "t": "我们没有在 ONLYOFFICE 窗口中用同样的 12 份文档核实原始版式。"
     },
     "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "未评分"
-    },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Performance.s": {
-      "h": "b3a46b9ce833",
-      "t": "我们还没有把这些编辑器与 Google Docs 做计时对比。"
-    },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
-    "gr:alternatives/google-docs:WordCraft:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "第一次测试时，我们分不清差异是来自应用还是来自替换字体。第二次测试在设置阶段停住了，没法检查字体，也没法给任何文件评分。"
-    },
-    "gr:alternatives/google-docs:WordCraft:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
-    "gr:alternatives/google-docs:WordCraft:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "我们还没有给这些应用计时。"
-    },
-    "gr:alternatives/google-docs:WordCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
     }
   }
 }

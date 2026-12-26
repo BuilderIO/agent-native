@@ -1,0 +1,600 @@
+{
+  "units": {
+    "alt:onenote:lead": {
+      "h": "48373d21c35f",
+      "t": "**OneNote のノートブックやセクションを、バックアップできるフォルダに保存したい人には NoteCraft が向いています。**スケッチとテキストを使う新しいプロジェクトには AFFiNE を試してみてください。ノートブックを共有している場合や、ペンの正確な書き込みを重視する場合は、OneNote を使い続けるのがおすすめです。"
+    },
+    "alt:onenote:overview": {
+      "h": "a3b47bcdb58d",
+      "t": "NoteCraft 専用のデスクトップアプリは、一般的なフォルダ上に OneNote 風のノートブックを表示するため、アプリがなくてもページを読めます。**移行するとペンの書き込み位置がずれることがあります**。編集可能な OneNote ノートブックに戻す方法は見つかりませんでした。AFFiNE は移行先というより、新たに始めるためのアプリです。書き込みとホワイトボードを1ページで使えますが、引き継げるノートブック構造はありません。どちらを選ぶ場合も、移行したページを確認できるまでは OneNote の元データを残しておきましょう。"
+    },
+    "alt:onenote:orig.intro": {
+      "h": "35c1ce8d838d",
+      "t": "Microsoft OneNote では、ノートをノートブック、セクション、ページに整理できます。**Microsoft アカウントがあれば、Web アプリを無料で利用できます。**"
+    },
+    "alt:onenote:orig.slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "t": "ハチドリの図の周りに手書きのメモがある Mac 版 OneNote"
+    },
+    "alt:onenote:orig.rev.intro": {
+      "h": "a96fb21763ae",
+      "t": "OneNote は入力中にノートを保存し、デバイス間で同期します。"
+    },
+    "alt:onenote:orig.rev.good[0]": {
+      "h": "532f7e4e6fce",
+      "t": "**ノートブック全体を共有できます。**プロジェクトを OneDrive に保存して、チームに同じページへのアクセス権を付与できます。"
+    },
+    "alt:onenote:orig.rev.good[1]": {
+      "h": "803e6ccb7956",
+      "t": "**手書きとタイピングを同じページで使えます。**メモの横に図を描いたり、手書きで細部を囲んだりできます。"
+    },
+    "alt:onenote:orig.rev.good[2]": {
+      "h": "3c99e56f3903",
+      "t": "**ノートブックを何年も使い続けられます。**同じノートブックを20年間使い続け、パソコンやスマートフォンと同期できているという人もいます。"
+    },
+    "alt:onenote:orig.rev.bad[0]": {
+      "h": "45db27e85a8b",
+      "t": "**ノートブック全体の書き出しには手間がかかります。**Web サイトから書き出せるのは個人用 OneDrive に保存したノートブックだけで、職場や学校のアカウントにあるものは対象外です。"
+    },
+    "alt:onenote:orig.rev.bad[1]": {
+      "h": "fa133dfc2a6e",
+      "t": "**ページを見失いやすいことがあります。**OneNote を使い続けようとしたものの、整理が難しかったという人もいます。"
+    },
+    "alt:onenote:orig.rev.q[0].text": {
+      "h": "db3b6e8ea2ca",
+      "t": "OneNote を使いこなせたことがありません。中を整理できず、いつも散らかってしまうようです。何度も試しました。"
+    },
+    "alt:onenote:orig.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:onenote:orig.rev.q[1].text": {
+      "h": "52f9c07d5cb0",
+      "t": "しばらく OneNote を使っていましたが、独自形式でノートを保存するため、乗り換えにくくなると気づきました。"
+    },
+    "alt:onenote:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:onenote:orig.rev.q[2].text": {
+      "h": "5df06eda1843",
+      "t": "私の生活のすべてがここにあります。20年分のやることリスト、リスト、考え、アイデアなどです。常に更新され、パソコンやモバイル端末と完璧に同期しています。"
+    },
+    "alt:onenote:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:onenote:orig.rev.qa[0].q": {
+      "h": "4567e76507f6",
+      "t": "ノートブックを共有せずに、1ページだけ共有するにはどうすればいいですか？"
+    },
+    "alt:onenote:orig.rev.qa[0].a": {
+      "h": "5797dad662d4",
+      "t": "ページを PDF として送ってください。ページへのリンクを開けるのは、すでにノートブックにアクセスできる人だけです。そのため、チーム外の人にページを共有することはできません。"
+    },
+    "alt:onenote:orig.rev.qa[0].sources[0]": {
+      "h": "8d28c14711da",
+      "t": "Mac で OneNote のページを PDF として保存する"
+    },
+    "alt:onenote:orig.rev.qa[0].sources[1]": {
+      "h": "7effa8fec78b",
+      "t": "OneNote ノートブックを共有する"
+    },
+    "alt:onenote:orig.rev.qa[1].q": {
+      "h": "e6917dba5d72",
+      "t": "OneNote ノートブックを書き出した後、あとで再び開けますか？"
+    },
+    "alt:onenote:orig.rev.qa[1].a": {
+      "h": "afaed80f667d",
+      "t": "はい、Windows なら開けます。ダウンロードしたファイルを解凍し、OneNote で OneNote Table of Contents ファイルを開いてください。NoteCraft のデスクトップアプリでも、OneNote のセクションファイルやノートブックパッケージを変換できます。"
+    },
+    "alt:onenote:orig.rev.qa[1].sources[0]": {
+      "h": "eaeacb1ef9ee",
+      "t": "Microsoft のヘルプページ"
+    },
+    "alt:onenote:orig.rev.qa[1].sources[1]": {
+      "h": "fcf030439991",
+      "t": "NoteCraft のノート移行ガイド"
+    },
+    "alt:onenote:orig.rev.qa[2].q": {
+      "h": "26f65e840866",
+      "t": "OneNote でページが2つ作成されたのはなぜですか？"
+    },
+    "alt:onenote:orig.rev.qa[2].a": {
+      "h": "3ed76c738eba",
+      "t": "2人が同じ段落を同時に変更した可能性があります。ページを比較し、残したい方に不足しているテキストをコピーしてから、もう一方を削除してください。"
+    },
+    "alt:onenote:orig.rev.qa[2].sources[0]": {
+      "h": "eaeacb1ef9ee",
+      "t": "Microsoft のヘルプページ"
+    },
+    "alt:onenote:app:notecraft.intro": {
+      "h": "0462cdbb9f33",
+      "t": "NoteCraft 専用のデスクトップアプリは、パソコン上の**一般的なフォルダ**に、使い慣れた OneNote のレイアウトを表示します。"
+    },
+    "alt:onenote:app:notecraft.slides[0].alt": {
+      "h": "1abf500756b4",
+      "t": "1ページに葛飾北斎の版画2点、入力したメモ、赤いペンで書いた「もっと高く掛ける」が表示された NoteCraft"
+    },
+    "alt:onenote:app:notecraft.slides[1].alt": {
+      "h": "41e31e2a2731",
+      "t": "NoteCraft で、サンプルの「Harbor Notes」と「Weather Notes」のページを切り替える様子。"
+    },
+    "alt:onenote:app:notecraft.slides[1].clip.alt": {
+      "h": "41e31e2a2731",
+      "t": "NoteCraft で、サンプルの「Harbor Notes」と「Weather Notes」のページを切り替える様子。"
+    },
+    "alt:onenote:app:notecraft.slides[2].alt": {
+      "h": "507bac0d8036",
+      "t": "NoteCraft の Heceta Head のノート。1行のテキストの下に灯台の写真があります。写真を右下にドラッグしてから、元の位置に戻します。"
+    },
+    "alt:onenote:app:notecraft.slides[2].clip.alt": {
+      "h": "507bac0d8036",
+      "t": "NoteCraft の Heceta Head のノート。1行のテキストの下に灯台の写真があります。写真を右下にドラッグしてから、元の位置に戻します。"
+    },
+    "alt:onenote:app:notecraft.slides[3].alt": {
+      "h": "9659fad838c5",
+      "t": "版画が並ぶページの空白部分に新しいテキストボックスを追加した NoteCraft"
+    },
+    "alt:onenote:app:notecraft.slides[4].alt": {
+      "h": "85041ae6079e",
+      "t": "チェックリスト、葛飾北斎の「神奈川沖浪裏」、版画の表が表示された NoteCraft"
+    },
+    "alt:onenote:app:notecraft.slides[5].alt": {
+      "h": "131bdfcd44c9",
+      "t": "ページの横に「mountain」の検索結果が5件表示された NoteCraft"
+    },
+    "alt:onenote:app:notecraft.rev.intro": {
+      "h": "9bb5dd17011b",
+      "t": "バックアップを取りたい場合は、アプリの選択が重要です。NoteCraft 専用のデスクトップアプリは一般的なファイルを保存しますが、Get からインストールするバージョンでは、アプリを再起動してもノートはアプリ内に保存されます。"
+    },
+    "alt:onenote:app:notecraft.rev.good[0]": {
+      "h": "02357a7fec57",
+      "t": "**古いノートブックを取り込めます。**NoteCraft ではすべて変換できましたが、画像やファイルが見つからない場合は警告が表示されました。大切なページは元データと照らし合わせて確認してください。"
+    },
+    "alt:onenote:app:notecraft.rev.good[1]": {
+      "h": "099423544e3c",
+      "t": "**NoteCraft がなくてもノートを読めます。**NoteCraft 専用のデスクトップアプリは、各ページをテキストや画像と一緒にフォルダへ保存します。"
+    },
+    "alt:onenote:app:notecraft.rev.good[2]": {
+      "h": "9e51053bc3aa",
+      "t": "**フォルダの保存先を選べます。**1台のパソコンに保存することも、NoteCraft のアカウントを使わずに Dropbox や iCloud で同期することもできます。"
+    },
+    "alt:onenote:app:notecraft.rev.bad[0]": {
+      "h": "59da8859b498",
+      "t": "**手書きの位置がずれることがあります。**開いたノートブックでは、下線やハイライトが対応する文字より約2行上に表示されました。"
+    },
+    "alt:onenote:app:notecraft.rev.bad[1]": {
+      "h": "cd493a547552",
+      "t": "**書き出しだけを唯一のバックアップとして頼らないでください。**Agent-Native では File メニューが固まり、ノートブックを書き出せませんでした。"
+    },
+    "alt:onenote:app:notecraft.rev.bad[2]": {
+      "h": "477933db0414",
+      "t": "**バックアップを取ってください。**NoteCraft の開発者は、まだ初期バージョンだと説明しています。ノートブックを共有する場合は、交代で編集してください。NoteCraft では変更を統合できません。"
+    },
+    "alt:onenote:app:notecraft.rev.bad[3]": {
+      "h": "bafbc73bf336",
+      "t": "**OneNote の元データを残してください。**OneNote のセクションを取り込む方法は見つかりましたが、編集可能なノートブックを OneNote に戻す方法は見つかりませんでした。"
+    },
+    "alt:onenote:app:notecraft.rev.q[0].text": {
+      "h": "740cf56b9254",
+      "t": "ようやく OneNote の代わりが見つかりました。残念ながら、タッチとペンのサポートが正しく動作しないため、まだ十分に使えません。"
+    },
+    "alt:onenote:app:notecraft.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:onenote:app:notecraft.rev.q[1].text": {
+      "h": "2c75be0583dc",
+      "t": "NoteCraft がとても気に入っています。これまでの OneNote からの改善や機能強化もすばらしいです。"
+    },
+    "alt:onenote:app:notecraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:onenote:app:notecraft.rev.q[2].text": {
+      "h": "992521dbf37f",
+      "t": "ページのタイトルが重複することがあり、ページの内容が以前のページのものになっています。"
+    },
+    "alt:onenote:app:notecraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:onenote:app:notecraft.rev.q[3].text": {
+      "h": "72f6d0237a8e",
+      "t": "OneNote には左揃え、中央揃え、右揃え、両端揃えがあります。使っていたので、こちらにも欲しいです。"
+    },
+    "alt:onenote:app:notecraft.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:onenote:app:notecraft.rev.qa[0].q": {
+      "h": "d00653443b7a",
+      "t": "OneNote から NoteCraft にすべて移行できますか？"
+    },
+    "alt:onenote:app:notecraft.rev.qa[0].a": {
+      "h": "3c674b8301b6",
+      "t": "**いいえ。**NoteCraft のインポート機能では、パスワードで保護されたセクションとページの作成日は引き継がれません。\n\n画像、ファイル、手書き文字を含むセクションでは、タグが消えることがあります。インポート時のメッセージを確認し、大切なページは元データと照らし合わせてください。"
+    },
+    "alt:onenote:app:notecraft.rev.qa[0].sources[0]": {
+      "h": "6b374f23f2c2",
+      "t": "NoteCraft のドキュメント"
+    },
+    "alt:onenote:app:notecraft.rev.qa[1].q": {
+      "h": "df3bebb79111",
+      "t": "NoteCraft で手書きのメモを取れますか？"
+    },
+    "alt:onenote:app:notecraft.rev.qa[1].a": {
+      "h": "749a2f758913",
+      "t": "矢印を描いたり、余白に書き込んだりできます。Mac 版 NoteCraft は筆圧を感知できません。以前の Windows 版を使った人からは、書いているときに手のひらで跡がついたという報告もあります。"
+    },
+    "alt:onenote:app:notecraft.rev.qa[1].sources[0]": {
+      "h": "6b374f23f2c2",
+      "t": "NoteCraft のドキュメント"
+    },
+    "alt:onenote:app:notecraft.rev.qa[1].sources[1]": {
+      "h": "8f300c34d9cb",
+      "t": "NoteCraft のバグ報告"
+    },
+    "alt:onenote:app:notecraft.rev.qa[2].q": {
+      "h": "47e15d9cb070",
+      "t": "NoteCraft のノートブックを誰かと共有できますか？"
+    },
+    "alt:onenote:app:notecraft.rev.qa[2].a": {
+      "h": "2df039476deb",
+      "t": "はい。NoteCraft のデスクトップアプリなら、交代で使えます。ノートブックを共有フォルダに入れておけば、どちらも開けます。同じページを同時に編集した場合、NoteCraft は変更を統合できません。"
+    },
+    "alt:onenote:app:notecraft.rev.qa[2].sources[0]": {
+      "h": "6b374f23f2c2",
+      "t": "NoteCraft のドキュメント"
+    },
+    "alt:onenote:app:affine.intro": {
+      "h": "fd531bf44ed8",
+      "t": "AFFiNE は無料のワークスペースで、**ページをホワイトボードに切り替えたり、元に戻したりできます**。"
+    },
+    "alt:onenote:app:affine.slides[0].alt": {
+      "h": "ac91f1570ec6",
+      "t": "AFFiNE の「Spring launch plan」というボード。色付きのメモが3つ、チェックリスト、古いバスの写真、矢印でつながった3つのボックスがあります"
+    },
+    "alt:onenote:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "AFFiNE の「Spring catalogue plan」というページ。チェックリスト、小さな価格表、古いバスの写真があります"
+    },
+    "alt:onenote:app:affine.rev.intro": {
+      "h": "0a203f5676db",
+      "t": "AFFiNE はドキュメントとホワイトボードを組み合わせています。詳細を書くにはページを使い、全体のつながりを考えるにはボードにスケッチしましょう。"
+    },
+    "alt:onenote:app:affine.rev.good[0]": {
+      "h": "df9a871ee382",
+      "t": "**すっきりしたまま、自由に使えるキャンバスが手に入ります。**ページは読みやすいドキュメントとして保ち、スケッチしたり、要素を広げたりするときだけボードに切り替えられます。"
+    },
+    "alt:onenote:app:affine.rev.good[1]": {
+      "h": "1642bcb33a6d",
+      "t": "**アカウントなしで使えます。**デスクトップアプリなら、ワークスペースをパソコンに保存できます。"
+    },
+    "alt:onenote:app:affine.rev.good[2]": {
+      "h": "4b09dd91ad27",
+      "t": "**詳細をひとまとめにできます。**同じページにチェックリストと表を置けます。"
+    },
+    "alt:onenote:app:affine.rev.bad[0]": {
+      "h": "a1f0d30bc849",
+      "t": "**元のノートブックは残しておきましょう。**AFFiNE のデスクトップアプリでは、OneNote のインポートは実験的な機能とされています。コピーで試してください。"
+    },
+    "alt:onenote:app:affine.rev.bad[1]": {
+      "h": "6755872dd075",
+      "t": "**ノートブックのタブに相当する機能はありません。**色分けされたセクションに分かれたノートブックはありません。フォルダ、タグ、リンクを使って同じ並びを作り直す必要があります。"
+    },
+    "alt:onenote:app:affine.rev.qa[0].q": {
+      "h": "a155f3ab549a",
+      "t": "AFFiNE で手書きできますか？"
+    },
+    "alt:onenote:app:affine.rev.qa[0].a": {
+      "h": "c4567c8b352c",
+      "t": "ホワイトボードには描画できます。入力したメモの行間に手書きしたい場合は、OneNote のほうが合っています。"
+    },
+    "alt:onenote:app:affine.rev.qa[0].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNE のダウンロードページ"
+    },
+    "alt:onenote:app:affine.rev.qa[1].q": {
+      "h": "757f5582097c",
+      "t": "AFFiNE のノートは無料で同期できますか？"
+    },
+    "alt:onenote:app:affine.rev.qa[1].a": {
+      "h": "0c2de652f132",
+      "t": "はい。アカウントを作成すれば同期できます。無料プランでは10 GBまで使え、1ファイルあたりの上限は10 MBです。スマートフォン、タブレット、パソコンを使うと、3台分のデバイス枠をすべて使います。"
+    },
+    "alt:onenote:app:affine.rev.qa[1].sources[0]": {
+      "h": "18405e739cf2",
+      "t": "AFFiNE の料金"
+    },
+    "alt:onenote:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "AFFiNE にアクセス"
+    },
+    "alt:onenote:compat.heading": {
+      "h": "c8e384c7b290",
+      "t": "ノートブックを移行できますか？"
+    },
+    "alt:onenote:compat.body": {
+      "h": "fb24725d1249",
+      "t": "NoteCraft のインポート時のメッセージを確認し、**必要なページを元のページと見比べてください**。"
+    },
+    "alt:onenote:compat.evidence": {
+      "h": "fcf030439991",
+      "t": "ノートの移行に関する NoteCraft のガイド"
+    },
+    "alt:onenote:compat.table.takeaway": {
+      "h": "2156441df0ed",
+      "t": "コピーを移行し、ページごとに見比べるまでは OneNote の元データを残しておきましょう。"
+    },
+    "alt:onenote:compat.table.caption": {
+      "h": "fb836b7862bd",
+      "t": "OneNote のセクションを NoteCraft にインポートする方法は見つかりましたが、編集可能なノートブックを戻す方法は見つかりませんでした。"
+    },
+    "alt:onenote:compat.table.col[0]": {
+      "h": "4b55819b0389",
+      "t": "OneNote のノートブック"
+    },
+    "alt:onenote:compat.table.col[1]": {
+      "h": "a29cffdcc73e",
+      "t": "OneNote に戻る"
+    },
+    "alt:onenote:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "確認できたこと"
+    },
+    "alt:onenote:compat.table.row[0].c[0]": {
+      "h": "96d6b0cfe8ea",
+      "t": "5件中5件を変換"
+    },
+    "alt:onenote:compat.table.row[0].c[1]": {
+      "h": "27617d109fef",
+      "t": "編集可能な形式で戻す方法は見つかりませんでした"
+    },
+    "alt:onenote:compat.table.row[0].c[2]": {
+      "h": "74b0704d62f1",
+      "t": "インポート時に、2つのノートブックで画像またはファイルが見つからないという警告が表示されました。開いたノートブックでは、確認した2ページのどちらも、下線とハイライトが文字より約2行上にずれていました。"
+    },
+    "alt:onenote:compat.table.row[1].c[0]": {
+      "h": "f6ef148414de",
+      "t": "インポートは実験的な機能として記載"
+    },
+    "alt:onenote:compat.table.row[1].c[1]": {
+      "h": "3376bd93b5d9",
+      "t": "未検証"
+    },
+    "alt:onenote:compat.table.row[1].c[2]": {
+      "h": "24896010701e",
+      "t": "AFFiNE にはセクションに分かれたノートブックがありません。コピーで試し、フォルダ、タグ、リンクを使って並びを作り直すことを想定してください。"
+    },
+    "cmp:onenote:gridIntro": {
+      "h": "a4db40791f55",
+      "t": "NoteCraft は OneNote のノートブックをインポートできますが、**移行時に画像やペンの書き込みが変わることがあります**。AFFiNE は OneNote のインポートを実験的な機能としています。"
+    },
+    "cmp:onenote:takeaway": {
+      "h": "45269439bac0",
+      "t": "古いノートブックを開いてページをファイルとして保存するなら、NoteCraft のデスクトップアプリを選びましょう。**コピーに問題がないと確認できるまで、元データを残してください。**\n\n文章とスケッチを組み合わせた新しいプロジェクトには、AFFiNE を選びましょう。手書きや共有ノートブックを使うなら、OneNote を使い続けてください。\n\n学校や勤務先のノートブックをコピーする前に、学校または勤務先に確認してください。"
+    },
+    "cmp:onenote:method": {
+      "h": "720cbf47a36e",
+      "t": "NoteCraft のウェブ版 0.0.42 では File メニューが動作しましたが、Agent-Native Desktop の 0.0.34 ではフリーズしました。\n\nOneNote のノートブックをインポートする方法について、大学のガイドとドキュメントを確認しました。現在のバージョンをアカウントなしで起動できるかは確認できませんでした。\n\nNoteCraft の「機能」の評価は C です。Agent-Native Desktop の NoteCraft 0.0.34 では、「Send Page」からエクスポートしようとするとエラーが出たため、ノートブックを取り出せませんでした。今回確認したエディションには、音声録音とセクションのロック機能もありません。\n\n確認した12か月すべてで、Homebrew に OneNote for Mac の新しいバージョンが掲載されていました。\n\nプレビュー、モバイル版の更新、リリースノートのないバージョン番号を除外した結果、AFFiNE の「開発」の評価は C から D に下がりました。\n\n自分たちのノートを使い、Mac で NoteCraft 0.0.42 を試しました。また、学生が公開していた実際の講義ノートブック5件でインポートツールを実行し、そのうち1件を NoteCraft で開きました。これらのノートブックは他の人のものなので、掲載していません。AFFiNE については、公開されているコードとドキュメントを確認しました。画像にある AFFiNE のボードとページは、Mac でバージョン 0.27.4 を使い、自分たちで作成しました。2026年12月24日には、Mac の Agent-Native Desktop 0.2.2099 で NoteCraft 0.0.34 を試しました。アプリを終了して再度開き、File をクリックしてノートブックのエクスポートを試しました。OneNote にはサインインしていません。OneNote でノートをノートブックやセクションに整理する機能は確認できなかったため、機能表から除外しました。OneNote の画像は Microsoft が公開しているものです。\n\n各レポートは、利用者本人が自分の使用経験を説明したものです。各アプリのユーザー評価の出典は、レポートと一緒に記載しています。評価は、肯定的な意見を1、どちらともいえない意見を0.5として集計します。全員が肯定的な意見なら100になります。アプリの評価は、10件以上のレポートが集まった場合にのみ付けています。不具合報告の一覧は、問題が起きたときに投稿されるものなので、集計には含めていません。\n\n画像にある展示は、サンプルの計画です。版画は実在する作品で、The Met の Open Access コレクションから掲載しています。作者は葛飾北斎です。"
+    },
+    "cmp:onenote:row:write-anywhere.note": {
+      "h": "ccc27b957ee6",
+      "t": "AFFiNE ではホワイトボード上で使えます。通常のページでは使えません。"
+    },
+    "cmp:onenote:row:handwriting.note": {
+      "h": "970aee494941",
+      "t": "Mac では、NoteCraft は筆圧を感知しません。AFFiNE のペン機能はホワイトボード上で使えます。AFFiNE のスマートフォン版とタブレット版では、実験的な機能の設定から有効にするまで、ホワイトボードへの描画はオフになっています。"
+    },
+    "cmp:onenote:row:offline.note": {
+      "h": "d1beaffca983",
+      "t": "Windows 版 OneNote では、ノートブックをローカルに保存できます。クラウド上のノートブックのうち、オフラインで編集できるものは確認できませんでした。"
+    },
+    "cmp:onenote:row:edit-together.note": {
+      "h": "4fec02b25ce1",
+      "t": "AFFiNE を使うには、クラウドまたは自分のサーバーが必要です。NoteCraft は2人の編集内容を統合できません。"
+    },
+    "cmp:onenote:row:record-audio.note": {
+      "h": "28cf7179659d",
+      "t": "NoteCraft のデスクトップアプリでは音声を録音できますが、Agent-Native 版ではできません。AFFiNE では会議を録音できますが、Mac のみです。"
+    },
+    "cmp:onenote:row:ink-to-text.note": {
+      "h": "d8cefc6e3d21",
+      "t": "OneNote のデスクトップアプリでは、ペンの書き込みを入力テキストに変換できます。NoteCraft では、まずテキストリーダーを設定する必要があります。印刷された文字向けの機能なので、誤認識が予想されます。これは試していません。AFFiNE のメニュー、ドキュメント、公開コードを調べましたが、手書きを入力テキストに変換できるかは確認できませんでした。"
+    },
+    "cmp:onenote:row:history.note": {
+      "h": "f829a92ee5bb",
+      "t": "AFFiNE の無料クラウドでは、7日間分が保存されます。"
+    },
+    "cmp:onenote:row:search-pictures.note": {
+      "h": "45eedc80dd00",
+      "t": "NoteCraft はテキストリーダーを設定すると、ラテン文字で印刷された文字を読み取れます。これは試していません。AFFiNE の検索では画像のキャプションは検索できますが、画像内の文字は検索できません。"
+    },
+    "cmp:onenote:row:password.note": {
+      "h": "339bc0483e91",
+      "t": "OneNote ではセクションごとにロックできます。NoteCraft のデスクトップアプリではセクションをロックできますが、Agent-Native 版ではできません。どちらも、パスワードで保護された OneNote のセクションはインポートできません。AFFiNE 0.27.4 の公開コードでは、ノートをパスワードでロックする機能は見つかりませんでした。機能の追加要望はまだ未対応です。"
+    },
+    "cmp:onenote:row:open-onenote.note": {
+      "h": "a0d417e402c6",
+      "t": "Mac で NoteCraft のインポートツールを試したところ、用意した5つのノートブックすべてが変換されましたが、そのうち2つでは画像またはファイルが見つからないという警告が表示されました。確認した2ページでは、ペンの書き込みが約2行上にずれていました。AFFiNE のデスクトップアプリでは、OneNote のインポートは実験的な機能とされています。これは試していません。"
+    },
+    "cmp:onenote:row:take-out.note": {
+      "h": "d4d77260f6c5",
+      "t": "OneNote のウェブ版からエクスポートするには、個人用 OneDrive が必要です。NoteCraft のデスクトップアプリではページをフォルダに保存できますが、Agent-Native では Send Page が動作しませんでした。AFFiNE ではページを個別に保存でき、デスクトップアプリではワークスペース全体をバックアップできます。"
+    },
+    "cmp:onenote:row:phone.note": {
+      "h": "7ebf18a1cf14",
+      "t": "NoteCraft には Android のテスト版がありますが、iPhone と iPad 向けのアプリはありません。"
+    },
+    "cmp:onenote:row:browser.note": {
+      "h": "17b7e5d2a90e",
+      "t": "NoteCraft の公式ブラウザ版デモでは、タブを閉じると内容が保存されません。"
+    },
+    "cmp:onenote:row:own-computer.note": {
+      "h": "45e8ae995614",
+      "t": "Windows 版 OneNote では、ノートブックをパソコンに保存できます。Mac ではこの機能を使えません。NoteCraft の公式デスクトップアプリでは、各ページをパソコン内のフォルダに保存できます。Agent-Native Desktop では、NoteCraft のノートはアプリ内に保存され、アプリを再起動しても Mac に残ります。"
+    },
+    "cmp:onenote:row:no-account.note": {
+      "h": "d0a346e81a5d",
+      "t": "以前の Windows 版をサインインせずに起動する手順は見つかりましたが、現在のバージョンでもできるかは確認できませんでした。"
+    },
+    "cmp:onenote:row:linux.note": {
+      "h": "011f48840d69",
+      "t": "Linux ではブラウザで OneNote を使います。Microsoft は Linux 向けのネイティブアプリを提供していません。"
+    },
+    "cmp:onenote:row:open-source.note": {
+      "h": "90677956a249",
+      "t": "AFFiNE のエディターはオープンソースです。サーバーとデスクトップアプリの一部のネイティブコードには、別のライセンスが適用されます。"
+    },
+    "cmp:onenote:fb[0].love": {
+      "h": "c176f6ec109d",
+      "t": "**どこでも同期されるノート。**ある人は20年分のリストやアイデアを保存しており、「パソコンとモバイルの間で完璧に同期」できると話しています。"
+    },
+    "cmp:onenote:fb[0].miss": {
+      "h": "6e551ce7c859",
+      "t": "**乗り換えやすい選択肢。**OneNote は独自形式でノートを保存するため、ある人は他のサービスに移りにくいと感じていました。"
+    },
+    "cmp:onenote:fb[0].q[0].text": {
+      "h": "5df06eda1843",
+      "t": "自分の生活がここにあります。やることリスト、一覧、考え、アイデアなど、20年分です。常に更新され、パソコンとモバイルの間で完璧に同期されています"
+    },
+    "cmp:onenote:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "cmp:onenote:fb[0].q[1].text": {
+      "h": "52f9c07d5cb0",
+      "t": "しばらく OneNote を使っていましたが、ノートが独自形式で保存されるため、他に移りにくいと気づきました。"
+    },
+    "cmp:onenote:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "cmp:onenote:fb[1].love": {
+      "h": "a279f34f7877",
+      "t": "**ある人は、ついに見つけた OneNote の代替アプリが NoteCraft だと話しています**が、タッチ操作とペン入力への対応を待っています。別の人は、OneNote にない機能が追加されている点を気に入っています。"
+    },
+    "cmp:onenote:fb[1].miss": {
+      "h": "3a0509e94413",
+      "t": "**ノートブックをそのまま移行。**以前のバージョンでは、インポート時にテキスト、リンク、画像の一部が失われたと話す人がいました。これらの引用は、不具合が起きたときに投稿されるバグ一覧からのものです。"
+    },
+    "cmp:onenote:fb[1].q[0].text": {
+      "h": "260707768b28",
+      "t": "このアプリが大好きです！ついに OneNote の代わりになるアプリが見つかりました。残念ながら、タッチとペンのサポートがうまく動かないため、まだ実際には使えていません。"
+    },
+    "cmp:onenote:fb[1].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "cmp:onenote:fb[1].q[1].text": {
+      "h": "2c75be0583dc",
+      "t": "notecraft と、これまでに行われた開発や OneNote の改善がとても気に入っています。"
+    },
+    "cmp:onenote:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "cmp:onenote:fb[1].q[2].text": {
+      "h": "6fce35d47664",
+      "t": "インポート後、NoteCraft には元のコンテンツの一部しか取り込まれません。テキスト、リンク、画像がいくつか抜けています"
+    },
+    "cmp:onenote:fb[1].q[2].source": {
+      "h": "b01f0a7f4587",
+      "t": "GitHub、2026年、以前のバージョンについて"
+    },
+    "cmp:onenote:qa[0][0]": {
+      "h": "e842b3ae54f6",
+      "t": "OneNote は無料ですか？"
+    },
+    "cmp:onenote:qa[0][1]": {
+      "h": "4dc687b8e7d4",
+      "t": "はい。OneNote for the web は Microsoft アカウントがあれば無料で使えます。"
+    },
+    "cmp:onenote:qa[0][2]": {
+      "h": "6f3b27e34c64",
+      "t": "OneNote"
+    },
+    "cmp:onenote:qa[1][0]": {
+      "h": "7919e59a10c9",
+      "t": "OneNote のファイルを開ける無料アプリはありますか？"
+    },
+    "cmp:onenote:qa[1][1]": {
+      "h": "5b753e498569",
+      "t": "NoteCraft のデスクトップアプリでは、OneNote のセクションやノートブック全体を開けます。ただし、ペンの書き込み位置がずれることがあります。"
+    },
+    "cmp:onenote:qa[1][2]": {
+      "h": "90e754cb0768",
+      "t": "GitHub の NoteCraft"
+    },
+    "cmp:onenote:qa[2][0]": {
+      "h": "ba87e1ea5329",
+      "t": "無料の OneNote 代替アプリでおすすめはどれですか？"
+    },
+    "cmp:onenote:qa[2][1]": {
+      "h": "9e777d7c3063",
+      "t": "古いノートブックを使いたい方や、OneNote のレイアウトが好きな方には NoteCraft のデスクトップアプリがおすすめです。新しく始めるなら AFFiNE がおすすめです。"
+    },
+    "cmp:onenote:qa[2][2]": {
+      "h": "7cadf54261fb",
+      "t": "機能ごとの NoteCraft"
+    },
+    "cmp:onenote:qa[3][0]": {
+      "h": "544817d417bc",
+      "t": "職場の OneNote ノートブックをエクスポートできますか？"
+    },
+    "cmp:onenote:qa[3][1]": {
+      "h": "dd59cfe426ff",
+      "t": "ウェブ版からはできません。エクスポートできるのは個人用 OneDrive のノートブックのみで、職場や学校のアカウントのノートブックは対象外です。仕事のノートを個人用アカウントに移す前に、勤務先に確認してください。"
+    },
+    "cmp:onenote:qa[3][2]": {
+      "h": "6d20ccdbd48c",
+      "t": "Microsoft のノートブックのエクスポート制限"
+    },
+    "cmp:onenote:qa[4][0]": {
+      "h": "0a7d94a04407",
+      "t": "NoteCraft に大切なメモを保存しても安全ですか？"
+    },
+    "cmp:onenote:qa[4][1]": {
+      "h": "cf24f21a08c5",
+      "t": "**NoteCraft の開発元も推奨しているように、バックアップを取ってください。** デスクトップアプリではコピーできるファイルに保存できますが、Agent-Native からノートブックをエクスポートすることはできませんでした。"
+    },
+    "cmp:onenote:qa[4][2]": {
+      "h": "6108bf063147",
+      "t": "NoteCraft で不足している点"
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Compatibility.s": {
+      "h": "f565e2a806c5",
+      "t": "利用を許可された他の人の OneNote ノートブックが10冊ないため、評価していません。"
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Performance.s": {
+      "h": "d449fa7bcba4",
+      "t": "各アプリで同じノートブックを用意できないため、時間を計測していません。"
+    },
+    "gr:alternatives/onenote:Microsoft OneNote:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/onenote:NoteCraft:Performance.s": {
+      "h": "4056fd6d012b",
+      "t": "Linux で NoteCraft と AFFiNE に90,000語のメモを貼り付けましたが、両方で公平に時間を計れる作業を3つ見つけられていません。"
+    },
+    "gr:alternatives/onenote:NoteCraft:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/onenote:NoteCraft:User feedback.s": {
+      "h": "566b62c448fb",
+      "t": "NoteCraft のユーザー評価を採点するために必要な、実際に使った人の意見10件を確認できていません。"
+    },
+    "gr:alternatives/onenote:NoteCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    }
+  }
+}

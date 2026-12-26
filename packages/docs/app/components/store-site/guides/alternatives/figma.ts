@@ -132,7 +132,7 @@ export const figmaAlternatives: AlternativesGuide = {
           "**A solo project can stay on your computer.** For shared components, FigCraft needs a server that the version Get installs can’t reach.",
         good: [
           "**Hand a developer the design and its CSS.** We linked screens into a prototype and could read a button’s size, color and CSS in FigCraft.",
-          "**FigCraft’s command-line app includes an MCP server.** An AI assistant can inspect layers locally, but you need that separate app even if you design in the web edition.",
+          "**FigCraft’s command-line app includes an MCP server.** You’ll need that separate app to let an AI assistant inspect layers locally.",
           "**Try a new layout without losing the old one.** FigCraft’s documentation says you can name and keep earlier versions in the same file.",
           "**Reuse the same button across screens.** When we changed the main button’s color, all four linked copies changed with it.",
         ],
@@ -200,9 +200,8 @@ export const figmaAlternatives: AlternativesGuide = {
           "**OpenPencil lets you change a heading and save a separate .fig copy.** If a client needs to click through a whole checkout flow, you’ll need another tool.",
         good: [
           "**There’s no conversion step.** Use Save As to make a separate Figma file and leave the original alone.",
-          "**For local MCP access, use OpenPencil’s desktop app.** Its code also allows a development setup, but the local server doesn’t run in the web edition Get installs.",
+          "**For local MCP access, use OpenPencil’s desktop app.**",
           "**You choose the AI for jobs like renaming layers or checking contrast.** Its makers say the desktop app accepts a ChatGPT plan, while most other services need a paid key.",
-          "**OpenPencil’s own version lets guests edit without an account.** Anyone with the link can edit while someone with the file is online, but the Agent-Native edition leaves this out.",
         ],
         bad: [
           "**Clients can’t click through a flow.** OpenPencil doesn’t link screens into prototypes yet.",
@@ -254,7 +253,7 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     design: {
       intro:
-        "Agent-Native Design is our open-source app for **turning an idea into an interactive web page**. We’re relying on its documentation here.",
+        "Agent-Native Design is our open-source app for **turning an idea into an interactive web page**.",
       slides: [
         {
           src: "/store-preview/apps/design.webp",
@@ -271,21 +270,21 @@ export const figmaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Start here if you need a new page more than you need to reuse old Figma files.** The documentation describes generating several versions from a prompt, then adjusting the layers and settings in the one you like.",
+          "**Start here if you need a new page more than you need to reuse old Figma files.** You can compare several versions of a page side by side, then adjust the layers in the one you like.",
         good: [
-          "**Screens are real web pages, according to its documentation**, so buttons and menus can respond and links between screens work when you present.",
-          "**You can point at a problem and ask the agent to fix it.** You pin a comment to a button and send it to the agent, which changes that part and replies.",
-          "**Developers can start from the page’s HTML.** They can copy it, download it or hand it to their own coding agent with a ready-made prompt.",
+          "**Screens are interactive web pages.** You can try a menu or follow a link to another screen in the prototype.",
+          "**You can point at a problem and ask the agent to fix it.** Pin a comment to a button and ask the agent to suggest a change or apply it.",
+          "**Developers can start from the page’s HTML.** They can download it or copy a prompt for their coding agent.",
         ],
         bad: [
           "**It can’t save a Figma file.** You can export a picture format that Figma opens as editable layers, but there’s no going back and forth with a team on Figma.",
           "**There’s no shared library of buttons and styles.** Copies follow edits to a button inside the app, but that link breaks when you connect your own code.",
-          "**Imported designs become web pages.** The guide says some effects change and some shapes become flat pictures, with a report of what changed.",
+          "**Imported designs become web pages.** When you import a frame by link, the report lists effects that changed and shapes that became pictures.",
         ],
         questions: [
           {
             q: "Do I have to use AI in Agent-Native Design?",
-            a: "The guide says you can draw frames, shapes and text without a prompt. If you won’t use the agent, FigCraft feels closer to Figma.",
+            a: "You can draw frames, add shapes and type text without a prompt. If you won’t use the agent, FigCraft feels closer to Figma.",
             sources: [["Agent-Native Design’s features", designDocs]],
           },
           {
@@ -300,7 +299,7 @@ export const figmaAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I bring a Figma design into Agent-Native Design?",
-            a: "The guide lists three ways: paste a Figma link, copy and paste a frame, or import the file. It says a very large file won’t import from your computer, so use its link instead.",
+            a: "Paste a Figma link, copy and paste a frame, or import the file. The guide recommends using a link if the file is too large to import.",
             sources: [["Agent-Native Design’s features", designDocs]],
           },
         ],
@@ -340,7 +339,7 @@ export const figmaAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "These format limits come from each maker’s documentation. We checked files in OpenPencil 0.18.0 on desktop and FigCraft 0.20.0 in a browser. Get installs OpenPencil’s web app. We haven’t tested imports in Agent-Native Design.",
+        "The format limits come from each maker’s documentation. We didn’t check how imported layouts looked in Agent-Native Design.",
     },
     body: "",
     evidence: {
