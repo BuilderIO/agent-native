@@ -105,6 +105,7 @@ export async function fetchProviderBytes(
     recordingId?: string;
     storageMode?: "own" | "hosted" | null;
     allowLegacyObjectKey?: boolean;
+    maxBytes?: number;
   } = {},
 ): Promise<
   | { ok: true; bytes: Uint8Array }
@@ -181,10 +182,14 @@ export async function fetchProviderBytes(
     }
 
     phase = "body read";
-    const buf = await readResponseBytesWithLimit(res, MAX_UPLOAD_BYTES, {
-      idleMs: PROVIDER_FETCH_TIMEOUT_MS,
-      minBytesPerIdleWindow: PROVIDER_FETCH_MIN_BYTES_PER_MINUTE,
-    });
+    const buf = await readResponseBytesWithLimit(
+      res,
+      options.maxBytes ?? MAX_UPLOAD_BYTES,
+      {
+        idleMs: PROVIDER_FETCH_TIMEOUT_MS,
+        minBytesPerIdleWindow: PROVIDER_FETCH_MIN_BYTES_PER_MINUTE,
+      },
+    );
     if (buf.byteLength === 0)
       return { ok: false, reason: "skipped-fetch-failed" };
     return { ok: true, bytes: buf };
