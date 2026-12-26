@@ -3,7 +3,6 @@ import {
   figcraftRadius,
   openpencilBadge,
   openpencilCard,
-  figcraftAutoLayout,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
@@ -111,7 +110,6 @@ export const figmaAlternatives: AlternativesGuide = {
           caption: "Our own build with mods in it.",
         }),
         clipSlide(figcraftRadius),
-        clipSlide(figcraftAutoLayout),
         {
           src: img + "mountain-weather-figcraft.webp?v=1dd550fc2a",
           width: 2880,

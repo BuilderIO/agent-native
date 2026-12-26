@@ -1,4 +1,4 @@
-import { clipSlide, mermaidTickets, mermaidPicture } from "../clips";
+import { clipSlide, mermaidTickets } from "../clips";
 import type { AppGuide } from "../types";
 import { works } from "../works";
 
@@ -37,7 +37,6 @@ export const mermaid: AppGuide = {
     alt: "Mermaid Live Editor with typed lines on the left and a diagram of who tells whom about a late flight on the right",
   },
   slides: [
-    clipSlide(mermaidPicture),
     clipSlide(mermaidTickets),
     {
       src: "/store-preview/guides/mermaid-review/board-mermaid.webp",
