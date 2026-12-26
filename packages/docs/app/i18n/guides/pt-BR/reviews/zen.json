@@ -1,0 +1,596 @@
+{
+  "units": {
+    "rev:zen:title": {
+      "h": "0cc7fab56329",
+      "t": "Análise do Zen 2027: ele é o novo Arc?"
+    },
+    "rev:zen:desc": {
+      "h": "9491b69dd003",
+      "t": "O Zen agrupa abas em espaços, como o Arc. Segundo o Zen, o importador ignora abas desafixadas, e vídeos protegidos não funcionam na versão para Mac e Windows que analisamos."
+    },
+    "rev:zen:edition": {
+      "h": "a144b89d4754",
+      "t": "Dezembro de 2026 · Zen 1.27.1b para Mac · Com base na documentação e no nosso teste de velocidade"
+    },
+    "rev:zen:intro": {
+      "h": "322ce3f27e3a",
+      "t": "O Zen oferece a quem usava o Arc uma barra lateral familiar para os projetos, mas transferir todas as abas exige uma etapa extra."
+    },
+    "rev:zen:v.intro": {
+      "h": "095d3c1c5dc4",
+      "t": "**O Zen é uma boa opção se você organizava seu dia usando os espaços do Arc.** As notas de versão e o código descrevem como trazer pastas e abas fixadas. Não conseguimos testar a importação. \n\nSalve separadamente os links das abas desafixadas e procure versões para Firefox das extensões do Chrome que você usa."
+    },
+    "rev:zen:v.good[0]": {
+      "h": "e99f996d961e",
+      "t": "**Cada projeto pode ter seu próprio espaço.** Segundo o Zen, você pode manter juntas as abas, fixações e pastas de cada projeto. Use um contêiner diferente em cada espaço para separar os logins pessoais e de trabalho."
+    },
+    "rev:zen:v.good[1]": {
+      "h": "7d7d08bb5145",
+      "t": "**Você pode espiar um link sem perder onde estava.** O Glance abre o link em um painel sobre o conteúdo que você está lendo. Em uma aba comum, mantenha Shift pressionada e clique. \n\nEm uma aba fixada, links para outros sites fazem isso sem o atalho."
+    },
+    "rev:zen:v.good[2]": {
+      "h": "454696fa27ad",
+      "t": "**Você pode comparar páginas em uma janela.** A visualização dividida do Zen comporta até quatro páginas. Para ler dois rascunhos lado a lado, comece com duas."
+    },
+    "rev:zen:v.good[3]": {
+      "h": "4f2f14f5dd87",
+      "t": "**Você pode começar com um bloqueador de anúncios.** Durante a configuração, o Zen oferece instalar o uBlock Origin completo. Ele vem pré-selecionado quando disponível, mas você pode recusar."
+    },
+    "rev:zen:v.bad[0]": {
+      "h": "8edfd7784a2f",
+      "t": "**Conte com outro navegador para streaming.** Segundo o Zen, Netflix, Disney+, Prime Video e o player web do Spotify não funcionam na versão para Mac e Windows que analisamos."
+    },
+    "rev:zen:v.bad[1]": {
+      "h": "5be408a9d911",
+      "t": "**As extensões do Chrome não funcionam.** Antes de migrar, procure uma versão para Firefox de cada extensão de que você depende. Muitas têm uma, mas nem todas."
+    },
+    "rev:zen:v.bad[2]": {
+      "h": "aa85458d472d",
+      "t": "**O Zen não tem aplicativo para celular.** Segundo o Zen, o Firefox no celular pode compartilhar favoritos, senhas e histórico com o Zen por meio de uma conta Mozilla."
+    },
+    "rev:zen:v.bad[3]": {
+      "h": "ae37695c299f",
+      "t": "**Problemas de memória e falhas em sites incomodam algumas pessoas.** Uma pessoa relata alto uso de memória. Outra voltou ao Arc porque sites interativos não eram exibidos corretamente. \n\nExperimente o Zen com as abas de um dia normal antes de decidir."
+    },
+    "rev:zen:choice": {
+      "h": "dcfd15cb73ba",
+      "t": "Um navegador gratuito e de código aberto que funciona como o Arc"
+    },
+    "rev:zen:reason": {
+      "h": "2f998d568422",
+      "t": "O Zen coloca as abas de cada projeto em um espaço próprio e permite separar os logins pessoais e de trabalho."
+    },
+    "rev:zen:slides[0].alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Uma página fictícia do Harbor Home no Zen, com as abas em uma barra lateral à esquerda. A página rola para baixo por notas numeradas, faz uma pausa e depois volta ao topo."
+    },
+    "rev:zen:slides[0].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Uma página fictícia do Harbor Home no Zen, com as abas em uma barra lateral à esquerda. A página rola para baixo por notas numeradas, faz uma pausa e depois volta ao topo."
+    },
+    "rev:zen:headline": {
+      "h": "b346db9df19a",
+      "t": "Posso organizar as abas como fazia no Arc?"
+    },
+    "rev:zen:body": {
+      "h": "8b0a86f97dbd",
+      "t": "**Cada projeto pode ter seu próprio espaço.** O Zen organiza as abas na lateral, com pastas para as páginas que você fixa. Você pode manter um projeto de trabalho separado dos planos para o fim de semana sem abrir outra janela."
+    },
+    "rev:zen:result": {
+      "h": "523f6968f279",
+      "t": "Segundo as notas de versão do Zen, a importação mantém as abas fixadas. Para as demais, salve a lista de links na tela do Arc sem sessão iniciada."
+    },
+    "rev:zen:snag": {
+      "h": "2a52955c2dfe",
+      "t": "Não há uma fileira de abas no topo nem uma opção para restaurá-la."
+    },
+    "rev:zen:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:zen:tradeoff": {
+      "h": "fb6ffdb132fb",
+      "t": "O Zen oferece espaços, pastas, visualização dividida e prévias de links. Você precisará usar complementos do Firefox no lugar das extensões do Chrome, e, segundo o Zen, vídeos protegidos não funcionam na versão para Mac e Windows que analisamos."
+    },
+    "rev:zen:takeaway": {
+      "h": "5f77d0aea5ba",
+      "t": "**Experimente o Zen se quiser ter de volta a barra lateral do Arc.** Comece com um projeto e confira os sites e logins necessários. Mantenha um segundo navegador se você assiste a vídeos protegidos no Mac ou Windows ou precisa de uma extensão do Chrome sem equivalente para Firefox.  \n\nSe você quer usar o mesmo navegador no celular e no computador, experimente o Brave."
+    },
+    "rev:zen:feedback": {
+      "h": "a34696b769fd",
+      "t": "A avaliação de recursos do Zen é uma comparação com o Arc. O guia do Chrome usa uma lista de critérios diferente."
+    },
+    "rev:zen:perf": {
+      "h": "0392e07bbe1e",
+      "t": "O Zen desenhou uma página de miniaturas mais de três vezes mais rápido que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave tiveram resultados próximos nos três testes, apesar das avaliações diferentes."
+    },
+    "rev:zen:method[0][0]": {
+      "h": "da6c92f1be96",
+      "t": "O Arc parou de funcionar no Mac e no Windows em 22 de dezembro de 2026, de acordo com "
+    },
+    "rev:zen:method[0][1]": {
+      "h": "da64c2dcf342",
+      "t": "The Browser Company"
+    },
+    "rev:zen:method[0][2]": {
+      "h": "dda8cfb59c02",
+      "t": ", o Arc deixou de funcionar no Mac e Windows em 22 de dezembro de 2026. O "
+    },
+    "rev:zen:method[0][3]": {
+      "h": "5a1ccd682e33",
+      "t": "código de importação"
+    },
+    "rev:zen:method[0][4]": {
+      "h": "5c41fcb2ac3e",
+      "t": " do Zen mostra quais abas são ignoradas."
+    },
+    "rev:zen:method[1][0]": {
+      "h": "050098af3fbb",
+      "t": "Última atualização: dezembro de 2026. Esta análise cobre o Zen 1.27.1b para Mac. \n\nUsamos a documentação e as notas de versão do Zen para verificar informações sobre logins e streaming. Lemos o código para conferir o que ele importa do Arc e como oferece o uBlock Origin durante a configuração."
+    },
+    "rev:zen:compat.heading": {
+      "h": "f59913f62bbb",
+      "t": "Como trazer seus dados do Arc ou Chrome"
+    },
+    "rev:zen:compat.body": {
+      "h": "5971299b1593",
+      "t": "**Mantenha o Arc instalado até conferir seus espaços e logins no Zen.**"
+    },
+    "rev:zen:compat.evidence": {
+      "h": "61f1cb5a313e",
+      "t": "notas de versão do Zen"
+    },
+    "rev:zen:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "O que você traz"
+    },
+    "rev:zen:compat.table.takeaway": {
+      "h": "a394949b7dcb",
+      "t": "A importação do Zen inclui abas fixadas, então salve separadamente os links das abas desafixadas."
+    },
+    "rev:zen:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:zen:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "rev:zen:compat.table.row[0].c[0]": {
+      "h": "6b2779a9c75a",
+      "t": "Documentado, mas não testado aqui"
+    },
+    "rev:zen:compat.table.row[0].c[1]": {
+      "h": "8f53189f306e",
+      "t": "As notas de versão e o código do Zen descrevem essa importação. Escolha “All profiles” se você usava mais de um perfil. \n\nNão conseguimos testar a importação."
+    },
+    "rev:zen:compat.table.row[1].c[0]": {
+      "h": "015492db8f77",
+      "t": "Ignorado pela importação"
+    },
+    "rev:zen:compat.table.row[1].c[1]": {
+      "h": "679e3f0a382c",
+      "t": "Salve também a lista de links na tela do Arc sem sessão iniciada e confira se consegue entrar nos sites de que precisa."
+    },
+    "rev:zen:compat.table.row[2].c[0]": {
+      "h": "6b2779a9c75a",
+      "t": "Documentado, mas não testado aqui"
+    },
+    "rev:zen:compat.table.row[2].c[1]": {
+      "h": "26b8889c4913",
+      "t": "Segundo o Zen, ele importa favoritos e histórico do Chrome. As extensões do Chrome não são transferidas, então procure versões para Firefox."
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
+      "h": "7088b6df6c07",
+      "t": "Ele consegue separar trabalho e vida pessoal?"
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
+      "h": "4376f34a5c8f",
+      "t": "**Você pode entrar duas vezes no mesmo site em uma janela.** Use contêineres separados nos espaços de trabalho e pessoais. Assim, você pode abrir sua caixa de entrada de trabalho em um espaço e a pessoal no outro."
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.b[1].t[0]": {
+      "h": "d868314d0e16",
+      "t": "Segundo o Zen, os contêineres ainda compartilham o histórico e as extensões. Se o trabalho precisa ficar completamente separado, use outro navegador para isso."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.heading": {
+      "h": "dab2f3a86138",
+      "t": "Posso ver duas páginas ao mesmo tempo?"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[0].t[0]": {
+      "h": "a6ae96faf3a3",
+      "t": "**A visualização dividida é mais útil para comparar duas páginas.** Coloque dois rascunhos lado a lado; as abas deles compartilham uma linha na barra lateral."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
+      "h": "a5115b13e8f0",
+      "t": "Duas páginas lado a lado no Zen: uma com uma foto da Terra inteira e outra com a Terra acima da Lua; as abas ficam em uma barra lateral à esquerda"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
+      "h": "7f9fdf55349f",
+      "t": "1.27b"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
+      "h": "62a6dc6a8656",
+      "t": "O guia do Zen diz que você pode ter até quatro páginas em uma janela. Em um laptop, sobra pouco espaço para cada uma."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "Equipe da Apollo 17 da NASA"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "23a3bd8b5611",
+      "t": "NASA/Bill Anders"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
+      "h": "8a02cbb790af",
+      "t": " · Fonte: "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
+      "h": "619c53b816ea",
+      "t": "guia do Zen sobre visualização dividida"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:zen:story:links-in-the-right-space.heading": {
+      "h": "73d308c17a03",
+      "t": "Os links podem abrir no espaço certo?"
+    },
+    "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
+      "h": "5973355a69fa",
+      "t": "**As notas de lançamento do Zen descrevem uma forma de manter os links de trabalho junto com as abas de trabalho.** Se você usava o Air Traffic Control no Arc, a ideia é bem parecida."
+    },
+    "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
+      "h": "e69f20ec70fe",
+      "t": "Painel de roteamento do Zen, onde um link que contém um endereço escolhido abre em um espaço chamado Studio"
+    },
+    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
+      "h": "1a57ab5c6428",
+      "t": "1.28b"
+    },
+    "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
+      "h": "f6837d6d75c8",
+      "t": "Você escolhe parte de um endereço da web e o espaço onde os links correspondentes devem abrir. O exemplo mostra o Zen 1.28b. \n\nNão verificamos isso na versão 1.27.1b."
+    },
+    "rev:zen:story:links-in-the-right-space.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Fonte: "
+    },
+    "rev:zen:story:links-in-the-right-space.credit[1]": {
+      "h": "61f1cb5a313e",
+      "t": "notas de lançamento do Zen"
+    },
+    "rev:zen:story:links-in-the-right-space.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.heading": {
+      "h": "6997159c5a9e",
+      "t": "Posso dar uma olhada em um link sem sair da página?"
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[0].t[0]": {
+      "h": "9fbc14b39324",
+      "t": "**O Glance é útil quando você quer consultar uma referência sem perder o lugar.** O link abre em um painel sobre o artigo. Feche o painel e você volta para onde estava."
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[1].t[0]": {
+      "h": "5e7b229c7a4b",
+      "t": "Em uma aba comum, você precisa manter Shift pressionado enquanto clica. Em uma aba fixada, os links para outros sites abrem assim automaticamente."
+    },
+    "rev:zen:story:can-it-play-netflix.heading": {
+      "h": "6a4166be7a9f",
+      "t": "Ele reproduz Netflix?"
+    },
+    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
+      "h": "864f47160d2a",
+      "t": "**Use outro navegador para Netflix no Mac ou Windows.** A FAQ do Zen diz que a versão analisada não reproduz vídeos protegidos da Netflix ou do Prime Video. As notas de lançamento descrevem uma correção na versão de prévia. \n\nNão testamos."
+    },
+    "rev:zen:qa[0][0]": {
+      "h": "795aa8d4bf97",
+      "t": "Como recupero as abas que não fixei no Arc?"
+    },
+    "rev:zen:qa[0][1]": {
+      "h": "b76ce62d3922",
+      "t": "Abra o Arc e exporte a lista de links na tela de saída da conta. Mantenha a lista à mão enquanto confere seus novos espaços. \n\nEla não inclui senhas, então confira também se você consegue entrar nos sites de que precisa."
+    },
+    "rev:zen:qa[0][2]": {
+      "h": "cd8666522215",
+      "t": "Aviso da The Browser Company"
+    },
+    "rev:zen:qa[1][0]": {
+      "h": "b4d5e6fff026",
+      "t": "Vai trocar o Chrome?"
+    },
+    "rev:zen:qa[1][1]": {
+      "h": "855969095668",
+      "t": "As notas de lançamento do Zen dizem que ele importa favoritos e histórico do Chrome. Se você depende do Google para sincronizar abas abertas, confira como vai compartilhá-las com seu celular antes de trocar."
+    },
+    "rev:zen:qa[1][2]": {
+      "h": "0d57c3ca823d",
+      "t": "Melhores alternativas ao Google Chrome"
+    },
+    "rev:zen:qa[2][0]": {
+      "h": "21257b8d52fd",
+      "t": "O Zen recebe as atualizações de segurança do Firefox?"
+    },
+    "rev:zen:qa[2][1]": {
+      "h": "a36c4fbb25da",
+      "t": "Sim. As notas de lançamento do Zen listam as correções de segurança que ele recebe do Firefox. Mantenha o Zen atualizado para receber essas correções."
+    },
+    "rev:zen:qa[2][2]": {
+      "h": "61f1cb5a313e",
+      "t": "notas de lançamento do Zen"
+    },
+    "rev:zen:qa[3][0]": {
+      "h": "6dae736d8951",
+      "t": "Posso usar minhas extensões do Chrome?"
+    },
+    "rev:zen:qa[3][1]": {
+      "h": "31e07df02e0c",
+      "t": "Não. O Zen usa complementos do Firefox. Confira seu gerenciador de senhas e qualquer extensão de que você precise para trabalhar antes de trocar."
+    },
+    "rev:zen:qa[3][2]": {
+      "h": "f93ac185fd14",
+      "t": "FAQ do Zen"
+    },
+    "rev:zen:qa[4][0]": {
+      "h": "a2715db94775",
+      "t": "Ele sincroniza?"
+    },
+    "rev:zen:qa[4][1]": {
+      "h": "d89d4aa21b31",
+      "t": "A FAQ do Zen diz que você pode usar uma conta Mozilla para compartilhar favoritos, senhas e histórico com o Firefox no celular. As notas de lançamento do Zen também descrevem uma opção para sincronizar espaços e pastas entre computadores."
+    },
+    "rev:zen:qa[4][2]": {
+      "h": "f93ac185fd14",
+      "t": "FAQ do Zen"
+    },
+    "rev:zen:rep:fb[0].love": {
+      "h": "166f29574c6a",
+      "t": "**A forma como organiza o dia.**"
+    },
+    "rev:zen:rep:fb[0].miss": {
+      "h": "e8604d542931",
+      "t": "**Velocidade e memória de sobra.** Uma pessoa diz que o Zen às vezes consome toda a memória. Outra achou o navegador lento demais e voltou ao antigo."
+    },
+    "rev:zen:rep:fb[0].q[0].text": {
+      "h": "f215e80968e7",
+      "t": "ele tinha quase todos os recursos de que eu precisava e não olhei para trás."
+    },
+    "rev:zen:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:zen:rep:fb[0].q[1].text": {
+      "h": "29bea4c8bc1c",
+      "t": "de longe, minha experiência favorita com um navegador"
+    },
+    "rev:zen:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:zen:rep:fb[0].q[2].text": {
+      "h": "9dec1045ba05",
+      "t": "Eu realmente queria gostar do Zen, mas de vez em quando ele consome toda a minha RAM."
+    },
+    "rev:zen:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:zen:rep:fb[1].love": {
+      "h": "bd22666ddc63",
+      "t": "**A forma como pensava nas abas.**"
+    },
+    "rev:zen:rep:fb[1].miss": {
+      "h": "381f383c96dc",
+      "t": "**Uma pessoa não gosta que as abas desapareçam durante projetos longos.**"
+    },
+    "rev:zen:rep:fb[1].q[0].text": {
+      "h": "99b2dfb87a4a",
+      "t": "foi uma revelação quando descobri pela primeira vez."
+    },
+    "rev:zen:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:zen:rep:fb[1].q[1].text": {
+      "h": "e323376c7b4e",
+      "t": "senti muita falta dos recursos de gerenciamento de abas"
+    },
+    "rev:zen:rep:fb[1].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:zen:rep:fb[1].q[2].text": {
+      "h": "1017d716fb9c",
+      "t": "Tenho projetos demais que duram muito tempo"
+    },
+    "rev:zen:rep:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:zen:note:your-arc-spaces-imported": {
+      "h": "1f61529c8f11",
+      "t": "O Zen documenta a importação. O Arc não estava instalado aqui para testá-la."
+    },
+    "rev:zen:note:a-space-for-each-project": {
+      "h": "58ad0f324c31",
+      "t": "Cada espaço do Zen tem suas próprias abas, abas fixadas e pastas."
+    },
+    "rev:zen:note:different-sign-ins-side-by-side": {
+      "h": "f0100b4f7e57",
+      "t": "Escolha um contêiner diferente para cada espaço do Zen."
+    },
+    "rev:zen:note:folders-for-tabs": {
+      "h": "13bcf3effb95",
+      "t": "O Zen mantém as pastas na barra lateral."
+    },
+    "rev:zen:note:old-tabs-cleared-away": {
+      "h": "aaac4dfabb6d",
+      "t": "O Zen precisa do mod Archive idle tabs para isso."
+    },
+    "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
+      "h": "df0584cf738a",
+      "t": "O Zen chama isso de Glance."
+    },
+    "rev:zen:note:links-that-open-in-the-right-space": {
+      "h": "b07c037ed836",
+      "t": "As notas de lançamento do Zen descrevem como enviar um site para um espaço escolhido, de forma parecida com o Air Traffic Control do Arc."
+    },
+    "rev:zen:note:change-how-a-site-looks": {
+      "h": "858a8781abd2",
+      "t": "O Zen também chama isso de Boosts."
+    },
+    "rev:zen:note:netflix-and-other-protected-video": {
+      "h": "1c5aa8e49e6d",
+      "t": "O Zen diz que vídeos protegidos não serão reproduzidos no Mac ou Windows na versão analisada. Isso não foi confirmado para o Arc."
+    },
+    "rev:zen:note:pinned-tabs-that-stay-put": {
+      "h": "9cb493f10909",
+      "t": "A importação do Zen inclui abas fixadas."
+    },
+    "orig:arc:plans": {
+      "h": "6e8f8ca7b2cd",
+      "t": "O Arc era gratuito. A The Browser Company diz que ele deixou de funcionar no Mac e no Windows em December 22, 2026."
+    },
+    "orig:arc:guideLink": {
+      "h": "4fca86b0a46e",
+      "t": "Melhores alternativas ao Arc"
+    },
+    "orig:arc:win.alt": {
+      "h": "e56aea1988b0",
+      "t": "Biblioteca do Arc com Downloads selecionado e Easels, Spaces e Boosts na barra lateral"
+    },
+    "orig:arc:slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "Biblioteca do Arc com Downloads selecionado e Easels, Spaces e Boosts na barra lateral"
+    },
+    "orig:arc:ch[0].fit": {
+      "h": "5528e7cc7757",
+      "t": "do criador do Arc, para importar espaços e senhas"
+    },
+    "orig:arc:perf.summary": {
+      "h": "0392e07bbe1e",
+      "t": "O Zen desenhou uma página de miniaturas mais de três vezes mais rápido que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave ficaram próximos nos três testes, apesar das notas diferentes."
+    },
+    "orig:arc:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "Três tarefas, três rodadas cada, em um Mac mini alugado."
+    },
+    "orig:arc:perf.method": {
+      "h": "1accdc762480",
+      "t": "23 de dezembro de 2026 · Fizemos estes testes em um Mac alugado, não em um dos nossos: um Mac mini com M4, 16 GB e macOS 26.6.2. O Chrome 159.0.8154.113, o Brave 1.101.68 e o Zen 1.27.1b abriram nossas próprias páginas de teste, armazenadas nesse Mac, em novos perfis sem sessão iniciada. Cada navegador usou uma aba normal. A janela do Zen era menor que as outras duas, mas a parte testada tinha o mesmo tamanho e estava totalmente visível nos três. Logo antes e depois de cada tarefa, verificamos se algo cobria a parte da janela que medimos. O Zen ativa sozinho um modo de desenvolvedor para páginas armazenadas no Mac. Desativamos esse modo para nossa página de teste. É provável que um aviso do macOS estivesse na tela durante o teste. Ele ficava fora das três janelas do navegador. Repetimos uma rodada porque um atualizador de software estava em execução. Verificamos se havia atualizadores em execução nos três navegadores da mesma forma. No Chrome e no Brave, também conferimos se o próprio registro do atualizador havia mudado. Não fizemos essa segunda verificação no Zen. Cronometramos estes navegadores duas vezes. Usamos apenas a segunda rodada, porque na primeira o Zen abriu as páginas em janelas pequenas e uma dica cobriu parte da página."
+    },
+    "orig:arc:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "Os tempos não incluem iniciar o navegador, carregar sites ou trocar de aba. Uma rodada foi interrompida depois do Chrome porque um atualizador de software estava em execução. Não contamos esse tempo e repetimos a rodada inteira."
+    },
+    "orig:arc:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "Ver todos os tempos dos navegadores"
+    },
+    "orig:arc:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "Abrir um manual"
+    },
+    "orig:arc:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "Pesquisar e ordenar"
+    },
+    "orig:arc:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "Desenhar miniaturas"
+    },
+    "hl:zen[0].text": {
+      "h": "8d4bd6b2db00",
+      "t": "Recomendo muito como substituto quase idêntico ao Arc, embora seja baseado no Firefox."
+    },
+    "hl:zen[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[1].text": {
+      "h": "ebf48108fc57",
+      "t": "O Zen é de longe minha experiência favorita de navegação, e uso a web desde o Netscape, em 1994."
+    },
+    "hl:zen[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[2].text": {
+      "h": "b80b16b55b99",
+      "t": "…mudei para o Zen e ele tinha quase todos os recursos de que eu precisava. Não olhei para trás desde então."
+    },
+    "hl:zen[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[3].text": {
+      "h": "9dec1045ba05",
+      "t": "Quero muito gostar do Zen, mas de vez em quando ele consome toda a minha RAM."
+    },
+    "hl:zen[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[4].text": {
+      "h": "c9f837c67544",
+      "t": "Tenho experimentado o navegador Zen como alternativa, mas faltam muitos recursos."
+    },
+    "hl:zen[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "gr:reviews/zen:Arc:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "O Arc encerrou as atividades em 22 de dezembro de 2026, e não tínhamos uma cópia instalada para testar a transferência de favoritos e configurações."
+    },
+    "gr:reviews/zen:Arc:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:reviews/zen:Arc:Development.s": {
+      "h": "2f877c021dc4",
+      "t": "O Arc deixou de funcionar no Mac e no Windows em 22 de dezembro de 2026."
+    },
+    "gr:reviews/zen:Arc:Development.st": {
+      "h": "4bc7f76d36ad",
+      "t": "Não está mais disponível"
+    },
+    "gr:reviews/zen:Arc:Features.s": {
+      "h": "2f877c021dc4",
+      "t": "O Arc deixou de funcionar no Mac e no Windows em 22 de dezembro de 2026."
+    },
+    "gr:reviews/zen:Arc:Features.st": {
+      "h": "4bc7f76d36ad",
+      "t": "Não está mais disponível"
+    },
+    "gr:reviews/zen:Arc:Overall.s": {
+      "h": "2f877c021dc4",
+      "t": "O Arc deixou de funcionar no Mac e no Windows em 22 de dezembro de 2026."
+    },
+    "gr:reviews/zen:Arc:Overall.st": {
+      "h": "4bc7f76d36ad",
+      "t": "Não está mais disponível"
+    },
+    "gr:reviews/zen:Arc:Performance.s": {
+      "h": "ba844dc90fd0",
+      "t": "O Arc encerrou as atividades em 22 de dezembro de 2026, então não pudemos cronometrá-lo."
+    },
+    "gr:reviews/zen:Arc:Performance.st": {
+      "h": "4bc7f76d36ad",
+      "t": "Não está mais disponível"
+    },
+    "gr:reviews/zen:Zen:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "O Arc encerrou as atividades em 22 de dezembro de 2026, e não tínhamos uma cópia instalada para testar a transferência de favoritos e configurações."
+    },
+    "gr:reviews/zen:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    }
+  }
+}
