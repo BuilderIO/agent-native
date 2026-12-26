@@ -36,10 +36,10 @@ export const cadcraft: AppGuide = {
     alt: "Our sample plate in CADCraft with the left circle selected and Properties showing a radius of 49 and a diameter of 98",
   },
   slides: [clipSlide(cadcraftPlan), clipSlide(cadcraftMenu)],
-  headline: "Which DXF version should I ask for?",
-  body: "**Agree on a DXF version with the shop before you draw.** CADCraft lists DXF 2000 through 2018 as save options. If the shop needs R12, you’ll need another way to supply it.",
+  headline: "How much of my AutoCAD drafting routine carries over?",
+  body: "**You can still type commands, draw at full size and organize a plan in layers.** The biggest change is how you exchange drawings, because the web edition needs a DXF instead of a DWG.",
   result:
-    "For a drawing you’ll send back, ask for a PDF of each sheet too. It gives you a reference for checking the scale and placement of notes.",
+    "CADCraft lists DXF 2000 through 2018 as save options, so you’ll need another tool if the shop requires R12. Ask for a PDF of each sheet to check scale and note placement.",
   snag: "**Check notes that point to several places.** CADCraft’s documentation warns that separate arrows leading to the same note can merge.",
   comparison: "Features",
   tradeoff:
@@ -132,7 +132,7 @@ export const cadcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, for a standalone plan you can deliver as a DXF or PDF.** AutoCAD users can keep drafting with typed commands. Put furniture and dimensions on separate layers to print a clean outline for one trade and a furnished plan for another.",
+            "**Yes, for a standalone plan you can deliver as a DXF or PDF.** Put furniture and dimensions on separate layers to print a clean outline for one trade and a furnished plan for another.",
           ],
         },
         {

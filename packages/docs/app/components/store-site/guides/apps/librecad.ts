@@ -46,8 +46,8 @@ export const librecad: AppGuide = {
     },
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
-  headline: "Can I keep drawing from the keyboard?",
-  body: "**If you draft by measurement in AutoCAD, the keyboard will feel familiar.** You can enter a point relative to the last one with @ and snap dimensions to endpoints.\n\nSome shortcuts change meaning. Typing “tr” starts a circle tool in LibreCAD. Use “tm” for Trim.",
+  headline: "How familiar is LibreCAD after AutoCAD?",
+  body: "**You can still enter a point relative to the last one with @ and snap dimensions to endpoints.** Watch the shortcuts, though, because “tr” starts a circle tool in LibreCAD and “tm” trims a line.",
   result:
     "For a drawing with lots of layers, the Layer Tree keeps useful controls together. You can hide the furniture with the eye icon, or lock a section to select what’s underneath it.",
   snag: "Snap to both endpoints before adding a dimension. By eye, we got 111 for a section that measured 110 with the endpoints selected.",
@@ -98,7 +98,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "repeated-symbols",
       heading: "Can I change every copy of a symbol at once?",
-      body: "**Yes, provided the copies share a block.** That makes it easy to revise a symbol throughout a plan. LibreCAD’s manual warns that each insert from the Library Browser creates an independent block. Place subsequent copies from the Block List to keep them linked.",
+      body: "**Yes, provided the copies share a block.** That makes it easy to revise a symbol throughout a plan.\n\nLibreCAD’s manual warns that each insert from the Library Browser creates an independent block. Place subsequent copies from the Block List to keep them linked.",
       images: [
         {
           label: "LibreCAD, a shared planting symbol",
@@ -116,8 +116,8 @@ export const librecad: AppGuide = {
     {
       kind: "images",
       id: "stretch-dimensions",
-      heading: "Will dimensions follow an edit?",
-      body: "**Check the shape and the dimension separately.** Include the dimension points when stretching a part. Even with the new measurement showing, edges that were square can end up sloping. We couldn’t confirm that dimensions follow edits automatically.",
+      heading: "Can I trust the shape after stretching a drawing?",
+      body: "**Check the shape even when the dimension looks right.** Include the dimension points when stretching a part.\n\nOur dimension changed from 37 to 47, but the square shoulders turned into slopes. We couldn’t confirm that dimensions follow edits automatically.",
       images: [
         {
           label: "LibreCAD, before stretching",
@@ -135,7 +135,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "print-a-plan",
       heading: "Can I export a floor plan to scale?",
-      body: "**Yes, for a single sheet.** The scale was accurate in the exported PDF once the drawing units were correct. A mix-up between meters and millimeters can still look convincing in the preview. For a paper copy, print at actual size and check a known length with a ruler. We checked the PDF only.",
+      body: "**Yes, for a single sheet.** The scale was accurate in the exported PDF once the drawing units were correct.\n\nA mix-up between meters and millimeters can still look convincing in the preview. For a paper copy, print at actual size and check a known length with a ruler.\n\nWe checked the PDF only.",
       images: [
         {
           label: "LibreCAD, A3 print preview",
@@ -152,8 +152,8 @@ export const librecad: AppGuide = {
     {
       kind: "images",
       id: "part-labels",
-      heading: "Will the labels still make sense?",
-      body: "**Proofread labels before sending a drawing to a shop.** Font instructions appeared as extra text on a cutting plan, and some Cyrillic labels displayed as diamonds on our system. Ask for a reference PDF so you can distinguish a display problem from a wrong part number.",
+      heading: "Will the labels on a cutting plan stay readable?",
+      body: "**We saw font instructions in the labels on a cutting plan and diamonds in place of some Cyrillic letters.** Ask for a reference PDF so you can distinguish a display problem from a wrong part number.",
       images: [
         {
           label: "LibreCAD, labels on cutting sheets",
