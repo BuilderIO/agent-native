@@ -108,7 +108,7 @@ export const loom: GuideData = {
         id: "hide",
         name: "Blur private details",
         values: ["partial", "partial", "verified"],
-        note: "Loom can blur parts of a web page before you record, on a paid plan and only with its Chrome extension. In Clips you draw a box over the area after recording. Nothing is hidden until you choose Burn in, which deletes the original for good. In Cap you add a Sensitive mask after recording and choose blur or pixelate. The mask stays fixed to that spot, so a moving window needs a longer mask or one mask per section.",
+        note: "Loom can blur parts of a web page before you record, on a paid plan and only with its Chrome extension. In Clips you draw a box over the area after recording. Nothing is hidden until you choose Burn in, which deletes the original for good. In Cap you add a Sensitive mask after recording and choose blur or pixelate. The mask stays in one place, so if the window moves, cover every position it visits or use a separate mask for each section. Watch the whole clip before sharing.",
         sources: [
           "https://screenotter.com/blog/loom-review",
           "https://www.agent-native.com/docs/template-clips-features",

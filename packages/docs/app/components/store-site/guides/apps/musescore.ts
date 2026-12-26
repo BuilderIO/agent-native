@@ -7,7 +7,7 @@ export const musescore: AppGuide = {
   path: "/apps/reviews/musescore/",
   title: "MuseScore Studio review: Can it replace Sibelius in 2027?",
   description:
-    "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See what to check after importing a MusicXML score.",
+    "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See how to move a Sibelius score and what to check before printing.",
   edition:
     "Tested December 2026 · MuseScore Studio 4.7.8 on a Mac with Apple silicon",
   choice: "A free, open-source Sibelius alternative for ensembles of any size",

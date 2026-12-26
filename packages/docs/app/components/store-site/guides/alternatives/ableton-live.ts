@@ -266,7 +266,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "Not confirmed" },
             { status: "partial", text: "MIDI for parts to rewrite" },
-            "We haven’t confirmed whether Helio can open a Live Set. A synth part to rewrite travels as exported MIDI; a sound to keep travels as audio exported from Live.",
+            "We haven’t confirmed whether Helio can open a Live Set. Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio for use in an app such as openDAW.",
           ],
         },
       ],

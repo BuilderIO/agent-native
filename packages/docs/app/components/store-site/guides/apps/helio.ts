@@ -27,7 +27,7 @@ export const helio: AppGuide = {
   ],
   verdict: {
     intro:
-      "Helio is closer to a composer’s notebook than a studio. You can see how the parts fit together as you write. Recording and mixing happen elsewhere.",
+      "Helio is closer to a composer’s notebook than a studio. You can see how the parts fit together as you write. Use another app to record vocals or guitar and mix them with the tune.",
     good: [
       "**It helps you stay in key.** Name a scale and its rows turn lighter, so a wrong note stands out before you hear it. Helio’s chord menu also starts with chords that fit.",
       "**You can sketch on a phone.** Helio has mobile and desktop editions. If you start a tune on your phone, you’ll need to move the file to your computer yourself.",
@@ -40,9 +40,9 @@ export const helio: AppGuide = {
     ],
   },
   headline: "Can Helio replace Ableton Live?",
-  body: "**Helio lets you see how a melody moves against the bass.** Each part has its own color on the same grid. You’ll still need another app to record, perform or mix.",
+  body: "**Helio lets you see how a melody moves against the bass.** Each part has its own color on the same grid. Use another app to record audio, mix tracks or launch clips on stage.",
   result:
-    "Export your melody as MIDI to finish it elsewhere. In a four-bar test on a Mac, the exported file kept the edited pitches, start times and note lengths, but all 16 notes dropped from velocity 96 to 95. We didn’t play the audio or reopen the file in another editor.",
+    "Export your melody as MIDI to finish it in another app. In a 16-note melody we exported on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95. We haven’t opened the file in another app.",
   snag: "The same note can have different names in two editors. Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything.",
   comparison: "Features",
   tradeoff:
@@ -85,7 +85,7 @@ export const helio: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Helio if you think in melodies and chords and want somewhere quiet to work them out**, if you use Linux, or if you’re curious about scales you’ve never played in. It’s free, so it costs nothing to use it beside Ableton Live. **Stay with Ableton Live for anything you have to record, perform or mix.** If you want beats and built-in sounds without paying, openDAW is the better free choice.",
+    "**Choose Helio if you think in melodies and chords and want somewhere quiet to work them out**, if you use Linux, or if you’re curious about scales you’ve never played in. It’s free, so it costs nothing to use it beside Ableton Live. **Stay with Ableton Live for audio recording, live performance or mixing.** If you want beats and built-in sounds without paying, openDAW is the better free choice.",
   method: [
     [
       "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
