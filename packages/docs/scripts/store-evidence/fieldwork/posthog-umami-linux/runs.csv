@@ -1,0 +1,19 @@
+app,task,round,ms
+PostHog,"Open 90-day page views by path",1,1007.938232421875
+PostHog,"Open 90-day page views by path",2,992.21923828125
+PostHog,"Open 90-day page views by path",3,1023.199462890625
+PostHog,"Change to the final 30 days",1,453.603271484375
+PostHog,"Change to the final 30 days",2,453.72314453125
+PostHog,"Change to the final 30 days",3,454.267578125
+PostHog,"Open the 90-day signup funnel",1,1070.86962890625
+PostHog,"Open the 90-day signup funnel",2,1198.653564453125
+PostHog,"Open the 90-day signup funnel",3,1115.578125
+Umami,"Open 90-day page views by path",1,576.558349609375
+Umami,"Open 90-day page views by path",2,591.42919921875
+Umami,"Open 90-day page views by path",3,593.235107421875
+Umami,"Change to the final 30 days",1,258.01806640625
+Umami,"Change to the final 30 days",2,206.561279296875
+Umami,"Change to the final 30 days",3,190.605712890625
+Umami,"Open the 90-day signup funnel",1,89704.87670898438
+Umami,"Open the 90-day signup funnel",2,90056.60424804688
+Umami,"Open the 90-day signup funnel",3,89722.57690429688
