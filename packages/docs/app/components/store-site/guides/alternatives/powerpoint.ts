@@ -328,7 +328,6 @@ export const powerpointAlternatives: AlternativesGuide = {
       icon: "slides.svg",
       href: "https://workspace.google.com/products/slides/",
       action: "Visit Google Slides",
-      ungraded: true,
     },
   ],
   compatibility: {
