@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "If you switch between large files all day, ****FigCraft saves the most time when you open them****. Our design opened in about 1.5 seconds in FigCraft and 12.6 in OpenPencil.\n\nFigCraft also copied the page faster, but the gap was smaller for a PNG export. Figma and Agent-Native Design weren’t in this test.";
+  "If you switch between large files all day, **FigCraft saves the most time when you open them**. Our design opened in about 1.5 seconds in FigCraft and 12.6 in OpenPencil.\n\nFigCraft also copied the page faster, but the gap was smaller for a PNG export. Figma and Agent-Native Design weren’t in this test.";
 const method =
   "We timed OpenPencil 0.18.0 (its Mac app) and FigCraft 0.20.0 (in Chrome 159) on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2), without an internet connection. This was one design with 9,704 layers and 36 pictures, so small files may feel closer. FigCraft ran from a local copy, so its times don’t include loading the web app. Each app did every job three times. OpenPencil’s times for opening were far apart, so both apps opened the design twice more. The middle time counts. Each app gets a tenth of a second per job without a deduction.";
 const limits =
