@@ -32,6 +32,7 @@ import {
 } from "react";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router";
+import { toast } from "sonner";
 import { Markdown } from "tiptap-markdown";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Awareness } from "y-protocols/awareness";
@@ -5907,6 +5908,168 @@ describe("VisualEditor markdown round-tripping", () => {
         { headers: { "content-type": "application/json" } },
       );
     });
+
+  it("shows history_backup_failed toast once across retries, dismisses on success, and stays silent for other 503s", async () => {
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const ydoc = new Y.Doc();
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    const onChange = vi.fn();
+    const errorSpy = vi.spyOn(toast, "error").mockReturnValue("backup-toast-1");
+    const dismissSpy = vi
+      .spyOn(toast, "dismiss")
+      .mockImplementation((id) => id ?? "");
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    const seedEditor = createMarkdownEditor("Live unsaved text");
+    const seeded = prosemirrorToYDoc(seedEditor.state.doc, "default");
+    Y.applyUpdate(ydoc, Y.encodeStateAsUpdate(seeded));
+    seeded.destroy();
+    seedEditor.destroy();
+
+    let adoptAttempts = 0;
+    let mode: "backup-fail" | "generic-503" = "backup-fail";
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation(async (input, init) => {
+        if (!String(input).includes("adopt-document-snapshot")) {
+          return new Response(JSON.stringify({}), {
+            headers: { "content-type": "application/json" },
+          });
+        }
+        adoptAttempts += 1;
+        if (mode === "backup-fail" && adoptAttempts <= 2) {
+          return new Response(
+            JSON.stringify({
+              error:
+                "We couldn't back up your latest text, so the newer version isn't shown yet. Your text is still here. We'll keep trying.",
+              errorCode: "history_backup_failed",
+            }),
+            { status: 503, headers: { "content-type": "application/json" } },
+          );
+        }
+        if (mode === "generic-503") {
+          return new Response(
+            JSON.stringify({
+              error: "Temporary upstream 503",
+              errorCode: "service_unavailable",
+            }),
+            { status: 503, headers: { "content-type": "application/json" } },
+          );
+        }
+        const proposal =
+          typeof init?.body === "string"
+            ? /"adoptionUpdateBase64":"([^"]+)"/.exec(init.body)?.[1]
+            : undefined;
+        return new Response(
+          JSON.stringify(
+            proposal ? { status: "adopted", stateBase64: proposal } : {},
+          ),
+          { headers: { "content-type": "application/json" } },
+        );
+      });
+
+    const renderWith = (rev: string, body: string, updatedAt: string) =>
+      createElement(
+        MemoryRouter,
+        null,
+        createElement(
+          TooltipProviderWithoutChildren,
+          { delayDuration: 0 },
+          createElement(
+            QueryClientProvider,
+            { client: queryClient },
+            createElement(VisualEditor, {
+              key: "doc-r1",
+              documentId: "doc-r1",
+              content: body,
+              contentUpdatedAt: updatedAt,
+              contentRevision: rev,
+              onChange,
+              ydoc,
+              collabSynced: true,
+              editable: true,
+            }),
+          ),
+        ),
+      );
+
+    try {
+      await act(async () => {
+        root.render(
+          renderWith(
+            "body:1:r1",
+            "Live unsaved text",
+            "2026-12-25T10:00:00.000Z",
+          ),
+        );
+      });
+      // Trigger snapshot adoption for a newer saved body -> attempts 1 & 2 fail with history_backup_failed, attempt 3 succeeds!
+      await act(async () => {
+        root.render(
+          renderWith(
+            "body:2:r2",
+            "Restored older text",
+            "2026-12-25T10:01:00.000Z",
+          ),
+        );
+      });
+      await vi.waitFor(
+        () => {
+          expect(adoptAttempts).toBeGreaterThanOrEqual(2);
+          expect(errorSpy).toHaveBeenCalledTimes(1);
+        },
+        { timeout: 10_000 },
+      );
+      expect(errorSpy).toHaveBeenCalledWith(
+        "We couldn't back up your latest text, so the newer version isn't shown yet. Your text is still here. We'll keep trying.",
+        { duration: Infinity },
+      );
+      // Wait for retry #3 to succeed and dismiss the toast.
+      await vi.waitFor(
+        () => {
+          expect(adoptAttempts).toBeGreaterThanOrEqual(3);
+          expect(dismissSpy).toHaveBeenCalledWith("backup-toast-1");
+        },
+        { timeout: 10_000 },
+      );
+
+      // Part 2: generic 503 (without history_backup_failed) must NOT show the toast, and live stays unchanged.
+      errorSpy.mockClear();
+      mode = "generic-503";
+      const attemptsBefore = adoptAttempts;
+      await act(async () => {
+        root.render(
+          renderWith(
+            "body:3:r3",
+            "Another newer text",
+            "2026-12-25T10:02:00.000Z",
+          ),
+        );
+      });
+      await vi.waitFor(
+        () => {
+          expect(adoptAttempts).toBeGreaterThan(attemptsBefore);
+        },
+        { timeout: 10_000 },
+      );
+      expect(errorSpy).toHaveBeenCalledTimes(0);
+    } finally {
+      await act(async () => {
+        root.unmount();
+      });
+      fetchSpy.mockRestore();
+      errorSpy.mockRestore();
+      dismissSpy.mockRestore();
+      warnSpy.mockRestore();
+      queryClient.clear();
+      ydoc.destroy();
+      container.remove();
+    }
+  });
 
   it("keeps exact A restored after a recent A-to-B edit with a trailing empty block", async () => {
     const container = document.createElement("div");

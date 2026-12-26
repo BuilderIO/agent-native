@@ -301,19 +301,27 @@ export async function trySaveYDocStateWithClient(
     return result.rowsAffected > 0;
   }
 
-  const updatedAtClause = options?.preserveUpdatedAt
-    ? ""
-    : `, updated_at = ${nowExpr}`;
+  const preserveUpdatedAt = options?.preserveUpdatedAt === true;
   const result = await client.execute(
     expectedDigest === undefined
-      ? {
-          sql: `UPDATE _collab_docs SET yjs_state = ?, text_snapshot = ?, version = version + 1${updatedAtClause} WHERE doc_id = ? AND version = ?`,
-          args: [b64, textSnapshot, docId, expectedVersion],
-        }
-      : {
-          sql: `UPDATE _collab_docs SET yjs_state = ?, text_snapshot = ?, version = version + 1${updatedAtClause} WHERE doc_id = ? AND version = ? AND ${STATE_DIGEST_SQL} = ?`,
-          args: [b64, textSnapshot, docId, expectedVersion, expectedDigest],
-        },
+      ? preserveUpdatedAt
+        ? {
+            sql: "UPDATE _collab_docs SET yjs_state = ?, text_snapshot = ?, version = version + 1 WHERE doc_id = ? AND version = ?",
+            args: [b64, textSnapshot, docId, expectedVersion],
+          }
+        : {
+            sql: "UPDATE _collab_docs SET yjs_state = ?, text_snapshot = ?, version = version + 1, updated_at = NOW()::text WHERE doc_id = ? AND version = ?",
+            args: [b64, textSnapshot, docId, expectedVersion],
+          }
+      : preserveUpdatedAt
+        ? {
+            sql: "UPDATE _collab_docs SET yjs_state = ?, text_snapshot = ?, version = version + 1 WHERE doc_id = ? AND version = ? AND encode(sha256(convert_to(yjs_state, 'UTF8')), 'hex') = ?",
+            args: [b64, textSnapshot, docId, expectedVersion, expectedDigest],
+          }
+        : {
+            sql: "UPDATE _collab_docs SET yjs_state = ?, text_snapshot = ?, version = version + 1, updated_at = NOW()::text WHERE doc_id = ? AND version = ? AND encode(sha256(convert_to(yjs_state, 'UTF8')), 'hex') = ?",
+            args: [b64, textSnapshot, docId, expectedVersion, expectedDigest],
+          },
   );
   return result.rowsAffected > 0;
 }

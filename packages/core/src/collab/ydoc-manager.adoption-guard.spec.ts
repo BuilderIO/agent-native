@@ -97,8 +97,11 @@ describe("ydoc-manager adoption guards and markers", () => {
     expect(await manager.readSnapshotAdoptionState("doc-no-marker")).toEqual({
       adoptedRevision: null,
       adoptedBody: null,
+      adoptedViaSnapshotAtMs: null,
       refusedRevision: null,
       refusedRevisions: [],
+      everRefusedRevisions: [],
+      state: expect.any(Uint8Array),
     });
 
     const withMarker = await manager.seedXmlFragmentIfEmpty(
@@ -116,8 +119,11 @@ describe("ydoc-manager adoption guards and markers", () => {
     expect(await manager.readSnapshotAdoptionState("doc-with-marker")).toEqual({
       adoptedRevision: "body:0:abc",
       adoptedBody: "Seeded body",
+      adoptedViaSnapshotAtMs: null,
       refusedRevision: null,
       refusedRevisions: [],
+      everRefusedRevisions: [],
+      state: expect.any(Uint8Array),
     });
 
     // loadYDocUpdatedAt returns timestamps for existing doc and null for missing doc.
@@ -151,8 +157,11 @@ describe("ydoc-manager adoption guards and markers", () => {
     expect(state).toEqual({
       adoptedRevision: "body:1:old",
       adoptedBody: "Old body",
+      adoptedViaSnapshotAtMs: null,
       refusedRevision: "body:2:legacy",
       refusedRevisions: ["body:2:legacy"],
+      everRefusedRevisions: ["body:2:legacy"],
+      state: expect.any(Uint8Array),
     });
   });
 
@@ -266,8 +275,11 @@ describe("ydoc-manager adoption guards and markers", () => {
     expect(await manager.readSnapshotAdoptionState("doc-mark")).toEqual({
       adoptedRevision: "body:2:r2",
       adoptedBody: "Alpha",
+      adoptedViaSnapshotAtMs: null,
       refusedRevision: "body:3:r3",
       refusedRevisions: ["body:3:r3"],
+      everRefusedRevisions: ["body:2:r2", "body:3:r3"],
+      state: expect.any(Uint8Array),
     });
 
     // requireNoExistingMarker refuses once a marker exists.
@@ -427,8 +439,11 @@ describe("ydoc-manager adoption guards and markers", () => {
     expect(stateAfterRefuse).toEqual({
       adoptedRevision: "body:1:base",
       adoptedBody: "Initial text",
+      adoptedViaSnapshotAtMs: null,
       refusedRevision: "body:2:agent",
       refusedRevisions: ["body:2:agent"],
+      everRefusedRevisions: ["body:2:agent"],
+      state: expect.any(Uint8Array),
     });
 
     // markSnapshotAdoptedIfHeld also preserves updated_at!
@@ -455,5 +470,133 @@ describe("ydoc-manager adoption guards and markers", () => {
         skipEnsureTable: true,
       }),
     ).rejects.toBeInstanceOf(storage.CollabStateMalformedError);
+  });
+
+  it("keeps everRefusedRevisions after adoption, recovers malformed everRefusedRevisions, and preserves updated_at with or without expectedDigest", async () => {
+    const manager = await import("./ydoc-manager.js");
+    const docId = "doc-ever-refused-and-digest";
+    const initial = (() => {
+      const d = new Y.Doc();
+      d.clientID = 901;
+      const el = new Y.XmlElement("paragraph");
+      el.insert(0, [new Y.XmlText("Initial")]);
+      d.getXmlFragment("default").insert(0, [el]);
+      const u = Y.encodeStateAsUpdate(d);
+      d.destroy();
+      return u;
+    })();
+    const seedRes = await manager.seedXmlFragmentIfEmpty(
+      docId,
+      initial,
+      "Initial",
+      {
+        resolveSeedMarker: () => ({ revision: "body:1:r1", body: "Initial" }),
+      },
+    );
+    expect(seedRes.seeded).toBe(true);
+
+    // 1. Refuse body:2:r2, then adopt body:2:r2 -> refusedRevisions clears, everRefusedRevisions retains body:2:r2.
+    const state1 = await manager.getState(docId);
+    const prop2 = (() => {
+      const d = new Y.Doc();
+      Y.applyUpdate(d, state1);
+      d.clientID = 902;
+      d.transact(() => {
+        const f = d.getXmlFragment("default");
+        if (f.length) f.delete(0, f.length);
+        const el = new Y.XmlElement("paragraph");
+        el.insert(0, [new Y.XmlText("Agent text")]);
+        f.insert(0, [el]);
+      });
+      const u = Y.encodeStateAsUpdate(d);
+      d.destroy();
+      return u;
+    })();
+    const refused = await manager.adoptSnapshotOnce(docId, prop2, "body:2:r2", {
+      body: "Agent text",
+      beforeCommit: () => "refuse-and-mark",
+    });
+    expect(refused.status).toBe("stale");
+    const prop2b = (() => {
+      const d = new Y.Doc();
+      Y.applyUpdate(d, refused.state);
+      d.clientID = 903;
+      d.transact(() => {
+        const f = d.getXmlFragment("default");
+        if (f.length) f.delete(0, f.length);
+        const el = new Y.XmlElement("paragraph");
+        el.insert(0, [new Y.XmlText("Agent text")]);
+        f.insert(0, [el]);
+      });
+      const u = Y.encodeStateAsUpdate(d);
+      d.destroy();
+      return u;
+    })();
+    const adopted = await manager.adoptSnapshotOnce(
+      docId,
+      prop2b,
+      "body:2:r2",
+      {
+        body: "Agent text",
+        beforeCommit: () => "allow",
+      },
+    );
+    expect(adopted.status).toBe("adopted");
+    const afterAdopt = await manager.readSnapshotAdoptionState(docId);
+    expect(afterAdopt?.refusedRevisions).toEqual([]);
+    expect(afterAdopt?.everRefusedRevisions).toEqual(["body:2:r2"]);
+    expect(typeof afterAdopt?.adoptedViaSnapshotAtMs).toBe("number");
+
+    // 2. preserveUpdatedAt keeps old updated_at in BOTH statements (with and without expectedDigest).
+    const storage = await import("./storage.js");
+    const oldStamp = "2024-01-01T00:00:00.000Z";
+    const db = await import("../db/index.js");
+    await db.getDbExec().execute({
+      sql: "UPDATE _collab_docs SET updated_at = ? WHERE doc_id = ?",
+      args: [oldStamp, docId],
+    });
+    const rec1 = await storage.loadYDocRecord(docId);
+    if (!rec1) throw new Error("expected collab record");
+    const savedNoDigest = await storage.trySaveYDocState(
+      docId,
+      rec1.state,
+      "Initial",
+      rec1.version,
+      { preserveUpdatedAt: true },
+    );
+    expect(savedNoDigest).toBe(true);
+    expect((await storage.loadYDocUpdatedAt(docId))?.updatedAt).toBe(oldStamp);
+
+    const stamp = await storage.loadYDocStamp(docId);
+    if (!stamp) throw new Error("expected collab stamp");
+    const savedWithDigest = await storage.trySaveYDocStateWithClient(
+      db.getDbExec(),
+      docId,
+      rec1.state,
+      "Initial",
+      stamp.version,
+      stamp.digest,
+      { preserveUpdatedAt: true },
+    );
+    expect(savedWithDigest).toBe(true);
+    expect((await storage.loadYDocUpdatedAt(docId))?.updatedAt).toBe(oldStamp);
+
+    // 3. Malformed everRefusedRevisions JSON recovers gracefully.
+    const curState = await manager.getState(docId);
+    const badDoc = new Y.Doc();
+    Y.applyUpdate(badDoc, curState);
+    badDoc.transact(() => {
+      badDoc
+        .getMap("agentNativeSnapshotAdoption")
+        .set("everRefusedRevisions", "{bad");
+    });
+    await storage.saveYDocState(
+      docId,
+      Y.encodeStateAsUpdate(badDoc),
+      "Agent text",
+    );
+    badDoc.destroy();
+    const recovered = await manager.readSnapshotAdoptionState(docId);
+    expect(recovered?.everRefusedRevisions).toEqual([]);
   });
 });

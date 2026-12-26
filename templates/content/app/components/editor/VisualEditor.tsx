@@ -5903,30 +5903,71 @@ export function VisualEditor({
     },
     [documentId],
   );
+  const adoptBackupToastRef = useRef<{
+    key: string;
+    toastId: string | number;
+  } | null>(null);
+  useEffect(() => {
+    return () => {
+      if (adoptBackupToastRef.current) {
+        toast.dismiss(adoptBackupToastRef.current.toastId);
+        adoptBackupToastRef.current = null;
+      }
+    };
+  }, [documentId]);
   const requestSnapshotAdoption = useCallback(
     async ({ revision, update }: { revision: string; update: Uint8Array }) => {
       if (!documentId)
         throw new Error("A document ID is required to adopt a snapshot.");
       let binary = "";
       for (const byte of update) binary += String.fromCharCode(byte);
-      const result = await callAction<{
-        status: "adopted" | "already-adopted" | "rebase" | "stale";
-        adoptedRevision: string | null;
-        adoptedBody: string | null;
-        stateBase64: string;
-      }>("adopt-document-snapshot", {
-        id: documentId,
-        revision,
-        adoptionUpdateBase64: btoa(binary),
-      });
-      return {
-        status: result.status,
-        adoptedRevision: result.adoptedRevision,
-        adoptedBody: result.adoptedBody,
-        state: Uint8Array.from(atob(result.stateBase64), (char) =>
-          char.charCodeAt(0),
-        ),
-      };
+      try {
+        const result = await callAction<{
+          status: "adopted" | "already-adopted" | "rebase" | "stale";
+          adoptedRevision: string | null;
+          adoptedBody: string | null;
+          stateBase64: string;
+        }>("adopt-document-snapshot", {
+          id: documentId,
+          revision,
+          adoptionUpdateBase64: btoa(binary),
+        });
+        if (adoptBackupToastRef.current) {
+          toast.dismiss(adoptBackupToastRef.current.toastId);
+          adoptBackupToastRef.current = null;
+        }
+        return {
+          status: result.status,
+          adoptedRevision: result.adoptedRevision,
+          adoptedBody: result.adoptedBody,
+          state: Uint8Array.from(atob(result.stateBase64), (char) =>
+            char.charCodeAt(0),
+          ),
+        };
+      } catch (error) {
+        const errCode =
+          error && typeof error === "object"
+            ? "errorCode" in error && typeof error.errorCode === "string"
+              ? error.errorCode
+              : "code" in error && typeof error.code === "string"
+                ? error.code
+                : null
+            : null;
+        if (errCode === "history_backup_failed") {
+          const toastKey = `${documentId}:${revision}`;
+          if (adoptBackupToastRef.current?.key !== toastKey) {
+            if (adoptBackupToastRef.current) {
+              toast.dismiss(adoptBackupToastRef.current.toastId);
+            }
+            const toastId = toast.error(
+              "We couldn't back up your latest text, so the newer version isn't shown yet. Your text is still here. We'll keep trying.",
+              { duration: Infinity },
+            );
+            adoptBackupToastRef.current = { key: toastKey, toastId };
+          }
+        }
+        throw error;
+      }
     },
     [documentId],
   );

@@ -567,6 +567,19 @@ describe("adopt-document-snapshot decision matrix", () => {
         "Check 2: active deleted/replaced text not restored in live",
       ).toBe(true);
 
+      // Clears check: everything-cleared under 10s (or live-newer-after-30s with verified base) stays cleared in live.
+      const clearCheckApplies =
+        row.liveVsBase === "everything-cleared" &&
+        row.savedBy !== "restore" &&
+        (row.timing === "under-10s" ||
+          (row.timing === "live-newer-after-30s" &&
+            row.savedBy !== "old-no-history"));
+      expect(
+        !clearCheckApplies ||
+          liveAfterB1.replace(/<empty-block\s*\/>/g, "").trim() === "",
+        "Clears check: cleared page stays empty in live",
+      ).toBe(true);
+
       // Release invariant: when a base is verified, a live copy NEWER than the save must not be overwritten even after 30s.
       const liveNewerInvariantApplies =
         row.timing === "live-newer-after-30s" &&
@@ -604,7 +617,8 @@ describe("adopt-document-snapshot decision matrix", () => {
         row.firstBrowser === "returns-with-save" ? BASE_BODY : savedContent;
       const baseLiveLines = linesOf(liveAfterB1);
       const nextCandidate =
-        baseLiveLines[baseLiveLines.length - 1] === ""
+        baseLiveLines[baseLiveLines.length - 1] === "" ||
+        baseLiveLines[baseLiveLines.length - 1] === "<empty-block/>"
           ? nextWord
           : [
               ...baseLiveLines.slice(0, -1),
@@ -642,13 +656,11 @@ describe("adopt-document-snapshot decision matrix", () => {
         "Check 3: agent text survives in SQL",
       ).toBe(true);
 
-      // Check 4: next save reaches the saved page (not stuck in History only),
-      // except for the 3 structurally non-auto-mergeable groups where preserving
-      // the next save in History protects SQL from silent data loss:
-      //  (1) old-no-history under 10s (12 rows: no History base exists yet; adopts with backup after 10s),
-      //  (2) everything-cleared vs concurrent agent/merged edit while live is protected (12 rows: clearing all 5 blocks conflicts structurally with AGENT_G in P3),
-      //  (3) explicit restore while user actively typed 0.5s later (20 rows: protecting active typing conflicts structurally with wholly-restored document).
-      const expectedHistoryPreservation =
+      // Check 4: next save reaches SQL immediately, except for the remaining
+      // rows where Save 1 uses ordinary (non-marker-fallback) merge or
+      // old-no-history under 10s; Item 5 already resolves the gone-for-good
+      // marker-fallback rows on Save 1 itself!
+      const wasInPrevious44Rows =
         (row.savedBy === "old-no-history" && row.timing === "under-10s") ||
         (row.liveVsBase === "everything-cleared" &&
           (row.savedBy === "agent" ||
@@ -657,24 +669,143 @@ describe("adopt-document-snapshot decision matrix", () => {
         (row.savedBy === "restore" &&
           row.timing === "under-10s" &&
           row.liveVsBase !== "same");
+      const stillPreservedOnSave1 =
+        (row.savedBy === "old-no-history" && row.timing === "under-10s") ||
+        (row.marker === "none" &&
+          row.firstBrowser === "returns-with-save" &&
+          ((row.liveVsBase === "everything-cleared" &&
+            (row.savedBy === "agent" ||
+              row.savedBy === "this-editor-merged-agent") &&
+            row.timing === "under-10s") ||
+            (row.savedBy === "restore" &&
+              row.timing === "under-10s" &&
+              (row.liveVsBase === "word-deleted" ||
+                row.liveVsBase === "word-replaced" ||
+                row.liveVsBase === "everything-cleared"))));
       expect(
         Boolean(nextSave.preservationRequired),
-        "Check 4: preservationRequired matches exact expected outcome",
-      ).toBe(expectedHistoryPreservation);
+        "Check 4: Save 1 preservationRequired matches exact outcome",
+      ).toBe(stillPreservedOnSave1);
       expect(
-        expectedHistoryPreservation
+        stillPreservedOnSave1
           ? finalVersions.some((v) => v.content.includes(nextWord))
           : finalSql.includes(nextWord),
-        "Check 4: next save word lands in SQL (or History for structurally preserved rows)",
+        "Check 4: Save 1 word lands in SQL (or History on preserved Save 1)",
       ).toBe(true);
 
-      // Check 1 (final): human text still in live, SQL, or History.
-      const anywhereFinal =
+      // Re-read live at end instead of reusing stale liveAfterB1 (L675).
+      const liveAfterSave1 = readLiveMarkdown(await collab.getState(id));
+      const anywhereAfterSave1 =
         !humanToken ||
         finalSql.includes(humanToken) ||
-        liveAfterB1.includes(humanToken) ||
+        liveAfterSave1.includes(humanToken) ||
         finalVersions.some((v) => v.content.includes(humanToken));
-      expect(anywhereFinal, "Check 1 (final): human text preserved").toBe(true);
+      expect(anywhereAfterSave1, "Check 1 (final): human text preserved").toBe(
+        true,
+      );
+
+      // Triage TESTS: for EVERY ONE of the 44 previously-History-only rows,
+      // continue through 3 saves, then reopen after 35 s and verify the page
+      // is saving again and all words are in live or the saved page!
+      let recoveryOk = true;
+      if (wasInPrevious44Rows) {
+        // Saves 2 & 3 during active window
+        for (const extraWord of ["SAVE_2_WORD", "SAVE_3_WORD"]) {
+          const dCur = await getCurrentDoc();
+          const rCur = revOf(dCur);
+          const candExtra = `${nextCandidate}\n${extraWord}`;
+          await runWithRequestContext({ userEmail: OWNER }, () =>
+            updateDocument.run(
+              {
+                id,
+                content: candExtra,
+                baseRevision: rCur,
+                authoredBaseRevision: rCur,
+                authoredBaseContent: dCur.content,
+                authoredCandidateContent: candExtra,
+                editorSessionId: `next-${seq}-${extraWord}`,
+                editorEditGeneration: 3,
+                historySessionId: `h-next-${seq}`,
+                browserSaveAttemptId: `att-${seq}-${extraWord}`,
+              },
+              { caller: "frontend", userEmail: OWNER } as never,
+            ),
+          );
+        }
+        // Advance timestamps 35 s so live is idle >35 s, then fresh tab reopens & adopts!
+        const tAfter35Live = new Date(Date.now() - 40_000).toISOString();
+        const tAfter35Save = new Date(Date.now() - 10_000).toISOString();
+        const dBeforeReopen = await getCurrentDoc();
+        await getDb()
+          .update(schema.documents)
+          .set({ updatedAt: tAfter35Save })
+          .where(eq(schema.documents.id, id));
+        await getDbExec().execute({
+          sql: "UPDATE document_versions SET created_at = ?, updated_at = ? WHERE document_id = ? AND (body_revision = ? OR body_revision IS NULL)",
+          args: [tAfter35Save, tAfter35Save, id, dBeforeReopen.bodyRevision],
+        });
+        await getDbExec().execute({
+          sql: "UPDATE _collab_docs SET updated_at = ? WHERE doc_id = ?",
+          args: [tAfter35Live, id],
+        });
+        const revReopen = revOf(dBeforeReopen);
+        const stateBeforeReopen = await collab.getState(id);
+        await runWithRequestContext({ userEmail: OWNER }, () =>
+          adoptDocumentSnapshot.run(
+            {
+              id,
+              revision: revReopen,
+              adoptionUpdateBase64: buildProposalOverState(
+                stateBeforeReopen,
+                dBeforeReopen.content,
+                250,
+              ),
+            },
+            { caller: "frontend", userEmail: OWNER } as never,
+          ),
+        );
+        const liveReopened = readLiveMarkdown(await collab.getState(id));
+        const reopenWord = "AFTER_REOPEN_SAVES_OK";
+        const reopenCand =
+          liveReopened.trim().length > 0
+            ? `${liveReopened}\n${reopenWord}`
+            : reopenWord;
+        const reopenSave = (await runWithRequestContext(
+          { userEmail: OWNER },
+          () =>
+            updateDocument.run(
+              {
+                id,
+                content: reopenCand,
+                baseRevision: revReopen,
+                authoredBaseRevision: revReopen,
+                authoredBaseContent: dBeforeReopen.content,
+                authoredCandidateContent: reopenCand,
+                editorSessionId: `reopen-${seq}`,
+                editorEditGeneration: 4,
+                historySessionId: `h-reopen-${seq}`,
+                browserSaveAttemptId: `att-reopen-${seq}`,
+              },
+              { caller: "frontend", userEmail: OWNER } as never,
+            ),
+        )) as { preservationRequired?: boolean };
+        const dReopenedEnd = await getCurrentDoc();
+        const liveEnd = readLiveMarkdown(await collab.getState(id));
+        const hasAgentEnd =
+          !agentToken || dReopenedEnd.content.includes(agentToken);
+        const hasReopenEnd =
+          !reopenSave.preservationRequired &&
+          dReopenedEnd.content.includes(reopenWord);
+        const hasNextOrLiveEnd = !stillPreservedOnSave1
+          ? dReopenedEnd.content.includes(nextWord) ||
+            liveEnd.includes(nextWord)
+          : true;
+        recoveryOk = hasAgentEnd && hasReopenEnd && hasNextOrLiveEnd;
+      }
+      expect(
+        recoveryOk,
+        "3 saves + 35s reopen: page saves again and preserves agent/reopen words",
+      ).toBe(true);
     },
   );
 

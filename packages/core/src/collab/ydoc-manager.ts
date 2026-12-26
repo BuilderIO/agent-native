@@ -1233,6 +1233,8 @@ export interface SnapshotAdoptionBeforeCommitContext {
 
 const SNAPSHOT_ADOPTION_REFUSED_KEY = "refusedRevision";
 const SNAPSHOT_ADOPTION_REFUSED_REVISIONS_KEY = "refusedRevisions";
+const SNAPSHOT_ADOPTION_EVER_REFUSED_KEY = "everRefusedRevisions";
+const SNAPSHOT_ADOPTION_AT_MS_KEY = "adoptedViaSnapshotAtMs";
 const MAX_REFUSED_REVISIONS = 16;
 
 function refusedRevisionsOf(doc: Y.Doc): string[] {
@@ -1281,14 +1283,61 @@ function writeRefusedRevisions(marker: Y.Map<unknown>, revisions: string[]) {
   }
 }
 
+function everRefusedRevisionsOf(doc: Y.Doc): string[] {
+  const marker = doc.getMap(SNAPSHOT_ADOPTION_MAP);
+  const out: string[] = [];
+  const rawList = marker.get(SNAPSHOT_ADOPTION_EVER_REFUSED_KEY);
+  if (typeof rawList === "string") {
+    try {
+      const parsed: unknown = JSON.parse(rawList);
+      if (Array.isArray(parsed)) {
+        for (const entry of parsed) {
+          if (typeof entry === "string" && entry && !out.includes(entry)) {
+            out.push(entry);
+          }
+        }
+      }
+    } catch (error) {
+      // coercion-ok: malformed everRefusedRevisions metadata falls back to active refused list
+      console.warn(
+        "collab: ignoring malformed everRefusedRevisions metadata",
+        error,
+      );
+    }
+  }
+  for (const active of refusedRevisionsOf(doc)) {
+    if (!out.includes(active)) out.push(active);
+  }
+  return out.slice(-MAX_REFUSED_REVISIONS);
+}
+
+function writeEverRefusedRevisions(
+  marker: Y.Map<unknown>,
+  revisions: string[],
+) {
+  const unique: string[] = [];
+  for (const rev of revisions) {
+    if (rev && !unique.includes(rev)) unique.push(rev);
+  }
+  const trimmed = unique.slice(-MAX_REFUSED_REVISIONS);
+  if (trimmed.length === 0) {
+    marker.delete(SNAPSHOT_ADOPTION_EVER_REFUSED_KEY);
+  } else {
+    marker.set(SNAPSHOT_ADOPTION_EVER_REFUSED_KEY, JSON.stringify(trimmed));
+  }
+}
+
 export async function readSnapshotAdoptionState(
   docId: string,
   options?: { skipEnsureTable?: boolean },
 ): Promise<{
   adoptedRevision: string | null;
   adoptedBody: string | null;
+  adoptedViaSnapshotAtMs: number | null;
   refusedRevision: string | null;
   refusedRevisions: string[];
+  everRefusedRevisions: string[];
+  state: Uint8Array;
 } | null> {
   const stored = await loadYDocRecord(docId, options);
   if (!stored?.state.length) return null;
@@ -1305,12 +1354,16 @@ export async function readSnapshotAdoptionState(
       );
     }
     const refusedRevisions = refusedRevisionsOf(doc);
+    const everRefusedRevisions = everRefusedRevisionsOf(doc);
     const latestRefused = refusedRevisions[refusedRevisions.length - 1] ?? null;
     return {
       adoptedRevision: adoptedRevisionOf(doc),
       adoptedBody: adoptedBodyOf(doc),
+      adoptedViaSnapshotAtMs: adoptedViaSnapshotAtMsOf(doc),
       refusedRevision: latestRefused,
       refusedRevisions,
+      everRefusedRevisions,
+      state: stored.state,
     };
   } finally {
     doc.destroy();
@@ -1378,6 +1431,7 @@ export async function markSnapshotAdoptedIfHeld(
             return { marked: false, adoptedRevision: existingRevision };
           }
           const beforeVector = Y.encodeStateVector(committed);
+          const nextEverRefused = everRefusedRevisionsOf(committed);
           const remainingRefused = refusedRevisionsOf(committed).filter(
             (entry) => entry !== revision,
           );
@@ -1385,7 +1439,11 @@ export async function markSnapshotAdoptedIfHeld(
             const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
             marker.set("revision", revision);
             marker.set("body", body);
+            marker.delete(SNAPSHOT_ADOPTION_AT_MS_KEY);
             writeRefusedRevisions(marker, remainingRefused);
+            if (nextEverRefused.length > 0) {
+              writeEverRefusedRevisions(marker, nextEverRefused);
+            }
           });
           const state = Y.encodeStateAsUpdate(committed);
           const committedUpdate = Y.encodeStateAsUpdate(
@@ -1428,6 +1486,13 @@ function adoptedRevisionOf(doc: Y.Doc): string | null {
 function adoptedBodyOf(doc: Y.Doc): string | null {
   const body = doc.getMap(SNAPSHOT_ADOPTION_MAP).get("body");
   return typeof body === "string" ? body : null;
+}
+
+function adoptedViaSnapshotAtMsOf(doc: Y.Doc): number | null {
+  const value = doc
+    .getMap(SNAPSHOT_ADOPTION_MAP)
+    .get(SNAPSHOT_ADOPTION_AT_MS_KEY);
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
 
 /** Whether `whole` already holds every insert and deletion in `part`. */
@@ -1573,17 +1638,23 @@ async function adoptProposal(
             }
             if (decision === "refuse-and-mark") {
               const existingRefused = refusedRevisionsOf(committed);
+              const existingEverRefused = everRefusedRevisionsOf(committed);
               const needsRefusedMark = !existingRefused.includes(revision);
+              const needsEverMark = !existingEverRefused.includes(revision);
               const needsBaseStamp =
                 adoptedRevision === null && stampBase !== null;
-              if (needsRefusedMark || needsBaseStamp) {
+              if (needsRefusedMark || needsEverMark || needsBaseStamp) {
                 const refusedBefore = Y.encodeStateVector(committed);
                 const nextRefused = needsRefusedMark
                   ? [...existingRefused, revision]
                   : existingRefused;
+                const nextEverRefused = needsEverMark
+                  ? [...existingEverRefused, revision]
+                  : existingEverRefused;
                 committed.transact(() => {
                   const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
                   writeRefusedRevisions(marker, nextRefused);
+                  writeEverRefusedRevisions(marker, nextEverRefused);
                   if (adoptedRevision === null && stampBase !== null) {
                     marker.set("revision", stampBase.revision);
                     marker.set("body", stampBase.body);
@@ -1617,6 +1688,7 @@ async function adoptProposal(
           }
 
           const beforeVector = Y.encodeStateVector(committed);
+          const nextEverRefused = everRefusedRevisionsOf(committed);
           const remainingRefused = refusedRevisionsOf(committed).filter(
             (entry) => entry !== revision,
           );
@@ -1626,7 +1698,11 @@ async function adoptProposal(
             marker.set("revision", revision);
             if (options.body === undefined) marker.delete("body");
             else marker.set("body", options.body);
+            marker.set(SNAPSHOT_ADOPTION_AT_MS_KEY, Date.now());
             writeRefusedRevisions(marker, remainingRefused);
+            if (nextEverRefused.length > 0) {
+              writeEverRefusedRevisions(marker, nextEverRefused);
+            }
           });
           if (committed.store.pendingStructs || committed.store.pendingDs) {
             throw new Error(

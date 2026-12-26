@@ -32,7 +32,8 @@ import {
   validateGenerationCreativeContext,
 } from "@agent-native/creative-context/server";
 import type { CreativeContextReuseLabel } from "@agent-native/creative-context/types";
-import { and, eq, inArray } from "drizzle-orm";
+import DiffMatchPatch, { DIFF_INSERT } from "diff-match-patch";
+import { and, asc, desc, eq, gt, inArray, isNull, lte, or } from "drizzle-orm";
 import * as Y from "yjs";
 import { z } from "zod";
 
@@ -77,8 +78,12 @@ import type {
 } from "../shared/api.js";
 import { editorBlockIdsForSavedText } from "../shared/block-identity-ids.js";
 import { applyContentPersonalNavigationPatch } from "../shared/content-personal-navigation-patch.js";
-import { mergeDocumentBodyIntents } from "../shared/document-intent-merge.js";
+import {
+  bodyHoldsChanges,
+  mergeDocumentBodyIntents,
+} from "../shared/document-intent-merge.js";
 import { compareLiveBody, materializeLiveBody } from "../shared/live-body.js";
+import { mergeMarkerFallbackBlocks } from "../shared/marker-fallback-block-merge.js";
 import { inspectNfmFidelity } from "../shared/nfm.js";
 import {
   lockPrimaryBlocksFields,
@@ -1679,6 +1684,7 @@ const updateDocumentAction = defineAction({
           }
           let effectiveAuthoredBase = authoredBase;
           let effectiveAuthoredBaseContent = args.authoredBaseContent;
+          let usedMarkerFallback = false;
           const claimedBaseRevisionToken =
             args.authoredBaseRevision ??
             args.baseRevision ??
@@ -1688,34 +1694,432 @@ const updateDocumentAction = defineAction({
             !liveCopyBodySave &&
             content !== undefined &&
             content !== historyBefore.content &&
-            collabAdoptionState !== null &&
-            collabAdoptionState.refusedRevisions.includes(
-              claimedBaseRevisionToken,
-            )
+            collabAdoptionState !== null
           ) {
             const claimedBaseRevNum =
               authoredBase?.revision ?? historyBefore.bodyRevision;
+            const fallbackAdoptedBody = collabAdoptionState.adoptedBody;
             const fallbackAdopted =
               collabAdoptionState.adoptedRevision &&
-              collabAdoptionState.adoptedBody !== null
+              fallbackAdoptedBody !== null
                 ? parseDocumentRevisionToken(
                     collabAdoptionState.adoptedRevision,
                   )
                 : null;
-            if (
-              fallbackAdopted &&
-              fallbackAdopted.revision < claimedBaseRevNum &&
-              authoredCandidateContent !== undefined
-            ) {
-              effectiveAuthoredBase = fallbackAdopted;
-              effectiveAuthoredBaseContent =
-                collabAdoptionState.adoptedBody as string;
-            } else {
-              await preserveUnmergedContent(
-                authoredCandidateContent ?? content,
-                "provenance",
+            const isOutsideWrite = (row: {
+              groupKind: string | null;
+              actorKind: string | null;
+              origin: string | null;
+            }) =>
+              !(
+                row.groupKind === "human_session" &&
+                row.actorKind === "human" &&
+                row.origin === "frontend"
               );
-              return;
+
+            if (
+              collabAdoptionState.refusedRevisions.includes(
+                claimedBaseRevisionToken,
+              )
+            ) {
+              if (
+                fallbackAdopted &&
+                fallbackAdoptedBody !== null &&
+                fallbackAdopted.revision < claimedBaseRevNum &&
+                authoredCandidateContent !== undefined
+              ) {
+                effectiveAuthoredBase = fallbackAdopted;
+                effectiveAuthoredBaseContent = fallbackAdoptedBody;
+                usedMarkerFallback = true;
+              } else {
+                await preserveUnmergedContent(
+                  authoredCandidateContent ?? content,
+                  "provenance",
+                );
+                return;
+              }
+            } else if (
+              authoredCandidateContent !== undefined &&
+              collabAdoptionState.everRefusedRevisions.includes(
+                claimedBaseRevisionToken,
+              )
+            ) {
+              // Item 4: a revision that was refused before later being adopted
+              // cannot let a delayed/retried save claiming that base strip the
+              // outside edit that caused the earlier refusal.
+              const versionRows = await (tx as ReturnType<typeof getDb>)
+                .select({
+                  content: schema.documentVersions.content,
+                  bodyRevision: schema.documentVersions.bodyRevision,
+                  groupId: schema.documentVersions.groupId,
+                  groupKind: schema.documentVersions.groupKind,
+                  actorKind: schema.documentVersions.actorKind,
+                  origin: schema.documentVersions.origin,
+                  checkpointKind: schema.documentVersions.checkpointKind,
+                  createdAt: schema.documentVersions.createdAt,
+                })
+                .from(schema.documentVersions)
+                .where(
+                  and(
+                    eq(schema.documentVersions.ownerEmail, ownerEmail),
+                    eq(schema.documentVersions.documentId, id),
+                    or(
+                      lte(
+                        schema.documentVersions.bodyRevision,
+                        claimedBaseRevNum,
+                      ),
+                      isNull(schema.documentVersions.bodyRevision),
+                    ),
+                  ),
+                )
+                .orderBy(
+                  desc(schema.documentVersions.createdAt),
+                  desc(schema.documentVersions.id),
+                )
+                .limit(24);
+              const beforeByGroup = new Map<
+                string,
+                { content: string; bodyRevision: number | null }
+              >();
+              const bodyByRev = new Map<number, string>();
+              for (const row of versionRows) {
+                if (row.checkpointKind === "before" && row.groupId) {
+                  if (!beforeByGroup.has(row.groupId)) {
+                    beforeByGroup.set(row.groupId, {
+                      content: row.content,
+                      bodyRevision: row.bodyRevision,
+                    });
+                  }
+                }
+                if (
+                  row.bodyRevision !== null &&
+                  !bodyByRev.has(row.bodyRevision)
+                ) {
+                  bodyByRev.set(row.bodyRevision, row.content);
+                }
+              }
+              const outsideAtOrBefore = versionRows.find(
+                (row) =>
+                  row.checkpointKind === "after" &&
+                  isOutsideWrite(row) &&
+                  (row.bodyRevision === claimedBaseRevNum ||
+                    row.bodyRevision === null ||
+                    (row.bodyRevision < claimedBaseRevNum &&
+                      row.bodyRevision >= Math.max(0, claimedBaseRevNum - 4))),
+              );
+              if (outsideAtOrBefore) {
+                const groupBefore = outsideAtOrBefore.groupId
+                  ? beforeByGroup.get(outsideAtOrBefore.groupId)
+                  : undefined;
+                const priorRevNum =
+                  groupBefore?.bodyRevision ??
+                  (outsideAtOrBefore.bodyRevision !== null &&
+                  outsideAtOrBefore.bodyRevision > 0
+                    ? outsideAtOrBefore.bodyRevision - 1
+                    : claimedBaseRevNum > 0
+                      ? claimedBaseRevNum - 1
+                      : null);
+                const beforeContent =
+                  groupBefore?.content ??
+                  (priorRevNum !== null
+                    ? (bodyByRev.get(priorRevNum) ?? null)
+                    : null);
+                if (
+                  beforeContent !== null &&
+                  beforeContent !== outsideAtOrBefore.content &&
+                  !bodyHoldsChanges(
+                    beforeContent,
+                    authoredCandidateContent,
+                    outsideAtOrBefore.content,
+                  )
+                ) {
+                  if (priorRevNum !== null && priorRevNum < claimedBaseRevNum) {
+                    const parsedPrior = parseDocumentRevisionToken(
+                      documentRevisionToken(priorRevNum, beforeContent),
+                    );
+                    if (parsedPrior) {
+                      effectiveAuthoredBase = parsedPrior;
+                      effectiveAuthoredBaseContent = beforeContent;
+                      usedMarkerFallback = true;
+                    } else {
+                      await preserveUnmergedContent(
+                        authoredCandidateContent,
+                        "provenance",
+                      );
+                      return;
+                    }
+                  } else {
+                    await preserveUnmergedContent(
+                      authoredCandidateContent,
+                      "provenance",
+                    );
+                    return;
+                  }
+                }
+              }
+            } else if (
+              authoredCandidateContent !== undefined &&
+              fallbackAdopted &&
+              fallbackAdoptedBody !== null &&
+              fallbackAdopted.revision < claimedBaseRevNum
+            ) {
+              // Item 3: claimed base is newer than the collab marker (e.g.
+              // autosave fired before the first adoption answer arrived). Fall
+              // back to the marker base ONLY when History shows an outside
+              // write (agent, API, restore) in (marker, claimed] that the
+              // candidate does not hold. Browser-only writes keep today's
+              // behaviour so a person's own deletion is never undone.
+              const markerAndRangeRows = await (tx as ReturnType<typeof getDb>)
+                .select({
+                  content: schema.documentVersions.content,
+                  bodyRevision: schema.documentVersions.bodyRevision,
+                  groupId: schema.documentVersions.groupId,
+                  groupKind: schema.documentVersions.groupKind,
+                  actorKind: schema.documentVersions.actorKind,
+                  origin: schema.documentVersions.origin,
+                  operation: schema.documentVersions.operation,
+                  checkpointKind: schema.documentVersions.checkpointKind,
+                  createdAt: schema.documentVersions.createdAt,
+                })
+                .from(schema.documentVersions)
+                .where(
+                  and(
+                    eq(schema.documentVersions.ownerEmail, ownerEmail),
+                    eq(schema.documentVersions.documentId, id),
+                    or(
+                      and(
+                        gt(
+                          schema.documentVersions.bodyRevision,
+                          fallbackAdopted.revision,
+                        ),
+                        lte(
+                          schema.documentVersions.bodyRevision,
+                          claimedBaseRevNum,
+                        ),
+                      ),
+                      eq(
+                        schema.documentVersions.bodyRevision,
+                        fallbackAdopted.revision,
+                      ),
+                      isNull(schema.documentVersions.bodyRevision),
+                    ),
+                  ),
+                )
+                .orderBy(
+                  asc(schema.documentVersions.createdAt),
+                  asc(schema.documentVersions.id),
+                )
+                .limit(48);
+
+              let markerCreatedAt: string | null = null;
+              const beforeByGroup = new Map<string, string>();
+              const bodyByRev = new Map<number, string>();
+              bodyByRev.set(fallbackAdopted.revision, fallbackAdoptedBody);
+              for (const row of markerAndRangeRows) {
+                if (
+                  row.bodyRevision === fallbackAdopted.revision &&
+                  row.checkpointKind === "after"
+                ) {
+                  markerCreatedAt = row.createdAt;
+                }
+                if (row.checkpointKind === "before" && row.groupId) {
+                  beforeByGroup.set(row.groupId, row.content);
+                }
+                if (row.bodyRevision !== null) {
+                  bodyByRev.set(row.bodyRevision, row.content);
+                }
+              }
+
+              let lacksOutsideWrite = false;
+              for (const row of markerAndRangeRows) {
+                if (row.checkpointKind !== "after") continue;
+                if (!isOutsideWrite(row)) continue;
+                const inRange =
+                  row.bodyRevision !== null
+                    ? row.bodyRevision > fallbackAdopted.revision &&
+                      row.bodyRevision <= claimedBaseRevNum
+                    : (row.operation === "restore-document-version" ||
+                        row.operation === "undo-document-change") &&
+                      (markerCreatedAt === null ||
+                        row.createdAt >= markerCreatedAt);
+                if (!inRange) continue;
+                const beforeContent =
+                  (row.groupId ? beforeByGroup.get(row.groupId) : undefined) ??
+                  (row.bodyRevision !== null
+                    ? bodyByRev.get(row.bodyRevision - 1)
+                    : undefined) ??
+                  fallbackAdoptedBody;
+                if (beforeContent === row.content) continue;
+                if (
+                  !bodyHoldsChanges(
+                    beforeContent,
+                    authoredCandidateContent,
+                    row.content,
+                  )
+                ) {
+                  lacksOutsideWrite = true;
+                  break;
+                }
+              }
+              if (lacksOutsideWrite) {
+                effectiveAuthoredBase = fallbackAdopted;
+                effectiveAuthoredBaseContent = fallbackAdoptedBody;
+                usedMarkerFallback = true;
+              }
+            } else if (
+              authoredCandidateContent !== undefined &&
+              collabAdoptionState.adoptedRevision ===
+                claimedBaseRevisionToken &&
+              collabAdoptionState.adoptedViaSnapshotAtMs !== null &&
+              Date.now() - collabAdoptionState.adoptedViaSnapshotAtMs <= 10_000
+            ) {
+              // Fresh adoption race: adopt-document-snapshot just adopted an
+              // outside write (R1) into the live doc milliseconds before an
+              // in-flight pre-adoption browser save (authored on R0, claiming
+              // base R1) reached update-document. If the live Y.Doc still holds
+              // R1's change while candidate lacks it, this save was not a
+              // deliberate deletion — rebase it onto R0 and merge both sides.
+              const recentRows = await (tx as ReturnType<typeof getDb>)
+                .select({
+                  content: schema.documentVersions.content,
+                  bodyRevision: schema.documentVersions.bodyRevision,
+                  groupId: schema.documentVersions.groupId,
+                  groupKind: schema.documentVersions.groupKind,
+                  actorKind: schema.documentVersions.actorKind,
+                  origin: schema.documentVersions.origin,
+                  checkpointKind: schema.documentVersions.checkpointKind,
+                })
+                .from(schema.documentVersions)
+                .where(
+                  and(
+                    eq(schema.documentVersions.ownerEmail, ownerEmail),
+                    eq(schema.documentVersions.documentId, id),
+                    or(
+                      eq(
+                        schema.documentVersions.bodyRevision,
+                        claimedBaseRevNum,
+                      ),
+                      eq(
+                        schema.documentVersions.bodyRevision,
+                        Math.max(0, claimedBaseRevNum - 1),
+                      ),
+                      isNull(schema.documentVersions.bodyRevision),
+                    ),
+                  ),
+                )
+                .orderBy(desc(schema.documentVersions.createdAt))
+                .limit(24);
+              const outsideAtClaimed = recentRows.find(
+                (row) =>
+                  row.checkpointKind === "after" &&
+                  isOutsideWrite(row) &&
+                  (row.bodyRevision === claimedBaseRevNum ||
+                    row.bodyRevision === null),
+              );
+              if (outsideAtClaimed) {
+                const beforeRow =
+                  (outsideAtClaimed.groupId
+                    ? recentRows.find(
+                        (row) =>
+                          row.checkpointKind === "before" &&
+                          row.groupId === outsideAtClaimed.groupId,
+                      )
+                    : undefined) ??
+                  recentRows.find(
+                    (row) =>
+                      row.bodyRevision !== null &&
+                      row.bodyRevision === claimedBaseRevNum - 1,
+                  );
+                const beforeContent = beforeRow?.content ?? null;
+                const priorRevNum =
+                  beforeRow?.bodyRevision ??
+                  (claimedBaseRevNum > 0 ? claimedBaseRevNum - 1 : null);
+                if (
+                  beforeContent !== null &&
+                  beforeContent !== outsideAtClaimed.content &&
+                  !bodyHoldsChanges(
+                    beforeContent,
+                    authoredCandidateContent,
+                    outsideAtClaimed.content,
+                  )
+                ) {
+                  let liveHoldsOutside = false;
+                  const liveDoc = new Y.Doc();
+                  try {
+                    Y.applyUpdate(liveDoc, collabAdoptionState.state);
+                    const liveBody = materializeLiveBody(liveDoc);
+                    if (liveBody.kind === "body") {
+                      liveHoldsOutside = bodyHoldsChanges(
+                        beforeContent,
+                        liveBody.markdown,
+                        outsideAtClaimed.content,
+                      );
+                      if (!liveHoldsOutside) {
+                        // When Yjs merges peer typing at the exact same position
+                        // before the adopted outside insertion (e.g. "wordC wordG"),
+                        // bodyHoldsChanges returns false even though every outside
+                        // inserted span is still present in live and absent from
+                        // the pre-adoption candidate.
+                        const dmp = new DiffMatchPatch();
+                        const diffs = dmp.diff_main(
+                          beforeContent,
+                          outsideAtClaimed.content,
+                          true,
+                        );
+                        dmp.diff_cleanupSemantic(diffs);
+                        const insertedSpans = diffs
+                          .filter(
+                            ([op, text]) =>
+                              op === DIFF_INSERT && text.trim().length > 0,
+                          )
+                          .map(([, text]) => text.trim());
+                        if (
+                          insertedSpans.length > 0 &&
+                          insertedSpans.every(
+                            (span) =>
+                              liveBody.markdown.includes(span) &&
+                              !authoredCandidateContent.includes(span),
+                          )
+                        ) {
+                          liveHoldsOutside = true;
+                        }
+                      }
+                    }
+                  } catch {
+                    // coercion-ok: undecodable live snapshot skips recent-adoption heuristic
+                    liveHoldsOutside = false;
+                  } finally {
+                    liveDoc.destroy();
+                  }
+                  if (liveHoldsOutside) {
+                    if (
+                      priorRevNum !== null &&
+                      priorRevNum < claimedBaseRevNum
+                    ) {
+                      const parsedPrior = parseDocumentRevisionToken(
+                        documentRevisionToken(priorRevNum, beforeContent),
+                      );
+                      if (parsedPrior) {
+                        effectiveAuthoredBase = parsedPrior;
+                        effectiveAuthoredBaseContent = beforeContent;
+                        usedMarkerFallback = true;
+                      } else {
+                        await preserveUnmergedContent(
+                          authoredCandidateContent,
+                          "provenance",
+                        );
+                        return;
+                      }
+                    } else {
+                      await preserveUnmergedContent(
+                        authoredCandidateContent,
+                        "provenance",
+                      );
+                      return;
+                    }
+                  }
+                }
+              }
             }
           }
           if (
@@ -1806,15 +2210,95 @@ const updateDocumentAction = defineAction({
               },
               priorIntents,
             });
-            if (resolved.status === "preservation-required") {
-              await preserveUnmergedContent(
-                authoredCandidateContent,
-                resolved.reason,
-              );
-              return;
+            const needsMarkerBlockMerge =
+              resolved.status === "preservation-required" || resolved.displaced;
+            if (needsMarkerBlockMerge) {
+              let allowMarkerBlockMerge = usedMarkerFallback;
+              if (
+                !allowMarkerBlockMerge &&
+                ctx?.caller === "frontend" &&
+                collabAdoptionState !== null &&
+                collabAdoptionState.adoptedRevision !== null &&
+                effectiveAuthoredBase.revision < historyBefore.bodyRevision
+              ) {
+                const parsedMarker = parseDocumentRevisionToken(
+                  collabAdoptionState.adoptedRevision,
+                );
+                if (
+                  parsedMarker &&
+                  parsedMarker.revision === effectiveAuthoredBase.revision
+                ) {
+                  const rangeAfterRows = await (tx as ReturnType<typeof getDb>)
+                    .select({
+                      groupKind: schema.documentVersions.groupKind,
+                      actorKind: schema.documentVersions.actorKind,
+                      origin: schema.documentVersions.origin,
+                      operation: schema.documentVersions.operation,
+                      bodyRevision: schema.documentVersions.bodyRevision,
+                    })
+                    .from(schema.documentVersions)
+                    .where(
+                      and(
+                        eq(schema.documentVersions.ownerEmail, ownerEmail),
+                        eq(schema.documentVersions.documentId, id),
+                        eq(schema.documentVersions.checkpointKind, "after"),
+                        or(
+                          and(
+                            gt(
+                              schema.documentVersions.bodyRevision,
+                              parsedMarker.revision,
+                            ),
+                            lte(
+                              schema.documentVersions.bodyRevision,
+                              historyBefore.bodyRevision,
+                            ),
+                          ),
+                          isNull(schema.documentVersions.bodyRevision),
+                        ),
+                      ),
+                    )
+                    .limit(32);
+                  allowMarkerBlockMerge = rangeAfterRows.some(
+                    (row) =>
+                      !(
+                        row.groupKind === "human_session" &&
+                        row.actorKind === "human" &&
+                        row.origin === "frontend"
+                      ),
+                  );
+                }
+              }
+              const blockMerged =
+                allowMarkerBlockMerge &&
+                effectiveAuthoredBaseContent !== undefined
+                  ? mergeMarkerFallbackBlocks({
+                      baseContent: effectiveAuthoredBaseContent,
+                      candidateContent: authoredCandidateContent,
+                      currentContent: historyBefore.content,
+                    })
+                  : null;
+              if (blockMerged) {
+                intentMerge = {
+                  status: "resolved",
+                  content: blockMerged.content,
+                  changedBlockIndexes: blockMerged.changedBlockIndexes,
+                  displaced: false,
+                };
+                content = blockMerged.content;
+              } else if (resolved.status === "preservation-required") {
+                await preserveUnmergedContent(
+                  authoredCandidateContent,
+                  resolved.reason,
+                );
+                return;
+              } else {
+                intentMerge = resolved;
+                content = resolved.content;
+              }
+            } else {
+              intentMerge = resolved;
+              content = resolved.content;
             }
-            intentMerge = resolved;
-            content = resolved.content;
           }
           const lockedTitleChanged =
             titleChanged && args.title !== historyBefore.title;

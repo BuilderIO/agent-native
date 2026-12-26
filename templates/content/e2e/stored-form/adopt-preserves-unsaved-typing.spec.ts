@@ -7,6 +7,7 @@ import {
   type BrowserContext,
   type Page,
 } from "@playwright/test";
+import * as Y from "yjs";
 
 import { GATE_ARM } from "../gate-arm";
 import {
@@ -260,6 +261,10 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
           expect(bText).toContain(replaced);
           expect(bText).not.toContain("replaceMe");
         });
+        expect(
+          adoptCalls,
+          "second-tab opening must trigger at least one adopt-document-snapshot call",
+        ).toBeGreaterThanOrEqual(1);
 
         await tabs.showAll();
         releaseSave = true;
@@ -431,6 +436,124 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
 
       await expect
         .poll(async () => (await getDocument(page, id)).content ?? "")
+        .toContain(unsaved);
+      expect(await visibleNotices(a)).toEqual([]);
+      expect(await visibleNotices(b)).toEqual([]);
+    });
+
+    test("reconnecting tab with forced order (A word update held until B reloads and settles) preserves peer unsaved typing", async ({
+      page,
+      context,
+    }) => {
+      const tag = `reconn_forced_${randomUUID().slice(0, 6)}`;
+      const id = await createPage(
+        page,
+        `adopt-reconnect-forced-${tag}`,
+        "P1 alpha\nP2 beta",
+      );
+      await enterGateArm(page, id);
+      const tabs = await TabSet.create(context, { refuseRealtime: false });
+      const a = await tabs.open("A", id);
+      const b = await tabs.open("B", id);
+      await tabs.showAll();
+      await expect
+        .poll(async () => (await readLines(b)).join("\n"))
+        .toContain("P2 beta");
+
+      await tabs.showOnly(a);
+      // Prime a local Y.Doc with server state so we can decode each POST /update
+      // and hold the exact update carrying Tab A's typed word until B finishes reloading.
+      const stateRes = await page.request.get(
+        `/_agent-native/collab/${id}/state`,
+      );
+      const stateJson = (await stateRes.json()) as { state: string };
+      const probeDoc = new Y.Doc();
+      Y.applyUpdate(probeDoc, Buffer.from(stateJson.state, "base64"));
+
+      let releaseSave = false;
+      const heldSaves: Array<() => void> = [];
+      const holdA = async (route: {
+        request: () => { method: () => string };
+        continue: () => Promise<void>;
+      }) => {
+        if (route.request().method() !== "POST" || releaseSave) {
+          await route.continue().catch(() => {});
+          return;
+        }
+        await new Promise<void>((resolve) => heldSaves.push(resolve));
+        await route.continue().catch(() => {});
+      };
+      await a.route("**/actions/update-document*", holdA);
+
+      let releaseWordUpdate = false;
+      let heldWordCount = 0;
+      const heldUpdates: Array<() => void> = [];
+      const unsaved = `RECONN_FORCED_${tag}`;
+      const holdWordCollab = async (route: {
+        request: () => {
+          method: () => string;
+          url: () => string;
+          postDataJSON: () => unknown;
+        };
+        continue: () => Promise<void>;
+      }) => {
+        const req = route.request();
+        if (
+          !releaseWordUpdate &&
+          req.method() === "POST" &&
+          req.url().endsWith("/update")
+        ) {
+          try {
+            const payload = req.postDataJSON() as { update?: string } | null;
+            if (typeof payload?.update === "string") {
+              Y.applyUpdate(probeDoc, Buffer.from(payload.update, "base64"));
+              const xmlText = probeDoc.getXmlFragment("default").toString();
+              if (xmlText.includes("RECONN_FORCED_")) {
+                heldWordCount += 1;
+                await new Promise<void>((resolve) => heldUpdates.push(resolve));
+              }
+            }
+          } catch {
+            // Fall through if request body is not JSON.
+          }
+        }
+        await route.continue().catch(() => {});
+      };
+      await a.route(`**/_agent-native/collab/${id}/update**`, holdWordCollab);
+
+      await selectText(a, "P2 beta", "after");
+      await a.keyboard.type(` ${unsaved}`, { delay: 12 });
+      await expect
+        .poll(() => heldWordCount, { timeout: 15_000 })
+        .toBeGreaterThan(0);
+
+      // Reload B while A's word-carrying /update is still held so B settles first.
+      await tabs.showOnly(b);
+      await b.reload({ waitUntil: "domcontentloaded" });
+      await expectEditorReady(b);
+      await expect
+        .poll(async () => (await readLines(b)).join("\n"))
+        .toContain("P2 beta");
+
+      // Release A's held collab /update and saves -> A's word arrives cleanly in B and SQL.
+      releaseWordUpdate = true;
+      while (heldUpdates.length) heldUpdates.shift()?.();
+      await a.unroute(`**/_agent-native/collab/${id}/update**`, holdWordCollab);
+      probeDoc.destroy();
+
+      await tabs.showAll();
+      await expect
+        .poll(async () => (await readLines(b)).join("\n"), { timeout: 15_000 })
+        .toContain(unsaved);
+
+      releaseSave = true;
+      while (heldSaves.length) heldSaves.shift()?.();
+      await a.unroute("**/actions/update-document*", holdA);
+
+      await expect
+        .poll(async () => (await getDocument(page, id)).content ?? "", {
+          timeout: 20_000,
+        })
         .toContain(unsaved);
       expect(await visibleNotices(a)).toEqual([]);
       expect(await visibleNotices(b)).toEqual([]);
