@@ -196,9 +196,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "This web edition can’t use fonts installed on your computer. Check line breaks and symbols in imported slides, and rehearse any video or complex animations on the computer you’ll present from.",
   ],
   gridcraft: [
-    "GridCraft is a free spreadsheet editor for people who work on Excel files on their own. This web edition downloads a new copy when you save.",
-    "Enter a month of sales, add up the figures for each product and chart the totals. If a column shows # signs, try widening it first. A substitute font can take up more space.",
-    "Clear filters before deleting rows or you could lose hidden rows too. GridCraft can’t run Excel macros, and saving as .xlsx strips them from the copy. Keep the original workbook.",
+    "GridCraft is a free spreadsheet editor for people who work on Excel files on their own. Saving downloads a new copy.",
+    "Use formulas and charts to compare monthly sales or plan a budget. If a substitute font leaves a column full of # signs, try widening it.",
+    "Clear filters before deleting rows or you could lose hidden rows too. Keep the original workbook because GridCraft can’t run Excel macros and saving as .xlsx strips them from the copy.",
   ],
   memos: [
     "Memos is a private notebook for short notes and attachments on one Mac. Notes appear in a feed, so you can write without choosing a folder first.",
