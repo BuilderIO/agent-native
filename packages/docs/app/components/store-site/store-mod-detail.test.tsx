@@ -27,6 +27,7 @@ import {
   isReleasedMod,
   modCardPoster,
   modImage,
+  modsForApp,
   modPicture,
   modPoster,
   mods,
@@ -234,25 +235,29 @@ it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits i
   );
 });
 
-// oracle-change: FigCraft's four large mods all have a clip now, so Explode layers is a small icon.
-it("offers Get mod for FigCraft's four large mods", () => {
-  render(
+// oracle-change: Every mod card and row now has the same View button, because each one opens the mod's page.
+it.each([
+  ["figcraft", "FigCraft"],
+  ["notecraft", "NoteCraft"],
+])("gives each of %s's mods in a review one View button", (appId, name) => {
+  const { container } = render(
     <MemoryRouter>
-      <ReviewMods appId="figcraft" name="FigCraft" />
+      <ReviewMods appId={appId} name={name} />
     </MemoryRouter>,
   );
-  expect(screen.queryByText("View mod")).toBeNull();
-  expect(screen.getAllByText("Get mod")).toHaveLength(4);
+  const actions = [...container.querySelectorAll("[data-card-action]")];
+  expect(actions.map((action) => action.textContent)).toEqual(
+    modsForApp(appId).map(() => "store.viewDetails"),
+  );
+  expect(container.querySelectorAll("a a, a button")).toHaveLength(0);
 });
 
-it("shows NoteCraft's mods without Get buttons or an invitation to install", () => {
+it("shows NoteCraft's mods without an invitation to install", () => {
   render(
     <MemoryRouter>
       <ReviewMods appId="notecraft" name="NoteCraft" />
     </MemoryRouter>,
   );
-  expect(screen.getAllByText("View mod")).toHaveLength(2);
-  expect(screen.queryByText("Get mod")).toBeNull();
   expect(screen.queryByRole("link", { name: "Make your own mod" })).toBeNull();
 });
 
@@ -501,21 +506,15 @@ it.each(["mail-split-pane"])(
   },
 );
 
-it("outlines a still tile and leaves a clip alone", () => {
+// oracle-change: Rows show the mod's icon, not a small picture.
+it("shows a compact mod as its icon with its app's icon in the corner", () => {
   const { container } = render(
     <MemoryRouter>
-      <ModRows
-        thumbnails
-        list={[
-          findMod("mail-split-pane"),
-          findMod("figcraft-stress-test-text"),
-        ]}
-      />
+      <ModRows list={[findMod("figcraft-stress-test-text")]} />
     </MemoryRouter>,
   );
-  const outlines = container.querySelectorAll("[data-mod-outline]");
-  expect(outlines).toHaveLength(1);
-  expect(outlines[0]?.closest("#mod-mail-split-pane")).not.toBeNull();
+  expect(container.querySelector("video")).toBeNull();
+  expect(container.querySelectorAll("[data-host-badge] img")).toHaveLength(1);
 });
 
 it("credits the photo under the excalidraw-dark clip", () => {
@@ -576,24 +575,24 @@ it.each(withPage.map((mod) => mod.id))(
 );
 
 it.each(aloneMods.filter(modCardVideo).map((mod) => mod.id))(
-  "shows the %s clip's small still on cards and rows",
+  "shows the %s clip's small still on its card",
   (id) => {
     const mod = findMod(id);
     const small = modCardPoster(mod) ?? "";
     expect(small).toContain("-800.webp?v=");
     expect(missingFiles([small])).toEqual([]);
-    for (const list of [
-      <ModPromoGrid key="cards" list={[mod]} />,
-      <ModRows key="rows" list={[mod]} thumbnails />,
-    ]) {
-      const { container: shelf } = render(<MemoryRouter>{list}</MemoryRouter>);
-      expect(
-        shelf
-          .querySelector("video")
-          ?.parentElement?.parentElement?.querySelector("img")?.src,
-      ).toContain(small);
-      expect(shelf.querySelector(`img[src="${modImage(mod)}"]`)).toBeNull();
-    }
+    // oracle-change: Rows no longer show a picture.
+    const { container: shelf } = render(
+      <MemoryRouter>
+        <ModPromoGrid list={[mod]} />
+      </MemoryRouter>,
+    );
+    expect(
+      shelf
+        .querySelector("video")
+        ?.parentElement?.parentElement?.querySelector("img")?.src,
+    ).toContain(small);
+    expect(shelf.querySelector(`img[src="${modImage(mod)}"]`)).toBeNull();
   },
 );
 

@@ -199,7 +199,7 @@ export const notecraft: AppGuide = {
   },
   method: [
     [
-      "We removed OneNote’s Features grade because we couldn’t confirm 13 features, including audio recording and password protection.",
+      "We used university guides and documentation for importing OneNote notebooks. We couldn’t confirm whether you can start the current version without an account.",
     ],
     [
       "Homebrew lists a new version of OneNote for Mac in each of the 12 months we checked.",
@@ -213,7 +213,7 @@ export const notecraft: AppGuide = {
       ".",
     ],
     [
-      "We used NoteCraft 0.0.42 on a Mac in December 2026 with notes of our own. We also ran its import tool on five course notebooks that students had shared publicly, and opened one of them in NoteCraft. On December 24, 2026, we tried NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 on a Mac. We quit and reopened it, clicked File and tried to export a notebook. We haven’t signed in to OneNote, so what we say about it comes from Microsoft’s help pages.",
+      "We used NoteCraft 0.0.42 on a Mac in December 2026 with notes of our own. We also ran its import tool on five course notebooks that students had shared publicly, and opened one of them in NoteCraft. On December 24, 2026, we tried NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 on a Mac. We quit and reopened it, clicked File and tried to export a notebook. We didn’t sign in to OneNote.",
     ],
   ],
 };

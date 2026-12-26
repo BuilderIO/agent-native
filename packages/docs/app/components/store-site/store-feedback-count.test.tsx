@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
@@ -291,6 +291,17 @@ it.each([
   expect(page.includes("A forum")).toBe(total > 0);
 });
 
+it("identifies Helio’s mobile reviews in the report details", () => {
+  const item = feedbackFor(undefined, "Helio");
+  assert(item);
+  const { getByText } = render(
+    <UserFeedback id="reports" name="Helio" reports={item} />,
+  );
+  expect(
+    getByText("5 of these 13 reports are about the iPhone and iPad app."),
+  ).toBeTruthy();
+});
+
 it("shows every counted app’s reports on its comparison page", async () => {
   const { loader } = await import("../../routes/apps.alternatives.$slug");
   const { StoreAlternatives } = await import("./store-alternatives");
@@ -336,3 +347,37 @@ it("shows every counted app’s reports on its comparison page", async () => {
     cleanup();
   }
 }, 60_000);
+
+it("shows the search findings without opening report sources", async () => {
+  const messages = await loadDocsMessages("fr-FR");
+  assert(messages);
+  for (const [name, key] of [
+    ["Graphviz Online", "graphvizSearch"],
+    ["Agent-Native Design", "designSearch"],
+    ["muCommander", "twoRecent"],
+    ["SVG-Edit", "twoRecent"],
+    ["Concat", "twoRecent"],
+    ["TextureCraft", "twoRecent"],
+    ["Compositor", "threeRecent"],
+    ["MAZANOKE", "fiveRecent"],
+    ["MaterialCraft", "noneFound"],
+    ["Agent-Native Clips", "designSearch"],
+  ] as const) {
+    const reports = feedbackFor(undefined, name);
+    assert(reports);
+    const { getByText } = testingRender(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="fr-FR"
+        initialMessages={messages}
+      >
+        <UserFeedback id="reports" name={name} reports={reports} />
+      </AgentNativeI18nProvider>,
+    );
+    expect(getByText(messages.feedback[key]).closest("[hidden]")).toBeNull();
+    expect(feedbackMarkdown(reports)).toContain(
+      docsI18nCatalog.messages.feedback[key],
+    );
+    cleanup();
+  }
+});

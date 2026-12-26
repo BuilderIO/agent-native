@@ -27,8 +27,9 @@ export const reviewCardPictures: Partial<Record<string, CardPicture>> = {
     height: 1360,
   },
   posthog: {
-    src: "/store-preview/guides/posthog/dashboard-posthog.webp",
-    width: 1920,
-    height: 1200,
+    src: "/store-preview/guides/posthog/dashboard-posthog.webp?v=8ba03473d9ed",
+    width: 1632,
+    height: 1020,
+    note: { text: "Example data." },
   },
 };

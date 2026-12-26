@@ -303,6 +303,28 @@ export function featureReport(
         slug === "photoshop" ? relatedFeatures.gimp?.[id] : undefined;
       if (slug === "photoshop" && !gimp)
         throw new Error("Missing GIMP feature: " + id);
+      const tested =
+        id === "open-psd" || id === "fig"
+          ? [0, 1, 2]
+          : id === "psd-handoff"
+            ? [0, 1]
+            : editing.includes(id) ||
+                (slug === "figma" && ["shapes", "pdf"].includes(id))
+              ? [0]
+              : [];
+      if (
+        gimp &&
+        [
+          "open-psd",
+          "masks",
+          "curves",
+          "smart-filters",
+          "history",
+          "divider",
+          "psd-handoff",
+        ].includes(id)
+      )
+        tested.push(3);
       return {
         id,
         name,
@@ -333,15 +355,7 @@ export function featureReport(
           ...(gimp ? [gimp[2]] : []),
         ],
         ...(mod ? { mod } : {}),
-        tested:
-          id === "open-psd" || id === "fig"
-            ? [0, 1, 2]
-            : id === "psd-handoff"
-              ? [0, 1]
-              : editing.includes(id) ||
-                  (slug === "figma" && ["shapes", "pdf"].includes(id))
-                ? [0]
-                : [],
+        tested,
       };
     }),
   };

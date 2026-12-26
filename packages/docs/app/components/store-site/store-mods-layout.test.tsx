@@ -31,7 +31,7 @@ const show = (page: ReactNode) =>
     </AgentNativeI18nProvider>,
   ).container;
 
-/** Up to four large, and past four mods every other one as a named icon. */
+/** Up to four large, and past four mods every other one as a compact row. */
 function expectFourLarge(page: ParentNode, list: readonly Mod[]) {
   const ids = list.map((mod) => "mod-" + mod.id);
   const shown = (kind: string) =>
@@ -43,13 +43,15 @@ function expectFourLarge(page: ParentNode, list: readonly Mod[]) {
     .filter((id) => ids.includes(id));
   expect(all.sort()).toEqual(ids.sort());
   const large = shown("large");
-  const icons = shown("icons");
+  const rows = shown("rows");
   expect(large.length).toBeLessThanOrEqual(4);
   expect(large.length).toBeGreaterThanOrEqual(list.length > 4 ? 4 : 0);
-  expect(icons).toHaveLength(Math.max(0, list.length - 4));
-  for (const icon of icons) {
-    expect(icon.querySelectorAll("img")).toHaveLength(1);
-    expect(icon.querySelector("a[href]")?.textContent).not.toBe("");
+  // oracle-change: The mods that were icons are rows with a name, a summary and a button.
+  expect(rows).toHaveLength(list.length - large.length);
+  for (const row of rows) {
+    expect(row.getAttribute("href")).toBeTruthy();
+    expect(row.querySelectorAll("[data-card-action]")).toHaveLength(1);
+    expect(row.querySelector("video")).toBeNull();
   }
 }
 
@@ -58,7 +60,7 @@ const markdownPages = [
   ...buildAlternativesPages(undefined),
 ];
 
-/** The Markdown copy lists the large mods first, then the icons. */
+/** The Markdown copy lists the large mods first, then the rows. */
 function expectSameOrder(
   page: ParentNode,
   list: readonly Mod[],

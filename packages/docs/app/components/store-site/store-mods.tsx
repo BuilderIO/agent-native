@@ -16,7 +16,6 @@ import { Link, useLocation, useSearchParams } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-import { buttonClassName } from "../website-redesign/ds/button";
 import { notPlainlyOpenSource } from "./store-comparison";
 import {
   type AppGroupId,
@@ -32,7 +31,6 @@ import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
 import { modIntro } from "./store-mod-ideas";
 import { largeModCount, modsInOrder, rankPromos } from "./store-mod-order";
-import { ModOutline } from "./store-mod-outline";
 import { useModCopy } from "./store-mods-copy";
 import {
   type Mod,
@@ -40,7 +38,6 @@ import {
   modAppIds,
   everydayMods,
   illustratedMods,
-  isReleasedMod,
   modImage,
   modCardPoster,
   modCardVideo,
@@ -57,19 +54,14 @@ import { highlightMod } from "./store-section-nav";
 import { useStorePath } from "./store-site-flag";
 import {
   AppIcon,
-  CornerBadge,
   FeatureCard,
   promoGrid,
   rowGrid,
   Shelf,
-  StoreScreenshot,
+  StoreRow,
 } from "./store-tiles";
-import { StoreVideo } from "./store-video";
 
 type ModSummaries = Partial<Record<string, string>>;
-
-const largeModSizes =
-  "(min-width: 1024px) 290px, (min-width: 640px) 48vw, 92vw";
 
 const t3 = apps.find((app) => app.id === "t3");
 
@@ -97,24 +89,49 @@ function AppBadge({ app, size }: { app: ModAppId; size: number }) {
   return host ? <AppIcon app={host} size={size} /> : null;
 }
 
-function ModTile({ mod }: { mod: Mod }) {
+/** A mod’s icon with its app’s in the corner, which sets it apart from an app. */
+export function ModIcon({ mod, size = 52 }: { mod: Mod; size?: number }) {
+  return (
+    <span className="relative shrink-0" style={{ width: size, height: size }}>
+      <img
+        loading="lazy"
+        decoding="async"
+        width={size}
+        height={size}
+        className="block size-full rounded-[22%]"
+        src={modIcon(mod)}
+        alt=""
+      />
+      <span
+        data-host-badge=""
+        className="absolute -end-1 -bottom-1 rounded-[26%] bg-[var(--b-bg-page)] p-0.5"
+      >
+        <AppBadge app={mod.app} size={Math.round(size * 0.42)} />
+      </span>
+    </span>
+  );
+}
+
+function ModTile({ mod, summary }: { mod: Mod; summary?: string | undefined }) {
   const path = useStorePath();
   const copy = useModCopy();
   const t = useT();
   const image = modCardPoster(mod);
-  return image ? (
+  const text = summary ?? copy.summary(mod.id);
+  return (
     <FeatureCard
       to={modHref(path, mod)}
       name={copy.name(mod.id)}
-      summary={copy.summary(mod.id)}
-      action={t("store.viewMod")}
+      summary={
+        isLinuxOnly(mod.app) ? `${text} · ${t("store.linuxOnly")}` : text
+      }
+      action={t("store.viewDetails")}
+      icon={<ModIcon mod={mod} />}
       image={image}
       video={modCardVideo(mod)}
       {...("width" in mod ? { dimensions: mod } : {})}
-      badge={<AppBadge app={mod.app} size={40} />}
-      badgeEnd
     />
-  ) : null;
+  );
 }
 
 /** A short row of everyday mods for the Apps page. */
@@ -161,7 +178,13 @@ function leadMods(list: readonly Mod[], limit: number) {
   return picks.slice(0, picks.length - (picks.length % 2));
 }
 
-export function ModPromoGrid({ list }: { list: readonly Mod[] }) {
+export function ModPromoGrid({
+  list,
+  summaries,
+}: {
+  list: readonly Mod[];
+  summaries?: ModSummaries | undefined;
+}) {
   return (
     <div data-mods="large" className={promoGrid}>
       {list.map((mod) => (
@@ -170,147 +193,56 @@ export function ModPromoGrid({ list }: { list: readonly Mod[] }) {
           id={"mod-" + mod.id}
           className="scroll-mt-36 rounded-2xl outline-offset-4 data-[highlighted=true]:outline-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
         >
-          <ModTile mod={mod} />
+          <ModTile mod={mod} summary={summaries?.[mod.id]} />
         </div>
       ))}
     </div>
   );
 }
 
-/** Keep the playback control outside the link that opens the mod. */
-export function ModPreviewLink({
-  mod,
-  to,
-  className,
-  label,
-  children,
-  thumbnails = true,
-}: {
-  mod: Mod;
-  to: string;
-  className: string;
-  label: string;
-  children: ReactNode;
-  thumbnails?: boolean | undefined;
-}) {
-  const id = "mod-" + mod.id;
-  if (!thumbnails || !modCardVideo(mod))
-    return (
-      <Link data-an-prefetch="viewport" id={id} to={to} className={className}>
-        {children}
-      </Link>
-    );
-  return (
-    <div id={id} className={`relative group ${className}`}>
-      <Link
-        data-an-prefetch="viewport"
-        to={to}
-        aria-label={label}
-        className="absolute inset-0 z-10 rounded-[inherit]"
-      />
-      {children}
-    </div>
-  );
-}
-
-export function ModPreview({
-  mod,
-  sizes,
-  children,
-}: {
-  mod: Mod;
-  /** How wide the preview is on the page. */
-  sizes: string;
-  children: ReactNode;
-}) {
-  const clip = modCardVideo(mod);
-  const poster = modCardPoster(mod);
-  return clip && poster ? (
-    <StoreVideo clip={clip} poster={poster} sizes={sizes} alt="" />
-  ) : (
-    <span className="relative block">
-      {children}
-      <ModOutline src={modImage(mod)} />
-    </span>
-  );
-}
-
 export function ModRows({
   list,
   summaries,
-  thumbnails,
   showApp,
   stack,
 }: {
   list: readonly Mod[];
-  summaries?: Record<string, string>;
-  thumbnails?: boolean;
+  summaries?: ModSummaries | undefined;
   showApp?: boolean;
   stack?: boolean;
 }) {
   const path = useStorePath();
   const copy = useModCopy();
   const appName = useAppName();
-  const rows = list.map((mod) => (
-    <ModPreviewLink
-      mod={mod}
-      label={copy.name(mod.id)}
-      thumbnails={!!thumbnails}
-      key={mod.id}
-      to={modHref(path, mod)}
-      className="flex min-w-0 scroll-mt-36 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline data-[highlighted=true]:bg-[var(--b-bg-raised)] data-[highlighted=true]:outline-2 data-[highlighted=true]:-outline-offset-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
-    >
-      {thumbnails && modImage(mod) ? (
-        <span className="block w-[32%] max-w-40 shrink-0 rounded-lg">
-          <ModPreview mod={mod} sizes="160px">
-            <StoreScreenshot
-              hero={false}
-              sizes="160px"
-              width={"width" in mod ? mod.width : undefined}
-              className="aspect-[8/5] w-full rounded-lg object-contain"
-              src={modImage(mod)}
-              alt=""
-            />
-          </ModPreview>
-        </span>
-      ) : (
-        <img
-          loading="lazy"
-          decoding="async"
-          width={44}
-          height={44}
-          className="size-11 shrink-0 rounded-xl"
-          src={modIcon(mod)}
-          alt=""
-        />
-      )}
-      <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-semibold">
-          {copy.name(mod.id)}
-        </span>
-        <span className="block text-sm text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase]">
-          {showApp && (
+  const t = useT();
+  if (!list.length) return null;
+  return (
+    <div data-mods="rows" className={stack ? "grid gap-y-1" : rowGrid}>
+      {list.map((mod) => (
+        <StoreRow
+          key={mod.id}
+          id={"mod-" + mod.id}
+          to={modHref(path, mod)}
+          icon={<ModIcon mod={mod} />}
+          name={copy.name(mod.id)}
+          summary={
             <>
-              <span className="font-medium text-[var(--b-text-primary)]">
-                <span className="me-1.5 inline-flex align-[-0.2em]">
-                  <AppBadge app={mod.app} size={16} />
-                </span>
-                {appName(mod.app)}
-              </span>
-              {" · "}
+              {showApp && (
+                <>
+                  <span className="font-medium text-[var(--b-text-primary)]">
+                    {appName(mod.app)}
+                  </span>
+                  {" · "}
+                </>
+              )}
+              {summaries?.[mod.id] ?? copy.summary(mod.id)}
             </>
-          )}
-          {summaries?.[mod.id] ?? copy.summary(mod.id)}
-        </span>
-      </span>
-      <IconArrowRight
-        size={16}
-        aria-hidden
-        className="shrink-0 rtl:rotate-180"
-      />
-    </ModPreviewLink>
-  ));
-  return <div className={stack ? "grid gap-y-1" : rowGrid}>{rows}</div>;
+          }
+          action={t("store.viewDetails")}
+        />
+      ))}
+    </div>
+  );
 }
 
 function ModAppFilter({
@@ -445,7 +377,7 @@ function ModCatalog({ list }: { list: readonly Mod[] }) {
     return (
       <Shelf key={id} title={t(`store.${id}`)} headingId={"category-" + id}>
         {/* Apps with a few mods sit side by side under the ones with cards. */}
-        <div className="grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-4 gap-y-8 md:grid-cols-2 xl:grid-cols-3">
           {hosts.map(({ appId, items }) => (
             <div
               key={appId}
@@ -570,135 +502,31 @@ export function ModHost({ mod }: { mod: Mod }) {
 // i18n-ignore: English reviews only.
 const reviewMods = {
   title: "Mods",
-  view: "View mod",
   all: "See all mods",
   what: "What are mods?",
-  action: "Get mod",
-  linux: "Linux only",
 };
 
-const modAction = (mod: Mod) =>
-  isReleasedMod(mod) ? reviewMods.action : reviewMods.view;
-
-/** The mods an app leads with: a picture, what each does and a way to get it. */
-function LargeMods({
-  list,
+/** An app’s leading mods on large cards and the others in compact rows. */
+export function ModCards({
+  large,
+  small = [],
   summaries,
 }: {
-  list: readonly Mod[];
+  large: readonly Mod[];
+  small?: readonly Mod[];
   summaries?: ModSummaries | undefined;
 }) {
-  const path = useStorePath();
-  const copy = useModCopy();
-  const t = useT();
-  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
   return (
-    <div data-mods="large" className="grid gap-x-11 gap-y-8 lg:grid-cols-2">
-      {list.map((mod) => {
-        const action = english ? modAction(mod) : t("store.viewMod");
-        return (
-          <div
-            key={mod.id}
-            id={"mod-" + mod.id}
-            className="grid min-w-0 scroll-mt-32 items-center gap-4 sm:grid-cols-2 sm:gap-6"
-          >
-            <div className="relative rounded-[10px]">
-              <ModPreview mod={mod} sizes={largeModSizes}>
-                {modImage(mod) && "width" in mod ? (
-                  <StoreScreenshot
-                    hero={false}
-                    sizes={largeModSizes}
-                    width={mod.width}
-                    height={mod.height}
-                    src={modImage(mod)}
-                    alt=""
-                    className="block h-auto w-full rounded-[10px]"
-                  />
-                ) : (
-                  <img
-                    loading="lazy"
-                    decoding="async"
-                    width={96}
-                    height={96}
-                    src={modIcon(mod)}
-                    alt=""
-                    className="mx-auto rounded-2xl"
-                  />
-                )}
-              </ModPreview>
-              <CornerBadge>
-                <AppBadge app={mod.app} size={36} />
-              </CornerBadge>
-            </div>
-            <div className="min-w-0">
-              <h3 className="m-0 text-[17px] font-medium">
-                {copy.name(mod.id)}
-              </h3>
-              <p className="mt-2 mb-3.5 text-[15px] leading-normal text-[var(--b-text-secondary)]">
-                {summaries?.[mod.id] ?? copy.summary(mod.id)}
-              </p>
-              <Link
-                to={modHref(path, mod)}
-                aria-label={action + " · " + copy.name(mod.id)}
-                className={buttonClassName({ variant: "secondary" })}
-              >
-                {action}
-              </Link>
-              {isLinuxOnly(mod.app) && (
-                <span className="ms-3 text-sm text-[var(--b-text-secondary)]">
-                  {english ? reviewMods.linux : t("store.linuxOnly")}
-                </span>
-              )}
-            </div>
-          </div>
-        );
-      })}
+    <div className="flex flex-col gap-4">
+      {large.length > 0 && <ModPromoGrid list={large} summaries={summaries} />}
+      <ModRows list={small} summaries={summaries} />
     </div>
-  );
-}
-
-function ModIcons({
-  list,
-  summaries,
-}: {
-  list: readonly Mod[];
-  summaries?: ModSummaries | undefined;
-}) {
-  const path = useStorePath();
-  const copy = useModCopy();
-  return (
-    <ul
-      data-mods="icons"
-      className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-x-3 gap-y-5 p-0"
-    >
-      {list.map((mod) => (
-        <li key={mod.id} id={"mod-" + mod.id} className="scroll-mt-32">
-          <Link
-            data-an-prefetch="viewport"
-            to={modHref(path, mod)}
-            title={summaries?.[mod.id] ?? copy.summary(mod.id)}
-            className="flex flex-col items-center gap-2 text-center text-sm leading-snug font-medium text-[var(--b-text-primary)] no-underline [overflow-wrap:anywhere] hover:underline"
-          >
-            <img
-              loading="lazy"
-              decoding="async"
-              width={56}
-              height={56}
-              className="size-14 rounded-xl"
-              src={modIcon(mod)}
-              alt=""
-            />
-            {copy.name(mod.id)}
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }
 
 /**
  * One app's mods, on every page that lists them: the four strongest large, the
- * others as icons. `few` is a page's own layout for an app with four or fewer.
+ * others compact. `few` is a page's own layout for an app with four or fewer.
  */
 export function AppModList({
   list,
@@ -706,17 +534,18 @@ export function AppModList({
   few,
 }: {
   list: readonly Mod[];
-  summaries?: ModSummaries;
+  summaries?: ModSummaries | undefined;
   few?: ReactNode;
 }) {
   if (list.length <= largeModCount)
-    return few ?? <LargeMods list={list} summaries={summaries} />;
+    return few ?? <ModCards large={list} summaries={summaries} />;
   const ranked = modsInOrder(list);
   return (
-    <div className="flex flex-col gap-8">
-      <LargeMods list={ranked.slice(0, largeModCount)} summaries={summaries} />
-      <ModIcons list={ranked.slice(largeModCount)} summaries={summaries} />
-    </div>
+    <ModCards
+      large={ranked.slice(0, largeModCount)}
+      small={ranked.slice(largeModCount)}
+      summaries={summaries}
+    />
   );
 }
 
@@ -805,12 +634,7 @@ export function StoreMods({
       )}
       <AppModList
         list={list}
-        few={
-          <>
-            {promos.length > 0 && <ModPromoGrid list={promos} />}
-            {compact.length > 0 && <ModRows list={compact} thumbnails />}
-          </>
-        }
+        few={<ModCards large={promos} small={compact} />}
       />
       {!(current && needsTerminal(current)) && <MakeModAction appId={appId} />}
     </section>

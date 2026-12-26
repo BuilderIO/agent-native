@@ -36,7 +36,7 @@ export const hyperframes: AppGuide = {
           app: "After Effects project (.aep)",
           cells: [
             { status: "missing", text: "Cannot open" },
-            "Render what you want to keep in After Effects and place it in HyperFrames as footage, or rebuild the animation as a page.",
+            "HyperFrames 0.10.42, the command-line version and the Studio editor it opens, cannot open an After Effects project. On Ubuntu 24.04.5 we scanned its 762 installed files and found no .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. Render what you want to keep in After Effects and place it in HyperFrames as footage, or rebuild the animation as a page.",
           ],
         },
         {
@@ -149,7 +149,7 @@ export const hyperframes: AppGuide = {
       "After Effects is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We checked HyperFrames features against its documentation and source code. We rendered short MP4s with its command-line tool and tried MP4 export twice in the editor Get installs, version 0.10.42, on a Mac.",
+      "We checked HyperFrames features against its documentation and source code. We rendered short MP4s with its command-line tool and tried MP4 export twice in the editor Get installs, version 0.10.42, on a Mac. For After Effects projects, we scanned the 762 installed files of version 0.10.42 on Ubuntu 24.04.5 (x86_64) and found no .aep importer, checked that FFmpeg has no .aep reader, and opened the Studio editor, whose Assets import accepts only video, image, audio and fonts. That covers the command-line version and the Studio editor it opens, not the separate desktop app. HyperFrames can play Lottie animations exported from After Effects, which is a separate file.",
     ],
   ],
   verdict: {

@@ -2,7 +2,11 @@
 
 These are additions to the source totals in [feedback-counts.json](feedback-counts.json). The links identify the reports without republishing their text.
 
+GPT and Qwen 2.5 (1.5B) independently read the 71 additions. Qwen received the report text without the first verdicts or totals. Llama 3.2 (1B) read disagreements. We checked the final labels against the original reports, including criticism alongside praise.
+
 ## Helio
+
+The guide tests Helio 3.18 for Mac. Five of the 13 reports concern its iPhone and iPad app. The mobile-only exclusion in the collection method applies to forum posts. The App Store reviews are labeled separately.
 
 The [US App Store](https://apps.apple.com/us/app/helio-sequencer/id6502380900?see-all=reviews) and [Russian App Store](https://apps.apple.com/ru/app/helio-sequencer/id6502380900?see-all=reviews) list reviews of the iPhone and iPad app. Apple review IDs are available in the [US feed](https://itunes.apple.com/us/rss/customerreviews/id=6502380900/sortby=mostrecent/json) and [Russian feed](https://itunes.apple.com/ru/rss/customerreviews/id=6502380900/sortby=mostrecent/json).
 
@@ -43,3 +47,21 @@ The [US App Store](https://apps.apple.com/us/app/helio-sequencer/id6502380900?se
 
 - **Agent-Native Clips** · The Chrome Web Store showed ratings. Searches of Hacker News, Reddit, Product Hunt and the wider web turned up Builder’s own posts, copies, automated extension checks and competing products. We found no independent written verdict we could verify.
 - **MaterialCraft** · English and Chinese searches for the Storytold material editor on Hacker News, Reddit, AlternativeTo, Product Hunt and the wider web returned listings, project documentation, requests to package the app and another editor with the same name.
+
+## Compositor
+
+In the [OS X Daily review and discussion](https://osxdaily.com/2026/09/21/check-out-compositor-for-mac-a-free-lightweight-photoshop-alternative/), the reviewer and a reader using an M5 Mac were positive. A reader on an M1 Mac mini liked the controls but struggled to save an image. We counted that person’s two comments once, as mixed. Other searches on Reddit, Hacker News, MacRumors and AlternativeTo found no further qualifying reports about Robbie Tilton’s editor.
+
+## Concat
+
+Both [Nami’s editing test](https://note.com/uminami24/n/n22247cae0688) and [Evan’s NodeLoc post](https://www.nodeloc.com/t/topic/116619) were mixed. We also checked Hacker News, Reddit and independent reviews for jub0t’s editor. Reports about the separate browser compressor, mobile builds and export bugs alone did not count.
+
+## MAZANOKE
+
+- [Reddit launch discussion](https://www.reddit.com/r/selfhosted/comments/1jl3rm7/) · Positive on March 28, 2025 (interface and animations) and September 24, 2025 (switching from ConvertX). Mixed on August 17, 2026 (web development and keeping metadata).
+- [Reddit version 1.1.0 discussion](https://www.reddit.com/r/selfhosted/comments/1k19scv/) · Positive about setup on an Orange Pi. We counted the setup once across release discussions.
+- [Computer King](https://en.kocpc.com.tw/archives/29656) · Mixed about batch compression and resource use. Hacker News and AlternativeTo yielded no more firsthand verdicts.
+
+## TextureCraft
+
+Searches for Storytold’s painting app on Hacker News, Reddit, Product Hunt, AlternativeTo and the wider web found listings, automated launch checks and workflow descriptions that didn’t establish a personal verdict on the editor. We kept the two existing YouTube reports.

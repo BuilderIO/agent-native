@@ -727,7 +727,7 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
   const { featureReport } = await import("./store-photo-report-data");
   const rows = featureReport("photoshop")?.rows;
   ok(rows);
-  // oracle-change: Masks and curves were checked in the Mac app. The other two rows cite PhotoCraft’s guide.
+  // oracle-change: GIMP on Linux was checked on all seven editing and PSD rows. PhotoCraft cites its guide for history and filters.
   for (const [id, source] of [
     [
       "masks",
@@ -738,7 +738,7 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
     const row = rows.find((item) => item.id === id);
     ok(row);
     expect(row.values[0]).toBe("verified");
-    expect(row.tested).toEqual([0]);
+    expect(row.tested).toEqual([0, 3]);
     expect(row.sources[0]?.endsWith(source)).toBe(true);
   }
   for (const [id, source] of [
@@ -754,13 +754,14 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
     const row = rows.find((item) => item.id === id);
     ok(row);
     expect(row.values[0]).toBe("verified");
-    expect(row.tested).toEqual([]);
+    expect(row.tested).toEqual([3]);
+    expect(row.values[3]).toBe("verified");
     expect(row.sources[0]).toMatch(source);
   }
   // oracle-change: The city name was changed in the Mac app and edited again in Photoshop.
   const handoff = rows.find((item) => item.id === "psd-handoff");
   ok(handoff);
-  expect(handoff.tested).toEqual([0, 1]);
+  expect(handoff.tested).toEqual([0, 1, 3]);
   // oracle-change: GIMP exports masks but the edited text reopened as pixels.
   expect(handoff.values).toEqual(["partial", "verified", "partial", "partial"]);
   expect(handoff.sources[3]).toContain("plug-ins/file-psd/psd-export.c");
@@ -797,15 +798,18 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
     }
   },
 );
-// oracle-change: The picture-only .fig test is gone, because it says nothing about what stays editable. Nobody but Figma has a grade for .fig files.
-it.each(["FigCraft", "OpenPencil"])(
-  "leaves %s’s Compatibility ungraded after its .fig files were tried",
-  async (name) => {
+// oracle-change: Count the clear outcomes from the same 21 published designs (full return, never opening only).
+it.each([
+  ["FigCraft", 18],
+  ["OpenPencil", 12],
+] as const)(
+  "grades %s on the files with a clear result",
+  async (name, total) => {
     const { benchmarkRows, guideScores } =
       await import("../../lib/store-report.server");
     const { alternatives } = await import("./store-alternatives-data");
     const { guideScore } = await import("./store-file-results");
-    const { appValues, gradeText } = await import("./store-scoring");
+    const { appValues, gradeSample } = await import("./store-scoring");
     const rows = [
       ...benchmarkRows(),
       ...alternatives.flatMap((guide) => guideScores(guide).rows),
@@ -814,8 +818,11 @@ it.each(["FigCraft", "OpenPencil"])(
     for (const row of rows) {
       const cell = appValues(guideScore(row)).cells[1];
       ok(cell);
-      // oracle-change: The .fig files have now been tried, with too few first views to grade, so the status is Not graded.
-      expect(gradeText(cell)).toMatch(/^(Not graded)$/);
+      expect(cell.value).toBe(0);
+      expect(cell.fileResult?.detail).toContain(
+        "0 of " + total + " designs passed",
+      );
+      expect(gradeSample(cell)).toBe("0 of " + total + " files");
     }
   },
 );
@@ -860,11 +867,10 @@ it("gives the Office apps no Compatibility grade without tests on real files", a
   const { fileResult } = await import("./store-file-results");
   // oracle-change: GridCraft has an Excel file grade from 20 published workbooks.
   expect(["WordCraft", "DeckCraft"].filter(fileResult)).toEqual(["DeckCraft"]);
-  // oracle-change: FigCraft has no file result now that the picture-only test is gone.
   expect(
     ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
-    // oracle-change: PhotoCraft has 19 published templates.
-  ).toEqual(["PhotoCraft", "VS Code (OSS)"]);
+    // oracle-change: FigCraft has a result from the edit and return test. PhotoCraft has 19 published templates.
+  ).toEqual(["PhotoCraft", "FigCraft", "VS Code (OSS)"]);
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {

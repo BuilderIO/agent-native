@@ -258,6 +258,8 @@ it("keeps sources and feature cells aligned with the products in each English gu
         // oracle-change: The Excel guide leaves a source empty where the evidence is our own test, backed by its tested list.
         else if (
           [
+            // oracle-change: Outlook cites the Mac snooze check in its scoring section.
+            "outlook",
             "premiere-pro",
             "final-cut-pro",
             "apple-notes",
@@ -699,25 +701,26 @@ it("grades SolidCraft and FreeCAD on one model and leaves SOLIDWORKS ungraded", 
   }
 });
 
-// oracle-change: Audacity and SoundCraft completed the December 25 test; Audition has not been timed yet.
-it("grades Audacity and SoundCraft on Audition with the wait our timer misses, and shows the measured times", () => {
+// oracle-change: Adobe Audition joined Audacity and SoundCraft in the December 25–26 speed test.
+it("grades Adobe Audition, Audacity and SoundCraft with the wait our timer misses, and shows the measured times", () => {
   const guide = alternatives.find((page) => page.slug === "audition");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBeCloseTo(97.731, 3);
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("Audacity")).toBeCloseTo(96.203, 3);
-  expect(speed("SoundCraft")).toBeCloseTo(44.411, 3);
+  expect(speed("Audacity")).toBeCloseTo(92.792, 3);
+  expect(speed("SoundCraft")).toBeCloseTo(43.294, 3);
   assert(fieldwork?.trial);
   expect(
-    matchedTasks(["Audacity", "SoundCraft"], fieldwork.trial).map(
-      ({ values }) => values,
-    ),
+    matchedTasks(
+      ["Adobe Audition", "Audacity", "SoundCraft"],
+      fieldwork.trial,
+    ).map(({ values }) => values),
   ).toEqual([
-    [3202.74, 2751.61],
-    [6954.29, 49256.49],
-    [2841.57, 4688.76],
+    [2458.87, 3202.74, 2751.61],
+    [6927.32, 6954.29, 49256.49],
+    [3151.2, 2841.57, 4688.76],
   ]);
 });
 

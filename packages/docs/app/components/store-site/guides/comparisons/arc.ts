@@ -157,7 +157,7 @@ export const arc: GuideData = {
       {
         id: "your-arc-spaces-imported",
         name: "Your Arc spaces, imported",
-        values: ["missing", "verified", "missing"],
+        values: ["unknown", "verified", "missing"],
         note: "Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. Arc: this was about leaving Arc, so it doesn’t apply.",
         sources: [
           "",

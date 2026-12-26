@@ -1,8 +1,7 @@
 import type { Status } from "./store-photo-report-data";
 const gimpSource = "https://github.com/GNOME/gimp/blob/GIMP_3_2_2/";
-export const relatedFeatures: Record<
-  string,
-  Partial<Record<string, [Status, string, string]>>
+export const relatedFeatures: Partial<
+  Record<string, Partial<Record<string, [Status, string, string]>>>
 > = {
   gimp: {
     "open-psd": [
@@ -26,8 +25,8 @@ export const relatedFeatures: Record<
       gimpSource + "app/core/gimpdrawablefilter.c",
     ],
     history: [
-      "partial",
-      "GIMP’s Undo History lets you step back and forward through edits in the current session.",
+      "verified",
+      "In GIMP, we chose Edit > Undo History, clicked an earlier step to go back, then clicked the last step to see the finished edit again.",
       gimpSource + "app/widgets/gimpundoeditor.c#L416-L465",
     ],
     divider: [

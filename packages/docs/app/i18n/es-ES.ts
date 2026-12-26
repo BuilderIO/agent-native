@@ -1262,7 +1262,7 @@ const esES = {
     media: "Audio y vídeo",
     popularMods: "Mods populares",
     searchMods: "Buscar mods",
-    viewMod: "Ver mod",
+    viewDetails: "Ver",
     linuxOnly: "Solo para Linux",
     overview: "Resumen",
     sort: "Ordenar por",
@@ -1529,6 +1529,19 @@ const esES = {
       "{{count}} publicaciones de primera mano. Una nota necesita {{reportsNeeded}} publicaciones.",
     reportsCount: "{{total}} publicaciones",
     reportsCountOne: "{{total}} publicación",
+    twoRecent:
+      "Encontramos dos testimonios recientes de primera mano, insuficientes para dar una nota.",
+    mobileReports:
+      "De los {{total}} testimonios, {{mobile}} son sobre la aplicación para iPhone y iPad.",
+    noneFound: "No encontramos testimonios de primera mano para dar una nota.",
+    threeRecent:
+      "Encontramos tres testimonios recientes de primera mano, insuficientes para dar una nota.",
+    fiveRecent:
+      "Encontramos cinco testimonios recientes de primera mano, insuficientes para dar una nota.",
+    graphvizSearch:
+      "Encontramos opiniones sobre Graphviz, pero ninguna experiencia reciente de primera mano con este editor web.",
+    designSearch:
+      "No encontramos testimonios recientes de primera mano de personas ajenas al equipo de Agent-Native.",
     noReports: "No se contó ninguna publicación en esta muestra.",
     fewReports: "Una nota necesita {{reportsNeeded}} publicaciones.",
   },

@@ -10,10 +10,10 @@
     "released": 12
   },
   "Adobe After Effects": {
-    "source": "https://blog.adobe.com/en/publish/2026/01/20/new-ai-powered-video-editing-tools-premiere-major-motion-design-upgrades-after-effects",
+    "source": "https://github.com/AdobeDocs/after-effects-feature-history",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 4,
+    "unknown": 8
   },
   "Adobe Audition": {
     "source": "https://helpx.adobe.com/audition/kb/fixed-issues.html",
@@ -120,10 +120,10 @@
     "released": 10
   },
   "CapCut": {
-    "source": "https://www.capcut.com/help/update-capcut-pc-for-latest-version",
+    "source": "https://github.com/microsoft/winget-pkgs/commits/master/manifests/b/ByteDance/CapCut",
+    "secondSource": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/c/capcut.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 12
   },
   "ChartDB": {
     "source": "https://github.com/chartdb/chartdb/releases",
@@ -290,6 +290,12 @@
     "counted": 12,
     "released": 4
   },
+  "Gemini": {
+    "source": "https://support.google.com/gemini/answer/18560919",
+    "counted": 12,
+    "released": 0,
+    "unknown": 12
+  },
   "GenOffice Docs": {
     "source": "https://github.com/genspark-ai/genoffice/releases",
     "first": "2026-08-02",
@@ -332,7 +338,7 @@
     "released": 12
   },
   "Google Docs": {
-    "source": "https://workspaceupdates.googleblog.com/search/label/Google%20Docs",
+    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
     "released": 0,
     "unknown": 12
@@ -349,7 +355,13 @@
     "unknown": 12
   },
   "Google Sheets": {
-    "source": "https://workspaceupdates.googleblog.com/",
+    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
+    "counted": 12,
+    "released": 0,
+    "unknown": 12
+  },
+  "Google Slides": {
+    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
     "released": 0,
     "unknown": 12
@@ -368,11 +380,10 @@
     "released": 1
   },
   "Helio": {
-    "source": "https://github.com/helio-fm/helio-sequencer/releases",
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/h/helio.rb",
     "secondSource": "https://github.com/helio-fm/helio-sequencer/blob/develop/CHANGELOG.md",
     "counted": 12,
-    "released": 0,
-    "unversioned": true
+    "released": 2
   },
   "Hermes Agent": {
     "source": "https://github.com/NousResearch/hermes-agent/releases",
@@ -464,9 +475,10 @@
   },
   "Manus": {
     "source": "https://manus.im/updates",
+    "secondSource": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/m/manus.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 7,
+    "unknown": 5
   },
   "MarkText": {
     "source": "https://github.com/marktext/marktext/releases",
@@ -534,9 +546,10 @@
   },
   "Miro": {
     "source": "https://miro.com/whats-new/",
+    "secondSource": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/m/miro.rb",
     "counted": 12,
-    "released": 8,
-    "unknown": 4
+    "released": 10,
+    "unknown": 2
   },
   "muCommander": {
     "source": "https://github.com/mucommander/mucommander/releases",
@@ -597,10 +610,10 @@
     "released": 12
   },
   "openDAW": {
-    "source": "https://github.com/andremichelle/openDAW/releases",
+    "source": "https://github.com/andremichelle/openDAW/blob/main/releases/1.1.md",
     "counted": 12,
-    "released": 0,
-    "unversioned": true
+    "released": 1,
+    "unknown": 11
   },
   "OpenPencil": {
     "source": "https://github.com/open-pencil/open-pencil/releases",
@@ -678,10 +691,9 @@
     "released": 8
   },
   "Sibelius": {
-    "source": "https://kb.avid.com/pkb/articles/en_US/Knowledge/Avid-Supported-Software-Releases",
+    "source": "https://www.scoringnotes.com/tag/sibelius/",
     "counted": 12,
-    "released": 1,
-    "unknown": 11
+    "released": 8
   },
   "SolidCraft": {
     "source": "https://github.com/tangency-labs/solidcraft/releases",

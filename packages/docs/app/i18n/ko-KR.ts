@@ -1237,7 +1237,7 @@ const koKR = {
     media: "오디오 및 동영상",
     popularMods: "인기 모드",
     searchMods: "모드 검색",
-    viewMod: "모드 보기",
+    viewDetails: "보기",
     linuxOnly: "Linux 전용",
     overview: "개요",
     sort: "정렬 기준",
@@ -1479,6 +1479,19 @@ const koKR = {
       "직접 써 본 사람의 후기는 {{count}}개입니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
     reportsCount: "후기 {{total}}개",
     reportsCountOne: "후기 {{total}}개",
+    twoRecent:
+      "최근 직접 사용한 후기가 두 건뿐이라 등급을 매기기에 부족했습니다.",
+    mobileReports:
+      "후기 {{total}}개 중 {{mobile}}개는 iPhone 및 iPad 앱에 관한 내용입니다.",
+    noneFound: "등급을 매길 수 있는 실제 사용 후기를 찾지 못했습니다.",
+    threeRecent:
+      "최근 직접 사용한 후기가 세 건뿐이라 등급을 매기기에 부족했습니다.",
+    fiveRecent:
+      "최근 직접 사용한 후기가 다섯 건뿐이라 등급을 매기기에 부족했습니다.",
+    graphvizSearch:
+      "Graphviz에 대한 의견은 있었지만 이 웹 편집기를 직접 사용한 최근 후기는 찾지 못했습니다.",
+    designSearch:
+      "Agent-Native 팀 외부에서 직접 사용한 최근 후기는 찾지 못했습니다.",
     noReports: "이 표본에서 집계된 후기가 없습니다.",
     fewReports: "등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
   },

@@ -419,17 +419,23 @@ export const lucidchartAlternatives: AlternativesGuide = {
         {
           app: "Excalidraw",
           cells: [
-            { status: "unknown", text: "Only as Mermaid text, not tried" },
+            {
+              status: "partial",
+              text: "Mermaid text opens, Lucid route not tested",
+            },
             { status: "missing", text: "Can’t write SQL" },
-            "Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Excalidraw. You’d get plain boxes and lines.",
+            "Lucid’s MCP server can export a diagram as Mermaid code, which you could paste into Excalidraw for plain boxes and lines. We tested the opening step with 10 published .mmd flowcharts, all of which opened as editable shapes. We didn’t use the MCP route, so no Lucidchart-made file was tested.",
           ],
         },
         {
           app: "Mermaid Live Editor",
           cells: [
-            { status: "unknown", text: "Only as Mermaid text, not tried" },
+            {
+              status: "partial",
+              text: "Mermaid text opens, Lucid route not tested",
+            },
             { status: "missing", text: "Draws tables, can’t write SQL" },
-            "You could paste the same Mermaid text here. You change the diagram by editing the text, and you can’t drag the shapes.",
+            "The same Mermaid text opens here with Open MMD file. All 10 published .mmd flowcharts we tried rendered. You change the diagram by editing the text, and you can’t drag the shapes. We didn’t use Lucid’s MCP route, so no Lucidchart-made file was tested.",
           ],
         },
         {
@@ -450,7 +456,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "What we say about Lucidchart comes from Lucid’s documentation. We haven’t tried moving a Lucidchart diagram into any of the four.",
+        "What we say about Lucidchart comes from Lucid’s documentation. We tested opening published Mermaid .mmd files in Excalidraw and Mermaid Live Editor (opening only). We haven’t moved a Lucidchart-made diagram into any of the four, and we didn’t use Lucid’s MCP conversion.",
     },
     body: "**Expect some rework when you move.** With draw.io, you can try copying and pasting the diagram. Going back, Lucidchart can import draw.io files, but editing them requires a paid plan. Going back with Mermaid also requires a paid plan, and Lucidchart’s 11 listed Mermaid types don’t include swimlanes.",
     evidence: {

@@ -1119,9 +1119,10 @@ it("shows User feedback when only the original has that grade, and says why the 
 
 it("grades feedback without a feature column and keeps the sample size", () => {
   const product = appGrades(app, app.name, undefined, undefined, "reports");
-  const feedback = product.cells[3];
-  expect(feedback?.value).toBeTypeOf("number");
-  expect(feedback?.count).toBeGreaterThanOrEqual(10);
+  const feedback = product.cells.at(3);
+  if (!feedback) throw new Error("Missing feedback cell");
+  expect(feedback.value).toBeTypeOf("number");
+  expect(feedback.count).toBeGreaterThanOrEqual(10);
   expect(product.cells[0]?.value).toBeUndefined();
 });
 
@@ -1517,12 +1518,10 @@ it("grades an original from at least 10 results and shows its evidence once", ()
     "reports",
   );
   expect(product.cells.at(1)?.standard).toBeUndefined();
-  // oracle-change: One of Audition’s 15 features isn’t confirmed, so Features is 93.3 and Overall 95.6.
+  // oracle-change: Adobe Audition now has its December 26 speed grade, so Performance is no longer missing from its Overall coverage line.
   expect(gradesMarkdown(product, [true, false, true])).toEqual([
-    // oracle-change: The line says how much we’ve tested and what’s missing.
-    expect.stringMatching(
-      /^- Overall · A · [\d.]+\/100 · \d+% tested\. Performance /,
-    ),
+    // oracle-change: The line says how much we’ve tested without naming Performance as missing.
+    expect.stringMatching(/^- Overall · A · [\d.]+\/100 · \d+% tested$/),
     "- Compatibility · A · 100/100",
   ]);
   const panel = gradePanels({
