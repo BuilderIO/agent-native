@@ -30,7 +30,7 @@ export const figcraft: AppGuide = {
     ],
     bad: [
       "**A Figma copy can lose part of the design.** Icons can disappear, and FigCraft says its Figma export leaves out comments, measurements, developer notes and pattern fills.",
-      "**You’ll need to take turns.** The version Get installs can’t host a live session or connect to an outside team server.",
+      "**Plan to take turns.** You can’t edit a shared canvas live here, so decide who has the latest copy.",
       "**Figma’s plugins won’t run.** Before switching, check how you’d handle the jobs you use them for.",
     ],
   },
@@ -39,7 +39,7 @@ export const figcraft: AppGuide = {
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
   slides: [
-    clipSlide(figcraftRadius),
+    clipSlide(figcraftCards),
     clipSlide(figcraftPrototype),
     {
       src: "/store-preview/guides/figcraft/figcraft-developer.webp",
@@ -53,6 +53,7 @@ export const figcraft: AppGuide = {
       width: 2880,
       height: 1692,
     },
+    clipSlide(figcraftRadius),
   ],
   headline: "How does FigCraft feel next to Figma?",
   body: "**If you know Figma, you’ll feel at home drawing frames and linking screens.** Select a button and you’ll find its size, position and corner radius in the panel on the right.",
@@ -61,15 +62,16 @@ export const figcraft: AppGuide = {
   snag: "FigCraft is still an alpha. Keep backups of anything a client is waiting for.",
   comparison: "Features",
   tradeoff:
-    "**FigCraft covers drawing, components and layout, but not every Dev Mode tool.** Its AI assistant needs the desktop app, so the Agent-Native web edition doesn’t have it.",
+    "**FigCraft covers drawing, components and layout.** Choose Figma for live teamwork and a fuller set of developer tools.",
   notes: {
     prototypes:
       "FigCraft’s guide describes linking screens and playing a prototype. The exported version leaves out scrolling and overlays.",
     plugins:
       "Figma’s plugins don’t run in FigCraft, which has a small plugin system of its own.",
     libraries:
-      "The Agent-Native edition can’t connect to a team server, so you can’t rely on it for a shared library.",
-    "live-editing": "FigCraft says the web edition can’t host a session.",
+      "FigCraft supports libraries through a team server. The version Get installs blocks that connection, and we couldn’t attach a local library file.",
+    "live-editing":
+      "FigCraft says its web app can’t host a live session. The version Get installs also blocks connections to outside team servers.",
     "version-history":
       "FigCraft says it keeps named versions inside its own files.",
     handoff:
@@ -160,7 +162,7 @@ export const figcraft: AppGuide = {
         text: "Figma’s MCP guide",
         href: "https://github.com/figma/mcp-server-guide",
       },
-      ". We didn’t run either server.",
+      ". We didn’t run either server. FigCraft’s command-line app runs the local server alongside its desktop app or without a window, separately from the web app Get installs.",
     ],
     [
       "We checked wrapping, layer resizing, developer view (including spacing), a change to a main component and a linked prototype on our own designs. Our descriptions of exported prototypes, comments, the desktop Agent tab, plugins and version history come from ",
@@ -237,7 +239,7 @@ export const figcraft: AppGuide = {
         },
         {
           text: [
-            "**For a button shared across files, choose Figma’s team libraries.** FigCraft can share a library through a server, but the Agent-Native web edition blocks that connection and refused to attach a local library file.",
+            "**For a button shared across files, choose Figma’s team libraries.** Here, linked copies update inside one design, but you can’t publish the change to other files.",
           ],
         },
         {
@@ -284,7 +286,7 @@ export const figcraft: AppGuide = {
         },
         {
           text: [
-            "FigCraft’s command-line app runs a local MCP server that can inspect layers and take screenshots. It works with the desktop app or without a window, and it’s separate from the web edition Get installs.",
+            "FigCraft needs a separate MCP setup to inspect layers and take screenshots.",
           ],
         },
         {

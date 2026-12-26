@@ -224,9 +224,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Give the command-line tool a new filename or it will overwrite the original.",
   ],
   univer: [
-    "Univer Sheets is a free spreadsheet for lists and calculations you keep on one Mac. It saves each edit as you finish it.",
-    "Make a stock list, multiply quantities by unit prices and filter the rows to see what needs reordering. Add a comment to a cell to explain a price change.",
-    "This edition can’t import or export Excel files. Charts, pivot tables, printing and live collaboration are paid add-ons.",
+    "Univer Sheets is a free spreadsheet for lists and calculations on one Mac. It saves each edit automatically on that computer.",
+    "Multiply quantities by unit prices, filter a stock list to find low inventory and add comments to explain price changes.",
+    "This version can’t import or export Excel files. Charts, PivotTables, printing and live editing cost extra.",
   ],
   wordcraft: [
     "WordCraft is a free word processor for letters, essays and reports you write on your own. Its ribbon puts familiar Word controls above the page.",

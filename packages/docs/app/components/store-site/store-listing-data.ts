@@ -345,7 +345,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   univer: {
     alternative: "Google Sheets",
     overview:
-      "Univer Sheets is a free, open-source spreadsheet with formulas, formatting, filters, sorting and comments, while charts, pivot tables, printing and live collaboration are paid add-ons. Each finished edit is saved on your Mac, though Excel file import and export are not included.",
+      "Univer Sheets is a free, open-source spreadsheet for lists and calculations you keep on one Mac. Formulas and filters are included, but Excel files and charts require paid tools.",
     features: [
       "Calculate with formulas",
       "Format cells to organize your data",

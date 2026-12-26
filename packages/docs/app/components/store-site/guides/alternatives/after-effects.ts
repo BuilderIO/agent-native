@@ -112,7 +112,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**MP4 export may fail.** In the edition Get installs, every H.264 MP4 we tried failed. ProRes worked, but you’d need to convert that large file before posting it online.",
-          "**Long renders need plenty of memory.** Even a one-minute film used about 8 GB, so on a computer with little memory, export in short sections.",
+          "**Long renders need plenty of memory.** A one-minute film used about 8 GB with the command-line tool, so on a computer with little memory, export in short sections.",
           "**Plug-in looks don’t come along.** EffectCraft can’t run After Effects plug-ins, so a shot that depends on one has to be rendered in After Effects first.",
         ],
         quotes: [

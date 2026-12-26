@@ -1,9 +1,9 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "Excalidraw opened our large seating charts a little faster. tldraw was a little faster at moving all 3,240 seats and undoing the move. The biggest gap was in moving the seats, about 72 milliseconds per chart on average. You’d hardly notice it. Both earned full marks (A) because we agreed before testing to count up to 100 milliseconds per action as equal, or 800 milliseconds for the eight actions in each total.";
+  "**Speed is unlikely to decide which editor you’ll prefer.** Excalidraw opened large seating charts a little sooner, while tldraw was quicker to move the seats and undo the move. Both earned an A.";
 const method =
-  "We built tldraw 5.7.0 and Excalidraw 0.18.1 into separate local test pages. We ran both offline in headless Chrome 159.0.8154.113 on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). Each round covered eight different seating charts. For each job we added the eight waits and took the middle total from three rounds.";
+  "We built tldraw 5.7.0 and Excalidraw 0.18.1 into separate local test pages. We ran both offline in headless Chrome 159.0.8154.113 on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). Each round covered eight different seating charts with 3,240 seats each. The biggest gap was in moving the seats, about 72 milliseconds per chart on average. Before testing, we agreed to count up to 100 milliseconds per action as equal, or 800 milliseconds across eight actions. For each job we added the eight waits and took the middle total from three rounds.";
 const limits =
   "We started the clock when we opened the chart, began dragging the selected seats or pressed Undo. We stopped when the whole chart was in place and the page responded again. We included any freeze longer than a second that began in the next two seconds. A second AI reader checked all 144 final pictures without seeing the app names or times and found no errors. These results don’t tell you how fast the websites load or how drawing by hand or working together feels.";
 const note =
