@@ -1270,6 +1270,18 @@ for (const file of [
   });
 }
 for (const file of [
+  "/store-preview/guides/graphviz-review/picture-graphviz-clip.mp4",
+  "/store-preview/guides/graphviz-review/picture-graphviz-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "GraphvizOnline",
+    href: "https://dreampuf.github.io/GraphvizOnline/",
+    suffix:
+      " web edition switching the Airlines demo graph from SVG to PNG and back. We captured it frame by frame, sped it up and added the pointer.",
+  });
+}
+for (const file of [
   "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4",
   "/store-preview/guides/kdenlive/kdenlive-play-clip.webp",
 ]) {
@@ -1702,18 +1714,6 @@ for (const file of [
     href: "https://github.com/pireel/pireel",
     suffix:
       " (AGPL-3.0), Agent-Native Store build, with our Import captions mod. We made the sample test-bars clip and captions, trimmed pauses, and added the pointer.",
-  });
-}
-for (const file of [
-  "/store-preview/guides/pdfcraft-review/pdfcraft-compare-ocr-before.mp4",
-  "/store-preview/guides/pdfcraft-review/pdfcraft-compare-ocr-before.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "PdfCraft 0.23.2",
-    href: "https://github.com/storytold/pdfcraft",
-    suffix:
-      ' (MIT or Apache-2.0) web edition running OCR compare on an invented image-only page, where Run OCR reads "Harbor ferry at nine" and boxes its four words. We captured it frame by frame, sped it up and added the pointer.',
   });
 }
 for (const file of [

@@ -108,6 +108,15 @@ export const graphvizLayout: StudyClip = {
   caption: "One menu redraws the same list with Harbor in the middle.",
 };
 
+export const graphvizFormat: StudyClip = {
+  src: "/store-preview/guides/graphviz-review/picture-graphviz-clip.mp4?v=cc5efe1645",
+  poster:
+    "/store-preview/guides/graphviz-review/picture-graphviz-clip.webp?v=7e80bf83e3",
+  width: 1280,
+  height: 800,
+  alt: "Graphviz Online with its text hidden, showing a circle of cities and their airline routes. The format changes from SVG to PNG, which shows the picture much larger, then changes back.",
+};
+
 export const kdenlivePlay: StudyClip = {
   src: "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4?v=98182d4c76",
   poster: "/store-preview/guides/kdenlive/kdenlive-play-clip.webp?v=03c86ae1c9",
@@ -269,16 +278,6 @@ export const pdfcraftPageJump: StudyClip = {
   width: 1280,
   height: 800,
   alt: "PdfCraft’s Organize pages view with a made-up two-page PDF. Clicking the page 2 thumbnail selects it and changes Pages selected from 1 to 2, then clicking page 1 selects that page again.",
-};
-
-export const pdfcraftOcr: StudyClip = {
-  src: "/store-preview/guides/pdfcraft-review/pdfcraft-compare-ocr-before.mp4?v=851908fa0d",
-  poster:
-    "/store-preview/guides/pdfcraft-review/pdfcraft-compare-ocr-before.webp?v=bbac9205e4",
-  width: 1280,
-  height: 800,
-  alt: "PdfCraft’s text correction view with a made-up page that is only a picture. Running OCR reads the line Harbor ferry at nine and draws a box around each of its four words.",
-  caption: "The page is made up.",
 };
 
 export const gridcraftEdit: StudyClip = {

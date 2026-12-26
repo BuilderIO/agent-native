@@ -1,9 +1,4 @@
-import {
-  clipSlide,
-  pdfcraftOcr,
-  pdfcraftPageJump,
-  pdfcraftRotate,
-} from "../clips";
+import { clipSlide, pdfcraftPageJump, pdfcraftRotate } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -28,7 +23,6 @@ export const pdfcraft: AppGuide = {
   slides: [
     clipSlide(pdfcraftRotate),
     clipSlide(pdfcraftPageJump),
-    clipSlide(pdfcraftOcr),
     {
       src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
       alt: "NASA’s Earth at Night open in PdfCraft, with a list of tools on the left, two-page spreads in the middle and bookmarks on the right",

@@ -1,4 +1,9 @@
-import { clipSlide, graphvizEdit, graphvizLayout } from "../clips";
+import {
+  clipSlide,
+  graphvizEdit,
+  graphvizFormat,
+  graphvizLayout,
+} from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -52,10 +57,7 @@ export const graphviz: AppGuide = {
       caption:
         "Graphviz Online can draw a flowchart, though the lines take long detours.",
     },
-    {
-      src: "/store-preview/guides/graphviz-review/picture-graphviz.webp",
-      alt: "Graphviz Online with its text hidden, so a circle of cities and their airline routes fills the window",
-    },
+    clipSlide(graphvizFormat),
   ],
   headline: "How does Graphviz Online feel after OmniGraffle?",
   body: "**Graphviz suits diagrams where the connections matter more than the exact position of each box.** Describe what connects in DOT and the editor lays it out. OmniGraffle gives you more direct control over placement.",
