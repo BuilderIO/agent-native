@@ -221,7 +221,7 @@ export async function renderCard(
     )
       .render()
       .asPng();
-    const shot = layers[0];
+    const shot = layers.at(0);
     if (shot?.left === undefined || shot.top === undefined)
       throw new Error("Missing screenshot position for " + card.path);
     layers.push({
