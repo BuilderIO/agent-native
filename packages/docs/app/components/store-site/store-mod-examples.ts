@@ -26,13 +26,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "In the clip, Harbor Market shows up twice for 42.50 on the same day. That could be a repeat or two real visits, so check your receipts or bank statement before you delete one. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
   },
-  "appflowy-export-markdown": {
-    intro:
-      "Export a page, space or workspace as editable Markdown files that preserve the nesting of your notes.",
-    heading: "Give a teammate a release plan they can edit", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Export a release plan with a page for each milestone. Your teammate can edit the checklists in any text editor, and your original pages stay in AppFlowy.",
-  },
   "vscode-live-component": {
     heading: "Try a different corner radius", // i18n-ignore: English exercise, gated by modExample.
     example:
@@ -193,12 +186,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Leave room for a second button", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Longer translations of “Continue to payment” can crowd the Back button. Press Escape to dismiss the temporary copy, then try stacking the buttons in the original layout.",
-  },
-  "zed-test-screenshot": {
-    intro: "See what changed on the page without leaving the test.",
-    heading: "Find a missing button", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "A test compares your shop’s product page with a saved picture. Remove the Buy now button and run the test. Drag across the picture under the failing line until you find the gap, then put the button back and run the test again.",
   },
   "ghostty-tag-agent": {
     intro: "Ask about a terminal error without leaving the prompt.",
