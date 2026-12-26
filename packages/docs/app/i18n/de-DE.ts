@@ -4548,6 +4548,11 @@ const deDE = {
     levelExtensions: "Erweiterungen",
     levelSettings: "Einstellungen",
     noImport: "Nur Öffnen · Kein Import möglich",
+    overallBreakdown: "So setzt sich die Gesamtnote von {{app}} zusammen",
+    scoreBreakdown:
+      "So setzt sich der aktuelle Punktestand von {{app}} zusammen",
+    gradeWeight: "{{n}} % der Note",
+    scoreWeight: "{{n}} % der Punktzahl",
     openingCount: "{{passed}} von {{total}} Dateien · Nur Öffnen",
     fileCount: "{{passed}} von {{total}} Dateien",
     notYetGraded: "Noch nicht bewertet",
