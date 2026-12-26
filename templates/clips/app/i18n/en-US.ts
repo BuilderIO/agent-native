@@ -632,6 +632,8 @@ const messages = {
       "No speech was captured locally, and backup transcription did not finish. Retry or check microphone and speech permissions.",
     backupNotSetup:
       "No speech was captured locally, and backup transcription is not set up.",
+    ffmpegUnavailable:
+      "Clips couldn't start ffmpeg to prepare this recording's audio. Ask your workspace administrator to check the Clips server's ffmpeg setup, then retry transcription.",
     cleanupKept: "Cleanup could not finish. Native transcript was kept.",
     cleanupBuilderFailed:
       "Cleanup could not finish even though Builder.io is connected. Native transcript was kept.",

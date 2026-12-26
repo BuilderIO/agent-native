@@ -657,6 +657,8 @@ const messages = {
     backupFailed:
       "本機未擷取到任何語音，備份轉錄也未完成。請重試或檢查麥克風和語音權限。",
     backupNotSetup: "本機未擷取到任何語音，且未設定備份轉錄。",
+    ffmpegUnavailable:
+      "Clips 無法啟動 ffmpeg 以準備這段錄製的音訊。請工作區管理員檢查 Clips 伺服器上的 ffmpeg 設定，然後重試轉錄。",
     cleanupKept: "清理工作無法完成。已保留本機逐字稿。",
     cleanupBuilderFailed:
       "即使 Builder.io 已連線，清理也無法完成。已保留本機逐字稿。",

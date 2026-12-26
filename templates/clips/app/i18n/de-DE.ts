@@ -729,6 +729,8 @@ const messages = {
       "Es wurde keine Rede lokal erfasst und die Sicherungstranskription wurde nicht abgeschlossen. Versuchen Sie es noch einmal oder überprüfen Sie die Mikrofon- und Sprachberechtigungen.",
     backupNotSetup:
       "Es wurde keine Sprache lokal erfasst und es ist keine Sicherungstranskription eingerichtet.",
+    ffmpegUnavailable:
+      "Clips konnte ffmpeg nicht starten, um den Ton dieser Aufnahme vorzubereiten. Bitte die Workspace-Administration, die ffmpeg-Konfiguration auf dem Clips-Server zu prüfen, und versuche es dann erneut.",
     cleanupKept:
       "Die Bereinigung konnte nicht abgeschlossen werden. Das native Transkript wurde aufbewahrt.",
     cleanupBuilderFailed:

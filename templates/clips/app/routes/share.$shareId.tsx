@@ -869,6 +869,8 @@ export default function ShareRoute() {
   const transcriptStatus = dataQ.data?.data?.transcript?.status;
   const transcriptFailureReason =
     dataQ.data?.data?.transcript?.failureReason ?? null;
+  const transcriptFailureCode =
+    dataQ.data?.data?.transcript?.failureCode ?? null;
   const transcriptUnreadable =
     dataQ.data?.data?.transcript?.segmentsUnreadable === true;
   const ctas = dataQ.data?.data?.ctas ?? [];
@@ -2112,6 +2114,7 @@ export default function ShareRoute() {
                   onSeek={(ms) => playerRef.current?.seek(ms)}
                   status={transcriptStatus}
                   failureReason={transcriptFailureReason}
+                  failureCode={transcriptFailureCode}
                   unreadable={transcriptUnreadable}
                   recordingTitle={recording.title}
                   audience="viewer"
