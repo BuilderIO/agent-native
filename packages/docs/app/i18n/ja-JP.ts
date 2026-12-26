@@ -4406,6 +4406,10 @@ const jaJP = {
       "速度を計測したのは{{app}} {{timed}}です。このページのほとんどの確認に使ったバージョン{{checked}}は計測していません。",
     timedMacDocs:
       "Mac上で{{app}} {{timed}}の速度を計測しました。このページのその他の確認のほとんどはバージョン{{checked}}のドキュメントに基づいています。",
+    lightroomClassicTimed:
+      "速度を計測したのは、同じAdobeプランに含まれるデスクトップアプリのLightroom Classicです。新しい方のLightroomアプリは、サインイン中のアカウント自身のライブラリを開くため、計測していません。Lightroom Classicの速度のグレードは、Lightroomの総合スコアに反映されます。",
+    lightroomClassicGrade:
+      "darktableはC、Lightroom ClassicとRawTherapeeはDでした。写真を明るくする処理はdarktableが、書き出しはLightroom Classicが最も速く終わりました。新しいフォルダーの表示にはLightroom Classicがほかの2つよりはるかに長くかかり、写真を明るくする処理と書き出しにはRawTherapeeがはるかに長くかかりました。",
     designAppsTimed:
       "FigCraftとOpenPencilの速度のグレードは、9,704レイヤーの大きなデザイン1つを使い、この2つのアプリだけを比べたものです。小さなファイルでは、差がずっと小さく感じられるかもしれません。FigCraftはレンタルしたMacに置いたコピーをブラウザで動かしたため、計測時間にWebアプリの読み込みは含まれていません。FigmaとAgent-Native Designはこのテストに含まれていません。",
     databaseAppsTimed:
@@ -4428,14 +4432,6 @@ const jaJP = {
     reference: "基準となるアプリ",
     referenceNote:
       "基準となるアプリ（—）：ファイル形式を定めているのはこのアプリです。互換性の100点は総合に反映されますが、テスト結果ではないため、テスト済みの割合には含まれません。",
-    recheckLightroom:
-      "このテストを再確認しているため、現在Lightroom Classic、RawTherapee、darktableでは「パフォーマンス」が「総合」に反映されていません。Lightroomのスコアが上がり、darktableのスコアが下がった理由はそれだけです。",
-    recheckLightroomOnly:
-      "このテストを再確認しているため、現在Lightroom Classic、RawTherapee、darktableでは「パフォーマンス」が「総合」に反映されていません。Lightroomのスコアが上がった理由はそれだけです。",
-    recheckAutoCAD:
-      "このテストを再確認しているため、現在AutoCAD、CADCraftでは「パフォーマンス」が「総合」に反映されていません。AutoCADのグレードが上がり、CADCraftのグレードが下がった理由はそれだけです。",
-    recheckDatabases:
-      "このテストを再確認しているため、現在TablePlus、DataGrip、DBeaver、DbGateでは「パフォーマンス」が「総合」に反映されていません。総合スコアが変わった理由はそれだけです。",
     borderline: "ボーダーライン",
     borderlineNote:
       "{{column}}（{{app}}）：このグレードはボーダーラインです。1ラウンドを除くとスコアは {{low}} 〜 {{high}} です。",

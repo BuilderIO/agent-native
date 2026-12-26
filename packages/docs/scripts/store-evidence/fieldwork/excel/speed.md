@@ -91,3 +91,5 @@ Before starting each app, we waited up to a minute for everything else on the Ma
 The quieter round doesn’t change any grade. Using only rounds 11 to 14 for recalculating, filtering, sorting and saving, Excel scores 58.4, GridCraft 28.9 and LibreOffice Calc 77.3. Using only round 15, they score 55.0, 28.9 and 75.8.
 
 We checked background work every two seconds. After each job, the script waited two or three seconds to be sure nothing else changed, and we counted background work until one second after that wait. The script already worked that way before round 11. Without that extra second, filtering in round 13 and the PivotTable in round 21 would have been left out too. The PivotTable would then have only two rounds, too few to count, but every app would keep its grade.
+
+We checked the front app before and after each step, not in between.

@@ -36,15 +36,7 @@ export const t3: AppGuide = {
     height: 1800,
     alt: "T3 Code with a list of conversations on the left, and one request being worked on by Claude, Codex, Muse and Gemini",
   },
-  slides: [
-    {
-      src: "/store-preview/guides/conductor/t3-thread.webp",
-      alt: "T3 Code with a list of conversations on the left, and one request being worked on by Claude, Codex, Muse and Gemini",
-      source: "https://t3.codes/",
-      width: 2880,
-      height: 1800,
-    },
-  ],
+  slides: [],
   originalLead: "/store-preview/guides/conductor/conductor-workspace.webp",
   headline: "How does T3 Code look next to Conductor?",
   body: "**T3 Code puts the conversation first.** You can bring up changed files, a terminal or a browser as needed. Conductor gives each task a workspace with the changes and pull request beside the chat.",
@@ -78,11 +70,6 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "You can also send one request to several models and compare what comes back. T3 Code’s docs say each model works in its own copy.",
-          ],
-        },
-        {
-          text: [
             "Finished copies stay on your disk unless you turn on cleanup. T3 Code can then delete them after a merge, or after a number of days you choose.",
           ],
         },
@@ -102,6 +89,37 @@ export const t3: AppGuide = {
         {
           text: "Worktrees in Conductor",
           href: "https://www.conductor.build/docs/concepts/git-worktrees",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "several-models",
+      heading: "Can you send one request to several models?",
+      blocks: [
+        {
+          text: [
+            "**Yes. In a Git project, choose several models with Shift-click in a new thread’s model picker.** Each one works on the same prompt in its own thread and its own copy of the project, and you compare the results yourself.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "T3 Code",
+              src: "/store-preview/guides/conductor/t3-thread.webp",
+              alt: "T3 Code with a list of conversations on the left, and one request being worked on by Claude, Codex, Muse and Gemini",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "Worktrees in T3 Code",
+          href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/thread-sidebar.md",
         },
         ".",
       ],

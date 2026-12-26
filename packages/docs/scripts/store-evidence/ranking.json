@@ -54,6 +54,8 @@
     "arc",
     "audition",
     "warp",
+    "datagrip",
+    "tableplus",
     "finder",
     "capcut",
     "pitch",
@@ -62,6 +64,8 @@
     "solidworks",
     "illustrator",
     "word",
+    "autocad",
+    "lightroom",
     "figma",
     "dbdiagram-io"
   ]

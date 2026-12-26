@@ -29,3 +29,5 @@ The two PDFs differ a lot in size, about 73 MB from Open Slide and 414 MB from D
 During the test, macOS looked for updates for up to two minutes while Pitch had its turn. It did not download or install anything.
 
 A separate reader checked the recorded pictures without seeing any times. In two of nine sequences, both from Pitch, the slide looked finished more than 50 ms before our timer stopped. That is a fault in our measuring, not in Pitch. We first planned to give no grade at all if one of the three apps failed a check. Our timer got two of Pitch's steps wrong, so Pitch has no grade. We then decided to compare the other two, before we looked at any times.
+
+We checked that the app was in front before our actions, but didn’t record the screen throughout, so a brief interruption could have gone unnoticed.

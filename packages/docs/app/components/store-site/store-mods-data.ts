@@ -208,14 +208,34 @@ const siteClips: Record<string, ModClip> = {
       alt: "A board with three trip cards in OpenPencil. Stress test text puts a copy beside it with longer words, so you can compare how they fit. Then the copy is dismissed.",
     },
   },
-  "squoosh-batch-compression": {
-    src: "/store-preview/mods/squoosh-batch-compression.mp4?v=73abc4e07a",
+  "texturecraft-budget-maps": {
+    src: "/store-preview/mods/texturecraft-budget-maps.mp4?v=c9c480664f",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/squoosh-batch-compression-result.webp?v=3f0a64ed62",
-      alt: "In Squoosh, three compressed pictures, snapdragons, a butterfly drawing and a mountain, each show their savings. The start page appears, then all three are compressed again.",
+        "/store-preview/mods/texturecraft-budget-maps-result.webp?v=dd7de98d36",
+      alt: "In TextureCraft, Budget maps lists how much memory the texture maps of a brick vase and its stand need. Choosing compressed formats without mip levels lowers the total from 29.33 MB to 7 MB. Then the window closes.",
+    },
+  },
+  "texturecraft-check-seams": {
+    src: "/store-preview/mods/texturecraft-check-seams.mp4?v=94858f8277",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/texturecraft-check-seams-result.webp?v=641f96fe2d",
+      alt: "In TextureCraft, Check seams lists four places where a brick texture doesn’t match at its top and bottom edges and circles them on the flat view. With the Normal map chosen, it reports a clean wrap. Then the window closes.",
+    },
+  },
+  "squoosh-batch-compression": {
+    src: "/store-preview/mods/squoosh-batch-compression.mp4?v=56e3c84188",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/squoosh-batch-compression-result.webp?v=6313cb90b4",
+      alt: "Squoosh landing page, three photos dropped in, batch sheet compressing them from 2.06 MB to 558 kB and holding on the results, then closing back to the landing page.",
     },
   },
   "squoosh-crop-freely": {

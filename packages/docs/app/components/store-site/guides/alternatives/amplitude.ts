@@ -77,20 +77,18 @@ export const amplitudeAlternatives: AlternativesGuide = {
         "PostHog is a mostly open source toolkit for engineers that puts product analytics, session replay, feature flags and error tracking in one place. Its enterprise features have a separate, paid license, and PostHog Cloud includes them.",
       slides: [
         {
-          src: "/store-preview/guides/amplitude/funnel-posthog.webp",
+          src: "/store-preview/guides/amplitude/funnel-posthog.webp?v=9e04fce4cda8",
           alt: "A PostHog chart of how many people went from the homepage to the signup page and then signed up",
-          caption:
-            "PostHog’s demo project on our own server, not PostHog Cloud.",
-          width: 1920,
-          height: 1018,
+          caption: "Example data.",
+          width: 1624,
+          height: 928,
         },
         {
-          src: "/store-preview/guides/amplitude/dashboard-posthog.webp",
+          src: "/store-preview/guides/amplitude/dashboard-posthog.webp?v=dabfa6ce3f2f",
           alt: "A PostHog dashboard with a line of weekly signups, a map of signups by country, a three-step activation chart and a table of returning users",
-          caption:
-            "PostHog’s demo project on our own server, not PostHog Cloud.",
-          width: 1920,
-          height: 1500,
+          caption: "Example data.",
+          width: 1632,
+          height: 1388,
         },
       ],
       review: {
@@ -169,18 +167,21 @@ export const amplitudeAlternatives: AlternativesGuide = {
         "Umami is a free, open-source analytics tool that works without cookies. Run it on your own server or use the hosted service.",
       slides: [
         {
-          src: "/store-preview/guides/amplitude/dashboard-umami.webp",
+          src: "/store-preview/guides/amplitude/dashboard-umami.webp?v=c338d3186ec7",
           alt: "A week of visitors and page views in Umami for an invented furniture shop",
+          caption: "Example data.",
         },
         {
-          src: "/store-preview/guides/amplitude/funnel-umami.webp",
+          src: "/store-preview/guides/amplitude/funnel-umami.webp?v=1c5d6af78f57",
           alt: "A three-step signup funnel in Umami, from 794 visitors down to 249",
+          caption: "Example data.",
         },
         {
           src: "/store-preview/guides/amplitude/sources-umami.webp",
           width: 1600,
           height: 821,
           alt: "Two lists in Umami, with the most visited pages on the left and the sites visitors came from on the right",
+          caption: "Example data.",
         },
       ],
       review: {

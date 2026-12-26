@@ -189,7 +189,7 @@ export const indesignAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "DesignCraft feels closest to InDesign and is the only free alternative here whose command-line tool opened .indd files, though Get installs its 0.22.0 web edition rather than that 0.23.0 command-line tool.",
+          "DesignCraft feels closest to InDesign. Its 0.23.0 command-line tool was the only free option here that opened .indd files. Get installs the 0.22.0 web edition, where we haven’t tried .indd files.",
         good: [
           "**Old .indd files can be rescued without renewing Adobe.** Its command-line tool opened all four InDesign layouts we tried, though all four lost some text.",
           "**Text flows between frames.** In the web edition, adding a line in one frame pushes its last line into the next, much as in InDesign.",
@@ -300,7 +300,7 @@ export const indesignAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "In DesignCraft’s 0.22.0 web edition, we opened IDML, made an edit and saved it back for InDesign. We chose 20 layouts, but four have no result. In Scribus 1.6.3, we only opened the layouts, because it can’t save IDML.",
+        "We edited IDML layouts in DesignCraft’s web edition (0.22.0) and sent them back to InDesign. We could judge 16 of 20 layouts. Scribus 1.6.3 can only open IDML, so for its 20 layouts we checked only how they looked on opening.",
     },
     body: "**Sending a DesignCraft layout back to InDesign is still a gamble.** Failures among the 11 IDML layouts included shifted colors (their saved files were missing their color profile, though we didn’t test whether that caused the shift), lost front pages, different line breaks, moved frames, lost italics or spacing, and one file that crashed InDesign on reopening. All nine judged layouts with linked pictures failed, though not always because of the pictures; none of the five that passed had linked pictures, and four of those five came from the same project.\n\n**Relinking pictures embeds them, and EPS art stayed missing.** Linked pictures start out missing until you choose their folder in the Links panel, after which they are saved inside the file. Without the original fonts, text can clip quietly at the end of a frame, and endnotes disappear without warning.",
     evidence: {

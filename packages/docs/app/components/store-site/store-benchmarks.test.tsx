@@ -813,6 +813,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Zed", "87.9"],
     // oracle-change: Warp and Ghostty have been timed too. Warp isn’t ranked.
     ["Ghostty", "100.0"],
+    // oracle-change: DBeaver has been timed against DataGrip.
+    ["DBeaver", "61.9"],
     // oracle-change: drawDB and ChartDB were timed on December 26.
     ["drawDB", "68.3"],
     // oracle-change: Word, WordCraft, LibreOffice Writer and ONLYOFFICE were timed on December 25.
@@ -834,9 +836,13 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     // oracle-change: Audacity and SoundCraft were timed on December 25.
     ["Audacity", "96.2"],
     ["SoundCraft", "44.4"],
+    // oracle-change: CADCraft was timed against AutoCAD on December 25.
+    ["CADCraft", "100.0"],
     // oracle-change: SolidCraft and FreeCAD were timed on December 25.
     ["SolidCraft", "97.5"],
     ["FreeCAD", "42.5"],
+    // oracle-change: darktable was timed beside Lightroom Classic and RawTherapee on December 25.
+    ["darktable", "67.9"],
     ["InvokeAI", "99.9"],
     ["MAZANOKE", "27.6"],
     // oracle-change: iTerm2 was timed against Warp on December 25, in its own comparison.
@@ -845,6 +851,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Codex CLI", "100.0"],
     ["LibreOffice Writer", "80.7"],
     ["LibreOffice Calc", "77.0"],
+    // oracle-change: DbGate was timed against DataGrip on December 24, in its own test.
+    ["DbGate", "100.0"],
     ["ChartDB", "55.7"],
     // oracle-change: muCommander was timed on December 25, in its own session.
     ["muCommander", "31.8"],

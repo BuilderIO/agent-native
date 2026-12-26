@@ -21,6 +21,7 @@ const fills: [share: number, files: string[]][] = [
       "brands/vs-code.png",
       "brands/word.png",
       "icons/audacity.png",
+      "icons/cursor.png",
       "icons/dbeaver.png",
       "icons/genoffice.png",
       "icons/helio.png",

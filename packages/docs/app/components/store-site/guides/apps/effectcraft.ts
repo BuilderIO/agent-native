@@ -15,14 +15,7 @@ export const effectcraft: AppGuide = {
   reason:
     "EffectCraft’s documentation describes layers, keyframes and a Graph Editor much like After Effects. Your plug-ins don’t come with you.",
   opensWithClip: true,
-  slides: [
-    {
-      src: "/store-preview/guides/after-effects/effectcraft-graph.webp?v=e81e04fa06",
-      width: 1440,
-      height: 900,
-      alt: "EffectCraft 0.26.0 showing the Signal Sweep animation with the Speed graph and velocity handles open below the timeline",
-    },
-  ],
+  slides: [],
   credits: [
     { text: "The After Effects graph shows the size of a bar, not its speed." },
   ],
@@ -99,6 +92,17 @@ export const effectcraft: AppGuide = {
         {
           text: [
             "Yes. EffectCraft’s Graph Editor sits below the picture, as it does in After Effects. **The line shows how fast something is moving at each moment.** A peak is where it’s going fastest, and the flat ends are where it starts and stops. If you don’t want to touch a graph at all, EffectCraft’s documentation lists Easy Ease, which softens the start and end for you.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "EffectCraft",
+              src: "/store-preview/guides/after-effects/effectcraft-graph.webp?v=e81e04fa06",
+              alt: "EffectCraft 0.26.0 showing the Signal Sweep animation with the Speed graph and velocity handles open below the timeline",
+              width: 1440,
+              height: 900,
+            },
           ],
         },
       ],

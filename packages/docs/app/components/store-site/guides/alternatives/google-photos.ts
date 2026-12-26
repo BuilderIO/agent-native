@@ -136,7 +136,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         intro:
           "Ente Photos comes closest to Google Photos’ hands-off feel, because **Ente can host your library for you and keep it encrypted.**",
         good: [
-          "**Backup runs on its own most days.** Ente’s guides say new photos in the albums you choose upload in the background, in original quality. On iPhone, background sync isn’t consistent yet.",
+          "**You can choose which albums to back up.** Ente says it uploads new photos in original quality in the background. On iPhones and some Android phones, those uploads can be inconsistent.",
           "**Search feels like Google’s.** Magic search finds objects, scenes and colors from a description you type, and similar faces are grouped so you can name people. Both start with a setting you turn on in the phone or desktop app.",
           "**Family can add to an album.** People with Ente accounts can contribute their own photos to a shared album as collaborators, and anyone else can view it from a link.",
         ],
@@ -225,7 +225,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           "Immich gives you Google Photos’ comforts on a drive you control, but **you become the person who keeps the server running.**",
         good: [
           "**Finding photos feels familiar.** Immich’s guides describe searching by face or subject and browsing a map. One user keeps Google Photos around just for editing.",
-          "**Storage costs only the drive.** Immich charges no subscription for space on your own drive, which adds up for big libraries and lots of video.",
+          "**You can add storage without a new subscription.** Immich charges no monthly fee for space on your own drives. Budget for the computer, electricity and a second copy of your library.",
           "**Friends can add their photos without joining.** Immich’s sharing guide says you can turn on guest uploads for an album link.",
         ],
         bad: [

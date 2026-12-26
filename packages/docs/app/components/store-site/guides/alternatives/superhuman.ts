@@ -23,7 +23,7 @@ export const superhumanAlternatives: AlternativesGuide = {
         "**It works with Microsoft 365 too.** You can use Superhuman with a work account on Microsoft 365 as well as with Gmail.",
       ],
       bad: [
-        "**It’s a lot to pay for email.** Starter is $30 a month, or $25 if you pay yearly, and there’s no free plan. Replies drafted before you ask, and answers to questions about your mail, cost more: $40, or $33 yearly.",
+        "**It’s a lot to pay for email.** Starter is $30 a month, or $25 if you pay yearly, and there’s no free plan. Business adds automatic drafts and answers about your mail for $40 per person per month, or $33 per month billed yearly.",
         "**You still need a mailbox.** Superhuman connects to Gmail or Microsoft 365. If you pay for your mailbox, that bill continues.",
       ],
       quotes: [

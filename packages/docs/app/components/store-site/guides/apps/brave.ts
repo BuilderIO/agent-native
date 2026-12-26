@@ -19,14 +19,7 @@ export const brave: AppGuide = {
     "A free, open-source browser that works like Chrome, with ad blocking",
   reason:
     "Brave blocks third-party ads from the start and takes Chrome extensions.",
-  slides: [
-    {
-      src: "/store-preview/guides/google-chrome/brave-tabs.webp",
-      alt: "Brave with five tabs down the left sidebar, showing an invented magazine called Larkhollow Journal with photos of a lake, a mountain peak and a coastal lighthouse",
-      width: 1440,
-      height: 900,
-    },
-  ],
+  slides: [],
   headline: "What can I keep from Chrome?",
   body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",
   result:
@@ -220,6 +213,17 @@ export const brave: AppGuide = {
         {
           text: [
             "**You can try a sidebar without giving up the top row for good.** Brave lets you switch back. Chrome offers both layouts too, so vertical tabs alone are a poor reason to move.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Brave",
+              src: "/store-preview/guides/google-chrome/brave-tabs.webp",
+              alt: "Brave with five tabs down the left sidebar, showing an invented magazine called Larkhollow Journal with photos of a lake, a mountain peak and a coastal lighthouse",
+              width: 1440,
+              height: 900,
+            },
           ],
         },
         {

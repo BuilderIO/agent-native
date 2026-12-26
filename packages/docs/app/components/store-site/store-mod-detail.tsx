@@ -6,6 +6,7 @@ import { copyText } from "../website-redesign/ds/clipboard";
 import { pictureCredit } from "./guides/picture-credits";
 import { fullModCredits } from "./guides/works";
 import { apps, withdrawnMods } from "./store-content";
+import { modBenefits } from "./store-mod-benefits";
 import { modDetail, type ModComparisonDetail } from "./store-mod-details";
 import {
   exerciseSample,
@@ -85,6 +86,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const path = useStorePath();
   const copy = useModCopy();
   const { locale } = useLocale();
+  const benefits = modBenefits(mod.id, locale);
   const example = modExample(mod.id, locale);
   const sample = stepsSample(mod.id);
   const detail = modDetail(mod);
@@ -102,11 +104,14 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const video = modVideo(mod);
 
   const intro =
-    detail &&
-    "id" in detail &&
-    (detail.intro
-      ? t(`store.modGuides.${detail.id}.intro`, { defaultValue: detail.intro })
-      : example?.intro);
+    benefits?.intro ??
+    (detail &&
+      "id" in detail &&
+      (detail.intro
+        ? t(`store.modGuides.${detail.id}.intro`, {
+            defaultValue: detail.intro,
+          })
+        : example?.intro));
   const secondary = detail && "id" in detail ? detail.secondary : undefined;
   const singleFrame = detail && "id" in detail && !detail.before && !secondary;
   const frames =
@@ -262,16 +267,22 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             </ModGallery>
           )}
           <section className="mt-2 flex min-w-0 max-w-3xl flex-col items-start gap-3">
-            <h2 className="m-0 text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
-              {t(`store.modGuides.${detail.id}.task`, {
-                defaultValue: detail.task,
-              })}
-            </h2>
-            <p className="m-0 text-base leading-relaxed">
-              {t(`store.modGuides.${detail.id}.workflow`, {
-                defaultValue: detail.workflow,
-              })}
-            </p>
+            {benefits ? (
+              <Benefits value={benefits} />
+            ) : (
+              <>
+                <h2 className="m-0 text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
+                  {t(`store.modGuides.${detail.id}.task`, {
+                    defaultValue: detail.task,
+                  })}
+                </h2>
+                <p className="m-0 text-base leading-relaxed">
+                  {t(`store.modGuides.${detail.id}.workflow`, {
+                    defaultValue: detail.workflow,
+                  })}
+                </p>
+              </>
+            )}
             {sample && <CodeSample>{sample}</CodeSample>}
             {sample && example && (
               <CopySample key={mod.id} sample={sample} code />
@@ -312,12 +323,15 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
         </>
       ) : (
         <>
-          <h2 className="m-0 max-w-prose text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
-            {copy.summary(mod.id)}
-          </h2>
+          {!benefits && (
+            <h2 className="m-0 max-w-prose text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
+              {copy.summary(mod.id)}
+            </h2>
+          )}
           <ModComparison
             key={mod.id}
             detail={detail}
+            benefits={benefits}
             name={name}
             app={app}
             pictures={!video?.alone}
@@ -326,6 +340,25 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       )}
       {example && <WorkedExample key={mod.id} value={example} />}
     </article>
+  );
+}
+
+function Benefits({
+  value,
+}: {
+  value: NonNullable<ReturnType<typeof modBenefits>>;
+}) {
+  return (
+    <div className="grid gap-4">
+      <ul className="m-0 grid list-disc gap-2 ps-5 text-base leading-relaxed">
+        {value.points.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
+      <p className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]">
+        {value.howTo}
+      </p>
+    </div>
   );
 }
 
@@ -524,11 +557,13 @@ function ModGallery({
 
 function ModComparison({
   detail,
+  benefits,
   name,
   app,
   pictures,
 }: {
   detail: ModComparisonDetail;
+  benefits: ReturnType<typeof modBenefits>;
   name: string;
   app: HostApp;
   /** Off when the mod's clip plays in their place. */
@@ -568,9 +603,13 @@ function ModComparison({
         </ModGallery>
       )}
       <div className="max-w-3xl text-base leading-relaxed">
-        {t(`store.modDetail.${detail.key}`, {
-          defaultValue: detail.workflow,
-        })}
+        {benefits ? (
+          <Benefits value={benefits} />
+        ) : (
+          t(`store.modDetail.${detail.key}`, {
+            defaultValue: detail.workflow,
+          })
+        )}
         {detail.discussion && (
           <a
             href={detail.discussion.url}

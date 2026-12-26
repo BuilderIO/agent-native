@@ -7,7 +7,7 @@ export const lightroomAlternatives: AlternativesGuide = {
   slug: "lightroom",
   lead: "A Lightroom library holds years of ratings, albums and edits along with the photos. **How much of that work can you take with you if you switch to darktable or LightCraft for free?**",
   overview:
-    "On one computer, darktable has had years of steady work and gives you more control, while LightCraft looks and works more like Lightroom. Neither follows you to a phone or shares albums online the way Lightroom does. Try one on a shoot you’ve already finished, and compare skin tones and bright skies with your finished photos before you move the rest.",
+    "On one computer, darktable has had years of steady work and gives you more control, while LightCraft looks and works more like Lightroom. Neither follows you to a phone or shares albums online the way Lightroom does. RawTherapee sits apart: a free RAW developer that opens folders without a library. Try one on a shoot you’ve already finished, and compare skin tones and bright skies with your finished photos before you move the rest.",
   original: {
     intro:
       "Adobe Lightroom is where many photographers sort, edit and store their pictures, from a quick phone fix to a whole wedding.",
@@ -296,6 +296,69 @@ export const lightroomAlternatives: AlternativesGuide = {
         ],
       },
     },
+    rawtherapee: {
+      intro:
+        "RawTherapee is a free, open-source RAW developer for Mac, Windows and Linux. **It works folder by folder on single photos, where darktable keeps a library.** We haven’t tried RawTherapee with a Lightroom library yet.",
+      slides: [],
+      review: {
+        intro:
+          "RawTherapee is for developing photos from files on your own computer, one at a time. Its makers say it is not an all-in-one program, so organizing, printing and uploading happen in other software. We haven’t tried RawTherapee with a Lightroom library yet.",
+        good: [
+          "**Your folders stay folders.** In our test RawTherapee only opened the folder, where darktable adds photos to its library database. There is no library to rebuild before you can develop a photo, and it is free software under the GNU General Public License version 3.",
+          "**Developing RAW is its whole job.** You get fine control over how a RAW file becomes a photo, with added support for some camera models that would otherwise not open.",
+          "**Everyday adjustments paste across a shoot, and full-size JPEG export works.** In our test, pasting an exposure change onto 20 RAW photos worked, and 20 photos exported as full-size JPEGs.",
+        ],
+        bad: [
+          "**RawTherapee doesn’t manage a catalog like Lightroom’s.** You can give photos star ratings, but darktable also keeps a library database with collections on your computer.",
+          "**Printing and uploading are not part of it.** You export a finished photo and print or share it from another app.",
+          "**Plan to learn its ways.** Its makers aim it at people who are eager to learn and ready to read the documentation, so expect to spend time learning them before a shoot depends on it.",
+        ],
+        quotes: [
+          {
+            kind: "bad",
+            text: "I used RawTherapee a ton, but changed to Lightroom because the denoising is so much better.",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=44514206",
+          },
+        ],
+        questions: [
+          {
+            q: "How is RawTherapee different from darktable?",
+            a: "**darktable keeps a library; RawTherapee opens a folder.** darktable stores ratings, tags and edits in its library database and small XMP files beside your photos. RawTherapee focuses on developing single RAW files, and its makers say digital asset management, printing and uploading belong in other software.",
+            sources: [
+              [
+                "RawTherapee’s GitHub page",
+                "https://raw.githubusercontent.com/rawtherapee/RawTherapee/dev/README.md",
+              ],
+              [
+                "Our RAW photo test",
+                "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/lightroom-classic-darktable-rawtherapee/README.md",
+              ],
+            ],
+          },
+          {
+            q: "Will my Lightroom catalog and edits open in RawTherapee?",
+            a: "**Not that we know of.** RawTherapee’s GitHub page describes developing RAW files and says organizing belongs in other software, and it does not mention reading a Lightroom catalog or Lightroom XMP edits. Keep your Lightroom library until an exported photo matches your finished version.",
+            sources: [
+              [
+                "RawTherapee’s GitHub page",
+                "https://raw.githubusercontent.com/rawtherapee/RawTherapee/dev/README.md",
+              ],
+            ],
+          },
+          {
+            q: "Does RawTherapee work with my camera?",
+            a: "**Check yours before you move a shoot.** Its makers say it develops RAW files from a broad range of cameras, with added support for some models that would otherwise not open. Try a few RAW files from your camera first.",
+            sources: [
+              [
+                "RawTherapee’s GitHub page",
+                "https://raw.githubusercontent.com/rawtherapee/RawTherapee/dev/README.md",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
   outside: [
     {
@@ -304,6 +367,14 @@ export const lightroomAlternatives: AlternativesGuide = {
       icon: "darktable.png",
       href: "https://www.darktable.org/",
       action: "Visit darktable",
+    },
+    {
+      id: "rawtherapee",
+      name: "RawTherapee",
+      icon: "rawtherapee.png",
+      href: "https://www.rawtherapee.com/",
+      action: "Visit RawTherapee",
+      ungraded: true,
     },
   ],
   compatibility: {
@@ -327,6 +398,14 @@ export const lightroomAlternatives: AlternativesGuide = {
             { status: "partial", text: "Desktop imports Classic catalogs" },
             { status: "partial", text: "Large files crash the web edition" },
             "Smart Collections become ordinary albums. In the 0.23.0 web edition, batches with a 42-megapixel photo crashed in 6 of 8 tries, and all four single photos from 45 to 60 megapixels crashed. The Mac app opened our Canon RAW photos.",
+          ],
+        },
+        {
+          app: "RawTherapee",
+          cells: [
+            { status: "unknown", text: "Catalog transfer unknown" },
+            { status: "verified", text: "20 of 20 opened" },
+            "RawTherapee opened all 20 RAW files from a folder. We haven’t checked whether it can import a Lightroom catalog or preserve Lightroom edits.",
           ],
         },
       ],

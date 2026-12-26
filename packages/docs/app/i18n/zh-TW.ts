@@ -4194,6 +4194,10 @@ const messages = {
       "我們對 {{app}} {{timed}} 進行了測速，尚未對本頁多數檢查所使用的 {{checked}} 版本測速。",
     timedMacDocs:
       "我們在 Mac 上對 {{app}} {{timed}} 進行了測速。本頁其餘檢查大多來自其 {{checked}} 版本文件。",
+    lightroomClassicTimed:
+      "我們測速的是 Lightroom Classic，也就是同一個 Adobe 方案所包含的桌面應用程式。較新的 Lightroom 應用程式會開啟已登入帳號自己的圖庫，因此沒有測速。Lightroom Classic 的速度評分計入 Lightroom 的總分。",
+    lightroomClassicGrade:
+      "darktable 的評分是 C，Lightroom Classic 和 RawTherapee 的評分都是 D。調亮照片時 darktable 最快，匯出照片時 Lightroom Classic 最快。顯示新資料夾時，Lightroom Classic 花的時間比另外兩款長得多；調亮和匯出照片時，RawTherapee 花的時間長得多。",
     designAppsTimed:
       "FigCraft 和 OpenPencil 的速度評分只比較這兩款應用程式，測試用的是一個有 9,704 個圖層的大型設計檔案。如果檔案較小，兩者的差距可能會小得多。FigCraft 在瀏覽器中執行，使用的是一台租用的 Mac 上的副本，因此它的時間不包括載入網頁應用程式的時間。Figma 和 Agent-Native Design 沒有參加這項測試。",
     databaseAppsTimed:
@@ -4216,14 +4220,6 @@ const messages = {
     reference: "基準應用程式",
     referenceNote:
       "基準應用程式（—）：檔案格式由這款應用程式定義。它在「相容性」一項的 100 分會計入「整體」，但這不是測試結果，也不計入已測試的百分比。",
-    recheckLightroom:
-      "目前，「效能」不計入 Lightroom Classic、RawTherapee 和 darktable 的「整體」評分，因為我們正在重新核對這項測試。這就是 Lightroom 的分數上升、而 darktable 的分數下降的唯一原因。",
-    recheckLightroomOnly:
-      "目前，「效能」不計入 Lightroom Classic、RawTherapee 和 darktable 的「整體」評分，因為我們正在重新核對這項測試。這就是 Lightroom 的分數上升的唯一原因。",
-    recheckAutoCAD:
-      "目前，「效能」不計入 AutoCAD和CADCraft 的「整體」評分，因為我們正在重新核對這項測試。這就是 AutoCAD 的等級上升、而 CADCraft 的等級下降的唯一原因。",
-    recheckDatabases:
-      "目前，「效能」不計入 TablePlus、DataGrip、DBeaver 和 DbGate 的「整體」評分，因為我們正在重新核對這項測試。這是它們的整體分數改變的唯一原因。",
     borderline: "臨界",
     borderlineNote:
       "{{column}}（{{app}}）：這項評分處於臨界。略去一輪後，分數介於 {{low}} 至 {{high}} 之間。",

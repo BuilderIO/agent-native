@@ -51,10 +51,15 @@ export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
 /**
  * No caption stays visible beside its picture. A license lives in `credit`.
  * Write a caption only when the picture would mislead without it, in a few
- * words such as "Example data." This set stays empty unless a caption ever has
- * to show beside its picture again.
+ * words such as "Example data." Only the pictures named here show theirs.
  */
-export const visibleCaptions = new Set<string>();
+export const visibleCaptions = new Set([
+  "dashboard-umami",
+  "funnel-umami",
+  "sources-umami",
+  "funnel-posthog",
+  "dashboard-posthog",
+]);
 
 export function captionBasename(src: string) {
   return src

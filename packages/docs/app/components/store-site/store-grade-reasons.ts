@@ -15,8 +15,6 @@ export type GradeReason = {
     | "No public record"
     | "No longer available";
   sentence?: string;
-  /** What a withdrawn grade did to Overall. Stays in the open under the table. */
-  overallNote?: { english: string; key: string };
 };
 export type GradeReasons = Partial<
   Record<

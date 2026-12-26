@@ -1,3 +1,4 @@
+import { stackeditNotes } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -105,6 +106,19 @@ export const stackedit: AppGuide = {
   original: "typora",
   studies: {},
   stories: [
+    {
+      kind: "story",
+      id: "preview-while-you-write",
+      heading: "Can you see the finished page while you write?",
+      blocks: [
+        {
+          text: [
+            "**Yes, and the two sides scroll together.** You type Markdown on the left while the finished page updates on the right, so you can add a line to a checklist and tick it off as you go. **Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it.",
+          ],
+        },
+      ],
+      clip: stackeditNotes,
+    },
     {
       kind: "story",
       id: "preview-in-stackedit",

@@ -87,7 +87,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     deckcraft: {
       keepsWindow: true,
       intro:
-        "DeckCraft is a free slide editor that opens PowerPoint files, looks like PowerPoint and saves back to the same format.",
+        "DeckCraft opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them.",
       slides: [
         {
           src: "/store-preview/apps/deckcraft-clip.webp",

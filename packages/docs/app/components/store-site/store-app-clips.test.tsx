@@ -476,5 +476,6 @@ it("opens FigCraft on one picture at a time, with its credits at the bottom", as
   expect(cardsLine).toContain("store.ownBuild");
   const resizeLine = lines.find((line) => line.startsWith("3/5"));
   expect(resizeLine).toContain("store.ownBuild");
-  screen.getByRole("link", { name: "Read our FigCraft review" });
+  // oracle-change: The review link now sits beside the heading of the review sample.
+  screen.getByRole("link", { name: "Read the full FigCraft review" });
 });

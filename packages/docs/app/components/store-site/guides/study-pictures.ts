@@ -80,7 +80,10 @@ export function studyPictures(slug: string, apps: readonly Product[]) {
 /** A study often credits the work that the picture already credits itself. */
 const repeats = (credits: Inline[], credit: GuideSlide["credit"] = []) => {
   const own = creditParts([credit].flat()).map((part) => JSON.stringify(part));
-  return credits.every((part) => own.includes(JSON.stringify(part)));
+  return (
+    credits.length > 0 &&
+    credits.every((part) => own.includes(JSON.stringify(part)))
+  );
 };
 
 /** An app’s own pictures first, then the ones from the studies it doesn’t have yet. */

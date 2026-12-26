@@ -98,7 +98,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Thunderbird’s calendar has day, week and month views and a tasks list beside it. This review covers that built-in calendar. Its makers’ separate Appointment service comes up only in the questions.",
+          "Thunderbird’s calendar has day, week and month views and a tasks list beside it. This review covers that built-in calendar. Thunderbird’s desktop calendar and its makers’ separate Appointment booking service have different features.",
         good: [
           "**Keep your Google events.** Thunderbird can show and change your Google events, so the events stay in Google Calendar.",
           "**No new account or server.** The desktop app is free and works on Windows, Mac and Linux with the accounts you already have.",

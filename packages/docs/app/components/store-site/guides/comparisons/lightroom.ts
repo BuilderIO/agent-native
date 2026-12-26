@@ -1,8 +1,10 @@
+import { lightroomTrial } from "../lightroom-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroom: GuideData = {
   slug: "lightroom",
+  trial: lightroomTrial,
   grid: {
     apps: ["Adobe Lightroom", "LightCraft", "darktable"],
     rows: [
@@ -343,7 +345,7 @@ export const lightroom: GuideData = {
     ],
   },
   gridIntro:
-    "All three cover the everyday jobs on one computer: ratings, albums, comparing shots, hand-drawn masks and copying edits across a shoot. **Lightroom pulls ahead when you edit on a phone, share albums online or want it to pick out a person's hair or skin.** LightCraft and darktable work without an account and both run on Linux. darktable has been around longer and takes more time to learn. LightCraft’s Features grade covers its desktop app. We checked only some features in the web edition. Get is paused because large RAW exports crashed that edition.",
+    "All three cover the everyday jobs on one computer: ratings, albums, comparing shots, hand-drawn masks and copying edits across a shoot. **Lightroom pulls ahead when you edit on a phone, share albums online or want it to pick out a person’s hair or skin.** LightCraft and darktable work without an account and both run on Linux. darktable has been around longer and takes more time to learn. LightCraft’s Features grade covers its desktop app. We checked only some features in the web edition. Get is paused because large RAW exports crashed that edition. RawTherapee isn’t in this table because we haven’t compared it feature by feature yet.",
   feedback: [
     {
       name: "Adobe Lightroom",

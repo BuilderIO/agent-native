@@ -57,7 +57,7 @@ export const designcraft: AppGuide = {
   headline: "How does DesignCraft feel next to InDesign?",
   body: "**How you hand off the layout matters.** If a colleague needs to edit it in InDesign, send an IDML copy and a PDF so they can check the layout.",
   result:
-    "DesignCraft’s command-line tool opened all four InDesign files we tried, from a one-page flyer to a 28-page booklet.",
+    "You can reopen an old .indd file without renewing InDesign. DesignCraft’s command-line tool opened all four we tried, from a one-page flyer to a 28-page booklet.",
   snag: "All four layouts lost some text. Even with the booklet’s original fonts and pictures, text was cut off in three frames.",
   comparison: "Features",
   tradeoff:
@@ -87,7 +87,7 @@ export const designcraft: AppGuide = {
         },
       ],
     },
-    body: "Where colors shifted, the color values in the files did not change, but the returned files are missing their color profile. We didn’t test whether that causes the shift. We tested the 0.22.0 web edition Get installs, not the desktop app. Four more of the 20 layouts aren’t in the count: three couldn’t be judged, and we left one out before the test.\n\n**If your colleague needs an .indd file, keep the job in InDesign.** DesignCraft can export IDML, the format InDesign uses to exchange layouts.",
+    body: "**Check the colors against a PDF of the original.** Three layouts changed color even though the color values stayed the same. The files came back without their color profiles. We don’t know whether that caused the shift.\n\nWe used the web edition (0.22.0) that Get installs. Of 20 layouts, we could judge 16. Three lacked a fair comparison and we left one out before testing.\n\n**If your colleague needs an .indd file, keep the job in InDesign.** DesignCraft can export IDML, the format InDesign uses to exchange layouts.",
     evidence: {
       label: "What DesignCraft can open and save",
       href: "https://github.com/storytold/designcraft/blob/main/docs/file-format-parity.md",

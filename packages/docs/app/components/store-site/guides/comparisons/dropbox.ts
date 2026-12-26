@@ -4,7 +4,7 @@ import type { GuideData } from "./types";
 export const dropbox: GuideData = {
   slug: "dropbox",
   gridIntro:
-    "Dropbox, Syncthing and Nextcloud all keep files matched across computers and work offline. **Nextcloud is the closest match to Dropbox for links and an online copy**, but you must run a server or pay a hosting company to hold it. Syncthing pulls ahead on privacy and space, with no server to run.",
+    "Dropbox, Syncthing and Nextcloud all keep files matched across computers and work offline. **Nextcloud is the closest match to Dropbox for links and an online copy**, but you must run a server or pay a hosting company to hold it. Syncthing pulls ahead on privacy and space, with no server to run. Google Drive isn’t in this table because we haven’t compared it feature by feature yet.",
   grid: {
     apps: ["Dropbox", "Syncthing", "Nextcloud"],
     rows: [

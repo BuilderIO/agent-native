@@ -11924,6 +11924,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
       paths: [
         options?.path ?? "/_agent-native/agent-chat",
         "/_agent-native/actions",
+        "/_agent-native/webmcp",
         "/_agent-native/agent-model-defaults",
         "/_agent-native/mcp",
         "/mcp",

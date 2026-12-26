@@ -52,6 +52,8 @@ import { listingGuides } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
 import { Rail } from "./store-rail";
 import { reviewLinkLabel } from "./store-review-data";
+import { InsideReview } from "./store-review-sample";
+import { reviewFeatureCount, reviewSamples } from "./store-review-samples";
 import { matchesSearch, useModSearch } from "./store-search";
 import { StoreSearchBox } from "./store-search-box";
 import { StoreSectionNav } from "./store-section-nav";
@@ -442,6 +444,7 @@ export function AppDetail({ app }: { app: App }) {
     app.id,
     locale,
   );
+  const sample = review && reviewSamples[app.id];
   // A guide can also cover tools suited to only one part of the workflow.
   const peers = comparisonGuide?.apps.filter(
     (peer) =>
@@ -461,7 +464,12 @@ export function AppDetail({ app }: { app: App }) {
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
-        <GridInner className={storePanel}>
+        <GridInner
+          className={
+            storePanel +
+            (sample ? " [&>section]:mt-6 md:[&>section]:mt-10" : "")
+          }
+        >
           <div id="overview" className="flex scroll-mt-36 flex-col gap-6">
             <Link
               data-an-prefetch="viewport"
@@ -578,7 +586,7 @@ export function AppDetail({ app }: { app: App }) {
                   </ul>
                 )}
               </div>
-              {readingPath && (
+              {readingPath && !sample && (
                 <Link
                   to={storePath(readingPath)}
                   className={buttonClassName({
@@ -598,6 +606,13 @@ export function AppDetail({ app }: { app: App }) {
                 </Link>
               )}
             </Shelf>
+          )}
+          {readingPath && sample && (
+            <InsideReview
+              sample={sample}
+              count={reviewFeatureCount(sample, review.original)}
+              to={storePath(readingPath)}
+            />
           )}
           <StoreMods appId={app.id} />
           {relatedGuides.length > 0 && (

@@ -585,6 +585,16 @@ note(
 );
 note(
   "store.modDetail.spedUp",
+  "/store-preview/mods/squoosh-batch-compression.mp4",
+  "/store-preview/mods/squoosh-batch-compression-result.webp",
+  "/store-preview/apps/texturecraft-clip.mp4",
+  "/store-preview/apps/texturecraft-clip.webp",
+  "/store-preview/apps/mailcraft-clip.mp4",
+  "/store-preview/apps/mailcraft-clip.webp",
+  "/store-preview/mods/texturecraft-budget-maps.mp4",
+  "/store-preview/mods/texturecraft-budget-maps-result.webp",
+  "/store-preview/mods/texturecraft-check-seams.mp4",
+  "/store-preview/mods/texturecraft-check-seams-result.webp",
   "/store-preview/mods/photocraft-separate-texture.mp4",
   "/store-preview/mods/photocraft-check-fringes.mp4",
   "/store-preview/apps/pdfcraft-clip.mp4",

@@ -152,13 +152,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "If a shape stays behind, its arrow may only touch the edge of the box. Undo the layout, drag the end of the arrow until it snaps to the shape, then choose Tidy diagram again.",
   },
-  "figcraft-classic-tools": {
-    intro:
-      "Classic UI moves the floating tools into a fixed bar above the canvas.",
-    heading: "Keep tools in reach when the canvas is crowded", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Select a layer near the bottom of a phone layout, then switch to Classic UI. The fixed toolbar leaves the bottom edge clear while you adjust the layer. On a narrow display, close a sidebar or widen the window if the compact toolbar remains.",
-  },
   "figcraft-compare-gaps": {
     intro:
       "Compare gaps shows the space between neighboring layers and marks exceptions in red when most gaps match.",
@@ -345,13 +338,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Compare workspaces without changing the photo", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Use Darkroom when you need to see more of a wide landscape. Move the floating panels away from the horizon as you edit, then switch back to Essentials to dock them again. Your adjustments stay in place.",
-  },
-  "photocraft-history-wipe": {
-    intro:
-      "Pin an earlier state from the History panel and drag a divider across the canvas to compare it with the picture as it is now.",
-    heading: "Find the edit that went too far", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Say you brightened a photo, sharpened it and then raised the contrast, and now the sky looks harsh. Pin the original, then choose the sharpening step from the same list. The divider stays where it is while the left side changes. If the sky still looks fine there, the contrast is to blame. Press Escape and undo that one step.",
   },
   "photocraft-separate-texture": {
     intro:

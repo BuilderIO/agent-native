@@ -42,13 +42,6 @@ export const filmcraft: AppGuide = {
       width: 3200,
       height: 2000,
     },
-    {
-      src: "/store-preview/guides/premiere-pro/audio-filmcraft.webp",
-      alt: "FilmCraft with its audio mixer open",
-      credit: [works.fjords, works.macleod],
-      width: 3200,
-      height: 2000,
-    },
   ],
   verdict: {
     intro:
@@ -164,6 +157,25 @@ export const filmcraft: AppGuide = {
         },
       ],
       credit: [...creditParts([works.earth])],
+    },
+    {
+      kind: "images",
+      id: "audio",
+      heading: "Can FilmCraft mix sound while the video plays?",
+      body: "**Ride the music under a voice as it plays.** FilmCraft’s guide describes recording fader moves during playback, then editing them on the timeline. **Premiere Pro puts its mixer beside the timeline too.** FilmCraft 0.21.1 can’t load VST3, Audio Units or OpenFX plug-ins, so a mix that depends on them needs rebuilding.",
+      images: [
+        {
+          label: "FilmCraft for Mac",
+          src: `${shared}/audio-filmcraft.webp`,
+          alt: "FilmCraft with its audio mixer open",
+        },
+        {
+          label: "Premiere Pro",
+          src: `${shared}/audio-premiere-pro.webp`,
+          alt: "Premiere Pro with its audio mixer open",
+        },
+      ],
+      credit: [...creditParts([works.fjords, works.macleod])],
     },
   ],
   studies: {},
