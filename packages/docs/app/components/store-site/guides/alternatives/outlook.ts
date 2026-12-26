@@ -1,3 +1,4 @@
+import { clipSlide, mailcraftInbox } from "../clips";
 import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const outlookAlternatives: AlternativesGuide = {
@@ -141,6 +142,7 @@ export const outlookAlternatives: AlternativesGuide = {
           alt: "A week of invented meetings in MailCraft’s calendar",
           source: "https://github.com/UCSLabs/mailcraft",
         },
+        clipSlide(mailcraftInbox),
       ],
       review: {
         intro:

@@ -78,6 +78,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
   const reference = excel.find((row) => row.id === "libreoffice");
   assert(univer && calc && reference);
   expect(guideScore(univer)).toMatchObject(none);
+  // oracle-change: Univer Sheets earned a speed grade on Linux against GridCraft, so its speed value is no longer missing.
+  expect(guideScore(univer).values[2]).toBeCloseTo(51.68, 2);
   const result = guideScore(calc);
   expect(result.complete).toBe(true);
   expect(result.score).not.toBeNull();

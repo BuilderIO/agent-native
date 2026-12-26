@@ -1,4 +1,4 @@
-import { clipSlide, rustyfilesRename } from "../clips";
+import { clipSlide, rustyfilesRename, rustyfilesZip } from "../clips";
 import { finderNotes, finderPerformance } from "../finder-performance";
 import type { AppGuide } from "../types";
 
@@ -34,6 +34,7 @@ export const rustyfiles: AppGuide = {
       src: "/store-preview/guides/finder/rustyfiles-zip.webp",
       alt: "RustyFiles, inside a ZIP without unpacking it",
     },
+    clipSlide(rustyfilesZip),
     {
       src: "/store-preview/guides/finder/rustyfiles-rename.webp",
       alt: "RustyFiles, every new name before anything changes",

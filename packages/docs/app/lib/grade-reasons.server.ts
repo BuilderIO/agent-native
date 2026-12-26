@@ -871,11 +871,6 @@ export const gradeReasons: Partial<
       },
     },
     "Univer Sheets": {
-      Performance: {
-        sentence:
-          "We couldn’t find a fair way to time these apps against each other. Google Sheets works with Google’s servers, so our times would partly measure the internet connection.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
@@ -1019,11 +1014,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed draw.io on the same diagrams as Lucidchart.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified enough firsthand reports to grade draw.io.",
-        status: "Too few reports",
       },
     },
     drawDB: {

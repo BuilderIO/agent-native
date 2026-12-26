@@ -390,6 +390,11 @@ export const lucidchart: GuideData = {
         "**Edit the text and the diagram updates.** Save the text as well as the picture.",
     },
     {
+      name: "draw.io",
+      love: "**Quick first drafts.** People liked making diagrams quickly and adjusting complex layouts by hand.",
+      miss: "**Editing diagrams.** One person struggled to untangle crossing lines. Another got a flat image on import and didn’t know why.",
+    },
+    {
       name: "drawDB",
       love: "**Importing tables.** One user’s SQLite tables came through intact.",
       miss: "**Smoother imports.** The same import left out the views.",
