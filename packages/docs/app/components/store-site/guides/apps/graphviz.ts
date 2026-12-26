@@ -4,7 +4,6 @@ import {
   graphvizFormat,
   graphvizNetwork,
   graphvizLayout,
-  graphvizCircle,
 } from "../clips";
 import type { AppGuide } from "../types";
 
@@ -55,7 +54,6 @@ export const graphviz: AppGuide = {
       alt: "A late flight plan in Graphviz Online, with groups for operations, crew and passengers",
     },
     clipSlide(graphvizFormat),
-    clipSlide(graphvizCircle),
   ],
   headline: "How does Graphviz Online feel after OmniGraffle?",
   body: "**Graphviz suits diagrams where the connections matter more than the exact position of each box.** Describe what connects in DOT and the editor lays it out. OmniGraffle gives you more direct control over placement.",

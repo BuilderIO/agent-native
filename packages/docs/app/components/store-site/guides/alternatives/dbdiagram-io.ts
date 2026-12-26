@@ -1,4 +1,4 @@
-import { clipSlide, drawdbEdit, drawdbSchema, drawdbTyping } from "../clips";
+import { clipSlide, drawdbEdit, drawdbSchema } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -138,7 +138,6 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           width: 2880,
           height: 1800,
         },
-        clipSlide(drawdbTyping),
       ],
       review: {
         intro:

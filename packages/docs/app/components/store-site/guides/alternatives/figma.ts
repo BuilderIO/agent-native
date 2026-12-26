@@ -4,7 +4,6 @@ import {
   openpencilBadge,
   openpencilCard,
   figcraftAutoLayout,
-  figcraftMountainWeather,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
@@ -125,7 +124,6 @@ export const figmaAlternatives: AlternativesGuide = {
           height: 1800,
           alt: "A coffee app screen in FigCraft’s developer view, with the selected button’s size, position, corner radius, color and CSS in the right panel",
         },
-        clipSlide(figcraftMountainWeather),
       ],
       review: {
         intro:

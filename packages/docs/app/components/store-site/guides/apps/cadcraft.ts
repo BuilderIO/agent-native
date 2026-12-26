@@ -1,5 +1,5 @@
 import { autocadPerformance } from "../autocad-performance";
-import { cadcraftMenu, cadcraftPlan, clipSlide } from "../clips";
+import { cadcraftMenu } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -35,7 +35,7 @@ export const cadcraft: AppGuide = {
     height: 900,
     alt: "Our sample plate in CADCraft with the left circle selected and Properties showing a radius of 49 and a diameter of 98",
   },
-  slides: [clipSlide(cadcraftPlan)],
+  slides: [],
   headline: "Which DXF version should I ask for?",
   body: "**Agree on a DXF version with the shop before you draw.** CADCraft lists DXF 2000 through 2018 as save options. If the shop needs R12, you’ll need another way to supply it.",
   result:

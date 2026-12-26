@@ -1,4 +1,4 @@
-import { clipSlide, lightcraftEdit, lightcraftExposure, lightcraftMask, lightcraftNightfall } from "../clips";
+import { clipSlide, lightcraftExposure, lightcraftNightfall } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
@@ -221,8 +221,6 @@ export const lightroomAlternatives: AlternativesGuide = {
         },
         clipSlide(lightcraftNightfall),
         clipSlide(lightcraftExposure),
-        clipSlide(lightcraftMask),
-        clipSlide(lightcraftEdit),
       ],
       review: {
         intro:

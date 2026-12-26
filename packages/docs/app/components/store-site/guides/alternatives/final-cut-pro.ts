@@ -1,4 +1,4 @@
-import { clipSlide, filmcraftDesktop, filmcraftVerticalFcp } from "../clips";
+import { clipSlide, filmcraftDesktop } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
@@ -234,7 +234,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
           alt: "FilmCraft with a vertical film of Earth from orbit",
           credit: works.earth,
         },
-        clipSlide(filmcraftVerticalFcp),
       ],
       review: {
         intro:

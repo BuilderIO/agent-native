@@ -3,7 +3,6 @@ import {
   clipSlide,
   soundcraftMixer,
   soundcraftZoom,
-  soundcraftLong,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
@@ -178,7 +177,6 @@ export const auditionAlternatives: AlternativesGuide = {
           alt: "The mixer in SoundCraft with a fader and an effects chain for each track",
           credit: works.macleod,
         },
-        clipSlide(soundcraftLong),
       ],
       review: {
         intro:
