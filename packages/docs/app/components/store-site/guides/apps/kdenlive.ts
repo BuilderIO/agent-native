@@ -216,38 +216,6 @@ export const kdenlive: AppGuide = {
   stories: [
     {
       kind: "story",
-      id: "can-you-trust-kdenlive-with-an-important-project",
-      heading: "Can you trust Kdenlive with an important project?",
-      blocks: [
-        {
-          text: [
-            "**Keep a backup you can open.** One editor has made documentaries in Kdenlive for seven years.",
-          ],
-        },
-        {
-          text: [
-            "Another reported losing work less often than in Premiere Pro. A third reported crashes in earlier versions.",
-          ],
-        },
-        {
-          text: [
-            "The manual says Kdenlive makes a backup each time you save, and keeps older ones from the last hour, day and week. To go back to one, choose Open Backup File in the File menu.",
-          ],
-        },
-        {
-          text: [
-            "**Don’t rely on autosave alone.** We haven’t tested crash recovery.",
-          ],
-        },
-        {
-          text: [
-            "Save often, and copy the project to another drive when you stop for the day.",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "story",
       id: "can-kdenlive-add-captions-for-you",
       heading: "Can Kdenlive add captions for you?",
       blocks: [
@@ -284,6 +252,38 @@ export const kdenlive: AppGuide = {
         },
       ],
       credit: [...creditParts([works.tearsOfSteel])],
+    },
+    {
+      kind: "story",
+      id: "can-you-trust-kdenlive-with-an-important-project",
+      heading: "Can you trust Kdenlive with an important project?",
+      blocks: [
+        {
+          text: [
+            "**Keep a backup you can open.** One editor has made documentaries in Kdenlive for seven years.",
+          ],
+        },
+        {
+          text: [
+            "Another reported losing work less often than in Premiere Pro. A third reported crashes in earlier versions.",
+          ],
+        },
+        {
+          text: [
+            "The manual says Kdenlive makes a backup each time you save, and keeps older ones from the last hour, day and week. To go back to one, choose Open Backup File in the File menu.",
+          ],
+        },
+        {
+          text: [
+            "**Don’t rely on autosave alone.** We haven’t tested crash recovery.",
+          ],
+        },
+        {
+          text: [
+            "Save often, and copy the project to another drive when you stop for the day.",
+          ],
+        },
+      ],
     },
     {
       kind: "story",
