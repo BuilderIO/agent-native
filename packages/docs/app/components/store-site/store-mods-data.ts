@@ -316,6 +316,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "LightCraft showing the Matterhorn side by side in black and white and in color. Blink Compare alternates the two at full size in the same spot, then returns to side by side.",
     },
   },
+  "pdfcraft-agent-mentions": {
+    src: "/store-preview/mods/pdfcraft-agent-mentions.mp4?v=c4495995ad",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pdfcraft-agent-mentions-result.webp?v=4da606b8a9",
+      alt: "A contract clause in PdfCraft. In the Comments panel, a comment tags @Claude asking what would trigger a renewal, and the comment posts to the thread.",
+    },
+  },
   "pdfcraft-find-blanks": {
     src: "/store-preview/mods/pdfcraft-find-blanks.mp4?v=5dc700228f",
     width: 1280,
@@ -732,6 +742,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "A Harbor week note in Memos. Carry unfinished creates a new memo with its three open tasks, then the new memo is deleted.",
     },
   },
+  "wordcraft-find-repeats": {
+    src: "/store-preview/mods/wordcraft-find-repeats.mp4?v=54f0d14b96",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/wordcraft-find-repeats-result.webp?v=ba488627a4",
+      alt: "A made-up Pilot rollout plan in WordCraft. Choosing Review, Find repeats opens the side panel, selects the first repeated paragraph, clicks Next to highlight the matching copy in the document, then presses Escape to close the panel.",
+    },
+  },
   "wordcraft-check-acronyms": {
     src: "/store-preview/mods/wordcraft-check-acronyms.mp4?v=796fb3cc4d",
     width: 1280,
@@ -1000,6 +1020,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "OCR Verify open on a two-page scan with Compare embedded text turned on. Running OCR lists two word differences, applies one replacement, and undoes it back to the start.",
     },
   },
+
   "figcraft-compare-gaps": {
     src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=5a3c17b8d2",
     width: 1280,
@@ -1008,6 +1029,16 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/figcraft-compare-gaps-result.webp?v=e57f1b5c16",
       alt: "Four squares in a row on a FigCraft canvas. Selecting them and opening Compare gaps labels the two 24 pixel gaps and highlights the wider 40 pixel gap in red, then clears the selection.",
+    },
+  },
+  "figcraft-classic-tools": {
+    src: "/store-preview/mods/figcraft-classic-tools.mp4?v=c78afc9089",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-classic-tools-result.webp?v=70703d5ec6",
+      alt: "A rectangle and text on a FigCraft canvas in the floating layout. Opening View, then Panels and Classic UI brings back the classic top bar.",
     },
   },
   "figcraft-export-presets": {

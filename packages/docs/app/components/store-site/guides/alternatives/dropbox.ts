@@ -352,7 +352,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Online copy, link sharing" },
             { status: "verified", text: "30 days in Trash" },
-            "Streamed files still count toward your Google storage if you own them. Deleted files stay in Trash for 30 days, then they’re deleted forever. Restore from Trash before that.",
+            "Streamed files still count toward your Google storage if you own them. Deleted files stay in Trash for 30 days, then they’re deleted forever. Restore from Trash before that. We didn’t move the 10 test files into Google Drive, because that needs a Google account sign-in and we have no approved test account for it, so Drive has no file count or grade here.",
           ],
         },
       ],
