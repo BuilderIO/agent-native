@@ -1,0 +1,648 @@
+{
+  "units": {
+    "alt:claude-code:lead": {
+      "h": "9702678d71be",
+      "t": "**OpenCode** 提供免费模型，并支持选择服务商。**Codex CLI** 可以使用符合条件的 ChatGPT 套餐、API 额度或本地模型。"
+    },
+    "alt:claude-code:overview": {
+      "h": "ab5eac512747",
+      "t": "**这三款工具都能在对话中编辑项目、运行测试并显示更改，无需离开对话。**Claude Code 可以在 VS Code 中与你的文件并排使用，OpenCode 则可以在桌面应用中使用。Codex CLI 在终端中运行，其开发者表示，你也可以在桌面应用或 Codex Cloud 中继续使用。"
+    },
+    "alt:claude-code:orig.intro": {
+      "h": "7ca9666a61e1",
+      "t": "Claude Code 是 Anthropic 为 Claude 模型推出的编程代理。你可以搭配付费 Claude 套餐使用，Pro 套餐起，或者按 API 用量付费。"
+    },
+    "alt:claude-code:orig.slides[0].alt": {
+      "h": "ee6e11ac2cda",
+      "t": "VS Code 中间显示 TypeScript 文件，右侧是 Claude Code 对话，其中已编写了一个测试文件"
+    },
+    "alt:claude-code:orig.slides[1].alt": {
+      "h": "0d598f781cf4",
+      "t": "终端中的 Claude Code：一个会话等待输入，一个正在运行，另外两个已完成"
+    },
+    "alt:claude-code:orig.rev.intro": {
+      "h": "430172c5aa50",
+      "t": "同时运行多个任务时，很容易错过需要你回答的任务。Claude Code 的终端视图会把这些问题集中显示。"
+    },
+    "alt:claude-code:orig.rev.good[0]": {
+      "h": "3e391bab178c",
+      "t": "**它能记住细节。**一位开发者说，Claude Code 会记住他们使用的术语，并跟踪那些容易忽略的细节。"
+    },
+    "alt:claude-code:orig.rev.good[1]": {
+      "h": "d72f5dcc459d",
+      "t": "**你可以合上笔记本电脑。**Anthropic 表示，其云服务可以为你运行定时任务。本地桌面定时任务仍需要电脑保持开机。"
+    },
+    "alt:claude-code:orig.rev.good[2]": {
+      "h": "8c6ab1b263da",
+      "t": "**你可以在编辑器中查看代码。**Anthropic 的 VS Code 示例将对话、原函数和新测试放在一起显示。"
+    },
+    "alt:claude-code:orig.rev.good[3]": {
+      "h": "32b894e7aa1a",
+      "t": "**你可以看到哪些任务在等你。**多个任务需要你输入时，Claude Code 会在终端中集中显示相关问题。"
+    },
+    "alt:claude-code:orig.rev.bad[0]": {
+      "h": "9a20b8448ab6",
+      "t": "**聊天和编程共用使用额度。**Anthropic 表示，在网页上使用 Claude 可能会减少套餐中可用于 Claude Code 的额度。"
+    },
+    "alt:claude-code:orig.rev.bad[1]": {
+      "h": "626c21c609a2",
+      "t": "**指令可能会被忽略。**一位开发者说，随着对话变长，Claude Code 开始漏掉规则。你也可以在权限设置中限制命令。"
+    },
+    "alt:claude-code:orig.rev.bad[2]": {
+      "h": "aef223717904",
+      "t": "**撤销可能无法恢复所有更改。**Anthropic 表示，其检查点不会保存仅通过 shell 命令更改的文件，也不会保存大多数辅助代理所做的编辑，因此要回退的话，可以创建 Git 提交。"
+    },
+    "alt:claude-code:orig.rev.q[0].text": {
+      "h": "73d683492e5e",
+      "t": "我用 Claude Code 做代码审查，说实话，根据我的经验，它发现的问题比人工审查者更多。"
+    },
+    "alt:claude-code:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:claude-code:orig.rev.q[1].text": {
+      "h": "b6db0d34cb34",
+      "t": "Claude Code 的记忆功能会根据我的习惯、行为、缺点和术语来适应我，还会跟踪那些细小但重要、否则我可能懒得留意的细节。"
+    },
+    "alt:claude-code:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:claude-code:orig.rev.q[2].text": {
+      "h": "8ffa64208109",
+      "t": "Claude Code 的界面有个 bug，会显示错误的 Fast Mode 状态，让我损失了 $150。"
+    },
+    "alt:claude-code:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:claude-code:orig.rev.q[3].text": {
+      "h": "dd27bbe2ace0",
+      "t": "我经常在 Claude Code 中用 /fork 和 /rewind 做这件事，但操作体验很糟糕。"
+    },
+    "alt:claude-code:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:claude-code:orig.rev.link": {
+      "h": "ed75e6d41f26",
+      "t": "访问 Claude Code"
+    },
+    "alt:claude-code:orig.rev.qa[0].q": {
+      "h": "a61040b16049",
+      "t": "Claude Code 可以在编辑文件前询问我吗？"
+    },
+    "alt:claude-code:orig.rev.qa[0].a": {
+      "h": "87f03381b3b6",
+      "t": "可以。Anthropic 表示，按 Shift+Tab，直到看到 Manual。Claude Code 会在大多数编辑、命令和网页请求前询问你。"
+    },
+    "alt:claude-code:orig.rev.qa[0].sources[0]": {
+      "h": "fa5d5ecc4af1",
+      "t": "Claude Code 的权限模式"
+    },
+    "alt:claude-code:orig.rev.qa[1].q": {
+      "h": "d08786ab2179",
+      "t": "已经付费订阅，为什么还会被收费？"
+    },
+    "alt:claude-code:orig.rev.qa[1].a": {
+      "h": "c3c753de0a63",
+      "t": "登录方式决定费用如何结算：Anthropic 表示，保存的 API 密钥可能会让用量计入单独账单；购买的额外用量额度则可在套餐限额之外继续使用。"
+    },
+    "alt:claude-code:orig.rev.qa[1].sources[0]": {
+      "h": "214f80dd4e9b",
+      "t": "使用付费套餐的 Claude Code"
+    },
+    "alt:claude-code:orig.rev.qa[1].sources[1]": {
+      "h": "8fa7812aa025",
+      "t": "Claude 的使用限额"
+    },
+    "alt:claude-code:orig.rev.qa[2].q": {
+      "h": "13a3fd6509e5",
+      "t": "达到限额后必须停止使用吗？"
+    },
+    "alt:claude-code:orig.rev.qa[2].a": {
+      "h": "23dba806d6ab",
+      "t": "你可以等额度重置。Anthropic 也允许你购买额外用量，或升级到更高档套餐。"
+    },
+    "alt:claude-code:orig.rev.qa[2].sources[0]": {
+      "h": "8fa7812aa025",
+      "t": "Claude 的使用限额"
+    },
+    "alt:claude-code:app:opencode.intro": {
+      "h": "831784a04475",
+      "t": "OpenCode 可让你在项目中直接切换模型。"
+    },
+    "alt:claude-code:app:opencode.slides[0].alt": {
+      "h": "2b768e9867c7",
+      "t": "终端中的 OpenCode：新增行以绿色显示，删除行以红色显示，下方显示测试通过"
+    },
+    "alt:claude-code:app:opencode.slides[1].alt": {
+      "h": "fbe7a9680817",
+      "t": "OpenCode 桌面应用：左侧显示已完成的深色模式请求，右侧显示新代码"
+    },
+    "alt:claude-code:app:opencode.rev.intro": {
+      "h": "e5f855c969e4",
+      "t": "切换模型后，你可以继续在同一项目中工作。一位开发者会根据任务和各套餐的限额切换模型。"
+    },
+    "alt:claude-code:app:opencode.rev.good[0]": {
+      "h": "4475acb5b29c",
+      "t": "**你可以免费开始使用。**OpenCode 提供免费模型，其开发者列出了 200 多家模型服务商。一位开发者说，他们用这些模型和偶尔购买的付费订阅，做出了可正常运行的产品。"
+    },
+    "alt:claude-code:app:opencode.rev.good[1]": {
+      "h": "8be6c68c962f",
+      "t": "**你可以在自己的电脑上使用模型。**一位开发者表示，他们用 OpenCode 搭配 Ollama 实现了这一点。在让新模型处理更大的任务前，先用你熟悉的任务试试。"
+    },
+    "alt:claude-code:app:opencode.rev.good[2]": {
+      "h": "07c94d57881d",
+      "t": "**你可以保留项目指令。**OpenCode 指南称，如果文件夹中没有 AGENTS.md，它通常会读取 CLAUDE.md。其 Claude Agent 模式会跳过 Claude Code 的这些指令。"
+    },
+    "alt:claude-code:app:opencode.rev.bad[0]": {
+      "h": "ec0765e76646",
+      "t": "**本地模型可能会遇到困难。**一位开发者说，他们的模型在任务进行到一半时停止了，所以继续之前，请检查更改并运行测试。"
+    },
+    "alt:claude-code:app:opencode.rev.bad[1]": {
+      "h": "a4c5782a4bb2",
+      "t": "**免费模型的条款各不相同。**OpenCode 列出了各服务商如何使用你发送的内容。打开客户项目之前，请先查看相关条款。"
+    },
+    "alt:claude-code:app:opencode.rev.bad[2]": {
+      "h": "fb4be3aeda9e",
+      "t": "**夜间任务需要电脑持续开机。**OpenCode 的文档和代码说明了如何在另一台机器上运行其服务器。那台机器需要由你自行维护。"
+    },
+    "alt:claude-code:app:opencode.rev.q[0].text": {
+      "h": "7e4c9a4bf4d4",
+      "t": "我用 opencode 搭配在 llama.cpp 中运行的本地 Qwen 3.6 或 GLM 4.7 模型，做很多编程和代码分析工作时都很满意。"
+    },
+    "alt:claude-code:app:opencode.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:claude-code:app:opencode.rev.q[1].text": {
+      "h": "2a32ed584c4b",
+      "t": "我只用 OpenCode 的免费模型，偶尔订阅 OpenAI 或 Anthropic 的 20$ 套餐。用它们也能做出完整、可用的产品。"
+    },
+    "alt:claude-code:app:opencode.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:claude-code:app:opencode.rev.q[2].text": {
+      "h": "19cd7d8ea04b",
+      "t": "我以前用 OpenCode 处理 API 用量，但有太多问题一直没修复，还有不少奇怪的问题让我厌倦了反复绕过它们，所以我改用了 Oh my Pi。"
+    },
+    "alt:claude-code:app:opencode.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:claude-code:app:opencode.rev.q[3].text": {
+      "h": "2618a4cab086",
+      "t": "上次我试用 OpenCode 时，是在一台小型 VPS 上。OpenCode 启动时试图占用超过 2GB 内存，导致 VPS 停止响应。"
+    },
+    "alt:claude-code:app:opencode.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:claude-code:app:opencode.rev.qa[0].q": {
+      "h": "bc7dba677e7f",
+      "t": "可以在 OpenCode 中使用 ChatGPT 套餐吗？"
+    },
+    "alt:claude-code:app:opencode.rev.qa[0].a": {
+      "h": "27a60d5602c0",
+      "t": "OpenCode 将 ChatGPT Plus 和 Pro 列为可选登录方式。你可以使用套餐包含的模型，无需另行设置 API 计费。"
+    },
+    "alt:claude-code:app:opencode.rev.qa[0].sources[0]": {
+      "h": "adb7ba9de145",
+      "t": "OpenCode 的服务商"
+    },
+    "alt:claude-code:app:opencode.rev.qa[1].q": {
+      "h": "0d6938b432f2",
+      "t": "可以让 OpenCode 在编辑文件前先询问吗？"
+    },
+    "alt:claude-code:app:opencode.rev.qa[1].a": {
+      "h": "10acfba509c3",
+      "t": "可以。OpenCode 指南称，你可以分别要求编辑和命令操作先获得批准。请留意规则的顺序，因为最后匹配的规则会生效。"
+    },
+    "alt:claude-code:app:opencode.rev.qa[1].sources[0]": {
+      "h": "4cd239e79765",
+      "t": "OpenCode 的权限"
+    },
+    "alt:claude-code:app:opencode.rev.qa[2].q": {
+      "h": "bc6b0cce823a",
+      "t": "笔记本电脑合上后，OpenCode 还能运行定时任务吗？"
+    },
+    "alt:claude-code:app:opencode.rev.qa[2].a": {
+      "h": "4a51f558850e",
+      "t": "可以。OpenCode 的文档和代码说明了如何在另一台可访问项目的电脑上运行其服务器。你可以在那里让代理安排任务，并使用 /automation 管理任务。"
+    },
+    "alt:claude-code:app:opencode.rev.qa[2].sources[0]": {
+      "h": "058c7e8ff5dd",
+      "t": "OpenCode 独立服务器"
+    },
+    "alt:claude-code:app:opencode.rev.qa[2].sources[1]": {
+      "h": "d8b9d6781910",
+      "t": "OpenCode 如何安排定时任务"
+    },
+    "alt:claude-code:app:codex-cli.intro": {
+      "h": "e618d9e2c7e7",
+      "t": "Codex CLI 是 OpenAI 推出的开源终端编程代理。它的独特之处在于支持无需账号的本地模型模式，以及电脑关机时也能运行的云端会话。"
+    },
+    "alt:claude-code:app:codex-cli.slides[0].alt": {
+      "h": "3325891b2c39",
+      "t": "终端中的 Codex CLI：收到测试货币函数的请求，八项测试通过，并给出简短回答"
+    },
+    "alt:claude-code:app:codex-cli.slides[0].caption": {
+      "h": "eeccffb2c86f",
+      "t": "之前的尝试都失败了，还有一次把代码弄坏了。"
+    },
+    "alt:claude-code:app:codex-cli.slides[1].alt": {
+      "h": "2a4b9877dd11",
+      "t": "终端中的 Codex CLI：价格函数删去一行并新增一行，随后询问是否进行这项修改，并提供三个选项"
+    },
+    "alt:claude-code:app:codex-cli.slides[1].caption": {
+      "h": "e6a082df8006",
+      "t": "修改尚未应用。"
+    },
+    "alt:claude-code:app:codex-cli.rev.intro": {
+      "h": "4907582c5ecf",
+      "t": "开发者表示，Codex CLI 在你的电脑上本地运行。你可以用 ChatGPT 登录，或使用 OpenAI API 密钥来调用 OpenAI 模型；也可以将它连接到你自己电脑上的模型服务器。"
+    },
+    "alt:claude-code:app:codex-cli.rev.good[0]": {
+      "h": "83240088b5f9",
+      "t": "**你可以在自己的电脑上使用模型，无需账号。**开发者表示，本地模式使用你电脑上的模型服务器，例如 Ollama 或 LM Studio。如果默认本地模型尚未安装，Codex 会下载它；下载完成后，即使离线也能使用。"
+    },
+    "alt:claude-code:app:codex-cli.rev.good[1]": {
+      "h": "6b5e09a777db",
+      "t": "**你可以在 Codex Cloud 上开启会话。**开发者表示，云端模式会在 Codex Cloud 上使用已保存的云环境开启会话，因此电脑不必一直开着。"
+    },
+    "alt:claude-code:app:codex-cli.rev.good[2]": {
+      "h": "2def68c07996",
+      "t": "**部分熟悉的控制方式可以沿用。**它会读取项目说明文件 AGENTS.md，让你选择审批和沙盒设置，并在终端中列出技能、辅助代理、已连接的工具、钩子和插件。"
+    },
+    "alt:claude-code:app:codex-cli.rev.bad[0]": {
+      "h": "b159d31c68d5",
+      "t": "**文件修改无法撤销。**连按两次 Esc 可以在聊天中退回上一步，但不会还原文件。要还原文件修改，需要使用 Git。"
+    },
+    "alt:claude-code:app:codex-cli.rev.bad[1]": {
+      "h": "5f1e0ee0001c",
+      "t": "**你添加的提供商必须使用 OpenAI 自有格式连接。**Codex 内置支持 OpenAI、Amazon Bedrock、Google Cloud Vertex AI，以及本地的 Ollama 或 LM Studio。自行添加的提供商也必须按这种格式连接；旧版聊天格式已不再适用。"
+    },
+    "alt:claude-code:app:codex-cli.rev.bad[2]": {
+      "h": "c5876030b742",
+      "t": "**默认不会读取 CLAUDE.md。**Codex 会读取 AGENTS.md。你可以在设置中将 CLAUDE.md 添加为备用文件名，但开发者不会替你添加。"
+    },
+    "alt:claude-code:app:codex-cli.rev.qa[0].q": {
+      "h": "f7722fb55fd1",
+      "t": "Codex CLI 能撤销文件修改吗？"
+    },
+    "alt:claude-code:app:codex-cli.rev.qa[0].a": {
+      "h": "4eb99b69cf19",
+      "t": "不能。连按两次 Esc 可以在聊天中退回上一步，但不会还原文件。请用 Git 管理工作，这样才能回退。"
+    },
+    "alt:claude-code:app:codex-cli.rev.qa[0].sources[0]": {
+      "h": "f9dabeaa4570",
+      "t": "Codex CLI 关于回退修改的问题"
+    },
+    "alt:claude-code:app:codex-cli.rev.qa[1].q": {
+      "h": "23a7f1a13241",
+      "t": "电脑关机时，Codex CLI 还能运行任务吗？"
+    },
+    "alt:claude-code:app:codex-cli.rev.qa[1].a": {
+      "h": "3717dce24aec",
+      "t": "云端会话可以。开发者表示，云端模式会在 Codex Cloud 上开启会话。在你自己电脑上运行的会话仍需要电脑保持开机。"
+    },
+    "alt:claude-code:app:codex-cli.rev.qa[1].sources[0]": {
+      "h": "ae4d29907e1d",
+      "t": "Codex CLI 的云端模式"
+    },
+    "alt:claude-code:out:codex-cli.action": {
+      "h": "9c8d0f1327ac",
+      "t": "访问 Codex CLI"
+    },
+    "alt:claude-code:compat.heading": {
+      "h": "34721828cad9",
+      "t": "可以迁移项目说明和设置吗？"
+    },
+    "alt:claude-code:compat.body": {
+      "h": "379bfc07d254",
+      "t": "**迁移后请检查权限规则。**在 OpenCode 中，最后一条匹配的规则生效。**夜间任务的运行方式也有区别：**Claude 云端任务和 Codex Cloud 会话可以在电脑关机时运行；OpenCode 则需要一台保持开机的机器。"
+    },
+    "alt:claude-code:compat.evidence": {
+      "h": "fa5d5ecc4af1",
+      "t": "Claude Code 的权限模式"
+    },
+    "alt:claude-code:compat.table.takeaway": {
+      "h": "63a3c0f56cee",
+      "t": "尽可能将说明保留为 AGENTS.md，并用 Git 管理回退。"
+    },
+    "alt:claude-code:compat.table.caption": {
+      "h": "9fd529a051f7",
+      "t": "这三款应用都能直接处理你的代码，因此无需转换项目文件。每款应用都有各自设置权限、技能和钩子的方式。"
+    },
+    "alt:claude-code:compat.table.col[0]": {
+      "h": "cd20ee42e310",
+      "t": "项目说明（CLAUDE.md）"
+    },
+    "alt:claude-code:compat.table.col[1]": {
+      "h": "3e98dda5fd9e",
+      "t": "Git 项目与回退"
+    },
+    "alt:claude-code:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "使用须知"
+    },
+    "alt:claude-code:compat.table.row[0].c[0]": {
+      "h": "684e402c7928",
+      "t": "没有 AGENTS.md 时读取 CLAUDE.md"
+    },
+    "alt:claude-code:compat.table.row[0].c[1]": {
+      "h": "c96cde0fc53f",
+      "t": "回退需要 Git 项目"
+    },
+    "alt:claude-code:compat.table.row[0].c[2]": {
+      "h": "bf44c4610e2a",
+      "t": "如果文件夹中同时有这两种文件，OpenCode 会使用 AGENTS.md；它的 Claude Agent 模式会跳过 Claude Code 的说明。回退时会跳过被忽略的文件和超过 2 MB 的新文件。"
+    },
+    "alt:claude-code:compat.table.row[1].c[0]": {
+      "h": "0ef7eb9d4f68",
+      "t": "仅在设置中添加后才会读取"
+    },
+    "alt:claude-code:compat.table.row[1].c[1]": {
+      "h": "5e2c23eca99c",
+      "t": "无法撤销文件修改"
+    },
+    "alt:claude-code:compat.table.row[1].c[2]": {
+      "h": "08f50ae407ee",
+      "t": "Codex CLI 会读取 AGENTS.md。你可以在设置中将 CLAUDE.md 添加为备用文件名；如果缺少 AGENTS.md，Codex CLI 就会读取 CLAUDE.md。连按两次 Esc 只会在聊天中退回上一步，因此要还原文件修改，需要使用 Git。"
+    },
+    "alt:claude-code:cred[0].text": {
+      "h": "033f7d52de60",
+      "t": "Codex CLI 截图：之前的尝试都失败了，还有一次把代码弄坏了。"
+    },
+    "cmp:claude-code:gridIntro": {
+      "h": "a482a60503e3",
+      "t": "**这三款应用都支持项目说明、权限、技能和辅助代理。**Claude Code 和 OpenCode 说明了各自的回退限制，而 Codex CLI 无法撤销文件修改。OpenCode 支持更多模型提供商。Anthropic 可以在电脑关机时运行 Claude Code 的定时任务；Codex CLI 则可以在 Codex Cloud 上开启会话。"
+    },
+    "cmp:claude-code:takeaway": {
+      "h": "f455dffd3950",
+      "t": "**如果您想使用不同的模型提供商，或在本地运行模型，请切换到 OpenCode**。先在公开项目中试用一个免费模型，并检查它所做的修改，再决定是否迁移。\n\n**如果您想在终端中使用 OpenAI 的模型、通过 Ollama 或 LM Studio 在自己的电脑上运行模型，或使用 Codex Cloud 中的会话，请切换到 Codex CLI**。使用 OpenAI 的模型需要 ChatGPT 套餐或 API 额度；本地模型则两者都不需要。请将工作保存在 Git 中，因为 Codex CLI 无法撤销文件修改。\n\n**如果您依赖 Claude 设置和钩子，或希望 Anthropic 在笔记本电脑关闭时运行计划任务，请继续使用 Claude Code**。"
+    },
+    "cmp:claude-code:method": {
+      "h": "703336e64028",
+      "t": "我们于 2026 年 12 月检查了 Codex CLI 0.180.0、Claude Code 2.1.355 和 OpenCode 2.6.7。功能信息来自开发者文档和公开代码，费用信息来自开发者的价格表。评分不代表哪款应用写代码更好。\n\n我们在终端中计时运行了三项脚本任务，三款应用都没有运行 AI 模型。\n\n每项功能完全支持得 1 分，部分支持得 0.5 分。OpenCode 在电脑关机时运行定时任务这一项得 0.5 分，因为你必须让另一台机器保持运行。Codex CLI 在同一项得 0.5 分，因为它支持云端会话，但 CLI 没有定时任务命令。\n\n用户反馈：各应用的反馈来源列在对应报告中。正面反馈得 1 分，褒贬不一的反馈得 0.5 分。\n\n从 2025 年 12 月到 2026 年 11 月，Claude Code 和 OpenCode 每个月都有一个带日期和编号的版本。Codex CLI 在这些月份也都有稳定版，从 2025 年 12 月 4 日的 rust-v0.65.0 到 2026 年 11 月 18 日的 rust-v0.170.0。\n\nClaude Code 和 OpenCode 的截图由各自开发者提供，展示的是不同项目。部分截图使用的是较早期的模型。我们于 2026 年 12 月 24 日在同一台 Mac 上拍摄了 Codex CLI 的两张截图，使用 0.180.0 版本和 qwen3:8b 模型，未登录账号。项目中的一个文件为模型说明了每项任务的做法。之前测试时的尝试都失败了。有一次，模型修改了商店的代码，却仍然声称所有测试都通过。\n\nAnthropic 开发了 Claude Code 和起草本指南的 Claude 模型。OpenAI 的 GPT 对本指南进行了编辑。Google 的 Gemini 和 Meta 的 Muse 协助整理用户反馈。OpenAI、Google 和 Meta 也都开发编程工具。"
+    },
+    "cmp:claude-code:row:project-instructions.note": {
+      "h": "f21dd8818d8b",
+      "t": "Claude Code 会读取 CLAUDE.md；如果项目中没有 CLAUDE.md，则读取 AGENTS.md。OpenCode 会读取这两种文件；如果文件夹中同时有两者，则使用 AGENTS.md。Codex CLI 默认读取 AGENTS.md。如果你希望在缺少 AGENTS.md 时读取 CLAUDE.md，可以在设置中将它添加到备用文件名。"
+    },
+    "cmp:claude-code:row:permissions.note": {
+      "h": "9e3d1193596a",
+      "t": "这些规则的工作方式各不相同。在 OpenCode 中，最后一条匹配的规则生效。Codex CLI 会将审批设置与沙盒设置结合起来控制命令，例如设为只读，或限制在当前项目文件夹内。"
+    },
+    "cmp:claude-code:row:undo.note": {
+      "h": "ea889e538c22",
+      "t": "Claude Code 无法撤销只被 shell 命令修改过的文件，也无法撤销辅助代理所做的大多数修改。OpenCode 需要 Git 项目，并会跳过被忽略的文件和超过 2 MB 的新文件。Codex CLI 没有撤销文件修改的命令。连按两次 Esc 可以在聊天中退回上一步，但不会还原文件；要还原文件修改，需要使用 Git。"
+    },
+    "cmp:claude-code:row:model-choice.note": {
+      "h": "bf2c454e0981",
+      "t": "Claude Code 可以通过网关连接其他模型，但 Anthropic 不提供相关支持。OpenCode 支持 200 多家提供商，也支持你自己电脑上的模型。Codex CLI 内置支持 OpenAI、Amazon Bedrock、Google Cloud Vertex AI、Ollama 和 LM Studio。你也可以添加自己的提供商，但它必须使用 OpenAI 自有格式连接。"
+    },
+    "cmp:claude-code:row:skills.note": {
+      "h": "35c8efca5953",
+      "t": "OpenCode 也能找到 .claude 文件夹中的技能。Codex CLI 会在终端中列出技能。"
+    },
+    "cmp:claude-code:row:helper-agents.note": {
+      "h": "cbe3c0b6cb62",
+      "t": "在 OpenCode 中，每个辅助代理都可以使用自己的模型。Codex CLI 提供代理控制中心，并可在会话中切换辅助代理。"
+    },
+    "cmp:claude-code:row:mcp.note": {
+      "h": "1977eac27f42",
+      "t": "这三款应用都能连接 MCP 服务器，也就是代理可以调用的额外工具。Codex CLI 在设置中定义这些服务器，并能在终端中列出它们的工具。"
+    },
+    "cmp:claude-code:row:scripts-plugins.note": {
+      "h": "1c707c87e00a",
+      "t": "Claude Code 通过钩子运行你的脚本。OpenCode 使用插件。Codex CLI 在设置中同时提供生命周期钩子和插件浏览器。"
+    },
+    "cmp:claude-code:row:scheduled-cloud.note": {
+      "h": "2d6cfabce56d",
+      "t": "云端定时任务会在电脑关机时通过 Anthropic 的基础设施运行。桌面端定时任务和 /loop 则需要你的机器保持开机。Anthropic 将云端任务称为研究预览版。在 OpenCode 中，如果你配置并维护一台独立且始终开机的 OpenCode 服务器，定时任务就能在电脑关机时运行。Codex CLI 可以在 Codex Cloud 上开启会话，无需你的电脑保持开机，但 CLI 本身没有定时任务命令。请先配置云环境。"
+    },
+    "cmp:claude-code:row:desktop-app.note": {
+      "h": "d2fd4781bc90",
+      "t": "这三款应用也都能在终端以外使用。开发者表示，你可以在 Codex 桌面应用中继续会话。"
+    },
+    "cmp:claude-code:row:phone.note": {
+      "h": "947a8c2dcfd2",
+      "t": "Claude Code 可以通过 Claude 手机应用使用。OpenCode 有自己的 iPhone 和 Android 应用。Codex CLI 的开发者介绍了供桌面和移动应用使用的后台服务，但他们称这一流程为实验性功能，并且需要进行配置。"
+    },
+    "cmp:claude-code:fb[0].love": {
+      "h": "e50841cf4b80",
+      "t": "一位用它做代码审查的用户说：“据我的经验，它发现的问题比人工审查者更多。”另一位用户说，它的记忆“会适应我自己的习惯、做事方式、缺点和用词”。"
+    },
+    "cmp:claude-code:fb[0].miss": {
+      "h": "dd6c9d8fe189",
+      "t": "限制明确，遵循指令。有人发现，当对话超过大约一半长度时，它就会“开始违反规则”。还有人说，一个显示错误“让我损失了 $150”。"
+    },
+    "cmp:claude-code:fb[0].q[0].text": {
+      "h": "4e3dbc90ce5b",
+      "t": "据我的经验，它发现的问题比人工审查者更多"
+    },
+    "cmp:claude-code:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:claude-code:fb[0].q[1].text": {
+      "h": "87db35c58551",
+      "t": "会适应我自己的习惯、做事方式、缺点和用词"
+    },
+    "cmp:claude-code:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:claude-code:fb[0].q[2].text": {
+      "h": "4df0acdb9f08",
+      "t": "开始违反规则"
+    },
+    "cmp:claude-code:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:claude-code:fb[0].q[3].text": {
+      "h": "d77a905f9c92",
+      "t": "让我损失了 $150"
+    },
+    "cmp:claude-code:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:claude-code:fb[1].love": {
+      "h": "36c3416dcc7b",
+      "t": "一位用户用“只有 OpenCode 免费模型”和偶尔订阅的 $20 套餐，做出了“完整且可用的产品”。另一位用户在 Claude 服务中断时转而使用 OpenCode，觉得它“似乎很可靠”。"
+    },
+    "cmp:claude-code:fb[1].miss": {
+      "h": "ab8991dee0a4",
+      "t": "打磨程度和资源占用较低。一位转用其他工具的用户说，OpenCode“会让 CPU 使用率飙得很高”。也有人反映，本地模型会卡住任务或无法完成步骤。"
+    },
+    "cmp:claude-code:fb[1].q[0].text": {
+      "h": "403aa300a57f",
+      "t": "我只使用 OpenCode 的免费模型，偶尔会订阅 OpenAI 或 Anthropic 的 20$ 套餐。"
+    },
+    "cmp:claude-code:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:claude-code:fb[1].q[1].text": {
+      "h": "dd380e42e9fb",
+      "t": "看起来很可靠"
+    },
+    "cmp:claude-code:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:claude-code:fb[1].q[2].text": {
+      "h": "fb9a350c9125",
+      "t": "会让 CPU 使用率飙得很高"
+    },
+    "cmp:claude-code:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:claude-code:trial.summary": {
+      "h": "0625af1a6a5a",
+      "t": "**Claude Code 和 Codex CLI 不相上下。**读取 200 个文件时，两者都比 OpenCode 快约 19 秒；但三款工具的搜索速度相近。脚本化回复没有计入 AI 模型思考所花的时间。"
+    },
+    "cmp:claude-code:trial.method": {
+      "h": "2f46078e5005",
+      "t": "2026 年 12 月 25 日 · 我们在一台搭载 M4 芯片、10 核 CPU 和 16 GB 内存的 Mac mini 上进行了测试，系统为 macOS 26.6.2。Codex CLI 0.180.0、Claude Code 2.1.355 和 OpenCode 2.6.7 依次在同一台 Mac mini 的终端中运行。每款应用测试三轮，没有丢弃任何一轮。每款应用都完整读取了 VS Code 中的 40 个 TypeScript 文件，在每个文件的一行版权声明后添加“and contributors”，然后运行 git diff --stat 汇总更改。在另外两项任务中，每款应用都逐个完整读取了 VS Code 中其他 200 个文件，并分五批、每批 20 个短语，在 Git 源代码中搜索相同的 100 个短语。我们将搜索结果与预期的 1,066 处匹配进行了核对。这些批次的规模比大多数单次编程请求都大。每轮测试都使用全新的配置文件和项目副本。计时从按下 Return 开始，到最后一条回复结束为止。回复由同一台 Mac 上的服务器按脚本发送。我们扣除了每款应用等待这些回复的时间。我们没有计入启动应用或输入提示词的时间。使用真实 AI 模型时，你还需要等待模型回复。我们尚未测量在真实编程任务中能节省多少时间。这项测试无法说明模型回复的速度或质量。由于每轮测试都从全新配置文件开始，我们关闭了 Claude Code 自动下载插件列表的功能。我们在另外两款应用之后测试了 Codex CLI，并重新计算了三款应用的全部评分。Claude Code 的评分因此从 100 降到了 99。"
+    },
+    "cmp:claude-code:qa[0][0]": {
+      "h": "1423f72a6b16",
+      "t": "OpenCode 真的免费吗？"
+    },
+    "cmp:claude-code:qa[0][1]": {
+      "h": "e8da38943578",
+      "t": "应用本身免费。你只需为选择使用的模型付费，其中有些模型也是免费的。"
+    },
+    "cmp:claude-code:qa[0][2]": {
+      "h": "8b75519c5f1e",
+      "t": "OpenCode 的模型"
+    },
+    "cmp:claude-code:qa[1][0]": {
+      "h": "ee1a692b5aca",
+      "t": "我可以在 OpenCode 中使用 Claude 套餐吗？"
+    },
+    "cmp:claude-code:qa[1][1]": {
+      "h": "ede81bc6a971",
+      "t": "可以。OpenCode 的指南建议先安装 Claude Code 并登录。它的 Claude Agent 模式会在你的电脑上运行 Claude Code，但会跳过 Claude Code 的设置、CLAUDE.md、hooks、skills、MCP 服务器和记忆。"
+    },
+    "cmp:claude-code:qa[1][2]": {
+      "h": "18bdf2bf097a",
+      "t": "OpenCode 中的 Claude Agent"
+    },
+    "cmp:claude-code:qa[2][0]": {
+      "h": "46dc00540026",
+      "t": "我必须重写 CLAUDE.md 吗？"
+    },
+    "cmp:claude-code:qa[2][1]": {
+      "h": "9cde8879df45",
+      "t": "通常不用，可以继续使用。OpenCode 的指南说明，如果两个文件位于同一文件夹，AGENTS.md 的优先级更高。如果使用 Claude Agent，它会跳过 Claude Code 的指令。"
+    },
+    "cmp:claude-code:qa[2][2]": {
+      "h": "4297a56f5ed5",
+      "t": "OpenCode 的项目指令"
+    },
+    "cmp:claude-code:qa[3][0]": {
+      "h": "5b4c8521b017",
+      "t": "我的代码会留在电脑上吗？"
+    },
+    "cmp:claude-code:qa[3][1]": {
+      "h": "fc49d5ec6cba",
+      "t": "OpenCode 支持在本地运行模型。如果你使用托管模型，服务商会收到你发送给它的代码。使用私有代码前，请单独检查所有已连接的工具。"
+    },
+    "cmp:claude-code:qa[3][2]": {
+      "h": "adb7ba9de145",
+      "t": "OpenCode 的服务商"
+    },
+    "cmp:claude-code:qa[4][0]": {
+      "h": "746c0cf620e2",
+      "t": "它能在 Windows 上运行吗？"
+    },
+    "cmp:claude-code:qa[4][1]": {
+      "h": "ae3ad3dcf6fa",
+      "t": "三款工具都可以在 Windows 上运行，包括终端版和桌面应用版。"
+    },
+    "cmp:claude-code:qa[4][2]": {
+      "h": "41bfff3aa2ce",
+      "t": "OpenCode 下载"
+    },
+    "cmp:claude-code:qa[5][0]": {
+      "h": "6690c54fe405",
+      "t": "不使用 OpenAI 账户也能用 Codex CLI 吗？"
+    },
+    "cmp:claude-code:qa[5][1]": {
+      "h": "d5bf9212821b",
+      "t": "可以，使用你自己电脑上的模型即可。Codex CLI 的开发者表示，--oss 使用本地 Ollama 或 LM Studio 服务器，需要由你自行启动。使用 OpenAI 的模型仍需登录 ChatGPT 或提供 API 密钥。"
+    },
+    "cmp:claude-code:qa[5][2]": {
+      "h": "4f874d72b9c7",
+      "t": "Codex CLI 的本地服务商选项"
+    },
+    "cmp:claude-code:qa[6][0]": {
+      "h": "0e3a38edfcbe",
+      "t": "Codex CLI 会读取我的 CLAUDE.md 吗？"
+    },
+    "cmp:claude-code:qa[6][1]": {
+      "h": "d3785b786c27",
+      "t": "默认不会。它会读取 AGENTS.md 项目指令。如果你希望在找不到 AGENTS.md 时读取 CLAUDE.md，可以将 CLAUDE.md 添加到它的备用文件名设置中。"
+    },
+    "cmp:claude-code:qa[6][2]": {
+      "h": "74898c4e6b75",
+      "t": "Codex 如何查找项目指令"
+    },
+    "cmp:claude-code:qa[7][0]": {
+      "h": "dc7d3b83b1ab",
+      "t": "可以保留现有的项目设置吗？"
+    },
+    "cmp:claude-code:qa[7][1]": {
+      "h": "0212fc6db6da",
+      "t": "OpenCode 通常会在你的 .claude 文件夹中查找 skills。**请单独检查权限。**OpenCode 的指南说明，最后匹配的规则会生效。如果你通过 Claude Agent 连接，还需要留意该模式会跳过的设置和 skills。"
+    },
+    "cmp:claude-code:qa[7][2]": {
+      "h": "4cd239e79765",
+      "t": "OpenCode 的权限"
+    },
+    "cmp:claude-code:link[0]": {
+      "h": "a28c62554f55",
+      "t": "Claude Code 设置"
+    },
+    "cmp:claude-code:link[1]": {
+      "h": "ddbfd197b92c",
+      "t": "Codex CLI"
+    },
+    "cmp:claude-code:link[2]": {
+      "h": "9ac1a92890bd",
+      "t": "适用于 Windows 的 ChatGPT 桌面应用"
+    },
+    "gr:alternatives/claude-code:Claude Code:Compatibility.s": {
+      "h": "2a89f3794867",
+      "t": "三款工具都能直接处理你的代码。我们尚未测试指令、过往会话和设置能否顺利迁移。"
+    },
+    "gr:alternatives/claude-code:Claude Code:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/claude-code:OpenCode:Compatibility.s": {
+      "h": "2a89f3794867",
+      "t": "三款工具都能直接处理你的代码。我们尚未测试指令、过往会话和设置能否顺利迁移。"
+    },
+    "gr:alternatives/claude-code:OpenCode:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/claude-code:Codex CLI:User feedback.s": {
+      "h": "bb7ca856d981",
+      "t": "我们尚未核实足够的第一手评价（至少 10 条），因此无法为 Codex CLI 的用户反馈打分。"
+    },
+    "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "评价数量太少"
+    }
+  }
+}

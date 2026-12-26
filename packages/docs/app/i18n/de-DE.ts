@@ -1312,6 +1312,7 @@ const deDE = {
       "Mit dem Agent-Native Framework können Menschen und Agenten dieselben Werkzeuge und Daten nutzen und die App gemeinsam anpassen.",
     download: "Für macOS herunterladen",
     apps: "Anwendungen",
+    reviewHeading: "{{app}} im Test",
     reviews: "Testberichte",
     intro:
       "Entdecke kostenlose Apps, die meisten davon Open Source, und sieh, welche du mit Mods ändern kannst.",

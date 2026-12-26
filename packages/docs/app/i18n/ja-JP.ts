@@ -1288,6 +1288,7 @@ const jaJP = {
       "Agent-Native フレームワークなら、人とエージェントが同じツールとデータを使って一緒にアプリをカスタマイズできます。",
     download: "macOS版をダウンロード",
     apps: "アプリ",
+    reviewHeading: "{{app}} レビュー",
     reviews: "レビュー",
     intro:
       "大半がオープンソースの無料アプリを見て、Mod で変えられるものを確かめましょう。",

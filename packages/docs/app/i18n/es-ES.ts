@@ -1310,6 +1310,7 @@ const esES = {
       "Con el framework de Agent-Native, personas y agentes usan las mismas herramientas y datos para personalizar la aplicación juntos.",
     download: "Descargar para macOS",
     apps: "Aplicaciones",
+    reviewHeading: "Análisis de {{app}}",
     reviews: "Análisis",
     intro:
       "Explora apps gratuitas, la mayoría de código abierto, y descubre cuáles puedes cambiar con mods.",

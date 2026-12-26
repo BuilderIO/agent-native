@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "34af76354300",
-      "t": "如果用 **dbdiagram.io** 设计数据库，你能保留现有成果吗？**drawDB** 让你继续输入熟悉的文本格式，**ChartDB** 从 SQL 开始。"
+      "h": "ff5417f5bce9",
+      "t": "**如果您喜欢在 dbdiagram.io 中编写 DBML，drawDB 可以让您继续保持这种习惯。** 切换前请将导入的设计与原稿逐一核对，因为密钥或关系可能会丢失。"
     },
     "alt:dbdiagram-io:overview": {
-      "h": "c5e6bc5723f4",
-      "t": "drawDB 会随着你输入 DBML（dbdiagram.io 使用的格式）实时重绘图，并让你无需登录就能保存图片。ChartDB 可以从 SQL 或在线数据库开始，无需账户也能再次写出 SQL。切换的风险是丢失某个关键或关系，搬过来的副本需要与原 DBML 核对。dbdiagram.io 的不同之处在于多人编辑同一张图：Personal Pro 订阅者最多可邀请四位免费编辑者编辑一张图。"
+      "h": "6e973454ad56",
+      "t": "ChartDB 可以从 SQL 或实时数据库开始，也能在无需账号的情况下编写 SQL。如果团队成员要编辑同一张图，dbdiagram.io Personal Pro 订阅用户最多可邀请四位免费编辑者。"
     },
     "alt:dbdiagram-io:orig.intro": {
       "h": "24e69cefc381",
@@ -117,8 +117,8 @@
       "t": "dbdiagram.io 的 VS Code 扩展"
     },
     "alt:dbdiagram-io:app:drawdb.intro": {
-      "h": "a999e87fef85",
-      "t": "drawDB 是免费开源的数据库图编辑器。"
+      "h": "a43dc223806a",
+      "t": "drawDB 是一款免费开源编辑器，适合独立设计数据库。您可以边输入 DBML，边手动移动表格。"
     },
     "alt:dbdiagram-io:app:drawdb.slides[0].alt": {
       "h": "7011cd84bfa8",
@@ -140,25 +140,25 @@
       "h": "335205aac0b4",
       "t": "drawDB 中一个虚构植物园数据库的十一张关联表，左侧是表格列表，右侧是结构图"
     },
-    "alt:dbdiagram-io:app:drawdb.slides[2].caption": {
-      "h": "41c5c30e04c5",
-      "t": "数据库是虚构的。"
-    },
     "alt:dbdiagram-io:app:drawdb.slides[3].alt": {
       "h": "fe4b6d92eb6a",
       "t": "drawDB 中一个虚构的航班数据库，DBML 文本在关系图旁，底部输入了 crew_members 表"
     },
-    "alt:dbdiagram-io:app:drawdb.slides[3].caption": {
-      "h": "41c5c30e04c5",
-      "t": "数据库是虚构的。"
+    "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
+      "h": "36884e8b02b3",
+      "t": "在 drawDB 中，为虚构的 harbor_ferries 表在 Structure 面板的字段编辑器中输入字段名。"
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
+      "h": "36884e8b02b3",
+      "t": "在 drawDB 中，为虚构的 harbor_ferries 表在 Structure 面板的字段编辑器中输入字段名。"
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "5a27296d30f6",
       "t": "**drawDB 是用 DBML 单人设计新 schema 的不错免费选择，但把现有的 dbdiagram.io 文件搬过来可能会丢掉部分 schema。**"
     },
     "alt:dbdiagram-io:app:drawdb.rev.good[0]": {
-      "h": "b285ed88d518",
-      "t": "**早期的网页编辑器示例中，表格颜色和注释保留了下来。** drawDB 的网页编辑器保留了表格颜色，并能从 DBML 读取表和列的注释，不过分组和便签没有保留。"
+      "h": "5aab530750cd",
+      "t": "**您可以在列旁边添加备注。** 在之前的示例中，drawDB 能从 DBML 中读取表格颜色以及表格和列备注。分组和便笺没有导入。"
     },
     "alt:dbdiagram-io:app:drawdb.rev.good[1]": {
       "h": "81d9ad8d587f",
@@ -241,8 +241,8 @@
       "t": "drawDB 发行说明"
     },
     "alt:dbdiagram-io:app:chartdb.intro": {
-      "h": "c9e1ca5d21f2",
-      "t": "ChartDB 是面向从 SQL 开始的人的开源数据库图编辑器。"
+      "h": "e793387dcf9d",
+      "t": "ChartDB 是一款开源图表编辑器，适合从 SQL 开始并希望最后再次导出 SQL 的用户。请仔细检查导入的 DBML。"
     },
     "alt:dbdiagram-io:app:chartdb.slides[0].alt": {
       "h": "10d5b3df212c",
@@ -380,61 +380,17 @@
       "h": "a63607e283df",
       "t": "20 份应用设计中，7 份在 ChartDB 中打不开，能打开的 13 份里有 12 份丢失了让某些文本框从空开始的设置。这 13 份没有表格间链接，所以链接仍未测试。"
     },
-    "alt:dbdiagram-io:cred[0].text": {
-      "h": "afbe9b16da30",
-      "t": "drawDB 图片：植物园和航班数据库是我们虚构的。hosts 表片段展示的是 drawDB 自己的示例。"
-    },
-    "orig:dbdiagram-io:plans": {
-      "h": "47bae4b76e62",
-      "t": "dbdiagram.io **免费提供十张图**，一位编辑者、私有图和不限数量的查看者。Personal Pro 按年付费每月 $8。增加无限图数、版本历史、密码保护链接和与少数人共同编辑。Team 按年付费每月 $75，含三位编辑者。学生、教师和研究人员可免费获得一年的 Personal Pro。价格核查于 2026 年 12 月。"
-    },
-    "orig:dbdiagram-io:guideLink": {
-      "h": "dc93e4743069",
-      "t": "对比 dbdiagram.io 替代品"
-    },
-    "orig:dbdiagram-io:perf.summary": {
-      "h": "9241e80ca86e",
-      "t": "对于 2,000 张表的数据库，drawDB 让我们在重新打开图后更早回来工作（26 秒，ChartDB 为 34 秒），整理表格也更快（7 秒，ChartDB 为 30 秒）。导入 SQL 文件后 ChartDB 更快，约 10 秒，drawDB 为 32 秒。drawDB 中图每次都在两秒内出现，但页面随后会停滞一段时间。我们的时间包括这段等待。小图的感觉可能完全不同。dbdiagram.io 不在这次测试中。"
-    },
-    "orig:dbdiagram-io:perf.scope": {
-      "h": "aecd04a902a6",
-      "t": "页面恢复可用前的中位时间，每项三轮 · 2026 年 12 月 26 日"
-    },
-    "orig:dbdiagram-io:perf.method": {
-      "h": "64b79b1f6cd2",
-      "t": "我们在本地从源码运行 drawDB 1.9.0 和 ChartDB 1.21.0 的公开版本。Get 安装的是稍有不同的 drawDB 版本。ChartDB 网站要求在较长会话中登录。我们让 Mac 断网，给两个应用同一个虚构数据库：2,000 张表、7,999 列和 1,999 条链接。2026 年 12 月 26 日，我们在一台租来的 Mac mini (M4、10 核、16 GB 内存、macOS 27.0.1) 上用没有可见窗口的 Chrome 159 测试。每项工作取三次中的中间时间，扣分前每项工作允许十分之一秒。"
-    },
-    "orig:dbdiagram-io:perf.limits": {
-      "h": "92c46bd0106d",
-      "t": "每次计时从点击 Import、从重新加载，或排列的第一次点击开始，到页面恢复可用为止：成品图在那里、页面有反应，且接下来两秒内不会开始超过一秒的冻结。如果冻结开始，以它的结束时间为准。成品图在 drawDB 中更早出现，导入 1.5 秒、重载 1.7 秒、排列 1.3 秒。在 ChartDB 中分别是 10.1、34.4 和 29.7 秒。这些时间不计入评分。drawDB 图出现后页面停止反应：导入后约 6 秒然后 22 秒，重载后约 24 秒，排列后约 5 秒。ChartDB 页面也会停止反应超过 20 秒，发生在重载和排列时，图还没有完成。重载后，ChartDB 约 12 秒显示表格框，还没有它们的列。排列不是从同一张图开始的。drawDB 从 2,000 张乱序的表开始，ChartDB 从 SQL 导入后的自己的一条长条开始，因为它无法加载已保存的布局。drawDB 需要一次点击，ChartDB 需要两次。我们测量了图区域和页面是否有反应。选中轮廓、工具提示和状态文字不计。断网时，drawDB 的几个图标和 ChartDB 的网页字体缺失。表格和链接是完整的。独立 AI 阅读者在不知道应用和时间的情况下比较了图片。"
-    },
-    "orig:dbdiagram-io:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "我们如何计时，以及全部运行结果"
-    },
-    "orig:dbdiagram-io:st:drawdb-empty-default.heading": {
-      "h": "aef457dcd20b",
-      "t": "图能打开时，还能丢什么？"
-    },
-    "orig:dbdiagram-io:st:drawdb-empty-default.body": {
-      "h": "be1eb07cf7ff",
-      "t": "**空字符串和没有默认值是不同的设置。** 在我们的 DBML 样本中，Agent-Native 安装的 drawDB 版本丢掉了文本列上的空默认值。它在第二份副本中保留了非空值。使用这张图前请检查列设置。"
-    },
-    "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "我们虚构的小 books 表在 Get 安装的 drawDB 版本中，note 列的设置打开着，Default 字段为空"
-    },
-    "orig:dbdiagram-io:st:drawdb-empty-default.credit[0]": {
-      "h": "aafdfa6878ce",
-      "t": "我们自己的示例，books 表是虚构的。"
+    "cmp:dbdiagram-io:gridIntro": {
+      "h": "434699b192af",
+      "t": "**两款免费编辑器都支持对表格分组。** dbdiagram.io 将分组功能放在付费方案中，但对于一起编辑的小团队来说，费用可能更低。"
     },
     "cmp:dbdiagram-io:takeaway": {
-      "h": "d4d9c084be5a",
-      "t": "**换到 drawDB：**如果你靠输入 DBML 单人设计数据库、想免注册拿到 SQL，或者喜欢打字和点击混用。它边输边重绘。检查副本前请保留原始 DBML：16 份已发表图中只有 2 份在重命名后于 drawDB 中完整回来。\n\n**换到 ChartDB：**如果你从 SQL 文件或在线数据库开始，最后还想要 SQL 回来。它可导入 SQL 文件、DBML 和你在自己数据库里运行一条查询的结果，无需账户即可写出 SQL。带入 DBML 时请检查副本：20 份设计中有 7 份打不开。你可以用鼠标添加表格、区域和注释。\n\n**留在 dbdiagram.io：**如果你与少数同事一起做图、在 VS Code 里放 DBML 文件，或从同一份文本发布文档。小团队中，那里一个付费账户可能比每个人一个 drawDB 席位更便宜。\n\n拿不准？把一张真实的图带进 drawDB 或 ChartDB 看看。两边都不需要账户。"
+      "h": "69e398a259cd",
+      "t": "如果您独自设计数据库、通过输入 DBML 来操作，想要无需注册即可使用 SQL，或喜欢把输入和点击操作结合起来，可以切换到 drawDB。您输入时，图表会同步重绘。**请保留原始 DBML，直到您检查完副本。** 我们的大多数图表在 drawDB 中重命名后都有内容丢失。\n\n如果您从 SQL 文件或实时数据库开始，并希望最后拿到 SQL，可以切换到 ChartDB。它能导入 SQL 文件、DBML 和数据库中某条查询的结果，还能在无需账号的情况下导出 SQL。我们有些 DBML 设计根本无法打开。您可以用鼠标添加表格、区域和备注。\n\n如果您与几位同事一起处理图表、在 VS Code 中保存 DBML 文件，或用同一份文本发布文档，可以继续使用 dbdiagram.io。对于小团队，在这里购买一个付费账号，费用可能低于为每个人购买 drawDB 席位。\n\n还不确定？把一张实际使用的图表导入 drawDB 或 ChartDB 试试。两者都无需账号即可体验。"
     },
     "cmp:dbdiagram-io:method": {
-      "h": "911e290c5939",
-      "t": "dbdiagram.io 是它自身格式的参照，所以我们没有单独测试它。在总体中它算满分。\n\n我们在 drawDB 的网页编辑器中往一个虚构数据库加了表格，不需要登录。我们还导入了一个 PostgreSQL 文件，并把一张图保存为 PNG。dbdiagram.io 的功能依据其文档、定价页和用户报告，并亲自试了它的自动布局。我们无法核实 dbdiagram.io 能否在你自己的服务器上运行，所以没有为此计分。它的“功能”评分无论如何都是 C。\n\n我们用脚本把自己应用中的 20 份数据库设计转成 SQL。我们把每个 SQL 文件导入 dbdiagram.io，并从其编辑器中保存 DBML 文本，因为它的导出菜单没有 DBML。我们检查了能否把 DBML 导入 drawDB、重命名一列、导出 DBML 并在两个编辑器中重新打开，而不丢数据库结构的其他任何部分。在一份设计中，一个由三列组成的键从 drawDB 回来时被写在每一列上，而不是一行上。dbdiagram.io 仍显示相同的三个键列。这些文件来自我们的脚本，所以只报告计数，不给字母评级。\n\n我们从 24 份已发表设计开始，19 份 SQL、5 份 DBML。我们取了 dbdiagram.io 打开的 16 份设计中的 DBML，在 drawDB 里试。打开的 6 份中，我们重命名一列，导出 DBML，尝试在两个编辑器里重新打开每份导出。16 份中只有 2 份完整回来。字母评级需要 20 份已发表设计，所以这项计数与我们自己应用的 20 份设计分开报告。加载 dbdiagram.io 前，我们屏蔽了 Sentry、Crisp 和 community.dbdiagram.io。三者之中，页面只尝试联系 Sentry。\n\ndrawDB 和 dbdiagram.io 中仅付费套餐有的功能各得半分。\n\n关于 ChartDB 的说法来自其代码、文档、问题列表和定价页，阅读于 2026 年 12 月 24 日。配图我们运行了其开源版 1.21.0，打开一个虚构航空数据库并导出为 SQL。我们也运行了该版本的自己的副本做文件测试。我们粘贴了自己应用中 20 份数据库设计的 DBML 文本，重命名一列，重新加载页面，把 DBML 复制出来。我们与原件对比，并在 ChartDB 中再次打开，但不在 dbdiagram.io 中打开。两个文件停在 dbdiagram.io 写入的“Checks”区块，三个停在“<?”，即它用来表示某些表格间链接的符号，两个停在一个使用公式的索引上。我们没有亲自测试它的其他功能。托管 Team 套餐是其开发方列出协作、迁移、版本和 AI 助手之处，所以那些行是部分评级。托管免费套餐允许一个最多 10 张表的数据库。用 Docker 运行自己的副本可以避开该限制。"
+      "h": "327ef3bcbeb8",
+      "t": "dbdiagram.io 是其自有格式的参考标准，因此我们没有单独测试它。在总体评分中按满分计算。\n\n我们在 drawDB 网页编辑器中设计了一个虚构数据库，无需登录；还导入了一个 PostgreSQL 文件，并将图表保存为 PNG。评估 dbdiagram.io 的功能时，我们查阅了它的文档、价格页面和用户反馈，并亲自试用了自动布局。我们无法确认 dbdiagram.io 是否能在您自己的服务器上运行，因此这一项没有给分。无论如何，它的功能评分都是 C。\n\n我们用脚本将自有应用中的 20 个数据库设计转换成 SQL。我们把每个 SQL 文件都导入 dbdiagram.io，并从其编辑器中保存 DBML 文本，因为它的 Export 菜单不提供 DBML。我们检查了能否将 DBML 导入 drawDB、重命名一列、导出 DBML，并在两款编辑器中重新打开且不丢失数据库结构中的其他内容。有一个设计中的三列组成的键，从 drawDB 导出后变成了分别写在每列上的定义。dbdiagram.io 仍显示相同的三列键。由于这些文件来自我们的脚本，我们只报告数量，不给字母等级。\n\n我们从 24 个已发布的设计开始，其中 19 个为 SQL，5 个为 DBML。我们取出 dbdiagram.io 能打开的 16 个设计中的 DBML，并在 drawDB 中试用。其中 6 个能打开，我们重命名一列、导出 DBML，再尝试在两款编辑器中重新打开每个导出文件。16 个设计中只有 2 个完整保留。只有已发布的设计计入评分。在加载 dbdiagram.io 之前，我们拦截了 Sentry、Crisp 和 community.dbdiagram.io。网页只尝试联系了这三者中的 Sentry。\n\ndrawDB 和 dbdiagram.io 中仅付费方案提供的功能，每项各得半分。\n\n关于 ChartDB 的内容来自其代码、文档、问题列表和价格页面，查阅日期为 December 24, 2026。截图方面，我们运行了其开源版本 1.21.0，打开一个虚构的航空公司数据库并将其导出为 SQL。文件测试也使用了我们自己的该版本副本。我们粘贴了自有应用中 20 个数据库设计的 DBML 文本，重命名一列，重新加载页面并复制导出的 DBML。我们将其与原稿进行了比较，并在 ChartDB 中再次打开，但没有在 dbdiagram.io 中打开。20 个设计中有 7 个无法打开。有两次 ChartDB 显示文本没有问题，但点击 Import 后毫无反应。成功打开的 13 个设计保留了表格、字段、类型和键。12 个设计丢失了一个用于设置部分文本字段初始值为空的选项。这 13 个设计都没有表间链接，因此我们无法检查这些链接。\n\n两个文件卡在 dbdiagram.io 写入的 “Checks” 块，三个卡在 “<?”（它用于表示部分表间链接），还有两个卡在使用公式的索引处。我们没有亲自测试它的其他功能。其开发者将协作、迁移、版本管理和 AI 助手列为托管 Team 方案的功能，因此这些评分项只计部分分数。免费托管方案允许一个数据库，最多包含 10 个表格。用 Docker 运行自己的副本则没有这个限制。"
     },
     "cmp:dbdiagram-io:row:type-to-draw.note": {
       "h": "27f3bbc17f85",
@@ -589,12 +545,12 @@
       "t": "页面恢复可用前的中位时间，每项三轮 · 2026 年 12 月 26 日"
     },
     "cmp:dbdiagram-io:trial.summary": {
-      "h": "9241e80ca86e",
-      "t": "对于 2,000 张表的数据库，drawDB 让我们在重新打开图后更早回来工作（26 秒，ChartDB 为 34 秒），整理表格也更快（7 秒，ChartDB 为 30 秒）。导入 SQL 文件后 ChartDB 更快，约 10 秒，drawDB 为 32 秒。drawDB 中图每次都在两秒内出现，但页面随后会停滞一段时间。我们的时间包括这段等待。小图的感觉可能完全不同。dbdiagram.io 不在这次测试中。"
+      "h": "00eb61796ce8",
+      "t": "对于经常需要重新查看的大型图表，**drawDB 让我们在重新打开或重新排列表格后更快恢复工作。** 导入 SQL 文件后，ChartDB 的响应更快，约需 10 秒，而 drawDB 需要 32 秒。\n\ndrawDB 每次都在两秒内显示图表，但随后页面会有一段时间无响应。我们的计时包含了这段等待时间。\n\n较小的图表表现可能不同。我们没有为 dbdiagram.io 计时。"
     },
     "cmp:dbdiagram-io:trial.method": {
-      "h": "68492ed3451a",
-      "t": "我们在本地从源码运行 drawDB 1.9.0 和 ChartDB 1.21.0 的公开版本。Get 安装的是稍有不同的 drawDB 版本。ChartDB 网站要求在较长会话中登录。我们让 Mac 断网，给两个应用同一个虚构数据库：2,000 张表、7,999 列和 1,999 条链接。2026 年 12 月 26 日，我们在一台租来的 Mac mini (M4、10 核、16 GB 内存、macOS 27.0.1) 上用没有可见窗口的 Chrome 159 测试。每项工作取三次中的中间时间，扣分前每项工作允许十分之一秒。每次计时从点击 Import、从重新加载，或排列的第一次点击开始，到页面恢复可用为止：成品图在那里、页面有反应，且接下来两秒内不会开始超过一秒的冻结。如果冻结开始，以它的结束时间为准。成品图在 drawDB 中更早出现，导入 1.5 秒、重载 1.7 秒、排列 1.3 秒。在 ChartDB 中分别是 10.1、34.4 和 29.7 秒。这些时间不计入评分。drawDB 图出现后页面停止反应：导入后约 6 秒然后 22 秒，重载后约 24 秒，排列后约 5 秒。ChartDB 页面也会停止反应超过 20 秒，发生在重载和排列时，图还没有完成。重载后，ChartDB 约 12 秒显示表格框，还没有它们的列。排列不是从同一张图开始的。drawDB 从 2,000 张乱序的表开始，ChartDB 从 SQL 导入后的自己的一条长条开始，因为它无法加载已保存的布局。drawDB 需要一次点击，ChartDB 需要两次。我们测量了图区域和页面是否有反应。选中轮廓、工具提示和状态文字不计。断网时，drawDB 的几个图标和 ChartDB 的网页字体缺失。表格和链接是完整的。独立 AI 阅读者在不知道应用和时间的情况下比较了图片。"
+      "h": "7d9516fbe264",
+      "t": "我们从源码在本地运行了公开版本 drawDB 1.9.0 和 ChartDB 1.21.0。通过 Get 安装的 drawDB 版本略有不同。ChartDB 网站在较长的会话中会要求您登录。我们断开 Mac 的网络连接，并给两款应用提供相同的虚构数据库，其中包含 2,000 个表格、7,999 列和 1,999 个链接。测试于 December 26, 2026 在一台 Mac mini（M4，10 核，16 GB 内存，macOS 27.0.1）上进行，使用 Chrome 159，窗口不可见。每项任务计时三次，取中间值；每项任务先扣除十分之一秒。计时从点击 Import、重新加载页面或首次点击排列开始，到页面再次可以使用为止：完整图表已显示、页面有响应，并且接下来的两秒内没有开始超过一秒的卡顿。如果发生卡顿，则计入卡顿结束时间。drawDB 显示完整图表更快：导入后 1.5 秒、重新加载后 1.7 秒、排列后 1.3 秒。ChartDB 分别用了 10.1、34.4 和 29.7 秒。这些时间不计入评分。图表显示后，drawDB 页面会停止响应：导入后分别约 6 秒和 22 秒，重新加载后约 24 秒，排列后约 5 秒。ChartDB 页面也会在重新加载和排列时停止响应超过 20 秒，此时图表还未显示。重新加载后，ChartDB 约 12 秒后显示表格框，但其中仍没有列。排列操作的起始图并不相同。drawDB 从杂乱分布的 2,000 个表格开始；ChartDB 从导入 SQL 后形成的长条布局开始，因为它无法加载已保存的布局。drawDB 需要点击一次，ChartDB 需要点击两次。我们测量了图表区域和页面响应情况，不计选中轮廓、工具提示和状态文本。断网后，drawDB 的几个图标和 ChartDB 的网页字体无法显示。表格和链接都完整保留。我们让独立的 AI 阅读者在不知道应用名称和用时的情况下比较截图。"
     },
     "cmp:dbdiagram-io:trial.gn[drawDB]": {
       "h": "81358e785efa",
@@ -604,17 +560,89 @@
       "h": "81358e785efa",
       "t": "两项速度评分都很接近，测试后我们改了一条规则。起初我们图出现且页面第一次有反应时就停表。后来我们发现 drawDB 页面在导入后会再次停止反应，约 22 秒。我们确认了这在没有我们的录制时也会发生。现在计时只在接下来两秒内没有长冻结时停止，两个应用、三项工作都一样。一个既不知道应用也不知道时间的 AI 模型推荐了这条规则。按第一条规则 drawDB 会得 A，ChartDB 会得 D。如果我们只等一秒看有没有另一次冻结，drawDB 会得 A，ChartDB 会得 C。"
     },
+    "cmp:dbdiagram-io:qa[0][0]": {
+      "h": "fddbfb4b353a",
+      "t": "ChartDB 能打开我的 dbdiagram.io 图表吗？"
+    },
+    "cmp:dbdiagram-io:qa[0][1]": {
+      "h": "6ea3070d609b",
+      "t": "**不太可靠。** ChartDB 有时会接受 DBML 文本，但选择 Import 后没有任何反应。即使图表能打开，也请检查文本字段的默认值。"
+    },
+    "cmp:dbdiagram-io:qa[0][2]": {
+      "h": "cd112c165a26",
+      "t": "ChartDB 代码中的导入选项"
+    },
+    "cmp:dbdiagram-io:qa[1][0]": {
+      "h": "e799ae71da19",
+      "t": "drawDB 能打开我的 dbdiagram.io 图表吗？"
+    },
+    "cmp:dbdiagram-io:qa[1][1]": {
+      "h": "e807b8a221d1",
+      "t": "**请保留原始 DBML。** 在 drawDB 中重命名后，有些副本无法重新打开，另一个副本则丢失了键定义。切换前请检查键和列的默认值。"
+    },
+    "cmp:dbdiagram-io:qa[1][2]": {
+      "h": "28617e55a868",
+      "t": "dbdiagram.io 文本的工作方式"
+    },
+    "cmp:dbdiagram-io:qa[2][0]": {
+      "h": "a45531c792d8",
+      "t": "在免费版 drawDB 中分享私人设计安全吗？"
+    },
+    "cmp:dbdiagram-io:qa[2][1]": {
+      "h": "c85783c0e31f",
+      "t": "**请将文件直接发给需要的人。** drawDB 的代码显示，打开 Share 时，文件副本可能会在您发送链接之前上传到网上。dbdiagram.io 表示，新建图表默认是私密的。"
+    },
+    "cmp:dbdiagram-io:qa[2][2]": {
+      "h": "6d490c2eb895",
+      "t": "drawDB 如何分享图表"
+    },
+    "cmp:dbdiagram-io:qa[3][0]": {
+      "h": "ff8a4bb94276",
+      "t": "免费版 drawDB 会把我的作品存在哪里？"
+    },
+    "cmp:dbdiagram-io:qa[3][1]": {
+      "h": "4dab88dc309c",
+      "t": "**在您使用的浏览器中。** 清除该浏览器的数据可能会删除图表。更换电脑或清理浏览器前，请保存 drawDB 项目文件。每张图表都请放在单独的标签页中。"
+    },
+    "cmp:dbdiagram-io:qa[3][2]": {
+      "h": "1191f76b7bf5",
+      "t": "双标签页故障"
+    },
+    "cmp:dbdiagram-io:qa[4][0]": {
+      "h": "304b59bad86b",
+      "t": "团队协作处理图表要多少钱？"
+    },
+    "cmp:dbdiagram-io:qa[4][1]": {
+      "h": "0722c36e7f6c",
+      "t": "**对于小团队，dbdiagram.io 的费用可能更低。** 按年付费时，Personal Pro 每月 $8，可邀请最多四位免费编辑者共同编辑图表。drawDB 的 Team Pro 按年付费时，每位编辑者每月 $14。"
+    },
+    "cmp:dbdiagram-io:qa[4][2]": {
+      "h": "78c048018fc1",
+      "t": "谁可以在 dbdiagram.io 中编辑"
+    },
+    "cmp:dbdiagram-io:qa[5][0]": {
+      "h": "4957d33b85c4",
+      "t": "谁适合继续使用 dbdiagram.io？"
+    },
+    "cmp:dbdiagram-io:qa[5][1]": {
+      "h": "cacce9718a77",
+      "t": "**如果同事会打开您的图表，或项目中保存着 DBML 文件，就适合继续使用。** 它的分享功能、VS Code 扩展和文档网站都使用同一份文本。如果您独自设计、想要无需注册即可使用 SQL，或喜欢把输入和点击操作结合起来，可以切换到 drawDB。如果您从 SQL 文件或实时数据库开始，并希望最后拿到 SQL，可以切换到 ChartDB。"
+    },
+    "cmp:dbdiagram-io:qa[5][2]": {
+      "h": "e0ca338739e9",
+      "t": "无需账号即可试用 drawDB"
+    },
     "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.s": {
-      "h": "28216729d4f4",
-      "t": "我们还没有给 dbdiagram.io 计时。"
+      "h": "069845512edb",
+      "t": "dbdiagram.io 运行在开发者的网站上；我们则在一台断网的 Mac 上运行 drawDB 和 ChartDB 并进行计时。dbdiagram.io 的用时会包含其服务器和网络连接所花的时间。"
     },
     "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
     },
     "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.s": {
-      "h": "99a07e9c1cd0",
-      "t": "我们还没有核实 dbdiagram.io 评分用户反馈所需的 40 条一手意见。"
+      "h": "e9d0108681fc",
+      "t": "我们尚未核实 dbdiagram.io 获得用户反馈评分所需的 10 条第一手意见。"
     },
     "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.st": {
       "h": "a1854e1350e4",
@@ -629,24 +657,16 @@
       "t": "未评分"
     },
     "gr:alternatives/dbdiagram-io:drawDB:User feedback.s": {
-      "h": "67f6dd4fd5a7",
-      "t": "我们还没有核实 drawDB 评分用户反馈所需的 40 条一手意见。"
+      "h": "e32377c60c4a",
+      "t": "我们尚未核实 drawDB 获得用户反馈评分所需的 10 条第一手意见。"
     },
     "gr:alternatives/dbdiagram-io:drawDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "报告太少"
     },
-    "gr:alternatives/dbdiagram-io:ChartDB:Compatibility.s": {
-      "h": "b2a68d0fc18e",
-      "t": "我们无法给字母评级，因为 SQL 是脚本从我们自己应用的设计生成的。"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
     "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "1c30a1d75405",
-      "t": "我们还没有核实 ChartDB 评分用户反馈所需的 40 条一手意见。"
+      "h": "fea25d852e59",
+      "t": "我们尚未核实 ChartDB 获得用户反馈评分所需的 10 条第一手意见。"
     },
     "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
       "h": "a1854e1350e4",

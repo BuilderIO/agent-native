@@ -132,7 +132,6 @@ export const figma: GuideData = {
         sources: [
           help + "15023124644247-Guide-to-Dev-Mode-in-Figma",
           figcraft + "docs/dev-mode-parity.md",
-          "https://github.com/open-pencil/open-pencil/blob/c67206c77864d0c4cf45d5852e217cc20943f676/src/app/automation/mcp/runtime.ts",
           compat,
           design,
         ],
@@ -246,6 +245,12 @@ export const figma: GuideData = {
           href: "https://discourse.opensourcedesign.net/t/a-small-tool-for-sketching-uis-wip-concept/3916/27",
         },
       ],
+    },
+  ],
+  links: [
+    {
+      label: "OpenPencil’s local MCP server",
+      href: "https://github.com/open-pencil/open-pencil/blob/c67206c77864d0c4cf45d5852e217cc20943f676/src/app/automation/mcp/runtime.ts",
     },
   ],
   questions: [

@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "44a18eddf251",
-      "t": "**如果你会跟进谁读了哪张幻灯片，Pitch 值得付费。** DeckCraft 告诉不了你这些，我们在 **Open Slide** 里也没法确认，但两者都免费：**DeckCraft** 让你留在 PowerPoint 文件里，Open Slide 把演示文稿发到你自己的网站上。"
+      "h": "ac8e5f012e9e",
+      "t": "如果您要编辑 PowerPoint 文件，请选择 DeckCraft；如果您想在自己的网站上发布新演示文稿，请选择 **Open Slide**。如果需要多人同时编辑，或需要了解客户看过哪些幻灯片，请继续使用 Pitch。"
     },
     "alt:pitch:overview": {
-      "h": "232d44e3f0ee",
-      "t": "**DeckCraft** 适合有 PowerPoint 演示文稿要继续做的人。**Open Slide** 适合已经在用 AI 编程智能体、想把演示文稿当文件保管的人。"
+      "h": "2715cdfa8eb9",
+      "t": "**DeckCraft 适合需要继续处理现有 PowerPoint 演示文稿的人。** Open Slide 适合已经使用 AI 编程代理，并希望将演示文稿作为文件保存在自己设备上的人。"
     },
     "alt:pitch:orig.intro": {
-      "h": "bcc60709f7f5",
-      "t": "Pitch 是一款在线演示应用，为把演示文稿发给投资者、客户和伙伴的团队而设计。"
+      "h": "06bc005f1ca2",
+      "t": "Pitch 是一款在线演示文稿应用，**适合向投资者、客户和合作伙伴发送演示文稿的团队**。"
     },
     "alt:pitch:orig.slides[0].alt": {
       "h": "90200b6bdbc8",
@@ -69,8 +69,8 @@
       "t": "离开时我能把演示文稿从 Pitch 里带走吗？"
     },
     "alt:pitch:orig.rev.qa[0].a": {
-      "h": "5ca2eb1d6d01",
-      "t": "**可以，一次一份。** PDF 在每个套餐都能用，免费套餐带一个小水印。PowerPoint 需要付费套餐，所以先确认你的套餐包含它。动画会丢，你上传的视频会变成静态图片。"
+      "h": "762a0bfd3c2b",
+      "t": "**可以，但每次只能导出一个。** 所有套餐都支持导出 PDF，免费套餐导出的文件会带有小水印。\n\n导出 PowerPoint 需要付费套餐。动画会消失，上传的视频会变成静态图片。"
     },
     "alt:pitch:orig.rev.qa[0].sources[0]": {
       "h": "e5e40c55ae95",
@@ -105,8 +105,8 @@
       "t": "Pitch 关于导入"
     },
     "alt:pitch:app:deckcraft.intro": {
-      "h": "199585dd64b1",
-      "t": "这里的图片是 DeckCraft for Mac。Get 安装网页版，用不了你电脑上装好的字体。如果你得匹配公司模板，这一点很重要。"
+      "h": "2f4008edc8e8",
+      "t": "DeckCraft 是一款可免费使用的编辑器，适合处理现有 PowerPoint 演示文稿。Get 安装的版本**无法使用电脑上的字体**，因此请仔细检查公司模板。"
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
       "h": "c0a95797c71f",
@@ -193,8 +193,8 @@
       "t": "Claude 或 ChatGPT 能在 DeckCraft 里做演示文稿吗？"
     },
     "alt:pitch:app:deckcraft.rev.qa[2].a": {
-      "h": "bce8ff025339",
-      "t": "**外部智能体可以，如果你接入一个的话。** DeckCraft 的制作者说 AI 智能体能通过 MCP 用到每一个按钮，MCP 是一种把 AI 接到其他应用的通用方式。这里没有内置助手。"
+      "h": "65cade9da015",
+      "t": "**您可以连接外部编程代理。** DeckCraft 没有内置助手，但开发者表示，代理可以通过 MCP 连接操作所有按钮。"
     },
     "alt:pitch:app:deckcraft.rev.qa[2].sources[0]": {
       "h": "68ffa80d5725",
@@ -213,8 +213,8 @@
       "t": "DeckCraft 关于演讲者视图"
     },
     "alt:pitch:app:openslide.intro": {
-      "h": "b3a999706eb5",
-      "t": "Open Slide 是一款免费的浏览器幻灯片编辑器，终端版能让 AI 智能体把幻灯片写成代码。"
+      "h": "82db73c6f049",
+      "t": "Open Slide 免费，适合制作新演示文稿。您可以在 Agent-Native 中手动编辑，也可以**使用终端版本生成 AI 初稿**。"
     },
     "alt:pitch:app:openslide.slides[0].alt": {
       "h": "09c90eec24aa",
@@ -241,8 +241,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "alt:pitch:app:openslide.rev.intro": {
-      "h": "05cd76b95aab",
-      "t": "Open Slide 适合已经在用 Claude Code 或 Codex 的人，其 AI 部分需要终端版，不是 Get 安装的那个版本。"
+      "h": "81f355500693",
+      "t": "**Open Slide 适合制作新演示文稿和自定义设计。** 您可以在 Agent-Native 中手动编辑，也可以使用终端版本，通过 Claude Code 或 Codex 起草幻灯片。"
     },
     "alt:pitch:app:openslide.rev.good[0]": {
       "h": "920a85a8398f",
@@ -337,8 +337,8 @@
       "t": "你的 Pitch 演示文稿能打开吗？"
     },
     "alt:pitch:compat.body": {
-      "h": "364c155d5f8b",
-      "t": "**只有 DeckCraft 能给老 Pitch 演示文稿找个去处，而且还得通过付费 Pitch 套餐里的 PowerPoint 导出。** 要预期重做动画，并替换上传的视频，那些过来只是静态图片。"
+      "h": "0b712c523289",
+      "t": "**请在 Pitch 中保留原稿。** 付费版 Pitch 可以导出 PowerPoint 文件供 DeckCraft 使用，但我们没有测试这种转换。\n\n动画需要重新制作，上传的视频也需要替换，因为它们会变成静态图片。Open Slide 无法导入导出的演示文稿。"
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",
@@ -389,80 +389,24 @@
       "t": "我们在 Open Slide 里没找到 PowerPoint 导入器，所以要计划把那些演示文稿重搭一遍。"
     },
     "alt:pitch:cred[0].text": {
+      "h": "5d7631a1b57c",
+      "t": "星系图片：NASA 和 STScI"
+    },
+    "alt:pitch:cred[1].text": {
       "h": "d2cff8144ba1",
       "t": "Open Slide 图片：我们的 Agent-Native 版本。"
     },
-    "orig:pitch:plans": {
-      "h": "63b1b6346615",
-      "t": "Pitch **最多五人免费**，演示文稿数量不限。Plus 每月 $13 每人。Team 每月 $19，Business 每月 $25 每人。都是年付。详细浏览跟踪从 Team 开始。价格因国家而异，2026 年 12 月核查。"
-    },
-    "orig:pitch:guideLink": {
-      "h": "826448302e6b",
-      "t": "查看 Pitch 替代应用对比"
-    },
-    "orig:pitch:win.alt": {
-      "h": "5c09954e6c08",
-      "t": "Pitch for Mac 里打开的一张 NASA 星系幻灯片，左侧有缩略图"
-    },
-    "orig:pitch:slides[0].alt": {
-      "h": "90200b6bdbc8",
-      "t": "Pitch for Mac 里一张 NASA 星系幻灯片，左侧有缩略图，幻灯片周围有几个工具。"
-    },
-    "orig:pitch:slides[1].alt": {
-      "h": "50f1735f64b7",
-      "t": "Pitch 里选中星系幻灯片的标题，上方有一小条文字工具栏。"
-    },
-    "orig:pitch:ch[0].fit": {
-      "h": "0ffcd621d33d",
-      "t": "为了和任何人免费实时一起编辑"
-    },
-    "orig:pitch:ch[1].fit": {
-      "h": "fed1d41c6886",
-      "t": "为了偏爱用 Markdown 写幻灯片的开发者"
-    },
-    "orig:pitch:ch[2].fit": {
-      "h": "42f8dbcb7451",
-      "t": "为了在 Mac、iPhone 或 iPad 上做精致的演讲"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
-      "h": "2ec32c365507",
-      "t": "标题在每张上还会装得下吗？"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
-      "h": "85b332462c08",
-      "t": "扫一遍缩略图找紧挤的标题，再以全尺寸打开那些幻灯片。**DeckCraft for Mac 用已安装的字体。** 其文档提醒，网页版显示阿拉伯语或希伯来字母时可能会显示成方框。一位 Mac 用户也报告阿拉伯字体有问题。"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
-      "h": "225bb2a7c88c",
-      "t": "DeckCraft 里 NASA 演示文稿排成缩略图网格的样子"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
-      "h": "ca7ded8ee3ac",
-      "t": "NASA and STScI"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
-      "h": "c7fec40cffde",
-      "t": "一个不被识别的字体"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
-      "h": "f2c8e4b7f48d",
-      "t": "DeckCraft 的网页字体和语言支持"
+    "cmp:pitch:gridIntro": {
+      "h": "8e929c999fb0",
+      "t": "**Pitch 支持多人同时编辑一份演示文稿。** DeckCraft 可以打开现有 PowerPoint 文件，Open Slide 则可以让您在自己的网站上发布新演示文稿。"
     },
     "cmp:pitch:takeaway": {
-      "h": "1e0defb51f5c",
-      "t": "**如果演示文稿对你来说是销售工具，还是留在 Pitch。** 知道客户重读了价格幻灯片，这笔订阅就值了，两款免费应用都替代不了。还有，多人同时编辑时也留下来。\n\n**想要继续做 PowerPoint 演示文稿、想要熟悉的 PowerPoint 控制，或需要免费发 PowerPoint 文件，选 DeckCraft。**\n\n**如果主要自己做演示文稿，已经在用 Claude Code 或 Codex，而且想把演示文稿当文件保管、发布到自己网站成一页，选 Open Slide。**\n\n**如果你主要就是想停付费，**先试 Pitch 的免费套餐。"
+      "h": "037c91c081d8",
+      "t": "**如果您需要实时协作或跟进客户，请继续使用 Pitch。** DeckCraft 不会追踪访问情况；我们也无法确认 Open Slide 是否会追踪。\n\n如果您需要免费编辑和发送 PowerPoint 文件，请选择 DeckCraft。Open Slide 适合用编程代理起草新演示文稿，并发布到自己的网站上。\n\n如果您主要考虑费用，可以先试试 Pitch 的免费套餐。"
     },
     "cmp:pitch:method": {
-      "h": "9b47df4c40cc",
-      "t": "我们没找到把 PowerPoint 文件导入 Open Slide 的办法，所以兼容性给它 0 分。\n\n排除了一份年度回顾、并发现 7 月和 9 月没有发布后，Pitch 的开发等级从 A 降到了 B。\n\n我们把一份公开的 NASA PowerPoint 演示文稿导入 Pitch for Mac 2.158.0，看了它的封面和一张照片幻灯片。我们没有测试 Pitch 自身的文件。Pitch 能导出 PowerPoint 文件。我们在 Open Slide 2.6.0 的源码里没找到 PowerPoint 导入器。Open Slide 的其他功能来自其文档和 2.6.0 源码。Pitch 的功能、限制和价格来自其帮助中心和定价页。我们还没有评判任何一款应用里 AI 智能体写的幻灯片。DeckCraft 的功能来自其 0.20.0 版文档和代码，还有一个会加上实时编辑的未完成改动。我们为 PowerPoint 指南用 19 个已发布的 PowerPoint 文件测了它的网页版：12 个通过。那是数字，不是等级。我们还没试从 Pitch 导出的演示文稿。\n\n我们引用 Hacker News、GitHub 和 Figma Forum 的评论。缺陷报告和支持请求不计入等级。\n\n我们把 DeckCraft 和 Open Slide 互相比较，没有和 Pitch 比。幻灯片 1 到 31 是 NASA 关于 Roman 望远镜的公开演示文稿。我们重复了两次并改了图片，所以演示文稿有 93 张。没有任何加进来图片文件重复出现。在 12 张加进来的幻灯片上，左侧菜单显示镜像的文字。那来自我们改图片的方式。两款应用都一样，不是哪一款的缺陷。新图片在两款应用每一轮里都是不同的文件。三款应用跑在同一个浏览器配置文件中。我们已经用它测过 Pitch 和 Open Slide，但没用它测过 DeckCraft。计时前，每个应用都完整排练了一遍并试运行了一次。早先只用 31 张幻灯片测时没有等级，所以我们用了更大的一份。"
+      "h": "45f27e0a6ae7",
+      "t": "DeckCraft 的图片展示的是 Mac 应用。选择 Get 会安装网页版编辑器。\n\n我们没有找到将 PowerPoint 文件导入 Open Slide 的方法，因此 Compatibility 得分为零。\n\n在排除年度回顾后，我们发现 Pitch 在 7 月和 9 月都没有发布版本，因此 Development 评级从 A 降到了 B。\n\n我们将 NASA 公开的 PowerPoint 演示文稿导入 Pitch for Mac 2.158.0，并查看了封面和一张照片幻灯片。我们没有测试从 Pitch 本身导出的文件。Pitch 可以导出 PowerPoint 文件。我们在 Open Slide 的 2.6.0 源代码中没有找到 PowerPoint 导入功能。Open Slide 的其他功能信息来自其文档和 2.6.0 源代码。Pitch 的功能、限制和价格信息来自其帮助中心和定价页面。我们没有评估 AI 智能体在这些应用中制作幻灯片的效果。DeckCraft 的功能信息来自其文档、0.20.0 版本的代码，以及一项尚未完成的实时编辑功能改动。我们使用其网页版和 19 个已发布的 PowerPoint 文件测试了 PowerPoint 指南：其中 12 个通过了测试。我们没有试过从 Pitch 导出的演示文稿。\n\n我们引用了 Hacker News、GitHub 和 Figma Forum 上的评论。错误报告和支持请求不计入评级。\n\n速度测试中，第 1 到 31 张幻灯片来自 NASA 关于 Roman 望远镜的公开演示文稿。我们更换图片后重复了两遍，因此演示文稿共有 93 张幻灯片。没有重复使用任何添加的图片文件。在 12 张添加了图片的幻灯片中，左侧菜单显示的文字是镜像的。这是我们更换图片的方式造成的。三个应用中都出现了这种情况，并非任何一个应用的问题。每一轮使用的都是不同的图片文件。计时前，每个应用都先在不计时的情况下完成了全部三项操作，然后又进行了练习测试。此前仅使用 31 张幻灯片进行的测试没有得出评级，因此我们改用了更大的演示文稿。"
     },
     "cmp:pitch:row:live-editing.note": {
       "h": "6b847f021a11",
@@ -489,8 +433,8 @@
       "t": "Pitch 只能导入宽屏 PPTX 文件，而且部分内容可能丢失。我们的 NASA 封面保留了标志和标题，却丢了那张大望远镜图片。黑色背景变成了奶油色。我们在 Open Slide 2.6.0 源码里没找到 PowerPoint 导入器。DeckCraft 能打开和保存 PPTX 文件。"
     },
     "cmp:pitch:row:tables-and-charts.note": {
-      "h": "e20fd1ecd86c",
-      "t": "Pitch 能加可编辑表格和能自己填数字的可编辑图表。DeckCraft 能插入表格和图表，但编辑图表数据有限。我们还没确认 Open Slide 有可编辑表格或图表。"
+      "h": "5e8b4b09b3b2",
+      "t": "Pitch 可以添加可编辑表格，也可以添加可编辑图表并手动输入数据。DeckCraft 可以插入表格和图表，但编辑图表数据的功能有限。Open Slide 没有添加表格或图表的按钮，不过您或编程代理可以在幻灯片代码中编写它们。"
     },
     "cmp:pitch:row:pdf-export.note": {
       "h": "ff01cf7efc45",
@@ -625,20 +569,32 @@
       "t": "GitHub, 2026 (不计入统计)"
     },
     "cmp:pitch:trial.summary": {
-      "h": "0b33c244c912",
-      "t": "Open Slide 把 93 张的演示文稿导出 PDF 约用了八秒。DeckCraft 用了 42 秒。换图片在 Open Slide 里也更快，但两款打开演示文稿都在一秒左右。我们没法可靠地给 Pitch 换图计时。"
+      "h": "cbbf1a0e7df5",
+      "t": "将 93 张幻灯片导出为 PDF，Open Slide 约用 8 秒，DeckCraft 用 42 秒，Pitch 用 57 秒。替换 8 张图片，Open Slide 约用 1 秒，DeckCraft 用 3 秒，Pitch 用 28 秒。在 Pitch 中，新图片几乎立刻就会显示，但幻灯片平均需要约 3.5 秒才停止变化。三个应用打开演示文稿都不到 1.5 秒。"
     },
     "cmp:pitch:trial.method": {
-      "h": "5e2ba701ad34",
-      "t": "2026 年 12 月 24 日 · 我们在 Mac mini 上测试，它有 M4 芯片、10 核、16 GB，运行 macOS 26.6.2 和 Chrome 159。我们测了从终端装的 Open Slide 2.6.0 版和 DeckCraft 网页版 0.20.0 版，两者都在同一台 Mac 上的一个小服务器上运行，轮流测。打开和换图片各计三轮，PDF 计五轮。演示文稿是 NASA 关于 Roman Space Telescope 的公开 31 张演示文稿，再加上两组那些幻灯片的镜像或裁剪图片版。我们把 NASA 的 31 张扩到三倍，做一个比日常短演示更重的测试。DeckCraft 以约 51 MB 的 PowerPoint 文件打开了它。Open Slide 打不开 PowerPoint 文件，所以我们用自家格式重搭了这份演示文稿，幻灯片、图片和文字都一样。打开在第 1 张或其旁边能看到的预览最后一次变化时结束。我们没有等全部 93 张预览。在 Open Slide 里，它从点了演示文稿那一下开始。在 DeckCraft 里，它从选文件时开始。DeckCraft 从已经在运行的编辑器打开了演示文稿，这一点可能帮了它。Open Slide 从刚加载的演示列表开始。图片方面，我们替换了第 1、3、10、11、15、19、23 和 27 张上的一张。新图片是放大的 NASA 图片并加了噪点，每张最大 4.6 MB。我们把八次等待加总，每次从选文件到幻灯片停止变化。Open Slide 的保存时间算在里面，直到它说 “Saved”。DeckCraft 不保存，直接导出编辑后的演示文稿。PDF 方面我们用了编辑后的演示文稿，从最后一次导出点击计时，直到完成的文件 93 页进了下载文件夹。Open Slide 用 Chrome 自己的打印，我们的测试浏览器保存文件时不显示打印窗口，在那里你还会点 Save。两份 PDF 体积差别很大，Open Slide 约 73 MB，DeckCraft 约 414 MB。测试期间，macOS 在 Pitch 那一轮时找了更新，最久两分钟。它没有下载或安装任何东西。一位单独的 AI 读者在不看任何时间的情况下核查了记录的图片。九个序列中有两个，都来自 Pitch，幻灯片看起来完成的时间比我们计时器停止早了 50 ms 以上。那是我们的测量有问题，不是 Pitch 有问题。我们最初计划如果三款应用中有任何一款没通过检查，就不给等级。我们的计时器弄错了 Pitch 的两个步骤，所以 Pitch 没有等级。之后我们决定先在看任何时间之前比较另外两款。在幻灯片之间移动和打开菜单都不算在时间里。我们等 3 秒确保幻灯片停下来，这段时间也不算，后面的一个小加载步骤也不算。我们还去掉了 PDF 停止增长所花的那一秒。我们的计时器可能漏掉淡入最后那一步，每张图片约 17 ms。我们在操作前检查了应用在最前面，但没有全程录屏，所以一次短暂打断可能没被发现。"
+      "h": "37672966638d",
+      "t": "2026 年 12 月 26 日 · 我们在一台搭载 M4 芯片、10 核处理器和 16 GB 内存的 Mac mini 上测试，系统为 macOS 26.6.2，浏览器为 Chrome 159.0.8154.113。我们使用了网页版 Pitch 免费套餐、通过终端安装的 Open Slide 2.6.0，以及 DeckCraft 网页版 0.20.0。Pitch 需要联网运行，因此耗时取决于网络连接。另两个应用运行在同一台 Mac 上的一台小型服务器中。三个应用轮流进行了 3 轮测试。Pitch 的打开时间变化较大，因此它使用了第 4 和第 5 轮。之后才测试 Open Slide 和 DeckCraft；此时我们已经知道前几轮的耗时，而且它们没有与 Pitch 轮流测试。5 轮结果全部计入。仅看前三轮，评分也相同。演示文稿是 NASA 公开发布的 31 张幻灯片的 Roman Space Telescope 演示文稿，另加两组图片经过镜像或裁剪的相同幻灯片。我们将其扩展到 3 倍大小，以便测试比日常短演示更繁重的任务。Pitch 和 DeckCraft 使用的是约 51 MB 的 PowerPoint 文件，我们此前已将它导入 Pitch。Open Slide 无法打开 PowerPoint 文件，因此我们用相同的幻灯片、图片和文字，在其自有格式中重建了演示文稿。打开操作的计时终点，是第 1 张幻灯片或旁边可见预览中的最后一次变化。我们没有等全部 93 张预览加载完成。在 Pitch 和 Open Slide 中，计时从新加载的演示文稿列表中点击该文件开始。在 DeckCraft 中，计时从已运行的编辑器中选中文件时开始，这可能对它有利。替换图片时，我们分别替换了第 1、3、10、11、15、19、23 和 27 张幻灯片上的图片。新图片是放大并添加颗粒效果的 NASA 图片，每张最大 4.6 MB。我们将 8 次等待时间相加，每次从选择文件开始，到幻灯片停止变化为止。Pitch 会先清晰显示每张新图片，然后变模糊，再恢复清晰；我们的计时以最后一次变化为终点。如果在图片首次完整显示时就停止计时，Pitch 的 8 次等待总和约为 1.4 秒，而不是 28 秒，但三个应用的评分都不会改变。Open Slide 的保存时间计入在内，直到显示“Saved”为止。Pitch 会自动保存，且不会显示保存时间，因此结果中不计保存时间。DeckCraft 无需保存即可导出已编辑的演示文稿。导出 PDF 时，我们使用编辑后的演示文稿，从最后一次点击导出开始计时，直到成品文件出现在 Downloads 文件夹中。Pitch 在自己的服务器上生成 PDF，因此耗时包含下载时间。我们选择了高质量 PDF。免费套餐会在 93 张幻灯片之后额外添加一页。Open Slide 使用 Chrome 自带的打印功能；我们的测试浏览器保存文件时没有显示打印窗口，而在打印窗口中您还需要点击 Save。PDF 文件大小差异很大：Open Slide 约 73 MB，Pitch 约 307 MB，DeckCraft 约 414 MB。在查看每轮耗时之前，我们用脚本检查了每个已打开演示文稿和替换图片的最后一张图片，以及每个 PDF，并与我们自行绘制的幻灯片图像进行比对。结果全部正确。切换幻灯片和打开菜单所用时间不计入。我们等待 3 秒以确认幻灯片已经停止变化，这段时间也不计入。计时器可能会漏掉淡入淡出最后一个很浅的变化，每张图片约 17 ms。我们自己的检查最多占用 10 个处理器核心中的一个，Pitch 略多于另外两个应用。每秒约记录 4 次的日志显示，没有其他程序覆盖在浏览器前面，但日志可能漏掉更短暂的情况。"
+    },
+    "cmp:pitch:trial.gn[Open Slide]": {
+      "h": "628b42a40d81",
+      "t": "我们预先计划的一项检查会让 Open Slide 得到 C。我们没有采用它，因为它扣除的时间比部分等待时间还长。"
+    },
+    "cmp:pitch:trial.gn[DeckCraft]": {
+      "h": "f4e736eb0b20",
+      "t": "DeckCraft 的 D 分数接近 C。如果计时器在打开时以及 Open Slide 每次更换图片时都提前 57 ms 停止，而在 DeckCraft 中不提前停止，DeckCraft 就会得到 C。"
+    },
+    "cmp:pitch:trial.gn[Pitch]": {
+      "h": "6fc43ef062bc",
+      "t": "Pitch 需要联网运行，并在自己的服务器上生成 PDF，因此耗时取决于网络连接。新图片约 0.2 秒后首次完整显示，但之后幻灯片平均还会继续变化 3 秒以上。即使只计到图片首次显示，Pitch 仍会得到 D。"
     },
     "cmp:pitch:qa[0][0]": {
       "h": "1ebe3189b85a",
       "t": "有 Pitch 的免费替代应用吗？"
     },
     "cmp:pitch:qa[0][1]": {
-      "h": "efba2b5d65b6",
-      "t": "**两款免费应用都是开源的。** DeckCraft 是能打开 PowerPoint 文件的桌面编辑器。Open Slide 是浏览器编辑器，其终端版能配合 AI 智能体。Pitch 本身也有免费套餐，PDF 带水印，不能导出 PowerPoint。"
+      "h": "205a5c50a7fe",
+      "t": "**两个替代方案都免费且开源。** Pitch 也有免费套餐，但导出的 PDF 会带水印，而且无法导出 PowerPoint 文件。"
     },
     "cmp:pitch:qa[0][2]": {
       "h": "58959ad513b1",
@@ -661,8 +617,8 @@
       "t": "我能把 Pitch 演示文稿搬到免费应用吗？"
     },
     "cmp:pitch:qa[2][1]": {
-      "h": "83120f7e1f92",
-      "t": "**老演示文稿用 DeckCraft，并把原件留在 Pitch 里。** 先从 Pitch 导出，并确认你的套餐包含 PowerPoint 导出。DeckCraft 能打开 PPTX 文件。我们在 Open Slide 里没找到 PowerPoint 导入器，所以那些演示文稿得重搭。"
+      "h": "9cd85bf9f8fb",
+      "t": "**导出 PowerPoint 文件供 DeckCraft 使用，并保留 Pitch 中的原稿。** 请确认您的套餐包含导出功能，因为 Open Slide 无法导入该文件，而且我们没有测试过在 DeckCraft 中打开从 Pitch 导出的文件。"
     },
     "cmp:pitch:qa[2][2]": {
       "h": "eda24d0c7020",
@@ -673,8 +629,8 @@
       "t": "两款免费应用我需要会写代码吗？"
     },
     "cmp:pitch:qa[3][1]": {
-      "h": "a17ade5a401c",
-      "t": "**不需要。** 在 DeckCraft 里你在熟悉的编辑器里手动编辑演示文稿，外部智能体可选。用 Open Slide 时智能体来写演示文稿。你确实需要 Node.js 这个免费的开发者工具，还需要三条简短的终端命令来安装和启动它的终端版。Agent-Native 版本不需要终端，但你从一份现成的演示文稿开始，手动编辑。"
+      "h": "b2c83ff90ec9",
+      "t": "**不需要。** 两款应用都支持手动编辑，DeckCraft 的外部代理也是可选的。\n\n要在 Open Slide 中生成 AI 初稿，您需要 Node.js，并通过 3 条终端命令安装和启动编辑器。在 Agent-Native 中，您可以从示例演示文稿开始手动编辑。"
     },
     "cmp:pitch:qa[3][2]": {
       "h": "6f7b291941a3",
@@ -697,24 +653,24 @@
       "t": "Pitch：编辑图表数据"
     },
     "gr:alternatives/pitch:DeckCraft:Compatibility.s": {
-      "h": "a1927ee5b9f9",
-      "t": "至少有 20 个文件有明确结果时我们才给等级。这里是 19 个。"
+      "h": "d5e8c8bf4cdc",
+      "t": "19 份文件的结果清晰。"
     },
     "gr:alternatives/pitch:DeckCraft:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "未评分"
     },
     "gr:alternatives/pitch:DeckCraft:User feedback.s": {
-      "h": "aa7450865ffb",
-      "t": "我们核实的关于在 DeckCraft 里做演示文稿的一手意见不到 40 条，所以还没有为用户反馈评分。"
+      "h": "2a72e78bc7cd",
+      "t": "我们核实到的关于使用 DeckCraft 制作演示文稿的第一手评价不足 10 条，因此没有给用户反馈评分。"
     },
     "gr:alternatives/pitch:DeckCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "报告太少"
     },
     "gr:alternatives/pitch:Open Slide:User feedback.s": {
-      "h": "b740887808c6",
-      "t": "我们核实的关于 Open Slide 演示编辑器的一手意见不到 40 条，所以还没有为用户反馈评分。"
+      "h": "7c0d7290a270",
+      "t": "我们核实到的关于 Open Slide 演示文稿编辑器的第一手评价不足 10 条，因此没有给用户反馈评分。"
     },
     "gr:alternatives/pitch:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",
@@ -728,17 +684,9 @@
       "h": "6cd49c0652e4",
       "t": "还无法测试"
     },
-    "gr:alternatives/pitch:Pitch:Performance.s": {
-      "h": "90b14ba6a5a1",
-      "t": "Pitch 没有速度等级，因为我们没法可靠地给它换图计时。"
-    },
-    "gr:alternatives/pitch:Pitch:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
     "gr:alternatives/pitch:Pitch:User feedback.s": {
-      "h": "57d5deab2540",
-      "t": "我们核实的关于 Pitch 演示应用的一手意见不到 40 条，所以还没有为用户反馈评分。"
+      "h": "6574cb8737c4",
+      "t": "我们核实到的关于 Pitch 演示文稿应用的第一手评价不足 10 条，因此没有给用户反馈评分。"
     },
     "gr:alternatives/pitch:Pitch:User feedback.st": {
       "h": "a1854e1350e4",
