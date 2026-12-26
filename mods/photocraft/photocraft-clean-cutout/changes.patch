@@ -1,5 +1,5 @@
 diff --git a/apps/photocraft-web/src/web.rs b/apps/photocraft-web/src/web.rs
-index 0aa0a7cfbb..4b0a6ec58c 100644
+index 0aa0a7cfbb..ea0de355c2 100644
 --- a/apps/photocraft-web/src/web.rs
 +++ b/apps/photocraft-web/src/web.rs
 @@ -133,4 +133,5 @@ pub fn start() {
@@ -14,7 +14,7 @@ index 0aa0a7cfbb..4b0a6ec58c 100644
 +    cutout: Option<CutoutRequest>,
      /// Dropped files to open as documents.
      inbox: Inbox,
-@@ -493,4 +495,108 @@ fn service_fill(app: &mut PhotocraftApp) {
+@@ -493,4 +495,109 @@ fn service_fill(app: &mut PhotocraftApp) {
  }
  
 +#[wasm_bindgen::prelude::wasm_bindgen(inline_js = r#"
@@ -69,13 +69,14 @@ index 0aa0a7cfbb..4b0a6ec58c 100644
 +        let s = &app.session;
 +        let busy = app.busy_for_mask() || ctx.input(|i| i.pointer.any_down());
 +        let closed = s.active_generation() != job.generation || s.active().is_none_or(|st| st.doc.id != job.source.id);
-+        if busy && !closed {
++        if busy && !closed && !job.cancelled {
 +            return;
 +        }
-+        let discard = closed || (!ctx.egui_wants_keyboard_input() && photocraft_ui_egui::window_keys::take_escape(ctx))
++        let area = photocraft_engine::cutout_cmds::cutout_area(s, job.command, &job.params);
++        let discard = closed || job.cancelled || area.is_none()
 +            || s.active_layer_changes() != job.changes
 +            || s.active().is_none_or(|st| !Arc::ptr_eq(&st.doc, &job.source));
-+        if !discard && let Some(b) = photocraft_engine::cutout_cmds::cutout_area(s, job.command, &job.params) {
++        if !discard && let Some(b) = area {
 +            let request = self.cutout.get_or_insert_with(|| {
 +                let ready = Rc::new(Cell::new(false));
 +                let signal = ready.clone();
@@ -123,12 +124,12 @@ index 0aa0a7cfbb..4b0a6ec58c 100644
 +
  impl eframe::App for WebShell {
      fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
-@@ -546,4 +652,5 @@ impl eframe::App for WebShell {
-             });
+@@ -597,4 +704,5 @@ impl eframe::App for WebShell {
          }
-+        self.advance_cutout(ctx);
-         self.serve_fonts(ctx);
-         self.app.finish_download(ctx, save_result);
+         self.app.ui_frame(ui, frame);
++        self.advance_cutout(ui.ctx());
+         create_content(&mut self.app, ui.ctx());
+         let home = self.app.home_screen_up();
 diff --git a/crates/engine-core/src/cmd/cutout_cmds.rs b/crates/engine-core/src/cmd/cutout_cmds.rs
 index 675ca11d34..c4a919d51a 100644
 --- a/crates/engine-core/src/cmd/cutout_cmds.rs
@@ -268,7 +269,7 @@ index 22b5d3d194..89211c73ce 100644
      // The selected layer's pixels; the composite only when no pixel layer is selected.
      let all_layers = b(p, "sampleAllLayers", false);
 diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
-index 1ad02cf7dc..02dfde2bcc 100644
+index 1ad02cf7dc..80843b7b83 100644
 --- a/crates/ui-egui/src/app/commands.rs
 +++ b/crates/ui-egui/src/app/commands.rs
 @@ -5,4 +5,11 @@ use super::{
@@ -283,7 +284,7 @@ index 1ad02cf7dc..02dfde2bcc 100644
 +
      /// Run an engine command, reporting errors in the status bar.
      pub fn run(&mut self, id: &str, params: Value) -> Result<Value, String> {
-@@ -41,4 +48,23 @@ impl PhotocraftApp {
+@@ -41,4 +48,26 @@ impl PhotocraftApp {
          }
          let hint = crate::smart_objects_edit_contents_hint::before(self, id);
 +        #[cfg(target_arch = "wasm32")]
@@ -291,15 +292,18 @@ index 1ad02cf7dc..02dfde2bcc 100644
 +            if self.jobs.cutout.is_some() {
 +                return Ok(json!({"pending": true}));
 +            }
-+            let st = self.session.active().ok_or("No document")?;
-+            if photocraft_engine::cutout_cmds::cutout_area(&self.session, id, &params).is_some() {
++            if let Some(st) = self.session.active()
++                && photocraft_engine::cutout_cmds::cutout_area(&self.session, id, &params).is_some()
++            {
 +                self.jobs.cutout = Some(jobs_ui::Cutout {
++                    cancelled: false,
 +                    source: st.doc.clone(),
 +                    changes: self.session.active_layer_changes(),
 +                    generation: self.session.active_generation(),
 +                    command: if id == "select.subject" { "select.subject" } else { "layer.removeBackground" },
 +                    params,
 +                });
++                self.ctx().request_repaint();
 +                self.ui.status = "Finding subject…".into();
 +                self.ui.status_error = false;
 +                return Ok(json!({"pending": true}));
@@ -307,15 +311,37 @@ index 1ad02cf7dc..02dfde2bcc 100644
 +        }
          let result = self.run_command(id, params);
          if let (Some(documents), Ok(reply)) = (hint, &result) {
+diff --git a/crates/ui-egui/src/input/shortcuts.rs b/crates/ui-egui/src/input/shortcuts.rs
+index e9bffa6bab..63004005b6 100644
+--- a/crates/ui-egui/src/input/shortcuts.rs
++++ b/crates/ui-egui/src/input/shortcuts.rs
+@@ -358,4 +358,16 @@ fn handle_escape_and_view_keys(app: &mut PhotocraftApp, ctx: &egui::Context) {
+         || app.dialog_open()
+         || ctx.any_popup_open();
++    // Let the active widget, tool and menus handle Escape before a pending cutout.
++    #[cfg(target_arch = "wasm32")]
++    if !esc_taken && app.jobs.cutout.is_some() && !app.busy_for_mask()
++        && !ctx.egui_wants_keyboard_input()
++        && !craft::ui::runtime::focus::focused_rec(ctx).is_some_and(|r| r.stop.text)
++        && let Some(job) = app.jobs.cutout.as_mut()
++        && crate::window_keys::take_escape(ctx)
++    {
++        job.cancelled = true;
++        ctx.request_repaint();
++        return;
++    }
+     // A rotated view takes the first idle Esc (#13607), before leaving full screen or deselecting.
+     // Rotate View handles its own Escape (its canvas tool), where it also ends a rotation drag.
 diff --git a/crates/ui-egui/src/jobs_ui.rs b/crates/ui-egui/src/jobs_ui.rs
-index 7c1d4a349c..ea9f135d42 100644
+index 7c1d4a349c..18a79597f5 100644
 --- a/crates/ui-egui/src/jobs_ui.rs
 +++ b/crates/ui-egui/src/jobs_ui.rs
-@@ -166,7 +166,27 @@ pub struct SaveJob {
+@@ -166,7 +166,29 @@ pub struct SaveJob {
  }
  
 +#[cfg(target_arch = "wasm32")]
 +pub struct Cutout {
++    pub cancelled: bool,
 +    pub source: std::sync::Arc<photocraft_doc::Document>,
 +    pub changes: u64,
 +    pub params: serde_json::Value,
@@ -326,7 +352,8 @@ index 7c1d4a349c..ea9f135d42 100644
 +#[cfg(target_arch = "wasm32")]
 +impl PhotocraftApp {
 +    pub fn busy_for_mask(&self) -> bool {
-+        self.ui.transform.is_some() || self.transform_preview.is_some() || self.transform_preparing.is_some()
++        self.ui.type_transform.is_some() || self.file_dialog_open()
++            || self.ui.transform.is_some() || self.transform_preview.is_some() || self.transform_preparing.is_some()
 +            || self.ui.text_edit.is_some() || self.live_stroke.is_some() || self.dialog_open()
 +            || crate::canvas::tools::in_gesture(self) || self.session.active_job().is_some()
 +    }
