@@ -36,7 +36,7 @@ export const stackedit: AppGuide = {
   slides: [],
   originalLead: "/store-preview/guides/typora/plan-typora.webp",
   headline: "How does StackEdit feel next to Typora?",
-  body: "Typora’s guide shows how formatting replaces Markdown symbols as you type on a single page. StackEdit gives you two. **You write on the left and see the finished page on the right**, and the two scroll together. If you like seeing exactly what you typed, StackEdit makes mistakes easy to spot. If symbols distract you, Typora is calmer.",
+  body: "Typora’s guide shows how formatting replaces Markdown symbols as you type on a single page. StackEdit gives you two panes instead. **StackEdit makes mistakes easier to spot, because what you typed stays visible beside the finished page.** The two scroll together. If symbols distract you, Typora is calmer.",
   result: "StackEdit opens in a browser tab, ready to type.",
   snag: "If you import a Markdown file, pictures stored beside it don’t come with it.",
   comparison: "Features",
@@ -113,7 +113,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and the two sides scroll together.** You type Markdown on the left while the finished page updates on the right, so you can add a line to a checklist and tick it off as you go. **Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it.",
+            "**Yes, and the two sides scroll together.** You type Markdown on the left while the finished page updates on the right. **Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it.",
           ],
         },
       ],
