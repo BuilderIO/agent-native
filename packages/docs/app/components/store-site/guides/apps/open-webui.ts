@@ -50,9 +50,7 @@ export const openWebui: AppGuide = {
           ],
         },
         {
-          text: [
-            "The Overview map shows where the conversation branched.",
-          ],
+          text: ["The Overview map shows where the conversation branched."],
         },
         {
           images: [
