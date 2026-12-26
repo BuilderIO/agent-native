@@ -2068,8 +2068,9 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We didn’t grade speed for Squoosh and MAZANOKE. In our trial run with a 51-megapixel photo, two of the three jobs finished in under a second in both apps, too short for a fair comparison.",
+        status: "Not graded",
       },
     },
     TinyPNG: {
@@ -2096,8 +2097,9 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We didn’t grade speed for Squoosh and MAZANOKE. In our trial run with a 51-megapixel photo, two of the three jobs finished in under a second in both apps, too short for a fair comparison.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -2194,7 +2196,8 @@ export const gradeReasons: Partial<
     },
     Typora: {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
         status: "Not tested",
       },
       Development: {
@@ -2205,7 +2208,8 @@ export const gradeReasons: Partial<
     },
     Zettlr: {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
         status: "Not tested",
       },
     },
@@ -3590,8 +3594,9 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We didn’t grade speed for Squoosh and MAZANOKE. In our trial run with a 51-megapixel photo, two of the three jobs finished in under a second in both apps, too short for a fair comparison.",
+        status: "Not graded",
       },
     },
     TinyPNG: {
@@ -3860,7 +3865,8 @@ export const gradeReasons: Partial<
   "reviews/zettlr": {
     Typora: {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
         status: "Not tested",
       },
       Development: {
@@ -3871,7 +3877,8 @@ export const gradeReasons: Partial<
     },
     Zettlr: {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
         status: "Not tested",
       },
     },
