@@ -27,6 +27,24 @@ const gitEnv = {
   GIT_COMMITTER_EMAIL: "test@example.com",
 };
 
+const stockProductJson = {
+  nameShort: "Code - OSS",
+  nameLong: "Code - OSS",
+  applicationName: "code-oss",
+  dataFolderName: ".vscode-oss",
+  sharedDataFolderName: ".vscode-oss-shared",
+  darwinBundleIdentifier: "com.visualstudio.code.oss",
+};
+
+const brandedProductJson = {
+  nameShort: "My Code",
+  nameLong: "My Code",
+  applicationName: "my-code",
+  dataFolderName: ".my-code",
+  sharedDataFolderName: ".my-code-shared",
+  darwinBundleIdentifier: "com.agentnative.mycode",
+};
+
 function git(cwd, ...args) {
   return execFileSync("git", args, {
     cwd,
@@ -43,9 +61,13 @@ function setupFixture(t) {
   mkdirSync(home, { recursive: true });
   mkdirSync(repo, { recursive: true });
   git(repo, "init", "-b", "main");
+  writeFileSync(join(repo, ".gitignore"), ".env\ntarget/\n");
   writeFileSync(join(repo, "item.txt"), "base\n");
   writeFileSync(join(repo, "other.txt"), "base\n");
-  writeFileSync(join(repo, "product.json"), '{"nameShort":"Code"}\n');
+  writeFileSync(
+    join(repo, "product.json"),
+    JSON.stringify(stockProductJson, null, 2) + "\n",
+  );
   git(repo, "add", "-A");
   git(repo, "commit", "-m", "base");
   const base = git(repo, "rev-parse", "HEAD");
@@ -126,8 +148,11 @@ test("removing the last mod prunes launcher-owned unused launch copies and state
   const modDir = makeMod("first");
   const added = call(["add", modDir, "--repo", repo]);
   const launchDir = createLauncherCopy(added.commit);
-  // Allowed launcher branding modification inside launch worktree should still prune cleanly.
-  writeFileSync(join(launchDir, "product.json"), '{"nameShort":"My Code"}\n');
+  // Exact launcher branding transform of product.json is recognized as launcher-owned and prunes cleanly.
+  writeFileSync(
+    join(launchDir, "product.json"),
+    JSON.stringify(brandedProductJson, null, 2) + "\n",
+  );
   const { common } = rootOf(repo);
   const receiptFile = join(
     common,
@@ -303,17 +328,16 @@ test("pruneUnusedLaunchCopies fails closed on process-check failure and protects
   assert.equal(existsSync(launchDir), false);
 });
 
-test("removing the last mod preserves launch copies pointed to by another worktree, branch ref, or valid Desktop install", (t) => {
-  const { root, home, repo, makeMod, call, createLauncherCopy } =
+test("removing the last mod preserves launch copies pointed to by another worktree, branch ref, or Desktop install", (t) => {
+  const { root, home, repo, env, makeMod, call, createLauncherCopy } =
     setupFixture(t);
   const firstMod = makeMod("first", "item.txt", "first\n");
   const secondMod = makeMod("second", "other.txt", "second\n");
   const one = call(["add", firstMod, "--repo", repo]);
   const launchOne = createLauncherCopy(one.commit);
   const two = call(["add", secondMod, "--repo", repo]);
-  const launchTwo = createLauncherCopy(two.commit);
 
-  // 1. Linked worktree pointing to commit one protects launchOne while launchTwo is eligible.
+  // 1. Linked worktree pointing to commit one protects launchOne.
   const secondInstall = join(root, "second-install");
   git(repo, "worktree", "add", "--detach", secondInstall, one.commit);
 
@@ -321,9 +345,6 @@ test("removing the last mod preserves launch copies pointed to by another worktr
   assert.deepEqual(removed.mods, []);
   assert.match(removed.next, /app itself stays installed/i);
   assert.equal(existsSync(launchOne), true);
-  if (posixProcessInspection) {
-    assert.equal(existsSync(launchTwo), false);
-  }
 
   // 2. Another branch's mod ref protects launchOne after secondInstall is removed.
   const otherRef = "refs/heads/agent-native/mods/0123456789abcdef";
@@ -338,8 +359,8 @@ test("removing the last mod preserves launch copies pointed to by another worktr
   assert.equal(existsSync(launchOne), true);
   git(repo, "update-ref", "-d", otherRef);
 
-  // 3. Valid Desktop registration (0 warnings) pointing at one.commit protects launchOne
-  //    while an unrelated eligible launch copy (launchControl) is pruned in the same run.
+  // 3. Isolated Desktop registry check: an unreadable non-worktree Desktop registration fails closed
+  //    even with no linked worktrees present, preserving launchOne.
   const desktopBase = join(
     home,
     ".agent-native-desktop",
@@ -347,7 +368,35 @@ test("removing the last mod preserves launch copies pointed to by another worktr
     "launcher-packages",
     "fixture",
   );
-  mkdirSync(join(desktopBase, ".."), { recursive: true });
+  mkdirSync(desktopBase, { recursive: true });
+  writeFileSync(join(desktopBase, "installed.json"), "{corrupt-desktop-json");
+  const runPruneInChild = () =>
+    spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { pruneUnusedLaunchCopies } from ${JSON.stringify(new URL("../src/apps.ts", import.meta.url).href)};
+         const out = pruneUnusedLaunchCopies(${JSON.stringify(repo)}, {
+           keepCommit: ${JSON.stringify(removed.commit)},
+           runningProcesses: () => ({ commands: [], cwds: [] }),
+         });
+         console.log(JSON.stringify(out));`,
+      ],
+      { env, encoding: "utf8" },
+    );
+  const corruptDesktopProbe = runPruneInChild();
+  assert.equal(
+    corruptDesktopProbe.status,
+    0,
+    corruptDesktopProbe.stderr || corruptDesktopProbe.stdout,
+  );
+  assert.deepEqual(JSON.parse(corruptDesktopProbe.stdout).pruned, []);
+  assert.equal(existsSync(launchOne), true);
+
+  // 4. Valid Desktop registration (0 warnings) pointing at one.commit protects launchOne
+  //    while an unrelated eligible launch copy (launchControl for two.commit) is pruned in the same run.
+  rmSync(desktopBase, { recursive: true, force: true });
   git(repo, "worktree", "add", "--detach", desktopBase, one.commit);
   writeFileSync(
     join(desktopBase, "installed.json"),
@@ -358,7 +407,6 @@ test("removing the last mod preserves launch copies pointed to by another worktr
     }),
   );
 
-  // Verify the Desktop fixture parses with zero warnings in an isolated child env (no process.env mutation).
   const desktopProbe = spawnSync(
     process.execPath,
     [
@@ -378,23 +426,8 @@ test("removing the last mod preserves launch copies pointed to by another worktr
   );
   assert.deepEqual(JSON.parse(desktopProbe.stdout), { warnings: [], count: 1 });
 
-  // Run prune inside an isolated child env pointing T3CODE_HOME at this Desktop home:
-  // the unrelated launch copy (two.commit) must be pruned while Desktop's commit (one.commit) stays.
   const launchControl = createLauncherCopy(two.commit);
-  const pruneProbe = spawnSync(
-    process.execPath,
-    [
-      "--input-type=module",
-      "-e",
-      `import { pruneUnusedLaunchCopies } from ${JSON.stringify(new URL("../src/apps.ts", import.meta.url).href)};
-       const out = pruneUnusedLaunchCopies(${JSON.stringify(repo)}, {
-         keepCommit: ${JSON.stringify(removed.commit)},
-         runningProcesses: () => ({ commands: [], cwds: [] }),
-       });
-       console.log(JSON.stringify(out));`,
-    ],
-    { env, encoding: "utf8" },
-  );
+  const pruneProbe = runPruneInChild();
   assert.equal(pruneProbe.status, 0, pruneProbe.stderr || pruneProbe.stdout);
   assert.deepEqual(JSON.parse(pruneProbe.stdout).pruned, [two.commit]);
   assert.equal(existsSync(launchControl), false);
@@ -410,7 +443,7 @@ test("removing the last mod preserves launch copies pointed to by another worktr
   assert.equal(existsSync(launchOne), false);
 });
 
-test("pruneUnusedLaunchCopies preserves locked, stale-receipt, dirty, mismatched, symlinked, and unrelated stale worktrees", (t) => {
+test("pruneUnusedLaunchCopies preserves locked, stale-receipt, ignored-file, nested-repo, dirty, mismatched, symlinked, and unrelated stale worktrees", (t) => {
   const { root, repo, base, makeMod, call, createLauncherCopy } =
     setupFixture(t);
   const modDir = makeMod("first");
@@ -472,33 +505,78 @@ test("pruneUnusedLaunchCopies preserves locked, stale-receipt, dirty, mismatched
   assert.equal(existsSync(ownedLaunch), true);
   git(repo, "worktree", "unlock", ownedLaunch);
 
-  // 6. Unexpected untracked user file or unexpected tracked edit must be preserved.
+  // 6. Ignored user file (.env), nested git repo under ignored target/, unexpected untracked file,
+  //    unexpected tracked edit, and arbitrary (non-branding) product.json edit must ALL be preserved.
+  const ignoredEnv = join(ownedLaunch, ".env");
+  writeFileSync(ignoredEnv, "SECRET=keep\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(ignoredEnv), true);
+  rmSync(ignoredEnv);
+
+  const nestedRepo = join(ownedLaunch, "target", "deep", "nested-repo");
+  mkdirSync(nestedRepo, { recursive: true });
+  git(nestedRepo, "init", "-b", "main");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(nestedRepo), true);
+  rmSync(join(ownedLaunch, "target", "deep"), { recursive: true, force: true });
+
   const userNote = join(ownedLaunch, "notes.txt");
   writeFileSync(userNote, "do not delete\n");
-  const passUntracked = pruneUnusedLaunchCopies(repo, {
-    keepCommit: removed.commit,
-    runningProcesses: () => ({ commands: [], cwds: [] }),
-  });
-  assert.deepEqual(passUntracked.pruned, []);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
   assert.equal(existsSync(userNote), true);
   rmSync(userNote);
 
+  writeFileSync(
+    join(ownedLaunch, "product.json"),
+    JSON.stringify({ ...brandedProductJson, customUserKey: true }, null, 2) +
+      "\n",
+  );
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  git(ownedLaunch, "checkout", "--", "product.json");
+
   writeFileSync(join(ownedLaunch, "other.txt"), "user edit\n");
-  const passDirtyTracked = pruneUnusedLaunchCopies(repo, {
-    keepCommit: removed.commit,
-    runningProcesses: () => ({ commands: [], cwds: [] }),
-  });
-  assert.deepEqual(passDirtyTracked.pruned, []);
-  assert.equal(existsSync(ownedLaunch), true);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
   git(ownedLaunch, "checkout", "--", "other.txt");
 
   // 7. Unlocked launcher-owned worktree whose HEAD no longer matches directory name -> preserved.
   git(ownedLaunch, "checkout", "--detach", base);
-  const passMismatch = pruneUnusedLaunchCopies(repo, {
-    keepCommit: removed.commit,
-    runningProcesses: () => ({ commands: [], cwds: [] }),
-  });
-  assert.deepEqual(passMismatch.pruned, []);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
   assert.equal(existsSync(ownedLaunch), true);
 
   // Restore exact HEAD -> now prunes cleanly while keeping unrelated stale worktree intact.

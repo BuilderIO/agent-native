@@ -101,6 +101,24 @@ const branding = [
   ],
 ] as const;
 
+export function isExpectedFigCraftBranding(cwd: string, rel: string) {
+  const entry = branding.find(([file]) => file === rel);
+  if (!entry) return false;
+  const path = join(cwd, rel);
+  try {
+    if (realpathSync(path) !== path) return false;
+    let expected = command(cwd, "git", ["show", "HEAD:" + rel]);
+    for (const [stock, custom] of entry[1]) {
+      if (!expected.includes(stock)) return false;
+      expected = expected.replace(stock, custom);
+    }
+    return read(path) === expected;
+  } catch {
+    // coercion-ok: fail closed when FigCraft branding cannot be verified against HEAD
+    return false;
+  }
+}
+
 function prepareFigCraft(cwd: string) {
   for (const [file, edits] of branding) {
     const path = join(cwd, file);
