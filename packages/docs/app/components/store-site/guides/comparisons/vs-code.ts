@@ -146,7 +146,7 @@ export const vsCode: GuideData = {
         note: "Extensions in VS Code and VS Code (OSS) can add a panel, such as a database browser or a live preview. Zed’s extensions can’t add panels.",
         sources: [
           "https://code.visualstudio.com/api/extension-guides/webview",
-          "https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code",
+          "https://github.com/microsoft/vscode/blob/c1c08d4bc39acf595a956a93846b9cd257d466af/src/vs/workbench/api/browser/mainThreadWebviewPanels.ts#L153",
           "https://zed.dev/docs/extensions/developing-extensions",
         ],
       },
@@ -201,7 +201,7 @@ export const vsCode: GuideData = {
         note: "VS Code and VS Code (OSS) show the two versions above the result. Zed marks the conflict in the file and lets you take either side or both.",
         sources: [
           "https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts",
-          "https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code",
+          "https://github.com/microsoft/vscode/blob/c1c08d4bc39acf595a956a93846b9cd257d466af/src/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.ts#L112-L132",
           "https://zed.dev/docs/git",
         ],
       },
@@ -209,10 +209,10 @@ export const vsCode: GuideData = {
         id: "notebooks",
         name: "Notebooks",
         values: ["verified", "verified", "partial"],
-        note: "VS Code opens Jupyter notebooks with a free extension. Open VSX lists Jupyter,, and it works in VS Code (OSS) the same way. Zed can run cells in an ordinary file but lacks a full notebook editor.",
+        note: "VS Code opens Jupyter notebooks with a free extension. VS Code (OSS) includes an editor for Jupyter notebook files. We haven’t checked whether it can run the cells. Zed can run cells in an ordinary file but lacks a full notebook editor.",
         sources: [
           "https://code.visualstudio.com/docs/datascience/jupyter-notebooks",
-          "https://open-vsx.org/extension/ms-toolsai/jupyter",
+          "https://github.com/microsoft/vscode/blob/c1c08d4bc39acf595a956a93846b9cd257d466af/extensions/ipynb/package.json#L86-L96",
           "https://zed.dev/docs/repl",
         ],
       },
