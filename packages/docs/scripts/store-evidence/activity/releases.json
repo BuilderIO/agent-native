@@ -5,10 +5,9 @@
     "released": 10
   },
   "Adobe Acrobat": {
-    "source": "https://www.adobe.com/devnet-docs/acrobatetk/tools/ReleaseNotesDC/index.html",
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/a/adobe-acrobat-pro.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 12
   },
   "Adobe After Effects": {
     "source": "https://blog.adobe.com/en/publish/2026/01/20/new-ai-powered-video-editing-tools-premiere-major-motion-design-upgrades-after-effects",
@@ -491,29 +490,30 @@
     "unversioned": true
   },
   "Microsoft Excel": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-excel.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 12
   },
   "Microsoft OneNote": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-onenote.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 12
   },
   "Microsoft Outlook": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-outlook.rb",
+    "secondSource": "https://github.com/Homebrew/homebrew-cask/blob/4bcc40064e742e8eef5df7b39d3331fa350ebd38/Casks/m/microsoft-office.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 12
   },
   "Microsoft PowerPoint": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-powerpoint.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 12
   },
   "Microsoft Word": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-word.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 12
   },
   "Midjourney": {
     "source": "https://www.midjourney.com/release-notes",
