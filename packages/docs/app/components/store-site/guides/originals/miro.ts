@@ -7,7 +7,7 @@ export const miro: OriginalGuide = {
   icon: "/store-preview/brands/miro.png",
   slides: [],
   plans:
-    "Miro’s free plan lets you edit three boards. Miro lists voting and a timer on its paid Starter plan.",
+    "Miro’s free plan lets you **edit three boards**. The paid Starter plan adds voting and a timer.",
   choices: [
     {
       name: "draw.io",

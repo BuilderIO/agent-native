@@ -7,7 +7,7 @@ export const solidworks: OriginalGuide = {
   name: "SOLIDWORKS",
   icon: "/store-preview/brands/solidworks.png",
   plans:
-    "SOLIDWORKS lists Design Standard at $2,820 a year for one US user before local tax. Professional adds photorealistic rendering at $3,456 a year. Premium adds cable routing at $4,716 a year. For personal projects, SOLIDWORKS for Makers costs $48 a year. Commercial SOLIDWORKS can’t open native Makers files. Checked December 2026.",
+    "**Commercial SOLIDWORKS starts at $2,820 a year** for one US user on Design Standard, before local tax.\n\nProfessional adds photorealistic rendering at $3,456 a year. Premium adds cable routing at $4,716 a year.\n\nFor personal projects, SOLIDWORKS for Makers costs $48 a year. Commercial SOLIDWORKS can’t open native Makers files.\n\nPrices checked December 2026.",
   guideLink: "See free SOLIDWORKS alternatives",
   performance: solidworksPerformance,
   slides: [

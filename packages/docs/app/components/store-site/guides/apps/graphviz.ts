@@ -64,7 +64,7 @@ export const graphviz: AppGuide = {
   snag: "Graphviz Online won’t let you drag a shape or label. Try another layout if a line crosses a heading.",
   comparison: "Features",
   tradeoff:
-    "**Automatic layout gets you further with a route map than with a floor plan.** Graphviz Online can group connected cities. OmniGraffle’s documentation also shows rulers, layers and several canvases in one file, useful when the exact position of a wall or a door matters.",
+    "**Automatic layout gets you further with a route map than with a floor plan.** Graphviz Online can group connected cities. For precise placement of walls and doors, OmniGraffle offers rulers, layers and several canvases in one file.",
   compatibility: {
     heading: "Can I move a diagram into OmniGraffle?",
     table: {

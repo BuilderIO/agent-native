@@ -53,7 +53,7 @@ export const librecad: AppGuide = {
   snag: "Snap to both endpoints before adding a dimension. By eye, we got 111 for a section that measured 110 with the endpoints selected.",
   comparison: "Features",
   tradeoff:
-    "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes. Our saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
+    "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes.\n\nOur saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets.\n\nFor a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
   performance: linuxCadPerformance.summary,
   performanceText: linuxCadPerformance,
   compatibility: {
@@ -153,7 +153,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "part-labels",
       heading: "Will the labels on a cutting plan stay readable?",
-      body: "**We saw font instructions in the labels on a cutting plan and diamonds in place of some Cyrillic letters.** Ask for a reference PDF so you can distinguish a display problem from a wrong part number.",
+      body: "**Ask for a reference PDF** so you can distinguish a display problem from a wrong part number. We saw font instructions in the labels on a cutting plan and diamonds in place of some Cyrillic letters.",
       images: [
         {
           label: "LibreCAD, labels on cutting sheets",

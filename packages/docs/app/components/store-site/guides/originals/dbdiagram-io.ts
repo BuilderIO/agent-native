@@ -8,7 +8,7 @@ export const dbdiagramIo: OriginalGuide = {
   icon: "/store-preview/brands/dbdiagram-io.png",
   slides: [],
   plans:
-    "dbdiagram.io is **free for ten diagrams**, with one editor, private diagrams and any number of viewers. Paid yearly, Personal Pro costs $8 a month. It adds unlimited diagrams, version history, password-protected links and editing with a few other people. Team costs $75 a month for three editors with annual billing. Students, teachers and researchers can get Personal Pro free for a year. Prices checked December 2026.",
+    "dbdiagram.io is **free for ten diagrams**, with one editor, private diagrams and any number of viewers.\n\nPaid yearly, Personal Pro costs $8 a month. It adds unlimited diagrams, version history, password-protected links and editing with a few other people.\n\nTeam costs $75 a month for three editors with annual billing. Students, teachers and researchers can get Personal Pro free for a year.\n\nPrices checked December 2026.",
   choices: [],
   guideLink: "Compare dbdiagram.io alternatives",
   performance: dbdiagramPerformance,

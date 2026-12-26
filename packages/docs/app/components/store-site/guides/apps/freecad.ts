@@ -62,7 +62,7 @@ export const freecad: AppGuide = {
   snag: "A sheet can look finished before it is. The template comes with example material and tolerance values, and you still have to specify the hole threads and pocket depth.",
   comparison: "Features",
   tradeoff:
-    "**FreeCAD can take a new design well beyond the sketch.** You can make moving joints, draw the part and plan milling cuts. SOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place.",
+    "**FreeCAD can take a new design well beyond the sketch.** You can make moving joints, draw the part and plan milling cuts.\n\nSOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place.",
   performance: solidworksPerformance.summary,
   compatibility: {
     heading: "Can I return an edited part to SOLIDWORKS?",

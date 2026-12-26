@@ -68,7 +68,7 @@ export const figma: GuideData = {
         id: "live-editing",
         name: "Editing together live",
         values: ["verified", "partial", "partial", "verified"],
-        note: "FigCraft calls its live sessions a preview. People join with a code and no account. In OpenPencil’s own version, guests can edit from a link without an account while someone with the file is online. Neither version available here supports live sessions. FigCraft’s has a Share button, but it can’t reach the server a session needs. Agent-Native Design’s release notes say edits from other people show up in an open design. We haven’t tried a live session in any of the free apps.",
+        note: "FigCraft calls its live sessions a preview. People join with a code and no account. In OpenPencil’s own version, guests can edit from a link without an account while someone with the file is online. The Agent-Native versions of FigCraft and OpenPencil don’t support live sessions. FigCraft has a Share button, but it can’t reach the server a session needs. Agent-Native Design’s release notes say edits from other people show up in an open design. We haven’t tried a live session in any of the free apps.",
         sources: [
           help + "360040531773-Share-files-and-prototypes",
           figcraft + "README.md",

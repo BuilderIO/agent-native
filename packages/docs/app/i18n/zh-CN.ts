@@ -4225,6 +4225,8 @@ const zhCN = {
       "我们在同一台 Linux 计算机的两个本地文件夹之间测试了 Syncthing 和 Nextcloud 的同步时间，包括等待应用发现更改的时间。我们没有测量网络速度，也没有测试 Dropbox 或 Google Drive。",
     databaseAppsTimed:
       "drawDB 和 ChartDB 的速度评分只比较这两款应用，测试用的是一个虚构的、有 2,000 张表的数据库。两者都在浏览器中运行，使用的是一台 Mac 上的副本。dbdiagram.io 没有参加这项测试。",
+    mailAppsTimed:
+      "MailCraft 和 Thunderbird 的速度评分仅比较这两款应用，测试在 Linux 上进行，使用了 100,000 封虚构邮件。我们测试的是 MailCraft 的桌面应用，而不是从这里安装的网页版。Outlook 未参与该测试。",
     noteAppsTimed:
       "AppFlowy 和 AFFiNE 的速度评分只比较这两款应用，测试时在同一台 Mac 上使用虚构的长文档。Notion 没有参加这项测试。",
   },

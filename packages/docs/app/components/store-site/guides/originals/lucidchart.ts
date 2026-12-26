@@ -7,7 +7,7 @@ export const lucidchart: OriginalGuide = {
   name: "Lucidchart",
   icon: "/store-preview/brands/lucidchart.png",
   slides: [],
-  plans: "Lucidchart’s free plan lets you edit three diagrams.",
+  plans: "Lucidchart’s free plan lets you **edit three diagrams**.",
   choices: [
     {
       name: "Microsoft Visio",
