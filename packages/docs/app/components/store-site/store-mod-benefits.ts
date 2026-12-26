@@ -391,6 +391,17 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Select a recording, right-click its clip or a keyframe, choose Zoom clicks…, then select the click log saved alongside the recording.",
   },
+  "svgedit-select-matching-paint": {
+    intro:
+      "Select a shape, then select every other visible, unlocked shape that uses the same solid fill or outline color. Shapes with gradients, inherited paint or no solid paint are not matched.",
+    points: [
+      "If the selected shape has both a solid fill and a solid stroke, choose Matching fill or Matching stroke.",
+      "Matches use the exact explicit solid color; gradients, none, transparent and inherited values are excluded.",
+      "Locked, hidden, zero-opacity shapes and shapes inside defs, clips, masks, patterns, gradients, markers or symbols are left out.",
+    ],
+    howTo:
+      "Select a shape with a solid fill or stroke, then choose Select matching paint from the main menu or the canvas context menu.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
