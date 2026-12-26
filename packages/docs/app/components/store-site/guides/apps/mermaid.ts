@@ -131,7 +131,7 @@ export const mermaid: AppGuide = {
     offline:
       "In Lucidchart, open the diagram before you lose the connection and keep the tab open. To work offline in Mermaid Live Editor, run a local copy.",
     phone:
-      "Lucidchart’s iPhone and iPad app needs the Team plan. We couldn’t verify mobile editing in Mermaid Live Editor.",
+      "Lucidchart’s iPhone and iPad app needs the Team plan. Mermaid Live Editor lets you edit the diagram text on a phone.",
     confluence:
       "Lucidchart needs the Team plan. Mermaid’s makers have a separate Confluence app that asks for an account.",
     "open-source": "Mermaid Live Editor uses the MIT license.",

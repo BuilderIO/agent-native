@@ -343,6 +343,13 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
+    Gemini: {
+      Development: {
+        sentence:
+          "We couldn’t confirm which months Google released Gemini updates to everyone.",
+        status: "No public record",
+      },
+    },
     Jan: {
       Compatibility: {
         sentence:
@@ -1242,7 +1249,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "The Manus update list leaves out the years, so we couldn’t tell which releases fell in the past 12 months.",
+          "Homebrew lists new Manus versions from May 2026, but we couldn’t verify the five months before that.",
         status: "No public record",
       },
       Performance: {
@@ -1362,7 +1369,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We verified updates every month from April through November 2026, including nested frames in September, but couldn’t check the preceding four months.",
+          "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026.",
         status: "No public record",
       },
       Features: {
@@ -2592,7 +2599,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We verified updates every month from April through November 2026, including nested frames in September, but couldn’t check the preceding four months.",
+          "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026.",
         status: "No public record",
       },
       Features: {
@@ -3203,7 +3210,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "The Manus update list leaves out the years, so we couldn’t tell which releases fell in the past 12 months.",
+          "Homebrew lists new Manus versions from May 2026, but we couldn’t verify the five months before that.",
         status: "No public record",
       },
       Performance: {
