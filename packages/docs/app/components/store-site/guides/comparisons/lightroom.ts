@@ -343,7 +343,7 @@ export const lightroom: GuideData = {
     ],
   },
   gridIntro:
-    "All three cover the everyday jobs on one computer: ratings, albums, comparing shots, hand-drawn masks and copying edits across a shoot. **Lightroom pulls ahead when you edit on a phone, share albums online or want it to pick out a person's hair or skin.** LightCraft and darktable work without an account and both run on Linux. darktable is the steadier long-running app of the two free ones, and the steeper one to learn. LightCraft’s features grade is for its desktop app. Get installs the web edition, and we’ve only checked part of it there.",
+    "All three cover the everyday jobs on one computer: ratings, albums, comparing shots, hand-drawn masks and copying edits across a shoot. **Lightroom pulls ahead when you edit on a phone, share albums online or want it to pick out a person’s hair or skin.** LightCraft and darktable work without an account and both run on Linux. darktable is the steadier long-running app of the two free ones, and the steeper one to learn. LightCraft’s features grade is for its desktop app. Get installs the web edition, and we’ve only checked part of it there. RawTherapee isn’t in this table because we haven’t compared it feature by feature yet.",
   feedback: [
     {
       name: "Adobe Lightroom",
