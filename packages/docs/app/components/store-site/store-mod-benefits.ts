@@ -741,6 +741,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo:
       "With the Store copy of Lapce active, open Review changes from the menu bar, choose a Git project, and mark each change as reviewed.",
+  },
   "openpencil-merge-shades": {
     intro:
       "Turn near-matching shades in your selection into one consistent color. Each group takes its most used shade, so icons and shapes stop drifting apart by a few values.",
@@ -749,8 +750,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Colors inside a selected frame are included, so a whole set can be unified at once.",
       "One Undo restores every original shade if a subtle difference was intentional.",
     ],
-    howTo:
-      "Select layers or a frame and choose Edit → Merge shades.",
+    howTo: "Select layers or a frame and choose Edit → Merge shades.",
   },
   "openpencil-remap-fonts": {
     intro:
