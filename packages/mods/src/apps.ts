@@ -1521,7 +1521,7 @@ function isCleanOrLauncherArtifacts(
           const loaded = ensureManifest();
           if (!loaded || !Object.hasOwn(loaded.manifest.files, rel))
             return false;
-          const expected = loaded.manifest.files[rel];
+          const expected: unknown = loaded.manifest.files[rel];
           if (
             !Array.isArray(expected) ||
             expected.length !== 4 ||
@@ -1537,7 +1537,7 @@ function isCleanOrLauncherArtifacts(
           const loaded = ensureManifest();
           if (!loaded || !Object.hasOwn(loaded.manifest.symlinks, rel))
             return false;
-          const expected = loaded.manifest.symlinks[rel];
+          const expected: unknown = loaded.manifest.symlinks[rel];
           const rawTarget = readlinkSync(fullPath);
           if (
             !Array.isArray(expected) ||
