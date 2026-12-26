@@ -2551,7 +2551,7 @@ test("pruneUnusedLaunchCopies rejects cross-crate fingerprints, corrupt-schema m
 });
 
 test("pruneUnusedLaunchCopies enforces manifest continuity across passes, strict admin markers, safe lease cleanup, and malformed Desktop state warnings", (t) => {
-  const { root, home, repo, makeMod, call, createLauncherCopy } =
+  const { root, home, repo, env, makeMod, call, createLauncherCopy } =
     setupFixture(t);
   const modDir = makeMod("first");
   const added = call(["add", modDir, "--repo", repo]);
@@ -2701,7 +2701,6 @@ test("pruneUnusedLaunchCopies enforces manifest continuity across passes, strict
 
   // 4. Malformed Desktop native-apps/<id>/state.json (non-integer installedAt) must fail closed,
   //    while legitimate uninstalled state (installedAt: null) allows pruning.
-  const prevT3Home = process.env.T3CODE_HOME;
   const fakeT3Home = join(home, ".agent-native-desktop");
   const nativeStateDir = join(
     fakeT3Home,
@@ -2712,35 +2711,47 @@ test("pruneUnusedLaunchCopies enforces manifest continuity across passes, strict
   );
   mkdirSync(nativeStateDir, { recursive: true });
   const nativeStateFile = join(nativeStateDir, "state.json");
-  process.env.T3CODE_HOME = fakeT3Home;
-  try {
-    writeFileSync(
-      nativeStateFile,
-      JSON.stringify({ installedAt: "corrupt", enabledMods: [] }),
+  const runPruneIsolated = () =>
+    spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { pruneUnusedLaunchCopies } from ${JSON.stringify(new URL("../src/apps.ts", import.meta.url).href)};
+         const res = pruneUnusedLaunchCopies(${JSON.stringify(repo)}, {
+           keepCommit: ${JSON.stringify(removed.commit)},
+           runningProcesses: () => ({ commands: [], cwds: [] }),
+         });
+         console.log(JSON.stringify(res));`,
+      ],
+      { env, encoding: "utf8" },
     );
-    assert.deepEqual(
-      pruneUnusedLaunchCopies(repo, {
-        keepCommit: removed.commit,
-        runningProcesses: () => ({ commands: [], cwds: [] }),
-      }).pruned,
-      [],
-    );
-    assert.equal(existsSync(copyLease), true);
 
-    writeFileSync(
-      nativeStateFile,
-      JSON.stringify({ installedAt: null, enabledMods: [] }),
-    );
-    assert.deepEqual(
-      pruneUnusedLaunchCopies(repo, {
-        keepCommit: removed.commit,
-        runningProcesses: () => ({ commands: [], cwds: [] }),
-      }).pruned,
-      [added.commit],
-    );
-    assert.equal(existsSync(copyLease), false);
-  } finally {
-    if (prevT3Home === undefined) delete process.env.T3CODE_HOME;
-    else process.env.T3CODE_HOME = prevT3Home;
-  }
+  writeFileSync(
+    nativeStateFile,
+    JSON.stringify({ installedAt: "corrupt", enabledMods: [] }),
+  );
+  const corruptDesktopRes = runPruneIsolated();
+  assert.equal(
+    corruptDesktopRes.status,
+    0,
+    corruptDesktopRes.stderr || corruptDesktopRes.stdout,
+  );
+  assert.deepEqual(JSON.parse(corruptDesktopRes.stdout).pruned, []);
+  assert.equal(existsSync(copyLease), true);
+
+  writeFileSync(
+    nativeStateFile,
+    JSON.stringify({ installedAt: null, enabledMods: [] }),
+  );
+  const uninstalledDesktopRes = runPruneIsolated();
+  assert.equal(
+    uninstalledDesktopRes.status,
+    0,
+    uninstalledDesktopRes.stderr || uninstalledDesktopRes.stdout,
+  );
+  assert.deepEqual(JSON.parse(uninstalledDesktopRes.stdout).pruned, [
+    added.commit,
+  ]);
+  assert.equal(existsSync(copyLease), false);
 });
