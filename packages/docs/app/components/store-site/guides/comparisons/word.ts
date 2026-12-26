@@ -325,14 +325,14 @@ export const word: GuideData = {
       {
         id: "existing-word-macros",
         name: "Existing Word macros",
-        values: ["verified", "missing", "partial", "missing", "unknown"],
-        note: "WordCraft keeps a file’s macros but can’t run them. LibreOffice Writer’s support for them is incomplete, so they may need editing. ONLYOFFICE has its own macros, written in JavaScript, so Word’s need rewriting. We found no clear answer for GenOffice Docs.",
+        values: ["verified", "missing", "partial", "missing", "missing"],
+        note: "WordCraft keeps a file’s macros but can’t run them. LibreOffice Writer’s support for them is incomplete, so they may need editing. ONLYOFFICE has its own macros, written in JavaScript, so Word’s need rewriting. GenOffice Docs doesn’t list macro-enabled Word documents (.docm) among the files it can open. Keep Word if you need those macros.",
         sources: [
           "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
           "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
           "https://help.libreoffice.org/latest/en-US/text/sbasic/shared/vbasupport.html",
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/tools-and-settings/using-macros",
-          "https://github.com/genspark-ai/genoffice#readme",
+          "https://github.com/genspark-ai/genoffice/blob/2fe04a9e3ec7568f3bf1e4a31a35702b47e47e02/apps/docs/src/shared/open-file.ts#L1-L16",
         ],
       },
       {
