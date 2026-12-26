@@ -1,4 +1,4 @@
-import { clipSlide, materialcraftAtomic } from "../clips";
+import { materialcraftAtomic } from "../clips";
 import { substance3dDesignerPerformance } from "../substance-3d-designer-performance";
 import type { AppGuide } from "../types";
 
@@ -35,17 +35,7 @@ export const materialcraft: AppGuide = {
     height: 1350,
     alt: "Connected blocks and a glazed green tile on a rounded cube in MaterialCraft on Mac",
   },
-  slides: [
-    clipSlide(materialcraftAtomic),
-    {
-      src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
-      alt: "A green glazed tile and the blocks that build it in MaterialCraft on Mac",
-    },
-    {
-      src: "/store-preview/guides/substance-3d-designer/tile-render-materialcraft.webp",
-      alt: "A green glazed tile on a rounded surface",
-    },
-  ],
+  slides: [],
   headline: "How does it feel next to Designer?",
   body: "**A change to one block can affect the whole surface.** You can see the result on a model and turn a setting into a slider for later adjustments.",
   result:
@@ -92,15 +82,40 @@ export const materialcraft: AppGuide = {
     {
       kind: "images",
       id: "ready-made-parts",
-      heading: "Can I start from something ready-made?",
-      body: "**Yes, and most of it works.** Start with a library pattern or combine blocks to make your own. The Mac command-line tool rendered 163 of 180 library items at 1024 pixels. The other 17 failed.\n\nTo make a tile from scratch, repeat shapes with FX-Maps, then add color and soften the edges with a blur.",
+      heading: "Do I need to draw every tile by hand?",
+      body: "**No. Build one repeating pattern.** We made this green glaze with eight connected blocks in MaterialCraft 0.5.0. Two FX-Map blocks laid out the pattern, a blur softened the edges and a gradient map added color. We built and rendered it with the Mac command-line tool, then opened the project in the Mac app.\n\nFor a quicker start, try a library pattern at the size you need. The Mac command-line tool rendered 163 of 180 library items at 1024 pixels. The other 17 failed.",
       images: [
+        {
+          label: "MaterialCraft, Mac editor",
+          src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
+          alt: "Connected blocks above a glazed green tile on a rounded cube in MaterialCraft on Mac",
+          width: 1628,
+          height: 1350,
+        },
         {
           label: "MaterialCraft, Mac command-line render",
           src: "/store-preview/guides/substance-3d-designer/tile-render-materialcraft.webp",
           alt: "Green tiles with a glazed finish on a rounded surface",
         },
       ],
+    },
+    {
+      kind: "story",
+      id: "check-the-finish",
+      heading: "How will the finish look around a corner?",
+      blocks: [
+        {
+          text: [
+            "**Drag the model in the 3D preview to see how the light catches its edges.** In MaterialCraft’s web edition, the Atomic sample shows a rounded cube beside a flat preview of the same material.",
+          ],
+        },
+        {
+          text: [
+            "Use the flat view to check the pattern and the cube to judge the shine. Before you settle on a finish, check it on your own model under the lighting in your scene.",
+          ],
+        },
+      ],
+      clip: materialcraftAtomic,
     },
     {
       kind: "story",
