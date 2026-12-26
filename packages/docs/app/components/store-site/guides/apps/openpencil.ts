@@ -16,12 +16,12 @@ export const openpencil: AppGuide = {
   opensWithClip: true,
   title: "OpenPencil review 2027: Can it replace Figma?",
   description:
-    "OpenPencil opens and saves local Figma (.fig) files for free across Mac, Windows, Linux and the browser, without clickable multi-screen prototypes, Figma plugins or shared team libraries.",
+    "OpenPencil lets you edit local Figma files for free. See how it handles design changes and where you’ll miss prototypes, plugins and team libraries.",
   intro:
     "If you use Figma, you’ll recognize the layers on the left and the settings for your selection on the right. You can edit a local .fig file without an account, but check the result in Figma before sending it back.",
   verdict: {
     intro:
-      "OpenPencil is a free design app for Mac, Windows, Linux and the browser. **It’s handy when people send you designs to check, tweak or export.** You’ll feel its limits when you present a flow or build a design system.",
+      "**OpenPencil is handy when someone sends you a Figma file to check, tweak or export.** You’ll feel its limits when you present a flow or build a design system.",
     good: [
       "**There’s no conversion step.** OpenPencil works directly in Figma’s format. Use Save As to keep your changes separate from the original.",
       "**You can work offline.** Local designs can be edited without signing in.",

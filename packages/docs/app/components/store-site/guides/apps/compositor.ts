@@ -7,7 +7,7 @@ export const compositor: AppGuide = {
   id: "compositor",
   name: "Compositor",
   path: "/apps/reviews/compositor/",
-  title: "Compositor review: A free Mac photo editor compared with Photoshop",
+  title: "Compositor review 2027: Can it replace Photoshop?",
   intro:
     "If you know Photoshop, you’ll recognize the tools on the left and layers on the right. Compositor leaves more space for the picture.",
   description:
@@ -28,7 +28,7 @@ export const compositor: AppGuide = {
   },
   edition:
     "Tested December 2026 · Compositor 2.1.1, with some checks from 1.9.5 · Apple silicon, macOS 26 or later",
-  choice: "A free, open-source Photoshop alternative for Mac",
+  choice: "A free, open-source alternative to Photoshop",
   reason:
     "Compositor keeps the canvas uncluttered and the text in its own projects editable. You need Apple silicon and macOS 26 or later.",
   window: {

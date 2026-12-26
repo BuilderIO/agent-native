@@ -27,9 +27,8 @@ export const stackedit: AppGuide = {
       "**Check that your backup works.** People have reported Google blocking access to Drive. Try syncing a short note you can afford to lose and check that you can open the copy.",
     ],
   },
-  edition:
-    "Tested December 2026 on the web, signed out",
-  choice: "A free, open-source Typora alternative in your browser",
+  edition: "Tested December 2026 on the web, signed out",
+  choice: "A free, open-source alternative to Typora",
   reason:
     "StackEdit opens in your browser with nothing to install and no account to make. Long manuscripts and files with pictures beside them are harder to keep there.",
   opensWithClip: true,

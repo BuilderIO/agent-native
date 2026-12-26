@@ -10,7 +10,7 @@ export const mail: AppGuide = {
   edition: "Reviewed December 2026 · Alpha · Web version",
   choice: "A free, early inbox for the Gmail account you already have",
   reason:
-    "**It works with the Gmail account you already have, so you can keep using Gmail beside it.** One account, a quieter list, and conversations you can move through from the keyboard.",
+    "Agent-Native Mail is a free, early inbox for the Gmail account you already have, for people who find Gmail’s page too busy and want to move through conversations from the keyboard. Keep Gmail beside it: we haven’t confirmed a phone app, offline mail or several accounts in one list yet, and it is our own app.",
   verdict: {
     intro:
       "**Try Agent-Native Mail if you want a simpler view of one Gmail account.** You can keep your address, but connecting another app means giving it access to your mail.\n\nWe make Agent-Native Mail.\n\nThis review covers the newer web app, separate from the older open-source version, and draws on our listing and published examples.",
@@ -66,7 +66,7 @@ export const mail: AppGuide = {
           app: "Outlook, iCloud or Yahoo mail",
           cells: [
             { status: "missing", text: "Gmail only" },
-            "The version live on December 23, 2026 connects only to Gmail, not Outlook, iCloud or Yahoo.",
+            "Connects only to Gmail, not Outlook, iCloud or Yahoo.",
           ],
         },
         {
