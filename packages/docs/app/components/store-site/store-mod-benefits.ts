@@ -1021,6 +1021,28 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open a transparent image, turn on Background in the compress options, and set the color swatch or hex field, then export.",
   },
+  "ghostty-fix-this-error": {
+    intro:
+      "Select a terminal error and press Shift-Command-I to get a suggested fix command in a floating overlay over Ghostty. The command is pasted only when you choose Insert and never runs on its own.",
+    points: [
+      "Only the active selection, capped at 4000 characters, goes with the request. Scrollback is not read.",
+      "The suggestion is a single line command with a one line explanation of the fix, so you can check it before inserting.",
+      "It works across zsh, fish, bash, tmux, SSH sessions and REPLs, with no shell hooks. macOS Accessibility permission is required for the shortcut.",
+    ],
+    howTo:
+      "Select the error in Ghostty and press Shift-Command-I. Add context in the overlay if you want it, then choose Insert to paste the command at your prompt.",
+  },
+  "ghostty-natural-language-terminal": {
+    intro:
+      "Press Command-I in Ghostty, describe the command you want in plain language, and review a one line suggestion before it reaches your prompt. Nothing is inserted until you choose Insert.",
+    points: [
+      "Only the words you typed are sent with the request. Scrollback, selection, clipboard, command history and working directory are not sent.",
+      "Insert pastes the command without running it and sends no Return. Review the whole line before you run anything.",
+      "For Ghostty on macOS, based on version 1.4.0.",
+    ],
+    howTo:
+      "Press Command-I in a Ghostty pane, describe the command and review the suggestion. Choose Insert to paste it at your prompt, or press Escape to dismiss.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
