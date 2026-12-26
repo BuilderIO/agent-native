@@ -116,7 +116,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "DesignCraft is still in pre-alpha and can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
   ],
   immich: [
-    "Immich gives you a private library for photos and videos. The Agent-Native edition keeps the library on one Linux computer and needs Docker on a 64-bit Intel or AMD machine.",
+    "Immich suits people who want to browse a private photo and video collection on one computer. The Agent-Native edition keeps the library on one Linux computer and needs Docker on a 64-bit Intel or AMD machine.",
     "Scroll back to the week of a family trip, mark your favorite shots and collect them in an album. Back up both the original files and the database that keeps track of your albums.",
     "This edition doesn’t connect to other devices and leaves out the map. For automatic phone backups, face groups or searches like “sunset at the beach,” use the full version on a server you manage.",
   ],
