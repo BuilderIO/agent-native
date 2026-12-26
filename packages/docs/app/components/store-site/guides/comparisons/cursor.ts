@@ -178,7 +178,7 @@ export const cursor: GuideData = {
         note: "Cursor and VS Code (OSS) extensions can add a panel, such as a database browser or a live preview. Zed’s extensions can’t add panels.",
         sources: [
           "https://code.claude.com/docs/en/vs-code",
-          "https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code",
+          "https://github.com/microsoft/vscode/blob/c1c08d4bc39acf595a956a93846b9cd257d466af/src/vs/workbench/api/browser/mainThreadWebviewPanels.ts#L153",
           "https://zed.dev/docs/extensions/developing-extensions",
         ],
       },
@@ -255,7 +255,7 @@ export const cursor: GuideData = {
         note: "In Cursor, you can ask the agent to resolve one conflict or all of them in a file. Its documentation doesn’t mention a side-by-side view. VS Code (OSS) shows the two versions above the result. Zed lets you take either side or both.",
         sources: [
           "https://docs.grok.com/build/agents-window/help/integrations/git",
-          "https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code",
+          "https://github.com/microsoft/vscode/blob/c1c08d4bc39acf595a956a93846b9cd257d466af/src/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.ts#L112-L132",
           "https://zed.dev/docs/git",
         ],
       },
@@ -263,10 +263,10 @@ export const cursor: GuideData = {
         id: "notebooks",
         name: "Notebooks",
         values: ["verified", "verified", "partial"],
-        note: "Cursor opens Jupyter notebooks with a free extension. Open VSX lists Jupyter,, and it works in VS Code (OSS) the same way. Zed can run cells in an ordinary file but lacks a full notebook editor.",
+        note: "Cursor opens Jupyter notebooks with a free extension. VS Code (OSS) includes an editor for Jupyter notebook files. We haven’t checked whether it can run the cells. Zed can run cells in an ordinary file but lacks a full notebook editor.",
         sources: [
           "https://docs.grok.com/build/agents-window/guides/data-science",
-          "https://open-vsx.org/extension/ms-toolsai/jupyter",
+          "https://github.com/microsoft/vscode/blob/c1c08d4bc39acf595a956a93846b9cd257d466af/extensions/ipynb/package.json#L86-L96",
           "https://zed.dev/docs/repl",
         ],
       },
