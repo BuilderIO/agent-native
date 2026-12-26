@@ -329,7 +329,8 @@ export const gradeReasons: Partial<
     },
     "T3 Code": {
       Performance: {
-        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
+        sentence:
+          "We haven’t timed T3 Code and Emdash against each other yet. Our first trial stopped because of a mistake in our test instructions, not a problem in either app.",
         status: "Not tested",
       },
     },
@@ -340,7 +341,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
+        sentence:
+          "We haven’t timed T3 Code and Emdash against each other yet. Our first trial stopped because of a mistake in our test instructions, not a problem in either app.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2892,7 +2894,8 @@ export const gradeReasons: Partial<
     },
     "T3 Code": {
       Performance: {
-        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
+        sentence:
+          "We haven’t timed T3 Code and Emdash against each other yet. Our first trial stopped because of a mistake in our test instructions, not a problem in either app.",
         status: "Not tested",
       },
     },
