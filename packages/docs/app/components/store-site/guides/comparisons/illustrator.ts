@@ -13,7 +13,7 @@ export const illustrator: GuideData = {
         id: "open-ai-files",
         name: "Open .ai files",
         values: ["verified", "partial", "missing", "unknown"],
-        note: "VectorCraft’s makers say it opens many .ai files. Objects with effects, several fills or some brushes come in as plain shapes. SVG-Edit needs an SVG. Inkscape lists Illustrator files in its Open window, but we had no .ai file to try.",
+        note: "VectorCraft’s makers say it opens many .ai files. Objects with effects, several fills or some brushes come in as plain shapes. SVG-Edit needs an SVG. Inkscape 1.4.3 listed Illustrator files in its Open window, but we checked actual files in an older version only.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/supported-file-formats.html",
           "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",
