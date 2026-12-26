@@ -10,7 +10,7 @@ export const datagrip: GuideData = {
         id: "browse-tables",
         name: "Browse and filter table data",
         values: ["verified", "verified", "verified"],
-        note: "In DBeaver and DbGate, you can open a table, scroll its rows, and sort and filter them without writing SQL. In DataGrip, the arrows in a column header sort the column (clicking the name only selects it), and a cell’s Filter by menu filters the whole table without typing SQL. Its header filter icon only filters the rows already loaded (500 in our check).",
+        note: "In DBeaver and DbGate, you can open a table, scroll its rows, and sort and filter them without writing SQL. In DataGrip, the arrows in a column header sort the column (clicking the name only selects it), and a cell’s Filter by menu filters the whole table without typing SQL. The filter icon in the header only searches the rows already loaded. In our example, that meant just 500 rows.",
         sources: [
           "",
           "https://github.com/dbeaver/dbeaver/wiki/Data-Editor",
