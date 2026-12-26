@@ -4,9 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
-  lead: "VectorCraft and SVG-Edit can each fix a simple logo. But what happens when a client sends you an Illustrator file, or a printer asks for one? **VectorCraft** has the tools for everyday drawing, and its makers say it opens .ai files. **SVG-Edit** is a small editor for changing an existing SVG. **Inkscape** is a free vector editor built around SVG.",
+  lead: "VectorCraft feels closest to Illustrator when you draw a logo, while SVG-Edit is handy for changing an icon’s color or editing its markup. Inkscape gives you a full desktop editor built around SVG.",
   overview:
-    "Illustrator and VectorCraft’s web version share the same layout, and both let you hide or lock individual layers. **SVG-Edit opens in your browser. It needs an SVG copy of an Illustrator drawing.**",
+    "**Ask which file the recipient needs.** A developer may only need an SVG, while an agency that wants an editable .ai file is a reason to keep Illustrator.",
   original: {
     intro:
       "The standard for professional logos, packaging and print, with native support for .ai files.",
@@ -77,7 +77,7 @@ export const illustratorAlternatives: AlternativesGuide = {
   apps: {
     vectorcraft: {
       intro:
-        "A free drawing app for Mac, Windows, Linux and the browser that puts Illustrator's tools where you expect them.",
+        "VectorCraft puts Illustrator’s drawing tools where you expect them. Its separate command-line app lets an AI assistant draw and inspect artwork through MCP.",
       slides: [
         {
           src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
@@ -156,7 +156,7 @@ export const illustratorAlternatives: AlternativesGuide = {
     },
     svgedit: {
       intro:
-        "A small, free drawing editor that opens in your browser and does one thing: change SVG files.",
+        "SVG-Edit lets you change an icon and edit the underlying SVG code in the browser. Ask for an SVG copy first if someone sends you an Illustrator file.",
       slides: [
         {
           src: "/store-preview/apps/svgedit.webp",

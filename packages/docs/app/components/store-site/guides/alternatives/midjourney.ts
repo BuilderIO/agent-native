@@ -10,7 +10,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
     { text: "Midjourney pictures: made with an older version." },
     { text: "ComfyUI picture: no AI model used." },
   ],
-  lead: "Midjourney can turn a sentence into a picture you’d happily frame. **InvokeAI** and **ComfyUI** make pictures for free on your own computer. InvokeAI gives you a form to fill in. ComfyUI shows you every step and lets you change it. **How much do you want to set up yourself?**",
+  lead: "If you like starting with a prompt in Midjourney, InvokeAI gives you a familiar place to type and a canvas for corrections. Choose ComfyUI if you want to change the steps and reuse them on the next picture.",
   original: {
     intro:
       "Describe the scene in a sentence and let Midjourney fill in the details.",
@@ -44,7 +44,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Chikorita asked Midjourney for a castle on a hill in England, with a forest and a sunset. That left Midjourney to decide what the castle looked like and how to light it. **It’s like handing a note to an artist with strong opinions.**",
+        "Chikorita asked for an English castle on a hill at sunset, surrounded by forest. Midjourney chose the architecture and lighting.",
       good: [
         "**You can show it what you mean.** If “old-fashioned” keeps giving you the wrong decade, try a reference picture from the right one.",
         "**It can get a presentation moving.** One person saved hours on slide illustrations, even after touching them up in Photoshop.",

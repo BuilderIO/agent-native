@@ -5,9 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroomAlternatives: AlternativesGuide = {
   slug: "lightroom",
-  lead: "A Lightroom library holds years of ratings, albums and edits along with the photos. **How much of that work can you take with you if you switch to darktable or LightCraft for free?**",
+  lead: "LightCraft puts the photo strip and editing sliders where a Lightroom user expects them. **Before switching, check what happens to your ratings, albums and edits.**",
   overview:
-    "On one computer, darktable has had years of steady work and gives you more control, while LightCraft looks and works more like Lightroom. Neither follows you to a phone or shares albums online the way Lightroom does. RawTherapee sits apart: a free RAW developer that opens folders without a library. Try one on a shoot you’ve already finished, and compare skin tones and bright skies with your finished photos before you move the rest.",
+    "Darktable offers detailed controls, while RawTherapee opens folders without building a library. None of these editors follows you to your phone or shares albums online the way Lightroom does.",
   original: {
     intro:
       "Adobe Lightroom is where many photographers sort, edit and store their pictures, from a quick phone fix to a whole wedding.",
@@ -208,7 +208,7 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
     lightcraft: {
       intro:
-        "LightCraft is a free photo editor and organizer. We’ve paused Get because large RAW exports crash the web edition. In version 0.23.0, all five individual photos up to 42 megapixels exported at full size, but all four from 45 to 60 megapixels crashed on export. Our edits survived. The Mac app opened our Canon RAW files.",
+        "**We’ve paused Get because LightCraft’s web edition crashed on large RAW exports, though our edits survived.** The Mac app opened our Canon RAW files.",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
@@ -255,7 +255,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does LightCraft work with my camera?",
-            a: "**Try your camera’s RAW files before moving a shoot.** LightCraft for Mac opened our Canon files. In the web edition (0.23.0), five photos up to 42 megapixels exported individually, but all four from 45 to 60 megapixels crashed the app. Even at 42 megapixels, six of eight batches containing that photo crashed. LightCraft lists only preview support for Nikon High Efficiency files, uncompressed files from some Nikon models and compressed Olympus and OM System files.",
+            a: "**Try your camera’s RAW files before moving a shoot.** LightCraft for Mac opened our Canon files.\n\nIn web version 0.23.0, all five photos up to 42 megapixels exported individually at full size, but each of the four from 45 to 60 megapixels crashed the app. Even at 42 megapixels, six of eight batches containing that photo crashed.\n\nLightCraft lists only preview support for Nikon High Efficiency files, uncompressed files from some Nikon models and compressed Olympus and OM System files.",
             sources: [
               [
                 "LightCraft’s camera notes",
