@@ -813,6 +813,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     // oracle-change: SolidCraft and FreeCAD were timed on December 25.
     ["SolidCraft", "97.5"],
     ["FreeCAD", "42.5"],
+    // oracle-change: darktable was timed beside Lightroom Classic and RawTherapee on December 25.
+    ["darktable", "67.9"],
     // oracle-change: iTerm2 was timed against Warp on December 25, in its own comparison.
     ["iTerm2", "16.5"],
     // oracle-change: The December 25 test timed Codex CLI for the first time.
