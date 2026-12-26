@@ -564,6 +564,56 @@ export function leavesOut(
   });
 }
 
+/**
+ * Which pieces of the change from `before` to `after` a saved `body` lacks.
+ * One whose words can't be told from someone else's beside them is there when
+ * the body has as many of them as the change made.
+ */
+export function lacksPieces(
+  body: string,
+  before: string,
+  after: string,
+): boolean[] {
+  const shown = shownPieces(body, before, after);
+  return (wordHunks(before, after) ?? textHunks(before, after)).map(
+    (hunk, index) =>
+      shown[index] === "some"
+        ? leavesOut(
+            body,
+            before,
+            before,
+            before.slice(0, hunk.from) + hunk.insert + before.slice(hunk.to),
+          )
+        : shown[index] === "none",
+  );
+}
+
+/**
+ * Whether `kept` has something of the change from `before` to `after` that
+ * `page` lacks. Someone else's words can stand between its words there, or
+ * right against them, so any word it has more of counts.
+ */
+export function keepsMoreOf(
+  kept: string,
+  page: string,
+  before: string,
+  after: string,
+): boolean {
+  const there = shownPieces(kept, before, after);
+  const shown = shownPieces(page, before, after);
+  return (wordHunks(before, after) ?? textHunks(before, after)).some(
+    (hunk, index) =>
+      shown[index] !== "all" &&
+      (there[index] === "all" ||
+        wordsOf(hunk.insert).some((word) => {
+          const count = kept.split(word).length;
+          return (
+            count > page.split(word).length && count > before.split(word).length
+          );
+        })),
+  );
+}
+
 /** The lines of `next` in the place `range` has in the text `hunks` change. */
 function linesInPlace(
   hunks: readonly TextHunk[],
@@ -965,8 +1015,17 @@ export function mergeByWord(
     hunk.from === hunk.to &&
     /\S/.test(baseText.slice(range.from, hunk.from)) &&
     /\S/.test(baseText.slice(hunk.from, range.to));
+  // Lines typed right before or after words of one line that I changed leave
+  // those words where they were.
+  const typedBeside = (hunk: TextHunk, their: TextHunk) =>
+    their.from === their.to &&
+    hunk.from < hunk.to &&
+    !crossesLines(hunk) &&
+    (their.from === hunk.from || their.from === hunk.to);
   const acrossLines = (hunk: TextHunk, their: TextHunk) =>
-    meet(hunk, their) && (crossesLines(hunk) || crossesLines(their));
+    meet(hunk, their) &&
+    (crossesLines(hunk) || crossesLines(their)) &&
+    !typedBeside(hunk, their);
   const inOneLine = (hunk: TextHunk, their: TextHunk) =>
     inside(hunk, their) ||
     (inside(their, hunk) && hunk.insert !== "") ||

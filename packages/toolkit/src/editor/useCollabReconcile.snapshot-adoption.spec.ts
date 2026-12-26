@@ -59,7 +59,13 @@ const OUTSIDE = "Alpha paragraph.\n\nOutside paragraph.\n\nBravo paragraph.";
  */
 function makeTabs(
   count: number,
-  options: { visible: boolean; adoption: "server" | "none"; seed?: string },
+  options: {
+    visible: boolean;
+    adoption: "server" | "none";
+    seed?: string;
+    /** Another tab, listed as present, that these take for the lead. */
+    otherLead?: boolean;
+  },
 ) {
   const server = new Y.Doc();
   const seedEditor = new CoreEditor({
@@ -97,6 +103,12 @@ function makeTabs(
 
   const awareness = docs.map((doc) => {
     const state = new Awareness(doc);
+    if (options.otherLead)
+      state.getStates().set(0, {
+        user: { name: "Closed tab" },
+        visible: true,
+        canFlushDocument: true,
+      });
     docs.forEach((_, peer) => {
       state.getStates().set(peer + 1, {
         user: { name: `Tab ${peer + 1}` },
@@ -1230,11 +1242,101 @@ describe("useCollabReconcile — snapshot adoption", () => {
       }
     });
 
-    it("asks for that no more than once, and never with something unsaved", async () => {
+    async function openAfterTyping(lead: "closed" | "living", late = "") {
+      vi.useFakeTimers();
+      setVisibility("hidden");
+      const tabs = makeTabs(1, {
+        visible: false,
+        adoption: "server",
+        otherLead: true,
+      });
+      const typed = `Typed. ${BASELINE}`;
+      const write = (content: string) => {
+        const editor = new CoreEditor({
+          extensions: createRichMarkdownExtensions({
+            dialect: "gfm",
+            ydoc: tabs.server,
+          }),
+        });
+        const doc = defaultParseValue(editor, content);
+        if (!doc) throw new Error("The text did not parse");
+        applyDocSurgically(editor, doc);
+        editor.destroy();
+      };
+      const requestServerMerge = vi.fn(() => {
+        if (late) write(`${late} ${typed}`);
+        return stale(tabs);
+      });
+      const requestSavedBody = vi.fn(
+        async ({ update }: { update: Uint8Array }): Promise<AdoptionResult> => {
+          Y.applyUpdate(tabs.server, update);
+          return {
+            status: "adopted",
+            adoptedRevision: revised.revision,
+            adoptedBody: revised.value,
+            state: Y.encodeStateAsUpdate(tabs.server),
+          };
+        },
+      );
+      tabs.setOptions({
+        requestServerMerge,
+        requestSavedBody,
+        holdsNothingUnsaved: () => true,
+      });
+      tabs.render(FIRST);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      write(typed);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      expect(tabs.markdown()).toEqual([typed]);
+      tabs.saveRevision(revised.revision);
+      tabs.render(revised);
+      await act(async () => vi.advanceTimersByTimeAsync(200));
+      if (lead === "living") {
+        write(revised.value);
+        const marker = tabs.server.getMap("agentNativeSnapshotAdoption");
+        marker.set("revision", revised.revision);
+        marker.set("body", revised.value);
+      }
+      await act(async () => vi.advanceTimersByTimeAsync(60_000));
+      return { tabs, requestServerMerge, requestSavedBody };
+    }
+
+    it.each([
+      ["", "nothing more arrives"],
+      ["Late.", "the first answer brings more typing"],
+    ])(
+      "asks itself when the lead is a closed tab still listed %s (%s)",
+      async (late) => {
+        const { tabs, requestServerMerge, requestSavedBody } =
+          await openAfterTyping("closed", late);
+        try {
+          expect(requestServerMerge).toHaveBeenCalledTimes(3);
+          expect(requestSavedBody).toHaveBeenCalledOnce();
+          expect(tabs.markdown()).toEqual([revised.value]);
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    it("leaves it to a living lead that takes the write in", async () => {
+      const { tabs, requestServerMerge, requestSavedBody } =
+        await openAfterTyping("living");
+      try {
+        expect(requestServerMerge).not.toHaveBeenCalled();
+        expect(requestSavedBody).not.toHaveBeenCalled();
+        expect(tabs.adoptionCalls).toEqual([]);
+        expect(tabs.markdown()).toEqual([revised.value]);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    it("asks for that a few times at most, and never with something unsaved", async () => {
       const shown = "Typed. Alpha paragraph.\n\nBravo paragraph.";
       const refused = vi.fn();
       for (const [saved, asked] of [
-        [true, 1],
+        [true, 3],
         [false, 0],
       ] as const) {
         refused.mockClear();

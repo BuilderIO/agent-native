@@ -77,6 +77,7 @@ const ADOPTION_WARN_AFTER_FAILURES = 3;
 const STALE_RECHECK_MIN_MS = 1_000;
 const STALE_RECHECK_SPREAD_MS = 2_000;
 const STALE_RECHECK_LAST_MS = 11_000;
+const SAVED_BODY_OFFERS = 3;
 // Each rebase follows a change another editor made first. Past a few in a
 // row, the doc is busy, so rebuilds back off like failures.
 const ADOPTION_REBASES_BEFORE_BACKOFF = 3;
@@ -737,6 +738,12 @@ export function useCollabReconcile({
   // The adoption marker this editor last read from its doc. One that changes
   // under it came from another editor, and the doc holds that saved body.
   const seenAdoptionRef = useRef<string | null | undefined>(undefined);
+  const savedBodyOffersRef = useRef<{ revision: string | null; count: number }>(
+    {
+      revision: null,
+      count: 0,
+    },
+  );
   const staleRechecksRef = useRef<{ revision: string | null; count: number }>({
     revision: null,
     count: 0,
@@ -1136,7 +1143,12 @@ export function useCollabReconcile({
         // A live doc that moved on since the last snapshot holds typing the
         // snapshot predates (a peer's save lags the Yjs state); adopting it
         // would delete that text for every peer. SQL catches up on the next save.
-        if (!editorUnchangedSinceApply) {
+        // With a base, the server can merge the two instead, and the lead may
+        // be a tab that closed and is still listed.
+        if (
+          !editorUnchangedSinceApply &&
+          !(requestServerMerge && authoritativeBaseRef.current)
+        ) {
           peerWait.leadDeadline = null;
           return;
         }
@@ -1293,6 +1305,7 @@ export function useCollabReconcile({
           target: ProseMirrorNode,
           settle: () => void,
           onTaken?: () => void,
+          onRefused?: (stale: boolean) => void,
           send = adoptSnapshot,
         ) => {
           if (!send || !ydoc || !contentRevision) return;
@@ -1317,8 +1330,44 @@ export function useCollabReconcile({
             update,
             settle,
             onTaken,
+            ...(onRefused ? { onRefused } : {}),
           });
         };
+        // The server stayed `stale`, so the text shown and the saved body stay
+        // apart until someone saves. When this editor has nothing to save, the
+        // whole saved body is offered, again later if someone was still typing.
+        const offerSavedBody =
+          (savedDoc: ProseMirrorNode, settle: () => void) =>
+          (stale: boolean) => {
+            const callbacks = reconcileCallbacksRef.current;
+            if (
+              !stale ||
+              !requestSavedBody ||
+              Date.now() - lastTypedAtRef.current < 1500 ||
+              !callbacks.holdsNothingUnsaved?.(callbacks.getMarkdown(editor))
+            )
+              return;
+            const offers = savedBodyOffersRef.current;
+            if (offers.revision !== contentRevision) {
+              offers.revision = contentRevision ?? null;
+              offers.count = 0;
+            }
+            offers.count += 1;
+            const another = offers.count < SAVED_BODY_OFFERS;
+            adoptThroughServer(
+              savedDoc,
+              settle,
+              undefined,
+              (stillStale) => {
+                if (stillStale && another)
+                  retry = setTimeout(
+                    () => apply(deferred),
+                    STALE_RECHECK_LAST_MS,
+                  );
+              },
+              requestSavedBody,
+            );
+          };
         // `onRefused` runs once the server won't take the snapshot in after the
         // usual rechecks; `stale` when that is its answer and not an error.
         const askServer = (
@@ -1745,12 +1794,20 @@ export function useCollabReconcile({
             }
             const target =
               plan.status === "noop" ? editor.state.doc : plan.mergedDoc;
-            adoptThroughServer(target, settleMerged, () => countMergeOnce(0));
+            adoptThroughServer(
+              target,
+              settleMerged,
+              () => countMergeOnce(0),
+              offerSavedBody(serverDoc, settleMerged),
+            );
             return;
           }
           if (serverHoldsLive()) {
-            adoptThroughServer(serverDoc, settleMerged, () =>
-              countMergeOnce(0),
+            adoptThroughServer(
+              serverDoc,
+              settleMerged,
+              () => countMergeOnce(0),
+              offerSavedBody(serverDoc, settleMerged),
             );
             return;
           }
@@ -1763,19 +1820,7 @@ export function useCollabReconcile({
               settle: settleMerged,
               onRefused: (stale) => {
                 settleSetAside();
-                const callbacks = reconcileCallbacksRef.current;
-                if (
-                  stale &&
-                  requestSavedBody &&
-                  !stillTyping() &&
-                  callbacks.holdsNothingUnsaved?.(callbacks.getMarkdown(editor))
-                )
-                  adoptThroughServer(
-                    serverDoc,
-                    settleMerged,
-                    undefined,
-                    requestSavedBody,
-                  );
+                offerSavedBody(serverDoc, settleMerged)(stale);
               },
             });
             return;
@@ -1838,6 +1883,8 @@ export function useCollabReconcile({
         adoptThroughServer(
           target === "failed" ? parsedDoc : target,
           settleApplied,
+          undefined,
+          offerSavedBody(parsedDoc, settleApplied),
         );
       }, 0);
       retry = applyTimer;

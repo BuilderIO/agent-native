@@ -7,6 +7,8 @@ import {
   changeHasOnePlace,
   changeSteps,
   holdsSave,
+  keepsMoreOf,
+  lacksPieces,
   leavesOut,
   makesNewWords,
   mergeBlocksFieldEdits,
@@ -25,6 +27,7 @@ import { buildEditorBody } from "../live-copy/build-body.js";
 import { writeAcceptedSuggestion } from "./accepted-suggestion-live-copy.js";
 import {
   readDocumentBodyIntents,
+  savesWithNotice,
   readSavedBodies,
 } from "./document-body-intents.js";
 import {
@@ -181,8 +184,7 @@ export async function wentToHistory(args: {
   typed: string;
   page: string;
 }): Promise<boolean> {
-  const shown = shownPieces(args.page, args.was, args.typed);
-  if (shown.every((piece) => piece === "all")) return false;
+  if (shownOfChange(args.page, args.was, args.typed) === "all") return false;
   const versions = schema.documentVersions;
   const displaced = await args.db
     .select({ content: versions.content })
@@ -196,12 +198,9 @@ export async function wentToHistory(args: {
     )
     .orderBy(desc(versions.createdAt))
     .limit(MAX_DISPLACED_TEXTS);
-  return displaced.some(({ content }) => {
-    const kept = shownPieces(content, args.was, args.typed);
-    return shown.some(
-      (piece, index) => piece !== "all" && kept[index] === "all",
-    );
-  });
+  return displaced.some(({ content }) =>
+    keepsMoreOf(content, args.page, args.was, args.typed),
+  );
 }
 
 /** `page` with the change an outside write made from `was` to `after`. */
@@ -285,6 +284,12 @@ export async function livePageWithUnseenWrites(args: {
       .filter((intent) => intent.canonicalChanged && intent.liveSynced)
       .map((intent) => intent.committedRevision),
   );
+  const told = await savesWithNotice({
+    db: args.db,
+    ownerEmail: args.ownerEmail,
+    documentId: args.documentId,
+    saves: intents.filter((intent) => taken.has(intent.committedRevision)),
+  });
   // An editor can name a body the live copy never took in. It didn't when an
   // outside write before that body doesn't show.
   for (let r = first + 1; r <= marker.revision; r += 1) {
@@ -311,17 +316,18 @@ export async function livePageWithUnseenWrites(args: {
     before = after;
     if (step.fromEditor) {
       if (taken.has(r)) {
-        // Whoever saved this was told what it left out. A piece it had was
-        // changed since.
-        untold = untold
-          .map((write) => {
-            const saved = shownPieces(after, write.was, write.after);
-            return {
-              ...write,
-              pieces: write.pieces.filter((piece) => saved[piece] === "all"),
-            };
-          })
-          .filter((write) => write.pieces.length > 0);
+        // Only a save that gave a notice settles what it left out. A piece it
+        // had is missing here for another reason, and nobody knows of that.
+        if (told.has(r))
+          untold = untold
+            .map((write) => {
+              const lacks = lacksPieces(after, write.was, write.after);
+              return {
+                ...write,
+                pieces: write.pieces.filter((piece) => !lacks[piece]),
+              };
+            })
+            .filter((write) => write.pieces.length > 0);
         continue;
       }
       if (holdsSave(page, was, after)) continue;
@@ -342,14 +348,13 @@ export async function livePageWithUnseenWrites(args: {
     if (whole) continue;
     // What has no place stays in History, in the row of this write.
     const now = shownPieces(page, was, after);
-    const pieces = now.flatMap((piece, index) =>
-      piece === "all" ? [] : [index],
-    );
-    untold.push({
-      was,
-      after,
-      pieces: pieces.length ? pieces : [...now.keys()],
-    });
+    const lacks = lacksPieces(page, was, after);
+    const indexes = [...now.keys()];
+    const pieces = [
+      indexes.filter((index) => lacks[index]),
+      indexes.filter((index) => now[index] !== "all"),
+    ].find((some) => some.length > 0);
+    untold.push({ was, after, pieces: pieces ?? indexes });
   }
   return { content: page, setAside: untold.length > 0 };
 }

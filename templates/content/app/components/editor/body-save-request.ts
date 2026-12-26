@@ -19,19 +19,32 @@ export interface AuthoredContentIntent {
   liveSnapshot?: Snapshot;
 }
 
+const READS_KEPT = 8;
+
 /**
- * Keeps what the editor's own doc held when its text was last read. Only that
- * text gets it: a draft being put back, or any other text the editor didn't
- * show, has nothing to prove with.
+ * Keeps what the editor's own doc held when its text was read. Only a text the
+ * editor showed gets it: any other has nothing to prove with. An edit can be
+ * reported after the next one was read, so a few are kept. A draft being put
+ * back may have been shown before too, so it has to be what is shown now.
  */
 export function shownText() {
-  let last: { content: string; snapshot: Snapshot } | null = null;
+  const reads = new Map<string, Snapshot>();
+  let last: string | null = null;
   return {
     read(content: string, snapshot: Snapshot) {
-      last = { content, snapshot };
+      reads.delete(content);
+      reads.set(content, snapshot);
+      last = content;
+      for (const oldest of reads.keys()) {
+        if (reads.size <= READS_KEPT) break;
+        reads.delete(oldest);
+      }
     },
     snapshotOf(content: string): Snapshot | undefined {
-      return last?.content === content ? last.snapshot : undefined;
+      return reads.get(content);
+    },
+    shownNow(content: string): Snapshot | undefined {
+      return last === content ? reads.get(content) : undefined;
     },
   };
 }

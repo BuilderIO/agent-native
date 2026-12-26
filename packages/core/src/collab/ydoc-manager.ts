@@ -1143,8 +1143,10 @@ export async function seedXmlFragmentIfEmpty(
         try {
           if (stored?.state.length) Y.applyUpdate(committed, stored.state);
           const fragment = committed.getXmlFragment("default");
+          // What the doc was found to hold once says nothing of what it shows
+          // now: an editor can have emptied it and died before its save.
           if (
-            adoptedRevisionOf(committed) !== null ||
+            takenInMarkerOf(committed).revision !== null ||
             (options.onlyIfUnwritten === true && holdsAnyWrite(committed)) ||
             !isEmptyXmlSeedTarget(fragment)
           ) {
@@ -1159,6 +1161,7 @@ export async function seedXmlFragmentIfEmpty(
               "Initial XmlFragment seed did not populate the default fragment",
             );
           }
+          let marked = false;
           if (options.resolveSeedMarker) {
             const markerInfo = await options.resolveSeedMarker(committed);
             if (markerInfo) {
@@ -1168,7 +1171,16 @@ export async function seedXmlFragmentIfEmpty(
                 marker.delete(SNAPSHOT_ADOPTION_REFUSED_KEY);
                 marker.delete(SNAPSHOT_ADOPTION_REFUSED_REVISIONS_KEY);
               });
+              marked = true;
             }
+          }
+          if (!marked && heldMarkerOf(committed)) {
+            committed.transact(() => {
+              const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
+              marker.delete(SNAPSHOT_HELD_REVISION_KEY);
+              marker.delete(SNAPSHOT_HELD_BODY_KEY);
+              marker.delete(SNAPSHOT_HELD_SINCE_KEY);
+            });
           }
           const state = Y.encodeStateAsUpdate(committed);
           const committedUpdate = Y.encodeStateAsUpdate(
@@ -1576,6 +1588,11 @@ export async function adoptSnapshotOnce(
   revision: string,
   options: {
     isCurrent?: () => Promise<boolean> | boolean;
+    /**
+     * Throws when the caller may no longer have the doc. Asked once the doc is
+     * read under the write lock, before anything is answered or taken in.
+     */
+    authorize?: () => Promise<void>;
     body?: string;
     requestSource?: string;
     /** Goes by the body the doc took in last, not by one it was found to hold. */
@@ -1624,6 +1641,11 @@ async function adoptProposal(
   revision: string,
   options: {
     isCurrent?: () => Promise<boolean> | boolean;
+    /**
+     * Throws when the caller may no longer have the doc. Asked once the doc is
+     * read under the write lock, before anything is answered or taken in.
+     */
+    authorize?: () => Promise<void>;
     body?: string;
     requestSource?: string;
     /** Goes by the body the doc took in last, not by one it was found to hold. */
@@ -1654,6 +1676,7 @@ async function adoptProposal(
         const committed = new Y.Doc();
         try {
           if (stored?.state.length) Y.applyUpdate(committed, stored.state);
+          await options.authorize?.();
           const { revision: adoptedRevision, body: adoptedBody } =
             markerOf(committed);
           const answer = (status: SnapshotAdoptionStatus) => ({

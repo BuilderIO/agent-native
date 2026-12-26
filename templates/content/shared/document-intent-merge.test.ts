@@ -8,6 +8,8 @@ import {
   mergeByWord,
   mergeDocumentBodyIntents,
   shownOfChange,
+  keepsMoreOf,
+  lacksPieces,
 } from "./document-intent-merge.js";
 
 const base = "Paragraph one\nParagraph two\nParagraph three";
@@ -1326,5 +1328,57 @@ describe("leavesOut", () => {
     ],
   ] as const)("finds %s", (_, [before, after, page, merged], left) => {
     expect(leavesOut(merged ?? page, page, before, after)).toBe(left);
+  });
+});
+
+describe("lines typed beside a word someone else changed", () => {
+  it.each([
+    ["Budget\nSpring event\nAgenda", "Budget\nWinter event\nAgenda"],
+    ["Budget\nAgenda\nSpring", "Budget\nAgenda\nWinter"],
+    ["Budget\nSpring\nAgenda", "Budget\nWinter\nAgenda"],
+  ])("keeps both: %j", (page, merged) => {
+    expect(mergeByWord("Budget\nSpring", "Budget\nWinter", page)).toEqual({
+      content: merged,
+      setAside: false,
+      clashes: false,
+    });
+  });
+
+  it("still sets the change aside where the lines around the word were joined or replaced", () => {
+    expect(
+      mergeByWord("Budget\nSpring", "Budget\nWinter", "Budget Summer"),
+    ).toMatchObject({ setAside: true });
+  });
+});
+
+describe("pieces of a change a saved body lacks", () => {
+  it("counts words with someone else's beside them as there", () => {
+    const [before, after] = ["Budget\nSpring", "Budget review\nWinter"];
+    expect(
+      lacksPieces("Budget approved review\nWinter event", before, after),
+    ).toEqual([false, false]);
+    expect(
+      lacksPieces("Budget approved review\nSpring", before, after),
+    ).toEqual([false, true]);
+    expect(lacksPieces("Budget approved\nSpring event", before, after)).toEqual(
+      [true, true],
+    );
+  });
+});
+
+describe("typing a displaced text keeps and the page lacks", () => {
+  it.each([
+    // Someone else deleted a word beside it and typed in the same line.
+    ["one two", "six one nine two", "six onenine five", "ten eleven", true],
+    ["one two", "one four two", "four two", "ten", true],
+    ["Kate new", "Kate new today new", "new today new", "Agent", true],
+    // It is still on the page, only elsewhere in the line.
+    ["one two", "one four two", "six four ten", "six four nine", false],
+    // Nobody took it from the page: that text never had it.
+    ["Plan", "Plan today", "Plan tomorrow", "Plan approved", false],
+    // The base had as many.
+    ["new Plan", "new Plan new", "new Plan", "Agent", false],
+  ])("%s, %s: %s / %s", (before, after, kept, page, more) => {
+    expect(keepsMoreOf(kept, page, before, after)).toBe(more);
   });
 });

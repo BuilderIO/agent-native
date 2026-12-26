@@ -4652,28 +4652,32 @@ describe("saves authored in a collaborative editor", () => {
       doc.destroy();
       return update;
     }
-    await runWithRequestContext(frontend, () =>
-      seed.run(
-        {
-          id,
-          seedUpdateBase64: Buffer.from(replace(new Y.Doc(), initial)).toString(
-            "base64",
-          ),
-        },
-        frontend,
-      ),
-    );
+    const fill = (content: string) =>
+      runWithRequestContext(frontend, () =>
+        seed.run(
+          {
+            id,
+            seedUpdateBase64: Buffer.from(
+              replace(new Y.Doc(), content),
+            ).toString("base64"),
+          },
+          frontend,
+        ),
+      );
+    await fill(initial);
     async function request(
       content: string,
       mergeOnServer: "first" | "only" | "last" | null = "first",
       editor?: Y.Doc,
+      userEmail = OWNER,
     ) {
+      const asker = { caller: "frontend", userEmail } as const;
       const revision = (await read()).revision;
       const adoptionUpdateBase64 = Buffer.from(
         replace(await open(), content),
       ).toString("base64");
       return () =>
-        runWithRequestContext(frontend, () =>
+        runWithRequestContext(asker, () =>
           adopt.run(
             {
               id,
@@ -4688,7 +4692,7 @@ describe("saves authored in a collaborative editor", () => {
                   }
                 : {}),
             },
-            frontend,
+            asker,
           ),
         );
     }
@@ -4762,6 +4766,7 @@ describe("saves authored in a collaborative editor", () => {
       adopt,
       read,
       open,
+      fill,
       request,
       propose,
       changeBudget,
@@ -4822,6 +4827,25 @@ describe("saves authored in a collaborative editor", () => {
         "<paragraph>Plan now</paragraph>",
       );
       reopened.destroy();
+    },
+  );
+
+  it.each([false, true])(
+    "opens with the saved page after a tab emptied it and died, and keeps it once someone types (agent wrote since: %s)",
+    async (agentWrote) => {
+      const page = await openPage("Plan\nBudget");
+      await page.type("");
+      if (agentWrote) await page.changeBudget("\nBudget", "");
+      const saved = await page.read();
+      expect(await page.fill(saved.content)).toMatchObject({ seeded: true });
+      expect(await page.propose(saved.content)).toMatchObject({
+        status: "already-adopted",
+      });
+      expect(await page.shown()).toBe(saved.content);
+      const typed = `${saved.content} today`;
+      const save = await page.capture(typed, "clean");
+      await page.type(typed);
+      expect((await save(await page.proof())).content).toBe(typed);
     },
   );
 
@@ -5716,6 +5740,174 @@ describe("saves authored in a collaborative editor", () => {
     );
   });
 
+  it.each<{
+    name: string;
+    base: string;
+    agent: string[];
+    typed: string[];
+    saved: string;
+  }>([
+    {
+      name: "two tabs",
+      base: "Budget\nSpring",
+      agent: ["Budget review\nWinter"],
+      typed: [
+        "Budget approved\nSpring event",
+        "Budget approved today\nSpring event\nAgenda",
+      ],
+      saved: "Budget approved today review\nWinter event\nAgenda",
+    },
+    {
+      name: "three tabs",
+      base: "Budget\nSpring",
+      agent: ["Budget review\nWinter"],
+      typed: [
+        "Budget approved\nSpring event",
+        "Budget approved today\nSpring event\nAgenda",
+        "Budget approved today now\nSpring event\nAgenda done",
+      ],
+      saved: "Budget approved today now review\nWinter event\nAgenda done",
+    },
+    {
+      name: "two writes in a row",
+      base: "Budget\nSpring",
+      agent: ["Budget review\nSpring", "Budget review\nWinter"],
+      typed: [
+        "Budget approved\nSpring event",
+        "Budget approved today\nSpring event\nAgenda",
+      ],
+      saved: "Budget approved today review\nWinter event\nAgenda",
+    },
+    {
+      name: "a deleted line",
+      base: "Budget\nSpring\nClosing",
+      agent: ["Budget review\nClosing"],
+      typed: [
+        "Budget approved\nSpring\nClosing event",
+        "Budget approved today\nSpring\nClosing event\nAgenda",
+      ],
+      saved: "Budget approved today review\nClosing event\nAgenda",
+    },
+  ])(
+    "keeps an agent's change nobody touched when other tabs save later: $name",
+    async ({ base, agent, typed, saved }) => {
+      const page = await openPage(base);
+      const saves = [];
+      for (const [tab, body] of typed.entries())
+        saves.push({ body, save: await page.capture(body, `tab-${tab}`) });
+      let current = base;
+      for (const next of agent) {
+        await page.changeBudget(current, next);
+        current = next;
+      }
+      const outcomes = [];
+      for (const { body, save } of saves) {
+        await page.type(body);
+        outcomes.push((await save(await page.proof())).outcome);
+      }
+      expect((await page.read()).content).toBe(saved);
+      expect(outcomes).toEqual(typed.map(() => ({ status: "applied" })));
+    },
+  );
+
+  it("keeps an agent's word when the second tab takes it in before it saves", async () => {
+    const page = await openPage("Budget\nSpring");
+    const first = "Budget approved\nSpring event";
+    const save = await page.capture(first, "a");
+    await page.changeBudget("Budget\nSpring", "Budget review\nWinter");
+    await page.type(first);
+    const saved = await save(await page.proof());
+    expect(saved.content).toBe("Budget approved review\nWinter event");
+    expect(await page.propose(saved.content)).toMatchObject({
+      status: "adopted",
+    });
+    const now = "Budget approved today review\nWinter event\nAgenda";
+    const later = await page.capture(now, "b");
+    await page.type(now);
+    expect((await later(await page.proof())).content).toBe(now);
+  });
+
+  it("tells the next editor of a change its page lacks although the save before had it", async () => {
+    const page = await openPage("Budget\nSpring");
+    // Both typed over the line, so the agent's words have no place in it.
+    const a = await page.capture("Budget one\nSpring", "a");
+    await page.changeBudget("Spring", "Winter");
+    await page.type("Budget one\nSpring");
+    expect((await a(await page.proof())).content).toBe("Budget one\nWinter");
+    const b = await page.capture("Budget one\nSummer", "b");
+    const again = await page.capture("Budget one\nSummer day", "b", 2);
+    await page.type("Budget one\nSummer");
+    const saved = await b(await page.proof());
+    expect(saved.content).toBe("Budget one\nSummer");
+    expect(saved.outcome).toEqual(setAsideOutcome);
+    // That was the notice; the next save repeats nothing.
+    await page.type("Budget one\nSummer day");
+    const next = await again(await page.proof());
+    expect(next.content).toBe("Budget one\nSummer day");
+    expect(next.outcome).toEqual({ status: "applied" });
+  });
+
+  it.each(
+    (["only", "last", null] as const).flatMap((kind) =>
+      (["viewer", "revoked"] as const).map((access) => [kind, access] as const),
+    ),
+  )(
+    "changes and answers nothing when the asker's access goes while a %s request waits: %s",
+    async (kind, access) => {
+      const page = await openPage("Plan\nBudget");
+      const db = getDb();
+      const shares = schema.documentShares;
+      await db.insert(shares).values({
+        id: nextId("waiting-share"),
+        resourceId: page.id,
+        principalType: "user",
+        principalId: EDITOR,
+        role: "editor",
+        createdBy: OWNER,
+        createdAt: new Date().toISOString(),
+      });
+      await page.type("Plan today\nBudget");
+      const saved = await page.changeBudget();
+      const request = await page.request(
+        saved.content,
+        kind,
+        undefined,
+        EDITOR,
+      );
+      const versions = await page.history();
+      let release = () => {};
+      const waits = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      const holder = page.collab.withPreparedYDocMutation(
+        page.id,
+        undefined,
+        () => waits,
+      );
+      const answer = request().then(
+        (result) => ({ result }),
+        (error: unknown) => ({ error }),
+      );
+      // fixed-sleep-ok: the request has to wait for the lock before its asker loses access
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      if (access === "revoked")
+        await db.delete(shares).where(eq(shares.resourceId, page.id));
+      else
+        await db
+          .update(shares)
+          .set({ role: "viewer" })
+          .where(eq(shares.resourceId, page.id));
+      release();
+      await holder;
+      expect(await answer).toEqual({
+        error: expect.objectContaining({ statusCode: 403 }),
+      });
+      expect(await page.shown()).toBe("Plan today\nBudget");
+      expect(await page.history()).toEqual(versions);
+      expect(await page.read()).toEqual(saved);
+    },
+  );
+
   it("finds typing a saved body displaced under any operation, and none that was saved", async () => {
     const page = await openPage("Plan\nBudget");
     const typed = "Plan today\nBudget";
@@ -5746,7 +5938,7 @@ describe("saves authored in a collaborative editor", () => {
     await keep("after");
     await keep("recovery", "Plan tomorrow\nBudget");
     expect(await went()).toBe(false);
-    await keep("recovery");
+    await keep("recovery", "Plan next today\nBudget");
     expect(await went()).toBe(true);
 
     // Typing it again and taking it out on purpose are plain saves.

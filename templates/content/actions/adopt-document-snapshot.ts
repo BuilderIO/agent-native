@@ -737,17 +737,21 @@ export default defineAction({
         statusCode: 400,
       });
     }
-    const access = await resolveDocumentAccess(id);
-    if (
-      !access ||
-      access.resource.trashedAt ||
-      (await isSoftDeletedDatabaseDocument(id)) ||
-      !["owner", "admin", "editor"].includes(access.role)
-    ) {
-      throw Object.assign(new Error("Document not found or not editable."), {
-        statusCode: 403,
-      });
-    }
+    const editableDocument = async () => {
+      const access = await resolveDocumentAccess(id);
+      if (
+        !access ||
+        access.resource.trashedAt ||
+        (await isSoftDeletedDatabaseDocument(id)) ||
+        !["owner", "admin", "editor"].includes(access.role)
+      ) {
+        throw Object.assign(new Error("Document not found or not editable."), {
+          statusCode: 403,
+        });
+      }
+      return access;
+    };
+    const access = await editableDocument();
     if (await isLiveBodyWriterPage(id)) {
       throw Object.assign(
         new Error("This page's body is already its live document."),
@@ -766,6 +770,10 @@ export default defineAction({
       {
         ignoreHeldMark: mergeOnServer === undefined,
         mergeBehind: mergeOnServer !== undefined,
+        // The right to edit can go while this waits for another adoption.
+        authorize: async () => {
+          await editableDocument();
+        },
         isCurrent: async () => {
           const current = await resolveDocumentAccess(id);
           return (

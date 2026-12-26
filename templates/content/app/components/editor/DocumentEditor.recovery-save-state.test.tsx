@@ -2250,6 +2250,24 @@ describe("a page another tab is still saving, opened from this browser's saved c
   });
 });
 
+it("proves what the editors converge on when the live copy came after the page", async () => {
+  const awareness = fixture.awareness;
+  const theirs = "Saved body, typed in another tab";
+  fixture.awareness = null;
+  acknowledgeCurrentSaves();
+  await act(async () => renderEditor());
+  fixture.awareness = awareness;
+  await act(async () => renderEditor());
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  act(() => mounted(mounted(fixture.editor).onRemoteSnapshotChange)(theirs));
+  await act(async () => vi.advanceTimersByTimeAsync(10_000));
+  expect(fixture.save).toHaveBeenCalledOnce();
+  expect(fixture.save.mock.calls[0]?.[0]).toMatchObject({
+    content: theirs,
+    authoredLiveSnapshotBase64: expect.any(String),
+  });
+});
+
 describe("a retried save whose edit a peer's save already stored", () => {
   const edited = "Saved body, edited in this tab";
   const stored = `${edited}, and in another`;
@@ -2402,8 +2420,31 @@ describe("an edit still waiting for its autosave", () => {
   async function typeBody(content: string) {
     await act(async () => renderEditor());
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-    act(() => mounted(fixture.editor).onChange(content));
+    act(() => {
+      // The editor reads its text, then hands it on.
+      mounted(fixture.editor).onContentRead?.(content);
+      mounted(fixture.editor).onChange(content);
+    });
   }
+
+  it("sends its snapshot only with the text the editor showed, not with a draft put back", async () => {
+    acknowledgeCurrentSaves();
+    await typeBody("Plan today");
+    await act(async () => vi.advanceTimersByTimeAsync(500));
+    expect(mounted(fixture.save.mock.calls[0])[0]).toMatchObject({
+      authoredCandidateContent: "Plan today",
+      authoredLiveSnapshotBase64: expect.any(String),
+    });
+    await act(async () => {
+      await mounted(mounted(fixture.editor).onSaveContent)("An older draft");
+    });
+    const draft = mounted(fixture.save.mock.calls[1])[0];
+    expect(draft).toMatchObject({
+      authoredCandidateContent: "An older draft",
+      liveCopyAware: true,
+    });
+    expect(draft).not.toHaveProperty("authoredLiveSnapshotBase64");
+  });
 
   it("goes out as an unload-safe copy, then an ordinary save, when the tab hides", async () => {
     acknowledgeCurrentSaves();

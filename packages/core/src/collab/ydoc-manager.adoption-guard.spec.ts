@@ -135,6 +135,54 @@ describe("ydoc-manager adoption guards and markers", () => {
     expect(typeof existingTs?.dbNow).toBe("string");
   });
 
+  it.each([
+    [
+      { revision: "body:1:new", body: "Saved now" },
+      { adoptedRevision: "body:1:new", adoptedBody: "Saved now" },
+    ],
+    [null, { adoptedRevision: null, adoptedBody: null }],
+  ])(
+    "fills a copy that was emptied after it was seeded, and marks what it holds now (%o)",
+    async (now, marked) => {
+      const { manager } = await createIsolatedCollab();
+      const seeded = await manager.seedXmlFragmentIfEmpty(
+        "doc-emptied",
+        xmlSeedUpdate("Saved then"),
+        undefined,
+        {
+          resolveSeedMarker: async () => ({
+            revision: "body:0:old",
+            body: "Saved then",
+          }),
+        },
+      );
+      await manager.applyUpdate(
+        "doc-emptied",
+        buildUpdateOnState(seeded.state, (doc) => {
+          const body = doc.getXmlFragment("default");
+          body.delete(0, body.length);
+          body.insert(0, [new Y.XmlElement("paragraph")]);
+        }),
+      );
+      const again = await manager.seedXmlFragmentIfEmpty(
+        "doc-emptied",
+        xmlSeedUpdate("Saved now"),
+        undefined,
+        { resolveSeedMarker: async () => now },
+      );
+      expect(again.seeded).toBe(true);
+      const doc = new Y.Doc();
+      Y.applyUpdate(doc, again.state);
+      expect(doc.getXmlFragment("default").toJSON()).toBe(
+        "<paragraph>Saved now</paragraph>",
+      );
+      doc.destroy();
+      expect(
+        await manager.readSnapshotAdoptionState("doc-emptied"),
+      ).toMatchObject(marked);
+    },
+  );
+
   it("reads legacy refusedRevision and recovers from malformed refusedRevisions JSON", async () => {
     const { manager, storage } = await createIsolatedCollab();
     expect(await manager.readSnapshotAdoptionState("missing-doc")).toBeNull();

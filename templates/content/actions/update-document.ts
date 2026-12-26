@@ -50,6 +50,7 @@ import {
   readDocumentBodyIntents,
   readSavedBodies,
   recordDocumentBodyIntent,
+  SET_ASIDE_OPERATION,
 } from "../server/lib/document-body-intents.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
@@ -2625,7 +2626,7 @@ const updateDocumentAction = defineAction({
                   candidateContent: historyBefore.content,
                   actorEmail: null,
                   origin: "agent",
-                  operation: "update-document-set-aside",
+                  operation: SET_ASIDE_OPERATION,
                   now: updatedAt,
                 })
               : undefined;

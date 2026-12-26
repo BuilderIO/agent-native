@@ -54,6 +54,13 @@ describe("the text the editor showed last", () => {
     expect(shown.snapshotOf("Plan and an old draft")).toBeUndefined();
     const second = Y.snapshot(doc);
     shown.read("Plan today", second);
+    expect(shown.shownNow("Plan")).toBeUndefined();
+    expect(shown.shownNow("Plan today")).toBe(second);
+    // The edit before it may be reported only now.
+    expect(shown.snapshotOf("Plan")).toBe(first);
+    expect(shown.snapshotOf("Plan today")).toBe(second);
+    for (let key = 0; key < 7; key += 1)
+      shown.read(`Plan today ${key}`, Y.snapshot(doc));
     expect(shown.snapshotOf("Plan")).toBeUndefined();
     expect(shown.snapshotOf("Plan today")).toBe(second);
   });

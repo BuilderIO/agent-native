@@ -9237,7 +9237,7 @@ function PageEditorSessionBody({
         ...(reconcileBase?.reviewed ? { baseReviewed: true as const } : {}),
         baseContent: authoredBase.content,
         candidateContent: recovery.localDraft,
-        liveSnapshot: shownTextRef.current?.snapshotOf(recovery.localDraft),
+        liveSnapshot: shownTextRef.current?.shownNow(recovery.localDraft),
       };
       if (saveTimeoutRef.current) {
         clearTimeout(saveTimeoutRef.current);
@@ -9506,7 +9506,7 @@ function PageEditorSessionBody({
         // must not submit its generation again with a different attempt ID.
       }
     },
-    [isSuggesting, journalCurrentDraft],
+    [handleContentRead, isSuggesting, journalCurrentDraft],
   );
 
   const handleImmediateContentChange = useCallback(

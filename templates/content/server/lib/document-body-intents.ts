@@ -19,6 +19,7 @@ export async function readDocumentBodyIntents(args: {
     PriorDocumentBodyIntent & {
       candidateHash: string | null;
       liveSynced: boolean;
+      createdAt: string;
     }
   >
 > {
@@ -44,7 +45,44 @@ export async function readDocumentBodyIntents(args: {
     canonicalChanged: row.canonicalChanged,
     candidateHash: row.candidateHash,
     liveSynced: row.liveSynced,
+    createdAt: row.createdAt,
   }));
+}
+
+export const SET_ASIDE_OPERATION = "update-document-set-aside";
+
+/**
+ * The revisions of those `saves` whose editor got a notice that a change was
+ * left out. Such a save keeps the body it replaced in the same transaction.
+ */
+export async function savesWithNotice(args: {
+  db: ContentDb;
+  ownerEmail: string;
+  documentId: string;
+  saves: Array<{ committedRevision: number; createdAt: string }>;
+}): Promise<Set<number>> {
+  if (!args.saves.length) return new Set();
+  const versions = schema.documentVersions;
+  const rows = await args.db
+    .select({ createdAt: versions.createdAt })
+    .from(versions)
+    .where(
+      and(
+        eq(versions.ownerEmail, args.ownerEmail),
+        eq(versions.documentId, args.documentId),
+        eq(versions.operation, SET_ASIDE_OPERATION),
+        inArray(
+          versions.createdAt,
+          args.saves.map((save) => save.createdAt),
+        ),
+      ),
+    );
+  const noticed = new Set(rows.map((row) => row.createdAt));
+  return new Set(
+    args.saves
+      .filter((save) => noticed.has(save.createdAt))
+      .map((save) => save.committedRevision),
+  );
 }
 
 const MAX_SAVED_BODY_ROWS = 128;
