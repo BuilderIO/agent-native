@@ -18,7 +18,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
       text: "Excalidraw launch-plan clip: The launch plan is made up.",
     },
   ],
-  lead: "**Lucidchart covers meetings, formal docs and databases in one app, while the free choices here each do one of those jobs well.** draw.io can import Lucidchart JSON, but that file can be hard to get. Its makers recommend copying and pasting the diagram with keyboard shortcuts. Check the connectors afterwards.",
+  lead: "**Lucidchart covers meetings, formal docs and databases in one app, while the free choices here each do one of those jobs well.** Existing diagrams take work to move, so these apps suit new diagrams best.",
   overview:
     "**Excalidraw** is for quick sketching together, **Mermaid Live Editor** turns plain text into diagrams you can track in code, and **drawDB** is built solely for database tables. **draw.io** is for formal diagrams that go to customers. Keep **Lucidchart** if you need its paid Visio export.",
   original: {
@@ -420,7 +420,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     heading: "Will your Lucidchart diagrams open?",
     table: {
       takeaway:
-        "draw.io can import Lucidchart JSON, but that file can be hard to get. Its makers recommend copying and pasting the diagram with keyboard shortcuts. Check the connectors afterwards.",
+        "Keep the original and check anything you move. draw.io’s makers recommend copying and pasting the diagram.",
       columns: [
         "Lucidchart diagram in",
         "Database / SQL transfer",
@@ -463,7 +463,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
       caption:
         "What we say about Lucidchart comes from Lucid’s documentation. We haven’t tried moving a Lucidchart diagram into any of the four.",
     },
-    body: "**Moving either way usually means redrawing or exporting static pictures.** draw.io can import Lucidchart JSON, but that file can be hard to get. Its makers recommend copying and pasting the diagram with keyboard shortcuts. Check the connectors afterwards. Going back with Mermaid requires a paid Lucidchart plan, whose 11 listed Mermaid types don’t include swimlanes.",
+    body: "**Moving either way usually means redrawing or exporting static pictures.** With draw.io, you can try copying and pasting the diagram. Going back with Mermaid requires a paid Lucidchart plan, whose 11 listed Mermaid types don’t include swimlanes.",
     evidence: {
       label: "Lucidchart on Mermaid",
       href: "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",
