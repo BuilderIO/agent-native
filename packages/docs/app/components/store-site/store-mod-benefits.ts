@@ -416,6 +416,30 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open the Compression recipe menu beside Compress and pick Web hero, Avatar, Social JPG, Tiny PNG, or Retina WebP, then fine-tune Quality on that side only.",
   },
+  "ghostty-tag-agent": {
+    intro:
+      "On an Apple silicon Mac, at an empty Ghostty Tag prompt, tag your signed-in agent to explain a terminal error and place one suggested command at the prompt. Nothing runs until you press Return to run it.",
+    points: [
+      "Press Command-R to ask for a different command, or edit the suggestion in place.",
+      "Screen sharing stops at the last 200 rows and history at the last four exchanges in the same shell.",
+      "Agents cannot open files directly, get at most one project text file up to 8 KiB, and must return one command up to 1,000 bytes.",
+      "Check every command first, since terminal text can mislead and one command can still damage files.",
+    ],
+    howTo:
+      "Type @claude or @codex with your question at an empty prompt and press Return, then press Return again only after checking the suggested command. Press Command-R to ask for a change instead.",
+  },
+  "ghostty-toggle-tabs": {
+    intro:
+      "With Agent-Native open, Command-B jumps Ghostty back to your previous tab in the same window, and again to return.",
+    points: [
+      "Works while a command or log stream is running in either tab.",
+      "Command-9 still selects the rightmost tab, and Control-Tab still moves one tab.",
+      "Needs macOS Accessibility permission on macOS with Ghostty 1.4.0 or later.",
+      "It watches only the Ghostty process and reads no scrollback, clipboard, or tab titles.",
+    ],
+    howTo:
+      "Visit two tabs in one Ghostty window, then press Command-B to switch to the previous tab and press Command-B again to switch back.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
