@@ -670,6 +670,28 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Select a node and choose Tools → Trace impact. Press Esc to return to your original view.",
   },
+  "solidcraft-check-bed-fit": {
+    intro:
+      "Test a solid against your printer’s volume in all six axis orientations, and see the best-fitting way to print it.",
+    points: [
+      "Compare one body or all bodies combined against popular printer volumes or a custom X, Y, Z envelope.",
+      "Edge clearance in your design units shows usable volume, spare margin or exact overages, with the lowest-Z best fit easy to spot.",
+      "Closing the window makes no changes to your design or undo history.",
+    ],
+    howTo:
+      "Open Inspect → Bed Fit, adjust the printer preset and edge clearance, and press Esc or Close to dismiss it.",
+  },
+  "solidcraft-compare-blanks": {
+    intro:
+      "Compare rectangular billet and round bar stock for a solid before you cut it, including how much material each option wastes.",
+    points: [
+      "Set machining allowance per side and choose auto best-yield or a specific turning axis, X, Y or Z.",
+      "Round dimensions up to standard stock increments to see exact blank volume, chips removed and material yield percentage per solid.",
+      "Closing the window makes no changes to your design or undo history.",
+    ],
+    howTo:
+      "Open Inspect → Stock → Blanks on a closed solid, set the allowance and axis, and press Esc or Close to dismiss it.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
