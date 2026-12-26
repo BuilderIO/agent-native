@@ -707,6 +707,18 @@ describe("docs agent web generation", () => {
     "prerenders every published canonical site content sitemap page",
     () => {
       const prerenderPaths = new Set(buildPrerenderPaths());
+      if (
+        process.env.AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY !== "true"
+      ) {
+        for (const locale of ["de-de", "ar-sa"]) {
+          expect(
+            prerenderPaths.has("/" + locale + "/apps/reviews/designcraft/"),
+          ).toBe(true);
+          expect(
+            prerenderPaths.has("/" + locale + "/apps/alternatives/pitch/"),
+          ).toBe(true);
+        }
+      }
       for (const { path } of alternatives)
         expect(prerenderPaths.has(path)).toBe(true);
       expect(
