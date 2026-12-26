@@ -269,6 +269,24 @@ it("explains a borderline speed grade and an ungraded report count when you sele
   );
 });
 
+it("opens the reason for MAZANOKE’s speed grade from its letter", () => {
+  const view = show(
+    <Ranking rows={benchmarkRows().map(guideScore)} notes={[]}>
+      {null}
+    </Ranking>,
+  );
+  const row = view
+    .getByRole("rowheader", {
+      hidden: true,
+      name: (label) => label.startsWith("MAZANOKE Compared with"),
+    })
+    .closest("tr");
+  const reason =
+    "The PNG job decides this grade. Without it, Squoosh would get a C and MAZANOKE an A.";
+  expect(row?.textContent).toContain(reason);
+  expect(row?.nextElementSibling?.textContent).toContain(reason);
+});
+
 it("says a file count without a letter is not part of the Overall", () => {
   const view = show(
     <Ranking rows={benchmarkRows().map(guideScore)} notes={[]}>
@@ -622,7 +640,8 @@ it("says how much of each app is tested, without touching its score", () => {
   // An untested file grade is a gap, except where there’s nothing to bring along.
   expect(share("opencode")).toBe(80);
   // oracle-change: Squoosh now has 43 reports, so its user feedback counts.
-  expect(share("squoosh")).toBe(75);
+  // oracle-change: Its speed grade counts since December 25, so nothing is missing.
+  expect(share("squoosh")).toBe(100);
 });
 
 it("ranks every open source app once, with unfinished scores marked", () => {
@@ -782,6 +801,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   ).toEqual([
     // oracle-change: DesignCraft was timed against InDesign on December 25.
     ["DesignCraft", "100.0"],
+    // oracle-change: Squoosh and MAZANOKE were timed on December 25.
+    ["Squoosh", "75.5"],
     // oracle-change: Illustrator joined the map test on December 25, which moved SVG-Edit from 80.9 to 80.7.
     ["SVG-Edit", "80.7"],
     ["VectorCraft", "100.0"],
@@ -818,6 +839,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     // oracle-change: darktable was timed beside Lightroom Classic and RawTherapee on December 25.
     ["darktable", "67.9"],
     ["InvokeAI", "99.9"],
+    ["MAZANOKE", "27.6"],
     // oracle-change: iTerm2 was timed against Warp on December 25, in its own comparison.
     ["iTerm2", "16.5"],
     // oracle-change: The December 25 test timed Codex CLI for the first time.

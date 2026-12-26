@@ -2057,11 +2057,6 @@ export const gradeReasons: Partial<
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence:
-          "We didn’t grade speed for Squoosh and MAZANOKE. In our trial run with a 51-megapixel photo, two of the three jobs finished in under a second in both apps, too short for a fair comparison.",
-        status: "Not graded",
-      },
     },
     TinyPNG: {
       Compatibility: {
@@ -2085,11 +2080,6 @@ export const gradeReasons: Partial<
         sentence:
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence:
-          "We didn’t grade speed for Squoosh and MAZANOKE. In our trial run with a 51-megapixel photo, two of the three jobs finished in under a second in both apps, too short for a fair comparison.",
-        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -3577,11 +3567,6 @@ export const gradeReasons: Partial<
         sentence:
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence:
-          "We didn’t grade speed for Squoosh and MAZANOKE. In our trial run with a 51-megapixel photo, two of the three jobs finished in under a second in both apps, too short for a fair comparison.",
-        status: "Not graded",
       },
     },
     TinyPNG: {
