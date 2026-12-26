@@ -1,5 +1,6 @@
 import type { PluralLocaleMessages } from "./en-US";
 export { default as about } from "./guides/pt-BR/app-about.json";
+export { default as modBenefits } from "./guides/pt-BR/mod-benefits.json";
 
 const ptBR = {
   alternatives: {
@@ -4468,8 +4469,12 @@ const ptBR = {
       "Nossas notas de velocidade do FigCraft e do OpenPencil comparam apenas esses dois aplicativos, com um único design grande de 9.704 camadas. Com um arquivo pequeno, a diferença pode parecer bem menor. O FigCraft rodou no navegador a partir de uma cópia em um Mac alugado, então os tempos não incluem o carregamento do aplicativo web. O Figma e o Agent-Native Design não participaram desse teste.",
     whiteboardAppsTimed:
       "Testamos apenas o tldraw e o Excalidraw em páginas de teste locais que criamos, com 3.240 assentos por mapa. O AFFiNE ficou fora do teste.",
+    drawioTimed:
+      "O draw.io conseguiu A por pouco. Sem a primeira rodada, ficaria com B. Ao excluir uma rodada de cada vez, a pontuação variou de 89,9 a 93,0. Avaliamos o draw.io em comparação com o Excalidraw usando oito mapas de 3.240 assentos cada. Os dois editores rodaram localmente e sem conexão com a internet. O Lucidchart ficou fora do teste. A nota A do Excalidraw vem de outro teste com o tldraw.",
     databaseAppsTimed:
       "Nossas notas de velocidade do drawDB e do ChartDB comparam apenas esses dois aplicativos, com um único banco de dados inventado de 2.000 tabelas. Os dois rodaram no navegador a partir de cópias em um Mac alugado. O dbdiagram.io não participou desse teste.",
+    noteAppsTimed:
+      "Nossas notas de velocidade do AppFlowy e do AFFiNE comparam apenas esses dois aplicativos, com documentos longos inventados no mesmo Mac alugado. O Notion não participou desse teste.",
   },
   grades: {
     app: "App",

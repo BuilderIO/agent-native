@@ -14,6 +14,7 @@ import { reviews } from "./guides";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
+import * as clips from "./store-app-clips";
 import type { EditorWindows as Windows } from "./store-editor-windows";
 import { StoreReview } from "./store-review";
 
@@ -142,10 +143,33 @@ it("credits HyperFrames’ clip only while it is selected", async () => {
   expect(creditFor("HyperFrames")).toBe("anotherview, CC BY 3.0");
 });
 
-it("says which mod the Clips picture shows, on that picture only", async () => {
+it("shows Clips itself on the Loom guide, not one of our mods", async () => {
   const props = await guideWindows("loom");
   assert(props);
+  // oracle-change: The Clips picture shows the app without a mod, so no picture needs a caption.
+  expect(props.windows.map(({ shot }) => shot.src)).toContain(
+    "/store-preview/guides/loom-alternatives/clips-recording.png",
+  );
+  expect(props.windows.flatMap(({ caption }) => caption ?? [])).toEqual([]);
+});
+
+// oracle-change: Clips now opens with its own player. Supply the mod picture to exercise caption switching.
+it("says which mod the Clips picture shows, on that picture only", async () => {
   const caption = "Shown with our Copy chapters mod.";
+  const opening = clips.openingWindow;
+  const spy = vi.spyOn(clips, "openingWindow").mockImplementation((review) =>
+    review.id === "clips"
+      ? {
+          src: "/store-preview/mods/clips-copy-chapters.webp",
+          alt: "Copy chapters",
+          width: 1184,
+          height: 740,
+          caption,
+        }
+      : opening(review),
+  );
+  const props = await guideWindows("loom").finally(() => spy.mockRestore());
+  assert(props);
   expect(
     props.windows.flatMap(({ shot, caption: text }) =>
       text ? [[shot.src, text]] : [],

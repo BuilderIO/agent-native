@@ -4,9 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tldrawAlternatives: AlternativesGuide = {
   slug: "tldraw",
-  lead: "Open **tldraw** or **Excalidraw** in a browser and you can start sketching for free. **AFFiNE** keeps the board in a workspace with your docs. What changes when you invite someone in or come back to the board next week?",
+  lead: "**Both tldraw and Excalidraw let you start sketching in a browser for free.** The choice comes down to how you organize drawings and what you want to change later.",
   overview:
-    "**Excalidraw turns a typed flowchart into boxes you can move.** In tldraw you can split one board into pages. AFFiNE keeps the drawing and your written notes in one doc.",
+    "Keep several pages in one tldraw drawing or turn a typed flowchart into movable boxes in Excalidraw. AFFiNE keeps your drawing and written notes together in one document.",
   compatibility: {
     heading: "Can I keep editing a tldraw board if I paste it into Excalidraw?",
     table: {

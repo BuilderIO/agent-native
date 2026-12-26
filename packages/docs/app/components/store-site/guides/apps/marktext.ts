@@ -12,7 +12,7 @@ export const marktext: AppGuide = {
     "MarkText is a free Markdown editor for Mac, Windows and Linux that works much like Typora. After four quiet years, it’s being updated again.",
   verdict: {
     intro:
-      "**MarkText is a close match for Typora if you write simple notes.** Try a copy before you open a document with tables. In two files we tested on Linux, saving a change to the title erased table text we hadn’t touched.",
+      "**MarkText is a close match for Typora if you write simple notes.** Try a copy before you open a document with tables.\n\nIn two files we tested on Linux, saving a change to the title erased table text we hadn’t touched.",
     good: [
       "**Simple notes look finished as you write.** Headings, bold text, links and lists turn into finished text as you type. Put your cursor back on a word and its symbols return.",
       "**Code, formulas and diagrams appear in the page.** You see colored code, equations and flowcharts right in the document.",
@@ -45,13 +45,13 @@ export const marktext: AppGuide = {
   ],
   originalLead: "/store-preview/guides/typora/plan-typora.webp",
   headline: "Is MarkText really like Typora?",
-  body: "It’s built on the same idea. **You type on one page, and the Markdown turns into finished text where it stands.** Both apps can dim everything but the part you’re writing. One person who had paid for Typora called MarkText “maybe 85% there” in 2022.",
+  body: "It’s built on the same idea. **You type on one page, and the Markdown turns into finished text where it stands.**\n\nBoth apps can dim everything but the part you’re writing. One person who had paid for Typora called MarkText “maybe 85% there” in 2022.",
   result:
     "MarkText puts open files in tabs across the top and your folder down the side. You can keep several folders in the same window.",
   snag: "If you share those files through Git, check what changed before you send them on. MarkText can rewrite spacing outside the paragraph you edited.",
   comparison: "Features",
   tradeoff:
-    "MarkText costs nothing and gives you Typora’s way of writing, and it can open several folders in one window. A Mac’s command-line check accepted Typora and rejected MarkText. MarkText also sometimes changes text or spacing outside the part you edited.",
+    "MarkText costs nothing and gives you Typora’s way of writing, and it can open several folders in one window. A Mac’s command-line check accepted Typora and rejected MarkText.\n\nMarkText also sometimes changes text or spacing outside the part you edited.",
   compatibility: {
     heading: "Can MarkText open my Typora files?",
     table: {
@@ -90,7 +90,7 @@ export const marktext: AppGuide = {
     },
   },
   takeaway:
-    "**Try MarkText for simple notes if you want Typora’s way of writing for free.** If you already use Typora on a Mac, we’d stay with it. The Mac’s built-in check accepted Typora and rejected the MarkText download. We tested MarkText on Linux.\n\n**Keep copies of tables in either app.** On a Mac, Typora also lost extra cells in rows wider than their headings when we edited the table and saved. Editing a paragraph below it left the cells alone.",
+    "**Try MarkText for simple notes if you want Typora’s way of writing for free.** If you already use Typora on a Mac, we’d stay with it.\n\nThe Mac’s built-in check accepted Typora and rejected the MarkText download. We tested MarkText on Linux.\n\n**Keep copies of tables in either app.** On a Mac, Typora also lost extra cells in rows wider than their headings when we edited the table and saved.\n\nEditing a paragraph below it left the cells alone.",
   original: "typora",
   studies: {},
   stories: [
@@ -98,7 +98,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "tables-in-marktext",
       heading: "Can MarkText edit tables without the symbols?",
-      body: "**Yes for tables you make yourself, less so for ones you paste.** You choose the table’s size and type straight into the cells, with no Markdown symbols showing, and you can drag rows and columns into a new order. Pasted tab-separated text can land in a single cell, so check a pasted table before relying on it. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch.",
+      body: "**Yes for tables you make yourself, less so for ones you paste.** You choose the table’s size and type straight into the cells, with no Markdown symbols showing, and you can drag rows and columns into a new order.\n\nPasted tab-separated text can land in a single cell, so check a pasted table before relying on it. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch.",
       images: [
         {
           label: "Typora, a table of prints",
@@ -117,7 +117,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "folders-in-marktext",
       heading: "Can I keep a whole folder of notes in MarkText?",
-      body: "Yes. **Open a folder and its files sit beside your page, ready to search all at once.** Click a match to open its file. Files open in tabs, and the newest version lets you add more than one folder to a window. Like Typora, it doesn’t have links between notes written as [[note name]]. People have been asking for them in both apps for years. For notes that link to each other, look at Zettlr.",
+      body: "**Open a folder and its files sit beside your page, ready to search all at once.** Click a match to open its file.\n\nFiles open in tabs, and the newest version lets you add more than one folder to a window.\n\nLike Typora, it doesn’t have links between notes written as [[note name]]. People have been asking for them in both apps for years, so for notes that link to each other, look at Zettlr.",
       images: [],
       credit: [
         {
@@ -134,7 +134,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "export-in-marktext",
       heading: "Can MarkText save a PDF or a Word document?",
-      body: "**MarkText’s guide lists PDF export. Word files need an extra program.** For a PDF or web page, the guide describes three styles and settings for paper size, margins, headers and footers. Both MarkText and Typora use a free helper called Pandoc for Word files. We didn’t test PDF or Word export in MarkText.\n\n**Choose Typora if you need page numbers.** Its export guide shows how to add them. MarkText’s request for them is still open. We did export a web page on Linux, and one picture still pointed to our own computer. Check those links before you publish.",
+      body: "**MarkText’s guide lists PDF export. Word files need an extra program.**\n\nFor a PDF or web page, the guide describes three styles and settings for paper size, margins, headers and footers. Both MarkText and Typora use a free helper called Pandoc for Word files.\n\nWe didn’t test PDF or Word export in MarkText.\n\n**Choose Typora if you need page numbers.** Its export guide shows how to add them.\n\nMarkText’s request for them is still open. We did export a web page on Linux, and one picture still pointed to our own computer.\n\nCheck those links before you publish.",
       images: [],
       credit: [
         {
@@ -155,7 +155,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "files-in-marktext",
       heading: "Will my files be safe in MarkText?",
-      body: "Keep copies, because this is where MarkText struggles. **Changing one line can alter blank lines and spacing elsewhere.** That’s a nuisance if you share files through Git, where every change is recorded.\n\n**Tables carry a bigger risk.** On Linux, two technical files lost the ends of table rows (212 rows and about 8,000 words in one, two rows in the other), both with a | inside a cell. The text was already missing on opening, and a title-only save removed it for good; repeating it gave the same result. Editing in source view (Ctrl+E) first kept the text.\n\nMarkText has lost whole edits, too. Versions up to 0.23 could close without asking you to save. The text usually came back the next time, but one person reported losing it twice. The developers say version 0.24 now asks, and on Linux an unsaved heading came back after we forced 0.24.0 to quit. Save everything before you update from 0.23, because the new version won’t bring back unsaved text by itself. It may still be in a file the old version left on your computer. Auto save is off until you turn it on.",
+      body: "**Save everything before you update from 0.23.** Versions up to 0.23 could close without asking you to save, so unsaved text from the old version will not come back by itself in the new one.\n\nPeople have reported losing whole edits that way, one person twice, even though the text usually came back the next time MarkText opened. The developers say version 0.24 now asks before closing.\n\nOn Linux, an unsaved heading did come back in 0.24.0 after we forced it to quit. Auto save is still off until you turn it on, and text from the old version may still sit in a file it left on your computer.\n\nChanging one line can alter blank lines and spacing elsewhere. That is a nuisance if you share files through Git, where every change is recorded, so keep copies.\n\n**Tables carry a bigger risk.** On Linux, two technical files lost the ends of table rows, both with a | inside a cell: one file lost the ends of 212 rows and about 8,000 words, the other lost two rows.\n\nThe text was already missing on opening, and a title-only save removed it for good; repeating the save gave the same result. Editing in source view (Ctrl+E) first kept the text.",
       images: [
         {
           label:

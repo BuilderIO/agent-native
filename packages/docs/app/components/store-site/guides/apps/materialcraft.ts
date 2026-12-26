@@ -36,11 +36,11 @@ export const materialcraft: AppGuide = {
     alt: "Connected blocks and a glazed green tile on a rounded cube in MaterialCraft on Mac",
   },
   slides: [],
-  headline: "How does it feel next to Designer?",
-  body: "**A change to one block can affect the whole surface.** You can see the result on a model and turn a setting into a slider for later adjustments.",
+  headline: "How familiar is MaterialCraft after Substance 3D Designer?",
+  body: "**You still connect blocks to build a material and see the result on a model.** You can turn a setting into a slider, but you can’t send those controls to Painter as an SBSAR file.",
   result:
     "For a simple wall or painted surface, MaterialCraft covers the whole job. You can build the pattern, see it on a model, adjust it with sliders and save the images a game or 3D app needs.",
-  snag: "Check the pattern at the size you need. Dirt 4 gave an error at 1024 pixels with the Mac command-line tool. Try a smaller size or another pattern before building the rest of the material.",
+  snag: "Dirt 4 gave an error at 1024 pixels with the Mac command-line tool. Check the size you need before building the rest of the material.",
   comparison: "Features",
   tradeoff:
     "**MaterialCraft has the basic tools and a big library of ready-made parts.** Designer still wins on what happens afterward. Its SBSAR files carry your sliders into other apps. It also gives you more freedom with fonts.",
@@ -83,7 +83,7 @@ export const materialcraft: AppGuide = {
       kind: "images",
       id: "ready-made-parts",
       heading: "Do I need to draw every tile by hand?",
-      body: "**No. You can change the color of every tile at once.** In this glazed pattern, one block controls the color and another softens the edges. We built and rendered the pattern with MaterialCraft’s Mac command-line tool (0.5.0), then opened the project in the Mac app.\n\nFor a quicker start, try a library pattern at the size you need. The Mac command-line tool rendered 163 of 180 library items at 1024 pixels. The other 17 failed.",
+      body: "**One block changes the color of every tile in this glazed pattern, while another softens the edges.** We built and rendered the pattern with MaterialCraft’s Mac command-line tool (0.5.0), then opened the project in the Mac app.\n\nFor a quicker start, try a library pattern at the size you need. The Mac command-line tool rendered 163 of 180 library items at 1024 pixels and failed on the other 17.",
       images: [
         {
           label: "MaterialCraft, Mac editor",
@@ -125,6 +125,22 @@ export const materialcraft: AppGuide = {
         {
           text: [
             "**Teammates can adjust your material in MaterialCraft or in TextureCraft’s desktop app.** Anyone can open your project in a browser without an account. To use the sliders in TextureCraft, they need both desktop apps installed.",
+          ],
+        },
+        {
+          text: [
+            "This stone wall shows why you might want to share the project. Three of its sliders let a teammate adjust the number of stones across the wall, the surface grain and the gap between stones.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "MaterialCraft web 0.5.0",
+              src: "/store-preview/guides/materialcraft/stone-wall-materialcraft.webp",
+              alt: "Stone wall on a cylinder and in a flat preview beside the graph, with Stones across set to 11, Surface grain to 0.55 and Gap width to 2.50",
+              width: 1600,
+              height: 1000,
+            },
           ],
         },
         {

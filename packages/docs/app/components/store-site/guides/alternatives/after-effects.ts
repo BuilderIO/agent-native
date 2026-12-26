@@ -63,7 +63,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can DaVinci Resolve replace After Effects?",
-          a: "**It depends on how much you lean on effects.** One person who’s looked at lots of rivals thinks Resolve could replace Premiere but still hasn’t found a replacement for After Effects. Try rebuilding one of your usual shots before you cancel.",
+          a: "**It depends on how much you lean on effects.** One person who’s looked at lots of rivals thinks Resolve could replace Premiere but still hasn’t found a replacement for After Effects.\n\nTry rebuilding one of your usual shots before you cancel.",
           sources: [
             [
               "A user on After Effects and Resolve",
@@ -89,7 +89,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       intro:
         "EffectCraft is an open-source compositor for Mac, Windows, Linux and the browser. **The layers, keyframes and Graph Editor will feel familiar.** Get installs the 0.26.0 web edition.",
       unique:
-        "**EffectCraft’s import guide lists support for .aep and .aepx projects.** It describes a warning before import so you can check which effects you’ll need to rebuild. After we chose the missing clips again and saved our 20 test projects, eight lost video layers in EffectCraft and the other 12 showed color bars in After Effects. Render finished shots in After Effects first.",
+        "**EffectCraft’s import guide lists support for .aep and .aepx projects.** It describes a warning about effects you’ll need to rebuild, but after we chose the missing clips again and saved our 20 test projects, eight lost video layers in EffectCraft and the other 12 showed color bars in After Effects. Render finished shots in After Effects first.",
       good: "EffectCraft’s documentation lists track mattes, motion blur, tracking, keying and 3D cameras. Its command-line tool can export **a transparent ProRes 4444 title** for compositing elsewhere.",
       bad: "**EffectCraft’s makers call it an alpha and don’t recommend it for paid client work yet.** It can’t run After Effects plug-ins or load .ffx presets, so a look built on a paid plug-in or a preset pack needs rebuilding. Memory use while rendering is a known sore spot too.",
       slides: [
@@ -145,7 +145,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is EffectCraft ready for client work?",
-            a: "**No, not yet.** Its makers call it an alpha and advise against it. It’s a better fit for your own channel, where a late video only annoys you.",
+            a: "**No, not yet.** Its makers call it an alpha and advise against it.\n\nIt’s a better fit for your own channel, where a late video only annoys you.",
             sources: [
               [
                 "EffectCraft on GitHub",
@@ -155,7 +155,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           },
           {
             q: "Can EffectCraft open .mogrt templates?",
-            a: "**No, not at the moment.** Someone has asked for it. If you rely on templates for lower thirds and captions, you’d have to rebuild them.",
+            a: "**No, not at the moment.** Someone has asked for it.\n\nIf you rely on templates for lower thirds and captions, you’d have to rebuild them.",
             sources: [
               [
                 "The request for .mogrt templates",
@@ -172,7 +172,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       unique:
         "**Build one HyperFrames template, and new numbers make a new video.** A weekly chart or a set of personalized intros can come from a list instead of a folder of copies.",
       good: "HyperFrames can animate web graphics, including 3D scenes built with Three.js. **Because a project is plain text, a coding agent can write and revise it for you**, and you can track every change the way developers do.",
-      bad: "**HyperFrames isn’t a compositor.** Its tools can follow a hand or locate a face. There is no general motion tracker, .aep importer, After Effects expressions or green-screen keyer. You can drag, resize and nudge things on screen, but some of the motion can only be changed in code.",
+      bad: "**HyperFrames isn’t a compositor.** Its tools can follow a hand or locate a face, but there is no general motion tracker, .aep importer, After Effects expressions or green-screen keyer. You can drag, resize and nudge things on screen, but some of the motion can only be changed in code.",
       slides: [clipSlide(hyperframesFilm)],
       review: {
         intro:

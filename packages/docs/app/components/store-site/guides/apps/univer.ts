@@ -44,11 +44,27 @@ export const univer: AppGuide = {
     {
       kind: "story",
       id: "in-your-own-page",
-      heading: "Can you put Univer Sheets inside your own web page?",
+      heading: "Is Univer Sheets good for quotes and budgets?",
       blocks: [
         {
           text: [
-            "**Yes, and it’s the main reason to choose Univer.** Developers can put the sheet inside a web page and provide their own storage. That’s also the work involved: Univer won’t save anything for your customers until you decide where changes go. If you only need a spreadsheet for yourself, GridCraft is less trouble.",
+            "**Univer is a good fit for a quoting tool on your website.** A furniture seller can keep the line items in a spreadsheet and show the price and deposit beside it. In our example, the total is $3,140 and the 30% deposit is $942.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Univer Sheets on our test page",
+              src: "/store-preview/guides/univer/quote-before.webp",
+              alt: "A furniture quote with line items in Univer Sheets and a $3,140 total, a $942 deposit and a Send quote button beside the sheet",
+              width: 1920,
+              height: 880,
+            },
+          ],
+        },
+        {
+          text: [
+            "Your developer still has to provide storage. The Send quote button belongs to our example page. We didn’t test sending a quote. For a personal budget, GridCraft is less work and opens Excel files for free.",
           ],
         },
       ],
@@ -64,11 +80,27 @@ export const univer: AppGuide = {
     {
       kind: "story",
       id: "formulas",
-      heading: "Do your formulas work in Univer Sheets?",
+      heading: "Can I rely on Univer for everyday calculations?",
       blocks: [
         {
           text: [
-            "**You can look up a price with XLOOKUP or narrow a list with FILTER.** Both worked, as did the other seven formulas we tried. When we changed a quantity, the total updated. Check Univer’s list of supported formulas if you rely on a particular Excel function.",
+            "**The free edition covers ordinary totals and price lookups.** In our bird count, the Annual column adds up the four seasons for each place. That makes it easy to compare locations.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Univer Sheets on our test page",
+              src: "/store-preview/workflows/office-univer.webp",
+              alt: "Bird counts by place and season on our Univer Sheets test page, with =SUM(B2:E2) in the Annual column",
+              width: 1440,
+              height: 915,
+            },
+          ],
+        },
+        {
+          text: [
+            "The version in Apps & Mods looks a little different. In a separate test, XLOOKUP and FILTER worked, as did the other seven formulas we tried. When we changed a quantity, the total updated. Check Univer’s list of supported formulas if you rely on a particular Excel function.",
           ],
         },
       ],
@@ -79,6 +111,50 @@ export const univer: AppGuide = {
           href: "https://docs.univer.ai/guides/sheets/features/core/formula",
         },
         ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "filters",
+      heading: "Is Univer useful for sales reports?",
+      blocks: [
+        {
+          text: [
+            "**The free edition works well for comparing orders and checking regional totals.** Orange bars make the biggest orders stand out. The same sheet shows 22,574 in sales overall and 9,698 in the South.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Univer Sheets · all regions",
+              src: "/store-preview/guides/univer/univer-sales.webp",
+              alt: "Sales with orange bars in the Total column and separate totals for all sales and the South",
+              width: 1600,
+              height: 1000,
+            },
+          ],
+        },
+        {
+          text: [
+            "A region filter narrows the list to the orders behind the figures. Here, just three sales in the West remain in view.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Univer Sheets · West only",
+              src: "/store-preview/guides/univer/filter-west.webp",
+              alt: "A sales list in Univer Sheets filtered to three rows from the West region",
+              width: 1500,
+              height: 560,
+            },
+          ],
+        },
+        {
+          text: [
+            "SUMIF can give you a regional total for free. If you need a PivotTable or a chart for a monthly meeting, Univer charges for both.",
+          ],
+        },
       ],
     },
     {

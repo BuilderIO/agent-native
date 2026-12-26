@@ -46,8 +46,11 @@ export const openWebui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, you can compare a new reply with the first without losing it.** Regenerate any answer, then step between its versions with the arrows beside the count. The Overview map shows where the conversation branched.",
+            "**Yes, you can compare a new reply with the first without losing it.** Regenerate any answer, then step between its versions with the arrows beside the count.",
           ],
+        },
+        {
+          text: ["The Overview map shows where the conversation branched."],
         },
         {
           images: [
@@ -101,7 +104,12 @@ export const openWebui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Only the full version can search your files.** The Agent-Native version Get installs leaves out document search. In the full version you can attach a file and ask questions about it, or keep documents you use often together in a reusable collection and search across them.",
+            "**Only the full version can search your files.** The Agent-Native version Get installs leaves out document search.",
+          ],
+        },
+        {
+          text: [
+            "In the full version you can attach a file and ask questions about it, or keep documents you use often together in a reusable collection and search across them.",
           ],
         },
         {
@@ -163,7 +171,7 @@ export const openWebui: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to Open WebUI if you want to run a model locally.** Try a question you know the answer to before you move your chats. Open WebUI warns that a shared server’s administrator may be able to read them.\n\n**Stay with ChatGPT if you want someone else to run the model.** OpenAI’s guide lists web search and image generation among its built-in tools.",
+    "**Switch to Open WebUI if you want to run a model locally.** Try a question you know the answer to before you move your chats.\n\nOpen WebUI warns that a shared server’s administrator may be able to read them.\n\n**Stay with ChatGPT if you want someone else to run the model.** OpenAI’s guide lists web search and image generation among its built-in tools.",
   activity:
     "**Open WebUI gets steady work, and more of it lately.** Its public code changed at least 400 times in every month from June to November 2026, and more than 1,200 times in both October and November. The count includes automated changes.",
   method: [

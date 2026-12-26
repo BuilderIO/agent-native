@@ -45,7 +45,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       intro:
         "Apple’s **Magnetic Timeline** closes gaps by default as you rearrange shots. You can move an interview clip and bring its connected cutaways and sound along in one go.",
       good: [
-        "**Find a shot by describing it.** Apple says you can search for an action in the picture or a phrase in the dialogue on a Mac with Apple silicon. Apple lists Visual Search in U.S. English only.",
+        "**Find a shot by describing it.** Apple says you can search for an action in the picture or a phrase in the dialogue on a Mac with Apple silicon, though it lists Visual Search in U.S. English only.",
         "**Try another take in place.** Apple’s guide shows how to use Auditions to compare several shots in the same spot on the timeline.",
         "**Get finished videos out quickly.** A five-minute film took 43 seconds to export. The next fastest app, Kdenlive, took 99.",
         "**Buy the Mac app outright.** Apple still sells Final Cut Pro for Mac separately for $299.99 in the U.S.",
@@ -88,7 +88,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         },
         {
           q: "Can Final Cut Pro make captions in languages besides English?",
-          a: "Yes. Apple’s release notes say Final Cut Pro 13 added 23 languages for captions and transcript search. Check the language of your interview before you start.",
+          a: "Yes. Apple’s release notes say Final Cut Pro 13 added 23 languages for captions and transcript search.\n\nCheck the language of your interview before you start.",
           sources: [
             [
               "Final Cut Pro release notes",
@@ -185,7 +185,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I turn a rough cut into a single clip and still edit it?",
-            a: "Yes. Kdenlive’s manual says to select the clips and choose Create Sequence from Selection. Double-click the new sequence to edit the shots inside.",
+            a: "Yes. Kdenlive’s manual says to select the clips and choose Create Sequence from Selection.\n\nDouble-click the new sequence to edit the shots inside.",
             sources: [
               [
                 "Kdenlive’s nested sequences",
@@ -199,7 +199,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I set up automatic captions on a Mac?",
-            a: "Kdenlive’s setup guide gives Python installation steps for Windows and Linux. We couldn’t confirm the Mac setup. If you already have captions, its subtitle editor accepts SRT files.",
+            a: "Kdenlive’s setup guide gives Python installation steps for Windows and Linux. We couldn’t confirm the Mac setup.\n\nIf you already have captions, its subtitle editor accepts SRT files.",
             sources: [
               [
                 "Speech recognition setup",
@@ -271,7 +271,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will FilmCraft preserve a title I made in Final Cut Pro?",
-            a: "Plan to recreate it. FilmCraft’s FCPXML importer skips titles. The title was gone when FilmCraft’s command-line tool exported an edit as FCPXML and reopened it. Keep a finished movie for reference.",
+            a: "Plan to recreate it. FilmCraft’s FCPXML importer skips titles.\n\nThe title was gone when FilmCraft’s command-line tool exported an edit as FCPXML and reopened it. Keep a finished movie for reference.",
             sources: [
               [
                 "FilmCraft’s XML importer",
@@ -281,7 +281,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use my camera originals in FilmCraft?",
-            a: "Check the recording format first. FilmCraft 0.21.1 lists ProRes support but puts ProRes RAW, BRAW and other camera RAW formats on its missing list. Keep the originals and try converting a short clip before moving a shoot.",
+            a: "Check the recording format first. FilmCraft 0.21.1 lists ProRes support but puts ProRes RAW, BRAW and other camera RAW formats on its missing list.\n\nKeep the originals and try converting a short clip before moving a shoot.",
             sources: [
               [
                 "FilmCraft’s camera formats",
@@ -366,14 +366,14 @@ export const finalCutProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I open an old Shotcut project inside a new one?",
-            a: "Shotcut lists loading a saved project as a clip. That’s a way to reuse an opening sequence. We found no way to turn a selection into a single clip in place.",
+            a: "Shotcut lists loading a saved project as a clip. That’s a way to reuse an opening sequence.\n\nWe found no way to turn a selection into a single clip in place.",
             sources: [
               ["Shotcut’s editing tools", "https://www.shotcut.org/features/"],
             ],
           },
           {
             q: "Can Shotcut crop a wide interview for a vertical short?",
-            a: "Shotcut says its Reframe filter crops the entire output. You can move the crop with keyframes or tracking, but its size stays fixed. Check the framing after each cut. Reframe is unavailable in Linear 10-bit GPU/CPU processing mode.",
+            a: "Shotcut says its Reframe filter crops the entire output. You can move the crop with keyframes or tracking, but its size stays fixed.\n\nCheck the framing after each cut. Reframe is unavailable in Linear 10-bit GPU/CPU processing mode.",
             sources: [
               [
                 "Shotcut’s Reframe filter",

@@ -100,7 +100,7 @@ export const brave: AppGuide = {
   studies: {},
   method: [
     [
-      "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes. Our answers about importing bookmarks, syncing devices and blocking ads come from Brave. We didn’t verify playback with a Netflix account.",
+      "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes.\n\nOur answers about importing bookmarks, syncing devices and blocking ads come from Brave. We didn’t verify playback with a Netflix account.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.",
@@ -123,7 +123,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "Not everything. Brave’s documentation covers importing bookmarks and installing extensions from the Chrome Web Store. **Your Google Account won’t keep the two browsers in sync**, though. To share tabs and passwords with your phone, install Brave there and link your devices with a private sync code.",
+            "Not everything. Brave’s documentation covers importing bookmarks and installing extensions from the Chrome Web Store.\n\n**Your Google Account won’t keep the two browsers in sync**, though. To share tabs and passwords with your phone, install Brave there and link your devices with a private sync code.",
           ],
         },
         {
@@ -140,7 +140,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what it blocked on the page you’re reading. You may still see ads on Brave’s own start page.",
+            "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what it blocked on the page you’re reading.\n\nYou may still see ads on Brave’s own start page.",
           ],
         },
         {
@@ -165,7 +165,7 @@ export const brave: AppGuide = {
         },
         {
           text: [
-            "If a page stops working, turn Shields off for that site and try again. Advanced options let you change one thing at a time, such as scripts or third-party cookies. For more control, Brave also offers its own copy of uBlock Origin, the blocker Chrome no longer runs.",
+            "If a page stops working, turn Shields off for that site and try again. Advanced options let you change one thing at a time, such as scripts or third-party cookies.\n\nFor more control, Brave also offers its own copy of uBlock Origin, the blocker Chrome no longer runs.",
           ],
         },
         {

@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dPainterAlternatives: AlternativesGuide = {
   slug: "substance-3d-painter",
-  lead: "Painting rust, scratches and worn leather straight onto a 3D model is a joy, and Substance 3D Painter made it normal. The price is what sends people looking.",
+  lead: "**Keep Painter if you need to revise existing projects.** None of the three alternatives opened any of the 12 Painter projects we tried.",
   overview:
-    "TextureCraft puts materials, model and layers where Painter users expect them, but it is still early and its file format may change. ArmorPaint costs $19 once and is past 1.0. Material Maker builds the material first and paints second. None of the three alternatives opened any of the 12 Painter projects we tried.",
+    "For new work, TextureCraft puts the model and layers where Painter users expect them, but its file format may change. ArmorPaint costs $19 once and is past version 1.0, while Material Maker focuses on building materials before painting with them.",
   original: {
     intro:
       "Adobe’s app for painting materials onto 3D models, widely used for games and film.",

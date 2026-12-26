@@ -4,7 +4,6 @@ import type { AlternativesGuide } from "../types";
 export const sibeliusAlternatives: AlternativesGuide = {
   slug: "sibelius",
   credits: [
-    { text: "MuseScore Studio picture: shown with our Check page turns mod." },
     { text: "Sibelius picture: the paid Ultimate edition." },
     {
       text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
@@ -55,7 +54,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I send a score to a player who uses MuseScore Studio?",
-          a: "**Send MusicXML if they need to edit it.** Avid lists MusicXML export in Artist and Ultimate. Include a printout or PDF as a reference for the spacing and page breaks.",
+          a: "**Send MusicXML if they need to edit it.** Avid lists MusicXML export in Artist and Ultimate.\n\nInclude a printout or PDF as a reference for the spacing and page breaks.",
           sources: [
             [
               "Avid’s guide to Sibelius editions",
@@ -65,7 +64,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         },
         {
           q: "Is Sibelius easier to use than MuseScore Studio?",
-          a: "**It depends on what you know.** One longtime Finale user found Sibelius easier than Finale. Someone who digitized family sheet music in Sibelius later wished they’d chosen MuseScore.",
+          a: "**It depends on what you know.** One longtime Finale user found Sibelius easier than Finale.\n\nSomeone who digitized family sheet music in Sibelius later wished they’d chosen MuseScore.",
           sources: [
             [
               "A former Finale user on Sibelius",
@@ -93,11 +92,6 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-parts.webp",
           alt: "The cello part of the Grosse Fuge in MuseScore Studio, with a tab for each of the four players",
-        },
-        {
-          src: "/store-preview/guides/sibelius-alternatives/musescore-page-turns.webp",
-          alt: "The Check page turns mod open over the first violin part in MuseScore Studio, listing turns with too little rest",
-          caption: "Shown with our Check page turns mod.",
         },
       ],
       review: {
@@ -139,7 +133,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I work with someone who still uses Sibelius?",
-            a: "**Agree on who keeps the main copy.** Avid says Sibelius First can read MusicXML, but sending it back requires Artist or Ultimate. One musician reported trouble moving a score both ways. Do the final layout in one app and share the printed parts.",
+            a: "**Agree on who keeps the main copy.** Avid says Sibelius First can read MusicXML, but sending it back requires Artist or Ultimate.\n\nOne musician reported trouble moving a score both ways. Do the final layout in one app and share the printed parts.",
             sources: [
               [
                 "Avid’s guide to what each edition can export",
@@ -176,14 +170,14 @@ export const sibeliusAlternatives: AlternativesGuide = {
           "**Nothing is held back for a paid edition.** Both parts are free software with no stave limit, and Frescobaldi is designed to run on Linux, macOS and Windows.",
         ],
         bad: [
-          "**You type music, you don’t click it in.** Frescobaldi is a text editor for LilyPond files. Clicking a note moves the cursor to its text. People who sketch by ear with the mouse will feel this every day.",
-          "**Expect to repair scores you move in.** Only one of the 20 MusicXML scores we put through LilyPond’s converter came out right. Fifteen had mistakes such as missing ties or words under the wrong note, and four gave no page at all. Frescobaldi imports with LilyPond’s tools too, and its own MusicXML export is experimental.",
+          "**You type music, you don’t click it in.** Frescobaldi is a text editor for LilyPond files, where clicking a note moves the cursor to its text. People who sketch by ear with the mouse will feel this every day.",
+          "**Expect to repair scores you move in.** Only one of the 20 MusicXML scores we put through LilyPond’s converter came out right: fifteen had mistakes such as missing ties or words under the wrong note, and four gave no page at all. Frescobaldi imports with LilyPond’s tools too, and its own MusicXML export is experimental.",
           "**You check the page by making it again.** Frescobaldi’s own workflow is type, press the keys to run LilyPond, fix errors, then run it again to see the new page.",
         ],
         questions: [
           {
             q: "Can someone using Sibelius or MuseScore Studio edit my LilyPond score?",
-            a: "**Send a PDF or a MIDI file if they only need to read or hear it. Test MusicXML first if they need to edit it.** Frescobaldi calls its MusicXML export experimental. LilyPond itself makes a MIDI file from a score, which has no sound in it until another program plays it.",
+            a: "**Send a PDF or a MIDI file if they only need to read or hear it. Test MusicXML first if they need to edit it.**\n\nFrescobaldi calls its MusicXML export experimental. LilyPond itself makes a MIDI file from a score, which has no sound in it until another program plays it.",
             sources: [
               [
                 "Frescobaldi on GitHub",
@@ -197,7 +191,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           },
           {
             q: "Who is typed notation actually for?",
-            a: "**It suits people who revise the same file many times and want the printed page to stay put.** The same named music can feed the full score and a transposed part, which helps when a change has to reach every part. If you start a piece by clicking notes to hear if they work, MuseScore Studio is the closer move from Sibelius.",
+            a: "**It suits people who revise the same file many times and want the printed page to stay put.** The same named music can feed the full score and a transposed part, which helps when a change has to reach every part.\n\nIf you start a piece by clicking notes to hear if they work, MuseScore Studio is the closer move from Sibelius.",
             sources: [
               [
                 "LilyPond’s Introduction, Orchestral parts",
@@ -242,7 +236,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Compare each part with the printed original.** Imported breaks can move with different fonts and spacing, so a turn that fell on a rest can land mid-phrase. Check the flagged short rests in each part.",
+    body: "**Compare each part with the printed original.** Imported breaks can move with different fonts and spacing, so a turn that fell on a rest can land mid-phrase.\n\nCheck the flagged short rests in each part.",
     evidence: {
       label: "MuseScore Studio’s MusicXML guide",
       href: "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",

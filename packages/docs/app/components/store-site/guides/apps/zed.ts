@@ -9,15 +9,15 @@ export const zed: AppGuide = {
   path: "/apps/reviews/zed/",
   title: "Zed review 2027: Can it replace VS Code or Cursor?",
   description:
-    "Zed is a free, open-source code editor that runs the AI agent you choose, or none at all. You don’t need an account to edit. Zed has its own extension catalog, so check for tools you depend on before switching.",
+    "Zed is a free, open-source code editor that runs the AI agent you choose, or none at all. You don’t need an account to edit.\n\nZed has its own extension catalog, so check for tools you depend on before switching.",
   edition: "Tested December 2026 · Zed 1.33.0 for Mac",
   choice:
     "A free, open-source VS Code and Cursor alternative that runs the AI agent you choose",
   reason:
-    "Zed keeps code at the center and lets you choose an agent. Its guide explains how to connect Claude or Codex. You don’t need an account to edit.",
+    "Zed keeps code at the center and lets you choose an agent. Its guide explains how to connect Claude or Codex.\n\nYou don’t need an account to edit.",
   verdict: {
     intro:
-      "**Zed is worth trying if you often fix several files at once or want to choose your own AI agent.** Expect to rebuild part of your VS Code or Cursor setup. Zed has its own extension catalog, so check for tools you depend on before switching. Its tools for notebooks and difficult merge conflicts are basic.",
+      "**Zed is worth trying if you often fix several files at once or want to choose your own AI agent.** Expect to rebuild part of your VS Code or Cursor setup. Zed has its own extension catalog, so check for tools you depend on before switching.\n\nIts tools for notebooks and difficult merge conflicts are basic.",
     good: [
       "**You can start debugging without an extension.** Zed lists built-in debuggers for eight languages, including Python and TypeScript.",
       "**You choose the AI, or none at all.** Zed’s guide lists Claude, Codex, Copilot and OpenCode as outside agents. One setting hides the AI tools.",
@@ -60,7 +60,7 @@ export const zed: AppGuide = {
       blocks: [
         {
           text: [
-            "Zed’s guide lists Claude, Codex, Copilot and OpenCode as agents you can connect without a separate connection fee from Zed. Your provider handles sign-in and billing. **Check that your plan covers the agent you want.**",
+            "Zed’s guide lists Claude, Codex, Copilot and OpenCode as agents you can connect without a separate connection fee from Zed. Your provider handles sign-in and billing.\n\n**Check that your plan covers the agent you want.**",
           ],
         },
         {
@@ -83,7 +83,7 @@ export const zed: AppGuide = {
         },
         {
           text: [
-            "Don’t cancel anything yet. **An agent may not behave in Zed the way it does in its own app.** One person used Codex in Zed but preferred Claude in its own app. We haven’t connected these agents ourselves, so try your usual work first.",
+            "Don’t cancel anything yet. **An agent may not behave in Zed the way it does in its own app.** One person used Codex in Zed but preferred Claude in its own app.\n\nWe haven’t connected these agents ourselves, so try your usual work first.",
           ],
         },
       ],
@@ -141,7 +141,7 @@ export const zed: AppGuide = {
         },
         {
           text: [
-            "That one page can become tiring when an agent changes a lot of files. One developer found it hard going, and another who likes Zed still prefers VS Code for checking AI edits. **If that’s most of your day, try a large change in both before you switch.**",
+            "That one page can become tiring when an agent changes a lot of files. One developer found it hard going, and another who likes Zed still prefers VS Code for checking AI edits.\n\n**If that’s most of your day, try a large change in both before you switch.**",
           ],
         },
       ],
@@ -207,7 +207,7 @@ export const zed: AppGuide = {
         },
         {
           text: [
-            "**VS Code is better when the answer needs parts of each version.** It shows both above a separate result, so you can see what you’re combining. In Zed you have to edit that mix in the file by hand. If your team often changes the same code, that’s a good reason to keep VS Code installed.",
+            "**VS Code is better when the answer needs parts of each version.** It shows both above a separate result, so you can see what you’re combining. In Zed you have to edit that mix in the file by hand.\n\nIf your team often changes the same code, that’s a good reason to keep VS Code installed.",
           ],
         },
       ],
@@ -232,7 +232,7 @@ export const zed: AppGuide = {
       blocks: [
         {
           text: [
-            "**For a small TypeScript project, Zed covered the basics.** You can stop at a line, step through the code, check your variables and try an expression. The main difference from VS Code is where things sit. Zed keeps them in one panel below the code, while VS Code puts the call stack and breakpoints down the left side.",
+            "**For a small TypeScript project, Zed covered the basics.** You can stop at a line, step through the code, check your variables and try an expression. The main difference from VS Code is where things sit.\n\nZed keeps them in one panel below the code, while VS Code puts the call stack and breakpoints down the left side.",
           ],
         },
         {
@@ -301,9 +301,9 @@ export const zed: AppGuide = {
     },
   },
   takeaway:
-    "**Try Zed if you often edit several files together** or want to use Claude Code or Codex beside your code. **Keep VS Code for notebooks, its merge editor or an extension you can’t replace.** Stay with Cursor if you’d miss its Tab suggestions. Open a real project in Zed for a week and note each time you go back.",
+    "**Try Zed if you often edit several files together** or want to use Claude Code or Codex beside your code. **Keep VS Code for notebooks, its merge editor or an extension you can’t replace.** Stay with Cursor if you’d miss its Tab suggestions.\n\nOpen a real project in Zed for a week and note each time you go back.",
   feedback:
-    "The grades compare Zed with VS Code. We used both Mac apps to edit files, run a program in the terminal, debug it, review Git changes and resolve a merge conflict. Other features come from documentation and public code. We used Cursor’s documentation, pictures and user reports for the advice on switching from Cursor. Development tracks months with a dated public release from December 2025 through November 2026. Comments on how fast Zed feels come from users.",
+    "The grades compare Zed with VS Code. We used both Mac apps to edit files, run a program in the terminal, debug it, review Git changes and resolve a merge conflict.\n\nOther features come from documentation and public code. We used Cursor’s documentation, pictures and user reports for the advice on switching from Cursor.\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026. Comments on how fast Zed feels come from users.",
   method: [
     [
       "We used AI models from Anthropic, OpenAI, Google and Meta to help prepare this review and sort user reports. Some of these companies also make competing coding tools.",
@@ -328,7 +328,7 @@ export const zed: AppGuide = {
       "VS Code has a free extension called httpYac for this. Zed’s Kulala HTTP extension also needs a separate tool and a command you set up yourself.",
     collab: "Zed has live collaboration built in. It is unverified in VS Code.",
     containers:
-      "VS Code can open a project in a container. Zed’s support is still in development. You have to restart the container yourself after changing its settings.",
+      "VS Code can open a project in a container. Zed’s support is still in development.\n\nYou have to restart the container yourself after changing its settings.",
     tests:
       "VS Code lists tests and their results in a sidebar. In Zed you start a test beside its code, with no list to work through.",
     shortcuts: "You can change keyboard shortcuts in both editors.",
@@ -358,7 +358,7 @@ export const zed: AppGuide = {
   questions: [
     [
       "Is Zed really free?",
-      "**Yes.** You can edit without an account. Zed doesn’t charge for connecting an outside agent, but its provider may require an account or a paid plan. Zed lists its own unlimited edit predictions on the $10 monthly Pro plan.",
+      "**Yes.** You can edit without an account. Zed doesn’t charge for connecting an outside agent, but its provider may require an account or a paid plan.\n\nZed lists its own unlimited edit predictions on the $10 monthly Pro plan.",
       "Zed’s plans",
       "https://zed.dev/docs/account/plans-and-pricing",
     ],

@@ -8,8 +8,7 @@ export const gradeReasons: Partial<
   "alternatives/ableton-live": {
     "Ableton Live": {
       Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
+        sentence: "We haven’t timed Ableton Live, so there’s no speed grade.",
         status: "Can't test yet",
       },
     },
@@ -276,7 +275,7 @@ export const gradeReasons: Partial<
     Gemini: {
       Compatibility: {
         sentence:
-          "We couldn’t check whether past chats carry over because we didn’t have a Google test account for Gemini.",
+          "We didn’t check whether past chats carry over. Gemini needs a Google account.",
         status: "Not tested",
       },
       Development: {
@@ -583,7 +582,7 @@ export const gradeReasons: Partial<
     "Final Cut Pro": {
       Performance: {
         sentence:
-          "Kdenlive quit twice while we were setting up the speed test on December 24, and we don’t know why. The next day we tried another Mac, where we weren’t signed in to the App Store. Final Cut Pro asked for a subscription there, so we couldn’t grade its speed.",
+          "We haven’t finished a fair speed test of Final Cut Pro and Kdenlive yet.",
         status: "Not graded",
       },
     },
@@ -993,8 +992,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
+          "We timed draw.io and Excalidraw offline on local copies. Lucidchart runs online and needs an account, so it wasn’t in that test.",
+        status: "Not tested",
       },
     },
     "Mermaid Live Editor": {
@@ -1007,13 +1006,6 @@ export const gradeReasons: Partial<
         sentence:
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
-      },
-    },
-    "draw.io": {
-      Performance: {
-        sentence:
-          "We haven’t timed draw.io on the same diagrams as Lucidchart.",
-        status: "Not tested",
       },
     },
     drawDB: {
@@ -1144,20 +1136,8 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/notion": {
-    AFFiNE: {
-      Performance: {
-        sentence:
-          "We haven’t timed Notion, AppFlowy or AFFiNE, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
-        status: "Not tested",
-      },
-    },
-    AppFlowy: {
-      Performance: {
-        sentence:
-          "We haven’t timed Notion, AppFlowy or AFFiNE, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
-        status: "Not tested",
-      },
-    },
+    AFFiNE: {},
+    AppFlowy: {},
     Notion: {
       Compatibility: {
         sentence:
@@ -1166,7 +1146,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Notion, AppFlowy or AFFiNE, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
+          "We timed AppFlowy and AFFiNE offline and without an account. Notion needs an account, so it wasn’t in that test.",
         status: "Not tested",
       },
     },
@@ -1365,7 +1345,7 @@ export const gradeReasons: Partial<
     "Google Slides": {
       Compatibility: {
         sentence:
-          "We couldn’t open the PowerPoint files in Google Slides because we didn’t have a Google test account signed in.",
+          "We didn’t open the PowerPoint files in Google Slides, which needs a Google account.",
         status: "Can't test yet",
       },
       Development: {
@@ -1409,7 +1389,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
+        sentence:
+          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
         status: "Not graded",
       },
     },
@@ -1418,12 +1399,12 @@ export const gradeReasons: Partial<
     "MuseScore Studio": {
       Compatibility: {
         sentence:
-          "We couldn’t run MuseScore Studio on the test machines, and MuseScore itself made the 20 MusicXML files we used for LilyPond.",
+          "MuseScore itself made the 20 MusicXML files we used for LilyPond, so they wouldn’t be a fair test of MuseScore Studio.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
         status: "Not tested",
       },
     },
@@ -1435,7 +1416,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
         status: "Not tested",
       },
     },
@@ -1499,29 +1480,18 @@ export const gradeReasons: Partial<
     ArmorPaint: {
       Performance: {
         sentence:
-          "We tried our own build of ArmorPaint on Linux. We haven’t bought the Mac app or timed it against Painter.",
-        status: "Not tested",
-      },
-    },
-    "Material Maker": {
-      Performance: {
-        sentence: "We haven’t timed these apps on the same model.",
+          "On our Linux test machine, ArmorPaint saved a solid black shading map from our 4K test, so we couldn’t compare its speed.",
         status: "Not tested",
       },
     },
     "Substance 3D Painter": {
       Performance: {
         sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
+          "We haven’t timed Substance 3D Painter. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
         status: "Not tested",
       },
     },
     TextureCraft: {
-      Performance: {
-        sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
@@ -1551,8 +1521,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing.",
+        sentence: "We haven’t timed these apps. Superhuman needs a paid plan.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1573,15 +1542,14 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing.",
+        sentence: "We haven’t timed these apps. Superhuman needs a paid plan.",
         status: "Not tested",
       },
     },
     Thunderbird: {
       Performance: {
         sentence:
-          "We haven’t timed Thunderbird against Superhuman, because we don’t have a paid Superhuman account for testing.",
+          "We haven’t timed Thunderbird against Superhuman, which needs a paid plan.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1816,13 +1784,7 @@ export const gradeReasons: Partial<
     WordCraft: {},
   },
   "reviews/appflowy": {
-    AppFlowy: {
-      Performance: {
-        sentence:
-          "We haven’t timed Notion or AppFlowy, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
-        status: "Not tested",
-      },
-    },
+    AppFlowy: {},
     Notion: {
       Compatibility: {
         sentence:
@@ -1831,7 +1793,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Notion or AppFlowy, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
+          "We timed AppFlowy and AFFiNE offline and without an account. Notion needs an account, so it wasn’t in that test.",
         status: "Not tested",
       },
     },
@@ -2274,8 +2236,7 @@ export const gradeReasons: Partial<
   "reviews/helio": {
     "Ableton Live": {
       Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
+        sentence: "We haven’t timed Ableton Live, so there’s no speed grade.",
         status: "Can't test yet",
       },
     },
@@ -2359,7 +2320,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
+        sentence:
+          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
         status: "Not tested",
       },
     },
@@ -2586,12 +2548,12 @@ export const gradeReasons: Partial<
     "MuseScore Studio": {
       Compatibility: {
         sentence:
-          "We couldn’t run MuseScore Studio on the test machines, and MuseScore itself made the 20 MusicXML files we used for LilyPond.",
+          "MuseScore itself made the 20 MusicXML files we used for LilyPond, so they wouldn’t be a fair test of MuseScore Studio.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
         status: "Not tested",
       },
     },
@@ -2603,7 +2565,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
         status: "Not tested",
       },
     },
@@ -2734,8 +2696,7 @@ export const gradeReasons: Partial<
   "reviews/opendaw": {
     "Ableton Live": {
       Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
+        sentence: "We haven’t timed Ableton Live, so there’s no speed grade.",
         status: "Can't test yet",
       },
     },
@@ -2876,7 +2837,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
+        sentence:
+          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
         status: "Not tested",
       },
     },
@@ -3066,16 +3028,11 @@ export const gradeReasons: Partial<
     "Substance 3D Painter": {
       Performance: {
         sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
+          "We haven’t timed Substance 3D Painter. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
         status: "Not tested",
       },
     },
     TextureCraft: {
-      Performance: {
-        sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
         status: "Too few reports",

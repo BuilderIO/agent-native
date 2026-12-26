@@ -186,6 +186,33 @@ it.each(reviews)(
       html.indexOf('id="interface"'),
     );
     const quotes = highlightsFor(review.id);
+    const cards = [review.name, original.name].flatMap((name, index) => {
+      const item = feedbackFor(report, name);
+      if (!item) return [];
+      // oracle-change: Highlights replace only that app’s own quotes.
+      if (index === 0 && quotes.length) return [true];
+      for (const quote of item.quotes ?? []) {
+        expect(shown).toContain(quote.text);
+        expect(md).toContain(quote.text);
+      }
+      return [Boolean(item.quotes?.length)];
+    });
+    const section = html.split('id="reports"')[1]?.split("</section>")[0];
+    assert(section);
+    const layouts = [
+      ...section.matchAll(
+        /<div id="reports-[^"]+" class="([^"]*grid-cols-\[minmax[^"]*)"/g,
+      ),
+    ];
+    expect(layouts).toHaveLength(cards.length);
+    const columns = cards.every(Boolean) ? 3 : 2;
+    for (const [, layout] of layouts) {
+      assert(layout);
+      expect(layout.match(/minmax\(/g)).toHaveLength(columns);
+    }
+    expect(section.includes('class="col-span-full min-w-0"')).toBe(
+      columns === 2 && cards.some(Boolean),
+    );
     expect(prose.includes("user report highlight")).toBe(quotes.length > 0);
     // oracle-change: The “In their words” heading is gone, so there is nothing left to count.
     expect(prose).not.toContain("**");
@@ -243,8 +270,8 @@ it.each(reviews)(
     expect(studies.map(({ id }) => id)).toEqual(Object.keys(review.studies));
     for (const study of studies) {
       const text = study.kind === "edit" ? study.result : study.body;
-      // oracle-change: Bold text is markup in the page, so check every part of it.
-      for (const part of text.split("**")) expect(shown).toContain(part);
+      // oracle-change: Bold and paragraph breaks are HTML markup. Check every fragment and the original Markdown.
+      for (const part of text.split(/\*\*|\n\n/)) expect(shown).toContain(part);
       expect(md).toContain(text);
       expect(study.images.length).toBeGreaterThan(1);
       expect(shown).toContain(study.heading);
@@ -462,16 +489,22 @@ it("shows a review's credits outside Sources and grading, and none when it has n
       ),
     );
   };
-  const line = "Red hour clip: our own build with mods in it.";
-  const figcraft = render("figcraft");
-  expect(figcraft.split(line)).toHaveLength(2);
-  const credits = figcraft.split('id="credits"')[1]?.split("</section>")[0];
+  const line = "The comparison picture shows LightCraft’s Mac app.";
+  const lightcraft = render("lightcraft");
+  expect(lightcraft.split(line)).toHaveLength(2);
+  const credits = lightcraft.split('id="credits"')[1]?.split("</section>")[0];
   assert.isDefined(credits);
   expect(credits).toContain(line);
-  const scoring = figcraft.split('id="scoring"')[1]?.split('id="credits"')[0];
+  const scoring = lightcraft.split('id="scoring"')[1]?.split('id="credits"')[0];
   assert.isDefined(scoring);
   expect(scoring).toContain("</details>");
   expect(scoring).not.toContain(line);
+  const figcraft = render("figcraft");
+  expect(figcraft).not.toContain("figcraft-resize-clip");
+  expect(figcraft).not.toContain('id="credits"');
+  expect(
+    figcraft.split('id="trip-card-layout"')[1]?.split("</section>")[0],
+  ).toContain("figcraft-cards-clip");
   const bare = reviews.find((entry) => !entry.credits);
   assert.isDefined(bare);
   expect(render(bare.id)).not.toContain('id="credits"');

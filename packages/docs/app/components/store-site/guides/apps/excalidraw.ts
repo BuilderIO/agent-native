@@ -38,7 +38,7 @@ export const excalidraw: AppGuide = {
   },
   slides: [clipSlide(excalidrawMermaid), clipSlide(excalidrawStroke)],
   headline: "How does Excalidraw feel next to Miro?",
-  body: "**Excalidraw keeps the canvas clear until you select a shape to edit.** Miro lists tables and documents among its board tools. In Excalidraw you’ll need another place to track tasks after the meeting.",
+  body: "**Excalidraw keeps the canvas clear until you select a shape to edit.** Miro lists tables and documents among its board tools, while Excalidraw leaves you to track tasks elsewhere after the meeting.",
   result:
     "Search helps you find the right step to revise without scanning the entire drawing.",
   snag: "One user reports arrows attaching to the wrong box. Excalidraw’s own tool hint suggests holding Ctrl to stop that.",
@@ -100,7 +100,12 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Excalidraw is easier for a quick sketch with guests.** They can join by link and draw without an account. One user describes sketching with colleagues in real time. We haven’t checked whether guests can return later to edit the same drawing. Miro lists visitor editing from Starter up, but its paid workshop tools save you from keeping time and counting votes by hand.",
+            "**Excalidraw is easier for a quick sketch with guests.** They can join by link and draw without an account.",
+          ],
+        },
+        {
+          text: [
+            "We haven’t checked whether guests can return later to edit the same drawing. Miro lists visitor editing from Starter up, and its paid workshop tools save you from keeping time and counting votes by hand.",
           ],
         },
         {
@@ -153,12 +158,12 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "**A sketch can invite useful feedback before the design is settled.** One Excalidraw user says the look “makes it clear designs are rough and not blueprints”. For a final handoff, you can straighten the lines and choose a plain font.",
+            "**A sketch invites feedback on an unfinished design.** One Excalidraw user says the look “makes it clear designs are rough and not blueprints”.",
           ],
         },
         {
           text: [
-            "You can’t make one word bold inside a label. Give a deadline its own box if it needs to stand out.",
+            "For a final handoff, you can straighten the lines and choose a plain font. You can’t make one word bold inside a label, so give a deadline its own box if it needs to stand out.",
           ],
         },
       ],
@@ -178,7 +183,7 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Miro is easier if you revisit the same boards every week.** Its free plan keeps three boards editable. Free Excalidraw remembers one drawing in the browser, so save a file for each project before starting another. Online folders require Plus.",
+            "**Miro’s free plan keeps three boards editable, making it easier to revisit them each week.** Free Excalidraw remembers one drawing in the browser, so save a file for each project or use Plus for online folders.",
           ],
         },
       ],
@@ -203,7 +208,7 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can rearrange a flowchart without reconnecting each box.** In this launch plan, the arrows follow the build step as it moves. Miro is a better fit if the team also needs to track the resulting tasks on the board.",
+            "**You can move the build step in this launch plan without reconnecting the arrows.** Miro is a better fit if the team also needs to track the resulting tasks on the board.",
           ],
         },
       ],

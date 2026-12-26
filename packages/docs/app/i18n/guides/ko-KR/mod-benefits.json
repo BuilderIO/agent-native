@@ -1,0 +1,3516 @@
+{
+  "units": {
+    "mod:simple-sidebar:intro": {
+      "h": "a493b7c1b45e",
+      "t": "새 메시지가 와도 고정된 채팅은 제자리에 유지되고, 프로젝트 전체에서 ‘고정’ 항목이 먼저 표시됩니다. ‘최근’ 항목은 마지막으로 보낸 순서대로 정렬됩니다. 각 행에는 제공업체 로고, 제목, 상태 표시 또는 짧은 시간만 표시됩니다."
+    },
+    "mod:simple-sidebar:points.0": {
+      "h": "85011d3749f7",
+      "t": "채팅이 진행 중일 때는 시간 대신 로딩 표시가 나타나고, 채팅이 끝나면 체크 표시로 바뀝니다."
+    },
+    "mod:simple-sidebar:points.1": {
+      "h": "2409bc299b3a",
+      "t": "행에 마우스를 올리거나 포커스를 두면 ‘정산’ 옆에 ‘고정’ 또는 ‘고정 해제’가 표시됩니다."
+    },
+    "mod:simple-sidebar:points.2": {
+      "h": "f72cdeda7ef7",
+      "t": "프로젝트 폴더와 풀 리퀘스트, 터미널, 이슈, 초안, 하위 에이전트 배지는 숨겨져 사이드바에는 채팅만 표시됩니다."
+    },
+    "mod:simple-sidebar:howTo": {
+      "h": "7bdb8cd4b153",
+      "t": "사이드바 행에 마우스를 올리거나 포커스를 두고 ‘정산’ 옆의 ‘고정’ 또는 ‘고정 해제’를 사용하세요. 아무 행이나 열어 채팅을 이어서 진행할 수 있습니다."
+    },
+    "mod:mail-priority-inbox:intro": {
+      "h": "3e8abe01116e",
+      "t": "구분 없는 목록 대신 먼저 확인해야 할 대화를 높음, 보통, 낮음으로 나눠 확인하세요."
+    },
+    "mod:mail-priority-inbox:points.0": {
+      "h": "a01db5d6f0bc",
+      "t": "우선순위 정렬은 받은 편지함 보기에서 사용할 수 있습니다. 사용하려면 AI 제공업체에 연결하세요."
+    },
+    "mod:mail-priority-inbox:points.1": {
+      "h": "4fcd07bc314b",
+      "t": "실제 메일을 얼마나 잘 정렬하는지는 테스트하지 않았으므로, 각 그룹은 확정적인 판단이 아니라 정렬을 시작하기 위한 기준으로 활용하세요."
+    },
+    "mod:mail-priority-inbox:howTo": {
+      "h": "0c933a8e352e",
+      "t": "우선순위 받은 편지함을 켠 다음 높음 그룹부터 처리하세요."
+    },
+    "mod:figcraft-classic-tools:intro": {
+      "h": "d3f657763fba",
+      "t": "도구 모음을 창 위쪽으로 옮기고 왼쪽에는 레이어, 오른쪽에는 디자인을 배치해 Figma의 이전 레이아웃처럼 사용할 수 있습니다."
+    },
+    "mod:figcraft-classic-tools:points.0": {
+      "h": "ee9ada9cbba3",
+      "t": "이제 도구가 디자인 아래쪽에 떠서 가리지 않습니다."
+    },
+    "mod:figcraft-classic-tools:points.1": {
+      "h": "ee9312306cd4",
+      "t": "레이어와 에셋은 왼쪽 패널 상단의 탭으로 표시되므로 옆에 아이콘이 추가로 나열되지 않습니다."
+    },
+    "mod:figcraft-classic-tools:points.2": {
+      "h": "42e38bf68f6f",
+      "t": "공유, 발표, 확대/축소가 도구와 같은 막대에 표시됩니다."
+    },
+    "mod:figcraft-classic-tools:points.3": {
+      "h": "2ded633d3674",
+      "t": "익숙한 도구와 키보드 단축키는 이전처럼 작동합니다."
+    },
+    "mod:figcraft-classic-tools:howTo": {
+      "h": "118f79a65c67",
+      "t": "넓은 창에서 ‘보기’ → ‘패널’ → ‘클래식 UI’를 선택하세요. 같은 메뉴에서 끌 수도 있습니다."
+    },
+    "mod:calendar-conflict-preview:intro": {
+      "h": "5890dc76b1b9",
+      "t": "초대장을 보내기 전에 제안한 회의 시간이 다른 일정과 겹치는지 확인하세요."
+    },
+    "mod:calendar-conflict-preview:points.0": {
+      "h": "1b7a4598b97d",
+      "t": "겹치는 일정을 확인하고 캘린더에서 최대 두 개의 다른 시간을 시도할 수 있습니다."
+    },
+    "mod:calendar-conflict-preview:points.1": {
+      "h": "f5ad349f8786",
+      "t": "시간을 미리 확인해도 일정이 저장되거나 참석자에게 알림이 전송되지는 않습니다. 참석 가능 여부를 알 수 없는 사람은 그대로 표시됩니다."
+    },
+    "mod:calendar-conflict-preview:howTo": {
+      "h": "0ed7f69d276c",
+      "t": "저장하지 않은 일정에서 충돌이 발생하면 ‘충돌 미리보기’를 사용해 다른 시간을 확인하세요. 준비가 되면 저장하면 됩니다."
+    },
+    "mod:browser-element-picker:intro": {
+      "h": "2f6064b8c762",
+      "t": "채팅 옆 브라우저에서 페이지 요소를 선택하면, 다음 메시지 위에 삭제할 수 있는 칩으로 추가됩니다. 칩에 요소 이름이 표시되어 요청하려는 페이지 부분을 정확히 가리킬 수 있습니다."
+    },
+    "mod:browser-element-picker:points.0": {
+      "h": "74457f3a12a5",
+      "t": "칩에는 구성 요소 또는 태그와 짧은 이름, 텍스트 또는 선택자 정보가 표시됩니다. 보내기 전에 삭제할 수 있습니다."
+    },
+    "mod:browser-element-picker:points.1": {
+      "h": "4026b46e6ba6",
+      "t": "메시지 맥락에는 선택자, 역할, 접근 가능한 이름 또는 텍스트 일부가 포함되며, 확인 가능한 경우 React 소스 파일과 위치도 포함됩니다."
+    },
+    "mod:browser-element-picker:points.2": {
+      "h": "72ea4abf2130",
+      "t": "출처가 다른 iframe은 내부 페이지를 확인할 수 없으므로, 칩에 iframe과 출처가 표시됩니다."
+    },
+    "mod:browser-element-picker:howTo": {
+      "h": "951befc5d4db",
+      "t": "브라우저 도구 모음에서 ‘요소 선택’을 사용하고 페이지에서 요소를 클릭한 다음 작성창에 변경 내용을 설명하세요. 선택을 취소하려면 Esc를 누르세요."
+    },
+    "mod:mail-split-pane:intro": {
+      "h": "047b1a6630af",
+      "t": "받은 편지함 목록은 왼쪽에 두고 선택한 대화는 오른쪽에서 읽어, 메시지를 하나씩 열지 않아도 됩니다."
+    },
+    "mod:mail-split-pane:points.0": {
+      "h": "e6c57a404868",
+      "t": "읽는 동안 목록은 그대로 표시되므로 다음 메시지를 한 번의 클릭으로 열 수 있습니다."
+    },
+    "mod:mail-split-pane:points.1": {
+      "h": "f0ddda4bf43f",
+      "t": "창 너비가 1024 px 이상이어야 합니다."
+    },
+    "mod:mail-split-pane:howTo": {
+      "h": "4ea17da2df14",
+      "t": "읽기 창을 켜면 받은 편지함 목록 옆에 대화가 열립니다."
+    },
+    "mod:excalidraw-code-window:intro": {
+      "h": "9151e8764e01",
+      "t": "읽기 쉬운 코드 예제를 설명하는 다이어그램 부분 옆에 배치하세요."
+    },
+    "mod:excalidraw-code-window:points.0": {
+      "h": "8021e987c6af",
+      "t": "구문 색상을 적용할 언어를 선택하세요."
+    },
+    "mod:excalidraw-code-window:points.1": {
+      "h": "44d6e6b74275",
+      "t": "창 제목을 바꾸거나 밝은 코드 테마와 어두운 코드 테마 사이에서 전환하세요."
+    },
+    "mod:excalidraw-code-window:howTo": {
+      "h": "2fe4cb334f39",
+      "t": "‘코드 창’을 선택하고 코드를 붙여 넣으세요. 창을 다시 편집하려면 두 번 클릭하세요."
+    },
+    "mod:inbox:intro": {
+      "h": "edd1359dea41",
+      "t": "받은 편지함은 ‘고정’ 및 ‘최근’ 위에 표시되며, 프로젝트 전체에서 답변, 승인, 계획 검토를 기다리는 항목을 모아 보여줍니다. 대기 중인 채팅은 한 번만 표시되고, 해당 채팅에서 답하면 원래 위치로 돌아갑니다."
+    },
+    "mod:inbox:points.0": {
+      "h": "1fb8e7297de4",
+      "t": "행을 열어 원래 채팅에서 요청에 답하거나 검토할 수 있으며, 항목은 자동으로 승인되지 않습니다."
+    },
+    "mod:inbox:points.1": {
+      "h": "2f719b2db03b",
+      "t": "요청이 아직 대기 중이어도 정리된 채팅은 표시되지 않습니다. 대기 중인 채팅은 한 번만 표시되며, 대기 중인 항목이 없으면 받은 편지함이 사라집니다."
+    },
+    "mod:inbox:points.2": {
+      "h": "5ae9e1d1acf3",
+      "t": "‘받은 편지함에서 지우기’를 사용하면 해당 요청만 숨겨지고, ‘표시’를 사용하면 지운 요청을 다시 볼 수 있습니다."
+    },
+    "mod:inbox:howTo": {
+      "h": "f3c5f9558d48",
+      "t": "받은 편지함에서 행을 열고 해당 채팅에서 답변하세요. 또는 ‘받은 편지함에서 지우기’로 요청 하나를 숨기고 ‘표시’로 다시 나타나게 하세요."
+    },
+    "mod:photocraft-history-wipe:intro": {
+      "h": "56b6972da9d1",
+      "t": "앞뒤로 전환하지 않고 편집 내용이 어떻게 바뀌었는지 확인하세요. 이전 버전과 현재 그림을 캔버스에 함께 표시하고, 두 버이 사이의 구분선을 드래그할 수 있습니다."
+    },
+    "mod:photocraft-history-wipe:points.0": {
+      "h": "39ce1357974e",
+      "t": "두 버전에서 같은 부분을 비교하세요. 확대하거나 이동해도 양쪽이 같은 위치에 맞춰 표시됩니다."
+    },
+    "mod:photocraft-history-wipe:points.1": {
+      "h": "8440e7ef8f85",
+      "t": "기록 패널에서 단계나 스냅샷을 선택해 너무 많이 바뀐 편집을 찾으세요."
+    },
+    "mod:photocraft-history-wipe:points.2": {
+      "h": "929aa4552596",
+      "t": "다른 단계로 전환해도 구분선은 놓아둔 위치에 그대로 유지됩니다."
+    },
+    "mod:photocraft-history-wipe:points.3": {
+      "h": "7311b8aa9943",
+      "t": "비교하는 동안 레이어, 선택 항목, 실행 취소 기록은 그대로 유지됩니다."
+    },
+    "mod:photocraft-history-wipe:howTo": {
+      "h": "e100298e98b7",
+      "t": "기록 패널에서 단계를 선택하고 ‘핀 와이프’를 클릭한 다음 구분선을 드래그하세요. 비교를 닫으려면 Escape를 누르세요."
+    },
+    "mod:calendar-focus-blocks:intro": {
+      "h": "456591c9e6bb",
+      "t": "일정이 바쁜 캘린더에서 빈 시간을 하나씩 확인하지 않고도 방해받지 않는 한두 시간을 찾으세요."
+    },
+    "mod:calendar-focus-blocks:points.0": {
+      "h": "cc4f784cf8c4",
+      "t": "보고 있는 날짜에서 60분, 90분 또는 120분의 시간을 찾을 수 있습니다."
+    },
+    "mod:calendar-focus-blocks:points.1": {
+      "h": "f0c8077a0b07",
+      "t": "추천된 시간 블록을 캘린더에 넣기 전에 초안으로 검토하세요."
+    },
+    "mod:calendar-focus-blocks:howTo": {
+      "h": "f46cfa148dc8",
+      "t": "‘집중 시간 블록 추천’을 선택하고 시간 길이를 설정한 다음 ‘빈 시간 추천’을 선택하세요."
+    },
+    "mod:mail-compose-dock:intro": {
+      "h": "07d24c23f43f",
+      "t": "답장할 메일을 작성창으로 가리지 않고, 받은 편지함을 보면서 초안을 작성하세요."
+    },
+    "mod:mail-compose-dock:points.0": {
+      "h": "b0790098b0eb",
+      "t": "초안을 작성하는 동안 뒤에 있는 메시지가 계속 표시됩니다."
+    },
+    "mod:mail-compose-dock:howTo": {
+      "h": "42f6c249dcd5",
+      "t": "작성 도크를 켠 상태로 새 메시지를 작성하면 초안 뒤에 받은 편지함이 계속 보입니다."
+    },
+    "mod:mail-unanswered-questions:intro": {
+      "h": "1c4401d62814",
+      "t": "답장을 보내기 전에 상대방의 메시지에 있는 질문 중 초안에서 답하지 않은 항목을 확인하세요."
+    },
+    "mod:mail-unanswered-questions:points.0": {
+      "h": "b2e4c06d41cf",
+      "t": "질문 내용과 초안에서 다룬 내용 사이의 누락을 알려줍니다."
+    },
+    "mod:mail-unanswered-questions:points.1": {
+      "h": "da88744304c1",
+      "t": "실제 메일로 테스트하지 않았으므로 중요한 답장은 보내기 전에 원문과 비교하세요."
+    },
+    "mod:mail-unanswered-questions:howTo": {
+      "h": "6517940a0656",
+      "t": "‘답하지 않은 질문’을 켠 상태로 답장을 작성하세요. 표시된 항목에는 답하거나 의도적으로 제외하세요."
+    },
+    "mod:calendar-meeting-briefs:intro": {
+      "h": "26af638a00ad",
+      "t": "일정에서 바로 읽을 수 있는 비공개 브리프로 회의를 준비하세요."
+    },
+    "mod:calendar-meeting-briefs:points.0": {
+      "h": "49022043c4ad",
+      "t": "브리프를 작성할 봇을 선택하고 계획이 바뀌면 새로고침할 수 있습니다."
+    },
+    "mod:calendar-meeting-briefs:points.1": {
+      "h": "e3133e983eec",
+      "t": "브리프는 비공개로 유지되며 참석자에게 전송되지 않습니다."
+    },
+    "mod:calendar-meeting-briefs:howTo": {
+      "h": "235be97de1ae",
+      "t": "일정에서 ‘브리프 준비’를 열고 봇을 선택한 다음 ‘회의 준비 브리프 생성’을 선택하세요."
+    },
+    "mod:pdfcraft-compare-ocr:intro": {
+      "h": "0acd423cf9dc",
+      "t": "페이지 이미지는 그대로 두고 스캔된 페이지와 일치하지 않는 검색 가능 텍스트를 수정하세요."
+    },
+    "mod:pdfcraft-compare-ocr:points.0": {
+      "h": "aaae49785974",
+      "t": "PDF의 텍스트와 새로 실행한 로컬 OCR 결과를 비교하세요. 예를 들어 배송 명세서에는 B104라고 표시되어 있지만 텍스트에는 BI04라고 적혀 있을 수 있습니다."
+    },
+    "mod:pdfcraft-compare-ocr:points.1": {
+      "h": "9e56f5267230",
+      "t": "불일치 부분을 확대해 확인하고 적용할 수정 사항을 선택하세요. 일괄 작업을 한 번에 실행 취소할 수 있습니다."
+    },
+    "mod:pdfcraft-compare-ocr:howTo": {
+      "h": "ca5265c39822",
+      "t": "OCR Verify를 열고 차이점을 확인한 다음 원하는 대체 항목만 선택하세요."
+    },
+    "mod:hyperframes-linked-narration:intro": {
+      "h": "3bd86b50ce2e",
+      "t": "대사에 사용할 새 녹음을 들어본 다음 자막과 오디오를 함께 바꾸세요. 한 번 실행 취소하면 자막과 오디오가 함께 복원됩니다."
+    },
+    "mod:hyperframes-linked-narration:points.0": {
+      "h": "5a8ab85c1d2b",
+      "t": "다음 큐나 컴포지션 끝을 넘어가는 녹음은 차단되며, 초 단위로 초과 시간이 표시됩니다. 따라서 무엇이든 바꾸기 전에 더 짧은 녹음을 선택할 수 있습니다."
+    },
+    "mod:hyperframes-linked-narration:points.1": {
+      "h": "890269f4ab38",
+      "t": ".wav, .mp3, .m4a, .ogg 또는 .webm 파일을 선택하세요. 기존 녹음과 충돌하면 다른 파일을 선택하세요."
+    },
+    "mod:hyperframes-linked-narration:points.2": {
+      "h": "25e0d9d2781b",
+      "t": "Estimated word timings의 단어별 타이밍은 비례 추정치이며, 실제로 측정한 정렬 결과가 아닙니다."
+    },
+    "mod:hyperframes-linked-narration:points.3": {
+      "h": "afe491bb40cb",
+      "t": "선택한 큐만 변경되므로 주변 클립과 다른 에셋은 그대로 유지됩니다."
+    },
+    "mod:hyperframes-linked-narration:howTo": {
+      "h": "dd6a3c7a4b72",
+      "t": "자막이 연결된 컴포지션에서 Narration을 열고 큐를 선택한 다음 Choose audio를 선택하세요. Play original과 Play new take를 눌러 비교하고, 필요하면 Caption을 수정한 뒤 Replace narration을 선택하세요."
+    },
+    "mod:squoosh-batch-compression:intro": {
+      "h": "00e0fbc67362",
+      "t": "Squoosh의 기본 JPEG 설정으로 사진을 JPEG로 압축하고 원본 크기와 결과를 각각 비교하세요. 완성된 JPEG를 ZIP 하나로 저장하거나 개별적으로 저장할 수 있습니다."
+    },
+    "mod:squoosh-batch-compression:points.0": {
+      "h": "ecc984443478",
+      "t": "이미지는 하나씩 압축되며 이미지 하나가 실패해도 나머지 작업은 계속됩니다. 실패한 뒤에도, 또는 Compare에서 돌아온 뒤에도 완료된 결과를 계속 사용할 수 있습니다."
+    },
+    "mod:squoosh-batch-compression:points.1": {
+      "h": "28496a5697ec",
+      "t": "이름이 같은 파일도 ZIP에서 각각 구분됩니다. 행을 삭제한 작업은 실행 취소할 수 있으며, 완성된 이미지를 복원하면 결과도 그대로 돌아옵니다."
+    },
+    "mod:squoosh-batch-compression:points.2": {
+      "h": "45718796f284",
+      "t": "원본 파일은 변경되지 않습니다. 사진 하나를 단일 이미지 편집기에서 열어도 나머지 일괄 작업 항목에는 영향을 주지 않습니다."
+    },
+    "mod:squoosh-batch-compression:howTo": {
+      "h": "d8bfefae7a56",
+      "t": "이미지를 여러 개 끌어다 놓거나 선택하면 일괄 작업 시트가 열립니다. ZIP 하나로 저장하려면 Save all JPEGs를 선택하고, 개별 이미지는 해당 행의 다운로드 버튼을 선택하세요."
+    },
+    "mod:super-productivity-freshstart:intro": {
+      "h": "953b088ea9eb",
+      "t": "선택한 놓친 날짜의 계획을 마감일 변경 없이 오늘이나 이후 날짜로 한 번에 옮기세요. 선택 막대에 이동할 수 있는 선택된 작업 수가 표시됩니다."
+    },
+    "mod:super-productivity-freshstart:points.0": {
+      "h": "e5f12ddcb96e",
+      "t": "이동할 수 있는 작업만 옮깁니다. 마감일, 반복 규칙, 예약 시간 또는 알림이 있는 항목은 그대로 유지됩니다."
+    },
+    "mod:super-productivity-freshstart:points.1": {
+      "h": "c5cbcb863d4f",
+      "t": "확인 화면에서 Undo를 선택하면 원래 날짜로 복원할 수 있습니다. 이동 후 삭제, 완료, 일정 변경 또는 고정 약속이 설정된 작업은 건너뜁니다."
+    },
+    "mod:super-productivity-freshstart:points.2": {
+      "h": "28fcceef1e59",
+      "t": "날짜 선택은 오늘부터 시작하므로 이후 날짜로만 일정을 변경할 수 있습니다."
+    },
+    "mod:super-productivity-freshstart:howTo": {
+      "h": "51d16f875985",
+      "t": "Today의 From previous days에서 유연하게 일정을 변경할 수 있는 작업을 Command-클릭 또는 Ctrl-클릭하고, 선택 막대에서 Reschedule을 선택한 다음 오늘이나 이후 날짜를 고르세요."
+    },
+    "mod:super-productivity-focus3:intro": {
+      "h": "fc5f028b31f7",
+      "t": "Today에서 작업을 최대 세 개까지 별표로 표시해 맨 위에 고정하고 나머지는 접어 두세요. 우선순위가 높은 작업과 오늘 또는 이전 날짜가 마감인 작업은 계속 표시됩니다."
+    },
+    "mod:super-productivity-focus3:points.0": {
+      "h": "e74f12e5d908",
+      "t": "세 번째 작업을 고정한 뒤에만 나머지 항목이 접힙니다. Done에서도 별표를 다시 선택해 고정을 해제할 수 있으며, 마지막 고정을 해제하면 일반 목록으로 돌아갑니다."
+    },
+    "mod:super-productivity-focus3:points.1": {
+      "h": "ba4ca5ec6a47",
+      "t": "고정 항목은 오늘 동안 이 기기에만 저장되며 다음 날 초기화됩니다."
+    },
+    "mod:super-productivity-focus3:howTo": {
+      "h": "6a54eaf062c5",
+      "t": "Today 작업에 마우스를 올리거나 해당 행에 포커스를 둔 다음 별표(Pin for today)를 선택하세요. 다시 선택하면 고정이 해제됩니다."
+    },
+    "mod:dbeaver-assistant:intro": {
+      "h": "e7a7e99b4740",
+      "t": "긴 SQL 쿼리의 한 부분을 설명해 달라고 어시스턴트에게 요청하세요."
+    },
+    "mod:dbeaver-assistant:points.0": {
+      "h": "ee6efe7cbbfe",
+      "t": "요청에는 선택한 SQL, 방언, 질문이 포함됩니다. 결과나 연결 정보는 자동으로 포함되지 않습니다."
+    },
+    "mod:dbeaver-assistant:points.1": {
+      "h": "79856394fac1",
+      "t": "보내기 전에 선택 영역에 비밀번호와 개인정보 같은 비공개 값이 있는지 확인하세요."
+    },
+    "mod:dbeaver-assistant:howTo": {
+      "h": "b914e21706a0",
+      "t": "편집기에서 SQL을 선택하고 마우스 오른쪽 버튼을 클릭한 다음 Ask assistant about selection을 선택하세요. 질문을 확인하고 Send를 선택하세요."
+    },
+    "mod:excalidraw-slides:intro": {
+      "h": "9d5cf4b9b847",
+      "t": "그림 도구를 숨긴 채 화이트보드의 프레임을 한 장씩 발표하세요."
+    },
+    "mod:excalidraw-slides:points.0": {
+      "h": "0a15e4a3277a",
+      "t": "선택한 프레임에서 시작하면 필요한 섹션으로 바로 이동할 수 있습니다."
+    },
+    "mod:excalidraw-slides:points.1": {
+      "h": "f025de98e0cf",
+      "t": "보드의 항목은 옮기지 않고 슬라이드를 왼쪽에서 오른쪽 순서로 정렬하세요."
+    },
+    "mod:excalidraw-slides:howTo": {
+      "h": "a91c7446daa4",
+      "t": "메인 메뉴에서 Present frames를 선택하세요. 화살표 키로 슬라이드 사이를 이동하고 Escape를 눌러 마치세요."
+    },
+    "mod:excalidraw-dark:intro": {
+      "h": "5789da2aa957",
+      "t": "Desktop이 다크 모드로 전환될 때 보드 배경을 검은색으로 바꾸세요."
+    },
+    "mod:excalidraw-dark:points.0": {
+      "h": "897b433c79c3",
+      "t": "사진은 원래 색상을 유지합니다."
+    },
+    "mod:excalidraw-dark:points.1": {
+      "h": "643d75d4d14a",
+      "t": "색상 선택기에 어두운 캔버스에서 보이는 헥스 값이 표시되므로 화면의 색상과 맞출 수 있습니다."
+    },
+    "mod:excalidraw-dark:howTo": {
+      "h": "8d8b19b8e522",
+      "t": "Desktop을 다크 모드로 전환하세요. Canvas background를 열어 표시된 색상을 확인하세요."
+    },
+    "mod:opencode-review:intro": {
+      "h": "a00e24742a08",
+      "t": "에이전트가 변경한 파일을 하나씩 검토하고 각 파일을 검토 완료로 표시해 남은 항목을 파악하세요."
+    },
+    "mod:opencode-review:points.0": {
+      "h": "ecbf976f60ed",
+      "t": "파일을 검토 완료로 표시하면 다음 미검토 파일로 이동합니다. 첫 항목을 표시한 뒤 진행 상황이 나타납니다."
+    },
+    "mod:opencode-review:points.1": {
+      "h": "0907831f404c",
+      "t": "검토 표시는 세션 중 재시작 후에도 유지되며, 에이전트가 파일을 다시 변경하면 해당 파일의 표시가 지워집니다."
+    },
+    "mod:opencode-review:points.2": {
+      "h": "6846ad8ecbb4",
+      "t": "diff, 댓글, 파일 트리는 그대로 유지됩니다."
+    },
+    "mod:opencode-review:howTo": {
+      "h": "657862a91e6e",
+      "t": "검토 패널에서 변경된 파일을 마칠 때마다 검토 완료로 표시하세요."
+    },
+    "mod:photocraft-darkroom:intro": {
+      "h": "2ae0d4a4db20",
+      "t": "편집 패널을 어두운 캔버스 위에 띄워 넓은 사진을 편하게 작업하세요."
+    },
+    "mod:photocraft-darkroom:points.0": {
+      "h": "da142ab163c6",
+      "t": "레이어와 색상 조정 패널을 수정 중인 부분에서 멀리 옮기세요."
+    },
+    "mod:photocraft-darkroom:points.1": {
+      "h": "e5f9e75dff7e",
+      "t": "처음에는 레이아웃이 자동으로 열립니다. 조정한 내용을 잃지 않고 패널을 다시 도킹할 수 있습니다."
+    },
+    "mod:photocraft-darkroom:howTo": {
+      "h": "0b4934515ac5",
+      "t": "도킹된 레이아웃으로 돌아가려면 Window → Workspace → Essentials를 선택하세요."
+    },
+    "mod:figcraft-original-tabs:intro": {
+      "h": "b28a393ba391",
+      "t": "각 디자인 파일을 별도 탭으로 열어 파일 사이를 이동할 때 다시 열 필요가 없습니다."
+    },
+    "mod:figcraft-original-tabs:points.0": {
+      "h": "d105fd9b6ed4",
+      "t": "방금 보던 파일을 다시 열지 않고도 파일 사이를 전환할 수 있습니다."
+    },
+    "mod:figcraft-original-tabs:howTo": {
+      "h": "ea92dc2190d3",
+      "t": "디자인 파일을 열면 해당 파일만의 탭이 생깁니다."
+    },
+    "mod:appflowy-assistant:intro": {
+      "h": "3b7f736dcaa9",
+      "t": "페이지에서 선택한 텍스트를 복사해 다른 곳에 붙여넣지 않고 어시스턴트에게 물어보세요."
+    },
+    "mod:appflowy-assistant:points.0": {
+      "h": "684d8b16b88a",
+      "t": "질문에 선택한 부분이 함께 전달되므로 페이지 전체가 아니라 해당 구절에 관한 답변을 받을 수 있습니다."
+    },
+    "mod:appflowy-assistant:howTo": {
+      "h": "8589a1f02d62",
+      "t": "페이지에서 텍스트를 선택하고 어시스턴트에게 질문하세요."
+    },
+    "mod:figcraft-agent-mentions:intro": {
+      "h": "eb841a5032a1",
+      "t": "디자인 댓글에서 Claude 또는 Codex를 태그하면 맥락이 있는 같은 스레드에서 답변을 받을 수 있습니다."
+    },
+    "mod:figcraft-agent-mentions:points.0": {
+      "h": "582c2f184645",
+      "t": "댓글을 게시할 때만 전송되며, 답변은 별도 채팅이 아니라 같은 스레드에 표시됩니다."
+    },
+    "mod:figcraft-agent-mentions:howTo": {
+      "h": "6498461f4857",
+      "t": "디자인 댓글에 @를 입력한 뒤 에이전트 이름을 입력하고 게시하세요."
+    },
+    "mod:photocraft-agent-mentions:intro": {
+      "h": "3cc5cbc7fbcb",
+      "t": "작업 중인 레이어의 크기를 채팅에 복사하지 않고 어시스턴트에게 질문하세요."
+    },
+    "mod:photocraft-agent-mentions:points.0": {
+      "h": "452d2c8b53ea",
+      "t": "태그된 댓글은 작성한 내용과 레이어 이름, 크기, 불투명도, 표시 여부를 어시스턴트에게 보냅니다."
+    },
+    "mod:photocraft-agent-mentions:points.1": {
+      "h": "206aea1a62a3",
+      "t": "요청에는 레이어 정보가 설명으로 포함되며 이미지 픽셀은 포함되지 않습니다."
+    },
+    "mod:photocraft-agent-mentions:howTo": {
+      "h": "517c84ccae83",
+      "t": "레이어 댓글에 @를 입력하면 연결된 어시스턴트가 표시됩니다. 게시하기 전에 작성한 내용을 확인하세요."
+    },
+    "mod:appflowy-export-markdown:intro": {
+      "h": "272bce036a05",
+      "t": "페이지, 스페이스 또는 전체 워크스페이스를 AppFlowy에서 일반 Markdown 파일로 내보내 어디서나 보관하고 검색하고 편집하세요."
+    },
+    "mod:appflowy-export-markdown:points.0": {
+      "h": "95f955f20010",
+      "t": "내보낼 때마다 별도 폴더가 생성됩니다. 문서마다 Markdown 파일 하나가 만들어지고 중첩된 페이지는 하위 폴더에 저장됩니다."
+    },
+    "mod:appflowy-export-markdown:points.1": {
+      "h": "c56ab5236317",
+      "t": "제목, 목록, 체크박스, 간단한 표와 코드는 편집 가능한 텍스트로 유지됩니다."
+    },
+    "mod:appflowy-export-markdown:points.2": {
+      "h": "38590cab026b",
+      "t": "데이터베이스, 채팅, 첨부 파일은 AppFlowy에 남으며 페이지는 이동되거나 삭제되지 않습니다."
+    },
+    "mod:appflowy-export-markdown:howTo": {
+      "h": "83bffe60e4dc",
+      "t": "페이지나 스페이스 옆의 메뉴를 열고 Export Markdown을 선택한 다음 저장 위치를 고르세요. 전체 워크스페이스를 내보내려면 Settings → Manage data를 사용하세요."
+    },
+    "mod:chrome-devtools-responsive-bar:intro": {
+      "h": "3db59678e849",
+      "t": "로컬 빌드를 공유하기 전에 가로로 스크롤해야 하는 페이지를 찾아보세요."
+    },
+    "mod:chrome-devtools-responsive-bar:points.0": {
+      "h": "41b89e63ef86",
+      "t": "창 크기를 바꾸지 않고도 390픽셀, 768픽셀, 전체 창 보기로 전환할 수 있습니다."
+    },
+    "mod:chrome-devtools-responsive-bar:points.1": {
+      "h": "fb92d16554a9",
+      "t": "세 가지 너비를 한 번에 확인한 다음, 좁은 화면을 열어 튀어나오는 요소가 있는지 살펴보세요."
+    },
+    "mod:chrome-devtools-responsive-bar:howTo": {
+      "h": "0993369b4d40",
+      "t": "Chrome DevTools에서 로컬 페이지를 열고 툴바에서 Check fit을 선택하세요."
+    },
+    "mod:compositor-compare-edits:intro": {
+      "h": "b3899b8b5763",
+      "t": "드래그할 수 있는 구분선을 사용해 이미지 두 개나 저장된 프로젝트 두 개를 나란히 비교하세요. 큰 이미지는 비교할 수 있도록 축소되고, 저장된 프로젝트는 Quick Look 미리보기로 표시됩니다."
+    },
+    "mod:compositor-compare-edits:points.0": {
+      "h": "20cc1bd7924e",
+      "t": "이미지 두 개를 선택하거나 끌어다 놓거나 붙여넣은 다음 구분선을 드래그하세요."
+    },
+    "mod:compositor-compare-edits:points.1": {
+      "h": "2e0a0ce90890",
+      "t": "저장된 .comp 프로젝트는 전체 프로젝트 대신 Quick Look 미리보기를 사용합니다."
+    },
+    "mod:compositor-compare-edits:points.2": {
+      "h": "905b8819b68d",
+      "t": "이미지는 긴 쪽이 최대 2048픽셀이 되도록 축소됩니다."
+    },
+    "mod:compositor-compare-edits:howTo": {
+      "h": "6137325817a8",
+      "t": "모드를 활성화하고 Store 버전이 실행 중일 때 메뉴 막대에서 Compare edits를 연 다음 이미지나 프로젝트 두 개를 추가하세요. 구분선을 드래그해 비교하세요."
+    },
+    "mod:dbeaver-copy-mermaid:intro": {
+      "h": "a78d0ff13b89",
+      "t": "데이터베이스 테이블과 외래 키를 편집 가능한 Mermaid 다이어그램으로 변환해 README에 넣으세요."
+    },
+    "mod:dbeaver-copy-mermaid:points.0": {
+      "h": "93315d37d84d",
+      "t": "다이어그램을 README에 붙여넣고 스키마가 바뀔 때 텍스트를 편집할 수 있습니다."
+    },
+    "mod:dbeaver-copy-mermaid:points.1": {
+      "h": "36679cc7f1c8",
+      "t": "DBeaver는 연결에서 열과 제약 조건의 메타데이터를 읽습니다. 행을 조회하거나 스키마를 어시스턴트에 보내지 않습니다."
+    },
+    "mod:dbeaver-copy-mermaid:howTo": {
+      "h": "9994d1d9cb81",
+      "t": "DBeaver를 다시 시작한 뒤 데이터베이스 탐색기에서 테이블을 마우스 오른쪽 버튼으로 클릭하고 Copy Mermaid를 선택하세요."
+    },
+    "mod:excalidraw-agent-mentions:intro": {
+      "h": "f77be94ab3c4",
+      "t": "에이전트가 바꾸길 원하는 다이어그램의 정확한 위치에 요청을 고정하세요."
+    },
+    "mod:excalidraw-agent-mentions:points.0": {
+      "h": "1047a1a599c1",
+      "t": "에이전트에게 해당 도형 옆에 빠진 단계를 추가해 달라고 요청하세요. 멘션을 게시하면 요청이 해당 어시스턴트에게 전송됩니다."
+    },
+    "mod:excalidraw-agent-mentions:points.1": {
+      "h": "453c9eb1b56c",
+      "t": "댓글은 이 기기에만 저장되며 공유 세션이나 내보낸 그림에는 표시되지 않습니다."
+    },
+    "mod:excalidraw-agent-mentions:howTo": {
+      "h": "b4b08f97b57f",
+      "t": "도형이나 빈 영역을 마우스 오른쪽 버튼으로 클릭하고 Add comment를 선택한 다음 @로 에이전트를 멘션하세요."
+    },
+    "mod:excalidraw-export-grid:intro": {
+      "h": "e331af6875bb",
+      "t": "모눈종이에 그린 평면도를 공유할 때 축척이 보이도록 하세요."
+    },
+    "mod:excalidraw-export-grid:points.0": {
+      "h": "df1cb40ff096",
+      "t": "축척 표시에 각 칸이 30cm라고 되어 있다면, 가로로 네 칸인 책상은 120cm입니다."
+    },
+    "mod:excalidraw-export-grid:points.1": {
+      "h": "9d9e7d3f09de",
+      "t": "PNG 또는 SVG를 저장하거나 PNG를 복사하기 전에 미리보기에서 격자를 확인하세요."
+    },
+    "mod:excalidraw-export-grid:howTo": {
+      "h": "8a4b8bfa3668",
+      "t": "Export image를 열고 Include grid를 켜세요."
+    },
+    "mod:excalidraw-highlight-words:intro": {
+      "h": "8869672c43bf",
+      "t": "문장을 여러 텍스트 상자로 나누지 않고도 마감일을 노란색으로 표시하세요."
+    },
+    "mod:excalidraw-highlight-words:points.0": {
+      "h": "4d51bdb9db17",
+      "t": "문장을 편집해도 표시가 해당 단어를 따라갑니다."
+    },
+    "mod:excalidraw-highlight-words:points.1": {
+      "h": "cffbc81322cc",
+      "t": "상자 크기를 조절해 줄바꿈 위치가 바뀌어도 같은 단어가 강조 표시됩니다."
+    },
+    "mod:excalidraw-highlight-words:howTo": {
+      "h": "652c6f1f0524",
+      "t": "텍스트 상자를 두 번 클릭하고 단어를 선택한 다음 Highlight에서 색상을 고르세요."
+    },
+    "mod:excalidraw-insert-equation:intro": {
+      "h": "d2a69a7c84f9",
+      "t": "조판된 수식을 보드에 넣고 나중에 수정할 수 있도록 LaTeX도 보관하세요."
+    },
+    "mod:excalidraw-insert-equation:points.0": {
+      "h": "b7c51b0d100a",
+      "t": "확대해도 분수가 선명하게 유지됩니다."
+    },
+    "mod:excalidraw-insert-equation:points.1": {
+      "h": "5234d0daec00",
+      "t": "수식을 다시 열면 전체 식을 다시 입력하지 않고 항 하나만 바꿀 수 있습니다."
+    },
+    "mod:excalidraw-insert-equation:howTo": {
+      "h": "4f86d240e065",
+      "t": "More tools → Equation을 선택하고 예시를 아래 샘플로 바꾼 다음 Enter를 누르세요. 수정하려면 결과를 마우스 오른쪽 버튼으로 클릭하고 Edit equation을 선택하세요."
+    },
+    "mod:excalidraw-paste-table:intro": {
+      "h": "796e4c8f93b0",
+      "t": "스프레드시트 범위를 보드에 편집 가능한 표로 가져오세요."
+    },
+    "mod:excalidraw-paste-table:points.0": {
+      "h": "ff258d1c9e3c",
+      "t": "표를 옮겨도 행과 열이 함께 움직입니다."
+    },
+    "mod:excalidraw-paste-table:points.1": {
+      "h": "292d352c9ae0",
+      "t": "범위를 다시 붙여넣지 않고 셀 하나의 수치를 수정하세요."
+    },
+    "mod:excalidraw-paste-table:howTo": {
+      "h": "6273b40a961e",
+      "t": "셀을 복사해 캔버스에 붙여넣고 Table을 선택하세요. 셀을 두 번 클릭하고 Enter를 눌러 수정하세요."
+    },
+    "mod:figcraft-compare-gaps:intro": {
+      "h": "31ab108c8102",
+      "t": "카드의 행이나 열 간격이 일정하지 않게 되는 지점을 정확히 확인하세요. 이웃한 각 레이어 사이의 간격이 캔버스에 픽셀 단위로 표시됩니다."
+    },
+    "mod:figcraft-compare-gaps:points.0": {
+      "h": "951cd4e62c69",
+      "t": "대부분의 간격이 같은 크기라면 다른 간격이 빨간색으로 표시되어, 행에서 넓은 간격 하나를 바로 알아볼 수 있습니다."
+    },
+    "mod:figcraft-compare-gaps:points.1": {
+      "h": "c3a2949978c3",
+      "t": "레이어를 둘러싼 프레임을 선택하면 하나씩 고른 레이어만이 아니라 프레임 안의 모든 간격을 측정합니다."
+    },
+    "mod:figcraft-compare-gaps:points.2": {
+      "h": "c536c0be9eb2",
+      "t": "일치하는 간격이 하나도 없으면 빨간색으로 표시되는 항목이 없고 모든 측정값은 중립색으로 유지됩니다."
+    },
+    "mod:figcraft-compare-gaps:howTo": {
+      "h": "8d7a08eeb82d",
+      "t": "형제 레이어나 이를 둘러싼 프레임을 선택하고 View → Compare gaps (Alt+Shift+R)를 선택하세요. 측정값을 숨기려면 Escape를 누르세요."
+    },
+    "mod:figcraft-export-presets:intro": {
+      "h": "92d81bbf88e3",
+      "t": "레이어 또는 프레임 하나를 1x, 2x, 3x 크기로 한 번에 내보내세요. 크기마다 직접 추가하고 이름을 붙일 필요가 없습니다."
+    },
+    "mod:figcraft-export-presets:points.0": {
+      "h": "926fc5bbfcc5",
+      "t": "@2x와 @3x 접미사를 직접 입력하지 않아도 됩니다."
+    },
+    "mod:figcraft-export-presets:points.1": {
+      "h": "96d2d4e8de4f",
+      "t": "SVG와 WebP를 같은 세트에 넣을 수 있으며 체크 표시로 활성화된 프리셋을 확인할 수 있습니다."
+    },
+    "mod:figcraft-export-presets:points.2": {
+      "h": "9317fd4447b2",
+      "t": "체크된 프리셋을 다시 선택하거나 실행 취소를 한 번 눌러 전체 세트를 제거하세요."
+    },
+    "mod:figcraft-export-presets:howTo": {
+      "h": "0e8dac596847",
+      "t": "레이어나 프레임을 선택하고 Export 옆의 +를 클릭한 다음 Presets를 열어 PNG 1x, 2x, 3x를 선택하세요. Export를 클릭해 저장하세요."
+    },
+    "mod:figcraft-merge-shades:intro": {
+      "h": "c9b85b9f5e7e",
+      "t": "거의 같은 색상을 그룹별로 하나의 색조로 합쳐 파일에 같은 회색의 여러 버전이 남지 않게 하세요."
+    },
+    "mod:figcraft-merge-shades:points.0": {
+      "h": "27c77b52a79e",
+      "t": "각 그룹에서는 가장 많이 사용된 색조가 기본으로 선택됩니다. 디자인 시스템에 지정된 색상이 있다면 다른 색상 견본을 선택할 수 있습니다."
+    },
+    "mod:figcraft-merge-shades:points.1": {
+      "h": "e41493902645",
+      "t": "그룹의 체크를 해제하면 해당 그룹의 색상은 그대로 유지됩니다."
+    },
+    "mod:figcraft-merge-shades:points.2": {
+      "h": "4849a60870a9",
+      "t": "불투명도와 혼합 모드는 유지되며 숨김 또는 잠금 레이어, 연결된 스타일, 색상 변수, 그라데이션은 건너뜁니다."
+    },
+    "mod:figcraft-merge-shades:howTo": {
+      "h": "f06cf7b9c9c6",
+      "t": "정리할 프레임을 선택하고 Edit → Merge shades를 선택하세요. 그룹을 확인한 다음 Merge shades를 클릭하세요. 취소하려면 Escape를 누르세요."
+    },
+    "mod:figcraft-simulate-colorblindness:intro": {
+      "h": "519ca1ba5802",
+      "t": "색각 차이가 있는 독자가 페이지를 어떻게 볼 수 있는지 미리 보고, 색상만으로 의미를 전달하는 요소가 있는지 확인하세요."
+    },
+    "mod:figcraft-simulate-colorblindness:points.0": {
+      "h": "04c0cbdf4441",
+      "t": "Protanopia, Deuteranopia, Tritanopia 또는 Achromatopsia로 미리 볼 수 있으며, Normal로 돌아가 원래 색상을 확인할 수 있습니다."
+    },
+    "mod:figcraft-simulate-colorblindness:points.1": {
+      "h": "3c4d9564e1f2",
+      "t": "차트 선 두 개가 서로 구분되지 않는다면 패턴을 다르게 하거나 각 선에 직접 라벨을 붙이세요."
+    },
+    "mod:figcraft-simulate-colorblindness:points.2": {
+      "h": "162b37f8d335",
+      "t": "시뮬레이션은 전 색각 강도를 근사하며, 모드를 전환해도 실행 취소 단계가 추가되지 않습니다."
+    },
+    "mod:figcraft-simulate-colorblindness:howTo": {
+      "h": "bb8bc27f425d",
+      "t": "View → Color vision을 열고 시뮬레이션을 선택하세요. 원래 팔레트로 돌아가려면 Normal을 선택하세요."
+    },
+    "mod:vscode-canvas:intro": {
+      "h": "2acea7ff86ec",
+      "t": "열린 탭을 확대할 수 있는 캔버스에 펼쳐 놓으세요. 각 카드는 실제 편집기입니다. 가져오기 선을 따라 파일을 찾아 그곳에서 편집하세요."
+    },
+    "mod:vscode-canvas:points.0": {
+      "h": "25d94c8a4a36",
+      "t": "캔버스와 탭 사이를 오가도 저장하지 않은 변경 사항과 실행 취소 기록은 각 파일에 그대로 남습니다."
+    },
+    "mod:vscode-canvas:points.1": {
+      "h": "316bc00d58c1",
+      "t": "Explorer 또는 Go to Definition에서 정의를 열어 호출한 코드 옆의 캔버스에 바로 표시할 수 있습니다."
+    },
+    "mod:vscode-canvas:points.2": {
+      "h": "df773c9944a9",
+      "t": "카드를 두 번 클릭해 확대하고, 라벨을 클릭해 해당 편집기를 선택한 채 탭으로 돌아가세요."
+    },
+    "mod:vscode-canvas:howTo": {
+      "h": "a3e9ec117ff7",
+      "t": "Mac에서는 Control-Command-M을 누르세요. 그 외 환경에서는 Ctrl+Alt+Space를 누르거나 View → Appearance → Toggle Canvas를 선택하세요. 같은 단축키를 누르면 탭 보기로 돌아갑니다."
+    },
+    "mod:vscode-live-component:intro": {
+      "h": "e309ecc4378f",
+      "t": "React 컴포넌트가 JSX 태그 바로 아래에 렌더링된 모습으로 표시됩니다. Command를 누른 채 숫자를 드래그하면 먼저 저장하지 않아도 결과가 실시간으로 바뀝니다."
+    },
+    "mod:vscode-live-component:points.0": {
+      "h": "504df6bbf158",
+      "t": "전체 드래그가 하나의 편집으로 처리되어 한 번만 실행 취소해도 되돌릴 수 있습니다."
+    },
+    "mod:vscode-live-component:points.1": {
+      "h": "dcd247c3d00a",
+      "t": "Escape를 누르면 드래그가 취소되고 원래 값이 유지됩니다."
+    },
+    "mod:vscode-live-component:points.2": {
+      "h": "fa7a7810dc43",
+      "t": "편집기에서 실행 취소하거나 다시 실행하면 미리보기에도 반영됩니다."
+    },
+    "mod:vscode-live-component:howTo": {
+      "h": "8b6269fd9266",
+      "t": "신뢰할 수 있는 Vite 프로젝트에서 컴포넌트 서버를 시작한 다음, JSX 태그 안에 커서를 놓고 편집기 제목 표시줄이나 Command Palette에서 Toggle Live Component를 선택하세요. 그런 다음 Command를 누른 채 숫자를 왼쪽이나 오른쪽으로 드래그하세요."
+    },
+    "mod:vscode-agent-workbench:intro": {
+      "h": "64461c4abec1",
+      "t": "코드 옆에 컴팩트한 다크 레이아웃으로 채팅을 두고, 별도의 Agents 창에서 에이전트 세션을 살펴보세요. 단축키 하나로 두 창을 전환할 수 있습니다."
+    },
+    "mod:vscode-agent-workbench:points.0": {
+      "h": "e11440df2c3c",
+      "t": "선택한 코드를 편집기를 나가지 않고 채팅에 첨부할 수 있습니다."
+    },
+    "mod:vscode-agent-workbench:points.1": {
+      "h": "d54d74951840",
+      "t": "Settings에서 이 디자인을 끄면 다시 빌드하지 않아도 기본 디자인과 설정으로 돌아갑니다."
+    },
+    "mod:vscode-agent-workbench:points.2": {
+      "h": "09f24afb713b",
+      "t": "Start Over를 선택하거나 이전 메시지를 편집해 파일을 되돌리기 전에, 변경될 파일과 에이전트가 변경하지 않은 내용도 포함된 파일을 확인할 수 있습니다."
+    },
+    "mod:vscode-agent-workbench:howTo": {
+      "h": "6452a75fa249",
+      "t": "Command-I를 눌러 채팅을 열고 Command-L을 눌러 선택한 코드를 첨부하세요. Command-E를 눌러 Agents 창으로 전환하고, 제목 표시줄에서 Agents Window를 사용해 돌아오세요."
+    },
+    "mod:vscode-code-move:intro": {
+      "h": "1208113f381e",
+      "t": "다른 파일로 옮긴 코드는 보통 큰 삭제와 큰 추가로 표시됩니다. 코드 블록이 새 위치로 이동하는 모습을 확인한 다음, 남은 변경 사항만 살펴보세요."
+    },
+    "mod:vscode-code-move:points.0": {
+      "h": "3f7e3ec5d6b7",
+      "t": "이동한 코드 구간은 두 파일에서 각각 한 행으로 접혀 표시됩니다. 코드가 이동한 위치와 줄 수가 표시되므로 양쪽 끝으로 바로 이동할 수 있습니다."
+    },
+    "mod:vscode-code-move:points.1": {
+      "h": "81a531112213",
+      "t": "함께 편집된 줄은 두 파일에서 계속 표시되어 내용을 확인할 수 있습니다."
+    },
+    "mod:vscode-code-move:points.2": {
+      "h": "91bca88be30a",
+      "t": "단축키를 다시 누르면 모든 줄이 다시 표시됩니다."
+    },
+    "mod:vscode-code-move:points.3": {
+      "h": "09d245efd922",
+      "t": "변경되지 않은 코드가 10줄 이상인 구간만 접힙니다. 200,000줄 또는 12 million characters를 넘는 비교는 확인하기에 너무 크며, 복사되거나 들여쓰기 또는 줄 끝이 바뀐 코드는 이동한 코드로 표시되지 않습니다."
+    },
+    "mod:vscode-code-move:howTo": {
+      "h": "0efdb7f2e647",
+      "t": "여러 파일의 변경 사항을 하나의 diff로 열고 Option-F7 (다른 곳에서는 Alt+F7)을 누르거나 편집기 제목 표시줄의 화살표 버튼을 사용하세요. 접힌 행에서 파일 이름을 클릭하면 반대쪽 끝으로 이동합니다."
+    },
+    "mod:vscode-pr-map:intro": {
+      "h": "f76983e24cd8",
+      "t": "폴더별로 묶인 타일에서 pull request로 변경된 모든 파일을 확인할 수 있습니다. 변경 사항이 클수록 타일도 커집니다. 타일을 클릭하면 해당 diff가 열립니다."
+    },
+    "mod:vscode-pr-map:points.0": {
+      "h": "40fc4699a2a0",
+      "t": "이름을 클릭하면 추가된 줄에서 그 이름을 사용하는 파일이 강조 표시됩니다."
+    },
+    "mod:vscode-pr-map:points.1": {
+      "h": "f2328956119d",
+      "t": "파일을 검토 완료로 표시하고, 매번 맵으로 돌아가지 않고 다음 미검토 파일로 이동할 수 있습니다."
+    },
+    "mod:vscode-pr-map:points.2": {
+      "h": "413715234088",
+      "t": "타일을 클릭하면 해당 파일의 diff가 열리므로, 그곳에서 저장한 수정 사항은 체크아웃한 실제 파일에 반영됩니다."
+    },
+    "mod:vscode-pr-map:points.3": {
+      "h": "561151369798",
+      "t": "LCOV coverage report를 사용하면 테스트 실행 여부에 따라 줄을 색으로 표시할 수 있습니다."
+    },
+    "mod:vscode-pr-map:howTo": {
+      "h": "1a5ddfdffd49",
+      "t": "Command Palette에서 Pull Request Map: Open Comparison을 선택하고, 공개 pull request 주소를 붙여 넣거나 main...HEAD 같은 리비전을 입력한 다음 Control-Command-M을 눌러 맵을 확인하세요. Option-Command-R을 누르면 파일을 검토 완료로 표시할 수 있습니다."
+    },
+    "mod:vscode-peel-stack:intro": {
+      "h": "1351b8a011ca",
+      "t": "여러 pull request를 하나로 합친 diff로 확인한 다음, 개별 레이어를 꺼내 변경 내용을 따로 볼 수 있습니다."
+    },
+    "mod:vscode-peel-stack:points.0": {
+      "h": "1f8a9ba459cf",
+      "t": "꺼낸 레이어에는 이후 pull request에서 대체된 줄도 계속 표시됩니다."
+    },
+    "mod:vscode-peel-stack:points.1": {
+      "h": "2659b1d3a9c7",
+      "t": "변경된 줄에 포인터를 올리면 어느 레이어에서 마지막으로 변경했는지 확인할 수 있습니다."
+    },
+    "mod:vscode-peel-stack:points.2": {
+      "h": "2b37baac18a2",
+      "t": "메모와 편집 내용은 같은 커밋과 순서에 연결된 검토용 복사본으로 편집기 안에 유지됩니다."
+    },
+    "mod:vscode-peel-stack:howTo": {
+      "h": "37dbdfe1610c",
+      "t": "Command Palette에서 Git: Peel the Stack을 선택하고 스택의 공개 pull request, main..HEAD 같은 리비전 또는 순서가 지정된 브랜치 목록을 입력하세요. Enter를 눌러 통합 diff를 연 다음, 숫자를 오른쪽으로 당기고 위아래로 드래그해 레이어를 살펴보세요."
+    },
+    "mod:figcraft-explode-layers:intro": {
+      "h": "c20e1c546724",
+      "t": "프레임의 레이어를 공간상으로 분리해 다른 레이어 뒤에 숨은 레이어를 선택할 수 있습니다. 문서는 변경되지 않습니다."
+    },
+    "mod:figcraft-explode-layers:points.0": {
+      "h": "0b749a68623a",
+      "t": "선택한 레이어와 그 하위 레이어는 잠시 맨 위에 표시되며, 레이어 순서는 그대로 유지됩니다."
+    },
+    "mod:figcraft-explode-layers:points.1": {
+      "h": "ffccb362f5f9",
+      "t": "레이어를 살펴봐도 실행 취소 기록에 추가되지 않습니다. Escape를 누르거나 Close를 선택하면 선택한 상태로 나갑니다."
+    },
+    "mod:figcraft-explode-layers:points.2": {
+      "h": "f3c6c0282fb4",
+      "t": "선택 항목이 없으면 캔버스 중앙의 프레임이나 가장 가까운 프레임을 사용합니다."
+    },
+    "mod:figcraft-explode-layers:howTo": {
+      "h": "c0f30109382f",
+      "t": "프레임 안의 항목을 선택하고 Shift+3 (또는 Shift+3이 다른 기능에 할당된 키보드 레이아웃에서는 Shift+U)을 누르거나 View → Explode layers를 선택하세요."
+    },
+    "mod:figcraft-stress-test-text:intro": {
+      "h": "6762f102a93d",
+      "t": "번역으로 버튼이나 레이블이 약 1/3 더 길어져도 맞는지 미리 확인해 공간을 너무 좁게 디자인하지 않도록 하세요."
+    },
+    "mod:figcraft-stress-test-text:points.0": {
+      "h": "aa6f385ce5e6",
+      "t": "프레임 옆에 임시 복사본이 생기며, 악센트가 있는 글자와 반복된 글자가 표시되어 레이블이 약 35% 더 길어집니다."
+    },
+    "mod:figcraft-stress-test-text:points.1": {
+      "h": "01acb50196b4",
+      "t": "잘린 글자, 두 번째 줄, 간격 변화가 나란히 표시되어 쉽게 확인할 수 있습니다."
+    },
+    "mod:figcraft-stress-test-text:points.2": {
+      "h": "3717d1a3ad64",
+      "t": "복사본은 저장된 파일, 내보내기 결과 또는 실행 취소 기록에 반영되지 않으며, 편집하면 복사본도 사라집니다."
+    },
+    "mod:figcraft-stress-test-text:howTo": {
+      "h": "be6e6aaca2fb",
+      "t": "텍스트가 있는 프레임을 선택하고 Text → Stress test text (Alt+Shift+T)를 선택하세요. Escape를 누르면 복사본이 제거됩니다."
+    },
+    "mod:figcraft-swatch-pinning:intro": {
+      "h": "903632f3f228",
+      "t": "모든 파일의 색상 선택기 맨 앞에 브랜드 색상을 고정해 두어 매번 찾아다닐 필요가 없습니다."
+    },
+    "mod:figcraft-swatch-pinning:points.0": {
+      "h": "35ab079d4dee",
+      "t": "고정한 색상 견본은 테두리와 함께 그리드 앞쪽에 표시되며, 현재 색상, 페이지 색상, 최근 색상보다 먼저 나옵니다."
+    },
+    "mod:figcraft-swatch-pinning:points.1": {
+      "h": "83078d21550f",
+      "t": "고정한 색상은 다시 불러온 후에도 유지되며 파일 간에 함께 사용할 수 있습니다."
+    },
+    "mod:figcraft-swatch-pinning:points.2": {
+      "h": "3e6275a0c463",
+      "t": "색상은 최대 24개까지 고정할 수 있습니다. 중복 색상은 하나로 처리되며, Shift+클릭하면 고정 색상을 맨 앞으로 옮길 수 있습니다. 25번째 색상을 고정하면 마지막 색상이 제거됩니다."
+    },
+    "mod:figcraft-swatch-pinning:howTo": {
+      "h": "6f5706b889a2",
+      "t": "Fill 색상 선택기에서 색상 견본을 오른쪽 클릭하고 Pin swatch를 선택하세요. 고정된 색상 견본을 오른쪽 클릭하면 고정이 해제됩니다."
+    },
+    "mod:ghostty-fix-this-error:intro": {
+      "h": "078641e14f85",
+      "t": "터미널 오류를 선택하고 Shift-Command-I를 누르면 Ghostty 위에 표시되는 오버레이에서 수정 명령어 제안을 받을 수 있습니다. Insert를 선택할 때만 명령어가 붙여넣어지며 자동으로 실행되지 않습니다."
+    },
+    "mod:ghostty-fix-this-error:points.0": {
+      "h": "206727e4168f",
+      "t": "요청에는 현재 선택한 텍스트만 포함되며, 최대 4000 characters로 제한됩니다. 스크롤백은 읽지 않습니다."
+    },
+    "mod:ghostty-fix-this-error:points.1": {
+      "h": "6c0ee7ad02d6",
+      "t": "제안은 한 줄짜리 명령어와 수정 내용을 설명하는 한 줄로 제공되므로 삽입하기 전에 확인할 수 있습니다."
+    },
+    "mod:ghostty-fix-this-error:points.2": {
+      "h": "d4d89ca305b8",
+      "t": "zsh, fish, bash, tmux, SSH 세션, REPL에서 셸 훅 없이 작동합니다. 단축키를 사용하려면 macOS Accessibility 권한이 필요합니다."
+    },
+    "mod:ghostty-fix-this-error:howTo": {
+      "h": "873764f33884",
+      "t": "Ghostty에서 오류를 선택하고 Shift-Command-I를 누르세요. 원하면 오버레이에 맥락을 추가한 다음 Insert를 선택해 프롬프트에 명령어를 붙여넣으세요."
+    },
+    "mod:ghostty-natural-language-terminal:intro": {
+      "h": "e052d00cb8d4",
+      "t": "Ghostty에서 Command-I를 누르고 원하는 명령어를 일상적인 말로 설명한 다음, 한 줄짜리 제안이 프롬프트에 들어가기 전에 확인하세요. Insert를 선택하기 전에는 아무것도 삽입되지 않습니다."
+    },
+    "mod:ghostty-natural-language-terminal:points.0": {
+      "h": "e4880da3d60c",
+      "t": "요청과 함께 입력한 내용만 전송됩니다. 스크롤백, 선택 항목, 클립보드, 명령어 기록, 작업 디렉터리는 기기에 그대로 남습니다."
+    },
+    "mod:ghostty-natural-language-terminal:points.1": {
+      "h": "6a974fb6be68",
+      "t": "Insert를 선택하면 명령어가 붙여넣어지지만 실행되지 않고 Return도 전송되지 않습니다. version 1.4.0 기반 macOS용 Ghostty에서 작동합니다."
+    },
+    "mod:ghostty-natural-language-terminal:howTo": {
+      "h": "d5b78da6fbe0",
+      "t": "Ghostty 창에서 Command-I를 누르고 명령어를 설명한 다음 제안을 확인하세요. Insert를 선택해 프롬프트에 붙여넣거나 Escape를 눌러 닫으세요."
+    },
+    "mod:ghostty-tag-agent:intro": {
+      "h": "7fd9ee90d023",
+      "t": "Apple silicon Mac에서 Ghostty의 빈 Tag 프롬프트에 로그인한 에이전트를 태그하면 터미널 오류를 설명하고 제안 명령어 하나를 프롬프트에 입력해 줍니다. Return을 눌러 실행하기 전에는 아무것도 실행되지 않습니다."
+    },
+    "mod:ghostty-tag-agent:points.0": {
+      "h": "502e9a394b8e",
+      "t": "Command-R을 눌러 다른 명령어를 요청하거나, 아무것도 실행하기 전에 제안을 직접 수정할 수 있습니다."
+    },
+    "mod:ghostty-tag-agent:points.1": {
+      "h": "1866eef07506",
+      "t": "요청에는 화면의 마지막 200줄과 같은 셸에서의 최근 대화 4회까지만 사용됩니다. 에이전트에는 최대 8 KiB 크기의 프로젝트 텍스트 파일 하나만 전달되며, 최대 1,000 bytes의 명령어 하나를 반환해야 하고 파일을 직접 열 수 없습니다."
+    },
+    "mod:ghostty-tag-agent:points.2": {
+      "h": "612aefa3b117",
+      "t": "제안된 명령어는 먼저 확인하세요. 터미널 텍스트가 잘못된 정보를 줄 수 있고, 명령어 하나로도 파일이 손상될 수 있습니다."
+    },
+    "mod:ghostty-tag-agent:howTo": {
+      "h": "1a66c5dd4593",
+      "t": "빈 프롬프트에서 @claude 또는 @codex와 질문을 입력하고 Return을 누르세요. 제안된 명령어를 확인한 다음에만 Return을 다시 누르세요. 변경을 요청하려면 Command-R을 누르세요."
+    },
+    "mod:ghostty-toggle-tabs:intro": {
+      "h": "911bf6c98213",
+      "t": "Agent-Native가 열린 상태에서 Command-B를 누르면 같은 창에서 Ghostty의 이전 탭으로 이동하고, 다시 누르면 돌아옵니다."
+    },
+    "mod:ghostty-toggle-tabs:points.0": {
+      "h": "373ca2ca4ebf",
+      "t": "어느 탭에서든 명령어나 로그 스트림이 실행 중일 때 작동합니다."
+    },
+    "mod:ghostty-toggle-tabs:points.1": {
+      "h": "376fdc84aa92",
+      "t": "Command-9는 계속 맨 오른쪽 탭을 선택하고, Control-Tab은 계속 한 탭씩 이동합니다."
+    },
+    "mod:ghostty-toggle-tabs:points.2": {
+      "h": "b1a25e1bb65f",
+      "t": "macOS에서 Ghostty 1.4.0 이상을 사용할 때 macOS Accessibility 권한이 필요합니다."
+    },
+    "mod:ghostty-toggle-tabs:points.3": {
+      "h": "92ab9f0c5456",
+      "t": "Ghostty 프로세스만 감지하며 스크롤백, 클립보드, 탭 제목은 읽지 않습니다."
+    },
+    "mod:ghostty-toggle-tabs:howTo": {
+      "h": "54d960ed8b89",
+      "t": "하나의 Ghostty 창에서 탭 두 개를 열고 Command-B를 눌러 이전 탭으로 전환한 다음, Command-B를 다시 눌러 돌아오세요."
+    },
+    "mod:helio-arpeggio-patterns:intro": {
+      "h": "a343b964a686",
+      "t": "선택한 코드를 음을 하나씩 입력하는 대신 패턴으로 연주하세요."
+    },
+    "mod:helio-arpeggio-patterns:points.0": {
+      "h": "3cb40611f8b7",
+      "t": "코드의 가장 낮은 세 음으로 만든 Up, Down, Up and down, Alberti 또는 Sparkle을 선택할 수 있습니다."
+    },
+    "mod:helio-arpeggio-patterns:howTo": {
+      "h": "be8e986b2ef9",
+      "t": "코드를 선택한 다음 다섯 가지 아르페지오 패턴 중 하나를 적용하세요."
+    },
+    "mod:helio-custom-scale:intro": {
+      "h": "e9246ed48ad5",
+      "t": "편집 가능한 블루스 스케일에서 시작해 Helio의 스케일 선택기에 나만의 스케일을 추가하세요."
+    },
+    "mod:helio-custom-scale:points.0": {
+      "h": "81f3bf2609db",
+      "t": "아직 맞춤 스케일을 추가하지 않았다면 이 기능을 사용하세요. 시작 스케일인 블루스 스케일의 음을 원하는 대로 편집할 수 있습니다."
+    },
+    "mod:helio-custom-scale:howTo": {
+      "h": "4721d0667833",
+      "t": "Custom scale을 켜서 편집 가능한 블루스 스케일을 스케일 선택기에 추가한 다음 조정하세요."
+    },
+    "mod:lapce-review-changes:intro": {
+      "h": "846f3b3a9e6b",
+      "t": "메뉴 막대에서 Git 프로젝트의 변경 사항을 차례로 확인하고, 실제로 확인한 항목을 표시하세요."
+    },
+    "mod:lapce-review-changes:points.0": {
+      "h": "704256c6d7af",
+      "t": "Next Unreviewed를 선택하면 완료한 변경 사항은 건너뛰고 남은 항목으로 바로 이동합니다."
+    },
+    "mod:lapce-review-changes:points.1": {
+      "h": "3c7c12cd5239",
+      "t": "표시는 Store 프로필과 프로젝트별로 저장되며, 헝크를 편집하면 표시가 지워집니다. macOS Git 명령줄 도구가 필요합니다."
+    },
+    "mod:lapce-review-changes:howTo": {
+      "h": "27e7d5ead4bf",
+      "t": "Store 버전 Lapce가 활성화된 상태에서 메뉴 막대의 Review changes를 열고 Git 프로젝트를 선택한 다음 각 변경 사항을 검토 완료로 표시하세요."
+    },
+    "mod:openclaw-prompt-preflight:intro": {
+      "h": "3f5228a044c8",
+      "t": "프롬프트가 위험한 패턴과 일치하면 바로 전송되지 않고 경고가 표시됩니다. 프롬프트를 수정하거나 그대로 전송할 수 있습니다."
+    },
+    "mod:openclaw-prompt-preflight:points.0": {
+      "h": "8155f7e9e1f4",
+      "t": "경고는 파괴적인 git 및 파일 명령, 강제 푸시, sudo, 세션 외부로 공유하거나 게시하는 행위, 인증 정보 노출을 다룹니다."
+    },
+    "mod:openclaw-prompt-preflight:points.1": {
+      "h": "195469cbaf37",
+      "t": "어떤 동작을 설명만 하거나 하지 말라고 지시하는 문장은 경고를 표시하지 않습니다."
+    },
+    "mod:openclaw-prompt-preflight:points.2": {
+      "h": "6f640794f39c",
+      "t": "목록에 있는 패턴과 일치할 때만 경고가 표시됩니다. 다른 표현은 경고 없이 전송됩니다."
+    },
+    "mod:openclaw-prompt-preflight:howTo": {
+      "h": "6b795a0464bf",
+      "t": "평소처럼 전송하세요. Check before sending이 표시되면 Edit prompt를 선택해 수정하거나 Send anyway를 선택해 그대로 진행하세요."
+    },
+    "mod:openclaw-session-brief-export:intro": {
+      "h": "3f4c163b3d2f",
+      "t": "Copy a handoff를 사용하면 첫 요청과 최근 두 턴을 모아 다른 곳에 붙여넣을 수 있는 편집 가능한 텍스트로 만듭니다. 복사하기 전에 비밀 정보는 [REDACTED]로 바뀝니다."
+    },
+    "mod:openclaw-session-brief-export:points.0": {
+      "h": "d5e22c7069d8",
+      "t": "각 턴은 600자로 제한됩니다."
+    },
+    "mod:openclaw-session-brief-export:points.1": {
+      "h": "9f85afdb1c5d",
+      "t": "복사하기 전에 Copy a handoff 대화상자에서 발췌 내용을 편집하세요. 클립보드 접근이 거부되면 텍스트가 선택된 상태로 남아 직접 복사할 수 있습니다."
+    },
+    "mod:openclaw-session-brief-export:howTo": {
+      "h": "d11170f93520",
+      "t": "세션 메뉴를 열고 Copy a handoff를 선택하거나 Alt+Shift+E를 누른 다음, 발췌 내용을 편집하고 Copy를 선택하세요."
+    },
+    "mod:opencode-diff-bookmarks:intro": {
+      "h": "92b75c212ded",
+      "t": "자주 다시 찾는 파일과 diff 헝크를 고정하고, 워크스페이스별 검토 진행 상황을 한눈에 확인하세요."
+    },
+    "mod:opencode-diff-bookmarks:points.0": {
+      "h": "807911bc3de6",
+      "t": "북마크를 켜거나 끄려면 B를 누르고, 3/7 reviewed 같은 검토 진행 개수를 켜거나 끄려면 M을 누르세요."
+    },
+    "mod:opencode-diff-bookmarks:points.1": {
+      "h": "428e9818d58f",
+      "t": "북마크가 있을 때만 바로가기 레일이 표시됩니다. 목록이 비면 사라집니다."
+    },
+    "mod:opencode-diff-bookmarks:points.2": {
+      "h": "aecce55578dc",
+      "t": "북마크와 검토 표시는 워크스페이스별로 로컬에 저장되며, 파일의 diff가 바뀌면 자동으로 지워집니다."
+    },
+    "mod:opencode-diff-bookmarks:howTo": {
+      "h": "abb0234481f3",
+      "t": "검토 도구 모음에서 Bookmark (B)를 눌러 파일이나 헝크를 고정한 다음, 레일에서 다시 찾아가세요."
+    },
+    "mod:opendaw-select-alternates:intro": {
+      "h": "205b0baa2f82",
+      "t": "하이햇을 하나씩 골라내지 않고도 한 박자씩 건너뛰며 소리를 낮추세요."
+    },
+    "mod:opendaw-select-alternates:points.0": {
+      "h": "22531e3b2ecc",
+      "t": "해당 음의 히트 수를 세려면 음 하나로 시작하고, 패턴을 제한하려면 구간을 선택하세요."
+    },
+    "mod:opendaw-select-alternates:points.1": {
+      "h": "2e08bc283e6c",
+      "t": "Velocity 레인에서 선택된 점 하나를 아래로 드래그하면 선택한 히트의 세기를 함께 낮출 수 있습니다."
+    },
+    "mod:opendaw-select-alternates:howTo": {
+      "h": "459ca90973ee",
+      "t": "Piano Roll에서 하이햇을 오른쪽 클릭하고 Select alternates → Every 2nd를 선택하세요."
+    },
+    "mod:opendaw-strip-silence:intro": {
+      "h": "3e01b6cc1867",
+      "t": "녹음에서 조용한 공백을 잘라내면서 각 구절의 박자를 다른 트랙에 맞추세요."
+    },
+    "mod:opendaw-strip-silence:points.0": {
+      "h": "10bae9c4d5a6",
+      "t": "음영 처리된 부분이 제거될 구간입니다. 조용한 음절까지 잘릴 것 같으면 Threshold를 낮추세요."
+    },
+    "mod:opendaw-strip-silence:points.1": {
+      "h": "99ef557b9b05",
+      "t": "짧은 쉼을 유지하려면 Min gap을 높이고, 잘린 부분을 부드럽게 하려면 Fade를 사용하세요."
+    },
+    "mod:opendaw-strip-silence:howTo": {
+      "h": "add63635bf8e",
+      "t": "오디오 영역을 오른쪽 클릭하고 Strip silence를 선택하세요. Apply를 선택하기 전에 파형을 확인하세요."
+    },
+    "mod:openpencil-agent-mentions:intro": {
+      "h": "a0cdd1beaf5f",
+      "t": "레이어에 고정된 댓글에서 Claude 또는 ChatGPT를 태그하면 같은 스레드에서 수정 제안을 받을 수 있습니다. Apply를 선택하기 전까지는 아무것도 바뀌지 않으며, Undo로 되돌릴 수 있습니다."
+    },
+    "mod:openpencil-agent-mentions:points.0": {
+      "h": "d7a4f3f4b681",
+      "t": "제안은 고정된 레이어를 한 가지 방식으로 변경합니다. 텍스트를 바꾸거나, 위치를 옮기거나, 자동 레이아웃 간격을 조정합니다. 잠겨 있거나 편집할 수 없는 레이어에는 제안이 제공되지 않습니다."
+    },
+    "mod:openpencil-agent-mentions:points.1": {
+      "h": "76c8c9e3eb99",
+      "t": "게시할 때만 정보가 전송됩니다. 댓글, 스레드의 최근 답글, 고정된 레이어의 세부 정보가 지정한 어시스턴트로 전달됩니다."
+    },
+    "mod:openpencil-agent-mentions:points.2": {
+      "h": "e91a47f02431",
+      "t": "@Agent는 이름을 지정한 에이전트 또는 연결된 어시스턴트 중 처음 사용할 수 있는 어시스턴트를 사용하고, @ChatGPT는 연결된 Codex 제공업체를 사용합니다."
+    },
+    "mod:openpencil-agent-mentions:howTo": {
+      "h": "2055c40bfe98",
+      "t": "레이어에 댓글을 고정하고 @를 입력한 다음 Claude, ChatGPT 또는 Agent를 선택하세요. 변경 내용을 설명하고 게시하세요. 답글 아래의 Apply를 선택하면 변경 사항이 적용됩니다."
+    },
+    "mod:openpencil-merge-shades:intro": {
+      "h": "5edfd48c7b49",
+      "t": "선택 영역에서 서로 비슷한 색조를 하나의 일관된 색상으로 통일하세요. 각 그룹에서 가장 많이 사용된 색조를 적용하므로 아이콘과 도형의 색상 차이가 줄어듭니다."
+    },
+    "mod:openpencil-merge-shades:points.0": {
+      "h": "e2281d16da21",
+      "t": "도형 집합을 선택하면 서로 비슷한 단색 채우기와 선 색상이 그룹별로 가장 많이 사용된 하나의 색조로 통일됩니다."
+    },
+    "mod:openpencil-merge-shades:points.1": {
+      "h": "3abf56276c1a",
+      "t": "선택한 프레임 안의 색상도 포함할 수 있어 아이콘 세트 전체를 한 번에 통일할 수 있습니다."
+    },
+    "mod:openpencil-merge-shades:points.2": {
+      "h": "7074de11a062",
+      "t": "미묘한 색상 차이를 의도한 것이었다면 Undo 한 번으로 원래 색조를 모두 복원할 수 있습니다."
+    },
+    "mod:openpencil-merge-shades:points.3": {
+      "h": "b39745c9a0ae",
+      "t": "잠긴 레이어, 그라디언트, 공유 스타일, 변수 색상은 변경되지 않으며 불투명도가 같은 색조만 그룹으로 묶입니다."
+    },
+    "mod:openpencil-merge-shades:howTo": {
+      "h": "fc4a4e92f233",
+      "t": "레이어나 프레임을 선택하고 Edit → Merge shades를 선택하세요."
+    },
+    "mod:openpencil-remap-fonts:intro": {
+      "h": "87ee74f7b6f2",
+      "t": "선택 영역이나 페이지 전체의 서체를 한 번에 바꾸고, 새 글꼴 모음에 없는 굵기에 사용할 대체 글꼴을 지정하세요."
+    },
+    "mod:openpencil-remap-fonts:points.0": {
+      "h": "709e5f8c5064",
+      "t": "선택 영역이나 페이지 전체의 서체를 한 번에 바꾸며, 일치하는 굵기는 그대로 유지됩니다."
+    },
+    "mod:openpencil-remap-fonts:points.1": {
+      "h": "38534b014319",
+      "t": "새 글꼴 모음에 없는 굵기는 사용 가능한 가장 가까운 글꼴로 제안됩니다. 적용 전에 각 행을 바꿀 수 있으므로 Semibold가 없으면 Medium으로 지정하고 제목에는 Bold를 유지할 수 있습니다."
+    },
+    "mod:openpencil-remap-fonts:points.2": {
+      "h": "baa864611cfc",
+      "t": "적용 전에 영향을 받는 레이어 수를 확인할 수 있습니다. 대체 글꼴을 불러오지 못하면 다른 글꼴을 선택하거나 먼저 다시 시도할 수 있습니다."
+    },
+    "mod:openpencil-remap-fonts:points.3": {
+      "h": "e55cb3b0b34c",
+      "t": "OpenPencil에서 사용할 수 있는 글꼴만 적용할 수 있으며, Undo 한 번으로 원래 글꼴을 복원할 수 있습니다."
+    },
+    "mod:openpencil-remap-fonts:howTo": {
+      "h": "7574be52f272",
+      "t": "Text → Remap fonts를 선택하고 범위를 Selection 또는 Page로 설정한 다음, 새 글꼴 모음을 선택하고 굵기 매핑을 확인한 뒤 Apply를 클릭하세요."
+    },
+    "mod:openpencil-simulate-colorblindness:intro": {
+      "h": "e4f6f3c696d9",
+      "t": "색각 유형에 따라 디자인이 어떻게 보이는지 미리 확인해 색상만으로 구분되는 요소를 공개 전에 알아보세요."
+    },
+    "mod:openpencil-simulate-colorblindness:points.0": {
+      "h": "e6da9a2f523e",
+      "t": "Protanopia, Deuteranopia, Tritanopia 또는 Achromatopsia 상태에서 디자인을 미리 볼 수 있습니다. 비슷한 올리브색과 갈색으로 합쳐지는 빨간색과 초록색 선을 공개 전에 확인하세요."
+    },
+    "mod:openpencil-simulate-colorblindness:points.1": {
+      "h": "dab53c84cb43",
+      "t": "색각 유형을 바꿔 볼 수 있으며, 색상을 원래대로 되돌리려면 Normal을 선택하세요."
+    },
+    "mod:openpencil-simulate-colorblindness:points.2": {
+      "h": "766ac335aea6",
+      "t": "미리보기는 캔버스 표시 방식만 바꾸므로 채우기, 선, 색상 견본, 내보낸 파일은 그대로 유지됩니다."
+    },
+    "mod:openpencil-simulate-colorblindness:howTo": {
+      "h": "d0b59f381164",
+      "t": "View → Color vision을 선택하고 색각 유형을 고르세요. 원래 보기로 돌아가려면 Normal을 선택하세요."
+    },
+    "mod:openpencil-spacing-guides:intro": {
+      "h": "bde6ad9efcf5",
+      "t": "이웃한 도형 사이의 정확한 픽셀 간격을 확인하고, 다른 간격은 위치를 옮기기 전에 표시됩니다."
+    },
+    "mod:openpencil-spacing-guides:points.0": {
+      "h": "abe1f8a22bb3",
+      "t": "이웃한 도형을 선택하면 이동하기 전에 각 쌍 사이의 정확한 픽셀 간격을 확인할 수 있습니다."
+    },
+    "mod:openpencil-spacing-guides:points.1": {
+      "h": "54f51bdb5fd5",
+      "t": "간격이 같은 곳에는 회색 레이블이 표시됩니다. 대부분의 간격이 같으면 다른 간격이 빨간색으로 표시되어 위치가 어긋난 도형을 확인할 수 있습니다."
+    },
+    "mod:openpencil-spacing-guides:points.2": {
+      "h": "0ffbdf785fbf",
+      "t": "측정값을 숨기려면 Escape를 누르거나 선택을 해제하세요. 직접 이동하기 전까지는 아무것도 움직이지 않습니다."
+    },
+    "mod:openpencil-spacing-guides:points.3": {
+      "h": "ee3c94846450",
+      "t": "행이나 열에 자유롭게 배치된 형제 레이어 또는 프레임 안의 레이어에서 사용할 수 있습니다."
+    },
+    "mod:openpencil-spacing-guides:howTo": {
+      "h": "8050251ed3cf",
+      "t": "도형을 함께 선택하고 View → Compare gaps를 선택하거나 Alt+Shift+R을 누르세요. 측정값을 숨기려면 Escape를 누르세요."
+    },
+    "mod:openpencil-stress-test-text:intro": {
+      "h": "d61df64418d3",
+      "t": "악센트가 포함된 텍스트를 약 35% 늘린 임시 사본에 넣어, 번역된 레이블이 길어져도 레이아웃이 유지되는지 확인하세요."
+    },
+    "mod:openpencil-stress-test-text:points.0": {
+      "h": "89bec0a93aa9",
+      "t": "프레임의 임시 사본에 악센트가 포함된 긴 텍스트(약 35% 더 긴 텍스트)를 넣으면 실제 번역이 도착하기 전에 버튼 잘림, 줄바꿈 추가, 간격 변화를 확인할 수 있습니다."
+    },
+    "mod:openpencil-stress-test-text:points.1": {
+      "h": "5b5385af3f91",
+      "t": "사본만 변경되므로 비교 결과는 저장된 파일, 내보내기 파일, 실행 취소 기록에 포함되지 않습니다."
+    },
+    "mod:openpencil-stress-test-text:points.2": {
+      "h": "b16acecdf7a2",
+      "t": "Escape를 누르거나 같은 명령을 사용해 닫으세요. 문서를 편집하거나 페이지를 전환해도 닫힙니다."
+    },
+    "mod:openpencil-stress-test-text:howTo": {
+      "h": "da03365d66d4",
+      "t": "프레임 하나를 선택하고 Text → Stress test text를 선택하거나 Alt+Shift+T를 누르세요."
+    },
+    "mod:openslide-agent-mentions:intro": {
+      "h": "555d86a629a8",
+      "t": "슬라이드 댓글에서 @Claude 또는 @ChatGPT를 태그하면 선택한 텍스트나 영역에 대한 제안을 받을 수 있고, 답변은 같은 댓글 스레드에 표시됩니다. 명시적으로 멘션해 게시한 댓글이나 답글만 연결된 어시스턴트에 전송되며, 태그하지 않은 댓글은 로컬에 저장됩니다."
+    },
+    "mod:openslide-agent-mentions:points.0": {
+      "h": "0eda83efc8d8",
+      "t": "슬라이드를 벗어나지 않고 슬라이드 댓글에서 선택한 텍스트나 드래그한 영역에 대해 질문할 수 있습니다."
+    },
+    "mod:openslide-agent-mentions:points.1": {
+      "h": "70d771363b96",
+      "t": "어시스턴트의 답변은 같은 스레드에서 선택한 항목 옆에 표시되므로 맥락을 보며 활용할 수 있습니다."
+    },
+    "mod:openslide-agent-mentions:points.2": {
+      "h": "e9275c1867e4",
+      "t": "연결된 어시스턴트를 명시적으로 @멘션해 게시하지 않으면 아무것도 전송되지 않으므로 일반 댓글은 로컬에 저장됩니다."
+    },
+    "mod:openslide-agent-mentions:howTo": {
+      "h": "c611ed20c17a",
+      "t": "C를 누르고 슬라이드 요소를 클릭하거나 영역을 드래그하세요. 댓글이나 답글에 @를 입력하고 연결된 어시스턴트를 선택한 다음 게시해 질문을 보내세요."
+    },
+    "mod:openslide-loop-slides:intro": {
+      "h": "84f5c511b8b4",
+      "t": "부스나 대기 화면에서 프레젠테이션을 반복 재생하고, 반복을 시작할 슬라이드를 선택하세요. 1번 슬라이드부터 재생을 시작하면 반복 시작 전의 슬라이드는 한 번 재생됩니다. 반복 설정은 이 기기의 각 프레젠테이션에 저장됩니다."
+    },
+    "mod:openslide-loop-slides:points.0": {
+      "h": "87dc2db16f0f",
+      "t": "Loop from에서 반복을 시작할 첫 슬라이드를 선택하세요. 1번 슬라이드부터 시작하면 그 앞의 슬라이드는 한 번 재생됩니다."
+    },
+    "mod:openslide-loop-slides:points.1": {
+      "h": "9f83640ec380",
+      "t": "Advance every에서 3, 5, 10, 15, 30 또는 60초를 선택하세요. 기본값은 5초입니다."
+    },
+    "mod:openslide-loop-slides:points.2": {
+      "h": "96f76f935170",
+      "t": "같은 메뉴에서 Loop slides를 끄면 수동 재생으로 돌아갑니다. 프레젠테이션을 종료하려면 Escape를 누르세요."
+    },
+    "mod:openslide-loop-slides:howTo": {
+      "h": "130e6b8f828a",
+      "t": "Present 옆의 화살표를 열고 Loop slides를 켠 다음 Loop from과 Advance every를 설정하세요."
+    },
+    "mod:openslide-print-handouts:intro": {
+      "h": "80b5d8d75a3b",
+      "t": "A4 용지 한 장에 슬라이드 3개와 줄이 그어진 메모 공간을 함께 배치한 유인물을 만드세요. 각 슬라이드 옆에는 메모용 줄 8개가 있습니다. 작은 차트 레이블을 확인하려면 먼저 PDF로 저장한 다음, 현장에서 사용할 사본을 인쇄하세요."
+    },
+    "mod:openslide-print-handouts:points.0": {
+      "h": "767e61a384a4",
+      "t": "마지막에 짧은 페이지가 추가되며, 같은 필기 공간이 유지됩니다."
+    },
+    "mod:openslide-print-handouts:points.1": {
+      "h": "52f52fcce528",
+      "t": "각 페이지에 프레젠테이션 제목과 1 / 4 같은 페이지 번호가 표시됩니다."
+    },
+    "mod:openslide-print-handouts:points.2": {
+      "h": "edd78fbf2d68",
+      "t": "일반 PDF 내보내기는 그대로 유지됩니다."
+    },
+    "mod:openslide-print-handouts:howTo": {
+      "h": "c4cce063638b",
+      "t": "일반 PDF 내보내기 옆에서 Print handouts를 선택하거나 명령 메뉴에서 찾으세요."
+    },
+    "mod:openslide-speaker-notes:intro": {
+      "h": "32efc36fff6e",
+      "t": "발표자 보기에서 슬라이드마다 시간 목표를 설정하면 리허설 중 시간이 초과되는 슬라이드를 한눈에 확인할 수 있습니다. 목표 시간은 이 기기에 저장되며 청중에게 타이머가 표시되지 않습니다."
+    },
+    "mod:openslide-speaker-notes:points.0": {
+      "h": "67526a7d18f1",
+      "t": "해당 슬라이드의 목표 시간을 넘기면 경과 시간이 주황색으로 바뀝니다."
+    },
+    "mod:openslide-speaker-notes:points.1": {
+      "h": "0b21f998b4c2",
+      "t": "슬라이드로 돌아오면 시간이 초기화되지 않고 누적됩니다."
+    },
+    "mod:openslide-speaker-notes:points.2": {
+      "h": "1cad1f0e7a68",
+      "t": "Reset을 선택하면 목표 시간이 삭제되고 프레젠테이션에 지정된 시간이 복원됩니다."
+    },
+    "mod:openslide-speaker-notes:howTo": {
+      "h": "5b112ab669c6",
+      "t": "발표자 보기에서 Slide time을 선택하고 목표 시간을 초 단위로 입력한 다음 Save를 선택하세요."
+    },
+    "mod:pdfcraft-agent-mentions:intro": {
+      "h": "a5dc000d51a3",
+      "t": "관련 조항 옆에 질문을 남기고 댓글 스레드에서 답변을 확인하세요."
+    },
+    "mod:pdfcraft-agent-mentions:points.0": {
+      "h": "7a3c72856977",
+      "t": "갱신 조항을 강조 표시하고 통지 기간이 언제 시작되는지 물어보세요."
+    },
+    "mod:pdfcraft-agent-mentions:points.1": {
+      "h": "5700fc93b6fc",
+      "t": "태그한 댓글을 게시하면 댓글 내용과 페이지의 짧은 발췌문이 어시스턴트에 전송됩니다. 답글인 경우 상위 댓글도 전송됩니다."
+    },
+    "mod:pdfcraft-agent-mentions:howTo": {
+      "h": "5dbcd7cc863b",
+      "t": "Comments 패널에서 @를 입력하고 연결된 어시스턴트를 선택하세요. 게시하기 전에 텍스트를 확인하세요."
+    },
+    "mod:pdfcraft-find-blanks:intro": {
+      "h": "889781e5e321",
+      "t": "양면 스캔에서 빈 뒷면을 찾아보세요. 페이지가 자동으로 삭제되지는 않습니다."
+    },
+    "mod:pdfcraft-find-blanks:points.0": {
+      "h": "d39d8a24976b",
+      "t": "PDFCraft가 페이지를 로컬에서 확인하고 빈 페이지일 가능성이 높은 항목을 선택해 검토할 수 있게 합니다."
+    },
+    "mod:pdfcraft-find-blanks:points.1": {
+      "h": "0c66d14c049a",
+      "t": "페이지를 삭제하기 전에 미리보기 이미지에서 희미한 이니셜이나 연필 자국이 있는지 확인하세요."
+    },
+    "mod:pdfcraft-find-blanks:howTo": {
+      "h": "2e3684f66ec9",
+      "t": "Edit → Pages → Find blank pages를 선택하세요. Mac에서는 썸네일을 Command-클릭하고 Windows에서는 Ctrl-클릭해 해당 페이지를 유지하세요."
+    },
+    "mod:photocraft-separate-texture:intro": {
+      "h": "4719e6163f76",
+      "t": "세밀한 디테일을 매끄럽게 뭉개지 않고 넓은 색상 영역을 보정하세요."
+    },
+    "mod:photocraft-separate-texture:points.0": {
+      "h": "f27b06eabbac",
+      "t": "Tone 레이어에서 그림자를 밝게 조정하고 Texture 레이어로 오렌지 껍질의 오돌토돌한 질감을 유지하세요."
+    },
+    "mod:photocraft-separate-texture:points.1": {
+      "h": "1469da6c73bd",
+      "t": "이 명령은 8비트 RGB 사진에서 보이는 픽셀 레이어 전체에 적용됩니다. 아래에 있는 원본은 그대로 유지됩니다."
+    },
+    "mod:photocraft-separate-texture:howTo": {
+      "h": "781033c415f3",
+      "t": "Image → Separate texture…를 선택하고 Tone에서 세밀한 디테일이 사라질 때까지 Radius를 높이세요. Texture에 큰 윤곽선이 나타나면 Apply를 선택하기 전에 값을 낮추세요."
+    },
+    "mod:squoosh-choose-background:intro": {
+      "h": "48788eead341",
+      "t": "인코딩 전에 투명한 이미지에 정확한 16진수 색상을 배경으로 합성해 선택한 배경이 내보낸 파일에 포함되도록 하세요."
+    },
+    "mod:squoosh-choose-background:points.0": {
+      "h": "e5369927f745",
+      "t": "이미지에 투명한 픽셀이 있을 때만 Background 행이 표시됩니다. 불투명한 사진에는 표시되지 않습니다."
+    },
+    "mod:squoosh-choose-background:points.1": {
+      "h": "b5265630446e",
+      "t": "색상 견본이나 여섯 자리 16진수 값으로 색상을 설정하세요. 각 출력물은 자체 배경 설정을 유지하므로 한쪽은 투명하게 두고 다른 쪽에는 색상을 적용할 수 있습니다."
+    },
+    "mod:squoosh-choose-background:points.2": {
+      "h": "db56ef3970db",
+      "t": "Background를 끄면 해당 출력물의 투명도가 복원됩니다."
+    },
+    "mod:squoosh-choose-background:howTo": {
+      "h": "4e495d52a149",
+      "t": "투명한 이미지를 열고 압축 옵션에서 Background를 켠 다음 색상 견본이나 16진수 입력란에서 색상을 설정하고 내보내세요."
+    },
+    "mod:squoosh-crop-freely:intro": {
+      "h": "8fb2a13e7641",
+      "t": "두 Squoosh 출력물을 원하는 부분으로 자른 다음 같은 이미지에서 두 인코더를 비교하세요. 자르기를 제거하기 전까지는 되돌릴 수 있습니다."
+    },
+    "mod:squoosh-crop-freely:points.0": {
+      "h": "873123ae74d9",
+      "t": "확대된 캔버스에서 가장자리나 모서리를 드래그해 자르기 영역을 그리거나 이동하거나 크기를 조절할 수 있습니다. 두 출력물에 동시에 적용됩니다."
+    },
+    "mod:squoosh-crop-freely:points.1": {
+      "h": "1f491d910fec",
+      "t": "적용하기 전에 Crop 옆에서 픽셀 크기를 확인할 수 있어 정확한 크기로 자를 수 있습니다."
+    },
+    "mod:squoosh-crop-freely:points.2": {
+      "h": "b9dca24d7ab0",
+      "t": "Resize가 켜져 있으면 너비를 설정할 때 자르기 영역에 맞춰 높이가 조정됩니다."
+    },
+    "mod:squoosh-crop-freely:howTo": {
+      "h": "e8754f8f3b10",
+      "t": "Edit 패널에서 Crop을 클릭하고 프레임을 드래그한 다음 Enter를 누르거나 Apply를 클릭해 양쪽에 적용하세요. 취소하려면 Escape를 누르세요. 전체 사진을 복원하려면 Crop을 다시 클릭하고 Reset을 선택한 다음 Apply를 클릭하세요."
+    },
+    "mod:squoosh-limit-size:intro": {
+      "h": "ff4c22b72eb3",
+      "t": "파일 크기 한도를 설정하면 Squoosh가 내보낸 파일이 한도에 맞을 때까지 품질을 낮춥니다."
+    },
+    "mod:squoosh-limit-size:points.0": {
+      "h": "15785effaced",
+      "t": "MozJPEG, 손실 WebP 또는 품질 100 미만의 AVIF에서 설정한 한도에 맞는 가장 높은 품질을 Squoosh가 선택합니다."
+    },
+    "mod:squoosh-limit-size:points.1": {
+      "h": "c26626b5658b",
+      "t": "1 KB부터 정수 KB 단위로 한도를 설정하세요. 1 KB는 1,000바이트입니다. 각 출력물에는 별도의 목표 크기가 적용됩니다."
+    },
+    "mod:squoosh-limit-size:points.2": {
+      "h": "7cb7fd4a78f5",
+      "t": "품질을 가장 낮춰도 한도를 초과하면 현재 설정이 유지됩니다. 이미지를 크기 조정한 뒤 다시 시도할 수 있습니다."
+    },
+    "mod:squoosh-limit-size:howTo": {
+      "h": "ef4b1df5f111",
+      "t": "MozJPEG, 손실 WebP 또는 AVIF를 선택하고 Limit size in KB를 입력한 다음 Fit을 클릭하세요."
+    },
+    "mod:squoosh-presets:intro": {
+      "h": "9f706e1b8418",
+      "t": "형식과 품질을 직접 설정하는 대신 이름이 지정된 압축 레시피로 시작하세요."
+    },
+    "mod:squoosh-presets:points.0": {
+      "h": "5f1a7cb97a5c",
+      "t": "형식과 품질을 직접 설정하는 대신 이름이 지정된 레시피로 시작하세요."
+    },
+    "mod:squoosh-presets:points.1": {
+      "h": "df523016010e",
+      "t": "Web hero는 품질 48의 AVIF, Avatar는 품질 80의 WebP, Social JPG는 품질 82의 MozJPEG, Retina WebP는 품질 90의 WebP를 사용합니다. Tiny PNG는 팔레트 양자화를 켠 OxiPNG를 사용합니다."
+    },
+    "mod:squoosh-presets:points.2": {
+      "h": "838595c3fd19",
+      "t": "레시피를 선택한 뒤 한쪽의 Quality를 미세 조정할 수 있습니다. 레시피는 인코더와 팔레트만 변경하므로 Resize 설정과 이미지 크기는 그대로 유지됩니다."
+    },
+    "mod:squoosh-presets:howTo": {
+      "h": "4df383a7de29",
+      "t": "Compress 옆의 Compression recipe 메뉴를 열고 Web hero, Avatar, Social JPG, Tiny PNG 또는 Retina WebP를 선택하세요. 그런 다음 해당 쪽의 Quality만 미세 조정하세요."
+    },
+    "mod:rustyfiles-compare-folders:intro": {
+      "h": "77d5116a0dd6",
+      "t": "두 폴더의 내용을 비교해 누락되거나 변경된 파일을 확인하세요. 비교는 파일을 읽기만 하므로 복사, 이동, 삭제가 되지 않습니다."
+    },
+    "mod:rustyfiles-compare-folders:points.0": {
+      "h": "40b32d409050",
+      "t": "누락된 파일과 내용이 변경된 파일이 두 폴더에 걸쳐 목록으로 표시되어 검토할 수 있습니다."
+    },
+    "mod:rustyfiles-compare-folders:points.1": {
+      "h": "8a480ab2e490",
+      "t": "차이점을 선택하면 Finder에서 해당 항목을 찾아 바로 확인할 수 있습니다."
+    },
+    "mod:rustyfiles-compare-folders:howTo": {
+      "h": "cdc364effd6a",
+      "t": "모드를 켜고 Store 버전이 활성화된 상태에서 메뉴 막대의 Compare folders를 연 다음 폴더 두 개를 선택하거나 끌어다 놓으세요. 차이점을 선택하면 Finder에서 해당 항목을 찾을 수 있습니다."
+    },
+    "mod:storybook-viewport-bar:intro": {
+      "h": "1a7f6bbcba60",
+      "t": "좁은 화면에서 가장자리를 벗어나는 구성 요소를 앱에 적용하기 전에 찾아보세요."
+    },
+    "mod:storybook-viewport-bar:points.0": {
+      "h": "1e84c0152a6c",
+      "t": "창 크기를 조정하지 않고도 390픽셀, 768픽셀, 전체 너비에서 스토리 하나를 미리 볼 수 있습니다."
+    },
+    "mod:storybook-viewport-bar:points.1": {
+      "h": "6440dd3cfe6a",
+      "t": "세 가지 크기에서 모두 가로 스크롤이 생기는지 확인한 다음, 수정이 필요한 크기로 전환하세요."
+    },
+    "mod:storybook-viewport-bar:howTo": {
+      "h": "52e0c5d6a30b",
+      "t": "로컬 Storybook에서 스토리를 열고 툴바에서 Check fit을 선택하세요."
+    },
+    "mod:univer-agent-mentions:intro": {
+      "h": "653dd25e272c",
+      "t": "셀의 댓글 스레드에서 @Claude 또는 @ChatGPT로 바로 질문하고, 질문이 있는 곳에서 답변을 확인하세요."
+    },
+    "mod:univer-agent-mentions:points.0": {
+      "h": "45b499dd9ad8",
+      "t": "@를 입력한 다음 마우스나 방향키로 연결된 에이전트를 선택하거나 전체 이름을 입력하세요. Escape를 누르면 추천 목록이 닫힙니다."
+    },
+    "mod:univer-agent-mentions:points.1": {
+      "h": "44889891c52d",
+      "t": "태그된 각 에이전트에게 댓글, 시트 이름, 셀 주소, 표시된 값과 수식이 전달됩니다. 셀을 변경하지 않고 수정 방법을 제안할 수 있습니다."
+    },
+    "mod:univer-agent-mentions:points.2": {
+      "h": "443bf5e4a381",
+      "t": "새 댓글이나 답글을 게시할 때만 요청이 전송되며, 모드를 제거해도 기존 댓글과 답변은 통합 문서에 남습니다."
+    },
+    "mod:univer-agent-mentions:howTo": {
+      "h": "8cb46c4117a7",
+      "t": "셀에 댓글을 달거나 스레드에 답글을 달고 에이전트를 태그하세요. 예: @Claude 4분기 매출이 왜 $83k 올랐나요?"
+    },
+    "mod:univer-compare-sheets:intro": {
+      "h": "b55620b98308",
+      "t": "시트 두 버전 사이에서 바뀐 값을 모두 확인하세요. 추가되거나 삭제된 행은 단순한 가격 변경과 구분됩니다."
+    },
+    "mod:univer-compare-sheets:points.0": {
+      "h": "73fda7ae5694",
+      "t": "행은 사용자가 선택한 식별자(예: 제품 코드)를 기준으로 짝지으며, 식별자가 반복되면 순서대로 짝지어집니다."
+    },
+    "mod:univer-compare-sheets:points.1": {
+      "h": "545f5a54f296",
+      "t": "비교에는 계산된 값이 사용되고 서식은 무시됩니다. 값이 같으면 새 시트가 추가되지 않습니다."
+    },
+    "mod:univer-compare-sheets:points.2": {
+      "h": "82b145c34879",
+      "t": "원본 시트는 그대로 유지되며 실행 취소를 한 번 누르면 비교 시트가 삭제됩니다."
+    },
+    "mod:univer-compare-sheets:howTo": {
+      "h": "fd3cc802996c",
+      "t": "원본 시트 탭을 마우스 오른쪽 버튼으로 클릭하고 Compare sheets를 선택한 다음, 수정된 시트와 각 행을 식별할 열을 고르세요."
+    },
+    "mod:univer-formula-auditor:intro": {
+      "h": "4295adf9a904",
+      "t": "어떤 셀을 바꿔야 할지 짐작하는 대신, 잘못된 합계의 원인이 된 첫 입력값을 찾아보세요."
+    },
+    "mod:univer-formula-auditor:points.0": {
+      "h": "63ff2dceac7d",
+      "t": "사이드바에서 수식, 결과, 중간 계산을 확인할 수 있습니다. Precedents와 Dependents를 사용하면 수식에 값을 제공하거나 수식 결과를 사용하는 셀이 강조 표시됩니다."
+    },
+    "mod:univer-formula-auditor:points.1": {
+      "h": "5798e45d4268",
+      "t": "주소를 선택해 시트 사이의 계산 흐름을 따라가고, 값을 수정해 결과가 바뀌는 모습을 확인하세요."
+    },
+    "mod:univer-formula-auditor:points.2": {
+      "h": "65d2d9b6d9e8",
+      "t": "감사 기능은 값과 서식을 변경하지 않습니다. 강조 표시는 현재 시트에서 그룹당 참조를 최대 64개, 중간 단계를 최대 24개까지 보여 줍니다. 일부 표현식에는 별도의 단계가 없습니다."
+    },
+    "mod:univer-formula-auditor:howTo": {
+      "h": "b85171c8250f",
+      "t": "셀을 선택하고 Formulas → Audit formulas를 선택하거나, 셀을 마우스 오른쪽 버튼으로 클릭하고 Audit formulas를 선택하세요. 강조 표시를 지우려면 Esc를 누르세요."
+    },
+    "mod:univer-match-names:intro": {
+      "h": "f4b2f91040a3",
+      "t": "이름 철자가 달라도 두 목록에서 같은 회사를 짝지어 보세요. 확신이 낮은 짝은 사람이 검토할 수 있도록 따로 표시됩니다."
+    },
+    "mod:univer-match-names:points.0": {
+      "h": "c23cf78b1419",
+      "t": "이름을 비교하기 전에 Inc.와 LLC 같은 접미사, 문장 부호, 대소문자, 앰퍼샌드를 표준화합니다."
+    },
+    "mod:univer-match-names:points.1": {
+      "h": "740aaa91e962",
+      "t": "일치 항목, 신뢰도 백분율, 검토가 필요한 경계선상 항목과 상위 후보가 새 Matched Names 시트에 표시됩니다."
+    },
+    "mod:univer-match-names:points.2": {
+      "h": "6b33a499aca9",
+      "t": "원본 목록은 덮어쓰지 않으며 실행 취소를 한 번 누르면 생성된 시트가 삭제됩니다."
+    },
+    "mod:univer-match-names:howTo": {
+      "h": "a617394fa4f8",
+      "t": "첫 번째 목록을 선택하고 마우스 오른쪽 버튼을 클릭한 다음 Match names를 선택하세요. 두 번째 목록을 고른 뒤, Needs review로 표시된 짝을 확인하고 사용하세요."
+    },
+    "mod:univer-split-rows:intro": {
+      "h": "02016460bc2e",
+      "t": "이름 목록 전체가 들어 있는 셀을 이름마다 한 행으로 나누고, 나머지 행 내용은 각 이름 옆에 반복해서 표시하세요."
+    },
+    "mod:univer-split-rows:points.0": {
+      "h": "1c6ea36a24ae",
+      "t": "쉼표, 세미콜론, 줄 바꿈으로 항목을 구분합니다. 큰따옴표로 묶으면 “Lee, Kim”처럼 쉼표가 포함된 이름도 하나로 유지됩니다."
+    },
+    "mod:univer-split-rows:points.1": {
+      "h": "6107db8b5ddc",
+      "t": "목록이 없는 행은 한 번만 유지되고, 계산된 값은 각 항목 옆에 복사됩니다."
+    },
+    "mod:univer-split-rows:points.2": {
+      "h": "38330d9287d9",
+      "t": "원본 시트는 그대로 유지되며 실행 취소를 한 번 누르면 새 시트가 삭제됩니다."
+    },
+    "mod:univer-split-rows:howTo": {
+      "h": "9396df344e86",
+      "t": "목록이 있는 열을 선택하고 마우스 오른쪽 버튼을 클릭한 다음 Split rows를 선택하세요. 선택한 열이 여러 개라면 나눌 열을 고르세요."
+    },
+    "mod:univer-unpivot-columns:intro": {
+      "h": "f92188712a5c",
+      "t": "12개월 열을 월별 한 행으로 정리하고 고객 정보는 각 행에 그대로 붙여 두세요."
+    },
+    "mod:univer-unpivot-columns:points.0": {
+      "h": "056fa4607f47",
+      "t": "기본적으로 피벗 해제할 열보다 왼쪽에 있는 열은 식별자로 계속 붙어 있습니다. 시트를 만들기 전에 원하는 열을 켜거나 끌 수 있습니다."
+    },
+    "mod:univer-unpivot-columns:points.1": {
+      "h": "fdffa1034947",
+      "t": "실제 내용이 입력되기 전에 미리보기에서 결과의 형태를 확인할 수 있습니다."
+    },
+    "mod:univer-unpivot-columns:points.2": {
+      "h": "d55e381a3a94",
+      "t": "새 시트에는 고정된 머리글 행이 생기고 숫자 서식도 유지됩니다. 원본 시트는 그대로이며 실행 취소를 한 번 누르면 결과가 삭제됩니다."
+    },
+    "mod:univer-unpivot-columns:howTo": {
+      "h": "427d7612e02b",
+      "t": "표를 선택하고 컨텍스트 메뉴에서 Unpivot columns를 선택하세요. 식별자로 Item을 유지하고 미리보기를 확인한 다음 Create sheet를 클릭하세요."
+    },
+    "mod:zed-test-screenshot:intro": {
+      "h": "e493588a8ea8",
+      "t": "실패한 스크린샷 테스트에서 무엇이 감지됐는지, 예상 이미지와 실제 이미지를 직접 나란히 열지 않아도 실패한 줄 바로 아래에서 확인하세요."
+    },
+    "mod:zed-test-screenshot:points.0": {
+      "h": "3663c5cd1689",
+      "t": "이미지를 드래그해 예상 결과와 실제 결과를 비교하거나, 변경된 픽셀만 표시해 사라진 버튼을 쉽게 찾아보세요."
+    },
+    "mod:zed-test-screenshot:points.1": {
+      "h": "6f1523038595",
+      "t": "페이지를 수정하고 테스트를 다시 실행하세요. 통과하면 이미지가 사라집니다."
+    },
+    "mod:zed-test-screenshot:points.2": {
+      "h": "cfd86a324651",
+      "t": "Apple Silicon Mac에서 저장된 기준 스크린샷이 있는 Playwright 프로젝트가 필요합니다."
+    },
+    "mod:zed-test-screenshot:howTo": {
+      "h": "e5bca9f01fae",
+      "t": "Playwright와 저장된 기준 스크린샷이 있는 프로젝트에서 테스트 옆의 삼각형을 클릭하세요. 페이지가 바뀌었다면 실패한 줄 아래에 이미지가 표시됩니다."
+    },
+    "mod:zed-agent-tasks:intro": {
+      "h": "87b7da97fec6",
+      "t": "질문할 코드 부분을 정확히 선택해 파일 이름과 줄 번호가 포함된 상태로 저장하고, 어시스턴트에게 전달할 준비를 하세요."
+    },
+    "mod:zed-agent-tasks:points.0": {
+      "h": "2735dc9e136b",
+      "t": "저장된 사본에는 출처가 기록되므로 나중에 질문해도 올바른 줄을 가리킵니다."
+    },
+    "mod:zed-agent-tasks:howTo": {
+      "h": "30ca36577259",
+      "t": "편집기에서 코드를 선택하고 Zed의 Ask 기능으로 저장하세요. 사본에 파일 이름과 줄 번호가 포함됩니다."
+    },
+    "mod:zed-compare-syntax:intro": {
+      "h": "bbf72a702da3",
+      "t": "서식으로 인한 잡음을 제거한 코드 diff를 읽고, 바뀐 계산 부분에 집중하세요."
+    },
+    "mod:zed-compare-syntax:points.0": {
+      "h": "19edebecc44a",
+      "t": "들여쓰기, 줄바꿈, 따옴표 스타일, 선택적 세미콜론, 후행 쉼표, 주석 줄바꿈을 무시할 수 있습니다."
+    },
+    "mod:zed-compare-syntax:points.1": {
+      "h": "11e8f964cdf1",
+      "t": "Difftastic이 설치되어 있으면 이를 사용하도록 설정할 수 있습니다. 그렇지 않으면 TypeScript, JavaScript, JSON, CSS, HTML, 일반 텍스트에 내장된 구조 비교 기능을 사용할 수 있습니다."
+    },
+    "mod:zed-compare-syntax:points.2": {
+      "h": "2b44d052058b",
+      "t": "Store에서 모드를 끄면 작업, 단축키, 도우미가 제거되고 사용자의 Zed 설정은 그대로 유지됩니다."
+    },
+    "mod:zed-compare-syntax:howTo": {
+      "h": "c3bb2ef065ed",
+      "t": "로컬 수정 사항이 있는 파일을 열고 Zed 작업 실행기에서 Compare syntax를 실행하거나 Option+Shift+Command+D를 누르세요. 변경 사항은 Git HEAD와 비교됩니다."
+    },
+    "mod:zed-open-workspace:intro": {
+      "h": "5dcb4ec7b169",
+      "t": "VS Code 워크스페이스 파일을 한 번 열어 모든 로컬 프로젝트 폴더를 하나의 Zed 창에서 확인하세요."
+    },
+    "mod:zed-open-workspace:points.0": {
+      "h": "b6f476a09c87",
+      "t": "상대 경로, ~/ 경로, file:// 링크를 사용할 수 있으며 각 폴더는 한 번만 열립니다."
+    },
+    "mod:zed-open-workspace:points.1": {
+      "h": "f6b39ce773d6",
+      "t": "원격 폴더, 존재하지 않는 경로, VS Code 전용 설정은 건너뛰므로 로컬 폴더가 포함된 혼합 워크스페이스도 열립니다."
+    },
+    "mod:zed-open-workspace:points.2": {
+      "h": "2b44d052058b",
+      "t": "Store에서 모드를 끄면 작업, 단축키, 도우미가 제거되고 사용자의 Zed 설정은 그대로 유지됩니다."
+    },
+    "mod:zed-open-workspace:howTo": {
+      "h": "082a91cd5650",
+      "t": "Zed 작업 실행기에서 Open workspace를 실행하거나 Option+Shift+Command+O를 누른 다음 .code-workspace 파일을 선택하세요."
+    },
+    "mod:zen-agent-split-view:intro": {
+      "h": "5ffcc1533cbb",
+      "t": "Zen을 전체 Agent-Native 채팅 옆에 같은 창으로 열어 페이지와 관련 대화를 함께 화면에 표시하세요."
+    },
+    "mod:zen-agent-split-view:points.0": {
+      "h": "718f974a7bfe",
+      "t": "창을 오갈 필요 없이 한 번 클릭해 열 수 있습니다."
+    },
+    "mod:zen-agent-split-view:points.1": {
+      "h": "219bc84b49c6",
+      "t": "macOS 창 제어 기능이 필요합니다."
+    },
+    "mod:zen-agent-split-view:howTo": {
+      "h": "f1786ecf11be",
+      "t": "Agent Split View를 켠 다음 열어 Zen을 Agent-Native 채팅 옆에 배치하세요."
+    },
+    "mod:zen-ask-my-tabs:intro": {
+      "h": "b5a653e4690d",
+      "t": "선택한 페이지에 대해 어시스턴트에게 질문하고, 전송 전에 공유될 내용을 정확히 확인하세요."
+    },
+    "mod:zen-ask-my-tabs:points.0": {
+      "h": "664c51a86ddc",
+      "t": "브라우징 세션 전체 대신 필요한 탭만 선택하세요."
+    },
+    "mod:zen-ask-my-tabs:points.1": {
+      "h": "2acf0618e26b",
+      "t": "보내기 전에 어시스턴트에게 전달할 내용을 수정하세요."
+    },
+    "mod:zen-ask-my-tabs:howTo": {
+      "h": "58b2972ffd20",
+      "t": "질문할 페이지를 선택하고, 공유될 내용을 확인한 다음 보내세요."
+    },
+    "mod:zen-link-scrolling:intro": {
+      "h": "df719c10dbf4",
+      "t": "문서의 두 버전을 분할 보기에서 함께 스크롤해 읽을 때 서로 대응하는 위치가 나란히 유지됩니다."
+    },
+    "mod:zen-link-scrolling:points.0": {
+      "h": "b3931ccdd0b6",
+      "t": "각 버전을 같은 위치로 맞추려고 따로 스크롤할 필요 없이 양쪽이 함께 움직입니다."
+    },
+    "mod:zen-link-scrolling:howTo": {
+      "h": "fd2a4a8e657a",
+      "t": "두 버전을 분할 보기로 열고 Link scrolling을 켠 다음 어느 쪽이든 스크롤하세요."
+    },
+    "mod:zen-smart-history:intro": {
+      "h": "9cf43c86b1ee",
+      "t": "전체 기록 목록을 열지 않고도 날짜 범위와 사이트를 지정해 방문 기록을 검색하여 이전 방문을 다시 찾으세요."
+    },
+    "mod:zen-smart-history:points.0": {
+      "h": "87cd336d24c0",
+      "t": "키보드로 브라우저 방문 기록에서 해당 사이트를 검색할 수 있습니다."
+    },
+    "mod:zen-smart-history:points.1": {
+      "h": "98de5900f7cc",
+      "t": "날짜 범위를 좁히면 긴 방문 기록에서 기억하는 방문을 찾기 쉬워집니다."
+    },
+    "mod:zen-smart-history:howTo": {
+      "h": "8173617c2f88",
+      "t": "키보드로 날짜 범위와 사이트를 지정해 방문 기록을 검색하세요."
+    },
+    "mod:zen-snooze-tabs:intro": {
+      "h": "c2dd09593894",
+      "t": "조사 중인 탭을 내일 아침까지 보류했다가 필요할 때 작업 공간에서 다시 여세요."
+    },
+    "mod:zen-snooze-tabs:points.0": {
+      "h": "9deef9899a44",
+      "t": "Tomorrow 9 AM, Next week 또는 직접 날짜와 시간을 선택하면 탭이 지정한 시각까지 작업 공간에서 사라집니다."
+    },
+    "mod:zen-snooze-tabs:points.1": {
+      "h": "527ed11bf2f0",
+      "t": "페이지가 더 일찍 필요하면 보류된 탭 목록에서 찾아 Wake now를 선택하세요."
+    },
+    "mod:zen-snooze-tabs:points.2": {
+      "h": "81ac7cc7247d",
+      "t": "기한이 지난 탭은 Zen이 다음에 시작될 때 다시 열리며, 가능한 경우 작업 공간 세션도 복원됩니다. 보류하기 전에 양식 입력 내용을 저장하세요. 보류할 수 있는 탭은 현재 활성 상태이고 고정되지 않은 웹 페이지뿐이며, 미래 시각으로 설정해야 합니다."
+    },
+    "mod:zen-snooze-tabs:howTo": {
+      "h": "1ca7bb7c9a96",
+      "t": "다시 방문할 페이지에서 Snooze tabs를 열고 탭이 돌아올 시점을 선택하세요."
+    },
+    "mod:zen-tab-cleanup:intro": {
+      "h": "c02ef0c7b920",
+      "t": "중복 탭과 사용하지 않는 탭을 한 번에 닫고, 필요할 때 다시 복원하세요."
+    },
+    "mod:zen-tab-cleanup:points.0": {
+      "h": "c19e30d5bfa9",
+      "t": "중복되거나 한동안 사용하지 않은 탭을 한 번에 정리해 탭 표시줄을 깔끔하게 유지하세요."
+    },
+    "mod:zen-tab-cleanup:points.1": {
+      "h": "39c9d8bc104b",
+      "t": "닫은 탭은 나중에 복원할 수 있습니다."
+    },
+    "mod:zen-tab-cleanup:howTo": {
+      "h": "2bcf4591ded2",
+      "t": "Archive idle tabs를 실행해 중복 탭과 사용하지 않는 탭을 한 번에 닫으세요."
+    },
+    "mod:zen-website-redesign:intro": {
+      "h": "e4f42975d05b",
+      "t": "사이트마다 글자 크기와 대비를 저장해 나만의 읽기 스타일을 설정하세요."
+    },
+    "mod:zen-website-redesign:points.0": {
+      "h": "474da8522875",
+      "t": "설정은 사이트별로 저장됩니다. 읽기 어려운 페이지의 글자를 더 크고 선명하게 바꿔도 다른 사이트에는 영향을 주지 않습니다."
+    },
+    "mod:zen-website-redesign:howTo": {
+      "h": "a376c6bdc5f5",
+      "t": "사이트를 열고 글자 크기와 대비를 설정해 저장하면 해당 사이트에 스타일이 유지됩니다."
+    },
+    "mod:code-server-ask-selection:intro": {
+      "h": "364c597797ab",
+      "t": "선택한 코드를 파일 이름과 함께 한 번에 복사해 채팅에 바로 붙여넣으세요."
+    },
+    "mod:code-server-ask-selection:points.0": {
+      "h": "e427e2fa7431",
+      "t": "편집기 상황에 맞는 메뉴나 Command Palette에서 사용할 수 있으며, 코드가 선택된 경우에만 실행됩니다."
+    },
+    "mod:code-server-ask-selection:points.1": {
+      "h": "95faad8ddf13",
+      "t": "복사에 실패하면 클립보드 접근 권한을 확인하고 다시 시도하라는 메시지가 표시됩니다."
+    },
+    "mod:code-server-ask-selection:howTo": {
+      "h": "92cc40268873",
+      "t": "코드를 선택한 다음 상황에 맞는 메뉴나 Command Palette에서 Ask about selected code를 실행하세요. 결과를 채팅에 붙여넣으세요."
+    },
+    "mod:code-server-modern-workbench:intro": {
+      "h": "cdba0b30f925",
+      "t": "코드를 보던 화면을 벗어나지 않고 에이전트에게 질문하세요. 사이드바 위에 도구 모음이 있는 창에서 작업할 수 있습니다."
+    },
+    "mod:code-server-modern-workbench:points.0": {
+      "h": "8bc905249e67",
+      "t": "선택한 코드 바로 위에 질문 입력란이 열리고 파일 이름과 줄 번호가 표시되어 에이전트가 질문 대상을 정확히 알 수 있습니다."
+    },
+    "mod:code-server-modern-workbench:points.1": {
+      "h": "263c96f24302",
+      "t": "Return을 눌러 Agents 패널에 질문을 보내세요. Esc를 누르면 아무것도 보내지 않고 입력란이 닫힙니다."
+    },
+    "mod:code-server-modern-workbench:howTo": {
+      "h": "200b891efe7c",
+      "t": "코드를 선택하고 Cmd+K (Windows와 Linux에서는 Ctrl+K)를 누르세요. 질문을 입력하고 파일과 줄 번호를 확인한 다음 Return을 누르세요."
+    },
+    "mod:code-server-vertical-tabs:intro": {
+      "h": "9fd3aea06603",
+      "t": "편집기 탭을 일일이 살펴보지 않아도 사이드바의 세로 목록에서 현재 열려 있는 파일을 편집기 창별로 확인하세요."
+    },
+    "mod:code-server-vertical-tabs:points.0": {
+      "h": "72bc2974dea7",
+      "t": "필터에 파일 이름 일부를 입력하면 열려 있는 파일 중 일치하는 항목만 목록에 표시됩니다."
+    },
+    "mod:code-server-vertical-tabs:points.1": {
+      "h": "74056299cc9c",
+      "t": "항목을 선택하면 해당 파일로 바로 이동하고 편집기 그룹도 계속 표시됩니다."
+    },
+    "mod:code-server-vertical-tabs:howTo": {
+      "h": "46229f097554",
+      "t": "사이드바에서 Tabs 보기를 열거나 Option+Shift+V로 전환하세요. Filter open tabs에 입력해 목록을 좁힌 다음 파일을 선택하세요."
+    },
+    "mod:immich-library-shortcuts:intro": {
+      "h": "0a45ca73f154",
+      "t": "사이드바를 열지 않고도 Photos, Albums, Favorites 사이를 이동하세요."
+    },
+    "mod:immich-library-shortcuts:points.0": {
+      "h": "17a16d5966ed",
+      "t": "Archive 또는 Explore에서도 이 보기로 바로 이동할 수 있습니다."
+    },
+    "mod:immich-library-shortcuts:points.1": {
+      "h": "f69bee6b9e60",
+      "t": "입력 중이거나 대화상자를 사용 중이거나 사진을 선택한 상태에서는 단축키가 일시 중지됩니다."
+    },
+    "mod:immich-library-shortcuts:howTo": {
+      "h": "22fef50d035b",
+      "t": "Alt + Shift와 1을 눌러 Photos, 2를 눌러 Albums, 3을 눌러 Favorites로 이동하세요."
+    },
+    "mod:immich-selection-focus:intro": {
+      "h": "3255850ee359",
+      "t": "사진이 빽빽한 격자에서도 선택한 사진을 확인하세요."
+    },
+    "mod:immich-selection-focus:points.0": {
+      "h": "92a4c10858e9",
+      "t": "사진을 선택하면 선택하지 않은 썸네일이 흐려집니다."
+    },
+    "mod:immich-selection-focus:points.1": {
+      "h": "1f760d261307",
+      "t": "흐려진 사진도 가리키거나 키보드 포커스를 이동하면 선명하게 볼 수 있습니다."
+    },
+    "mod:immich-selection-focus:howTo": {
+      "h": "d861be5308c6",
+      "t": "격자에서 사진을 선택한 다음 다른 썸네일을 살펴보며 선택한 사진을 확인하세요."
+    },
+    "mod:immich-thumbnail-privacy:intro": {
+      "h": "7dafdc885631",
+      "t": "화면을 공유할 때 썸네일을 흐리게 처리해 사진을 한 장씩 보여주세요."
+    },
+    "mod:immich-thumbnail-privacy:points.0": {
+      "h": "f86346cff11f",
+      "t": "모든 사진을 한꺼번에 보여주지 않고도 격자를 둘러볼 수 있습니다."
+    },
+    "mod:immich-thumbnail-privacy:points.1": {
+      "h": "24f3a6cb79d5",
+      "t": "흐림 효과는 썸네일에만 적용됩니다. 원본 파일은 변경되거나 보호되지 않습니다."
+    },
+    "mod:immich-thumbnail-privacy:howTo": {
+      "h": "134e7696764d",
+      "t": "사진을 보려면 썸네일을 가리키거나 키보드 포커스를 이동하세요."
+    },
+    "mod:dbeaver-query-studio:intro": {
+      "h": "228ab5b1d5af",
+      "t": "불필요한 도구 모음 컨트롤과 아이콘을 숨겨 SQL과 결과를 볼 공간을 늘리세요."
+    },
+    "mod:dbeaver-query-studio:points.0": {
+      "h": "9878a64cee98",
+      "t": "행마다 번갈아 배경색을 적용하면 넓은 격자에서도 한 레코드를 따라가기 쉽습니다."
+    },
+    "mod:dbeaver-query-studio:points.1": {
+      "h": "6a2672874eb9",
+      "t": "숫자를 오른쪽에 맞추면 열에 있는 금액을 비교하기 쉽습니다."
+    },
+    "mod:dbeaver-query-studio:howTo": {
+      "h": "69a9e5f31de4",
+      "t": "Query studio를 변경한 뒤 DBeaver를 다시 시작하면 새 레이아웃이 표시됩니다."
+    },
+    "mod:syncthing-sync-help:intro": {
+      "h": "3fa9c48cf1e4",
+      "t": "동기화 문제가 생기면 보고서 내용을 확인한 다음 공유할 수 있도록 복사하세요."
+    },
+    "mod:syncthing-sync-help:points.0": {
+      "h": "dc88f2890cd9",
+      "t": "폴더 이름, 경로 또는 기기 ID를 공개하지 않고 보고서를 공유할 수 있습니다."
+    },
+    "mod:syncthing-sync-help:howTo": {
+      "h": "41a9ce937ace",
+      "t": "Help를 열고 보고서를 확인한 다음 복사하세요."
+    },
+    "mod:appflowy-agent-mentions:intro": {
+      "h": "c2d97227ff31",
+      "t": "문단 끝이나 선택한 부분에 @Claude 또는 @ChatGPT를 태그하면 메모 바로 옆에 답변이 표시됩니다."
+    },
+    "mod:appflowy-agent-mentions:points.0": {
+      "h": "8c835777a6ab",
+      "t": "선택한 텍스트와 질문만 로컬 어시스턴트 대화에 전달됩니다. Ask를 선택하기 전에 받는 사람과 텍스트를 확인하세요."
+    },
+    "mod:appflowy-agent-mentions:points.1": {
+      "h": "23e79fd06c0a",
+      "t": "Copy reply 또는 Insert below를 선택하세요. 실행 취소를 누르면 삽입한 문단이 삭제되고, 대화상자를 닫으면 메모는 그대로 유지됩니다."
+    },
+    "mod:appflowy-agent-mentions:points.2": {
+      "h": "6d908cdcbf4a",
+      "t": "ChatGPT라는 이름의 어시스턴트가 연결되어 있지 않으면 ChatGPT에서 Codex를 사용합니다."
+    },
+    "mod:appflowy-agent-mentions:howTo": {
+      "h": "803652afb71a",
+      "t": "@를 입력해 연결된 어시스턴트를 선택하고 질문을 추가한 다음 Command+Return을 누르세요. 텍스트를 선택한 경우 먼저 해당 부분을 강조 표시한 다음 받는 사람과 텍스트를 확인하고 Ask를 선택하세요."
+    },
+    "mod:comfyui-compare-workflows:intro": {
+      "h": "09c2782056e9",
+      "t": "열려 있는 워크플로를 저장된 JSON 파일과 비교하고 일치하는 차이를 하나씩 확인하세요. 시드, 단계, 샘플러와 입력 링크를 노드별로 비교합니다."
+    },
+    "mod:comfyui-compare-workflows:points.0": {
+      "h": "48bcf8864282",
+      "t": "두 파일에 같은 ID와 유형으로 존재하는 노드의 시드, 단계, 샘플러 값을 비교합니다."
+    },
+    "mod:comfyui-compare-workflows:points.1": {
+      "h": "032447c86d1d",
+      "t": "변경된 입력 링크는 현재 값과 파일 값을 함께 표시해 다른 파일에서 무엇이 바뀌었는지 확인할 수 있습니다."
+    },
+    "mod:comfyui-compare-workflows:points.2": {
+      "h": "bc300351ec51",
+      "t": "이전 및 다음을 선택하면 변경된 각 노드가 차례로 선택되고 가운데에 표시됩니다."
+    },
+    "mod:comfyui-compare-workflows:points.3": {
+      "h": "2126279b6752",
+      "t": "다른 위젯 값은 비교하지 않으며, 일치하는 항목이 없는 노드는 건너뜁니다."
+    },
+    "mod:comfyui-compare-workflows:howTo": {
+      "h": "1d521270f20f",
+      "t": "Workflow를 열고 Compare workflows를 선택한 다음 비교할 JSON 파일을 고르세요. 대화상자에서 이전 및 다음을 사용해 변경 사항을 살펴보세요."
+    },
+    "mod:excalidraw-run-diagram:intro": {
+      "h": "8294c4ac5bce",
+      "t": "플로차트에서 펄스를 따라가며 각 결정이 어디로 이어지는지 확인하세요."
+    },
+    "mod:excalidraw-run-diagram:points.0": {
+      "h": "da17bf3164ba",
+      "t": "분기점에서 펄스는 두 경로를 모두 따라갑니다."
+    },
+    "mod:excalidraw-run-diagram:points.1": {
+      "h": "2f1ea7e9cd91",
+      "t": "각 도형은 펄스를 한 번만 전달하므로 루프가 애니메이션을 계속 실행시키지 않습니다."
+    },
+    "mod:excalidraw-run-diagram:howTo": {
+      "h": "390fc5481de5",
+      "t": "나가는 화살표가 있는 도형을 선택하고 컨텍스트 메뉴에서 Run diagram을 선택하세요. 중지하려면 Escape를 누르세요."
+    },
+    "mod:excalidraw-select-branch:intro": {
+      "h": "7d862c4bbe0d",
+      "t": "플로차트의 한 분기를 옮기면서 나머지 다이어그램은 그대로 두세요."
+    },
+    "mod:excalidraw-select-branch:points.0": {
+      "h": "c05f2e86d766",
+      "t": "연결된 화살표를 따라 선택 항목이 한 상자에서 다음 상자로 이동합니다."
+    },
+    "mod:excalidraw-select-branch:points.1": {
+      "h": "c2f5d82f3c1b",
+      "t": "다른 분기와 공유하는 상자 앞에서 선택이 멈춥니다."
+    },
+    "mod:excalidraw-select-branch:howTo": {
+      "h": "fd3cc623432c",
+      "t": "나가는 화살표가 있는 사각형, 마름모 또는 타원 하나를 마우스 오른쪽 버튼으로 클릭하고 Select branch를 선택하세요. 선택 항목을 원하는 위치로 드래그하세요."
+    },
+    "mod:excalidraw-tidy-diagram:intro": {
+      "h": "1576ad69d452",
+      "t": "화살표를 손으로 다시 연결하지 않고 엉킨 플로차트를 행으로 정돈하세요."
+    },
+    "mod:excalidraw-tidy-diagram:points.0": {
+      "h": "fcde681c4454",
+      "t": "화살표 방향을 기준으로 레이아웃에서 어떤 도형이 먼저 오는지 정합니다."
+    },
+    "mod:excalidraw-tidy-diagram:points.1": {
+      "h": "ef296abcb411",
+      "t": "상자가 움직이지 않으면 변경을 실행 취소하고 다시 시도하기 전에 화살표 끝을 상자에 맞춰 붙이세요."
+    },
+    "mod:excalidraw-tidy-diagram:howTo": {
+      "h": "e3977bb26a4b",
+      "t": "연결된 사각형, 마름모 또는 타원을 선택한 다음 마우스 오른쪽 버튼을 클릭하고 Tidy diagram을 선택하세요."
+    },
+    "mod:gridcraft-compare-sheets:intro": {
+      "h": "b14d861b4762",
+      "t": "행마다 살펴보지 않고 두 버전의 워크시트에서 무엇이 달라졌는지 확인하세요."
+    },
+    "mod:gridcraft-compare-sheets:points.0": {
+      "h": "70210fd9adb6",
+      "t": "비교를 확정하기 전에 차이가 있는 셀 수를 확인할 수 있습니다."
+    },
+    "mod:gridcraft-compare-sheets:points.1": {
+      "h": "d7c9182bc921",
+      "t": "그리드에서 데이터는 변경하지 않고 추가, 삭제 및 변경된 값을 강조 표시합니다. 차이 항목에 마우스를 올려 자세히 살펴보세요."
+    },
+    "mod:gridcraft-compare-sheets:howTo": {
+      "h": "10488a284233",
+      "t": "Review → Compare Sheets를 선택하고 현재 시트와 비교할 시트를 고르세요."
+    },
+    "mod:gridcraft-unpivot-columns:intro": {
+      "h": "e89bbadd2ec5",
+      "t": "가로로 넓은 표를 필터링할 수 있는 목록으로 바꾸세요. 예를 들어 1월과 2월 매출 열을 월과 금액이 있는 행으로 바꿀 수 있습니다."
+    },
+    "mod:gridcraft-unpivot-columns:points.0": {
+      "h": "2976f9c43a6e",
+      "t": "각 금액 옆에 제품명을 그대로 둘 수 있으며, 새 열 이름을 Month와 Sales로 지정할 수 있습니다."
+    },
+    "mod:gridcraft-unpivot-columns:points.1": {
+      "h": "966c2eea1e96",
+      "t": "목록은 새 시트에 표시됩니다. 한 번 실행 취소하면 목록이 삭제되고 원본은 그대로 유지됩니다."
+    },
+    "mod:gridcraft-unpivot-columns:howTo": {
+      "h": "6b0ca68a3ca4",
+      "t": "열을 선택하고 Data → Unpivot Columns를 선택하세요. 계속하기 전에 식별자로 유지할 열을 확인하세요."
+    },
+    "mod:memos-carry-unfinished:intro": {
+      "h": "3e1430306827",
+      "t": "완료하지 못한 작업만 담고 원래 메모로 연결되는 다음 메모를 시작하세요."
+    },
+    "mod:memos-carry-unfinished:points.0": {
+      "h": "554839b1c491",
+      "t": "체크되지 않은 작업만 가져오며, 체크된 작업은 그대로 남습니다."
+    },
+    "mod:memos-carry-unfinished:howTo": {
+      "h": "7cc5caae3eb9",
+      "t": "메모에서 Carry unfinished를 실행하면 체크되지 않은 작업이 새 연결 메모에 복사됩니다."
+    },
+    "mod:memos-split-headings:intro": {
+      "h": "7cb385917fe2",
+      "t": "만들어질 내용을 확인한 다음 긴 메모를 Markdown 제목별 연결 메모로 나누세요."
+    },
+    "mod:memos-split-headings:points.0": {
+      "h": "d0e0e1b1362f",
+      "t": "긴 메모를 계속 스크롤하는 대신 각 제목을 개별 연결 메모로 열 수 있습니다."
+    },
+    "mod:memos-split-headings:howTo": {
+      "h": "2dab86cb976c",
+      "t": "제목을 확인한 다음 각 제목마다 연결 메모를 만드세요."
+    },
+    "mod:openpencil-export-sets:intro": {
+      "h": "aa1834e67eae",
+      "t": "클릭 한 번으로 선택한 모든 레이어나 프레임에 1x, 2x, 3x PNG와 SVG를 추가한 다음 모두 하나의 ZIP으로 내보내세요."
+    },
+    "mod:openpencil-export-sets:points.0": {
+      "h": "27b17dbc97cb",
+      "t": "체크 표시는 모든 대상에 전체 설정이 이미 적용되어 있다는 뜻입니다. 프리셋을 다시 선택하면 이 네 가지 설정만 제거되고, 사용자 지정 내보내기 설정은 유지됩니다."
+    },
+    "mod:openpencil-export-sets:points.1": {
+      "h": "e1f7c3993f87",
+      "t": "선택을 해제하면 페이지 전체에 적용됩니다. 실행 취소하면 선택한 전체 범위에서 토글 전의 내보내기 설정이 정확히 복원됩니다."
+    },
+    "mod:openpencil-export-sets:points.2": {
+      "h": "57178d2beff2",
+      "t": "일괄 작업은 첫 번째로 선택한 레이어의 표시된 내보내기 항목을 모든 대상에 적용합니다."
+    },
+    "mod:openpencil-export-sets:howTo": {
+      "h": "c6ffddd97feb",
+      "t": "Export에서 PNG 1x · 2x · 3x + SVG를 선택한 다음 기본 Export 버튼을 사용해 ZIP을 다운로드하세요."
+    },
+    "mod:super-productivity-quick-capture:intro": {
+      "h": "c4b555ad7a83",
+      "t": "플러스 버튼이나 키보드로 Quick capture를 열고 입력한 한 줄을 날짜, 프로젝트, 소요 시간이 포함된 작업으로 바꾸세요. 입력하는 동안 미리보기에 분석 결과가 표시됩니다."
+    },
+    "mod:super-productivity-quick-capture:points.0": {
+      "h": "df56497941b8",
+      "t": "저장하려면 Enter를 누르고 취소하려면 Escape를 누르세요. 10초 안에 Undo를 선택하면 새 작업이 삭제됩니다."
+    },
+    "mod:super-productivity-quick-capture:points.1": {
+      "h": "887c223b5090",
+      "t": "날짜는 영어로 입력하며 현지 시간을 사용합니다. # 뒤에 기존 프로젝트 이름을 한 단어로 입력하면 대소문자를 구분하지 않고 인식합니다. 알 수 없거나 이름이 모호한 경우 제목에 그대로 남습니다."
+    },
+    "mod:super-productivity-quick-capture:points.2": {
+      "h": "636afb5f34ea",
+      "t": "프로젝트를 지정하지 않으면 작업이 Inbox로 이동합니다."
+    },
+    "mod:super-productivity-quick-capture:howTo": {
+      "h": "d40bf02d3003",
+      "t": "상단 바에서 플러스(Quick capture)를 클릭하거나 Mac에서는 Cmd+Shift+N, 그 외 환경에서는 Ctrl+Shift+N을 누르세요. 내용을 입력하고 Enter를 누르세요."
+    },
+    "mod:univer-highlight-duplicates:intro": {
+      "h": "62d1a837fa00",
+      "t": "선택 영역에서 중복된 값이나 행을 모두 찾아낸 다음, 중복 항목을 일일이 고르지 않고 정리된 데이터를 새 시트에 복사하세요."
+    },
+    "mod:univer-highlight-duplicates:points.0": {
+      "h": "933fec76974c",
+      "t": "Values 모드는 선택 영역 어디서든 중복을 찾고, Rows 모드는 선택한 열을 함께 비교합니다. 첫 번째 항목을 포함해 모든 중복 항목이 강조 표시됩니다."
+    },
+    "mod:univer-highlight-duplicates:points.1": {
+      "h": "da759ec2c5c6",
+      "t": "대소문자와 여분의 공백은 무시하고 중복 항목을 찾습니다. 빈 셀과 행은 제외되며 숫자는 텍스트와 별개로 취급됩니다."
+    },
+    "mod:univer-highlight-duplicates:points.2": {
+      "h": "f60babc68288",
+      "t": "Copy unique rows는 서로 다른 행마다 첫 번째 행을 유지하고, Trim extra spaces는 비어 있지 않은 모든 행을 유지합니다. 원본 시트는 변경되지 않습니다."
+    },
+    "mod:univer-highlight-duplicates:howTo": {
+      "h": "3d289636dd15",
+      "t": "셀을 선택하고 Data 탭이나 마우스 오른쪽 버튼 메뉴에서 Highlight duplicates를 선택하세요. 강조 표시를 지우려면 Esc를 누르거나 사이드바를 닫으세요."
+    },
+    "mod:univer-quick-pivot:intro": {
+      "h": "6a651c7967cb",
+      "t": "지역별 및 월별 매출처럼 두 기준으로 표를 집계해 몇 번의 선택만으로 새 시트에 표시하세요."
+    },
+    "mod:univer-quick-pivot:points.0": {
+      "h": "ca620a1aee96",
+      "t": "사이드바에서 Rows, Columns, Values 및 Summarize by를 선택하세요. 이미 사용 중인 필드를 선택하면 두 필드의 위치가 바뀝니다."
+    },
+    "mod:univer-quick-pivot:points.1": {
+      "h": "a83293386361",
+      "t": "Sum과 Average는 숫자가 아닌 항목을 건너뛰고, Count는 비어 있지 않은 값을 포함하며, 그룹 이름이 없는 행은 건너뜁니다."
+    },
+    "mod:univer-quick-pivot:points.2": {
+      "h": "75af229af1a1",
+      "t": "결과는 스냅샷입니다. 통합 문서를 편집한 후 새 요약을 만들려면 원본을 다시 선택하세요. 한 번 실행 취소하면 요약이 삭제됩니다."
+    },
+    "mod:univer-quick-pivot:howTo": {
+      "h": "7855315e4c64",
+      "t": "머리글 행을 포함한 표를 선택하고 마우스 오른쪽 버튼을 클릭한 다음 Quick pivot을 선택하고 Update pivot을 선택하세요."
+    },
+    "mod:zed-cursor-mode:intro": {
+      "h": "9444e5ba55c9",
+      "t": "Cursor처럼 Zed의 모양과 사용감을 바꾸세요. 무광 Cursor Dark Midnight 및 Cursor Light 테마와 익숙한 키 바인딩을 사용할 수 있습니다."
+    },
+    "mod:zed-cursor-mode:points.0": {
+      "h": "52247a4af43f",
+      "t": "테마는 시스템 설정을 따릅니다. 다크 모드에서는 Cursor Dark Midnight, 라이트 모드에서는 Cursor Light가 적용됩니다."
+    },
+    "mod:zed-cursor-mode:points.1": {
+      "h": "b2afe886d625",
+      "t": "VS Code 기본 키맵에 Cmd+P, Cmd+B, Cmd+J, Cmd+L, Cmd+K 같은 Cursor 단축키가 포함되어 있으며, 기존 단축키와 충돌하지 않습니다."
+    },
+    "mod:zed-cursor-mode:points.2": {
+      "h": "f40dadee7c43",
+      "t": "모드를 끄면 이전 테마와 키맵 설정이 복원되고, 다른 Zed 모드와 편집 내용은 그대로 유지됩니다."
+    },
+    "mod:zed-cursor-mode:howTo": {
+      "h": "81e769271085",
+      "t": "Store에서 Cursor mode를 켜세요. 이전 테마, 기본 키맵 및 개인 편집 내용은 그대로 보존됩니다."
+    },
+    "mod:syncthing-test-ignores:intro": {
+      "h": "bcd0627502d0",
+      "t": "다음 동기화가 잘못된 뒤에야 알게 되는 대신, 저장하기 전에 경로에 어떤 제외 규칙이 적용되는지 확인하세요."
+    },
+    "mod:syncthing-test-ignores:points.0": {
+      "h": "ce77e66034a0",
+      "t": "Ignore Patterns에 상대 경로를 붙여 넣으면 처음 일치하는 규칙이 표시됩니다."
+    },
+    "mod:syncthing-test-ignores:howTo": {
+      "h": "ada7dc18437b",
+      "t": "저장하기 전에 Ignore Patterns에 상대 경로를 붙여 넣어 처음 일치하는 규칙을 확인하세요."
+    },
+    "mod:code-server-route-comments:intro": {
+      "h": "dd7146a50980",
+      "t": "코드에 이미 작성한 리뷰 메모를 에이전트가 처리하도록 하고, 파일을 수정하기 전에 해당 부분만 편집하는지 확인하세요."
+    },
+    "mod:code-server-route-comments:points.0": {
+      "h": "d7df66ebf03d",
+      "t": "// @Claude 또는 // @ChatGPT 메모가 문서 심볼로 범위가 지정된 편집 제안으로 바뀌며, 차이 미리보기에 표시됩니다."
+    },
+    "mod:code-server-route-comments:points.1": {
+      "h": "0fe9226da444",
+      "t": "검토 중에는 편집기 제목 표시줄에서 Apply reviewed edit를 선택해 적용하거나 Discard reviewed edit를 선택해 버릴 수 있습니다."
+    },
+    "mod:code-server-route-comments:howTo": {
+      "h": "94fe5a9a78a6",
+      "t": "요청을 // @Claude 또는 // @ChatGPT 메모로 작성해 실행한 다음, Apply reviewed edit 또는 Discard reviewed edit를 선택하세요."
+    },
+    "mod:immich-compare-details:intro": {
+      "h": "db64590eea32",
+      "t": "확대해도 두 사진에서 같은 부분을 나란히 비교할 수 있습니다."
+    },
+    "mod:immich-compare-details:points.0": {
+      "h": "0bd461a7054e",
+      "t": "두 화면을 함께 움직여 두 사진 모두에서 얼굴에 초점이 맞았는지 확인할 수 있습니다."
+    },
+    "mod:immich-compare-details:points.1": {
+      "h": "d8222a2b2dc6",
+      "t": "사진 중 하나를 더블 클릭하면 보기가 초기화됩니다."
+    },
+    "mod:immich-compare-details:howTo": {
+      "h": "2bf88d0cfb4a",
+      "t": "사진 두 장을 선택하고 선택 메뉴에서 Compare details를 선택하세요. 스크롤하면 확대 또는 축소하고, 드래그하면 화면을 이동할 수 있습니다."
+    },
+    "mod:immich-rank-sharpness:intro": {
+      "h": "2623ae8d91e6",
+      "t": "비슷한 사진이 모인 그룹에서 보관할 사진을 결정하기 전에 괜찮은 사진을 찾아보세요."
+    },
+    "mod:immich-rank-sharpness:points.0": {
+      "h": "de051e368075",
+      "t": "가장 선명해 보이는 미리보기를 앞에 배치한 다음 원래 순서로 되돌릴 수 있습니다."
+    },
+    "mod:immich-rank-sharpness:points.1": {
+      "h": "02398730fea5",
+      "t": "순위는 썸네일을 기준으로 매겨지므로 삭제하기 전에 전체 사진에서 세부 사항을 확인하세요."
+    },
+    "mod:immich-rank-sharpness:howTo": {
+      "h": "37f2a9d80fe8",
+      "t": "Group options를 열고 Rank sharpness를 선택하세요. 정렬을 취소하려면 Restore original order를 선택하세요."
+    },
+    "mod:posthog-pin-baseline:intro": {
+      "h": "58a5f384cdc3",
+      "t": "불러온 숫자 타일의 현재 값을 고정하고 대시보드를 새로고침하면 각 타일에 부호가 표시된 변화 배지가 나타납니다. 기준값은 이 대시보드 보기에서만 유지되며 공유 대시보드에는 저장되지 않습니다."
+    },
+    "mod:posthog-pin-baseline:points.0": {
+      "h": "ec6e3389a3b8",
+      "t": "숫자 결과가 있는 불러온 숫자 타일만 고정됩니다. 차트와 나중에 불러온 타일은 그대로 유지됩니다."
+    },
+    "mod:posthog-pin-baseline:points.1": {
+      "h": "a32db668518c",
+      "t": "각 배지에는 고정한 시점 이후의 변화가 표시됩니다. 마우스를 올리면 고정한 값이 표시됩니다."
+    },
+    "mod:posthog-pin-baseline:points.2": {
+      "h": "bf091a780e75",
+      "t": "필터, 변수 또는 날짜를 변경하거나 보기를 닫거나 Clear baseline을 선택하면 기준값이 삭제됩니다."
+    },
+    "mod:posthog-pin-baseline:howTo": {
+      "h": "1c8ece2e7f50",
+      "t": "숫자 타일이 모두 로드될 때까지 기다린 다음 Customize → Pin baseline을 선택하세요. Edit 메뉴가 보이면 Edit → Pin baseline을 선택해도 됩니다. 비교하려면 새로고침하고, 기준값을 삭제하려면 Clear baseline을 선택하세요."
+    },
+    "mod:univer-keep-latest:intro": {
+      "h": "3962ceee28fb",
+      "t": "각 ID에서 가장 최근 레코드만 남기고, 이전 행은 따로 저장하며, 확실하지 않은 항목은 추측하지 않고 검토 대상으로 보냅니다."
+    },
+    "mod:univer-keep-latest:points.0": {
+      "h": "a702f5d42c60",
+      "t": "미리보기에서 시트를 만들기 전에 어떤 레코드가 남을지 확인할 수 있습니다. ID는 대소문자와 값 유형까지 포함해 정확히 일치해야 합니다."
+    },
+    "mod:univer-keep-latest:points.1": {
+      "h": "d1e3f153bbd1",
+      "t": "날짜가 같거나 날짜가 유효하지 않거나 ID가 없는 레코드는 어느 것이 최신인지 추측하지 않고 Review dates에서 확인할 수 있습니다."
+    },
+    "mod:univer-keep-latest:points.2": {
+      "h": "3d3ddd87c7c7",
+      "t": "Create sheets는 값과 서식을 Latest records 및 Excluded rows에 복사합니다. 원본은 그대로 유지되며, 실행 취소 한 번으로 결과 시트 세 개를 모두 삭제할 수 있습니다."
+    },
+    "mod:univer-keep-latest:howTo": {
+      "h": "c8f229e3a1a2",
+      "t": "헤더를 포함해 표를 선택하고 마우스 오른쪽 버튼을 클릭한 다음 Keep latest를 선택하세요. ID 열과 날짜 열을 지정한 뒤 Create sheets를 클릭하세요."
+    },
+    "mod:actual-budget-check-balances:intro": {
+      "h": "f569348f8b2f",
+      "t": "YNAB 예산을 가져오기 전에 계정 잔액이 거래 내역과 일치하지 않는지 확인하세요."
+    },
+    "mod:actual-budget-check-balances:points.0": {
+      "h": "d3c5a9ca5bb1",
+      "t": "이 검사는 최대 50 MB 크기의 전체 plan JSON 파일을 로컬에서 읽습니다. 계획을 가져오지는 않습니다."
+    },
+    "mod:actual-budget-check-balances:points.1": {
+      "h": "c391c82d5fb7",
+      "t": "차이가 있는 계정이 먼저 표시됩니다. 합계에는 시작 잔액과 미래 거래가 포함되며, 분할 거래는 한 번만 계산됩니다."
+    },
+    "mod:actual-budget-check-balances:howTo": {
+      "h": "92704759f62f",
+      "t": "Import my budget → nYNAB → Check balances without importing을 선택하고 내보낸 파일을 지정하세요."
+    },
+    "mod:actual-budget-find-repeats:intro": {
+      "h": "fa55b3135079",
+      "t": "삭제하지 않고 중복으로 입력했을 수 있는 결제와 입금을 찾아보세요."
+    },
+    "mod:actual-budget-find-repeats:points.0": {
+      "h": "4a6cca0a3cf0",
+      "t": "일치하는 항목은 계정, 날짜, 수취인 및 금액이 같습니다."
+    },
+    "mod:actual-budget-find-repeats:points.1": {
+      "h": "412558eae86d",
+      "t": "똑같은 결제 두 건이 모두 실제 거래일 수 있습니다. 하나를 삭제하기 전에 영수증이나 은행 명세서를 확인하세요."
+    },
+    "mod:actual-budget-find-repeats:howTo": {
+      "h": "c4d736246f76",
+      "t": "검색어와 필터를 지운 다음 계정 메뉴에서 Find possible duplicates를 선택하세요."
+    },
+    "mod:clips-copy-chapters:intro": {
+      "h": "41c7fcfd0b19",
+      "t": "편집된 영상에 맞는 타임스탬프가 포함된 챕터 목록을 복사하세요."
+    },
+    "mod:clips-copy-chapters:points.0": {
+      "h": "ce5f71db4c16",
+      "t": "잘라낸 뒤 시간을 다시 계산하지 않고 목록을 영상 설명에 바로 붙여넣을 수 있습니다."
+    },
+    "mod:clips-copy-chapters:points.1": {
+      "h": "307ead4bd026",
+      "t": "숨겨진 챕터는 목록에서 제외됩니다. 첫 챕터가 나중에 시작하면 타임스탬프 0에 도입부가 추가됩니다."
+    },
+    "mod:clips-copy-chapters:howTo": {
+      "h": "629285a66d61",
+      "t": "Copy chapters를 선택하고 타임스탬프를 확인한 다음 목록을 복사하세요."
+    },
+    "mod:clips-loop-selection:intro": {
+      "h": "088149e42471",
+      "t": "재생 헤드를 매번 되돌리지 않고 까다로운 대사를 다시 들어보세요."
+    },
+    "mod:clips-loop-selection:points.0": {
+      "h": "47b677e8003e",
+      "t": "대본에서 단어를 선택해 구간을 표시할 수 있습니다."
+    },
+    "mod:clips-loop-selection:points.1": {
+      "h": "5d4c547d086f",
+      "t": "구간이 끝날 때마다 선택한 첫 단어부터 다시 재생됩니다."
+    },
+    "mod:clips-loop-selection:howTo": {
+      "h": "45535b9d86da",
+      "t": "단어를 선택하고 Loop selection을 선택하세요. 중지하려면 Escape를 누르세요."
+    },
+    "mod:design-check-tap-zones:intro": {
+      "h": "c184dd47ae3b",
+      "t": "너무 작거나 서로 겹치는 터치 영역을 강조 표시해 휴대폰 레이아웃의 문제를 테스트할 때까지 놓치지 않게 합니다."
+    },
+    "mod:design-check-tap-zones:points.0": {
+      "h": "dbe720cb0925",
+      "t": "문제가 표시된 터치 영역만 강조되므로 화면의 나머지 부분도 읽기 쉽습니다."
+    },
+    "mod:design-check-tap-zones:howTo": {
+      "h": "b85606503f38",
+      "t": "미리보기 검사에서 Check tap zones를 켜면 작거나 겹치는 터치 영역이 강조 표시됩니다."
+    },
+    "mod:design-stress-text:intro": {
+      "h": "9fb25e45d554",
+      "t": "디자인을 바꾸지 않고도 번역된 텍스트처럼 라벨을 약 35% 늘렸을 때 여전히 맞는지 확인할 수 있습니다."
+    },
+    "mod:design-stress-text:points.0": {
+      "h": "a82162c91ffe",
+      "t": "텍스트 확장은 미리보기에서만 적용되며 디자인 자체는 변경되지 않습니다."
+    },
+    "mod:design-stress-text:howTo": {
+      "h": "62a010d85f9b",
+      "t": "미리보기 검사에서 Stress text를 켜면 라벨이 35% 늘어나 잘리거나 줄바꿈되는지 확인할 수 있습니다."
+    },
+    "mod:drawdb-copy-join:intro": {
+      "h": "0f7fce7037e4",
+      "t": "필요하면 중간 테이블을 거쳐 다이어그램의 두 테이블을 잇는 가장 짧은 SQL 조인을 확인하세요. 결과를 복사해 직접 쿼리에 사용할 수 있습니다."
+    },
+    "mod:drawdb-copy-join:points.0": {
+      "h": "eae3ced783b2",
+      "t": "이 모드는 두 테이블 사이에서 가장 짧은 외래 키 경로를 따라 FROM 및 JOIN 절을 만듭니다."
+    },
+    "mod:drawdb-copy-join:points.1": {
+      "h": "74c92e35fa7a",
+      "t": "가장 짧은 경로가 여러 개라면 사용할 외래 키를 선택하세요. 병렬 키는 각각 별도로 표시됩니다."
+    },
+    "mod:drawdb-copy-join:points.2": {
+      "h": "cd9582ad9568",
+      "t": "식별자 인용 방식은 다이어그램에 설정된 데이터베이스를 따릅니다."
+    },
+    "mod:drawdb-copy-join:points.3": {
+      "h": "e09b427d6f3c",
+      "t": "테이블을 잇는 외래 키 경로가 없으면 대화상자에 안내가 표시되고 복사할 항목이 없습니다."
+    },
+    "mod:drawdb-copy-join:howTo": {
+      "h": "ca7da2bdced1",
+      "t": "Copy join을 열고 From table과 To table을 선택한 다음, 요청되면 외래 키 경로를 고르세요. Copy SQL을 클릭하세요."
+    },
+    "mod:drawdb-find-unindexed-keys:intro": {
+      "h": "4e27b38cfabc",
+      "t": "일치하는 인덱스가 없는 외래 키와 각 키가 참조하는 자식 열 및 부모 테이블을 나열합니다. 인덱스는 외래 키 열을 지정된 순서대로 첫 부분에 포함할 때만 일치하는 것으로 간주됩니다."
+    },
+    "mod:drawdb-find-unindexed-keys:points.0": {
+      "h": "3a30a1a035eb",
+      "t": "헤더에는 누락된 항목 수가 표시됩니다. 예를 들어 다이어그램의 외래 키 중 일치하는 인덱스가 없는 키가 몇 개인지 확인할 수 있습니다."
+    },
+    "mod:drawdb-find-unindexed-keys:points.1": {
+      "h": "71d38a496969",
+      "t": "각 누락 항목에는 인덱스를 만들어야 할 자식 테이블과 열, 그리고 참조하는 부모 테이블이 표시됩니다."
+    },
+    "mod:drawdb-find-unindexed-keys:points.2": {
+      "h": "872e294f8de7",
+      "t": "모든 키에 인덱스가 있으면 대화상자에 안내가 표시됩니다. 다이어그램에 외래 키가 없으면 확인할 항목이 없다고 표시됩니다."
+    },
+    "mod:drawdb-find-unindexed-keys:howTo": {
+      "h": "a9ab67b54353",
+      "t": "Find unindexed keys를 열어 목록을 확인하세요. 목록에 표시된 열을 지정된 순서대로 시작하는 인덱스를 각각 만드세요."
+    },
+    "mod:stackedit-paste-table:intro": {
+      "h": "55f2bff79138",
+      "t": "표 계산 프로그램의 셀을 Markdown 문서에 붙여넣어 표 구분선을 직접 입력하지 않아도 됩니다."
+    },
+    "mod:stackedit-paste-table:points.0": {
+      "h": "269af4663313",
+      "t": "첫 번째 행은 헤더가 되고 줄 바꿈은 셀 안에 유지됩니다."
+    },
+    "mod:stackedit-paste-table:points.1": {
+      "h": "542c722e2bad",
+      "t": "일반 텍스트는 그대로 유지됩니다. 표의 경우 행과 열이 각각 두 개 이상인 사각형 영역을 복사하세요."
+    },
+    "mod:stackedit-paste-table:howTo": {
+      "h": "1d139324f617",
+      "t": "표 계산 프로그램에서 범위를 복사해 StackEdit 편집기에 붙여넣으세요."
+    },
+    "mod:stackedit-check-anchors:intro": {
+      "h": "a0f441a14b0c",
+      "t": "제목을 바꾼 뒤 작동하지 않게 된 링크를 찾아보세요."
+    },
+    "mod:stackedit-check-anchors:points.0": {
+      "h": "7bc3cdb6f03f",
+      "t": "목록에서 깨진 링크를 선택하면 수정이 필요한 위치로 이동할 수 있습니다."
+    },
+    "mod:stackedit-check-anchors:points.1": {
+      "h": "3d82ebc9823f",
+      "t": "이 검사는 현재 미리보기 안의 섹션 링크만 확인합니다."
+    },
+    "mod:stackedit-check-anchors:howTo": {
+      "h": "3bb9860e6a92",
+      "t": "미리보기에서 섹션 링크를 마우스 오른쪽 버튼으로 클릭하고 Check anchors를 선택하세요."
+    },
+    "mod:mermaid-rename-node:intro": {
+      "h": "9660f825a395",
+      "t": "변경되는 모든 줄을 확인한 후에만 순서도 노드 ID를 바꾸세요."
+    },
+    "mod:mermaid-rename-node:points.0": {
+      "h": "3316607e7d47",
+      "t": "미리 보기에서 이름을 바꾸기 전에 영향을 받는 모든 줄을 확인할 수 있습니다."
+    },
+    "mod:mermaid-rename-node:howTo": {
+      "h": "daa3cab87d49",
+      "t": "이름 바꾸기를 시작한 다음 확인하기 전에 영향을 받는 모든 줄을 살펴보세요."
+    },
+    "mod:mermaid-number-edges:intro": {
+      "h": "8c2dd72df824",
+      "t": "순서도 화살표 옆의 번호를 클릭하면 해당 화살표의 코드 줄로 바로 이동합니다."
+    },
+    "mod:mermaid-number-edges:points.0": {
+      "h": "b6ed9db7e1b2",
+      "t": "이제 클릭한 화살표를 찾으려고 소스 코드를 검색할 필요가 없습니다."
+    },
+    "mod:mermaid-number-edges:howTo": {
+      "h": "965b1b8ba737",
+      "t": "순서도 화살표 옆의 번호를 클릭하면 해당 코드 줄로 이동합니다."
+    },
+    "mod:plannotator-check-overlaps:intro": {
+      "h": "d3cd229dac0c",
+      "t": "피드백을 보내기 전에 같은 단어를 수정한 초안이 서로 충돌하는지 확인하세요. 삭제가 포함된 충돌만 표시되므로 댓글은 자유롭게 겹칠 수 있습니다."
+    },
+    "mod:plannotator-check-overlaps:points.0": {
+      "h": "836ecbf6f76d",
+      "t": "주석 패널 헤더의 버튼에 충돌하는 쌍의 개수가 표시됩니다."
+    },
+    "mod:plannotator-check-overlaps:points.1": {
+      "h": "c72fbc6e0287",
+      "t": "버튼을 클릭하면 각 쌍을 차례로 보여 주며, 겹치는 단어에는 밑줄이 표시되고 두 주석 카드에는 윤곽선이 표시됩니다."
+    },
+    "mod:plannotator-check-overlaps:points.2": {
+      "h": "3b62438224ad",
+      "t": "강조 표시를 지우려면 Escape를 누르세요."
+    },
+    "mod:plannotator-check-overlaps:points.3": {
+      "h": "d9b2771141c8",
+      "t": "이 모드가 대상으로 하는 고정된 Plannotator 버전에서만 작동합니다. 다른 버전에서는 컨트롤이 표시되지 않습니다."
+    },
+    "mod:plannotator-check-overlaps:howTo": {
+      "h": "86f00b513cba",
+      "t": "주석 패널을 열고 Check overlaps 버튼을 클릭하면 충돌 쌍을 차례로 확인할 수 있습니다."
+    },
+    "mod:plannotator-check-anchors:intro": {
+      "h": "fed6fd543d60",
+      "t": "계획 Markdown에서 연결되지 않는 링크를 찾아 각 링크로 바로 이동하세요. 잘못된 제목 앵커와 없는 상대 파일 링크를 확인하며, 외부 링크는 건너뜁니다."
+    },
+    "mod:plannotator-check-anchors:points.0": {
+      "h": "441881a05b72",
+      "t": "버튼에 발견된 끊어진 링크의 개수가 표시됩니다."
+    },
+    "mod:plannotator-check-anchors:points.1": {
+      "h": "b8b73ee08b17",
+      "t": "버튼을 클릭하면 Markdown 편집기에서 다음 끊어진 링크를 선택하고 해당 위치로 스크롤합니다."
+    },
+    "mod:plannotator-check-anchors:points.2": {
+      "h": "14b654962a62",
+      "t": "코드 안의 링크는 무시하며, 제목 앵커는 GitHub 방식으로 일치 여부를 확인합니다."
+    },
+    "mod:plannotator-check-anchors:points.3": {
+      "h": "d9b2771141c8",
+      "t": "이 모드가 대상으로 하는 고정된 Plannotator 버전에서만 작동합니다. 다른 버전에서는 컨트롤이 표시되지 않습니다."
+    },
+    "mod:plannotator-check-anchors:howTo": {
+      "h": "894e42929e7e",
+      "t": "Check anchors 버튼을 클릭하면 끊어진 링크를 하나씩 확인할 수 있습니다."
+    },
+    "mod:open-webui-compare-answers:intro": {
+      "h": "cd0fdb51b3e2",
+      "t": "같은 프롬프트에 대한 두 답변에서 정확히 무엇이 달라졌는지 확인하세요."
+    },
+    "mod:open-webui-compare-answers:points.0": {
+      "h": "25830e80bae9",
+      "t": "단어 단위로 비교해 작은 표현 차이를 찾거나, 줄 단위로 전환해 긴 수정 내용을 살펴보세요."
+    },
+    "mod:open-webui-compare-answers:points.1": {
+      "h": "13b408ec529b",
+      "t": "채팅에서 답변을 복사하지 않고도 비교할 다른 답변을 선택할 수 있습니다."
+    },
+    "mod:open-webui-compare-answers:howTo": {
+      "h": "c82690f07efa",
+      "t": "채팅을 저장하고 답변 옆의 Compare answers를 선택한 다음 Compare with에서 다른 답변을 고르세요."
+    },
+    "mod:open-webui-collect-code:intro": {
+      "h": "79d0b5db7ba9",
+      "t": "답변 하나에 있는 모든 코드 블록을 Markdown 파일 하나로 저장하세요."
+    },
+    "mod:open-webui-collect-code:points.0": {
+      "h": "8a1fcf5de7a7",
+      "t": "블록이 읽는 순서대로 정렬되므로 설정 명령과 예제를 함께 볼 수 있습니다."
+    },
+    "mod:open-webui-collect-code:points.1": {
+      "h": "de228c7d3479",
+      "t": "번호가 붙은 제목으로 각 블록을 쉽게 찾을 수 있으며, 파일 확장자는 언어 라벨을 기준으로 정해집니다."
+    },
+    "mod:open-webui-collect-code:howTo": {
+      "h": "baafef384cfe",
+      "t": "코드 블록이 포함된 답변에서 Collect code를 선택하세요."
+    },
+    "mod:svgedit-select-matching-paint:intro": {
+      "h": "348e5b8971d5",
+      "t": "도형을 선택한 다음, 같은 단색 채우기나 윤곽선 색을 사용하는 다른 표시된 잠금 해제 도형을 모두 선택하세요. 그라데이션, 상속된 페인트 또는 단색 페인트가 없는 도형은 일치 항목에서 제외됩니다."
+    },
+    "mod:svgedit-select-matching-paint:points.0": {
+      "h": "df2bec367651",
+      "t": "선택한 도형에 단색 채우기와 단색 선이 모두 있으면 Matching fill 또는 Matching stroke를 선택하세요."
+    },
+    "mod:svgedit-select-matching-paint:points.1": {
+      "h": "b08be51342db",
+      "t": "일치 여부는 명시적으로 지정된 단색의 정확한 값으로 판단합니다. 그라데이션, 없음, 투명 및 상속된 값은 제외됩니다."
+    },
+    "mod:svgedit-select-matching-paint:points.2": {
+      "h": "478c45472977",
+      "t": "잠금 상태이거나 숨겨져 있거나 불투명도가 0인 도형과 defs, clips, masks, patterns, gradients, markers 또는 symbols 안의 도형은 제외됩니다."
+    },
+    "mod:svgedit-select-matching-paint:howTo": {
+      "h": "ab940e449fc4",
+      "t": "단색 채우기나 선이 있는 도형을 선택한 다음 기본 메뉴나 캔버스 컨텍스트 메뉴에서 Select matching paint를 선택하세요."
+    },
+    "mod:graphviz-trace-branch:intro": {
+      "h": "707aadf6d094",
+      "t": "DOT 소스를 다시 쓰지 않고 선택한 노드에서 절대로 도달할 수 없는 렌더링된 노드를 확인하세요."
+    },
+    "mod:graphviz-trace-branch:points.0": {
+      "h": "12a8679d380a",
+      "t": "도달할 수 없는 노드는 제자리에서 흐리게 표시되며, Escape를 누르면 경로 표시가 지워집니다."
+    },
+    "mod:graphviz-trace-branch:howTo": {
+      "h": "bbd09f821c39",
+      "t": "렌더링된 노드를 마우스 오른쪽 버튼으로 클릭하면 도달할 수 없는 노드가 흐리게 표시됩니다. 지우려면 Escape를 누르세요."
+    },
+    "mod:graphviz-shortest-route:intro": {
+      "h": "ee4c0a895495",
+      "t": "렌더링된 그래프에서 두 노드 사이의 간선 수가 가장 적은 경로를 강조 표시해 확인하세요."
+    },
+    "mod:graphviz-shortest-route:points.0": {
+      "h": "1f22e6f6f1fc",
+      "t": "다이어그램에서 시작 노드와 목적지를 직접 선택할 수 있습니다."
+    },
+    "mod:graphviz-shortest-route:howTo": {
+      "h": "986730bb02cc",
+      "t": "시작 노드를 마우스 오른쪽 버튼으로 클릭하고 목적지를 클릭하면 최단 경로가 강조 표시됩니다."
+    },
+    "mod:jsoncrack-create-patch:intro": {
+      "h": "e9dd9650976c",
+      "t": "현재 JSON 문서와 붙여넣은 대상 버전을 표준 RFC 6902 JSON Patch로 변환하세요. 패치에는 다른 도구에서 재사용할 수 있는 add, remove 및 replace 작업이 나열됩니다."
+    },
+    "mod:jsoncrack-create-patch:points.0": {
+      "h": "7e4a06c58820",
+      "t": "대상 JSON을 편집하는 동안 작업 개수와 패치 미리 보기가 실시간으로 표시됩니다."
+    },
+    "mod:jsoncrack-create-patch:points.1": {
+      "h": "afde367cbe3a",
+      "t": "패치를 클립보드에 복사하거나 patch.json으로 다운로드하세요."
+    },
+    "mod:jsoncrack-create-patch:points.2": {
+      "h": "fd5ed9607c24",
+      "t": "문서가 동일하면 빈 패치가 생성됩니다. 어느 한쪽에 유효하지 않은 JSON이 있으면 패치 대신 오류가 표시됩니다."
+    },
+    "mod:jsoncrack-create-patch:howTo": {
+      "h": "00f6abfeab2d",
+      "t": "Tools 메뉴에서 Create patch를 선택하고 대상 JSON을 붙여넣은 다음 Copy patch 또는 Download patch.json을 사용하세요."
+    },
+    "mod:jsoncrack-find-outliers:intro": {
+      "h": "be2df0946f91",
+      "t": "객체 배열을 마우스 오른쪽 버튼으로 클릭하면 나머지 항목의 패턴과 다른 항목을 찾을 수 있습니다. 각 결과에는 빠르게 이동할 수 있도록 누락되거나 추가되었거나 잘못 입력된 키가 표시됩니다."
+    },
+    "mod:jsoncrack-find-outliers:points.0": {
+      "h": "7c2812ea49b3",
+      "t": "대부분의 객체에 있는 키의 누락, 일부 객체에만 있는 추가 키, 해당 키의 일반적인 유형과 다른 값 유형을 표시합니다. 비교하려면 배열에 객체가 두 개 이상 있어야 합니다."
+    },
+    "mod:jsoncrack-find-outliers:points.1": {
+      "h": "cdf1bdaf3f78",
+      "t": "표시줄에서 Prev와 Next로 결과를 차례로 살펴볼 수 있으며, 각 결과의 배열 경로, 인덱스 및 이유가 표시됩니다."
+    },
+    "mod:jsoncrack-find-outliers:points.2": {
+      "h": "99a5c33235e1",
+      "t": "Escape를 누르면 문서를 변경하지 않고 강조 표시와 표시줄을 닫습니다."
+    },
+    "mod:jsoncrack-find-outliers:howTo": {
+      "h": "e81c81cb4f1f",
+      "t": "그래프나 편집기에서 배열을 마우스 오른쪽 버튼으로 클릭하고 Find outliers를 선택하세요. 해당 배열만 확인하려면 Find outliers in the array를 선택하세요. 지우려면 Escape를 누르세요."
+    },
+    "mod:dbeaver-compare-results:intro": {
+      "h": "568e44724484",
+      "t": "두 개의 열린 쿼리 결과를 다시 실행하지 않고 추가되거나 삭제되거나 변경된 값을 찾으세요."
+    },
+    "mod:dbeaver-compare-results:points.0": {
+      "h": "d8ff08ef711f",
+      "t": "두 결과에서 모두 값이 비어 있지 않고 중복되지 않는 열을 기준으로 행을 연결합니다."
+    },
+    "mod:dbeaver-compare-results:points.1": {
+      "h": "cc8b506d3a4b",
+      "t": "비교는 읽기 전용입니다. 그리드에 일부 행만 로드된 경우 해당 행만 비교합니다."
+    },
+    "mod:dbeaver-compare-results:howTo": {
+      "h": "ad8fb77f74f3",
+      "t": "시작 그리드를 마우스 오른쪽 버튼으로 클릭하고 Compare results를 선택하세요. 다른 결과와 키 열을 고르세요."
+    },
+    "mod:figcraft-check-tap-zones:intro": {
+      "h": "2dc74a797122",
+      "t": "누군가 프로토타입을 테스트하기 전에 탭 영역을 점검하고, 너무 작거나 겹치는 영역으로 바로 이동하세요."
+    },
+    "mod:figcraft-check-tap-zones:points.0": {
+      "h": "6b62dc1f0432",
+      "t": "최소 대상 크기를 44 px 또는 48 px로 설정하세요. 크기가 부족한 핫스팟과 최소 터치 영역이 서로 겹치는 항목만 강조 표시됩니다."
+    },
+    "mod:figcraft-check-tap-zones:points.1": {
+      "h": "d04da2fe66eb",
+      "t": "표시된 핫스팟이나 쌍을 클릭하거나 Previous와 Next로 이동해 캔버스에서 해당 위치를 확인하세요."
+    },
+    "mod:figcraft-check-tap-zones:points.2": {
+      "h": "64f51dd5bcac",
+      "t": "점검을 지워도 문서와 실행 취소 기록은 그대로 유지됩니다."
+    },
+    "mod:figcraft-check-tap-zones:howTo": {
+      "h": "1831e0544dbb",
+      "t": "Dev Mode의 Inspect → Measurements에서 Check tap zones를 선택하세요. 윤곽선을 지우려면 Escape를 누르세요."
+    },
+    "mod:openpencil-preview-breakpoints:intro": {
+      "h": "c65497acbc83",
+      "t": "버튼이 줄바꿈되거나 보기 나쁘게 쌓이기 전에 자동 레이아웃 프레임 하나를 휴대폰, 태블릿, 데스크톱 너비로 나란히 비교하세요."
+    },
+    "mod:openpencil-preview-breakpoints:points.0": {
+      "h": "a22b7681c925",
+      "t": "현재 텍스트, 글꼴 및 레이아웃 규칙을 사용해 자동 레이아웃 프레임 하나를 휴대폰(390 px), 태블릿(768 px), 데스크톱(1280 px) 너비로 나란히 볼 수 있습니다."
+    },
+    "mod:openpencil-preview-breakpoints:points.1": {
+      "h": "2963d26f4155",
+      "t": "배포하기 전에 각 너비에서 레이아웃이 어디서 줄바꿈되거나 보기 나쁘게 쌓이는지 정확히 확인할 수 있습니다."
+    },
+    "mod:openpencil-preview-breakpoints:points.2": {
+      "h": "c61bb359c11c",
+      "t": "미리 보기는 파일, 내보내기 결과 및 실행 취소 기록을 변경하지 않습니다. 화면이 작으면 스크롤해 세 가지 크기를 모두 확인하세요."
+    },
+    "mod:openpencil-preview-breakpoints:points.3": {
+      "h": "2731f0ab9fdb",
+      "t": "선택된 자동 레이아웃 프레임이 하나 필요합니다. 편집 화면으로 돌아가려면 Escape를 누르세요."
+    },
+    "mod:openpencil-preview-breakpoints:howTo": {
+      "h": "094609c975c4",
+      "t": "자동 레이아웃 프레임 하나를 선택하고 View → Preview breakpoints를 선택하세요. 편집 화면으로 돌아가려면 Escape를 누르세요."
+    },
+    "mod:openslide-speaker-teleprompter:intro": {
+      "h": "0ed280e33b36",
+      "t": "현재 슬라이드, 다음 슬라이드와 경과 시간을 계속 보면서 스크롤 화면에서 발표자 노트를 읽으세요. 이 창에는 노트가 표시되므로, 별도의 청중 보기 화면을 사용해 발표하세요."
+    },
+    "mod:openslide-speaker-teleprompter:points.0": {
+      "h": "8a8038cce836",
+      "t": "노트 글자 크기를 20~72 px로 조정하고, 직접 스크롤하거나 Auto-scroll에서 1x, 1.5x, 2x 또는 0.5x를 선택해 자동으로 스크롤하세요."
+    },
+    "mod:openslide-speaker-teleprompter:points.1": {
+      "h": "da780dbd8858",
+      "t": "일시 정지를 누르면 경과 시간은 계속 흐르고 스크롤만 멈춥니다. 따라잡는 동안에도 시간 측정은 계속됩니다."
+    },
+    "mod:openslide-speaker-teleprompter:points.2": {
+      "h": "d65d32f80f10",
+      "t": "화살표 키나 슬라이드 버튼으로 이동한 다음 Exit 또는 Escape를 누르면 처음 슬라이드 위치에서 편집기로 돌아갑니다."
+    },
+    "mod:openslide-speaker-teleprompter:howTo": {
+      "h": "e8a4ae4a1a22",
+      "t": "슬라이드에 발표자 노트를 추가한 다음 Present 옆 화살표에서 Present → Speaker teleprompter를 선택하세요."
+    },
+    "mod:hyperframes-zoom-clicks:intro": {
+      "h": "312bac9844f8",
+      "t": "녹화 클릭 로그를 확대/축소 키프레임으로 바꿔 클릭한 컨트롤을 확대하세요. 지정된 형식의 로그를 제공해야 하며, 먼저 녹화의 기존 위치, 배율 또는 회전 편집을 제거해야 합니다."
+    },
+    "mod:hyperframes-zoom-clicks:points.0": {
+      "h": "28e3113f0078",
+      "t": "시간, x, y 필드가 숫자로 된 JSON 배열 또는 time,x,y 헤더가 있는 CSV를 제공하세요. 최대 20,000행까지 지원합니다."
+    },
+    "mod:hyperframes-zoom-clicks:points.1": {
+      "h": "bfb93bd69ab2",
+      "t": "시간은 원본 녹화 시작부터의 초 단위이고 좌표는 왼쪽 위에서부터 픽셀 단위입니다. 잘리거나 재생 속도가 변경된 클립에는 화면에 보이는 원본 구간이 적용됩니다."
+    },
+    "mod:hyperframes-zoom-clicks:points.2": {
+      "h": "17708cc29439",
+      "t": "0.85초 이내에 빠르게 이어진 클릭은 첫 클릭을 중심으로 하나의 확대 효과를 공유하며, 화면에 보이는 구간 밖의 클릭은 건너뜁니다."
+    },
+    "mod:hyperframes-zoom-clicks:points.3": {
+      "h": "7081e9cb852f",
+      "t": "Studio에서 실행 취소를 누르면 가져온 내용 전체가 한 번에 제거됩니다."
+    },
+    "mod:hyperframes-zoom-clicks:howTo": {
+      "h": "1f98acb23e02",
+      "t": "녹화를 선택하고 클립이나 키프레임을 오른쪽 클릭한 다음 Zoom clicks…를 선택하세요. 이어서 녹화 파일과 함께 저장된 클릭 로그를 선택하세요."
+    },
+    "mod:pdfcraft-interleave-scans:intro": {
+      "h": "3ba5e125e0d7",
+      "t": "앞면과 뒷면을 따로 스캔한 파일을 읽는 순서에 맞춰 PDF 하나로 합치세요."
+    },
+    "mod:pdfcraft-interleave-scans:points.0": {
+      "h": "ad01c4f2402d",
+      "t": "뒷면이 마지막 페이지부터 나왔다면 기본 설정이 순서를 자동으로 뒤집어 줍니다."
+    },
+    "mod:pdfcraft-interleave-scans:points.1": {
+      "h": "c00c96f641a4",
+      "t": "합치기 전에 앞뒤로 번갈아 표시되는 미리보기 이미지를 확인하세요. 더 긴 묶음에 남는 페이지는 끝에 추가됩니다."
+    },
+    "mod:pdfcraft-interleave-scans:howTo": {
+      "h": "9adef328d5ac",
+      "t": "Combine files에 두 스캔 파일을 추가하고 Order → Interleave scans를 선택하세요."
+    },
+    "mod:pdfcraft-split-spreads:intro": {
+      "h": "b9b02284c388",
+      "t": "펼쳐진 책을 스캔한 파일을 한 번에 한 페이지씩 읽을 수 있는 PDF로 바꾸세요."
+    },
+    "mod:pdfcraft-split-spreads:points.0": {
+      "h": "05ed415192c4",
+      "t": "분할선을 책등에 맞춘 다음, 여러 펼침면에서 같은 위치로 잘리는지 확인하세요."
+    },
+    "mod:pdfcraft-split-spreads:points.1": {
+      "h": "664b0774cf8b",
+      "t": "왼쪽에서 오른쪽 또는 오른쪽에서 왼쪽으로 읽는 순서를 선택하세요. 원본 PDF는 그대로 유지됩니다."
+    },
+    "mod:pdfcraft-split-spreads:howTo": {
+      "h": "70061f967fd8",
+      "t": "Organize pages에서 Crop pages 옆 More를 열고 Split spreads를 선택하세요."
+    },
+    "mod:jspaint-mirror-brush:intro": {
+      "h": "0bce556a62c9",
+      "t": "브러시 한 번으로 나비의 양쪽 날개를 그리세요."
+    },
+    "mod:jspaint-mirror-brush:points.0": {
+      "h": "11a153269830",
+      "t": "왼쪽과 오른쪽, 위와 아래를 각각 또는 동시에 대칭으로 그려 네 방향 패턴을 만들 수 있습니다."
+    },
+    "mod:jspaint-mirror-brush:points.1": {
+      "h": "ac281f0bdff7",
+      "t": "점선 안내선으로 획이 만나는 위치를 확인하세요. 실행 취소 한 번으로 획의 복사본이 모두 제거됩니다."
+    },
+    "mod:jspaint-mirror-brush:howTo": {
+      "h": "6dc4eb2041ed",
+      "t": "Brush를 선택하고 브러시 옵션에서 Mirror Horizontal, Mirror Vertical 또는 둘 다 켜세요."
+    },
+    "mod:jspaint-tile-preview:intro": {
+      "h": "c2729c834abf",
+      "t": "반복 패턴을 그리면서 가장자리가 맞지 않는 부분을 확인하세요."
+    },
+    "mod:jspaint-tile-preview:points.0": {
+      "h": "c26942a37338",
+      "t": "가운데 타일에 그리면 주변의 여덟 타일이 모두 바뀌는 것을 확인할 수 있습니다."
+    },
+    "mod:jspaint-tile-preview:points.1": {
+      "h": "bc3e03210291",
+      "t": "미리보기는 캔버스 크기를 바꾸지 않으므로 저장하면 편집 내용이 반영된 원래 타일이 저장됩니다."
+    },
+    "mod:jspaint-tile-preview:howTo": {
+      "h": "5ae26717cf68",
+      "t": "View → Tile Preview를 선택하세요. 일반 캔버스로 돌아가려면 Escape를 누르세요."
+    },
+    "mod:deckcraft-estimate-pacing:intro": {
+      "h": "a3cb42368d7d",
+      "t": "사람들 앞에서 발표 시간이 초과되기 전에, 설정한 시간보다 발표에 오래 걸리는 슬라이드를 확인하세요."
+    },
+    "mod:deckcraft-estimate-pacing:points.0": {
+      "h": "b4d8237f275b",
+      "t": "각 결과의 계산 기준을 확인할 수 있습니다. 분당 130단어를 기준으로 하며, 시간이 지정되지 않은 슬라이드에는 1분을 배정합니다."
+    },
+    "mod:deckcraft-estimate-pacing:points.1": {
+      "h": "124fed03dc3c",
+      "t": "결과를 선택하면 해당 발표자 노트가 열립니다. Previous와 Next로 결과 사이를 이동하세요."
+    },
+    "mod:deckcraft-estimate-pacing:points.2": {
+      "h": "a090a0643c4e",
+      "t": "이 검사는 내용을 수정하지 않습니다. 노트를 편집한 뒤 다시 실행하세요."
+    },
+    "mod:deckcraft-estimate-pacing:howTo": {
+      "h": "c2343d668984",
+      "t": "발표자 노트에서 오른쪽 클릭하거나 Slide Show → Estimate pacing을 선택하세요. Esc를 누르면 원래 선택 항목으로 돌아갑니다."
+    },
+    "mod:deckcraft-flag-overflow:intro": {
+      "h": "15592653f449",
+      "t": "자동 맞춤으로 가능한 한 줄였는데도 텍스트 상자 경계를 넘치는 부분으로 이동하세요."
+    },
+    "mod:deckcraft-flag-overflow:points.0": {
+      "h": "6c6547217228",
+      "t": "검사는 자동 맞춤 후 실제 텍스트 프레임에 배치된 줄을 기준으로 합니다. 결과를 선택하면 해당 슬라이드의 텍스트 상자가 열립니다."
+    },
+    "mod:deckcraft-flag-overflow:points.1": {
+      "h": "b1dd1a7730b4",
+      "t": "내용을 수정하지 않습니다. 텍스트나 상자 크기를 바꾼 뒤 다시 실행하세요."
+    },
+    "mod:deckcraft-flag-overflow:howTo": {
+      "h": "f62f3eb4705c",
+      "t": "Slide Sorter → Flag overflow를 여세요. Esc를 누르면 원래 선택 항목으로 돌아갑니다."
+    },
+    "mod:wordcraft-check-acronyms:intro": {
+      "h": "8e943fdc2789",
+      "t": "처음 등장할 때 바로 옆 괄호 안에 풀어 쓴 형태가 없는 짧은 대문자 용어를 나열합니다. 결과를 선택하면 처음 등장한 위치로 이동해 문맥을 확인할 수 있습니다."
+    },
+    "mod:wordcraft-check-acronyms:points.0": {
+      "h": "656eb9aba5c6",
+      "t": "service level agreement (SLA)와 SLA (service level agreement)처럼 정의가 어느 순서로 나와도 인식합니다."
+    },
+    "mod:wordcraft-check-acronyms:points.1": {
+      "h": "9651f41180d6",
+      "t": "각 용어의 첫 등장만 표시하며, 제목 같은 모두 대문자인 줄은 건너뜁니다."
+    },
+    "mod:wordcraft-check-acronyms:points.2": {
+      "h": "0f4a527ef914",
+      "t": "제안된 항목을 문맥에 맞게 확인하세요. 바로 옆 괄호 안에 있는 정의만 풀어 쓴 형태로 인정됩니다."
+    },
+    "mod:wordcraft-check-acronyms:points.3": {
+      "h": "38fdd346ffa9",
+      "t": "내용은 수정되지 않으며, Escape를 누르면 원래 선택 항목으로 돌아갑니다."
+    },
+    "mod:wordcraft-check-acronyms:howTo": {
+      "h": "26937040d51b",
+      "t": "Review → Check acronyms를 선택한 다음 결과를 선택하거나 Previous와 Next를 사용해 첫 등장 부분을 강조 표시하세요. Escape를 누르면 원래 선택 항목으로 돌아갑니다."
+    },
+    "mod:designcraft-size-cover:intro": {
+      "h": "763f2616fbda",
+      "t": "책의 앞표지, 책등, 뒷표지가 맞도록 표지 너비를 계산하세요."
+    },
+    "mod:designcraft-size-cover:points.0": {
+      "h": "91e12d3290fe",
+      "t": "책 내부 문서는 변경하지 않고, 인쇄소에 전달할 전체 치수와 접는 위치를 복사할 수 있습니다."
+    },
+    "mod:designcraft-size-cover:points.1": {
+      "h": "04767a072696",
+      "t": "계산은 한 가지 재단 크기의 무선 제본 책을 기준으로 합니다. 제본 여유 치수는 인쇄소에 확인하세요."
+    },
+    "mod:designcraft-size-cover:howTo": {
+      "h": "279477647163",
+      "t": "내부 문서를 열고 Layout → Size cover를 선택하세요. 용지 한 장의 두께와 도련을 입력하세요."
+    },
+    "mod:designcraft-weigh-copies:intro": {
+      "h": "1f63b6f50c2a",
+      "t": "소책자 한 권 또는 전체 인쇄분에 필요한 종이 무게를 계산하세요."
+    },
+    "mod:designcraft-weigh-copies:points.0": {
+      "h": "e73c5c87be19",
+      "t": "실제 페이지 크기를 기준으로 단면 인쇄와 양면 인쇄를 비교할 수 있습니다. 마지막 페이지가 홀수여도 종이 한 장이 사용됩니다."
+    },
+    "mod:designcraft-weigh-copies:points.1": {
+      "h": "d66d0b125924",
+      "t": "계산에는 잉크, 제본, 포장 무게가 포함되지 않습니다."
+    },
+    "mod:designcraft-weigh-copies:howTo": {
+      "h": "c73c91be3eb5",
+      "t": "Layout → Weigh copies를 선택하고 평방미터당 종이 무게(그램), 부수, 인쇄할 면을 입력하세요."
+    },
+    "mod:cadcraft-total-paths:intro": {
+      "h": "af166a7c6c44",
+      "t": "레이어별 경로 길이를 합산하고 총계를 복사해 절단 예상치를 계산하세요. 개체를 하나씩 측정할 필요가 없습니다."
+    },
+    "mod:cadcraft-total-paths:points.0": {
+      "h": "1748fa95cd1e",
+      "t": "먼저 개체를 선택하면 계산 범위를 제한할 수 있습니다. 선택하지 않으면 활성 공간의 숨겨진 레이어까지 모두 계산합니다."
+    },
+    "mod:cadcraft-total-paths:points.1": {
+      "h": "601d3c5087e8",
+      "t": "도면 단위로 선, 호, 원, 가벼운 폴리선을 계산합니다. 블록과 지원되지 않는 도형은 제외되며, 겹치는 부분은 각각 계산됩니다."
+    },
+    "mod:cadcraft-total-paths:points.2": {
+      "h": "7ff723040ba7",
+      "t": "계산해도 도면은 수정되지 않습니다."
+    },
+    "mod:cadcraft-total-paths:howTo": {
+      "h": "456123ffc147",
+      "t": "Tools → Total paths를 선택한 다음 레이어별 총계를 복사하세요."
+    },
+    "mod:cadcraft-group-circles:intro": {
+      "h": "5e7dca7a63ab",
+      "t": "원 지름을 비교하고 레이어별 중심 좌표를 복사해 가공 전에 구멍인지 확인하세요."
+    },
+    "mod:cadcraft-group-circles:points.0": {
+      "h": "0397901bdc8f",
+      "t": "지름을 펼쳐 도면 단위의 레이어, 핸들, 중심점을 확인하고, 전체 내역을 복사해 스프레드시트에 붙여 넣으세요."
+    },
+    "mod:cadcraft-group-circles:points.1": {
+      "h": "468016d6743e",
+      "t": "독립된 원만 계산됩니다. 선택하지 않으면 숨겨진 레이어를 포함해 활성 공간의 모든 레이어가 계산됩니다."
+    },
+    "mod:cadcraft-group-circles:howTo": {
+      "h": "fead62c5acff",
+      "t": "Tools → Group circles를 선택하세요. 범위를 좁히려면 먼저 개체를 선택하세요."
+    },
+    "mod:filmcraft-copy-chapters:intro": {
+      "h": "0474fcce5ffc",
+      "t": "타임라인 마커를 YouTube 챕터 목록으로 미리 보고, 마커가 YouTube 규칙을 충족하지 않으면 경고를 표시하세요. 미리보기가 유효할 때만 완성된 타임스탬프를 복사하세요."
+    },
+    "mod:filmcraft-copy-chapters:points.0": {
+      "h": "c8f774003590",
+      "t": "제목은 마커 이름, 댓글, 번호가 붙은 Chapter 제목 순으로 가져옵니다."
+    },
+    "mod:filmcraft-copy-chapters:points.1": {
+      "h": "e9710792f5f2",
+      "t": "YouTube 챕터는 최소 3개여야 하며, 첫 챕터는 00:00에서 시작해야 합니다. 마지막 챕터부터 시퀀스 끝까지를 포함해 각 챕터는 최소 10초여야 합니다. 이 규칙을 충족할 때까지 Copy timestamps가 비활성화됩니다."
+    },
+    "mod:filmcraft-copy-chapters:points.2": {
+      "h": "8dd5757c3bf8",
+      "t": "시퀀스 밖에 있는 마커는 먼저 안으로 옮겨야 합니다."
+    },
+    "mod:filmcraft-copy-chapters:howTo": {
+      "h": "dcbf8c6badf3",
+      "t": "Markers → Copy chapters를 선택하고 미리보기를 확인한 다음 Copy timestamps를 선택하세요. 취소하려면 Escape를 누르세요."
+    },
+    "mod:filmcraft-zoom-clicks:intro": {
+      "h": "71c95c3775dc",
+      "t": "기록된 클릭 위치와 시간을 붙여넣어 하나의 비디오 클립에 줌 키프레임을 추가하세요. 줌은 Motion에서 편집 가능한 Scale 및 Position 키프레임으로 유지되며, 전체 편집을 한 번에 실행 취소할 수 있습니다."
+    },
+    "mod:filmcraft-zoom-clicks:points.0": {
+      "h": "ed809bf0a6ce",
+      "t": "미리보기에는 적용 전에 번호가 매겨진 클릭 경로와 클릭 및 키프레임 개수가 표시됩니다."
+    },
+    "mod:filmcraft-zoom-clicks:points.1": {
+      "h": "54b9ae6ea6eb",
+      "t": "CSV 행을 초,x,y 형식으로 붙여넣으세요. 헤더는 생략할 수 있으며, x와 y는 왼쪽 위를 기준으로 0에서 1 사이의 값입니다. 클릭은 최대 500개까지 사용할 수 있고, 클릭 간격은 최소 0.1초여야 합니다."
+    },
+    "mod:filmcraft-zoom-clicks:points.2": {
+      "h": "43d5e744f0e5",
+      "t": "클립은 잠금 해제된 트랙에서 선택된 유일한 비디오 클립이어야 합니다. Motion이 켜져 있고 Uniform Scale이 켜져 있어야 하며 기존 Scale 또는 Position 키프레임이 없어야 합니다."
+    },
+    "mod:filmcraft-zoom-clicks:points.3": {
+      "h": "696ee4b915a2",
+      "t": "110%에서 250% 사이의 줌을 선택한 다음 Add keyframes를 선택하세요."
+    },
+    "mod:filmcraft-zoom-clicks:howTo": {
+      "h": "2334c4f6bae6",
+      "t": "잠금 해제된 비디오 클립 하나를 선택하고 Timeline 패널 메뉴에서 Zoom clicks를 선택하세요. CSV를 붙여넣고 Add keyframes를 선택하거나, 취소하려면 Escape를 누르세요."
+    },
+    "mod:soundcraft-select-alternates:intro": {
+      "h": "bb479b3bc59d",
+      "t": "각 음을 손으로 선택하지 않고도 일정한 MIDI 박자의 약박을 부드럽게 만들어 보세요."
+    },
+    "mod:soundcraft-select-alternates:points.0": {
+      "h": "6462ac44c350",
+      "t": "SoundCraft는 각 음높이를 따로 계산하므로 두 하이햇 사이에 킥이 있어도 패턴에 영향을 주지 않습니다."
+    },
+    "mod:soundcraft-select-alternates:points.1": {
+      "h": "771fa9141f30",
+      "t": "편집 전에 Escape를 눌러 이전 선택을 복원하거나, 벨로시티를 변경한 뒤 실행 취소하세요."
+    },
+    "mod:soundcraft-select-alternates:howTo": {
+      "h": "7b2381952aa8",
+      "t": "MIDI 편집기에서 Event → Select alternates를 선택하세요. 선택한 타격음을 약하게 하려면 Vel −10을 선택하세요."
+    },
+    "mod:soundcraft-strum-chords:intro": {
+      "h": "13d8c770ba82",
+      "t": "MIDI 코드를 음 사이에 약간의 간격을 두어 스트럼처럼 들리게 해 보세요."
+    },
+    "mod:soundcraft-strum-chords:points.0": {
+      "h": "1cbde6c30fb3",
+      "t": "낮은 음과 높은 음 중 어느 음을 먼저 시작할지 선택하고 간격을 틱 단위로 설정하세요."
+    },
+    "mod:soundcraft-strum-chords:points.1": {
+      "h": "87a464489c6c",
+      "t": "편집 범위를 좁히려면 음을 선택하세요. 아무것도 선택하지 않으면 클립의 모든 코드에 편집이 적용됩니다."
+    },
+    "mod:soundcraft-strum-chords:howTo": {
+      "h": "639daac39cfe",
+      "t": "MIDI 편집기에서 Event → Strum chords를 선택하세요. 변경을 적용하려면 Apply strum을 선택하고, 취소하려면 Escape를 누르세요."
+    },
+    "mod:materialcraft-find-dead-ends:intro": {
+      "h": "13ca7600d779",
+      "t": "출력에 도달하지 않는 머티리얼 그래프 분기로 이동해 그래프 안에 쓸모없는 작업이 숨지 않게 하세요."
+    },
+    "mod:materialcraft-find-dead-ends:points.0": {
+      "h": "c238d64264ca",
+      "t": "검사는 각 출력에서 거슬러 올라가 사용되지 않는 노드를 분기로 묶습니다. 분기를 선택하면 그래프에서 해당 위치가 표시됩니다."
+    },
+    "mod:materialcraft-find-dead-ends:points.1": {
+      "h": "ab01f16687c4",
+      "t": "주석은 무시되며 아무것도 삭제되지 않습니다. 검사로 편집되는 내용은 없습니다."
+    },
+    "mod:materialcraft-find-dead-ends:howTo": {
+      "h": "b4a9fb9ec1d8",
+      "t": "Tools → Find dead ends를 선택하세요. Previous와 Next로 결과를 이동하고, 원래 보기로 돌아가려면 Esc를 누르세요."
+    },
+    "mod:materialcraft-trace-impact:intro": {
+      "h": "3f08c02331cb",
+      "t": "상위 노드를 변경하기 전에 선택한 노드에서 영향을 받는 각 출력까지의 최단 경로를 확인하세요."
+    },
+    "mod:materialcraft-trace-impact:points.0": {
+      "h": "203df86454aa",
+      "t": "출력을 선택하면 해당 노드에서 출력까지의 최단 경로가 표시됩니다."
+    },
+    "mod:materialcraft-trace-impact:points.1": {
+      "h": "f0bbe755c8ac",
+      "t": "공유 경로와 순환은 출력마다 한 번만 계산됩니다. 검사로 편집되는 내용은 없습니다."
+    },
+    "mod:materialcraft-trace-impact:howTo": {
+      "h": "a5213ae208b1",
+      "t": "노드를 선택하고 Tools → Trace impact를 선택하세요. 원래 보기로 돌아가려면 Esc를 누르세요."
+    },
+    "mod:effectcraft-find-gaps:intro": {
+      "h": "d31453df4a15",
+      "t": "작업 영역에서 활성화된 시각 레이어가 시간상 배치되지 않은 프레임 구간을 나열합니다. 구간을 선택하면 첫 프레임으로 이동합니다."
+    },
+    "mod:effectcraft-find-gaps:points.0": {
+      "h": "2715558e9332",
+      "t": "각 결과에 프레임 구간과 비어 있는 프레임 수가 표시됩니다."
+    },
+    "mod:effectcraft-find-gaps:points.1": {
+      "h": "40cb4460cb99",
+      "t": "검사는 레이어 타이밍과 활성화 및 솔로 스위치만 확인합니다. 픽셀이나 불투명도는 검사하지 않으므로 완전히 투명한 레이어도 해당 프레임을 덮는 것으로 계산됩니다."
+    },
+    "mod:effectcraft-find-gaps:points.2": {
+      "h": "9d69f6848455",
+      "t": "가이드, 조정 및 환경 레이어는 시각적 커버리지에 포함되지 않습니다."
+    },
+    "mod:effectcraft-find-gaps:points.3": {
+      "h": "73e677d12ba9",
+      "t": "편집은 적용되지 않으며 Escape를 누르면 원래 재생 헤드 위치로 돌아갑니다."
+    },
+    "mod:effectcraft-find-gaps:howTo": {
+      "h": "af34f80ddef8",
+      "t": "타임라인의 작업 영역 막대를 마우스 오른쪽 버튼으로 클릭하고 Find gaps를 선택한 다음 Previous와 Next로 결과를 이동하세요. 원래 재생 헤드 위치로 돌아가려면 Escape를 누르세요."
+    },
+    "mod:effectcraft-find-busy-frames:intro": {
+      "h": "9c8a9adc6a36",
+      "t": "작업 영역에서 시각 레이어가 2개 이상 겹치는 구간을 가장 붐비는 곳부터 가장 한산한 곳까지 나열합니다. 구간을 선택하면 첫 프레임으로 이동하고 그 위치에서 활성화된 레이어를 확인할 수 있습니다."
+    },
+    "mod:effectcraft-find-busy-frames:points.0": {
+      "h": "b0109e814ff0",
+      "t": "각 결과에 프레임 구간, 레이어 수, 겹치는 레이어 이름이 표시됩니다."
+    },
+    "mod:effectcraft-find-busy-frames:points.1": {
+      "h": "28173ef58c61",
+      "t": "구간은 동시에 표시되는 레이어 수를 기준으로 정렬되며, 동률이면 시간순으로 표시됩니다. 따라서 첫 번째 결과가 가장 붐비는 구간입니다."
+    },
+    "mod:effectcraft-find-busy-frames:points.2": {
+      "h": "fae48e1e26e6",
+      "t": "레이어 타이밍만 측정합니다. 픽셀이나 불투명도는 검사하지 않습니다."
+    },
+    "mod:effectcraft-find-busy-frames:points.3": {
+      "h": "73e677d12ba9",
+      "t": "편집은 적용되지 않으며 Escape를 누르면 원래 재생 헤드 위치로 돌아갑니다."
+    },
+    "mod:effectcraft-find-busy-frames:howTo": {
+      "h": "15d642618c1b",
+      "t": "타임라인의 작업 영역 막대를 마우스 오른쪽 버튼으로 클릭하고 Find busy frames를 선택한 다음 Previous와 Next로 결과를 이동하세요. 원래 재생 헤드 위치로 돌아가려면 Escape를 누르세요."
+    },
+    "mod:notecraft-show-backlinks:intro": {
+      "h": "4b1ee21e9957",
+      "t": "노트북의 다른 곳에서 페이지를 언급한 위치를 확인하세요."
+    },
+    "mod:notecraft-show-backlinks:points.0": {
+      "h": "6383413ed4c7",
+      "t": "참조한 문단을 읽고 해당 페이지로 연결한 이유를 확인한 다음 그 문단으로 돌아가세요."
+    },
+    "mod:notecraft-show-backlinks:points.1": {
+      "h": "2d1955c98496",
+      "t": "목록에는 열린 노트북 간의 로컬 링크가 표시되며 웹 링크는 포함되지 않습니다."
+    },
+    "mod:notecraft-show-backlinks:howTo": {
+      "h": "d95cfd84c2f2",
+      "t": "노트북 트리에서 페이지나 캔버스의 문단을 마우스 오른쪽 버튼으로 클릭하고 Show backlinks를 선택하세요."
+    },
+    "mod:notecraft-find-broken-links:intro": {
+      "h": "8a08eb8d07ad",
+      "t": "노트를 공유하기 전에 존재하지 않는 노트북 페이지로 연결된 링크를 찾으세요."
+    },
+    "mod:notecraft-find-broken-links:points.0": {
+      "h": "45da87c595e5",
+      "t": "페이지나 섹션 하나, 노트북 하나 또는 열린 모든 노트북을 확인하고 수정이 필요한 링크로 이동할 수 있습니다."
+    },
+    "mod:notecraft-find-broken-links:points.1": {
+      "h": "418380de8e60",
+      "t": "검사는 페이지를 만들거나 외부 웹사이트를 확인하지 않습니다."
+    },
+    "mod:notecraft-find-broken-links:howTo": {
+      "h": "6ebb5960a2b4",
+      "t": "노트북 검색을 열고 확인할 범위를 선택한 다음 Find broken links를 선택하세요."
+    },
+    "mod:mailcraft-split-inbox:intro": {
+      "h": "85504a9566ce",
+      "t": "MailCraft 샘플 받은편지함에서는 개인 메시지를 뉴스레터와 분리해 읽을 수 있습니다. 저장된 .eml 및 .mbox 파일을 가져올 수 있지만 여기서는 실시간 받은편지함을 연결할 수 없습니다."
+    },
+    "mod:mailcraft-split-inbox:points.0": {
+      "h": "15eb36bb5962",
+      "t": "개인 대화는 Direct에서, 뉴스레터·메일링 리스트·청구 안내·자동 업데이트는 Lists에서 확인하세요."
+    },
+    "mod:mailcraft-split-inbox:points.1": {
+      "h": "304740ecb8d8",
+      "t": "각 탭에서 실시간 대화 수를 볼 수 있으며 두 보기 모두에서 날짜 머리글이 유지됩니다."
+    },
+    "mod:mailcraft-split-inbox:points.2": {
+      "h": "b3d4758c9ab1",
+      "t": "Esc를 누르면 이동 없이 모든 샘플 메시지를 다시 함께 볼 수 있습니다."
+    },
+    "mod:mailcraft-split-inbox:howTo": {
+      "h": "8f7fe447b8d9",
+      "t": "샘플 받은편지함에서 By Date 메뉴를 열고 Split inbox를 선택하세요. 메시지 위에서 Direct와 Lists 사이를 전환할 수 있습니다."
+    },
+    "mod:mailcraft-check-audience:intro": {
+      "h": "496ee8015078",
+      "t": "Reply All에 새 외부 수신자나 비슷한 주소가 조용히 추가된 경우 보내기 전에 확인하세요."
+    },
+    "mod:mailcraft-check-audience:points.0": {
+      "h": "f83fe325c1b6",
+      "t": "이전 답장 이후 추가된 수신자와 외부 도메인 및 비슷한 주소가 강조 표시됩니다."
+    },
+    "mod:mailcraft-check-audience:points.1": {
+      "h": "6a90faf2025e",
+      "t": "인라인 표시줄에서 예상치 못한 수신자를 한 번 클릭해 삭제하세요. Undo remove를 선택하면 다시 추가할 수 있습니다."
+    },
+    "mod:mailcraft-check-audience:points.2": {
+      "h": "3361b8e387ef",
+      "t": "표시줄을 닫거나 Esc를 눌러 확인을 닫고 기본 작성 도구 모음으로 돌아가세요."
+    },
+    "mod:mailcraft-check-audience:howTo": {
+      "h": "9f67796a02be",
+      "t": "Reply All 초안에서 보내기 전에 작성 도구 모음의 Check audience를 클릭하세요."
+    },
+    "mod:vectorcraft-compare-gaps:intro": {
+      "h": "258b1e05c8d4",
+      "t": "Compare gaps는 선택한 행이나 열에서 간격이 고르지 않은 곳을 찾습니다. 캔버스에서 해당 간격 하나를 표시하고 일반적인 간격 옆에 크기를 보여 줍니다."
+    },
+    "mod:vectorcraft-compare-gaps:points.0": {
+      "h": "a9b4e9e76726",
+      "t": "행이나 열에서 도형을 3개 이상 선택하면 캔버스에 고르지 않은 간격 하나가 표시되고, 일반적인 간격 크기 옆에 해당 간격의 크기가 나타납니다."
+    },
+    "mod:vectorcraft-compare-gaps:points.1": {
+      "h": "477c76539773",
+      "t": "상태 표시줄에서 여러 간격이 서로 다를 때 그 개수도 확인할 수 있으므로, 해당 간격만 수정하면 됩니다."
+    },
+    "mod:vectorcraft-compare-gaps:points.2": {
+      "h": "414d65184731",
+      "t": "일반적인 간격과 0.5 문서 단위보다 더 차이 날 때만 불균일한 간격으로 계산하며, 가장 차이가 큰 간격만 표시합니다."
+    },
+    "mod:vectorcraft-compare-gaps:points.3": {
+      "h": "78b984fcc2d7",
+      "t": "문서나 선택 항목은 바뀌지 않습니다. Escape를 누르거나 선택 항목을 변경하거나 문서를 편집하면 표시가 지워집니다."
+    },
+    "mod:vectorcraft-compare-gaps:howTo": {
+      "h": "e083e4733c07",
+      "t": "한 행이나 열에 있는 도형을 3개 이상 선택한 다음 Object → Align → Compare Gaps를 선택하세요."
+    },
+    "mod:vectorcraft-flag-fractional-edges:intro": {
+      "h": "1270352d7135",
+      "t": "소수점 가장자리 표시 기능은 도형의 가장자리가 저장된 내보내기 배율에서 출력 픽셀의 정수 위치에 놓이는지 확인합니다. 정수 위치에 놓이지 않는 도형의 윤곽을 표시해 내보내기 전에 수정할 수 있습니다."
+    },
+    "mod:vectorcraft-flag-fractional-edges:points.0": {
+      "h": "20288fc1bc6c",
+      "t": "저장된 내보내기 배율로 검사하면 가장자리가 출력 픽셀 사이에 놓인 모든 도형의 윤곽이 표시되어, 내보내기 전에 수정할 수 있습니다."
+    },
+    "mod:vectorcraft-flag-fractional-edges:points.1": {
+      "h": "10d207ae879c",
+      "t": "상태 표시줄에는 표시된 객체의 개수가 나오며, 마우스를 올리면 목록을 모두 확인할 수 있습니다. 캔버스에는 윤곽이 표시된 도형 최대 500개와 라벨이 표시된 도형 최대 12개만 표시됩니다."
+    },
+    "mod:vectorcraft-flag-fractional-edges:points.2": {
+      "h": "0b6e32354a6c",
+      "t": "아트보드 모서리 기준으로 가장자리가 정수 픽셀에서 0.01 출력 픽셀보다 더 벗어난 경우에만 소수점 가장자리로 계산합니다. 선택 항목이 있으면 선택 항목을 검사하고, 없으면 최대 10000개의 보이는 객체를 검사합니다. 저장된 내보내기 배율이 없으면 1x를 사용합니다."
+    },
+    "mod:vectorcraft-flag-fractional-edges:points.3": {
+      "h": "36d8114e11ef",
+      "t": "아무것도 이동하거나 픽셀에 맞춰 정렬되지 않습니다. Escape를 누르거나 선택 항목을 변경하거나 문서를 편집하면 표시가 지워집니다."
+    },
+    "mod:vectorcraft-flag-fractional-edges:howTo": {
+      "h": "07294230a152",
+      "t": "선택 항목만 검사하려면 해당 항목을 선택하고, 전체 그림을 검사하려면 아무것도 선택하지 않은 상태에서 File → Export → Flag Fractional Edges를 선택하세요."
+    },
+    "mod:lightcraft-focus-peaking:intro": {
+      "h": "b202ccbbcc68",
+      "t": "사진의 초점이 맞았는지 확대해서 확인할 위치를 찾으세요."
+    },
+    "mod:lightcraft-focus-peaking:points.0": {
+      "h": "30c924401338",
+      "t": "루페 미리 보기에서 호박색 표시로 선명한 가장자리를 강조하며, 사진 자체는 바뀌지 않습니다."
+    },
+    "mod:lightcraft-focus-peaking:points.1": {
+      "h": "8f091707e605",
+      "t": "사진마다 가장자리 선명도를 따로 판단합니다. 초점이 흐린 사진도 표시될 수 있으니 같은 부분을 100%로 비교하세요."
+    },
+    "mod:lightcraft-focus-peaking:howTo": {
+      "h": "fc371e558019",
+      "t": "루페에서 View → Loupe Overlay → Focus Peaking을 선택하세요."
+    },
+    "mod:lightcraft-blink-compare:intro": {
+      "h": "d3e11ec197aa",
+      "t": "같은 위치에서 사진 두 장을 번갈아 보며 초점이나 노출의 작은 차이를 찾아보세요."
+    },
+    "mod:lightcraft-blink-compare:points.0": {
+      "h": "01e2288a33ee",
+      "t": "두 사진의 확대율과 위치가 같으므로 시선을 옮기지 않고 같은 가장자리를 비교할 수 있습니다."
+    },
+    "mod:lightcraft-blink-compare:points.1": {
+      "h": "cc10e3c7fd91",
+      "t": "라벨에 현재 보는 사진이 Select인지 Candidate인지 표시됩니다."
+    },
+    "mod:lightcraft-blink-compare:howTo": {
+      "h": "4fc8ac91f8ea",
+      "t": "비교 화면에서 View → Before/After → Blink Compare를 선택하세요."
+    },
+    "mod:solidcraft-check-bed-fit:intro": {
+      "h": "2832bbf80ad6",
+      "t": "솔리드 모델을 프린터의 출력 가능 영역과 여섯 가지 축 방향 모두에서 비교하고, 가장 적합한 출력 방향을 확인하세요."
+    },
+    "mod:solidcraft-check-bed-fit:points.0": {
+      "h": "a1215390f1dd",
+      "t": "바디 하나 또는 모든 바디를 합친 모델을 일반적인 프린터 출력 영역이나 사용자 지정 X, Y, Z 범위와 비교하세요."
+    },
+    "mod:solidcraft-check-bed-fit:points.1": {
+      "h": "38daf0227398",
+      "t": "설계 단위로 가장자리 여유 공간을 표시해 사용 가능한 영역, 남는 여유 또는 초과량을 확인할 수 있습니다. Z가 가장 낮은 최적 배치도 쉽게 찾을 수 있습니다."
+    },
+    "mod:solidcraft-check-bed-fit:points.2": {
+      "h": "10795f5e835f",
+      "t": "창을 닫아도 설계나 실행 취소 기록은 바뀌지 않습니다."
+    },
+    "mod:solidcraft-check-bed-fit:howTo": {
+      "h": "d6032299b227",
+      "t": "Inspect → Bed Fit을 열고 프린터 사전 설정과 가장자리 여유 공간을 조정한 다음 Esc 또는 Close를 눌러 닫으세요."
+    },
+    "mod:solidcraft-compare-blanks:intro": {
+      "h": "8d6ae5672743",
+      "t": "절삭 전에 솔리드 모델에 필요한 직육면체 소재와 환봉 소재를 비교하고, 각 선택지에서 낭비되는 소재량도 확인하세요."
+    },
+    "mod:solidcraft-compare-blanks:points.0": {
+      "h": "b3b0a4c5e59e",
+      "t": "면마다 가공 여유를 설정하고 자동 최적 수율 또는 특정 선삭 축 X, Y, Z를 선택하세요."
+    },
+    "mod:solidcraft-compare-blanks:points.1": {
+      "h": "b6f4642ff068",
+      "t": "치수를 표준 소재 단위로 올림해 솔리드별 정확한 소재 부피, 제거되는 절삭물 부피, 소재 수율을 확인하세요."
+    },
+    "mod:solidcraft-compare-blanks:points.2": {
+      "h": "10795f5e835f",
+      "t": "창을 닫아도 설계나 실행 취소 기록은 바뀌지 않습니다."
+    },
+    "mod:solidcraft-compare-blanks:howTo": {
+      "h": "bb4c18b8d482",
+      "t": "닫힌 솔리드에서 Inspect → Stock → Blanks를 열고 여유와 축을 설정한 다음 Esc 또는 Close를 눌러 닫으세요."
+    },
+    "mod:texturecraft-check-seams:intro": {
+      "h": "e7ceac9baaeb",
+      "t": "텍스처가 눈에 띄게 반복되기 전에 가장 심한 래핑 이음새를 순위별로 확인하세요. 구성된 채널의 반대쪽 가장자리를 주변 내부 그라데이션과 비교합니다. 읽기 전용이며 프로젝트는 바뀌지 않습니다."
+    },
+    "mod:texturecraft-check-seams:points.0": {
+      "h": "d8fbccc8e881",
+      "t": "가장 심한 불연속이 UV 및 픽셀 위치, 변화율, 변화량 대 그라데이션 비율과 함께 순위별로 표시됩니다."
+    },
+    "mod:texturecraft-check-seams:points.1": {
+      "h": "6dd950489da0",
+      "t": "행을 클릭하면 2D UV 보기에서 해당 가장자리 쌍이 강조 표시됩니다."
+    },
+    "mod:texturecraft-check-seams:points.2": {
+      "h": "0faeb82cf31c",
+      "t": "활성 세트 채널의 핫스폿을 최대 8개까지 확인할 수 있으며, Esc를 누르면 모든 표시가 지워집니다."
+    },
+    "mod:texturecraft-check-seams:howTo": {
+      "h": "b95ff4630f6c",
+      "t": "프로젝트를 연 다음 Viewport → Check Seams를 선택하고 채널을 전환하세요. 순위 목록에서 행을 클릭하면 해당 표시로 이동하며, Esc를 누르면 닫힙니다."
+    },
+    "mod:texturecraft-budget-maps:intro": {
+      "h": "8d0a9ae668a3",
+      "t": "출시 전에 모든 텍스처 세트와 채널의 예상 그래픽 메모리 사용량을 확인하세요. 밉맵 사용 여부와 다양한 픽셀 형식에 따른 전체 및 절반 해상도를 비교할 수 있습니다."
+    },
+    "mod:texturecraft-budget-maps:points.0": {
+      "h": "61ce010efae8",
+      "t": "정사각형이 아닌 타일 세트와 UDIM 타일 세트를 포함해 세트 및 채널별 합계를 확인할 수 있습니다."
+    },
+    "mod:texturecraft-budget-maps:points.1": {
+      "h": "6a41e36c3d0b",
+      "t": "BC7/BC5/BC4, 8-bit, 16-bit float 또는 각 채널의 저장 형식을 전환하고, 1x1까지 이어지는 정확한 밉맵 체인을 켜고 끌 수 있습니다."
+    },
+    "mod:texturecraft-budget-maps:points.2": {
+      "h": "b0f0f5a488ae",
+      "t": "선택 사항인 메모리 예산 한도와 비교할 수 있습니다. 수치는 추정값이며 프로젝트는 바뀌지 않습니다."
+    },
+    "mod:texturecraft-budget-maps:howTo": {
+      "h": "5e18de066b29",
+      "t": "프로젝트를 연 상태에서 File → Budget Maps를 여세요. 픽셀 형식 프로필과 밉맵 옵션을 바꾸고 전체 및 절반 해상도의 합계를 비교하세요. Esc를 눌러 닫으세요."
+    },
+    "mod:photocraft-check-fringes:intro": {
+      "h": "942f1c6c56f4",
+      "t": "마스크를 확정하기 전에 누끼 가장자리 주변의 밝거나 어두운 테두리를 찾아보세요."
+    },
+    "mod:photocraft-check-fringes:points.0": {
+      "h": "5a5a9748482c",
+      "t": "어두운 배경에서는 밝은 테두리가 더 잘 보이고, 밝은 배경에서는 어두운 가장자리가 잘 보입니다."
+    },
+    "mod:photocraft-check-fringes:points.1": {
+      "h": "1e36d88cc014",
+      "t": "색상 윤곽선은 미리 보기에서 살펴볼 부분을 표시합니다. 마스크는 바뀌지 않습니다."
+    },
+    "mod:photocraft-check-fringes:howTo": {
+      "h": "af3bf30898f5",
+      "t": "Select and Mask에서 View Mode → Check fringes를 선택하세요. 표시된 영역을 클릭해 확인할 수 있습니다."
+    },
+    "mod:photocraft-keep-the-warp:intro": {
+      "h": "dd5995f8b337",
+      "t": "곡면 라벨의 아트워크를 바꾸면서 새 디자인을 직접 휘어 맞출 필요가 없습니다."
+    },
+    "mod:photocraft-keep-the-warp:points.0": {
+      "h": "0c86d9459c45",
+      "t": "그림 크기가 달라도 교체된 이미지가 스마트 오브젝트의 기존 곡면을 따라갑니다."
+    },
+    "mod:photocraft-keep-the-warp:points.1": {
+      "h": "4c026c017260",
+      "t": "교체를 실행 취소해 새 디자인과 원본을 비교하세요."
+    },
+    "mod:photocraft-keep-the-warp:howTo": {
+      "h": "203744ab0c04",
+      "t": "PSD에서 왜곡된 스마트 오브젝트를 선택하고 Replace Contents를 선택하세요."
+    },
+    "mod:photocraft-smooth-brush:intro": {
+      "h": "88aa24918c46",
+      "t": "작은 브러시로 곡선을 빠르게 그릴 때 생길 수 있는 모서리를 둥글게 다듬으세요."
+    },
+    "mod:photocraft-smooth-brush:points.0": {
+      "h": "bc962768c77f",
+      "t": "같은 선에 Smooth brush를 적용했을 때와 적용하지 않았을 때를 비교해 굽은 부분이 얼마나 둥글어지는지 확인하세요."
+    },
+    "mod:photocraft-smooth-brush:points.1": {
+      "h": "60f13fd35497",
+      "t": "연필 도구는 고유한 획 동작을 유지합니다."
+    },
+    "mod:photocraft-smooth-brush:howTo": {
+      "h": "252742872063",
+      "t": "보정 값을 10%로 설정하고 작고 단단한 브러시를 선택한 다음 해안선을 따라 빠르게 고리를 그리세요."
+    },
+    "mod:posthog-rotate-dashboards:intro": {
+      "h": "211d4b4411f7",
+      "t": "공유 화면에서 여러 대시보드를 전체 화면으로 번갈아 표시하세요. 각 대시보드는 30초, 60초 또는 2분 동안 표시됩니다. 대시보드마다 필터 설정이 유지되며, 순환 표시는 현재 세션에서만 진행됩니다."
+    },
+    "mod:posthog-rotate-dashboards:points.0": {
+      "h": "034a3accb44c",
+      "t": "현재 프로젝트에서 대시보드를 2개 이상 선택하세요. 현재 대시보드가 먼저 선택됩니다."
+    },
+    "mod:posthog-rotate-dashboards:points.1": {
+      "h": "22394426dea9",
+      "t": "대시보드가 선택한 순서대로 표시되며 중지할 때까지 반복됩니다."
+    },
+    "mod:posthog-rotate-dashboards:points.2": {
+      "h": "25f75928ca73",
+      "t": "Escape를 누르거나 전체 화면을 종료하면 현재 보고 있는 대시보드에서 순환이 멈춥니다."
+    },
+    "mod:posthog-rotate-dashboards:howTo": {
+      "h": "5cb56c8d87eb",
+      "t": "Edit 메뉴에서 Fullscreen → Rotate dashboards를 선택하거나 표준 헤더에서 Fullscreen을 여세요. 대시보드를 2개 이상 선택하고 각 대시보드의 표시 시간을 정한 다음 Start rotation을 클릭하세요."
+    },
+    "mod:opendesign-comments:intro": {
+      "h": "f215d6f0814d",
+      "t": "디자인 댓글에 달린 답변을 확인하면서 원래 대화 흐름을 유지하세요."
+    },
+    "mod:opendesign-comments:points.0": {
+      "h": "c313db2beaf7",
+      "t": "연결된 어시스턴트에게 보내기 전에 정확한 문구를 확인하거나 취소해 댓글을 로컬에만 남길 수 있습니다."
+    },
+    "mod:opendesign-comments:points.1": {
+      "h": "7c6057c1cb3e",
+      "t": "어시스턴트의 답변이 질문한 댓글에 연결되어 표시됩니다."
+    },
+    "mod:opendesign-comments:howTo": {
+      "h": "2e89887b2e0a",
+      "t": "내 댓글에서 Ask @Claude를 선택하세요. 문구를 확인한 다음 Send to @Claude를 선택하세요."
+    },
+    "mod:opendesign-check-tap-targets:intro": {
+      "h": "1cc717abf39c",
+      "t": "좁은 화면에서 누르기 어려울 수 있는 버튼과 링크를 찾아보세요."
+    },
+    "mod:opendesign-check-tap-targets:points.0": {
+      "h": "79bb0481048e",
+      "t": "현재 미리보기 너비에서 강조 표시된 컨트롤을 하나씩 확인한 다음, 크기를 조정해 다른 레이아웃도 살펴볼 수 있습니다."
+    },
+    "mod:opendesign-check-tap-targets:points.1": {
+      "h": "5cc775783c40",
+      "t": "24 및 44픽셀 가이드는 크기만 확인합니다. 간격과 같은 동작을 수행하는 다른 방법도 직접 살펴봐야 합니다."
+    },
+    "mod:opendesign-check-tap-targets:howTo": {
+      "h": "5518361c590f",
+      "t": "HTML 미리보기를 열고 Check tap targets를 선택하세요. Escape를 누르면 강조 표시가 사라집니다."
+    },
+    "mod:presenton-comments:intro": {
+      "h": "9a30645c4e4b",
+      "t": "슬라이드의 댓글 스레드에서 @Claude에게 슬라이드를 간결하게 다듬거나 핵심 내용을 명확히 해 달라고 요청하세요."
+    },
+    "mod:presenton-comments:points.0": {
+      "h": "556ede5ebe09",
+      "t": "선택한 슬라이드와 게시한 댓글만 공유되며, 답변은 같은 스레드에 표시됩니다."
+    },
+    "mod:presenton-comments:points.1": {
+      "h": "c229e2753206",
+      "t": "일반 댓글은 로컬에 저장되고, 모드를 꺼도 저장한 작업은 그대로 유지됩니다."
+    },
+    "mod:presenton-comments:howTo": {
+      "h": "d3ba864ea33a",
+      "t": "슬라이드 댓글에서 @Claude를 태그하고 다듬거나 명확히 할 부분을 알려 주세요."
+    },
+    "mod:presenton-flag-overflow:intro": {
+      "h": "8543fac218a1",
+      "t": "내보낸 뒤에야 발견하지 않도록, 덱을 하나씩 살펴보며 텍스트가 잘리는 슬라이드를 찾으세요."
+    },
+    "mod:presenton-flag-overflow:points.0": {
+      "h": "5647981f35c5",
+      "t": "슬라이드 글꼴이 로드되면 HTML 슬라이드와 표준 슬라이드에서 텍스트가 잘리는지 하나씩 확인할 수 있습니다."
+    },
+    "mod:presenton-flag-overflow:points.1": {
+      "h": "2b4bdd048daa",
+      "t": "이미지, 차트, 오래된 레이아웃은 직접 확인하세요. 표준 슬라이드는 내보내기 레이아웃을 사용하며 캔버스와 약간 다를 수 있습니다."
+    },
+    "mod:presenton-flag-overflow:points.2": {
+      "h": "49db66641384",
+      "t": "이 명령은 덱을 변경하지 않으며 Deck feedback과 별개로 작동합니다."
+    },
+    "mod:presenton-flag-overflow:howTo": {
+      "h": "518b8375cb07",
+      "t": "프레젠테이션을 열고 Flag overflow를 선택하세요. Escape를 누르면 처음에 있던 슬라이드로 돌아갑니다."
+    },
+    "mod:pireel-import-captions:intro": {
+      "h": "943b3b56aab5",
+      "t": "로컬 SRT 파일을 타임라인에 바로 추가해, 전사 과정 없이 편집 가능한 타임드 캡션으로 사용할 수 있습니다. 가져올 때 현재 캡션을 바꿀지 확인하며, 편집된 타임라인의 큐 시간을 유지합니다."
+    },
+    "mod:pireel-import-captions:points.0": {
+      "h": "3f0e386183ec",
+      "t": "2MB 미만의 SRT 파일을 가져올 수 있으며, 실행 취소 한 번으로 이전 캡션을 모두 복원할 수 있습니다."
+    },
+    "mod:pireel-import-captions:points.1": {
+      "h": "b1f50c20f68b",
+      "t": "컷을 가로지르는 큐는 겹치는 시간이 가장 긴 클립에 배치됩니다."
+    },
+    "mod:pireel-import-captions:points.2": {
+      "h": "1ca8d8851e2a",
+      "t": "영상 바깥에 있는 큐는 건너뛰며, 다음 큐가 시작되기 전까지 캡션이 잠시 유지될 수 있습니다."
+    },
+    "mod:pireel-import-captions:howTo": {
+      "h": "785b1dd79d3e",
+      "t": "영상을 타임라인에 추가하고, transcript 패널에서 Import SRT를 선택한 다음 .srt 파일을 고르세요. 교체를 확인한 뒤 내보내기 전에 캡션을 확인하세요."
+    },
+    "mod:pireel-correct-all:intro": {
+      "h": "6e5b4feafd14",
+      "t": "캡션에 나타나는 맞춤법이 틀린 이름이나 문구를 한 번에 수정하세요. 타이밍이나 녹음은 바뀌지 않습니다. 적용 전에 일치 항목 수를 확인하고, 한 번에 모든 변경을 실행 취소할 수 있습니다."
+    },
+    "mod:pireel-correct-all:points.0": {
+      "h": "064173d5f797",
+      "t": "선택 사항으로 대소문자를 구분해 각 캡션의 텍스트와 정확히 일치하는 항목을 찾을 수 있습니다."
+    },
+    "mod:pireel-correct-all:points.1": {
+      "h": "ed6a22d724d8",
+      "t": "캡션이 비게 되는 변경은 건너뜁니다."
+    },
+    "mod:pireel-correct-all:points.2": {
+      "h": "98dc08bc7e5a",
+      "t": "두 캡션 줄에 걸쳐 있는 문구는 일치 항목 수에 포함되지만 변경되지 않습니다."
+    },
+    "mod:pireel-correct-all:howTo": {
+      "h": "09242dcb48f0",
+      "t": "transcript 도구 모음에서 돋보기 아이콘을 열고 원문과 수정 문구를 입력하세요. 대소문자를 구분해야 하면 Aa를 선택하세요. 개수를 확인하고 Replace all을 선택한 다음 Undo를 사용해 변경된 캡션을 모두 복원하세요."
+    },
+    "mod:musescore-find-parallels:intro": {
+      "h": "1d90d2733aec",
+      "t": "악보의 음표에 색을 입히지 않고 가능한 병행 5도와 8도를 찾습니다."
+    },
+    "mod:musescore-find-parallels:points.0": {
+      "h": "3f3077a226ff",
+      "t": "악보에서 표시된 짝을 하나씩 살펴보고 다시 확인할 부분을 결정하세요."
+    },
+    "mod:musescore-find-parallels:points.1": {
+      "h": "7d69031207e0",
+      "t": "이 검사는 단선율 파트 두 개에서 동시에 시작하는 음표를 비교합니다. 선택 항목이 없으면 처음 두 보표를 사용합니다."
+    },
+    "mod:musescore-find-parallels:howTo": {
+      "h": "1b8b814c281b",
+      "t": "Store의 MuseScore Studio 프로필에서 파트 두 개를 선택하고 Plugins → Find parallels를 선택하세요. Previous와 Next로 일치 항목을 이동할 수 있습니다."
+    },
+    "mod:musescore-check-page-turns:intro": {
+      "h": "df048fb5f5b4",
+      "t": "연주자가 악보를 넘길 시간이 부족한 페이지 넘김 지점을 찾습니다."
+    },
+    "mod:musescore-check-page-turns:points.0": {
+      "h": "540949e763a5",
+      "t": "필요한 쉼표 박자 수를 정하고 파트에서 넘기기 어려운 지점으로 이동할 수 있습니다."
+    },
+    "mod:musescore-check-page-turns:points.1": {
+      "h": "85f8ef09de14",
+      "t": "이 검사는 페이지가 바뀌는 지점 양쪽의 쉼표를 더합니다. 페이지를 넘기는 동안 음표가 타이로 이어지면 여유 박자는 없습니다."
+    },
+    "mod:musescore-check-page-turns:howTo": {
+      "h": "9e2f5768955d",
+      "t": "Store의 MuseScore Studio 프로필에서 파트를 열고 Plugins → Check page turns를 선택하세요. 연주자에게 필요한 Minimum rest를 설정하세요."
+    },
+    "mod:audacity-detect-plosives:intro": {
+      "h": "23bd31d6459c",
+      "t": "음성 녹음에 있는 파열음과 둔탁한 소리를 표시해 각 소리가 나는 부분을 수정할 수 있습니다."
+    },
+    "mod:audacity-detect-plosives:points.0": {
+      "h": "e9bb50d0b32b",
+      "t": "20–70Hz 대역의 에너지를 150Hz 이상의 음성과 비교해, 파열음일 가능성이 높은 부분을 새 레이블 트랙에 표시합니다."
+    },
+    "mod:audacity-detect-plosives:points.1": {
+      "h": "13b70f2b2fce",
+      "t": "럼블 소리와 낮은 음역의 목소리도 감지될 수 있으니 결과를 확인하세요. 오디오는 변경되지 않습니다."
+    },
+    "mod:audacity-detect-plosives:howTo": {
+      "h": "a8aed6209b65",
+      "t": "Analyze → Nyquist에서 모드 하위 메뉴를 열고 Detect plosives를 선택하세요. Audacity에서 실행 취소하면 레이블 트랙이 제거됩니다."
+    },
+    "mod:audacity-tame-sibilance:intro": {
+      "h": "26f9a47e58a2",
+      "t": "목소리 전체를 낮추지 않고 녹음된 음성의 거친 S 및 SH 소리를 부드럽게 만듭니다."
+    },
+    "mod:audacity-tame-sibilance:points.0": {
+      "h": "f1918e66845b",
+      "t": "음성을 크로스오버 지점(기본값 5500Hz)에서 나누고, 임계값을 넘으면 높은 대역만 낮춥니다."
+    },
+    "mod:audacity-tame-sibilance:points.1": {
+      "h": "62ec290d7de6",
+      "t": "처리를 건너뛰려면 감소량을 0으로 설정하세요. Audacity에서 실행 취소를 하면 원본 오디오가 복원됩니다."
+    },
+    "mod:audacity-tame-sibilance:howTo": {
+      "h": "6b8b4ff899a1",
+      "t": "Effect → Nyquist에서 모드 하위 메뉴를 열고 Tame sibilance를 선택한 다음 Apply를 클릭하세요."
+    }
+  }
+}

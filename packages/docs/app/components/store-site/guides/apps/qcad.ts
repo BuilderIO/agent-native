@@ -49,10 +49,10 @@ export const qcad: AppGuide = {
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
   headline: "How much of my AutoCAD routine carries over?",
-  body: "**Hide layers to clear the view or lock them to protect finished parts of the drawing.** The Property Editor lets you check a selected line’s dimensions before you make the next cut.",
+  body: "**The layers will feel familiar, but some AutoCAD shortcuts do different jobs.** You can hide layers to clear the view or lock them to protect finished work.",
   result:
-    "**AutoCAD shortcuts don’t always carry over.** TR starts a rectangular selection instead of trimming a line. Use the Trim tool for the cut, C2 for a circle and LP for a parallel line.",
-  snag: "Click back on the drawing if Ctrl+Z seems to do nothing. With the cursor in the command box, our lines stayed put. Clicking the drawing let us undo them.",
+    "TR starts a rectangular selection instead of trimming a line. Use the Trim tool for the cut, C2 for a circle and LP for a parallel line.",
+  snag: "Ctrl+Z left our lines in place while the cursor was in the command box. Clicking back on the drawing let us undo them.",
   comparison: "Features",
   tradeoff:
     "**The free edition covers a single drawing best.** You can trim edges, hatch a ring and rotate copies around a center. QCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy. Many of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
@@ -99,8 +99,8 @@ export const qcad: AppGuide = {
     {
       kind: "images",
       id: "keyboard-drafting",
-      heading: "How precise is keyboard drafting?",
-      body: "For straight runs, you can place each corner exactly by entering coordinates, lengths and angles. Switching back to the mouse takes more care. Wait for the intersection marker before adding a dimension or you can measure the wrong points.",
+      heading: "Can I place an edge precisely without using the mouse?",
+      body: "**Yes, you can set each corner of a straight run by typing coordinates, lengths and angles.** Wait for the intersection marker before adding a dimension or you can measure the wrong points.",
       images: [
         {
           label: "QCAD, coordinate entry",
@@ -114,7 +114,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "repeated-holes",
       heading: "Can you change a repeated part everywhere at once?",
-      body: "**Edit the block once and every copy picks up the change.** That saves time when a part changes shape. If the spacing changes too, you’ll have to lay out the circular pattern again because each copy has its own position.",
+      body: "**Edit the block once and every copy picks up the change.** If the spacing changes too, you’ll have to lay out the circular pattern again because each copy has its own position.",
       images: [
         {
           label: "QCAD, repeated holes",

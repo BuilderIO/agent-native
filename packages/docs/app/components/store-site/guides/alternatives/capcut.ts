@@ -37,7 +37,7 @@ export const capcutAlternatives: AlternativesGuide = {
         "**Add captions on any of the three platforms.** CapCut documents automatic captions on phones, computers and the web. Desktop and web users can also import a subtitle file.",
       ],
       bad: [
-        "**A single Pro effect can hold up an export.** CapCut says you can try paid tools while editing. Remove or replace them before exporting for free, or upgrade. Some automatic caption options also require Pro.",
+        "**A single Pro effect can hold up an export.** CapCut says you can try paid tools while editing, but you must remove or replace them, or upgrade, before exporting. Some automatic caption options also require Pro.",
         "**The desktop gallery is smaller.** CapCut lists official templates there, while community templates stay on the phone app.",
       ],
       quotes: [
@@ -63,7 +63,7 @@ export const capcutAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Will a free 4K export have a watermark?",
-          a: "CapCut says a free 4K export on the web may have a watermark or a lower bit rate. Its desktop instructions don’t say which plan you need for 4K. Try a short export with the settings you plan to use.",
+          a: "CapCut says a free 4K export on the web may have a watermark or a lower bit rate. Its desktop instructions don’t say which plan you need for 4K.\n\nTry a short export with the settings you plan to use.",
           sources: [
             [
               "CapCut on web exports",
@@ -77,7 +77,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
         {
           q: "How do I save just my captions?",
-          a: "On desktop, open Export and look for Captions or Caption export. Choose SRT if it’s available. CapCut says the options depend on your version and the kind of caption track you have.",
+          a: "On desktop, open Export and look for Captions or Caption export. Choose SRT if it’s available.\n\nCapCut says the options depend on your version and the kind of caption track you have.",
           sources: [
             [
               "CapCut’s subtitle guide",
@@ -172,7 +172,7 @@ export const capcutAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I make captions offline?",
-            a: "Yes, according to Concat’s guide. Download a speech model first. After that, the audio stays on your device while Concat transcribes it.",
+            a: "Yes, according to Concat’s guide. Download a speech model first.\n\nAfter that, the audio stays on your device while Concat transcribes it.",
             sources: [
               [
                 "Concat’s caption guide",
@@ -196,7 +196,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can a label follow someone across the frame?",
-            a: "We found no automatic way in Concat. Set the label’s position at several points in the clip using keyframes. The Tracking setting only spreads the letters of a title apart.",
+            a: "We found no automatic way in Concat. Set the label’s position at several points in the clip using keyframes.\n\nThe Tracking setting only spreads the letters of a title apart.",
             sources: [
               [
                 "Concat’s keyframe guide",
@@ -278,7 +278,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I hand a rough cut to someone using FilmCraft?",
-            a: "Kdenlive can export a timeline in OpenTimelineIO format. FilmCraft’s command-line tool opened one short film with its cuts and media links intact. Three transitions became crossfades, the titles were empty and the color adjustments were missing, so send a reference video too.",
+            a: "Kdenlive can export a timeline in OpenTimelineIO format. FilmCraft’s command-line tool opened one short film with its cuts and media links intact.\n\nThree transitions became crossfades, the titles were empty and the color adjustments were missing, so send a reference video too.",
             sources: [
               [
                 "Kdenlive’s timeline formats",
@@ -346,7 +346,7 @@ export const capcutAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I edit 4K clips on an older laptop?",
-            a: "Shotcut lists support for proxies, smaller copies of your clips you can edit with. One editor said they used proxies because editing 4K footage was slow. Try one of your own clips before committing to a long edit.",
+            a: "Shotcut lists support for proxies, smaller copies of your clips you can edit with. One editor said they used proxies because editing 4K footage was slow.\n\nTry one of your own clips before committing to a long edit.",
             sources: [
               [
                 "Shotcut’s proxy editing tools",
@@ -404,7 +404,7 @@ export const capcutAlternatives: AlternativesGuide = {
           "**Keep captions editable.** In FilmCraft’s Mac app, we corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file.",
         ],
         bad: [
-          "**Check any rough cut you import.** FilmCraft’s makers call it an alpha. Its web edition opened all 12 timelines we exported from Premiere but couldn’t link the footage. Its command-line tool did open a Kdenlive timeline with the clips in place. Check the clips, titles and transitions before you continue editing.",
+          "**Check any rough cut you import.** FilmCraft’s makers call it an alpha, and its web edition couldn’t link the footage in any of the 12 timelines we exported from Premiere. Its command-line tool did open a Kdenlive timeline with the clips in place, but check titles and transitions before you continue.",
           "**Bring a caption file or type the words.** FilmCraft’s documentation says automatic transcription is disabled in version 0.21.1.",
           "**Keep a copy of your titles.** We saved an edit as XML and AAF with FilmCraft’s command-line tool. When we reopened both files there, the title was missing.",
         ],
@@ -431,7 +431,7 @@ export const capcutAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I burn subtitles into a video?",
-            a: "In FilmCraft’s Mac app, yes. We saw the corrected caption in our silent MP4 and MOV exports. Choose the format first. Switching formats reset Captions to None, even though the preview still showed the words.",
+            a: "In FilmCraft’s Mac app, yes. We saw the corrected caption in our silent MP4 and MOV exports.\n\nChoose the format first. Switching formats reset Captions to None, even though the preview still showed the words.",
             sources: [
               [
                 "FilmCraft caption export results",
@@ -441,7 +441,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I open a Premiere Pro project directly?",
-            a: "FilmCraft 0.21.1 lists direct Premiere project import as a gap. Ask for an XML export and a reference video. We’ve only checked XML that FilmCraft itself had made.",
+            a: "FilmCraft 0.21.1 lists direct Premiere project import as a gap. Ask for an XML export and a reference video.\n\nWe’ve only checked XML that FilmCraft itself had made.",
             sources: [
               [
                 "FilmCraft 0.21.1 project support",
@@ -498,9 +498,9 @@ export const capcutAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Our 18-second edit was the only project we tested that came from CapCut. A script made the Linux example. We never opened it in CapCut. We couldn’t find 10 published projects with their original media, so we didn’t grade this import. We didn’t test encrypted projects. We tried one MP4 with a separate caption file.",
+        "Our 18-second edit was the only project we tested that came from CapCut. A script made the Linux example, and we never opened it in CapCut. We couldn’t find 10 published projects with their original media, so we didn’t grade this import. We didn’t test encrypted projects. We tried one MP4 with a separate caption file.",
     },
-    body: "**Save your subtitles separately.** CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions. Keep any files you imported, too. Text overlays and some imported captions can be left out.\n\n**Check the license before reusing music from CapCut.** Keep your original clips and export a reference video, so you can compare the rebuilt edit.\n\n**Moving from Kdenlive to FilmCraft?** FilmCraft’s command-line tool opened one Kdenlive timeline with its cuts and media links intact. The titles were empty and the color adjustments were missing, and three transitions became crossfades.",
+    body: "**Save your subtitles separately.** CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions.\n\nKeep any files you imported, too. Text overlays and some imported captions can be left out.\n\n**Check the license before reusing music from CapCut.** Keep your original clips and export a reference video, so you can compare the rebuilt edit.\n\n**Moving from Kdenlive to FilmCraft?** FilmCraft’s command-line tool opened one Kdenlive timeline with its cuts and media links intact.\n\nThe titles were empty and the color adjustments were missing, and three transitions became crossfades.",
     evidence: {
       label: "How to save captions from CapCut",
       href: "https://www.capcut.com/resource/how-to-edit-subtitles-in-capcut",

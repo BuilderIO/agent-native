@@ -1,3 +1,4 @@
+import { lucidchartPerformance } from "../lucidchart-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -20,5 +21,6 @@ export const lucidchart: OriginalGuide = {
     },
   ],
   guideLink: "See Lucidchart alternatives",
+  performance: lucidchartPerformance,
   studies: [],
 };

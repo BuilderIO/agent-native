@@ -9,7 +9,7 @@ import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
-import { UserFeedback } from "./store-community";
+import { hasFeedbackQuotes, UserFeedback } from "./store-community";
 import {
   benchmarkFeedback,
   feedbackFor,
@@ -271,6 +271,10 @@ it.each([
   };
   const { container } = render(
     <UserFeedback id="reports" name="Example" reports={item} />,
+  );
+  expect(hasFeedbackQuotes(item)).toBe(false);
+  expect(container.querySelector("#reports")?.className).toContain(
+    "md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]",
   );
   const page = container.textContent;
   const bar = container.querySelector('[role="img"]');

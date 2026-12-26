@@ -24,15 +24,10 @@ export const musescore: AppGuide = {
       src: "/store-preview/guides/musescore/score-musescore.webp",
       alt: "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio",
     },
-    {
-      src: "/store-preview/guides/musescore/page-turns-musescore.webp",
-      alt: "The Check page turns window in MuseScore Studio listing page turns with little or no rest",
-      caption: "Shown with our Check page turns mod.",
-    },
   ],
   verdict: {
     intro:
-      "MuseScore Studio is free even for a full orchestra. You can prepare each player’s part from the same score. To bring a Sibelius score across, you’ll need a MusicXML export.",
+      "MuseScore Studio is free even for a full orchestra, and you can prepare each player’s part from the same score. To bring a Sibelius score across, you’ll need a MusicXML export.",
     good: [
       "**Nothing is held back for a paid edition.** Orchestra-sized scores, linked parts, PDFs, audio and MusicXML are all in the one free app. The free Sibelius stops at eight staves and can’t export a PDF.",
       "**You can hear the score as you write.** One musician especially liked hearing notes as they entered them. That’s useful for catching a wrong pitch before rehearsal.",
@@ -45,13 +40,13 @@ export const musescore: AppGuide = {
     ],
   },
   headline: "What is MuseScore Studio like if you know Sibelius?",
-  body: "The keyboard shortcuts take some relearning. **Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth.** The quarter note is on 5. You can reassign the keys if that drives you mad.",
+  body: "The keyboard shortcuts take some relearning.\n\n**Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth.** The quarter note is on 5.\n\nYou can reassign the keys if that drives you mad.",
   result:
-    "Each player gets a part in a tab of its own, linked to the full score. Check it there before you print. A good page turn in the full score tells you little about the turns in the cello part.",
+    "Each player gets a part in a tab of its own, linked to the full score. Check it there before you print.\n\nA good page turn in the full score tells you little about the turns in the cello part.",
   snag: "Zoom in on expression marks before you print an imported score. Words and dynamics can land on top of each other, and that’s easy to miss when the whole page is in view.",
   comparison: "Features",
   tradeoff:
-    "**You can write for a full orchestra and export the players’ parts for free.** Avid’s reference guide lists a limit of eight staves for Sibelius First. The advantage of Sibelius Ultimate comes at print time. It can place page breaks at rests. In MuseScore Studio the Check page turns mod shows you where to look, and you move the breaks yourself.",
+    "**You can write for a full orchestra and export the players’ parts for free.** Avid’s reference guide lists a limit of eight staves for Sibelius First.\n\nThe advantage of Sibelius Ultimate comes at print time. It can place page breaks at rests.\n\nIn MuseScore Studio the Check page turns mod shows you where to look, and you move the breaks yourself.",
   compatibility: {
     heading: "Can I bring my Sibelius scores with me?",
     table: {
@@ -71,7 +66,7 @@ export const musescore: AppGuide = {
           app: "MusicXML opened in MuseScore Studio",
           cells: [
             { status: "partial", text: "Compare against the printout" },
-            "Check expression marks and page turns before you print. We couldn’t try a Sibelius export or send an edited score back because the Sibelius trial didn’t activate in our setup.",
+            "Check expression marks and page turns before you print. We couldn’t try a Sibelius export or send an edited score back.",
           ],
         },
         {
@@ -90,14 +85,13 @@ export const musescore: AppGuide = {
     },
   },
   takeaway:
-    "**Choose MuseScore Studio if you teach, arrange for a school, church or community group, or are starting something new.** You’ll have everything you need to hand out parts. **Stay with Sibelius if a publisher or copyist expects Sibelius files**, if you rely on its automatic page layout, or if a concert is close and the parts are already on the stands. With a shelf of old scores, keep both for a while and move each piece when you next need it.",
+    "**Choose MuseScore Studio if you teach, arrange for a school, church or community group, or are starting something new.** You’ll have everything you need to hand out parts.\n\n**Stay with Sibelius if a publisher or copyist expects Sibelius files**, if you rely on its automatic page layout, or if a concert is close and the parts are already on the stands. With a shelf of old scores, keep both for a while and move each piece when you next need it.",
   method: [
     [
       "Sibelius is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
   ],
   credits: [
-    { text: "MuseScore Studio picture: shown with our Check page turns mod." },
     { text: "Sibelius picture: the paid Ultimate edition." },
     {
       text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
@@ -109,7 +103,7 @@ export const musescore: AppGuide = {
       kind: "images",
       id: "opening-an-imported-score",
       heading: "Can MuseScore Studio open scores from other apps?",
-      body: "**Yes, through MusicXML, but proofread the result.** Slurs and dynamics came across in the Beethoven quartet we imported, but the word “sempre” landed on top of “pp”. That score was made in an earlier version of MuseScore, so a Sibelius export may bring different problems. **Check the markings in each player’s part at full size before printing.**",
+      body: "**Yes, through MusicXML, but proofread the result.** Slurs and dynamics came across in the Beethoven quartet we imported, but the word “sempre” landed on top of “pp”.\n\nThat score was made in an earlier version of MuseScore, so a Sibelius export may bring different problems.\n\n**Check the markings in each player’s part at full size before printing.**",
       images: [
         {
           label: "MuseScore Studio, page one",
@@ -127,7 +121,7 @@ export const musescore: AppGuide = {
       kind: "images",
       id: "page-turns",
       heading: "Can MuseScore Studio fix bad page turns?",
-      body: "**A mod can find them, but you move the breaks.** Run Check page turns on each player’s own part, not just the full score. Jump to a flagged turn and move the break to a longer rest. Avid’s reference guide says Sibelius Ultimate can look for rests and place the breaks for you.",
+      body: "**A mod can find them, but you move the breaks.** Run Check page turns on each player’s own part, not just the full score.\n\nJump to a flagged turn and move the break to a longer rest. Avid’s reference guide says Sibelius Ultimate can look for rests and place the breaks for you.",
       images: [
         {
           label: "MuseScore Studio",
@@ -140,7 +134,7 @@ export const musescore: AppGuide = {
       kind: "images",
       id: "parallel-octaves",
       heading: "Can MuseScore Studio check for parallel fifths and octaves?",
-      body: "**Yes, with the Find parallels mod.** Choose two parts that play one note at a time. The mod steps through matching intervals and highlights the notes without marking up the score. Listen to the passage before you change it. A parallel octave can be a deliberate choice.",
+      body: "**Yes, with the Find parallels mod.** Choose two parts that play one note at a time.\n\nThe mod steps through matching intervals and highlights the notes without marking up the score. Listen to the passage before you change it.\n\nA parallel octave can be a deliberate choice.",
       images: [
         {
           label: "MuseScore Studio, the list",
@@ -177,7 +171,7 @@ export const musescore: AppGuide = {
   questions: [
     [
       "Do I need a musescore.com subscription to use MuseScore Studio?",
-      "**No.** MuseScore Studio is a free app. The subscription is for musescore.com, a website for finding and sharing sheet music. You may still see offers for paid sounds from Muse Hub inside the app, and you can close them.",
+      "**No.** MuseScore Studio is a free app.\n\nThe subscription is for musescore.com, a website for finding and sharing sheet music. You may still see offers for paid sounds from Muse Hub inside the app, and you can close them.",
       "MuseScore Studio’s source and license",
       "https://github.com/musescore/MuseScore",
     ],
@@ -189,19 +183,19 @@ export const musescore: AppGuide = {
     ],
     [
       "Can I make MuseScore Studio type notes like Sibelius?",
-      "**Mostly.** Both let you choose a length and then a pitch. The number keys differ, so change them in MuseScore Studio’s shortcut settings if 4 has to mean a quarter note.",
+      "**Mostly.** Both let you choose a length and then a pitch.\n\nThe number keys differ, so change them in MuseScore Studio’s shortcut settings if 4 has to mean a quarter note.",
       "MuseScore Studio’s keyboard shortcuts",
       "https://handbook.musescore.org/en_gb/customization/keyboard-shortcuts",
     ],
     [
       "Can two flutes share a staff and still get their own parts?",
-      "**Yes.** Give each flute its own voice on the shared staff. Duplicate the part in MuseScore Studio, then choose which voice each copy shows.",
+      "**Yes.** Give each flute its own voice on the shared staff.\n\nDuplicate the part in MuseScore Studio, then choose which voice each copy shows.",
       "Parts in MuseScore Studio",
       "https://handbook.musescore.org/en_gb/basics/parts",
     ],
     [
       "How do I get better sounds in MuseScore Studio?",
-      "**Install Muse Sounds.** They’re free downloads that MuseScore Studio assigns to your instruments by itself. On Mac and Windows they come through a second app called Muse Hub, which also sells other sounds.",
+      "**Install Muse Sounds.** They’re free downloads that MuseScore Studio assigns to your instruments by itself.\n\nOn Mac and Windows they come through a second app called Muse Hub, which also sells other sounds.",
       "How to install Muse Sounds",
       "https://handbook.musescore.org/en_gb/sound-and-playback/musesounds",
     ],

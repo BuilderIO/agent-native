@@ -35,7 +35,11 @@ import { appClip, openingWindow } from "./store-app-clips";
 import { AppReview } from "./store-app-review";
 import type { RankingRows } from "./store-benchmark-ranking";
 import { editorChoice } from "./store-choices";
-import { FeedbackBar, UserFeedback } from "./store-community";
+import {
+  FeedbackBar,
+  hasFeedbackQuotes,
+  UserFeedback,
+} from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { modGuide, guideTitle, type comparisonPage } from "./store-comparison";
 import { ComparisonQuestions } from "./store-comparison-questions";
@@ -1087,12 +1091,15 @@ function AppSections({
   const products = sections.map((section) => ({
     ...section,
     slides: withStudyPictures(section.slides, pictures?.get(section.id)),
-  }));
-  const reportsOn = ({ name, outside }: (typeof products)[number]) =>
-    outside?.ungraded
+    reports: section.outside?.ungraded
       ? undefined
-      : feedbackFor(page.fieldwork, name, displayName(name));
-  const firstFeedback = products.find(reportsOn)?.name;
+      : feedbackFor(page.fieldwork, section.name, displayName(section.name)),
+  }));
+  const firstFeedback = products.find(({ reports }) => reports)?.name;
+  const quoteColumn = products.every(
+    ({ text, reports }) =>
+      text?.review || !reports || hasFeedbackQuotes(reports),
+  );
   const { trial, additionalTrials = [] } = page.fieldwork ?? {};
   const trials = [...(trial ? [trial] : []), ...additionalTrials];
   return (
@@ -1107,7 +1114,7 @@ function AppSections({
         const found = english ? reviewFor(id) : undefined;
         const review = found?.original === guide.slug ? found : undefined;
         const about = review?.path ?? (item && path(item.path));
-        const reports = reportsOn(product);
+        const { reports } = product;
         const option = app && page.reading?.options[app.id];
         const graded = grades.find((entry) => entry.id === id);
         const shots =
@@ -1346,6 +1353,7 @@ function AppSections({
                   id={"reports-" + id}
                   name={name}
                   reports={reports}
+                  quoteColumn={quoteColumn}
                   level="h4"
                 />
               </div>

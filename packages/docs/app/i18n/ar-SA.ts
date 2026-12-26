@@ -1,5 +1,6 @@
 import type { PluralLocaleMessages } from "./en-US";
 export { default as about } from "./guides/ar-SA/app-about.json";
+export { default as modBenefits } from "./guides/ar-SA/mod-benefits.json";
 
 const arSA = {
   alternatives: {
@@ -4375,8 +4376,12 @@ const arSA = {
       "تقارن درجات السرعة لتطبيقَي FigCraft وOpenPencil بين هذين التطبيقين فقط، باستخدام تصميم واحد كبير يضم 9,704 طبقات. مع ملف صغير قد يبدو الفرق أقل بكثير. عمل FigCraft في المتصفح من نسخة على جهاز Mac مستأجر، لذلك لا تشمل أوقاته تحميل تطبيق الويب. لم يكن Figma وAgent-Native Design ضمن هذا الاختبار.",
     whiteboardAppsTimed:
       "اختبرنا tldraw وExcalidraw فقط، وشغّلنا كلًا منهما داخل صفحة اختبار محلية أعددناها بأنفسنا، مع 3,240 مقعدًا في كل مخطط. لم يشمل الاختبار AFFiNE.",
+    drawioTimed:
+      "حصل draw.io على A بفارق ضئيل. من دون الجولة الأولى كان سيحصل على B. تراوحت النقاط بين 89.9 و93.0 عند استبعاد جولة واحدة في كل مرة. قيّمنا سرعة draw.io مقارنةً بـ Excalidraw على ثمانية مخططات جلوس تضم 3,240 مقعدًا لكل منها. شغّلنا المحررين محليًا دون اتصال بالإنترنت. لم يشمل هذا الاختبار Lucidchart. حصل Excalidraw على الدرجة A في اختبار منفصل مع tldraw.",
     databaseAppsTimed:
       "تقارن درجات السرعة لتطبيقَي drawDB وChartDB بين هذين التطبيقين فقط، باستخدام قاعدة بيانات واحدة وهمية تضم 2,000 جدول. عمل كلاهما في المتصفح من نسختين على جهاز Mac مستأجر. لم يكن dbdiagram.io ضمن هذا الاختبار.",
+    noteAppsTimed:
+      "تقارن درجات السرعة لتطبيقَي AppFlowy وAFFiNE بين هذين التطبيقين فقط، باستخدام مستندات طويلة وهمية على جهاز Mac المستأجر نفسه. لم يكن Notion ضمن هذا الاختبار.",
   },
   grades: {
     app: "التطبيق",

@@ -5,9 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const miroAlternatives: AlternativesGuide = {
   slug: "miro",
-  lead: "How much of a Miro workshop can you run for free? **Excalidraw** lets everyone sketch on the same board, while **Mermaid Live Editor** turns the steps you agree on into a diagram.",
+  lead: "**Excalidraw lets guests sketch together for free, while Mermaid Live Editor turns the steps you agree on into a diagram.** Keep Miro on Starter or above if you need a timer and voting on the board.",
   overview:
-    "The split is between running the workshop together and keeping its outcome editable. Excalidraw lists live collaboration in its free editor, so everyone sketches on the same board; a Mermaid Live Editor link gives each person a separate copy to change alone. Timer and voting, the parts that run the meeting itself, are Miro features from Starter up.",
+    "Excalidraw lists live collaboration in the free editor. A Mermaid Live Editor link gives each person a separate copy to change.",
   compatibility: {
     heading: "Can I keep editing a Miro board if I switch?",
     table: {
