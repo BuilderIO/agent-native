@@ -21,8 +21,8 @@ import {
   appIcon,
   brandIcon,
 } from "../app/components/store-site/store-even-icon";
-import { notPlainlyOpenSource } from "../app/components/store-site/store-license";
 import { stripHighlights } from "../app/components/store-site/store-highlights";
+import { notPlainlyOpenSource } from "../app/components/store-site/store-license";
 import {
   listingCopy,
   listingText,

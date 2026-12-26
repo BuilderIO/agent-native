@@ -171,7 +171,12 @@ function turns(blocks: StoryStudy["blocks"]) {
   if (rows.length > 1) {
     const tail = rows.at(-1);
     const prev = rows.at(-2);
-    if (tail && prev && tail.pictures.length === 0 && prev.pictures.length > 0) {
+    if (
+      tail &&
+      prev &&
+      tail.pictures.length === 0 &&
+      prev.pictures.length > 0
+    ) {
       prev.text.push(...tail.text);
       rows.pop();
     }
@@ -202,7 +207,9 @@ function StorySection({
           {only.text.flatMap(paragraphs).map((parts, at) => (
             <p
               key={at}
-              className={paragraph + " [&_a]:underline! [&_a]:underline-offset-4"}
+              className={
+                paragraph + " [&_a]:underline! [&_a]:underline-offset-4"
+              }
             >
               <InlineText parts={parts} />
             </p>
