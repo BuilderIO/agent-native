@@ -440,6 +440,17 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Type @ to pick a connected assistant, add your question, and press Command+Return. On a selection, highlight the passage first, then check the recipient and text and choose Ask.",
   },
+  "mailcraft-check-audience": {
+    intro:
+      "Catch a Reply All that quietly picked up a new, external or lookalike recipient before you send it.",
+    points: [
+      "Recipients added since the previous reply are highlighted alongside external domains and lookalike addresses.",
+      "Remove an unexpected recipient in one click from the inline strip, with Undo remove to bring it back.",
+      "Close the strip or press Esc to dismiss the check and return to the normal compose bar.",
+    ],
+    howTo:
+      "In a Reply All draft, click Check audience in the compose bar before sending.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
