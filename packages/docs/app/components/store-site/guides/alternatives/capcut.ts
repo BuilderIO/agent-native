@@ -468,7 +468,7 @@ export const capcutAlternatives: AlternativesGuide = {
         bad: [
           "**Check any rough cut you import.** FilmCraft’s makers call it an alpha. In its web edition, the clips were missing from all 12 timelines we exported from Premiere. Its command-line tool did open a Kdenlive timeline with the clips in place. Check the clips, titles and transitions before you continue editing.",
           "**Bring a caption file or type the words.** FilmCraft’s documentation says automatic transcription is disabled in version 0.21.1.",
-          "**Keep a copy of your titles.** The title was missing when FilmCraft’s command-line tool saved an edit as XML and AAF and reopened both files.",
+          "**Keep a copy of your titles.** We saved an edit as XML and AAF with FilmCraft’s command-line tool. When we reopened both files there, the title was missing.",
         ],
         quotes: [
           {
@@ -531,7 +531,7 @@ export const capcutAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Opens some projects" },
             { status: "verified", text: "Imports and retimes" },
-            "Choose Open project and select the project folder itself. On a Mac, Concat opened a CapCut 10.0.0 project with three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut.",
+            "Choose Open project and select the project folder itself. On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut.",
           ],
         },
         {

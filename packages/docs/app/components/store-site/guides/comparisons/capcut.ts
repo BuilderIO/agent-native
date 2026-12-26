@@ -231,7 +231,7 @@ export const capcut: GuideData = {
         id: "exchange",
         name: "Timelines to and from other editors",
         values: ["unknown", "partial", "partial", "partial", "partial"],
-        note: "On a Mac, Concat opened a CapCut 10.0.0 project with three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. We found no way to send the editable timeline back to CapCut. Shotcut exports a cut list. Kdenlive’s manual lists OpenTimelineIO import and export. None of our 12 Premiere timelines survived a small edit in Kdenlive intact, and none opened correctly in FilmCraft’s web edition, where clips stayed unlinked. A Kdenlive export opened in FilmCraft’s command-line tool with empty titles and missing color; the reverse has not been tried.",
+        note: "On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. We found no way to send the editable timeline back to CapCut. Shotcut exports a cut list. Kdenlive’s manual lists OpenTimelineIO import and export. None of our 12 Premiere timelines survived a small edit in Kdenlive intact, and none opened correctly in FilmCraft’s web edition, where clips stayed unlinked. A Kdenlive export opened in FilmCraft’s command-line tool with empty titles and missing color; the reverse has not been tried.",
         sources: [
           "https://www.capcut.com/help/export-videos-in-capcut",
           "#scoring",
@@ -353,7 +353,7 @@ export const capcut: GuideData = {
     ],
     [
       "Can I open my CapCut projects in another editor?",
-      "Try Open project in Concat and select the project folder itself. On a Mac, Concat opened a CapCut 10.0.0 project with three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. **Keep the original.** We found no way to send an editable timeline back.",
+      "Try Open project in Concat and select the project folder itself. On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. **Keep the original.** We found no way to send an editable timeline back.",
       "What Concat’s importer leaves out",
       "https://github.com/jub0t/Concat/blob/v0.2.14/src/crates/concat-host/src/capcut.rs#L90-L95",
     ],
