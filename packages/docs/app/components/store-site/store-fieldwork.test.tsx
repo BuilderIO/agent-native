@@ -501,6 +501,29 @@ it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
   }
 });
 
+it("grades Univer Sheets on Linux against GridCraft and keeps GridCraft's Excel grade", () => {
+  const guide = alternatives.find((page) => page.slug === "google-sheets");
+  assert(guide);
+  const { rows, fieldwork } = guideScores(guide);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("Univer Sheets")).toBeCloseTo(51.68, 2);
+  expect(speed("Google Sheets")).toBeUndefined();
+  const excelGuide = alternatives.find((page) => page.slug === "excel");
+  assert(excelGuide);
+  expect(speed("GridCraft")).toBe(
+    guideScores(excelGuide).rows.find((row) => row.app === "GridCraft")
+      ?.performance,
+  );
+  const linux = fieldwork?.additionalTrials?.at(0);
+  assert(linux);
+  expect(linux.apart).toBe(true);
+  expect(linux.runs.map(({ tasks }) => tasks.length)).toEqual([3, 3]);
+  expect(
+    100 / (speedRatios(["Univer Sheets", "GridCraft"], linux)[0] ?? 0),
+  ).toBeCloseTo(51.682795149078416, 8);
+});
+
 // oracle-change: Helio and openDAW completed the December 26 MIDI and WAV test on Linux. Ableton Live wasn’t timed.
 it("grades Helio and openDAW on one 24,000-note MIDI song and leaves Ableton Live ungraded", () => {
   const guide = alternatives.find((page) => page.slug === "ableton-live");

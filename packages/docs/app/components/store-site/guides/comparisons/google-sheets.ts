@@ -1,3 +1,7 @@
+import {
+  googleSheetsTrial,
+  univerGridcraftLinuxTrial,
+} from "../google-sheets-performance";
 import type { GuideData } from "./types";
 
 const GRIDCRAFT = "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/";
@@ -7,6 +11,8 @@ const PRICES = "https://univer.ai/pricing/";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleSheets: GuideData = {
   slug: "google-sheets",
+  trial: googleSheetsTrial,
+  additionalTrials: [univerGridcraftLinuxTrial],
   links: [
     {
       label: "Google Sheets: sheet operations",
