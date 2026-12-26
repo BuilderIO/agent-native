@@ -146,7 +146,7 @@ export const finder: GuideData = {
           "https://github.com/gelenmedya/rustyfiles#readme",
           "https://www.mucommander.com/",
         ],
-        note: "In Finder, Connect to Server in the Go menu takes a server’s address. We didn’t connect to one. RustyFiles’ yes comes from its documentation. We didn’t try it there either. muCommander’s makers say it connects to FTP, SFTP, SMB and NFS servers.",
+        note: "In Finder, Connect to Server in the Go menu takes a server’s address, with no connection made for this guide. RustyFiles’ yes comes from its documentation, also untested here. muCommander’s makers say it connects to FTP, SFTP, SMB and NFS servers.",
       },
       {
         id: "look-inside-a-zip-without-unpacking-it",
@@ -279,7 +279,7 @@ export const finder: GuideData = {
     ],
     [
       "Can I use AirDrop from RustyFiles?",
-      "Not from the copy in Apps & Mods, which has nearby sharing switched off. In the maker’s own Mac download, AirDrop shows under Send with Ferry when you right-click a file. We didn’t send a file with it.",
+      "Not from the copy in Apps & Mods, which has nearby sharing switched off. In the maker’s own Mac download, AirDrop shows under Send with Ferry when you right-click a file. Sending wasn’t tried.",
       "How the Agent-Native version is set up",
       "https://github.com/BuilderIO/agent-native/blob/main/mods/rustyfiles/README.md",
     ],
