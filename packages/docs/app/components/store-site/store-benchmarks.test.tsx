@@ -255,7 +255,8 @@ it("says what a Development grade measures under the ranking", () => {
   expect(line("PhotoCraft")).not.toMatch(/New|month/);
   expect(line("RustyFiles")).toContain("New");
   expect(line("MaterialCraft")).toContain("New");
-  expect(line("Helio")).toContain("No dated releases");
+  // oracle-change: Homebrew dates two Helio versions in the last twelve months.
+  expect(line("Helio")).toContain("D16.7");
   // oracle-change: Vikunja now has 74 reports and a grade. openDAW also qualifies with 33.
   expect(line("OpenCode")).toContain("C57.8");
   expect(line("Vikunja")).toContain("C73");
