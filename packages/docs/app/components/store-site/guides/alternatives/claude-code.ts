@@ -5,7 +5,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
   slug: "claude-code",
   credits: [
     {
-      text: "Codex CLI pictures: Codex CLI wrote and ran eight tests with a small AI model on the same Mac. Earlier tries failed, and one broke the shop’s code. The shop is made up. We started Codex CLI in read-only mode, so it asks before it changes a file; one picture already says “Edited”, but we didn’t apply the change.",
+      text: "Codex CLI pictures: a made-up shop project, with a small local model on the same Mac. We started Codex CLI in read-only mode, so it asks before it changes a file.",
     },
   ],
   lead: "**OpenCode** offers free models and a choice of providers. **Codex CLI** can use a supported ChatGPT plan, API credit or a local model.",
@@ -210,7 +210,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/claude-code/codex-session.webp",
           alt: "Codex CLI in a terminal with a request to test a currency function, eight passing tests and a short answer",
           caption:
-            "Codex CLI wrote and ran eight tests with a small AI model on the same Mac. Earlier tries failed, and one broke the shop’s code. The shop is made up.",
+            "Codex CLI, using a small local model on the same Mac, wrote and ran these eight tests for a made-up shop. Earlier attempts failed, and one broke the shop’s code.",
           width: 1920,
           height: 948,
         },
@@ -218,7 +218,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/claude-code/codex-change.webp",
           alt: "Codex CLI in a terminal with one removed and one added line in a price function, and a question with three answers about making the edit",
           caption:
-            "We started Codex CLI in read-only mode, so it asks before it changes a file. **It already says “Edited”, but we didn’t apply the change.** A small AI model on the same Mac wrote it with help from our instructions. The shop is made up.",
+            "In read-only mode, Codex CLI asks before it changes a file. **The picture already says “Edited”, but we didn’t apply the change.** The small local model wrote it with help from our instructions.",
           width: 1617,
           height: 797,
         },
