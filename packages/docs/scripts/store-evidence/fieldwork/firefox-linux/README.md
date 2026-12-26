@@ -6,12 +6,12 @@ December 26, 2026 · We ran Firefox 162.0.2, Brave 1.101.68, Zen 1.28b and Debia
 
 ## Median time in milliseconds
 
-| Browser | Manual | Stock table | Thumbnails |
-| --- | ---: | ---: | ---: |
-| Firefox | 1,404.5 | 1,932.5 | 713.5 |
-| Brave | 2,688.1 | 3,090.95 | 4,405.65 |
-| Zen | 1,354 | 1,975 | 669.5 |
-| Debian Chromium | 3,596.7 | 4,017.35 | 4,408.8 |
+| Browser         |  Manual | Stock table | Thumbnails |
+| --------------- | ------: | ----------: | ---------: |
+| Firefox         | 1,404.5 |     1,932.5 |      713.5 |
+| Brave           | 2,688.1 |    3,090.95 |   4,405.65 |
+| Zen             |   1,354 |       1,975 |      669.5 |
+| Debian Chromium | 3,596.7 |    4,017.35 |    4,408.8 |
 
 [All 48 times](runs.csv) are from one session on a c4d-standard-16 virtual machine with an AMD EPYC 9B45 processor. The virtual display used Xvfb at 1600 by 1000 pixels. Each browser had a 1440 by 900 window with the same 760 by 440 panel at 100% zoom. No graphics card was available. Browser versions, fonts and drawing code can affect these results.
 
