@@ -1310,10 +1310,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "vscode-code-move": {
     intro:
       "Code moved to another file normally reads as a large deletion plus a large addition. Watch the block travel to its new place, then read only what is left.",
-    points: [
-      "Moved runs fold into a row in both files that says where the code went and how many lines it holds.",
-      "Lines that were also edited stay visible in both files.",
+        points: [
+      "Moved runs fold into a row in both files that says where the code went and how many lines it holds, so you can jump between the two ends.",
+      "Lines that were also edited stay visible in both files for you to read.",
       "Pressing the shortcut again brings every line back.",
+      "Only unchanged runs of at least ten code lines fold, comparisons over 200,000 lines or 12 million characters are too large to check, and copied, reindented or line-ending-changed code is not shown as moved.",
     ],
     howTo:
       "Open changes from several files in one diff and press Option-F7 (Alt+F7 elsewhere), or use the arrows button in the editor title bar. Click a file name on a folded row to jump to the other end.",
@@ -1321,9 +1322,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "vscode-pr-map": {
     intro:
       "See every file changed in a pull request as a tile, grouped by folder, with bigger changes in bigger tiles. Click a tile to open its diff.",
-    points: [
+        points: [
       "Clicking a name highlights the files that use it on added lines.",
-      "Mark files reviewed and step to the next unreviewed one without returning to the map each time.",
+      "You can mark files reviewed and step to the next unreviewed one without returning to the map each time.",
+      "Clicking a tile opens that file's diff, so a fix you save there edits the real file in your checkout.",
       "An LCOV coverage report can color lines by whether a test ran them.",
     ],
     howTo:

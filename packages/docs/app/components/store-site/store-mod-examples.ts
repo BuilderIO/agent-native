@@ -26,32 +26,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "In the clip, Harbor Market shows up twice for 42.50 on the same day. That could be a repeat or two real visits, so check your receipts or bank statement before you delete one. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
   },
-  "vscode-live-component": {
-    heading: "Try a different corner radius", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Drag the number in a button’s border radius until the corners look right. Press Escape during the drag to keep the original value.",
-  },
-  "vscode-agent-workbench": {
-    heading: "Turn the look off", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "In Settings, search for @id:workbench.agentWorkbench and clear Workbench: Agent Workbench. VS Code’s standard look and settings come back without a rebuild. Pane sizes, open panes and the current chat’s agent can stay as they are.",
-  },
-  "vscode-code-move": {
-    heading: "Find the line that changed on the way", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Say you move a long function to a new file and fix one condition in it. Press Option-F7. Runs of ten or more code lines that stayed the same fold away, and the condition is still there to read in both files.",
-  },
-  "vscode-pr-map": {
-    heading: "Look over your own branch", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Open your project folder and enter main...HEAD. Click a file on the map, fix a line in the diff and save. With no other changes to that file, you’re editing the real one.",
-  },
-  "vscode-peel-stack": {
-    heading: "Go through a branch one commit at a time", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Open your project folder and enter main..HEAD. Each commit becomes a layer. Click one to see its own changes, including lines that a later commit replaced.",
-  },
-  "code-server-modern-workbench": {
+            "code-server-modern-workbench": {
     intro:
       "Select some code and press Cmd+K, or Ctrl+K on Windows and Linux, to ask an agent about it without leaving the editor.",
     heading: "Use another Cmd+K shortcut on selected code", // i18n-ignore: English exercise, gated by modExample.
@@ -235,14 +210,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Listen to the vocal and drum tracks together. If the first consonant sounds clipped, lower the threshold to keep more of the quiet sound at the start of each phrase.",
   },
-          "vscode-canvas": {
-    intro:
-      "Canvas spreads your open tabs across a zoomable workspace. Each card is an editor.",
-    heading: "Change a shared style", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Open a component and the stylesheet it imports. Follow the line to the stylesheet and edit a rule. Return to tabs with the same unsaved edits and undo history.",
-  },
-      "openslide-print-handouts": {
+                "openslide-print-handouts": {
     intro:
       "Turn a slide deck into A4 handouts with lined space for notes beside each slide.",
     heading: "Plan the print run for a workshop", // i18n-ignore: English exercise, gated by modExample.
