@@ -18,7 +18,7 @@ export const opendaw: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "openDAW is a free music studio with its own drums, synths and effects. You can build a beat without buying a single sound, but **what happens when you want to record a singer or use a synth you already own?**",
+      "openDAW is a free music studio with its own drums, synths and effects. You can build a beat without buying a single sound. The real test comes **when you want to record a singer or use a synth you already own**.",
     good: [
       "**Built-in instruments are free.** Drums, synths and effects come included with no extra installs or licenses.",
       "**You can use it on almost any computer.** The website opens in a browser, so you and a bandmate can use the same studio on different machines.",
