@@ -4212,6 +4212,8 @@ const zhCN = {
       "{{column}}（{{app}}）：这项评分处于临界。省略一轮计时后，分数在 {{low}} 至 {{high}} 之间。",
     roundOmitted: "省略一轮计时",
     rangeTo: "至",
+    recheckInDesign:
+      "目前，“性能”不计入 InDesign和DesignCraft 的“总体”评分，因为我们正在重新核对这项测试。这就是 InDesign 的等级上升、而 DesignCraft 的分数下降的唯一原因。",
   },
   col: {
     overall: "总体",

@@ -4228,6 +4228,8 @@ const messages = {
       "{{column}}（{{app}}）：這項評分處於臨界。略去一輪後，分數介於 {{low}} 至 {{high}} 之間。",
     roundOmitted: "略去一輪",
     rangeTo: "至",
+    recheckInDesign:
+      "目前，「效能」不計入 InDesign和DesignCraft 的「整體」評分，因為我們正在重新核對這項測試。這就是 InDesign 的等級上升、而 DesignCraft 的分數下降的唯一原因。",
   },
   col: {
     overall: "整體",

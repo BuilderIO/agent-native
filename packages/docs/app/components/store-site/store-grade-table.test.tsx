@@ -1260,28 +1260,43 @@ it("keeps every explanation in one fold under the table", () => {
 });
 
 // oracle-change: The column used to wait for an alternative’s grade, with a note about the original’s.
-it("says in the open what a withdrawn grade did to Overall", () => {
-  const text = "Speed doesn’t count toward Overall for App right now.";
+it("says in the open what a withdrawn grade did to Overall, in the reader’s language", async () => {
+  const guide = alternatives.find(({ slug }) => slug === "indesign");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  const coverage = gradeCoverage([
+    originalValues(originalScores),
+    ...rows.map((entry) => appValues(guideScore(entry))),
+  ]);
+  const [note] = coverage.overallNotes;
+  assert.isDefined(note);
+  expect(coverage.overallNotes).toHaveLength(1);
+  expect(gradeNotesMarkdown(coverage).split(note.english)).toHaveLength(2);
   const reasons: GradeReasons = {
     Performance: {
       status: "Not graded",
       sentence: "We’re checking this test again.",
-      overallNote: text,
+      overallNote: note,
     },
   };
   const products = [photoshop(51, reasons), photoshop(52, reasons)].map(
     (product, i) => ({ ...product, name: "App " + i }),
   );
   const view = render(<GradeTable products={products} />);
-  expect(view.getByText(text).closest("details")).toBeNull();
-  const markdown = gradeNotesMarkdown(gradeCoverage(products));
-  expect(markdown.split(text)).toHaveLength(2);
+  expect(view.getByText(note.english).closest("details")).toBeNull();
+  cleanup();
+  const french = render(<GradeTable products={products} />, "fr-FR");
+  expect(
+    await french.findByText(/^Pour le moment, Performance ne compte pas/),
+  ).toBeDefined();
   cleanup();
   const graded = products.map((product) => ({
     ...product,
     cells: product.cells.map((cell) => ({ ...cell, value: 80 })),
   }));
-  expect(render(<GradeTable products={graded} />).queryByText(text)).toBeNull();
+  expect(
+    render(<GradeTable products={graded} />).queryByText(note.english),
+  ).toBeNull();
 });
 
 it("shows Compatibility when only the original has a grade in it", () => {

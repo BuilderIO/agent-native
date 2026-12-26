@@ -4399,6 +4399,8 @@ const koKR = {
       "{{column}}({{app}}): 이 등급은 경계선상에 있습니다. 한 회차를 제외하면 점수는 {{low}}~{{high}}입니다.",
     roundOmitted: "한 회차를 제외함",
     rangeTo: "~",
+    recheckInDesign:
+      "해당 테스트를 다시 확인하고 있어 현재 InDesign 및 DesignCraft에서는 성능이 종합에 반영되지 않습니다. InDesign의 등급이 올라가고 DesignCraft의 점수가 내려간 이유는 그것뿐입니다.",
   },
   col: {
     overall: "종합",

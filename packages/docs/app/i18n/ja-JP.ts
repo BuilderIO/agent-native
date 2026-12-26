@@ -4441,6 +4441,8 @@ const jaJP = {
       "{{column}}（{{app}}）：このグレードはボーダーラインです。1ラウンドを除くとスコアは {{low}} 〜 {{high}} です。",
     roundOmitted: "1ラウンドを除く",
     rangeTo: "〜",
+    recheckInDesign:
+      "このテストを再確認しているため、現在InDesign、DesignCraftでは「パフォーマンス」が「総合」に反映されていません。InDesignのグレードが上がり、DesignCraftのスコアが下がった理由はそれだけです。",
   },
   col: {
     overall: "総合",

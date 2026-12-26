@@ -4497,6 +4497,8 @@ const esES = {
       "{{column}} ({{app}}): Esta nota está en el límite. La puntuación va de {{low}} a {{high}} con una ronda omitida.",
     roundOmitted: "con una ronda omitida",
     rangeTo: "a",
+    recheckInDesign:
+      "En este momento, Rendimiento no cuenta en General para InDesign y DesignCraft porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que la nota de InDesign subió y la puntuación de DesignCraft bajó.",
   },
   col: {
     overall: "General",

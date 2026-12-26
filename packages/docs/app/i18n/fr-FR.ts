@@ -4524,6 +4524,8 @@ const frFR = {
       "{{column}} ({{app}}): Cette note est limite. Le score va de {{low}} à {{high}} avec une série exclue.",
     roundOmitted: "avec une série exclue",
     rangeTo: "à",
+    recheckInDesign:
+      "Pour le moment, Performance ne compte pas dans Global pour InDesign et DesignCraft, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle la note d’InDesign a augmenté et le score de DesignCraft a baissé.",
   },
   col: {
     overall: "Global",

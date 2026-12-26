@@ -688,7 +688,7 @@ export function gradeNotesMarkdown({
   reference,
 }: ReturnType<typeof gradeCoverage>) {
   return [
-    ...overallNotes,
+    ...overallNotes.map(({ english }) => english),
     reference && referenceNote,
     ...files,
     ...reasons.map(({ label, sentence }) => `**${label}:** ${sentence}`),
@@ -781,13 +781,15 @@ export function gradeCoverage(products: ProductGrades[]) {
     ),
     /** Why Overall leaves out a grade we withdrew. */
     overallNotes: [
-      ...new Set(
+      ...new Map(
         products.flatMap(({ cells }) =>
           cells.flatMap(({ value, reason }) =>
-            value == null && reason?.overallNote ? [reason.overallNote] : [],
+            value == null && reason?.overallNote
+              ? [[reason.overallNote.key, reason.overallNote] as const]
+              : [],
           ),
         ),
-      ),
+      ).values(),
     ],
     files: fileNotes(products),
     details: gradeDetails(products, shown),

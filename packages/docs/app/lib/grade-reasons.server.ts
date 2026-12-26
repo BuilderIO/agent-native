@@ -4,8 +4,11 @@ const checkingInDesign: GradeReasons["Performance"] = {
   sentence:
     "We’re checking our speed test of InDesign and DesignCraft again, so we’ve removed their speed grades for now.",
   status: "Not graded",
-  overallNote:
-    "Speed doesn’t count toward Overall for InDesign and DesignCraft right now, because we’re checking that test again. That’s the only reason InDesign’s grade went up and DesignCraft’s score went down.",
+  overallNote: {
+    key: "grades.recheckInDesign",
+    english:
+      "Speed doesn’t count toward Overall for InDesign and DesignCraft right now, because we’re checking that test again. That’s the only reason InDesign’s grade went up and DesignCraft’s score went down.",
+  },
 };
 
 // Only the entries for the current page travel to the browser.

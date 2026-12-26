@@ -4423,6 +4423,8 @@ const enUS = {
       "{{column}} ({{app}}): This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",
     roundOmitted: "with one round left out",
     rangeTo: "to",
+    recheckInDesign:
+      "Speed doesn’t count toward Overall for InDesign and DesignCraft right now, because we’re checking that test again. That’s the only reason InDesign’s grade went up and DesignCraft’s score went down.",
   },
   col: {
     overall: "Overall",

@@ -4386,6 +4386,8 @@ const arSA = {
       "{{column}} ({{app}}): هذه الدرجة حدّية. تتراوح النتيجة من {{low}} إلى {{high}} مع حذف جولة واحدة.",
     roundOmitted: "مع حذف جولة واحدة",
     rangeTo: "إلى",
+    recheckInDesign:
+      "لا يُحتسب «الأداء» حاليًا ضمن «الإجمالي» لـ InDesign وDesignCraft، لأننا نراجع ذلك الاختبار مرة أخرى. وهذا هو السبب الوحيد لارتفاع درجة InDesign وانخفاض نتيجة DesignCraft.",
   },
   col: {
     overall: "الإجمالي",

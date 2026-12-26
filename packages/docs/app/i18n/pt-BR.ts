@@ -4478,6 +4478,8 @@ const ptBR = {
       "{{column}} ({{app}}): Esta nota está no limite. A pontuação varia de {{low}} a {{high}} com uma rodada omitida.",
     roundOmitted: "com uma rodada omitida",
     rangeTo: "a",
+    recheckInDesign:
+      "No momento, Desempenho não conta em Geral para InDesign e DesignCraft porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual a nota do InDesign subiu e a pontuação do DesignCraft caiu.",
   },
   col: {
     overall: "Geral",

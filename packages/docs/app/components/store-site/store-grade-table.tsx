@@ -302,15 +302,14 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
-      {english &&
-        overallNotes.map((text) => (
-          <p
-            key={text}
-            className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
-          >
-            {text}
-          </p>
-        ))}
+      {overallNotes.map(({ key }) => (
+        <p
+          key={key}
+          className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
+        >
+          {t(key)}
+        </p>
+      ))}
       {((english && about) || everyNote.length > 0) && (
         <GuideQuestion question={t("grades.about")}>
           <div className="pb-6">

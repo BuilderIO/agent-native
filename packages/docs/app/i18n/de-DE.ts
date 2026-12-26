@@ -4503,6 +4503,8 @@ const deDE = {
       "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",
     roundOmitted: "mit einer ausgelassenen Runde",
     rangeTo: "bis",
+    recheckInDesign:
+      "„Leistung“ zählt bei InDesign und DesignCraft derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb ist die Bewertung von InDesign gestiegen und die Punktzahl von DesignCraft gesunken.",
   },
   col: {
     overall: "Gesamt",
