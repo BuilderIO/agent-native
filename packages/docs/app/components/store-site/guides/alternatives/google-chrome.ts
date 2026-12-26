@@ -315,7 +315,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How does Firefox sync between devices?",
-            a: "**With Firefox sync, encrypted by default.** Mozilla says you can take your tabs, history and passwords across desktop, mobile and tablet.",
+            a: "**Sign in to the same Mozilla account on each device.** Firefox Sync encrypts your tabs, history and passwords by default.",
             sources: [
               ["Mozilla’s Firefox page", "https://www.firefox.com/en-US/"],
             ],
