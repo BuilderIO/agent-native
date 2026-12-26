@@ -1010,6 +1010,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "Four squares in a row on a FigCraft canvas. Selecting them and opening Compare gaps labels the two 24 pixel gaps and highlights the wider 40 pixel gap in red, then clears the selection.",
     },
   },
+  "figcraft-classic-tools": {
+    src: "/store-preview/mods/figcraft-classic-tools.mp4?v=c78afc9089",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-classic-tools-result.webp?v=70703d5ec6",
+      alt: "A rectangle and text on a FigCraft canvas in the floating layout. Opening View, then Panels and Classic UI brings back the classic top bar.",
+    },
+  },
   "figcraft-export-presets": {
     src: "/store-preview/mods/figcraft-export-presets.mp4?v=d4e479d17f",
     width: 1280,
