@@ -197,9 +197,6 @@ export const memos: AppGuide = {
   },
   method: [
     [
-      "We removed Apple Notes’ Features grade because we couldn’t confirm Windows and Linux use, offline use, or keeping notes on your own server.",
-    ],
-    [
       "We removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed.",
     ],
     [

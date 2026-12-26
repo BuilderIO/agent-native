@@ -236,10 +236,10 @@ it("says what a Development grade measures under the ranking", () => {
   expect(line("RustyFiles")).toContain("New");
   expect(line("MaterialCraft")).toContain("New");
   expect(line("Helio")).toContain("No dated releases");
-  // oracle-change: Vikunja now has 74 reports and a grade. openDAW has 32, too few for one.
+  // oracle-change: Vikunja now has 74 reports and a grade. openDAW also qualifies with 33.
   expect(line("OpenCode")).toContain("C57.8");
   expect(line("Vikunja")).toContain("C73");
-  expect(line("openDAW")).toContain("Too few reports");
+  expect(line("openDAW")).toContain("D40.9");
 });
 
 it("explains a borderline speed grade and an ungraded report count when you select them", () => {
@@ -251,7 +251,7 @@ it("explains a borderline speed grade and an ungraded report count when you sele
       performanceRange: [89, 91] as [number, number],
       // oracle-change: The column needs one app with a letter.
       feedback: i ? null : 90,
-      feedbackCount: i ? 20 : 50,
+      feedbackCount: i ? 9 : 50,
     }));
   const view = show(
     <Ranking rows={rows} notes={[]}>
@@ -265,7 +265,7 @@ it("explains a borderline speed grade and an ungraded report count when you sele
   // oracle-change: The details say how many people’s reports we counted, not the share that are positive.
   expect(page).toContain(
     // oracle-change: The page lead reworded this text.
-    "20 firsthand reports. A grade needs 40.",
+    "9 firsthand reports. A grade needs 10.",
   );
 });
 
@@ -302,8 +302,7 @@ it("says a file count without a letter is not part of the Overall", () => {
       })
       .closest("tr")?.textContent;
   expect(line("WordCraft")).toContain(
-    "An app needs 20 different files for a letter, so we show only the count. " +
-      outsideOverall,
+    "A grade also needs a visual check in the editor. " + outsideOverall,
   );
   expect(line("AFFiNE")).toContain(
     "A letter needs files made by other people. " + outsideOverall,
@@ -315,8 +314,8 @@ it("says a file count without a letter is not part of the Overall", () => {
 // oracle-change: These 19 apps had no place before December 24, 2026. Steve approved showing every app with a grade that counts.
 it("ranks the apps whose scores were on hold", () => {
   const { ranked, ungraded } = rankApps(benchmarkRows().map(guideScore));
-  // oracle-change: Development alone doesn’t make an Overall. Brave and Umami joined VS Code (OSS) when their Features grades were withdrawn.
-  expect(ungraded).toEqual(["Brave", "Umami", "VS Code (OSS)"]);
+  // oracle-change: Brave, Umami and VS Code (OSS) now have Features grades.
+  expect(ungraded).toEqual([]);
   expect(ranked.map(({ app }) => app)).toEqual(
     expect.arrayContaining([
       "AFFiNE",
@@ -499,8 +498,8 @@ it("filters the ranking and the chart, and links to the methodology", () => {
     view.getByRole("link", { name: "How we score apps" }).getAttribute("href"),
   ).toBe("/oss-benchmarks/methodology/");
   const all = ranking(view).map(({ app }) => app);
-  // oracle-change: Development alone doesn’t make an Overall, so VS Code (OSS) has no place.
-  expect(all).not.toContain("VS Code (OSS)");
+  // oracle-change: VS Code (OSS) now has a Features grade and an Overall.
+  expect(all).toContain("VS Code (OSS)");
   const seen: string[] = [];
   for (const [tab, includes, excludes] of [
     // oracle-change: Zed still has a Features grade and appears under Coding tools.
@@ -611,7 +610,7 @@ it("opens a filtered address, and offers a way out when nothing matches", () => 
   expect(ranking(other).map(({ app }) => app)).toContain("GridCraft");
   cleanup();
   const none = showAt(
-    "/oss-benchmarks/?category=creative&original=photoshop&tested=80",
+    "/oss-benchmarks/?category=creative&original=after-effects&tested=80",
   );
   expect(none.getByRole("status").textContent).toBe(
     "No apps match these filters.",
@@ -782,7 +781,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   const rows = benchmarkRows();
   // oracle-change: Report counts come from the counts file, so check the rule instead of each number.
   for (const { feedback, reports } of rows)
-    expect(feedback === null || reports >= 40).toBe(true);
+    expect(feedback === null || reports >= 10).toBe(true);
   // oracle-change: DBeaver has two more reports from a third source.
   expect(rows.find((r) => r.app === "DBeaver")).toMatchObject({
     feedback: (100 * (47 + 6 / 2)) / 82,
@@ -875,14 +874,14 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     });
   // oracle-change: All five grades count since December 25, 2026.
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  // oracle-change: SoundCraft’s record is too short for Development to count. Its other grades keep their relative weights. It gained a yes for cutting clips.
+  // oracle-change: SoundCraft’s short release record counts. It gained a yes for cutting clips.
   // oracle-change: The new everyday rows raised its Features grade, and its speed grade counts since December 25.
   // oracle-change: It now has 42 reports, so its user feedback counts too.
-  expect(find("SoundCraft")?.score).toBe("C65.4");
+  expect(find("SoundCraft")?.score).toBe("C68.9");
   slide("Development");
   expect(weights()).toEqual([0, 0, 0, 100, 0]);
-  // oracle-change: Only apps with six full months on record can rank on Development alone.
-  expect(find("SoundCraft")?.score).toBe("No score");
+  // oracle-change: Every valid release grade counts.
+  expect(value("SoundCraft")).toBe(100);
   // oracle-change: Brave has no Overall now, so PostHog checks the value.
   expect(value("PostHog")).toBe(development("PostHog")?.score);
   slide("Compatibility");
@@ -893,10 +892,11 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: With all the weight on a grade it doesn’t have, an app goes last without a rank or a score.
   // oracle-change: FilmCraft is on hold now, so VectorCraft stands in for it.
   // oracle-change: Brave isn’t listed now, so PostHog stands in for it.
-  for (const app of ["FigCraft", "VectorCraft", "PostHog"])
+  for (const app of ["FigCraft", "PostHog"])
     expect(find(app)).toMatchObject({ rank: "—", app, score: "No score" });
   // oracle-change: Compatibility alone ranks GridCraft by its Excel result.
   expect(value("GridCraft")).toBeCloseTo(30, 0);
+  expect(value("VectorCraft")).toBe(55);
   const ranks = ranking(view).map(({ rank }) => rank);
   expect(ranks.slice(ranks.indexOf("—")).every((rank) => rank === "—")).toBe(
     true,
@@ -904,10 +904,10 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(chart(view)).not.toContain("FigCraft");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  // oracle-change: SoundCraft’s record is too short for Development to count. Its other grades keep their relative weights. It gained a yes for cutting clips.
+  // oracle-change: SoundCraft’s short release record counts. It gained a yes for cutting clips.
   // oracle-change: The new everyday rows raised its Features grade, and its speed grade counts since December 25.
   // oracle-change: It now has 42 reports, so its user feedback counts too.
-  expect(find("SoundCraft")?.score).toBe("C65.4");
+  expect(find("SoundCraft")?.score).toBe("C68.9");
 });
 
 it("switches AppFlowy screenshots and full-size links together, with no words that repeat the picture", async () => {
@@ -961,9 +961,10 @@ it("shows 20 apps first, then all of them in place", () => {
   expect(view.queryByRole("button", { name: /^Show all/ })).toBeNull();
   // The first new app takes the focus, and the page doesn’t scroll to it.
   expect(focus.mock.calls).toEqual([[{ preventScroll: true }]]);
-  expect(
-    document.activeElement?.closest("tr")?.cells.item(0)?.textContent,
-  ).toBe("21");
+  // oracle-change: Tied scores can give the 21st app the same rank as the 20th.
+  expect(document.activeElement).toBe(
+    view.container.querySelectorAll("tbody th a").item(20),
+  );
   focus.mockRestore();
   // Another weight changes the order and keeps every app in view.
   fireEvent.change(view.getByRole("slider", { name: "Development" }), {

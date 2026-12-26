@@ -204,7 +204,7 @@ export const notecraft: AppGuide = {
       "We removed OneNote’s Features grade because we couldn’t confirm 13 features, including audio recording and password protection.",
     ],
     [
-      "We couldn’t verify a full year of dated releases for OneNote, so we removed its Development grade.",
+      "Homebrew lists a new version of OneNote for Mac in each of the 12 months we checked.",
     ],
     [
       "For other file formats, see ",

@@ -62,7 +62,7 @@ it("uses each Excel file result on the guide and the reviews", () => {
   expect([features, files]).toEqual([56.25, null]);
   expect(feedback).toBeCloseTo(62.18, 2);
   expect(counted.score).toBeCloseTo(
-    (56.25 * 40 + (speed ?? 0) * 20 + (feedback ?? 0) * 10) / 70,
+    (56.25 * 40 + (speed ?? 0) * 20 + (feedback ?? 0) * 10 + 1000) / 80,
     2,
   );
   for (const row of sheets.filter((item) => item.id !== "gridcraft"))

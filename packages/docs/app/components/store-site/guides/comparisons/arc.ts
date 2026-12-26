@@ -55,12 +55,12 @@ export const arc: GuideData = {
       {
         id: "peek-at-a-link-without-leaving-the-page",
         name: "Peek at a link without leaving the page",
-        values: ["verified", "verified", "unknown"],
-        note: "Zen: It’s called Glance. In Brave, we saw no preview when hovering, in the right-click menu or with Shift-click. We didn’t test Option-click or middle-click.",
+        values: ["verified", "verified", "partial"],
+        note: "Zen: It’s called Glance. In Brave, we saw no preview when hovering, in the right-click menu or with Shift-click, but Brave can open a link beside the page in split view. We didn’t test Option-click or middle-click.",
         sources: [
           "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
           "https://docs.zen-browser.app/user-manual/glance",
-          "",
+          "https://brave.com/whats-new/desktop/",
         ],
       },
       {
@@ -135,11 +135,11 @@ export const arc: GuideData = {
       {
         id: "netflix-and-other-protected-video",
         name: "Netflix and other protected video",
-        values: ["unknown", "missing", "verified"],
-        note: "Zen: Not on Mac or Windows in the current release. Brave says it asks before installing Widevine, the component Netflix uses for protected video. We couldn’t confirm this for Arc.",
+        values: ["unknown", "verified", "verified"],
+        note: "Zen says version 1.28b plays protected video. We haven’t tested it. Brave says it asks before installing Widevine, the component Netflix uses for protected video. We couldn’t confirm this for Arc.",
         sources: [
           "",
-          "https://docs.zen-browser.app/faq",
+          "https://github.com/zen-browser/desktop/releases/tag/1.28b",
           "https://brave.com/blog/native-arm64-windows-support/",
         ],
       },
@@ -157,7 +157,7 @@ export const arc: GuideData = {
       {
         id: "your-arc-spaces-imported",
         name: "Your Arc spaces, imported",
-        values: ["unknown", "verified", "missing"],
+        values: ["missing", "verified", "missing"],
         note: "Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. Arc: this was about leaving Arc, so it doesn’t apply.",
         sources: [
           "",

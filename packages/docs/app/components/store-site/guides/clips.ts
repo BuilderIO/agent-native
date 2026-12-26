@@ -743,3 +743,22 @@ export const rustyfilesRename: StudyClip = {
   height: 800,
   alt: "Rusty Files with an invented ferry schedule file renamed in the file list.",
 };
+
+export const pdfcraftOcr: StudyClip = {
+  src: "/store-preview/guides/pdfcraft-review/pdfcraft-compare-ocr-before.mp4?v=851908fa0d",
+  poster:
+    "/store-preview/guides/pdfcraft-review/pdfcraft-compare-ocr-before.webp?v=bbac9205e4",
+  width: 1280,
+  height: 800,
+  alt: "PdfCraft’s text correction view with a made-up page that is only a picture. Running OCR reads the line Harbor ferry at nine and draws a box around each of its four words.",
+  caption: "The page is made up.",
+};
+
+export const effectcraftTilt3d: StudyClip = {
+  src: "/store-preview/guides/effectcraft-review/effectcraft-3d-clip.mp4?v=e7d2ebe08a",
+  poster:
+    "/store-preview/guides/effectcraft-review/effectcraft-3d-clip.webp?v=f8c8c79071",
+  width: 1280,
+  height: 800,
+  alt: "EffectCraft’s 3D Showcase sample with its camera, lights and cards listed in the timeline. The title, reading Classic 3D, tips fifteen degrees on its X axis and back.",
+};

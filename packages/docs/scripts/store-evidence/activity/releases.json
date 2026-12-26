@@ -5,10 +5,9 @@
     "released": 10
   },
   "Adobe Acrobat": {
-    "source": "https://www.adobe.com/devnet-docs/acrobatetk/tools/ReleaseNotesDC/index.html",
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/a/adobe-acrobat-pro.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 12
   },
   "Adobe After Effects": {
     "source": "https://blog.adobe.com/en/publish/2026/01/20/new-ai-powered-video-editing-tools-premiere-major-motion-design-upgrades-after-effects",
@@ -43,10 +42,10 @@
     "released": 4
   },
   "Agent-Native Calendar": {
-    "source": "https://www.agent-native.com/apps/calendar/",
-    "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar/changelog",
+    "first": "2026-03-14",
+    "counted": 8,
+    "released": 6
   },
   "Agent-Native Clips": {
     "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/clips/changelog",
@@ -61,10 +60,10 @@
     "released": 6
   },
   "Agent-Native Mail": {
-    "source": "https://www.agent-native.com/apps/mail/",
-    "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/mail/changelog",
+    "first": "2026-03-15",
+    "counted": 8,
+    "released": 6
   },
   "Amplitude": {
     "source": "https://amplitude.com/releases",
@@ -171,10 +170,9 @@
     "released": 12
   },
   "Cursor": {
-    "source": "https://cursor.com/changelog",
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/c/cursor.rb",
     "counted": 12,
-    "released": 7,
-    "unknown": 5
+    "released": 12
   },
   "darktable": {
     "source": "https://github.com/darktable-org/darktable/releases",
@@ -223,10 +221,9 @@
     "released": 1
   },
   "Dropbox": {
-    "source": "https://www.dropbox.com/release-notes",
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/d/dropbox.rb",
     "counted": 12,
-    "released": 7,
-    "unknown": 3
+    "released": 12
   },
   "EffectCraft": {
     "source": "https://github.com/storytold/effectcraft/releases",
@@ -277,10 +274,16 @@
     "released": 5
   },
   "Finder": {
-    "source": "https://support.apple.com/en-us/100100",
+    "source": "https://en.wikipedia.org/wiki/MacOS_Tahoe",
+    "secondSource": "https://en.wikipedia.org/wiki/MacOS_Golden_Gate",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 7,
+    "unknown": 4
+  },
+  "Firefox": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/f/firefox.rb",
+    "counted": 12,
+    "released": 12
   },
   "FreeCAD": {
     "source": "https://github.com/FreeCAD/FreeCAD/releases",
@@ -306,17 +309,22 @@
     "counted": 12,
     "released": 2
   },
-  "Gmail": {
-    "source": "https://workspaceupdates.googleblog.com/",
+  "GIMP": {
+    "source": "https://www.gimp.org/news/",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 5
+  },
+  "Gmail": {
+    "source": "https://workspaceupdates.googleblog.com/search/label/Gmail",
+    "counted": 12,
+    "released": 5,
+    "unknown": 4
   },
   "Google Calendar": {
     "source": "https://workspaceupdates.googleblog.com/search/label/Google%20Calendar",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 4,
+    "unknown": 5
   },
   "Google Chrome": {
     "source": "https://chromereleases.googleblog.com/",
@@ -326,8 +334,13 @@
   "Google Docs": {
     "source": "https://workspaceupdates.googleblog.com/search/label/Google%20Docs",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 3,
+    "unknown": 9
+  },
+  "Google Drive": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/g/google-drive.rb",
+    "counted": 12,
+    "released": 12
   },
   "Google Photos": {
     "source": "https://blog.google/products-and-platforms/products/photos/",
@@ -336,10 +349,16 @@
     "unknown": 12
   },
   "Google Sheets": {
-    "source": "https://workspaceupdates.googleblog.com/",
+    "source": "https://workspaceupdates.googleblog.com/search/label/Google%20Sheets",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 8,
+    "unknown": 4
+  },
+  "Google Slides": {
+    "source": "https://workspaceupdates.googleblog.com/search/label/Google%20Slides",
+    "counted": 12,
+    "released": 1,
+    "unknown": 11
   },
   "Graphviz Online": {
     "source": "https://github.com/dreampuf/GraphvizOnline/releases",
@@ -377,6 +396,11 @@
     "source": "https://github.com/immich-app/immich/releases",
     "counted": 12,
     "released": 9
+  },
+  "Inkscape": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/master/Casks/i/inkscape.rb",
+    "counted": 12,
+    "released": 2
   },
   "InvokeAI": {
     "source": "https://github.com/invoke-ai/InvokeAI/releases",
@@ -483,29 +507,30 @@
     "unversioned": true
   },
   "Microsoft Excel": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-excel.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 12
   },
   "Microsoft OneNote": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-onenote.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 12
   },
   "Microsoft Outlook": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-outlook.rb",
+    "secondSource": "https://github.com/Homebrew/homebrew-cask/blob/4bcc40064e742e8eef5df7b39d3331fa350ebd38/Casks/m/microsoft-office.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 12
   },
   "Microsoft PowerPoint": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-powerpoint.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 12
   },
   "Microsoft Word": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-word.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 12
   },
   "Midjourney": {
     "source": "https://www.midjourney.com/release-notes",
@@ -636,11 +661,17 @@
     "counted": 12,
     "released": 8
   },
+  "RawTherapee": {
+    "source": "https://github.com/RawTherapee/RawTherapee/releases",
+    "counted": 12,
+    "released": 1
+  },
   "RustyFiles": {
-    "source": "https://github.com/gelenmedya/rustyfiles/releases/tag/v0.3.2",
+    "source": "https://github.com/gelenmedya/rustyfiles/releases",
     "first": "2026-11-08",
     "counted": 0,
-    "released": 0
+    "released": 1,
+    "updates": ["2026-11-13", "2026-11-30"]
   },
   "Scribus": {
     "source": "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/ChangeLog",
@@ -704,10 +735,9 @@
     "released": 12
   },
   "Superhuman": {
-    "source": "https://superhuman.com/products/whats-new",
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/s/superhuman.rb",
     "counted": 12,
-    "released": 2,
-    "unknown": 10
+    "released": 12
   },
   "SVG-Edit": {
     "source": "https://github.com/SVG-Edit/svgedit/releases",
@@ -760,10 +790,9 @@
     "released": 12
   },
   "Typora": {
-    "source": "https://support.typora.io/what%27s-new/",
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/t/typora.rb",
     "counted": 12,
-    "released": 2,
-    "unknown": 10
+    "released": 9
   },
   "Umami": {
     "source": "https://github.com/umami-software/umami/releases",

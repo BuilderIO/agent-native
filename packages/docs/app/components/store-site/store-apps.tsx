@@ -50,10 +50,9 @@ import { mods, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { listingGuides } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
-import { Rail } from "./store-rail";
 import { reviewLinkLabel } from "./store-review-data";
 import { InsideReview } from "./store-review-sample";
-import { reviewFeatureCount, reviewSamples } from "./store-review-samples";
+import { reviewSample } from "./store-review-samples";
 import { matchesSearch, useModSearch } from "./store-search";
 import { StoreSearchBox } from "./store-search-box";
 import { StoreSectionNav } from "./store-section-nav";
@@ -401,39 +400,7 @@ export function AppDetail({ app }: { app: App }) {
       .filter(({ src }) => !more.some((picture) => picture.src === src)),
     ...more.filter((picture) => !picture.clip && !picture.lead),
   ];
-  // The thin line lies over the picture's edge, so a white picture still ends
-  // somewhere on a light page and a clip and its still have the same size.
-  const screenshots = shots.map((shot, index) => (
-    <div
-      key={shot.src}
-      className="relative rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-[var(--b-border-default)]"
-    >
-      {clip && index === 0 ? (
-        <StoreVideo
-          hero
-          zoom={false}
-          clip={clip}
-          poster={clip.poster}
-          alt={locale === "en-US" ? clip.alt : app.name}
-        />
-      ) : (
-        <StoreScreenshot
-          hero={index === 0}
-          src={shot.src}
-          width={shot.width}
-          height={shot.height}
-          style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
-          alt={
-            screenshotAlt(shot.src, t) ??
-            (shots.length > 1
-              ? `${app.name} ${index + 1}/${shots.length}`
-              : app.name)
-          }
-          className="block h-auto w-full rounded-[inherit]"
-        />
-      )}
-    </div>
-  ));
+  const shot = shots.at(0);
   const listing = useListingCopy(app.id);
   const { tagline, comparison, summary } = listingText(app.id, t);
   const canOpenInDesktop = storeApps.some((entry) => entry.id === app.id);
@@ -444,7 +411,7 @@ export function AppDetail({ app }: { app: App }) {
     app.id,
     locale,
   );
-  const sample = review && reviewSamples[app.id];
+  const sample = review && reviewSample(review);
   // A guide can also cover tools suited to only one part of the workflow.
   const peers = comparisonGuide?.apps.filter(
     (peer) =>
@@ -547,7 +514,7 @@ export function AppDetail({ app }: { app: App }) {
               ]}
             />
           )}
-          {more.length > 0 ? (
+          {slides.length > 1 || more.length > 0 ? (
             <InterfaceGallery
               key={app.id}
               hero
@@ -565,10 +532,30 @@ export function AppDetail({ app }: { app: App }) {
                 }),
               )}
             />
-          ) : shots.length === 1 ? (
-            <div className="max-w-[960px]">{screenshots}</div>
-          ) : shots.length > 1 ? (
-            <Rail key={app.id}>{screenshots}</Rail>
+          ) : shot ? (
+            // The thin line lies over the picture's edge, so a white picture still
+            // ends somewhere on a light page and a clip and its still have the same size.
+            <div className="relative max-w-[960px] rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-[var(--b-border-default)]">
+              {clip ? (
+                <StoreVideo
+                  hero
+                  zoom={false}
+                  clip={clip}
+                  poster={clip.poster}
+                  alt={english ? clip.alt : app.name}
+                />
+              ) : (
+                <StoreScreenshot
+                  hero
+                  src={shot.src}
+                  width={shot.width}
+                  height={shot.height}
+                  style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+                  alt={screenshotAlt(shot.src, t) ?? app.name}
+                  className="block h-auto w-full rounded-[inherit]"
+                />
+              )}
+            </div>
           ) : null}
           {(description.length > 0 || readingPath) && (
             <Shelf title={t("store.modDetail.about", { app: app.name })}>
@@ -608,11 +595,7 @@ export function AppDetail({ app }: { app: App }) {
             </Shelf>
           )}
           {readingPath && sample && (
-            <InsideReview
-              sample={sample}
-              count={reviewFeatureCount(sample, review.original)}
-              to={storePath(readingPath)}
-            />
+            <InsideReview sample={sample} to={storePath(readingPath)} />
           )}
           <StoreMods appId={app.id} />
           {relatedGuides.length > 0 && (

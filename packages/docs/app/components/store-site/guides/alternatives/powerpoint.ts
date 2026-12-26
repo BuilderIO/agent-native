@@ -279,7 +279,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     "google-slides": {
       intro:
-        "Google Slides is Google’s presentation app in the browser, for editing together with other people. We haven’t tried Google Slides yet.",
+        "Google Slides is Google’s presentation app in the browser, for editing together with other people. We checked Google’s documentation but haven’t tried Slides ourselves.",
       review: {
         intro:
           "**Slides is where a deck gets built together in a browser, then saved as a PowerPoint file.**",
@@ -328,7 +328,6 @@ export const powerpointAlternatives: AlternativesGuide = {
       icon: "slides.svg",
       href: "https://workspace.google.com/products/slides/",
       action: "Visit Google Slides",
-      ungraded: true,
     },
   ],
   compatibility: {

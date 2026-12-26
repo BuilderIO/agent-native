@@ -9,33 +9,33 @@ export const gmail: GuideData = {
       {
         id: "accounts",
         name: "All your accounts in one inbox",
-        values: ["partial", "unknown", "verified"],
-        note: "Gmail’s phone app has an All inboxes view. On a computer, you switch between accounts. We haven’t confirmed this in Agent-Native Mail. Thunderbird’s Unified Folders mode brings accounts together in one list.",
+        values: ["partial", "verified", "verified"],
+        note: "Gmail’s phone app has an All inboxes view. On a computer, you switch between accounts. Agent-Native Mail joins several Gmail accounts in one inbox. Thunderbird’s Unified Folders mode brings accounts together in one list.",
         sources: [
           "https://support.google.com/mail/answer/6078445?hl=en",
-          "",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/README.md",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messenger.ftl",
         ],
       },
       {
         id: "search-mail",
         name: "Search your mail",
-        values: ["verified", "unknown", "verified"],
-        note: "Gmail searches by sender, by subject line and by words inside messages. We haven’t confirmed this in Agent-Native Mail. Thunderbird filters the open folder by sender, recipients, subject or body, and the same search can continue across all folders.",
+        values: ["verified", "verified", "verified"],
+        note: "Gmail searches by sender, by subject line and by words inside messages. Agent-Native Mail searches across every connected inbox with one query. Thunderbird filters the open folder by sender, recipients, subject or body, and the same search can continue across all folders.",
         sources: [
           "https://support.google.com/mail/answer/7190?hl=en",
-          "",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/README.md",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/about3Pane.ftl",
         ],
       },
       {
         id: "attach-files",
         name: "Attach files",
-        values: ["verified", "unknown", "verified"],
-        note: "In Gmail you attach files when composing, and you can download attachments you receive. We haven’t confirmed this in Agent-Native Mail. Thunderbird attaches files while you write.",
+        values: ["verified", "verified", "verified"],
+        note: "In Gmail you attach files when composing, and you can download attachments you receive. Agent-Native Mail attaches files while you write, and lets you download what you receive. Thunderbird attaches files while you write.",
         sources: [
           "https://support.google.com/mail/answer/6584?hl=en",
-          "",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/InlineReplyComposer.tsx",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messengercompose/messengercompose.ftl",
         ],
       },
@@ -54,11 +54,11 @@ export const gmail: GuideData = {
       {
         id: "labels",
         name: "Labels",
-        values: ["verified", "unknown", "partial"],
-        note: "We haven’t confirmed this in Agent-Native Mail. Thunderbird reads your Gmail labels. It also has tags of its own, such as Important and Work.",
+        values: ["verified", "verified", "partial"],
+        note: "Agent-Native Mail keeps your Gmail labels and adds labels of its own, each with its own tab. Thunderbird reads your Gmail labels. It also has tags of its own, such as Important and Work.",
         sources: [
           "https://support.google.com/mail/answer/118708?hl=en",
-          "",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/settings/GmailFiltersSection.tsx",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mailnews/imap/src/nsImapServerResponseParser.h",
         ],
       },
@@ -76,41 +76,41 @@ export const gmail: GuideData = {
       {
         id: "rules",
         name: "Sort mail automatically",
-        values: ["verified", "unknown", "verified"],
-        note: "Gmail uses filters. We haven’t confirmed this in Agent-Native Mail. Thunderbird’s message filters can run when new mail arrives.",
+        values: ["verified", "verified", "verified"],
+        note: "Gmail uses filters. Agent-Native Mail sorts mail with rules you describe in plain words, including labelling and archiving. Thunderbird’s message filters can run when new mail arrives.",
         sources: [
           "https://support.google.com/mail/answer/6579?hl=en",
-          "",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/README.md",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/filterEditor.ftl",
         ],
       },
       {
         id: "snooze",
         name: "Snooze a message",
-        values: ["verified", "unknown", "missing"],
-        note: "We haven’t confirmed this in Agent-Native Mail. We found no snooze for a message in Thunderbird. You can archive it or leave it unread.",
+        values: ["verified", "verified", "missing"],
+        note: "Agent-Native Mail snoozes a message until a time you pick. We found no snooze for a message in Thunderbird. You can archive it or leave it unread.",
         sources: [
           "https://support.google.com/mail/answer/7622010?hl=en",
-          "",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/i18n/en-US.ts",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messenger.ftl",
         ],
       },
       {
         id: "send-later",
         name: "Send later",
-        values: ["verified", "unknown", "partial"],
-        note: "We haven’t confirmed this in Agent-Native Mail. Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
+        values: ["verified", "verified", "partial"],
+        note: "Agent-Native Mail sends later at a time you pick. Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
         sources: [
           "https://support.google.com/mail/answer/9214606?hl=en",
-          "",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/SendLaterButton.test.tsx",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messageSend.ftl",
         ],
       },
       {
         id: "offline",
         name: "Work offline",
-        values: ["verified", "unknown", "verified"],
-        note: "Gmail works offline in Chrome once you turn it on. We haven’t confirmed this in Agent-Native Mail. Thunderbird can start offline and keeps copies of your mail on the computer.",
+        values: ["verified", "missing", "verified"],
+        note: "Gmail works offline in Chrome once you turn it on. Agent-Native Mail needs a connection. We found no offline mode in it. Thunderbird can start offline and keeps copies of your mail on the computer.",
         sources: [
           "https://support.google.com/mail/answer/1306849?hl=en",
           "",
@@ -120,11 +120,11 @@ export const gmail: GuideData = {
       {
         id: "summaries",
         name: "Summaries of long conversations",
-        values: ["verified", "unknown", "missing"],
-        note: "Gmail summarizes long conversations for free in supported languages, with smart features turned on. We haven’t confirmed this in Agent-Native Mail. We found no built-in written summaries in Thunderbird. Its Message Summary pane only lists the messages you selected.",
+        values: ["verified", "verified", "missing"],
+        note: "Gmail summarizes long conversations for free in supported languages, with smart features turned on. Agent-Native Mail summarizes a conversation when you ask. We found no built-in written summaries in Thunderbird. Its Message Summary pane only lists the messages you selected.",
         sources: [
           "https://support.google.com/mail/answer/16561387?hl=en",
-          "",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/i18n/en-US.ts",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/multimessageview.ftl",
         ],
       },
@@ -142,19 +142,19 @@ export const gmail: GuideData = {
       {
         id: "share",
         name: "Share a conversation by link",
-        values: ["partial", "unknown", "partial"],
-        note: "We haven’t confirmed this in Agent-Native Mail. Thunderbird can copy a link to a message, but it opens in a mail app, not on a web page.",
+        values: ["partial", "verified", "partial"],
+        note: "Agent-Native Mail can copy a link to a conversation. Thunderbird can copy a link to a message, but it opens in a mail app, not on a web page.",
         sources: [
           "https://support.google.com/mail/answer/16385817?hl=en",
-          "",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/layout/AppLayout.tsx",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/base/content/msgHdrView.js",
         ],
       },
       {
         id: "phone",
         name: "Phone app",
-        values: ["verified", "unknown", "partial"],
-        note: "Gmail has its own Android and iPhone apps. We haven’t confirmed this in Agent-Native Mail. Thunderbird has an Android app, but its iPhone app is still being built.",
+        values: ["verified", "missing", "partial"],
+        note: "Gmail has its own Android and iPhone apps. Agent-Native Mail has no phone app of its own. Thunderbird has an Android app, but its iPhone app is still being built.",
         sources: [
           "https://support.google.com/mail/answer/6078445?hl=en",
           "",
@@ -223,5 +223,5 @@ export const gmail: GuideData = {
   takeaway:
     "**Try Thunderbird first if you want a free desktop app for your Gmail account.** It works offline and brings accounts together. **Try Agent-Native Mail if you want a different web view of the same inbox.** Stay in Gmail if you rely on its phone apps.",
   method:
-    "We removed Gmail’s Development grade because blog posts, mobile updates and a limited rollout don’t give a complete web release record.\n\nGmail’s answers come from Google’s help pages. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nThunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features.\n\nCompatibility doesn’t apply here. All three apps open the same mailbox, and none has a file format of its own for another app to open.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.\n\nGmail is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "We removed Gmail’s Development grade because blog posts, mobile updates and a limited rollout don’t give a complete web release record.\n\nGmail’s answers come from Google’s help pages. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We make Agent-Native Mail.\n\nThunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features.\n\nCompatibility doesn’t apply here. All three apps open the same mailbox, and none has a file format of its own for another app to open.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.\n\nGmail is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

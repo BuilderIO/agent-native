@@ -30,6 +30,7 @@ import {
   defaults,
   gradeColumns,
   fileTally,
+  gradeSample,
   gradeCoverage,
   gradeText,
   borderlineNote,
@@ -58,7 +59,7 @@ const copy = {
   month: "This count includes automated changes to public code. ",
   half: "Partial support or a mod counts as half.",
   share:
-    "The score is the share that are positive, with mixed reports counting as half.",
+    "A grade needs 10 firsthand reports. Small samples are less certain. Mixed reports count half.",
   noFeatures: "We haven’t checked enough of {{app}}’s features to grade them.",
   noFiles: "{{app}} has no file grade.",
   reference:
@@ -75,7 +76,6 @@ const copy = {
   weight: "{{n}}% of the grade",
   soFar: "How {{app}}’s score adds up for now",
   weightSoFar: "{{n}}% of the score",
-  early: "Not counted yet",
   gone: "{{app}} is no longer available, so it has no overall score.",
   method: "How we grade",
 };
@@ -90,7 +90,7 @@ const go: Partial<Record<string, string>> = {
 // By guide. Any other result shows its own label.
 const fileTests: Partial<Record<string, string>> = {
   photoshop:
-    "{{passed}} of {{total}} sample PSDs looked right in the app and again in Photoshop after saving.",
+    "{{passed}} of {{total}} published templates looked right in the app and again in Photoshop after saving.",
   figma: "{{passed}} of {{total}} sample .fig previews looked almost the same.",
   "vs-code": "{{passed}} of {{total}} extensions we looked for were available.",
 };
@@ -553,8 +553,8 @@ function OverallPanel({
     );
   }
   const counted = grades.filter(({ label }) => weightOf[label] !== undefined);
-  const weights = counted.map(({ label, value, early }) =>
-    value === null || early ? 0 : (weightOf[label] ?? 0),
+  const weights = counted.map(({ label, value }) =>
+    value === null ? 0 : (weightOf[label] ?? 0),
   );
   const sum = weights.reduce((a, b) => a + b, 0);
   return (
@@ -564,19 +564,17 @@ function OverallPanel({
       </p>
       <table className={"my-0 w-full text-sm " + muted}>
         <tbody>
-          {counted.map(({ label, value, standard, reason, early }, i) => (
+          {counted.map(({ label, value, standard, reason }, i) => (
             <tr key={label}>
               <th scope="row" className="py-1 text-start font-normal">
                 {label}
               </th>
               <td className="py-1 text-end">
                 {value !== null &&
-                  (early
-                    ? copy.early
-                    : (pending ? copy.weightSoFar : copy.weight).replace(
-                        "{{n}}",
-                        String(Math.round((100 * (weights[i] ?? 0)) / sum)),
-                      ))}
+                  (pending ? copy.weightSoFar : copy.weight).replace(
+                    "{{n}}",
+                    String(Math.round((100 * (weights[i] ?? 0)) / sum)),
+                  )}
               </td>
               <td className="py-1 ps-3 text-end">
                 {value === null ? (
@@ -640,10 +638,10 @@ export function gradePanels({
             value: cell.value ?? null,
             reason: cell.reason,
             standard: cell.standard,
-            early: cell.early,
             range: cell.range,
             note: cell.value == null ? undefined : cell.note,
             tally: fileTally(cell),
+            sample: gradeSample(cell),
             count: cell.count,
             href: cell.href,
             performanceHref: cell.performanceHref,
@@ -674,6 +672,7 @@ export function gradePanels({
                   .replace("{{total}}", String(compatibility.total)),
                 tested && copy.tested.replace("{{format}}", tested),
                 compatibility.detail,
+                "A grade needs 10 published files with clear results. Small samples are less certain.",
               ]
                 .filter(Boolean)
                 .join(" ")
@@ -704,6 +703,7 @@ export function gradePanels({
       note: undefined,
       count: undefined,
       tally: undefined,
+      sample: undefined,
       href: "#scoring",
       go: go.Overall ?? "",
       panel: <OverallPanel product={product} grades={grades} />,
@@ -719,6 +719,7 @@ export function gradePanels({
         href,
         reason,
         tally,
+        sample,
         performanceHref,
       }) => {
         // Nothing to jump to until the tests are on the page.
@@ -735,6 +736,7 @@ export function gradePanels({
           count,
           reason,
           tally,
+          sample,
           href: performanceHref ?? "#" + target,
           go: (target === "scoring" ? copy.method : go[label]) ?? "",
           panel: (
@@ -790,6 +792,7 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
             count,
             reason,
             tally,
+            sample,
             ...rest
           }) => {
             const own = label === "User feedback";
@@ -827,6 +830,9 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
                     />
                   )}
                 </span>
+                {sample && (
+                  <span className={"block text-xs " + muted}>{sample}</span>
+                )}
               </GradeLink>
             );
             return own ? (

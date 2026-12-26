@@ -398,12 +398,24 @@
       }
     ]
   },
+  "Agent-Native Calendar": {
+    "finalCheck": true,
+    "sources": []
+  },
   "Agent-Native Clips": {
     "finalCheck": true,
     "sources": [],
     "bugReports": {
       "GitHub": 1
     }
+  },
+  "Agent-Native Design": {
+    "finalCheck": true,
+    "sources": []
+  },
+  "Agent-Native Mail": {
+    "finalCheck": true,
+    "sources": []
   },
   "Amplitude": {
     "finalCheck": true,
@@ -427,6 +439,11 @@
         "label": "YouTube",
         "counts": [0, 0, 1],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "G2",
+        "counts": [0, 25, 0],
+        "href": "https://www.g2.com/products/amplitude-analytics/reviews"
       }
     ],
     "bugReports": {
@@ -783,6 +800,26 @@
       "GitHub": 45
     }
   },
+  "Cap": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 1],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Product Hunt",
+        "counts": [2, 3, 3],
+        "href": "https://www.producthunt.com/products/cap-3/reviews"
+      },
+      {
+        "label": "Reddit",
+        "counts": [0, 0, 1],
+        "href": "https://www.reddit.com/r/opensource/comments/1oqza7t/"
+      }
+    ]
+  },
   "CapCut": {
     "finalCheck": true,
     "sources": [
@@ -855,6 +892,16 @@
         "label": "X",
         "counts": [0, 0, 6],
         "href": "https://x.com/"
+      }
+    ]
+  },
+  "ChartDB": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "G2",
+        "counts": [0, 10, 0],
+        "href": "https://www.g2.com/products/chartdb/reviews"
       }
     ]
   },
@@ -1488,14 +1535,31 @@
   },
   "Compositor": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "OS X Daily",
+        "counts": [2, 1, 0],
+        "href": "https://osxdaily.com/2026/09/21/check-out-compositor-for-mac-a-free-lightweight-photoshop-alternative/"
+      }
+    ],
     "bugReports": {
       "GitHub": 28
     }
   },
   "Concat": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "note",
+        "counts": [0, 1, 0],
+        "href": "https://note.com/uminami24/n/n22247cae0688"
+      },
+      {
+        "label": "NodeLoc",
+        "counts": [0, 1, 0],
+        "href": "https://www.nodeloc.com/t/topic/116619"
+      }
+    ],
     "bugReports": {
       "GitHub": 60
     }
@@ -1612,6 +1676,21 @@
         "label": "Linux app store reviews",
         "counts": [2, 0, 2],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.datagrip-UueDuFgOtZpJgI0RDYnfpRL0QVOV08si"
+      }
+    ]
+  },
+  "DbGate": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "G2",
+        "counts": [2, 13, 0],
+        "href": "https://www.g2.com/products/dbgate/reviews"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [1, 2, 0],
+        "href": "https://hn.algolia.com/?dateRange=all&page=0&prefix=false&query=dbgate&sort=byDate&type=comment"
       }
     ]
   },
@@ -1768,6 +1847,41 @@
     "bugReports": {
       "GitHub": 62
     }
+  },
+  "Emdash": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [2, 1, 3],
+        "href": "https://news.ycombinator.com/item?id=47140322"
+      },
+      {
+        "label": "Reddit",
+        "counts": [1, 0, 1],
+        "href": "https://www.reddit.com/r/ClaudeCode/comments/1r9wcxc"
+      },
+      {
+        "label": "Zenn",
+        "counts": [0, 1, 0],
+        "href": "https://zenn.dev/fujiya228/articles/5b2dfc32c305b8"
+      },
+      {
+        "label": "Jiongan Mu",
+        "counts": [0, 1, 0],
+        "href": "https://jiongan.mu/notes/emdash.html"
+      }
+    ]
+  },
+  "Ente Photos": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [11, 4, 3],
+        "href": "https://news.ycombinator.com/"
+      }
+    ]
   },
   "Excalidraw": {
     "finalCheck": true,
@@ -2059,6 +2173,26 @@
         "label": "X",
         "counts": [7, 5, 1],
         "href": "https://x.com/"
+      },
+      {
+        "label": "Heo",
+        "counts": [0, 1, 0],
+        "href": "https://blog.zhheo.com/p/mbroswpd.html"
+      },
+      {
+        "label": "GeekPark",
+        "counts": [0, 1, 0],
+        "href": "https://www.geekpark.net/news/368744"
+      },
+      {
+        "label": "Hidden Logic Lab",
+        "counts": [1, 0, 0],
+        "href": "https://www.hiddenlogiclab.com/reviews/genoffice"
+      },
+      {
+        "label": "note",
+        "counts": [1, 0, 0],
+        "href": "https://note.com/happy_hound3166/n/nfdba731cefbf"
       }
     ],
     "bugReports": {
@@ -2072,6 +2206,21 @@
         "label": "YouTube",
         "counts": [0, 1, 3],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Heo",
+        "counts": [1, 0, 0],
+        "href": "https://blog.zhheo.com/p/mbroswpd.html"
+      },
+      {
+        "label": "Hidden Logic Lab",
+        "counts": [0, 1, 0],
+        "href": "https://www.hiddenlogiclab.com/reviews/genoffice"
+      },
+      {
+        "label": "note",
+        "counts": [1, 1, 0],
+        "href": "https://note.com/"
       }
     ],
     "bugReports": {
@@ -2556,6 +2705,11 @@
         "label": "YouTube",
         "counts": [1, 0, 0],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [0, 3, 2],
+        "href": "https://apps.apple.com/us/app/helio-sequencer/id6502380900?see-all=reviews"
       }
     ],
     "bugReports": {
@@ -2677,6 +2831,36 @@
         "label": "ZimaSpace Community",
         "counts": [1, 0, 0],
         "href": "https://community.zimaspace.com/"
+      }
+    ]
+  },
+  "InvokeAI": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [5, 4, 3],
+        "href": "https://news.ycombinator.com/"
+      }
+    ]
+  },
+  "Jan": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [4, 1, 0],
+        "href": "https://hn.algolia.com/?query=jan.ai&type=comment"
+      },
+      {
+        "label": "Reddit",
+        "counts": [2, 3, 5],
+        "href": "https://www.reddit.com/r/LocalLLaMA/comments/1eza2kl/are_people_not_using_jan_a_lot/"
+      },
+      {
+        "label": "edljx",
+        "counts": [0, 1, 0],
+        "href": "https://members.edljx.com/2026/08/04/i-tried-jan-ai-as-a-chatgpt-replacement-on-linux-then-switched-back-to-ollama/"
       }
     ]
   },
@@ -2986,6 +3170,16 @@
       "GitHub": 59
     }
   },
+  "LilyPond and Frescobaldi": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [9, 4, 1],
+        "href": "https://news.ycombinator.com/"
+      }
+    ]
+  },
   "Loom": {
     "finalCheck": true,
     "sources": [
@@ -3149,6 +3343,21 @@
     "bugReports": {
       "GitHub": 9
     }
+  },
+  "MAZANOKE": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Reddit",
+        "counts": [3, 1, 0],
+        "href": "https://www.reddit.com/r/selfhosted/comments/1jl3rm7/"
+      },
+      {
+        "label": "Computer King",
+        "counts": [0, 1, 0],
+        "href": "https://en.kocpc.com.tw/archives/29656"
+      }
+    ]
   },
   "Memos": {
     "finalCheck": true,
@@ -4300,6 +4509,12 @@
         "label": "YouTube",
         "counts": [1, 0, 0],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Capterra",
+        "counts": [4, 14, 0],
+        "href": "https://www.capterra.com/p/186431/Pitch/reviews/",
+        "reviewYears": "2020 to 2023"
       }
     ],
     "bugReports": {
@@ -4587,10 +4802,32 @@
   },
   "SVG-Edit": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hatena Blog",
+        "counts": [1, 0, 0],
+        "href": "https://7shi.hateblo.jp/entry/2023/09/02/162754"
+      },
+      {
+        "label": "Tencent Cloud Developer Community",
+        "counts": [0, 1, 0],
+        "href": "https://developer.cloud.tencent.com/article/2349473?from=15425&frompage=seopage"
+      }
+    ],
     "bugReports": {
       "GitHub": 57
     }
+  },
+  "Scribus": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Capterra",
+        "counts": [3, 13, 0],
+        "href": "https://www.capterra.com/p/230120/Scribus/reviews/",
+        "reviewYears": "2021 to 2024"
+      }
+    ]
   },
   "Shotcut": {
     "finalCheck": true,
@@ -5744,6 +5981,11 @@
         "label": "Lemmy",
         "counts": [0, 0, 1],
         "href": "https://lemmy.world/"
+      },
+      {
+        "label": "G2",
+        "counts": [2, 3, 0],
+        "href": "https://www.g2.com/products/dbdiagram-io/reviews"
       }
     ],
     "bugReports": {
@@ -5777,18 +6019,63 @@
         "label": "Obsidian Forum",
         "counts": [1, 0, 0],
         "href": "https://forum.obsidian.md/"
+      },
+      {
+        "label": "Medium",
+        "counts": [1, 0, 0],
+        "href": "https://medium.com/ai-dev-tips/ai-dev-tips-11-beautiful-db-diagrams-from-ai-sql-instantly-with-drawdb-d408f40ae617"
+      },
+      {
+        "label": "Hatena Blog",
+        "counts": [1, 0, 0],
+        "href": "https://kewpie13.hatenablog.com/entry/2024/04/18/055308"
+      },
+      {
+        "label": "LinkedIn",
+        "counts": [1, 0, 0],
+        "href": "https://www.linkedin.com/posts/dat-tran-a1602320_drawdb-a-nice-tool-to-generate-database-activity-7322886696906215425-41-s"
       }
     ],
     "bugReports": {
       "GitHub": 62
     }
   },
+  "iTerm2": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [17, 4, 17],
+        "href": "https://hn.algolia.com/?dateRange=all&page=0&prefix=false&query=iterm2&sort=byDate&type=comment"
+      },
+      {
+        "label": "G2",
+        "counts": [1, 3, 0],
+        "href": "https://www.g2.com/products/iterm2/reviews"
+      }
+    ]
+  },
+  "muCommander": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "AlternativeTo",
+        "counts": [0, 1, 0],
+        "href": "https://alternativeto.net/software/mucommander/about/"
+      },
+      {
+        "label": "Reddit",
+        "counts": [0, 1, 0],
+        "href": "https://www.reddit.com/r/mac/comments/zngcuz"
+      }
+    ]
+  },
   "openDAW": {
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [0, 0, 1],
+        "counts": [0, 1, 1],
         "href": "https://news.ycombinator.com/"
       },
       {

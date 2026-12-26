@@ -2756,8 +2756,8 @@ Pictures in the HyperFrames review
   Our own build of HyperFrames 0.10.42 (Apache-2.0, https://github.com/heygen-com/hyperframes) with mods in it. The project is made up.
 
 Pictures in the EffectCraft review
-  /store-preview/guides/effectcraft-review/effectcraft-title.webp, effectcraft-3d.webp
-  Our own build of EffectCraft 0.26.0 (MIT or Apache-2.0, https://github.com/storytold/effectcraft) with mods in it. The title is over a harbor clip we drew. The 3D scene is the app's own demo project.
+  /store-preview/guides/effectcraft-review/effectcraft-title.webp
+  Our own build of EffectCraft 0.26.0 (MIT or Apache-2.0, https://github.com/storytold/effectcraft) with mods in it. The title is over a harbor clip we drew.
 
 Clip of Graphviz Online, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/graphviz-clip.mp4, graphviz-clip.webp, graphviz-clip-640.webp, graphviz-clip-960.webp
@@ -3083,3 +3083,13 @@ mailcraft-clip-640.webp
 mailcraft-clip-960.webp
   Recorded in MailCraft 0.17.1 (MIT or Apache-2.0) web edition replying to a message in MailCraft’s built-in demo mailbox. We captured it frame by frame, sped it up and added the pointer. The poster is the clip’s first frame.
   https://github.com/UCSLabs/mailcraft
+
+Clip of EffectCraft, recorded by us on Dec 26, 2026. The poster is the clip's first frame.
+  /store-preview/guides/effectcraft-review/effectcraft-3d-clip.mp4, effectcraft-3d-clip.webp
+  Recorded in EffectCraft (MIT or Apache-2.0) web edition tilting the 3D Title layer in the built-in 3D Showcase composition. We captured it frame by frame and sped it up. Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors.
+  https://github.com/storytold/effectcraft
+
+Clip of PdfCraft, recorded by us on Dec 26, 2026. The poster is the clip's first frame.
+  /store-preview/guides/pdfcraft-review/pdfcraft-compare-ocr-before.mp4, pdfcraft-compare-ocr-before.webp
+  Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0) web edition running OCR compare on an invented image-only page, where Run OCR reads "Harbor ferry at nine" and boxes its four words. We captured it frame by frame, sped it up and added the pointer.
+  https://github.com/storytold/pdfcraft

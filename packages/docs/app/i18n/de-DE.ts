@@ -1264,7 +1264,7 @@ const deDE = {
     media: "Audio und Video",
     popularMods: "Beliebte Mods",
     searchMods: "Mods suchen",
-    viewMod: "Mod ansehen",
+    viewDetails: "Ansehen",
     linuxOnly: "Nur für Linux",
     overview: "Überblick",
     sort: "Sortieren nach",
@@ -1313,30 +1313,34 @@ const deDE = {
     scrollMod: "Scrollleisten leichter greifen.",
     craftTagline: "Open-Source-Alternative zu {{product}}",
     summaries: {
-      opendesign: "Hefte Feedback direkt an einen Prototyp.",
-      pireel: "Bearbeite Videos und Untertitel auf deinem Mac.",
-      presenton: "Erstelle und bearbeite Präsentationen.",
+      opendesign: "Hefte Feedback an einzelne Teile eines Prototyps.",
+      pireel:
+        "Schneide Clips zu, füge Untertitel hinzu und exportiere ein MP4.",
+      presenton:
+        "Entwirf Folien von Hand oder mit einem KI-Modell deiner Wahl.",
 
-      audacity: "Nimm mehrere Audiospuren offline auf und bearbeite sie.",
+      audacity:
+        "Bereinige und schneide Podcasts, Interviews und Sprachaufnahmen.",
       "chrome-devtools": "Untersuche lokale Webseiten in Chromium.",
       codeedit: "Bearbeite Projekte in einem nativen Swift-Editor.",
-      compositor:
-        "Bearbeite Bilder in Ebenen mit einem kostenlosen Open-Source-Editor.",
-      helio: "Open-Source-Musiksequenzer mit exotischen Skalen.",
+      compositor: "Gestalte Poster und bearbeite Fotos in Ebenen auf dem Mac.",
+      helio: "Schreibe Melodien und Akkorde in einem gemeinsamen Notenraster.",
       immich: "Organisiere Fotos und Videos lokal unter Linux x64.",
       lapce: "Bearbeite Code in einem schnellen, in Rust geschriebenen Editor.",
-      musescore: "Kostenlose Open-Source-Software zum Schreiben von Noten.",
-      opendaw:
-        "Mache Musik in einem kostenlosen Open-Source-Studio ohne Anmeldung.",
+      musescore: "Schreibe Noten, höre sie dir an und drucke jede Stimme.",
+      opendaw: "Mache Beats und Songs mit integrierten Instrumenten.",
       rustyfiles: "Ein schneller Dateimanager, geschrieben in Rust.",
-      storybook: "Sieh dir Komponenten aus deinem lokalen Storybook an.",
+      storybook:
+        "Sieh dir Komponenten in deinem lokalen Storybook an und passe sie an.",
       appflowy: "Plane Projekte mit Notizen und Datenbanken.",
-      dbeaver: "Frage fast jede Datenbank mit einem kostenlosen Tool ab.",
+      dbeaver:
+        "Sieh dir Tabellen an, führe SQL aus und übertrage Daten zwischen Datenbanken.",
       posthog: "Erkunde Dashboards aus deinem PostHog-Projekt.",
       plannotator: "Kommentiere Pläne und prüfe Änderungen.",
-      hyperframes: "Verwandle HTML und CSS in Video, lokal gerendert.",
+      hyperframes:
+        "Mach aus Webseiten Videos, die du aktualisieren und wiederverwenden kannst.",
       clips: "Nimm deinen Bildschirm auf und teile eine Anleitung.",
-      design: "Erstelle Apps auf einer unendlichen Leinwand.",
+      design: "Mach aus einem Prompt einen funktionierenden HTML-Prototyp.",
       mail: "Lies und beantworte E-Mails in deinem Gmail-Postfach.",
       calendar: "Synchronisiere deinen bestehenden Google Kalender.",
       "super-productivity":
@@ -1346,20 +1350,24 @@ const deDE = {
       drawdb: "Entwirf Datenbanktabellen und generiere SQL.",
       figcraft: "Gestalte Oberflächen und interaktive Prototypen.",
       photocraft: "Bearbeite Fotos, Masken und PSD-Ebenen.",
-      vectorcraft: "Zeichne Vektoren und passe Pfade an.",
-      filmcraft: "Schneide Videos und passe Ton und Farben an.",
-      lightcraft: "Bearbeite Fotos und korrigiere Licht und Farbe.",
-      pdfcraft: "Lies, ordne und schütze PDFs.",
-      effectcraft: "Erstelle Animationen und visuelle Effekte.",
-      designcraft: "Gestalte Druckseiten.",
-      wordcraft: "Schreibe und formatiere Dokumente.",
-      soundcraft: "Nimm Audiospuren auf und bearbeite sie.",
-      deckcraft: "Erstelle Präsentationen.",
-      cadcraft: "Erstelle technische Zeichnungen.",
-      gridcraft: "Verwalte Daten und Formeln in Tabellen.",
+      vectorcraft:
+        "Zeichne Logos und Icons oder zeichne Fotos als Formen nach.",
+      filmcraft: "Schneide Videos, mische den Ton und füge Untertitel hinzu.",
+      lightcraft:
+        "Vergleiche Aufnahmen, wähle Favoriten und passe Licht und Farbe an.",
+      pdfcraft:
+        "Füge PDFs zusammen, drehe Seiten und entferne überflüssige Blätter.",
+      effectcraft: "Animiere Titel und lege visuelle Effekte in Ebenen an.",
+      designcraft: "Gestalte Bücher, Zeitschriften und Berichte.",
+      wordcraft: "Schreibe Berichte und bearbeite Word-Dokumente.",
+      soundcraft: "Mische Stimmen und Musik zu einer fertigen Sendung.",
+      deckcraft: "Bearbeite PowerPoint-Folien und probe deinen Vortrag.",
+      cadcraft: "Zeichne 2D-Pläne und füge DXF-Dateien genaue Maße hinzu.",
+      gridcraft: "Erstelle Budgets und Umsatzdiagramme in einer Tabelle.",
       texturecraft: "Male Texturen auf 3D-Modelle.",
-      materialcraft: "Erstelle prozedurale 3D-Materialien.",
-      solidcraft: "Modelliere parametrische 3D-Bauteile.",
+      materialcraft:
+        "Baue aus Bausteinen wiederholbare Texturen für 3D-Modelle.",
+      solidcraft: "Konstruiere Teile für den 3D-Druck aus bemaßten Skizzen.",
       notecraft:
         "Schreibe und skizziere Notizen. Deine Seiten bleiben in der App.",
       mailcraft: "Erkunde Beispielpostfach, Kalender und Kontakte offline.",
@@ -1379,34 +1387,34 @@ const deDE = {
         "Plane ein Monatsbudget, das auf deinem Computer bleibt.",
       stackedit: "Schreibe Markdown mit Live-Vorschau.",
       svgedit: "Zeichne Symbole und bearbeite SVGs.",
-      jspaint: "Male mit klassischen Pixelpinseln.",
+      jspaint:
+        "Skizziere und zeichne Pixel-Art mit den klassischen Paint-Werkzeugen.",
       graphviz:
-        "Visualisiere DOT-Graphen und sieh das Diagramm schon beim Tippen.",
-      memos: "Halte schnelle Notizen in einem privaten Notizbuch fest.",
+        "Mach aus DOT-Text Diagramme, die sich beim Tippen aktualisieren.",
+      memos: "Schreibe Notizen auf und finde sie über Tags wieder.",
       "open-webui":
         "Chatte mit KI-Modellen, die du verbindest, in einem privaten Arbeitsbereich.",
       zen: "Ein Firefox-basierter Browser mit Arbeitsbereichen und geteilten Ansichten.",
       syncthing: "Halte Ordner privat mit deinen anderen Geräten synchron.",
       openslide:
-        "Erstelle interaktive Präsentationen in React und präsentiere direkt aus demselben Projekt.",
+        "Erstelle eine Präsentation im Breitbildformat und führe sie vor.",
       brave:
         "Blockiere Werbung und Tracker für schnelleres, privateres Surfen.",
-      univer: "Bearbeite Tabellen, die auf einer Open-Source-Engine laufen.",
+      univer: "Sortiere Listen und berechne Summen auf deinem Mac.",
       mailspring:
         "Lies die Post mehrerer Konten in einem schnellen Posteingang.",
-      "code-server": "VS Code als Open Source, grenzenlos anpassbar.",
+      "code-server": "VS Code als Open Source, direkt in deinem Browser.",
       zed: "Ein leistungsstarker Open-Source-Code-Editor.",
       ghostty:
         "Ein schnelles, GPU-beschleunigtes Terminal mit nativer Oberfläche.",
-      openclaw:
-        "Ein Open-Source-KI-Assistent, der auf deinem eigenen Computer läuft.",
+      openclaw: "Ein Open-Source-KI-Assistent auf deinem eigenen Computer.",
       markmap: "Verwandle Markdown-Gliederungen in interaktive Mindmaps.",
       worldmonitor:
         "Verfolge weltweite Nachrichten und Ereignisse auf einer Live-Karte.",
-      openpencil:
-        "Gestalte Screens und .fig-Dateien auf einer lokalen Leinwand.",
+      openpencil: "Öffne Figma-Dateien und bearbeite eine lokale Kopie.",
       sculta: "Modelliere 3D-Teile und exportiere als GLB, STL oder STEP.",
-      comfyui: "Erstelle Bild-Workflows aus Knoten.",
+      comfyui:
+        "Speichere die Schritte hinter einem KI-Bild und nutze sie wieder.",
       pixelorama: "Zeichne Pixel Art und animiere Sprites Bild für Bild.",
       opencut:
         "Schneide Videos auf einer Timeline, mit Dateien auf deinem Gerät.",
@@ -4488,6 +4496,8 @@ const deDE = {
     levelFullSource: "Voller Quellcode",
     levelExtensions: "Erweiterungen",
     levelSettings: "Einstellungen",
+    fileCount: "{{passed}} von {{total}} Dateien",
+    reportCount: "Berichte: {{count}}",
     notYetGraded: "Noch nicht bewertet",
     noLongerAvailable: "Nicht mehr verfügbar",
     doesNotApply: "Entfällt",

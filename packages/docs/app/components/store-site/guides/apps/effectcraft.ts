@@ -1,3 +1,4 @@
+import { effectcraftTilt3d } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -163,23 +164,12 @@ export const effectcraft: AppGuide = {
           ],
         },
         {
-          images: [
-            {
-              label: "EffectCraft",
-              detail: "Version 0.26.0, its own sample project",
-              src: "/store-preview/guides/effectcraft-review/effectcraft-3d.webp",
-              alt: "A tilted title reading Classic 3D among colored panels on a grid floor in EffectCraft, with a camera and two lights in the timeline",
-              width: 2880,
-              height: 1800,
-            },
-          ],
-        },
-        {
           text: [
             "Open the sample and move the camera before you plan a scene of your own. We haven’t built one from scratch.",
           ],
         },
       ],
+      clip: effectcraftTilt3d,
       credit: [
         "Source: ",
         {

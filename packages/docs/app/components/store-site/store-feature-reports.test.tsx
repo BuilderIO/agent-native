@@ -254,7 +254,7 @@ it("prints the feedback score in Markdown at the same precision as the guide", a
 });
 
 // oracle-change: A source that sways the letter is named, and no longer withholds it.
-it("grades an app on 40 reports in total and names a source that sways it", async () => {
+it("grades an app on 10 reports in total and names a source that sways it", async () => {
   const { benchmarkFeedback } = await import("./store-community-data");
   type Counts = [number, number, number];
   const grade = (...counts: Counts[]) =>
@@ -265,7 +265,7 @@ it("grades an app on 40 reports in total and names a source that sways it", asyn
       })),
     );
   expect(grade([15, 4, 1], [16, 2, 2])).toEqual({ total: 40, score: 85 });
-  expect(grade([15, 4, 1], [16, 2, 1])).toMatchObject({
+  expect(grade([3, 1, 1], [2, 1, 1])).toMatchObject({
     score: null,
     gap: "few",
   });
@@ -708,12 +708,11 @@ it("distinguishes the tested button handoff from full design system support", as
   expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed"]);
   for (const [id, values] of [
     ["vscode-extensions", ["verified", "partial", "missing"]],
-    // oracle-change: The upstream VS Code source alone does not confirm extension panels in code-server 4.150.0.
-    ["panels", ["verified", "unknown", "missing"]],
-    // oracle-change: The Open VSX listing for Jupyter does not confirm notebook support in the installed build.
-    ["notebooks", ["verified", "unknown", "partial"]],
-    // oracle-change: We could not verify the merge editor in the VS Code revision bundled with code-server 4.150.0.
-    ["merge", ["verified", "unknown", "partial"]],
+    // oracle-change: The VS Code revision in code-server 4.150.0 implements webview panels,
+    // an .ipynb editor and a three-way merge editor. Running notebook cells remains unchecked.
+    ["panels", ["verified", "verified", "missing"]],
+    ["notebooks", ["verified", "verified", "partial"]],
+    ["merge", ["verified", "verified", "partial"]],
     ["browser", ["verified", "verified", "missing"]],
   ] as const)
     expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);
@@ -762,7 +761,9 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
   const handoff = rows.find((item) => item.id === "psd-handoff");
   ok(handoff);
   expect(handoff.tested).toEqual([0, 1]);
-  expect(handoff.values).toEqual(["partial", "verified", "partial"]);
+  // oracle-change: GIMP exports masks but the edited text reopened as pixels.
+  expect(handoff.values).toEqual(["partial", "verified", "partial", "partial"]);
+  expect(handoff.sources[3]).toContain("plug-ins/file-psd/psd-export.c");
   for (const source of handoff.sources.slice(0, 2))
     expect(source).toContain(
       "/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",
@@ -858,12 +859,12 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
 it("gives the Office apps no Compatibility grade without tests on real files", async () => {
   const { fileResult } = await import("./store-file-results");
   // oracle-change: GridCraft has an Excel file grade from 20 published workbooks.
-  expect(["WordCraft", "DeckCraft"].filter(fileResult)).toEqual([]);
+  expect(["WordCraft", "DeckCraft"].filter(fileResult)).toEqual(["DeckCraft"]);
   // oracle-change: FigCraft has no file result now that the picture-only test is gone.
   expect(
     ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
-    // oracle-change: PhotoCraft has a template count and no letter.
-  ).toEqual(["VS Code (OSS)"]);
+    // oracle-change: PhotoCraft has 19 published templates.
+  ).toEqual(["PhotoCraft", "VS Code (OSS)"]);
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {
@@ -893,8 +894,8 @@ it("accounts for all comparable PSDs without showing the synthetic fixtures", as
   expect(view.container.textContent).toContain(psdNote);
   for (const app of ["PhotoCraft", "Compositor"])
     expect(fileGrade("photoshop", app)).toMatchObject({
-      total: 0,
-      note: expect.stringContaining("of 19 templates"),
+      total: 19,
+      detail: expect.stringContaining("of 19 templates"),
     });
   const figure = view.container.querySelector("#psd-benchmark");
   ok(figure);
@@ -1008,13 +1009,15 @@ it("keeps performance observations in the page when readers collapse longer char
   expect(last?.hidden).toBe(true);
 });
 
-it("needs 20 files for a file grade above zero", () => {
+it("needs 10 files for a file grade above zero", async () => {
+  const { fileGrade } = await import("./store-file-results");
   // An app that can’t open the file type gets its zero without a set of files.
-  const tooFew = Object.entries(fileGrades).flatMap(
-    ([slug, { total, passed }]) =>
-      Object.entries(passed)
-        .filter(([, count]) => count > 0 && total < 20)
-        .map(([app]) => app + " in " + slug),
+  const tooFew = Object.entries(fileGrades).flatMap(([slug, { passed }]) =>
+    Object.entries(passed)
+      .filter(
+        ([app, count]) => count > 0 && (fileGrade(slug, app)?.total ?? 0) < 10,
+      )
+      .map(([app]) => app + " in " + slug),
   );
   expect(tooFew).toEqual([]);
 });

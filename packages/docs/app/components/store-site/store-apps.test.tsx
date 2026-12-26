@@ -306,8 +306,10 @@ it("loads the first app screenshot eagerly and defers the rest", () => {
   const shots = container.querySelectorAll(
     'img[src^="/store-preview/apps/photocraft"]',
   );
+  // oracle-change: One large picture opens the page, with a preview of each of the three.
   expect(Array.from(shots, (shot) => shot.getAttribute("loading"))).toEqual([
     "eager",
+    "lazy",
     "lazy",
     "lazy",
   ]);
@@ -710,20 +712,34 @@ it("opens DBeaver’s gallery with query results and with its data credit", () =
   screen.getByRole("link", { name: "Postgres Professional" });
 });
 
-it("keeps an app’s three screenshots in one horizontal Store rail", () => {
-  // oracle-change: OpenPencil now has four pictures, which open as a gallery.
+// oracle-change: Every app page with several pictures shows clickable previews beside the first one.
+it("opens each of an app’s three pictures from its preview", () => {
   const app = storeApps.find((entry) => entry.id === "gridcraft");
   if (!app) throw new Error("Missing GridCraft");
-  render(
+  const { container } = render(
     <MemoryRouter>
       <AppDetail app={app} />
     </MemoryRouter>,
   );
-  // oracle-change: GridCraft’s first picture is now its clip, so the stills start at 2/3.
-  const gallery = screen.getByAltText("GridCraft 2/3").closest("ul");
-  expect(gallery?.classList.contains("snap-x")).toBe(true);
-  expect(gallery?.querySelectorAll("li img")).toHaveLength(3);
-  expect(gallery?.classList.contains("grid-rows-1")).toBe(true);
+  const previews = [
+    ...container.querySelectorAll("figure button[aria-pressed]"),
+  ];
+  expect(previews).toHaveLength(3);
+  const first = previews.at(0);
+  const second = previews.at(1);
+  if (!first || !second) throw new Error("Missing previews");
+  const sources = previews.map((preview) =>
+    preview.querySelector("img")?.getAttribute("src"),
+  );
+  expect(new Set(sources).size).toBe(3);
+  expect(first.getAttribute("aria-pressed")).toBe("true");
+  expect(container.querySelector("figure video")).not.toBeNull();
+
+  fireEvent.click(second);
+  expect(second.getAttribute("aria-pressed")).toBe("true");
+  expect(container.querySelector("figure > a img")?.getAttribute("src")).toBe(
+    sources[1],
+  );
 });
 
 it("offers the Linux x64 download on the Immich listing", () => {
