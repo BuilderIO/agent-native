@@ -1,3 +1,4 @@
+import { outlookPerformance } from "../outlook-performance";
 import type { OriginalGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const outlook: OriginalGuide = {
@@ -29,5 +30,6 @@ export const outlook: OriginalGuide = {
     },
   ],
   guideLink: "See free Outlook alternatives",
+  performance: outlookPerformance,
   studies: [],
 };
