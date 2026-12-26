@@ -1,4 +1,15 @@
 {
+  "finder": {
+    "label": "Folders that matched Finder’s copies",
+    "total": 10,
+    "passed": {
+      "RustyFiles": 10
+    },
+    "note": "We put one published Markdown file in each of 10 folders and added tags, comments, links, a Finder alias and an app bundle. We used Finder’s copies as the reference.",
+    "notes": {
+      "RustyFiles": "RustyFiles 1.3.0 matched Finder on all 10 folders on an Apple silicon Mac running macOS 26.6.2. File contents, names, dates, permissions, tags, comments, link and alias targets and app bundles all matched."
+    }
+  },
   "warp": {
     "label": "Color themes that kept a change",
     "total": 20,

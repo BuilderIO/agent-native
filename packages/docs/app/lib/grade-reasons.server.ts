@@ -305,7 +305,7 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "We built 10 published recipe chats in Open WebUI’s import format and checked them against its code, but we didn’t finish a live import in this round.",
+          "We made 10 sample chats from published recipes but didn’t finish importing them into Open WebUI.",
         status: "Not tested",
       },
       Performance: {
@@ -315,10 +315,20 @@ export const gradeReasons: Partial<
       },
     },
     Gemini: {
+      Compatibility: {
+        sentence:
+          "We couldn’t check whether past chats carry over because we didn’t have a Google test account for Gemini.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "We couldn’t confirm which months Google released Gemini updates to everyone.",
         status: "No public record",
+      },
+      Performance: {
+        sentence:
+          "Gemini’s answers come from AI models on Google’s servers, so a time would measure those servers, not the app.",
+        status: "Can't test yet",
       },
     },
     Jan: {
@@ -383,7 +393,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Compatibility: {
         sentence:
-          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
+          "We couldn’t test whether T3 Code kept our edits because it wasn’t installed on our test Mac.",
         status: "Not tested",
       },
       Performance: {
@@ -395,7 +405,7 @@ export const gradeReasons: Partial<
     Emdash: {
       Compatibility: {
         sentence:
-          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
+          "We couldn’t select the project folders in Emdash because the Mac’s file picker required an extra permission to control it.",
         status: "Not tested",
       },
       Performance: {
@@ -441,15 +451,15 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+        status: "Not tested",
       },
     },
     Zed: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
+        status: "Not tested",
       },
     },
   },
@@ -549,6 +559,13 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
+    "Google Drive": {
+      Performance: {
+        sentence:
+          "Google Drive syncs through Google’s servers, so a sync time would mostly measure those servers and your connection.",
+        status: "Can't test yet",
+      },
+    },
   },
   "alternatives/excel": {
     "GenOffice Sheets": {
@@ -585,7 +602,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We left Agent-Native Design out of the speed test, because its picture export failed when we checked it earlier.",
+          "Agent-Native Design’s production version needs a hosted database and sign-in settings, so we couldn’t time it running locally like FigCraft and OpenPencil.",
         status: "Not tested",
       },
       "User feedback": {
@@ -596,7 +613,7 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
+          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
       },
     },
@@ -662,7 +679,7 @@ export const gradeReasons: Partial<
     muCommander: {
       Compatibility: {
         sentence:
-          "muCommander works with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
+          "Two folder copies stalled in muCommander. When we tried again, its file panes wouldn’t open the test folders.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1173,7 +1190,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -1185,7 +1202,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -1202,7 +1219,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -1871,8 +1888,8 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+        status: "Not tested",
       },
     },
     "Visual Studio Code": {
@@ -1885,8 +1902,8 @@ export const gradeReasons: Partial<
     Zed: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
+        status: "Not tested",
       },
     },
   },
@@ -1908,8 +1925,8 @@ export const gradeReasons: Partial<
     iTerm2: {
       Compatibility: {
         sentence:
-          "All three run the same shell commands. We haven’t graded how well themes, shortcuts and settings come across.",
-        status: "Not graded",
+          "We couldn’t use iTerm2’s menus on our test Mac to check all 18 colors in each theme.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2075,8 +2092,8 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+        status: "Not tested",
       },
     },
     "Visual Studio Code": {
@@ -2275,7 +2292,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -2292,14 +2309,14 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
     "Mermaid Live Editor": {
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -2308,7 +2325,14 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
+          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
+        status: "Not tested",
+      },
+    },
+    "Agent-Native Design": {
+      Performance: {
+        sentence:
+          "Agent-Native Design’s production version needs a hosted database and sign-in settings, so we couldn’t time it running locally like FigCraft and OpenPencil.",
         status: "Not tested",
       },
     },
@@ -2491,6 +2515,13 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
         status: "Not tested",
+      },
+    },
+    Kdenlive: {
+      Performance: {
+        sentence:
+          "We graded Kdenlive’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
+        status: "Not graded",
       },
     },
   },
@@ -2790,7 +2821,7 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "We built 10 published recipe chats in Open WebUI’s import format and checked them against its code, but we didn’t finish a live import in this round.",
+          "We made 10 sample chats from published recipes but didn’t finish importing them into Open WebUI.",
         status: "Not tested",
       },
       Performance: {
@@ -2804,6 +2835,13 @@ export const gradeReasons: Partial<
         sentence:
           "With ChatGPT running on OpenAI’s servers and Jan using a local model, we’d mostly be timing the models and the hardware.",
         status: "Not tested",
+      },
+    },
+    Gemini: {
+      Performance: {
+        sentence:
+          "Gemini’s answers come from AI models on Google’s servers, so a time would measure those servers, not the app.",
+        status: "Can't test yet",
       },
     },
   },
@@ -2886,7 +2924,7 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
+          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
       },
     },
@@ -2895,6 +2933,13 @@ export const gradeReasons: Partial<
         sentence:
           "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
         status: "Too few reports",
+      },
+    },
+    "Agent-Native Design": {
+      Performance: {
+        sentence:
+          "Agent-Native Design’s production version needs a hosted database and sign-in settings, so we couldn’t time it running locally like FigCraft and OpenPencil.",
+        status: "Not tested",
       },
     },
   },
@@ -3025,6 +3070,13 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
         status: "Not tested",
+      },
+    },
+    Shotcut: {
+      Performance: {
+        sentence:
+          "We graded Shotcut’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
+        status: "Not graded",
       },
     },
   },
@@ -3169,6 +3221,13 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
+    "Google Drive": {
+      Performance: {
+        sentence:
+          "Google Drive syncs through Google’s servers, so a sync time would mostly measure those servers and your connection.",
+        status: "Can't test yet",
+      },
+    },
   },
   "reviews/t3": {
     Conductor: {
@@ -3186,7 +3245,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Compatibility: {
         sentence:
-          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
+          "We couldn’t test whether T3 Code kept our edits because it wasn’t installed on our test Mac.",
         status: "Not tested",
       },
       Performance: {
@@ -3276,8 +3335,8 @@ export const gradeReasons: Partial<
     Zed: {
       Compatibility: {
         sentence:
-          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
-        status: "Not graded",
+          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
+        status: "Not tested",
       },
     },
   },
