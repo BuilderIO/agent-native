@@ -201,9 +201,9 @@ const esES = {
         alt: "Everyday Card filtrada para mostrar tres pares de pagos iguales a un cine, una gasolinera y una tienda de alimentación.",
       },
       "mailcraft-split-inbox": {
-        task: "Lee primero los mensajes personales y deja los boletines para después",
+        task: "Prueba pestañas separadas en la bandeja de ejemplo de MailCraft",
         workflow:
-          "Abre el menú By Date encima de tus mensajes y elige Split inbox. Cambia entre Direct y Lists en la parte superior de la bandeja de entrada. Lee primero los mensajes personales y después los boletines y avisos automáticos. Pulsa Esc para volver a verlo todo junto. Tus mensajes no se mueven de sitio.",
+          "En la bandeja de ejemplo, abre el menú By Date y elige Split inbox. Cambia entre Direct y Lists sobre los mensajes. Pulsa Esc para volver a ver juntos todos los mensajes de ejemplo sin moverlos.",
         alt: "Bandeja de entrada de ejemplo de MailCraft en la pestaña Direct, con mensajes de compañeros y sin boletines.",
         detailAlt:
           "La misma bandeja en la pestaña Lists, con boletines y avisos automáticos.",
@@ -902,7 +902,7 @@ const esES = {
       "notecraft-find-broken-links":
         "Encuentra enlaces a páginas que faltan en la parte del cuaderno en la que buscas.",
       "mailcraft-split-inbox":
-        "Separa las listas de correo y avisos automáticos de las conversaciones directas en tu Bandeja de entrada.",
+        "Prueba las pestañas Direct y Lists en la bandeja de ejemplo de MailCraft. Puedes importar archivos .eml y .mbox guardados, pero aquí no puedes conectar una bandeja en directo.",
       "mailcraft-check-audience":
         "Resalta los destinatarios añadidos desde la respuesta anterior junto con las comprobaciones de direcciones externas y similares en Responder a todos.",
       "figcraft-explode-layers":

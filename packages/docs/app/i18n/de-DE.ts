@@ -200,9 +200,9 @@ const deDE = {
         alt: "Everyday Card, gefiltert auf drei Paare gleicher Zahlungen an ein Kino, eine Tankstelle und ein Lebensmittelgeschäft.",
       },
       "mailcraft-split-inbox": {
-        task: "Erst persönliche Nachrichten lesen, Newsletter später",
+        task: "Getrennte Tabs im Beispiel-Posteingang von MailCraft ausprobieren",
         workflow:
-          "Öffne über deinen Nachrichten das Menü By Date und wähle Split inbox. Oben im Posteingang wechselst du dann zwischen Direct und Lists. Lies zuerst persönliche Nachrichten und danach Newsletter und automatische Benachrichtigungen. Mit Esc siehst du wieder alles zusammen. Deine Nachrichten bleiben, wo sie sind.",
+          "Öffne im Beispiel-Posteingang das Menü By Date und wähle Split inbox. Wechsle über den Nachrichten zwischen Direct und Lists. Drücke Esc, um wieder alle Beispielnachrichten zusammen zu sehen, ohne sie zu verschieben.",
         alt: "Ein Beispiel-Posteingang in MailCraft mit geöffnetem Tab Direct: Nachrichten von Kollegen, keine Newsletter.",
         detailAlt:
           "Derselbe Posteingang mit geöffnetem Tab Lists: Newsletter und automatische Benachrichtigungen.",
@@ -902,7 +902,7 @@ const deDE = {
       "notecraft-find-broken-links":
         "Finde Links zu fehlenden Seiten in dem Teil deines Notizbuchs, den du gerade durchsuchst.",
       "mailcraft-split-inbox":
-        "Trenne Mailinglisten und automatische Benachrichtigungen im Posteingang sauber von direkten Unterhaltungen.",
+        "Probiere die Tabs Direct und Lists im Beispiel-Posteingang von MailCraft aus. Du kannst gespeicherte .eml- und .mbox-Dateien importieren, hier aber kein Live-Postfach verbinden.",
       "mailcraft-check-audience":
         "Hebe bei Allen antworten seit der letzten Antwort hinzugefügte Empfänger samt Prüfungen auf externe und ähnliche Adressen hervor.",
       "figcraft-explode-layers":

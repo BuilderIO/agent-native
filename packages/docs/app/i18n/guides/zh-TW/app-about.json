@@ -1,0 +1,1700 @@
+{
+  "units": {
+    "app:opendesign:overview": {
+      "h": "b06314c0ff2f",
+      "t": "在 OpenDesign 的本機版本中審閱原型，並在個別元素上留下問題。"
+    },
+    "app:opendesign:features.0": {
+      "h": "08b248c9b039",
+      "t": "檢查程式碼"
+    },
+    "app:opendesign:features.1": {
+      "h": "13e2ba87b71c",
+      "t": "將留言固定在元素上"
+    },
+    "app:opendesign:features.2": {
+      "h": "3a6037b7a57a",
+      "t": "瀏覽設計範本"
+    },
+    "app:pireel:overview": {
+      "h": "c44350bbb1c5",
+      "t": "在時間軸上剪輯並排列影片片段，先手動為第一段影片加上字幕，再匯出為 MP4。這個版本沒有託管式 AI，也沒有自動轉錄功能。"
+    },
+    "app:pireel:features.0": {
+      "h": "017f2ccea45d",
+      "t": "匯入影片片段"
+    },
+    "app:pireel:features.1": {
+      "h": "4e7ebc4845c2",
+      "t": "編輯字幕文字"
+    },
+    "app:pireel:features.2": {
+      "h": "8540dafed579",
+      "t": "匯出 MP4"
+    },
+    "app:presenton:overview": {
+      "h": "80c90d480144",
+      "t": "在 Presenton 的本機版本中手動建立投影片，或使用你自行設定的模型。"
+    },
+    "app:presenton:features.0": {
+      "h": "670f81b5033d",
+      "t": "編輯投影片文字"
+    },
+    "app:presenton:features.1": {
+      "h": "c6ed191c18ee",
+      "t": "變更版面配置"
+    },
+    "app:presenton:features.2": {
+      "h": "83e252c4f199",
+      "t": "檢視大綱"
+    },
+    "app:audacity:overview": {
+      "h": "1305a234d075",
+      "t": "在配備 Apple 晶片的 Mac 上離線錄製並編輯多軌音訊。這個版本已關閉外部外掛程式與雲端分享。"
+    },
+    "app:audacity:features.0": {
+      "h": "3d925b3ca5d9",
+      "t": "錄製多條音軌"
+    },
+    "app:audacity:features.1": {
+      "h": "2c76640ccf0d",
+      "t": "在波形中剪輯片段"
+    },
+    "app:audacity:features.2": {
+      "h": "9737dced0a21",
+      "t": "套用內建效果"
+    },
+    "app:chrome-devtools:overview": {
+      "h": "8e0b5a703a4c",
+      "t": "在獨立的工作階段中，於 Chromium DevTools 旁邊檢視本機頁面。你的個人瀏覽器設定檔會保持獨立。"
+    },
+    "app:chrome-devtools:features.0": {
+      "h": "10abb61f94f7",
+      "t": "檢視元素與計算後的樣式"
+    },
+    "app:chrome-devtools:features.1": {
+      "h": "583f37c20a28",
+      "t": "閱讀主控台訊息與網路要求"
+    },
+    "app:chrome-devtools:features.2": {
+      "h": "4e23311f4a99",
+      "t": "以預設寬度檢查回應式版面配置"
+    },
+    "app:codeedit:overview": {
+      "h": "3cc3069ed902",
+      "t": "在配備 Apple 晶片的 Mac 上，使用原生 Swift 編輯器編輯專案。其他 CodeEdit 副本可以共用最近的專案與部分 macOS 偏好設定。"
+    },
+    "app:codeedit:features.0": {
+      "h": "97000dfad128",
+      "t": "瀏覽專案樹"
+    },
+    "app:codeedit:features.1": {
+      "h": "0b0c62e5dca0",
+      "t": "在分割的編輯器中比較檔案"
+    },
+    "app:codeedit:features.2": {
+      "h": "ef777ec97803",
+      "t": "在整合式終端機中執行指令"
+    },
+    "app:compositor:overview": {
+      "h": "afcadc8a9193",
+      "t": "在執行 macOS 26 或更新版本的配備 Apple 晶片的 Mac 上，在可縮放的畫布上排列圖片。最近的檔案可能會出現在其他 Compositor 副本中。"
+    },
+    "app:compositor:features.0": {
+      "h": "9daf765fac5c",
+      "t": "以圖層合成圖片"
+    },
+    "app:compositor:features.1": {
+      "h": "5ad9c12b66a6",
+      "t": "放大以進行細部處理"
+    },
+    "app:compositor:features.2": {
+      "h": "eb333ef82f0e",
+      "t": "使用內建的 Navigator 隨時檢視整個畫布"
+    },
+    "app:helio:overview": {
+      "h": "6861c1c3d104",
+      "t": "在配備 Apple 晶片的 Mac 上的鋼琴捲軸中勾勒旋律並排列 MIDI 聲部。寫作時可參考音階標示。"
+    },
+    "app:helio:features.0": {
+      "h": "99bcd582617d",
+      "t": "排列多條 MIDI 音軌"
+    },
+    "app:helio:features.1": {
+      "h": "f340db93b783",
+      "t": "為你的旋律選擇音階"
+    },
+    "app:helio:features.2": {
+      "h": "e2c1533ebe70",
+      "t": "重新檢視作品的早期版本"
+    },
+    "app:immich:overview": {
+      "h": "2f139f68f46a",
+      "t": "在 Linux x64 上瀏覽私人照片與影片資料庫。Immich 會將資料庫保存在這台電腦上。"
+    },
+    "app:immich:features.0": {
+      "h": "7b425a4bb45c",
+      "t": "在時間軸上瀏覽照片"
+    },
+    "app:immich:features.1": {
+      "h": "6f58934fdf5b",
+      "t": "將照片分組為相簿"
+    },
+    "app:immich:features.2": {
+      "h": "02b6899f64e1",
+      "t": "標示我的最愛，方便快速取用"
+    },
+    "app:lapce:overview": {
+      "h": "0b6f8cedda11",
+      "t": "在配備 Apple 晶片的 Mac 上，使用支援語言伺服器的 Rust 編輯器撰寫程式碼。啟用 Vim 控制後，無需離開鍵盤即可瀏覽。"
+    },
+    "app:lapce:features.0": {
+      "h": "c87b2ad9d94f",
+      "t": "在工作區中瀏覽檔案"
+    },
+    "app:lapce:features.1": {
+      "h": "dd0cde7cd23d",
+      "t": "使用 Vim 按鍵綁定編輯"
+    },
+    "app:lapce:features.2": {
+      "h": "50ed35d6a291",
+      "t": "標示相符的括號"
+    },
+    "app:musescore:overview": {
+      "h": "619f42b93a50",
+      "t": "在配備 Apple 晶片的 Mac 上撰寫樂譜並聆聽成果。從單一樂器的樂譜開始，或為合奏編排聲部。"
+    },
+    "app:musescore:features.0": {
+      "h": "02170e99fe4c",
+      "t": "為樂譜選擇樂器"
+    },
+    "app:musescore:features.1": {
+      "h": "b2b1afab25bd",
+      "t": "撰寫主旋律譜與吉他六線譜"
+    },
+    "app:musescore:features.2": {
+      "h": "889bed179925",
+      "t": "編輯時同時播放聲部"
+    },
+    "app:opendaw:overview": {
+      "h": "a82309ad8001",
+      "t": "在多軌工作室中排列音訊與 MIDI。第一個版本適用於已設定好 Node.js 與 nightly Rust 工具鏈的開發人員，可用來建置此應用程式。"
+    },
+    "app:opendaw:features.0": {
+      "h": "0400c7250e98",
+      "t": "在鋼琴捲軸中編輯旋律"
+    },
+    "app:opendaw:features.1": {
+      "h": "abe9146a9d5e",
+      "t": "使用合成器與取樣器混音"
+    },
+    "app:opendaw:features.2": {
+      "h": "1e37e0d2b9c5",
+      "t": "使用 Strip silence 修剪安靜的段落"
+    },
+    "app:rustyfiles:overview": {
+      "h": "b55ceaf41641",
+      "t": "在執行 macOS 26 或更新版本的配備 Apple 晶片的 Mac 上，以圖磚或清單瀏覽檔案。附近分享與自動整理已關閉。"
+    },
+    "app:rustyfiles:features.0": {
+      "h": "19d0e79f23af",
+      "t": "使用路徑列在資料夾之間跳轉"
+    },
+    "app:rustyfiles:features.1": {
+      "h": "f72b44214975",
+      "t": "以圖磚瀏覽照片與影片"
+    },
+    "app:rustyfiles:features.2": {
+      "h": "ef15cb7c02eb",
+      "t": "使用實心視窗提高對比度"
+    },
+    "app:storybook:overview": {
+      "h": "ec890ced8722",
+      "t": "在你的程式設計代理程式旁打開執行中的本機 Storybook。輸入本機位址，在隔離的分頁中檢視元件故事。"
+    },
+    "app:storybook:features.0": {
+      "h": "79eb1bcf3fe0",
+      "t": "瀏覽各個元件的故事"
+    },
+    "app:storybook:features.1": {
+      "h": "a71926bd6731",
+      "t": "使用互動控制調整 props"
+    },
+    "app:storybook:features.2": {
+      "h": "30bd243c7337",
+      "t": "以不同的視窗寬度檢查元件"
+    },
+    "app:design:overview": {
+      "h": "fb6d7f12a0eb",
+      "t": "Agent-Native Design 是 Figma 的開源替代方案，可在無限畫布上建立應用程式。從提示詞、視覺參考或 HTML 頁面開始，在決定採用某個方案之前先並排比較想法。"
+    },
+    "app:design:features.0": {
+      "h": "9a8342fa6a7b",
+      "t": "在無限畫布上建立應用程式"
+    },
+    "app:design:features.1": {
+      "h": "5aebbab55924",
+      "t": "從提示詞、參考資料或 HTML 頁面開始"
+    },
+    "app:design:features.2": {
+      "h": "7f21063c4508",
+      "t": "並排比較設計想法"
+    },
+    "app:design:features.3": {
+      "h": "639c4948bd92",
+      "t": "在畫布上或聊天中精修你的應用程式"
+    },
+    "app:design:features.4": {
+      "h": "b4f74748bc89",
+      "t": "請你的代理程式變更編輯器的任何部分"
+    },
+    "app:clips:overview": {
+      "h": "ed2e4bde73e2",
+      "t": "Agent-Native Clips 是 Loom 的開源替代方案，用於錄製操作說明、示範與回饋。先一次解說螢幕上的內容，再將連結傳給團隊成員，讓他們在方便時觀看。"
+    },
+    "app:clips:features.0": {
+      "h": "22aba20face6",
+      "t": "解說時錄製螢幕"
+    },
+    "app:clips:features.1": {
+      "h": "13615f93c6d5",
+      "t": "將片段以連結分享，讓團隊成員可以觀看"
+    },
+    "app:clips:features.2": {
+      "h": "bbd9795ebc52",
+      "t": "搜尋逐字稿以找到某個時刻"
+    },
+    "app:clips:features.3": {
+      "h": "3dbbdbdee85f",
+      "t": "無需重播即可跳到你需要的部分"
+    },
+    "app:clips:features.4": {
+      "h": "9fcb6cff19b7",
+      "t": "請你的代理程式自訂 Clips 的運作方式"
+    },
+    "app:mail:overview": {
+      "h": "c426659241d1",
+      "t": "Agent-Native Mail 是 Superhuman 的免費替代方案，用於閱讀對話、回覆與後續追蹤。需要關注的訊息會被帶到最前面，讓忙碌的收件匣更容易處理完畢。"
+    },
+    "app:mail:features.0": {
+      "h": "301a305eb80c",
+      "t": "閱讀對話，回覆內容會保留在歷史記錄旁邊"
+    },
+    "app:mail:features.1": {
+      "h": "4cf08bfb7088",
+      "t": "將需要關注的訊息帶到最前面"
+    },
+    "app:mail:features.2": {
+      "h": "1045c0a09be3",
+      "t": "使用鍵盤處理佇列中的訊息"
+    },
+    "app:mail:features.3": {
+      "h": "b053ae34c7f8",
+      "t": "直接跳到指定的對話"
+    },
+    "app:mail:features.4": {
+      "h": "bedaff27df26",
+      "t": "在完整歷史記錄在眼前時回覆"
+    },
+    "app:calendar:overview": {
+      "h": "9885f3ac3f5a",
+      "t": "Agent-Native Calendar 是 Google Calendar 的免費替代方案，用於規劃一週並分享你的空檔。先查看會議如何銜接，再讓受邀者從你可預約的時段中挑選。"
+    },
+    "app:calendar:features.0": {
+      "h": "d318befc9fe2",
+      "t": "在同一處查看你的行程與邀請"
+    },
+    "app:calendar:features.1": {
+      "h": "9c9deadbbd42",
+      "t": "找到與同事都合適的時間"
+    },
+    "app:calendar:features.2": {
+      "h": "d5961973adbb",
+      "t": "讓受邀者從你可預約的時段中挑選"
+    },
+    "app:calendar:features.3": {
+      "h": "5ce117c45061",
+      "t": "連接 Google Calendar 以保持變更同步"
+    },
+    "app:calendar:features.4": {
+      "h": "ec3100ab1276",
+      "t": "檢視你這一週如何銜接"
+    },
+    "app:appflowy:overview": {
+      "h": "725e282d06be",
+      "t": "AppFlowy 是 Notion 的免費開源替代方案，用於在你自己的 Mac 上保存筆記、文件與資料庫。無需帳戶或伺服器，因此你寫的一切都私密地留在電腦上。"
+    },
+    "app:appflowy:features.0": {
+      "h": "f36acbbe4bee",
+      "t": "在 Mac 上撰寫筆記與文件"
+    },
+    "app:appflowy:features.1": {
+      "h": "53becc4fc8fa",
+      "t": "在資料庫中整理資訊"
+    },
+    "app:appflowy:features.2": {
+      "h": "27766bcfe4c8",
+      "t": "無需帳戶或伺服器即可使用"
+    },
+    "app:appflowy:features.3": {
+      "h": "b25790e067c7",
+      "t": "讓內容私密地保存在你的電腦上"
+    },
+    "app:appflowy:features.4": {
+      "h": "30334d57f6ca",
+      "t": "以開源程式碼建立私人版本"
+    },
+    "app:memos:overview": {
+      "h": "a12e10738cdf",
+      "t": "Memos 是 Apple Notes 的開源替代方案，用於捕捉快速想法。寫下一兩行的筆記，加上標籤，之後再以搜尋找回，全部都私密地存放在你的 Mac 上。"
+    },
+    "app:memos:features.0": {
+      "h": "fba0cca6d35c",
+      "t": "以一兩行捕捉一則筆記"
+    },
+    "app:memos:features.1": {
+      "h": "ec8eb77e086a",
+      "t": "以 #topics 為筆記加上標籤"
+    },
+    "app:memos:features.2": {
+      "h": "954653055148",
+      "t": "為筆記附加圖片與檔案"
+    },
+    "app:memos:features.3": {
+      "h": "c15ed9dd4b3b",
+      "t": "以搜尋再次找到任何筆記"
+    },
+    "app:memos:features.4": {
+      "h": "22d7c24fcaa7",
+      "t": "將筆記保存在私密的本機資料庫中"
+    },
+    "app:open-webui:overview": {
+      "h": "b05ed8de205a",
+      "t": "Open WebUI 讓你可以在 Mac 上與模型聊天，或連接到服務商。若使用遠端模型，你的訊息會傳送給該服務商。它的程式碼是公開的，但任何 30 天內超過 50 人的群組，必須保留其名稱與標誌，除非取得書面許可或購買授權。"
+    },
+    "app:open-webui:features.0": {
+      "h": "890aeb58b992",
+      "t": "與自行執行的模型聊天"
+    },
+    "app:open-webui:features.1": {
+      "h": "5e787a8fb910",
+      "t": "連接你已在使用的服務商"
+    },
+    "app:open-webui:features.2": {
+      "h": "49c4fe237896",
+      "t": "將對話保存在私密的本機資料庫中"
+    },
+    "app:open-webui:features.3": {
+      "h": "f7297045594a",
+      "t": "儲存提示詞與筆記以便日後使用"
+    },
+    "app:zen:overview": {
+      "h": "28355fbc9341",
+      "t": "Zen Browser 是 Arc 的免費開源替代方案，以 Firefox 為基礎。為每個專案建立獨立的工作區，並在草稿旁打開參考資料，不會遺失你目前的位置。"
+    },
+    "app:zen:features.0": {
+      "h": "eec06deda9fb",
+      "t": "為每個專案保留一個工作區"
+    },
+    "app:zen:features.1": {
+      "h": "28b7ab8b4ac7",
+      "t": "在 Split View 中於草稿旁打開參考資料"
+    },
+    "app:zen:features.2": {
+      "h": "bdc6b5555039",
+      "t": "使用 Glance 快速預覽連結"
+    },
+    "app:zen:features.3": {
+      "h": "30a04d2d382e",
+      "t": "使用以 Firefox 為基礎的引擎瀏覽"
+    },
+    "app:zen:features.4": {
+      "h": "e2e94c343224",
+      "t": "在同一個瀏覽器中於各專案之間切換"
+    },
+    "app:syncthing:overview": {
+      "h": "e0c6579c75b9",
+      "t": "Syncthing 是 Dropbox 的免費開源替代方案，讓資料夾在你自己的裝置之間保持同步。中間沒有雲端，你不自行新增資料夾與裝置，就不會分享任何內容。"
+    },
+    "app:syncthing:features.0": {
+      "h": "ba93ef2a8678",
+      "t": "直接在你自己的裝置之間同步資料夾"
+    },
+    "app:syncthing:features.1": {
+      "h": "cedab1f02051",
+      "t": "在你新增裝置之前不分享任何內容"
+    },
+    "app:syncthing:features.2": {
+      "h": "afaca64394e0",
+      "t": "略過雲端，讓檔案留在你的機器上"
+    },
+    "app:syncthing:features.3": {
+      "h": "4914023663b4",
+      "t": "精確選擇要同步哪些資料夾"
+    },
+    "app:syncthing:features.4": {
+      "h": "46349b226149",
+      "t": "讓每台 Mac 的設定保存在各自的應用程式資料夾中"
+    },
+    "app:openslide:overview": {
+      "h": "b2835c485973",
+      "t": "Open Slide 是 Pitch 的免費開源替代方案，用於以程式碼建立簡報。將投影片寫成 React 元件，或在畫布上編輯，然後在簡報模式中逐步播放你的簡報內容。"
+    },
+    "app:openslide:features.0": {
+      "h": "f7b20149d6fe",
+      "t": "將投影片寫成 React 元件"
+    },
+    "app:openslide:features.1": {
+      "h": "d3b776fa8463",
+      "t": "直接在畫布上編輯投影片"
+    },
+    "app:openslide:features.2": {
+      "h": "2e861f16431c",
+      "t": "重新排列簡報的敘事順序"
+    },
+    "app:openslide:features.3": {
+      "h": "72567a1d993a",
+      "t": "為任何投影片加上講者備註"
+    },
+    "app:openslide:features.4": {
+      "h": "63f982c3d9d3",
+      "t": "在簡報模式中逐步播放你的簡報內容"
+    },
+    "app:super-productivity:overview": {
+      "h": "428dbf9666c5",
+      "t": "Super Productivity 是 Todoist 的免費開源替代方案，結合待辦事項清單、時間追蹤與每日規劃。你的任務會存放在本機瀏覽器儲存空間中，且無需帳戶。"
+    },
+    "app:super-productivity:features.0": {
+      "h": "389df886129b",
+      "t": "跨專案整理任務"
+    },
+    "app:super-productivity:features.1": {
+      "h": "e5293f6c96fb",
+      "t": "追蹤你花在每項任務上的時間"
+    },
+    "app:super-productivity:features.2": {
+      "h": "a191c248889c",
+      "t": "使用規劃工具為你的一天劃分時段"
+    },
+    "app:super-productivity:features.3": {
+      "h": "7b0deb1b720e",
+      "t": "無需帳戶即可將任務存放在本機儲存空間中"
+    },
+    "app:super-productivity:features.4": {
+      "h": "d3d842688e59",
+      "t": "固定三項優先事項，或重新排程逾期的任務"
+    },
+    "app:actual-budget:overview": {
+      "h": "3db930b452d2",
+      "t": "在存放在你電腦上的預算中規劃每個月。匯入 YNAB 檔案或從零開始。這個版本無需帳戶即可運作，並封鎖銀行連線與同步。"
+    },
+    "app:actual-budget:features.0": {
+      "h": "65e0b2fcb687",
+      "t": "以信封預算法規劃每個月"
+    },
+    "app:actual-budget:features.1": {
+      "h": "fa777f012200",
+      "t": "從 YNAB 匯入預算"
+    },
+    "app:actual-budget:features.2": {
+      "h": "ebd65fe38136",
+      "t": "在報表中查看你的錢花到哪裡"
+    },
+    "app:actual-budget:features.3": {
+      "h": "b90fa45b89e4",
+      "t": "排程帳單與其他定期付款"
+    },
+    "app:stackedit:overview": {
+      "h": "e1c8fa09fd67",
+      "t": "StackEdit 是 Typora 的免費開源替代方案，用於在瀏覽器中以 Markdown 寫作。撰寫文章、README 或一組筆記時，格式化的頁面會即時出現在文字旁邊。"
+    },
+    "app:stackedit:features.0": {
+      "h": "64c7ccaeae4f",
+      "t": "以 Markdown 寫作，支援標題、連結與清單"
+    },
+    "app:stackedit:features.1": {
+      "h": "31d6427a72ee",
+      "t": "在草稿旁預覽格式化後的頁面"
+    },
+    "app:stackedit:features.2": {
+      "h": "c965208c3b6b",
+      "t": "在瀏覽器中撰寫文章、README 與筆記"
+    },
+    "app:brave:overview": {
+      "h": "d941dfc35f0c",
+      "t": "Brave Browser 是 Google Chrome 的免費開源替代方案，預設封鎖廣告與追蹤器。頁面載入時沒有干擾內容，你可以為個別網站調整保護程度。"
+    },
+    "app:brave:features.0": {
+      "h": "b9d3c2ac7eee",
+      "t": "預設封鎖廣告與追蹤器"
+    },
+    "app:brave:features.1": {
+      "h": "3935306348c2",
+      "t": "為個別網站調整 Shields"
+    },
+    "app:brave:features.2": {
+      "h": "9beb78365a7f",
+      "t": "請 Leo 摘要一篇長文章"
+    },
+    "app:brave:features.3": {
+      "h": "a2a89292f242",
+      "t": "使用以 Chromium 為基礎的引擎瀏覽"
+    },
+    "app:readest:overview": {
+      "h": "220a15496a33",
+      "t": "Readest 是 Kindle 的免費開源替代方案，用於在你自己的裝置上閱讀書籍。調整閱讀畫面以符合你的習慣，然後跟隨目錄閱讀，並沿途記下筆記。"
+    },
+    "app:readest:features.0": {
+      "h": "53e2029761a8",
+      "t": "從你的裝置打開一本書"
+    },
+    "app:readest:features.1": {
+      "h": "2cbbc37cb87c",
+      "t": "調整閱讀畫面以符合你的習慣"
+    },
+    "app:readest:features.2": {
+      "h": "1364c008f8b6",
+      "t": "跟隨目錄閱讀"
+    },
+    "app:readest:features.3": {
+      "h": "dff1c1913c6b",
+      "t": "閱讀時標示某段文字"
+    },
+    "app:readest:features.4": {
+      "h": "e285c4a7a26c",
+      "t": "重新檢視你的筆記與標示"
+    },
+    "app:pdfcraft:overview": {
+      "h": "6eff4ff23ff0",
+      "t": "PdfCraft 是 Adobe Acrobat 的免費開源替代方案，用於審閱 PDF 並組裝檔案以便分享。為草稿加上標示，或將多份文件合併為一份文件集，無需回到建立它們的應用程式。"
+    },
+    "app:pdfcraft:features.0": {
+      "h": "e47831fe6020",
+      "t": "閱讀與審閱 PDF 文件"
+    },
+    "app:pdfcraft:features.1": {
+      "h": "cd06eeb6c5d2",
+      "t": "為草稿加上註解標示"
+    },
+    "app:pdfcraft:features.2": {
+      "h": "9f1ebf53bfc9",
+      "t": "在相關段落旁收集回饋"
+    },
+    "app:pdfcraft:features.3": {
+      "h": "3a61571ffea5",
+      "t": "將多份文件合併為一份文件集"
+    },
+    "app:pdfcraft:features.4": {
+      "h": "09cd892a8c59",
+      "t": "安裝免費模組，或請你的代理程式提出變更"
+    },
+    "app:notecraft:overview": {
+      "h": "f57dc5c6c813",
+      "t": "NoteCraft 是 Microsoft OneNote 的免費開源替代方案，用於在筆記旁繪製草圖。它會將筆記保留在你電腦上的應用程式內。請為重要內容保留第二份副本。"
+    },
+    "app:notecraft:features.0": {
+      "h": "b3be6e29a320",
+      "t": "在同一頁上保存筆記、草圖與參考資料"
+    },
+    "app:notecraft:features.1": {
+      "h": "edac58063b6b",
+      "t": "在會議筆記旁放置圖表"
+    },
+    "app:notecraft:features.2": {
+      "h": "9b1f0fbd0328",
+      "t": "為段落加上標籤或新增待辦事項"
+    },
+    "app:wordcraft:overview": {
+      "h": "3daed92a07d4",
+      "t": "WordCraft 是 Microsoft Word 的免費開源替代方案，適用於信件、散文、報告與較長的文件。熟悉的功能區控制與 Word 文件支援，讓你很容易接續現有專案。"
+    },
+    "app:wordcraft:features.0": {
+      "h": "750a71534993",
+      "t": "撰寫信件、散文與報告"
+    },
+    "app:wordcraft:features.1": {
+      "h": "2d6ff7926cbc",
+      "t": "將草稿整理為各個章節"
+    },
+    "app:wordcraft:features.2": {
+      "h": "f77bf5c01a40",
+      "t": "使用追蹤修訂處理修改"
+    },
+    "app:wordcraft:features.3": {
+      "h": "2636fb0ff510",
+      "t": "使用熟悉的功能區控制"
+    },
+    "app:wordcraft:features.4": {
+      "h": "a0823ec7e02a",
+      "t": "打開並繼續編輯 Word 文件"
+    },
+    "app:gridcraft:overview": {
+      "h": "4ad50a2bd5e9",
+      "t": "GridCraft 是 Microsoft Excel 的免費開源替代方案，用於整理資料與計算結果。建立預算或比較各月份的銷售額時，公式與圖表都會與背後的儲存格連動。"
+    },
+    "app:gridcraft:features.0": {
+      "h": "c140203c65f3",
+      "t": "在試算表中整理資料"
+    },
+    "app:gridcraft:features.1": {
+      "h": "c233d55bb57f",
+      "t": "使用公式計算結果"
+    },
+    "app:gridcraft:features.2": {
+      "h": "a4599b24b25b",
+      "t": "建立與儲存格連動的圖表"
+    },
+    "app:gridcraft:features.3": {
+      "h": "fe167d6ea5a5",
+      "t": "比較不同月份或類別的數字"
+    },
+    "app:gridcraft:features.4": {
+      "h": "91f5e3cc64e8",
+      "t": "將表格轉換為儀表板"
+    },
+    "app:univer:overview": {
+      "h": "7f0574c81665",
+      "t": "Univer Sheets 是免費的開源試算表，具備公式、格式化、篩選、排序與註解功能，而圖表、樞紐分析表、列印與即時協作是付費附加功能。每一次完成的編輯都會存放在你的 Mac 上，但不支援匯入與匯出 Excel 檔案。"
+    },
+    "app:univer:features.0": {
+      "h": "17373bc4c2ce",
+      "t": "使用公式計算"
+    },
+    "app:univer:features.1": {
+      "h": "39e3d668c154",
+      "t": "格式化儲存格以整理資料"
+    },
+    "app:univer:features.2": {
+      "h": "7163036fec92",
+      "t": "篩選與排序資料列"
+    },
+    "app:univer:features.3": {
+      "h": "d7c4efcf288c",
+      "t": "在註解中向 @Claude 或 @ChatGPT 詢問儲存格相關問題"
+    },
+    "app:univer:features.4": {
+      "h": "70894c16b816",
+      "t": "將每一次完成的編輯存放在你的 Mac 上"
+    },
+    "app:deckcraft:overview": {
+      "h": "3dd6e821802f",
+      "t": "DeckCraft 是 Microsoft PowerPoint 的免費開源替代方案，用於建立與呈現投影片簡報。無論是提案想法、教學課程，還是向團隊說明成果，都能使用風格一致的投影片。"
+    },
+    "app:deckcraft:features.0": {
+      "h": "26923cb1ae27",
+      "t": "建立用於提案與課程的投影片簡報"
+    },
+    "app:deckcraft:features.1": {
+      "h": "d2e4207d437d",
+      "t": "在投影片中結合文字、圖片與資料"
+    },
+    "app:deckcraft:features.2": {
+      "h": "42d6692a8028",
+      "t": "使用主題保持投影片一致"
+    },
+    "app:deckcraft:features.3": {
+      "h": "d1edbb092235",
+      "t": "在整個簡報中重複使用版面配置"
+    },
+    "app:deckcraft:features.4": {
+      "h": "f4162727b391",
+      "t": "直接在應用程式中呈現你的簡報"
+    },
+    "app:mailcraft:overview": {
+      "h": "87de7541e44d",
+      "t": "這個 MailCraft 離線示範版讓你可以使用範例訊息探索郵件、約會、聯絡人與任務。在此無法連接你的 Outlook 收件匣。"
+    },
+    "app:mailcraft:features.0": {
+      "h": "e509163a580c",
+      "t": "在熟悉的資料夾與閱讀窗格中瀏覽訊息"
+    },
+    "app:mailcraft:features.1": {
+      "h": "09c8091e2db0",
+      "t": "在同一個視窗中保存約會、聯絡人與任務"
+    },
+    "app:mailcraft:features.2": {
+      "h": "e0efa634fc02",
+      "t": "使用訊息清單瀏覽忙碌的收件匣"
+    },
+    "app:mailcraft:features.3": {
+      "h": "134caa84e0cb",
+      "t": "讓目前的對話保持在檢視範圍內"
+    },
+    "app:mailcraft:features.4": {
+      "h": "fe34f7085345",
+      "t": "使用範例收件匣探索版面配置"
+    },
+    "app:mailspring:overview": {
+      "h": "cd646dbbe230",
+      "t": "Mailspring 是 Spark 的免費開源替代方案，用於在 Mac 上閱讀與寄送電子郵件。它會將郵件保存在你自己的電腦上，透過 IMAP 同步多個帳戶，並以對話串顯示內容。"
+    },
+    "app:mailspring:features.0": {
+      "h": "5bf53b6bbfb7",
+      "t": "透過 IMAP 同步多個電子郵件帳戶"
+    },
+    "app:mailspring:features.1": {
+      "h": "4bd4915680db",
+      "t": "閱讀以對話串分組的訊息"
+    },
+    "app:mailspring:features.2": {
+      "h": "7f9d99fd6bc4",
+      "t": "使用鍵盤快捷鍵處理你的收件匣"
+    },
+    "app:mailspring:features.3": {
+      "h": "e3afd35019e0",
+      "t": "將郵件存放在你自己的電腦上"
+    },
+    "app:code-server:overview": {
+      "h": "f2e62daeae91",
+      "t": "VS Code (OSS) 會在 Agent-Native 內以其專屬設定與擴充功能開啟。使用模組自訂這個開源編輯器，從垂直分頁到全新版面配置都可以。在同一個視窗中打開本機資料夾、執行指令並檢視 Git 變更。"
+    },
+    "app:code-server:features.0": {
+      "h": "3a101f808758",
+      "t": "在熟悉的檔案樹中瀏覽專案檔案"
+    },
+    "app:code-server:features.1": {
+      "h": "7104621c605f",
+      "t": "在內建終端機中執行指令"
+    },
+    "app:code-server:features.2": {
+      "h": "226f81603a63",
+      "t": "使用 Git 工具檢視並提交變更"
+    },
+    "app:code-server:features.3": {
+      "h": "59632a055703",
+      "t": "從 Open VSX 安裝擴充功能"
+    },
+    "app:code-server:features.4": {
+      "h": "68465b41ae58",
+      "t": "使用 Route 註解檢視 @Claude 或 @ChatGPT 提出的編輯"
+    },
+    "app:zed:overview": {
+      "h": "a43750afe1af",
+      "t": "Zed 是 Cursor（現稱為 Grok Build）的免費開源替代方案，用於在快速的原生編輯器中撰寫程式碼。它以 Rust 建置並採用 GPU 加速渲染，會在自己的視窗中開啟，且不會動到你的個人 Zed 設定。"
+    },
+    "app:zed:features.0": {
+      "h": "3895064a8b46",
+      "t": "在多緩衝區檢視中跨檔案編輯程式碼"
+    },
+    "app:zed:features.1": {
+      "h": "d086df8a12da",
+      "t": "使用整合的 Git 與終端機支援"
+    },
+    "app:zed:features.2": {
+      "h": "cb15b910ada3",
+      "t": "在配備 Apple 晶片的裝置上以 GPU 加速渲染執行"
+    },
+    "app:zed:features.3": {
+      "h": "7cb9522e1359",
+      "t": "讓你的個人 Zed 安裝與設定不受影響"
+    },
+    "app:zed:features.4": {
+      "h": "b29dcfc4ed3b",
+      "t": "使用可還原的模組自訂你隔離的設定檔"
+    },
+    "app:ghostty:overview": {
+      "h": "8e5004c6f310",
+      "t": "Ghostty 是 Warp 的免費開源替代方案，用於在快速的原生 macOS 終端機中工作。支援分割視窗與分頁，並在自己的視窗中以隔離的設定執行。"
+    },
+    "app:ghostty:features.0": {
+      "h": "c5a803f52687",
+      "t": "將視窗分割為多個終端機窗格"
+    },
+    "app:ghostty:features.1": {
+      "h": "f58e57c17bd5",
+      "t": "在同一個視窗中開啟多個分頁"
+    },
+    "app:ghostty:features.2": {
+      "h": "4d74b1fac497",
+      "t": "使用 GPU 加速流暢渲染文字"
+    },
+    "app:ghostty:features.3": {
+      "h": "a3daf149be4b",
+      "t": "讓你的個人 Ghostty 設定不受影響"
+    },
+    "app:ghostty:features.4": {
+      "h": "708e4386d30b",
+      "t": "使用可還原的模組自訂隔離的設定"
+    },
+    "app:opencode:overview": {
+      "h": "c7e8d43b9f27",
+      "t": "OpenCode 是 Claude Code 的免費開源替代方案，用於與 AI 程式設計代理程式協作。連接你自己的 AI 服務商，將它指向某個專案，並在工作階段中檢視它的工作成果。"
+    },
+    "app:opencode:features.0": {
+      "h": "433073ce573e",
+      "t": "連接你自己的 AI 服務商"
+    },
+    "app:opencode:features.1": {
+      "h": "f2cf11b7782f",
+      "t": "將代理程式指向專案資料夾"
+    },
+    "app:opencode:features.2": {
+      "h": "438d4f098345",
+      "t": "在工作階段中追蹤代理程式的工作"
+    },
+    "app:opencode:features.3": {
+      "h": "6016eff3ff1e",
+      "t": "檢視代理程式在每個工作階段中做了什麼"
+    },
+    "app:opencode:features.4": {
+      "h": "b3dc21c5a2c9",
+      "t": "在你的 Mac 上執行已發布的 OpenCode 網頁應用程式"
+    },
+    "app:openclaw:overview": {
+      "h": "2120a483bcfb",
+      "t": "OpenClaw 是 Manus 的免費開源替代方案，用於與 AI 代理程式聊天。它在你 Mac 上的私密資料夾中執行，訊息管道與排程工作已停用。"
+    },
+    "app:openclaw:features.0": {
+      "h": "ba0b955f1779",
+      "t": "在 Control UI 中與代理程式聊天"
+    },
+    "app:openclaw:features.1": {
+      "h": "44538e100322",
+      "t": "在代理程式工作時檢視工具執行情形"
+    },
+    "app:openclaw:features.2": {
+      "h": "b60e44fd10a6",
+      "t": "管理 Mac 上的本機工作階段"
+    },
+    "app:openclaw:features.3": {
+      "h": "8d654fda79c3",
+      "t": "將你的資料保存在私密資料夾中"
+    },
+    "app:t3:overview": {
+      "h": "3c7166dffd97",
+      "t": "T3 Code 是 Conductor 的免費開源替代方案，用於與 AI 程式設計代理程式協作。它將代理程式、專案檔案與 Git 彙整到同一個工作區，讓你可以在對話旁檢視每一項變更。"
+    },
+    "app:t3:features.0": {
+      "h": "bbf8b724af31",
+      "t": "描述一項變更並讓代理程式完成它"
+    },
+    "app:t3:features.1": {
+      "h": "1f507c1615a9",
+      "t": "即時追蹤代理程式的工作"
+    },
+    "app:t3:features.2": {
+      "h": "5c056beec34f",
+      "t": "在對話旁檢視成果"
+    },
+    "app:t3:features.3": {
+      "h": "0e04e22fae67",
+      "t": "在同一個工作區中瀏覽專案檔案"
+    },
+    "app:t3:features.4": {
+      "h": "8c31f013dc06",
+      "t": "在同一個工作區中使用 Git"
+    },
+    "app:drawdb:overview": {
+      "h": "d765c90f3137",
+      "t": "drawDB 是 dbdiagram.io 的免費開源替代方案，用於在畫布上設計資料庫。你可以檢視它產生的 SQL，而你的圖表會留在這個 Desktop 設定檔中，無需帳戶。"
+    },
+    "app:drawdb:features.0": {
+      "h": "c9fd508385ea",
+      "t": "在畫布上設計資料表與關聯"
+    },
+    "app:drawdb:features.1": {
+      "h": "171fe2df3594",
+      "t": "檢視你的圖表產生的 SQL"
+    },
+    "app:drawdb:features.2": {
+      "h": "9d817ac1ca1a",
+      "t": "無需登入即可在本機編輯圖表"
+    },
+    "app:drawdb:features.3": {
+      "h": "1c16f1365be6",
+      "t": "將圖表保存在你的 Desktop 設定檔中"
+    },
+    "app:plannotator:overview": {
+      "h": "842182c4b682",
+      "t": "Plannotator 幫助你在工作開始之前先審閱計畫。閱讀提案、修正措辭，並將問題附加到需要決定的段落上。"
+    },
+    "app:plannotator:features.0": {
+      "h": "cbc089d37956",
+      "t": "在工作開始之前審閱計畫"
+    },
+    "app:plannotator:features.1": {
+      "h": "ca8bc72fa60f",
+      "t": "在 Markdown 編輯器中修正提案"
+    },
+    "app:plannotator:features.2": {
+      "h": "0d809b44cc13",
+      "t": "將問題附加到特定段落"
+    },
+    "app:plannotator:features.3": {
+      "h": "95ec62e0051e",
+      "t": "標示需要決定的段落"
+    },
+    "app:plannotator:features.4": {
+      "h": "bc44efb46825",
+      "t": "一次處理一個本機計畫"
+    },
+    "app:jsoncrack:overview": {
+      "h": "9e6db6b31eef",
+      "t": "JSON Crack 幫助你視覺化 JSON 回應。它會將很長且巢狀的檔案轉換為圖表，讓你看出各筆記錄如何彼此銜接。"
+    },
+    "app:jsoncrack:features.0": {
+      "h": "8c240873e52d",
+      "t": "將巢狀資料轉換為視覺圖表"
+    },
+    "app:jsoncrack:features.1": {
+      "h": "afe22068d284",
+      "t": "一眼看出各筆記錄如何彼此銜接"
+    },
+    "app:jsoncrack:features.2": {
+      "h": "cb3bfa899a15",
+      "t": "理解網路服務的回應"
+    },
+    "app:jsoncrack:features.3": {
+      "h": "7579c67400d2",
+      "t": "以視覺化方式除錯設定檔"
+    },
+    "app:jsoncrack:features.4": {
+      "h": "8d00ccd53573",
+      "t": "向團隊成員說明資料結構"
+    },
+    "app:marimo:overview": {
+      "h": "c3ab7485882a",
+      "t": "marimo 是 Hex 的免費開源替代方案，用於在瀏覽器筆記本中撰寫 Python。變更一個儲存格時，依賴它的儲存格會隨之更新，讓結果與你的程式碼保持同步。"
+    },
+    "app:marimo:features.0": {
+      "h": "ea8f076eb7c5",
+      "t": "在瀏覽器遊樂場中撰寫 Python"
+    },
+    "app:marimo:features.1": {
+      "h": "17a750ab9564",
+      "t": "在一個儲存格變更時更新相依的儲存格"
+    },
+    "app:marimo:features.2": {
+      "h": "c490f69f3fd5",
+      "t": "在分頁中執行與 WebAssembly 相容的套件"
+    },
+    "app:marimo:features.3": {
+      "h": "e6e9d2a37cb0",
+      "t": "關閉之前下載你的筆記本"
+    },
+    "app:dbeaver:overview": {
+      "h": "f907e51f50f9",
+      "t": "DBeaver 是 TablePlus 的免費開源替代方案，用於瀏覽資料表、撰寫 SQL 並移動資料。一個視窗即可處理 PostgreSQL、MySQL、SQLite 與許多其他資料庫。它會以自己的工作區開啟，因此你現有的 DBeaver 連線不會受到影響。"
+    },
+    "app:dbeaver:features.0": {
+      "h": "b14d21153599",
+      "t": "在 PostgreSQL、MySQL 與 SQLite 中瀏覽資料表"
+    },
+    "app:dbeaver:features.1": {
+      "h": "7aac9860c5f0",
+      "t": "撰寫並執行 SQL 查詢"
+    },
+    "app:dbeaver:features.2": {
+      "h": "c65f40dd7742",
+      "t": "在資料庫系統之間移動資料"
+    },
+    "app:dbeaver:features.3": {
+      "h": "3b1475aa3450",
+      "t": "讓現有的 DBeaver 連線不受影響"
+    },
+    "app:dbeaver:features.4": {
+      "h": "6816d2cd2678",
+      "t": "將選取的 SQL 傳送給你選擇的助理"
+    },
+    "app:posthog:overview": {
+      "h": "c8d1a32a4e27",
+      "t": "PostHog 是 Amplitude 的免費替代方案，可透過儀表板與漏斗查看人們如何使用你的產品。它會連接到你自己的 PostHog Cloud 專案，因此你需要 PostHog 帳戶。PostHog 大部分開源，Cloud 中的企業功能則不是。"
+    },
+    "app:posthog:features.0": {
+      "h": "90b04a869a00",
+      "t": "在儀表板上檢視產品使用情況"
+    },
+    "app:posthog:features.1": {
+      "h": "d5460af27b96",
+      "t": "逐步分析漏斗"
+    },
+    "app:posthog:features.2": {
+      "h": "bd5b22b650dd",
+      "t": "探索工作階段洞察"
+    },
+    "app:posthog:features.3": {
+      "h": "52870c660ba0",
+      "t": "連接到你自己的 PostHog Cloud 專案"
+    },
+    "app:posthog:features.4": {
+      "h": "8c9f441b2f2f",
+      "t": "在不變更 PostHog 專案的情況下自訂此視窗"
+    },
+    "app:mermaid:overview": {
+      "h": "43cb2b8777a1",
+      "t": "Mermaid Live Editor 是 Lucidchart 的免費開源替代方案，用於將簡短文字轉換為圖表。描述各部分的關聯，Mermaid 會在圖表變更時處理版面配置。"
+    },
+    "app:mermaid:features.0": {
+      "h": "35fcfa101a5e",
+      "t": "以簡短文字描述圖表"
+    },
+    "app:mermaid:features.1": {
+      "h": "76b5a1c9cb7f",
+      "t": "讓 Mermaid 自動排列形狀"
+    },
+    "app:mermaid:features.2": {
+      "h": "1f806568331a",
+      "t": "編輯時同步更新圖表"
+    },
+    "app:mermaid:features.3": {
+      "h": "92293313bb61",
+      "t": "說明軟體、流程與時程"
+    },
+    "app:graphviz:overview": {
+      "h": "470475b7105f",
+      "t": "Graphviz Online 是 OmniGraffle 的免費開源替代方案，用於依連線清單繪製圖表。在 DOT 中描述什麼連到什麼，Graphviz 便會定位形狀並繪製線條。"
+    },
+    "app:graphviz:features.0": {
+      "h": "c505aa9039b6",
+      "t": "使用 DOT 圖形語言描述連線"
+    },
+    "app:graphviz:features.1": {
+      "h": "c51d3a573287",
+      "t": "讓 Graphviz 定位形狀與線條"
+    },
+    "app:graphviz:features.2": {
+      "h": "ef1bc8e990d7",
+      "t": "探索系統各部分之間的相依關係"
+    },
+    "app:graphviz:features.3": {
+      "h": "69883d01aa5d",
+      "t": "繪製組織與網路圖"
+    },
+    "app:graphviz:features.4": {
+      "h": "7a53090dcc9f",
+      "t": "不必手動排列大型圖形"
+    },
+    "app:markmap:overview": {
+      "h": "fe466ead766a",
+      "t": "Markmap 是 MindMeister 的免費開源替代方案，用於將 Markdown 大綱轉換為心智圖。標題會成為分支，讓你看出想法如何銜接，而不必手動定位每個標籤。"
+    },
+    "app:markmap:features.0": {
+      "h": "f543734ca9c3",
+      "t": "將 Markdown 大綱轉換為心智圖"
+    },
+    "app:markmap:features.1": {
+      "h": "b7b867d35c24",
+      "t": "從你的標題長出分支"
+    },
+    "app:markmap:features.2": {
+      "h": "8a2695ec1587",
+      "t": "讓筆記與正確的主題保持連接"
+    },
+    "app:markmap:features.3": {
+      "h": "291b66f025de",
+      "t": "互動式探索地圖"
+    },
+    "app:markmap:features.4": {
+      "h": "0416b8c2f1c9",
+      "t": "不必手動繪製與定位標籤"
+    },
+    "app:worldmonitor:overview": {
+      "h": "97695ca65445",
+      "t": "World Monitor 幫助你在即時地圖上追蹤全球新聞與事件。它將報導、天氣與經濟資料彙整到一個儀表板，讓你看出事件發生在哪裡。"
+    },
+    "app:worldmonitor:features.0": {
+      "h": "17cbe604fa14",
+      "t": "在即時地圖上追蹤全球新聞"
+    },
+    "app:worldmonitor:features.1": {
+      "h": "4d409a8525bf",
+      "t": "同時查看天氣與世界事件"
+    },
+    "app:worldmonitor:features.2": {
+      "h": "fbbd5e93327d",
+      "t": "在一個儀表板中查看經濟資料"
+    },
+    "app:worldmonitor:features.3": {
+      "h": "adaf9ca5feb5",
+      "t": "將事件與周圍地區關聯起來"
+    },
+    "app:worldmonitor:features.4": {
+      "h": "92c990726a12",
+      "t": "關閉時請留意設定會被重設"
+    },
+    "app:excalidraw:overview": {
+      "h": "fa263240abcd",
+      "t": "Excalidraw 是 Miro 的免費開源替代方案，用於在白板上共同勾勒想法。它手繪風格的樣貌讓早期計畫看起來仍像草稿，人們會專注在想法本身，而此時也仍容易修改。"
+    },
+    "app:excalidraw:features.0": {
+      "h": "e101f437a850",
+      "t": "在開放的白板上勾勒想法"
+    },
+    "app:excalidraw:features.1": {
+      "h": "c085a7e87ce3",
+      "t": "以手繪風格繪圖"
+    },
+    "app:excalidraw:features.2": {
+      "h": "568696cdab39",
+      "t": "與團隊一起規劃工作坊"
+    },
+    "app:excalidraw:features.3": {
+      "h": "0598d6b20002",
+      "t": "快速製作線框模型草圖"
+    },
+    "app:excalidraw:features.4": {
+      "h": "0f4d29e6c9d8",
+      "t": "描繪系統的運作方式"
+    },
+    "app:figcraft:overview": {
+      "h": "83df269ba7e5",
+      "t": "FigCraft 是 Figma 的免費開源替代方案，用於設計網站與應用程式。將畫面並排排版，然後將它們轉換為可點按的原型，在任何人撰寫程式碼之前，先測試註冊之類的使用旅程。"
+    },
+    "app:figcraft:features.0": {
+      "h": "34df655668dc",
+      "t": "設計網站與應用程式畫面"
+    },
+    "app:figcraft:features.1": {
+      "h": "4250d3a61eb0",
+      "t": "將畫面並排排版"
+    },
+    "app:figcraft:features.2": {
+      "h": "a448541e45de",
+      "t": "將畫面轉換為可點按的原型"
+    },
+    "app:figcraft:features.3": {
+      "h": "85fc247e740e",
+      "t": "試走註冊或結帳等使用旅程"
+    },
+    "app:photocraft:overview": {
+      "h": "15acb6c6d145",
+      "t": "PhotoCraft 是 Adobe Photoshop 的免費開源替代方案，用於編輯照片、結合圖片與建立圖形。圖層讓你變更圖片的一部分，同時保持其他部分完整。"
+    },
+    "app:photocraft:features.0": {
+      "h": "f35193c4d3ad",
+      "t": "編輯照片並修潤肖像"
+    },
+    "app:photocraft:features.1": {
+      "h": "55976d54b0cb",
+      "t": "為風景照片更換天空"
+    },
+    "app:photocraft:features.2": {
+      "h": "c360a96bcabc",
+      "t": "將多張照片合併為一張海報"
+    },
+    "app:photocraft:features.3": {
+      "h": "49e603deba92",
+      "t": "以圖層方式工作，變更其中一部分"
+    },
+    "app:photocraft:features.4": {
+      "h": "67b5bc9dba2c",
+      "t": "從零開始建立圖形"
+    },
+    "app:openpencil:overview": {
+      "h": "6e8a005e5726",
+      "t": "OpenPencil 是 Figma 的免費開源替代方案，用於開啟 Figma 檔案、拆解元件並嘗試不同的版面配置。它在本機畫布上提供圖框、可重複使用的元件與設計權杖。"
+    },
+    "app:openpencil:features.0": {
+      "h": "eb2852ea62fb",
+      "t": "在本機畫布上開啟 Figma 檔案"
+    },
+    "app:openpencil:features.1": {
+      "h": "f55ae590ff93",
+      "t": "使用圖框與可重複使用的元件建置"
+    },
+    "app:openpencil:features.2": {
+      "h": "0c0bb6e3cb66",
+      "t": "定義並套用設計權杖"
+    },
+    "app:openpencil:features.3": {
+      "h": "1a9f87fa650e",
+      "t": "拆解元件以嘗試版面配置"
+    },
+    "app:openpencil:features.4": {
+      "h": "d456673162c0",
+      "t": "在註解中向 @Claude 詢問細節"
+    },
+    "app:sculta:overview": {
+      "h": "aa69b4afd844",
+      "t": "Sculta 是 Autodesk Fusion 的免費開源替代方案，用於描述或以腳本撰寫零件，並看著它在 3D 中成形。它會在你的瀏覽器中建立封閉的實體，讓你匯出之前先檢查尺寸與視角。"
+    },
+    "app:sculta:features.0": {
+      "h": "8996916fb91a",
+      "t": "描述或以腳本撰寫零件，並在 3D 中查看"
+    },
+    "app:sculta:features.1": {
+      "h": "8de68c23b60a",
+      "t": "直接在瀏覽器中建立封閉的實體"
+    },
+    "app:sculta:features.2": {
+      "h": "053902774c5b",
+      "t": "工作時檢查尺寸與視角"
+    },
+    "app:sculta:features.3": {
+      "h": "205230845d30",
+      "t": "匯出 .glb 檔案供網頁使用"
+    },
+    "app:sculta:features.4": {
+      "h": "3cabc8bc7937",
+      "t": "匯出 .stl、.3mf 與 .step 檔案供列印與 CAD 使用"
+    },
+    "app:comfyui:overview": {
+      "h": "261d11be4371",
+      "t": "ComfyUI 是 Midjourney 的開源替代方案，用於在畫布上連接節點來建立圖片工作流程。你自行選擇模型檔案，並可在 Mac 上查看結果。"
+    },
+    "app:comfyui:features.0": {
+      "h": "fd36070d87ef",
+      "t": "在畫布上連接節點來建立圖片工作流程"
+    },
+    "app:comfyui:features.1": {
+      "h": "83c11c1a5c6e",
+      "t": "按下 Run，執行無需模型的入門工作流程"
+    },
+    "app:comfyui:features.2": {
+      "h": "ee6c3908f653",
+      "t": "使用你自己的模型檔案由文字生成圖片"
+    },
+    "app:comfyui:features.3": {
+      "h": "77457d17b248",
+      "t": "使用你設計的工作流程編輯照片"
+    },
+    "app:comfyui:features.4": {
+      "h": "efc11b29691f",
+      "t": "在 Mac 上查看每次執行的結果"
+    },
+    "app:squoosh:overview": {
+      "h": "862b45a87587",
+      "t": "Squoosh 是 TinyPNG 的免費開源替代方案，用於在你控制外觀的同時縮小圖片檔案。在同一個畫面中比較原圖與壓縮結果，有助於判斷檔案大小對網站載入速度的影響。"
+    },
+    "app:squoosh:features.0": {
+      "h": "c70f71f06c39",
+      "t": "在掌控品質的同時壓縮圖片"
+    },
+    "app:squoosh:features.1": {
+      "h": "2362867a4c49",
+      "t": "並排比較原圖與壓縮結果"
+    },
+    "app:squoosh:features.2": {
+      "h": "bca9c5e9ad22",
+      "t": "放入多張圖片並比較它們的大小"
+    },
+    "app:squoosh:features.3": {
+      "h": "b45df492c2a9",
+      "t": "將每個結果另存為個別的 JPEG"
+    },
+    "app:squoosh:features.4": {
+      "h": "5b1dd1a76002",
+      "t": "為更快的網站準備照片與圖形"
+    },
+    "app:pixelorama:overview": {
+      "h": "b1eb142826a5",
+      "t": "Pixelorama 是 Aseprite 的免費開源替代方案，用於繪製像素藝術並逐影格製作動畫。建立小型角色或完整景觀，然後在時間軸中測試動作。"
+    },
+    "app:pixelorama:features.0": {
+      "h": "9e4720a5dd9c",
+      "t": "使用像素筆刷繪製角色與景觀"
+    },
+    "app:pixelorama:features.1": {
+      "h": "5552cdc61c44",
+      "t": "在圖層中將背景與移動物件分開"
+    },
+    "app:pixelorama:features.2": {
+      "h": "ccb997bc3a5a",
+      "t": "在時間軸中測試你的動畫"
+    },
+    "app:pixelorama:features.3": {
+      "h": "d41347393b14",
+      "t": "為遊戲製作精靈圖與像素藝術"
+    },
+    "app:pixelorama:features.4": {
+      "h": "6f08ec7f51b5",
+      "t": "關閉分頁之前先儲存你的作品副本"
+    },
+    "app:svgedit:overview": {
+      "h": "83e60eed901f",
+      "t": "SVG-Edit 是 Adobe Illustrator 的免費開源替代方案，用於在瀏覽器中繪製圖示、圖表與插圖。它直接處理 SVG，因此你的作品從小型工具列圖示到大型展示都一樣銳利。"
+    },
+    "app:svgedit:features.0": {
+      "h": "7870f78c1ba9",
+      "t": "在瀏覽器中繪製圖示、圖表與插圖"
+    },
+    "app:svgedit:features.1": {
+      "h": "903fa688758c",
+      "t": "開啟現有的 SVG 圖形並繼續編輯"
+    },
+    "app:svgedit:features.2": {
+      "h": "9f0b89828a5e",
+      "t": "無需撰寫任何程式碼即可建立新作品"
+    },
+    "app:svgedit:features.3": {
+      "h": "ee9c76bc0528",
+      "t": "在任何尺寸下都保持作品銳利"
+    },
+    "app:jspaint:overview": {
+      "h": "ad6cdd8f662e",
+      "t": "JS Paint 將經典 Microsoft Paint 的熟悉手感帶到瀏覽器。立即用小型工具箱與清晰可見的色盤開始快速草圖或簡單的圖片編輯。"
+    },
+    "app:jspaint:features.0": {
+      "h": "ac25fc8888df",
+      "t": "使用熟悉的小型工具箱快速繪圖"
+    },
+    "app:jspaint:features.1": {
+      "h": "dff0697b0107",
+      "t": "使用滑鼠或觸控螢幕繪製像素藝術"
+    },
+    "app:jspaint:features.2": {
+      "h": "f616d4685746",
+      "t": "從清晰可見的色盤挑選顏色"
+    },
+    "app:jspaint:features.3": {
+      "h": "4392ccddfe11",
+      "t": "對現有圖片進行簡單編輯"
+    },
+    "app:jspaint:features.4": {
+      "h": "ec8c1174f993",
+      "t": "在瀏覽器中直接開始繪圖，無需設定任何東西"
+    },
+    "app:vectorcraft:overview": {
+      "h": "a0c28ec625ec",
+      "t": "VectorCraft 是 Adobe Illustrator 的免費開源替代方案，用於繪製標誌、圖示、字體字與美術作品，並在任何尺寸下都保持銳利。以可編輯的線條與形狀逐一建置每幅圖，而不是以個別像素建置。"
+    },
+    "app:vectorcraft:features.0": {
+      "h": "e26d4400008a",
+      "t": "由可編輯的形狀繪製標誌、圖示與字體字"
+    },
+    "app:vectorcraft:features.1": {
+      "h": "da4c3316f14c",
+      "t": "繪製之後再編輯線條與形狀"
+    },
+    "app:vectorcraft:features.2": {
+      "h": "b2e60efd97ca",
+      "t": "將設計從名片縮放到店面招牌"
+    },
+    "app:vectorcraft:features.3": {
+      "h": "ce78c1683081",
+      "t": "建立在任何尺寸下都保持銳利的美術作品"
+    },
+    "app:lightcraft:overview": {
+      "h": "8d22a1a8d449",
+      "t": "LightCraft 是免費的開源 Lightroom 替代方案，用於整理一次拍攝並編輯照片，且不變更原始檔案。將兩張照片並排放大，或使用選用的 Blink Compare 模組在它們之間切換，以查看哪一張更銳利。你可以將挑選的照片連同檔名存為 PDF 聯絡表，準備列印。\n\n若需 RAW 檔案或 Lightroom Classic 目錄，請使用獨立版 LightCraft。Smart Collections 會變成不再自動更新的一般相簿。由於網頁版在大型 RAW 匯出時屢次當機，我們已暫停 Get 功能。"
+    },
+    "app:lightcraft:features.0": {
+      "h": "a59f7aee5d11",
+      "t": "將整次拍攝匯入同一個相集"
+    },
+    "app:lightcraft:features.1": {
+      "h": "2baf51fbcde3",
+      "t": "從一系列照片中挑選最出色的畫面"
+    },
+    "app:lightcraft:features.2": {
+      "h": "0a32269838a9",
+      "t": "讓一系列照片有一致的風格"
+    },
+    "app:lightcraft:features.3": {
+      "h": "a1c1303dc308",
+      "t": "套用風格之後再微調個別照片"
+    },
+    "app:designcraft:overview": {
+      "h": "4d781b7e84c7",
+      "t": "DesignCraft 是 Adobe InDesign 的免費開源替代方案，用於排版許多頁面的書籍、雜誌與報告。隨著內容長度變化，文字會流經各欄並延續到下一頁。"
+    },
+    "app:designcraft:features.0": {
+      "h": "14cf0ca44fdd",
+      "t": "排版書籍、雜誌與報告"
+    },
+    "app:designcraft:features.1": {
+      "h": "1852aee99fb0",
+      "t": "在精確的頁面版面中放置文字與圖片"
+    },
+    "app:designcraft:features.2": {
+      "h": "8a00e52d875d",
+      "t": "讓文字流經各欄並延續到下一頁"
+    },
+    "app:designcraft:features.3": {
+      "h": "115e80305039",
+      "t": "隨著長度變化修正文章內容"
+    },
+    "app:designcraft:features.4": {
+      "h": "b7ef70b645ab",
+      "t": "設計多頁出版品"
+    },
+    "app:cadcraft:overview": {
+      "h": "5dc37df36347",
+      "t": "CADCraft 是 AutoCAD 的免費開源替代方案，用於繪製精確的 2D 圖面，例如平面圖與技術細節。幾何由尺寸與座標定義，因此圖面確切顯示應如何建造某物。"
+    },
+    "app:cadcraft:features.0": {
+      "h": "8dd0443c205d",
+      "t": "繪製平面圖、技術細節與有尺寸標示的版面"
+    },
+    "app:cadcraft:features.1": {
+      "h": "9e758dabfc20",
+      "t": "以精確尺寸與座標定義幾何"
+    },
+    "app:cadcraft:features.2": {
+      "h": "ba0b20e3536e",
+      "t": "為建築與工程建立精確的 2D 圖面"
+    },
+    "app:cadcraft:features.3": {
+      "h": "2c89a55b10fd",
+      "t": "說明某物應如何建造"
+    },
+    "app:texturecraft:overview": {
+      "h": "0293044bfd90",
+      "t": "TextureCraft 是 Substance 3D Painter 的免費開源替代方案，用於直接在 3D 模型上繪製。讓遊戲道具、角色與場景看起來真實，從拋光邊緣到磨損面板皆然。"
+    },
+    "app:texturecraft:features.0": {
+      "h": "0c17809225a1",
+      "t": "直接在 3D 模型的表面上繪製"
+    },
+    "app:texturecraft:features.1": {
+      "h": "b046a3c14938",
+      "t": "為遊戲道具、角色與數位場景製作紋理"
+    },
+    "app:texturecraft:features.2": {
+      "h": "5391bd89d38a",
+      "t": "呈現光線如何在拋光或磨損的表面上反射"
+    },
+    "app:texturecraft:features.3": {
+      "h": "99c0c20e6eb3",
+      "t": "從模型開始，逐步建立它的外觀"
+    },
+    "app:materialcraft:overview": {
+      "h": "4a250794d253",
+      "t": "MaterialCraft 是 Substance 3D Designer 的免費開源替代方案，用於製作木材、石材、布料與金屬等數位材質。變更配方即可得到新變化，無需重新繪製紋理。"
+    },
+    "app:materialcraft:features.0": {
+      "h": "db9450d3cd5f",
+      "t": "建立木材、石材、布料與金屬材質"
+    },
+    "app:materialcraft:features.1": {
+      "h": "934aafa9b05c",
+      "t": "將圖案與效果連接成一個表面"
+    },
+    "app:materialcraft:features.2": {
+      "h": "0b8fbf4f6da1",
+      "t": "變更配方以建立變化"
+    },
+    "app:materialcraft:features.3": {
+      "h": "8e601cab0b0d",
+      "t": "製作潔淨的地板磁磚或磨舊的路面"
+    },
+    "app:materialcraft:features.4": {
+      "h": "fc808cf12d37",
+      "t": "不必為每個變化重新繪製紋理"
+    },
+    "app:solidcraft:overview": {
+      "h": "671d44062930",
+      "t": "SolidCraft 是 SOLIDWORKS 的免費開源替代方案，用於設計你計畫建造的機械零件與物件。模型會記住它的設計步驟，因此變更尺寸時，所有相依的功能都會更新。"
+    },
+    "app:solidcraft:features.0": {
+      "h": "7c3d80a4631f",
+      "t": "從有尺寸的圖面開始，並將它做成實體"
+    },
+    "app:solidcraft:features.1": {
+      "h": "8594c7d6745d",
+      "t": "精修機械零件的形狀"
+    },
+    "app:solidcraft:features.2": {
+      "h": "f55c3d9fe74d",
+      "t": "變更尺寸並更新相依的功能"
+    },
+    "app:solidcraft:features.3": {
+      "h": "b0091db454b2",
+      "t": "設計你計畫建造的物件"
+    },
+    "app:solidcraft:features.4": {
+      "h": "993f062788fd",
+      "t": "將設計步驟存放在模型中"
+    },
+    "app:fontcraft:overview": {
+      "h": "9b8109f2a72f",
+      "t": "FontCraft 幫助你管理為品牌、出版品與數位產品所選的字體。將你的字體資料夾集中到一個視覺資料庫，並比較不同字體家族排版相同文字的樣貌。"
+    },
+    "app:fontcraft:features.0": {
+      "h": "a3f898f7c810",
+      "t": "將你的字體資料夾集中到一個視覺資料庫"
+    },
+    "app:fontcraft:features.1": {
+      "h": "a9fd70c96280",
+      "t": "比較不同字體家族排版相同文字的樣貌"
+    },
+    "app:fontcraft:features.2": {
+      "h": "bde516192f55",
+      "t": "為每個專案儲存一份字體短名單"
+    },
+    "app:fontcraft:features.3": {
+      "h": "2c9181e43bca",
+      "t": "瀏覽適用於品牌與出版品的字體"
+    },
+    "app:stencilcraft:overview": {
+      "h": "497e6c09b2e5",
+      "t": "StencilCraft 是 Cricut Design Space 的免費開源替代方案，用於將字體字、標誌與插圖轉換為切割時能保持完整的模板。為每項設計準備雷射、乙烯基或刀片切割機所需的格式。"
+    },
+    "app:stencilcraft:features.0": {
+      "h": "29cd5d7ff341",
+      "t": "將字體字、標誌與美術作品轉換為模板"
+    },
+    "app:stencilcraft:features.1": {
+      "h": "361e352b2623",
+      "t": "檢查模板切割時是否保持完整"
+    },
+    "app:stencilcraft:features.2": {
+      "h": "36699fcb21be",
+      "t": "為實體片材規劃設計"
+    },
+    "app:stencilcraft:features.3": {
+      "h": "c25fe1f05651",
+      "t": "為雷射、乙烯基或刀片切割機準備檔案"
+    },
+    "app:hyperframes:overview": {
+      "h": "51d1e3603965",
+      "t": "HyperFrames 是 Adobe After Effects 的免費開源替代方案，用於以網頁技術建立影片。將影像、聲音與字幕，與以 HTML、CSS 與 JavaScript 製作的圖形結合，適用於產品示範與動畫解說。"
+    },
+    "app:hyperframes:features.0": {
+      "h": "13373892065f",
+      "t": "在同一支影片中結合影像、聲音與字幕"
+    },
+    "app:hyperframes:features.1": {
+      "h": "eb192104edf8",
+      "t": "使用 HTML、CSS 與 JavaScript 製作圖形"
+    },
+    "app:hyperframes:features.2": {
+      "h": "b128fa97a6aa",
+      "t": "建立產品示範與動畫解說"
+    },
+    "app:hyperframes:features.3": {
+      "h": "c698e66d980f",
+      "t": "以隨資料變化的影片驅動內容"
+    },
+    "app:filmcraft:overview": {
+      "h": "2876592540f6",
+      "t": "FilmCraft 是 Final Cut Pro 的免費開源替代方案，用於將原始影像轉換為完成的作品。其多軌時間軸讓你能將訪談與輔助影像、音樂及字幕結合。"
+    },
+    "app:filmcraft:features.0": {
+      "h": "a43dfc53c27d",
+      "t": "在多軌時間軸上排列鏡頭"
+    },
+    "app:filmcraft:features.1": {
+      "h": "c66de3922523",
+      "t": "在同一個專案中於場景之間剪輯"
+    },
+    "app:filmcraft:features.2": {
+      "h": "f09e2adf23e9",
+      "t": "在影像旁混音"
+    },
+    "app:filmcraft:features.3": {
+      "h": "a44de4a87b29",
+      "t": "加入標題與字幕"
+    },
+    "app:filmcraft:features.4": {
+      "h": "82ebb4130d22",
+      "t": "將訪談與輔助影像及音樂結合"
+    },
+    "app:soundcraft:overview": {
+      "h": "9124f78e6981",
+      "t": "SoundCraft 是 Adobe Audition 的免費開源替代方案，用於混製多軌音訊。在其他應用程式中錄製你的聲音，再匯入這段錄音，並在分開的音軌上與音樂取得平衡。"
+    },
+    "app:soundcraft:features.0": {
+      "h": "8a49acef37da",
+      "t": "混音播放時自動調整音軌音量"
+    },
+    "app:soundcraft:features.1": {
+      "h": "2ad685b91570",
+      "t": "將錄音與軟體樂器並排排列"
+    },
+    "app:soundcraft:features.2": {
+      "h": "852d5126c853",
+      "t": "將一切混成完成的一首曲子"
+    },
+    "app:soundcraft:features.3": {
+      "h": "cce8b9fea0fd",
+      "t": "修正一部分而不需重新錄製其餘部分"
+    },
+    "app:soundcraft:features.4": {
+      "h": "fe21a81a8ec2",
+      "t": "讓每個聲音與樂器保持分開"
+    },
+    "app:opencut:overview": {
+      "h": "c2e153cb2f46",
+      "t": "OpenCut Classic 是 CapCut 的免費開源替代方案，用於在瀏覽器中將片段、圖片與音訊製成短影片。直接在時間軸上組裝粗剪，並讓畫面與配樂相符。"
+    },
+    "app:opencut:features.0": {
+      "h": "36547878b214",
+      "t": "將片段、圖片與音訊製成短影片"
+    },
+    "app:opencut:features.1": {
+      "h": "4da15350764a",
+      "t": "在時間軸上組裝粗剪"
+    },
+    "app:opencut:features.2": {
+      "h": "dc3509186ef9",
+      "t": "為你的影片加入標題"
+    },
+    "app:opencut:features.3": {
+      "h": "b2e3d67dfb07",
+      "t": "讓畫面與配樂相符"
+    },
+    "app:opencut:features.4": {
+      "h": "c91b408f7b52",
+      "t": "在瀏覽器中編輯，無需安裝任何東西"
+    },
+    "app:effectcraft:overview": {
+      "h": "dd159d2ec12f",
+      "t": "EffectCraft 是 Adobe After Effects 的免費開源替代方案，用於製作動畫標題、解說與由多張圖片組成的鏡頭。合成會將影片、美術作品與文字以圖層方式彙整，讓你隨時間控制它們。"
+    },
+    "app:effectcraft:features.0": {
+      "h": "df95e4d60055",
+      "t": "建立動畫標題與解說影片"
+    },
+    "app:effectcraft:features.1": {
+      "h": "a59f820083c9",
+      "t": "在圖層中結合影片、美術作品、文字與效果"
+    },
+    "app:effectcraft:features.2": {
+      "h": "b2e5c44ee7c5",
+      "t": "控制每個圖層隨時間的移動方式"
+    },
+    "app:effectcraft:features.3": {
+      "h": "8fc4a9ab9e44",
+      "t": "設定每個圖層與其他圖層的混合方式"
+    },
+    "app:effectcraft:features.4": {
+      "h": "1ea4b672b582",
+      "t": "由多張圖片合成鏡頭"
+    },
+    "app:loopcraft:overview": {
+      "h": "f75ccda0a5f2",
+      "t": "LoopCraft 是 Ableton Live 的免費開源替代方案，用於以節奏、旋律與循環片段建立歌曲。從短小的模式開始，在其上疊加樂器，並在其他部分持續播放時變更節奏或和聲。"
+    },
+    "app:loopcraft:features.0": {
+      "h": "fa997f58e9e6",
+      "t": "從短小的節奏或循環片段開始一首歌"
+    },
+    "app:loopcraft:features.1": {
+      "h": "ba2316309bfb",
+      "t": "在你的模式上疊加樂器"
+    },
+    "app:loopcraft:features.2": {
+      "h": "edbbac0e6dd2",
+      "t": "將各部分排列成完整的一首曲子"
+    },
+    "app:loopcraft:features.3": {
+      "h": "5762b5683cae",
+      "t": "聆聽時變更節奏或和聲"
+    },
+    "app:loopcraft:features.4": {
+      "h": "b8678b5c7efe",
+      "t": "以節奏與旋律建立歌曲"
+    },
+    "app:anicraft:overview": {
+      "h": "c5b5257adaa9",
+      "t": "AniCraft 是 Adobe Animate 的免費開源替代方案，用於製作 2D 卡通、角色與動態圖形。以向量工具繪圖，並在時間軸上逐影格或在關鍵姿勢之間讓作品活起來。"
+    },
+    "app:anicraft:features.0": {
+      "h": "d6374ef26bb4",
+      "t": "使用向量工具繪製角色與場景"
+    },
+    "app:anicraft:features.1": {
+      "h": "e259a3e834e3",
+      "t": "在舞台上排列美術作品"
+    },
+    "app:anicraft:features.2": {
+      "h": "c6f1a874029f",
+      "t": "在時間軸上逐影格製作動畫"
+    },
+    "app:anicraft:features.3": {
+      "h": "1e50a7ade8ae",
+      "t": "自動建立關鍵姿勢之間的動作"
+    }
+  }
+}

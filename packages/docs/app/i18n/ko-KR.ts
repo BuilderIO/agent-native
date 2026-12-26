@@ -190,9 +190,9 @@ const koKR = {
         alt: "Everyday Card에 영화관, 주유소, 식료품점에서 결제한 같은 거래가 세 쌍 표시되어 있습니다.",
       },
       "mailcraft-split-inbox": {
-        task: "개인 메일을 먼저 읽고 뉴스레터는 나중에 보기",
+        task: "MailCraft 샘플 받은편지함에서 분리된 탭 사용해 보기",
         workflow:
-          "메시지 목록 위의 By Date 메뉴를 열고 Split inbox를 선택하세요. 받은편지함 위쪽에서 Direct와 Lists를 오갈 수 있습니다. 개인 메시지를 먼저 읽고 뉴스레터와 자동 알림은 나중에 확인하세요. Esc를 누르면 다시 모두 함께 표시됩니다. 메시지는 원래 자리에 그대로 있습니다.",
+          "샘플 받은편지함에서 By Date 메뉴를 열고 Split inbox를 선택하세요. 메시지 위에서 Direct와 Lists 사이를 전환할 수 있습니다. Esc를 누르면 이동 없이 모든 샘플 메시지를 다시 함께 볼 수 있습니다.",
         alt: "MailCraft 예시 받은편지함의 Direct 탭. 동료가 보낸 메시지만 있고 뉴스레터는 없다.",
         detailAlt: "같은 받은편지함의 Lists 탭. 뉴스레터와 자동 알림이 있다.",
       },
@@ -887,7 +887,7 @@ const koKR = {
       "notecraft-find-broken-links":
         "노트북의 현재 검색 범위에서 존재하지 않는 페이지로 연결되는 링크를 찾으세요.",
       "mailcraft-split-inbox":
-        "받은편지함에서 메일링 리스트와 자동 알림을 직접 대화와 분리합니다.",
+        "MailCraft 샘플 받은편지함에서 Direct 및 Lists 탭을 사용해 보세요. 저장된 .eml 및 .mbox 파일을 가져올 수 있지만 여기서는 실시간 받은편지함을 연결할 수 없습니다.",
       "mailcraft-check-audience":
         "전체 회신 시 이전 답장 이후 추가된 수신자를 외부 및 유사 주소 검사와 함께 강조 표시합니다.",
       "figcraft-explode-layers":
