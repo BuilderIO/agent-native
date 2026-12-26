@@ -15,7 +15,6 @@ import { join } from "node:path";
 import test from "node:test";
 
 import { prepareLaunchWorktree, pruneUnusedLaunchCopies } from "../src/apps.ts";
-import { desktopApps } from "../src/desktop.ts";
 import { rootOf } from "../src/runtime.ts";
 
 const cli = join(import.meta.dirname, "..", "src", "cli.ts");
@@ -359,24 +358,45 @@ test("removing the last mod preserves launch copies pointed to by another worktr
     }),
   );
 
-  // Verify the Desktop fixture itself parses with zero warnings.
-  const prevT3Home = process.env.T3CODE_HOME;
-  process.env.T3CODE_HOME = join(home, ".agent-native-desktop");
-  t.after(() => {
-    if (prevT3Home === undefined) delete process.env.T3CODE_HOME;
-    else process.env.T3CODE_HOME = prevT3Home;
-  });
-  const desktopWarnings = [];
-  const foundDesktop = desktopApps(desktopWarnings);
-  assert.deepEqual(desktopWarnings, []);
-  assert.equal(foundDesktop.length, 1);
+  // Verify the Desktop fixture parses with zero warnings in an isolated child env (no process.env mutation).
+  const desktopProbe = spawnSync(
+    process.execPath,
+    [
+      "--input-type=module",
+      "-e",
+      `import { desktopApps } from ${JSON.stringify(new URL("../src/desktop.ts", import.meta.url).href)};
+       const warnings = [];
+       const apps = desktopApps(warnings);
+       console.log(JSON.stringify({ warnings, count: apps.length }));`,
+    ],
+    { env, encoding: "utf8" },
+  );
+  assert.equal(
+    desktopProbe.status,
+    0,
+    desktopProbe.stderr || desktopProbe.stdout,
+  );
+  assert.deepEqual(JSON.parse(desktopProbe.stdout), { warnings: [], count: 1 });
 
+  // Run prune inside an isolated child env pointing T3CODE_HOME at this Desktop home:
+  // the unrelated launch copy (two.commit) must be pruned while Desktop's commit (one.commit) stays.
   const launchControl = createLauncherCopy(two.commit);
-  const withDesktop = pruneUnusedLaunchCopies(repo, {
-    keepCommit: removed.commit,
-    runningProcesses: () => ({ commands: [], cwds: [] }),
-  });
-  assert.deepEqual(withDesktop.pruned, [two.commit]);
+  const pruneProbe = spawnSync(
+    process.execPath,
+    [
+      "--input-type=module",
+      "-e",
+      `import { pruneUnusedLaunchCopies } from ${JSON.stringify(new URL("../src/apps.ts", import.meta.url).href)};
+       const out = pruneUnusedLaunchCopies(${JSON.stringify(repo)}, {
+         keepCommit: ${JSON.stringify(removed.commit)},
+         runningProcesses: () => ({ commands: [], cwds: [] }),
+       });
+       console.log(JSON.stringify(out));`,
+    ],
+    { env, encoding: "utf8" },
+  );
+  assert.equal(pruneProbe.status, 0, pruneProbe.stderr || pruneProbe.stdout);
+  assert.deepEqual(JSON.parse(pruneProbe.stdout).pruned, [two.commit]);
   assert.equal(existsSync(launchControl), false);
   assert.equal(existsSync(launchOne), true);
 
