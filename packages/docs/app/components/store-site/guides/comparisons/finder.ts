@@ -84,7 +84,7 @@ export const finder: GuideData = {
         id: "color-tags",
         name: "Color tags",
         values: ["verified", "verified", "partial"],
-        note: "RustyFiles: It uses the same ones. muCommander: It keeps your color tags when it copies a file on this Mac, but you set tags in Finder.",
+        note: "RustyFiles: It uses the same ones. muCommander: Its code shows that it can copy existing Mac color tags. You set them in Finder.",
         sources: [
           "https://support.apple.com/guide/mac-help/tag-files-and-folders-mchlp15236/mac",
           "https://github.com/gelenmedya/rustyfiles#readme",
@@ -231,7 +231,7 @@ export const finder: GuideData = {
       love: "",
       miss: "",
       takeaway:
-        "**Choose RustyFiles if you often zip or unpack big folders.** Choose muCommander if you live between two folders or connect to servers. Stay with Finder if iCloud and the rest of macOS matter most.",
+        "**Choose RustyFiles if you often make ZIPs of large photo folders.** Choose muCommander if you work between two folders or connect to servers. Stay with Finder if iCloud and the rest of macOS matter most, if you mostly unpack ZIPs, or if your projects contain linked files or programs.",
       quotes: [
         {
           text: "I opened one of my photo folders, and the thumbnails appeared almost instantly as I scrolled through the large collection.",
@@ -268,7 +268,7 @@ export const finder: GuideData = {
     ],
     [
       "Will my tags and folders stay the same?",
-      "Yes. Finder and RustyFiles show the same files and the same tags. Nothing is imported or moved. muCommander keeps your color tags when it copies a file on this Mac, but you set tags in Finder.",
+      "Yes. Finder and RustyFiles show the same files and the same tags. Nothing is imported or moved. muCommander’s code shows that it can copy existing Mac color tags. You set them in Finder.",
       "RustyFiles’ documentation",
       "https://github.com/gelenmedya/rustyfiles#readme",
     ],
