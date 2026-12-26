@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
-  lead: "OneNote keeps typed notes and pen marks side by side. When you move a notebook to **NoteCraft** or **AFFiNE**, will the underlines still sit beneath the right words?",
+  lead: "**NoteCraft’s desktop app keeps OneNote’s familiar notebooks and sections, but pen marks shifted when we moved pages.** Keep OneNote if an underline needs to stay under the right words, or try AFFiNE for a new whiteboard.",
   overview:
     "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, so your pages stay readable without it. Pen marks can shift in the move, and we found no way back to an editable OneNote notebook. AFFiNE is a fresh start rather than a move: writing and whiteboard on one page, with no notebook structure to carry over. Either way, the originals stay in OneNote until a moved page checks out.",
   original: {

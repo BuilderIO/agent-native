@@ -37,7 +37,7 @@ export const appflowy: AppGuide = {
   originalLead: "/store-preview/guides/notion/official-notion.webp",
   verdict: {
     intro:
-      "**Choose AppFlowy for a personal project you can start offline.** Keep a copy in Notion if you might move back. Dates shifted in our local spreadsheet imports, and none of the 12 pages we sent back to Notion looked right there, even though every edit survived.",
+      "**AppFlowy gives you Notion-style pages and boards for a personal project you can start offline.** Keep your Notion originals because imported dates shifted on our Mac and none of the 12 pages we sent back looked right.",
     good: [
       "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline.",
       "**One list can be a table, a board and a calendar.** Add a board or a calendar to a table and it shows the same rows, so there’s only one list to keep up to date. AppFlowy’s guide says tables can also link to each other and use formulas. We haven’t tried either.",
@@ -59,7 +59,7 @@ export const appflowy: AppGuide = {
   snag: "If you need a timeline or forms, plan on signing in. We couldn’t use either without an account, and in AppFlowy’s cloud a timeline also requires Pro.",
   comparison: "Features",
   tradeoff:
-    "**Decide who needs access before you move.** Notion’s free plan lets you invite up to ten guests. AppFlowy’s free cloud plan is for one person. Its separate free server allows up to three guests, but it doesn’t work with the desktop or mobile apps.",
+    "**Decide who needs access before you move.** Notion’s free plan lets you invite up to ten guests.\n\nAppFlowy’s free cloud plan is for one person.\n\nIts separate free server allows up to three guests, but it doesn’t work with the desktop or mobile apps.",
   performance: notionPerformance.summary,
   compatibility: {
     heading: "Can you bring your Notion pages into AppFlowy?",
@@ -108,7 +108,7 @@ export const appflowy: AppGuide = {
     },
   },
   takeaway:
-    "**Choose AppFlowy if you mostly work alone and want to keep your pages, boards and calendars on your own computer.** Try one project first and check its dates and pictures. Stay with Notion if your team already shares databases and sets permissions page by page.",
+    "**Choose AppFlowy if you mostly work alone and want to keep your pages, boards and calendars on your own computer.** Try one project first and check its dates and pictures.\n\nStay with Notion if your team already shares databases and sets permissions page by page.",
   original: "notion",
   studies: {},
   stories: [
@@ -116,7 +116,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "moving-dates-and-pictures-to-appflowy",
       heading: "Will my dates and pictures survive the move to AppFlowy?",
-      body: "**Moving a project with deadlines or photos takes care.** Check dates against your original calendar. Every CSV date we imported on a Mac set to US Pacific time moved a day early. March 4 became March 3, and it was still wrong after we exported the table again. Pictures stored beside Markdown pages didn’t load until we gave the full path to each file. If you track due dates or keep notes full of pictures, try a few pages before you move the rest.",
+      body: "**Moving a project with deadlines or photos takes care.** Check dates against your original calendar.\n\nEvery CSV date we imported on a Mac set to US Pacific time moved a day early.\n\nMarch 4 became March 3, and it was still wrong after we exported the table again. Pictures stored beside Markdown pages didn’t load until we gave the full path to each file.\n\nIf you track due dates or keep notes full of pictures, try a few pages before you move the rest.",
       images: [
         {
           label: "AppFlowy, dates a day early",
@@ -134,7 +134,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "getting-work-out-of-appflowy",
       heading: "Can you get your work out of AppFlowy again?",
-      body: "**Yes, but expect to reformat pages in Notion.** All 12 pages kept our edits when we imported the Markdown ZIP files into Notion, but none looked right. Notion showed formatting marks such as ## where we expected a subheading. We didn’t try importing the unpacked files separately.\n\nFor a copy to read, save a page as a PDF or HTML. Markdown exports put pictures in a companion folder. Tables save as PDF or CSV. The Export Markdown mod saves a whole workspace as nested folders but skips attachments, chats and databases.",
+      body: "**Yes, but expect to reformat pages in Notion.** All 12 pages kept our edits when we imported the Markdown ZIP files into Notion, but none looked right.\n\nNotion showed formatting marks such as ## where we expected a subheading.\n\nWe didn’t try importing the unpacked files separately.\n\nFor a copy to read, save a page as a PDF or HTML. Markdown exports put pictures in a companion folder.\n\nTables save as PDF or CSV. The Export Markdown mod saves a whole workspace as nested folders but skips attachments, chats and databases.",
       images: [
         {
           label: "AppFlowy export menu",
@@ -153,7 +153,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "tables-boards-and-calendars-in-appflowy",
       heading: "Is AppFlowy good for planning a project?",
-      body: "**It works well for tracking progress and deadlines together.** The board groups tasks by status, while the calendar shows when they’re due. Both views use the same row, so you only have to update it once. We could use both without an account. A timeline is a separate view that requires Pro in AppFlowy’s cloud.",
+      body: "**It works well for tracking progress and deadlines together.** The board groups tasks by status, while the calendar shows when they’re due.\n\nBoth views use the same row, so you only have to update it once.\n\nWe could use both without an account. A timeline is a separate view that requires Pro in AppFlowy’s cloud.",
       images: [
         {
           label: "AppFlowy board",
