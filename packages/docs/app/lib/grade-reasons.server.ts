@@ -338,10 +338,6 @@ export const gradeReasons: Partial<
           "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
         status: "Not tested",
       },
-      Performance: {
-        sentence: "We didn’t time Kdenlive in the CapCut and Shotcut test.",
-        status: "Not tested",
-      },
     },
   },
   "alternatives/chatgpt": {
@@ -2959,8 +2955,9 @@ export const gradeReasons: Partial<
   "reviews/kdenlive": {
     Kdenlive: {
       Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not tested",
+        sentence:
+          "We graded Kdenlive’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
+        status: "Not graded",
       },
     },
     "Premiere Pro": {
@@ -3593,7 +3590,7 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "We haven’t finished a fair speed test of Shotcut for this comparison.",
+          "We graded Shotcut’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
         status: "Not graded",
       },
     },
