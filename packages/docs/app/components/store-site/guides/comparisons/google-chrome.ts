@@ -60,11 +60,11 @@ export const googleChrome: GuideData = {
       {
         id: "profiles",
         name: "Keep people or work apart",
-        values: ["verified", "unknown", "verified"],
-        note: "Chrome keeps bookmarks, history and sign-ins separate. In Zen, each profile had its own bookmarks and history, and a made-up sign-in on a local page stayed separate in each profile after a restart. We haven’t confirmed all three in Brave, tested Zen sign-ins on real sites, or switched Zen profiles from a menu.",
+        values: ["verified", "verified", "verified"],
+        note: "Chrome keeps bookmarks, history and sign-ins separate. Brave profiles each keep their own bookmarks, history and sign-ins too. In Zen, each profile had its own bookmarks and history, and a made-up sign-in on a local page stayed separate in each profile after a restart. We haven’t tested Zen sign-ins on real sites or switched Zen profiles from a menu.",
         sources: [
           "https://taboverview.com/blog/chrome-profiles",
-          "https://community.brave.com/t/move-brave-profiles-to-a-new-computer/110393",
+          "https://community.brave.app/t/can-we-use-two-instances-of-the-brave-browser-app-on-a-single-laptop-with-linux-mint-22-as-the-only-operating-system-for-work-purposes/592636",
           "",
         ],
         tested: [2],
@@ -83,8 +83,8 @@ export const googleChrome: GuideData = {
       {
         id: "reading-list",
         name: "Save a page to read later",
-        values: ["verified", "verified", "unknown"],
-        note: "Chrome and Brave have a separate reading list for pages saved to read later. Zen saves bookmarks. We haven’t confirmed a separate reading list.",
+        values: ["verified", "verified", "missing"],
+        note: "Chrome and Brave have a separate reading list for pages saved to read later. Zen’s manual covers bookmarks only, with no separate reading list.",
         sources: [
           "https://www.tabrecap.com/guides/save-tabs-in-chrome",
           "https://github.com/brave/brave-core/pull/13769",
