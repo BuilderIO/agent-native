@@ -199,7 +199,7 @@ export const gradeReasons: Partial<
     Arc: {
       Compatibility: {
         sentence:
-          "We haven’t tested moving bookmarks, passwords, extensions or settings from Arc. It stopped working on December 22, 2026, and we had no installed copy to try an import from.",
+          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
       },
       Development: {
@@ -226,14 +226,14 @@ export const gradeReasons: Partial<
     Brave: {
       Compatibility: {
         sentence:
-          "We haven’t tested moving bookmarks, passwords, extensions or settings from Arc. It stopped working on December 22, 2026, and we had no installed copy to try an import from.",
+          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
       },
     },
     Zen: {
       Compatibility: {
         sentence:
-          "We haven’t tested moving bookmarks, passwords, extensions or settings from Arc. It stopped working on December 22, 2026, and we had no installed copy to try an import from.",
+          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
       },
     },
@@ -376,36 +376,36 @@ export const gradeReasons: Partial<
     Conductor: {
       Compatibility: {
         sentence:
-          "All three work directly on your code. We didn’t use a Conductor account, so we haven’t tested whether its instructions, past sessions and settings come across.",
+          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have a copy of Conductor to test.",
+          "We couldn’t time Conductor because our test profile lacked the default keychain it needed to open its database.",
         status: "Not tested",
       },
     },
     "T3 Code": {
       Compatibility: {
         sentence:
-          "All three work directly on your code. We didn’t use a Conductor account, so we haven’t tested whether its instructions, past sessions and settings come across.",
+          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have a copy of Conductor to compare it with.",
+          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
         status: "Not tested",
       },
     },
     Emdash: {
       Compatibility: {
         sentence:
-          "All three work directly on your code. We didn’t use a Conductor account, so we haven’t tested whether its instructions, past sessions and settings come across.",
+          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have a copy of Conductor to compare it with.",
+          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3317,24 +3317,24 @@ export const gradeReasons: Partial<
     Conductor: {
       Compatibility: {
         sentence:
-          "Both work directly on your code. We didn’t use a Conductor account, so we haven’t tested whether its instructions, past sessions and settings come across.",
+          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have a copy of Conductor to test.",
+          "We couldn’t time Conductor because our test profile lacked the default keychain it needed to open its database.",
         status: "Not tested",
       },
     },
     "T3 Code": {
       Compatibility: {
         sentence:
-          "Both work directly on your code. We didn’t use a Conductor account, so we haven’t tested whether its instructions, past sessions and settings come across.",
+          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have a copy of Conductor to compare it with.",
+          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
         status: "Not tested",
       },
     },
@@ -3428,7 +3428,7 @@ export const gradeReasons: Partial<
     Arc: {
       Compatibility: {
         sentence:
-          "We haven’t tested moving bookmarks, passwords, extensions or settings from Arc. It stopped working on December 22, 2026, and we had no installed copy to try an import from.",
+          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
       },
       Development: {
@@ -3455,7 +3455,7 @@ export const gradeReasons: Partial<
     Zen: {
       Compatibility: {
         sentence:
-          "We haven’t tested moving bookmarks, passwords, extensions or settings from Arc. It stopped working on December 22, 2026, and we had no installed copy to try an import from.",
+          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
       },
     },
