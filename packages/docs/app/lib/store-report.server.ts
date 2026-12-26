@@ -337,16 +337,6 @@ function sharedSpeed(slug: string, name: string) {
       source: "pitch",
       note: "Open Slide got its speed letter in our test with Pitch and DeckCraft. PowerPoint wasn’t in that test.",
     };
-  if (slug === "photoshop" && name === "Compositor") {
-    const timed = storeFieldwork(
-      "en-US",
-      "pixelmator",
-    )?.trial?.timedVersions?.find(({ app }) => app === name)?.timed;
-    return {
-      source: "pixelmator",
-      note: `${timed ? `${name} ${timed}` : name} got its speed letter in our test with Pixelmator Pro. Photoshop wasn’t in that test.`,
-    };
-  }
   if (
     slug === "google-sheets" &&
     (name === "GridCraft" || name === "LibreOffice Calc")

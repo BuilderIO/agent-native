@@ -985,16 +985,14 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
     [2728.1, 1635.7],
     [1191.1, 1501.9],
   ]);
-  // oracle-change: The Photoshop review links to the measured Pixelmator version.
+  // oracle-change: The Compositor review now uses the Photoshop Mac test rather than Pixelmator’s.
   const review = reviews.find(({ id }) => id === "compositor");
   assert(review);
   const { score } = reviewReport(review);
-  expect(score.performance).toBe(speed("Compositor"));
-  expect(score.performanceHref).toBe(
-    "/apps/alternatives/pixelmator/#performance",
-  );
+  expect(score.performance).toBeCloseTo(100, 2);
+  expect(score.performanceHref).toBeUndefined();
   expect(score.performanceNote).toContain(
-    "Compositor 1.9.5 got its speed letter in our test with Pixelmator Pro.",
+    "We timed Compositor 1.9.5 against the web version of PhotoCraft on a Mac.",
   );
 });
 
@@ -1267,6 +1265,37 @@ it("grades GIMP on the Photoshop page using three Linux jobs", () => {
     3,
   );
   expect(fieldwork?.trial?.unranked).not.toBe(true);
+});
+
+// oracle-change: Mac runs grade Compositor (A, 100) and PhotoCraft (C, 74.66) on the Photoshop page.
+it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs", () => {
+  const guide = alternatives.find((page) => page.slug === "photoshop");
+  assert(guide);
+  const { rows, fieldwork } = guideScores(guide);
+  const trial = fieldwork?.trial;
+  assert(trial);
+  expect(trial.platform).toBe("mac");
+  expect(trial.runs.map(({ app }) => app)).toEqual([
+    "Compositor",
+    "PhotoCraft",
+  ]);
+  expect(
+    matchedTasks(["Compositor", "PhotoCraft"], trial).map(
+      ({ values }) => values,
+    ),
+  ).toEqual([
+    [2580.0, 3065.2],
+    [1565.2, 3331.6],
+    [3872.0, 4171.7],
+  ]);
+  expect(rows.find((row) => row.app === "Compositor")?.performance).toBeCloseTo(
+    100.0,
+    2,
+  );
+  expect(rows.find((row) => row.app === "PhotoCraft")?.performance).toBeCloseTo(
+    74.66,
+    2,
+  );
 });
 
 it("keeps launch and the excluded saves separate from the three-editor study", () => {

@@ -1180,7 +1180,8 @@ export const gradeReasons: Partial<
   "alternatives/photoshop": {
     "Adobe Photoshop": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence:
+          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
         status: "Not tested",
       },
     },
@@ -1188,12 +1189,6 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence: enUS.feedback.threeRecent,
         status: "Too few reports",
-      },
-    },
-    PhotoCraft: {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -1844,7 +1839,8 @@ export const gradeReasons: Partial<
   "reviews/compositor": {
     "Adobe Photoshop": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence:
+          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
         status: "Not tested",
       },
     },
@@ -2600,13 +2596,8 @@ export const gradeReasons: Partial<
   "reviews/photocraft": {
     "Adobe Photoshop": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
-    },
-    PhotoCraft: {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence:
+          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
         status: "Not tested",
       },
     },
