@@ -367,13 +367,21 @@ const sourceRows: Record<string, string> = {
 };
 export const countsTowardFeatures = ({ id = "" }: { id?: string }) =>
   !(id in sourceRows);
-const evidenceNote =
-  "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
-export function featuresNote(rows: FeatureGrid["rows"]) {
+// Only the page has rows to expand; Markdown labels each tested result inline.
+const evidenceNotes = {
+  page: "A check marked “Hands-on” is one we tested ourselves. The other checks come from documentation or source code. Expand a row for evidence and limitations.",
+  markdown:
+    "A result marked “(hands-on)” is one we tested ourselves. Other supported results come from documentation or source code.",
+};
+export function featuresNote(
+  rows: FeatureGrid["rows"],
+  format: keyof typeof evidenceNotes = "page",
+) {
+  const note = evidenceNotes[format];
   const row = rows.find((item) => !countsTowardFeatures(item));
   return row
-    ? `${evidenceNote} The ${sourceRows[row.id]} row isn’t counted here, because source access is part of Customization.`
-    : evidenceNote;
+    ? `${note} The ${sourceRows[row.id]} row isn’t counted here, because source access is part of Customization.`
+    : note;
 }
 export function featureReportMarkdown(
   slug: string,
@@ -386,7 +394,7 @@ export function featureReportMarkdown(
     "## " + reportCopy.heading,
     "",
     ...(introduction ? [introduction, ""] : []),
-    ...(localizedNames ? [] : [featuresNote(report.rows), ""]),
+    ...(localizedNames ? [] : [featuresNote(report.rows, "markdown"), ""]),
     "[How we check feature support](" + evidenceUrl + "#feature-checks)",
     "",
     ...report.rows.flatMap(
