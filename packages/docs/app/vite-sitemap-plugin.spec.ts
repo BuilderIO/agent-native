@@ -739,7 +739,7 @@ describe("docs agent web generation", () => {
   it("prints each template's own phrase once, without a second label", () => {
     const byPath = new Map(pages.map((page) => [page.path, page]));
     for (const [slug, copy] of Object.entries(enUS.templates))
-      expect(byPath.get(`/apps/${slug}/`)?.markdown, slug).toContain(
+      expect(byPath.get(`/apps/${slug}/`)?.markdown).toContain(
         `\n- ${copy.replaces}\n- CLI: `,
       );
     expect(byPath.get("/apps/mail/")?.markdown).toContain(
