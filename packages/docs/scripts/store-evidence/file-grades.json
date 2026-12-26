@@ -387,5 +387,53 @@
       "Codex CLI": "10 of 10 files in Codex CLI 0.180.0 on Ubuntu 24.04 on Linux, run offline with scripted replies from a local stand-in model. Every package.json kept exactly the added blank line, and the rest of each project stayed unchanged.",
       "OpenCode": "9 of 10 files in OpenCode 1.19.6 on Ubuntu 24.04 on Linux, run offline with scripted replies from a local stand-in model. agent-base 7.1.4 was the miss: its package.json has no trailing newline, and the added blank line landed before its last line instead of at the end. The other 9 kept exactly the added blank line, and the rest of each project stayed unchanged."
     }
+  },
+  "gmail": {
+    "label": "Mail files opened",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "Agent-Native Mail": 0
+    },
+    "instead": {
+      "Agent-Native Mail": "Agent-Native Mail has no way to open mail files (.eml or .mbox)"
+    },
+    "note": "Graded on 10 mail files from Thunderbird's own test samples: plain text and HTML messages, some with attachments and embedded pictures. We opened them on Linux without signing in anywhere. Opening only, because no copy had to go back into Gmail. Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message."
+  },
+  "superhuman": {
+    "label": "Mail files opened",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "Agent-Native Mail": 0
+    },
+    "instead": {
+      "Agent-Native Mail": "Agent-Native Mail has no way to open mail files (.eml or .mbox)"
+    },
+    "note": "Graded on 10 mail files from Thunderbird's own test samples: plain text and HTML messages, some with attachments and embedded pictures. We opened them on Linux without signing in anywhere. Opening only, because no copy had to go back into Superhuman. Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message."
+  },
+  "outlook": {
+    "label": "Mail files opened",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "MailCraft": 10
+    },
+    "note": "Graded on 10 mail files from Thunderbird's own test samples: plain text and HTML messages, some with attachments and embedded pictures. Opening only, because no copy had to go back into Outlook.",
+    "notes": {
+      "MailCraft": "MailCraft 0.17.1 on Linux opened all 10 files with the right subject, sender and body, through the same reader its Import command uses. The same 10 messages in one mbox file opened as 10 messages too. We signed in nowhere and sent nothing; each file was opened in a fresh local test only."
+    }
+  },
+  "google-calendar": {
+    "label": "Calendar files opened",
+    "total": 15,
+    "openingOnly": true,
+    "passed": {
+      "Agent-Native Calendar": 15
+    },
+    "note": "Graded on 15 published calendar files: 5 files holding 17 events from Thunderbird's own test samples, and 10 event files from an open-source calendar library's test samples. Opening only, because no copy had to go back into Google Calendar.",
+    "notes": {
+      "Agent-Native Calendar": "We ran the files through the same calendar reader its Import command uses, on Linux, without signing in. All 15 files opened and every event kept its title and times: 17 of 17 events in the Thunderbird files and the single event in each of the other 10. Nothing was sent or shared."
+    }
   }
 }
