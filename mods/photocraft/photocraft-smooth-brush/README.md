@@ -6,7 +6,7 @@ Draw quick curves with a small brush with fewer visible corners in the line.
 
 Pick a small hard brush with smoothing at 10%. Draw quick loops with the mouse. Check that the curves come out rounder and the line keeps up with the pointer. Then draw a sharp corner, a Shift-click line and a Pencil line. Straight segments should stay straight; a sharp corner may be slightly rounder.
 
-PhotoCraft joins mouse positions with straight lines, so a fast stroke shows corners. This patch curves the line between smoothed samples while keeping PhotoCraft's own smoothing timing, catch-up, and stroke endpoints intact. The curve applies even when Smoothing is at 0%. Pencil lines are not curved, and straight segments of sharp turns stay straight (the corner itself may be slightly rounder).
+PhotoCraft joins mouse positions with straight lines, so a fast stroke shows corners. This patch curves the line between smoothed samples while keeping PhotoCraft's own smoothing timing, catch-up, and stroke endpoints intact. Quick movements can curve even at 0% smoothing. Pausing or holding the pointer still ends the current curve, so very slow strokes can look like the regular brush. Pencil lines are not curved, and straight segments of sharp turns stay straight (the corner itself may be slightly rounder).
 
 With Spacing off or Build-up on, PhotoCraft uses its usual brush strokes. Try both settings with a short pause in the middle of a stroke and compare the result with the mod off.
 

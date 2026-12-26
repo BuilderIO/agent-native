@@ -48,16 +48,21 @@ await test("Desktop finds Smooth brush by the patch it ships", () => {
     "photocraft-smooth-brush",
   );
   assert.equal(packageForPatch("figcraft", digest), undefined);
-  const previousDigest = createHash("sha256")
-    .update(
-      readFileSync(
-        join(
-          root,
-          "photocraft/photocraft-smooth-brush/previous/93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb.patch",
-        ),
-      ),
-    )
-    .digest("hex");
+  const folder = join(root, "photocraft/photocraft-smooth-brush");
+  const previous = readFileSync(
+    join(
+      folder,
+      "previous/93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb.patch",
+    ),
+    "utf8",
+  );
+  const previousDigest = createHash("sha256").update(previous).digest("hex");
+  // Desktop refuses an in-place update that deletes a file added by v1.
+  const patch = readFileSync(join(folder, "changes.patch"), "utf8");
+  const touchedFiles = (diff) =>
+    diff.split("\n").filter((line) => line.startsWith("+++ b/"));
+  const current = new Set(touchedFiles(patch));
+  for (const file of touchedFiles(previous)) assert.ok(current.has(file), file);
   assert.equal(
     previousDigest,
     "93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb",
