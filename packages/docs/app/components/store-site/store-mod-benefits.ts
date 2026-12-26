@@ -33,6 +33,113 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "In the History panel, choose a step, click Pin Wipe and drag the divider. Press Escape to close the comparison.",
   },
+  "excalidraw-code-window": {
+    intro:
+      "Put a readable code sample next to the part of a diagram it explains.",
+    points: [
+      "Choose a language to color the syntax.",
+      "Change the window’s title or switch between light and dark code themes.",
+    ],
+    howTo:
+      "Choose Code window and paste your code. Double-click the window to edit it again.",
+  },
+  "excalidraw-slides": {
+    intro:
+      "Present a whiteboard one frame at a time, with the drawing tools out of sight.",
+    points: [
+      "Start with a selected frame to skip straight to the section you need.",
+      "Sort the slides from left to right without moving anything on the board.",
+    ],
+    howTo:
+      "Choose Present frames from the main menu. Use the arrow keys to move between slides and Escape to finish.",
+  },
+  "excalidraw-dark": {
+    intro: "Give your board a black canvas when Desktop switches to dark mode.",
+    points: [
+      "Photos keep their original colors.",
+      "The color picker shows the hex value you see on the dark canvas, so you can match a color on screen.",
+    ],
+    howTo:
+      "Switch Desktop to dark mode. Open Canvas background to check the displayed color.",
+  },
+  "excalidraw-export-grid": {
+    intro:
+      "Keep the scale visible when you share a floor plan drawn on graph paper.",
+    points: [
+      "A desk four squares wide measures 120 cm if your key says each square stands for 30 cm.",
+      "Check the grid in the preview before saving a PNG or SVG or copying the PNG.",
+    ],
+    howTo: "Open Export image and turn on Include grid.",
+  },
+  "excalidraw-highlight-words": {
+    intro:
+      "Mark a deadline in yellow without splitting the sentence into separate text boxes.",
+    points: [
+      "The mark follows the words as you edit the sentence.",
+      "Resizing the box keeps the highlight on the same words even when the line breaks move.",
+    ],
+    howTo:
+      "Double-click a text box, select the words and pick a color under Highlight.",
+  },
+  "excalidraw-insert-equation": {
+    intro:
+      "Put a typeset equation on the board and keep the LaTeX you need to change it later.",
+    points: [
+      "A fraction stays sharp as you zoom in.",
+      "Reopen a formula to change a single term without typing the whole expression again.",
+    ],
+    howTo:
+      "Choose More tools → Equation, enter LaTeX and press Enter. Right-click the result and choose Edit equation to revise it.",
+  },
+  "excalidraw-paste-table": {
+    intro: "Bring a spreadsheet range onto the board as a table you can edit.",
+    points: [
+      "Rows and columns stay together when you move the table.",
+      "Correct a figure in one cell without pasting the range again.",
+    ],
+    howTo:
+      "Copy the cells, paste on the canvas and choose Table. Double-click a cell and press Enter to edit it.",
+  },
+  "excalidraw-run-diagram": {
+    intro:
+      "Follow a pulse through a flowchart to see where each decision leads.",
+    points: [
+      "At a fork, the pulse follows both paths.",
+      "Each shape passes the pulse on only once, so a loop won’t keep the animation running.",
+    ],
+    howTo:
+      "Select a shape with an outgoing arrow and choose Run diagram from its context menu. Press Escape to stop.",
+  },
+  "excalidraw-select-branch": {
+    intro:
+      "Move one branch of a flowchart without pulling the rest of the diagram along.",
+    points: [
+      "Attached arrows lead the selection from one box to the next.",
+      "The selection stops before a box shared with another branch.",
+    ],
+    howTo:
+      "Right-click a single rectangle, diamond or ellipse with an outgoing arrow and choose Select branch. Drag the selection into place.",
+  },
+  "excalidraw-tidy-diagram": {
+    intro:
+      "Straighten a tangled flowchart into rows without reconnecting its arrows by hand.",
+    points: [
+      "Arrow direction tells the layout which shapes come first.",
+      "If a box stays behind, undo the change and snap the arrow end to the box before trying again.",
+    ],
+    howTo:
+      "Select the connected rectangles, diamonds or ellipses, then right-click and choose Tidy diagram.",
+  },
+  "excalidraw-agent-mentions": {
+    intro:
+      "Pin a request to the exact part of a diagram you want an agent to change.",
+    points: [
+      "Ask the agent to add a missing step beside the shape it belongs to. Posting the mention sends your request to that assistant.",
+      "Comments stay on this device and don’t appear in shared sessions or exported drawings.",
+    ],
+    howTo:
+      "Right-click a shape or blank area, choose Add comment and mention the agent with @.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
