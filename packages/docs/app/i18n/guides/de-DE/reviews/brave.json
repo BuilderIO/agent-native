@@ -193,10 +193,14 @@
       "t": "Kann ich alles aus Chrome übernehmen?"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "f62a7c101105",
-      "t": "Nicht alles. Die Dokumentation von Brave beschreibt, wie Sie Lesezeichen importieren und Erweiterungen aus dem Chrome Web Store installieren. \n\n**Ihr Google-Konto synchronisiert die beiden Browser jedoch nicht.** Um Tabs und Passwörter mit Ihrem Smartphone zu teilen, installieren Sie Brave dort und verknüpfen Sie Ihre Geräte mit einem privaten Sync-Code."
+      "h": "704f0429bf6a",
+      "t": "Nicht alles. Die Dokumentation von Brave beschreibt, wie Sie Lesezeichen importieren und Erweiterungen aus dem Chrome Web Store installieren."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
+      "h": "fc07e3b73c56",
+      "t": "**Ihr Google-Konto synchronisiert die beiden Browser jedoch nicht.** Um Tabs und Passwörter mit Ihrem Smartphone zu teilen, installieren Sie Brave dort und verknüpfen Sie Ihre Geräte mit einem privaten Sync-Code."
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
       "t": "Sie können Chrome behalten, während Sie Brave ausprobieren. Beginnen Sie mit einigen Websites, die Sie täglich nutzen, und prüfen Sie, ob Sie sich anmelden können und Ihr Passwortmanager funktioniert."
     },
@@ -205,34 +209,42 @@
       "t": "Kann der Browser ohne Einrichtung Werbung blockieren?"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "24ab24cb1846",
-      "t": "**Sie müssen nichts zusätzlich installieren.** Shields blockiert Werbung und Tracker von Drittanbietern standardmäßig. Klicken Sie auf den Löwen in der Adressleiste, um zu sehen, was auf der gerade geöffneten Seite blockiert wurde. \n\nAuf der eigenen Startseite von Brave kann weiterhin Werbung erscheinen."
+      "h": "40fbd7dfebe8",
+      "t": "**Sie müssen nichts zusätzlich installieren.** Laut Brave blockiert Shields Werbung und Tracker von Drittanbietern standardmäßig. Klicken Sie auf den Löwen in der Adressleiste, um zu sehen, was auf der gerade geöffneten Seite blockiert wurde."
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
+      "h": "18a990319449",
+      "t": "Auf der eigenen Startseite von Brave kann weiterhin Werbung erscheinen."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
       "h": "24924880501c",
       "t": "Brave mit geöffnetem Shields-Bereich über der lokalen Seite Larkhollow Journal. Angezeigt werden aktivierte Shields und 0 blockierte Tracker, Werbeanzeigen und mehr"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
       "t": "Shields aktiviert"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].alt": {
       "h": "46833aaba8a3",
       "t": "Brave mit geöffneten erweiterten Optionen von Shields über der lokalen Seite Larkhollow Journal. Angezeigt werden Einstellungen für Tracker und Werbung, HTTPS-Upgrades, Skripte, Fingerprinting und Cookies von Drittanbietern"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].detail": {
       "h": "9443ff69463e",
       "t": "Erweiterte Optionen"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].t[0]": {
-      "h": "88d8b3b41d9a",
-      "t": "Wenn eine Seite nicht mehr funktioniert, deaktivieren Sie Shields für diese Website und versuchen Sie es erneut. In den erweiterten Optionen können Sie einzelne Einstellungen ändern, zum Beispiel Skripte oder Drittanbieter-Cookies. \n\nWenn Sie mehr Kontrolle möchten, bietet Brave auch eine eigene Version von uBlock Origin an, dem Blocker, den Chrome nicht mehr ausführt."
-    },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
+      "h": "b6b01201d22c",
+      "t": "Wenn eine Seite nicht mehr funktioniert, deaktivieren Sie Shields für diese Website und versuchen Sie es erneut. In den erweiterten Optionen können Sie einzelne Einstellungen ändern, zum Beispiel Skripte oder Drittanbieter-Cookies."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[4].t[0]": {
+      "h": "05049a416874",
+      "t": "Wenn Sie mehr Kontrolle möchten, bietet Brave auch eine eigene Version von uBlock Origin an, dem Blocker, den Chrome nicht mehr ausführt."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[0]": {
       "h": "4fd522c2f398",
       "t": "Ein Brave-Nutzer bemerkte beim Surfen mehr Unterbrechungen. Er schrieb: "
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[1]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[1]": {
       "h": "7e6d88d73c57",
       "t": "„Viele Websites, auf denen mir diese Captchas und Cloudflare-Schutzseiten früher nicht angezeigt wurden, zeigen sie jetzt regelmäßig an.“"
     },
