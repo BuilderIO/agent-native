@@ -4391,9 +4391,9 @@ const koKR = {
     referenceNote:
       "기준 앱(—): 이 앱이 파일 형식을 정합니다. 호환성 점수 100점은 종합에 반영되지만, 테스트 결과가 아니므로 테스트한 비율에는 포함되지 않습니다.",
     recheckLightroom:
-      "해당 테스트를 다시 확인하고 있어 현재 Lightroom Classic, RawTherapee 및 darktable에서는 성능이 종합에 반영되지 않습니다. Lightroom의 등급이 올라가고 darktable의 등급이 내려간 이유는 그것뿐입니다.",
+      "해당 테스트를 다시 확인하고 있어 현재 Lightroom Classic, RawTherapee 및 darktable에서는 성능이 종합에 반영되지 않습니다. Lightroom의 점수가 올라가고 darktable의 점수가 내려간 이유는 그것뿐입니다.",
     recheckLightroomOnly:
-      "해당 테스트를 다시 확인하고 있어 현재 Lightroom Classic, RawTherapee 및 darktable에서는 성능이 종합에 반영되지 않습니다. Lightroom의 등급이 올라간 이유는 그것뿐입니다.",
+      "해당 테스트를 다시 확인하고 있어 현재 Lightroom Classic, RawTherapee 및 darktable에서는 성능이 종합에 반영되지 않습니다. Lightroom의 점수가 올라간 이유는 그것뿐입니다.",
     recheckAutoCAD:
       "해당 테스트를 다시 확인하고 있어 현재 AutoCAD 및 CADCraft에서는 성능이 종합에 반영되지 않습니다. AutoCAD의 등급이 올라가고 CADCraft의 등급이 내려간 이유는 그것뿐입니다.",
     recheckDatabases:

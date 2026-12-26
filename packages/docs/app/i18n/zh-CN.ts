@@ -4204,9 +4204,9 @@ const zhCN = {
     referenceNote:
       "基准应用（—）：文件格式由这款应用定义。它在“兼容性”一项的 100 分会计入“总体”，但这不是测试结果，也不计入已测试的百分比。",
     recheckLightroom:
-      "目前，“性能”不计入 Lightroom Classic、RawTherapee 和 darktable 的“总体”评分，因为我们正在重新核对这项测试。这就是 Lightroom 的等级上升、而 darktable 的等级下降的唯一原因。",
+      "目前，“性能”不计入 Lightroom Classic、RawTherapee 和 darktable 的“总体”评分，因为我们正在重新核对这项测试。这就是 Lightroom 的分数上升、而 darktable 的分数下降的唯一原因。",
     recheckLightroomOnly:
-      "目前，“性能”不计入 Lightroom Classic、RawTherapee 和 darktable 的“总体”评分，因为我们正在重新核对这项测试。这就是 Lightroom 的等级上升的唯一原因。",
+      "目前，“性能”不计入 Lightroom Classic、RawTherapee 和 darktable 的“总体”评分，因为我们正在重新核对这项测试。这就是 Lightroom 的分数上升的唯一原因。",
     recheckAutoCAD:
       "目前，“性能”不计入 AutoCAD和CADCraft 的“总体”评分，因为我们正在重新核对这项测试。这就是 AutoCAD 的等级上升、而 CADCraft 的等级下降的唯一原因。",
     recheckDatabases:
