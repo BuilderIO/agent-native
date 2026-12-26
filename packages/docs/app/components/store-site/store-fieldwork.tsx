@@ -16,10 +16,6 @@ export type Trial = {
   unranked?: boolean;
   /** On an additional trial: its tasks count, and an app that skipped them isn’t graded. */
   graded?: boolean;
-  /**
-   * A second test of some of the page’s apps on another machine. It shows its own
-   * grades, and an app in the main test keeps it off its review.
-   */
   apart?: boolean;
   scope?: string;
   metric?: string;
@@ -449,7 +445,6 @@ function sampleCount({ ms, attempts }: Measurement) {
 
 export function separateTests(trial: Trial, extras: Trial[]) {
   const names = trial.runs.map((r) => r.app);
-  // The sentence names one added app. A test on another machine explains itself.
   const graded = extras.filter((t) => t.graded && !t.apart);
   const shared = names.find((name) =>
     graded.some((t) => t.runs.some((r) => r.app === name)),

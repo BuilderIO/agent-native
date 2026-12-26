@@ -1024,6 +1024,23 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
+    "draw.io": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked whether shapes and connectors stay editable when you copy a Lucidchart diagram into draw.io.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We haven’t timed draw.io on the same diagrams as Lucidchart.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified enough firsthand reports to grade draw.io.",
+        status: "Too few reports",
+      },
+    },
     drawDB: {
       "User feedback": {
         sentence:
