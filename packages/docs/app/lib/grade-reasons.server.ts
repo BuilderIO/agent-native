@@ -492,7 +492,7 @@ export const gradeReasons: Partial<
     "dbdiagram.io": {
       Performance: {
         sentence:
-          "dbdiagram.io is a web editor, while we timed drawDB and ChartDB on our own computer, so a time for dbdiagram.io would measure its servers and the connection, not the app.",
+          "dbdiagram.io runs on its maker’s website, while we timed drawDB and ChartDB from copies on one Mac without an internet connection. A time for dbdiagram.io would include its servers and the connection.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2497,7 +2497,7 @@ export const gradeReasons: Partial<
     "dbdiagram.io": {
       Performance: {
         sentence:
-          "dbdiagram.io is a web editor, while we timed drawDB and ChartDB on our own computer, so a time for dbdiagram.io would measure its servers and the connection, not the app.",
+          "dbdiagram.io runs on its maker’s website, while we timed drawDB and ChartDB from copies on one Mac without an internet connection. A time for dbdiagram.io would include its servers and the connection.",
         status: "Not tested",
       },
       "User feedback": {
