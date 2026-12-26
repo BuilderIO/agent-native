@@ -854,10 +854,18 @@ drawdb-copy-join-result.webp
 drawdb-copy-join-result-800.webp
   Recorded in drawDB (AGPL-3.0) with the Copy join mod, using a made-up ferry bookings database with five tables. The Find unindexed keys mod’s button is also visible. We added the pointer.
 
+pdfcraft-agent-mentions.mp4
+pdfcraft-agent-mentions-result.webp
+  Recorded in PdfCraft (open source web build) with the Agent mentions mod, using a made-up contract clause on a blank page. We added the pointer.
+
 pdfcraft-compare-ocr.mp4
 pdfcraft-compare-ocr-result.webp
 pdfcraft-compare-ocr-result-800.webp
   Recorded in PdfCraft (open source web build) with the Compare scanned text mod, using a made-up two-page scan and text recognition that runs on the computer. We trimmed static pauses, sped it up and added the pointer.
+
+figcraft-classic-tools.mp4
+figcraft-classic-tools-result.webp
+  Recorded in FigCraft (open source web build) with the Classic UI mod, using a made-up rectangle and text. We added the pointer.
 
 figcraft-compare-gaps.mp4
 figcraft-compare-gaps-result.webp

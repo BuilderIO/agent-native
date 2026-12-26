@@ -316,6 +316,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "LightCraft showing the Matterhorn side by side in black and white and in color. Blink Compare alternates the two at full size in the same spot, then returns to side by side.",
     },
   },
+  "pdfcraft-agent-mentions": {
+    src: "/store-preview/mods/pdfcraft-agent-mentions.mp4?v=c4495995ad",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pdfcraft-agent-mentions-result.webp?v=4da606b8a9",
+      alt: "A contract clause in PdfCraft. In the Comments panel, a comment tags @Claude asking what would trigger a renewal, and the comment posts to the thread.",
+    },
+  },
   "pdfcraft-find-blanks": {
     src: "/store-preview/mods/pdfcraft-find-blanks.mp4?v=5dc700228f",
     width: 1280,
@@ -1028,6 +1038,16 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/figcraft-compare-gaps-result.webp?v=e57f1b5c16",
       alt: "Four squares in a row on a FigCraft canvas. Selecting them and opening Compare gaps labels the two 24 pixel gaps and highlights the wider 40 pixel gap in red, then clears the selection.",
+    },
+  },
+  "figcraft-classic-tools": {
+    src: "/store-preview/mods/figcraft-classic-tools.mp4?v=c78afc9089",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-classic-tools-result.webp?v=70703d5ec6",
+      alt: "A rectangle and text on a FigCraft canvas in the floating layout. Opening View, then Panels and Classic UI brings back the classic top bar.",
     },
   },
   "figcraft-export-presets": {
