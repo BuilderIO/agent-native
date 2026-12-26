@@ -263,8 +263,8 @@ export function buildReviewPages(
     const samples = [review.name, original.name].flatMap((name) => {
       const item = feedbackFor({ feedback }, name);
       if (!item) return [];
-      if (!quotes.length) return [item];
-      return [{ ...item, quotes: name === review.name ? quotes : [] }];
+      if (name !== review.name || !quotes.length) return [item];
+      return [{ ...item, quotes }];
     });
     const { verdict } = review;
     const switching = switchingFor(
