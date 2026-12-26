@@ -825,19 +825,21 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
   );
   const en = await renderGuide("en-US");
   expect(en.headers).toContain("Performance");
-  expect(en.markdown).toContain("Performance · A");
+  expect(en.markdown).toContain("Performance · C");
   expect(en.markdown).toContain("Performance · D");
-  // oracle-change: The summary explains the message now, not the name of the step.
-  expect(en.markdown).toContain(
-    "Shotcut’s opening time includes that message.",
-  );
   // oracle-change: The explanation is in “About these grades”, right under the table.
   const introduction = en.html.slice(
     en.html.indexOf("</table>"),
     en.html.indexOf('id="interface"'),
   );
-  for (const text of [introduction, en.markdown])
-    expect(text).toContain("B for CapCut and C for Shotcut");
+  // oracle-change: FilmCraft joined, so the notes say why CapCut has a C and what the message costs Shotcut.
+  for (const text of [introduction, en.markdown]) {
+    expect(text).toContain("Without the opening job, CapCut would get a B.");
+    expect(text).toContain("Shotcut would get a C (52.9) instead of a D.");
+    expect(text).toContain(
+      "We timed FilmCraft’s Mac app, not the web edition that Get installs.",
+    );
+  }
   for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {
     const { html, markdown, headers, performance } = await renderGuide(locale);
     expect(headers).not.toContain(performance);
@@ -1311,5 +1313,68 @@ it.each([
       ),
     );
     expect(html).toContain(note);
+  },
+);
+
+it.each([
+  ["photoshop", ["photocraft", "compositor"]],
+  ["capcut", ["filmcraft", "shotcut", "kdenlive"]],
+  ["premiere-pro", ["filmcraft"]],
+  ["final-cut-pro", ["filmcraft"]],
+] as const)(
+  "keeps %s speed grades with their translated limits",
+  async (slug, ids) => {
+    for (const locale of ["de-DE", "hi-IN"] as const) {
+      const path = sitePathForLocale(
+        "/apps/alternatives/" + slug + "/",
+        locale,
+      );
+      const page = await loader({
+        params: { slug, locale },
+        request: new Request(siteUrl + path),
+      });
+      if (!("title" in page)) throw new Error(path);
+      const messages = await loadDocsMessages(locale);
+      assert(messages);
+      const html = renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale={locale}
+          initialMessages={messages}
+        >
+          <MemoryRouter initialEntries={[path]}>
+            <StoreAlternatives page={page} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      );
+      for (const id of ids) {
+        const row = page.scores?.find((item) => item.id === id);
+        assert(row, path + id);
+        const note = "performanceNote" in row ? row.performanceNote : undefined;
+        const translated =
+          typeof note === "string" &&
+          page.translatedSpeedNotes.some((text) => text.includes(note)) &&
+          decodeHtml(html).includes(note);
+        expect(row.performance === null || translated).toBe(true);
+        const headers = html.match(/<thead>[\s\S]*?<\/thead>/)?.[0] ?? "";
+        const column = [
+          ...headers.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g),
+        ].findIndex((match) => match.at(1)?.includes(messages.col.performance));
+        const cells = html
+          .split('id="score-' + id + '"')
+          .at(1)
+          ?.split("</tr>")
+          .at(0);
+        assert(cells || column === -1, path + id);
+        const cell = [
+          ...(cells ?? "").matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g),
+        ];
+        const value = column > 0 ? cell.at(column - 1)?.at(1) : undefined;
+        expect(Boolean(value?.includes("<strong"))).toBe(
+          row.performance !== null,
+        );
+        expect(html).not.toContain("FilmCraft got its speed letter");
+      }
+    }
   },
 );

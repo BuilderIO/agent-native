@@ -1,3 +1,4 @@
+import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
 import { photoshopReports } from "../review-quotes";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -28,6 +29,7 @@ export const compositor: AppGuide = {
   },
   edition:
     "Tested December 2026 · Compositor 2.1.1, with some checks from 1.9.5 · Apple silicon, macOS 26 or later",
+  performance: photocraftCompositorPerformance.summary,
   choice: "A free, open-source alternative to Photoshop",
   reason:
     "Compositor keeps the canvas uncluttered and the text in its own projects editable. You need Apple silicon and macOS 26 or later.",

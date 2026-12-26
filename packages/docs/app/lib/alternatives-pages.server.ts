@@ -516,9 +516,6 @@ export function buildAlternativesPages(
                   ...gradesMarkdown(ungradedValues(name), coverage.shown),
                   "",
                 ]),
-                ...(fieldwork?.trial?.pairedGradeNotice
-                  ? [fieldwork.trial.pairedGradeNotice, ""]
-                  : []),
                 gradeNotesMarkdown(coverage),
                 ...(() => {
                   const found = fieldwork?.trial

@@ -2,7 +2,7 @@
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, assert, beforeEach, expect, it, vi } from "vitest";
 
 import { reviewReport } from "../../lib/store-review.server";
 import { reviewFor } from "./guides";
@@ -287,4 +287,33 @@ it.each([
   expect(
     screen.queryByRole("link", { name: reviewSampleCopy.more(name) }),
   ).toBeNull();
+});
+
+it("keeps the verdict and real user feedback beside the file result", () => {
+  open("designcraft");
+  const path = "/apps/reviews/designcraft/";
+  expect(
+    screen.getByRole("link", { name: "Read more" }).getAttribute("href"),
+  ).toBe(path + "#recommendation");
+  expect(
+    screen
+      .getByRole("link", { name: "Read more from users" })
+      .getAttribute("href"),
+  ).toBe(path + "#reports-designcraft");
+  const result = screen.getByRole("link", { name: /InDesign layouts.*5\/16/ });
+  expect(result.getAttribute("href")).toBe(path + "#file-compatibility");
+  const target = result.getAttribute("aria-controls");
+  assert(target);
+  expect(document.getElementById(target)?.textContent).toContain("IDML");
+});
+
+it("links each extra feedback summary to a real review section", () => {
+  for (const id of samples) {
+    const sample = sampleOf(id);
+    if (!sample.userNote) continue;
+    const review = reviewFor(id);
+    assert(review, id);
+    expect(feedbackFor(reviewReport(review), review.name)).toBeTruthy();
+    expect(sample.userNote.anchor).toBe("#reports-" + id);
+  }
 });

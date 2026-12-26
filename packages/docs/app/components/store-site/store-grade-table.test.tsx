@@ -653,7 +653,7 @@ it("gives the same page data the same Overall in the ranking and on the page", (
       .filter((entry) => entry !== undefined)
       // oracle-change: These pages show a grade from the paired CapCut test that the ranking leaves out.
       .map((entry) =>
-        ["Kdenlive", "Shotcut"].includes(row.app)
+        ["FilmCraft", "Kdenlive", "Shotcut"].includes(row.app)
           ? { ...entry, performance: null }
           : entry,
       );
@@ -1895,6 +1895,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Firefox was tested on Linux, Google Chrome, Brave and Zen on a Mac. Brave and Zen ran in both, and their grades come from the Mac.",
     datagrip:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. DataGrip appears in both tests; its grade comes from the one with DBeaver.",
+    photoshop:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. GIMP was tested on Linux, Compositor and PhotoCraft on a Mac. PhotoCraft ran in both, and its grade comes from the Mac.",
   };
   const actualBySlug: Record<string, string> = {};
   for (const guide of alternatives) {

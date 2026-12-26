@@ -5,6 +5,10 @@ import {
   type PageOrders,
   reviews,
 } from "../components/store-site/guides";
+import {
+  filmcraftNote,
+  startScreens,
+} from "../components/store-site/guides/capcut-performance";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
 import { standardFor } from "../components/store-site/guides/formats";
 import type { AppGuide } from "../components/store-site/guides/types";
@@ -274,9 +278,6 @@ function feedbackSource(
     : `Without ${swayingSource}, this letter would differ by more than one grade.`;
 }
 
-/** The limit the CapCut comparison states beside its speed grades. */
-const capcutLimit = () => storeFieldwork("en-US", "capcut")?.trial?.scope;
-
 // Recompute from the complete source test, including its other participants.
 function sharedSpeed(slug: string, name: string) {
   if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
@@ -302,12 +303,24 @@ function sharedSpeed(slug: string, name: string) {
   if (slug === "final-cut-pro" && name === "Shotcut")
     return {
       source: "capcut",
-      note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement. ${capcutLimit()}`,
+      note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement.`,
     };
   if (slug === "premiere-pro" && (name === "Kdenlive" || name === "Shotcut"))
     return {
       source: "capcut",
-      note: `${name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${capcutLimit()}`,
+      note: `${name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
+    };
+  if (slug === "premiere-pro" && name === "FilmCraft")
+    return {
+      source: "capcut",
+      note: `FilmCraft got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${filmcraftNote} ${startScreens}`,
+      replacesSourceNote: true,
+    };
+  if (slug === "final-cut-pro" && name === "FilmCraft")
+    return {
+      source: "capcut",
+      note: `FilmCraft got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. ${filmcraftNote} That web edition stopped working twice with 4K files while we prepared another test. ${startScreens}`,
+      replacesSourceNote: true,
     };
   if (slug === "lucidchart" && name === "drawDB")
     return {
@@ -329,16 +342,6 @@ function sharedSpeed(slug: string, name: string) {
       source: "pitch",
       note: "Open Slide got its speed letter in our test with Pitch and DeckCraft. PowerPoint wasn’t in that test.",
     };
-  if (slug === "photoshop" && name === "Compositor") {
-    const timed = storeFieldwork(
-      "en-US",
-      "pixelmator",
-    )?.trial?.timedVersions?.find(({ app }) => app === name)?.timed;
-    return {
-      source: "pixelmator",
-      note: `${timed ? `${name} ${timed}` : name} got its speed letter in our test with Pixelmator Pro. Photoshop wasn’t in that test.`,
-    };
-  }
   if (
     slug === "google-sheets" &&
     (name === "GridCraft" || name === "LibreOffice Calc")
@@ -594,6 +597,20 @@ export function pageOrders() {
     }),
   );
   return orders;
+}
+
+export function localizedSpeed<
+  T extends {
+    performance: number | null;
+    performanceNote?: string;
+    performanceHref?: string;
+  },
+>(row: T, paired = false, translatedNote?: string) {
+  if (paired) return withoutSpeed(row);
+  if (!row.performanceNote) return row;
+  if (!translatedNote || translatedNote === row.performanceNote)
+    return withoutSpeed(row);
+  return { ...row, performanceNote: translatedNote };
 }
 
 export function withoutSpeed<

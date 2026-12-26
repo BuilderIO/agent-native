@@ -150,6 +150,7 @@ type Page = ReturnType<typeof comparisonPage> & {
     | undefined;
   timedVersions?: Trial["timedVersions"];
   speedNotes?: readonly string[];
+  translatedSpeedNotes?: readonly string[];
   stage2?: {
     words: ReturnType<typeof alternativesGuide>;
     original: ReturnType<typeof originalGuide>;
@@ -1531,12 +1532,15 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               : undefined
           }
           notes={[
-            page.fieldwork?.trial?.pairedGradeNotice,
+            page.locale === "en-US"
+              ? undefined
+              : page.fieldwork?.trial?.pairedGradeNotice,
             ...(page.timedVersions ?? []).flatMap(({ others, ...version }) => {
               if (!others) return [t("speed.timedVersion", version)];
               if (page.locale === "en-US") return [];
               return [t("speed.timedMacDocs", version)];
             }),
+            ...(page.translatedSpeedNotes ?? []),
             ...(page.speedNotes ?? []).map((key) => t(key)),
           ].filter((note) => typeof note === "string")}
         />

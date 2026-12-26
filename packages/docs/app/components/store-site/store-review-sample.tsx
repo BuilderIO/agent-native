@@ -4,11 +4,13 @@ import { Link } from "react-router";
 
 import { buttonClassName } from "../website-redesign/ds/button";
 import { FeedbackBar } from "./store-community";
+import { GradeLink } from "./store-grade-preview";
 import { Mark } from "./store-photo-report";
 import { labels } from "./store-photo-report-data";
 import {
   allFeaturesPath,
   releasesByMonth,
+  sampleNotes,
   reviewSampleCopy as copy,
   type ReviewSample,
 } from "./store-review-samples";
@@ -68,6 +70,9 @@ function Features({ sample, to }: { sample: ReviewSample; to: string }) {
               ))}
             </tr>
           ))}
+          {sample.userNote && sample.chart && (
+            <ResultRow chart={sample.chart} to={to} app={sample.apps[0]} />
+          )}
         </tbody>
       </table>
       <Link
@@ -77,6 +82,43 @@ function Features({ sample, to }: { sample: ReviewSample; to: string }) {
         {copy.all(sample.count)}
       </Link>
     </div>
+  );
+}
+
+function ResultRow({
+  chart,
+  to,
+  app,
+}: {
+  chart: NonNullable<ReviewSample["chart"]>;
+  to: string;
+  app: string;
+}) {
+  const first = chart.bars.at(0);
+  if (!first) throw new Error("Missing result for " + chart.title);
+  const passed = first.value;
+  const total = chart.bars.reduce((sum, bar) => sum + bar.value, 0);
+  return (
+    <tr className={"border-b " + line}>
+      <th scope="row" className="py-2 pe-4 text-start font-normal">
+        {chart.title}
+      </th>
+      <td colSpan={2} className="py-2">
+        <GradeLink
+          name={app}
+          label={chart.title}
+          href={to + "#file-compatibility"}
+          go={copy.results}
+          panel={<Chart chart={chart} />}
+          className="inline-flex items-center gap-2"
+        >
+          {passed > 0 && passed < total && <Mark status="partial" />}
+          <span className={link}>
+            {passed}/{total} {first.label.toLowerCase()}
+          </span>
+        </GradeLink>
+      </td>
+    </tr>
   );
 }
 
@@ -170,29 +212,29 @@ export function InsideReview({
         className={
           "grid gap-8 lg:gap-0 lg:*:px-8 lg:*:first:ps-0 lg:*:last:pe-0 " +
           "lg:*:not-first:border-s lg:*:not-first:border-[var(--b-border-subtle)] " +
-          (sample.chart && (sample.releases || sample.note)
+          (sample.userNote || (sample.chart && (sample.releases || sample.note))
             ? "lg:grid-cols-[1.5fr_1.1fr_.8fr]"
             : "lg:grid-cols-[1.5fr_1.1fr]")
         }
       >
         <Features sample={sample} to={to} />
-        {sample.chart && <Chart chart={sample.chart} />}
-        {sample.note && (
-          <div className="grid content-start gap-2">
-            <h3 className={heading}>{sample.note.heading}</h3>
-            <p className="m-0 text-[15px] leading-snug">{sample.note.text}</p>
-            {sample.note.reports && (
-              <FeedbackBar reports={sample.note.reports} compact />
-            )}
-            {sample.note.anchor && (
-              <Link
-                to={to + sample.note.anchor}
-                className={"w-fit text-sm " + muted + " " + link}
-              >
-                {copy.users}
-              </Link>
-            )}
-          </div>
+        {!sample.userNote && sample.chart && <Chart chart={sample.chart} />}
+        {sampleNotes(sample).map(
+          ({ heading: title, text, reports, action }) => (
+            <div key={title} className="grid content-start gap-2">
+              <h3 className={heading}>{title}</h3>
+              <p className="m-0 text-[15px] leading-snug">{text}</p>
+              {reports && <FeedbackBar reports={reports} compact />}
+              {action && (
+                <Link
+                  to={to + action.anchor}
+                  className={"w-fit text-sm " + muted + " " + link}
+                >
+                  {action.label}
+                </Link>
+              )}
+            </div>
+          ),
         )}
         {sample.releases && <Releases releases={sample.releases} />}
       </div>

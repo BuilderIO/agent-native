@@ -17,6 +17,7 @@ import {
 import { guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviews } from "./guides";
+import { startScreens } from "./guides/capcut-performance";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
@@ -634,42 +635,73 @@ it.each([
   );
 });
 
-// oracle-change: Kdenlive joined CapCut and Shotcut on December 25, with the same four jobs.
-it("grades the three timed apps on CapCut and explains the Opening message", () => {
+// oracle-change: FilmCraft joined the CapCut test on December 26, with the same four jobs.
+it("grades the four timed apps on CapCut and names the different starting screens", () => {
   const guide = alternatives.find((page) => page.slug === "capcut");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
   const trial = fieldwork?.trial;
   assert(trial);
-  expect(originalScores.performance).toBe(100);
+  expect(originalScores.performance).toBeCloseTo(67.6, 2);
+  expect(originalScores.performanceNote).toBe(
+    "CapCut opens projects from its home screen and builds its editor in that time. The other three already had an empty editor open. Without the opening job, CapCut would get a B. CapCut had an A before FilmCraft joined, because the score compares each app with the fastest app in each job.",
+  );
   const timed = rows.filter((row) => row.performance !== null);
-  expect(timed.map((row) => row.app).sort()).toEqual(["Kdenlive", "Shotcut"]);
-  const speed = (app: string) =>
-    timed.find((row) => row.app === app)?.performance;
-  expect(speed("Shotcut")).toBeCloseTo(43.23, 2);
-  expect(speed("Kdenlive")).toBeCloseTo(27.07, 2);
-  expect(trial.pairedGradeNotice).toContain("B for CapCut and C for Shotcut");
+  expect(timed.map((row) => row.app).sort()).toEqual([
+    "FilmCraft",
+    "Kdenlive",
+    "Shotcut",
+  ]);
+  const speed = (app: string) => timed.find((row) => row.app === app);
+  expect(speed("FilmCraft")?.performance).toBeCloseTo(92.85, 2);
+  expect(speed("Shotcut")?.performance).toBeCloseTo(28.06, 2);
+  expect(speed("Kdenlive")?.performance).toBeCloseTo(17.57, 2);
+  expect(speed("Shotcut")?.performanceNote).toContain("a C (52.9)");
+  expect(originalScores.performanceNote).not.toContain("Opening");
   const view = render(
     <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
   );
   // oracle-change: The result now comes first and how we timed it is in the details.
   expect(
     view
-      .getByText(/We timed opening until/, { selector: "p" })
+      .getByText(/We timed FilmCraft 0\.21\.1/, { selector: "p" })
       .closest("details"),
   ).toBeTruthy();
-  // oracle-change: The summary explains the message now, not the name of the step.
-  expect(
-    view.getByText(/Shotcut’s opening time includes that message\./),
-  ).toBeTruthy();
+  expect(view.getByText(new RegExp(startScreens))).toBeTruthy();
+});
+
+it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut Pro pages", () => {
+  const capcut = alternatives.find((page) => page.slug === "capcut");
+  assert(capcut);
+  const source = guideScores(capcut).rows.find(
+    (row) => row.app === "FilmCraft",
+  );
+  assert(source && source.performance !== null);
+  const macApp =
+    "We timed FilmCraft’s Mac app, not the web edition that Get installs.";
+  expect(source.performanceNote).toBe(macApp);
+  for (const slug of ["premiere-pro", "final-cut-pro"]) {
+    const guide = alternatives.find((page) => page.slug === slug);
+    assert(guide);
+    const row = guideScores(guide).rows.find(
+      (item) => item.app === "FilmCraft",
+    );
+    expect(row?.performance).toBe(source.performance);
+    expect(row?.performanceNote).toContain(startScreens);
+    expect(row?.performanceNote?.split(macApp)).toHaveLength(2);
+  }
+  const review = reviews.find((item) => item.id === "filmcraft");
+  assert(review);
+  const { score } = reviewReport(review);
+  expect(score.performance).toBe(source.performance);
+  expect(score.performanceNote).toContain(startScreens);
+  expect(score.performanceNote?.split(macApp)).toHaveLength(2);
 });
 
 it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {
   const guide = alternatives.find((page) => page.slug === "capcut");
   assert(guide);
-  const { rows, fieldwork } = guideScores(guide);
-  const limit = fieldwork?.trial?.scope;
-  assert(limit);
+  const { rows } = guideScores(guide);
   for (const id of ["kdenlive", "shotcut"]) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
@@ -681,7 +713,9 @@ it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", 
     expect(score.performanceNote).toContain(
       `${review.name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
     );
-    expect(score.performanceNote).toContain(limit);
+    expect(score.performanceNote?.includes("“Opening” message")).toBe(
+      id === "shotcut",
+    );
     const app = { id, name: review.name, icon: id + ".png" };
     const { container } = render(
       <MemoryRouter>
@@ -955,16 +989,14 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
     [2728.1, 1635.7],
     [1191.1, 1501.9],
   ]);
-  // oracle-change: The Photoshop review links to the measured Pixelmator version.
+  // oracle-change: The Compositor review now uses the Photoshop Mac test rather than Pixelmator’s.
   const review = reviews.find(({ id }) => id === "compositor");
   assert(review);
   const { score } = reviewReport(review);
-  expect(score.performance).toBe(speed("Compositor"));
-  expect(score.performanceHref).toBe(
-    "/apps/alternatives/pixelmator/#performance",
-  );
+  expect(score.performance).toBeCloseTo(100, 2);
+  expect(score.performanceHref).toBeUndefined();
   expect(score.performanceNote).toContain(
-    "Compositor 1.9.5 got its speed letter in our test with Pixelmator Pro.",
+    "We timed Compositor 1.9.5 against the web version of PhotoCraft on a Mac.",
   );
 });
 
@@ -1237,6 +1269,37 @@ it("grades GIMP on the Photoshop page using three Linux jobs", () => {
     3,
   );
   expect(fieldwork?.trial?.unranked).not.toBe(true);
+});
+
+// oracle-change: Mac runs grade Compositor (A, 100) and PhotoCraft (C, 74.66) on the Photoshop page.
+it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs", () => {
+  const guide = alternatives.find((page) => page.slug === "photoshop");
+  assert(guide);
+  const { rows, fieldwork } = guideScores(guide);
+  const trial = fieldwork?.trial;
+  assert(trial);
+  expect(trial.platform).toBe("mac");
+  expect(trial.runs.map(({ app }) => app)).toEqual([
+    "Compositor",
+    "PhotoCraft",
+  ]);
+  expect(
+    matchedTasks(["Compositor", "PhotoCraft"], trial).map(
+      ({ values }) => values,
+    ),
+  ).toEqual([
+    [2580.0, 3065.2],
+    [1565.2, 3331.6],
+    [3872.0, 4171.7],
+  ]);
+  expect(rows.find((row) => row.app === "Compositor")?.performance).toBeCloseTo(
+    100.0,
+    2,
+  );
+  expect(rows.find((row) => row.app === "PhotoCraft")?.performance).toBeCloseTo(
+    74.66,
+    2,
+  );
 });
 
 it("keeps launch and the excluded saves separate from the three-editor study", () => {

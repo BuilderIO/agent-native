@@ -5,6 +5,7 @@ import wordCraft from "../../scripts/store-evidence/fieldwork/office/wordcraft.j
 import { guideData } from "../components/store-site/guides/comparisons";
 import type { GuideFeedback } from "../components/store-site/guides/comparisons/types";
 import { gimpTrial } from "../components/store-site/guides/gimp-performance";
+import { photocraftCompositorTrial } from "../components/store-site/guides/photocraft-compositor-performance";
 import {
   communitySample,
   currentReports,
@@ -8143,7 +8144,10 @@ export function storeFieldwork(
 
 function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
   if (locale === "en-US" && slug === "photoshop") {
-    return { trial: gimpTrial };
+    return {
+      trial: photocraftCompositorTrial,
+      additionalTrials: [gimpTrial],
+    };
   }
   const own = locale === "en-US" ? guideData(slug) : undefined;
   if (own) {
