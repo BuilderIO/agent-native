@@ -139,7 +139,7 @@ export const mermaid: AppGuide = {
   },
   method: [
     [
-      "We removed Lucidchart’s Development grade because the release headings we saved covered several apps and didn’t show which months Lucidchart changed.",
+      "Lucid’s release notes cover several apps, so we couldn’t tell which months Lucidchart itself changed. We left Development ungraded.",
     ],
     [
       "We couldn’t verify whether Lucidchart lets you draw without an account. That answer could change its Features grade, so we left Features and Overall ungraded.",
