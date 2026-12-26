@@ -5,7 +5,10 @@ import {
   type PageOrders,
   reviews,
 } from "../components/store-site/guides";
-import { startScreens } from "../components/store-site/guides/capcut-performance";
+import {
+  filmcraftNote,
+  startScreens,
+} from "../components/store-site/guides/capcut-performance";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
 import { standardFor } from "../components/store-site/guides/formats";
 import type { AppGuide } from "../components/store-site/guides/types";
@@ -310,12 +313,15 @@ function sharedSpeed(slug: string, name: string) {
   if (slug === "premiere-pro" && name === "FilmCraft")
     return {
       source: "capcut",
-      note: `FilmCraft got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. We timed its Mac app, not the web edition that Get installs. ${startScreens}`,
+      note: `FilmCraft got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${filmcraftNote} ${startScreens}`,
+      // This note already says which edition we timed.
+      replacesSourceNote: true,
     };
   if (slug === "final-cut-pro" && name === "FilmCraft")
     return {
       source: "capcut",
-      note: `FilmCraft got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. We timed its Mac app. Its web edition, which Get installs, stopped working twice with 4K files while we prepared another test. ${startScreens}`,
+      note: `FilmCraft got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. ${filmcraftNote} That web edition stopped working twice with 4K files while we prepared another test. ${startScreens}`,
+      replacesSourceNote: true,
     };
   if (slug === "lucidchart" && name === "drawDB")
     return {
