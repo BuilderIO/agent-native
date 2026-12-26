@@ -4202,7 +4202,7 @@ const messages = {
     lightroomClassicGrade:
       "darktable 的評分是 C，Lightroom Classic 和 RawTherapee 的評分都是 D。調亮照片時 darktable 最快，匯出照片時 Lightroom Classic 最快。顯示新資料夾時，Lightroom Classic 花的時間比另外兩款長得多；調亮和匯出照片時，RawTherapee 花的時間長得多。",
     designAppsTimed:
-      "FigCraft 和 OpenPencil 的速度評分只比較這兩款應用程式，測試用的是一個有 9,704 個圖層的大型設計檔案。如果檔案較小，兩者的差距可能會小得多。FigCraft 在瀏覽器中執行，使用的是同一台 Mac 上的副本，因此它的時間不包括載入網頁應用程式的時間。Figma 和 Agent-Native Design 沒有參加這項測試。",
+      "FigCraft 和 OpenPencil 的速度評分只比較這兩款應用程式，測試用的是一個有 9,704 個圖層的大型設計檔案。如果檔案較小，兩者的差距可能會小得多。FigCraft 在瀏覽器中執行，使用的是一台租用的 Mac 上的副本，因此它的時間不包括載入網頁應用程式的時間。Figma 和 Agent-Native Design 沒有參加這項測試。",
     databaseAppsTimed:
       "drawDB 和 ChartDB 的速度評分只比較這兩款應用程式，測試用的是一個虛構的、有 2,000 張資料表的資料庫。兩者都在瀏覽器中執行，使用的是一台租用的 Mac 上的副本。dbdiagram.io 沒有參加這項測試。",
   },

@@ -4452,7 +4452,7 @@ const ptBR = {
     lightroomClassicGrade:
       "O darktable recebeu um C, e o Lightroom Classic e o RawTherapee receberam um D. O darktable foi o mais rápido para clarear as fotos, e o Lightroom Classic, para exportá-las. O Lightroom Classic demorou muito mais que os outros para mostrar uma pasta nova, e o RawTherapee demorou muito mais para clarear e exportar as fotos.",
     designAppsTimed:
-      "Nossas notas de velocidade do FigCraft e do OpenPencil comparam apenas esses dois aplicativos, com um único design grande de 9.704 camadas. Com um arquivo pequeno, a diferença pode parecer bem menor. O FigCraft rodou no navegador a partir de uma cópia no mesmo Mac, então os tempos não incluem o carregamento do aplicativo web. O Figma e o Agent-Native Design não participaram desse teste.",
+      "Nossas notas de velocidade do FigCraft e do OpenPencil comparam apenas esses dois aplicativos, com um único design grande de 9.704 camadas. Com um arquivo pequeno, a diferença pode parecer bem menor. O FigCraft rodou no navegador a partir de uma cópia em um Mac alugado, então os tempos não incluem o carregamento do aplicativo web. O Figma e o Agent-Native Design não participaram desse teste.",
     databaseAppsTimed:
       "Nossas notas de velocidade do drawDB e do ChartDB comparam apenas esses dois aplicativos, com um único banco de dados inventado de 2.000 tabelas. Os dois rodaram no navegador a partir de cópias em um Mac alugado. O dbdiagram.io não participou desse teste.",
   },

@@ -4397,7 +4397,7 @@ const enUS = {
     lightroomClassicGrade:
       "darktable earned a C, and Lightroom Classic and RawTherapee a D. darktable was quickest at brightening the photos, and Lightroom Classic at exporting them. Lightroom Classic took much longer than the others to show a new folder, and RawTherapee took much longer to brighten and export the photos.",
     designAppsTimed:
-      "Our speed grades for FigCraft and OpenPencil compare those two apps only, with one large design of 9,704 layers. With a small file, they may feel much closer. FigCraft ran in the browser from a copy on the same Mac, so its times don’t include loading the web app. Figma and Agent-Native Design weren’t in that test.",
+      "Our speed grades for FigCraft and OpenPencil compare those two apps only, with one large design of 9,704 layers. With a small file, they may feel much closer. FigCraft ran in the browser from a copy on a rented Mac, so its times don’t include loading the web app. Figma and Agent-Native Design weren’t in that test.",
     databaseAppsTimed:
       "Our speed grades for drawDB and ChartDB compare those two apps only, with one made-up database of 2,000 tables. Both ran in the browser from copies on a rented Mac. dbdiagram.io wasn’t in that test.",
   },

@@ -826,6 +826,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     // oracle-change: FigCraft and OpenPencil were timed on December 25.
     ["FigCraft", "100.0"],
     ["OpenPencil", "22.9"],
+    // oracle-change: drawDB and ChartDB were timed on December 26.
+    ["drawDB", "68.3"],
+    ["ChartDB", "55.7"],
     // oracle-change: RustyFiles was timed against Finder on December 24.
     ["RustyFiles", "70.3"],
     ["Zen", "100.0"],

@@ -338,8 +338,10 @@ it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
   expect(originalScores.performance).toBeNull();
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   const summary = fieldwork?.trial?.summary;
-  expect(speed("drawdb")).toBeGreaterThan(0);
-  expect(speed("chartdb")).toBeGreaterThan(0);
+  expect(speed("drawdb")).toBeCloseTo(68.2928, 2);
+  expect(speed("chartdb")).toBeCloseTo(55.6566, 2);
+  expect(summary).toContain("ChartDB was quicker after importing the SQL file");
+  expect(summary).toContain("Small diagrams may feel very different.");
   expect(summary).toContain("dbdiagram.io wasn’t in this test.");
 });
 

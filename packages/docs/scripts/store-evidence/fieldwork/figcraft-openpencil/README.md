@@ -22,7 +22,7 @@ Scores: FigCraft A (100.0) and OpenPencil D (22.9).
 
 ## Details
 
-- FigCraft ran in the browser from a copy on the same Mac, so its times don’t include loading the web app.
+- FigCraft ran in the browser from a copy on a rented Mac, so its times don’t include loading the web app.
 - OpenPencil’s first opening took 15.8 seconds, the four after it 12.4 to 12.7.
 - OpenPencil replaced five fonts that weren’t on the Mac. FigCraft approximated some vector line styles and image filters.
 - Five of the design’s 75 objects are hidden. OpenPencil duplicates them too, FigCraft leaves them out. FigCraft would also have skipped 23 locked objects, so we unlocked them first, outside the timed part.
