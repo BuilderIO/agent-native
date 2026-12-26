@@ -2275,11 +2275,9 @@ export function retireOwnedJsonFile(
     options?.stagedName ?? prefix + "-" + randomUUID() + ".json";
   const staged = join(quarantineSlot, stagedName);
   if (probeExactEnoent(staged) !== "enoent") return false;
-  let stagedCreated = false;
   try {
     // Atomic exclusive hardlink into pinned quarantine slot: fails on EEXIST and never overwrites.
     linkSync(srcFile, staged);
-    stagedCreated = true;
   } catch {
     // coercion-ok: leave metadata file untouched if exclusive staging link fails
     return false;
@@ -2320,16 +2318,14 @@ export function retireOwnedJsonFile(
         // coercion-ok: ignore close failure after metadata verification
       }
     }
-    if (stagedCreated) {
-      unlinkVerifiedOwnedFile(
-        quarantineRoot,
-        slotName,
-        quarantineSlot,
-        slotIdentity,
-        stagedName,
-        srcStat,
-      );
-    }
+    unlinkVerifiedOwnedFile(
+      quarantineRoot,
+      slotName,
+      quarantineSlot,
+      slotIdentity,
+      stagedName,
+      srcStat,
+    );
   }
 }
 
