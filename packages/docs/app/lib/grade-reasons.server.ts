@@ -9,7 +9,7 @@ export const gradeReasons: Partial<
     "Ableton Live": {
       Performance: {
         sentence:
-          "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing.",
+          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
         status: "Can't test yet",
       },
     },
@@ -19,22 +19,12 @@ export const gradeReasons: Partial<
           "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app.",
-        status: "Can't test yet",
-      },
     },
     openDAW: {
       Development: {
         sentence:
           "openDAW’s first dated release notes came out on November 30, 2026, and we found no dated releases of the app before that.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing.",
-        status: "Can't test yet",
       },
     },
   },
@@ -369,7 +359,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t time Conductor because our test profile lacked the default keychain it needed to open its database.",
+          "We couldn’t time Conductor 0.107.2 because its first screen only let us continue by signing up, so we couldn’t open a project without an account.",
         status: "Not tested",
       },
     },
@@ -380,8 +370,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
+        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
         status: "Not tested",
       },
     },
@@ -392,8 +381,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
+        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2350,7 +2338,7 @@ export const gradeReasons: Partial<
     "Ableton Live": {
       Performance: {
         sentence:
-          "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app.",
+          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
         status: "Can't test yet",
       },
     },
@@ -2358,11 +2346,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio.",
-        status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app.",
         status: "Can't test yet",
       },
     },
@@ -2829,7 +2812,7 @@ export const gradeReasons: Partial<
     "Ableton Live": {
       Performance: {
         sentence:
-          "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing.",
+          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
         status: "Can't test yet",
       },
     },
@@ -2838,11 +2821,6 @@ export const gradeReasons: Partial<
         sentence:
           "openDAW’s first dated release notes came out on November 30, 2026, and we found no dated releases of the app before that.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing.",
-        status: "Can't test yet",
       },
     },
   },
@@ -3154,7 +3132,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t time Conductor because our test profile lacked the default keychain it needed to open its database.",
+          "We couldn’t time Conductor 0.107.2 because its first screen only let us continue by signing up, so we couldn’t open a project without an account.",
         status: "Not tested",
       },
     },
@@ -3165,8 +3143,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
+        sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
         status: "Not tested",
       },
     },
