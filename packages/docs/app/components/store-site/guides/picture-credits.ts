@@ -1270,18 +1270,6 @@ for (const file of [
   });
 }
 for (const file of [
-  "/store-preview/guides/graphviz-review/picture-graphviz-clip.mp4",
-  "/store-preview/guides/graphviz-review/picture-graphviz-clip.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "GraphvizOnline",
-    href: "https://dreampuf.github.io/GraphvizOnline/",
-    suffix:
-      " web edition switching the Airlines demo graph from SVG to PNG and back. We captured it frame by frame, sped it up and added the pointer.",
-  });
-}
-for (const file of [
   "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4",
   "/store-preview/guides/kdenlive/kdenlive-play-clip.webp",
 ]) {
