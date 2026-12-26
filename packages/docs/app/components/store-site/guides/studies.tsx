@@ -79,7 +79,7 @@ export function GuideStudies({ studies }: { studies: (Study | StoryStudy)[] }) {
         const divider = index > 0 ? studyDivider : "";
         if (group.kind === "text-pair") {
           if (group.studies.length === 1) {
-            const [solo] = group.studies;
+            const solo = group.studies.at(0);
             if (!solo) throw new Error("Missing text study");
             return (
               <div key={solo.id} className={divider}>
@@ -193,7 +193,7 @@ function StorySection({
     </p>
   );
   if (soloText && rows.length === 1 && !study.clip) {
-    const [only] = rows;
+    const only = rows.at(0);
     if (!only) throw new Error("Missing study row");
     return (
       <section id={study.id} className={beside}>
