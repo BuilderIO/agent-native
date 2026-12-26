@@ -437,7 +437,7 @@
     "openingOnly": true,
     "notes": {
       "AFFiNE": "We put ten published Markdown files in a ZIP ourselves, following the layout of a Notion export. AFFiNE 0.27.4 on Linux imported all ten pages with the expected titles and text previews. We didn’t export them from Notion or send them back.",
-      "AppFlowy": "AppFlowy 0.15.3 on a Mac opened ten Markdown pages from a published Notion handbook export without an account. We matched text at the start and end of each page. File IDs appeared in the titles. We didn’t grade formatting, pictures or the trip back to Notion."
+      "AppFlowy": "On a Mac without an account, we selected ten Markdown pages together from one public Notion export of the Blendle employee handbook. AppFlowy 0.15.3 opened all ten. We matched each title and sampled the beginning and end of each page’s text. File IDs appeared in the titles. We didn’t test a ZIP or a whole workspace."
     }
   },
   "apple-notes": {
@@ -478,16 +478,17 @@
     "total": 12,
     "passed": {
       "WordCraft": 4,
-      "GenOffice Docs": 6
+      "GenOffice Docs": 6,
+      "LibreOffice Writer": 2
     },
     "counts": {
-      "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We checked the originals on Linux with substitute fonts and tested the return on a Mac, so we haven’t combined those results.",
       "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself."
     },
     "note": "Graded on 12 Word documents published on GOV.UK. We checked the layout in each editor and reopened the edited copies in Word 16.118 on a Mac.",
     "notes": {
       "WordCraft": "Five documents looked right in WordCraft 0.21.0’s web edition on a Mac. Four of those also came back right in Word. Nine copies looked right back in Word overall.",
-      "GenOffice Docs": "Seven documents looked right in GenOffice Docs 0.15.259 on a Mac. Six also came back right in Word. Its command-line tool missed the edit in a text box in the seventh."
+      "GenOffice Docs": "Seven documents looked right in GenOffice Docs 0.15.259 on a Mac. Six also came back right in Word. Its command-line tool missed the edit in a text box in the seventh.",
+      "LibreOffice Writer": "Three edited copies came back right in Word. Two of those also looked right when we opened the originals in Writer 26.8.4 on a Mac. In the third, two checklist items moved from page 10 to page 9. A script made the edits without opening Writer’s window."
     }
   },
   "google-docs": {
