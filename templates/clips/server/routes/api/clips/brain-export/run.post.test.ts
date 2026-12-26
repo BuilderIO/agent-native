@@ -58,7 +58,7 @@ describe("scheduled Clips jobs route", () => {
 
     await expect(handler({} as never)).rejects.toMatchObject({
       statusCode: 500,
-      statusMessage: "One or more scheduled Clips jobs failed",
+      statusMessage: "Scheduled Clips jobs failed: uploads",
     });
 
     expect(mockReapExpiredUploads).toHaveBeenCalledOnce();
@@ -78,6 +78,33 @@ describe("scheduled Clips jobs route", () => {
 
     expect(mockReapExpiredUploads).toHaveBeenCalledOnce();
     expect(mockRunBrainExportSweepOnce).toHaveBeenCalledOnce();
+  });
+
+  it("names every failed job without exposing rejection reasons", async () => {
+    mockReapExpiredUploads.mockRejectedValueOnce(new Error("private upload"));
+    mockRecoverIdleTrackUploads.mockRejectedValueOnce(
+      new Error("private track"),
+    );
+    mockRunBrainExportSweepOnce.mockRejectedValueOnce(
+      new Error("private export"),
+    );
+
+    await expect(handler({} as never)).rejects.toMatchObject({
+      statusCode: 500,
+      statusMessage:
+        "Scheduled Clips jobs failed: uploads, track-recovery, brain-export",
+    });
+  });
+
+  it("does not fail the run when transactional emails reject", async () => {
+    mockRunTransactionalEmailsOnce.mockRejectedValueOnce(
+      new Error("mail unavailable"),
+    );
+
+    await expect(handler({} as never)).resolves.toMatchObject({
+      ok: true,
+      transactionalEmails: null,
+    });
   });
 
   it("reports what track recovery did", async () => {
