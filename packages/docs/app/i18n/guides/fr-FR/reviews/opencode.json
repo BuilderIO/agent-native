@@ -4,21 +4,61 @@
       "h": "3d7c67cfb98b",
       "t": "Avis sur OpenCode 2027 : peut-il remplacer Claude Code ?"
     },
-    "rev:opencode:desc": {
-      "h": "b3c595609e18",
-      "t": "OpenCode vous permet de passer d’un modèle d’IA local à un modèle hébergé, dans le terminal ou l’application de bureau. Vérifiez les instructions de projet qu’il lit avant de quitter Claude Code."
-    },
     "rev:opencode:edition": {
       "h": "a4719df383df",
       "t": "Décembre 2026 · OpenCode 2.6.7 et Claude Code 2.1.355 · Terminal et application de bureau"
     },
     "rev:opencode:intro": {
-      "h": "eb383c658a40",
-      "t": "OpenCode vous permet d’utiliser un modèle local pour une tâche de programmation, puis un modèle hébergé pour la suivante, dans le même projet."
+      "h": "31f86f8759a2",
+      "t": "OpenCode est un agent de programmation gratuit et open source pour les personnes qui veulent choisir un modèle pour chaque tâche, en local ou hébergé, dans le terminal ou sur le bureau. La principale raison d’hésiter tient à la configuration que vous gérez : les instructions du projet, les permissions et l’ordinateur sur lequel il s’exécute sont sous votre responsabilité, contrairement aux tâches hébergées par Anthropic pour Claude Code."
+    },
+    "rev:opencode:choice": {
+      "h": "23c8f5e61967",
+      "t": "Une alternative gratuite et open source à Claude Code, avec plusieurs fournisseurs de modèles au choix"
+    },
+    "rev:opencode:reason": {
+      "h": "75a990122ee2",
+      "t": "OpenCode fonctionne avec des modèles hébergés et locaux, et **vous pouvez tester des modèles gratuits sur un projet public avant de payer**."
+    },
+    "rev:opencode:headline": {
+      "h": "2eaa79dd19d5",
+      "t": "À quoi ressemble OpenCode par rapport à Claude Code ?"
+    },
+    "rev:opencode:body": {
+      "h": "4edf79bd039b",
+      "t": "**L’application de bureau d’OpenCode affiche les fichiers modifiés à côté des résultats des tests.** Claude Code peut fonctionner dans VS Code, où un nouveau test apparaît à côté de la fonction d’origine."
+    },
+    "rev:opencode:result": {
+      "h": "e3aac5e03aea",
+      "t": "Dans OpenCode, le nom du modèle apparaît en bas de la zone de message. Vérifiez-le avant d’envoyer une demande."
+    },
+    "rev:opencode:snag": {
+      "h": "395b38d59c1d",
+      "t": "Plus de choix, c’est aussi plus de décisions. Avant votre première vraie tâche, vous devrez choisir un modèle, lire ses conditions et définir vos autorisations."
+    },
+    "rev:opencode:comparison": {
+      "h": "b499dfb1eb5f",
+      "t": "Fonctionnalités : OpenCode peut-il remplacer Claude Code ?"
+    },
+    "rev:opencode:tradeoff": {
+      "h": "2dc5cc26933f",
+      "t": "Les deux éditeurs documentent les instructions de projet, les permissions, les compétences et les agents auxiliaires. **La plus grande différence pour les tâches de nuit, c’est qui garde un ordinateur allumé.** Anthropic héberge les tâches planifiées de Claude Code dans le cloud.\n\nLes tâches planifiées de son application de bureau et /loop nécessitent que votre ordinateur reste allumé. Le serveur d’OpenCode peut fonctionner ailleurs si vous lui donnez accès au projet."
+    },
+    "rev:opencode:takeaway": {
+      "h": "f9e16d4f18f9",
+      "t": "**Passez à OpenCode** si vous voulez choisir un modèle différent pour chaque tâche ou en exécuter un localement. Essayez-le sur une petite modification dans un projet public, puis vérifiez les changements et lancez vos tests.\n\n**Gardez Claude Code** si vous comptez sur votre configuration Claude actuelle ou si vous voulez qu’Anthropic exécute des tâches lorsque votre ordinateur est éteint."
+    },
+    "rev:opencode:activity": {
+      "h": "277c54d47c05",
+      "t": "**Les deux applications ont publié une version numérotée chaque mois** de décembre 2025 à novembre 2026."
+    },
+    "rev:opencode:desc": {
+      "h": "b3c595609e18",
+      "t": "OpenCode vous permet de passer d’un modèle d’IA local à un modèle hébergé, dans le terminal ou l’application de bureau. Vérifiez les instructions de projet qu’il lit avant de quitter Claude Code."
     },
     "rev:opencode:v.intro": {
-      "h": "df94aaefe202",
-      "t": "**Le choix du modèle est la meilleure raison de passer à OpenCode.** Avant de lui confier une tâche, vérifiez les instructions de votre projet. Si un dossier contient à la fois CLAUDE.md et AGENTS.md, Claude Code donne la priorité à CLAUDE.md. \n\nOpenCode donne la priorité à AGENTS.md."
+      "h": "35e814571c86",
+      "t": "**Le choix du modèle est la meilleure raison de passer à OpenCode.** Avant de lui confier une tâche, vérifiez les instructions de votre projet. Si un dossier contient à la fois CLAUDE.md et AGENTS.md, Claude Code donne la priorité à CLAUDE.md.\n\nOpenCode donne la priorité à AGENTS.md."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -44,14 +84,6 @@
       "h": "840feb2d47c3",
       "t": "**Les tâches de nuit demandent plus de configuration.** Les exécutions planifiées nécessitent de laisser le serveur d’OpenCode actif sur une machine que vous gérez, tandis qu’Anthropic héberge les tâches cloud de Claude Code."
     },
-    "rev:opencode:choice": {
-      "h": "23c8f5e61967",
-      "t": "Une alternative gratuite et open source à Claude Code, avec plusieurs fournisseurs de modèles au choix"
-    },
-    "rev:opencode:reason": {
-      "h": "75a990122ee2",
-      "t": "OpenCode fonctionne avec des modèles hébergés et locaux, et **vous pouvez tester des modèles gratuits sur un projet public avant de payer**."
-    },
     "rev:opencode:win.alt": {
       "h": "2cd7c71c0190",
       "t": "OpenCode dans un terminal, avec les lignes ajoutées en vert, cinq tests réussis et un panneau latéral indiquant que 3 % de la conversation a été utilisé"
@@ -60,49 +92,17 @@
       "h": "36e71bdcf016",
       "t": "Application de bureau OpenCode, avec les tests réussis et un résumé à gauche, et deux fichiers modifiés à droite"
     },
-    "rev:opencode:headline": {
-      "h": "2eaa79dd19d5",
-      "t": "À quoi ressemble OpenCode par rapport à Claude Code ?"
-    },
-    "rev:opencode:body": {
-      "h": "4edf79bd039b",
-      "t": "**L’application de bureau d’OpenCode affiche les fichiers modifiés à côté des résultats des tests.** Claude Code peut fonctionner dans VS Code, où un nouveau test apparaît à côté de la fonction d’origine."
-    },
-    "rev:opencode:result": {
-      "h": "e3aac5e03aea",
-      "t": "Dans OpenCode, le nom du modèle apparaît en bas de la zone de message. Vérifiez-le avant d’envoyer une demande."
-    },
-    "rev:opencode:snag": {
-      "h": "395b38d59c1d",
-      "t": "Plus de choix, c’est aussi plus de décisions. Avant votre première vraie tâche, vous devrez choisir un modèle, lire ses conditions et définir vos autorisations."
-    },
-    "rev:opencode:comparison": {
-      "h": "b499dfb1eb5f",
-      "t": "Fonctionnalités : OpenCode peut-il remplacer Claude Code ?"
-    },
-    "rev:opencode:tradeoff": {
-      "h": "114a896212c6",
-      "t": "Les deux éditeurs documentent les instructions de projet, les autorisations, les compétences et les agents assistants. **La plus grande différence pour le travail de nuit, c’est qui fait tourner un ordinateur.** Anthropic héberge les tâches planifiées dans le cloud de Claude Code. \n\nSes tâches planifiées sur ordinateur et /loop nécessitent que votre ordinateur reste allumé. Le serveur d’OpenCode peut tourner ailleurs si vous lui donnez accès au projet."
-    },
-    "rev:opencode:takeaway": {
-      "h": "169cdc4ed403",
-      "t": "**Passez à OpenCode** si vous voulez choisir un modèle différent pour chaque tâche ou en exécuter un localement. Essayez-le sur une petite modification dans un projet public, puis vérifiez les changements et lancez vos tests.  \n\n**Gardez Claude Code** si vous comptez sur votre configuration Claude actuelle ou si vous voulez qu’Anthropic exécute des tâches quand votre ordinateur est éteint."
-    },
-    "rev:opencode:activity": {
-      "h": "277c54d47c05",
-      "t": "**Les deux applications ont publié une version numérotée chaque mois** de décembre 2025 à novembre 2026."
-    },
     "rev:opencode:perf": {
-      "h": "2d3b8e9c1d68",
-      "t": "**OpenCode a mis environ neuf secondes de plus que Claude Code ou Codex CLI pour lire et modifier 40 fichiers.** Les recherches étaient proches pour les trois outils. La comparaison utilisait des réponses scriptées ; le temps de réflexion d’un modèle s’ajouterait donc à ces durées."
+      "h": "a5f5664685fb",
+      "t": "**OpenCode s’est montré plus lent pour lire et modifier de nombreux fichiers, avec environ neuf secondes de plus que Claude Code ou Codex CLI, tandis que les recherches étaient proches pour les trois.** Ces mesures utilisaient des réponses scriptées ; le temps de réflexion d’un vrai modèle s’y ajouterait."
     },
     "rev:opencode:method[0][0]": {
       "h": "25f02d7c3f2d",
       "t": "Nous avons vérifié les fonctionnalités à partir de la documentation des deux éditeurs et du code public d’OpenCode. Les notes ne mesurent pas la qualité du code produit par chaque application."
     },
     "rev:opencode:method[1][0]": {
-      "h": "01d5f1a5a698",
-      "t": "Nous avons chronométré trois tâches scriptées dans le terminal, sans modèle d’IA en cours d’exécution. La note de vitesse ne tient pas compte des attentes que nous avons ajoutées à chaque réponse."
+      "h": "30867665b5ce",
+      "t": "Nous avons chronométré trois tâches scriptées dans le terminal, sans modèle d’IA en cours d’exécution, dont la lecture et la modification de 40 fichiers. La note de vitesse ne tient pas compte des délais ajoutés à chaque réponse."
     },
     "rev:opencode:method[2][0]": {
       "h": "59594645f548",
@@ -137,8 +137,8 @@
       "t": " de Claude Code."
     },
     "rev:opencode:method[4][0]": {
-      "h": "f91bbb028ddb",
-      "t": "Anthropic développe Claude Code et le modèle Claude qui a rédigé cet avis. GPT d’OpenAI l’a modifié. \n\nGemini de Google et Muse de Meta ont aidé à trier les avis des utilisateurs. OpenAI, Google et Meta développent aussi des outils de programmation."
+      "h": "33670b187384",
+      "t": "Anthropic crée Claude Code et le modèle Claude qui a rédigé cet avis. Le GPT d’OpenAI l’a modifié.\n\nGemini de Google et Muse de Meta ont aidé à trier les avis des utilisateurs. OpenAI, Google et Meta créent aussi des outils de programmation."
     },
     "rev:opencode:cred[0].text": {
       "h": "3c9ec0c36f59",
@@ -341,8 +341,8 @@
       "t": "Peut-on vérifier les modifications avant de les conserver ?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "2366e9d52eda",
-      "t": "Oui, et les deux applications de bureau se ressemblent sur ce point. Les deux éditeurs indiquent que leurs applications affichent les fichiers modifiés à côté de la conversation, permettent de commenter une ligne pour demander à l’agent de la corriger et incluent un navigateur. \n\n**L’annulation a ses limites dans les deux applications**, alors validez votre travail avant une tâche importante."
+      "h": "05d6fb26b1c1",
+      "t": "Oui, et les deux applications de bureau se ressemblent sur ce point. Les deux éditeurs indiquent que leurs applications affichent les fichiers modifiés à côté de la conversation, permettent de commenter une ligne pour que l’agent la corrige et incluent un navigateur.\n\n**L’annulation a ses limites dans les deux applications**, alors validez votre travail avant une grosse tâche."
     },
     "rev:opencode:story:review.b[1].img[0].alt": {
       "h": "814fb8bcc426",
@@ -417,8 +417,8 @@
       "t": "OpenCode est-il vraiment gratuit ?"
     },
     "rev:opencode:qa[0][1]": {
-      "h": "07cdeefa8d7e",
-      "t": "**L’application est gratuite et open source.** Certains modèles sont également gratuits. OpenCode affiche son forfait Go à $10 par mois avant taxes. \n\nClaude Pro inclut Claude Code pour $20 par mois, et l’utilisation de l’API est facturée séparément."
+      "h": "94182ca41dac",
+      "t": "**L’application est gratuite et open source.** Certains modèles sont également gratuits. OpenCode affiche son forfait Go à $10 par mois avant taxes.\n\nClaude Pro inclut Claude Code pour $20 par mois, et l’utilisation de l’API est facturée séparément."
     },
     "rev:opencode:qa[0][2]": {
       "h": "ea77a4915db3",
