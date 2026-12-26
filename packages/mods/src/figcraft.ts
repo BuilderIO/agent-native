@@ -1,7 +1,9 @@
 import {
   copyFileSync,
+  lstatSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   realpathSync,
   renameSync,
   rmSync,
@@ -101,18 +103,30 @@ const branding = [
   ],
 ] as const;
 
-export function isExpectedFigCraftBranding(cwd: string, rel: string) {
+export function isExpectedFigCraftBranding(
+  cwd: string,
+  rel: string,
+  gitDir?: string,
+) {
   const entry = branding.find(([file]) => file === rel);
   if (!entry) return false;
   const path = join(cwd, rel);
   try {
-    if (realpathSync(path) !== path) return false;
-    let expected = command(cwd, "git", ["show", "HEAD:" + rel]);
+    const st = lstatSync(path);
+    if (st.isSymbolicLink() || !st.isFile() || realpathSync(path) !== path)
+      return false;
+    let expected = command(
+      cwd,
+      "git",
+      gitDir
+        ? ["--git-dir", gitDir, "show", "HEAD:" + rel]
+        : ["show", "HEAD:" + rel],
+    );
     for (const [stock, custom] of entry[1]) {
       if (!expected.includes(stock)) return false;
       expected = expected.replace(stock, custom);
     }
-    return read(path) === expected;
+    return readFileSync(path).equals(Buffer.from(expected, "utf8"));
   } catch {
     // coercion-ok: fail closed when FigCraft branding cannot be verified against HEAD
     return false;
@@ -157,11 +171,12 @@ function macBundle(cwd: string, binary: string) {
   const bin = privateDirectory(join(contents, "MacOS"));
   const temp = mkdtempSync(join(bin, ".install-"));
   const executable = join(bin, appName);
+  const infoPlist = join(contents, "Info.plist");
   try {
     copyFileSync(binary, join(temp, appName));
     renameSync(join(temp, appName), executable);
     atomic(
-      join(contents, "Info.plist"),
+      infoPlist,
       '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict>' +
         "<key>CFBundlePackageType</key><string>APPL</string>" +
         "<key>CFBundleIdentifier</key><string>" +
@@ -178,15 +193,21 @@ function macBundle(cwd: string, binary: string) {
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
-  return executable;
+  return { executable, bundleFiles: [executable, infoPlist] };
+}
+
+export interface CargoBuildResult {
+  executable: string;
+  reportedFiles: string[];
+  buildScriptOutDirs: string[];
 }
 
 export function figCraftLaunch(
   cwd: string,
   common: string,
   env: NodeJS.ProcessEnv,
-  build: () => string,
-) {
+  build: () => CargoBuildResult,
+): CargoBuildResult {
   return withLease(common, () => {
     const config = privateDirectory(
       join(common, "agent-native/figcraft/config"),
@@ -198,11 +219,20 @@ export function figCraftLaunch(
     const target = privateDirectory(join(cwd, "target"));
     env.CARGO_TARGET_DIR = target;
     prepareFigCraft(cwd);
-    const binary = build();
+    const built = build();
     check(
-      binary.startsWith(target + sep) && realpathSync(binary) === binary,
+      built.executable.startsWith(target + sep) &&
+        realpathSync(built.executable) === built.executable,
       "Refusing to launch FigCraft outside its build directory.",
     );
-    return process.platform === "darwin" ? macBundle(target, binary) : binary;
+    if (process.platform === "darwin") {
+      const bundled = macBundle(target, built.executable);
+      return {
+        executable: bundled.executable,
+        reportedFiles: [...built.reportedFiles, ...bundled.bundleFiles],
+        buildScriptOutDirs: built.buildScriptOutDirs,
+      };
+    }
+    return built;
   });
 }

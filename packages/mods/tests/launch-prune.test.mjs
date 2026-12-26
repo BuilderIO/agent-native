@@ -8,6 +8,7 @@ import {
   lstatSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   realpathSync,
   renameSync,
@@ -162,7 +163,15 @@ function setupFixture(t) {
         "Signature: 8a477f597d28d172789f06886806bc55\n",
       );
     }
-    prepared.recordArtifacts();
+    prepared.recordArtifacts(
+      extraFile.startsWith("target/")
+        ? {
+            kind: "cargo",
+            reportedFiles: [artifact],
+            buildScriptOutDirs: [],
+          }
+        : { kind: "none" },
+    );
     prepared.release();
     return prepared.cwd;
   }
@@ -1086,7 +1095,11 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
     join(preparedExact.cwd, "target", "CACHEDIR.TAG"),
     "Signature: 8a477f597d28d172789f06886806bc55\n",
   );
-  preparedExact.recordArtifacts();
+  preparedExact.recordArtifacts({
+    kind: "cargo",
+    reportedFiles: [recordedArtifact],
+    buildScriptOutDirs: [],
+  });
   preparedExact.release();
 
   const beforeStat = lstatSync(recordedArtifact, { bigint: true });
@@ -1546,4 +1559,218 @@ test("metadata publication and retirement never unlink occupied temp paths or re
     "replacement-must-survive\n",
   );
   assert.equal(existsSync(srcPath), true);
+});
+
+test("initial-build stray user notes are never adopted into the artifact manifest", (t) => {
+  const { repo, makeMod, call } = setupFixture(t);
+  const modDir = makeMod("first");
+  const added = call(["add", modDir, "--repo", repo]);
+  const removed = call(["remove", "first", "--repo", repo]);
+  const { common } = rootOf(repo);
+  const binRel =
+    process.platform === "win32"
+      ? "target/release/app-bin.exe"
+      : "target/release/app-bin";
+
+  for (const strayRel of [
+    "target/release/notes.txt",
+    "target/notes.txt",
+    "target/release/deps/notes.txt",
+  ]) {
+    const prepared = prepareLaunchWorktree(repo, added.commit);
+    const appBin = join(prepared.cwd, binRel);
+    mkdirSync(join(appBin, ".."), { recursive: true });
+    writeFileSync(appBin, "compiled-binary-payload\n");
+    const strayPath = join(prepared.cwd, strayRel);
+    mkdirSync(join(strayPath, ".."), { recursive: true });
+    writeFileSync(strayPath, "user note written during initial build\n");
+    prepared.recordArtifacts({
+      kind: "cargo",
+      reportedFiles: [appBin],
+      buildScriptOutDirs: [],
+    });
+    prepared.release();
+
+    const receipt = JSON.parse(
+      readFileSync(
+        join(common, "agent-native", "launch-owners", added.commit + ".json"),
+        "utf8",
+      ),
+    );
+    const manifestPath = join(
+      common,
+      "agent-native",
+      "launch-owners",
+      added.commit + "-" + receipt.generation + ".artifacts.json",
+    );
+    assert.equal(existsSync(manifestPath), false);
+    assert.deepEqual(
+      pruneUnusedLaunchCopies(repo, {
+        keepCommit: removed.commit,
+        runningProcesses: () => ({ commands: [], cwds: [] }),
+      }).pruned,
+      [],
+      "Expected initial-build stray file to prevent pruning: " + strayRel,
+    );
+    assert.equal(existsSync(strayPath), true);
+    git(repo, "worktree", "remove", "--force", prepared.cwd);
+  }
+
+  // Without verified build provenance (default kind: "none"), untracked target files are never adopted.
+  const preparedNoProv = prepareLaunchWorktree(repo, added.commit);
+  const untracked = join(preparedNoProv.cwd, binRel);
+  mkdirSync(join(untracked, ".."), { recursive: true });
+  writeFileSync(untracked, "unproven-payload\n");
+  preparedNoProv.recordArtifacts();
+  preparedNoProv.release();
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(untracked), true);
+});
+
+test("git-clean tracked files modified under gitattributes ident normalization are preserved", (t) => {
+  const { repo, makeMod, call, createLauncherCopy } = setupFixture(t);
+  writeFileSync(join(repo, ".gitattributes"), "ident-file.txt ident\n");
+  writeFileSync(join(repo, "ident-file.txt"), "$Id$\n");
+  git(repo, "add", ".gitattributes", "ident-file.txt");
+  git(repo, "commit", "-m", "add ident tracked file");
+
+  const modDir = makeMod("identmod");
+  const added = call(["add", modDir, "--repo", repo]);
+  const removed = call(["remove", "identmod", "--repo", repo]);
+  const launchDir = createLauncherCopy(added.commit);
+
+  // Overwrite with $Id: ...$ content that Git's ident clean filter normalizes back to $Id$.
+  const identPath = join(launchDir, "ident-file.txt");
+  writeFileSync(identPath, "$Id: user-secret-note$\n");
+  assert.equal(git(launchDir, "status", "--porcelain"), "");
+
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(readFileSync(identPath, "utf8"), "$Id: user-secret-note$\n");
+});
+
+test("active-launch release preserves a replacement file installed at the marker path", (t) => {
+  const { repo, makeMod, call } = setupFixture(t);
+  const modDir = makeMod("first");
+  const added = call(["add", modDir, "--repo", repo]);
+  const { common } = rootOf(repo);
+  const activeDir = join(common, "agent-native", "launch-active");
+  const before = new Set(existsSync(activeDir) ? readdirSync(activeDir) : []);
+
+  const prepared = prepareLaunchWorktree(repo, added.commit);
+  const createdNames = readdirSync(activeDir).filter(
+    (name) => !before.has(name),
+  );
+  assert.equal(createdNames.length, 1);
+  const markerPath = join(activeDir, createdNames[0]);
+
+  // Replace the marker with a different inode before release().
+  rmSync(markerPath);
+  writeFileSync(markerPath, "replacement-active-marker\n");
+  prepared.release();
+
+  assert.equal(existsSync(markerPath), true);
+  assert.equal(readFileSync(markerPath, "utf8"), "replacement-active-marker\n");
+});
+
+test("pruneUnusedLaunchCopies protects unrecognized admin-dir files, mutated restore pointers, and unreadable worktree registrations", (t) => {
+  const { root, repo, base, makeMod, call, createLauncherCopy } =
+    setupFixture(t);
+  const modDir = makeMod("first");
+  const added = call(["add", modDir, "--repo", repo]);
+  const removed = call(["remove", "first", "--repo", repo]);
+  const { common } = rootOf(repo);
+  const launchDir = createLauncherCopy(added.commit);
+  const receipt = JSON.parse(
+    readFileSync(
+      join(common, "agent-native", "launch-owners", added.commit + ".json"),
+      "utf8",
+    ),
+  );
+  const adminDir = receipt.gitDir;
+
+  // 1. An unrecognized file inside <common>/worktrees/<name> must prevent pruning and survive.
+  const adminNote = join(adminDir, "notes.txt");
+  writeFileSync(adminNote, "keep admin note\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(launchDir), true);
+  assert.equal(existsSync(adminNote), true);
+  rmSync(adminNote);
+
+  // 2. Corrupt/unreadable <common>/worktrees/<other>/gitdir (silently omitted by git worktree list)
+  //    and invalid/unborn <common>/worktrees/<other>/HEAD must BOTH fail closed.
+  const otherWt = join(root, "other-wt");
+  git(repo, "worktree", "add", "--detach", otherWt, base);
+  const otherAdminDir = join(common, "worktrees", "other-wt");
+  const otherGitdirFile = join(otherAdminDir, "gitdir");
+  const savedOtherGitdir = readFileSync(otherGitdirFile, "utf8");
+  writeFileSync(otherGitdirFile, "");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(launchDir), true);
+  writeFileSync(otherGitdirFile, savedOtherGitdir);
+
+  const otherHeadFile = join(otherAdminDir, "HEAD");
+  const savedOtherHead = readFileSync(otherHeadFile, "utf8");
+  writeFileSync(otherHeadFile, "ref: refs/heads/unborn-missing-branch\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(launchDir), true);
+  writeFileSync(otherHeadFile, savedOtherHead);
+  git(repo, "worktree", "remove", "--force", otherWt);
+
+  // 3. Mutating the quarantined worktree's .git pointer before restore() must keep it in quarantine
+  //    rather than moving it back with broken Git metadata.
+  const quarantineRoot = join(common, "agent-native", "launch-quarantine");
+  let mutateCalls = 0;
+  let mutatedQuarantinedDir = "";
+  const mutatedRestore = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => {
+      mutateCalls += 1;
+      if (mutateCalls === 2) {
+        const slots = readdirSync(quarantineRoot).filter((s) =>
+          s.startsWith(added.commit + "-"),
+        );
+        assert.equal(slots.length, 1);
+        mutatedQuarantinedDir = join(quarantineRoot, slots[0], added.commit);
+        writeFileSync(
+          join(mutatedQuarantinedDir, ".git"),
+          "gitdir: /nonexistent/invalid\n",
+        );
+        return undefined;
+      }
+      return { commands: [], cwds: [] };
+    },
+  });
+  assert.deepEqual(mutatedRestore.pruned, []);
+  assert.equal(existsSync(launchDir), false);
+  assert.equal(existsSync(mutatedQuarantinedDir), true);
 });

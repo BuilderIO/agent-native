@@ -456,37 +456,52 @@ export function isExpectedNativeBranding(
   cwd: string,
   common: string,
   rel: string,
+  gitDir?: string,
 ) {
   const path = join(cwd, rel);
+  const gitShow = (spec: string) =>
+    command(
+      cwd,
+      "git",
+      gitDir ? ["--git-dir", gitDir, "show", spec] : ["show", spec],
+    );
   try {
-    if (realpathSync(path) !== path) return false;
+    const st = lstatSync(path);
+    if (st.isSymbolicLink() || !st.isFile() || realpathSync(path) !== path)
+      return false;
     if (rel === "product.json") {
-      if (existsSync(join(cwd, "product.overrides.json"))) return false;
-      const original = JSON.parse(
-        command(cwd, "git", ["show", "HEAD:product.json"]),
-      ) as Record<string, unknown>;
+      try {
+        lstatSync(join(cwd, "product.overrides.json"));
+        return false;
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") return false;
+      }
+      const original = JSON.parse(gitShow("HEAD:product.json")) as Record<
+        string,
+        unknown
+      >;
       const stockMatch = Object.entries(stockCodeIdentity).every(
         ([key, value]) => original[key] === value,
       );
       if (!stockMatch) return false;
       const expected =
         JSON.stringify({ ...original, ...codeIdentity }, null, 2) + "\n";
-      return read(path) === expected;
+      return readFileSync(path).equals(Buffer.from(expected, "utf8"));
     }
     if (rel === "assets/images/zed_logo.svg") {
-      return read(path) === myEditorLogo;
+      return readFileSync(path).equals(Buffer.from(myEditorLogo, "utf8"));
     }
     if (!rel.startsWith("crates/")) return false;
     const sub = rel.slice("crates/".length);
     const data = join(common, "agent-native", "zed", "data");
     const edits = zedBrandingChanges(data).filter(([file]) => file === sub);
     if (!edits.length) return false;
-    let expected = command(cwd, "git", ["show", "HEAD:" + rel]);
+    let expected = gitShow("HEAD:" + rel);
     for (const [, stock, branded] of edits) {
       if (!expected.includes(stock)) return false;
       expected = expected.replace(stock, () => branded);
     }
-    return read(path) === expected;
+    return readFileSync(path).equals(Buffer.from(expected, "utf8"));
   } catch {
     // coercion-ok: fail closed when native branding cannot be verified against HEAD
     return false;
