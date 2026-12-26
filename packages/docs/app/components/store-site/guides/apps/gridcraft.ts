@@ -267,9 +267,6 @@ export const gridcraft: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Optional Agent-Native mods shown on made-up quote and revenue sheets in GridCraft.",
-      ],
     },
   ],
   launch:

@@ -100,7 +100,7 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. Choose several models with Shift-click in a new thread’s model picker.** Each one works on the same prompt in its own thread and its own copy of the project, and you compare the results yourself.",
+            "**Yes. In a Git project, choose several models with Shift-click in a new thread’s model picker.** Each one works on the same prompt in its own thread and its own copy of the project, and you compare the results yourself.",
           ],
         },
         {
@@ -114,22 +114,12 @@ export const t3: AppGuide = {
             },
           ],
         },
-        {
-          text: [
-            "Finished copies stay on your disk unless you turn on cleanup, so clear them out after a merge.",
-          ],
-        },
       ],
       credit: [
         "Sources: ",
         {
           text: "Worktrees in T3 Code",
           href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/thread-sidebar.md",
-        },
-        ", ",
-        {
-          text: "Cleanup in T3 Code",
-          href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/project-settings.md#storage-cleanup",
         },
         ".",
       ],
