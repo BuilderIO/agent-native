@@ -4466,10 +4466,6 @@ const esES = {
       "Medimos la velocidad de {{app}} {{timed}}. No hemos medido la versión {{checked}}, usada en la mayoría de las comprobaciones de esta página.",
     timedMacDocs:
       "Medimos la velocidad de {{app}} {{timed}} en un Mac. La mayoría de las demás comprobaciones de esta página proceden de su documentación de la versión {{checked}}.",
-    lightroomClassicTimed:
-      "Medimos la velocidad de Lightroom Classic, la aplicación de escritorio incluida en el mismo plan de Adobe. No medimos la aplicación Lightroom más reciente, porque abre la biblioteca de la cuenta con la que se ha iniciado sesión. La nota de velocidad de Lightroom Classic cuenta para la puntuación general de Lightroom.",
-    lightroomClassicGrade:
-      "darktable obtuvo una C, y Lightroom Classic y RawTherapee, una D. darktable fue el más rápido al aclarar las fotos, y Lightroom Classic, al exportarlas. Lightroom Classic tardó mucho más que los demás en mostrar una carpeta nueva, y RawTherapee tardó mucho más en aclarar y exportar las fotos.",
     designAppsTimed:
       "Nuestras notas de velocidad de FigCraft y OpenPencil comparan solo esas dos aplicaciones, con un único diseño grande de 9704 capas. Con un archivo pequeño, la diferencia puede notarse mucho menos. FigCraft se ejecutó en el navegador desde una copia en un Mac alquilado, así que sus tiempos no incluyen la carga de la aplicación web. Figma y Agent-Native Design no formaron parte de esa prueba.",
     databaseAppsTimed:
@@ -4492,6 +4488,10 @@ const esES = {
     reference: "App de referencia",
     referenceNote:
       "App de referencia (—): esta app define el formato de archivo. Sus 100 puntos en Compatibilidad cuentan en General, pero no son el resultado de una prueba y no cuentan en el porcentaje probado.",
+    recheckLightroom:
+      "En este momento, Rendimiento no cuenta en General para Lightroom Classic, RawTherapee y darktable porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que la nota de Lightroom subió y la de darktable bajó.",
+    recheckLightroomOnly:
+      "En este momento, Rendimiento no cuenta en General para Lightroom Classic, RawTherapee y darktable porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que la nota de Lightroom subió.",
     recheckAutoCAD:
       "En este momento, Rendimiento no cuenta en General para AutoCAD y CADCraft porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que la nota de AutoCAD subió y la de CADCraft bajó.",
     borderline: "en el límite",
