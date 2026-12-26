@@ -555,6 +555,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Choose Layout → Weigh copies and enter the paper weight in grams per square meter, the number of copies and the sides to print.",
   },
+  "soundcraft-select-alternates": {
+    intro:
+      "Give a steady MIDI beat a softer offbeat without selecting each note by hand.",
+    points: [
+      "SoundCraft counts each pitch separately, so a kick between two hi-hat hits won’t throw off the pattern.",
+      "Press Escape before editing to get your previous selection back, or undo a velocity change afterward.",
+    ],
+    howTo:
+      "In the MIDI editor, choose Event → Select alternates. Choose Vel −10 to soften the selected hits.",
+  },
+  "soundcraft-strum-chords": {
+    intro:
+      "Make a MIDI chord sound more like a strum by spreading its notes a little apart.",
+    points: [
+      "Choose whether the low or high note starts first and set the gap in ticks.",
+      "Select notes to limit the edit. With no selection, the edit applies to all chords in the clip.",
+    ],
+    howTo:
+      "Choose Event → Strum chords in the MIDI editor. Choose Apply strum to commit the change or press Escape to cancel.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
