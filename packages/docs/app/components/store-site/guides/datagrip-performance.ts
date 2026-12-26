@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const times =
-  "On PostgreSQL, DBeaver saved about 16 seconds exporting two million rows to CSV. DataGrip saved about 19 seconds loading 50,000 rows for browsing.";
+  "If you browse large PostgreSQL results, DataGrip got the rows on screen about 19 seconds sooner. For large CSV exports, DBeaver finished about 16 seconds sooner.";
 // These go right at the result.
 const tested =
   "We timed four jobs on the same PostgreSQL 16.4 database: running a join, loading 50,000 rows, exporting 2,000,000 rows to CSV and listing 5,000 tables. We didn’t time starting the apps, typing queries, editing data or other databases.";

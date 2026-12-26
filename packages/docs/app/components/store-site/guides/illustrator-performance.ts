@@ -119,9 +119,9 @@ export const inkscapeTrial: Trial = {
   platform: "linux",
   graded: true,
   summary:
-    "On Linux, turning the island’s 4,562 red patches black took 23.8 seconds in Inkscape and 4.7 seconds in VectorCraft. This separate test sets Inkscape’s grade. VectorCraft keeps its Mac grade.",
+    "On Linux, changing a color across a detailed map took about 24 seconds in Inkscape and five in VectorCraft. That wait adds up when you try several color schemes.\n\nThis comparison sets only Inkscape’s grade. VectorCraft keeps its Mac grade, and the browser blocked SVG-Edit’s Save As window on Linux.",
   method:
-    "On December 26, 2026, we timed Inkscape 1.4.3 and VectorCraft 0.25.3 in its web edition on the same Linux machine with an NVIDIA L4. VectorCraft ran in Chrome for Testing 159.0.8154.112. We alternated which app went first over three rounds and used the middle time for each job. Each app opened a fresh copy of the 35 MB map, saved it as an SVG in its original colors and then recolored the island. SVG-Edit opened the map on Linux, but the browser blocked its Save As window. We kept all three Mac grades separate from these times.",
+    "On December 26, 2026, we timed Inkscape 1.4.3 and VectorCraft 0.25.3 in its web edition on the same Linux machine with an NVIDIA L4. VectorCraft ran in Chrome for Testing 159.0.8154.112. We alternated which app went first over three rounds and used the middle time for each job. Each app opened a fresh copy of the 35 MB map, saved it as an SVG in its original colors and then changed the island’s 4,562 red patches to black (23.8 seconds in Inkscape and 4.7 in VectorCraft). SVG-Edit opened the map on Linux, but the browser blocked its Save As window. We kept all three Mac grades separate from these times.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/drawing-pair/linux.md",
   images: [],

@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const times =
-  "On MySQL, TablePlus loaded 50,000 rows in under a second while DBeaver took about 21 seconds. For a two-million-row CSV export, DBeaver saved about 22 seconds.";
+  "TablePlus made browsing a large MySQL result much quicker. The rows appeared in under a second, while DBeaver took about 21 seconds.\n\nFor large CSV exports the advantage switched to DBeaver, which finished about 22 seconds sooner.";
 // These go right at the result.
 const tested =
   "We timed four jobs on the same MySQL 8.4.9 database: running a join, loading 50,000 rows, exporting 2,000,000 rows to CSV and listing 5,000 tables. We didn’t time starting the apps, typing queries, editing data or other databases.";

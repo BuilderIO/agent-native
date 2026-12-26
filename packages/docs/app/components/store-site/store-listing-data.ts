@@ -672,7 +672,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   svgedit: {
     alternative: "Adobe Illustrator",
     overview:
-      "SVG-Edit is a free, open-source alternative to Adobe Illustrator for drawing icons, diagrams and illustrations in your browser. It works directly with SVG, so your artwork stays sharp from a small toolbar icon to a large display.",
+      "SVG-Edit is a free, open-source browser editor for quick changes to SVG icons and diagrams. You can edit individual shapes or the code behind them and keep edges sharp at any size.",
     features: [
       "Draw icons, diagrams and illustrations in the browser",
       "Open an existing SVG graphic and keep editing",
