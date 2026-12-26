@@ -173,9 +173,8 @@ describe("AgentNativeI18nProvider locale loading", () => {
             newValue: "de-DE",
           }),
         );
-        await new Promise((resolve) => setTimeout(resolve, 20));
       });
-      expect(container.textContent).toBe(expected);
+      await vi.waitFor(() => expect(container.textContent).toBe(expected));
     },
   );
 });
