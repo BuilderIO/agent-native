@@ -23,6 +23,16 @@ import { toast } from "sonner";
 
 import { CreateFolderDialog } from "@/components/library/create-folder-dialog";
 import { ShareRecordingDialog } from "@/components/player/share-dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import {
   ContextMenu,
@@ -41,6 +51,7 @@ import {
   useRecordingsCount,
   useTrashRecording,
   useArchiveRecording,
+  useSetRecordingsVisibility,
   useRestoreRecording,
   useMoveRecording,
   useAddRecordingToSpace,
@@ -59,10 +70,15 @@ import {
   LocalCopyInUseError,
   retryRecordingUploadFromBackup,
 } from "@/lib/recording-retry";
+import { sendRecordingVisibility } from "@/lib/recording-visibility-batch";
 import { cn } from "@/lib/utils";
 import { resolveVideoMimeType } from "@/lib/video-metadata";
 
-import { BulkActionToolbar, type BulkMoveTarget } from "./bulk-action-toolbar";
+import {
+  BulkActionToolbar,
+  type BulkMoveTarget,
+  type BulkVisibility,
+} from "./bulk-action-toolbar";
 import { DroppedUploadCard } from "./dropped-upload-card";
 import { AppEmptyState, EmptyState } from "./empty-state";
 import { FilterChips, type FilterChip } from "./filter-chips";
@@ -212,6 +228,7 @@ export function LibraryGrid({
   const selectionMode = selected.size > 0;
   const [sharingRec, setSharingRec] = useState<RecordingSummary | null>(null);
   const [createFolderOpen, setCreateFolderOpen] = useState(false);
+  const [confirmPublicOpen, setConfirmPublicOpen] = useState(false);
   const [createFolderTarget, setCreateFolderTarget] =
     useState<CreateFolderTarget | null>(null);
   const [isBulkPending, setIsBulkPending] = useState(false);
@@ -407,6 +424,7 @@ export function LibraryGrid({
   const trashRecording = useTrashRecording();
   const archiveRecording = useArchiveRecording();
   const restoreRecording = useRestoreRecording();
+  const setVisibility = useSetRecordingsVisibility();
   const moveRecording = useMoveRecording();
   const addRecordingToSpace = useAddRecordingToSpace();
   const canManageRecordings = view !== "shared";
@@ -649,6 +667,58 @@ export function LibraryGrid({
     }
   };
 
+  const setSelectedVisibility = async (visibility: BulkVisibility) => {
+    const targets = selectedRecordings;
+    const notLoaded = selected.size - targets.length;
+    if (selected.size === 0) return;
+    setIsBulkPending(true);
+    try {
+      const { succeededIds, failedCount, firstError, heldForRedactions } =
+        await sendRecordingVisibility(targets, visibility, (resourceIds) =>
+          setVisibility.mutateAsync({
+            resourceType: "recording",
+            resourceIds,
+            visibility,
+          }),
+        );
+      if (succeededIds.length > 0) {
+        toast.success(
+          t("libraryGrid.clipsVisibilityChanged", {
+            count: succeededIds.length,
+            visibility: t(`shareUi.visibility.${visibility}.label`),
+          }),
+        );
+        setSelected((prev) => {
+          const next = new Set(prev);
+          succeededIds.forEach((id) => next.delete(id));
+          return next;
+        });
+      }
+      if (heldForRedactions > 0) {
+        toast.warning(t("shareDialog.redactionsPendingTitle"), {
+          description: t("libraryGrid.clipsVisibilityHeldForRedactions", {
+            count: heldForRedactions,
+          }),
+        });
+      }
+      if (failedCount + notLoaded > 0) {
+        toast.error(
+          t("libraryGrid.clipsVisibilityFailed", {
+            count: failedCount + notLoaded,
+          }),
+          { description: firstError ?? undefined },
+        );
+      }
+    } finally {
+      setIsBulkPending(false);
+    }
+  };
+
+  const requestSelectedVisibility = (visibility: BulkVisibility) => {
+    if (visibility === "public") setConfirmPublicOpen(true);
+    else void setSelectedVisibility(visibility);
+  };
+
   const moveSelected = (targetFolderId: string | null) =>
     moveRecordings(selectedIds, targetFolderId);
 
@@ -801,6 +871,26 @@ export function LibraryGrid({
           }}
         />
       )}
+      <AlertDialog open={confirmPublicOpen} onOpenChange={setConfirmPublicOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {t("libraryGrid.makePublicTitle", { count: selected.size })}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {t("libraryGrid.makePublicDescription")}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => void setSelectedVisibility("public")}
+            >
+              {t("libraryGrid.makePublicAction")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <CreateFolderDialog
         open={Boolean(createFolderTarget) || createFolderOpen}
         onOpenChange={(open) => {
@@ -1212,6 +1302,7 @@ export function LibraryGrid({
                   }
                 }}
                 onMove={canMoveSelection ? moveSelected : undefined}
+                onSetVisibility={requestSelectedVisibility}
                 onCreateFolder={() => {
                   setCreateFolderTarget({
                     kind: "bulk",

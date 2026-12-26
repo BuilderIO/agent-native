@@ -1352,6 +1352,14 @@ const messages = {
     archived: "Archivé",
     clipsArchived: "{{count}} clips archivés",
     clipsArchiveFailed: "{{count}} clips n’ont pas pu être archivés",
+    setVisibilitySelected: "Définir la visibilité de {{count}} clips",
+    clipsVisibilityChanged: "{{count}} clips définis sur {{visibility}}",
+    clipsVisibilityFailed: "{{count}} clips n’ont pas pu être modifiés",
+    clipsVisibilityHeldForRedactions:
+      "{{count}} clips ont des caviardages qui ne sont pas encore appliqués et n’ont pas été modifiés. Appliquez-les d’abord dans l’éditeur.",
+    makePublicTitle: "Rendre {{count}} clips publics ?",
+    makePublicDescription: "Toute personne disposant du lien pourra les voir.",
+    makePublicAction: "Rendre publics",
     clipsMovedToTrash: "{{count}} clips déplacés vers la corbeille",
     clipsTrashFailed:
       "{{count}} clips n’ont pas pu être déplacés vers la corbeille",
