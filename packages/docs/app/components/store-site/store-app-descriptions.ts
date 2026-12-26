@@ -11,7 +11,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   photocraft: [
     "PhotoCraft is a free, open-source photo editor for retouching portraits, combining photos and designing graphics. Its layers keep photos, text and artwork separate, so you can change one part of a composition without rebuilding the rest.",
-    "Give a portrait a softer look, bring detail back into a landscape or create a series of posters with the same artwork and different headlines. PhotoCraft gives you control over everything from the color of the whole image to the edge of a single mask.",
+    "If you make posters, reuse the artwork and change just the headline. For portraits and landscapes, adjust color across the whole image or paint a mask to soften skin or bring out shadow detail.",
     "PhotoCraft is in early alpha. Save often and keep your original PSDs, because some files look different in PhotoCraft than in Photoshop.",
   ],
   figcraft: [
@@ -110,9 +110,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "You’ll need a Mac with Apple silicon running macOS Tahoe or later. Recent files can appear in other copies of Compositor. Keep the original project if you export a Photoshop file, since text can turn into pixels.",
   ],
   designcraft: [
-    "DesignCraft is a free page layout app for books, magazines and reports. Get installs the web edition.",
+    "DesignCraft is a free layout app for people making newsletters, magazines and reports to share as PDFs. Get installs the web edition.",
     "Lay out a magazine story in two columns and link the last column to a text frame on the next page. Add a paragraph near the top and the extra lines flow onto the next page.",
-    "DesignCraft is still in pre-alpha. It can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
+    "DesignCraft is still in pre-alpha and can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
   ],
   immich: [
     "Immich gives you a private library for photos and videos. The Agent-Native edition keeps the library on one Linux computer and needs Docker on a 64-bit Intel or AMD machine.",
@@ -217,9 +217,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "For help drafting slides with Claude Code or Codex, you’ll need the separate terminal edition, Node.js and a terminal that stays open while you work.",
   ],
   pdfcraft: [
-    "PdfCraft is a free PDF editor for assembling documents to share. This web edition saves a new copy in Downloads.",
-    "Combine a cover letter and scanned receipts, rotate a sideways receipt and delete blank pages. Keep signed originals because editing can invalidate a signature.",
-    "Don’t rely on PdfCraft to redact sensitive information. The command-line tool can leave hidden text in picture descriptions, and the Mac app can erase a whole photo. Give the command-line tool a new filename or it will overwrite the original.",
+    "PdfCraft is a free PDF editor for assembling documents to share. Saving puts a new copy in Downloads.",
+    "Combine files, rotate sideways pages and delete blanks. Keep signed originals because editing can invalidate a signature.",
+    "Don’t rely on PdfCraft to redact sensitive information. Its Mac app can erase an entire photo and its command-line tool can leave hidden text in picture descriptions.",
+    "Give the command-line tool a new filename or it will overwrite the original.",
   ],
   univer: [
     "Univer Sheets is a free spreadsheet for lists and calculations you keep on one Mac. It saves each edit as you finish it.",

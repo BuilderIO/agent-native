@@ -35,7 +35,7 @@ export const figcraft: AppGuide = {
     ],
   },
   edition: "Tested December 2026 · FigCraft web edition 0.20.0 · Alpha",
-  choice: "A free, open-source Figma alternative for Mac, Windows and Linux",
+  choice: "A free, open-source alternative to Figma",
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
   slides: [

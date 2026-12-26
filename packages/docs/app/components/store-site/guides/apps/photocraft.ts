@@ -12,25 +12,25 @@ export const photocraft: AppGuide = {
   description:
     "PhotoCraft brings Photoshop’s layout, shortcuts and PSD workflow to a free early-alpha editor, without Photoshop plug-ins, Generative Fill or clean one-click cutouts.",
   intro:
-    "Photoshop users can keep their brush and move shortcuts, and the layers and masks are where you expect them. Try a copy of a layered file before trusting PhotoCraft with a client handoff.",
+    "PhotoCraft is a free editor for layered photos and graphics. It suits personal projects where you have time to check a PSD before sharing it.",
   verdict: {
     intro:
-      "Photoshop users will recognize the panels and shortcuts. **PhotoCraft covers everyday edits, but lacks Photoshop plug-ins and Generative Fill.** Its makers call it early alpha. Get installs the web edition. Most editing examples here use the Mac app.",
+      "PhotoCraft is a free editor for retouching photos and combining pictures and text in layers. **It’s a good fit for personal projects** if you can work without Photoshop plug-ins and Generative Fill.",
     good: [
-      "**A teammate can still edit your poster text in Photoshop.** The city name we changed in PhotoCraft’s Mac app stayed editable in the PSD. Photoshop also reopened all 26 small sample files, where our only edit was an empty layer. Of the 22 we could compare, 17 looked right in both apps and kept that layer. Check masks, pattern fills, Hue/Saturation layers, artboards, 32-bit color and clipped layers with blend modes. PhotoCraft may show them differently.",
-      "**It costs nothing, and you don’t need an account.** With a year’s commitment, Photoshop is $22.99 a month in the US, or $19.99 in a plan with Lightroom. PhotoCraft is open source, with versions for Mac, Windows and Linux. Its documentation says it works offline too.",
+      "**A teammate can still edit simple text in Photoshop.** The city name we changed on a poster stayed editable when we sent the PSD back.",
+      "**PhotoCraft is free and open source, with no account required.** Its makers offer Mac, Windows and Linux versions and say you can work offline.",
     ],
     bad: [
-      "**Crashes and slowdowns still happen.** People report it closing while they work, including one on Windows who was merging layers in version 0.24.6. Save often and keep the original file. If it feels slow, check that it’s using your graphics card and has enough memory.",
-      "**Cutouts and big removals take handwork.** In PhotoCraft’s Mac app, one click left most of the background around an owl, while Photoshop’s cutout came out clean. Removing a bus left a rough patch you’d have to rebuild with the Clone Stamp. A small star on a soft background disappeared cleanly.",
-      "**Fast lines with a small, hard brush can look jagged.** A quick mouse stroke that was smooth in Photoshop came out as short, straight pieces in PhotoCraft’s Mac app. Big soft brushes were fine. We haven’t tested a pen, so try yours first if you draw for a living.",
+      "**Save often and keep the original.** People report crashes while editing, including when merging layers, and slowdowns in menus and adjustments.",
+      "**Cutouts and big removals take handwork.** A small star disappeared cleanly, but removing a bus left a rough patch to repair with the Clone Stamp.",
+      "**Quick curves can look jagged.** A small hard brush left corners where Photoshop drew a smooth line, though big soft brushes were fine.",
     ],
   },
   edition:
     "Tested December 2026 · PhotoCraft 0.24.6 (web and Mac) · Early alpha",
   choice: "A free, open-source alternative to Photoshop",
   reason:
-    "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, keyboard shortcuts and layer controls cover much of the same ground. Photoshop plug-ins are the biggest exception.",
+    "PhotoCraft keeps familiar Photoshop shortcuts and layer controls, but Photoshop plug-ins won’t run.",
   window: {
     src: "/store-preview/guides/photocraft/photocraft-color-off.webp",
     width: 2000,
@@ -81,7 +81,7 @@ export const photocraft: AppGuide = {
   },
   compatibility: {
     heading: "Will your old PSDs look the same?",
-    body: "Not always. In small sample files, text, Levels and Curves looked right in PhotoCraft’s Mac app. Check pattern fills, Hue/Saturation layers, masks, and layers that combine blend modes with clipping, along with 32-bit files and artboards. Try a few of your own files before you switch.",
+    body: "Text, Levels and Curves looked right in our small Mac samples. Check masks, pattern fills, Hue/Saturation layers, clipping with blend modes, 32-bit files and artboards before switching.",
     evidence: {
       label: "See all 26 results",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
@@ -91,15 +91,18 @@ export const photocraft: AppGuide = {
   headline: "How much Photoshop muscle memory carries over?",
   body: "**The brush and move shortcuts are the same as Photoshop’s, and each layer sits beside its mask.** You can start editing without relearning the basics.",
   result:
-    "Masks stay editable after you close a PhotoCraft project in the Mac app. If you cut away too much hair today, you can paint it back tomorrow without starting over.",
-  snag: "The picture on screen can lag behind your edit. In the Mac app, a mask we’d turned off still looked switched on, though the exported picture was right. Reopening the project fixes the view.",
+    "Get installs the web app, where we checked Photoshop templates. We used the Mac app for the poster, brushes, masks and cutouts.",
+  snag: "We could reopen a project and paint on the same mask again. A mask we turned off still looked active until we reopened the project, though the export was right.",
   proof: "painting-on-a-saved-photocraft-mask",
   comparison: "Features",
   tradeoff:
-    "Curves, masks and blend modes cover most everyday color work. **Batch retouching is harder to move.** Photoshop plug-ins won’t load, and actions can stop at a command PhotoCraft doesn’t support.",
+    "Curves, masks and blend modes cover everyday color work. **Batch retouching is harder to move** because Photoshop plug-ins won’t load and actions can stop at an unsupported command.",
   takeaway:
-    "**Switch if you edit photos for yourself and can live with an early alpha.** Save often, because people still report crashes. PhotoCraft can also be a second editor for PSDs. Keep the original and check how each one looks first.\n\n**Stay with Photoshop if you depend on plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** When we swapped a picture in a warped Smart Object in PhotoCraft’s Mac app, the new picture came out flat. A free editor gets expensive quickly if you have to redo that work by hand.",
+    "**Try PhotoCraft for personal projects or as a second PSD editor.** It’s in early alpha, so save often, keep your originals and check the results before sharing.\n\n**Keep Photoshop for plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** When we swapped a picture in a warped Smart Object, the new picture came out flat.",
   method: [
+    [
+      "On a yearly US plan, Photoshop costs $22.99 a month on its own or $19.99 a month with Lightroom. If PhotoCraft feels slow, check its graphics card and memory settings.",
+    ],
     [
       "Photoshop is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
@@ -174,7 +177,7 @@ export const photocraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Big soft brushes are as smooth as Photoshop’s. **Quick curves with a small hard brush can come out as short, straight pieces**, while Photoshop keeps them smooth. That matters most if you ink or letter by hand. We only used a mouse, so try your own pen before you switch.",
+            "**Big soft brushes gave us smooth strokes, but quick curves with a small hard brush came out angular.** If you ink or letter by hand, try your pen first because we only used a mouse.",
           ],
         },
         {
@@ -215,12 +218,17 @@ export const photocraft: AppGuide = {
       blocks: [
         {
           text: [
-            "This is the feature we’d miss most. Photoshop’s one click separates the owl from the background and keeps the wispy feathers. **PhotoCraft’s Mac app left much of the background attached.** Drawing a box around the owl helps, but it trims the fine feathers along the face, and you’d still have to erase what’s behind the head and between the ears. For hair, fur or feathers, expect to paint the mask by hand. If you mostly need cutouts and have a recent Mac, try ",
+            "**Expect to paint around hair, fur and feathers by hand.** Photoshop kept the wispy feathers in one click, while PhotoCraft left much of the background attached.",
+          ],
+        },
+        {
+          text: [
+            "Drawing a box around the owl helped, but it trimmed the feathers along the face and left patches behind the head and between the ears. On a recent Mac, try ",
             {
               text: "Compositor",
               href: "/apps/reviews/compositor/#cutouts",
             },
-            ", which is also free. It took away nearly all of the background behind the same owl.",
+            ", a free editor that removed nearly all the background behind the same owl.",
           ],
         },
         {
@@ -261,7 +269,7 @@ export const photocraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Small ones, yes. **For large objects, expect to finish the repair by hand.** Where Photoshop filled the gap with convincing ground, PhotoCraft left a visible outline and a repeating texture.",
+            "**Small spots are easy, but larger objects can leave a visible outline.** Photoshop filled the gap with convincing ground while PhotoCraft repeated the same texture.",
           ],
         },
         {
@@ -386,9 +394,9 @@ export const photocraft: AppGuide = {
     "template-test": {
       heading: "Could a teammate pick up the PSD in Photoshop?",
       result:
-        "Yes, for simple text. A word changed in PhotoCraft for Mac stays editable in Photoshop, with its font, size and letter spacing intact. On the poster we checked, it sat a hair farther left than the same change made in Photoshop.",
+        "**Yes for simple text.** The word we changed on a poster stayed editable in Photoshop with the same font, size and letter spacing, though it sat a little farther left.",
       advice:
-        "You’d never notice on a travel poster, but you might on a business card. Editing the type in Photoshop settles it into place. For a print job, proof the final layout in the app that will produce it.",
+        "A shift that’s hard to see on a poster can stand out on a business card. Editing the type in Photoshop settled it into place, so proof the final layout in the app you’ll print from.",
       evidence: {
         label: "See the typography comparison",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",

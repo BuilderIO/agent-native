@@ -7,15 +7,15 @@ export const t3: AppGuide = {
   path: "/apps/reviews/t3/",
   title: "T3 Code review 2027: Can it replace Conductor?",
   description:
-    "T3 Code is a free, open-source inbox for your coding agents on Mac, Windows and Linux, with phone apps for iPhone and Android. It has no hosted version, so agents stop when your computer does.",
+    "T3 Code brings your coding agents into one inbox. You can follow their work from your phone, but your computer has to stay on.",
   intro:
-    "T3 Code brings the coding agents that need your attention to the top of one inbox, even when you’re checking in from your phone.",
+    "T3 Code is a free, open-source inbox for coding agents on Mac, Windows and Linux, with phone apps, for people juggling several agent jobs who want the one needing an answer at the top. It has no hosted version, so agents stop when your computer does, unlike Conductor Cloud.",
   verdict: {
     intro:
       "**T3 Code is a good fit if you juggle several coding jobs and want to know which one needs an answer.** A busy conversation drops out of the way and comes back when the agent finishes or has a question. If you’re moving from Conductor, check where each agent will edit files.\n\nT3 Code starts in your existing project unless you choose a separate copy.",
     good: [
       "**You can change agents in the middle of a job.** T3 Code’s docs say you can start with Claude Code and hand the conversation to Codex. Long chats get shortened and attachments stay behind, so send any files the next agent needs.",
-      "**You can answer an agent from your phone.** There are versions for Mac, Windows and Linux, and apps for iPhone and Android. From your phone you can start a task, read the changes and approve an agent’s next step.\n\nConductor needs a Mac, and its phone app is for iPhone only.",
+      "**You can answer an agent from your phone.** On iPhone or Android, you can start a task, read the changes and approve an agent’s next step.\n\nConductor needs a Mac, and its phone app is for iPhone only.",
       "**The desktop app is free and open source.** Agent subscriptions are separate. T3 Connect lets you reach up to three computers for free.\n\nFor more, pay for T3 Chat or set up the connection yourself.",
     ],
     bad: [
@@ -26,8 +26,7 @@ export const t3: AppGuide = {
   },
   edition:
     "Checked December 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows and Linux",
-  choice:
-    "A free, open-source alternative to Conductor for Mac, Windows and Linux",
+  choice: "A free, open-source alternative to Conductor",
   reason:
     "T3 Code lets you change agents in the middle of a job and carry on from your phone. **It runs on Mac, Windows and Linux, with iPhone and Android apps.**",
   window: {
@@ -42,7 +41,7 @@ export const t3: AppGuide = {
   body: "**T3 Code puts the conversation first.** You can bring up changed files, a terminal or a browser as needed. Conductor gives each task a workspace with the changes and pull request beside the chat.",
   result:
     "If you often have several agents running, T3 Code’s list saves you from checking on each one. Whatever needs you is at the top.",
-  snag: "Can’t find the commit and pull request buttons? In Settings, open Appearance, then Thread details, and turn on Git actions.",
+  snag: "Commit and pull request buttons can be turned on in Settings if you don’t see them.",
   comparison: "Features: can T3 Code replace Conductor?",
   tradeoff:
     "Both apps let you run agents side by side, review their edits and merge a pull request. **What you give up is Conductor Cloud.** To close your laptop while a job runs, you’ll need to run T3 Code on a different computer or server that stays on.",
@@ -147,7 +146,7 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "To set it up, turn on T3 Connect under Sharing & access on your computer, then sign in with the same account on your phone or iPad. You can reach up to three computers for free, and your phone doesn’t count toward that limit.",
+            "T3 Connect links your phone to your computer when you sign in with the same account on both. You can reach up to three computers for free, and your phone doesn’t count toward that limit.",
           ],
         },
         {

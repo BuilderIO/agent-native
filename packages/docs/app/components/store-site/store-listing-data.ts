@@ -299,7 +299,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   pdfcraft: {
     alternative: "Adobe Acrobat",
     overview:
-      "PdfCraft is a free, open-source alternative to Adobe Acrobat for reviewing PDFs and assembling files to share. Mark up a draft or combine several documents into one packet without returning to the apps that made them.",
+      "PdfCraft is a free, open-source PDF editor for reviewing drafts and combining files. Use another tool to remove sensitive information because text can remain hidden in the file.",
     features: [
       "Read and review PDF documents",
       "Mark up a draft with comments",
@@ -600,7 +600,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   photocraft: {
     alternative: "Adobe Photoshop",
     overview:
-      "PhotoCraft is a free, open-source alternative to Adobe Photoshop for editing photos, combining images and creating graphics. Layers let you change one part of the image while keeping the rest intact.",
+      "PhotoCraft is a free, open-source alternative to Photoshop for people who retouch photos or make posters. Layers keep text and artwork editable, but you’ll need Photoshop if you rely on its plug-ins.",
     features: [
       "Edit photos and touch up portraits",
       "Replace the sky in a landscape",
@@ -715,7 +715,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   designcraft: {
     alternative: "Adobe InDesign",
     overview:
-      "DesignCraft is a free, open-source alternative to Adobe InDesign for laying out books, magazines and reports with many pages. Text flows through columns and onto the next page as your story changes length.",
+      "DesignCraft is a free, open-source alternative to InDesign for laying out books, magazines and reports. It works best when you can send a PDF and keep editing in DesignCraft.",
     features: [
       "Lay out books, magazines and reports",
       "Place text and images in precise page layouts",
