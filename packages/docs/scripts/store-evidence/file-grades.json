@@ -75,6 +75,7 @@
   },
   "datagrip": {
     "label": "Published SQL files opened in the query editor",
+    "openingOnly": true,
     "total": 10,
     "passed": {
       "DbGate": 10
@@ -85,6 +86,7 @@
   },
   "tableplus": {
     "label": "Published SQL files opened in the query editor",
+    "openingOnly": true,
     "total": 10,
     "passed": {
       "DbGate": 10

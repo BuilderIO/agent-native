@@ -233,11 +233,18 @@ it("credits Neon Drive once when the review repeats its opening picture", () => 
   const review = reviewFor("vectorcraft");
   assert.isDefined(review);
   // oracle-change: The live review opens with a recording. Exercise a repeated credited still explicitly.
-  const poster = review.slides?.find(
+  const poster = review.slides.find(
     (slide) => slide.src === "/store-preview/apps/vectorcraft.webp",
   );
   assert.isDefined(poster);
-  const repeated = { ...review, window: poster, slides: [poster] };
+  const { src, alt, width, height } = poster;
+  assert.isDefined(width);
+  assert.isDefined(height);
+  const repeated = {
+    ...review,
+    window: { src, alt, width, height },
+    slides: [poster],
+  };
   const html = render(<StoreReview {...reviewReport(repeated)} />);
   // oracle-change: The credit names the author and the license.
   expect(html.match(/>VectorCraft contributors</g)).toHaveLength(1);
