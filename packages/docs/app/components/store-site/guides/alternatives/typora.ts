@@ -102,8 +102,8 @@ export const typoraAlternatives: AlternativesGuide = {
           "**It’s free, with nothing to unlock.** There’s no trial or license to move between computers, and anyone can read or change its code.",
         ],
         bad: [
-          "**It can lose table text without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Saving a title change on the formatted page erased them for good; Undo didn’t bring them back. Work on copies first. Editing in source view (Ctrl+E on Linux) kept the text.",
-          "**Check a web page before publishing it.** An exported page can link to a picture that exists only on your own computer. Anyone opening that page elsewhere would need a copy of the picture and a link that points to it.",
+          "**It can lose table text without warning.** Saving after a title change can erase extra cells in rows wider than their headings for good, and Undo doesn’t bring them back, so work on copies first; editing in source view (Ctrl+E) first kept the text.",
+          "**Check a web page before publishing it.** An exported page can link to a picture that exists only on your own computer, so anyone opening it elsewhere would miss the picture.",
           "**A Word file takes extra setup.** MarkText’s guide says to install a free tool called Pandoc and switch on its menu in settings.",
           "**Your Mac may block MarkText at first.** A Mac’s command-line check rejected the MarkText download, so we tested MarkText on Linux.",
         ],
@@ -124,7 +124,7 @@ export const typoraAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is MarkText actively maintained again?",
-            a: "**Yes, after a long pause.** Following a gap of more than four years, MarkText resumed releasing finished versions in May 2026, with version 0.24.0 out on December 1, 2026.",
+            a: "**Yes, after a long pause.** Releases resumed in May 2026 after a gap of more than four years, most recently in December 2026.",
             sources: [
               [
                 "MarkText’s releases",
@@ -169,13 +169,13 @@ export const typoraAlternatives: AlternativesGuide = {
           "**Zettlr is the stronger choice for theses, books and cited work, though it takes more setup and leaves some Markdown symbols and tables looking like plain text.**",
         good: [
           "**A folder can become a book.** Zettlr’s guide says you can keep each chapter in its own file, turn the folder into a project, and save them in the order you choose as one finished document.",
-          "**You can cite a source as you write.** On Linux, typing @ and part of an author’s name brings up matching entries from a library, and Zettlr’s guide explains how to connect one exported from Zotero.",
+          "**You can cite a source as you write.** Typing @ and part of a name brings up matching entries from a library you connect from Zotero, as its guide explains.",
           "**Word export needs no extra installation.** Zettlr’s guide says it includes Pandoc, the tool you’d have to install separately for Typora. It can also turn Word documents into Markdown.",
         ],
         bad: [
           "**A PDF laid out like a printed paper takes extra setup.** Zettlr’s guide says it makes a simple PDF on its own. For more control over the layout, you usually need a free program called LaTeX.",
           "**It takes some learning.** Citations, projects and export profiles each have their own settings. If all you want is a page to write on, that’s a lot to walk past.",
-          "**A table can look unfinished.** On Linux, Zettlr showed some tables as plain text.",
+          "**A table can look unfinished.** Some tables showed as plain text on Linux.",
         ],
         quotes: [
           {
@@ -200,7 +200,7 @@ export const typoraAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How close is Zettlr’s view to Typora’s?",
-            a: "**Not as seamless.** You can choose which elements display in finished form, but some Markdown symbols stayed visible in testing, and a picture sized with an HTML tag appeared as code.",
+            a: "**Not as seamless.** You can choose which elements display in finished form, but some symbols stay visible and a picture sized with an HTML tag appears as code.",
             sources: [
               [
                 "Zettlr’s guide",

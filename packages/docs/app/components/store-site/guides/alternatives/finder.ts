@@ -124,7 +124,7 @@ export const finderAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Its ZIPs leave out linked files, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working.",
-          "**Check the destination after a move.** Dragging worked on our Mac. You can also copy files to the other pane from the menu.",
+          "**Check the destination after a move.** Dragging worked in our tests. You can also copy files to the other pane from the menu.",
           "**Return does something different.** RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
         ],
         quotes: [
@@ -209,7 +209,7 @@ export const finderAlternatives: AlternativesGuide = {
           "**You can browse a ZIP before unpacking it.** muCommander opens a ZIP as a folder, and it can also make a ZIP from the files you mark.",
         ],
         bad: [
-          "All ten file copies we tried in muCommander stopped partway. We don’t know why, so we haven’t graded it.",
+          "**File copies stopped partway in our tests.** We don’t know why, so we haven’t graded it.",
           "**The space bar marks the file instead of previewing it.** muCommander’s shortcut list gives Space to marking a file and F3 to its viewer.",
           "**You set color tags in Finder.** muCommander’s code shows that it can copy existing Mac color tags, but you still set them in Finder.",
           "**It has a folders tree, not Finder columns.** The tree shows your folder hierarchy beside the list instead.",
