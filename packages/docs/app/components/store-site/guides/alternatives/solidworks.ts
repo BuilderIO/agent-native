@@ -10,7 +10,7 @@ export const solidworksAlternatives: AlternativesGuide = {
     "A STEP copy carries the shape but leaves the design history behind. SolidCraft suits parts you plan to print, while FreeCAD goes further with shop drawings and machining.",
   original: {
     intro:
-      "SOLIDWORKS Design Standard links parts to assemblies and the drawings a shop uses.",
+      "SOLIDWORKS Design Standard **links parts to assemblies** and the drawings a shop uses.",
     slides: [
       {
         src: "/store-preview/guides/solidworks/control-panel-solidworks.webp",

@@ -8,7 +8,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     "TextureCraft’s project format may change, so export the finished images too. ArmorPaint costs $19 for the ready-made app, while Material Maker suits artists who want to build their own materials.",
   original: {
     intro:
-      "Adobe’s app for painting materials onto 3D models, widely used for games and film.",
+      "Adobe’s app for **painting materials onto 3D models**, widely used for games and film.",
     good: "**Your layers stay editable, and so do the ones colleagues send you.** Materials made in Substance 3D Designer keep their sliders here.",
     bad: "**Buying it from Adobe means a bundle.** The Substance 3D Collection includes Painter and costs $59.99 a month. Steam is cheaper: $24.99 a month for the Indie plan, or $199.99 once for the 2026 version, with updates until March 2027. On Linux, buy it from Steam. Adobe lists Linux only for Steam and enterprise customers.",
     slides: [

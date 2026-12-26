@@ -10,7 +10,7 @@ export const autocadAlternatives: AlternativesGuide = {
     "CADCraft’s web edition can’t open DWGs or attach linked drawings, though its documentation says the desktop app can do both. On Linux, LibreCAD and QCAD Community couldn’t open the DWGs we tried, and both lost sheet content when we saved a DXF.",
   original: {
     intro:
-      "Keep AutoCAD for editable DWGs, linked drawings and sets of sheets that span several files.",
+      "Keep AutoCAD for **editable DWGs, linked drawings and sets of sheets** that span several files.",
     good: "**Keep the drawing in DWG.** When a client wants an editable AutoCAD file back, you can work in the original format. Autodesk’s eTransmit tool bundles the drawing with its linked files.",
     bad: "**The subscription adds up.** Autodesk lists one US seat at $2,095 a year or $260 paid monthly. Autodesk also offers a 15-day trial.",
     slides: [

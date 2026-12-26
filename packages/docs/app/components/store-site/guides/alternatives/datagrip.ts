@@ -9,7 +9,7 @@ export const datagripAlternatives: AlternativesGuide = {
     "DBeaver covers the widest range of databases and shows the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes a join from the links between tables.",
   original: {
     intro:
-      "DataGrip is JetBrains’ SQL editor, free for non-commercial use and available by subscription for paid work.",
+      "DataGrip is JetBrains’ SQL editor, **free for non-commercial use** and available by subscription for paid work.",
     slides: [
       {
         src: "/store-preview/guides/datagrip/query-datagrip.webp",

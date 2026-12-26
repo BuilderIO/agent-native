@@ -10,7 +10,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     "Excalidraw lets guests draw without an account but can’t open OmniGraffle files. Graphviz Online takes DOT text, and we found no DOT export in OmniGraffle.",
   original: {
     intro:
-      "OmniGraffle is a precise drawing app for diagrams, wireframes and plans on the Mac, iPhone and iPad.",
+      "OmniGraffle suits **diagrams and plans that need precise placement**. It runs on Apple devices only.",
     slides: [
       {
         src: "/store-preview/guides/omnigraffle-alternatives/process-omnigraffle.webp",

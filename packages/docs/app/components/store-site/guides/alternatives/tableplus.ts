@@ -9,7 +9,7 @@ export const tableplusAlternatives: AlternativesGuide = {
     "DBeaver shows PostgreSQL query plans as a tree, and DbGate includes MongoDB and Redis for free. TablePlus keeps a tidier window and can turn a query result straight into a chart on Mac.",
   original: {
     intro:
-      "TablePlus is a paid native app for Mac, Windows and Linux, with iPhone and iPad versions and a free edition that has limits.",
+      "TablePlus suits **quick edits and live charts on a Mac**. The free edition limits you to two tabs, two windows and two advanced filters.",
     slides: [
       {
         src: "/store-preview/guides/tableplus/query-tableplus.webp",
@@ -35,7 +35,7 @@ export const tableplusAlternatives: AlternativesGuide = {
       good: [
         "**Small fixes don’t need any SQL.** Change a cell in the table and TablePlus highlights it until you commit. Its guide also shows how to check the SQL first.",
         "**You can turn a result into a chart.** On a Mac, TablePlus can graph a query result right in the app, and its guide also explains how to put charts and tables together on a live dashboard.",
-        "**You can check a table from your phone.** TablePlus offers iPhone and iPad apps alongside the desktop app.",
+        "**You can check a table from your phone.** TablePlus offers iPhone and iPad apps alongside its native desktop app for Mac, Windows and Linux.",
       ],
       bad: [
         "**The free version limits filters too.** TablePlus lists two advanced filters at a time. If you need to narrow the results further, write the conditions in SQL.",

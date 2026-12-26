@@ -16,7 +16,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     "Excalidraw suits group sketches, while Mermaid Live Editor turns text you can track in code into diagrams. Choose drawDB for database tables or draw.io for formal diagrams you send to clients.",
   original: {
     intro:
-      "Lucidchart is a web app for polished diagrams of almost every kind, built for teams.",
+      "Lucidchart gives teams **formal shapes and live editing** in a browser. You’ll need a paid plan for Visio export.",
     slides: [],
     review: {
       intro:

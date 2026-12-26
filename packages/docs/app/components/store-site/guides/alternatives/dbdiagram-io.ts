@@ -53,7 +53,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   },
   original: {
     intro:
-      "dbdiagram.io is a web editor where you describe a database in short, readable text and it draws the diagram.",
+      "dbdiagram.io is a web editor where you **describe a database in short, readable text** and it draws the diagram.",
     slides: [],
     review: {
       intro:

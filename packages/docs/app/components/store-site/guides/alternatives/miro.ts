@@ -41,7 +41,7 @@ export const miroAlternatives: AlternativesGuide = {
   },
   original: {
     intro:
-      "Miro is a shared whiteboard with nearly everything a workshop needs, from sticky notes to votes.",
+      "Miro is a shared whiteboard for workshops. **Keep ideas and votes on the same board** with a paid plan.",
     slides: [],
     review: {
       intro: "The team can **keep the plan beside the ideas** that led to it.",

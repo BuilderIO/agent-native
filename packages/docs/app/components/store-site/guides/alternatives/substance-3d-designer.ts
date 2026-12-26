@@ -9,7 +9,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     "Material Maker has published versions since 2018. MaterialCraft looks more like Designer, but it first shipped in November 2026 and some detailed materials stop with an error.",
   original: {
     intro:
-      "Adobe’s app for building materials you can keep adjusting, from cobblestones to fabric.",
+      "Adobe’s app for **building materials you can keep adjusting**, from cobblestones to fabric.",
     good: "**You can hand someone a material with sliders on it.** They change the wear or color in Substance 3D Painter and other apps without seeing how it was built.",
     bad: "**It takes real time to learn, and buying it from Adobe means a bundle.** The Substance 3D Collection costs $59.99 a month. On Steam, the Indie plan with Designer and Painter is $24.99 a month, or you can buy the 2026 version for $199.99, with updates until March 2027.",
     slides: [
