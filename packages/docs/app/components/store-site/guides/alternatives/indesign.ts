@@ -223,7 +223,7 @@ export const indesignAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will my InDesign layout look the same in DesignCraft?",
-            a: "**Check every page against a PDF.** Even with the original fonts, most pages in our booklet looked different and some text was cut off.\\n\\nKeep work with endnotes in InDesign because DesignCraft skips them without warning.",
+            a: "**Check every page against a PDF**, since most pages in our booklet looked different even with the original fonts. Keep work with endnotes in InDesign because DesignCraft skips them without warning.",
             sources: [
               [
                 "The report about missing endnotes",
@@ -284,9 +284,15 @@ export const indesignAlternatives: AlternativesGuide = {
           app: "DesignCraft",
           cells: [
             { status: "partial", text: "Opens via command-line tool" },
-            { status: "partial", text: "5 of 16 came back right, 11 failed" },
-            { status: "partial", text: "IDML only, no .indd" },
-            "All four .indd files opened in the 0.23.0 command-line tool but lost text. Even with the fonts installed, three frames cut off text in a 28-page booklet.",
+            {
+              status: "partial",
+              text: "5 of 16 came back right, 11 failed. None of the five had linked pictures, and four came from one project.",
+            },
+            {
+              status: "partial",
+              text: "IDML only. All nine layouts with linked pictures failed, though the pictures weren’t always the cause.",
+            },
+            "All four .indd files opened in the 0.23.0 command-line tool but lost text. Even with fonts installed, three frames cut off text in a 28-page booklet.",
           ],
         },
         {
@@ -302,7 +308,7 @@ export const indesignAlternatives: AlternativesGuide = {
       caption:
         "We judged 16 of 20 IDML layouts after editing in DesignCraft’s web app (0.22.0) and returning to InDesign. For Scribus 1.6.3, we checked a separate set of 20 on opening only.",
     },
-    body: "**Send a sample back to InDesign before moving the whole job.** Front pages disappeared, line breaks changed, frames moved and some text lost italics or spacing.\\n\\nOne file crashed InDesign on reopening. Colors shifted in files that had lost their color profiles, though we didn’t establish the cause.\\n\\n**Keep the original artwork.** Choosing the pictures’ folder in DesignCraft’s Links panel brought back missing pictures and embedded them, but EPS art stayed missing.\\n\\nCheck the last line in every frame after installing the original fonts. Keep endnotes in InDesign because DesignCraft drops them without warning.",
+    body: "**Send a sample back to InDesign before moving the whole job.** Front pages disappeared, line breaks changed, frames moved and some text lost italics or spacing.\n\nOne file crashed InDesign on reopening. Colors shifted in files that had lost their color profiles, though we didn’t establish the cause.\n\n**Keep the original artwork.** Choosing the pictures’ folder in DesignCraft’s Links panel brought back missing pictures and embedded them, but EPS art stayed missing.\n\nCheck the last line in every frame after installing the original fonts. Keep endnotes in InDesign because DesignCraft drops them without warning.",
     evidence: {
       label: "The open report about endnotes",
       href: "https://github.com/storytold/designcraft/issues/3941",
