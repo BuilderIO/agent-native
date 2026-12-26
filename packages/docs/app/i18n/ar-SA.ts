@@ -4352,7 +4352,7 @@ const arSA = {
     lightroomClassicTimed:
       "قسنا سرعة Lightroom Classic، وهو تطبيق سطح المكتب المشمول في خطة Adobe نفسها. لم نقس سرعة تطبيق Lightroom الأحدث، لأنه يفتح مكتبة الحساب المسجَّل دخوله. وتُحتسب درجة سرعة Lightroom Classic ضمن النتيجة الإجمالية لتطبيق Lightroom.",
     lightroomClassicGrade:
-      "حصل كل من Lightroom Classic وRawTherapee على الدرجة D. استغرق Lightroom Classic وقتًا أطول بكثير لعرض مجلد جديد، بينما استغرق RawTherapee وقتًا أطول بكثير لتفتيح الصور وتصديرها.",
+      "حصل darktable على الدرجة C، وحصل كل من Lightroom Classic وRawTherapee على الدرجة D. كان darktable الأسرع في تفتيح الصور، وكان Lightroom Classic الأسرع في تصديرها. استغرق Lightroom Classic وقتًا أطول بكثير من التطبيقين الآخرين لعرض مجلد جديد، واستغرق RawTherapee وقتًا أطول بكثير لتفتيح الصور وتصديرها.",
   },
   grades: {
     app: "التطبيق",

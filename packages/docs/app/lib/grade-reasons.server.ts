@@ -1151,11 +1151,6 @@ export const gradeReasons: Partial<
           "We haven’t checked whether darktable keeps adjustments editable when photos are reopened in another app.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "We couldn’t grade darktable’s speed because we couldn’t rule out that our own checks slowed it down.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for darktable.",

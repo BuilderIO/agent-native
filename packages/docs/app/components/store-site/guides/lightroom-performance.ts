@@ -2,31 +2,53 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "Lightroom Classic brightened 20 raw photos in about 2.5 seconds. RawTherapee took about 16.5 seconds. Exporting them as full-size JPEGs took about eight seconds in Lightroom Classic and just over a minute in RawTherapee. RawTherapee showed a new folder much sooner. It opened the folder directly, while Lightroom Classic added the photos to its catalog.";
+  "darktable brightened 20 raw photos in about a second and a half, a second quicker than Lightroom Classic. Exporting them as full-size JPEGs took about 16 seconds in darktable and about eight in Lightroom Classic. RawTherapee was far behind in both, with about sixteen and a half seconds and a little over a minute. Lightroom Classic took about five and a half seconds to show the new photos. RawTherapee and darktable took half a second or less. RawTherapee only opens the folder, while darktable and Lightroom Classic add the photos to their library. For a big export, Lightroom Classic saves the most time.";
 const method =
-  "We timed Lightroom Classic 16.1 on Dec 25, 2026, and RawTherapee 5.13 on Dec 24, 2026, on two Mac minis of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2). In a standard speed check, the two Macs were within 4% of each other. Each app got the same 20 raw photos from Canon, Sony, Nikon and Fujifilm cameras, did every job five times, and the middle time counts. JPEGs were saved at quality 90 in sRGB. The clock stops when the picture has stopped changing or the last file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the pictures without seeing the times.";
+  "We timed darktable 5.8.0 and Lightroom Classic 16.1 on Dec 25, 2026, and RawTherapee 5.13 on Dec 24, 2026, on three Mac minis of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2). In a standard speed check, the three Macs were within 4% of each other. Each app got the same 20 raw photos from Canon, Sony, Nikon and Fujifilm cameras, did every job five times, and the middle time counts. JPEGs were saved at quality 90 in sRGB. The clock stops when the picture has stopped changing or the last file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the pictures without seeing the times.";
 const limits =
-  "Showing new photos runs until all 20 thumbnails are finished. RawTherapee opens the folder, and Lightroom Classic adds the photos to its catalog. Lightroom Classic’s time starts when our timer hands it the folder, because it doesn’t open the folder by itself. That handover counts in its time. RawTherapee’s starts with a click on its folder. The handover took 0.05 seconds. Without it, Lightroom Classic’s score is 37.7, still a D. Brightening means applying +1.00 to all 20 photos, until every thumbnail shows its new version. We emptied RawTherapee’s saved thumbnails before every round, and Lightroom Classic started every round with an empty catalog. We turned off Lightroom Classic’s tooltips, which otherwise appear while the pointer rests on a button. The apps’ JPEG quality scales differ, so quality 90 isn’t exactly the same setting in both. If one Mac were 5% faster than the other, both letters would stay the same.";
+  "Showing new photos runs until all 20 thumbnails are finished. RawTherapee only opens the folder. darktable and Lightroom Classic add the photos to their library. Lightroom Classic’s time starts when our timer hands it the folder, because it doesn’t open the folder by itself. That handover counts in its time. RawTherapee’s starts with a click on its folder, and darktable’s with “add to library...”. The handover took 0.05 seconds. Without it, Lightroom Classic’s score is 32.3, still a D. Brightening means pasting +1.00 onto all 20 photos, until every thumbnail shows its new version. darktable shows the brighter photos as 1.70, because it gives every raw photo 0.70 by itself. We emptied RawTherapee’s saved thumbnails before every round. Lightroom Classic and darktable started every round with an empty library. We turned off the tooltips in Lightroom Classic and darktable, which otherwise appear while the pointer rests on a button. We chose eight photos in a row in darktable instead of its usual five, so that all 20 were on screen. The apps’ JPEG quality scales differ, so quality 90 isn’t exactly the same setting in all three. If any of the Macs were 5% faster or slower, all letters would stay the same.";
 
 export const lightroomTrial: Trial = {
   fullGroup: true,
   timedAs: { "Adobe Lightroom": "Lightroom Classic" },
   gradeNotes: {
     "Lightroom Classic":
-      "Lightroom Classic and RawTherapee both earned a D. Lightroom Classic took much longer to show a new folder, while RawTherapee took much longer to brighten and export the photos. We timed Lightroom Classic, the desktop app covered by the same Adobe plan. The newer Lightroom app wasn’t timed, because it opens the signed-in account’s own library. Lightroom Classic’s speed grade counts toward Lightroom’s overall score.",
+      "darktable earned a C, and Lightroom Classic and RawTherapee a D. darktable was quickest at brightening the photos, and Lightroom Classic at exporting them. Lightroom Classic took much longer than the others to show a new folder, and RawTherapee took much longer to brighten and export the photos. We timed Lightroom Classic, the desktop app covered by the same Adobe plan. The newer Lightroom app wasn’t timed, because it opens the signed-in account’s own library. Lightroom Classic’s speed grade counts toward Lightroom’s overall score.",
+    darktable:
+      "darktable brightened 20 raw photos quickest, but needed about twice as long as Lightroom Classic to export them.",
   },
   translatedNotes: [
     "speed.lightroomClassicTimed",
     "speed.lightroomClassicGrade",
   ],
   untimedReviewNote:
-    "This speed grade is for Lightroom Classic, which we timed beside RawTherapee. It counts toward Lightroom’s overall score. LightCraft wasn’t in that test.",
+    "This speed grade is for Lightroom Classic, which we timed beside darktable and RawTherapee. It counts toward Lightroom’s overall score. LightCraft wasn’t in that test.",
   summary,
   method: method + " " + limits,
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/lightroom-classic-rawtherapee/README.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/lightroom-classic-darktable-rawtherapee/README.md",
   images: [],
   runs: [
+    {
+      app: "darktable",
+      tasks: [
+        {
+          task: "Show 20 new raw photos",
+          ms: [506, 489, 485, 500, 495],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Brighten 20 raw photos by one stop",
+          ms: [1410, 1527, 1592, 1492, 1743],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export 20 raw photos as full-size JPEGs",
+          ms: [16073, 15986, 15956, 16375, 16355],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
     {
       app: "Lightroom Classic",
       tasks: [

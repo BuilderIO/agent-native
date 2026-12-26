@@ -4334,7 +4334,7 @@ const hiIN = {
     lightroomClassicTimed:
       "हमने Lightroom Classic की गति मापी, जो Adobe के उसी प्लान में शामिल डेस्कटॉप ऐप है। नए Lightroom ऐप की गति नहीं मापी, क्योंकि वह साइन इन किए गए खाते की अपनी लाइब्रेरी खोलता है। Lightroom Classic का गति ग्रेड Lightroom के कुल स्कोर में गिना जाता है।",
     lightroomClassicGrade:
-      "Lightroom Classic और RawTherapee दोनों को D मिला। नया फ़ोल्डर दिखाने में Lightroom Classic को काफ़ी ज़्यादा समय लगा, जबकि फ़ोटो को ब्राइट करने और एक्सपोर्ट करने में RawTherapee को काफ़ी ज़्यादा समय लगा।",
+      "darktable को C मिला, जबकि Lightroom Classic और RawTherapee को D मिला। फ़ोटो को ब्राइट करने में darktable सबसे तेज़ रहा और उन्हें एक्सपोर्ट करने में Lightroom Classic। नया फ़ोल्डर दिखाने में Lightroom Classic को बाकी दोनों से काफ़ी ज़्यादा समय लगा, और फ़ोटो को ब्राइट करने और एक्सपोर्ट करने में RawTherapee को काफ़ी ज़्यादा समय लगा।",
   },
   grades: {
     app: "ऐप",

@@ -4194,7 +4194,7 @@ const messages = {
     lightroomClassicTimed:
       "我們測速的是 Lightroom Classic，也就是同一個 Adobe 方案所包含的桌面應用程式。較新的 Lightroom 應用程式會開啟已登入帳號自己的圖庫，因此沒有測速。Lightroom Classic 的速度評分計入 Lightroom 的總分。",
     lightroomClassicGrade:
-      "Lightroom Classic 和 RawTherapee 的評分都是 D。顯示新資料夾時，Lightroom Classic 花的時間長得多；調亮和匯出照片時，RawTherapee 花的時間長得多。",
+      "darktable 的評分是 C，Lightroom Classic 和 RawTherapee 的評分都是 D。調亮照片時 darktable 最快，匯出照片時 Lightroom Classic 最快。顯示新資料夾時，Lightroom Classic 花的時間比另外兩款長得多；調亮和匯出照片時，RawTherapee 花的時間長得多。",
   },
   grades: {
     app: "應用程式",

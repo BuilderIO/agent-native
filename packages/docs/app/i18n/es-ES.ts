@@ -4463,7 +4463,7 @@ const esES = {
     lightroomClassicTimed:
       "Medimos la velocidad de Lightroom Classic, la aplicación de escritorio incluida en el mismo plan de Adobe. No medimos la aplicación Lightroom más reciente, porque abre la biblioteca de la cuenta con la que se ha iniciado sesión. La nota de velocidad de Lightroom Classic cuenta para la puntuación general de Lightroom.",
     lightroomClassicGrade:
-      "Lightroom Classic y RawTherapee obtuvieron una D. Lightroom Classic tardó mucho más en mostrar una carpeta nueva, mientras que RawTherapee tardó mucho más en aclarar y exportar las fotos.",
+      "darktable obtuvo una C, y Lightroom Classic y RawTherapee, una D. darktable fue el más rápido al aclarar las fotos, y Lightroom Classic, al exportarlas. Lightroom Classic tardó mucho más que los demás en mostrar una carpeta nueva, y RawTherapee tardó mucho más en aclarar y exportar las fotos.",
   },
   grades: {
     app: "App",

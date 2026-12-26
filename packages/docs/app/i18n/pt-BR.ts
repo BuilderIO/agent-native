@@ -4444,7 +4444,7 @@ const ptBR = {
     lightroomClassicTimed:
       "Cronometramos o Lightroom Classic, o aplicativo para computador incluído no mesmo plano da Adobe. Não cronometramos o aplicativo Lightroom mais recente, porque ele abre a biblioteca da conta conectada. A nota de velocidade do Lightroom Classic conta para a pontuação geral do Lightroom.",
     lightroomClassicGrade:
-      "O Lightroom Classic e o RawTherapee receberam um D. O Lightroom Classic demorou muito mais para mostrar uma pasta nova, enquanto o RawTherapee demorou muito mais para clarear e exportar as fotos.",
+      "O darktable recebeu um C, e o Lightroom Classic e o RawTherapee receberam um D. O darktable foi o mais rápido para clarear as fotos, e o Lightroom Classic, para exportá-las. O Lightroom Classic demorou muito mais que os outros para mostrar uma pasta nova, e o RawTherapee demorou muito mais para clarear e exportar as fotos.",
   },
   grades: {
     app: "App",
