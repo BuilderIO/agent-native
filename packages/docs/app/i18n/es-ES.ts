@@ -261,7 +261,7 @@ const esES = {
       "photocraft-smooth-brush": {
         task: "Dibuja curvas rápidas con menos esquinas visibles",
         workflow:
-          "Elige un pincel duro pequeño y ajusta el Suavizado al 10 %. Dibuja un bucle rápido en la foto: la curva queda más redondeada y se ven menos ángulos. Dibuja una esquina pronunciada o una línea con Mayús+clic para comprobar las partes rectas: los segmentos rectos se mantienen rectos, y una esquina pronunciada puede ser ligeramente más redondeada que sin el mod. Luego deshaz el trazo. La curva también se aplica cuando el Suavizado está al 0 %. Las líneas de lápiz no se curvan. Si desactivas el espaciado o activas la acumulación, PhotoCraft conserva sus trazos habituales.",
+          "Traza una curva rápida con un pincel pequeño y deshaz el trazo. Repite el mismo recorrido con y sin el mod. Con el mod, las curvas se veían más redondeadas.",
         alt: "En PhotoCraft, un floreo cursivo negro dibujado rápidamente con un pincel pequeño sobre el cielo de la foto del faro de Montara. Con Smooth brush la curva queda más redondeada.",
         beforeAlt:
           "En PhotoCraft sin Smooth brush, el mismo floreo negro muestra esquinas donde se unen las posiciones del ratón.",

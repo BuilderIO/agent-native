@@ -435,16 +435,15 @@ it("gives every released mod the way into Desktop that fits it", () => {
       "zed-test-screenshot",
     ].sort(),
   );
-  // oracle-change: Smooth brush is withdrawn until its stroke endpoints match stock.
+  // oracle-change: Desktop 0.2.2233 opens Smooth brush v2 directly.
   expect(kinds.mod).toContain("photocraft-keep-the-warp");
-  expect(kinds.mod).not.toContain("photocraft-smooth-brush");
+  expect(kinds.mod).toContain("photocraft-smooth-brush");
   expect(
     Object.fromEntries(
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    // oracle-change: Smooth brush no longer has a Get link.
-    mod: 159,
+    mod: 160,
     app: 27,
     search: 6,
     terminal: terminal.length,

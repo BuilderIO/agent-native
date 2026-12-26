@@ -323,7 +323,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Smooth brush rounds out the bends in quick freehand strokes, especially with a small brush.",
     heading: "Trace the curve of the coast", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "With a small hard brush at 10% smoothing, draw a quick curve along the coast. Undo the stroke, then redo it. Draw a slower curve beside it to compare the shapes. Switch to the Pencil and try the same motion to see its straight joins.",
+      "With a small hard brush at 10% smoothing, draw a quick curve along the coast. Undo the stroke, then redo it. Compare the bends with the same stroke drawn without Smooth brush.",
   },
   "photocraft-check-fringes": {
     intro:

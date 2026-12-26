@@ -1149,16 +1149,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "Syncthing with a made-up Harbor Schedules folder. Copy a sync report in the Help menu opens a short report without folder names, paths or device IDs. Copy changes to Copied, then Close returns to the start.",
     },
   },
-  "photocraft-smooth-brush": {
-    src: "/store-preview/mods/photocraft-smooth-brush.mp4?v=0c3e56b7bf",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/photocraft-smooth-brush-result.webp?v=d8e1e33a46",
-      alt: "Drawing four loops in PhotoCraft with the Smooth brush mod; the line stays round.",
-    },
-  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {

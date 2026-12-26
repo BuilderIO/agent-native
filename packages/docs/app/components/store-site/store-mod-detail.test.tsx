@@ -609,7 +609,8 @@ it("says when a mod can't be installed and plays its clip only on its own page",
   }
 });
 
-it("says that the Smooth brush recording was sped up", () => {
+// oracle-change: The earlier clip did not use the released brush patch.
+it("offers Smooth brush without the old recording", () => {
   const { container } = render(
     <SnackbarProvider>
       <MemoryRouter>
@@ -617,7 +618,13 @@ it("says that the Smooth brush recording was sped up", () => {
       </MemoryRouter>
     </SnackbarProvider>,
   );
-  expect(container.textContent).toContain("store.modDetail.spedUp");
+  expect(container.textContent).not.toContain("store.modDetail.unavailable");
+  expect(modVideo(findMod("photocraft-smooth-brush"))).toBeUndefined();
+  expect(
+    screen
+      .getByRole("link", { name: "store.modDetail.get" })
+      .getAttribute("href"),
+  ).toBe("/download/#store=mod/photocraft-smooth-brush");
 });
 
 // oracle-change: Match names in Univer now shows a clip instead of a pair of pictures.
