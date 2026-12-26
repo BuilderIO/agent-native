@@ -169,7 +169,7 @@ const jaJP = {
       intro:
         "Mod はアプリに機能を加えたり、見た目を変えたりします。下から選んで入手するか、変えたいことを AI エージェントに伝えてください。",
       all: "すべて",
-      title: "Mod でアプリの見た目や動作を変えられます",
+      title: "Mod でオープンソースアプリをカスタマイズ",
       body: "ほかの人が作った Mod を追加することも、変えたい点を説明してエージェントに作ってもらうこともできます。Mod はいつでも削除でき、自分の Mod を共有してほかの人に使ってもらうこともできます。Mod は、「アプリと Mod」にある無料のオープンソースアプリの多くで使えます。",
       developers:
         "開発者向けに言えば、アプリのソースコードの変更を扱うパッケージマネージャーのようなものです。",
@@ -1256,6 +1256,7 @@ const jaJP = {
     tagline:
       "自分仕様にできる、無料のオープンソースアプリ。AI エージェントに変更を頼むか、コミュニティの Mod を入れるだけ。お使いの Claude または ChatGPT のプランで使えます。",
     demo: "FigCraft に Mod を2つ入れ、Claude に文字だけを編集するツールを頼みます。",
+    appsPageTitle: "カスタマイズできる無料のオープンソースアプリ",
     browseAll: "すべてのアプリを見る",
     mods: "無料のモッド",
     framework:
@@ -1384,6 +1385,8 @@ const jaJP = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "AI エージェント活用ガイド",
+    articlesPage: "{{page}} ページ目",
     recipeWhen: "いつ",
     howOften: "頻度",
     filterRole: "役割",
@@ -3662,6 +3665,9 @@ const jaJP = {
     },
   },
   downloadPage: {
+    metaTitle: "Agent-Native デスクトップ版をダウンロード",
+    metaDescription:
+      "オープンソースアプリをインストールし、Mod でカスタマイズできます。Mac、Windows、Linux 向けのデスクトップ版の配信状況をご確認ください。",
     getApp: "{{app}} を入手",
     alreadyInstalled: "Agent-Native はインストール済みですか？",
     makeMod: "自分だけの Mod を作る",

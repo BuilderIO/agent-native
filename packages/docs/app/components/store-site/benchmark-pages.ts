@@ -17,7 +17,7 @@ export const benchmarkIndex = {
 };
 export const benchmarkMethodology = {
   path: "/oss-benchmarks/methodology/",
-  title: "How we benchmark apps with open source code", // i18n-ignore: English research pages only.
+  title: "How we test and grade open-source apps", // i18n-ignore: English research pages only.
   /* i18n-ignore: English research pages only. */ description:
     "See how we choose tasks, check exported files, time apps and grade each alternative. Follow the results back to the test files and code.",
 };

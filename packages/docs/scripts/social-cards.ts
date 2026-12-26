@@ -5,6 +5,7 @@ import {
   benchmarkIndex,
   benchmarkMethodology,
 } from "../app/components/store-site/benchmark-pages";
+import { darkroomExample } from "../app/components/store-site/darkroom-example";
 import { outsideApp, reviews } from "../app/components/store-site/guides";
 import { reviewsDirectory } from "../app/components/store-site/reviews-directory";
 import {
@@ -25,119 +26,57 @@ import {
   listingCopy,
   listingText,
 } from "../app/components/store-site/store-listing-copy";
-import { modImage, mods } from "../app/components/store-site/store-mods-data";
+import { modPoster, mods } from "../app/components/store-site/store-mods-data";
 import {
+  modsHub,
   publicMod,
   storeAppPage,
   storeModPage,
 } from "../app/components/store-site/store-pages";
 import en from "../app/i18n/en-US";
 
-// Remove a key when its replacement screenshots are published.
-export const textOnlyKeys = new Set([
-  "apps/appflowy",
-  "apps/audacity",
-  "apps/brave",
-  "apps/cadcraft",
-  "apps/calendar",
-  "apps/clips",
-  "apps/code-server",
-  "apps/comfyui",
-  "apps/deckcraft",
-  "apps/designcraft",
-  "apps/drawdb",
-  "apps/effectcraft",
-  "apps/excalidraw",
-  "apps/ghostty",
-  "apps/graphviz",
-  "apps/hyperframes",
-  "apps/immich",
-  "apps/jsoncrack",
-  "apps/lapce",
-  "apps/lightcraft",
-  "apps/mail",
-  "apps/materialcraft",
-  "apps/memos",
-  "apps/mermaid",
-  "apps/notecraft",
-  "apps/open-webui",
-  "apps/opendesign",
-  "apps/openslide",
-  "apps/plannotator",
-  "apps/posthog",
-  "apps/presenton",
-  "apps/solidcraft",
-  "apps/soundcraft",
-  "apps/squoosh",
-  "apps/stackedit",
-  "apps/super-productivity",
-  "apps/syncthing",
-  "apps/univer",
-  "apps/wordcraft",
-  "apps/zed",
-  "apps/zen",
-  "mods/appflowy-export-markdown",
-  "mods/code-server-vertical-tabs",
-  "mods/excalidraw-export-grid",
-  "mods/excalidraw-highlight-words",
-  "mods/excalidraw-paste-table",
-  "mods/excalidraw-tidy-diagram",
-  "mods/figcraft-classic-tools",
-  "mods/figcraft-stress-test-text",
-  "mods/hyperframes-linked-narration",
-  "mods/openpencil-merge-shades",
-  "mods/openpencil-remap-fonts",
-  "mods/openpencil-simulate-colorblindness",
-  "mods/openpencil-spacing-guides",
-  "mods/openpencil-stress-test-text",
-  "mods/openslide-print-handouts",
-  "mods/squoosh-limit-size",
-  "mods/svgedit-merge-shades",
-  "mods/zen-snooze-tabs",
-  "reviews/onlyoffice",
-  "reviews/vikunja",
-]);
-// Guides that share a title-only card until a picture is cleared. Every other guide needs a picture card.
-export const titleOnlyGuides = new Set([
-  "after-effects",
-  "amplitude",
-  "apple-notes",
-  "audition",
-  "autocad",
-  "chatgpt",
-  "cursor",
-  "dropbox",
-  "gmail",
-  "google-calendar",
-  "google-chrome",
-  "google-docs",
-  "google-photos",
-  "indesign",
-  "lightroom",
-  "loom",
-  "lucidchart",
-  "midjourney",
-  "miro",
-  "notion",
-  "omnigraffle",
-  "onenote",
-  "pitch",
-  "powerpoint",
-  "solidworks",
-  "substance-3d-designer",
-  "superhuman",
-  "tinypng",
-  "tldraw",
-  "todoist",
-  "typora",
-  "vs-code",
-  "warp",
-  "word",
-]);
+// Use our own captures in place of publisher windows and music that needs
+// a separate credit. The same image follows the app across all card types.
+const shareShots: Partial<Record<string, string>> = {
+  audacity: "guides/audacity/audacity-spectrogram.webp",
+  brave: "guides/google-chrome/brave-tabs.webp",
+  cadcraft: "guides/cadcraft/twin-vent.png",
+  deckcraft: "apps/deckcraft-clip.webp",
+  designcraft: "guides/designcraft/designcraft-text-wrap-clip.webp",
+  effectcraft: "guides/after-effects/effectcraft-graph.webp",
+  figcraft: "apps/figcraft-clip.webp",
+  filmcraft: "guides/filmcraft/filmcraft-desktop-clip.webp",
+  gridcraft: "apps/gridcraft-clip.webp",
+  jsoncrack: "apps/jsoncrack-clip.webp",
+  lapce: "mods/lapce-review-changes.webp",
+  lightcraft: "guides/lightroom/compare-lightcraft.webp",
+  mailcraft: "mods/mailcraft-split-inbox-result.webp",
+  materialcraft: "guides/substance-3d-designer/tile-graph-materialcraft.webp",
+  memos: "guides/memos/memos-notes.png",
+  opendesign: "apps/opendesign-3.webp",
+  openpencil: "guides/figma-alternatives/mountain-weather-openpencil.webp",
+  openslide: "apps/openslide-2.webp",
+  pdfcraft: "apps/pdfcraft-clip.webp",
+  photocraft: "apps/photocraft-clip.webp",
+  plannotator: "mods/plannotator-check-anchors.webp",
+  posthog: "guides/amplitude/dashboard-posthog.webp",
+  presenton: "mods/presenton-flag-overflow.webp",
+  solidcraft: "guides/solidcraft-review/rounded-corner-solidcraft.webp",
+  soundcraft: "apps/soundcraft-clip.webp",
+  syncthing: "guides/dropbox/syncthing-dec23-recent.png",
+  texturecraft: "guides/substance-3d-painter/camera-texturecraft.webp",
+  univer: "mods/univer-highlight-duplicates-result.webp",
+  vectorcraft: "guides/illustrator/vectorcraft-sail-clip.webp",
+  wordcraft: "guides/word/wordcraft-report-clip.webp",
+};
+
+const galleryApps = ["photocraft", "figcraft", "vectorcraft", "filmcraft"];
 const benchmarkApps = ["photocraft", "vectorcraft", "figcraft", "mailcraft"];
 const frameworkPicture = "/store-preview/framework/calendar/family.webp";
-/** The app’s first listing picture. */
+
 function picture(id: string) {
+  const shotPath = shareShots[id];
+  if (shotPath) return "/store-preview/" + shotPath;
   const app = storeApps.find((entry) => entry.id === id);
   const shot = app && appScreenshots(app).at(0);
   if (!shot) throw new Error("Missing listing picture for " + id);
@@ -150,9 +89,7 @@ export interface SocialCard {
   title: string;
   subtitle?: string | undefined;
   icon?: string | undefined;
-  pictures: string[] | null;
-  /** An earlier finished card, relative to the public folder. */
-  kept?: string | undefined;
+  pictures: string[];
 }
 
 function appSubtitle(id: string) {
@@ -167,11 +104,20 @@ function appSubtitle(id: string) {
 export const maxTextSubtitle = 60;
 
 export function* socialCards(publicDir: string): Generator<SocialCard> {
-  for (const id of benchmarkApps) {
-    if (textOnlyKeys.has("apps/" + id)) {
-      throw new Error(`Benchmark cards cannot use text-only app: ${id}`);
-    }
-  }
+  yield {
+    path: "/apps/",
+    key: "apps/index",
+    title: "Find your\nnext app",
+    subtitle: "Explore alternatives to Photoshop, Figma and more.",
+    pictures: galleryApps.map(picture),
+  };
+  yield {
+    path: modsHub.path,
+    key: "mods/index",
+    title: "Mods for\nyour apps",
+    subtitle: "Add new tools or change how an app looks.",
+    pictures: [darkroomExample.before, darkroomExample.after],
+  };
   for (const app of storeApps) {
     yield {
       path: storeAppPage(app).path,
@@ -179,14 +125,19 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       title: app.name,
       subtitle: appSubtitle(app.id),
       icon: appIcon(app),
-      pictures: textOnlyKeys.has("apps/" + app.id) ? null : [picture(app.id)],
+      pictures: [picture(app.id)],
     };
   }
   for (const mod of mods) {
     if (!publicMod(mod.id)) continue;
     const { app, name, path, detail } = storeModPage(mod);
     if (!detail) continue;
-    const src = textOnlyKeys.has("mods/" + mod.id) ? null : modImage(mod);
+    // The warp demo uses credited nebula photos, and the Snooze tabs
+    // still has no source record. Use the host app until new captures land.
+    const src =
+      mod.id === "photocraft-keep-the-warp" || mod.id === "zen-snooze-tabs"
+        ? picture(app.id)
+        : modPoster(mod);
     if (src === undefined) throw new Error("Missing picture for " + path);
     yield {
       path,
@@ -194,7 +145,7 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       title: name,
       subtitle: "A mod for " + app.name,
       icon: appIcon(app),
-      pictures: src === null ? null : [src],
+      pictures: [src],
     };
   }
   for (const review of reviews) {
@@ -209,28 +160,21 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       listed && question && question.length > maxTextSubtitle
         ? appSubtitle(listed.id)
         : question;
+    const src = listed ? picture(listed.id) : review.window?.src;
+    if (!src) throw new Error("Missing review picture for " + review.path);
     yield {
       path: review.path,
       key: "reviews/" + review.id,
       title,
       subtitle: subtitle?.replace(/^\p{Ll}/u, (letter) => letter.toUpperCase()),
       icon: appIcon(app),
-      pictures:
-        textOnlyKeys.has("apps/" + review.id) ||
-        textOnlyKeys.has("reviews/" + review.id)
-          ? null
-          : listed
-            ? [picture(listed.id)]
-            : review.window
-              ? [review.window.src]
-              : null,
+      pictures: [src],
     };
   }
-  const directoryCover = reviews.find(
-    (review) =>
-      storeApps.some((app) => app.id === review.id) &&
-      !textOnlyKeys.has("apps/" + review.id),
+  const directoryCover = reviews.find((review) =>
+    storeApps.some((app) => app.id === review.id),
   );
+  if (!directoryCover) throw new Error("Missing review directory cover");
   yield {
     path: reviewsDirectory.path,
     key: "reviews/index",
@@ -240,28 +184,17 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
         .slice(0, 2)
         .map((review) => review.name)
         .join(", ") + " and more",
-    pictures: directoryCover ? [picture(directoryCover.id)] : null,
+    pictures: [picture(directoryCover.id)],
   };
   for (const guide of [undefined, ...alternatives]) {
     const candidates = guide
       ? [guide.cover, ...guide.apps]
       : alternatives.map((item) => item.cover);
-    const apps = [...new Set(candidates)];
-    const allowed = apps.filter((app) => !textOnlyKeys.has("apps/" + app.id));
-    const cover = allowed.at(0);
-    const featured = cover ? allowed : apps;
+    const featured = [...new Set(candidates)];
+    const cover = featured.at(0);
+    if (!cover) throw new Error("Missing comparison cover");
     const names = featured.slice(0, 2).map((app) => app.name);
     const icon = guide && brandIcon(guide.slug);
-    const earlier = guide && `../scripts/guide-cards/${guide.slug}.jpg`;
-    const kept =
-      !cover && earlier && existsSync(join(publicDir, earlier))
-        ? earlier
-        : undefined;
-    if (!cover && !kept && !(guide && titleOnlyGuides.has(guide.slug))) {
-      throw new Error(
-        "Missing picture card for " + (guide?.path ?? alternativesPath),
-      );
-    }
     yield {
       path: guide?.path ?? alternativesPath,
       key: guide?.slug ?? "index",
@@ -273,9 +206,13 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
         featured.length > 2
           ? names.join(", ") + " and more"
           : names.join(" and ") || undefined,
-      icon: icon && existsSync(join(publicDir, icon)) ? icon : undefined,
-      pictures: cover ? [picture(cover.id)] : null,
-      kept,
+      icon:
+        icon && existsSync(join(publicDir, icon))
+          ? icon
+          : guide
+            ? appIcon(guide.cover)
+            : undefined,
+      pictures: [picture(cover.id)],
     };
   }
   for (const page of [benchmarkIndex, benchmarkMethodology]) {
@@ -283,7 +220,14 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       path: page.path,
       key:
         page === benchmarkIndex ? "benchmarks/index" : "benchmarks/methodology",
-      title: "Open source\napp benchmarks",
+      title:
+        page === benchmarkIndex
+          ? "Open source\napp benchmarks"
+          : "How we\ngrade apps",
+      subtitle:
+        page === benchmarkIndex
+          ? "Compare features, speed and compatibility."
+          : "What goes into each score and how we test it.",
       pictures: benchmarkApps.map(picture),
     };
   }
@@ -299,7 +243,7 @@ export function socialCardPaths(pages: readonly { path: string }[]) {
   return pages
     .map((page) => page.path)
     .filter((path) =>
-      /^\/(?:apps\/(?:(?:mods|store)\/[^/]+|reviews(?:\/[^/]+)?|alternatives(?:\/[^/]+)?)|oss-benchmarks(?:\/methodology)?|framework)\/$/.test(
+      /^\/(?:apps|apps\/mods|apps\/(?:(?:mods|store)\/[^/]+|reviews(?:\/[^/]+)?|alternatives(?:\/[^/]+)?)|oss-benchmarks(?:\/methodology)?|framework)\/$/.test(
         path,
       ),
     );
