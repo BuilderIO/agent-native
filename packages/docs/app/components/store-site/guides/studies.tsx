@@ -45,7 +45,6 @@ function isTextOnlyStory(study: Study | StoryStudy): study is StoryStudy {
   );
 }
 
-/** Groups consecutive text-only stories so pairs sit side by side cleanly in order. */
 function groupStudies(studies: (Study | StoryStudy)[]) {
   const groups: (
     | { kind: "single"; study: Study | StoryStudy }
@@ -80,7 +79,8 @@ export function GuideStudies({ studies }: { studies: (Study | StoryStudy)[] }) {
         const divider = index > 0 ? studyDivider : "";
         if (group.kind === "text-pair") {
           if (group.studies.length === 1) {
-            const solo = group.studies[0]!;
+            const [solo] = group.studies;
+            if (!solo) throw new Error("Missing text study");
             return (
               <div key={solo.id} className={divider}>
                 <StorySection study={solo} soloText />
@@ -153,11 +153,6 @@ export function paragraphs(parts: Inline[]): Inline[][] {
 }
 
 type Pictures = Extract<StoryStudy["blocks"][number], { images: unknown }>;
-/**
- * Pairs each run of text with the pictures that illustrate it. When trailing
- * paragraphs follow the last picture without starting a new visual, keep them
- * beside that picture so the answer stays together instead of leaving a gap.
- */
 function turns(blocks: StoryStudy["blocks"]) {
   const rows: { text: Inline[][]; pictures: Pictures[] }[] = [];
   for (const block of blocks) {
@@ -189,7 +184,6 @@ function StorySection({
   soloText = false,
 }: {
   study: StoryStudy;
-  /** A lone text-only story aligns its heading on the left and answer on the right. */
   soloText?: boolean;
 }) {
   const rows = turns(study.blocks);
@@ -199,7 +193,8 @@ function StorySection({
     </p>
   );
   if (soloText && rows.length === 1 && !study.clip) {
-    const only = rows[0]!;
+    const [only] = rows;
+    if (!only) throw new Error("Missing study row");
     return (
       <section id={study.id} className={beside}>
         <h3 className={heading}>{study.heading}</h3>
@@ -293,7 +288,7 @@ function EditSection({ study }: { study: EditStudy }) {
           beside
           wide
           images={[
-            { label: "Original", src: original.src, alt: original.alt }, // i18n-ignore
+            { label: "Original", src: original.src, alt: original.alt },
             ...study.images,
           ]}
         />

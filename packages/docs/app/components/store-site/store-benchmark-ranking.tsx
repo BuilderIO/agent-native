@@ -597,7 +597,6 @@ function NarrowGrades({ item: r, hidden }: { item: Listed; hidden: boolean }) {
           </summary>
           <dl className="m-0 mt-2 space-y-2">
             {grades
-              // Expand the summary for sample sizes and grading notes.
               .filter(
                 ({ field, details, reports }) =>
                   !inView.includes(field) || details || reports,

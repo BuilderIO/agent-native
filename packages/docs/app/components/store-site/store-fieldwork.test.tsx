@@ -709,7 +709,6 @@ it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", 
     expect(score.performanceNote).toContain(
       `${review.name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
     );
-    // Shotcut’s message is said at Shotcut’s grade only.
     expect(score.performanceNote?.includes("“Opening” message")).toBe(
       id === "shotcut",
     );

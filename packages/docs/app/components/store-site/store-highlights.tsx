@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 
-/** Strips `**...**` highlight markers for plain-text consumers (SEO, social cards, search, aria). */
 export function stripHighlights(text: string): string {
   return text.replace(/\*\*/g, "");
 }

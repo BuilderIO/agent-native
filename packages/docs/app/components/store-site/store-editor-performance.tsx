@@ -71,7 +71,6 @@ export function EditorPerformance({
   };
   const gradedExtras = separateTestExtras(trial, extras);
   const hasGradedExtras = gradedExtras.length > 0;
-  // One link per method page, naming the apps of every test written up there.
   const methodLinks = new Map<string, Set<string>>();
   for (const extra of extras) {
     if (extra.source.split("#")[0] === trial.source) continue;
