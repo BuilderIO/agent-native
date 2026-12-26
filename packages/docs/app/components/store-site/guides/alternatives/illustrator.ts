@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
-  lead: "**Choose VectorCraft for familiar logo tools**, Inkscape for drawing in SVG or SVG-Edit for a quick fix in a browser. Keep Illustrator if your client expects an editable .ai file.",
+  lead: "A logo can look perfect on a website even after its lettering has turned into outlines. That matters when a client asks for **one last change in Illustrator**.",
   overview:
     "Ask what the recipient needs before switching. A developer can use SVG code, while a printer may want a PDF with the original fonts and colors.",
   original: {
@@ -90,7 +90,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         intro:
           "**Your habits come with you**, down to many of the shortcuts. VectorCraft is only months old, so save as you go.",
         good: [
-          "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy.",
+          "Try **opening the original .ai file** before asking for an SVG copy.",
           "**The drawing tools cover more than outlines.** VectorCraft lists Pathfinder, gradient mesh, tracing and multiple artboards in one file.",
         ],
         bad: [
@@ -133,7 +133,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can VectorCraft open Affinity files?",
-            a: "Yes, according to its makers. It reads Affinity Designer and Publisher files with their layers and text. It can’t save them, so the trip is one way.",
+            a: "Yes, it reads Affinity Designer and Publisher files with their layers and text. It can’t save them, so the trip is one way.",
             sources: [
               [
                 "VectorCraft’s current status",

@@ -53,8 +53,8 @@
       "t": "FilmCraftは、Premiere風のタイムラインを備えた無料の動画編集ソフトです。既存の編集データ、SRT字幕、4K書き出しにどこまで対応できるかをご紹介します。"
     },
     "rev:filmcraft:v.intro": {
-      "h": "a44b7c76f65f",
-      "t": "FilmCraft は、Premiere Pro を使い慣れた人向けの無料動画編集アプリです。自分で仕上げる新しい動画には適していますが、引き続き編集が必要な Premiere プロジェクトには向きません。開くことができないためです。"
+      "h": "5d47fa652516",
+      "t": "FilmCraftは、Premiere Proを使い慣れた方に向けた無料の動画編集ソフトです。**自分で仕上げる新しい動画**を作るときにおすすめです。Premiereのプロジェクトは開けないため、引き続き編集する必要があるプロジェクトには向きません。"
     },
     "rev:filmcraft:v.good[0]": {
       "h": "6daaae64db10",
@@ -565,8 +565,8 @@
       "t": "タイトルと被写体はどちらもスマホ画面に収まりますか？"
     },
     "orig:premiere-pro:st:filmcraft-vertical.body": {
-      "h": "7ae689a3aab7",
-      "t": "**横長の映像を縦長の画面いっぱいに表示すると、幅の約3分の2が切り取られます。** Mac版FilmCraftの「Vertical」ワークスペースでは、タイトルが収まるか確認できます。開発元は自動リフレーミングを概算と説明しているため、最後まで被写体が画面に映っているか確認してください。"
+      "h": "91355b06c92b",
+      "t": "**横長の映像を縦長の画面いっぱいに表示すると、横幅の約3分の2が切り取られます。**FilmCraftの「Vertical」ワークスペースでは、タイトルが画面内に収まっているか確認できます。開発元によると、自動リフレームはあくまでおおよその調整です。被写体が最初から最後まで画面に映っているか確認してください。"
     },
     "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
       "h": "f67b3716fdb5",
@@ -584,25 +584,9 @@
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
     },
-    "hl:filmcraft[0].text": {
-      "h": "59e0fe01512f",
-      "t": "動画編集にfilmcraftを使っていますが、問題はありません。"
-    },
-    "hl:filmcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
-    },
-    "hl:filmcraft[1].text": {
-      "h": "f9af7c0eca67",
-      "t": "いろいろ試しましたが、見慣れた「Relink」ダイアログが表示されても、FilmCraftでメディアを再リンクできませんでした。"
-    },
-    "hl:filmcraft[1].source": {
-      "h": "703348293bad",
-      "t": "ProVideo Coalition、2026年"
-    },
     "gr:reviews/filmcraft:FilmCraft:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "Premiere ProとFilmCraftの公正な速度テストは完了できませんでした。小さな作業を2つだけ計測しましたが、評価には共通の作業が3つ必要です。"
+      "h": "76f45682a1f9",
+      "t": "FilmCraftの速度評価は、[CapCutとの比較](/apps/alternatives/capcut/#performance)で行いました。"
     },
     "gr:reviews/filmcraft:FilmCraft:Performance.st": {
       "h": "f83d298e6751",
@@ -617,12 +601,12 @@
       "t": "公開記録なし"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "Premiere ProとFilmCraftの公正な速度テストは完了できませんでした。小さな作業を2つだけ計測しましたが、評価には共通の作業が3つ必要です。"
+      "h": "3c9499cd5b83",
+      "t": "Premiere Proでは2つの簡単な手順だけを計測しました。評価には、共通する3つの作業が必要です。"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "評価なし"
+      "h": "51e3a01219f2",
+      "t": "未検証"
     }
   }
 }

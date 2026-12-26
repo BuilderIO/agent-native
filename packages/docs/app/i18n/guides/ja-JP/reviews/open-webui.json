@@ -121,8 +121,8 @@
       "t": "ChatGPT の履歴を Open WebUI に移せる？"
     },
     "rev:open-webui:compat.body": {
-      "h": "3acb5702a539",
-      "t": "どちらの方向に移す場合も、画像と添付ファイルは別々に保存してください。Open WebUI のエクスポートは、別の Open WebUI で読み込めます。"
+      "h": "63b3ad24c3fe",
+      "t": "どちらの方法でも、**画像と添付ファイルは別々に保存**してください。Open WebUI のエクスポートは、別の Open WebUI でも読み込めます。"
     },
     "rev:open-webui:compat.evidence": {
       "h": "18a753992f16",
@@ -335,38 +335,6 @@
     "orig:chatgpt:ch[0].fit": {
       "h": "a416696adc3d",
       "t": "グループ向けのチャットアプリをホストでき、複数のモデル企業を一か所で利用できます"
-    },
-    "hl:open-webui[0].text": {
-      "h": "331ddcf0de52",
-      "t": "Open WebUIを使っていますが、すっかり気に入りました。ChatGPTより優れたChatGPTインターフェースです！"
-    },
-    "hl:open-webui[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News、2025年"
-    },
-    "hl:open-webui[1].text": {
-      "h": "355a5a8b7469",
-      "t": "機能が充実していて、MCPのサポートも良く、導入や保守も簡単です。"
-    },
-    "hl:open-webui[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News、2025年"
-    },
-    "hl:open-webui[2].text": {
-      "h": "2f84ae791bb7",
-      "t": "うちの10代の子はAIにあまり興味がありませんが、興味を持ったときに自宅のネットワークで使える自分専用のアカウントがあります。"
-    },
-    "hl:open-webui[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
-    },
-    "hl:open-webui[3].text": {
-      "h": "5e23505469ea",
-      "t": "Open WebUIはよく使っていますが、UIや巨大なDockerイメージなど、いくつか物足りない点があります。商業化を重視する姿勢も、貢献する意欲につながりません。"
-    },
-    "hl:open-webui[3].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News、2025年"
     },
     "gr:reviews/open-webui:ChatGPT:Compatibility.s": {
       "h": "a3121b18696f",

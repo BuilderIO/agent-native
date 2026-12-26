@@ -41,20 +41,24 @@
       "t": "Fonctionnalités"
     },
     "rev:designcraft:tradeoff": {
-      "h": "93a05008c58a",
-      "t": "InDesign peut créer un index unique pour plusieurs chapitres et recueillir des commentaires via un lien partagé. Ce sont les fonctionnalités qui vous manqueront le plus si plusieurs personnes modifient et relisent un livre ensemble."
+      "h": "4786679cf323",
+      "t": "**InDesign est plus adapté aux révisions en équipe.** Vous pouvez recueillir les commentaires de tout le monde grâce à un lien partagé et créer un index unique pour plusieurs chapitres."
     },
     "rev:designcraft:takeaway": {
       "h": "9f6007559920",
       "t": "**Choisissez DesignCraft si vous maîtrisez la mise en page et livrez un PDF.** C’est particulièrement pratique pour une newsletter régulière, car vous pouvez réutiliser la typographie et relire rapidement chaque numéro.\n\n**Gardez InDesign pour une production collaborative.** Vous éviterez de devoir réparer les mises en page après un transfert, et votre équipe pourra relire le même document via un lien."
+    },
+    "rev:designcraft:activity": {
+      "h": "71909e09bd62",
+      "t": "DesignCraft est encore **trop récent pour juger son rythme de publication** sur la base d’un seul mois complet."
     },
     "rev:designcraft:desc": {
       "h": "c748801126dc",
       "t": "DesignCraft est une alternative gratuite à InDesign pour les newsletters, les magazines et les livres. L’application est idéale pour publier un PDF, mais le partage de mises en page modifiables est plus difficile."
     },
     "rev:designcraft:v.intro": {
-      "h": "6f9351a21972",
-      "t": "DesignCraft vous permet facilement d’harmoniser l’apparence de tout un magazine, des titres à la façon dont le texte s’enroule autour des photos. C’est un bon choix si vous publiez vous-même le PDF, mais risqué si un client doit continuer à le modifier dans InDesign."
+      "h": "f1497ea07ddc",
+      "t": "DesignCraft permet facilement de donner une apparence cohérente à tout un magazine, des titres à la façon dont le texte s’adapte autour des photos. C’est **un bon choix si vous publiez vous-même le PDF**, mais une option risquée si un client doit continuer à le modifier dans InDesign."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -93,8 +97,8 @@
       "t": "La couverture d’un magazine de démonstration dans DesignCraft. L’ouverture du panneau Pages affiche un article sur deux pages, puis revient à la couverture."
     },
     "rev:designcraft:perf": {
-      "h": "5961d57e2750",
-      "t": "DesignCraft vous fait gagner le plus de temps lors de l’envoi des épreuves. Nous avons pu exporter un nouveau PDF de tout le livre en environ 2.5 secondes, contre près de 15 secondes dans InDesign.\n\nDesignCraft a aussi ouvert le fichier IDML plus rapidement. L’écart comptait moins pour les petites corrections : les deux applications ont mis environ une seconde à remplacer un mot dans tout le livre."
+      "h": "4d4e7318c253",
+      "t": "**DesignCraft fait gagner le plus de temps quand vous envoyez des épreuves.** Nous avons pu exporter un nouveau PDF du livre entier en environ 2.5 secondes, contre près de 15 secondes dans InDesign.\n\nDesignCraft a aussi ouvert le fichier IDML plus rapidement. L’écart était moins important pour les petites corrections : les deux applications mettaient environ une seconde à remplacer un mot dans tout le livre."
     },
     "rev:designcraft:method[0][0]": {
       "h": "9a54990ef9e8",
@@ -193,8 +197,8 @@
       "t": "Est-il facile de modifier le style d’une mise en page ?"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
-      "h": "4f9d6dfddbcb",
-      "t": "**Vous pouvez facilement modifier l’apparence de toute une publication tout en gardant des exceptions.** Pour une newsletter, changez le style de paragraphe des titres de section afin de leur donner à tous un nouvel aspect."
+      "h": "9d5b1fd76de7",
+      "t": "Vous pouvez **modifier le style de toute une publication tout en gardant des exceptions.** Pour une newsletter, vous pouvez donner un nouveau style à tous les titres de section en modifiant leur style de paragraphe."
     },
     "rev:designcraft:story:styles.b[1].img[0].alt": {
       "h": "3cacb94206b7",
@@ -381,8 +385,8 @@
       "t": "DesignCraft peut signaler les couleurs RGB dans les fichiers PDF/X-4. Vérifiez les dégradés sur une épreuve imprimée avant de lancer un tirage complet."
     },
     "orig:indesign:plans": {
-      "h": "09a88feac87c",
-      "t": "Aux États-Unis, InDesign coûte $22.99 par mois avec un abonnement annuel et propose un essai gratuit de 7 jours. Vérifié en décembre 2026."
+      "h": "bc85f6774933",
+      "t": "**InDesign coûte $22.99 par mois** avec un abonnement annuel aux États-Unis, avec un essai gratuit de 7-day. Vérifié en décembre 2026."
     },
     "orig:indesign:guideLink": {
       "h": "310f59afe455",
@@ -397,8 +401,8 @@
       "t": "Une page de cercles et de carrés colorés dans InDesign, avec un carré sélectionné et ses réglages à droite"
     },
     "orig:indesign:perf.summary": {
-      "h": "5961d57e2750",
-      "t": "DesignCraft fait gagner le plus de temps lors de l’envoi des épreuves. Nous avons pu exporter un nouveau PDF du livre entier en environ 2.5 secondes, contre près de 15 secondes dans InDesign.\n\nDesignCraft a aussi ouvert le fichier IDML plus rapidement. L’écart était moins important pour les petites corrections : dans les deux applications, remplacer un mot dans tout le livre prenait environ une seconde."
+      "h": "4d4e7318c253",
+      "t": "**DesignCraft fait gagner le plus de temps quand vous envoyez des épreuves.** Nous avons pu exporter un nouveau PDF du livre entier en environ 2.5 secondes, contre près de 15 secondes dans InDesign.\n\nDesignCraft a aussi ouvert le fichier IDML plus rapidement. L’écart était moins important pour les petites corrections : les deux applications mettaient environ une seconde à remplacer un mot dans tout le livre."
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",

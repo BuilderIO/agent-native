@@ -41,8 +41,8 @@
       "t": "Funciones"
     },
     "rev:zen:tradeoff": {
-      "h": "fb6ffdb132fb",
-      "t": "Zen incluye espacios, carpetas, vista dividida y vistas previas de enlaces. Tendrá que usar complementos de Firefox en lugar de extensiones de Chrome, y Zen indica que los vídeos protegidos no se reproducen en la versión para Mac y Windows que analizamos."
+      "h": "e59f22f33f32",
+      "t": "Zen incluye espacios, carpetas, vista dividida y vistas previas de enlaces. **Necesitará complementos de Firefox en lugar de extensiones de Chrome**. Según Zen, los vídeos protegidos no se pueden reproducir en las versiones para Mac y Windows que probamos."
     },
     "rev:zen:takeaway": {
       "h": "a60bfe6e17f6",
@@ -101,8 +101,8 @@
       "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve al principio."
     },
     "rev:zen:perf": {
-      "h": "0392e07bbe1e",
-      "t": "Zen dibujó una página de miniaturas más de tres veces más rápido que Chrome y Brave. También terminó antes el manual largo y la tabla grande. Chrome y Brave quedaron muy igualados en las tres pruebas, pese a sus distintas notas."
+      "h": "cbd5d6405dc1",
+      "t": "**Zen generó una página de miniaturas en menos de un tercio del tiempo que tardaron Chrome y Brave**. También terminó primero el manual largo y la tabla grande. Chrome y Brave quedaron muy igualados en las tres pruebas, pese a sus distintas notas."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -252,6 +252,18 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
+    "rev:zen:story:can-it-play-netflix.heading": {
+      "h": "6a4166be7a9f",
+      "t": "¿Puede reproducir Netflix?"
+    },
+    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
+      "h": "d86e815c6a65",
+      "t": "**Use otro navegador para ver Netflix en Mac o Windows.** Las preguntas frecuentes de Zen indican que la versión que probamos no puede reproducir vídeos protegidos de Netflix ni de Prime Video. Las notas de la versión describen una solución en la versión preliminar."
+    },
+    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
+      "h": "8886424618c6",
+      "t": "No lo probamos."
+    },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "¿Pueden abrirse los enlaces en el espacio adecuado?"
@@ -269,8 +281,12 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "daa02ea3dcca",
-      "t": "Eliges una parte de una dirección web y el espacio donde deben abrirse los enlaces que coincidan. El ejemplo muestra Zen 1.28b.\n\nNo lo comprobamos en 1.27.1b."
+      "h": "b06dad3d38d0",
+      "t": "Elija una parte de una dirección web y el espacio donde deben abrirse los enlaces que coincidan. El ejemplo muestra Zen 1.28b."
+    },
+    "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
+      "h": "f83a3f7a4d77",
+      "t": "No lo comprobamos en 1.27.1b."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -303,14 +319,6 @@
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
       "t": "Glance"
-    },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "¿Puede reproducir Netflix?"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "101a8f0e9563",
-      "t": "**Conserva un segundo navegador para usar Netflix en Mac o Windows.** Las preguntas frecuentes de Zen indican que la versión que analizamos no puede reproducir vídeos protegidos de Netflix o Prime Video. Sus notas de versión describen una solución en la versión preliminar.\n\nNo la probamos."
     },
     "rev:zen:qa[0][0]": {
       "h": "795aa8d4bf97",
@@ -497,8 +505,8 @@
       "t": "del creador de Arc, para importar espacios y contraseñas"
     },
     "orig:arc:perf.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen dibujó una página de miniaturas más de tres veces más rápido que Chrome y Brave. También terminó primero con el manual largo y la tabla grande. Chrome y Brave quedaron cerca en las tres pruebas, pese a sus distintas notas."
+      "h": "cbd5d6405dc1",
+      "t": "**Zen generó una página de miniaturas en menos de un tercio del tiempo que tardaron Chrome y Brave**. También terminó primero el manual largo y la tabla grande. Chrome y Brave quedaron muy igualados en las tres pruebas, pese a sus distintas notas."
     },
     "orig:arc:perf.scope": {
       "h": "57778abae4c2",

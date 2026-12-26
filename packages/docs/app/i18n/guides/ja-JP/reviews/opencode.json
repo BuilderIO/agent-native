@@ -149,8 +149,8 @@
       "t": "Claude Code の環境設定は OpenCode でも使えますか？"
     },
     "rev:opencode:compat.body": {
-      "h": "69c8ae47bf23",
-      "t": "OpenCode に実際のプロジェクトを変更させる前に、ファイル編集とコマンドに別々の権限ルールを設定しましょう。最後に一致したルールが適用されます。"
+      "h": "1a502c6231f7",
+      "t": "OpenCode に実際のプロジェクトを変更させる前に、**ファイル編集とコマンドに別々の権限ルールを設定しましょう**。最後に一致したルールが適用されます。"
     },
     "rev:opencode:compat.evidence": {
       "h": "4ea8976cfe6f",
@@ -341,24 +341,28 @@
       "t": "変更内容を確認してから反映できますか？"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "05d6fb26b1c1",
-      "t": "はい。デスクトップアプリのこの点は、どちらも似ています。どちらの開発元も、アプリ内でチャットの横に変更されたファイルを表示でき、行にコメントしてエージェントに修正を依頼できるほか、ブラウザーも使えると説明しています。\n\n**どちらのアプリも取り消し機能には限りがあるため**、大きなジョブの前に作業をコミットしましょう。"
+      "h": "873a628b153c",
+      "t": "はい。この点では、2つのデスクトップアプリはよく似ています。どちらの開発元も、変更したファイルをチャットの横に表示できること、行にコメントしてエージェントに修正を依頼できること、ブラウザーが含まれていることを説明しています。"
     },
-    "rev:opencode:story:review.b[1].img[0].alt": {
+    "rev:opencode:story:review.b[1].t[0]": {
+      "h": "29c7e58ef013",
+      "t": "**どちらのアプリも取り消し機能には限界があります**。大きな作業の前にコミットしておきましょう。"
+    },
+    "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
-      "t": "OpenCodeのターミナルアプリでのファイル変更。削除行は赤、追加行は緑で表示され、下に5件のテスト成功が表示されています"
+      "t": "OpenCode のターミナルアプリでファイルを変更した画面。削除した行は赤、追加した行は緑で表示され、下には5件のテストが成功したと表示されています"
     },
-    "rev:opencode:story:review.b[1].img[1].alt": {
+    "rev:opencode:story:review.b[2].img[1].alt": {
       "h": "8704cfe5a79a",
-      "t": "Claude Codeのデスクトップアプリでファイルごとに表示された変更。削除行は赤、追加行は緑で表示されています"
-    },
-    "rev:opencode:story:review.b[2].t[0]": {
-      "h": "51e4a0f44d74",
-      "t": "**変更を1行ずつ確認できます。** OpenCodeではターミナル内の編集内容の下にテスト結果が表示されます。Claude Codeではデスクトップアプリ内でファイルごとに編集内容がまとめられます。"
+      "t": "Claude Code のデスクトップアプリで、ファイルごとに変更を一覧表示した画面。削除した行は赤、追加した行は緑で表示されています"
     },
     "rev:opencode:story:review.b[3].t[0]": {
+      "h": "51e4a0f44d74",
+      "t": "**変更内容を1行ずつ確認できます。** OpenCode はターミナルで編集内容の下にテスト結果を表示します。Claude Code はデスクトップアプリで編集内容をファイルごとにまとめて表示します。"
+    },
+    "rev:opencode:story:review.b[4].t[0]": {
       "h": "548c8b5b75ec",
-      "t": "**取り消し機能の対象を確認しましょう。** OpenCodeはGitが必要で、Gitの対象外ファイルと2 MBを超える新規ファイルは対象外だと説明しています。Anthropicによると、Claude Codeではシェルコマンドだけで変更されたファイルと、ヘルパーエージェントによるほとんどの編集が対象外です。"
+      "t": "**取り消し機能の対象を確認しましょう。** OpenCode の説明によると、Git が必要で、Git の管理対象外のファイルと2 MBを超える新規ファイルは対象外です。Anthropic によると、Claude Code ではシェルコマンドだけで変更されたファイルや、ヘルパーエージェントによる編集の大半は取り消せません。"
     },
     "rev:opencode:story:review.credit[0]": {
       "h": "949b2bad4e06",
@@ -579,38 +583,6 @@
     "orig:claude-code:st:opencode-review.credit[12]": {
       "h": "cdb4ee2aea69",
       "t": "。"
-    },
-    "hl:opencode[0].text": {
-      "h": "7e4c9a4bf4d4",
-      "t": "llama.cpp で動かすローカルの Qwen 3.6 または GLM 4.7 モデルと opencode を使っています。コーディングやコード解析の多くの作業で、とても満足しています。"
-    },
-    "hl:opencode[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
-    },
-    "hl:opencode[1].text": {
-      "h": "2a32ed584c4b",
-      "t": "OpenCode の無料モデルだけを使い、ときどき OpenAi または Anthropic の20$のサブスクリプションを利用しています。それで完成品や動作する製品を作れています。"
-    },
-    "hl:opencode[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
-    },
-    "hl:opencode[2].text": {
-      "h": "19cd7d8ea04b",
-      "t": "以前は API 利用に OpenCode を使っていましたが、修正されない問題や回避が必要な奇妙な問題が多すぎて、対処するのに疲れたため Oh my Pi に乗り換えました。"
-    },
-    "hl:opencode[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
-    },
-    "hl:opencode[3].text": {
-      "h": "2618a4cab086",
-      "t": "前回 OpenCode を試したのは小さな VPS でした。起動時に OpenCode が RAM を2GB以上使おうとして、応答しなくなりました。"
-    },
-    "hl:opencode[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
     },
     "gr:reviews/opencode:Claude Code:Compatibility.s": {
       "h": "5883fa868369",

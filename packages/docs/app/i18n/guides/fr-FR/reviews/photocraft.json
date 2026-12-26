@@ -4,49 +4,85 @@
       "h": "b3dbda7cd380",
       "t": "Avis sur PhotoCraft 2027 : peut-il remplacer Photoshop ?"
     },
-    "rev:photocraft:desc": {
-      "h": "08f769c42f0a",
-      "t": "PhotoCraft reprend la disposition, les raccourcis et la gestion des fichiers PSD de Photoshop dans un éditeur gratuit en alpha précoce, sans les plug-ins Photoshop, Remplissage génératif ni les détourages nets en un clic."
-    },
     "rev:photocraft:edition": {
       "h": "cb4708307641",
       "t": "Testé en décembre 2026 · PhotoCraft 0.24.6 (Web et Mac) · Alpha précoce"
     },
     "rev:photocraft:intro": {
-      "h": "409dea1e3f80",
-      "t": "PhotoCraft reprend les panneaux et les raccourcis de Photoshop dans un éditeur gratuit, avec les limites d’une alpha précoce pour les plug-ins, les détourages, les courbes au pinceau dur et les calques PSD complexes."
-    },
-    "rev:photocraft:v.intro": {
-      "h": "13acb7c5bf7b",
-      "t": "Les utilisateurs de Photoshop reconnaîtront les panneaux et les raccourcis. **PhotoCraft permet d’effectuer les retouches courantes, mais ne dispose pas des plug-ins Photoshop ni de Remplissage génératif.** Ses créateurs le qualifient d’alpha précoce. Le bouton Get installe l’édition Web. La plupart des exemples de retouche présentés ici utilisent l’application Mac."
-    },
-    "rev:photocraft:v.good[0]": {
-      "h": "0e051d7a384b",
-      "t": "**Un collègue peut toujours modifier le texte de votre affiche dans Photoshop.** Le nom de la ville que nous avons changé dans l’application Mac de PhotoCraft est resté modifiable dans le PSD. Photoshop a également rouvert les 26 petits fichiers d’exemple. Notre seule modification était un calque vide. Sur les 22 fichiers que nous avons pu comparer, 17 avaient le même rendu dans les deux applications et conservaient ce calque. Vérifiez les masques, les motifs, les calques Teinte/Saturation, les plans de travail, les couleurs 32 bits et les calques écrêtés avec des modes de fusion. Leur rendu peut différer dans PhotoCraft."
-    },
-    "rev:photocraft:v.good[1]": {
-      "h": "f433f6b7ffbe",
-      "t": "**C’est gratuit et vous n’avez pas besoin de compte.** Avec un engagement d’un an, Photoshop coûte $22.99 par mois aux États-Unis, ou $19.99 dans une offre avec Lightroom. PhotoCraft est open source et existe pour Mac, Windows et Linux. Sa documentation indique qu’il fonctionne aussi hors ligne."
-    },
-    "rev:photocraft:v.bad[0]": {
-      "h": "6397ab0ed431",
-      "t": "**Des plantages et des ralentissements surviennent encore.** Des utilisateurs signalent que l’application se ferme pendant leur travail, notamment un utilisateur Windows qui fusionnait des calques dans la version 0.24.6. Enregistrez souvent et gardez le fichier original. Si l’application vous semble lente, vérifiez qu’elle utilise votre carte graphique et qu’elle dispose de suffisamment de mémoire."
-    },
-    "rev:photocraft:v.bad[1]": {
-      "h": "b1eda40c2869",
-      "t": "**Les détourages et les grosses suppressions demandent du travail manuel.** Dans l’application Mac de PhotoCraft, un clic a laissé la majeure partie du fond autour d’un hibou, tandis que le détourage de Photoshop était net. La suppression d’un bus a laissé une zone mal retouchée qu’il faudrait reconstruire avec le tampon de duplication. Une petite étoile sur un fond doux a été supprimée proprement."
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "41170a37e23e",
-      "t": "**Les traits rapides avec un petit pinceau dur peuvent être irréguliers.** Dans l’application Mac de PhotoCraft, un trait rapide à la souris qui était lisse dans Photoshop est apparu sous forme de petits segments droits. Les grands pinceaux doux ne posaient pas de problème. Nous n’avons pas testé de stylet. Si vous dessinez pour votre métier, essayez d’abord le vôtre."
+      "h": "e30d424c97e7",
+      "t": "PhotoCraft est un éditeur gratuit pour retoucher des photos et créer des compositions graphiques avec des calques. Il convient aux projets personnels si vous avez le temps de vérifier un PSD avant de le partager."
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
       "t": "Une alternative gratuite et open source à Photoshop"
     },
     "rev:photocraft:reason": {
-      "h": "c3a867c4834a",
-      "t": "PhotoCraft vous semblera familier si vous passez vos journées dans Photoshop. Ses outils, raccourcis clavier et commandes de calques couvrent une grande partie des mêmes besoins. Les plug-ins Photoshop constituent la principale exception."
+      "h": "21ce79b67493",
+      "t": "PhotoCraft reprend les raccourcis et les commandes de calque familiers de Photoshop, mais les plug-ins Photoshop ne fonctionnent pas."
+    },
+    "rev:photocraft:headline": {
+      "h": "7cb207ee3157",
+      "t": "Quels automatismes Photoshop pouvez-vous conserver ?"
+    },
+    "rev:photocraft:body": {
+      "h": "b4d2eadf1fc1",
+      "t": "**Les raccourcis du pinceau et de l’outil Déplacement sont les mêmes que dans Photoshop, et chaque calque se trouve à côté de son masque.** Vous pouvez commencer à retoucher sans réapprendre les bases."
+    },
+    "rev:photocraft:result": {
+      "h": "12e0f4f0ae9c",
+      "t": "Get installe l’application web, dans laquelle nous avons vérifié les modèles Photoshop. Nous avons utilisé l’application Mac pour l’affiche, les pinceaux, les masques et les détourages."
+    },
+    "rev:photocraft:snag": {
+      "h": "2833b129968a",
+      "t": "Nous avons pu rouvrir un projet et peindre de nouveau sur le même masque. Un masque que nous avions désactivé semblait toujours actif jusqu’à la réouverture du projet, même si l’export était correct."
+    },
+    "rev:photocraft:proof": {
+      "h": "e2f90bee2916",
+      "t": "peindre-sur-un-masque-photocraft-enregistré"
+    },
+    "rev:photocraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:photocraft:tradeoff": {
+      "h": "d63f18993049",
+      "t": "Les courbes, les masques et les modes de fusion couvrent les besoins courants en retouche des couleurs. **Les retouches par lots sont plus difficiles à transférer**, car les plug-ins Photoshop ne se chargent pas et les actions peuvent s’arrêter sur une commande non prise en charge."
+    },
+    "rev:photocraft:takeaway": {
+      "h": "786c1d2d26c5",
+      "t": "**Essayez PhotoCraft pour vos projets personnels ou comme second éditeur de PSD.** L’application est encore en alpha, alors enregistrez souvent, gardez vos originaux et vérifiez le résultat avant de le partager.\n\n**Gardez Photoshop pour les plug-ins, les détourages précis, Generative Fill ou les objets dynamiques déformés.** Quand nous avons remplacé une image dans un objet dynamique déformé, la nouvelle image est apparue à plat."
+    },
+    "rev:photocraft:activity": {
+      "h": "fe7af1f4f9a4",
+      "t": "Le graphique d’activité inclut les modifications de code automatisées. **Il ne vous indique pas combien de nouvelles fonctionnalités ont été publiées.**"
+    },
+    "rev:photocraft:desc": {
+      "h": "08f769c42f0a",
+      "t": "PhotoCraft reprend la disposition, les raccourcis et la gestion des fichiers PSD de Photoshop dans un éditeur gratuit en alpha précoce, sans les plug-ins Photoshop, Remplissage génératif ni les détourages nets en un clic."
+    },
+    "rev:photocraft:v.intro": {
+      "h": "2dca632caa1d",
+      "t": "PhotoCraft est un éditeur gratuit pour retoucher des photos et combiner des images et du texte sur des calques. **Il convient bien aux projets personnels** si vous pouvez vous passer des plug-ins Photoshop et de Generative Fill."
+    },
+    "rev:photocraft:v.good[0]": {
+      "h": "a7d9f876dda5",
+      "t": "**Un collègue peut toujours modifier du texte simple dans Photoshop.** Le nom de la ville que nous avons changé sur une affiche est resté modifiable lorsque nous avons renvoyé le PSD."
+    },
+    "rev:photocraft:v.good[1]": {
+      "h": "0578f57ea4c4",
+      "t": "**PhotoCraft est gratuit et open source, sans compte requis.** Ses créateurs proposent des versions pour Mac, Windows et Linux et indiquent que vous pouvez travailler hors ligne."
+    },
+    "rev:photocraft:v.bad[0]": {
+      "h": "0a15607b97bf",
+      "t": "**Enregistrez souvent et gardez l’original.** Des utilisateurs signalent des plantages pendant la retouche, notamment lors de la fusion de calques, ainsi que des ralentissements dans les menus et les réglages."
+    },
+    "rev:photocraft:v.bad[1]": {
+      "h": "88bfb781e9a4",
+      "t": "**Les détourages et les grandes suppressions demandent du travail manuel.** Une petite étoile a disparu proprement, mais la suppression d’un bus a laissé une zone irrégulière à réparer avec le tampon de duplication."
+    },
+    "rev:photocraft:v.bad[2]": {
+      "h": "e21eb41baf04",
+      "t": "**Les courbes tracées rapidement peuvent être anguleuses.** Un petit pinceau dur a laissé des coins là où Photoshop dessinait une ligne lisse, même si les grands pinceaux doux fonctionnaient bien."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -92,121 +128,89 @@
       "h": "f06e94cf71f2",
       "t": "Des boucles lisses au-dessus d’une vague douce dans Photoshop"
     },
-    "rev:photocraft:headline": {
-      "h": "7cb207ee3157",
-      "t": "Quels automatismes Photoshop pouvez-vous conserver ?"
-    },
-    "rev:photocraft:body": {
-      "h": "b4d2eadf1fc1",
-      "t": "**Les raccourcis du pinceau et de l’outil Déplacement sont les mêmes que dans Photoshop, et chaque calque se trouve à côté de son masque.** Vous pouvez commencer à retoucher sans réapprendre les bases."
-    },
-    "rev:photocraft:result": {
-      "h": "7d424380ffae",
-      "t": "Les masques restent modifiables après la fermeture d’un projet PhotoCraft dans l’application Mac. Si vous avez effacé trop de cheveux dans un détourage aujourd’hui, vous pouvez les repeindre demain sans recommencer."
-    },
-    "rev:photocraft:snag": {
-      "h": "0fb62d1553e0",
-      "t": "L’image affichée peut ne pas refléter votre retouche. Dans l’application Mac, un masque que nous avions désactivé semblait toujours activé, alors que l’image exportée était correcte. Rouvrez le projet pour corriger l’affichage."
-    },
-    "rev:photocraft:proof": {
-      "h": "e2f90bee2916",
-      "t": "peindre-sur-un-masque-photocraft-enregistré"
-    },
-    "rev:photocraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "Fonctionnalités"
-    },
-    "rev:photocraft:tradeoff": {
-      "h": "2f9f63703fac",
-      "t": "Les courbes, les masques et les modes de fusion couvrent la plupart des retouches de couleur courantes. **Les retouches par lots sont plus difficiles à transférer.** Les plug-ins Photoshop ne se chargent pas, et les actions peuvent s’arrêter sur une commande non prise en charge par PhotoCraft."
-    },
-    "rev:photocraft:takeaway": {
-      "h": "a5c0b2b9b1cd",
-      "t": "**Passez à PhotoCraft si vous retouchez des photos pour vous-même et pouvez composer avec une alpha précoce.** Enregistrez souvent, car des utilisateurs signalent encore des plantages. PhotoCraft peut aussi servir de second éditeur pour les PSD. Gardez l’original et vérifiez d’abord le rendu de chaque fichier.\n\n**Restez sur Photoshop si vous dépendez des plug-ins, des détourages nets, de Remplissage génératif ou des objets dynamiques déformés.** Lorsque nous avons remplacé une image dans un objet dynamique déformé avec l’application Mac de PhotoCraft, la nouvelle image est apparue à plat. Un éditeur gratuit peut vite coûter cher si vous devez refaire ce travail à la main."
-    },
-    "rev:photocraft:activity": {
-      "h": "f5077761216e",
-      "t": "Le graphique d’activité inclut les modifications de code automatisées. Il n’indique pas le nombre de nouvelles fonctionnalités publiées."
-    },
     "rev:photocraft:method[0][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop sert de référence pour son propre format. Nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
+      "h": "36e156d1f184",
+      "t": "Avec un abonnement annuel aux États-Unis, Photoshop coûte $22.99 par mois seul ou $19.99 par mois avec Lightroom. Si PhotoCraft vous semble lent, vérifiez les réglages de carte graphique et de mémoire."
     },
     "rev:photocraft:method[1][0]": {
-      "h": "930322083d34",
-      "t": "Nous avons utilisé des modèles Photoshop gratuits provenant de deux sites de design avec l’édition Web de PhotoCraft, version 0.24.6, et Compositor 1.9.5. Nous avons comparé le rendu de chaque modèle dans l’application et dans Photoshop. Puis nous avons effectué une modification dans l’application, enregistré un PSD et comparé son rendu dans Photoshop avec celui du même fichier modifié dans Photoshop. Un script a vérifié la présence de chaque modification. Deux évaluateurs IA ont comparé les images sans savoir quelle application les avait produites. En cas de désaccord, un troisième a tranché. Nous avions prévu d’utiliser 20 modèles, mais seuls 19 convenaient au test. Un téléchargement dépassait notre limite habituelle de 100 MB. Après le retrait d’autres modèles, nous avons relevé la limite à 250 MB pour l’inclure. Principaux problèmes des modèles qui n’ont pas fonctionné dans PhotoCraft : texture, brillance ou ombrage manquant ou plus plat à l’ouverture du fichier (3). Dans les trois cas, la copie enregistrée avait le bon rendu dans Photoshop."
+      "h": "1c48a9b2eb7d",
+      "t": "Photoshop sert de référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
     },
     "rev:photocraft:method[2][0]": {
-      "h": "a500be5de97d",
-      "t": "Nous avons aussi essayé 26 petits fichiers d’exemple. Ils ne comptent pas dans la note. Des scripts ont ouvert et enregistré les 26 fichiers dans l’application Mac, puis ouvert les copies dans Photoshop. Sur les 22 fichiers que nous avons pu comparer, 17 ont passé le test. Nous avons écarté trois fichiers 32 bits et un plan de travail que nous ne pouvions pas comparer à la même taille. Pour réussir, un fichier doit avoir le bon rendu dans PhotoCraft, puis s’ouvrir dans Photoshop à partir d’une copie enregistrée, avec notre modification en place et un rendu toujours correct. La modification consistait seulement à ajouter un calque vide : ce test ne porte donc pas sur la modification d’un masque, d’un texte ou d’un filtre. "
-    },
-    "rev:photocraft:method[2][1]": {
-      "h": "71ed0d84539a",
-      "t": "Les 26 résultats"
+      "h": "930322083d34",
+      "t": "Nous avons utilisé des modèles Photoshop gratuits provenant de deux sites de design avec l’édition web de PhotoCraft, version 0.24.6, et Compositor 1.9.5. Nous avons comparé l’apparence de chaque modèle dans l’application et dans Photoshop. Puis nous avons effectué une modification dans l’application, enregistré un PSD et l’avons comparé dans Photoshop avec la même modification effectuée dans Photoshop. Un script a vérifié la présence de chaque modification. Deux évaluateurs IA ont comparé les images sans savoir quelle application les avait produites. En cas de désaccord, un troisième tranchait. Nous avions prévu d’utiliser 20 modèles, mais seuls 19 répondaient aux critères du test. Un téléchargement dépassait notre limite habituelle de 100 MB. Après l’exclusion d’autres modèles, nous avons relevé la limite à 250 MB pour l’inclure. Principaux problèmes dans les modèles qui ont échoué dans PhotoCraft : texture, éclat ou ombrage manquant ou plus plat à l’ouverture du fichier (3). Dans les trois cas, la copie enregistrée avait l’apparence attendue dans Photoshop."
     },
     "rev:photocraft:method[3][0]": {
-      "h": "be1ef7a44426",
-      "t": "Le bouton Get installe l’édition Web fournie par Agent-Native. Nous avons ouvert les modèles Photoshop dans l’édition Web, et les petits fichiers d’exemple ainsi que les affiches dans l’application Mac de PhotoCraft. Nous avons développé une photo RAW dans l’édition Web et dix avec l’outil en ligne de commande de l’application Mac. Pour vérifier les couleurs, nous avons désactivé un calque Teinte/Saturation dans une photo Hubble avec calques dans les deux applications Mac, puis comparé les images. Le tableau des fonctionnalités renvoie à nos tests et à la documentation des créateurs."
+      "h": "a500be5de97d",
+      "t": "Nous avons aussi essayé 26 petits fichiers d’exemple. Ils ne comptent pas dans la note. Nous avons utilisé des scripts pour ouvrir et enregistrer les 26 fichiers dans l’application Mac, puis rouvrir les copies dans Photoshop. Sur les 22 fichiers comparables, 17 ont réussi. Nous avons écarté trois fichiers 32 bits et un plan de travail que nous ne pouvions pas comparer à la même taille. Pour réussir, un fichier doit avoir l’apparence attendue dans PhotoCraft, puis s’ouvrir dans Photoshop depuis une copie enregistrée avec notre modification en place et garder cette apparence. La modification consistait uniquement en un calque vide : ce test ne porte donc pas sur la modification d’un masque, d’un texte ou d’un filtre. "
+    },
+    "rev:photocraft:method[3][1]": {
+      "h": "71ed0d84539a",
+      "t": "Résultats des 26 fichiers"
     },
     "rev:photocraft:method[4][0]": {
-      "h": "ebe6f4c9cad8",
-      "t": "Nous avons utilisé l’application Mac pour les traits de pinceau, les détourages, la suppression d’objets et le remplacement d’images dans les objets dynamiques. Nous avons conservé les réglages par défaut pour les détourages, la suppression d’objets et les remplacements. "
+      "h": "be1ef7a44426",
+      "t": "Get installe l’édition web distribuée par Agent-Native. Nous avons ouvert les modèles Photoshop dans l’édition web, et les petits fichiers d’exemple et les affiches dans l’application Mac de PhotoCraft. Nous avons développé une photo RAW dans l’édition web et dix avec l’outil en ligne de commande de l’application Mac. Pour vérifier les couleurs, nous avons désactivé un calque Teinte/Saturation dans une photo Hubble avec calques, dans les deux applications Mac, puis comparé les images. Le tableau des fonctionnalités renvoie à nos tests et à la documentation des créateurs."
     },
-    "rev:photocraft:method[4][1]": {
+    "rev:photocraft:method[5][0]": {
+      "h": "ebe6f4c9cad8",
+      "t": "Nous avons utilisé l’application Mac pour les coups de pinceau, les détourages, la suppression d’objets et le remplacement d’images dans les objets dynamiques. Nous avons conservé les réglages par défaut pour les détourages, les suppressions d’objets et les remplacements. "
+    },
+    "rev:photocraft:method[5][1]": {
       "h": "4aa70c3663f9",
       "t": "Étapes et résultats"
     },
-    "rev:photocraft:method[5][0]": {
-      "h": "f8b74d54423d",
-      "t": "Les détourages, la suppression d’objets, le remplacement d’images dans les objets dynamiques, les traits de pinceau et Remplissage génératif ne comptent pas dans la note des fonctionnalités. Si ces outils sont essentiels pour vous, évaluez-les vous-même."
-    },
     "rev:photocraft:method[6][0]": {
+      "h": "f8b74d54423d",
+      "t": "Les détourages, la suppression d’objets, le remplacement d’images dans les objets dynamiques, les coups de pinceau et Generative Fill ne comptent pas dans la note des fonctionnalités. Si vous en avez besoin, évaluez-les selon vos propres critères."
+    },
+    "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",
       "t": "Les signalements de plantages et de ralentissements sont sur GitHub : "
     },
-    "rev:photocraft:method[6][1]": {
+    "rev:photocraft:method[7][1]": {
       "h": "1dc86319e0cb",
       "t": "fusion de calques sous Windows"
     },
-    "rev:photocraft:method[6][2]": {
+    "rev:photocraft:method[7][2]": {
       "h": "d03502c43d74",
       "t": ", "
     },
-    "rev:photocraft:method[6][3]": {
+    "rev:photocraft:method[7][3]": {
       "h": "df60acd8c857",
-      "t": "clic sur l’un des deux champs de texte sélectionnés"
+      "t": "clic sur l’un de deux champs de texte sélectionnés"
     },
-    "rev:photocraft:method[6][4]": {
+    "rev:photocraft:method[7][4]": {
       "h": "6201111b83a0",
       "t": " et "
     },
-    "rev:photocraft:method[6][5]": {
+    "rev:photocraft:method[7][5]": {
       "h": "a596e69b571a",
-      "t": "menus lents et réglages de niveaux dans la version 0.24.6"
+      "t": "menus lents et réglages de niveaux ralentis dans la version 0.24.6"
     },
-    "rev:photocraft:method[6][6]": {
+    "rev:photocraft:method[7][6]": {
       "h": "06171afe85d5",
-      "t": ". Nous n’avons pas réussi à reproduire ces problèmes."
+      "t": ". Nous n’avons pas reproduit ces problèmes nous-mêmes."
     },
-    "rev:photocraft:method[7][0]": {
+    "rev:photocraft:method[8][0]": {
       "h": "44d93ce0c6cd",
-      "t": "Nous comptons les mois avec une version publiée et datée au cours des 12 derniers mois complets, à partir du premier mois complet de disponibilité de l’application. PhotoCraft n’en compte qu’un pour l’instant : novembre 2026. Une application qui en compte moins de six doit aussi avoir bénéficié de deux mises à jour publiques après sa première version, espacées d’au moins deux semaines. "
+      "t": "Nous comptons les mois avec une version datée publiée au cours des 12 derniers mois complets, à partir du premier mois complet de disponibilité de l’application. PhotoCraft n’en a connu qu’un seul jusqu’ici, novembre 2026. Une application qui en compte moins de six doit aussi avoir reçu deux mises à jour publiques après sa première version, espacées d’au moins deux semaines. "
     },
-    "rev:photocraft:method[7][1]": {
+    "rev:photocraft:method[8][1]": {
       "h": "91cba5ac5c49",
       "t": "Versions de PhotoCraft"
     },
-    "rev:photocraft:method[8][0]": {
-      "h": "69db6b40e753",
-      "t": "La note de Compatibilité de PhotoCraft porte sur 19 modèles publiés."
-    },
     "rev:photocraft:method[9][0]": {
-      "h": "14199c9f22e4",
-      "t": "Images : avec un pinceau dur, les boucles tracées rapidement présentaient des angles ; avec un pinceau doux, le trait était lisse. Un clic a laissé une grande partie du fond autour du hibou. Tracer un cadre a aidé, mais il a tout de même fallu nettoyer les bords. Photoshop a conservé des boucles lisses, même tracées rapidement avec un petit pinceau dur."
+      "h": "69db6b40e753",
+      "t": "La note de compatibilité de PhotoCraft porte sur 19 modèles publiés."
     },
     "rev:photocraft:method[10][0]": {
+      "h": "14199c9f22e4",
+      "t": "Images : un pinceau dur a laissé des coins dans les boucles que nous avons dessinées rapidement ; avec un pinceau doux, le trait était lisse. Un clic a laissé une grande partie de l’arrière-plan autour de la chouette ; tracer un rectangle a aidé, mais nous avons quand même dû nettoyer les bords. Photoshop a gardé des boucles lisses, même lorsque nous avons dessiné rapidement avec un petit pinceau dur."
+    },
+    "rev:photocraft:method[11][0]": {
       "h": "959e3228a011",
-      "t": "Image Photoshop : le titre est une image dans ce fichier. Pour changer le texte, il faut donc remplacer les lettres."
+      "t": "Image Photoshop : le titre est une image dans ce fichier. Pour en changer le texte, il faut donc remplacer le lettrage."
     },
     "rev:photocraft:cred[0].text": {
       "h": "27fc02f7fe23",
@@ -217,8 +221,8 @@
       "t": "Vos anciens PSD auront-ils le même rendu ?"
     },
     "rev:photocraft:compat.body": {
-      "h": "c8c46c8bca0b",
-      "t": "Pas toujours. Dans les petits fichiers d’exemple, le texte, les niveaux et les courbes avaient le bon rendu dans l’application Mac de PhotoCraft. Vérifiez les motifs, les calques Teinte/Saturation, les masques et les calques qui combinent modes de fusion et écrêtage, ainsi que les fichiers 32 bits et les plans de travail. Essayez quelques-uns de vos propres fichiers avant de changer d’application."
+      "h": "8ffc532706db",
+      "t": "**Le texte, les niveaux et les courbes avaient l’apparence attendue dans nos petits exemples Mac.** Vérifiez les masques, les remplissages de motifs, les calques Teinte/Saturation, l’écrêtage avec les modes de fusion, les fichiers 32 bits et les plans de travail avant de changer d’application."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -229,8 +233,8 @@
       "t": "Les traits de pinceau sont-ils lisses ?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "556d914d9ee4",
-      "t": "Les grands pinceaux doux sont aussi lisses que dans Photoshop. **Avec un petit pinceau dur, les courbes rapides peuvent apparaître sous forme de petits segments droits**, alors que Photoshop les garde lisses. C’est surtout important si vous encrez ou dessinez des lettres à la main. Nous avons utilisé une souris. Essayez donc votre propre stylet avant de changer d’application."
+      "h": "75717288d7a7",
+      "t": "**Les grands pinceaux doux ont produit des traits lisses, mais les courbes tracées rapidement avec un petit pinceau dur étaient anguleuses.** Si vous encrez ou écrivez à la main, essayez d’abord votre stylet, car nous n’avons utilisé qu’une souris."
     },
     "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
       "h": "a3deba6c417a",
@@ -257,40 +261,44 @@
       "t": "Les détourages sont-ils nets ?"
     },
     "rev:photocraft:story:cutouts.b[0].t[0]": {
-      "h": "15d54a67872b",
-      "t": "C’est la fonctionnalité qui nous manquerait le plus. En un clic, Photoshop sépare la chouette de l’arrière-plan tout en préservant ses plumes vaporeuses. **L’application Mac de PhotoCraft a laissé une grande partie de l’arrière-plan attachée.** Tracer un cadre autour de la chouette aide, mais coupe les fines plumes du visage. Il faut encore effacer ce qui reste derrière la tête et entre les oreilles. Pour les cheveux, la fourrure ou les plumes, prévoyez de peindre le masque à la main. Si vous avez surtout besoin de détourages et un Mac récent, essayez "
+      "h": "40949e8e2bd4",
+      "t": "**Prévoyez de peindre à la main autour des cheveux, de la fourrure et des plumes.** Photoshop a conservé les plumes fines en un clic, tandis que PhotoCraft a gardé une grande partie de l’arrière-plan."
     },
-    "rev:photocraft:story:cutouts.b[0].t[1]": {
+    "rev:photocraft:story:cutouts.b[1].t[0]": {
+      "h": "5619d43b1b90",
+      "t": "Tracer un rectangle autour de la chouette a aidé, mais a coupé les plumes le long du visage et laissé des morceaux derrière la tête et entre les oreilles. Sur un Mac récent, essayez "
+    },
+    "rev:photocraft:story:cutouts.b[1].t[1]": {
       "h": "2348fb633b0b",
       "t": "Compositor"
     },
-    "rev:photocraft:story:cutouts.b[0].t[2]": {
-      "h": "6cf9d90c6866",
-      "t": ", qui est également gratuit. Il a retiré presque tout l’arrière-plan derrière la même chouette."
+    "rev:photocraft:story:cutouts.b[1].t[2]": {
+      "h": "3d8feb6f02ef",
+      "t": ", un éditeur gratuit qui a supprimé presque tout l’arrière-plan de la même chouette."
     },
-    "rev:photocraft:story:cutouts.b[1].img[0].alt": {
+    "rev:photocraft:story:cutouts.b[2].img[0].alt": {
       "h": "16c3c03b2ac5",
-      "t": "Une chouette détourée proprement dans Photoshop, avec son masque de fusion visible dans le panneau Propriétés"
+      "t": "Une chouette détourée proprement dans Photoshop, avec son masque de calque affiché dans le panneau Propriétés"
     },
-    "rev:photocraft:story:cutouts.b[1].img[0].detail": {
+    "rev:photocraft:story:cutouts.b[2].img[0].detail": {
       "h": "26613805c34c",
-      "t": "en un clic"
+      "t": "un clic"
     },
-    "rev:photocraft:story:cutouts.b[1].img[1].alt": {
+    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
       "h": "1f98bc2940c9",
-      "t": "La même chouette dans PhotoCraft après un clic, avec la majeure partie de l’arrière-plan encore attachée"
+      "t": "La même chouette dans PhotoCraft après un clic, avec la majeure partie de l’arrière-plan encore présente"
     },
-    "rev:photocraft:story:cutouts.b[1].img[1].detail": {
+    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
       "h": "26613805c34c",
-      "t": "en un clic"
+      "t": "un clic"
     },
-    "rev:photocraft:story:cutouts.b[1].img[2].alt": {
+    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
       "h": "69afae2c877d",
-      "t": "La chouette dans PhotoCraft après avoir tracé un cadre autour, avec de l’arrière-plan restant derrière la tête et entre les oreilles"
+      "t": "La chouette dans PhotoCraft après avoir tracé un rectangle autour, avec de l’arrière-plan derrière la tête et entre les oreilles"
     },
-    "rev:photocraft:story:cutouts.b[1].img[2].detail": {
+    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
-      "t": "avec un cadre"
+      "t": "avec un rectangle"
     },
     "rev:photocraft:story:cutouts.credit[0]": {
       "h": "a27a4e22587f",
@@ -309,8 +317,8 @@
       "t": "Peut-il supprimer un objet d’une photo ?"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
-      "h": "4f5ed579cfbb",
-      "t": "Oui, s’il est petit. **Pour les grands objets, prévoyez de terminer la retouche à la main.** Là où Photoshop a comblé le trou avec un sol convaincant, PhotoCraft a laissé un contour visible et une texture répétitive."
+      "h": "81108904207a",
+      "t": "**Les petites taches sont faciles à enlever, mais les objets plus grands peuvent laisser un contour visible.** Photoshop a comblé l’espace avec un sol convaincant, tandis que PhotoCraft a répété la même texture."
     },
     "rev:photocraft:story:removing-objects.b[1].img[0].alt": {
       "h": "21786ee1ce0e",
@@ -372,9 +380,33 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
+    "rev:photocraft:rep:fb[0].love": {
+      "h": "e4076cf15fc9",
+      "t": "Des outils pour le travail professionnel. Plusieurs personnes attribuent à Photoshop une note bien supérieure à celle de GIMP. L’une d’elles apprécie **generative fill** pour les « tâches courantes comme ajouter une rangée de briques à un mur »."
+    },
+    "rev:photocraft:rep:fb[0].miss": {
+      "h": "7bdcaeb02fb3",
+      "t": "Une **interface plus simple** et un prix plus bas. Une personne décrit des « menus imbriqués dans des menus imbriqués dans des boîtes de dialogue ». Une autre en a « vraiment assez de débourser $90/month pour Photoshop, Illustrator and Acrobat »."
+    },
+    "rev:photocraft:rep:fb[0].q[0].text": {
+      "h": "291278d3ba50",
+      "t": "D’après mon expérience, les fonctionnalités IA de Photoshop sont les meilleures et servent constamment pour toutes sortes de retouches."
+    },
+    "rev:photocraft:rep:fb[0].q[0].source": {
+      "h": "eaaca2e33368",
+      "t": "Hacker News, 11 avril 2025"
+    },
+    "rev:photocraft:rep:fb[0].q[1].text": {
+      "h": "39d01edee049",
+      "t": "J’ai réessayé Photoshop brièvement pour les fonctions d’IA générative, mais c’était lent, peu fiable et l’application a planté plusieurs fois."
+    },
+    "rev:photocraft:rep:fb[0].q[1].source": {
+      "h": "b7e4ca5a40d2",
+      "t": "Hacker News, 8 juillet 2024"
+    },
     "rev:photocraft:st:color-adjustments.heading": {
-      "h": "a45b7d1e2535",
-      "t": "Réglages des couleurs"
+      "h": "7c3dcc86c51e",
+      "t": "Un réglage de couleur aura-t-il le même rendu dans Photoshop ?"
     },
     "rev:photocraft:st:color-adjustments.body": {
       "h": "4f677ffdb0cf",
@@ -421,12 +453,12 @@
       "t": "Un collègue pourrait-il reprendre le PSD dans Photoshop ?"
     },
     "rev:photocraft:st:template-test.result": {
-      "h": "c425c380964a",
-      "t": "Oui, pour du texte simple. Un mot modifié dans PhotoCraft pour Mac reste modifiable dans Photoshop, avec sa police, sa taille et son espacement des lettres. Sur l’affiche que nous avons vérifiée, il était très légèrement plus à gauche que le même mot modifié dans Photoshop."
+      "h": "5cfb0b8ab461",
+      "t": "**Oui pour le texte simple.** Le mot que nous avons changé sur une affiche est resté modifiable dans Photoshop avec la même police, la même taille et le même espacement des lettres, même s’il était légèrement plus à gauche."
     },
     "rev:photocraft:st:template-test.advice": {
-      "h": "ffbfcaa13447",
-      "t": "Cela ne se remarquerait pas sur une affiche de voyage, mais peut-être sur une carte de visite. Modifier le texte dans Photoshop le remet en place. Pour un travail d’impression, vérifiez la mise en page finale dans l’application qui produira le document."
+      "h": "3b48be5bc4d8",
+      "t": "Un décalage difficile à voir sur une affiche peut ressortir sur une carte de visite. La modification du texte dans Photoshop l’a remis en place. Vérifiez donc la mise en page finale dans l’application depuis laquelle vous imprimerez."
     },
     "rev:photocraft:st:template-test.evidence": {
       "h": "4c067a4c65ac",

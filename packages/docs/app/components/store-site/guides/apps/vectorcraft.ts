@@ -10,7 +10,7 @@ export const vectorcraft: AppGuide = {
   path: "/apps/reviews/vectorcraft/",
   title: "VectorCraft review: Can it replace Illustrator in 2027?",
   intro:
-    "Illustrator users will recognize the tools, panels and Pathfinder controls. The harder part is sending someone a drawing they can still edit in Illustrator.",
+    "VectorCraft is a free drawing app for logos, icons and lettering. **How much of the drawing stays editable** when a client opens it in Illustrator?",
   description:
     "VectorCraft is a free, open-source drawing app with Illustrator’s layout, tools and shortcuts for logos, icons, posters and maps. Its makers say it opens many .ai files, but layers and live effects may not survive saving back to .ai.",
   edition:
@@ -36,7 +36,7 @@ export const vectorcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "VectorCraft is a free drawing app for people making logos, icons, posters and maps. **Choose it when you can deliver a PDF or SVG** and keep Illustrator if a client expects editable .ai files.",
+      "VectorCraft is a free drawing app for logos, icons and lettering. **How much of the drawing stays editable** when a client opens it in Illustrator?",
     good: [
       "**Try a copy of your .ai file first.** VectorCraft says it opens many Illustrator files, though we haven’t tested that.",
       "**You can trace a photo into editable shapes.** Its makers also list gradient mesh and multiple artboards.",

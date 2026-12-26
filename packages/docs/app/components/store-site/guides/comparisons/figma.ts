@@ -92,7 +92,7 @@ export const figma: GuideData = {
         id: "prototypes",
         name: "Clickable prototypes",
         values: ["verified", "verified", "missing", "verified"],
-        note: "FigCraft’s documentation describes linking screens and playing a prototype. OpenPencil can’t link one screen to another yet, though a single component, such as a switch, can respond. In Agent-Native Design, links can take you from one screen to another in the interactive preview.",
+        note: "In FigCraft you can link screens and play a prototype. OpenPencil can’t link one screen to another yet, though a single component, such as a switch, can respond. In Agent-Native Design, links can take you from one screen to another in the interactive preview.",
         sources: [
           help + "360040531773-Share-files-and-prototypes",
           figcraft + "docs/prototyping-parity.md",
@@ -116,7 +116,7 @@ export const figma: GuideData = {
         id: "version-history",
         name: "Version history",
         values: ["verified", "verified", "partial", "verified"],
-        note: "FigCraft’s documentation says it keeps named versions inside its own files. OpenPencil has version history only for files on its cloud service, where it’s still a preview. Agent-Native Design saves snapshots you can look at and restore.",
+        note: "FigCraft keeps named versions inside its own files. OpenPencil has version history only for files on its cloud service, where it’s still a preview. Agent-Native Design saves snapshots you can look at and restore.",
         sources: [
           help + "360038006754-View-a-file-s-version-history",
           figcraft + "docs/collaboration-parity.md",
@@ -128,7 +128,7 @@ export const figma: GuideData = {
         id: "handoff",
         name: "Developer handoff",
         values: ["verified", "partial", "partial", "partial"],
-        note: "Anyone can check sizes and copy code in Figma for free, and full Dev Mode needs a Dev or Full seat. FigCraft has measurements, notes and code, but not every Dev Mode tool. OpenPencil’s documentation lists HTML, React and Vue as code options. It lacks a full inspect view.\n\nOpenPencil’s local MCP server needs its desktop app or a development setup. It doesn’t run in the web app Get installs.\n\nAgent-Native Design shows sizes, styles and HTML for whatever you select.",
+        note: "Anyone can check sizes and copy code in Figma for free, and full Dev Mode needs a Dev or Full seat. FigCraft has measurements, notes and code, but not every Dev Mode tool. OpenPencil offers HTML, React and Vue as code options. It lacks a full inspect view.\n\nOpenPencil’s local MCP server needs its desktop app or a development setup. It doesn’t run in the web app Get installs.\n\nAgent-Native Design shows sizes, styles and HTML for whatever you select.",
         sources: [
           help + "15023124644247-Guide-to-Dev-Mode-in-Figma",
           figcraft + "docs/dev-mode-parity.md",
@@ -140,7 +140,7 @@ export const figma: GuideData = {
         id: "save-figma",
         name: "Save Figma files",
         values: ["verified", "partial", "partial", "missing"],
-        note: "FigCraft’s documentation says its Figma export leaves out comments, developer notes, measurements and pattern fills. OpenPencil’s guide warns that complex designs can change, so check the copy in Figma. Agent-Native Design exports pictures Figma can edit, not Figma files.",
+        note: "FigCraft’s Figma export leaves out comments, developer notes, measurements and pattern fills. Complex designs can change in OpenPencil, so check the copy in Figma. Agent-Native Design exports pictures Figma can edit, not Figma files.",
         sources: [
           help + "8403626871063-Save-a-local-copy-of-files",
           figcraft + "docs/file-format-parity.md",
@@ -164,7 +164,7 @@ export const figma: GuideData = {
         id: "ai",
         name: "Built-in AI assistant",
         values: ["verified", "partial", "verified", "verified"],
-        note: "Figma’s AI has a credit limit, and so does the AI included with Agent-Native Design. FigCraft’s desktop app has an Agent tab, but its browser version and Agent-Native version don’t. OpenPencil’s guide describes an AI chat, and its cloud plans include AI credits. We haven’t tried these assistants. Agent-Native Design’s agent works in the same window.",
+        note: "Figma’s AI has a credit limit, and so does the AI included with Agent-Native Design. FigCraft’s desktop app has an Agent tab, but its browser version and Agent-Native version don’t. OpenPencil has an AI chat, and its cloud plans include AI credits. We haven’t tried these assistants. Agent-Native Design’s agent works in the same window.",
         sources: [
           pricing,
           figcraft + "docs/harness.md",
@@ -199,7 +199,7 @@ export const figma: GuideData = {
     ],
   },
   gridIntro:
-    "All four cover everyday drawing: shapes, comments and auto layout, which resizes a design as its contents change. **Figma pulls ahead when a team shares a library or relies on plugins.** Among the free apps, the big gap is prototypes. OpenPencil can’t link screens yet.",
+    "Figma pulls ahead when a team **shares a library or relies on plugins**. All four apps support shapes, comments and auto layout, which resizes a design as its contents change.\n\nFor prototypes, FigCraft lets you link screens and play through a design. OpenPencil can’t link screens yet.",
   feedback: [
     {
       name: "Figma",
@@ -268,13 +268,13 @@ export const figma: GuideData = {
     ],
     [
       "Will my Figma components still work?",
-      "**Check before you send a file back.** OpenPencil’s guide warns that parts of components can change in complex files, and FigCraft’s notes list things its Figma export leaves out. Keep the original. Agent-Native Design opened all 21 Figma designs we tried, heading text intact, but we didn’t check how they looked.",
+      "**Check before you send a file back.** OpenPencil can change parts of components in complex files, and FigCraft leaves out comments and pattern fills. Keep the original. Agent-Native Design opened all 21 Figma designs we tried, heading text intact, but we didn’t check how they looked.",
       "OpenPencil’s note on Figma files",
       "https://openpencil.dev/reference/file-format",
     ],
     [
       "Can a client click through my prototype?",
-      "**In Figma, yes, and in FigCraft partly.** Figma gives you a link that updates. FigCraft’s documentation says it can export one file that opens offline, but screens change instantly, and scrolling and overlays are left out. Agent-Native Design’s documentation says links between screens work when you present, which we haven’t tested. OpenPencil can’t link screens yet.",
+      "**In Figma, yes, and in FigCraft partly.** Figma gives you a link that updates. FigCraft can export one file that opens offline, but screens change instantly, and scrolling and overlays are left out. Agent-Native Design supports links between screens during a presentation, which we haven’t tested. OpenPencil can’t link screens yet.",
       "What FigCraft prototypes can do",
       "https://github.com/storytold/figcraft/blob/f533b99c4247a59361053dc99c989ff48f6e2281/docs/prototyping-parity.md",
     ],
@@ -292,7 +292,7 @@ export const figma: GuideData = {
     ],
   ],
   takeaway:
-    "**Yes, if you design on your own.** Start new work in FigCraft, and use OpenPencil for Figma files you have to send back. Stay with Figma if your team shares a library, depends on plugins or passes files around all day.",
+    "**Try FigCraft for offline prototypes** if you design on your own. Use OpenPencil for edits to a local Figma file and check the copy in Figma before sending it back.\n\nStay with Figma if your team edits together, shares a component library, depends on plugins or trades editable files every day.",
   method:
-    "FigCraft’s Features score gives half credit for its desktop assistant and for connecting your own AI account.\n\nFeatures come from each project’s documentation and, where we say so, from trying the app. In FigCraft 0.20.0’s web edition, we checked the Share, library, Publish and Agent controls. Other FigCraft features come from its documentation. We rated OpenPencil’s features from its documentation and the Agent-Native version’s settings. Get installs FigCraft’s web edition. Where only its desktop app can do something, we count that as partial. For Agent-Native Design, we read the documentation and code, including tests for reusable components. We haven’t tried its design tools. The Features score is the share of the list an app covers, with partial support counting as half.\n\nWe tried the same 21 Figma designs in each editor. Our file checks used OpenPencil 0.18.0 on desktop and FigCraft 0.20.0 in a browser.\n\nGet installs OpenPencil’s web app. The 20 copies we got back came from its Mac app. One design timed out in the Linux desktop app, and we left the repeat out of the count. FigCraft returned 19 copies and crashed while importing two designs. Figma opened all 39 returned copies without repair. In each one, the heading we changed was exactly as we’d typed it, in the right place and still editable.\n\nApart from that edit, the views we checked in Figma matched the originals for 19 of 20 OpenPencil copies and 5 of 19 FigCraft copies. We could judge how the designs first looked in the other editor for only 11 of the 20 OpenPencil copies and 6 of the 19 FigCraft copies. We saw differences in every one of those first views. We counted each design once if it failed at any step. That gave us 18 clear results for FigCraft and 12 for OpenPencil, including the two crashes and the timeout. We left out three FigCraft copies and nine OpenPencil copies that looked right in Figma because we couldn’t check their first views. That may make the grades look worse. Agent-Native Design opened all 21 designs with their heading text intact on Linux, so its separate grade covers opening files only. We didn’t check how they looked or send copies back to Figma. Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nWe checked the originals and returned copies in Figma in Safari with Figma’s font helper running. We used Safari because we couldn’t complete desktop sign-in in our setup. For two designs, the Mac we used to edit them and the Mac we used to check them had different versions of Avenir and Avenir Next.\n\nDevelopment is the share of full calendar months with a public release since the first one, counting at most the last 12. An app with fewer than six full months also needs two public updates after its first release, at least two weeks apart. FigCraft first came out in October 2026, so its grade covers one full month.\n\nEach app’s user feedback sources are listed with its reports. The grade is the share that are positive, with mixed reports counting as half, and an app needs 10 reports to get one. We haven’t verified enough reports for OpenPencil or Agent-Native Design. Problems reported on GitHub never count toward a grade.",
+    "FigCraft’s Features score gives half credit for its desktop assistant and for connecting your own AI account.\n\nWe used each maker’s documentation for format limits. Features come from each project’s documentation and, where we say so, from trying the app. In FigCraft 0.20.0’s web edition, we checked the Share, library, Publish and Agent controls. Other FigCraft features come from its documentation. We rated OpenPencil’s features from its documentation and the Agent-Native version’s settings. Get installs FigCraft’s web edition. Where only its desktop app can do something, we count that as partial. For Agent-Native Design, we read the documentation and code, including tests for reusable components. We haven’t tried its design tools. The Features score is the share of the list an app covers, with partial support counting as half.\n\nWe tried the same 21 Figma designs in each editor. Our file checks used OpenPencil 0.18.0 on desktop and FigCraft 0.20.0 in a browser.\n\nGet installs OpenPencil’s web app. The 20 copies we got back came from its Mac app. One design timed out in the Linux desktop app, and we left the repeat out of the count. FigCraft returned 19 copies and crashed while importing two designs. Figma opened all 39 returned copies without repair. In each one, the heading we changed was exactly as we’d typed it, in the right place and still editable.\n\nApart from that edit, the views we checked in Figma matched the originals for 19 of 20 OpenPencil copies and 5 of 19 FigCraft copies. We could judge how the designs first looked in the other editor for only 11 of the 20 OpenPencil copies and 6 of the 19 FigCraft copies. We saw differences in every one of those first views. We counted each design once if it failed at any step. That gave us 18 clear results for FigCraft and 12 for OpenPencil, including the two crashes and the timeout. We left out three FigCraft copies and nine OpenPencil copies that looked right in Figma because we couldn’t check their first views. That may make the grades look worse. Agent-Native Design opened all 21 designs with their heading text intact on Linux, so its separate grade covers opening files only. We didn’t check how they looked or send copies back to Figma. Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nWe checked the originals and returned copies in Figma in Safari with Figma’s font helper running. We used Safari because we couldn’t complete desktop sign-in in our setup. For two designs, the Mac we used to edit them and the Mac we used to check them had different versions of Avenir and Avenir Next.\n\nDevelopment is the share of full calendar months with a public release since the first one, counting at most the last 12. An app with fewer than six full months also needs two public updates after its first release, at least two weeks apart. FigCraft first came out in October 2026, so its grade covers one full month.\n\nEach app’s user feedback sources are listed with its reports. The grade is the share that are positive, with mixed reports counting as half, and an app needs 10 reports to get one. We haven’t verified enough reports for OpenPencil or Agent-Native Design. Problems reported on GitHub never count toward a grade.",
 };

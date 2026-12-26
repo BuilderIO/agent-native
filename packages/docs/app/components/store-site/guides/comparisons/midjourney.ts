@@ -6,7 +6,7 @@ export const midjourney: GuideData = {
   slug: "midjourney",
   trial: midjourneyTrial,
   gridIntro:
-    "All three make pictures from words and edit parts of them. **Midjourney needs no local setup.** InvokeAI offers a gentler start on your own computer, while ComfyUI lets you reuse the same steps for another picture.",
+    "**Midjourney needs no local setup.** All three apps make pictures from words and edit parts of them.\n\nInvokeAI offers a gentler start on your own computer, while ComfyUI lets you reuse the same steps for another picture.",
   grid: {
     apps: ["Midjourney", "ComfyUI", "InvokeAI"],
     rows: [
@@ -251,7 +251,7 @@ export const midjourney: GuideData = {
     ],
   ],
   takeaway:
-    "Keep Midjourney if you’re trying out looks for a book cover or need an illustration for a slide. You can start with a sentence and leave the model setup to Midjourney.\n\nChoose InvokeAI if you want to make pictures on your own computer without wiring boxes together first. Its Generate panel is a form, its Canvas fixes one part at a time, and its Model Manager installs a starter model for you. Expect a download of several gigabytes, and 16 GB of memory or more on a Mac.\n\nChoose ComfyUI if you have a shop full of product photos that need the same treatment, or a client whose pictures must stay on your computer, and you want each step saved as a recipe you can change and run again.\n\n**Before you cancel, rebuild one picture you really use.** Try it with the model you’d keep, on the computer you’ll use every day, in InvokeAI or ComfyUI.",
+    "**Keep Midjourney for quick ideas** like a book cover or an illustration for a slide. You can start with a sentence and leave the model setup to Midjourney.\n\nChoose InvokeAI to make a picture from a prompt and retouch one part at a time. Its Generate panel is a form, and its Model Manager can install a starter model for you.\n\nChoose ComfyUI for a catalog of product photos that need the same treatment. You can save the steps, change them and run them again.\n\nBoth alternatives can keep client pictures on your computer if you supply a local model and enough computing power. For InvokeAI, expect a download of several gigabytes and at least 16 GB of memory on a Mac.\n\nBefore you cancel, rebuild one picture you really use with the model and computer you plan to keep.",
   method:
     "We checked all three apps’ documentation and read firsthand accounts. We couldn’t confirm which computers Midjourney supports. InvokeAI’s rows come from its version 7.0.1 documentation. We made pictures with the app, but didn’t test the features in the table. We didn’t buy a Midjourney plan or test how closely any app follows a prompt or a reference picture. We left making variations of a picture out of the feature table, because we couldn’t check it in Midjourney. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test. We made InvokeAI’s kettle picture on December 24, 2026, on a Mac with 16 GB of memory, with a model on the same Mac. The finished Midjourney pictures are examples shared by Dennis Sylvester Hurd and Chikorita.\n\nLast updated December 2026.",
 };

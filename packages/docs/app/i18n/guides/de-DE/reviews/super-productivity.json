@@ -4,45 +4,9 @@
       "h": "1916a5dad4e5",
       "t": "Super Productivity im Test: Weiß Todoist, wie lang dein Tag ist?"
     },
-    "rev:super-productivity:desc": {
-      "h": "dd264397e2c8",
-      "t": "Super Productivity ist eine kostenlose To-do-Liste mit Timer und Tagesplaner, der deine Zeitschätzungen zusammenrechnet. Wenn du den ganzen Tag über Aufgaben am Handy hinzufügst oder gemeinsame Projekte nutzt, unterscheidet sich Todoist."
-    },
     "rev:super-productivity:edition": {
       "h": "b6e9386a5b09",
       "t": "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android und Web"
-    },
-    "rev:super-productivity:v.intro": {
-      "h": "f30774f04e86",
-      "t": "**Super Productivity eignet sich für alle, die sich am Ende des Tages fragen, wo die Stunden geblieben sind.** Der Leitfaden beschreibt einen Timer für jede Aufgabe. So können Sie die geplante Zeit mit der tatsächlich benötigten vergleichen.\n\nTodoist erfordert weniger Aufwand, wenn Sie nur eine Liste mit Fristen brauchen."
-    },
-    "rev:super-productivity:v.good[0]": {
-      "h": "f6288d9b6604",
-      "t": "**Du kannst deine Zeitschätzung mit der tatsächlich benötigten Zeit vergleichen.** In der Anleitung von Super Productivity wird erklärt, wie du die Zeit für eine Aufgabe erfasst. Das ist hilfreich, wenn du nach Stunden abrechnest."
-    },
-    "rev:super-productivity:v.good[1]": {
-      "h": "0b3ece728d88",
-      "t": "**Du siehst, ob die Arbeit in den Tag passt.** Der Planer summiert die geschätzte Zeit für jeden Tag. Aufgaben ohne Zeitschätzung musst du selbst berücksichtigen."
-    },
-    "rev:super-productivity:v.good[2]": {
-      "h": "36740073df1d",
-      "t": "**Es kostet nichts extra.** Es gibt keine kostenpflichtige Version, keine Werbung und kein Konto. Außerdem kannst du für jede Aufgabe eine eigene Erinnerungszeit festlegen. Im kostenlosen Todoist-Tarif bestimmt eine Einstellung, wie lange vorher Erinnerungen für Aufgaben mit Uhrzeit erscheinen. Eine separate Erinnerung für eine einzelne Aufgabe erfordert Pro."
-    },
-    "rev:super-productivity:v.good[3]": {
-      "h": "826bf7a5edbd",
-      "t": "**Es gibt einen speziell für Todoist entwickelten Importer.** Laut Anleitung übernimmt er Projekte, Aufgaben, Labels und Fälligkeitstermine. Die meisten auf Englisch formulierten wiederkehrenden Aufgaben werden weiterhin wiederholt. Abschnitte, Erinnerungen und erledigte Aufgaben werden nicht übernommen. Prüfe ein oder zwei Projekte, bevor du Todoist kündigst."
-    },
-    "rev:super-productivity:v.bad[0]": {
-      "h": "bed6e3ebaad4",
-      "t": "**Die Agent-Native-Version speichert Aufgaben auf einem Computer.** Wenn du dieselbe Liste auf deinem Handy sehen möchtest, lade Super Productivity vom Entwickler herunter und richte die Synchronisierung auf jedem Gerät ein."
-    },
-    "rev:super-productivity:v.bad[1]": {
-      "h": "76377e3ac66b",
-      "t": "**Eine iPhone-Erinnerung kann zu spät eintreffen.** Laut Anleitung von Super Productivity musst du die App auf deinem Handy öffnen, damit sie eine auf einem anderen Gerät eingerichtete Erinnerung abruft."
-    },
-    "rev:super-productivity:v.bad[2]": {
-      "h": "b5b7413b8326",
-      "t": "**Die App ist nicht für gemeinsame Projekte gedacht.** Die Teamfunktion ist eine Testversion und benötigt einen separaten Dienst. Wenn du mit anderen gemeinsam planst, bleib daher bei Todoist."
     },
     "rev:super-productivity:choice": {
       "h": "08de31679f00",
@@ -51,14 +15,6 @@
     "rev:super-productivity:reason": {
       "h": "ce34abd5ae21",
       "t": "Schätze für jede Aufgabe den Zeitaufwand. Der Planer summiert die Angaben, damit du einen zu vollen Tag erkennst, bevor er beginnt."
-    },
-    "rev:super-productivity:slides[0].alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Drei beispielhafte Aufgaben in der Heute-Ansicht von Super Productivity. Das Detailfenster für Draft field report wird geöffnet, die Priorität auf High gesetzt, dann wieder auf None gesetzt und das Fenster geschlossen."
-    },
-    "rev:super-productivity:slides[0].clip.alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Drei beispielhafte Aufgaben in der Heute-Ansicht von Super Productivity. Das Detailfenster für Draft field report wird geöffnet, die Priorität auf High gesetzt, dann wieder auf None gesetzt und das Fenster geschlossen."
     },
     "rev:super-productivity:headline": {
       "h": "5ac0303f8b3f",
@@ -81,12 +37,56 @@
       "t": "Funktionen"
     },
     "rev:super-productivity:tradeoff": {
-      "h": "580a97cb9d98",
-      "t": "Super Productivity bietet einen Timer, einen Tagesplan und kostenlose Erinnerungen. Todoist synchronisiert deine Aufgaben nach der Anmeldung und ermöglicht es dir, Aufgaben anderen Personen zuzuweisen."
+      "h": "6beeafb19597",
+      "t": "Super Productivity bietet **einen Timer, einen Tagesplan und kostenlose Erinnerungen**. Todoist synchronisiert sich nach der Anmeldung und Sie können Aufgaben anderen Personen zuweisen."
     },
     "rev:super-productivity:takeaway": {
       "h": "fc74cd7588a9",
       "t": "**Wechsle zu Super Productivity, wenn du nach Stunden abrechnest, deine Tage zu voll planst oder überwiegend an einem Computer arbeitest.** Bleib bei Todoist, wenn du den ganzen Tag über Aufgaben am Handy hinzufügst oder Projekte mit anderen teilst."
+    },
+    "rev:super-productivity:desc": {
+      "h": "dd4c39d76f1d",
+      "t": "Super Productivity ist eine kostenlose To-do-Liste mit Timer und Tagesplaner, der Ihre Zeitschätzungen zusammenrechnet. Sie eignet sich für alle, die ihre Arbeit stundenweise planen. Die App passt zu einer Person an einem Computer. Todoist ist besser geeignet, wenn Sie den ganzen Tag über Aufgaben auf dem Smartphone hinzufügen oder Projekte teilen."
+    },
+    "rev:super-productivity:v.intro": {
+      "h": "4b6c46faf3dd",
+      "t": "**Super Productivity eignet sich für alle, die sich am Ende des Tages fragen, wo die Zeit geblieben ist.** Laut Anleitung gibt es für jede Aufgabe einen Timer. So können Sie geplante und tatsächlich benötigte Zeit vergleichen.\n\nTodoist ist unkomplizierter, wenn Sie nur Fristen brauchen."
+    },
+    "rev:super-productivity:v.good[0]": {
+      "h": "18e793df6b64",
+      "t": "**Sie können Ihre Schätzung mit der tatsächlich benötigten Zeit vergleichen.** In der Anleitung wird die Zeiterfassung für jede Aufgabe erklärt. Das ist hilfreich, wenn Sie nach Stunden abrechnen."
+    },
+    "rev:super-productivity:v.good[1]": {
+      "h": "9d859462feda",
+      "t": "**Sie sehen, ob die Arbeit in den Tag passt.** Der Planer addiert Ihre Schätzungen für jeden Tag. Aufgaben ohne Zeitschätzung fließen nicht in die Summe ein, berücksichtigen Sie sie also selbst."
+    },
+    "rev:super-productivity:v.good[2]": {
+      "h": "365b87cc13cb",
+      "t": "**Es fallen keine zusätzlichen Kosten an.** Es gibt keine kostenpflichtige Version, keine Werbung und kein Konto. Außerdem legen Sie für jede Aufgabe selbst fest, wann Sie erinnert werden möchten. Im kostenlosen Todoist-Tarif gilt eine Erinnerungseinstellung für alle Aufgaben mit Zeitangabe. Eine eigene Erinnerung pro Aufgabe gibt es erst mit Pro."
+    },
+    "rev:super-productivity:v.good[3]": {
+      "h": "ce7e77fa5ec8",
+      "t": "**Es gibt einen speziell für Todoist entwickelten Importer.** Laut Anleitung werden Projekte, Aufgaben, Labels und Fälligkeitstermine übernommen. Die meisten sich wiederholenden Aufgaben auf Englisch werden weiter wiederholt. Abschnitte, Erinnerungen und erledigte Aufgaben werden jedoch nicht übernommen. Prüfen Sie daher ein oder zwei Projekte, bevor Sie Todoist kündigen."
+    },
+    "rev:super-productivity:v.bad[0]": {
+      "h": "bed6e3ebaad4",
+      "t": "**Die Agent-Native-Version speichert Aufgaben auf einem Computer.** Wenn du dieselbe Liste auf deinem Handy sehen möchtest, lade Super Productivity vom Entwickler herunter und richte die Synchronisierung auf jedem Gerät ein."
+    },
+    "rev:super-productivity:v.bad[1]": {
+      "h": "76377e3ac66b",
+      "t": "**Eine iPhone-Erinnerung kann zu spät eintreffen.** Laut Anleitung von Super Productivity musst du die App auf deinem Handy öffnen, damit sie eine auf einem anderen Gerät eingerichtete Erinnerung abruft."
+    },
+    "rev:super-productivity:v.bad[2]": {
+      "h": "b5b7413b8326",
+      "t": "**Die App ist nicht für gemeinsame Projekte gedacht.** Die Teamfunktion ist eine Testversion und benötigt einen separaten Dienst. Wenn du mit anderen gemeinsam planst, bleib daher bei Todoist."
+    },
+    "rev:super-productivity:slides[0].alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Drei beispielhafte Aufgaben in der Heute-Ansicht von Super Productivity. Das Detailfenster für Draft field report wird geöffnet, die Priorität auf High gesetzt, dann wieder auf None gesetzt und das Fenster geschlossen."
+    },
+    "rev:super-productivity:slides[0].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Drei beispielhafte Aufgaben in der Heute-Ansicht von Super Productivity. Das Detailfenster für Draft field report wird geöffnet, die Priorität auf High gesetzt, dann wieder auf None gesetzt und das Fenster geschlossen."
     },
     "rev:super-productivity:method[0][0]": {
       "h": "8f73792b6b9c",
@@ -125,8 +125,8 @@
       "t": "Das meiste wird übernommen"
     },
     "rev:super-productivity:compat.table.row[0].c[1]": {
-      "h": "ba790b1760d1",
-      "t": "Laut Anleitung von Super Productivity werden Abschnitte, Erinnerungen, angehängte Dateien, erledigte Aufgaben und Labels bei Unteraufgaben nicht übernommen. Prioritäten werden nur übernommen, wenn du festlegst, wie. Der Importer kann keine CSV-Dateien lesen."
+      "h": "ef310aafa89e",
+      "t": "Laut Anleitung werden Abschnitte, Erinnerungen, angehängte Dateien, erledigte Aufgaben und Labels bei Unteraufgaben nicht übernommen. Prioritäten werden nur übernommen, wenn Sie festlegen, wie. CSV-Dateien lassen sich nicht einlesen."
     },
     "rev:super-productivity:compat.table.row[1].c[0]": {
       "h": "ce6cddc89cb0",
@@ -149,12 +149,16 @@
       "t": "Hilft die App dabei, nicht zu viel einzuplanen?"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "03489847047a",
-      "t": "**Das kann sie, sofern du den Arbeitsaufwand schätzt.** Neun Stunden Aufgaben an einem Acht-Stunden-Tag sind ein guter Grund, etwas auf morgen zu verschieben. Eine Aufgabe ohne Zeitschätzung erhöht die Gesamtsumme nicht, selbst wenn sie den ganzen Nachmittag dauert."
+      "h": "fc20de7f42e4",
+      "t": "**Das klappt, wenn Sie den Aufwand schätzen.** Neun Stunden an Aufgaben an einem Acht-Stunden-Tag sind ein guter Grund, etwas auf morgen zu verschieben."
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
+      "h": "3fc3fec062bd",
+      "t": "Eine Aufgabe ohne Zeitschätzung erhöht die Summe nicht, selbst wenn sie den ganzen Nachmittag dauert."
+    },
+    "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
-      "t": "Todoist erfordert weniger Aufwand. Du kannst fällige Aufgaben auflisten, ohne zu schätzen, wie lange sie dauern. Aufgaben dort mit einer Dauer zu versehen, erfordert jedoch Pro."
+      "t": "Todoist verlangt weniger Aufwand. Sie können Fälliges auflisten, ohne zu schätzen, wie lange es dauert. Aufgaben dort mit einer Dauer zu versehen, erfordert jedoch Pro."
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
       "h": "17036628513b",
@@ -165,20 +169,28 @@
       "t": "Ist die App nützlich, wenn du nach Stunden abrechnest?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "ad036d079267",
-      "t": "**Ja, hier hat sie einen Vorteil gegenüber Todoist.** Laut Anleitung von Super Productivity ist der Timer integriert. So bleiben Aufgabe und erfasste Stunden an einem Ort. In Todoist müsstest du die Browsererweiterung Toggl Track und ein Konto dafür hinzufügen. Sie funktioniert nur in der Todoist-Web-App."
+      "h": "9615e17bdc78",
+      "t": "**Ja, genau darin ist die App Todoist überlegen.** Laut Anleitung ist der Timer integriert. So bleiben Aufgabe und Zeitaufwand an einem Ort."
+    },
+    "rev:super-productivity:story:track-time.b[1].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "In Todoist müssten Sie die Browsererweiterung Toggl Track und ein dazugehöriges Konto hinzufügen. Sie funktioniert nur in der Web-App von Todoist."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
       "t": "Kannst du die App auf dem Handy nutzen?"
     },
     "rev:super-productivity:story:use-on-a-phone.b[0].t[0]": {
-      "h": "9fb4f70d67b0",
-      "t": "**Wähle Todoist, wenn du die meisten Aufgaben am Handy hinzufügst.** Super Productivity gibt es auch als Handy-App, aber die Synchronisierung musst du auf jedem Gerät selbst einrichten. Laut Anleitung ruft ein iPhone eine auf einem anderen Gerät eingerichtete Erinnerung erst ab, wenn du die App öffnest. Sie kann also zu spät eintreffen."
+      "h": "74a5f51127ea",
+      "t": "**Wählen Sie Todoist, wenn Sie die meisten Aufgaben auf dem Smartphone hinzufügen.** Super Productivity hat Smartphone-Apps, aber Sie müssen die Synchronisierung auf jedem Gerät selbst einrichten."
     },
     "rev:super-productivity:story:use-on-a-phone.b[1].t[0]": {
+      "h": "7b7f1c0077f0",
+      "t": "Laut Anleitung erhält ein iPhone eine auf einem anderen Gerät eingerichtete Erinnerung erst, wenn Sie die App öffnen. Sie kann also zu spät ankommen."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[2].t[0]": {
       "h": "a51021b084cc",
-      "t": "Die Agent-Native-Version speichert deine Aufgaben auf einem Computer und kann keine Verbindung zu einem Synchronisierungsdienst herstellen. Lade die vollständige Version vom Entwickler herunter, wenn deine Aufgaben auf dem Handy ebenfalls angezeigt werden sollen."
+      "t": "Die Agent-Native-Version speichert Ihre Aufgaben auf einem Computer und kann keine Verbindung zu einem Synchronisierungsdienst herstellen. Laden Sie die Vollversion vom Hersteller herunter, wenn Ihre Aufgaben auch auf dem Smartphone verfügbar sein sollen."
     },
     "rev:super-productivity:qa[0][0]": {
       "h": "26793fb8b3f2",
@@ -221,8 +233,8 @@
       "t": "Kann Super Productivity mich an eine Aufgabe erinnern?"
     },
     "rev:super-productivity:qa[3][1]": {
-      "h": "bc92a575ea55",
-      "t": "Ja, kostenlos und mit frei wählbarer Erinnerungszeit. Auf einem iPhone werden Erinnerungen, die du auf einem anderen Gerät eingerichtet hast, erst nach dem Öffnen der App abgerufen. Bei Todoist gilt im kostenlosen Tarif eine Einstellung für alle Aufgaben. Eine separate Erinnerung für eine einzelne Aufgabe erfordert Pro."
+      "h": "96efa1858664",
+      "t": "Ja, kostenlos und zu einem Zeitpunkt Ihrer Wahl. Auf dem iPhone kommen Erinnerungen, die auf einem anderen Gerät eingerichtet wurden, erst an, wenn Sie die App öffnen. Bei Todoist gilt eine Einstellung kostenlos für alle Aufgaben. Eine eigene Erinnerung pro Aufgabe erfordert Pro."
     },
     "rev:super-productivity:qa[3][2]": {
       "h": "224bb1be9799",

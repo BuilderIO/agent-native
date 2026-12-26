@@ -177,7 +177,7 @@ export const tinypng: GuideData = {
     ],
   },
   gridIntro:
-    "MAZANOKE covers JPG, PNG, WebP and ICO for a batch, and also opens HEIC, AVIF and TIFF pictures. Squoosh covers JPEG, PNG, WebP, AVIF and JPEG XL for one picture, plus resizing. **TinyPNG also offers background removal and a WordPress plug-in.**",
+    "**TinyPNG adds background removal and a WordPress plug-in.** MAZANOKE handles batches of JPG, PNG, WebP and ICO files and also opens HEIC, AVIF and TIFF pictures.\n\nSquoosh resizes and compresses one picture at a time in formats including JPEG, PNG, WebP, AVIF and JPEG XL.",
   feedback: [
     {
       name: "TinyPNG",
@@ -263,7 +263,7 @@ export const tinypng: GuideData = {
     ],
   ],
   takeaway:
-    "**Use MAZANOKE to shrink a batch on your own device.** Use Squoosh for the big photo at the top of a page, where you want to see what you’re giving up before you save. Use TinyPNG when a website should shrink its own uploads, or when you need a background removed. Squoosh’s main code last changed in August 2024, and MAZANOKE’s last stable release is from September 2026.",
+    "**Use MAZANOKE to shrink a folder on your computer** without TinyPNG’s 5 MB limit. Choose Squoosh to inspect fine detail in a single photo before saving.\n\nBoth work without uploading the originals. Keep TinyPNG if your website should compress new uploads automatically or you need background removal.\n\nSquoosh’s main code last changed in August 2024, and MAZANOKE’s last stable release is from September 2026.",
   method:
     "We compared TinyPNG’s free website, the standard Squoosh web app and the MAZANOKE web app using the makers’ documentation and public code. The batch option in Squoosh requires the Compress multiple images mod in Agent-Native. MAZANOKE shrinks files in your browser on your device, at its hosted page or in a copy you run yourself. We ran our own copy of version 1.1.7 in Chrome on a Mac and left its settings alone, with the quality at 80%. We tried five photos and four small PNG symbols. The savings for the photos are the ones the app showed. For the symbols, we compared the file sizes ourselves.\n\nFor Development, we count months with a dated release of the app. Changes to the code don’t count as releases.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Squoosh.\n\nGoogle is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

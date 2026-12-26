@@ -10,7 +10,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
     { text: "Midjourney pictures: made with an older version." },
     { text: "ComfyUI picture: no AI model used." },
   ],
-  lead: "**Choose InvokeAI to make and retouch pictures from a prompt**, or ComfyUI to reuse a sequence of edits. Both let you work locally if you supply the model and enough computing power.",
+  lead: "Midjourney can turn a few words into a new illustration. Making a whole series on your own computer means figuring out **how to repeat the look** across every picture.",
   original: {
     intro:
       "Describe the scene in a sentence and **let Midjourney fill in the details**.",
@@ -140,7 +140,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**It reads more like a form to fill in than a diagram to wire up.**",
+          "InvokeAI lets you **start with a form** without connecting a diagram of steps.",
         good: [
           "**You can fix one part of a picture.** Paint a mask over the corner that looks wrong, describe what belongs there, and accept the result to a new layer. Everything outside the mask is kept.",
           "**You can pick up an old picture where you left off.** InvokeAI stores the settings used to make each picture inside the file, so Recall all can restore its model, words, starting number and size, even from a downloaded copy.",

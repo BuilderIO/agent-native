@@ -7,19 +7,21 @@ export const calendar: AppGuide = {
   title: "Agent-Native Calendar review 2027: Worth adding to Google Calendar?",
   description:
     "Agent-Native Calendar is a free app that works with your Google Calendar. See who it suits, what it can see and keep, and when Google Calendar already does the job.",
-  edition: "Reviewed December 2026",
+  edition:
+    "Reviewed December 2026. The newer web version, separate from the open-source version.",
   choice: "A free calendar app that works with the Google Calendar you have",
   reason:
     "Agent-Native Calendar suits Google Calendar users who like trying new tools early. **You can try it without moving to a new calendar.** If other people depend on your bookings, stay with Google Calendar for now.",
   verdict: {
     intro:
-      "Google Calendar already includes a free booking page, and Agent-Native Calendar works with that same calendar while adding tools such as Focus Blocks. **What would those extras gain you, and is a free alpha worth opening a second app?**\n\nWe make this app. We reviewed the newer web version, separate from the open-source version.",
+      "Agent-Native Calendar, which we make, works with the Google Calendar you already have and adds tools such as Focus Blocks. Google already gives you a free booking page, so **what would make a second calendar app worth opening**?",
     good: [
       "**Keep your Google Calendar.** The app works with the calendar you already have, so there’s nothing to move. It’s designed to save your changes back to Google, but we haven’t checked that ourselves.",
       "**Guests can choose their own times on the booking page.** That’s according to the listing; we haven’t tested it.",
       "**Google’s app still works beside it.** Keep it on your phone, with notifications on, for your alerts.",
     ],
     bad: [
+      "**It is a free alpha.** Test it with events you would not mind losing.",
       "**Check before taking paid bookings.** We couldn’t confirm whether Agent-Native Calendar lets you collect payments or ask guests your own questions.",
     ],
   },

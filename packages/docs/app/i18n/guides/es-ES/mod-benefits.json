@@ -657,8 +657,8 @@
       "t": "Selecciona una capa o un marco, haz clic en + junto a Export, abre Presets y elige PNG 1x, 2x, 3x. Haz clic en Export para guardarlos."
     },
     "mod:figcraft-merge-shades:intro": {
-      "h": "c9b85b9f5e7e",
-      "t": "Agrupa los colores casi idénticos en un tono por grupo para que el archivo no incluya cinco versiones del mismo gris."
+      "h": "ff8a8ef51c3c",
+      "t": "**Combina colores similares en una selección** y conserva las diferencias que querías mantener."
     },
     "mod:figcraft-merge-shades:points.0": {
       "h": "27c77b52a79e",
@@ -713,8 +713,8 @@
       "t": "Haz doble clic en una tarjeta para ampliarla, o en su etiqueta para volver a las pestañas con ese editor seleccionado."
     },
     "mod:vscode-canvas:howTo": {
-      "h": "a3e9ec117ff7",
-      "t": "Pulsa Control-Command-M en Mac (Ctrl+Alt+Space en otros sistemas) o elige View → Appearance → Toggle Canvas. Pulsa el mismo atajo para volver a las pestañas."
+      "h": "391ef6a6ba3c",
+      "t": "Elige View → Appearance → Toggle Canvas. Vuelve a elegirlo para regresar a las pestañas."
     },
     "mod:vscode-live-component:intro": {
       "h": "e309ecc4378f",
@@ -777,8 +777,8 @@
       "t": "Solo se pliegan los fragmentos sin cambios de al menos diez líneas de código. Las comparaciones de más de 200,000 líneas o 12 millones de caracteres son demasiado grandes para comprobarlas, y el código copiado, con sangría modificada o con finales de línea distintos no se muestra como movido."
     },
     "mod:vscode-code-move:howTo": {
-      "h": "0efdb7f2e647",
-      "t": "Abre los cambios de varios archivos en un diff y pulsa Option-F7 (Alt+F7 en otros sistemas), o usa el botón de flechas en la barra de título del editor. Haz clic en el nombre de un archivo en una fila plegada para saltar al otro extremo."
+      "h": "3f0a9a7280c8",
+      "t": "Abre los cambios de varios archivos en un solo diff y pulsa Option-F7, o usa el botón de flechas en la barra de título del editor. Haz clic en el nombre de un archivo en una fila plegada para saltar al otro extremo."
     },
     "mod:vscode-pr-map:intro": {
       "h": "f76983e24cd8",
@@ -801,8 +801,8 @@
       "t": "Un informe de cobertura LCOV puede colorear las líneas según si se ejecutaron durante una prueba."
     },
     "mod:vscode-pr-map:howTo": {
-      "h": "1a5ddfdffd49",
-      "t": "Elige Pull Request Map: Open Comparison en la Command Palette, pega la dirección de una pull request pública o introduce revisiones como main...HEAD y pulsa Control-Command-M para ver el mapa. Pulsa Option-Command-R para marcar un archivo como revisado."
+      "h": "4bb6d05ea3d7",
+      "t": "Elige Pull Request Map: Open Comparison en la Command Palette, pega la dirección de una pull request pública o introduce revisiones como main...HEAD y abre la comparación. Con Canvas desactivado, elige Pull Request Map: Toggle Map en la paleta. Pulsa Option-Command-R para marcar un archivo como revisado."
     },
     "mod:vscode-peel-stack:intro": {
       "h": "1351b8a011ca",
@@ -1025,20 +1025,20 @@
       "t": "Envía la solicitud como siempre. Si aparece Check before sending, elige Edit prompt para modificarla o Send anyway para continuar sin cambios."
     },
     "mod:openclaw-session-brief-export:intro": {
-      "h": "3f4c163b3d2f",
-      "t": "Copy a handoff reúne tu primera solicitud y los dos últimos turnos en un texto editable que puedes pegar en otro sitio. Antes de copiarlo, los secretos se sustituyen por [REDACTED]."
+      "h": "40bac7f3acfc",
+      "t": "Copy a handoff convierte tu primera petición y los dos últimos turnos en **un extracto que puedes editar antes de compartir**. Solo reemplaza por [REDACTED] los secretos que coinciden con patrones reconocidos."
     },
     "mod:openclaw-session-brief-export:points.0": {
       "h": "d5e22c7069d8",
       "t": "Cada turno tiene un límite de 600 caracteres."
     },
     "mod:openclaw-session-brief-export:points.1": {
-      "h": "9f85afdb1c5d",
-      "t": "Edita el fragmento en el cuadro de diálogo Copy a handoff antes de copiarlo. Si se deniega el acceso al portapapeles, el texto queda seleccionado para que lo copies manualmente."
+      "h": "5aeefa6496e3",
+      "t": "Si se deniega el acceso al portapapeles, el texto permanece seleccionado para copiarlo manualmente."
     },
     "mod:openclaw-session-brief-export:howTo": {
-      "h": "d11170f93520",
-      "t": "Abre el menú de la sesión y elige Copy a handoff, o pulsa Alt+Shift+E. Edita el fragmento y elige Copy."
+      "h": "cc81b93cf29c",
+      "t": "Elige Copy a handoff en el menú de sesión o pulsa Alt+Shift+E. Revisa el extracto en busca de datos privados y elimínalos antes de elegir Copy."
     },
     "mod:opencode-diff-bookmarks:intro": {
       "h": "92b75c212ded",

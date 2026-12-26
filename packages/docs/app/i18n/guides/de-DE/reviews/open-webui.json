@@ -121,8 +121,8 @@
       "t": "Können Sie Ihren ChatGPT-Verlauf zu Open WebUI übertragen?"
     },
     "rev:open-webui:compat.body": {
-      "h": "3acb5702a539",
-      "t": "Speichern Sie Bilder und angehängte Dateien separat, egal in welche Richtung Sie übertragen. Ein anderer Open-WebUI-Server kann einen Open-WebUI-Export einlesen."
+      "h": "63b3ad24c3fe",
+      "t": "**Bilder und angehängte Dateien separat speichern**, egal in welche Richtung; ein weiterer Open WebUI-Client kann einen Open WebUI-Export lesen."
     },
     "rev:open-webui:compat.evidence": {
       "h": "18a753992f16",

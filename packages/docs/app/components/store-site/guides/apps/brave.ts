@@ -351,7 +351,7 @@ export const brave: AppGuide = {
   ],
   verdict: {
     intro:
-      "**Brave is worth trying if you want fewer ads and like the way Chrome works.** Before you make it your default, open a page on your computer and see if you can pick up where you left off on your phone. Signing in to Google alone won’t do it.",
+      "Brave feels a lot like Chrome, with ad blocking already switched on. Before you make it your default, **can you pick up on your phone where you left off on your computer**?",
     good: [
       "**Ad blocking is on from the start.** Brave says Shields blocks third-party ads and trackers without any setup.",
       "**You can still use the full uBlock Origin.** Chrome no longer runs it, while Brave keeps its own copy in extension settings for finer control alongside the Chrome Web Store.",

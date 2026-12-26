@@ -657,8 +657,8 @@
       "t": "레이어나 프레임을 선택하고 Export 옆의 +를 클릭한 다음 Presets를 열어 PNG 1x, 2x, 3x를 선택하세요. Export를 클릭해 저장하세요."
     },
     "mod:figcraft-merge-shades:intro": {
-      "h": "c9b85b9f5e7e",
-      "t": "거의 같은 색상을 그룹별로 하나의 색조로 합쳐 파일에 같은 회색의 여러 버전이 남지 않게 하세요."
+      "h": "ff8a8ef51c3c",
+      "t": "**선택 영역에서 비슷한 색상을 하나로 합치고**, 의도한 색상 차이는 그대로 유지합니다."
     },
     "mod:figcraft-merge-shades:points.0": {
       "h": "27c77b52a79e",
@@ -713,8 +713,8 @@
       "t": "카드를 두 번 클릭해 확대하고, 라벨을 클릭해 해당 편집기를 선택한 채 탭으로 돌아가세요."
     },
     "mod:vscode-canvas:howTo": {
-      "h": "a3e9ec117ff7",
-      "t": "Mac에서는 Control-Command-M을 누르세요. 그 외 환경에서는 Ctrl+Alt+Space를 누르거나 View → Appearance → Toggle Canvas를 선택하세요. 같은 단축키를 누르면 탭 보기로 돌아갑니다."
+      "h": "391ef6a6ba3c",
+      "t": "View → Appearance → Toggle Canvas를 선택하세요. 다시 선택하면 탭 보기로 돌아갑니다."
     },
     "mod:vscode-live-component:intro": {
       "h": "e309ecc4378f",
@@ -777,8 +777,8 @@
       "t": "변경되지 않은 코드가 10줄 이상인 구간만 접힙니다. 200,000줄 또는 12 million characters를 넘는 비교는 확인하기에 너무 크며, 복사되거나 들여쓰기 또는 줄 끝이 바뀐 코드는 이동한 코드로 표시되지 않습니다."
     },
     "mod:vscode-code-move:howTo": {
-      "h": "0efdb7f2e647",
-      "t": "여러 파일의 변경 사항을 하나의 diff로 열고 Option-F7 (다른 곳에서는 Alt+F7)을 누르거나 편집기 제목 표시줄의 화살표 버튼을 사용하세요. 접힌 행에서 파일 이름을 클릭하면 반대쪽 끝으로 이동합니다."
+      "h": "3f0a9a7280c8",
+      "t": "여러 파일의 변경 사항을 하나의 diff로 열고 Option-F7을 누르거나 편집기 제목 표시줄의 화살표 버튼을 사용하세요. 접힌 행의 파일 이름을 클릭하면 반대쪽 끝으로 이동합니다."
     },
     "mod:vscode-pr-map:intro": {
       "h": "f76983e24cd8",
@@ -801,8 +801,8 @@
       "t": "LCOV coverage report를 사용하면 테스트 실행 여부에 따라 줄을 색으로 표시할 수 있습니다."
     },
     "mod:vscode-pr-map:howTo": {
-      "h": "1a5ddfdffd49",
-      "t": "Command Palette에서 Pull Request Map: Open Comparison을 선택하고, 공개 pull request 주소를 붙여 넣거나 main...HEAD 같은 리비전을 입력한 다음 Control-Command-M을 눌러 맵을 확인하세요. Option-Command-R을 누르면 파일을 검토 완료로 표시할 수 있습니다."
+      "h": "4bb6d05ea3d7",
+      "t": "Command Palette에서 Pull Request Map: Open Comparison을 선택하고 공개 풀 리퀘스트 주소를 붙여넣거나 main...HEAD 같은 리비전을 입력한 뒤 비교를 여세요. Canvas가 꺼진 상태에서 팔레트의 Pull Request Map: Toggle Map을 선택하세요. Option-Command-R을 누르면 파일을 검토 완료로 표시합니다."
     },
     "mod:vscode-peel-stack:intro": {
       "h": "1351b8a011ca",
@@ -1025,20 +1025,20 @@
       "t": "평소처럼 전송하세요. Check before sending이 표시되면 Edit prompt를 선택해 수정하거나 Send anyway를 선택해 그대로 진행하세요."
     },
     "mod:openclaw-session-brief-export:intro": {
-      "h": "3f4c163b3d2f",
-      "t": "Copy a handoff를 사용하면 첫 요청과 최근 두 턴을 모아 다른 곳에 붙여넣을 수 있는 편집 가능한 텍스트로 만듭니다. 복사하기 전에 비밀 정보는 [REDACTED]로 바뀝니다."
+      "h": "40bac7f3acfc",
+      "t": "Copy a handoff는 첫 요청과 최근 두 턴을 **공유 전에 편집할 수 있는 요약본**으로 만들어 줍니다. 인식된 패턴과 일치하는 비밀 정보만 [REDACTED]로 바꿉니다."
     },
     "mod:openclaw-session-brief-export:points.0": {
       "h": "d5e22c7069d8",
       "t": "각 턴은 600자로 제한됩니다."
     },
     "mod:openclaw-session-brief-export:points.1": {
-      "h": "9f85afdb1c5d",
-      "t": "복사하기 전에 Copy a handoff 대화상자에서 발췌 내용을 편집하세요. 클립보드 접근이 거부되면 텍스트가 선택된 상태로 남아 직접 복사할 수 있습니다."
+      "h": "5aeefa6496e3",
+      "t": "클립보드 접근이 거부되면 수동으로 복사할 수 있도록 텍스트가 선택된 상태로 남습니다."
     },
     "mod:openclaw-session-brief-export:howTo": {
-      "h": "d11170f93520",
-      "t": "세션 메뉴를 열고 Copy a handoff를 선택하거나 Alt+Shift+E를 누른 다음, 발췌 내용을 편집하고 Copy를 선택하세요."
+      "h": "cc81b93cf29c",
+      "t": "세션 메뉴에서 Copy a handoff를 선택하거나 Alt+Shift+E를 누르세요. Copy를 선택하기 전에 요약본에 개인 정보가 있는지 확인하고 직접 제거하세요."
     },
     "mod:opencode-diff-bookmarks:intro": {
       "h": "92b75c212ded",

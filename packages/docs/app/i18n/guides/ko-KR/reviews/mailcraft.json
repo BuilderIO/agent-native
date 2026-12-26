@@ -45,8 +45,8 @@
       "t": "**클래식 Outlook이 그립거나 Linux에서 데스크톱 메일 앱을 원한다면 MailCraft를 사용해 보세요.** MailCraft 데스크톱 앱에서 계정 하나를 연결하고 자신에게 메시지를 보내 보세요.\n\nMicrosoft 365를 사용한다면 회의 초대에도 답해 보세요. 계정이 제대로 작동하는지 확인하는 동안 Outlook은 설치된 상태로 두세요.\n\n**Quick Steps에 의존하거나 회사에서 다른 메일 앱 사용을 승인하지 않는다면 Outlook을 계속 사용하세요.**"
     },
     "rev:mailcraft:feedback": {
-      "h": "d96ce0ba86ec",
-      "t": "MailCraft 설명서, 릴리스 노트, 알려진 제한 사항 목록과 실제 사용자들의 보고를 살펴봤습니다. Agent-Native 버전 0.17.1에서는 .pst 가져오기 명령을 선택했습니다. MailCraft는 브라우저에서 파일을 가져올 수 없다고 안내했습니다. 파일을 선택하거나 계정을 연결하지는 않았습니다.\n\n데스크톱 앱에 관한 정보는 MailCraft 설명서를 참고했습니다. Outlook 정보는 2026년 12월 21일까지 기록된 Microsoft 페이지를 참고했습니다. Outlook for Mac 16.118에서는 앱 파일에 포함된 영어 메뉴 명령과 계정 선택 항목을 확인했습니다. 메일함을 연결하거나 메시지를 보내거나 회의실을 예약하지는 않았습니다. MailCraft 자체 문제 추적기에 올라온 보고는 등급에 반영하지 않았습니다. 문제가 생겼을 때 주로 그곳에 보고가 올라오기 때문입니다. MailCraft 개발사는 저희와 독립된 곳이지만, 저희가 이 앱용 모드 두 개를 만들었습니다. 여기 표시된 GitHub 이슈 인용문은 사용자 보고 수에 포함되지 않습니다."
+      "h": "8e7de82b07d4",
+      "t": "MailCraft 문서와 릴리스 노트, 알려진 제한 사항 목록, 실제 사용자들의 제보를 참고했습니다. Agent-Native 버전 0.17.1에서는 .pst 가져오기 명령을 선택했습니다. MailCraft에서는 브라우저가 파일을 가져올 수 없다고 안내했습니다. 파일을 선택하거나 계정을 연결하지는 않았습니다.\n\nLinux에서 시간을 측정한 속도 테스트를 제외하면, 데스크톱 앱에 관한 정보는 MailCraft 문서에서 가져왔습니다. Outlook은 2026년 12월 21일까지 기록된 Microsoft 페이지를 참고했습니다. Outlook for Mac 16.118에서는 앱 파일에 있는 영어 메뉴 명령과 계정 선택 항목을 확인했습니다. 메일함을 연결하거나 메시지를 보내거나 회의실을 예약하지는 않았습니다. MailCraft 자체 문제 추적기에 올라온 제보는 등급에 반영하지 않았습니다. 문제가 생겼을 때 주로 찾는 곳이기 때문입니다. MailCraft 제작자는 저희와 독립적이지만, 저희가 MailCraft용 모드 두 개를 만들었습니다. 여기에 표시된 GitHub 이슈 인용문은 사용자 제보 수에 포함되지 않습니다."
     },
     "rev:mailcraft:desc": {
       "h": "0f149eabaa79",
@@ -103,6 +103,10 @@
     "rev:mailcraft:slides[1].clip.caption": {
       "h": "6af48e7875d6",
       "t": "실제 메일함이 아닌 내장 데모 받은 편지함입니다."
+    },
+    "rev:mailcraft:perf": {
+      "h": "37bb48823a12",
+      "t": "**MailCraft 데스크톱 앱은 메시지 100,000개가 든 폴더에서 세 작업 모두 더 빨랐습니다.** 보낸 사람별로 정렬하는 데는 0.5초가 걸렸고 Thunderbird에서는 약 2.6초가 걸렸습니다. 특정 보낸 사람의 메일을 찾는 데는 0.3초가 걸렸고 Thunderbird에서는 약 2.7초가 걸렸습니다.\n\nThunderbird는 1초가 조금 지난 뒤 첫 결과를 표시했지만, 목록은 계속 바뀌었습니다. 측정 시간은 목록이 멈출 때까지입니다.\n\n일반적인 메일함에서는 차이가 더 작을 수 있습니다. Outlook은 시간을 측정하지 않았습니다."
     },
     "rev:mailcraft:compat.heading": {
       "h": "00a72c0ebb89",
@@ -332,6 +336,26 @@
       "h": "1c1c61bbc167",
       "t": "소규모 회사의 메일을 Microsoft에서 옮길 수 있습니다"
     },
+    "orig:outlook:perf.summary": {
+      "h": "37bb48823a12",
+      "t": "**MailCraft 데스크톱 앱은 메시지 100,000개가 든 폴더에서 세 작업 모두 더 빨랐습니다.** 보낸 사람별로 정렬하는 데는 0.5초가 걸렸고 Thunderbird에서는 약 2.6초가 걸렸습니다. 특정 보낸 사람의 메일을 찾는 데는 0.3초가 걸렸고 Thunderbird에서는 약 2.7초가 걸렸습니다.\n\nThunderbird는 1초가 조금 지난 뒤 첫 결과를 표시했지만, 목록은 계속 바뀌었습니다. 측정 시간은 목록이 멈출 때까지입니다.\n\n일반적인 메일함에서는 차이가 더 작을 수 있습니다. Outlook은 시간을 측정하지 않았습니다."
+    },
+    "orig:outlook:perf.scope": {
+      "h": "6c442352092a",
+      "t": "메시지 목록이 멈출 때까지 걸린 시간의 중앙값, 각 3회 측정 · 2026년 12월 26일"
+    },
+    "orig:outlook:perf.method": {
+      "h": "6e45700557e9",
+      "t": "2026년 12월 26일, 같은 Linux 가상 컴퓨터(프로세서 코어 8개, Ubuntu 24.04, 물리 화면 없음)에서 MailCraft 0.19.0과 Thunderbird 162.0을 실행했습니다. 두 앱에는 계정이나 메일 서버 없이 동일한 가상 메시지 100,000개를 넣었습니다. Get으로 설치되는 웹 버전이 아니라 MailCraft 데스크톱 앱을 측정했습니다. 각 앱에서 모든 작업을 번갈아 가며 3회씩 수행했고, 가운데 값을 기준으로 삼았습니다. 각 작업에서 0.1초 이내면 점수를 잃지 않습니다."
+    },
+    "orig:outlook:perf.limits": {
+      "h": "05f6cf6861a4",
+      "t": "MailCraft에서는 메시지를 직접 가져왔습니다. Thunderbird에서는 메일 파일을 비어 있는 피드 항목에 속한 로컬 폴더에 넣었습니다. Thunderbird의 전체 검색은 이런 폴더를 대상으로 하지 않으므로, 열린 폴더를 검색하는 빠른 필터를 사용했습니다. 매번 마지막 클릭이나 붙여넣기부터 메시지 목록이 멈출 때까지 시간을 쟀습니다. Thunderbird 측정값 하나를 확인한 뒤 이 기준을 추가했습니다. 결과가 처음 나타날 때까지만 시간을 재도 등급은 같습니다. 0.05초 간격으로 찍은 화면을 기준으로 측정했으므로, MailCraft에서 폴더를 여는 데 0.05초가 걸렸다는 것은 다음 화면을 찍을 때까지 준비가 끝났다는 뜻입니다. Mac이나 Windows에서, 실제 계정에 연결해서, 또는 메일을 다운로드하는 동안에는 두 앱을 테스트하지 않았습니다."
+    },
+    "orig:outlook:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 전체 측정 결과"
+    },
     "gr:reviews/mailcraft:MailCraft:Compatibility.s": {
       "h": "fe143b860de8",
       "t": "다른 사람이 작성한 Outlook 초안 10개를 사용할 권한이 없어 테스트하지 않았습니다."
@@ -339,14 +363,6 @@
     "gr:reviews/mailcraft:MailCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
-    },
-    "gr:reviews/mailcraft:MailCraft:Performance.s": {
-      "h": "deeb0c1836c4",
-      "t": "이 앱들의 속도를 측정하지 않았습니다. MailCraft 제작자는 Mac 앱에 아직 Apple 인증서로 서명하지 않았다고 밝혔습니다. 그래서 속도 테스트를 위해 설치하지 않았습니다."
-    },
-    "gr:reviews/mailcraft:MailCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
     },
     "gr:reviews/mailcraft:MailCraft:User feedback.s": {
       "h": "35611fa40088",
@@ -365,8 +381,8 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.s": {
-      "h": "deeb0c1836c4",
-      "t": "이 앱들의 속도를 측정하지 않았습니다. MailCraft 제작자는 Mac 앱에 아직 Apple 인증서로 서명하지 않았다고 밝혔습니다. 그래서 속도 테스트를 위해 설치하지 않았습니다."
+      "h": "ada522ea7df9",
+      "t": "Outlook은 시간을 측정하지 않았습니다. 메일 테스트에는 계정 없이 가상 메시지를 사용했습니다."
     },
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",

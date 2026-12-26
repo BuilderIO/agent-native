@@ -4,7 +4,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
-  lead: "**Choose Ente Photos for encrypted family backups** without managing a server, or Immich if you want to store originals on your own drives. Both full apps offer familiar timelines, albums and face groups.",
+  lead: "Moving years of family pictures out of Google Photos is only the first step. **Who will keep the backups running**, and can everyone still find a favorite photo?",
   overview:
     "Ente hosts up to 10 GB for free. Immich’s full version needs someone to run the server and keep a second copy of the library.",
   original: {
@@ -136,7 +136,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         intro:
           "Ente Photos comes closest to Google Photos’ hands-off feel, because **Ente can host your library for you and keep it encrypted.**",
         good: [
-          "**Choose which albums to back up.** Ente says it uploads the originals in the background, but uploads can be inconsistent on iPhones and some Android phones.",
+          "**Choose which albums to back up.** Ente uploads the originals in the background, but uploads can be inconsistent on iPhones and some Android phones.",
           "**Find a picture by person, object, scene or color.** Enable face groups and Magic search in the phone or desktop app first.",
           "**Family can add to an album.** People with Ente accounts can contribute their own photos to a shared album as collaborators, and anyone else can view it from a link.",
         ],
@@ -224,9 +224,9 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         intro:
           "Immich gives you Google Photos’ comforts on a drive you control, but **you become the person who keeps the server running.**",
         good: [
-          "**On your own server, you can search by face or subject.** Immich’s guides also describe browsing a map, though one user keeps Google Photos for editing.",
+          "**On your own server, you can search by face or subject.** You can also browse a map of your pictures. One user still keeps Google Photos for editing.",
           "**There’s no monthly storage fee for your own drives.** Budget for a computer, electricity and a second copy of the library.",
-          "**Friends can add photos to your server without joining.** Immich’s sharing guide says you can turn on guest uploads for an album link.",
+          "**Friends can add photos to your server without joining.** Turn on guest uploads for an album link.",
         ],
         bad: [
           "**You handle updates, which several users found tricky.** Immich recommends Linux and asks you to read the release notes before updating.",

@@ -4,49 +4,13 @@
       "h": "c9663aed10f9",
       "t": "Avis sur ComfyUI : vaut-il la peine de quitter Midjourney en 2027 ?"
     },
-    "rev:comfyui:desc": {
-      "h": "2826c3fec3ce",
-      "t": "ComfyUI vous permet d’enregistrer les étapes de création d’une image et de les réutiliser gratuitement. Cela vaut-il la peine de prendre le temps de tout configurer, alors que vous pouvez commencer par une phrase dans Midjourney ?"
-    },
     "rev:comfyui:edition": {
       "h": "43de31fa6245",
       "t": "Vérifié en décembre 2026 · Documentation de ComfyUI 0.49.0"
     },
-    "rev:comfyui:v.intro": {
-      "h": "2e49671b7c74",
-      "t": "ComfyUI s’adresse aux personnes qui veulent maîtriser chaque étape, de la première idée à l’image finale. **C’est gratuit sur votre propre ordinateur, mais c’est à vous d’assembler les étapes.** Midjourney demande moins de travail si vous voulez simplement décrire une scène et voir le résultat."
-    },
-    "rev:comfyui:v.good[0]": {
-      "h": "4b194688b196",
-      "t": "**Vous pouvez utiliser votre propre style.** Une personne a créé une bande dessinée avec un modèle entraîné sur ses propres dessins."
-    },
-    "rev:comfyui:v.good[1]": {
-      "h": "5acfdad29fc4",
-      "t": "**Une recette peut servir pour toute une série.** Définissez la taille nécessaire pour votre boutique, puis appliquez les mêmes étapes à chaque photo de produit. Un script peut gérer la file d’attente."
-    },
-    "rev:comfyui:v.good[2]": {
-      "h": "b9bd00e6abe5",
-      "t": "**Une image peut aussi servir de mode d’emploi.** Envoyez un PNG qui contient la recette et un collègue pourra ouvrir les étapes. Si vous préférez garder ces réglages pour vous, retirez-les de la copie que vous envoyez."
-    },
-    "rev:comfyui:v.good[3]": {
-      "h": "8d9223be2bea",
-      "t": "**Vous pouvez travailler hors ligne.** Téléchargez le modèle et les autres fichiers nécessaires avant de quitter le studio. Vous pourrez continuer vos retouches dans le train sans connexion."
-    },
-    "rev:comfyui:v.bad[0]": {
-      "h": "2c26b68f5eeb",
-      "t": "**Il y a beaucoup à apprendre au départ.** Même un modèle prêt à l’emploi peut nécessiter un modèle que vous n’avez pas. Le téléchargement peut peser plusieurs gigaoctets."
-    },
-    "rev:comfyui:v.bad[1]": {
-      "h": "444751b020f2",
-      "t": "**Votre ordinateur fixe les limites.** Une personne a manqué de mémoire graphique rien qu’en chargeant une vidéo. Essayez un court extrait avant de baser tout un projet dessus."
-    },
-    "rev:comfyui:v.bad[2]": {
-      "h": "7ee4dc3f3868",
-      "t": "**Le calcul dans le cloud coûte plus cher.** Si votre ordinateur ne peut pas effectuer une tâche, vous pouvez payer pour l’exécuter sur Comfy Cloud. Comparez ce coût à votre abonnement Midjourney."
-    },
-    "rev:comfyui:v.bad[3]": {
-      "h": "780a77471f28",
-      "t": "**Une mise à jour peut interrompre une tâche.** Un utilisateur de Windows a signalé des problèmes avec les mises à jour de ComfyUI. Si vous avez une échéance demain, attendez la semaine prochaine pour faire la mise à jour."
+    "rev:comfyui:intro": {
+      "h": "084504de9be9",
+      "t": "Un prompt fonctionne toujours, mais ComfyUI vous fait passer par des étapes que Midjourney prend normalement en charge. Cette configuration supplémentaire est utile quand vous voulez répéter une retouche."
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -56,25 +20,13 @@
       "h": "b20976d8dff9",
       "t": "Si votre boutique reçoit chaque semaine une nouvelle série de photos de produits, cela vaut la peine de configurer la retouche une fois et de garder la recette."
     },
-    "rev:comfyui:win.alt": {
-      "h": "681f53b233c3",
-      "t": "Étape de redimensionnement de ComfyUI à côté de la photo plus petite du papillon"
-    },
-    "rev:comfyui:slides[0].alt": {
-      "h": "681f53b233c3",
-      "t": "Étape de redimensionnement de ComfyUI à côté de la photo plus petite du papillon"
-    },
-    "rev:comfyui:slides[0].caption": {
-      "h": "d72a97fc6381",
-      "t": "Aucun modèle d’IA utilisé."
-    },
     "rev:comfyui:headline": {
       "h": "6c20ad522ba6",
       "t": "Comment ComfyUI se compare-t-il à Midjourney ?"
     },
     "rev:comfyui:body": {
-      "h": "1e75794de829",
-      "t": "Dans Midjourney, vous commencez par une phrase. ComfyUI est un établi. Chaque tâche se trouve dans sa propre boîte, reliée aux autres par des lignes qui transmettent le résultat d’une étape à la suivante. **Commencez par un modèle.** Modifiez d’abord le texte, puis suivez les lignes pour voir d’où viennent la taille et le style de l’image."
+      "h": "47b5cd1c1ec2",
+      "t": "**Commencez par un modèle si vous avez l’habitude de saisir un prompt dans Midjourney.** Dans ComfyUI, chaque boîte s’occupe d’une partie du travail et les lignes montrent comment le résultat passe d’une étape à l’autre."
     },
     "rev:comfyui:result": {
       "h": "2a67f1241d3a",
@@ -89,20 +41,72 @@
       "t": "Fonctionnalités"
     },
     "rev:comfyui:tradeoff": {
-      "h": "f0648792b525",
-      "t": "Midjourney vous permet de commencer par quelques mots et d’orienter le style en classant des images. Dans ComfyUI, vous choisissez le modèle adapté à la tâche, que vous dessiniez une bande dessinée, agrandissiez une photo ou créiez une vidéo."
+      "h": "0c4faef78883",
+      "t": "Midjourney vous permet de commencer avec quelques mots et d’orienter le style en classant des images. **Dans ComfyUI, vous choisissez le modèle** adapté à votre tâche, que vous dessiniez une BD, agrandissiez une photo ou créiez une vidéo."
     },
     "rev:comfyui:takeaway": {
-      "h": "38619bad49b0",
-      "t": "**Choisissez ComfyUI si vous répétez souvent la même tâche.** Préparez une photo de produit comme vous le souhaitez. Puis essayez avec la suivante. Si vous pouvez réutiliser les étapes, le temps passé à les apprendre commence à être rentable.\n\n**Gardez Midjourney si vous préférez passer l’après-midi à essayer des couvertures de livres plutôt qu’à choisir un modèle.** Midjourney Basic coûte $10 par mois. Avant de résilier, voyez si vous pouvez créer une couverture qui vous plaît dans ComfyUI sur votre propre ordinateur."
+      "h": "db305cf189fe",
+      "t": "**Choisissez ComfyUI si vous répétez les mêmes retouches sur un catalogue.** Essayez de configurer une photo de produit, puis de réutiliser les étapes pour une autre.\n\n**Gardez Midjourney si vous préférez essayer des idées plutôt que choisir des modèles.** Avant de résilier l’abonnement Basic à $10 par mois, vérifiez que votre ordinateur peut créer les images dont vous avez besoin."
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",
       "t": "Les utilisateurs apprécient de pouvoir enregistrer une recette et modifier une étape lors de la prochaine utilisation. Le plus difficile est d’apprendre comment les boîtes s’assemblent et de trouver un modèle que leur ordinateur peut faire tourner."
     },
+    "rev:comfyui:desc": {
+      "h": "2826c3fec3ce",
+      "t": "ComfyUI vous permet d’enregistrer les étapes de création d’une image et de les réutiliser gratuitement. Cela vaut-il la peine de prendre le temps de tout configurer, alors que vous pouvez commencer par une phrase dans Midjourney ?"
+    },
+    "rev:comfyui:v.intro": {
+      "h": "ce7e36a014cd",
+      "t": "ComfyUI est un outil gratuit de génération et de retouche d’images, avec des étapes que vous pouvez enregistrer et réutiliser. **Il convient aux personnes qui répètent des retouches sur une série**, tandis que Midjourney est plus simple pour essayer rapidement une idée."
+    },
+    "rev:comfyui:v.good[0]": {
+      "h": "4b194688b196",
+      "t": "**Vous pouvez utiliser votre propre style.** Une personne a créé une bande dessinée avec un modèle entraîné sur ses propres dessins."
+    },
+    "rev:comfyui:v.good[1]": {
+      "h": "29397b82988a",
+      "t": "**Utilisez un seul workflow pour tout un catalogue.** Définissez la taille d’une photo de produit et utilisez un script pour mettre les autres en file d’attente."
+    },
+    "rev:comfyui:v.good[2]": {
+      "h": "f87462f29c2e",
+      "t": "**Un PNG peut contenir les étapes utilisées pour créer une image.** Conservez-les pour un collègue ou supprimez-les de la copie que vous partagez si vous souhaitez garder les réglages privés."
+    },
+    "rev:comfyui:v.good[3]": {
+      "h": "f3b7fc162a30",
+      "t": "**Vous pouvez travailler hors ligne.** Téléchargez le modèle et les fichiers sources avant de quitter le studio."
+    },
+    "rev:comfyui:v.bad[0]": {
+      "h": "d3b1bde01f7d",
+      "t": "**Les modèles nécessitent tout de même une configuration.** L’absence d’un modèle peut vous obliger à télécharger plusieurs gigaoctets."
+    },
+    "rev:comfyui:v.bad[1]": {
+      "h": "df554d885aed",
+      "t": "**Essayez un court clip avant de planifier un projet vidéo.** Un utilisateur a manqué de mémoire graphique rien qu’en chargeant une vidéo."
+    },
+    "rev:comfyui:v.bad[2]": {
+      "h": "3958e9d000aa",
+      "t": "**Comfy Cloud coûte plus cher.** Comparez son prix à celui de votre abonnement Midjourney si votre ordinateur ne peut pas gérer la tâche."
+    },
+    "rev:comfyui:v.bad[3]": {
+      "h": "2c0bb1fc0a3d",
+      "t": "**Évitez les mises à jour juste avant une échéance.** Un utilisateur Windows a signalé des problèmes après avoir mis ComfyUI à jour."
+    },
+    "rev:comfyui:win.alt": {
+      "h": "681f53b233c3",
+      "t": "Étape de redimensionnement de ComfyUI à côté de la photo plus petite du papillon"
+    },
+    "rev:comfyui:slides[0].alt": {
+      "h": "681f53b233c3",
+      "t": "Étape de redimensionnement de ComfyUI à côté de la photo plus petite du papillon"
+    },
+    "rev:comfyui:slides[0].caption": {
+      "h": "d72a97fc6381",
+      "t": "Aucun modèle d’IA utilisé."
+    },
     "rev:comfyui:perf": {
-      "h": "fd81fc7d1269",
-      "t": "InvokeAI a créé la première image en 95 secondes, soit environ 13 secondes avant ComfyUI avec le même modèle. Sur ce Mac, chaque image prenait tout de même au moins une minute dans les deux applications. Les quatre suivantes ont pris environ 6½ minutes dans InvokeAI et 6¾ dans ComfyUI. Les deux ont mis environ une minute à modifier une image existante. Les notes comparent uniquement ces deux applications sur le même Mac. Nous avons envoyé les requêtes directement à chaque application : nous n’avons donc pas mesuré la réactivité des commandes."
+      "h": "76e28c65c12a",
+      "t": "**Prévoyez au moins une minute par image dans chaque application sur un Mac comme le nôtre.** InvokeAI a produit la première image environ 13 secondes plus vite que ComfyUI, mais la retouche d’une image existante a pris à peu près autant de temps dans les deux applications.\n\nNous avons chronométré la génération et la retouche d’images, pas la réactivité des commandes. La comparaison exclut Midjourney et la version modifiée de ComfyUI installée par Get."
     },
     "rev:comfyui:method[0][0]": {
       "h": "664ec112f2a0",
@@ -145,8 +149,8 @@
       "t": "Vous pouvez modifier dans ComfyUI les images téléchargées depuis Midjourney, mais vous devrez créer les étapes vous-même et fournir tous les modèles d’IA utilisés."
     },
     "rev:comfyui:compat.table.caption": {
-      "h": "2f968d44cf79",
-      "t": "D’après la documentation de ComfyUI 0.49.0 ; nous n’avons pas souscrit d’abonnement Midjourney ni testé la copie modifiée d’Agent-Native."
+      "h": "1f8767f39d9a",
+      "t": "Ces options de fichiers proviennent de la documentation de ComfyUI. Nous n’avons pas testé la version modifiée installée par Get ni acheté d’abonnement Midjourney."
     },
     "rev:comfyui:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,16 +181,16 @@
       "t": "Non inclus"
     },
     "rev:comfyui:compat.table.row[2].c[1]": {
-      "h": "398787a03716",
-      "t": "L’exemple de départ d’Agent-Native n’utilise aucun modèle ; pour générer des images à partir de texte, vous devez fournir les fichiers de modèle séparément."
+      "h": "a74482c49fc1",
+      "t": "Vous pouvez lancer l’exemple sans modèle. Fournissez des fichiers de modèle pour créer une image à partir de texte."
     },
     "rev:comfyui:story:boxes.heading": {
-      "h": "33d5a3fb43ea",
-      "t": "À quoi servent toutes ces boîtes ?"
+      "h": "25a763e93fc6",
+      "t": "Comment modifier un workflow ?"
     },
     "rev:comfyui:story:boxes.b[0].t[0]": {
-      "h": "33281d0c8920",
-      "t": "Lisez-les de gauche à droite. La première boîte ouvre une photo de papillon. La deuxième, nommée Upscale Image, définit la nouvelle taille, et la troisième affiche le résultat. **Modifiez la largeur ou la hauteur dans la boîte du milieu, puis appuyez sur Run pour recréer l’image.**"
+      "h": "66d22fe78835",
+      "t": "**Il est facile de modifier une étape une fois que vous savez quelle boîte la contrôle.** Dans ce workflow à trois étapes, vous pouvez changer la taille de la photo du papillon dans la boîte du milieu et conserver la même entrée et le même aperçu."
     },
     "rev:comfyui:story:boxes.b[1].img[0].alt": {
       "h": "055b97a5afbb",
@@ -201,28 +205,28 @@
       "t": "Ce petit exemple ne fait que redimensionner une photo : il ne nécessite donc aucun modèle d’IA. Pour créer une image à partir de texte, il faut davantage de boîtes et un fichier de modèle."
     },
     "rev:comfyui:story:recipe-in-picture.heading": {
-      "h": "b9ef5dbc79eb",
-      "t": "Pouvez-vous reprendre une ancienne image là où vous en étiez ?"
+      "h": "f349388f5150",
+      "t": "Peut-on rouvrir un ancien workflow ?"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "e0c109425100",
-      "t": "Oui, si le PNG contient toujours la recette. **Conservez aussi les fichiers d’origine.** Une recette peut indiquer à ComfyUI quelle photo ouvrir, mais vous aurez toujours besoin de cette photo et des modèles ou modules complémentaires utilisés par la recette."
+      "h": "8d2ba2224f93",
+      "t": "**Oui, si le PNG contient toujours le workflow.** Conservez aussi la photo d’origine, les modèles et les modules complémentaires, car le workflow indique seulement à ComfyUI quels fichiers utiliser."
     },
     "rev:comfyui:story:many-pictures.heading": {
-      "h": "08ecbefa2d55",
-      "t": "Pouvez-vous appliquer le même traitement à tout un dossier de photos ?"
+      "h": "e421f94f429c",
+      "t": "Peut-on retoucher un dossier de photos en une seule fois ?"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "55f6189648b4",
-      "t": "Oui. Un script peut mettre les mêmes étapes en file d’attente pour chaque photo. **Vérifiez les résultats avant de les publier.** Un recadrage carré qui met bien en valeur une paire de chaussures pourrait couper les anses d’un sac à main."
+      "h": "b1c9ae8d88a6",
+      "t": "**Oui, avec un script qui met les étapes de chaque photo en file d’attente.** Vérifiez les résultats avant de les publier, car un recadrage carré adapté à des chaussures pourrait couper les poignées d’un sac à main."
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
       "t": "Pouvez-vous modifier une seule partie d’une image ?"
     },
     "rev:comfyui:story:one-area.b[0].t[0]": {
-      "h": "3c6efaf68182",
-      "t": "Imaginons que vous vouliez changer la couleur d’un manteau. **Peignez le manteau dans l’éditeur de masque** pour marquer la zone. Le masque indique à ComfyUI où intervenir. Vous aurez tout de même besoin d’une étape distincte pour changer la couleur."
+      "h": "4a2a05133255",
+      "t": "**Oui, mais délimiter la zone et la modifier sont deux tâches distinctes.** Par exemple, un masque indique à ComfyUI où se trouve le manteau, puis une autre étape lui donne une nouvelle couleur."
     },
     "rev:comfyui:qa[0][0]": {
       "h": "303b751dadc9",
@@ -241,8 +245,8 @@
       "t": "Fonctionnera-t-il sur mon Mac ?"
     },
     "rev:comfyui:qa[1][1]": {
-      "h": "1c884de63456",
-      "t": "Oui, si votre Mac est équipé d’une puce Apple. ComfyUI Desktop nécessite au moins 8 GB de mémoire. ComfyUI recommande 16 GB, et certains modèles en demandent davantage."
+      "h": "b1a3ad67c627",
+      "t": "ComfyUI Desktop nécessite une puce Apple et au moins 8 Go de mémoire. Ses créateurs recommandent 16 Go, et les modèles plus volumineux peuvent en demander davantage."
     },
     "rev:comfyui:qa[1][2]": {
       "h": "05c577e08e31",
@@ -265,8 +269,8 @@
       "t": "Puis-je garder les images de mes clients sur mon ordinateur avec ComfyUI ?"
     },
     "rev:comfyui:qa[3][1]": {
-      "h": "203b3aec151c",
-      "t": "Oui. Avec un modèle local, vous pouvez travailler hors ligne. Si vous choisissez un modèle cloud, le travail est envoyé à un serveur."
+      "h": "647cb5da46e8",
+      "t": "Vous pouvez travailler hors ligne avec un modèle local. Si vous choisissez un modèle cloud, votre travail est envoyé à un serveur."
     },
     "rev:comfyui:qa[3][2]": {
       "h": "5c1a48900cec",
@@ -313,16 +317,16 @@
       "t": "Chikorita"
     },
     "orig:midjourney:perf.summary": {
-      "h": "fd81fc7d1269",
-      "t": "InvokeAI a créé la première image en 95 secondes, soit environ 13 secondes de moins que ComfyUI avec le même modèle. Sur ce Mac, chaque image a tout de même pris au moins une minute dans les deux applications. Les quatre suivantes ont pris environ 6½ minutes dans InvokeAI et 6¾ minutes dans ComfyUI. Les deux applications ont mis environ une minute à modifier une image existante. Les notes comparent uniquement ces deux applications sur le même Mac. Nous avons envoyé les demandes directement à chaque application, donc nous n’avons pas mesuré la réactivité des commandes."
+      "h": "76e28c65c12a",
+      "t": "**Prévoyez au moins une minute par image dans chaque application sur un Mac comme le nôtre.** InvokeAI a produit la première image environ 13 secondes plus vite que ComfyUI, mais la retouche d’une image existante a pris à peu près autant de temps dans les deux applications.\n\nNous avons chronométré la génération et la retouche d’images, pas la réactivité des commandes. La comparaison exclut Midjourney et la version modifiée de ComfyUI installée par Get."
     },
     "orig:midjourney:perf.scope": {
       "h": "694dea681fb9",
       "t": "Temps médians pour trois tâches, trois essais chacune · 25 décembre 2026"
     },
     "orig:midjourney:perf.method": {
-      "h": "edd2e84c3fe2",
-      "t": "Nous avons chronométré InvokeAI 7.0.1 et ComfyUI le 25 décembre 2026, sur le même Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2). Pour ComfyUI, nous avons utilisé le code public d’origine du 16 décembre 2026, qui se présente comme la version 0.49.0, et non la copie modifiée installée par notre bouton Get. Les deux applications utilisaient le même fichier de modèle (Juggernaut XL v9), la même consigne, une taille de 1024 x 1024 et 20 étapes pour chaque nouvelle image. La modification d’une image utilisait 12 étapes dans les deux applications. Chaque application a effectué chaque tâche trois fois, à tour de rôle, et nous avons retenu le temps intermédiaire. Pour chaque tâche, l’écart entre les essais ne dépassait pas 2 %. Chaque application reçoit un dixième de seconde par tâche, sans pénalité."
+      "h": "fe56da5b6f44",
+      "t": "Nous avons chronométré InvokeAI 7.0.1 et ComfyUI le Dec 25, 2026, sur le même Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2). Nous avons utilisé pour ComfyUI le code public de ses créateurs daté du Dec 16, 2026, qui se présente comme la version 0.49.0, et non la version modifiée installée par notre bouton Get. Les deux applications ont utilisé le même fichier de modèle (Juggernaut XL v9), le même prompt, une taille de 1024 x 1024 et 20 étapes pour chaque nouvelle image. La retouche d’une image a nécessité 12 étapes dans les deux applications. Nous avons envoyé les requêtes directement à chaque application. InvokeAI a mis 95 secondes pour la première image, puis environ 6½ minutes pour les quatre suivantes, contre 6¾ minutes dans ComfyUI. La retouche d’une image a pris environ une minute dans chaque application. Chaque application a effectué chaque tâche trois fois à tour de rôle, et nous avons retenu le temps médian. Aucun temps n’a varié de plus de 2% entre les essais. Chaque application reçoit un dixième de seconde par tâche sans déduction."
     },
     "orig:midjourney:perf.limits": {
       "h": "a6b22cd56b5d",

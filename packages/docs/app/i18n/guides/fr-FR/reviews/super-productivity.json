@@ -4,45 +4,9 @@
       "h": "1916a5dad4e5",
       "t": "Avis sur Super Productivity : Todoist sait-il combien de temps dure votre journée ?"
     },
-    "rev:super-productivity:desc": {
-      "h": "dd264397e2c8",
-      "t": "Super Productivity est une liste de tâches gratuite avec un minuteur et un planning quotidien qui additionne vos estimations. Todoist se distingue par l’ajout de tâches depuis votre téléphone tout au long de la journée et les projets partagés."
-    },
     "rev:super-productivity:edition": {
       "h": "b6e9386a5b09",
       "t": "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android et web"
-    },
-    "rev:super-productivity:v.intro": {
-      "h": "f30774f04e86",
-      "t": "**Super Productivity convient aux personnes qui terminent la journée en se demandant où sont passées les heures.** Son guide décrit un minuteur associé à chaque tâche, pour comparer le temps prévu au temps passé.\n\nTodoist demande moins d’efforts si vous avez seulement besoin d’une liste d’échéances."
-    },
-    "rev:super-productivity:v.good[0]": {
-      "h": "f6288d9b6604",
-      "t": "**Vous pouvez comparer votre estimation au temps passé.** Le guide de Super Productivity explique comment suivre le temps consacré à une tâche. C’est utile si vous facturez à l’heure."
-    },
-    "rev:super-productivity:v.good[1]": {
-      "h": "0b3ece728d88",
-      "t": "**Vous pouvez voir si le travail tiendra dans la journée.** Le planning additionne le temps estimé pour chaque tâche du jour. Si vous ne renseignez pas d’estimation, vous devrez prévoir le temps nécessaire vous-même."
-    },
-    "rev:super-productivity:v.good[2]": {
-      "h": "36740073df1d",
-      "t": "**Rien ne coûte plus cher.** Il n’y a pas de version payante, pas de publicité et aucun compte à créer. Vous pouvez aussi choisir l’heure du rappel pour chaque tâche. Avec l’offre gratuite de Todoist, un seul réglage détermine combien de temps à l’avance les tâches avec une heure vous rappellent leur échéance, et un rappel distinct pour une tâche nécessite Pro."
-    },
-    "rev:super-productivity:v.good[3]": {
-      "h": "826bf7a5edbd",
-      "t": "**Un outil d’importation est conçu pour Todoist.** Le guide indique qu’il importe les projets, les tâches, les étiquettes et les dates d’échéance, et que la plupart des tâches répétitives rédigées en anglais continuent de se répéter. Les sections, les rappels et les tâches terminées ne sont pas transférés. Vérifiez un ou deux projets avant d’annuler Todoist."
-    },
-    "rev:super-productivity:v.bad[0]": {
-      "h": "bed6e3ebaad4",
-      "t": "**La version Agent-Native conserve les tâches sur un seul ordinateur.** Pour retrouver la même liste sur votre téléphone, téléchargez Super Productivity auprès de son éditeur et configurez la synchronisation sur chaque appareil."
-    },
-    "rev:super-productivity:v.bad[1]": {
-      "h": "76377e3ac66b",
-      "t": "**Un rappel peut arriver trop tard sur iPhone.** Le guide de Super Productivity indique que vous devez ouvrir l’application sur votre téléphone avant qu’elle récupère un rappel défini sur un autre appareil."
-    },
-    "rev:super-productivity:v.bad[2]": {
-      "h": "b5b7413b8326",
-      "t": "**Cette application ne convient pas aux projets partagés.** La fonctionnalité d’équipe est une version de test qui dépend d’un service distinct. Gardez donc Todoist si vous prévoyez le travail avec d’autres personnes."
     },
     "rev:super-productivity:choice": {
       "h": "08de31679f00",
@@ -51,14 +15,6 @@
     "rev:super-productivity:reason": {
       "h": "ce34abd5ae21",
       "t": "Estimez le temps nécessaire pour chaque tâche : le planning additionne les durées pour vous aider à repérer une journée trop chargée avant qu’elle commence."
-    },
-    "rev:super-productivity:slides[0].alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Trois tâches fictives dans la vue Aujourd’hui de Super Productivity. L’ouverture du panneau de détails de Draft field report définit sa priorité sur High, puis la remet sur None et ferme le panneau."
-    },
-    "rev:super-productivity:slides[0].clip.alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Trois tâches fictives dans la vue Aujourd’hui de Super Productivity. L’ouverture du panneau de détails de Draft field report définit sa priorité sur High, puis la remet sur None et ferme le panneau."
     },
     "rev:super-productivity:headline": {
       "h": "5ac0303f8b3f",
@@ -81,12 +37,56 @@
       "t": "Fonctionnalités"
     },
     "rev:super-productivity:tradeoff": {
-      "h": "580a97cb9d98",
-      "t": "Super Productivity ajoute un minuteur, un planning quotidien et des rappels gratuits. Todoist synchronise vos tâches lorsque vous vous connectez et vous permet de les attribuer à d’autres personnes."
+      "h": "6beeafb19597",
+      "t": "Super Productivity ajoute **un minuteur, un programme quotidien et des rappels gratuits**. Todoist se synchronise lorsque vous vous connectez et vous permet d’attribuer des tâches à d’autres personnes."
     },
     "rev:super-productivity:takeaway": {
       "h": "fc74cd7588a9",
       "t": "**Passez à Super Productivity si vous facturez à l’heure, surchargez vos journées ou travaillez principalement sur un seul ordinateur.** Gardez Todoist si vous ajoutez des tâches sur votre téléphone tout au long de la journée ou partagez des projets avec d’autres personnes."
+    },
+    "rev:super-productivity:desc": {
+      "h": "dd4c39d76f1d",
+      "t": "Super Productivity est une liste de tâches gratuite avec un minuteur et un planificateur quotidien qui additionne les durées estimées, pour les personnes qui organisent leur travail heure par heure. Elle convient à une personne sur un seul ordinateur ; Todoist est plus adapté si vous ajoutez des tâches depuis votre téléphone tout au long de la journée ou si vous partagez des projets."
+    },
+    "rev:super-productivity:v.intro": {
+      "h": "4b6c46faf3dd",
+      "t": "**Super Productivity convient à ceux qui terminent la journée en se demandant où sont passées les heures.** Son guide décrit un minuteur pour chaque tâche, ce qui permet de comparer le temps prévu au temps passé.\n\nTodoist demande moins d’efforts si vous avez seulement besoin de dates limites."
+    },
+    "rev:super-productivity:v.good[0]": {
+      "h": "18e793df6b64",
+      "t": "**Vous pouvez comparer votre estimation au temps passé.** Son guide explique le suivi du temps pour chaque tâche, ce qui est utile si vous facturez à l’heure."
+    },
+    "rev:super-productivity:v.good[1]": {
+      "h": "9d859462feda",
+      "t": "**Vous pouvez voir si le travail tient dans la journée.** Le planificateur additionne vos estimations pour chaque jour. Une tâche sans estimation n’ajoute rien au total, alors pensez à en tenir compte vous-même."
+    },
+    "rev:super-productivity:v.good[2]": {
+      "h": "365b87cc13cb",
+      "t": "**Rien ne coûte plus cher.** Pas de version payante, pas de publicités ni de compte, et vous choisissez l’heure du rappel pour chaque tâche ; l’offre gratuite de Todoist utilise un seul réglage de rappel pour toutes les tâches avec une heure définie, et un rappel distinct par tâche nécessite Pro."
+    },
+    "rev:super-productivity:v.good[3]": {
+      "h": "ce7e77fa5ec8",
+      "t": "**Un outil d’importation est prévu pour Todoist.** Son guide indique que les projets, tâches, étiquettes et dates d’échéance sont transférés et que la plupart des tâches récurrentes en anglais restent récurrentes. En revanche, les sections, rappels et tâches terminées ne sont pas transférés. Vérifiez donc un ou deux projets avant de résilier Todoist."
+    },
+    "rev:super-productivity:v.bad[0]": {
+      "h": "bed6e3ebaad4",
+      "t": "**La version Agent-Native conserve les tâches sur un seul ordinateur.** Pour retrouver la même liste sur votre téléphone, téléchargez Super Productivity auprès de son éditeur et configurez la synchronisation sur chaque appareil."
+    },
+    "rev:super-productivity:v.bad[1]": {
+      "h": "76377e3ac66b",
+      "t": "**Un rappel peut arriver trop tard sur iPhone.** Le guide de Super Productivity indique que vous devez ouvrir l’application sur votre téléphone avant qu’elle récupère un rappel défini sur un autre appareil."
+    },
+    "rev:super-productivity:v.bad[2]": {
+      "h": "b5b7413b8326",
+      "t": "**Cette application ne convient pas aux projets partagés.** La fonctionnalité d’équipe est une version de test qui dépend d’un service distinct. Gardez donc Todoist si vous prévoyez le travail avec d’autres personnes."
+    },
+    "rev:super-productivity:slides[0].alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Trois tâches fictives dans la vue Aujourd’hui de Super Productivity. L’ouverture du panneau de détails de Draft field report définit sa priorité sur High, puis la remet sur None et ferme le panneau."
+    },
+    "rev:super-productivity:slides[0].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Trois tâches fictives dans la vue Aujourd’hui de Super Productivity. L’ouverture du panneau de détails de Draft field report définit sa priorité sur High, puis la remet sur None et ferme le panneau."
     },
     "rev:super-productivity:method[0][0]": {
       "h": "8f73792b6b9c",
@@ -125,8 +125,8 @@
       "t": "La plupart des éléments sont transférés"
     },
     "rev:super-productivity:compat.table.row[0].c[1]": {
-      "h": "ba790b1760d1",
-      "t": "Le guide de Super Productivity indique que les sections, les rappels, les fichiers joints, les tâches terminées et les étiquettes des sous-tâches ne sont pas transférés. Les priorités ne le sont que si vous choisissez comment les gérer. L’outil d’importation ne peut pas lire les fichiers CSV."
+      "h": "ef310aafa89e",
+      "t": "Son guide indique que les sections, rappels, fichiers joints, tâches terminées et étiquettes des sous-tâches ne sont pas transférés. Les priorités sont transférées uniquement si vous choisissez comment faire, et les fichiers CSV ne peuvent pas être lus."
     },
     "rev:super-productivity:compat.table.row[1].c[0]": {
       "h": "ce6cddc89cb0",
@@ -149,12 +149,16 @@
       "t": "L’application vous empêchera-t-elle de trop planifier ?"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "03489847047a",
-      "t": "**Oui, à condition d’estimer la durée du travail.** Neuf heures de tâches dans une journée de huit heures, c’est une bonne raison de reporter quelque chose à demain. Une tâche sans estimation n’ajoute rien au total, même si elle prend tout l’après-midi."
+      "h": "fc20de7f42e4",
+      "t": "**C’est possible, à condition d’estimer le travail.** Si vous avez neuf heures de tâches dans une journée de huit heures, mieux vaut en reporter une à demain."
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
+      "h": "3fc3fec062bd",
+      "t": "Une tâche sans estimation n’ajoute rien au total, même si elle prend tout l’après-midi."
+    },
+    "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
-      "t": "Todoist demande moins d’efforts. Vous pouvez noter les échéances sans deviner le temps nécessaire, mais indiquer une durée pour les tâches nécessite Pro."
+      "t": "Todoist demande moins d’efforts. Vous pouvez lister les échéances sans estimer le temps nécessaire, mais indiquer une durée pour une tâche nécessite Pro."
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
       "h": "17036628513b",
@@ -165,20 +169,28 @@
       "t": "Est-ce utile si vous facturez à l’heure ?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "ad036d079267",
-      "t": "**Oui, c’est là que l’application se démarque de Todoist.** Le minuteur est intégré, selon le guide de Super Productivity : la tâche et le temps passé restent donc au même endroit. Dans Todoist, vous devriez ajouter l’extension de navigateur Toggl Track et créer un compte pour l’utiliser. Elle fonctionne uniquement dans l’application web de Todoist."
+      "h": "9615e17bdc78",
+      "t": "**Oui, c’est là qu’il a un avantage sur Todoist.** Son guide indique que le minuteur est intégré : les tâches et les heures restent donc au même endroit."
+    },
+    "rev:super-productivity:story:track-time.b[1].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "Dans Todoist, vous devez ajouter l’extension de navigateur Toggl Track et créer un compte pour ce service. Elle fonctionne uniquement dans l’application web de Todoist."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
       "t": "Pouvez-vous l’utiliser sur votre téléphone ?"
     },
     "rev:super-productivity:story:use-on-a-phone.b[0].t[0]": {
-      "h": "9fb4f70d67b0",
-      "t": "**Choisissez Todoist si vous ajoutez la plupart de vos tâches sur votre téléphone.** Super Productivity propose des applications mobiles, mais vous devez configurer vous-même la synchronisation sur chaque appareil. Son guide indique que l’iPhone récupère un rappel défini sur un autre appareil uniquement après l’ouverture de l’application. Le rappel peut donc arriver trop tard."
+      "h": "74a5f51127ea",
+      "t": "**Choisissez Todoist si vous ajoutez la plupart de vos tâches depuis votre téléphone.** Super Productivity a des applications mobiles, mais vous devez configurer la synchronisation vous-même sur chaque appareil."
     },
     "rev:super-productivity:story:use-on-a-phone.b[1].t[0]": {
+      "h": "7b7f1c0077f0",
+      "t": "Son guide indique qu’un iPhone ne récupère un rappel défini sur un autre appareil qu’après l’ouverture de l’application. Le rappel peut donc arriver trop tard."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[2].t[0]": {
       "h": "a51021b084cc",
-      "t": "La version Agent-Native conserve vos tâches sur un seul ordinateur et ne peut pas se connecter à un service de synchronisation. Téléchargez la version complète auprès de son éditeur si vous voulez retrouver les mêmes tâches sur votre téléphone."
+      "t": "La version Agent-Native conserve vos tâches sur un seul ordinateur et ne peut pas se connecter à un service de synchronisation. Procurez-vous la version complète auprès de son éditeur si vous voulez retrouver les mêmes tâches sur votre téléphone."
     },
     "rev:super-productivity:qa[0][0]": {
       "h": "26793fb8b3f2",
@@ -221,8 +233,8 @@
       "t": "Super Productivity peut-elle me rappeler une tâche ?"
     },
     "rev:super-productivity:qa[3][1]": {
-      "h": "bc92a575ea55",
-      "t": "Oui, gratuitement, et vous choisissez l’heure. Sur iPhone, les rappels définis sur un autre appareil arrivent uniquement après l’ouverture de l’application. Dans Todoist, un seul réglage s’applique gratuitement à toutes les tâches. Pour définir un rappel distinct pour une tâche, il faut Pro."
+      "h": "96efa1858664",
+      "t": "Oui, gratuitement, et vous choisissez l’heure. Sur iPhone, les rappels définis sur un autre appareil n’arrivent qu’après l’ouverture de l’application. Dans Todoist, un seul réglage couvre gratuitement toutes les tâches ; un rappel distinct par tâche nécessite Pro."
     },
     "rev:super-productivity:qa[3][2]": {
       "h": "224bb1be9799",
