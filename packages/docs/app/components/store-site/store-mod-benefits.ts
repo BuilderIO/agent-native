@@ -251,6 +251,34 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open the By Date menu above your messages and choose Split inbox. Switch between Direct and Lists at the top of your inbox.",
   },
+  "figcraft-original-tabs": {
+    intro:
+      "Open each design file in its own tab, so moving between files does not mean reopening them.",
+    points: [
+      "Each file keeps its own tab while you work, instead of one document replacing the last.",
+    ],
+    howTo: "Open a design file; it gets a tab of its own.",
+  },
+  "figcraft-agent-mentions": {
+    intro:
+      "Tag Claude or Codex in a design comment and get the answer back in the same thread, where the context already is.",
+    points: [
+      "Only posting the comment sends anything, and the reply lands in the same thread rather than a separate chat.",
+    ],
+    howTo:
+      "Write @ followed by the agent’s name in a design comment, then post it.",
+  },
+  "figcraft-check-tap-zones": {
+    intro:
+      "Audit a prototype’s tap targets before anyone tests it, and jump straight to the ones that are too small or colliding.",
+    points: [
+      "Set the minimum target size to 44 px or 48 px; only undersized hotspots and overlaps where the minimum hit areas collide are highlighted.",
+      "Click a flagged hotspot or pair, or step with Previous and Next, to jump to it on the canvas.",
+      "Clearing the check leaves your document and undo history untouched.",
+    ],
+    howTo:
+      "In Dev Mode under Inspect → Measurements, choose Check tap zones. Press Escape to clear the outlines.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
