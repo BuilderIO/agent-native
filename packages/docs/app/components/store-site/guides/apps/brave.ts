@@ -19,7 +19,7 @@ export const brave: AppGuide = {
   choice:
     "A free, open-source browser that works like Chrome, with ad blocking",
   reason:
-    "Brave blocks third-party ads from the start and takes Chrome extensions.",
+    "Brave says it blocks third-party ads from the start, and it takes Chrome extensions.",
   slides: [clipSlide(braveScroll)],
   headline: "What can I keep from Chrome?",
   body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",
@@ -32,7 +32,7 @@ export const brave: AppGuide = {
     "google-account-passwords-bookmarks-and-tabs":
       "Brave links devices with a private code.",
     "ads-blocked-from-the-start":
-      "Chrome blocks only very intrusive ads. Brave blocks third-party ads.",
+      "Chrome blocks only very intrusive ads. Brave says Shields blocks third-party ads.",
     "the-original-ublock-origin":
       "Brave supplies its own copy of the extension.",
     "built-in-ai-assistant": "Chrome has Gemini. Brave has Leo.",
