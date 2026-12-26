@@ -5,6 +5,7 @@ export const opendaw: AppGuide = {
   id: "opendaw",
   name: "openDAW",
   path: "/apps/reviews/opendaw/",
+  opensWithClip: true,
   title:
     "openDAW review: Can a free browser studio replace Ableton Live in 2027?",
   description:

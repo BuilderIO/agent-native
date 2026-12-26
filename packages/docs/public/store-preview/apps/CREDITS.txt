@@ -6,7 +6,7 @@ their respective owners and identify the pictured software. No endorsement is im
 AppFlowy 0.15.3 with our own sample page (our own picture, Dec 23, 2026).
 
 Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's first frame.
-  /store-preview/apps/designcraft-clip.mp4, designcraft-clip.png
+  /store-preview/apps/designcraft-clip.png
   Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630359/
   /store-preview/apps/effectcraft-clip.mp4, effectcraft-clip.webp
@@ -2781,3 +2781,27 @@ notecraft-clip.webp
 notecraft-clip-640.webp
 notecraft-clip-960.webp
   Recorded in NoteCraft (open source web build), with a made-up note. Photo: Heceta Head Lighthouse by Carol M. Highsmith, Library of Congress, https://www.loc.gov/item/2011630340/ (no known restrictions).
+
+designcraft-clip.mp4
+designcraft-clip.webp
+designcraft-clip-640.webp
+designcraft-clip-960.webp
+  Recorded in DesignCraft (open source web build), showing its built-in Quarterly Spring Issue sample. We trimmed static pauses, sped it up and added the pointer.
+
+opendaw-clip.mp4
+opendaw-clip.webp
+opendaw-clip-640.webp
+opendaw-clip-960.webp
+  Recorded in openDAW Studio (AGPL-3.0-or-later, web build), playing a made-up hi-hat pattern of eight notes. We trimmed static pauses and added the pointer.
+
+plannotator-clip.mp4
+plannotator-clip.webp
+plannotator-clip-640.webp
+plannotator-clip-960.webp
+  Recorded in Plannotator 0.29.29 (MIT or Apache-2.0), with a made-up ferry rollout plan. Nothing was sent. We added the pointer.
+
+opencut-clip.mp4
+opencut-clip.webp
+opencut-clip-640.webp
+opencut-clip-960.webp
+  Recorded in OpenCut Classic (MIT, the version before its rewrite), running on a local development server with made-up color cards. We trimmed static pauses and added the pointer.

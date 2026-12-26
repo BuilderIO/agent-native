@@ -1,4 +1,4 @@
-import { clipSlide } from "../clips";
+import { clipSlide, designcraftMagazine } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -194,6 +194,7 @@ export const indesignAlternatives: AlternativesGuide = {
           alt: "DesignCraft with a magazine spread called First light, a Japanese print of Mount Fuji. The pointer drags a red sun up from behind the mountain and back down.",
           caption: "This is DesignCraft 0.22.0 on the web.",
         }),
+        clipSlide(designcraftMagazine),
         {
           src: "/store-preview/guides/indesign/designcraft-styles.webp",
           width: 1440,

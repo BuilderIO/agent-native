@@ -793,3 +793,93 @@ stackedit-paste-table.mp4
 stackedit-paste-table-result.webp
 stackedit-paste-table-result-800.webp
   Recorded in StackEdit (Apache-2.0, web build) with the Paste table mod, using a made-up note. We trimmed static pauses and added the pointer.
+
+pdfcraft-interleave-scans.mp4
+pdfcraft-interleave-scans-result.webp
+pdfcraft-interleave-scans-result-800.webp
+  Recorded in PdfCraft (open source web build) with the Interleave scans mod, using made-up PDFs. We trimmed static pauses and sped it up.
+
+opendesign-check-tap-targets.mp4
+opendesign-check-tap-targets-result.webp
+opendesign-check-tap-targets-result-800.webp
+  Recorded in OpenDesign 0.27.4 (Apache-2.0) with the Check tap targets mod, using a made-up Harbor Ferries page. We trimmed static pauses, doubled the speed and added the pointer.
+
+openslide-print-handouts.mp4
+openslide-print-handouts-result.webp
+openslide-print-handouts-result-800.webp
+  Recorded in OpenSlide 2.6.0 (MIT) with the Print handouts mod, using the built-in Product Launch Brief deck. The print preview is shown directly, without the browser’s print window. We trimmed static pauses, tripled the speed and added the pointer.
+
+excalidraw-slides.mp4
+excalidraw-slides-result.webp
+excalidraw-slides-result-800.webp
+  Recorded in Excalidraw (MIT) with the Present frames mod, using a made-up Harbor board with three frames. We trimmed static pauses, sped it up and added the pointer.
+
+code-server-route-comments.mp4
+code-server-route-comments-result.webp
+code-server-route-comments-result-800.webp
+  Recorded in code-server 4.151.0 (MIT) with the Route comments mod, using a made-up TypeScript file. The suggested edit is a sample sent by a stand-in on the same computer, not a live AI answer, so the clip says nothing about how fast an AI answers. We trimmed static pauses and added the pointer.
+
+jsoncrack-create-patch.mp4
+jsoncrack-create-patch-result.webp
+jsoncrack-create-patch-result-800.webp
+  Recorded in JSON Crack (Apache-2.0) with the Create patch mod, using made-up Harbor sailings. We added the pointer.
+
+jsoncrack-find-outliers.mp4
+jsoncrack-find-outliers-result.webp
+jsoncrack-find-outliers-result-800.webp
+  Recorded in JSON Crack (Apache-2.0) with the Find outliers mod, using made-up Harbor sailings. We trimmed static pauses and added the pointer.
+
+gridcraft-compare-sheets.mp4
+gridcraft-compare-sheets-result.webp
+gridcraft-compare-sheets-result-800.webp
+  Recorded in GridCraft 0.20.0 (MIT or Apache-2.0) with the Compare sheets mod, using a made-up workbook with two sheets. We trimmed static pauses, sped it up and added the pointer.
+
+materialcraft-find-dead-ends.mp4
+materialcraft-find-dead-ends-result.webp
+materialcraft-find-dead-ends-result-800.webp
+  Recorded in MaterialCraft 0.5.0 (MIT or Apache-2.0) with the Find dead ends mod, using the built-in Atomic sample. The Trace impact mod is also listed in the Tools menu. We trimmed static pauses, sped it up and added the pointer.
+
+opendaw-select-alternates.mp4
+opendaw-select-alternates-result.webp
+opendaw-select-alternates-result-800.webp
+  Recorded in openDAW Studio (AGPL-3.0-or-later, web build) with the Select alternates mod, using a made-up hi-hat pattern of eight notes. We trimmed static pauses and added the pointer.
+
+drawdb-copy-join.mp4
+drawdb-copy-join-result.webp
+drawdb-copy-join-result-800.webp
+  Recorded in drawDB (AGPL-3.0) with the Copy join mod, using a made-up ferry bookings database with five tables. The Find unindexed keys mod’s button is also visible. We added the pointer.
+
+pdfcraft-compare-ocr.mp4
+pdfcraft-compare-ocr-result.webp
+pdfcraft-compare-ocr-result-800.webp
+  Recorded in PdfCraft (open source web build) with the Compare scanned text mod, using a made-up two-page scan and text recognition that runs on the computer. We trimmed static pauses, sped it up and added the pointer.
+
+figcraft-compare-gaps.mp4
+figcraft-compare-gaps-result.webp
+figcraft-compare-gaps-result-800.webp
+  Recorded in FigCraft (MIT or Apache-2.0, web build) with the Compare gaps mod, using a made-up row of four squares. We added the pointer.
+
+figcraft-export-presets.mp4
+figcraft-export-presets-result.webp
+figcraft-export-presets-result-800.webp
+  Recorded in FigCraft (MIT or Apache-2.0, web build) with the Export presets mod, using a made-up rectangle. We trimmed static pauses and added the pointer.
+
+figcraft-merge-shades.mp4
+figcraft-merge-shades-result.webp
+figcraft-merge-shades-result-800.webp
+  Recorded in FigCraft (MIT or Apache-2.0, web build) with the Merge shades mod, using three made-up blue rectangles. We trimmed static pauses and added the pointer.
+
+figcraft-swatch-pinning.mp4
+figcraft-swatch-pinning-result.webp
+figcraft-swatch-pinning-result-800.webp
+  Recorded in FigCraft (MIT or Apache-2.0, web build) with the Pinned Swatches mod, using a made-up rectangle. We added the pointer.
+
+gridcraft-unpivot-columns.mp4
+gridcraft-unpivot-columns-result.webp
+gridcraft-unpivot-columns-result-800.webp
+  Recorded in GridCraft 0.20.0 (MIT or Apache-2.0) with the Unpivot columns mod, using a made-up table. We trimmed static pauses, sped it up and added the pointer.
+
+drawdb-find-unindexed-keys.mp4
+drawdb-find-unindexed-keys-result.webp
+drawdb-find-unindexed-keys-result-800.webp
+  Recorded in drawDB (AGPL-3.0) with the Find unindexed keys mod, using a made-up ferry bookings database with five tables. The Copy join mod’s button is also visible. We added the pointer.

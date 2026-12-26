@@ -231,17 +231,15 @@ it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits i
   );
 });
 
-it("offers View mod for Explode layers and Get mod for FigCraft's other mods", () => {
+// oracle-change: FigCraft's four large mods all have a clip now, so Explode layers is a small icon.
+it("offers Get mod for FigCraft's four large mods", () => {
   render(
     <MemoryRouter>
       <ReviewMods appId="figcraft" name="FigCraft" />
     </MemoryRouter>,
   );
-  expect(
-    screen.getAllByText("View mod").map((link) => link.getAttribute("href")),
-  ).toEqual(["/apps/mods/figcraft-explode-layers/"]);
-  // oracle-change: FigCraft's other mods are icons under its four large ones.
-  expect(screen.getAllByText("Get mod")).toHaveLength(3);
+  expect(screen.queryByText("View mod")).toBeNull();
+  expect(screen.getAllByText("Get mod")).toHaveLength(4);
 });
 
 it("shows NoteCraft's mods without Get buttons or an invitation to install", () => {
@@ -442,34 +440,16 @@ it.each(publicMods.filter((mod) => !modDetail(mod)))(
   },
 );
 
-it.each([
-  [
-    "excalidraw-slides",
-    "Photo: Carol M. Highsmith Archive, Library of Congress",
-    "https://www.loc.gov/item/2011630359/",
-  ],
-])("credits the photos under the still picture of %s", (id, text, link) => {
-  const mod = findMod(id);
-  const { container } = render(
-    <MemoryRouter>
-      <StoreModDetail mod={mod} />
-    </MemoryRouter>,
-  );
-  const picture = container.querySelector(`a[href="${modImage(mod)}"]`);
-  const credit = picture?.nextElementSibling;
-  expect(credit?.textContent).toBe(text);
-  expect(credit?.querySelector("a")?.getAttribute("href")).toBe(link);
-});
-
 const credited = mods.flatMap((mod) => {
   const picture = modDetail(mod)?.screenshot.split("?")[0] ?? "";
   const credit = pictureCredit(picture);
   return credit && !modVideo(mod)?.alone ? [{ id: mod.id, credit }] : [];
 });
 
+// oracle-change: Present frames shows its clip, with the recording credit, in place of the still.
 it("covers the credit under a clip and under a still", () => {
   expect(credited.map(({ id }) => id)).toEqual(
-    expect.arrayContaining(["vscode-canvas", "excalidraw-slides"]),
+    expect.arrayContaining(["vscode-canvas", "photocraft-keep-the-warp"]),
   );
 });
 
