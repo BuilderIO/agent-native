@@ -98,7 +98,7 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Excalidraw is easier for a quick sketch with guests.** They can join by link and draw without an account. We have evidence of guests drawing in a live session; whether they can keep editing it later is documented only, not something we saw. Miro lists visitor editing from Starter up, but its paid workshop tools save you from keeping time and counting votes by hand.",
+            "**Excalidraw is easier for a quick sketch with guests.** They can join by link and draw without an account. One user describes sketching with colleagues in real time. We haven’t checked whether guests can return later to edit the same drawing. Miro lists visitor editing from Starter up, but its paid workshop tools save you from keeping time and counting votes by hand.",
           ],
         },
         {
