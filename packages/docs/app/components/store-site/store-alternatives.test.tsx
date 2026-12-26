@@ -624,7 +624,10 @@ it("lets readers compare Miro alternatives before offering either app", async ()
     expect(content.indexOf("Feature comparison")).toBeLessThan(verdict);
     // oracle-change: The guide cites Miro’s pricing page for plan limits.
     expect(content).toContain("https://miro.com/pricing/");
-    expect(content).not.toContain("https://help.miro.com/");
+    // oracle-change: Only Miro’s help center says it has no offline mode, so the grid cites it.
+    expect(content).toContain(
+      "https://help.miro.com/hc/en-us/articles/360017731553-System-requirements",
+    );
     for (const app of ["excalidraw", "mermaid"]) {
       // oracle-change: The Markdown edition of a guide with its own file links each app's Store page.
       const get =

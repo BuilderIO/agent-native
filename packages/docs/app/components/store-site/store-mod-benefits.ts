@@ -251,6 +251,1179 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open the By Date menu above your messages and choose Split inbox. Switch between Direct and Lists at the top of your inbox.",
   },
+  "figcraft-original-tabs": {
+    intro:
+      "Open each design file in its own tab, so moving between files does not mean reopening them.",
+    points: [
+      "Each file keeps its own tab while you work, instead of one document replacing the last.",
+    ],
+    howTo: "Open a design file; it gets a tab of its own.",
+  },
+  "figcraft-agent-mentions": {
+    intro:
+      "Tag Claude or Codex in a design comment and get the answer back in the same thread, where the context already is.",
+    points: [
+      "Only posting the comment sends anything, and the reply lands in the same thread rather than a separate chat.",
+    ],
+    howTo:
+      "Write @ followed by the agent’s name in a design comment, then post it.",
+  },
+  "figcraft-check-tap-zones": {
+    intro:
+      "Audit a prototype’s tap targets before anyone tests it, and jump straight to the ones that are too small or colliding.",
+    points: [
+      "Set the minimum target size to 44 px or 48 px; only undersized hotspots and overlaps where the minimum hit areas collide are highlighted.",
+      "Click a flagged hotspot or pair, or step with Previous and Next, to jump to it on the canvas.",
+      "Clearing the check leaves your document and undo history untouched.",
+    ],
+    howTo:
+      "In Dev Mode under Inspect → Measurements, choose Check tap zones. Press Escape to clear the outlines.",
+  },
+  "univer-agent-mentions": {
+    intro:
+      "Ask about a cell right in its comment thread, with @Claude or @ChatGPT, and read the answer where the question already is.",
+    points: [
+      "Type @ to pick a connected agent by mouse or arrow keys, or type the full name; Escape dismisses the suggestions.",
+      "Each tagged agent receives the comment, sheet name, cell address, displayed value and formula, and can suggest a fix without changing cells.",
+      "Only posting a new comment or reply sends a request, and removing the mod leaves existing comments and answers in the workbook.",
+    ],
+    howTo:
+      "Add a comment to a cell or reply in a thread and tag the agent, for example @Claude Why is Q4 revenue up by $83k?",
+  },
+  "univer-highlight-duplicates": {
+    intro:
+      "Spot every repeated value or row in a selection, then copy clean data to a new sheet without picking duplicates out by hand.",
+    points: [
+      "Values mode finds repeats anywhere in the selection; Rows mode compares the selected columns together. Every occurrence is highlighted, including the first.",
+      "Matching ignores case and extra spaces, empty cells and rows do not count, and numbers and text stay distinct.",
+      "Copy unique rows keeps the first of each distinct row, Trim extra spaces keeps every nonempty row, and the original sheet stays unchanged.",
+    ],
+    howTo:
+      "Select cells and choose Highlight duplicates from the Data tab or the right-click menu. Press Esc or close the sidebar to clear the highlights.",
+  },
+  "univer-quick-pivot": {
+    intro:
+      "Total a table by two groupings, such as sales by region and month, onto a new sheet in a couple of choices.",
+    points: [
+      "Pick Rows, Columns, Values and Summarize by in the sidebar; choosing a field already in use swaps the two fields.",
+      "Sum and Average skip nonnumeric entries, Count includes nonblank values, and rows missing a grouping label are skipped.",
+      "The result is a snapshot: after editing the workbook, select the source again for a fresh summary. Undo once removes it.",
+    ],
+    howTo:
+      "Select a table including its header row, right-click and choose Quick pivot, then select Update pivot.",
+  },
+  "univer-keep-latest": {
+    intro:
+      "Keep only the newest record for each ID, with older rows saved aside and anything doubtful sent to review instead of being guessed.",
+    points: [
+      "Preview shows which records will be kept before you create anything; IDs match exactly, including case and value type.",
+      "Tied newest dates, invalid dates and missing IDs send all of that ID’s records to Review dates.",
+      "Create sheets copies values and formatting to Latest records and Excluded rows, the source stays intact, and one Undo removes all three result sheets.",
+    ],
+    howTo:
+      "Select a table including its headers, right-click and choose Keep latest, pick the ID and date columns, then click Create sheets.",
+  },
+  "zed-agent-tasks": {
+    intro:
+      "Keep the exact code you want to ask about, with its file name and line number attached, ready to hand to an assistant.",
+    points: [
+      "The saved copy carries where it came from, so a question later still points at the right lines.",
+    ],
+    howTo:
+      "Select code in the editor and save it with Ask from Zed; the copy includes the file name and line number.",
+  },
+  "zed-cursor-mode": {
+    intro:
+      "Make Zed look and feel like Cursor: matte Cursor Dark Midnight and Cursor Light themes, with the keybindings your hands already know.",
+    points: [
+      "Themes follow your system: Cursor Dark Midnight in dark mode and Cursor Light in light mode.",
+      "The VS Code base keymap comes with Cursor shortcuts such as Cmd+P, Cmd+B, Cmd+J, Cmd+L and Cmd+K, without clashing with your own.",
+      "Turning the mod off restores your previous theme and keymap settings and leaves your other Zed mods and edits untouched.",
+    ],
+    howTo:
+      "Turn on Cursor mode in the Store. Your previous theme, base keymap and personal edits are preserved underneath it.",
+  },
+  "code-server-ask-selection": {
+    intro:
+      "Copy the code you selected, with its file name, in one step, ready to paste into a chat.",
+    points: [
+      "Works from the editor context menu or the Command Palette, and only runs when you have a selection.",
+      "If copying fails, a message tells you to check clipboard access and try again.",
+    ],
+    howTo:
+      "Select code, then run Ask about selected code from the context menu or Command Palette. Paste the result into chat.",
+  },
+  "code-server-route-comments": {
+    intro:
+      "Let an agent act on a review note you already wrote in the code, and inspect its targeted edit before it touches your file.",
+    points: [
+      "A // @Claude or // @ChatGPT note becomes a proposed edit scoped with document symbols, shown in a diff preview.",
+      "Apply reviewed edit accepts it and Discard reviewed edit throws it away, both from the editor title bar while reviewing.",
+    ],
+    howTo:
+      "Write a // @Claude or // @ChatGPT note with your request, run it, then choose Apply reviewed edit or Discard reviewed edit.",
+  },
+  "zen-agent-split-view": {
+    intro:
+      "Keep Zen beside your full Agent-Native chat in one window, so a page and the conversation about it stay on screen together.",
+    points: [
+      "Opens with one click instead of switching windows back and forth.",
+      "Requires macOS window control.",
+    ],
+    howTo:
+      "Turn on Agent Split View, then open it to place Zen beside your Agent-Native chat.",
+  },
+  "zen-ask-my-tabs": {
+    intro:
+      "Ask your assistant about the pages you choose, and see exactly what will be shared before anything is sent.",
+    points: [
+      "Pick the tabs that matter instead of sharing your whole browsing session.",
+      "Edit what goes to the assistant before you send it.",
+    ],
+    howTo:
+      "Choose the pages to ask about, review exactly what will be shared, then send.",
+  },
+  "zen-link-scrolling": {
+    intro:
+      "Scroll two versions of a document together in split view, so the matching places stay lined up as you read.",
+    points: [
+      "Both sides move together instead of you scrolling each one back to the same spot.",
+    ],
+    howTo:
+      "Open the two versions in split view with Link scrolling on, then scroll either side.",
+  },
+  "zen-smart-history": {
+    intro:
+      "Find a past visit again by searching your history for one site within a date range, without opening the full history list.",
+    points: [
+      "Search runs from the keyboard against your browser history for that one site.",
+      "Narrowing by date range cuts a long history down to the visit you remember.",
+    ],
+    howTo:
+      "Search your history for one site within a date range from the keyboard.",
+  },
+  "zen-tab-cleanup": {
+    intro:
+      "Close duplicate and idle tabs in one pass, and bring them back later when you actually need them.",
+    points: [
+      "Duplicates and tabs you have left idle stop crowding the tab bar in a single cleanup.",
+      "Closed tabs can be restored later rather than lost.",
+    ],
+    howTo:
+      "Run Archive idle tabs to close duplicate and idle tabs in one pass.",
+  },
+  "zen-website-redesign": {
+    intro:
+      "Give one site its own reading style, with a type size and contrast that stay saved for that site.",
+    points: [
+      "The setting is per site, so one hard-to-read page gets bigger, higher-contrast text without changing every other site.",
+    ],
+    howTo:
+      "Open the site, save its type size and contrast setting, and the style is kept for that site.",
+  },
+  "appflowy-assistant": {
+    intro:
+      "Ask an assistant about text you selected on a page, without copying it somewhere else first.",
+    points: [
+      "The question goes with the selection you picked, so the answer is about that passage rather than the whole page.",
+    ],
+    howTo: "Select text on a page and ask the assistant about it.",
+  },
+  "appflowy-agent-mentions": {
+    intro:
+      "Tag @Claude or @ChatGPT at the end of a paragraph or on a selected passage, and get the reply right beside your note.",
+    points: [
+      "Only the chosen text and your question go to the local assistant thread, and you check the recipient and text before choosing Ask.",
+      "Choose Copy reply or Insert below; Undo removes an inserted paragraph, and closing the dialog leaves your note untouched.",
+      "ChatGPT uses Codex when no assistant named ChatGPT is connected.",
+    ],
+    howTo:
+      "Type @ to pick a connected assistant, add your question, and press Command+Return. On a selection, highlight the passage first, then check the recipient and text and choose Ask.",
+  },
+  "mailcraft-check-audience": {
+    intro:
+      "Catch a Reply All that quietly picked up a new, external or lookalike recipient before you send it.",
+    points: [
+      "Recipients added since the previous reply are highlighted alongside external domains and lookalike addresses.",
+      "Remove an unexpected recipient in one click from the inline strip, with Undo remove to bring it back.",
+      "Close the strip or press Esc to dismiss the check and return to the normal compose bar.",
+    ],
+    howTo:
+      "In a Reply All draft, click Check audience in the compose bar before sending.",
+  },
+  "mail-priority-inbox": {
+    intro:
+      "See the conversations that need your attention first, grouped High, Medium and Low, instead of one undifferentiated list.",
+    points: [
+      "Priority sort works in the inbox view; connect an AI provider to use it.",
+      "We haven’t tested how well it sorts real mail, so treat the groups as a starting order, not a verdict.",
+    ],
+    howTo: "Turn on Priority Inbox, then work the High group first.",
+  },
+  "mail-split-pane": {
+    intro:
+      "Keep your inbox list on the left and read the selected conversation on the right, without opening each message in turn.",
+    points: [
+      "The list stays put while you read, so the next message is one click away.",
+      "Needs a window at least 1024 px wide.",
+    ],
+    howTo:
+      "Turn on the reading pane; the conversation opens beside your inbox list.",
+  },
+  "mail-compose-dock": {
+    intro:
+      "Write a draft while keeping your inbox in view, instead of a compose window covering the mail you are answering.",
+    points: ["The messages behind your draft stay visible while you write."],
+    howTo:
+      "Start a new message with the compose dock on; your inbox stays in view behind the draft.",
+  },
+  "mail-unanswered-questions": {
+    intro:
+      "Spot the question in someone’s message that your draft hasn’t answered, before you send the reply.",
+    points: [
+      "It points out gaps between what was asked and what your draft covers.",
+      "We haven’t tested it on real mail, so compare an important reply with the original before sending.",
+    ],
+    howTo:
+      "Write your reply with Unanswered questions on; anything it flags is something to answer or drop deliberately.",
+  },
+  "opencode-review": {
+    intro:
+      "Work through an agent’s changes file by file, marking each one reviewed so you always know what is left.",
+    points: [
+      "Marking a file reviewed jumps you to the next unreviewed file, with progress shown after your first mark.",
+      "Marks are kept for the session across restarts, and a file’s mark clears when the agent changes it again.",
+      "The diff, comments and file tree stay as they are.",
+    ],
+    howTo:
+      "In the review panel, mark each changed file reviewed as you finish it.",
+  },
+  "opencode-diff-bookmarks": {
+    intro:
+      "Pin the files and diff hunks you keep coming back to, and see reviewed progress per workspace at a glance.",
+    points: [
+      "Press B for the bookmark toggle, or M to toggle the reviewed-progress count such as 3/7 reviewed.",
+      "The slim jump rail appears only when bookmarks exist and disappears when empty.",
+      "Bookmarks and reviewed marks persist locally per workspace and clear automatically when a file’s diff changes.",
+    ],
+    howTo:
+      "Pin a file or hunk with Bookmark (B) in the review toolbar, then jump back to it from the rail.",
+  },
+  "helio-arpeggio-patterns": {
+    intro:
+      "Play a selected chord as a pattern instead of writing the notes out one by one.",
+    points: [
+      "Five patterns are included: Up, Down, Up and down, Alberti and Sparkle, built from the chord’s lowest three tones.",
+    ],
+    howTo: "Select a chord, then apply one of the five arpeggio patterns.",
+  },
+  "helio-custom-scale": {
+    intro:
+      "Add a scale of your own to Helio’s scale picker, starting from an editable blues scale.",
+    points: [
+      "Use this if you haven’t added custom scales yet; the starting blues scale can be edited to your own notes.",
+    ],
+    howTo:
+      "Turn on Custom scale to add an editable blues scale to the scale picker, then adjust it.",
+  },
+  "syncthing-sync-help": {
+    intro:
+      "Copy a sync report to share when something is wrong, after checking exactly what it contains.",
+    points: ["Folder names, paths and device IDs stay private in the report."],
+    howTo: "Open Help, review the report, then copy it.",
+  },
+  "syncthing-test-ignores": {
+    intro:
+      "See which ignore rule matches a path before you save it, instead of finding out from the next sync gone wrong.",
+    points: [
+      "Paste relative paths into Ignore Patterns and the first matching rule is shown.",
+    ],
+    howTo:
+      "Paste a relative path in Ignore Patterns to see the first matching rule before saving.",
+  },
+  "memos-carry-unfinished": {
+    intro:
+      "Start the next memo with only the tasks you didn’t finish, linked back to the memo they came from.",
+    points: [
+      "Checked tasks stay behind; only unchecked ones are copied into the new memo.",
+    ],
+    howTo:
+      "Run Carry unfinished on a memo to copy its unchecked tasks into a new linked memo.",
+  },
+  "memos-split-headings": {
+    intro:
+      "Turn one long memo into a linked memo per Markdown heading, after reviewing what will be created.",
+    points: [
+      "Each heading gets its own memo, linked to the original, instead of one long scroll.",
+    ],
+    howTo: "Review the headings, then create a linked memo for each one.",
+  },
+  "design-check-tap-zones": {
+    intro:
+      "Highlight touch targets that are too small or overlap each other, so a phone layout doesn’t hide the problem until testing.",
+    points: [
+      "Only the flagged targets are highlighted, leaving the rest of the screen readable.",
+    ],
+    howTo:
+      "Turn on Check tap zones in the preview checks to highlight small or overlapping touch targets.",
+  },
+  "design-stress-text": {
+    intro:
+      "See whether labels still fit when they grow by about 35%, the way translated text often does, without changing your design.",
+    points: [
+      "The expansion is a preview only; your design itself is not changed.",
+    ],
+    howTo:
+      "Turn on Stress text in the preview checks to expand labels by 35% and look for clipping or wrapping.",
+  },
+  "mermaid-rename-node": {
+    intro:
+      "Rename a flowchart node ID only after seeing every line that will change.",
+    points: [
+      "The preview lists each affected line before anything is renamed.",
+    ],
+    howTo: "Start the rename and review every affected line before confirming.",
+  },
+  "mermaid-number-edges": {
+    intro:
+      "Click the number beside a flowchart arrow to jump straight to that arrow’s line of code.",
+    points: [
+      "Edges are numbered in the rendered diagram, so finding the matching source line is one click.",
+    ],
+    howTo:
+      "Click the number beside a flowchart arrow to jump to its line of code.",
+  },
+  "graphviz-trace-branch": {
+    intro:
+      "See which rendered nodes a chosen node can never reach, without rewriting your DOT source.",
+    points: ["Unreachable nodes dim in place, and Escape clears the trace."],
+    howTo:
+      "Right-click any rendered node to dim unreachable nodes. Press Escape to clear.",
+  },
+  "graphviz-shortest-route": {
+    intro:
+      "See the route with the fewest edges between two nodes, highlighted on the rendered graph.",
+    points: [
+      "Works directly on the diagram: pick a start node, then click the destination.",
+    ],
+    howTo:
+      "Right-click a start node, click a destination, and the shortest route is highlighted.",
+  },
+  "deckcraft-estimate-pacing": {
+    intro:
+      "See which slides take longer to present than the time you set for them, before you run long in front of people.",
+    points: [
+      "The estimate uses 130 words per minute and each slide’s saved timing, or one minute for an untimed slide.",
+      "Choose a result to open its speaker notes, and step between results with Previous and Next.",
+      "The check makes no edits; run it again after editing your notes.",
+    ],
+    howTo:
+      "Right-click in speaker notes or choose Slide Show → Estimate pacing. Press Esc to return to your original selection.",
+  },
+  "deckcraft-flag-overflow": {
+    intro:
+      "Jump to the text boxes that still spill past their edges after auto-fit has shrunk everything it can.",
+    points: [
+      "The check uses the laid-out lines and the actual text frame after auto-fit, and selecting a result opens that text box on its slide.",
+      "It makes no edits; run it again after changing text or box sizes.",
+    ],
+    howTo:
+      "Open Slide Sorter → Flag overflow. Press Esc to return to your original selection.",
+  },
+  "cadcraft-total-paths": {
+    intro:
+      "Add up path lengths by layer and copy the totals for a cutting estimate, without measuring objects one at a time.",
+    points: [
+      "Select objects first to limit the calculation; with no selection, every layer of the active space counts, including hidden ones.",
+      "Lines, arcs, circles and lightweight polylines count in drawing units; blocks and unsupported geometry are skipped, and overlaps count separately.",
+      "The calculation makes no edits to your drawing.",
+    ],
+    howTo: "Choose Tools → Total paths, then copy the totals by layer.",
+  },
+  "cadcraft-group-circles": {
+    intro:
+      "Compare circle diameters and copy center coordinates by layer, ready to check which circles are holes before machining.",
+    points: [
+      "Expand a diameter to see its layers, handles and centers in drawing units, and copy the full schedule for a spreadsheet.",
+      "Only standalone circles count. With no selection, all layers of the active space are included, even hidden ones.",
+    ],
+    howTo:
+      "Choose Tools → Group circles. Select objects first to limit the scope.",
+  },
+  "materialcraft-find-dead-ends": {
+    intro:
+      "Jump to the branches of a material graph that never reach an output, so dead work stops hiding in the graph.",
+    points: [
+      "The check walks back from every output and groups unused nodes into branches; choosing one frames it in the graph.",
+      "Annotations are ignored and nothing is deleted. The check makes no edits.",
+    ],
+    howTo:
+      "Choose Tools → Find dead ends. Step between results with Previous and Next, and press Esc to return to your original view.",
+  },
+  "materialcraft-trace-impact": {
+    intro:
+      "See the shortest path from a selected node to each output it affects, before you change something upstream.",
+    points: [
+      "Choose an output to frame its shortest path from the node.",
+      "Shared paths and cycles are counted once per output. The check makes no edits.",
+    ],
+    howTo:
+      "Select a node and choose Tools → Trace impact. Press Esc to return to your original view.",
+  },
+  "solidcraft-check-bed-fit": {
+    intro:
+      "Test a solid against your printer’s volume in all six axis orientations, and see the best-fitting way to print it.",
+    points: [
+      "Compare one body or all bodies combined against popular printer volumes or a custom X, Y, Z envelope.",
+      "Edge clearance in your design units shows usable volume, spare margin or exact overages, with the lowest-Z best fit easy to spot.",
+      "Closing the window makes no changes to your design or undo history.",
+    ],
+    howTo:
+      "Open Inspect → Bed Fit, adjust the printer preset and edge clearance, and press Esc or Close to dismiss it.",
+  },
+  "solidcraft-compare-blanks": {
+    intro:
+      "Compare rectangular billet and round bar stock for a solid before you cut it, including how much material each option wastes.",
+    points: [
+      "Set machining allowance per side and choose auto best-yield or a specific turning axis, X, Y or Z.",
+      "Round dimensions up to standard stock increments to see exact blank volume, chips removed and material yield percentage per solid.",
+      "Closing the window makes no changes to your design or undo history.",
+    ],
+    howTo:
+      "Open Inspect → Stock → Blanks on a closed solid, set the allowance and axis, and press Esc or Close to dismiss it.",
+  },
+  "presenton-comments": {
+    intro:
+      "Ask @Claude to tighten a slide or clarify its main point, right in that slide’s comment thread.",
+    points: [
+      "Only the selected slide and the posted comment are shared, and the reply comes back on the same thread.",
+      "Ordinary comments stay local, and your saved work remains when the mod is turned off.",
+    ],
+    howTo:
+      "Tag @Claude in a comment on a slide with what to tighten or clarify.",
+  },
+  "presenton-flag-overflow": {
+    intro:
+      "Step through a deck to find the slides whose text still clips, instead of discovering them in the export.",
+    points: [
+      "After the slide fonts load, stepping covers HTML and standard slides with clipped text.",
+      "Check images, charts and older layouts by eye; standard slides use the export layout, which can differ slightly from the canvas.",
+      "The command leaves your deck unchanged and works independently of Deck feedback.",
+    ],
+    howTo:
+      "Open a presentation and choose Flag overflow. Press Escape to return to the slide you started from.",
+  },
+  "audacity-detect-plosives": {
+    intro:
+      "Label the pops and thumps in a voice recording so you can fix each one where it happens.",
+    points: [
+      "It compares energy in the 20–70 Hz band with the voice above 150 Hz and labels likely pops on a new label track.",
+      "Review the results, since rumble and low voices can also trigger the detector. Your audio is never changed.",
+    ],
+    howTo:
+      "Choose Analyze → Nyquist → Agent Native → Detect plosives. Undo in Audacity removes the label track.",
+  },
+  "audacity-tame-sibilance": {
+    intro:
+      "Soften harsh S and SH sounds in a voice recording without turning the whole voice down.",
+    points: [
+      "The voice splits at a crossover (5500 Hz by default) and only the upper band is turned down when it passes the threshold.",
+      "Set the reduction to zero to bypass processing. Undo in Audacity restores the original audio.",
+    ],
+    howTo: "Choose Effect → Nyquist → Agent Native → Tame sibilance and Apply.",
+  },
+  "lapce-review-changes": {
+    intro:
+      "Step through a Git project’s changes from the menu bar and mark what you have actually checked.",
+    points: [
+      "Next Unreviewed skips straight past completed changes to what is left.",
+      "Marks are scoped to the Store profile and project, and editing a hunk clears its mark. Requires the macOS Git command line tools.",
+    ],
+    howTo:
+      "With the Store copy of Lapce active, open Review changes from the menu bar, choose a Git project, and mark each change as reviewed.",
+  },
+  "openpencil-merge-shades": {
+    intro:
+      "Turn near-matching shades in your selection into one consistent color. Each group takes its most used shade, so icons and shapes stop drifting apart by a few values.",
+    points: [
+      "Only visible solid fills and strokes at matching opacity change. Locked layers, gradients, shared styles and variable colors stay intact.",
+      "Colors inside a selected frame are included, so a whole set can be unified at once.",
+      "One Undo restores every original shade if a subtle difference was intentional.",
+    ],
+    howTo: "Select layers or a frame and choose Edit → Merge shades.",
+  },
+  "openpencil-remap-fonts": {
+    intro:
+      "Replace a typeface across your selection or page in one pass, with a chosen fallback for any weight the new family lacks.",
+    points: [
+      "Matching weights stay as they are. Missing weights get the nearest available face suggested, and you can change any row before applying, so missing Semibold can map to Medium while Bold stays for headings.",
+      "The dialog shows the affected layer count to check before you apply. If a replacement fails to load, pick another or retry first.",
+      "Only fonts available in OpenPencil can be used. One Undo restores the original fonts.",
+    ],
+    howTo:
+      "Choose Text → Remap fonts, set the scope to Selection or Page, pick the new family and check the weight mappings, then click Apply.",
+  },
+  "openpencil-simulate-colorblindness": {
+    intro:
+      "Preview your design as it appears with different color vision, so color-only distinctions become visible before you ship.",
+    points: [
+      "Red and green chart lines that merge into similar olive and brown shades stand out immediately.",
+      "The preview changes only how the canvas looks. Fills, strokes, swatches and exports stay untouched.",
+      "Switch between Protanopia, Deuteranopia, Tritanopia and Achromatopsia, then choose Normal to bring the colors back.",
+    ],
+    howTo:
+      "Choose View → Color vision and pick a vision type. Choose Normal to restore the original view.",
+  },
+  "openpencil-spacing-guides": {
+    intro:
+      "See the exact pixel gap between neighboring shapes, with the odd one out flagged before you nudge anything.",
+    points: [
+      "Matching gaps show gray labels. When most gaps match, any gap that differs shows in red.",
+      "Works on freely positioned sibling layers in a row or column, or on the layers inside a frame.",
+      "Measurements hide on Escape or when you clear the selection. Nothing moves until you move it.",
+    ],
+    howTo:
+      "Select the shapes together and choose View → Compare gaps, or press Alt+Shift+R. Press Escape to hide the measurements.",
+  },
+  "openpencil-stress-test-text": {
+    intro:
+      "See whether your layout survives longer translated labels, using a temporary copy stretched by about 35% with accented text.",
+    points: [
+      "Clipped buttons, extra wrapped lines and spacing shifts show up on the copy before real translations arrive.",
+      "Only the copy changes. The comparison stays out of saved files, exports and undo history.",
+      "Dismiss it with Escape or the same command. Editing the document or switching pages clears it too.",
+    ],
+    howTo:
+      "Select one frame and choose Text → Stress test text, or press Alt+Shift+T.",
+  },
+  "openpencil-preview-breakpoints": {
+    intro:
+      "Compare one auto-layout frame at phone, tablet and desktop widths side by side, before a button wraps or stacks badly.",
+    points: [
+      "Phone at 390 px, tablet at 768 px and desktop at 1280 px use your current text, fonts and layout rules.",
+      "One row, two rows or one column at each width shows exactly where the layout breaks.",
+      "The preview leaves the file, exports and undo history unchanged. Scroll across to see all three on a smaller screen.",
+    ],
+    howTo:
+      "Select one auto-layout frame and choose View → Preview breakpoints. Press Escape to return to editing.",
+  },
+  "vscode-canvas": {
+    intro:
+      "Spread your open tabs across a zoomable canvas where each card is a real editor. Follow an import line to the file it loads and edit it there.",
+    points: [
+      "Unsaved changes and undo history stay with each file when you move between the canvas and tabs.",
+      "You can open a definition from Explorer or Go to Definition straight onto the canvas beside its caller.",
+      "Double-click a card to zoom in, and its label to return to tabs with that editor selected.",
+    ],
+    howTo:
+      "Press Control-Command-M on Mac (Ctrl+Alt+Space elsewhere), or choose View → Appearance → Toggle Canvas. Press the same shortcut to return to tabs.",
+  },
+  "vscode-live-component": {
+    intro:
+      "See your React component rendered just below its JSX tag. Hold Command and drag a number to change the result live, without saving first.",
+    points: [
+      "The whole drag becomes a single edit, so one undo reverses it.",
+      "Escape cancels a drag and keeps the original value.",
+      "Undo and redo in the editor update the preview too.",
+    ],
+    howTo:
+      "Start the component server in your trusted Vite project, place the caret inside a JSX tag, and choose Toggle Live Component from the editor title bar or Command Palette. Then hold Command and drag a number left or right.",
+  },
+  "vscode-agent-workbench": {
+    intro:
+      "Keep chat beside your code in a compact dark layout, and browse agent sessions in their own Agents window. Switch between the two with one shortcut.",
+    points: [
+      "Selected code attaches to chat without leaving the editor.",
+      "Turning the look off in Settings restores the standard look and settings without a rebuild.",
+      "Before Start Over or an edit to an earlier message sends files back, you see which files would change and which also hold changes the agent did not make.",
+    ],
+    howTo:
+      "Press Command-I to open chat and Command-L to attach selected code. Press Command-E to switch to the Agents window, and use Agents Window in the title bar to go back.",
+  },
+  "vscode-code-move": {
+    intro:
+      "Code moved to another file normally reads as a large deletion plus a large addition. Watch the block travel to its new place, then read only what is left.",
+    points: [
+      "Moved runs fold into a row in both files that says where the code went and how many lines it holds.",
+      "Lines that were also edited stay visible in both files.",
+      "Pressing the shortcut again brings every line back.",
+    ],
+    howTo:
+      "Open changes from several files in one diff and press Option-F7 (Alt+F7 elsewhere), or use the arrows button in the editor title bar. Click a file name on a folded row to jump to the other end.",
+  },
+  "vscode-pr-map": {
+    intro:
+      "See every file changed in a pull request as a tile, grouped by folder, with bigger changes in bigger tiles. Click a tile to open its diff.",
+    points: [
+      "Clicking a name highlights the files that use it on added lines.",
+      "Mark files reviewed and step to the next unreviewed one without returning to the map each time.",
+      "An LCOV coverage report can color lines by whether a test ran them.",
+    ],
+    howTo:
+      "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then press Control-Command-M to see the map. Press Option-Command-R to mark a file reviewed.",
+  },
+  "vscode-peel-stack": {
+    intro:
+      "See a stack of pull requests as one combined diff, then pull out any single layer to see what it changed by itself.",
+    points: [
+      "A pulled-out layer still shows lines that a later pull request replaced.",
+      "Point at a changed line to see which layer changed it last.",
+      "Notes and edits stay in a review copy inside the editor, tied to the same commits in the same order.",
+    ],
+    howTo:
+      "Choose Git: Peel the Stack in the Command Palette and enter a public pull request from the stack, revisions such as main..HEAD, or an ordered branch list. Press Enter for the combined diff, then pull a number right and drag up or down to move through the layers.",
+  },
+  "squoosh-crop-freely": {
+    intro:
+      "Crop both Squoosh outputs to the part you want, then compare the two encoders on that same image. The crop stays reversible until you remove it.",
+    points: [
+      "Draw, move, or resize by edge or corner on the zoomed canvas.",
+      "Watch the pixel size beside Crop before you commit.",
+      "With Resize on, height follows the crop shape when width was set.",
+    ],
+    howTo:
+      "In the Edit panel, click Crop, drag the frame, then press Enter or click Apply to keep it on both sides. Press Escape to cancel, or click Crop again, then Reset and Apply to bring back the whole photo.",
+  },
+  "squoosh-limit-size": {
+    intro:
+      "Set a file-size ceiling and Squoosh lowers quality until the export fits.",
+    points: [
+      "Highest fitting quality for MozJPEG, lossy WebP, or AVIF below quality 100.",
+      "Whole KB only, minimum 1 KB, where 1 KB is 1,000 bytes.",
+      "Each side keeps its own target.",
+    ],
+    howTo:
+      "Choose MozJPEG, lossy WebP, or AVIF, enter Limit size in KB, and click Fit. If even the lowest quality exceeds the limit, resize the image and try again.",
+  },
+  "squoosh-presets": {
+    intro:
+      "Start from a named compression recipe instead of setting format and quality by hand.",
+    points: [
+      "Web hero uses AVIF at quality 48 and Avatar uses WebP at quality 80.",
+      "Social JPG uses MozJPEG at quality 82 and Retina WebP uses WebP at quality 90.",
+      "Tiny PNG uses OxiPNG with palette quantization on, and Resize settings stay as they are.",
+    ],
+    howTo:
+      "Open the Compression recipe menu beside Compress and pick Web hero, Avatar, Social JPG, Tiny PNG, or Retina WebP, then fine-tune Quality on that side only.",
+  },
+  "ghostty-tag-agent": {
+    intro:
+      "On an Apple silicon Mac, at an empty Ghostty Tag prompt, tag your signed-in agent to explain a terminal error and place one suggested command at the prompt. Nothing runs until you press Return to run it.",
+    points: [
+      "Press Command-R to ask for a different command, or edit the suggestion in place.",
+      "Screen sharing stops at the last 200 rows and history at the last four exchanges in the same shell.",
+      "Agents cannot open files directly, get at most one project text file up to 8 KiB, and must return one command up to 1,000 bytes.",
+      "Check every command first, since terminal text can mislead and one command can still damage files.",
+    ],
+    howTo:
+      "Type @claude or @codex with your question at an empty prompt and press Return, then press Return again only after checking the suggested command. Press Command-R to ask for a change instead.",
+  },
+  "ghostty-toggle-tabs": {
+    intro:
+      "With Agent-Native open, Command-B jumps Ghostty back to your previous tab in the same window, and again to return.",
+    points: [
+      "Works while a command or log stream is running in either tab.",
+      "Command-9 still selects the rightmost tab, and Control-Tab still moves one tab.",
+      "Needs macOS Accessibility permission on macOS with Ghostty 1.4.0 or later.",
+      "It watches only the Ghostty process and reads no scrollback, clipboard, or tab titles.",
+    ],
+    howTo:
+      "Visit two tabs in one Ghostty window, then press Command-B to switch to the previous tab and press Command-B again to switch back.",
+  },
+  "vectorcraft-compare-gaps": {
+    intro:
+      "Compare gaps finds the odd space in a selected row or column. It marks that one gap on the canvas with its size beside the typical size.",
+    points: [
+      "Needs three or more selected shapes, so there are at least two gaps to compare.",
+      "A gap counts as uneven only when it differs from the typical gap by more than 0.5 document units.",
+      "When several gaps differ, only the one that differs most is banded, and the status bar counts how many differ.",
+      "It changes nothing in the document or the selection. Press Escape, change the selection, or edit the document to clear the mark.",
+    ],
+    howTo:
+      "Select three or more shapes in a row or column, then choose Object → Align → Compare Gaps.",
+  },
+  "vectorcraft-flag-fractional-edges": {
+    intro:
+      "Flag fractional edges checks whether shape edges land on whole output pixels at the saved export scale. It outlines the shapes that do not, so you can fix them before exporting.",
+    points: [
+      "An edge counts as fractional only when it is more than 0.01 output pixels off a whole pixel, measured from its artboard corner at the saved export scale (1x when none is saved).",
+      "With nothing selected it checks visible objects, up to 10000. At most 500 are outlined and 12 get labels on the canvas.",
+      "The status bar counts every flagged object and hovering it lists them all, even when the canvas marks are capped.",
+      "It moves and snaps nothing. Press Escape, change the selection, or edit the document to clear the marks.",
+    ],
+    howTo:
+      "Choose File → Export → Flag Fractional Edges, with a selection to limit the check or with nothing selected to check the whole drawing.",
+  },
+  "openslide-print-handouts": {
+    intro:
+      "Make handouts with three slides beside ruled note space on each A4 page, with eight lines for notes beside each slide. Save a PDF first to check small chart labels, then print copies for the room.",
+    points: [
+      "A short final page keeps the same space for writing.",
+      "Each page carries the deck title and a page number such as 1 / 4.",
+      "Regular PDF export stays unchanged.",
+    ],
+    howTo:
+      "Choose Print handouts next to regular PDF export, or find it in the command menu.",
+  },
+  "hyperframes-linked-narration": {
+    intro:
+      "Audition a new take for a spoken line, then replace its caption and audio together. One Undo restores the caption and audio together.",
+    points: [
+      "Takes that run past the next cue or the end of the composition are blocked, with the overrun shown in seconds.",
+      "Pick a .wav, .mp3, .m4a, .ogg or .webm file, and choose another file if it conflicts with an existing take.",
+      "Word timings under Estimated word timings are a proportional estimate, not a measured alignment.",
+      "Only the selected cue changes, so neighboring clips and other assets stay as they are.",
+    ],
+    howTo:
+      "Open Narration in a composition with linked captions, select a cue and choose Choose audio. Play original and Play new take to compare them, edit Caption if needed, then select Replace narration.",
+  },
+  "openpencil-agent-mentions": {
+    intro:
+      "Tag Claude or ChatGPT in a comment pinned to a layer and get a suggested fix in the same thread. Nothing changes until you choose Apply, and Undo reverses it.",
+    points: [
+      "A suggestion makes one change to the pinned layer: replace its text, move it, or adjust auto layout spacing. Locked or non-editable layers get no suggestion.",
+      "Only posting sends anything. The comment, recent replies in the thread, and details of the pinned layer go to the assistant you named.",
+      "@Agent uses a named agent or the first connected assistant available, and @ChatGPT uses your connected Codex provider.",
+    ],
+    howTo:
+      "Pin a comment to a layer, type @ and choose Claude, ChatGPT or Agent, describe the change and post. Choose Apply under the reply to make the change.",
+  },
+  "openpencil-export-sets": {
+    intro:
+      "Add PNG at 1x, 2x and 3x plus SVG to every selected layer or frame in one click, then export all of them together in one ZIP.",
+    points: [
+      "The check mark means every target already has the full set. Choose the preset again to remove only those four settings, and custom export settings stay in place.",
+      "Clear the selection to cover the whole page. Undo restores the exact export settings from before the toggle, across the whole selection.",
+      "The batch follows the first selected layer's visible export rows for every target.",
+    ],
+    howTo:
+      "In Export, choose PNG 1x · 2x · 3x + SVG, then use the regular Export button to download the ZIP.",
+  },
+  "squoosh-batch-compression": {
+    intro:
+      "Compress a set of photos to JPEG using Squoosh's default JPEG settings, and compare each original size with its result. Save the finished JPEGs in one ZIP or individually.",
+    points: [
+      "Images compress one at a time, and one failed image does not stop the rest. Finished results stay available after a failure or after returning from Compare.",
+      "Duplicate names stay distinct in the ZIP. Removing a row can be undone, and a finished image comes back with its result unchanged.",
+      "Original files stay untouched, and opening one photo in the single image editor does not change the rest of the batch.",
+    ],
+    howTo:
+      "Drop or pick more than one image to open the batch sheet. Choose Save all JPEGs for one ZIP, or the download button on a single row.",
+  },
+  "squoosh-choose-background": {
+    intro:
+      "Composite a transparent image onto an exact hex color before encoding, so the exported file carries the background you chose.",
+    points: [
+      "The Background row shows only when the image has transparent pixels. Opaque photos do not show it.",
+      "Set the color with the swatch or a six digit hex value. Each output keeps its own background setting, so one side can stay transparent while the other gets the color.",
+      "Turning Background off restores transparency for that output.",
+    ],
+    howTo:
+      "Open a transparent image, turn on Background in the compress options, and set the color swatch or hex field, then export.",
+  },
+  "ghostty-fix-this-error": {
+    intro:
+      "Select a terminal error and press Shift-Command-I to get a suggested fix command in a floating overlay over Ghostty. The command is pasted only when you choose Insert and never runs on its own.",
+    points: [
+      "Only the active selection, capped at 4000 characters, goes with the request. Scrollback is not read.",
+      "The suggestion is a single line command with a one line explanation of the fix, so you can check it before inserting.",
+      "It works across zsh, fish, bash, tmux, SSH sessions and REPLs, with no shell hooks. macOS Accessibility permission is required for the shortcut.",
+    ],
+    howTo:
+      "Select the error in Ghostty and press Shift-Command-I. Add context in the overlay if you want it, then choose Insert to paste the command at your prompt.",
+  },
+  "ghostty-natural-language-terminal": {
+    intro:
+      "Press Command-I in Ghostty, describe the command you want in plain language, and review a one line suggestion before it reaches your prompt. Nothing is inserted until you choose Insert.",
+    points: [
+      "Only the words you typed are sent with the request. Scrollback, selection, clipboard, command history and working directory are not sent.",
+      "Insert pastes the command without running it and sends no Return. Review the whole line before you run anything.",
+      "For Ghostty on macOS, based on version 1.4.0.",
+    ],
+    howTo:
+      "Press Command-I in a Ghostty pane, describe the command and review the suggestion. Choose Insert to paste it at your prompt, or press Escape to dismiss.",
+  },
+  "openslide-agent-mentions": {
+    intro:
+      "Tag @Claude or @ChatGPT on a slide comment to get a suggestion about the selected text or region, with the reply kept in the same thread. Only a comment or reply you post with an explicit mention is sent, and only to a connected assistant; untagged comments stay local.",
+    points: [
+      "Ask about selected text or a dragged region without leaving the slide comment.",
+      "Keep the answer beside the selection in the same thread.",
+      "Keep ordinary comments local: nothing is sent unless you post an explicit @mention of an available assistant.",
+    ],
+    howTo:
+      "Press C, click a slide element or drag over a region, then type @ in the comment or a reply, choose a connected assistant, and post to send your question.",
+  },
+  "openslide-loop-slides": {
+    intro:
+      "Play a deck on a loop for a booth or waiting screen, starting the repeat at a slide you choose. Slides before the loop start play once when you start playback from slide 1, and the loop settings are saved on this device for each deck.",
+    points: [
+      "Choose Loop from to set the first slide that repeats.",
+      "Choose Advance every from 3, 5, 10, 15, 30 or 60 seconds; 5 seconds is the default.",
+      "Turn Loop slides off in the same menu to return to manual playback, or press Escape to leave the presentation.",
+    ],
+    howTo:
+      "Open the arrow beside Present and turn on Loop slides, then set Loop from and Advance every.",
+  },
+  "openslide-speaker-notes": {
+    intro:
+      "Set a time target for each slide in Presenter view and see at a glance which slides run long in rehearsal. Targets stay on this device and the audience does not see the timer.",
+    points: [
+      "The elapsed time turns amber when you go over the target for that slide.",
+      "Returning to a slide continues its accumulated time instead of restarting it.",
+      "Reset removes your target and restores any duration supplied by the deck.",
+    ],
+    howTo:
+      "In Presenter view, select Slide time, enter a target in seconds, then select Save.",
+  },
+  "openslide-speaker-teleprompter": {
+    intro:
+      "Read your speaker notes in a scrolling view while the current slide, the next slide and elapsed time stay in view. This window shows your notes, so present to others from a separate audience view.",
+    points: [
+      "Adjust note text from 20 to 72 px and scroll by hand or with Auto-scroll at 1x, 1.5x, 2x or 0.5x.",
+      "Pause stops the scrolling without stopping the elapsed timer.",
+      "Move with the arrow keys or the slide buttons, then Exit or Escape returns to the editor at your starting slide.",
+    ],
+    howTo:
+      "Add speaker notes to your slides, then choose Present → Speaker teleprompter from the arrow beside Present.",
+  },
+  "hyperframes-zoom-clicks": {
+    intro:
+      "Turn a recording click log into zoom keyframes that move in on each clicked control. You supply the log in a set format, and existing position, scale or rotation edits on the recording must be removed first.",
+    points: [
+      "Accept a JSON array with numeric time, x and y fields, or a CSV with header time,x,y, up to 20,000 rows.",
+      "Times are seconds from the start of the original recording and coordinates are pixels from its top-left corner; trimmed or retimed clips use their visible source range.",
+      "Rapid clicks within 0.85 seconds share one zoom centered on the first click, and clicks outside the visible range are skipped.",
+      "Studio Undo removes the whole import in one step.",
+    ],
+    howTo:
+      "Select a recording, right-click its clip or a keyframe, choose Zoom clicks…, then select the click log saved alongside the recording.",
+  },
+  "svgedit-select-matching-paint": {
+    intro:
+      "Select a shape, then select every other visible, unlocked shape that uses the same solid fill or outline color. Shapes with gradients, inherited paint or no solid paint are not matched.",
+    points: [
+      "If the selected shape has both a solid fill and a solid stroke, choose Matching fill or Matching stroke.",
+      "Matches use the exact explicit solid color; gradients, none, transparent and inherited values are excluded.",
+      "Locked, hidden, zero-opacity shapes and shapes inside defs, clips, masks, patterns, gradients, markers or symbols are left out.",
+    ],
+    howTo:
+      "Select a shape with a solid fill or stroke, then choose Select matching paint from the main menu or the canvas context menu.",
+  },
+  "simple-sidebar": {
+    intro:
+      "Keep pinned chats in place while new messages arrive, with Pinned first and Recents in last-send order across projects. Rows stay spare: a provider logo, the title, and one status mark or short time.",
+    points: [
+      "A spinner replaces the time while a chat runs, and a check replaces it when the chat finishes.",
+      "Hover or focus a row for Pin or Unpin beside Settle.",
+      "Project folders are hidden, along with pull request, terminal, issue, draft and subagent badges.",
+    ],
+    howTo:
+      "Hover or focus a sidebar row and use Pin or Unpin beside Settle. Open any row to continue that chat.",
+  },
+  "browser-element-picker": {
+    intro:
+      "In the browser beside a chat, pick an element on the page and it joins your next message as a removable chip above the composer. The chip names the element so your request points at the right part of the page.",
+    points: [
+      "The chip shows the component or tag with a short name, text or selector detail, and can be removed before sending.",
+      "Message context includes the selector, role and accessible name or text snippet, plus React source file and position when available.",
+      "For a cross-origin iframe the inner page is unavailable, so the chip shows the iframe and its origin instead.",
+    ],
+    howTo:
+      "Use Select element in the browser toolbar, click the element on the page, then describe the change in the composer. Press Esc to cancel the pick.",
+  },
+  inbox: {
+    intro:
+      "Inbox sits above Pinned and Recents and gathers questions, approvals and plan reviews waiting across projects. Each waiting chat appears once, and answering it in its own chat returns it to its usual place.",
+    points: [
+      "Open a row to answer or review in the original chat. Nothing is approved for you.",
+      "Settled chats stay out even if a request is still pending, and Inbox disappears when nothing is waiting.",
+      "Clear from Inbox hides only that request. Show brings cleared requests back.",
+    ],
+    howTo:
+      "Open a row in Inbox and respond in that chat, or use Clear from Inbox to hide that one request and Show to bring it back.",
+  },
+  "super-productivity-freshstart": {
+    intro:
+      "Move selected missed day plans to today or a later date in one go, without changing any deadline. The selection bar shows how many selected tasks can move.",
+    points: [
+      "Tasks with a deadline, repeat rule, scheduled time or reminder stay put.",
+      "Choose Undo in the confirmation to restore the original dates. Tasks deleted, completed, rescheduled or given a fixed commitment since the move are skipped.",
+      "Date choices start at today.",
+    ],
+    howTo:
+      "In From previous days in Today, Command-click or Ctrl-click the flexible tasks, choose Reschedule in the selection bar, and pick today or a later date.",
+  },
+  "super-productivity-focus3": {
+    intro:
+      "Star up to three tasks in Today to keep them at the top while the rest folds away. High-priority tasks and deadlines due today or earlier stay visible.",
+    points: [
+      "The rest folds only once a third task is pinned. Select the star again to unpin, including in Done, and removing the last pin restores the usual list.",
+      "Pins are saved on this device for today only and reset the next day.",
+    ],
+    howTo:
+      "Hover a Today task or focus its row and select the star (Pin for today). Select it again to unpin.",
+  },
+  "super-productivity-quick-capture": {
+    intro:
+      "Open Quick capture from the plus button or keyboard and turn one typed line into a task with its date, project and duration. A preview shows the parsed result while you type.",
+    points: [
+      "Press Enter to save and Escape to cancel. Choose Undo within ten seconds to remove the new task.",
+      "Dates are English and use local time. Use a single word after # for an existing project, ignoring case; unknown or ambiguous names stay in the title.",
+      "Without a project the task goes to Inbox.",
+    ],
+    howTo:
+      "Click the plus in the top bar (Quick capture) or press Cmd+Shift+N on Mac or Ctrl+Shift+N elsewhere, type the line, and press Enter.",
+  },
+  "openclaw-prompt-preflight": {
+    intro:
+      "When a prompt matches a risky pattern, sending pauses for a warning instead of going through at once. You can edit the prompt or send it anyway.",
+    points: [
+      "Warnings cover destructive git and file commands, force pushes, sudo, sharing or publishing outside the session, and revealing credentials.",
+      "Lines that only explain or rule out an action do not trigger a warning.",
+      "Only the listed patterns trigger a warning; other wording sends without one.",
+    ],
+    howTo:
+      "Send as usual. If Check before sending appears, choose Edit prompt to revise it or Send anyway to proceed unchanged.",
+  },
+  "openclaw-session-brief-export": {
+    intro:
+      "Copy a handoff gathers your first request and the latest two turns into editable text you can paste elsewhere. Secrets are replaced with [REDACTED] before copying.",
+    points: [
+      "Each turn is capped at 600 characters.",
+      "Edit the excerpt in the Copy a handoff dialog before copying. If clipboard access is denied, the text stays selected for manual copying.",
+    ],
+    howTo:
+      "Open the session menu and choose Copy a handoff, or press Alt+Shift+E, edit the excerpt, and choose Copy.",
+  },
+  "comfyui-compare-workflows": {
+    intro:
+      "Compare the open workflow with a saved JSON file and step through the matching differences. Seeds, steps, samplers and input links are checked node by node.",
+    points: [
+      "Checks seed, steps and sampler values on nodes with the same ID and type in both files.",
+      "Reports changed input links with current value against file value.",
+      "Previous and Next select and center each changed node in turn.",
+      "Other widget values are not compared, and nodes without a match are skipped.",
+    ],
+    howTo:
+      "Open Workflow and choose Compare workflows, then pick the JSON file to compare. Use Previous and Next in the dialog to move through the changes.",
+  },
+  "posthog-pin-baseline": {
+    intro:
+      "Pin the current values of loaded number tiles, refresh the dashboard, and see a signed change badge on each tile. The baseline stays in this dashboard view only and is never saved to the shared dashboard.",
+    points: [
+      "Only loaded number tiles with numeric results are pinned. Charts and tiles loaded later stay unchanged.",
+      "Each badge shows the change since pinning. Hover shows the pinned value.",
+      "Changing filters, variables or dates, closing the view, or choosing Clear baseline removes it.",
+    ],
+    howTo:
+      "Wait for the number tiles to load, then choose Customize → Pin baseline, or Edit → Pin baseline when the Edit menu is visible. Refresh to compare, and choose Clear baseline to remove it.",
+  },
+  "posthog-rotate-dashboards": {
+    intro:
+      "Rotate through several dashboards in fullscreen on a shared screen, each for 30 seconds, 60 seconds or 2 minutes. Each dashboard keeps its own filters, and the rotation lasts only for this session.",
+    points: [
+      "Pick at least two dashboards from the current project. The current dashboard is selected first.",
+      "Dashboards appear in selection order and repeat until you stop.",
+      "Press Escape or exit fullscreen to stop on the dashboard you are viewing.",
+    ],
+    howTo:
+      "In the Edit menu, choose Fullscreen → Rotate dashboards, or open Fullscreen in the standard header. Select at least two dashboards, choose how long each stays up, and click Start rotation.",
+  },
+  "drawdb-copy-join": {
+    intro:
+      "Get the shortest SQL join between two tables in the diagram, including through intermediate tables when needed. You copy the result to use in your own query.",
+    points: [
+      "Builds the FROM and JOIN clauses along the shortest foreign key path between the two tables.",
+      "If several shortest paths tie, choose the foreign key to follow. Parallel keys are listed separately.",
+      "Identifier quoting follows the diagram database.",
+      "If no foreign key path connects the tables, the dialog says so and offers nothing to copy.",
+    ],
+    howTo:
+      "Open Copy join, choose the From table and To table, and pick a foreign key path if asked. Click Copy SQL.",
+  },
+  "drawdb-find-unindexed-keys": {
+    intro:
+      "List foreign keys that lack a matching index, with the child columns and the parent table each one references. An index counts only if it starts with the foreign key columns, in order.",
+    points: [
+      "The header counts the gaps, for example how many of the diagram foreign keys lack a matching index.",
+      "Each gap names the child table and columns to index, and the parent table referenced.",
+      "If every key is covered, the dialog says so. If the diagram has no foreign keys, it says there is nothing to check.",
+    ],
+    howTo:
+      "Open Find unindexed keys to see the list. Create each missing index starting with the listed columns, in the listed order.",
+  },
+  "plannotator-check-overlaps": {
+    intro:
+      "Find draft edits that conflict on the same words before you send feedback. Only conflicts involving a deletion are flagged, since comments may overlap each other freely.",
+    points: [
+      "A button in the annotations panel header shows how many conflicting pairs there are.",
+      "Clicking it moves through each pair, underlining the shared words and outlining both annotation cards.",
+      "Press Escape to clear the highlight.",
+      "Works only with the pinned Plannotator version this mod targets. Other releases show no control.",
+    ],
+    howTo:
+      "Open the annotations panel and click the Check overlaps button to move from pair to pair.",
+  },
+  "plannotator-check-anchors": {
+    intro:
+      "Find links in the plan Markdown that go nowhere and jump straight to each one. This covers dead heading anchors and missing relative file links; external links are skipped.",
+    points: [
+      "A button shows how many dead links were found.",
+      "Clicking it selects the next dead link in the Markdown editor and scrolls to it.",
+      "Links inside code are ignored, and heading anchors are matched in GitHub style.",
+      "Works only with the pinned Plannotator version this mod targets. Other releases show no control.",
+    ],
+    howTo:
+      "Click the Check anchors button to move through the dead links one by one.",
+  },
+  "jsoncrack-create-patch": {
+    intro:
+      "Turn a current JSON document and a pasted target version into a standard RFC 6902 JSON Patch. The patch lists add, remove and replace operations you can reuse in other tools.",
+    points: [
+      "Live operation count and patch preview as you edit the target JSON.",
+      "Copy the patch to the clipboard or download it as patch.json.",
+      "Identical documents produce an empty patch, and invalid JSON in either pane shows an error instead of a patch.",
+    ],
+    howTo:
+      "Choose Create patch in the Tools menu, paste the target JSON, then use Copy patch or Download patch.json.",
+  },
+  "jsoncrack-find-outliers": {
+    intro:
+      "Right-click an array of objects to find entries that break the pattern of the rest. Each result names the missing, extra or mistyped keys before you jump to it.",
+    points: [
+      "Flags missing keys held by most objects, extra keys held by only a few, and values whose type differs from the usual type for that key. The array needs at least two objects to compare.",
+      "The bar steps through results with Prev and Next and shows the array path, index and reason for each one.",
+      "Escape removes the highlight and bar without changing the document.",
+    ],
+    howTo:
+      "Right-click an array in the graph or editor and choose Find outliers, or Find outliers in the array to limit the check to that array. Press Escape to clear.",
+  },
+  "wordcraft-check-acronyms": {
+    intro:
+      "List short uppercase terms whose first use has no matching spelled-out form in adjacent parentheses. Select a result to jump to that first use and review it in context.",
+    points: [
+      "Recognizes definitions in either order, such as service level agreement (SLA) and SLA (service level agreement).",
+      "Only the first use of each term is listed, and all-caps lines such as headings are skipped.",
+      "Review each suggestion in context, because only a definition in adjacent parentheses counts as spelled out.",
+      "No edits are made, and Escape restores your original selection.",
+    ],
+    howTo:
+      "Choose Review → Check acronyms, then select a result or use Previous and Next to highlight its first use. Press Escape to return to your original selection.",
+  },
+  "filmcraft-copy-chapters": {
+    intro:
+      "Preview timeline markers as a YouTube chapter list, with a warning when the markers would not pass YouTube rules. Copy the finished timestamps only when the preview is valid.",
+    points: [
+      "Titles come from the marker name, then its comment, then a numbered Chapter title.",
+      "YouTube needs at least three chapters, the first at 00:00, and at least 10 seconds per chapter including the last one to the end of the sequence. Copy timestamps stays disabled until those rules pass.",
+      "Markers outside the sequence must be moved inside first.",
+    ],
+    howTo:
+      "Choose Markers → Copy chapters, check the preview, then select Copy timestamps or press Escape to cancel.",
+  },
+  "filmcraft-zoom-clicks": {
+    intro:
+      "Paste recorded click positions and times to add zoom keyframes to one video clip. The zooms stay as editable Scale and Position keyframes in Motion, and the whole edit undoes at once.",
+    points: [
+      "The preview shows the numbered click path and counts for clicks and keyframes before you apply.",
+      "Paste CSV rows as seconds,x,y with the header optional, with x and y from 0 to 1 starting at the top left. Use up to 500 clicks at least 0.1 seconds apart.",
+      "The clip must be the only selected video clip on an unlocked track, with Motion enabled, Uniform Scale on, and no existing Scale or Position keyframes.",
+      "Choose a zoom from 110% to 250%, then select Add keyframes.",
+    ],
+    howTo:
+      "Select one unlocked video clip, choose Zoom clicks in the Timeline panel menu, paste the CSV and select Add keyframes, or press Escape to cancel.",
+  },
+  "effectcraft-find-gaps": {
+    intro:
+      "List the frame ranges in the work area where no enabled visual layer is timed on. Select a range to jump to its first frame.",
+    points: [
+      "Each result shows the frame range and how many frames are uncovered.",
+      "The check follows layer timing plus enabled and solo switches only. It does not inspect pixels or opacity, so a fully transparent layer still counts as covering its frames.",
+      "Guide, adjustment and environment layers do not count as visual coverage.",
+      "No edits are made, and Escape restores the original playhead position.",
+    ],
+    howTo:
+      "Right-click the work area bar in the timeline and choose Find gaps, then step through results with Previous and Next. Press Escape to return to your original playhead position.",
+  },
+  "effectcraft-find-busy-frames": {
+    intro:
+      "List the spans in the work area where at least two visual layers overlap, ranked from busiest to quietest. Select a span to jump to its first frame and see which layers are active there.",
+    points: [
+      "Each result shows the frame range, the layer count, and the overlapping layer names.",
+      "Spans are ranked by simultaneous layer count, with ties in time order, so the first result is the peak.",
+      "This measures layer timing only. It does not inspect pixels or opacity.",
+      "No edits are made, and Escape restores the original playhead position.",
+    ],
+    howTo:
+      "Right-click the work area bar in the timeline and choose Find busy frames, then step through results with Previous and Next. Press Escape to return to your original playhead position.",
+  },
+  "texturecraft-check-seams": {
+    intro:
+      "Rank the worst wrap seams in a texture before it tiles visibly. Opposite edges of a composed channel are compared with nearby interior gradients, read-only, with no change to your project.",
+    points: [
+      "Worst discontinuities ranked with UV and pixel locations, jump percent, and jump-to-gradient ratio.",
+      "Click a row to highlight the matching edge pair on the 2D UV view.",
+      "Shows up to 8 hotspots for the active set channel; press Esc to clear all markers.",
+    ],
+    howTo:
+      "Open a project, then choose Viewport → Check Seams and switch channels. Click a ranked row to jump to its markers, and press Esc to close.",
+  },
+  "texturecraft-budget-maps": {
+    intro:
+      "Estimate delivery graphics memory for every texture set and channel before you ship. Compare full and half resolution under different pixel formats, with or without mip levels.",
+    points: [
+      "Totals by set and channel, including non-square and UDIM tile sets.",
+      "Switch BC7/BC5/BC4, 8-bit, 16-bit float, or each channel storage format; toggle the exact mip chain to 1x1.",
+      "Compare against an optional memory budget cap. Figures are estimates and the project is unchanged.",
+    ],
+    howTo:
+      "Open File → Budget Maps with a project open. Switch pixel format profiles and the mip toggle, then compare full and half resolution totals. Press Esc to close.",
+  },
+  "pireel-import-captions": {
+    intro:
+      "Place a local SRT file directly on the timeline as editable timed captions, with no transcription step. Import asks before replacing current captions and keeps cue times on the edited timeline.",
+    points: [
+      "SRT files under 2 MB only; one Undo restores the previous captions together.",
+      "A cue crossing a cut lands on the clip with the longest overlap.",
+      "Cues outside the footage are skipped, and a caption may hold briefly before the next one.",
+    ],
+    howTo:
+      "Add footage to the timeline, choose Import SRT in the transcript panel, and pick your .srt file. Confirm the replacement, then check the captions before exporting.",
+  },
+  "pireel-correct-all": {
+    intro:
+      "Fix a misspelled name or phrase everywhere it appears in captions, without changing timing or the recording. See the match count before you apply, and undo all changes in one step.",
+    points: [
+      "Optional match-case search over literal text within each caption.",
+      "Changes that would leave a caption empty are skipped.",
+      "A phrase wrapped across two caption lines is counted but left unchanged.",
+    ],
+    howTo:
+      "Open the magnifying glass in the transcript toolbar, enter the original text and correction, and select Aa if case must match. Check the count, choose Replace all, and use Undo to restore every changed caption.",
+  },
+  "compositor-compare-edits": {
+    intro:
+      "Compare two images or saved projects side by side with a draggable divider. Large images are scaled down for comparison, and saved projects appear through their Quick Look preview.",
+    points: [
+      "Choose, drop, or paste two images and drag the divider between them.",
+      "Saved .comp projects use their Quick Look preview rather than the full project.",
+      "Images scale to at most 2048 pixels on the long edge.",
+    ],
+    howTo:
+      "Enable the mod, open Compare edits from the menu bar while the Store copy is active, and add two images or projects. Drag the divider to compare them.",
+  },
+  "rustyfiles-compare-folders": {
+    intro:
+      "See which files are missing or changed between two folders by comparing their contents. The comparison only reads files, so nothing is copied, moved, or deleted.",
+    points: [
+      "Missing and content-changed files listed across the two folders.",
+      "Reveal any difference in Finder to inspect it in place.",
+      "Read-only comparison with no copying or deleting.",
+    ],
+    howTo:
+      "Enable the mod, open Compare folders from the menu bar while the Store copy is active, and choose or drop two folders. Select a difference to reveal it in Finder.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {

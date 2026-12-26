@@ -97,7 +97,7 @@ export const appflowy: AppGuide = {
         },
       ],
       caption:
-        "We used AppFlowy 0.15.3 on a Mac without an account. The 12 pages we sent back to Notion contained no pictures.",
+        "We used AppFlowy 0.15.3 on a Mac without an account. The 12 pages we sent back to Notion contained no pictures. AppFlowy has no grade here, because we don’t have 10 published Notion exports by other people that we’re allowed to use.",
     },
     body: "**For a local copy, export Markdown and CSV from Notion**, unzip the download and import the pages and tables separately. In our test, the dates were still a day early when we exported the table again, so check deadlines before moving a live schedule.",
     evidence: {

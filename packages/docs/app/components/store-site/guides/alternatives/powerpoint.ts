@@ -279,7 +279,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     "google-slides": {
       intro:
-        "Google Slides is Google’s presentation app in the browser, for editing together with other people. We checked Google’s documentation but haven’t tried Slides ourselves.",
+        "Google Slides is Google’s presentation app in the browser, for editing together with other people. We checked Google’s documentation but haven’t tried Slides ourselves: opening a deck there needs an approved Google test account signed in, and we didn’t have one.",
       review: {
         intro:
           "**Slides is where a deck gets built together in a browser, then saved as a PowerPoint file.**",
@@ -358,14 +358,14 @@ export const powerpointAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "Not tested" },
             { status: "unknown", text: "Not tested" },
-            "Google says edits save back to the original Office file, embedded charts and videos become pictures, SmartArt becomes a Drawing, and macros do not work. We haven’t tested this in Slides ourselves.",
+            "Google says edits save back to the original Office file, embedded charts and videos become pictures, SmartArt becomes a Drawing, and macros do not work. We haven’t tested this in Slides ourselves, because opening a deck there requires an approved Google test account signed in, which we didn’t have.",
           ],
         },
       ],
       caption:
         "DeckCraft’s web edition cannot use your computer’s fonts. In a separate comparison with its command-line tool, the words matched in 25 of 26 decks and speaker notes matched in all 26. All 1,108 animations remained, but the files stored some of them differently in five decks.",
     },
-    body: "**DeckCraft opened our PowerPoint files, but 7 of 19 published decks had layout or symbol problems in the web edition.** Open Slide can’t import them. We haven’t tested Google Slides, because opening a file there means signing in to a Google account and uploading it to Drive.",
+    body: "**DeckCraft opened our PowerPoint files, but 7 of 19 published decks had layout or symbol problems in the web edition.** Open Slide can’t import them. We haven’t tested Google Slides, because opening a deck there requires an approved Google test account signed in and the file uploaded to Drive, and we didn’t have an approved test account.",
     evidence: {
       label: "DeckCraft’s documentation",
       href: "https://github.com/storytold/deckcraft#readme",

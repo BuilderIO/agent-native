@@ -278,10 +278,10 @@ export const lucidchart: GuideData = {
       {
         id: "no-account",
         name: "Draw without an account",
-        values: ["unknown", "verified", "verified", "verified"],
-        note: "We couldn’t confirm whether Lucidchart lets you draw without an account.",
+        values: ["missing", "verified", "verified", "verified"],
+        note: "Lucidchart asks you to sign in before you can draw.",
         sources: [
-          "",
+          "https://lucid.co/diagram/diagram-maker",
           "https://plus.excalidraw.com/pricing",
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://www.drawdb.app/pricing",
@@ -419,5 +419,5 @@ export const lucidchart: GuideData = {
   takeaway:
     "**Switch to Excalidraw** if your diagrams start as conversations and speed matters more than polish.\n\n**Switch to Mermaid Live Editor** if your diagrams belong in documents or code and change often.\n\n**Switch to drawDB** if you mostly design databases.\n\n**Stay with Lucidchart** if your team shares a library of formal diagrams, needs its cloud and business icons, or trades Visio files.",
   method:
-    "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.\n\nIn drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We haven’t used Lucidchart ourselves. We relied on Lucid’s documentation and reports from people who use it.\n\nWe couldn’t verify whether Lucidchart lets you draw without an account. That answer could change its Features grade, so we left Features and Overall ungraded.",
+    "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.\n\nIn drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We haven’t used Lucidchart ourselves. We relied on Lucid’s documentation and reports from people who use it.",
 };

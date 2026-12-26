@@ -810,7 +810,7 @@
       },
       {
         "label": "Product Hunt",
-        "counts": [2, 3, 3],
+        "counts": [1, 4, 3],
         "href": "https://www.producthunt.com/products/cap-3/reviews"
       },
       {
@@ -3230,7 +3230,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [9, 4, 1],
+        "counts": [8, 4, 1],
         "href": "https://news.ycombinator.com/"
       }
     ]
@@ -4587,7 +4587,7 @@
       },
       {
         "label": "Capterra",
-        "counts": [4, 14, 0],
+        "counts": [3, 15, 0],
         "href": "https://www.capterra.com/p/186431/Pitch/reviews/",
         "reviewYears": "2020 to 2023"
       }

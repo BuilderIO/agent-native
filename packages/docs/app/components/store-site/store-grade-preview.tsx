@@ -62,8 +62,6 @@ const copy = {
     "A grade needs 10 firsthand reports. Small samples are less certain. Mixed reports count half.",
   noFeatures: "We haven’t checked enough of {{app}}’s features to grade them.",
   noFiles: "{{app}} has no file grade.",
-  reference:
-    "{{app}} defines this file format. Its Compatibility score of 100 comes from that role. Files saved by {{app}} haven’t been graded separately.",
   untested:
     "We compare the others with {{app}}. We haven’t tested the copies it saves, so it has no grade of its own.",
   tested: "We tested it with {{format}} files.",
@@ -440,7 +438,22 @@ function PerformancePanel({
     );
     return names.length === columns.length ? matchedTasks(names, trial) : [];
   });
-  if (!timed.includes(product) || columns.length < 2 || !rows.length)
+  if (!timed.includes(product)) {
+    // An untimed app’s grade note says why there is no timing to show.
+    const note = trials
+      .flatMap((trial) => [
+        trial.gradeNotes?.[product.name],
+        trial.gradeNotes?.[product.listed],
+      ])
+      .find(Boolean);
+    return (
+      <p className={line}>
+        {about(copy.noTimes, product)}
+        {note ? " " + note : ""}
+      </p>
+    );
+  }
+  if (columns.length < 2 || !rows.length)
     return <p className={line}>{about(copy.noTimes, product)}</p>;
   return (
     <>
@@ -526,6 +539,7 @@ function FeedbackPanel({
 }
 
 type Graded = GradeValue & {
+  sample?: string | undefined;
   label: string;
   value: number | null;
   standard?: string | undefined;
@@ -563,7 +577,7 @@ function OverallPanel({
       </p>
       <table className={"my-0 w-full text-sm " + muted}>
         <tbody>
-          {counted.map(({ label, value, standard, reason }, i) => (
+          {counted.map(({ label, value, standard, reason, sample }, i) => (
             <tr key={label}>
               <th scope="row" className="py-1 text-start font-normal">
                 {label}
@@ -584,6 +598,9 @@ function OverallPanel({
                     field={label}
                     reference={standard && referenceApp}
                   />
+                )}
+                {label === "Compatibility" && sample && (
+                  <span className="block text-xs">{sample}</span>
                 )}
               </td>
             </tr>
@@ -664,7 +681,9 @@ export function gradePanels({
           : compatibility?.total
             ? [
                 (
-                  fileTests[row?.slug ?? ""] ??
+                  (compatibility.openingOnly
+                    ? "{{passed}} of {{total}} files, opening only."
+                    : fileTests[row?.slug ?? ""]) ??
                   compatibility.label + ": {{passed}} of {{total}}."
                 )
                   .replace("{{passed}}", String(compatibility.passed))
@@ -676,7 +695,7 @@ export function gradePanels({
                 .filter(Boolean)
                 .join(" ")
             : files?.standard
-              ? about(copy.reference, product)
+              ? files.standard
               : (files?.note ??
                 compatibility?.note ??
                 about(product.id ? copy.noFiles : copy.untested, product))}

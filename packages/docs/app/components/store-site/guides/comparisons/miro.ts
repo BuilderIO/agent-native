@@ -177,10 +177,10 @@ export const miro: GuideData = {
       {
         id: "from-text",
         name: "Turn Mermaid text into a diagram",
-        values: ["unknown", "verified", "verified"],
-        note: "Excalidraw can turn Mermaid text into shapes. We couldn’t verify how Miro handles Mermaid text.",
+        values: ["verified", "verified", "verified"],
+        note: "All three can turn Mermaid text into a diagram. Miro and Excalidraw draw shapes you can move.",
         sources: [
-          "",
+          "https://miro.com/mermaid-diagram/",
           "https://github.com/excalidraw/excalidraw",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
@@ -200,10 +200,10 @@ export const miro: GuideData = {
       {
         id: "offline",
         name: "Work offline",
-        values: ["unknown", "verified", "partial"],
-        note: "We couldn’t confirm whether you can edit Miro boards offline. Excalidraw’s makers say its web app works offline. Mermaid Live Editor needs its own copy running on your computer.",
+        values: ["missing", "verified", "partial"],
+        note: "Miro says it isn’t planning an offline mode. Excalidraw’s makers say its web app works offline. Mermaid Live Editor needs its own copy running on your computer.",
         sources: [
-          "",
+          "https://help.miro.com/hc/en-us/articles/360017731553-System-requirements",
           "https://github.com/excalidraw/excalidraw#readme",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
@@ -211,10 +211,10 @@ export const miro: GuideData = {
       {
         id: "no-account",
         name: "Draw without an account",
-        values: ["unknown", "verified", "verified"],
-        note: "We couldn’t verify whether you can start a Miro board without an account.",
+        values: ["partial", "verified", "verified"],
+        note: "Miro’s separate, simpler Web whiteboard needs no account. Its boards lock after 24 hours, and you sign up to keep editing. It doesn’t support Safari.",
         sources: [
-          "",
+          "https://help.miro.com/hc/en-us/articles/360017557699-Web-whiteboard",
           "https://plus.excalidraw.com/pricing",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
@@ -336,5 +336,5 @@ export const miro: GuideData = {
   takeaway:
     "**Switch to Excalidraw** if you mostly sketch, explain and brainstorm in small groups.\n\n**Switch to Mermaid Live Editor** if your diagrams belong next to code or documents and change often.\n\n**Use both** if you think out loud first and write it down later. Excalidraw can open Mermaid’s text.\n\n**Stay with Miro** if you run workshops, invite many guests, or keep long-lived boards that a whole team relies on. Its votes, templates and connections to other tools have no free match here.",
   method:
-    "We left Miro’s Development ungraded because its release notes and Homebrew’s version history leave gaps in January and March 2026.\n\nWe used the free web versions of Excalidraw and Mermaid Live Editor. We checked Miro’s features from its own pages. For moving and zooming, we used Miro’s public flowchart preview.\n\nWe couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram. Those answers could change its Features grade, so we left Features and Overall ungraded.",
+    "We left Miro’s Development ungraded because its release notes and Homebrew’s version history leave gaps in January and March 2026.\n\nWe used the free web versions of Excalidraw and Mermaid Live Editor. We checked Miro’s features from its own pages. For moving and zooming, we used Miro’s public flowchart preview.",
 };

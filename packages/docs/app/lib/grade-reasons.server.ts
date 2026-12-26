@@ -199,7 +199,7 @@ export const gradeReasons: Partial<
     Arc: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
       },
       Development: {
@@ -226,14 +226,14 @@ export const gradeReasons: Partial<
     Brave: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
       },
     },
     Zen: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
       },
     },
@@ -376,36 +376,36 @@ export const gradeReasons: Partial<
     Conductor: {
       Compatibility: {
         sentence:
-          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have a copy of Conductor to test.",
+          "We couldn’t time Conductor because our test profile lacked the default keychain it needed to open its database.",
         status: "Not tested",
       },
     },
     "T3 Code": {
       Compatibility: {
         sentence:
-          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have a copy of Conductor to compare it with.",
+          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
         status: "Not tested",
       },
     },
     Emdash: {
       Compatibility: {
         sentence:
-          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have a copy of Conductor to compare it with.",
+          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
         status: "Not tested",
       },
       "User feedback": {
@@ -512,11 +512,6 @@ export const gradeReasons: Partial<
       },
     },
     ChartDB: {
-      Compatibility: {
-        sentence:
-          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for ChartDB.",
@@ -976,13 +971,6 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    GridCraft: {
-      Compatibility: {
-        sentence:
-          "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
-        status: "Not tested",
-      },
-    },
     "Univer Sheets": {
       Performance: {
         sentence:
@@ -1124,16 +1112,6 @@ export const gradeReasons: Partial<
           "The release notes cover several Lucid apps, so we couldn’t verify which months brought updates to Lucidchart.",
         status: "No public record",
       },
-      Features: {
-        sentence:
-          "We couldn't verify whether you can draw in Lucidchart without an account, so we haven't graded its features.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn't grade Lucidchart's features or file compatibility, so we can't give it an overall grade.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
@@ -1153,11 +1131,6 @@ export const gradeReasons: Partial<
       },
     },
     drawDB: {
-      Compatibility: {
-        sentence:
-          "We couldn’t verify a file format that keeps shapes and connections editable when a diagram goes back to Lucidchart.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
@@ -1291,16 +1264,6 @@ export const gradeReasons: Partial<
         sentence:
           "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn't grade Miro's features or file compatibility, so we can't give it an overall grade.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence:
@@ -1568,6 +1531,11 @@ export const gradeReasons: Partial<
       },
     },
     "Google Slides": {
+      Compatibility: {
+        sentence:
+          "We couldn’t open the PowerPoint files in Google Slides because we didn’t have a Google test account signed in.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "Google’s announcements don’t show when Slides updates reached everyone in each of the 12 months.",
@@ -1801,16 +1769,6 @@ export const gradeReasons: Partial<
         sentence:
           "We found dated Mail updates in April and July 2026, but couldn’t verify a full year of desktop releases.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm a few of its features, and they could change the grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t grade Superhuman’s features or development, so it has no overall grade.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence:
@@ -2448,16 +2406,6 @@ export const gradeReasons: Partial<
           "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026.",
         status: "No public record",
       },
-      Features: {
-        sentence:
-          "We couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn't grade Miro's features or file compatibility, so we can't give it an overall grade.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because our test account could only join an existing Miro team.",
@@ -2878,16 +2826,6 @@ export const gradeReasons: Partial<
         sentence:
           "The release notes cover several Lucid apps, so we couldn’t verify which months brought updates to Lucidchart.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't verify whether you can draw in Lucidchart without an account, so we haven't graded its features.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn't grade Lucidchart's features or file compatibility, so we can't give it an overall grade.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence:
@@ -3379,24 +3317,24 @@ export const gradeReasons: Partial<
     Conductor: {
       Compatibility: {
         sentence:
-          "Both work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have a copy of Conductor to test.",
+          "We couldn’t time Conductor because our test profile lacked the default keychain it needed to open its database.",
         status: "Not tested",
       },
     },
     "T3 Code": {
       Compatibility: {
         sentence:
-          "Both work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have a copy of Conductor to compare it with.",
+          "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile.",
         status: "Not tested",
       },
     },
@@ -3490,7 +3428,7 @@ export const gradeReasons: Partial<
     Arc: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
       },
       Development: {
@@ -3517,7 +3455,7 @@ export const gradeReasons: Partial<
     Zen: {
       Compatibility: {
         sentence:
-          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
       },
     },

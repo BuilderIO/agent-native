@@ -13,7 +13,6 @@ import {
   benchmarkRows,
   guideScores,
   pageOrders,
-  referenceStandard,
 } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { methodologyMarkdown } from "./benchmark-methodology";
@@ -31,7 +30,6 @@ import { featureReportMarkdown } from "./store-photo-report-data";
 import { Price, priceText } from "./store-price";
 import {
   appValues,
-  comparesFiles,
   defaults,
   featureScore,
   fileNotes,
@@ -426,6 +424,7 @@ it("counts the twelve verified Office release months on guides and their reviews
       expect(gradeText(product.cells.at(-1) ?? { value: null })).toBe(
         "A · 100/100",
       );
+      // Overall still requires a Features grade.
       const withheld = originalScores.features === null;
       // oracle-change: Performance and user feedback count now, so the score is worked out here from the grades on the page.
       const parts = [40, 20, 20, 10, 10].flatMap((weight, i) => {
@@ -810,7 +809,7 @@ it("calls the original the reference for its own file format, without a letter",
   expect(cell).toContain("—Reference app");
   // oracle-change: Its panel says where the 100 comes from. The format is under the table.
   expect(cell).toContain(
-    "Photoshop defines this file format. Its Compatibility score of 100 comes from that role. Files saved by Photoshop haven’t been graded separately.",
+    "PSD is Photoshop’s own format, so we count its Compatibility as 100. We didn’t test compatibility separately.",
   );
   expect(cells(view, "Photoshop").at(0)).toContain("80% tested");
   cleanup();
@@ -832,48 +831,26 @@ it("calls the original the reference for its own file format, without a letter",
   );
 });
 
-it("gives the reference’s 100 only to paid originals that define their format", () => {
-  const credited = alternatives.flatMap((guide) => {
+// oracle-change: Since December 26, free originals and originals with shared export formats qualify too.
+it("credits only the original row, including when the app is an alternative elsewhere", () => {
+  for (const guide of alternatives) {
     const { originalScores, rows } = guideScores(guide);
-    // The free apps never get it.
     for (const row of rows)
       expect(appValues(guideScore(row)).cells.at(1)?.standard).toBeUndefined();
-    return originalValues(originalScores).cells.at(1)?.standard
-      ? [guide.slug]
-      : [];
-  });
-  // tldraw is free. Every other original with its own format has a paid plan.
-  const defined = Object.entries(comparedFiles)
-    .filter(([slug, files]) => files?.own && slug !== "tldraw")
-    .map(([slug]) => slug);
-  expect(new Set(credited)).toEqual(new Set(defined));
-  // It takes a paid plan in our prices. An app without a price there gets nothing.
-  const own = (name: string, price?: string) =>
-    Boolean(referenceStandard("photoshop", name, price));
-  expect(own("Adobe Photoshop")).toBe(true);
-  expect(own("Unlisted Editor")).toBe(false);
-  expect(own("Unlisted Editor", "$20/mo")).toBe(true);
-  expect(own("Unlisted Editor", "Free tier")).toBe(true);
-  for (const price of ["Free", "Unavailable", "Included with Mac"])
-    expect([price, own("Unlisted Editor", price)]).toEqual([price, false]);
-  // A ranked app is graded on its results, even if it had a paid plan.
-  for (const { app } of benchmarkRows())
-    expect([app, own(app, "$20/mo")]).toEqual([app, false]);
-  for (const alias of ["libreoffice-writer", "Visual Studio Code"])
-    expect([alias, own(alias, "$20/mo")]).toEqual([alias, false]);
-});
-
-it("records which files every guide compares", () => {
-  for (const { slug, name } of alternatives) {
-    // oracle-change: Compatibility applies to every guide but this one, also where we have no files to compare yet.
-    expect([slug, comparesFiles(slug)]).toEqual([slug, slug !== "tinypng"]);
-    expect(
-      Boolean(comparedFiles[slug]) || standardFor(slug, name) === undefined,
-    ).toBe(true);
+    const cell = originalValues(originalScores).cells.at(1);
+    // oracle-change: Arc shut down before the migration check and gets no reference credit.
+    const reference =
+      guide.slug !== "arc" && guide.slug !== "tinypng" && !cell?.fileResult;
+    const notice = expect.stringContaining(
+      "We didn’t test compatibility separately.",
+    );
+    expect(cell?.standard).toEqual(reference ? notice : undefined);
+    expect(!reference || cell?.value === 100).toBe(true);
   }
+  expect(standardFor("arc", "Arc")).toBeUndefined();
+  expect(standardFor("miro", "Miro")).toContain("Boards are Miro’s own");
+  expect(standardFor("tldraw", "tldraw")).toContain(".tldr");
   expect(comparedFiles.audition).toEqual({ format: "WAV", own: false });
-  expect(standardFor("audition", "Adobe Audition")).toBeUndefined();
-  expect(standardFor("lightroom", "Adobe Lightroom")).toBeUndefined();
   expect(standardFor("after-effects", "Adobe After Effects")).toContain(
     "After Effects’ own format",
   );
@@ -935,7 +912,7 @@ it("shares the weight of a missing grade among the grades an app has", () => {
     "/100 · 70% tested. Performance and user feedback aren’t graded. This score is a weighted average of its other grades.",
   );
   expect(weightsText()).toMatch(
-    /^Features count for 40%, compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features grade to get a score\. Missing grades share their weight among the available grades\. A paid reference app gets 100 for its own file format when there’s no measured result\. That credit doesn’t count toward the percentage tested\. Ranked apps never get this credit\./,
+    /^Features count for 40%, compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features grade to get a score\. Missing grades share their weight among the available grades\. The original app gets 100 for Compatibility on its own page when there’s no measured result\. That credit doesn’t count toward the percentage tested\. Ranked apps never get this credit\./,
   );
 });
 
@@ -1438,6 +1415,38 @@ it("names the sole source under the table and beside the grade in Markdown", () 
   ).not.toContain(feedbackSource);
 });
 
+it("keeps the opening-only label with the sample in the table and text edition", () => {
+  const compatibility = fileGrade("sample", "One", {
+    sample: {
+      openingOnly: true,
+      label: "Files",
+      total: 10,
+      passed: { One: 8 },
+    },
+  });
+  const product = originalGrades(
+    "One",
+    "One",
+    "",
+    {
+      features: 80,
+      performance: null,
+      development: null,
+      feedback: null,
+      compares: true,
+      compatibility,
+    },
+    "reports",
+  );
+  const sample = "8 of 10 files, opening only";
+  expect(gradesMarkdown(product, Array(6).fill(true))).toContain(
+    "- Compatibility · B · 80/100 · " + sample,
+  );
+  expect(
+    render(<GradeTable products={[product]} />).getByText(sample),
+  ).toBeTruthy();
+});
+
 it("says once which files a letter comes from", () => {
   const files = { passed: 9, total: 10, label: "Files" };
   const graded = (name: string, note?: string) => ({
@@ -1522,7 +1531,7 @@ it("grades an original from at least 10 results and shows its evidence once", ()
   expect(gradesMarkdown(product, [true, false, true])).toEqual([
     // oracle-change: The line says how much we’ve tested without naming Performance as missing.
     expect.stringMatching(/^- Overall · A · [\d.]+\/100 · \d+% tested$/),
-    "- Compatibility · A · 100/100",
+    "- Compatibility · A · 100/100 · 20 of 20 files",
   ]);
   const panel = gradePanels({
     product,
@@ -1541,7 +1550,7 @@ it("grades an original from at least 10 results and shows its evidence once", ()
       ...originalScores,
       compatibility: { ...result, passed, total },
     }).cells.at(1)?.value;
-  expect(score(9, 9)).toBeNull();
+  expect(score(9, 9)).toBe(100); // Below the floor the original remains the reference.
   expect(score(0, 10)).toBe(0);
   expect(score(10, 10)).toBe(100);
   expect(score(15, 20)).toBe(75);
@@ -1643,6 +1652,46 @@ it.each([
     const text = render(<>{panel?.panel}</>).container.textContent;
     expect(text).toContain(note);
     expect(text).not.toContain("has no speed grade");
+  },
+);
+
+it.each([
+  [
+    "midjourney",
+    "Midjourney makes its pictures on its own servers, so we only timed apps that run on your own computer.",
+  ],
+  [
+    "tinypng",
+    "TinyPNG shrinks pictures on its own servers, so we only timed apps that work on your own computer.",
+  ],
+  [
+    "solidworks",
+    "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
+  ],
+] as const)(
+  "says why %s has no speed grade in its Performance panel",
+  (slug, note) => {
+    const guide = alternatives.find((entry) => entry.slug === slug);
+    assert(guide);
+    const scores = guideScores(guide);
+    expect(scores.originalScores.performance).toBeNull();
+    const product = originalGrades(
+      guide.name,
+      guide.name,
+      "",
+      scores.originalScores,
+      "reports-original",
+    );
+    const trial = scores.fieldwork?.trial;
+    assert(trial);
+    const panel = gradePanels({
+      product,
+      products: [product],
+      trials: [trial],
+    }).find((item) => item.label === "Performance");
+    const text = render(<>{panel?.panel}</>).container.textContent;
+    expect(text).toContain("has no speed grade");
+    expect(text).toContain(note);
   },
 );
 
