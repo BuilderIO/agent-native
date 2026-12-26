@@ -439,10 +439,10 @@ it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
     8,
   );
   const mac = fieldwork?.trial?.source;
-  for (const [id, sources, apps] of [
-    ["cadcraft", [mac], ["AutoCAD", "CADCraft"]],
-    ["librecad", [linux.source], linuxApps],
-    ["qcad", [linux.source], linuxApps],
+  for (const [id, sources, apps, score] of [
+    ["cadcraft", [mac], ["AutoCAD", "CADCraft"], 100],
+    ["librecad", [linux.source], linuxApps, 70.58],
+    ["qcad", [linux.source], linuxApps, 17.1],
   ] as const) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
@@ -452,7 +452,7 @@ it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
       [...apps].sort(),
     );
     expect(report.originalScores.performance).toBeCloseTo(32.24, 2);
-    if (id === "cadcraft") expect(report.score.performance).toBe(100);
+    expect(report.score.performance).toBeCloseTo(score, 2);
   }
 });
 
