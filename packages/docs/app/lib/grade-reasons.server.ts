@@ -454,12 +454,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/datagrip": {
-    DBeaver: {
-      Compatibility: {
-        sentence:
-          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
-        status: "Not tested",
-      },
     },
     DataGrip: {
       Compatibility: {
@@ -1749,12 +1743,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/tableplus": {
-    DBeaver: {
-      Compatibility: {
-        sentence:
-          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
-        status: "Not tested",
-      },
     },
     TablePlus: {
       Compatibility: {
