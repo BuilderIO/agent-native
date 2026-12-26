@@ -68,7 +68,7 @@ function git(cwd, ...args) {
   }).trim();
 }
 
-function setupFixture(t) {
+function setupFixture(t, extraFiles = {}) {
   const root = realpathSync(mkdtempSync(join(tmpdir(), "an-mods-prune-")));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const home = join(root, "home");
@@ -83,6 +83,9 @@ function setupFixture(t) {
     join(repo, "product.json"),
     JSON.stringify(stockProductJson, null, 2) + "\n",
   );
+  for (const [rel, content] of Object.entries(extraFiles)) {
+    writeFileSync(join(repo, rel), content);
+  }
   git(repo, "add", "-A");
   git(repo, "commit", "-m", "base");
   const base = git(repo, "rev-parse", "HEAD");
@@ -1634,11 +1637,10 @@ test("initial-build stray user notes are never adopted into the artifact manifes
 });
 
 test("git-clean tracked files modified under gitattributes ident normalization are preserved", (t) => {
-  const { repo, makeMod, call, createLauncherCopy } = setupFixture(t);
-  writeFileSync(join(repo, ".gitattributes"), "ident-file.txt ident\n");
-  writeFileSync(join(repo, "ident-file.txt"), "$Id$\n");
-  git(repo, "add", ".gitattributes", "ident-file.txt");
-  git(repo, "commit", "-m", "add ident tracked file");
+  const { repo, makeMod, call, createLauncherCopy } = setupFixture(t, {
+    ".gitattributes": "ident-file.txt ident\n",
+    "ident-file.txt": "$Id$\n",
+  });
 
   const modDir = makeMod("identmod");
   const added = call(["add", modDir, "--repo", repo]);

@@ -668,6 +668,7 @@ const cargoStandardProfileSubdirs = new Set([
 ]);
 const allowedWorktreeAdminFiles = new Set([
   "HEAD",
+  "ORIG_HEAD",
   "commondir",
   "gitdir",
   "index",
@@ -2568,6 +2569,8 @@ function inspectWorktreeAdminDir(
       if (st.isSymbolicLink()) return undefined;
       if (st.isFile()) {
         if (!allowedWorktreeAdminFiles.has(name)) return undefined;
+        if (name === "ORIG_HEAD" && !oid(readFileSync(fullPath, "utf8").trim()))
+          return undefined;
         files.push({
           parentParentDir: worktreesDir,
           parentName: adminName,
