@@ -16,12 +16,17 @@ import { hostname, tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
-import { prepareLaunchWorktree, pruneUnusedLaunchCopies } from "../src/apps.ts";
+import {
+  collectRunningUsage,
+  prepareLaunchWorktree,
+  pruneUnusedLaunchCopies,
+  reconcileLinuxProcCoverage,
+  reconcileMacLsofOutput,
+} from "../src/apps.ts";
 import { rootOf } from "../src/runtime.ts";
 
 const cli = join(import.meta.dirname, "..", "src", "cli.ts");
-const posixProcessInspection =
-  process.platform === "darwin" || process.platform === "linux";
+const liveProcessInspection = collectRunningUsage() !== undefined;
 const gitEnv = {
   GIT_AUTHOR_NAME: "Test",
   GIT_AUTHOR_EMAIL: "test@example.com",
@@ -140,7 +145,6 @@ function setupFixture(t) {
       : "target/release/app-bin",
   ) {
     const prepared = prepareLaunchWorktree(repo, commit);
-    prepared.release();
     const artifact = join(prepared.cwd, extraFile);
     mkdirSync(join(artifact, ".."), { recursive: true });
     writeFileSync(artifact, "compiled-binary-payload\n");
@@ -151,6 +155,8 @@ function setupFixture(t) {
         "Signature: 8a477f597d28d172789f06886806bc55\n",
       );
     }
+    prepared.recordArtifacts();
+    prepared.release();
     return prepared.cwd;
   }
 
@@ -174,23 +180,40 @@ test("removing the last mod prunes launcher-owned unused launch copies and state
     "launch-owners",
     added.commit + ".json",
   );
+  const artifactManifestFile = join(
+    common,
+    "agent-native",
+    "launch-owners",
+    added.commit + ".artifacts.json",
+  );
   assert.equal(existsSync(launchDir), true);
   assert.equal(existsSync(receiptFile), true);
+  assert.equal(existsSync(artifactManifestFile), true);
 
   const removed = call(["remove", "first", "--repo", repo]);
   assert.deepEqual(removed.mods, []);
   assert.match(removed.next, /app itself stays installed/i);
   assert.equal(existsSync(repo), true);
 
-  if (!posixProcessInspection) {
-    // On unsupported platforms (e.g. Windows), live process inspection fails closed and keeps the copy.
+  if (process.platform === "darwin") {
+    assert.equal(liveProcessInspection, true);
+  }
+  if (!liveProcessInspection) {
+    // When full same-user process inspection is unavailable (e.g. Windows or a Linux host with a
+    // non-dumpable same-user process), live `remove` fails closed and preserves the copy.
     assert.equal(existsSync(launchDir), true);
     assert.equal(existsSync(receiptFile), true);
-    return;
+    assert.equal(existsSync(artifactManifestFile), true);
+    const pruned = pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    });
+    assert.deepEqual(pruned.pruned, [added.commit]);
   }
 
   assert.equal(existsSync(launchDir), false);
   assert.equal(existsSync(receiptFile), false);
+  assert.equal(existsSync(artifactManifestFile), false);
   assert.equal(
     git(repo, "worktree", "list", "--porcelain").includes(added.commit),
     false,
@@ -213,9 +236,6 @@ test("removing a non-last mod keeps existing launch copies intact", (t) => {
 });
 
 test("removing the last mod preserves a launch copy used by a running app (argv and cwd)", async (t) => {
-  if (!posixProcessInspection) {
-    return t.skip("Running-process inspection requires macOS or Linux");
-  }
   const { repo, makeMod, call, createLauncherCopy } = setupFixture(t);
   const firstMod = makeMod("first", "item.txt", "first\n");
   const secondMod = makeMod("second", "other.txt", "second\n");
@@ -224,54 +244,86 @@ test("removing the last mod preserves a launch copy used by a running app (argv 
   const two = call(["add", secondMod, "--repo", repo]);
   const runningLaunch = createLauncherCopy(two.commit);
 
-  // Case A: running process references a binary path inside the launch copy.
-  const procByArgv = spawn(
-    process.execPath,
-    [
-      "-e",
-      "process.stdout.write('ready'); setTimeout(() => {}, 60000)",
-      join(runningLaunch, "target", "My App"),
-    ],
-    { stdio: ["ignore", "pipe", "ignore"] },
-  );
-  t.after(() => {
-    try {
-      procByArgv.kill("SIGKILL");
-    } catch {}
-  });
-  await once(procByArgv.stdout, "data");
+  if (liveProcessInspection) {
+    // Case A: running process references a binary path inside the launch copy.
+    const procByArgv = spawn(
+      process.execPath,
+      [
+        "-e",
+        "process.stdout.write('ready'); setTimeout(() => {}, 60000)",
+        join(runningLaunch, "target", "My App"),
+      ],
+      { stdio: ["ignore", "pipe", "ignore"] },
+    );
+    t.after(() => {
+      try {
+        procByArgv.kill("SIGKILL");
+      } catch {}
+    });
+    await once(procByArgv.stdout, "data");
 
+    const removed = call(["remove", "first", "second", "--repo", repo]);
+    assert.deepEqual(removed.mods, []);
+    assert.match(removed.next, /app itself stays installed/i);
+    assert.equal(existsSync(unusedLaunch), false);
+    assert.equal(existsSync(runningLaunch), true);
+
+    procByArgv.kill("SIGKILL");
+
+    // Case B: running process has cwd inside the launch copy (not in argv).
+    const procByCwd = spawn(
+      process.execPath,
+      ["-e", "process.stdout.write('ready'); setTimeout(() => {}, 60000)"],
+      {
+        cwd: runningLaunch,
+        stdio: ["ignore", "pipe", "ignore"],
+      },
+    );
+    t.after(() => {
+      try {
+        procByCwd.kill("SIGKILL");
+      } catch {}
+    });
+    await once(procByCwd.stdout, "data");
+
+    const whileCwdRunning = pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+    });
+    assert.deepEqual(whileCwdRunning.pruned, []);
+    assert.equal(existsSync(runningLaunch), true);
+
+    procByCwd.kill("SIGKILL");
+    return;
+  }
+
+  // Fallback when the host OS prevents full same-user process inspection (e.g. non-dumpable
+  // process on Linux CI or Windows): verify live remove fails closed and argv/cwd matching works.
   const removed = call(["remove", "first", "second", "--repo", repo]);
   assert.deepEqual(removed.mods, []);
   assert.match(removed.next, /app itself stays installed/i);
+  assert.equal(existsSync(unusedLaunch), true);
+  assert.equal(existsSync(runningLaunch), true);
+
+  const byArgv = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => ({
+      commands: [join(runningLaunch, "target", "My App")],
+      cwds: [],
+    }),
+  });
+  assert.deepEqual(byArgv.pruned, [one.commit]);
   assert.equal(existsSync(unusedLaunch), false);
   assert.equal(existsSync(runningLaunch), true);
 
-  procByArgv.kill("SIGKILL");
-
-  // Case B: running process has cwd inside the launch copy (not in argv).
-  const procByCwd = spawn(
-    process.execPath,
-    ["-e", "process.stdout.write('ready'); setTimeout(() => {}, 60000)"],
-    {
-      cwd: runningLaunch,
-      stdio: ["ignore", "pipe", "ignore"],
-    },
-  );
-  t.after(() => {
-    try {
-      procByCwd.kill("SIGKILL");
-    } catch {}
-  });
-  await once(procByCwd.stdout, "data");
-
-  const whileCwdRunning = pruneUnusedLaunchCopies(repo, {
+  const byCwd = pruneUnusedLaunchCopies(repo, {
     keepCommit: removed.commit,
+    runningProcesses: () => ({
+      commands: [],
+      cwds: [runningLaunch],
+    }),
   });
-  assert.deepEqual(whileCwdRunning.pruned, []);
+  assert.deepEqual(byCwd.pruned, []);
   assert.equal(existsSync(runningLaunch), true);
-
-  procByCwd.kill("SIGKILL");
 });
 
 test("pruneUnusedLaunchCopies fails closed on process-check failure and protects active launches", (t) => {
@@ -408,6 +460,9 @@ test("removing the last mod preserves launch copies pointed to by another worktr
   assert.deepEqual(JSON.parse(corruptDesktopProbe.stdout).pruned, []);
   assert.equal(existsSync(launchOne), true);
 
+  // Clear the corrupt registration BEFORE testing editor-stock access errors in complete isolation.
+  rmSync(desktopBase, { recursive: true, force: true });
+
   // 3b. Unreadable Desktop editor-stock directory must propagate an error via statIfPresent (not silently return empty).
   if (
     process.platform !== "win32" &&
@@ -430,6 +485,27 @@ test("removing the last mod preserves launch copies pointed to by another worktr
         chmodSync(stockDir, 0o700);
       } catch {}
     });
+    const stockWarningsProbe = spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { desktopApps } from ${JSON.stringify(new URL("../src/desktop.ts", import.meta.url).href)};
+         const warnings = [];
+         desktopApps(warnings);
+         console.log(JSON.stringify({ warnings }));`,
+      ],
+      { env, encoding: "utf8" },
+    );
+    assert.equal(
+      stockWarningsProbe.status,
+      0,
+      stockWarningsProbe.stderr || stockWarningsProbe.stdout,
+    );
+    assert.ok(
+      JSON.parse(stockWarningsProbe.stdout).warnings.length > 0,
+      "Expected desktopApps() to report an access warning for chmod 000 editor-stock dir",
+    );
     const blockedStockProbe = runPruneInChild();
     assert.equal(
       blockedStockProbe.status,
@@ -444,7 +520,6 @@ test("removing the last mod preserves launch copies pointed to by another worktr
 
   // 4. Valid Desktop registration (0 warnings) pointing at one.commit protects launchOne
   //    while an unrelated eligible launch copy (launchControl for two.commit) is pruned in the same run.
-  rmSync(desktopBase, { recursive: true, force: true });
   git(repo, "worktree", "add", "--detach", desktopBase, one.commit);
   writeFileSync(
     join(desktopBase, "installed.json"),
@@ -666,7 +741,7 @@ test("pruneUnusedLaunchCopies keeps launch copies when registry state is unreada
 });
 
 test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unchanged edits, receipt replacement, and mid-quarantine references", (t) => {
-  const { repo, makeMod, call, createLauncherCopy } = setupFixture(t);
+  const { root, repo, makeMod, call, createLauncherCopy } = setupFixture(t);
   const modDir = makeMod("first");
   const added = call(["add", modDir, "--repo", repo]);
   const removed = call(["remove", "first", "--repo", repo]);
@@ -750,25 +825,179 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
   assert.equal(existsSync(launchDir), true);
   git(repo, "update-ref", "-d", midRef);
 
-  // 6. Unknown user files inside recognized artifact roots (target/release/notes.txt,
-  //    node_modules/notes.txt, out-build/notes.txt with out/main.js present) must all be preserved.
-  const targetReleaseNote = join(launchDir, "target", "release", "notes.txt");
-  writeFileSync(targetReleaseNote, "keep nested target notes\n");
-  assert.deepEqual(
-    pruneUnusedLaunchCopies(repo, {
-      keepCommit: removed.commit,
-      runningProcesses: () => ({ commands: [], cwds: [] }),
-    }).pruned,
-    [],
-  );
-  assert.equal(existsSync(targetReleaseNote), true);
-  rmSync(targetReleaseNote);
+  // 6. Unknown user files inside ANY artifact subtree — even alongside valid generator markers —
+  //    and post-build edits to recorded generated files must ALL preserve the worktree.
+  const strayCaseGroups = [
+    {
+      setup: () => {
+        writeFileSync(
+          join(launchDir, "target", "release", "notes.txt"),
+          "keep\n",
+        );
+      },
+      check: join(launchDir, "target", "release", "notes.txt"),
+      cleanup: () => rmSync(join(launchDir, "target", "release", "notes.txt")),
+    },
+    {
+      setup: () => {
+        const d = join(
+          launchDir,
+          "target",
+          "release",
+          "build",
+          "foo-0123456789abcdef",
+        );
+        mkdirSync(d, { recursive: true });
+        writeFileSync(join(d, "notes.txt"), "keep\n");
+      },
+      check: join(
+        launchDir,
+        "target",
+        "release",
+        "build",
+        "foo-0123456789abcdef",
+        "notes.txt",
+      ),
+      cleanup: () =>
+        rmSync(join(launchDir, "target", "release", "build"), {
+          recursive: true,
+          force: true,
+        }),
+    },
+    {
+      setup: () => {
+        mkdirSync(join(launchDir, "node_modules", ".cache"), {
+          recursive: true,
+        });
+        writeFileSync(
+          join(launchDir, "node_modules", ".package-lock.json"),
+          "{}",
+        );
+        writeFileSync(join(launchDir, "node_modules", "notes.txt"), "keep\n");
+      },
+      check: join(launchDir, "node_modules", "notes.txt"),
+      cleanup: () =>
+        rmSync(join(launchDir, "node_modules"), {
+          recursive: true,
+          force: true,
+        }),
+    },
+    {
+      setup: () => {
+        mkdirSync(join(launchDir, "node_modules", ".cache"), {
+          recursive: true,
+        });
+        writeFileSync(
+          join(launchDir, "node_modules", ".package-lock.json"),
+          "{}",
+        );
+        writeFileSync(
+          join(launchDir, "node_modules", ".cache", "notes.txt"),
+          "keep\n",
+        );
+      },
+      check: join(launchDir, "node_modules", ".cache", "notes.txt"),
+      cleanup: () =>
+        rmSync(join(launchDir, "node_modules"), {
+          recursive: true,
+          force: true,
+        }),
+    },
+    {
+      setup: () => {
+        mkdirSync(join(launchDir, "node_modules", "example"), {
+          recursive: true,
+        });
+        writeFileSync(
+          join(launchDir, "node_modules", ".package-lock.json"),
+          "{}",
+        );
+        writeFileSync(
+          join(launchDir, "node_modules", "example", "package.json"),
+          "{}",
+        );
+        writeFileSync(
+          join(launchDir, "node_modules", "example", "notes.txt"),
+          "keep\n",
+        );
+      },
+      check: join(launchDir, "node_modules", "example", "notes.txt"),
+      cleanup: () =>
+        rmSync(join(launchDir, "node_modules"), {
+          recursive: true,
+          force: true,
+        }),
+    },
+    {
+      setup: () => {
+        mkdirSync(join(launchDir, ".build", "electron", "resources"), {
+          recursive: true,
+        });
+        writeFileSync(
+          join(launchDir, ".build", "electron", "version"),
+          "1.0.0",
+        );
+        writeFileSync(
+          join(launchDir, ".build", "electron", "resources", "notes.txt"),
+          "keep\n",
+        );
+      },
+      check: join(launchDir, ".build", "electron", "resources", "notes.txt"),
+      cleanup: () =>
+        rmSync(join(launchDir, ".build"), { recursive: true, force: true }),
+    },
+    {
+      setup: () => {
+        mkdirSync(join(launchDir, "out"), { recursive: true });
+        mkdirSync(join(launchDir, "out-build"), { recursive: true });
+        writeFileSync(
+          join(launchDir, "out", "main.js"),
+          "console.log('ok');\n",
+        );
+        writeFileSync(join(launchDir, "out-build", "notes.txt"), "keep\n");
+      },
+      check: join(launchDir, "out-build", "notes.txt"),
+      cleanup: () => {
+        rmSync(join(launchDir, "out"), { recursive: true, force: true });
+        rmSync(join(launchDir, "out-build"), { recursive: true, force: true });
+      },
+    },
+    {
+      setup: () => {
+        mkdirSync(join(launchDir, "zig-out", "bin"), { recursive: true });
+        mkdirSync(join(launchDir, "zig-out", "share"), { recursive: true });
+        writeFileSync(
+          join(launchDir, "zig-out", "share", "notes.txt"),
+          "keep\n",
+        );
+      },
+      check: join(launchDir, "zig-out", "share", "notes.txt"),
+      cleanup: () =>
+        rmSync(join(launchDir, "zig-out"), { recursive: true, force: true }),
+    },
+  ];
+  for (const sc of strayCaseGroups) {
+    sc.setup();
+    assert.deepEqual(
+      pruneUnusedLaunchCopies(repo, {
+        keepCommit: removed.commit,
+        runningProcesses: () => ({ commands: [], cwds: [] }),
+      }).pruned,
+      [],
+      "Expected worktree preservation for " + sc.check,
+    );
+    assert.equal(existsSync(sc.check), true);
+    sc.cleanup();
+  }
 
-  const nmDir = join(launchDir, "node_modules");
-  mkdirSync(nmDir, { recursive: true });
-  writeFileSync(join(nmDir, ".package-lock.json"), "{}\n");
-  const nmNote = join(nmDir, "notes.txt");
-  writeFileSync(nmNote, "keep node_modules notes\n");
+  // 6b. Modifying an already-recorded generated artifact after build invalidates its manifest tuple.
+  const recordedArtifact = join(
+    launchDir,
+    process.platform === "win32"
+      ? "target/release/app-bin.exe"
+      : "target/release/app-bin",
+  );
+  writeFileSync(recordedArtifact, "user-modified-payload-extra-bytes\n");
   assert.deepEqual(
     pruneUnusedLaunchCopies(repo, {
       keepCommit: removed.commit,
@@ -776,26 +1005,19 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
     }).pruned,
     [],
   );
-  assert.equal(existsSync(nmNote), true);
-  rmSync(nmDir, { recursive: true, force: true });
-
-  const outDir = join(launchDir, "out");
-  const outBuildDir = join(launchDir, "out-build");
-  mkdirSync(outDir, { recursive: true });
-  mkdirSync(outBuildDir, { recursive: true });
-  writeFileSync(join(outDir, "main.js"), "console.log('ok');\n");
-  const outBuildNote = join(outBuildDir, "notes.txt");
-  writeFileSync(outBuildNote, "keep out-build notes\n");
-  assert.deepEqual(
-    pruneUnusedLaunchCopies(repo, {
-      keepCommit: removed.commit,
-      runningProcesses: () => ({ commands: [], cwds: [] }),
-    }).pruned,
-    [],
+  assert.equal(existsSync(recordedArtifact), true);
+  // Recreate a clean launcher copy for subsequent checks.
+  rmSync(
+    join(
+      common,
+      "agent-native",
+      "launch-owners",
+      added.commit + ".artifacts.json",
+    ),
   );
-  assert.equal(existsSync(outBuildNote), true);
-  rmSync(outDir, { recursive: true, force: true });
-  rmSync(outBuildDir, { recursive: true, force: true });
+  git(repo, "worktree", "remove", "--force", launchDir);
+  const cleanLaunchDir = createLauncherCopy(added.commit);
+  assert.equal(cleanLaunchDir, launchDir);
 
   // 7. An exception thrown during post-quarantine revalidation must restore the worktree rather than strand it.
   let throwCalls = 0;
@@ -820,7 +1042,7 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
   assert.equal(existsSync(launchDir), false);
 
   // 8. A foreign worktree registered at the vacant original launchDir during quarantine
-  //    must be detected during refreshed reference collection and prevent deletion.
+  //    must prevent deletion AND must NOT receive a nested `<launchTwo>/<commit>` on restore.
   const secondMod = makeMod("second", "other.txt", "second\n");
   const addedTwo = call(["add", secondMod, "--repo", repo]);
   const removedTwo = call(["remove", "second", "--repo", repo]);
@@ -838,5 +1060,173 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
   });
   assert.deepEqual(foreignAtOriginal.pruned, []);
   assert.equal(existsSync(launchTwo), true);
+  assert.equal(existsSync(join(launchTwo, addedTwo.commit)), false);
   git(repo, "worktree", "remove", "--force", launchTwo);
+
+  // 9. A symlink placed at the vacant original launchDir during quarantine must NEVER cause
+  //    restore() to move the quarantined worktree through the symlink into an external folder.
+  if (process.platform !== "win32") {
+    const thirdMod = makeMod("third", "item.txt", "third\n");
+    const addedThree = call(["add", thirdMod, "--repo", repo]);
+    const removedThree = call(["remove", "third", "--repo", repo]);
+    const launchThree = createLauncherCopy(addedThree.commit);
+    const outsideRestoreTarget = join(root, "outside-restore-keep");
+    mkdirSync(outsideRestoreTarget, { recursive: true });
+    let symlinkCalls = 0;
+    const symlinkAtOriginal = pruneUnusedLaunchCopies(repo, {
+      keepCommit: removedThree.commit,
+      runningProcesses: () => {
+        symlinkCalls += 1;
+        if (symlinkCalls === 2) {
+          symlinkSync(outsideRestoreTarget, launchThree);
+          return undefined;
+        }
+        return { commands: [], cwds: [] };
+      },
+    });
+    assert.deepEqual(symlinkAtOriginal.pruned, []);
+    assert.equal(
+      existsSync(join(outsideRestoreTarget, addedThree.commit)),
+      false,
+    );
+    rmSync(launchThree, { force: true });
+    rmSync(outsideRestoreTarget, { recursive: true, force: true });
+  }
+});
+
+test("process resource coverage fails closed on lsof error annotations, missing cwd/txt/exe, and same-user Linux EACCES", () => {
+  // macOS lsof: complete resolved paths for self (100) and live peer (200), plus exited peer (300).
+  const okLsof = [
+    "p100",
+    "fcwd",
+    "n/tmp/work",
+    "ftxt",
+    "n/usr/bin/node",
+    "p200",
+    "fcwd",
+    "n/tmp/peer",
+    "ftxt",
+    "n/usr/bin/app",
+    "",
+  ].join("\n");
+  assert.deepEqual(
+    reconcileMacLsofOutput(okLsof, 100, [200, 300], (pid) =>
+      pid === 300 ? "exited" : "alive",
+    ),
+    ["/tmp/peer", "/usr/bin/app"],
+  );
+
+  // macOS lsof: error annotation in cwd or txt name field must fail closed.
+  const errCwdLsof = [
+    "p100",
+    "fcwd",
+    "n/tmp/work",
+    "ftxt",
+    "n/usr/bin/node",
+    "p200",
+    "fcwd",
+    "n(unknown)",
+    "ftxt",
+    "n/usr/bin/app",
+    "",
+  ].join("\n");
+  assert.equal(
+    reconcileMacLsofOutput(errCwdLsof, 100, [200], () => "alive"),
+    undefined,
+  );
+
+  const errTxtLsof = [
+    "p100",
+    "fcwd",
+    "n/tmp/work",
+    "ftxt",
+    "n/usr/bin/node",
+    "p200",
+    "fcwd",
+    "n/tmp/peer",
+    "ftxt",
+    "n/usr/bin/app (readlink: Permission denied)",
+    "",
+  ].join("\n");
+  assert.equal(
+    reconcileMacLsofOutput(errTxtLsof, 100, [200], () => "alive"),
+    undefined,
+  );
+
+  // macOS lsof: surviving same-user PID with only cwd (missing txt) must fail closed.
+  const onlyCwdLsof = [
+    "p100",
+    "fcwd",
+    "n/tmp/work",
+    "ftxt",
+    "n/usr/bin/node",
+    "p200",
+    "fcwd",
+    "n/tmp/peer",
+    "",
+  ].join("\n");
+  assert.equal(
+    reconcileMacLsofOutput(onlyCwdLsof, 100, [200], () => "alive"),
+    undefined,
+  );
+
+  // Linux /proc: complete resolved cwd + exe passes; other-user EACCES is ignored; exited PID is ignored.
+  assert.deepEqual(
+    reconcileLinuxProcCoverage(
+      100,
+      [200, 300],
+      [
+        {
+          pid: 1,
+          sameUser: false,
+          cwd: { ok: false, code: "EACCES" },
+          exe: { ok: false, code: "EACCES" },
+        },
+        {
+          pid: 200,
+          sameUser: true,
+          cwd: { ok: true, path: "/tmp/peer" },
+          exe: { ok: true, path: "/usr/bin/app" },
+        },
+      ],
+      (pid) => (pid === 300 ? "exited" : "alive"),
+    ),
+    ["/tmp/peer", "/usr/bin/app"],
+  );
+
+  // Linux /proc: same-user EACCES (no command-string exemptions) must fail closed.
+  assert.equal(
+    reconcileLinuxProcCoverage(
+      100,
+      [200],
+      [
+        {
+          pid: 200,
+          sameUser: true,
+          cwd: { ok: false, code: "EACCES" },
+          exe: { ok: false, code: "EACCES" },
+        },
+      ],
+      () => "alive",
+    ),
+    undefined,
+  );
+
+  // Linux /proc: surviving same-user PID missing exe (ENOENT) must fail closed.
+  assert.equal(
+    reconcileLinuxProcCoverage(
+      100,
+      [200],
+      [
+        {
+          pid: 200,
+          sameUser: true,
+          cwd: { ok: true, path: "/tmp/peer" },
+          exe: { ok: false, code: "ENOENT" },
+        },
+      ],
+      () => "alive",
+    ),
+    undefined,
+  );
 });
