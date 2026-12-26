@@ -8,6 +8,7 @@ import type { Switching } from "./guides/switching";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { evidenceUrl } from "./store-photo-report-data";
+import { creditText } from "./store-picture-credit";
 import { SwitchingAnswer } from "./store-switching";
 
 export type FileView = {
@@ -141,11 +142,7 @@ export function FileGallery({ files }: { files: FileView[] }) {
           </div>
           <div className="mt-4 flex flex-wrap justify-between gap-3 text-sm">
             <span aria-live="polite">{file.result}</span>
-            {file.credit && (
-              <span className="text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
-                {file.credit}
-              </span>
-            )}
+            {file.credit && <span className={creditText}>{file.credit}</span>}
             <a className="underline! underline-offset-4" href={file.source}>
               {file.sourceLabel ?? "View source file"}
             </a>

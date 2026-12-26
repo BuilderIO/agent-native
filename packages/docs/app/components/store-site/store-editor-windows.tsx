@@ -4,7 +4,7 @@ import { pictureCredit } from "./guides/picture-credits";
 import type { AppClip } from "./store-app-clips";
 import { EvenIcon } from "./store-even-icon";
 import { Highlights } from "./store-highlights";
-import { PictureCredit } from "./store-picture-credit";
+import { creditText, PictureCredit } from "./store-picture-credit";
 import { cardSizes, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
@@ -136,7 +136,7 @@ export function EditorWindows({
         </div>
       )}
       {credited.length > 0 && (
-        <div className="mt-2 grid grid-cols-1 text-center text-sm text-[var(--b-text-secondary)]">
+        <div className={"mt-2 grid grid-cols-1 text-center " + creditText}>
           {credited.map(({ name, src, front }) => (
             <span
               key={name}
