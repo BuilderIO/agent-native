@@ -11,6 +11,8 @@ const limits =
 export const midjourneyTrial: Trial = {
   fullGroup: true,
   gradeNotes: {
+    Midjourney:
+      "Midjourney makes its pictures on its own servers, so we only timed apps that run on your own computer.",
     ComfyUI:
       "These grades compare only InvokeAI and ComfyUI using the same model on the same Mac. We used ComfyUI’s public code from Dec 16, 2026. Get installs a modified copy. Midjourney wasn’t timed.",
   },
