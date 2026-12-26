@@ -144,7 +144,7 @@ export const gmailAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "This covers Agent-Native Mail’s newer web app, separate from its older open-source version.",
+          "This covers Agent-Native Mail’s newer web app, **separate from its older open-source version**.",
         good: [
           "**You keep your address and your mail.** It connects to Gmail, so there’s nothing to import and nobody needs a new address for you.",
           "**Your Gmail filters should still run.** Google applies them to incoming mail. We haven’t tested them with Agent-Native Mail, so check yours after you connect.",
