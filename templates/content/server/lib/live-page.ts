@@ -6,6 +6,7 @@ import {
   changeHasOnePlace,
   changeSteps,
   holdsSave,
+  leavesOut,
   makesNewWords,
   mergeBlocksFieldEdits,
   mergeByWord,
@@ -269,8 +270,12 @@ export async function livePageWithUnseenWrites(args: {
       shown === "some" || !changeHasOnePlace(page, was, after)
         ? null
         : addOutsideChange(was, after, page);
+    const whole =
+      merged &&
+      !merged.setAside &&
+      !leavesOut(merged.content, page, was, after);
     if (merged) page = merged.content;
-    if (merged && !merged.setAside) continue;
+    if (whole) continue;
     // What has no place stays in History, in the row of this write.
     const now = shownPieces(page, was, after);
     const pieces = now.flatMap((piece, index) =>

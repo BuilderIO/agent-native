@@ -433,6 +433,13 @@ function runInPlace(
     if (besideLeft) places.add(0);
     if (besideRight) places.add(texts.length - 1);
   }
+  // The words it stood beside went, so its place can't be told any more.
+  const alone =
+    !besideLeft &&
+    !besideRight &&
+    (
+      before.slice(line.from, hunk.from) + before.slice(hunk.to, line.to)
+    ).trim();
   let shown: Shown = "none";
   for (const index of places) {
     const words = wordsOf(texts[index] ?? "");
@@ -451,7 +458,7 @@ function runInPlace(
         index === texts.length - 1 &&
         at[0] === words.length - run.length &&
         !before.slice(hunk.to, there.to).trim());
-    if (at.length === 1 && (beside || words.length === run.length))
+    if (at.length === 1 && !alone && (beside || words.length === run.length))
       return "all";
     shown = "some";
   }
@@ -491,8 +498,17 @@ export function shownPieces(
       at = Math.max(at, own.to);
     }
     kept += before.slice(at, Math.max(at, hunk.to));
-    const keepsRemoved = kept.trim() !== "";
     const run = wordsOf(hunk.insert);
+    // Words it took out can stand there again, written by someone else.
+    const removed = wordsOf(before.slice(hunk.from, hunk.to)).filter(
+      (word) => !run.includes(word),
+    );
+    const keepsRemoved =
+      kept.trim() !== "" ||
+      shareWord(
+        removed,
+        there.flatMap((own) => wordsOf(own.insert)),
+      );
     if (run.length === 0)
       return !keepsRemoved && before.slice(hunk.from, hunk.to).trim()
         ? "all"
@@ -522,6 +538,30 @@ export function shownPieces(
 
 function wordCounts(body: string): Map<string, number> {
   return blockCounts(wordsOf(body));
+}
+
+/**
+ * Whether `merged`, which is `page` with the change from `before` to `after`,
+ * misses a word that change added, or still has all of one it took out.
+ */
+export function leavesOut(
+  merged: string,
+  page: string,
+  before: string,
+  after: string,
+): boolean {
+  const [now, had, was, wanted] = [merged, page, before, after].map(wordCounts);
+  const of = (counts: Map<string, number> | undefined, word: string) =>
+    counts?.get(word) ?? 0;
+  return [...new Set([...wordsOf(before), ...wordsOf(after)])].some((word) => {
+    const change = of(wanted, word) - of(was, word);
+    if (change > 0) return of(now, word) < of(had, word) + change;
+    return (
+      change < 0 &&
+      of(had, word) >= of(was, word) &&
+      of(now, word) >= of(had, word)
+    );
+  });
 }
 
 /** The lines of `next` in the place `range` has in the text `hunks` change. */

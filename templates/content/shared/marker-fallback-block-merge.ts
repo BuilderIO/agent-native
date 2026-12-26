@@ -372,6 +372,13 @@ export function mergeKeepingEditedBlocks(args: {
       ({ key }) => !inBase.has(key) && !inEdits.has(key),
     );
     if (savedChange && edits.some(({ key }) => !inBase.has(key))) return false;
+    // Both wrote the same new block, maybe in two places.
+    if (
+      args.keepDeleted &&
+      edits.some(({ key }) => !inBase.has(key) && inSaved.has(key)) &&
+      keysOf(edits).join() !== keysOf(saved).join()
+    )
+      return false;
     if (
       args.keepDeleted &&
       savedChange &&

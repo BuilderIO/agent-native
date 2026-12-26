@@ -5908,6 +5908,56 @@ describe("saves authored in a collaborative editor", () => {
     },
   );
 
+  // The same everyday words on both sides. Nothing may go without a notice.
+  it.each([
+    [
+      "the person rewrote the line and the word stands alone below",
+      "Bob\nEnd",
+      "Bob open\nEnd",
+      "Shop is open today\nopen\nEnd",
+      { content: "Shop is open today\nopen\nEnd", aside: 1 },
+    ],
+    [
+      "the person deleted the line and wrote the word in the next one",
+      "plan new very\nplan call open\nEnd",
+      "plan Kate new very\nplan call open\nEnd",
+      "Kate plan call open\nEnd",
+      { content: "Kate plan call open\nEnd", aside: 1 },
+    ],
+    [
+      "the person wrote before a word the agent took out",
+      "Kate milk\nBob call today\nvery\nEnd",
+      "Kate\nBob call today\nvery\nEnd",
+      "Kate rent milk\nvery\nEnd",
+      { content: "Kate rent milk\nvery\nEnd", aside: 1 },
+    ],
+    [
+      "both changed another line to the same words",
+      "Milk\nBread\nEnd",
+      "Milk\nEggs\nEnd",
+      "Eggs\nBread\nEnd",
+      { content: "Eggs\nEggs\nEnd", aside: 0 },
+    ],
+    [
+      "the person typed in a line the agent deleted",
+      "Names\nCall Bob\nEnd",
+      "Names\nEnd",
+      "Names\nCall Bob today\nEnd",
+      { content: "Names\nCall Bob today\nEnd", aside: 1 },
+    ],
+  ])(
+    "leaves nothing out silently when %s",
+    async (_name, start, agent, typed, expected) => {
+      const page = await openPage(start);
+      const save = await page.capture(typed, "a");
+      await page.type(typed);
+      await page.changeBudget(start, agent);
+      const { content } = await save(await page.proof());
+      const aside = await page.history("update-document-set-aside");
+      expect({ content, aside: aside.length }).toEqual(expected);
+    },
+  );
+
   it("tells once about the part of an agent's change that has no place", async () => {
     const line = "Budget is ten thousand euros";
     const page = await openPage(`Intro\n${line}\nClosing`);
