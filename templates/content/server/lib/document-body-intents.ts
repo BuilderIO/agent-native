@@ -49,6 +49,12 @@ export async function readDocumentBodyIntents(args: {
 
 const MAX_SAVED_BODY_ROWS = 128;
 
+interface SavedBody {
+  content: string;
+  fromEditor: boolean | null;
+  disputed: boolean;
+}
+
 function savedFromEditor(row: {
   groupKind: string | null;
   actorKind: string | null;
@@ -67,18 +73,16 @@ function savedFromEditor(row: {
  * The bodies saved at `revisions`, and whether a person's editor saved each;
  * false only where History names an agent or an operation such as an import or
  * a restore. A page's first body has only the row written before its first
- * change, which doesn't say who saved it.
+ * change, which doesn't say who saved it. `disputed` when rows of one revision
+ * hold different text: something wrote the page without recording it.
  */
 export async function readSavedBodies(args: {
   db: ContentDb;
   ownerEmail: string;
   documentId: string;
   revisions: number[];
-}): Promise<Map<number, { content: string; fromEditor: boolean | null }>> {
-  const bodies = new Map<
-    number,
-    { content: string; fromEditor: boolean | null }
-  >();
+}): Promise<Map<number, SavedBody>> {
+  const bodies = new Map<number, SavedBody>();
   if (!args.revisions.length) return bodies;
   const versions = schema.documentVersions;
   const rows = await args.db
@@ -106,11 +110,15 @@ export async function readSavedBodies(args: {
     )
     .limit(MAX_SAVED_BODY_ROWS);
   for (const row of rows) {
-    if (row.revision === null || bodies.has(row.revision)) continue;
-    bodies.set(row.revision, {
-      content: row.content,
-      fromEditor: row.kind === "after" ? savedFromEditor(row) : null,
-    });
+    if (row.revision === null) continue;
+    const saved = bodies.get(row.revision);
+    if (saved) saved.disputed ||= saved.content !== row.content;
+    else
+      bodies.set(row.revision, {
+        content: row.content,
+        fromEditor: row.kind === "after" ? savedFromEditor(row) : null,
+        disputed: false,
+      });
   }
   return bodies;
 }

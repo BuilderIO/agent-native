@@ -313,13 +313,20 @@ export function mergeMarkerFallbackBlocks(args: {
  * Block-level merge for a page whose live copy still shows `candidateContent`:
  * where `currentContent` deleted blocks and the candidate edited them, the
  * edited blocks stay and the deleted ones it left alone go. Null when both
- * changed the same block, or when a changed block isn't unique.
+ * changed the same block, or when a changed block isn't unique. With
+ * `keepDeleted`, a block the candidate deleted and `currentContent` edited
+ * stays away and `setAside` says so; otherwise the edited one comes back.
  */
 export function mergeKeepingEditedBlocks(args: {
   baseContent: string;
   candidateContent: string;
   currentContent: string;
-}): { content: string; changedBlockIndexes: number[] } | null {
+  keepDeleted?: boolean;
+}): {
+  content: string;
+  changedBlockIndexes: number[];
+  setAside: boolean;
+} | null {
   const read = (content: string) =>
     nfmToDoc(content).content.map((block) => ({ block, key: blockKey(block) }));
   let base: ReturnType<typeof read>;
@@ -343,6 +350,7 @@ export function mergeKeepingEditedBlocks(args: {
 
   const out: PMNode[] = [];
   const changed: number[] = [];
+  let setAside = false;
   let bi = 0;
   let ki = 0;
   let ci = 0;
@@ -364,6 +372,18 @@ export function mergeKeepingEditedBlocks(args: {
       ({ key }) => !inBase.has(key) && !inEdits.has(key),
     );
     if (savedChange && edits.some(({ key }) => !inBase.has(key))) return false;
+    if (
+      args.keepDeleted &&
+      savedChange &&
+      were.some(({ key }) => !inEdits.has(key) && !inSaved.has(key))
+    ) {
+      setAside = true;
+      for (const { block } of edits) {
+        changed.push(out.length);
+        out.push(block);
+      }
+      return true;
+    }
     const [kept, others] = savedChange ? [saved, inEdits] : [edits, inSaved];
     for (const { block, key } of kept) {
       if (inBase.has(key) && !others.has(key)) continue;
@@ -386,5 +406,6 @@ export function mergeKeepingEditedBlocks(args: {
   return {
     content: out.length ? docToNfm({ type: "doc", content: out }) : "",
     changedBlockIndexes: changed.length ? changed : [0],
+    setAside,
   };
 }

@@ -887,27 +887,44 @@ export default defineAction({
             }))
           ) {
             decisionReason = "live_plus_outside_writes";
-            return "allow";
+            // The same text, but placed so that typing beside it stays whole.
+            const update = updateToPage(
+              committed,
+              liveBefore.markdown,
+              liveAfter.markdown,
+            );
+            return update ? { decision: "allow", update } : "allow";
           }
 
-          if (
-            mergeOnServer &&
+          // The live copy's own text plus what it hasn't seen, whenever History
+          // accounts for all of that. Then nothing depends on which is newer.
+          // An older page gets a restore as the rules below have it.
+          const page =
             liveBase !== null &&
-            liveBefore.kind === "body"
-          ) {
-            const page = await livePageWithUnseenWrites({
-              db: getDb(),
-              ownerEmail: doc.ownerEmail,
-              documentId: id,
-              live: liveBefore.markdown,
-              marker: liveBase,
-              current: {
-                content: currentSavedBody,
-                bodyRevision: doc.bodyRevision,
-              },
-            });
-            const update = page === null ? null : updateToPage(committed, page);
+            liveBefore.kind === "body" &&
+            (mergeOnServer || !isExplicitRestore)
+              ? await livePageWithUnseenWrites({
+                  db: getDb(),
+                  ownerEmail: doc.ownerEmail,
+                  documentId: id,
+                  live: liveBefore.markdown,
+                  marker: liveBase,
+                  current: {
+                    content: currentSavedBody,
+                    bodyRevision: doc.bodyRevision,
+                  },
+                })
+              : null;
+          // Someone changed the very words a write changed. Their save decides
+          // that, and tells them.
+          if (page && !page.setAside && liveBefore.kind === "body") {
+            const update = updateToPage(
+              committed,
+              liveBefore.markdown,
+              page.content,
+            );
             if (update) {
+              if (isExplicitRestore) await backupLiveBeforeAllow();
               decisionReason = "live_plus_unseen_writes";
               return { decision: "allow", update };
             }

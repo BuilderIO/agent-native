@@ -277,9 +277,15 @@ export function addsOnlyTo(earlier: string, body: string): boolean {
   );
 }
 
-/** Whether `after` is `before` with only text taken out. */
-export function deletesOnly(before: string, after: string): boolean {
-  return textHunks(before, after).every((hunk) => !hunk.insert);
+/** The change from `before` to `after`, one piece at a time, last piece first. */
+export function changeSteps(before: string, after: string): string[] {
+  let step = before;
+  return textHunks(before, after)
+    .reverse()
+    .map((hunk) => {
+      step = `${step.slice(0, hunk.from)}${hunk.insert}${step.slice(hunk.to)}`;
+      return step;
+    });
 }
 
 /** The pieces of text the change from `before` to `after` put in. */
@@ -306,6 +312,74 @@ export function showsAddedText(
   return which === "any"
     ? added.some(shows)
     : added.length > 0 && added.every(shows);
+}
+
+function wordCounts(body: string): Map<string, number> {
+  return blockCounts(body.split(/\s+/).filter(Boolean));
+}
+
+/**
+ * Whether every word the change from `before` to `after` added is in `body`,
+ * and none it took out is, wherever they are now. A change that only moves
+ * words can't be told, so that gives no.
+ */
+export function showsEveryWord(
+  body: string,
+  before: string,
+  after: string,
+): boolean {
+  const shown = wordCounts(body);
+  const was = wordCounts(before);
+  const now = wordCounts(after);
+  const changed = [...new Set([...was.keys(), ...now.keys()])].filter(
+    (word) => was.get(word) !== now.get(word),
+  );
+  return (
+    changed.length > 0 &&
+    changed.every((word) => {
+      const wanted = now.get(word) ?? 0;
+      const extra = (shown.get(word) ?? 0) - wanted;
+      return wanted > (was.get(word) ?? 0) ? extra >= 0 : extra <= 0;
+    })
+  );
+}
+
+/**
+ * Whether each paragraph the change from `before` to `after` touched can be
+ * told apart in `body`. A line that repeats can't once some copies went or
+ * came, and a new line needs a neighbour that can.
+ */
+export function changeHasOnePlace(
+  body: string,
+  before: string,
+  after: string,
+): boolean {
+  const blocksOf = (content: string) => {
+    const form = parsedForm(content);
+    return form === null ? null : parseStableBlocks(form)?.map(stableBlock);
+  };
+  const page = blocksOf(body);
+  const old = blocksOf(before);
+  const next = blocksOf(after);
+  if (!page || !old || !next) return false;
+  const onPage = blockCounts(page);
+  const inOld = blockCounts(old);
+  const inNext = blockCounts(next);
+  const tellsApart = (block: string) => {
+    const copies = onPage.get(block) ?? 0;
+    return copies <= 1 || copies === inOld.get(block);
+  };
+  const changed = (block: string) => inOld.get(block) !== inNext.get(block);
+  const touched = old.filter(changed);
+  if (touched.length) return touched.every(tellsApart);
+  return next.every(
+    (block, index) =>
+      !changed(block) ||
+      [next.slice(0, index).reverse(), next.slice(index + 1)].some((side) => {
+        const neighbour = side.find((other) => !changed(other));
+        return neighbour === undefined || tellsApart(neighbour);
+      }),
+  );
 }
 
 /**
@@ -526,6 +600,89 @@ export function mergeBlocksFieldEdits(
     }),
     moved: true,
   };
+}
+
+/**
+ * `theirs` with my change to `base`, also where both changed one line: what
+ * either side deleted goes, and words either side typed there stay. Where mine
+ * needs words theirs changed or deleted, or the two meet across lines, theirs
+ * stays as it is and `setAside` says so. Null when the result isn't a page.
+ */
+export function mergeByWord(
+  base: string,
+  mine: string,
+  theirs: string,
+): { content: string; setAside: boolean } | null {
+  const baseText = parsedForm(base);
+  const mineText = parsedForm(mine);
+  const theirText = parsedForm(theirs);
+  if (baseText === null || mineText === null || theirText === null) return null;
+  const allTheirs = textHunks(baseText, theirText);
+  const meet = (left: TextHunk, right: TextHunk) =>
+    left.from <= right.to && right.from <= left.to;
+  const crossesLines = (hunk: TextHunk) =>
+    `${baseText.slice(hunk.from, hunk.to)}${hunk.insert}`.includes("\n");
+  const allMine = textHunks(baseText, mineText);
+  const mineHunks = allMine.filter((hunk) =>
+    allTheirs.every(
+      (their) =>
+        !meet(hunk, their) ||
+        !(
+          crossesLines(hunk) ||
+          crossesLines(their) ||
+          (Math.max(hunk.from, their.from) < Math.min(hunk.to, their.to) &&
+            (hunk.insert || their.insert))
+        ),
+    ),
+  );
+  const theirHunks = allTheirs.filter(
+    (their) =>
+      !mineHunks.some(
+        (hunk) =>
+          hunk.from === their.from &&
+          hunk.to === their.to &&
+          hunk.insert === their.insert,
+      ),
+  );
+  const joined = new Set([
+    ...mineHunks.filter((hunk) =>
+      theirHunks.some((their) => meet(hunk, their)),
+    ),
+    ...theirHunks.filter((their) =>
+      mineHunks.some((hunk) => meet(hunk, their)),
+    ),
+  ]);
+  let merged = "";
+  let at = 0;
+  let apart = false;
+  const add = (text: string) => {
+    if (!text) return;
+    if (apart) {
+      // Words that met here keep one space between them.
+      const words = text.replace(/^ +/, "");
+      merged = merged.replace(/ +$/, "");
+      if (merged && !merged.endsWith("\n") && /^[\p{L}\p{N}_]/u.test(words))
+        merged += " ";
+      merged += words;
+    } else merged += text;
+    apart = false;
+  };
+  for (const hunk of [...theirHunks, ...mineHunks].sort(
+    (left, right) => left.from - right.from,
+  )) {
+    if (hunk.from > at) add(baseText.slice(at, hunk.from));
+    apart ||= joined.has(hunk);
+    if (hunk.insert) {
+      add(hunk.insert);
+      apart = joined.has(hunk);
+    }
+    at = Math.max(at, hunk.to);
+  }
+  add(baseText.slice(at));
+  if (apart) merged = merged.replace(/ +$/, "");
+  return parsedForm(merged) === merged
+    ? { content: merged, setAside: mineHunks.length < allMine.length }
+    : null;
 }
 
 function plainParagraphText(block: PMNode): string | null {

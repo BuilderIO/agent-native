@@ -3,10 +3,12 @@ import * as Y from "yjs";
 
 import { createContentEditorStructuralSchema } from "../../shared/content-editor-structural-schema.js";
 import {
-  bodyHoldsChanges,
-  deletesOnly,
+  changeHasOnePlace,
+  changeSteps,
   mergeBlocksFieldEdits,
+  mergeByWord,
   showsAddedText,
+  showsEveryWord,
 } from "../../shared/document-intent-merge.js";
 import {
   compareLiveBody,
@@ -16,6 +18,7 @@ import {
 import { mergeKeepingEditedBlocks } from "../../shared/marker-fallback-block-merge.js";
 import type { getDb } from "../db/index.js";
 import { buildEditorBody } from "../live-copy/build-body.js";
+import { writeAcceptedSuggestion } from "./accepted-suggestion-live-copy.js";
 import {
   readDocumentBodyIntents,
   readSavedBodies,
@@ -28,95 +31,100 @@ import {
 type ContentDb = ReturnType<typeof getDb>;
 
 const MAX_UNSEEN_WRITES = 32;
+const MAX_STEPS = 16;
 
 type DeletedRanges = ReturnType<typeof Y.snapshot>["ds"]["clients"];
 
-/** How much of `from`, below `state`, `held` doesn't include. */
-function missingLength(
-  from: DeletedRanges,
-  held: DeletedRanges,
-  state?: Map<number, number>,
-): number {
-  let missing = 0;
+/** Whether `held` has every range of `from`; Yjs keeps held ones merged. */
+function holdsDeletions(from: DeletedRanges, held: DeletedRanges): boolean {
   for (const [client, ranges] of from) {
-    const known = [...(held.get(client) ?? [])].sort(
+    const known = (held.get(client) ?? []).values();
+    let range = known.next().value;
+    for (const { clock, len } of [...ranges].sort(
       (left, right) => left.clock - right.clock,
-    );
-    for (const { clock, len } of ranges) {
-      const end = Math.min(clock + len, state?.get(client) ?? Infinity);
-      let at = clock;
-      for (const range of known) {
-        if (range.clock > at) missing += Math.min(range.clock, end) - at;
-        at = Math.max(at, range.clock + range.len);
-        if (at >= end) break;
-      }
-      missing += Math.max(0, end - at);
+    )) {
+      while (range && range.clock + range.len <= clock)
+        range = known.next().value;
+      if (
+        !range ||
+        range.clock > clock ||
+        range.clock + range.len < clock + len
+      )
+        return false;
     }
   }
-  return missing;
+  return true;
 }
 
 /**
- * Whether `snapshot`, taken of an editor's own doc, is of `body`, and the live
- * copy in `state` holds all of it, deletions included. Text deleted since can't
- * be read back, so `body` may have that much more than the rest shows.
+ * Whether `editor`, the state of an editor's own doc, reads exactly `body`, and
+ * the live copy in `state` holds all of it, deletions included.
  */
 export function liveCopyHeld(
   state: Uint8Array,
-  snapshot: Uint8Array,
+  editor: Uint8Array,
   body: string,
 ): boolean {
-  const live = new Y.Doc({ gc: false });
-  let then: Y.Doc | undefined;
+  const live = new Y.Doc();
+  const shown = new Y.Doc();
   try {
     Y.applyUpdate(live, state);
-    const theirs = Y.decodeSnapshot(snapshot);
+    Y.applyUpdate(shown, editor);
+    if (shown.store.pendingStructs || shown.store.pendingDs) return false;
+    const theirs = Y.snapshot(shown);
     const ours = Y.snapshot(live);
     for (const [client, clock] of theirs.sv)
       if ((ours.sv.get(client) ?? 0) < clock) return false;
-    if (missingLength(theirs.ds.clients, ours.ds.clients) > 0) return false;
-    const deletedSince = missingLength(
-      ours.ds.clients,
-      theirs.ds.clients,
-      theirs.sv,
-    );
-    then = Y.createDocFromSnapshot(live, theirs);
-    const shown = materializeLiveBody(then);
-    const parity = compareLiveBody(shown, body);
-    if (parity === "match" || parity === "equivalent") return true;
-    return (
-      shown.kind === "body" &&
-      deletedSince > 0 &&
-      body.length - shown.markdown.length <= deletedSince &&
-      deletesOnly(body, shown.markdown)
-    );
+    if (!holdsDeletions(theirs.ds.clients, ours.ds.clients)) return false;
+    const parity = compareLiveBody(materializeLiveBody(shown), body);
+    return parity === "match" || parity === "equivalent";
   } catch {
     // coercion-ok: a proof that can't be read proves nothing, so the save merges
     return false;
   } finally {
-    then?.destroy();
+    shown.destroy();
     live.destroy();
   }
+}
+
+/** `page` with the change an outside write made from `was` to `after`. */
+function addOutsideChange(
+  was: string,
+  after: string,
+  page: string,
+): { content: string; setAside: boolean } | null {
+  // A paragraph typed in while another writer deleted it stays.
+  const kept = mergeKeepingEditedBlocks({
+    baseContent: was,
+    candidateContent: page,
+    currentContent: after,
+    keepDeleted: true,
+  });
+  if (kept) return kept;
+  const merged = mergeBlocksFieldEdits(was, after, page);
+  return merged.moved
+    ? mergeByWord(was, after, page)
+    : { content: merged.content, setAside: false };
 }
 
 /**
  * The live copy's own text, plus each write it hasn't taken in since the
  * revision its marker names. Agents, imports and restores write past the live
  * copy, so those go in here. An editor's save is in there already when the
- * live copy was proven to hold it, or when the same tab typed on since. One
- * that was never proven only counts while its change still shows.
- * Null when that leaves a doubt or a change has no clear place.
+ * live copy was proven to hold it, or when all its words show. Null when History
+ * doesn't account for every step from the marker to the saved page, when an
+ * editor's save is neither. A change with no clear place is left out, and
+ * `setAside` says so.
  */
 export async function livePageWithUnseenWrites(args: {
   db: ContentDb;
   ownerEmail: string;
   documentId: string;
-  writer?: { id: string; generation: number };
   live: string;
   marker: { revision: string; body: string };
   current: { content: string; bodyRevision: number };
-}): Promise<string | null> {
-  const { current, live, writer } = args;
+}): Promise<{ content: string; setAside: boolean } | null> {
+  const { current, live } = args;
   const marker = parseDocumentRevisionToken(args.marker.revision);
   if (
     !marker ||
@@ -126,7 +134,9 @@ export async function livePageWithUnseenWrites(args: {
   )
     return null;
   if (marker.revision === current.bodyRevision)
-    return args.marker.body === current.content ? live : null;
+    return args.marker.body === current.content
+      ? { content: live, setAside: false }
+      : null;
   const [intents, saved] = await Promise.all([
     readDocumentBodyIntents({
       db: args.db,
@@ -140,74 +150,84 @@ export async function livePageWithUnseenWrites(args: {
       ownerEmail: args.ownerEmail,
       documentId: args.documentId,
       revisions: Array.from(
-        { length: current.bodyRevision - marker.revision },
-        (_, index) => marker.revision + index + 1,
+        { length: current.bodyRevision - marker.revision + 1 },
+        (_, index) => marker.revision + index,
       ),
     }),
   ]);
   const taken = new Set(
     intents
-      .filter(
-        (intent) =>
-          intent.canonicalChanged &&
-          (intent.liveSynced ||
-            (writer !== undefined &&
-              intent.writerId === writer.id &&
-              intent.generation !== undefined &&
-              intent.generation < writer.generation)),
-      )
+      .filter((intent) => intent.canonicalChanged && intent.liveSynced)
       .map((intent) => intent.committedRevision),
   );
-  const contentAt = (revision: number) =>
-    revision === marker.revision
-      ? args.marker.body
-      : revision === current.bodyRevision
-        ? current.content
-        : saved.get(revision)?.content;
+  const from = saved.get(marker.revision);
+  if (!from || from.disputed || from.content !== args.marker.body) return null;
+  if (saved.get(current.bodyRevision)?.content !== current.content) return null;
   let page = live;
+  let setAside = false;
+  let before = args.marker.body;
   for (let r = marker.revision + 1; r <= current.bodyRevision; r += 1) {
-    if (taken.has(r)) continue;
-    const before = contentAt(r - 1);
-    const after = contentAt(r);
-    if (before === undefined || after === undefined) return null;
-    if (saved.get(r)?.fromEditor !== false) {
-      if (!bodyHoldsChanges(before, live, after)) return null;
-      continue;
+    const step = saved.get(r);
+    if (!step || step.disputed || step.fromEditor === null) return null;
+    const was = before;
+    const after = step.content;
+    before = after;
+    if (step.fromEditor) {
+      if (taken.has(r) || showsEveryWord(page, was, after)) continue;
+      return null;
     }
-    // Text of this write already on the page got there some other way, such as
-    // an editor that took it in itself. Adding it could repeat it.
-    if (showsAddedText(page, before, after, "any")) return null;
-    // A paragraph typed in while another writer deleted it stays.
-    const kept = mergeKeepingEditedBlocks({
-      baseContent: before,
-      candidateContent: page,
-      currentContent: after,
-    });
-    if (kept) {
-      page = kept.content;
-      continue;
-    }
-    const merged = mergeBlocksFieldEdits(before, after, page);
-    if (merged.moved) return null;
-    page = merged.content;
+    // An editor can have taken this write in itself.
+    if (showsEveryWord(page, was, after)) continue;
+    const merged =
+      showsAddedText(page, was, after, "any") ||
+      !changeHasOnePlace(page, was, after)
+        ? null
+        : addOutsideChange(was, after, page);
+    // What has no place stays in History, in the row of this write.
+    if (merged) page = merged.content;
+    if (!merged || merged.setAside) setAside = true;
   }
-  return page;
+  return { content: page, setAside };
 }
 
 let editorSchema:
   | ReturnType<typeof createContentEditorStructuralSchema>
   | undefined;
 
-/** The update that brings `live` to `page`, or null when it can't show it. */
-export function updateToPage(live: Y.Doc, page: string): Uint8Array | null {
+/**
+ * The update that brings `live`, which reads `shown`, to `page`; null when it
+ * can't show that.
+ */
+export function updateToPage(
+  live: Y.Doc,
+  shown: string,
+  page: string,
+): Uint8Array | null {
   editorSchema ??= createContentEditorStructuralSchema();
   const built = buildEditorBody(page, editorSchema);
   if (built.kind !== "built") return null;
+  const schema = editorSchema;
+  const steps = changeSteps(shown, page);
   const copy = new Y.Doc();
   try {
     Y.applyUpdate(copy, Y.encodeStateAsUpdate(live));
+    // Someone may be typing right beside a change, so each goes in on its own.
+    let before = buildEditorBody(shown, schema);
+    for (const step of steps.length > MAX_STEPS ? [] : steps) {
+      const after = buildEditorBody(step, schema);
+      if (
+        before.kind !== "built" ||
+        after.kind !== "built" ||
+        !writeAcceptedSuggestion(copy, schema, {
+          before: before.root,
+          after: after.root,
+        })
+      )
+        break;
+      before = after;
+    }
     const fragment = copy.getXmlFragment(LIVE_BODY_FIELD);
-    const { meta } = initProseMirrorDoc(fragment, editorSchema);
+    const { meta } = initProseMirrorDoc(fragment, schema);
     updateYFragment(copy, fragment, built.root, meta);
     return Y.encodeStateAsUpdate(copy);
   } finally {

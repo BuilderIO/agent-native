@@ -82,6 +82,7 @@ import type {
   LiveCopyBodySave,
 } from "../shared/api.js";
 import { editorBlockIdsForSavedText } from "../shared/block-identity-ids.js";
+import { newlySharedCommentAnchorIds } from "../shared/comment-block-anchor.js";
 import { applyContentPersonalNavigationPatch } from "../shared/content-personal-navigation-patch.js";
 import {
   addsOnlyTo,
@@ -337,7 +338,7 @@ function liveCopyShows(collabState: Uint8Array, body: string): boolean {
   }
 }
 
-const MAX_LIVE_SNAPSHOT = 1_000_000;
+const MAX_LIVE_STATE = 4_000_000;
 const MAX_OUTSIDE_COMMITS = 6;
 const MAX_SHOWN_BODIES = 4;
 const MAX_REBUILT_BODIES = 256;
@@ -859,9 +860,10 @@ const updateDocumentAction = defineAction({
       ),
     authoredBaseRevision: z.string().optional(),
     authoredBaseObserved: z.literal(true).optional(),
-    // The editor's own doc once it held this body, as a Yjs snapshot. The
-    // server checks that its live copy holds all of it, deletions included.
-    authoredLiveSnapshotBase64: z.string().max(MAX_LIVE_SNAPSHOT).optional(),
+    // The Yjs state of the editor's own doc when it read this body. The server
+    // checks that its live copy holds all of it, deletions included. One that
+    // is too long or can't be read proves nothing; the save still counts.
+    authoredLiveStateBase64: z.string().optional(),
     // Body copies take any length `content` takes. A tighter cap here refused
     // every editor save of a longer page, so the editor retried until closed.
     authoredBaseContent: z.string().optional(),
@@ -1018,7 +1020,7 @@ const updateDocumentAction = defineAction({
       ];
       if (
         (args.authoredBaseObserved ||
-          args.authoredLiveSnapshotBase64 !== undefined ||
+          args.authoredLiveStateBase64 !== undefined ||
           authoredFields.some((value) => value !== undefined)) &&
         (authoredFields.some((value) => value === undefined) ||
           args.content === undefined ||
@@ -1928,46 +1930,68 @@ const updateDocumentAction = defineAction({
           // The marker names a revision only once the live copy held that body.
           // When it names the saved one, what the live copy lacks was changed
           // there on purpose, whichever older body this editor names.
-          let livePage: string | null = null;
-          let liveSynced = false;
+          let livePage: { content: string; setAside: boolean } | null = null;
+          let liveText: string | null = null;
           if (
             collabAdoptionState &&
             authoredBase &&
             authoredCandidateContent !== undefined
           ) {
             const live = liveBodyOf(collabAdoptionState.state);
-            if (live?.kind === "body") {
-              const parity = compareLiveBody(live, authoredCandidateContent);
-              const same = parity === "match" || parity === "equivalent";
-              liveSynced =
-                same ||
-                (args.authoredLiveSnapshotBase64 !== undefined &&
-                  liveCopyHeld(
-                    collabAdoptionState.state,
-                    Buffer.from(args.authoredLiveSnapshotBase64, "base64"),
-                    authoredCandidateContent,
-                  ));
-              if (
-                liveSynced &&
-                collabAdoptionState.adoptedRevision &&
-                collabAdoptionState.adoptedBody !== null
+            const typed = args.authoredCandidateContent as string;
+            // An empty live copy can be one that never got the page.
+            if (
+              live?.kind === "body" &&
+              live.markdown.replace(/<empty-block\s*\/>/g, "").trim()
+            ) {
+              const parity = compareLiveBody(live, typed);
+              if (parity === "match" || parity === "equivalent")
+                liveText = authoredCandidateContent;
+              else if (
+                args.authoredLiveStateBase64 !== undefined &&
+                args.authoredLiveStateBase64.length <= MAX_LIVE_STATE &&
+                liveCopyHeld(
+                  collabAdoptionState.state,
+                  Buffer.from(args.authoredLiveStateBase64, "base64"),
+                  typed,
+                )
               )
-                livePage = await livePageWithUnseenWrites({
-                  db: dbTx,
-                  ownerEmail,
-                  documentId: id,
-                  writer: {
-                    id: `browser:${(requestUserEmail as string).toLowerCase()}:${args.editorSessionId}`,
-                    generation: args.editorEditGeneration as number,
-                  },
-                  live: same ? authoredCandidateContent : live.markdown,
-                  marker: {
-                    revision: collabAdoptionState.adoptedRevision,
-                    body: collabAdoptionState.adoptedBody,
-                  },
-                  current: historyBefore,
-                });
+                liveText = normalizeAuthoredContent(live.markdown);
             }
+            // A live copy without a marker hasn't taken a saved page in yet, so
+            // it still builds on the one this editor opened.
+            const tookIn = collabAdoptionState.adoptedRevision
+              ? {
+                  revision: collabAdoptionState.adoptedRevision,
+                  body: collabAdoptionState.adoptedBody,
+                }
+              : collabAdoptionState.everRefusedRevisions.includes(
+                    claimedBaseRevisionToken,
+                  )
+                ? null
+                : {
+                    revision: claimedBaseRevisionToken,
+                    body: args.authoredBaseContent ?? null,
+                  };
+            if (liveText !== null && tookIn && tookIn.body !== null)
+              livePage = await livePageWithUnseenWrites({
+                db: dbTx,
+                ownerEmail,
+                documentId: id,
+                live: liveText,
+                marker: { revision: tookIn.revision, body: tookIn.body },
+                current: historyBefore,
+              });
+            // The live copy can hold something another person pasted that can't
+            // be saved. That is theirs to fix, so it only holds up their saves.
+            if (
+              livePage !== null &&
+              newlySharedCommentAnchorIds(
+                historyBefore.content,
+                livePage.content,
+              ).length > 0
+            )
+              livePage = null;
           }
           const editsSavedBody =
             livePage === null &&
@@ -2116,7 +2140,7 @@ const updateDocumentAction = defineAction({
               >
             | undefined;
           if (livePage !== null) {
-            content = livePage;
+            content = livePage.content;
             intentMerge = {
               status: "resolved",
               content,
@@ -2124,7 +2148,7 @@ const updateDocumentAction = defineAction({
                 historyBefore.content,
                 content,
               ),
-              displaced: false,
+              displaced: livePage.setAside,
             };
           } else if (
             effectiveAuthoredBase &&
@@ -2504,7 +2528,11 @@ const updateDocumentAction = defineAction({
                   ownerEmail,
                   documentId: id,
                   title: historyBefore.title,
-                  candidateContent: authoredCandidateContent as string,
+                  // The page keeps what the editor shows. What it left out is
+                  // someone else's, in the body this save replaces.
+                  candidateContent: livePage
+                    ? historyBefore.content
+                    : (authoredCandidateContent as string),
                   actorEmail: requestUserEmail ?? null,
                   origin: "frontend",
                   operation: "update-document-displaced",
@@ -2532,7 +2560,11 @@ const updateDocumentAction = defineAction({
                 historyBefore.bodyRevision + (lockedContentChanged ? 1 : 0),
               changedBlockIndexes: intentMerge.changedBlockIndexes,
               canonicalChanged: lockedContentChanged,
-              liveSynced,
+              // Later saves skip this one when they start from the live copy,
+              // so it counts only when the live copy accounts for all of it.
+              liveSynced:
+                livePage !== null ||
+                (liveText !== null && liveText === content),
               displacedCheckpointId,
               now: updatedAt,
             });

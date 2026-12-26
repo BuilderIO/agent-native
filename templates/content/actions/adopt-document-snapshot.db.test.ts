@@ -7,6 +7,7 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import {
   afterAll,
+  afterEach,
   beforeAll,
   beforeEach,
   describe,
@@ -23,6 +24,27 @@ vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
   getGenerationCreativeContext: vi.fn(async () => null),
   recordGenerationCreativeContext: vi.fn(async () => {}),
 }));
+
+// Most of these pages have a History that accounts for every step, so the
+// server takes the saved page in itself. The rules for a page where it can't
+// are tested by turning that off.
+const history = vi.hoisted(() => ({ hasGap: false }));
+vi.mock("../server/lib/live-page.js", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("../server/lib/live-page.js")>();
+  return {
+    ...actual,
+    livePageWithUnseenWrites: (
+      args: Parameters<typeof actual.livePageWithUnseenWrites>[0],
+    ) =>
+      history.hasGap
+        ? Promise.resolve(null)
+        : actual.livePageWithUnseenWrites(args),
+  };
+});
+afterEach(() => {
+  history.hasGap = false;
+});
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -422,6 +444,7 @@ describe("adopt-document-snapshot", () => {
   });
 
   it("allows pre-deploy (no-marker) outside agent insert, change, and delete when live copy is older", async () => {
+    history.hasGap = true;
     const oldTime = new Date(Date.now() - 60_000).toISOString();
     const agentTime = new Date(Date.now() - 5_000).toISOString();
     // 1. Agent deletes a paragraph on a pre-deploy doc with no marker.
@@ -461,7 +484,7 @@ describe("adopt-document-snapshot", () => {
       ),
     });
     expect(resDel.status).toBe("adopted");
-    expect(body(resDel.stateBase64)).toBe(
+    expect(body(resDel.stateBase64).replaceAll(' indent="0"', "")).toBe(
       "<paragraph>Paragraph A</paragraph><paragraph>Paragraph C</paragraph>",
     );
 
@@ -724,6 +747,7 @@ describe("adopt-document-snapshot", () => {
   });
 
   it("Finding 2 & Rule (b): pre-deploy no-marker page stamps proven base on merged browser save so agent insert, replace, and delete all adopt", async () => {
+    history.hasGap = true;
     for (const kind of [
       "insert",
       "replace",
@@ -860,6 +884,7 @@ describe("adopt-document-snapshot", () => {
   });
 
   it("Finding 3 & Astra C: checks save's own authoredBaseRevision against refusedRevisions list even after SQL moves on, and records fallback merge base", async () => {
+    history.hasGap = true;
     const r1Body = "Alpha base.\nBeta base.\nGamma base.";
     await getDb()
       .update(schema.documents)
@@ -1299,6 +1324,7 @@ describe("adopt-document-snapshot", () => {
   });
 
   it("Rule (d): clean browser save whose text live already holds is NOT marked refused, so A's next save succeeds cleanly", async () => {
+    history.hasGap = true;
     const r0Body = "Start paragraph.";
     const r1Body = "Start paragraph. A1";
     await getDb()
@@ -1449,6 +1475,7 @@ describe("adopt-document-snapshot", () => {
   });
 
   it("Item A: stamps only a base live holds across 2 agent edits, 3 agent edits, and 2 edits in 1 History group", async () => {
+    history.hasGap = true;
     const scenarios = ["two-edits", "three-edits", "one-group"] as const;
     for (const mode of scenarios) {
       DOCUMENT_ID = `item-a-${mode}-${++testRun}`;
@@ -1957,6 +1984,7 @@ describe("adopt-document-snapshot", () => {
   });
 
   it("Item 4: delayed old save claiming a revision that was refused before later being adopted cannot strip the outside edit", async () => {
+    history.hasGap = true;
     DOCUMENT_ID = `item-4-${++testRun}`;
     const r1 = "P1 alpha\nP2 beta";
     await getDb()
@@ -2072,6 +2100,7 @@ describe("adopt-document-snapshot", () => {
   });
 
   it("Item 5: refusal + person adds paragraph + agent adds paragraph merges via block fallback, adopts into live, and keeps saving across 3 saves", async () => {
+    history.hasGap = true;
     DOCUMENT_ID = `item-5-${++testRun}`;
     const r1 = "P1 alpha\nP2 beta";
     await getDb()
@@ -2236,6 +2265,7 @@ describe("adopt-document-snapshot", () => {
   });
 
   it("Item 7: 5 s clock-skew guard refuses when live timestamp is within 5 s of save, and adopts when >5 s older and >10 s idle", async () => {
+    history.hasGap = true;
     DOCUMENT_ID = `item-7-${++testRun}`;
     const nowMs = Date.now();
     const r1 = "P1 alpha\nP2 beta";
@@ -2703,6 +2733,7 @@ describe("adopt-document-snapshot", () => {
   });
 
   it("Point 3: deliberate deletion after adoption of a previously-refused revision stays deleted at 1s, 30s, and 5min", async () => {
+    history.hasGap = true;
     for (const delayLabel of ["1s", "30s", "5min"]) {
       DOCUMENT_ID = `point3-${delayLabel}-${++testRun}`;
       const nowIso = new Date().toISOString();
@@ -2830,6 +2861,7 @@ describe("adopt-document-snapshot", () => {
   });
 
   it("Point 4: 100 old bodyRevision=null history rows do not crowd out real revisions in Item 3, everRefused, fresh-adoption, or rangeAfterRows, and missing marker row does not match ancient restores", async () => {
+    history.hasGap = true;
     DOCUMENT_ID = `point4-nulls-${++testRun}`;
     const baseTime = Date.now() - 3_600_000;
     await getDb()
@@ -3452,6 +3484,7 @@ describe("adopt-document-snapshot", () => {
   });
 
   it("3.2 (Astra): four-paragraph unmarked live holding coincidentally matching R3 edit without R2 G must NOT stamp R3", async () => {
+    history.hasGap = true;
     DOCUMENT_ID = `astra-32-${++testRun}`;
     const t0 = Date.now() - 120_000;
     const r1 = "Para one\nPara two\nPara three\nPara four";
