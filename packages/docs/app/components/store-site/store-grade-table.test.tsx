@@ -577,8 +577,10 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["cursor", "VS Code (OSS)", 10, 10, false],
     ["claude-code", "OpenCode", 10, 10, false],
   ] as const) {
-    const guide = alternatives.find((g) => g.slug === slug)!;
-    const row = guideScores(guide).rows.find((r) => r.app === app)!;
+    const guide = alternatives.find((g) => g.slug === slug);
+    assert(guide);
+    const row = guideScores(guide).rows.find((r) => r.app === app);
+    assert(row);
     const scored = guideScore(row);
     expect(scored.compatibility).toMatchObject({
       passed,
@@ -1839,26 +1841,30 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
   ).toBeNull();
 });
 
-it("shows a visible separate-tests note right under the grade table on AutoCAD and InDesign", () => {
-  for (const [slug, expected] of [
-    [
-      "autocad",
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. LibreCAD and QCAD Community were tested on Linux, AutoCAD and CADCraft on a Mac.",
-    ],
-    [
-      "indesign",
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Scribus was tested on Linux, Adobe InDesign and DesignCraft on a Mac.",
-    ],
-  ] as const) {
-    const guide = alternatives.find((entry) => entry.slug === slug);
-    assert(guide);
+it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
+  const expectedBySlug: Record<string, string> = {
+    illustrator:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Inkscape was tested on Linux, Adobe Illustrator, VectorCraft and SVG-Edit on a Mac. VectorCraft ran in both, and its grade comes from the Mac.",
+    indesign:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Scribus was tested on Linux, Adobe InDesign and DesignCraft on a Mac. DesignCraft ran in both, and its grade comes from the Mac.",
+    autocad:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. LibreCAD and QCAD Community were tested on Linux, AutoCAD and CADCraft on a Mac. CADCraft ran in both, and its grade comes from the Mac.",
+    warp: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Warp appears in both tests; its grade comes from the one with Ghostty.",
+    "google-chrome":
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Firefox was tested on Linux, Google Chrome, Brave and Zen on a Mac. Brave and Zen ran in both, and their grades come from the Mac.",
+    datagrip:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. DataGrip appears in both tests; its grade comes from the one with DBeaver.",
+  };
+  const actualBySlug: Record<string, string> = {};
+  for (const guide of alternatives) {
     const { originalScores, rows, fieldwork } = guideScores(guide);
-    assert(fieldwork?.trial);
+    if (!fieldwork?.trial) continue;
     const note = separateTests(
       fieldwork.trial,
       fieldwork.additionalTrials ?? [],
     )?.sentence;
-    expect(note).toBe(expected);
+    if (!note) continue;
+    actualBySlug[guide.slug] = note;
     const products = [
       originalGrades(guide.name, guide.name, "", originalScores, "r0"),
       ...guide.apps.map((app) => {
@@ -1873,17 +1879,64 @@ it("shows a visible separate-tests note right under the grade table on AutoCAD a
       }),
     ];
     const view = render(<GradeTable products={products} notice={note} />);
-    const table = view.container.querySelector("table");
     const noticeEl = Array.from(view.container.querySelectorAll("p")).find(
-      (el) => el.textContent === expected,
+      (el) => el.textContent === note,
     );
+    const table = view.container.querySelector("table");
     assert(table && noticeEl);
-    // Notice sits visibly outside the collapsed "About these grades" disclosure.
     expect(noticeEl.closest("details")).toBeNull();
   }
+  expect(actualBySlug).toEqual(expectedBySlug);
+
+  const actualReviews: Record<string, string> = {};
+  for (const rev of reviews) {
+    const report = reviewReport(rev);
+    if (report.separateSpeedNotice) {
+      actualReviews[rev.id] = report.separateSpeedNotice;
+    }
+  }
+  expect(actualReviews).toEqual({
+    librecad:
+      "LibreCAD and AutoCAD were timed in separate tests, so their speed grades can’t be compared directly.",
+    qcad: "QCAD Community and AutoCAD were timed in separate tests, so their speed grades can’t be compared directly.",
+  });
+
+  const base = {
+    summary: "",
+    method: "",
+    source: "",
+    images: [],
+    platform: "mac" as const,
+    runs: [
+      { app: "AppA", tasks: [] },
+      { app: "AppB", tasks: [] },
+    ],
+  };
+  const three = separateTests(base, [
+    {
+      ...base,
+      graded: true,
+      platform: "linux",
+      runs: [
+        { app: "AppB", tasks: [] },
+        { app: "AppC", tasks: [] },
+      ],
+    },
+    {
+      ...base,
+      graded: true,
+      platform: "linux",
+      runs: [
+        { app: "AppB", tasks: [] },
+        { app: "AppD", tasks: [] },
+      ],
+    },
+  ]);
+  expect(three?.sentence).toContain("three separate tests");
 });
 
 it("never says a graded app has no speed grade on any comparison or review panel", () => {
+  const panels = new Map<string, { text: string; href: string | undefined }>();
   for (const guide of alternatives) {
     const { originalScores, rows, fieldwork } = guideScores(guide);
     const trials = [
@@ -1910,14 +1963,12 @@ it("never says a graded app has no speed grade on any comparison or review panel
       const panel = gradePanels({ product, products, trials }).find(
         (item) => item.label === "Performance",
       );
-      const text = render(<>{panel?.panel}</>).container.textContent ?? "";
-      expect(text, guide.slug + " / " + product.name).not.toContain(
-        "has no speed grade",
-      );
-      if (guide.slug === "indesign" && product.name === "Scribus") {
-        expect(text).toContain("DesignCraft");
-        expect(text).toContain("Scribus");
-      }
+      const text = render(<>{panel?.panel}</>).container.textContent;
+      const key = guide.slug + " / " + product.name;
+      expect({ key, text }).not.toMatchObject({
+        text: expect.stringContaining("has no speed grade"),
+      });
+      panels.set(key, { text, href: panel?.href });
     }
   }
   for (const rev of reviews) {
@@ -1951,18 +2002,21 @@ it("never says a graded app has no speed grade on any comparison or review panel
         products,
         trials: report.panelTrials,
       }).find((item) => item.label === "Performance");
-      const text = render(<>{panel?.panel}</>).container.textContent ?? "";
-      expect(text, "reviews/" + rev.id + " / " + product.name).not.toContain(
-        "has no speed grade",
-      );
-      if (
-        (rev.id === "librecad" || rev.id === "qcad") &&
-        product.name === "AutoCAD"
-      ) {
-        expect(text).toContain("CADCraft");
-        expect(text).toContain("separate test");
-        expect(panel?.href).toBe("/apps/alternatives/autocad/#performance");
-      }
+      const text = render(<>{panel?.panel}</>).container.textContent;
+      const key = "reviews/" + rev.id + " / " + product.name;
+      expect({ key, text }).not.toMatchObject({
+        text: expect.stringContaining("has no speed grade"),
+      });
+      panels.set(key, { text, href: panel?.href });
     }
+  }
+  const scribus = panels.get("indesign / Scribus");
+  expect(scribus?.text).toContain("DesignCraft");
+  expect(scribus?.text).toContain("Scribus");
+  for (const id of ["librecad", "qcad"]) {
+    const panel = panels.get("reviews/" + id + " / AutoCAD");
+    expect(panel?.text).toContain("CADCraft");
+    expect(panel?.text).toContain("separate test");
+    expect(panel?.href).toBe("/apps/alternatives/autocad/#performance");
   }
 });

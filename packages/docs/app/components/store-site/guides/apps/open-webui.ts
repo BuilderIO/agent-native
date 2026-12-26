@@ -50,6 +50,26 @@ export const openWebui: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "Open WebUI",
+              detail: "asking again",
+              src: "/store-preview/guides/open-webui/open-webui-retry.webp",
+              alt: "Open WebUI’s menu for another try, more detail or a shorter answer",
+              width: 1860,
+              height: 830,
+            },
+            {
+              label: "Open WebUI",
+              detail: "both versions kept",
+              src: "/store-preview/guides/open-webui/open-webui-versions.webp",
+              alt: "The second of two versions of an answer in Open WebUI, with arrows to go back",
+              width: 1860,
+              height: 830,
+            },
+          ],
+        },
+        {
           text: [
             "**On the plus side:** Branching lets you pursue two directions and return without losing context. One regular user says it “has spoiled me from using most other interfaces”.",
           ],

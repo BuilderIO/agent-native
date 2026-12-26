@@ -113,7 +113,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, but compare the last line in each frame with your original.** DesignCraft reads .indd and IDML. Missing fonts are the big risk: in a flyer we opened without them, text no longer fit in 24 places. The importer also skips endnotes without warning.",
+            "**The 0.23.0 command-line tool opened all four .indd files we tried.** We used IDML in the 0.22.0 web edition that Get installs. We haven’t tried .indd files there. Install the original fonts first. In a flyer we opened without them, text no longer fit in 24 places. The importer also skips endnotes without warning.",
           ],
         },
       ],
@@ -125,7 +125,37 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Plan to read every text frame.** All four InDesign layouts we opened lost some text, and the booklet was cut off in three places even with its original fonts and pictures. That’s a short job for a flyer and real proofreading for a long booklet.\n\nKeep a PDF of the original open beside the layout and compare the last few words in each frame. If the text runs past the bottom, make the frame taller or shorten the text. Check endnotes separately.",
+            "**Check the last line of every text frame against a PDF of the original.** All four layouts we opened with DesignCraft’s 0.23.0 command-line tool lost some text. Even with the original fonts and pictures, three frames in a 28-page booklet cut off text.",
+          ],
+        },
+        {
+          text: [
+            "For a few missing words, make the frame taller or shorten the copy. For a longer story, link it to another frame. In a sample we made in the 0.22.0 web edition, the first frame ended at “04 Bridge”. Linking a second frame brought back “05 Creek” and the rest of the list. When we added a line at the top, “04 Bridge” moved into the second frame too.",
+          ],
+        },
+        {
+          text: [
+            "Linking frames won’t recover endnotes that the importer skipped. Check those separately.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "DesignCraft",
+              detail: "before linking",
+              src: "/store-preview/guides/designcraft/flow-overset.png",
+              alt: "The first text frame in our sample ends at 04 Bridge. The rest of the list is cut off.",
+              width: 1440,
+              height: 900,
+            },
+            {
+              label: "DesignCraft",
+              detail: "after linking",
+              src: "/store-preview/guides/designcraft/flow-linked.png",
+              alt: "The linked second frame starts with 05 Creek and continues to 10 Ridge.",
+              width: 1440,
+              height: 900,
+            },
           ],
         },
       ],
@@ -149,7 +179,69 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, so a late change of font doesn’t mean fixing every page by hand.** In the web edition, change a paragraph style once and every heading that uses it follows. A character style changes just the words you choose, such as underlining one word. Check the bottom of each page afterwards, since larger headings push the text below them down.",
+            "**Yes, if the headings share a paragraph style.** In the 0.22.0 web edition, we changed a paragraph style to Heading 1 at 22 points. We then applied that same style to “06 Meadow”. Now we can change both headings by editing Heading 1 once.",
+          ],
+        },
+        {
+          text: [
+            "For a single word, use a character style instead. We underlined “Harbor” without underlining the rest of the line. After enlarging headings, check the bottom of each page for text that no longer fits.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "DesignCraft",
+              detail: "heading style",
+              src: "/store-preview/guides/designcraft/para-updated.png",
+              alt: "DesignCraft shows the paragraph style renamed Heading 1 and set to 22 points.",
+              width: 1440,
+              height: 900,
+            },
+            {
+              label: "DesignCraft",
+              detail: "same style applied again",
+              src: "/store-preview/guides/designcraft/second-heading.png",
+              alt: "The line 06 Meadow now uses Heading 1 in the same sample layout.",
+              width: 1440,
+              height: 900,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "data-merge",
+      heading: "Can I make a personalized copy for each name in a spreadsheet?",
+      blocks: [
+        {
+          text: [
+            "**We couldn’t make even one copy in the 0.22.0 web edition.** In Window > Utilities > Data Merge, we chose Select Data Source. No file picker opened for our CSV. Creating a merged document failed with both All records and Single record.",
+          ],
+        },
+        {
+          text: [
+            "For a mailing, start in the desktop app, where DesignCraft’s guide describes importing a CSV. Try a few names first so you can check that the longest one fits.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "DesignCraft",
+              detail: "choosing the CSV",
+              src: "/store-preview/guides/designcraft/merge-load.png",
+              alt: "The Data Merge panel asks for data through the control channel instead of offering a file picker.",
+              width: 1440,
+              height: 900,
+            },
+            {
+              label: "DesignCraft",
+              detail: "trying to create copies",
+              src: "/store-preview/guides/designcraft/merge-create.png",
+              alt: "Create Merged Document reports that a data source is required. No copies were created.",
+              width: 1440,
+              height: 900,
+            },
           ],
         },
       ],

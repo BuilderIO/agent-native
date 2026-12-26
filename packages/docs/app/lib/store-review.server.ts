@@ -97,7 +97,6 @@ export function reviewReport(review: AppGuide) {
   const apart = fieldwork?.additionalTrials?.find(
     (trial) => (trial.apart || trial.graded) && has(trial),
   );
-  // The main test stays off the review of an app only a separate test timed.
   const timedApart = Boolean(apart && !(shared && has(shared)));
   const panelTrials = [
     ...(shared ? [shared] : []),
