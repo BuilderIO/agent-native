@@ -26,22 +26,22 @@ For each job we gave full credit through 100 ms above the faster median. We divi
 
 ## Results in milliseconds
 
-| App      | Job                                   |  Round 1 |  Round 2 |  Round 3 |  Median |
-| -------- | ------------------------------------- | -------: | -------: | -------: | ------: |
-| Zettlr   | Cut the book and save                 |      303 |      303 |      303 |     303 |
-| Zettlr   | Export as HTML                        |     4564 |     4563 |     4664 |    4564 |
-| Zettlr   | Export as PDF                         |     5715 |     5715 |     5716 |    5715 |
-| MarkText | Cut the book and save                 |     3550 |     3454 |     3569 |    3550 |
-| MarkText | Export as HTML (upper limit)          |      456 |      456 |      456 |     456 |
-| MarkText | Export as PDF                         |     1810 |     1760 |     1810 |    1810 |
+| App      | Job                          | Round 1 | Round 2 | Round 3 | Median |
+| -------- | ---------------------------- | ------: | ------: | ------: | -----: |
+| Zettlr   | Cut the book and save        |     303 |     303 |     303 |    303 |
+| Zettlr   | Export as HTML               |    4564 |    4563 |    4664 |   4564 |
+| Zettlr   | Export as PDF                |    5715 |    5715 |    5716 |   5715 |
+| MarkText | Cut the book and save        |    3550 |    3454 |    3569 |   3550 |
+| MarkText | Export as HTML (upper limit) |     456 |     456 |     456 |    456 |
+| MarkText | Export as PDF                |    1810 |    1760 |    1810 |   1810 |
 
-| Rounds included         |  Zettlr | MarkText |
-| ----------------------- | ------: | -------: |
-| All three               |   34.40 |    48.42 |
-| Without round 1         |   34.13 |    48.60 |
-| Without round 2         |   34.28 |    48.38 |
-| Without round 3         |   34.25 |    48.64 |
-| All three, no 230 ms pause in the cut job | 34.40 | 37.35 |
+| Rounds included                           | Zettlr | MarkText |
+| ----------------------------------------- | -----: | -------: |
+| All three                                 |  34.40 |    48.42 |
+| Without round 1                           |  34.13 |    48.60 |
+| Without round 2                           |  34.28 |    48.38 |
+| Without round 3                           |  34.25 |    48.64 |
+| All three, no 230 ms pause in the cut job |  34.40 |    37.35 |
 
 Both apps grade D. No letter changes when any one round is left out, and no letter changes when the 230 ms pause is taken out of the cut job in both apps (the cut medians without it are 73 ms for Zettlr and 3320 ms for MarkText).
 
