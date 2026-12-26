@@ -107,18 +107,19 @@ it.each(published)(
     const benefits = modDetail(mod) ? undefined : modBenefits(mod.id, "en-US");
     // oracle-change: Inline emphasis splits text nodes. Each complete line must appear once, without markers.
     expect(document.body.textContent).not.toContain("**");
-    if (benefits) {
-      const line = (text: string) =>
-        screen.getByText(
-          (_, node) => node?.textContent === stripHighlights(text),
-          {
-            selector: "p, li",
-          },
-        );
-      expect(line(benefits.intro).tagName).toBe("P");
-      for (const point of benefits.points)
-        expect(line(point).tagName).toBe("LI");
-      expect(line(benefits.howTo).tagName).toBe("P");
+    const lines = benefits
+      ? ([
+          [benefits.intro, "P"],
+          ...benefits.points.map((point) => [point, "LI"] as const),
+          [benefits.howTo, "P"],
+        ] as const)
+      : [];
+    for (const [text, tag] of lines) {
+      const line = screen.getByText(
+        (_, node) => node?.textContent === stripHighlights(text),
+        { selector: "p, li" },
+      );
+      expect(line.tagName).toBe(tag);
     }
     // oracle-change: The listing heading identifies the installed command.
     expect(heading.textContent).toBe(modName(mod.id));

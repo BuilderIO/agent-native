@@ -1,7 +1,7 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { assert, describe, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { Highlights, stripHighlights } from "./store-highlights";
@@ -29,12 +29,12 @@ describe("store Highlights and plain-text stripping", () => {
 
   it("renders Highlights in mod benefits prose without leaking **", () => {
     const mod = mods.find((entry) => entry.id === "figcraft-classic-tools");
-    expect(mod).toBeDefined();
+    assert.isDefined(mod);
     const html = renderToStaticMarkup(
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
         <MemoryRouter>
           <StoreModDetail
-            mod={mod!}
+            mod={mod}
             translated={{
               intro: "**Move the toolbar** to the top of the window.",
               points: ["**Layers and Assets** stay together on the left."],
@@ -62,7 +62,8 @@ describe("store Highlights and plain-text stripping", () => {
       "Lay out magazines without a subscription.",
     );
 
-    const mod = mods.find((entry) => entry.id === "figcraft-classic-tools")!;
+    const mod = mods.find((entry) => entry.id === "figcraft-classic-tools");
+    assert.isDefined(mod);
     const modMeta = storeModMeta(mod, undefined, true);
     expect(JSON.stringify(modMeta)).not.toContain("**");
     expect(storeModPage(mod).description).not.toContain("**");

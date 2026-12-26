@@ -73,7 +73,6 @@ const commandTrial: Trial = {
 };
 
 it("shows the measured app and its result before standalone timings", () => {
-  // The old single-app example still exercises a standalone timing.
   const data = storeFieldwork("en-US", "dropbox");
   assert.isDefined(data?.grid);
   const trial = syncTrial;

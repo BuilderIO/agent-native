@@ -609,7 +609,6 @@ function ModComparison({
   app: HostApp;
   /** Off when the mod's clip plays in their place. */
   pictures: boolean;
-  /** Single-clip presentation that replaces Before/After pictures. */
   videoAlone?: ReactNode;
 }) {
   const t = useT();

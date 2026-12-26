@@ -159,7 +159,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "lightcraft-focus-peaking": {
     intro:
       "Focus peaking draws amber marks over the sharpest edges of a photo in the Loupe, so you can see where to check focus.",
-    heading: "Which photo is sharper?", // i18n-ignore: English exercise, gated by modExample.
+    heading: "Which photo is sharper?",
     example:
       "Compare the same tree edge in both photos at 100%. Each photo gets its own marks over up to about 8% of the frame, so more amber doesn’t mean a sharper shot. “No sharp edges found” means no edge met the threshold.",
   },
