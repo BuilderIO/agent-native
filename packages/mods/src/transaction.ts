@@ -264,9 +264,9 @@ export function removeVerifiedLeaseScratchIndex(
 function removeVerifiedGitIndexFile(
   directory: string,
   name: string,
-  expected?: {
-    dev?: bigint;
-    ino?: bigint;
+  expected: {
+    dev: bigint;
+    ino: bigint;
     sha256?: string;
     allowedNlinks?: bigint[];
   },
@@ -284,7 +284,7 @@ function removeVerifiedGitIndexFile(
     fd = openSync(filePath, constants.O_RDONLY | constants.O_NOFOLLOW);
     const fdStat = fstatSync(fd, { bigint: true });
     const pathStat = lstatSync(filePath, { bigint: true });
-    const allowedNlinks = expected?.allowedNlinks ?? [1n];
+    const allowedNlinks = expected.allowedNlinks ?? [1n];
     if (
       pathStat.isSymbolicLink() ||
       !fdStat.isFile() ||
@@ -293,8 +293,8 @@ function removeVerifiedGitIndexFile(
       !allowedNlinks.includes(fdStat.nlink) ||
       fdStat.nlink !== pathStat.nlink ||
       fdStat.size < 12n ||
-      (expected?.dev !== undefined && fdStat.dev !== expected.dev) ||
-      (expected?.ino !== undefined && fdStat.ino !== expected.ino)
+      fdStat.dev !== expected.dev ||
+      fdStat.ino !== expected.ino
     )
       return false;
     const raw = readFileSync(fd);
@@ -310,7 +310,7 @@ function removeVerifiedGitIndexFile(
       endStat.ctimeNs !== fdStat.ctimeNs ||
       endStat.mode !== fdStat.mode ||
       endStat.nlink !== fdStat.nlink ||
-      (expected?.sha256 !== undefined &&
+      (expected.sha256 !== undefined &&
         createHash("sha256").update(raw).digest("hex") !== expected.sha256)
     )
       return false;
@@ -869,6 +869,8 @@ export function project(dir: string) {
       }
     }
     // A crash just after the rename can leave the prepared file linked to the live index.
+    // Only unlink prepared when it is proven to share the exact inode of the live index
+    // (nlink === 2); preserve any unlinked file whose ownership cannot be proven.
     const savedAfter = lstatSync(prepared, options);
     if (savedAfter && !savedAfter.isSymbolicLink() && savedAfter.isFile()) {
       const liveIndex = lstatSync(index, options);
@@ -879,11 +881,13 @@ export function project(dir: string) {
         liveIndex.dev === savedAfter.dev &&
         liveIndex.ino === savedAfter.ino &&
         savedAfter.nlink === 2n;
-      removeVerifiedGitIndexFile(preparedDir, preparedName, {
-        dev: savedAfter.dev,
-        ino: savedAfter.ino,
-        allowedNlinks: linkedToLive ? [2n] : [1n],
-      });
+      if (linkedToLive) {
+        removeVerifiedGitIndexFile(preparedDir, preparedName, {
+          dev: savedAfter.dev,
+          ino: savedAfter.ino,
+          allowedNlinks: [2n],
+        });
+      }
     }
     return {
       index,
@@ -906,9 +910,8 @@ export function project(dir: string) {
       /patch does not apply|already exists in (?:the )?index|does not exist in (?:the )?index|with conflicts|does not match index|does not exist in working directory|already exists in working directory|repository lacks the necessary blob/.test(
         e.message,
       );
-    const attempt = (three: boolean) => {
-      if (index) scratchOps?.assertUnchanged();
-      const out = git(
+    const runApply = (three: boolean) =>
+      git(
         dir,
         [
           "apply",
@@ -920,22 +923,23 @@ export function project(dir: string) {
         patch,
         index,
       );
-      if (index) scratchOps?.capture();
-      return out;
-    };
+    if (index) scratchOps?.assertUnchanged();
     try {
-      attempt(false);
+      runApply(false);
     } catch (error) {
-      if (!mismatch(error)) throw error;
+      if (error instanceof Failure || !mismatch(error)) throw error;
+      if (index) scratchOps?.assertUnchanged();
       try {
-        attempt(true);
+        runApply(true);
       } catch (e) {
+        if (e instanceof Failure) throw e;
         if (!mismatch(e) && !git(dir, ["ls-files", "-u"], undefined, index))
           throw e;
         if (index) scratchOps?.capture();
         return false;
       }
     }
+    if (index) scratchOps?.capture();
     return true;
   }
   function reportConflict(o: Operation, step: Change): never {
@@ -1318,10 +1322,9 @@ export function project(dir: string) {
       realpathSync(workspace) === workspace &&
       git(root, ["worktree", "list", "--porcelain", "-z"])
         .split("\0\0")
-        .includes(entry) &&
-      !removeWorkspace(workspace)
+        .includes(entry)
     )
-      removeVerifiedGitIndexFile(join(common, "agent-native"), id + ".index");
+      removeWorkspace(workspace);
   }
   function change(mods: Mod[], remove: string[] = [], plan = false) {
     return withLease(common, (id, directory, directoryIdentity) => {
@@ -1475,10 +1478,6 @@ export function project(dir: string) {
         ) {
           checkCandidate(op);
           git(root, ["worktree", "remove", "--force", workspace]);
-          removeVerifiedGitIndexFile(
-            join(common, "agent-native"),
-            id + ".index",
-          );
         }
         throw e;
       } finally {

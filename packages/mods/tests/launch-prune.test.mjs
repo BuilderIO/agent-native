@@ -25,6 +25,7 @@ import test from "node:test";
 import {
   collectRunningUsage,
   executeVerifiedDeletionPlan,
+  parseCargoBuildMessages,
   parsePsSnapshot,
   prepareLaunchWorktree,
   pruneUnusedLaunchCopies,
@@ -2442,6 +2443,19 @@ test("pruneUnusedLaunchCopies rejects cross-crate fingerprints, corrupt-schema m
           ) + "\n"
         : "fp-content\n",
     );
+    if (fpFile === "output-build-script-build") {
+      writeFileSync(
+        join(fpPath, "..", "run-build-script-build-script-build.json"),
+        JSON.stringify({
+          rustc: 123456,
+          target: 1,
+          profile: 2,
+          path: 3,
+          deps: [],
+          local: [],
+        }) + "\n",
+      );
+    }
     prep.recordArtifacts({
       kind: "cargo",
       reportedFiles: [buildAppBin],
@@ -3661,20 +3675,60 @@ test("pruneUnusedLaunchCopies supports real Cargo output, protects worktree-priv
       local: [],
     }) + "\n";
 
-  // 1. Representative real Cargo output (48-byte invoked.timestamp, deps/<stem>.d, 16-hex hash,
-  //    encoded dep-info, build-script metadata, and valid .dSYM bundle) prunes cleanly on last-mod removal;
-  //    unrelated content in .d, non-JSON fingerprint files, empty timestamp, or bogus .dSYM Info.plist is rejected.
+  const encodeCargoDepInfo = (files, envs = []) => {
+    const chunks = [Buffer.from([0x01, 0x00, 0x00, 0x00, 0xff, 0x01])];
+    const pushU32 = (n) => {
+      const b = Buffer.alloc(4);
+      b.writeUInt32LE(n, 0);
+      chunks.push(b);
+    };
+    const pushBytes = (s) => {
+      const b = Buffer.from(s, "utf8");
+      pushU32(b.length);
+      chunks.push(b);
+    };
+    pushU32(files.length);
+    for (const f of files) {
+      chunks.push(Buffer.from([f.type ?? 0]));
+      pushBytes(f.path);
+      chunks.push(Buffer.from([0]));
+    }
+    pushU32(envs.length);
+    for (const [k, v] of envs) {
+      pushBytes(k);
+      if (v === undefined) {
+        chunks.push(Buffer.from([0]));
+      } else {
+        chunks.push(Buffer.from([1]));
+        pushBytes(v);
+      }
+    }
+    return Buffer.concat(chunks);
+  };
+
+  // 1. Representative real Cargo output (48-byte invoked.timestamp, multi-target + # env-dep .d,
+  //    uplifted binary hard-link in deps/, 16-hex hash, Cargo 1.90 EncodedDepInfo, build-script
+  //    metadata with run-build-script-build-script-build.json sibling, and valid .dSYM bundle)
+  //    prunes cleanly; unreported deps/*.so, empty .d rule, bogus dep-info header, missing build-script
+  //    JSON sibling, unrelated .d text, non-hash fingerprint, empty timestamp, and bogus .dSYM fail closed.
   const binRel =
     process.platform === "win32"
       ? "target/release/app-bin.exe"
       : "target/release/app-bin";
   const binBase = binRel.split("/").at(-1);
+  const upliftedDepBinRel =
+    process.platform === "win32"
+      ? "target/release/deps/app_bin-fedcba9876543210.exe"
+      : "target/release/deps/app_bin-fedcba9876543210";
+  const upliftedDepInfoRel = "target/release/deps/app_bin-fedcba9876543210.d";
   const depRlibRel = "target/release/deps/libcore_lib-0123456789abcdef.rlib";
   const depInfoRel = "target/release/deps/libcore_lib-0123456789abcdef.d";
 
   const runRealCargoFixture = (tamper, expectRecorded) => {
     const prep = prepareLaunchWorktree(repo, added.commit);
     const binPath = join(prep.cwd, binRel);
+    const upliftedDepBinPath = join(prep.cwd, upliftedDepBinRel);
+    const upliftedDepInfoPath = join(prep.cwd, upliftedDepInfoRel);
     const depRlibPath = join(prep.cwd, depRlibRel);
     const depInfoPath = join(prep.cwd, depInfoRel);
     const binDepPath = binPath + ".d";
@@ -3700,12 +3754,17 @@ test("pruneUnusedLaunchCopies supports real Cargo output, protects worktree-priv
     ]) {
       mkdirSync(d, { recursive: true });
     }
-    writeFileSync(binPath, "bin\n");
+    writeFileSync(upliftedDepBinPath, "bin\n");
+    linkSync(upliftedDepBinPath, binPath);
+    writeFileSync(
+      upliftedDepInfoPath,
+      "app_bin-fedcba9876543210: other.txt\n\nother.txt:\n# env-dep:CARGO_PKG_NAME=app-bin\n",
+    );
     writeFileSync(binDepPath, binBase + ": other.txt\n\nother.txt:\n");
     writeFileSync(depRlibPath, "rlib\n");
     writeFileSync(
       depInfoPath,
-      "libcore_lib-0123456789abcdef.rlib: other.txt\n\nother.txt:\n",
+      "libcore_lib-0123456789abcdef.rlib: other.txt\nlibcore_lib-0123456789abcdef.rmeta: other.txt\n\nother.txt:\n# env-dep:RUSTC_WRAPPER\n",
     );
     writeFileSync(join(buildOutDir, "gen.rs"), "// gen\n");
     writeFileSync(join(buildDir, "invoked.timestamp"), cargoTimestamp);
@@ -3716,10 +3775,15 @@ test("pruneUnusedLaunchCopies supports real Cargo output, protects worktree-priv
     writeFileSync(join(buildDir, "root-output"), buildOutDir + "\n");
     writeFileSync(join(fpDir, "bin-app-bin.json"), validFpJson);
     writeFileSync(join(fpDir, "bin-app-bin"), "0123456789abcdef");
-    const encodedDep = Buffer.alloc(12);
-    encodedDep.writeUInt32LE(2, 0);
-    writeFileSync(join(fpDir, "dep-bin-app-bin"), encodedDep);
+    writeFileSync(
+      join(fpDir, "dep-bin-app-bin"),
+      encodeCargoDepInfo([{ type: 0, path: "other.txt" }], [["FOO", "bar"]]),
+    );
     writeFileSync(join(fpDir, "invoked.timestamp"), cargoTimestamp);
+    writeFileSync(
+      join(fpDir, "run-build-script-build-script-build.json"),
+      validFpJson,
+    );
     writeFileSync(
       join(fpDir, "output-build-script-build"),
       join(buildDir, "output") + "\n",
@@ -3732,6 +3796,7 @@ test("pruneUnusedLaunchCopies supports real Cargo output, protects worktree-priv
     tamper?.({
       cwd: prep.cwd,
       binDepPath,
+      depRlibPath,
       fpDir,
       buildDir,
       dsymPlist,
@@ -3777,8 +3842,26 @@ test("pruneUnusedLaunchCopies supports real Cargo output, protects worktree-priv
   );
   assert.equal(existsSync(okRealCargo), false);
 
-  // Negatives: unrelated .d text, non-hash fingerprint member, empty invoked.timestamp, bogus .dSYM plist.
+  // Negatives: unreported deps/*.so, empty .d rule, bogus dep-info header, missing build-script
+  // JSON sibling, unrelated .d text, non-hash fingerprint member, empty timestamp, bogus .dSYM plist.
   const negativeTampers = [
+    ({ cwd }) => {
+      writeFileSync(
+        join(cwd, "target/release/deps/libcore_lib-0123456789abcdef.so"),
+        "user secret data\n",
+      );
+    },
+    ({ binDepPath }) => {
+      writeFileSync(binDepPath, binBase + ":\n");
+    },
+    ({ fpDir }) => {
+      const bogus = Buffer.alloc(12);
+      bogus.writeUInt32LE(2, 0);
+      writeFileSync(join(fpDir, "dep-bin-app-bin"), bogus);
+    },
+    ({ fpDir }) => {
+      rmSync(join(fpDir, "run-build-script-build-script-build.json"));
+    },
     ({ binDepPath }) => {
       writeFileSync(binDepPath, binBase + ": arbitrary user notes\n");
     },
@@ -4018,4 +4101,142 @@ test("pruneUnusedLaunchCopies supports real Cargo output, protects worktree-priv
   assert.equal(finalRes.status, 0, finalRes.stderr);
   assert.deepEqual(JSON.parse(finalRes.stdout).pruned, [added.commit]);
   assert.equal(existsSync(privateRefLaunch), false);
+
+  // 7. Forged/replacement artifact manifest authorizing target/notes.txt must fail closed
+  //    (both unbound manifest on a tracked-only copy and replacing a bound manifest).
+  const forgedPrep = prepareLaunchWorktree(repo, added.commit);
+  forgedPrep.release();
+  const forgedReceipt = JSON.parse(
+    readFileSync(join(ownersDir, added.commit + ".json"), "utf8"),
+  );
+  assert.equal(forgedReceipt.artifactManifest, null);
+  const targetDir = join(forgedPrep.cwd, "target");
+  const notesPath = join(targetDir, "notes.txt");
+  mkdirSync(targetDir, { recursive: true });
+  writeFileSync(notesPath, "precious user notes\n");
+  const targetDirStat = lstatSync(targetDir, { bigint: true });
+  const notesStat = lstatSync(notesPath, { bigint: true });
+  const forgedManifestPath = join(
+    ownersDir,
+    added.commit + "-" + forgedReceipt.generation + ".artifacts.json",
+  );
+  writeFileSync(
+    forgedManifestPath,
+    JSON.stringify({
+      schemaVersion: 1,
+      kind: "launch-artifacts",
+      generation: forgedReceipt.generation,
+      commit: added.commit,
+      path: forgedPrep.cwd,
+      files: {
+        "target/notes.txt": [
+          String(notesStat.dev),
+          String(notesStat.ino),
+          String(notesStat.size),
+          String(notesStat.mtimeNs),
+          "0".repeat(64),
+        ],
+      },
+      symlinks: {},
+      dirs: {
+        target: [String(targetDirStat.dev), String(targetDirStat.ino)],
+      },
+    }),
+  );
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(notesPath), true);
+  rmSync(forgedManifestPath);
+  git(repo, "worktree", "remove", "--force", forgedPrep.cwd);
+});
+
+test("real unmodified cargo build --release --message-format=json output records and prunes cleanly", () => {
+  const cargoCheck = spawnSync("cargo", ["--version"], { encoding: "utf8" });
+  if (cargoCheck.status !== 0) return;
+
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "an-real-cargo-")));
+  const repo = join(root, "repo");
+  mkdirSync(join(repo, "src"), { recursive: true });
+  writeFileSync(
+    join(repo, "Cargo.toml"),
+    `[workspace]\n\n[package]\nname = "demo-app"\nversion = "0.1.0"\nedition = "2021"\n`,
+  );
+  writeFileSync(
+    join(repo, "build.rs"),
+    `use std::{env, fs, path::Path};\nfn main() {\n  println!("cargo:rerun-if-changed=build.rs");\n  let out = env::var("OUT_DIR").unwrap();\n  fs::write(Path::new(&out).join("gen.rs"), "pub const MSG: &str = \\"ok\\";\\n").unwrap();\n}\n`,
+  );
+  writeFileSync(
+    join(repo, "src", "lib.rs"),
+    `include!(concat!(env!("OUT_DIR"), "/gen.rs"));\npub fn greeting() -> &'static str { MSG }\n`,
+  );
+  writeFileSync(
+    join(repo, "src", "main.rs"),
+    `fn main() { println!("{}", demo_app::greeting()); }\n`,
+  );
+  const lockRes = spawnSync("cargo", ["generate-lockfile", "--offline"], {
+    cwd: repo,
+    encoding: "utf8",
+  });
+  assert.equal(lockRes.status, 0, lockRes.stderr);
+  git(repo, "init");
+  git(repo, "config", "user.name", "Test");
+  git(repo, "config", "user.email", "test@example.com");
+  git(repo, "add", ".");
+  git(repo, "commit", "-m", "initial cargo crate");
+  const commit = git(repo, "rev-parse", "HEAD");
+  writeFileSync(join(repo, "README.md"), "next commit\n");
+  git(repo, "add", "README.md");
+  git(repo, "commit", "-m", "advance head");
+  const keepCommit = git(repo, "rev-parse", "HEAD");
+
+  const { common } = rootOf(repo);
+  const ownersDir = join(common, "agent-native", "launch-owners");
+  const prep = prepareLaunchWorktree(repo, commit);
+  const build = spawnSync(
+    "cargo",
+    ["build", "--release", "--message-format=json-render-diagnostics"],
+    {
+      cwd: prep.cwd,
+      env: { ...process.env, CARGO_TARGET_DIR: join(prep.cwd, "target") },
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+    },
+  );
+  assert.equal(build.status, 0, build.stderr);
+  const parsed = parseCargoBuildMessages(build.stdout, "demo-app");
+  assert.ok(parsed.executable);
+  assert.ok(parsed.reportedFiles.length > 0);
+  assert.ok(parsed.buildScriptOutDirs.length > 0);
+  prep.recordArtifacts({
+    kind: "cargo",
+    reportedFiles: parsed.reportedFiles,
+    buildScriptOutDirs: parsed.buildScriptOutDirs,
+    reportedTargets: parsed.reportedTargets,
+  });
+  prep.release();
+
+  const receipt = JSON.parse(
+    readFileSync(join(ownersDir, commit + ".json"), "utf8"),
+  );
+  assert.ok(
+    Array.isArray(receipt.artifactManifest) &&
+      receipt.artifactManifest.length === 3,
+    "Expected real Cargo output to be recorded and bound in launch owner receipt",
+  );
+  const adminMarker = JSON.parse(
+    readFileSync(join(receipt.gitDir, "agent-native-launch-owner"), "utf8"),
+  );
+  assert.deepEqual(adminMarker.artifactManifest, receipt.artifactManifest);
+
+  const result = pruneUnusedLaunchCopies(repo, {
+    keepCommit,
+    runningProcesses: () => ({ commands: [], cwds: [] }),
+  });
+  assert.deepEqual(result.pruned, [commit]);
+  assert.equal(existsSync(prep.cwd), false);
 });
