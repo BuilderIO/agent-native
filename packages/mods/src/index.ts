@@ -429,7 +429,15 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   count(1, 100);
   const result = targetRepo.change([], p);
-  if (!result.mods.length) {
+  if (
+    "mods" in result &&
+    Array.isArray(result.mods) &&
+    !result.mods.length &&
+    "commit" in result &&
+    typeof result.commit === "string" &&
+    "next" in result &&
+    typeof result.next === "string"
+  ) {
     pruneUnusedLaunchCopies(root, { keepCommit: result.commit });
     return {
       ...result,

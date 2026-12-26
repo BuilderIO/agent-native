@@ -502,6 +502,7 @@ function realDirectory(path: string) {
       realpathSync(path) === path
     );
   } catch {
+    // coercion-ok: fail closed and treat unreadable paths as non-owned
     return false;
   }
 }
@@ -527,13 +528,12 @@ function ownedSubdir(baseDir: string, ...segments: string[]) {
 }
 
 function ownedRegularFile(dir: string, ...segments: string[]) {
-  if (!segments.length) return undefined;
+  const name = segments.at(-1);
+  if (!name || name === "." || name === ".." || name.includes(sep))
+    return undefined;
   const parent =
     segments.length > 1 ? ownedSubdir(dir, ...segments.slice(0, -1)) : dir;
   if (!parent || !realDirectory(parent)) return undefined;
-  const name = segments[segments.length - 1]!;
-  if (!name || name === "." || name === ".." || name.includes(sep))
-    return undefined;
   const file = join(parent, name);
   if (!file.startsWith(parent + sep) || !existsSync(file)) return undefined;
   try {
@@ -542,6 +542,7 @@ function ownedRegularFile(dir: string, ...segments: string[]) {
       return undefined;
     return file;
   } catch {
+    // coercion-ok: fail closed and treat unreadable files as non-owned
     return undefined;
   }
 }
@@ -557,23 +558,24 @@ function oidDirectories(parent: string | undefined) {
 }
 
 function commandMentionsPath(cmd: string, target: string) {
-  let from = 0;
-  while (true) {
-    const at = cmd.indexOf(target, from);
-    if (at === -1) return false;
-    const prev = at === 0 ? "" : cmd[at - 1]!;
+  let at = cmd.indexOf(target);
+  while (at !== -1) {
+    const prev = at === 0 ? "" : (cmd[at - 1] ?? "");
     const next = cmd[at + target.length] ?? "";
     if ((!prev || pathBefore.test(prev)) && (!next || pathAfter.test(next)))
       return true;
-    from = at + target.length;
+    at = cmd.indexOf(target, at + target.length);
   }
+  return false;
 }
 
 function pathVariants(target: string) {
   const paths = new Set<string>([target]);
   try {
     paths.add(realpathSync(target));
-  } catch {}
+  } catch {
+    // coercion-ok: retain raw target path if realpath resolution fails
+  }
   if (process.platform === "darwin") {
     for (const p of Array.from(paths)) {
       if (p.startsWith("/private/var/") || p.startsWith("/private/tmp/")) {
@@ -602,7 +604,8 @@ function pathMatchesProcess(target: string, usage: RunningUsage) {
 function collectRunningUsage(): RunningUsage | undefined {
   if (process.platform !== "darwin" && process.platform !== "linux")
     return undefined;
-  const ps = spawnSync("/bin/ps", ["-axww", "-o", "pid=,command="], {
+  const psBin = existsSync("/bin/ps") ? "/bin/ps" : "/usr/bin/ps";
+  const ps = spawnSync(psBin, ["-eww", "-o", "pid=,args="], {
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
   });
@@ -653,6 +656,7 @@ function collectRunningUsage(): RunningUsage | undefined {
           try {
             sameUser = lstatSync("/proc/" + entry).uid === uid;
           } catch {
+            // coercion-ok: process exited while scanning /proc
             continue;
           }
         }
@@ -667,6 +671,7 @@ function collectRunningUsage(): RunningUsage | undefined {
         }
       }
     } catch {
+      // coercion-ok: fail closed when /proc cannot be read
       return undefined;
     }
   }
@@ -698,12 +703,15 @@ function listWorktrees(repoRoot: string): WorktreeEntry[] | undefined {
       if (existsSync(wtPath)) {
         try {
           canonical = realpathSync(wtPath);
-        } catch {}
+        } catch {
+          // coercion-ok: keep git-reported path if worktree disappeared mid-scan
+        }
       }
       entries.push({ path: wtPath, canonical, head: wtHead, detached });
     }
     return entries;
   } catch {
+    // coercion-ok: fail closed and skip pruning when git worktree list fails
     return undefined;
   }
 }
@@ -731,6 +739,7 @@ function isOwnedLaunchWorktree(
     if (!realDirectory(gitDir)) return false;
     return gitDir.startsWith(worktreesDir + sep);
   } catch {
+    // coercion-ok: fail closed and keep directory if .git metadata cannot be verified
     return false;
   }
 }
@@ -748,6 +757,7 @@ function isOwnedZedBundle(zedDir: string) {
     if (!plist) return false;
     return readFileSync(plist, "utf8").includes("com.agentnative.myeditor");
   } catch {
+    // coercion-ok: fail closed and keep directory if bundle identity cannot be verified
     return false;
   }
 }
@@ -794,6 +804,7 @@ function referencedCommits(
     try {
       instRepo = rootOf(inst.root);
     } catch {
+      // coercion-ok: non-git Desktop app cannot share this repository's launch folder
       continue;
     }
     if (instRepo.common !== common) continue;
@@ -803,6 +814,7 @@ function referencedCommits(
       const instCommit = project(instRepo.root).status().commit;
       if (oid(instCommit)) keep.add(instCommit);
     } catch {
+      // coercion-ok: fail closed when a sibling install sharing common cannot be inspected
       return undefined;
     }
   }
@@ -869,17 +881,23 @@ export function pruneUnusedLaunchCopies(
         if (launchDir && canRemoveLaunch) {
           try {
             git(repoRoot, ["worktree", "remove", "--force", launchDir]);
-          } catch {}
-          if (ownedSubdir(launchRoot!, commit) === launchDir) {
+          } catch {
+            // coercion-ok: fall back to direct removal if git worktree remove rejects untracked build files
+          }
+          if (launchRoot && ownedSubdir(launchRoot, commit) === launchDir) {
             try {
               rmSync(launchDir, { recursive: true, force: true });
-            } catch {}
+            } catch {
+              // coercion-ok: leave partially removed directory tracked in kept below
+            }
           }
         }
         if (zedDir && canRemoveZed) {
           try {
             rmSync(zedDir, { recursive: true, force: true });
-          } catch {}
+          } catch {
+            // coercion-ok: leave unremovable bundle tracked in kept below
+          }
         }
         if (
           (!launchDir || !existsSync(launchDir)) &&
@@ -899,7 +917,9 @@ export function pruneUnusedLaunchCopies(
             try {
               if (readFileSync(marker, "utf8").trim() === "true")
                 rmSync(marker, { force: true });
-            } catch {}
+            } catch {
+              // coercion-ok: stale build marker cleanup is best-effort
+            }
           }
           pruned.push(commit);
         } else {
@@ -909,11 +929,14 @@ export function pruneUnusedLaunchCopies(
       if (pruned.length) {
         try {
           git(repoRoot, ["worktree", "prune"]);
-        } catch {}
+        } catch {
+          // coercion-ok: metadata prune is best-effort after worktree directories are removed
+        }
       }
       return { pruned, kept };
     });
   } catch {
+    // coercion-ok: fail closed and skip pruning if writer lease is busy or unavailable
     return { pruned: [] as string[], kept: candidates };
   }
 }

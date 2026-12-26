@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
 import {
   existsSync,
   mkdirSync,
@@ -45,7 +46,15 @@ function setupFixture(t) {
   git(repo, "add", "-A");
   git(repo, "commit", "-m", "base");
   const base = git(repo, "rev-parse", "HEAD");
-  const env = { ...process.env, HOME: home, USERPROFILE: home };
+  const env = {
+    ...process.env,
+    ...gitEnv,
+    HOME: home,
+    USERPROFILE: home,
+    T3CODE_HOME: join(home, ".agent-native-desktop"),
+    AGENT_NATIVE_APPS_DIR: "",
+    GIT_CONFIG_GLOBAL: "/dev/null",
+  };
 
   function makeMod(id, file = "item.txt", content = id + "\n") {
     const dir = join(root, "mod-" + id);
@@ -155,7 +164,7 @@ test("removing a non-last mod keeps existing launch copies intact", (t) => {
   assert.equal(existsSync(launchTwo), true);
 });
 
-test("removing the last mod preserves a launch copy used by a running app (argv and cwd)", (t) => {
+test("removing the last mod preserves a launch copy used by a running app (argv and cwd)", async (t) => {
   if (process.platform !== "darwin" && process.platform !== "linux") {
     return t.skip("Running-process inspection requires macOS or Linux");
   }
@@ -172,11 +181,12 @@ test("removing the last mod preserves a launch copy used by a running app (argv 
     process.execPath,
     [
       "-e",
-      "setTimeout(() => {}, 60000)",
+      "process.stdout.write('ready'); setTimeout(() => {}, 60000)",
       join(runningLaunch, "target", "My App"),
     ],
-    { stdio: "ignore" },
+    { stdio: ["ignore", "pipe", "ignore"] },
   );
+  await once(procByArgv.stdout, "data");
   t.after(() => {
     try {
       procByArgv.kill("SIGKILL");
@@ -194,12 +204,13 @@ test("removing the last mod preserves a launch copy used by a running app (argv 
   // Case B: running process has cwd inside the launch copy (not in argv).
   const procByCwd = spawn(
     process.execPath,
-    ["-e", "setTimeout(() => {}, 60000)"],
+    ["-e", "process.stdout.write('ready'); setTimeout(() => {}, 60000)"],
     {
       cwd: runningLaunch,
-      stdio: "ignore",
+      stdio: ["ignore", "pipe", "ignore"],
     },
   );
+  await once(procByCwd.stdout, "data");
   t.after(() => {
     try {
       procByCwd.kill("SIGKILL");
