@@ -44,7 +44,7 @@ We set the end rule before the counted rounds. The timer stops at the last visib
 
 An independent reader then picked the start and end pictures of round 1 without seeing any times. We compared the opening pictures of rounds 2 and 3 ourselves.
 
-- **PhotoCraft:** 8 of 10 picks matched the timer exactly. One in the opening job was 33.1 ms earlier, within our 50 ms limit. One in the unscored warm-up job was 51.0 ms earlier, 1 ms over it.
+- **PhotoCraft:** 8 of 10 picks matched the timer exactly. One in the opening job was 33.1 ms earlier, within our 50 ms limit. One in the unscored warm-up job was 51.0 ms earlier, 1 ms over it. A second reader compared those two pictures and found the later one more complete, so the timer’s end stands.
 - **Compositor:** 6 of 9 matched exactly. Two were 34.8 ms (opening) and 15.8 ms (unscored warm-up) earlier. The reader rejected the third, the picture our timer had counted as ready in the opening job, because a faint trace of the open dialog was still over the canvas.
 
 We measured that trace against the finished canvas in all three Compositor rounds:
@@ -55,7 +55,7 @@ We measured that trace against the finished canvas in all three Compositor round
 | 2     |                 2.7% | the next saved picture, at most 48.9 ms later |
 | 3     |                 0.8% | the next saved picture, 219 ms later and after the layer click, so we can’t date it |
 
-The timer allows a difference of 6 out of 255 (2.4%) in any color channel at any point. It compares with the picture from practice, while this table compares with the finished canvas, so the two percentages aren’t directly comparable.
+The timer allows a difference of 6 out of 255 (2.4%) in any color channel at any point. It compares with the picture from practice, while this table compares with the finished canvas. We checked all three Compositor rounds against the picture from practice, and the largest differences were 3, 2 and 4 out of 255, so the timer kept to its limit. The picture from practice had a faint trace of the dialog too, which is why the traces in rounds 1 and 2 passed.
 
 | Compositor opening time            | PhotoCraft score |
 | ---------------------------------- | ---------------: |
