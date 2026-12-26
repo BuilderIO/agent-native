@@ -314,7 +314,6 @@ function sharedSpeed(slug: string, name: string) {
     return {
       source: "capcut",
       note: `FilmCraft got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${filmcraftNote} ${startScreens}`,
-      // This note already says which edition we timed.
       replacesSourceNote: true,
     };
   if (slug === "final-cut-pro" && name === "FilmCraft")
