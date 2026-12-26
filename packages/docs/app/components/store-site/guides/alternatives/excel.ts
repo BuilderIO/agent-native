@@ -246,7 +246,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Will GridCraft keep the macros in my file?",
-            a: "GridCraft’s command-line tool kept the macros in the files we edited. That result doesn’t tell us what the web version in Apps & Mods or the desktop app will save. **Keep the original workbook.**",
+            a: "**Keep the original workbook.** GridCraft’s web edition saved our calculator as an .xlsx file without its macros. Its command-line tool kept the macros in all six .xlsm files we could edit. It refused a seventh because the sheet was protected. We didn’t check the desktop window or run the saved macros in Excel.",
             sources: [
               [
                 "GridCraft’s file format notes",
