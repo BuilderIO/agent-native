@@ -545,6 +545,30 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open Find unindexed keys to see the list. Create each missing index starting with the listed columns, in the listed order.",
   },
+  "plannotator-check-overlaps": {
+    intro:
+      "Find draft edits that conflict on the same words before you send feedback. Only conflicts involving a deletion are flagged, since comments may overlap each other freely.",
+    points: [
+      "A button in the annotations panel header shows how many conflicting pairs there are.",
+      "Clicking it moves through each pair, underlining the shared words and outlining both annotation cards.",
+      "Press Escape to clear the highlight.",
+      "Works only with the pinned Plannotator version this mod targets. Other releases show no control.",
+    ],
+    howTo:
+      "Open the annotations panel and click the Check overlaps button to move from pair to pair.",
+  },
+  "plannotator-check-anchors": {
+    intro:
+      "Find links in the plan Markdown that go nowhere and jump straight to each one. This covers dead heading anchors and missing relative file links; external links are skipped.",
+    points: [
+      "A button shows how many dead links were found.",
+      "Clicking it selects the next dead link in the Markdown editor and scrolls to it.",
+      "Links inside code are ignored, and heading anchors are matched in GitHub style.",
+      "Works only with the pinned Plannotator version this mod targets. Other releases show no control.",
+    ],
+    howTo:
+      "Click the Check anchors button to move through the dead links one by one.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
