@@ -116,7 +116,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         intro:
           "Open PhotoCraft and **you’ll find most things where Photoshop puts them**. Try one of your own layered projects first and keep the original: Get installs the web edition, most of our examples come from the Mac app, and PhotoCraft is still in early alpha.",
         good: [
-          "**A teammate can carry on in Photoshop.** We changed the city name on a poster in PhotoCraft’s Mac app and saved a PSD. Photoshop could still edit the text, with its font, size and spacing intact.",
+          "**A teammate can carry on in Photoshop.** A city name changed on a poster in PhotoCraft’s Mac app stayed editable in Photoshop as a saved PSD, with its font, size and spacing intact.",
           "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and its documentation says it works offline.",
           "**You can go back to a cutout.** In PhotoCraft’s Mac app, we reopened a saved project and painted on the same mask again.",
         ],
