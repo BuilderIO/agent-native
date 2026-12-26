@@ -1048,11 +1048,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/loom": {
     "Agent-Native Clips": {
-      Compatibility: {
-        sentence:
-          "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
@@ -1610,6 +1605,11 @@ export const gradeReasons: Partial<
       },
     },
     Sibelius: {
+      Development: {
+        sentence:
+          "Scoring Notes dates Sibelius updates in eight of the 12 months we checked, but we couldn’t rule out a small patch in the other four, so there’s no grade.",
+        status: "No public record",
+      },
       Performance: {
         sentence:
           "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
@@ -1769,16 +1769,6 @@ export const gradeReasons: Partial<
         sentence:
           "We found dated Mail updates in April and July 2026, but couldn’t verify a full year of desktop releases.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm a few of its features, and they could change the grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t grade Superhuman’s features or development, so it has no overall grade.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence:
@@ -2148,11 +2138,6 @@ export const gradeReasons: Partial<
   },
   "reviews/clips": {
     "Agent-Native Clips": {
-      Compatibility: {
-        sentence:
-          "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for Loom and Agent-Native Clips.",
@@ -2870,6 +2855,11 @@ export const gradeReasons: Partial<
       },
     },
     Sibelius: {
+      Development: {
+        sentence:
+          "Scoring Notes dates Sibelius updates in eight of the 12 months we checked, but we couldn’t rule out a small patch in the other four, so there’s no grade.",
+        status: "No public record",
+      },
       Performance: {
         sentence:
           "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",

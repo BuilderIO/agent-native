@@ -4419,12 +4419,14 @@ const enUS = {
     levelExtensions: "Extensions",
     levelSettings: "Settings",
     fileCount: "{{passed}} of {{total}} files",
+    noImport: "Opening only · no import",
+    openingCount: "{{passed}} of {{total}} files, opening only",
     notYetGraded: "Not yet graded",
     noLongerAvailable: "No longer available",
     doesNotApply: "Doesn’t apply",
     reference: "Reference app",
     referenceNote:
-      "Reference app (—). This app defines the file format. Its Compatibility score of 100 counts toward Overall, but it isn’t a test result and doesn’t count toward the percentage tested.",
+      "Reference app (—). Its Compatibility score of 100 counts toward Overall, but it isn’t a test result and doesn’t count toward the percentage tested.",
     borderline: "borderline",
     borderlineNote:
       "{{column}} ({{app}}): This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",

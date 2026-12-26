@@ -4438,13 +4438,15 @@ const jaJP = {
     levelFullSource: "ソースコード全体",
     levelExtensions: "拡張機能",
     levelSettings: "設定",
+    noImport: "開く操作のみ · インポート不可",
+    openingCount: "{{total}} ファイル中 {{passed}} 件 · 開く操作のみ",
     fileCount: "{{total}} ファイル中 {{passed}} 件",
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",
     reference: "基準となるアプリ",
     referenceNote:
-      "基準となるアプリ（—）：ファイル形式を定めているのはこのアプリです。互換性の100点は総合に反映されますが、テスト結果ではないため、テスト済みの割合には含まれません。",
+      "基準となるアプリ（—）：互換性の100点は総合に反映されますが、テスト結果ではないため、テスト済みの割合には含まれません。",
     borderline: "ボーダーライン",
     borderlineNote:
       "{{column}}（{{app}}）：このグレードはボーダーラインです。1ラウンドを除くとスコアは {{low}} 〜 {{high}} です。",

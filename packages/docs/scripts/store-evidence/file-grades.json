@@ -61,16 +61,16 @@
     "label": "Published designs that came back complete",
     "total": 20,
     "passed": {
-      "drawDB": 2,
-      "ChartDB": 3
+      "drawDB": 2
     },
     "totals": {
-      "drawDB": 16,
-      "ChartDB": 10
+      "drawDB": 16
     },
     "notes": {
-      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people.",
-      "ChartDB": "3 of 10 published DBML designs opened in ChartDB 1.21.0 on Linux, opening only (December 26, 2026): every table in each file appeared in the diagram. The other seven did not open completely: one file held no tables, one file lost a table (55 of its 56 tables imported), two were refused for an invalid relationship, and three were refused by the DBML validator. We chose the 10 designs from public projects before we tested. This test opens a file; it does not save an edited copy back into dbdiagram.io."
+      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people."
+    },
+    "counts": {
+      "ChartDB": "3 of 9 published DBML designs opened with every table in ChartDB 1.21.0 on Linux, opening only. One design lost a table, two were refused for an invalid relationship and three failed validation. We left out a tenth file because it contained no tables."
     }
   },
   "audition": {
@@ -121,6 +121,15 @@
       "FilmCraft": "FilmCraft’s web edition (0.21.1) doesn’t support Premiere Pro projects (.prproj)",
       "Kdenlive": "Kdenlive 26.12.0 on Mac doesn’t support opening Premiere Pro project files (.prproj) directly",
       "Shotcut": "No way to open Premiere Pro projects"
+    }
+  },
+  "loom": {
+    "label": "Local MP4 previews, opening only",
+    "total": 12,
+    "openingOnly": true,
+    "passed": {},
+    "counts": {
+      "Agent-Native Clips": "11 of 12 MP4 recordings passed our preview check. Clips read the size and length of all 12, but one preview frame differed from the original. We made these recordings ourselves, so they don’t earn a letter."
     }
   },
   "capcut": {
@@ -234,6 +243,7 @@
     }
   },
   "miro": {
+    "openingOnly": true,
     "label": "Mermaid flowcharts opened as editable diagrams (opening only)",
     "total": 10,
     "passed": {
@@ -243,6 +253,7 @@
     "note": "Opening only. 10 of 10 published Mermaid flowchart files (.mmd, the format Miro exports for Mermaid diagrams) opened with their boxes and arrows right. We didn’t export boards from Miro itself, because our test account could only join an existing Miro team, and we didn’t check the return trip."
   },
   "lucidchart": {
+    "openingOnly": true,
     "label": "Lucidchart diagrams opened (opening only)",
     "total": 10,
     "passed": {},
@@ -390,25 +401,26 @@
       "FreeCAD": 0,
       "SolidCraft": 0
     },
-    "instead": {
+    "notes": {
       "FreeCAD": "FreeCAD 26.3.0 doesn’t support opening SOLIDWORKS parts (.sldprt): its code registers no handler for them, and it refused all 10 published parts we tried on Linux. An add-on importer needs the paid CAD Exchanger app, which we did not use.",
       "SolidCraft": "SolidCraft 0.73.0 doesn’t support opening SOLIDWORKS parts: its file guide lists no .sldprt reader, and it refused all 10 published parts we tried on Linux. The free Dutchman workshop plugin, marked Unverified on Dec 24, 2026, partly converted the one part we tried on a Mac earlier."
     }
   },
   "dropbox": {
-    "label": "Plain-folder files that arrived complete, opening only",
-    "total": 10,
-    "note": "Graded on 10 files published by other people (pictures, a CSV and PDFs from open-source projects) in one plain folder, as a person moving from Dropbox would bring. Opening only: reaching a copy back inside Dropbox needs a Dropbox account, so we did not test that leg for any app here.",
+    "openingOnly": true,
+    "label": "Files that arrived unchanged, opening only",
+    "total": 17,
+    "note": "We checked 17 published files from Pillow, Matplotlib and PDF.js, including six versions of one photograph. We compared file contents and paths in a folder with a subfolder on one Ubuntu 24.04 computer. We didn’t test Dropbox links, version history or transfers over the internet.",
     "passed": {
-      "Syncthing": 10,
-      "Nextcloud": 10
+      "Syncthing": 17,
+      "Nextcloud": 17
     },
     "notes": {
-      "Syncthing": "10 of 10 files, opening only. Syncthing 1.27.2 on Ubuntu 24.04 Linux brought the whole plain folder to a second copy on the same machine (loopback only), byte for byte, including a subfolder with a space in its name.",
-      "Nextcloud": "10 of 10 files, opening only. Nextcloud 31.0.14 on Ubuntu 24.04 Linux (our own scratch server on that machine) took the whole plain folder over WebDAV and handed every file back byte for byte, including a subfolder with a space in its name."
+      "Syncthing": "17 of 17 files, opening only. Syncthing 1.27.2 synced the folder between two local instances. Every file arrived byte for byte at the same relative path.",
+      "Nextcloud": "17 of 17 files, opening only. We copied the folder to a local Nextcloud 31.0.14.1 server over WebDAV and read every file back. All paths and contents matched."
     },
     "counts": {
-      "Google Drive": "We didn’t move the 10 test files into Google Drive, because that needs a Google account sign-in and we have no approved test account for it, so there’s no file count or grade for Drive here."
+      "Google Drive": "We couldn’t check this folder in Google Drive because we didn’t have a test account signed in."
     }
   },
   "sibelius": {
@@ -485,6 +497,7 @@
     }
   },
   "todoist": {
+    "openingOnly": true,
     "label": "Todoist CSV files opened with their task titles right (opening only)",
     "total": 10,
     "passed": {

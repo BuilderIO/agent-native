@@ -388,13 +388,19 @@ describe("docs agent web generation", () => {
           "](" + sitePathForLocale("/apps/mods/", locale) + ")",
         );
       }
-      const extras = Object.entries(published).map(([id, guide]) => ({
-        path: sitePathForLocale("/apps/mods/" + id + "/", locale),
-        intro: "intro" in guide ? guide.intro : undefined,
-        // oracle-change: the requirements appear together with the command.
-        requires:
-          "requires" in guide && isReleased(id) ? guide.requires : undefined,
-      }));
+      const extras = Object.entries(published).map(([id, guide]) => {
+        const mod = mods.find((entry) => entry.id === id);
+        return {
+          path: sitePathForLocale("/apps/mods/" + id + "/", locale),
+          // oracle-change: English benefit summaries replace the catalog intro. Other locales keep the translation.
+          intro:
+            (mod && modBenefits(mod.id, locale)?.intro) ??
+            ("intro" in guide ? guide.intro : undefined),
+          // oracle-change: the requirements appear together with the command.
+          requires:
+            "requires" in guide && isReleased(id) ? guide.requires : undefined,
+        };
+      });
       const introduced = extras.filter(({ intro }) => intro);
       const demanding = extras.filter(({ requires }) => requires);
       expect(introduced).not.toHaveLength(0);

@@ -693,7 +693,8 @@
   "Sibelius": {
     "source": "https://www.scoringnotes.com/tag/sibelius/",
     "counted": 12,
-    "released": 8
+    "released": 8,
+    "unknown": 4
   },
   "SolidCraft": {
     "source": "https://github.com/tangency-labs/solidcraft/releases",

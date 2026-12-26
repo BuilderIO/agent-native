@@ -21,7 +21,6 @@ import {
   currentReports,
   reportsNeeded,
 } from "../components/store-site/store-community-data";
-import { prices } from "../components/store-site/store-comparison-sources";
 import { storeApps } from "../components/store-site/store-content";
 import { development } from "../components/store-site/store-development";
 import {
@@ -322,43 +321,6 @@ function sourceSpeed(slug: string, name: string) {
   return { result, note: source?.trial?.gradeNotes?.[name] };
 }
 
-const identity = (name: string) =>
-  name.toLowerCase().replaceAll(/[^a-z0-9]/g, "");
-/** Every open source app we compare, under each name it goes by. */
-const comparedApps = new Set(
-  [
-    ...alternatives.flatMap(({ apps, slug }) => [
-      ...apps.flatMap(({ aliases = [] }) => aliases),
-      ...[
-        ...apps,
-        ...(alternativesGuide(slug)?.outside ?? []).filter(
-          ({ ungraded }) => !ungraded,
-        ),
-      ].flatMap(({ id, name }) => [id, name]),
-    ]),
-    ...reviews.flatMap(({ id, name }) => [id, name]),
-  ].map(identity),
-);
-const priceOf = (name: string) =>
-  (prices[name] ?? prices[name.replace(/^Adobe /, "")])?.label;
-/**
- * Why an original counts as 100 on files we haven’t measured. Only an app with
- * a paid plan that defines its own format does, and the plan has to be in our
- * prices. “Free tier” is one with paid plans beside it. An app we compare is
- * graded on its results alone.
- */
-export function referenceStandard(
-  slug: string,
-  name: string,
-  price = priceOf(name),
-) {
-  const compared = [slug, name].some((label) =>
-    comparedApps.has(identity(label)),
-  );
-  const paid = price?.startsWith("$") || price === "Free tier";
-  return paid && !compared ? standardFor(slug, name) : undefined;
-}
-
 // Both editions use the same fieldwork snapshot for scores and observations.
 // A review can add an app the guide leaves out.
 export function guideScores(guide: Comparison, review?: AppGuide) {
@@ -450,7 +412,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
     compatibility: fileGrade(guide.slug, guide.name),
-    standard: referenceStandard(guide.slug, guide.name),
+    standard: standardFor(guide.slug, guide.name),
     discontinued: originalGuide(guide.slug)?.discontinued,
   };
   if (review) return { rows, fieldwork, grid, original, originalScores };

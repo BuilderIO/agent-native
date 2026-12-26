@@ -28,6 +28,8 @@ type FileResults = Partial<
     {
       label: string;
       total: number;
+      /** All apps in a comparison use the same test. */
+      openingOnly?: boolean;
       /** When an app used a different number of files from the rest of the set. */
       totals?: Partial<Record<string, number>>;
       passed: Partial<Record<string, number>>;
@@ -61,6 +63,7 @@ export function fileGrade(
   return test && passed !== undefined
     ? {
         passed,
+        ...(test.openingOnly && { openingOnly: true }),
         total: test.totals?.[app] ?? test.total,
         label: test.label,
         // The set’s note says which files we tried. With no way to open them, we tried none.

@@ -17,6 +17,7 @@ import {
   borderlineNote,
   defaults,
   doesNotApply,
+  fileSample,
   missingFileNote,
   outsideOverall,
   pendingText,
@@ -512,8 +513,9 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
                 ? (r.project?.status ?? "No public record")
                 : (reason?.status ?? text.counted),
             );
-  const details =
-    files?.note || files?.detail
+  const details = files?.instead
+    ? [files.instead]
+    : files?.note || files?.detail
       ? [
           files.total > 0 &&
             `${files.label}: ${files.passed} of ${files.total}.`,
@@ -534,12 +536,11 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
     value,
     status,
     /** How many people’s reports are behind the grade, or counted so far. */
-    reports:
-      files?.total && !files.instead
-        ? `${files.passed} of ${files.total} files`
-        : field === "User feedback" && r.reports
-          ? r.reports + (r.reports === 1 ? " report" : " reports")
-          : undefined,
+    reports: files?.total
+      ? fileSample(files)
+      : field === "User feedback" && r.reports
+        ? r.reports + (r.reports === 1 ? " report" : " reports")
+        : undefined,
     details: details.filter(Boolean).join(" "),
   };
 }
@@ -600,7 +601,12 @@ function NarrowGrades({ item: r, hidden }: { item: Listed; hidden: boolean }) {
                   className="flex flex-wrap items-baseline justify-between gap-x-3"
                 >
                   <dt>{grade.field}</dt>
-                  <dd className="m-0 text-end">{shown(grade)}</dd>
+                  <dd className="m-0 text-end">
+                    {shown(grade)}
+                    {grade.field === "Compatibility" && grade.reports && (
+                      <span className="block">{grade.reports}</span>
+                    )}
+                  </dd>
                   {grade.details && (
                     <dd className="m-0 w-full leading-relaxed">
                       {grade.details}
