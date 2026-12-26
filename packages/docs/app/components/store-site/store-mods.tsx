@@ -90,7 +90,15 @@ function AppBadge({ app, size }: { app: ModAppId; size: number }) {
 }
 
 /** A mod’s icon with its app’s in the corner, which sets it apart from an app. */
-export function ModIcon({ mod, size = 52 }: { mod: Mod; size?: number }) {
+export function ModIcon({
+  mod,
+  size = 52,
+  showHost = true,
+}: {
+  mod: Mod;
+  size?: number;
+  showHost?: boolean;
+}) {
   return (
     <span className="relative shrink-0" style={{ width: size, height: size }}>
       <img
@@ -102,12 +110,14 @@ export function ModIcon({ mod, size = 52 }: { mod: Mod; size?: number }) {
         src={modIcon(mod)}
         alt=""
       />
-      <span
-        data-host-badge=""
-        className="absolute -end-1 -bottom-1 rounded-[26%] bg-[var(--b-bg-page)] p-0.5"
-      >
-        <AppBadge app={mod.app} size={Math.round(size * 0.42)} />
-      </span>
+      {showHost && (
+        <span
+          data-host-badge=""
+          className="absolute -end-1 -bottom-1 rounded-[26%] bg-[var(--b-bg-page)] p-0.5"
+        >
+          <AppBadge app={mod.app} size={Math.round(size * 0.42)} />
+        </span>
+      )}
     </span>
   );
 }

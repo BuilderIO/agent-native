@@ -16,11 +16,19 @@ import type {
 } from "./types";
 
 const heading = "m-0 text-xl font-medium tracking-tight leading-snug";
-// The text is on the left and its pictures are on the right. Phones stack them.
+// Text stays first in DOM for mobile flow and screen readers; desktop can flip
+// successive illustrated stories so media alternates sides cleanly.
 const beside =
   "grid min-w-0 scroll-mt-32 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-x-12";
+const besideFlipped =
+  "grid min-w-0 scroll-mt-32 gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-12";
 const column = "grid min-w-0 content-start gap-3.5";
-const picture = "grid min-w-0 content-start gap-4 lg:col-start-2";
+const textColumn = (flip: boolean) =>
+  column +
+  (flip ? " lg:col-start-2 lg:row-start-1" : " lg:col-start-1 lg:row-start-1");
+const mediaColumn = (flip: boolean) =>
+  "grid min-w-0 content-start gap-4 " +
+  (flip ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-2 lg:row-start-1");
 const paragraph =
   "m-0 max-w-[68ch] leading-relaxed text-[var(--b-text-secondary)]";
 const studyDivider = "border-t border-[var(--b-border-subtle)] pt-8 md:pt-10";
@@ -67,6 +75,7 @@ export function GuideStudies({ studies }: { studies: (Study | StoryStudy)[] }) {
   const t = useT();
   if (!studies.length) return null;
   const groups = groupStudies(studies);
+  let illustratedIndex = 0;
   return (
     <section
       id="workflows"
@@ -102,14 +111,15 @@ export function GuideStudies({ studies }: { studies: (Study | StoryStudy)[] }) {
           );
         }
         const { study } = group;
+        const flip = illustratedIndex++ % 2 === 1;
         return (
           <div key={study.id} className={divider}>
             {study.kind === "edit" ? (
-              <EditSection study={study} />
+              <EditSection study={study} flip={flip} />
             ) : study.kind === "story" ? (
-              <StorySection study={study} />
+              <StorySection study={study} flip={flip} />
             ) : (
-              <ImageSection study={study} />
+              <ImageSection study={study} flip={flip} />
             )}
           </div>
         );
@@ -182,9 +192,11 @@ function turns(blocks: StoryStudy["blocks"]) {
 function StorySection({
   study,
   soloText = false,
+  flip = false,
 }: {
   study: StoryStudy;
   soloText?: boolean;
+  flip?: boolean;
 }) {
   const rows = turns(study.blocks);
   const credit = study.credit && (
@@ -221,8 +233,11 @@ function StorySection({
         const clip = last ? study.clip : undefined;
         const pictured = pictures.length > 0 || Boolean(clip);
         return (
-          <div key={i} className={pictured ? beside : column}>
-            <div className={column}>
+          <div
+            key={i}
+            className={pictured ? (flip ? besideFlipped : beside) : column}
+          >
+            <div className={pictured ? textColumn(flip) : column}>
               {i === 0 && <h3 className={heading}>{study.heading}</h3>}
               {text.flatMap(paragraphs).map((parts, at) => (
                 <p
@@ -236,7 +251,7 @@ function StorySection({
               ))}
             </div>
             {pictured && (
-              <div className={picture}>
+              <div className={mediaColumn(flip)}>
                 {pictures.map(({ images, wide }, at) => (
                   <ImageRow key={at} beside images={images} wide={wide} />
                 ))}
@@ -252,11 +267,17 @@ function StorySection({
   );
 }
 
-function EditSection({ study }: { study: EditStudy }) {
+function EditSection({
+  study,
+  flip = false,
+}: {
+  study: EditStudy;
+  flip?: boolean;
+}) {
   const { original, more } = study;
   return (
-    <section id={study.id} className={beside}>
-      <div className={column}>
+    <section id={study.id} className={flip ? besideFlipped : beside}>
+      <div className={textColumn(flip)}>
         <h3 className={heading}>{study.heading}</h3>
         <p className={paragraph}>
           <Highlights text={study.result} />
@@ -283,7 +304,7 @@ function EditSection({ study }: { study: EditStudy }) {
           </div>
         )}
       </div>
-      <div className={picture}>
+      <div className={mediaColumn(flip)}>
         <ImageRow
           beside
           wide
@@ -297,10 +318,16 @@ function EditSection({ study }: { study: EditStudy }) {
   );
 }
 
-function ImageSection({ study }: { study: ImageStudy }) {
+function ImageSection({
+  study,
+  flip = false,
+}: {
+  study: ImageStudy;
+  flip?: boolean;
+}) {
   return (
-    <section id={study.id} className={beside}>
-      <div className={column}>
+    <section id={study.id} className={flip ? besideFlipped : beside}>
+      <div className={textColumn(flip)}>
         <h3 className={heading}>{study.heading}</h3>
         {study.prompt && (
           <blockquote className="m-0 max-w-[68ch] border-l-2 border-[var(--b-border-subtle)] pl-4 leading-relaxed">
@@ -314,7 +341,7 @@ function ImageSection({ study }: { study: ImageStudy }) {
         ))}
         {study.models && <p className={paragraph}>{study.models}</p>}
       </div>
-      <div className={picture}>
+      <div className={mediaColumn(flip)}>
         {study.images.length > 0 && (
           <ImageRow beside images={study.images} pairs={study.pairs} />
         )}
