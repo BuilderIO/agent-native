@@ -2,6 +2,7 @@ import {
   clipSlide,
   graphvizEdit,
   graphvizFormat,
+  graphvizNetwork,
   graphvizLayout,
 } from "../clips";
 import type { AppGuide } from "../types";
@@ -43,10 +44,7 @@ export const graphviz: AppGuide = {
   slides: [
     clipSlide(graphvizLayout),
     clipSlide(graphvizEdit),
-    {
-      src: "/store-preview/guides/graphviz-review/network-graphviz.webp",
-      alt: "The same cities in Graphviz Online as a loose network, with linked cities close together",
-    },
+    clipSlide(graphvizNetwork),
     {
       src: "/store-preview/guides/graphviz-review/spread-graphviz.webp",
       alt: "The same cities in Graphviz Online, spaced out so that no two circles touch",
