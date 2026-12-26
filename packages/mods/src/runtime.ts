@@ -263,14 +263,31 @@ function acquireLease(common: string) {
       }
     }
   }
+  const isStrictEnoent = (p: string) => {
+    try {
+      lstatSync(p);
+      return false;
+    } catch (err) {
+      return (err as NodeJS.ErrnoException).code === "ENOENT";
+    }
+  };
   const current = () => json(join(lock, "owner"));
   let acquired = false;
   try {
-    try {
-      renameSync(staging, lock);
-      acquired = true;
-    } catch (e) {
-      if (!existsSync(lock)) throw e;
+    let occupied = false;
+    // Never overwrite a preexisting empty writer/ directory; require strict ENOENT first.
+    if (isStrictEnoent(lock)) {
+      try {
+        renameSync(staging, lock);
+        acquired = true;
+      } catch (e) {
+        if (!existsSync(lock)) throw e;
+        occupied = true;
+      }
+    } else {
+      occupied = true;
+    }
+    if (occupied) {
       let dead = false;
       try {
         const old = current();
@@ -291,15 +308,19 @@ function acquireLease(common: string) {
           // All contenders for a dead generation use the same destination.
           check(/^[\da-f-]{36}$/.test(old.id), "Unknown lease", 3);
           const retired = join(parent, "dead-" + old.id);
-          if (current().id === old.id) renameSync(lock, retired);
-          renameSync(staging, lock);
-          acquired = true;
+          if (isStrictEnoent(retired) && current().id === old.id) {
+            renameSync(lock, retired);
+            if (isStrictEnoent(lock)) {
+              renameSync(staging, lock);
+              acquired = true;
+            }
+          }
         }
       } catch {
         // coercion-ok: treat unreadable or mismatched lease owner as live
         dead = false;
       }
-      if (!dead)
+      if (!acquired)
         throw new Failure(
           3,
           "Repository is busy or its lease cannot be verified",

@@ -2,7 +2,6 @@ import { spawn, spawnSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { once } from "node:events";
 import {
-  type Stats,
   closeSync,
   constants,
   cpSync,
@@ -701,7 +700,7 @@ interface LaunchArtifactManifest {
   path: string;
   files: Record<string, [string, string, string, string, string]>;
   symlinks: Record<string, [string, string, string]>;
-  dirs: string[];
+  dirs: Record<string, [string, string]>;
 }
 
 interface DirectoryIdentity {
@@ -775,7 +774,7 @@ function isStrictLaunchArtifactManifest(
   if (
     !isPlainObject(parsed.files) ||
     !isPlainObject(parsed.symlinks) ||
-    !Array.isArray(parsed.dirs)
+    !isPlainObject(parsed.dirs)
   )
     return false;
   for (const [rel, tuple] of Object.entries(parsed.files)) {
@@ -811,15 +810,17 @@ function isStrictLaunchArtifactManifest(
     )
       return false;
   }
-  const seenDirs = new Set<string>();
-  for (const dirRel of parsed.dirs as unknown[]) {
+  for (const [dirRel, tuple] of Object.entries(parsed.dirs)) {
+    if (!isValidTargetManifestPath(dirRel, true)) return false;
+    if (!Array.isArray(tuple) || tuple.length !== 2) return false;
+    const [dev, ino] = tuple as unknown[];
     if (
-      typeof dirRel !== "string" ||
-      !isValidTargetManifestPath(dirRel, true) ||
-      seenDirs.has(dirRel)
+      typeof dev !== "string" ||
+      !decimalIntRe.test(dev) ||
+      typeof ino !== "string" ||
+      !decimalIntRe.test(ino)
     )
       return false;
-    seenDirs.add(dirRel);
   }
   return true;
 }
@@ -908,7 +909,7 @@ function isStrictLaunchOwnerReceipt(
 const cargoProfileNameRe = /^[a-zA-Z0-9_-]+$/;
 const cargoHashedPkgRe = /^[a-zA-Z0-9_-]+-[0-9a-f]{16}$/;
 const cargoFingerprintTargetFileRe =
-  /^(?:dep-)?(?:lib|bin|test|example|bench)-([a-zA-Z0-9_-]+)(?:\.json)?$/;
+  /^(?:dep-)?(lib|bin|test|example|bench)-([a-zA-Z0-9_-]+)(?:\.json)?$/;
 const cargoFingerprintBuildScriptFiles = new Set([
   "build-script-build-script-build",
   "build-script-build-script-build.json",
@@ -2586,6 +2587,26 @@ function normalizeCargoCrateName(name: string) {
   return name.toLowerCase().replaceAll("-", "_");
 }
 
+function cargoFingerprintKindPrefix(kind: string): string | undefined {
+  if (
+    kind === "lib" ||
+    kind === "rlib" ||
+    kind === "dylib" ||
+    kind === "cdylib" ||
+    kind === "staticlib" ||
+    kind === "proc-macro"
+  )
+    return "lib";
+  if (
+    kind === "bin" ||
+    kind === "test" ||
+    kind === "example" ||
+    kind === "bench"
+  )
+    return kind;
+  return undefined;
+}
+
 function extractCargoProfileRoot(rel: string): string | undefined {
   const parts = rel.split("/");
   if (parts[0] !== "target" || parts.length < 3) return undefined;
@@ -2715,9 +2736,10 @@ function isVerifiedCargoArtifactFile(
     if (!allowedTargets) return false;
     if (file === "invoked.timestamp") return true;
     const targetMatch = cargoFingerprintTargetFileRe.exec(file);
-    if (targetMatch?.[1]) {
-      const targetNorm = normalizeCargoCrateName(targetMatch[1]);
-      return allowedTargets.has(targetNorm);
+    if (targetMatch?.[1] && targetMatch[2]) {
+      const kindPrefix = targetMatch[1];
+      const targetNorm = normalizeCargoCrateName(targetMatch[2]);
+      return allowedTargets.has(kindPrefix + ":" + targetNorm);
     }
     if (cargoFingerprintBuildScriptFiles.has(file)) {
       return reportedBuildCratesByProfile.has(crateKey);
@@ -2905,9 +2927,24 @@ function recordLauncherArtifacts(
             const profileRoot = extractCargoProfileRoot(rel);
             if (!profileRoot) continue;
             reportedProfileRoots.add(profileRoot);
-            addAllowedFingerprintTarget(profileRoot, pkgNorm, tgtNorm);
-            if (entry.kinds.includes("custom-build")) {
-              reportedBuildCratesByProfile.add(profileRoot + "\0" + pkgNorm);
+            const crateKey = profileRoot + "\0" + pkgNorm;
+            reportedProfileCrateKeys.add(crateKey);
+            for (const kind of entry.kinds) {
+              if (kind === "custom-build") {
+                reportedBuildCratesByProfile.add(crateKey);
+                if (!allowedFingerprintTargetsByPkg.has(crateKey)) {
+                  allowedFingerprintTargetsByPkg.set(crateKey, new Set());
+                }
+                continue;
+              }
+              const kindPrefix = cargoFingerprintKindPrefix(kind);
+              if (kindPrefix) {
+                addAllowedFingerprintTarget(
+                  profileRoot,
+                  pkgNorm,
+                  kindPrefix + ":" + tgtNorm,
+                );
+              }
             }
           }
         }
@@ -2987,7 +3024,7 @@ function recordLauncherArtifacts(
 
     const files: Record<string, [string, string, string, string, string]> = {};
     const symlinks: Record<string, [string, string, string]> = {};
-    const candidateDirs: string[] = [];
+    const candidateDirs = new Map<string, [string, string]>();
     const verifiedFileAncestors = new Set<string>();
     const stack: { abs: string; rel: string }[] = [{ abs: cwd, rel: "" }];
     while (stack.length) {
@@ -3001,17 +3038,24 @@ function recordLauncherArtifacts(
         const rel = current.rel ? current.rel + "/" + name : name;
         const topRoot = current.rel ? (current.rel.split("/")[0] ?? "") : name;
         const full = join(current.abs, name);
-        let stat: Stats;
+        let stat: ReturnType<typeof lstatSync>;
         try {
-          stat = lstatSync(full);
+          stat = lstatSync(full, { bigint: true });
         } catch {
           // coercion-ok: abort manifest recording if any entry cannot be statted
           return;
         }
         if (stat.isDirectory()) {
+          if (stat.isSymbolicLink()) return;
           if (!tracked.trackedAncestorDirs.has(rel)) {
             if (provenance.kind !== "cargo" || topRoot !== "target") return;
-            candidateDirs.push(rel);
+            const dirId = inspectNoFollowDirectoryHandle(
+              current.abs,
+              name,
+              full,
+            );
+            if (!dirId) return;
+            candidateDirs.set(rel, [dirId.dev, dirId.ino]);
           }
           stack.push({ abs: full, rel });
         } else if (stat.isFile()) {
@@ -3051,7 +3095,7 @@ function recordLauncherArtifacts(
     }
 
     // Every recorded untracked directory must either contain a verified Cargo artifact or be a standard Cargo structural dir.
-    for (const dirRel of candidateDirs) {
+    for (const dirRel of candidateDirs.keys()) {
       if (
         !verifiedFileAncestors.has(dirRel) &&
         !isAllowedCargoEmptyStructuralDir(dirRel, reportedProfileRoots)
@@ -3067,7 +3111,7 @@ function recordLauncherArtifacts(
       path: cwd,
       files,
       symlinks,
-      dirs: candidateDirs,
+      dirs: Object.fromEntries(candidateDirs),
     };
     // Revalidate ownersRoot immediately before writing and publish exclusively without overwriting.
     const ownersIdentity = inspectNoFollowDirectoryHandle(
@@ -3097,7 +3141,6 @@ function readArtifactManifest(
 ):
   | {
       manifest: LaunchArtifactManifest;
-      dirSet: Set<string>;
       dev: bigint;
       ino: bigint;
       sha256: string;
@@ -3135,7 +3178,6 @@ function readArtifactManifest(
       return undefined;
     return {
       manifest: parsed,
-      dirSet: new Set(parsed.dirs),
       dev: fdStat.dev,
       ino: fdStat.ino,
       sha256,
@@ -3196,7 +3238,6 @@ function inspectWorktreeCleanlinessAndBuildPlan(
     let loadedManifest:
       | {
           manifest: LaunchArtifactManifest;
-          dirSet: Set<string>;
           dev: bigint;
           ino: bigint;
           sha256: string;
@@ -3323,15 +3364,26 @@ function inspectWorktreeCleanlinessAndBuildPlan(
         const stat = lstatSync(fullPath, { bigint: true });
         if (stat.isDirectory()) {
           if (stat.isSymbolicLink()) return undefined;
+          let expectedArtifactDirIdentity: DirectoryIdentity | undefined;
           if (!tracked.trackedAncestorDirs.has(rel)) {
             if (topRoot !== "target") return undefined;
-            if (!loadedManifest || !loadedManifest.dirSet.has(rel))
+            if (
+              !loadedManifest ||
+              !Object.hasOwn(loadedManifest.manifest.dirs, rel)
+            )
               return undefined;
+            const expectedTuple = loadedManifest.manifest.dirs[rel];
+            if (!expectedTuple) return undefined;
+            expectedArtifactDirIdentity = {
+              dev: expectedTuple[0],
+              ino: expectedTuple[1],
+            };
           }
           const childIdentity = inspectNoFollowDirectoryHandle(
             current.abs,
             name,
             fullPath,
+            expectedArtifactDirIdentity,
           );
           if (!childIdentity) return undefined;
           planDirs.push({
@@ -3928,10 +3980,12 @@ function readReceiptWithIdentity(ownersRoot: string, receiptName: string) {
       fdStat.ino !== pathStat.ino
     )
       return undefined;
+    const raw = readFileSync(fd);
+    const sha256 = createHash("sha256").update(raw).digest("hex");
     const receipt = JSON.parse(
-      readFileSync(fd, "utf8"),
+      raw.toString("utf8"),
     ) as Partial<LaunchOwnerReceipt>;
-    return { receipt, dev: fdStat.dev, ino: fdStat.ino };
+    return { receipt, dev: fdStat.dev, ino: fdStat.ino, sha256 };
   } catch {
     // coercion-ok: fail closed when ownership receipt cannot be opened or parsed safely
     return undefined;
@@ -3958,7 +4012,12 @@ function verifyOwnedLaunchWorktree(
   const receiptName = commit + ".json";
   const loaded = readReceiptWithIdentity(ownersRoot, receiptName);
   if (!loaded) return undefined;
-  const { receipt, dev: receiptDev, ino: receiptIno } = loaded;
+  const {
+    receipt,
+    dev: receiptDev,
+    ino: receiptIno,
+    sha256: receiptSha256,
+  } = loaded;
   if (!isStrictLaunchOwnerReceipt(receipt, commit, launchDir, common))
     return undefined;
   const dirIdentity: DirectoryIdentity = {
@@ -4040,6 +4099,7 @@ function verifyOwnedLaunchWorktree(
     receiptName,
     receiptDev,
     receiptIno,
+    receiptSha256,
   };
 }
 
@@ -4059,15 +4119,17 @@ function verifyReceiptUnchanged(
     receiptName: string;
     receiptDev: bigint;
     receiptIno: bigint;
+    receiptSha256: string;
   },
   commit: string,
 ) {
   const loaded = readReceiptWithIdentity(ownersRoot, info.receiptName);
   if (!loaded) return false;
-  const { receipt, dev, ino } = loaded;
+  const { receipt, dev, ino, sha256 } = loaded;
   return (
     dev === info.receiptDev &&
     ino === info.receiptIno &&
+    sha256 === info.receiptSha256 &&
     Object.keys(receipt).length === launchOwnerReceiptKeys.size &&
     receipt.schemaVersion === 1 &&
     receipt.kind === "launch-worktree" &&
@@ -4504,7 +4566,7 @@ function retireOwnedReceipt(
     adminCommondir: string;
     adminOrigHead: string | null;
     adminLogsHeadSha256: string | null;
-    fileIdentity: { dev: bigint; ino: bigint };
+    fileIdentity: { dev: bigint; ino: bigint; sha256: string };
   },
 ) {
   retireOwnedJsonFile(
@@ -4595,6 +4657,7 @@ export function pruneUnusedLaunchCopies(
           receiptName: string;
           receiptDev: bigint;
           receiptIno: bigint;
+          receiptSha256: string;
         }
       >();
       const ownedLaunchGitDirs = new Set<string>();
@@ -5018,7 +5081,11 @@ export function pruneUnusedLaunchCopies(
                   adminCommondir: info.adminCommondir,
                   adminOrigHead: info.adminOrigHead,
                   adminLogsHeadSha256: info.adminLogsHeadSha256,
-                  fileIdentity: { dev: info.receiptDev, ino: info.receiptIno },
+                  fileIdentity: {
+                    dev: info.receiptDev,
+                    ino: info.receiptIno,
+                    sha256: info.receiptSha256,
+                  },
                 },
               );
               if (initialManifestSnapshot.present) {

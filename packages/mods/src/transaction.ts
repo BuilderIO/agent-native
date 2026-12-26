@@ -1,16 +1,21 @@
 import { randomUUID } from "node:crypto";
 import {
+  closeSync,
   constants,
   copyFileSync,
   existsSync,
+  fstatSync,
   linkSync,
   lstatSync,
   mkdirSync,
+  openSync,
   readFileSync,
+  readSync,
   realpathSync,
   readdirSync,
   renameSync,
   rmSync,
+  unlinkSync,
   writeFileSync,
 } from "node:fs";
 import { extname, join } from "node:path";
@@ -47,6 +52,63 @@ function lockIndex(scratch: string, pending: string) {
     if (code !== "ENOTSUP" && code !== "EPERM" && code !== "ENOSYS")
       throw error;
     copyFileSync(scratch, pending, constants.COPYFILE_EXCL);
+  }
+}
+
+function removeVerifiedLeaseScratchIndex(directory: string, name: string) {
+  let fd: number | undefined;
+  try {
+    const dirStat = lstatSync(directory);
+    if (
+      dirStat.isSymbolicLink() ||
+      !dirStat.isDirectory() ||
+      realpathSync(directory) !== directory
+    )
+      return;
+    const scratchPath = join(directory, name);
+    fd = openSync(scratchPath, constants.O_RDONLY | constants.O_NOFOLLOW);
+    const fdStat = fstatSync(fd, { bigint: true });
+    const pathStat = lstatSync(scratchPath, { bigint: true });
+    if (
+      pathStat.isSymbolicLink() ||
+      !fdStat.isFile() ||
+      fdStat.dev !== pathStat.dev ||
+      fdStat.ino !== pathStat.ino ||
+      fdStat.nlink !== 1n ||
+      pathStat.nlink !== 1n ||
+      fdStat.size < 12n
+    )
+      return;
+    const magic = Buffer.alloc(4);
+    const bytesRead = readSync(fd, magic, 0, 4, 0);
+    closeSync(fd);
+    fd = undefined;
+    // Git index files always begin with the 4-byte "DIRC" signature.
+    if (bytesRead !== 4 || magic.toString("ascii") !== "DIRC") return;
+    const liveStat = lstatSync(scratchPath, { bigint: true });
+    if (
+      liveStat.isSymbolicLink() ||
+      !liveStat.isFile() ||
+      liveStat.dev !== fdStat.dev ||
+      liveStat.ino !== fdStat.ino ||
+      liveStat.size !== fdStat.size ||
+      liveStat.mtimeNs !== fdStat.mtimeNs ||
+      liveStat.ctimeNs !== fdStat.ctimeNs ||
+      liveStat.mode !== fdStat.mode ||
+      liveStat.nlink !== 1n
+    )
+      return;
+    unlinkSync(scratchPath);
+  } catch {
+    // coercion-ok: preserve any scratch index whose Git header or single-link identity cannot be verified
+  } finally {
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        // coercion-ok: ignore close failure on scratch index descriptor
+      }
+    }
   }
 }
 
@@ -925,8 +987,9 @@ export function project(dir: string) {
         )
           discardInterrupted(abandoned, base);
       git(root, ["worktree", "add", "--quiet", "--detach", workspace, base]);
+      const scratchName = id + ".index";
       try {
-        return apply(op, join(directory, id + ".index"));
+        return apply(op, join(directory, scratchName));
       } catch (e) {
         if (
           !(e instanceof Failure && e.code === 4) &&
@@ -937,6 +1000,8 @@ export function project(dir: string) {
           rmSync(join(common, "agent-native", id + ".index"), { force: true });
         }
         throw e;
+      } finally {
+        removeVerifiedLeaseScratchIndex(directory, scratchName);
       }
     });
   }
@@ -965,82 +1030,87 @@ export function project(dir: string) {
         check(o.retry, "Interrupted operation. Start the change again.", 3);
         delete o.result;
       }
-      const scratch = join(directory, attempt + ".index");
-      if (o.retry) {
-        guard(o);
-        checkCandidate(o);
-        const next = o.steps[0];
-        const dir = o.workspace;
-        if (next && git(dir, ["diff", "--cached", "--name-only", o.cursor])) {
-          // Git may have applied the next patch before the writer stopped.
-          // Reproduce its staged state independently before accepting it on retry.
-          git(dir, ["read-tree", o.cursor], undefined, scratch);
-          if (!applyPatch(dir, next.patch, scratch)) {
-            // A conflict has no tree. Compare all merge stages and the
-            // staged delta, without reapplying over a user's resolution.
-            const stages = (index?: string) =>
-              git(dir, ["ls-files", "--unmerged", "-z"], undefined, index);
-            const changes = (index?: string) =>
-              git(
-                dir,
-                [
-                  "diff",
-                  "--cached",
-                  "--raw",
-                  "--no-abbrev",
-                  "--no-renames",
-                  "-z",
-                  o.cursor,
-                ],
-                undefined,
-                index,
-              );
-            const conflicts = stages(scratch);
-            const actual = stages();
-            if (conflicts !== actual) {
-              // A user may have already staged some resolutions. Recreate
-              // only those paths from disk, leaving any other draft distinct.
-              const names = (entries: string) =>
-                new Set(
-                  entries
-                    .split("\0")
-                    .filter(Boolean)
-                    .map((entry) => entry.slice(entry.indexOf("\t") + 1)),
+      const scratchName = attempt + ".index";
+      const scratch = join(directory, scratchName);
+      try {
+        if (o.retry) {
+          guard(o);
+          checkCandidate(o);
+          const next = o.steps[0];
+          const dir = o.workspace;
+          if (next && git(dir, ["diff", "--cached", "--name-only", o.cursor])) {
+            // Git may have applied the next patch before the writer stopped.
+            // Reproduce its staged state independently before accepting it on retry.
+            git(dir, ["read-tree", o.cursor], undefined, scratch);
+            if (!applyPatch(dir, next.patch, scratch)) {
+              // A conflict has no tree. Compare all merge stages and the
+              // staged delta, without reapplying over a user's resolution.
+              const stages = (index?: string) =>
+                git(dir, ["ls-files", "--unmerged", "-z"], undefined, index);
+              const changes = (index?: string) =>
+                git(
+                  dir,
+                  [
+                    "diff",
+                    "--cached",
+                    "--raw",
+                    "--no-abbrev",
+                    "--no-renames",
+                    "-z",
+                    o.cursor,
+                  ],
+                  undefined,
+                  index,
                 );
-              const pending = names(actual);
-              const resolved = [...names(conflicts)].filter(
-                (file) => !pending.has(file),
+              const conflicts = stages(scratch);
+              const actual = stages();
+              if (conflicts !== actual) {
+                // A user may have already staged some resolutions. Recreate
+                // only those paths from disk, leaving any other draft distinct.
+                const names = (entries: string) =>
+                  new Set(
+                    entries
+                      .split("\0")
+                      .filter(Boolean)
+                      .map((entry) => entry.slice(entry.indexOf("\t") + 1)),
+                  );
+                const pending = names(actual);
+                const resolved = [...names(conflicts)].filter(
+                  (file) => !pending.has(file),
+                );
+                if (resolved.length)
+                  git(dir, ["add", "--", ...resolved], undefined, scratch);
+              }
+              check(
+                conflicts &&
+                  stages(scratch) === actual &&
+                  changes(scratch) === changes(),
+                "Cannot replay the next mod. Review the candidate.",
+                3,
               );
-              if (resolved.length)
-                git(dir, ["add", "--", ...resolved], undefined, scratch);
+              reportConflict(o, next);
             }
+            const expected = git(dir, ["write-tree"], undefined, scratch);
             check(
-              conflicts &&
-                stages(scratch) === actual &&
-                changes(scratch) === changes(),
-              "Cannot replay the next mod. Review the candidate.",
+              !git(dir, ["diff", "--cached", "--name-only", expected]),
+              "Candidate has separate staged edits. Save them before retrying.",
               3,
             );
-            reportConflict(o, next);
+            next.automaticTree = expected;
+            o.verified = expected;
+          } else {
+            o.cursor = o.retry.cursor;
+            o.steps.unshift(o.retry.step);
+            o.verified = o.retry.verified;
           }
-          const expected = git(dir, ["write-tree"], undefined, scratch);
-          check(
-            !git(dir, ["diff", "--cached", "--name-only", expected]),
-            "Candidate has separate staged edits. Save them before retrying.",
-            3,
-          );
-          next.automaticTree = expected;
-          o.verified = expected;
-        } else {
-          o.cursor = o.retry.cursor;
-          o.steps.unshift(o.retry.step);
-          o.verified = o.retry.verified;
+          delete o.retry;
         }
-        delete o.retry;
+        // A killed Git child can leave a lock. Scope staging to this writer
+        // attempt so a retry never reuses or breaks another writer's lock.
+        return apply(o, scratch, mode);
+      } finally {
+        removeVerifiedLeaseScratchIndex(directory, scratchName);
       }
-      // A killed Git child can leave a lock. Scope staging to this writer
-      // attempt so a retry never reuses or breaks another writer's lock.
-      return apply(o, scratch, mode);
     });
   }
   function rollback() {

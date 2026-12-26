@@ -181,7 +181,11 @@ export function desktopApps(warnings: string[], only?: string) {
         "Invalid native editions manifest",
       );
       if (editionData.active !== undefined && editionData.active !== null) {
-        check(typeof editionData.active === "string", "Invalid native edition");
+        check(
+          typeof editionData.active === "string" &&
+            /^[a-f0-9-]{36}$/.test(editionData.active),
+          "Invalid native edition",
+        );
       }
     }
     const edition = editionData?.active;

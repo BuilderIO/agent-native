@@ -33,7 +33,7 @@ import {
   reconcileMacLsofOutput,
   retireOwnedJsonFile,
 } from "../src/apps.ts";
-import { rootOf } from "../src/runtime.ts";
+import { rootOf, withLease } from "../src/runtime.ts";
 
 const cli = join(import.meta.dirname, "..", "src", "cli.ts");
 const liveProcessInspection = collectRunningUsage() !== undefined;
@@ -2360,29 +2360,34 @@ test("pruneUnusedLaunchCopies rejects cross-crate fingerprints, corrupt-schema m
   );
   assert.equal(existsSync(positiveTargets.cwd), false);
 
-  // Isolated negative: cross-package target .fingerprint/app-bin-.../bin-app-bin.json must be rejected.
-  const crossPackage = runTargetsFixture(
+  // Isolated negatives: cross-package target .fingerprint/app-bin-.../bin-app-bin.json
+  // AND wrong target kind .fingerprint/app-bin-.../lib-editor.json (only bin reported) must be rejected.
+  for (const badFpRel of [
     "target/release/.fingerprint/app-bin-0123456789abcdef/bin-app-bin.json",
-  );
-  const crossReceipt = JSON.parse(readFileSync(receiptPath, "utf8"));
-  assert.equal(
-    existsSync(
-      join(
-        ownersDir,
-        added.commit + "-" + crossReceipt.generation + ".artifacts.json",
+    "target/release/.fingerprint/app-bin-0123456789abcdef/lib-editor.json",
+  ]) {
+    const crossPackage = runTargetsFixture(badFpRel);
+    const crossReceipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+    assert.equal(
+      existsSync(
+        join(
+          ownersDir,
+          added.commit + "-" + crossReceipt.generation + ".artifacts.json",
+        ),
       ),
-    ),
-    false,
-  );
-  assert.deepEqual(
-    pruneUnusedLaunchCopies(repo, {
-      keepCommit: removed.commit,
-      runningProcesses: () => ({ commands: [], cwds: [] }),
-    }).pruned,
-    [],
-  );
-  assert.equal(existsSync(crossPackage.extraPath), true);
-  git(repo, "worktree", "remove", "--force", crossPackage.cwd);
+      false,
+      "Expected manifest refusal for " + badFpRel,
+    );
+    assert.deepEqual(
+      pruneUnusedLaunchCopies(repo, {
+        keepCommit: removed.commit,
+        runningProcesses: () => ({ commands: [], cwds: [] }),
+      }).pruned,
+      [],
+    );
+    assert.equal(existsSync(crossPackage.extraPath), true);
+    git(repo, "worktree", "remove", "--force", crossPackage.cwd);
+  }
 
   // 1b. Build-script positive control (non-empty out_dir + verified output-build-script-build)
   //     followed by isolated negative cases (output-notes.json, dep-build-script-build-script-build.json).
@@ -2630,7 +2635,7 @@ test("pruneUnusedLaunchCopies enforces manifest continuity across passes, strict
             path: prepNoManifest.cwd,
             files: {},
             symlinks: {},
-            dirs: [],
+            dirs: {},
           }),
         );
       }
@@ -2754,4 +2759,146 @@ test("pruneUnusedLaunchCopies enforces manifest continuity across passes, strict
     added.commit,
   ]);
   assert.equal(existsSync(copyLease), false);
+});
+
+test("pruneUnusedLaunchCopies handles consecutive in-process leases, preexisting empty writer dirs, replacement artifact dirs, and empty switch-app edition IDs", (t) => {
+  const { root, home, repo, env, makeMod, createLauncherCopy } =
+    setupFixture(t);
+  const { common } = rootOf(repo);
+
+  // 1. Consecutive in-process lease acquisitions: apply mod via project().change(), launch-prepare,
+  //    remove mod via project().change(), and prune — all within one single Node process.
+  const modDir = makeMod("inproc");
+  const inProcRes = spawnSync(
+    process.execPath,
+    [
+      "--input-type=module",
+      "-e",
+      `import { load } from ${JSON.stringify(new URL("../src/packages.ts", import.meta.url).href)};
+       import { project } from ${JSON.stringify(new URL("../src/transaction.ts", import.meta.url).href)};
+       import { prepareLaunchWorktree, pruneUnusedLaunchCopies } from ${JSON.stringify(new URL("../src/apps.ts", import.meta.url).href)};
+       const mod = load(${JSON.stringify(modDir)});
+       const applied = project(${JSON.stringify(repo)}).change([mod]);
+       const prep = prepareLaunchWorktree(${JSON.stringify(repo)}, applied.commit);
+       prep.release();
+       const afterRemove = project(${JSON.stringify(repo)}).change([], ["inproc"]);
+       const pruned = pruneUnusedLaunchCopies(${JSON.stringify(repo)}, {
+         keepCommit: afterRemove.commit,
+         runningProcesses: () => ({ commands: [], cwds: [] }),
+       });
+       console.log(JSON.stringify({ appliedCommit: applied.commit, afterRemoveCommit: afterRemove.commit, launchCwd: prep.cwd, pruned: pruned.pruned }));`,
+    ],
+    { env, encoding: "utf8" },
+  );
+  assert.equal(inProcRes.status, 0, inProcRes.stderr || inProcRes.stdout);
+  const inProcData = JSON.parse(inProcRes.stdout);
+  const applied = { commit: inProcData.appliedCommit };
+  const afterRemove = { commit: inProcData.afterRemoveCommit };
+  assert.deepEqual(inProcData.pruned, [applied.commit]);
+  assert.equal(existsSync(inProcData.launchCwd), false);
+
+  // 2. Preexisting empty agent-native/writer/ directory must NOT be overwritten by acquireLease(),
+  //    preserving its original (dev, ino) intact.
+  const writerDir = join(common, "agent-native", "writer");
+  assert.equal(existsSync(writerDir), false);
+  mkdirSync(writerDir, { mode: 0o700 });
+  const beforeWriterStat = lstatSync(writerDir, { bigint: true });
+  assert.throws(
+    () => withLease(common, () => "unreachable"),
+    /Repository is busy or its lease cannot be verified/,
+  );
+  const afterWriterStat = lstatSync(writerDir, { bigint: true });
+  assert.equal(afterWriterStat.dev, beforeWriterStat.dev);
+  assert.equal(afterWriterStat.ino, beforeWriterStat.ino);
+  rmSync(writerDir, { recursive: true, force: true });
+
+  // 3. Replacing a recorded empty Cargo structural directory (target/release/deps/) with a new inode
+  //    must fail authorization and preserve both the worktree and the replacement directory.
+  const prepArtDir = prepareLaunchWorktree(repo, applied.commit);
+  const binRel =
+    process.platform === "win32"
+      ? "target/release/app-bin.exe"
+      : "target/release/app-bin";
+  const binPath = join(prepArtDir.cwd, binRel);
+  const depsDir = join(prepArtDir.cwd, "target", "release", "deps");
+  mkdirSync(depsDir, { recursive: true });
+  writeFileSync(binPath, "bin\n");
+  prepArtDir.recordArtifacts({
+    kind: "cargo",
+    reportedFiles: [binPath],
+    buildScriptOutDirs: [],
+  });
+  prepArtDir.release();
+
+  const movedDeps = join(root, "moved-original-deps");
+  renameSync(depsDir, movedDeps);
+  mkdirSync(depsDir, { mode: 0o700 });
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: afterRemove.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(prepArtDir.cwd), true);
+  assert.equal(existsSync(depsDir), true);
+  rmSync(depsDir, { recursive: true, force: true });
+  renameSync(movedDeps, depsDir);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: afterRemove.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [applied.commit],
+  );
+  assert.equal(existsSync(prepArtDir.cwd), false);
+
+  // 4. Isolated malformed switch-app editions.json ({"active":""} with absent installedAt) for
+  //    BOTH dbeaver and appflowy must emit a warning and fail closed during pruning.
+  const copySwitch = createLauncherCopy(applied.commit);
+  const fakeLauncherRoot = join(
+    home,
+    ".agent-native-desktop",
+    "userdata",
+    "launcher-packages",
+  );
+  const runPruneIsolated = () =>
+    spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { pruneUnusedLaunchCopies } from ${JSON.stringify(new URL("../src/apps.ts", import.meta.url).href)};
+         const res = pruneUnusedLaunchCopies(${JSON.stringify(repo)}, {
+           keepCommit: ${JSON.stringify(afterRemove.commit)},
+           runningProcesses: () => ({ commands: [], cwds: [] }),
+         });
+         console.log(JSON.stringify(res));`,
+      ],
+      { env, encoding: "utf8" },
+    );
+
+  for (const appId of ["dbeaver", "appflowy"]) {
+    const srcDir = join(fakeLauncherRoot, appId, "source");
+    mkdirSync(srcDir, { recursive: true });
+    writeFileSync(
+      join(srcDir, "editions.json"),
+      JSON.stringify({ active: "" }),
+    );
+    const blocked = runPruneIsolated();
+    assert.equal(blocked.status, 0, blocked.stderr || blocked.stdout);
+    assert.deepEqual(
+      JSON.parse(blocked.stdout).pruned,
+      [],
+      "Expected empty editions.json active ID to block pruning for " + appId,
+    );
+    assert.equal(existsSync(copySwitch), true);
+    rmSync(join(fakeLauncherRoot, appId), { recursive: true, force: true });
+  }
+
+  // Once malformed switch-app pointers are gone, pruning succeeds.
+  const unblocked = runPruneIsolated();
+  assert.equal(unblocked.status, 0, unblocked.stderr || unblocked.stdout);
+  assert.deepEqual(JSON.parse(unblocked.stdout).pruned, [applied.commit]);
+  assert.equal(existsSync(copySwitch), false);
 });
