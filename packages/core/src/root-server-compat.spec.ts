@@ -1,5 +1,5 @@
 import { createApp } from "h3";
-import { expect, it, vi } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 
 const agentChat = vi.hoisted(() => ({
   start: () => {},
@@ -24,7 +24,12 @@ vi.mock("./server/agent-chat-plugin.js", async () => {
 
 import { createAgentChatPlugin } from "./root-server-compat.js";
 
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 it("holds a WebMCP manifest request until agent chat has loaded and started", async () => {
+  vi.useFakeTimers();
   agentChat.started = new Promise<void>((resolve) => {
     agentChat.start = resolve;
   });
@@ -38,7 +43,7 @@ it("holds a WebMCP manifest request until agent chat has loaded and started", as
     answered = true;
     return response;
   });
-  await new Promise((resolve) => setTimeout(resolve, 20));
+  await vi.advanceTimersByTimeAsync(10);
   expect(answered).toBe(false);
 
   agentChat.start();
