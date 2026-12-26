@@ -30,6 +30,7 @@ import {
 } from "./components/store-site/store-app-descriptions";
 import { isReleased, storeApps } from "./components/store-site/store-content";
 import { listingCopy } from "./components/store-site/store-listing-copy";
+import { modBenefits } from "./components/store-site/store-mod-benefits";
 import { unlistedHosts } from "./components/store-site/store-mod-hosts";
 import { modSummary } from "./components/store-site/store-mods-copy";
 import { mods, modVideo } from "./components/store-site/store-mods-data";
@@ -347,8 +348,11 @@ describe("docs agent web generation", () => {
         const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
         const page = byPath.get(path);
         expect(page?.title).toContain(guide.task);
-        expect(page?.markdown).toContain(guide.workflow);
         const mod = mods.find((entry) => entry.id === id);
+        // oracle-change: Two English pages show one how-to line in place of the longer steps.
+        expect(page?.markdown).toContain(
+          (mod && modBenefits(mod.id, locale)?.howTo) ?? guide.workflow,
+        );
         const still = mod && modVideo(mod)?.alone;
         // oracle-change: A clip that plays alone shows its own still here too.
         expect(page?.markdown).toContain(

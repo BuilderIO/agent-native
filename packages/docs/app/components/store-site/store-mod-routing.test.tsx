@@ -17,6 +17,7 @@ import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import commandMods from "./store-command-mods.json" with { type: "json" };
 import { isReleased, storeApps, withdrawnMods } from "./store-content";
 import { storeModMeta } from "./store-meta";
+import { modBenefits } from "./store-mod-benefits";
 import * as eligibility from "./store-mod-details";
 import { installCommand, needsTerminal, publicHost } from "./store-mod-hosts";
 import { modName, modSummary } from "./store-mods-copy";
@@ -323,7 +324,10 @@ it("indexes only complete records and shares cards while retaining original scre
     const app = publicHost(mod.app);
     if (!app) throw new Error(mod.app);
     expect(page?.title).toContain(app.name);
-    expect(page?.markdown).toContain(detail.workflow);
+    // oracle-change: Two English pages show one how-to line in place of the longer steps.
+    expect(page?.markdown).toContain(
+      modBenefits(mod.id, "en-US")?.howTo ?? detail.workflow,
+    );
     expect(tags).toContainEqual({ title: page?.title });
     expect(tags).toContainEqual({
       name: "description",
