@@ -15,7 +15,7 @@ export const tinypngAlternatives: AlternativesGuide = {
       text: "Squoosh butterfly clip: we set the right side to eight colors on purpose.",
     },
   ],
-  lead: "**Choose MAZANOKE to compress a folder on your computer** or Squoosh to fine-tune one photo. Both work without uploading your pictures, and MAZANOKE avoids TinyPNG’s 5 MB limit.",
+  lead: "A shop needs hundreds of small product photos and one sharp cover image. The challenge is **keeping the detail that sells the product** without slowing down the page.",
   overview:
     "Keep TinyPNG for automatic WordPress uploads. If you choose your own formats, Squoosh previews AVIF and JPEG XL before you save.",
   original: {
@@ -56,7 +56,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         },
         {
           q: "Will TinyPNG’s free WordPress plug-in cover my whole site?",
-          a: "The 500 free credits each month cover about 100 pictures or 50 with conversion, according to TinyPNG. Every size WordPress creates uses a credit, so disable sizes you don’t need.",
+          a: "TinyPNG estimates that 500 free credits each month cover about 100 pictures or 50 with conversion. Every size WordPress creates uses a credit, so disable sizes you don’t need.",
           sources: [
             [
               "TinyPNG’s WordPress plug-in",

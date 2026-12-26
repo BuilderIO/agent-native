@@ -8,7 +8,7 @@ export const comfyui: AppGuide = {
   path: "/apps/reviews/comfyui/",
   title: "ComfyUI review: Is it worth leaving Midjourney for in 2027?",
   intro:
-    "A prompt still works, but ComfyUI gives you the steps Midjourney normally handles for you. That extra setup pays off when you want to repeat an edit.",
+    "ComfyUI lets you connect the steps that turn a prompt into a picture. The real test comes after the first product shot, when you need **the same edit across a catalog**.",
   description:
     "ComfyUI lets you save the steps behind a picture and reuse them for free. Is that worth the extra setup when you can start with a sentence in Midjourney?",
   edition: "Checked December 2026 · ComfyUI 0.49.0 documentation",
@@ -192,7 +192,7 @@ export const comfyui: AppGuide = {
   ],
   verdict: {
     intro:
-      "ComfyUI is a free tool for generating and editing images with steps you can save and reuse. **It suits people who repeat edits across a series**, while Midjourney is easier for trying a quick idea.",
+      "ComfyUI lets you connect the steps that turn a prompt into a picture. The real test comes after the first product shot, when you need **the same edit across a catalog**.",
     good: [
       "**You can bring your own style.** One user made a comic with a model trained on their own drawings.",
       "**Use one workflow for a whole catalog.** Set the size for a product photo and use a script to queue the rest.",

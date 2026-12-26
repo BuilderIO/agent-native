@@ -25,7 +25,7 @@ export const photoshop: OriginalGuide = {
     },
   ],
   plans:
-    "Adobe’s Photography plan includes Photoshop and Lightroom for $19.99 a month on an annual US plan, billed monthly. If you keep that plan for Lightroom, switching editors saves you nothing. Prices checked in December 2026.",
+    "Switching editors **saves you nothing** if you keep Adobe’s Photography plan for Lightroom. The US plan includes Photoshop and Lightroom for $19.99 a month, billed monthly with an annual commitment.\n\nPrices checked in December 2026.",
   choices: [
     {
       name: "Photopea",

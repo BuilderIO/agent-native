@@ -7,7 +7,7 @@ export const immich: AppGuide = {
   path: "/apps/reviews/immich/",
   title: "Immich review: Can it replace Google Photos in 2027?",
   intro:
-    "If you use Google Photos, the timeline and albums will look familiar. With the full version of Immich, your family also needs someone to run the server.",
+    "Immich lets you keep your family’s photos on your own drives. When the whole family uses it, you’re also taking on **the job of keeping everyone’s backups running**.",
   description:
     "The full version of Immich backs up phone photos to a server you run and lets you find them by face or description.",
   edition: "December 2026 · Immich 4.0.1 · Full version, from its guides",
@@ -17,7 +17,7 @@ export const immich: AppGuide = {
     "The full version puts your originals on a drive you own. You can give each family member a separate library on the same server.",
   verdict: {
     intro:
-      "Immich lets families organize photos on storage they manage themselves. **Choose the full version for phone backups and face search**, or the Agent-Native version to browse on one Linux computer.",
+      "Immich lets you keep your family’s photos on your own drives. When the whole family uses it, you’re also taking on **the job of keeping everyone’s backups running**.",
     good: [
       "**You can find a photo without remembering the date.** Immich’s guides describe how to name a face or search for a scene on your own server.",
       "**Add storage without a subscription.** You still pay for the computer, drives and electricity.",
@@ -88,7 +88,7 @@ export const immich: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Immich if you have a large library, a computer to host it and a backup plan.** Keep Google Photos if you’d rather avoid that work, or run both for a few months before deciding.",
+    "**Choose Immich if you can host and back up your library.** For phone backups and face search, run the full server.\n\nThe version here lets you browse on one Linux computer. Keep Google Photos if you’d rather leave server maintenance to someone else, or run both for a few months before deciding.",
   feedback:
     "This review draws on Immich’s guides, release notes and user reports. The phone, face and shared album pictures come from Immich. We took the timeline, album and lighthouse pictures on our own test server.",
   method: [

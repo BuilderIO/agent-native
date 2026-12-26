@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmatorAlternatives: AlternativesGuide = {
   slug: "pixelmator",
-  lead: "**Choose Compositor for quick photo edits on a recent Mac** or PhotoCraft for posters with editable text. Keep Pixelmator Pro if you need to reopen its projects.",
+  lead: "A free editor might cover your next poster or photo retouch. **What happens to the projects you’ve already saved in Pixelmator Pro?**",
   overview:
     "Neither alternative opened our Pixelmator Pro files. Keep the originals and check the text and colors in any Photoshop copies you make.",
   original: {
@@ -109,7 +109,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         "**Compositor combines photos, text and effects** on a Mac. Its optional MCP connection lets an AI assistant edit layers in the project you have open.",
       unique:
         "Compositor is **the closest of the two to a simple Mac app**. The options above the canvas change with the tool, so there are few panels to hunt through.",
-      good: "Compositor says its projects keep text and images editable alongside masks and color adjustments. It also lists background removal, Warp and RAW controls.",
+      good: "Compositor projects keep text and images editable alongside masks and color adjustments. You also get background removal, Warp and RAW controls.",
       bad: "**You need an Apple silicon Mac with macOS 26 or later.** There are no templates or pen tool for logos, and PSD export turns text into pixels and drops adjustment layers.\n\nCheck imported colors and line endings, too. A nebula turned yellow and a word lost its last letter until we widened its text box.",
       slides: [
         {
@@ -126,13 +126,13 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           "If you liked Pixelmator Pro because it left you alone with the picture, Compositor is the closer feel.",
         good: [
           "**There's little to learn.** The options above the canvas change with the tool, so you aren't digging through panels.",
-          "**You can bend a layer for free.** Compositor’s guide lists Warp.",
-          "**RAW photos have their own controls.** Its maker says you can adjust light and color before the photo goes into your design.",
+          "Use Warp to **bend a layer for free**.",
+          "**RAW photos have their own controls.** You can adjust light and color before the photo goes into your design.",
         ],
         bad: [
           "**It needs a recent Mac.** Compositor runs only on Apple silicon with macOS 26 or later.",
           "**Check colors and line endings in Photoshop files.** A nebula turned yellow, and we had to widen a text box to see the last letter of a word.",
-          "**Logo work is limited.** Compositor’s guide lists rectangles, ellipses and lines, but no pen tool for drawing your own shapes.",
+          "**Logo work is limited.** Compositor offers rectangles, ellipses and lines, but we couldn’t confirm a pen tool for custom shapes.",
         ],
         quotes: [
           {
@@ -195,7 +195,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         "**PhotoCraft’s Photoshop-style panels suit layered work**. Developers can inspect documents over MCP using its separate command-line app.",
       unique:
         "In **PhotoCraft’s Mac app**, we changed the city name on a poster and saved a PSD. The text was still editable in Photoshop.",
-      good: "PhotoCraft’s documentation describes how to edit in CMYK for print and run recorded steps over a folder of images. **It also lists a pen tool for logos and a version for older Intel Macs.**",
+      good: "PhotoCraft can edit in CMYK for print and run recorded steps over a folder of images. It also has a pen tool for logos and **runs on older Intel Macs**.",
       bad: "**Save often and keep copies because PhotoCraft is in early alpha.** Cutouts needed cleanup on the Mac, and there’s no AI enlargement tool.",
       slides: [
         clipSlide(photocraftBrightness),
@@ -211,7 +211,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           "PhotoCraft’s panels will look familiar if you use Photoshop. We checked poster edits and cutouts on the Mac, while Get installs the web app.",
         good: [
           "**You can send editable type back to Photoshop.** We changed a city name in PhotoCraft and could still edit it in the PSD in Photoshop.",
-          "**Its documentation covers CMYK printing and recording steps to run on a folder.** Some Photoshop actions won’t load fully.",
+          "You can **edit in CMYK for print** and record steps to run on a folder. Some Photoshop actions won’t load fully.",
           "**It runs almost anywhere.** There are versions for Windows, Linux and both Intel and Apple silicon Macs.",
         ],
         bad: [

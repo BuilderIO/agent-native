@@ -19,10 +19,10 @@ export const figcraft: AppGuide = {
   description:
     "FigCraft is a free, open-source design app that runs offline. It covers drawing, prototypes and developer handoff, but a Figma copy can lose notes and pattern fills.",
   intro:
-    "FigCraft lets you design websites and prototype apps offline for free. It works best for solo projects where nobody needs an editable Figma file.",
+    "FigCraft lets you design websites and build clickable prototypes offline for free. The challenge comes when a team needs **the same button to stay in sync across files**.",
   verdict: {
     intro:
-      "FigCraft is a free app for designing websites and building clickable prototypes offline. **It suits solo designers better than teams** who need to edit together or share components across files.",
+      "FigCraft lets you design websites and build clickable prototypes offline for free. The challenge comes when a team needs **the same button to stay in sync across files**.",
     good: [
       "**Try a flow before you build it.** Link your screens and click through them to spot a missing step.",
       "**Change a repeated part once.** Edit the main component and its linked copies follow.",
