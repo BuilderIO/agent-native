@@ -200,9 +200,9 @@ const ptBR = {
         alt: "Everyday Card filtrada para mostrar três pares de pagamentos iguais a um cinema, um posto de combustível e um mercado.",
       },
       "mailcraft-split-inbox": {
-        task: "Leia primeiro as mensagens pessoais e deixe as newsletters para depois",
+        task: "Experimente abas separadas na caixa de entrada de exemplo do MailCraft",
         workflow:
-          "Abra o menu By Date acima das mensagens e escolha Split inbox. Alterne entre Direct e Lists no topo da caixa de entrada. Leia primeiro as mensagens pessoais e depois as newsletters e os avisos automáticos. Pressione Esc para ver tudo junto de novo. Suas mensagens continuam onde estão.",
+          "Na caixa de entrada de exemplo, abra o menu By Date e escolha Split inbox. Alterne entre Direct e Lists acima das mensagens. Pressione Esc para ver todas as mensagens de exemplo juntas novamente sem movê-las.",
         alt: "Caixa de entrada de exemplo do MailCraft na aba Direct, com mensagens de colegas e sem newsletters.",
         detailAlt:
           "A mesma caixa de entrada na aba Lists, com newsletters e avisos automáticos.",
@@ -900,7 +900,7 @@ const ptBR = {
       "notecraft-find-broken-links":
         "Encontre links para páginas ausentes na parte do caderno em que você está pesquisando.",
       "mailcraft-split-inbox":
-        "Separe listas de discussão e avisos automáticos das conversas diretas na sua Caixa de Entrada.",
+        "Experimente as abas Direct e Lists na caixa de entrada de exemplo do MailCraft. Você pode importar arquivos .eml e .mbox salvos, mas não pode conectar uma caixa de entrada ao vivo aqui.",
       "mailcraft-check-audience":
         "Destaque destinatários adicionados desde a resposta anterior junto com verificações de endereços externos e parecidos em Responder a todos.",
       "figcraft-explode-layers":

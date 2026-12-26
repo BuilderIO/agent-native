@@ -1,0 +1,1700 @@
+{
+  "units": {
+    "app:opendesign:overview": {
+      "h": "b06314c0ff2f",
+      "t": "OpenDesign のローカル版でプロトタイプを確認し、個々の要素に質問を残すことができます。"
+    },
+    "app:opendesign:features.0": {
+      "h": "08b248c9b039",
+      "t": "コードを確認します"
+    },
+    "app:opendesign:features.1": {
+      "h": "13e2ba87b71c",
+      "t": "要素にコメントをピン留めします"
+    },
+    "app:opendesign:features.2": {
+      "h": "3a6037b7a57a",
+      "t": "デザインテンプレートを閲覧します"
+    },
+    "app:pireel:overview": {
+      "h": "c44350bbb1c5",
+      "t": "タイムライン上でクリップをトリミングして並べ替え、最初のビデオクリップに字幕を手動で追加して、MP4 にエクスポートします。このビルドにはホスト型 AI や自動文字起こしはありません。"
+    },
+    "app:pireel:features.0": {
+      "h": "017f2ccea45d",
+      "t": "ビデオクリップをインポートします"
+    },
+    "app:pireel:features.1": {
+      "h": "4e7ebc4845c2",
+      "t": "字幕テキストを編集します"
+    },
+    "app:pireel:features.2": {
+      "h": "8540dafed579",
+      "t": "MP4 にエクスポートします"
+    },
+    "app:presenton:overview": {
+      "h": "80c90d480144",
+      "t": "Presenton のローカル版でスライドを手動で作成したり、このローカル版で設定したモデルを使ったりできます。"
+    },
+    "app:presenton:features.0": {
+      "h": "670f81b5033d",
+      "t": "スライドのテキストを編集します"
+    },
+    "app:presenton:features.1": {
+      "h": "c6ed191c18ee",
+      "t": "レイアウトを変更します"
+    },
+    "app:presenton:features.2": {
+      "h": "83e252c4f199",
+      "t": "アウトラインを確認します"
+    },
+    "app:audacity:overview": {
+      "h": "1305a234d075",
+      "t": "Apple シリコン搭載の Mac で、オフラインでマルチトラックオーディオを録音・編集します。このエディションでは外部プラグインとクラウド共有はオフになっています。"
+    },
+    "app:audacity:features.0": {
+      "h": "3d925b3ca5d9",
+      "t": "複数のトラックを録音します"
+    },
+    "app:audacity:features.1": {
+      "h": "2c76640ccf0d",
+      "t": "波形でクリップをトリミングします"
+    },
+    "app:audacity:features.2": {
+      "h": "9737dced0a21",
+      "t": "組み込みエフェクトを適用します"
+    },
+    "app:chrome-devtools:overview": {
+      "h": "8e0b5a703a4c",
+      "t": "別のセッションで Chromium DevTools の隣にローカルページを調べることができます。個人のブラウザープロファイルは別に保たれます。"
+    },
+    "app:chrome-devtools:features.0": {
+      "h": "10abb61f94f7",
+      "t": "要素と計算後のスタイルを確認します"
+    },
+    "app:chrome-devtools:features.1": {
+      "h": "583f37c20a28",
+      "t": "コンソールメッセージとネットワークリクエストを読みます"
+    },
+    "app:chrome-devtools:features.2": {
+      "h": "4e23311f4a99",
+      "t": "プリセット幅でレスポンシブなレイアウトを確認します"
+    },
+    "app:codeedit:overview": {
+      "h": "3cc3069ed902",
+      "t": "Apple シリコン搭載の Mac でネイティブの Swift エディターを使いプロジェクトを編集します。他の CodeEdit コピーと、最近使ったプロジェクトや一部の macOS 設定を共有することもできます。"
+    },
+    "app:codeedit:features.0": {
+      "h": "97000dfad128",
+      "t": "プロジェクトツリーをナビゲートします"
+    },
+    "app:codeedit:features.1": {
+      "h": "0b0c62e5dca0",
+      "t": "分割エディターでファイルを比較します"
+    },
+    "app:codeedit:features.2": {
+      "h": "ef777ec97803",
+      "t": "統合ターミナルでコマンドを実行します"
+    },
+    "app:compositor:overview": {
+      "h": "afcadc8a9193",
+      "t": "macOS 26 以降を実行している Apple シリコン搭載の Mac で、ズーム可能なキャンバス上に画像を並べます。最近使ったファイルは他の Compositor コピーに表示される場合があります。"
+    },
+    "app:compositor:features.0": {
+      "h": "9daf765fac5c",
+      "t": "レイヤーで画像を合成します"
+    },
+    "app:compositor:features.1": {
+      "h": "5ad9c12b66a6",
+      "t": "細部作業のためにズームインします"
+    },
+    "app:compositor:features.2": {
+      "h": "eb333ef82f0e",
+      "t": "組み込み Navigator でキャンバス全体を見渡せます"
+    },
+    "app:helio:overview": {
+      "h": "6861c1c3d104",
+      "t": "Apple シリコン搭載の Mac でピアノロール上にメロディーをスケッチし、MIDI パートを編曲します。書き進めながらスケールのハイライトを確認できます。"
+    },
+    "app:helio:features.0": {
+      "h": "99bcd582617d",
+      "t": "複数の MIDI トラックを編曲します"
+    },
+    "app:helio:features.1": {
+      "h": "f340db93b783",
+      "t": "自分のメロディーに合うスケールを選びます"
+    },
+    "app:helio:features.2": {
+      "h": "e2c1533ebe70",
+      "t": "楽曲の以前のバージョンを見直します"
+    },
+    "app:immich:overview": {
+      "h": "2f139f68f46a",
+      "t": "Linux x64 上で写真とビデオのプライベートなライブラリを閲覧します。Immich はライブラリをこのコンピューター上に保持します。"
+    },
+    "app:immich:features.0": {
+      "h": "7b425a4bb45c",
+      "t": "タイムラインで写真を閲覧します"
+    },
+    "app:immich:features.1": {
+      "h": "6f58934fdf5b",
+      "t": "写真をアルバムにグループ化します"
+    },
+    "app:immich:features.2": {
+      "h": "02b6899f64e1",
+      "t": "簡単にアクセスできるようにお気に入りをマークします"
+    },
+    "app:lapce:overview": {
+      "h": "0b6f8cedda11",
+      "t": "Apple シリコン搭載の Mac で言語サーバーサポートを備えた Rust エディターでコードを書きます。Vim コントロールをオンにすれば、キーボードから手を離さずに移動できます。"
+    },
+    "app:lapce:features.0": {
+      "h": "c87b2ad9d94f",
+      "t": "ワークスペース内のファイルをナビゲートします"
+    },
+    "app:lapce:features.1": {
+      "h": "dd0cde7cd23d",
+      "t": "Vim キーバインディングで編集します"
+    },
+    "app:lapce:features.2": {
+      "h": "50ed35d6a291",
+      "t": "一致する括弧をハイライトします"
+    },
+    "app:musescore:overview": {
+      "h": "619f42b93a50",
+      "t": "Apple シリコン搭載の Mac で楽譜を書き、結果を聞くことができます。1 楽器の楽譜を始めたり、アンサンブル向けにパートを編曲したりできます。"
+    },
+    "app:musescore:features.0": {
+      "h": "02170e99fe4c",
+      "t": "楽譜の楽器を選びます"
+    },
+    "app:musescore:features.1": {
+      "h": "b2b1afab25bd",
+      "t": "リードシートとギタータブ譜を作成します"
+    },
+    "app:musescore:features.2": {
+      "h": "889bed179925",
+      "t": "編集しながらパートを再生します"
+    },
+    "app:opendaw:overview": {
+      "h": "a82309ad8001",
+      "t": "マルチトラックスタジオでオーディオと MIDI を編曲します。この最初のビルドは、ビルドのためにすでに Node.js と nightly の Rust ツールチェーンをセットアップしている開発者向けです。"
+    },
+    "app:opendaw:features.0": {
+      "h": "0400c7250e98",
+      "t": "ピアノロールでメロディーを編集します"
+    },
+    "app:opendaw:features.1": {
+      "h": "abe9146a9d5e",
+      "t": "シンセサイザーやサンプラーでトラックをミックスします"
+    },
+    "app:opendaw:features.2": {
+      "h": "1e37e0d2b9c5",
+      "t": "Strip silence で静かな箇所をトリミングします"
+    },
+    "app:rustyfiles:overview": {
+      "h": "b55ceaf41641",
+      "t": "macOS 26 以降を実行している Apple シリコン搭載の Mac で、ファイルをタイル表示またはリスト表示で閲覧します。近くの共有と自動整理はオフになっています。"
+    },
+    "app:rustyfiles:features.0": {
+      "h": "19d0e79f23af",
+      "t": "パスバーを使ってフォルダ間を移動します"
+    },
+    "app:rustyfiles:features.1": {
+      "h": "f72b44214975",
+      "t": "写真とビデオをタイルとして閲覧します"
+    },
+    "app:rustyfiles:features.2": {
+      "h": "ef15cb7c02eb",
+      "t": "コントラストを高めるためにソリッドなウィンドウを使います"
+    },
+    "app:storybook:overview": {
+      "h": "ec890ced8722",
+      "t": "コーディングエージェントの隣で起動中のローカル Storybook を開きます。ローカルアドレスを入力すれば、隔離されたタブでコンポーネントストーリーを確認できます。"
+    },
+    "app:storybook:features.0": {
+      "h": "79eb1bcf3fe0",
+      "t": "個々のコンポーネントのストーリーを閲覧します"
+    },
+    "app:storybook:features.1": {
+      "h": "a71926bd6731",
+      "t": "インタラクティブコントロールで props を変更します"
+    },
+    "app:storybook:features.2": {
+      "h": "30bd243c7337",
+      "t": "さまざまなビューポート幅でコンポーネントを確認します"
+    },
+    "app:design:overview": {
+      "h": "fb6d7f12a0eb",
+      "t": "Agent-Native Design は、無限のキャンバス上でアプリを構築するための Figma のオープンソース代替案です。プロンプト、ビジュアルリファレンス、または HTML ページから始め、どれか 1 つに決める前にアイデアを並べて比較できます。"
+    },
+    "app:design:features.0": {
+      "h": "9a8342fa6a7b",
+      "t": "無限のキャンバス上でアプリを構築します"
+    },
+    "app:design:features.1": {
+      "h": "5aebbab55924",
+      "t": "プロンプト、リファレンス、または HTML ページから始めます"
+    },
+    "app:design:features.2": {
+      "h": "7f21063c4508",
+      "t": "デザインアイデアを並べて比較します"
+    },
+    "app:design:features.3": {
+      "h": "639c4948bd92",
+      "t": "キャンバス上またはチャットでアプリを洗練させます"
+    },
+    "app:design:features.4": {
+      "h": "b4f74748bc89",
+      "t": "エディターの任意の部分の変更をエージェントに依頼します"
+    },
+    "app:clips:overview": {
+      "h": "ed2e4bde73e2",
+      "t": "Agent-Native Clips は、ウォークスルー、デモ、フィードバックを録画するための Loom のオープンソース代替案です。画面上の内容を一度説明すれば、チームメンバーが都合のよいときに視聴できるリンクを送信できます。"
+    },
+    "app:clips:features.0": {
+      "h": "22aba20face6",
+      "t": "説明しながら画面を録画します"
+    },
+    "app:clips:features.1": {
+      "h": "13615f93c6d5",
+      "t": "チームメンバーが視聴できるリンクとしてクリップを共有します"
+    },
+    "app:clips:features.2": {
+      "h": "bbd9795ebc52",
+      "t": "トランスクリプトを検索して該当箇所を見つけます"
+    },
+    "app:clips:features.3": {
+      "h": "3dbbdbdee85f",
+      "t": "再生し直さずに必要な部分へスキップします"
+    },
+    "app:clips:features.4": {
+      "h": "9fcb6cff19b7",
+      "t": "Clips の動作のカスタマイズをエージェントに依頼します"
+    },
+    "app:mail:overview": {
+      "h": "c426659241d1",
+      "t": "Agent-Native Mail は、会話を読んだり、返信したり、フォローアップしたりするための Superhuman の無料代替案です。対応が必要なメッセージが前面に来るため、忙しい受信トレイも整理しやすくなります。"
+    },
+    "app:mail:features.0": {
+      "h": "301a305eb80c",
+      "t": "返信を履歴の隣に保ちながら会話を読みます"
+    },
+    "app:mail:features.1": {
+      "h": "4cf08bfb7088",
+      "t": "対応が必要なメッセージを前面に表示します"
+    },
+    "app:mail:features.2": {
+      "h": "1045c0a09be3",
+      "t": "キーボードを使ってキューを処理していきます"
+    },
+    "app:mail:features.3": {
+      "h": "b053ae34c7f8",
+      "t": "特定の会話へすぐに移動します"
+    },
+    "app:mail:features.4": {
+      "h": "bedaff27df26",
+      "t": "履歴全体を見ながら返信します"
+    },
+    "app:calendar:overview": {
+      "h": "9885f3ac3f5a",
+      "t": "Agent-Native Calendar は、1 週間の予定を立てたり、空き時間を共有したりするための Google Calendar の無料代替案です。会議がどう収まるか確認し、その後、予約可能な時間帯からゲストに枠を選んでもらえます。"
+    },
+    "app:calendar:features.0": {
+      "h": "d318befc9fe2",
+      "t": "スケジュールと招待を 1 か所で確認します"
+    },
+    "app:calendar:features.1": {
+      "h": "9c9deadbbd42",
+      "t": "同僚と合う時間を見つけます"
+    },
+    "app:calendar:features.2": {
+      "h": "d5961973adbb",
+      "t": "予約可能な時間帯からゲストに選んでもらえます"
+    },
+    "app:calendar:features.3": {
+      "h": "5ce117c45061",
+      "t": "Google Calendar と接続して変更を同期し続けます"
+    },
+    "app:calendar:features.4": {
+      "h": "ec3100ab1276",
+      "t": "1 週間がどう組み立てられているか確認します"
+    },
+    "app:appflowy:overview": {
+      "h": "725e282d06be",
+      "t": "AppFlowy は、Notion の無料のオープンソース代替案で、自分の Mac 上にメモ、ドキュメント、データベースを保持できます。アカウントやサーバーは不要なため、書いた内容はすべてコンピューター上でプライベートに保たれます。"
+    },
+    "app:appflowy:features.0": {
+      "h": "f36acbbe4bee",
+      "t": "Mac 上でメモやドキュメントを作成します"
+    },
+    "app:appflowy:features.1": {
+      "h": "53becc4fc8fa",
+      "t": "データベースで情報を整理します"
+    },
+    "app:appflowy:features.2": {
+      "h": "27766bcfe4c8",
+      "t": "アカウントやサーバーなしで作業します"
+    },
+    "app:appflowy:features.3": {
+      "h": "b25790e067c7",
+      "t": "コンテンツをコンピューター上でプライベートに保ちます"
+    },
+    "app:appflowy:features.4": {
+      "h": "30334d57f6ca",
+      "t": "オープンソースコードからプライベートなエディションを構築します"
+    },
+    "app:memos:overview": {
+      "h": "a12e10738cdf",
+      "t": "Memos は、手早く考えを記録するための Apple Notes のオープンソース代替案です。1 行か 2 行でメモを書き、タグを付け、後で検索して見つけられます。これらはすべて Mac 上にプライベートに保存されます。"
+    },
+    "app:memos:features.0": {
+      "h": "fba0cca6d35c",
+      "t": "1 行か 2 行でメモを記録します"
+    },
+    "app:memos:features.1": {
+      "h": "ec8eb77e086a",
+      "t": "#topics でメモにタグを付けます"
+    },
+    "app:memos:features.2": {
+      "h": "954653055148",
+      "t": "メモに画像やファイルを添付します"
+    },
+    "app:memos:features.3": {
+      "h": "c15ed9dd4b3b",
+      "t": "検索で任意のメモを再度見つけます"
+    },
+    "app:memos:features.4": {
+      "h": "22d7c24fcaa7",
+      "t": "メモをプライベートなローカルデータベースに保持します"
+    },
+    "app:open-webui:overview": {
+      "h": "b05ed8de205a",
+      "t": "Open WebUI では、自分の Mac 上でモデルとチャットしたり、プロバイダーに接続したりできます。リモートモデルを使う場合、メッセージはそのプロバイダーに送信されます。コードは公開されていますが、30 日間の期間内に 50 人を超えるグループは、書面による許可を得るかライセンスを購入しない限り、名前とロゴを使い続けなければなりません。"
+    },
+    "app:open-webui:features.0": {
+      "h": "890aeb58b992",
+      "t": "自分で実行するモデルとチャットします"
+    },
+    "app:open-webui:features.1": {
+      "h": "5e787a8fb910",
+      "t": "すでに使っているプロバイダーに接続します"
+    },
+    "app:open-webui:features.2": {
+      "h": "49c4fe237896",
+      "t": "会話をプライベートなローカルデータベースに保持します"
+    },
+    "app:open-webui:features.3": {
+      "h": "f7297045594a",
+      "t": "プロンプトやメモを後で使えるように保存します"
+    },
+    "app:zen:overview": {
+      "h": "28355fbc9341",
+      "t": "Zen Browser は、Firefox をベースにした Arc の無料のオープンソース代替案です。プロジェクトごとに別々のワークスペースを保持し、作業位置を失わずに下書きの隣にリファレンスを開けます。"
+    },
+    "app:zen:features.0": {
+      "h": "eec06deda9fb",
+      "t": "プロジェクトごとにワークスペースを保持します"
+    },
+    "app:zen:features.1": {
+      "h": "28b7ab8b4ac7",
+      "t": "Split View で下書きの隣にリファレンスを開きます"
+    },
+    "app:zen:features.2": {
+      "h": "bdc6b5555039",
+      "t": "Glance でリンクをのぞき見します"
+    },
+    "app:zen:features.3": {
+      "h": "30a04d2d382e",
+      "t": "Firefox ベースのエンジンで閲覧します"
+    },
+    "app:zen:features.4": {
+      "h": "e2e94c343224",
+      "t": "1 つのブラウザーでプロジェクト間を移動します"
+    },
+    "app:syncthing:overview": {
+      "h": "e0c6579c75b9",
+      "t": "Syncthing は、自分のデバイス間でフォルダを同期し続ける Dropbox の無料のオープンソース代替案です。間にクラウドはなく、フォルダとデバイスを自分で追加するまで何も共有されません。"
+    },
+    "app:syncthing:features.0": {
+      "h": "ba93ef2a8678",
+      "t": "自分のデバイス間でフォルダを直接同期します"
+    },
+    "app:syncthing:features.1": {
+      "h": "cedab1f02051",
+      "t": "デバイスを追加するまでは何も共有しません"
+    },
+    "app:syncthing:features.2": {
+      "h": "afaca64394e0",
+      "t": "クラウドをスキップし、ファイルを自分のマシンに保持します"
+    },
+    "app:syncthing:features.3": {
+      "h": "4914023663b4",
+      "t": "同期するフォルダを正確に選びます"
+    },
+    "app:syncthing:features.4": {
+      "h": "46349b226149",
+      "t": "各 Mac の設定をそれぞれのアプリフォルダーに保持します"
+    },
+    "app:openslide:overview": {
+      "h": "b2835c485973",
+      "t": "Open Slide は、コードでプレゼンテーションを構築するための Pitch の無料のオープンソース代替案です。スライドを React コンポーネントとして書いたりキャンバス上で編集したりして、プレゼンテーションモードでデッキを順に進められます。"
+    },
+    "app:openslide:features.0": {
+      "h": "f7b20149d6fe",
+      "t": "スライドを React コンポーネントとして作成します"
+    },
+    "app:openslide:features.1": {
+      "h": "d3b776fa8463",
+      "t": "キャンバス上でスライドを直接編集します"
+    },
+    "app:openslide:features.2": {
+      "h": "2e861f16431c",
+      "t": "デッキのストーリーを並べ替えます"
+    },
+    "app:openslide:features.3": {
+      "h": "72567a1d993a",
+      "t": "任意のスライドにスピーカーノートを追加します"
+    },
+    "app:openslide:features.4": {
+      "h": "63f982c3d9d3",
+      "t": "プレゼンテーションモードでデッキを順に進めます"
+    },
+    "app:super-productivity:overview": {
+      "h": "428dbf9666c5",
+      "t": "Super Productivity は、やることリスト、時間トラッカー、デイリープランナーを組み合わせた Todoist の無料のオープンソース代替案です。タスクはローカルブラウザーストレージに残り、アカウントは不要です。"
+    },
+    "app:super-productivity:features.0": {
+      "h": "389df886129b",
+      "t": "プロジェクトをまたいでタスクを整理します"
+    },
+    "app:super-productivity:features.1": {
+      "h": "e5293f6c96fb",
+      "t": "各タスクにかけた時間を追跡します"
+    },
+    "app:super-productivity:features.2": {
+      "h": "a191c248889c",
+      "t": "プランナーで 1 日の予定をブロックします"
+    },
+    "app:super-productivity:features.3": {
+      "h": "7b0deb1b720e",
+      "t": "アカウントなしでタスクをローカルストレージに保持します"
+    },
+    "app:super-productivity:features.4": {
+      "h": "d3d842688e59",
+      "t": "優先事項を 3 つ固定するか、期限切れのタスクを再スケジュールします"
+    },
+    "app:actual-budget:overview": {
+      "h": "3db930b452d2",
+      "t": "コンピューター上に残る予算で毎月の計画を立てます。YNAB ファイルをインポートするか、新しく始めます。このエディションはアカウントなしで動作し、銀行接続と同期をブロックします。"
+    },
+    "app:actual-budget:features.0": {
+      "h": "65e0b2fcb687",
+      "t": "エンベロープ予算編成で毎月の計画を立てます"
+    },
+    "app:actual-budget:features.1": {
+      "h": "fa777f012200",
+      "t": "YNAB から予算をインポートします"
+    },
+    "app:actual-budget:features.2": {
+      "h": "ebd65fe38136",
+      "t": "レポートでお金の流れを確認します"
+    },
+    "app:actual-budget:features.3": {
+      "h": "b90fa45b89e4",
+      "t": "請求書や定期的な支払いをスケジュールします"
+    },
+    "app:stackedit:overview": {
+      "h": "e1c8fa09fd67",
+      "t": "StackEdit は、ブラウザーで Markdown を書くための Typora の無料のオープンソース代替案です。記事、README、メモの下書きを作成しながら、その隣に整形済みのページが表示されます。"
+    },
+    "app:stackedit:features.0": {
+      "h": "64c7ccaeae4f",
+      "t": "見出し、リンク、リストを使って Markdown で作成します"
+    },
+    "app:stackedit:features.1": {
+      "h": "31d6427a72ee",
+      "t": "下書きの隣で整形済みページをプレビューします"
+    },
+    "app:stackedit:features.2": {
+      "h": "c965208c3b6b",
+      "t": "ブラウザーで記事、README、メモの下書きを作成します"
+    },
+    "app:brave:overview": {
+      "h": "d941dfc35f0c",
+      "t": "Brave Browser は、広告とトラッカーをデフォルトでブロックする Google Chrome の無料のオープンソース代替案です。ページは余分な要素なしで読み込まれ、個々のサイトごとに保護を調整できます。"
+    },
+    "app:brave:features.0": {
+      "h": "b9d3c2ac7eee",
+      "t": "広告とトラッカーをデフォルトでブロックします"
+    },
+    "app:brave:features.1": {
+      "h": "3935306348c2",
+      "t": "個々のサイト向けに Shields を調整します"
+    },
+    "app:brave:features.2": {
+      "h": "9beb78365a7f",
+      "t": "Leo に長い記事の要約を依頼します"
+    },
+    "app:brave:features.3": {
+      "h": "a2a89292f242",
+      "t": "Chromium ベースのエンジンでウェブを閲覧します"
+    },
+    "app:readest:overview": {
+      "h": "220a15496a33",
+      "t": "Readest は、自分のデバイスから本を読むための Kindle の無料のオープンソース代替案です。自分に合うように読書ビューを調整し、目次を追いながら、読み進める中でメモを残せます。"
+    },
+    "app:readest:features.0": {
+      "h": "53e2029761a8",
+      "t": "デバイスから本を開きます"
+    },
+    "app:readest:features.1": {
+      "h": "2cbbc37cb87c",
+      "t": "自分に合うように読書ビューを調整します"
+    },
+    "app:readest:features.2": {
+      "h": "1364c008f8b6",
+      "t": "目次を追います"
+    },
+    "app:readest:features.3": {
+      "h": "dff1c1913c6b",
+      "t": "読みながら文章にマークを付けます"
+    },
+    "app:readest:features.4": {
+      "h": "e285c4a7a26c",
+      "t": "自分のメモやハイライトを見直します"
+    },
+    "app:pdfcraft:overview": {
+      "h": "6eff4ff23ff0",
+      "t": "PdfCraft は、PDF を確認し、共有するファイルをまとめるための Adobe Acrobat の無料のオープンソース代替案です。元になったアプリに戻らずに下書きにマークアップしたり、複数のドキュメントを 1 つのパケットにまとめたりできます。"
+    },
+    "app:pdfcraft:features.0": {
+      "h": "e47831fe6020",
+      "t": "PDF ドキュメントを読んで確認します"
+    },
+    "app:pdfcraft:features.1": {
+      "h": "cd06eeb6c5d2",
+      "t": "コメントで下書きにマークアップします"
+    },
+    "app:pdfcraft:features.2": {
+      "h": "9f1ebf53bfc9",
+      "t": "関連する文章の隣にフィードバックを集めます"
+    },
+    "app:pdfcraft:features.3": {
+      "h": "3a61571ffea5",
+      "t": "複数のドキュメントを 1 つのパケットにまとめます"
+    },
+    "app:pdfcraft:features.4": {
+      "h": "09cd892a8c59",
+      "t": "無料の Mod をインストールするか、変更をエージェントに依頼します"
+    },
+    "app:notecraft:overview": {
+      "h": "f57dc5c6c813",
+      "t": "NoteCraft は、メモの隣にスケッチするための Microsoft OneNote の無料のオープンソース代替案です。コンピューター上のアプリ内にメモを保持します。重要なものは 2 つ目のコピーを保持してください。"
+    },
+    "app:notecraft:features.0": {
+      "h": "b3be6e29a320",
+      "t": "メモ、スケッチ、リファレンスを 1 ページに保持します"
+    },
+    "app:notecraft:features.1": {
+      "h": "edac58063b6b",
+      "t": "会議メモの隣に図を配置します"
+    },
+    "app:notecraft:features.2": {
+      "h": "9b1f0fbd0328",
+      "t": "段落にタグを付けるか、やることを追加します"
+    },
+    "app:wordcraft:overview": {
+      "h": "3daed92a07d4",
+      "t": "WordCraft は、手紙、論文、レポート、より長いドキュメントのための Microsoft Word の無料のオープンソース代替案です。なじみのあるリボンコントロールと Word ドキュメントのサポートにより、既存のプロジェクトを引き継ぎやすくなっています。"
+    },
+    "app:wordcraft:features.0": {
+      "h": "750a71534993",
+      "t": "手紙、論文、レポートを作成します"
+    },
+    "app:wordcraft:features.1": {
+      "h": "2d6ff7926cbc",
+      "t": "下書きをセクションに整理します"
+    },
+    "app:wordcraft:features.2": {
+      "h": "f77bf5c01a40",
+      "t": "変更履歴を追跡しながら修正作業を進めます"
+    },
+    "app:wordcraft:features.3": {
+      "h": "2636fb0ff510",
+      "t": "なじみのあるリボンコントロールを使います"
+    },
+    "app:wordcraft:features.4": {
+      "h": "a0823ec7e02a",
+      "t": "Word ドキュメントを開いて続きを作成します"
+    },
+    "app:gridcraft:overview": {
+      "h": "4ad50a2bd5e9",
+      "t": "GridCraft は、データを整理し結果を計算するための Microsoft Excel の無料のオープンソース代替案です。予算を作成したり、月ごとの売上を比較したりでき、数式やグラフは背後にあるセルと結び付いています。"
+    },
+    "app:gridcraft:features.0": {
+      "h": "c140203c65f3",
+      "t": "表計算でデータを整理します"
+    },
+    "app:gridcraft:features.1": {
+      "h": "c233d55bb57f",
+      "t": "数式で結果を計算します"
+    },
+    "app:gridcraft:features.2": {
+      "h": "a4599b24b25b",
+      "t": "セルと接続したグラフを作成します"
+    },
+    "app:gridcraft:features.3": {
+      "h": "fe167d6ea5a5",
+      "t": "月ごとまたはカテゴリごとに数字を比較します"
+    },
+    "app:gridcraft:features.4": {
+      "h": "91f5e3cc64e8",
+      "t": "表をダッシュボードに変換します"
+    },
+    "app:univer:overview": {
+      "h": "7f0574c81665",
+      "t": "Univer Sheets は、数式、書式設定、フィルター、並べ替え、コメントを備えた無料のオープンソーススプレッドシートです。一方、グラフ、ピボットテーブル、印刷、ライブ共同編集は有料の追加機能です。完成した各編集は Mac に保存されますが、Excel ファイルのインポートとエクスポートは含まれていません。"
+    },
+    "app:univer:features.0": {
+      "h": "17373bc4c2ce",
+      "t": "数式で計算します"
+    },
+    "app:univer:features.1": {
+      "h": "39e3d668c154",
+      "t": "セルを書式設定してデータを整理します"
+    },
+    "app:univer:features.2": {
+      "h": "7163036fec92",
+      "t": "行をフィルターして並べ替えます"
+    },
+    "app:univer:features.3": {
+      "h": "d7c4efcf288c",
+      "t": "コメントでセルについて @Claude や @ChatGPT に質問します"
+    },
+    "app:univer:features.4": {
+      "h": "70894c16b816",
+      "t": "完成した各編集を Mac に保存します"
+    },
+    "app:deckcraft:overview": {
+      "h": "3dd6e821802f",
+      "t": "DeckCraft は、スライドデッキを作成して発表するための Microsoft PowerPoint の無料のオープンソース代替案です。一貫したスライドでアイデアを提案したり、授業を行ったり、チームに結果を説明したりできます。"
+    },
+    "app:deckcraft:features.0": {
+      "h": "26923cb1ae27",
+      "t": "ピッチや授業向けのスライドデッキを作成します"
+    },
+    "app:deckcraft:features.1": {
+      "h": "d2e4207d437d",
+      "t": "スライドにテキスト、画像、データを組み合わせます"
+    },
+    "app:deckcraft:features.2": {
+      "h": "42d6692a8028",
+      "t": "テーマでスライドの一貫性を保ちます"
+    },
+    "app:deckcraft:features.3": {
+      "h": "d1edbb092235",
+      "t": "デッキ全体でレイアウトを再利用します"
+    },
+    "app:deckcraft:features.4": {
+      "h": "f4162727b391",
+      "t": "アプリからプレゼンテーションを発表します"
+    },
+    "app:mailcraft:overview": {
+      "h": "87de7541e44d",
+      "t": "MailCraft のこのオフライン版では、サンプルメッセージを使ってメール、予定、連絡先、タスクを探索できます。ここでは Outlook の受信トレイに接続できません。"
+    },
+    "app:mailcraft:features.0": {
+      "h": "e509163a580c",
+      "t": "なじみのあるフォルダーと閲覧ペインでメッセージを閲覧します"
+    },
+    "app:mailcraft:features.1": {
+      "h": "09c8091e2db0",
+      "t": "予定、連絡先、タスクを 1 つのウィンドウに保持します"
+    },
+    "app:mailcraft:features.2": {
+      "h": "e0efa634fc02",
+      "t": "メッセージリストを使って忙しい受信トレイを進めます"
+    },
+    "app:mailcraft:features.3": {
+      "h": "134caa84e0cb",
+      "t": "現在の会話を見ながら作業します"
+    },
+    "app:mailcraft:features.4": {
+      "h": "fe34f7085345",
+      "t": "サンプルの受信トレイでレイアウトを探索します"
+    },
+    "app:mailspring:overview": {
+      "h": "cd646dbbe230",
+      "t": "Mailspring は、Mac でメールを読んだり送信したりするための Spark の無料のオープンソース代替案です。メールを自分のコンピューターに保持し、IMAP で複数のアカウントを同期し、会話をスレッドとして表示します。"
+    },
+    "app:mailspring:features.0": {
+      "h": "5bf53b6bbfb7",
+      "t": "IMAP で複数のメールアカウントを同期します"
+    },
+    "app:mailspring:features.1": {
+      "h": "4bd4915680db",
+      "t": "会話スレッドとしてグループ化されたメッセージを読みます"
+    },
+    "app:mailspring:features.2": {
+      "h": "7f9d99fd6bc4",
+      "t": "キーボードショートカットで受信トレイを処理します"
+    },
+    "app:mailspring:features.3": {
+      "h": "e3afd35019e0",
+      "t": "メールを自分のコンピューターに保存し続けます"
+    },
+    "app:code-server:overview": {
+      "h": "f2e62daeae91",
+      "t": "VS Code (OSS) は、Agent-Native の中で独自の設定と拡張機能とともに開きます。縦型タブから新しいレイアウトまで、Mod でオープンソースエディターをカスタマイズできます。ローカルフォルダーを開き、コマンドを実行し、Git の変更を 1 つのウィンドウで確認します。"
+    },
+    "app:code-server:features.0": {
+      "h": "3a101f808758",
+      "t": "なじみのあるファイルツリーでプロジェクトファイルを閲覧します"
+    },
+    "app:code-server:features.1": {
+      "h": "7104621c605f",
+      "t": "組み込みターミナルでコマンドを実行します"
+    },
+    "app:code-server:features.2": {
+      "h": "226f81603a63",
+      "t": "Git ツールで変更を確認してコミットします"
+    },
+    "app:code-server:features.3": {
+      "h": "59632a055703",
+      "t": "Open VSX から拡張機能をインストールします"
+    },
+    "app:code-server:features.4": {
+      "h": "68465b41ae58",
+      "t": "Route comments で @Claude や @ChatGPT からの提案編集を確認します"
+    },
+    "app:zed:overview": {
+      "h": "a43750afe1af",
+      "t": "Zed は、高速なネイティブエディターでコードを書くための Cursor（現在は Grok Build と呼ばれています）の無料のオープンソース代替案です。Rust で構築され GPU アクセラレーション描画を備えているため、個人の Zed 設定には触れずに専用のウィンドウで開きます。"
+    },
+    "app:zed:features.0": {
+      "h": "3895064a8b46",
+      "t": "マルチバッファビューで複数ファイルにわたってコードを編集します"
+    },
+    "app:zed:features.1": {
+      "h": "d086df8a12da",
+      "t": "統合された Git とターミナルサポートを使います"
+    },
+    "app:zed:features.2": {
+      "h": "cb15b910ada3",
+      "t": "GPU アクセラレーション描画で Apple シリコン上で実行します"
+    },
+    "app:zed:features.3": {
+      "h": "7cb9522e1359",
+      "t": "個人の Zed インストールと設定には触れません"
+    },
+    "app:zed:features.4": {
+      "h": "b29dcfc4ed3b",
+      "t": "元に戻せる Mod で隔離されたプロファイルをカスタマイズします"
+    },
+    "app:ghostty:overview": {
+      "h": "8e5004c6f310",
+      "t": "Ghostty は、高速なネイティブ macOS ターミナルで作業するための Warp の無料のオープンソース代替案です。分割表示やタブをサポートし、隔離された設定で専用のウィンドウで実行します。"
+    },
+    "app:ghostty:features.0": {
+      "h": "c5a803f52687",
+      "t": "ウィンドウを複数のターミナルペインに分割します"
+    },
+    "app:ghostty:features.1": {
+      "h": "f58e57c17bd5",
+      "t": "1 つのウィンドウで複数のタブを開きます"
+    },
+    "app:ghostty:features.2": {
+      "h": "4d74b1fac497",
+      "t": "GPU アクセラレーションでテキストを滑らかに描画します"
+    },
+    "app:ghostty:features.3": {
+      "h": "a3daf149be4b",
+      "t": "個人の Ghostty 設定には触れません"
+    },
+    "app:ghostty:features.4": {
+      "h": "708e4386d30b",
+      "t": "元に戻せる Mod で隔離された設定をカスタマイズします"
+    },
+    "app:opencode:overview": {
+      "h": "c7e8d43b9f27",
+      "t": "OpenCode は、AI コーディングエージェントと作業するための Claude Code の無料のオープンソース代替案です。自分の AI プロバイダーに接続し、プロジェクトを指定して、セッションで作業を確認できます。"
+    },
+    "app:opencode:features.0": {
+      "h": "433073ce573e",
+      "t": "自分の AI プロバイダーに接続します"
+    },
+    "app:opencode:features.1": {
+      "h": "f2cf11b7782f",
+      "t": "エージェントにプロジェクトフォルダーを指定します"
+    },
+    "app:opencode:features.2": {
+      "h": "438d4f098345",
+      "t": "セッションでエージェントの作業を追います"
+    },
+    "app:opencode:features.3": {
+      "h": "6016eff3ff1e",
+      "t": "各セッションでエージェントが行った内容を確認します"
+    },
+    "app:opencode:features.4": {
+      "h": "b3dc21c5a2c9",
+      "t": "公開されている OpenCode ウェブアプリを Mac で実行します"
+    },
+    "app:openclaw:overview": {
+      "h": "2120a483bcfb",
+      "t": "OpenClaw は、AI エージェントとチャットするための Manus の無料のオープンソース代替案です。プライベートフォルダーにある Mac 上で実行され、メッセージングチャンネルやスケジュール済みジョブは無効になっています。"
+    },
+    "app:openclaw:features.0": {
+      "h": "ba0b955f1779",
+      "t": "Control UI でエージェントとチャットします"
+    },
+    "app:openclaw:features.1": {
+      "h": "44538e100322",
+      "t": "エージェントが作業する中でツール実行を確認します"
+    },
+    "app:openclaw:features.2": {
+      "h": "b60e44fd10a6",
+      "t": "Mac 上のローカルセッションを管理します"
+    },
+    "app:openclaw:features.3": {
+      "h": "8d654fda79c3",
+      "t": "データをプライベートフォルダーに保持します"
+    },
+    "app:t3:overview": {
+      "h": "3c7166dffd97",
+      "t": "T3 Code は、AI コーディングエージェントと作業するための Conductor の無料のオープンソース代替案です。エージェント、プロジェクトファイル、Git を 1 つのワークスペースにまとめ、各変更を会話の隣で確認できます。"
+    },
+    "app:t3:features.0": {
+      "h": "bbf8b724af31",
+      "t": "変更を説明してエージェントに実行させます"
+    },
+    "app:t3:features.1": {
+      "h": "1f507c1615a9",
+      "t": "エージェントの作業が進む様子を追います"
+    },
+    "app:t3:features.2": {
+      "h": "5c056beec34f",
+      "t": "会話の隣で結果を確認します"
+    },
+    "app:t3:features.3": {
+      "h": "0e04e22fae67",
+      "t": "同じワークスペースでプロジェクトファイルを閲覧します"
+    },
+    "app:t3:features.4": {
+      "h": "8c31f013dc06",
+      "t": "同じワークスペースで Git を使います"
+    },
+    "app:drawdb:overview": {
+      "h": "d765c90f3137",
+      "t": "drawDB は、キャンバス上でデータベースを設計するための dbdiagram.io の無料のオープンソース代替案です。生成される SQL を確認でき、図はアカウントなしでこの Desktop プロファイルに残ります。"
+    },
+    "app:drawdb:features.0": {
+      "h": "c9fd508385ea",
+      "t": "キャンバス上でテーブルとリレーションシップを設計します"
+    },
+    "app:drawdb:features.1": {
+      "h": "171fe2df3594",
+      "t": "図が生成する SQL を確認します"
+    },
+    "app:drawdb:features.2": {
+      "h": "9d817ac1ca1a",
+      "t": "サインインせずにローカルで図を編集します"
+    },
+    "app:drawdb:features.3": {
+      "h": "1c16f1365be6",
+      "t": "図を Desktop プロファイルに保持します"
+    },
+    "app:plannotator:overview": {
+      "h": "842182c4b682",
+      "t": "Plannotator は、作業が始まる前に計画を確認するのに役立ちます。提案を読み、文言を修正し、判断が必要な箇所に質問を添付できます。"
+    },
+    "app:plannotator:features.0": {
+      "h": "cbc089d37956",
+      "t": "作業が始まる前に計画を確認します"
+    },
+    "app:plannotator:features.1": {
+      "h": "ca8bc72fa60f",
+      "t": "Markdown エディターで提案を修正します"
+    },
+    "app:plannotator:features.2": {
+      "h": "0d809b44cc13",
+      "t": "特定の箇所に質問を添付します"
+    },
+    "app:plannotator:features.3": {
+      "h": "95ec62e0051e",
+      "t": "判断が必要な箇所にマークを付けます"
+    },
+    "app:plannotator:features.4": {
+      "h": "bc44efb46825",
+      "t": "一度に 1 つのローカル計画に取り組みます"
+    },
+    "app:jsoncrack:overview": {
+      "h": "9e6db6b31eef",
+      "t": "JSON Crack は、JSON レスポンスを可視化するのに役立ちます。長く入れ子になったファイルを図に変換するため、レコードがどう組み合わさっているかが見えます。"
+    },
+    "app:jsoncrack:features.0": {
+      "h": "8c240873e52d",
+      "t": "入れ子になったデータをビジュアルな図に変換します"
+    },
+    "app:jsoncrack:features.1": {
+      "h": "afe22068d284",
+      "t": "レコードがどう組み合わさっているかを一目で確認します"
+    },
+    "app:jsoncrack:features.2": {
+      "h": "cb3bfa899a15",
+      "t": "ウェブサービスのレスポンスを理解します"
+    },
+    "app:jsoncrack:features.3": {
+      "h": "7579c67400d2",
+      "t": "設定ファイルをビジュアルにデバッグします"
+    },
+    "app:jsoncrack:features.4": {
+      "h": "8d00ccd53573",
+      "t": "チームメンバーにデータ構造を説明します"
+    },
+    "app:marimo:overview": {
+      "h": "c3ab7485882a",
+      "t": "marimo は、ブラウザーノートブックで Python を書くための Hex の無料のオープンソース代替案です。1 つのセルを変更すると、それに依存するセルが更新されるため、結果はコードと歩調を合わせ続けます。"
+    },
+    "app:marimo:features.0": {
+      "h": "ea8f076eb7c5",
+      "t": "ブラウザーのプレイグラウンドで Python を書きます"
+    },
+    "app:marimo:features.1": {
+      "h": "17a750ab9564",
+      "t": "1 つのセルが変更されたときに依存セルを更新します"
+    },
+    "app:marimo:features.2": {
+      "h": "c490f69f3fd5",
+      "t": "WebAssembly 互換パッケージをタブで実行します"
+    },
+    "app:marimo:features.3": {
+      "h": "e6e9d2a37cb0",
+      "t": "ノートブックを閉じる前にダウンロードします"
+    },
+    "app:dbeaver:overview": {
+      "h": "f907e51f50f9",
+      "t": "DBeaver は、テーブルを閲覧し、SQL を書き、データを移動するための TablePlus の無料のオープンソース代替案です。1 つのウィンドウで PostgreSQL、MySQL、SQLite、その他多くのデータベースに対応します。専用のワークスペースで開くため、既存の DBeaver 接続には触れません。"
+    },
+    "app:dbeaver:features.0": {
+      "h": "b14d21153599",
+      "t": "PostgreSQL、MySQL、SQLite のテーブルを閲覧します"
+    },
+    "app:dbeaver:features.1": {
+      "h": "7aac9860c5f0",
+      "t": "SQL クエリを書いて実行します"
+    },
+    "app:dbeaver:features.2": {
+      "h": "c65f40dd7742",
+      "t": "データベースシステム間でデータを移動します"
+    },
+    "app:dbeaver:features.3": {
+      "h": "3b1475aa3450",
+      "t": "既存の DBeaver 接続には触れません"
+    },
+    "app:dbeaver:features.4": {
+      "h": "6816d2cd2678",
+      "t": "選択した SQL を選んだアシスタントに送信します"
+    },
+    "app:posthog:overview": {
+      "h": "c8d1a32a4e27",
+      "t": "PostHog は、ダッシュボードやファネルを通して人々が製品をどう使っているかを確認するための Amplitude の無料代替案です。自分の PostHog Cloud プロジェクトに接続するため、PostHog アカウントが必要です。PostHog の大半はオープンソースですが、Cloud のエンタープライズ機能はそうではありません。"
+    },
+    "app:posthog:features.0": {
+      "h": "90b04a869a00",
+      "t": "ダッシュボードで製品の利用状況を確認します"
+    },
+    "app:posthog:features.1": {
+      "h": "d5460af27b96",
+      "t": "ファネルをステップごとに分析します"
+    },
+    "app:posthog:features.2": {
+      "h": "bd5b22b650dd",
+      "t": "セッションのインサイトを探索します"
+    },
+    "app:posthog:features.3": {
+      "h": "52870c660ba0",
+      "t": "自分の PostHog Cloud プロジェクトに接続します"
+    },
+    "app:posthog:features.4": {
+      "h": "8c9f441b2f2f",
+      "t": "PostHog プロジェクトを変更せずにこのウィンドウをカスタマイズします"
+    },
+    "app:mermaid:overview": {
+      "h": "43cb2b8777a1",
+      "t": "Mermaid Live Editor は、短いテキストを図に変換するための Lucidchart の無料のオープンソース代替案です。各部分がどう関連しているかを記述すると、図が変わる中で Mermaid がレイアウトを処理します。"
+    },
+    "app:mermaid:features.0": {
+      "h": "35fcfa101a5e",
+      "t": "図を短いテキストで記述します"
+    },
+    "app:mermaid:features.1": {
+      "h": "76b5a1c9cb7f",
+      "t": "Mermaid に図形のレイアウトを自動で任せます"
+    },
+    "app:mermaid:features.2": {
+      "h": "1f806568331a",
+      "t": "編集する中で図を更新します"
+    },
+    "app:mermaid:features.3": {
+      "h": "92293313bb61",
+      "t": "ソフトウェア、プロセス、スケジュールについて説明します"
+    },
+    "app:graphviz:overview": {
+      "h": "470475b7105f",
+      "t": "Graphviz Online は、接続のリストから図を描くための OmniGraffle の無料のオープンソース代替案です。DOT で何が何につながるかを記述すると、Graphviz が図形を配置して線を描きます。"
+    },
+    "app:graphviz:features.0": {
+      "h": "c505aa9039b6",
+      "t": "DOT グラフ言語で接続を記述します"
+    },
+    "app:graphviz:features.1": {
+      "h": "c51d3a573287",
+      "t": "Graphviz に図形と線の配置を任せます"
+    },
+    "app:graphviz:features.2": {
+      "h": "ef1bc8e990d7",
+      "t": "システムの各部分間の依存関係を探索します"
+    },
+    "app:graphviz:features.3": {
+      "h": "69883d01aa5d",
+      "t": "組織やネットワークを図表化します"
+    },
+    "app:graphviz:features.4": {
+      "h": "7a53090dcc9f",
+      "t": "大きなグラフを手で並べる作業をスキップします"
+    },
+    "app:markmap:overview": {
+      "h": "fe466ead766a",
+      "t": "Markmap は、Markdown アウトラインをマインドマップに変換するための MindMeister の無料のオープンソース代替案です。見出しが枝になるため、すべてのラベルを手で配置しなくてもアイデアがどう組み合わさっているかが見えます。"
+    },
+    "app:markmap:features.0": {
+      "h": "f543734ca9c3",
+      "t": "Markdown アウトラインをマインドマップに変換します"
+    },
+    "app:markmap:features.1": {
+      "h": "b7b867d35c24",
+      "t": "見出しから枝を伸ばします"
+    },
+    "app:markmap:features.2": {
+      "h": "8a2695ec1587",
+      "t": "メモを正しいトピックとつながった状態に保ちます"
+    },
+    "app:markmap:features.3": {
+      "h": "291b66f025de",
+      "t": "マップをインタラクティブに探索します"
+    },
+    "app:markmap:features.4": {
+      "h": "0416b8c2f1c9",
+      "t": "ラベルを手で描いたり配置したりする作業をスキップします"
+    },
+    "app:worldmonitor:overview": {
+      "h": "97695ca65445",
+      "t": "World Monitor は、ライブマップ上で世界のニュースや出来事を追うのに役立ちます。報道、天候、経済データを 1 つのダッシュボードに集めるため、出来事がどこで起きているかが見えます。"
+    },
+    "app:worldmonitor:features.0": {
+      "h": "17cbe604fa14",
+      "t": "ライブマップで世界のニュースを追います"
+    },
+    "app:worldmonitor:features.1": {
+      "h": "4d409a8525bf",
+      "t": "世界の出来事と一緒に天候を確認します"
+    },
+    "app:worldmonitor:features.2": {
+      "h": "fbbd5e93327d",
+      "t": "1 つのダッシュボードで経済データを確認します"
+    },
+    "app:worldmonitor:features.3": {
+      "h": "adaf9ca5feb5",
+      "t": "出来事を周辺地域と関連付けて理解します"
+    },
+    "app:worldmonitor:features.4": {
+      "h": "92c990726a12",
+      "t": "閉じると設定がリセットされることを想定しておきます"
+    },
+    "app:excalidraw:overview": {
+      "h": "fa263240abcd",
+      "t": "Excalidraw は、ホワイトボード上で一緒にアイデアをスケッチするための Miro の無料のオープンソース代替案です。手描き風の見た目により初期の計画は下書きらしさを保ち、まだ変更しやすい段階でアイデアそのものに集中できます。"
+    },
+    "app:excalidraw:features.0": {
+      "h": "e101f437a850",
+      "t": "開かれたホワイトボード上でアイデアをスケッチします"
+    },
+    "app:excalidraw:features.1": {
+      "h": "c085a7e87ce3",
+      "t": "手描き風のスタイルで描きます"
+    },
+    "app:excalidraw:features.2": {
+      "h": "568696cdab39",
+      "t": "グループでワークショップを企画します"
+    },
+    "app:excalidraw:features.3": {
+      "h": "0598d6b20002",
+      "t": "簡単なワイヤーフレームのモックアップを作成します"
+    },
+    "app:excalidraw:features.4": {
+      "h": "0f4d29e6c9d8",
+      "t": "システムの仕組みを図に表します"
+    },
+    "app:figcraft:overview": {
+      "h": "83df269ba7e5",
+      "t": "FigCraft は、ウェブサイトやアプリを設計するための Figma の無料のオープンソース代替案です。画面を並べてレイアウトし、その後クリック可能なプロトタイプに変換して、誰もコードを書く前に登録のような流れをテストできます。"
+    },
+    "app:figcraft:features.0": {
+      "h": "34df655668dc",
+      "t": "ウェブサイトやアプリ画面を設計します"
+    },
+    "app:figcraft:features.1": {
+      "h": "4250d3a61eb0",
+      "t": "画面を並べてレイアウトします"
+    },
+    "app:figcraft:features.2": {
+      "h": "a448541e45de",
+      "t": "画面をクリック可能なプロトタイプに変換します"
+    },
+    "app:figcraft:features.3": {
+      "h": "85fc247e740e",
+      "t": "登録や購入のような流れを試します"
+    },
+    "app:photocraft:overview": {
+      "h": "15acb6c6d145",
+      "t": "PhotoCraft は、写真を編集し、画像を組み合わせ、グラフィックを作成するための Adobe Photoshop の無料のオープンソース代替案です。レイヤーにより、残りをそのままにしながら画像の一部を変更できます。"
+    },
+    "app:photocraft:features.0": {
+      "h": "f35193c4d3ad",
+      "t": "写真を編集し、ポートレートを補正します"
+    },
+    "app:photocraft:features.1": {
+      "h": "55976d54b0cb",
+      "t": "風景写真の空を入れ替えます"
+    },
+    "app:photocraft:features.2": {
+      "h": "c360a96bcabc",
+      "t": "複数の写真を組み合わせてポスターを作成します"
+    },
+    "app:photocraft:features.3": {
+      "h": "49e603deba92",
+      "t": "レイヤーで作業し、一部を変更します"
+    },
+    "app:photocraft:features.4": {
+      "h": "67b5bc9dba2c",
+      "t": "グラフィックを一から作成します"
+    },
+    "app:openpencil:overview": {
+      "h": "6e8a005e5726",
+      "t": "OpenPencil は、Figma ファイルを開き、コンポーネントを分解して、別のレイアウトを試すための Figma の無料のオープンソース代替案です。ローカルキャンバス上でフレーム、再利用可能なコンポーネント、デザイントークンを提供します。"
+    },
+    "app:openpencil:features.0": {
+      "h": "eb2852ea62fb",
+      "t": "ローカルキャンバスで Figma ファイルを開きます"
+    },
+    "app:openpencil:features.1": {
+      "h": "f55ae590ff93",
+      "t": "フレームと再利用可能なコンポーネントで構築します"
+    },
+    "app:openpencil:features.2": {
+      "h": "0c0bb6e3cb66",
+      "t": "デザイントークンを定義して適用します"
+    },
+    "app:openpencil:features.3": {
+      "h": "1a9f87fa650e",
+      "t": "コンポーネントを分解してレイアウトを試します"
+    },
+    "app:openpencil:features.4": {
+      "h": "d456673162c0",
+      "t": "コメントで細部について @Claude に質問します"
+    },
+    "app:sculta:overview": {
+      "h": "aa69b4afd844",
+      "t": "Sculta は、パーツを記述またはスクリプト化して 3D で形になる様子を見るための Autodesk Fusion の無料のオープンソース代替案です。ブラウザーで密閉されたソリッドを構築するため、エクスポート前に寸法やビューを確認できます。"
+    },
+    "app:sculta:features.0": {
+      "h": "8996916fb91a",
+      "t": "パーツを記述またはスクリプト化して 3D で確認します"
+    },
+    "app:sculta:features.1": {
+      "h": "8de68c23b60a",
+      "t": "ブラウザーで密閉されたソリッドをそのまま構築します"
+    },
+    "app:sculta:features.2": {
+      "h": "053902774c5b",
+      "t": "作業しながら寸法やビューを確認します"
+    },
+    "app:sculta:features.3": {
+      "h": "205230845d30",
+      "t": "ウェブ向けに .glb ファイルをエクスポートします"
+    },
+    "app:sculta:features.4": {
+      "h": "3cabc8bc7937",
+      "t": "印刷や CAD 向けに .stl、.3mf、.step ファイルをエクスポートします"
+    },
+    "app:comfyui:overview": {
+      "h": "261d11be4371",
+      "t": "ComfyUI は、キャンバス上でノードをつなげて画像ワークフローを構築するための Midjourney のオープンソース代替案です。モデルファイルは自分で選び、Mac 上で結果を確認できます。"
+    },
+    "app:comfyui:features.0": {
+      "h": "fd36070d87ef",
+      "t": "キャンバス上でノードをつなげて画像ワークフローを構築します"
+    },
+    "app:comfyui:features.1": {
+      "h": "83c11c1a5c6e",
+      "t": "モデル不要のスターターワークフローで Run を押します"
+    },
+    "app:comfyui:features.2": {
+      "h": "ee6c3908f653",
+      "t": "自分のモデルファイルでテキストから画像を生成します"
+    },
+    "app:comfyui:features.3": {
+      "h": "77457d17b248",
+      "t": "自分で設計したワークフローで写真を編集します"
+    },
+    "app:comfyui:features.4": {
+      "h": "efc11b29691f",
+      "t": "Mac 上で各実行結果を確認します"
+    },
+    "app:squoosh:overview": {
+      "h": "862b45a87587",
+      "t": "Squoosh は、見た目をコントロールしながら画像ファイルを小さくするための TinyPNG の無料のオープンソース代替案です。元の画像と圧縮結果を 1 つの画面で比較できるため、ファイルサイズがウェブサイトの読み込み速度に影響する場合に役立ちます。"
+    },
+    "app:squoosh:features.0": {
+      "h": "c70f71f06c39",
+      "t": "品質をコントロールしながら画像を圧縮します"
+    },
+    "app:squoosh:features.1": {
+      "h": "2362867a4c49",
+      "t": "元の画像と圧縮結果を並べて比較します"
+    },
+    "app:squoosh:features.2": {
+      "h": "bca9c5e9ad22",
+      "t": "複数の画像を投入してサイズを比較します"
+    },
+    "app:squoosh:features.3": {
+      "h": "b45df492c2a9",
+      "t": "各結果を個別の JPEG として保存します"
+    },
+    "app:squoosh:features.4": {
+      "h": "5b1dd1a76002",
+      "t": "より高速なウェブサイト向けに写真やグラフィックを準備します"
+    },
+    "app:pixelorama:overview": {
+      "h": "b1eb142826a5",
+      "t": "Pixelorama は、ピクセルアートを描き、フレームごとにアニメーション化するための Aseprite の無料のオープンソース代替案です。小さなキャラクターから風景全体まで作り、タイムラインで動きをテストできます。"
+    },
+    "app:pixelorama:features.0": {
+      "h": "9e4720a5dd9c",
+      "t": "ピクセルブラシでキャラクターや風景を描きます"
+    },
+    "app:pixelorama:features.1": {
+      "h": "5552cdc61c44",
+      "t": "レイヤーで背景と動くオブジェクトを分けます"
+    },
+    "app:pixelorama:features.2": {
+      "h": "ccb997bc3a5a",
+      "t": "タイムラインでアニメーションをテストします"
+    },
+    "app:pixelorama:features.3": {
+      "h": "d41347393b14",
+      "t": "ゲーム向けのスプライトやピクセルアートを作成します"
+    },
+    "app:pixelorama:features.4": {
+      "h": "6f08ec7f51b5",
+      "t": "タブを閉じる前に作業のコピーを保存します"
+    },
+    "app:svgedit:overview": {
+      "h": "83e60eed901f",
+      "t": "SVG-Edit は、ブラウザーでアイコン、図、イラストを描くための Adobe Illustrator の無料のオープンソース代替案です。SVG で直接作業するため、小さなツールバーアイコンから大きな展示物まで作品は鮮明に保たれます。"
+    },
+    "app:svgedit:features.0": {
+      "h": "7870f78c1ba9",
+      "t": "ブラウザーでアイコン、図、イラストを描きます"
+    },
+    "app:svgedit:features.1": {
+      "h": "903fa688758c",
+      "t": "既存の SVG グラフィックを開いて編集を続けます"
+    },
+    "app:svgedit:features.2": {
+      "h": "9f0b89828a5e",
+      "t": "コードを書かずに新しい作品を作成します"
+    },
+    "app:svgedit:features.3": {
+      "h": "ee9c76bc0528",
+      "t": "どんなサイズでも作品を鮮明に保ちます"
+    },
+    "app:jspaint:overview": {
+      "h": "ad6cdd8f662e",
+      "t": "JS Paint は、クラシックな Microsoft Paint のなじみのある感覚をブラウザーにもたらします。小さなツールボックスと見えるパレットで、すぐにさっとスケッチしたり簡単な画像編集を始めたりできます。"
+    },
+    "app:jspaint:features.0": {
+      "h": "ac25fc8888df",
+      "t": "小さくて使い慣れたツールボックスですばやくスケッチします"
+    },
+    "app:jspaint:features.1": {
+      "h": "dff0697b0107",
+      "t": "マウスやタッチスクリーンでピクセルアートを描きます"
+    },
+    "app:jspaint:features.2": {
+      "h": "f616d4685746",
+      "t": "見えるパレットから色を選びます"
+    },
+    "app:jspaint:features.3": {
+      "h": "4392ccddfe11",
+      "t": "既存の画像に簡単な編集を加えます"
+    },
+    "app:jspaint:features.4": {
+      "h": "ec8c1174f993",
+      "t": "設定不要でブラウザーで描き始めます"
+    },
+    "app:vectorcraft:overview": {
+      "h": "a0c28ec625ec",
+      "t": "VectorCraft は、どんなサイズでも鮮明なロゴ、アイコン、レタリング、作品を描くための Adobe Illustrator の無料のオープンソース代替案です。個々のピクセルではなく、編集可能な線や図形から各図面を構築します。"
+    },
+    "app:vectorcraft:features.0": {
+      "h": "e26d4400008a",
+      "t": "編集可能な図形からロゴ、アイコン、レタリングを描きます"
+    },
+    "app:vectorcraft:features.1": {
+      "h": "da4c3316f14c",
+      "t": "描いた後に線や図形を編集します"
+    },
+    "app:vectorcraft:features.2": {
+      "h": "b2e60efd97ca",
+      "t": "名刺から店舗サインまでデザインを拡大縮小します"
+    },
+    "app:vectorcraft:features.3": {
+      "h": "ce78c1683081",
+      "t": "どんなサイズでも鮮明な作品を作成します"
+    },
+    "app:lightcraft:overview": {
+      "h": "8d22a1a8d449",
+      "t": "LightCraft は、元の写真を変更せずに撮影を整理し、写真を編集するための無料のオープンソースの Lightroom 代替案です。2 フレームを一緒にズームインしたり、任意の Blink Compare Mod で切り替えたりして、どちらが鮮明か確認できます。選んだ写真はファイル名付きの PDF コンタクトシートとして保存でき、印刷に備えられます。\n\nRAW ファイルや Lightroom Classic カタログには、スタンドアロン版の LightCraft を使ってください。Smart Collections は通常のアルバムになり、自動更新されなくなります。ウェブ版で大きな RAW エクスポート時に繰り返しクラッシュしたため、Get は一時停止しました。"
+    },
+    "app:lightcraft:features.0": {
+      "h": "a59f7aee5d11",
+      "t": "撮影全体を 1 つのコレクションにインポートします"
+    },
+    "app:lightcraft:features.1": {
+      "h": "2baf51fbcde3",
+      "t": "シリーズから最良のフレームを選びます"
+    },
+    "app:lightcraft:features.2": {
+      "h": "0a32269838a9",
+      "t": "シリーズに一貫した見た目を与えます"
+    },
+    "app:lightcraft:features.3": {
+      "h": "a1c1303dc308",
+      "t": "見た目を適用した後に個々の写真を微調整します"
+    },
+    "app:designcraft:overview": {
+      "h": "4d781b7e84c7",
+      "t": "DesignCraft は、ページ数の多い書籍、雑誌、レポートをレイアウトするための Adobe InDesign の無料のオープンソース代替案です。文章の長さが変わる中で、テキストはカラムを流れ、次のページへ移ります。"
+    },
+    "app:designcraft:features.0": {
+      "h": "14cf0ca44fdd",
+      "t": "書籍、雑誌、レポートをレイアウトします"
+    },
+    "app:designcraft:features.1": {
+      "h": "1852aee99fb0",
+      "t": "正確なページレイアウトにテキストや画像を配置します"
+    },
+    "app:designcraft:features.2": {
+      "h": "8a00e52d875d",
+      "t": "テキストをカラムから次のページへ流します"
+    },
+    "app:designcraft:features.3": {
+      "h": "115e80305039",
+      "t": "長さが変わる中で文章を修正します"
+    },
+    "app:designcraft:features.4": {
+      "h": "b7ef70b645ab",
+      "t": "ページ数の多い刊行物をデザインします"
+    },
+    "app:cadcraft:overview": {
+      "h": "5dc37df36347",
+      "t": "CADCraft は、平面図や技術詳細のような正確な 2D 図面を作成するための AutoCAD の無料のオープンソース代替案です。ジオメトリは寸法や座標で定義されるため、図面が作るべきものを正確に示します。"
+    },
+    "app:cadcraft:features.0": {
+      "h": "8dd0443c205d",
+      "t": "平面図、技術詳細、測定済みレイアウトを作成します"
+    },
+    "app:cadcraft:features.1": {
+      "h": "9e758dabfc20",
+      "t": "正確な寸法や座標でジオメトリを定義します"
+    },
+    "app:cadcraft:features.2": {
+      "h": "ba0b20e3536e",
+      "t": "建築や工学向けの正確な 2D 図面を作成します"
+    },
+    "app:cadcraft:features.3": {
+      "h": "2c89a55b10fd",
+      "t": "対象物の作り方を伝えます"
+    },
+    "app:texturecraft:overview": {
+      "h": "0293044bfd90",
+      "t": "TextureCraft は、3D モデルに直接ペイントするための Substance 3D Painter の無料のオープンソース代替案です。磨かれた縁から擦れたパネルまで、ゲームの小道具、キャラクター、セットを本物らしく見せられます。"
+    },
+    "app:texturecraft:features.0": {
+      "h": "0c17809225a1",
+      "t": "3D モデルの表面に直接ペイントします"
+    },
+    "app:texturecraft:features.1": {
+      "h": "b046a3c14938",
+      "t": "ゲームの小道具、キャラクター、デジタルセットに質感を付けます"
+    },
+    "app:texturecraft:features.2": {
+      "h": "5391bd89d38a",
+      "t": "磨かれた表面や擦れた表面で光の受け方を示します"
+    },
+    "app:texturecraft:features.3": {
+      "h": "99c0c20e6eb3",
+      "t": "モデルから始めて見た目を作り上げます"
+    },
+    "app:materialcraft:overview": {
+      "h": "4a250794d253",
+      "t": "MaterialCraft は、木、石、布、金属などのデジタルマテリアルを作成するための Substance 3D Designer の無料のオープンソース代替案です。テクスチャを描き直さずにレシピを変更して新しいバリエーションを得られます。"
+    },
+    "app:materialcraft:features.0": {
+      "h": "db9450d3cd5f",
+      "t": "木、石、布、金属のマテリアルを作成します"
+    },
+    "app:materialcraft:features.1": {
+      "h": "934aafa9b05c",
+      "t": "パターンやエフェクトをつなげて表面を作成します"
+    },
+    "app:materialcraft:features.2": {
+      "h": "0b8fbf4f6da1",
+      "t": "レシピを変更してバリエーションを作成します"
+    },
+    "app:materialcraft:features.3": {
+      "h": "8e601cab0b0d",
+      "t": "きれいな床タイルや摩耗した舗装を作成します"
+    },
+    "app:materialcraft:features.4": {
+      "h": "fc808cf12d37",
+      "t": "バリエーションごとにテクスチャを描き直す作業を避けます"
+    },
+    "app:solidcraft:overview": {
+      "h": "671d44062930",
+      "t": "SolidCraft は、作る予定の機械部品やオブジェを設計するための SOLIDWORKS の無料のオープンソース代替案です。モデルは設計ステップを覚えているため、寸法を変更すると、それに依存するすべての機能が更新されます。"
+    },
+    "app:solidcraft:features.0": {
+      "h": "7c3d80a4631f",
+      "t": "測定済み図面から始めて立体を作成します"
+    },
+    "app:solidcraft:features.1": {
+      "h": "8594c7d6745d",
+      "t": "機械部品の形状を洗練させます"
+    },
+    "app:solidcraft:features.2": {
+      "h": "f55c3d9fe74d",
+      "t": "寸法を変更して依存する機能を更新します"
+    },
+    "app:solidcraft:features.3": {
+      "h": "b0091db454b2",
+      "t": "作る予定のオブジェを設計します"
+    },
+    "app:solidcraft:features.4": {
+      "h": "993f062788fd",
+      "t": "設計ステップをモデルに保存します"
+    },
+    "app:fontcraft:overview": {
+      "h": "9b8109f2a72f",
+      "t": "FontCraft は、ブランド、刊行物、デジタル製品のために選んだフォントを管理するのに役立ちます。フォントフォルダーを 1 つのビジュアルライブラリに集め、異なるフォントファミリーで同じ単語がどう組まれるかを比較できます。"
+    },
+    "app:fontcraft:features.0": {
+      "h": "a3f898f7c810",
+      "t": "フォントフォルダーを 1 つのビジュアルライブラリに集めます"
+    },
+    "app:fontcraft:features.1": {
+      "h": "a9fd70c96280",
+      "t": "異なるファミリーで同じ単語がどう組まれるかを比較します"
+    },
+    "app:fontcraft:features.2": {
+      "h": "bde516192f55",
+      "t": "プロジェクトごとにフォントの候補を保存します"
+    },
+    "app:fontcraft:features.3": {
+      "h": "2c9181e43bca",
+      "t": "ブランドや刊行物向けの書体を閲覧します"
+    },
+    "app:stencilcraft:overview": {
+      "h": "497e6c09b2e5",
+      "t": "StencilCraft は、レタリング、ロゴ、イラストをカットしても崩れないステンシルに変換するための Cricut Design Space の無料のオープンソース代替案です。各デザインをレーザー、ビニール、またはブレードカッター向けに準備します。"
+    },
+    "app:stencilcraft:features.0": {
+      "h": "29cd5d7ff341",
+      "t": "レタリング、ロゴ、アートをステンシルに変換します"
+    },
+    "app:stencilcraft:features.1": {
+      "h": "361e352b2623",
+      "t": "カットしてもステンシルが崩れないことを確認します"
+    },
+    "app:stencilcraft:features.2": {
+      "h": "36699fcb21be",
+      "t": "実物のシート向けにデザインを計画します"
+    },
+    "app:stencilcraft:features.3": {
+      "h": "c25fe1f05651",
+      "t": "レーザー、ビニール、またはブレードカッター向けにファイルを準備します"
+    },
+    "app:hyperframes:overview": {
+      "h": "51d1e3603965",
+      "t": "HyperFrames は、ウェブ技術で構築したビデオのための Adobe After Effects の無料のオープンソース代替案です。映像、音声、字幕と、HTML、CSS、JavaScript で作成したグラフィックを組み合わせて、製品デモやアニメーション解説を作成します。"
+    },
+    "app:hyperframes:features.0": {
+      "h": "13373892065f",
+      "t": "映像、音声、字幕を 1 つのビデオに組み合わせます"
+    },
+    "app:hyperframes:features.1": {
+      "h": "eb192104edf8",
+      "t": "HTML、CSS、JavaScript でグラフィックを作成します"
+    },
+    "app:hyperframes:features.2": {
+      "h": "b128fa97a6aa",
+      "t": "製品デモやアニメーション解説を作成します"
+    },
+    "app:hyperframes:features.3": {
+      "h": "c698e66d980f",
+      "t": "変化するデータでビデオを駆動します"
+    },
+    "app:filmcraft:overview": {
+      "h": "2876592540f6",
+      "t": "FilmCraft は、生の映像を完成したストーリーに変換するための Final Cut Pro の無料のオープンソース代替案です。マルチトラックタイムラインにより、インタビュー映像と補助映像、音楽、字幕を組み合わせる余地が得られます。"
+    },
+    "app:filmcraft:features.0": {
+      "h": "a43dfc53c27d",
+      "t": "マルチトラックタイムライン上にショットを並べます"
+    },
+    "app:filmcraft:features.1": {
+      "h": "c66de3922523",
+      "t": "1 つのプロジェクト内でシーン間をカットします"
+    },
+    "app:filmcraft:features.2": {
+      "h": "f09e2adf23e9",
+      "t": "映像に合わせて音声をミックスします"
+    },
+    "app:filmcraft:features.3": {
+      "h": "a44de4a87b29",
+      "t": "タイトルと字幕を追加します"
+    },
+    "app:filmcraft:features.4": {
+      "h": "82ebb4130d22",
+      "t": "インタビューと補助映像と音楽を組み合わせます"
+    },
+    "app:soundcraft:overview": {
+      "h": "9124f78e6981",
+      "t": "SoundCraft は、マルチトラックオーディオをミックスするための Adobe Audition の無料のオープンソース代替案です。別のアプリで声を録音し、そのテイクをインポートして、別トラックの音楽とバランスを取ります。"
+    },
+    "app:soundcraft:features.0": {
+      "h": "8a49acef37da",
+      "t": "ミックスが再生される中でトラック音量を自動化します"
+    },
+    "app:soundcraft:features.1": {
+      "h": "2ad685b91570",
+      "t": "録音をソフトウェア楽器と並べて配置します"
+    },
+    "app:soundcraft:features.2": {
+      "h": "852d5126c853",
+      "t": "すべてを完成トラックにミックスします"
+    },
+    "app:soundcraft:features.3": {
+      "h": "cce8b9fea0fd",
+      "t": "残りを再録音せずに一部を修正します"
+    },
+    "app:soundcraft:features.4": {
+      "h": "fe21a81a8ec2",
+      "t": "声や楽器をそれぞれ分離して保ちます"
+    },
+    "app:opencut:overview": {
+      "h": "c2e153cb2f46",
+      "t": "OpenCut Classic は、ブラウザーでクリップ、画像、オーディオから短いビデオを作成するための CapCut の無料のオープンソース代替案です。タイムライン上でラフカットを組み立て、映像をサウンドトラックに合わせます。"
+    },
+    "app:opencut:features.0": {
+      "h": "36547878b214",
+      "t": "クリップ、画像、オーディオから短いビデオを作成します"
+    },
+    "app:opencut:features.1": {
+      "h": "4da15350764a",
+      "t": "タイムライン上でラフカットを組み立てます"
+    },
+    "app:opencut:features.2": {
+      "h": "dc3509186ef9",
+      "t": "ビデオにタイトルを追加します"
+    },
+    "app:opencut:features.3": {
+      "h": "b2e3d67dfb07",
+      "t": "映像をサウンドトラックに合わせます"
+    },
+    "app:opencut:features.4": {
+      "h": "c91b408f7b52",
+      "t": "インストール不要でブラウザーで編集します"
+    },
+    "app:effectcraft:overview": {
+      "h": "dd159d2ec12f",
+      "t": "EffectCraft は、アニメーションタイトル、解説、複数の画像から作るショットのための Adobe After Effects の無料のオープンソース代替案です。コンポジションでビデオ、アートワーク、タイプをレイヤーにまとめ、時間の中でコントロールできます。"
+    },
+    "app:effectcraft:features.0": {
+      "h": "df95e4d60055",
+      "t": "アニメーションタイトルや解説を作成します"
+    },
+    "app:effectcraft:features.1": {
+      "h": "a59f820083c9",
+      "t": "ビデオ、アートワーク、タイプ、エフェクトをレイヤーに組み合わせます"
+    },
+    "app:effectcraft:features.2": {
+      "h": "b2e5c44ee7c5",
+      "t": "各レイヤーが時間の中でどう動くかをコントロールします"
+    },
+    "app:effectcraft:features.3": {
+      "h": "8fc4a9ab9e44",
+      "t": "各レイヤーが他のレイヤーとどうブレンドするかを設定します"
+    },
+    "app:effectcraft:features.4": {
+      "h": "1ea4b672b582",
+      "t": "複数の画像からショットを合成します"
+    },
+    "app:loopcraft:overview": {
+      "h": "f75ccda0a5f2",
+      "t": "LoopCraft は、ビート、メロディー、ループから曲を作るための Ableton Live の無料のオープンソース代替案です。短いパターンから始めて、その上に楽器を重ね、残りが演奏され続ける中でリズムやハーモニーを変更できます。"
+    },
+    "app:loopcraft:features.0": {
+      "h": "fa997f58e9e6",
+      "t": "短いビートやループから曲を始めます"
+    },
+    "app:loopcraft:features.1": {
+      "h": "ba2316309bfb",
+      "t": "パターンの上に楽器をレイヤーします"
+    },
+    "app:loopcraft:features.2": {
+      "h": "edbbac0e6dd2",
+      "t": "各部分を完全なトラックに編曲します"
+    },
+    "app:loopcraft:features.3": {
+      "h": "5762b5683cae",
+      "t": "聞きながらリズムやハーモニーを変更します"
+    },
+    "app:loopcraft:features.4": {
+      "h": "b8678b5c7efe",
+      "t": "ビートやメロディーから曲を作ります"
+    },
+    "app:anicraft:overview": {
+      "h": "c5b5257adaa9",
+      "t": "AniCraft は、2D カートゥーン、キャラクター、モーショングラフィックスを作成するための Adobe Animate の無料のオープンソース代替案です。ベクターツールで描き、フレームごとに、またはキーポーズ間でアートワークをタイムライン上で生き生きとさせます。"
+    },
+    "app:anicraft:features.0": {
+      "h": "d6374ef26bb4",
+      "t": "ベクターツールでキャラクターやシーンを描きます"
+    },
+    "app:anicraft:features.1": {
+      "h": "e259a3e834e3",
+      "t": "ステージ上にアートワークを配置します"
+    },
+    "app:anicraft:features.2": {
+      "h": "c6f1a874029f",
+      "t": "タイムラインでフレームごとにアニメーション化します"
+    },
+    "app:anicraft:features.3": {
+      "h": "1e50a7ade8ae",
+      "t": "キーポーズ間の動きを自動で作成します"
+    }
+  }
+}

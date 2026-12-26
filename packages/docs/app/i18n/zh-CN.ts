@@ -156,9 +156,9 @@ const zhCN = {
         alt: "Everyday Card 筛选出付给电影院、加油站和食品店的三组相同付款。",
       },
       "mailcraft-split-inbox": {
-        task: "先读私人邮件，稍后再看新闻简报",
+        task: "在 MailCraft 示例收件箱中体验分栏标签页",
         workflow:
-          "打开邮件列表上方的 By Date 菜单，选择 Split inbox。然后在收件箱顶部切换 Direct 和 Lists。先读私人邮件，再看新闻简报和自动通知。按 Esc 即可重新显示全部邮件。邮件的位置不会改变。",
+          "在示例收件箱中打开 By Date 菜单，选择 Split inbox。在邮件上方切换 Direct 和 Lists。按 Esc 可在不移动邮件的情况下重新一起查看所有示例邮件。",
         alt: "MailCraft 示例收件箱的 Direct 标签页，只有同事发来的邮件，没有新闻简报。",
         detailAlt: "同一收件箱的 Lists 标签页，显示新闻简报和自动通知。",
       },
@@ -824,7 +824,7 @@ const zhCN = {
       "notecraft-find-broken-links":
         "在笔记本的当前搜索范围内，找出指向缺失页面的链接。",
       "mailcraft-split-inbox":
-        "在收件箱中将邮件列表和自动通知与直接对话清晰分开。",
+        "在 MailCraft 示例收件箱中体验 Direct 和 Lists 标签页。你可以导入已保存的 .eml 和 .mbox 文件，但无法在此连接实时收件箱。",
       "mailcraft-check-audience":
         "在全部回复时高亮显示自上次回复以来新增的收件人，并同时呈现外部和仿冒地址检查结果。",
       "figcraft-explode-layers":

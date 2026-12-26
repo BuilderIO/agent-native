@@ -203,9 +203,9 @@ const frFR = {
         alt: "Everyday Card filtré sur trois paires de paiements identiques à un cinéma, une station-service et une épicerie.",
       },
       "mailcraft-split-inbox": {
-        task: "Lire d’abord les messages personnels, les newsletters ensuite",
+        task: "Essayer les onglets séparés dans la boîte d’exemple de MailCraft",
         workflow:
-          "Ouvrez le menu By Date au-dessus de vos messages et choisissez Split inbox. Passez de Direct à Lists en haut de votre boîte de réception. Lisez d’abord les messages personnels, puis les newsletters et les notifications automatiques. Appuyez sur Échap pour tout revoir ensemble. Vos messages restent à leur place.",
+          "Dans la boîte d’exemple, ouvrez le menu By Date et choisissez Split inbox. Basculez entre Direct et Lists au-dessus des messages. Appuyez sur Esc pour revoir tous les messages d’exemple ensemble sans les déplacer.",
         alt: "Boîte de réception d’exemple de MailCraft dans l’onglet Direct, avec des messages de collègues et sans newsletters.",
         detailAlt:
           "La même boîte de réception dans l’onglet Lists, avec des newsletters et des notifications automatiques.",
@@ -905,7 +905,7 @@ const frFR = {
       "notecraft-find-broken-links":
         "Trouvez les liens vers des pages manquantes dans la partie du carnet où vous cherchez.",
       "mailcraft-split-inbox":
-        "Sépare les listes de diffusion et messages automatisés des conversations directes dans votre boîte de réception.",
+        "Essayez les onglets Direct et Lists dans la boîte d’exemple de MailCraft. Vous pouvez importer des fichiers .eml et .mbox enregistrés, mais vous ne pouvez pas connecter une boîte active ici.",
       "mailcraft-check-audience":
         "Met en évidence les destinataires ajoutés depuis la réponse précédente ainsi que les vérifications d'adresses externes et sosies dans Répondre à tous.",
       "figcraft-explode-layers":
