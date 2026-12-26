@@ -159,7 +159,7 @@ it.each(simple)("matches the reported fraction for %s", (id) => {
   const { bars } = chartOf(id);
   const total = bars.reduce((sum, bar) => sum + bar.value, 0);
   // LightCraft reports crashes, the second outcome.
-  const outcome = bars[id === "lightcraft" ? 1 : 0];
+  const outcome = bars.at(id === "lightcraft" ? 1 : 0);
   if (!outcome) throw new Error("Missing chart outcome: " + id);
   expect(fileResults(id)).toContain(outcome.value + " of " + total);
 });
