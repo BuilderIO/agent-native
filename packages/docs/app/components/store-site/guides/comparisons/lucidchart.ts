@@ -4,7 +4,13 @@ import type { GuideData } from "./types";
 export const lucidchart: GuideData = {
   slug: "lucidchart",
   grid: {
-    apps: ["Lucidchart", "Excalidraw", "Mermaid Live Editor", "drawDB", "draw.io"],
+    apps: [
+      "Lucidchart",
+      "Excalidraw",
+      "Mermaid Live Editor",
+      "drawDB",
+      "draw.io",
+    ],
     rows: [
       {
         id: "flowcharts",
