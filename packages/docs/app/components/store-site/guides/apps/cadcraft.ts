@@ -56,14 +56,14 @@ export const cadcraft: AppGuide = {
           app: "AutoCAD DWG",
           cells: [
             { status: "missing", text: "0 of 2 in web edition" },
-            "CADCraft refused DWGs and suggested DXF. CADCraft says its desktop app reads DWGs, though saving can drop objects.",
+            "**CADCraft refused DWGs** and suggested DXF. CADCraft says its desktop app reads DWGs, though saving can drop objects.",
           ],
         },
         {
           app: "Drawings edited and saved as DXF (web)",
           cells: [
             { status: "missing", text: "0 of 20 passed" },
-            "CADCraft opened all 18 DXFs and neither DWG. Fourteen drawings looked right in both apps. Even so, 17 copies gained an empty layer. Two lines under the drill notes were cut short in one drawing. AutoCAD couldn’t open one saved copy.",
+            "CADCraft opened all 18 DXFs and neither DWG. Fourteen drawings looked right in both apps. Even so, 17 copies gained an empty layer. Two lines under the drill notes were cut short in one drawing. **AutoCAD couldn’t open one saved copy**.",
           ],
         },
         {
@@ -287,11 +287,13 @@ export const cadcraft: AppGuide = {
       miss: "One beginner still felt **overwhelmed after two days** of tutorials.",
       quotes: [
         {
+          emphasis: "love the keyboard/commandline integration",
           text: "I personally love the keyboard/commandline integration of AutoCAD, makes for an efficient and 'tactile' workflow",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=38884667",
         },
         {
+          emphasis: "I still felt overwhelmed",
           text: "I tried learning the basics of AutoCAD but after 2 days of tutorials I still felt overwhelmed.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46338806",
@@ -304,21 +306,25 @@ export const cadcraft: AppGuide = {
       miss: "One user could open a DWG saved by CADCraft in AutoCAD but could switch layouts only once. Another reported trouble reading labels when zoomed out in CADCraft.",
       quotes: [
         {
+          emphasis: "my daily driver for my own projects",
           text: "It's now my daily driver for my own projects",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50802425",
         },
         {
+          emphasis: "exactly what our profession is missing",
           text: "I drive it through the MCP bridge, and the agent-first approach is exactly what our profession is missing.",
           source: "GitHub, 2026, on using an AI agent",
           href: "https://github.com/storytold/cadcraft/issues/748",
         },
         {
+          emphasis: "switching between layouts stops working",
           text: "Drawings with several layouts saved by CADCraft as DWG open in AutoCAD 2026, but switching between layouts stops working. In CADCraft the same file works.",
           source: "GitHub, 2026",
           href: "https://github.com/storytold/cadcraft/issues/3451",
         },
         {
+          emphasis: "quite illegible quite quickly",
           text: "A lack of anti-aliasing makes the text labels quite illegible quite quickly.",
           source: "GitHub, 2026, on zooming out",
           href: "https://github.com/storytold/cadcraft/issues/3098",

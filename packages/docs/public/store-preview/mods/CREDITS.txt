@@ -134,7 +134,7 @@ excalidraw-dark.mp4
 excalidraw-dark.webp
 excalidraw-dark-result.webp
 excalidraw-dark-result-800.webp
-  Excalidraw with Fixed Dark Mode on our own drawing of a coast trip. The stills match the first frame of the clip.
+  Excalidraw with Fixed Dark Mode on our own drawing of a coast trip. A smooth wipe compares recorded light-mode and true-black dark-mode frames.
   Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
   https://www.loc.gov/item/2011630359/
 
@@ -146,7 +146,8 @@ excalidraw-code-window-result.webp
 
 figcraft-simulate-colorblindness.mp4
 figcraft-simulate-colorblindness-result.webp
-  FigCraft with Color vision on our own made-up travel page. The poster is the finished result from the clip.
+figcraft-simulate-colorblindness-result-800.webp
+  FigCraft with Color vision on our own made-up travel page. A smooth wipe compares recorded normal-color and deuteranopia-simulated frames. The poster is the finished result from the clip.
   Photo: Sunset silhouettes a saguaro cactus in the Sonoran Desert, near Marana, north of Tucson, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2018703803/
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
@@ -164,7 +165,8 @@ figcraft-stress-test-text-result.webp
 
 openpencil-simulate-colorblindness.mp4
 openpencil-simulate-colorblindness-result.webp
-  OpenPencil with Color vision on our own poster. The poster is the finished result from the clip.
+openpencil-simulate-colorblindness-result-800.webp
+  OpenPencil with Color vision on our own poster. A smooth wipe compares recorded normal-color and deuteranopia-simulated frames. The poster is the finished result from the clip.
   Poster drawn by us. Lettering: Inter, SIL Open Font License 1.1. https://github.com/rsms/inter
 
 excalidraw-select-branch.mp4
@@ -226,7 +228,7 @@ squoosh-limit-size-result-800.webp
 vectorcraft-flag-fractional-edges.mp4
 vectorcraft-flag-fractional-edges-result.webp
 vectorcraft-flag-fractional-edges-result-800.webp
-  Recorded in VectorCraft 0.25.3 (MIT or Apache-2.0), Agent-Native web edition, with our Flag fractional edges mod, using a made-up sheet of 18 icons. We trimmed static pauses and added the pointer.
+  Recorded in VectorCraft 0.25.3 (MIT or Apache-2.0), Agent-Native web edition, with our Flag fractional edges mod, using a made-up sheet of 18 icons. A smooth wipe compares recorded before and flagged frames.
 
 squoosh-crop-freely.mp4
 squoosh-crop-freely-result.webp
@@ -536,7 +538,7 @@ openslide-loop-slides-result-800.webp
 squoosh-choose-background.mp4
 squoosh-choose-background-result.webp
 squoosh-choose-background-result-800.webp
-  Recorded in Squoosh (Apache-2.0) with our Choose background mod and a sample logo we made. We added the pointer and trimmed pauses between clicks.
+  Recorded in Squoosh (Apache-2.0) with our Choose background mod and a sample logo we made. A smooth wipe compares recorded default-black and #88C8F9 background frames.
 
 openslide-speaker-teleprompter.mp4
 openslide-speaker-teleprompter-result.webp

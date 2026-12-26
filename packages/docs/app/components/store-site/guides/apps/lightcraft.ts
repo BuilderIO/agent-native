@@ -84,7 +84,7 @@ export const lightcraft: AppGuide = {
           app: "RAW photos exported singly (web edition)",
           cells: [
             { status: "partial", text: "Full size up to 42 MP" },
-            "In LightCraft’s web edition 0.23.0, all five photos up to 42 megapixels exported individually at full size. All four from 45 to 60 megapixels crashed the app without warning. They came from a Nikon D850, Canon EOS R5, Fujifilm GFX 50R and Sony a7R IV.",
+            "In LightCraft’s web edition 0.23.0, all five photos up to 42 megapixels exported individually at full size. **All four from 45 to 60 megapixels crashed** the app without warning. They came from a Nikon D850, Canon EOS R5, Fujifilm GFX 50R and Sony a7R IV.",
           ],
         },
         {
@@ -94,7 +94,7 @@ export const lightcraft: AppGuide = {
               status: "partial",
               text: "6 of 8 batches with a 42 MP photo crashed",
             },
-            "Batches of 12 and 20 worked when no photo exceeded 30 megapixels. A batch of 14 smaller photos worked twice, but a separate batch of 20 large RAW photos produced no files in five attempts.",
+            "Batches of 12 and 20 worked when no photo exceeded 30 megapixels. A batch of 14 smaller photos worked twice, but a separate batch of 20 large RAW photos **produced no files in five attempts**.",
           ],
         },
         {
@@ -265,16 +265,19 @@ export const lightcraft: AppGuide = {
       quotes: [
         {
           text: "Lightroom has taken my time to edit a batch of photos from many hours to under an hour with better results and virtually no learning curve.",
+          emphasis: "better results and virtually no learning curve",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=42558834",
         },
         {
           text: "I used RawTherapee a ton, but changed to Lightroom because the denoising is so much better.",
+          emphasis: "the denoising is so much better",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44514206",
         },
         {
           text: "My use case is: do some photos once every two months and make them better using lightroom. Paying monthly for it makes really no sense for me.",
+          emphasis: "Paying monthly for it makes really no sense",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43282962",
         },
@@ -287,16 +290,19 @@ export const lightcraft: AppGuide = {
       quotes: [
         {
           text: "I tried Lightcraft (Lightroom alternative) for some color correction. It worked fine and the UI is very similar to Lightroom.",
+          emphasis: "It worked fine",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50004576",
         },
         {
           text: "I couldn't get any of my photos to look nice, using the workflows I was used to from Lightroom. It felt cheap, unfinished, and barely usable",
+          emphasis: "cheap, unfinished, and barely usable",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50056533",
         },
         {
           text: "I thought LightCraft was cool until I tried masking. It was really bad.",
+          emphasis: "masking. It was really bad",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50802368",
         },

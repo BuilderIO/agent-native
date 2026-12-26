@@ -66,7 +66,7 @@ export const materialcraft: AppGuide = {
           app: "Published SBSAR",
           cells: [
             { status: "missing", text: "Can’t open it" },
-            "MaterialCraft can’t open an SBSAR, or make one for Painter or a game engine’s Substance plug-in. If you only have a published SBSAR, ask for the SBS project so you can edit the blocks.",
+            "MaterialCraft can’t open an SBSAR, or make one for Painter or a game engine’s Substance plug-in. If you only have a published SBSAR, **ask for the SBS project** so you can edit the blocks.",
           ],
         },
       ],
@@ -263,6 +263,7 @@ export const materialcraft: AppGuide = {
       miss: "One user reported that **some noise patterns fail at larger sizes**.",
       quotes: [
         {
+          emphasis: "fail at higher scales",
           text: "some library noises fail at higher scales",
           source: "GitHub, 2026",
           href: "https://github.com/storytold/materialcraft/issues/548",
@@ -273,6 +274,7 @@ export const materialcraft: AppGuide = {
       name: "Substance 3D Designer",
       quotes: [
         {
+          emphasis: "really liked the approach",
           text: "I've done a bit of texturing with Substance Designer and really liked the approach, just not been doing this kind of 3D work lately.",
           source: "Hacker News, July 4, 2021",
           href: "https://news.ycombinator.com/item?id=27733108",

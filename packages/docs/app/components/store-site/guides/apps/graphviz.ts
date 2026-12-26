@@ -91,7 +91,7 @@ export const graphviz: AppGuide = {
           app: "Diagram out (PNG or SVG)",
           cells: [
             { status: "partial", text: "PNG and SVG, no PDF" },
-            "Send either one to anyone who only needs to see the map. In the Agent-Native Mac edition, downloading a picture doesn’t work yet, so use the website for that.",
+            "Send either one to anyone who only needs to see the map. In the Agent-Native Mac edition, **downloading a picture doesn’t work yet**, so use the website for that.",
           ],
         },
       ],
@@ -365,21 +365,25 @@ export const graphviz: AppGuide = {
       miss: "**Sharing with people who don’t have a Mac.**",
       quotes: [
         {
+          emphasis: "the only tool that I miss",
           text: "Legitimately, the only tool that I miss from OSX is OmniGraffle for making diagrams.",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=26493855",
         },
         {
+          emphasis: "it's my favorite ever",
           text: "When I need to hand-layout a diagram it's my favorite ever",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=30596419",
         },
         {
+          emphasis: "won't have licenses, or won't have Macs",
           text: "Because the other people won't have licenses, or won't have Macs.",
           source: "Hacker News, 2020",
           href: "https://news.ycombinator.com/item?id=22747306",
         },
         {
+          emphasis: "spend more time fighting it",
           text: "I've fallen out of love with OmniGraffle because I spend more time fighting it then I do working with it.",
           source: "Hacker News, 2020",
           href: "https://news.ycombinator.com/item?id=22262912",
@@ -392,11 +396,13 @@ export const graphviz: AppGuide = {
       miss: "**Support for large diagrams.** One person reported in 2022 that a large diagram failed in the web editor.",
       quotes: [
         {
+          emphasis: "always found it great",
           text: "For those working with DOT I've always found it great to be able to copy-paste it right onto a webpage and see the results.",
           source: "Hacker News, 2020",
           href: "https://news.ycombinator.com/item?id=23476991",
         },
         {
+          emphasis: "sketch out graphs quickly",
           text: "Also I use this tool to sketch out graphs quickly",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=31240755",

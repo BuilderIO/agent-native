@@ -36,12 +36,14 @@ export const indesignAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "But I was blown away when I made my first PDF copy with InDesign how much better the typesetting is.",
+          emphasis: "how much better the typesetting is",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=35244538",
         },
         {
           kind: "bad",
           text: "All the documents I created in InDesign are as good as gone.",
+          emphasis: "as good as gone",
           source: "Hacker News, 2022",
           url: "https://news.ycombinator.com/item?id=30521882",
         },
@@ -204,18 +206,21 @@ export const indesignAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "I've used it for a few things, mostly making form fillable pdfs with designcraft. Seems pretty cool.",
+            emphasis: "Seems pretty cool",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50053116",
           },
           {
             kind: "bad",
             text: "When inserting images and text the app starts to freeze and moving boxes are literally impossible.",
+            emphasis: "the app starts to freeze",
             source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/designcraft/issues/2855",
           },
           {
             kind: "bad",
             text: "on my laptop I run Debian 13, and still use FontBase as my font manager. I can't see any installed fonts in Craft Design, but I can in Vector and Photo.",
+            emphasis: "I can't see any installed fonts",
             source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/designcraft/issues/3294",
           },
@@ -292,7 +297,7 @@ export const indesignAlternatives: AlternativesGuide = {
               status: "partial",
               text: "IDML only. All nine layouts with linked pictures failed, though the pictures weren’t always the cause.",
             },
-            "All four .indd files opened but lost text. Even with fonts installed, three frames cut off text in a 28-page booklet.",
+            "All four .indd files opened but lost text. Even with fonts installed, **three frames cut off text** in a 28-page booklet.",
           ],
         },
         {

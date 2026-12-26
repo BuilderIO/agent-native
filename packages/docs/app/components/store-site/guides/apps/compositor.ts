@@ -63,7 +63,7 @@ export const compositor: AppGuide = {
           app: "Photoshop templates (19 checked)",
           cells: [
             { status: "partial", text: "10 of 19 passed" },
-            "Ten of 19 templates looked right in Compositor 1.9.5 and back in Photoshop with our edit intact. Seven lost texture or shading and two changed color.",
+            "Ten of 19 templates looked right in Compositor 1.9.5 and back in Photoshop with our edit intact. **Seven lost texture or shading** and two changed color.",
           ],
         },
         {
@@ -77,7 +77,7 @@ export const compositor: AppGuide = {
           app: "Sample PSDs sent back to Photoshop",
           cells: [
             { status: "partial", text: "9 of 10 looked right" },
-            "After we added an empty layer in 2.1.1, nine of ten copies still looked right in Photoshop. Five of those nine were harder to edit. In a separate poster, version 1.9.5 turned type into pixels.",
+            "After we added an empty layer in 2.1.1, nine of ten copies still looked right in Photoshop. Five of those nine were harder to edit. In a separate poster, version 1.9.5 **turned type into pixels**.",
           ],
         },
         {
