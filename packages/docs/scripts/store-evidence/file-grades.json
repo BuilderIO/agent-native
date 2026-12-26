@@ -259,12 +259,13 @@
     "label": "OmniGraffle files",
     "total": 1,
     "passed": {
-      "Excalidraw": 0,
-      "Graphviz Online": 0
+      "Excalidraw": 0
     },
     "instead": {
-      "Excalidraw": "Can’t open OmniGraffle files",
-      "Graphviz Online": "Can’t open OmniGraffle files. Both drawings we tried gave a syntax error because the editor expects DOT text"
+      "Excalidraw": "Can’t open OmniGraffle files"
+    },
+    "counts": {
+      "Graphviz Online": "We couldn’t verify that the two files we tried contained the original OmniGraffle drawings, so we haven’t graded Graphviz Online."
     }
   },
   "miro": {
@@ -494,16 +495,12 @@
   "claude-code": {
     "label": "Package folders whose package.json kept our edit",
     "total": 10,
-    "note": "Graded on 10 published npm package folders from npm 11.20.0. In each working copy the app read the name and version, added one trailing blank line to package.json, and reread it. The rest of the project had to stay unchanged.",
-    "passed": {
-      "Codex CLI": 10
-    },
-    "notes": {
-      "Codex CLI": "10 of 10 files in Codex CLI 0.180.0 on Ubuntu 24.04 on Linux, run offline with scripted replies from a local stand-in model. Every package.json kept exactly the added blank line, and the rest of each project stayed unchanged."
-    },
+    "note": "We asked each app to read the name and version in 10 published npm packages, add one blank line at the end of package.json and leave all other files unchanged. We ran them offline on Ubuntu 24.04 with scripted replies.",
     "counts": {
-      "OpenCode": "OpenCode 1.19.6 kept the edit in all 9 valid tests. Our script asked for the wrong edit in the tenth package, agent-base, leaving too few files to grade."
-    }
+      "OpenCode": "OpenCode 1.19.6 kept the edit in all 9 valid tests. Our script asked for the wrong edit in the tenth package, agent-base, leaving too few files to grade.",
+      "Codex CLI": "Codex CLI 0.180.0 kept the edit in 9 verified cases. Our check expected the wrong line ending in the tenth package, agent-base, leaving too few verified results for a grade."
+    },
+    "passed": {}
   },
   "gmail": {
     "label": "Mail files opened",
