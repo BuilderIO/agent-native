@@ -37,6 +37,7 @@ export const gmailAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "bad",
+          emphasis: "will return hundreds of unrelated emails",
           text: "A search for a keyword will return hundreds of unrelated emails.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50946923",

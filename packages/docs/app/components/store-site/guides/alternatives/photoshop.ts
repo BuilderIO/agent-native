@@ -30,6 +30,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         {
           kind: "bad",
           text: "I'm really tired of shelling out $90/month for Photoshop, Illustrator and Acrobat...",
+          emphasis: "really tired of shelling out $90/month",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=43396187",
         },
@@ -124,24 +125,28 @@ export const photoshopAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "…I downloaded PhotoCraft… and haven’t looked back.",
+            emphasis: "downloaded PhotoCraft… and haven’t looked back",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50709710",
           },
           {
             kind: "bad",
             text: "I opened up the program, and it is very much like the program I know and love. However, the bugs make it unusable.",
+            emphasis: "the bugs make it unusable",
             source: "GitHub, 2026",
             url: "https://github.com/storytold/photocraft/issues/24052",
           },
           {
             kind: "bad",
             text: "PhotoCraft is very unstable and closes unexpectedly while I work. It happens most often when I select two layers and merge them.",
+            emphasis: "closes unexpectedly while I work",
             source: "GitHub, 2026",
             url: "https://github.com/storytold/photocraft/issues/24150",
           },
           {
             kind: "bad",
             text: "The way the brushes behave makes them impossible to work with. This is critical for my workflow.",
+            emphasis: "makes them impossible to work with",
             source: "GitHub, 2026",
             url: "https://github.com/storytold/photocraft/issues/22784",
           },
@@ -226,20 +231,23 @@ export const photoshopAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "I especially like the native Apple Silicon experience, non-destructive workflow, layer-based editing, and the overall Photoshop-like approach.",
+            emphasis: "I especially like the native Apple Silicon experience",
             source: "GitHub, 2026",
             url: "https://github.com/robbietilton/Compositor/issues/225",
           },
           {
             kind: "bad",
-            text: "I keep trying it out (because it starts fast and looks clean) yet always stumble upon workflow issues.",
-            source: "GitHub, 2026",
-            url: "https://github.com/robbietilton/Compositor/issues/362",
+            text: "It appears that the developer has specifically decided not to support Sequoia OS 15.x, so Compositor will not run on my M1 iMac right now, in spite of it’s being Universal binary.",
+            emphasis: "Compositor will not run on my M1 iMac",
+            source: "OSXDaily, 2026",
+            url: "https://osxdaily.com/2026/09/21/check-out-compositor-for-mac-a-free-lightweight-photoshop-alternative/#comment-12833666",
           },
           {
             kind: "bad",
-            text: "I'm currently running the updated Mac OS of Sequoia 15.8.1, and Compositor will not open at all.",
+            text: "I keep trying it out (because it starts fast and looks clean) yet always stumble upon workflow issues.",
+            emphasis: "always stumble upon workflow issues",
             source: "GitHub, 2026",
-            url: "https://github.com/robbietilton/Compositor/issues/221",
+            url: "https://github.com/robbietilton/Compositor/issues/362",
           },
         ],
         questions: [
@@ -308,6 +316,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "Years pass and some simple things that are a no-brainer in Photoshop are still a nightmare to do in GIMP.",
+            emphasis: "still a nightmare to do in GIMP",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=45566668",
           },

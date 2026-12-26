@@ -38,6 +38,7 @@ export const outlookAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "Can’t imagine going back",
           text: "I hate having my mail and calendar apps separated, so on the phone moved from Apple Mail+Calendar to the Outlook iOS app. Been using it for a couple of years. Can’t imagine going back.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45678056",
@@ -160,24 +161,28 @@ export const outlookAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "MailCraft connected and worked without any issues",
             text: "This morning, Outlook was stuck on “Trying to connect,” while MailCraft connected and worked without any issues.",
             source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/UCSLabs/mailcraft/issues/2269",
           },
           {
             kind: "bad",
+            emphasis: "does not allow custom (third-party) applications",
             text: "My organisation’s Microsoft 365 tenant does not allow custom (third-party) applications, so I cannot sign in to MailCraft with my work account.",
             source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/UCSLabs/mailcraft/issues/2902",
           },
           {
             kind: "good",
+            emphasis: "genuinely impressed by performance, clean UI",
             text: "Been using it for some time as an user on several different email accounts and I’m genuinely impressed by performance, clean UI and overall approach.",
             source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/UCSLabs/mailcraft/issues/1695",
           },
           {
             kind: "bad",
+            emphasis: "it seems to be impossible",
             text: "I wanted to configure all my pop3 accounts ( I only have pop3 ) in mailcraft, but it seems to be impossible.",
             source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/UCSLabs/mailcraft/issues/2874",
@@ -231,7 +236,7 @@ export const outlookAlternatives: AlternativesGuide = {
               text: "Only through Outlook on the same Windows PC",
             },
             { status: "partial", text: "Several accounts in one list" },
-            "Your employer may still need to allow another mail app, and a work account must be able to send, not just receive.",
+            "Your employer may still need to allow another mail app, and **a work account must be able to send, not just receive**.",
           ],
         },
         {
@@ -245,7 +250,7 @@ export const outlookAlternatives: AlternativesGuide = {
               status: "partial",
               text: "Desktop app can show the same server mail (documentation)",
             },
-            "An imported .pst is a separate copy, so later changes won’t carry over. Quick Steps have no equivalent.",
+            "An imported .pst is a separate copy, so **later changes won’t carry over**. Quick Steps have no equivalent.",
           ],
         },
       ],

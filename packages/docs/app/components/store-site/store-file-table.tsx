@@ -1,5 +1,6 @@
 import type { FileCell, FileResults } from "./guides/types";
 import { EditorLabel } from "./store-editor-label";
+import { Highlights } from "./store-highlights";
 import { Mark } from "./store-photo-report";
 
 const above = "border-t border-t-[var(--b-border-subtle)] ";
@@ -96,7 +97,7 @@ export function FileTable({
                       muted
                     }
                   >
-                    {note}
+                    <Highlights text={note} />
                   </td>
                 ) : (
                   columns.map((column, i) => {
@@ -125,8 +126,12 @@ export function FileTable({
                         {typeof cell === "object" ? (
                           <span className="inline-flex items-start gap-2 font-medium">
                             <Mark status={cell.status} />
-                            {cell.text}
+                            <span>
+                              <Highlights text={cell.text} />
+                            </span>
                           </span>
+                        ) : typeof cell === "string" ? (
+                          <Highlights text={cell} />
                         ) : (
                           cell
                         )}

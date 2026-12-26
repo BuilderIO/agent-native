@@ -193,16 +193,19 @@ export const outlook: GuideData = {
       quotes: [
         {
           text: "I hate having my mail and calendar apps separated, so on the phone moved from Apple Mail+Calendar to the Outlook iOS app. Been using it for a couple of years. Can’t imagine going back.",
+          emphasis: "Can’t imagine going back",
           source: "Hacker News, October 2025",
           href: "https://news.ycombinator.com/item?id=45678056",
         },
         {
           text: "I couldn’t even get new Outlook to sync with some email accounts.",
+          emphasis: "couldn’t even get new Outlook to sync",
           source: "Hacker News, June 2026",
           href: "https://news.ycombinator.com/item?id=48587010",
         },
         {
           text: "I have the pro Microsoft copilot subscription at work just so I can search Outlook and teams since the native search doesn’t turn up things when I search exact strings that are in the messages or use filters for other things like sender or recipient.",
+          emphasis: "the native search doesn’t turn up things",
           source: "Hacker News, November 2026",
           href: "https://news.ycombinator.com/item?id=50478256",
         },
@@ -215,11 +218,13 @@ export const outlook: GuideData = {
       quotes: [
         {
           text: "This morning, Outlook was stuck on “Trying to connect,” while MailCraft connected and worked without any issues. One feature preventing us from switching is the lack of support for the KnowBe4 Phish Alert Button (PAB).",
+          emphasis: "MailCraft connected and worked without any issues",
           source: "GitHub, December 2026 (not included in the count)",
           href: "https://github.com/UCSLabs/mailcraft/issues/2269",
         },
         {
           text: "My organisation’s Microsoft 365 tenant does not allow custom (third-party) applications, so I cannot sign in to MailCraft with my work account.",
+          emphasis: "does not allow custom (third-party) applications",
           source: "GitHub, December 2026 (not included in the count)",
           href: "https://github.com/UCSLabs/mailcraft/issues/2902",
         },

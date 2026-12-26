@@ -192,7 +192,8 @@ it.each(reviews)(
       // oracle-change: Highlights replace only that app’s own quotes.
       if (index === 0 && quotes.length) return [true];
       for (const quote of item.quotes ?? []) {
-        expect(shown).toContain(quote.text);
+        // Compare the visible words across inline emphasis tags.
+        expect(prose).toContain(quote.text);
         expect(md).toContain(quote.text);
       }
       return [Boolean(item.quotes?.length)];

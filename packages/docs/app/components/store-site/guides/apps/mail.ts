@@ -59,7 +59,7 @@ export const mail: AppGuide = {
           app: "Gmail account",
           cells: [
             { status: "unknown", text: "Listed, not tested" },
-            "Our listing says you can use the Gmail account you already have. You can keep using Gmail beside it.",
+            "Our listing says you can use the Gmail account you already have. **You can keep using Gmail beside it**.",
           ],
         },
         {
@@ -73,7 +73,7 @@ export const mail: AppGuide = {
           app: "Several accounts in one list",
           cells: [
             { status: "unknown", text: "Not confirmed" },
-            "We haven’t confirmed that it can show more than one account together.",
+            "**We haven’t confirmed that it can show more than one account together**.",
           ],
         },
       ],

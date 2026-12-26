@@ -84,7 +84,7 @@ export type Feedback = {
   love?: string;
   miss?: string;
   takeaway?: string;
-  quotes?: { text: string; source: string; href: string }[];
+  quotes?: { text: string; source: string; href: string; emphasis?: string }[];
   href?: string | undefined;
 };
 export type Fieldwork = {

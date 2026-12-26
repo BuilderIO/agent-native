@@ -152,7 +152,7 @@ export const openWebui: AppGuide = {
           app: "ChatGPT Business & Enterprise history",
           cells: [
             { status: "missing", text: "Can’t export" },
-            "ChatGPT Business and Enterprise accounts can’t export their own chats.",
+            "ChatGPT Business and Enterprise accounts **can’t export their own chats**.",
           ],
         },
         {

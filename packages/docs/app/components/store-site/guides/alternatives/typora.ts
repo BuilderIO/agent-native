@@ -45,18 +45,21 @@ export const typoraAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "best markdown authoring experience out there",
           text: "Typora is the best markdown authoring experience out there, even surpassing obsidian imho.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=46564048",
         },
         {
           kind: "good",
+          emphasis: "Best $15 I have spent",
           text: "Best $15 I have spent.",
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=40871213",
         },
         {
           kind: "bad",
+          emphasis: "they felt too limited and sluggish",
           text: "I tried Typora, Coda, etc but they felt too limited and sluggish.",
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=39766241",
@@ -110,12 +113,14 @@ export const typoraAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "It does the job perfectly",
             text: "I switch between VS Code and MarkText. It does the job perfectly.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44097718",
           },
           {
             kind: "bad",
+            emphasis: "frustrated me too many times with lost data",
             text: "Mark Text is rather buggy and has frustrated me too many times with lost data to recommend it.",
             source: "Hacker News, 2021",
             url: "https://news.ycombinator.com/item?id=29703314",
@@ -186,12 +191,14 @@ export const typoraAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
+            emphasis: "always crashing when markdown changes behind the scenes",
             text: "I really like Zettlr, but I find it is always crashing when markdown changes behind the scenes and it has the document open.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47883809",
           },
           {
             kind: "good",
+            emphasis: "really good tool for scientific note taking",
             text: "All in all I think it is a really good tool for scientific note taking or as a Zettelkasten, although I'm using it less these days since I quit my PhD.",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=41326879",
@@ -246,7 +253,7 @@ export const typoraAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens the folder" },
             { status: "partial", text: "Extra cells at risk" },
-            "Choose File, then Open Folder. Typora’s themes won’t come along. On Linux, formatted view hid extra table cells and erased them on save; source view kept them intact.",
+            "Choose File, then Open Folder. Typora’s themes won’t come along. On Linux, formatted view hid extra table cells and **erased them on save; source view kept them intact**.",
           ],
         },
         {
@@ -254,7 +261,7 @@ export const typoraAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens the folder" },
             { status: "partial", text: "Some tables look like code" },
-            "On Linux, changing a heading left the rest of the file intact. Try a chapter with pictures and tables before you switch.",
+            "On Linux, changing a heading left the rest of the file intact. **Try a chapter with pictures and tables before you switch**.",
           ],
         },
       ],
