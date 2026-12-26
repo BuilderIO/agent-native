@@ -873,6 +873,16 @@ figcraft-compare-gaps-result.webp
 figcraft-compare-gaps-result-800.webp
   Recorded in FigCraft (MIT or Apache-2.0, web build) with the Compare gaps mod, using a made-up row of four squares. We added the pointer.
 
+audacity-detect-plosives.mp4
+audacity-detect-plosives-result.webp
+audacity-detect-plosives-result-800.webp
+  Recorded in Audacity 4.0.2 (GPL-3.0) with the Detect plosives mod, using a synthetic voice recording with three low thumps. We captured it frame by frame and sped it up.
+
+audacity-tame-sibilance.mp4
+audacity-tame-sibilance-result.webp
+audacity-tame-sibilance-result-800.webp
+  Recorded in Audacity 4.0.2 (GPL-3.0) with the Tame sibilance mod, using synthetic harmonic voice tones with three harsh sibilant bursts. We captured it frame by frame and sped it up.
+
 figcraft-export-presets.mp4
 figcraft-export-presets-result.webp
 figcraft-export-presets-result-800.webp
