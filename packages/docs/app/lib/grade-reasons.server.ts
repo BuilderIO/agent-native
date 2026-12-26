@@ -1350,18 +1350,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/sibelius": {
-    "MuseScore Studio": {
-      Compatibility: {
-        sentence:
-          "MuseScore itself made the 20 MusicXML files we used for LilyPond, so they wouldn’t be a fair test of MuseScore Studio.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
-        status: "Not tested",
-      },
-    },
     Sibelius: {
       Development: {
         sentence:
@@ -1371,13 +1359,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
-        status: "Not tested",
-      },
-    },
-    "LilyPond and Frescobaldi": {
-      Performance: {
-        sentence:
-          "LilyPond builds a score from typed text, so it has no click-to-change step like Sibelius for our speed test to time.",
         status: "Not tested",
       },
     },
@@ -1706,10 +1687,6 @@ export const gradeReasons: Partial<
       },
     },
     iTerm2: {
-      Compatibility: {
-        sentence: "We haven’t checked all 18 colors of each theme in iTerm2.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for iTerm2.",
@@ -2484,18 +2461,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/musescore": {
-    "MuseScore Studio": {
-      Compatibility: {
-        sentence:
-          "MuseScore itself made the 20 MusicXML files we used for LilyPond, so they wouldn’t be a fair test of MuseScore Studio.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
-        status: "Not tested",
-      },
-    },
     Sibelius: {
       Development: {
         sentence:

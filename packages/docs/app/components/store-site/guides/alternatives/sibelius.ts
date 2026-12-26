@@ -221,9 +221,9 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           app: "MuseScore Studio",
           cells: [
-            { status: "unknown", text: "Not tested from Sibelius" },
+            { status: "partial", text: "8 of 12 scores matched" },
             { status: "verified", text: "Parts linked in tabs" },
-            "Free at any size. The Check page turns mod points out short rests, but you still move the breaks yourself. Check where words and dynamics land after importing MusicXML. In a score from an earlier version of MuseScore, “sempre” ended up on top of “pp”. We haven’t tested a MusicXML export from Sibelius ourselves. The 20 OpenScore scores we put through LilyPond were written in MuseScore and exported by MuseScore Studio, so opening those in MuseScore Studio would test MuseScore on its own exports, not on a Sibelius export.",
+            "Eight of 12 medieval scores exported from Sibelius kept their parts, measures, notes and lyrics. One lost two lyric entries and the command-line check stopped on three others. Check words and page turns against a printout.",
           ],
         },
         {

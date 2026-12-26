@@ -1,3 +1,4 @@
+import { sibeliusPerformance } from "../sibelius-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -65,8 +66,8 @@ export const musescore: AppGuide = {
         {
           app: "MusicXML opened in MuseScore Studio",
           cells: [
-            { status: "partial", text: "Compare against the printout" },
-            "Check expression marks and page turns before you print. We couldn’t try a Sibelius export or send an edited score back.",
+            { status: "partial", text: "8 of 12 scores matched" },
+            "One score lost two lyric entries and the command-line check stopped on three others. Compare lyrics with the original before rehearsal.",
           ],
         },
         {
@@ -88,16 +89,28 @@ export const musescore: AppGuide = {
     "**Choose MuseScore Studio if you teach, arrange for a school, church or community group, or are starting something new.** You’ll have everything you need to hand out parts.\n\n**Stay with Sibelius if a publisher or copyist expects Sibelius files**, if you rely on its automatic page layout, or if a concert is close and the parts are already on the stands. With a shelf of old scores, keep both for a while and move each piece when you next need it.",
   method: [
     [
+      "We opened 12 medieval scores exported from Sibelius 7.5.1 as MusicXML in MuseScore Studio 4.7.8 on Linux. We read the imported scores back as MusicXML and compared parts, measures, pitches, written rhythms and lyrics. We ignored rounding that left the written rhythm intact. We didn’t check layout, playback or sending edits back to Sibelius.",
+    ],
+    [
       "Sibelius is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
   ],
   credits: [
+    {
+      text: "Medieval scores from Measuring Polyphony, edited and encoded by Karen Desmond.",
+      href: "https://github.com/MeasuringPolyphony/mp-music-files/tree/de9817b3b2fdc51894859a1874c7aaf6bd6f57ad/MusicXML",
+      license: {
+        name: "CC BY 3.0 US",
+        href: "https://creativecommons.org/licenses/by/3.0/us/",
+      },
+    },
     { text: "Sibelius picture: the paid Ultimate edition." },
     {
       text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
     },
   ],
   original: "sibelius",
+  performance: sibeliusPerformance.summary,
   stories: [
     {
       kind: "images",
