@@ -12,7 +12,7 @@ export const marktext: AppGuide = {
     "MarkText is a free Markdown editor for Mac, Windows and Linux that works much like Typora. After four quiet years, it’s being updated again.",
   verdict: {
     intro:
-      "Like Typora, MarkText hides much of the Markdown as you type. It’s free. **It can change parts you never touched, and wide table rows can lose text on save.**",
+      "**MarkText is a close match for Typora if you write simple notes.** Try a copy before you open a document with tables. In two files we tested on Linux, saving a change to the title erased table text we hadn’t touched.",
     good: [
       "**Simple notes look finished as you write.** Headings, bold text, links and lists turn into finished text as you type. Put your cursor back on a word and its symbols return.",
       "**Code, formulas and diagrams appear in the page.** You see colored code, equations and flowcharts right in the document.",
@@ -47,8 +47,8 @@ export const marktext: AppGuide = {
   headline: "Is MarkText really like Typora?",
   body: "It’s built on the same idea. **You type on one page, and the Markdown turns into finished text where it stands.** Both apps can dim everything but the part you’re writing. One person who had paid for Typora called MarkText “maybe 85% there” in 2022.",
   result:
-    "MarkText shows a finished page, with the picture and headings in place.",
-  snag: "MarkText went more than four years without a finished release, from March 2022 to May 2026. Updates now come quickly, and some have brought new problems with them.",
+    "MarkText puts open files in tabs across the top and your folder down the side. You can keep several folders in the same window.",
+  snag: "If you share those files through Git, check what changed before you send them on. MarkText can rewrite spacing outside the paragraph you edited.",
   comparison: "Features",
   tradeoff:
     "MarkText costs nothing and gives you Typora’s way of writing, and it can open several folders in one window. A Mac’s command-line check accepted Typora and rejected MarkText. MarkText also sometimes changes text or spacing outside the part you edited.",
@@ -90,7 +90,7 @@ export const marktext: AppGuide = {
     },
   },
   takeaway:
-    "**Try MarkText if you want Typora’s page for free, or want an app whose code anyone can check.** Start with copies of your files. Think twice if you share files through Git, keep complicated tables or write very long documents. Typora can lose table text too. In a separate Typora test on a Mac, typing in a table whose rows had more cells than their headings removed the extra cells after saving. Stay with Typora if you’d rather not clear a security warning on your Mac.",
+    "**Try MarkText for simple notes if you want Typora’s way of writing for free.** If you already use Typora on a Mac, we’d stay with it. The Mac’s built-in check accepted Typora and rejected the MarkText download. We tested MarkText on Linux.\n\n**Keep copies of tables in either app.** On a Mac, Typora also lost extra cells in rows wider than their headings when we edited the table and saved. Editing a paragraph below it left the cells alone.",
   original: "typora",
   studies: {},
   stories: [
@@ -98,7 +98,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "tables-in-marktext",
       heading: "Can MarkText edit tables without the symbols?",
-      body: "Yes. **You pick how many rows and columns you want, then type in the cells.** The Tab key moves you along, and you can add rows later. Its guide says you can also drag rows and columns into a new order. Pasting is weaker. When we pasted two rows of plain text with tabs between the values, everything landed in one cell. Typora’s table guide also shows how to pick a size and type in the cells.",
+      body: "**Yes for tables you make yourself, less so for ones you paste.** Pick how many rows and columns you want, then type in the cells. The Tab key moves you along, and its guide says you can drag rows and columns into a new order. When we pasted two rows of plain text with tabs between the values, everything landed in one cell. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch.",
       images: [
         {
           label: "Typora, a table of prints",
@@ -138,7 +138,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "export-in-marktext",
       heading: "Can MarkText save a PDF or a Word document?",
-      body: "Yes to both. **MarkText’s export guide lists three styles for PDFs and web pages.** Its settings guide explains how to turn on the menu for Pandoc, the free helper you need for Word documents. Check the pictures before you put a web page online. One we exported linked to a picture on our own computer. MarkText’s guide shows how to set the paper size, margins, header and footer. Its request for page numbers is still open. Typora’s export guide shows how to add them. We didn’t try Word files. Typora’s guide says it needs Pandoc for those too.",
+      body: "**MarkText’s guide lists PDF export. Word files need an extra program.** For a PDF or web page, the guide describes three styles and settings for paper size, margins, headers and footers. Both MarkText and Typora use a free helper called Pandoc for Word files. We didn’t test PDF or Word export in MarkText.\n\n**Choose Typora if you need page numbers.** Its export guide shows how to add them. MarkText’s request for them is still open. We did export a web page on Linux, and one picture still pointed to our own computer. Check those links before you publish.",
       images: [],
       credit: [
         {

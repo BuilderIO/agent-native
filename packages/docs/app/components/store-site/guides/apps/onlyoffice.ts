@@ -8,7 +8,7 @@ export const onlyoffice: AppGuide = {
   path: "/apps/reviews/onlyoffice/",
   title: "ONLYOFFICE review: Can it replace Microsoft Word for free?",
   description:
-    "ONLYOFFICE edits Word (.docx) files locally for free in a familiar tabbed interface, trading desktop mail merge, VBA macros and local version history for a lighter suite.",
+    "ONLYOFFICE lets you edit Word files offline for free. We checked what happened to page breaks, comments and tracked changes when we saved a copy for someone using Word.",
   edition:
     "Reviewed December 2026 · ONLYOFFICE Desktop Editors 10.0.0 on a Mac · With reports, contracts and published Word files",
   choice: "A free, tidy word processor for everyday Word files",
@@ -16,7 +16,7 @@ export const onlyoffice: AppGuide = {
     "ONLYOFFICE works in Word’s own format, and 18 of the 22 published Word files we converted with its command-line tool kept their page count. ONLYOFFICE says you can edit together through its cloud, another service or your own server.",
   verdict: {
     intro:
-      "ONLYOFFICE works in Word’s file format and you don’t need an account to use it on your computer. Its help says live editing needs an online account or a server. Here we review its document editor, not its spreadsheets or slides.",
+      "**ONLYOFFICE is a good fit if you often get Word files by email.** You can edit them on your computer without an account. Nine of the 12 documents we checked looked right when we reopened them in Word. Look closely at captions and comments before sending yours back. This review covers the document editor.",
     good: [
       "**Word files usually keep their length.** When we converted 22 published Word files to PDFs with ONLYOFFICE’s command-line tool, 18 kept the same page count as the publishers’ Word PDFs, though lines can still shift within a page. In a larger outside test, ONLYOFFICE’s server version scored higher than an older version of WordCraft, LibreOffice and GenOffice Docs.",
       "**It’s calm to work in.** Each style shows as a sample of itself, and comments and headings open from a narrow strip on the left.",
@@ -91,7 +91,7 @@ export const onlyoffice: AppGuide = {
     },
   },
   takeaway:
-    "**Choose ONLYOFFICE if Word files come to you all the time** and you want to read and edit them for free. Before sending an edited file back, ask the recipient to check a copy in Word. **Stay with Microsoft Word if you need mail merge or macros on your computer**, or if your team already shares files in OneDrive or SharePoint. **For a novel or a thesis, try LibreOffice Writer first.** Before you switch, open three files you’ve already finished in Word and compare the page counts. That tells you more than any review.",
+    "**Choose ONLYOFFICE for everyday Word files** if you want to work offline for free. Try a document with comments and pictures. Open the saved copy in Word and check that the comments still point to the right passages and the captions read correctly.\n\n**Stay with Word for desktop mail merge or VBA macros**, or if your team already shares documents through OneDrive or SharePoint. **Try LibreOffice Writer for a thesis** if you want a built-in bibliography.",
   feedback:
     "Each app’s user feedback sources are listed with its reports. For ONLYOFFICE Document Editor, we left out reviews of the phone and tablet apps.",
   original: "word",
@@ -117,8 +117,8 @@ export const onlyoffice: AppGuide = {
     {
       kind: "images",
       id: "word-files",
-      heading: "Can ONLYOFFICE open Word files without changing the layout?",
-      body: "Usually, as long as you care about pages more than lines. ONLYOFFICE kept the page count in 18 of 22 published Word files, the same as WordCraft. LibreOffice Writer managed 15, and GenOffice Docs 18 of the 21 it finished. The four that changed in ONLYOFFICE were each off by a single page, but in three of them at least half the words landed on a different page.\n\n**Inside a page, text moves more often**, so check page references before you print. At least 95% of the words stayed within about 2 mm of their original positions in seven of the 22 files for ONLYOFFICE and 13 for WordCraft.\n\nWe made the PDFs with each app’s command-line tool on a Mac, not the WordCraft web edition Get installs. An outside test of 1,000 files ranked ONLYOFFICE’s server version ahead of WordCraft 0.19.1, LibreOffice and GenOffice Docs. Our test used WordCraft 0.21.0.",
+      heading: "Will the page breaks match Word’s when I make a PDF?",
+      body: "**The page count often matched even when paragraphs moved.** ONLYOFFICE kept 18 of 22 documents at their original length. Each of the other four gained or lost just one page, yet in three of those four at least half the words ended up on a different page. Check any page numbers you give readers.\n\nWordCraft also kept 18 of 22 page counts, LibreOffice Writer kept 15 and GenOffice Docs kept 18 of the 21 it finished. WordCraft did better at keeping text in place. In 13 files, at least 95% of words stayed within about 2 mm of their original positions. ONLYOFFICE managed that in seven.\n\nWe made these PDFs with the apps’ command-line tools on a Mac, including WordCraft 0.21.0. Get installs WordCraft’s web edition. A separate test of 1,000 files ranked ONLYOFFICE’s server version ahead of WordCraft 0.19.1, LibreOffice and GenOffice Docs.",
       images: [
         {
           label: "The original, made with Word",
@@ -149,7 +149,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "reviewing",
       heading: "Can ONLYOFFICE handle comments and tracked changes?",
-      body: "Yes, and it keeps them tidy. Comments sit in a list on the left, each with the words it’s about, so you can work down them one by one. Each reviewer’s edits get a color, and **Accept and Reject are right above the page**. There are buttons to compare or combine two drafts. Word has a comments list too, so this should feel familiar. One person says they left ONLYOFFICE a couple of years ago after bugs in how it handled changes and versions cost them several days of work. Keep backups.",
+      body: "**It’s easy to work through a draft one comment at a time.** A list on the left pairs each note with its passage, much like Word’s comments list. Each reviewer gets a color, with Accept and Reject above the page. You can also compare or combine two drafts.\n\n**Keep a copy before you combine edits.** In some files we saved, tracked changes split into smaller pieces and hidden comments lost their links to the page. One person said their team left a couple of years ago after problems with changes and versions cost them several days of work.",
       images: [
         {
           label: "Microsoft Word",
@@ -200,7 +200,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can ONLYOFFICE handle a thesis or a long report?",
-      body: "A report, yes; a thesis, with checks first. In a 336-page book we tested, a document-wide find-and-replace and a contents-list refresh **both came out right**, and the command-line tool kept a United Nations budget at 44 pages (though text shifted within pages). Footnotes, equations, a Headings panel and Zotero/Mendeley plugins are documented. Test character-level styles first, because one user couldn’t get styles for single words or phrases to work; LibreOffice Writer has a built-in bibliography and handled a full dissertation for another user.",
+      body: "**We’d use it for a long report.** In a 336-page book, a change made with Find and Replace throughout the book and a refreshed contents list both came out right. The command-line tool kept a United Nations budget at 44 pages, though text moved within pages.\n\n**For a thesis, try a chapter with citations first.** ONLYOFFICE documents footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words and phrases. LibreOffice Writer has a built-in bibliography, and another person used it for a dissertation.",
       images: [
         {
           label: "ONLYOFFICE: a paper",
