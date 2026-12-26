@@ -9,6 +9,7 @@ const limits =
   "InDesign needs two extra clicks, and they count: OK after replacing (about 0.24 seconds) and Continue to Export in its Check Document window (about 0.9 seconds). Without them InDesign gets 38.1, still a D. The apps ran on two Macs, so we also tried both 5% faster and slower: InDesign gets 32.9 to 36.4, still a D, and DesignCraft stays an A. The letters also stay the same without any one round or any one job. Our clock ignores a picture change of up to 6 of 255 color levels. We set that before InDesign’s first round, when DesignCraft’s rounds were done but nobody had seen a time. With the older limit of 1 level InDesign gets 34.1, the same letters. We checked every PDF: 112 pages, all 52 replaced labels, texts, fonts and pictures. Pictures were compressed but not made smaller, and the PDF wasn’t tagged. Both apps had opened a 28-page file once before the clock started. We set aside two attempts per app, all through our own setup or clicks. InDesign: our setup failed twice before the first step of a round. DesignCraft: our operator stopped one, and in one our script’s click missed the “Case sensitive” box, so DesignCraft also replaced 12 lowercase words, as that setting tells it to. That attempt’s times weren’t opened or counted.";
 
 export const indesignTrial: Trial = {
+  platform: "mac",
   summary,
   method: method + " " + limits,
   source:
@@ -75,6 +76,7 @@ const scribusLimits =
   "DesignCraft’s live grade comes from our Mac test with InDesign. We ran DesignCraft again here on Linux only to compare it with Scribus. Scribus’s replace step took between 6.8 and 9.3 seconds across the five rounds. Leaving out any one round gives Scribus 34.2 to 34.8, always a D, and DesignCraft stays an A. Our clock ignores a picture change of up to 6 of 255 color levels and fewer than 30 changed pixels so a blinking text cursor does not keep the clock running. Counting single-pixel cursor blinks gives Scribus 26.0, still a D. In Scribus, Find/Replace enables Replace All only after one off-clock Search click that highlights the first match. We checked every end picture and every exported PDF before opening the times: 240 Letter pages, all 2,510 replacements, 98,392 words, 240 pictures, embedded Source Sans 3 fonts, images compressed without downsampling, and untagged. Both apps opened a 28-page warmup file once before each round. No rounds were set aside.";
 
 export const scribusTrial: Trial = {
+  platform: "linux",
   graded: true,
   summary: scribusSummary,
   method: scribusMethod + " " + scribusLimits,
