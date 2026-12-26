@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "0ebfb4a14953",
-      "t": "Apple Notes puede guardar una lista de la compra, un boceto y una foto escaneada de tu recibo. ¿Pueden **Memos** o **AFFiNE** sustituirlo si quieres guardar tus notas en tu propio servidor?"
+      "h": "c41d8ba45d89",
+      "t": "**Conserve Apple Notes si escanea recibos o comparte listas de la compra con su familia.** Para guardar notas en su propio servidor, Memos reúne las notas rápidas en un flujo y AFFiNE combina la escritura con una pizarra."
     },
     "alt:apple-notes:overview": {
       "h": "950b98862ec1",
@@ -80,25 +80,9 @@
       "h": "ac91f1570ec6",
       "t": "Un tablero llamado Spring launch plan en AFFiNE, con tres notas de colores, una lista de verificación, una foto de un autobús antiguo y tres cuadros unidos por flechas"
     },
-    "alt:apple-notes:app:affine.slides[0].caption": {
-      "h": "968eb461a96e",
-      "t": "El plan de lanzamiento es inventado."
-    },
-    "alt:apple-notes:app:affine.slides[0].credit.text": {
-      "h": "a161a99eaa69",
-      "t": "Foto: Pablo Garcia Saldaña, CC0"
-    },
     "alt:apple-notes:app:affine.slides[1].alt": {
       "h": "abc038f33861",
       "t": "Una página llamada Spring catalogue plan en AFFiNE, con una lista de verificación, una pequeña tabla de precios y una foto de un autobús antiguo"
-    },
-    "alt:apple-notes:app:affine.slides[1].caption": {
-      "h": "b221f27506ae",
-      "t": "Hemos inventado este plan de catálogo, incluidos los proveedores y los precios."
-    },
-    "alt:apple-notes:app:affine.slides[1].credit.text": {
-      "h": "a161a99eaa69",
-      "t": "Foto: Pablo Garcia Saldaña, CC0"
     },
     "alt:apple-notes:app:affine.rev.intro": {
       "h": "7862165244b4",
@@ -161,8 +145,8 @@
       "t": "La página de descarga de AFFiNE"
     },
     "alt:apple-notes:app:memos.intro": {
-      "h": "0c1218a5874f",
-      "t": "Memos es un lugar gratuito y privado para notas rápidas que se lee como un flujo personal."
+      "h": "34e2839c6211",
+      "t": "Memos guarda notas breves en un listado donde puedes buscarlas. Es gratis y la versión de Agent-Native guarda tus notas en un solo Mac."
     },
     "alt:apple-notes:app:memos.slides[0].alt": {
       "h": "234bdb17270d",
@@ -175,10 +159,6 @@
     "alt:apple-notes:app:memos.slides[1].alt": {
       "h": "319c4f6d6fad",
       "t": "Memos con una nota, Balcony garden, tareas iniciales, una lista de verificación de tres tareas y las etiquetas garden y spring en la barra lateral"
-    },
-    "alt:apple-notes:app:memos.slides[1].caption": {
-      "h": "ddcd59f5abca",
-      "t": "Memos 26.11.3 con una nota inventada."
     },
     "alt:apple-notes:app:memos.slides[2].alt": {
       "h": "27c398a9584c",
@@ -332,37 +312,13 @@
       "h": "698f6a0605ce",
       "t": "Memos espera un archivo ZIP creado por Memos. Para unas pocas Apple Notes, elige Editar > Copiar como Markdown en un Mac y pega el texto en un nuevo memo. No lo hemos probado. Conserva tus propias copias de los adjuntos."
     },
-    "alt:apple-notes:cred[0].text": {
-      "h": "8b0b747990bb",
-      "t": "Imágenes del tablero y la página de AFFiNE: el plan de lanzamiento es inventado, y el plan de catálogo, incluidos proveedores y precios, es inventado."
-    },
-    "alt:apple-notes:cred[1].text": {
-      "h": "fe5b8f7cfa8d",
-      "t": "Capturas de Memos: notas inventadas en Memos 26.11.3 (primera captura) y en la versión de Memos de Agent-Native (segunda captura)."
-    },
-    "orig:apple-notes:plans": {
-      "h": "525137320cbd",
-      "t": "Apple Notes es gratis con todos los Mac, iPhone y iPad. El almacenamiento extra en iCloud cuesta más. Comprobado en diciembre de 2026."
-    },
-    "orig:apple-notes:guideLink": {
-      "h": "bcbeb5dd1d39",
-      "t": "Ver alternativas a Apple Notes"
-    },
-    "orig:apple-notes:slides[0].alt": {
-      "h": "cb6c18b819ae",
-      "t": "Apple Notes en un Mac con una lista de verificación con dos elementos marcados sobre una foto de un faro"
-    },
-    "orig:apple-notes:slides[1].alt": {
-      "h": "4e29782be202",
-      "t": "Apple Notes con #coast y #packing seleccionados y dos notas coincidentes, Friday at the shore y Saturday picnic"
-    },
     "cmp:apple-notes:takeaway": {
       "h": "86cb2f0d40e2",
       "t": "**Cámbiate a Memos** si quieres un flujo privado de notas en tu propio servidor y te gusta administrar uno.\n\n**Cámbiate a AFFiNE** si también usas Windows o Android, o si tus notas se convierten sin parar en proyectos.\n\n**¿Quién debería quedarse con Apple Notes?** La mayoría de las personas con un iPhone y un Mac. Es gratis, ya está ahí y escanea, graba y permite escribir a mano. No encontramos nada aquí que haga todo eso. Si tu única preocupación es quedarte atrapado, exporta tus notas más importantes como Markdown unas pocas veces al año."
     },
     "cmp:apple-notes:method": {
-      "h": "7be2d3bbedf1",
-      "t": "Retiramos la nota de Funciones de Apple Notes porque no pudimos confirmar el uso en Windows y Linux, el uso sin conexión ni guardar notas en tu propio servidor.\n\nRetiramos la nota de Desarrollo de Apple Notes porque las actualizaciones de seguridad de Apple fechan las versiones de macOS sin decir cuándo cambió Notes.\n\nLa nota de Desarrollo de AFFiNE bajó de C a D después de excluir vistas previas, actualizaciones móviles y números de versión sin notas de versión.\n\nPara Memos usamos su documentación, su código publicado y los informes de usuarios. Su imagen muestra nuestra propia nota inventada en la versión 26.11.3. Hicimos nosotros mismos el tablero y la página de AFFiNE de las imágenes, en la versión 0.27.4 en un Mac.\n\nEn un Mac importamos artículos en Markdown publicados por otras personas con licencias abiertas en Apple Notes. Exportamos cada nota como Markdown. En las 19 notas que se abrieron en la app de escritorio de AFFiNE 0.27.4, cambiamos el primer encabezado e intentamos importar el Markdown editado de nuevo en Apple Notes 4.13.\n\nNinguna de las 20 notas que probamos pasó. Para pasarla, una nota tenía que verse bien en AFFiNE, conservar una pequeña edición y verse bien al volver a Apple Notes. En una nota, AFFiNE no creó ningún documento. Las otras 19 no se veían bien en AFFiNE antes de editarlas. Por ejemplo, en algunas notas las palabras quedaban pegadas.\n\nDos de los 22 artículos que probamos no aparecieron en Apple Notes en cinco minutos. Los sustituimos por artículos de repuesto que habíamos elegido de antemano. AFFiNE no había abierto ningún artículo en ese momento. Dejamos fuera artículos con un bloque de ajustes arriba, una línea que empezaba por ::: justo debajo de una tabla, o un número de lista mayor que 99999, porque sospechábamos que eso podía impedir que Apple Notes los importara.\n\nEl título apareció dos veces en las 19 notas en AFFiNE y en las 18 devoluciones que pudimos inspeccionar. Ignoramos los títulos repetidos al decidir si una nota pasaba. En una nota, no apareció ninguna copia nueva en Apple Notes en cinco minutos. Los modelos de IA ejecutaron la prueba y juzgaron sus imágenes, dos de ellos por separado en cada nota. En 19 notas, uno de esos dos procedía de la misma familia de modelos que el modelo que ejecutó la prueba, con un ajuste distinto.\n\nUsamos la descripción de Apple en la App Store, su guía de importación y exportación en Mac y los informes de quienes usan Notes. Hicimos la lista de verificación, notas etiquetadas y un encabezado, texto en negrita y una lista con viñetas en Apple Notes 4.13 en un Mac.\n\nCada informe es una persona describiendo su propio uso. Las fuentes de opiniones de los usuarios de cada app se enumeran con sus informes. Las listas de informes de errores nunca reciben nota, porque la gente acude allí cuando algo se rompe."
+      "h": "6d4a7cb20c83",
+      "t": "Hemos quitado la nota de Desarrollo de Apple Notes porque las actualizaciones de seguridad de Apple indican las versiones de macOS, pero no cuándo cambió Notes.\n\nLa nota de Desarrollo de AFFiNE bajó de C a D después de excluir las versiones preliminares, las actualizaciones para móviles y los números de versión sin notas de publicación.\n\nPara Memos consultamos su documentación, el código publicado y las opiniones de los usuarios. Su imagen muestra una nota inventada por nosotros en la versión 26.11.3. También creamos nosotros mismos el tablero y la página de las imágenes en AFFiNE, en la versión 0.27.4 para Mac.\n\nEn un Mac, importamos artículos Markdown publicados por otras personas con licencias abiertas a Apple Notes. Exportamos cada nota como Markdown. Para las 19 notas que se abrieron en la app de escritorio de AFFiNE 0.27.4, cambiamos el primer encabezado e intentamos importar el Markdown editado de nuevo en Apple Notes 4.13.\n\nNinguna de las 20 notas que probamos superó la prueba. Para superarla, una nota tenía que verse bien en AFFiNE, conservar una pequeña edición y verse bien de nuevo en Apple Notes. En una nota, AFFiNE no creó ningún documento. Las otras 19 no se veían bien en AFFiNE antes de editarlas. Por ejemplo, en algunas notas las palabras aparecían pegadas.\n\nDos de los 22 artículos que probamos no aparecieron en Apple Notes en cinco minutos. Los sustituimos por artículos de reserva que habíamos elegido de antemano. En ese momento, AFFiNE aún no había abierto ningún artículo. Excluimos los artículos con un bloque de configuración al principio, una línea que empezaba por ::: justo debajo de una tabla o un número de lista superior a 99999, porque sospechábamos que podían impedir que Apple Notes los importara.\n\nEl título apareció dos veces en las 19 notas de AFFiNE y en las 18 notas importadas de vuelta que pudimos revisar. No tuvimos en cuenta los títulos repetidos al decidir si una nota superaba la prueba. En una nota, no apareció una copia nueva en Apple Notes en cinco minutos. Los modelos de IA realizaron la prueba y evaluaron las imágenes, dos de ellos por separado para cada nota. Para 19 notas, uno de esos dos modelos pertenecía a la misma familia que el modelo que realizó la prueba, pero con una configuración distinta.\n\nConsultamos la descripción de Apple en App Store, su guía para importar y exportar en Mac y las opiniones de quienes usan Notes. Creamos la lista de comprobación, etiquetamos las notas y añadimos un encabezado, texto en negrita y una lista con viñetas en Apple Notes 4.13 para Mac.\n\nCada opinión describe el uso que hace una persona de la app. Las fuentes de opiniones de los usuarios de cada app aparecen junto con sus opiniones. Las listas de informes de errores nunca reciben una nota, porque la gente acude a ellas cuando algo falla."
     },
     "cmp:apple-notes:row:search.note": {
       "h": "7ae73b9873e1",
@@ -381,8 +337,8 @@
       "t": "Las tres tienen encabezados, texto en negrita y listas. Memos tiene una barra de herramientas de formato y atajos además de Markdown."
     },
     "cmp:apple-notes:row:offline.note": {
-      "h": "728f459931d6",
-      "t": "Memos necesita llegar al ordenador donde se ejecuta. Moe Memos, una app para teléfonos creada por otras personas, funciona sin conexión."
+      "h": "85cad1ee2e3c",
+      "t": "Apple Notes: las notas guardadas en el dispositivo están disponibles sin conexión, y las notas de iCloud se sincronizan al volver a conectarte. Memos necesita conectarse al ordenador donde se ejecuta. Moe Memos, una app para móvil creada por otras personas, funciona sin conexión."
     },
     "cmp:apple-notes:row:handwriting.note": {
       "h": "00bacc19d0ef",
@@ -416,13 +372,17 @@
       "h": "bacfaf0f2606",
       "t": "Apple enumera Notes para iPhone y iPad. Memos se abre en el navegador del teléfono, y otras personas crean apps para teléfonos para él."
     },
+    "cmp:apple-notes:row:windows-linux.note": {
+      "h": "654d6e483b49",
+      "t": "Apple Notes: no hay app para Windows ni Linux. Usa Notes en iCloud.com desde un navegador; los cambios se sincronizan con los dispositivos Apple."
+    },
     "cmp:apple-notes:row:no-server.note": {
       "h": "93f72fe21886",
       "t": "Tú ejecutas la versión completa de Memos. La versión de Agent-Native guarda las notas en un Mac."
     },
     "cmp:apple-notes:row:own-server.note": {
-      "h": "52279cbfb020",
-      "t": "La versión completa de Memos se ejecuta en tu propio servidor. La versión de Agent-Native guarda las notas en un Mac. El servidor de AFFiNE es una edición separada que instalas tú mismo. Es gratis para hasta diez personas."
+      "h": "373d695d0bd9",
+      "t": "La versión completa de Memos se ejecuta en tu propio servidor. La versión de Agent-Native guarda las notas en un solo Mac. El servidor de AFFiNE es una edición independiente que instalas tú. Es gratis para un máximo de diez personas. Apple Notes: no puedes ejecutar tu propio servidor. Las notas se guardan en el dispositivo o en iCloud de Apple."
     },
     "cmp:apple-notes:row:open-source.note": {
       "h": "90677956a249",
@@ -484,13 +444,65 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
-    "gr:alternatives/apple-notes:AFFiNE:Performance.s": {
-      "h": "6f1c1d199d98",
-      "t": "No hemos cronometrado AFFiNE aquí, porque nuestra prueba de Apple Notes terminó sin nota de velocidad."
+    "cmp:apple-notes:qa[0][0]": {
+      "h": "7f2f5078ac25",
+      "t": "¿Seguirán estando mis notas en el teléfono?"
     },
-    "gr:alternatives/apple-notes:AFFiNE:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
+    "cmp:apple-notes:qa[0][1]": {
+      "h": "f05d78bbd065",
+      "t": "Con AFFiNE, sí, en sus apps para iPhone y Android cuando inicies sesión. Sus creadores indican que sirven para capturar y consultar notas, y que la app de escritorio ofrece más funciones. Memos se abre en el navegador del teléfono cuando este puede conectarse al ordenador donde se ejecuta."
+    },
+    "cmp:apple-notes:qa[0][2]": {
+      "h": "8ae2babfee54",
+      "t": "Las apps de AFFiNE"
+    },
+    "cmp:apple-notes:qa[1][0]": {
+      "h": "52621beccf3c",
+      "t": "¿Son de código abierto estas alternativas a Apple Notes?"
+    },
+    "cmp:apple-notes:qa[1][1]": {
+      "h": "b3591ec04f6e",
+      "t": "Memos sí lo es. El editor de AFFiNE también, pero su servidor y parte del código nativo de la app de escritorio tienen licencias distintas."
+    },
+    "cmp:apple-notes:qa[1][2]": {
+      "h": "943e2b35df34",
+      "t": "La licencia de AFFiNE"
+    },
+    "cmp:apple-notes:qa[2][0]": {
+      "h": "8760f91205cd",
+      "t": "¿Cómo puedo exportar mis notas de Apple Notes?"
+    },
+    "cmp:apple-notes:qa[2][1]": {
+      "h": "7d57259d948f",
+      "t": "En un Mac, exporta las notas de una en una como PDF o Markdown."
+    },
+    "cmp:apple-notes:qa[2][2]": {
+      "h": "d259d29bd804",
+      "t": "Importa y exporta notas en Mac"
+    },
+    "cmp:apple-notes:qa[3][0]": {
+      "h": "12b52ec3f56b",
+      "t": "¿Cuál es la mejor alternativa gratuita a Apple Notes?"
+    },
+    "cmp:apple-notes:qa[3][1]": {
+      "h": "31fe07d9524c",
+      "t": "Depende de los dispositivos que uses. AFFiNE funciona en Windows, Linux y Android, y su plan gratuito sincroniza tres dispositivos. Elige Memos si quieres guardar notas breves en un servidor propio."
+    },
+    "cmp:apple-notes:qa[3][2]": {
+      "h": "1b553d8db552",
+      "t": "Precios de AFFiNE"
+    },
+    "cmp:apple-notes:qa[4][0]": {
+      "h": "57a49879a36d",
+      "t": "¿Necesito un servidor para Memos?"
+    },
+    "cmp:apple-notes:qa[4][1]": {
+      "h": "38ba113a8575",
+      "t": "Necesitas un ordenador donde ejecutarlo. Si solo lo usas ahí, te basta con el tuyo. La versión de Agent-Native guarda las notas en un solo Mac y no tienes que mantener ningún servidor. Puede que el botón de exportación no funcione ahí, así que comprueba que el archivo se haya guardado correctamente."
+    },
+    "cmp:apple-notes:qa[4][2]": {
+      "h": "4432453aa03f",
+      "t": "Memos en Apps & Mods"
     },
     "gr:alternatives/apple-notes:Apple Notes:Compatibility.s": {
       "h": "888cba28dacd",
@@ -531,14 +543,6 @@
     "gr:alternatives/apple-notes:Apple Notes:Performance.st": {
       "h": "f83d298e6751",
       "t": "Sin nota"
-    },
-    "gr:alternatives/apple-notes:Memos:Compatibility.s": {
-      "h": "2f8c45a3b91b",
-      "t": "La página de importación de Memos pide un archivo ZIP exportado por Memos. No encontramos allí ninguna forma de traer una nota desde Apple Notes."
-    },
-    "gr:alternatives/apple-notes:Memos:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
     },
     "gr:alternatives/apple-notes:Memos:Performance.s": {
       "h": "b16bdb85c618",

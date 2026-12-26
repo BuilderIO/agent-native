@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "44a18eddf251",
-      "t": "**Pitch merece la pena pagarlo si haces seguimiento de quién leyó qué diapositiva.** DeckCraft no puede decirte eso, y no pudimos confirmarlo en **Open Slide**, pero ambas son gratuitas: **DeckCraft** te mantiene en archivos de PowerPoint, y Open Slide publica la presentación en tu propio sitio."
+      "h": "062ce5ea7429",
+      "t": "**Quédate con Pitch si necesitas saber quién ha leído cada diapositiva.** DeckCraft edita archivos de PowerPoint sin hacer seguimiento de quién los lee. Open Slide publica en tu propio sitio, aunque no pudimos confirmar si hace seguimiento de quién los lee."
     },
     "alt:pitch:overview": {
       "h": "232d44e3f0ee",
@@ -105,8 +105,8 @@
       "t": "Pitch sobre importar"
     },
     "alt:pitch:app:deckcraft.intro": {
-      "h": "199585dd64b1",
-      "t": "Las imágenes de aquí muestran DeckCraft para Mac. Get instala la edición web, que no puede usar las fuentes instaladas en tu ordenador. Eso importa si tienes que igualar una plantilla de empresa."
+      "h": "0f2f1747b79f",
+      "t": "DeckCraft edita archivos de PowerPoint. Las imágenes muestran la app para Mac. Get instala la edición web, que no puede usar las fuentes de tu ordenador para adaptarse a la plantilla de una empresa."
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
       "h": "c0a95797c71f",
@@ -213,8 +213,8 @@
       "t": "DeckCraft sobre la vista del presentador"
     },
     "alt:pitch:app:openslide.intro": {
-      "h": "b3a999706eb5",
-      "t": "Open Slide es un editor de diapositivas gratuito en el navegador cuya versión de terminal deja que un agente de IA escriba las diapositivas como código."
+      "h": "9de0e1631fd8",
+      "t": "Open Slide es gratis y va bien para crear presentaciones nuevas. Puedes editar a mano en Agent-Native o usar la edición para terminal para generar un borrador con IA."
     },
     "alt:pitch:app:openslide.slides[0].alt": {
       "h": "09c90eec24aa",
@@ -389,80 +389,20 @@
       "t": "No encontramos ningún importador de PowerPoint en Open Slide, así que planea empezar esas presentaciones de nuevo."
     },
     "alt:pitch:cred[0].text": {
+      "h": "5d7631a1b57c",
+      "t": "Imágenes de galaxias: NASA y STScI"
+    },
+    "alt:pitch:cred[1].text": {
       "h": "d2cff8144ba1",
       "t": "Imagen de Open Slide: nuestra versión de Agent-Native."
-    },
-    "orig:pitch:plans": {
-      "h": "63b1b6346615",
-      "t": "Pitch es **gratis para hasta cinco personas**, con presentaciones ilimitadas. Plus cuesta $13 al mes para una persona. Team cuesta $19 y Business $25 al mes por persona. Todos se pagan anualmente. El seguimiento detallado de vistas empieza en Team. Los precios difieren por país y se comprobaron en diciembre de 2026."
-    },
-    "orig:pitch:guideLink": {
-      "h": "826448302e6b",
-      "t": "Comparar alternativas a Pitch"
-    },
-    "orig:pitch:win.alt": {
-      "h": "5c09954e6c08",
-      "t": "Una diapositiva de galaxia de la NASA abierta en Pitch para Mac, con miniaturas a la izquierda"
-    },
-    "orig:pitch:slides[0].alt": {
-      "h": "90200b6bdbc8",
-      "t": "Una diapositiva de galaxia de la NASA en Pitch para Mac, con miniaturas a la izquierda y unas pocas herramientas alrededor de la diapositiva."
-    },
-    "orig:pitch:slides[1].alt": {
-      "h": "50f1735f64b7",
-      "t": "El título de la diapositiva de galaxia seleccionado en Pitch, con una pequeña barra de herramientas de texto encima de él."
-    },
-    "orig:pitch:ch[0].fit": {
-      "h": "0ffcd621d33d",
-      "t": "para edición en vivo gratuita con cualquiera"
-    },
-    "orig:pitch:ch[1].fit": {
-      "h": "fed1d41c6886",
-      "t": "para desarrolladores que prefieren escribir diapositivas en Markdown"
-    },
-    "orig:pitch:ch[2].fit": {
-      "h": "42f8dbcb7451",
-      "t": "para charlas pulidas en un Mac, iPhone o iPad"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
-      "h": "2ec32c365507",
-      "t": "¿Los encabezados seguirán cabiendo en cada diapositiva?"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
-      "h": "85b332462c08",
-      "t": "Revisa las miniaturas en busca de encabezados apretados y luego abre esas diapositivas a tamaño completo. **DeckCraft para Mac usa las fuentes instaladas.** Su documentación advierte de que la edición web puede mostrar cajas en vez de letras árabes o hebreas. Una persona usuaria de Mac también informó de problemas con una fuente árabe."
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
-      "h": "225bb2a7c88c",
-      "t": "La presentación de la NASA como una cuadrícula de miniaturas en DeckCraft"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
-      "h": "ca7ded8ee3ac",
-      "t": "NASA y STScI"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
-      "h": "a137f17a19a0",
-      "t": "  · "
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
-      "h": "c7fec40cffde",
-      "t": "Una fuente que no se reconoce"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": "  · "
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
-      "h": "f2c8e4b7f48d",
-      "t": "Fuentes web y soporte de idiomas de DeckCraft"
     },
     "cmp:pitch:takeaway": {
       "h": "1e0defb51f5c",
       "t": "**Quédate con Pitch** si una presentación es para ti una herramienta de ventas. Saber que una clienta releyó la diapositiva de precios merece la suscripción, y ninguna opción gratuita la sustituye. Quédate también si varias personas editan a la vez.\n\n**Elige DeckCraft** si tienes presentaciones de PowerPoint en las que seguir trabajando, quieres controles que conoces de PowerPoint o necesitas enviar archivos de PowerPoint sin pagar.\n\n**Elige Open Slide** si creas presentaciones sobre todo por tu cuenta, ya usas Claude Code o Codex y quieres la presentación como archivos que conservas, publicada como una página en tu propio sitio.\n\n**Si sobre todo quieres dejar de pagar,** prueba primero el plan gratuito de Pitch."
     },
     "cmp:pitch:method": {
-      "h": "9b47df4c40cc",
-      "t": "No encontramos forma de importar archivos de PowerPoint en Open Slide, así que le dimos cero en Compatibilidad.\n\nLa nota de Desarrollo de Pitch bajó de una A a una B después de que excluyéramos un resumen anual y no encontráramos versiones en julio ni en septiembre.\n\nImportamos una presentación pública de la NASA en PowerPoint a Pitch para Mac 2.158.0 y miramos su portada y una diapositiva con foto. No probamos un archivo de Pitch mismo. Pitch puede exportar archivos de PowerPoint. No encontramos ningún importador de PowerPoint en el código fuente 2.6.0 de Open Slide. Las demás funciones de Open Slide proceden de su documentación y del código fuente 2.6.0. Las funciones, límites y precios de Pitch proceden de su centro de ayuda y su página de precios. No hemos juzgado en ninguna de estas apps diapositivas que escribe un agente de IA. Las funciones de DeckCraft proceden de su documentación y código para la versión 0.20.0, más un cambio sin acabar que añadiría edición en vivo. Probamos su edición web con 19 archivos de PowerPoint publicados para nuestra guía de PowerPoint: 12 pasaron. Eso es un recuento, no una nota. No hemos probado una presentación exportada desde Pitch.\n\nCitamos comentarios de Hacker News, GitHub y el Figma Forum. Los informes de errores y las peticiones de soporte no cuentan para una nota.\n\nComparamos DeckCraft y Open Slide entre sí, no con Pitch. Las diapositivas 1 a 31 son la presentación pública de la NASA sobre el telescopio Roman. Las repetimos dos veces con imágenes cambiadas, así que la presentación tiene 93 diapositivas. Ningún archivo de imagen añadido está dos veces. En 12 de las diapositivas añadidas, el menú de la izquierda muestra palabras en espejo. Eso viene de cómo cambiamos las imágenes. Es igual en ambas apps y no es fallo de ninguna de ellas. Las imágenes nuevas fueron archivos distintos en cada ronda en ambas apps. Las tres apps se ejecutaron en el mismo perfil de navegador. Ya lo habíamos usado para una prueba anterior de Pitch y Open Slide, pero no de DeckCraft. Antes de cronometrar, cada app tuvo un ensayo completo y una ejecución de práctica. Una prueba anterior con solo 31 diapositivas no dio nota, así que usamos una presentación más grande."
+      "h": "68c91229ba06",
+      "t": "No encontramos ninguna forma de importar archivos de PowerPoint en Open Slide, así que le dimos un cero en Compatibilidad.\n\nLa nota de Desarrollo de Pitch bajó de A a B después de excluir un resumen anual y comprobar que no hubo lanzamientos en julio ni septiembre.\n\nImportamos en Pitch para Mac 2.158.0 una presentación pública de PowerPoint de la NASA y revisamos la portada y una diapositiva con una foto. No probamos ningún archivo creado con Pitch. Pitch puede exportar archivos de PowerPoint. No encontramos ningún importador de PowerPoint en el código fuente de Open Slide 2.6.0. Las demás funciones de Open Slide se basan en su documentación y en el código fuente de la versión 2.6.0. Las funciones, limitaciones y precios de Pitch se basan en su centro de ayuda y su página de precios. No hemos evaluado las diapositivas que genera un agente de IA en ninguna de estas apps. Las funciones de DeckCraft se basan en su documentación y en el código de la versión 0.20.0, además de un cambio sin terminar que añadiría la edición en tiempo real. Probamos su edición web con 19 archivos de PowerPoint publicados para nuestra guía de PowerPoint: 12 dieron buenos resultados. No hemos probado ninguna presentación exportada desde Pitch.\n\nCitamos comentarios de Hacker News, GitHub y Figma Forum. Los informes de errores y las solicitudes de asistencia no cuentan para la nota.\n\nComparamos DeckCraft y Open Slide entre sí, no con Pitch. Las diapositivas 1 a 31 son una presentación pública de la NASA sobre el telescopio Roman. Las repetimos dos veces con imágenes distintas, así que la presentación tiene 93 diapositivas. Ningún archivo de imagen añadido aparece dos veces. En 12 de las diapositivas añadidas, el menú de la izquierda muestra palabras invertidas. Esto se debe a cómo cambiamos las imágenes. Ocurre igual en ambas apps y no es un fallo de ninguna. Las imágenes nuevas eran archivos distintos en cada ronda y en ambas apps. Las tres apps se ejecutaron en el mismo perfil del navegador. Ya lo habíamos usado para una prueba anterior de Pitch y Open Slide, pero no de DeckCraft. Antes de medir el tiempo, hicimos un ensayo completo y una prueba práctica con cada app. Una prueba anterior con solo 31 diapositivas no dio ninguna nota, así que usamos una presentación más grande."
     },
     "cmp:pitch:row:live-editing.note": {
       "h": "6b847f021a11",
@@ -489,8 +429,8 @@
       "t": "Pitch solo importa archivos PPTX panorámicos, y algunas partes pueden desaparecer. Nuestra portada de la NASA conservó su logotipo y título, pero perdió la imagen grande del telescopio. Su fondo negro se volvió crema. No encontramos ningún importador de PowerPoint en el código fuente 2.6.0 de Open Slide. DeckCraft abre y guarda archivos PPTX."
     },
     "cmp:pitch:row:tables-and-charts.note": {
-      "h": "e20fd1ecd86c",
-      "t": "Pitch añade una tabla editable y un gráfico editable cuyos números escribes tú. DeckCraft inserta tablas y gráficos, pero editar los datos del gráfico es limitado. No hemos confirmado tablas ni gráficos editables en Open Slide."
+      "h": "5e8b4b09b3b2",
+      "t": "Pitch añade una tabla editable y un gráfico editable cuyos datos puedes escribir. DeckCraft inserta tablas y gráficos, pero permite editar los datos de los gráficos de forma limitada. Open Slide no tiene ningún botón para añadirlos, pero tú o un agente de programación podéis escribirlos en el código de la diapositiva."
     },
     "cmp:pitch:row:pdf-export.note": {
       "h": "ff01cf7efc45",
@@ -697,24 +637,24 @@
       "t": "Pitch: editar datos del gráfico"
     },
     "gr:alternatives/pitch:DeckCraft:Compatibility.s": {
-      "h": "a1927ee5b9f9",
-      "t": "Damos una letra solo cuando al menos 20 archivos tienen un resultado claro. Aquí lo tuvieron 19."
+      "h": "d5e8c8bf4cdc",
+      "t": "19 archivos dieron resultados claros."
     },
     "gr:alternatives/pitch:DeckCraft:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Sin calificar"
     },
     "gr:alternatives/pitch:DeckCraft:User feedback.s": {
-      "h": "aa7450865ffb",
-      "t": "Verificamos menos de 40 opiniones de primera mano sobre crear presentaciones en DeckCraft, así que no hemos calificado las opiniones de los usuarios."
+      "h": "2a72e78bc7cd",
+      "t": "Verificamos menos de 10 opiniones de primera mano sobre la creación de presentaciones en DeckCraft, así que no hemos puesto nota a las opiniones de los usuarios."
     },
     "gr:alternatives/pitch:DeckCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Demasiados pocos informes"
     },
     "gr:alternatives/pitch:Open Slide:User feedback.s": {
-      "h": "b740887808c6",
-      "t": "Verificamos menos de 40 opiniones de primera mano sobre el editor de presentaciones Open Slide, así que no hemos calificado las opiniones de los usuarios."
+      "h": "7c0d7290a270",
+      "t": "Verificamos menos de 10 opiniones de primera mano sobre el editor de presentaciones de Open Slide, así que no hemos puesto nota a las opiniones de los usuarios."
     },
     "gr:alternatives/pitch:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",
@@ -737,8 +677,8 @@
       "t": "Sin calificar"
     },
     "gr:alternatives/pitch:Pitch:User feedback.s": {
-      "h": "57d5deab2540",
-      "t": "Verificamos menos de 40 opiniones de primera mano sobre la app de presentaciones Pitch, así que no hemos calificado las opiniones de los usuarios."
+      "h": "6574cb8737c4",
+      "t": "Verificamos menos de 10 opiniones de primera mano sobre la app de presentaciones Pitch, así que no hemos puesto nota a las opiniones de los usuarios."
     },
     "gr:alternatives/pitch:Pitch:User feedback.st": {
       "h": "a1854e1350e4",

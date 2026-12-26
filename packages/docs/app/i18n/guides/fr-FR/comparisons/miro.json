@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:miro:lead": {
-      "h": "db8df30f3755",
-      "t": "Quelle part d'un atelier Miro pouvez-vous mener gratuitement ? **Excalidraw** permet à tout le monde de croquer sur le même tableau, tandis que **Mermaid Live Editor** transforme les étapes sur lesquelles vous vous accordez en diagramme."
+      "h": "e9f203806780",
+      "t": "**Excalidraw permet aux invités de dessiner ensemble gratuitement, tandis que Mermaid Live Editor transforme les étapes sur lesquelles vous vous mettez d’accord en diagramme.** Gardez Miro sur Starter ou une formule supérieure si vous avez besoin d’un minuteur et du vote sur le tableau."
     },
     "alt:miro:overview": {
-      "h": "191170639b58",
-      "t": "Le partage se fait entre mener l'atelier ensemble et garder son résultat modifiable. Excalidraw liste la collaboration en direct dans son éditeur gratuit, tout le monde croque donc sur le même tableau ; un lien Mermaid Live Editor donne à chacun une copie séparée à modifier seul. Le chronomètre et le vote, les éléments qui font tourner la réunion elle-même, sont des fonctionnalités Miro à partir de Starter."
+      "h": "0641bbb4b7d9",
+      "t": "Excalidraw indique que son éditeur gratuit permet la collaboration en direct. Un lien Mermaid Live Editor donne à chacun une copie distincte à modifier."
     },
     "alt:miro:orig.intro": {
       "h": "3e775cfb1aab",
@@ -66,7 +66,7 @@
     },
     "alt:miro:orig.rev.q[3].text": {
       "h": "86c23444bf30",
-      "t": "Je ne retrouve jamais ce que d'autres ont dessiné aussi vite que je retrouve un texte dans un document linéaire."
+      "t": "Je ne retrouve jamais ce que d'autres ont dessiné aussi vite que je retrouve un texte dans un document 1D."
     },
     "alt:miro:orig.rev.q[3].source": {
       "h": "6c28bd25fb65",
@@ -365,8 +365,8 @@
       "t": "Gardez l'original dans Miro tant que quelque chose doit encore bouger ; prévoyez de reconstruire le tableau en direct."
     },
     "alt:miro:compat.table.caption": {
-      "h": "1af0e21eda4d",
-      "t": "Cela n'a pas été testé avec les fichiers de Miro, car le compte que nous avions ne pouvait que rejoindre une équipe Miro existante."
+      "h": "952bad1e0ae2",
+      "t": "Ouverture uniquement : nous avons testé des organigrammes .mmd publiés, le format que Miro exporte pour les diagrammes Mermaid, dans les deux applications. Nous n’avons pas exporté de tableaux depuis Miro et nous n’avons pas vérifié le trajet retour. Il n’existe toujours pas d’outil pour transférer les tableaux Miro classiques."
     },
     "alt:miro:compat.table.col[0]": {
       "h": "edbcf263ca62",
@@ -377,48 +377,28 @@
       "t": "À quoi s'attendre"
     },
     "alt:miro:compat.table.row[0].c[0]": {
-      "h": "18c31bb0ea99",
-      "t": "Non testé avec les fichiers Miro"
+      "h": "421cf21e99da",
+      "t": "Ouvre les organigrammes .mmd de Miro"
     },
     "alt:miro:compat.table.row[0].c[1]": {
-      "h": "9c6b619804d3",
-      "t": "Excalidraw gratuit garde un seul dessin dans le navigateur, enregistrez donc un fichier par tableau. Les outils pour déplacer les tableaux sont encore sur sa feuille de route."
+      "h": "b1ab20914682",
+      "t": "Miro exporte un diagramme Mermaid sous forme de fichier .mmd. Collez son texte dans l’outil Mermaid d’Excalidraw, puis cliquez sur Insert pour obtenir des boîtes et des flèches modifiables. Les 10 organigrammes .mmd publiés que nous avons essayés se sont ouverts ainsi."
     },
     "alt:miro:compat.table.row[1].c[0]": {
-      "h": "e10a13c6aaa4",
-      "t": "Prend du texte, pas des tableaux"
+      "h": "9ba6793284e7",
+      "t": "Ouvre les fichiers .mmd"
     },
     "alt:miro:compat.table.row[1].c[1]": {
-      "h": "d48604622b7e",
-      "t": "Vous reconstruisez les étapes sous forme de texte. Un lien donne à chacun une copie séparée à modifier seul."
-    },
-    "orig:miro:plans": {
-      "h": "9ef800c17d05",
-      "t": "Le plan gratuit de Miro vous permet de modifier trois tableaux. Miro liste le vote et un chronomètre sur son plan payant Starter."
-    },
-    "orig:miro:guideLink": {
-      "h": "f9f8298ab311",
-      "t": "Voir les alternatives à Miro"
-    },
-    "orig:miro:ch[0].fit": {
-      "h": "c7c0c3ab9e79",
-      "t": "pour des diagrammes formels destinés aux clients"
-    },
-    "orig:miro:ch[1].fit": {
-      "h": "45ff9c66694b",
-      "t": "pour un autre tableau blanc rapide qui s'ouvre sans compte"
-    },
-    "orig:miro:ch[2].fit": {
-      "h": "955d4c03e755",
-      "t": "pour les équipes qui travaillent déjà dans Figma"
+      "h": "9c8e0995e489",
+      "t": "Ouvrez un export .mmd de Miro avec Open MMD file : le diagramme s’affiche et peut être modifié sous forme de texte. Les 10 organigrammes .mmd publiés que nous avons essayés se sont ouverts ainsi. Un lien donne toujours à chacun une copie distincte à modifier seul."
     },
     "cmp:miro:takeaway": {
       "h": "06dabbd0f20c",
       "t": "**Passez à Excalidraw** si vous croquez surtout, expliquez et réfléchissez en petits groupes.\n\n**Passez à Mermaid Live Editor** si vos diagrammes ont leur place à côté du code ou des documents et changent souvent.\n\n**Utilisez les deux** si vous pensez d'abord à voix haute puis écrivez plus tard. Excalidraw peut ouvrir le texte de Mermaid.\n\n**Restez avec Miro** si vous menez des ateliers, invitez beaucoup d'invités, ou gardez des tableaux durables dont toute une équipe dépend. Ses votes, modèles et connexions à d'autres outils n'ont pas d'équivalent gratuit ici."
     },
     "cmp:miro:method": {
-      "h": "e35f48a8b5b7",
-      "t": "Nous avons retiré la note Développement de Miro car nous n'avons pu vérifier les versions que pour huit des 12 derniers mois.\n\nNous avons utilisé les versions web gratuites d'Excalidraw et de Mermaid Live Editor. Nous avons vérifié les fonctionnalités de Miro à partir de ses propres pages. Pour les déplacements et le zoom, nous avons utilisé l'aperçu public d'organigramme de Miro.\n\nNous n'avons pas pu vérifier si Miro vous permet de dessiner sans compte, s'il fonctionne hors ligne ou s'il transforme le texte Mermaid en diagramme. Ces réponses pourraient changer sa note Fonctionnalités, nous avons donc laissé Fonctionnalités et Global sans note."
+      "h": "4b9827e0baf2",
+      "t": "Miro a reçu des mises à jour pendant au moins 11 des 12 mois. Homebrew indique la version 0.11.134 au 1er mars 2026. Nous n’avons pas pu vérifier janvier, mais dans les deux cas, la note est A.\n\nNous avons utilisé les versions Web gratuites d’Excalidraw et de Mermaid Live Editor. Nous avons vérifié les fonctionnalités de Miro sur ses propres pages. Pour le déplacement et le zoom, nous avons utilisé l’aperçu public des organigrammes de Miro."
     },
     "cmp:miro:row:together.note": {
       "h": "8ebab6a2f1c6",
@@ -481,20 +461,20 @@
       "t": "Miro liste plus de 250 connexions. Excalidraw en liste quelques-unes, dont Notion et Obsidian."
     },
     "cmp:miro:row:from-text.note": {
-      "h": "881465a2ba2c",
-      "t": "Excalidraw peut transformer du texte Mermaid en formes. Nous n'avons pas pu vérifier comment Miro traite le texte Mermaid."
+      "h": "214fcbd9c86e",
+      "t": "Les trois outils peuvent transformer du texte Mermaid en diagramme. Miro et Excalidraw permettent de déplacer les formes."
     },
     "cmp:miro:row:ai.note": {
       "h": "7f0daa21a6aa",
       "t": "Chaque plan gratuit a une limite. Miro inclut un petit essai, Excalidraw permet dix requêtes par jour, et Mermaid Live Editor vous demande de créer un compte."
     },
     "cmp:miro:row:offline.note": {
-      "h": "00484cde0812",
-      "t": "Les créateurs d'Excalidraw indiquent que son application web fonctionne hors ligne. Mermaid Live Editor a besoin de sa propre copie installée sur votre ordinateur."
+      "h": "cc7ea9e8774a",
+      "t": "Miro indique ne pas prévoir de mode hors ligne. Les créateurs d’Excalidraw indiquent que son application Web fonctionne hors ligne. Mermaid Live Editor nécessite une copie installée sur votre ordinateur."
     },
     "cmp:miro:row:no-account.note": {
-      "h": "2a9994032dd1",
-      "t": "Nous n'avons pas pu vérifier si vous pouvez commencer un tableau Miro sans compte."
+      "h": "7d0a489a747e",
+      "t": "Le tableau blanc Web simplifié distinct de Miro ne nécessite pas de compte. Les tableaux sont verrouillés après 24 heures, et vous devez créer un compte pour continuer à les modifier. Il n’est pas compatible avec Safari."
     },
     "cmp:miro:row:open-source.note": {
       "h": "afae4038c6dd",
@@ -518,7 +498,7 @@
     },
     "cmp:miro:fb[0].q[1].text": {
       "h": "86c23444bf30",
-      "t": "Je ne retrouve jamais ce que d'autres ont dessiné aussi vite que je retrouve un texte dans un document linéaire."
+      "t": "Je ne retrouve jamais ce que d'autres ont dessiné aussi vite que je retrouve un texte dans un document 1D."
     },
     "cmp:miro:fb[0].q[1].source": {
       "h": "6c28bd25fb65",
@@ -660,14 +640,6 @@
       "h": "6731602c2a75",
       "t": "Tout ce que les plans de Miro incluent"
     },
-    "gr:alternatives/miro:Excalidraw:Compatibility.s": {
-      "h": "aac531aad987",
-      "t": "Nous n'avons pas testé les tableaux Miro dans Excalidraw, car notre compte de test ne pouvait que rejoindre une équipe Miro existante."
-    },
-    "gr:alternatives/miro:Excalidraw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "gr:alternatives/miro:Excalidraw:Development.s": {
       "h": "f82d7b4ce3c8",
       "t": "Les versions datées que nous avons trouvées couvrent la bibliothèque de dessins et le service payant d'Excalidraw, sans laisser d'historique daté pour l'application web gratuite."
@@ -675,22 +647,6 @@
     "gr:alternatives/miro:Excalidraw:Development.st": {
       "h": "987258b91c64",
       "t": "Aucune version datée"
-    },
-    "gr:alternatives/miro:Excalidraw:Performance.s": {
-      "h": "eec6183bff26",
-      "t": "Nous ne l'avons pas chronométré, car notre compte de test ne pouvait que rejoindre une équipe Miro existante."
-    },
-    "gr:alternatives/miro:Excalidraw:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Compatibility.s": {
-      "h": "9a81b4536024",
-      "t": "Nous ne l'avons pas testé, car notre compte de test ne pouvait que rejoindre une équipe Miro existante."
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
       "h": "7d8d5f6f4b7c",
@@ -701,48 +657,24 @@
       "t": "Aucune version datée"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
-      "h": "eec6183bff26",
-      "t": "Nous ne l'avons pas chronométré, car notre compte de test ne pouvait que rejoindre une équipe Miro existante."
+      "h": "d40c2b15478e",
+      "t": "Miro conserve ses tableaux en ligne. Le temps mesuré inclurait donc les serveurs de Miro et votre connexion."
     },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
     "gr:alternatives/miro:Miro:Compatibility.s": {
-      "h": "9a81b4536024",
-      "t": "Nous ne l'avons pas testé, car notre compte de test ne pouvait que rejoindre une équipe Miro existante."
+      "h": "2eb83ebf38e7",
+      "t": "Nous n’avons pas testé cela. Un compte Miro est nécessaire."
     },
     "gr:alternatives/miro:Miro:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:alternatives/miro:Miro:Development.s": {
-      "h": "3ae485f0acb2",
-      "t": "Nous avons vérifié des mises à jour chaque mois d'avril à novembre 2026, y compris les frames imbriquées en septembre, mais nous n'avons pas pu contrôler les quatre mois précédents."
-    },
-    "gr:alternatives/miro:Miro:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucun historique public"
-    },
-    "gr:alternatives/miro:Miro:Features.s": {
-      "h": "bbeb78a6ac39",
-      "t": "Nous n'avons pas pu vérifier si Miro vous permet de dessiner sans compte, s'il fonctionne hors ligne ou s'il transforme le texte Mermaid en diagramme."
-    },
-    "gr:alternatives/miro:Miro:Features.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
-    },
-    "gr:alternatives/miro:Miro:Overall.s": {
-      "h": "749f44872cc3",
-      "t": "Nous n'avons pas pu noter les fonctionnalités ni la compatibilité de fichiers de Miro, nous ne pouvons donc pas lui donner de note globale."
-    },
-    "gr:alternatives/miro:Miro:Overall.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
-    },
     "gr:alternatives/miro:Miro:Performance.s": {
-      "h": "eec6183bff26",
-      "t": "Nous ne l'avons pas chronométré, car notre compte de test ne pouvait que rejoindre une équipe Miro existante."
+      "h": "6b2c0a7ce7e1",
+      "t": "Miro conserve ses tableaux en ligne. Le temps mesuré inclurait donc les serveurs de Miro et votre connexion."
     },
     "gr:alternatives/miro:Miro:Performance.st": {
       "h": "51e3a01219f2",

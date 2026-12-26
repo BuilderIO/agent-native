@@ -4,21 +4,61 @@
       "h": "3d7c67cfb98b",
       "t": "OpenCode 리뷰 2027: Claude Code를 대체할 수 있을까요?"
     },
-    "rev:opencode:desc": {
-      "h": "b3c595609e18",
-      "t": "OpenCode를 사용하면 터미널이나 데스크톱 앱에서 로컬 AI 모델과 호스팅 AI 모델을 바꿔가며 쓸 수 있습니다. Claude Code를 떠나기 전에 OpenCode가 어떤 프로젝트 지침을 읽는지 확인하세요."
-    },
     "rev:opencode:edition": {
       "h": "a4719df383df",
       "t": "2026년 12월 · OpenCode 2.6.7 및 Claude Code 2.1.355 · 터미널 및 데스크톱"
     },
     "rev:opencode:intro": {
-      "h": "eb383c658a40",
-      "t": "OpenCode를 사용하면 같은 프로젝트에서 한 코딩 작업에는 로컬 모델을, 다음 작업에는 호스팅 모델을 사용할 수 있습니다."
+      "h": "31f86f8759a2",
+      "t": "OpenCode는 작업마다 터미널이나 데스크톱에서 로컬 모델 또는 호스팅 모델을 직접 선택하고 싶은 사용자를 위한 무료 오픈 소스 코딩 에이전트입니다. 가장 고민되는 부분은 직접 관리해야 하는 설정입니다. 프로젝트 지침과 권한, 실행에 사용하는 컴퓨터를 모두 직접 챙겨야 합니다. Anthropic이 호스팅하는 Claude Code 작업과는 다릅니다."
+    },
+    "rev:opencode:choice": {
+      "h": "23c8f5e61967",
+      "t": "모델 제공업체를 선택할 수 있는 무료 오픈 소스 Claude Code 대안"
+    },
+    "rev:opencode:reason": {
+      "h": "75a990122ee2",
+      "t": "OpenCode는 호스팅 모델과 로컬 모델을 지원하며, **비용을 내기 전에 공개 프로젝트에서 무료 모델을 시험해 볼 수 있습니다**."
+    },
+    "rev:opencode:headline": {
+      "h": "2eaa79dd19d5",
+      "t": "Claude Code와 비교하면 OpenCode는 어떤가요?"
+    },
+    "rev:opencode:body": {
+      "h": "4edf79bd039b",
+      "t": "**OpenCode 데스크톱 앱에서는 변경한 파일과 테스트 결과를 나란히 볼 수 있습니다.** Claude Code는 VS Code 안에서도 사용할 수 있으며, 새 테스트가 원래 함수 옆에 표시됩니다."
+    },
+    "rev:opencode:result": {
+      "h": "e3aac5e03aea",
+      "t": "OpenCode에서는 메시지 입력란 아래에 모델 이름이 표시됩니다. 요청을 보내기 전에 확인하세요."
+    },
+    "rev:opencode:snag": {
+      "h": "395b38d59c1d",
+      "t": "선택지가 많아지면 결정할 것도 늘어납니다. 처음으로 실제 작업을 맡기기 전에 모델을 고르고, 이용 약관을 읽고, 권한을 설정해야 합니다."
+    },
+    "rev:opencode:comparison": {
+      "h": "b499dfb1eb5f",
+      "t": "기능: OpenCode가 Claude Code를 대체할 수 있을까요?"
+    },
+    "rev:opencode:tradeoff": {
+      "h": "2dc5cc26933f",
+      "t": "두 개발사 모두 프로젝트 지침, 권한, 스킬, 보조 에이전트에 관한 문서를 제공합니다. **밤새 작업할 때 가장 큰 차이는 누가 컴퓨터를 계속 켜 두는가입니다.** Anthropic은 Claude Code의 클라우드 예약 작업을 호스팅합니다.\n\n데스크톱 예약 작업과 /loop를 사용하려면 컴퓨터가 켜져 있어야 합니다. 프로젝트에 접근할 수 있도록 설정하면 OpenCode 서버는 다른 곳에서 실행할 수 있습니다."
+    },
+    "rev:opencode:takeaway": {
+      "h": "f9e16d4f18f9",
+      "t": "작업마다 다른 모델을 선택하거나 로컬에서 실행하고 싶다면 **OpenCode로 전환하세요.** 공개 프로젝트에서 작은 변경 작업을 시켜 본 다음 수정 내용을 확인하고 테스트를 실행해 보세요.\n\n기존 Claude 설정을 활용하거나 컴퓨터가 꺼져 있을 때 Anthropic이 작업을 실행해 주길 원한다면 **Claude Code를 계속 사용하세요.**"
+    },
+    "rev:opencode:activity": {
+      "h": "277c54d47c05",
+      "t": "**두 앱 모두 2025년 12월부터 2026년 11월까지 매달 번호가 붙은 버전을 출시했습니다**."
+    },
+    "rev:opencode:desc": {
+      "h": "b3c595609e18",
+      "t": "OpenCode를 사용하면 터미널이나 데스크톱 앱에서 로컬 AI 모델과 호스팅 AI 모델을 바꿔가며 쓸 수 있습니다. Claude Code를 떠나기 전에 OpenCode가 어떤 프로젝트 지침을 읽는지 확인하세요."
     },
     "rev:opencode:v.intro": {
-      "h": "df94aaefe202",
-      "t": "**OpenCode로 전환할 가장 큰 이유는 모델을 직접 고를 수 있다는 점입니다.** 작업을 맡기기 전에 프로젝트 지침을 확인하세요. 폴더에 CLAUDE.md와 AGENTS.md가 모두 있으면 Claude Code는 CLAUDE.md를 우선합니다. \n\nOpenCode는 AGENTS.md를 우선합니다."
+      "h": "35e814571c86",
+      "t": "**OpenCode로 전환하는 가장 큰 이유는 모델을 선택할 수 있다는 점입니다.** 작업을 맡기기 전에 프로젝트 지침을 확인하세요. 한 폴더에 CLAUDE.md와 AGENTS.md가 모두 있으면 Claude Code는 CLAUDE.md를 우선합니다.\n\nOpenCode는 AGENTS.md를 우선합니다."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -44,14 +84,6 @@
       "h": "840feb2d47c3",
       "t": "**밤새 작업하려면 설정이 더 필요합니다.** 예약 실행을 하려면 직접 관리하는 컴퓨터에서 OpenCode 서버를 계속 실행해야 합니다. 반면 Anthropic은 Claude Code의 클라우드 작업을 호스팅합니다."
     },
-    "rev:opencode:choice": {
-      "h": "23c8f5e61967",
-      "t": "모델 제공업체를 선택할 수 있는 무료 오픈 소스 Claude Code 대안"
-    },
-    "rev:opencode:reason": {
-      "h": "75a990122ee2",
-      "t": "OpenCode는 호스팅 모델과 로컬 모델을 지원하며, **비용을 내기 전에 공개 프로젝트에서 무료 모델을 시험해 볼 수 있습니다**."
-    },
     "rev:opencode:win.alt": {
       "h": "2cd7c71c0190",
       "t": "터미널에서 실행 중인 OpenCode. 추가된 줄은 녹색으로 표시되고, 테스트 5개가 통과했으며, 옆 패널에는 대화의 3%를 사용했다고 표시됩니다"
@@ -60,49 +92,17 @@
       "h": "36e71bdcf016",
       "t": "OpenCode 데스크톱 앱. 왼쪽에는 통과한 테스트와 요약이, 오른쪽에는 변경된 파일 2개가 표시됩니다"
     },
-    "rev:opencode:headline": {
-      "h": "2eaa79dd19d5",
-      "t": "Claude Code와 비교하면 OpenCode는 어떤가요?"
-    },
-    "rev:opencode:body": {
-      "h": "4edf79bd039b",
-      "t": "**OpenCode 데스크톱 앱에서는 변경한 파일과 테스트 결과를 나란히 볼 수 있습니다.** Claude Code는 VS Code 안에서도 사용할 수 있으며, 새 테스트가 원래 함수 옆에 표시됩니다."
-    },
-    "rev:opencode:result": {
-      "h": "e3aac5e03aea",
-      "t": "OpenCode에서는 메시지 입력란 아래에 모델 이름이 표시됩니다. 요청을 보내기 전에 확인하세요."
-    },
-    "rev:opencode:snag": {
-      "h": "395b38d59c1d",
-      "t": "선택지가 많아지면 결정할 것도 늘어납니다. 처음으로 실제 작업을 맡기기 전에 모델을 고르고, 이용 약관을 읽고, 권한을 설정해야 합니다."
-    },
-    "rev:opencode:comparison": {
-      "h": "b499dfb1eb5f",
-      "t": "기능: OpenCode가 Claude Code를 대체할 수 있을까요?"
-    },
-    "rev:opencode:tradeoff": {
-      "h": "114a896212c6",
-      "t": "두 개발사 모두 프로젝트 지침, 권한, 스킬, 도우미 에이전트에 관한 문서를 제공합니다. **밤새 작업할 때 가장 큰 차이는 컴퓨터를 계속 켜 두는 사람이 누구냐는 점입니다.** Anthropic은 Claude Code의 클라우드 예약 작업을 호스팅합니다. \n\n데스크톱 예약 작업과 /loop를 사용하려면 컴퓨터를 켜 둬야 합니다. 프로젝트에 접근할 수 있도록 설정하면 OpenCode 서버는 다른 곳에서 실행할 수 있습니다."
-    },
-    "rev:opencode:takeaway": {
-      "h": "169cdc4ed403",
-      "t": "작업마다 다른 모델을 고르거나 로컬에서 모델을 실행하고 싶다면 **OpenCode로 전환하세요**. 공개 프로젝트에서 작은 변경 작업을 시험한 다음, 수정 내용을 확인하고 테스트를 실행해 보세요.  \n\n현재 Claude 설정을 그대로 쓰고 싶거나 컴퓨터가 꺼져 있을 때 Anthropic이 작업을 실행해 주길 원한다면 **Claude Code를 계속 사용하세요**."
-    },
-    "rev:opencode:activity": {
-      "h": "277c54d47c05",
-      "t": "**두 앱 모두 2025년 12월부터 2026년 11월까지 매달 번호가 붙은 버전을 출시했습니다**."
-    },
     "rev:opencode:perf": {
-      "h": "2d3b8e9c1d68",
-      "t": "**OpenCode는 파일 40개를 읽고 수정하는 데 Claude Code나 Codex CLI보다 약 9초 더 걸렸습니다.** 세 앱의 검색 속도는 비슷했습니다. 이 비교에서는 미리 작성한 응답을 사용했으므로, 실제 모델의 추론 시간은 별도로 더해집니다."
+      "h": "a5f5664685fb",
+      "t": "**많은 파일을 읽고 수정할 때 OpenCode가 더 느렸습니다. Claude Code나 Codex CLI보다 약 9초 더 걸렸고, 검색 속도는 세 도구가 비슷했습니다.** 이 시간은 스크립트로 만든 응답을 사용해 측정했으므로 실제 모델의 추론 시간은 추가됩니다."
     },
     "rev:opencode:method[0][0]": {
       "h": "25f02d7c3f2d",
       "t": "두 개발사의 문서와 OpenCode의 공개 코드를 바탕으로 기능을 확인했습니다. 등급은 어느 앱이 더 나은 코드를 작성하는지 평가하지 않습니다."
     },
     "rev:opencode:method[1][0]": {
-      "h": "01d5f1a5a698",
-      "t": "터미널에서 미리 작성한 작업 3개의 시간을 측정했습니다. AI 모델은 실행하지 않았습니다. 속도 등급에는 각 응답에 추가한 대기 시간이 포함되지 않습니다."
+      "h": "30867665b5ce",
+      "t": "터미널에서 AI 모델을 실행하지 않고 스크립트로 만든 작업 세 가지의 시간을 측정했습니다. 여기에는 파일 40개를 읽고 수정하는 작업도 포함됩니다. 속도 등급에는 각 응답에 추가한 대기 시간이 포함되지 않습니다."
     },
     "rev:opencode:method[2][0]": {
       "h": "59594645f548",
@@ -137,8 +137,8 @@
       "t": "을 호스팅합니다."
     },
     "rev:opencode:method[4][0]": {
-      "h": "f91bbb028ddb",
-      "t": "Anthropic은 Claude Code와 이 리뷰 초안을 작성한 Claude 모델을 개발합니다. OpenAI의 GPT가 리뷰를 수정했습니다. \n\nGoogle의 Gemini와 Meta의 Muse는 사용자 의견을 분류하는 데 도움을 줬습니다. OpenAI, Google, Meta는 코딩 도구도 개발합니다."
+      "h": "33670b187384",
+      "t": "Anthropic은 Claude Code와 이 리뷰 초안을 작성한 Claude 모델을 만듭니다. OpenAI의 GPT가 이 리뷰를 수정했습니다.\n\nGoogle의 Gemini와 Meta의 Muse는 사용자 의견을 정리하는 데 도움을 줬습니다. OpenAI, Google, Meta는 코딩 도구도 만듭니다."
     },
     "rev:opencode:cred[0].text": {
       "h": "3c9ec0c36f59",
@@ -341,8 +341,8 @@
       "t": "변경 사항을 확인한 뒤 적용할 수 있나요?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "2366e9d52eda",
-      "t": "네. 이 부분에서는 두 데스크톱 앱이 비슷합니다. 두 회사 모두 앱에서 채팅 옆에 변경된 파일을 표시하고, 특정 줄에 댓글을 달아 에이전트에게 수정하도록 할 수 있으며, 브라우저도 제공한다고 안내합니다. \n\n**두 앱 모두 실행 취소 기능에 제한이 있으므로** 큰 작업을 시작하기 전에 커밋하세요."
+      "h": "05d6fb26b1c1",
+      "t": "네, 두 데스크톱 앱은 이 점에서 비슷합니다. 두 개발사 모두 앱에서 채팅 옆에 변경된 파일을 보여 주고, 코드 줄에 댓글을 달아 에이전트에게 수정을 요청할 수 있으며, 브라우저도 포함한다고 설명합니다.\n\n**두 앱 모두 실행 취소 기능에 한계가 있으므로** 큰 작업을 시작하기 전에 변경 내용을 커밋하세요."
     },
     "rev:opencode:story:review.b[1].img[0].alt": {
       "h": "814fb8bcc426",
@@ -417,8 +417,8 @@
       "t": "OpenCode는 정말 무료인가요?"
     },
     "rev:opencode:qa[0][1]": {
-      "h": "07cdeefa8d7e",
-      "t": "**앱은 무료이며 오픈 소스입니다.** 일부 모델도 무료입니다. OpenCode의 Go 요금제는 세금 별도로 월 $10입니다. \n\nClaude Pro에는 월 $20에 Claude Code가 포함되며, API 사용료는 별도로 청구됩니다."
+      "h": "94182ca41dac",
+      "t": "**앱은 무료이며 오픈 소스입니다.** 일부 모델도 무료입니다. OpenCode는 Go 요금제를 월 $10, 세금 별도로 안내합니다.\n\nClaude Pro에는 월 $20에 Claude Code가 포함되며, API 사용 요금은 별도로 청구됩니다."
     },
     "rev:opencode:qa[0][2]": {
       "h": "ea77a4915db3",

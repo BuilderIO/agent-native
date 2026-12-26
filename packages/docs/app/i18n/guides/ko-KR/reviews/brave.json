@@ -4,25 +4,65 @@
       "h": "96d3bf12df9d",
       "t": "Brave Browser 리뷰 2027: Chrome에서 바꿀 만할까요?"
     },
-    "rev:brave:desc": {
-      "h": "c4864ca7decb",
-      "t": "Chrome처럼 사용하면서 광고 차단 기능을 기본으로 쓰고 Chrome 웹 스토어에도 접속하고 싶다면 Brave가 잘 맞습니다. Google로 기기 동기화를 이용하고 있다면 Chrome을 계속 사용하세요."
-    },
     "rev:brave:edition": {
       "h": "1798002edeb1",
       "t": "2026년 12월 · Mac용 Brave 1.101.67 · 문서와 1.101.68 속도 테스트를 바탕으로 작성"
     },
     "rev:brave:intro": {
-      "h": "fe6ba23a0b63",
-      "t": "Brave는 Chrome 사용자에게 기본 광고 차단 기능을 제공하지만, Brave Sync로 휴대폰과 탭 및 비밀번호를 공유하려면 두 기기 모두에 Brave를 설치해야 합니다."
+      "h": "ac172128afd6",
+      "t": "Brave는 광고 차단 기능이 내장된 Chrome과 비슷한 브라우저입니다. 확장 프로그램은 그대로 쓰면서 광고는 줄이고 싶은 Chrome 사용자에게 적합합니다. 다만 동기화 방식이 다릅니다. 탭과 비밀번호는 각 기기의 Brave를 통해 공유하며, Google 계정을 통해 공유하지 않습니다."
+    },
+    "rev:brave:choice": {
+      "h": "e08cc72466cb",
+      "t": "광고 차단 기능을 갖춘 무료 오픈 소스 브라우저로 Chrome처럼 사용할 수 있습니다"
+    },
+    "rev:brave:reason": {
+      "h": "732eada9e502",
+      "t": "Brave는 처음부터 타사 광고를 차단한다고 안내하며, Chrome 확장 프로그램도 사용할 수 있습니다."
+    },
+    "rev:brave:headline": {
+      "h": "7a46078a3a15",
+      "t": "Chrome에서 무엇을 가져올 수 있나요?"
+    },
+    "rev:brave:body": {
+      "h": "d3e35f5ecd0b",
+      "t": "**탭 그룹은 Brave에서도 Chrome과 비슷하게 사용할 수 있습니다.** Chrome처럼 그룹에 이름을 붙이고 탭을 사이드바로 옮기거나 두 페이지를 나란히 표시할 수 있습니다."
+    },
+    "rev:brave:result": {
+      "h": "d9b705a72b16",
+      "t": "Brave에 따르면 Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있습니다. 전체 설정을 옮기기 전에 자주 쓰는 확장 프로그램을 확인해 보세요."
+    },
+    "rev:brave:snag": {
+      "h": "2297df2ec097",
+      "t": "Google 계정을 통해 Brave에서 비밀번호나 탭을 동기화할 수 없습니다. Brave 자체 동기화 서비스를 사용합니다."
+    },
+    "rev:brave:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:brave:tradeoff": {
+      "h": "91ff1df2b280",
+      "t": "**가장 큰 차이는 광고 차단기를 설치하기 전에 어떤 일이 일어나는지입니다.** Chrome은 가장 방해가 심한 광고를 차단합니다. Brave는 Shields가 기본적으로 타사 광고와 추적기를 차단한다고 안내합니다."
+    },
+    "rev:brave:takeaway": {
+      "h": "a095106f0021",
+      "t": "**Chrome의 화면 구성이 마음에 들고 광고를 줄이고 싶다면 Brave를 사용해 보세요.** 로그인 상태와 업무에 사용하는 사이트를 확인하는 동안 Chrome도 설치된 상태로 두세요.\n\n회사에서 Chrome을 관리하거나 휴대폰과 컴퓨터 간에 Google을 통해 탭을 공유하고 싶다면 Chrome을 계속 사용하세요.\n\n프로젝트마다 별도의 공간을 원하고 Firefox 부가 기능을 사용할 수 있다면 Zen을 사용해 보세요."
+    },
+    "rev:brave:feedback": {
+      "h": "2f465d2421f3",
+      "t": "이 리뷰에서는 Brave와 Google Chrome을 비교합니다. Arc 가이드에는 다른 체크리스트를 사용합니다."
+    },
+    "rev:brave:desc": {
+      "h": "c4864ca7decb",
+      "t": "Chrome처럼 사용하면서 광고 차단 기능을 기본으로 쓰고 Chrome 웹 스토어에도 접속하고 싶다면 Brave가 잘 맞습니다. Google로 기기 동기화를 이용하고 있다면 Chrome을 계속 사용하세요."
     },
     "rev:brave:v.intro": {
       "h": "bf7441191557",
       "t": "**광고를 줄이고 Chrome의 사용 방식이 마음에 든다면 Brave를 사용해 볼 만합니다.** 기본 브라우저로 바꾸기 전에 컴퓨터에서 페이지를 열고 휴대폰에서도 이어서 볼 수 있는지 확인하세요. Google에 로그인하는 것만으로는 동기화되지 않습니다."
     },
     "rev:brave:v.good[0]": {
-      "h": "383dc2b79a25",
-      "t": "**광고 차단은 처음부터 켜져 있습니다.** Shields가 별도 설정 없이 서드파티 광고와 추적기를 차단합니다."
+      "h": "1de928c44e5f",
+      "t": "**광고 차단 기능이 처음부터 켜져 있습니다.** Brave는 설정하지 않아도 Shields가 타사 광고와 추적기를 차단한다고 안내합니다."
     },
     "rev:brave:v.good[1]": {
       "h": "efb7b182cb0e",
@@ -52,14 +92,6 @@
       "h": "c0305b399838",
       "t": "**탭 그룹 기능에는 한계가 있습니다.** 이름을 붙인 탭 그룹을 위쪽이나 사이드바에 표시할 수 있습니다. 프로젝트마다 별도의 공간을 원한다면 Zen을 살펴보세요."
     },
-    "rev:brave:choice": {
-      "h": "e08cc72466cb",
-      "t": "광고 차단 기능을 갖춘 무료 오픈 소스 브라우저로 Chrome처럼 사용할 수 있습니다"
-    },
-    "rev:brave:reason": {
-      "h": "28d579500d3f",
-      "t": "Brave는 처음부터 서드파티 광고를 차단하고 Chrome 확장 프로그램을 지원합니다."
-    },
     "rev:brave:slides[0].alt": {
       "h": "77c9ffa1c576",
       "t": "Brave에 표시된 Harbor 피크닉 메모 페이지의 가상 화면입니다. 페이지가 아래로 스크롤되며 색색의 카드를 지나 잠시 멈춘 다음 위로 돌아옵니다."
@@ -68,53 +100,25 @@
       "h": "77c9ffa1c576",
       "t": "Brave에 표시된 Harbor 피크닉 메모 페이지의 가상 화면입니다. 페이지가 아래로 스크롤되며 색색의 카드를 지나 잠시 멈춘 다음 위로 돌아옵니다."
     },
-    "rev:brave:headline": {
-      "h": "7a46078a3a15",
-      "t": "Chrome에서 무엇을 가져올 수 있나요?"
-    },
-    "rev:brave:body": {
-      "h": "d3e35f5ecd0b",
-      "t": "**탭 그룹은 Brave에서도 Chrome과 비슷하게 사용할 수 있습니다.** Chrome처럼 그룹에 이름을 붙이고 탭을 사이드바로 옮기거나 두 페이지를 나란히 표시할 수 있습니다."
-    },
-    "rev:brave:result": {
-      "h": "d9b705a72b16",
-      "t": "Brave에 따르면 Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있습니다. 전체 설정을 옮기기 전에 자주 쓰는 확장 프로그램을 확인해 보세요."
-    },
-    "rev:brave:snag": {
-      "h": "2297df2ec097",
-      "t": "Google 계정을 통해 Brave에서 비밀번호나 탭을 동기화할 수 없습니다. Brave 자체 동기화 서비스를 사용합니다."
-    },
-    "rev:brave:comparison": {
-      "h": "5697d03daef4",
-      "t": "기능"
-    },
-    "rev:brave:tradeoff": {
-      "h": "1ac0cd87e221",
-      "t": "**가장 큰 차이는 광고 차단 프로그램을 설치하기 전부터 나타납니다.** Chrome은 가장 거슬리는 광고를 걸러냅니다. Shields는 기본적으로 서드파티 광고와 추적기를 차단합니다."
-    },
-    "rev:brave:takeaway": {
-      "h": "0741099b928b",
-      "t": "**Chrome의 레이아웃이 마음에 들고 광고를 줄이고 싶다면 Brave를 사용해 보세요.** 로그인 정보와 업무용 사이트를 확인하는 동안 Chrome도 설치해 두세요. 직장에서 Chrome을 관리하거나 Google을 통해 휴대폰과 컴퓨터 간 탭 공유를 계속 이용하려면 Chrome을 사용하세요.  \n\n프로젝트마다 별도의 공간을 원하고 Firefox 부가 기능을 사용할 수 있다면 Zen을 사용해 보세요."
-    },
-    "rev:brave:feedback": {
-      "h": "2f465d2421f3",
-      "t": "이 리뷰에서는 Brave와 Google Chrome을 비교합니다. Arc 가이드에는 다른 체크리스트를 사용합니다."
-    },
     "rev:brave:perf": {
       "h": "0392e07bbe1e",
       "t": "Zen은 썸네일 페이지를 Chrome과 Brave보다 세 배 넘게 빨리 표시했습니다. 긴 매뉴얼과 큰 표도 가장 먼저 열었습니다. 등급은 달랐지만 Chrome과 Brave는 세 가지 항목 모두에서 비슷했습니다."
     },
     "rev:brave:method[0][0]": {
-      "h": "0d2d29699dbc",
-      "t": "2026년 12월에 업데이트했습니다. 브라우저 문서와 출시 노트를 바탕으로 Mac용 Brave 1.101.67과 Google Chrome 159.0.8154.113을 비교했습니다. \n\n북마크 가져오기, 기기 동기화, 광고 차단에 관한 내용은 Brave 자료를 바탕으로 작성했습니다. Netflix 계정으로 재생되는지는 확인하지 않았습니다."
+      "h": "cf1ef947663f",
+      "t": "2026년 12월 마지막 업데이트. 브라우저 설명서와 출시 노트를 바탕으로 Mac용 Brave 1.101.67과 Google Chrome 159.0.8154.113을 비교했습니다."
     },
     "rev:brave:method[1][0]": {
-      "h": "36e091155fba",
-      "t": "이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Gemini를 만든 Google은 Google Chrome도 만듭니다."
+      "h": "15e4a92ca173",
+      "t": "북마크 가져오기, 기기 동기화, 광고 차단에 관한 답변은 Brave의 설명서를 참고했습니다. Netflix 계정으로 재생되는지는 확인하지 않았습니다."
     },
     "rev:brave:method[2][0]": {
+      "h": "36e091155fba",
+      "t": "이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Gemini를 만든 Google은 Google Chrome도 개발합니다."
+    },
+    "rev:brave:method[3][0]": {
       "h": "c6255beb4b62",
-      "t": "Google Chrome은 Google LLC의 상표입니다. 이 리뷰는 Google의 보증을 받지 않으며 Google과 제휴 관계도 없습니다."
+      "t": "Google Chrome은 Google LLC의 상표입니다. 이 리뷰는 Google의 보증을 받지 않으며 Google과 아무런 제휴 관계가 없습니다."
     },
     "rev:brave:cred[0].text": {
       "h": "3d804dca5c21",
@@ -123,6 +127,10 @@
     "rev:brave:cred[1].text": {
       "h": "2a3cf956b3d0",
       "t": "테스트용 자체 페이지라 Brave의 Shields 패널에는 차단된 항목이 0개로 표시됩니다."
+    },
+    "rev:brave:cred[2].text": {
+      "h": "bc6c3b1dbe24",
+      "t": "시작 페이지 이미지에 Brave (MPL-2.0)를 사용했습니다."
     },
     "rev:brave:compat.heading": {
       "h": "778f0f17cfb3",
@@ -145,8 +153,8 @@
       "t": "Google 계정은 비밀번호와 탭을 Brave로 가져오지 않으므로 전환 전에 대비하세요."
     },
     "rev:brave:compat.table.caption": {
-      "h": "4c935c30d17a",
-      "t": "Brave 1.101.67 및 Google Chrome 문서를 바탕으로 작성했습니다. Chrome 프로필을 옮겨 보지는 않았습니다."
+      "h": "fc2e13ed3652",
+      "t": "Brave와 Google Chrome의 설명서를 바탕으로 작성했습니다. Chrome 프로필을 옮겨 보지는 않았습니다."
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,8 +201,8 @@
       "t": "Chrome의 모든 항목을 가져올 수 있나요?"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "f62a7c101105",
-      "t": "모든 항목을 가져올 수 있는 것은 아닙니다. Brave 문서에는 북마크를 가져오고 Chrome 웹 스토어에서 확장 프로그램을 설치하는 방법이 안내되어 있습니다. \n\n**Google 계정으로 두 브라우저를 동기화할 수는 없습니다.** 휴대폰과 탭 및 비밀번호를 공유하려면 휴대폰에도 Brave를 설치하고 비공개 동기화 코드로 기기를 연결하세요."
+      "h": "cdb4b55ec010",
+      "t": "모든 항목을 가져올 수 있는 것은 아닙니다. Brave 설명서에는 북마크 가져오기와 Chrome 웹 스토어에서 확장 프로그램 설치하기가 안내되어 있습니다.\n\n**Google 계정으로 두 브라우저를 동기화할 수는 없습니다.** 휴대폰과 탭 및 비밀번호를 공유하려면 휴대폰에도 Brave를 설치하고 비공개 동기화 코드로 기기를 연결하세요."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
       "h": "68785a721717",
@@ -205,8 +213,8 @@
       "t": "설정 없이 광고를 차단할 수 있나요?"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "24ab24cb1846",
-      "t": "**추가로 설치할 것은 없습니다.** Shields는 기본적으로 서드파티 광고와 추적기를 차단합니다. 주소 표시줄의 사자 아이콘을 클릭하면 현재 페이지에서 차단한 항목을 확인할 수 있습니다. \n\nBrave 시작 페이지에는 광고가 표시될 수 있습니다."
+      "h": "0d9c9887e2eb",
+      "t": "**추가로 설치할 것은 없습니다.** Brave는 Shields가 기본적으로 타사 광고와 추적기를 차단한다고 안내합니다. 주소 표시줄의 사자 아이콘을 클릭하면 현재 페이지에서 차단한 항목을 확인할 수 있습니다.\n\nBrave 시작 페이지에는 광고가 표시될 수 있습니다."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
       "h": "24924880501c",
@@ -225,8 +233,8 @@
       "t": "고급 옵션"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].t[0]": {
-      "h": "88d8b3b41d9a",
-      "t": "페이지가 제대로 작동하지 않으면 해당 사이트에서 Shields를 끄고 다시 시도하세요. 고급 옵션에서는 스크립트나 서드파티 쿠키처럼 한 번에 한 항목씩 설정을 바꿀 수 있습니다. \n\n더 세밀하게 제어하고 싶다면 Chrome에서 더 이상 실행되지 않는 uBlock Origin의 Brave 자체 사본도 사용할 수 있습니다."
+      "h": "e146c4c074d2",
+      "t": "페이지가 제대로 작동하지 않으면 해당 사이트에서 Shields를 끄고 다시 시도하세요. 고급 옵션을 사용하면 스크립트나 타사 쿠키처럼 한 번에 한 항목씩 설정을 변경할 수 있습니다.\n\n더 세밀하게 제어하고 싶다면 Chrome에서 더 이상 실행되지 않는 차단기 uBlock Origin의 Brave 자체 버전도 사용할 수 있습니다."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
       "h": "4fd522c2f398",
@@ -259,6 +267,14 @@
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[2].t[0]": {
       "h": "45fe48114449",
       "t": "**브라우저 자체에는 광고가 계속 표시될 수 있습니다.** 한 사용자는 시작 페이지 광고 때문에 Brave를 떠났습니다."
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
+      "h": "be21f54dcef8",
+      "t": "단색 배경과 검색창이 있는 Brave 시작 페이지입니다. 아래 통계에는 차단된 추적기와 광고가 0개로 표시되고, Rewards 패널에는 직접 시작하기 전까지 비활성 상태인 보상이 표시됩니다"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
+      "h": "d0b3b9edd263",
+      "t": "시작 페이지"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.heading": {
       "h": "a54e54b30dc7",
@@ -313,8 +329,8 @@
       "t": "Brave는 어떤 광고를 차단하나요?"
     },
     "rev:brave:qa[2][1]": {
-      "h": "2e78c8c32aab",
-      "t": "Shields는 기본적으로 타사 광고와 추적기를 차단합니다. 모든 광고가 사라지는 것은 아닙니다. 한 사용자는 시작 페이지 광고 때문에 Brave를 떠났습니다."
+      "h": "ef7c4b4570e8",
+      "t": "Brave는 Shields가 기본적으로 타사 광고와 추적기를 차단한다고 안내합니다. 광고가 모두 사라지는 것은 아닙니다. 한 사용자는 시작 페이지 광고 때문에 Brave를 그만뒀습니다."
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -417,8 +433,8 @@
       "t": "Brave는 비공개 코드로 기기를 연결합니다."
     },
     "rev:brave:note:ads-blocked-from-the-start": {
-      "h": "200e22f4ef7d",
-      "t": "Chrome은 매우 방해가 심한 광고만 차단합니다. Brave는 타사 광고를 차단합니다."
+      "h": "0330b1e7ba22",
+      "t": "Chrome은 방해가 매우 심한 광고만 차단합니다. Brave는 Shields가 타사 광고를 차단한다고 안내합니다."
     },
     "rev:brave:note:the-original-ublock-origin": {
       "h": "2d07649b41e2",
@@ -461,12 +477,12 @@
       "t": "Zen은 썸네일 페이지를 Chrome과 Brave보다 3배 넘게 빠르게 그렸습니다. 긴 설명서와 큰 표 작업도 가장 먼저 마쳤습니다. 등급은 서로 달랐지만 Chrome과 Brave의 결과는 세 작업 모두 비슷했습니다."
     },
     "orig:google-chrome:perf.scope": {
-      "h": "7e2b39bc003a",
-      "t": "작업 3개, 각각 3회씩, 대여한 Mac mini 한 대에서 진행했습니다."
+      "h": "57778abae4c2",
+      "t": "Mac mini 한 대에서 작업 세 가지를 각각 세 번씩 테스트했습니다."
     },
     "orig:google-chrome:perf.method": {
-      "h": "1accdc762480",
-      "t": "2026년 12월 23일 · 이 테스트는 자체 기기가 아닌 대여한 Mac, 즉 M4, 16 GB, macOS 26.6.2가 설치된 Mac mini에서 진행했습니다. Chrome 159.0.8154.113, Brave 1.101.68, Zen 1.27.1b에서 Mac에 저장된 자체 테스트 페이지를 로그인하지 않은 새 프로필로 열었습니다. 각 브라우저에서 일반 탭 하나를 사용했습니다. Zen 창은 나머지 두 브라우저보다 작았지만, 측정한 영역은 세 브라우저에서 같은 크기로 모두 보였습니다. 각 작업 직전과 직후에 측정한 창 영역을 가리는 것이 없는지 확인했습니다. Zen은 Mac에 저장된 페이지를 열 때 개발자 모드를 자동으로 켭니다. 테스트 페이지에서는 이 기능을 껐습니다. 테스트 중 macOS 알림이 화면에 표시되었을 가능성이 있습니다. 알림은 세 브라우저 창 바깥에 있었습니다. 소프트웨어 업데이터가 실행 중이어서 한 회차를 다시 진행했습니다. 세 브라우저 모두에서 업데이터 실행 여부를 같은 방식으로 확인했습니다. Chrome과 Brave에서는 업데이터 자체 로그가 바뀌었는지도 확인했습니다. Zen에서는 이 두 번째 확인을 하지 못했습니다. 브라우저 테스트를 두 번 진행했습니다. 첫 번째 실행에서는 Zen이 작은 창으로 페이지를 열고 팁이 페이지 일부를 가렸기 때문에 두 번째 실행 결과만 사용했습니다."
+      "h": "1bd078dc1e7d",
+      "t": "2026년 12월 23일 · M4, 16 GB, macOS 26.6.2가 설치된 Mac mini에서 테스트했습니다. Chrome 159.0.8154.113, Brave 1.101.68, Zen 1.27.1b에서 Mac에 저장된 자체 테스트 페이지를 로그인하지 않은 새 프로필로 열었습니다. 각 브라우저에서 일반 탭 하나를 사용했습니다. Zen 창은 나머지 두 브라우저보다 작았지만, 테스트한 영역은 세 브라우저에서 크기가 같고 모두 완전히 보였습니다. 각 작업 직전과 직후에 측정한 창 영역을 가리는 것이 없는지 확인했습니다. Zen은 Mac에 저장된 페이지에서 개발자 모드를 자동으로 켭니다. 테스트 페이지에서는 이 기능을 껐습니다. 테스트 중 macOS 알림이 화면에 표시되었을 가능성이 있습니다. 알림은 세 브라우저 창 바깥에 있었습니다. 소프트웨어 업데이트 프로그램이 실행 중이어서 한 차례를 다시 테스트했습니다. 세 브라우저 모두에서 업데이트 프로그램이 실행 중인지 같은 방식으로 확인했습니다. Chrome과 Brave에서는 업데이트 프로그램 자체 로그가 변경되었는지도 확인했습니다. Zen에서는 두 번째 확인을 하지 않았습니다. 브라우저 테스트는 두 번 진행했습니다. 첫 번째 테스트에서는 Zen이 작은 창으로 페이지를 열고 안내 메시지가 페이지 일부를 가렸기 때문에 두 번째 결과만 사용했습니다."
     },
     "orig:google-chrome:perf.limits": {
       "h": "c100211f37ed",

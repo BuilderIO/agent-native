@@ -236,17 +236,9 @@
       "h": "947f92e90511",
       "t": "Un archivo de TypeScript sobre un puerto abierto en Zed, con los archivos del proyecto a la derecha. Se escribe una frase corta al final de la línea dos y luego se deshace."
     },
-    "alt:cursor:app:zed.slides[1].caption": {
-      "h": "a913007757bb",
-      "t": "El proyecto del puerto es inventado."
-    },
     "alt:cursor:app:zed.slides[1].clip.alt": {
       "h": "947f92e90511",
       "t": "Un archivo de TypeScript sobre un puerto abierto en Zed, con los archivos del proyecto a la derecha. Se escribe una frase corta al final de la línea dos y luego se deshace."
-    },
-    "alt:cursor:app:zed.slides[1].clip.caption": {
-      "h": "a913007757bb",
-      "t": "El proyecto del puerto es inventado."
     },
     "alt:cursor:app:zed.slides[2].alt": {
       "h": "5b851b84de2d",
@@ -412,94 +404,6 @@
       "h": "361ae7465fb0",
       "t": "El catálogo de Zed es propio, y las extensiones no pueden añadir paneles personalizados, así que algunas extensiones de VS Code ni siquiera pueden reconstruirse para él."
     },
-    "orig:cursor:plans": {
-      "h": "40f902672f8b",
-      "t": "Cursor tiene un plan gratuito con límites. En los nuevos planes individuales, los agentes en la nube empiezan en $30 al mes con Premium. Los modelos de terceros en el agente de Cursor cuestan extra. Comprobado en diciembre de 2026."
-    },
-    "orig:cursor:guideLink": {
-      "h": "eb9c4c28917c",
-      "t": "Comparar alternativas a Cursor"
-    },
-    "orig:cursor:slides[0].alt": {
-      "h": "22c6bc7eccec",
-      "t": "Cursor con una lista de agentes, un chat y los archivos modificados."
-    },
-    "orig:cursor:slides[1].alt": {
-      "h": "a79ec9e507c6",
-      "t": "Un archivo de código abierto en Cursor."
-    },
-    "orig:cursor:slides[2].alt": {
-      "h": "55b2fc7d50cb",
-      "t": "Revisando los cambios de un agente en Cursor."
-    },
-    "orig:cursor:ch[0].fit": {
-      "h": "57478d024f27",
-      "t": "si sobre todo quieres el agente, en una app de escritorio o en tu terminal"
-    },
-    "orig:cursor:st:agents.heading": {
-      "h": "279b44d2ab4b",
-      "t": "Agentes"
-    },
-    "orig:cursor:st:agents.body": {
-      "h": "5f1ef74ed1e7",
-      "t": "Cursor pone tus agentes, el chat y los cambios en una ventana. Zed mantiene sus agentes y tu código abiertos juntos."
-    },
-    "orig:cursor:st:agents.img[0].alt": {
-      "h": "da49ed6e773f",
-      "t": "Agentes en Cursor."
-    },
-    "orig:cursor:st:agents.img[1].alt": {
-      "h": "62009340a0ed",
-      "t": "Agentes en Zed."
-    },
-    "orig:cursor:st:agents.credit[0]": {
-      "h": "2c014f8f8986",
-      "t": "Cursor"
-    },
-    "orig:cursor:st:agents.credit[1]": {
-      "h": "a90e4dc68558",
-      "t": "Zed"
-    },
-    "orig:cursor:st:reviewing-changes.heading": {
-      "h": "5c07a12954c0",
-      "t": "Revisar cambios"
-    },
-    "orig:cursor:st:reviewing-changes.body": {
-      "h": "62ba3e02fb96",
-      "t": "Cursor enumera los cambios debajo del botón de commit. Zed apila los cambios en el README y el archivo de TypeScript en una vista con desplazamiento."
-    },
-    "orig:cursor:st:reviewing-changes.img[0].alt": {
-      "h": "6e38d4647aec",
-      "t": "Revisando cambios en Cursor."
-    },
-    "orig:cursor:st:reviewing-changes.img[1].alt": {
-      "h": "99a6a61d621d",
-      "t": "Revisando cambios en Zed."
-    },
-    "orig:cursor:st:reviewing-changes.credit[0]": {
-      "h": "2c014f8f8986",
-      "t": "Cursor"
-    },
-    "orig:cursor:st:writing-code.heading": {
-      "h": "b11d78ed4924",
-      "t": "Escribir código"
-    },
-    "orig:cursor:st:writing-code.body": {
-      "h": "a08e3e5c9c48",
-      "t": "El editor de Cursor se parece mucho a VS Code, con menos cosas alrededor."
-    },
-    "orig:cursor:st:writing-code.img[0].alt": {
-      "h": "736fa70a0be3",
-      "t": "Un archivo de código en Cursor."
-    },
-    "orig:cursor:st:writing-code.img[1].alt": {
-      "h": "de2f5eb929c4",
-      "t": "Un archivo de código en Zed."
-    },
-    "orig:cursor:st:writing-code.credit[0]": {
-      "h": "2c014f8f8986",
-      "t": "Cursor"
-    },
     "cmp:cursor:gridIntro": {
       "h": "44c80848e80e",
       "t": "**Cursor te permite hacer clic en una parte de una página y pedir a su agente que la cambie.** Sus sugerencias de Tab son una razón por la que algunas personas se quedan. **Zed te permite elegir un agente**, pero hace menos por los cuadernos y las pruebas. Para VS Code (OSS), Get instala code-server 4.150.0 dentro de Agent-Native. No pudimos confirmar si incluye Copilot."
@@ -509,20 +413,20 @@
       "t": "Si la factura de Cursor sigue creciendo, o de todos modos usas sobre todo Claude Code o Codex, **prueba primero Zed**. Conservas los agentes y obtienes un editor gratuito y de código abierto a su alrededor. Para un diseño familiar, **prueba VS Code (OSS)** y comprueba tus extensiones antes de cambiarte. Si echarías de menos Tab cada pocos minutos, **quédate con Cursor**.\n\n**¿Sobre todo quieres el agente?** Puede que no necesites otro editor. OpenCode es un agente de código gratuito y de código abierto que se ejecuta como app de escritorio o en tu terminal, y funciona con modelos de muchas empresas.\n\nNo tienes que decidir el primer día. Todos estos pueden abrir el mismo proyecto, así que **prueba uno durante una semana** antes de cancelar nada."
     },
     "cmp:cursor:method": {
-      "h": "89bddec69b4e",
-      "t": "Para VS Code (OSS), comparamos la versión de Agent-Native, que ejecuta code-server 4.150.0. Retiramos las notas de Funciones y General de VS Code (OSS) porque no pudimos verificar suficientes funciones en la versión que instala Get. Las funciones marcadas como desconocidas pueden funcionar igualmente. Los agentes en la nube de Cursor cuentan medio punto porque necesitan un plan más caro.\n\nLas funciones proceden de la documentación, el código fuente y las páginas de extensiones de cada producto. Los tres se comprueban frente a las mismas 36 funciones, incluidas las que la gente pide en sus comentarios. Un editor obtiene un punto entero por cada una que tiene, incluso si la añade una extensión gratuita, y medio punto por compatibilidad parcial.\n\nLas imágenes de Cursor proceden de su sitio web. La imagen de agentes en paralelo en Zed procede del sitio web de Zed. Nosotros tomamos las demás imágenes de Zed. La imagen de VS Code (OSS) procede del anuncio del mod Vertical Tabs. Comprobamos los anuncios de Open VSX para VS Code (OSS).\n\nEl Desarrollo sigue los meses con una versión pública fechada desde diciembre de 2025 hasta noviembre de 2026. Comprobamos el registro de cambios de Cursor y las versiones públicas de VS Code (OSS) y Zed. Los gráficos muestran cambios en el código, que no se puntúan.\n\nLas Opiniones de los usuarios proceden de personas que describen su propio uso en publicaciones y comentarios públicos. Las positivas cuentan enteras y las mixtas como media. Un editor necesita al menos 40 informes en total para obtener una nota.\n\nClaude redactó esta guía, GPT la editó, y Gemini y Muse ayudaron a ordenar los informes de usuarios. Sus creadores, Anthropic, OpenAI, Google y Meta, fabrican todos agentes de código que compiten con Cursor."
+      "h": "d6f97a2b97f3",
+      "t": "Para VS Code (OSS), comparamos la versión Agent-Native, que ejecuta code-server 4.150.0. Retiramos las notas de Funciones y General de VS Code (OSS) porque no pudimos verificar suficientes funciones en la versión que instala Get. Las funciones marcadas como desconocidas podrían funcionar. Los agentes en la nube de Cursor cuentan medio punto porque requieren un plan más caro.\n\nLas funciones se basan en la documentación, el código fuente y las páginas de extensiones de cada producto. Comprobamos los tres con las mismas 36 funciones, incluidas las que la gente menciona en sus comentarios. Un editor obtiene un punto completo por cada función que tiene, aunque la añada una extensión gratuita, y medio punto si la compatibilidad es parcial.\n\nLas imágenes de Cursor proceden de su sitio web. La imagen de los agentes en paralelo de Zed procede del sitio web de Zed. Las demás imágenes de Zed las hicimos nosotros. La imagen de VS Code (OSS) procede de la ficha del mod Vertical Tabs. Comprobamos las fichas de Open VSX para VS Code (OSS).\n\nDesarrollo: contamos los meses con una versión pública fechada, desde diciembre de 2025 hasta noviembre de 2026. Comprobamos el registro de cambios de Cursor y las versiones públicas de VS Code (OSS) y Zed. Los gráficos muestran cambios en el código, que no se puntúan.\n\nLas opiniones de los usuarios proceden de personas que describen su propia experiencia en publicaciones y comentarios públicos. Las opiniones positivas cuentan completas y las mixtas, como medio punto. Un editor necesita al menos 10 opiniones en total para recibir una nota.\n\nClaude redactó esta guía, GPT la editó y Gemini y Muse ayudaron a clasificar las opiniones de los usuarios. Sus creadores, Anthropic, OpenAI, Google y Meta, también desarrollan agentes de programación que compiten con Cursor."
     },
     "cmp:cursor:row:ai.note": {
-      "h": "0dd742a5a870",
-      "t": "Cursor y Zed tienen agentes que pueden leer tu proyecto y editar varios archivos. No pudimos confirmar si la versión de Agent-Native de VS Code (OSS) incluye Copilot."
+      "h": "2fdce071550e",
+      "t": "Cursor y Zed tienen agentes que pueden leer tu proyecto y editar varios archivos. VS Code (OSS) no incluye Copilot. Microsoft no publica como código abierto los servicios de backend de Copilot, y la versión OSS no permite iniciar sesión en Microsoft para usarlos."
     },
     "cmp:cursor:row:predictions.note": {
-      "h": "4627c08e200d",
-      "t": "Cursor Tab adivina tu próxima edición, incluso en otro archivo. Zed te deja elegir el proveedor."
+      "h": "eb7057f91049",
+      "t": "Cursor Tab predice tu siguiente edición, incluso en otro archivo. Zed te permite elegir el proveedor. VS Code (OSS) no tiene Copilot, así que no ofrece predicciones de edición propias."
     },
     "cmp:cursor:row:review-ai.note": {
-      "h": "49eb99c1ece0",
-      "t": "Cursor y Zed te dejan conservar un cambio de un agente y descartar el resto."
+      "h": "57ae7d1df9cf",
+      "t": "Cursor y Zed te permiten conservar un cambio del agente y descartar el resto. En VS Code (OSS), esa revisión funciona con una extensión de agente, como Claude Code o Codex."
     },
     "cmp:cursor:row:terminal.note": {
       "h": "d6636d37a356",
@@ -533,48 +437,48 @@
       "t": "Puedes revisar cambios y hacer commit sin salir de ninguno de los tres."
     },
     "cmp:cursor:row:debugging.note": {
-      "h": "44958a7e710a",
-      "t": "Cursor y Zed tienen depuradores. Open VSX enumera el depurador de Python, pero no pudimos verificar la depuración en VS Code (OSS)."
+      "h": "d2eab1c5d759",
+      "t": "Cursor y Zed tienen depuradores. Open VSX incluye el depurador de Python. En VS Code (OSS), la depuración funciona igual, instalando depuradores de lenguaje como extensiones."
     },
     "cmp:cursor:row:vscode-extensions.note": {
       "h": "fd7a6599cf33",
       "t": "Cursor y VS Code (OSS) obtienen ambos la mayoría de las extensiones populares de un catálogo abierto llamado Open VSX. Cursor también crea sus propias versiones de algunas que Microsoft reserva para VS Code. Zed no puede ejecutarlas."
     },
     "cmp:cursor:row:tests.note": {
-      "h": "b38c333f00c5",
-      "t": "En Cursor, la extensión gratuita DotRush enumera pruebas y resultados para C#. En Zed, ejecutas una prueba junto a su código. No pudimos confirmar que la versión de Agent-Native de VS Code (OSS) pueda ejecutar y depurar pruebas."
+      "h": "79cab78d92c7",
+      "t": "En Cursor, la extensión gratuita DotRush muestra las pruebas y sus resultados para C#. En Zed, puedes iniciar una prueba junto a su código. VS Code (OSS) ejecuta y depura pruebas de la misma manera."
     },
     "cmp:cursor:row:multi-file.note": {
-      "h": "61104179af62",
-      "t": "Zed te permite editar varios archivos a la vez, incluidos los resultados de búsqueda. La documentación de Cursor describe esto solo para los archivos modificados."
+      "h": "6987fee99953",
+      "t": "Zed te permite editar varios archivos a la vez, incluidos los resultados de búsqueda. La documentación de Cursor describe esta función solo para archivos modificados. VS Code (OSS) funciona igual."
     },
     "cmp:cursor:row:refactoring.note": {
-      "h": "5ea55f27364f",
-      "t": "Cursor y Zed pueden renombrar un símbolo en todo un proyecto o convertir un bloque de código en una función. Las opciones dependen del lenguaje. En Cursor, la extensión gratuita de Java de Red Hat añade esto para Java."
+      "h": "abf48d8d4317",
+      "t": "Cursor, VS Code (OSS) y Zed pueden cambiar el nombre de un símbolo en todo el proyecto o convertir un bloque de código en una función. Las opciones dependen del lenguaje. En Cursor, la extensión gratuita de Java de Red Hat añade esta función para Java."
     },
     "cmp:cursor:row:compare.note": {
-      "h": "b4575ee6e562",
-      "t": "Zed puede comparar dos archivos. En Cursor, lo hace la extensión gratuita Partial Diff."
+      "h": "8b5c7d887481",
+      "t": "Zed y VS Code (OSS) pueden comparar dos archivos. En Cursor, la extensión gratuita Partial Diff hace lo mismo."
     },
     "cmp:cursor:row:checkpoints.note": {
-      "h": "4628d7ad048c",
-      "t": "Cursor guarda un punto al que puedes volver antes de cada cambio importante. Zed te deja rechazar las ediciones de un agente, pero no conserva una lista de puntos guardados."
+      "h": "97e854a98b0c",
+      "t": "Cursor guarda un punto al que puedes volver antes de cada cambio importante. Zed te permite rechazar las ediciones de un agente, pero no conserva una lista de puntos guardados. VS Code (OSS) no tiene puntos de control de agentes como los de Cursor."
     },
     "cmp:cursor:row:plan.note": {
-      "h": "ec6796ac3714",
-      "t": "Cursor escribe un plan que puedes editar y luego lo construye cuando tú lo digas. En Zed, pides un plan en el modo Ask y luego cambias de modo tú mismo."
+      "h": "59f33bc7f8d4",
+      "t": "Cursor redacta un plan que puedes editar y luego lo lleva a cabo cuando se lo pides. En Zed, puedes pedir un plan en el modo Ask y después cambiar de modo manualmente. En VS Code (OSS), la planificación depende de una extensión de agente, no del propio editor."
     },
     "cmp:cursor:row:code-search.note": {
-      "h": "1eaa6593e96d",
-      "t": "En Cursor y Zed puedes preguntar por el código sin señalar un archivo. El agente busca en el proyecto por ti."
+      "h": "e97b0c34c584",
+      "t": "En Cursor y Zed puedes preguntar sobre el código sin señalar un archivo. El agente busca en el proyecto por ti. En VS Code (OSS), esa búsqueda depende de una extensión de agente."
     },
     "cmp:cursor:row:extensions.note": {
       "h": "7de3a0ff67b2",
       "t": "Cursor y VS Code (OSS) usan Open VSX, que es mucho más grande. Zed tiene un catálogo propio."
     },
     "cmp:cursor:row:panels.note": {
-      "h": "3b3024531c92",
-      "t": "Las extensiones de Cursor pueden añadir un panel, como un explorador de bases de datos o una vista previa en vivo. Las extensiones de Zed no pueden añadir paneles."
+      "h": "6086cfadf3d9",
+      "t": "Las extensiones de Cursor y VS Code (OSS) pueden añadir un panel, como un explorador de bases de datos o una vista previa en directo. Las extensiones de Zed no pueden añadir paneles."
     },
     "cmp:cursor:row:shortcuts.note": {
       "h": "82d0f85c2cc0",
@@ -585,32 +489,32 @@
       "t": "Cursor Plus ofrece una selección de los modelos propios de Grok Build. En los nuevos planes individuales, otros proveedores en el agente de Cursor requieren Premium a $30 al mes más el consumo. Para las sugerencias en Cursor y VS Code (OSS), la extensión gratuita Twinny es compatible con Mistral, DeepSeek y OpenRouter. Zed también es compatible con varios proveedores. Los proveedores pueden cobrar por su uso."
     },
     "cmp:cursor:row:rules.note": {
-      "h": "02f1bc3c6933",
-      "t": "Cursor y Zed pueden seguir las instrucciones de proyecto que escribes en un archivo AGENTS.md."
+      "h": "4bcaaa54fd4b",
+      "t": "Cursor, Zed y VS Code (OSS) pueden seguir las instrucciones del proyecto que escribas en un archivo AGENTS.md."
     },
     "cmp:cursor:row:mcp.note": {
-      "h": "747dd3eb4266",
-      "t": "Cursor y Zed admiten MCP, una forma de dar a un agente acceso a herramientas como una base de datos o un rastreador de incidencias."
+      "h": "961795d0943d",
+      "t": "Cursor y Zed son compatibles con MCP, una forma de dar a un agente acceso a herramientas como una base de datos o un gestor de incidencias. VS Code (OSS) también lee la configuración de servidores MCP, y los agentes acceden a ellos mediante una extensión."
     },
     "cmp:cursor:row:agents.note": {
-      "h": "a537b335e698",
-      "t": "Cursor y Zed admiten Claude Code y Codex. Open VSX enumera ambas extensiones, pero no pudimos verificarlas en VS Code (OSS)."
+      "h": "46594bba7650",
+      "t": "Cursor y Zed son compatibles con Claude Code y Codex. Open VSX incluye ambas extensiones. VS Code (OSS) las instala desde Open VSX, en lugar de Marketplace de Microsoft."
     },
     "cmp:cursor:row:parallel.note": {
-      "h": "11c7bcdcd305",
-      "t": "Cursor y Zed pueden ejecutar más de un agente a la vez."
+      "h": "dfe4ad7cfcc1",
+      "t": "Cursor y Zed pueden ejecutar más de un agente a la vez. En VS Code (OSS), los agentes se instalan mediante extensiones, así que puedes ejecutar varios a través de ellas."
     },
     "cmp:cursor:row:merge.note": {
-      "h": "93bcdaba7637",
-      "t": "En Cursor, puedes pedir al agente que resuelva un conflicto o todos los de un archivo. Su documentación no menciona una vista lado a lado. Zed te deja tomar un lado u otro, o ambos."
+      "h": "af4d3ab329e0",
+      "t": "En Cursor, puedes pedirle al agente que resuelva un conflicto o todos los de un archivo. Su documentación no menciona una vista en paralelo. VS Code (OSS) muestra las dos versiones encima del resultado. Zed te permite elegir cualquiera de las dos partes o ambas."
     },
     "cmp:cursor:row:notebooks.note": {
-      "h": "800f25fe1504",
-      "t": "Cursor abre cuadernos de Jupyter con una extensión gratuita. Open VSX enumera Jupyter, pero no pudimos verificar que funcione en VS Code (OSS). Zed puede ejecutar celdas en un archivo normal, pero carece de un editor de cuadernos completo."
+      "h": "b2c673fb608e",
+      "t": "Cursor abre cuadernos de Jupyter con una extensión gratuita. VS Code (OSS) incluye un editor para archivos de cuadernos de Jupyter. No hemos comprobado si puede ejecutar las celdas. Zed puede ejecutar celdas en un archivo normal, pero no tiene un editor completo de cuadernos."
     },
     "cmp:cursor:row:web-requests.note": {
-      "h": "c38a231fd250",
-      "t": "Cursor tiene la extensión gratuita httpYac. Open VSX también la enumera, pero no pudimos verificarla en VS Code (OSS). La extensión HTTP Kulala de Zed necesita una herramienta aparte."
+      "h": "d29794cee235",
+      "t": "Cursor tiene la extensión gratuita httpYac. Open VSX también la incluye y funciona igual en VS Code (OSS). La extensión Kulala HTTP de Zed necesita una herramienta aparte."
     },
     "cmp:cursor:row:containers.note": {
       "h": "c40a0533ceaf",
@@ -629,16 +533,16 @@
       "t": "Zed incluye colaboración en vivo integrada. Cursor ofrece Open Collaboration Tools, cuyo servidor público es para proyectos de código abierto y pruebas. La guía de Coder explica cómo configurar CodeTogether en code-server. Las sesiones gratuitas duran hasta una hora."
     },
     "cmp:cursor:row:cloud-agents.note": {
-      "h": "1674a0d66bf7",
-      "t": "Los nuevos planes Free y Plus de Cursor excluyen los agentes en la nube. Los agentes de Zed se ejecutan en tu ordenador o en una máquina a la que te conectes. No pudimos confirmar que la versión de Agent-Native de VS Code (OSS) admita agentes en la nube."
+      "h": "75744b1f3038",
+      "t": "Los nuevos planes Free y Plus de Cursor no incluyen agentes en la nube. Los agentes de Zed se ejecutan en tu ordenador o en una máquina a la que te conectes. VS Code (OSS) ejecuta agentes en tu ordenador mediante extensiones. No tiene agentes en la nube propios."
     },
     "cmp:cursor:row:design-mode.note": {
-      "h": "2ef9999c9005",
-      "t": "En Cursor puedes abrir tu sitio, hacer clic en la parte que quieres cambiar y describir el cambio. En Zed lo describes con palabras o pegas una captura de pantalla."
+      "h": "2bd4cf7e094a",
+      "t": "En Cursor puedes abrir tu sitio web, hacer clic en la parte que quieras cambiar y describir el cambio. En Zed puedes describirlo con palabras o pegar una captura de pantalla. VS Code (OSS) no tiene un modo de diseño para señalar y describir cambios."
     },
     "cmp:cursor:row:vim.note": {
-      "h": "0909bf577c97",
-      "t": "Zed incluye el modo Vim integrado. Cursor tiene una extensión gratuita. Open VSX enumera Vim, pero no pudimos verificarlo en VS Code (OSS)."
+      "h": "5e32be6dd2cc",
+      "t": "Zed incluye el modo Vim. Cursor tiene una extensión gratuita. Open VSX incluye Vim, y VS Code (OSS) lo instala desde Open VSX."
     },
     "cmp:cursor:row:own-keys.note": {
       "h": "07f176df3177",
@@ -649,8 +553,8 @@
       "t": "Zed lo hace por sí mismo, mediante una herramienta como Ollama. En Cursor y VS Code (OSS), lo hace una extensión gratuita llamada Cline. Para VS Code (OSS), eso significa el ordenador que lo aloja. El agente propio de Cursor no puede."
     },
     "cmp:cursor:row:ai-off.note": {
-      "h": "0b930ff462f7",
-      "t": "Zed tiene un ajuste para ocultar sus herramientas de IA. Cursor te deja desactivar las sugerencias de Tab, pero no tiene un único interruptor para todo."
+      "h": "61da5ea5f17d",
+      "t": "Zed tiene un ajuste para ocultar sus herramientas de IA. Cursor te permite desactivar las sugerencias de Tab, pero no tiene un único interruptor para todo. VS Code (OSS) no incluye Copilot, así que no hay una IA integrada que ocultar; puedes desactivar su vista de chat en los ajustes."
     },
     "cmp:cursor:row:browser.note": {
       "h": "995dfae8cfa0",
@@ -756,6 +660,78 @@
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
+    "cmp:cursor:qa[0][0]": {
+      "h": "dc946fefa23b",
+      "t": "¿Cursor es lo mismo que Grok Build?"
+    },
+    "cmp:cursor:qa[0][1]": {
+      "h": "88c7a235a73b",
+      "t": "Sí. Cursor pasó a llamarse Grok Build el 30 de noviembre de 2026."
+    },
+    "cmp:cursor:qa[0][2]": {
+      "h": "4aa51c748ac1",
+      "t": "Cursor ahora se llama Grok Build"
+    },
+    "cmp:cursor:qa[1][0]": {
+      "h": "c33c3e8c378a",
+      "t": "¿Puedo seguir usando el agente de Cursor en Zed?"
+    },
+    "cmp:cursor:qa[1][1]": {
+      "h": "162cda41e15f",
+      "t": "Sí. El agente de Cursor puede ejecutarse dentro del panel de agentes de Zed, al igual que Claude Code y Codex. No tendrás las sugerencias de Cursor Tab."
+    },
+    "cmp:cursor:qa[1][2]": {
+      "h": "132fae682a06",
+      "t": "Agentes que se ejecutan en Zed"
+    },
+    "cmp:cursor:qa[2][0]": {
+      "h": "36beb40fb5ab",
+      "t": "¿Los demás tienen algo parecido a Cursor Tab?"
+    },
+    "cmp:cursor:qa[2][1]": {
+      "h": "7149ec2d71ac",
+      "t": "Zed te permite elegir quién proporciona las predicciones de edición. No pudimos confirmar que VS Code (OSS) prediga la siguiente edición."
+    },
+    "cmp:cursor:qa[2][2]": {
+      "h": "da042ffe25b3",
+      "t": "Predicciones de edición en Zed"
+    },
+    "cmp:cursor:qa[3][0]": {
+      "h": "7a5eae97a635",
+      "t": "¿Funcionarán mis extensiones de VS Code?"
+    },
+    "cmp:cursor:qa[3][1]": {
+      "h": "2f034c6c5bfb",
+      "t": "Cursor y VS Code (OSS) usan Open VSX. Encontramos allí 36 de las 50 extensiones de VS Code más instaladas. Las extensiones de VS Code no funcionan en Zed, que tiene un catálogo propio más reducido, aunque incluye depuración, modo Vim y uso compartido en directo."
+    },
+    "cmp:cursor:qa[3][2]": {
+      "h": "f595d7e37167",
+      "t": "Las extensiones de Zed"
+    },
+    "cmp:cursor:qa[4][0]": {
+      "h": "f950b716ba3d",
+      "t": "¿Puedo programar sin nada de IA?"
+    },
+    "cmp:cursor:qa[4][1]": {
+      "h": "39be9ecbb75d",
+      "t": "En Zed, un ajuste oculta las herramientas de IA. No pudimos confirmar que VS Code (OSS) tenga un interruptor equivalente. Cursor te permite desactivar sus sugerencias, pero su agente es una parte central de la aplicación."
+    },
+    "cmp:cursor:qa[4][2]": {
+      "h": "122804bec589",
+      "t": "Desactivar la IA en Zed"
+    },
+    "cmp:cursor:qa[5][0]": {
+      "h": "9822cf378e6b",
+      "t": "¿Te acompañará tu configuración de Cursor?"
+    },
+    "cmp:cursor:qa[5][1]": {
+      "h": "b284059feb8d",
+      "t": "**En gran medida, si te cambias a VS Code (OSS).** Usa el mismo catálogo de Open VSX para las extensiones, pero las combinaciones de teclas propias de Cursor y sus sustitutas de algunas extensiones de Microsoft se quedan atrás. Zed no ejecuta tus extensiones, aunque puede recuperar tus combinaciones de teclas de Cursor."
+    },
+    "cmp:cursor:qa[5][2]": {
+      "h": "510aff26ef80",
+      "t": "Cómo funcionan las extensiones en Cursor"
+    },
     "gr:alternatives/cursor:Cursor:Compatibility.s": {
       "h": "aa5e2824ccb1",
       "t": "Estos editores trabajan directamente sobre tus archivos fuente. No hemos puntuado qué tal pasan los proyectos y los ajustes. La compatibilidad con extensiones cuenta en Funciones."
@@ -773,8 +749,8 @@
       "t": "Sin registro público"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "a9f767e835fd",
-      "t": "Cursor ahora es Grok Build. No pudimos abrir su página de condiciones, así que no sabemos si podemos publicar pruebas de velocidad."
+      "h": "99703a5e9b19",
+      "t": "Cursor ahora se llama Grok Build y te pide que inicies sesión antes de usarlo, así que no pudimos cronometrarlo."
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
       "h": "51e3a01219f2",
@@ -795,22 +771,6 @@
     "gr:alternatives/cursor:VS Code (OSS):Overall.st": {
       "h": "6cd49c0652e4",
       "t": "Aún sin probar"
-    },
-    "gr:alternatives/cursor:VS Code (OSS):Compatibility.s": {
-      "h": "aa5e2824ccb1",
-      "t": "Estos editores trabajan directamente sobre tus archivos fuente. No hemos puntuado qué tal pasan los proyectos y los ajustes. La compatibilidad con extensiones cuenta en Funciones."
-    },
-    "gr:alternatives/cursor:VS Code (OSS):Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
-    },
-    "gr:alternatives/cursor:Zed:Compatibility.s": {
-      "h": "aa5e2824ccb1",
-      "t": "Estos editores trabajan directamente sobre tus archivos fuente. No hemos puntuado qué tal pasan los proyectos y los ajustes. La compatibilidad con extensiones cuenta en Funciones."
-    },
-    "gr:alternatives/cursor:Zed:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
     }
   }
 }

@@ -4,21 +4,61 @@
       "h": "3d7c67cfb98b",
       "t": "OpenCode 评测 2027：它能取代 Claude Code 吗？"
     },
-    "rev:opencode:desc": {
-      "h": "b3c595609e18",
-      "t": "OpenCode 让您可以在终端或桌面应用中切换本地和托管 AI 模型。离开 Claude Code 前，请确认它会读取哪些项目指令。"
-    },
     "rev:opencode:edition": {
       "h": "a4719df383df",
       "t": "2026 年 12 月 · OpenCode 2.6.7 和 Claude Code 2.1.355 · 终端和桌面应用"
     },
     "rev:opencode:intro": {
-      "h": "eb383c658a40",
-      "t": "在同一个项目中，您可以用本地模型处理一项编程任务，再用托管模型处理下一项。"
+      "h": "31f86f8759a2",
+      "t": "OpenCode 是一款免费开源的编程智能体，适合希望针对不同任务自行选择模型、使用本地或托管模型，并在终端或桌面应用中工作的用户。需要考虑的主要因素是，项目说明、权限和运行它的电脑都由您负责维护；而 Anthropic 托管 Claude Code 的任务。"
+    },
+    "rev:opencode:choice": {
+      "h": "23c8f5e61967",
+      "t": "一款免费的开源 Claude Code 替代品，可选择模型服务商"
+    },
+    "rev:opencode:reason": {
+      "h": "75a990122ee2",
+      "t": "OpenCode 支持托管模型和本地模型，**您可以先在公开项目中试用免费模型，再决定是否付费**。"
+    },
+    "rev:opencode:headline": {
+      "h": "2eaa79dd19d5",
+      "t": "OpenCode 和 Claude Code 相比如何？"
+    },
+    "rev:opencode:body": {
+      "h": "4edf79bd039b",
+      "t": "**OpenCode 桌面应用会在测试结果旁显示它修改的文件。**Claude Code 可以在 VS Code 中运行，新的测试会显示在原函数旁边。"
+    },
+    "rev:opencode:result": {
+      "h": "e3aac5e03aea",
+      "t": "在 OpenCode 中，模型名称显示在消息框底部。发送请求前请确认所选模型。"
+    },
+    "rev:opencode:snag": {
+      "h": "395b38d59c1d",
+      "t": "选择更多，也意味着需要做更多决定。开始第一个正式任务前，您需要选择模型、阅读其条款并设置权限。"
+    },
+    "rev:opencode:comparison": {
+      "h": "b499dfb1eb5f",
+      "t": "功能：OpenCode 能取代 Claude Code 吗？"
+    },
+    "rev:opencode:tradeoff": {
+      "h": "2dc5cc26933f",
+      "t": "两款产品的开发者都说明了项目指令、权限、技能和辅助智能体的用法。**夜间运行任务时，最大的区别在于由谁让电脑保持运行。** Anthropic 会托管 Claude Code 的云端计划任务。\n\nClaude Code 桌面应用的计划任务和 /loop 需要您的电脑保持开机。如果您让 OpenCode 访问项目，它的服务器可以在别处运行。"
+    },
+    "rev:opencode:takeaway": {
+      "h": "f9e16d4f18f9",
+      "t": "**如果您想为每项任务选择不同模型，或在本地运行模型，可以切换到 OpenCode。** 先在一个公开项目中尝试修改一小处内容，然后检查修改并运行测试。\n\n**如果您依赖现有的 Claude 配置，或希望电脑关机时由 Anthropic 运行任务，可以继续使用 Claude Code。**"
+    },
+    "rev:opencode:activity": {
+      "h": "277c54d47c05",
+      "t": "**从 2025 年 12 月到 2026 年 11 月，两款应用每个月都发布了一个带编号的版本。**"
+    },
+    "rev:opencode:desc": {
+      "h": "b3c595609e18",
+      "t": "OpenCode 让您可以在终端或桌面应用中切换本地和托管 AI 模型。离开 Claude Code 前，请确认它会读取哪些项目指令。"
     },
     "rev:opencode:v.intro": {
-      "h": "df94aaefe202",
-      "t": "**模型选择是改用 OpenCode 的最大理由。**开始任务前，请先检查项目指令。如果一个文件夹同时有 CLAUDE.md 和 AGENTS.md，Claude Code 会优先读取 CLAUDE.md。\n\nOpenCode 会优先读取 AGENTS.md。"
+      "h": "35e814571c86",
+      "t": "**可以为 OpenCode 切换的最佳理由是模型选择。** 交给它任务前，请先检查项目说明。如果某个文件夹同时有 CLAUDE.md 和 AGENTS.md，Claude Code 会优先采用 CLAUDE.md。\n\nOpenCode 会优先采用 AGENTS.md。"
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -44,14 +84,6 @@
       "h": "840feb2d47c3",
       "t": "**通宵任务需要更多设置。**定时运行时，您需要让自己管理的设备持续运行 OpenCode 服务器；Claude Code 的云端任务则由 Anthropic 托管。"
     },
-    "rev:opencode:choice": {
-      "h": "23c8f5e61967",
-      "t": "一款免费的开源 Claude Code 替代品，可选择模型服务商"
-    },
-    "rev:opencode:reason": {
-      "h": "75a990122ee2",
-      "t": "OpenCode 支持托管模型和本地模型，**您可以先在公开项目中试用免费模型，再决定是否付费**。"
-    },
     "rev:opencode:win.alt": {
       "h": "2cd7c71c0190",
       "t": "终端中的 OpenCode，新增代码行以绿色显示，五项测试通过，侧边栏显示对话已使用 3%"
@@ -60,49 +92,17 @@
       "h": "36e71bdcf016",
       "t": "OpenCode 桌面应用，左侧显示通过的测试和摘要，右侧显示两个已修改的文件"
     },
-    "rev:opencode:headline": {
-      "h": "2eaa79dd19d5",
-      "t": "OpenCode 和 Claude Code 相比如何？"
-    },
-    "rev:opencode:body": {
-      "h": "4edf79bd039b",
-      "t": "**OpenCode 桌面应用会在测试结果旁显示它修改的文件。**Claude Code 可以在 VS Code 中运行，新的测试会显示在原函数旁边。"
-    },
-    "rev:opencode:result": {
-      "h": "e3aac5e03aea",
-      "t": "在 OpenCode 中，模型名称显示在消息框底部。发送请求前请确认所选模型。"
-    },
-    "rev:opencode:snag": {
-      "h": "395b38d59c1d",
-      "t": "选择更多，也意味着需要做更多决定。开始第一个正式任务前，您需要选择模型、阅读其条款并设置权限。"
-    },
-    "rev:opencode:comparison": {
-      "h": "b499dfb1eb5f",
-      "t": "功能：OpenCode 能取代 Claude Code 吗？"
-    },
-    "rev:opencode:tradeoff": {
-      "h": "114a896212c6",
-      "t": "两款产品的开发团队都提供了关于项目指令、权限、技能和助手代理的说明。**通宵任务最大的区别在于谁负责让电脑持续运行。**Anthropic 托管 Claude Code 的云端定时任务。\n\n桌面版定时任务和 /loop 需要您的电脑保持开机。如果您允许 OpenCode 服务器访问项目，它也可以在其他设备上运行。"
-    },
-    "rev:opencode:takeaway": {
-      "h": "169cdc4ed403",
-      "t": "**如果您想为每项任务选择不同模型，或在本地运行模型，可以改用 OpenCode。**先在公开项目中尝试一个小改动，然后检查改动并运行测试。\n\n**如果您依赖现有的 Claude 设置，或希望电脑关机时 Anthropic 仍能运行任务，就继续使用 Claude Code。**"
-    },
-    "rev:opencode:activity": {
-      "h": "277c54d47c05",
-      "t": "**从 2025 年 12 月到 2026 年 11 月，两款应用每个月都发布了一个带编号的版本。**"
-    },
     "rev:opencode:perf": {
-      "h": "2d3b8e9c1d68",
-      "t": "**读取和编辑 40 个文件时，OpenCode 比 Claude Code 或 Codex CLI 大约多花了九秒。**三款工具的搜索速度相近。本次比较使用了脚本回复，因此实际使用时还要加上模型思考所需的时间。"
+      "h": "a5f5664685fb",
+      "t": "**在读取和编辑许多文件时，OpenCode 感觉更慢，比 Claude Code 或 Codex CLI 多花了约九秒；三者的搜索速度则相近。** 这些计时使用的是脚本回复，因此实际模型的思考时间还要另算。"
     },
     "rev:opencode:method[0][0]": {
       "h": "25f02d7c3f2d",
       "t": "我们根据两家开发团队的文档和 OpenCode 的公开代码核对了功能。评分不代表哪款应用写代码更好。"
     },
     "rev:opencode:method[1][0]": {
-      "h": "01d5f1a5a698",
-      "t": "我们在终端中计时了三项脚本任务，期间没有运行 AI 模型。速度评分不包括我们为每条回复额外设置的等待时间。"
+      "h": "30867665b5ce",
+      "t": "我们在终端中计时了三项脚本任务，全程没有运行 AI 模型，其中包括读取和编辑 40 个文件。速度评分不包含我们在每条回复中加入的等待时间。"
     },
     "rev:opencode:method[2][0]": {
       "h": "59594645f548",
@@ -137,8 +137,8 @@
       "t": "。"
     },
     "rev:opencode:method[4][0]": {
-      "h": "f91bbb028ddb",
-      "t": "Claude Code 和起草本评测的 Claude 模型均由 Anthropic 开发。OpenAI 的 GPT 对本文进行了编辑。\n\nGoogle 的 Gemini 和 Meta 的 Muse 帮助整理了用户反馈。OpenAI、Google 和 Meta 也都开发编程工具。"
+      "h": "33670b187384",
+      "t": "Anthropic 开发了 Claude Code 和起草这篇评测的 Claude 模型。OpenAI 的 GPT 对评测进行了编辑。\n\nGoogle 的 Gemini 和 Meta 的 Muse 帮助整理了用户反馈。OpenAI、Google 和 Meta 也都开发编程工具。"
     },
     "rev:opencode:cred[0].text": {
       "h": "3c9ec0c36f59",
@@ -341,8 +341,8 @@
       "t": "保留更改前可以先检查吗？"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "2366e9d52eda",
-      "t": "可以，两款桌面应用在这方面很相似。两家都表示，应用会在聊天旁显示已更改的文件，您可以对某一行发表评论，让智能体修复，还内置了浏览器。\n\n**两款应用的撤销功能都有局限**，因此进行大型任务前请先提交更改。"
+      "h": "05d6fb26b1c1",
+      "t": "可以，这两款桌面应用在这方面很相似。两家开发者都表示，应用会在聊天旁显示已更改的文件，您可以对某一行发表评论让智能体修复，并且应用内置浏览器。\n\n**这两款应用的撤销功能都有局限**，因此进行大型任务前请先提交您的工作。"
     },
     "rev:opencode:story:review.b[1].img[0].alt": {
       "h": "814fb8bcc426",
@@ -417,8 +417,8 @@
       "t": "OpenCode 真的免费吗？"
     },
     "rev:opencode:qa[0][1]": {
-      "h": "07cdeefa8d7e",
-      "t": "**应用免费且开源。**部分模型也免费。OpenCode 列出的 Go 计划价格为每月 $10，未含税。\n\nClaude Pro 包含 Claude Code，价格为每月 $20；API 使用费用另行计费。"
+      "h": "94182ca41dac",
+      "t": "**这款应用免费且开源。** 有些模型也免费。OpenCode 标出的 Go 方案价格为每月 $10，未含税。\n\nClaude Pro 每月 $20，包含 Claude Code；API 用量需另行计费。"
     },
     "rev:opencode:qa[0][2]": {
       "h": "ea77a4915db3",

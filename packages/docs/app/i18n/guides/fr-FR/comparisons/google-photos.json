@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "b4082ac3d5b8",
-      "t": "**Google Photos reste le moyen le plus simple de garder les photos d'une famille sauvegardées et interrogeables.** **Ente Photos** et **Immich** offrent le même type de recherche avec plus de contrôle : Ente chiffre votre bibliothèque et peut la stocker pour vous, et Immich garde tout sur un serveur dont vous vous occupez."
+      "h": "f934f7f59835",
+      "t": "La chronologie, les albums et les groupes de visages d’Ente Photos et d’Immich vous sembleront familiers si vous utilisez Google Photos. **Le choix le plus important est de savoir qui héberge vos originaux.**"
     },
     "alt:google-photos:overview": {
-      "h": "9e48470bc3ff",
-      "t": "**Ente est le passage le plus facile, car il peut héberger votre bibliothèque pour vous, avec 10 GB gratuits.** Immich exige toujours votre propre serveur et convient aux grosses bibliothèques gardées par quelqu'un à l'aise pour s'occuper d'un serveur."
+      "h": "c545618bd813",
+      "t": "Ente peut héberger pour vous une bibliothèque chiffrée avec 10 GB gratuits. Pour utiliser la version complète d’Immich, vous devez fournir un serveur et en assurer les sauvegardes."
     },
     "alt:google-photos:orig.intro": {
       "h": "08445a376195",
@@ -140,9 +140,33 @@
       "h": "fe8a84cb08c2",
       "t": "La bibliothèque photo d'Ente Photos dans un navigateur web, avec 18 photos d'animaux, de paysages, de plantes et de nébuleuses triées par date"
     },
+    "alt:google-photos:app:ente.slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:google-photos:app:ente.slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "Agence spatiale européenne, NASA et J. Hester (université d’État de l’Arizona)"
+    },
+    "alt:google-photos:app:ente.slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA et Albert Zijlstra"
+    },
     "alt:google-photos:app:ente.slides[1].alt": {
       "h": "6b1fdbbb19ef",
       "t": "Un album ouvert dans Ente Photos dans un navigateur web, avec cinq photos d'un renard, d'un hibou, d'un vieux bus et de deux nébuleuses"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "Agence spatiale européenne, NASA et J. Hester (université d’État de l’Arizona)"
+    },
+    "alt:google-photos:app:ente.slides[1].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA et Albert Zijlstra"
     },
     "alt:google-photos:app:ente.rev.intro": {
       "h": "4a2865827662",
@@ -229,8 +253,8 @@
       "t": "Ente Photos sur les métadonnées Google Takeout"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "aa4d0245ffb7",
-      "t": "Une bibliothèque photo gratuite que vous exécutez sur votre propre serveur, avec des applications téléphone, une recherche par visage et des albums partagés. Ce guide couvre la version complète depuis immich.app. La version Agent-Native fonctionne sur un seul ordinateur Linux Intel ou AMD avec Docker. La recherche de photos par description, les groupes de visages et la carte sont désactivés. Elle n'est pas configurée pour que d'autres appareils s'y connectent. Nous n'avons pas essayé la sauvegarde depuis le téléphone ni les albums partagés dans la version Agent-Native."
+      "h": "201db297b245",
+      "t": "La version complète, disponible sur immich.app, propose la sauvegarde du téléphone, la recherche par visage et les albums partagés sur votre propre serveur. L’édition Agent-Native fonctionne sur un seul ordinateur Linux Intel ou AMD avec Docker. Elle ne propose ni groupes de visages, ni carte, ni recherche par description."
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -341,16 +365,16 @@
       "t": "La version Agent-Native d'Immich sauvegarde-t-elle mon téléphone ?"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "e507d51cc7e3",
-      "t": "Nous n'avons pas essayé la sauvegarde depuis le téléphone dans la version Agent-Native. Elle fonctionne sur un seul ordinateur et n'est pas configurée pour accepter les connexions depuis votre téléphone."
+      "h": "51bf5d4e3afb",
+      "t": "Nous n’avons pas essayé la sauvegarde du téléphone ni les albums partagés dans la version Agent-Native. Elle fonctionne sur un seul ordinateur et n’est pas configurée pour accepter les connexions de votre téléphone."
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
-      "h": "c2dfcd78e2e2",
-      "t": "Immich dans Apps & Mods"
+      "h": "5d96070bf410",
+      "t": "Paramètres réseau du serveur fourni"
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[1]": {
-      "h": "e8b8ef53a750",
-      "t": "Immich sur la sauvegarde depuis le téléphone"
+      "h": "f5abf10f7f5a",
+      "t": "Code de sauvegarde mobile d’Immich"
     },
     "alt:google-photos:out:ente.action": {
       "h": "288f27b2f01d",
@@ -416,42 +440,6 @@
       "h": "351cb7e54b99",
       "t": "Photos Immich : Library of Congress"
     },
-    "orig:google-photos:plans": {
-      "h": "7339c4a85fec",
-      "t": "Google vous donne 15 GB gratuits, partagés avec Gmail et Drive. Aux États-Unis, 100 GB coûte $1.99 par mois et 5 TB coûte $19.99. Vérifié en décembre 2026."
-    },
-    "orig:google-photos:guideLink": {
-      "h": "28c8b507fe05",
-      "t": "Comparer l'alternative gratuite à Google Photos"
-    },
-    "orig:google-photos:win.alt": {
-      "h": "edff80f58fc6",
-      "t": "L'écran d'accueil de Google Photos sur un téléphone, avec des souvenirs au-dessus des photos récentes"
-    },
-    "orig:google-photos:slides[0].alt": {
-      "h": "edff80f58fc6",
-      "t": "L'écran d'accueil de Google Photos sur un téléphone, avec des souvenirs au-dessus des photos récentes"
-    },
-    "orig:google-photos:slides[1].alt": {
-      "h": "326060a33b96",
-      "t": "La page Documents dans Google Photos, avec des groupes pour les reçus, les notes et les recettes"
-    },
-    "orig:google-photos:st:immich-share-an-album.heading": {
-      "h": "10c01521622e",
-      "t": "Les proches peuvent-ils ajouter des images sans compte ?"
-    },
-    "orig:google-photos:st:immich-share-an-album.body": {
-      "h": "2a656ff65d1a",
-      "t": "Le guide d'Immich indique que vous pouvez laisser les invités téléverser via un lien partagé. **Les téléversements invités commencent désactivés, et tout le monde a besoin d'un moyen d'atteindre votre serveur.** Vous pouvez donner un mot de passe et une date de fin au lien. L'édition Agent-Native n'est pas configurée pour que d'autres appareils s'y connectent, les proches ne peuvent donc pas l'utiliser ainsi."
-    },
-    "orig:google-photos:st:immich-share-an-album.img[0].alt": {
-      "h": "0f4e12f4f790",
-      "t": "Un album Immich partagé avec une flèche pointant vers le bouton Share en haut"
-    },
-    "orig:google-photos:st:immich-share-an-album.credit[0]": {
-      "h": "9412e72e0be9",
-      "t": "Immich"
-    },
     "cmp:google-photos:gridIntro": {
       "h": "2acb5cd3d2b1",
       "t": "**Chercher un visage ou une phrase comme « red car » dépend de l'édition.** Les deux fonctionnalités sont désactivées dans la version Agent-Native d'Immich. Ente Photos offre les deux dans ses applications téléphone et bureau une fois la reconnaissance activée, et Google Photos n'offre pas le regroupement de visages dans toutes les régions."
@@ -461,16 +449,16 @@
       "t": "**Restez avec Google Photos si vous voulez l'oublier.** Si la famille compte sur vous et que vous ne voulez pas être celui qui répare les choses la nuit, quelques dollars par mois sont un échange équitable.\n\n**Choisissez Ente Photos si vous voulez votre téléphone sauvegardé sans exploiter un serveur dès le premier jour.** Son plan hébergé commence avec 10 GB gratuits, et vous pouvez passer plus tard à votre propre serveur. **Choisissez Immich si vous avez beaucoup de photos et êtes à l'aise avec les ordinateurs.** Les grosses bibliothèques, beaucoup de vidéos ou le souhait de posséder vos souvenirs pointent tous ici. Prévoyez dès le premier jour une deuxième copie à un autre endroit.\n\n**Utilisez Google Photos à côté de l'un d'eux un moment.** Laissez l'application que vous ouvrez le plus décider."
     },
     "cmp:google-photos:method": {
-      "h": "29a4ee454655",
-      "t": "Nous avons comparé la version complète d'Immich et Ente Photos avec Google Photos en utilisant les guides des créateurs, le code public et les détails des plans. Ente Photos n'est pas proposé dans Agent-Native, ses versions hébergée et auto-hébergée complètes comptent donc pleinement là où elles font le travail. Pour Immich, Get installe une édition plus petite que nous créons. Une fonctionnalité que seule la version complète a compte pour partie. Nous n'avons pas essayé la sauvegarde depuis le téléphone ni les albums partagés dans la version Agent-Native, ces deux éléments sont donc inconnus et comptent pour rien.\n\nLes images Google Photos sont celles de Google, issues de sa page Google Photos. Nous avons recadré la principale. Nous avons pris les deux images d'Ente Photos le 24 décembre 2026, dans son application web, connectée à une copie du serveur d'Ente que nous avons exécutée nous-mêmes. Les photos qu'elles contiennent ont des licences ouvertes.\n\nPour Développement, nous avons compté les mois avec une version datée de décembre 2025 à novembre 2026. Immich a eu des versions dans 9 de ces 12 mois. Les versions bureau d'Ente Photos sont apparues dans 11 de ces 12 mois.\n\nPour les fonctionnalités, un oui complet compte pour un, partiel pour un demi et non pour rien. Google Photos obtient 12.5 sur 16. Immich obtient 8.5 sur 16. Ente Photos obtient 12.5 sur 16.\n\nLes sources d'avis des utilisateurs de chaque application sont listées avec ses rapports. Un produit n'obtient une note que lorsque nous en avons au moins 40 au total. Nous ne transformons pas les listes publiques de bogues en scores, car les gens y vont pour signaler des problèmes.\n\nUn modèle Gemini a aidé à trier les avis d'utilisateurs sur cette page. Son créateur, Google, crée aussi Google Photos.\n\nGoogle Photos est une marque de Google LLC. Ce guide n'est ni approuvé ni affilié à Google d'aucune façon.\n\nPour la liste de fonctionnalités de cette page, nous avons confirmé 12 des 16 fonctionnalités en entier pour Google Photos, cinq en entier et sept en partie pour Immich, et neuf en entier et sept en partie pour Ente Photos."
+      "h": "d6f027bd6f41",
+      "t": "Nous avons comparé la version complète d’Immich et Ente Photos à Google Photos à partir des guides des éditeurs, du code public et des détails des offres. Ente Photos n’est pas proposé dans Agent-Native. Nous avons donc pris en compte ses versions complètes, hébergées et auto-hébergées, lorsqu’elles permettent d’effectuer la tâche. Pour Immich, Get installe une édition allégée que nous avons créée. Une fonctionnalité disponible uniquement dans la version complète est comptée comme partiellement disponible. La sauvegarde mobile et les albums partagés valent chacun la moitié des points, car le serveur fourni n’accepte que les connexions provenant du même ordinateur. Nous avons vérifié les paramètres du serveur sans transférer de photos depuis un téléphone ni inviter qui que ce soit.\n\nLes images de Google Photos sont celles de Google, tirées de sa page Google Photos. Nous avons recadré l’image principale. Nous avons pris les deux images d’Ente Photos le 24 décembre 2026 dans son application web, connectée à une copie du serveur d’Ente que nous avons exécutée nous-mêmes. Les photos qu’elles contiennent sont sous licences libres.\n\nPour le Développement, nous avons compté les mois avec une version publiée et datée, de décembre 2025 à novembre 2026. Immich a publié des versions pendant 9 de ces 12 mois. Des versions de bureau d’Ente Photos sont sorties pendant 11 de ces 12 mois.\n\nPour les fonctionnalités, une réponse entièrement positive vaut un point, une réponse partielle un demi-point et une réponse négative zéro. Google Photos obtient 13.5 points sur 16. Immich obtient 9.5 points sur 16. Ente Photos obtient 12.5 points sur 16.\n\nLes sources d’avis des utilisateurs pour chaque application sont indiquées dans les avis correspondants. Un produit n’obtient une note que si nous en avons au moins 10 au total. Nous ne transformons pas les listes publiques de bugs en notes, car les utilisateurs s’en servent pour signaler des problèmes.\n\nUn modèle Gemini nous a aidés à trier les avis des utilisateurs sur cette page. Son éditeur, Google, crée aussi Google Photos.\n\nGoogle Photos est une marque déposée de Google LLC. Ce guide n’est ni approuvé par Google ni affilié à Google de quelque manière que ce soit.\n\nPour la liste des fonctionnalités de cette page, nous avons confirmé que Google Photos en propose 13 sur 16 dans leur intégralité, qu’Immich en propose cinq dans leur intégralité et neuf partiellement, et qu’Ente Photos en propose neuf dans leur intégralité et sept partiellement."
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
-      "h": "a25a489dcf61",
-      "t": "Google Photos et la version complète d'Immich peuvent sauvegarder automatiquement les photos sur iPhone et Android une fois la sauvegarde activée. Dans Immich, vous choisissez quels albums inclure. Nous ne l'avons pas essayé dans la version Agent-Native d'Immich. Ente Photos sauvegarde les albums téléphone sélectionnés en arrière-plan en qualité originale, mais Ente indique que la synchronisation en arrière-plan n'est pas actuellement cohérente sur iOS et certains téléphones Android, et une grosse première sauvegarde iPhone peut exiger que l'application reste ouverte."
+      "h": "b527b9429e96",
+      "t": "Google Photos et la version complète d’Immich peuvent sauvegarder automatiquement les photos sur iPhone et Android une fois la sauvegarde activée. Dans Immich, vous choisissez les albums à inclure. Votre téléphone ne peut pas se connecter à la copie d’Immich installée par Get. Ente Photos sauvegarde en arrière-plan les albums sélectionnés sur le téléphone, en qualité d’origine. Toutefois, Ente indique que la synchronisation en arrière-plan n’est pas actuellement fiable sur iOS et certains téléphones Android, et qu’il peut être nécessaire de laisser l’application ouverte pour une première sauvegarde volumineuse sur iPhone."
     },
     "cmp:google-photos:row:timeline.note": {
-      "h": "3ec92b491775",
-      "t": "Immich regroupe les photos par mois et par jour dans l'ordre chronologique, et son curseur saute à un mois ou une année. Nous n'avons pas confirmé que vous pouvez sauter à un mois ou une année dans Google Photos. Dans Ente Photos, tapez une date, un mois ou une année dans la barre de recherche."
+      "h": "20fe233009e4",
+      "t": "Immich regroupe les photos par mois et par jour, dans l’ordre chronologique, et son curseur permet d’accéder à un mois ou une année. Dans Google Photos, recherchez la date à laquelle la photo a été prise. Une photo numérisée peut afficher la date de numérisation. Dans Ente Photos, saisissez une date, un mois ou une année dans la barre de recherche."
     },
     "cmp:google-photos:row:search-by-what-s-in-the-photo.note": {
       "h": "34a9f367a850",
@@ -481,8 +469,8 @@
       "t": "Google n'offre pas cela dans toutes les régions. La version Agent-Native d'Immich a cela désactivé, il vous faut donc la version complète. Ente Photos regroupe les visages similaires dans ses applications téléphone et bureau une fois que vous avez activé ses fonctionnalités de reconnaissance et les avez laissées terminer le parcours de vos photos, puis vous permet de nommer chaque personne. Ce n'est pas dans l'application web."
     },
     "cmp:google-photos:row:albums-that-several-people-add-to.note": {
-      "h": "e0574a940be4",
-      "t": "Dans la version complète d'Immich, les personnes avec un compte sur votre serveur peuvent ajouter des photos. Vous pouvez aussi laisser les invités téléverser via un lien. Nous ne l'avons pas essayé dans la version Agent-Native d'Immich. Ente Photos laisse les collaborateurs ajouter des photos à un album partagé, et un lien public peut aussi permettre d'ajouter des photos."
+      "h": "220ca3f8aab5",
+      "t": "Dans la version complète d’Immich, les personnes que vous invitez comme éditeurs peuvent ajouter des photos. Vous pouvez aussi autoriser les invités à en importer via un lien. La copie installée par Get n’accepte pas les connexions depuis d’autres appareils. Ente Photos permet aux collaborateurs d’ajouter des photos à un album partagé. Un lien public peut également autoriser l’ajout de photos."
     },
     "cmp:google-photos:row:editing.note": {
       "h": "208053046959",
@@ -609,12 +597,12 @@
       "t": "Puis-je utiliser Immich sur mon iPhone et l'Android de mon partenaire ?"
     },
     "cmp:google-photos:qa[1][1]": {
-      "h": "ef4b61abdb39",
-      "t": "Oui. Les deux ont une application, et chaque personne obtient son propre compte et sa propre bibliothèque."
+      "h": "146310dcab8e",
+      "t": "Oui, avec la version complète installée sur un serveur accessible aux deux téléphones. La version installée par Get n’accepte que les connexions provenant du même ordinateur."
     },
     "cmp:google-photos:qa[1][2]": {
-      "h": "e42f468232bc",
-      "t": "Les applications téléphone d'Immich"
+      "h": "f5abf10f7f5a",
+      "t": "Code de sauvegarde mobile d’Immich"
     },
     "cmp:google-photos:qa[2][0]": {
       "h": "fddadbb3fbdb",
@@ -701,44 +689,36 @@
       "t": "Non testé"
     },
     "gr:alternatives/google-photos:Immich:Compatibility.s": {
-      "h": "f514e1e16dc3",
-      "t": "Nous n'avons pas testé le déplacement de photos de Google Photos vers Immich."
+      "h": "ceeb718f9fb5",
+      "t": "Nous n’avons pas pu configurer une bibliothèque Immich isolée pour le test d’importation depuis Google Photos."
     },
     "gr:alternatives/google-photos:Immich:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
     "gr:alternatives/google-photos:Immich:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "Nous ne les avons pas chronométrés car nous n'avons pas la même bibliothèque photo configurée dans les deux."
+      "h": "32ffbabfc537",
+      "t": "Lors de notre essai, Immich a importé les 520 photos, mais l’album affichait des erreurs jusqu’à ce que nous le rechargions après la création des miniatures par Immich. Nous n’avons pas pu comparer les vitesses d’importation, car le serveur Ente auto-hébergé n’a pas accepté l’ensemble du lot."
     },
     "gr:alternatives/google-photos:Immich:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non évalué"
     },
     "gr:alternatives/google-photos:Ente Photos:Compatibility.s": {
-      "h": "301370bc98de",
-      "t": "Nous n'avons pas testé le déplacement de photos de Google Photos vers Ente Photos."
+      "h": "0ba97ad02c8c",
+      "t": "Nous avons vu des miniatures dans Ente Photos, mais la bibliothèque de test a été supprimée avant que nous puissions vérifier chaque image en taille réelle."
     },
     "gr:alternatives/google-photos:Ente Photos:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
-      "h": "c5427337f2f6",
-      "t": "Nous n'avons pas chronométré Ente Photos, car nous n'avons pas la même bibliothèque photo configurée dans les deux applications."
+      "h": "932f2fd1ce72",
+      "t": "Lors d’un essai sans limite de temps, un serveur Ente auto-hébergé avec la limite de débit par défaut a accepté 400 des 520 photos envoyées en un seul lot. Il a refusé les 120 autres en raison d’un trop grand nombre de requêtes. Le code de l’application web marque ces importations comme échouées et ne les relance que sur demande. Nous n’avons pas pu comparer les vitesses d’importation avec Immich."
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
-    "gr:alternatives/google-photos:Ente Photos:User feedback.s": {
-      "h": "7848887cb964",
-      "t": "Nous n'avons pas vérifié les 40 avis directs nécessaires pour noter les avis des utilisateurs d'Ente Photos."
-    },
-    "gr:alternatives/google-photos:Ente Photos:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Trop peu d'avis"
+      "h": "f83d298e6751",
+      "t": "Non évalué"
     }
   }
 }

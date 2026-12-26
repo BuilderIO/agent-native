@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "a49ef0a6ee1a",
-      "t": "**Si votre prochain exposé est une mise à jour des diapositives de l’année dernière, DeckCraft est l’application gratuite à essayer.** Open Slide convient pour repartir de zéro, idéalement avec un agent de codage IA écrivant les diapositives."
+      "h": "598eb8f4fc77",
+      "t": "**DeckCraft ouvre vos présentations PowerPoint existantes avec les onglets et les notes du présentateur à l’endroit où vous vous attendez à les trouver.** Google Slides permet à vos collègues de modifier une présentation ensemble, tandis qu’Open Slide convient à une nouvelle présentation que vous souhaitez préparer avec un agent de programmation."
     },
     "alt:powerpoint:overview": {
       "h": "aa1441b15cc9",
@@ -116,6 +116,22 @@
       "h": "f2a76993e3df",
       "t": "L’onglet Transitions dans DeckCraft au-dessus d’une diapositive NASA."
     },
+    "alt:powerpoint:app:deckcraft.slides[5].alt": {
+      "h": "5521cf026345",
+      "t": "Déplacement d’une forme dans la présentation Northern Lights intégrée à DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[5].clip.alt": {
+      "h": "5521cf026345",
+      "t": "Déplacement d’une forme dans la présentation Northern Lights intégrée à DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[6].alt": {
+      "h": "24e3987ce150",
+      "t": "Application de la transition Fade dans une présentation fictive intitulée Harbor Trip, dans DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
+      "h": "24e3987ce150",
+      "t": "Application de la transition Fade dans une présentation fictive intitulée Harbor Trip, dans DeckCraft."
+    },
     "alt:powerpoint:app:deckcraft.rev.intro": {
       "h": "a217481367ab",
       "t": "DeckCraft est la correspondance gratuite la plus proche de la fenêtre de PowerPoint, bien que l’édition web que Get installe ne puisse pas utiliser les polices de votre ordinateur, et les images ici montrent l’application Mac."
@@ -213,8 +229,8 @@
       "t": "DeckCraft et ce qui manque"
     },
     "alt:powerpoint:app:openslide.intro": {
-      "h": "b3a999706eb5",
-      "t": "Open Slide est un éditeur de diapositives gratuit dans le navigateur dont la version terminal permet à un agent IA d’écrire les diapositives comme du code."
+      "h": "9de0e1631fd8",
+      "t": "Open Slide est gratuit et convient aux nouvelles présentations. Modifiez-les à la main dans Agent-Native ou utilisez l’édition en ligne de commande pour créer un brouillon avec l’IA."
     },
     "alt:powerpoint:app:openslide.slides[0].alt": {
       "h": "09c90eec24aa",
@@ -337,8 +353,8 @@
       "t": "Open Slide issue 467"
     },
     "alt:powerpoint:app:google-slides.intro": {
-      "h": "1f7165ef3110",
-      "t": "Google Slides est l’application de présentation de Google dans le navigateur, pour modifier ensemble avec d’autres personnes. Nous n’avons pas encore essayé Google Slides."
+      "h": "4fad2bb4d142",
+      "t": "Google Slides est l’application de présentation de Google, accessible dans le navigateur, qui permet de modifier des présentations à plusieurs. Elle a ouvert les 11 présentations PowerPoint que nous avons essayées."
     },
     "alt:powerpoint:app:google-slides.rev.intro": {
       "h": "305439029729",
@@ -401,8 +417,8 @@
       "t": "Vos jeux PowerPoint s’ouvriront-ils ?"
     },
     "alt:powerpoint:compat.body": {
-      "h": "b19e0c6c4533",
-      "t": "**DeckCraft a ouvert nos fichiers PowerPoint, mais 7 jeux publiés sur 19 avaient des problèmes de mise en page ou de symboles dans l’édition web.** Open Slide ne peut pas les importer. Google dit que Slides peut les modifier directement, mais nous n’avons pas vérifié dans quelle mesure les mises en page survivent."
+      "h": "0753e0886a7d",
+      "t": "**DeckCraft a ouvert nos fichiers PowerPoint, mais 7 des 19 présentations publiées présentaient des problèmes de mise en page ou de symboles dans l’édition web.** Open Slide ne peut pas les importer. Google Slides a ouvert un autre ensemble de 11 présentations, et nous avons pu atteindre la dernière diapositive de chacune. La note de Slides porte uniquement sur l’ouverture des fichiers. Nous n’avons pas vérifié leur mise en page ni rouvert les modifications dans PowerPoint."
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -453,72 +469,36 @@
       "t": "Recommencez ces exposés, ou gardez-les dans PowerPoint ou DeckCraft."
     },
     "alt:powerpoint:compat.table.row[2].c[0]": {
-      "h": "5b6699606df3",
-      "t": "Ouvre et modifie les .pptx"
+      "h": "7b68d0b8f824",
+      "t": "11 ouvertes sur 11"
     },
     "alt:powerpoint:compat.table.row[2].c[1]": {
-      "h": "2eb93e0576bf",
-      "t": "Ouvre aussi les .ppt"
+      "h": "51e3a01219f2",
+      "t": "Non testé"
     },
     "alt:powerpoint:compat.table.row[2].c[2]": {
-      "h": "2149037bc060",
-      "t": "Les modifications s’enregistrent dans le fichier Office d’origine. Modifier dans Slides transforme graphiques et vidéos intégrés en images, SmartArt en Drawing, et les macros ne fonctionnent pas."
+      "h": "cc7304a774bb",
+      "t": "Google indique que les modifications sont enregistrées dans le fichier Office d’origine, que les graphiques et vidéos intégrés deviennent des images, que SmartArt devient un dessin et que les macros ne fonctionnent pas."
     },
     "alt:powerpoint:cred[0].text": {
+      "h": "5d7631a1b57c",
+      "t": "Images de galaxies : NASA et STScI"
+    },
+    "alt:powerpoint:cred[1].text": {
       "h": "d2cff8144ba1",
-      "t": "Image Open Slide : notre version Agent-Native."
-    },
-    "orig:powerpoint:plans": {
-      "h": "c9eac3d3ed07",
-      "t": "Microsoft 365 Personal inclut PowerPoint de bureau pour $9.99 par mois ou $99.99 par an. PowerPoint sur le web est gratuit. Vérifié en décembre 2026."
-    },
-    "orig:powerpoint:guideLink": {
-      "h": "e8e7e11f0674",
-      "t": "Comparer les alternatives à PowerPoint"
-    },
-    "orig:powerpoint:win.alt": {
-      "h": "b7723ea2a5a1",
-      "t": "Une diapositive galaxie NASA ouverte dans PowerPoint pour Mac, avec le ruban en haut et les vignettes à gauche"
-    },
-    "orig:powerpoint:slides[0].alt": {
-      "h": "5e31bd86f758",
-      "t": "Une diapositive galaxie d’un exposé NASA dans PowerPoint pour Mac, avec le ruban en haut, les vignettes à gauche et les notes en dessous."
-    },
-    "orig:powerpoint:slides[1].alt": {
-      "h": "f3082d8f3f45",
-      "t": "La couverture de l’exposé NASA dans PowerPoint pour Mac."
-    },
-    "orig:powerpoint:slides[2].alt": {
-      "h": "38fa750a84e7",
-      "t": "Le titre de la diapositive galaxie sélectionné dans PowerPoint pour Mac, avec sa police affichée dans le ruban."
-    },
-    "orig:powerpoint:slides[3].alt": {
-      "h": "236c9d34aea2",
-      "t": "Les 31 diapositives du jeu NASA en grille dans PowerPoint pour Mac."
-    },
-    "orig:powerpoint:slides[4].alt": {
-      "h": "9a03c3f63006",
-      "t": "L’onglet Transitions dans PowerPoint pour Mac avec Fade choisi pour la diapositive galaxie."
-    },
-    "orig:powerpoint:ch[0].fit": {
-      "h": "32201c4810e2",
-      "t": "pour une suite bureautique gratuite complète qui ouvre les fichiers PowerPoint"
-    },
-    "orig:powerpoint:ch[1].fit": {
-      "h": "42f8dbcb7451",
-      "t": "pour des exposés soignés sur un Mac, iPhone ou iPad"
+      "t": "Image d’Open Slide : notre version Agent-Native."
     },
     "cmp:powerpoint:gridIntro": {
-      "h": "190ed57c201f",
-      "t": "**Parmi les deux alternatives que nous avons testées, seul DeckCraft ouvre et enregistre des fichiers PowerPoint.** Open Slide n’a aucun importateur PowerPoint, commencez-le donc depuis un jeu vierge ou depuis des diapositives que votre agent écrit comme du code. Google Slides ne figure pas dans ce tableau car nous ne l’avons pas encore comparé fonctionnalité par fonctionnalité."
+      "h": "a192d6f19e07",
+      "t": "**Parmi les deux solutions que nous avons testées, seul DeckCraft ouvre et enregistre les fichiers PowerPoint.** Open Slide n’a pas d’outil d’importation PowerPoint. Commencez donc avec une présentation vierge ou des diapositives que votre agent rédige sous forme de code. Google Slides permet à plusieurs personnes de modifier une présentation en même temps. Ses notes de fonctionnalités s’appuient sur les pages d’aide de Google."
     },
     "cmp:powerpoint:takeaway": {
       "h": "c2e88ef01c33",
       "t": "**Restez avec PowerPoint** si vous dépendez de la vidéo. Si vous ne présentez que de temps en temps, essayez la version web gratuite avant de payer.\n\n**Choisissez DeckCraft** si vous voulez cesser de payer et garder vos jeux existants. Vérifiez chaque jeu avant de présenter, car 7 sur 19 ne sont pas bien passés lors de notre test. Il convient aux personnes qui écrivent leurs propres diapositives et présentent depuis leur propre ordinateur.\n\n**Choisissez Open Slide** si vous commencez la plupart des jeux de zéro, utilisez déjà un agent de codage IA et tenez plus au design qu’aux fichiers PowerPoint."
     },
     "cmp:powerpoint:method": {
-      "h": "a9bcd51a0d21",
-      "t": "PowerPoint est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il compte pour la note maximale dans Global.\n\nLe 23 décembre 2026, nous avons essayé les macros, le changement de police et l’impression de documents dans PowerPoint pour Mac 16.118. Le 24 décembre, nous y avons ajouté une image et un graphique. Nous n’avons pas pu confirmer la modification d’un jeu ensemble en direct. Il compte pour zéro, et chaque réponse laisse sa lettre Fonctionnalités inchangée.\n\nNous n’avons trouvé aucun moyen d’importer des fichiers PowerPoint dans Open Slide, nous lui avons donc attribué zéro pour la Compatibilité et un D global.\n\nNous n’avons pas pu vérifier une année complète de versions datées pour PowerPoint, nous avons donc retiré sa note Développement.\n\nAgent-Native installe l’édition web de DeckCraft, version 0.20.0. Nous l’avons testée dans Chrome avec 19 fichiers PowerPoint publiés : 12 ont réussi. Un fichier réussissait uniquement s’il avait le bon aspect dans DeckCraft, si PowerPoint ouvrait la copie enregistrée par DeckCraft avec notre modification en place, et si cette copie avait le bon aspect dans PowerPoint. Par étape, 12 sur 19 avaient le bon aspect dans DeckCraft, les 19 se sont ouverts dans PowerPoint avec la modification en place, et 18 des 19 copies avaient le bon aspect dans PowerPoint. Chaque jeu en échec a échoué dès la première étape. Les fautes les plus courantes étaient du texte passé sur des lignes supplémentaires et chevauchant autre chose, et des symboles affichés comme des boîtes vides. Une simple police différente ne comptait pas comme une faute. L’édition web a remplacé certaines polices même installées, comme Arial, et son bouton Rescan Installed Fonts n’a rien chargé lors de notre test. Nous n’avons pas prouvé que les polices causaient un échec. Deux modèles IA ont chacun jugé des images de cinq diapositives par jeu, pas chaque diapositive. Lorsqu’ils n’étaient pas d’accord, un troisième modèle a décidé. Deux des sept jeux en échec n’ont échoué qu’à cause d’une image décidée par 2 voix contre 1. Nous avions prévu 20 jeux, mais trop peu ont passé nos vérifications de droits d’image et de détails privés. Il s’agit donc d’un comptage, pas d’une note. Lorsque nous avons joint les deux ensembles, les résultats de 8 jeux antérieurs étaient déjà connus, et quatre d’entre eux avaient utilisé une liste de modifications plus ancienne. Un jeu a tourné sur un second Mac.\n\nLors d’une vérification antérieure et séparée, nous avons enregistré 26 jeux PowerPoint avec l’outil en ligne de commande de DeckCraft 0.20.0 et comparé leur contenu avant et après. Elle ne testait pas l’édition web, elle ne compte donc pas pour la note. Les jeux provenaient de la NASA et de projets GitHub publics, dont des cours, des exposés de conférence et des diapositives en chinois. Les mots correspondaient dans 25 cas, les notes dans les 26, et les 1,108 animations étaient toujours là, bien que dans cinq jeux certaines aient changé à l’intérieur. Trois jeux réenregistrés depuis la fenêtre de DeckCraft correspondaient exactement aux fichiers de l’outil. Nous avons ensuite ouvert les 26 dans PowerPoint pour Mac et regardé de près quelques diapositives d’un jeu. Dans 24 cas, nous avons aussi changé un mot, enregistré et rouvert le jeu. Cela a fonctionné dans 23 cas. Dans un jeu en chinois, PowerPoint a supprimé du contenu qu’il ne pouvait pas lire. Ces totaux excluent quatre autres jeux que nous avons aussi exécutés, car nous ne pouvons pas partager ces fichiers. Nous n’avons trouvé aucun importateur PowerPoint dans le code source 2.6.0 d’Open Slide. Nous avons essayé un fichier dans la version Agent-Native sous Chrome. Nous n’avons pas jugé les diapositives qu’un agent IA écrit.\n\nLes sources des avis utilisateurs de chaque application sont listées avec ses rapports. Nous citons aussi des issues GitHub pour illustrer des problèmes, mais elles ne comptent pas pour une note. Les prix ont été vérifiés sur le site de chaque éditeur."
+      "h": "4bbb4a695f00",
+      "t": "Les notes de version de Google n’indiquent pas toujours quand une mise à jour est arrivée chez tout le monde. Nous n’avons donc pas pu confirmer les dates de sortie de Google Slides sur une année complète.\n\nPowerPoint sert de référence pour son propre format. Nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global.\n\nLe 23 décembre 2026, nous avons essayé les macros, le changement de police et l’impression de documents à distribuer dans PowerPoint pour Mac 16.118. Le 24 décembre, nous y avons ajouté une image et un graphique. La comparaison de Google avec PowerPoint confirme que plusieurs personnes peuvent modifier une présentation ensemble sur SharePoint ou OneDrive. Nous n’avons pas essayé cette fonction nous-mêmes.\n\nNous n’avons trouvé aucun moyen d’importer des fichiers PowerPoint dans Open Slide. Nous lui avons donc attribué zéro en Compatibilité et la note D au total.\n\nHomebrew répertorie une nouvelle version de PowerPoint pour Mac pour chacun des 12 mois vérifiés.\n\nAgent-Native installe l’édition web de DeckCraft, version 0.20.0. Nous l’avons testée dans Chrome avec 19 fichiers PowerPoint publiés : 12 ont réussi. Pour réussir, un fichier devait s’afficher correctement dans DeckCraft, s’ouvrir dans PowerPoint avec notre modification conservée, puis s’afficher correctement dans PowerPoint. À chaque étape, 12 fichiers sur 19 s’affichaient correctement dans DeckCraft, les 19 s’ouvraient dans PowerPoint avec la modification conservée et 18 des 19 copies s’affichaient correctement dans PowerPoint. Chaque présentation en échec avait échoué à la première étape. Les problèmes les plus fréquents étaient du texte renvoyé sur des lignes supplémentaires et qui chevauchait un autre élément, ainsi que des symboles affichés sous forme de cases vides. Une police différente, à elle seule, ne comptait pas comme un problème. L’édition web a remplacé certaines polices pourtant installées, comme Arial, et le bouton Rescan Installed Fonts n’a rien chargé lors de notre essai. Nous n’avons pas établi que les polices étaient à l’origine d’un échec. Deux modèles d’IA ont évalué chacun des images de cinq diapositives par présentation, et non toutes les diapositives. En cas de désaccord, un troisième modèle a tranché. Deux des sept présentations en échec n’ont échoué qu’à cause d’une seule image, après un verdict à 2 contre 1. Nous avions prévu 20 présentations, mais trop peu ont satisfait à nos vérifications des droits sur les images et des informations privées. Lorsque nous avons réuni les deux ensembles, les résultats de 8 présentations vérifiées plus tôt étaient déjà connus, et quatre d’entre elles avaient été évaluées avec une ancienne liste de modifications. Une présentation a été exécutée sur un second Mac.\n\nLors d’une vérification antérieure distincte, nous avons enregistré 26 présentations PowerPoint avec l’outil en ligne de commande de DeckCraft 0.20.0, puis comparé leur contenu avant et après. Ce test ne portait pas sur l’édition web et n’entre donc pas dans la note. Les présentations provenaient de la NASA et de projets publics sur GitHub. Elles comprenaient des cours, des conférences et des diapositives en chinois. Le texte correspondait dans 25 présentations, les notes dans les 26, et les 1,108 animations étaient toujours présentes, même si certaines avaient été modifiées dans cinq présentations. Trois présentations réenregistrées depuis la fenêtre de DeckCraft correspondaient exactement aux fichiers de l’outil. Nous avons ensuite ouvert les 26 présentations dans PowerPoint pour Mac et examiné quelques diapositives de l’une d’elles. Dans 24 présentations, nous avons aussi modifié un mot, enregistré le fichier, puis rouvert la présentation. Cela a fonctionné dans 23 cas. Dans une présentation en chinois, PowerPoint a supprimé le contenu qu’il ne pouvait pas lire. Ces totaux excluent quatre autres présentations que nous avons également testées, car nous ne pouvons pas partager ces fichiers. Nous n’avons trouvé aucun outil d’importation PowerPoint dans le code source d’Open Slide 2.6.0. Nous avons essayé un fichier dans la version Agent-Native avec Chrome. Nous n’avons pas évalué les diapositives rédigées par un agent d’IA.\n\nLes sources des avis d’utilisateurs sur chaque application sont indiquées avec les avis correspondants. Nous citons aussi des tickets GitHub pour illustrer des problèmes, mais ils ne comptent pas dans la note. Nous avons vérifié les prix sur le site de chaque éditeur."
     },
     "cmp:powerpoint:row:slide-layouts.note": {
       "h": "da2b700a8d64",
@@ -533,16 +513,16 @@
       "t": "Microsoft PowerPoint et DeckCraft donnent à tout un jeu un aspect unique avec un thème ou un masque définissant couleurs, polices et mises en page. Dans la version terminal d’Open Slide, nommez un thème et l’agent utilise ses polices et couleurs dans tout le jeu."
     },
     "cmp:powerpoint:row:editable-pptx-files.note": {
-      "h": "a984072a23f9",
-      "t": "DeckCraft ouvre et enregistre des PPTX. Open Slide ne peut pas ouvrir de fichiers PowerPoint, un jeu existant reste donc dans PowerPoint ou DeckCraft."
+      "h": "872c3bab1ce9",
+      "t": "DeckCraft ouvre et enregistre les fichiers PPTX. Open Slide ne peut pas ouvrir les fichiers PowerPoint. Gardez donc une copie dans PowerPoint, DeckCraft ou Google Slides. Slides transforme les graphiques et vidéos intégrés en images."
     },
     "cmp:powerpoint:row:shapes.note": {
-      "h": "540db34251c9",
-      "t": "Microsoft PowerPoint et DeckCraft ajoutent des formes avec du texte, les alignent, et changent laquelle est devant. Open Slide aligne et empile les formes. Nous n’avons pas confirmé la saisie dans une forme."
+      "h": "6b68b2e93271",
+      "t": "Microsoft PowerPoint et DeckCraft permettent d’ajouter des formes avec du texte, de les aligner et de modifier leur ordre de superposition. Open Slide permet d’ajouter, d’aligner et de superposer des rectangles, des rectangles arrondis, des ellipses et des lignes. Ses instructions ne mentionnent pas la saisie de texte dans une forme."
     },
     "cmp:powerpoint:row:tables.note": {
-      "h": "617cb703d42c",
-      "t": "Microsoft PowerPoint et DeckCraft insèrent un tableau modifiable sur une diapositive. Nous n’avons pas confirmé de tableau modifiable dans Open Slide."
+      "h": "a5e157617917",
+      "t": "PowerPoint permet d’insérer sur une diapositive un tableau que vous pouvez modifier, tout comme DeckCraft. Open Slide n’a pas de bouton pour ajouter un tableau, mais vous ou un agent de programmation pouvez en écrire un dans le code de la diapositive."
     },
     "cmp:powerpoint:row:presenter-view.note": {
       "h": "8a369a245873",
@@ -569,16 +549,16 @@
       "t": "DeckCraft imprime via un PDF. Choisissez les documents, puis choisissez votre imprimante dans le lecteur PDF qui s’ouvre. Open Slide ne peut pas le faire lui-même. Le mod Print handouts ajoute une page avec de la place pour des notes, mais uniquement dans la version Agent-Native. Dans PowerPoint pour Mac, File > Print offre des documents avec 2, 3, 4, 6 ou 9 diapositives par page. Nous avons enregistré un document de trois par page en PDF, avec des lignes pour des notes à côté de chaque diapositive. Nous n’avons pas imprimé sur papier ni essayé les autres mises en page."
     },
     "cmp:powerpoint:row:live-editing.note": {
-      "h": "7b8bfc8be609",
-      "t": "Avec DeckCraft et Open Slide, faites-vous passer le fichier à tour de rôle."
+      "h": "2f58d9e33f9c",
+      "t": "Dans PowerPoint, enregistrez la présentation sur SharePoint ou OneDrive pour la modifier à plusieurs. Dans Google Slides, vous pouvez voir les modifications de vos collègues au fur et à mesure. Avec DeckCraft et Open Slide, modifiez le fichier chacun votre tour."
     },
     "cmp:powerpoint:row:font-replacement.note": {
-      "h": "5aefe3809424",
-      "t": "DeckCraft ne change que la police que vous nommez, répétez donc pour chacune. Open Slide le fait dans le panneau Design. Dans PowerPoint pour Mac, Replace Fonts a changé une police en une autre dans tout notre jeu de test de six diapositives en une étape. Le jeu n’avait ni notes, ni graphiques, ni formes groupées."
+      "h": "600834089359",
+      "t": "DeckCraft ne modifie que la police que vous indiquez. Répétez donc l’opération pour chaque police. Dans Open Slide, faites-le dans le panneau Design. Dans PowerPoint pour Mac, Replace Fonts a remplacé une police par une autre partout dans notre présentation test de six diapositives, en une seule étape. La présentation ne contenait ni notes, ni graphiques, ni formes groupées. Dans Google Slides, le changement de thème modifie les polices. Nous n’avons pas pu confirmer qu’il était possible de remplacer une police partout."
     },
     "cmp:powerpoint:row:macro-decks.note": {
-      "h": "4d573eb29d24",
-      "t": "DeckCraft ne prend pas en charge les fichiers PPTM. Si vous avez une copie PPTX sans macros, utilisez-la plutôt. Dans PowerPoint pour Mac, une macro que nous avons écrite nous-mêmes s’est exécutée après l’avertissement habituel et était toujours là après l’enregistrement. Nous n’avons pas essayé les macros créées sous Windows."
+      "h": "ea7f4eb814b6",
+      "t": "DeckCraft et Google Slides ne prennent pas en charge les fichiers PPTM. Si vous avez une copie PPTX sans macros, utilisez-la plutôt. Dans PowerPoint pour Mac, une macro que nous avons écrite nous-mêmes a fonctionné après l’avertissement habituel et était toujours présente après l’enregistrement. Nous n’avons pas essayé de macros créées sous Windows."
     },
     "cmp:powerpoint:fb[0].love": {
       "h": "31353397a24e",
@@ -673,8 +653,8 @@
       "t": "Quelle est la meilleure alternative gratuite à PowerPoint ?"
     },
     "cmp:powerpoint:qa[0][1]": {
-      "h": "e786d33acb89",
-      "t": "**Parmi ces deux, DeckCraft, si vous avez des fichiers PowerPoint à ouvrir.** Essayez d’abord la propre version web gratuite de Microsoft si vous n’avez besoin que d’une édition basique. LibreOffice Impress, Google Slides et Keynote ouvrent aussi les fichiers PowerPoint."
+      "h": "e03e52c0ec7e",
+      "t": "**DeckCraft et Google Slides peuvent ouvrir des fichiers PowerPoint.** Essayez d’abord la version web gratuite de Microsoft si vous avez seulement besoin de fonctions de base. LibreOffice Impress et Keynote ouvrent aussi les fichiers PowerPoint."
     },
     "cmp:powerpoint:qa[0][2]": {
       "h": "4a5a757134ee",
@@ -741,56 +721,56 @@
       "t": "Les fonctionnalités DeckCraft"
     },
     "gr:alternatives/powerpoint:DeckCraft:Compatibility.s": {
-      "h": "a1927ee5b9f9",
-      "t": "Nous attribuons une lettre uniquement lorsque au moins 20 fichiers ont un résultat clair. Ici, 19 l’avaient."
+      "h": "d5e8c8bf4cdc",
+      "t": "Les résultats étaient clairs pour 19 fichiers."
     },
     "gr:alternatives/powerpoint:DeckCraft:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Non noté"
     },
-    "gr:alternatives/powerpoint:DeckCraft:Performance.s": {
-      "h": "082c607f281d",
-      "t": "Nous n’avons noté ni PowerPoint ni DeckCraft pour la vitesse. Lors d’un essai, deux des trois tâches étaient trop rapides pour être chronométrées de façon fiable."
-    },
-    "gr:alternatives/powerpoint:DeckCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
-    },
     "gr:alternatives/powerpoint:DeckCraft:User feedback.s": {
-      "h": "aa7450865ffb",
-      "t": "Nous avons vérifié moins de 40 avis de première main sur la création de présentations dans DeckCraft, nous n’avons donc pas noté les avis des utilisateurs."
+      "h": "2a72e78bc7cd",
+      "t": "Nous avons vérifié moins de 10 avis de première main sur la création de présentations dans DeckCraft. Nous n’avons donc pas évalué les avis des utilisateurs."
     },
     "gr:alternatives/powerpoint:DeckCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Trop peu de rapports"
     },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Development.s": {
-      "h": "7ae944d694b0",
-      "t": "Nous n’avons pas pu vérifier une année complète de versions datées pour PowerPoint."
+    "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
+      "h": "4f4bec59348b",
+      "t": "Nous n’avons pas ouvert les fichiers PowerPoint dans Google Slides, qui nécessite un compte Google."
     },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Development.st": {
+    "gr:alternatives/powerpoint:Google Slides:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "Impossible à tester pour le moment"
+    },
+    "gr:alternatives/powerpoint:Google Slides:Development.s": {
+      "h": "6defb4c19cc4",
+      "t": "Les annonces de Google n’indiquent pas quand les mises à jour de Slides sont arrivées chez tout le monde pour chacun des 12 mois."
+    },
+    "gr:alternatives/powerpoint:Google Slides:Development.st": {
       "h": "5f1009f86533",
-      "t": "Aucun historique public"
+      "t": "Aucune information publique"
+    },
+    "gr:alternatives/powerpoint:Google Slides:Performance.s": {
+      "h": "7c40b94ad1b9",
+      "t": "Nous n’avons pas trouvé de méthode équitable pour chronométrer Google Slides par rapport aux autres applications présentées ici. Comme l’application fonctionne avec les serveurs de Google, nos temps de mesure dépendraient en partie de la connexion Internet."
+    },
+    "gr:alternatives/powerpoint:Google Slides:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Impossible à tester pour le moment"
     },
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
-      "h": "082c607f281d",
-      "t": "Nous n’avons noté ni PowerPoint ni DeckCraft pour la vitesse. Lors d’un essai, deux des trois tâches étaient trop rapides pour être chronométrées de façon fiable."
+      "h": "1f2aaa9cc3aa",
+      "t": "Nous n’avons pas évalué la vitesse de PowerPoint. Lors d’un essai préliminaire, deux des trois tâches étaient trop rapides pour être chronométrées de façon fiable."
     },
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
       "t": "Non noté"
     },
-    "gr:alternatives/powerpoint:Open Slide:Performance.s": {
-      "h": "d014c7cf6e37",
-      "t": "Nous n’avons pas chronométré Open Slide ici, car il ne peut pas ouvrir de fichiers PowerPoint."
-    },
-    "gr:alternatives/powerpoint:Open Slide:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Impossible à tester pour l’instant"
-    },
     "gr:alternatives/powerpoint:Open Slide:User feedback.s": {
-      "h": "b740887808c6",
-      "t": "Nous avons vérifié moins de 40 avis de première main sur l’éditeur de présentations Open Slide, nous n’avons donc pas noté les avis des utilisateurs."
+      "h": "7c0d7290a270",
+      "t": "Nous avons vérifié moins de 10 avis de première main sur l’éditeur de présentations Open Slide. Nous n’avons donc pas évalué les avis des utilisateurs."
     },
     "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",
