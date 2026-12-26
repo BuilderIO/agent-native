@@ -1020,7 +1020,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "OCR Verify open on a two-page scan with Compare embedded text turned on. Running OCR lists two word differences, applies one replacement, and undoes it back to the start.",
     },
   },
-
+  "figcraft-check-tap-zones": {
+    src: "/store-preview/mods/figcraft-check-tap-zones.mp4?v=2a049cbf54",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-check-tap-zones-result.webp?v=096cf7be98",
+      alt: "A made-up coffee order screen in FigCraft Dev Mode. Clicking Check tap zones and switching to 48 px highlights four undersized hotspots with amber dashed outlines and size badges, then Escape clears the outlines.",
+    },
+  },
   "figcraft-compare-gaps": {
     src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=5a3c17b8d2",
     width: 1280,
