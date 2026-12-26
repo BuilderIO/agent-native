@@ -16,7 +16,7 @@ export const gradeReasons: Partial<
     Helio: {
       Compatibility: {
         sentence:
-          "We didn’t have MIDI files exported from Ableton Live to check how edits in Helio held up.",
+          "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2437,7 +2437,7 @@ export const gradeReasons: Partial<
     Helio: {
       Compatibility: {
         sentence:
-          "We didn’t have MIDI files exported from Ableton Live to check how edits in Helio held up.",
+          "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio.",
         status: "Can't test yet",
       },
       Performance: {
