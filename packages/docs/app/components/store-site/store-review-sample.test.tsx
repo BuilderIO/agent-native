@@ -6,7 +6,6 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { reviewReport } from "../../lib/store-review.server";
 import { reviewFor } from "./guides";
-import { figmaTrial } from "./guides/figma-performance";
 import { AppDetail } from "./store-apps";
 import { storeApps } from "./store-content";
 import { psdGrade } from "./store-file-fidelity";
@@ -52,10 +51,6 @@ function open(id: string) {
   return app.name;
 }
 
-const median = (values: number[]) =>
-  [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)] ??
-  Number.NaN;
-
 it.each([
   ["figcraft", "figma"],
   ["photocraft", "photoshop"],
@@ -74,23 +69,19 @@ it.each([
   );
 });
 
-it("shows the times and file results of the reviews", () => {
-  const times = sampleOf("figcraft").chart.groups.map(({ bars }) =>
-    bars.map(({ value }) => value),
-  );
-  const [app, peer] = figmaTrial.runs;
-  expect(times).toEqual(
-    app?.tasks.map(({ ms }, i) =>
-      [ms, peer?.tasks[i]?.ms ?? []].map((runs) =>
-        Number((median(runs) / 1000).toFixed(1)),
-      ),
-    ),
-  );
+it("shows the file results of the PhotoCraft review", () => {
   const files = sampleOf("photocraft").chart.groups.flatMap(({ bars }) =>
     bars.map(({ value }) => value),
   );
   expect(files.reduce((sum, value) => sum + value, 0)).toBe(psdGrade.total);
   expect(files.at(-1)).toBe(psdGrade.total - psdGrade.passed);
+});
+
+it("says which FigCraft version Get installs", () => {
+  const app = storeApps.find(({ id }) => id === "figcraft");
+  expect(sampleOf("figcraft").releases.installed).toContain(
+    `version ${app?.version},`,
+  );
 });
 
 it.each(Object.keys(reviewSamples))(

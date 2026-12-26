@@ -20,8 +20,6 @@ const heading = "m-0 text-lg font-medium leading-snug";
 const link =
   "underline! underline-offset-4 decoration-current/40 hover:decoration-current";
 const tones = {
-  app: "bg-[var(--b-text-primary)]",
-  peer: "bg-[var(--b-text-secondary)] opacity-50",
   good: "bg-emerald-400",
   fair: "bg-amber-300",
   poor: "bg-rose-400",
@@ -95,7 +93,7 @@ function Features({
 }
 
 function Chart({ chart }: Pick<ReviewSample, "chart">) {
-  // One scale for every bar, so their lengths compare across the jobs.
+  // One scale for every bar, so their lengths compare across the groups.
   const most = Math.max(
     ...chart.groups.flatMap(({ bars }) => bars.map(({ value }) => value)),
   );
@@ -113,7 +111,7 @@ function Chart({ chart }: Pick<ReviewSample, "chart">) {
           {bars.map((bar) => (
             <div
               key={bar.label}
-              className="grid grid-cols-[8rem_1fr_3.5rem] items-center gap-3 text-sm tabular-nums"
+              className="grid grid-cols-[12rem_1fr_1.5rem] items-center gap-3 text-sm tabular-nums"
             >
               <span className={muted}>{bar.label}</span>
               <span aria-hidden className="block h-3">
@@ -122,7 +120,7 @@ function Chart({ chart }: Pick<ReviewSample, "chart">) {
                   style={{ width: (100 * bar.value) / most + "%" }}
                 />
               </span>
-              <span className="text-end">{bar.text}</span>
+              <span className="text-end">{bar.value}</span>
             </div>
           ))}
         </div>
@@ -188,7 +186,7 @@ function Releases({ releases }: Pick<ReviewSample, "releases">) {
             <span className="tabular-nums">{count}</span>
             <span
               aria-hidden
-              className={"block rounded-t-sm " + tones.app}
+              className={"block rounded-t-sm bg-[var(--b-text-primary)]"}
               style={{ height: (4 * count) / most + "rem" }}
             />
             <span className={"py-1 " + muted}>{month}</span>
@@ -210,6 +208,7 @@ function Releases({ releases }: Pick<ReviewSample, "releases">) {
           </li>
         ))}
       </ul>
+      {releases.installed && <p className={small}>{releases.installed}</p>}
       <a className={"w-fit text-sm " + link} href={releases.source}>
         {copy.notes}
       </a>

@@ -8,8 +8,7 @@ import {
 type Bar = {
   label: string;
   value: number;
-  text: string;
-  tone: "app" | "peer" | "good" | "fair" | "poor";
+  tone: "good" | "fair" | "poor";
 };
 
 /** A small part of an app's review, shown on its Store page. */
@@ -40,27 +39,11 @@ export type ReviewSample = {
     source: string;
     /** Every dated release, without previews and nightly builds. */
     dates: readonly string[];
+    /** When Get installs an older version than the newest change. */
+    installed?: string;
     changes: readonly { date: string; version: string; text: string }[];
   };
 };
-
-const seconds = (label: string, app: number, peer: number) => ({
-  label,
-  bars: [
-    {
-      label: "FigCraft",
-      value: app,
-      text: app.toFixed(1) + " s",
-      tone: "app" as const,
-    },
-    {
-      label: "OpenPencil",
-      value: peer,
-      text: peer.toFixed(1) + " s",
-      tone: "peer" as const,
-    },
-  ],
-});
 
 /** Apps without an entry keep the plain button to their review. */
 export const reviewSamples: Partial<Record<string, ReviewSample>> = {
@@ -99,13 +82,24 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
     featuresNote:
       "Mostly based on each app’s documentation. Checked in December 2026.",
     chart: {
-      title: "Performance on one large design",
+      title: "Working with Figma files",
       groups: [
-        seconds("Open the design", 1.5, 12.6),
-        seconds("Copy everything on the page", 0.6, 4.5),
-        seconds("Export a frame as a PNG", 1.2, 2),
+        {
+          label: "Figma files imported",
+          bars: [
+            { label: "Imported", value: 19, tone: "good" },
+            { label: "Crashed", value: 2, tone: "poor" },
+          ],
+        },
+        {
+          label: "Copies sent back to Figma",
+          bars: [
+            { label: "Matched apart from our edit", value: 5, tone: "good" },
+            { label: "Looked different", value: 14, tone: "fair" },
+          ],
+        },
       ],
-      note: "Middle times for a design with 9,704 layers on the same Mac. A shorter bar means less waiting, and small files may feel much closer. FigCraft ran in Chrome from a local copy, so loading the web app isn’t included. OpenPencil ran as a Mac app. We didn’t time Figma.",
+      note: "We tried 21 designs. In the 19 that opened, we changed one heading and saved a Figma copy. All 19 copies opened in Figma with the heading still editable. The match covers only the views we checked.",
     },
     releases: {
       since: "October 10, 2026",
@@ -136,6 +130,8 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
         "2026-12-06",
         "2026-12-16",
       ],
+      installed:
+        "Get installs version 0.20.0, which doesn’t include the December 16 changes.",
       changes: [
         {
           date: "Dec 16",
@@ -145,7 +141,7 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
         {
           date: "Dec 6",
           version: "0.20.0",
-          text: "Change keyboard shortcuts and place HEIC photos in a design.",
+          text: "Change keyboard shortcuts to suit the way you work.",
         },
         {
           date: "Nov 30",
@@ -183,26 +179,27 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
       },
     ],
     featuresNote:
-      "Based on our tests with PhotoCraft’s Mac app and on each app’s documentation. Checked in December 2026.",
+      "Based on our tests with PhotoCraft’s Mac app and on each app’s documentation. Checked in December 2026. Get installs the web edition.",
     chart: {
       title: "PSD compatibility",
       groups: [
         {
-          label: "How closely 22 small test files matched Photoshop",
+          label:
+            "How closely 22 small PSDs matched Photoshop when opened in PhotoCraft",
           bars: [
-            { label: "Identical", value: 12, text: "12", tone: "good" },
-            { label: "Small differences", value: 5, text: "5", tone: "fair" },
-            { label: "Larger differences", value: 5, text: "5", tone: "poor" },
+            { label: "Identical", value: 12, tone: "good" },
+            { label: "Small differences", value: 5, tone: "fair" },
+            { label: "Larger differences", value: 5, tone: "poor" },
           ],
         },
       ],
-      note: "We opened each file in the Mac app, added an empty layer, saved it and checked the copy in Photoshop.",
+      note: "We used PhotoCraft’s Mac app. We also added an empty layer to each file and saved it. All 22 copies matched the originals in Photoshop.",
     },
     pictures: {
-      title: "Background removed with one click",
+      title: "One-click background removal",
       images: [
         {
-          label: "PhotoCraft",
+          label: "PhotoCraft for Mac",
           src: "/store-preview/guides/photocraft/photocraft-cutout.webp",
           alt: "An owl in PhotoCraft after one click, with most of the background still attached",
         },
@@ -346,7 +343,7 @@ export function reviewSampleMarkdown(
     "",
     ...chart.groups.map(
       ({ label, bars }) =>
-        `- ${label}: ${bars.map((bar) => `${bar.label} ${bar.text}`).join(", ")}`,
+        `- ${label}: ${bars.map((bar) => `${bar.label} ${bar.value}`).join(", ")}`,
     ),
     "",
     chart.note,
@@ -359,5 +356,6 @@ export function reviewSampleMarkdown(
       ({ date, version, text }) => `- ${date}, ${version}: ${text}`,
     ),
     "",
+    ...(releases.installed ? [releases.installed, ""] : []),
   ];
 }
