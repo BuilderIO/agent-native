@@ -611,7 +611,7 @@ const weightOf: Partial<Record<string, number>> = Object.fromEntries(
  */
 export function gradePanels({
   product,
-  products,
+  products: everyProduct,
   grid,
   trials = [],
   reports,
@@ -627,8 +627,11 @@ export function gradePanels({
   /** Short names for long timed tasks. */
   taskLabels?: Record<string, string> | undefined;
 }) {
+  // An app we don’t grade has only its Overall here, and changes no other app’s charts.
+  const products = everyProduct.filter(({ ungraded }) => !ungraded);
   // Development comes before user feedback here, unlike in the table.
-  const grades = [0, 1, 2, 4, 3].flatMap((i) => {
+  const order = product.ungraded ? [] : [0, 1, 2, 4, 3];
+  const grades = order.flatMap((i) => {
     const cell = product.cells.at(i);
     return cell && cell.applies !== false
       ? [
