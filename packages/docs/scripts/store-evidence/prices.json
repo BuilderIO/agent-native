@@ -259,6 +259,11 @@
     "note": "Personal Google Sheets is free with a Google Account. Paid Google Workspace plans add business features.",
     "url": "https://workspace.google.com/products/sheets/"
   },
+  "Google Slides": {
+    "label": "Free",
+    "note": "Personal Google Slides is free with a Google Account. Paid Google Workspace plans add business features.",
+    "url": "https://workspace.google.com/products/slides/"
+  },
   "Graphviz Online": {
     "label": "Free",
     "note": "The BSD-licensed DOT editor is free to self-host. Hosting may cost extra.",
