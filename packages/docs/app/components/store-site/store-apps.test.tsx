@@ -270,10 +270,10 @@ it("keeps Zen and Zed in large tiles and branded apps in rows after hydration", 
     </ShellSettledProvider>,
   );
   const checkTiles = () => {
+    // oracle-change: a tile with a clip has the link in its title, not around it.
     for (const id of ["zen", "zed"]) {
-      expect(
-        container.querySelector(`a[href$="/store/${id}/"] h3`),
-      ).toBeTruthy();
+      const link = `a[href$="/store/${id}/"]`;
+      expect(container.querySelector(`${link} h3, h3 ${link}`)).toBeTruthy();
     }
     for (const id of ["storybook", ...Object.keys(firstPartyNames)]) {
       const row = container.querySelector(`a[href$="/store/${id}/"]`);

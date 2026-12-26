@@ -1,10 +1,15 @@
-import { clipSlide, soundcraftZoom } from "../clips";
+import { audacityPlay, clipSlide, soundcraftZoom } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const auditionAlternatives: AlternativesGuide = {
   slug: "audition",
   credits: [
+    {
+      text: "Speed test: “Frost Waltz” and “Reawakening” by Kevin MacLeod (incompetech.com), CC BY 4.0, cut and mixed by us. The LibriVox reading of “Farthest North” by Charles Lanman.",
+      href: "https://incompetech.com",
+      license: "https://creativecommons.org/licenses/by/4.0/",
+    },
     {
       text: "Audition spectral-editing picture: Narration: Farthest North, LibriVox, public domain.",
     },
@@ -112,6 +117,7 @@ export const auditionAlternatives: AlternativesGuide = {
             text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
           },
         },
+        clipSlide(audacityPlay),
         {
           src: "/store-preview/guides/audition/tame-sibilance-audacity.webp",
           alt: "A computer voice recording in Audacity 4 with the Tame sibilance window open, set to start at 5,500 hertz",

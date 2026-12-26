@@ -1,17 +1,13 @@
 ---
-title: "Netlify"
-description: "Implante um app independente do Agent-Native na Netlify com a Netlify CLI e configure o keep-warm para bancos de dados com escala a zero."
+title: "Publique um app de chat com IA na Netlify"
+description: "Conecte um banco de dados de produção e use a CLI da Netlify para publicar o app em um endereço HTTPS."
 ---
 
-# Netlify
+# Publique um app de chat com IA na Netlify {#netlify}
 
-A Netlify hospeda o seu app para você, então não há nenhum servidor para configurar ou manter em execução.
-O build transforma o app em arquivos estáticos que a Netlify serve diretamente e em funções que a Netlify
-executa sob demanda. Além disso, a Netlify dá ao app um endereço público com HTTPS.
+O [modelo Chat do Agent-Native](/docs/template-chat) inclui login, histórico de conversas e uma ação de exemplo que seu agente de IA pode executar.
 
-Este guia mostra como implantar um app independente do zero. Você vai
-criar o app, dar a ele um banco de dados de produção e dois segredos, criar um
-site da Netlify para ele, preparar o banco de dados e, depois, fazer o build e implantá-lo.
+Conecte um banco de dados de produção e use a CLI da Netlify para publicar o app em um endereço HTTPS. A Netlify serve os arquivos estáticos e executa o código do servidor como funções.
 
 <Callout tone="info">
 

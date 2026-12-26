@@ -9,7 +9,7 @@ export const reviewCopy = {
   guide: "Compare free Photoshop alternatives",
   original: "When to keep Photoshop",
   keep: "If a designer needs to replace a Smart Object or run your action set, keep the Photoshop master. This matters for Curves in Compositor too. Its PSD writer leaves out adjustment layers.",
-  outside: "We haven’t scored these apps in this comparison.",
+  outside: "These apps have no score in this comparison.",
   choices: [
     [
       "Photopea",

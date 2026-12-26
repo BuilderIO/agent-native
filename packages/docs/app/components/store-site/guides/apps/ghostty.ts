@@ -106,7 +106,7 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Press Command-F on a Mac or Ctrl-Shift-F on Linux to search everything in the pane. **Search arrived in March 2026**, so older reviews that call it missing are out of date.",
+            "**Yes, and it’s enough to find an error you scrolled past.** Press Command-F on a Mac or Ctrl-Shift-F on Linux to search everything in the pane. Search arrived in March 2026, so older reviews that call it missing are out of date.",
           ],
         },
         {
@@ -197,7 +197,7 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Ghostty calls it the quick terminal. **Press a shortcut and a terminal slides in at the edge of the screen.** Run your command, press the shortcut again and it’s gone. You choose the shortcut yourself in the settings file.",
+            "**Yes, and it’s handy if you only need a terminal for a moment.** Press a shortcut and it slides in at the edge of the screen. Run your command, press the shortcut again and it’s gone. Ghostty calls this the quick terminal, and you choose the shortcut yourself in the settings file.",
           ],
         },
         {

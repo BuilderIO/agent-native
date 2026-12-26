@@ -1,9 +1,8 @@
 import { expect, it, vi } from "vitest";
 
 import { cardVersion, fitText } from "../../../scripts/render-social-card";
-import { socialCards, titleOnlyGuides } from "../../../scripts/social-cards";
+import { socialCards } from "../../../scripts/social-cards";
 import { loader, meta } from "../../routes/apps.alternatives.$slug";
-import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
 import {
   benchmarkIndex,
@@ -12,21 +11,19 @@ import {
 } from "./benchmark-pages";
 import { searchTitles } from "./search-titles";
 import { alternatives } from "./store-alternatives-data";
+import { storeHubMeta } from "./store-meta";
 import { mods } from "./store-mods-data";
 
 const site = "https://www.agent-native.com";
 
 vi.mock("../../lib/social-card.server", async () => {
-  const { agentNativeSocialImageUrl } = await import("../../seo");
   const { socialCards } = await import("../../../scripts/social-cards");
   const cards = new Map(
     Array.from(socialCards("public"), (card) => [
       card.path,
-      card.pictures || card.kept
-        ? "https://www.agent-native.com/store-preview/social/" +
-          card.key +
-          ".jpg?v=test"
-        : agentNativeSocialImageUrl(card.title, card.subtitle),
+      "https://www.agent-native.com/store-preview/social/" +
+        card.key +
+        ".jpg?v=test",
     ]),
   );
   return {
@@ -43,17 +40,68 @@ it("invalidates the URL when picture bytes change and rejects unbreakable titles
   expect(() => fitText("W".repeat(40), 600)).toThrow("Cannot fit");
 });
 
-it("gives every guide a picture card except the listed title-only ones", () => {
-  const cards = new Map(
-    Array.from(socialCards("public"), (card) => [card.key, card]),
-  );
-  const withoutPicture = alternatives
-    .map(({ slug }) => slug)
-    .filter((slug) => {
-      const card = cards.get(slug);
-      return !card?.pictures && !card?.kept;
-    });
-  expect(withoutPicture.sort()).toEqual([...titleOnlyGuides].sort());
+// oracle-change: All generated product cards now require screenshots, including former title-only guides.
+it("pairs product icons with real screenshots on every generated detail card", () => {
+  const cards = Array.from(socialCards("public"));
+  for (const card of cards) {
+    expect(card.pictures.length).toBeGreaterThan(0);
+    if (
+      card.key.endsWith("/index") ||
+      card.key === "index" ||
+      card.key === "framework"
+    )
+      continue;
+    if (card.key.startsWith("benchmarks/")) continue;
+    expect(card.icon).toBeTruthy();
+    expect(() => fitText(card.title, 600)).not.toThrow();
+  }
+  const shots = new Map(cards.map((card) => [card.key, card.pictures[0]]));
+  expect(shots.get("apps/ghostty")).toContain("ghostty-splits.webp");
+  expect(shots.get("mods/figcraft-classic-tools")).toContain("classic-tools");
+  expect(shots.get("word")).toBe(shots.get("apps/wordcraft"));
+  expect(shots.get("reviews/audacity")).toContain("spectrogram");
+});
+
+it("shares the Apps gallery and the Mods before and after on both networks", () => {
+  const cards = Array.from(socialCards("public"));
+  for (const [path, count] of [
+    ["/apps/", 4],
+    ["/apps/mods/", 2],
+  ] as const) {
+    const card = cards.find((item) => item.path === path);
+    expect(card?.pictures).toHaveLength(count);
+    const title =
+      path === "/apps/mods/"
+        ? "Customize Open-Source Apps with Mods · Agent-Native"
+        : "Free Open-Source Apps You Can Customize · Agent-Native";
+    for (const image of [undefined, site + "/example.jpg"]) {
+      const meta = storeHubMeta(
+        "",
+        path === "/apps/mods/",
+        undefined,
+        null,
+        image,
+      );
+      expect(meta).toContainEqual({ title });
+      expect(meta).toContainEqual({ property: "og:title", content: title });
+      expect(meta).toContainEqual({ name: "twitter:title", content: title });
+    }
+    const url = site + "/store-preview/social/" + card?.key + ".jpg?v=test";
+    const tags = storeHubMeta(
+      "?q=private-text",
+      path === "/apps/mods/",
+      undefined,
+      null,
+      url,
+    );
+    expect(
+      tags.filter((tag) => "property" in tag && tag.property === "og:image"),
+    ).toEqual([{ property: "og:image", content: url }]);
+    expect(
+      tags.filter((tag) => "name" in tag && tag.name === "twitter:image"),
+    ).toEqual([{ name: "twitter:image", content: url }]);
+    expect(JSON.stringify(tags)).not.toContain("private-text");
+  }
 });
 
 it("capitalizes card subtitles while preserving product names", () => {
@@ -129,10 +177,7 @@ it("shares the right large card without duplicating the root canonical or Open G
     expect(page.title).not.toContain("and user feedback");
     const card = cards.get(slug ?? "index");
     if (!card) throw new Error("Missing card for " + pathname);
-    const image =
-      card.pictures || card.kept
-        ? site + "/store-preview/social/" + card.key + ".jpg?v=test"
-        : agentNativeSocialImageUrl(card.title, card.subtitle);
+    const image = site + "/store-preview/social/" + card.key + ".jpg?v=test";
     const canonical = site + canonicalPathForPath(pathname);
     expect(canonical).toBe(site + pathname);
     expect(head).toContainEqual({

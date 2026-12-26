@@ -175,19 +175,19 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
           )}
         </div>
       )}
+      {detail && video?.alone && (
+        <div className="w-full max-w-4xl rounded-xl">
+          <StoreVideo
+            hero
+            clip={video}
+            poster={video.alone.poster}
+            alt={locale === "en-US" ? video.alone.alt : name}
+          />
+          <ClipCredit src={video.src} className="mt-2" />
+        </div>
+      )}
       {!detail ? null : "id" in detail ? (
         <>
-          {video?.alone && (
-            <div className="w-full max-w-4xl rounded-xl">
-              <StoreVideo
-                hero
-                clip={video}
-                poster={video.alone.poster}
-                alt={locale === "en-US" ? video.alone.alt : name}
-              />
-              <ClipCredit src={video.src} className="mt-2" />
-            </div>
-          )}
           {detail.id !== "svgedit-merge-shades" && !video?.alone && (
             <ModGallery
               key={mod.id}
@@ -296,7 +296,13 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
           <h2 className="m-0 max-w-prose text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
             {copy.summary(mod.id)}
           </h2>
-          <ModComparison key={mod.id} detail={detail} name={name} app={app} />
+          <ModComparison
+            key={mod.id}
+            detail={detail}
+            name={name}
+            app={app}
+            pictures={!video?.alone}
+          />
         </>
       )}
       {example && <WorkedExample key={mod.id} value={example} />}
@@ -501,42 +507,47 @@ function ModComparison({
   detail,
   name,
   app,
+  pictures,
 }: {
   detail: ModComparisonDetail;
   name: string;
   app: HostApp;
+  /** Off when the mod's clip plays in their place. */
+  pictures: boolean;
 }) {
   const t = useT();
   return (
     <>
-      <ModGallery name={name}>
-        {(before) => {
-          const description = t(
-            `store.modImages.${detail.key}.${before ? "before" : "after"}`,
-          );
-          const step = before ? "before" : "screenshot";
-          const src = detail[step];
+      {pictures && (
+        <ModGallery name={name}>
+          {(before) => {
+            const description = t(
+              `store.modImages.${detail.key}.${before ? "before" : "after"}`,
+            );
+            const step = before ? "before" : "screenshot";
+            const src = detail[step];
 
-          return (
-            <a href={src} className="block min-w-0 cursor-zoom-in rounded-xl">
-              <StoreScreenshot
-                hero
-                src={src}
-                width={detail.width}
-                height={detail.height}
-                alt={`${app.name} · ${description}`}
-                className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]"
-              />
-              <span
-                className="mt-3 block w-full"
-                style={{ maxWidth: detail.focus.width }}
-              >
-                <ModCloseUp detail={detail} src={src} before={before} />
-              </span>
-            </a>
-          );
-        }}
-      </ModGallery>
+            return (
+              <a href={src} className="block min-w-0 cursor-zoom-in rounded-xl">
+                <StoreScreenshot
+                  hero
+                  src={src}
+                  width={detail.width}
+                  height={detail.height}
+                  alt={`${app.name} · ${description}`}
+                  className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]"
+                />
+                <span
+                  className="mt-3 block w-full"
+                  style={{ maxWidth: detail.focus.width }}
+                >
+                  <ModCloseUp detail={detail} src={src} before={before} />
+                </span>
+              </a>
+            );
+          }}
+        </ModGallery>
+      )}
       <div className="max-w-3xl text-base leading-relaxed">
         {t(`store.modDetail.${detail.key}`, {
           defaultValue: detail.workflow,

@@ -22,7 +22,7 @@ Timing began before spawning the sandbox wrapper. The harness waited for an HTTP
 
 The sandbox restricted network access to loopback, and the isolated environment contained no provider credentials. OpenCode model fetching, automatic updates and default plugins were disabled by environment flags. Bundled features and initialization can differ.
 
-A [separate replication](replication.csv) after downloading both releases again gave fresh-profile medians of 252 and 1,169.5 ms and restart medians of 121 and 522 ms for OpenCode and T3 Code, respectively. That run includes the first launch after extraction at 1,940 and 2,519 ms. We kept its [summary](replication.json) separate.
+A [separate replication](replication.csv) after downloading both releases again gave fresh-profile medians of 252 and 1,169.5 ms and restart medians of 121 and 522 ms for OpenCode and T3 Code, respectively. That run includes the first launch after extraction at 1,940 and 2,519 ms. These times don’t establish how long the first launch takes on a Mac with download checks enabled. We kept its [summary](replication.json) separate.
 
 ## Reproduce
 

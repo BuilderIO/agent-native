@@ -488,7 +488,7 @@ const article = {
   command: "Extension command · M4 Max",
   commandNote:
     "In a separate test, a VS Code extension opened a local file five times and inserted 55 characters in total. The timer stopped when the command finished, before checking the screen.",
-  commandSource: "Large-file trials",
+  commandSource: "Large-file results",
   pairSummary:
     "We graded four desktop editors on two M2 Pro tasks. One measured when a sample YAML file became readable after launch. The other measured when an edit appeared in an already open lockfile of the same size. We left saves out of the grade because the input methods differed.",
   editorSummary:
@@ -507,6 +507,6 @@ const article = {
   samePsd: "Download the layered PSD",
   posterSource: "Poster results",
   decoderSource: "Decoder results",
-  boardSource: "Diagram navigation tests",
-  importSource: "Import tests and files",
+  boardSource: "Navigating diagrams",
+  importSource: "Import results and sample files",
 };

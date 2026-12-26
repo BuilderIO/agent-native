@@ -58,8 +58,13 @@ it("uses each Excel file result on the guide and the reviews", () => {
   expect(counted.complete).toBe(false);
   // oracle-change: Its speed counts now, so the score is worked out here from the grades it has.
   const [features, files, speed, , feedback] = counted.values;
-  expect([features, files, feedback]).toEqual([56.25, null, null]);
-  expect(counted.score).toBeCloseTo((56.25 * 40 + (speed ?? 0) * 20) / 60, 2);
+  // oracle-change: GridCraft now has a user feedback grade, and it counts too.
+  expect([features, files]).toEqual([56.25, null]);
+  expect(feedback).toBeCloseTo(62.18, 2);
+  expect(counted.score).toBeCloseTo(
+    (56.25 * 40 + (speed ?? 0) * 20 + (feedback ?? 0) * 10) / 70,
+    2,
+  );
   for (const row of sheets.filter((item) => item.id !== "gridcraft"))
     expect(guideScore(row)).toMatchObject(none);
   const scoreOf = (id: string) => {

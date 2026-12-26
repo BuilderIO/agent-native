@@ -23,7 +23,7 @@ const text = {
   lines: " All line charts use the same scale.",
   method: "How we grade development",
   charts:
-    "We count changes on each project’s main branch, including automated changes. These counts don’t affect the grade.",
+    "The chart counts changes on each project’s main branch, including automated changes. It doesn’t affect the grade.",
   source: "Data and method",
 };
 const muted = "text-[var(--b-text-secondary)]";
@@ -48,8 +48,9 @@ export function chartPeak(items: readonly Charted[]) {
 
 function chartNote(charts: readonly Charted[]) {
   const lines = charts.filter(hasLine).length;
-  if (charts.length === 1)
-    return lines ? text.one + activityPeriod + "." : text.month;
+  const first = charts.at(0);
+  if (first && charts.length === 1)
+    return lines ? text.one + first.changes.period + "." : text.month;
   if (lines === charts.length) return text.scale + activityPeriod + text.shared;
   return text.mixed + (lines > 1 ? text.lines : "");
 }
@@ -112,8 +113,11 @@ export function ChangesLine({
 function Releases({
   items,
   reasons,
+  graded = false,
 }: {
   items: ProductDevelopment[];
+  /** Shows each grade here, for apps without a chart to show it. */
+  graded?: boolean;
   reasons?: DevelopmentReasons | undefined;
 }) {
   return (
@@ -135,6 +139,12 @@ function Releases({
                 second source
               </a>
               )
+            </>
+          )}
+          {graded && item.score !== null && (
+            <>
+              {" "}
+              <Grade value={item.score} />
             </>
           )}
           {": " + releaseLine(item, reasons)}
@@ -199,7 +209,11 @@ export function Development({
                   </a>
                   <Grade value={item.score} />
                 </div>
-                <ChangesLine item={item} peak={peak} />
+                <ChangesLine
+                  item={item}
+                  peak={peak}
+                  alone={charts.length === 1}
+                />
               </li>
             ))}
           </ul>
@@ -208,7 +222,7 @@ export function Development({
       )}
       {inOpen.length > 0 && (
         <div className={"max-w-[80ch] text-sm leading-relaxed " + muted}>
-          <Releases items={inOpen} reasons={reasons} />
+          <Releases items={inOpen} reasons={reasons} graded />
         </div>
       )}
       <details className={"mt-4 max-w-[80ch] text-sm leading-relaxed " + muted}>
