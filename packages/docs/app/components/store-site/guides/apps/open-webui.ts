@@ -46,7 +46,7 @@ export const openWebui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Open WebUI handles a second try without losing the first answer.** You can regenerate any reply and step between its versions, while the Overview map shows where the conversation branched.",
+            "**Yes, you can compare a new reply with the first without losing it.** Regenerate any answer, then step between its versions with the arrows beside the count. The Overview map shows where the conversation branched.",
           ],
         },
         {
@@ -71,12 +71,12 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** Branching lets you pursue two directions and return without losing context. One regular user says it “has spoiled me from using most other interfaces”.",
+            "**On the plus side:** You can try a different direction and come back to the exact earlier reply. One regular user says branching “has spoiled me from using most other interfaces”.",
           ],
         },
         {
           text: [
-            "**The catch:** The same user notes the map’s jumps don’t always align cleanly. Retrying the same model can also repeat the same error, so query a second model when facts matter.",
+            "**The catch:** The same user notes the map’s jumps don’t always align cleanly. Retrying the same model can repeat the same error, and two models agreeing still does not verify the facts, so check important claims against a source.",
           ],
         },
       ],
@@ -101,7 +101,7 @@ export const openWebui: AppGuide = {
       blocks: [
         {
           text: [
-            "You can attach files to ask questions about them, and the full version supports reusable document collections. **The Agent-Native version leaves out document search.**",
+            "**Only the full version can search your files.** The Agent-Native version Get installs leaves out document search. In the full version you can attach a file and ask questions about it, or keep documents you use often together in a reusable collection and search across them.",
           ],
         },
         {
