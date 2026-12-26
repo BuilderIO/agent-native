@@ -121,32 +121,32 @@
       "t": "Concat geöffnet mit dem Reisefilm aus der Arktis in Norwegen"
     },
     "alt:capcut:app:concat.slides[0].credit.text": {
-      "h": "5851ebff4a1c",
-      "t": "Aufnahmen von anotherview, CC BY 3.0"
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
     },
     "alt:capcut:app:concat.slides[1].alt": {
       "h": "d1a70a6de224",
       "t": "Concat mit seinen Farbtools neben einem gefrorenen Wasserfall"
     },
     "alt:capcut:app:concat.slides[1].credit.text": {
-      "h": "5851ebff4a1c",
-      "t": "Aufnahmen von anotherview, CC BY 3.0"
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
     },
     "alt:capcut:app:concat.slides[2].alt": {
       "h": "4251e9982543",
       "t": "Concat mit Untertiteln auf einer Szene aus Tears of Steel"
     },
     "alt:capcut:app:concat.slides[2].credit.text": {
-      "h": "3f6935ebcd5f",
-      "t": "Aufnahmen aus Tears of Steel, (CC) Blender Foundation, CC BY 3.0"
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
     },
     "alt:capcut:app:concat.slides[3].alt": {
       "h": "2fb2e9af97da",
       "t": "Concat mit einem vertikalen Film der Erde aus der Umlaufbahn"
     },
     "alt:capcut:app:concat.slides[3].credit.text": {
-      "h": "fdccbcf5f798",
-      "t": "Aufnahmen von ESA, CC BY-SA 3.0 IGO"
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
     },
     "alt:capcut:app:concat.rev.intro": {
       "h": "edc55495516e",
@@ -233,32 +233,32 @@
       "t": "Kdenlive geöffnet mit dem Reisefilm aus der Arktis in Norwegen"
     },
     "alt:capcut:app:kdenlive.slides[0].credit.text": {
-      "h": "5851ebff4a1c",
-      "t": "Aufnahmen von anotherview, CC BY 3.0"
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
     },
     "alt:capcut:app:kdenlive.slides[1].alt": {
       "h": "7ecbd63bad8e",
       "t": "Kdenlive mit seinen Farbtools neben einem gefrorenen Wasserfall"
     },
     "alt:capcut:app:kdenlive.slides[1].credit.text": {
-      "h": "5851ebff4a1c",
-      "t": "Aufnahmen von anotherview, CC BY 3.0"
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
     },
     "alt:capcut:app:kdenlive.slides[2].alt": {
       "h": "0cb422e6bed7",
       "t": "Kdenlive mit Untertiteln auf einer Szene aus Tears of Steel"
     },
     "alt:capcut:app:kdenlive.slides[2].credit.text": {
-      "h": "3f6935ebcd5f",
-      "t": "Aufnahmen aus Tears of Steel, (CC) Blender Foundation, CC BY 3.0"
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
     },
     "alt:capcut:app:kdenlive.slides[3].alt": {
       "h": "7340080e8b15",
       "t": "Kdenlive mit einem vertikalen Film der Erde aus der Umlaufbahn"
     },
     "alt:capcut:app:kdenlive.slides[3].credit.text": {
-      "h": "fdccbcf5f798",
-      "t": "Aufnahmen von ESA, CC BY-SA 3.0 IGO"
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
     },
     "alt:capcut:app:kdenlive.rev.intro": {
       "h": "f6a1c6ae3f63",
@@ -337,32 +337,32 @@
       "t": "Shotcut geöffnet mit dem Reisefilm aus der Arktis in Norwegen"
     },
     "alt:capcut:app:shotcut.slides[0].credit.text": {
-      "h": "5851ebff4a1c",
-      "t": "Aufnahmen von anotherview, CC BY 3.0"
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
     },
     "alt:capcut:app:shotcut.slides[1].alt": {
       "h": "97c5723802de",
       "t": "Shotcut mit seinen Farbtools neben einem gefrorenen Wasserfall"
     },
     "alt:capcut:app:shotcut.slides[1].credit.text": {
-      "h": "5851ebff4a1c",
-      "t": "Aufnahmen von anotherview, CC BY 3.0"
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
     },
     "alt:capcut:app:shotcut.slides[2].alt": {
       "h": "34e31339520b",
       "t": "Shotcut mit Untertiteln auf einer Szene aus Tears of Steel"
     },
     "alt:capcut:app:shotcut.slides[2].credit.text": {
-      "h": "3f6935ebcd5f",
-      "t": "Aufnahmen aus Tears of Steel, (CC) Blender Foundation, CC BY 3.0"
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
     },
     "alt:capcut:app:shotcut.slides[3].alt": {
       "h": "54503abec172",
       "t": "Shotcut mit einem vertikalen Film der Erde aus der Umlaufbahn"
     },
     "alt:capcut:app:shotcut.slides[3].credit.text": {
-      "h": "fdccbcf5f798",
-      "t": "Aufnahmen von ESA, CC BY-SA 3.0 IGO"
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
     },
     "alt:capcut:app:shotcut.rev.intro": {
       "h": "e71cc174ec63",
@@ -440,53 +440,33 @@
       "h": "338b69e00516",
       "t": "FilmCraft 0.21.1 für Mac mit seinem integrierten Demo Project. Das Ziehen des Playheads bewegt die Vorschau von einem Sonnenuntergang über dem Meer zu einem Polarlicht und zurück zum Sonnenuntergang."
     },
-    "alt:capcut:app:filmcraft.slides[0].caption": {
-      "h": "db80e386b504",
-      "t": "FilmCraft für Mac."
-    },
     "alt:capcut:app:filmcraft.slides[0].clip.alt": {
       "h": "338b69e00516",
       "t": "FilmCraft 0.21.1 für Mac mit seinem integrierten Demo Project. Das Ziehen des Playheads bewegt die Vorschau von einem Sonnenuntergang über dem Meer zu einem Polarlicht und zurück zum Sonnenuntergang."
-    },
-    "alt:capcut:app:filmcraft.slides[0].clip.caption": {
-      "h": "db80e386b504",
-      "t": "FilmCraft für Mac."
     },
     "alt:capcut:app:filmcraft.slides[1].alt": {
       "h": "3e57a138fa6b",
       "t": "FilmCraft mit seinen Farbtools neben einem gefrorenen Wasserfall"
     },
-    "alt:capcut:app:filmcraft.slides[1].caption": {
-      "h": "db80e386b504",
-      "t": "FilmCraft für Mac."
-    },
     "alt:capcut:app:filmcraft.slides[1].credit.text": {
-      "h": "5851ebff4a1c",
-      "t": "Aufnahmen von anotherview, CC BY 3.0"
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
     },
     "alt:capcut:app:filmcraft.slides[2].alt": {
       "h": "85349a30a4f4",
       "t": "FilmCraft mit Untertiteln auf einer Szene aus Tears of Steel"
     },
-    "alt:capcut:app:filmcraft.slides[2].caption": {
-      "h": "db80e386b504",
-      "t": "FilmCraft für Mac."
-    },
     "alt:capcut:app:filmcraft.slides[2].credit.text": {
-      "h": "3f6935ebcd5f",
-      "t": "Aufnahmen aus Tears of Steel, (CC) Blender Foundation, CC BY 3.0"
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
     },
     "alt:capcut:app:filmcraft.slides[3].alt": {
       "h": "057e02de769e",
       "t": "FilmCraft mit einem vertikalen Film der Erde aus der Umlaufbahn"
     },
-    "alt:capcut:app:filmcraft.slides[3].caption": {
-      "h": "db80e386b504",
-      "t": "FilmCraft für Mac."
-    },
     "alt:capcut:app:filmcraft.slides[3].credit.text": {
-      "h": "fdccbcf5f798",
-      "t": "Aufnahmen von ESA, CC BY-SA 3.0 IGO"
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
     },
     "alt:capcut:app:filmcraft.rev.intro": {
       "h": "642e851f5ca2",
@@ -589,8 +569,8 @@
       "t": "Behalten Sie das CapCut-Projekt, seine Clips und einen SRT-Export, bevor Sie eine Bearbeitung anderswo neu aufbauen."
     },
     "alt:capcut:compat.table.caption": {
-      "h": "03bdc82c93ee",
-      "t": "Dies deckt ein CapCut 10.0.0-Projekt auf einem Mac und ein unverschlüsseltes Projekt unter Linux ab, das von einem Skript erstellt wurde und nie in CapCut geöffnet wurde. Verschlüsselte Projekte haben wir nicht ausprobiert. Ein MP4 aus Concat wurde in CapCut geöffnet, mit separat gelieferten Untertiteln, zu wenig, um eine Note zu vergeben."
+      "h": "9ae0da6bc519",
+      "t": "Unser 18-sekündiger Schnitt war das einzige getestete Projekt, das aus CapCut stammte. Das Linux-Beispiel wurde mit einem Skript erstellt. Wir haben es nie in CapCut geöffnet. Wir konnten keine 10 veröffentlichten Projekte mit ihren Originalmedien finden und haben diesen Import deshalb nicht bewertet. Verschlüsselte Projekte haben wir nicht getestet. Wir haben eine MP4-Datei mit einer separaten Untertiteldatei ausprobiert."
     },
     "alt:capcut:compat.table.col[0]": {
       "h": "51c727f293eb",
@@ -605,28 +585,28 @@
       "t": "Was zu erwarten ist"
     },
     "alt:capcut:compat.table.row[0].c[0]": {
-      "h": "33d71e260f2a",
-      "t": "Öffnet einige Projekte"
+      "h": "0764f31e92c9",
+      "t": "Unser einziges Projekt geöffnet"
     },
     "alt:capcut:compat.table.row[0].c[1]": {
       "h": "178a301c5690",
       "t": "Import und neues Timing"
     },
     "alt:capcut:compat.table.row[0].c[2]": {
-      "h": "8c31c63557c7",
-      "t": "Wählen Sie Open project und wählen Sie den Projektordner selbst aus. Auf einem Mac öffnete Concat ein CapCut 10.0.0-Projekt mit allen drei Clips in Reihenfolge. Unter Linux überlebte ein bearbeiteter Titel das erneute Öffnen in einem separaten CapCut-Formatprojekt, das von einem Skript erstellt wurde. Effekte, Filter, Übergänge, Sticker, Keyframes und Masken werden ausgelassen, und wir haben keine Möglichkeit gefunden, die bearbeitbare Timeline zurück zu CapCut zu senden."
+      "h": "037f9df0656d",
+      "t": "Wählen Sie „Open project“ und dann den Projektordner selbst aus. Auf einem Mac öffnete Concat unser CapCut-10.0.0-Projekt mit allen drei Clips in der richtigen Reihenfolge. Unter Linux blieb ein bearbeiteter Titel erhalten, als wir ein separates, mit einem Skript erstelltes Projekt im CapCut-Format erneut öffneten. Effekte, Filter, Übergänge, Sticker, Keyframes und Masken werden nicht übernommen. Wir fanden keine Möglichkeit, die bearbeitbare Timeline zurück an CapCut zu senden."
     },
     "alt:capcut:compat.table.row[1].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "Kein dokumentierter Import"
+      "h": "fd163ded0805",
+      "t": "Projekt lässt sich nicht öffnen"
     },
     "alt:capcut:compat.table.row[1].c[1]": {
       "h": "6d9153095205",
       "t": "SRT-Import dokumentiert"
     },
     "alt:capcut:compat.table.row[1].c[2]": {
-      "h": "07c0b309e385",
-      "t": "Keine dokumentierte Möglichkeit, CapCut-Projekte direkt zu öffnen. Kdenlive kann eine Timeline als OpenTimelineIO exportieren, um Bearbeitungen weiterzugeben."
+      "h": "19794baac776",
+      "t": "Kdenlive legte die Projektdatei als Clip ohne Dauer im Bin ab. Die Timeline blieb leer."
     },
     "alt:capcut:compat.table.row[2].c[0]": {
       "h": "b7d31ce7540c",
@@ -641,108 +621,32 @@
       "t": "Keine dokumentierte Möglichkeit, CapCut-Projekte direkt zu öffnen. Planen Sie ein, eine unfertige Bearbeitung aus dem Ausgangsmaterial neu aufzubauen."
     },
     "alt:capcut:compat.table.row[3].c[0]": {
-      "h": "1169ed318490",
-      "t": "Kein dokumentierter Import in 0.21.1"
+      "h": "4d2ada936312",
+      "t": "Im Web lässt es sich nicht öffnen"
     },
     "alt:capcut:compat.table.row[3].c[1]": {
       "h": "ba107eee7c30",
       "t": "Importiert und speichert SRT"
     },
     "alt:capcut:compat.table.row[3].c[2]": {
-      "h": "9b72399ae7e7",
-      "t": "Untertitel müssen geliefert werden: Die Spracherkennung ist in 0.21.1 deaktiviert. Korrekturen blieben in unserem Test nach dem erneuten Öffnen in der Mac-App bearbeitbar."
+      "h": "4b826aafe77a",
+      "t": "Die Webversion von FilmCraft lehnte die Projektdatei als unbekanntes Format ab. Untertitel lassen sich weiterhin als SRT importieren."
     },
     "alt:capcut:cred[0].text": {
-      "h": "0f7d3194b07b",
-      "t": "„Luftaufnahmen von Fjorden und Flüssen in der Arktis in Norwegen“ von anotherview"
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
     },
     "alt:capcut:cred[1].text": {
-      "h": "9338c0540a7d",
-      "t": "Tears of Steel, (CC) Blender Foundation"
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
     },
     "alt:capcut:cred[2].text": {
-      "h": "6d19d5249403",
-      "t": "„Alexander Gersts Erd-Zeitrafferaufnahmen (Neuauflage 2017)“ von der European Space Agency"
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
     },
     "alt:capcut:cred[3].text": {
-      "h": "1a6ae33b9435",
-      "t": "„Frost Waltz“ von Kevin MacLeod"
-    },
-    "alt:capcut:cred[4].text": {
-      "h": "5e06ca65025e",
-      "t": "Skripte haben die Clips für diesen Vergleich gekürzt, farbkorrigiert und betitelt."
-    },
-    "alt:capcut:cred[5].text": {
-      "h": "3bbaac6f9117",
-      "t": "FilmCraft-Clip und Bilder: FilmCraft für Mac."
-    },
-    "orig:capcut:plans": {
-      "h": "33fe6fce48f9",
-      "t": "CapCut hat einen kostenlosen Tarif. Am 22. Dezember 2026 sahen wir Pro bei einem Besuch für $17.99 pro Monat oder $149.99 pro Jahr gelistet und bei einem anderen für $19.99 pro Monat oder $179.99 pro Jahr. Melden Sie sich an, um Ihren Preis zu prüfen."
-    },
-    "orig:capcut:guideLink": {
-      "h": "672d3b79a336",
-      "t": "Die besten kostenlosen CapCut-Alternativen im Jahr 2027"
-    },
-    "orig:capcut:slides[0].alt": {
-      "h": "777d50d0b7cb",
-      "t": "CapCuts Desktop-Editor mit einem Skateboarder in der Vorschau, Clips links, Einstellungen rechts und der Timeline unten"
-    },
-    "orig:capcut:slides[1].alt": {
-      "h": "041fc09cbb96",
-      "t": "CapCut mit einem Untertitel über einer sprechenden Frau und der vergrößerten Untertitelliste rechts"
-    },
-    "orig:capcut:ch[0].fit": {
-      "h": "766c3c92273a",
-      "t": "zum Kürzen langer Aufnahmen ohne Qualitätsverlust"
-    },
-    "orig:capcut:ch[1].fit": {
-      "h": "6cc83702008b",
-      "t": "für die Bearbeitung in einem Desktop-Browser, wenn Ihnen eine Beta recht ist"
-    },
-    "orig:capcut:ch[2].fit": {
-      "h": "fb2893e3e94f",
-      "t": "für einen vollständigen Editor unter Linux"
-    },
-    "orig:capcut:ch[3].fit": {
-      "h": "8766844a389f",
-      "t": "wenn Sie die Neufassung eines Browser-Editors verfolgen möchten. Die frühere funktionierende Version ist archiviert"
-    },
-    "orig:capcut:ch[4].fit": {
-      "h": "e9fb167cfa5b",
-      "t": "für Windows, Linux oder Intel Macs. Laut Projekt braucht sein Apple-Silicon-Build noch Arbeit"
-    },
-    "orig:capcut:st:concat-correct-captions.heading": {
-      "h": "b065e0584a4c",
-      "t": "Bleiben Untertitelkorrekturen nach erneutem Öffnen erhalten?"
-    },
-    "orig:capcut:st:concat-correct-captions.body": {
-      "h": "033ea6b9b12f",
-      "t": "Concat hörte zwei Wörter falsch, und Replace all korrigierte beide. Wir vergrößerten eine Zeile und legten einen halbtransparenten Hintergrund dahinter. **Beide Änderungen waren noch da, als wir das Projekt erneut öffneten.** Ein separater SRT-Export trägt die korrigierten Wörter und das Timing."
-    },
-    "orig:capcut:st:concat-correct-captions.img[0].alt": {
-      "h": "01b75c0dab6b",
-      "t": "Das korrigierte Wort „universe“ in größerer Schrift auf einem dunklen halbtransparenten Streifen über der Rakete"
-    },
-    "orig:capcut:st:concat-correct-captions.credit[0]": {
-      "h": "18d527adde4c",
-      "t": "Beyond the Cape, mit Linux aus gemeinfreien Fotos erstellt von "
-    },
-    "orig:capcut:st:concat-correct-captions.credit[1]": {
-      "h": "afd623b14815",
-      "t": "SpaceX"
-    },
-    "orig:capcut:st:concat-correct-captions.credit[2]": {
-      "h": "6201111b83a0",
-      "t": " und "
-    },
-    "orig:capcut:st:concat-correct-captions.credit[3]": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
-    "orig:capcut:st:concat-correct-captions.credit[4]": {
-      "h": "0e7c34d68a4a",
-      "t": ". Wir haben FFmpeg verwendet, um die Fotos zu animieren und die Stimme zu erzeugen, und dann unsere eigene Musik hinzugefügt."
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     },
     "cmp:capcut:gridIntro": {
       "h": "730e0de8a897",
@@ -753,8 +657,8 @@
       "t": "**Bleiben Sie bei CapCut**, wenn Sie Bearbeitungen auf einem iPhone beginnen oder Videos rund um seine Handy-Vorlagen erstellen. Prüfen Sie auf Pro-Elemente, bevor Sie die Bearbeitung abschließen.\n\n**Wechseln Sie zu Concat** für Kurzfilme mit Untertiteln. Die Anleitung zeigt, wie Sie Sprache auf Ihrem eigenen Gerät in gestaltete Titel verwandeln. Probieren Sie zuerst einen kurzen Export aus, solange sich die App in der Beta befindet.\n\n**Wählen Sie Kdenlive** für Interviews, bei denen Sie Farbe zwischen Aufnahmen abstimmen und jeden Untertitel gegen das Audio timen möchten. Nehmen Sie sich Zeit, um die Panels zu lernen. Laut Handbuch benötigen automatische Untertitel außerdem Python.\n\n**Wählen Sie Shotcut** für grundlegende Bearbeitungen auf einem älteren Laptop. Einige Rezensenten berichten von guten Ergebnissen auf älterer Hardware. Probieren Sie einen Clip mit den Effekten aus, die Sie verwenden möchten, bevor Sie sich auf ein vollständiges Projekt festlegen.\n\n**Wählen Sie FilmCraft**, wenn Sie das Layout von Premiere Pro kennen und kurze Videos erstellen. Verlassen Sie sich noch nicht darauf für Timelines aus anderen Editoren. Keine der 12 exportierten Premiere-Timelines öffnete sich in FilmCrafts Web-Edition korrekt, und Titel verschwanden bei einem XML- und AAF-Roundtrip über sein Befehlszeilentool."
     },
     "cmp:capcut:method": {
-      "h": "84e26f64dc9f",
-      "t": "Wir haben für diesen Vergleich CapCuts Dokumentation und Nutzerberichte verwendet. Die CapCut-Bilder stammen von CapCut selbst, von seiner Seite im Mac App Store. Wir haben die Überschriften herausgeschnitten und sie nicht gegen die aktuelle Version geprüft. Auf einem Mac öffneten wir dieselben drei Projekte in Concat 0.2.14, Kdenlive 26.12, Shotcut 26.11.15 und der eigenständigen FilmCraft 0.21.1 Mac-App. Skripte haben sie erstellt, unter Verwendung von Concats Assistentenverbindung und FilmCrafts Befehlszeilentool. Wir prüften vertikale Rahmung und Überblendungen in den Fenstern. Die in Concat, Kdenlive, Shotcut und FilmCraft gezeigten Untertitel stammten aus Tears of Steel. Wir verglichen die Genauigkeit der Spracherkennung nicht.\n\nAuf dem Mac sagte Concats Galerie „No templates yet“ und bot an, ein Projekt als Vorlage zu speichern. Wir sahen Farbräder und Kurven in Concats Adjust-Panel und fanden keine Scopes. In Kdenlive sahen wir sowohl Räder als auch Scopes, plus Tools zur Rauschentfernung und Stabilisierung. Wir prüften auch FilmCrafts Vorlagen und bearbeiteten einen SRT-Untertitel in seiner Mac-App.\n\nBei einer separaten Prüfung unter Linux (Debian 13.7) verwendeten wir das Fenster von Concat 0.2.14, um synthetische Erzählung zu transkribieren, Untertitel zu importieren und zu exportieren, einen Zuschnitt zu animieren, einen Dissolve hinzuzufügen und ein vertikales Video zu exportieren. Wir wendeten die Hero-Geschwindigkeitskurve auf die Erzählung und Montage auf das Video an. Wir probierten den Farb-Key an blauem Himmel aus und schalteten die Rauschreduzierung ein, konnten aber das Audio nicht anhören. Concat bestätigte das Speichern einer Vorlage unter Linux. Wir probierten die Wiederverwendung nicht aus.\n\nUnter Linux platzierten wir einen Ring über einer sich bewegenden Paprika. Der Ring blieb still, während sich die Paprika bewegte. Wir prüften die Steuerungen für Titel, Sticker und Maske sowie den veröffentlichten Quellcode. Tracking veränderte den Buchstabenabstand. Wir fanden manuelle Positions-Keyframes und kein automatisches Motiv-Tracking.\n\nEin Skript mit pycapcut generierte ein unverschlüsseltes Projekt im CapCut-Format. Wir öffneten es nie in CapCut. In Concat unter Linux öffneten wir den Projektordner, änderten die Titelgröße, speicherten und öffneten die Bearbeitung erneut. Wir fanden keine Möglichkeit, die bearbeitbare Timeline zurück zu CapCut zu exportieren. Wir probierten keine verschlüsselten Projekte aus und verglichen das Ergebnis nicht mit dem Original in CapCut.\n\nWir öffneten einen CapCut 10.0.0-Projektordner in Concat 0.2.14 auf einem Mac. Alle drei Clips erschienen in Reihenfolge, mit Schnitten bei 6 und 12 Sekunden. Wir löschten den mittleren Clip und speicherten. Das hinterließ eine sechssekündige Lücke in der 18-sekündigen Timeline. Wir öffneten sie nach der Bearbeitung nicht erneut und testeten nicht, sie zurück zu CapCut zu senden.\n\nAuf einem Mac probierten wir zwei CapCut-Projekte in Shotcut 26.11.15 aus, eines auf einem Mac und eines unter Windows gespeichert. Keines öffnete sich aus dem Fenster Open File oder beim Ablegen auf der Timeline.\n\nGet installiert die Web-Edition von FilmCraft 0.21.1. Wir führten sie außerhalb der Desktop-App in Chrome 159.0.8154.113 auf macOS 26.6.2 aus. Wir bauten außerdem mit einem Skript 20 Premiere-Timelines, exportierten die ersten 12 aus Premiere Pro und testeten sie in FilmCrafts Web-Edition und in Kdenlive. In FilmCraft öffnete sich keine korrekt: Die Timelines öffneten sich, aber ihre Clips blieben fehlend, selbst nachdem wir FilmCrafts Locate-Befehl verwendet hatten, um sie zu finden. Für Kdenlive verglichen wir jede Timeline mit dem Bild von Premiere, sobald sie sich öffnete. Neun sahen bereits falsch aus, also fielen sie durch, und wir öffneten sie nicht erneut in Premiere. Bei den anderen verschoben wir einen Schnitt im Fenster von Kdenlive auf einem Mac, exportierten die Timeline und öffneten sie erneut in Premiere. Wenn wir dort eine weitere Änderung sehen konnten, galt sie als fehlgeschlagen. Ein Unterschied, den wir nur innerhalb der Datei finden konnten, zählte nicht. KI-Modelle verglichen die Bilder. Wir brachten drei der Dateien von Kdenlive zurück zu Premiere. Die Clip-Speicherorte in Kdenlives Dateien funktionierten nicht, nicht einmal auf dem Mac, der sie erstellt hatte, also mussten wir Premiere erneut auf die Clips zeigen. Wir zählten das nicht als Fehlschlag. Dies war OpenTimelineIO-Import und -Export in Kdenlive 26.12.0 mit unseren 12 Timelines. Keine der 12 aus Premiere exportierten Timelines kam nach einer kleinen Bearbeitung in Kdenlive korrekt zurück. Neun sahen bereits falsch aus, als Kdenlive sie öffnete, und die anderen drei fielen erst zurück in Premiere durch, wo ihre Aufnahmen kleiner waren. Wir gaben FilmCraft einen halben Punkt für den Timeline-Austausch. Bei unserer skriptgestützten Prüfung auf einem Mac importierten wir eine von uns selbst erstellte achtsekündige OpenTimelineIO-Datei. FilmCraft behielt den Schnitt bei vier Sekunden, konnte die beiden Clips aber nicht verknüpfen, selbst wenn wir sie zuerst luden. Wir testeten in dieser Prüfung keinen Roundtrip zu Premiere. FilmCraft kann SRT-Untertitel importieren und sie als separate SRT-Datei speichern. In der Web-Edition behielten die exportierten MP4 und MOV sowohl die Untertitel als auch den Ton.\n\nIn Concat, Kdenlive und Shotcut prüften wir auf Wasserzeichen am Anfang, in der Mitte und am Ende des 34.8-sekündigen Reisefilms. Wir verwendeten außerdem FilmCrafts Befehlszeilentool, um eine OpenTimelineIO-Datei aus Kdenlive zu öffnen und unsere Bearbeitung als XML und AAF zu speichern und erneut zu öffnen. Wir maßen CapCut und Shotcut getrennt von diesen Funktionsprüfungen. Weitere Funktionsaussagen stammen aus der verlinkten Dokumentation, sofern die Zeile keine separate Prüfung beschreibt.\n\nFür Entwicklung zählten wir Monate mit einer datierten öffentlichen Veröffentlichung von Dezember 2025 bis November 2026. Concat hat drei volle Monate im Datensatz, FilmCraft einen. Wir konnten die Veröffentlichungsdaten für CapCut auf dem Desktop nicht überprüfen. Kdenlive hat kein Diagramm der Code-Änderungen, weil die öffentliche Kopie, die wir auf GitHub lasen, ein Spiegel ist."
+      "h": "f9869b3d4cbf",
+      "t": "Für diesen Vergleich haben wir die Dokumentation und Nutzerberichte zu CapCut herangezogen. Die CapCut-Bilder stammen von CapCut selbst, von der Mac-App-Store-Seite. Wir haben die Überschriften herausgeschnitten und nicht mit der aktuellen Version abgeglichen. Auf einem Mac haben wir dieselben drei Projekte in Concat 0.2.14, Kdenlive 26.12, Shotcut 26.11.15 und der eigenständigen FilmCraft-Mac-App 0.21.1 geöffnet. Skripte haben sie mit Concat’s Assistant-Verbindung und FilmCrafts Kommandozeilenwerkzeug erstellt. In den Fenstern haben wir den vertikalen Bildausschnitt und Überblendungen geprüft. Die in Concat, Kdenlive, Shotcut und FilmCraft angezeigten Untertitel stammten aus Tears of Steel. Die Genauigkeit der Spracherkennung haben wir nicht verglichen.\n\nAuf dem Mac zeigte Concat’s Galerie „No templates yet“ an und bot an, ein Projekt als Vorlage zu speichern. Im Bereich „Adjust“ von Concat sahen wir Farbräder und Kurven, aber keine Scopes. In Kdenlive fanden wir sowohl Farbräder als auch Scopes sowie Werkzeuge zur Rauschreduzierung und Stabilisierung. Außerdem prüften wir die Vorlagen von FilmCraft und bearbeiteten einen SRT-Untertitel in der Mac-App.\n\nBei einem separaten Test unter Linux (Debian 13.7) nutzten wir das Fenster von Concat 0.2.14, um synthetische Erzählstimme zu transkribieren, Untertitel zu importieren und zu exportieren, einen Bildausschnitt zu animieren, eine Überblendung hinzuzufügen und ein vertikales Video zu exportieren. Auf die Erzählstimme wendeten wir die Geschwindigkeitskurve „Hero“ und auf das Video „Montage“ an. Wir probierten den Chroma-Key am blauen Himmel aus und schalteten die Rauschreduzierung ein, konnten den Ton aber nicht anhören. Concat bestätigte unter Linux das Speichern einer Vorlage. Wir haben nicht versucht, sie wiederzuverwenden.\n\nUnter Linux platzierten wir einen Ring über einer bewegten Paprika. Der Ring blieb stehen, während sich die Paprika bewegte. Wir prüften die Steuerelemente für Titel, Sticker und Masken sowie den veröffentlichten Quellcode. Beim Tracking veränderte sich der Zeichenabstand. Wir fanden manuelle Positions-Keyframes, aber kein automatisches Objekt-Tracking.\n\nEin Skript mit pycapcut erzeugte ein unverschlüsseltes Projekt im CapCut-Format. Wir haben es nie in CapCut geöffnet. In Concat unter Linux öffneten wir den Projektordner, änderten die Titelgröße, speicherten den Schnitt und öffneten ihn erneut. Wir fanden keine Möglichkeit, die bearbeitbare Timeline zurück an CapCut zu exportieren. Verschlüsselte Projekte haben wir nicht ausprobiert und das Ergebnis nicht mit dem Original in CapCut verglichen.\n\nAuf einem Mac öffneten wir einen CapCut-10.0.0-Projektordner in Concat 0.2.14. Alle drei Clips erschienen in der richtigen Reihenfolge, mit Schnitten bei 6 und 12 Sekunden. Wir löschten den mittleren Clip und speicherten. Dadurch entstand eine sechs Sekunden lange Lücke in der 18-sekündigen Timeline. Nach der Bearbeitung haben wir das Projekt nicht erneut geöffnet und auch nicht getestet, ob es sich zurück an CapCut senden lässt.\n\nAuf demselben M4-Mac mit macOS 26.6.2 probierten wir dieses Drei-Clip-Projekt in Kdenlive 26.12.0 und der Webversion 0.21.1 von FilmCraft aus. Wir prüften die Importfunktionen beider Apps und fanden keine Unterstützung für CapCut-Projekte. Weder der Ordner noch die Projektdateien noch eine ZIP-Kopie ließen sich als Timeline öffnen. Beide Apps konnten den Videoclip einzeln öffnen.\n\nAuf einem Mac probierten wir zwei CapCut-Projekte in Shotcut 26.11.15 aus, eines auf einem Mac und eines unter Windows gespeichert. Keines ließ sich über das Fenster „Open File“ oder durch Ziehen auf die Timeline öffnen.\n\nÜber „Get“ wird die Webversion 0.21.1 von FilmCraft installiert. Wir führten sie außerhalb der Desktop-App in Chrome 159.0.8154.113 unter macOS 26.6.2 aus. Außerdem erstellten wir mit einem Skript 20 Premiere-Timelines, exportierten die ersten 12 aus Premiere Pro und testeten sie in der Webversion von FilmCraft und in Kdenlive. In FilmCraft ließ sich keine davon korrekt öffnen: Die Timelines wurden geöffnet, aber ihre Clips fehlten weiterhin, auch nachdem wir sie mit FilmCrafts Befehl „Locate“ gesucht hatten. Für Kdenlive verglichen wir jede Timeline direkt nach dem Öffnen mit dem Bild in Premiere. Neun sahen bereits falsch aus. Sie fielen deshalb durch, und wir öffneten sie nicht erneut in Premiere. Bei den übrigen verschoben wir einen Schnitt im Kdenlive-Fenster auf einem Mac, exportierten die Timeline und öffneten sie erneut in Premiere. Jede dort sichtbare weitere Änderung galt als Durchfallen. Ein Unterschied, den wir nur in der Datei finden konnten, zählte nicht. KI-Modelle verglichen die Bilder. Drei Kdenlive-Dateien öffneten wir wieder in Premiere. Die Clip-Pfade in den Kdenlive-Dateien funktionierten nicht, nicht einmal auf dem Mac, auf dem sie erstellt worden waren. Daher mussten wir Premiere erneut auf die Clips verweisen. Das werteten wir nicht als Fehler. Dies war der OpenTimelineIO-Import und -Export in Kdenlive 26.12.0 mit unseren 12 Timelines. Keine der 12 aus Premiere exportierten Timelines kam nach einer kleinen Bearbeitung in Kdenlive korrekt zurück. Neun sahen schon beim Öffnen in Kdenlive falsch aus, und die übrigen drei scheiterten erst zurück in Premiere, wo ihre Einstellungen kleiner waren. Für den Timeline-Austausch gaben wir FilmCraft einen halben Punkt. Bei unserem skriptgesteuerten Test auf einem Mac importierten wir eine selbst erstellte acht Sekunden lange OpenTimelineIO-Datei. FilmCraft behielt den Schnitt bei vier Sekunden bei, konnte die beiden Clips aber nicht verknüpfen, auch nicht, nachdem wir sie zuerst geladen hatten. Eine Rückrunde mit Premiere haben wir bei diesem Test nicht geprüft. FilmCraft kann SRT-Untertitel importieren und als separate SRT-Datei speichern. In der Webversion enthielten die exportierten MP4- und MOV-Dateien weiterhin Untertitel und Ton.\n\nIn Concat, Kdenlive und Shotcut prüften wir den Anfang, die Mitte und das Ende des 34,8 Sekunden langen Reisefilms auf Wasserzeichen. Außerdem nutzten wir FilmCrafts Kommandozeilenwerkzeug, um eine OpenTimelineIO-Datei aus Kdenlive zu öffnen und unseren Schnitt als XML und AAF zu speichern und erneut zu öffnen. CapCut und Shotcut stoppten wir getrennt von diesen Funktionsprüfungen. Andere Angaben zu Funktionen stammen aus der verlinkten Dokumentation, sofern die Zeile keinen separaten Test beschreibt.\n\nFür „Entwicklung“ zählten wir von Dezember 2025 bis November 2026 die Monate mit einer datierten öffentlichen Veröffentlichung. Für Concat sind drei volle Monate dokumentiert, für FilmCraft einer. Die Veröffentlichungsdaten der CapCut-Desktopversion konnten wir nicht verifizieren. Für Kdenlive gibt es keine Übersicht der Codeänderungen, denn die öffentliche Kopie, die wir auf GitHub gelesen haben, ist ein Mirror."
     },
     "cmp:capcut:row:captions.note": {
       "h": "bf26faf62e2c",
@@ -813,16 +717,16 @@
       "t": "Concats Anleitung deckt Green Screens ab; sein Farb-Key hinterließ Streifen um Türme an einem ungleichmäßigen blauen Himmel, und ein Green Screen selbst wurde dort nicht ausprobiert. Ultra Key in der Web-Edition von FilmCraft 0.21.1 entfernte einen flachen grünen Hintergrund von einer gezeichneten Form in Vorschau und MOV-Export, mit scharfer Kante intakt und weicher Kante verengt und leicht getönt. Haar und ungleichmäßiges Licht wurden nicht getestet."
     },
     "cmp:capcut:row:tts.note": {
-      "h": "093c25817575",
-      "t": "Kdenlives Handbuch beschreibt das Umwandeln von Sprache in Text. Wir konnten die umgekehrte Richtung in seinen Menüs oder in der Dokumentation nicht überprüfen."
+      "h": "b60c41e04d46",
+      "t": "Kdenlive wandelt Sprache in Text um, aber wir fanden weder im Handbuch noch im Quellcode ein Werkzeug für die umgekehrte Umwandlung."
     },
     "cmp:capcut:row:srt.note": {
       "h": "a6dff8602cd6",
       "t": "CapCuts Hilfe führt den SRT-Import nur auf Desktop und Web auf. Concat importiert und passt das Timing von Untertiteln an und exportiert korrigierte Untertitel; ungenutzte Zeilen müssen vor dem Export gekürzt werden, und eine Untertiteldatei, die länger als die Aufnahmen ist, hinterlässt am Ende Untertitel über Schwarz. Die Web-Edition von FilmCraft 0.21.1 importiert Untertitel und speichert beide in einer neuen SRT-Datei."
     },
     "cmp:capcut:row:exchange.note": {
-      "h": "4c29fb8a96dd",
-      "t": "Auf einem Mac öffnete Concat ein CapCut 10.0.0-Projekt mit allen drei Clips in Reihenfolge. Unter Linux überlebte ein bearbeiteter Titel das erneute Öffnen in einem separaten, von einem Skript erstellten CapCut-Formatprojekt. Wir fanden keine Möglichkeit, die bearbeitbare Timeline zurück zu CapCut zu senden. Shotcut exportiert eine Schnittliste. Kdenlives Handbuch führt OpenTimelineIO-Import und -Export auf. Keine unserer 12 Premiere-Timelines überlebte eine kleine Bearbeitung in Kdenlive intakt, und keine öffnete sich in FilmCrafts Web-Edition korrekt, wo Clips unverknüpft blieben. Ein Kdenlive-Export öffnete sich in FilmCrafts Befehlszeilentool mit leeren Titeln und fehlender Farbe; die umgekehrte Richtung wurde nicht ausprobiert."
+      "h": "0ba93b6aaba5",
+      "t": "Die Entwickler zweier Videowerkzeuge sagen, dass CapCut keine Timeline aus einem anderen Editor öffnen und keine eigene exportieren kann. Auf einem Mac öffnete Concat ein CapCut-10.0.0-Projekt mit allen drei Clips in der richtigen Reihenfolge. Unter Linux blieb ein bearbeiteter Titel erhalten, als wir ein separates, mit einem Skript erstelltes Projekt im CapCut-Format erneut öffneten. Wir fanden keine Möglichkeit, die bearbeitbare Timeline zurück an CapCut zu senden. Shotcut exportiert eine Schnittliste. Laut Handbuch unterstützt Kdenlive den OpenTimelineIO-Import und -Export. Keine unserer 12 Premiere-Timelines überstand eine kleine Bearbeitung in Kdenlive unverändert. In der Webversion von FilmCraft ließ sich keine korrekt öffnen, und die Clips blieben unverknüpft. Ein Kdenlive-Export ließ sich in FilmCrafts Kommandozeilenwerkzeug öffnen, aber Titel waren leer und Farben fehlten. Den umgekehrten Weg haben wir nicht getestet."
     },
     "cmp:capcut:fb[0].love": {
       "h": "08c0783fff5e",
@@ -964,6 +868,66 @@
       "h": "083bfb78bcc9",
       "t": "24. Dezember 2026 · Wir haben CapCut 10.0.0 und Shotcut 26.11.15 auf einem gemieteten Mac mini mit M4 und 16 GB, macOS 26.6.2 getestet. KI-Agenten richteten den Test ein und führten ihn aus. Wir verwendeten zehn generierte einminütige 1080p-Clips mit 25 Bildern pro Sekunde, jeder mit eigener Farbe, weißen Blöcken und Tönen, plus einen zehnminütigen WAV-Soundtrack: 11 Dateien, insgesamt 661.68 MB. In jeder App bauten wir dieselbe Bearbeitung von Hand, mit den Clips hintereinander, der Musik und einem Titel. Wir exportierten die erste Minute. Drei Runden. CapCut ging in den Runden 1 und 3 zuerst, Shotcut in Runde 2. Vor jeder Aufgabe stellten wir Projekt und Einstellungen wieder her und starteten die App erneut. Das Starten ist nicht in den Zeiten enthalten. Jede Zeit summiert die Wartezeiten der App selbst, ohne die Pausen zwischen unseren Klicks. Beim Öffnen begann die Uhr mit dem ersten Klick auf das jüngste Projekt. Für die Sprünge summieren wir acht Wartezeiten, jede von einem Klick auf die Timeline, bis die Vorschau aufhört, sich zu verändern. Die Uhr lief, bis sich im beobachteten Bereich nichts mehr veränderte. Beim Export lief sie bis zur letzten Änderung der fertigen Datei. Beide Vorschauen hatten dieselbe Größe, 628 × 353 Punkte, in voller Qualität und ohne kleinere Ersatzdateien. Wir verwendeten CapCut, ohne uns anzumelden. Hardware-Codierung und -Decodierung waren in beiden Apps eingeschaltet. CapCut hat sie standardmäßig eingeschaltet. In Shotcut sind beide standardmäßig ausgeschaltet, und wir schalteten sie ein. Beide Exporte waren 1080p H.264 mit 25 Bildern pro Sekunde, eingestellt auf 20 Mb/s, mit 44.1 kHz Ton. Ohne Audio lag der Durchschnitt des Videos bei 17.357 bis 17.360 Mb/s über die drei CapCut-Exporte und bei 19.001 Mb/s in jedem Shotcut-Export. Wir prüften Länge, Bilder und Ton jeder Datei, verglichen aber nicht die Bildqualität. Shotcuts Doppelklick zum Öffnen des Projekts umfasste 60 ms zwischen den Klicks. Wir wählten die Export-Einstellungen vorher, was Shotcut geholfen haben kann, indem sein Export-Panel vorab geöffnet wurde. In CapCut begann die Uhr mit der Tastenkombination für das Exportfenster, in Shotcut mit dem Klick auf den Export-Reiter. Der Titel ist in Shotcut kleiner und tiefer, weil wir den Standardstil jeder App beibehielten. Shotcuts Projekt tauchte auf, bevor seine Meldung „Opening“ verblasste. Die Meldung fügte über die drei Versuche 4.53 bis 5.03 Sekunden hinzu. In CapCut blieb ein Pluszeichen auf einer importierten Miniatur weitere 55 bis 67 Millisekunden sichtbar. Wir zählten beide Änderungen. Ein separater Leser, der keine Noten gesehen hatte, prüfte alle 12 Öffnungs- und abschließenden Importsequenzen. Der Timer stimmte in allen 12 mit dem letzten Bild des Lesers überein. Ohne die Meldung „Opening“ und das Hover-Plus ergeben sich CapCut 80.27 (B) und Shotcut 59.84 (C). Wenn man für alle 12 Schritte das früheste vollständige Bild des Lesers verwendet, einschließlich bevor die CapCut-Vorschau schärfer wurde, ergeben sich ebenfalls B und C. Beim Import haben wir das Dateifenster gemessen, bis die Liste aller 11 Dateien stillstand, und den Klick auf die erste Datei, bis sie ausgewählt war. Das Markieren aller 11 Dateien wurde in keiner App gemessen. Vor der ersten gezählten Runde überprüfte die Testleitung die Bilder und engte beide Prüfungen auf dieselben 11 Dateizeilen in jeder App ein. Nach der ersten Auswahl veränderte sich eine Ecke des Fensters später in 4 von 7 CapCut-Versuchen und in keinem von 7 Shotcut-Versuchen. In einem dieser vier Versuche bewegten sich auch Trennlinien. Das Ausschließen dieser Änderungen könnte CapCut begünstigen. Zwei Schaltflächen in diesem Fenster, „Import“ in CapCut und „New Folder“ in Shotcut, wurden kurz nach Erscheinen der Liste aktiv. Wir zählten das nicht, weil der nächste Schritt sie nicht verwendet. Der KI-Agent, der die Änderung vorschlug, hatte bereits Shotcuts Übungszeiten für das Playlist-Menü und Add Files sowie die von Shotcut für einen separaten Testexport angezeigte Dauer gesehen. Er sah keine CapCut-Zeiten oder gezählten Ergebnisse. Die Testleitung traf die Entscheidung, und separate Rezensenten berechneten die Punkte. Shotcut stürzte beim Schließen in allen 13 Einrichtungsdurchläufen ab, in denen wir es mit einem offenen Videoprojekt beendeten. Es stürzte in den 11 Durchläufen nicht ab, in denen wir das Projekt zuerst schlossen. In beiden Apps schlossen wir das Projekt also, bevor wir beendeten, außerhalb der Zeiten. Wir entdeckten keine Abstürze in den gezählten Runden. Wir können einen Absturz beim Schließen in CapCut nicht so zuverlässig von einem normalen Beenden unterscheiden wie in Shotcut, also könnten wir dort einige verpasst haben. In CapCut klickten wir vor dem Schließen des Projekts auch auf eine leere Stelle in der Titelleiste, weil ein kleines zusätzliches Fenster die Tastatur übernommen hatte. Das ist nicht in den Zeiten enthalten. Nach dem Import muss Shotcuts Projekt von Hand gespeichert werden. Das ist nicht in den Zeiten enthalten. Nach einem Export macht CapCut von selbst mit einer vertikalen Version weiter. Das beginnt, nachdem unsere Datei fertig ist, und ist nicht in den Zeiten enthalten. Bevor jemand die gezählten Zeiten öffnete, markierte ein anderer KI-Agent, der weder die Zeiten noch die Antworten unseres Timers kannte, das Ende aller 29 Übungsschritte anhand von Bildern. Er stimmte bei jedem mit dem Timer überein. Bevor jemand die gezählten Zeiten öffnete, überprüfte ein zweites KI-Modell das Testprogramm und beide Änderungen am Importtest. Der Timer ignoriert sehr kleine Farbunterschiede bis zu 6 von 255 Stufen. Wir prüften, was passieren würde, wenn jeder visuelle Schritt in einer oder beiden Apps weitere 17 oder 57 Millisekunden dauerte. Keine Note änderte sich. Wir schalteten automatische Updates in den eigenen Einstellungen des Mac aus, aber die Verwaltung der Mietfirma hält Update-Prüfungen und -Downloads eingeschaltet. Während der gezählten Runden lief keine Update-Prüfung. Während des Exports leistete CapCut in den Runden 1, 2 und 3 zwischen unseren Schritten 2.62, 2.61 und 2.60 Sekunden Hintergrundarbeit. Diese Zeit ist außerhalb der Bewertung. Wir maßen keine bei den anderen Aufgaben oder in Shotcut. 0.10 Sekunden für jede Aktion statt für jede Aufgabe zu geben, würde beide Noten unverändert lassen. Wir maßen Kdenlive 26.12.0 am 25. Dezember 2026 auf dem Mac mini, der am Vortag CapCut 10.0.0 und Shotcut 26.11.15 ausgeführt hatte, mit demselben Projekt, denselben Clips und denselben Export-Einstellungen. Es erledigte jede Aufgabe dreimal, und die mittlere Zeit zählt. Für die anderen beiden Apps ist ein Zehntel einer Sekunde pro Aufgabe frei, und für die Sprünge ein Zehntel einer Sekunde pro Sprung. Ein separater Leser prüfte Kdenlives Übungsbilder, ohne die Zeiten zu sehen. Wir warteten nicht, bis Kdenlive mit dem Zeichnen der Tonwelle fertig war, was es im Hintergrund tut. In CapCut und Shotcut war sie Teil des beobachteten Bereichs. Wenn das Öffnen des Projekts bis zum Zeichnen der Tonwelle gezählt hätte, 8.4 Sekunden im längsten Fall, bekäme Kdenlive 22.9, immer noch ein D. Beim Import läuft die Uhr, bis Kdenlives Ladehinweis verschwunden ist. Die Clips waren mindestens 4.6 Sekunden früher in der Liste. Ohne diesen Hinweis und zwei Fenster, die sich noch bewegten, dauert der Import 4.0 Sekunden und der Export 8.6, und Kdenlive bekommt 33.2, immer noch ein D. Mit beiden Änderungen zusammen bekommt es 28.2, ein D. In Kdenlive klickten wir auf OK, um die Dateien zu importieren, und dieser Klick zählt. Das Markieren aller 11 Dateien wurde in keiner App gemessen. Das Weglassen einer beliebigen Runde ändert keine Note. Kdenlive bekommt 27.0 bis 27.1. Der Leser stimmte in 10 von 13 Kdenlive-Übungsschritten mit unserer Uhr überein und hatte beide Prüfungsordner richtig. In den anderen drei wartete die Uhr auf den Ladehinweis oder ein sich bewegendes Fenster, wie oben. Andere Programme nutzten höchstens 6.1% des Prozessors, und die Apps lagen nie mehr als 5.0 Punkte auseinander. Wir zeichneten nicht auf, wie viel Prozessorzeit unsere eigenen Prüfungen in diesem Test beanspruchten. Wir legten zwei Serien beiseite, die vor jeder gezählten Runde stoppten, weil Kdenlive noch Clip-Bilder oder die Tonwelle zeichnete, als unser Tool sein Vergleichsbild aufnahm. Das war unsere Einrichtung. Kdenlive stürzte in den gezählten Runden nicht ab. Für CapCut und Shotcut war der Timer so eingestellt, dass er stoppte, wenn eine andere App übernahm, aber wir zeichneten nicht auf, ob etwas kurzzeitig das Fenster verdeckte. Für Kdenlive zeichneten wir nicht auf, ob etwas kurzzeitig das Fenster verdeckte.\n"
     },
+    "cmp:capcut:qa[0][0]": {
+      "h": "4fcf0d417f3d",
+      "t": "Ist CapCut wirklich kostenlos?"
+    },
+    "cmp:capcut:qa[0][1]": {
+      "h": "6ba56b69f1ac",
+      "t": "CapCut bietet einen kostenlosen Tarif. Laut Hilfeseite können Sie Pro-Effekte beim Bearbeiten ausprobieren, müssen sie vor dem Export aber entfernen oder ein Upgrade durchführen. Kostenlose 4K-Exporte im Web können ein Wasserzeichen enthalten."
+    },
+    "cmp:capcut:qa[0][2]": {
+      "h": "9870b2565a66",
+      "t": "CapCut fragt nach Pro"
+    },
+    "cmp:capcut:qa[1][0]": {
+      "h": "86169a3ecebd",
+      "t": "Welche Alternative erstellt Untertitel automatisch?"
+    },
+    "cmp:capcut:qa[1][1]": {
+      "h": "fdfa78131d02",
+      "t": "Laut ihren Anleitungen können Concat und Shotcut Sprache transkribieren, nachdem Sie ein Modell heruntergeladen haben. Kdenlive benötigt außerdem Python. In Concat können Sie einen Untertitelstil auswählen, bevor die Wörter auf der Timeline platziert werden. Für FilmCraft 0.21.1 benötigen Sie eine Untertiteldatei oder eingegebene Untertitel."
+    },
+    "cmp:capcut:qa[1][2]": {
+      "h": "d9aa5f00e4d7",
+      "t": "Concat-Anleitung zu automatischen Untertiteln"
+    },
+    "cmp:capcut:qa[2][0]": {
+      "h": "da23933a8ddc",
+      "t": "Kann ich meine CapCut-Projekte in einem anderen Editor öffnen?"
+    },
+    "cmp:capcut:qa[2][1]": {
+      "h": "e09ad429b02b",
+      "t": "Probieren Sie „Open project“ in Concat aus und wählen Sie den Projektordner selbst aus. Auf einem Mac öffnete Concat ein CapCut-10.0.0-Projekt mit allen drei Clips in der richtigen Reihenfolge. Unter Linux blieb ein bearbeiteter Titel erhalten, als wir ein separates, mit einem Skript erstelltes Projekt im CapCut-Format erneut öffneten. **Behalten Sie das Original.** Wir fanden keine Möglichkeit, eine bearbeitbare Timeline zurückzusenden."
+    },
+    "cmp:capcut:qa[2][2]": {
+      "h": "ca3f34db12d3",
+      "t": "Was Concat beim Import auslässt"
+    },
+    "cmp:capcut:qa[3][0]": {
+      "h": "e9e76d0ed49e",
+      "t": "Gibt es ein Open-Source-CapCut für iPhone?"
+    },
+    "cmp:capcut:qa[3][1]": {
+      "h": "72e9901b3504",
+      "t": "Wir fanden keinen aktuellen iPhone-Download für diese vier Alternativen. Concat bietet weiterhin eine Android-Version an. OpenReel führt eine iPhone-App auf, aber wir konnten nicht bestätigen, dass deren Code öffentlich ist. Wir haben sie nicht ausprobiert."
+    },
+    "cmp:capcut:qa[3][2]": {
+      "h": "4b5379839953",
+      "t": "OpenReel für iPhone"
+    },
+    "cmp:capcut:qa[4][0]": {
+      "h": "6b6cffccbf8d",
+      "t": "Kann ich CapCuts Musik anderswo in meinen Videos verwenden?"
+    },
+    "cmp:capcut:qa[4][1]": {
+      "h": "fec200b2cc16",
+      "t": "Prüfen Sie die Lizenz, bevor Sie die Musik übertragen. CapCuts US-Nutzungsbedingungen beschränken die Standard-Sounds auf die private, nicht kommerzielle Nutzung. Für kommerzielle Videos gilt die Lizenz für Commercial Sounds für CapCut, TikTok und TikTok for Business. Für andere Plattformen, einschließlich YouTube, benötigen Sie eine separate Genehmigung."
+    },
+    "cmp:capcut:qa[4][2]": {
+      "h": "cd45bdd17c1f",
+      "t": "CapCuts Lizenz für Musik und andere Inhalte"
+    },
     "gr:alternatives/capcut:CapCut:Compatibility.s": {
       "h": "a1031b091935",
       "t": "Wir haben nicht überprüft, wie sich Bearbeitungen an exportierten Videos und Untertiteln halten, wenn die Dateien zurück in CapCut gehen."
@@ -972,25 +936,9 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:alternatives/capcut:CapCut:Development.s": {
-      "h": "56421352e620",
-      "t": "Die gefundenen Veröffentlichungsdaten betreffen mobile Geräte, sodass uns kein vollständiger Datensatz für CapCut auf dem Desktop vorliegt."
-    },
-    "gr:alternatives/capcut:CapCut:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Kein öffentlicher Datensatz"
-    },
-    "gr:alternatives/capcut:CapCut:Features.s": {
-      "h": "6dd7e502d703",
-      "t": "Wir konnten nicht bestätigen, ob CapCut bearbeitbare Timelines mit anderen Editoren austauschen kann, und die Antwort könnte seine Note verändern."
-    },
-    "gr:alternatives/capcut:CapCut:Features.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:alternatives/capcut:Concat:Compatibility.s": {
-      "h": "c8e59c57accc",
-      "t": "Wir haben ein MP4 aus Concat in CapCut ausprobiert, mit von uns separat gelieferten Untertiteln, zu wenig, um eine Note zu vergeben."
+      "h": "29e951f6f47c",
+      "t": "Wir haben ein selbst in CapCut erstelltes Projekt getestet. Für eine Bewertung benötigen wir 10 von anderen veröffentlichte Projekte mit ihren Originalmedien."
     },
     "gr:alternatives/capcut:Concat:Compatibility.st": {
       "h": "f83d298e6751",
@@ -1005,34 +953,18 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/capcut:Concat:User feedback.s": {
-      "h": "cc5c53d8afac",
-      "t": "Wir haben weniger als 40 aus erster Hand stammende Meinungen über den Concat-Videoeditor überprüft, also haben wir das Nutzer-Feedback nicht benotet."
+      "h": "efd76d68fb17",
+      "t": "Wir fanden außerdem zwei aktuelle Erfahrungsberichte aus erster Hand. Das sind zu wenige für eine Bewertung."
     },
     "gr:alternatives/capcut:Concat:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
-    },
-    "gr:alternatives/capcut:FilmCraft:Compatibility.s": {
-      "h": "a1031b091935",
-      "t": "Wir haben nicht überprüft, wie sich Bearbeitungen an exportierten Videos und Untertiteln halten, wenn die Dateien zurück in CapCut gehen."
-    },
-    "gr:alternatives/capcut:FilmCraft:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "gr:alternatives/capcut:FilmCraft:Performance.s": {
       "h": "ad953cbc6f48",
       "t": "Wir haben FilmCraft im CapCut- und Shotcut-Test nicht gemessen."
     },
     "gr:alternatives/capcut:FilmCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
-    "gr:alternatives/capcut:Kdenlive:Compatibility.s": {
-      "h": "a1031b091935",
-      "t": "Wir haben nicht überprüft, wie sich Bearbeitungen an exportierten Videos und Untertiteln halten, wenn die Dateien zurück in CapCut gehen."
-    },
-    "gr:alternatives/capcut:Kdenlive:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     }

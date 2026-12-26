@@ -148,17 +148,9 @@
       "h": "77c9ffa1c576",
       "t": "Eine erfundene Harbor-Picknick-Notizseite in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält an und scrollt dann zurück nach oben."
     },
-    "alt:google-chrome:app:brave.slides[1].caption": {
-      "h": "2d35cada4411",
-      "t": "Die Harbor-Picknick-Seite ist erfunden."
-    },
     "alt:google-chrome:app:brave.slides[1].clip.alt": {
       "h": "77c9ffa1c576",
       "t": "Eine erfundene Harbor-Picknick-Notizseite in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält an und scrollt dann zurück nach oben."
-    },
-    "alt:google-chrome:app:brave.slides[1].clip.caption": {
-      "h": "2d35cada4411",
-      "t": "Die Harbor-Picknick-Seite ist erfunden."
     },
     "alt:google-chrome:app:brave.slides[2].alt": {
       "h": "24924880501c",
@@ -288,29 +280,13 @@
       "h": "a5115b13e8f0",
       "t": "Zwei Seiten nebeneinander in Zen, eine mit einem Foto der ganzen Erde und eine mit der Erde über dem Mond, und die Tabs in einer Seitenleiste links"
     },
-    "alt:google-chrome:app:zen.slides[0].caption": {
-      "h": "6888454c842b",
-      "t": "Beide Seiten in diesem Bild von Zen 1.27b sind erfunden."
-    },
-    "alt:google-chrome:app:zen.slides[0].credit.text": {
-      "h": "992d0fa3c3a0",
-      "t": "Fotos: The Blue Marble, NASA/Apollo 17 Crew. Earthrise, NASA/Bill Anders. Public Domain"
-    },
     "alt:google-chrome:app:zen.slides[1].alt": {
       "h": "4b10f76f9bc7",
       "t": "Eine erfundene Harbor-Home-Seite in Zen mit den Tabs in einer Seitenleiste links. Die Seite scrollt durch nummerierte Notizen nach unten, hält an und kehrt dann nach oben zurück."
     },
-    "alt:google-chrome:app:zen.slides[1].caption": {
-      "h": "8465721f6c42",
-      "t": "Die Harbor-Home-Seite ist erfunden."
-    },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
       "h": "4b10f76f9bc7",
       "t": "Eine erfundene Harbor-Home-Seite in Zen mit den Tabs in einer Seitenleiste links. Die Seite scrollt durch nummerierte Notizen nach unten, hält an und kehrt dann nach oben zurück."
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.caption": {
-      "h": "8465721f6c42",
-      "t": "Die Harbor-Home-Seite ist erfunden."
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "8975e4f1aa53",
@@ -397,8 +373,8 @@
       "t": "Zen-Release-Notes"
     },
     "alt:google-chrome:app:firefox.intro": {
-      "h": "6b818860ea33",
-      "t": "Firefox ist ein kostenloser Open-Source-Browser, der nicht auf der Chrome-Engine basiert. Er nutzt seine eigenen Add-ons, nicht den Chrome Web Store. Wir haben Firefox noch nicht ausprobiert."
+      "h": "ce7aec175141",
+      "t": "Firefox ist ein kostenloser Open-Source-Browser, der nicht auf der Chrome-Engine basiert. Er nutzt eigene Erweiterungen, nicht den Chrome Web Store."
     },
     "alt:google-chrome:app:firefox.rev.intro": {
       "h": "0ab55c331ac0",
@@ -521,136 +497,84 @@
       "t": "Nutzt Firefox-Add-ons statt Chrome-Erweiterungen."
     },
     "alt:google-chrome:cred[0].text": {
-      "h": "ba1a54435d3d",
-      "t": "Zen-Bild: Beide Seiten in diesem Bild von Zen 1.27b sind erfunden."
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "alt:google-chrome:cred[1].text": {
-      "h": "ae6cc96b7d15",
-      "t": "Bilder von Google Chrome und Brave: Aufgenommen in Google Chrome 159.0.8154.113 und Brave 1.101.68 mit einem erfundenen lokalen Magazin namens Larkhollow Journal (larkhollow.localhost). Das Shields-Panel von Brave zeigt 0 blockierte Einträge, weil es unsere eigene lokale Testseite ist und nicht misst, wie viel Brave blockiert."
-    },
-    "alt:google-chrome:cred[2].text": {
-      "h": "cc161fc6e9d0",
-      "t": "Foto: Sunrise Over Moraine Lake von Andrew Svk, Unsplash-Lizenz"
-    },
-    "alt:google-chrome:cred[3].text": {
-      "h": "35415c5c056f",
-      "t": "Foto: Matterhorn von Tingwei Zhang, Unsplash-Lizenz, zugeschnitten"
-    },
-    "alt:google-chrome:cred[4].text": {
-      "h": "2380c64b3b61",
-      "t": "Foto: Heceta Head Lighthouse, Carol M. Highsmith Archive, Library of Congress, zugeschnitten"
-    },
-    "orig:google-chrome:plans": {
-      "h": "97939fb1a9be",
-      "t": "Google Chrome ist auf Computern und Telefonen kostenlos. Einige seiner Gemini-Funktionen brauchen einen kostenpflichtigen Google AI Plan. Geprüft im Dezember 2026."
-    },
-    "orig:google-chrome:guideLink": {
-      "h": "0d57c3ca823d",
-      "t": "Beste Google-Chrome-Alternativen"
-    },
-    "orig:google-chrome:slides[0].alt": {
-      "h": "e9cbf3c155aa",
-      "t": "Google Chrome mit fünf Tabs oben, drei davon in einer blauen Tabgruppe „Winter trip“, mit einem erfundenen Larkhollow-Journal-Artikel und einem Foto eines Küstenleuchtturms"
-    },
-    "orig:google-chrome:perf.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen zeichnete eine Seite mit Miniaturansichten mehr als dreimal so schnell wie Chrome und Brave. Er beendete auch das lange Handbuch und die große Tabelle zuerst. Chrome und Brave lagen bei allen drei eng beieinander, trotz ihrer unterschiedlichen Noten."
-    },
-    "orig:google-chrome:perf.scope": {
-      "h": "7e2b39bc003a",
-      "t": "Drei Aufgaben, jeweils drei Runden auf einem gemieteten Mac mini."
-    },
-    "orig:google-chrome:perf.method": {
-      "h": "1accdc762480",
-      "t": "23. Dezember 2026 · Wir haben diese Tests auf einem gemieteten Mac ausgeführt, nicht auf einem eigenen: einem Mac mini mit M4, 16 GB und macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 und Zen 1.27.1b öffneten unsere eigenen, auf diesem Mac gespeicherten Testseiten in neuen, abgemeldeten Profilen. Jeder Browser nutzte einen normalen Tab. Das Zen-Fenster war kleiner als die anderen beiden, aber der getestete Bereich war in allen dreien gleich groß und vollständig sichtbar. Direkt vor und nach jeder Aufgabe prüften wir, dass nichts den gemessenen Fensterausschnitt verdeckte. Zen schaltet für auf dem Mac gespeicherte Seiten selbst einen Entwicklermodus ein. Wir schalteten ihn für unsere Testseite aus. Eine macOS-Meldung war während der Tests wahrscheinlich eingeblendet. Sie lag außerhalb aller drei Browserfenster. Wir wiederholten eine Runde, weil ein Software-Updater lief. Wir prüften alle drei Browser auf dieselbe Weise auf laufende Updater. Bei Chrome und Brave prüften wir außerdem, ob sich das eigene Protokoll des Updaters änderte. Diese zweite Prüfung gab es für Zen nicht. Wir haben diese Browser zweimal gemessen. Wir nutzen nur den zweiten Durchlauf, weil Zen im ersten Durchlauf die Seiten in kleinen Fenstern öffnete und ein Hinweis einen Teil der Seite verdeckte."
-    },
-    "orig:google-chrome:perf.limits": {
-      "h": "c100211f37ed",
-      "t": "Die Zeiten umfassen nicht das Starten eines Browsers, das Laden von Websites oder das Wechseln von Tabs. Eine Runde stoppte nach Chrome, weil ein Software-Updater lief. Wir zählen ihre Zeit nicht und wiederholten die ganze Runde."
-    },
-    "orig:google-chrome:perf.evidence": {
-      "h": "a6ed926ec758",
-      "t": "Alle Browser-Zeiten ansehen"
-    },
-    "orig:google-chrome:perf.short[037c963c4bac]": {
-      "h": "057e2f9a3e04",
-      "t": "Ein Handbuch öffnen"
-    },
-    "orig:google-chrome:perf.short[fabe42ebd372]": {
-      "h": "b6543be924e4",
-      "t": "Suchen und sortieren"
-    },
-    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
-      "h": "cfcfb09e5a4e",
-      "t": "Miniaturansichten zeichnen"
+      "h": "2a3cf956b3d0",
+      "t": "Im Shields-Bereich von Brave steht „0 blockiert“, weil dies unsere eigene Testseite ist."
     },
     "cmp:google-chrome:gridIntro": {
-      "h": "2410ea3a46d1",
-      "t": "Brave deckt das meiste ab, was Chrome kann, und fügt die Blockierung hinzu, die Chrome auslässt. Was er nicht kopieren kann, ist das Google-Konto. Zen ist eine andere Browserart: stark beim Organisieren von Tabs, aber ohne Telefon-App. Firefox steht nicht in dieser Tabelle, weil wir ihn noch nicht Funktion für Funktion verglichen haben."
+      "h": "08275bddeb5f",
+      "t": "Brave bietet die meisten Funktionen von Chrome und ergänzt den Schutz vor Inhalten, die Chrome durchlässt. Was Brave nicht übernehmen kann, ist das Google-Konto. Zen ist eine andere Art von Browser: stark beim Organisieren von Tabs, aber ohne Smartphone-App. Firefox bietet Mozillas Erweiterungen und Synchronisierung, mit einer anderen Oberfläche."
     },
     "cmp:google-chrome:takeaway": {
       "h": "474a0fd1b874",
       "t": "Bleiben Sie bei Chrome, wenn Ihre Passwörter, Ihr Telefon und Ihre Arbeit alle über ein Google-Konto laufen oder wenn ein Arbeitgeber Ihren Browser verwaltet.\n\nWechseln Sie zu Brave, wenn Sie vor allem die Werbung loswerden wollen. **Er installiert Erweiterungen aus dem Chrome Web Store**, und Sie können Chrome installiert lassen, während Sie die Seiten prüfen, auf die Sie sich verlassen.\n\nWechseln Sie zu Zen, wenn Ihr eigentliches Problem zu viele Tabs sind und Sie hauptsächlich an einem Computer arbeiten. Wenn Sie Videos im Browser streamen, prüfen Sie Ihre Dienste zuerst in Version 1.28b oder neuer."
     },
     "cmp:google-chrome:method": {
-      "h": "c482eee3cf5a",
-      "t": "Zuletzt aktualisiert im Dezember 2026. Die Funktionstabelle umfasst Google Chrome, Brave und Zen. Wir nutzten die Websites, Dokumentation, Release Notes und den öffentlichen Code der Hersteller sowie unabhängige Anleitungen. Wir haben die Zen-Profile selbst in Zen 1.27.1b auf einem Mac geprüft. Wo wir dort keine Antwort fanden, sagen wir das.\n\nEin Gemini-Modell half dabei, die Nutzerbewertungen auf dieser Seite einzuordnen. Sein Hersteller, Google, macht auch Google Chrome.\n\nGoogle Chrome ist eine Marke von Google LLC. Diese Anleitung wird in keiner Weise von Google unterstützt oder ist mit Google verbunden."
+      "h": "bbb7fa4a7171",
+      "t": "Zuletzt aktualisiert im Dezember 2026. Die Funktionstabelle vergleicht Google Chrome, Brave, Zen und Firefox. Wir haben die Websites der Anbieter, Dokumentationen, Versionshinweise und öffentlichen Quellcode sowie unabhängige Anleitungen herangezogen. Die Profile in Zen haben wir selbst in Zen 1.27.1b auf einem Mac geprüft. Wo wir keine Antwort finden konnten, sagen wir das.\n\nEin Gemini-Modell hat uns dabei geholfen, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, der Anbieter des Modells, entwickelt auch Google Chrome.\n\nGoogle Chrome ist eine Marke von Google LLC. Dieser Ratgeber wird weder von Google unterstützt noch besteht eine Verbindung zu Google."
     },
     "cmp:google-chrome:row:chrome-web-store-extensions.note": {
-      "h": "bd31459968d5",
-      "t": "Zen: Er nutzt Firefox-Add-ons."
+      "h": "6f17571866a4",
+      "t": "Zen: Nutzt Firefox-Erweiterungen. Firefox: eigene Erweiterungen, nicht den Chrome Web Store."
     },
     "cmp:google-chrome:row:google-account-passwords-bookmarks-and-tabs.note": {
-      "h": "565eb687f803",
-      "t": "Brave synchronisiert über seinen eigenen Dienst, und Zen nutzt ein Mozilla-Konto."
+      "h": "8916ba8a621e",
+      "t": "Brave synchronisiert über einen eigenen Dienst, Zen nutzt ein Mozilla-Konto. Firefox: stattdessen mit einem Mozilla-Konto."
     },
     "cmp:google-chrome:row:translate.note": {
-      "h": "9bc22ad38463",
-      "t": "Chrome, Brave und Zen übersetzen eine ganze Seite ohne Add-on."
+      "h": "b3b652cada9a",
+      "t": "Chrome, Brave, Zen und Firefox können ganze Seiten ohne Erweiterung übersetzen. Firefox übersetzt auf Ihrem Gerät."
+    },
+    "cmp:google-chrome:row:import-your-bookmarks.note": {
+      "h": "c9f248a01458",
+      "t": "Firefox importiert Lesezeichen aus Chrome mit seinem Importassistenten."
     },
     "cmp:google-chrome:row:profiles.note": {
-      "h": "5d73057dea34",
-      "t": "Chrome hält Lesezeichen, Verlauf und Anmeldungen getrennt. In Zen hatte jedes Profil eigene Lesezeichen und einen eigenen Verlauf, und eine erfundene Anmeldung auf einer lokalen Seite blieb nach einem Neustart in jedem Profil getrennt. Wir haben nicht alle drei bei Brave bestätigt, Zen-Anmeldungen auf echten Seiten getestet oder Zen-Profile über ein Menü gewechselt."
+      "h": "d036f9ee8e95",
+      "t": "Chrome hält Lesezeichen, Verlauf und Anmeldungen getrennt. Auch in Brave-Profilen bleiben Lesezeichen, Verlauf und Anmeldungen jeweils getrennt. Firefox legt für jedes Profil ein eigenes Profilverzeichnis an und speichert dort die zugehörigen Daten. In Zen hatte jedes Profil eigene Lesezeichen und einen eigenen Verlauf. Eine erfundene Anmeldung auf einer lokalen Seite blieb nach einem Neustart in jedem Profil getrennt. Wir haben Anmeldungen bei echten Websites in Zen nicht getestet und Zen-Profile nicht über ein Menü gewechselt."
     },
     "cmp:google-chrome:row:tab-groups.note": {
-      "h": "554897ecba1a",
-      "t": "Chrome und Brave nennen sie Tabgruppen. Zen nennt sie Ordner und heftet die darin platzierten Tabs an."
+      "h": "7557cabb23c6",
+      "t": "Chrome und Brave nennen sie Tab-Gruppen. Zen nennt sie Ordner und heftet die darin abgelegten Tabs an. Firefox: benannte Gruppen mit Farbcodierung, direkt integriert."
     },
     "cmp:google-chrome:row:reading-list.note": {
-      "h": "756b76874a79",
-      "t": "Chrome und Brave haben eine separate Leseliste für später zu lesende Seiten. Zen speichert Lesezeichen. Eine separate Leseliste haben wir nicht bestätigt."
+      "h": "b42092409cf0",
+      "t": "Chrome und Brave bieten eine separate Leseliste für Seiten, die Sie später lesen möchten. Im Zen-Handbuch sind nur Lesezeichen beschrieben, keine separate Leseliste. Firefox hat keine separate Leseliste: Der Pocket-Dienst wurde am 8. Juli 2025 eingestellt. Verwenden Sie stattdessen Lesezeichen."
     },
     "cmp:google-chrome:row:ads-blocked-from-the-start.note": {
-      "h": "4b8bcca32dfe",
-      "t": "Google Chrome: Nur sehr aufdringliche Werbung. Zen wählt uBlock Origin, ein kostenloses Add-on, während der Einrichtung voraus, wenn verfügbar. Sie können ablehnen."
+      "h": "5f1c67b0ff00",
+      "t": "Google Chrome: Nur sehr aufdringliche Werbung. Firefox: Bekannte Tracker werden automatisch blockiert, für die Werbung selbst brauchen Sie jedoch eine Erweiterung. Zen wählt bei der Einrichtung uBlock Origin vor, eine kostenlose Erweiterung, sofern sie verfügbar ist. Sie können ablehnen."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "ae780fbf9912",
-      "t": "Google sagt, Chrome unterstützt Widevine, die Komponente, die Netflix für geschützte Videos nutzt. Brave sagt, es fragt vor der Installation von Widevine. Zen sagt, 1.28b spielt geschützte Videos ab. Wir haben das nicht getestet."
+      "h": "1557569a8dd0",
+      "t": "Google zufolge unterstützt Chrome Widevine, die Komponente, die Netflix für geschützte Videos verwendet. Brave gibt an, vor der Installation von Widevine nachzufragen. Laut Zen spielt Version 1.28b geschützte Videos ab. Google führt Firefox Browser als Widevine-kompatibel auf. Wir haben die Wiedergabe in keinem der Browser getestet."
     },
     "cmp:google-chrome:row:private-windows.note": {
-      "h": "48a667389124",
-      "t": "Brave: mit einem optionalen Tor-Fenster."
+      "h": "dd23d59fb0de",
+      "t": "Brave: mit einem optionalen Tor-Fenster. Firefox: Private Fenster löschen beim Schließen Ihren Verlauf und Tracking-Cookies."
     },
     "cmp:google-chrome:row:sync-between-computers.note": {
-      "h": "5a279e536bb0",
-      "t": "Google Chrome: mit einem Google-Konto. Brave: mit einem privaten Sync-Code. Zen: mit einem Mozilla-Konto."
+      "h": "7bb1679eaa57",
+      "t": "Google Chrome: mit einem Google-Konto. Brave: mit einem privaten Synchronisierungscode. Zen: mit einem Mozilla-Konto. Firefox: mit einem kostenlosen Mozilla-Konto; synchronisierte Daten werden auf Mozillas Servern verschlüsselt."
     },
     "cmp:google-chrome:row:vertical-tabs.note": {
-      "h": "d14785e5002c",
-      "t": "Zen: Es ist das einzige Layout."
+      "h": "6a5da51402ad",
+      "t": "Zen: Das ist die einzige Anordnung. Firefox: in der Seitenleiste."
     },
     "cmp:google-chrome:row:two-pages-side-by-side.note": {
-      "h": "a064a52c7f58",
-      "t": "Zen: bis zu vier."
+      "h": "b55e363466e9",
+      "t": "Zen: bis zu vier. Firefox: Split View, ab Firefox 149."
     },
     "cmp:google-chrome:row:the-original-ublock-origin.note": {
-      "h": "82793d97b2f8",
-      "t": "Brave: aus Braves eigenen Einstellungen. Zen bietet an, das vollständige uBlock Origin während der Einrichtung zu installieren."
+      "h": "6dd8dddb7a2c",
+      "t": "Brave: über die Einstellungen von Brave. Zen bietet bei der Einrichtung an, das vollständige uBlock Origin zu installieren. Firefox: Installieren Sie das originale uBlock Origin über Mozillas Erweiterungsseite."
     },
     "cmp:google-chrome:row:built-in-ai-assistant.note": {
-      "h": "be3c80ec2e05",
-      "t": "Google Chrome: Gemini. Brave: Leo. Zen schaltet den Chatbot ab, der mit Firefox kommt."
+      "h": "3a73f8347b7c",
+      "t": "Google Chrome: Gemini. Brave: Leo. Zen deaktiviert den Chatbot, der mit Firefox mitgeliefert wird. Firefox: Wählen Sie ChatGPT, Claude, Gemini oder einen anderen Anbieter in der Seitenleiste aus und deaktivieren Sie die Funktion in den Einstellungen."
     },
     "cmp:google-chrome:fb[0].love": {
       "h": "0cb195343ca9",
@@ -747,6 +671,102 @@
     "cmp:google-chrome:trial.method": {
       "h": "1accdc762480",
       "t": "23. Dezember 2026 · Wir haben diese Tests auf einem gemieteten Mac ausgeführt, nicht auf einem eigenen: einem Mac mini mit M4, 16 GB und macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 und Zen 1.27.1b öffneten unsere eigenen, auf diesem Mac gespeicherten Testseiten in neuen, abgemeldeten Profilen. Jeder Browser nutzte einen normalen Tab. Das Zen-Fenster war kleiner als die anderen beiden, aber der getestete Bereich war in allen dreien gleich groß und vollständig sichtbar. Direkt vor und nach jeder Aufgabe prüften wir, dass nichts den gemessenen Fensterausschnitt verdeckte. Zen schaltet für auf dem Mac gespeicherte Seiten selbst einen Entwicklermodus ein. Wir schalteten ihn für unsere Testseite aus. Eine macOS-Meldung war während der Tests wahrscheinlich eingeblendet. Sie lag außerhalb aller drei Browserfenster. Wir wiederholten eine Runde, weil ein Software-Updater lief. Wir prüften alle drei Browser auf dieselbe Weise auf laufende Updater. Bei Chrome und Brave prüften wir außerdem, ob sich das eigene Protokoll des Updaters änderte. Diese zweite Prüfung gab es für Zen nicht. Wir haben diese Browser zweimal gemessen. Wir nutzen nur den zweiten Durchlauf, weil Zen im ersten Durchlauf die Seiten in kleinen Fenstern öffnete und ein Hinweis einen Teil der Seite verdeckte."
+    },
+    "cmp:google-chrome:trial.gn[Firefox]": {
+      "h": "bc3674a5c4c8",
+      "t": "Die Note von Firefox stammt aus einem separaten Linux-Test mit Brave, Zen und Chromium. Brave und Zen behalten ihre Mac-Noten."
+    },
+    "cmp:google-chrome:add[0].summary": {
+      "h": "cba37f190cc5",
+      "t": "Firefox erhielt in unserem separaten Linux-Test die Note A. Seine mittleren Zeiten lagen bei allen drei Aufgaben höchstens 51 Millisekunden von Zens Zeiten entfernt. Zur Einordnung zeigen wir die Linux-Zeiten von Brave, Zen und Chromium. Chrome, Brave und Zen behalten ihre Mac-Noten."
+    },
+    "cmp:google-chrome:add[0].method": {
+      "h": "6dccfbdea4d5",
+      "t": "26. Dezember 2026 · Wir haben Firefox 162.0.2, Brave 1.101.68, Zen 1.28b und Debian Chromium 156.0.8078.159 auf einem Linux-Rechner getestet (Ubuntu 24.04.5, 16 virtuelle CPUs, 64 GB Arbeitsspeicher). Bei vier Durchläufen pro Aufgabe war jeder Browser einmal zuerst an der Reihe. Wir haben dieselben drei Aufgaben auf einer lokalen Seite in frischen Profilen gemessen. Die Browser haben ohne Grafikkarte softwarebasiert gerendert. Das kann sich auf jeden Browser anders auswirken, daher lassen sich die Linux-Zeiten nicht mit den Mac-Zeiten vergleichen. Firefox renderte die Vorschaubilder in 663 bis 814 Millisekunden. Seine Note blieb gleich, wenn wir einen beliebigen Durchlauf wegließen."
+    },
+    "cmp:google-chrome:qa[0][0]": {
+      "h": "72c3d3e5ab5c",
+      "t": "Kann ich alles mitnehmen?"
+    },
+    "cmp:google-chrome:qa[0][1]": {
+      "h": "5e7820b2a0e5",
+      "t": "Die Anbieter von Brave geben an, dass sich Lesezeichen aus Chrome importieren lassen. Laut den Versionshinweisen von Zen lassen sich Lesezeichen und Verlauf aus Chrome importieren.\n\nWenn Sie Zen wählen, suchen Sie für jede Erweiterung nach einer Firefox-Version, bevor Sie sich entscheiden. **Beginnen Sie mit Ihrem Passwortmanager und allen Tools für die Arbeitsanmeldung**, denn diese könnten Sie sonst ausbremsen.\n\nSie können auch die in Ihrem Google-Konto gespeicherten Passwörter in einer Datei sichern. Öffnen Sie in Chrome den Google Passwortmanager, dann die Einstellungen, und wählen Sie neben „Passwörter exportieren“ die Option „Datei herunterladen“. Jeder, der die Datei öffnet, kann sie lesen. Löschen Sie sie daher, sobald Sie fertig sind.\n\nDas Smartphone wird leicht vergessen. **Wenn Ihre Lesezeichen und Tabs überall übereinstimmen sollen, verwenden Sie auf beiden Geräten denselben Browser.** Laut den Anbietern lässt sich Brave mit Smartphones synchronisieren. Zen hat keine Smartphone-App, aber laut seinen Anbietern klappt die Synchronisierung über ein kostenloses Mozilla-Konto, das auch Firefox auf Ihrem Smartphone nutzen kann."
+    },
+    "cmp:google-chrome:qa[0][2]": {
+      "h": "a732a82b4c33",
+      "t": "Googles Anleitung zum Exportieren von Passwörtern"
+    },
+    "cmp:google-chrome:qa[1][0]": {
+      "h": "6a41d0e53ad1",
+      "t": "Was kosten sie?"
+    },
+    "cmp:google-chrome:qa[1][1]": {
+      "h": "f8513743480a",
+      "t": "Alle vier Browser sind kostenlos. Brave verkauft optionale Zusatzangebote, darunter ein VPN für $9.99 im Monat und Brave Origin für einmalig $59.99 (unter Linux kostenlos). Einige Gemini-Funktionen in Chrome erfordern einen kostenpflichtigen Google AI-Tarif."
+    },
+    "cmp:google-chrome:qa[1][2]": {
+      "h": "c2bca65324a6",
+      "t": "Was Brave Origin kostet"
+    },
+    "cmp:google-chrome:qa[2][0]": {
+      "h": "ac3d600c7673",
+      "t": "Funktionieren meine Chrome-Erweiterungen auch in Brave?"
+    },
+    "cmp:google-chrome:qa[2][1]": {
+      "h": "2298e0c52814",
+      "t": "Ja. Brave installiert sie über den Chrome Web Store und gibt an, dass dort alle Erweiterungen funktionieren, die auch mit Chrome funktionieren."
+    },
+    "cmp:google-chrome:qa[2][2]": {
+      "h": "148dd6e284c7",
+      "t": "Braves Vergleich mit Chrome"
+    },
+    "cmp:google-chrome:qa[3][0]": {
+      "h": "ebb188668dbc",
+      "t": "Kann ich uBlock Origin weiterhin verwenden?"
+    },
+    "cmp:google-chrome:qa[3][1]": {
+      "h": "c819a1fc10c7",
+      "t": "Nicht das originale uBlock Origin in Chrome. Brave bietet es in den Erweiterungseinstellungen an. Zen bietet bei der Einrichtung an, das vollständige uBlock Origin zu installieren. Chrome-Nutzer können uBlock Origin Lite installieren, das weniger kann."
+    },
+    "cmp:google-chrome:qa[3][2]": {
+      "h": "84c2c546dfb6",
+      "t": "Googles Zeitplan für ältere Erweiterungen"
+    },
+    "cmp:google-chrome:qa[4][0]": {
+      "h": "6e0ee5d7f708",
+      "t": "Was mache ich, wenn eine Website in Brave nicht funktioniert?"
+    },
+    "cmp:google-chrome:qa[4][1]": {
+      "h": "ecac08a66619",
+      "t": "Klicken Sie in der Adressleiste auf den Löwen und deaktivieren Sie Shields für diese Website. Aktivieren Sie Shields wieder, wenn Sie fertig sind."
+    },
+    "cmp:google-chrome:qa[4][2]": {
+      "h": "a9fd1524e655",
+      "t": "So funktioniert Brave Shields"
+    },
+    "cmp:google-chrome:qa[5][0]": {
+      "h": "7973b525d9b6",
+      "t": "Ist Brave privater als Chrome?"
+    },
+    "cmp:google-chrome:qa[5][1]": {
+      "h": "f0b4d24f83dc",
+      "t": "Standardmäßig ja. Brave zufolge blockiert Shields standardmäßig Werbung und Tracker von Drittanbietern und hilft dabei, Fingerprinting zu verhindern. Bei Websites, bei denen Sie sich anmelden, sind Sie weiterhin sichtbar."
+    },
+    "cmp:google-chrome:qa[5][2]": {
+      "h": "a9fd1524e655",
+      "t": "So funktioniert Brave Shields"
+    },
+    "cmp:google-chrome:qa[6][0]": {
+      "h": "c14183e83482",
+      "t": "Kann ich Chrome und Brave gleichzeitig verwenden?"
+    },
+    "cmp:google-chrome:qa[6][1]": {
+      "h": "117dfe74c114",
+      "t": "Ja. Sie haben getrennte Profile. Wenn Sie einen der beiden ausprobieren, ändert sich im anderen nichts."
+    },
+    "cmp:google-chrome:qa[6][2]": {
+      "h": "148dd6e284c7",
+      "t": "Braves Vergleich mit Chrome"
     },
     "cmp:google-chrome:link[0]": {
       "h": "797a6f7152ac",
