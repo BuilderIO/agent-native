@@ -45,6 +45,7 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 - Prefer what we saw by using the app or reading its code to “according to its docs”. Keep the attribution until someone has checked, and never present a claim from the docs as something we tested.
 - A picture or clip must show what its heading and text claim, at a size people can read on the page. Use a clip for motion and a still for a result.
 - Use polished, realistic examples instead of test files.
+- For before-and-after videos across mods, listings and guides, hold the original view, then reveal the result with a smooth left-to-right wipe (about 0.65 seconds). Hold the result longer. Match the canvas, zoom and theme, keep the menus closed and check readability at card and page sizes. Show real motion when the action itself teaches the reader something.
 - Keep questions and answers on the left and illustrations on the right throughout desktop reviews. On phones, stack the answer before its visual.
 - Spread illustrated sections among the text-only ones where the order still makes sense, such as first and third of five. Keep a sequence that builds on itself, and keep each picture with the text it supports.
 - Leave out notes that don’t help a reader decide, such as which build a picture came from. Keep warnings, sources, dates and required credits. If a picture shows something a mod adds, name the mod where you describe that feature.
