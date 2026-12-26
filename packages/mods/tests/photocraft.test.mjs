@@ -166,11 +166,28 @@ test("status alone settles setup and a missing answer allows retry", async (t) =
 test("disconnect settles both an active fill and a cutout request", async (t) => {
   const e = editor(t);
   e.status(true, true);
-  e.fill();
+  const fill = e.api.imageEdit.edit({
+    id: randomUUID(),
+    imagePng: Uint8Array.of(1).buffer,
+    maskPng: Uint8Array.of(2).buffer,
+    prompt: "",
+  });
   const pending = e.api.cutout.status();
+  assert.equal(e.edits().length, 1);
   e.close();
+  await assert.rejects(fill, (reason) => reason === "not_connected");
   assert.equal((await pending).error, "unavailable");
+});
+
+test("disconnect clears the fill provider and ignores a late image", async (t) => {
+  const e = editor(t);
+  e.status(true, true);
+  e.fill();
+  const { id } = e.edits()[0];
+  e.close();
+  e.reply(id, { imagePng: Uint8Array.of(9).buffer });
   await settle();
-  assert.equal(e.api.fillResult(), "not_connected");
+  assert.equal(e.api.fillProvider(), "");
+  assert.equal(e.api.fillResult(), "");
   assert.equal(e.api.takeFill(), undefined);
 });
