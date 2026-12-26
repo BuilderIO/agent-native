@@ -321,7 +321,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   wordcraft: {
     alternative: "Microsoft Word",
     overview:
-      "WordCraft is a free, open-source alternative to Microsoft Word for letters, essays, reports and longer documents. Familiar ribbon controls and Word document support make it easy to pick up an existing project.",
+      "WordCraft is a free, open-source word processor for solo writers who want Word’s familiar ribbon and tracked changes. You’ll need to exchange drafts to work with someone else.",
     features: [
       "Write letters, essays and reports",
       "Organize a draft into sections",
@@ -333,7 +333,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   gridcraft: {
     alternative: "Microsoft Excel",
     overview:
-      "GridCraft is a free, open-source alternative to Microsoft Excel for organizing data and calculating results. Build a budget or compare sales across months, with formulas and charts tied to the cells behind them.",
+      "GridCraft is a free, open-source spreadsheet editor for personal budgets and sales reports. It opens Excel workbooks with familiar tools for formulas and charts, but it can’t run Excel macros.",
     features: [
       "Organize data in a spreadsheet",
       "Calculate results with formulas",
@@ -589,7 +589,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   figcraft: {
     alternative: "Figma",
     overview:
-      "FigCraft is a free, open-source alternative to Figma for designing websites and apps. Lay out screens side by side, then turn them into a clickable prototype to test a journey like signing up before anyone writes code.",
+      "FigCraft is a free, open-source alternative to Figma for people designing websites and apps on their own. You can work offline and link screens into a clickable prototype, but a team that edits together live will need Figma.",
     features: [
       "Design websites and app screens",
       "Lay out screens side by side",
