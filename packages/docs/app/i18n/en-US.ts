@@ -901,7 +901,7 @@ const enUS = {
       "notecraft-find-broken-links":
         "Find links to missing pages in the part of your notebook you’re searching.",
       "mailcraft-split-inbox":
-        "Try Direct and Lists tabs in MailCraft’s sample inbox. This edition can import saved mail locally but can’t sync with Gmail or Outlook.",
+        "Try Direct and Lists tabs in MailCraft’s sample inbox. You can import saved .eml and .mbox files, but you can’t connect a live inbox here.",
       "mailcraft-check-audience":
         "Highlight recipients added since the previous reply alongside external and lookalike checks on Reply All.",
       "figcraft-explode-layers":
