@@ -19,10 +19,10 @@ export const figcraft: AppGuide = {
   description:
     "FigCraft is a free, open-source design app that runs offline. It covers drawing, prototypes and developer handoff, but a Figma copy can lose notes and pattern fills.",
   intro:
-    "If you know Figma, drawing a frame and linking it to the next screen will feel familiar in FigCraft. The bigger question is whether your team can work with the files you send back.",
+    "FigCraft lets you design websites and prototype apps offline for free. It works best for solo projects where nobody needs an editable Figma file.",
   verdict: {
     intro:
-      "If you’re used to Figma, the tools feel familiar and you can design offline. **The bigger adjustment comes when you share work with a team or send designs back to Figma.**",
+      "FigCraft is a free app for designing websites and building clickable prototypes offline. **It suits solo designers better than teams** who need to edit together or share components across files.",
     good: [
       "**Try a flow before you build it.** Link your screens and click through them to spot a missing step.",
       "**Change a repeated part once.** Edit the main component and its linked copies follow.",
@@ -30,7 +30,7 @@ export const figcraft: AppGuide = {
     ],
     bad: [
       "**A Figma copy can lose part of the design.** Icons can disappear, and FigCraft says its Figma export leaves out comments, measurements, developer notes and pattern fills.",
-      "**Don’t plan on designing together live in the Agent-Native web edition.** FigCraft says its web edition can’t host a session, and the Agent-Native version blocks outside servers.",
+      "**You’ll need to take turns.** The version Get installs can’t host a live session or connect to an outside team server.",
       "**Figma’s plugins won’t run.** Before switching, check how you’d handle the jobs you use them for.",
     ],
   },
@@ -57,7 +57,7 @@ export const figcraft: AppGuide = {
   headline: "How does FigCraft feel next to Figma?",
   body: "**If you know Figma, you’ll feel at home drawing frames and linking screens.** Select a button and you’ll find its size, position and corner radius in the panel on the right.",
   result:
-    "The Agent-Native web edition has no live shared canvas or shared component library. You pass files back and forth, so agree on who has the current copy.",
+    "Sharing work takes more planning than in Figma. When you pass files back and forth, agree on who has the current copy.",
   snag: "FigCraft is still an alpha. Keep backups of anything a client is waiting for.",
   comparison: "Features",
   tradeoff:
@@ -228,7 +228,7 @@ export const figcraft: AppGuide = {
     {
       kind: "story",
       id: "change-every-button",
-      heading: "How easy is it to update a design?",
+      heading: "Can you update a button everywhere it appears?",
       blocks: [
         {
           text: [
@@ -349,7 +349,7 @@ export const figcraft: AppGuide = {
     ],
     [
       "Does FigCraft work offline?",
-      "**Yes.** You can design offline and keep your files on your computer. Sharing online sends information to a server.",
+      "**Yes, you can design offline and keep your files on your computer.** Sharing online sends information to a server.",
       "FigCraft’s project page",
       fc + "README.md",
     ],

@@ -589,7 +589,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   figcraft: {
     alternative: "Figma",
     overview:
-      "FigCraft is a free, open-source alternative to Figma for designing websites and apps. Lay out screens side by side, then turn them into a clickable prototype to test a journey like signing up before anyone writes code.",
+      "FigCraft is a free, open-source alternative to Figma for people designing websites and apps on their own. You can work offline and link screens into a clickable prototype, but a team that edits together live will need Figma.",
     features: [
       "Design websites and app screens",
       "Lay out screens side by side",
