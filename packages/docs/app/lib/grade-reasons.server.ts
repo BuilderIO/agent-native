@@ -669,6 +669,7 @@ export const gradeReasons: Partial<
       },
     },
     FigCraft: {
+      Performance: checkingDesign(),
       Compatibility: {
         sentence:
           "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. That’s too few to grade compatibility.",
@@ -682,6 +683,7 @@ export const gradeReasons: Partial<
       },
     },
     OpenPencil: {
+      Performance: checkingDesign(),
       Compatibility: {
         sentence:
           "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. That’s too few to grade compatibility.",
@@ -1649,6 +1651,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/pitch": {
     DeckCraft: {
+      Performance: checkingSlides(),
       Compatibility: {
         sentence:
           "We give a letter only when at least 20 files have a clear result. Here 19 did.",
@@ -1661,6 +1664,7 @@ export const gradeReasons: Partial<
       },
     },
     "Open Slide": {
+      Performance: checkingSlides(),
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
@@ -2045,6 +2049,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/tinypng": {
     Squoosh: {
+      Performance: checkingImages(),
       Compatibility: {
         sentence:
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
@@ -2069,6 +2074,7 @@ export const gradeReasons: Partial<
       },
     },
     MAZANOKE: {
+      Performance: checkingImages(),
       Compatibility: {
         sentence:
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
@@ -2681,6 +2687,7 @@ export const gradeReasons: Partial<
   },
   "reviews/figcraft": {
     FigCraft: {
+      Performance: checkingDesign(),
       Compatibility: {
         sentence:
           "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. That’s too few to grade compatibility.",
@@ -3351,6 +3358,7 @@ export const gradeReasons: Partial<
       },
     },
     OpenPencil: {
+      Performance: checkingDesign(),
       Compatibility: {
         sentence:
           "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. That’s too few to grade compatibility.",
@@ -3554,6 +3562,7 @@ export const gradeReasons: Partial<
   },
   "reviews/squoosh": {
     Squoosh: {
+      Performance: checkingImages(),
       Compatibility: {
         sentence:
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
@@ -3878,6 +3887,33 @@ function checkingAutoCAD(): NonNullable<GradeReasons["Performance"]> {
         "Speed doesn’t count toward Overall for AutoCAD and CADCraft right now, because we’re checking that test again. That’s the only reason AutoCAD’s grade went up and CADCraft’s went down.",
     },
   };
+}
+
+function checkingPair(
+  first: string,
+  second: string,
+  key: string,
+): NonNullable<GradeReasons["Performance"]> {
+  return {
+    sentence: `We’re checking our speed test of ${first} and ${second} again, so we’ve removed their speed grades for now.`,
+    status: "Not graded",
+    overallNote: {
+      key,
+      english: `Speed doesn’t count toward Overall for ${first} and ${second} right now, because we’re checking that test again. That’s the only reason their overall scores changed.`,
+    },
+  };
+}
+
+function checkingSlides() {
+  return checkingPair("DeckCraft", "Open Slide", "grades.recheckSlides");
+}
+
+function checkingDesign() {
+  return checkingPair("FigCraft", "OpenPencil", "grades.recheckDesign");
+}
+
+function checkingImages() {
+  return checkingPair("Squoosh", "MAZANOKE", "grades.recheckImages");
 }
 
 function checkingDatabases(): NonNullable<GradeReasons["Performance"]> {

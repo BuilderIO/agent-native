@@ -4400,8 +4400,6 @@ const jaJP = {
     sourceLink: "無料のオープンソース",
   },
   speed: {
-    imageShrinkersTimed:
-      "SquooshとMAZANOKEの速度は5,100万画素の写真で計測し、どちらのグレードもPNGの作業で決まりました。Squooshは約2秒、MAZANOKEは約1分45秒でしたが、Squooshはすべてのピクセルを保ち、MAZANOKEは色数を減らします。この作業を除くと、SquooshはC、MAZANOKEはAになり、MAZANOKEの総合もDではなくCになります。計測したのはsquoosh.appで、当サイトの「入手」ボタンでインストールされる、少し変更された版ではありません。TinyPNGはこのテストに含まれていません。",
     pictureAppsTimed:
       "InvokeAIとComfyUIの速度のグレードは、同じMacで同じモデルを使い、この2つのアプリだけを比べたものです。それでも、どちらのアプリでも1枚につき少なくとも1分かかりました。計測したのは、開発元が公開している2026年12月16日時点のコードのComfyUIで、当サイトの「入手」ボタンでインストールされる変更版ではありません。Midjourneyはこのテストに含まれていません。",
     separateTests:
@@ -4410,8 +4408,6 @@ const jaJP = {
       "速度を計測したのは{{app}} {{timed}}です。このページのほとんどの確認に使ったバージョン{{checked}}は計測していません。",
     timedMacDocs:
       "Mac上で{{app}} {{timed}}の速度を計測しました。このページのその他の確認のほとんどはバージョン{{checked}}のドキュメントに基づいています。",
-    designAppsTimed:
-      "FigCraftとOpenPencilの速度のグレードは、9,704レイヤーの大きなデザイン1つを使い、この2つのアプリだけを比べたものです。小さなファイルでは、差がずっと小さく感じられるかもしれません。FigCraftはレンタルしたMacに置いたコピーをブラウザで動かしたため、計測時間にWebアプリの読み込みは含まれていません。FigmaとAgent-Native Designはこのテストに含まれていません。",
     databaseAppsTimed:
       "drawDBとChartDBの速度のグレードは、2,000個のテーブルを持つ架空のデータベース1つを使い、この2つのアプリだけを比べたものです。どちらもレンタルしたMacに置いたコピーをブラウザで動かしました。dbdiagram.ioはこのテストに含まれていません。",
   },
@@ -4440,6 +4436,12 @@ const jaJP = {
       "このテストを再確認しているため、現在AutoCAD、CADCraftでは「パフォーマンス」が「総合」に反映されていません。AutoCADのグレードが上がり、CADCraftのグレードが下がった理由はそれだけです。",
     recheckDatabases:
       "このテストを再確認しているため、現在TablePlus、DataGrip、DBeaver、DbGateでは「パフォーマンス」が「総合」に反映されていません。総合スコアが変わった理由はそれだけです。",
+    recheckSlides:
+      "このテストを再確認しているため、現在DeckCraft、Open Slideでは「パフォーマンス」が「総合」に反映されていません。総合スコアが変わった理由はそれだけです。",
+    recheckDesign:
+      "このテストを再確認しているため、現在FigCraft、OpenPencilでは「パフォーマンス」が「総合」に反映されていません。総合スコアが変わった理由はそれだけです。",
+    recheckImages:
+      "このテストを再確認しているため、現在Squoosh、MAZANOKEでは「パフォーマンス」が「総合」に反映されていません。総合スコアが変わった理由はそれだけです。",
     borderline: "ボーダーライン",
     borderlineNote:
       "{{column}}（{{app}}）：このグレードはボーダーラインです。1ラウンドを除くとスコアは {{low}} 〜 {{high}} です。",

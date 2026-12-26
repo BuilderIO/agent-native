@@ -4,7 +4,6 @@ import {
   figcraftRadius,
   figcraftResize,
 } from "../clips";
-import { figmaPerformance } from "../figma-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -74,7 +73,6 @@ export const figcraft: AppGuide = {
       "FigCraft’s documentation says you can pin a comment to a spot on the design, as in Figma.",
     "shape-tools": "Both draw rectangles, ellipses, lines and custom shapes.",
   },
-  performance: figmaPerformance.summary,
   compatibility: {
     heading: "Can you send your work back to Figma?",
     table: {

@@ -4171,8 +4171,6 @@ const zhCN = {
     sourceLink: "免费且开源",
   },
   speed: {
-    imageShrinkersTimed:
-      "我们用一张 5100 万像素的照片测试了 Squoosh 和 MAZANOKE 的速度，PNG 这一项决定了两款应用的速度评分。Squoosh 用了约 2 秒，MAZANOKE 用了约 1 分 45 秒，但 Squoosh 保留每一个像素，而 MAZANOKE 会减少颜色数量。如果不算这一项，Squoosh 会得 C，MAZANOKE 会得 A，MAZANOKE 的“总体”评分也会是 C，而不是 D。我们测试的是 squoosh.app，而不是点击我们的“获取”按钮后安装的略有改动的版本。TinyPNG 没有参加这项测试。",
     pictureAppsTimed:
       "InvokeAI 和 ComfyUI 的速度评分只比较这两款应用，测试时在同一台 Mac 上使用同一个模型。即便如此，两款应用生成每张图片都至少用了一分钟。我们测试的 ComfyUI 来自其开发者 2026 年 12 月 16 日的公开代码，而不是点击我们的“获取”按钮后安装的修改版。Midjourney 没有参加这项测试。",
     separateTests:
@@ -4181,8 +4179,6 @@ const zhCN = {
       "我们对 {{app}} {{timed}} 进行了测速，尚未对本页大多数检查所用的 {{checked}} 版本测速。",
     timedMacDocs:
       "我们在 Mac 上对 {{app}} {{timed}} 进行了测速。本页其余检查大多来自其 {{checked}} 版本文档。",
-    designAppsTimed:
-      "FigCraft 和 OpenPencil 的速度评分只比较这两款应用，测试用的是一个有 9,704 个图层的大型设计文件。如果文件较小，两者的差距可能会小得多。FigCraft 在浏览器中运行，使用的是一台租用的 Mac 上的副本，因此它的用时不包括加载网页应用的时间。Figma 和 Agent-Native Design 没有参加这项测试。",
     databaseAppsTimed:
       "drawDB 和 ChartDB 的速度评分只比较这两款应用，测试用的是一个虚构的、有 2,000 张表的数据库。两者都在浏览器中运行，使用的是一台租用的 Mac 上的副本。dbdiagram.io 没有参加这项测试。",
   },
@@ -4211,6 +4207,12 @@ const zhCN = {
       "目前，“性能”不计入 AutoCAD和CADCraft 的“总体”评分，因为我们正在重新核对这项测试。这就是 AutoCAD 的等级上升、而 CADCraft 的等级下降的唯一原因。",
     recheckDatabases:
       "目前，“性能”不计入 TablePlus、DataGrip、DBeaver 和 DbGate 的“总体”评分，因为我们正在重新核对这项测试。这是它们的总体分数发生变化的唯一原因。",
+    recheckSlides:
+      "目前，“性能”不计入 DeckCraft 和 Open Slide 的“总体”评分，因为我们正在重新核对这项测试。这是它们的总体分数发生变化的唯一原因。",
+    recheckDesign:
+      "目前，“性能”不计入 FigCraft 和 OpenPencil 的“总体”评分，因为我们正在重新核对这项测试。这是它们的总体分数发生变化的唯一原因。",
+    recheckImages:
+      "目前，“性能”不计入 Squoosh 和 MAZANOKE 的“总体”评分，因为我们正在重新核对这项测试。这是它们的总体分数发生变化的唯一原因。",
     borderline: "处于临界",
     borderlineNote:
       "{{column}}（{{app}}）：这项评分处于临界。省略一轮计时后，分数在 {{low}} 至 {{high}} 之间。",

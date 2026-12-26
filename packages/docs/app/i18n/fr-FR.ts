@@ -4483,8 +4483,6 @@ const frFR = {
     sourceLink: "gratuit et open source",
   },
   speed: {
-    imageShrinkersTimed:
-      "Nous avons chronométré Squoosh et MAZANOKE avec une photo de 51 mégapixels, et la tâche PNG décide des deux notes de vitesse. Squoosh a mis environ 2 secondes et MAZANOKE environ 1 minute 45 secondes, mais Squoosh conserve chaque pixel, alors que MAZANOKE réduit les couleurs. Sans cette tâche, Squoosh aurait un C et MAZANOKE un A, et la note Global de MAZANOKE serait un C au lieu d’un D. Nous avons chronométré squoosh.app, et non la copie légèrement modifiée qu’installe notre bouton Obtenir. TinyPNG ne faisait pas partie de ce test.",
     pictureAppsTimed:
       "Nos notes de vitesse pour InvokeAI et ComfyUI comparent uniquement ces deux applications, avec le même modèle sur le même Mac. Chaque image a tout de même pris au moins une minute dans les deux. Nous avons chronométré ComfyUI à partir du code public de son éditeur daté du 16 décembre 2026, et non la copie modifiée qu’installe notre bouton Obtenir. Midjourney ne faisait pas partie de ce test.",
     separateTests:
@@ -4493,8 +4491,6 @@ const frFR = {
       "Nous avons chronométré {{app}} {{timed}}. Nous n’avons pas chronométré la version {{checked}}, utilisée pour la plupart des vérifications de cette page.",
     timedMacDocs:
       "Nous avons chronométré {{app}} {{timed}} sur Mac. La plupart des autres vérifications de cette page proviennent de sa documentation pour la version {{checked}}.",
-    designAppsTimed:
-      "Nos notes de vitesse pour FigCraft et OpenPencil comparent uniquement ces deux applications, avec un seul grand design de 9 704 calques. Avec un petit fichier, l’écart peut paraître bien plus faible. FigCraft tournait dans le navigateur à partir d’une copie sur un Mac loué, ses temps n’incluent donc pas le chargement de l’application web. Figma et Agent-Native Design ne faisaient pas partie de ce test.",
     databaseAppsTimed:
       "Nos notes de vitesse pour drawDB et ChartDB comparent uniquement ces deux applications, avec une seule base de données inventée de 2 000 tables. Les deux tournaient dans le navigateur à partir de copies sur un Mac loué. dbdiagram.io ne faisait pas partie de ce test.",
   },
@@ -4523,6 +4519,12 @@ const frFR = {
       "Pour le moment, Performance ne compte pas dans Global pour AutoCAD et CADCraft, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle la note d’AutoCAD a augmenté et celle de CADCraft a baissé.",
     recheckDatabases:
       "Pour le moment, Performance ne compte pas dans Global pour TablePlus, DataGrip, DBeaver et DbGate, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle leurs scores globaux ont changé.",
+    recheckSlides:
+      "Pour le moment, Performance ne compte pas dans Global pour DeckCraft et Open Slide, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle leurs scores globaux ont changé.",
+    recheckDesign:
+      "Pour le moment, Performance ne compte pas dans Global pour FigCraft et OpenPencil, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle leurs scores globaux ont changé.",
+    recheckImages:
+      "Pour le moment, Performance ne compte pas dans Global pour Squoosh et MAZANOKE, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle leurs scores globaux ont changé.",
     borderline: "limite",
     borderlineNote:
       "{{column}} ({{app}}): Cette note est limite. Le score va de {{low}} à {{high}} avec une série exclue.",
