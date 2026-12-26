@@ -4426,7 +4426,7 @@ const enUS = {
     doesNotApply: "Doesn’t apply",
     reference: "Reference app",
     referenceNote:
-      "Reference app (—). Its Compatibility score of 100 counts toward Overall, but it isn’t a test result and doesn’t count toward the percentage tested.",
+      "Reference app (—). We didn’t test compatibility separately. The 100 counts toward Overall but not toward the percentage tested.",
     borderline: "borderline",
     borderlineNote:
       "{{column}} ({{app}}): This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",
