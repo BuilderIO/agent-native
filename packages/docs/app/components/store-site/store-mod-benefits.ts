@@ -2026,6 +2026,17 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open a row in Inbox and respond in that chat, or use Clear from Inbox to hide that one request and Show to bring it back.",
   },
+  inbox: {
+    intro:
+      "Inbox sits above Pinned and Recents and gathers questions, approvals and plan reviews waiting across projects. Each waiting chat appears once, and answering it in its own chat returns it to its usual place.",
+    points: [
+      "Open a row to answer or review in the original chat. Nothing is approved for you.",
+      "Settled chats stay out even if a request is still pending, and Inbox disappears when nothing is waiting.",
+      "Clear from Inbox hides only that request. Show brings cleared requests back.",
+    ],
+    howTo:
+      "Open a row in Inbox and respond in that chat, or use Clear from Inbox to hide that one request and Show to bring it back.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
