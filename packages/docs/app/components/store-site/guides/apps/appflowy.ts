@@ -11,7 +11,7 @@ export const appflowy: AppGuide = {
   description:
     "AppFlowy suits people who like how Notion works but want their notes on their own computer. Keep Notion if other people depend on your workspace.",
   intro:
-    "AppFlowy lets you keep a project on your computer and see the same tasks on a board or a calendar. How much of a Notion workspace can you bring with you?",
+    "AppFlowy brings notes, boards and calendars together in a free workspace. For a project already under way in Notion, **even a one-day shift in a deadline matters**.",
   edition:
     "Tested December 2026 · AppFlowy 0.15.3 on a Mac, without an account (also runs on Windows, Linux, iPhone, iPad, Android and in a browser)",
   choice: "A free, open-source workspace much like Notion",
@@ -37,7 +37,7 @@ export const appflowy: AppGuide = {
   originalLead: "/store-preview/guides/notion/official-notion.webp",
   verdict: {
     intro:
-      "**AppFlowy is a free workspace for people who want Notion-style pages, boards and calendars on their own computer.** You can start offline without an account, but moving an existing project can shift deadlines and break formatting.",
+      "AppFlowy brings notes, boards and calendars together in a free workspace. For a project already under way in Notion, **even a one-day shift in a deadline matters**.",
     good: [
       "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline.",
       "**One list can be a table, a board and a calendar.** A change to a task appears in all three views.",
@@ -108,7 +108,7 @@ export const appflowy: AppGuide = {
     },
   },
   takeaway:
-    "**Choose AppFlowy if you mostly work alone and want to keep your pages, boards and calendars on your own computer.** Try one project first and check its dates and pictures.\n\nStay with Notion if your team already shares databases and sets permissions page by page.",
+    "**Choose AppFlowy if you mostly work alone and want to keep your pages, boards and calendars on your own computer.** You can start offline without an account.\n\nCheck dates and pictures in one project first. Our CSV dates shifted a day early on a Mac set to US Pacific time, and pages lost formatting on the way back to Notion.\n\nStay with Notion if your team already shares databases and sets permissions page by page.",
   original: "notion",
   studies: {},
   stories: [
