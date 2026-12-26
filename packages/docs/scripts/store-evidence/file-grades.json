@@ -527,14 +527,12 @@
     "openingOnly": true,
     "passed": {
       "darktable": 10,
-      "RawTherapee": 9,
-      "LightCraft": 8
+      "RawTherapee": 9
     },
     "note": "Graded on 10 published RAW photos from Canon, Fujifilm, Nikon and Sony cameras on Ubuntu 24.04. We checked that each JPEG export opened, kept at least 97% of each dimension and matched the camera preview in orientation and pattern. We didn’t test Lightroom catalogs, XMP sidecars or edits.",
     "notes": {
       "darktable": "darktable 5.8.0 passed all 10 checks.",
-      "RawTherapee": "RawTherapee 5.13 exported all 10 photos. One Sony image fell just short of our threshold for matching the camera preview.",
-      "LightCraft": "LightCraft’s web edition 0.23.0 exported eight photos successfully. The browser closed during export of one Sony and one Fujifilm photo."
+      "RawTherapee": "RawTherapee 5.13 exported all 10 photos. One Sony image fell just short of our threshold for matching the camera preview."
     }
   },
   "solidworks": {
