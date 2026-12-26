@@ -6,7 +6,7 @@ import { display, gradeStatusLabel, letterGrade } from "./store-grade";
 export const { months } = snapshot;
 export const developmentTitle = "Active development";
 export const developmentRule =
-  "We count the share of full months with at least one dated release in the past year, starting when the app came out. We need a record covering every month, and a month with no release counts as zero. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Every grade counts toward Overall. Short records are less certain.";
+  "We count the share of full months with at least one dated release in the past year, starting when the app came out. If records are missing, we check the letter both with and without updates in every unknown month. We show the lower score only if both letters agree. Otherwise we show the minimum number of months with updates and leave the grade blank. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Every grade counts toward Overall. Short records are less certain.";
 export const developmentLimits =
   "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. When we can’t read the maker’s notes, we also accept public histories such as Homebrew’s that date stable versions of the app. We exclude blog posts, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes and releases of a library or package alone.";
 
@@ -52,7 +52,16 @@ function releaseStatus(record: Releases | undefined) {
   if (record?.unversioned) return "No dated releases";
   if (record && (!record.counted || (record.counted < 6 && !steady(record))))
     return "New";
-  if (!record || record.unknown) return "No public record";
+  if (!record) return "No public record";
+  if (record.unknown) {
+    const { released, unknown, counted } = record;
+    if (
+      released + unknown > counted ||
+      letterGrade((100 * released) / counted) !==
+        letterGrade((100 * (released + unknown)) / counted)
+    )
+      return "No public record";
+  }
   return undefined;
 }
 
@@ -157,9 +166,23 @@ export function newSince({ releases, score }: ProductDevelopment) {
   return `${since} It had ${record} so far.`;
 }
 
+export function partialReleaseNote(record?: Releases) {
+  if (
+    !record?.unknown ||
+    !record.released ||
+    record.discontinued ||
+    record.unversioned
+  )
+    return;
+  const { counted, released, unknown } = record;
+  const missing = released + unknown === counted ? "the other " : "";
+  return `At least ${released} of the last ${counted} months had updates. We couldn’t find records for ${missing}${unknown} ${unknown === 1 ? "month" : "months"}.`;
+}
+
 export function releaseMonths(project: ProductDevelopment | undefined) {
   if (!project?.releases || project.score === null) return;
-  const { counted, released } = project.releases;
+  const { counted, released, unknown } = project.releases;
+  if (unknown) return `at least ${released} of ${counted} months`;
   return counted < 6
     ? `${released} of ${counted} full month${counted === 1 ? "" : "s"}`
     : `${released} of ${counted} months`;
@@ -185,6 +208,8 @@ export function releaseSummary(
   { name, score, releases, status }: ProductDevelopment,
   reasons?: DevelopmentReasons,
 ) {
+  const partial = partialReleaseNote(releases);
+  if (partial) return partial;
   if (score === null || !releases)
     return reasons?.get(name) ?? gradeStatusLabel(status ?? "No public record");
   const { counted, released, first } = releases;

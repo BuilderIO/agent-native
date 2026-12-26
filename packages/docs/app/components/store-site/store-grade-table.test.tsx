@@ -26,8 +26,8 @@ import { comparedFiles, standardFor } from "./guides/formats";
 import { alternatives } from "./store-alternatives-data";
 import { options, priceGrade, prices } from "./store-comparison-sources";
 import { EvenIcon } from "./store-even-icon";
-import { fileGrade, guideScore } from "./store-file-results";
 import { separateTests } from "./store-fieldwork";
+import { fileGrade, guideScore } from "./store-file-results";
 import { display, letterGrade } from "./store-grade";
 import { gradePanels, PreviewGrades } from "./store-grade-preview";
 import type { GradeReasons } from "./store-grade-reasons";
@@ -565,6 +565,9 @@ it("gives a file count without a letter no weight", () => {
 
 it("shows separate file grades without changing Overall or file-only rankings", () => {
   for (const [slug, app, passed, total, openingOnly] of [
+    ["lucidchart", "Excalidraw", 10, 10, true],
+    ["lucidchart", "Mermaid Live Editor", 10, 10, true],
+    ["lucidchart", "drawDB", 5, 10, true],
     ["figma", "Agent-Native Design", 21, 21, true],
     ["photoshop", "GIMP", 6, 12, true],
     ["illustrator", "Inkscape", 11, 12, true],
