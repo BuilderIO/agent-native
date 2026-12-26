@@ -433,6 +433,16 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open your local page in Chrome DevTools and choose Check fit in the toolbar.",
   },
+  "storybook-viewport-bar": {
+    intro:
+      "Find a component that spills past the edge of a narrow screen before it reaches your app.",
+    points: [
+      "You can preview one story at 390 pixels, 768 pixels and full width without resizing the window.",
+      "Check all three sizes for sideways scrolling, then switch to the size that needs work.",
+    ],
+    howTo:
+      "Open a story in your local Storybook and choose Check fit in the toolbar.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
