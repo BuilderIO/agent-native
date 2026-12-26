@@ -859,6 +859,10 @@ pdfcraft-compare-ocr-result.webp
 pdfcraft-compare-ocr-result-800.webp
   Recorded in PdfCraft (open source web build) with the Compare scanned text mod, using a made-up two-page scan and text recognition that runs on the computer. We trimmed static pauses, sped it up and added the pointer.
 
+figcraft-classic-tools.mp4
+figcraft-classic-tools-result.webp
+  Recorded in FigCraft (open source web build) with the Classic UI mod, using a made-up rectangle and text. We added the pointer.
+
 figcraft-compare-gaps.mp4
 figcraft-compare-gaps-result.webp
 figcraft-compare-gaps-result-800.webp
