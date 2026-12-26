@@ -499,7 +499,7 @@ const enUS = {
           "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, and Git. Private pull requests don’t open from their address. Compare the branches on your Mac instead.",
         task: "Find your way through a large pull request",
         workflow:
-          "Choose Pull Request Map: Open Comparison in the Command Palette and paste the address of a public pull request. Choose Pull Request Map: Toggle Map from the palette. Click a tile to open its diff, then press Option-Command-R to mark the file reviewed.",
+          "Choose Pull Request Map: Open Comparison in the Command Palette and paste the address of a public pull request. With the comparison open and Canvas off, choose Pull Request Map: Toggle Map from the palette. Click a tile to open its diff, then press Option-Command-R to mark the file reviewed.",
         alt: "A map of the 192 changed files in a VS Code pull request, grouped by folder. The name throwIfCanceled is chosen and the files that use it stay bright. One of them opens as a diff, then the map returns.",
       },
       "vscode-peel-stack": {

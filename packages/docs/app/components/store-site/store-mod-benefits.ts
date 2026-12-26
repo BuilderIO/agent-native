@@ -1534,7 +1534,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "An LCOV coverage report can color lines by whether a test ran them.",
     ],
     howTo:
-      "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then choose Pull Request Map: Toggle Map from the palette. Press Option-Command-R to mark a file reviewed.",
+      "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then open the comparison. With Canvas off, choose Pull Request Map: Toggle Map from the palette. Press Option-Command-R to mark a file reviewed.",
   },
   "vscode-peel-stack": {
     intro:
@@ -1859,13 +1859,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openclaw-session-brief-export": {
     intro:
-      "**Copy a handoff gathers your first request and the latest two turns into editable text you can paste elsewhere**. Secrets are replaced with [REDACTED] before copying.",
+      "Copy a handoff turns your first request and the latest two turns into **an excerpt you can edit before sharing**. It replaces only secrets that match recognized patterns with [REDACTED].",
     points: [
       "Each turn is capped at 600 characters.",
-      "Edit the excerpt in the Copy a handoff dialog before copying. If clipboard access is denied, the text stays selected for manual copying.",
+      "If clipboard access is denied, the text stays selected for manual copying.",
     ],
     howTo:
-      "Open the session menu and choose Copy a handoff, or press Alt+Shift+E, edit the excerpt, and choose Copy.",
+      "Choose Copy a handoff from the session menu or press Alt+Shift+E. Check the excerpt for private details and remove them before you choose Copy.",
   },
   "comfyui-trace-inputs": {
     intro:
