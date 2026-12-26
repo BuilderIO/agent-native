@@ -1610,6 +1610,11 @@ export const gradeReasons: Partial<
       },
     },
     Sibelius: {
+      Development: {
+        sentence:
+          "Scoring Notes dates Sibelius updates in eight of the 12 months we checked, but we couldn’t rule out a small patch in the other four, so there’s no grade.",
+        status: "No public record",
+      },
       Performance: {
         sentence:
           "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
@@ -2860,6 +2865,11 @@ export const gradeReasons: Partial<
       },
     },
     Sibelius: {
+      Development: {
+        sentence:
+          "Scoring Notes dates Sibelius updates in eight of the 12 months we checked, but we couldn’t rule out a small patch in the other four, so there’s no grade.",
+        status: "No public record",
+      },
       Performance: {
         sentence:
           "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
