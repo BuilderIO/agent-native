@@ -43,3 +43,11 @@ The [US App Store](https://apps.apple.com/us/app/helio-sequencer/id6502380900?se
 
 - **Agent-Native Clips** · The Chrome Web Store showed ratings. Searches of Hacker News, Reddit, Product Hunt and the wider web turned up Builder’s own posts, copies, automated extension checks and competing products. We found no independent written verdict we could verify.
 - **MaterialCraft** · English and Chinese searches for the Storytold material editor on Hacker News, Reddit, AlternativeTo, Product Hunt and the wider web returned listings, project documentation, requests to package the app and another editor with the same name.
+
+## Compositor
+
+In the [OS X Daily review and discussion](https://osxdaily.com/2026/09/21/check-out-compositor-for-mac-a-free-lightweight-photoshop-alternative/), the reviewer and a reader using an M5 Mac were positive. A reader on an M1 Mac mini liked the controls but struggled to save an image. We counted that person’s two comments once, as mixed. Other searches on Reddit, Hacker News, MacRumors and AlternativeTo found no further qualifying reports about Robbie Tilton’s editor.
+
+## Concat
+
+Both [Nami’s editing test](https://note.com/uminami24/n/n22247cae0688) and [Evan’s NodeLoc post](https://www.nodeloc.com/t/topic/116619) were mixed. We also checked Hacker News, Reddit and independent reviews for jub0t’s editor. Reports about the separate browser compressor, mobile builds and export bugs alone did not count.
