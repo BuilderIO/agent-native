@@ -259,13 +259,12 @@
     "label": "OmniGraffle files",
     "total": 1,
     "passed": {
-      "Excalidraw": 0
+      "Excalidraw": 0,
+      "Graphviz Online": 0
     },
     "instead": {
-      "Excalidraw": "Can’t open OmniGraffle files"
-    },
-    "counts": {
-      "Graphviz Online": "We couldn’t verify that the two files we tried contained the original OmniGraffle drawings, so we haven’t graded Graphviz Online."
+      "Excalidraw": "Can’t open OmniGraffle files",
+      "Graphviz Online": "Can’t open OmniGraffle files. Both drawings we tried gave a syntax error because the editor expects DOT text"
     }
   },
   "miro": {
