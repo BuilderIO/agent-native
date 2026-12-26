@@ -103,10 +103,10 @@ export const solidworksAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "SolidCraft suits 3D-printed parts you design from scratch, with a browser timeline and AI hookups, though its feature list here comes from its 0.69.1 documentation rather than hands-on modeling.",
+          "SolidCraft suits parts you design from scratch for 3D printing. You can revisit earlier edits in a browser, but the built-in AI chat needs the desktop app.",
         good: [
-          "**Sketches update downstream features.** SolidCraft’s modeling guide describes changing a sketch dimension to update the features that depend on it.",
-          "**3D printing exports are documented.** Its file guide lists STL and 3MF export, and several users design parts to 3D print.",
+          "**Resize a part from its sketch.** SolidCraft’s guide says changing a dimension updates the features that depend on it.",
+          "**Take a part to your slicer.** SolidCraft lists STL and 3MF export, and several users describe making parts to print.",
           "**Designs save locally from Agent-Native.** In Agent-Native on a Mac, ⌘S keeps the design inside SolidCraft, while File > Download design saves a .sc file that reopened with the solid body intact.",
           "**You can connect an AI assistant.** The built-in chat panel needs the desktop app, and one user modeled a part from a pencil sketch using Codex through MCP.",
         ],
@@ -195,9 +195,9 @@ export const solidworksAlternatives: AlternativesGuide = {
           "**Assemblies, threads and drawings are all included.** It handled exploded pin views, modeled threads and drawing sheets, though our drawing still needed hole callouts and pocket depth.",
         ],
         bad: [
-          "**Ask for a STEP export while you still have SOLIDWORKS.** In our rerun on Linux, FreeCAD 26.3.0 and SolidCraft 0.73.0 each opened 0 of 10 verified SLDPRT parts. Both opened the STEP file we used as a control. We tested opening only, with the built-in importers and no plugins.",
+          "**Ask for a STEP copy before you lose access to SOLIDWORKS.** Both free apps opened our STEP file, but neither opened any of our native parts.",
           "**Edits and add-ons can still break.** On Linux, resizing a motor mount dropped a rounded-edge reference, another file failed during migration, and the free SheetMetal add-on needed manual installation.",
-          "**Random crashes and UX friction remain.** One user reports random crashes in version 1.0, and another prefers SOLIDWORKS’s polish and feel.",
+          "**Some users prefer the feel of SOLIDWORKS.** One user reports random crashes in version 1.0, and another prefers SOLIDWORKS’s polish and feel.",
         ],
         quotes: [
           {
@@ -302,7 +302,7 @@ export const solidworksAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Use STEP for the shape and send a drawing if the colors matter.** STEP won’t transfer the whole project. Two STEP parts lost colors after we rounded their edges in FreeCAD on Linux. On a Mac, FreeCAD showed the names of the parts in a robotic hand. Open CASCADE wrote that file, so it tells us little about STEP exports from SOLIDWORKS.",
+    body: "**Use STEP for the shape and send a drawing if colors matter.** Two parts lost colors when we rounded their edges in FreeCAD.\n\nFreeCAD showed the names of the parts in a robotic hand. That file came from Open CASCADE, so don’t rely on names surviving a SOLIDWORKS export.",
     evidence: {
       label: "What SolidCraft keeps from a STEP file",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
