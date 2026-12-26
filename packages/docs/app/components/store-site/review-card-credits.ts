@@ -22,15 +22,6 @@ export const reviewCardCredits: Partial<
     note: "Our own test server; some dates are made up.",
   },
   "/store-preview/apps/open-webui.webp": { note: "Sample chat written by us." },
-  "/store-preview/guides/dbeaver/query-dbeaver.webp": {
-    credits: [
-      {
-        text: "Airlines demo database by Postgres Professional",
-        href: "https://postgrespro.com/community/demodb",
-        license: "MIT",
-      },
-    ],
-  },
   "/store-preview/guides/finder/rustyfiles-dual.webp": {
     credits: [{ text: "Photos by NASA" }],
   },

@@ -693,7 +693,7 @@ it("keeps Get on phones and links to Remap fonts only in Mods", () => {
   expect(links[0]?.closest("#mods")).toBeTruthy();
 });
 
-it("opens DBeaver’s gallery with query results and with its data credit", () => {
+it("opens DBeaver’s gallery with its clip, then query results with their data credit", () => {
   const app = storeApps.find((entry) => entry.id === "dbeaver");
   if (!app) throw new Error("Missing DBeaver");
   const { container } = render(
@@ -704,9 +704,11 @@ it("opens DBeaver’s gallery with query results and with its data credit", () =
   const previews = [
     ...container.querySelectorAll("figure button[aria-pressed] img"),
   ].map((image) => image.getAttribute("src"));
-  expect(previews[0]).toContain("/apps/dbeaver.webp?v=");
-  expect(previews).toHaveLength(3);
-  expect(new Set(previews).size).toBe(3);
+  // oracle-change: DBeaver now has a clip, which comes first in the gallery.
+  expect(previews[0]).toContain("/apps/dbeaver-clip.webp?v=");
+  expect(previews[1]).toContain("/apps/dbeaver.webp?v=");
+  expect(previews).toHaveLength(4);
+  expect(new Set(previews).size).toBe(4);
   screen.getByRole("link", { name: /Airlines demo database/ });
 });
 
