@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "stackedit",
+  "slug": "stackedit",
   "units": {
     "rev:stackedit:title": {
       "h": "25fd8f39916d",
@@ -362,6 +361,26 @@
       "h": "0334991a353c",
       "en": "for linked notes, if open source doesn’t matter to you"
     },
+    "orig:typora:perf.summary": {
+      "h": "a08fd0fdbdb0",
+      "en": "MarkText and Zettlr were timed against each other on Linux. Typora has no grade from this test."
+    },
+    "orig:typora:perf.scope": {
+      "h": "8d71b070db9f",
+      "en": "MarkText and Zettlr on Linux, three rounds each. Typora wasn't in this test."
+    },
+    "orig:typora:perf.method": {
+      "h": "d70f8a9354c1",
+      "en": "On December 26, 2026, we timed MarkText 0.24.0 and Zettlr 4.11.1 on one Linux computer (Ubuntu 24.04, 8 virtual CPUs, 16 GB of memory). Both ran official Linux builds with no account or sign-in. Zettlr used the Pandoc it comes with, and MarkText needed one extra system library to start. We used the same Markdown book in both apps, the text of Moby-Dick with two added lines, 1,828,228 bytes, with three rounds each and the starting app alternating by round. The middle time counts for each job, with a tenth of a second per job without a deduction, and a job counts only if at least one app needed a second or more. Cutting selects everything but a final End line, then cuts and saves, with the same fixed 230 ms pause between the cut and save keys in both apps; the letters are the same with that pause taken out. HTML export uses each app's own HTML export, and PDF uses Zettlr's Simple PDF profile and MarkText's PDF export. Each export clock starts at the last click. The clock then waits a further second to confirm the finished file has stopped changing, and that second is taken off every export time. Our timer first looked for the file 0.3 seconds after the click, so a shorter export would still show at least that; MarkText's HTML time may therefore be shorter than shown. We checked every exported file's contents against the book: every letter in order, including the chapter numeral that Pandoc writes as list numbering."
+    },
+    "orig:typora:perf.limits": {
+      "h": "eec15df004dc",
+      "en": "Only MarkText and Zettlr were timed, on Linux. Typora wasn't in this test, so it has no speed grade here."
+    },
+    "orig:typora:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
     "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
       "h": "76e6ee85709f",
       "en": "Can you export several chapters as one document?"
@@ -377,46 +396,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "en": "How to set up a project in Zettlr"
-    },
-    "hl:stackedit[0].text": {
-      "h": "c9338d31988f",
-      "en": "StackEdit has fully taken over all of my Markdown note writing. It's a fabulous free little PWA that keeps things simple and gets the job done."
-    },
-    "hl:stackedit[0].source": {
-      "h": "a19bd6d1c9ee",
-      "en": "Hacker News, 2022"
-    },
-    "hl:stackedit[1].text": {
-      "h": "6275e1b5d7a0",
-      "en": "…browser based, easy to use, and easy to sync with git repos. I take session notes for my D&D group and they automatically get turned into GitHub Pages."
-    },
-    "hl:stackedit[1].source": {
-      "h": "e8a31ec03d5c",
-      "en": "Hacker News, 2021"
-    },
-    "hl:stackedit[2].text": {
-      "h": "50d8bf44ac50",
-      "en": "I love StackEdit, syncs to your google drive and supports Markdown, multiple folders, and folders within folders."
-    },
-    "hl:stackedit[2].source": {
-      "h": "79d55aa63f58",
-      "en": "Hacker News, 2018"
-    },
-    "hl:stackedit[3].text": {
-      "h": "e074792642c6",
-      "en": "…stopped using it because of bugs when trying to edit on mobile. And it basically abandoned for the last 2 years…"
-    },
-    "hl:stackedit[3].source": {
-      "h": "e8a31ec03d5c",
-      "en": "Hacker News, 2021"
-    },
-    "hl:stackedit[4].text": {
-      "h": "80495703bae9",
-      "en": "Not developed anymore, I've encountered many bugs."
-    },
-    "hl:stackedit[4].source": {
-      "h": "449545b8d69d",
-      "en": "Hacker News, 2017"
     },
     "gr:reviews/stackedit:StackEdit:Performance.s": {
       "h": "851d61e668e5",

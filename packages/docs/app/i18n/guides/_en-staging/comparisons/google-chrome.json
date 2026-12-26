@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "google-chrome",
+  "slug": "google-chrome",
   "units": {
     "alt:google-chrome:lead": {
       "h": "c579ae445546",
@@ -513,6 +512,50 @@
     "alt:google-chrome:cred[1].text": {
       "h": "2a3cf956b3d0",
       "en": "Brave’s Shields panel shows 0 blocked because this is our own test page."
+    },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "en": "Google Chrome is free on computers and phones. Some of its Gemini features need a paid Google AI plan. Checked in December 2026."
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "en": "Best Google Chrome alternatives"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "en": "Google Chrome with five tabs across the top, three of them in a blue Winter trip tab group, showing an invented Larkhollow Journal article with a coastal lighthouse photo"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "cbd5d6405dc1",
+      "en": "**Zen drew a page of thumbnails more than three times as fast** as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "57778abae4c2",
+      "en": "Three jobs, three rounds each on one Mac mini."
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1bd078dc1e7d",
+      "en": "December 23, 2026 · We ran these tests on a Mac mini with M4, 16 GB and macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 and Zen 1.27.1b opened our own test pages, stored on that Mac, in new signed-out profiles. Each browser used one normal tab. Zen’s window was smaller than the other two, but the part we tested was the same size and fully visible in all three. Right before and after each job, we checked that nothing covered the part of the window we measured. Zen turns on a developer mode by itself for pages stored on the Mac. We turned it off for our test page. A macOS notice was probably on screen while we tested. It was outside all three browser windows. We repeated one round because a software updater was running. We checked all three browsers for running updaters the same way. For Chrome and Brave, we also checked whether the updater’s own log changed. We didn’t have that second check for Zen. We timed these browsers twice. We only use the second run, because in the first one Zen opened the pages in small windows and a tip covered part of the page."
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "en": "The times don’t cover starting a browser, loading websites or switching tabs. One round stopped after Chrome because a software updater was running. We don’t count its time, and we repeated the whole round."
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "en": "See all browser timings"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "en": "Open a manual"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "en": "Search and sort"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "en": "Draw thumbnails"
     },
     "cmp:google-chrome:gridIntro": {
       "h": "5222df06e1fb",

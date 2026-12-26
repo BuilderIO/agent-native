@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "openclaw",
+  "slug": "openclaw",
   "units": {
     "rev:openclaw:title": {
       "h": "13f7ce8431c4",
@@ -441,38 +440,6 @@
     "orig:manus:st:openclaw-skills.credit[4]": {
       "h": "cdb4ee2aea69",
       "en": "."
-    },
-    "hl:openclaw[0].text": {
-      "h": "925ec93ae9ad",
-      "en": "It posted a daily itinerary for everyone in our WhatsApp group and handled all of the \"busy work\" I hate doing as the person who books the \"friend group\" trip."
-    },
-    "hl:openclaw[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:openclaw[1].text": {
-      "h": "2ea6dfc9f9f5",
-      "en": "Mainly, it's just my main day-to-day LLM that I access via WhatsApp, but instead of the memory being locked away with a specific vendor, it's stored in version control that I can read and edit."
-    },
-    "hl:openclaw[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:openclaw[2].text": {
-      "h": "a91a7a94e5c6",
-      "en": "I used OpenClaw for a bespoke market research task once, it worked flawlessly."
-    },
-    "hl:openclaw[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:openclaw[3].text": {
-      "h": "e619becf9268",
-      "en": "well, I still want to use it but the first day i tried openclaw + opus, it costs me ~$500..."
-    },
-    "hl:openclaw[3].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
     },
     "gr:reviews/openclaw:Manus:Compatibility.s": {
       "h": "81cd52d8fc8c",

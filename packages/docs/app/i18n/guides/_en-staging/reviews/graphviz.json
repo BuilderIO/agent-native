@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "graphviz",
+  "slug": "graphviz",
   "units": {
     "rev:graphviz:title": {
       "h": "8deb73df2e0b",
@@ -39,8 +38,8 @@
       "en": "Features"
     },
     "rev:graphviz:tradeoff": {
-      "h": "dc42700cf9e9",
-      "en": "**Automatic layout gets you further with a route map than with a floor plan.** Graphviz Online can group connected cities. OmniGraffle’s documentation also shows rulers, layers and several canvases in one file, useful when the exact position of a wall or a door matters."
+      "h": "5e99adc9c600",
+      "en": "**Automatic layout gets you further with a route map than with a floor plan.** Graphviz Online can group connected cities. For precise placement of walls and doors, OmniGraffle offers rulers, layers and several canvases in one file."
     },
     "rev:graphviz:takeaway": {
       "h": "2adce331885b",
@@ -519,8 +518,8 @@
       "en": "Graphviz Online uses the BSD license."
     },
     "orig:omnigraffle:plans": {
-      "h": "01b7d096e90c",
-      "en": "OmniGraffle for Mac costs $149.99 once for Standard or $249.99 for Pro, and later versions are sold at a discount. The iPhone and iPad app is separate, at $59.99 or $119.99 once. A subscription costs $129.99 a year and includes Pro on Mac, iPhone and iPad. There’s a free 14-day trial. Checked December 2026."
+      "h": "ba3c0e34b721",
+      "en": "**You can buy OmniGraffle for Mac outright** for $149.99 for Standard or $249.99 for Pro. Upgrades are discounted.\n\nThe iPhone and iPad app is separate, at $59.99 or $119.99 once. A subscription costs $129.99 a year and includes Pro on Mac, iPhone and iPad.\n\nThere’s a free 14-day trial. Checked December 2026."
     },
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",

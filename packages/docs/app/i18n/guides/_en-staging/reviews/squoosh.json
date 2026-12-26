@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "squoosh",
+  "slug": "squoosh",
   "units": {
     "rev:squoosh:title": {
       "h": "e2dbeeadda31",
@@ -389,30 +388,6 @@
     "orig:tinypng:perf.evidence": {
       "h": "807d499e54d6",
       "en": "How we timed it, and every run"
-    },
-    "hl:squoosh[0].text": {
-      "h": "347604a87c15",
-      "en": "The default option – MozJPEG at 75% quality – reduced image size by more than a half, down to 2.24MB, with no apparent loss of quality even at the high zoom."
-    },
-    "hl:squoosh[0].source": {
-      "h": "26b65dbf458d",
-      "en": "Hacker News, 2019"
-    },
-    "hl:squoosh[1].text": {
-      "h": "e8c69a5f97e5",
-      "en": "I love squoosh! It’s been one of the few PWAs I have installed and actually use regularly."
-    },
-    "hl:squoosh[1].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
-    },
-    "hl:squoosh[2].text": {
-      "h": "bd565eac4631",
-      "en": "Since their departure from Google, the CLI project was abandoned and it feels like the web app is as well."
-    },
-    "hl:squoosh[2].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
     },
     "gr:reviews/squoosh:Squoosh:Compatibility.s": {
       "h": "069b234fa1df",

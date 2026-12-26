@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "chatgpt",
+  "slug": "chatgpt",
   "units": {
     "alt:chatgpt:lead": {
       "h": "c90db42ad74f",
@@ -23,8 +22,8 @@
       "en": "A ChatGPT conversation with a generated alien landscape and, below it, a tropical beach made from a second request"
     },
     "alt:chatgpt:orig.rev.intro": {
-      "h": "a74bf7f272f3",
-      "en": "With ChatGPT, you can translate a photo or make an image without setting up a model or server."
+      "h": "3f6ad29bfb67",
+      "en": "With ChatGPT, you can translate a photo or make an image **without setting up a model or server**."
     },
     "alt:chatgpt:orig.rev.good[0]": {
       "h": "347d5d5b344d",
@@ -135,8 +134,8 @@
       "en": "An example answer we wrote."
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
-      "h": "61d3e766f4bf",
-      "en": "**Open WebUI suits a household or a small team that wants one shared chat app and has someone willing to look after it.**"
+      "h": "a84c6d3eecf5",
+      "en": "**Open WebUI suits a household or a small team that wants one shared chat app**, and has someone willing to look after it."
     },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
@@ -235,8 +234,8 @@
       "en": "“Fits” is Jan’s own mark for our Mac with 16 GB of memory."
     },
     "alt:chatgpt:app:jan.rev.intro": {
-      "h": "c2cb77c94621",
-      "en": "**Jan is the easiest way to keep your chats on your own computer, as long as you can live with a small model that sometimes gets facts wrong.**"
+      "h": "f54e56a16629",
+      "en": "Jan is **the easiest way to keep your chats on your own computer**, as long as you can live with a small model that sometimes gets facts wrong."
     },
     "alt:chatgpt:app:jan.rev.good[0]": {
       "h": "ab8dd2a8d6a2",
@@ -307,8 +306,8 @@
       "en": "Gemini is Google’s assistant in a browser or app, with Google’s models behind it. We haven’t tried Gemini yet."
     },
     "alt:chatgpt:app:gemini.rev.intro": {
-      "h": "77dee5cfd28b",
-      "en": "**Gemini suits you if you already use Google’s apps and want an assistant with nothing to set up.**"
+      "h": "9d6dbb250743",
+      "en": "Gemini suits you if you already use Google’s apps and want **an assistant with nothing to set up**."
     },
     "alt:chatgpt:app:gemini.rev.good[0]": {
       "h": "358f0c5485fd",
@@ -441,6 +440,26 @@
     "alt:chatgpt:cred[0].text": {
       "h": "0efdc7dfa3d5",
       "en": "Open WebUI picture: an example answer we wrote."
+    },
+    "orig:chatgpt:plans": {
+      "h": "91a4a5147187",
+      "en": "ChatGPT is free with limits. In the US, Go costs $8 a month and may show ads. Plus costs $20 and Pro starts at $100 a month. Checked December 2026."
+    },
+    "orig:chatgpt:guideLink": {
+      "h": "6f087ec9dafd",
+      "en": "See ChatGPT alternatives"
+    },
+    "orig:chatgpt:slides[0].alt": {
+      "h": "373852c23402",
+      "en": "A ChatGPT conversation with a photo of a Spanish menu, a request to translate it, and the first dishes in English"
+    },
+    "orig:chatgpt:slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "en": "A ChatGPT conversation with a generated alien landscape and, below it, a tropical beach made from a second request"
+    },
+    "orig:chatgpt:ch[0].fit": {
+      "h": "a416696adc3d",
+      "en": "for hosting a chat app for a group, with many model companies in one place"
     },
     "cmp:chatgpt:gridIntro": {
       "h": "664b871b91df",

@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "sibelius",
+  "slug": "sibelius",
   "units": {
     "alt:sibelius:lead": {
       "h": "bac526e4d145",
@@ -314,6 +313,58 @@
       "h": "fe6cd8d8370b",
       "en": "Sibelius is a trademark of Avid, which has no connection to this guide."
     },
+    "orig:sibelius:plans": {
+      "h": "917b9d8b7c60",
+      "en": "Sibelius First is free for scores with up to eight staves. Editing larger scores takes a paid edition, and Avid’s own page has the current prices. Checked December 2026."
+    },
+    "orig:sibelius:guideLink": {
+      "h": "dd0235db5035",
+      "en": "See the free Sibelius alternative"
+    },
+    "orig:sibelius:slides[0].alt": {
+      "h": "188dcc5afcc9",
+      "en": "Sibelius Ultimate with a score for two guitars open, showing notes and tablature under the Notations tools"
+    },
+    "orig:sibelius:slides[0].caption": {
+      "h": "7d42e899bc6f",
+      "en": "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide."
+    },
+    "orig:sibelius:perf.summary": {
+      "h": "d5131903ea16",
+      "en": "**MuseScore Studio keeps up with you as you edit.** It opened a long score in about a second, and changed the key of the whole piece in about a third of a second.\n\nLilyPond works out every page again after a change. With the same score, the new key took more than ten seconds to appear, so expect a pause whenever you want to check a correction.\n\nShorter pieces may be quicker, but we didn’t time one. We didn’t time Sibelius."
+    },
+    "orig:sibelius:perf.scope": {
+      "h": "03bc245795bc",
+      "en": "Median times for three jobs, three rounds each · December 26, 2026"
+    },
+    "orig:sibelius:perf.method": {
+      "h": "5e039434bd14",
+      "en": "We timed MuseScore Studio 4.7.8 and LilyPond 2.24.3 with Frescobaldi 3.3.0 on December 26, 2026, on the same Linux machine (8 cores). Each app ran three rounds, alternating which app went first, after untimed practice passes, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Opening runs from the confirming input (Run in Frescobaldi’s MusicXML import, Return in MuseScore Studio’s open dialog) until the finished pages first appear in a screen recording and then stay unchanged for two seconds; those two seconds are not counted. Transposing runs from OK in the transpose dialog in both apps to the same screen end; in Frescobaldi the extra Engrave click after the rewrite is inside that time. Exporting as MIDI runs from the final click until the exported file stops changing. We checked the finished pages in every round and that every MIDI file held the same 7,680 transposed notes."
+    },
+    "orig:sibelius:perf.limits": {
+      "h": "1604d52e925b",
+      "en": "Transposing in Frescobaldi needs one more click (Engrave) before the new pages appear, and that click is inside the timed job. The screen was recorded during the first two jobs in both apps, which made engraving in Frescobaldi about 6% slower; without that effect its score would be 6.1, still a D."
+    },
+    "orig:sibelius:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
+      "h": "18655a7998ac",
+      "en": "What needs checking before printing a part?"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.body": {
+      "h": "0dc4330a06d8",
+      "en": "**Zoom in on the words and dynamics.** Slurs and dynamics survived a MusicXML import into MuseScore Studio, but the word “sempre” landed on top of “pp”. That score came from an earlier version of MuseScore. We haven’t tried one from Sibelius."
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "en": "Page one of the Grosse Fuge in MuseScore Studio"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "en": "Overlapping sempre and pp markings in MuseScore Studio"
+    },
     "cmp:sibelius:takeaway": {
       "h": "746987e87684",
       "en": "**Choose MuseScore Studio if you teach, arrange for a school or community group, or write for more than eight staves** and don’t want to pay for it. Starting a new piece there is the easy way in.\n\nChoose LilyPond with Frescobaldi if you are happy to type your music as text, revise one file many times, and care most about how the printed score and parts look. It is a real change from clicking notes in Sibelius, not a lookalike.\n\nIt suits new scores better than old ones, because most of the scores we moved into it needed repairs.\n\nStay with Sibelius if a publisher, copyist or ensemble expects Sibelius files, or your parts are already approved and in rehearsal.\n\nKeep Sibelius for a while if you have a shelf of old scores. Export each one to MusicXML while you still have a paid edition, and to PDF too if your edition can."
@@ -422,7 +473,7 @@
       "h": "ea528d36eca6",
       "en": "We timed MuseScore Studio 4.7.8 and LilyPond 2.24.3 with Frescobaldi 3.3.0 on December 26, 2026, on the same Linux machine (8 cores). Each app ran three rounds, alternating which app went first, after untimed practice passes, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Opening runs from the confirming input (Run in Frescobaldi’s MusicXML import, Return in MuseScore Studio’s open dialog) until the finished pages first appear in a screen recording and then stay unchanged for two seconds; those two seconds are not counted. Transposing runs from OK in the transpose dialog in both apps to the same screen end; in Frescobaldi the extra Engrave click after the rewrite is inside that time. Exporting as MIDI runs from the final click until the exported file stops changing. We checked the finished pages in every round and that every MIDI file held the same 7,680 transposed notes. Transposing in Frescobaldi needs one more click (Engrave) before the new pages appear, and that click is inside the timed job. The screen was recorded during the first two jobs in both apps, which made engraving in Frescobaldi about 6% slower; without that effect its score would be 6.1, still a D."
     },
-    "cmp:sibelius:trial.gn[LilyPond and Frescobaldi]": {
+    "cmp:sibelius:trial.dn[LilyPond and Frescobaldi]": {
       "h": "ffb9620ccf73",
       "en": "Our speed test used LilyPond 2.24.3. The MusicXML file check on this page used LilyPond 2.24.4."
     },

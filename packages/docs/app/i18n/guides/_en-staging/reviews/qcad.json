@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "qcad",
+  "slug": "qcad",
   "units": {
     "rev:qcad:title": {
       "h": "287113129276",
@@ -39,8 +38,8 @@
       "en": "Features"
     },
     "rev:qcad:tradeoff": {
-      "h": "97a2a1a006db",
-      "en": "**The free edition covers a single drawing best.** You can trim edges, hatch a ring and rotate copies around a center. QCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy. Many of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first."
+      "h": "e10e70c212b1",
+      "en": "**The free edition covers a single drawing best.** You can trim edges, hatch a ring and rotate copies around a center.\n\nQCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy.\n\nMany of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first."
     },
     "rev:qcad:takeaway": {
       "h": "6fc7dee7986e",
@@ -519,8 +518,8 @@
       "en": "QCAD Community can merge drawings from the command line, with no tool that highlights the differences."
     },
     "orig:autocad:plans": {
-      "h": "a86823428aaa",
-      "en": "Autodesk lists AutoCAD at $2,095 a year or $260 a month for one US seat, with a 15-day trial. Checked December 2026."
+      "h": "c61dafb50eab",
+      "en": "AutoCAD costs **$2,095 a year or $260 a month** for one US seat, with a 15-day trial. Checked December 2026."
     },
     "orig:autocad:guideLink": {
       "h": "3f41a83d8f70",

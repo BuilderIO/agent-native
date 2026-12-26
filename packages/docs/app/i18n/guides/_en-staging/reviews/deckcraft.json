@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "deckcraft",
+  "slug": "deckcraft",
   "units": {
     "rev:deckcraft:title": {
       "h": "803db76ddbc5",

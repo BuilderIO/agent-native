@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "substance-3d-painter",
+  "slug": "substance-3d-painter",
   "units": {
     "alt:substance-3d-painter:lead": {
       "h": "d558cd823de8",
@@ -11,8 +10,8 @@
       "en": "TextureCraft’s project format may change, so export the finished images too. ArmorPaint costs $19 for the ready-made app, while Material Maker suits artists who want to build their own materials."
     },
     "alt:substance-3d-painter:orig.intro": {
-      "h": "e7fbac1fa690",
-      "en": "Adobe’s app for painting materials onto 3D models, widely used for games and film."
+      "h": "ed8d317a5631",
+      "en": "Adobe’s app for **painting materials onto 3D models**, widely used for games and film."
     },
     "alt:substance-3d-painter:orig.good": {
       "h": "40bf606d14ab",
@@ -27,8 +26,8 @@
       "en": "A green painting machine with jars of color in Substance 3D Painter, with materials on the left and layers on the right"
     },
     "alt:substance-3d-painter:orig.rev.intro": {
-      "h": "65f07bda3151",
-      "en": "With Substance 3D Painter you turn your model around and paint straight onto it. Drop a rusty metal on a robot, and the rust finds the edges by itself. You build up layers much as you would in Photoshop, except that each one can also be shiny, rough or raised. The one-time purchase on Steam covers Painter 2026."
+      "h": "17fb066d68fa",
+      "en": "With Substance 3D Painter you turn your model around and **paint straight onto it**. Drop a rusty metal on a robot, and the rust finds the edges by itself. You build up layers much as you would in Photoshop, except that each one can also be shiny, rough or raised. The one-time purchase on Steam covers Painter 2026."
     },
     "alt:substance-3d-painter:orig.rev.good[0]": {
       "h": "6c2e4679d53f",
@@ -79,8 +78,8 @@
       "en": "Painter on Steam"
     },
     "alt:substance-3d-painter:app:texturecraft.intro": {
-      "h": "c400e66a7198",
-      "en": "A free app for painting 3D models, with layers, masks and materials that wear at the edges."
+      "h": "7bea475f0161",
+      "en": "A free app for painting 3D models, with **layers, masks and materials that wear at the edges**."
     },
     "alt:substance-3d-painter:app:texturecraft.good": {
       "h": "a9b16049c901",
@@ -155,8 +154,8 @@
       "en": "TextureCraft’s documentation"
     },
     "alt:substance-3d-painter:app:armorpaint.intro": {
-      "h": "bd7802a88770",
-      "en": "ArmorPaint lets you paint directly on a model for a one-time $19 purchase, or for free if you build it yourself."
+      "h": "90da9c65c490",
+      "en": "ArmorPaint lets you **paint directly on a model for a one-time $19 purchase**, or for free if you build it yourself."
     },
     "alt:substance-3d-painter:app:armorpaint.good": {
       "h": "ddab9fff66f6",
@@ -227,8 +226,8 @@
       "en": "ArmorPaint’s download page"
     },
     "alt:substance-3d-painter:app:material-maker.intro": {
-      "h": "34b4953e10c1",
-      "en": "A free app for building materials from connected blocks, which can also paint them onto a model."
+      "h": "964c143d1b2a",
+      "en": "A free app for **building materials from connected blocks**, which can also paint them onto a model."
     },
     "alt:substance-3d-painter:app:material-maker.good": {
       "h": "86e51679bba2",
@@ -390,6 +389,54 @@
       "h": "886f57b700e0",
       "en": "Its code loads only its own two project types, so a Painter project starts again from the model in its own format."
     },
+    "orig:substance-3d-painter:plans": {
+      "h": "59000196b8ee",
+      "en": "Adobe sells Painter in the Substance 3D Collection for $59.99 a month.\n\nOn Steam, the Indie plan with Designer and Painter is $24.99 a month, or you can **buy the 2026 version outright for $199.99**, with updates until March 2027. Checked December 2026."
+    },
+    "orig:substance-3d-painter:guideLink": {
+      "h": "947f38614ceb",
+      "en": "See every Substance 3D Painter alternative"
+    },
+    "orig:substance-3d-painter:slides[0].alt": {
+      "h": "8bfe4d6e26df",
+      "en": "A green painting machine with jars of color in Substance 3D Painter, with materials on the left and layers on the right"
+    },
+    "orig:substance-3d-painter:perf.summary": {
+      "h": "be6f7b96f4ea",
+      "en": "ArmorPaint **finished fastest overall**, opening the sculpted model in 1.7 seconds and baking its 4K shading map in 2.6 seconds. TextureCraft was fastest at exporting the three 4K game textures (2.1 seconds against 2.6 in ArmorPaint and 6.4 in Material Maker), while baking took 5.7 seconds in TextureCraft and 25 in Material Maker.\n\nTextureCraft had an A before ArmorPaint joined, because the score compares each app with the fastest one in each job. We didn’t time Substance 3D Painter because it needs an Adobe sign-in."
+    },
+    "orig:substance-3d-painter:perf.scope": {
+      "h": "8b2c72547a14",
+      "en": "Median times for three 3D mesh, 4K GPU bake and 4K PBR export jobs on Linux (NVIDIA L4), five rounds for TextureCraft and Material Maker and three for ArmorPaint · December 26, 2026"
+    },
+    "orig:substance-3d-painter:perf.method": {
+      "h": "03d4ab3b56e6",
+      "en": "We timed TextureCraft 0.7.4 and Material Maker 1.8 (five alternating rounds each) and ArmorPaint 1.1 (three rounds, timed separately on a second Linux machine of the same type after checking Material Maker on that machine against its earlier medians: 8.46 vs 8.51 s, 25.05 vs 24.94 s, and 6.40 vs 6.40 s, all within 0.7%), all on December 26, 2026. All three ran natively on Ubuntu 24.04 Linux with Vulkan on an NVIDIA L4 GPU (16 virtual CPUs, 62 GB of memory, 23 GB VRAM, driver 595.112.07, 1920x1080 Xorg display, no browser involved), one app open at a time in a fresh process with warm Vulkan shader caches, working on the same self-made 65,536-triangle sculpted sphere with deep flutes and cavities and full single-tile UVs. ArmorPaint 1.1 was our own Release build from its public source at tag 26.11 with Vulkan raytracing enabled and no code changes. Each app’s middle time counts, with a tenth of a second per job without a deduction, and a job counts only if at least one app needed a second or more. Opening the mesh runs until the 2048-pixel paint viewport draws the sculpted model and settles: ArmorPaint and TextureCraft open the OBJ directly from a fresh launch (including startup), while Material Maker adds the two waits of its New paint project dialog at 2048x2048. Opening ends when the model is drawn and still and you can paint on it. For TextureCraft, we also waited for its shader message to disappear. In three extra check opens, it was already gone by then. Baking runs 64 Vulkan GPU rays per texel at 4096x4096 with no denoising or antialiasing, ending at a verified 8-bit 4096x4096 PNG on disk (ray distance 3.555 world units in TextureCraft and Material Maker, and 3.6 in ArmorPaint via Radius 0.36 because its slider takes two decimal places). In ArmorPaint’s Bake Mesh Maps plug-in, we chose the output folder before clicking Bake in every round, and waited for both the 4K PNG on disk and the dialog to return to idle; TextureCraft’s bake time adds baking to the 3D view plus exporting the 8-bit PNG. Exporting writes three 4096x4096 8-bit sRGB Unreal Engine PBR PNGs (Base Color or Albedo, Normal, and an ORM map with the baked 4K ambient occlusion in Red, roughness in Green and zero Metallic in Blue) until the files stop changing on disk."
+    },
+    "orig:substance-3d-painter:perf.limits": {
+      "h": "5bc59371e43e",
+      "en": "We tested on Linux with an NVIDIA L4 graphics card, not on macOS or Windows. Substance 3D Painter needs an Adobe sign-in, so it wasn’t in this Linux test. ArmorPaint 1.1 was our own Linux build from public source at tag 26.11 with no code changes, timed separately on a second machine of the same type (three rounds against five for the other two apps). In ArmorPaint’s Bake Mesh Maps plug-in, choosing the output folder before pressing Bake is required for GPU baking, and its Radius slider takes two decimal places (3.6 world units instead of 3.555). Material Maker 1.8’s paint viewport caps at 2048 pixels by default (a 4096-pixel paint project drew a black silhouette), so all three apps opened the mesh for 2048-pixel painting. Material Maker 1.8’s paint project export always writes 128x128 PNGs regardless of project resolution (a bug in its paint export script), so Material Maker exported the same three 4096x4096 8-bit Unreal Engine 5 PBR maps from its material editor wired to the baked 4K ambient occlusion PNG. In all five rounds, our test set off a second export in Material Maker right after the one we timed. We only counted the first, and Material Maker stays D even if that export took twice as long. The ambient occlusion maps differ slightly in brightness because the apps calculate and save them differently (ArmorPaint mean 202.8, TextureCraft mean 208.2, Material Maker mean 230.0), and the apps pad map edges and offset rays from the surface differently. This test covers one 65,536-triangle single-tile mesh and one ambient occlusion bake; multi-UDIM props, curvature or thickness bakes, and heavy layer stacks may give different results."
+    },
+    "orig:substance-3d-painter:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.heading": {
+      "h": "6e599e62a901",
+      "en": "How much memory could a smaller texture save?"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.body": {
+      "h": "e510d976fc7b",
+      "en": "**Halving both dimensions cuts the estimate by three quarters** in this TextureCraft example. The Budget maps mod estimates memory for the textures, not the entire scene. We haven’t checked an export in a game engine."
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.img[0].alt": {
+      "h": "10cdc99166a1",
+      "en": "The Budget maps window in TextureCraft, showing 9.33 MB at full resolution and 2.33 MB at half"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.credit[0]": {
+      "h": "82c8403c4507",
+      "en": "The Budget maps mod"
+    },
     "cmp:substance-3d-painter:gridIntro": {
       "h": "844dbea665ec",
       "en": "**TextureCraft lists most of a painter’s daily tools.** ArmorPaint has the basics, from masks to baking and game exports. Material Maker lets you build a repeating pattern and paint with it in the same app."
@@ -399,8 +446,8 @@
       "en": "**Stay with Substance 3D Painter if you share projects with a team** or have old projects to finish.\n\nTry TextureCraft for new props of your own, if you can live with an early version. Keep copies of your work, because its file format may still change.\n\nLook at ArmorPaint if you’d rather pay a little once for an app that’s past 1.0. For edge wear on Linux, we used a baked map as a mask.\n\nLook at Material Maker if you enjoy building materials and only sometimes paint."
     },
     "cmp:substance-3d-painter:method": {
-      "h": "e0688afad137",
-      "en": "We gave Material Maker a D for Features after checking four more tools on a Mac, including map baking and edge wear.\n\nWe took Substance 3D Painter’s features from Adobe’s documentation. Painter is the reference for SPP files.\n\nWe tried the same 12 published projects on Linux in TextureCraft’s 0.7.3 command-line tool, ArmorPaint built from source at tag 26.11 and Material Maker 1.8. None opened.\n\nWe didn’t test SPP files in TextureCraft’s web edition. Get installs TextureCraft’s web edition (0.7.3).\n\nWe used TextureCraft 0.7.4 to bring in a camera model, bake it, add leather, metal and glass with masks and edge wear, and render it, all with its command-line tool. That covers four of the 16 rows: layers and masks, materials that wear at the edges, baking maps from the model, and the realistic preview. The other 12 come from its makers’ documentation and source code. We also opened the finished camera in the Mac app. We used TextureCraft 0.7.3 on Mac for the OBJ workaround.\n\nArmorPaint reached 1.0 in 2026. We built ArmorPaint 1.1 from its source code on Linux and tried its layers, masks, baking, exports and texture tiles. We haven’t bought the $19 app.\n\nWe checked Material Maker 1.8 on Linux and on a Mac. On Linux we tried masks, filling one piece of the flat layout and bending an image to fit a surface. On the Mac we checked baking, edge wear, studio color settings and the realistic preview. Its Load window and project reader accept only .ptex and .mmpp files. Each row says what we tried, and the rest comes from each app’s manual and source code.\n\nWe calculate the feature score twice, first skipping unknowns and then counting them as missing. If the letters match, we use the lower score. We give no grade if the letters differ or more than one in five features is unknown. The features grade covers 16 tools: full support counts as one point, partial support as half, and every tool counts the same. We left painting straight on the model out of the feature table, because we couldn’t try it in Substance 3D Painter. We timed TextureCraft 0.7.4 and Material Maker 1.8 on the same 65,536-triangle mesh and 4K jobs on Linux with an NVIDIA L4 GPU; Substance 3D Painter needs an Adobe sign-in, so it wasn’t in this Linux test, and we’re still timing our own Linux source build of ArmorPaint 1.1 (tag 26.11). The camera is Camera 01 by Rajil Jose Macatangay, from Poly Haven. Last updated December 2026."
+      "h": "170d30f14b1b",
+      "en": "We gave Material Maker a D for Features after checking four more tools on a Mac, including map baking and edge wear.\n\nWe took Substance 3D Painter’s features from Adobe’s documentation. Painter is the reference for SPP files.\n\nWe tried the same 12 published projects on Linux in TextureCraft’s 0.7.3 command-line tool, ArmorPaint built from source at tag 26.11 and Material Maker 1.8. None opened.\n\nWe didn’t test SPP files in TextureCraft’s web edition. Get installs TextureCraft’s web edition (0.7.3).\n\nWe used TextureCraft 0.7.4 to bring in a camera model, bake it, add leather, metal and glass with masks and edge wear, and render it, all with its command-line tool. That covers four of the 16 rows: layers and masks, materials that wear at the edges, baking maps from the model, and the realistic preview. The other 12 come from its makers’ documentation and source code. We also opened the finished camera in the Mac app. We used TextureCraft 0.7.3 on Mac for the OBJ workaround.\n\nArmorPaint reached 1.0 in 2026. We built ArmorPaint 1.1 from its source code on Linux and tried its layers, masks, baking, exports and texture tiles. We haven’t bought the $19 app.\n\nWe checked Material Maker 1.8 on Linux and on a Mac. On Linux we tried masks, filling one piece of the flat layout and bending an image to fit a surface. On the Mac we checked baking, edge wear, studio color settings and the realistic preview. Its Load window and project reader accept only .ptex and .mmpp files. Each row says what we tried, and the rest comes from each app’s manual and source code.\n\nWe calculate the feature score twice, first skipping unknowns and then counting them as missing. If the letters match, we use the lower score. We give no grade if the letters differ or more than one in five features is unknown. The features grade covers 16 tools: full support counts as one point, partial support as half, and every tool counts the same. We left painting straight on the model out of the feature table, because we couldn’t try it in Substance 3D Painter. We timed TextureCraft 0.7.4 and Material Maker 1.8 (five rounds) and our own Linux source build of ArmorPaint 1.1 at tag 26.11 with no code changes (three rounds on a second Linux machine of the same type, verified within 0.7% on Material Maker) on the same 65,536-triangle mesh and 4K jobs with an NVIDIA L4 GPU; Substance 3D Painter needs an Adobe sign-in, so it wasn’t in this Linux test. The camera is Camera 01 by Rajil Jose Macatangay, from Poly Haven. Last updated December 2026."
     },
     "cmp:substance-3d-painter:row:painter-projects.note": {
       "h": "c961f374982e",
@@ -471,28 +518,28 @@
       "en": "One person said versions 0.7.0 to 0.7.2 closed at startup on their PC. Version 0.7.3 disabled a memory check suspected in those crashes."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "1ec690ec0c94",
-      "en": "TextureCraft’s desktop app **saved the most time when baking shadows into a texture**. That took about six seconds instead of 25 in Material Maker, a difference you’ll notice if you keep revising a model.\n\nTextureCraft also opened the model and exported the game textures sooner. We’re still timing ArmorPaint. We didn’t time Painter because it requires an Adobe sign-in."
+      "h": "be6f7b96f4ea",
+      "en": "ArmorPaint **finished fastest overall**, opening the sculpted model in 1.7 seconds and baking its 4K shading map in 2.6 seconds. TextureCraft was fastest at exporting the three 4K game textures (2.1 seconds against 2.6 in ArmorPaint and 6.4 in Material Maker), while baking took 5.7 seconds in TextureCraft and 25 in Material Maker.\n\nTextureCraft had an A before ArmorPaint joined, because the score compares each app with the fastest one in each job. We didn’t time Substance 3D Painter because it needs an Adobe sign-in."
     },
     "cmp:substance-3d-painter:trial.method": {
-      "h": "d6c7e0611d3a",
-      "en": "We timed TextureCraft 0.7.4 and Material Maker 1.8 (both native Linux builds using Vulkan on the NVIDIA L4, with no browser involved) on December 26, 2026, on the same Ubuntu 24.04 Linux machine (16 virtual CPUs, 62 GB of memory, NVIDIA L4 GPU with 23 GB VRAM, 1920x1080 Xorg display). Both apps worked on the same self-made 65,536-triangle sculpted sphere with deep flutes and cavities and full single-tile UVs. Each app ran all three jobs five times in alternating order, one app open at a time in a fresh process with warm Vulkan shader caches, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job counts only if at least one app needed a second or more. Opening the mesh runs until the 2048-pixel paint viewport draws the sculpted model and settles: TextureCraft opens the OBJ directly from a fresh launch (including startup), while Material Maker adds the two waits of its New paint project dialog at 2048x2048. Baking runs 64 Vulkan GPU rays per texel at 4096x4096 with ray distance 3.555 world units (the mesh’s full bounding-box diagonal) and no denoising or antialiasing, ending at a verified 8-bit 4096x4096 PNG on disk (TextureCraft’s time adds baking to the shaded 3D view plus exporting the 8-bit PNG). Exporting writes three 4096x4096 8-bit sRGB Unreal Engine PBR PNGs (Base Color or Albedo, Normal, and an ORM map with the baked 4K ambient occlusion in Red, mid-roughness in Green and zero Metallic in Blue) until the files stop changing on disk. We tested on Linux with an NVIDIA L4 graphics card, not on macOS or Windows. Substance 3D Painter needs an Adobe sign-in, so it wasn’t in this Linux test. We built ArmorPaint 1.1 ourselves from its public source at tag 26.11 with Vulkan raytracing enabled. It saved a correct 4K shading map when we chose the output folder before pressing Bake, and a black file when we chose it afterwards. Its speed test is still running. Material Maker 1.8’s paint viewport caps at 2048 pixels by default (a 4096-pixel paint project drew a black silhouette), so both apps opened the mesh for 2048-pixel painting. Material Maker 1.8’s paint project export always writes 128x128 PNGs regardless of project resolution (a bug in its paint export script), so Material Maker exported the same three 4096x4096 8-bit Unreal Engine 5 PBR maps from its material editor wired to the baked 4K ambient occlusion PNG. In all five rounds, our test set off a second export in Material Maker right after the one we timed. We only counted the first, and Material Maker stays D even if that export took twice as long. The two ambient occlusion maps look different in brightness because the apps calculate and save them differently: TextureCraft counts full ray hits and saves a linear 8-bit grayscale PNG, while Material Maker weights hits by surface angle and saves a brighter 8-bit sRGB PNG. The apps also pad map edges differently (32 pixels in TextureCraft, 1,024 in Material Maker, though the mesh covers the full UV square) and offset rays from the surface differently (TextureCraft’s own offset against 0.005 in Material Maker). This test covers one 65,536-triangle single-tile mesh and one ambient occlusion bake; multi-UDIM props, curvature or thickness bakes, and heavy layer stacks may give different results."
+      "h": "c9c19e2ac5b5",
+      "en": "We timed TextureCraft 0.7.4 and Material Maker 1.8 (five alternating rounds each) and ArmorPaint 1.1 (three rounds, timed separately on a second Linux machine of the same type after checking Material Maker on that machine against its earlier medians: 8.46 vs 8.51 s, 25.05 vs 24.94 s, and 6.40 vs 6.40 s, all within 0.7%), all on December 26, 2026. All three ran natively on Ubuntu 24.04 Linux with Vulkan on an NVIDIA L4 GPU (16 virtual CPUs, 62 GB of memory, 23 GB VRAM, driver 595.112.07, 1920x1080 Xorg display, no browser involved), one app open at a time in a fresh process with warm Vulkan shader caches, working on the same self-made 65,536-triangle sculpted sphere with deep flutes and cavities and full single-tile UVs. ArmorPaint 1.1 was our own Release build from its public source at tag 26.11 with Vulkan raytracing enabled and no code changes. Each app’s middle time counts, with a tenth of a second per job without a deduction, and a job counts only if at least one app needed a second or more. Opening the mesh runs until the 2048-pixel paint viewport draws the sculpted model and settles: ArmorPaint and TextureCraft open the OBJ directly from a fresh launch (including startup), while Material Maker adds the two waits of its New paint project dialog at 2048x2048. Opening ends when the model is drawn and still and you can paint on it. For TextureCraft, we also waited for its shader message to disappear. In three extra check opens, it was already gone by then. Baking runs 64 Vulkan GPU rays per texel at 4096x4096 with no denoising or antialiasing, ending at a verified 8-bit 4096x4096 PNG on disk (ray distance 3.555 world units in TextureCraft and Material Maker, and 3.6 in ArmorPaint via Radius 0.36 because its slider takes two decimal places). In ArmorPaint’s Bake Mesh Maps plug-in, we chose the output folder before clicking Bake in every round, and waited for both the 4K PNG on disk and the dialog to return to idle; TextureCraft’s bake time adds baking to the 3D view plus exporting the 8-bit PNG. Exporting writes three 4096x4096 8-bit sRGB Unreal Engine PBR PNGs (Base Color or Albedo, Normal, and an ORM map with the baked 4K ambient occlusion in Red, roughness in Green and zero Metallic in Blue) until the files stop changing on disk. We tested on Linux with an NVIDIA L4 graphics card, not on macOS or Windows. Substance 3D Painter needs an Adobe sign-in, so it wasn’t in this Linux test. ArmorPaint 1.1 was our own Linux build from public source at tag 26.11 with no code changes, timed separately on a second machine of the same type (three rounds against five for the other two apps). In ArmorPaint’s Bake Mesh Maps plug-in, choosing the output folder before pressing Bake is required for GPU baking, and its Radius slider takes two decimal places (3.6 world units instead of 3.555). Material Maker 1.8’s paint viewport caps at 2048 pixels by default (a 4096-pixel paint project drew a black silhouette), so all three apps opened the mesh for 2048-pixel painting. Material Maker 1.8’s paint project export always writes 128x128 PNGs regardless of project resolution (a bug in its paint export script), so Material Maker exported the same three 4096x4096 8-bit Unreal Engine 5 PBR maps from its material editor wired to the baked 4K ambient occlusion PNG. In all five rounds, our test set off a second export in Material Maker right after the one we timed. We only counted the first, and Material Maker stays D even if that export took twice as long. The ambient occlusion maps differ slightly in brightness because the apps calculate and save them differently (ArmorPaint mean 202.8, TextureCraft mean 208.2, Material Maker mean 230.0), and the apps pad map edges and offset rays from the surface differently. This test covers one 65,536-triangle single-tile mesh and one ambient occlusion bake; multi-UDIM props, curvature or thickness bakes, and heavy layer stacks may give different results."
     },
     "cmp:substance-3d-painter:trial.gn[Substance 3D Painter]": {
       "h": "bcda0781e9ec",
       "en": "We haven’t timed Substance 3D Painter. It needs an Adobe sign-in, so it wasn’t in our Linux test."
     },
     "cmp:substance-3d-painter:trial.gn[ArmorPaint]": {
-      "h": "cdbfe651af52",
-      "en": "We’re still timing ArmorPaint 1.1, which we built ourselves from its public source at tag 26.11. It saved a correct 4K shading map when we chose the output folder before pressing Bake, and a black file when we chose it afterwards."
+      "h": "094fa801eac8",
+      "en": "We built ArmorPaint ourselves from its public source with no code changes and timed three rounds natively on Linux (NVIDIA L4 Vulkan) on a second machine of the same type (verified within 0.7% on Material Maker). Opening includes launching the app; for GPU baking we chose the output folder before clicking Bake and set Radius to 0.36 (3.6 world units)."
     },
     "cmp:substance-3d-painter:trial.gn[TextureCraft]": {
-      "h": "010d05125311",
-      "en": "We timed TextureCraft 0.7.4 natively on Linux using Vulkan on the NVIDIA L4. Opening includes launching the app; baking includes exporting the 8-bit 4096-pixel ambient occlusion PNG."
+      "h": "984b7bd182b7",
+      "en": "We timed TextureCraft natively on Linux using Vulkan on the NVIDIA L4. Opening includes launching the app; baking includes exporting the 8-bit 4096-pixel ambient occlusion PNG."
     },
     "cmp:substance-3d-painter:trial.gn[Material Maker]": {
-      "h": "d70879ec5900",
-      "en": "We timed Material Maker 1.8 natively on Linux using Vulkan on the NVIDIA L4. Its 4K three-map Unreal export ran from its material editor wired to the baked 4K ambient occlusion map, because its paint project export is stuck at 128x128."
+      "h": "4364204ee8a3",
+      "en": "We timed Material Maker natively on Linux using Vulkan on the NVIDIA L4. Its 4K three-map Unreal export ran from its material editor wired to the baked 4K ambient occlusion map, because its paint project export is stuck at 128x128."
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
@@ -577,14 +624,6 @@
     "cmp:substance-3d-painter:qa[6][2]": {
       "h": "06b335fd52c4",
       "en": "Browse the mods"
-    },
-    "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.s": {
-      "h": "d8225ba3388c",
-      "en": "We’re still timing ArmorPaint. In our Linux build, it saved a correct 4K shading map when we chose the output folder before pressing Bake, and a black file when we chose it afterwards."
-    },
-    "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
     },
     "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.s": {
       "h": "bcda0781e9ec",

@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "wordcraft",
+  "slug": "wordcraft",
   "units": {
     "rev:wordcraft:title": {
       "h": "4bd2644d5c16",
@@ -737,30 +736,6 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "en": "."
-    },
-    "hl:wordcraft[0].text": {
-      "h": "3c068a6a74db",
-      "en": "hasn't crashed on me and has 90% of the features already there."
-    },
-    "hl:wordcraft[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:wordcraft[1].text": {
-      "h": "3d9ddc5c7ead",
-      "en": "…changing a text to a headline made it just crash on my M4 MacBook, after making it VERY slow and unresponsive for 3 minutes."
-    },
-    "hl:wordcraft[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:wordcraft[2].text": {
-      "h": "50aedac4521f",
-      "en": "Wordcraft failed to detect spacing after paragraphs and I could not use \"Remove spacing after paragraph\", whereas it worked in Word."
-    },
-    "hl:wordcraft[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
     }
   }
 }

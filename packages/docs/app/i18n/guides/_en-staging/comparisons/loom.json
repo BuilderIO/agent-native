@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "loom",
+  "slug": "loom",
   "units": {
     "alt:loom:lead": {
       "h": "abdb34019384",
@@ -281,6 +280,26 @@
     "alt:loom:compat.table.row[1].c[2]": {
       "h": "9c34a9d4a7d5",
       "en": "Clips says it copies a public Loom video when Loom offers the MP4. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom’s free Starter plan includes no downloads."
+    },
+    "orig:loom:plans": {
+      "h": "4b93d7ac02b7",
+      "en": "Loom Starter is free for 25 videos per person, with screen recordings of up to five minutes each. Business costs $18 per person a month and adds unlimited videos, trimming, passwords and downloads. Business + AI costs $24 and adds summaries, chapters and automatic cleanup. Paying yearly saves up to 17%. US prices, checked December 2026."
+    },
+    "orig:loom:guideLink": {
+      "h": "ba09cd9b605e",
+      "en": "See free Loom alternatives"
+    },
+    "orig:loom:ifLink": {
+      "h": "5b26399dcf23",
+      "en": "See Loom on its site"
+    },
+    "orig:loom:ch[0].fit": {
+      "h": "ad810de857d2",
+      "en": "for long recordings and live streams saved to your own computer"
+    },
+    "orig:loom:ch[1].fit": {
+      "h": "1955102a41cf",
+      "en": "for making lessons and tutorials"
     },
     "cmp:loom:takeaway": {
       "h": "85f080c09948",

@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "opendaw",
+  "slug": "opendaw",
   "units": {
     "rev:opendaw:title": {
       "h": "2f6dd37b6838",
@@ -433,22 +432,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "en": "Five arpeggio patterns in a Helio menu, from Alberti to Up and down, beside the notes one of them made"
-    },
-    "hl:opendaw[0].text": {
-      "h": "5b6b7e5efed2",
-      "en": "The interface looks excellent, and I'm particularly impressed by the instruments, especially the physical modelling synthesis."
-    },
-    "hl:opendaw[0].source": {
-      "h": "8bdfbd742036",
-      "en": "GitHub, 2026"
-    },
-    "hl:opendaw[1].text": {
-      "h": "81ee2e0b4231",
-      "en": "It's a neat idea although I don't see anything indicating it supports VST and I'm not sure if it is even possible in a browser app. I'd need that for it to be useful."
-    },
-    "hl:opendaw[1].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
     },
     "gr:reviews/opendaw:Ableton Live:Performance.s": {
       "h": "b89f13cf6a1a",

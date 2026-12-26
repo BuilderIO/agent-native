@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "openpencil",
+  "slug": "openpencil",
   "units": {
     "rev:openpencil:title": {
       "h": "c9403486a40c",
@@ -573,22 +572,6 @@
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
       "en": "How we timed it, and every run"
-    },
-    "hl:openpencil[0].text": {
-      "h": "3af85a2bb102",
-      "en": "I've been using OpenPencil as a drop-in replacement for Figma and it works fine for my needs."
-    },
-    "hl:openpencil[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:openpencil[1].text": {
-      "h": "de4f162dc075",
-      "en": "I tried openpencil, it feels very laggy and overall distracting for the purpose I have in mind."
-    },
-    "hl:openpencil[1].source": {
-      "h": "2cbd504c585d",
-      "en": "Open Source Design forum, 2026"
     },
     "gr:reviews/openpencil:Figma:Performance.s": {
       "h": "98bfb9f72a50",

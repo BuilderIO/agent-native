@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "helio",
+  "slug": "helio",
   "units": {
     "rev:helio:title": {
       "h": "14cd706263d4",
@@ -405,38 +404,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "en": "Five arpeggio patterns in a Helio menu, from Alberti to Up and down, beside the notes one of them made"
-    },
-    "hl:helio[0].text": {
-      "h": "285936d831de",
-      "en": "I must say, my favourite feature so far is the chord suggestion wheel (dunno if this interface has a name)."
-    },
-    "hl:helio[0].source": {
-      "h": "449545b8d69d",
-      "en": "Hacker News, 2017"
-    },
-    "hl:helio[1].text": {
-      "h": "40fb4d6ae3b2",
-      "en": "I really liked the UI of this app. It feels very smooth and looks amazing."
-    },
-    "hl:helio[1].source": {
-      "h": "e8a31ec03d5c",
-      "en": "Hacker News, 2021"
-    },
-    "hl:helio[2].text": {
-      "h": "cebc42bc5828",
-      "en": "Even with all these esoteric features, there is no such thing as, say, Eb. There is only D#."
-    },
-    "hl:helio[2].source": {
-      "h": "1a76160646cb",
-      "en": "Hacker News, 2024"
-    },
-    "hl:helio[3].text": {
-      "h": "8fd8a95db4bf",
-      "en": "Though it seem quite capable and polished, the Android version was a bit annoying to use."
-    },
-    "hl:helio[3].source": {
-      "h": "e8a31ec03d5c",
-      "en": "Hacker News, 2021"
     },
     "gr:reviews/helio:Ableton Live:Performance.s": {
       "h": "b89f13cf6a1a",

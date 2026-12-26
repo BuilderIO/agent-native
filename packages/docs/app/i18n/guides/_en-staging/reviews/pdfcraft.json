@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "pdfcraft",
+  "slug": "pdfcraft",
   "units": {
     "rev:pdfcraft:title": {
       "h": "30214362b79b",

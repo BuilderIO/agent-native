@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "tldraw",
+  "slug": "tldraw",
   "units": {
     "alt:tldraw:lead": {
       "h": "2a096fd63156",
@@ -11,12 +10,12 @@
       "en": "Keep several pages in one tldraw drawing or turn a typed flowchart into movable boxes in Excalidraw. AFFiNE keeps your drawing and written notes together in one document."
     },
     "alt:tldraw:orig.intro": {
-      "h": "66e776ba53bc",
-      "en": "tldraw is a free whiteboard that lets you keep several pages in one drawing."
+      "h": "50f6878bda0a",
+      "en": "tldraw is a free whiteboard that lets you **keep several pages in one drawing**."
     },
     "alt:tldraw:orig.rev.intro": {
-      "h": "a4ed91fafa46",
-      "en": "**You can start drawing before you sign in.**"
+      "h": "835201cfcd0e",
+      "en": "You can **start drawing before you sign in**."
     },
     "alt:tldraw:orig.rev.good[0]": {
       "h": "4b89ddd2d39c",
@@ -119,8 +118,8 @@
       "en": "tldraw on its desktop app"
     },
     "alt:tldraw:app:excalidraw.intro": {
-      "h": "26353f952ea0",
-      "en": "Excalidraw is a free whiteboard for sketching together without accounts. Keep existing boards in tldraw because Excalidraw can’t open its files."
+      "h": "2046a2ea3447",
+      "en": "Excalidraw is a free whiteboard for **sketching together without accounts**. Keep existing boards in tldraw because Excalidraw can’t open its files."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -243,8 +242,8 @@
       "en": "Excalidraw’s project page"
     },
     "alt:tldraw:app:affine.intro": {
-      "h": "a2b4e8d5928c",
-      "en": "AFFiNE lets you keep notes and sketches together for free. Switch the same document between a page and a whiteboard."
+      "h": "e153fab74eff",
+      "en": "AFFiNE lets you **keep notes and sketches together** for free. Switch the same document between a page and a whiteboard."
     },
     "alt:tldraw:app:affine.slides[0].alt": {
       "h": "ac91f1570ec6",
@@ -361,6 +360,46 @@
     "alt:tldraw:compat.table.row[1].c[1]": {
       "h": "75d4ca238237",
       "en": "AFFiNE’s Import list has Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx and Snapshot, with no tldraw entry. We fed a .tldr board file to its Markdown import in a local workspace and it failed with “No file selected”, leaving no new document."
+    },
+    "orig:tldraw:plans": {
+      "h": "50dac0b4cb0e",
+      "en": "tldraw lists its web and desktop whiteboards as **free**. The free account adds comments and a list of saved boards. Developers who use the toolkit in a live product need a license. Checked December 2026."
+    },
+    "orig:tldraw:guideLink": {
+      "h": "c5fb3f25f142",
+      "en": "Compare tldraw alternatives"
+    },
+    "orig:tldraw:perf.summary": {
+      "h": "fa984f3323bc",
+      "en": "**Speed is unlikely to decide which editor you’ll prefer.** Excalidraw opened large seating charts a little sooner, while tldraw was quicker to move the seats and undo the move. Both earned an A."
+    },
+    "orig:tldraw:perf.scope": {
+      "h": "9f0bf58f3fda",
+      "en": "Median total for eight charts over three rounds · December 26, 2026"
+    },
+    "orig:tldraw:perf.method": {
+      "h": "e60d07e3bf4a",
+      "en": "We built tldraw 5.7.0 and Excalidraw 0.18.1 into separate local test pages. We ran both offline in headless Chrome 159.0.8154.113 on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). Each round covered eight different seating charts with 3,240 seats each. The biggest gap was in moving the seats, about 72 milliseconds per chart on average. Before testing, we agreed to count up to 100 milliseconds per action as equal, or 800 milliseconds across eight actions. For each job we added the eight waits and took the middle total from three rounds."
+    },
+    "orig:tldraw:perf.limits": {
+      "h": "25733268b72f",
+      "en": "We started the clock when we opened the chart, began dragging the selected seats or pressed Undo. We stopped when the whole chart was in place and the page responded again. We included any freeze longer than a second that began in the next two seconds. A second AI reader checked all 144 final pictures without seeing the app names or times and found no errors. These results don’t tell you how fast the websites load or how drawing by hand or working together feels."
+    },
+    "orig:tldraw:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:tldraw:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "en": "Open charts"
+    },
+    "orig:tldraw:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "en": "Move seats"
+    },
+    "orig:tldraw:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "en": "Undo moves"
     },
     "cmp:tldraw:gridIntro": {
       "h": "06d71da8d8c9",

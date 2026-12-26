@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "appflowy",
+  "slug": "appflowy",
   "units": {
     "rev:appflowy:title": {
       "h": "df17417f613c",
@@ -425,22 +424,6 @@
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[1].alt": {
       "h": "3646844d6885",
       "en": "AppFlowy with an imported page that says “Loading image…” where a print should be"
-    },
-    "hl:appflowy[0].text": {
-      "h": "51e35c7e288b",
-      "en": "Good for making plans, todo lists, orginize project and so on."
-    },
-    "hl:appflowy[0].source": {
-      "h": "9ba3cbbb17ad",
-      "en": "Linux app store, 2024"
-    },
-    "hl:appflowy[1].text": {
-      "h": "da065c900e6a",
-      "en": "It used to work well, but after the most recent update it completely broke on my system, and doing a purge and reinstall did not solve the problem."
-    },
-    "hl:appflowy[1].source": {
-      "h": "f8d8d3ab1734",
-      "en": "Linux app store, 2026"
     },
     "gr:reviews/appflowy:Notion:Compatibility.s": {
       "h": "4dece492197c",

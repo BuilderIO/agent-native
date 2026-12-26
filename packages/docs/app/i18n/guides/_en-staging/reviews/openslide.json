@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "openslide",
+  "slug": "openslide",
   "units": {
     "rev:openslide:title": {
       "h": "50a9bd47b89c",

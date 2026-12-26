@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "lucidchart",
+  "slug": "lucidchart",
   "units": {
     "alt:lucidchart:lead": {
       "h": "d752135c8237",
@@ -11,12 +10,12 @@
       "en": "Excalidraw suits group sketches, while Mermaid Live Editor turns text you can track in code into diagrams. Choose drawDB for database tables or draw.io for formal diagrams you send to clients."
     },
     "alt:lucidchart:orig.intro": {
-      "h": "fbc0c9dfda71",
-      "en": "Lucidchart is a web app for polished diagrams of almost every kind, built for teams."
+      "h": "79cd20d336ea",
+      "en": "Lucidchart gives teams **formal shapes and live editing** in a browser. You’ll need a paid plan for Visio export."
     },
     "alt:lucidchart:orig.rev.intro": {
-      "h": "33b8950fdd71",
-      "en": "Lucidchart is the polished all-rounder here, with formal icon packs and live team editing, though everything we note about it comes from Lucid’s own pages and users."
+      "h": "208d8f497f95",
+      "en": "Lucidchart is the polished all-rounder here, with **formal icon packs and live team editing**, though everything we note about it comes from Lucid’s own pages and users."
     },
     "alt:lucidchart:orig.rev.good[0]": {
       "h": "40a8d8e1bcbf",
@@ -115,8 +114,8 @@
       "en": "Lucid’s guide to Lucidchart"
     },
     "alt:lucidchart:app:excalidraw.intro": {
-      "h": "6308c2b6548a",
-      "en": "Excalidraw is a free browser whiteboard for sketching a process together."
+      "h": "d194db1d7614",
+      "en": "Excalidraw is a free browser whiteboard for **sketching a process together**."
     },
     "alt:lucidchart:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -235,8 +234,8 @@
       "en": "Excalidraw’s plans"
     },
     "alt:lucidchart:app:mermaid.intro": {
-      "h": "d34fa0a3dae2",
-      "en": "Mermaid Live Editor suits diagrams you update often. Edit the text and the free editor rearranges the drawing for you."
+      "h": "0a3dd2e030ff",
+      "en": "Mermaid Live Editor suits **diagrams you update often**. Edit the text and the free editor rearranges the drawing for you."
     },
     "alt:lucidchart:app:mermaid.slides[0].alt": {
       "h": "004050f73a27",
@@ -347,8 +346,8 @@
       "en": "Lucid’s plans"
     },
     "alt:lucidchart:app:drawdb.intro": {
-      "h": "d53ce33f24c1",
-      "en": "Choose drawDB to lay out database tables and generate SQL for free."
+      "h": "d9a8f882cd51",
+      "en": "Choose drawDB to **lay out database tables and generate SQL** for free."
     },
     "alt:lucidchart:app:drawdb.slides[0].alt": {
       "h": "7011cd84bfa8",
@@ -459,8 +458,8 @@
       "en": "drawDB’s prices and questions"
     },
     "alt:lucidchart:app:drawio.intro": {
-      "h": "6b60041bebba",
-      "en": "draw.io offers free templates and shape libraries for formal diagrams. Try a VSDX copy if you’re bringing work over from Lucidchart."
+      "h": "3d2c3b1f8440",
+      "en": "draw.io offers **free templates and shape libraries** for formal diagrams. Try a VSDX copy if you’re bringing work over from Lucidchart."
     },
     "alt:lucidchart:app:drawio.rev.intro": {
       "h": "7a4f955f77ac",
@@ -613,6 +612,54 @@
     "alt:lucidchart:compat.table.row[3].c[2]": {
       "h": "84f2c1cc5113",
       "en": "All 10 VSDX files opened, but draw.io changed straight apostrophes to prime marks in two. In a separate test, 0 of 10 older VDX files opened. We didn’t test copying and pasting or JSON."
+    },
+    "orig:lucidchart:plans": {
+      "h": "6983b5378e41",
+      "en": "Lucidchart’s free plan lets you **edit three diagrams**."
+    },
+    "orig:lucidchart:guideLink": {
+      "h": "41918947e2aa",
+      "en": "See Lucidchart alternatives"
+    },
+    "orig:lucidchart:ch[0].fit": {
+      "h": "2323f7304df6",
+      "en": "for offices that trade Visio files every day"
+    },
+    "orig:lucidchart:ch[1].fit": {
+      "h": "da34e12f32ef",
+      "en": "for precise drawings on a Mac"
+    },
+    "orig:lucidchart:perf.summary": {
+      "h": "d4f91266d8ec",
+      "en": "Excalidraw was quicker on all three jobs. **Undo made the biggest difference** when we rearranged a large seating chart. It took about 0.17 seconds per chart in Excalidraw and 0.37 seconds in draw.io."
+    },
+    "orig:lucidchart:perf.scope": {
+      "h": "289b1890d2c8",
+      "en": "Median total for eight seating charts over three rounds · December 26, 2026"
+    },
+    "orig:lucidchart:perf.method": {
+      "h": "0614264b7f17",
+      "en": "On December 26, 2026, we ran our own local copies of the full draw.io 33.0.9 web editor and Excalidraw 0.18.1 offline inside our test pages. We used headless Chrome 159.0.8154.113 on one M4 Mac mini with 10 CPU cores, 16 GB of memory and macOS 26.6.2. We alternated which editor went first. Each time shown is the middle of three round totals, each covering eight charts. We counted differences of up to 100 ms per chart as equal, so only Undo cost draw.io points."
+    },
+    "orig:lucidchart:perf.limits": {
+      "h": "3671d4a8d5a1",
+      "en": "On a chart with 3,240 seats, Excalidraw opened the chart about 31 ms sooner and moved all the seats about 49 ms sooner. Two Excalidraw undos in round one took about 0.4 seconds each. We kept both. We timed each action until the finished chart appeared and the page responded again. We selected the seats before timing the drag. Opening includes Chrome’s question about leaving an edited draw.io chart. We confirmed automatically, which took about 11 ms per prompt in a separate check and didn’t change the grade. Lucidchart wasn’t in this test. These results don’t cover the hosted services, the draw.io desktop app or diagrams with text and connectors."
+    },
+    "orig:lucidchart:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:lucidchart:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "en": "Open charts"
+    },
+    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "en": "Move seats"
+    },
+    "orig:lucidchart:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "en": "Undo moves"
     },
     "cmp:lucidchart:gridIntro": {
       "h": "cc82b211b3bf",

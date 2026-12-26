@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "brave",
+  "slug": "brave",
   "units": {
     "rev:brave:title": {
       "h": "96d3bf12df9d",
@@ -517,38 +516,6 @@
     "orig:google-chrome:perf.short[0ef479e0d8e9]": {
       "h": "cfcfb09e5a4e",
       "en": "Draw thumbnails"
-    },
-    "hl:brave[0].text": {
-      "h": "b24d82db8f8d",
-      "en": "Fast, runs light on battery, i've seen zero ads since using Brave."
-    },
-    "hl:brave[0].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
-    },
-    "hl:brave[1].text": {
-      "h": "638b5c4d80ca",
-      "en": "Brave is the only chromium-based browser that I'm aware of that continues to support Manifest V2 for UBlock Origin, which is critical for my use case."
-    },
-    "hl:brave[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:brave[2].text": {
-      "h": "899461998427",
-      "en": "Many websites that didn't show me those captchas and Cloudflare protection layers now have started to pop up on a regular basis."
-    },
-    "hl:brave[2].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
-    },
-    "hl:brave[3].text": {
-      "h": "a6ac9c4c3623",
-      "en": "I stopped using Brave after they began to shove ads into the splash screen."
-    },
-    "hl:brave[3].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
     },
     "gr:reviews/brave:Brave:Compatibility.s": {
       "h": "c5973820b517",

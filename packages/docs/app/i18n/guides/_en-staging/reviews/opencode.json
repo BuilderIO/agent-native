@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "opencode",
+  "slug": "opencode",
   "units": {
     "rev:opencode:title": {
       "h": "3d7c67cfb98b",
@@ -585,38 +584,6 @@
     "orig:claude-code:st:opencode-review.credit[12]": {
       "h": "cdb4ee2aea69",
       "en": "."
-    },
-    "hl:opencode[0].text": {
-      "h": "7e4c9a4bf4d4",
-      "en": "I use opencode with local Qwen 3.6 or GLM 4.7 models, running in llama.cpp, and am very happy with it for a lot of coding and code analysis work."
-    },
-    "hl:opencode[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:opencode[1].text": {
-      "h": "2a32ed584c4b",
-      "en": "I use only OpenCode free models and occasional 20$ sub from OpenAi or Anthropic. And get complete/working products out of them."
-    },
-    "hl:opencode[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:opencode[2].text": {
-      "h": "19cd7d8ea04b",
-      "en": "I used to use OpenCode for my API usage, but there are too many issues which have gone unfixed and too many weird issues that I became tired of working around, so I switched to Oh my Pi."
-    },
-    "hl:opencode[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:opencode[3].text": {
-      "h": "2618a4cab086",
-      "en": "Last time I tried OpenCode was on a tiny VPS which stopped responding when OpenCode tried to eat over 2GB of RAM in launch."
-    },
-    "hl:opencode[3].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
     },
     "gr:reviews/opencode:Claude Code:Compatibility.s": {
       "h": "5883fa868369",

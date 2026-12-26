@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "notion",
+  "slug": "notion",
   "units": {
     "alt:notion:lead": {
       "h": "249f53566b91",
@@ -337,6 +336,62 @@
     "alt:notion:compat.table.row[1].c[2]": {
       "h": "a3cc3e2bdb90",
       "en": "Databases were missing on all three pages that had one. Our test Mac was offline, but the tables were in the file we imported. AFFiNE marks its Notion import as experimental."
+    },
+    "orig:notion:plans": {
+      "h": "a069b9de89f0",
+      "en": "**Notion has a free plan.** With annual billing, Plus costs $10 per person a month and Business costs $20. Checked December 2026."
+    },
+    "orig:notion:guideLink": {
+      "h": "d03699d14626",
+      "en": "See Notion alternatives"
+    },
+    "orig:notion:win.alt": {
+      "h": "60bad08db572",
+      "en": "Notion with a marketing calendar and a campaign page open beside it"
+    },
+    "orig:notion:slides[0].alt": {
+      "h": "60bad08db572",
+      "en": "Notion with a marketing calendar and a campaign page open beside it"
+    },
+    "orig:notion:ch[0].fit": {
+      "h": "d2d095605af8",
+      "en": "for linked notes in Markdown files, if open source doesn’t matter to you"
+    },
+    "orig:notion:perf.summary": {
+      "h": "51f63282ac1b",
+      "en": "**AppFlowy opened a page of about 90,000 words in roughly a third of a second.** AFFiNE took nearly six. Importing a page that long and opening it took AppFlowy 1.5 seconds and AFFiNE 7.4. AFFiNE was faster at jumping to the end of a page, in 0.6 seconds against 1.3. We chose very long pages so the differences are big enough to time. Notion wasn’t in this test, so these times don’t show how it compares."
+    },
+    "orig:notion:perf.scope": {
+      "h": "08331165f49d",
+      "en": "Median times for three jobs with very long pages, five rounds each · December 26, 2026"
+    },
+    "orig:notion:perf.method": {
+      "h": "22df519074b5",
+      "en": "We timed AppFlowy 0.15.3 and AFFiNE 0.27.4 on December 26, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). Both used the same three made-up Markdown files, each with about 90,000 words and about 475 KB. We didn’t sign in to either app. Each app did every job five times, the apps took turns going first, and the middle time counts. Every round started from a fresh copy of the same prepared workspace. Each app gets a tenth of a second per job without a deduction."
+    },
+    "orig:notion:perf.limits": {
+      "h": "3a0ff1750d9b",
+      "en": "Each job ends when the result is on screen and the page stays still for the next 0.2 seconds, which aren’t counted. Neither app opens an imported page by itself, so the import has two parts: from confirming the file until you can open the page, then from that click until the page is shown. The time our script needed between the two isn’t counted. In AppFlowy the first part ends when the import window has closed. Its “Import completed” message stays on screen for about two and a half more seconds. If we counted those too, both letters would stay the same. Jumping to the end takes one press of the End key. It’s the only job AFFiNE won, and it keeps AppFlowy from an A. We also timed finding a word in a long page. The middle times were 0.78 seconds in AppFlowy and just under one second in AFFiNE. A job only counts if at least one app needs a second, so we left it out. With it, both letters would stay the same. A page of about 10,000 words opened in AFFiNE in about 0.4 seconds in a single check outside this test, so everyday notes may feel much closer. Both apps ran without the internet, behind a local proxy that refused every connection. For AppFlowy we also used the Mac’s own network block. AFFiNE crashed every time we quit it in this offline setup. That happened after the timing. When we reopened a page after one of these crashes, its first heading and last line were still there. We don’t know if it happens with a normal connection. AppFlowy quit normally."
+    },
+    "orig:notion:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.heading": {
+      "h": "e53346a53763",
+      "en": "What happens to dates and pictures?"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
+      "h": "bc6021549218",
+      "en": "**Check a deadline before moving your calendar.** In US Pacific time, AppFlowy read a March 4 loan as March 3 and kept that date when we exported it.\n\n**Keep the picture files.** Images stored beside Markdown pages stayed on “Loading image…” until we supplied their full paths."
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
+      "h": "4bddff653c4e",
+      "en": "AppFlowy with a table of loans. The Great Wave is due on March 3, and our file says March 4"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[1].alt": {
+      "h": "3646844d6885",
+      "en": "AppFlowy with an imported page that says “Loading image…” where a print should be"
     },
     "cmp:notion:gridIntro": {
       "h": "7a51012a7b0d",

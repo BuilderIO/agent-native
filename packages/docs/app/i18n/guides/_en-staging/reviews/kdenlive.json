@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "kdenlive",
+  "slug": "kdenlive",
   "units": {
     "rev:kdenlive:title": {
       "h": "c7e22a3ea2a8",
@@ -613,30 +612,6 @@
     "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
       "h": "19a208e5c570",
       "en": "CC BY-SA 3.0 IGO"
-    },
-    "hl:kdenlive[0].text": {
-      "h": "6eca5aee47c4",
-      "en": "I do want to use Kdenlive but coming from Shotcut I didn't find the UI as easy to use, especially when it comes to handling the timeline..."
-    },
-    "hl:kdenlive[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:kdenlive[1].text": {
-      "h": "4e49b9941177",
-      "en": "Have now been using Kdenlive for 7 years and could not be happier, worked on a handful of documentaries each year with it and it is only improving."
-    },
-    "hl:kdenlive[1].source": {
-      "h": "b285d44b8bbf",
-      "en": "Linux app store, January 2026"
-    },
-    "hl:kdenlive[2].text": {
-      "h": "3743298fb2d2",
-      "en": "It's much more capable than basic editors like iMovie, but doesn't have the overwhelming learning curve"
-    },
-    "hl:kdenlive[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.s": {
       "h": "0de17dbb2dc9",

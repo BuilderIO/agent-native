@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "code-server",
+  "slug": "code-server",
   "units": {
     "rev:code-server:title": {
       "h": "d182a327b2b6",
@@ -821,54 +820,6 @@
     "orig:vs-code:st:side-by-side-files.img[1].alt": {
       "h": "7472926a12a1",
       "en": "Split panes in Zed."
-    },
-    "hl:code-server[0].text": {
-      "h": "74e1e14ee97f",
-      "en": "If you offload the computer to the cloud, and don't need to do anything graphically intense, it makes daily driving an underpowered tablet very easy."
-    },
-    "hl:code-server[0].source": {
-      "h": "1a76160646cb",
-      "en": "Hacker News, 2024"
-    },
-    "hl:code-server[1].text": {
-      "h": "8bcdfe04abc5",
-      "en": "I use it a lot on my Boox tablet with a bluetooth keyboard and it works great."
-    },
-    "hl:code-server[1].source": {
-      "h": "6c28bd25fb65",
-      "en": "Hacker News, 2023"
-    },
-    "hl:code-server[2].text": {
-      "h": "5358fe361f64",
-      "en": "…it's pretty much the exact same experience no matter where I'm connecting from."
-    },
-    "hl:code-server[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:code-server[3].text": {
-      "h": "e8821cd1cc16",
-      "en": "I had too many issues with code-server and vscodium and such when it came to proprietary extensions unfortunately, and my actual dev machine is in the cloud so I rely on the Remote Dev extension."
-    },
-    "hl:code-server[3].source": {
-      "h": "6c28bd25fb65",
-      "en": "Hacker News, 2023"
-    },
-    "hl:code-server[4].text": {
-      "h": "ad1c001b96d5",
-      "en": "So when you switch from editor to webpage, it will often suspend your editor, forcing it to refresh when you flip back to it and you lose the ssh connection, debugger, or whatever else you have running."
-    },
-    "hl:code-server[4].source": {
-      "h": "6c28bd25fb65",
-      "en": "Hacker News, 2023"
-    },
-    "hl:code-server[5].text": {
-      "h": "04214d8b0bad",
-      "en": "Using code-server in iPad Safari means Cmd+N etc. won't work and also losing very precious display real estate to Safari's UI."
-    },
-    "hl:code-server[5].source": {
-      "h": "e8a31ec03d5c",
-      "en": "Hacker News, 2021"
     },
     "gr:reviews/code-server:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",

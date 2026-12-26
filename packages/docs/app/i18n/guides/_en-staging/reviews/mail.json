@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "mail",
+  "slug": "mail",
   "units": {
     "rev:mail:title": {
       "h": "d0f478912613",

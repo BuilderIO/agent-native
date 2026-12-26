@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "rustyfiles",
+  "slug": "rustyfiles",
   "units": {
     "rev:rustyfiles:title": {
       "h": "3fb7077b140a",

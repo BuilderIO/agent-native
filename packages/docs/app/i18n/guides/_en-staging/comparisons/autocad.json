@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "autocad",
+  "slug": "autocad",
   "units": {
     "alt:autocad:lead": {
       "h": "77a0a73693ef",
@@ -11,8 +10,8 @@
       "en": "CADCraft’s web edition can’t open DWGs or attach linked drawings, though its documentation says the desktop app can do both. On Linux, LibreCAD and QCAD Community couldn’t open the DWGs we tried, and both lost sheet content when we saved a DXF."
     },
     "alt:autocad:orig.intro": {
-      "h": "e18f16ec3c2b",
-      "en": "Keep AutoCAD for editable DWGs, linked drawings and sets of sheets that span several files."
+      "h": "2b850be078db",
+      "en": "Keep AutoCAD for **editable DWGs, linked drawings and sets of sheets** that span several files."
     },
     "alt:autocad:orig.good": {
       "h": "017c4cd09fe0",
@@ -27,8 +26,8 @@
       "en": "An office floor plan in AutoCAD for Mac with rows of desks, green chairs selected, and a palette of repeated shapes"
     },
     "alt:autocad:orig.rev.intro": {
-      "h": "599de25ae27a",
-      "en": "If you already know the shortcuts, you can start a line or trim a wall without reaching for a menu."
+      "h": "4a5e6b289994",
+      "en": "If you already know the shortcuts, you can **start a line or trim a wall without reaching for a menu**."
     },
     "alt:autocad:orig.rev.good[0]": {
       "h": "017c4cd09fe0",
@@ -111,8 +110,8 @@
       "en": "QCAD formats"
     },
     "alt:autocad:app:cadcraft.intro": {
-      "h": "aae619e0c9d5",
-      "en": "CADCraft suits standalone DXF plans. You’ll recognize the command line below the drawing and the Properties panel on the right."
+      "h": "e12954959c78",
+      "en": "CADCraft suits **standalone DXF plans**. You’ll recognize the command line below the drawing and the Properties panel on the right."
     },
     "alt:autocad:app:cadcraft.good": {
       "h": "5b9ff742ed07",
@@ -235,8 +234,8 @@
       "en": "CADCraft’s save warning"
     },
     "alt:autocad:app:librecad.intro": {
-      "h": "00afb298d8a7",
-      "en": "LibreCAD is a free 2D drafting app for plans you can exchange as DXF."
+      "h": "05e331117852",
+      "en": "LibreCAD is a free 2D drafting app for **plans you can exchange as DXF**."
     },
     "alt:autocad:app:librecad.good": {
       "h": "146a83d7ac0b",
@@ -351,8 +350,8 @@
       "en": "LibreCAD’s common questions"
     },
     "alt:autocad:app:qcad.intro": {
-      "h": "a20a3cbf42f1",
-      "en": "QCAD Community suits keyboard-driven 2D drafting if you can deliver a DXF 2000 file."
+      "h": "fe5d8eb65dc7",
+      "en": "QCAD Community suits **keyboard-driven 2D drafting** if you can deliver a DXF 2000 file."
     },
     "alt:autocad:app:qcad.good": {
       "h": "0cc6cfd69cec",
@@ -545,6 +544,58 @@
     "alt:autocad:compat.table.row[2].c[2]": {
       "h": "08d534af8a92",
       "en": "Twelve drawings looked right in both apps, but none came back with only our edit. Of the 18 copies QCAD saved, 14 gained an empty page tab and 17 gained unused line types. AutoCAD couldn’t open one copy."
+    },
+    "orig:autocad:plans": {
+      "h": "c61dafb50eab",
+      "en": "AutoCAD costs **$2,095 a year or $260 a month** for one US seat, with a 15-day trial. Checked December 2026."
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "en": "See free AutoCAD alternatives"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "en": "An office floor plan in AutoCAD for Mac with rows of desks, green chairs selected, and a palette of repeated shapes"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "b3f0aa9540ea",
+      "en": "**CADCraft saved the most time when we moved a whole drawing.** For a large plan like ours, that meant waiting about two seconds instead of eleven in AutoCAD.\n\nCADCraft also zoomed out and made a PDF sooner. It opened the file slightly faster too, but both apps were quick enough that you’d barely notice."
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "en": "Median times for four jobs in one drawing with 300,000 objects, three rounds each · December 25, 2026"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "en": "We timed both apps on the same MacBook Pro (M5 Pro, 48 GB of memory, macOS 27.2) on December 25, 2026: AutoCAD 2027 (26.0.119.246, trial version) and CADCraft 0.21.0 in a test version of Chrome with an empty profile. The drawing is a 28.8 MB DXF file with 300,000 lines, circles, arcs and closed frames on six layers, made by our own script. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. A separate reader checked the pictures without seeing the times and confirmed where our timer stopped. Opening runs from pressing Open in the file window until the whole drawing has finished appearing. Zooming out runs from one click on the zoom-to-everything command until the picture has finished changing. For moving, we add up the waits after each input: select all, choose Move, click a start point and click the target. The PDF shows the moved drawing, and its time runs from the last click or Return until the file is completely written. We also saved the moved drawing as DXF. Both apps took well under a second, so that doesn’t count."
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "en": "AutoCAD’s long wait when moving comes after you click the start point: about nine of its eleven seconds. Selecting everything took AutoCAD about half a second and CADCraft one second. We don’t know why the start point takes that long. We chose Move from AutoCAD’s menu, because its toolbar button showed a hint box over the drawing in our first practice. Opening that menu took under a thousandth of a second, and AutoCAD’s grade is the same without it. When you zoom out, AutoCAD glides to the new view, which takes most of its 1.2 seconds. CADCraft jumps there in one step. We left that setting as we found it. Even with no time counted for the glide, AutoCAD would still get a D. CADCraft didn’t show the whole drawing right after opening. It needed one more click to fit it on screen, and that click is counted. AutoCAD showed the whole drawing at once. CADCraft kept working between the steps of the move in round 2, for 1.9 seconds. Including those 1.9 seconds in round 2 would leave the median and both grades unchanged. Another program removed files on this Mac until 30 seconds before CADCraft’s round 2. Other programs’ load stayed inside our limit, so the round counts. Our own checks ran during part of opening in both apps, about 8% of the time in AutoCAD and 5% in CADCraft. Taken out, the grades are the same. No round was thrown out and neither app crashed in a counted round. The letters compare these two apps only. In all three AutoCAD rounds, the zoom test started zoomed in on the part of the drawing just above the one we planned. We didn’t measure whether that changes the time. The window list was recorded only at the start of the test in each round, not throughout."
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "en": "Open a drawing with 300,000 objects"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "en": "Does a new measurement mean the part still fits?"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "en": "**Check the outline as well as the number.** Our first stretch in LibreCAD left the old measurement in place. The next changed 37 to 47, but the upright edges now sloped. Include the points that define the dimension when selecting what to stretch."
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "en": "The section on the right in LibreCAD has an upright step and a dimension of 37"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "en": "The section in LibreCAD now reads 47, with sloping shoulders where the step used to be square"
     },
     "cmp:autocad:gridIntro": {
       "h": "3fbfa3b97d67",

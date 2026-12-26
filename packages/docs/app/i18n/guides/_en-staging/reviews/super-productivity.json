@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "super-productivity",
+  "slug": "super-productivity",
   "units": {
     "rev:super-productivity:title": {
       "h": "1916a5dad4e5",
@@ -297,30 +296,6 @@
     "orig:todoist:ifLink": {
       "h": "1f630e382176",
       "en": "See Todoist on its site"
-    },
-    "hl:super-productivity[0].text": {
-      "h": "c16c57cdf797",
-      "en": "It makes tracking my time and planning my day so much easier."
-    },
-    "hl:super-productivity[0].source": {
-      "h": "f8d8d3ab1734",
-      "en": "Linux app store, 2026"
-    },
-    "hl:super-productivity[1].text": {
-      "h": "8eb8abd96e88",
-      "en": "I use it as a lightweight project management tool to help me plan and focus on work across different clients and projects."
-    },
-    "hl:super-productivity[1].source": {
-      "h": "f8d8d3ab1734",
-      "en": "Linux app store, 2026"
-    },
-    "hl:super-productivity[2].text": {
-      "h": "5334d4ef9eea",
-      "en": "When on focus mode, minimizing the app causes it to crash and hide."
-    },
-    "hl:super-productivity[2].source": {
-      "h": "f8d8d3ab1734",
-      "en": "Linux app store, 2026"
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.s": {
       "h": "902a9a736dfb",

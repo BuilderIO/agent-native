@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "onlyoffice",
+  "slug": "onlyoffice",
   "units": {
     "rev:onlyoffice:title": {
       "h": "b646b6685143",

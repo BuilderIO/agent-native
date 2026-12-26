@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "solidcraft",
+  "slug": "solidcraft",
   "units": {
     "rev:solidcraft:title": {
       "h": "c542097d9808",
@@ -15,8 +14,8 @@
       "en": "A free, open-source SOLIDWORKS alternative for new parts"
     },
     "rev:solidcraft:reason": {
-      "h": "981258cba3fb",
-      "en": "SolidCraft documents tools for designing parts to print. Its own sketches can be revised, while a STEP copy from SOLIDWORKS leaves sketches and mates behind."
+      "h": "8b62746a2a53",
+      "en": "Use SolidCraft to design parts for 3D printing. Its own sketches can be revised, while a STEP copy from SOLIDWORKS leaves sketches and mates behind."
     },
     "rev:solidcraft:headline": {
       "h": "0f5dec6a7649",
@@ -27,8 +26,8 @@
       "en": "**Looking around a part will feel familiar.** You can drag to turn the model, as we did with this plate, but you’ll need to learn a different way to connect parts in an assembly."
     },
     "rev:solidcraft:result": {
-      "h": "b7606eca3e28",
-      "en": "SolidCraft’s shortcut guide lists the same Ctrl+1 through Ctrl+8 view shortcuts as SOLIDWORKS. Choose the SolidWorks keyboard profile if you want F to fit the model on screen instead of rounding an edge."
+      "h": "220142e8992c",
+      "en": "Ctrl+1 through Ctrl+8 switch views as they do in SOLIDWORKS. Choose the SolidWorks keyboard profile if you want F to fit the model on screen instead of rounding an edge."
     },
     "rev:solidcraft:snag": {
       "h": "92b55dc14739",
@@ -39,16 +38,16 @@
       "en": "Features"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "2c009763ecfa",
-      "en": "**SolidCraft says you can render a model in the same app.** In SOLIDWORKS you need Professional or Premium for Visualize."
+      "h": "ab6b518fecb6",
+      "en": "**Ask for a STEP copy before you switch.** SolidCraft couldn’t open any of our SOLIDWORKS part files. With STEP you can edit the shape, but you lose the original sketches and mates."
     },
     "rev:solidcraft:takeaway": {
       "h": "efaf5797362c",
       "en": "**Try SolidCraft for new parts you plan to print.** Start with an enclosure or bracket, change a dimension and check the drawing before sending it out.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job."
     },
     "rev:solidcraft:feedback": {
-      "h": "76adf49df468",
-      "en": "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We also reopened a .sc design from the web version on a Mac."
+      "h": "9008acde0202",
+      "en": "We compared SolidCraft 0.69.1 with SOLIDWORKS Design Standard. For shortcuts, drawing sheets, desktop chat and mesh export, we relied on SolidCraft’s documentation."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -59,16 +58,16 @@
       "en": "**SolidCraft is a free 3D design app for people who want to sketch a part, adjust its dimensions and print it.** Keep SOLIDWORKS if you need to change a supplier’s original sketches or the way parts move together."
     },
     "rev:solidcraft:v.good[0]": {
-      "h": "4d19ae83a952",
-      "en": "**Use your own slicer.** SolidCraft says you can export STL and 3MF files."
+      "h": "ad3aebbeb887",
+      "en": "**Use your own slicer.** Export your part as an STL or 3MF file."
     },
     "rev:solidcraft:v.good[1]": {
-      "h": "18c6d1d86194",
-      "en": "**Give the shop a drawing.** SolidCraft says a sheet can show several views of a part with dimensions."
+      "h": "3e0279788b70",
+      "en": "**Give the shop a drawing.** Put several views of a part and their dimensions on one sheet."
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "10e6ecb6b1b4",
-      "en": "**Users report making parts with AI.** SolidCraft says its desktop chat works with Claude Code and Codex."
+      "h": "8e9597ebd5f9",
+      "en": "**Users report making parts with AI.** Desktop chat supports Claude Code and Codex."
     },
     "rev:solidcraft:v.bad[0]": {
       "h": "de24b302cd43",
@@ -87,18 +86,22 @@
       "en": "**SolidCraft saved the most time when opening a large model.** The whole model appeared in about a second, compared with eight seconds in FreeCAD.\n\nSolidCraft also exported sooner, while FreeCAD finished resizing sooner but crashed once during that job.\n\nGive opening speed more weight if you often receive large supplier models. We timed one large model, so don’t assume the same saving on a single bracket."
     },
     "rev:solidcraft:method[0][0]": {
+      "h": "df3c66419458",
+      "en": "We reopened a .sc design from the web version on a Mac."
+    },
+    "rev:solidcraft:method[1][0]": {
       "h": "164f69e45d8c",
       "en": "Without plugins, SolidCraft 0.73.0 on Linux opened our STEP control file but none of the 10 verified .sldprt parts. We checked opening only."
     },
-    "rev:solidcraft:method[1][0]": {
+    "rev:solidcraft:method[2][0]": {
       "h": "c849887e3564",
       "en": "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app."
     },
-    "rev:solidcraft:method[2][0]": {
+    "rev:solidcraft:method[3][0]": {
       "h": "992d40bf72fb",
       "en": "SOLIDWORKS gets full marks for its own format in the Overall grade. We didn’t test it separately."
     },
-    "rev:solidcraft:method[3][0]": {
+    "rev:solidcraft:method[4][0]": {
       "h": "43fcab7af548",
       "en": "Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count."
     },
@@ -175,16 +178,16 @@
       "en": "**If you designed the part in SolidCraft, change a dimension in the sketch and the part rebuilds.** For a mounting plate, that might mean widening a bolt hole or moving it farther from the edge."
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
-      "h": "c384287f897e",
-      "en": "SolidCraft’s "
+      "h": "bd5c4d03f407",
+      "en": "You can "
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[1]": {
-      "h": "58bd1231b549",
-      "en": "modeling guide"
+      "h": "36b47833319c",
+      "en": "model the spiral of a thread"
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[2]": {
-      "h": "3bdc193f60f3",
-      "en": " describes how to model the spiral of a thread and give a surface thickness to make a solid. If you sell a bracket in several sizes, you can keep different sets of dimensions in one design."
+      "h": "b709e99dd1a8",
+      "en": " or give a surface thickness to make a solid. If you sell a bracket in several sizes, you can keep different sets of dimensions in one design."
     },
     "rev:solidcraft:story:revise-a-part.b[2].t[0]": {
       "h": "9f1c0635469c",
@@ -215,40 +218,44 @@
       "en": "**You can ask for a first draft in the desktop app.** One user gave Codex a photo of a pencil sketch and a paragraph and got a 3D model back."
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
-      "h": "c384287f897e",
-      "en": "SolidCraft’s "
+      "h": "43ed8fa54d2f",
+      "en": "In the desktop app, "
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[1]": {
-      "h": "076591d440a5",
-      "en": "desktop guide"
+      "h": "94b740d182ac",
+      "en": "chat with Claude Code, Codex or a local model"
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[2]": {
-      "h": "f5fcd4770774",
-      "en": " lists Claude Code, Codex and local models and says you can undo a whole request. We haven’t tried the assistant ourselves, so check the dimensions before you make the part."
+      "h": "1c5b886c7335",
+      "en": ". You can undo all the changes from one request."
+    },
+    "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
+      "h": "ffeedd6f3458",
+      "en": "We haven’t tried the assistant ourselves. Check the dimensions before you make the part."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
       "en": "How do I get a part ready to print?"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "14033a6e2cb7",
-      "en": "**Export an STL or 3MF file and check its dimensions in your slicer.** We checked the export options in SolidCraft’s documentation but haven’t tried either format ourselves."
+      "h": "bcb34b3b274d",
+      "en": "**Before exporting, check that every piece you want to print is selected.** Save an STL or 3MF file and check the dimensions in your slicer."
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
-      "h": "c384287f897e",
-      "en": "SolidCraft’s "
+      "h": "85bb7b15b487",
+      "en": "You need the desktop app to "
     },
     "rev:solidcraft:story:3d-printing.b[1].t[1]": {
-      "h": "379de373d13e",
-      "en": "file guide"
+      "h": "ca17e3d06b1c",
+      "en": "send a part straight to a slicer on your computer"
     },
     "rev:solidcraft:story:3d-printing.b[1].t[2]": {
-      "h": "c954268c3533",
-      "en": " says sending the part straight to a slicer on your computer requires the desktop app. EasyPrint uploads the part to an online slicer and needs a Printables sign-in."
+      "h": "e9c6fe39949c",
+      "en": ". EasyPrint uploads the part to an online slicer and needs a Printables sign-in."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "c27595a06b7c",
-      "en": "**The panel shows one body selected.** If you want several pieces on the same print bed, check the selection before exporting."
+      "h": "a6b75a8c4937",
+      "en": "We haven’t tried exporting STL or 3MF ourselves."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -463,8 +470,8 @@
       "en": "Check the arrangement in your slicer before printing."
     },
     "orig:solidworks:plans": {
-      "h": "e318d0d9ae2e",
-      "en": "SOLIDWORKS lists Design Standard at $2,820 a year for one US user before local tax. Professional adds photorealistic rendering at $3,456 a year. Premium adds cable routing at $4,716 a year. For personal projects, SOLIDWORKS for Makers costs $48 a year. Commercial SOLIDWORKS can’t open native Makers files. Checked December 2026."
+      "h": "544ff8d54128",
+      "en": "**Commercial SOLIDWORKS starts at $2,820 a year** for one US user on Design Standard, before local tax.\n\nProfessional adds photorealistic rendering at $3,456 a year. Premium adds cable routing at $4,716 a year.\n\nFor personal projects, SOLIDWORKS for Makers costs $48 a year. Commercial SOLIDWORKS can’t open native Makers files.\n\nPrices checked December 2026."
     },
     "orig:solidworks:guideLink": {
       "h": "41705c39216b",
@@ -549,30 +556,6 @@
     "orig:solidworks:st:milling-simulation.img[0].alt": {
       "h": "b0f73bb1ab83",
       "en": "FreeCAD’s simulation with the tool lifted above the pocket and narrow strips at the corners"
-    },
-    "hl:solidcraft[0].text": {
-      "h": "1f0fff9737e4",
-      "en": "I gave it a photo of a pencil sketch and a paragraph; a few minutes later I had a 3D model."
-    },
-    "hl:solidcraft[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:solidcraft[1].text": {
-      "h": "e8d6becc9757",
-      "en": "I've been a Solidworks user since 1997, and I can confidently say that Solidcraft is advancing with biweekly releases which are more feature-rich than Solidworks annual releases."
-    },
-    "hl:solidcraft[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:solidcraft[2].text": {
-      "h": "65f706c1050f",
-      "en": "I've also tried out Solidcraft recently, it is impressive software but very slow and I keep running into bugs, so FreeCAD still wins for now."
-    },
-    "hl:solidcraft[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
     },
     "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
       "h": "c94f4e22f19e",

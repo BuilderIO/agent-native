@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "lightroom",
+  "slug": "lightroom",
   "units": {
     "alt:lightroom:lead": {
       "h": "364c939c5984",
@@ -319,8 +318,8 @@
       "en": "In LightCraft for Mac, you can go from comparing two shots to adjusting the light without leaving the app. Look closely at the colors before you move a whole library."
     },
     "alt:lightroom:app:lightcraft.rev.good[0]": {
-      "h": "071f8a027924",
-      "en": "**The desktop app can import a Classic catalog.** Its makers list ratings, flags, collections and many edits, while the web app couldn’t import a catalog or let us select a preset file."
+      "h": "fc866daec66a",
+      "en": "**Import a Classic catalog with the desktop app.** LightCraft’s makers say it brings over ratings, flags, collections and many edits."
     },
     "alt:lightroom:app:lightcraft.rev.good[1]": {
       "h": "f13f660c42d8",
@@ -331,8 +330,8 @@
       "en": "**Compare photos side by side.** In LightCraft for Mac, we could rate the two shots and flag a favorite."
     },
     "alt:lightroom:app:lightcraft.rev.bad[0]": {
-      "h": "38963ac4b612",
-      "en": "**Try exporting before committing a shoot.** Large RAW photos crashed the web app both singly and in batches."
+      "h": "f3f3363676c3",
+      "en": "**Check the catalog and presets before moving a shoot.** The web app couldn’t import a catalog or let us select a preset file."
     },
     "alt:lightroom:app:lightcraft.rev.bad[1]": {
       "h": "320c41e37549",
@@ -407,8 +406,8 @@
       "en": "LightCraft’s feature list"
     },
     "alt:lightroom:app:rawtherapee.intro": {
-      "h": "a8b57d898e04",
-      "en": "RawTherapee is a free RAW editor for photographers who **prefer folders to a catalog**. We haven’t tested a Lightroom library in it."
+      "h": "e44f65f90e6c",
+      "en": "RawTherapee is a free RAW editor for photographers who **prefer folders to a catalog**. You can apply the same exposure change to a whole shoot."
     },
     "alt:lightroom:app:rawtherapee.rev.intro": {
       "h": "16a8ca6325d8",
@@ -547,8 +546,8 @@
       "en": "Large files crash the web edition"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
-      "h": "d498bf0c6980",
-      "en": "Smart Collections become ordinary albums. In the web app (0.23.0), all five single photos up to 42 MP exported at full size, but all four from 45 to 60 MP crashed it, as did 6 of 8 batches containing a 42 MP photo."
+      "h": "efdfb6370205",
+      "en": "Smart Collections become ordinary albums. All five single photos up to 42 MP exported at full size. All four from 45 to 60 MP crashed the web app, as did 6 of 8 batches containing a 42 MP photo."
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
       "h": "e5326f9e8e28",
@@ -578,17 +577,141 @@
       "h": "c85389da36bd",
       "en": "The comparison picture shows LightCraft’s Mac app."
     },
+    "orig:lightroom:plans": {
+      "h": "451ef1dad60b",
+      "en": "Adobe’s US annual plan costs **$11.99 a month** and includes Lightroom, Lightroom Classic and 1 TB of online storage. The phone app is free to download, with paid upgrades. Prices checked in December 2026."
+    },
+    "orig:lightroom:guideLink": {
+      "h": "ee8612879576",
+      "en": "Compare free Lightroom alternatives"
+    },
+    "orig:lightroom:win.alt": {
+      "h": "86a8ed973d5f",
+      "en": "A misty purple heath at sunrise in Lightroom with light and color sliders on the right"
+    },
+    "orig:lightroom:slides[0].alt": {
+      "h": "86a8ed973d5f",
+      "en": "A misty purple heath at sunrise in Lightroom with light and color sliders on the right"
+    },
+    "orig:lightroom:slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "en": "indygnome"
+    },
+    "orig:lightroom:slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "en": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "orig:lightroom:slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "en": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:lightroom:slides[1].alt": {
+      "h": "727fb8fd4e74",
+      "en": "Two sunrise photos of a heath side by side in Lightroom"
+    },
+    "orig:lightroom:slides[2].alt": {
+      "h": "c90402500d4a",
+      "en": "The heath photo in Lightroom with a red overlay across the sky and a list of masks"
+    },
+    "orig:lightroom:slides[3].alt": {
+      "h": "be6a8b6f0a13",
+      "en": "A grid of studio portraits in Lightroom beside the Assisted Culling controls"
+    },
+    "orig:lightroom:slides[4].alt": {
+      "h": "b702e4a10ff2",
+      "en": "The same photo of a shell open in Lightroom on a desktop, a tablet and a phone"
+    },
+    "orig:lightroom:ch[0].fit": {
+      "h": "e6437b3ed5f9",
+      "en": "for organizing a large photo collection"
+    },
+    "orig:lightroom:perf.summary": {
+      "h": "63b2390185d8",
+      "en": "**Lightroom Classic saved the most time on delivery.** Exporting the shoot as full-size JPEGs took about eight seconds in Lightroom Classic, twice as long in darktable and over a minute in RawTherapee.\n\nLightCraft took about six and a half minutes even with our fix for the export crash. The version from its makers lacks that fix.\n\nFor sorting, darktable and RawTherapee showed the photos almost immediately, though RawTherapee only opened the folder. LightCraft beat Lightroom Classic to the first full set of thumbnails, and darktable was quickest at brightening the batch."
+    },
+    "orig:lightroom:perf.scope": {
+      "h": "fc6d92ee8954",
+      "en": "Median times for three jobs with 20 raw photos · five rounds each · December 24 to 26, 2026"
+    },
+    "orig:lightroom:perf.method": {
+      "h": "9e2dc9962f03",
+      "en": "We timed darktable 5.8.0 and Lightroom Classic 16.1 on Dec 25, 2026, and RawTherapee 5.13 on Dec 24, 2026, on three Mac minis of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2). We timed our own Agent-Native web build of LightCraft 0.23.0 (published in Agent-Native Desktop 0.2.2233), which includes our patch for the large-RAW export crash; LightCraft’s own release doesn’t include that fix, and Get on this page is still paused. We ran it in Google Chrome 159.0.8154.113 on Dec 26, 2026, on a fourth Mac mini of the same model. In a standard speed check across all four Macs, processor speed stayed within 0.6% (0.05% single-core, 0.59% multi-core) and disk writes within 8.0%, inside our limits of 5% for the processor and 25% for the disk. RawTherapee was timed with an earlier build of our timer, with the same rules. Each app got the same 20 raw photos from Canon, Sony, Nikon and Fujifilm cameras. The middle time counts. All four apps did every job five times. JPEGs were saved at quality 90 in sRGB. The clock stops when the picture has stopped changing or the last file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the pictures without seeing the times."
+    },
+    "orig:lightroom:perf.limits": {
+      "h": "f98effd1bce4",
+      "en": "Showing new photos runs until all 20 thumbnails are finished. RawTherapee only opens the folder. darktable and Lightroom Classic add the photos to their library. Lightroom Classic’s time starts when our timer hands it the folder, because it doesn’t open the folder by itself. That handover counts in its time. RawTherapee’s starts with a click on its folder, and darktable’s with “add to library...”. The handover took 0.05 seconds. Without it, Lightroom Classic’s score is 32.3, still a D. Brightening means pasting +1.00 onto all 20 photos, until every thumbnail shows its new version. darktable shows the brighter photos as 1.70, because it gives every raw photo 0.70 by itself. We emptied RawTherapee’s saved thumbnails before every round. Lightroom Classic and darktable started every round with an empty library. LightCraft ran in Google Chrome 159.0.8154.113 as its web edition, starting with an empty library in Square Grid sorted by file name. We applied +1.00 exposure to one photo and pasted it onto all 20. It exported full-size sRGB JPEGs at quality 90 with no sharpening. We turned off the tooltips in Lightroom Classic and darktable, which otherwise appear while the pointer rests on a button. We chose eight photos in a row in darktable instead of its usual five, so that all 20 were on screen. The apps’ JPEG quality scales differ, so quality 90 isn’t exactly the same setting in all four. If any of the Macs were 5% faster or slower, all letters would stay the same. The timer was set to stop if another app took over, but we didn’t record whether something briefly covered the window. Lightroom Classic’s import settings were checked in practice, not again in every round."
+    },
+    "orig:lightroom:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.heading": {
+      "h": "a319afab01c1",
+      "en": "Can you darken the sky without touching the flowers?"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.body": {
+      "h": "70aeb19b08d2",
+      "en": "**A gradient lets the adjustment fade out above the flowers.** The red overlay in LightCraft for Mac shows where the sky will darken."
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.img[0].alt": {
+      "h": "76a8fb44a96a",
+      "en": "The heath photo in LightCraft with a red overlay across the sky and a panel of mask tools"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[0]": {
+      "h": "a27a4e22587f",
+      "en": "indygnome"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[2]": {
+      "h": "9228def1f653",
+      "en": "CC BY 2.0"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[3]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "en": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[5]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[6]": {
+      "h": "c46701fbec13",
+      "en": "CC BY 4.0"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[7]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[8]": {
+      "h": "8addad66a108",
+      "en": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[9]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[10]": {
+      "h": "c46701fbec13",
+      "en": "CC BY 4.0"
+    },
     "cmp:lightroom:gridIntro": {
-      "h": "a198888ad618",
-      "en": "Lightroom, LightCraft and darktable cover the everyday jobs on one computer: ratings, albums, comparing shots, hand-drawn masks and copying edits across a shoot. **Lightroom pulls ahead when you edit on a phone**, share albums online or want it to pick out a person’s hair or skin. LightCraft and darktable work without an account and both run on Linux. darktable has been around longer and takes more time to learn. LightCraft’s Features grade covers its desktop app. We checked only some features in the web edition. Get is paused because large RAW exports crashed that edition. RawTherapee works well for developing a folder of photos without a catalog."
+      "h": "b118deecd2ed",
+      "en": "Lightroom, LightCraft and darktable cover the everyday jobs on one computer: ratings, albums, comparing shots, hand-drawn masks and copying edits across a shoot. **Lightroom pulls ahead when you edit on a phone**, share albums online or want it to pick out a person’s hair or skin.\n\nLightCraft and darktable both run on Linux without an account, though darktable takes longer to learn. RawTherapee suits a folder of photos without a catalog."
     },
     "cmp:lightroom:takeaway": {
       "h": "23ff99b651c2",
       "en": "Yes, for sorting and editing on one computer. darktable brings years of steady development and deep controls, and LightCraft feels familiar straight away. Both cost nothing and keep your photos with you. Start with a copy of a shoot you've already finished, keep a backup, and leave your old library where it is until you trust the results. Try a full-size export before switching to LightCraft. The web edition crashed in 6 of 8 batch exports that included a 42-megapixel RAW photo and every time we exported a single RAW photo of 45 megapixels or more.\n\n**Stay with Lightroom if your photos need to follow you.** Neither free app has a phone app or hosted shared albums. Stay too if you rely on one-click selections of people, or have years of edits that must keep looking the same.\n\nCompare the color before you cancel. The same settings can look different in each app, and LightCraft is still alpha software. Edit that shoot in the app you like better, then decide."
     },
     "cmp:lightroom:method": {
-      "h": "d4cf1e28efc8",
-      "en": "Most of the feature list comes from what the makers publish: LightCraft's own documentation, and Adobe's help pages, product pages and Mac App Store listing for Lightroom. We checked RawTherapee’s source and controls and used the Mac app to open, brighten and export 20 RAW photos. We haven’t tested most of the other rows. We tried four rows ourselves in Lightroom and LightCraft: adjusting light and color; adjusting one area with a gradient; star ratings and flags; and comparing two photos side by side. For white balance and export, Lightroom’s answers come from our own pictures of its settings, taken on December 22, 2026. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nWe used Lightroom 10.1 and LightCraft 0.23.0 for Mac in December 2026. In both, we opened the same Canon RAW photos, compared two side by side, set the same light and color sliders, and darkened a sky with a gradient. Those are our pictures on this page. The other two Lightroom pictures are Adobe's. We checked ratings and flags separately, using LightCraft 0.22.0 for Mac. The gradients cover slightly different areas, so don't use them to judge color. We also tried LightCraft for the web. We tried version 0.22.0 with two of its demo photos. On a lake photo, we brightened the sky with a straight gradient and used the Sky and Subject buttons. On a photo of the northern lights, we moved the noise slider. On December 24, 2026, we also ran it with RAW photos in Chrome nine times: five times with 20 photos, once with 12 and three times with a single one. A script loaded the files. The app crashed every time, during the import or by the time we changed the exposure. In one more run, we imported, brightened and exported five JPEGs. We also tried one RAW photo at a time inside Agent-Native Desktop 0.2.2068: a Nikon one twice, and a Sony and a Canon one once each. LightCraft crashed all four times, as soon as we moved the Exposure slider. Later that day, we tried the web edition of version 0.23.0 inside Agent-Native Desktop 0.2.2099, with one RAW photo at a time from nine cameras. We raised the exposure by one stop and exported at full size. The five photos from 24 to 42 megapixels exported. The four from 45 to 60 megapixels crashed LightCraft during the export. In our test, LightCraft 0.23.0 exported batches of 12 and 20 RAW photos of up to 30 megapixels. Batches with a 42-megapixel photo crashed in 6 of 8 tries, and a single photo of 45 megapixels or more crashed every time.\n\nThe color tests we mention are by two photographers, PHLEARN and Manuel Rossi. They used earlier versions of LightCraft, and we haven't repeated them.\n\nWe count months with a dated release over the last year. An app with fewer than six full months of release history also needs two public updates after its first release, at least two weeks apart.\n\nWhat we say about darktable's features comes from its makers' manual, read on December 24, 2026. We opened version 5.8.0 on Linux for our pictures of it, with the same photos. We also tested 20 RAW photos in that version, five each from Canon, Nikon, Sony and Fujifilm cameras. We set the exposure to +0.5, exported full-size JPEGs, and checked after a restart that the setting was still there. We did four by hand and used a script for the rest. All 20 opened, kept the setting and exported. We compared the JPEGs with the previews the cameras store in the files. All 20 were landscape shots, so we didn’t check portrait ones. We haven't tested its other features. We also checked its Mac download, version 5.8.0, and found no developer signature.\n\nEach app’s user feedback sources are listed with its reports. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 10 reports in total to get one. We leave out reviews of Lightroom's iPhone and iPad app, bug trackers, and the community run by LightCraft's own project."
+      "h": "9007a0129f30",
+      "en": "LightCraft’s Features grade covers its desktop app. We checked only some features in the web edition, where large RAW exports crashed.\n\nMost of the feature list comes from what the makers publish: LightCraft's own documentation, and Adobe's help pages, product pages and Mac App Store listing for Lightroom. We checked RawTherapee’s source and controls and used the Mac app to open, brighten and export 20 RAW photos. We haven’t tested most of the other rows. We tried four rows ourselves in Lightroom and LightCraft: adjusting light and color; adjusting one area with a gradient; star ratings and flags; and comparing two photos side by side. For white balance and export, Lightroom’s answers come from our own pictures of its settings, taken on December 22, 2026. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nWe used Lightroom 10.1 and LightCraft 0.23.0 for Mac in December 2026. In both, we opened the same Canon RAW photos, compared two side by side, set the same light and color sliders, and darkened a sky with a gradient. Those are our pictures on this page. The other two Lightroom pictures are Adobe's. We checked ratings and flags separately, using LightCraft 0.22.0 for Mac. The gradients cover slightly different areas, so don't use them to judge color. We also tried LightCraft for the web. We tried version 0.22.0 with two of its demo photos. On a lake photo, we brightened the sky with a straight gradient and used the Sky and Subject buttons. On a photo of the northern lights, we moved the noise slider. On December 24, 2026, we also ran it with RAW photos in Chrome nine times: five times with 20 photos, once with 12 and three times with a single one. A script loaded the files. The app crashed every time, during the import or by the time we changed the exposure. In one more run, we imported, brightened and exported five JPEGs. We also tried one RAW photo at a time inside Agent-Native Desktop 0.2.2068: a Nikon one twice, and a Sony and a Canon one once each. LightCraft crashed all four times, as soon as we moved the Exposure slider. Later that day, we tried the web edition of version 0.23.0 inside Agent-Native Desktop 0.2.2099, with one RAW photo at a time from nine cameras. We raised the exposure by one stop and exported at full size. The five photos from 24 to 42 megapixels exported. The four from 45 to 60 megapixels crashed LightCraft during the export. In our test, LightCraft 0.23.0 exported batches of 12 and 20 RAW photos of up to 30 megapixels. Batches with a 42-megapixel photo crashed in 6 of 8 tries, and a single photo of 45 megapixels or more crashed every time.\n\nThe color tests we mention are by two photographers, PHLEARN and Manuel Rossi. They used earlier versions of LightCraft, and we haven't repeated them.\n\nWe count months with a dated release over the last year. An app with fewer than six full months of release history also needs two public updates after its first release, at least two weeks apart.\n\nWhat we say about darktable's features comes from its makers' manual, read on December 24, 2026. We opened version 5.8.0 on Linux for our pictures of it, with the same photos. We also tested 20 RAW photos in that version, five each from Canon, Nikon, Sony and Fujifilm cameras. We set the exposure to +0.5, exported full-size JPEGs, and checked after a restart that the setting was still there. We did four by hand and used a script for the rest. All 20 opened, kept the setting and exported. We compared the JPEGs with the previews the cameras store in the files. All 20 were landscape shots, so we didn’t check portrait ones. We haven't tested its other features. We also checked its Mac download, version 5.8.0, and found no developer signature.\n\nEach app’s user feedback sources are listed with its reports. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 10 reports in total to get one. We leave out reviews of Lightroom's iPhone and iPad app, bug trackers, and the community run by LightCraft's own project."
     },
     "cmp:lightroom:row:open-raw-photos.note": {
       "h": "cc70ca2eb0c4",
@@ -779,8 +902,8 @@
       "en": "darktable brightened 20 raw photos quickest, but needed about twice as long as Lightroom Classic to export them."
     },
     "cmp:lightroom:trial.gn[LightCraft]": {
-      "h": "4cd65ec2768d",
-      "en": "LightCraft showed the new photos quicker than Lightroom Classic and brightened them quicker than RawTherapee, but exporting 20 full-size JPEGs in Google Chrome 159.0.8154.113 took about six and a half minutes. We timed our own Agent-Native web build of LightCraft 0.23.0 (published in Agent-Native Desktop 0.2.2233), which includes our patch for the large-RAW export crash; LightCraft’s own release doesn’t include that fix, and Get on this page is still paused."
+      "h": "f2f47b142ca0",
+      "en": "LightCraft showed the new photos quicker than Lightroom Classic and brightened them quicker than RawTherapee, but exporting 20 full-size JPEGs in Chrome took about six and a half minutes. We timed our own Agent-Native web build of LightCraft, which includes our patch for the large-RAW export crash; LightCraft’s own release doesn’t include that fix, and Get on this page is still paused."
     },
     "cmp:lightroom:qa[0][0]": {
       "h": "a6a781d50690",

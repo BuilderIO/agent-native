@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "svgedit",
+  "slug": "svgedit",
   "units": {
     "rev:svgedit:title": {
       "h": "75f2f75ddeea",
@@ -337,30 +336,6 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "en": "VectorCraft 0.25.3 showing the traced butterfly with a brown patch on its upper wing"
-    },
-    "hl:svgedit[0].text": {
-      "h": "0c17bd058aec",
-      "en": "It is an older project but it works quite well for me when I need to draw some SVG (not very often)."
-    },
-    "hl:svgedit[0].source": {
-      "h": "c867eaca3eaa",
-      "en": "Hacker News, 2015"
-    },
-    "hl:svgedit[1].text": {
-      "h": "d2928634b18a",
-      "en": "Very handy online tool for vector drawing."
-    },
-    "hl:svgedit[1].source": {
-      "h": "e4294e3af75c",
-      "en": "Hacker News, 2013"
-    },
-    "hl:svgedit[2].text": {
-      "h": "b5723f06a676",
-      "en": "…the SVG Edit interface isn’t real user friendly."
-    },
-    "hl:svgedit[2].source": {
-      "h": "b790d9018dc6",
-      "en": "LightBurn Software Forum, 2023"
     },
     "gr:reviews/svgedit:SVG-Edit:User feedback.s": {
       "h": "efd76d68fb17",

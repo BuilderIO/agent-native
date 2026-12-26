@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "todoist",
+  "slug": "todoist",
   "units": {
     "alt:todoist:lead": {
       "h": "7201dfd56b5d",
@@ -369,6 +368,18 @@
     "alt:todoist:compat.table.row[1].c[2]": {
       "h": "f52fd1353624",
       "en": "On your own server the Todoist option starts switched off. With Vikunja’s own CSV column choices, tasks would arrive untitled and without dates."
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "en": "Todoist is free with five personal and five team projects. Pro costs $5 a month paid yearly, or $7 month to month. Business costs $8 a person each month paid yearly, or $10 month to month. Tax is extra. Every plan holds 300 open tasks in a project. Checked December 2026."
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "en": "See Todoist alternatives"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "en": "See Todoist on its site"
     },
     "cmp:todoist:takeaway": {
       "h": "cf619938b66d",

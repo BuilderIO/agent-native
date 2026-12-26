@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "clips",
+  "slug": "clips",
   "units": {
     "rev:clips:title": {
       "h": "a1ae251a32a4",

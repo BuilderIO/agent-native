@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "memos",
+  "slug": "memos",
   "units": {
     "rev:memos:title": {
       "h": "67b11302c2ba",

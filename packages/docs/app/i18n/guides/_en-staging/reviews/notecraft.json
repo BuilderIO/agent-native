@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "notecraft",
+  "slug": "notecraft",
   "units": {
     "rev:notecraft:title": {
       "h": "f3081482104a",

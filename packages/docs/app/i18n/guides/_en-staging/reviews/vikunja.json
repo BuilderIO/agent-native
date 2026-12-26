@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "vikunja",
+  "slug": "vikunja",
   "units": {
     "rev:vikunja:title": {
       "h": "726e5ba45dbd",

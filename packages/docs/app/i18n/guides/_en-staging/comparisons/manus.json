@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "manus",
+  "slug": "manus",
   "units": {
     "alt:manus:lead": {
       "h": "82fd755ea604",
@@ -27,8 +26,8 @@
       "en": "Manus automation screen with choices for a schedule, a triggered task and an advanced automation"
     },
     "alt:manus:orig.rev.intro": {
-      "h": "288955338cdf",
-      "en": "**Manus is the easiest of the three for research that ends in slides or a website, but its credits can run out faster than you expect.**"
+      "h": "8fabcf1ecb6d",
+      "en": "**Manus is the easiest of the three for research that ends in slides or a website**, but its credits can run out faster than you expect."
     },
     "alt:manus:orig.rev.good[0]": {
       "h": "690c2364c484",
@@ -115,8 +114,8 @@
       "en": "An example routine, never run."
     },
     "alt:manus:app:hermes-agent.rev.intro": {
-      "h": "05386e37d470",
-      "en": "**Hermes Agent covers more of Manus’s jobs than OpenClaw does, with schedules and chat apps included, but you supply the machine and the model.**"
+      "h": "7f75ad87d206",
+      "en": "**Hermes Agent covers more of Manus’s jobs than OpenClaw does, with schedules and chat apps included**, but you supply the machine and the model."
     },
     "alt:manus:app:hermes-agent.rev.good[0]": {
       "h": "5b6c6acd820b",
@@ -337,6 +336,58 @@
     "alt:manus:compat.table.row[1].c[2]": {
       "h": "eed0b118d041",
       "en": "The full version connects to chat apps and schedules; the Agent-Native version leaves those out."
+    },
+    "orig:manus:plans": {
+      "h": "7c7afcb99033",
+      "en": "Manus is free with 300 credits a day, up to 1,500 a month, for the lightest model. Pro starts at $20 a month for 4,000 credits, with 17% off for paying yearly. Checked December 2026."
+    },
+    "orig:manus:guideLink": {
+      "h": "39ab42db4b3b",
+      "en": "See Manus alternatives"
+    },
+    "orig:manus:slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "en": "Manus with a list of finished files on the left and a video of two people in a garden on the right"
+    },
+    "orig:manus:slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "en": "The Manus model menu with four choices, beside a list of outside model providers you can connect"
+    },
+    "orig:manus:slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "en": "Manus automation screen with choices for a schedule, a triggered task and an advanced automation"
+    },
+    "orig:manus:st:openclaw-skills.heading": {
+      "h": "2190ddad290e",
+      "en": "Can you reuse instructions from a Manus skill?"
+    },
+    "orig:manus:st:openclaw-skills.body": {
+      "h": "61475e42c96b",
+      "en": "Both makers document the SKILL.md format. **Plain instructions can carry over to OpenClaw.** Check for calls to tools only Manus provides, because those parts need rewriting."
+    },
+    "orig:manus:st:openclaw-skills.img[0].alt": {
+      "h": "e620d33fb7e1",
+      "en": "Manus Skills page with a menu offering Build with Manus, Upload a skill, Add from official and Import from GitHub"
+    },
+    "orig:manus:st:openclaw-skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "en": "Sources: "
+    },
+    "orig:manus:st:openclaw-skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "en": "How OpenClaw skills work"
+    },
+    "orig:manus:st:openclaw-skills.credit[2]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:manus:st:openclaw-skills.credit[3]": {
+      "h": "3412a3eee184",
+      "en": "Manus lets you build a skill by describing it, or upload one"
+    },
+    "orig:manus:st:openclaw-skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
     },
     "cmp:manus:gridIntro": {
       "h": "14d91b7a0155",

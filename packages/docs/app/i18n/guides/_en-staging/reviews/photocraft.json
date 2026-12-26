@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "photocraft",
+  "slug": "photocraft",
   "units": {
     "rev:photocraft:title": {
       "h": "b3dbda7cd380",
@@ -129,6 +128,10 @@
     "rev:photocraft:ps[1].alt": {
       "h": "f06e94cf71f2",
       "en": "Smooth loops above a soft wave in Photoshop"
+    },
+    "rev:photocraft:perf": {
+      "h": "82bfc4e4e2fe",
+      "en": "**Compositor was faster on all three jobs on a Mac**, with the clearest gap when exporting a full-size PNG (about 1.6 seconds against 3.3 in PhotoCraft). Opening the 604 MB PSD was closer (about 2.6 seconds against 3.1), and writing the layered PSD was closer still (about 3.9 seconds against 4.2).\n\nPhotoCraft scored 74.66, landing just under a B (75), so don’t read too much into the letter gap. In Compositor, a faint trace of the open dialog was still fading when our timer counted the picture as ready. Its opening time may be up to about 53 ms too short, and PhotoCraft’s grade could then be a B. Both editors kept every pixel intact in the PNG, the PSD preview and all three raster layers. These were simple image layers, so the test says nothing about keeping text, masks or effects editable. We haven’t timed Photoshop yet; in rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started."
     },
     "rev:photocraft:method[0][0]": {
       "h": "36e156d1f184",
@@ -382,6 +385,78 @@
       "h": "c46701fbec13",
       "en": "CC BY 4.0"
     },
+    "rev:photocraft:qa[0][0]": {
+      "h": "9b6dd554e18a",
+      "en": "Can a developer export individual layers automatically?"
+    },
+    "rev:photocraft:qa[0][1]": {
+      "h": "bd36fdaa581b",
+      "en": "PhotoCraft’s separate command-line app has an MCP server that lets an AI assistant inspect a document and export its layers. We checked the code without running the server."
+    },
+    "rev:photocraft:qa[0][2]": {
+      "h": "9554575bfbf8",
+      "en": "MCP server code"
+    },
+    "rev:photocraft:qa[1][0]": {
+      "h": "c7027f0d1464",
+      "en": "Can I send a PhotoCraft file to someone who uses Photoshop?"
+    },
+    "rev:photocraft:qa[1][1]": {
+      "h": "53ac1d9740de",
+      "en": "**Send a PSD and a reference image.** The PSD gives your colleague editable layers, while a PNG helps them spot a shifted headline or a color change."
+    },
+    "rev:photocraft:qa[1][2]": {
+      "h": "77223535879a",
+      "en": "See the travel poster"
+    },
+    "rev:photocraft:qa[2][0]": {
+      "h": "572f883c0dd3",
+      "en": "Can I keep using my Photoshop plug-ins?"
+    },
+    "rev:photocraft:qa[2][1]": {
+      "h": "d869bab0790a",
+      "en": "**Photoshop plug-ins won’t load in PhotoCraft.** If you depend on one for retouching or batch exports, check whether PhotoCraft has an equivalent tool before switching."
+    },
+    "rev:photocraft:qa[2][2]": {
+      "h": "48909e38b5f7",
+      "en": "Compare the tools"
+    },
+    "rev:photocraft:qa[3][0]": {
+      "h": "938db79a3fac",
+      "en": "Can I change a mask after reopening a project?"
+    },
+    "rev:photocraft:qa[3][1]": {
+      "h": "7f4341883f46",
+      "en": "**Yes, we reopened a saved project on the Mac and painted on the same mask.** Reopen the project if the canvas looks out of date."
+    },
+    "rev:photocraft:qa[3][2]": {
+      "h": "617f846ce27b",
+      "en": "See how the editors compare"
+    },
+    "rev:photocraft:qa[4][0]": {
+      "h": "40c4166c32a2",
+      "en": "Can PhotoCraft remove a background?"
+    },
+    "rev:photocraft:qa[4][1]": {
+      "h": "3885535f91ff",
+      "en": "In PhotoCraft’s Mac app, one click left much of the background around our owl. Drawing a box helped, but we still had to clean up the edges."
+    },
+    "rev:photocraft:qa[4][2]": {
+      "h": "df6c6447ef65",
+      "en": "Compare the cutouts"
+    },
+    "rev:photocraft:qa[5][0]": {
+      "h": "0d1739c18369",
+      "en": "Can I swap the picture inside a Smart Object?"
+    },
+    "rev:photocraft:qa[5][1]": {
+      "h": "31e08ac87a7e",
+      "en": "**Yes, one swap on the Mac updated both copies in our poster and kept the mask and blur.** Keep Photoshop for warped pictures such as waving flags, because PhotoCraft can flatten the replacement without warning."
+    },
+    "rev:photocraft:qa[5][2]": {
+      "h": "565c47e8d8d9",
+      "en": "See how the features compare"
+    },
     "rev:photocraft:rep:fb[0].love": {
       "h": "e4076cf15fc9",
       "en": "Tools for professional work. Several people rate Photoshop well above GIMP. One likes **generative fill** for “routine things like adding an extra row of bricks to a wall”."
@@ -493,6 +568,26 @@
     "orig:photoshop:ch[1].fit": {
       "h": "71358098e51e",
       "en": "for drawing and digital painting"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "82bfc4e4e2fe",
+      "en": "**Compositor was faster on all three jobs on a Mac**, with the clearest gap when exporting a full-size PNG (about 1.6 seconds against 3.3 in PhotoCraft). Opening the 604 MB PSD was closer (about 2.6 seconds against 3.1), and writing the layered PSD was closer still (about 3.9 seconds against 4.2).\n\nPhotoCraft scored 74.66, landing just under a B (75), so don’t read too much into the letter gap. In Compositor, a faint trace of the open dialog was still fading when our timer counted the picture as ready. Its opening time may be up to about 53 ms too short, and PhotoCraft’s grade could then be a B. Both editors kept every pixel intact in the PNG, the PSD preview and all three raster layers. These were simple image layers, so the test says nothing about keeping text, masks or effects editable. We haven’t timed Photoshop yet; in rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started."
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "548f7bbb1897",
+      "en": "Median times for three jobs with one 604 MB three-layer PSD, three rounds each · December 26, 2026"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "2ce38c780ded",
+      "en": "On December 26, 2026, we ran Compositor 1.9.5 (build 91) as a Mac app and PhotoCraft 0.24.6 for the web in Google Chrome 159.0.8154.113 on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2, 1920 × 1080 display). Both apps ran offline in separate sessions on the same Mac, not alternating. We haven’t timed Compositor 2.1.1, the version used for some feature checks on this page. After practice, each app ran three counted rounds on a synthetic uncompressed 8192 × 6144 RGB PSD (604 MB) with three opaque 8-bit raster layers, and the middle time counts for each job. We set the Folder window to the same starting state before each PhotoCraft round. Opening ran from confirming the file in the picker through the last visible canvas redraw and a click on the middle layer to confirm the editor responded, including PhotoCraft’s memory confirmation prompt. In Compositor, a faint trace of the open dialog was still fading when our timer counted the picture as ready. Its opening time may be up to about 53 ms too short, and PhotoCraft’s grade could then be a B. PNG export and layered PSD save ran from the command through the last file change, excluding path entry and the five-second stability check. We inspected every finished picture ourselves before opening the times and verified every pixel in the PNG, the PSD preview and all three layers. We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started."
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "98038099b289",
+      "en": "We tested one three-layer file on a Mac. We timed the web edition of PhotoCraft and the Mac app for Compositor. Photoshop wasn’t in this test."
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
     },
     "orig:photoshop:st:color-adjustments.heading": {
       "h": "f2a2fbd8c342",
@@ -642,35 +737,11 @@
       "h": "005e74d618b4",
       "en": "The bus covered with rough, repeated rock in PhotoCraft"
     },
-    "hl:photocraft[0].text": {
-      "h": "0e6a6dd56e5a",
-      "en": "…I downloaded PhotoCraft… and haven’t looked back. It’s free, it’s familiar, and it does everything I need."
-    },
-    "hl:photocraft[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:photocraft[1].text": {
-      "h": "3736f65a8ee1",
-      "en": "Tried with PhotoCraft do a select based upon color range, to have part removed / alpha channel for transparency. Got so fed up that I ended up reinstalling Gimp."
-    },
-    "hl:photocraft[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.s": {
-      "h": "2decb259da6c",
-      "en": "We haven’t finished timing these apps yet."
+      "h": "d0cc62867682",
+      "en": "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started."
     },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
-    },
-    "gr:reviews/photocraft:PhotoCraft:Performance.s": {
-      "h": "2decb259da6c",
-      "en": "We haven’t finished timing these apps yet."
-    },
-    "gr:reviews/photocraft:PhotoCraft:Performance.st": {
       "h": "51e3a01219f2",
       "en": "Not tested"
     }

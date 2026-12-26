@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "conductor",
+  "slug": "conductor",
   "units": {
     "alt:conductor:lead": {
       "h": "52dcf5ed2111",
@@ -23,8 +22,8 @@
       "en": "A checkout design open in Conductor with a comment on one step and a panel for publishing a link"
     },
     "alt:conductor:orig.rev.intro": {
-      "h": "440287523e68",
-      "en": "**Conductor is the smoothest Mac setup for juggling agent worktrees through to a merged pull request, though cloud runs cost extra and users have reported crashes and restarts.**"
+      "h": "30817896c440",
+      "en": "**Conductor is the smoothest Mac setup for juggling agent worktrees through to a merged pull request**, though cloud runs cost extra and users have reported crashes and restarts."
     },
     "alt:conductor:orig.rev.good[0]": {
       "h": "3b6f40beaf4b",
@@ -139,8 +138,8 @@
       "en": "T3 Code on an iPad with conversations from several projects on the left and a task summary on the right"
     },
     "alt:conductor:app:t3.rev.intro": {
-      "h": "57bcba688226",
-      "en": "**T3 Code suits developers who want one free inbox across desktop and phone, though it’s still a beta and needs a computer left awake.**"
+      "h": "0efe7dc43065",
+      "en": "**T3 Code suits developers who want one free inbox across desktop and phone**, though it’s still a beta and needs a computer left awake."
     },
     "alt:conductor:app:t3.rev.good[0]": {
       "h": "447082e8da03",
@@ -251,8 +250,8 @@
       "en": "We made the changes by hand, without an AI agent."
     },
     "alt:conductor:app:emdash.rev.intro": {
-      "h": "ca5487dc87f6",
-      "en": "**Emdash is the closest free equivalent to Conductor’s per-task workspaces on Mac, Windows and Linux, as long as you work on one repository at a time and don’t need a phone app.**"
+      "h": "ac08ebaff167",
+      "en": "**Emdash is the closest free equivalent to Conductor’s per-task workspaces on Mac, Windows and Linux**, as long as you work on one repository at a time and don’t need a phone app."
     },
     "alt:conductor:app:emdash.rev.good[0]": {
       "h": "1323b3963468",
@@ -377,6 +376,34 @@
     "alt:conductor:cred[0].text": {
       "h": "23147733862c",
       "en": "Emdash task list: we made the changes by hand, without an AI agent."
+    },
+    "orig:conductor:plans": {
+      "h": "0303a8e2d78a",
+      "en": "Conductor is free on your Mac, using your own plans or keys for each agent. Conductor Cloud needs a paid plan, and its public pages don’t show the price. Checked December 2026."
+    },
+    "orig:conductor:guideLink": {
+      "h": "831673cefb61",
+      "en": "See Conductor alternatives"
+    },
+    "orig:conductor:slides[0].alt": {
+      "h": "dcda10e11e49",
+      "en": "Conductor window with a list of workspaces, a finished request in the chat and a green Ready to merge bar"
+    },
+    "orig:conductor:slides[1].alt": {
+      "h": "9a1f49a1b538",
+      "en": "A checkout design open in Conductor with a comment on one step and a panel for publishing a link"
+    },
+    "orig:conductor:ch[0].fit": {
+      "h": "c57693552bcf",
+      "en": "for another open-source app that runs coding agents in parallel"
+    },
+    "orig:conductor:ch[1].fit": {
+      "h": "be7a20e10f79",
+      "en": "for running agents in a Mac terminal with vertical tabs"
+    },
+    "orig:conductor:ch[2].fit": {
+      "h": "b95d019c7781",
+      "en": "for managing several agents without leaving the terminal"
     },
     "cmp:conductor:gridIntro": {
       "h": "c4c701d144ba",
@@ -623,8 +650,8 @@
       "en": "Not tested"
     },
     "gr:alternatives/conductor:T3 Code:Performance.s": {
-      "h": "d77df68832e1",
-      "en": "We haven’t timed T3 Code and Emdash against each other yet."
+      "h": "8980e52f8422",
+      "en": "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app."
     },
     "gr:alternatives/conductor:T3 Code:Performance.st": {
       "h": "51e3a01219f2",
@@ -639,8 +666,8 @@
       "en": "Not tested"
     },
     "gr:alternatives/conductor:Emdash:Performance.s": {
-      "h": "d77df68832e1",
-      "en": "We haven’t timed T3 Code and Emdash against each other yet."
+      "h": "8980e52f8422",
+      "en": "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app."
     },
     "gr:alternatives/conductor:Emdash:Performance.st": {
       "h": "51e3a01219f2",

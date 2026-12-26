@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "musescore",
+  "slug": "musescore",
   "units": {
     "rev:musescore:title": {
       "h": "037b948b8bf4",
@@ -393,22 +392,6 @@
     "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
       "h": "b09095de626c",
       "en": "Overlapping sempre and pp markings in MuseScore Studio"
-    },
-    "hl:musescore[0].text": {
-      "h": "0b88937225ce",
-      "en": "I've considered using Lilypond, but I really like the autoplay feature in Musescore, as well as the lack of delay between placing notes and seeing the result."
-    },
-    "hl:musescore[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:musescore[1].text": {
-      "h": "daa4698185e5",
-      "en": "…muse score is incredibly stubborn about making sure that you have exactly the number of notes and durations in each bar."
-    },
-    "hl:musescore[1].source": {
-      "h": "a19bd6d1c9ee",
-      "en": "Hacker News, 2022"
     },
     "gr:reviews/musescore:Sibelius:Development.s": {
       "h": "6d6b93637c29",

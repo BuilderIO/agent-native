@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "lightcraft",
+  "slug": "lightcraft",
   "units": {
     "rev:lightcraft:title": {
       "h": "f6f6a28fad85",

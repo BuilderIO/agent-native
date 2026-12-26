@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "effectcraft",
+  "slug": "effectcraft",
   "units": {
     "rev:effectcraft:title": {
       "h": "f00c0aad9dc6",
@@ -470,22 +469,6 @@
       "h": "8e04af012eb0",
       "en": "A chart of daylight hours in After Effects with the Graph Editor open below it"
     },
-    "hl:effectcraft[0].text": {
-      "h": "c4a16d672246",
-      "en": "EffectCraft has been a game changer for those of us working on older macOS versions who can't run newer versions of After Effects."
-    },
-    "hl:effectcraft[0].source": {
-      "h": "8bdfbd742036",
-      "en": "GitHub, 2026"
-    },
-    "hl:effectcraft[1].text": {
-      "h": "f97aabf4c088",
-      "en": "When rendering with the GPU, VRAM use climbs with every frame rendered and is not released."
-    },
-    "hl:effectcraft[1].source": {
-      "h": "8bdfbd742036",
-      "en": "GitHub, 2026"
-    },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
       "h": "6fd4aec0e81c",
       "en": "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year."
@@ -495,16 +478,16 @@
       "en": "No public record"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "ab12a37f5b37",
-      "en": "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair."
+      "h": "2653c63cc1bc",
+      "en": "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet."
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "en": "Not compared"
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "ab12a37f5b37",
-      "en": "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair."
+      "h": "2653c63cc1bc",
+      "en": "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet."
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",

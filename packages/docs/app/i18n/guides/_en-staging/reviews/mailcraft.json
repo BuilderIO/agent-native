@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "mailcraft",
+  "slug": "mailcraft",
   "units": {
     "rev:mailcraft:title": {
       "h": "13fc49e4cae3",
@@ -47,8 +46,8 @@
       "en": "**Try MailCraft if you miss classic Outlook or want a desktop mail app on Linux.** In MailCraft’s desktop app, start with one account and send yourself a message.\n\nIf you use Microsoft 365, answer a meeting invitation too. Keep Outlook installed while you check that your account works.\n\n**Stay with Outlook if you depend on Quick Steps or your employer won’t approve another mail app.**"
     },
     "rev:mailcraft:feedback": {
-      "h": "d96ce0ba86ec",
-      "en": "We used MailCraft’s documentation, release notes and list of known gaps, along with reports from people who use it. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account.\n\nOur information about the desktop app comes from MailCraft’s documentation. We used Microsoft pages recorded by December 21, 2026, for Outlook. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it. The GitHub issue quotes shown here are not included in the user-report count."
+      "h": "8e7de82b07d4",
+      "en": "We used MailCraft’s documentation, release notes and list of known gaps, along with reports from people who use it. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account.\n\nApart from its speed, which we timed on Linux, our information about the desktop app comes from MailCraft’s documentation. We used Microsoft pages recorded by December 21, 2026, for Outlook. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it. The GitHub issue quotes shown here are not included in the user-report count."
     },
     "rev:mailcraft:desc": {
       "h": "0f149eabaa79",
@@ -105,6 +104,10 @@
     "rev:mailcraft:slides[1].clip.caption": {
       "h": "6af48e7875d6",
       "en": "The built-in demo inbox, not a real mailbox."
+    },
+    "rev:mailcraft:perf": {
+      "h": "37bb48823a12",
+      "en": "**MailCraft’s desktop app was quicker at all three jobs in a folder of 100,000 messages.** Sorting by sender took half a second, compared with about 2.6 seconds in Thunderbird. Finding one sender’s mail took 0.3 seconds, compared with about 2.7.\n\nThunderbird showed its first results after a little over a second, but its list kept changing. Our times run until it stops.\n\nThe gap may be smaller in an ordinary mailbox. We didn’t time Outlook."
     },
     "rev:mailcraft:compat.heading": {
       "h": "00a72c0ebb89",
@@ -334,6 +337,26 @@
       "h": "1c1c61bbc167",
       "en": "for moving a small company’s mail off Microsoft"
     },
+    "orig:outlook:perf.summary": {
+      "h": "37bb48823a12",
+      "en": "**MailCraft’s desktop app was quicker at all three jobs in a folder of 100,000 messages.** Sorting by sender took half a second, compared with about 2.6 seconds in Thunderbird. Finding one sender’s mail took 0.3 seconds, compared with about 2.7.\n\nThunderbird showed its first results after a little over a second, but its list kept changing. Our times run until it stops.\n\nThe gap may be smaller in an ordinary mailbox. We didn’t time Outlook."
+    },
+    "orig:outlook:perf.scope": {
+      "h": "6c442352092a",
+      "en": "Median time until the message list stops changing, three rounds each · December 26, 2026"
+    },
+    "orig:outlook:perf.method": {
+      "h": "6e45700557e9",
+      "en": "On December 26, 2026, we ran MailCraft 0.19.0 and Thunderbird 162.0 on the same Linux virtual computer (8 processor cores, Ubuntu 24.04, no physical screen). Both had the same 100,000 made-up messages, with no account or mail server. We timed MailCraft’s desktop app, not the web edition that Get installs. Each app did every job three times, taking turns, and the middle time counts. Each app gets a tenth of a second per job without losing points."
+    },
+    "orig:outlook:perf.limits": {
+      "h": "05f6cf6861a4",
+      "en": "MailCraft imported the messages itself. For Thunderbird, we put the mail file into a local folder that belongs to an empty feed entry. Its full search doesn’t cover that kind of folder, so we used Quick Filter, which searches the open folder. Each time runs from the last click or paste until the message list stops changing. We added that rule after we had seen one Thunderbird time. Counting only until the result first appears gives the same letters. We measured from pictures taken 0.05 seconds apart, so MailCraft’s 0.05 seconds for opening the folder means only that it was ready by the next picture. We didn’t test either app on a Mac or Windows, with a live account, or while downloading mail."
+    },
+    "orig:outlook:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
     "gr:reviews/mailcraft:MailCraft:Compatibility.s": {
       "h": "fe143b860de8",
       "en": "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use."
@@ -341,14 +364,6 @@
     "gr:reviews/mailcraft:MailCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "en": "Can't test yet"
-    },
-    "gr:reviews/mailcraft:MailCraft:Performance.s": {
-      "h": "deeb0c1836c4",
-      "en": "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test."
-    },
-    "gr:reviews/mailcraft:MailCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
     },
     "gr:reviews/mailcraft:MailCraft:User feedback.s": {
       "h": "35611fa40088",
@@ -367,8 +382,8 @@
       "en": "Can't test yet"
     },
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.s": {
-      "h": "deeb0c1836c4",
-      "en": "We haven’t timed these apps. MailCraft’s maker says its Mac app isn’t signed with an Apple certificate yet, so we didn’t install it for a speed test."
+      "h": "ada522ea7df9",
+      "en": "We haven’t timed Outlook. Our mail test used made-up messages with no account."
     },
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",

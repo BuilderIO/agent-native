@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "posthog",
+  "slug": "posthog",
   "units": {
     "rev:posthog:title": {
       "h": "33e334bf3442",
@@ -405,38 +404,6 @@
     "orig:amplitude:st:posthog-funnels.img[0].alt": {
       "h": "a9f5c4554728",
       "en": "Amplitude’s illustration of a conversion funnel from a welcome page to an upgrade."
-    },
-    "hl:posthog[0].text": {
-      "h": "aeebf4557278",
-      "en": "I can ask it a product question, ask it to slice and dice data, etc and it does a really good job of sifting through my events, doing analysis, building dashboards, etc."
-    },
-    "hl:posthog[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:posthog[1].text": {
-      "h": "cbb274e2300d",
-      "en": "I love PostHog (and using in almost all of our web assets/products) but it is overkill for most usage, especially small and personal projects/websites/apps."
-    },
-    "hl:posthog[1].source": {
-      "h": "1a76160646cb",
-      "en": "Hacker News, 2024"
-    },
-    "hl:posthog[2].text": {
-      "h": "89c8e9fab6af",
-      "en": "Like the simplest queries can take a dozen seconds or so. Also, I seem to be losing a lot of screen recording for non-bot like traffic."
-    },
-    "hl:posthog[2].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
-    },
-    "hl:posthog[3].text": {
-      "h": "888eb63e97ea",
-      "en": "I recently had to turn off posthog on my app, it was collecting so much information that wasn't needed that it was making my app unusably slow."
-    },
-    "hl:posthog[3].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
     },
     "gr:reviews/posthog:Amplitude:Compatibility.s": {
       "h": "88915e9462cc",

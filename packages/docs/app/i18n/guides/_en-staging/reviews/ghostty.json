@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "ghostty",
+  "slug": "ghostty",
   "units": {
     "rev:ghostty:title": {
       "h": "d65bd0e484c1",
@@ -533,46 +532,6 @@
     "orig:warp:st:ghostty-output.credit[6]": {
       "h": "cdb4ee2aea69",
       "en": "."
-    },
-    "hl:ghostty[0].text": {
-      "h": "03ae59fca62f",
-      "en": "Most of my day lives in terminals, and Ghostty just feels fast, clean, and out of the way in the best possible sense."
-    },
-    "hl:ghostty[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:ghostty[1].text": {
-      "h": "e8c0856de87e",
-      "en": "Just checked and the config file for my daily use terminal setup is 3 lines long."
-    },
-    "hl:ghostty[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:ghostty[2].text": {
-      "h": "57d6ee6172fb",
-      "en": "I’m probably going to move away from Ghostty because it crashes too much on Linux"
-    },
-    "hl:ghostty[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:ghostty[3].text": {
-      "h": "d0b4082617e1",
-      "en": "I had to give up on Ghostty because of its memory leak issue."
-    },
-    "hl:ghostty[3].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:ghostty[4].text": {
-      "h": "af608a4c0a1e",
-      "en": "the global shortcut for quick window suddenly stops working and works again only if I focus ghostty. (On a mac)"
-    },
-    "hl:ghostty[4].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
     },
     "gr:reviews/ghostty:Ghostty:Compatibility.s": {
       "h": "841e5105af22",

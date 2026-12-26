@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "compositor",
+  "slug": "compositor",
   "units": {
     "rev:compositor:title": {
       "h": "4e7e038a1c4c",
@@ -101,6 +100,10 @@
     "rev:compositor:slides[1].alt": {
       "h": "ec5903d2b3a0",
       "en": "Compositor with the sun moved to the left behind the Riviera coastline"
+    },
+    "rev:compositor:perf": {
+      "h": "82bfc4e4e2fe",
+      "en": "**Compositor was faster on all three jobs on a Mac**, with the clearest gap when exporting a full-size PNG (about 1.6 seconds against 3.3 in PhotoCraft). Opening the 604 MB PSD was closer (about 2.6 seconds against 3.1), and writing the layered PSD was closer still (about 3.9 seconds against 4.2).\n\nPhotoCraft scored 74.66, landing just under a B (75), so don’t read too much into the letter gap. In Compositor, a faint trace of the open dialog was still fading when our timer counted the picture as ready. Its opening time may be up to about 53 ms too short, and PhotoCraft’s grade could then be a B. Both editors kept every pixel intact in the PNG, the PSD preview and all three raster layers. These were simple image layers, so the test says nothing about keeping text, masks or effects editable. We haven’t timed Photoshop yet; in rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started."
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
@@ -290,6 +293,54 @@
       "h": "a534ea626cee",
       "en": "The bus replaced with desert ground in Compositor, with a hill cut off sharply and a pale, smudged patch of sky"
     },
+    "rev:compositor:qa[0][0]": {
+      "h": "78393e6132a2",
+      "en": "Which format should I use for a design I’ll update?"
+    },
+    "rev:compositor:qa[0][1]": {
+      "h": "cbf507f38e33",
+      "en": "**Keep the Compositor project.** A PSD export can turn a headline into a picture, so a designer in Photoshop may have to typeset it again."
+    },
+    "rev:compositor:qa[0][2]": {
+      "h": "d5da11772fce",
+      "en": "Compare the lettering"
+    },
+    "rev:compositor:qa[1][0]": {
+      "h": "220b89ba2dc6",
+      "en": "Why did the colors change when I imported a PSD?"
+    },
+    "rev:compositor:qa[1][1]": {
+      "h": "97d3bdf0797d",
+      "en": "**An adjustment layer can behave differently in another editor.** Our Hubble image kept all its layers, yet the colors shifted as soon as we opened it. Check your design against a reference export from Photoshop."
+    },
+    "rev:compositor:qa[1][2]": {
+      "h": "9c93f552decf",
+      "en": "Compare the colors"
+    },
+    "rev:compositor:qa[2][0]": {
+      "h": "50e2260fe6b1",
+      "en": "Can Compositor open a Photoshop file on a Mac?"
+    },
+    "rev:compositor:qa[2][1]": {
+      "h": "d5875a5dcf6b",
+      "en": "**Use Import for a PSD.** Compositor brought in all five layers of the original travel poster, but more complex designs lost adjustment layers and editable Smart Objects."
+    },
+    "rev:compositor:qa[2][2]": {
+      "h": "842b1fbc9649",
+      "en": "See the imported poster"
+    },
+    "rev:compositor:qa[3][0]": {
+      "h": "7a9ddb92784c",
+      "en": "Do I need a new Mac for Compositor?"
+    },
+    "rev:compositor:qa[3][1]": {
+      "h": "bb6c24924b7d",
+      "en": "**You need Apple silicon and macOS 26 or later.** That rules out Intel Macs, even if an older version of Photoshop still runs on yours."
+    },
+    "rev:compositor:qa[3][2]": {
+      "h": "0dafc069d962",
+      "en": "Check the app requirements"
+    },
     "rev:compositor:rep:fb[0].love": {
       "h": "e4076cf15fc9",
       "en": "Tools for professional work. Several people rate Photoshop well above GIMP. One likes **generative fill** for “routine things like adding an extra row of bricks to a wall”."
@@ -365,6 +416,26 @@
     "orig:photoshop:ch[1].fit": {
       "h": "71358098e51e",
       "en": "for drawing and digital painting"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "82bfc4e4e2fe",
+      "en": "**Compositor was faster on all three jobs on a Mac**, with the clearest gap when exporting a full-size PNG (about 1.6 seconds against 3.3 in PhotoCraft). Opening the 604 MB PSD was closer (about 2.6 seconds against 3.1), and writing the layered PSD was closer still (about 3.9 seconds against 4.2).\n\nPhotoCraft scored 74.66, landing just under a B (75), so don’t read too much into the letter gap. In Compositor, a faint trace of the open dialog was still fading when our timer counted the picture as ready. Its opening time may be up to about 53 ms too short, and PhotoCraft’s grade could then be a B. Both editors kept every pixel intact in the PNG, the PSD preview and all three raster layers. These were simple image layers, so the test says nothing about keeping text, masks or effects editable. We haven’t timed Photoshop yet; in rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started."
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "548f7bbb1897",
+      "en": "Median times for three jobs with one 604 MB three-layer PSD, three rounds each · December 26, 2026"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "2ce38c780ded",
+      "en": "On December 26, 2026, we ran Compositor 1.9.5 (build 91) as a Mac app and PhotoCraft 0.24.6 for the web in Google Chrome 159.0.8154.113 on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2, 1920 × 1080 display). Both apps ran offline in separate sessions on the same Mac, not alternating. We haven’t timed Compositor 2.1.1, the version used for some feature checks on this page. After practice, each app ran three counted rounds on a synthetic uncompressed 8192 × 6144 RGB PSD (604 MB) with three opaque 8-bit raster layers, and the middle time counts for each job. We set the Folder window to the same starting state before each PhotoCraft round. Opening ran from confirming the file in the picker through the last visible canvas redraw and a click on the middle layer to confirm the editor responded, including PhotoCraft’s memory confirmation prompt. In Compositor, a faint trace of the open dialog was still fading when our timer counted the picture as ready. Its opening time may be up to about 53 ms too short, and PhotoCraft’s grade could then be a B. PNG export and layered PSD save ran from the command through the last file change, excluding path entry and the five-second stability check. We inspected every finished picture ourselves before opening the times and verified every pixel in the PNG, the PSD preview and all three layers. We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started."
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "98038099b289",
+      "en": "We tested one three-layer file on a Mac. We timed the web edition of PhotoCraft and the Mac app for Compositor. Photoshop wasn’t in this test."
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
     },
     "orig:photoshop:st:color-adjustments.heading": {
       "h": "f2a2fbd8c342",
@@ -514,25 +585,9 @@
       "h": "005e74d618b4",
       "en": "The bus covered with rough, repeated rock in PhotoCraft"
     },
-    "hl:compositor[0].text": {
-      "h": "624937724c76",
-      "en": "In an amazing example of the power of modern open source development, I requested the addition of Filter Layers, (like adjustment layers but for blurs and sharpening) and it was added to the app within a day."
-    },
-    "hl:compositor[0].source": {
-      "h": "703348293bad",
-      "en": "ProVideo Coalition, 2026"
-    },
-    "hl:compositor[1].text": {
-      "h": "9671133bbd36",
-      "en": "It appears that the developer has specifically decided not to support Sequoia OS 15.x, so Compositor will not run on my M1 iMac right now, in spite of it’s being Universal binary."
-    },
-    "hl:compositor[1].source": {
-      "h": "91939820d0f7",
-      "en": "OSXDaily, 2026"
-    },
     "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
-      "h": "2decb259da6c",
-      "en": "We haven’t finished timing these apps yet."
+      "h": "d0cc62867682",
+      "en": "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started."
     },
     "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",

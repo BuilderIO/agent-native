@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "designcraft",
+  "slug": "designcraft",
   "units": {
     "rev:designcraft:title": {
       "h": "b4bad9f40f62",
@@ -51,8 +50,8 @@
       "en": "**Choose DesignCraft if you control the layout and deliver a PDF.** It’s especially handy for a recurring newsletter where you can reuse the typography and quickly proof each issue.\n\n**Keep InDesign for shared production.** You’ll avoid repairing layouts after a handoff, and your team can review the same document through a link."
     },
     "rev:designcraft:activity": {
-      "h": "71909e09bd62",
-      "en": "DesignCraft is still **too new to judge its release pace** from a single full month."
+      "h": "5706bcdf48a9",
+      "en": "DesignCraft shipped an update in November, **the only full month behind its A**. It’s too early to know whether updates will keep coming every month."
     },
     "rev:designcraft:desc": {
       "h": "c748801126dc",

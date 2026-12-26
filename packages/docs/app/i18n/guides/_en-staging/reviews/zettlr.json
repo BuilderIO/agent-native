@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "zettlr",
+  "slug": "zettlr",
   "units": {
     "rev:zettlr:title": {
       "h": "be1fb14f677b",
@@ -13,6 +12,10 @@
     "rev:zettlr:intro": {
       "h": "3f4e8fe0dee4",
       "en": "Zettlr is a free Markdown editor for longer work, for writers whose drafts grow into chapters with sources to cite. Citations, linked notes and whole-document export come built in; short pieces need less machinery."
+    },
+    "rev:zettlr:speed": {
+      "h": "6172178bc2a4",
+      "en": "Timed on Linux against MarkText, three rounds each. Typora wasn't in this test."
     },
     "rev:zettlr:choice": {
       "h": "644461021962",
@@ -105,6 +108,10 @@
     "rev:zettlr:slides[3].alt": {
       "h": "e6ffe88f1eeb",
       "en": "Zettlr with a drawing, a diagram and a ring that shows 46 of 50 words written"
+    },
+    "rev:zettlr:perf": {
+      "h": "79745814533c",
+      "en": "**Zettlr cut the whole book and saved it in about 0.3 seconds, but its HTML and PDF exports took about 4.6 and 5.7 seconds.** MarkText exported HTML in under half a second and PDF in about 1.8 seconds, and took about 3.6 seconds to cut and save. We timed both on Linux; Typora wasn't in this test."
     },
     "rev:zettlr:method[0][0]": {
       "h": "e0f24061c343",
@@ -434,6 +441,26 @@
       "h": "0334991a353c",
       "en": "for linked notes, if open source doesn’t matter to you"
     },
+    "orig:typora:perf.summary": {
+      "h": "a08fd0fdbdb0",
+      "en": "MarkText and Zettlr were timed against each other on Linux. Typora has no grade from this test."
+    },
+    "orig:typora:perf.scope": {
+      "h": "8d71b070db9f",
+      "en": "MarkText and Zettlr on Linux, three rounds each. Typora wasn't in this test."
+    },
+    "orig:typora:perf.method": {
+      "h": "d70f8a9354c1",
+      "en": "On December 26, 2026, we timed MarkText 0.24.0 and Zettlr 4.11.1 on one Linux computer (Ubuntu 24.04, 8 virtual CPUs, 16 GB of memory). Both ran official Linux builds with no account or sign-in. Zettlr used the Pandoc it comes with, and MarkText needed one extra system library to start. We used the same Markdown book in both apps, the text of Moby-Dick with two added lines, 1,828,228 bytes, with three rounds each and the starting app alternating by round. The middle time counts for each job, with a tenth of a second per job without a deduction, and a job counts only if at least one app needed a second or more. Cutting selects everything but a final End line, then cuts and saves, with the same fixed 230 ms pause between the cut and save keys in both apps; the letters are the same with that pause taken out. HTML export uses each app's own HTML export, and PDF uses Zettlr's Simple PDF profile and MarkText's PDF export. Each export clock starts at the last click. The clock then waits a further second to confirm the finished file has stopped changing, and that second is taken off every export time. Our timer first looked for the file 0.3 seconds after the click, so a shorter export would still show at least that; MarkText's HTML time may therefore be shorter than shown. We checked every exported file's contents against the book: every letter in order, including the chapter numeral that Pandoc writes as list numbering."
+    },
+    "orig:typora:perf.limits": {
+      "h": "eec15df004dc",
+      "en": "Only MarkText and Zettlr were timed, on Linux. Typora wasn't in this test, so it has no speed grade here."
+    },
+    "orig:typora:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
     "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
       "h": "76e6ee85709f",
       "en": "Can you export several chapters as one document?"
@@ -451,8 +478,8 @@
       "en": "How to set up a project in Zettlr"
     },
     "gr:reviews/zettlr:Typora:Performance.s": {
-      "h": "2ee38b374d64",
-      "en": "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file."
+      "h": "540d487adeea",
+      "en": "We haven’t timed Typora for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file."
     },
     "gr:reviews/zettlr:Typora:Performance.st": {
       "h": "51e3a01219f2",
@@ -465,14 +492,6 @@
     "gr:reviews/zettlr:Typora:Development.st": {
       "h": "5f1009f86533",
       "en": "No public record"
-    },
-    "gr:reviews/zettlr:Zettlr:Performance.s": {
-      "h": "2ee38b374d64",
-      "en": "We haven’t timed Typora and Zettlr for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file."
-    },
-    "gr:reviews/zettlr:Zettlr:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
     }
   }
 }

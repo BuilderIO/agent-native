@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "freecad",
+  "slug": "freecad",
   "units": {
     "rev:freecad:title": {
       "h": "65f48c20c5fa",
@@ -39,8 +38,8 @@
       "en": "Features"
     },
     "rev:freecad:tradeoff": {
-      "h": "907c8e6847d8",
-      "en": "**FreeCAD can take a new design well beyond the sketch.** You can make moving joints, draw the part and plan milling cuts. SOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place."
+      "h": "d28e8dcf2349",
+      "en": "**FreeCAD can take a new design well beyond the sketch.** You can make moving joints, draw the part and plan milling cuts.\n\nSOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place."
     },
     "rev:freecad:takeaway": {
       "h": "5158b517a3b5",
@@ -495,8 +494,8 @@
       "en": "We opened a 3MF in FreeCAD and moved the mesh. A script checked the geometry. We didn’t check slicer settings or print it."
     },
     "orig:solidworks:plans": {
-      "h": "e318d0d9ae2e",
-      "en": "SOLIDWORKS lists Design Standard at $2,820 a year for one US user before local tax. Professional adds photorealistic rendering at $3,456 a year. Premium adds cable routing at $4,716 a year. For personal projects, SOLIDWORKS for Makers costs $48 a year. Commercial SOLIDWORKS can’t open native Makers files. Checked December 2026."
+      "h": "544ff8d54128",
+      "en": "**Commercial SOLIDWORKS starts at $2,820 a year** for one US user on Design Standard, before local tax.\n\nProfessional adds photorealistic rendering at $3,456 a year. Premium adds cable routing at $4,716 a year.\n\nFor personal projects, SOLIDWORKS for Makers costs $48 a year. Commercial SOLIDWORKS can’t open native Makers files.\n\nPrices checked December 2026."
     },
     "orig:solidworks:guideLink": {
       "h": "41705c39216b",

@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "soundcraft",
+  "slug": "soundcraft",
   "units": {
     "rev:soundcraft:title": {
       "h": "4fdb620b6f38",

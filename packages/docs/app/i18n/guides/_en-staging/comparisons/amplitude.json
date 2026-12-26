@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "amplitude",
+  "slug": "amplitude",
   "units": {
     "alt:amplitude:lead": {
       "h": "660792e3217e",
@@ -15,8 +14,8 @@
       "en": "Amplitude is a product analytics service for teams that want to know what people do before they sign up, stay or leave."
     },
     "alt:amplitude:orig.rev.intro": {
-      "h": "4a17b3998433",
-      "en": "**Amplitude suits teams where product managers and marketers do most of the digging, but the free plan’s chart cap may bite before you run out of events.**"
+      "h": "8836905e2cf1",
+      "en": "**Amplitude suits teams where product managers and marketers do most of the digging**, but the free plan’s chart cap may bite before you run out of events."
     },
     "alt:amplitude:orig.rev.good[0]": {
       "h": "f0050e327a68",
@@ -123,8 +122,8 @@
       "en": "Example data."
     },
     "alt:amplitude:app:posthog.rev.intro": {
-      "h": "ab5902887d50",
-      "en": "**PostHog is the closer match for most teams leaving Amplitude, especially if engineers will run it, but its menus and billing need more care.**"
+      "h": "d5de2cd781f9",
+      "en": "**PostHog is the closer match for most teams leaving Amplitude, especially if engineers will run it**, but its menus and billing need more care."
     },
     "alt:amplitude:app:posthog.rev.good[0]": {
       "h": "14feaba0c2f5",
@@ -247,8 +246,8 @@
       "en": "Example data."
     },
     "alt:amplitude:app:umami.rev.intro": {
-      "h": "84d0f6ac034b",
-      "en": "**Umami suits a site that wants funnels and recordings on its own server without an event bill, but its retention and journey reports are basic next to Amplitude’s.**"
+      "h": "58bebc307e78",
+      "en": "**Umami suits a site that wants funnels and recordings on its own server without an event bill**, but its retention and journey reports are basic next to Amplitude’s."
     },
     "alt:amplitude:app:umami.rev.good[0]": {
       "h": "58b4b6d6fe6b",
@@ -385,6 +384,38 @@
     "alt:amplitude:cred[0].text": {
       "h": "0d29ce9f9480",
       "en": "PostHog pictures: the self-hosted version, not PostHog Cloud."
+    },
+    "orig:amplitude:plans": {
+      "h": "bd48281ab276",
+      "en": "Amplitude is **free up to 2 million events a month**, with 10,000 session replays, 10 saved charts and no limit on teammates. Plus needs a card and keeps the first 2 million events free. At 5 million events a month it costs $281 a month, or $225 a month paid yearly. Growth and Enterprise are priced by quote. Prices checked in December 2026."
+    },
+    "orig:amplitude:guideLink": {
+      "h": "3e003fd8af8d",
+      "en": "Compare Amplitude alternatives"
+    },
+    "orig:amplitude:ch[0].fit": {
+      "h": "6b54e26bb213",
+      "en": "for another hosted tool built around product questions"
+    },
+    "orig:amplitude:ch[1].fit": {
+      "h": "bd31ca516bb2",
+      "en": "for website statistics on your own server"
+    },
+    "orig:amplitude:ch[2].fit": {
+      "h": "648138eddaba",
+      "en": "for simple website numbers without cookies"
+    },
+    "orig:amplitude:st:posthog-funnels.heading": {
+      "h": "ce050cf9e470",
+      "en": "Why might a conversion disappear from a funnel?"
+    },
+    "orig:amplitude:st:posthog-funnels.body": {
+      "h": "f29ab7a11f59",
+      "en": "Suppose someone signs up on Friday and upgrades on Saturday. **A PostHog funnel ending Friday misses the upgrade.** Extend the date range to include Saturday before comparing totals with your Amplitude chart."
+    },
+    "orig:amplitude:st:posthog-funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "en": "Amplitude’s illustration of a conversion funnel from a welcome page to an upgrade."
     },
     "cmp:amplitude:gridIntro": {
       "h": "2176e0aaf616",

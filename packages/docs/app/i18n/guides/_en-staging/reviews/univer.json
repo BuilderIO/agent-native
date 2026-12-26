@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "univer",
+  "slug": "univer",
   "units": {
     "rev:univer:title": {
       "h": "d6c4bc730aa8",

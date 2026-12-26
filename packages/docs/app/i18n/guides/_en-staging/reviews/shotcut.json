@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "shotcut",
+  "slug": "shotcut",
   "units": {
     "rev:shotcut:title": {
       "h": "08130b5eef15",
@@ -665,38 +664,6 @@
     "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
       "h": "19a208e5c570",
       "en": "CC BY-SA 3.0 IGO"
-    },
-    "hl:shotcut[0].text": {
-      "h": "977b5d63b7e2",
-      "en": "Not only was it perfectly stable, but it was an excellent editing experience at 1080p60fps."
-    },
-    "hl:shotcut[0].source": {
-      "h": "1ec0851f71cc",
-      "en": "Linux app store, April 2026"
-    },
-    "hl:shotcut[1].text": {
-      "h": "8141cd6a6215",
-      "en": "When you try to playback a clip with text or an effect on it, it gets blurry, audio distorts, and it stutters making playback a chore."
-    },
-    "hl:shotcut[1].source": {
-      "h": "1ec0851f71cc",
-      "en": "Linux app store, April 2026"
-    },
-    "hl:shotcut[2].text": {
-      "h": "934da52ea031",
-      "en": "Shotcut worked well on my 2014 Macbook Pro"
-    },
-    "hl:shotcut[2].source": {
-      "h": "a19bd6d1c9ee",
-      "en": "Hacker News, 2022"
-    },
-    "hl:shotcut[3].text": {
-      "h": "2db9ffb04aa8",
-      "en": "Frequent freezing and crashing!"
-    },
-    "hl:shotcut[3].source": {
-      "h": "7d4eb243f324",
-      "en": "Linux app store, May 2026"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.s": {
       "h": "0de17dbb2dc9",

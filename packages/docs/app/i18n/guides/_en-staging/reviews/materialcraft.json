@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "materialcraft",
+  "slug": "materialcraft",
   "units": {
     "rev:materialcraft:title": {
       "h": "ec66648da2dc",
@@ -39,8 +38,8 @@
       "en": "Features"
     },
     "rev:materialcraft:tradeoff": {
-      "h": "c5253ad03b3f",
-      "en": "**MaterialCraft has the basic tools and a big library of ready-made parts.** Designer still wins on what happens afterward. Its SBSAR files carry your sliders into other apps. It also gives you more freedom with fonts."
+      "h": "c47391888c15",
+      "en": "**Choose Designer if you need to adjust a material in another app.** Its SBSAR files carry your sliders with them.\n\nMaterialCraft covers the basics with a large library of ready-made parts. Designer gives you more freedom with fonts."
     },
     "rev:materialcraft:takeaway": {
       "h": "4fc183fc71ed",
@@ -371,16 +370,16 @@
       "en": "Scatter and repeat shapes by rule."
     },
     "rev:materialcraft:note:frames-and-comments": {
-      "h": "0a4a0ccb0905",
-      "en": "Label parts of a large project. MaterialCraft’s guide describes frames and comments."
+      "h": "f4e31956c276",
+      "en": "Use frames and comments to label parts of a large project."
     },
     "rev:materialcraft:note:navigation-pins": {
       "h": "6b1eff67c9e4",
       "en": "Jump between marked spots."
     },
     "orig:substance-3d-designer:plans": {
-      "h": "8c4e2d30e16c",
-      "en": "Adobe sells Designer in the Substance 3D Collection for $59.99 a month. On Steam, the Indie plan with Designer and Painter is $24.99 a month, or you can buy the 2026 version once for $199.99, with updates until March 2027. Checked December 2026."
+      "h": "00dea5c5e94c",
+      "en": "Adobe sells Designer in the Substance 3D Collection for $59.99 a month.\n\nOn Steam, the Indie plan with Designer and Painter is $24.99 a month, or you can **buy the 2026 version outright for $199.99**, with updates until March 2027. Checked December 2026."
     },
     "orig:substance-3d-designer:guideLink": {
       "h": "2a1c9e1c98de",

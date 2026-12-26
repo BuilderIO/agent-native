@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "figcraft",
+  "slug": "figcraft",
   "units": {
     "rev:figcraft:title": {
       "h": "a4deb1175129",
@@ -47,8 +46,8 @@
       "en": "**FigCraft covers drawing, components and layout.** Choose Figma for live teamwork and a fuller set of developer tools."
     },
     "rev:figcraft:takeaway": {
-      "h": "5dc0a15e6557",
-      "en": "**Switch to FigCraft if you design on your own and you’re starting something new.** A portfolio, a side project or an app idea is a great place to begin.\n\n**Stay with Figma if you rely on plugins, your team shares a library, or a client expects a Figma file at the end.**"
+      "h": "a760501e9a9b",
+      "en": "**Switch to FigCraft if you design on your own and you’re starting something new.** A portfolio, a side project or an app idea is a great place to begin.\n\n**Stay with Figma if you rely on plugins**, your team shares a library, or a client expects a Figma file at the end."
     },
     "rev:figcraft:feedback": {
       "h": "6371f99bd47f",

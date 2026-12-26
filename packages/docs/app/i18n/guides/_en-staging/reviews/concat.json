@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "concat",
+  "slug": "concat",
   "units": {
     "rev:concat:title": {
       "h": "16bb1d8c37c2",

@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "omnigraffle",
+  "slug": "omnigraffle",
   "units": {
     "alt:omnigraffle:lead": {
       "h": "e0bc194462e5",
@@ -11,8 +10,8 @@
       "en": "Excalidraw lets guests draw without an account but can’t open OmniGraffle files. Graphviz Online takes DOT text, and we found no DOT export in OmniGraffle."
     },
     "alt:omnigraffle:orig.intro": {
-      "h": "873d4e65b098",
-      "en": "OmniGraffle is a precise drawing app for diagrams, wireframes and plans on the Mac, iPhone and iPad."
+      "h": "c8408187efcf",
+      "en": "OmniGraffle suits **diagrams and plans that need precise placement**. It runs on Apple devices only."
     },
     "alt:omnigraffle:orig.slides[0].alt": {
       "h": "0e1eff41ca3c",
@@ -27,8 +26,8 @@
       "en": "OmniGraffle’s side panel with units, scale, grid and automatic layout settings beside a logo"
     },
     "alt:omnigraffle:orig.rev.intro": {
-      "h": "c74c00d05186",
-      "en": "OmniGraffle is the choice for Mac users who care about precision, scale and polish, though its features here come from Omni’s pages and users apart from our DOT import check."
+      "h": "6eeacff3c37f",
+      "en": "OmniGraffle is the choice for Mac users who care about **precision, scale and polish**, though its features here come from Omni’s pages and users apart from our DOT import check."
     },
     "alt:omnigraffle:orig.rev.good[0]": {
       "h": "b79fe07790ec",
@@ -135,8 +134,8 @@
       "en": "Omni’s refund policy"
     },
     "alt:omnigraffle:app:excalidraw.intro": {
-      "h": "24ce551b48f8",
-      "en": "Excalidraw is a free whiteboard for sketching with colleagues. They can join in a browser without creating an account."
+      "h": "d24b6ffe02d2",
+      "en": "Excalidraw is a free whiteboard for sketching with colleagues. They can **join in a browser without creating an account**."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -251,8 +250,8 @@
       "en": "Excalidraw’s plans"
     },
     "alt:omnigraffle:app:graphviz.intro": {
-      "h": "4f5e425064a2",
-      "en": "Graphviz Online arranges a network for free from a list of connections. It suits diagrams you can describe in text, especially if you already have a spreadsheet."
+      "h": "9496652514fc",
+      "en": "Graphviz Online **arranges a network for free from a list of connections**. It suits diagrams you can describe in text, especially if you already have a spreadsheet."
     },
     "alt:omnigraffle:app:graphviz.slides[0].alt": {
       "h": "a8b942d410af",
@@ -417,6 +416,42 @@
     "alt:omnigraffle:compat.table.row[1].c[2]": {
       "h": "6de4e544c153",
       "en": "You can’t drag boxes in Graphviz Online. Change the DOT text or try another layout. OmniGraffle lists partial support for DOT, but the one file we tried without an account didn’t open."
+    },
+    "orig:omnigraffle:plans": {
+      "h": "ba3c0e34b721",
+      "en": "**You can buy OmniGraffle for Mac outright** for $149.99 for Standard or $249.99 for Pro. Upgrades are discounted.\n\nThe iPhone and iPad app is separate, at $59.99 or $119.99 once. A subscription costs $129.99 a year and includes Pro on Mac, iPhone and iPad.\n\nThere’s a free 14-day trial. Checked December 2026."
+    },
+    "orig:omnigraffle:guideLink": {
+      "h": "094f20970b23",
+      "en": "See OmniGraffle alternatives"
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "1c7a8f8c8453",
+      "en": "The maker’s own picture of OmniGraffle, with a large color-coded process diagram"
+    },
+    "orig:omnigraffle:slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "en": "A large, color-coded process diagram in OmniGraffle, with rulers along the edges"
+    },
+    "orig:omnigraffle:slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "en": "Three phone screens drawn in OmniGraffle, with a list of canvases and layers on the left"
+    },
+    "orig:omnigraffle:slides[2].alt": {
+      "h": "45d744b69ca9",
+      "en": "OmniGraffle’s side panel with units, scale, grid and automatic layout settings beside a logo"
+    },
+    "orig:omnigraffle:ch[0].fit": {
+      "h": "22cdd368ddb1",
+      "en": "for a free app with formal shapes that works on any computer"
+    },
+    "orig:omnigraffle:ch[1].fit": {
+      "h": "e9268445620c",
+      "en": "for formal diagrams a whole team edits"
+    },
+    "orig:omnigraffle:ch[2].fit": {
+      "h": "6f24b2e49e8a",
+      "en": "for wireframes and app designs"
     },
     "cmp:omnigraffle:gridIntro": {
       "h": "4c1aca148f1b",

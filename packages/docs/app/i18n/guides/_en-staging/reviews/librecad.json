@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "librecad",
+  "slug": "librecad",
   "units": {
     "rev:librecad:title": {
       "h": "cf437c371492",
@@ -39,8 +38,8 @@
       "en": "Features"
     },
     "rev:librecad:tradeoff": {
-      "h": "a7570e13d394",
-      "en": "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes. Our saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first."
+      "h": "4279a3e47888",
+      "en": "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes.\n\nOur saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets.\n\nFor a floor plan or a flat part, look at layers, blocks, snaps and DXF first."
     },
     "rev:librecad:takeaway": {
       "h": "2b9ce087b57c",
@@ -303,8 +302,8 @@
       "en": "Will the labels on a cutting plan stay readable?"
     },
     "rev:librecad:story:part-labels.body": {
-      "h": "1def47d07176",
-      "en": "**We saw font instructions in the labels on a cutting plan and diamonds in place of some Cyrillic letters.** Ask for a reference PDF so you can distinguish a display problem from a wrong part number."
+      "h": "0ff0202eac18",
+      "en": "**Ask for a reference PDF** so you can distinguish a display problem from a wrong part number. We saw font instructions in the labels on a cutting plan and diamonds in place of some Cyrillic letters."
     },
     "rev:librecad:story:part-labels.img[0].alt": {
       "h": "d47b4c71d6a2",
@@ -527,8 +526,8 @@
       "en": "LibreCAD has no tool to highlight changes between two drawings."
     },
     "orig:autocad:plans": {
-      "h": "a86823428aaa",
-      "en": "Autodesk lists AutoCAD at $2,095 a year or $260 a month for one US seat, with a 15-day trial. Checked December 2026."
+      "h": "c61dafb50eab",
+      "en": "AutoCAD costs **$2,095 a year or $260 a month** for one US seat, with a 15-day trial. Checked December 2026."
     },
     "orig:autocad:guideLink": {
       "h": "3f41a83d8f70",

@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "onenote",
+  "slug": "onenote",
   "units": {
     "alt:onenote:lead": {
       "h": "48373d21c35f",
@@ -369,6 +368,18 @@
     "alt:onenote:compat.table.row[1].c[2]": {
       "h": "24896010701e",
       "en": "AFFiNE has no notebooks split into sections. Try it with a copy, and expect to rebuild the order with folders, tags and links."
+    },
+    "orig:onenote:plans": {
+      "h": "3dc97d3c9e97",
+      "en": "**OneNote for the web is free with a Microsoft account.** Checked December 2026."
+    },
+    "orig:onenote:guideLink": {
+      "h": "43ceb6c6eaf9",
+      "en": "See Microsoft OneNote alternatives"
+    },
+    "orig:onenote:slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "en": "OneNote for Mac with handwritten notes around a hummingbird diagram"
     },
     "cmp:onenote:gridIntro": {
       "h": "a4db40791f55",

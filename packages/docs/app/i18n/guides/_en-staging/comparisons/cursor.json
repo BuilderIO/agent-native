@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "cursor",
+  "slug": "cursor",
   "units": {
     "alt:cursor:lead": {
       "h": "251a3dc2d2e2",
@@ -27,8 +26,8 @@
       "en": "Reviewing an agent’s changes in Cursor."
     },
     "alt:cursor:orig.rev.intro": {
-      "h": "f30dd5de8c56",
-      "en": "**Cursor’s Tab suggestions are the hardest thing to replace, and the main drawback is a bill that can grow past the monthly fee.**"
+      "h": "93d260338750",
+      "en": "**Cursor’s Tab suggestions are the hardest thing to replace**, and the main drawback is a bill that can grow past the monthly fee."
     },
     "alt:cursor:orig.rev.good[0]": {
       "h": "3dc624770b68",
@@ -135,8 +134,8 @@
       "en": "**VS Code (OSS) shares Cursor’s VS Code roots.** In the Agent-Native version, mods let you change the layout or move your tabs to the side."
     },
     "alt:cursor:app:code-server.rev.intro": {
-      "h": "ce37e8bac4f4",
-      "en": "**VS Code (OSS) is the easiest move for your hands and your extensions, but plan to add your own AI tools rather than expect Cursor’s.**"
+      "h": "de35fd2ec8f1",
+      "en": "**VS Code (OSS) is the easiest move for your hands and your extensions**, but plan to add your own AI tools rather than expect Cursor’s."
     },
     "alt:cursor:app:code-server.rev.good[0]": {
       "h": "05a5d296bcb5",
@@ -255,8 +254,8 @@
       "en": "A merge conflict in Zed."
     },
     "alt:cursor:app:zed.rev.intro": {
-      "h": "e2059b005806",
-      "en": "**Zed is the better pick if you already pay for Claude Code or Codex and want a fast editor around it, but if you rely on Cursor’s Tab, you may miss it.**"
+      "h": "09f24306159d",
+      "en": "**Zed is the better pick if you already pay for Claude Code or Codex and want a fast editor around it**, but if you rely on Cursor’s Tab, you may miss it."
     },
     "alt:cursor:app:zed.rev.good[0]": {
       "h": "7d97d6da6575",
@@ -405,6 +404,94 @@
     "alt:cursor:compat.table.row[1].c[2]": {
       "h": "361ae7465fb0",
       "en": "Zed’s catalog is its own, and extensions can’t add custom panels, so some VS Code extensions can’t be rebuilt for it at all."
+    },
+    "orig:cursor:plans": {
+      "h": "40f902672f8b",
+      "en": "Cursor has a free plan with limits. On new individual plans, cloud agents start at $30 a month with Premium. Third-party models in Cursor’s agent cost extra. Checked December 2026."
+    },
+    "orig:cursor:guideLink": {
+      "h": "eb9c4c28917c",
+      "en": "Compare Cursor alternatives"
+    },
+    "orig:cursor:slides[0].alt": {
+      "h": "22c6bc7eccec",
+      "en": "Cursor with a list of agents, a chat and the changed files."
+    },
+    "orig:cursor:slides[1].alt": {
+      "h": "a79ec9e507c6",
+      "en": "A code file open in Cursor."
+    },
+    "orig:cursor:slides[2].alt": {
+      "h": "55b2fc7d50cb",
+      "en": "Reviewing an agent’s changes in Cursor."
+    },
+    "orig:cursor:ch[0].fit": {
+      "h": "57478d024f27",
+      "en": "if you mostly want the agent, in a desktop app or your terminal"
+    },
+    "orig:cursor:st:agents.heading": {
+      "h": "279b44d2ab4b",
+      "en": "Agents"
+    },
+    "orig:cursor:st:agents.body": {
+      "h": "5f1ef74ed1e7",
+      "en": "Cursor puts your agents, the chat and the changes in one window. Zed keeps its agents and your code open together."
+    },
+    "orig:cursor:st:agents.img[0].alt": {
+      "h": "da49ed6e773f",
+      "en": "Agents in Cursor."
+    },
+    "orig:cursor:st:agents.img[1].alt": {
+      "h": "62009340a0ed",
+      "en": "Agents in Zed."
+    },
+    "orig:cursor:st:agents.credit[0]": {
+      "h": "2c014f8f8986",
+      "en": "Cursor"
+    },
+    "orig:cursor:st:agents.credit[1]": {
+      "h": "a90e4dc68558",
+      "en": "Zed"
+    },
+    "orig:cursor:st:reviewing-changes.heading": {
+      "h": "5c07a12954c0",
+      "en": "Reviewing changes"
+    },
+    "orig:cursor:st:reviewing-changes.body": {
+      "h": "62ba3e02fb96",
+      "en": "Cursor lists changes below the commit button. Zed stacks changes to the README and the TypeScript file in one scrolling view."
+    },
+    "orig:cursor:st:reviewing-changes.img[0].alt": {
+      "h": "6e38d4647aec",
+      "en": "Reviewing changes in Cursor."
+    },
+    "orig:cursor:st:reviewing-changes.img[1].alt": {
+      "h": "99a6a61d621d",
+      "en": "Reviewing changes in Zed."
+    },
+    "orig:cursor:st:reviewing-changes.credit[0]": {
+      "h": "2c014f8f8986",
+      "en": "Cursor"
+    },
+    "orig:cursor:st:writing-code.heading": {
+      "h": "b11d78ed4924",
+      "en": "Writing code"
+    },
+    "orig:cursor:st:writing-code.body": {
+      "h": "a08e3e5c9c48",
+      "en": "Cursor’s editor looks a lot like VS Code, with less around it."
+    },
+    "orig:cursor:st:writing-code.img[0].alt": {
+      "h": "736fa70a0be3",
+      "en": "A code file in Cursor."
+    },
+    "orig:cursor:st:writing-code.img[1].alt": {
+      "h": "de2f5eb929c4",
+      "en": "A code file in Zed."
+    },
+    "orig:cursor:st:writing-code.credit[0]": {
+      "h": "2c014f8f8986",
+      "en": "Cursor"
     },
     "cmp:cursor:gridIntro": {
       "h": "44c80848e80e",

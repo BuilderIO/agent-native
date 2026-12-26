@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "audacity",
+  "slug": "audacity",
   "units": {
     "rev:audacity:title": {
       "h": "b0f10a1ea5a8",

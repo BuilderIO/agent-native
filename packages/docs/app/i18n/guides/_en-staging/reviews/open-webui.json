@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "open-webui",
+  "slug": "open-webui",
   "units": {
     "rev:open-webui:title": {
       "h": "5d9462e4891d",
@@ -337,38 +336,6 @@
     "orig:chatgpt:ch[0].fit": {
       "h": "a416696adc3d",
       "en": "for hosting a chat app for a group, with many model companies in one place"
-    },
-    "hl:open-webui[0].text": {
-      "h": "331ddcf0de52",
-      "en": "I've been using Open WebUI and have been blown away, it's a better ChatGPT interface than ChatGPT!"
-    },
-    "hl:open-webui[0].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
-    },
-    "hl:open-webui[1].text": {
-      "h": "355a5a8b7469",
-      "en": "It has a great feature set, good support for MCPs, and is easy to stand up and maintain."
-    },
-    "hl:open-webui[1].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
-    },
-    "hl:open-webui[2].text": {
-      "h": "2f84ae791bb7",
-      "en": "My teen isn't super interested in AI, but whenever they do feel curious they have their own account they can use on our home network."
-    },
-    "hl:open-webui[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:open-webui[3].text": {
-      "h": "5e23505469ea",
-      "en": "I use Open WebUI a lot, but it's lacking in a few aspects (UI, huge Docker images), and its focus on commercialization does not motivate me to contribute."
-    },
-    "hl:open-webui[3].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
     },
     "gr:reviews/open-webui:ChatGPT:Compatibility.s": {
       "h": "a3121b18696f",

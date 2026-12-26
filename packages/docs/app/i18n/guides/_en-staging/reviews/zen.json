@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "zen",
+  "slug": "zen",
   "units": {
     "rev:zen:title": {
       "h": "0cc7fab56329",
@@ -537,46 +536,6 @@
     "orig:arc:perf.short[0ef479e0d8e9]": {
       "h": "cfcfb09e5a4e",
       "en": "Draw thumbnails"
-    },
-    "hl:zen[0].text": {
-      "h": "8d4bd6b2db00",
-      "en": "Can highly recommend it as a near drop-in replacement for Arc, albeit built on Firefox."
-    },
-    "hl:zen[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:zen[1].text": {
-      "h": "ebf48108fc57",
-      "en": "Zen is my favorite browser experience by far, and I've been using the web since Netscape in 1994."
-    },
-    "hl:zen[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:zen[2].text": {
-      "h": "b80b16b55b99",
-      "en": "…I switched to Zen and it was almost feature complete for what I needed and haven't looked back."
-    },
-    "hl:zen[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:zen[3].text": {
-      "h": "9dec1045ba05",
-      "en": "I really want to like zen but every so often it eats all my RAM."
-    },
-    "hl:zen[3].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:zen[4].text": {
-      "h": "c9f837c67544",
-      "en": "I've been trying zen browser as an alternative but many features are missing."
-    },
-    "hl:zen[4].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
     },
     "gr:reviews/zen:Arc:Compatibility.s": {
       "h": "f20d76e81929",

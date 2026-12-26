@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "filmcraft",
+  "slug": "filmcraft",
   "units": {
     "rev:filmcraft:title": {
       "h": "ae07ac369c0d",
@@ -586,25 +585,9 @@
       "h": "19a208e5c570",
       "en": "CC BY-SA 3.0 IGO"
     },
-    "hl:filmcraft[0].text": {
-      "h": "59e0fe01512f",
-      "en": "I've been using filmcraft for video editing and I've had no issues."
-    },
-    "hl:filmcraft[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:filmcraft[1].text": {
-      "h": "f9af7c0eca67",
-      "en": "But try as I might, I could not make FilmCraft relink the media, despite a very familiar-looking Relink dialog box."
-    },
-    "hl:filmcraft[1].source": {
-      "h": "703348293bad",
-      "en": "ProVideo Coalition, 2026"
-    },
     "gr:reviews/filmcraft:FilmCraft:Performance.s": {
-      "h": "782e86679fa1",
-      "en": "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs."
+      "h": "76f45682a1f9",
+      "en": "We graded FilmCraft’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance)."
     },
     "gr:reviews/filmcraft:FilmCraft:Performance.st": {
       "h": "f83d298e6751",
@@ -619,12 +602,12 @@
       "en": "No public record"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "782e86679fa1",
-      "en": "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs."
+      "h": "3c9499cd5b83",
+      "en": "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs."
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "en": "Not graded"
+      "h": "51e3a01219f2",
+      "en": "Not tested"
     }
   }
 }

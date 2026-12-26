@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "comfyui",
+  "slug": "comfyui",
   "units": {
     "rev:comfyui:title": {
       "h": "c9663aed10f9",
@@ -337,46 +336,6 @@
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
       "en": "How we timed it, and every run"
-    },
-    "hl:comfyui[0].text": {
-      "h": "f872d1a0c12f",
-      "en": "…I've found it a nice interface once you get used to it. Copy/paste a workflow to start with if you're lost."
-    },
-    "hl:comfyui[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:comfyui[1].text": {
-      "h": "de0458251f0c",
-      "en": "I was using ComfyUI recently and the docs told me to drag a screenshot of a node configuration to load it. I was in disbelief but it worked."
-    },
-    "hl:comfyui[1].source": {
-      "h": "1a76160646cb",
-      "en": "Hacker News, 2024"
-    },
-    "hl:comfyui[2].text": {
-      "h": "2dda1759d981",
-      "en": "I love running Flux2 locally via ComfyUI."
-    },
-    "hl:comfyui[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:comfyui[3].text": {
-      "h": "e4091a16e312",
-      "en": "In ComfyUI using default z-image workflow, generating a single image just took me 399 seconds, during which the computer froze and my airpods lost audio."
-    },
-    "hl:comfyui[3].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
-    },
-    "hl:comfyui[4].text": {
-      "h": "947b8a139375",
-      "en": "On the hate side, ComfyUI is just so, so difficult to use on a normal size screen with a trackpad."
-    },
-    "hl:comfyui[4].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
     },
     "gr:reviews/comfyui:ComfyUI:Compatibility.s": {
       "h": "ddde4f8d3b4a",

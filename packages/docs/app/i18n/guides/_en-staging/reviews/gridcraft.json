@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "gridcraft",
+  "slug": "gridcraft",
   "units": {
     "rev:gridcraft:title": {
       "h": "55fbe8a51a7d",
@@ -757,30 +756,6 @@
     "orig:excel:st:pivottable-totals.img[1].alt": {
       "h": "645992b16433",
       "en": "The same PivotTable in GridCraft’s web version, with the same grand total of $147,567"
-    },
-    "hl:gridcraft[0].text": {
-      "h": "783e323325be",
-      "en": "Very fast app, much better than LibreOffice"
-    },
-    "hl:gridcraft[0].source": {
-      "h": "3b4cf2f27654",
-      "en": "Linux app store reviews, 2026"
-    },
-    "hl:gridcraft[1].text": {
-      "h": "c603babde309",
-      "en": "Ubuntu 26.04. App opens to a black screen then ... nothing."
-    },
-    "hl:gridcraft[1].source": {
-      "h": "3b4cf2f27654",
-      "en": "Linux app store reviews, 2026"
-    },
-    "hl:gridcraft[2].text": {
-      "h": "ba6509e88d7f",
-      "en": "I did notice a slight lag when navigating around larger spreadsheets, particularly when selecting cells."
-    },
-    "hl:gridcraft[2].source": {
-      "h": "2c40a23d08c2",
-      "en": "MakeUseOf, 2026"
     }
   }
 }

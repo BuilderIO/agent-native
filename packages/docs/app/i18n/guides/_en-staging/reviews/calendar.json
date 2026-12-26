@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "calendar",
+  "slug": "calendar",
   "units": {
     "rev:calendar:title": {
       "h": "a79714bd6092",

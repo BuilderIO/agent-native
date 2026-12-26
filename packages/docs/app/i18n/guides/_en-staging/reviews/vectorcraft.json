@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "vectorcraft",
+  "slug": "vectorcraft",
   "units": {
     "rev:vectorcraft:title": {
       "h": "ef909dfb8a7e",
@@ -377,30 +376,6 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "en": "VectorCraft 0.25.3 showing the traced butterfly with a brown patch on its upper wing"
-    },
-    "hl:vectorcraft[0].text": {
-      "h": "bae440e98ad3",
-      "en": "I spent over a decade looking for an Illustrator alternative. Muscle memory and specific workflows won out. VectorCraft is extremely close."
-    },
-    "hl:vectorcraft[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:vectorcraft[1].text": {
-      "h": "50597c75d37c",
-      "en": "It's very hard to imagine using Inkscape ever again since I tried VectorCraft."
-    },
-    "hl:vectorcraft[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:vectorcraft[2].text": {
-      "h": "6d5ec5c868f2",
-      "en": "Handling of variable fonts just sucks. There are currently no slider controls."
-    },
-    "hl:vectorcraft[2].source": {
-      "h": "0e606e5ba20f",
-      "en": "Signs101, 2026"
     }
   }
 }

@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "google-sheets",
+  "slug": "google-sheets",
   "units": {
     "alt:google-sheets:lead": {
       "h": "1bfdeca4eef2",
@@ -497,6 +496,42 @@
     "alt:google-sheets:cred[1].text": {
       "h": "ca0584aff9a2",
       "en": "Excel template: Microsoft"
+    },
+    "orig:google-sheets:plans": {
+      "h": "23ff96ea8310",
+      "en": "You **don’t pay for Google Sheets at home**."
+    },
+    "orig:google-sheets:guideLink": {
+      "h": "d828e1b292c5",
+      "en": "Compare Google Sheets alternatives"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.heading": {
+      "h": "80d3ab605b17",
+      "en": "Can I trust a price lookup?"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.body": {
+      "h": "2bd1d5bb057b",
+      "en": "**GridCraft and Excel returned the same price with XLOOKUP on a small list.** We compared the Mac apps, so check a few prices in your own download before using it for orders."
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
+      "h": "c5526e476491",
+      "en": "An XLOOKUP formula in GridCraft finding the price of a monitor arm in a short list"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[1].alt": {
+      "h": "6f2d0662ca73",
+      "en": "The same XLOOKUP formula in Microsoft Excel, with the same answer"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "en": "Source: "
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[1]": {
+      "h": "1172f0e1e957",
+      "en": "GridCraft’s list of functions"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
     },
     "cmp:google-sheets:gridIntro": {
       "h": "2cca75cea4c7",

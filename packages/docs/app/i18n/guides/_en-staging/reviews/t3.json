@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "t3",
+  "slug": "t3",
   "units": {
     "rev:t3:title": {
       "h": "4f80f0266eed",
@@ -438,38 +437,6 @@
       "h": "b95d019c7781",
       "en": "for managing several agents without leaving the terminal"
     },
-    "hl:t3[0].text": {
-      "h": "ec8c8ff8e9eb",
-      "en": "I love T3 code. Works like inbox zero, hiding running threads until Claude needs input or is done."
-    },
-    "hl:t3[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:t3[1].text": {
-      "h": "f778c07dd576",
-      "en": "T3 Code here, I've been a hardcore user of Conductor for a while but T3 is excellent."
-    },
-    "hl:t3[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:t3[2].text": {
-      "h": "a9564cbd662d",
-      "en": "I tried a T3 code for a hot second, but found it too buggy and missing features I missed from Claude Code Desktop."
-    },
-    "hl:t3[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
-    "hl:t3[3].text": {
-      "h": "4dda8053e375",
-      "en": "Conductor makes it so easy to clean up work trees after archiving workspaces. Side chats in T3Code just don't feel as great as the tabs in a workspace in T3Code."
-    },
-    "hl:t3[3].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
-    },
     "gr:reviews/t3:Conductor:Compatibility.s": {
       "h": "997f8e6be7d5",
       "en": "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over."
@@ -487,8 +454,8 @@
       "en": "Not tested"
     },
     "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "d77df68832e1",
-      "en": "We haven’t timed T3 Code and Emdash against each other yet."
+      "h": "8980e52f8422",
+      "en": "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app."
     },
     "gr:reviews/t3:T3 Code:Performance.st": {
       "h": "51e3a01219f2",

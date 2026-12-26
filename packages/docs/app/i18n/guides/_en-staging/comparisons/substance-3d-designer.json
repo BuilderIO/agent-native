@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "substance-3d-designer",
+  "slug": "substance-3d-designer",
   "units": {
     "alt:substance-3d-designer:lead": {
       "h": "09a3f2815317",
@@ -11,8 +10,8 @@
       "en": "Material Maker has published versions since 2018. MaterialCraft looks more like Designer, but it first shipped in November 2026 and some detailed materials stop with an error."
     },
     "alt:substance-3d-designer:orig.intro": {
-      "h": "3f54e85912a9",
-      "en": "Adobe’s app for building materials you can keep adjusting, from cobblestones to fabric."
+      "h": "46a684c1e51b",
+      "en": "Adobe’s app for **building materials you can keep adjusting**, from cobblestones to fabric."
     },
     "alt:substance-3d-designer:orig.good": {
       "h": "c051409a66a4",
@@ -27,8 +26,8 @@
       "en": "A stone material in Substance 3D Designer, shown as connected blocks, on a cylinder and as a flat image"
     },
     "alt:substance-3d-designer:orig.rev.intro": {
-      "h": "ba5d3f7dd956",
-      "en": "In Substance 3D Designer you never paint a brick wall. You connect blocks: one makes the brick pattern, another chips the edges, another adds dirt. Change a block near the start and everything after it follows. It’s satisfying when it works and bewildering when the web of lines gets big."
+      "h": "38f168d1059c",
+      "en": "In Substance 3D Designer you never paint a brick wall. You connect blocks: one makes the brick pattern, another chips the edges, another adds dirt. **Change a block near the start and everything after it follows.** It’s satisfying when it works and bewildering when the web of lines gets big."
     },
     "alt:substance-3d-designer:orig.rev.good[0]": {
       "h": "3eeadb1421af",
@@ -79,8 +78,8 @@
       "en": "Designer on Steam"
     },
     "alt:substance-3d-designer:app:material-maker.intro": {
-      "h": "cd8822db5597",
-      "en": "A free app where you connect building blocks to make a material and see it on a model as you work."
+      "h": "978ce023317e",
+      "en": "A free app where you connect building blocks to make a material and **see it on a model as you work**."
     },
     "alt:substance-3d-designer:app:material-maker.good": {
       "h": "e84691fd8151",
@@ -155,8 +154,8 @@
       "en": "Material Maker on exporting"
     },
     "alt:substance-3d-designer:app:materialcraft.intro": {
-      "h": "42a4e2173e58",
-      "en": "MaterialCraft suits Designer users who want familiar controls and a library of patterns to adapt."
+      "h": "83ca0bc67a7a",
+      "en": "MaterialCraft suits Designer users who want **familiar controls and a library of patterns to adapt**."
     },
     "alt:substance-3d-designer:app:materialcraft.good": {
       "h": "4771daa8c692",
@@ -314,6 +313,38 @@
       "h": "9f0a4cdbec86",
       "en": "Its code loads only its own two project types. Rebuild materials there; exports for Unity, Unreal and Godot are listed in its manual."
     },
+    "orig:substance-3d-designer:plans": {
+      "h": "00dea5c5e94c",
+      "en": "Adobe sells Designer in the Substance 3D Collection for $59.99 a month.\n\nOn Steam, the Indie plan with Designer and Painter is $24.99 a month, or you can **buy the 2026 version outright for $199.99**, with updates until March 2027. Checked December 2026."
+    },
+    "orig:substance-3d-designer:guideLink": {
+      "h": "2a1c9e1c98de",
+      "en": "See every Substance 3D Designer alternative"
+    },
+    "orig:substance-3d-designer:slides[0].alt": {
+      "h": "60277c905aa5",
+      "en": "A stone material in Substance 3D Designer, shown as connected blocks, on a cylinder and as a flat image"
+    },
+    "orig:substance-3d-designer:perf.summary": {
+      "h": "7fcaee5a7976",
+      "en": "**Material Maker makes it easier to fine-tune a texture** one change at a time. A Levels adjustment took a fraction of a second in Material Maker and nearly nine seconds in MaterialCraft.\n\nMaterial Maker also opened the project and exported its textures sooner. We timed one material and couldn’t include Designer because it required an Adobe sign-in."
+    },
+    "orig:substance-3d-designer:perf.scope": {
+      "h": "f30e6dc7a6d3",
+      "en": "Median times for three 4096-pixel material jobs on Linux (NVIDIA L4), five rounds each · December 26, 2026"
+    },
+    "orig:substance-3d-designer:perf.method": {
+      "h": "743ebf1d62cc",
+      "en": "We timed Material Maker 1.8 (native Linux build using Vulkan on the NVIDIA L4) and MaterialCraft web 0.5.0 (in Chrome for Testing 159.0.8154.112 with hardware OpenGL via --use-angle=gl on the same NVIDIA L4) on December 26, 2026, on the same Ubuntu 24.04 Linux machine (16 virtual CPUs, 64 GB of memory, NVIDIA L4 GPU). Both apps ran the same self-made graph built from two 4096x4096 8-bit PNG bitmaps through Levels/Tones and a Multiply blend to produce BaseColour, Height and Roughness maps. MaterialCraft computes internally at 16 bits per channel on one CPU thread in WebAssembly and exports 8-bit Raw PNGs inside one uncompressed ZIP file; Material Maker renders node graphs on the GPU in 16-bit floating point per channel (rgba16f) by default and exports three separate 8-bit PNG files. Each app ran all three jobs five times in alternating order, one app open at a time in a fresh process, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job counts only if at least one app needed a second or more. Opening runs from confirming the project file until the 512-pixel preview finishes drawing and stops changing for two seconds. Changing one Levels bound sets the color input’s Red output maximum from 0.90 to 0.00 at 2048-pixel preview until the preview settles on the recolored result for two seconds. Exporting runs from clicking Export/Open until the output files stop changing for two seconds, in a fresh session with no prior export."
+    },
+    "orig:substance-3d-designer:perf.limits": {
+      "h": "5a687b45c0fb",
+      "en": "We tested on Linux with an NVIDIA L4 graphics card, not on macOS or Windows. Substance 3D Designer needs an Adobe sign-in, so it wasn’t in this Linux test. This test covers one bitmap-based Levels and Multiply graph; procedural noises, FX-Maps and larger multi-graph projects may give different results."
+    },
+    "orig:substance-3d-designer:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
     "cmp:substance-3d-designer:gridIntro": {
       "h": "e80f6daaaa05",
       "en": "MaterialCraft has most of the everyday tools and a big library. **Designer’s SBSAR files carry your sliders into other apps.** Material Maker has most of the building tools too, but SBS isn’t one of the project types it lists."
@@ -435,12 +466,12 @@
       "en": "We haven’t timed Substance 3D Designer. It needs an Adobe sign-in, so it wasn’t in our Linux test."
     },
     "cmp:substance-3d-designer:trial.gn[MaterialCraft]": {
-      "h": "823d82707388",
-      "en": "We timed MaterialCraft web 0.5.0 on Linux with an NVIDIA L4 in Chrome for Testing 159.0.8154.112 (--use-angle=gl). It computes materials in 16 bits per channel on one CPU thread and exports one ZIP file."
+      "h": "7e1cc76330b6",
+      "en": "We timed MaterialCraft’s web app on Linux with an NVIDIA L4. It computes materials in 16 bits per channel on one CPU thread and exports one ZIP file."
     },
     "cmp:substance-3d-designer:trial.gn[Material Maker]": {
-      "h": "c62bb44a73c7",
-      "en": "We timed Material Maker 1.8 natively on Linux using Vulkan on the NVIDIA L4. It renders graphs on the GPU in 16-bit float (rgba16f) by default and exports three separate PNG files."
+      "h": "69ded5c75ecc",
+      "en": "We timed Material Maker natively on Linux using Vulkan on the NVIDIA L4. It renders graphs on the GPU in 16-bit float (rgba16f) by default and exports three separate PNG files."
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",

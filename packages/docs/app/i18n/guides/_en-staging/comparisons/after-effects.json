@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "after-effects",
+  "slug": "after-effects",
   "units": {
     "alt:after-effects:lead": {
       "h": "8b3084162872",
@@ -358,6 +357,26 @@
       "h": "138701221b80",
       "en": "HyperFrames takes video, images, audio and fonts. Render finished shots in After Effects first, or rebuild the animation. We haven’t tried an animation exported with Bodymovin."
     },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "en": "After Effects comes with an Adobe subscription, on its own or with the rest of Adobe’s apps. You can’t buy it outright. Adobe’s own plans page has the current price."
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "en": "See every After Effects alternative"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "en": "A film about Arctic Norway open in After Effects, with effect controls on the left, the title over a snowy river and the layers along the bottom"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "en": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "en": "A chart of daylight hours in After Effects with the Graph Editor open below it"
+    },
     "cmp:after-effects:takeaway": {
       "h": "9672002e3dc2",
       "en": "Choose EffectCraft if you make titles, lower thirds and layered graphics for your own channel or company, and you’re tired of paying monthly for it. Start with something new and leave a deadline project where it is.\n\nChoose HyperFrames if you make the same video over and over with new words or numbers, or you already work with a coding agent.\n\n**Stay with After Effects if clients send you .aep files, your look depends on paid plug-ins**, or a late delivery costs more than the subscription."
@@ -559,16 +578,16 @@
       "en": "No public record"
     },
     "gr:alternatives/after-effects:Adobe After Effects:Performance.s": {
-      "h": "ab12a37f5b37",
-      "en": "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair."
+      "h": "2653c63cc1bc",
+      "en": "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet."
     },
     "gr:alternatives/after-effects:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "en": "Not compared"
     },
     "gr:alternatives/after-effects:EffectCraft:Performance.s": {
-      "h": "ab12a37f5b37",
-      "en": "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair."
+      "h": "2653c63cc1bc",
+      "en": "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet."
     },
     "gr:alternatives/after-effects:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",

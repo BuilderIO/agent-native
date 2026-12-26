@@ -1,6 +1,5 @@
 {
-  "kind": "review",
-  "id": "mermaid",
+  "slug": "mermaid",
   "units": {
     "rev:mermaid:title": {
       "h": "b8fd47f7c98d",
@@ -519,8 +518,8 @@
       "en": "Mermaid Live Editor uses the MIT license."
     },
     "orig:lucidchart:plans": {
-      "h": "6cb25b758301",
-      "en": "Lucidchart’s free plan lets you edit three diagrams."
+      "h": "6983b5378e41",
+      "en": "Lucidchart’s free plan lets you **edit three diagrams**."
     },
     "orig:lucidchart:guideLink": {
       "h": "41918947e2aa",

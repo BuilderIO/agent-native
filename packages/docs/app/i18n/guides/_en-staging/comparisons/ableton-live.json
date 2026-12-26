@@ -1,6 +1,5 @@
 {
-  "kind": "comparison",
-  "id": "ableton-live",
+  "slug": "ableton-live",
   "units": {
     "alt:ableton-live:lead": {
       "h": "72abb9dd98a9",
@@ -398,6 +397,54 @@
       "h": "693cd19b74b9",
       "en": "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide."
     },
+    "orig:ableton-live:plans": {
+      "h": "409e6b7bd083",
+      "en": "Ableton Live 12 Intro normally costs $99 once and allows up to 16 tracks. Ableton listed a temporary price of $79 when we checked in December 2026. Standard and Suite are the other editions."
+    },
+    "orig:ableton-live:guideLink": {
+      "h": "504640f4c1a1",
+      "en": "See every Ableton Live alternative"
+    },
+    "orig:ableton-live:slides[0].alt": {
+      "h": "67ecce9ea9c8",
+      "en": "Session View in Ableton Live 12, with a grid of colored clips above a chain of devices"
+    },
+    "orig:ableton-live:slides[0].caption": {
+      "h": "693cd19b74b9",
+      "en": "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide."
+    },
+    "orig:ableton-live:perf.summary": {
+      "h": "3a2456c3c3cc",
+      "en": "**Helio stays quick even with a very dense song.** Opening the notes, moving them all to a new key and saving the finished audio were each done in under a second.\n\nopenDAW made us wait on the same song. Moving every note took several seconds and saving the audio took nearly half a minute, so expect pauses in a big arrangement. Smaller songs may feel quicker, but we didn’t time one.\n\nWe timed openDAW’s website, not the edition Get installs. We didn’t time Ableton Live."
+    },
+    "orig:ableton-live:perf.scope": {
+      "h": "5c83404ed437",
+      "en": "Median times for three MIDI and WAV jobs, three rounds each · December 26, 2026"
+    },
+    "orig:ableton-live:perf.method": {
+      "h": "dd7686f4156c",
+      "en": "We timed Helio 3.18 (its native Linux desktop build from the official GitHub 3.18 release) and openDAW Studio (web release fd15acfc-48b9-4f13-b96c-326309ab7083 in Chrome for Testing 159.0.8154.112) on December 26, 2026, on the same Ubuntu 24.04 Linux machine (8 cores, 32 GB of memory, no graphics card). Helio rendered audio through a local 48 kHz dummy JACK server. Both apps worked on the same self-made CC0 Format 0 MIDI file (24,000 notes arranged as 2,000 twelve-note chords at 120 BPM, 125 seconds long) and the same self-made 3 KB CC0 sine-wave SoundFont loaded into each app’s built-in SoundFont player before timing started. Each app ran all three jobs three times in alternating order, one app open at a time with a fresh profile, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Importing runs from confirming the MIDI file until the piano roll stops changing for two seconds; in openDAW the first job includes opening the note editor, so this adds the wait to import onto the timeline and the wait after double-clicking the region header to open the note editor. Transposing adds the wait for Ctrl+A and the wait for Up arrow in both apps until the piano roll stops changing for two seconds. Exporting times audio synthesis and writing the 24 MB WAV file to disk in both apps without counting file-dialog navigation: in Helio from clicking Render until the WAV file stops changing; in openDAW from clicking Export until the Save button appears plus from pressing Return in the save window until the WAV file stops changing."
+    },
+    "orig:ableton-live:perf.limits": {
+      "h": "386080a5dfef",
+      "en": "We tested on Linux without a graphics card. Helio uses software rendering by default on desktop operating systems, and openDAW’s timeline, piano roll, MIDI editing and offline WAV mixdown run on 2D canvas and CPU audio rather than WebGL2. Ableton Live wasn’t timed. Helio’s default SoundFont gain exported a louder song than openDAW’s, with more clipping. This test covers only three MIDI and SoundFont jobs on one synthetic score; live recording, audio warping, VST plug-ins and multi-track mixing weren’t timed."
+    },
+    "orig:ableton-live:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:ableton-live:st:helio-arpeggios.heading": {
+      "h": "426e359e7a27",
+      "en": "Can a held chord become a pattern of single notes?"
+    },
+    "orig:ableton-live:st:helio-arpeggios.body": {
+      "h": "fd961ce53eb8",
+      "en": "Live includes an arpeggiator. **Helio needs a pattern first.** You can make one from selected notes or add five with the Arpeggio patterns mod. Try one on a chord of at least three notes. Undo brings the chord back."
+    },
+    "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
+      "h": "976852e40adb",
+      "en": "Five arpeggio patterns in a Helio menu, from Alberti to Up and down, beside the notes one of them made"
+    },
     "cmp:ableton-live:takeaway": {
       "h": "ecbbb219d571",
       "en": "**Choose openDAW if you make beats and arrangements with built-in sounds**, teach music, or want something you can open in a browser on any computer.\n\nChoose Helio if you write melodies first and worry about production later.\n\nStay with Ableton Live if you build a performance from the best parts of several takes."
@@ -547,12 +594,20 @@
       "en": "We didn’t time Ableton Live because we don’t have a signed-in copy."
     },
     "cmp:ableton-live:trial.gn[Helio]": {
-      "h": "cb0c8ec3fc38",
-      "en": "We timed Helio 3.18 on Linux without a graphics card, using the same SoundFont as openDAW. Most other checks on this page used Helio 3.18 on a Mac."
+      "h": "20e8f40d5419",
+      "en": "We timed Helio on Linux without a graphics card, using the same SoundFont as openDAW. Most other checks on this page used Helio on a Mac."
     },
     "cmp:ableton-live:trial.gn[openDAW]": {
-      "h": "50e3494535f8",
-      "en": "We timed openDAW Studio on Linux without a graphics card in Chrome for Testing 159.0.8154.112, using the same SoundFont as Helio. Opening the note editor counts in its first job."
+      "h": "19221003b38a",
+      "en": "We timed openDAW Studio on Linux without a graphics card, using the same SoundFont as Helio. Opening the note editor counts in its first job."
+    },
+    "cmp:ableton-live:trial.dn[Helio]": {
+      "h": "e8f1a1898619",
+      "en": "Our Linux speed test and Mac feature checks both used Helio 3.18."
+    },
+    "cmp:ableton-live:trial.dn[openDAW]": {
+      "h": "91cd97c56211",
+      "en": "We timed openDAW Studio in Chrome for Testing 159.0.8154.112."
     },
     "cmp:ableton-live:qa[0][0]": {
       "h": "2772f3d4c382",
