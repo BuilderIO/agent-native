@@ -92,6 +92,10 @@ import {
   readOrgInvitationPolicyForDisplay,
 } from "./invitation-policy.js";
 import {
+  canCreateOrganization,
+  ORG_CREATION_REFUSED_MESSAGE,
+} from "./org-creation.js";
+import {
   canInviteOrgMembersUnderPolicy,
   canManageOrgA2ASecret,
   canManageOrgDomain,
@@ -252,6 +256,11 @@ export const getMyOrgHandler = defineEventHandler(async (event: H3Event) => {
   const emailVerified =
     !delegatedOrgMember &&
     (await getSessionForEvent(event))?.emailVerified === true;
+  // Asks the app's policy under restricted creation; runs beside the reads below.
+  const canCreateOrg = canCreateOrganization({
+    email: ctx.email,
+    emailVerified,
+  });
   const delegatedEmail = requestContext?.userEmail?.trim().toLowerCase();
   const delegatedOrgId = delegatedOrgMember
     ? requestContext.orgId?.trim()
@@ -437,6 +446,7 @@ export const getMyOrgHandler = defineEventHandler(async (event: H3Event) => {
     access: {
       signup: getAppConfig().access.signup,
       orgCreation: getAppConfig().access.orgCreation,
+      canCreateOrg: await canCreateOrg,
       sso: { enabled: getAppConfig().access.sso.enabled },
       scim: { enabled: getAppConfig().access.scim.enabled },
     },
@@ -800,6 +810,12 @@ export const createOrgHandler = defineEventHandler(async (event: H3Event) => {
       statusCode: 403,
       message:
         "Organization creation is disabled. Configure AUTH_BOOTSTRAP_ADMINS so a workspace administrator can create the first organization.",
+    });
+  }
+  if (!(await canCreateOrganization({ email, emailVerified }))) {
+    throw createError({
+      statusCode: 403,
+      message: ORG_CREATION_REFUSED_MESSAGE,
     });
   }
 

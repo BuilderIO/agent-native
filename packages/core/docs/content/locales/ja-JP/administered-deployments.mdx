@@ -59,6 +59,42 @@ export default defineNitroPlugin(() => {
 
 `open` または `invited` では、登録したポリシーは、その設定で許可される人を拒否できます。その設定で拒否される人を許可することはできません。
 
+## 組織を作成できる人をアプリで決める
+
+1 つのデプロイで多数の顧客にそれぞれの組織を提供する場合は、`ORG_CREATION=restricted` を設定し、組織作成ポリシーを登録します。ポリシーが許可したアカウントは、組織をいくつでも作成できます。
+
+```ts filename="server/plugins/org-creation.ts"
+import { registerOrgCreationPolicy } from "@agent-native/core/org";
+import { defineNitroPlugin, getAppConfig } from "@agent-native/core/server";
+
+import { hasBusinessPlan } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerOrgCreationPolicy({
+    id: "business-owners",
+    async allow({ email }) {
+      // Operators first, so a failing plan lookup can't lock them out.
+      const operators = getAppConfig().access.bootstrapAdmins;
+      if (operators.some((admin) => admin.trim().toLowerCase() === email)) {
+        return { status: "allowed" };
+      }
+      const allowed = await hasBusinessPlan(email);
+      return { status: allowed ? "allowed" : "refused" };
+    },
+  });
+});
+```
+
+組織は、ポリシーが `allowed` を返した場合にのみ作成されます。ポリシーが登録されていない場合、組織を作成できるのは `AUTH_BOOTSTRAP_ADMINS` のアドレスだけです。`undefined` は判断しないことを意味します。エラーや、5 秒以内に応答がない場合は拒否として扱われます。複数のポリシーを登録した場合は、1 つでも拒否すれば拒否されます。
+
+- **確認済みのアドレスのみ:** ブートストラップ管理者かどうかにかかわらず、アカウントのメールアドレスが確認済みである必要があります。
+- **ブートストラップ管理者:** ポリシーを登録すると、ブートストラップ管理者についてもポリシーが判断します。引き続き組織を作成できるようにするには、該当するアドレスに `allowed` を返してください。
+- **すべての経路:** アクションが `createOrganization` を呼び出す場合にもこのチェックが適用されます。別のアプリの ID ハブからコピーされた組織は、改めてチェックされません。
+- **適用範囲:** ポリシーに問い合わせるのは `ORG_CREATION=restricted` の場合だけです。プラグイン内では、`await` より前に登録してください。`pnpm action` のようにサーバーの外で実行されるコマンドは `server/plugins` を読み込まないため、`actions/_cli-bootstrap.ts` でも登録してください。
+- **自動作成なし:** `AUTO_CREATE_DEFAULT_ORG` は無視されます。また、`open` や `closed` の場合と異なり、ブートストラップ管理者がサインイン時に既存の組織に参加することはありません。
+- **組織のないアカウント:** `closed` と同様に、組織を作成するか参加するまで、アクションやエージェントを実行できません。組み込みの組織画面は、作成を許可されたアカウントにだけ組織の作成を表示し、それ以外のアカウントには管理者に依頼するよう案内します。
+- **速度と副作用:** アプリは、組織の作成を表示するかどうかを決めるために、アカウントの組織情報を読み込むたびにポリシーに問い合わせます。また、1 回の作成でポリシーが複数回呼ばれることもあります。ポリシーは高速にし、データを変更しないでください。
+
 ## 会社のキーとロール
 
 管理されたデプロイでは、組織のオーナーまたは管理者がプロバイダー設定から会社の LLM キーを組織用として保存し、**個人用 API キーを制限** (`manage-provider-key-policy`) を有効にして、メンバーが会社のプロバイダーを使用するようにします。この制限により、メンバーは個人用プロバイダーキーを保存または使用できなくなります。保存済みのキーは保持され、設定を無効にすると再び使えます。オーナーと管理者は引き続きフォールバックとして個人用キーを保持できます。

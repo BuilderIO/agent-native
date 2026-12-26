@@ -59,6 +59,42 @@ Salvo las excepciones de abajo, una cuenta se crea solo si una política devuelv
 
 Con `open` o `invited`, una política registrada puede rechazar a alguien que ese ajuste admitiría. No puede admitir a alguien que ese ajuste rechazaría.
 
+## Deja que tu aplicación decida quién puede crear una organización
+
+Cuando un mismo despliegue atiende a muchos clientes, cada uno con su propia organización, define `ORG_CREATION=restricted` y registra una política de creación de organizaciones. Una cuenta que la política permite puede crear tantas organizaciones como quiera:
+
+```ts filename="server/plugins/org-creation.ts"
+import { registerOrgCreationPolicy } from "@agent-native/core/org";
+import { defineNitroPlugin, getAppConfig } from "@agent-native/core/server";
+
+import { hasBusinessPlan } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerOrgCreationPolicy({
+    id: "business-owners",
+    async allow({ email }) {
+      // Operators first, so a failing plan lookup can't lock them out.
+      const operators = getAppConfig().access.bootstrapAdmins;
+      if (operators.some((admin) => admin.trim().toLowerCase() === email)) {
+        return { status: "allowed" };
+      }
+      const allowed = await hasBusinessPlan(email);
+      return { status: allowed ? "allowed" : "refused" };
+    },
+  });
+});
+```
+
+Una organización se crea solo si una política devuelve `allowed`. Sin ninguna política registrada, solo las direcciones de `AUTH_BOOTSTRAP_ADMINS` pueden crear una. Devolver `undefined` significa que no opina. Un error, o no responder en cinco segundos, cuenta como rechazo. Si registras varias, basta con que una rechace.
+
+- **Solo direcciones confirmadas:** el correo de la cuenta debe estar verificado, sea o no de un administrador de inicio.
+- **Administradores de inicio:** en cuanto registras una política, también decide sobre ellos. Si deben seguir creando organizaciones, devuelve `allowed` para ellos.
+- **Todos los caminos:** la comprobación también se aplica cuando una acción llama a `createOrganization`. Una organización copiada del centro de identidad de otra aplicación no se vuelve a comprobar.
+- **Dónde se aplica:** solo se consulta la política con `ORG_CREATION=restricted`. Regístrala antes de cualquier `await` en el plugin. Los comandos que se ejecutan fuera del servidor, como `pnpm action`, no cargan `server/plugins`, así que regístrala también en `actions/_cli-bootstrap.ts`.
+- **Sin organizaciones automáticas:** `AUTO_CREATE_DEFAULT_ORG` se ignora. A diferencia de lo que ocurre con `open` y `closed`, un administrador de inicio no se une a una organización existente al iniciar sesión.
+- **Cuentas sin organización:** como con `closed`, no pueden ejecutar acciones ni el agente hasta que creen una organización o se unan a una. Las pantallas de organización integradas solo ofrecen crearla a las cuentas que pueden hacerlo, y a las demás les indican que pidan acceso a un administrador.
+- **Velocidad y efectos secundarios:** la aplicación consulta la política cada vez que carga los datos de organización de la cuenta, para decidir si ofrece la creación, y una misma creación puede consultarla más de una vez. Debe ser rápida y no debería modificar datos.
+
 ## Claves y roles de empresa
 
 En un despliegue administrado, un propietario o administrador guarda la clave LLM de la empresa para la organización desde la configuración del proveedor y activa **Restringir claves API personales** (`manage-provider-key-policy`) para que los miembros usen los proveedores de la empresa. La restricción impide que los miembros guarden o usen claves personales de proveedores; las claves almacenadas se conservan y vuelven a funcionar al desactivar el ajuste. Los propietarios y administradores pueden conservar una clave personal como alternativa.

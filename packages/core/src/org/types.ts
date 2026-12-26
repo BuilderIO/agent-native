@@ -44,7 +44,9 @@ export interface OrgInfo {
   emailConfigured?: boolean;
   access?: {
     signup: "open" | "invited" | "app";
-    orgCreation: "open" | "closed";
+    orgCreation: "open" | "closed" | "restricted";
+    /** Whether this account may create an organization now. */
+    canCreateOrg?: boolean;
     sso?: { enabled: boolean };
     scim?: { enabled: boolean };
   };
