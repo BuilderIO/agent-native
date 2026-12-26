@@ -4440,6 +4440,16 @@ const enUS = {
   },
   prices: {
     heading: "What does it cost?",
+    free: "Free",
+    freeTier: "Free tier",
+    freeNonCommercial: "Free for non-commercial use",
+    freeAppHosted: "Free app, 10 GB hosted free",
+    freeServerExtra: "Free software, server extra",
+    includedWithMac: "Included with Mac",
+    unavailable: "Unavailable",
+    perMonth: "{{price}}/mo",
+    perYear: "{{price}}/yr",
+    once: "{{price}} once",
   },
   features: {
     showAllFeatures: "Show all {{count}} features",

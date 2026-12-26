@@ -4246,6 +4246,16 @@ const messages = {
   },
   prices: {
     heading: "價格如何？",
+    free: "免費",
+    freeTier: "有免費版",
+    freeNonCommercial: "非商業用途免費",
+    freeAppHosted: "應用程式免費，含 10 GB 免費託管空間",
+    freeServerExtra: "軟體免費，伺服器另外收費",
+    includedWithMac: "Mac 內建",
+    unavailable: "無法取得",
+    perMonth: "每月 {{price}}",
+    perYear: "每年 {{price}}",
+    once: "單次付費 {{price}}",
   },
   features: {
     showAllFeatures: "顯示全部 {{count}} 個功能",

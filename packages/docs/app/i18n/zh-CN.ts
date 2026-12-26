@@ -4229,6 +4229,16 @@ const zhCN = {
   },
   prices: {
     heading: "价格如何？",
+    free: "免费",
+    freeTier: "有免费版",
+    freeNonCommercial: "非商业用途免费",
+    freeAppHosted: "应用免费，含 10 GB 免费托管空间",
+    freeServerExtra: "软件免费，服务器另收费",
+    includedWithMac: "Mac 自带",
+    unavailable: "无法获取",
+    perMonth: "每月 {{price}}",
+    perYear: "每年 {{price}}",
+    once: "一次性付费 {{price}}",
   },
   features: {
     showAllFeatures: "显示全部 {{count}} 个功能",

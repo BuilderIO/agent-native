@@ -4514,6 +4514,16 @@ const esES = {
   },
   prices: {
     heading: "¿Cuánto cuesta?",
+    free: "Gratis",
+    freeTier: "Plan gratis",
+    freeNonCommercial: "Gratis para uso no comercial",
+    freeAppHosted: "App gratis con 10 GB alojados gratis",
+    freeServerExtra: "Software gratis, servidor aparte",
+    includedWithMac: "Incluido con Mac",
+    unavailable: "No disponible",
+    perMonth: "{{price}} al mes",
+    perYear: "{{price}} al año",
+    once: "{{price}} una sola vez",
   },
   features: {
     showAllFeatures: "Mostrar todas las {{count}} funciones",
