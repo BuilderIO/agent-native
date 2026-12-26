@@ -1,6 +1,5 @@
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
   "Excalidraw opened our large seating charts a little faster. tldraw was a little faster at moving all 3,240 seats and undoing the move. The biggest gap was in moving the seats, about 72 milliseconds per chart on average. You’d hardly notice it. Both earned full marks (A) because we agreed before testing to count up to 100 milliseconds per action as equal, or 800 milliseconds for the eight actions in each total.";
 const method =
