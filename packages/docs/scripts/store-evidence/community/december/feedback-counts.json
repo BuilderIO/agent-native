@@ -1836,6 +1836,16 @@
       }
     ]
   },
+  "Ente Photos": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [11, 4, 3],
+        "href": "https://news.ycombinator.com/"
+      }
+    ]
+  },
   "Excalidraw": {
     "finalCheck": true,
     "sources": [
@@ -2752,6 +2762,16 @@
       }
     ]
   },
+  "InvokeAI": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [5, 4, 3],
+        "href": "https://news.ycombinator.com/"
+      }
+    ]
+  },
   "Jan": {
     "finalCheck": true,
     "sources": [
@@ -3077,6 +3097,16 @@
     "bugReports": {
       "GitHub": 59
     }
+  },
+  "LilyPond and Frescobaldi": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [9, 4, 1],
+        "href": "https://news.ycombinator.com/"
+      }
+    ]
   },
   "Loom": {
     "finalCheck": true,
