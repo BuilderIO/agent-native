@@ -186,6 +186,26 @@ it.each(reviews)(
       html.indexOf('id="interface"'),
     );
     const quotes = highlightsFor(review.id);
+    // Every visible card reserves the same columns, including when highlights
+    // replace the regular quotes on just one side of the comparison.
+    const cards = [review.name, original.name].flatMap((name, index) => {
+      const item = feedbackFor(report, name);
+      if (!item) return [];
+      return [quotes.length ? index === 0 : Boolean(item.quotes?.length)];
+    });
+    const section = html.split('id="reports"')[1]?.split("</section>")[0];
+    assert(section);
+    const layouts = [
+      ...section.matchAll(
+        /<div id="reports-[^"]+" class="([^"]*grid-cols-\[minmax[^"]*)"/g,
+      ),
+    ];
+    expect(layouts).toHaveLength(cards.length);
+    const columns = cards.every(Boolean) ? 3 : 2;
+    for (const [, layout] of layouts)
+      expect(layout?.match(/minmax\(/g)).toHaveLength(columns);
+    if (columns === 2 && cards.some(Boolean))
+      expect(section).toContain('class="col-span-full min-w-0"');
     expect(prose.includes("user report highlight")).toBe(quotes.length > 0);
     // oracle-change: The “In their words” heading is gone, so there is nothing left to count.
     expect(prose).not.toContain("**");

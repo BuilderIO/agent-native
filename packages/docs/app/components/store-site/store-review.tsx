@@ -10,7 +10,7 @@ import { reviewPictures, reviewWindows } from "./guides/study-pictures";
 import { switchingFor } from "./guides/switching";
 import { appClip } from "./store-app-clips";
 import { GoodAndBad } from "./store-app-review";
-import { UserFeedback } from "./store-community";
+import { hasFeedbackQuotes, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import { englishTextExplainsPause, storeApps } from "./store-content";
@@ -115,6 +115,9 @@ export function StoreReview({
       { ...product, item: highlights.length ? { ...item, quotes: [] } : item },
     ];
   });
+  const quoteColumn = reports.every(({ item, highlights }) =>
+    hasFeedbackQuotes(item, highlights),
+  );
   const windows = reviewWindows(review);
   const pictures = reviewPictures(review);
   const timings =
@@ -355,7 +358,12 @@ export function StoreReview({
             <section id="reports" className={section}>
               <h2 className={heading}>{copy.voice}</h2>
               {reports.map(({ item, ...product }) => (
-                <UserFeedback key={product.id} {...product} reports={item} />
+                <UserFeedback
+                  key={product.id}
+                  {...product}
+                  reports={item}
+                  quoteColumn={quoteColumn}
+                />
               ))}
             </section>
           )}

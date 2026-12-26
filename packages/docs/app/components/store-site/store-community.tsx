@@ -175,12 +175,20 @@ export function useReportSources(reports: Reports | undefined) {
 }
 const unscoredLabel = "Not scored:"; // i18n-ignore: English comparison guides.
 
+export function hasFeedbackQuotes(
+  reports: Reports,
+  highlights?: ReviewQuote[],
+) {
+  return Boolean(reports.quotes?.length || highlights?.length);
+}
+
 export function UserFeedback({
   id,
   name,
   icon,
   highlights = [],
   reports,
+  quoteColumn = hasFeedbackQuotes(reports, highlights),
   level: Heading = "h3",
 }: {
   id: string;
@@ -188,6 +196,7 @@ export function UserFeedback({
   icon?: ReactNode;
   highlights?: ReviewQuote[];
   reports: Reports;
+  quoteColumn?: boolean;
   level?: "h3" | "h4";
 }) {
   const t = useT();
@@ -201,6 +210,7 @@ export function UserFeedback({
   const Label = Heading === "h3" ? "h4" : "h5";
   const label = "mt-0 mb-1.5 text-base font-medium";
   const body = "m-0 leading-relaxed text-[var(--b-text-secondary)]";
+  const quoteClass = quoteColumn ? "min-w-0" : "col-span-full min-w-0";
   const topics = [
     [t("feedback.love"), love],
     [t("feedback.miss"), miss],
@@ -210,7 +220,7 @@ export function UserFeedback({
       id={id}
       className={
         "grid min-w-0 scroll-mt-32 gap-x-9 gap-y-6 border-[var(--b-border-subtle)] max-sm:[div+&]:border-t max-sm:[div+&]:pt-6 sm:rounded-xl sm:border sm:p-6 " +
-        (english && (quotes.length || highlights.length)
+        (english && quoteColumn
           ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)]"
           : english
             ? "md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]"
@@ -248,7 +258,7 @@ export function UserFeedback({
         </div>
       )}
       {english && quotes.length > 0 && (
-        <div className="min-w-0">
+        <div className={quoteClass}>
           <ul className="m-0 grid list-none gap-2.5 p-0">
             {quotes.map((quote) => (
               <li key={quote.href + quote.text} className={body}>
@@ -266,7 +276,7 @@ export function UserFeedback({
       )}
       {english && highlights.length > 0 && (
         <>
-          <div className="min-w-0">
+          <div className={quoteClass}>
             <LeadQuote
               quotes={highlights}
               panel={panel}
@@ -278,7 +288,7 @@ export function UserFeedback({
             quotes={highlights}
             panel={panel}
             open={open}
-            className="lg:col-span-3 lg:grid-cols-2"
+            className="col-span-full lg:grid-cols-2"
           />
         </>
       )}
