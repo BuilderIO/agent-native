@@ -108,6 +108,15 @@ export const graphvizLayout: StudyClip = {
   caption: "One menu redraws the same list with Harbor in the middle.",
 };
 
+export const graphvizFormat: StudyClip = {
+  src: "/store-preview/guides/graphviz-review/picture-graphviz-clip.mp4?v=cc5efe1645",
+  poster:
+    "/store-preview/guides/graphviz-review/picture-graphviz-clip.webp?v=7e80bf83e3",
+  width: 1280,
+  height: 800,
+  alt: "Graphviz Online with its text hidden, showing a circle of cities and their airline routes. The format changes from SVG to PNG, which shows the picture much larger, then changes back.",
+};
+
 export const kdenlivePlay: StudyClip = {
   src: "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4?v=98182d4c76",
   poster: "/store-preview/guides/kdenlive/kdenlive-play-clip.webp?v=03c86ae1c9",
