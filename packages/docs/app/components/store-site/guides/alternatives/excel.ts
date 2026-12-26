@@ -1,4 +1,10 @@
-import { clipSlide, gridcraftEdit, gridcraftFill } from "../clips";
+import {
+  clipSlide,
+  gridcraftEdit,
+  gridcraftFill,
+  gridcraftPivot,
+  gridcraftFormula,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -9,7 +15,7 @@ export const excelAlternatives: AlternativesGuide = {
       text: "Univer Sheets bird-counts picture: Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
     },
     {
-      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable picture is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
+      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable clip is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
     },
     {
       text: "Excel Project Planner picture: This is Microsoft’s own Project Planner template.",
@@ -170,6 +176,8 @@ export const excelAlternatives: AlternativesGuide = {
       slides: [
         clipSlide(gridcraftEdit),
         clipSlide(gridcraftFill),
+        clipSlide(gridcraftPivot),
+        clipSlide(gridcraftFormula),
         {
           src: "/store-preview/interfaces/local-gridcraft.webp",
           alt: "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row",

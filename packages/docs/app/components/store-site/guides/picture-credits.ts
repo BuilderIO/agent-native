@@ -590,10 +590,12 @@ credits.set("/store-preview/mods/openpencil-preview-breakpoints.mp4", {
   suffix: ", CC0 (2018.261, 1982.5, 1955.40.1, 2022.168).",
 });
 credits.set("/store-preview/mods/squoosh-presets.mp4", {
-  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  prefix:
+    "Recorded in Squoosh (Apache-2.0) web edition running the Compression recipes mod on the Heceta Head Lighthouse photo (",
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011630340/",
-  suffix: ", Prints and Photographs Division. Cropped.",
+  suffix:
+    ", https://www.loc.gov/item/2011630340/). We captured it frame by frame, sped it up and added the pointer.",
 });
 for (const clip of [
   "excalidraw-tidy-diagram-coast",
@@ -888,7 +890,7 @@ credits.set("/store-preview/apps/deckcraft-clip.webp", {
 });
 credits.set("/store-preview/apps/pdfcraft-clip.mp4", {
   prefix:
-    "Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0, web edition). We trimmed static pauses, sped it up and added the pointer. Photos: ",
+    "Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0) web edition organizing the TravelGuide photo pages (photos: Carol M. Highsmith Archive, Library of Congress; Matterhorn by Tingwei Zhang). We captured it frame by frame, sped it up and added the pointer. Photos: ",
   ...heceta,
   more: [
     { prefix: ", ", ...montara },
@@ -904,7 +906,7 @@ credits.set("/store-preview/apps/pdfcraft-clip.mp4", {
 });
 credits.set("/store-preview/apps/pdfcraft-clip.webp", {
   prefix:
-    "Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0, web edition). We trimmed static pauses, sped it up and added the pointer. Photos: ",
+    "Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0) web edition organizing the TravelGuide photo pages (photos: Carol M. Highsmith Archive, Library of Congress; Matterhorn by Tingwei Zhang). We captured it frame by frame, sped it up and added the pointer. Photos: ",
   ...heceta,
   more: [
     { prefix: ", ", ...montara },
@@ -2867,7 +2869,7 @@ for (const file of [
     maker: "CADCraft 0.21.0",
     href: "https://github.com/storytold/cadcraft",
     suffix:
-      " (MIT or Apache-2.0, web edition), with a made-up drawing of three circles. We trimmed static pauses, sped it up and added the pointer.",
+      " (MIT or Apache-2.0) web edition zooming to the dimensioned glazing in an invented studio plan. We captured it frame by frame and sped it up.",
   });
 }
 for (const file of [
@@ -2939,7 +2941,7 @@ for (const file of [
     maker: "EffectCraft 0.26.0",
     href: "https://github.com/storytold/effectcraft",
     suffix:
-      " (MIT or Apache-2.0, web edition), showing its own EffectCraft Intro sample. Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors. We added the pointer.",
+      " (MIT or Apache-2.0) web edition scrubbing the built-in EffectCraft Intro composition. We captured it frame by frame, sped it up and added the pointer. Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors.",
   });
 }
 for (const file of [
@@ -2964,6 +2966,58 @@ for (const file of [
     href: "https://github.com/storytold/photocraft",
     suffix:
       " (MIT or Apache-2.0, revision 3d66f4ef) with the Smooth brush mod on a made-up sample image. We trimmed static pauses, sped it up and added the pointer.",
+  });
+}
+
+for (const file of [
+  "/store-preview/guides/gridcraft/pivot-gridcraft-clip.mp4",
+  "/store-preview/guides/gridcraft/pivot-gridcraft-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "GridCraft 0.20.0",
+    href: "https://github.com/storytold/gridcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition moving Month between Rows and Columns in an invented PivotTable. We captured it frame by frame, sped it up and added the pointer.",
+  });
+}
+
+for (const file of [
+  "/store-preview/guides/audition/soundcraft-mixer-clip.mp4",
+  "/store-preview/guides/audition/soundcraft-mixer-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "SoundCraft 0.21.0",
+    href: "https://github.com/storytold/soundcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition lowering the Master Maximizer threshold on an invented mixer track. We captured it frame by frame, sped it up and added the pointer.",
+  });
+}
+
+for (const file of [
+  "/store-preview/guides/illustrator/campground-selection-svgedit-clip.mp4",
+  "/store-preview/guides/illustrator/campground-selection-svgedit-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "SVG-Edit 7.5.0",
+    href: "https://github.com/SVG-Edit/svgedit",
+    suffix:
+      " (MIT) web edition dragging the front tent beside the lake in an invented campsite scene. We captured it frame by frame and sped it up.",
+  });
+}
+
+for (const file of [
+  "/store-preview/guides/gridcraft/formula-gridcraft-clip.mp4",
+  "/store-preview/guides/gridcraft/formula-gridcraft-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "GridCraft 0.20.0",
+    href: "https://github.com/storytold/gridcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition looking up a price with an XLOOKUP formula in an invented equipment catalog. We captured it frame by frame, sped it up and added the pointer.",
   });
 }
 

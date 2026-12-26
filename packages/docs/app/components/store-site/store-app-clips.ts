@@ -1,7 +1,7 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
   actualBudgetRegister,
-  cadcraftMenu,
+  cadcraftPlan,
   marimoGarden,
   materialcraftAtomic,
   mermaidTickets,
@@ -111,8 +111,8 @@ const clips: Record<string, AppClip> = {
     alt: "A dark photo of the Matterhorn in LightCraft gets brighter as the Exposure slider moves right, then returns to the start.",
   },
   pdfcraft: {
-    src: "/store-preview/apps/pdfcraft-clip.mp4?v=c9960d6350",
-    poster: "/store-preview/apps/pdfcraft-clip.webp?v=ad9d000c7b",
+    src: "/store-preview/apps/pdfcraft-clip.mp4?v=c1c0643bce",
+    poster: "/store-preview/apps/pdfcraft-clip.webp?v=07bed0332c",
     width: 1280,
     height: 800,
     alt: "PdfCraft's Organize pages view with six photo pages. The Point Montara page is dragged from second to third place, then back to second.",
@@ -188,7 +188,7 @@ const clips: Record<string, AppClip> = {
   storybook: storybookThemes,
   marimo: marimoGarden,
   pixelorama: pixeloramaHeart,
-  cadcraft: cadcraftMenu,
+  cadcraft: cadcraftPlan,
 };
 
 export function appClip(app: Pick<App, "id">): AppClip | undefined {

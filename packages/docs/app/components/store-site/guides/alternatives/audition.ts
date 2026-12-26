@@ -1,4 +1,9 @@
-import { audacityPlay, clipSlide, soundcraftZoom } from "../clips";
+import {
+  audacityPlay,
+  clipSlide,
+  soundcraftMixer,
+  soundcraftZoom,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -184,6 +189,7 @@ export const auditionAlternatives: AlternativesGuide = {
           src: "/store-preview/apps/soundcraft-clip.webp",
           alt: "Six generated music tracks in SoundCraft, with drums, bass, keys, pads, lead and arp on the timeline",
         },
+        clipSlide(soundcraftMixer),
         {
           src: "/store-preview/guides/audition/soundcraft-mixer.webp",
           alt: "The mixer in SoundCraft with a fader and an effects chain for each track",

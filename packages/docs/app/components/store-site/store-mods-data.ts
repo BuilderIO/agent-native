@@ -260,12 +260,12 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "squoosh-presets": {
-    src: "/store-preview/mods/squoosh-presets.mp4?v=9ae3950a90",
+    src: "/store-preview/mods/squoosh-presets.mp4?v=19c5afa727",
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/squoosh-presets-result.webp?v=438fc9035b",
-      alt: "A lighthouse photo in Squoosh goes through the Web hero, Avatar and Tiny PNG compression recipes in turn. The format, settings and file size shown change with each recipe, then it returns to Web hero.",
+      poster: "/store-preview/mods/squoosh-presets-result.webp?v=23a468eca6",
+      alt: "Squoosh opens a lighthouse photo. The Web hero recipe saves it as AVIF at 221 kB, the Avatar recipe as WebP at 406 kB, then Web hero comes back and the start page returns.",
     },
   },
   "super-productivity-focus3": {

@@ -1,4 +1,9 @@
-import { clipSlide, gridcraftEdit, gridcraftFill } from "../clips";
+import {
+  clipSlide,
+  gridcraftEdit,
+  gridcraftFill,
+  gridcraftPivot,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -9,7 +14,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       text: "Univer Sheets bird-counts picture: Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
     },
     {
-      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable picture is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
+      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable clip is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
     },
   ],
   lead: "**Google Sheets is hard to beat when several people work in one spreadsheet.** For a sheet only you use, a free app that keeps Excel files on your computer can do the job, as long as your formulas survive the move.",
@@ -110,13 +115,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           width: 1440,
           height: 920,
         },
-        {
-          src: "/store-preview/guides/gridcraft/pivot-gridcraft.webp?v=71e189e418",
-          alt: "A PivotTable in GridCraft adding up sales by region and month, with the list of fields beside it",
-          caption: "Made-up sales list in GridCraft web 0.20.0.",
-          width: 1440,
-          height: 900,
-        },
+        clipSlide(gridcraftPivot),
       ],
       review: {
         intro:
