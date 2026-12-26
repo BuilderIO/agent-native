@@ -161,7 +161,7 @@ export const concat: AppGuide = {
           app: "Source files",
           cells: [
             { status: "verified", text: "20 of 20" },
-            "Edits to 12 videos, three photos, four audio files and one subtitle file were still there after reopening and in the exported MP4s. The videos had no usable audio, so check sync with your own footage.",
+            "Edits to 12 videos, three photos, four audio files and one subtitle file were still there after reopening and in the exported MP4s. The videos had no usable audio, so **check sync with your own footage**.",
           ],
         },
         {
@@ -293,11 +293,13 @@ export const concat: AppGuide = {
       quotes: [
         {
           text: "IMO it has the best UI of any video editing software I've used",
+          emphasis: "the best UI of any video editing software",
           source: "Hacker News, July 2025",
           href: "https://news.ycombinator.com/item?id=44708451",
         },
         {
           text: "their desktop app is missing a bunch of features the mobile app has",
+          emphasis: "desktop app is missing a bunch of features",
           source: "Hacker News, October 2025",
           href: "https://news.ycombinator.com/item?id=45754836",
         },
@@ -310,6 +312,7 @@ export const concat: AppGuide = {
       quotes: [
         {
           text: "super fast, lightweight, and runs smoothly even on older hardware",
+          emphasis: "super fast, lightweight, and runs smoothly",
           source: "GitHub, December 2026",
           href: "https://github.com/jub0t/Concat/issues/1016",
         },

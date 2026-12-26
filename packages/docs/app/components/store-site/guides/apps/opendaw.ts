@@ -51,7 +51,7 @@ export const opendaw: AppGuide = {
           app: "Ableton Live Sets (.als)",
           cells: [
             { status: "missing", text: "Not supported" },
-            "openDAW can’t open Live Sets; original devices and the scene grid stay in Live.",
+            "openDAW can’t open Live Sets; **original devices and the scene grid stay in Live**.",
           ],
         },
         {
@@ -270,11 +270,13 @@ export const opendaw: AppGuide = {
       quotes: [
         {
           text: "I love Ableton and use it a ton, but man does it crash almost every session for me",
+          emphasis: "man does it crash almost every session",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=35538063",
         },
         {
           text: "I do music production as a hobby and Ableton Live doesn't play nice with Linux",
+          emphasis: "doesn't play nice with Linux",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45505305",
         },
@@ -287,11 +289,13 @@ export const opendaw: AppGuide = {
       quotes: [
         {
           text: "I don't see anything indicating it supports VST",
+          emphasis: "I don't see anything indicating it supports VST",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45271311",
         },
         {
           text: "I tried turning off my internet, and neither figma nor openDAW showed anything more than a blank page",
+          emphasis: "neither figma nor openDAW showed anything",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43015092",
         },

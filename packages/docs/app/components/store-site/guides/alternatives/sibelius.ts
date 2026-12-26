@@ -40,12 +40,15 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "Sibelius was wonderful to use during those rigorous rehearsal schedules.",
+          emphasis:
+            "wonderful to use during those rigorous rehearsal schedules",
           source: "Conrad Askland, 2021, on four musicals",
           url: "https://conradaskland.com/why-i-use-sibelius-notation-software/",
         },
         {
           kind: "good",
           text: "I found Sibelius much easier to use…",
+          emphasis: "much easier to use",
           source: "Hacker News, 2024, after years with Finale",
           url: "https://news.ycombinator.com/item?id=41364103",
         },
@@ -110,12 +113,14 @@ export const sibeliusAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "I've considered using Lilypond, but I really like the autoplay feature in Musescore, as well as the lack of delay between placing notes and seeing the result.",
+            emphasis: "I really like the autoplay feature",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48905377",
           },
           {
             kind: "bad",
             text: "…muse score is incredibly stubborn about making sure that you have exactly the number of notes and durations in each bar.",
+            emphasis: "incredibly stubborn about making sure",
             source: "Hacker News, 2022",
             url: "https://news.ycombinator.com/item?id=33992469",
           },
@@ -223,7 +228,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "8 of 12 scores matched" },
             { status: "verified", text: "Parts linked in tabs" },
-            "Most scores exported from Sibelius kept their parts, notes and lyrics. One lost a few words, and three opened only when we ignored warnings, with some note lengths changed. Check the notes, words and page turns against a printout.",
+            "Most scores exported from Sibelius kept their parts, notes and lyrics. One lost a few words, and **three opened only when we ignored warnings**, with some note lengths changed. Check the notes, words and page turns against a printout.",
           ],
         },
         {
@@ -231,7 +236,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Mostly needs repair" },
             { status: "verified", text: "One file feeds all parts" },
-            "Of 20 MusicXML scores, 1 came out right, 15 had mistakes and 4 gave no page.",
+            "Of 20 MusicXML scores, 1 came out right, **15 had mistakes and 4 gave no page**.",
           ],
         },
       ],

@@ -73,7 +73,7 @@ export const audacity: AppGuide = {
           app: "Audacity 3 project",
           cells: [
             { status: "partial", text: "Opens in 4 (one-way)" },
-            "Version 4 makes a copy that version 3 can’t open, and doesn’t have time tracks or MIDI tracks yet.",
+            "Version 4 makes **a copy that version 3 can’t open**, and doesn’t have time tracks or MIDI tracks yet.",
           ],
         },
       ],
@@ -296,6 +296,7 @@ export const audacity: AppGuide = {
       quotes: [
         {
           text: "Then I used Audacity to turn the terrible recording into a passable sound effect for the video games I was making.",
+          emphasis: "terrible recording into a passable sound effect",
           source: "Hacker News, November 27, 2024",
           href: "https://news.ycombinator.com/item?id=42260335",
         },

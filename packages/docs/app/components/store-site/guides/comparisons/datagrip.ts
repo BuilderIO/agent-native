@@ -333,11 +333,13 @@ export const datagrip: GuideData = {
       miss: "**A quicker start.** One person hates opening DataGrip, and compares it to starting a hand-cranked car.",
       quotes: [
         {
+          emphasis: "I couldn't be happier",
           text: "Switched from DBeaver to DataGrip and I couldn't be happier.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47326535",
         },
         {
+          emphasis: "absolutely hate opening DataGrip",
           text: "But I absolutely hate opening DataGrip it feels like you're trying to start a crank car from the 40's.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50432528",
@@ -350,21 +352,25 @@ export const datagrip: GuideData = {
       miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks. One person finds it dated.",
       quotes: [
         {
+          emphasis: "it was extremely pleasing",
           text: "On a project with very little documentation, it was extremely pleasing to point it to the staging database and be able to visualize the relationships between various entities.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=39665106",
         },
         {
+          emphasis: "sorta stopped making unrecoverable mistakes",
           text: "I sorta stopped making unrecoverable mistakes.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=36735789",
         },
         {
+          emphasis: "a million clicks to do basic things",
           text: "It takes a million clicks to do basic things",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=37498810",
         },
         {
+          emphasis: "cannot stop all the frustrating popups",
           text: "Absolutely cannot stop all the frustrating popups.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44162371",

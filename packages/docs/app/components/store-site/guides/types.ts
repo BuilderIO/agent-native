@@ -276,7 +276,6 @@ export type Verdict = { intro: string; good: string[]; bad: string[] };
 /** An exact quote. A mixed one fits neither kind, so leave it out. */
 export type ReviewQuote = {
   kind: "good" | "bad";
-  /** Exact phrase within the unmodified quote. */
   emphasis?: string;
   text: string;
   source: string;

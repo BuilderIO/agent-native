@@ -67,7 +67,7 @@ export const musescore: AppGuide = {
           app: "MusicXML opened in MuseScore Studio",
           cells: [
             { status: "partial", text: "8 of 12 scores matched" },
-            "One lost a few words, and three opened only when we ignored warnings, with some note lengths changed. Compare the notes and lyrics with the original before rehearsal.",
+            "One lost a few words, and **three opened only when we ignored warnings**, with some note lengths changed. Compare the notes and lyrics with the original before rehearsal.",
           ],
         },
         {
@@ -223,6 +223,7 @@ export const musescore: AppGuide = {
       quotes: [
         {
           text: "Sibelius is great for composing but I never liked engraving in it.",
+          emphasis: "great for composing but I never liked engraving",
           source: "Hacker News, February 26, 2022",
           href: "https://news.ycombinator.com/item?id=30480805",
         },
@@ -237,6 +238,7 @@ export const musescore: AppGuide = {
       quotes: [
         {
           text: "incredibly stubborn about making sure that you have exactly the number of notes and durations in each bar",
+          emphasis: "incredibly stubborn about making sure",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=33992469",
         },

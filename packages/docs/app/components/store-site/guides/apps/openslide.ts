@@ -52,7 +52,7 @@ export const openslide: AppGuide = {
           app: "PowerPoint decks (.pptx import)",
           cells: [
             { status: "missing", text: "No importer found" },
-            "Plan to rebuild existing slides. Dragging one PowerPoint file into the Agent-Native version downloaded a copy without adding any slides. We found no importer in Open Slide 2.6.0’s source code.",
+            "**Plan to rebuild existing slides**. Dragging one PowerPoint file into the Agent-Native version downloaded a copy without adding any slides. We found no importer in Open Slide 2.6.0’s source code.",
           ],
         },
         {
@@ -251,16 +251,19 @@ export const openslide: AppGuide = {
           text: "Hello, thanks for this great slide framework.",
           source: "GitHub, 2026",
           href: "https://github.com/open-slide/open-slide/issues/65",
+          emphasis: "thanks for this great slide framework",
         },
         {
           text: "Current export is fine visually, it just makes tables hard to edit after .pptx generation",
           source: "GitHub, 2026",
           href: "https://github.com/open-slide/open-slide/issues/731",
+          emphasis: "makes tables hard to edit",
         },
         {
           text: "none of it survives a PPTX download",
           source: "GitHub, 2026, on transitions and animations",
           href: "https://github.com/open-slide/open-slide/issues/592",
+          emphasis: "none of it survives a PPTX download",
         },
       ],
     },

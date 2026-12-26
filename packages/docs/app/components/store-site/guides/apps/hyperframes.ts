@@ -51,7 +51,7 @@ export const hyperframes: AppGuide = {
           app: "Project out as MP4 (command line)",
           cells: [
             { status: "partial", text: "Works; editor export failed" },
-            "You’ll need FFmpeg and a browser. Export failed on a Mac in the editor you install with Get.",
+            "You’ll need FFmpeg and a browser. **Export failed on a Mac** in the editor you install with Get.",
           ],
         },
       ],

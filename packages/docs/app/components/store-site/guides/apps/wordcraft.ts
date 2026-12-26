@@ -85,14 +85,14 @@ export const wordcraft: AppGuide = {
           app: "Google Docs document",
           cells: [
             { status: "partial", text: "Via a downloaded Word copy" },
-            "Download a Word copy first. Sharing links and version history stay with the original in Google Docs.",
+            "Download a Word copy first. **Sharing links and version history stay with the original** in Google Docs.",
           ],
         },
         {
           app: "Long tables in a PDF",
           cells: [
             { status: "partial", text: "44 pages became 53" },
-            "A 44-page United Nations budget became 53 pages when WordCraft’s Mac command-line tool made the PDF. Check references to page numbers.",
+            "A 44-page United Nations budget **became 53 pages** when WordCraft’s Mac command-line tool made the PDF. Check references to page numbers.",
           ],
         },
       ],
@@ -331,11 +331,13 @@ export const wordcraft: AppGuide = {
           text: "You can see every change that your co-editors make as they make it. You can work on one file on two different devices at the same time. That is the kind of sync that I’d like.",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=34074135",
+          emphasis: "see every change that your co-editors make",
         },
         {
           text: "try moving an image in the word doc. I have been using MS word my entire life it seems, still don't know what the rules are lol.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48717420",
+          emphasis: "still don't know what the rules are",
         },
       ],
     },
@@ -348,6 +350,7 @@ export const wordcraft: AppGuide = {
           text: "I've come to enjoy the comment/live editing functionality of Google Docs more than Word.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46192605",
+          emphasis: "enjoy the comment/live editing functionality",
         },
         {
           text: "I regularly have to export documents out of Google Docs and use an office suite like LibreOffice to format documents",
@@ -365,6 +368,7 @@ export const wordcraft: AppGuide = {
           text: "hasn't crashed on me and has 90% of the features already there.",
           source: "Hacker News, October 2026",
           href: "https://news.ycombinator.com/item?id=50046901",
+          emphasis: "hasn't crashed on me",
         },
         {
           text: "it should not be used for absolutely critical work unless you can verify the functions you need are fine.",

@@ -37,12 +37,14 @@ export const autocadAlternatives: AlternativesGuide = {
       ],
       quotes: [
         {
+          emphasis: "love the keyboard/commandline integration",
           text: "I personally love the keyboard/commandline integration of AutoCAD, makes for an efficient and 'tactile' workflow",
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=38884667",
           kind: "good",
         },
         {
+          emphasis: "I still felt overwhelmed",
           text: "I tried learning the basics of AutoCAD but after 2 days of tutorials I still felt overwhelmed.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=46338806",
@@ -123,24 +125,28 @@ export const autocadAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
+            emphasis: "my daily driver for my own projects",
             text: "It's now my daily driver for my own projects",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50802425",
             kind: "good",
           },
           {
+            emphasis: "exactly what our profession is missing",
             text: "I drive it through the MCP bridge, and the agent-first approach is exactly what our profession is missing.",
             source: "GitHub, 2026, on using an AI agent",
             url: "https://github.com/storytold/cadcraft/issues/748",
             kind: "good",
           },
           {
+            emphasis: "switching between layouts stops working",
             text: "Drawings with several layouts saved by CADCraft as DWG open in AutoCAD 2026, but switching between layouts stops working. In CADCraft the same file works.",
             source: "GitHub, 2026",
             url: "https://github.com/storytold/cadcraft/issues/3451",
             kind: "bad",
           },
           {
+            emphasis: "quite illegible quite quickly",
             text: "A lack of anti-aliasing makes the text labels quite illegible quite quickly.",
             source: "GitHub, 2026, on zooming out",
             url: "https://github.com/storytold/cadcraft/issues/3098",
@@ -217,24 +223,28 @@ export const autocadAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
+            emphasis: "No account, no background service",
             text: "No account, no background service, completely gratis.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48769098",
             kind: "good",
           },
           {
+            emphasis: "great for 2d work",
             text: "Also, librecad is great for 2d work, house plans, projected profile views etc.",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=41516801",
             kind: "good",
           },
           {
+            emphasis: "couldn't even open my dwg",
             text: "The LibreCAD couldn't even open my dwg as it was some newer version.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=49107377",
             kind: "bad",
           },
           {
+            emphasis: "lacks powerful grouping and block functions",
             text: "LibreCAD still lacks powerful grouping and block functions, and text could be better when compared to AutoCAD's DTEXT/MTEXT.",
             source: "Hacker News, 2021",
             url: "https://news.ycombinator.com/item?id=26280309",
@@ -311,12 +321,14 @@ export const autocadAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
+            emphasis: "love about qcad is how keyboard-driven it is",
             text: "What I love about qcad is how keyboard-driven it is.",
             source: "Hacker News, 2024, QCAD edition unspecified",
             url: "https://news.ycombinator.com/item?id=39638608",
             kind: "good",
           },
           {
+            emphasis: "very straight forward to use",
             text: "But qcad is very straight forward to use, runs on Linux, and is affordable.",
             source: "Hacker News, 2026, QCAD edition unspecified",
             url: "https://news.ycombinator.com/item?id=48807841",
@@ -383,7 +395,7 @@ export const autocadAlternatives: AlternativesGuide = {
               text: "Desktop app documented; web edition needs DXF",
             },
             { status: "partial", text: "Opened 18 of 20 drawings" },
-            "Fourteen drawings looked right in both apps, but none came back with only our edit. CADCraft added an empty layer to 17 copies. Two lines under the drill notes were cut short in one drawing. AutoCAD couldn’t open one saved copy.",
+            "Fourteen drawings looked right in both apps, but none came back with only our edit. CADCraft added an empty layer to 17 copies. **Two lines under the drill notes were cut short** in one drawing. AutoCAD couldn’t open one saved copy.",
           ],
         },
         {
@@ -391,7 +403,7 @@ export const autocadAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "None of our DWGs opened on Linux" },
             { status: "partial", text: "Opened 18 of 20 drawings" },
-            "None came back with only our edit. Of the 12 drawings that looked right in both apps, three changed units. Every saved copy gained unused line types, four lost page tabs and AutoCAD couldn’t open one.",
+            "None came back with only our edit. Of the 12 drawings that looked right in both apps, **three changed units**. Every saved copy gained unused line types, four lost page tabs and AutoCAD couldn’t open one.",
           ],
         },
         {

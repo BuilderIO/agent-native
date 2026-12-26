@@ -358,7 +358,7 @@ const overallLine = (product: ReturnType<typeof graded>) =>
   gradesMarkdown(product, [true]).join();
 
 // oracle-change: An unfinished score has its letter too. The details say what’s missing.
-it("gives an unfinished score its letter, and says what it’s missing", () => {
+it("gives an unfinished score its letter, and says what it’s missing", async () => {
   const unfinished = graded({
     slug: "miro",
     features: 90,
@@ -406,6 +406,20 @@ it("gives an unfinished score its letter, and says what it’s missing", () => {
   expect(text).toContain("CompatibilityCan’t test yet");
   // oracle-change: PhotoCraft’s short release history counts.
   expect(text).toContain("Development20% of the scoreA100");
+  const french = testingRender(
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale="fr-FR"
+      initialMessages={await loadDocsMessages("fr-FR")}
+    >
+      {panel}
+    </AgentNativeI18nProvider>,
+  ).container.textContent;
+  expect(french).toContain(
+    "Comment est calculé pour l’instant le score de PhotoCraft",
+  );
+  expect(french).toContain("80 % du score");
+  expect(french).not.toContain("of the score");
 });
 
 it("counts the twelve verified Office release months on guides and their reviews", () => {

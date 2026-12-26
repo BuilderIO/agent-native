@@ -66,7 +66,7 @@ export const notecraft: AppGuide = {
           app: "OneNote notebooks",
           cells: [
             { status: "partial", text: "5 of 5 converted" },
-            "Check pictures and pen marks after importing. The Mac tool flagged missing pictures or files in two of five notebooks. Two notebooks had over 1,000 pictures each. We opened one notebook in the Mac app. On both pages we checked, pen marks sat about two lines too high.",
+            "Check pictures and pen marks after importing. The Mac tool flagged **missing pictures or files** in two of five notebooks. Two notebooks had over 1,000 pictures each. We opened one notebook in the Mac app. On both pages we checked, pen marks sat about two lines too high.",
           ],
         },
         {
@@ -80,7 +80,7 @@ export const notecraft: AppGuide = {
           app: "Sending an editable notebook back",
           cells: [
             { status: "unknown", text: "None found" },
-            "We found no way to send an editable notebook back to OneNote. NoteCraft’s Mac desktop app keeps each page in a local folder.",
+            "We found **no way to send an editable notebook back to OneNote**. NoteCraft’s Mac desktop app keeps each page in a local folder.",
           ],
         },
       ],

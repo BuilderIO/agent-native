@@ -65,14 +65,14 @@ export const soundcraft: AppGuide = {
           app: "Final MP3 out",
           cells: [
             { status: "missing", text: "Can’t save MP3" },
-            "SoundCraft opens MP3 and saves WAV, AIFF or FLAC. Another app makes the final MP3.",
+            "SoundCraft opens MP3 and saves WAV, AIFF or FLAC. **Another app makes the final MP3.**",
           ],
         },
         {
           app: "Long recording, 44.1 kHz source into a 48 kHz session",
           cells: [
             { status: "partial", text: "Last ~22 min cut on the Mac" },
-            "The same 115-minute recording kept its full length in a 44.1 kHz session, so match the session to the recording.",
+            "The same 115-minute recording kept its full length in a 44.1 kHz session, so **match the session to the recording**.",
           ],
         },
       ],

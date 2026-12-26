@@ -33,6 +33,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       ],
       quotes: [
         {
+          emphasis: "just so good",
           text: "Substance Painter is just so good.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=44888987",
@@ -94,6 +95,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
+            emphasis: "difficult to discover and difficult to adjust precisely",
             text: "TextureCraft already provides several powerful brush adjustment workflows, but some of the most useful controls are difficult to discover and difficult to adjust precisely.",
             source: "GitHub, 2026",
             url: "https://github.com/storytold/texturecraft/issues/545",
@@ -159,12 +161,14 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
+            emphasis: "a beautiful UI",
             text: "ArmorPaint, and it has a beautiful UI",
             source: "Hacker News, 2021",
             url: "https://news.ycombinator.com/item?id=26084254",
             kind: "good",
           },
           {
+            emphasis: "feels pre pre alpha",
             text: "ArmorPaint feels pre pre alpha.",
             source: "Hacker News, 2023, before version 1.0",
             url: "https://news.ycombinator.com/item?id=35509621",
@@ -209,12 +213,14 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
+            emphasis: "it's not a full-fledged painting app",
             text: "MM has some manual painting capabilities, but it's not a full-fledged painting app.",
             source: "Hacker News, 2023",
             url: "https://news.ycombinator.com/item?id=36614669",
             kind: "bad",
           },
           {
+            emphasis: "free and fabulous",
             text: "It's free and fabulous.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44663316",
@@ -286,7 +292,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "0 of 12 opened" },
             { status: "unknown", text: "Fill-layer import untried" },
-            "Its makers say a folder of texture maps imports as one fill layer, leaving the original layers and masks behind. We haven’t tried this with a Painter export.",
+            "Its makers say a folder of texture maps imports as one fill layer, **leaving the original layers and masks behind**. We haven’t tried this with a Painter export.",
           ],
         },
         {

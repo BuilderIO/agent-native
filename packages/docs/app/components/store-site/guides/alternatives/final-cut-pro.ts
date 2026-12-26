@@ -57,19 +57,22 @@ export const finalCutProAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
-          text: "FCP is just faster to edit and has a smoother end-to-end workflow",
-          source: "Hacker News, 2026",
-          url: "https://news.ycombinator.com/item?id=48395936",
+          text: "FCP is faster and easier to edit. It performs better because Apple designed it to work with it’s hardware.",
+          emphasis: "faster and easier to edit",
+          source: "DVXuser, 2025",
+          url: "https://www.dvxuser.com/threads/has-anyone-removed-adobe-cc-completely-from-their-pc.5712576/post-5719019",
         },
         {
           kind: "good",
           text: "literally 13 years with all updates",
+          emphasis: "13 years with all updates",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=46601486",
         },
         {
           kind: "bad",
           text: "You have to generate the XML correct in every last detail or FCP will crash when you import it.",
+          emphasis: "FCP will crash when you import it",
           source: "Hacker News, 2025, on generating XML",
           url: "https://news.ycombinator.com/item?id=44415835",
         },
@@ -156,18 +159,21 @@ export const finalCutProAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "It's much more capable than basic editors like iMovie, but doesn't have the overwhelming learning curve",
+            emphasis: "much more capable than basic editors like iMovie",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47815642",
           },
           {
             kind: "bad",
-            text: "the repeated crashes are too much of a pain to be ready for everyday use.",
-            source: "Hacker News, 2026, on earlier versions",
-            url: "https://news.ycombinator.com/item?id=47820630",
+            text: "Kdenlive on Linux is mostly ok but even adding the most basic effects will cause a slideshow when scrubbing and during normal playback in the preview window.",
+            emphasis: "will cause a slideshow when scrubbing",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=49624068",
           },
           {
             kind: "good",
             text: "worked on a handful of documentaries each year with it and it is only improving.",
+            emphasis: "it is only improving",
             source: "Linux app store, January 2026",
             url: "https://odrs.gnome.org/1.0/reviews/api/app/org.kde.kdenlive.desktop",
           },
@@ -252,18 +258,21 @@ export const finalCutProAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "I've been using filmcraft for video editing and I've had no issues",
+            emphasis: "I've had no issues",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50421733",
           },
           {
             kind: "bad",
             text: "But try as I might, I could not make FilmCraft relink the media, despite a very familiar-looking Relink dialog box.",
+            emphasis: "could not make FilmCraft relink the media",
             source: "ProVideo Coalition, 2026",
             url: "https://www.provideocoalition.com/i-tried-the-artcraft-video-editor-filmcraft/",
           },
           {
             kind: "bad",
             text: "I'm still using Davinci Resolve Studio as Filmcraft isn't as far along as Photocraft",
+            emphasis: "Filmcraft isn't as far along as Photocraft",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50234179",
           },
@@ -347,18 +356,21 @@ export const finalCutProAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "Shotcut worked well on my 2014 Macbook Pro",
+            emphasis: "worked well on my 2014 Macbook Pro",
             source: "Hacker News, 2022",
             url: "https://news.ycombinator.com/item?id=31684394",
           },
           {
             kind: "good",
             text: "Not only was it perfectly stable, but it was an excellent editing experience at 1080p60fps.",
+            emphasis: "an excellent editing experience",
             source: "Linux app store, April 2026",
             url: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
           },
           {
             kind: "bad",
             text: "Frequent freezing and crashing!",
+            emphasis: "Frequent freezing and crashing",
             source: "Linux app store, May 2026",
             url: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
           },
@@ -412,7 +424,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "We found no documented way" },
             { status: "partial", text: "Versions 1.9 to 1.11 listed" },
-            "Apple exports 1.13 to 1.15, so the documented versions don’t overlap. Titles, separate audio, multicam and synced clips are skipped on import.",
+            "Apple exports 1.13 to 1.15, so the documented versions don’t overlap. **Titles, separate audio, multicam and synced clips are skipped** on import.",
           ],
         },
         {

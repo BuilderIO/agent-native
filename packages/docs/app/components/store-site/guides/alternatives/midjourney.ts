@@ -66,7 +66,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "I suspect a lot of people try it then bounce off back to Midjourney, like I did.",
-          emphasis: "back to Midjourney, like I did",
+          emphasis: "bounce off back to Midjourney, like I did",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=43919768",
         },

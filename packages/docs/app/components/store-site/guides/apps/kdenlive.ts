@@ -123,14 +123,14 @@ export const kdenlive: AppGuide = {
           app: "Premiere timelines exported as OpenTimelineIO",
           cells: [
             { status: "missing", text: "0 of 12 intact" },
-            "Nine opened with a missing title, a missing fade or a picture at the wrong size or place. The other three came back to Premiere with smaller shots after a small edit in Kdenlive.",
+            "Nine opened with **a missing title, a missing fade** or a picture at the wrong size or place. The other three came back to Premiere with smaller shots after a small edit in Kdenlive.",
           ],
         },
         {
           app: "Kdenlive edit as OpenTimelineIO, opened in FilmCraft",
           cells: [
             { status: "partial", text: "Titles and color lost" },
-            "In the one short film we tried, the clips and music were in place and three transitions became crossfades. The titles were empty, and Kdenlive had left out the color adjustments.",
+            "In the one short film we tried, the clips and music were in place and three transitions became crossfades. **The titles were empty**, and Kdenlive had left out the color adjustments.",
           ],
         },
       ],

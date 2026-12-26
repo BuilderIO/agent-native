@@ -74,14 +74,14 @@ export const deckcraft: AppGuide = {
               status: "partial",
               text: "DeckCraft’s own tests: data can be lost",
             },
-            "Editing the chart can remove the Excel workbook behind it, so the data stops being editable.",
+            "Editing the chart can **remove the Excel workbook behind it**, so the data stops being editable.",
           ],
         },
         {
           app: "Legacy PowerPoint file (.ppt)",
           cells: [
             { status: "partial", text: "Opens with losses" },
-            "Animations and links can be lost. Convert important ones in PowerPoint first.",
+            "**Animations and links can be lost**. Convert important ones in PowerPoint first.",
           ],
         },
       ],
@@ -263,11 +263,13 @@ export const deckcraft: AppGuide = {
           text: "I have to do powerpoint presentations all the time on a weak laptop and I can say that Deckcraft runs much better than LibreOffice",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50820435",
+          emphasis: "Deckcraft runs much better than LibreOffice",
         },
         {
           text: "Thank you for DeckCraft, and for making the CLI so easy to script.",
           source: "GitHub, 2026",
           href: "https://github.com/storytold/deckcraft/issues/1595",
+          emphasis: "making the CLI so easy to script",
         },
         {
           text: "When I am presenting with presenter mode and share only the screen dedicated for my slides, it also shows in the shared screen the presenter notes window",
