@@ -114,7 +114,7 @@ import { modHref, modsHub } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { type FeatureGrid, featureReport } from "./store-photo-report-data";
-import { PictureCredit } from "./store-picture-credit";
+import { creditText, PictureCredit } from "./store-picture-credit";
 import { recommendationFor } from "./store-recommendations";
 import { reviewCopy, reviewLinkLabel } from "./store-review-data";
 import {
@@ -1290,7 +1290,7 @@ function AppSections({
                         className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
                       />
                       {illustration.src && pictureCredit(illustration.src) && (
-                        <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
+                        <p className={"mt-3 mb-0 " + creditText}>
                           <PictureCredit src={illustration.src} />
                         </p>
                       )}
