@@ -91,13 +91,18 @@ export function StoreReview({
   feedback,
   highlights,
   related,
-}: ReturnType<typeof reviewReport>) {
+  original: localizedOriginal,
+  questions: localizedQuestions,
+}: ReturnType<typeof reviewReport> & {
+  original?: ReturnType<typeof reviewOriginal>;
+  questions?: ReturnType<typeof import("./store-comparison-questions").questionsFor>;
+}) {
   const listed = storeApps.find((entry) => entry.id === review.id);
   // An app that isn't in the Store links to its own website instead.
   const outside = listed ? undefined : outsideApp(review.name);
   const app = listed ?? outside;
   if (!app) throw new Error("Unknown app: " + review.id);
-  const original = reviewOriginal(review);
+  const original = localizedOriginal ?? reviewOriginal(review);
   const trial = trials.at(0);
   const extras = trials.slice(1);
   const fieldwork = trial && { trial, additionalTrials: extras };
@@ -391,7 +396,7 @@ export function StoreReview({
           />
           <ReviewMods appId={app.id} name={review.name} />
           <Recommendation heading={words.verdict} text={review.takeaway} />
-          <ComparisonQuestions slug={review.id} />
+          <ComparisonQuestions slug={review.id} items={localizedQuestions} />
 
           <RelatedGuides
             title={copy.related}
