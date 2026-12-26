@@ -1,0 +1,3518 @@
+{
+  "kind": "mod-benefits",
+  "count": 196,
+  "units": {
+    "mod:simple-sidebar:intro": {
+      "h": "a493b7c1b45e",
+      "en": "Keep pinned chats in place while new messages arrive, with Pinned first and Recents in last-send order across projects. Rows stay spare: a provider logo, the title, and one status mark or short time."
+    },
+    "mod:simple-sidebar:points.0": {
+      "h": "85011d3749f7",
+      "en": "A spinner replaces the time while a chat runs, and a check replaces it when the chat finishes."
+    },
+    "mod:simple-sidebar:points.1": {
+      "h": "2409bc299b3a",
+      "en": "Hover or focus a row for Pin or Unpin beside Settle."
+    },
+    "mod:simple-sidebar:points.2": {
+      "h": "f72cdeda7ef7",
+      "en": "Project folders stay hidden, along with pull request, terminal, issue, draft and subagent badges, so the sidebar shows only your chats."
+    },
+    "mod:simple-sidebar:howTo": {
+      "h": "7bdb8cd4b153",
+      "en": "Hover or focus a sidebar row and use Pin or Unpin beside Settle. Open any row to continue that chat."
+    },
+    "mod:mail-priority-inbox:intro": {
+      "h": "3e8abe01116e",
+      "en": "See the conversations that need your attention first, grouped High, Medium and Low, instead of one undifferentiated list."
+    },
+    "mod:mail-priority-inbox:points.0": {
+      "h": "a01db5d6f0bc",
+      "en": "Priority sort works in the inbox view; connect an AI provider to use it."
+    },
+    "mod:mail-priority-inbox:points.1": {
+      "h": "4fcd07bc314b",
+      "en": "We haven’t tested how well it sorts real mail, so treat the groups as a starting order, not a verdict."
+    },
+    "mod:mail-priority-inbox:howTo": {
+      "h": "0c933a8e352e",
+      "en": "Turn on Priority Inbox, then work the High group first."
+    },
+    "mod:figcraft-classic-tools:intro": {
+      "h": "d3f657763fba",
+      "en": "Move the toolbar to the top of the window, with Layers on the left and Design on the right, like Figma’s earlier layout."
+    },
+    "mod:figcraft-classic-tools:points.0": {
+      "h": "ee9ada9cbba3",
+      "en": "The tools no longer float over the bottom of your design."
+    },
+    "mod:figcraft-classic-tools:points.1": {
+      "h": "ee9312306cd4",
+      "en": "Layers and Assets are tabs at the top of the left panel, so there’s no extra strip of icons beside it."
+    },
+    "mod:figcraft-classic-tools:points.2": {
+      "h": "42e38bf68f6f",
+      "en": "Share, Present and zoom sit in the same bar as your tools."
+    },
+    "mod:figcraft-classic-tools:points.3": {
+      "h": "2ded633d3674",
+      "en": "The tools and keyboard shortcuts you know work as before."
+    },
+    "mod:figcraft-classic-tools:howTo": {
+      "h": "118f79a65c67",
+      "en": "In a wide window, choose View → Panels → Classic UI. The same menu turns it off."
+    },
+    "mod:calendar-conflict-preview:intro": {
+      "h": "5890dc76b1b9",
+      "en": "See what a proposed meeting would overlap before you send invitations."
+    },
+    "mod:calendar-conflict-preview:points.0": {
+      "h": "1b7a4598b97d",
+      "en": "You can check which events clash and try up to two alternative times on the calendar."
+    },
+    "mod:calendar-conflict-preview:points.1": {
+      "h": "f5ad349f8786",
+      "en": "Previewing a time doesn’t save the event or notify guests. Anyone whose availability is unknown stays marked that way."
+    },
+    "mod:calendar-conflict-preview:howTo": {
+      "h": "0ed7f69d276c",
+      "en": "In an unsaved event with a conflict, use Conflict Preview to try another time. Save only when you’re ready."
+    },
+    "mod:browser-element-picker:intro": {
+      "h": "2f6064b8c762",
+      "en": "In the browser beside a chat, pick an element on the page and it joins your next message as a removable chip above the composer. The chip names the element so your request points at the right part of the page."
+    },
+    "mod:browser-element-picker:points.0": {
+      "h": "74457f3a12a5",
+      "en": "The chip shows the component or tag with a short name, text or selector detail, and can be removed before sending."
+    },
+    "mod:browser-element-picker:points.1": {
+      "h": "4026b46e6ba6",
+      "en": "Message context includes the selector, role and accessible name or text snippet, plus React source file and position when available."
+    },
+    "mod:browser-element-picker:points.2": {
+      "h": "72ea4abf2130",
+      "en": "For a cross-origin iframe the inner page is unavailable, so the chip shows the iframe and its origin instead."
+    },
+    "mod:browser-element-picker:howTo": {
+      "h": "951befc5d4db",
+      "en": "Use Select element in the browser toolbar, click the element on the page, then describe the change in the composer. Press Esc to cancel the pick."
+    },
+    "mod:mail-split-pane:intro": {
+      "h": "047b1a6630af",
+      "en": "Keep your inbox list on the left and read the selected conversation on the right, without opening each message in turn."
+    },
+    "mod:mail-split-pane:points.0": {
+      "h": "e6c57a404868",
+      "en": "The list stays put while you read, so the next message is one click away."
+    },
+    "mod:mail-split-pane:points.1": {
+      "h": "f0ddda4bf43f",
+      "en": "You need a window at least 1024 px wide."
+    },
+    "mod:mail-split-pane:howTo": {
+      "h": "4ea17da2df14",
+      "en": "Turn on the reading pane; the conversation opens beside your inbox list."
+    },
+    "mod:excalidraw-code-window:intro": {
+      "h": "9151e8764e01",
+      "en": "Put a readable code sample next to the part of a diagram it explains."
+    },
+    "mod:excalidraw-code-window:points.0": {
+      "h": "8021e987c6af",
+      "en": "Choose a language to color the syntax."
+    },
+    "mod:excalidraw-code-window:points.1": {
+      "h": "44d6e6b74275",
+      "en": "Change the window’s title or switch between light and dark code themes."
+    },
+    "mod:excalidraw-code-window:howTo": {
+      "h": "2fe4cb334f39",
+      "en": "Choose Code window and paste your code. Double-click the window to edit it again."
+    },
+    "mod:inbox:intro": {
+      "h": "edd1359dea41",
+      "en": "Inbox sits above Pinned and Recents and gathers questions, approvals and plan reviews waiting across projects. Each waiting chat appears once, and answering it in its own chat returns it to its usual place."
+    },
+    "mod:inbox:points.0": {
+      "h": "1fb8e7297de4",
+      "en": "You open a row to answer or review the request in its original chat, and nothing is approved for you."
+    },
+    "mod:inbox:points.1": {
+      "h": "2f719b2db03b",
+      "en": "Settled chats stay out even if a request is still pending, each waiting chat appears once, and Inbox disappears when nothing is waiting."
+    },
+    "mod:inbox:points.2": {
+      "h": "5ae9e1d1acf3",
+      "en": "Clear from Inbox hides only that request, and Show brings cleared requests back."
+    },
+    "mod:inbox:howTo": {
+      "h": "f3c5f9558d48",
+      "en": "Open a row in Inbox and respond in that chat, or use Clear from Inbox to hide that one request and Show to bring it back."
+    },
+    "mod:photocraft-history-wipe:intro": {
+      "h": "56b6972da9d1",
+      "en": "See what your edits changed without flipping back and forth. An earlier version and your current picture share the canvas, with a divider you drag between them."
+    },
+    "mod:photocraft-history-wipe:points.0": {
+      "h": "39ce1357974e",
+      "en": "Compare the same spot in both versions. The two sides stay lined up when you zoom in or move around."
+    },
+    "mod:photocraft-history-wipe:points.1": {
+      "h": "8440e7ef8f85",
+      "en": "Choose any step or snapshot in the History panel to find the edit that went too far."
+    },
+    "mod:photocraft-history-wipe:points.2": {
+      "h": "929aa4552596",
+      "en": "Switch to another step and the divider stays where you left it."
+    },
+    "mod:photocraft-history-wipe:points.3": {
+      "h": "7311b8aa9943",
+      "en": "Your layers, selection and undo history stay as they are while you compare."
+    },
+    "mod:photocraft-history-wipe:howTo": {
+      "h": "e100298e98b7",
+      "en": "In the History panel, choose a step, click Pin Wipe and drag the divider. Press Escape to close the comparison."
+    },
+    "mod:calendar-focus-blocks:intro": {
+      "h": "456591c9e6bb",
+      "en": "Find an uninterrupted hour or two in a busy calendar without checking each gap yourself."
+    },
+    "mod:calendar-focus-blocks:points.0": {
+      "h": "cc4f784cf8c4",
+      "en": "You can look for 60, 90 or 120 minutes in the dates you’re viewing."
+    },
+    "mod:calendar-focus-blocks:points.1": {
+      "h": "f0c8077a0b07",
+      "en": "Review the suggested block as a draft before you put it on your calendar."
+    },
+    "mod:calendar-focus-blocks:howTo": {
+      "h": "f46cfa148dc8",
+      "en": "Choose Suggest focus blocks, set the block length and select Suggest open times."
+    },
+    "mod:mail-compose-dock:intro": {
+      "h": "07d24c23f43f",
+      "en": "Write a draft while keeping your inbox in view, instead of a compose window covering the mail you are answering."
+    },
+    "mod:mail-compose-dock:points.0": {
+      "h": "b0790098b0eb",
+      "en": "The messages behind your draft stay visible while you write."
+    },
+    "mod:mail-compose-dock:howTo": {
+      "h": "42f6c249dcd5",
+      "en": "Start a new message with the compose dock on; your inbox stays in view behind the draft."
+    },
+    "mod:mail-unanswered-questions:intro": {
+      "h": "1c4401d62814",
+      "en": "Spot the question in someone’s message that your draft hasn’t answered, before you send the reply."
+    },
+    "mod:mail-unanswered-questions:points.0": {
+      "h": "b2e4c06d41cf",
+      "en": "It points out gaps between what was asked and what your draft covers."
+    },
+    "mod:mail-unanswered-questions:points.1": {
+      "h": "da88744304c1",
+      "en": "We haven’t tested it on real mail, so compare an important reply with the original before sending."
+    },
+    "mod:mail-unanswered-questions:howTo": {
+      "h": "6517940a0656",
+      "en": "Write your reply with Unanswered questions on; anything it flags is something to answer or drop deliberately."
+    },
+    "mod:calendar-meeting-briefs:intro": {
+      "h": "26af638a00ad",
+      "en": "Prepare for a meeting with a private brief you can read right in the event."
+    },
+    "mod:calendar-meeting-briefs:points.0": {
+      "h": "49022043c4ad",
+      "en": "You can choose which bot prepares the brief and refresh it when plans change."
+    },
+    "mod:calendar-meeting-briefs:points.1": {
+      "h": "e3133e983eec",
+      "en": "The brief stays private and isn’t sent to attendees."
+    },
+    "mod:calendar-meeting-briefs:howTo": {
+      "h": "235be97de1ae",
+      "en": "Open Prep brief in the event, choose a bot and select Generate prep brief."
+    },
+    "mod:pdfcraft-compare-ocr:intro": {
+      "h": "0acd423cf9dc",
+      "en": "Fix searchable text that doesn’t match a scanned page without changing the picture of the page."
+    },
+    "mod:pdfcraft-compare-ocr:points.0": {
+      "h": "aaae49785974",
+      "en": "Compare the PDF’s text with a fresh local OCR reading. A packing slip might show B104 where the text says BI04."
+    },
+    "mod:pdfcraft-compare-ocr:points.1": {
+      "h": "9e56f5267230",
+      "en": "Zoom in on a mismatch and choose which corrections to apply. You can undo the batch in one step."
+    },
+    "mod:pdfcraft-compare-ocr:howTo": {
+      "h": "ca5265c39822",
+      "en": "Open OCR Verify, review the differences and select only the replacements you want."
+    },
+    "mod:hyperframes-linked-narration:intro": {
+      "h": "3bd86b50ce2e",
+      "en": "Audition a new take for a spoken line, then replace its caption and audio together. One Undo restores the caption and audio together."
+    },
+    "mod:hyperframes-linked-narration:points.0": {
+      "h": "5a8ab85c1d2b",
+      "en": "Takes that run past the next cue or the end of the composition are blocked, with the overrun shown in seconds, so you choose a shorter take before anything is replaced."
+    },
+    "mod:hyperframes-linked-narration:points.1": {
+      "h": "890269f4ab38",
+      "en": "You pick a .wav, .mp3, .m4a, .ogg or .webm file, and choose another file if it conflicts with an existing take."
+    },
+    "mod:hyperframes-linked-narration:points.2": {
+      "h": "25e0d9d2781b",
+      "en": "Word timings under Estimated word timings are a proportional estimate, not a measured alignment."
+    },
+    "mod:hyperframes-linked-narration:points.3": {
+      "h": "afe491bb40cb",
+      "en": "Only the selected cue changes, so neighboring clips and other assets stay as they are."
+    },
+    "mod:hyperframes-linked-narration:howTo": {
+      "h": "dd6a3c7a4b72",
+      "en": "Open Narration in a composition with linked captions, select a cue and choose Choose audio. Play original and Play new take to compare them, edit Caption if needed, then select Replace narration."
+    },
+    "mod:squoosh-batch-compression:intro": {
+      "h": "00e0fbc67362",
+      "en": "Compress a set of photos to JPEG using Squoosh's default JPEG settings, and compare each original size with its result. Save the finished JPEGs in one ZIP or individually."
+    },
+    "mod:squoosh-batch-compression:points.0": {
+      "h": "ecc984443478",
+      "en": "Images compress one at a time, and one failed image does not stop the rest. Finished results stay available after a failure or after returning from Compare."
+    },
+    "mod:squoosh-batch-compression:points.1": {
+      "h": "28496a5697ec",
+      "en": "Duplicate names stay distinct in the ZIP. Removing a row can be undone, and a finished image comes back with its result unchanged."
+    },
+    "mod:squoosh-batch-compression:points.2": {
+      "h": "45718796f284",
+      "en": "Original files stay untouched, and opening one photo in the single image editor does not change the rest of the batch."
+    },
+    "mod:squoosh-batch-compression:howTo": {
+      "h": "d8bfefae7a56",
+      "en": "Drop or pick more than one image to open the batch sheet. Choose Save all JPEGs for one ZIP, or the download button on a single row."
+    },
+    "mod:super-productivity-freshstart:intro": {
+      "h": "953b088ea9eb",
+      "en": "Move selected missed day plans to today or a later date in one go, without changing any deadline. The selection bar shows how many selected tasks can move."
+    },
+    "mod:super-productivity-freshstart:points.0": {
+      "h": "e5f12ddcb96e",
+      "en": "You move only tasks that can move: anything with a deadline, repeat rule, scheduled time or reminder stays put."
+    },
+    "mod:super-productivity-freshstart:points.1": {
+      "h": "c5cbcb863d4f",
+      "en": "You can choose Undo in the confirmation to restore the original dates, and tasks that were deleted, completed, rescheduled or given a fixed commitment since the move are skipped."
+    },
+    "mod:super-productivity-freshstart:points.2": {
+      "h": "28fcceef1e59",
+      "en": "Date choices start at today, so you can only reschedule forward."
+    },
+    "mod:super-productivity-freshstart:howTo": {
+      "h": "51d16f875985",
+      "en": "In From previous days in Today, Command-click or Ctrl-click the flexible tasks, choose Reschedule in the selection bar, and pick today or a later date."
+    },
+    "mod:super-productivity-focus3:intro": {
+      "h": "fc5f028b31f7",
+      "en": "Star up to three tasks in Today to keep them at the top while the rest folds away. High-priority tasks and deadlines due today or earlier stay visible."
+    },
+    "mod:super-productivity-focus3:points.0": {
+      "h": "e74f12e5d908",
+      "en": "The rest folds only once a third task is pinned. Select the star again to unpin, including in Done, and removing the last pin restores the usual list."
+    },
+    "mod:super-productivity-focus3:points.1": {
+      "h": "ba4ca5ec6a47",
+      "en": "Pins are saved on this device for today only and reset the next day."
+    },
+    "mod:super-productivity-focus3:howTo": {
+      "h": "6a54eaf062c5",
+      "en": "Hover a Today task or focus its row and select the star (Pin for today). Select it again to unpin."
+    },
+    "mod:dbeaver-assistant:intro": {
+      "h": "e7a7e99b4740",
+      "en": "Ask an assistant to explain one part of a long SQL query."
+    },
+    "mod:dbeaver-assistant:points.0": {
+      "h": "ee6efe7cbbfe",
+      "en": "The request includes the selected SQL, the dialect and your question. It doesn’t automatically include results or connection details."
+    },
+    "mod:dbeaver-assistant:points.1": {
+      "h": "79856394fac1",
+      "en": "Check the selection for private values, including passwords and personal data, before sending it."
+    },
+    "mod:dbeaver-assistant:howTo": {
+      "h": "b914e21706a0",
+      "en": "Select SQL in the editor, right-click and choose Ask assistant about selection. Review your question and choose Send."
+    },
+    "mod:excalidraw-slides:intro": {
+      "h": "9d5cf4b9b847",
+      "en": "Present a whiteboard one frame at a time, with the drawing tools out of sight."
+    },
+    "mod:excalidraw-slides:points.0": {
+      "h": "0a15e4a3277a",
+      "en": "Start with a selected frame to skip straight to the section you need."
+    },
+    "mod:excalidraw-slides:points.1": {
+      "h": "f025de98e0cf",
+      "en": "Sort the slides from left to right without moving anything on the board."
+    },
+    "mod:excalidraw-slides:howTo": {
+      "h": "a91c7446daa4",
+      "en": "Choose Present frames from the main menu. Use the arrow keys to move between slides and Escape to finish."
+    },
+    "mod:excalidraw-dark:intro": {
+      "h": "5789da2aa957",
+      "en": "Give your board a black canvas when Desktop switches to dark mode."
+    },
+    "mod:excalidraw-dark:points.0": {
+      "h": "897b433c79c3",
+      "en": "Photos keep their original colors."
+    },
+    "mod:excalidraw-dark:points.1": {
+      "h": "643d75d4d14a",
+      "en": "The color picker shows the hex value you see on the dark canvas, so you can match a color on screen."
+    },
+    "mod:excalidraw-dark:howTo": {
+      "h": "8d8b19b8e522",
+      "en": "Switch Desktop to dark mode. Open Canvas background to check the displayed color."
+    },
+    "mod:opencode-review:intro": {
+      "h": "a00e24742a08",
+      "en": "Work through an agent’s changes file by file, marking each one reviewed so you always know what is left."
+    },
+    "mod:opencode-review:points.0": {
+      "h": "ecbf976f60ed",
+      "en": "Marking a file reviewed jumps you to the next unreviewed file, with progress shown after your first mark."
+    },
+    "mod:opencode-review:points.1": {
+      "h": "0907831f404c",
+      "en": "Marks are kept for the session across restarts, and a file’s mark clears when the agent changes it again."
+    },
+    "mod:opencode-review:points.2": {
+      "h": "6846ad8ecbb4",
+      "en": "The diff, comments and file tree stay as they are."
+    },
+    "mod:opencode-review:howTo": {
+      "h": "657862a91e6e",
+      "en": "In the review panel, mark each changed file reviewed as you finish it."
+    },
+    "mod:photocraft-darkroom:intro": {
+      "h": "2ae0d4a4db20",
+      "en": "Give a wide photo more room by floating the editing panels over a dark canvas."
+    },
+    "mod:photocraft-darkroom:points.0": {
+      "h": "da142ab163c6",
+      "en": "Move Layers and Color Adjustments away from the part you’re retouching."
+    },
+    "mod:photocraft-darkroom:points.1": {
+      "h": "e5f9e75dff7e",
+      "en": "The layout opens automatically the first time. You can dock the panels again without losing your adjustments."
+    },
+    "mod:photocraft-darkroom:howTo": {
+      "h": "0b4934515ac5",
+      "en": "Choose Window → Workspace → Essentials to return to the docked layout."
+    },
+    "mod:figcraft-original-tabs:intro": {
+      "h": "b28a393ba391",
+      "en": "Open each design file in its own tab, so moving between files does not mean reopening them."
+    },
+    "mod:figcraft-original-tabs:points.0": {
+      "h": "d105fd9b6ed4",
+      "en": "You can switch between files without reopening the one you just left."
+    },
+    "mod:figcraft-original-tabs:howTo": {
+      "h": "ea92dc2190d3",
+      "en": "Open a design file; it gets a tab of its own."
+    },
+    "mod:appflowy-assistant:intro": {
+      "h": "3b7f736dcaa9",
+      "en": "Ask an assistant about text you selected on a page, without copying it somewhere else first."
+    },
+    "mod:appflowy-assistant:points.0": {
+      "h": "684d8b16b88a",
+      "en": "The question goes with the selection you picked, so the answer is about that passage rather than the whole page."
+    },
+    "mod:appflowy-assistant:howTo": {
+      "h": "8589a1f02d62",
+      "en": "Select text on a page and ask the assistant about it."
+    },
+    "mod:figcraft-agent-mentions:intro": {
+      "h": "eb841a5032a1",
+      "en": "Tag Claude or Codex in a design comment and get the answer back in the same thread, where the context already is."
+    },
+    "mod:figcraft-agent-mentions:points.0": {
+      "h": "582c2f184645",
+      "en": "Only posting the comment sends anything, and the reply lands in the same thread rather than a separate chat."
+    },
+    "mod:figcraft-agent-mentions:howTo": {
+      "h": "6498461f4857",
+      "en": "Write @ followed by the agent’s name in a design comment, then post it."
+    },
+    "mod:photocraft-agent-mentions:intro": {
+      "h": "3cc5cbc7fbcb",
+      "en": "Ask an assistant about the layer you’re working on without copying its dimensions into a chat."
+    },
+    "mod:photocraft-agent-mentions:points.0": {
+      "h": "452d2c8b53ea",
+      "en": "A tagged comment sends your words and the layer’s name, size, opacity and visibility to the assistant."
+    },
+    "mod:photocraft-agent-mentions:points.1": {
+      "h": "206aea1a62a3",
+      "en": "The request describes the layer without including its image pixels."
+    },
+    "mod:photocraft-agent-mentions:howTo": {
+      "h": "517c84ccae83",
+      "en": "Type @ in a layer comment to see the connected assistants. Check what you’ve written before posting."
+    },
+    "mod:appflowy-export-markdown:intro": {
+      "h": "272bce036a05",
+      "en": "Take a page, a space or the whole workspace out of AppFlowy as ordinary Markdown files you can keep, search and edit anywhere."
+    },
+    "mod:appflowy-export-markdown:points.0": {
+      "h": "95f955f20010",
+      "en": "Each export makes its own folder with one Markdown file per document and subfolders for nested pages."
+    },
+    "mod:appflowy-export-markdown:points.1": {
+      "h": "c56ab5236317",
+      "en": "Your headings, lists, checkboxes, simple tables and code stay editable as text."
+    },
+    "mod:appflowy-export-markdown:points.2": {
+      "h": "38590cab026b",
+      "en": "Databases, chats and attachments stay in AppFlowy, and your pages are not moved or deleted."
+    },
+    "mod:appflowy-export-markdown:howTo": {
+      "h": "83bffe60e4dc",
+      "en": "Open the menu beside a page or space and choose Export Markdown, then pick a destination. For the whole workspace, use Settings → Manage data."
+    },
+    "mod:chrome-devtools-responsive-bar:intro": {
+      "h": "3db59678e849",
+      "en": "Catch pages that need sideways scrolling before you share a local build."
+    },
+    "mod:chrome-devtools-responsive-bar:points.0": {
+      "h": "41b89e63ef86",
+      "en": "You can switch between 390 pixels, 768 pixels and the full window without resizing it."
+    },
+    "mod:chrome-devtools-responsive-bar:points.1": {
+      "h": "fb92d16554a9",
+      "en": "Check all three widths together, then open the narrow view to see what sticks out."
+    },
+    "mod:chrome-devtools-responsive-bar:howTo": {
+      "h": "0993369b4d40",
+      "en": "Open your local page in Chrome DevTools and choose Check fit in the toolbar."
+    },
+    "mod:compositor-compare-edits:intro": {
+      "h": "b3899b8b5763",
+      "en": "Compare two images or saved projects side by side with a draggable divider. Large images are scaled down for comparison, and saved projects appear through their Quick Look preview."
+    },
+    "mod:compositor-compare-edits:points.0": {
+      "h": "20cc1bd7924e",
+      "en": "You choose, drop or paste two images and drag the divider between them."
+    },
+    "mod:compositor-compare-edits:points.1": {
+      "h": "2e0a0ce90890",
+      "en": "Saved .comp projects use their Quick Look preview rather than the full project."
+    },
+    "mod:compositor-compare-edits:points.2": {
+      "h": "905b8819b68d",
+      "en": "Images scale to at most 2048 pixels on the long edge."
+    },
+    "mod:compositor-compare-edits:howTo": {
+      "h": "6137325817a8",
+      "en": "Enable the mod, open Compare edits from the menu bar while the Store copy is active, and add two images or projects. Drag the divider to compare them."
+    },
+    "mod:dbeaver-copy-mermaid:intro": {
+      "h": "a78d0ff13b89",
+      "en": "Turn database tables and their foreign keys into an editable Mermaid diagram for a README."
+    },
+    "mod:dbeaver-copy-mermaid:points.0": {
+      "h": "93315d37d84d",
+      "en": "You can paste the diagram into a README and edit its text as your schema changes."
+    },
+    "mod:dbeaver-copy-mermaid:points.1": {
+      "h": "36679cc7f1c8",
+      "en": "DBeaver reads column and constraint metadata from the connection. It doesn’t query the rows or send the schema to an assistant."
+    },
+    "mod:dbeaver-copy-mermaid:howTo": {
+      "h": "9994d1d9cb81",
+      "en": "After restarting DBeaver, right-click the tables in the database navigator and choose Copy Mermaid."
+    },
+    "mod:excalidraw-agent-mentions:intro": {
+      "h": "f77be94ab3c4",
+      "en": "Pin a request to the exact part of a diagram you want an agent to change."
+    },
+    "mod:excalidraw-agent-mentions:points.0": {
+      "h": "1047a1a599c1",
+      "en": "Ask the agent to add a missing step beside the shape it belongs to. Posting the mention sends your request to that assistant."
+    },
+    "mod:excalidraw-agent-mentions:points.1": {
+      "h": "453c9eb1b56c",
+      "en": "Comments stay on this device and don’t appear in shared sessions or exported drawings."
+    },
+    "mod:excalidraw-agent-mentions:howTo": {
+      "h": "b4b08f97b57f",
+      "en": "Right-click a shape or blank area, choose Add comment and mention the agent with @."
+    },
+    "mod:excalidraw-export-grid:intro": {
+      "h": "e331af6875bb",
+      "en": "Keep the scale visible when you share a floor plan drawn on graph paper."
+    },
+    "mod:excalidraw-export-grid:points.0": {
+      "h": "df1cb40ff096",
+      "en": "A desk four squares wide measures 120 cm if your key says each square stands for 30 cm."
+    },
+    "mod:excalidraw-export-grid:points.1": {
+      "h": "9d9e7d3f09de",
+      "en": "Check the grid in the preview before saving a PNG or SVG or copying the PNG."
+    },
+    "mod:excalidraw-export-grid:howTo": {
+      "h": "8a4b8bfa3668",
+      "en": "Open Export image and turn on Include grid."
+    },
+    "mod:excalidraw-highlight-words:intro": {
+      "h": "8869672c43bf",
+      "en": "Mark a deadline in yellow without splitting the sentence into separate text boxes."
+    },
+    "mod:excalidraw-highlight-words:points.0": {
+      "h": "4d51bdb9db17",
+      "en": "The mark follows the words as you edit the sentence."
+    },
+    "mod:excalidraw-highlight-words:points.1": {
+      "h": "cffbc81322cc",
+      "en": "Resizing the box keeps the highlight on the same words even when the line breaks move."
+    },
+    "mod:excalidraw-highlight-words:howTo": {
+      "h": "652c6f1f0524",
+      "en": "Double-click a text box, select the words and pick a color under Highlight."
+    },
+    "mod:excalidraw-insert-equation:intro": {
+      "h": "d2a69a7c84f9",
+      "en": "Put a typeset equation on the board and keep the LaTeX you need to change it later."
+    },
+    "mod:excalidraw-insert-equation:points.0": {
+      "h": "b7c51b0d100a",
+      "en": "A fraction stays sharp as you zoom in."
+    },
+    "mod:excalidraw-insert-equation:points.1": {
+      "h": "5234d0daec00",
+      "en": "Reopen a formula to change a single term without typing the whole expression again."
+    },
+    "mod:excalidraw-insert-equation:howTo": {
+      "h": "4f86d240e065",
+      "en": "Choose More tools → Equation, replace the example with the sample below and press Enter. To revise it, right-click the result and choose Edit equation."
+    },
+    "mod:excalidraw-paste-table:intro": {
+      "h": "796e4c8f93b0",
+      "en": "Bring a spreadsheet range onto the board as a table you can edit."
+    },
+    "mod:excalidraw-paste-table:points.0": {
+      "h": "ff258d1c9e3c",
+      "en": "Rows and columns stay together when you move the table."
+    },
+    "mod:excalidraw-paste-table:points.1": {
+      "h": "292d352c9ae0",
+      "en": "Correct a figure in one cell without pasting the range again."
+    },
+    "mod:excalidraw-paste-table:howTo": {
+      "h": "6273b40a961e",
+      "en": "Copy the cells, paste on the canvas and choose Table. Double-click a cell and press Enter to edit it."
+    },
+    "mod:figcraft-compare-gaps:intro": {
+      "h": "31ab108c8102",
+      "en": "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas."
+    },
+    "mod:figcraft-compare-gaps:points.0": {
+      "h": "951cd4e62c69",
+      "en": "When most gaps are the same size, the odd ones out turn red, so the one wide gap in a row is obvious at a glance."
+    },
+    "mod:figcraft-compare-gaps:points.1": {
+      "h": "c3a2949978c3",
+      "en": "Select the frame around the layers and every gap inside it is measured, not just layers picked out one by one."
+    },
+    "mod:figcraft-compare-gaps:points.2": {
+      "h": "c536c0be9eb2",
+      "en": "If no two gaps match, nothing turns red and every measurement stays neutral."
+    },
+    "mod:figcraft-compare-gaps:howTo": {
+      "h": "8d7a08eeb82d",
+      "en": "Select sibling layers, or the frame around them, and choose View → Compare gaps (Alt+Shift+R). Press Escape to hide the measurements."
+    },
+    "mod:figcraft-export-presets:intro": {
+      "h": "92d81bbf88e3",
+      "en": "Export the same layer or frame at 1x, 2x and 3x together, instead of adding and naming each size by hand."
+    },
+    "mod:figcraft-export-presets:points.0": {
+      "h": "926fc5bbfcc5",
+      "en": "You don’t have to type the @2x and @3x suffixes yourself."
+    },
+    "mod:figcraft-export-presets:points.1": {
+      "h": "96d2d4e8de4f",
+      "en": "SVG and WebP can sit in the same set, and a check mark shows which presets are active."
+    },
+    "mod:figcraft-export-presets:points.2": {
+      "h": "9317fd4447b2",
+      "en": "Choose a checked preset again, or Undo once, to take the whole set back out."
+    },
+    "mod:figcraft-export-presets:howTo": {
+      "h": "0e8dac596847",
+      "en": "Select a layer or frame, click + beside Export, then open Presets and choose PNG 1x, 2x, 3x. Click Export to save them."
+    },
+    "mod:figcraft-merge-shades:intro": {
+      "h": "c9b85b9f5e7e",
+      "en": "Collapse a pile of near-identical colors into one shade per group, so a file stops carrying five versions of the same gray."
+    },
+    "mod:figcraft-merge-shades:points.0": {
+      "h": "27c77b52a79e",
+      "en": "Each group starts with its most-used shade selected, and you can pick a different swatch where your design system specifies one."
+    },
+    "mod:figcraft-merge-shades:points.1": {
+      "h": "e41493902645",
+      "en": "Leave a group unchecked to keep its colors as they are."
+    },
+    "mod:figcraft-merge-shades:points.2": {
+      "h": "4849a60870a9",
+      "en": "Opacity and blend modes are preserved, and hidden or locked layers, linked styles, color variables and gradients are skipped."
+    },
+    "mod:figcraft-merge-shades:howTo": {
+      "h": "f06cf7b9c9c6",
+      "en": "Select the frame you want to clean up and choose Edit → Merge shades. Review the groups, then click Merge shades. Escape cancels."
+    },
+    "mod:figcraft-simulate-colorblindness:intro": {
+      "h": "519ca1ba5802",
+      "en": "Preview a page the way readers with color vision differences may see it, and catch anything that makes sense only by color."
+    },
+    "mod:figcraft-simulate-colorblindness:points.0": {
+      "h": "04c0cbdf4441",
+      "en": "You can preview Protanopia, Deuteranopia, Tritanopia or Achromatopsia, and flip back to Normal for the original colors."
+    },
+    "mod:figcraft-simulate-colorblindness:points.1": {
+      "h": "3c4d9564e1f2",
+      "en": "If two chart lines blend together, give them different patterns or label each line directly."
+    },
+    "mod:figcraft-simulate-colorblindness:points.2": {
+      "h": "162b37f8d335",
+      "en": "The simulations approximate full severity, and switching modes never adds an undo step."
+    },
+    "mod:figcraft-simulate-colorblindness:howTo": {
+      "h": "bb8bc27f425d",
+      "en": "Open View → Color vision and choose a simulation. Choose Normal to return to the original palette."
+    },
+    "mod:vscode-canvas:intro": {
+      "h": "2acea7ff86ec",
+      "en": "Spread your open tabs across a zoomable canvas where each card is a real editor. Follow an import line to the file it loads and edit it there."
+    },
+    "mod:vscode-canvas:points.0": {
+      "h": "25d94c8a4a36",
+      "en": "Unsaved changes and undo history stay with each file when you move between the canvas and tabs."
+    },
+    "mod:vscode-canvas:points.1": {
+      "h": "316bc00d58c1",
+      "en": "You can open a definition from Explorer or Go to Definition straight onto the canvas beside its caller."
+    },
+    "mod:vscode-canvas:points.2": {
+      "h": "df773c9944a9",
+      "en": "Double-click a card to zoom in, and its label to return to tabs with that editor selected."
+    },
+    "mod:vscode-canvas:howTo": {
+      "h": "a3e9ec117ff7",
+      "en": "Press Control-Command-M on Mac (Ctrl+Alt+Space elsewhere), or choose View → Appearance → Toggle Canvas. Press the same shortcut to return to tabs."
+    },
+    "mod:vscode-live-component:intro": {
+      "h": "e309ecc4378f",
+      "en": "See your React component rendered just below its JSX tag. Hold Command and drag a number to change the result live, without saving first."
+    },
+    "mod:vscode-live-component:points.0": {
+      "h": "504df6bbf158",
+      "en": "The whole drag becomes a single edit, so one undo reverses it."
+    },
+    "mod:vscode-live-component:points.1": {
+      "h": "dcd247c3d00a",
+      "en": "Escape cancels a drag and keeps the original value."
+    },
+    "mod:vscode-live-component:points.2": {
+      "h": "fa7a7810dc43",
+      "en": "Undo and redo in the editor update the preview too."
+    },
+    "mod:vscode-live-component:howTo": {
+      "h": "8b6269fd9266",
+      "en": "Start the component server in your trusted Vite project, place the caret inside a JSX tag, and choose Toggle Live Component from the editor title bar or Command Palette. Then hold Command and drag a number left or right."
+    },
+    "mod:vscode-agent-workbench:intro": {
+      "h": "64461c4abec1",
+      "en": "Keep chat beside your code in a compact dark layout, and browse agent sessions in their own Agents window. Switch between the two with one shortcut."
+    },
+    "mod:vscode-agent-workbench:points.0": {
+      "h": "e11440df2c3c",
+      "en": "Selected code attaches to chat without leaving the editor."
+    },
+    "mod:vscode-agent-workbench:points.1": {
+      "h": "d54d74951840",
+      "en": "Turning the look off in Settings restores the standard look and settings without a rebuild."
+    },
+    "mod:vscode-agent-workbench:points.2": {
+      "h": "09f24afb713b",
+      "en": "Before Start Over or an edit to an earlier message sends files back, you see which files would change and which also hold changes the agent did not make."
+    },
+    "mod:vscode-agent-workbench:howTo": {
+      "h": "6452a75fa249",
+      "en": "Press Command-I to open chat and Command-L to attach selected code. Press Command-E to switch to the Agents window, and use Agents Window in the title bar to go back."
+    },
+    "mod:vscode-code-move:intro": {
+      "h": "1208113f381e",
+      "en": "Code moved to another file normally reads as a large deletion plus a large addition. Watch the block travel to its new place, then read only what is left."
+    },
+    "mod:vscode-code-move:points.0": {
+      "h": "3f7e3ec5d6b7",
+      "en": "Moved runs fold into a row in both files that says where the code went and how many lines it holds, so you can jump between the two ends."
+    },
+    "mod:vscode-code-move:points.1": {
+      "h": "81a531112213",
+      "en": "Lines that were also edited stay visible in both files for you to read."
+    },
+    "mod:vscode-code-move:points.2": {
+      "h": "91bca88be30a",
+      "en": "Pressing the shortcut again brings every line back."
+    },
+    "mod:vscode-code-move:points.3": {
+      "h": "09d245efd922",
+      "en": "Only unchanged runs of at least ten code lines fold, comparisons over 200,000 lines or 12 million characters are too large to check, and copied, reindented or line-ending-changed code is not shown as moved."
+    },
+    "mod:vscode-code-move:howTo": {
+      "h": "0efdb7f2e647",
+      "en": "Open changes from several files in one diff and press Option-F7 (Alt+F7 elsewhere), or use the arrows button in the editor title bar. Click a file name on a folded row to jump to the other end."
+    },
+    "mod:vscode-pr-map:intro": {
+      "h": "f76983e24cd8",
+      "en": "See every file changed in a pull request as a tile, grouped by folder, with bigger changes in bigger tiles. Click a tile to open its diff."
+    },
+    "mod:vscode-pr-map:points.0": {
+      "h": "40fc4699a2a0",
+      "en": "Clicking a name highlights the files that use it on added lines."
+    },
+    "mod:vscode-pr-map:points.1": {
+      "h": "f2328956119d",
+      "en": "You can mark files reviewed and step to the next unreviewed one without returning to the map each time."
+    },
+    "mod:vscode-pr-map:points.2": {
+      "h": "413715234088",
+      "en": "Clicking a tile opens that file's diff, so a fix you save there edits the real file in your checkout."
+    },
+    "mod:vscode-pr-map:points.3": {
+      "h": "561151369798",
+      "en": "An LCOV coverage report can color lines by whether a test ran them."
+    },
+    "mod:vscode-pr-map:howTo": {
+      "h": "1a5ddfdffd49",
+      "en": "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then press Control-Command-M to see the map. Press Option-Command-R to mark a file reviewed."
+    },
+    "mod:vscode-peel-stack:intro": {
+      "h": "1351b8a011ca",
+      "en": "See a stack of pull requests as one combined diff, then pull out any single layer to see what it changed by itself."
+    },
+    "mod:vscode-peel-stack:points.0": {
+      "h": "1f8a9ba459cf",
+      "en": "A pulled-out layer still shows lines that a later pull request replaced."
+    },
+    "mod:vscode-peel-stack:points.1": {
+      "h": "2659b1d3a9c7",
+      "en": "Point at a changed line to see which layer changed it last."
+    },
+    "mod:vscode-peel-stack:points.2": {
+      "h": "2b37baac18a2",
+      "en": "Notes and edits stay in a review copy inside the editor, tied to the same commits in the same order."
+    },
+    "mod:vscode-peel-stack:howTo": {
+      "h": "37dbdfe1610c",
+      "en": "Choose Git: Peel the Stack in the Command Palette and enter a public pull request from the stack, revisions such as main..HEAD, or an ordered branch list. Press Enter for the combined diff, then pull a number right and drag up or down to move through the layers."
+    },
+    "mod:figcraft-explode-layers:intro": {
+      "h": "c20e1c546724",
+      "en": "Pull a frame’s layers apart in space so you can select the one hidden behind the others, without changing the document."
+    },
+    "mod:figcraft-explode-layers:points.0": {
+      "h": "0b749a68623a",
+      "en": "The picked layer and its children stay on top for a moment, and your layer order stays the same."
+    },
+    "mod:figcraft-explode-layers:points.1": {
+      "h": "ffccb362f5f9",
+      "en": "Inspecting layers adds nothing to Undo, and Escape or Close leaves with your selection."
+    },
+    "mod:figcraft-explode-layers:points.2": {
+      "h": "f3c6c0282fb4",
+      "en": "With no selection, it uses the frame at the center of the canvas or the nearest frame."
+    },
+    "mod:figcraft-explode-layers:howTo": {
+      "h": "c0f30109382f",
+      "en": "Select something in a frame and press Shift+3 (or Shift+U on keyboard layouts where Shift+3 has another job), or choose View → Explode layers."
+    },
+    "mod:figcraft-stress-test-text:intro": {
+      "h": "6762f102a93d",
+      "en": "See whether a button or label still fits when translation makes it roughly a third longer, before you design the space too tight."
+    },
+    "mod:figcraft-stress-test-text:points.0": {
+      "h": "aa6f385ce5e6",
+      "en": "A temporary copy beside your frame has accented and repeated letters, so labels come out about 35% longer."
+    },
+    "mod:figcraft-stress-test-text:points.1": {
+      "h": "01acb50196b4",
+      "en": "Clipped letters, second lines and spacing changes are easy to spot side by side."
+    },
+    "mod:figcraft-stress-test-text:points.2": {
+      "h": "3717d1a3ad64",
+      "en": "The copy never reaches saved files, exports or undo history, and editing also clears it."
+    },
+    "mod:figcraft-stress-test-text:howTo": {
+      "h": "be6e6aaca2fb",
+      "en": "Select a frame with text and choose Text → Stress test text (Alt+Shift+T). Press Escape to remove the copy."
+    },
+    "mod:figcraft-swatch-pinning:intro": {
+      "h": "903632f3f228",
+      "en": "Keep your brand colors at the front of every color picker, in every file, instead of hunting them down again."
+    },
+    "mod:figcraft-swatch-pinning:points.0": {
+      "h": "35ab079d4dee",
+      "en": "Pinned swatches lead the grid with an outline, ahead of the current, page and recent colors."
+    },
+    "mod:figcraft-swatch-pinning:points.1": {
+      "h": "83078d21550f",
+      "en": "Pins stay after you reload and follow you between files."
+    },
+    "mod:figcraft-swatch-pinning:points.2": {
+      "h": "3e6275a0c463",
+      "en": "You can pin up to 24 colors, with duplicates treated as one color, and Shift+click a pin to move it to the front. Pinning a 25th color drops the last one."
+    },
+    "mod:figcraft-swatch-pinning:howTo": {
+      "h": "6f5706b889a2",
+      "en": "Right-click a swatch in the Fill color picker and choose Pin swatch. Right-click a pinned swatch to unpin it."
+    },
+    "mod:ghostty-fix-this-error:intro": {
+      "h": "078641e14f85",
+      "en": "Select a terminal error and press Shift-Command-I to get a suggested fix command in a floating overlay over Ghostty. The command is pasted only when you choose Insert and never runs on its own."
+    },
+    "mod:ghostty-fix-this-error:points.0": {
+      "h": "206727e4168f",
+      "en": "Only the active selection, capped at 4000 characters, goes with the request. Scrollback is not read."
+    },
+    "mod:ghostty-fix-this-error:points.1": {
+      "h": "6c0ee7ad02d6",
+      "en": "The suggestion is a single line command with a one line explanation of the fix, so you can check it before inserting."
+    },
+    "mod:ghostty-fix-this-error:points.2": {
+      "h": "d4d89ca305b8",
+      "en": "It works across zsh, fish, bash, tmux, SSH sessions and REPLs, with no shell hooks. macOS Accessibility permission is required for the shortcut."
+    },
+    "mod:ghostty-fix-this-error:howTo": {
+      "h": "873764f33884",
+      "en": "Select the error in Ghostty and press Shift-Command-I. Add context in the overlay if you want it, then choose Insert to paste the command at your prompt."
+    },
+    "mod:ghostty-natural-language-terminal:intro": {
+      "h": "e052d00cb8d4",
+      "en": "Press Command-I in Ghostty, describe the command you want in plain language, and review a one line suggestion before it reaches your prompt. Nothing is inserted until you choose Insert."
+    },
+    "mod:ghostty-natural-language-terminal:points.0": {
+      "h": "e4880da3d60c",
+      "en": "Only the words you typed are sent with the request, so scrollback, selection, clipboard, command history and working directory stay on your machine."
+    },
+    "mod:ghostty-natural-language-terminal:points.1": {
+      "h": "6a974fb6be68",
+      "en": "Insert pastes the command without running it and sends no Return, and this works with Ghostty on macOS based on version 1.4.0."
+    },
+    "mod:ghostty-natural-language-terminal:howTo": {
+      "h": "d5b78da6fbe0",
+      "en": "Press Command-I in a Ghostty pane, describe the command and review the suggestion. Choose Insert to paste it at your prompt, or press Escape to dismiss."
+    },
+    "mod:ghostty-tag-agent:intro": {
+      "h": "7fd9ee90d023",
+      "en": "On an Apple silicon Mac, at an empty Ghostty Tag prompt, tag your signed-in agent to explain a terminal error and place one suggested command at the prompt. Nothing runs until you press Return to run it."
+    },
+    "mod:ghostty-tag-agent:points.0": {
+      "h": "502e9a394b8e",
+      "en": "You can press Command-R to ask for a different command, or edit the suggestion in place before running anything."
+    },
+    "mod:ghostty-tag-agent:points.1": {
+      "h": "1866eef07506",
+      "en": "Requests use at most the last 200 screen rows and the last four exchanges in the same shell, agents get at most one project text file up to 8 KiB, must return one command up to 1,000 bytes, and cannot open files directly."
+    },
+    "mod:ghostty-tag-agent:points.2": {
+      "h": "612aefa3b117",
+      "en": "Check every suggested command first, since terminal text can mislead and one command can still damage files."
+    },
+    "mod:ghostty-tag-agent:howTo": {
+      "h": "1a66c5dd4593",
+      "en": "Type @claude or @codex with your question at an empty prompt and press Return, then press Return again only after checking the suggested command. Press Command-R to ask for a change instead."
+    },
+    "mod:ghostty-toggle-tabs:intro": {
+      "h": "911bf6c98213",
+      "en": "With Agent-Native open, Command-B jumps Ghostty back to your previous tab in the same window, and again to return."
+    },
+    "mod:ghostty-toggle-tabs:points.0": {
+      "h": "373ca2ca4ebf",
+      "en": "Works while a command or log stream is running in either tab."
+    },
+    "mod:ghostty-toggle-tabs:points.1": {
+      "h": "376fdc84aa92",
+      "en": "Command-9 still selects the rightmost tab, and Control-Tab still moves one tab."
+    },
+    "mod:ghostty-toggle-tabs:points.2": {
+      "h": "b1a25e1bb65f",
+      "en": "Needs macOS Accessibility permission on macOS with Ghostty 1.4.0 or later."
+    },
+    "mod:ghostty-toggle-tabs:points.3": {
+      "h": "92ab9f0c5456",
+      "en": "It watches only the Ghostty process and reads no scrollback, clipboard, or tab titles."
+    },
+    "mod:ghostty-toggle-tabs:howTo": {
+      "h": "54d960ed8b89",
+      "en": "Visit two tabs in one Ghostty window, then press Command-B to switch to the previous tab and press Command-B again to switch back."
+    },
+    "mod:helio-arpeggio-patterns:intro": {
+      "h": "a343b964a686",
+      "en": "Play a selected chord as a pattern instead of writing the notes out one by one."
+    },
+    "mod:helio-arpeggio-patterns:points.0": {
+      "h": "3cb40611f8b7",
+      "en": "You can pick Up, Down, Up and down, Alberti or Sparkle, all built from the chord’s lowest three tones."
+    },
+    "mod:helio-arpeggio-patterns:howTo": {
+      "h": "be8e986b2ef9",
+      "en": "Select a chord, then apply one of the five arpeggio patterns."
+    },
+    "mod:helio-custom-scale:intro": {
+      "h": "e9246ed48ad5",
+      "en": "Add a scale of your own to Helio’s scale picker, starting from an editable blues scale."
+    },
+    "mod:helio-custom-scale:points.0": {
+      "h": "81f3bf2609db",
+      "en": "Use this if you haven’t added custom scales yet; the starting blues scale can be edited to your own notes."
+    },
+    "mod:helio-custom-scale:howTo": {
+      "h": "4721d0667833",
+      "en": "Turn on Custom scale to add an editable blues scale to the scale picker, then adjust it."
+    },
+    "mod:lapce-review-changes:intro": {
+      "h": "846f3b3a9e6b",
+      "en": "Step through a Git project’s changes from the menu bar and mark what you have actually checked."
+    },
+    "mod:lapce-review-changes:points.0": {
+      "h": "704256c6d7af",
+      "en": "Next Unreviewed skips straight past completed changes to what is left."
+    },
+    "mod:lapce-review-changes:points.1": {
+      "h": "3c7c12cd5239",
+      "en": "Marks are scoped to the Store profile and project, and editing a hunk clears its mark. Requires the macOS Git command line tools."
+    },
+    "mod:lapce-review-changes:howTo": {
+      "h": "27e7d5ead4bf",
+      "en": "With the Store copy of Lapce active, open Review changes from the menu bar, choose a Git project, and mark each change as reviewed."
+    },
+    "mod:openclaw-prompt-preflight:intro": {
+      "h": "3f5228a044c8",
+      "en": "When a prompt matches a risky pattern, sending pauses for a warning instead of going through at once. You can edit the prompt or send it anyway."
+    },
+    "mod:openclaw-prompt-preflight:points.0": {
+      "h": "8155f7e9e1f4",
+      "en": "Warnings cover destructive git and file commands, force pushes, sudo, sharing or publishing outside the session, and revealing credentials."
+    },
+    "mod:openclaw-prompt-preflight:points.1": {
+      "h": "195469cbaf37",
+      "en": "Lines that only explain or rule out an action do not trigger a warning."
+    },
+    "mod:openclaw-prompt-preflight:points.2": {
+      "h": "6f640794f39c",
+      "en": "Only the listed patterns trigger a warning; other wording sends without one."
+    },
+    "mod:openclaw-prompt-preflight:howTo": {
+      "h": "6b795a0464bf",
+      "en": "Send as usual. If Check before sending appears, choose Edit prompt to revise it or Send anyway to proceed unchanged."
+    },
+    "mod:openclaw-session-brief-export:intro": {
+      "h": "3f4c163b3d2f",
+      "en": "Copy a handoff gathers your first request and the latest two turns into editable text you can paste elsewhere. Secrets are replaced with [REDACTED] before copying."
+    },
+    "mod:openclaw-session-brief-export:points.0": {
+      "h": "d5e22c7069d8",
+      "en": "Each turn is capped at 600 characters."
+    },
+    "mod:openclaw-session-brief-export:points.1": {
+      "h": "9f85afdb1c5d",
+      "en": "Edit the excerpt in the Copy a handoff dialog before copying. If clipboard access is denied, the text stays selected for manual copying."
+    },
+    "mod:openclaw-session-brief-export:howTo": {
+      "h": "d11170f93520",
+      "en": "Open the session menu and choose Copy a handoff, or press Alt+Shift+E, edit the excerpt, and choose Copy."
+    },
+    "mod:opencode-diff-bookmarks:intro": {
+      "h": "92b75c212ded",
+      "en": "Pin the files and diff hunks you keep coming back to, and see reviewed progress per workspace at a glance."
+    },
+    "mod:opencode-diff-bookmarks:points.0": {
+      "h": "807911bc3de6",
+      "en": "Press B for the bookmark toggle, or M to toggle the reviewed-progress count such as 3/7 reviewed."
+    },
+    "mod:opencode-diff-bookmarks:points.1": {
+      "h": "428e9818d58f",
+      "en": "You see the jump rail only while bookmarks exist; it disappears when the list is empty."
+    },
+    "mod:opencode-diff-bookmarks:points.2": {
+      "h": "aecce55578dc",
+      "en": "Bookmarks and reviewed marks persist locally per workspace and clear automatically when a file’s diff changes."
+    },
+    "mod:opencode-diff-bookmarks:howTo": {
+      "h": "abb0234481f3",
+      "en": "Pin a file or hunk with Bookmark (B) in the review toolbar, then jump back to it from the rail."
+    },
+    "mod:opendaw-select-alternates:intro": {
+      "h": "205b0baa2f82",
+      "en": "Soften every other hi-hat hit without picking out the offbeats one by one."
+    },
+    "mod:opendaw-select-alternates:points.0": {
+      "h": "22531e3b2ecc",
+      "en": "Start with one note to count hits of that pitch, or select a passage to limit the pattern."
+    },
+    "mod:opendaw-select-alternates:points.1": {
+      "h": "2e08bc283e6c",
+      "en": "Drag one selected point down in the Velocity lane to soften the selected hits together."
+    },
+    "mod:opendaw-select-alternates:howTo": {
+      "h": "459ca90973ee",
+      "en": "Right-click a hi-hat in the Piano Roll and choose Select alternates → Every 2nd."
+    },
+    "mod:opendaw-strip-silence:intro": {
+      "h": "3e01b6cc1867",
+      "en": "Cut quiet gaps out of a recording while keeping each phrase in time with the other tracks."
+    },
+    "mod:opendaw-strip-silence:points.0": {
+      "h": "10bae9c4d5a6",
+      "en": "The shaded parts show what will go. Lower Threshold if a quiet syllable would be cut."
+    },
+    "mod:opendaw-strip-silence:points.1": {
+      "h": "99ef557b9b05",
+      "en": "Raise Min gap to keep short pauses and use Fade to soften the cuts."
+    },
+    "mod:opendaw-strip-silence:howTo": {
+      "h": "add63635bf8e",
+      "en": "Right-click an audio region and choose Strip silence. Review the waveform before choosing Apply."
+    },
+    "mod:openpencil-agent-mentions:intro": {
+      "h": "a0cdd1beaf5f",
+      "en": "Tag Claude or ChatGPT in a comment pinned to a layer and get a suggested fix in the same thread. Nothing changes until you choose Apply, and Undo reverses it."
+    },
+    "mod:openpencil-agent-mentions:points.0": {
+      "h": "d7a4f3f4b681",
+      "en": "A suggestion makes one change to the pinned layer: replace its text, move it, or adjust auto layout spacing. Locked or non-editable layers get no suggestion."
+    },
+    "mod:openpencil-agent-mentions:points.1": {
+      "h": "76c8c9e3eb99",
+      "en": "Only posting sends anything. The comment, recent replies in the thread, and details of the pinned layer go to the assistant you named."
+    },
+    "mod:openpencil-agent-mentions:points.2": {
+      "h": "e91a47f02431",
+      "en": "@Agent uses a named agent or the first connected assistant available, and @ChatGPT uses your connected Codex provider."
+    },
+    "mod:openpencil-agent-mentions:howTo": {
+      "h": "2055c40bfe98",
+      "en": "Pin a comment to a layer, type @ and choose Claude, ChatGPT or Agent, describe the change and post. Choose Apply under the reply to make the change."
+    },
+    "mod:openpencil-merge-shades:intro": {
+      "h": "5edfd48c7b49",
+      "en": "Turn near-matching shades in your selection into one consistent color. Each group takes its most used shade, so icons and shapes stop drifting apart by a few values."
+    },
+    "mod:openpencil-merge-shades:points.0": {
+      "h": "e2281d16da21",
+      "en": "You select a set of shapes and their near-matching solid fills and strokes become one shade: the most used one in each group."
+    },
+    "mod:openpencil-merge-shades:points.1": {
+      "h": "3abf56276c1a",
+      "en": "You can include the colors inside a selected frame, so you unify a whole icon set at once."
+    },
+    "mod:openpencil-merge-shades:points.2": {
+      "h": "7074de11a062",
+      "en": "One Undo brings back every original shade if a subtle difference was intentional."
+    },
+    "mod:openpencil-merge-shades:points.3": {
+      "h": "b39745c9a0ae",
+      "en": "Locked layers, gradients, shared styles and variable colors stay untouched, and only shades at matching opacity are grouped."
+    },
+    "mod:openpencil-merge-shades:howTo": {
+      "h": "fc4a4e92f233",
+      "en": "Select layers or a frame and choose Edit → Merge shades."
+    },
+    "mod:openpencil-remap-fonts:intro": {
+      "h": "87ee74f7b6f2",
+      "en": "Replace a typeface across your selection or page in one pass, with a chosen fallback for any weight the new family lacks."
+    },
+    "mod:openpencil-remap-fonts:points.0": {
+      "h": "709e5f8c5064",
+      "en": "You swap a typeface across your selection or the whole page in one pass, and matching weights stay as they are."
+    },
+    "mod:openpencil-remap-fonts:points.1": {
+      "h": "38534b014319",
+      "en": "For any weight the new family lacks, you get the nearest available face suggested and can change any row before applying, so missing Semibold can map to Medium while Bold stays for headings."
+    },
+    "mod:openpencil-remap-fonts:points.2": {
+      "h": "baa864611cfc",
+      "en": "You see the affected layer count before you apply, and if a replacement fails to load you can pick another or retry first."
+    },
+    "mod:openpencil-remap-fonts:points.3": {
+      "h": "e55cb3b0b34c",
+      "en": "Only fonts available in OpenPencil can be used, and one Undo restores the original fonts."
+    },
+    "mod:openpencil-remap-fonts:howTo": {
+      "h": "7574be52f272",
+      "en": "Choose Text → Remap fonts, set the scope to Selection or Page, pick the new family and check the weight mappings, then click Apply."
+    },
+    "mod:openpencil-simulate-colorblindness:intro": {
+      "h": "e4f6f3c696d9",
+      "en": "Preview your design as it appears with different color vision, so color-only distinctions become visible before you ship."
+    },
+    "mod:openpencil-simulate-colorblindness:points.0": {
+      "h": "e6da9a2f523e",
+      "en": "You preview your design under Protanopia, Deuteranopia, Tritanopia or Achromatopsia, so red and green lines that merge into similar olive and brown shades stand out before you ship."
+    },
+    "mod:openpencil-simulate-colorblindness:points.1": {
+      "h": "dab53c84cb43",
+      "en": "You can switch between vision types and choose Normal to bring the colors back."
+    },
+    "mod:openpencil-simulate-colorblindness:points.2": {
+      "h": "766ac335aea6",
+      "en": "The preview changes only how the canvas looks, so fills, strokes, swatches and exports stay untouched."
+    },
+    "mod:openpencil-simulate-colorblindness:howTo": {
+      "h": "d0b59f381164",
+      "en": "Choose View → Color vision and pick a vision type. Choose Normal to restore the original view."
+    },
+    "mod:openpencil-spacing-guides:intro": {
+      "h": "bde6ad9efcf5",
+      "en": "See the exact pixel gap between neighboring shapes, with the odd one out flagged before you nudge anything."
+    },
+    "mod:openpencil-spacing-guides:points.0": {
+      "h": "abe1f8a22bb3",
+      "en": "You select neighboring shapes and read the exact pixel gap between each pair before you move anything."
+    },
+    "mod:openpencil-spacing-guides:points.1": {
+      "h": "54f51bdb5fd5",
+      "en": "Matching gaps show gray labels, and when most gaps match, the one that differs shows in red so you can see which shape is out of place."
+    },
+    "mod:openpencil-spacing-guides:points.2": {
+      "h": "0ffbdf785fbf",
+      "en": "Press Escape or clear the selection to hide the measurements; nothing moves until you move it."
+    },
+    "mod:openpencil-spacing-guides:points.3": {
+      "h": "ee3c94846450",
+      "en": "This works on freely positioned sibling layers in a row or column, or on the layers inside a frame."
+    },
+    "mod:openpencil-spacing-guides:howTo": {
+      "h": "8050251ed3cf",
+      "en": "Select the shapes together and choose View → Compare gaps, or press Alt+Shift+R. Press Escape to hide the measurements."
+    },
+    "mod:openpencil-stress-test-text:intro": {
+      "h": "d61df64418d3",
+      "en": "See whether your layout survives longer translated labels, using a temporary copy stretched by about 35% with accented text."
+    },
+    "mod:openpencil-stress-test-text:points.0": {
+      "h": "89bec0a93aa9",
+      "en": "You put accented, longer text (about 35% longer) onto a temporary copy of your frame, so clipped buttons, extra wrapped lines and spacing shifts show up before real translations arrive."
+    },
+    "mod:openpencil-stress-test-text:points.1": {
+      "h": "5b5385af3f91",
+      "en": "Only the copy changes, so the comparison stays out of saved files, exports and undo history."
+    },
+    "mod:openpencil-stress-test-text:points.2": {
+      "h": "b16acecdf7a2",
+      "en": "Press Escape or use the same command to dismiss it, and editing the document or switching pages clears it too."
+    },
+    "mod:openpencil-stress-test-text:howTo": {
+      "h": "da03365d66d4",
+      "en": "Select one frame and choose Text → Stress test text, or press Alt+Shift+T."
+    },
+    "mod:openslide-agent-mentions:intro": {
+      "h": "555d86a629a8",
+      "en": "Tag @Claude or @ChatGPT on a slide comment to get a suggestion about the selected text or region, with the reply kept in the same thread. Only a comment or reply you post with an explicit mention is sent, and only to a connected assistant; untagged comments stay local."
+    },
+    "mod:openslide-agent-mentions:points.0": {
+      "h": "0eda83efc8d8",
+      "en": "You ask about selected text or a dragged region from right inside the slide comment, without leaving the slide."
+    },
+    "mod:openslide-agent-mentions:points.1": {
+      "h": "70d771363b96",
+      "en": "The assistant's answer stays beside your selection in the same thread, so you can act on it in context."
+    },
+    "mod:openslide-agent-mentions:points.2": {
+      "h": "e9275c1867e4",
+      "en": "Nothing is sent unless you post an explicit @mention of a connected assistant, so ordinary comments stay local."
+    },
+    "mod:openslide-agent-mentions:howTo": {
+      "h": "c611ed20c17a",
+      "en": "Press C, click a slide element or drag over a region, then type @ in the comment or a reply, choose a connected assistant, and post to send your question."
+    },
+    "mod:openslide-loop-slides:intro": {
+      "h": "84f5c511b8b4",
+      "en": "Play a deck on a loop for a booth or waiting screen, starting the repeat at a slide you choose. Slides before the loop start play once when you start playback from slide 1, and the loop settings are saved on this device for each deck."
+    },
+    "mod:openslide-loop-slides:points.0": {
+      "h": "87dc2db16f0f",
+      "en": "You choose Loop from to set the first slide that repeats, and slides before it play once when you start from slide 1."
+    },
+    "mod:openslide-loop-slides:points.1": {
+      "h": "9f83640ec380",
+      "en": "You choose Advance every from 3, 5, 10, 15, 30 or 60 seconds, with 5 seconds as the default."
+    },
+    "mod:openslide-loop-slides:points.2": {
+      "h": "96f76f935170",
+      "en": "Turn Loop slides off in the same menu to return to manual playback, or press Escape to leave the presentation."
+    },
+    "mod:openslide-loop-slides:howTo": {
+      "h": "130e6b8f828a",
+      "en": "Open the arrow beside Present and turn on Loop slides, then set Loop from and Advance every."
+    },
+    "mod:openslide-print-handouts:intro": {
+      "h": "80b5d8d75a3b",
+      "en": "Make handouts with three slides beside ruled note space on each A4 page, with eight lines for notes beside each slide. Save a PDF first to check small chart labels, then print copies for the room."
+    },
+    "mod:openslide-print-handouts:points.0": {
+      "h": "767e61a384a4",
+      "en": "A short final page keeps the same space for writing."
+    },
+    "mod:openslide-print-handouts:points.1": {
+      "h": "52f52fcce528",
+      "en": "Each page carries the deck title and a page number such as 1 / 4."
+    },
+    "mod:openslide-print-handouts:points.2": {
+      "h": "edd78fbf2d68",
+      "en": "Regular PDF export stays unchanged."
+    },
+    "mod:openslide-print-handouts:howTo": {
+      "h": "c4cce063638b",
+      "en": "Choose Print handouts next to regular PDF export, or find it in the command menu."
+    },
+    "mod:openslide-speaker-notes:intro": {
+      "h": "32efc36fff6e",
+      "en": "Set a time target for each slide in Presenter view and see at a glance which slides run long in rehearsal. Targets stay on this device and the audience does not see the timer."
+    },
+    "mod:openslide-speaker-notes:points.0": {
+      "h": "67526a7d18f1",
+      "en": "The elapsed time turns amber when you go over the target for that slide."
+    },
+    "mod:openslide-speaker-notes:points.1": {
+      "h": "0b21f998b4c2",
+      "en": "Returning to a slide continues its accumulated time instead of restarting it."
+    },
+    "mod:openslide-speaker-notes:points.2": {
+      "h": "1cad1f0e7a68",
+      "en": "Reset removes your target and restores any duration supplied by the deck."
+    },
+    "mod:openslide-speaker-notes:howTo": {
+      "h": "5b112ab669c6",
+      "en": "In Presenter view, select Slide time, enter a target in seconds, then select Save."
+    },
+    "mod:pdfcraft-agent-mentions:intro": {
+      "h": "a5dc000d51a3",
+      "en": "Ask a question beside the clause it concerns and keep the answer in the comment thread."
+    },
+    "mod:pdfcraft-agent-mentions:points.0": {
+      "h": "7a3c72856977",
+      "en": "Highlight a renewal clause and ask when the notice period starts."
+    },
+    "mod:pdfcraft-agent-mentions:points.1": {
+      "h": "5700fc93b6fc",
+      "en": "Posting a tagged comment sends its text, a short page excerpt and, for a reply, the parent comment to the assistant."
+    },
+    "mod:pdfcraft-agent-mentions:howTo": {
+      "h": "5dbcd7cc863b",
+      "en": "Type @ in the Comments panel and choose a connected assistant. Check the text before posting."
+    },
+    "mod:pdfcraft-find-blanks:intro": {
+      "h": "889781e5e321",
+      "en": "Find blank backs in a double-sided scan without deleting anything automatically."
+    },
+    "mod:pdfcraft-find-blanks:points.0": {
+      "h": "d39d8a24976b",
+      "en": "PDFCraft checks the pages locally and selects likely blanks for review."
+    },
+    "mod:pdfcraft-find-blanks:points.1": {
+      "h": "0c66d14c049a",
+      "en": "Check the thumbnails for faint initials or pencil marks before deleting pages."
+    },
+    "mod:pdfcraft-find-blanks:howTo": {
+      "h": "2e3684f66ec9",
+      "en": "Choose Edit → Pages → Find blank pages. Command-click a thumbnail on Mac or Ctrl-click it on Windows to keep that page."
+    },
+    "mod:photocraft-separate-texture:intro": {
+      "h": "4719e6163f76",
+      "en": "Retouch broad areas of color without smoothing away fine detail."
+    },
+    "mod:photocraft-separate-texture:points.0": {
+      "h": "f27b06eabbac",
+      "en": "Brighten a shadow on the Tone layer while the Texture layer keeps the dimples in an orange peel."
+    },
+    "mod:photocraft-separate-texture:points.1": {
+      "h": "1469da6c73bd",
+      "en": "The command works on the whole visible pixel layer in an 8-bit RGB photo. It leaves the original underneath."
+    },
+    "mod:photocraft-separate-texture:howTo": {
+      "h": "781033c415f3",
+      "en": "Choose Image → Separate texture… and raise Radius until fine detail disappears from Tone. If large outlines appear in Texture, lower it before choosing Apply."
+    },
+    "mod:squoosh-choose-background:intro": {
+      "h": "48788eead341",
+      "en": "Composite a transparent image onto an exact hex color before encoding, so the exported file carries the background you chose."
+    },
+    "mod:squoosh-choose-background:points.0": {
+      "h": "e5369927f745",
+      "en": "The Background row shows only when the image has transparent pixels. Opaque photos do not show it."
+    },
+    "mod:squoosh-choose-background:points.1": {
+      "h": "b5265630446e",
+      "en": "Set the color with the swatch or a six digit hex value. Each output keeps its own background setting, so one side can stay transparent while the other gets the color."
+    },
+    "mod:squoosh-choose-background:points.2": {
+      "h": "db56ef3970db",
+      "en": "Turning Background off restores transparency for that output."
+    },
+    "mod:squoosh-choose-background:howTo": {
+      "h": "4e495d52a149",
+      "en": "Open a transparent image, turn on Background in the compress options, and set the color swatch or hex field, then export."
+    },
+    "mod:squoosh-crop-freely:intro": {
+      "h": "8fb2a13e7641",
+      "en": "Crop both Squoosh outputs to the part you want, then compare the two encoders on that same image. The crop stays reversible until you remove it."
+    },
+    "mod:squoosh-crop-freely:points.0": {
+      "h": "873123ae74d9",
+      "en": "You draw, move or resize the crop by edge or corner on the zoomed canvas, for both outputs at once."
+    },
+    "mod:squoosh-crop-freely:points.1": {
+      "h": "1f491d910fec",
+      "en": "You see the pixel size beside Crop before you commit, so you crop to an exact size."
+    },
+    "mod:squoosh-crop-freely:points.2": {
+      "h": "b9dca24d7ab0",
+      "en": "With Resize on, height follows the crop shape when you set the width."
+    },
+    "mod:squoosh-crop-freely:howTo": {
+      "h": "e8754f8f3b10",
+      "en": "In the Edit panel, click Crop, drag the frame, then press Enter or click Apply to keep it on both sides. Press Escape to cancel, or click Crop again, then Reset and Apply to bring back the whole photo."
+    },
+    "mod:squoosh-limit-size:intro": {
+      "h": "ff4c22b72eb3",
+      "en": "Set a file-size ceiling and Squoosh lowers quality until the export fits."
+    },
+    "mod:squoosh-limit-size:points.0": {
+      "h": "15785effaced",
+      "en": "Squoosh picks the highest quality that still fits your limit, for MozJPEG, lossy WebP or AVIF below quality 100."
+    },
+    "mod:squoosh-limit-size:points.1": {
+      "h": "c26626b5658b",
+      "en": "You set the limit in whole KB from 1 KB, where 1 KB is 1,000 bytes, and each side keeps its own target."
+    },
+    "mod:squoosh-limit-size:points.2": {
+      "h": "7cb7fd4a78f5",
+      "en": "If even the lowest quality exceeds the limit, you keep your current settings and can resize the image and try again."
+    },
+    "mod:squoosh-limit-size:howTo": {
+      "h": "ef4b1df5f111",
+      "en": "Choose MozJPEG, lossy WebP, or AVIF, enter Limit size in KB, and click Fit."
+    },
+    "mod:squoosh-presets:intro": {
+      "h": "9f706e1b8418",
+      "en": "Start from a named compression recipe instead of setting format and quality by hand."
+    },
+    "mod:squoosh-presets:points.0": {
+      "h": "5f1a7cb97a5c",
+      "en": "You start from a named recipe instead of setting format and quality by hand."
+    },
+    "mod:squoosh-presets:points.1": {
+      "h": "df523016010e",
+      "en": "Web hero means AVIF at quality 48, Avatar means WebP at 80, Social JPG means MozJPEG at 82 and Retina WebP means WebP at 90, while Tiny PNG uses OxiPNG with palette quantization on."
+    },
+    "mod:squoosh-presets:points.2": {
+      "h": "838595c3fd19",
+      "en": "You can fine-tune Quality on one side after picking a recipe, and recipes change the encoder and palette only, so your Resize settings and the picture's dimensions stay as they are."
+    },
+    "mod:squoosh-presets:howTo": {
+      "h": "4df383a7de29",
+      "en": "Open the Compression recipe menu beside Compress and pick Web hero, Avatar, Social JPG, Tiny PNG, or Retina WebP, then fine-tune Quality on that side only."
+    },
+    "mod:rustyfiles-compare-folders:intro": {
+      "h": "77d5116a0dd6",
+      "en": "See which files are missing or changed between two folders by comparing their contents. The comparison only reads files, so nothing is copied, moved, or deleted."
+    },
+    "mod:rustyfiles-compare-folders:points.0": {
+      "h": "40b32d409050",
+      "en": "Missing and content-changed files are listed across the two folders for you to review."
+    },
+    "mod:rustyfiles-compare-folders:points.1": {
+      "h": "8a480ab2e490",
+      "en": "You select a difference to reveal it in Finder and inspect it in place."
+    },
+    "mod:rustyfiles-compare-folders:howTo": {
+      "h": "cdc364effd6a",
+      "en": "Enable the mod, open Compare folders from the menu bar while the Store copy is active, and choose or drop two folders. Select a difference to reveal it in Finder."
+    },
+    "mod:storybook-viewport-bar:intro": {
+      "h": "1a7f6bbcba60",
+      "en": "Find a component that spills past the edge of a narrow screen before it reaches your app."
+    },
+    "mod:storybook-viewport-bar:points.0": {
+      "h": "1e84c0152a6c",
+      "en": "You can preview one story at 390 pixels, 768 pixels and full width without resizing the window."
+    },
+    "mod:storybook-viewport-bar:points.1": {
+      "h": "6440dd3cfe6a",
+      "en": "Check all three sizes for sideways scrolling, then switch to the size that needs work."
+    },
+    "mod:storybook-viewport-bar:howTo": {
+      "h": "52e0c5d6a30b",
+      "en": "Open a story in your local Storybook and choose Check fit in the toolbar."
+    },
+    "mod:univer-agent-mentions:intro": {
+      "h": "653dd25e272c",
+      "en": "Ask about a cell right in its comment thread, with @Claude or @ChatGPT, and read the answer where the question already is."
+    },
+    "mod:univer-agent-mentions:points.0": {
+      "h": "45b499dd9ad8",
+      "en": "Type @ to pick a connected agent by mouse or arrow keys, or type the full name; Escape dismisses the suggestions."
+    },
+    "mod:univer-agent-mentions:points.1": {
+      "h": "44889891c52d",
+      "en": "Each tagged agent receives the comment, sheet name, cell address, displayed value and formula, and can suggest a fix without changing cells."
+    },
+    "mod:univer-agent-mentions:points.2": {
+      "h": "443bf5e4a381",
+      "en": "Only posting a new comment or reply sends a request, and removing the mod leaves existing comments and answers in the workbook."
+    },
+    "mod:univer-agent-mentions:howTo": {
+      "h": "8cb46c4117a7",
+      "en": "Add a comment to a cell or reply in a thread and tag the agent, for example @Claude Why is Q4 revenue up by $83k?"
+    },
+    "mod:univer-compare-sheets:intro": {
+      "h": "b55620b98308",
+      "en": "See every value that changed between two versions of a sheet, with added and removed rows kept apart from plain price changes."
+    },
+    "mod:univer-compare-sheets:points.0": {
+      "h": "73fda7ae5694",
+      "en": "Rows are paired by an identifier you choose, such as a product code, and repeated identifiers pair up in order."
+    },
+    "mod:univer-compare-sheets:points.1": {
+      "h": "545f5a54f296",
+      "en": "The comparison uses calculated values and ignores formatting, and no new sheet is added when the values match."
+    },
+    "mod:univer-compare-sheets:points.2": {
+      "h": "82b145c34879",
+      "en": "Both source sheets stay intact, and one Undo removes the comparison sheet."
+    },
+    "mod:univer-compare-sheets:howTo": {
+      "h": "fd3cc802996c",
+      "en": "Right-click the original sheet tab and choose Compare sheets, then pick the revised sheet and the column that identifies each row."
+    },
+    "mod:univer-formula-auditor:intro": {
+      "h": "4295adf9a904",
+      "en": "Trace a wrong total back to the first input that went wrong, instead of guessing which cell in the chain to change."
+    },
+    "mod:univer-formula-auditor:points.0": {
+      "h": "63ff2dceac7d",
+      "en": "The sidebar shows the formula, its result and intermediate calculations, and Precedents and Dependents highlight the cells feeding or using the formula."
+    },
+    "mod:univer-formula-auditor:points.1": {
+      "h": "5798e45d4268",
+      "en": "Choose any address to follow the calculation across sheets, and edit a value to watch the result update."
+    },
+    "mod:univer-formula-auditor:points.2": {
+      "h": "65d2d9b6d9e8",
+      "en": "Auditing leaves values and formatting untouched. Highlights cover up to 64 references per group on the current sheet, with up to 24 intermediate steps; some expressions have no separate step."
+    },
+    "mod:univer-formula-auditor:howTo": {
+      "h": "b85171c8250f",
+      "en": "Select a cell and choose Formulas → Audit formulas, or right-click the cell and choose Audit formulas. Press Esc to clear the highlights."
+    },
+    "mod:univer-match-names:intro": {
+      "h": "f4b2f91040a3",
+      "en": "Pair the same company across two lists even when the names are spelled differently, and keep the uncertain pairs aside for a human look."
+    },
+    "mod:univer-match-names:points.0": {
+      "h": "c23cf78b1419",
+      "en": "Suffixes such as Inc. and LLC, punctuation, case and ampersands are normalized before names are scored against each other."
+    },
+    "mod:univer-match-names:points.1": {
+      "h": "740aaa91e962",
+      "en": "Clear matches, confidence percentages and borderline pairs marked Needs review, with their top candidates, land on a new Matched Names sheet."
+    },
+    "mod:univer-match-names:points.2": {
+      "h": "6b33a499aca9",
+      "en": "Neither source list is overwritten, and a single Undo removes the generated sheet."
+    },
+    "mod:univer-match-names:howTo": {
+      "h": "a617394fa4f8",
+      "en": "Select the first list, right-click and choose Match names, then pick the second list. Review the pairs marked Needs review before relying on them."
+    },
+    "mod:univer-split-rows:intro": {
+      "h": "02016460bc2e",
+      "en": "Turn a cell holding a whole list of names into one row per person, with the rest of the row repeated beside each name."
+    },
+    "mod:univer-split-rows:points.0": {
+      "h": "1c6ea36a24ae",
+      "en": "Commas, semicolons and line breaks separate items, and double quotes keep a name like “Lee, Kim” together."
+    },
+    "mod:univer-split-rows:points.1": {
+      "h": "6107db8b5ddc",
+      "en": "Rows without lists are kept once, and calculated values are copied beside each item."
+    },
+    "mod:univer-split-rows:points.2": {
+      "h": "38330d9287d9",
+      "en": "The original sheet stays intact, and Undo once removes the new sheet."
+    },
+    "mod:univer-split-rows:howTo": {
+      "h": "9396df344e86",
+      "en": "Select the column with the lists, right-click and choose Split rows. If several selected columns hold lists, pick the column to split."
+    },
+    "mod:univer-unpivot-columns:intro": {
+      "h": "f92188712a5c",
+      "en": "Turn twelve monthly columns into one clean row per month, with each customer’s details still attached to every row."
+    },
+    "mod:univer-unpivot-columns:points.0": {
+      "h": "056fa4607f47",
+      "en": "Columns left of the ones you unpivot stay attached as identifiers by default, and any column can be toggled before you create the sheet."
+    },
+    "mod:univer-unpivot-columns:points.1": {
+      "h": "fdffa1034947",
+      "en": "A live preview shows the shape of the result before anything is written."
+    },
+    "mod:univer-unpivot-columns:points.2": {
+      "h": "d55e381a3a94",
+      "en": "The new sheet has a frozen header row and keeps your number formats, the source sheet stays untouched, and one Undo removes the result."
+    },
+    "mod:univer-unpivot-columns:howTo": {
+      "h": "427d7612e02b",
+      "en": "Select the table and choose Unpivot columns from the context menu. Keep Item as the identifier, check the preview and click Create sheet."
+    },
+    "mod:zed-test-screenshot:intro": {
+      "h": "e493588a8ea8",
+      "en": "See what a failed screenshot test actually caught, right under the failing line, instead of opening the expected and actual pictures side by side yourself."
+    },
+    "mod:zed-test-screenshot:points.0": {
+      "h": "3663c5cd1689",
+      "en": "Drag across the picture to compare expected and actual, or show only the changed pixels so a missing button stands out."
+    },
+    "mod:zed-test-screenshot:points.1": {
+      "h": "6f1523038595",
+      "en": "Fix the page and run the test again, and the picture goes away when it passes."
+    },
+    "mod:zed-test-screenshot:points.2": {
+      "h": "cfd86a324651",
+      "en": "You need a Playwright project with saved reference screenshots, on an Apple silicon Mac."
+    },
+    "mod:zed-test-screenshot:howTo": {
+      "h": "e5bca9f01fae",
+      "en": "In a project with Playwright and saved reference screenshots, click the triangle next to a test. If the page has changed, the picture appears under the failing line."
+    },
+    "mod:zed-agent-tasks:intro": {
+      "h": "87b7da97fec6",
+      "en": "Keep the exact code you want to ask about, with its file name and line number attached, ready to hand to an assistant."
+    },
+    "mod:zed-agent-tasks:points.0": {
+      "h": "2735dc9e136b",
+      "en": "The saved copy carries where it came from, so a question later still points at the right lines."
+    },
+    "mod:zed-agent-tasks:howTo": {
+      "h": "30ca36577259",
+      "en": "Select code in the editor and save it with Ask from Zed; the copy includes the file name and line number."
+    },
+    "mod:zed-compare-syntax:intro": {
+      "h": "bbf72a702da3",
+      "en": "Read a code diff with the formatting noise taken out, so the one changed calculation is what you actually look at."
+    },
+    "mod:zed-compare-syntax:points.0": {
+      "h": "19edebecc44a",
+      "en": "You can ignore indentation, line wraps, quote style, optional semicolons, trailing commas and comment reflows."
+    },
+    "mod:zed-compare-syntax:points.1": {
+      "h": "11e8f964cdf1",
+      "en": "You can let it use Difftastic if you have it installed, or its built-in structural comparison for TypeScript, JavaScript, JSON, CSS, HTML and plain text otherwise."
+    },
+    "mod:zed-compare-syntax:points.2": {
+      "h": "2b44d052058b",
+      "en": "Turning the mod off in the Store removes its task, shortcut and helper while keeping your own Zed settings untouched."
+    },
+    "mod:zed-compare-syntax:howTo": {
+      "h": "c3bb2ef065ed",
+      "en": "Open a file with local edits and run Compare syntax from Zed’s task runner, or press Option+Shift+Command+D. Changes are reviewed against Git HEAD."
+    },
+    "mod:zed-open-workspace:intro": {
+      "h": "5dcb4ec7b169",
+      "en": "Open a VS Code workspace file once and get every local project folder together in one Zed window."
+    },
+    "mod:zed-open-workspace:points.0": {
+      "h": "b6f476a09c87",
+      "en": "You can use relative paths, ~/ paths and file:// links, and each folder opens only once."
+    },
+    "mod:zed-open-workspace:points.1": {
+      "h": "f6b39ce773d6",
+      "en": "Remote folders, missing paths and VS Code-only settings are skipped, so a mixed workspace still opens its local folders."
+    },
+    "mod:zed-open-workspace:points.2": {
+      "h": "2b44d052058b",
+      "en": "Turning the mod off in the Store removes its task, shortcut and helper while keeping your own Zed settings untouched."
+    },
+    "mod:zed-open-workspace:howTo": {
+      "h": "082a91cd5650",
+      "en": "Run Open workspace from Zed’s task runner, or press Option+Shift+Command+O, then choose a .code-workspace file."
+    },
+    "mod:zen-agent-split-view:intro": {
+      "h": "5ffcc1533cbb",
+      "en": "Keep Zen beside your full Agent-Native chat in one window, so a page and the conversation about it stay on screen together."
+    },
+    "mod:zen-agent-split-view:points.0": {
+      "h": "718f974a7bfe",
+      "en": "You can open it with one click instead of switching windows back and forth."
+    },
+    "mod:zen-agent-split-view:points.1": {
+      "h": "219bc84b49c6",
+      "en": "You need macOS window control for it."
+    },
+    "mod:zen-agent-split-view:howTo": {
+      "h": "f1786ecf11be",
+      "en": "Turn on Agent Split View, then open it to place Zen beside your Agent-Native chat."
+    },
+    "mod:zen-ask-my-tabs:intro": {
+      "h": "b5a653e4690d",
+      "en": "Ask your assistant about the pages you choose, and see exactly what will be shared before anything is sent."
+    },
+    "mod:zen-ask-my-tabs:points.0": {
+      "h": "664c51a86ddc",
+      "en": "Pick the tabs that matter instead of sharing your whole browsing session."
+    },
+    "mod:zen-ask-my-tabs:points.1": {
+      "h": "2acf0618e26b",
+      "en": "Edit what goes to the assistant before you send it."
+    },
+    "mod:zen-ask-my-tabs:howTo": {
+      "h": "58b2972ffd20",
+      "en": "Choose the pages to ask about, review exactly what will be shared, then send."
+    },
+    "mod:zen-link-scrolling:intro": {
+      "h": "df719c10dbf4",
+      "en": "Scroll two versions of a document together in split view, so the matching places stay lined up as you read."
+    },
+    "mod:zen-link-scrolling:points.0": {
+      "h": "b3931ccdd0b6",
+      "en": "Both sides move together instead of you scrolling each one back to the same spot."
+    },
+    "mod:zen-link-scrolling:howTo": {
+      "h": "fd2a4a8e657a",
+      "en": "Open the two versions in split view with Link scrolling on, then scroll either side."
+    },
+    "mod:zen-smart-history:intro": {
+      "h": "9cf43c86b1ee",
+      "en": "Find a past visit again by searching your history for one site within a date range, without opening the full history list."
+    },
+    "mod:zen-smart-history:points.0": {
+      "h": "87cd336d24c0",
+      "en": "Search runs from the keyboard against your browser history for that one site."
+    },
+    "mod:zen-smart-history:points.1": {
+      "h": "98de5900f7cc",
+      "en": "Narrowing by date range cuts a long history down to the visit you remember."
+    },
+    "mod:zen-smart-history:howTo": {
+      "h": "8173617c2f88",
+      "en": "Search your history for one site within a date range from the keyboard."
+    },
+    "mod:zen-snooze-tabs:intro": {
+      "h": "c2dd09593894",
+      "en": "Send a research tab away until tomorrow morning and have it back in its workspace when you are ready for it."
+    },
+    "mod:zen-snooze-tabs:points.0": {
+      "h": "9deef9899a44",
+      "en": "Choose Tomorrow 9 AM, Next week, or a custom date and time, and the tab leaves your workspace until it is due."
+    },
+    "mod:zen-snooze-tabs:points.1": {
+      "h": "527ed11bf2f0",
+      "en": "If you need the page sooner, find it in the snoozed list and choose Wake now."
+    },
+    "mod:zen-snooze-tabs:points.2": {
+      "h": "81ac7cc7247d",
+      "en": "An overdue tab reopens when Zen next starts, restoring its workspace session when it can. Save form entries before snoozing, and remember only an active, unpinned web page can be snoozed, to a time in the future."
+    },
+    "mod:zen-snooze-tabs:howTo": {
+      "h": "1ca7bb7c9a96",
+      "en": "Open Snooze tabs on the page you want to revisit and pick when it should come back."
+    },
+    "mod:zen-tab-cleanup:intro": {
+      "h": "c02ef0c7b920",
+      "en": "Close duplicate and idle tabs in one pass, and bring them back later when you actually need them."
+    },
+    "mod:zen-tab-cleanup:points.0": {
+      "h": "c19e30d5bfa9",
+      "en": "Duplicates and tabs you have left idle stop crowding the tab bar in a single cleanup."
+    },
+    "mod:zen-tab-cleanup:points.1": {
+      "h": "39c9d8bc104b",
+      "en": "Closed tabs can be restored later rather than lost."
+    },
+    "mod:zen-tab-cleanup:howTo": {
+      "h": "2bcf4591ded2",
+      "en": "Run Archive idle tabs to close duplicate and idle tabs in one pass."
+    },
+    "mod:zen-website-redesign:intro": {
+      "h": "e4f42975d05b",
+      "en": "Give one site its own reading style, with a type size and contrast that stay saved for that site."
+    },
+    "mod:zen-website-redesign:points.0": {
+      "h": "474da8522875",
+      "en": "The setting is per site, so one hard-to-read page gets bigger, higher-contrast text without changing every other site."
+    },
+    "mod:zen-website-redesign:howTo": {
+      "h": "a376c6bdc5f5",
+      "en": "Open the site, save its type size and contrast setting, and the style is kept for that site."
+    },
+    "mod:code-server-ask-selection:intro": {
+      "h": "364c597797ab",
+      "en": "Copy the code you selected, with its file name, in one step, ready to paste into a chat."
+    },
+    "mod:code-server-ask-selection:points.0": {
+      "h": "e427e2fa7431",
+      "en": "Works from the editor context menu or the Command Palette, and only runs when you have a selection."
+    },
+    "mod:code-server-ask-selection:points.1": {
+      "h": "95faad8ddf13",
+      "en": "If copying fails, a message tells you to check clipboard access and try again."
+    },
+    "mod:code-server-ask-selection:howTo": {
+      "h": "92cc40268873",
+      "en": "Select code, then run Ask about selected code from the context menu or Command Palette. Paste the result into chat."
+    },
+    "mod:code-server-modern-workbench:intro": {
+      "h": "cdba0b30f925",
+      "en": "Ask an agent about the code you are looking at without leaving it, and work in a window with the toolbar above the sidebar."
+    },
+    "mod:code-server-modern-workbench:points.0": {
+      "h": "8bc905249e67",
+      "en": "The question box opens right over your selection with a label naming the file and lines, so the agent knows exactly what you mean."
+    },
+    "mod:code-server-modern-workbench:points.1": {
+      "h": "263c96f24302",
+      "en": "Press Return to send the question to the Agents panel, and Esc closes the box without sending anything."
+    },
+    "mod:code-server-modern-workbench:howTo": {
+      "h": "200b891efe7c",
+      "en": "Select code and press Cmd+K (Ctrl+K on Windows and Linux). Type your question, check the file and line label, then press Return."
+    },
+    "mod:code-server-vertical-tabs:intro": {
+      "h": "9fd3aea06603",
+      "en": "Find the file you already have open from a vertical list in the sidebar, grouped by editor pane, instead of hunting through the editor tabs."
+    },
+    "mod:code-server-vertical-tabs:points.0": {
+      "h": "72bc2974dea7",
+      "en": "Type part of a filename in the filter and only matching open files stay in the list."
+    },
+    "mod:code-server-vertical-tabs:points.1": {
+      "h": "74056299cc9c",
+      "en": "Select an entry to jump straight to that file, with its editor group kept visible."
+    },
+    "mod:code-server-vertical-tabs:howTo": {
+      "h": "46229f097554",
+      "en": "Open the Tabs view in the sidebar, or toggle it with Option+Shift+V. Type in Filter open tabs to narrow the list, then select a file."
+    },
+    "mod:immich-library-shortcuts:intro": {
+      "h": "0a45ca73f154",
+      "en": "Jump between Photos, Albums and Favorites without reaching for the sidebar."
+    },
+    "mod:immich-library-shortcuts:points.0": {
+      "h": "17a16d5966ed",
+      "en": "You can also jump back to these views from Archive or Explore."
+    },
+    "mod:immich-library-shortcuts:points.1": {
+      "h": "f69bee6b9e60",
+      "en": "The shortcuts pause while you type, use a dialog or have photos selected."
+    },
+    "mod:immich-library-shortcuts:howTo": {
+      "h": "22fef50d035b",
+      "en": "Press Alt + Shift with 1 for Photos, 2 for Albums or 3 for Favorites."
+    },
+    "mod:immich-selection-focus:intro": {
+      "h": "3255850ee359",
+      "en": "See which photos you’ve picked in a crowded grid."
+    },
+    "mod:immich-selection-focus:points.0": {
+      "h": "92a4c10858e9",
+      "en": "Unselected thumbnails fade as soon as you select a photo."
+    },
+    "mod:immich-selection-focus:points.1": {
+      "h": "1f760d261307",
+      "en": "You can still see a dimmed photo clearly by pointing at it or moving keyboard focus to it."
+    },
+    "mod:immich-selection-focus:howTo": {
+      "h": "d861be5308c6",
+      "en": "Select a photo in the grid, then move across the other thumbnails to check your choices."
+    },
+    "mod:immich-thumbnail-privacy:intro": {
+      "h": "7dafdc885631",
+      "en": "Blur thumbnails while sharing your screen so you can reveal one photo at a time."
+    },
+    "mod:immich-thumbnail-privacy:points.0": {
+      "h": "f86346cff11f",
+      "en": "You can browse the grid without showing every picture at once."
+    },
+    "mod:immich-thumbnail-privacy:points.1": {
+      "h": "24f3a6cb79d5",
+      "en": "The blur only covers thumbnails. It doesn’t change or protect the original files."
+    },
+    "mod:immich-thumbnail-privacy:howTo": {
+      "h": "134e7696764d",
+      "en": "Point at a thumbnail or move keyboard focus to it to see the picture."
+    },
+    "mod:dbeaver-query-studio:intro": {
+      "h": "228ab5b1d5af",
+      "en": "Make more room for SQL and its results by hiding extra toolbar controls and icons."
+    },
+    "mod:dbeaver-query-studio:points.0": {
+      "h": "9878a64cee98",
+      "en": "Alternating row shading helps you follow one record across a wide grid."
+    },
+    "mod:dbeaver-query-studio:points.1": {
+      "h": "6a2672874eb9",
+      "en": "Right-aligned numbers make it easier to compare amounts down a column."
+    },
+    "mod:dbeaver-query-studio:howTo": {
+      "h": "69a9e5f31de4",
+      "en": "Restart DBeaver after changing Query studio to see the new layout."
+    },
+    "mod:syncthing-sync-help:intro": {
+      "h": "3fa9c48cf1e4",
+      "en": "Copy a sync report to share when something is wrong, after checking exactly what it contains."
+    },
+    "mod:syncthing-sync-help:points.0": {
+      "h": "dc88f2890cd9",
+      "en": "You can share the report without exposing folder names, paths or device IDs."
+    },
+    "mod:syncthing-sync-help:howTo": {
+      "h": "41a9ce937ace",
+      "en": "Open Help, review the report, then copy it."
+    },
+    "mod:appflowy-agent-mentions:intro": {
+      "h": "c2d97227ff31",
+      "en": "Tag @Claude or @ChatGPT at the end of a paragraph or on a selected passage, and get the reply right beside your note."
+    },
+    "mod:appflowy-agent-mentions:points.0": {
+      "h": "8c835777a6ab",
+      "en": "Only the chosen text and your question go to the local assistant thread, and you check the recipient and text before choosing Ask."
+    },
+    "mod:appflowy-agent-mentions:points.1": {
+      "h": "23e79fd06c0a",
+      "en": "Choose Copy reply or Insert below; Undo removes an inserted paragraph, and closing the dialog leaves your note untouched."
+    },
+    "mod:appflowy-agent-mentions:points.2": {
+      "h": "6d908cdcbf4a",
+      "en": "ChatGPT uses Codex when no assistant named ChatGPT is connected."
+    },
+    "mod:appflowy-agent-mentions:howTo": {
+      "h": "803652afb71a",
+      "en": "Type @ to pick a connected assistant, add your question, and press Command+Return. On a selection, highlight the passage first, then check the recipient and text and choose Ask."
+    },
+    "mod:comfyui-compare-workflows:intro": {
+      "h": "09c2782056e9",
+      "en": "Compare the open workflow with a saved JSON file and step through the matching differences. Seeds, steps, samplers and input links are checked node by node."
+    },
+    "mod:comfyui-compare-workflows:points.0": {
+      "h": "48bcf8864282",
+      "en": "The mod checks seed, steps and sampler values on nodes with the same ID and type in both files."
+    },
+    "mod:comfyui-compare-workflows:points.1": {
+      "h": "032447c86d1d",
+      "en": "It reports changed input links with current value against file value, so you can see what the other file changed."
+    },
+    "mod:comfyui-compare-workflows:points.2": {
+      "h": "bc300351ec51",
+      "en": "Previous and Next select and center each changed node in turn."
+    },
+    "mod:comfyui-compare-workflows:points.3": {
+      "h": "2126279b6752",
+      "en": "Other widget values are not compared, and nodes without a match are skipped."
+    },
+    "mod:comfyui-compare-workflows:howTo": {
+      "h": "1d521270f20f",
+      "en": "Open Workflow and choose Compare workflows, then pick the JSON file to compare. Use Previous and Next in the dialog to move through the changes."
+    },
+    "mod:excalidraw-run-diagram:intro": {
+      "h": "8294c4ac5bce",
+      "en": "Follow a pulse through a flowchart to see where each decision leads."
+    },
+    "mod:excalidraw-run-diagram:points.0": {
+      "h": "da17bf3164ba",
+      "en": "At a fork, the pulse follows both paths."
+    },
+    "mod:excalidraw-run-diagram:points.1": {
+      "h": "2f1ea7e9cd91",
+      "en": "Each shape passes the pulse on only once, so a loop won’t keep the animation running."
+    },
+    "mod:excalidraw-run-diagram:howTo": {
+      "h": "390fc5481de5",
+      "en": "Select a shape with an outgoing arrow and choose Run diagram from its context menu. Press Escape to stop."
+    },
+    "mod:excalidraw-select-branch:intro": {
+      "h": "7d862c4bbe0d",
+      "en": "Move one branch of a flowchart without pulling the rest of the diagram along."
+    },
+    "mod:excalidraw-select-branch:points.0": {
+      "h": "c05f2e86d766",
+      "en": "Attached arrows lead the selection from one box to the next."
+    },
+    "mod:excalidraw-select-branch:points.1": {
+      "h": "c2f5d82f3c1b",
+      "en": "The selection stops before a box shared with another branch."
+    },
+    "mod:excalidraw-select-branch:howTo": {
+      "h": "fd3cc623432c",
+      "en": "Right-click a single rectangle, diamond or ellipse with an outgoing arrow and choose Select branch. Drag the selection into place."
+    },
+    "mod:excalidraw-tidy-diagram:intro": {
+      "h": "1576ad69d452",
+      "en": "Straighten a tangled flowchart into rows without reconnecting its arrows by hand."
+    },
+    "mod:excalidraw-tidy-diagram:points.0": {
+      "h": "fcde681c4454",
+      "en": "Arrow direction tells the layout which shapes come first."
+    },
+    "mod:excalidraw-tidy-diagram:points.1": {
+      "h": "ef296abcb411",
+      "en": "If a box stays behind, undo the change and snap the arrow end to the box before trying again."
+    },
+    "mod:excalidraw-tidy-diagram:howTo": {
+      "h": "e3977bb26a4b",
+      "en": "Select the connected rectangles, diamonds or ellipses, then right-click and choose Tidy diagram."
+    },
+    "mod:gridcraft-compare-sheets:intro": {
+      "h": "b14d861b4762",
+      "en": "Spot what changed between two versions of a worksheet without scanning them row by row."
+    },
+    "mod:gridcraft-compare-sheets:points.0": {
+      "h": "70210fd9adb6",
+      "en": "You can see how many cells differ before you confirm the comparison."
+    },
+    "mod:gridcraft-compare-sheets:points.1": {
+      "h": "d7c9182bc921",
+      "en": "The grid highlights added, removed and changed values without changing the data. Hover over a difference to inspect it."
+    },
+    "mod:gridcraft-compare-sheets:howTo": {
+      "h": "10488a284233",
+      "en": "Choose Review → Compare Sheets and pick the sheet to compare with the active one."
+    },
+    "mod:gridcraft-unpivot-columns:intro": {
+      "h": "e89bbadd2ec5",
+      "en": "Turn a wide table into a list you can filter. For example, turn January and February sales columns into rows with a month and an amount."
+    },
+    "mod:gridcraft-unpivot-columns:points.0": {
+      "h": "2976f9c43a6e",
+      "en": "You can keep a product name beside every amount and name the two new columns Month and Sales."
+    },
+    "mod:gridcraft-unpivot-columns:points.1": {
+      "h": "966c2eea1e96",
+      "en": "The list opens on a new sheet. One undo removes it and leaves the original intact."
+    },
+    "mod:gridcraft-unpivot-columns:howTo": {
+      "h": "6b0ca68a3ca4",
+      "en": "Select the columns and choose Data → Unpivot Columns. Check which columns to keep as identifiers before you continue."
+    },
+    "mod:memos-carry-unfinished:intro": {
+      "h": "3e1430306827",
+      "en": "Start the next memo with only the tasks you didn’t finish, linked back to the memo they came from."
+    },
+    "mod:memos-carry-unfinished:points.0": {
+      "h": "554839b1c491",
+      "en": "You start from only the unchecked tasks; checked ones stay behind."
+    },
+    "mod:memos-carry-unfinished:howTo": {
+      "h": "7cc5caae3eb9",
+      "en": "Run Carry unfinished on a memo to copy its unchecked tasks into a new linked memo."
+    },
+    "mod:memos-split-headings:intro": {
+      "h": "7cb385917fe2",
+      "en": "Turn one long memo into a linked memo per Markdown heading, after reviewing what will be created."
+    },
+    "mod:memos-split-headings:points.0": {
+      "h": "d0e0e1b1362f",
+      "en": "You can open each heading as its own linked memo instead of scrolling one long memo."
+    },
+    "mod:memos-split-headings:howTo": {
+      "h": "2dab86cb976c",
+      "en": "Review the headings, then create a linked memo for each one."
+    },
+    "mod:openpencil-export-sets:intro": {
+      "h": "aa1834e67eae",
+      "en": "Add PNG at 1x, 2x and 3x plus SVG to every selected layer or frame in one click, then export all of them together in one ZIP."
+    },
+    "mod:openpencil-export-sets:points.0": {
+      "h": "27b17dbc97cb",
+      "en": "The check mark means every target already has the full set. Choose the preset again to remove only those four settings, and custom export settings stay in place."
+    },
+    "mod:openpencil-export-sets:points.1": {
+      "h": "e1f7c3993f87",
+      "en": "Clear the selection to cover the whole page. Undo restores the exact export settings from before the toggle, across the whole selection."
+    },
+    "mod:openpencil-export-sets:points.2": {
+      "h": "57178d2beff2",
+      "en": "The batch follows the first selected layer's visible export rows for every target."
+    },
+    "mod:openpencil-export-sets:howTo": {
+      "h": "c6ffddd97feb",
+      "en": "In Export, choose PNG 1x · 2x · 3x + SVG, then use the regular Export button to download the ZIP."
+    },
+    "mod:super-productivity-quick-capture:intro": {
+      "h": "c4b555ad7a83",
+      "en": "Open Quick capture from the plus button or keyboard and turn one typed line into a task with its date, project and duration. A preview shows the parsed result while you type."
+    },
+    "mod:super-productivity-quick-capture:points.0": {
+      "h": "df56497941b8",
+      "en": "Press Enter to save and Escape to cancel. Choose Undo within ten seconds to remove the new task."
+    },
+    "mod:super-productivity-quick-capture:points.1": {
+      "h": "887c223b5090",
+      "en": "Dates are English and use local time. Use a single word after # for an existing project, ignoring case; unknown or ambiguous names stay in the title."
+    },
+    "mod:super-productivity-quick-capture:points.2": {
+      "h": "636afb5f34ea",
+      "en": "Without a project the task goes to Inbox."
+    },
+    "mod:super-productivity-quick-capture:howTo": {
+      "h": "d40bf02d3003",
+      "en": "Click the plus in the top bar (Quick capture) or press Cmd+Shift+N on Mac or Ctrl+Shift+N elsewhere, type the line, and press Enter."
+    },
+    "mod:univer-highlight-duplicates:intro": {
+      "h": "62d1a837fa00",
+      "en": "Spot every repeated value or row in a selection, then copy clean data to a new sheet without picking duplicates out by hand."
+    },
+    "mod:univer-highlight-duplicates:points.0": {
+      "h": "933fec76974c",
+      "en": "Values mode finds repeats anywhere in the selection; Rows mode compares the selected columns together. Every occurrence is highlighted, including the first."
+    },
+    "mod:univer-highlight-duplicates:points.1": {
+      "h": "da759ec2c5c6",
+      "en": "You match repeats regardless of case and extra spaces; empty cells and rows don’t count, and numbers stay distinct from text."
+    },
+    "mod:univer-highlight-duplicates:points.2": {
+      "h": "f60babc68288",
+      "en": "Copy unique rows keeps the first of each distinct row, Trim extra spaces keeps every nonempty row, and the original sheet stays unchanged."
+    },
+    "mod:univer-highlight-duplicates:howTo": {
+      "h": "3d289636dd15",
+      "en": "Select cells and choose Highlight duplicates from the Data tab or the right-click menu. Press Esc or close the sidebar to clear the highlights."
+    },
+    "mod:univer-quick-pivot:intro": {
+      "h": "6a651c7967cb",
+      "en": "Total a table by two groupings, such as sales by region and month, onto a new sheet in a couple of choices."
+    },
+    "mod:univer-quick-pivot:points.0": {
+      "h": "ca620a1aee96",
+      "en": "Pick Rows, Columns, Values and Summarize by in the sidebar; choosing a field already in use swaps the two fields."
+    },
+    "mod:univer-quick-pivot:points.1": {
+      "h": "a83293386361",
+      "en": "Sum and Average skip nonnumeric entries, Count includes nonblank values, and rows missing a grouping label are skipped."
+    },
+    "mod:univer-quick-pivot:points.2": {
+      "h": "75af229af1a1",
+      "en": "The result is a snapshot: after editing the workbook, select the source again for a fresh summary. Undo once removes it."
+    },
+    "mod:univer-quick-pivot:howTo": {
+      "h": "7855315e4c64",
+      "en": "Select a table including its header row, right-click and choose Quick pivot, then select Update pivot."
+    },
+    "mod:zed-cursor-mode:intro": {
+      "h": "9444e5ba55c9",
+      "en": "Make Zed look and feel like Cursor: matte Cursor Dark Midnight and Cursor Light themes, with the keybindings your hands already know."
+    },
+    "mod:zed-cursor-mode:points.0": {
+      "h": "52247a4af43f",
+      "en": "Themes follow your system: Cursor Dark Midnight in dark mode and Cursor Light in light mode."
+    },
+    "mod:zed-cursor-mode:points.1": {
+      "h": "b2afe886d625",
+      "en": "The VS Code base keymap comes with Cursor shortcuts such as Cmd+P, Cmd+B, Cmd+J, Cmd+L and Cmd+K, without clashing with your own."
+    },
+    "mod:zed-cursor-mode:points.2": {
+      "h": "f40dadee7c43",
+      "en": "Turning the mod off restores your previous theme and keymap settings and leaves your other Zed mods and edits untouched."
+    },
+    "mod:zed-cursor-mode:howTo": {
+      "h": "81e769271085",
+      "en": "Turn on Cursor mode in the Store. Your previous theme, base keymap and personal edits are preserved underneath it."
+    },
+    "mod:syncthing-test-ignores:intro": {
+      "h": "bcd0627502d0",
+      "en": "See which ignore rule matches a path before you save it, instead of finding out from the next sync gone wrong."
+    },
+    "mod:syncthing-test-ignores:points.0": {
+      "h": "ce77e66034a0",
+      "en": "Paste relative paths into Ignore Patterns and the first matching rule is shown."
+    },
+    "mod:syncthing-test-ignores:howTo": {
+      "h": "ada7dc18437b",
+      "en": "Paste a relative path in Ignore Patterns to see the first matching rule before saving."
+    },
+    "mod:code-server-route-comments:intro": {
+      "h": "dd7146a50980",
+      "en": "Let an agent act on a review note you already wrote in the code, and inspect its targeted edit before it touches your file."
+    },
+    "mod:code-server-route-comments:points.0": {
+      "h": "d7df66ebf03d",
+      "en": "A // @Claude or // @ChatGPT note becomes a proposed edit scoped with document symbols, shown in a diff preview."
+    },
+    "mod:code-server-route-comments:points.1": {
+      "h": "0fe9226da444",
+      "en": "Apply reviewed edit accepts it and Discard reviewed edit throws it away, both from the editor title bar while reviewing."
+    },
+    "mod:code-server-route-comments:howTo": {
+      "h": "94fe5a9a78a6",
+      "en": "Write a // @Claude or // @ChatGPT note with your request, run it, then choose Apply reviewed edit or Discard reviewed edit."
+    },
+    "mod:immich-compare-details:intro": {
+      "h": "db64590eea32",
+      "en": "Compare the same detail in two photos side by side, even when you zoom in."
+    },
+    "mod:immich-compare-details:points.0": {
+      "h": "0bd461a7054e",
+      "en": "You can check whether a face is in focus in both shots by moving the two views together."
+    },
+    "mod:immich-compare-details:points.1": {
+      "h": "d8222a2b2dc6",
+      "en": "Double-click either photo to reset the view."
+    },
+    "mod:immich-compare-details:howTo": {
+      "h": "2bf88d0cfb4a",
+      "en": "Select two photos and choose Compare details from the selection menu. Scroll to zoom and drag to pan."
+    },
+    "mod:immich-rank-sharpness:intro": {
+      "h": "2623ae8d91e6",
+      "en": "Find a promising shot in a group of similar photos before you decide which ones to keep."
+    },
+    "mod:immich-rank-sharpness:points.0": {
+      "h": "de051e368075",
+      "en": "You can put the sharpest-looking previews first, then restore the original order."
+    },
+    "mod:immich-rank-sharpness:points.1": {
+      "h": "02398730fea5",
+      "en": "The ranking uses thumbnails, so check fine details in the full photos before deleting anything."
+    },
+    "mod:immich-rank-sharpness:howTo": {
+      "h": "37f2a9d80fe8",
+      "en": "Open Group options and choose Rank sharpness. Choose Restore original order to undo the sort."
+    },
+    "mod:posthog-pin-baseline:intro": {
+      "h": "58a5f384cdc3",
+      "en": "Pin the current values of loaded number tiles, refresh the dashboard, and see a signed change badge on each tile. The baseline stays in this dashboard view only and is never saved to the shared dashboard."
+    },
+    "mod:posthog-pin-baseline:points.0": {
+      "h": "ec6e3389a3b8",
+      "en": "Only loaded number tiles with numeric results are pinned. Charts and tiles loaded later stay unchanged."
+    },
+    "mod:posthog-pin-baseline:points.1": {
+      "h": "a32db668518c",
+      "en": "Each badge shows the change since pinning. Hover shows the pinned value."
+    },
+    "mod:posthog-pin-baseline:points.2": {
+      "h": "bf091a780e75",
+      "en": "Changing filters, variables or dates, closing the view, or choosing Clear baseline removes it."
+    },
+    "mod:posthog-pin-baseline:howTo": {
+      "h": "1c8ece2e7f50",
+      "en": "Wait for the number tiles to load, then choose Customize → Pin baseline, or Edit → Pin baseline when the Edit menu is visible. Refresh to compare, and choose Clear baseline to remove it."
+    },
+    "mod:univer-keep-latest:intro": {
+      "h": "3962ceee28fb",
+      "en": "Keep only the newest record for each ID, with older rows saved aside and anything doubtful sent to review instead of being guessed."
+    },
+    "mod:univer-keep-latest:points.0": {
+      "h": "a702f5d42c60",
+      "en": "Preview shows which records will be kept before you create anything; IDs match exactly, including case and value type."
+    },
+    "mod:univer-keep-latest:points.1": {
+      "h": "d1e3f153bbd1",
+      "en": "You can spot records tied on date, with invalid dates or no ID, in Review dates instead of guessing which is newest."
+    },
+    "mod:univer-keep-latest:points.2": {
+      "h": "3d3ddd87c7c7",
+      "en": "Create sheets copies values and formatting to Latest records and Excluded rows, the source stays intact, and one Undo removes all three result sheets."
+    },
+    "mod:univer-keep-latest:howTo": {
+      "h": "c8f229e3a1a2",
+      "en": "Select a table including its headers, right-click and choose Keep latest, pick the ID and date columns, then click Create sheets."
+    },
+    "mod:actual-budget-check-balances:intro": {
+      "h": "f569348f8b2f",
+      "en": "Catch an account balance that doesn’t match its transactions before importing a YNAB budget."
+    },
+    "mod:actual-budget-check-balances:points.0": {
+      "h": "d3c5a9ca5bb1",
+      "en": "The check reads a full plan JSON file up to 50 MB locally. It doesn’t import the plan."
+    },
+    "mod:actual-budget-check-balances:points.1": {
+      "h": "c391c82d5fb7",
+      "en": "You see accounts with differences first. The totals include opening balances and future transactions and count a split only once."
+    },
+    "mod:actual-budget-check-balances:howTo": {
+      "h": "92704759f62f",
+      "en": "Choose Import my budget → nYNAB → Check balances without importing and select the export."
+    },
+    "mod:actual-budget-find-repeats:intro": {
+      "h": "fa55b3135079",
+      "en": "Find payments and deposits you may have entered twice without deleting anything."
+    },
+    "mod:actual-budget-find-repeats:points.0": {
+      "h": "4a6cca0a3cf0",
+      "en": "Matches share an account, date, payee and amount."
+    },
+    "mod:actual-budget-find-repeats:points.1": {
+      "h": "412558eae86d",
+      "en": "Two identical payments can both be real. Check your receipts or bank statement before removing either one."
+    },
+    "mod:actual-budget-find-repeats:howTo": {
+      "h": "c4d736246f76",
+      "en": "Clear the search and filters, then choose Find possible duplicates in the account menu."
+    },
+    "mod:clips-copy-chapters:intro": {
+      "h": "41c7fcfd0b19",
+      "en": "Copy a chapter list with timestamps that match the edited video."
+    },
+    "mod:clips-copy-chapters:points.0": {
+      "h": "ce5f71db4c16",
+      "en": "You can paste the list straight into a video description without calculating new times after cuts."
+    },
+    "mod:clips-copy-chapters:points.1": {
+      "h": "307ead4bd026",
+      "en": "The list skips hidden chapters and adds an introduction at zero if the first chapter starts later."
+    },
+    "mod:clips-copy-chapters:howTo": {
+      "h": "629285a66d61",
+      "en": "Choose Copy chapters, review the timestamps and copy the list."
+    },
+    "mod:clips-loop-selection:intro": {
+      "h": "088149e42471",
+      "en": "Replay a tricky line of speech without dragging the playhead back each time."
+    },
+    "mod:clips-loop-selection:points.0": {
+      "h": "47b677e8003e",
+      "en": "You can mark the passage by selecting its words in the transcript."
+    },
+    "mod:clips-loop-selection:points.1": {
+      "h": "5d4c547d086f",
+      "en": "Playback returns to the first selected word each time the passage ends."
+    },
+    "mod:clips-loop-selection:howTo": {
+      "h": "45535b9d86da",
+      "en": "Select the words and choose Loop selection. Press Escape to stop."
+    },
+    "mod:design-check-tap-zones:intro": {
+      "h": "c184dd47ae3b",
+      "en": "Highlight touch targets that are too small or overlap each other, so a phone layout doesn’t hide the problem until testing."
+    },
+    "mod:design-check-tap-zones:points.0": {
+      "h": "dbe720cb0925",
+      "en": "You see only the flagged targets highlighted, so the rest of the screen stays readable."
+    },
+    "mod:design-check-tap-zones:howTo": {
+      "h": "b85606503f38",
+      "en": "Turn on Check tap zones in the preview checks to highlight small or overlapping touch targets."
+    },
+    "mod:design-stress-text:intro": {
+      "h": "9fb25e45d554",
+      "en": "See whether labels still fit when they grow by about 35%, the way translated text often does, without changing your design."
+    },
+    "mod:design-stress-text:points.0": {
+      "h": "a82162c91ffe",
+      "en": "The expansion is a preview only; your design itself is not changed."
+    },
+    "mod:design-stress-text:howTo": {
+      "h": "62a010d85f9b",
+      "en": "Turn on Stress text in the preview checks to expand labels by 35% and look for clipping or wrapping."
+    },
+    "mod:drawdb-copy-join:intro": {
+      "h": "0f7fce7037e4",
+      "en": "Get the shortest SQL join between two tables in the diagram, including through intermediate tables when needed. You copy the result to use in your own query."
+    },
+    "mod:drawdb-copy-join:points.0": {
+      "h": "eae3ced783b2",
+      "en": "The mod builds the FROM and JOIN clauses along the shortest foreign key path between your two tables."
+    },
+    "mod:drawdb-copy-join:points.1": {
+      "h": "74c92e35fa7a",
+      "en": "If several shortest paths tie, choose the foreign key to follow. Parallel keys are listed separately."
+    },
+    "mod:drawdb-copy-join:points.2": {
+      "h": "cd9582ad9568",
+      "en": "Identifier quoting follows the database set in your diagram."
+    },
+    "mod:drawdb-copy-join:points.3": {
+      "h": "e09b427d6f3c",
+      "en": "If no foreign key path connects the tables, the dialog says so and offers nothing to copy."
+    },
+    "mod:drawdb-copy-join:howTo": {
+      "h": "ca7da2bdced1",
+      "en": "Open Copy join, choose the From table and To table, and pick a foreign key path if asked. Click Copy SQL."
+    },
+    "mod:drawdb-find-unindexed-keys:intro": {
+      "h": "4e27b38cfabc",
+      "en": "List foreign keys that lack a matching index, with the child columns and the parent table each one references. An index counts only if it starts with the foreign key columns, in order."
+    },
+    "mod:drawdb-find-unindexed-keys:points.0": {
+      "h": "3a30a1a035eb",
+      "en": "The header counts the gaps, for example how many of the diagram foreign keys lack a matching index."
+    },
+    "mod:drawdb-find-unindexed-keys:points.1": {
+      "h": "71d38a496969",
+      "en": "Each gap names the child table and columns to index, and the parent table referenced."
+    },
+    "mod:drawdb-find-unindexed-keys:points.2": {
+      "h": "872e294f8de7",
+      "en": "If every key is covered, the dialog says so. If the diagram has no foreign keys, it says there is nothing to check."
+    },
+    "mod:drawdb-find-unindexed-keys:howTo": {
+      "h": "a9ab67b54353",
+      "en": "Open Find unindexed keys to see the list. Create each missing index starting with the listed columns, in the listed order."
+    },
+    "mod:stackedit-paste-table:intro": {
+      "h": "55f2bff79138",
+      "en": "Paste spreadsheet cells into a Markdown document without typing the table separators."
+    },
+    "mod:stackedit-paste-table:points.0": {
+      "h": "269af4663313",
+      "en": "The first row becomes the header and line breaks stay inside their cells."
+    },
+    "mod:stackedit-paste-table:points.1": {
+      "h": "542c722e2bad",
+      "en": "Ordinary text stays as it is. For a table, copy a rectangle with at least two rows and two columns."
+    },
+    "mod:stackedit-paste-table:howTo": {
+      "h": "1d139324f617",
+      "en": "Copy the range from a spreadsheet and paste it into the StackEdit editor."
+    },
+    "mod:stackedit-check-anchors:intro": {
+      "h": "a0f441a14b0c",
+      "en": "Find links that stopped working after you renamed a heading."
+    },
+    "mod:stackedit-check-anchors:points.0": {
+      "h": "7bc3cdb6f03f",
+      "en": "You can jump from a broken link in the list to the spot that needs editing."
+    },
+    "mod:stackedit-check-anchors:points.1": {
+      "h": "3d82ebc9823f",
+      "en": "The check only covers links to sections in the current preview."
+    },
+    "mod:stackedit-check-anchors:howTo": {
+      "h": "3bb9860e6a92",
+      "en": "Right-click a section link in the preview and choose Check anchors."
+    },
+    "mod:mermaid-rename-node:intro": {
+      "h": "9660f825a395",
+      "en": "Rename a flowchart node ID only after seeing every line that will change."
+    },
+    "mod:mermaid-rename-node:points.0": {
+      "h": "3316607e7d47",
+      "en": "The preview lists each affected line before anything is renamed."
+    },
+    "mod:mermaid-rename-node:howTo": {
+      "h": "daa3cab87d49",
+      "en": "Start the rename and review every affected line before confirming."
+    },
+    "mod:mermaid-number-edges:intro": {
+      "h": "8c2dd72df824",
+      "en": "Click the number beside a flowchart arrow to jump straight to that arrow’s line of code."
+    },
+    "mod:mermaid-number-edges:points.0": {
+      "h": "b6ed9db7e1b2",
+      "en": "You no longer have to search the source for the arrow you clicked."
+    },
+    "mod:mermaid-number-edges:howTo": {
+      "h": "965b1b8ba737",
+      "en": "Click the number beside a flowchart arrow to jump to its line of code."
+    },
+    "mod:plannotator-check-overlaps:intro": {
+      "h": "d3cd229dac0c",
+      "en": "Find draft edits that conflict on the same words before you send feedback. Only conflicts involving a deletion are flagged, since comments may overlap each other freely."
+    },
+    "mod:plannotator-check-overlaps:points.0": {
+      "h": "836ecbf6f76d",
+      "en": "A button in the annotations panel header shows how many conflicting pairs there are."
+    },
+    "mod:plannotator-check-overlaps:points.1": {
+      "h": "c72fbc6e0287",
+      "en": "Clicking it moves through each pair, underlining the shared words and outlining both annotation cards."
+    },
+    "mod:plannotator-check-overlaps:points.2": {
+      "h": "3b62438224ad",
+      "en": "Press Escape to clear the highlight."
+    },
+    "mod:plannotator-check-overlaps:points.3": {
+      "h": "d9b2771141c8",
+      "en": "Works only with the pinned Plannotator version this mod targets. Other releases show no control."
+    },
+    "mod:plannotator-check-overlaps:howTo": {
+      "h": "86f00b513cba",
+      "en": "Open the annotations panel and click the Check overlaps button to move from pair to pair."
+    },
+    "mod:plannotator-check-anchors:intro": {
+      "h": "fed6fd543d60",
+      "en": "Find links in the plan Markdown that go nowhere and jump straight to each one. This covers dead heading anchors and missing relative file links; external links are skipped."
+    },
+    "mod:plannotator-check-anchors:points.0": {
+      "h": "441881a05b72",
+      "en": "A button shows how many dead links were found."
+    },
+    "mod:plannotator-check-anchors:points.1": {
+      "h": "b8b73ee08b17",
+      "en": "Clicking it selects the next dead link in the Markdown editor and scrolls to it."
+    },
+    "mod:plannotator-check-anchors:points.2": {
+      "h": "14b654962a62",
+      "en": "Links inside code are ignored, and heading anchors are matched in GitHub style."
+    },
+    "mod:plannotator-check-anchors:points.3": {
+      "h": "d9b2771141c8",
+      "en": "Works only with the pinned Plannotator version this mod targets. Other releases show no control."
+    },
+    "mod:plannotator-check-anchors:howTo": {
+      "h": "894e42929e7e",
+      "en": "Click the Check anchors button to move through the dead links one by one."
+    },
+    "mod:open-webui-compare-answers:intro": {
+      "h": "cd0fdb51b3e2",
+      "en": "See exactly what changed between two answers to the same prompt."
+    },
+    "mod:open-webui-compare-answers:points.0": {
+      "h": "25830e80bae9",
+      "en": "Compare words to spot a small wording change or switch to lines to review a longer rewrite."
+    },
+    "mod:open-webui-compare-answers:points.1": {
+      "h": "13b408ec529b",
+      "en": "You can pick which other reply to compare without copying either answer out of the chat."
+    },
+    "mod:open-webui-compare-answers:howTo": {
+      "h": "c82690f07efa",
+      "en": "Save the chat, choose Compare answers beside a reply and pick another reply under Compare with."
+    },
+    "mod:open-webui-collect-code:intro": {
+      "h": "79d0b5db7ba9",
+      "en": "Save all the code blocks in one reply as a single Markdown file."
+    },
+    "mod:open-webui-collect-code:points.0": {
+      "h": "8a1fcf5de7a7",
+      "en": "The blocks stay in the order you read them, so setup commands and examples stay together."
+    },
+    "mod:open-webui-collect-code:points.1": {
+      "h": "de228c7d3479",
+      "en": "Numbered headings help you find each block, with file extensions based on the language labels."
+    },
+    "mod:open-webui-collect-code:howTo": {
+      "h": "baafef384cfe",
+      "en": "Choose Collect code on a reply that contains code blocks."
+    },
+    "mod:svgedit-select-matching-paint:intro": {
+      "h": "348e5b8971d5",
+      "en": "Select a shape, then select every other visible, unlocked shape that uses the same solid fill or outline color. Shapes with gradients, inherited paint or no solid paint are not matched."
+    },
+    "mod:svgedit-select-matching-paint:points.0": {
+      "h": "df2bec367651",
+      "en": "If the selected shape has both a solid fill and a solid stroke, choose Matching fill or Matching stroke."
+    },
+    "mod:svgedit-select-matching-paint:points.1": {
+      "h": "b08be51342db",
+      "en": "Matches use the exact explicit solid color; gradients, none, transparent and inherited values are excluded."
+    },
+    "mod:svgedit-select-matching-paint:points.2": {
+      "h": "478c45472977",
+      "en": "Locked, hidden, zero-opacity shapes and shapes inside defs, clips, masks, patterns, gradients, markers or symbols are left out."
+    },
+    "mod:svgedit-select-matching-paint:howTo": {
+      "h": "ab940e449fc4",
+      "en": "Select a shape with a solid fill or stroke, then choose Select matching paint from the main menu or the canvas context menu."
+    },
+    "mod:graphviz-trace-branch:intro": {
+      "h": "707aadf6d094",
+      "en": "See which rendered nodes a chosen node can never reach, without rewriting your DOT source."
+    },
+    "mod:graphviz-trace-branch:points.0": {
+      "h": "12a8679d380a",
+      "en": "Unreachable nodes dim in place, and Escape clears the trace."
+    },
+    "mod:graphviz-trace-branch:howTo": {
+      "h": "bbd09f821c39",
+      "en": "Right-click any rendered node to dim unreachable nodes. Press Escape to clear."
+    },
+    "mod:graphviz-shortest-route:intro": {
+      "h": "ee4c0a895495",
+      "en": "See the route with the fewest edges between two nodes, highlighted on the rendered graph."
+    },
+    "mod:graphviz-shortest-route:points.0": {
+      "h": "1f22e6f6f1fc",
+      "en": "You pick the start node and destination right on the diagram."
+    },
+    "mod:graphviz-shortest-route:howTo": {
+      "h": "986730bb02cc",
+      "en": "Right-click a start node, click a destination, and the shortest route is highlighted."
+    },
+    "mod:jsoncrack-create-patch:intro": {
+      "h": "e9dd9650976c",
+      "en": "Turn a current JSON document and a pasted target version into a standard RFC 6902 JSON Patch. The patch lists add, remove and replace operations you can reuse in other tools."
+    },
+    "mod:jsoncrack-create-patch:points.0": {
+      "h": "7e4a06c58820",
+      "en": "You see a live operation count and patch preview as you edit the target JSON."
+    },
+    "mod:jsoncrack-create-patch:points.1": {
+      "h": "afde367cbe3a",
+      "en": "Copy the patch to the clipboard or download it as patch.json."
+    },
+    "mod:jsoncrack-create-patch:points.2": {
+      "h": "fd5ed9607c24",
+      "en": "Identical documents produce an empty patch, and invalid JSON in either pane shows an error instead of a patch."
+    },
+    "mod:jsoncrack-create-patch:howTo": {
+      "h": "00f6abfeab2d",
+      "en": "Choose Create patch in the Tools menu, paste the target JSON, then use Copy patch or Download patch.json."
+    },
+    "mod:jsoncrack-find-outliers:intro": {
+      "h": "be2df0946f91",
+      "en": "Right-click an array of objects to find entries that break the pattern of the rest. Each result names the missing, extra or mistyped keys before you jump to it."
+    },
+    "mod:jsoncrack-find-outliers:points.0": {
+      "h": "7c2812ea49b3",
+      "en": "Flags missing keys held by most objects, extra keys held by only a few, and values whose type differs from the usual type for that key. The array needs at least two objects to compare."
+    },
+    "mod:jsoncrack-find-outliers:points.1": {
+      "h": "cdf1bdaf3f78",
+      "en": "The bar steps through results with Prev and Next and shows the array path, index and reason for each one."
+    },
+    "mod:jsoncrack-find-outliers:points.2": {
+      "h": "99a5c33235e1",
+      "en": "Escape removes the highlight and bar without changing the document."
+    },
+    "mod:jsoncrack-find-outliers:howTo": {
+      "h": "e81c81cb4f1f",
+      "en": "Right-click an array in the graph or editor and choose Find outliers, or Find outliers in the array to limit the check to that array. Press Escape to clear."
+    },
+    "mod:dbeaver-compare-results:intro": {
+      "h": "568e44724484",
+      "en": "Find added, removed and changed values across two open query results without running either query again."
+    },
+    "mod:dbeaver-compare-results:points.0": {
+      "h": "d8ff08ef711f",
+      "en": "Match rows by a column whose values are unique and never empty in either result."
+    },
+    "mod:dbeaver-compare-results:points.1": {
+      "h": "cc8b506d3a4b",
+      "en": "The comparison is read-only. If a grid has loaded only some rows, the comparison covers only those rows."
+    },
+    "mod:dbeaver-compare-results:howTo": {
+      "h": "ad8fb77f74f3",
+      "en": "Right-click the starting grid and choose Compare results. Pick the other result and the key column."
+    },
+    "mod:figcraft-check-tap-zones:intro": {
+      "h": "2dc74a797122",
+      "en": "Audit a prototype’s tap targets before anyone tests it, and jump straight to the ones that are too small or colliding."
+    },
+    "mod:figcraft-check-tap-zones:points.0": {
+      "h": "6b62dc1f0432",
+      "en": "Set the minimum target size to 44 px or 48 px; only undersized hotspots and overlaps where the minimum hit areas collide are highlighted."
+    },
+    "mod:figcraft-check-tap-zones:points.1": {
+      "h": "d04da2fe66eb",
+      "en": "Click a flagged hotspot or pair, or step with Previous and Next, to jump to it on the canvas."
+    },
+    "mod:figcraft-check-tap-zones:points.2": {
+      "h": "64f51dd5bcac",
+      "en": "Clearing the check leaves your document and undo history untouched."
+    },
+    "mod:figcraft-check-tap-zones:howTo": {
+      "h": "1831e0544dbb",
+      "en": "In Dev Mode under Inspect → Measurements, choose Check tap zones. Press Escape to clear the outlines."
+    },
+    "mod:openpencil-preview-breakpoints:intro": {
+      "h": "c65497acbc83",
+      "en": "Compare one auto-layout frame at phone, tablet and desktop widths side by side, before a button wraps or stacks badly."
+    },
+    "mod:openpencil-preview-breakpoints:points.0": {
+      "h": "a22b7681c925",
+      "en": "You see one auto-layout frame at phone (390 px), tablet (768 px) and desktop (1280 px) widths side by side, using your current text, fonts and layout rules."
+    },
+    "mod:openpencil-preview-breakpoints:points.1": {
+      "h": "2963d26f4155",
+      "en": "You can see exactly where the layout wraps or stacks badly at each width before you ship it."
+    },
+    "mod:openpencil-preview-breakpoints:points.2": {
+      "h": "c61bb359c11c",
+      "en": "The preview leaves the file, exports and undo history unchanged, and you scroll across to see all three on a smaller screen."
+    },
+    "mod:openpencil-preview-breakpoints:points.3": {
+      "h": "2731f0ab9fdb",
+      "en": "It needs one selected auto-layout frame; press Escape to return to editing."
+    },
+    "mod:openpencil-preview-breakpoints:howTo": {
+      "h": "094609c975c4",
+      "en": "Select one auto-layout frame and choose View → Preview breakpoints. Press Escape to return to editing."
+    },
+    "mod:openslide-speaker-teleprompter:intro": {
+      "h": "0ed280e33b36",
+      "en": "Read your speaker notes in a scrolling view while the current slide, the next slide and elapsed time stay in view. This window shows your notes, so present to others from a separate audience view."
+    },
+    "mod:openslide-speaker-teleprompter:points.0": {
+      "h": "8a8038cce836",
+      "en": "You adjust the note text from 20 to 72 px and scroll by hand or with Auto-scroll at 1x, 1.5x, 2x or 0.5x."
+    },
+    "mod:openslide-speaker-teleprompter:points.1": {
+      "h": "da780dbd8858",
+      "en": "Pause stops the scrolling without stopping the elapsed timer, so your timing keeps running while you catch up."
+    },
+    "mod:openslide-speaker-teleprompter:points.2": {
+      "h": "d65d32f80f10",
+      "en": "You move with the arrow keys or slide buttons, then Exit or Escape returns you to the editor at your starting slide."
+    },
+    "mod:openslide-speaker-teleprompter:howTo": {
+      "h": "e8a4ae4a1a22",
+      "en": "Add speaker notes to your slides, then choose Present → Speaker teleprompter from the arrow beside Present."
+    },
+    "mod:hyperframes-zoom-clicks:intro": {
+      "h": "312bac9844f8",
+      "en": "Turn a recording click log into zoom keyframes that move in on each clicked control. You supply the log in a set format, and existing position, scale or rotation edits on the recording must be removed first."
+    },
+    "mod:hyperframes-zoom-clicks:points.0": {
+      "h": "28e3113f0078",
+      "en": "You supply a JSON array with numeric time, x and y fields, or a CSV with header time,x,y, up to 20,000 rows."
+    },
+    "mod:hyperframes-zoom-clicks:points.1": {
+      "h": "bfb93bd69ab2",
+      "en": "Times are seconds from the start of the original recording and coordinates are pixels from its top-left corner; trimmed or retimed clips use their visible source range."
+    },
+    "mod:hyperframes-zoom-clicks:points.2": {
+      "h": "17708cc29439",
+      "en": "Rapid clicks within 0.85 seconds share one zoom centered on the first click, and clicks outside the visible range are skipped."
+    },
+    "mod:hyperframes-zoom-clicks:points.3": {
+      "h": "7081e9cb852f",
+      "en": "Studio Undo removes the whole import in one step."
+    },
+    "mod:hyperframes-zoom-clicks:howTo": {
+      "h": "1f98acb23e02",
+      "en": "Select a recording, right-click its clip or a keyframe, choose Zoom clicks…, then select the click log saved alongside the recording."
+    },
+    "mod:pdfcraft-interleave-scans:intro": {
+      "h": "3ba5e125e0d7",
+      "en": "Turn separate scans of the fronts and backs into one PDF in reading order."
+    },
+    "mod:pdfcraft-interleave-scans:points.0": {
+      "h": "ad01c4f2402d",
+      "en": "If the backs came out last page first, the default setting reverses them for you."
+    },
+    "mod:pdfcraft-interleave-scans:points.1": {
+      "h": "c00c96f641a4",
+      "en": "Check the alternating thumbnails before combining. Extra pages from the longer stack go at the end."
+    },
+    "mod:pdfcraft-interleave-scans:howTo": {
+      "h": "9adef328d5ac",
+      "en": "Add both scans in Combine files and choose Order → Interleave scans."
+    },
+    "mod:pdfcraft-split-spreads:intro": {
+      "h": "b9b02284c388",
+      "en": "Turn a scan of an open book into a PDF you can read one page at a time."
+    },
+    "mod:pdfcraft-split-spreads:points.0": {
+      "h": "05ed415192c4",
+      "en": "Drag the divider onto the binding and check the same cut on several spreads."
+    },
+    "mod:pdfcraft-split-spreads:points.1": {
+      "h": "664b0774cf8b",
+      "en": "Pick left-to-right or right-to-left reading order. The original PDF stays intact."
+    },
+    "mod:pdfcraft-split-spreads:howTo": {
+      "h": "70061f967fd8",
+      "en": "In Organize pages, open More beside Crop pages and choose Split spreads."
+    },
+    "mod:jspaint-mirror-brush:intro": {
+      "h": "0bce556a62c9",
+      "en": "Draw both wings of a butterfly with one brush stroke."
+    },
+    "mod:jspaint-mirror-brush:points.0": {
+      "h": "11a153269830",
+      "en": "You can mirror left to right, top to bottom or both at once for a four-way pattern."
+    },
+    "mod:jspaint-mirror-brush:points.1": {
+      "h": "ac281f0bdff7",
+      "en": "A dashed guide shows where the strokes will meet. One undo removes all the copies of a stroke."
+    },
+    "mod:jspaint-mirror-brush:howTo": {
+      "h": "6dc4eb2041ed",
+      "en": "Select Brush and turn on Mirror Horizontal, Mirror Vertical or both in the brush options."
+    },
+    "mod:jspaint-tile-preview:intro": {
+      "h": "c2729c834abf",
+      "en": "See where the edges of a repeating pattern fail to line up while you paint."
+    },
+    "mod:jspaint-tile-preview:points.0": {
+      "h": "c26942a37338",
+      "en": "Paint on the center tile and watch all eight neighbors update."
+    },
+    "mod:jspaint-tile-preview:points.1": {
+      "h": "bc3e03210291",
+      "en": "The preview leaves the canvas size alone, so saving gives you the original tile with your edits."
+    },
+    "mod:jspaint-tile-preview:howTo": {
+      "h": "5ae26717cf68",
+      "en": "Choose View → Tile Preview. Press Escape to return to the usual canvas."
+    },
+    "mod:deckcraft-estimate-pacing:intro": {
+      "h": "a3cb42368d7d",
+      "en": "See which slides take longer to present than the time you set for them, before you run long in front of people."
+    },
+    "mod:deckcraft-estimate-pacing:points.0": {
+      "h": "b4d8237f275b",
+      "en": "You can see the basis for each result: 130 words per minute, with one minute allowed for an untimed slide."
+    },
+    "mod:deckcraft-estimate-pacing:points.1": {
+      "h": "124fed03dc3c",
+      "en": "Choose a result to open its speaker notes, and step between results with Previous and Next."
+    },
+    "mod:deckcraft-estimate-pacing:points.2": {
+      "h": "a090a0643c4e",
+      "en": "The check makes no edits; run it again after editing your notes."
+    },
+    "mod:deckcraft-estimate-pacing:howTo": {
+      "h": "c2343d668984",
+      "en": "Right-click in speaker notes or choose Slide Show → Estimate pacing. Press Esc to return to your original selection."
+    },
+    "mod:deckcraft-flag-overflow:intro": {
+      "h": "15592653f449",
+      "en": "Jump to the text boxes that still spill past their edges after auto-fit has shrunk everything it can."
+    },
+    "mod:deckcraft-flag-overflow:points.0": {
+      "h": "6c6547217228",
+      "en": "The check uses the laid-out lines and the actual text frame after auto-fit, and selecting a result opens that text box on its slide."
+    },
+    "mod:deckcraft-flag-overflow:points.1": {
+      "h": "b1dd1a7730b4",
+      "en": "It makes no edits; run it again after changing text or box sizes."
+    },
+    "mod:deckcraft-flag-overflow:howTo": {
+      "h": "f62f3eb4705c",
+      "en": "Open Slide Sorter → Flag overflow. Press Esc to return to your original selection."
+    },
+    "mod:wordcraft-check-acronyms:intro": {
+      "h": "8e943fdc2789",
+      "en": "List short uppercase terms whose first use has no matching spelled-out form in adjacent parentheses. Select a result to jump to that first use and review it in context."
+    },
+    "mod:wordcraft-check-acronyms:points.0": {
+      "h": "656eb9aba5c6",
+      "en": "Recognizes definitions in either order, such as service level agreement (SLA) and SLA (service level agreement)."
+    },
+    "mod:wordcraft-check-acronyms:points.1": {
+      "h": "9651f41180d6",
+      "en": "Only the first use of each term is listed, and all-caps lines such as headings are skipped."
+    },
+    "mod:wordcraft-check-acronyms:points.2": {
+      "h": "0f4a527ef914",
+      "en": "Review each suggestion in context, because only a definition in adjacent parentheses counts as spelled out."
+    },
+    "mod:wordcraft-check-acronyms:points.3": {
+      "h": "38fdd346ffa9",
+      "en": "No edits are made, and Escape restores your original selection."
+    },
+    "mod:wordcraft-check-acronyms:howTo": {
+      "h": "26937040d51b",
+      "en": "Choose Review → Check acronyms, then select a result or use Previous and Next to highlight its first use. Press Escape to return to your original selection."
+    },
+    "mod:designcraft-size-cover:intro": {
+      "h": "763f2616fbda",
+      "en": "Work out how wide to make a book cover so the front, spine and back fit together."
+    },
+    "mod:designcraft-size-cover:points.0": {
+      "h": "91e12d3290fe",
+      "en": "You can copy the full dimensions and fold positions for your printer without changing the book interior."
+    },
+    "mod:designcraft-size-cover:points.1": {
+      "h": "04767a072696",
+      "en": "The estimate assumes a perfect-bound book with one trim size. Confirm the binding allowances with your printer."
+    },
+    "mod:designcraft-size-cover:howTo": {
+      "h": "279477647163",
+      "en": "Open the interior document and choose Layout → Size cover. Enter the thickness of one sheet and the bleed."
+    },
+    "mod:designcraft-weigh-copies:intro": {
+      "h": "1f63b6f50c2a",
+      "en": "Estimate how much paper you’ll carry for one booklet or a whole print run."
+    },
+    "mod:designcraft-weigh-copies:points.0": {
+      "h": "e73c5c87be19",
+      "en": "You can compare one-sided and two-sided printing using the actual page sizes. An odd final page still uses a sheet."
+    },
+    "mod:designcraft-weigh-copies:points.1": {
+      "h": "d66d0b125924",
+      "en": "The estimate leaves out ink, binding and packaging."
+    },
+    "mod:designcraft-weigh-copies:howTo": {
+      "h": "c73c91be3eb5",
+      "en": "Choose Layout → Weigh copies and enter the paper weight in grams per square meter, the number of copies and the sides to print."
+    },
+    "mod:cadcraft-total-paths:intro": {
+      "h": "af166a7c6c44",
+      "en": "Add up path lengths by layer and copy the totals for a cutting estimate, without measuring objects one at a time."
+    },
+    "mod:cadcraft-total-paths:points.0": {
+      "h": "1748fa95cd1e",
+      "en": "Select objects first to limit the calculation; with no selection, every layer of the active space counts, including hidden ones."
+    },
+    "mod:cadcraft-total-paths:points.1": {
+      "h": "601d3c5087e8",
+      "en": "You count lines, arcs, circles and lightweight polylines in drawing units; blocks and unsupported geometry are skipped, and overlaps count separately."
+    },
+    "mod:cadcraft-total-paths:points.2": {
+      "h": "7ff723040ba7",
+      "en": "The calculation makes no edits to your drawing."
+    },
+    "mod:cadcraft-total-paths:howTo": {
+      "h": "456123ffc147",
+      "en": "Choose Tools → Total paths, then copy the totals by layer."
+    },
+    "mod:cadcraft-group-circles:intro": {
+      "h": "5e7dca7a63ab",
+      "en": "Compare circle diameters and copy center coordinates by layer, ready to check which circles are holes before machining."
+    },
+    "mod:cadcraft-group-circles:points.0": {
+      "h": "0397901bdc8f",
+      "en": "Expand a diameter to see its layers, handles and centers in drawing units, and copy the full schedule for a spreadsheet."
+    },
+    "mod:cadcraft-group-circles:points.1": {
+      "h": "468016d6743e",
+      "en": "Only standalone circles count. With no selection, all layers of the active space are included, even hidden ones."
+    },
+    "mod:cadcraft-group-circles:howTo": {
+      "h": "fead62c5acff",
+      "en": "Choose Tools → Group circles. Select objects first to limit the scope."
+    },
+    "mod:filmcraft-copy-chapters:intro": {
+      "h": "0474fcce5ffc",
+      "en": "Preview timeline markers as a YouTube chapter list, with a warning when the markers would not pass YouTube rules. Copy the finished timestamps only when the preview is valid."
+    },
+    "mod:filmcraft-copy-chapters:points.0": {
+      "h": "c8f774003590",
+      "en": "Titles come from the marker name, then its comment, then a numbered Chapter title."
+    },
+    "mod:filmcraft-copy-chapters:points.1": {
+      "h": "e9710792f5f2",
+      "en": "YouTube needs at least three chapters, the first at 00:00, and at least 10 seconds per chapter including the last one to the end of the sequence. Copy timestamps stays disabled until those rules pass."
+    },
+    "mod:filmcraft-copy-chapters:points.2": {
+      "h": "8dd5757c3bf8",
+      "en": "Markers outside the sequence must be moved inside first."
+    },
+    "mod:filmcraft-copy-chapters:howTo": {
+      "h": "dcbf8c6badf3",
+      "en": "Choose Markers → Copy chapters, check the preview, then select Copy timestamps or press Escape to cancel."
+    },
+    "mod:filmcraft-zoom-clicks:intro": {
+      "h": "71c95c3775dc",
+      "en": "Paste recorded click positions and times to add zoom keyframes to one video clip. The zooms stay as editable Scale and Position keyframes in Motion, and the whole edit undoes at once."
+    },
+    "mod:filmcraft-zoom-clicks:points.0": {
+      "h": "ed809bf0a6ce",
+      "en": "The preview shows the numbered click path and counts for clicks and keyframes before you apply."
+    },
+    "mod:filmcraft-zoom-clicks:points.1": {
+      "h": "54b9ae6ea6eb",
+      "en": "Paste CSV rows as seconds,x,y with the header optional, with x and y from 0 to 1 starting at the top left. Use up to 500 clicks at least 0.1 seconds apart."
+    },
+    "mod:filmcraft-zoom-clicks:points.2": {
+      "h": "43d5e744f0e5",
+      "en": "The clip must be the only selected video clip on an unlocked track, with Motion enabled, Uniform Scale on, and no existing Scale or Position keyframes."
+    },
+    "mod:filmcraft-zoom-clicks:points.3": {
+      "h": "696ee4b915a2",
+      "en": "Choose a zoom from 110% to 250%, then select Add keyframes."
+    },
+    "mod:filmcraft-zoom-clicks:howTo": {
+      "h": "2334c4f6bae6",
+      "en": "Select one unlocked video clip, choose Zoom clicks in the Timeline panel menu, paste the CSV and select Add keyframes, or press Escape to cancel."
+    },
+    "mod:soundcraft-select-alternates:intro": {
+      "h": "bb479b3bc59d",
+      "en": "Give a steady MIDI beat a softer offbeat without selecting each note by hand."
+    },
+    "mod:soundcraft-select-alternates:points.0": {
+      "h": "6462ac44c350",
+      "en": "SoundCraft counts each pitch separately, so a kick between two hi-hat hits won’t throw off the pattern."
+    },
+    "mod:soundcraft-select-alternates:points.1": {
+      "h": "771fa9141f30",
+      "en": "Press Escape before editing to get your previous selection back, or undo a velocity change afterward."
+    },
+    "mod:soundcraft-select-alternates:howTo": {
+      "h": "7b2381952aa8",
+      "en": "In the MIDI editor, choose Event → Select alternates. Choose Vel −10 to soften the selected hits."
+    },
+    "mod:soundcraft-strum-chords:intro": {
+      "h": "13d8c770ba82",
+      "en": "Make a MIDI chord sound more like a strum by spreading its notes a little apart."
+    },
+    "mod:soundcraft-strum-chords:points.0": {
+      "h": "1cbde6c30fb3",
+      "en": "Choose whether the low or high note starts first and set the gap in ticks."
+    },
+    "mod:soundcraft-strum-chords:points.1": {
+      "h": "87a464489c6c",
+      "en": "Select notes to limit the edit. With no selection, the edit applies to all chords in the clip."
+    },
+    "mod:soundcraft-strum-chords:howTo": {
+      "h": "639daac39cfe",
+      "en": "Choose Event → Strum chords in the MIDI editor. Choose Apply strum to commit the change or press Escape to cancel."
+    },
+    "mod:materialcraft-find-dead-ends:intro": {
+      "h": "13ca7600d779",
+      "en": "Jump to the branches of a material graph that never reach an output, so dead work stops hiding in the graph."
+    },
+    "mod:materialcraft-find-dead-ends:points.0": {
+      "h": "c238d64264ca",
+      "en": "The check walks back from every output and groups unused nodes into branches; choosing one frames it in the graph."
+    },
+    "mod:materialcraft-find-dead-ends:points.1": {
+      "h": "ab01f16687c4",
+      "en": "Annotations are ignored and nothing is deleted. The check makes no edits."
+    },
+    "mod:materialcraft-find-dead-ends:howTo": {
+      "h": "b4a9fb9ec1d8",
+      "en": "Choose Tools → Find dead ends. Step between results with Previous and Next, and press Esc to return to your original view."
+    },
+    "mod:materialcraft-trace-impact:intro": {
+      "h": "3f08c02331cb",
+      "en": "See the shortest path from a selected node to each output it affects, before you change something upstream."
+    },
+    "mod:materialcraft-trace-impact:points.0": {
+      "h": "203df86454aa",
+      "en": "Choose an output to frame its shortest path from the node."
+    },
+    "mod:materialcraft-trace-impact:points.1": {
+      "h": "f0bbe755c8ac",
+      "en": "Shared paths and cycles are counted once per output. The check makes no edits."
+    },
+    "mod:materialcraft-trace-impact:howTo": {
+      "h": "a5213ae208b1",
+      "en": "Select a node and choose Tools → Trace impact. Press Esc to return to your original view."
+    },
+    "mod:effectcraft-find-gaps:intro": {
+      "h": "d31453df4a15",
+      "en": "List the frame ranges in the work area where no enabled visual layer is timed on. Select a range to jump to its first frame."
+    },
+    "mod:effectcraft-find-gaps:points.0": {
+      "h": "2715558e9332",
+      "en": "Each result shows the frame range and how many frames are uncovered."
+    },
+    "mod:effectcraft-find-gaps:points.1": {
+      "h": "40cb4460cb99",
+      "en": "The check follows layer timing plus enabled and solo switches only. It does not inspect pixels or opacity, so a fully transparent layer still counts as covering its frames."
+    },
+    "mod:effectcraft-find-gaps:points.2": {
+      "h": "9d69f6848455",
+      "en": "Guide, adjustment and environment layers do not count as visual coverage."
+    },
+    "mod:effectcraft-find-gaps:points.3": {
+      "h": "73e677d12ba9",
+      "en": "No edits are made, and Escape restores the original playhead position."
+    },
+    "mod:effectcraft-find-gaps:howTo": {
+      "h": "af34f80ddef8",
+      "en": "Right-click the work area bar in the timeline and choose Find gaps, then step through results with Previous and Next. Press Escape to return to your original playhead position."
+    },
+    "mod:effectcraft-find-busy-frames:intro": {
+      "h": "9c8a9adc6a36",
+      "en": "List the spans in the work area where at least two visual layers overlap, ranked from busiest to quietest. Select a span to jump to its first frame and see which layers are active there."
+    },
+    "mod:effectcraft-find-busy-frames:points.0": {
+      "h": "b0109e814ff0",
+      "en": "Each result shows the frame range, the layer count, and the overlapping layer names."
+    },
+    "mod:effectcraft-find-busy-frames:points.1": {
+      "h": "28173ef58c61",
+      "en": "Spans are ranked by simultaneous layer count, with ties in time order, so the first result is the peak."
+    },
+    "mod:effectcraft-find-busy-frames:points.2": {
+      "h": "fae48e1e26e6",
+      "en": "This measures layer timing only. It does not inspect pixels or opacity."
+    },
+    "mod:effectcraft-find-busy-frames:points.3": {
+      "h": "73e677d12ba9",
+      "en": "No edits are made, and Escape restores the original playhead position."
+    },
+    "mod:effectcraft-find-busy-frames:howTo": {
+      "h": "15d642618c1b",
+      "en": "Right-click the work area bar in the timeline and choose Find busy frames, then step through results with Previous and Next. Press Escape to return to your original playhead position."
+    },
+    "mod:notecraft-show-backlinks:intro": {
+      "h": "4b1ee21e9957",
+      "en": "See where you’ve mentioned a page elsewhere in your notebooks."
+    },
+    "mod:notecraft-show-backlinks:points.0": {
+      "h": "6383413ed4c7",
+      "en": "Read the referring paragraph to see why you linked to the page, then jump back to that paragraph."
+    },
+    "mod:notecraft-show-backlinks:points.1": {
+      "h": "2d1955c98496",
+      "en": "The list covers local links across open notebooks and leaves out web links."
+    },
+    "mod:notecraft-show-backlinks:howTo": {
+      "h": "d95cfd84c2f2",
+      "en": "Right-click a page in the notebook tree or a paragraph on the canvas and choose Show backlinks."
+    },
+    "mod:notecraft-find-broken-links:intro": {
+      "h": "8a08eb8d07ad",
+      "en": "Find links to missing notebook pages before you share your notes."
+    },
+    "mod:notecraft-find-broken-links:points.0": {
+      "h": "45da87c595e5",
+      "en": "You can check one page or section, a notebook or all open notebooks and jump to a link that needs repair."
+    },
+    "mod:notecraft-find-broken-links:points.1": {
+      "h": "418380de8e60",
+      "en": "The scan doesn’t create pages or check external websites."
+    },
+    "mod:notecraft-find-broken-links:howTo": {
+      "h": "6ebb5960a2b4",
+      "en": "Open notebook search, choose the area to check and select Find broken links."
+    },
+    "mod:mailcraft-split-inbox:intro": {
+      "h": "21d15e786df9",
+      "en": "Read the mail from people first and leave newsletters and automated notices for later, without either pile getting lost."
+    },
+    "mod:mailcraft-split-inbox:points.0": {
+      "h": "935b49f2970d",
+      "en": "Direct and Lists tabs carry live conversation counts, and your date headings stay in place in both."
+    },
+    "mod:mailcraft-split-inbox:points.1": {
+      "h": "7deb517f54d8",
+      "en": "You can leave mailing lists, newsletters, billing notices and automated updates in Lists until later."
+    },
+    "mod:mailcraft-split-inbox:points.2": {
+      "h": "2107461ae76e",
+      "en": "Your messages stay where they are, and Esc brings the unified inbox straight back."
+    },
+    "mod:mailcraft-split-inbox:howTo": {
+      "h": "664b121d2ebd",
+      "en": "Open the By Date menu above your messages and choose Split inbox. Switch between Direct and Lists at the top of your inbox."
+    },
+    "mod:mailcraft-check-audience:intro": {
+      "h": "496ee8015078",
+      "en": "Catch a Reply All that quietly picked up a new, external or lookalike recipient before you send it."
+    },
+    "mod:mailcraft-check-audience:points.0": {
+      "h": "f83fe325c1b6",
+      "en": "Recipients added since the previous reply are highlighted alongside external domains and lookalike addresses."
+    },
+    "mod:mailcraft-check-audience:points.1": {
+      "h": "6a90faf2025e",
+      "en": "Remove an unexpected recipient in one click from the inline strip, with Undo remove to bring it back."
+    },
+    "mod:mailcraft-check-audience:points.2": {
+      "h": "3361b8e387ef",
+      "en": "Close the strip or press Esc to dismiss the check and return to the normal compose bar."
+    },
+    "mod:mailcraft-check-audience:howTo": {
+      "h": "9f67796a02be",
+      "en": "In a Reply All draft, click Check audience in the compose bar before sending."
+    },
+    "mod:vectorcraft-compare-gaps:intro": {
+      "h": "258b1e05c8d4",
+      "en": "Compare gaps finds the odd space in a selected row or column. It marks that one gap on the canvas with its size beside the typical size."
+    },
+    "mod:vectorcraft-compare-gaps:points.0": {
+      "h": "a9b4e9e76726",
+      "en": "You select three or more shapes in a row or column and see the one uneven gap marked on the canvas, with its size beside the typical gap size."
+    },
+    "mod:vectorcraft-compare-gaps:points.1": {
+      "h": "477c76539773",
+      "en": "You can fix just that gap, knowing the status bar also counts how many gaps differ when several do."
+    },
+    "mod:vectorcraft-compare-gaps:points.2": {
+      "h": "414d65184731",
+      "en": "A gap counts as uneven only when it differs from the typical gap by more than 0.5 document units, and only the gap that differs most is marked."
+    },
+    "mod:vectorcraft-compare-gaps:points.3": {
+      "h": "78b984fcc2d7",
+      "en": "Nothing in the document or selection changes; press Escape, change the selection or edit the document to clear the mark."
+    },
+    "mod:vectorcraft-compare-gaps:howTo": {
+      "h": "e083e4733c07",
+      "en": "Select three or more shapes in a row or column, then choose Object → Align → Compare Gaps."
+    },
+    "mod:vectorcraft-flag-fractional-edges:intro": {
+      "h": "1270352d7135",
+      "en": "Flag fractional edges checks whether shape edges land on whole output pixels at the saved export scale. It outlines the shapes that do not, so you can fix them before exporting."
+    },
+    "mod:vectorcraft-flag-fractional-edges:points.0": {
+      "h": "20288fc1bc6c",
+      "en": "You run the check at your saved export scale and see outlines on every shape whose edges fall between whole output pixels, so you can fix them before exporting."
+    },
+    "mod:vectorcraft-flag-fractional-edges:points.1": {
+      "h": "10d207ae879c",
+      "en": "The status bar counts every flagged object and hovering it lists them all, even when the canvas marks are capped at 500 outlined and 12 labelled shapes."
+    },
+    "mod:vectorcraft-flag-fractional-edges:points.2": {
+      "h": "0b6e32354a6c",
+      "en": "An edge counts as fractional only when it is more than 0.01 output pixels off a whole pixel from its artboard corner, the check covers visible objects up to 10000 (or your selection), and it uses 1x when no export scale is saved."
+    },
+    "mod:vectorcraft-flag-fractional-edges:points.3": {
+      "h": "36d8114e11ef",
+      "en": "Nothing is moved or snapped; press Escape, change the selection or edit the document to clear the marks."
+    },
+    "mod:vectorcraft-flag-fractional-edges:howTo": {
+      "h": "07294230a152",
+      "en": "Choose File → Export → Flag Fractional Edges, with a selection to limit the check or with nothing selected to check the whole drawing."
+    },
+    "mod:lightcraft-focus-peaking:intro": {
+      "h": "b202ccbbcc68",
+      "en": "See where to zoom in to check the focus of a photo."
+    },
+    "mod:lightcraft-focus-peaking:points.0": {
+      "h": "30c924401338",
+      "en": "Amber marks pick out sharp edges in the Loupe preview without changing the photo."
+    },
+    "mod:lightcraft-focus-peaking:points.1": {
+      "h": "8f091707e605",
+      "en": "Each photo is judged against its own edges. Even a soft shot can light up, so compare the same detail at 100%."
+    },
+    "mod:lightcraft-focus-peaking:howTo": {
+      "h": "fc371e558019",
+      "en": "In the Loupe, choose View → Loupe Overlay → Focus Peaking."
+    },
+    "mod:lightcraft-blink-compare:intro": {
+      "h": "d3e11ec197aa",
+      "en": "Spot small differences in focus or exposure by alternating two photos in the same spot."
+    },
+    "mod:lightcraft-blink-compare:points.0": {
+      "h": "01e2288a33ee",
+      "en": "Both photos share the same zoom and position, so you can compare one edge without moving your eyes."
+    },
+    "mod:lightcraft-blink-compare:points.1": {
+      "h": "cc10e3c7fd91",
+      "en": "A label tells you whether you’re looking at the Select or the Candidate."
+    },
+    "mod:lightcraft-blink-compare:howTo": {
+      "h": "4fc8ac91f8ea",
+      "en": "In Compare, choose View → Before/After → Blink Compare."
+    },
+    "mod:solidcraft-check-bed-fit:intro": {
+      "h": "2832bbf80ad6",
+      "en": "Test a solid against your printer’s volume in all six axis orientations, and see the best-fitting way to print it."
+    },
+    "mod:solidcraft-check-bed-fit:points.0": {
+      "h": "a1215390f1dd",
+      "en": "Compare one body or all bodies combined against popular printer volumes or a custom X, Y, Z envelope."
+    },
+    "mod:solidcraft-check-bed-fit:points.1": {
+      "h": "38daf0227398",
+      "en": "Edge clearance in your design units shows usable volume, spare margin or exact overages, with the lowest-Z best fit easy to spot."
+    },
+    "mod:solidcraft-check-bed-fit:points.2": {
+      "h": "10795f5e835f",
+      "en": "Closing the window makes no changes to your design or undo history."
+    },
+    "mod:solidcraft-check-bed-fit:howTo": {
+      "h": "d6032299b227",
+      "en": "Open Inspect → Bed Fit, adjust the printer preset and edge clearance, and press Esc or Close to dismiss it."
+    },
+    "mod:solidcraft-compare-blanks:intro": {
+      "h": "8d6ae5672743",
+      "en": "Compare rectangular billet and round bar stock for a solid before you cut it, including how much material each option wastes."
+    },
+    "mod:solidcraft-compare-blanks:points.0": {
+      "h": "b3b0a4c5e59e",
+      "en": "Set machining allowance per side and choose auto best-yield or a specific turning axis, X, Y or Z."
+    },
+    "mod:solidcraft-compare-blanks:points.1": {
+      "h": "b6f4642ff068",
+      "en": "Round dimensions up to standard stock increments to see exact blank volume, chips removed and material yield percentage per solid."
+    },
+    "mod:solidcraft-compare-blanks:points.2": {
+      "h": "10795f5e835f",
+      "en": "Closing the window makes no changes to your design or undo history."
+    },
+    "mod:solidcraft-compare-blanks:howTo": {
+      "h": "bb4c18b8d482",
+      "en": "Open Inspect → Stock → Blanks on a closed solid, set the allowance and axis, and press Esc or Close to dismiss it."
+    },
+    "mod:texturecraft-check-seams:intro": {
+      "h": "e7ceac9baaeb",
+      "en": "Rank the worst wrap seams in a texture before it tiles visibly. Opposite edges of a composed channel are compared with nearby interior gradients, read-only, with no change to your project."
+    },
+    "mod:texturecraft-check-seams:points.0": {
+      "h": "d8fbccc8e881",
+      "en": "You get the worst discontinuities ranked with UV and pixel locations, jump percent, and jump-to-gradient ratio."
+    },
+    "mod:texturecraft-check-seams:points.1": {
+      "h": "6dd950489da0",
+      "en": "You click a row to highlight the matching edge pair on the 2D UV view."
+    },
+    "mod:texturecraft-check-seams:points.2": {
+      "h": "0faeb82cf31c",
+      "en": "You see up to 8 hotspots for the active set channel, and press Esc to clear all markers."
+    },
+    "mod:texturecraft-check-seams:howTo": {
+      "h": "b95ff4630f6c",
+      "en": "Open a project, then choose Viewport → Check Seams and switch channels. Click a ranked row to jump to its markers, and press Esc to close."
+    },
+    "mod:texturecraft-budget-maps:intro": {
+      "h": "8d0a9ae668a3",
+      "en": "Estimate delivery graphics memory for every texture set and channel before you ship. Compare full and half resolution under different pixel formats, with or without mip levels."
+    },
+    "mod:texturecraft-budget-maps:points.0": {
+      "h": "61ce010efae8",
+      "en": "You see totals by set and channel, including non-square and UDIM tile sets."
+    },
+    "mod:texturecraft-budget-maps:points.1": {
+      "h": "6a41e36c3d0b",
+      "en": "You switch BC7/BC5/BC4, 8-bit, 16-bit float, or each channel's storage format, and toggle the exact mip chain to 1x1."
+    },
+    "mod:texturecraft-budget-maps:points.2": {
+      "h": "b0f0f5a488ae",
+      "en": "Compare against an optional memory budget cap. Figures are estimates and the project is unchanged."
+    },
+    "mod:texturecraft-budget-maps:howTo": {
+      "h": "5e18de066b29",
+      "en": "Open File → Budget Maps with a project open. Switch pixel format profiles and the mip toggle, then compare full and half resolution totals. Press Esc to close."
+    },
+    "mod:photocraft-check-fringes:intro": {
+      "h": "942f1c6c56f4",
+      "en": "Spot pale or dark outlines around a cutout before you accept the mask."
+    },
+    "mod:photocraft-check-fringes:points.0": {
+      "h": "5a5a9748482c",
+      "en": "A dark background makes light fringes easier to see. A light one reveals dark edges."
+    },
+    "mod:photocraft-check-fringes:points.1": {
+      "h": "1e36d88cc014",
+      "en": "The colored outlines flag places to inspect in the preview. They don’t change the mask."
+    },
+    "mod:photocraft-check-fringes:howTo": {
+      "h": "af3bf30898f5",
+      "en": "In Select and Mask, choose View Mode → Check fringes. Click a flagged area to inspect it."
+    },
+    "mod:photocraft-keep-the-warp:intro": {
+      "h": "dd5995f8b337",
+      "en": "Swap the artwork on a curved label without bending the new design by hand."
+    },
+    "mod:photocraft-keep-the-warp:points.0": {
+      "h": "0c86d9459c45",
+      "en": "The replacement follows the smart object’s existing curve, even if the picture dimensions differ."
+    },
+    "mod:photocraft-keep-the-warp:points.1": {
+      "h": "4c026c017260",
+      "en": "Undo the swap to compare the new design with the original."
+    },
+    "mod:photocraft-keep-the-warp:howTo": {
+      "h": "203744ab0c04",
+      "en": "Select the warped smart object in the PSD and choose Replace Contents."
+    },
+    "mod:photocraft-smooth-brush:intro": {
+      "h": "88aa24918c46",
+      "en": "Round off the corners that can appear when you draw a quick curve with a small brush."
+    },
+    "mod:photocraft-smooth-brush:points.0": {
+      "h": "8c99ee5b9910",
+      "en": "Compare a fast loop with a slow one to see where the stroke changes."
+    },
+    "mod:photocraft-smooth-brush:points.1": {
+      "h": "60f13fd35497",
+      "en": "The Pencil keeps its own stroke behavior."
+    },
+    "mod:photocraft-smooth-brush:howTo": {
+      "h": "4f2cd839a013",
+      "en": "If you already have the mod, try a small hard brush with smoothing set to 10%."
+    },
+    "mod:posthog-rotate-dashboards:intro": {
+      "h": "211d4b4411f7",
+      "en": "Rotate through several dashboards in fullscreen on a shared screen, each for 30 seconds, 60 seconds or 2 minutes. Each dashboard keeps its own filters, and the rotation lasts only for this session."
+    },
+    "mod:posthog-rotate-dashboards:points.0": {
+      "h": "034a3accb44c",
+      "en": "Pick at least two dashboards from the current project. The current dashboard is selected first."
+    },
+    "mod:posthog-rotate-dashboards:points.1": {
+      "h": "22394426dea9",
+      "en": "Dashboards appear in selection order and repeat until you stop."
+    },
+    "mod:posthog-rotate-dashboards:points.2": {
+      "h": "25f75928ca73",
+      "en": "Press Escape or exit fullscreen to stop on the dashboard you are viewing."
+    },
+    "mod:posthog-rotate-dashboards:howTo": {
+      "h": "5cb56c8d87eb",
+      "en": "In the Edit menu, choose Fullscreen → Rotate dashboards, or open Fullscreen in the standard header. Select at least two dashboards, choose how long each stays up, and click Start rotation."
+    },
+    "mod:opendesign-comments:intro": {
+      "h": "f215d6f0814d",
+      "en": "Get feedback on a design comment without losing the thread it came from."
+    },
+    "mod:opendesign-comments:points.0": {
+      "h": "c313db2beaf7",
+      "en": "You can review the exact text before sending it to a connected assistant or cancel to keep it local."
+    },
+    "mod:opendesign-comments:points.1": {
+      "h": "7c6057c1cb3e",
+      "en": "The assistant’s reply comes back to the comment you asked about."
+    },
+    "mod:opendesign-comments:howTo": {
+      "h": "2e89887b2e0a",
+      "en": "On your comment, choose Ask @Claude. Review the text before choosing Send to @Claude."
+    },
+    "mod:opendesign-check-tap-targets:intro": {
+      "h": "1cc717abf39c",
+      "en": "Find buttons and links that may be hard to tap in a narrow layout."
+    },
+    "mod:opendesign-check-tap-targets:points.0": {
+      "h": "79bb0481048e",
+      "en": "You can step through the highlighted controls at the current preview width, then resize to check another layout."
+    },
+    "mod:opendesign-check-tap-targets:points.1": {
+      "h": "5cc775783c40",
+      "en": "The 24 and 44 pixel guides check size only. You’ll still need to judge spacing and other ways to reach the same action."
+    },
+    "mod:opendesign-check-tap-targets:howTo": {
+      "h": "5518361c590f",
+      "en": "Open an HTML preview and choose Check tap targets. Press Escape to clear the highlights."
+    },
+    "mod:presenton-comments:intro": {
+      "h": "9a30645c4e4b",
+      "en": "Ask @Claude to tighten a slide or clarify its main point, right in that slide’s comment thread."
+    },
+    "mod:presenton-comments:points.0": {
+      "h": "556ede5ebe09",
+      "en": "Only the selected slide and the posted comment are shared, and the reply comes back on the same thread."
+    },
+    "mod:presenton-comments:points.1": {
+      "h": "c229e2753206",
+      "en": "Ordinary comments stay local, and your saved work remains when the mod is turned off."
+    },
+    "mod:presenton-comments:howTo": {
+      "h": "d3ba864ea33a",
+      "en": "Tag @Claude in a comment on a slide with what to tighten or clarify."
+    },
+    "mod:presenton-flag-overflow:intro": {
+      "h": "8543fac218a1",
+      "en": "Step through a deck to find the slides whose text still clips, instead of discovering them in the export."
+    },
+    "mod:presenton-flag-overflow:points.0": {
+      "h": "5647981f35c5",
+      "en": "After the slide fonts load, stepping covers HTML and standard slides with clipped text."
+    },
+    "mod:presenton-flag-overflow:points.1": {
+      "h": "2b4bdd048daa",
+      "en": "Check images, charts and older layouts by eye; standard slides use the export layout, which can differ slightly from the canvas."
+    },
+    "mod:presenton-flag-overflow:points.2": {
+      "h": "49db66641384",
+      "en": "The command leaves your deck unchanged and works independently of Deck feedback."
+    },
+    "mod:presenton-flag-overflow:howTo": {
+      "h": "518b8375cb07",
+      "en": "Open a presentation and choose Flag overflow. Press Escape to return to the slide you started from."
+    },
+    "mod:pireel-import-captions:intro": {
+      "h": "943b3b56aab5",
+      "en": "Place a local SRT file directly on the timeline as editable timed captions, with no transcription step. Import asks before replacing current captions and keeps cue times on the edited timeline."
+    },
+    "mod:pireel-import-captions:points.0": {
+      "h": "3f0e386183ec",
+      "en": "You can import SRT files under 2 MB, and one Undo restores the previous captions together."
+    },
+    "mod:pireel-import-captions:points.1": {
+      "h": "b1f50c20f68b",
+      "en": "A cue crossing a cut lands on the clip with the longest overlap."
+    },
+    "mod:pireel-import-captions:points.2": {
+      "h": "1ca8d8851e2a",
+      "en": "Cues outside the footage are skipped, and a caption may hold briefly before the next one."
+    },
+    "mod:pireel-import-captions:howTo": {
+      "h": "785b1dd79d3e",
+      "en": "Add footage to the timeline, choose Import SRT in the transcript panel, and pick your .srt file. Confirm the replacement, then check the captions before exporting."
+    },
+    "mod:pireel-correct-all:intro": {
+      "h": "6e5b4feafd14",
+      "en": "Fix a misspelled name or phrase everywhere it appears in captions, without changing timing or the recording. See the match count before you apply, and undo all changes in one step."
+    },
+    "mod:pireel-correct-all:points.0": {
+      "h": "064173d5f797",
+      "en": "You can optionally match case while searching the literal text within each caption."
+    },
+    "mod:pireel-correct-all:points.1": {
+      "h": "ed6a22d724d8",
+      "en": "Changes that would leave a caption empty are skipped."
+    },
+    "mod:pireel-correct-all:points.2": {
+      "h": "98dc08bc7e5a",
+      "en": "A phrase wrapped across two caption lines is counted but left unchanged."
+    },
+    "mod:pireel-correct-all:howTo": {
+      "h": "09242dcb48f0",
+      "en": "Open the magnifying glass in the transcript toolbar, enter the original text and correction, and select Aa if case must match. Check the count, choose Replace all, and use Undo to restore every changed caption."
+    },
+    "mod:musescore-find-parallels:intro": {
+      "h": "1d90d2733aec",
+      "en": "Find possible parallel fifths and octaves without coloring the notes in your score."
+    },
+    "mod:musescore-find-parallels:points.0": {
+      "h": "3f3077a226ff",
+      "en": "Step through the flagged pairs in the score and decide which passages need another look."
+    },
+    "mod:musescore-find-parallels:points.1": {
+      "h": "7d69031207e0",
+      "en": "The check compares notes that start together in two single-note parts. Without a selection it uses the first two staves."
+    },
+    "mod:musescore-find-parallels:howTo": {
+      "h": "1b8b814c281b",
+      "en": "In the Store’s MuseScore Studio profile, select two parts and choose Plugins → Find parallels. Use Previous and Next to move between matches."
+    },
+    "mod:musescore-check-page-turns:intro": {
+      "h": "df048fb5f5b4",
+      "en": "Find page turns that leave a player too little time to turn the sheet."
+    },
+    "mod:musescore-check-page-turns:points.0": {
+      "h": "540949e763a5",
+      "en": "You can choose how many beats of rest you need and jump to the awkward turns in the part."
+    },
+    "mod:musescore-check-page-turns:points.1": {
+      "h": "85f8ef09de14",
+      "en": "The check adds the rests on both sides of a break. A note tied across the break leaves no free beats."
+    },
+    "mod:musescore-check-page-turns:howTo": {
+      "h": "9e2f5768955d",
+      "en": "In the Store’s MuseScore Studio profile, open the part and choose Plugins → Check page turns. Set Minimum rest for the player."
+    },
+    "mod:audacity-detect-plosives:intro": {
+      "h": "23bd31d6459c",
+      "en": "Label the pops and thumps in a voice recording so you can fix each one where it happens."
+    },
+    "mod:audacity-detect-plosives:points.0": {
+      "h": "e9bb50d0b32b",
+      "en": "It compares energy in the 20–70 Hz band with the voice above 150 Hz and labels likely pops on a new label track."
+    },
+    "mod:audacity-detect-plosives:points.1": {
+      "h": "13b70f2b2fce",
+      "en": "Review the results, since rumble and low voices can also trigger the detector. Your audio is never changed."
+    },
+    "mod:audacity-detect-plosives:howTo": {
+      "h": "7cd04c6325cb",
+      "en": "Choose Analyze → Nyquist → Agent Native → Detect plosives. Undo in Audacity removes the label track."
+    },
+    "mod:audacity-tame-sibilance:intro": {
+      "h": "26f9a47e58a2",
+      "en": "Soften harsh S and SH sounds in a voice recording without turning the whole voice down."
+    },
+    "mod:audacity-tame-sibilance:points.0": {
+      "h": "f1918e66845b",
+      "en": "The voice splits at a crossover (5500 Hz by default) and only the upper band is turned down when it passes the threshold."
+    },
+    "mod:audacity-tame-sibilance:points.1": {
+      "h": "62ec290d7de6",
+      "en": "Set the reduction to zero to bypass processing. Undo in Audacity restores the original audio."
+    },
+    "mod:audacity-tame-sibilance:howTo": {
+      "h": "11ee4520a169",
+      "en": "Choose Effect → Nyquist → Agent Native → Tame sibilance and Apply."
+    }
+  }
+}

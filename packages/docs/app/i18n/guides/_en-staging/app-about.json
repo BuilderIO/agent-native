@@ -1,0 +1,1702 @@
+{
+  "kind": "app-about",
+  "count": 79,
+  "units": {
+    "app:opendesign:overview": {
+      "h": "b06314c0ff2f",
+      "en": "Review a prototype in a local build of OpenDesign and leave questions on individual elements."
+    },
+    "app:opendesign:features.0": {
+      "h": "08b248c9b039",
+      "en": "Inspect the code"
+    },
+    "app:opendesign:features.1": {
+      "h": "13e2ba87b71c",
+      "en": "Pin comments to elements"
+    },
+    "app:opendesign:features.2": {
+      "h": "3a6037b7a57a",
+      "en": "Browse design templates"
+    },
+    "app:pireel:overview": {
+      "h": "c44350bbb1c5",
+      "en": "Trim and arrange clips on a timeline, add captions by hand to the first video clip and export an MP4. This build has no hosted AI or automatic transcription."
+    },
+    "app:pireel:features.0": {
+      "h": "017f2ccea45d",
+      "en": "Import video clips"
+    },
+    "app:pireel:features.1": {
+      "h": "4e7ebc4845c2",
+      "en": "Edit caption text"
+    },
+    "app:pireel:features.2": {
+      "h": "8540dafed579",
+      "en": "Export an MP4"
+    },
+    "app:presenton:overview": {
+      "h": "80c90d480144",
+      "en": "Create slides by hand or use a model you configure in this local build of Presenton."
+    },
+    "app:presenton:features.0": {
+      "h": "670f81b5033d",
+      "en": "Edit slide text"
+    },
+    "app:presenton:features.1": {
+      "h": "c6ed191c18ee",
+      "en": "Change layouts"
+    },
+    "app:presenton:features.2": {
+      "h": "83e252c4f199",
+      "en": "Review the outline"
+    },
+    "app:audacity:overview": {
+      "h": "1305a234d075",
+      "en": "Record and edit multitrack audio offline on an Apple silicon Mac. This edition keeps external plug-ins and cloud sharing off."
+    },
+    "app:audacity:features.0": {
+      "h": "3d925b3ca5d9",
+      "en": "Record several tracks"
+    },
+    "app:audacity:features.1": {
+      "h": "2c76640ccf0d",
+      "en": "Trim clips in the waveform"
+    },
+    "app:audacity:features.2": {
+      "h": "9737dced0a21",
+      "en": "Apply built-in effects"
+    },
+    "app:chrome-devtools:overview": {
+      "h": "8e0b5a703a4c",
+      "en": "Inspect a local page beside Chromium DevTools in a separate session. Your personal browser profile stays separate."
+    },
+    "app:chrome-devtools:features.0": {
+      "h": "10abb61f94f7",
+      "en": "Inspect elements and computed styles"
+    },
+    "app:chrome-devtools:features.1": {
+      "h": "583f37c20a28",
+      "en": "Read console messages and network requests"
+    },
+    "app:chrome-devtools:features.2": {
+      "h": "4e23311f4a99",
+      "en": "Check responsive layouts at preset widths"
+    },
+    "app:codeedit:overview": {
+      "h": "3cc3069ed902",
+      "en": "Edit a project in a native Swift editor on an Apple silicon Mac. Other copies of CodeEdit can share recent projects and some macOS preferences."
+    },
+    "app:codeedit:features.0": {
+      "h": "97000dfad128",
+      "en": "Navigate a project tree"
+    },
+    "app:codeedit:features.1": {
+      "h": "0b0c62e5dca0",
+      "en": "Compare files in split editors"
+    },
+    "app:codeedit:features.2": {
+      "h": "ef777ec97803",
+      "en": "Run commands in the integrated terminal"
+    },
+    "app:compositor:overview": {
+      "h": "afcadc8a9193",
+      "en": "Arrange images on a zoomable canvas on an Apple silicon Mac running macOS 26 or later. Recent files can appear in other copies of Compositor."
+    },
+    "app:compositor:features.0": {
+      "h": "9daf765fac5c",
+      "en": "Compose images in layers"
+    },
+    "app:compositor:features.1": {
+      "h": "5ad9c12b66a6",
+      "en": "Zoom in for detail work"
+    },
+    "app:compositor:features.2": {
+      "h": "eb333ef82f0e",
+      "en": "Keep the whole canvas in view with the built-in Navigator"
+    },
+    "app:helio:overview": {
+      "h": "6861c1c3d104",
+      "en": "Sketch melodies and arrange MIDI parts in a piano roll on an Apple silicon Mac. Follow scale highlights as you write."
+    },
+    "app:helio:features.0": {
+      "h": "99bcd582617d",
+      "en": "Arrange multiple MIDI tracks"
+    },
+    "app:helio:features.1": {
+      "h": "f340db93b783",
+      "en": "Choose a scale for your melody"
+    },
+    "app:helio:features.2": {
+      "h": "e2c1533ebe70",
+      "en": "Revisit earlier versions of a composition"
+    },
+    "app:immich:overview": {
+      "h": "2f139f68f46a",
+      "en": "Browse a private library of photos and videos on Linux x64. Immich keeps the library on this computer."
+    },
+    "app:immich:features.0": {
+      "h": "7b425a4bb45c",
+      "en": "Browse photos on a timeline"
+    },
+    "app:immich:features.1": {
+      "h": "6f58934fdf5b",
+      "en": "Group photos into albums"
+    },
+    "app:immich:features.2": {
+      "h": "02b6899f64e1",
+      "en": "Mark favorites for easy access"
+    },
+    "app:lapce:overview": {
+      "h": "0b6f8cedda11",
+      "en": "Write code in a Rust editor with language server support on an Apple silicon Mac. Turn on Vim controls to navigate without leaving the keyboard."
+    },
+    "app:lapce:features.0": {
+      "h": "c87b2ad9d94f",
+      "en": "Navigate files in a workspace"
+    },
+    "app:lapce:features.1": {
+      "h": "dd0cde7cd23d",
+      "en": "Edit with Vim keybindings"
+    },
+    "app:lapce:features.2": {
+      "h": "50ed35d6a291",
+      "en": "Highlight matching brackets"
+    },
+    "app:musescore:overview": {
+      "h": "619f42b93a50",
+      "en": "Write sheet music and listen to the result on an Apple silicon Mac. Start a score for a single instrument or arrange parts for an ensemble."
+    },
+    "app:musescore:features.0": {
+      "h": "02170e99fe4c",
+      "en": "Choose instruments for a score"
+    },
+    "app:musescore:features.1": {
+      "h": "b2b1afab25bd",
+      "en": "Write lead sheets and guitar tablature"
+    },
+    "app:musescore:features.2": {
+      "h": "889bed179925",
+      "en": "Play back parts while editing"
+    },
+    "app:opendaw:overview": {
+      "h": "a82309ad8001",
+      "en": "Arrange audio and MIDI in a multitrack studio. This first build is for developers who already have Node.js and a nightly Rust toolchain set up to build it."
+    },
+    "app:opendaw:features.0": {
+      "h": "0400c7250e98",
+      "en": "Edit melodies in the piano roll"
+    },
+    "app:opendaw:features.1": {
+      "h": "abe9146a9d5e",
+      "en": "Mix tracks with synthesizers and samplers"
+    },
+    "app:opendaw:features.2": {
+      "h": "1e37e0d2b9c5",
+      "en": "Trim quiet passages with Strip silence"
+    },
+    "app:rustyfiles:overview": {
+      "h": "b55ceaf41641",
+      "en": "Browse files in tiles or lists on an Apple silicon Mac running macOS 26 or later. Nearby sharing and automatic organization are off."
+    },
+    "app:rustyfiles:features.0": {
+      "h": "19d0e79f23af",
+      "en": "Jump between folders using the path bar"
+    },
+    "app:rustyfiles:features.1": {
+      "h": "f72b44214975",
+      "en": "Browse photos and videos as tiles"
+    },
+    "app:rustyfiles:features.2": {
+      "h": "ef15cb7c02eb",
+      "en": "Use a solid window for higher contrast"
+    },
+    "app:storybook:overview": {
+      "h": "ec890ced8722",
+      "en": "Open a running local Storybook beside your coding agent. Enter the local address to inspect your component stories in an isolated tab."
+    },
+    "app:storybook:features.0": {
+      "h": "79eb1bcf3fe0",
+      "en": "Browse stories for individual components"
+    },
+    "app:storybook:features.1": {
+      "h": "a71926bd6731",
+      "en": "Change props using interactive controls"
+    },
+    "app:storybook:features.2": {
+      "h": "30bd243c7337",
+      "en": "Check components at different viewport widths"
+    },
+    "app:design:overview": {
+      "h": "fb6d7f12a0eb",
+      "en": "Agent-Native Design is an open-source alternative to Figma for building apps on an infinite canvas. Start from a prompt, a visual reference or an HTML page, then compare ideas side by side before you commit to one."
+    },
+    "app:design:features.0": {
+      "h": "9a8342fa6a7b",
+      "en": "Build apps on an infinite canvas"
+    },
+    "app:design:features.1": {
+      "h": "5aebbab55924",
+      "en": "Start from a prompt, a reference or an HTML page"
+    },
+    "app:design:features.2": {
+      "h": "7f21063c4508",
+      "en": "Compare design ideas side by side"
+    },
+    "app:design:features.3": {
+      "h": "639c4948bd92",
+      "en": "Refine your app on the canvas or in chat"
+    },
+    "app:design:features.4": {
+      "h": "b4f74748bc89",
+      "en": "Ask your agent to change any part of the editor"
+    },
+    "app:clips:overview": {
+      "h": "ed2e4bde73e2",
+      "en": "Agent-Native Clips is an open-source alternative to Loom for recording walkthroughs, demos and feedback. Explain something on screen once, then send teammates a link they can watch whenever it suits them."
+    },
+    "app:clips:features.0": {
+      "h": "22aba20face6",
+      "en": "Record your screen while you explain"
+    },
+    "app:clips:features.1": {
+      "h": "13615f93c6d5",
+      "en": "Share a clip as a link teammates can watch"
+    },
+    "app:clips:features.2": {
+      "h": "bbd9795ebc52",
+      "en": "Search the transcript to find a moment"
+    },
+    "app:clips:features.3": {
+      "h": "3dbbdbdee85f",
+      "en": "Skip to the part you need without replaying"
+    },
+    "app:clips:features.4": {
+      "h": "9fcb6cff19b7",
+      "en": "Ask your agent to customize how Clips works"
+    },
+    "app:mail:overview": {
+      "h": "c426659241d1",
+      "en": "Agent-Native Mail is a free alternative to Superhuman for reading conversations, replying and following up. Messages that need attention come to the front, so a busy inbox gets easier to clear."
+    },
+    "app:mail:features.0": {
+      "h": "301a305eb80c",
+      "en": "Read conversations with replies kept beside their history"
+    },
+    "app:mail:features.1": {
+      "h": "4cf08bfb7088",
+      "en": "Bring messages that need attention to the front"
+    },
+    "app:mail:features.2": {
+      "h": "1045c0a09be3",
+      "en": "Work through a queue using the keyboard"
+    },
+    "app:mail:features.3": {
+      "h": "b053ae34c7f8",
+      "en": "Jump straight to a particular conversation"
+    },
+    "app:mail:features.4": {
+      "h": "bedaff27df26",
+      "en": "Reply with the full history in view"
+    },
+    "app:calendar:overview": {
+      "h": "9885f3ac3f5a",
+      "en": "Agent-Native Calendar is a free alternative to Google Calendar for planning your week and sharing your availability. See how meetings fit together, then let guests pick a slot from your bookable hours."
+    },
+    "app:calendar:features.0": {
+      "h": "d318befc9fe2",
+      "en": "See your schedule and invitations in one place"
+    },
+    "app:calendar:features.1": {
+      "h": "9c9deadbbd42",
+      "en": "Find time that works with colleagues"
+    },
+    "app:calendar:features.2": {
+      "h": "d5961973adbb",
+      "en": "Let guests choose from your bookable hours"
+    },
+    "app:calendar:features.3": {
+      "h": "5ce117c45061",
+      "en": "Connect Google Calendar to keep changes in sync"
+    },
+    "app:calendar:features.4": {
+      "h": "ec3100ab1276",
+      "en": "Review how your week fits together"
+    },
+    "app:appflowy:overview": {
+      "h": "725e282d06be",
+      "en": "AppFlowy is a free, open-source alternative to Notion for keeping notes, documents and databases on your own Mac. No account or server is required, so everything you write stays private on your computer."
+    },
+    "app:appflowy:features.0": {
+      "h": "f36acbbe4bee",
+      "en": "Write notes and documents on your Mac"
+    },
+    "app:appflowy:features.1": {
+      "h": "53becc4fc8fa",
+      "en": "Organize information in databases"
+    },
+    "app:appflowy:features.2": {
+      "h": "27766bcfe4c8",
+      "en": "Work without an account or server"
+    },
+    "app:appflowy:features.3": {
+      "h": "b25790e067c7",
+      "en": "Keep your content private on your computer"
+    },
+    "app:appflowy:features.4": {
+      "h": "30334d57f6ca",
+      "en": "Build a private edition from open-source code"
+    },
+    "app:memos:overview": {
+      "h": "a12e10738cdf",
+      "en": "Memos is an open-source alternative to Apple Notes for capturing quick thoughts. Write a note in a line or two, tag it, and find it again later with search, all stored privately on your Mac."
+    },
+    "app:memos:features.0": {
+      "h": "fba0cca6d35c",
+      "en": "Capture a note in a line or two"
+    },
+    "app:memos:features.1": {
+      "h": "ec8eb77e086a",
+      "en": "Tag notes with #topics"
+    },
+    "app:memos:features.2": {
+      "h": "954653055148",
+      "en": "Attach images and files to a note"
+    },
+    "app:memos:features.3": {
+      "h": "c15ed9dd4b3b",
+      "en": "Find any note again with search"
+    },
+    "app:memos:features.4": {
+      "h": "22d7c24fcaa7",
+      "en": "Keep notes in a private local database"
+    },
+    "app:open-webui:overview": {
+      "h": "b05ed8de205a",
+      "en": "Open WebUI lets you chat with a model on your Mac or connect to a provider. If you use a remote model, your messages go to that provider. Its code is public, but a group of more than 50 people in any 30-day period has to keep its name and logo unless it gets written permission or buys a license."
+    },
+    "app:open-webui:features.0": {
+      "h": "890aeb58b992",
+      "en": "Chat with a model you run yourself"
+    },
+    "app:open-webui:features.1": {
+      "h": "5e787a8fb910",
+      "en": "Connect a provider you already use"
+    },
+    "app:open-webui:features.2": {
+      "h": "49c4fe237896",
+      "en": "Keep conversations in a private local database"
+    },
+    "app:open-webui:features.3": {
+      "h": "f7297045594a",
+      "en": "Save prompts and notes for later"
+    },
+    "app:zen:overview": {
+      "h": "28355fbc9341",
+      "en": "Zen Browser is a free, open-source alternative to Arc built on Firefox. Keep a separate workspace for each project, and open a reference beside your draft without losing your place."
+    },
+    "app:zen:features.0": {
+      "h": "eec06deda9fb",
+      "en": "Keep a workspace for each project"
+    },
+    "app:zen:features.1": {
+      "h": "28b7ab8b4ac7",
+      "en": "Open a reference beside your draft in Split View"
+    },
+    "app:zen:features.2": {
+      "h": "bdc6b5555039",
+      "en": "Peek at a link with Glance"
+    },
+    "app:zen:features.3": {
+      "h": "30a04d2d382e",
+      "en": "Browse with a Firefox-based engine"
+    },
+    "app:zen:features.4": {
+      "h": "e2e94c343224",
+      "en": "Move between projects in one browser"
+    },
+    "app:syncthing:overview": {
+      "h": "e0c6579c75b9",
+      "en": "Syncthing is a free, open-source alternative to Dropbox that keeps folders in step between your own devices. There is no cloud in the middle, and nothing is shared until you add a folder and a device yourself."
+    },
+    "app:syncthing:features.0": {
+      "h": "ba93ef2a8678",
+      "en": "Sync folders directly between your own devices"
+    },
+    "app:syncthing:features.1": {
+      "h": "cedab1f02051",
+      "en": "Share nothing until you add a device"
+    },
+    "app:syncthing:features.2": {
+      "h": "afaca64394e0",
+      "en": "Skip the cloud and keep files on your machines"
+    },
+    "app:syncthing:features.3": {
+      "h": "4914023663b4",
+      "en": "Choose exactly which folders to sync"
+    },
+    "app:syncthing:features.4": {
+      "h": "46349b226149",
+      "en": "Keep each Mac’s settings in its own app folder"
+    },
+    "app:openslide:overview": {
+      "h": "b2835c485973",
+      "en": "Open Slide is a free, open-source alternative to Pitch for building presentations as code. Write a slide as a React component or edit it on the canvas, then step through your deck in presentation mode."
+    },
+    "app:openslide:features.0": {
+      "h": "f7b20149d6fe",
+      "en": "Write a slide as a React component"
+    },
+    "app:openslide:features.1": {
+      "h": "d3b776fa8463",
+      "en": "Edit slides directly on the canvas"
+    },
+    "app:openslide:features.2": {
+      "h": "2e861f16431c",
+      "en": "Rearrange the story of your deck"
+    },
+    "app:openslide:features.3": {
+      "h": "72567a1d993a",
+      "en": "Add speaker notes to any slide"
+    },
+    "app:openslide:features.4": {
+      "h": "63f982c3d9d3",
+      "en": "Step through your deck in presentation mode"
+    },
+    "app:super-productivity:overview": {
+      "h": "428dbf9666c5",
+      "en": "Super Productivity is a free, open-source alternative to Todoist that combines a to-do list, time tracker and daily planner. Your tasks stay in local browser storage, and no account is required."
+    },
+    "app:super-productivity:features.0": {
+      "h": "389df886129b",
+      "en": "Organize tasks across projects"
+    },
+    "app:super-productivity:features.1": {
+      "h": "e5293f6c96fb",
+      "en": "Track the time you spend on each task"
+    },
+    "app:super-productivity:features.2": {
+      "h": "a191c248889c",
+      "en": "Block out your day with a planner"
+    },
+    "app:super-productivity:features.3": {
+      "h": "7b0deb1b720e",
+      "en": "Keep tasks in local storage with no account"
+    },
+    "app:super-productivity:features.4": {
+      "h": "d3d842688e59",
+      "en": "Pin three priorities or reschedule overdue tasks"
+    },
+    "app:actual-budget:overview": {
+      "h": "3db930b452d2",
+      "en": "Plan each month in a budget that stays on your computer. Import a YNAB file or start fresh. This edition works without an account and blocks bank connections and sync."
+    },
+    "app:actual-budget:features.0": {
+      "h": "65e0b2fcb687",
+      "en": "Plan each month with envelope budgeting"
+    },
+    "app:actual-budget:features.1": {
+      "h": "fa777f012200",
+      "en": "Import a budget from YNAB"
+    },
+    "app:actual-budget:features.2": {
+      "h": "ebd65fe38136",
+      "en": "See where your money goes in reports"
+    },
+    "app:actual-budget:features.3": {
+      "h": "b90fa45b89e4",
+      "en": "Schedule bills and other regular payments"
+    },
+    "app:stackedit:overview": {
+      "h": "e1c8fa09fd67",
+      "en": "StackEdit is a free, open-source alternative to Typora for writing in Markdown in your browser. Draft an article, README or set of notes while the formatted page appears right beside your text."
+    },
+    "app:stackedit:features.0": {
+      "h": "64c7ccaeae4f",
+      "en": "Write in Markdown with headings, links and lists"
+    },
+    "app:stackedit:features.1": {
+      "h": "31d6427a72ee",
+      "en": "Preview the formatted page beside your draft"
+    },
+    "app:stackedit:features.2": {
+      "h": "c965208c3b6b",
+      "en": "Draft articles, READMEs and notes in the browser"
+    },
+    "app:brave:overview": {
+      "h": "d941dfc35f0c",
+      "en": "Brave Browser is a free, open-source alternative to Google Chrome that blocks ads and trackers by default. Pages load without the clutter, and you can adjust protection for any individual site."
+    },
+    "app:brave:features.0": {
+      "h": "b9d3c2ac7eee",
+      "en": "Block ads and trackers by default"
+    },
+    "app:brave:features.1": {
+      "h": "3935306348c2",
+      "en": "Adjust Shields for an individual site"
+    },
+    "app:brave:features.2": {
+      "h": "9beb78365a7f",
+      "en": "Ask Leo to summarize a long article"
+    },
+    "app:brave:features.3": {
+      "h": "a2a89292f242",
+      "en": "Browse the web with a Chromium-based engine"
+    },
+    "app:readest:overview": {
+      "h": "220a15496a33",
+      "en": "Readest is a free, open-source alternative to Kindle for reading books from your own device. Adjust the reading view to suit you, then follow the table of contents and keep notes as you go."
+    },
+    "app:readest:features.0": {
+      "h": "53e2029761a8",
+      "en": "Open a book from your device"
+    },
+    "app:readest:features.1": {
+      "h": "2cbbc37cb87c",
+      "en": "Adjust the reading view to suit you"
+    },
+    "app:readest:features.2": {
+      "h": "1364c008f8b6",
+      "en": "Follow the table of contents"
+    },
+    "app:readest:features.3": {
+      "h": "dff1c1913c6b",
+      "en": "Mark a passage as you read"
+    },
+    "app:readest:features.4": {
+      "h": "e285c4a7a26c",
+      "en": "Revisit your notes and highlights"
+    },
+    "app:pdfcraft:overview": {
+      "h": "6eff4ff23ff0",
+      "en": "PdfCraft is a free, open-source alternative to Adobe Acrobat for reviewing PDFs and assembling files to share. Mark up a draft or combine several documents into one packet without returning to the apps that made them."
+    },
+    "app:pdfcraft:features.0": {
+      "h": "e47831fe6020",
+      "en": "Read and review PDF documents"
+    },
+    "app:pdfcraft:features.1": {
+      "h": "cd06eeb6c5d2",
+      "en": "Mark up a draft with comments"
+    },
+    "app:pdfcraft:features.2": {
+      "h": "9f1ebf53bfc9",
+      "en": "Collect feedback beside the relevant passages"
+    },
+    "app:pdfcraft:features.3": {
+      "h": "3a61571ffea5",
+      "en": "Combine several documents into one packet"
+    },
+    "app:pdfcraft:features.4": {
+      "h": "09cd892a8c59",
+      "en": "Install free mods or ask your agent for changes"
+    },
+    "app:notecraft:overview": {
+      "h": "f57dc5c6c813",
+      "en": "NoteCraft is a free, open-source alternative to Microsoft OneNote for sketching beside your notes. It keeps your notes inside the app on your computer. Keep a second copy of anything important."
+    },
+    "app:notecraft:features.0": {
+      "h": "b3be6e29a320",
+      "en": "Keep notes, sketches and references on one page"
+    },
+    "app:notecraft:features.1": {
+      "h": "edac58063b6b",
+      "en": "Place a diagram beside meeting notes"
+    },
+    "app:notecraft:features.2": {
+      "h": "9b1f0fbd0328",
+      "en": "Tag a paragraph or add a to-do"
+    },
+    "app:wordcraft:overview": {
+      "h": "3daed92a07d4",
+      "en": "WordCraft is a free, open-source alternative to Microsoft Word for letters, essays, reports and longer documents. Familiar ribbon controls and Word document support make it easy to pick up an existing project."
+    },
+    "app:wordcraft:features.0": {
+      "h": "750a71534993",
+      "en": "Write letters, essays and reports"
+    },
+    "app:wordcraft:features.1": {
+      "h": "2d6ff7926cbc",
+      "en": "Organize a draft into sections"
+    },
+    "app:wordcraft:features.2": {
+      "h": "f77bf5c01a40",
+      "en": "Work through revisions with tracked changes"
+    },
+    "app:wordcraft:features.3": {
+      "h": "2636fb0ff510",
+      "en": "Use familiar ribbon controls"
+    },
+    "app:wordcraft:features.4": {
+      "h": "a0823ec7e02a",
+      "en": "Open and continue Word documents"
+    },
+    "app:gridcraft:overview": {
+      "h": "4ad50a2bd5e9",
+      "en": "GridCraft is a free, open-source alternative to Microsoft Excel for organizing data and calculating results. Build a budget or compare sales across months, with formulas and charts tied to the cells behind them."
+    },
+    "app:gridcraft:features.0": {
+      "h": "c140203c65f3",
+      "en": "Organize data in a spreadsheet"
+    },
+    "app:gridcraft:features.1": {
+      "h": "c233d55bb57f",
+      "en": "Calculate results with formulas"
+    },
+    "app:gridcraft:features.2": {
+      "h": "a4599b24b25b",
+      "en": "Build charts connected to your cells"
+    },
+    "app:gridcraft:features.3": {
+      "h": "fe167d6ea5a5",
+      "en": "Compare numbers across months or categories"
+    },
+    "app:gridcraft:features.4": {
+      "h": "91f5e3cc64e8",
+      "en": "Turn a table into a dashboard"
+    },
+    "app:univer:overview": {
+      "h": "7f0574c81665",
+      "en": "Univer Sheets is a free, open-source spreadsheet with formulas, formatting, filters, sorting and comments, while charts, pivot tables, printing and live collaboration are paid add-ons. Each finished edit is saved on your Mac, though Excel file import and export are not included."
+    },
+    "app:univer:features.0": {
+      "h": "17373bc4c2ce",
+      "en": "Calculate with formulas"
+    },
+    "app:univer:features.1": {
+      "h": "39e3d668c154",
+      "en": "Format cells to organize your data"
+    },
+    "app:univer:features.2": {
+      "h": "7163036fec92",
+      "en": "Filter and sort rows"
+    },
+    "app:univer:features.3": {
+      "h": "d7c4efcf288c",
+      "en": "Ask @Claude or @ChatGPT about a cell in a comment"
+    },
+    "app:univer:features.4": {
+      "h": "70894c16b816",
+      "en": "Save each finished edit on your Mac"
+    },
+    "app:deckcraft:overview": {
+      "h": "3dd6e821802f",
+      "en": "DeckCraft is a free, open-source alternative to Microsoft PowerPoint for building and delivering slide decks. Pitch an idea, teach a lesson or walk a team through results with slides that stay consistent."
+    },
+    "app:deckcraft:features.0": {
+      "h": "26923cb1ae27",
+      "en": "Build slide decks for pitches and lessons"
+    },
+    "app:deckcraft:features.1": {
+      "h": "d2e4207d437d",
+      "en": "Combine text, images and data in slides"
+    },
+    "app:deckcraft:features.2": {
+      "h": "42d6692a8028",
+      "en": "Keep slides consistent with themes"
+    },
+    "app:deckcraft:features.3": {
+      "h": "d1edbb092235",
+      "en": "Reuse layouts across a deck"
+    },
+    "app:deckcraft:features.4": {
+      "h": "f4162727b391",
+      "en": "Deliver your presentation from the app"
+    },
+    "app:mailcraft:overview": {
+      "h": "87de7541e44d",
+      "en": "This offline demo of MailCraft lets you explore mail, appointments, contacts and tasks with sample messages. You can’t connect your Outlook inbox here."
+    },
+    "app:mailcraft:features.0": {
+      "h": "e509163a580c",
+      "en": "Browse messages in a familiar folder and reading pane"
+    },
+    "app:mailcraft:features.1": {
+      "h": "09c8091e2db0",
+      "en": "Keep appointments, contacts and tasks in one window"
+    },
+    "app:mailcraft:features.2": {
+      "h": "e0efa634fc02",
+      "en": "Move through a busy inbox with a message list"
+    },
+    "app:mailcraft:features.3": {
+      "h": "134caa84e0cb",
+      "en": "Keep the current conversation in view"
+    },
+    "app:mailcraft:features.4": {
+      "h": "fe34f7085345",
+      "en": "Explore the layout with a sample inbox"
+    },
+    "app:mailspring:overview": {
+      "h": "cd646dbbe230",
+      "en": "Mailspring is a free, open-source alternative to Spark for reading and sending email on your Mac. It keeps your mail on your own computer, syncs several accounts over IMAP and shows conversations as threads."
+    },
+    "app:mailspring:features.0": {
+      "h": "5bf53b6bbfb7",
+      "en": "Sync several email accounts over IMAP"
+    },
+    "app:mailspring:features.1": {
+      "h": "4bd4915680db",
+      "en": "Read messages grouped as conversation threads"
+    },
+    "app:mailspring:features.2": {
+      "h": "7f9d99fd6bc4",
+      "en": "Work through your inbox with keyboard shortcuts"
+    },
+    "app:mailspring:features.3": {
+      "h": "e3afd35019e0",
+      "en": "Keep your mail stored on your own computer"
+    },
+    "app:code-server:overview": {
+      "h": "f2e62daeae91",
+      "en": "VS Code (OSS) opens inside Agent-Native with its own settings and extensions. Customize the open-source editor with mods, from vertical tabs to a new layout. Open a local folder, run commands and review Git changes in one window."
+    },
+    "app:code-server:features.0": {
+      "h": "3a101f808758",
+      "en": "Browse project files in a familiar file tree"
+    },
+    "app:code-server:features.1": {
+      "h": "7104621c605f",
+      "en": "Run commands in the built-in terminal"
+    },
+    "app:code-server:features.2": {
+      "h": "226f81603a63",
+      "en": "Review and commit changes with Git tools"
+    },
+    "app:code-server:features.3": {
+      "h": "59632a055703",
+      "en": "Install extensions from Open VSX"
+    },
+    "app:code-server:features.4": {
+      "h": "68465b41ae58",
+      "en": "Review proposed edits from @Claude or @ChatGPT with Route comments"
+    },
+    "app:zed:overview": {
+      "h": "a43750afe1af",
+      "en": "Zed is a free, open-source alternative to Cursor, now called Grok Build, for writing code in a fast, native editor. Built in Rust with GPU-accelerated rendering, it opens in its own window without touching your personal Zed settings."
+    },
+    "app:zed:features.0": {
+      "h": "3895064a8b46",
+      "en": "Edit code across files in multi-buffer views"
+    },
+    "app:zed:features.1": {
+      "h": "d086df8a12da",
+      "en": "Use integrated Git and terminal support"
+    },
+    "app:zed:features.2": {
+      "h": "cb15b910ada3",
+      "en": "Run on Apple silicon with GPU-accelerated rendering"
+    },
+    "app:zed:features.3": {
+      "h": "7cb9522e1359",
+      "en": "Keep your personal Zed install and settings untouched"
+    },
+    "app:zed:features.4": {
+      "h": "b29dcfc4ed3b",
+      "en": "Customize your isolated profile with reversible mods"
+    },
+    "app:ghostty:overview": {
+      "h": "8e5004c6f310",
+      "en": "Ghostty is a free, open-source alternative to Warp for working in a fast, native macOS terminal. It supports splits and tabs, and runs in its own window with an isolated config."
+    },
+    "app:ghostty:features.0": {
+      "h": "c5a803f52687",
+      "en": "Split a window into several terminal panes"
+    },
+    "app:ghostty:features.1": {
+      "h": "f58e57c17bd5",
+      "en": "Open multiple tabs in one window"
+    },
+    "app:ghostty:features.2": {
+      "h": "4d74b1fac497",
+      "en": "Render text smoothly with GPU acceleration"
+    },
+    "app:ghostty:features.3": {
+      "h": "a3daf149be4b",
+      "en": "Keep your personal Ghostty settings untouched"
+    },
+    "app:ghostty:features.4": {
+      "h": "708e4386d30b",
+      "en": "Customize the isolated config with reversible mods"
+    },
+    "app:opencode:overview": {
+      "h": "c7e8d43b9f27",
+      "en": "OpenCode is a free, open-source alternative to Claude Code for working with an AI coding agent. Connect your own AI provider, point it at a project and review its work in sessions."
+    },
+    "app:opencode:features.0": {
+      "h": "433073ce573e",
+      "en": "Connect your own AI provider"
+    },
+    "app:opencode:features.1": {
+      "h": "f2cf11b7782f",
+      "en": "Point the agent at a project folder"
+    },
+    "app:opencode:features.2": {
+      "h": "438d4f098345",
+      "en": "Follow the agent’s work in sessions"
+    },
+    "app:opencode:features.3": {
+      "h": "6016eff3ff1e",
+      "en": "Review what the agent did in each session"
+    },
+    "app:opencode:features.4": {
+      "h": "b3dc21c5a2c9",
+      "en": "Run the published OpenCode web app on your Mac"
+    },
+    "app:openclaw:overview": {
+      "h": "2120a483bcfb",
+      "en": "OpenClaw is a free, open-source alternative to Manus for chatting with AI agents. It runs on your Mac in a private folder, with messaging channels and scheduled jobs disabled."
+    },
+    "app:openclaw:features.0": {
+      "h": "ba0b955f1779",
+      "en": "Chat with agents in the Control UI"
+    },
+    "app:openclaw:features.1": {
+      "h": "44538e100322",
+      "en": "Inspect tool runs as agents work"
+    },
+    "app:openclaw:features.2": {
+      "h": "b60e44fd10a6",
+      "en": "Manage local sessions on your Mac"
+    },
+    "app:openclaw:features.3": {
+      "h": "8d654fda79c3",
+      "en": "Keep your data in a private folder"
+    },
+    "app:t3:overview": {
+      "h": "3c7166dffd97",
+      "en": "T3 Code is a free, open-source alternative to Conductor for working with AI coding agents. It brings agents, project files and Git into one workspace, so you can review each change beside the conversation."
+    },
+    "app:t3:features.0": {
+      "h": "bbf8b724af31",
+      "en": "Describe a change and let an agent make it"
+    },
+    "app:t3:features.1": {
+      "h": "1f507c1615a9",
+      "en": "Follow the agent’s work as it happens"
+    },
+    "app:t3:features.2": {
+      "h": "5c056beec34f",
+      "en": "Review results beside the conversation"
+    },
+    "app:t3:features.3": {
+      "h": "0e04e22fae67",
+      "en": "Browse project files in the same workspace"
+    },
+    "app:t3:features.4": {
+      "h": "8c31f013dc06",
+      "en": "Work with Git in the same workspace"
+    },
+    "app:drawdb:overview": {
+      "h": "d765c90f3137",
+      "en": "drawDB is a free, open-source alternative to dbdiagram.io for designing a database on a canvas. You can inspect the SQL it produces, and your diagrams stay in this Desktop profile without an account."
+    },
+    "app:drawdb:features.0": {
+      "h": "c9fd508385ea",
+      "en": "Design tables and relationships on a canvas"
+    },
+    "app:drawdb:features.1": {
+      "h": "171fe2df3594",
+      "en": "Inspect the SQL your diagram produces"
+    },
+    "app:drawdb:features.2": {
+      "h": "9d817ac1ca1a",
+      "en": "Edit diagrams locally without signing in"
+    },
+    "app:drawdb:features.3": {
+      "h": "1c16f1365be6",
+      "en": "Keep diagrams in your Desktop profile"
+    },
+    "app:plannotator:overview": {
+      "h": "842182c4b682",
+      "en": "Plannotator helps you review a plan before work begins. Read through a proposal, revise the wording and attach questions to the passages that need a decision."
+    },
+    "app:plannotator:features.0": {
+      "h": "cbc089d37956",
+      "en": "Review a plan before work begins"
+    },
+    "app:plannotator:features.1": {
+      "h": "ca8bc72fa60f",
+      "en": "Revise a proposal in a Markdown editor"
+    },
+    "app:plannotator:features.2": {
+      "h": "0d809b44cc13",
+      "en": "Attach questions to specific passages"
+    },
+    "app:plannotator:features.3": {
+      "h": "95ec62e0051e",
+      "en": "Mark the passages that need a decision"
+    },
+    "app:plannotator:features.4": {
+      "h": "bc44efb46825",
+      "en": "Work on one local plan at a time"
+    },
+    "app:jsoncrack:overview": {
+      "h": "9e6db6b31eef",
+      "en": "JSON Crack helps you visualize JSON responses. It turns a long, nested file into a diagram, so you can see how records fit together."
+    },
+    "app:jsoncrack:features.0": {
+      "h": "8c240873e52d",
+      "en": "Turn nested data into a visual diagram"
+    },
+    "app:jsoncrack:features.1": {
+      "h": "afe22068d284",
+      "en": "See how records fit together at a glance"
+    },
+    "app:jsoncrack:features.2": {
+      "h": "cb3bfa899a15",
+      "en": "Understand responses from web services"
+    },
+    "app:jsoncrack:features.3": {
+      "h": "7579c67400d2",
+      "en": "Debug configuration files visually"
+    },
+    "app:jsoncrack:features.4": {
+      "h": "8d00ccd53573",
+      "en": "Explain data structures to teammates"
+    },
+    "app:marimo:overview": {
+      "h": "c3ab7485882a",
+      "en": "marimo is a free, open-source alternative to Hex for writing Python in a browser notebook. Change one cell and the cells that depend on it update, so results stay in step with your code."
+    },
+    "app:marimo:features.0": {
+      "h": "ea8f076eb7c5",
+      "en": "Write Python in a browser playground"
+    },
+    "app:marimo:features.1": {
+      "h": "17a750ab9564",
+      "en": "Update dependent cells when one changes"
+    },
+    "app:marimo:features.2": {
+      "h": "c490f69f3fd5",
+      "en": "Run WebAssembly-compatible packages in the tab"
+    },
+    "app:marimo:features.3": {
+      "h": "e6e9d2a37cb0",
+      "en": "Download your notebook before closing it"
+    },
+    "app:dbeaver:overview": {
+      "h": "f907e51f50f9",
+      "en": "DBeaver is a free, open-source alternative to TablePlus for browsing tables, writing SQL and moving data. One window works with PostgreSQL, MySQL, SQLite and many other databases. It opens with its own workspace, so your existing DBeaver connections are not touched."
+    },
+    "app:dbeaver:features.0": {
+      "h": "b14d21153599",
+      "en": "Browse tables in PostgreSQL, MySQL and SQLite"
+    },
+    "app:dbeaver:features.1": {
+      "h": "7aac9860c5f0",
+      "en": "Write and run SQL queries"
+    },
+    "app:dbeaver:features.2": {
+      "h": "c65f40dd7742",
+      "en": "Move data between database systems"
+    },
+    "app:dbeaver:features.3": {
+      "h": "3b1475aa3450",
+      "en": "Keep existing DBeaver connections untouched"
+    },
+    "app:dbeaver:features.4": {
+      "h": "6816d2cd2678",
+      "en": "Send selected SQL to an assistant you choose"
+    },
+    "app:posthog:overview": {
+      "h": "c8d1a32a4e27",
+      "en": "PostHog is a free alternative to Amplitude for seeing how people use your product through dashboards and funnels. It connects to your own PostHog Cloud project, so you need a PostHog account. Most of PostHog is open source. The enterprise features in Cloud aren’t."
+    },
+    "app:posthog:features.0": {
+      "h": "90b04a869a00",
+      "en": "Review product usage on dashboards"
+    },
+    "app:posthog:features.1": {
+      "h": "d5460af27b96",
+      "en": "Analyze funnels step by step"
+    },
+    "app:posthog:features.2": {
+      "h": "bd5b22b650dd",
+      "en": "Explore session insights"
+    },
+    "app:posthog:features.3": {
+      "h": "52870c660ba0",
+      "en": "Connect to your own PostHog Cloud project"
+    },
+    "app:posthog:features.4": {
+      "h": "8c9f441b2f2f",
+      "en": "Customize this window without changing your PostHog project"
+    },
+    "app:mermaid:overview": {
+      "h": "43cb2b8777a1",
+      "en": "Mermaid Live Editor is a free, open-source alternative to Lucidchart for turning short text into diagrams. Describe how the parts relate and Mermaid handles the layout as the diagram changes."
+    },
+    "app:mermaid:features.0": {
+      "h": "35fcfa101a5e",
+      "en": "Describe a diagram in short text"
+    },
+    "app:mermaid:features.1": {
+      "h": "76b5a1c9cb7f",
+      "en": "Let Mermaid lay out shapes automatically"
+    },
+    "app:mermaid:features.2": {
+      "h": "1f806568331a",
+      "en": "Update the diagram as you edit"
+    },
+    "app:mermaid:features.3": {
+      "h": "92293313bb61",
+      "en": "Explain software, processes and schedules"
+    },
+    "app:graphviz:overview": {
+      "h": "470475b7105f",
+      "en": "Graphviz Online is a free, open-source alternative to OmniGraffle for drawing diagrams from a list of connections. Describe what links to what in DOT and Graphviz positions the shapes and draws the lines."
+    },
+    "app:graphviz:features.0": {
+      "h": "c505aa9039b6",
+      "en": "Describe connections in the DOT graph language"
+    },
+    "app:graphviz:features.1": {
+      "h": "c51d3a573287",
+      "en": "Let Graphviz position shapes and lines"
+    },
+    "app:graphviz:features.2": {
+      "h": "ef1bc8e990d7",
+      "en": "Explore dependencies between parts of a system"
+    },
+    "app:graphviz:features.3": {
+      "h": "69883d01aa5d",
+      "en": "Chart organizations and networks"
+    },
+    "app:graphviz:features.4": {
+      "h": "7a53090dcc9f",
+      "en": "Skip arranging large graphs by hand"
+    },
+    "app:markmap:overview": {
+      "h": "fe466ead766a",
+      "en": "Markmap is a free, open-source alternative to MindMeister for turning a Markdown outline into a mind map. Headings become branches, so you can see how ideas fit together without positioning every label by hand."
+    },
+    "app:markmap:features.0": {
+      "h": "f543734ca9c3",
+      "en": "Turn a Markdown outline into a mind map"
+    },
+    "app:markmap:features.1": {
+      "h": "b7b867d35c24",
+      "en": "Grow branches from your headings"
+    },
+    "app:markmap:features.2": {
+      "h": "8a2695ec1587",
+      "en": "Keep notes connected to the right topic"
+    },
+    "app:markmap:features.3": {
+      "h": "291b66f025de",
+      "en": "Explore the map interactively"
+    },
+    "app:markmap:features.4": {
+      "h": "0416b8c2f1c9",
+      "en": "Skip drawing and positioning labels by hand"
+    },
+    "app:worldmonitor:overview": {
+      "h": "97695ca65445",
+      "en": "World Monitor helps you follow global news and events on a live map. It brings reporting, weather and economic data into one dashboard, so you can see where events happen."
+    },
+    "app:worldmonitor:features.0": {
+      "h": "17cbe604fa14",
+      "en": "Follow global news on a live map"
+    },
+    "app:worldmonitor:features.1": {
+      "h": "4d409a8525bf",
+      "en": "See weather alongside world events"
+    },
+    "app:worldmonitor:features.2": {
+      "h": "fbbd5e93327d",
+      "en": "Check economic data in one dashboard"
+    },
+    "app:worldmonitor:features.3": {
+      "h": "adaf9ca5feb5",
+      "en": "Relate events to the surrounding region"
+    },
+    "app:worldmonitor:features.4": {
+      "h": "92c990726a12",
+      "en": "Expect settings to reset when you close it"
+    },
+    "app:excalidraw:overview": {
+      "h": "fa263240abcd",
+      "en": "Excalidraw is a free, open-source alternative to Miro for sketching ideas together on a whiteboard. Its hand-drawn style keeps early plans looking like drafts, so people focus on the idea while it is still easy to change."
+    },
+    "app:excalidraw:features.0": {
+      "h": "e101f437a850",
+      "en": "Sketch ideas on an open whiteboard"
+    },
+    "app:excalidraw:features.1": {
+      "h": "c085a7e87ce3",
+      "en": "Draw in a hand-drawn style"
+    },
+    "app:excalidraw:features.2": {
+      "h": "568696cdab39",
+      "en": "Plan a workshop with a group"
+    },
+    "app:excalidraw:features.3": {
+      "h": "0598d6b20002",
+      "en": "Mock up a quick wireframe"
+    },
+    "app:excalidraw:features.4": {
+      "h": "0f4d29e6c9d8",
+      "en": "Map out how a system works"
+    },
+    "app:figcraft:overview": {
+      "h": "83df269ba7e5",
+      "en": "FigCraft is a free, open-source alternative to Figma for designing websites and apps. Lay out screens side by side, then turn them into a clickable prototype to test a journey like signing up before anyone writes code."
+    },
+    "app:figcraft:features.0": {
+      "h": "34df655668dc",
+      "en": "Design websites and app screens"
+    },
+    "app:figcraft:features.1": {
+      "h": "4250d3a61eb0",
+      "en": "Lay out screens side by side"
+    },
+    "app:figcraft:features.2": {
+      "h": "a448541e45de",
+      "en": "Turn screens into a clickable prototype"
+    },
+    "app:figcraft:features.3": {
+      "h": "85fc247e740e",
+      "en": "Try journeys like signing up or checking out"
+    },
+    "app:photocraft:overview": {
+      "h": "15acb6c6d145",
+      "en": "PhotoCraft is a free, open-source alternative to Adobe Photoshop for editing photos, combining images and creating graphics. Layers let you change one part of the image while keeping the rest intact."
+    },
+    "app:photocraft:features.0": {
+      "h": "f35193c4d3ad",
+      "en": "Edit photos and touch up portraits"
+    },
+    "app:photocraft:features.1": {
+      "h": "55976d54b0cb",
+      "en": "Replace the sky in a landscape"
+    },
+    "app:photocraft:features.2": {
+      "h": "c360a96bcabc",
+      "en": "Combine several photos into a poster"
+    },
+    "app:photocraft:features.3": {
+      "h": "49e603deba92",
+      "en": "Work in layers to change one part"
+    },
+    "app:photocraft:features.4": {
+      "h": "67b5bc9dba2c",
+      "en": "Create graphics from scratch"
+    },
+    "app:openpencil:overview": {
+      "h": "6e8a005e5726",
+      "en": "OpenPencil is a free, open-source alternative to Figma for opening a Figma file, pulling a component apart and trying a different layout. It gives you frames, reusable components and design tokens on a local canvas."
+    },
+    "app:openpencil:features.0": {
+      "h": "eb2852ea62fb",
+      "en": "Open a Figma file on a local canvas"
+    },
+    "app:openpencil:features.1": {
+      "h": "f55ae590ff93",
+      "en": "Build with frames and reusable components"
+    },
+    "app:openpencil:features.2": {
+      "h": "0c0bb6e3cb66",
+      "en": "Define and apply design tokens"
+    },
+    "app:openpencil:features.3": {
+      "h": "1a9f87fa650e",
+      "en": "Pull a component apart to try layouts"
+    },
+    "app:openpencil:features.4": {
+      "h": "d456673162c0",
+      "en": "Ask @Claude about a detail in comments"
+    },
+    "app:sculta:overview": {
+      "h": "aa69b4afd844",
+      "en": "Sculta is a free, open-source alternative to Autodesk Fusion for describing or scripting a part and watching it take shape in 3D. It builds watertight solids in your browser, so you can check dimensions and views before exporting."
+    },
+    "app:sculta:features.0": {
+      "h": "8996916fb91a",
+      "en": "Describe or script a part and see it in 3D"
+    },
+    "app:sculta:features.1": {
+      "h": "8de68c23b60a",
+      "en": "Build watertight solids right in your browser"
+    },
+    "app:sculta:features.2": {
+      "h": "053902774c5b",
+      "en": "Check dimensions and views as you work"
+    },
+    "app:sculta:features.3": {
+      "h": "205230845d30",
+      "en": "Export .glb files for the web"
+    },
+    "app:sculta:features.4": {
+      "h": "3cabc8bc7937",
+      "en": "Export .stl, .3mf and .step files for printing and CAD"
+    },
+    "app:comfyui:overview": {
+      "h": "261d11be4371",
+      "en": "ComfyUI is an open-source alternative to Midjourney for building image workflows by joining nodes on a canvas. You choose the model files and can see the result on your Mac."
+    },
+    "app:comfyui:features.0": {
+      "h": "fd36070d87ef",
+      "en": "Build image workflows by joining nodes on a canvas"
+    },
+    "app:comfyui:features.1": {
+      "h": "83c11c1a5c6e",
+      "en": "Press Run on the starter workflow that needs no model"
+    },
+    "app:comfyui:features.2": {
+      "h": "ee6c3908f653",
+      "en": "Generate images from text with your own model files"
+    },
+    "app:comfyui:features.3": {
+      "h": "77457d17b248",
+      "en": "Edit photos with workflows you design"
+    },
+    "app:comfyui:features.4": {
+      "h": "efc11b29691f",
+      "en": "See the result of each run on your Mac"
+    },
+    "app:squoosh:overview": {
+      "h": "862b45a87587",
+      "en": "Squoosh is a free, open-source alternative to TinyPNG for making image files smaller while you control how they look. Compare the original with the compressed result in one view, which helps when file size affects how fast a website loads."
+    },
+    "app:squoosh:features.0": {
+      "h": "c70f71f06c39",
+      "en": "Compress images while keeping control of quality"
+    },
+    "app:squoosh:features.1": {
+      "h": "2362867a4c49",
+      "en": "Compare the original and compressed result side by side"
+    },
+    "app:squoosh:features.2": {
+      "h": "bca9c5e9ad22",
+      "en": "Drop several images in and compare their sizes"
+    },
+    "app:squoosh:features.3": {
+      "h": "b45df492c2a9",
+      "en": "Save each result as a separate JPEG"
+    },
+    "app:squoosh:features.4": {
+      "h": "5b1dd1a76002",
+      "en": "Prepare photos and graphics for faster websites"
+    },
+    "app:pixelorama:overview": {
+      "h": "b1eb142826a5",
+      "en": "Pixelorama is a free, open-source alternative to Aseprite for drawing pixel art and animating it frame by frame. Build a tiny character or a whole landscape, then test the motion in the timeline."
+    },
+    "app:pixelorama:features.0": {
+      "h": "9e4720a5dd9c",
+      "en": "Draw characters and landscapes with a pixel brush"
+    },
+    "app:pixelorama:features.1": {
+      "h": "5552cdc61c44",
+      "en": "Separate backgrounds from moving objects on layers"
+    },
+    "app:pixelorama:features.2": {
+      "h": "ccb997bc3a5a",
+      "en": "Test your animation in the timeline"
+    },
+    "app:pixelorama:features.3": {
+      "h": "d41347393b14",
+      "en": "Make sprites and pixel art for games"
+    },
+    "app:pixelorama:features.4": {
+      "h": "6f08ec7f51b5",
+      "en": "Save a copy of your work before closing the tab"
+    },
+    "app:svgedit:overview": {
+      "h": "83e60eed901f",
+      "en": "SVG-Edit is a free, open-source alternative to Adobe Illustrator for drawing icons, diagrams and illustrations in your browser. It works directly with SVG, so your artwork stays sharp from a small toolbar icon to a large display."
+    },
+    "app:svgedit:features.0": {
+      "h": "7870f78c1ba9",
+      "en": "Draw icons, diagrams and illustrations in the browser"
+    },
+    "app:svgedit:features.1": {
+      "h": "903fa688758c",
+      "en": "Open an existing SVG graphic and keep editing"
+    },
+    "app:svgedit:features.2": {
+      "h": "9f0b89828a5e",
+      "en": "Create new artwork without writing any code"
+    },
+    "app:svgedit:features.3": {
+      "h": "ee9c76bc0528",
+      "en": "Keep artwork sharp at any size"
+    },
+    "app:jspaint:overview": {
+      "h": "ad6cdd8f662e",
+      "en": "JS Paint brings the familiar feel of classic Microsoft Paint to the browser. Start a quick sketch or simple image edit right away with a small toolbox and a visible palette."
+    },
+    "app:jspaint:features.0": {
+      "h": "ac25fc8888df",
+      "en": "Sketch quickly with a small, familiar toolbox"
+    },
+    "app:jspaint:features.1": {
+      "h": "dff0697b0107",
+      "en": "Draw pixel art with a mouse or touchscreen"
+    },
+    "app:jspaint:features.2": {
+      "h": "f616d4685746",
+      "en": "Pick colors from a visible palette"
+    },
+    "app:jspaint:features.3": {
+      "h": "4392ccddfe11",
+      "en": "Make simple edits to existing images"
+    },
+    "app:jspaint:features.4": {
+      "h": "ec8c1174f993",
+      "en": "Start drawing in the browser with nothing to set up"
+    },
+    "app:vectorcraft:overview": {
+      "h": "a0c28ec625ec",
+      "en": "VectorCraft is a free, open-source alternative to Adobe Illustrator for drawing logos, icons, lettering and artwork that stays sharp at any size. Build each drawing from editable lines and shapes instead of individual pixels."
+    },
+    "app:vectorcraft:features.0": {
+      "h": "e26d4400008a",
+      "en": "Draw logos, icons and lettering from editable shapes"
+    },
+    "app:vectorcraft:features.1": {
+      "h": "da4c3316f14c",
+      "en": "Edit lines and shapes after you draw them"
+    },
+    "app:vectorcraft:features.2": {
+      "h": "b2e60efd97ca",
+      "en": "Scale a design from business card to storefront"
+    },
+    "app:vectorcraft:features.3": {
+      "h": "ce78c1683081",
+      "en": "Create artwork that stays sharp at any size"
+    },
+    "app:lightcraft:overview": {
+      "h": "8d22a1a8d449",
+      "en": "LightCraft is a free, open-source Lightroom alternative for sorting a shoot and editing photos without changing the originals. Zoom in on two frames together or flip between them with the optional Blink Compare mod to see which is sharper. You can save your picks as a PDF contact sheet with filenames, ready to print.\n\nFor RAW files or a Lightroom Classic catalog, use standalone LightCraft. Smart Collections become ordinary albums that no longer update automatically. We paused Get after the web edition crashed repeatedly on large RAW exports."
+    },
+    "app:lightcraft:features.0": {
+      "h": "a59f7aee5d11",
+      "en": "Import a whole shoot into one collection"
+    },
+    "app:lightcraft:features.1": {
+      "h": "2baf51fbcde3",
+      "en": "Choose the strongest frames from a series"
+    },
+    "app:lightcraft:features.2": {
+      "h": "0a32269838a9",
+      "en": "Give a series a consistent look"
+    },
+    "app:lightcraft:features.3": {
+      "h": "a1c1303dc308",
+      "en": "Fine-tune individual photos after applying a look"
+    },
+    "app:designcraft:overview": {
+      "h": "4d781b7e84c7",
+      "en": "DesignCraft is a free, open-source alternative to Adobe InDesign for laying out books, magazines and reports with many pages. Text flows through columns and onto the next page as your story changes length."
+    },
+    "app:designcraft:features.0": {
+      "h": "14cf0ca44fdd",
+      "en": "Lay out books, magazines and reports"
+    },
+    "app:designcraft:features.1": {
+      "h": "1852aee99fb0",
+      "en": "Place text and images in precise page layouts"
+    },
+    "app:designcraft:features.2": {
+      "h": "8a00e52d875d",
+      "en": "Flow text through columns and onto the next page"
+    },
+    "app:designcraft:features.3": {
+      "h": "115e80305039",
+      "en": "Revise a story as its length changes"
+    },
+    "app:designcraft:features.4": {
+      "h": "b7ef70b645ab",
+      "en": "Design publications with many pages"
+    },
+    "app:cadcraft:overview": {
+      "h": "5dc37df36347",
+      "en": "CADCraft is a free, open-source alternative to AutoCAD for drafting precise 2D drawings such as floor plans and technical details. Geometry is defined by dimensions and coordinates, so a drawing shows exactly how something should be built."
+    },
+    "app:cadcraft:features.0": {
+      "h": "8dd0443c205d",
+      "en": "Draft floor plans, technical details and measured layouts"
+    },
+    "app:cadcraft:features.1": {
+      "h": "9e758dabfc20",
+      "en": "Define geometry with exact dimensions and coordinates"
+    },
+    "app:cadcraft:features.2": {
+      "h": "ba0b20e3536e",
+      "en": "Create precise 2D drawings for architecture and engineering"
+    },
+    "app:cadcraft:features.3": {
+      "h": "2c89a55b10fd",
+      "en": "Communicate how something should be built"
+    },
+    "app:texturecraft:overview": {
+      "h": "0293044bfd90",
+      "en": "TextureCraft is a free, open-source alternative to Substance 3D Painter for painting directly on 3D models. Make game props, characters and sets look real, from a polished edge to a scuffed panel."
+    },
+    "app:texturecraft:features.0": {
+      "h": "0c17809225a1",
+      "en": "Paint directly on the surface of a 3D model"
+    },
+    "app:texturecraft:features.1": {
+      "h": "b046a3c14938",
+      "en": "Texture game props, characters and digital sets"
+    },
+    "app:texturecraft:features.2": {
+      "h": "5391bd89d38a",
+      "en": "Show how light catches polished or scuffed surfaces"
+    },
+    "app:texturecraft:features.3": {
+      "h": "99c0c20e6eb3",
+      "en": "Start from a model and build up its look"
+    },
+    "app:materialcraft:overview": {
+      "h": "4a250794d253",
+      "en": "MaterialCraft is a free, open-source alternative to Substance 3D Designer for making digital materials such as wood, stone, fabric and metal. Change the recipe to get new variations without repainting the texture."
+    },
+    "app:materialcraft:features.0": {
+      "h": "db9450d3cd5f",
+      "en": "Build wood, stone, fabric and metal materials"
+    },
+    "app:materialcraft:features.1": {
+      "h": "934aafa9b05c",
+      "en": "Connect patterns and effects into a surface"
+    },
+    "app:materialcraft:features.2": {
+      "h": "0b8fbf4f6da1",
+      "en": "Change the recipe to create variations"
+    },
+    "app:materialcraft:features.3": {
+      "h": "8e601cab0b0d",
+      "en": "Make clean floor tiles or worn pavement"
+    },
+    "app:materialcraft:features.4": {
+      "h": "fc808cf12d37",
+      "en": "Avoid repainting the texture for each variation"
+    },
+    "app:solidcraft:overview": {
+      "h": "671d44062930",
+      "en": "SolidCraft is a free, open-source alternative to SOLIDWORKS for designing mechanical parts and objects you plan to build. The model remembers its design steps, so changing a dimension updates every feature that depends on it."
+    },
+    "app:solidcraft:features.0": {
+      "h": "7c3d80a4631f",
+      "en": "Start from a measured drawing and make it a solid"
+    },
+    "app:solidcraft:features.1": {
+      "h": "8594c7d6745d",
+      "en": "Refine the shape of mechanical parts"
+    },
+    "app:solidcraft:features.2": {
+      "h": "f55c3d9fe74d",
+      "en": "Change a dimension and update dependent features"
+    },
+    "app:solidcraft:features.3": {
+      "h": "b0091db454b2",
+      "en": "Design objects you plan to build"
+    },
+    "app:solidcraft:features.4": {
+      "h": "993f062788fd",
+      "en": "Keep the design steps stored in the model"
+    },
+    "app:fontcraft:overview": {
+      "h": "9b8109f2a72f",
+      "en": "FontCraft helps you manage the fonts you choose for brands, publications and digital products. Bring your font folders into one visual library and compare how families set the same words."
+    },
+    "app:fontcraft:features.0": {
+      "h": "a3f898f7c810",
+      "en": "Bring your font folders into one visual library"
+    },
+    "app:fontcraft:features.1": {
+      "h": "a9fd70c96280",
+      "en": "Compare how different families set the same words"
+    },
+    "app:fontcraft:features.2": {
+      "h": "bde516192f55",
+      "en": "Save a shortlist of fonts for each project"
+    },
+    "app:fontcraft:features.3": {
+      "h": "2c9181e43bca",
+      "en": "Browse type for brands and publications"
+    },
+    "app:stencilcraft:overview": {
+      "h": "497e6c09b2e5",
+      "en": "StencilCraft is a free, open-source alternative to Cricut Design Space for turning lettering, logos and illustrations into stencils that hold together when cut. Prepare each design for a laser, vinyl or blade cutter."
+    },
+    "app:stencilcraft:features.0": {
+      "h": "29cd5d7ff341",
+      "en": "Turn lettering, logos and art into stencils"
+    },
+    "app:stencilcraft:features.1": {
+      "h": "361e352b2623",
+      "en": "Check that a stencil holds together when cut"
+    },
+    "app:stencilcraft:features.2": {
+      "h": "36699fcb21be",
+      "en": "Plan designs for physical sheets"
+    },
+    "app:stencilcraft:features.3": {
+      "h": "c25fe1f05651",
+      "en": "Prepare files for a laser, vinyl or blade cutter"
+    },
+    "app:hyperframes:overview": {
+      "h": "51d1e3603965",
+      "en": "HyperFrames is a free, open-source alternative to Adobe After Effects for videos built with web technology. Combine footage, sound and captions with graphics made in HTML, CSS and JavaScript for product demos and animated explainers."
+    },
+    "app:hyperframes:features.0": {
+      "h": "13373892065f",
+      "en": "Combine footage, sound and captions in one video"
+    },
+    "app:hyperframes:features.1": {
+      "h": "eb192104edf8",
+      "en": "Make graphics with HTML, CSS and JavaScript"
+    },
+    "app:hyperframes:features.2": {
+      "h": "b128fa97a6aa",
+      "en": "Build product demos and animated explainers"
+    },
+    "app:hyperframes:features.3": {
+      "h": "c698e66d980f",
+      "en": "Drive videos with changing data"
+    },
+    "app:filmcraft:overview": {
+      "h": "2876592540f6",
+      "en": "FilmCraft is a free, open-source alternative to Final Cut Pro for turning raw footage into a finished story. Its multitrack timeline gives you room to combine an interview with supporting footage, music and captions."
+    },
+    "app:filmcraft:features.0": {
+      "h": "a43dfc53c27d",
+      "en": "Arrange shots on a multitrack timeline"
+    },
+    "app:filmcraft:features.1": {
+      "h": "c66de3922523",
+      "en": "Cut between scenes in a single project"
+    },
+    "app:filmcraft:features.2": {
+      "h": "f09e2adf23e9",
+      "en": "Mix sound alongside your footage"
+    },
+    "app:filmcraft:features.3": {
+      "h": "a44de4a87b29",
+      "en": "Add titles and captions"
+    },
+    "app:filmcraft:features.4": {
+      "h": "82ebb4130d22",
+      "en": "Combine interviews with supporting footage and music"
+    },
+    "app:soundcraft:overview": {
+      "h": "9124f78e6981",
+      "en": "SoundCraft is a free, open-source alternative to Adobe Audition for mixing multitrack audio. Record your voice in another app, then import the take and balance it against the music on a separate track."
+    },
+    "app:soundcraft:features.0": {
+      "h": "8a49acef37da",
+      "en": "Automate track volume as the mix plays"
+    },
+    "app:soundcraft:features.1": {
+      "h": "2ad685b91570",
+      "en": "Arrange recordings alongside software instruments"
+    },
+    "app:soundcraft:features.2": {
+      "h": "852d5126c853",
+      "en": "Mix everything into a finished track"
+    },
+    "app:soundcraft:features.3": {
+      "h": "cce8b9fea0fd",
+      "en": "Revise one part without re-recording the rest"
+    },
+    "app:soundcraft:features.4": {
+      "h": "fe21a81a8ec2",
+      "en": "Keep each voice and instrument separate"
+    },
+    "app:opencut:overview": {
+      "h": "c2e153cb2f46",
+      "en": "OpenCut Classic is a free, open-source alternative to CapCut for making short videos from clips, images and audio in your browser. Assemble a rough cut right on the timeline and match the picture to a soundtrack."
+    },
+    "app:opencut:features.0": {
+      "h": "36547878b214",
+      "en": "Make short videos from clips, images and audio"
+    },
+    "app:opencut:features.1": {
+      "h": "4da15350764a",
+      "en": "Assemble a rough cut on a timeline"
+    },
+    "app:opencut:features.2": {
+      "h": "dc3509186ef9",
+      "en": "Add titles to your video"
+    },
+    "app:opencut:features.3": {
+      "h": "b2e3d67dfb07",
+      "en": "Match the picture to a soundtrack"
+    },
+    "app:opencut:features.4": {
+      "h": "c91b408f7b52",
+      "en": "Edit in the browser with nothing to install"
+    },
+    "app:effectcraft:overview": {
+      "h": "dd159d2ec12f",
+      "en": "EffectCraft is a free, open-source alternative to Adobe After Effects for animated titles, explainers and shots built from multiple images. Compositions bring video, artwork and type together in layers that you control over time."
+    },
+    "app:effectcraft:features.0": {
+      "h": "df95e4d60055",
+      "en": "Build animated titles and explainers"
+    },
+    "app:effectcraft:features.1": {
+      "h": "a59f820083c9",
+      "en": "Combine video, artwork, type and effects in layers"
+    },
+    "app:effectcraft:features.2": {
+      "h": "b2e5c44ee7c5",
+      "en": "Control how each layer moves over time"
+    },
+    "app:effectcraft:features.3": {
+      "h": "8fc4a9ab9e44",
+      "en": "Set how each layer blends with the others"
+    },
+    "app:effectcraft:features.4": {
+      "h": "1ea4b672b582",
+      "en": "Composite shots from multiple images"
+    },
+    "app:loopcraft:overview": {
+      "h": "f75ccda0a5f2",
+      "en": "LoopCraft is a free, open-source alternative to Ableton Live for building songs from beats, melodies and loops. Start with a short pattern, layer instruments over it and change the rhythm or harmony while the rest keeps playing."
+    },
+    "app:loopcraft:features.0": {
+      "h": "fa997f58e9e6",
+      "en": "Start a song from a short beat or loop"
+    },
+    "app:loopcraft:features.1": {
+      "h": "ba2316309bfb",
+      "en": "Layer instruments over your pattern"
+    },
+    "app:loopcraft:features.2": {
+      "h": "edbbac0e6dd2",
+      "en": "Arrange the parts into a complete track"
+    },
+    "app:loopcraft:features.3": {
+      "h": "5762b5683cae",
+      "en": "Change the rhythm or harmony while listening"
+    },
+    "app:loopcraft:features.4": {
+      "h": "b8678b5c7efe",
+      "en": "Build songs from beats and melodies"
+    },
+    "app:anicraft:overview": {
+      "h": "c5b5257adaa9",
+      "en": "AniCraft is a free, open-source alternative to Adobe Animate for making 2D cartoons, characters and motion graphics. Draw with vector tools and bring artwork to life on a timeline, frame by frame or between key poses."
+    },
+    "app:anicraft:features.0": {
+      "h": "d6374ef26bb4",
+      "en": "Draw characters and scenes with vector tools"
+    },
+    "app:anicraft:features.1": {
+      "h": "e259a3e834e3",
+      "en": "Arrange artwork on a stage"
+    },
+    "app:anicraft:features.2": {
+      "h": "c6f1a874029f",
+      "en": "Animate on a timeline, frame by frame"
+    },
+    "app:anicraft:features.3": {
+      "h": "1e50a7ade8ae",
+      "en": "Create movement between key poses automatically"
+    }
+  }
+}

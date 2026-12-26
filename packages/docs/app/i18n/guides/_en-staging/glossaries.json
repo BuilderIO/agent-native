@@ -1,0 +1,372 @@
+{
+  "ar-SA": {
+    "col": {
+      "overall": "الإجمالي",
+      "features": "الميزات",
+      "compatibility": "التوافق",
+      "performance": "الأداء",
+      "userFeedback": "آراء المستخدمين",
+      "development": "التطوير"
+    },
+    "section": {
+      "interface": "التطبيقات",
+      "matrix": "الميزات",
+      "fileCompatibility": "التوافق",
+      "performance": "الأداء",
+      "workflows": "كيف تبدو تجربة الاستخدام؟",
+      "prices": "السعر",
+      "reports": "آراء المستخدمين",
+      "development": "التطوير",
+      "customization": "التخصيص",
+      "editorMods": "التعديلات",
+      "mods": "التعديلات",
+      "recommendation": "هل ينبغي أن تنتقل؟",
+      "questions": "الأسئلة الشائعة",
+      "scoring": "كيف نقيّم"
+    },
+    "guides": {
+      "mods": "التعديلات",
+      "appTitle": "استخدم أول تطبيق لسطح المكتب",
+      "appIntro": "جرّب FigCraft على جهاز Mac مزوّد بشريحة Apple. يمكنك الرسم والحفظ دون الاتصال بمزوّد ذكاء اصطناعي.",
+      "install": "تثبيت Agent-Native",
+      "installBody": "افتح ملف DMG الذي نزّلته واسحب Agent-Native إلى مجلد التطبيقات ثم افتحه من هناك. لتخطي الإعداد اختر Set up later ثم Start without an agent.",
+      "open": "فتح FigCraft",
+      "openBody": "افتح «التطبيقات والتعديلات» (وكان اسمه «Store» في الإصدارات الأقدم) وابحث عن FigCraft واختر Get. افتحه من My Apps وأنشئ ملفًا وارسم مستطيلًا.",
+      "save": "الحفظ وإعادة الفتح",
+      "saveBody": "اضغط ‎⌘S‎ واختر مجلدًا وأكّد الحفظ. إذا ألغيت العملية فاضغط ‎⌘S‎ مجددًا. أغلق الملف وافتحه من File → Open للتحقق من الرسم."
+    }
+  },
+  "de-DE": {
+    "col": {
+      "overall": "Gesamt",
+      "features": "Funktionen",
+      "compatibility": "Kompatibilität",
+      "performance": "Leistung",
+      "userFeedback": "Nutzer-Feedback",
+      "development": "Entwicklung"
+    },
+    "section": {
+      "interface": "Die Apps",
+      "matrix": "Funktionen",
+      "fileCompatibility": "Kompatibilität",
+      "performance": "Leistung",
+      "workflows": "Wie arbeitet es sich damit?",
+      "prices": "Preis",
+      "reports": "Nutzer-Feedback",
+      "development": "Entwicklung",
+      "customization": "Anpassung",
+      "editorMods": "Mods",
+      "mods": "Mods",
+      "recommendation": "Lohnt sich der Wechsel?",
+      "questions": "FAQs",
+      "scoring": "Wie wir bewerten"
+    },
+    "guides": {
+      "mods": "Mods",
+      "appTitle": "Deine erste Desktop-App",
+      "appIntro": "Probiere FigCraft auf einem Mac mit Apple-Chip aus. Du kannst ohne KI-Anbieter zeichnen und speichern.",
+      "install": "Agent-Native installieren",
+      "installBody": "Öffne die DMG-Datei, ziehe Agent-Native in den Programme-Ordner und starte es dort. Mit Set up later und Start without an agent überspringst du die Einrichtung.",
+      "open": "FigCraft öffnen",
+      "openBody": "Öffne Apps & Mods (in älteren Versionen „Store“), suche nach FigCraft und wähle Get. Öffne es über My Apps, erstelle eine Datei und zeichne ein Rechteck.",
+      "save": "Speichern und erneut öffnen",
+      "saveBody": "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open."
+    }
+  },
+  "es-ES": {
+    "col": {
+      "overall": "General",
+      "features": "Funciones",
+      "compatibility": "Compatibilidad",
+      "performance": "Rendimiento",
+      "userFeedback": "Opiniones de los usuarios",
+      "development": "Desarrollo"
+    },
+    "section": {
+      "interface": "Las apps",
+      "recommendation": "¿Deberías cambiarte?",
+      "questions": "Preguntas frecuentes",
+      "matrix": "Funciones",
+      "fileCompatibility": "Compatibilidad",
+      "performance": "Rendimiento",
+      "workflows": "¿Qué tal es en la práctica?",
+      "prices": "Precio",
+      "reports": "Opiniones de los usuarios",
+      "development": "Desarrollo",
+      "customization": "Personalización",
+      "editorMods": "Mods",
+      "mods": "Mods",
+      "scoring": "Cómo ponemos las notas"
+    },
+    "guides": {
+      "mods": "Mods",
+      "appTitle": "Usa tu primera aplicación de escritorio",
+      "appIntro": "Prueba FigCraft en un Mac con chip de Apple. Puedes dibujar y guardar sin conectar un proveedor de IA.",
+      "install": "Instala Agent-Native",
+      "installBody": "Abre el DMG, arrastra Agent-Native a Aplicaciones y ábrelo desde allí. Para omitir la configuración, elige Set up later y luego Start without an agent.",
+      "open": "Abre FigCraft",
+      "openBody": "Abre Apps y mods (llamado Store en versiones anteriores), busca FigCraft y pulsa Get. Ábrelo en My Apps, crea un archivo y dibuja un rectángulo.",
+      "save": "Guarda y vuelve a abrir",
+      "saveBody": "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open."
+    }
+  },
+  "fr-FR": {
+    "col": {
+      "overall": "Global",
+      "features": "Fonctionnalités",
+      "compatibility": "Compatibilité",
+      "performance": "Performance",
+      "userFeedback": "Avis des utilisateurs",
+      "development": "Développement"
+    },
+    "section": {
+      "interface": "Les applications",
+      "matrix": "Fonctionnalités",
+      "fileCompatibility": "Compatibilité",
+      "performance": "Performance",
+      "workflows": "Qu’en est-il à l’usage ?",
+      "prices": "Prix",
+      "reports": "Avis des utilisateurs",
+      "development": "Développement",
+      "customization": "Personnalisation",
+      "editorMods": "Mods",
+      "mods": "Mods",
+      "recommendation": "Faut-il changer d’outil ?",
+      "questions": "FAQ",
+      "scoring": "Comment nous notons"
+    },
+    "guides": {
+      "mods": "Mods",
+      "appTitle": "Utiliser votre première application de bureau",
+      "appIntro": "Essayez FigCraft sur un Mac avec puce Apple. Vous pouvez dessiner et enregistrer sans connecter de fournisseur d’IA.",
+      "install": "Installer Agent-Native",
+      "installBody": "Ouvrez le DMG, faites glisser Agent-Native dans Applications et lancez-le depuis ce dossier. Pour passer la configuration, choisissez Set up later puis Start without an agent.",
+      "open": "Ouvrir FigCraft",
+      "openBody": "Ouvrez Apps et mods (appelé Store dans les anciennes versions), cherchez FigCraft et cliquez sur Get. Ouvrez-le depuis My Apps, créez un fichier et dessinez un rectangle.",
+      "save": "Enregistrer et rouvrir",
+      "saveBody": "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open."
+    }
+  },
+  "hi-IN": {
+    "col": {
+      "overall": "समग्र",
+      "features": "सुविधाएँ",
+      "compatibility": "संगतता",
+      "performance": "प्रदर्शन",
+      "userFeedback": "उपयोगकर्ता प्रतिक्रिया",
+      "development": "डेवलपमेंट"
+    },
+    "section": {
+      "interface": "ऐप्स",
+      "matrix": "सुविधाएँ",
+      "fileCompatibility": "संगतता",
+      "performance": "प्रदर्शन",
+      "workflows": "इस्तेमाल करने में कैसा है?",
+      "prices": "मूल्य",
+      "reports": "उपयोगकर्ता प्रतिक्रिया",
+      "development": "डेवलपमेंट",
+      "customization": "अनुकूलन",
+      "editorMods": "मॉड",
+      "mods": "मॉड",
+      "recommendation": "क्या आपको स्विच करना चाहिए?",
+      "questions": "अक्सर पूछे जाने वाले प्रश्न",
+      "scoring": "हम कैसे ग्रेड देते हैं"
+    },
+    "guides": {
+      "mods": "मॉड",
+      "appTitle": "पहला डेस्कटॉप ऐप इस्तेमाल करें",
+      "appIntro": "Apple सिलिकॉन वाले Mac पर FigCraft आज़माएँ। आप AI प्रदाता को जोड़े बिना चित्र बना और सहेज सकते हैं।",
+      "install": "Agent-Native इंस्टॉल करें",
+      "installBody": "डाउनलोड की गई DMG खोलें। Agent-Native को Applications फ़ोल्डर में खींचें और वहीं से खोलें। सेटअप छोड़ने के लिए Set up later और फिर Start without an agent चुनें।",
+      "open": "FigCraft खोलें",
+      "openBody": "“ऐप्स और मॉड” (पुराने वर्शन में “Store”) खोलें, FigCraft खोजें और Get चुनें। My Apps से इसे खोलें, नई फ़ाइल बनाएँ और एक आयत बनाएँ।",
+      "save": "सहेजें और फिर खोलें",
+      "saveBody": "⌘S दबाएँ, फ़ोल्डर चुनें और Save दबाएँ। रद्द करने पर फिर से ⌘S दबाएँ। फ़ाइल बंद करें और File → Open से अपना चित्र जाँचें।"
+    }
+  },
+  "ja-JP": {
+    "col": {
+      "overall": "総合",
+      "features": "機能",
+      "compatibility": "互換性",
+      "performance": "パフォーマンス",
+      "userFeedback": "ユーザーからの評価",
+      "development": "開発"
+    },
+    "section": {
+      "interface": "アプリ",
+      "matrix": "機能",
+      "fileCompatibility": "互換性",
+      "performance": "パフォーマンス",
+      "workflows": "使い心地は？",
+      "prices": "料金",
+      "reports": "ユーザーからの評価",
+      "development": "開発",
+      "customization": "カスタマイズ",
+      "editorMods": "Mod",
+      "mods": "Mod",
+      "recommendation": "乗り換えるべき？",
+      "questions": "よくある質問",
+      "scoring": "評価方法"
+    },
+    "guides": {
+      "mods": "Mod",
+      "appTitle": "デスクトップアプリを使ってみる",
+      "appIntro": "Apple シリコン搭載の Mac で FigCraft を試しましょう。AI プロバイダーに接続せずに描画と保存ができます。",
+      "install": "Agent-Native をインストール",
+      "installBody": "ダウンロードした DMG を開き、Agent-Native を「アプリケーション」にドラッグして起動します。設定を省くには Set up later、Start without an agent の順に選びます。",
+      "open": "FigCraft を開く",
+      "openBody": "「アプリと Mod」（以前のバージョンでは「Store」）を開き、FigCraft を探して Get を選びます。My Apps から開き、新規ファイルに長方形を描きます。",
+      "save": "保存して開き直す",
+      "saveBody": "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。"
+    }
+  },
+  "ko-KR": {
+    "col": {
+      "overall": "종합",
+      "features": "기능",
+      "compatibility": "호환성",
+      "performance": "성능",
+      "userFeedback": "사용자 피드백",
+      "development": "개발"
+    },
+    "section": {
+      "interface": "앱",
+      "matrix": "기능",
+      "fileCompatibility": "호환성",
+      "performance": "성능",
+      "workflows": "사용해 보면 어떤가요?",
+      "prices": "가격",
+      "reports": "사용자 피드백",
+      "development": "개발",
+      "customization": "맞춤화",
+      "editorMods": "모드",
+      "mods": "모드",
+      "recommendation": "전환하는 게 좋을까요?",
+      "questions": "자주 묻는 질문",
+      "scoring": "등급 산정 방식"
+    },
+    "guides": {
+      "mods": "모드",
+      "appTitle": "첫 데스크톱 앱 사용하기",
+      "appIntro": "Apple Silicon Mac에서 FigCraft를 사용해 보세요. AI 제공업체에 연결하지 않고도 그림을 그리고 저장할 수 있습니다.",
+      "install": "Agent-Native 설치",
+      "installBody": "다운로드한 DMG를 열고 Agent-Native를 응용 프로그램 폴더로 드래그한 다음 실행하세요. 설정을 건너뛰려면 Set up later와 Start without an agent를 차례로 선택하세요.",
+      "open": "FigCraft 열기",
+      "openBody": "앱 및 모드(이전 버전에서는 Store)를 열고 FigCraft를 찾아 Get을 선택하세요. My Apps에서 열고 새 파일에 사각형을 그리세요.",
+      "save": "저장 후 다시 열기",
+      "saveBody": "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요."
+    }
+  },
+  "pt-BR": {
+    "col": {
+      "overall": "Geral",
+      "features": "Recursos",
+      "compatibility": "Compatibilidade",
+      "performance": "Desempenho",
+      "userFeedback": "Feedback dos usuários",
+      "development": "Desenvolvimento"
+    },
+    "section": {
+      "interface": "Os apps",
+      "recommendation": "Vale a pena trocar?",
+      "questions": "Perguntas frequentes",
+      "matrix": "Recursos",
+      "fileCompatibility": "Compatibilidade",
+      "performance": "Desempenho",
+      "workflows": "Como é usar?",
+      "prices": "Preço",
+      "reports": "Feedback dos usuários",
+      "development": "Desenvolvimento",
+      "customization": "Personalização",
+      "editorMods": "Mods",
+      "mods": "Mods",
+      "scoring": "Como avaliamos"
+    },
+    "guides": {
+      "mods": "Mods",
+      "appTitle": "Use seu primeiro aplicativo de desktop",
+      "appIntro": "Experimente o FigCraft em um Mac com chip da Apple. Você pode desenhar e salvar sem conectar um provedor de IA.",
+      "install": "Instale o Agent-Native",
+      "installBody": "Abra o DMG, arraste o Agent-Native para Aplicativos e abra-o nessa pasta. Para pular a configuração, selecione Set up later e depois Start without an agent.",
+      "open": "Abra o FigCraft",
+      "openBody": "Abra Apps e mods (chamado Store em versões anteriores), procure FigCraft e escolha Get. Abra o aplicativo em My Apps, crie um arquivo e desenhe um retângulo.",
+      "save": "Salve e abra de novo",
+      "saveBody": "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open."
+    }
+  },
+  "zh-CN": {
+    "col": {
+      "overall": "总体",
+      "features": "功能",
+      "compatibility": "兼容性",
+      "performance": "性能",
+      "userFeedback": "用户反馈",
+      "development": "开发"
+    },
+    "section": {
+      "interface": "各应用",
+      "editorMods": "模组",
+      "mods": "模组",
+      "recommendation": "你该切换吗？",
+      "questions": "常见问题",
+      "matrix": "功能",
+      "fileCompatibility": "兼容性",
+      "performance": "性能",
+      "workflows": "用起来怎么样？",
+      "prices": "价格",
+      "reports": "用户反馈",
+      "development": "开发",
+      "customization": "自定义",
+      "scoring": "我们如何评分"
+    },
+    "guides": {
+      "mods": "模组",
+      "appTitle": "使用你的第一款桌面应用",
+      "appIntro": "在搭载 Apple 芯片的 Mac 上试用 FigCraft。无需连接 AI 服务商即可绘图和保存。",
+      "install": "安装 Agent-Native",
+      "installBody": "打开下载的 DMG，将 Agent-Native 拖入“应用程序”并从那里启动。依次选择 Set up later 和 Start without an agent 可跳过设置。",
+      "open": "打开 FigCraft",
+      "openBody": "打开“应用和模组”（旧版本中称为“Store”），找到 FigCraft，选择 Get。从 My Apps 打开它，新建文件并画一个矩形。",
+      "save": "保存并重新打开",
+      "saveBody": "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。"
+    }
+  },
+  "zh-TW": {
+    "col": {
+      "overall": "整體",
+      "features": "功能",
+      "compatibility": "相容性",
+      "performance": "效能",
+      "userFeedback": "使用者回饋",
+      "development": "開發"
+    },
+    "section": {
+      "interface": "各應用程式",
+      "matrix": "功能",
+      "fileCompatibility": "相容性",
+      "performance": "效能",
+      "workflows": "用起來如何？",
+      "prices": "價格",
+      "reports": "使用者回饋",
+      "development": "開發",
+      "customization": "自訂",
+      "editorMods": "模組",
+      "mods": "模組",
+      "recommendation": "該換用嗎？",
+      "questions": "常見問題",
+      "scoring": "我們的評分方式"
+    },
+    "guides": {
+      "mods": "模組",
+      "appTitle": "使用你的第一個桌面應用程式",
+      "appIntro": "在配備 Apple 晶片的 Mac 上試用 FigCraft。不必連接 AI 服務商就能繪圖並儲存。",
+      "install": "安裝 Agent-Native",
+      "installBody": "打開下載的 DMG，將 Agent-Native 拖到「應用程式」並從那裡啟動。依序選擇 Set up later 和 Start without an agent 可略過設定。",
+      "open": "打開 FigCraft",
+      "openBody": "開啟「應用程式與模組」（舊版稱為「Store」），找到 FigCraft，選擇 Get。從 My Apps 打開它，建立檔案並畫一個矩形。",
+      "save": "儲存並重新開啟",
+      "saveBody": "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。"
+    }
+  }
+}
