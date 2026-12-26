@@ -653,7 +653,7 @@ it("gives the same page data the same Overall in the ranking and on the page", (
       .filter((entry) => entry !== undefined)
       // oracle-change: These pages show a grade from the paired CapCut test that the ranking leaves out.
       .map((entry) =>
-        ["Kdenlive", "Shotcut"].includes(row.app)
+        ["FilmCraft", "Kdenlive", "Shotcut"].includes(row.app)
           ? { ...entry, performance: null }
           : entry,
       );
