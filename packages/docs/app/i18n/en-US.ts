@@ -201,9 +201,9 @@ const enUS = {
         alt: "Everyday Card filtered to three pairs of matching payments for a cinema, a fuel station and a grocer.",
       },
       "mailcraft-split-inbox": {
-        task: "Read personal mail first, newsletters later",
+        task: "Try separate tabs in MailCraft’s sample inbox",
         workflow:
-          "Open the By Date menu above your messages and choose Split inbox. Switch between Direct and Lists at the top of your inbox. Read personal messages first, then catch up on newsletters and automated notices. Press Esc to see everything together again. Your messages stay where they are.",
+          "In the sample inbox, open the By Date menu and choose Split inbox. Switch between Direct and Lists above the messages. Press Esc to see all the sample messages together again without moving them.",
         alt: "A sample MailCraft inbox on the Direct tab, with messages from colleagues and no newsletters.",
         detailAlt:
           "The same inbox on the Lists tab, with newsletters and automated notices.",
@@ -901,7 +901,7 @@ const enUS = {
       "notecraft-find-broken-links":
         "Find links to missing pages in the part of your notebook you’re searching.",
       "mailcraft-split-inbox":
-        "Separate mailing lists and automated notices from direct conversations inside your Inbox.",
+        "Try Direct and Lists tabs in MailCraft’s sample inbox. This edition can’t open your own mail.",
       "mailcraft-check-audience":
         "Highlight recipients added since the previous reply alongside external and lookalike checks on Reply All.",
       "figcraft-explode-layers":

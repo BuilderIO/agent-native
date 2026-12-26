@@ -841,14 +841,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "mailcraft-split-inbox": {
     intro:
-      "Read the mail from people first and leave newsletters and automated notices for later, without either pile getting lost.",
+      "In MailCraft’s sample inbox, you can read personal messages separately from newsletters. This edition can’t open your own mail.",
     points: [
-      "Direct and Lists tabs carry live conversation counts, and your date headings stay in place in both.",
-      "You can leave mailing lists, newsletters, billing notices and automated updates in Lists until later.",
-      "Your messages stay where they are, and Esc brings the unified inbox straight back.",
+      "Use Direct for personal conversations and Lists for newsletters, mailing lists, billing notices and automated updates.",
+      "You can see a live conversation count on each tab and keep the date headings in both views.",
+      "Press Esc to see all the sample messages together again without moving them.",
     ],
     howTo:
-      "Open the By Date menu above your messages and choose Split inbox. Switch between Direct and Lists at the top of your inbox.",
+      "In the sample inbox, open the By Date menu and choose Split inbox. Switch between Direct and Lists above the messages.",
   },
   "figcraft-original-tabs": {
     intro:
