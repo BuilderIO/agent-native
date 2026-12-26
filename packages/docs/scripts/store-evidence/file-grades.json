@@ -663,7 +663,7 @@
         "passed": 8,
         "total": 12,
         "label": "Sibelius MusicXML scores with matching parts, measures, notes and lyrics",
-        "detail": "8 of 12 medieval scores exported from Sibelius 7.5.1 as MusicXML kept their parts, measures, notes and lyrics in MuseScore Studio 4.7.8 on Linux. One lost two lyric entries. The command-line check stopped on three others. We didn’t check layout, playback or sending edits back to Sibelius. Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US."
+        "detail": "8 of 12 medieval scores exported from Sibelius 7.5.1 as MusicXML kept their parts, measures, notes and lyrics in MuseScore Studio 4.7.8 on Linux. One score lost two lyric entries. MuseScore’s converter stopped on three other scores. When we told it to ignore score warnings, it changed some note lengths in all three and dropped 24 lyric entries in one. We didn’t check layout, playback or sending edits back to Sibelius. Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US."
       }
     }
   },
@@ -679,6 +679,20 @@
         "total": 10,
         "label": "ChatGPT conversations imported from JSON",
         "detail": "We made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. We didn’t test direct ZIP import, attachments or moving chats back to ChatGPT."
+      }
+    }
+  },
+  "conductor": {
+    "label": "Projects that kept the exact edit",
+    "total": 10,
+    "passed": {},
+    "separate": {
+      "T3 Code": {
+        "method": "save",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept the exact edit",
+        "detail": "T3 Code 0.1.18 saved the exact edit in all 10 published npm projects. We used its Files editor in Chromium on Ubuntu 24.04 to add “Example ” at the start of each package description. We checked all 74 files and found no other changes. We didn’t use an AI agent or reopen the projects in another editor."
       }
     }
   },
@@ -861,16 +875,20 @@
     "label": "Projects that kept the exact edit",
     "total": 10,
     "passed": {},
-    "counts": {
-      "Zed": "0 of 10 projects kept our extra blank line at the end of package.json. Zed 1.33.0 defaults to one final newline, so we don’t grade that edit. All other content stayed intact."
-    },
     "separate": {
+      "Zed": {
+        "method": "save",
+        "passed": 9,
+        "total": 10,
+        "label": "Projects that kept the edit with no other byte changes",
+        "detail": "Zed 1.33.0 on Ubuntu 24.04 kept the word “Example” we added to the description in all 10 published npm projects. Nine matched byte for byte after that edit. In agent-base, Zed’s default setting added a final newline to package.json where there was none. All 64 other files were unchanged."
+      },
       "VS Code (OSS)": {
         "method": "save",
         "passed": 10,
         "total": 10,
-        "label": "Projects that kept the exact edit",
-        "detail": "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We checked all 74 files. We couldn’t reopen the projects in Visual Studio Code."
+        "label": "Projects that kept the edit with no other byte changes",
+        "detail": "In code-server 4.150.0 on Ubuntu 24.04, we added the word “Example” to the description in package.json in the same 10 published npm projects as in Zed. All 10 matched byte for byte after that edit. All 64 other files were unchanged."
       }
     }
   }

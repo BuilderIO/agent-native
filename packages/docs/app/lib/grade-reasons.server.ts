@@ -332,10 +332,6 @@ export const gradeReasons: Partial<
       },
     },
     "T3 Code": {
-      Compatibility: {
-        sentence: "We haven’t tested whether T3 Code keeps edits.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
         status: "Not tested",
@@ -2907,10 +2903,6 @@ export const gradeReasons: Partial<
       },
     },
     "T3 Code": {
-      Compatibility: {
-        sentence: "We haven’t tested whether T3 Code keeps edits.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We haven’t timed T3 Code and Emdash against each other yet.",
         status: "Not tested",
