@@ -1,5 +1,6 @@
 import type { PluralLocaleMessages } from "./en-US";
 export { default as about } from "./guides/es-ES/app-about.json";
+export { default as modBenefits } from "./guides/es-ES/mod-benefits.json";
 
 const esES = {
   alternatives: {
@@ -4489,6 +4490,8 @@ const esES = {
       "draw.io consiguió una A por muy poco. Sin la primera ronda habría obtenido una B. Al omitir una ronda cada vez, la puntuación varió entre 89,9 y 93,0. Evaluamos draw.io frente a Excalidraw con ocho planos de 3240 asientos cada uno. Ambos editores se ejecutaron en local y sin conexión. Lucidchart no participó en esta prueba. La A de Excalidraw procede de otra prueba con tldraw.",
     databaseAppsTimed:
       "Nuestras notas de velocidad de drawDB y ChartDB comparan solo esas dos aplicaciones, con una única base de datos inventada de 2000 tablas. Ambas se ejecutaron en el navegador desde copias en un Mac alquilado. dbdiagram.io no formó parte de esa prueba.",
+    noteAppsTimed:
+      "Nuestras notas de velocidad de AppFlowy y AFFiNE comparan solo esas dos aplicaciones, con documentos largos inventados en el mismo Mac alquilado. Notion no formó parte de esa prueba.",
   },
   grades: {
     app: "App",

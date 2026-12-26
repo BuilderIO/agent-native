@@ -212,7 +212,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "Yes, once you’ve set it up. Kdenlive’s manual says it can listen to your video and write the captions on your own computer. We haven’t tried that part. You can also type captions, or open a caption file someone sends you.",
+            "**Yes, but setting it up takes patience.** Kdenlive’s manual says it can listen to your video and write the captions on your own computer. We haven’t tried that part. You can also type captions, or open a caption file someone sends you.",
           ],
         },
         {
@@ -222,7 +222,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "What doesn’t: The first time takes patience. You need Python and a speech model, and the manual has Python steps for Windows and Linux but none for the Mac. Premiere Pro transcribed our clip, though we had to correct some words.",
+            "What doesn’t: You need Python and a speech model, and the manual has Python steps for Windows and Linux but none for the Mac. Premiere Pro transcribed our clip, though we had to correct some words.",
           ],
         },
       ],
@@ -246,7 +246,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "Yes, for most videos. Separate wheels change the shadows, midtones and highlights, and the scopes show what each move does to the picture. If the brightest parts have already hit the top, you know that brightening the whole shot could wash out a pale sky.",
+            "**Yes, for most videos, but be careful with 10-bit footage.** Separate wheels change the shadows, midtones and highlights, and the scopes show what each move does to the picture. If the brightest parts have already hit the top, you know that brightening the whole shot could wash out a pale sky.",
           ],
         },
         {

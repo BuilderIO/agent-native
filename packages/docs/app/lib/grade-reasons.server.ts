@@ -1137,20 +1137,8 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/notion": {
-    AFFiNE: {
-      Performance: {
-        sentence:
-          "We haven’t timed Notion, AppFlowy or AFFiNE, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
-        status: "Not tested",
-      },
-    },
-    AppFlowy: {
-      Performance: {
-        sentence:
-          "We haven’t timed Notion, AppFlowy or AFFiNE, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
-        status: "Not tested",
-      },
-    },
+    AFFiNE: {},
+    AppFlowy: {},
     Notion: {
       Compatibility: {
         sentence:
@@ -1159,7 +1147,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Notion, AppFlowy or AFFiNE, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
+          "We haven’t timed Notion, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
         status: "Not tested",
       },
     },
@@ -1809,13 +1797,7 @@ export const gradeReasons: Partial<
     WordCraft: {},
   },
   "reviews/appflowy": {
-    AppFlowy: {
-      Performance: {
-        sentence:
-          "We haven’t timed Notion or AppFlowy, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
-        status: "Not tested",
-      },
-    },
+    AppFlowy: {},
     Notion: {
       Compatibility: {
         sentence:
@@ -1824,7 +1806,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Notion or AppFlowy, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
+          "We haven’t timed Notion, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
         status: "Not tested",
       },
     },

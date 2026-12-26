@@ -1,5 +1,6 @@
 import type { PluralLocaleMessages } from "./en-US";
 export { default as about } from "./guides/zh-CN/app-about.json";
+export { default as modBenefits } from "./guides/zh-CN/mod-benefits.json";
 
 const zhCN = {
   alternatives: {
@@ -4201,6 +4202,8 @@ const zhCN = {
       "draw.io 刚好达到 A 级。去掉第一轮后就会降至 B 级。每次去掉一轮，得分在 89.9 到 93.0 之间。我们用 8 张各有 3,240 个座位的座位图，将 draw.io 与 Excalidraw 进行比较，为 draw.io 评分。两个编辑器都在本地离线运行。Lucidchart 未参与此次测试。Excalidraw 的 A 级评分来自另一次与 tldraw 的对比测试。",
     databaseAppsTimed:
       "drawDB 和 ChartDB 的速度评分只比较这两款应用，测试用的是一个虚构的、有 2,000 张表的数据库。两者都在浏览器中运行，使用的是一台租用的 Mac 上的副本。dbdiagram.io 没有参加这项测试。",
+    noteAppsTimed:
+      "AppFlowy 和 AFFiNE 的速度评分只比较这两款应用，测试时在同一台租用的 Mac 上使用虚构的长文档。Notion 没有参加这项测试。",
   },
   grades: {
     app: "应用",

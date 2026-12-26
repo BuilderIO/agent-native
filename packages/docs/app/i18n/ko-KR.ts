@@ -1,5 +1,6 @@
 import type { PluralLocaleMessages } from "./en-US";
 export { default as about } from "./guides/ko-KR/app-about.json";
+export { default as modBenefits } from "./guides/ko-KR/mod-benefits.json";
 
 const koKR = {
   alternatives: {
@@ -4394,6 +4395,8 @@ const koKR = {
       "draw.io는 간신히 A를 받았습니다. 첫 회를 빼면 B입니다. 한 회씩 제외한 점수는 89.9점에서 93.0점 사이였습니다. 각각 3,240석인 좌석 배치도 8개로 draw.io를 Excalidraw와 비교해 평가했습니다. 두 편집기 모두 로컬에서 오프라인으로 실행했습니다. Lucidchart는 이번 테스트에 포함되지 않았습니다. Excalidraw의 A 등급은 tldraw와 비교한 별도 테스트에서 나온 결과입니다.",
     databaseAppsTimed:
       "drawDB와 ChartDB의 속도 등급은 테이블이 2,000개인 가상의 데이터베이스 하나로 이 두 앱만 비교한 결과입니다. 두 앱 모두 임대한 Mac에 둔 사본을 브라우저에서 실행했습니다. dbdiagram.io는 이 테스트에 포함되지 않았습니다.",
+    noteAppsTimed:
+      "AppFlowy와 AFFiNE의 속도 등급은 임대한 같은 Mac에서 가상의 긴 문서로 이 두 앱만 비교한 결과입니다. Notion은 이 테스트에 포함되지 않았습니다.",
   },
   grades: {
     app: "앱",

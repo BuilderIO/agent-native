@@ -1,4 +1,5 @@
 export { default as about } from "./guides/zh-TW/app-about.json";
+export { default as modBenefits } from "./guides/zh-TW/mod-benefits.json";
 const messages = {
   alternatives: {
     intro:
@@ -4217,6 +4218,8 @@ const messages = {
       "draw.io 剛好達到 A 級。去掉第一輪後就會降至 B 級。每次去掉一輪，分數介於 89.9 到 93.0 之間。我們用 8 張各有 3,240 個座位的座位圖，將 draw.io 與 Excalidraw 比較，為 draw.io 評分。兩款編輯器都在本機離線執行。Lucidchart 未參與這次測試。Excalidraw 的 A 級評分來自另一次與 tldraw 的比較測試。",
     databaseAppsTimed:
       "drawDB 和 ChartDB 的速度評分只比較這兩款應用程式，測試用的是一個虛構的、有 2,000 張資料表的資料庫。兩者都在瀏覽器中執行，使用的是一台租用的 Mac 上的副本。dbdiagram.io 沒有參加這項測試。",
+    noteAppsTimed:
+      "AppFlowy 和 AFFiNE 的速度評分只比較這兩款應用程式，測試時在同一台租用的 Mac 上使用虛構的長文件。Notion 沒有參加這項測試。",
   },
   grades: {
     app: "應用程式",

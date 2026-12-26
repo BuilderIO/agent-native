@@ -766,6 +766,24 @@ it("grades Squoosh and MAZANOKE with their reason, and not TinyPNG", () => {
   expect(reviewReport(review).score.performanceNote).toContain(reason);
 });
 
+it("grades AppFlowy and AFFiNE on three long-page jobs, and not Notion", () => {
+  const guide = alternatives.find((page) => page.slug === "notion");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const app = (id: string) => rows.find((row) => row.id === id);
+  expect(app("appflowy")?.performance).toBeCloseTo(82.46, 1);
+  expect(app("affine")?.performance).toBeCloseTo(25.51, 1);
+  expect(fieldwork?.trial?.method).toContain(
+    "AFFiNE crashed every time we quit it in this offline setup.",
+  );
+  const review = reviews.find((item) => item.id === "appflowy");
+  assert(review);
+  expect(reviewReport(review).score.performanceNote).toContain(
+    "Notion wasn’t in that test.",
+  );
+});
+
 // oracle-change: InvokeAI and ComfyUI were timed on December 25. Midjourney makes its pictures on its own servers, so it stays untimed.
 // oracle-change: The note now leads with the two apps compared and keeps the public build date and Get distinction.
 it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
@@ -868,11 +886,10 @@ it("grades Adobe Audition, Audacity and SoundCraft with the wait our timer misse
   ]);
 });
 
-// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25, Acrobat when its comparison was timed on December 26.
+// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25, Acrobat and Notion when their comparisons were timed on December 26.
 it.each([
   "amplitude",
   "apple-notes",
-  "notion",
   "onenote",
   "powerpoint",
   "substance-3d-painter",

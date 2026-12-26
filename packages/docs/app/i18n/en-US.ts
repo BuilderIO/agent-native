@@ -4412,6 +4412,8 @@ const enUS = {
       "draw.io barely earned an A. Without round one it would get a B. Leaving out one round at a time gave scores from 89.9 to 93.0. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.",
     databaseAppsTimed:
       "Our speed grades for drawDB and ChartDB compare those two apps only, with one made-up database of 2,000 tables. Both ran in the browser from copies on a rented Mac. dbdiagram.io wasn’t in that test.",
+    noteAppsTimed:
+      "Our speed grades for AppFlowy and AFFiNE compare those two apps only, with long made-up documents on the same rented Mac. Notion wasn’t in that test.",
   },
   grades: {
     app: "App",

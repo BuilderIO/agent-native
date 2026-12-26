@@ -1,5 +1,6 @@
 import enUS from "./en-US";
 export { default as about } from "./guides/hi-IN/app-about.json";
+export { default as modBenefits } from "./guides/hi-IN/mod-benefits.json";
 
 const hiIN = {
   alternatives: {
@@ -4358,6 +4359,8 @@ const hiIN = {
       "draw.io को बहुत कम अंतर से A मिला। पहले दौर के बिना इसे B मिलता। एक बार में एक दौर हटाने पर स्कोर 89.9 से 93.0 के बीच रहे। हमने 3,240 सीटों वाले आठ नक्शों पर Excalidraw से तुलना करके draw.io को ग्रेड दिया। दोनों एडिटर स्थानीय कंप्यूटर पर ऑफ़लाइन चले। इस जाँच में Lucidchart शामिल नहीं था। Excalidraw को A ग्रेड tldraw के साथ हुई अलग जाँच में मिला था।",
     databaseAppsTimed:
       "drawDB और ChartDB के गति ग्रेड सिर्फ़ इन्हीं दो ऐप की तुलना करते हैं, 2,000 टेबल वाले एक काल्पनिक डेटाबेस के साथ। दोनों ब्राउज़र में किराए के Mac पर रखी कॉपी से चले। dbdiagram.io इस टेस्ट में शामिल नहीं था।",
+    noteAppsTimed:
+      "AppFlowy और AFFiNE के गति ग्रेड सिर्फ़ इन्हीं दो ऐप की तुलना करते हैं, किराए के एक ही Mac पर लंबे काल्पनिक दस्तावेज़ों के साथ। Notion इस टेस्ट में शामिल नहीं था।",
   },
   grades: {
     app: "ऐप",

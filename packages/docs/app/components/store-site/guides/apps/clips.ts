@@ -164,10 +164,10 @@ export const clips: AppGuide = {
           images: [
             {
               label: "Agent-Native Clips",
-              src: "/store-preview/guides/clips/clips-share-panel.webp",
+              src: "/store-preview/guides/clips/clips-share-options.webp",
               alt: "The sharing options in Agent-Native Clips, set to anyone with the link, with a switch for a password",
-              width: 2880,
-              height: 1800,
+              width: 1280,
+              height: 800,
             },
           ],
         },
