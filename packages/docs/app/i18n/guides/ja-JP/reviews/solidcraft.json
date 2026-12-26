@@ -9,8 +9,8 @@
       "t": "2026年12月に確認"
     },
     "rev:solidcraft:choice": {
-      "h": "7a73f460387d",
-      "t": "新しいパーツの設計に使える無料のオープンソース SOLIDWORKS 代替アプリ"
+      "h": "b2fb7a9facca",
+      "t": "SOLIDWORKSに代わる無料のオープンソースソフト"
     },
     "rev:solidcraft:reason": {
       "h": "8b62746a2a53",
@@ -53,8 +53,8 @@
       "t": "SolidCraftは、プリント用の部品を作るための無料のオープンソース3D設計アプリです。ネイティブのアセンブリを編集したり、加工を計画したりする必要がある場合は、SOLIDWORKSを選びましょう。"
     },
     "rev:solidcraft:v.intro": {
-      "h": "4b8f0713d670",
-      "t": "**SolidCraftは、部品のスケッチを描き、寸法を調整してプリントしたい人向けの無料3D設計アプリです。** 仕入先の元のスケッチや、部品同士の動きを変更する必要がある場合は、SOLIDWORKSを使い続けましょう。"
+      "h": "4eba2327acb1",
+      "t": "SolidCraftなら、部品をスケッチして寸法を調整し、印刷できる状態にできます。ただし、SOLIDWORKSで作成した設計では、**どこまで変更できる**のでしょうか？"
     },
     "rev:solidcraft:v.good[0]": {
       "h": "ad3aebbeb887",
@@ -81,8 +81,8 @@
       "t": "**フライス加工には別のツールが必要です。** SOLIDWORKS はサブスクリプションで基本的なフライス加工に対応していますが、SolidCraft では加工機能は開発ロードマップに記載されています。"
     },
     "rev:solidcraft:perf": {
-      "h": "1871b17d10b2",
-      "t": "**大きなモデルを開くとき、SolidCraftが最も時間を節約できました。** モデル全体が約1秒で表示され、FreeCADでは8秒かかりました。\n\nSolidCraftは書き出しも早く完了しました。FreeCADはサイズ変更を早く終えましたが、その処理中に一度クラッシュしました。\n\n仕入先から大きなモデルを受け取ることが多い場合は、開く速さを重視してください。大きなモデル1つで計測したため、単一のブラケットでも同じように時間を節約できるとは限りません。"
+      "h": "0aa6b1dbffed",
+      "t": "大きなモデルを開いたとき、**SolidCraftはFreeCADよりも素早く感じられました**。SolidCraftではモデル全体が約1秒で表示されたのに対し、FreeCADでは8秒かかりました。\n\nSolidCraftではモデルの書き出しも約半分の時間でできました。FreeCADはサイズ変更が0.5秒速かったものの、その作業中に一度クラッシュしました。\n\nMacで大きなモデルを1つテストしました。Windowsで動作するSOLIDWORKSの所要時間は計測していません。"
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -141,16 +141,16 @@
       "t": "試した10個はすべて拒否。開いたのは対象の形式のみ"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "a51ab502f0c8",
-      "t": "SolidCraftでは部品10個（.sldprt）のどれも開けませんでした。部品やアセンブリ（.sldasm）は、SOLIDWORKSが使えるうちにSTEP形式のコピーを保存してください。"
+      "h": "104f54ce51ae",
+      "t": "テストした10個の部品（.sldprt）は、SolidCraftでは1つも開けませんでした。部品やアセンブリ（.sldasm）を使う場合は、SOLIDWORKSが使えるうちに**STEP形式のコピーを保存**してください。"
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
       "t": "形状は編集可能。履歴は引き継がれません"
     },
     "rev:solidcraft:compat.table.row[1].c[1]": {
-      "h": "c7137564ad3b",
-      "t": "読み込んだ形状にフィーチャーを追加できますが、元のスケッチや拘束は引き継がれません。アセンブリのパーツは最初、互いに固定された状態なので、動かすには固定を解除し、必要な箇所にジョイントを追加します。"
+      "h": "b0eec38456ca",
+      "t": "読み込んだ形状にフィーチャーを追加できますが、**元のスケッチや合致は引き継がれません**。アセンブリの部品は最初は固定されているため、動かしたい場合は固定を解除し、必要な箇所にジョイントを追加してください。"
     },
     "rev:solidcraft:compat.table.row[2].c[0]": {
       "h": "db663a864076",
@@ -341,20 +341,20 @@
       "t": "Hacker News、2026年"
     },
     "rev:solidcraft:rep:fb[0].q[1].text": {
-      "h": "2c0d2f03aa57",
-      "t": "趣味の用途でFreeCadとsolidworksの両方を使いました。同じくらい複雑なパーツなら、Solidworksではおそらく4分の1ほどの時間で作れます。"
+      "h": "e844461cbb16",
+      "t": "CNCで切削するために形状を展開する必要がある場合、SolidWorksはとても便利です。"
     },
     "rev:solidcraft:rep:fb[0].q[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News、2024年"
+      "h": "eb1185922011",
+      "t": "Graphic Design Forum、2026年3月14日"
     },
     "rev:solidcraft:rep:fb[0].q[2].text": {
-      "h": "a94a23fbd538",
-      "t": "Solidworksがクラッシュして作業内容が消えたり、同僚とファイルのバージョン管理に手間取ったりするのは、本当に面倒です。"
+      "h": "81aeaa222978",
+      "t": "Solidworksは習得が非常に難しいCADシステムです。"
     },
     "rev:solidcraft:rep:fb[0].q[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News、2024年"
+      "h": "dc4a84613fd5",
+      "t": "Family Woodworking、2026年3月13日"
     },
     "rev:solidcraft:rep:fb[1].love": {
       "h": "a8b4497b54bb",
@@ -381,12 +381,12 @@
       "t": "Hacker News、2026年"
     },
     "rev:solidcraft:rep:fb[1].q[2].text": {
-      "h": "55f15056e6ba",
-      "t": "私の用途にはSolidCraftが大いに役立ちました。家の中の困りごとを解決するための3Dプリント品が中心です。"
+      "h": "4afb8e3a20a1",
+      "t": "ほとんどのCADプログラムではSTLファイルの編集は簡単ではありませんが、SolidCraftの変換オプションは、ある程度簡単に編集できる初めての方法でした。"
     },
     "rev:solidcraft:rep:fb[1].q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
+      "h": "82ba6e847eec",
+      "t": "Family Woodworking、2026年11月29日"
     },
     "rev:solidcraft:rep:fb[1].q[3].text": {
       "h": "bb5ae918fe91",
@@ -489,8 +489,8 @@
       "t": "Premiumプランが必要です。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "1871b17d10b2",
-      "t": "**大きなモデルを開くとき、SolidCraftが最も時間を節約できました。** モデル全体が約1秒で表示され、FreeCADでは8秒かかりました。\n\nSolidCraftは書き出しも早く完了しました。FreeCADはサイズ変更を早く終えましたが、その処理中に一度クラッシュしました。\n\n仕入先から大きなモデルを受け取ることが多い場合は、開く速さを重視してください。大きなモデル1つで計測したため、単一のブラケットでも同じように時間を節約できるとは限りません。"
+      "h": "0aa6b1dbffed",
+      "t": "大きなモデルを開いたとき、**SolidCraftはFreeCADよりも素早く感じられました**。SolidCraftではモデル全体が約1秒で表示されたのに対し、FreeCADでは8秒かかりました。\n\nSolidCraftではモデルの書き出しも約半分の時間でできました。FreeCADはサイズ変更が0.5秒速かったものの、その作業中に一度クラッシュしました。\n\nMacで大きなモデルを1つテストしました。Windowsで動作するSOLIDWORKSの所要時間は計測していません。"
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -557,8 +557,8 @@
       "t": "FreeCAD のシミュレーション画面。工具がポケットの上に上がり、角に細い帯状の削り残しが見えます"
     },
     "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
-      "h": "c94f4e22f19e",
-      "t": "SOLIDWORKS のサービスパックの予定表を開けず、更新日の完全な一覧もほかに見つかりませんでした。"
+      "h": "a14ce57ca7fb",
+      "t": "2026年11月までの12か月のうち、SOLIDWORKSの更新日を確認できたのは2月、4月、7月、9月、11月の5か月でした。残りの7か月は確認できなかったため、評価はありません。"
     },
     "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
       "h": "5f1009f86533",
