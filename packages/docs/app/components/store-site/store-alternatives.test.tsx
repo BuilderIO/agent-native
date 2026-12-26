@@ -202,11 +202,10 @@ it("keeps app links and visible switching advice in the generated guides", async
   // oracle-change: Feature notes link to the Mac app checks, not the browser study.
   expect(html).toContain("fieldwork/visual/README.md");
   expect(html).not.toContain("photocraft/editing/README.md");
-  // oracle-change: One support mark accepts primary sources or direct results.
-  expect(html).toContain(
-    "support confirmed in testing or from project and extension sources",
-  );
-  expect(html).toContain("Hands-on");
+  // oracle-change: The note now tells tested checks apart from documented ones.
+  expect(html).toContain("come from documentation or source code");
+  // oracle-change: The note names the label too, so match the row label itself.
+  expect(html).toContain("Hands-on</");
   // oracle-change: The shared example compares the same live type in three native exports.
   // oracle-change: The poster before the edit shows no app, so only the reviews have it.
   for (const app of ["photoshop", "photocraft", "compositor"])
