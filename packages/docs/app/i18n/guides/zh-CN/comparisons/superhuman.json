@@ -1,0 +1,476 @@
+{
+  "units": {
+    "alt:superhuman:lead": {
+      "h": "284c73ca7bec",
+      "t": "Superhuman 让你分开收件箱，用键盘处理完它。**这套习惯里多少能免费保留，在电脑上或浏览器里？**"
+    },
+    "alt:superhuman:overview": {
+      "h": "7d313d7c5019",
+      "t": "Thunderbird 是免费桌面收件箱，Gmail 和 Microsoft 365 都行。Agent-Native Mail 是更轻的网页版 Gmail 选项，还在 alpha。如果你依赖 Superhuman 的已读回执或键盘习惯，先检查这两点。"
+    },
+    "alt:superhuman:orig.intro": {
+      "h": "e2fdaecd4ff0",
+      "t": "Superhuman 是面向 Gmail 和 Microsoft 365 的高级邮件应用，设计上用键盘驱动。"
+    },
+    "alt:superhuman:orig.rev.intro": {
+      "h": "7e34b0250314",
+      "t": "**Superhuman 是给想用键盘清空邮件的人建的，价格让一些人离开。**"
+    },
+    "alt:superhuman:orig.rev.good[0]": {
+      "h": "27fd5a408b65",
+      "t": "**几乎不用鼠标。** 几乎每件事都有键。有人说“什么都”用键来做，差别巨大。"
+    },
+    "alt:superhuman:orig.rev.good[1]": {
+      "h": "aa2d5fdf6082",
+      "t": "**可以成批处理邮件。** 分成几组，把一封信推迟到你需要它的那天。"
+    },
+    "alt:superhuman:orig.rev.good[2]": {
+      "h": "fc95f169d548",
+      "t": "**也兼容 Microsoft 365。** 你可以用 Superhuman 配 Microsoft 365 上的工作账户，也能配 Gmail。"
+    },
+    "alt:superhuman:orig.rev.bad[0]": {
+      "h": "1dd6527703c1",
+      "t": "**对邮件来说很贵。** Starter 每月 $30，年付则 $25，没有免费套餐。Business 每人每月加 $40 就有自动草稿和关于你邮件的问答，按年付则每月 $33。"
+    },
+    "alt:superhuman:orig.rev.bad[1]": {
+      "h": "8701725bc8b0",
+      "t": "**你仍需要邮箱。** Superhuman 连 Gmail 或 Microsoft 365。如果你为邮箱付费，那笔账单继续。"
+    },
+    "alt:superhuman:orig.rev.q[0].text": {
+      "h": "646e61858812",
+      "t": "能全用键盘做每件事，而且反应这么快，真的差别巨大。"
+    },
+    "alt:superhuman:orig.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:superhuman:orig.rev.q[1].text": {
+      "h": "172fb59e3597",
+      "t": "最后因为价格把它放下了。"
+    },
+    "alt:superhuman:orig.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:superhuman:orig.rev.qa[0].q": {
+      "h": "fe5191f3541f",
+      "t": "Superhuman 断网时能依赖吗？"
+    },
+    "alt:superhuman:orig.rev.qa[0].a": {
+      "h": "8cc857008fb5",
+      "t": "**纸上可以。** 每个套餐都列了离线支持，包括 Starter。我们没试过，所以长途飞行前先测。"
+    },
+    "alt:superhuman:orig.rev.qa[0].sources[0]": {
+      "h": "c3f1f667bef6",
+      "t": "Superhuman 套餐"
+    },
+    "alt:superhuman:orig.rev.qa[1].q": {
+      "h": "9b1caf4a8f80",
+      "t": "Superhuman 里有多少日历？"
+    },
+    "alt:superhuman:orig.rev.qa[1].a": {
+      "h": "30ec780f7c9c",
+      "t": "**基础的，就在邮件旁。** 你能看当天或本周、新建事件、共享预订链接，事件仍留在你的 Google 或微软日历。"
+    },
+    "alt:superhuman:orig.rev.qa[1].sources[0]": {
+      "h": "c3f1f667bef6",
+      "t": "Superhuman 套餐"
+    },
+    "alt:superhuman:orig.rev.qa[1].sources[1]": {
+      "h": "a60452741c15",
+      "t": "Superhuman 网站"
+    },
+    "alt:superhuman:app:thunderbird.intro": {
+      "h": "821ad22265c9",
+      "t": "Thunderbird 是 Mozilla 出品的免费桌面邮件应用，兼容 Gmail，能设置 Microsoft 365 账户，在你电脑上保留邮件副本。"
+    },
+    "alt:superhuman:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "t": "Thunderbird 左边文件夹、中间订单列表、右边打开一单"
+    },
+    "alt:superhuman:app:thunderbird.slides[0].caption": {
+      "h": "d2df74dd51b4",
+      "t": "工作室和它的邮件是虚构的。"
+    },
+    "alt:superhuman:app:thunderbird.slides[1].alt": {
+      "h": "6a76a8f6b778",
+      "t": "Thunderbird 的过滤规则窗口，设为把订单消息移到文件夹并打标签"
+    },
+    "alt:superhuman:app:thunderbird.rev.intro": {
+      "h": "3592e2069060",
+      "t": "**Thunderbird 能用过滤器和已保存搜索重现 Superhuman 的分开方式，但重现不了它键盘优先的习惯。**"
+    },
+    "alt:superhuman:app:thunderbird.rev.good[0]": {
+      "h": "7b287587ee2a",
+      "t": "**应用没有月账单。** 它开源免费，Gmail 和 Microsoft 365 账户都一样。你的邮箱账单如果有，保持现在那样。"
+    },
+    "alt:superhuman:app:thunderbird.rev.good[1]": {
+      "h": "5b71e71fa317",
+      "t": "**几账户一个列表。** Unified Folders 把账户聚一起，已保存搜索文件夹把邮件分回几组，如某个发件人或某个项目。"
+    },
+    "alt:superhuman:app:thunderbird.rev.good[2]": {
+      "h": "db14f1077d6b",
+      "t": "**断网也能用。** Thunderbird 在电脑上保留邮件副本，能离线启动，这期间写的消息等着发。"
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[0]": {
+      "h": "64e5d1179756",
+      "t": "**不是围绕键盘建的。** 快捷键有，包括过滤栏的按钮，但不用鼠标清邮件不是 Thunderbird 围绕的习惯。"
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[1]": {
+      "h": "630932afc2f6",
+      "t": "**稍后发送不是一个钟。** Send Later 按钮把消息存着稍后发，而不是现在发。我们在内置应用里没找到挑时间选项。"
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[2]": {
+      "h": "89e475ee70af",
+      "t": "**依赖工作账户前先确认。** 设置时能找到 Microsoft Exchange 和 Office 365 服务器，雇主仍可能需要允许另一个邮件应用。"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].q": {
+      "h": "a9591a1709d5",
+      "t": "Thunderbird 能替代 Superhuman 已读回执吗？"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].a": {
+      "h": "7188a8526b6e",
+      "t": "**不能。** 它能要求回执，但只有对方邮件应用决定要不要回。那不是自动打开追踪，回执还可能被屏蔽或迟到。"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "1258b6cbfa51",
+      "t": "Thunderbird 已读回执设置"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].q": {
+      "h": "59a5612d5fb3",
+      "t": "Thunderbird 能多接近 Superhuman 的习惯？"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].a": {
+      "h": "0bc07fff45ad",
+      "t": "**分类接近，速度差些。** 邮件到达就跑的过滤器、标签和已保存搜索文件夹能把收件箱分到几组，如某个发件人或某个项目。快捷键有，但不用鼠标清邮件不是它围绕的，Send Later 留住消息却不让你挑时间。"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "79cbfeeb41e4",
+      "t": "Thunderbird 发送字符串"
+    },
+    "alt:superhuman:app:mail.intro": {
+      "h": "84a84f636df6",
+      "t": "我们做 Agent-Native Mail，Gmail 的免费收件箱。它还在 alpha。"
+    },
+    "alt:superhuman:app:mail.slides[0].alt": {
+      "h": "daa98b2d53f5",
+      "t": "Agent-Native Mail 收件箱，消息按 High、Medium、Low 分在 All、Important、Other 和 Studio 标签下方"
+    },
+    "alt:superhuman:app:mail.slides[0].caption": {
+      "h": "0ac1a91ff28a",
+      "t": "这里加了 Priority Inbox 模组。"
+    },
+    "alt:superhuman:app:mail.slides[1].alt": {
+      "h": "5ef1fd45a529",
+      "t": "Agent-Native Mail 的回复，Unanswered questions 模组列出回复还没覆盖的"
+    },
+    "alt:superhuman:app:mail.slides[1].caption": {
+      "h": "818f3b3ad316",
+      "t": "这个已发表示例里，Agent-Native Mail 的 Unanswered questions 模组指出回复漏掉的一个问题。"
+    },
+    "alt:superhuman:app:mail.rev.intro": {
+      "h": "47894e720982",
+      "t": "**本页覆盖较新的 Agent-Native Mail 网页应用，与旧开源版分开；当它是可试的早期 alpha，还不是 Superhuman 的完整替代。**"
+    },
+    "alt:superhuman:app:mail.rev.good[0]": {
+      "h": "87e25ea5e175",
+      "t": "**可以和 Superhuman 并排试。** 两者都兼容 Gmail 账户，所以第一天不用选。"
+    },
+    "alt:superhuman:app:mail.rev.good[1]": {
+      "h": "db626e75effa",
+      "t": "**可以用键盘工作。** 用键盘在对话间移动，回复时看线程。"
+    },
+    "alt:superhuman:app:mail.rev.bad[0]": {
+      "h": "cdd4ad276545",
+      "t": "**确认你的工作邮件在哪。** Agent-Native Mail 只连 Gmail。如果你用 Microsoft 365，请保留 Superhuman。"
+    },
+    "alt:superhuman:app:mail.rev.bad[1]": {
+      "h": "bd494a12f4db",
+      "t": "**断开不删它存的东西。** 它的隐私政策说你得联系才给删。"
+    },
+    "alt:superhuman:app:mail.rev.qa[0].q": {
+      "h": "cadf76dfde00",
+      "t": "你得从 Superhuman 重建什么？"
+    },
+    "alt:superhuman:app:mail.rev.qa[0].a": {
+      "h": "a5997610707c",
+      "t": "**可能还有提醒和片段。** 我们未确认它们能搬。把你最常的片段存文档，取消前让提醒在 Superhuman 里跑完。"
+    },
+    "alt:superhuman:app:mail.rev.qa[0].sources[0]": {
+      "h": "a60452741c15",
+      "t": "Superhuman 网站"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].q": {
+      "h": "d569ae34160a",
+      "t": "之后能切断它对你 Gmail 的访问吗？"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].a": {
+      "h": "ecbfb1f87361",
+      "t": "**可以，但光切断不删任何东西。** 打开你的 Google 账户，在关联应用列表里找到它，选 Remove access，这能阻止它读你的邮件。它已经存的东西会留着，直到你要求删除，隐私政策说了怎么做。"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 帮助页"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].sources[1]": {
+      "h": "59ff769a3501",
+      "t": "Agent-Native 隐私政策"
+    },
+    "alt:superhuman:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "访问 Thunderbird"
+    },
+    "alt:superhuman:cred[0].text": {
+      "h": "72e53b581ec0",
+      "t": "Thunderbird 图片：工作室和它的邮件是虚构的。"
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "23ce0891d39d",
+      "t": "Agent-Native Mail 图片：一张图里加了 Priority Inbox 模组。另一个已发表示例里，Unanswered questions 模组指出回复漏掉的一个问题。"
+    },
+    "alt:superhuman:cred[2].text": {
+      "h": "aba83b316dd9",
+      "t": "Unanswered questions 图片：我们自己模组图片的裁剪，显示虚构邮件。"
+    },
+    "orig:superhuman:plans": {
+      "h": "67c6243162de",
+      "t": "Superhuman Mail 没有免费套餐。Starter 每人每月 $30，按年付则每月 $25。Business 每月 $40，按年付 $33，并增加自动草稿和关于你邮件的问答。美国价格，核查于 2026 年 12 月。"
+    },
+    "orig:superhuman:guideLink": {
+      "h": "0328d2c06969",
+      "t": "看免费 Superhuman 替代品"
+    },
+    "orig:superhuman:ifLink": {
+      "h": "3f5d8ef625c5",
+      "t": "在它网站上看 Superhuman"
+    },
+    "orig:superhuman:ch[0].fit": {
+      "h": "8c4d212958f7",
+      "t": "适合围绕 AI 构建的收件箱"
+    },
+    "orig:superhuman:ch[1].fit": {
+      "h": "4cd3b22c46fe",
+      "t": "适合为 Mac 而做的快速 Gmail 应用"
+    },
+    "cmp:superhuman:takeaway": {
+      "h": "6dabae77975e",
+      "t": "**想要免费桌面收件箱，先试 Thunderbird。** 如果你依赖它的键盘习惯或已读回执，请保留 Superhuman。**如果你用 Gmail 又想要免费网页收件箱，和 Thunderbird 或 Superhuman 并排试 Agent-Native Mail。**"
+    },
+    "cmp:superhuman:method": {
+      "h": "563d1f5d0e26",
+      "t": "Superhuman 的答案来自其套餐和帮助页，我们没有用过它。本页覆盖较新的 Agent-Native Mail 网页应用。我们用了它在“应用和模组”里的条目和已发模组图片。无法确认的都标为未知。未知功能可能改变评分时，我们不给应用的功能评分。我们做 Agent-Native Mail。Thunderbird 的答案来自其公开代码和发布日期。配图我们打开 Thunderbird 153.9，其长期版本，在 Linux 上用虚构邮件和事件。我们没连账户，也没测它的功能。每个应用的用户反馈来源都列在它的报告旁。用户反馈评分需要 40 条报告。兼容性这里不适用。三者都打开同一邮箱，没有哪个有别的应用能打开的自家文件格式。我们把搜邮件和附文件排除了功能表，因为在 Superhuman 里无法核实。"
+    },
+    "cmp:superhuman:row:accounts.note": {
+      "h": "e43ecb1dc696",
+      "t": "Thunderbird 的 Unified Folders 模式把账户聚在一个列表。我们尚未对 Superhuman 或 Agent-Native Mail 确认这点。"
+    },
+    "cmp:superhuman:row:split.note": {
+      "h": "b1189f6c0d58",
+      "t": "Agent-Native Mail 有 Add Split 按钮自制标签页。Thunderbird 没有自动分组。它的已保存搜索文件夹和标签把邮件分到你设的几组。"
+    },
+    "cmp:superhuman:row:keyboard.note": {
+      "h": "2b93e84fe90f",
+      "t": "Agent-Native Mail 条目说你能用键盘处理完收件箱。Thunderbird 有快捷键，包括过滤栏按钮，但不是围绕纯键盘清邮件建的。"
+    },
+    "cmp:superhuman:row:snooze.note": {
+      "h": "16fda9637f46",
+      "t": "Agent-Native Mail 未确认。我们在 Thunderbird 里没找到消息的 snooze。你可以归档它，或留作未读。"
+    },
+    "cmp:superhuman:row:send-later.note": {
+      "h": "37e3a8d7c7ac",
+      "t": "Agent-Native Mail 未确认。Thunderbird 的 Send Later 把消息存着稍后发，而不是现在发。我们在内置应用里没找到挑时间选项。"
+    },
+    "cmp:superhuman:row:reminders.note": {
+      "h": "a07d49d8b385",
+      "t": "Agent-Native Mail 未确认。我们在 Thunderbird 里没找到“没人回复提醒我”选项。它的提醒是为日历事件和你写时忘掉的附件。"
+    },
+    "cmp:superhuman:row:auto-archive.note": {
+      "h": "325ba03c586b",
+      "t": "Agent-Native Mail 未确认。Thunderbird 的过滤器能在新邮件到达时就把它分进文件夹。"
+    },
+    "cmp:superhuman:row:offline.note": {
+      "h": "f514f76d43e7",
+      "t": "Agent-Native Mail 还没试过离线。Thunderbird 能离线启动，在电脑上保留邮件副本。"
+    },
+    "cmp:superhuman:row:snippets.note": {
+      "h": "9ce32b5fd165",
+      "t": "Agent-Native Mail 未确认。Thunderbird 能把消息存为模板，用那个模板回复。那是复用整封消息，不是丢进任意回复的片段。"
+    },
+    "cmp:superhuman:row:block.note": {
+      "h": "6f9ad2530731",
+      "t": "Agent-Native Mail 未确认。Thunderbird 为邮件列表显示 Unsubscribe 按钮。屏蔽发件人意味着自己做条过滤规则。"
+    },
+    "cmp:superhuman:row:summaries.note": {
+      "h": "b3a187ef5a9d",
+      "t": "Agent-Native Mail 未确认。我们在 Thunderbird 里没找到内置的文字摘要。它的 Message Summary 面板只列出你选的消息。"
+    },
+    "cmp:superhuman:row:ask.note": {
+      "h": "61c590abeb3f",
+      "t": "Superhuman 需要 Business 套餐。Agent-Native Mail 未确认。我们在 Thunderbird 里没找到内置的向你的邮件提问方式。"
+    },
+    "cmp:superhuman:row:auto-drafts.note": {
+      "h": "6b1d52fde0bd",
+      "t": "Superhuman 需要 Business 套餐。Agent-Native Mail 还未确认。我们在 Thunderbird 里没找到你在提问前就草拟好的内置回复。"
+    },
+    "cmp:superhuman:row:opens.note": {
+      "h": "d17c71672f60",
+      "t": "Agent-Native Mail 有这个设置，默认关闭，但我们没试过。Thunderbird 能在每封消息上要求回执，但那取决于对方邮件应用回不回。"
+    },
+    "cmp:superhuman:row:share.note": {
+      "h": "a3710da59e11",
+      "t": "Agent-Native Mail 未确认。Thunderbird 能复制消息链接，但它在邮件应用里打开，不在网页上，没人能评论。"
+    },
+    "cmp:superhuman:row:gmail.note": {
+      "h": "78e7cd649e9a",
+      "t": "我们的 Mail 页面说你能继续用 Gmail 账户。Thunderbird 连 Gmail 账户，显示它的“All Mail”文件夹。"
+    },
+    "cmp:superhuman:row:m365.note": {
+      "h": "7f61741686d3",
+      "t": "Superhuman 兼容 Gmail 和 Microsoft 365。2026 年 12 月 23 日上线的 Agent-Native Mail 版只连 Gmail。你可以在 Thunderbird 里设置 Microsoft 365 账户。我们未确认发送行，所以靠它工作前先检查。"
+    },
+    "cmp:superhuman:row:phone.note": {
+      "h": "1bf889eb9645",
+      "t": "Thunderbird 有 Android 应用，但 iPhone 应用还在建。我们未确认 Superhuman 或 Agent-Native Mail 有手机应用。"
+    },
+    "cmp:superhuman:row:desktop.note": {
+      "h": "22c99eb649ab",
+      "t": "Agent-Native Mail 在 Agent-Native 桌面应用里打开，而不是有自己的一个。Thunderbird 是 Windows、Mac 和 Linux 的桌面应用。"
+    },
+    "cmp:superhuman:fb[0].love": {
+      "h": "2c20957ad3dc",
+      "t": "**速度和快捷键。** 有人说全用键盘做“什么都”，而且应用反应这么快，差别巨大。"
+    },
+    "cmp:superhuman:fb[0].miss": {
+      "h": "0f3f8d429b6d",
+      "t": "**更容易说服自己的价格。** 有人因为费用停用了它。"
+    },
+    "cmp:superhuman:fb[0].q[0].text": {
+      "h": "646e61858812",
+      "t": "能全用键盘做每件事，而且反应这么快，真的差别巨大。"
+    },
+    "cmp:superhuman:fb[0].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:superhuman:fb[0].q[1].text": {
+      "h": "172fb59e3597",
+      "t": "最后因为价格把它放下了。"
+    },
+    "cmp:superhuman:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "三者都打开同一邮箱。我们还没有测试规则、签名和设置搬过来效果怎么样。"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "t": "我们无法核实 Agent-Native Desktop 里 Mail 应用的完整发布历史。"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "没有公开记录"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Features.s": {
+      "h": "417492ac68fd",
+      "t": "我们检查的 19 个功能里有 14 个无法核实 Agent-Native Mail。"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "t": "我们无法给 Agent-Native Mail 的功能或开发评分，所以没有总体评分。"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Performance.s": {
+      "h": "572649663593",
+      "t": "我们还没给这些应用计时，因为没有付费 Superhuman 账户可供测试。"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
+      "h": "26a9fce3cdf2",
+      "t": "我们还没有核实 Agent-Native Mail 评分用户反馈所需的 40 条一手意见。"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告太少"
+    },
+    "gr:alternatives/superhuman:Superhuman:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "三者都打开同一邮箱。我们还没有测试规则、签名和设置搬过来效果怎么样。"
+    },
+    "gr:alternatives/superhuman:Superhuman:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/superhuman:Superhuman:Development.s": {
+      "h": "9a0fc1a73be1",
+      "t": "我们找到 2026 年 4 月和 7 月有带日期的 Mail 更新，但无法核实一整年桌面发布。"
+    },
+    "gr:alternatives/superhuman:Superhuman:Development.st": {
+      "h": "5f1009f86533",
+      "t": "没有公开记录"
+    },
+    "gr:alternatives/superhuman:Superhuman:Features.s": {
+      "h": "a6c52b7b1664",
+      "t": "我们无法确认它的几个功能，而它们可能改变评分。"
+    },
+    "gr:alternatives/superhuman:Superhuman:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:alternatives/superhuman:Superhuman:Overall.s": {
+      "h": "654db8e85ebe",
+      "t": "我们无法给 Superhuman 的功能或开发评分，所以没有总体评分。"
+    },
+    "gr:alternatives/superhuman:Superhuman:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:alternatives/superhuman:Superhuman:Performance.s": {
+      "h": "572649663593",
+      "t": "我们还没给这些应用计时，因为没有付费 Superhuman 账户可供测试。"
+    },
+    "gr:alternatives/superhuman:Superhuman:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/superhuman:Thunderbird:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "三者都打开同一邮箱。我们还没有测试规则、签名和设置搬过来效果怎么样。"
+    },
+    "gr:alternatives/superhuman:Thunderbird:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/superhuman:Thunderbird:Performance.s": {
+      "h": "54491238d82d",
+      "t": "我们还没把 Thunderbird 与 Superhuman 对计时，因为没有付费 Superhuman 账户可供测试。"
+    },
+    "gr:alternatives/superhuman:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/superhuman:Thunderbird:User feedback.s": {
+      "h": "73700a6d5bf0",
+      "t": "我们还没有核实 Thunderbird 评分用户反馈所需的 40 条一手意见。"
+    },
+    "gr:alternatives/superhuman:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告太少"
+    }
+  }
+}

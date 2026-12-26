@@ -1,0 +1,452 @@
+{
+  "units": {
+    "rev:marktext:title": {
+      "h": "bcfacfe94ed0",
+      "t": "Reseña de MarkText: ¿puede una app gratuita sustituir a Typora en 2027?"
+    },
+    "rev:marktext:desc": {
+      "h": "38c4923fd96e",
+      "t": "MarkText es un editor de Markdown gratuito y de código abierto que da formato al texto mientras escribes, como Typora. Descubre cómo se comparan sus tablas, carpetas y opciones de exportación con las de Typora, qué puede cambiar en tus archivos al editarlos y qué debes saber antes de abrirlo en un Mac."
+    },
+    "rev:marktext:edition": {
+      "h": "614d0e1bc010",
+      "t": "Probado en diciembre de 2026 · MarkText 0.24.0 en Linux. No lo hemos abierto en un Mac"
+    },
+    "rev:marktext:intro": {
+      "h": "b1e899d924fb",
+      "t": "MarkText es un editor de Markdown gratuito para Mac, Windows y Linux que funciona de forma muy parecida a Typora. Tras cuatro años sin apenas actividad, vuelve a recibir actualizaciones."
+    },
+    "rev:marktext:v.intro": {
+      "h": "f06a7751d842",
+      "t": "**MarkText es una alternativa muy similar a Typora si escribe notas sencillas.** Pruebe una copia antes de abrir un documento con tablas.\n\nEn dos archivos que probamos en Linux, guardar un cambio en el título borró texto de tablas que no habíamos tocado."
+    },
+    "rev:marktext:v.good[0]": {
+      "h": "aa8cb93075af",
+      "t": "**Las notas sencillas quedan bien mientras escribes.** Los encabezados, el texto en negrita, los enlaces y las listas se convierten en texto con formato a medida que escribes. Si vuelves a colocar el cursor sobre una palabra, reaparecen sus símbolos."
+    },
+    "rev:marktext:v.good[1]": {
+      "h": "48ab8617f3ad",
+      "t": "**El código, las fórmulas y los diagramas aparecen en la página.** Puedes ver código en color, ecuaciones y diagramas de flujo directamente en el documento."
+    },
+    "rev:marktext:v.good[2]": {
+      "h": "fbf662b7a722",
+      "t": "**Es gratis y vuelve a recibir actualizaciones.** Se publican versiones nuevas desde mayo de 2026, tras más de cuatro años sin ninguna. Typora cuesta $14.99 en un único pago, antes de impuestos."
+    },
+    "rev:marktext:v.bad[0]": {
+      "h": "574f9d1822e1",
+      "t": "**Guarda una copia antes de editar tablas.** En Linux, al guardar después de cambiar un título, se cortó texto de 212 filas de un archivo y de dos filas de otro. Al editar primero en la vista de código (Ctrl+E), el texto se conservó en ambos archivos."
+    },
+    "rev:marktext:v.bad[1]": {
+      "h": "61c0f3984f95",
+      "t": "**Es posible que tu Mac lo bloquee al principio.** Las notas de la versión de MarkText indican que la descarga para Mac no está firmada. La comprobación de línea de comandos del Mac rechazó nuestra copia."
+    },
+    "rev:marktext:v.bad[2]": {
+      "h": "c4c0264ef740",
+      "t": "**Comprueba lo que pegas y exportas.** Dos filas de texto separado por tabuladores que pegamos en una tabla quedaron dentro de una sola celda. Una página web que guardamos en Linux tenía un enlace a una imagen que apuntaba a nuestro propio ordenador."
+    },
+    "rev:marktext:choice": {
+      "h": "609e85a59fc8",
+      "t": "Un editor gratuito y de código abierto basado en la idea de Typora"
+    },
+    "rev:marktext:reason": {
+      "h": "faee7e891383",
+      "t": "Escribes en una página limpia y los símbolos de Markdown desaparecen mientras escribes. **Es gratis, de código abierto y vuelve a recibir actualizaciones.**"
+    },
+    "rev:marktext:win.alt": {
+      "h": "163160b985a6",
+      "t": "MarkText con una búsqueda de carpeta abierta. Muestra coincidencias de la palabra light en cuatro archivos, junto a la página abierta"
+    },
+    "rev:marktext:slides[0].alt": {
+      "h": "3fc4f2029929",
+      "t": "MarkText muestra dos ecuaciones en un capítulo sobre la distancia que puede recorrer la luz"
+    },
+    "rev:marktext:headline": {
+      "h": "87174e507103",
+      "t": "¿MarkText es realmente como Typora?"
+    },
+    "rev:marktext:body": {
+      "h": "2da0666a850c",
+      "t": "Se basa en la misma idea. **Escribe en una página y el Markdown se convierte en texto terminado en el mismo sitio.**\n\nAmbas apps pueden atenuar todo salvo la parte en la que está escribiendo. En 2022, una persona que había pagado por Typora describió MarkText como «quizá un 85 % logrado»."
+    },
+    "rev:marktext:result": {
+      "h": "42553c699cee",
+      "t": "MarkText coloca los archivos abiertos en pestañas en la parte superior y la carpeta en un lateral. Puedes tener varias carpetas en la misma ventana."
+    },
+    "rev:marktext:snag": {
+      "h": "d46b2ca056f3",
+      "t": "Si compartes esos archivos mediante Git, comprueba qué ha cambiado antes de enviarlos. MarkText puede reescribir los espacios fuera del párrafo que editaste."
+    },
+    "rev:marktext:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funciones"
+    },
+    "rev:marktext:tradeoff": {
+      "h": "8899c84b341b",
+      "t": "MarkText es gratis, ofrece la forma de escribir de Typora y puede abrir varias carpetas en una ventana. La comprobación de línea de comandos del Mac aceptó Typora y rechazó MarkText. Además, MarkText a veces cambia texto o espacios fuera de la parte que editaste."
+    },
+    "rev:marktext:takeaway": {
+      "h": "c56d42056aea",
+      "t": "**Prueba MarkText para escribir notas sencillas si quieres usar gratis la forma de escribir de Typora.** Si ya usas Typora en un Mac, te recomendamos seguir con él. La comprobación integrada del Mac aceptó Typora y rechazó la descarga de MarkText. Probamos MarkText en Linux.\n\n**Guarda copias de las tablas en ambas apps.** En un Mac, Typora también perdió celdas adicionales en filas más anchas que sus encabezados al editar y guardar la tabla. Si editábamos un párrafo debajo, las celdas se conservaban."
+    },
+    "rev:marktext:method[0][0]": {
+      "h": "dd0593447d19",
+      "t": "Usamos MarkText 0.24.0 en Linux (Debian 13) en diciembre de 2026. La comprobación de línea de comandos del Mac rechazó la descarga, así que no abrimos MarkText allí. Es posible que su aspecto o funcionamiento varíe un poco."
+    },
+    "rev:marktext:method[1][0]": {
+      "h": "5cefc69e86e4",
+      "t": "En Linux, escribimos y modificamos notas de ejemplo, probamos código en color, ecuaciones y un diagrama de flujo, creamos una tabla, pegamos una imagen, buscamos en una carpeta y guardamos una página web. También abrimos 20 archivos públicos de proyectos de código abierto, añadimos dos palabras a cada título, los guardamos y usamos una herramienta de línea de comandos para comparar todas las líneas."
+    },
+    "rev:marktext:method[2][0]": {
+      "h": "5adaae981edf",
+      "t": "Editamos 20 archivos, pero contamos 18. Dos son traducciones al chino y al árabe de otro archivo, una introducción a Vue. Uno de los 18 es solo una breve muestra de notas al pie."
+    },
+    "rev:marktext:method[3][0]": {
+      "h": "b69f71d5236d",
+      "t": "Un archivo se consideró válido si se veía bien en MarkText y la copia guardada se abría en Typora con nuestra edición aplicada y sin problemas nuevos. También abrimos cada original en Typora, cambiamos su primer encabezado, lo guardamos y volvimos a abrirlo. Contamos fallos visibles, como texto que faltaba o era incorrecto, tablas, enlaces y código, incluso cuando Typora mostraba los mismos fallos. No contamos diferencias de fuentes, colores o espacios, imágenes que no venían con el archivo o no se podían cargar en línea, ajustes de imagen como {width=200px} ni marcas específicas de sitios web como los cuadros :::, que GitHub también muestra como texto sin formato."
+    },
+    "rev:marktext:method[4][0]": {
+      "h": "bbda6560c6aa",
+      "t": "Modelos de IA evaluaron nuestras capturas de pantalla. Tras la primera ronda, acordamos cómo tratar esas imágenes, ajustes y marcas. Después pedimos a otros modelos de IA que evaluaran de nuevo el archivo afectado en MarkText y Typora, sin mostrarles los resultados anteriores. En la copia guardada con MarkText y abierta de nuevo en Typora, contamos solo lo que había cambiado."
+    },
+    "rev:marktext:method[5][0]": {
+      "h": "916c8784e192",
+      "t": "No tenemos resultados propios sobre archivos PDF o Word, y no arrastramos filas de tablas. Lo que decimos sobre los PDF se basa en la guía de MarkText. El corrector ortográfico no marcó ninguna de nuestras dos faltas y no pudimos averiguar el motivo, así que pruébalo en tu ordenador antes de confiar en él."
+    },
+    "rev:marktext:method[6][0]": {
+      "h": "bd7ed6060681",
+      "t": "Vimos por nosotros mismos cómo desaparecía texto de las tablas, en dos ocasiones. Lo que decimos sobre la pérdida de cambios sin guardar en versiones anteriores procede de sus usuarios y desarrolladores. El resto se basa en las guías y el código de MarkText, sus informes públicos de errores y lo que escribió la gente en Hacker News. En diciembre de 2026, volvimos a abrir las copias guardadas en Typora 1.14.18 en un Mac. Durante la prueba gratuita de Typora, probamos cuatro archivos pequeños con celdas adicionales en una tabla. Escribir en la tabla y guardar eliminó esas celdas. Al editar un párrafo debajo, se conservaron."
+    },
+    "rev:marktext:compat.heading": {
+      "h": "7d7a1bc30658",
+      "t": "¿Puede MarkText abrir mis archivos de Typora?"
+    },
+    "rev:marktext:compat.body": {
+      "h": "bd2da587792d",
+      "t": "**Guarda las imágenes junto a tus archivos para que los enlaces sigan funcionando** y elige en los ajustes dónde se guardan las imágenes pegadas. Algunas funciones adicionales, como las notas al pie y los resaltados, están desactivadas hasta que las activas en las preferencias de Markdown."
+    },
+    "rev:marktext:compat.evidence": {
+      "h": "a0cb60d2a4f9",
+      "t": "Guía de MarkText sobre Markdown"
+    },
+    "rev:marktext:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Lo que aportas"
+    },
+    "rev:marktext:compat.table.takeaway": {
+      "h": "808476104d12",
+      "t": "Pruébalo primero con copias y mantén las tablas anchas en la vista de código hasta que confíes en cómo se guardan."
+    },
+    "rev:marktext:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:marktext:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué puedes esperar"
+    },
+    "rev:marktext:compat.table.row[0].c[0]": {
+      "h": "19a9fae66564",
+      "t": "8 de 18 superaron la prueba en Linux"
+    },
+    "rev:marktext:compat.table.row[0].c[1]": {
+      "h": "673e2623a14c",
+      "t": "Ambas apps guardan archivos Markdown normales en tus propias carpetas, así que no hay nada que convertir. MarkText puede cambiar más partes del archivo de las que editaste. En Linux, 8 de 18 archivos públicos superaron la prueba. Typora conservó correctamente 7 de ellos."
+    },
+    "rev:marktext:compat.table.row[1].c[0]": {
+      "h": "b57afe773953",
+      "t": "Se pierden celdas adicionales al guardar"
+    },
+    "rev:marktext:compat.table.row[1].c[1]": {
+      "h": "4dd2875bcc8c",
+      "t": "En la versión 0.24.0 para Linux, al guardar después de cambiar un título se borraron definitivamente las celdas adicionales de las filas más anchas que sus encabezados. Deshacer no las recuperó."
+    },
+    "rev:marktext:compat.table.row[2].c[0]": {
+      "h": "d4affdb95e51",
+      "t": "No se conserva"
+    },
+    "rev:marktext:compat.table.row[2].c[1]": {
+      "h": "9879f50960fd",
+      "t": "El tema de Typora no se transfiere. Elige un tema de MarkText."
+    },
+    "rev:marktext:story:tables-in-marktext.heading": {
+      "h": "6899ec95c730",
+      "t": "¿Puede MarkText editar tablas sin mostrar los símbolos?"
+    },
+    "rev:marktext:story:tables-in-marktext.body": {
+      "h": "8595e2ddfafc",
+      "t": "**Sí para las tablas que crea usted, menos para las que pega.** Elige el tamaño de la tabla y escribe directamente en las celdas, sin que se vean símbolos de Markdown. También puede arrastrar filas y columnas para cambiar el orden.\n\nEl texto pegado separado por tabuladores puede acabar en una sola celda, así que revise las tablas pegadas antes de confiar en ellas. Typora también permite elegir un tamaño y escribir en las celdas, así que las tablas no son motivo para cambiarse."
+    },
+    "rev:marktext:story:tables-in-marktext.img[0].alt": {
+      "h": "541b4f938d6c",
+      "t": "Typora con una tabla de impresiones y sin símbolos visibles"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[0]": {
+      "h": "51cb56d0f985",
+      "t": "Guía de edición de MarkText"
+    },
+    "rev:marktext:story:folders-in-marktext.heading": {
+      "h": "b5667fbc0b14",
+      "t": "¿Puedo tener una carpeta entera de notas en MarkText?"
+    },
+    "rev:marktext:story:folders-in-marktext.body": {
+      "h": "700edd34dc99",
+      "t": "**Abra una carpeta y sus archivos aparecerán junto a la página, listos para buscarlos todos a la vez.** Haga clic en un resultado para abrir el archivo.\n\nLos archivos se abren en pestañas y la versión más reciente permite añadir más de una carpeta a una ventana.\n\nAl igual que Typora, no tiene enlaces entre notas escritos como [[note name]]. Hace años que los usuarios los piden en ambas apps, así que, si necesita notas enlazadas, eche un vistazo a Zettlr."
+    },
+    "rev:marktext:story:folders-in-marktext.credit[0]": {
+      "h": "a3e52a22bfcb",
+      "t": "Cómo funcionan las carpetas"
+    },
+    "rev:marktext:story:folders-in-marktext.credit[1]": {
+      "h": "d1dd0bc9cd46",
+      "t": "La solicitud de notas enlazadas"
+    },
+    "rev:marktext:story:export-in-marktext.heading": {
+      "h": "db356a45c84c",
+      "t": "¿Puede MarkText guardar un PDF o un documento de Word?"
+    },
+    "rev:marktext:story:export-in-marktext.body": {
+      "h": "45a7c38cecfe",
+      "t": "**La guía de MarkText indica que se puede exportar a PDF. Para los archivos de Word hace falta un programa adicional.**\n\nPara exportar a PDF o a una página web, la guía describe tres estilos y ajustes para el tamaño del papel, los márgenes, los encabezados y los pies de página. MarkText y Typora usan un complemento gratuito llamado Pandoc para los archivos de Word.\n\nNo probamos la exportación a PDF ni a Word en MarkText.\n\n**Elija Typora si necesita números de página.** Su guía de exportación explica cómo añadirlos.\n\nLa solicitud para añadirlos a MarkText sigue abierta. Sí exportamos una página web en Linux y una imagen seguía apuntando a nuestro propio ordenador.\n\nRevise esos enlaces antes de publicar."
+    },
+    "rev:marktext:story:export-in-marktext.credit[0]": {
+      "h": "5acbbc1e691b",
+      "t": "Guía de exportación de MarkText"
+    },
+    "rev:marktext:story:export-in-marktext.credit[1]": {
+      "h": "0d2145a6c342",
+      "t": "El ajuste de Pandoc"
+    },
+    "rev:marktext:story:export-in-marktext.credit[2]": {
+      "h": "f1a1f33c0f24",
+      "t": "La solicitud de números de página"
+    },
+    "rev:marktext:story:files-in-marktext.heading": {
+      "h": "135712e382e9",
+      "t": "¿Estarán seguros mis archivos en MarkText?"
+    },
+    "rev:marktext:story:files-in-marktext.body": {
+      "h": "be4255b16c17",
+      "t": "**Guarde todo antes de actualizar desde 0.23.** Las versiones hasta la 0.23 podían cerrarse sin preguntarle si quería guardar, así que el texto sin guardar de la versión anterior no aparecerá por sí solo en la nueva.\n\nAlgunos usuarios han informado de que perdieron ediciones enteras de esa forma; a una persona le ocurrió dos veces, aunque el texto solía reaparecer la siguiente vez que abría MarkText. Los desarrolladores dicen que la versión 0.24 ya pregunta antes de cerrarse.\n\nEn Linux, un encabezado sin guardar sí reapareció en la versión 0.24.0 después de que forzáramos el cierre. El guardado automático sigue desactivado hasta que lo active, y puede que el texto de la versión anterior siga en un archivo que dejó en su ordenador.\n\nCambiar una línea puede alterar las líneas en blanco y el espaciado en otras partes. Esto resulta molesto si comparte archivos mediante Git, donde se registra cada cambio, así que conserve copias.\n\n**Las tablas conllevan más riesgo.** En Linux, dos archivos técnicos perdieron el final de algunas filas de tablas, ambos con un | dentro de una celda: un archivo perdió el final de 212 filas y unas 8.000 palabras; el otro, dos filas.\n\nEl texto ya faltaba al abrir los archivos, y guardar solo un cambio en el título lo eliminó definitivamente. Repetir el guardado dio el mismo resultado. Editar primero en la vista de código fuente (Ctrl+E) conservó el texto."
+    },
+    "rev:marktext:story:files-in-marktext.img[0].alt": {
+      "h": "65f53d617b08",
+      "t": "MarkText después de reiniciarlo, con un encabezado modificado y un punto que indica que hay cambios sin guardar"
+    },
+    "rev:marktext:story:files-in-marktext.credit[0]": {
+      "h": "2d94c9c169ff",
+      "t": "El informe sobre los espacios"
+    },
+    "rev:marktext:story:files-in-marktext.credit[1]": {
+      "h": "4c2924a34a8e",
+      "t": "Cerrar sin preguntar"
+    },
+    "rev:marktext:story:files-in-marktext.credit[2]": {
+      "h": "d7ce0388f250",
+      "t": "Novedades de la actualización 0.24"
+    },
+    "rev:marktext:qa[0][0]": {
+      "h": "b2017ee95c89",
+      "t": "¿MarkText es gratis?"
+    },
+    "rev:marktext:qa[0][1]": {
+      "h": "8e95d23c96f1",
+      "t": "Sí. Es gratis y de código abierto, sin versión de pago. Typora cuesta $14.99 en un único pago, antes de impuestos, después de una prueba gratuita de 15 días."
+    },
+    "rev:marktext:qa[0][2]": {
+      "h": "49dbec32aa61",
+      "t": "MarkText en GitHub"
+    },
+    "rev:marktext:qa[1][0]": {
+      "h": "9d3d09cda277",
+      "t": "¿Se sigue actualizando MarkText?"
+    },
+    "rev:marktext:qa[1][1]": {
+      "h": "56eeb052bd83",
+      "t": "Sí, otra vez. No hubo ningún lanzamiento final entre marzo de 2022 y mayo de 2026. La versión 0.24 salió el 1 de diciembre de 2026."
+    },
+    "rev:marktext:qa[1][2]": {
+      "h": "e2dacc045f5a",
+      "t": "Lanzamientos de MarkText"
+    },
+    "rev:marktext:qa[2][0]": {
+      "h": "cd48e884a7a9",
+      "t": "¿Puedo abrir MarkText en un Mac?"
+    },
+    "rev:marktext:qa[2][1]": {
+      "h": "e8ccac4471de",
+      "t": "MarkText ofrece una versión para Mac, pero en las notas de lanzamiento se indica que la descarga no está firmada. La comprobación de línea de comandos del propio Mac rechazó nuestra copia. Probamos MarkText en Linux."
+    },
+    "rev:marktext:qa[2][2]": {
+      "h": "5e5e2f6e0e2d",
+      "t": "Notas de lanzamiento de MarkText 0.24.0"
+    },
+    "rev:marktext:qa[3][0]": {
+      "h": "37dcde8b5526",
+      "t": "¿MarkText puede manejar documentos largos?"
+    },
+    "rev:marktext:qa[3][1]": {
+      "h": "8ba10105e901",
+      "t": "No hemos medido su velocidad con ellos. La versión 0.24 incluye mejoras para acelerar los archivos grandes, pero una persona que lo usa sigue informando de bloqueos al desplazarse por uno."
+    },
+    "rev:marktext:qa[3][2]": {
+      "h": "870b1906fc54",
+      "t": "El informe sobre el desplazamiento"
+    },
+    "rev:marktext:qa[4][0]": {
+      "h": "37aa5f9400b2",
+      "t": "¿MarkText tiene una app para el móvil?"
+    },
+    "rev:marktext:qa[4][1]": {
+      "h": "df5eed83118f",
+      "t": "No. Funciona en Mac, Windows y Linux. Tus notas son archivos normales, así que puedes abrirlas en otra app del móvil si sincronizas la carpeta."
+    },
+    "rev:marktext:qa[4][2]": {
+      "h": "49dbec32aa61",
+      "t": "MarkText en GitHub"
+    },
+    "rev:marktext:rep:fb[0].love": {
+      "h": "55b82afb0ae3",
+      "t": "**Escribir en MarkText.** Una persona que alterna entre VS Code y MarkText dice que cumple perfectamente su función."
+    },
+    "rev:marktext:rep:fb[0].miss": {
+      "h": "d9e1b4d33618",
+      "t": "En 2021, una persona calificó MarkText de «bastante inestable» y dijo que había perdido sus datos. La antigua queja de que nadie lo actualizaba ya no es válida."
+    },
+    "rev:marktext:rep:fb[0].q[0].text": {
+      "h": "375ee4c74466",
+      "t": "Alterno entre VS Code y MarkText. Cumple perfectamente su función."
+    },
+    "rev:marktext:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:marktext:rep:fb[0].q[1].text": {
+      "h": "f4decbe04d70",
+      "t": "Mark Text es bastante inestable y me ha frustrado demasiadas veces al perder datos como para recomendarlo."
+    },
+    "rev:marktext:rep:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:marktext:note:mac-check": {
+      "h": "a84b0ebeae12",
+      "t": "La comprobación de línea de comandos del propio Mac aceptó Typora y rechazó MarkText. En las notas de lanzamiento de MarkText se indica que la versión para Mac no está firmada."
+    },
+    "rev:marktext:note:slides": {
+      "h": "e8d25286cf6f",
+      "t": "Para esto, Typora necesita una herramienta auxiliar gratuita llamada Pandoc."
+    },
+    "rev:marktext:note:citations": {
+      "h": "427108302d05",
+      "t": "Typora no incluye ninguna función integrada. Hay un complemento gratuito llamado typora-plugin-zotero diseñado para conectar Typora con Zotero. Necesita un sistema de complementos aparte y un complemento de Zotero llamado Better BibTeX, y hay que configurar ambos manualmente. No lo hemos probado. No encontramos ningún enlace a un gestor de referencias en MarkText 0.24.0, y sigue abierta una solicitud para añadir citas."
+    },
+    "rev:marktext:note:one-document": {
+      "h": "bdd7ed158dff",
+      "t": "Se ha solicitado esta función en ambas apps y las solicitudes siguen abiertas."
+    },
+    "rev:marktext:note:daily-count": {
+      "h": "b0e71f38fd5c",
+      "t": "Ambas cuentan las palabras de un documento. No encontramos un total diario en el código de MarkText 0.24.0. La guía de Typora no lo menciona y su código no es público, así que no podemos descartarlo."
+    },
+    "rev:marktext:note:format-in-place": {
+      "h": "7b0fef41cb4a",
+      "t": "Ambas dan formato a lo que escribes mientras tecleas. Algunos símbolos siguen visibles y otros vuelven a aparecer al editar esa parte de la página."
+    },
+    "rev:marktext:note:tables": {
+      "h": "68b226094914",
+      "t": "MarkText puede perder texto de las filas de una tabla que son más anchas que sus encabezados. Al pegar dos filas de texto separado por tabulaciones, todo quedó en una sola celda."
+    },
+    "rev:marktext:note:export-word": {
+      "h": "e7dc0856ed0e",
+      "t": "Ambas necesitan una herramienta auxiliar gratuita llamada Pandoc. En MarkText, también hay que activar su menú en los ajustes."
+    },
+    "rev:marktext:note:export-pdf": {
+      "h": "1326d18ba68e",
+      "t": "Typora puede añadir números de página. MarkText no tiene ningún ajuste para ello."
+    },
+    "rev:marktext:note:footnotes": {
+      "h": "6df6ece0922b",
+      "t": "En MarkText, se activan en sus preferencias de Markdown."
+    },
+    "rev:marktext:note:diagrams": {
+      "h": "327ae510d2c3",
+      "t": "MarkText envía un tipo, PlantUML, a un servidor web para generar el dibujo. Puedes elegir el servidor."
+    },
+    "rev:marktext:note:themes": {
+      "h": "2d6f9869e158",
+      "t": "La guía de MarkText enumera 33 temas."
+    },
+    "rev:marktext:note:phone": {
+      "h": "948c037d1eb0",
+      "t": "Ambas son solo para ordenador."
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora cuesta $14.99 más impuestos, en un pago único, para una persona y tres dispositivos. Es gratis durante 15 días. Comprobado en diciembre de 2026."
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "Ver alternativas a Typora"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "Typora con un plan de exposición titulado Treinta y seis vistas del monte Fuji, La gran ola de Hokusai y una lista de comprobación"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "Typora con una tabla de ocho grabados de Hokusai, sus tamaños, salas y estado"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "Typora con el Fuji rojo de Hokusai sobre su ficha de pared y una lista numerada de salas"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "Typora con archivos coincidentes en la barra lateral y la palabra buscada resaltada en el documento abierto"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "para notas enlazadas, si no le importa que sea de código abierto"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "¿Se pueden exportar varios capítulos como un solo documento?"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlr permite elegir los capítulos y su orden.** Las notas pueden permanecer en la misma carpeta sin aparecer en la exportación. Si añade o cambia el nombre de un capítulo, actualice la lista a mano. La solicitud de esta función en Typora sigue abierta."
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Zettlr en la vista previa, con cuatro capítulos a la izquierda y el índice del capítulo abierto a la derecha"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "Cómo configurar un proyecto en Zettlr"
+    },
+    "gr:reviews/marktext:MarkText:Performance.s": {
+      "h": "901377a7ebb1",
+      "t": "En las notas de lanzamiento de MarkText se indica que la descarga para Mac no está firmada, y la comprobación de línea de comandos del propio Mac rechazó nuestra copia, así que no cronometramos el inicio."
+    },
+    "gr:reviews/marktext:MarkText:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    },
+    "gr:reviews/marktext:Typora:Performance.s": {
+      "h": "901377a7ebb1",
+      "t": "En las notas de lanzamiento de MarkText se indica que la descarga para Mac no está firmada, y la comprobación de línea de comandos del propio Mac rechazó nuestra copia, así que no cronometramos el inicio."
+    },
+    "gr:reviews/marktext:Typora:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    },
+    "gr:reviews/marktext:Typora:Development.s": {
+      "h": "e6d09f6b428f",
+      "t": "Typora publicó la versión 1.13 en abril de 2026 y la 1.14 en julio, pero en su lista algunas actualizaciones no tienen fecha."
+    },
+    "gr:reviews/marktext:Typora:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sin registro público"
+    }
+  }
+}

@@ -1,0 +1,592 @@
+{
+  "units": {
+    "alt:todoist:lead": {
+      "h": "bdb08032c8e9",
+      "t": "Digite “ligue para o marceneiro a cada duas terças-feiras” e o Todoist transforma a frase em uma tarefa recorrente. O **Super Productivity** pode ajudar você a encaixar essa ligação em um dia corrido, ou você prefere compartilhar o projeto com alguém no **Vikunja**?"
+    },
+    "alt:todoist:overview": {
+      "h": "518b9fa9779b",
+      "t": "O Super Productivity adiciona um cronômetro e um plano para cada dia, e mantém suas tarefas nos seus próprios dispositivos. O Vikunja suporta projetos compartilhados com outras pessoas. Ambos oferecem importadores do Todoist, embora não tenhamos movido uma conta real. Verifique datas, repetições e rótulos após a importação."
+    },
+    "alt:todoist:orig.intro": {
+      "h": "64ea71131212",
+      "t": "O Todoist é uma lista de tarefas que transforma uma frase digitada em uma tarefa com data."
+    },
+    "alt:todoist:orig.rev.intro": {
+      "h": "74591c374ee5",
+      "t": "O Todoist é uma lista simples onde você digita frases. Escreva “regue as plantas toda sexta-feira” e você obtém uma tarefa recorrente com a data já definida. A visualização Today reúne então o que vence de todos os seus projetos, para você ignorar todo o resto até amanhã."
+    },
+    "alt:todoist:orig.rev.good[0]": {
+      "h": "4cfd12212ec5",
+      "t": "**Adicionar uma tarefa leva uma frase.** A data, a hora e a repetição podem ir na mesma linha, até “a cada três sextas-feiras”."
+    },
+    "alt:todoist:orig.rev.good[1]": {
+      "h": "a2f61cc21113",
+      "t": "**Ele lembra por você.** Uma pessoa diz que tarefas recorrentes e tarefas bem no futuro são o que a mantém no Todoist."
+    },
+    "alt:todoist:orig.rev.good[2]": {
+      "h": "7206a994f309",
+      "t": "**Você pode falar sua lista em voz alta.** O modo Ramble do Todoist ouve enquanto você fala e divide o que você diz em tarefas separadas. O plano gratuito inclui dez sessões por mês, compartilhadas com a outra ferramenta de captura do Todoist."
+    },
+    "alt:todoist:orig.rev.bad[0]": {
+      "h": "9251d61d74e5",
+      "t": "**Você pode ficar sem projetos rapidamente.** O plano gratuito para em cinco projetos pessoais e cinco projetos de equipe, e um projeto dentro de outro projeto também conta."
+    },
+    "alt:todoist:orig.rev.bad[1]": {
+      "h": "be86476b2f58",
+      "t": "**Você não pode ocultar uma tarefa até a hora de começar.** O Todoist não tem datas de início. Seu próprio conselho é adicionar uma segunda tarefa de “início” com data mais cedo, o que cansa se você planeja meses adiante."
+    },
+    "alt:todoist:orig.rev.bad[2]": {
+      "h": "8e821477d1a4",
+      "t": "**Projetos grandes atingem um teto que pagar não levanta.** Em todos os planos, um projeto comporta 300 tarefas abertas e 20 seções. Depois disso, você precisa dividi-lo."
+    },
+    "alt:todoist:orig.rev.q[0].text": {
+      "h": "c1ec9cd117d4",
+      "t": "Tarefas recorrentes ou tarefas bem no futuro são o que me prenderam ao Todoist."
+    },
+    "alt:todoist:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:todoist:orig.rev.q[1].text": {
+      "h": "2de32f3ee17d",
+      "t": "Passo algumas boas horas por semana tentando contornar a falta de datas de início no Todoist, haha."
+    },
+    "alt:todoist:orig.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:todoist:orig.rev.qa[0].q": {
+      "h": "6536ed8958d9",
+      "t": "O que acontece com meus projetos se eu parar de pagar pelo Todoist Pro?"
+    },
+    "alt:todoist:orig.rev.qa[0].a": {
+      "h": "4d3b33c6c42d",
+      "t": "Depende de quantos você tem. Cinco projetos pessoais permanecem como estão. Qualquer um além disso fica somente leitura, então você pode ler, mas não alterar."
+    },
+    "alt:todoist:orig.rev.qa[0].sources[0]": {
+      "h": "efafdbd6ceff",
+      "t": "Página de ajuda do Todoist"
+    },
+    "alt:todoist:orig.rev.qa[1].q": {
+      "h": "45ea9f04bd80",
+      "t": "O Todoist pode me lembrar antes de uma tarefa vencer?"
+    },
+    "alt:todoist:orig.rev.qa[1].a": {
+      "h": "0566e1f55452",
+      "t": "Sim. Qualquer tarefa com data e hora recebe um lembrete automático, e em Settings você escolhe com quanta antecedência ele vem. Definir um lembrete diferente em uma tarefa exige Pro ou Business."
+    },
+    "alt:todoist:orig.rev.qa[1].sources[0]": {
+      "h": "efafdbd6ceff",
+      "t": "Página de ajuda do Todoist"
+    },
+    "alt:todoist:orig.rev.qa[1].sources[1]": {
+      "h": "efafdbd6ceff",
+      "t": "Página de ajuda do Todoist"
+    },
+    "alt:todoist:orig.rev.qa[2].q": {
+      "h": "63bf7cc3356e",
+      "t": "O Todoist funciona com Google Calendar e Outlook?"
+    },
+    "alt:todoist:orig.rev.qa[2].a": {
+      "h": "09624c7b3a17",
+      "t": "Sim, até no plano gratuito, que conecta uma conta de calendário. Seus eventos aparecem ao lado das suas tarefas em Today e Upcoming. Arrastar tarefas em um calendário semanal dentro do Todoist é um recurso pago."
+    },
+    "alt:todoist:orig.rev.qa[2].sources[0]": {
+      "h": "efafdbd6ceff",
+      "t": "Página de ajuda do Todoist"
+    },
+    "alt:todoist:app:super-productivity.intro": {
+      "h": "03d430a22aa9",
+      "t": "O Super Productivity é uma lista de tarefas gratuita com cronômetro em cada tarefa e um plano para cada dia."
+    },
+    "alt:todoist:app:super-productivity.slides[0].alt": {
+      "h": "2e33db863653",
+      "t": "A lista de hoje no Super Productivity com três tarefas inventadas. O ponteiro marca a primeira tarefa para que ela vá para Completed Tasks, depois desmarca para que ela volte para Today."
+    },
+    "alt:todoist:app:super-productivity.slides[0].clip.alt": {
+      "h": "2e33db863653",
+      "t": "A lista de hoje no Super Productivity com três tarefas inventadas. O ponteiro marca a primeira tarefa para que ela vá para Completed Tasks, depois desmarca para que ela volte para Today."
+    },
+    "alt:todoist:app:super-productivity.slides[1].alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Três tarefas inventadas na visualização Today do Super Productivity. Abrir o painel de detalhes de Draft field report define a prioridade como High, depois volta para None e fecha o painel."
+    },
+    "alt:todoist:app:super-productivity.slides[1].caption": {
+      "h": "5e9269fa56b0",
+      "t": "As tarefas são inventadas."
+    },
+    "alt:todoist:app:super-productivity.slides[1].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Três tarefas inventadas na visualização Today do Super Productivity. Abrir o painel de detalhes de Draft field report define a prioridade como High, depois volta para None e fecha o painel."
+    },
+    "alt:todoist:app:super-productivity.slides[1].clip.caption": {
+      "h": "5e9269fa56b0",
+      "t": "As tarefas são inventadas."
+    },
+    "alt:todoist:app:super-productivity.slides[2].alt": {
+      "h": "61cafe0a8937",
+      "t": "Tarefas de hoje no Super Productivity, cada uma com projeto e estimativa de tempo, e a estimativa do dia inteiro acima delas"
+    },
+    "alt:todoist:app:super-productivity.slides[2].caption": {
+      "h": "26cfd4e5b126",
+      "t": "As tarefas nesta imagem do Super Productivity 20.3.2 são inventadas."
+    },
+    "alt:todoist:app:super-productivity.slides[3].alt": {
+      "h": "16cf894a8e7a",
+      "t": "O planejador do Super Productivity com três dias lado a lado e as horas planejadas e disponíveis para cada dia"
+    },
+    "alt:todoist:app:super-productivity.slides[3].caption": {
+      "h": "fa568ae64843",
+      "t": "Estas tarefas também são inventadas."
+    },
+    "alt:todoist:app:super-productivity.rev.intro": {
+      "h": "3ae988e534a0",
+      "t": "O Super Productivity é uma lista de tarefas com um cronômetro dentro. Você estima quanto tempo cada tarefa levará, inicia o cronômetro ao começar, e ele conta o tempo enquanto você trabalha. No fim do dia, você tem um registro de para onde foram suas horas, além de uma lista do que foi concluído."
+    },
+    "alt:todoist:app:super-productivity.rev.good[0]": {
+      "h": "cecb5f8d49d8",
+      "t": "**Você pode ver se o trabalho do dia cabe.** O guia do Super Productivity diz que o planejador soma suas estimativas para cada dia."
+    },
+    "alt:todoist:app:super-productivity.rev.good[1]": {
+      "h": "f21dd871653a",
+      "t": "**Você recebe tudo gratuitamente, sem conta.** Tarefas recorrentes, lembretes, o cronômetro e sessões de foco não são reservados para um plano pago. Não há plano pago."
+    },
+    "alt:todoist:app:super-productivity.rev.good[2]": {
+      "h": "6bd825e881f7",
+      "t": "**Seus projetos do Todoist podem vir com você.** Seu guia diz que o importador traz tarefas abertas, subtarefas, rótulos e datas de vencimento. Você escolhe quais projetos levar, e ele nunca altera o que já está no Super Productivity. O importador precisa de uma chave das configurações do Todoist e não pode ler arquivos CSV."
+    },
+    "alt:todoist:app:super-productivity.rev.bad[0]": {
+      "h": "d9ded8e64feb",
+      "t": "**A versão Agent-Native não sincroniza.** Para usar a mesma lista no celular e no computador, baixe os aplicativos do site do Super Productivity e conecte cada dispositivo a um serviço de sincronização."
+    },
+    "alt:todoist:app:super-productivity.rev.bad[1]": {
+      "h": "9789869f2c2f",
+      "t": "**A mudança achata parte da sua ordem.** Projetos que ficavam dentro de outros projetos terminam lado a lado, e subtarefas perdem seus rótulos."
+    },
+    "alt:todoist:app:super-productivity.rev.bad[2]": {
+      "h": "068b2ed7b435",
+      "t": "**O aplicativo para iPhone exige que você o abra.** Um lembrete que você define no computador só chega ao iPhone depois que você abre o aplicativo nele."
+    },
+    "alt:todoist:app:super-productivity.rev.q[0].text": {
+      "h": "c16c57cdf797",
+      "t": "Ele torna acompanhar meu tempo e planejar meu dia muito mais fácil."
+    },
+    "alt:todoist:app:super-productivity.rev.q[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "alt:todoist:app:super-productivity.rev.q[1].text": {
+      "h": "5334d4ef9eea",
+      "t": "Quando estou no modo de foco, minimizar o aplicativo faz ele travar e sumir."
+    },
+    "alt:todoist:app:super-productivity.rev.q[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[0].q": {
+      "h": "22b0fdfdfe0e",
+      "t": "Minhas tarefas recorrentes do Todoist continuarão se repetindo no Super Productivity?"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[0].a": {
+      "h": "0d7a7c0a786d",
+      "t": "Em sua maioria. Regras escritas em inglês, como “every 3 days” ou “every Monday and Friday”, viram tarefas recorrentes. Repetições horárias, regras em outros idiomas e repetições em subtarefas mantêm apenas a próxima data, com a regra antiga salva nas notas da tarefa."
+    },
+    "alt:todoist:app:super-productivity.rev.qa[0].sources[0]": {
+      "h": "fa51c1d50053",
+      "t": "Guia do Super Productivity"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].q": {
+      "h": "6905b8e5c158",
+      "t": "Posso usar o Super Productivity no celular e no computador juntos?"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].a": {
+      "h": "b30d621cae48",
+      "t": "Sim, depois que você configurar a sincronização nos dois. Seus criadores descrevem a rota via Dropbox como estável. O serviço próprio deles criptografa tudo com uma senha que só você tem, mas ainda está em teste. A versão Agent-Native mantém suas tarefas em um computador, então para isso você baixaria os aplicativos do site próprio do Super Productivity."
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
+      "h": "fa51c1d50053",
+      "t": "Guia do Super Productivity"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[1].sources[1]": {
+      "h": "1cb6b36b0905",
+      "t": "A página do aplicativo"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[2].q": {
+      "h": "508889d98e9d",
+      "t": "O que fica para trás quando importo do Todoist?"
+    },
+    "alt:todoist:app:super-productivity.rev.qa[2].a": {
+      "h": "6c745e581ef6",
+      "t": "Seções, lembretes, tarefas concluídas e arquivos anexados não são transferidos, nem as pessoas a quem as tarefas foram atribuídas. Prioridades só vêm se você pedir na prévia. Comentários chegam como notas na tarefa."
+    },
+    "alt:todoist:app:super-productivity.rev.qa[2].sources[0]": {
+      "h": "fa51c1d50053",
+      "t": "Guia do Super Productivity"
+    },
+    "alt:todoist:app:vikunja.intro": {
+      "h": "3f2589de2e1b",
+      "t": "O Vikunja é um aplicativo de tarefas gratuito para uma pessoa ou uma equipe inteira, que você pode executar no seu próprio servidor."
+    },
+    "alt:todoist:app:vikunja.slides[0].alt": {
+      "h": "588e66a7e159",
+      "t": "Vikunja com as tarefas da exposição como cartões em um quadro"
+    },
+    "alt:todoist:app:vikunja.slides[1].alt": {
+      "h": "e0b62e15486c",
+      "t": "Vikunja com as tarefas da exposição como lista"
+    },
+    "alt:todoist:app:vikunja.slides[2].alt": {
+      "h": "f0ac7fa97c24",
+      "t": "Vikunja com dez tarefas da exposição como barras em uma linha do tempo de 21 a 30 de dezembro"
+    },
+    "alt:todoist:app:vikunja.slides[3].alt": {
+      "h": "e01ddd65537d",
+      "t": "Vikunja com as tarefas da exposição em uma tabela"
+    },
+    "alt:todoist:app:vikunja.rev.intro": {
+      "h": "aa7a0c02c814",
+      "t": "O Vikunja está mais próximo de um pequeno quadro de projetos do que de uma lista de tarefas de bolso. Você abre um projeto no navegador. Ele roda em um servidor, seu ou um que seus criadores cuidam por uma taxa mensal."
+    },
+    "alt:todoist:app:vikunja.rev.good[0]": {
+      "h": "07b43399a143",
+      "t": "**Você pode compartilhar um projeto por link.** Convidados não precisam de conta. Para atribuir tarefas a colegas no serviço hospedado do Vikunja, escolha um plano Family ou Organization."
+    },
+    "alt:todoist:app:vikunja.rev.good[1]": {
+      "h": "404d1a7d7d77",
+      "t": "**Você ainda pode digitar tarefas do jeito que fala.** Digite “every 2 weeks” ou “next monday at 10:00” e o Vikunja define a repetição, a data e a hora, e reconhece rótulos e uma prioridade."
+    },
+    "alt:todoist:app:vikunja.rev.good[2]": {
+      "h": "e47a827b703e",
+      "t": "**Você pode executar no seu próprio servidor gratuitamente.** No seu próprio servidor, projetos, tarefas e pessoas são ilimitados. Alguns extras, como um cronômetro integrado, exigem um complemento pago que ainda está em teste privado."
+    },
+    "alt:todoist:app:vikunja.rev.bad[0]": {
+      "h": "ff3abbff4c0a",
+      "t": "**Alguém precisa manter o servidor funcionando.** Atualizações e backups são sua responsabilidade. Se você preferir não fazer isso, a hospedagem começa em €4 por mês para uma pessoa e €10 para uma casa com até cinco pessoas."
+    },
+    "alt:todoist:app:vikunja.rev.bad[1]": {
+      "h": "70760cb7f7ea",
+      "t": "**Ele ainda não está pronto para o seu celular.** O aplicativo Android é uma versão de teste e o do iPhone ainda está para vir. Até lá, você o usaria no navegador do celular."
+    },
+    "alt:todoist:app:vikunja.rev.bad[2]": {
+      "h": "828ab00b1fe3",
+      "t": "**Tarefas recorrentes são mais simples que as do Todoist.** Ele pode repetir a cada duas semanas ou no dia 15 de cada mês. “Every two weeks on Tuesday” e “the first Tuesday of the month” ainda não funcionam. Digitar “every 2 weeks” também define hoje como data de vencimento."
+    },
+    "alt:todoist:app:vikunja.rev.q[0].text": {
+      "h": "c358c90413c3",
+      "t": "Alguns anos atrás mudei para “auto-hospedar” o Vikunja e nunca mais olhei para trás."
+    },
+    "alt:todoist:app:vikunja.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:todoist:app:vikunja.rev.q[1].text": {
+      "h": "6ee2a50ca77c",
+      "t": "Também tenho usado o Vikunja localmente para mim, mas a experiência do usuário realmente não é a melhor e ele não é orientado ao teclado, o que é um pouco uma pena."
+    },
+    "alt:todoist:app:vikunja.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].q": {
+      "h": "9421405cb25c",
+      "t": "O Vikunja pode importar minha conta do Todoist?"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].a": {
+      "h": "513c9d5a6a9f",
+      "t": "Sim, mas no seu próprio servidor a opção do Todoist começa desativada. Quem executa o servidor precisa ativar usando uma chave do site de desenvolvedores do Todoist. O guia do Vikunja também lista importações CSV. Com um CSV de duas linhas no layout do Todoist, as escolhas próprias de colunas do Vikunja teriam gerado duas tarefas sem título e sem datas, então defina primeiro as colunas de título e data de vencimento. Com elas definidas, nomes e a data simples realmente chegaram, um rótulo escrito como @Rooms permaneceu no título, e “every Friday” chegou sem data, sem repetição e sem aviso."
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
+      "h": "77254703d0be",
+      "t": "Guia do Vikunja"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[1]": {
+      "h": "77254703d0be",
+      "t": "Guia do Vikunja"
+    },
+    "alt:todoist:app:vikunja.rev.qa[1].q": {
+      "h": "1f5d05de4cc0",
+      "t": "Preciso ser técnico para usar o Vikunja?"
+    },
+    "alt:todoist:app:vikunja.rev.qa[1].a": {
+      "h": "1ac33068c8b9",
+      "t": "Não para usar, mas alguém precisa configurá-lo. Se ninguém na sua casa ou equipe executa um servidor, pague pela versão hospedada, que vem com um teste de 14 dias. Isso pede um método de pagamento desde o início."
+    },
+    "alt:todoist:app:vikunja.rev.qa[1].sources[0]": {
+      "h": "96e2c9d9561b",
+      "t": "Preços do Vikunja"
+    },
+    "alt:todoist:app:vikunja.rev.qa[2].q": {
+      "h": "43dce9b84147",
+      "t": "O Vikunja vai me lembrar quando algo vencer?"
+    },
+    "alt:todoist:app:vikunja.rev.qa[2].a": {
+      "h": "5e02b44c22e2",
+      "t": "Sim, dentro do Vikunja e por e-mail se você ativar isso e seu servidor puder enviar e-mails. Você pode definir quantos lembretes quiser em uma tarefa, como dois dias antes e de novo uma hora antes."
+    },
+    "alt:todoist:app:vikunja.rev.qa[2].sources[0]": {
+      "h": "77254703d0be",
+      "t": "Guia do Vikunja"
+    },
+    "alt:todoist:out:vikunja.action": {
+      "h": "08e355e1d4e5",
+      "t": "Visite o Vikunja"
+    },
+    "alt:todoist:compat.heading": {
+      "h": "70f6b7c45685",
+      "t": "Posso trazer meus projetos e tarefas do Todoist?"
+    },
+    "alt:todoist:compat.body": {
+      "h": "a1e126ffecd2",
+      "t": "**Mova um projeto primeiro e compare com o original.** Nenhum dos aplicativos foi testado com uma conta real do Todoist. A importação CSV do Vikunja, testada com um arquivo de duas linhas feito no layout do Todoist, descartou a data e a repetição de uma tarefa com vencimento “every Friday” sem aviso."
+    },
+    "alt:todoist:compat.evidence": {
+      "h": "9b0137d3a04b",
+      "t": "Guia do Vikunja para importar e exportar"
+    },
+    "alt:todoist:compat.table.takeaway": {
+      "h": "bf649fe067eb",
+      "t": "Importe e depois verifique datas, repetições e rótulos antes de confiar na lista."
+    },
+    "alt:todoist:compat.table.col[0]": {
+      "h": "7bb0ccfb7d7b",
+      "t": "Importação do Todoist"
+    },
+    "alt:todoist:compat.table.col[1]": {
+      "h": "170026b832ed",
+      "t": "Importação CSV"
+    },
+    "alt:todoist:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "alt:todoist:compat.table.row[0].c[0]": {
+      "h": "2159f538bbfd",
+      "t": "Importador oferecido"
+    },
+    "alt:todoist:compat.table.row[0].c[1]": {
+      "h": "7eb209905b18",
+      "t": "Não pode ler arquivos CSV"
+    },
+    "alt:todoist:compat.table.row[0].c[2]": {
+      "h": "d9de4bc2b8d3",
+      "t": "Seu guia diz que tarefas abertas, rótulos e datas de vencimento são transferidos. Seções, lembretes e arquivos anexados ficam para trás."
+    },
+    "alt:todoist:compat.table.row[1].c[0]": {
+      "h": "2159f538bbfd",
+      "t": "Importador oferecido"
+    },
+    "alt:todoist:compat.table.row[1].c[1]": {
+      "h": "9e2777d243f4",
+      "t": "As colunas decidem o resultado"
+    },
+    "alt:todoist:compat.table.row[1].c[2]": {
+      "h": "f52fd1353624",
+      "t": "No seu próprio servidor, a opção do Todoist começa desativada. Com as escolhas próprias de colunas CSV do Vikunja, as tarefas chegariam sem título e sem datas."
+    },
+    "alt:todoist:cred[0].text": {
+      "h": "358a0115aae2",
+      "t": "Imagens do Super Productivity: As tarefas são inventadas. As imagens fixas mostram a versão 20.3.2."
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "O Todoist é gratuito com cinco projetos pessoais e cinco de equipe. O Pro custa $5 por mês pago anualmente, ou $7 mês a mês. O Business custa $8 por pessoa por mês pago anualmente, ou $10 mês a mês. Imposto é extra. Todo plano comporta 300 tarefas abertas em um projeto. Verificado em dezembro de 2026."
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "Ver alternativas ao Todoist"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "Ver o Todoist em seu site"
+    },
+    "cmp:todoist:takeaway": {
+      "h": "cf619938b66d",
+      "t": "**Mude para o Super Productivity** se você cobra por hora, perde o controle do seu dia ou quer mais do que uma lista.\n\n**Mude para o Vikunja** se você compartilha projetos e quer tudo no seu próprio servidor.\n\n**Quem deve ficar com o Todoist?** Fique se você adiciona a maioria das tarefas pelo celular, ou se família e colegas já compartilham listas com você. Essas são as partes difíceis de substituir. Se o plano gratuito faz o trabalho, não há nada a ganhar saindo."
+    },
+    "cmp:todoist:method": {
+      "h": "e5c8fbc79a35",
+      "t": "Nossa descrição do Super Productivity vem de seus guias. Usamos o Vikunja 2.9.1 em um navegador em um Mac, em nossa própria cópia local com tarefas inventadas. O que dizemos sobre compartilhamento, hospedagem paga, lembretes por e-mail e aplicativos para celular vem das páginas de seus criadores. O que dizemos sobre importar um arquivo CSV vem de duas linhas que fizemos no layout do Todoist, não de um arquivo salvo pelo Todoist. A exposição nas nossas imagens do Vikunja é um plano de exemplo. Não entramos no Todoist, então o que dizemos sobre ele vem de suas páginas de ajuda, sua página de preços e das pessoas que o usam. Também não movemos uma conta real do Todoist. O guia de cada aplicativo descreve seu importador do Todoist. Preços vêm das próprias páginas de cada criador.\n\nCada relato é uma pessoa descrevendo o próprio uso. As fontes de cada aplicativo são listadas com seus relatos. Os relatos mostram padrões, não o que todos pensam. A pontuação conta elogios como um e sentimentos mistos como metade, então 100 significaria elogios de todos. Um aplicativo só recebe nota quando temos 40 relatos sobre ele, e listas de relatórios de bugs nunca contam, porque as pessoas vão lá quando algo quebra."
+    },
+    "cmp:todoist:row:typed-dates.note": {
+      "h": "e4788f0314b6",
+      "t": "O Super Productivity entende “every friday” ou “next tuesday 10am” apenas com um @ na frente."
+    },
+    "cmp:todoist:row:repeating.note": {
+      "h": "1db1abfe22aa",
+      "t": "O Vikunja pode repetir a cada duas semanas ou no mesmo dia todo mês, mas não na terceira sexta-feira. Quando digitamos “every 2 weeks” no Vikunja, ele definiu a repetição e também definiu hoje como data de vencimento."
+    },
+    "cmp:todoist:row:projects.note": {
+      "h": "752f07359582",
+      "t": "Tarefas vivem em projetos separados. O plano gratuito do Todoist inclui projetos pessoais e projetos de equipe."
+    },
+    "cmp:todoist:row:custom-reminders.note": {
+      "h": "a3a11530b1a1",
+      "t": "No plano gratuito do Todoist, toda tarefa com hora recebe um lembrete, e uma configuração decide com quanta antecedência todos eles vêm. Um lembrete separado para uma tarefa exige Pro. O Vikunja lembra você dentro do aplicativo ou por e-mail."
+    },
+    "cmp:todoist:row:priorities.note": {
+      "h": "75b8efeb9f5c",
+      "t": "Cada aplicativo atribui um nível de prioridade a uma tarefa. O Todoist tem quatro níveis, o Super Productivity tem High, Medium e Low, e o Vikunja vai de Unset a Do Now."
+    },
+    "cmp:todoist:row:calendar.note": {
+      "h": "4cabe8eef88a",
+      "t": "O calendário do Todoist exige Pro. No Super Productivity, ative Schedule nas configurações primeiro. O Vikunja não tem calendário integrado. As pessoas já pediram um."
+    },
+    "cmp:todoist:row:share-project.note": {
+      "h": "1a886972d694",
+      "t": "O plano gratuito do Todoist comporta cinco pessoas em um projeto pessoal e até 250 em cada um de cinco projetos de equipe. O recurso de equipe do Super Productivity é uma versão de teste que exige um serviço separado. A hospedagem do Vikunja exige o plano Family ou Organization."
+    },
+    "cmp:todoist:row:search-tasks.note": {
+      "h": "3c7591ed3fea",
+      "t": "A pesquisa encontra tarefas por palavras nelas em todos os projetos, não apenas no projeto que você tem aberto."
+    },
+    "cmp:todoist:row:deadlines.note": {
+      "h": "dc3b0b32c9e0",
+      "t": "No Todoist, prazos finais exigem Pro."
+    },
+    "cmp:todoist:row:plan-day.note": {
+      "h": "d191e6c23669",
+      "t": "O Super Productivity soma as horas planejadas para cada dia. O Todoist Pro permite atribuir duração às tarefas e colocá-las em um calendário. O Vikunja não tem estimativas de tempo para tarefas."
+    },
+    "cmp:todoist:row:saved-filters.note": {
+      "h": "88381d16935a",
+      "t": "O plano gratuito do Todoist salva três. No Super Productivity, ative Views nas configurações primeiro."
+    },
+    "cmp:todoist:row:assign.note": {
+      "h": "3641b320ba80",
+      "t": "O Super Productivity é um planejador para uma pessoa."
+    },
+    "cmp:todoist:row:attachments.note": {
+      "h": "6eba06909988",
+      "t": "O plano gratuito do Todoist aceita arquivos de até 5 MB."
+    },
+    "cmp:todoist:row:import.note": {
+      "h": "a4b9384b681f",
+      "t": "O Todoist abre arquivos CSV e listas do Microsoft To Do. Os outros dois também têm um importador do Todoist."
+    },
+    "cmp:todoist:row:widget.note": {
+      "h": "dc38671f6ac5",
+      "t": "O widget para iPhone do Super Productivity chegou em dezembro de 2026. O do Vikunja está em sua versão de teste Android."
+    },
+    "cmp:todoist:row:focus-timer.note": {
+      "h": "9e7e88cc79e4",
+      "t": "O complemento 2day do Todoist inicia sessões de foco de 25 minutos a partir de uma tarefa e lembra você de fazer pausas. No Super Productivity, ative Focus mode nas configurações primeiro. Um aplicativo separado para o Vikunja em iPhone, iPad e Mac, chamado mDone, tem um cronômetro de foco, mas sua página não menciona pausas."
+    },
+    "cmp:todoist:row:time-tracking.note": {
+      "h": "1bd993647117",
+      "t": "O Todoist precisa da extensão de navegador Toggl Track e de uma conta para isso, e funciona apenas no aplicativo web do Todoist. O Toggl diz que você não precisa de um de seus planos pagos. O Vikunja tem um cronômetro no Pro, um complemento pago para quem executa o próprio servidor. Ele está em teste privado, com lista de espera."
+    },
+    "cmp:todoist:row:offline.note": {
+      "h": "e35e40ee56bb",
+      "t": "A versão de teste Android do Vikunja mantém uma cópia das suas tarefas. Em um navegador, o Vikunja precisa do seu servidor."
+    },
+    "cmp:todoist:row:phone.note": {
+      "h": "694635948d0a",
+      "t": "O aplicativo Android do Vikunja é uma versão de teste. Seu aplicativo para iPhone ainda não saiu."
+    },
+    "cmp:todoist:row:same-everywhere.note": {
+      "h": "ffdf91da7742",
+      "t": "No Super Productivity, você configura um serviço de sincronização em cada dispositivo."
+    },
+    "cmp:todoist:row:own-data.note": {
+      "h": "bfef1d3c0f33",
+      "t": "O Todoist mantém suas tarefas em sua própria nuvem."
+    },
+    "cmp:todoist:fb[0].love": {
+      "h": "0a80651225e1",
+      "t": "**O Todoist lembra o que está por vir.** Uma pessoa diz que tarefas recorrentes e tarefas bem no futuro a prenderam ao Todoist."
+    },
+    "cmp:todoist:fb[0].miss": {
+      "h": "66052f90986a",
+      "t": "**Datas de início.** Uma pessoa passa algumas horas por semana contornando a falta delas."
+    },
+    "cmp:todoist:fb[0].q[0].text": {
+      "h": "c1ec9cd117d4",
+      "t": "Tarefas recorrentes ou tarefas bem no futuro são o que me prenderam ao Todoist."
+    },
+    "cmp:todoist:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:todoist:fb[0].q[1].text": {
+      "h": "2de32f3ee17d",
+      "t": "Passo algumas boas horas por semana tentando contornar a falta de datas de início no Todoist, haha."
+    },
+    "cmp:todoist:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:todoist:fb[1].love": {
+      "h": "2a152e7772e6",
+      "t": "**O Super Productivity ajuda a planejar o dia.** Uma pessoa diz que isso e acompanhar o tempo são ambos muito mais fáceis com ele."
+    },
+    "cmp:todoist:fb[1].miss": {
+      "h": "83377aab0699",
+      "t": "**Um modo de foco mais estável.** Em 2026, uma pessoa disse que o aplicativo trava quando ela minimiza no modo de foco."
+    },
+    "cmp:todoist:fb[1].q[0].text": {
+      "h": "c16c57cdf797",
+      "t": "Ele torna acompanhar meu tempo e planejar meu dia muito mais fácil."
+    },
+    "cmp:todoist:fb[1].q[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "cmp:todoist:fb[1].q[1].text": {
+      "h": "5334d4ef9eea",
+      "t": "Quando estou no modo de foco, minimizar o aplicativo faz ele travar e sumir."
+    },
+    "cmp:todoist:fb[1].q[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "gr:alternatives/todoist:Super Productivity:Compatibility.s": {
+      "h": "5e8f4f803bb1",
+      "t": "Não avaliamos isso. O Super Productivity tem uma importação do Todoist, mas ela precisa de uma chave da conta do Todoist, e não a testamos."
+    },
+    "gr:alternatives/todoist:Super Productivity:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/todoist:Super Productivity:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "Não cronometramos esses aplicativos."
+    },
+    "gr:alternatives/todoist:Super Productivity:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/todoist:Todoist:Compatibility.s": {
+      "h": "206d362d470f",
+      "t": "Não avaliamos isso. Não testamos salvar e reabrir arquivos no Todoist."
+    },
+    "gr:alternatives/todoist:Todoist:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/todoist:Todoist:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "Não cronometramos esses aplicativos."
+    },
+    "gr:alternatives/todoist:Todoist:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/todoist:Vikunja:Compatibility.s": {
+      "h": "3e7c09e68f08",
+      "t": "Não avaliamos isso. O Vikunja pode trazer tarefas do Todoist, mas seu guia não lista uma exportação que o Todoist possa abrir."
+    },
+    "gr:alternatives/todoist:Vikunja:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/todoist:Vikunja:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "Não cronometramos esses aplicativos."
+    },
+    "gr:alternatives/todoist:Vikunja:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    }
+  }
+}

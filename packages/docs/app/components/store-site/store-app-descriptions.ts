@@ -15,9 +15,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "PhotoCraft is in early alpha. Save often and keep your original PSDs, because some files look different in PhotoCraft than in Photoshop.",
   ],
   figcraft: [
-    "FigCraft is a free, open-source design tool for websites and apps. Lay out a whole page on one canvas, and use auto layout to keep photos, headings and buttons evenly spaced as the content changes.",
-    "Say you’re designing a travel page. Give each trip its own card, turn on wrapping, then narrow the page to see the cards fall into fewer columns. Make the Book button a component, and a new color on the main one reaches every copy.",
-    "FigCraft works offline, and you can start without an account. Keep your original Figma files, because some designs look different in FigCraft than in Figma.",
+    "FigCraft is a free, open-source tool for designing websites and apps offline. It’s a good fit if you work alone and want to try a clickable prototype before writing code.",
+    "On a travel page, auto layout can keep cards evenly spaced and wrap them into fewer columns as the page narrows. Make the Book button a component, and a new color on the main one reaches every copy.",
+    "You can start without an account. Keep your original Figma files, because some designs look different in FigCraft than in Figma.",
   ],
   hyperframes: [
     "HyperFrames is a free, open-source tool that turns web pages into videos. You combine footage, sound and captions with graphics built in HTML, CSS and JavaScript, or ask an AI agent to make the changes.",
@@ -67,12 +67,12 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   effectcraft: [
     "EffectCraft is a free, open-source app for motion graphics and visual effects. Stack video, artwork and type in layers, then use keyframes to decide when each one moves.",
     "Try an opening title for your channel. Slide the name in, let the logo follow half a second later and use the Graph Editor to ease both to a gentle stop.",
-    "EffectCraft is an alpha, and its makers don’t recommend it for client work yet. Get installs the web edition, where H.264 export can fail, so choose ProRes if that happens. After Effects plug-ins and .ffx presets won’t run.",
+    "EffectCraft is an alpha, and its makers don’t recommend it for client work yet. H.264 export can fail, so choose ProRes if that happens. After Effects plug-ins and .ffx presets won’t run.",
   ],
   filmcraft: [
     "FilmCraft is a free, open-source video editor with your source clip, your cut and the timeline all in view. If you’ve used Premiere Pro, the layout and trim tools should look familiar.",
     "Start with an interview. Cut the pauses, cover the joins with supporting footage and lay music underneath. Then import an SRT file for the captions.",
-    "FilmCraft is an alpha, so try a short video and keep copies before you take on paid work. Get installs the web edition, which can’t open Premiere projects directly. Its 4K exports can stop partway, so leave time to try again.",
+    "FilmCraft is an alpha, so try a short video and keep copies before you take on paid work. It can’t open Premiere Pro projects, and a 4K export can stop partway, so leave time to try again.",
   ],
   helio: [
     "Helio is a free, open-source app for writing melodies and chords. Every part shares one note grid, so you can see how the tune moves against the bass.",
@@ -196,9 +196,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "This web edition can’t use fonts installed on your computer. Check line breaks and symbols in imported slides, and rehearse any video or complex animations on the computer you’ll present from.",
   ],
   gridcraft: [
-    "GridCraft is a free spreadsheet editor for people who work on Excel files on their own. This web edition downloads a new copy when you save.",
-    "Enter a month of sales, add up the figures for each product and chart the totals. If a column shows # signs, try widening it first. A substitute font can take up more space.",
-    "Clear filters before deleting rows or you could lose hidden rows too. GridCraft can’t run Excel macros, and saving as .xlsx strips them from the copy. Keep the original workbook.",
+    "GridCraft is a free spreadsheet editor for people who work on Excel files on their own. Saving downloads a new copy.",
+    "Use formulas and charts to compare monthly sales or plan a budget. If a substitute font leaves a column full of # signs, try widening it.",
+    "Clear filters before deleting rows or you could lose hidden rows too. Keep the original workbook because GridCraft can’t run Excel macros and saving as .xlsx strips them from the copy.",
   ],
   memos: [
     "Memos is a private notebook for short notes and attachments on one Mac. Notes appear in a feed, so you can write without choosing a folder first.",
@@ -227,8 +227,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   wordcraft: [
     "WordCraft is a free word processor for letters, essays and reports you write on your own. Its ribbon puts familiar Word controls above the page.",
-    "Open a Word draft, organize it with headings and add a table of figures. Check page references before sharing it. Text and tables can fall on different pages in Word.",
-    "WordCraft is still in alpha and has no version history. Save a dated copy before a big edit. PDF export can fail in this web edition.",
+    "Organize a draft with headings and add a table of figures. Check page references before sharing because text and tables can move in Word.",
+    "WordCraft is still in alpha and has no version history, so save a dated copy before a big edit. PDF export can fail in the version you get here.",
   ],
   presenton: [
     "Presenton is a slide editor for people who want to start with an outline. You can write slides by hand or ask an AI model to draft them.",
@@ -290,7 +290,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   mailcraft: [
     "MailCraft brings the classic Outlook layout to Apps and Mods: mail, appointments, contacts and tasks in one window with sample messages already loaded. Browse the folder list and reading pane, open your calendar, and see how a busy inbox looks before you commit to anything.",
-    "You can import mail you saved as .eml or .mbox files and read it on your computer. This version can’t connect to a live Gmail or Outlook account, so it won’t send or receive mail. For that, get MailCraft’s separate free desktop app for Windows, Mac or Linux from its maker.",
+    "You can import mail you saved as .eml or .mbox files and read it on your computer, but this version can’t connect to a live Gmail or Outlook account or send mail. For that, get MailCraft’s separate free desktop app for Windows, Mac or Linux from its maker.",
   ],
   "open-webui": [
     "Open WebUI is a chat workspace where you choose the model behind your answers. Run a model on your own computer, or connect a provider you already use, and switch models mid-chat without starting a new thread.",

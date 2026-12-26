@@ -8,23 +8,23 @@ export const mailcraft: AppGuide = {
   path: "/apps/reviews/mailcraft/",
   title: "MailCraft review 2027: Can it replace Outlook?",
   description:
-    "MailCraft’s sample inbox shows its classic Outlook layout. Its makers say the desktop app can import .pst files, but it can’t save them back out.",
-  edition: "Reviewed December 2026 · Agent-Native version 0.17.1",
+    "MailCraft is a free mail and calendar app that looks like classic Outlook. The desktop app can import .pst files, but it can’t save them back out.",
+  edition: "Reviewed December 2026",
   choice: "A free mail and calendar app that looks like classic Outlook",
   reason:
     "**Try the classic Outlook layout in Apps & Mods.** To open a .pst file or connect your Microsoft 365 work account, download MailCraft’s desktop app and check that you can sign in and send mail.",
   verdict: {
     intro:
-      "**The version in Agent-Native lets you try the layout with sample mail.** It can also open mail you saved on this computer as .eml or .mbox files, but it can’t connect to a live inbox, send or receive mail.\n\nFor that, you’ll need MailCraft’s free, open-source desktop app for Windows, Mac or Linux. Its makers describe support for Outlook archives and Microsoft 365 work accounts.\n\nWe didn’t connect an account or import an archive.",
+      "**MailCraft looks and works like classic Outlook, free.** The version Get installs opens sample mail and .eml or .mbox files saved on this computer, but it can’t connect to a live inbox or send mail.\n\nFor your own account, MailCraft’s desktop app covers Outlook archives and Microsoft 365 work accounts.",
     good: [
       "**The layout is familiar if you use classic Outlook.** MailCraft’s guide says you can shrink the ribbon to one row to leave more room for your mail.",
-      "**The desktop app can bring your old mail with you.** MailCraft says it imports mail, contacts, calendar entries and tasks from an Outlook .pst file and keeps them on your computer. Notes and journal entries are kept, but there’s no screen to read them in yet. If you go back to Outlook, MailCraft can’t save a .pst for you.",
-      "**The desktop app helps you plan meetings.** With a Microsoft 365 work account, MailCraft says you can check when colleagues are free, add a Teams link, track replies and suggest another time. You can compare calendars one day at a time, but you can’t book a room. Try an invitation with a colleague before you rely on it.",
+      "**The desktop app can bring your old mail with you.** It imports mail, contacts, calendar entries, tasks and notes from an Outlook .pst file and keeps them on your computer, though notes have no screen to read yet and it can’t save a .pst back out.",
+      "**The desktop app helps you plan meetings.** With a Microsoft 365 work account, MailCraft says you can check colleagues’ free times, invite them, add a Teams link, track replies and suggest another time, but you can’t book a room, so test one invitation first.",
     ],
     bad: [
-      "**Your work account may block MailCraft.** One user’s employer wouldn’t allow outside apps. MailCraft’s makers also warn that some Outlook.com accounts can receive mail but can’t send it. Try sending yourself a message from the desktop app before you switch.",
-      "**You sort most of the mail yourself.** Outlook’s Focused Inbox and Quick Steps are missing, and so is a Snooze button. In the desktop app, Gmail accounts keep Gmail’s own groups, such as Promotions. For other accounts, rules can move newsletters as they arrive, but you make each rule.",
-      "**It’s quiet when it’s closed.** On a computer, meeting reminders and new mail alerts appear only while MailCraft is running, and a message you set to send later goes out late if it isn’t. A setting can keep MailCraft on in the background after you close the window. There’s no iPhone app, and the Android one takes Microsoft accounts only.",
+      "**Your work account may block MailCraft.** An employer may need to allow outside apps first, and MailCraft’s makers warn some Outlook.com accounts can receive mail but can’t send it, so try sending yourself a message before you switch.",
+      "**You sort most of the mail yourself.** Outlook’s Focused Inbox, Quick Steps and Snooze are missing, and in the desktop app Gmail accounts keep Gmail’s groups while rules for other accounts are yours to make.",
+      "**It’s quiet when it’s closed.** Reminders and new-mail alerts appear only while MailCraft is running (a setting can keep it running in the background), scheduled mail goes out late if it isn’t, and there’s no iPhone app; Android takes Microsoft accounts only.",
     ],
   },
   window: {
@@ -45,8 +45,8 @@ export const mailcraft: AppGuide = {
   headline: "Does MailCraft feel like Outlook?",
   body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** The Agent-Native version opens a sample mailbox in that layout, so you can try the arrangement.\n\nMail saved as .eml or .mbox files opens in it too.",
   result:
-    "MailCraft is free. MailCraft for Business adds paid deployment, support and features for organizations. You keep your address and your mail provider, so any charges for your mailbox continue.",
-  snag: "The Agent-Native version opens a sample mailbox and can read .eml or .mbox files saved on this computer. To use your own account live, download the desktop app from MailCraft.",
+    "**MailCraft is free, and you keep your address and provider.** MailCraft for Business adds paid deployment and support for organizations, and any mailbox charges you already pay continue.",
+  snag: "The version Get installs opens sample mail and .eml or .mbox files only. To use your own account live, download the desktop app.",
   comparison: "Features",
   tradeoff:
     "**MailCraft’s desktop app looks strongest for handling several inboxes on Linux.** Its makers describe a combined list, rules and Outlook archive imports.\n\nCheck two things before you move a work account. MailCraft can’t open or save attachments from encrypted messages, and it can’t book a meeting room.",
@@ -76,14 +76,14 @@ export const mailcraft: AppGuide = {
           app: "Microsoft 365 work account (desktop app)",
           cells: [
             { status: "unknown", text: "Described by its makers" },
-            "MailCraft says you get mail, a calendar and invitations. You can check when colleagues are free, add a Teams link, track replies and suggest another time. Your employer may need to allow outside apps first; try an invitation with a colleague.",
+            "MailCraft says you get mail, a calendar and invitations, with free/busy checks, Teams links and reply tracking. Your employer may need to allow outside apps first, so try an invitation with a colleague.",
           ],
         },
         {
           app: "Outlook.com and Gmail accounts",
           cells: [
             { status: "partial", text: "Partial by account" },
-            "MailCraft says Outlook.com brings in mail and your calendar, but many newer accounts can’t send, and invitations may never arrive. Gmail brings in mail, but not your contacts. Drafts stay on that computer, and MailCraft can’t email invitations from a Gmail account yet. You can look at a Google calendar through a web link, but not change it.",
+            "Outlook.com brings in mail and calendar, but many newer accounts can’t send and invitations may never arrive. Gmail brings in mail without contacts and can’t email invitations, and its calendar can be viewed through a web link but not changed. Drafts stay on that computer.",
           ],
         },
       ],
@@ -97,18 +97,18 @@ export const mailcraft: AppGuide = {
   takeaway:
     "**Try MailCraft if you miss classic Outlook or want a desktop mail app on Linux.** In MailCraft’s desktop app, start with one account and send yourself a message.\n\nIf you use Microsoft 365, answer a meeting invitation too. Keep Outlook installed while you check that your account works.\n\n**Stay with Outlook if you depend on Quick Steps or your employer won’t approve another mail app.**",
   feedback:
-    "We used MailCraft’s documentation, release notes and list of known gaps, along with reports from people who use it. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. Our information about the desktop app comes from MailCraft’s documentation. We used Microsoft pages recorded by December 21, 2026, for Outlook. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it. The GitHub issue quotes shown here are not included in the user-report count.",
+    "We used MailCraft’s documentation, release notes and list of known gaps, along with reports from people who use it. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account.\n\nOur information about the desktop app comes from MailCraft’s documentation. We used Microsoft pages recorded by December 21, 2026, for Outlook. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it. The GitHub issue quotes shown here are not included in the user-report count.",
   original: "outlook",
   questions: [
     [
       "Is MailCraft really free?",
-      "**Yes, the app is free for everyone.** MailCraft for Business adds paid deployment, support and features for organizations. The code is public under the MIT and Apache 2.0 licenses, which let anyone use or change it. You still pay for your mailbox if you do today.",
+      "**Yes, the app is free for everyone, under public MIT and Apache 2.0 code you can use or change.** MailCraft for Business adds paid deployment, support and features; you still pay for your mailbox if you pay today.",
       "MailCraft’s license",
       "https://github.com/UCSLabs/mailcraft#license",
     ],
     [
       "Can I use MailCraft and Outlook at the same time?",
-      "**Yes, with MailCraft’s desktop app.** Both apps can show the same mailbox if your mail lives on a server, as it does with Microsoft 365 and Gmail. A .pst file you import into the desktop app is a separate copy. Later changes won’t carry over.",
+      "**Yes, with MailCraft’s desktop app.** If your mail lives on a server (Microsoft 365, Gmail), both apps show the same mailbox; an imported .pst file is a separate copy, and later changes won’t carry over.",
       "What MailCraft connects to",
       "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/README.md?plain=1#L43-L98",
     ],
@@ -120,7 +120,7 @@ export const mailcraft: AppGuide = {
     ],
     [
       "Is there a MailCraft app for my phone?",
-      "**Only for Android, and only with Microsoft accounts.** On an iPhone, or with Gmail, keep using the mail app you have. Read and deleted messages should still match, because both apps use the same mailbox.",
+      "**Only for Android, and only with Microsoft accounts.** On iPhone or with Gmail, keep using the mail app you have; read and deleted messages should still match through the shared mailbox.",
       "MailCraft on Google Play",
       "https://play.google.com/store/apps/details?id=work.mailcraft.android",
     ],
@@ -132,7 +132,7 @@ export const mailcraft: AppGuide = {
     ],
     [
       "Do Outlook add-ins work in MailCraft?",
-      "**No.** If your company relies on one, such as a button for reporting suspicious mail, that alone may keep you on Outlook. One IT manager gave it as a reason they couldn’t switch.",
+      "**No.** If your company relies on an add-in, such as a button for reporting suspicious mail, that alone may keep you on Outlook; one IT manager cited it as a reason not to switch.",
       "Their request to MailCraft",
       "https://github.com/UCSLabs/mailcraft/issues/2269",
     ],

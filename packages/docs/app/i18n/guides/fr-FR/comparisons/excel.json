@@ -1,0 +1,1008 @@
+{
+  "units": {
+    "alt:excel:lead": {
+      "h": "de7ccd55fbe8",
+      "t": "Excel est le tableur que tout le monde connaît, et pour la plupart des gens, l’application de bureau signifie un abonnement de plus. Nous l’avons comparé à **GridCraft**, **LibreOffice Calc**, **GenOffice Sheets** et **Univer Sheets** pour savoir lequel de ces outils gratuits pourrait prendre en charge le classeur que vous ouvrez chaque semaine."
+    },
+    "alt:excel:overview": {
+      "h": "904586be472f",
+      "t": "**LibreOffice Calc couvre le plus de fonctionnalités Excel de notre liste.** GridCraft ressemble le plus à Excel et fonctionne le plus comme lui. GenOffice Sheets place un agent IA à côté de votre tableur. Univer Sheets s’adresse aux développeurs qui intègrent un tableur dans une application."
+    },
+    "alt:excel:orig.intro": {
+      "h": "a41494d151b1",
+      "t": "L’original, de Microsoft : **le tableur auquel tous les autres se mesurent**, et toujours le seul ici à réunir tout ce qui figure sur notre liste."
+    },
+    "alt:excel:orig.slides[0].alt": {
+      "h": "43e8eb2d0bd8",
+      "t": "Un tableau de bord commercial avec trois graphiques et des barres de données ouvert dans Microsoft Excel"
+    },
+    "alt:excel:orig.rev.intro": {
+      "h": "83fd8554954c",
+      "t": "Si votre équipe travaille déjà dans Excel, **rien à réapprendre et personne à convaincre**."
+    },
+    "alt:excel:orig.rev.good[0]": {
+      "h": "d920e44c7a64",
+      "t": "**C’est la seule application ici qui combine macros, Power Query et édition en direct.** Power Query importe et nettoie vos données, les macros exécutent vos boutons, et plusieurs personnes peuvent saisir dans un même classeur en même temps."
+    },
+    "alt:excel:orig.rev.good[1]": {
+      "h": "348a295d9c96",
+      "t": "**Certaines personnes restent pour les classeurs volumineux et compliqués.** Quelques-unes disent que d’autres tableurs ralentissaient ou plantaient sur des fichiers comme les leurs."
+    },
+    "alt:excel:orig.rev.good[2]": {
+      "h": "a67beda07324",
+      "t": "**Il vous suit partout.** Il existe un Excel pour Windows, Mac, le web et votre téléphone."
+    },
+    "alt:excel:orig.rev.bad[0]": {
+      "h": "5625b292e327",
+      "t": "**Excel peut modifier vos codes.** Excel pour Mac peut transformer des codes produit en dates ou supprimer les zéros initiaux. Dans notre feuille, MAR1 est devenu March 1 et 00123 est devenu 123."
+    },
+    "alt:excel:orig.rev.bad[1]": {
+      "h": "64cc930cf198",
+      "t": "**L’application de bureau est payante.** Microsoft 365 Personal coûte $9.99 par mois. Vous pouvez utiliser Excel sur le web gratuitement."
+    },
+    "alt:excel:orig.rev.bad[2]": {
+      "h": "8e6a235714a2",
+      "t": "**Vérifiez les macros Windows sur un Mac.** Un utilisateur d’Excel raconte qu’un classeur qui fonctionnait sous Windows s’ouvrait sur Mac sans exécuter ses macros ni afficher d’erreur."
+    },
+    "alt:excel:orig.rev.q[0].text": {
+      "h": "0d2c445c4069",
+      "t": "Je l’utilise moi-même pour des tâches sans enjeu comme le budget personnel et une analyse rapide pour valider mes hypothèses sur des données tabulaires."
+    },
+    "alt:excel:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:excel:orig.rev.q[1].text": {
+      "h": "e070c082bad4",
+      "t": "Un classeur qui fonctionne parfaitement sous Windows s’ouvrira sur Mac et ne fera simplement rien, sans erreur."
+    },
+    "alt:excel:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:excel:orig.rev.link": {
+      "h": "8f3d6cf47575",
+      "t": "Visiter Microsoft Excel"
+    },
+    "alt:excel:orig.rev.qa[0].q": {
+      "h": "5b6e1bad5506",
+      "t": "Puis-je utiliser Excel gratuitement ?"
+    },
+    "alt:excel:orig.rev.qa[0].a": {
+      "h": "f6351b354670",
+      "t": "Oui. Excel est gratuit dans votre navigateur. Microsoft 365 Personal inclut l’application de bureau pour $9.99 par mois."
+    },
+    "alt:excel:orig.rev.qa[0].sources[0]": {
+      "h": "af026a5b102f",
+      "t": "Les plans et les prix de Microsoft"
+    },
+    "alt:excel:app:libreoffice.intro": {
+      "h": "2989334290ea",
+      "t": "Le tableur de LibreOffice, une suite bureautique gratuite, et **la seule application gratuite ici qui tente d’exécuter les macros Excel**."
+    },
+    "alt:excel:app:libreoffice.slides[0].alt": {
+      "h": "64d67ebb7a01",
+      "t": "Le même fichier Project Planner ouvert dans LibreOffice Calc"
+    },
+    "alt:excel:app:libreoffice.rev.intro": {
+      "h": "84c3ab31a755",
+      "t": "**Beaucoup de ce dont vous avez besoin est là, mais pas là où vous le chercheriez dans Excel.** Si vous n’avez jamais accroché au ruban, cela vous conviendra sans doute."
+    },
+    "alt:excel:app:libreoffice.rev.good[0]": {
+      "h": "01e1eed9c122",
+      "t": "**Vous obtenez gratuitement une suite bureautique complète,** avec un traitement de texte et des diapositives à côté du tableur."
+    },
+    "alt:excel:app:libreoffice.rev.good[1]": {
+      "h": "813cabb1a0e5",
+      "t": "**C’est la seule application gratuite ici qui peut exécuter les macros Excel,** sans toutefois les exécuter toutes."
+    },
+    "alt:excel:app:libreoffice.rev.good[2]": {
+      "h": "81f3b8975383",
+      "t": "**Il transforme moins volontiers les valeurs en dates.** Lors de notre test, la référence 1-2 est restée du texte dans Calc. Excel pour Mac et GenOffice Sheets l’ont traitée comme une date."
+    },
+    "alt:excel:app:libreoffice.rev.bad[0]": {
+      "h": "dd0020a349be",
+      "t": "**Vérifiez la copie dans Excel.** Sur 20 fichiers Excel modifiés et enregistrés dans Calc, sept ont conservé la modification et avaient le bon aspect dans les deux applications."
+    },
+    "alt:excel:app:libreoffice.rev.bad[1]": {
+      "h": "e3c19b2ce735",
+      "t": "**Les grandes feuilles peuvent le ralentir.** Une personne a trouvé Calc lent avec de nombreuses lignes et sujet aux plantages."
+    },
+    "alt:excel:app:libreoffice.rev.bad[2]": {
+      "h": "227cd1dd4c6c",
+      "t": "**Certains graphiques récents ne fonctionnent pas.** Un graphique Pareto est resté vierge lors de notre test, et un graphique en entonnoir est sorti penché."
+    },
+    "alt:excel:app:libreoffice.rev.q[0].text": {
+      "h": "998091e9d976",
+      "t": "Pour mon usage, surtout scientifique, il fonctionne à merveille. Je trouve Calc meilleur parce que je n’ai jamais réussi à m’habituer au ruban, et il est aussi nettement plus rapide."
+    },
+    "alt:excel:app:libreoffice.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:excel:app:libreoffice.rev.q[1].text": {
+      "h": "9b58861202fe",
+      "t": "Calc est une version au rabais d’Excel : je l’ai trouvé lent avec de nombreuses lignes de données et sujet aux plantages (Office est étonnamment solide)."
+    },
+    "alt:excel:app:libreoffice.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:excel:app:libreoffice.rev.qa[0].q": {
+      "h": "9bfd2968d80c",
+      "t": "Peut-on donner à LibreOffice Calc un ruban comme celui d’Excel ?"
+    },
+    "alt:excel:app:libreoffice.rev.qa[0].a": {
+      "h": "1dd4a2420ac3",
+      "t": "Presque. Choisissez View, puis User Interface, et sélectionnez Tabbed. Les outils passent dans des onglets, un peu comme dans Microsoft Office. Nos images montrent les barres d’outils standard."
+    },
+    "alt:excel:app:libreoffice.rev.qa[0].sources[0]": {
+      "h": "a56bffc9f126",
+      "t": "Le guide de LibreOffice sur ses mises en page"
+    },
+    "alt:excel:app:libreoffice.rev.qa[1].q": {
+      "h": "d78bb7a2ba15",
+      "t": "Les macros Excel s’exécutent-elles vraiment dans LibreOffice Calc ?"
+    },
+    "alt:excel:app:libreoffice.rev.qa[1].a": {
+      "h": "c4a6aebeda9b",
+      "t": "Certaines oui. La documentation de LibreOffice indique qu’elle prend en charge une partie du langage de macros d’Excel. Vos paramètres de sécurité déterminent quelles macros peuvent s’exécuter. Dans le seul classeur qu’un script a modifié et enregistré dans LibreOffice, les macros étaient toujours là, mais LibreOffice avait réécrit cette partie du fichier. Nous n’avons pas vérifié qu’elles s’exécutent toujours dans Excel, alors conservez l’original."
+    },
+    "alt:excel:app:libreoffice.rev.qa[1].sources[0]": {
+      "h": "b7a72b8b24d8",
+      "t": "LibreOffice et les fichiers Microsoft Office"
+    },
+    "alt:excel:app:libreoffice.rev.qa[1].sources[1]": {
+      "h": "795519144991",
+      "t": "LibreOffice et la sécurité des macros"
+    },
+    "alt:excel:app:libreoffice.rev.qa[2].q": {
+      "h": "5334debcdc0d",
+      "t": "LibreOffice Calc peut-il remplacer Power Query ?"
+    },
+    "alt:excel:app:libreoffice.rev.qa[2].a": {
+      "h": "b8f49e326ecb",
+      "t": "Uniquement pour des tâches simples. Son Data Provider importe des pages web, des fichiers CSV et XML, et peut diviser, fusionner et trier ce qui entre. Il ne peut pas exécuter les requêtes déjà présentes dans votre classeur Excel."
+    },
+    "alt:excel:app:libreoffice.rev.qa[2].sources[0]": {
+      "h": "5d8b40a3bb7c",
+      "t": "Le Data Provider de LibreOffice"
+    },
+    "alt:excel:app:libreoffice.rev.qa[3].q": {
+      "h": "3ab01fefb85e",
+      "t": "Plusieurs personnes peuvent-elles modifier un même fichier LibreOffice Calc ?"
+    },
+    "alt:excel:app:libreoffice.rev.qa[3].a": {
+      "h": "913b922063bf",
+      "t": "Oui, mais pas en direct. Conservez le fichier dans un dossier accessible à tous et activez Share Document, puis tout le monde ouvre le même fichier. Vous ne voyez les changements des autres que lorsque vous enregistrez, et si deux personnes ont modifié la même cellule, vous choisissez celle à conserver."
+    },
+    "alt:excel:app:libreoffice.rev.qa[3].sources[0]": {
+      "h": "fcb79649d10d",
+      "t": "LibreOffice et le partage d’un tableur"
+    },
+    "alt:excel:app:gridcraft.intro": {
+      "h": "b637cc2c4b19",
+      "t": "Un tableur gratuit et open source qui ressemble **tellement à Excel que vous pourriez vérifier la barre de titre**."
+    },
+    "alt:excel:app:gridcraft.slides[0].alt": {
+      "h": "ba253aa2f50e",
+      "t": "Édition web de GridCraft avec un tableau fictif de visites mensuelles et de ventes. La cellule B2 passe de 120 à 165, puis revient à 120."
+    },
+    "alt:excel:app:gridcraft.slides[0].clip.alt": {
+      "h": "ba253aa2f50e",
+      "t": "Édition web de GridCraft avec un tableau fictif de visites mensuelles et de ventes. La cellule B2 passe de 120 à 165, puis revient à 120."
+    },
+    "alt:excel:app:gridcraft.slides[1].alt": {
+      "h": "a1c2fdb507c4",
+      "t": "L’édition web de GridCraft avec un tableau fictif Month et Trips. Les cellules A1 et B1 sont sélectionnées, et choisir le jaune sous Fill Color met en évidence la ligne d’en-tête. Choisir ensuite No Fill l’efface."
+    },
+    "alt:excel:app:gridcraft.slides[1].clip.alt": {
+      "h": "a1c2fdb507c4",
+      "t": "L’édition web de GridCraft avec un tableau fictif Month et Trips. Les cellules A1 et B1 sont sélectionnées, et choisir le jaune sous Fill Color met en évidence la ligne d’en-tête. Choisir ensuite No Fill l’efface."
+    },
+    "alt:excel:app:gridcraft.slides[2].alt": {
+      "h": "84fff51e4b12",
+      "t": "Un PivotTable dans l’édition web de GridCraft avec des ventes fictives pour quatre régions. Déplacer Month de Rows vers Columns transforme la longue liste en un petit tableau avec une colonne par mois, puis Month revient à sa place."
+    },
+    "alt:excel:app:gridcraft.slides[2].clip.alt": {
+      "h": "84fff51e4b12",
+      "t": "Un PivotTable dans l’édition web de GridCraft avec des ventes fictives pour quatre régions. Déplacer Month de Rows vers Columns transforme la longue liste en un petit tableau avec une colonne par mois, puis Month revient à sa place."
+    },
+    "alt:excel:app:gridcraft.slides[3].alt": {
+      "h": "7c8972bc667f",
+      "t": "Une liste fictive d’équipements dans l’édition web de GridCraft. Changer l’Item ID de EQ-101 à EQ-102 met à jour le prix XLOOKUP de 129 à 179, la cellule de prix s’ouvre pour afficher la formule, puis EQ-101 revient."
+    },
+    "alt:excel:app:gridcraft.slides[3].clip.alt": {
+      "h": "7c8972bc667f",
+      "t": "Une liste fictive d’équipements dans l’édition web de GridCraft. Changer l’Item ID de EQ-101 à EQ-102 met à jour le prix XLOOKUP de 129 à 179, la cellule de prix s’ouvre pour afficher la formule, puis EQ-101 revient."
+    },
+    "alt:excel:app:gridcraft.slides[4].alt": {
+      "h": "df5936c929c4",
+      "t": "GridCraft avec un tableau de comptages d’oiseaux pour huit endroits, avec un total pour chaque endroit à la fin de sa ligne"
+    },
+    "alt:excel:app:gridcraft.rev.intro": {
+      "h": "28a382a944cb",
+      "t": "**GridCraft fonctionne très comme Excel**, avec l’édition web Agent-Native qui tourne sur votre ordinateur. Nous avons chronométré l’application Mac distincte."
+    },
+    "alt:excel:app:gridcraft.rev.good[0]": {
+      "h": "30c6d39e3bc5",
+      "t": "**Il va bien au-delà des bases.** Notre PivotTable dans l’application Mac de GridCraft correspondait aux totaux d’Excel. La documentation de GridCraft mentionne aussi Flash Fill et Forecast Sheet."
+    },
+    "alt:excel:app:gridcraft.rev.good[1]": {
+      "h": "191954397f3d",
+      "t": "**Vous pouvez ajouter ce qui manque.** Choisissez un mod prêt à l’emploi, ou décrivez un changement et demandez à un agent de le construire."
+    },
+    "alt:excel:app:gridcraft.rev.bad[0]": {
+      "h": "8e219b5a93fb",
+      "t": "**Vérifiez le classeur enregistré dans Excel.** Sur 20 fichiers modifiés et enregistrés dans la version web de GridCraft, six ont conservé la modification et avaient le bon aspect dans les deux applications. Une personne a vu une invite de réparation pour un classeur avec des images, alors vérifiez le vôtre, surtout les images et les champs PivotTable."
+    },
+    "alt:excel:app:gridcraft.rev.bad[1]": {
+      "h": "5389fd269812",
+      "t": "**Certains bogues signalés peuvent vous faire perdre du travail.** Supprimer des lignes alors qu’un filtre est actif supprime aussi les lignes masquées, alors effacez d’abord le filtre. Une personne a perdu du travail lorsque GridCraft s’est fermé sans demander d’enregistrer."
+    },
+    "alt:excel:app:gridcraft.rev.bad[2]": {
+      "h": "e25b3c24c21d",
+      "t": "**L’enregistrement peut être pénible.** Dans l’application Mac propre à GridCraft, Save As peut omettre XLSX ou fermer l’application."
+    },
+    "alt:excel:app:gridcraft.rev.bad[3]": {
+      "h": "b2c5529921f1",
+      "t": "**Il n’y a ni macros Excel, ni Power Query, ni co-édition en direct.** Si votre équipe travaille ensemble dans un même fichier, ce n’est pas l’application pour cela."
+    },
+    "alt:excel:app:gridcraft.rev.q[0].text": {
+      "h": "9b484f1bab27",
+      "t": "J’ai utilisé GridCraft et il a fonctionné incroyablement bien pour mes besoins."
+    },
+    "alt:excel:app:gridcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:excel:app:gridcraft.rev.q[1].text": {
+      "h": "085a1b87fbdc",
+      "t": "je n’arrive pas à enregistrer le fichier, j’ai essayé Save As puis de l’enregistrer sur mon Bureau et ça ne fonctionne toujours pas du tout"
+    },
+    "alt:excel:app:gridcraft.rev.q[1].source": {
+      "h": "b614fb25ce7a",
+      "t": "GitHub, 2026, à propos d’un fichier CSV"
+    },
+    "alt:excel:app:gridcraft.rev.q[2].text": {
+      "h": "c42d0fcd565b",
+      "t": "… J’ai presque 2000 polices sur mon système mais GridCraft ne parvient pas à les lister. Je ne vois que quelques polices par défaut dans le sélecteur de polices."
+    },
+    "alt:excel:app:gridcraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:excel:app:gridcraft.rev.q[3].text": {
+      "h": "c33d8bf821f3",
+      "t": "J’utilise toujours les tableurs en italien et malheureusement je n’aime pas ça ici car ma connaissance des formules en anglais est de 0 …"
+    },
+    "alt:excel:app:gridcraft.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:excel:app:gridcraft.rev.qa[0].q": {
+      "h": "35075892de25",
+      "t": "Mes propres polices apparaîtront-elles dans GridCraft ?"
+    },
+    "alt:excel:app:gridcraft.rev.qa[0].a": {
+      "h": "61cc8953b766",
+      "t": "Peut-être pas encore. Des personnes sous Windows et Linux disent que la liste de polices n’affiche qu’un petit ensemble de polices courantes, quel que soit le nombre installé. Si votre classeur utilise une police d’entreprise, essayez d’abord sur une copie."
+    },
+    "alt:excel:app:gridcraft.rev.qa[0].sources[0]": {
+      "h": "43c4e94b4507",
+      "t": "Le rapport Windows"
+    },
+    "alt:excel:app:gridcraft.rev.qa[0].sources[1]": {
+      "h": "30e4d1db191e",
+      "t": "Le rapport Linux"
+    },
+    "alt:excel:app:gridcraft.rev.qa[0].sources[2]": {
+      "h": "ab5557fdc08b",
+      "t": "Les problèmes connus de GridCraft"
+    },
+    "alt:excel:app:gridcraft.rev.qa[1].q": {
+      "h": "a6dda7b11c3e",
+      "t": "GridCraft conservera-t-il les macros de mon fichier ?"
+    },
+    "alt:excel:app:gridcraft.rev.qa[1].a": {
+      "h": "f4bad2bf6368",
+      "t": "**Conservez le classeur original.** L’édition web de GridCraft a enregistré notre calculatrice au format .xlsx sans ses macros. Son outil en ligne de commande a conservé les macros dans les six fichiers .xlsm que nous avons pu modifier. Il en a refusé un septième parce que la feuille était protégée. Nous n’avons ni vérifié la fenêtre de bureau ni exécuté les macros enregistrées dans Excel."
+    },
+    "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
+      "h": "fd6ca4e3ae53",
+      "t": "Les notes de GridCraft sur les formats de fichier"
+    },
+    "alt:excel:app:gridcraft.rev.qa[2].q": {
+      "h": "dc46c9c5ba0f",
+      "t": "Quelles fonctionnalités Excel ne survivent pas à un enregistrement dans GridCraft ?"
+    },
+    "alt:excel:app:gridcraft.rev.qa[2].a": {
+      "h": "cdbea468d35a",
+      "t": "Sa documentation indique que les segments et les frises chronologiques sont supprimés lors de l’enregistrement, tout comme certains paramètres d’échelles de couleurs, de jeux d’icônes et de barres de données. Les données Power Pivot sont conservées dans certains fichiers, mais vous ne pouvez ni les modifier ni les actualiser. Les graphiques peuvent aussi perdre certains paramètres. Si un classeur dépend de l’un de ces éléments, travaillez sur une copie."
+    },
+    "alt:excel:app:gridcraft.rev.qa[2].sources[0]": {
+      "h": "021f8f355112",
+      "t": "La liste des lacunes de GridCraft"
+    },
+    "alt:excel:app:gridcraft.rev.qa[2].sources[1]": {
+      "h": "dea28485e46c",
+      "t": "Ses notes sur les formats de fichier"
+    },
+    "alt:excel:app:gridcraft.rev.qa[3].q": {
+      "h": "687231ca857f",
+      "t": "GridCraft peut-il ouvrir d’anciens fichiers XLS et des fichiers avec mot de passe ?"
+    },
+    "alt:excel:app:gridcraft.rev.qa[3].a": {
+      "h": "5e2157235c0a",
+      "t": "Oui aux deux, selon sa documentation, avec des limites. Un ancien fichier XLS s’ouvre sans ses graphiques, images et commentaires, et s’enregistre au format XLSX. Un fichier XLSX protégé par mot de passe s’ouvre une fois le mot de passe saisi, mais la copie enregistrée n’en aura pas."
+    },
+    "alt:excel:app:gridcraft.rev.qa[3].sources[0]": {
+      "h": "fd6ca4e3ae53",
+      "t": "Les notes de GridCraft sur les formats de fichier"
+    },
+    "alt:excel:app:genoffice.intro": {
+      "h": "58f4536969ea",
+      "t": "Le tableur de GenOffice, une suite bureautique gratuite de Genspark avec **un agent IA à côté de chaque document**."
+    },
+    "alt:excel:app:genoffice.slides[0].alt": {
+      "h": "7fe6ea88ae77",
+      "t": "Un tableau de bord commercial avec des graphiques et des barres de données ouvert dans GenOffice Sheets"
+    },
+    "alt:excel:app:genoffice.rev.intro": {
+      "h": "aec7bb76a941",
+      "t": "GenOffice Sheets associe une mise en page familière façon Excel à un assistant IA. Il n’a que quelques mois, alors conservez une sauvegarde."
+    },
+    "alt:excel:app:genoffice.rev.good[0]": {
+      "h": "2d7d053d2b3d",
+      "t": "**Son outil en ligne de commande a conservé les macros** dans les fichiers que nous avons enregistrés. GenOffice Sheets ne peut pas les exécuter."
+    },
+    "alt:excel:app:genoffice.rev.good[1]": {
+      "h": "4ea8b853e217",
+      "t": "**Il traite soigneusement les codes dans un fichier CSV.** 1-2 est resté tel quel, et 00123 a conservé ses zéros. La saisie directe est différente : 1-2 devient une date et 00123 perd ses zéros."
+    },
+    "alt:excel:app:genoffice.rev.bad[0]": {
+      "h": "decfeee04c3a",
+      "t": "**Vérifiez la copie dans Excel.** Sur 20 fichiers modifiés et enregistrés avec l’outil en ligne de commande de GenOffice, huit ont conservé la modification et avaient le bon aspect dans les deux applications. La plupart des copies enregistrées avaient le bon aspect au retour dans Excel, mais seuls 9 des 20 classeurs avaient le bon aspect dans GenOffice Sheets lui-même. Nous n’avons pas testé l’enregistrement depuis la fenêtre de l’application."
+    },
+    "alt:excel:app:genoffice.rev.bad[1]": {
+      "h": "563316fb6afa",
+      "t": "**Un classeur mis en forme peut être difficile à lire à l’écran.** Dans certains modèles, des zones noires masquaient le texte dans GenOffice Sheets. Les couleurs sont restées dans les copies enregistrées avec son outil en ligne de commande."
+    },
+    "alt:excel:app:genoffice.rev.bad[2]": {
+      "h": "8295a47a0e13",
+      "t": "**Il ne peut ni exécuter les macros, ni actualiser Power Query, ni laisser plusieurs personnes modifier en même temps.** En décembre 2026, son équipe a déclaré que l’édition en direct ensemble ne figurait pas sur la feuille de route."
+    },
+    "alt:excel:app:genoffice.rev.q[0].text": {
+      "h": "74fccb90f676",
+      "t": "Excel ne parvient toujours pas à ouvrir les fichiers CSV séparés par des tabulations ou en UTF-8 en une seule fois, mais GenOffice détecte le format automatiquement et les ouvre proprement du premier coup. C’est un gros plus pour moi."
+    },
+    "alt:excel:app:genoffice.rev.q[0].source": {
+      "h": "3ef195db51d5",
+      "t": "note.com, 2026, traduit du japonais"
+    },
+    "alt:excel:app:genoffice.rev.q[1].text": {
+      "h": "9dc9ac5f9d9f",
+      "t": "Le graphique en barres, en revanche, est honnêtement sorti faux. Le cadre a suivi, mais dans mon fichier le graphique a été écrasé à une taille minuscule."
+    },
+    "alt:excel:app:genoffice.rev.q[1].source": {
+      "h": "3ef195db51d5",
+      "t": "note.com, 2026, traduit du japonais"
+    },
+    "alt:excel:app:genoffice.rev.qa[0].q": {
+      "h": "7af1665d4c96",
+      "t": "L’agent IA de GenOffice Sheets coûte-t-il quelque chose ?"
+    },
+    "alt:excel:app:genoffice.rev.qa[0].a": {
+      "h": "ea54ddbcfaa6",
+      "t": "L’application est gratuite, mais l’IA peut ne pas l’être. Vous vous connectez avec Genspark, qui utilise ses crédits, ou vous connectez votre propre compte payant chez une entreprise comme OpenAI ou Google, à l’aide d’un code appelé clé API. Vous pouvez aussi connecter un modèle qui tourne sur votre propre ordinateur. Le tableur fonctionne sans aucun d’eux."
+    },
+    "alt:excel:app:genoffice.rev.qa[0].sources[0]": {
+      "h": "561085927273",
+      "t": "GenOffice sur GitHub"
+    },
+    "alt:excel:app:genoffice.rev.qa[1].q": {
+      "h": "03020cbaa373",
+      "t": "À quel point les graphiques de GenOffice Sheets se rapprochent-ils de ceux d’Excel ?"
+    },
+    "alt:excel:app:genoffice.rev.qa[1].a": {
+      "h": "7b00661a306e",
+      "t": "Les graphiques courants sont enregistrés comme de vrais graphiques Excel. Sa documentation indique qu’ils ne correspondront pas exactement à Excel, et que les seconds axes, les courbes de tendance et les effets 3D peuvent manquer à l’écran. Un graphique Pareto est resté vierge lors de notre test."
+    },
+    "alt:excel:app:genoffice.rev.qa[1].sources[0]": {
+      "h": "6f03617dcb22",
+      "t": "Ce que prend en charge GenOffice Sheets"
+    },
+    "alt:excel:app:genoffice.rev.qa[2].q": {
+      "h": "08eb2ac5f43f",
+      "t": "Mon classeur quitte-t-il mon ordinateur avec GenOffice Sheets ?"
+    },
+    "alt:excel:app:genoffice.rev.qa[2].a": {
+      "h": "7c47ec313af2",
+      "t": "Non lorsque vous l’ouvrez, le modifiez ou l’enregistrez. Tout cela se passe sur votre ordinateur. Lorsque vous utilisez l’IA, votre demande et les cellules dont elle a besoin partent vers le service IA que vous avez choisi. Vous pouvez lui masquer des cellules, ou connecter un modèle qui tourne sur votre propre ordinateur. L’application envoie aussi des statistiques d’usage, sauf si vous les désactivez dans Settings. GenOffice affirme qu’elles n’incluent jamais le nom ni le contenu de votre fichier."
+    },
+    "alt:excel:app:genoffice.rev.qa[2].sources[0]": {
+      "h": "cbc14dfd87f7",
+      "t": "La page de confidentialité de GenOffice"
+    },
+    "alt:excel:app:genoffice.rev.qa[2].sources[1]": {
+      "h": "561085927273",
+      "t": "GenOffice sur GitHub"
+    },
+    "alt:excel:app:univer.intro": {
+      "h": "1bb516dadae2",
+      "t": "Un tableur gratuit pour le navigateur que **les développeurs peuvent intégrer dans leurs propres applications web**."
+    },
+    "alt:excel:app:univer.slides[0].alt": {
+      "h": "351d46e28291",
+      "t": "Univer Sheets avec un tableau de comptages d’oiseaux pour huit endroits et une formule qui additionne chaque ligne"
+    },
+    "alt:excel:app:univer.slides[0].caption": {
+      "h": "60be936c2a2a",
+      "t": "Notre page de test. La version dans Apps & Mods ressemble un peu à autre chose."
+    },
+    "alt:excel:app:univer.rev.intro": {
+      "h": "f2af53cecc6e",
+      "t": "Univer Sheets est **surtout un composant pour développeurs**, qui peuvent intégrer son code dans leur propre produit. La version Agent-Native tourne comme une application autonome."
+    },
+    "alt:excel:app:univer.rev.good[0]": {
+      "h": "36db4dc9c3ba",
+      "t": "**Vous pouvez le façonner autour de votre propre produit.** Écrivez un plugin, ajoutez un mod ou modifiez le code source."
+    },
+    "alt:excel:app:univer.rev.good[1]": {
+      "h": "ffb53ddd8bba",
+      "t": "**Les outils du quotidien sont intégrés.** Univer mentionne les formules, le tri et le filtrage dans l’édition gratuite. Un mod gratuit ajoute un résumé ponctuel par groupe."
+    },
+    "alt:excel:app:univer.rev.bad[0]": {
+      "h": "1580b8996a70",
+      "t": "**Les fichiers Excel et les graphiques sont en supplément.** Univer présente l’ouverture et l’enregistrement de fichiers Excel ainsi que la création de graphiques comme des fonctionnalités payantes dans un produit fini."
+    },
+    "alt:excel:app:univer.rev.bad[1]": {
+      "h": "b32a94276b60",
+      "t": "**La mise en place peut demander de la patience.** Un développeur l’a trouvé difficile à utiliser et souhaitait une meilleure documentation."
+    },
+    "alt:excel:app:univer.rev.q[0].text": {
+      "h": "9e7f746b9979",
+      "t": "Mon expérience avec lui est qu’il est très puissant, mais assez difficile à utiliser à cause du code répétitif à écrire, du manque de documentation, et du fait qu’il semble développé surtout pour le marché chinois."
+    },
+    "alt:excel:app:univer.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:excel:app:univer.rev.qa[0].q": {
+      "h": "c176a570fd11",
+      "t": "Peut-on utiliser Univer Sheets sans écrire de code ?"
+    },
+    "alt:excel:app:univer.rev.qa[0].a": {
+      "h": "a8ea7b1c111a",
+      "t": "Oui. La version Agent-Native s’ouvre comme une application ordinaire et enregistre chaque modification sur votre Mac. Elle convient aux feuilles que vous créez de zéro."
+    },
+    "alt:excel:app:univer.rev.qa[0].sources[0]": {
+      "h": "c3b9c15d1592",
+      "t": "Univer Sheets dans Apps & Mods"
+    },
+    "alt:excel:app:univer.rev.qa[1].q": {
+      "h": "88f63d22468f",
+      "t": "Qu’ajoute la version payante d’Univer ?"
+    },
+    "alt:excel:app:univer.rev.qa[1].a": {
+      "h": "b6db763efa2d",
+      "t": "Les fichiers Excel, les graphiques, l’impression et l’édition en direct avec d’autres personnes. Elle commence à $99 par mois. Vous pouvez tout essayer gratuitement pendant que vous construisez, avec jusqu’à trois connexions d’édition en direct et dix exports sans filigrane par mois. Un produit en ligne n’a besoin de la licence que s’il utilise ces parties payantes."
+    },
+    "alt:excel:app:univer.rev.qa[1].sources[0]": {
+      "h": "72ec454057a4",
+      "t": "Les prix d’Univer"
+    },
+    "alt:excel:out:libreoffice.action": {
+      "h": "d3a99680ea77",
+      "t": "Visiter LibreOffice Calc"
+    },
+    "alt:excel:out:genoffice.action": {
+      "h": "561085927273",
+      "t": "GenOffice sur GitHub"
+    },
+    "alt:excel:compat.heading": {
+      "h": "ba80d71154cd",
+      "t": "Les fichiers Excel survivent-ils à l’aller-retour ?"
+    },
+    "alt:excel:compat.body": {
+      "h": "00eeac6cdc33",
+      "t": "**Vérifiez une copie dans Excel avant de l’envoyer.** Même une modification d’une seule cellule implique d’enregistrer tout le classeur. Nous avons rouvert des copies enregistrées par l’édition web de GridCraft, un script dans LibreOffice Calc et l’outil en ligne de commande de GenOffice Sheets. Nous n’avons pas testé l’enregistrement depuis la fenêtre de GenOffice Sheets.\n\nUniver présente l’import et l’export Excel comme des fonctionnalités payantes."
+    },
+    "alt:excel:compat.evidence": {
+      "h": "ebd1e6845907",
+      "t": "Ce qu’ajoute la version payante d’Univer"
+    },
+    "alt:excel:compat.table.caption": {
+      "h": "a0e13e8149a1",
+      "t": "Nous avons terminé 20 classeurs dans chaque application."
+    },
+    "alt:excel:compat.table.col[0]": {
+      "h": "530928c6328b",
+      "t": "S’ouvre dans Excel, modification conservée"
+    },
+    "alt:excel:compat.table.col[1]": {
+      "h": "0512afe64736",
+      "t": "La copie a le bon aspect dans Excel"
+    },
+    "alt:excel:compat.table.col[2]": {
+      "h": "3524d2e2504b",
+      "t": "A aussi le bon aspect dans l’application"
+    },
+    "alt:excel:compat.table.col[3]": {
+      "h": "dbb9970405d2",
+      "t": "Comment nous l’avons enregistré"
+    },
+    "alt:excel:compat.table.row[0].c[3]": {
+      "h": "102acc10e67a",
+      "t": "Script"
+    },
+    "alt:excel:compat.table.row[1].c[3]": {
+      "h": "10830b560982",
+      "t": "Version web"
+    },
+    "alt:excel:compat.table.row[2].c[3]": {
+      "h": "b616e6d25c75",
+      "t": "Outil en ligne de commande"
+    },
+    "alt:excel:cred[0].text": {
+      "h": "cc5f9137f98e",
+      "t": "Image Univer Sheets : notre page de test. La version dans Apps & Mods ressemble un peu à autre chose."
+    },
+    "alt:excel:cred[1].text": {
+      "h": "ca0584aff9a2",
+      "t": "Modèle Excel : Microsoft"
+    },
+    "orig:excel:plans": {
+      "h": "ccd46cd776d7",
+      "t": "Microsoft 365 Personal coûte $9.99 par mois, ou $99.99 par an. Excel sur le web est gratuit. Vérifié en décembre 2026."
+    },
+    "orig:excel:guideLink": {
+      "h": "66c77e2f27a5",
+      "t": "Comparer les alternatives à Excel"
+    },
+    "orig:excel:win.alt": {
+      "h": "43e8eb2d0bd8",
+      "t": "Un tableau de bord commercial avec trois graphiques et des barres de données ouvert dans Microsoft Excel"
+    },
+    "orig:excel:slides[0].alt": {
+      "h": "715fb0dbb876",
+      "t": "Le modèle Project Planner de Microsoft ouvert dans Microsoft Excel"
+    },
+    "orig:excel:perf.summary": {
+      "h": "f17d1ffae2ff",
+      "t": "LibreOffice Calc a mené sur le recalcul, le filtrage et le tri. Excel a enregistré le classeur et actualisé un PivotTable le plus vite. Le tri a pris près de dix secondes dans Excel et moins de trois dans Calc comme dans GridCraft pour Mac."
+    },
+    "orig:excel:perf.scope": {
+      "h": "b665c5e04e7b",
+      "t": "Noté sur le recalcul, le filtrage, le tri, l’actualisation d’un PivotTable et l’enregistrement d’un grand classeur, dans les applications Mac sur un même M4 Max. Nous avons chronométré Excel, LibreOffice Calc et l’application Mac de GridCraft. Agent-Native installe la version web de GridCraft."
+    },
+    "orig:excel:perf.method": {
+      "h": "55ea758c12af",
+      "t": "Cinq tâches comptent pour la note : le recalcul, le filtrage, le tri, l’actualisation d’un PivotTable et l’enregistrement. Pour chaque tâche, nous prenons le résultat médian d’au moins trois exécutions et le comparons à celui de l’application la plus rapide. Nous ignorons les tâches qui prennent moins d’une seconde à toutes les applications et accordons le plein crédit à toute application à moins d’un dixième de seconde de la plus rapide, en ne comptant que l’attente supplémentaire au-delà. Nous avons choisi cette règle sur les petits écarts après ces exécutions. Sans elle, Excel obtiendrait un D et LibreOffice Calc un C. GridCraft obtiendrait toujours un D. Nous faisons la moyenne des cinq ratios avec une moyenne géométrique, et le score est 100 divisé par cette moyenne. Un score bas signifie donc plus lent que l’application la plus rapide ici, et non lent à l’usage. Nous avons aussi chronométré le démarrage de chaque application et l’ouverture du classeur, mais ces temps ne comptent pas pour la note, car chaque application s’ouvrait à sa propre taille de fenêtre. Pour les cinq autres tâches, toutes les fenêtres avaient la même taille. Jusqu’au 23 décembre, les temps d’ouverture comptaient. Les retirer a fait passer le score d’Excel de 63.9 à 58.4, celui de GridCraft de 34.3 à 29.0 et celui de LibreOffice Calc de 75.7 à 77.0. Aucune lettre n’a changé. Des scripts ont donné chaque commande : à Excel via AppleScript depuis un autre programme, à LibreOffice Calc via une macro exécutée en son sein, et à GridCraft via son propre port de contrôle. Chaque voie a son propre délai, alors nous avons chronométré une commande qui sélectionne seulement une cellule et nous l’avons soustrait : 0.07 seconde pour Excel, 0.05 pour LibreOffice Calc et 0.04 pour GridCraft. Pour l’enregistrement, nous avons soustrait le temps jusqu’au retour de cette commande : 0.03 seconde pour Excel et presque rien pour les deux autres. Nous avons aussi modifié le taux en le tapant. Dans chaque application, la médiane était à moins de 12% de celle du script. Nous n’avons pas vérifié les autres tâches de cette façon."
+    },
+    "orig:excel:perf.limits": {
+      "h": "a1bb2db03642",
+      "t": "Chaque application a été fermée avant que son démarrage et l’ouverture du classeur soient chronométrés. Cette tâche se termine lorsque le premier écran de cellules est complet et que l’application peut répondre à une question sur la dernière ligne. Le PivotTable se termine lorsque le tableau fini est à l’écran. Nous avons utilisé des images enregistrées pour les deux, car la barre de défilement d’Excel et les notifications de macOS continuaient de modifier l’écran après la fin du travail. La comparaison ignore les différences trop faibles pour être vues, la bande où apparaît la barre de défilement d’Excel et la partie de l’écran où apparaissent les notifications. Le recalcul, le filtrage et le tri se terminent au dernier changement dans les cellules. L’enregistrement se termine lorsque la commande est revenue et que le fichier a cessé de changer. Le démarrage et l’ouverture comptent quatre exécutions et le PivotTable trois, toutes le soir. Les autres tâches en comptent cinq : quatre l’après-midi et une le soir. Certains temps ont beaucoup varié. Excel a recalculé en 0.48 seconde au mieux et 0.85 au pire. LibreOffice Calc obtient son B par environ deux points, et aucune note ne change lorsque nous retirons une seule série. Nous avons testé un très grand classeur sur un seul Mac, alors les fichiers plus petits peuvent montrer peu de différence. Excel tournait avec AutoSave désactivé et l’extension Acrobat d’Adobe chargée, et nous n’avons pas mesuré si l’extension le ralentit. Nous avons testé la compatibilité des fichiers avec une version plus récente de LibreOffice, 26.8.4. Nous avons vérifié l’application au premier plan avant et après chaque étape, pas entre les deux."
+    },
+    "orig:excel:perf.evidence": {
+      "h": "97e9f32ec85e",
+      "t": "Détails du test et mesures"
+    },
+    "orig:excel:perf.short[af5abd4a9845]": {
+      "h": "bcad85e7033f",
+      "t": "Démarrage et ouverture (non noté)"
+    },
+    "orig:excel:perf.short[d55cafa9ee32]": {
+      "h": "071b97585777",
+      "t": "Recalculer"
+    },
+    "orig:excel:perf.short[9c6136bf73b2]": {
+      "h": "638e249f4a15",
+      "t": "Filtrer"
+    },
+    "orig:excel:perf.short[19c9fa319d6c]": {
+      "h": "bec69036aa27",
+      "t": "Trier"
+    },
+    "orig:excel:perf.short[a49b05cacda1]": {
+      "h": "623d606d5a83",
+      "t": "PivotTable"
+    },
+    "orig:excel:perf.short[f12cc7f317d6]": {
+      "h": "1509f561f241",
+      "t": "Enregistrer"
+    },
+    "orig:excel:st:project-planner.heading": {
+      "h": "a188a7e19d18",
+      "t": "Votre classeur Excel aura-t-il le même aspect ?"
+    },
+    "orig:excel:st:project-planner.body": {
+      "h": "4791c0793b02",
+      "t": "**Essayez d’abord votre classeur le plus mis en forme.** Nous avons ouvert le modèle Project Planner de Microsoft dans LibreOffice Calc et GenOffice Sheets. Calc a conservé les barres colorées qui montrent l’avancement de chaque tâche, mais a rempli celles qui étaient rayées, comme vous pouvez le voir dans son avis sur cette page. GenOffice Sheets a conservé les chiffres et perdu toutes les barres. La zone où vous choisissez une période est devenue entièrement noire.\n\n**Un fichier qui semble faux à l’écran peut être correct en dessous.** Nous avons modifié 20 classeurs avec l’outil en ligne de commande de GenOffice, et la plupart des copies enregistrées avaient le bon aspect dans Excel. Ouvrez une copie dans Excel avant de décider que la mise en forme a disparu."
+    },
+    "orig:excel:st:project-planner.img[0].alt": {
+      "h": "bd913c8b50ae",
+      "t": "Le même fichier dans GenOffice Sheets, avec les numéros de tâche mais sans barres, et une zone noire là où la période devrait être"
+    },
+    "orig:excel:st:project-planner.credit[0]": {
+      "h": "021cd4f27a23",
+      "t": "Modèle : Microsoft"
+    },
+    "orig:excel:st:sales-dashboard.heading": {
+      "h": "c8531357a7dc",
+      "t": "Vos graphiques resteront-ils justes ?"
+    },
+    "orig:excel:st:sales-dashboard.body": {
+      "h": "3cabdb29f36e",
+      "t": "**Les graphiques ordinaires ont traversé GenOffice Sheets.** Comparez le tableau de bord commercial dans les avis d’Excel et de GenOffice sur cette page. Il a conservé ses graphiques en barres, en courbes et circulaire, ainsi que l’ombrage derrière les totaux. Regardez la dernière colonne, cependant. Les petites courbes de tendance sont plates, vous ne pouvez donc pas voir comment chaque région a évolué au fil de l’année.\n\n**Les graphiques moins courants demandent un examen plus attentif.** Un graphique Pareto est resté vierge dans LibreOffice Calc comme dans GenOffice Sheets, et un graphique en entonnoir est sorti penché dans Calc. La documentation de GridCraft indique que vous ne pouvez ni ajouter de barres d’erreur ni définir où un axe commence et se termine."
+    },
+    "orig:excel:st:sales-dashboard.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Sources : "
+    },
+    "orig:excel:st:sales-dashboard.credit[1]": {
+      "h": "b7a55aaab484",
+      "t": "ce que prend en charge GenOffice Sheets"
+    },
+    "orig:excel:st:sales-dashboard.credit[2]": {
+      "h": "6201111b83a0",
+      "t": "  et "
+    },
+    "orig:excel:st:sales-dashboard.credit[3]": {
+      "h": "c4a6000a1c30",
+      "t": "la documentation de GridCraft sur les graphiques"
+    },
+    "orig:excel:st:pivottable-totals.heading": {
+      "h": "adcac699d696",
+      "t": "Pouvez-vous toujours créer un PivotTable ?"
+    },
+    "orig:excel:st:pivottable-totals.body": {
+      "h": "82d1dc0ebc35",
+      "t": "**Oui, et l’application Mac de GridCraft a égalé les totaux d’Excel au dollar près.** Nous avons additionné la même liste de ventes par région et par mois dans les deux. Excel a regroupé les dates par mois pour nous. Dans GridCraft, vous déplacez la date vers Columns et choisissez vous-même Group by Months. L’image montre la version web de GridCraft, 0.20.0, celle qu’Agent-Native installe.\n\n**Vérifiez la copie si elle retourne dans Excel.** Le PivotTable enregistré dans l’application Mac de GridCraft s’y est ouvert avec les bons chiffres mais sans ses signes de dollar. LibreOffice Calc a aussi des PivotTables, et en a actualisé un lors de notre test de vitesse. Nous ne les avons pas essayés dans GenOffice Sheets. Univer Sheets peut faire un résumé ponctuel avec un mod gratuit."
+    },
+    "orig:excel:st:pivottable-totals.img[0].alt": {
+      "h": "0503b3f38118",
+      "t": "Un PivotTable dans Excel qui additionne les ventes par région et par mois, avec un total général de $147,567"
+    },
+    "orig:excel:st:pivottable-totals.img[1].alt": {
+      "h": "645992b16433",
+      "t": "Le même PivotTable dans la version web de GridCraft, avec le même total général de $147,567"
+    },
+    "cmp:excel:gridIntro": {
+      "h": "397f43b798ae",
+      "t": "Pour le travail quotidien, **quatre des cinq couvrent les bases** : les formules, les filtres, les fichiers Excel et les graphiques ordinaires. Excel prend l’avantage lorsque vous avez besoin de macros, de Power Query ou de plusieurs personnes dans un même classeur."
+    },
+    "cmp:excel:takeaway": {
+      "h": "ce11703fd86f",
+      "t": "**Oui, pour les tableurs que vous gardez pour vous.** Commencez par LibreOffice Calc. Choisissez GridCraft si vous préférez quelque chose qui ressemble à Excel et que vos classeurs restent chez vous. Gardez Excel pour les macros, Power Query et l’édition en direct, et pour tout classeur que vous envoyez en aller-retour."
+    },
+    "cmp:excel:method": {
+      "h": "154ff5e0b293",
+      "t": "Excel est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il compte pour la note maximale dans Global.\n\nNous n’avons pas pu vérifier une année complète de versions datées pour Excel, nous avons donc retiré sa note Développement.\n\nLes fonctionnalités proviennent de la documentation de chaque projet et de l’utilisation des applications. Nous avons vérifié les formules, le tri et le filtrage dans Univer Sheets 1.6.3 avec un script dans un navigateur. Le 24 décembre 2026, nous avons mis en forme des dates, des devises, des couleurs et des bordures dans Excel 16.118 et Univer Sheets 1.6.3. Nous avons aussi examiné les choix d’impression dans Excel et GenOffice Sheets 0.15.259, sans imprimer. Nous avons enregistré des PDF depuis GridCraft 0.20.0 avec la fenêtre d’impression de Chrome et appuyé sur Print dans sa version Agent-Native. Dans GridCraft 0.20.0, LibreOffice Calc 26.8.4, GenOffice Sheets et Univer Sheets, nous avons tapé une nouvelle ligne sous un tableau. Dans GenOffice Sheets, nous avons essayé des recherches et des totaux avec deux conditions, et dans Univer Sheets nous avons cherché des façons d’ouvrir un fichier CSV et de diviser une colonne. Le score est la part de la liste couverte par une application, la prise en charge partielle comptant pour moitié. A correspond à 90 ou plus, B à 75 ou plus, C à 50 ou plus. La note Fonctionnalités d’Univer Sheets est passée d’un D à un C parce que nous attribuons désormais un demi-point pour les fonctionnalités que son éditeur vend dans la version commerciale payante. La version gratuite n’a pas changé.\n\nNous avons remplacé deux de nos 20 classeurs originaux après la première série. Une personne qui n’avait vu aucun résultat a choisi les nouveaux, et chaque application a reçu les deux mêmes. Deux des 20 sont des fichiers d’exemple qu’une bibliothèque logicielle conserve pour ses propres tests. Dix proviennent des sites web de leurs éditeurs. Huit sont des modèles d’une collection publique d’une autre personne, et nous ne pouvons savoir qui les a faits qu’à partir des fichiers eux-mêmes. GridCraft, LibreOffice Calc et GenOffice Sheets ont des notes de fichier issues de 20 classeurs publiés par d’autres personnes. La note Développement de GridCraft couvre un mois complet et celle de GenOffice Sheets en couvre trois.\n\nNous avons assemblé Univer Sheets 1.6.3 à partir des paquets gratuits de son éditeur et ouvert chaque menu. Rien là n’ouvre ni n’enregistre un fichier Excel. Nous avons vérifié en deux passes, car la première avait manqué quatre petites flèches. Nous n’avons pas essayé les raccourcis clavier, les panneaux latéraux ni le glisser-déposer d’un fichier sur la feuille. La version que vous installez avec Get comporte quatre parties gratuites supplémentaires. Nous n’y avons pas essayé les fichiers Excel, mais nous avons cherché dans le code que son éditeur publie pour la même version et n’avons trouvé aucun moyen d’ouvrir ou d’enregistrer des fichiers Excel.\n\nNous avons changé une cellule dans chaque classeur et enregistré des copies dans la version web de GridCraft, avec un script dans LibreOffice Calc et avec l’outil en ligne de commande de GenOffice Sheets. Nous avons ouvert chaque copie dans Excel pour Mac. Nous avons compté les copies qui s’ouvraient sans réparation et conservaient la modification, celles qui avaient aussi le bon aspect dans Excel, et celles qui avaient le bon aspect dans les deux applications. Nous avons vérifié les valeurs, les formats de nombre, les couleurs, les graphiques et les images sur le premier écran. Pour chaque classeur qui passait, nous avons aussi examiné chaque feuille avec un dessin, à la fois dans l’application et dans la copie enregistrée dans Excel. Un dessin qui avait perdu une partie comptait comme une faute. Dans un classeur qui passait dans GridCraft et LibreOffice Calc, le bas et le côté droit d’une image étaient hors de la fenêtre de l’application. Elle était complète dans les copies enregistrées. Nous avons toléré de petits changements d’espacement, des polices différentes et du texte en gras manquant. Au moins deux modèles IA ont jugé chaque image sans savoir de quelle application elle venait. Lorsqu’ils n’étaient pas d’accord et que cela pouvait changer le résultat, un autre lecteur a regardé sans voir leurs réponses, au moins une fois en utilisant le même modèle qu’un lecteur précédent. La réponse de ce lecteur n’a pas toujours tranché. Dans quelques cas, nous avons pris la décision finale nous-mêmes ou mesuré l’image. Si une image semblait étirée, nous l’avons mesurée par rapport à la version d’Excel. Une image échouait si sa forme était au moins 20% plus large ou plus étroite par rapport à sa hauteur que dans Excel, pour les trois applications. Dans deux classeurs enregistrés par LibreOffice Calc, trois lecteurs IA sur quatre ont accepté la copie. Nous les avons comptés tous deux comme des échecs parce qu’une image était manifestement étirée. Nous avons fixé nos limites exactes d’étirement après ces lectures, alors que nous savions déjà qu’elles décideraient du résultat pour l’un des deux classeurs. Dans un classeur GridCraft, trois lecteurs IA sur cinq ont accepté la copie. Nous l’avons compté comme un échec parce qu’une flèche bleue était devenue noire, et notre règle exigeait que chaque couleur reste identique. Après avoir vu un comptage affiché en dollars, nous avons vérifié les formats de nombre dans les classeurs et compté ce changement comme un échec.\n\nPour les macros, nous avons changé une cellule dans des classeurs publics à l’aide des outils en ligne de commande de GridCraft et GenOffice Sheets, puis vérifié que le code de macro à l’intérieur était identique. LibreOffice Calc a enregistré un tel classeur. Il a conservé les macros mais réécrit la partie du fichier qui les contient. Nous n’avons pas exécuté les macros ensuite. Nous avons vérifié le PivotTable et XLOOKUP et mesuré la vitesse dans l’application Mac de GridCraft.\n\nPour la vitesse, nous avons chronométré six tâches sur un classeur de 120,000 lignes, dans les applications Mac d’Excel, GridCraft et LibreOffice Calc. Cinq comptent pour la note. Des scripts ont donné chaque commande, et nous avons retiré le temps nécessaire aux commandes de chaque application pour arriver. Quatre séries de recalcul, filtrage, tri et enregistrement ont eu lieu l’après-midi du 22 décembre 2026, et une cinquième le soir. Le Mac était occupé par d’autres tâches l’après-midi, mais dans les limites fixées à l’avance. Le démarrage de l’application avec le classeur, et l’actualisation du PivotTable, ont été chronométrés le soir. Chaque application a été fermée avant que son démarrage soit chronométré. La section Performance indique où chaque tâche se termine et comment la note fonctionne. Nous n’avons chronométré ni GenOffice Sheets ni Univer Sheets.\n\nNous comptons la part des mois complets avec une version datée de l’application, jusqu’aux 12 derniers mois. Il nous faut un historique complet. Une application avec moins de six mois complets a aussi besoin de deux mises à jour publiques après sa première version, à au moins deux semaines d’intervalle. LibreOffice Calc et Univer Sheets sont comptés à travers les projets auxquels ils appartiennent. Les graphiques montrent des changements dans le code et n’affectent pas le score.\n\nLes sources des avis utilisateurs de chaque application sont listées avec ses rapports. La note est la part des avis positifs, les avis mitigés comptant pour moitié. Nous ne comptons pas les avis sur l’application iPhone et iPad d’Excel. Les gens utilisent GitHub pour signaler des problèmes, ce qu’ils y disent peut donc apparaître parmi les citations mais ne compte jamais pour une note."
+    },
+    "cmp:excel:row:cell-formulas.note": {
+      "h": "10ae8a6f1789",
+      "t": "Les cinq incluent des formules de tableur. Dans l’application Mac de GridCraft, XLOOKUP a trouvé le même prix que dans Excel. Neuf formules sur une petite liste ont donné les bonnes réponses dans Univer Sheets."
+    },
+    "cmp:excel:row:format-cells.note": {
+      "h": "44fcd60611da",
+      "t": "Les cinq mettent en forme nombres, dates et devises, et définissent les couleurs et bordures de cellules."
+    },
+    "cmp:excel:row:sorting-and-filtering.note": {
+      "h": "0dee537dbc9d",
+      "t": "Chaque application trie une colonne et filtre un tableau jusqu’aux lignes souhaitées. Dans GridCraft, effacez le filtre avant de supprimer des lignes. Dans Univer Sheets, supprimer des lignes filtrées a laissé les lignes masquées intactes."
+    },
+    "cmp:excel:row:freeze-panes.note": {
+      "h": "9b04cf2f9761",
+      "t": "Les cinq gardent la ligne d’en-tête et la première colonne visibles pendant le défilement."
+    },
+    "cmp:excel:row:several-sheets.note": {
+      "h": "1be0bb213472",
+      "t": "Vous pouvez ajouter, déplacer et copier des feuilles dans les cinq, et une formule peut lire depuis une autre feuille."
+    },
+    "cmp:excel:row:conditional-formatting.note": {
+      "h": "a92b17e283d4",
+      "t": "Définissez une règle, comme « plus de 100 », et les cellules correspondantes changent de couleur dans les cinq."
+    },
+    "cmp:excel:row:charts-that-follow-your-data.note": {
+      "h": "1af10a0ea235",
+      "t": "Les graphiques ordinaires fonctionnent dans toutes sauf la version gratuite d’Univer Sheets. Son éditeur vend les graphiques dans la version commerciale payante. Les types spéciaux sont plus difficiles. La documentation de GridCraft ne mentionne aucun support pour les barres d’erreur. Lors de notre test, un graphique Pareto est resté vierge dans LibreOffice Calc et GenOffice Sheets. GenOffice Sheets omet aussi certains détails, comme les seconds axes et les courbes de tendance."
+    },
+    "cmp:excel:row:print-sheet.note": {
+      "h": "1c0c5f000887",
+      "t": "Microsoft Excel, LibreOffice Calc et GenOffice Sheets vous permettent de choisir la zone d’impression, l’orientation et l’échelle. Dans Chrome, GridCraft a imprimé une zone choisie, imprimé en paysage et adapté une feuille sur une page. Dans Agent-Native Desktop, rien ne s’est passé lorsque nous avons appuyé sur Print dans GridCraft. Univer Sheets n’a l’impression que dans sa version payante."
+    },
+    "cmp:excel:row:lookups.note": {
+      "h": "53918515f0a1",
+      "t": "Les cinq trouvent une correspondance exacte dans une autre liste, comme un prix pour un nom de produit. Dans GenOffice Sheets, VLOOKUP et XLOOKUP ont donné les bonnes réponses depuis une deuxième feuille."
+    },
+    "cmp:excel:row:conditional-totals.note": {
+      "h": "9e6a9ec5bed0",
+      "t": "Les cinq ont SUMIFS, COUNTIFS et AVERAGEIFS. Nous les avons essayés avec deux conditions dans GenOffice Sheets, et les résultats étaient justes."
+    },
+    "cmp:excel:row:csv.note": {
+      "h": "405a45f75aee",
+      "t": "Excel, LibreOffice Calc, GridCraft et GenOffice Sheets ouvrent un fichier CSV en colonnes modifiables. GridCraft et GenOffice Sheets devinent le séparateur et l’encodage du texte sans vous laisser choisir, un fichier inhabituel peut donc arriver faux. Dans Univer Sheets, nous n’avons trouvé aucune commande de menu pour en ouvrir un dans l’édition Store. Nous n’avons pas essayé de glisser un fichier."
+    },
+    "cmp:excel:row:pivottables.note": {
+      "h": "c0c6e55188c1",
+      "t": "Un PivotTable résume une longue liste par groupe. Nous en avons créé un simple dans l’application Mac de GridCraft, et ses totaux correspondaient à ceux d’Excel. GridCraft n’a pas d’éléments calculés, et un Distinct Count devient un Count simple si vous l’actualisez dans Excel. GenOffice Sheets documente les PivotTables, mais nous ne les avons pas testés là. Univer Sheets peut faire un résumé ponctuel avec le mod Quick pivot."
+    },
+    "cmp:excel:row:opens-and-saves-excel-files.note": {
+      "h": "0c0f26237537",
+      "t": "Univer présente l’import et l’export Excel comme des fonctionnalités payantes. Voir Compatibilité pour nos résultats de fichiers."
+    },
+    "cmp:excel:row:tables.note": {
+      "h": "ca80014cf950",
+      "t": "Excel, GridCraft et GenOffice Sheets peuvent ajouter une ligne de total à un tableau. LibreOffice Calc peut en marquer une, mais vous écrivez sa formule vous-même. Une nouvelle ligne tapée juste sous un tableau n’a agrandi le tableau dans aucune des quatre applications gratuites. Univer Sheets crée un tableau avec des boutons de filtre, sans ligne de total."
+    },
+    "cmp:excel:row:split-column.note": {
+      "h": "7b15b22fdbb1",
+      "t": "Une commande divise les noms complets en deux colonnes dans toutes les applications sauf Univer Sheets. Nous n’avons trouvé aucune commande de division dans les menus de l’édition Store. Le mod gratuit Split rows divise les listes en lignes, pas en colonnes. Dans la version web gratuite 1.6.3 d’Univer, la formule TEXTSPLIT a divisé un nom en deux cellules, mais nous ne l’avons pas confirmé dans l’édition Store."
+    },
+    "cmp:excel:row:dropdowns.note": {
+      "h": "aab0326bcf10",
+      "t": "Vous pouvez limiter une cellule à une liste ou à une plage de nombres dans les cinq."
+    },
+    "cmp:excel:row:named-ranges.note": {
+      "h": "98a20012804e",
+      "t": "Nommez une plage une fois et utilisez ce nom dans vos formules. Les cinq le peuvent."
+    },
+    "cmp:excel:row:importing-and-cleaning-data-on-repeat.note": {
+      "h": "3641912e782f",
+      "t": "Excel fait cela avec Power Query. LibreOffice Calc a un outil plus simple, Data Provider, qui importe des pages web, des fichiers CSV et XML et peut les diviser, fusionner et trier. Il ne peut pas exécuter les requêtes d’Excel. GenOffice Sheets conserve les requêtes dans votre fichier, selon sa documentation, mais ne peut pas les actualiser."
+    },
+    "cmp:excel:row:several-people-editing-at-once.note": {
+      "h": "74765cf7567c",
+      "t": "Excel affiche les changements de chacun pendant la saisie. LibreOffice Calc laisse plusieurs personnes modifier un fichier partagé, mais les changements ne sont combinés que lorsque chaque personne enregistre. Univer Sheets ne l’a que dans sa version commerciale payante. GenOffice Sheets ne l’a pas. Une proposition pour l’ajouter a été fermée en décembre 2026."
+    },
+    "cmp:excel:row:excel-macros.note": {
+      "h": "42e922eab418",
+      "t": "LibreOffice Calc en exécute certaines si vous l’autorisez dans ses paramètres de sécurité. GenOffice Sheets et GridCraft ne peuvent pas exécuter les macros Excel. Leurs outils en ligne de commande ont conservé les macros dans les fichiers que nous avons modifiés."
+    },
+    "cmp:excel:fb[0].love": {
+      "h": "6d51866c851d",
+      "t": "**Essayer une idée rapidement.** Une personne dit que rien ne vaut la façon dont vous pouvez réfléchir, faire un changement et voir le résultat."
+    },
+    "cmp:excel:fb[0].miss": {
+      "h": "78c6b14d6ad3",
+      "t": "**Des macros qui fonctionnent sur tous les ordinateurs.** Une personne dit que les macros de collègues sous Windows cassent régulièrement sur son Mac."
+    },
+    "cmp:excel:fb[0].q[0].text": {
+      "h": "60ea0c5d885a",
+      "t": "l’expérience « think/change/see-results » est sans pareille"
+    },
+    "cmp:excel:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:excel:fb[0].q[1].text": {
+      "h": "1e90281ee18e",
+      "t": "Excel sur Mac a comblé son retard, mais les macros VBA de collègues sous Windows cassent toujours régulièrement"
+    },
+    "cmp:excel:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:excel:fb[1].love": {
+      "h": "21c65829fc6c",
+      "t": "Qu’il **traite les tableurs du quotidien**. Certains disent aussi qu’il peut ouvrir leurs fichiers Excel."
+    },
+    "cmp:excel:fb[1].miss": {
+      "h": "ca532b4fa634",
+      "t": "**Des fonctionnalités Excel absentes**, et une interface plus simple. Une personne a trouvé Calc lent et sujet aux plantages sur de grandes feuilles."
+    },
+    "cmp:excel:fb[2].love": {
+      "h": "8bbf03ac22c4",
+      "t": "Qu’il **couvre les tableurs du quotidien et semble rapide**."
+    },
+    "cmp:excel:fb[2].miss": {
+      "h": "36e7837d49e5",
+      "t": "**Des fonctionnalités Excel pas encore là** et des polices qui n’apparaissent pas dans la liste. Quelques personnes ont perdu du travail, ou ont vu des cellules devenir noires lorsque le fichier est retourné dans Excel."
+    },
+    "cmp:excel:fb[2].q[0].text": {
+      "h": "9b484f1bab27",
+      "t": "J’ai utilisé GridCraft et il a fonctionné incroyablement bien pour mes besoins."
+    },
+    "cmp:excel:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:excel:fb[3].love": {
+      "h": "1df9afb86861",
+      "t": "Un blogueur l’utilise souvent et aime qu’il ait des graphiques et des PivotTables."
+    },
+    "cmp:excel:fb[3].miss": {
+      "h": "d4ba7d23d99e",
+      "t": "**Des graphiques qui tiennent dans un PDF.** Une personne a vu un graphique coupé lorsqu’elle a transformé un classeur en PDF avec l’outil en ligne de commande de GenOffice."
+    },
+    "cmp:excel:fb[4].love": {
+      "h": "885598f6cf7b",
+      "t": "Un développeur qui construit avec lui le dit **très puissant**."
+    },
+    "cmp:excel:fb[4].miss": {
+      "h": "89e671744d23",
+      "t": "Le même développeur l’a trouvé difficile à utiliser et souhaitait **une meilleure documentation**."
+    },
+    "cmp:excel:fb[4].q[0].text": {
+      "h": "9e7f746b9979",
+      "t": "Mon expérience avec lui est qu’il est très puissant, mais assez difficile à utiliser à cause du code répétitif à écrire, du manque de documentation, et du fait qu’il semble développé surtout pour le marché chinois."
+    },
+    "cmp:excel:fb[4].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:excel:trial.scope": {
+      "h": "a8a33b668ad5",
+      "t": "Le test de vitesse Excel ne couvrait que les versions Mac d’Excel, GridCraft et LibreOffice Calc. Nous avons noté le recalcul, le filtrage, le tri, l’actualisation d’un PivotTable et l’enregistrement d’un grand classeur sur un seul M4 Max."
+    },
+    "cmp:excel:trial.metric": {
+      "h": "32b032c53ddb",
+      "t": "Cinq tâches quotidiennes sur un grand classeur"
+    },
+    "cmp:excel:trial.summary": {
+      "h": "92900c458869",
+      "t": "**LibreOffice Calc et GridCraft ont trié le classeur en moins de trois secondes. Excel a pris près de dix secondes.** Excel a été le plus rapide pour enregistrer et actualiser un PivotTable. Les temps de GridCraft concernent uniquement l’application Mac."
+    },
+    "cmp:excel:trial.method": {
+      "h": "ba6dec0087a4",
+      "t": "22 décembre 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 et LibreOffice 26.8.3. Le classeur a 120,000 lignes et environ 600,000 formules. Agent-Native installe la version web de GridCraft. Des scripts ont donné chaque commande dans les applications Mac. Les temps excluent le temps nécessaire à une commande pour atteindre chaque application. Toute application à moins d’un dixième de seconde de la plus rapide obtient le plein crédit. Nous avons choisi cette règle sur les petits écarts après ces exécutions. Sans elle, Excel obtiendrait un D et LibreOffice Calc un C. GridCraft obtiendrait toujours un D. Nous avons vérifié l’application au premier plan avant et après chaque étape, pas entre les deux."
+    },
+    "cmp:excel:trial.gn[GridCraft]": {
+      "h": "8b4017cdc804",
+      "t": "Nous avons chronométré l’application Mac de GridCraft. Get installe l’édition web, et nous n’avons pas encore testé sa vitesse."
+    },
+    "cmp:excel:add[0].scope": {
+      "h": "27393e853a84",
+      "t": "Nous avons chronométré le démarrage de chaque application et l’ouverture du classeur, mais ces temps ne comptent pas pour la note."
+    },
+    "cmp:excel:add[0].metric": {
+      "h": "a5adaaed7521",
+      "t": "Démarrer l’application et ouvrir un grand classeur"
+    },
+    "cmp:excel:add[0].summary": {
+      "h": "3b0fcdd8082e",
+      "t": "Excel a ouvert le classeur environ une seconde et demie plus tôt que GridCraft pour Mac. Chaque application s’est ouverte à sa propre taille de fenêtre, le démarrage ne compte donc pas pour la note."
+    },
+    "cmp:excel:add[0].method": {
+      "h": "251d558a2375",
+      "t": "Nous avons aussi chronométré le démarrage de chaque application et l’ouverture du classeur, mais ces temps ne comptent pas pour la note, car chaque application s’ouvrait à sa propre taille de fenêtre. Pour les cinq autres tâches, toutes les fenêtres avaient la même taille. Jusqu’au 23 décembre, les temps d’ouverture comptaient. Les retirer a fait passer le score d’Excel de 63.9 à 58.4, celui de GridCraft de 34.3 à 29.0 et celui de LibreOffice Calc de 75.7 à 77.0. Aucune lettre n’a changé."
+    },
+    "cmp:excel:qa[0][0]": {
+      "h": "d2a2eb006c31",
+      "t": "Quelle est la meilleure alternative gratuite à Excel ?"
+    },
+    "cmp:excel:qa[0][1]": {
+      "h": "c1397196cc92",
+      "t": "Pour les fonctionnalités, LibreOffice Calc. Il couvre davantage ce que fait Excel que les autres applications gratuites ici. GridCraft ressemble le plus à Excel et fonctionne le plus comme lui. Si vous envoyez des classeurs en aller-retour, ouvrez une copie dans Excel et vérifiez la mise en forme avant de changer."
+    },
+    "cmp:excel:qa[0][2]": {
+      "h": "27c882d05cdd",
+      "t": "Obtenir LibreOffice Calc"
+    },
+    "cmp:excel:qa[1][0]": {
+      "h": "47f015db4b0c",
+      "t": "Puis-je conserver mes macros Excel ?"
+    },
+    "cmp:excel:qa[1][1]": {
+      "h": "9e668f58df7b",
+      "t": "Conservez le classeur original si vous dépendez des macros. LibreOffice Calc exécute certaines macros Excel. GenOffice Sheets et GridCraft ne peuvent pas les exécuter, mais leurs outils en ligne de commande les ont conservées dans les fichiers que nous avons modifiés."
+    },
+    "cmp:excel:qa[1][2]": {
+      "h": "48640bc5c6d2",
+      "t": "Ce que GridCraft conserve dans les fichiers Excel"
+    },
+    "cmp:excel:qa[2][0]": {
+      "h": "287a1bdb4997",
+      "t": "Va-t-il transformer mes codes en dates, comme Excel ?"
+    },
+    "cmp:excel:qa[2][1]": {
+      "h": "78396b91b810",
+      "t": "Excel pour Mac a transformé MAR1 et 1-2 en dates. GenOffice Sheets a conservé MAR1 comme texte mais a traité 1-2 comme une date. La version web de GridCraft et Univer Sheets ont fait de même, bien que la date d’Univer ressemble toujours à 1-2. LibreOffice Calc a conservé les deux comme du texte. Les cinq ont supprimé les zéros initiaux de 00123. Dans la version web de GridCraft et Univer Sheets, commencer par une apostrophe a conservé 1-2 et 00123 tels que tapés."
+    },
+    "cmp:excel:qa[2][2]": {
+      "h": "b5c5a862d815",
+      "t": "Comment nous avons testé les fichiers"
+    },
+    "cmp:excel:qa[3][0]": {
+      "h": "0567b929395d",
+      "t": "Quelles applications protègent mon travail en cas de plantage ?"
+    },
+    "cmp:excel:qa[3][1]": {
+      "h": "2d521257fac7",
+      "t": "**LibreOffice Calc enregistre des copies de récupération pendant que vous travaillez.** Dans GenOffice Sheets, enregistrez le fichier une fois et activez AutoSave. Dans la version web de GridCraft, Save télécharge une copie. Nous n’avons pas testé ce que l’une ou l’autre application récupère après un plantage. Univer Sheets laisse l’enregistrement à l’application dans laquelle il est intégré."
+    },
+    "cmp:excel:qa[3][2]": {
+      "h": "4ef04600779c",
+      "t": "Comment fonctionne la récupération dans LibreOffice"
+    },
+    "cmp:excel:qa[4][0]": {
+      "h": "8d09e3dba7b5",
+      "t": "Puis-je renvoyer un fichier à quelqu’un sur Excel ?"
+    },
+    "cmp:excel:qa[4][1]": {
+      "h": "cc691252dc7c",
+      "t": "**Vérifiez la copie dans Excel avant de l’envoyer.** Le tableau montre combien de copies ont conservé notre modification et avaient le bon aspect dans les deux applications. Les copies provenaient de la version web de GridCraft, d’un script dans Calc et de l’outil en ligne de commande de GenOffice Sheets. Nous n’avons pas testé l’enregistrement depuis la fenêtre de GenOffice Sheets. Univer présente l’export Excel comme une fonctionnalité payante."
+    },
+    "cmp:excel:qa[4][2]": {
+      "h": "b5c5a862d815",
+      "t": "Comment nous avons testé les fichiers"
+    },
+    "cmp:excel:qa[5][0]": {
+      "h": "79c37c19ba03",
+      "t": "Un classeur protégé par mot de passe s’ouvrira-t-il ?"
+    },
+    "cmp:excel:qa[5][1]": {
+      "h": "d1cfc005b6e4",
+      "t": "La documentation de GridCraft indique qu’il peut ouvrir un classeur protégé, mais la copie qu’il enregistre n’a pas de mot de passe. LibreOffice Calc peut en définir un lors de l’enregistrement. La documentation de GenOffice indique que GenOffice Sheets conserve le même mot de passe lors de l’enregistrement."
+    },
+    "cmp:excel:qa[5][2]": {
+      "h": "e51a74eb9261",
+      "t": "Ce que GridCraft ne peut pas encore faire"
+    },
+    "cmp:excel:qa[6][0]": {
+      "h": "a992f1039602",
+      "t": "Sur quels ordinateurs fonctionnent-ils ?"
+    },
+    "cmp:excel:qa[6][1]": {
+      "h": "28513deeca0e",
+      "t": "GridCraft, LibreOffice Calc et GenOffice Sheets ont tous des applications de bureau pour Windows, Mac et Linux. GridCraft fonctionne aussi dans un navigateur. Univer Sheets est conçu pour le navigateur. Excel a des applications de bureau pour Windows et Mac, et une version web pour tout le reste. Sur un téléphone, Excel a une application complète. L’application Android propre à LibreOffice est surtout un lecteur, mais Collabora Office, une application basée sur LibreOffice, peut modifier sur iPhone et Android."
+    },
+    "cmp:excel:qa[6][2]": {
+      "h": "a88643bac6ce",
+      "t": "Télécharger LibreOffice"
+    },
+    "cmp:excel:qa[7][0]": {
+      "h": "c724bd428283",
+      "t": "Pourquoi Google Sheets ne figure-t-il pas sur cette liste ?"
+    },
+    "cmp:excel:qa[7][1]": {
+      "h": "a0adc2ecc671",
+      "t": "Google Sheets est gratuit et pratique pour travailler ensemble, mais il conserve vos tableurs dans le cloud de Google. Ce guide couvre des applications gratuites que vous pouvez exécuter et modifier vous-même. Nous comparons Google Sheets dans son propre guide."
+    },
+    "cmp:excel:qa[7][2]": {
+      "h": "a396f0d83273",
+      "t": "Lire le guide Google Sheets"
+    },
+    "gr:alternatives/excel:GenOffice Sheets:Performance.s": {
+      "h": "7435fdd8eeb6",
+      "t": "Le test de vitesse Excel ne couvrait que les versions Mac d’Excel, GridCraft et LibreOffice Calc."
+    },
+    "gr:alternatives/excel:GenOffice Sheets:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    },
+    "gr:alternatives/excel:GenOffice Sheets:User feedback.s": {
+      "h": "61178f9cc7cc",
+      "t": "Nous n’avons pas vérifié les 40 avis de première main sur GenOffice Sheets nécessaires pour noter les avis des utilisateurs."
+    },
+    "gr:alternatives/excel:GenOffice Sheets:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Trop peu de rapports"
+    },
+    "gr:alternatives/excel:Microsoft Excel:Development.s": {
+      "h": "b97f4b8a3c56",
+      "t": "Nous n’avons pas pu vérifier une année complète de versions datées pour Excel."
+    },
+    "gr:alternatives/excel:Microsoft Excel:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Aucun historique public"
+    },
+    "gr:alternatives/excel:Univer Sheets:Performance.s": {
+      "h": "0b55850977f4",
+      "t": "La version gratuite d’Univer Sheets ne peut ni ouvrir ni enregistrer un fichier Excel, elle ne peut donc pas faire les mêmes tâches qu’Excel."
+    },
+    "gr:alternatives/excel:Univer Sheets:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    },
+    "gr:alternatives/excel:Univer Sheets:User feedback.s": {
+      "h": "34168335fc3f",
+      "t": "Nous avons vérifié moins de 40 avis de première main sur l’éditeur de tableur Univer, nous n’avons donc pas noté les avis des utilisateurs."
+    },
+    "gr:alternatives/excel:Univer Sheets:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Trop peu de rapports"
+    }
+  }
+}

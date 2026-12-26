@@ -14,7 +14,7 @@ export const zed: AppGuide = {
   choice:
     "A free, open-source VS Code and Cursor alternative that runs the AI agent you choose",
   reason:
-    "Zed keeps code at the center and lets you choose an agent. Its guide explains how to connect Claude or Codex.\n\nYou don’t need an account to edit.",
+    "Zed puts code at the center and lets you choose an AI agent, or none, for people who edit across several files at once. You don’t need an account to edit. VS Code goes further with extensions, notebooks and harder merge conflicts.",
   verdict: {
     intro:
       "**Zed is worth trying if you often fix several files at once or want to choose your own AI agent.** Expect to rebuild part of your VS Code or Cursor setup. Zed has its own extension catalog, so check for tools you depend on before switching.\n\nIts tools for notebooks and difficult merge conflicts are basic.",
@@ -268,7 +268,7 @@ export const zed: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Zed kept our one-word edit in all 10 projects. Nine matched exactly. In one, Zed added a final newline to package.json.",
+        "Your project files stay usable in Zed. Edits made in Zed matched the originals almost exactly; one file gained a final newline.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -294,7 +294,7 @@ export const zed: AppGuide = {
         },
       ],
     },
-    body: "In a separate check, Zed kept an extra blank line at the end of package.json in 0 of 10 projects. Its default setting, ensure_final_newline_on_save, leaves exactly one final newline. That check doesn’t count toward the grade.\n\n**Search Zed’s catalog for the extensions you rely on before you move.** Try your formatter and debugger on a real project, too.",
+    body: "Zed’s default setting leaves exactly one final newline when it saves, so a file gains at most a single trailing newline. That check doesn’t count toward the grade.\n\n**Search Zed’s catalog for the extensions you rely on before you move.** Try your formatter and debugger on a real project, too.",
     evidence: {
       label: "Zed 1.33.0 default settings",
       href: "https://github.com/zed-industries/zed/blob/v1.33.0/assets/settings/default.json",
@@ -307,6 +307,9 @@ export const zed: AppGuide = {
   method: [
     [
       "We used AI models from Anthropic, OpenAI, Google and Meta to help prepare this review and sort user reports. Some of these companies also make competing coding tools.",
+    ],
+    [
+      "We made a one-word edit in 10 projects in Zed and compared the saved files with the originals. Nine matched exactly; one gained a final newline in package.json. In a separate check, Zed kept an extra blank line at the end of package.json in 0 of 10 projects.",
     ],
   ],
   original: "vs-code",

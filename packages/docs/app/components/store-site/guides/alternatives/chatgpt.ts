@@ -117,14 +117,14 @@ export const chatgptAlternatives: AlternativesGuide = {
         intro:
           "**Open WebUI suits a household or a small team that wants one shared chat app and has someone willing to look after it.**",
         good: [
-          "**You can get a second opinion.** Open WebUI’s guide shows two models answering the same question side by side.",
+          "**You can get a second opinion.** Its guide shows two models answering the same question side by side, so you can pick the reply to build on.",
           "**The family can share it.** One parent runs it on a home server, and their teenager has a separate account that stays on the home network.",
-          "**You can pick up an old conversation.** The chat guide shows how to attach last week’s chat to a new one so you don’t have to explain everything twice.",
+          "**You can pick up an old conversation.** Its guide shows how to attach last week’s chat to a new one, so you don’t have to explain everything twice.",
         ],
         bad: [
-          "**You need a model before you can chat.** Open WebUI’s guide explains how to connect a local model or pay a provider to run one. If you use a hosted model, the messages you send it go to its provider.",
-          "**It’s a lot of software for a chat window.** One person installing it with Python’s pip gave up after 12 GB of downloads. Another found it using 960 MB of memory with no model on that computer.",
-          "**Some features need extra setup.** Open WebUI says an administrator has to enable web search. The full app supports document search, but the Agent-Native version leaves that out.",
+          "**You need a model before you can chat.** Open WebUI explains how to connect a local or hosted model, and a hosted model receives what you send it.",
+          "**It’s a lot of software for a chat window.** One person gave up installing it after 12 GB of downloads; another saw it use 960 MB of memory with no model on that computer.",
+          "**Some features need extra setup.** An administrator has to enable web search; document search works only in the full app, not in the version Get installs.",
         ],
         quotes: [
           {
@@ -155,7 +155,7 @@ export const chatgptAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How private is a shared Open WebUI?",
-            a: "**Only as private as the person who runs it.** Open WebUI’s documentation says an admin can open other people’s chats unless that option is turned off for everyone, and someone with database access can still read them. That may be fine for a family server. On a shared copy at work, tell people before they start.",
+            a: "**Only as private as the person who runs it.** An admin can open other people’s chats unless that option is off for everyone, and anyone with database access can still read them, so tell people on a shared work copy before they start.",
             sources: [
               [
                 "Open WebUI’s roles",
@@ -165,7 +165,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           },
           {
             q: "How well does Open WebUI work on a phone?",
-            a: "**It works in the phone’s browser, as long as the phone can reach the computer running Open WebUI.** That’s a step down from ChatGPT’s app if you chat on the go. To talk out loud, use an HTTPS address so the browser can ask for microphone access.",
+            a: "**It works in the phone’s browser, as long as the phone can reach the computer running Open WebUI.** That is a step down from ChatGPT’s app if you chat on the go; for voice you also need an HTTPS address so the browser can ask for microphone access.",
             sources: [
               [
                 "Open WebUI’s voice help",

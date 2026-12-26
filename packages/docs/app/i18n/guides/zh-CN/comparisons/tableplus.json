@@ -1,0 +1,888 @@
+{
+  "units": {
+    "alt:tableplus:lead": {
+      "h": "1fbd6a6cae95",
+      "t": "在免费的 **TablePlus** 里打开两张表，你就没标签页给连接它们的查询了。**DBeaver Community** 和 **DbGate Community** 都能三个都开着，但切换时还会变什么？"
+    },
+    "alt:tableplus:overview": {
+      "h": "fd91cfbde47b",
+      "t": "**DBeaver Community 和 DbGate Community 都能同时开着两张表和一张查询。** DBeaver 还能以树形显示 PostgreSQL 查询计划，**DbGate** 免费包含 MongoDB 和 Redis。TablePlus 窗口更整洁，在 Mac 应用里能把查询结果直接变成图表。"
+    },
+    "alt:tableplus:orig.intro": {
+      "h": "7409e580542d",
+      "t": "TablePlus 是面向 Mac、Windows 和 Linux 的付费原生应用，有 iPhone 和 iPad 版，还有有限制的免费版。"
+    },
+    "alt:tableplus:orig.slides[0].alt": {
+      "h": "947e2e8b8241",
+      "t": "TablePlus 中按收入排名航线的查询，下方是结果。"
+    },
+    "alt:tableplus:orig.slides[1].alt": {
+      "h": "46762edb4dda",
+      "t": "TablePlus 中改过的航班状态被改为 Delayed 并高亮。"
+    },
+    "alt:tableplus:orig.slides[2].alt": {
+      "h": "70d135a62082",
+      "t": "TablePlus 结构图，用线连接航空公司的各表。"
+    },
+    "alt:tableplus:orig.slides[3].alt": {
+      "h": "04f56c7bb4e8",
+      "t": "TablePlus 中按航线收入的柱状图。"
+    },
+    "alt:tableplus:orig.slides[3].caption": {
+      "h": "894a8b2d8352",
+      "t": "这些柱子不从零开始，所以比较前请看坐标轴。"
+    },
+    "alt:tableplus:orig.rev.intro": {
+      "h": "749c15de2f5d",
+      "t": "**TablePlus 是快速编辑和实时图表最整洁的选择，尽管免费版止于两个标签页、两个窗口和两个高级过滤器。**"
+    },
+    "alt:tableplus:orig.rev.good[0]": {
+      "h": "06305fb34570",
+      "t": "**小修改不用任何 SQL。** 改表格里的一个单元格，TablePlus 会高亮它直到你提交。它的指南还展示了如何先检查 SQL。"
+    },
+    "alt:tableplus:orig.rev.good[1]": {
+      "h": "e1540e223360",
+      "t": "**可以把结果变成图表。** 在 Mac 上，TablePlus 能直接在应用里把查询结果画成图，它的指南还说明如何把图表和表格放到实时仪表板上。"
+    },
+    "alt:tableplus:orig.rev.good[2]": {
+      "h": "7cfeff0d3e05",
+      "t": "**可以在手机上看表。** TablePlus 提供桌面应用之外的 iPhone 和 iPad 应用。"
+    },
+    "alt:tableplus:orig.rev.bad[0]": {
+      "h": "1aa8f362fe17",
+      "t": "**免费版还限制过滤器。** TablePlus 一次列出两个高级过滤器。如果你需要进一步缩小结果，请在 SQL 里写条件。"
+    },
+    "alt:tableplus:orig.rev.bad[1]": {
+      "h": "cb73f3f86ef0",
+      "t": "**读查询计划要多费工夫。** 可视化计划在 TablePlus 还是一个请求。在 PostgreSQL 上你可以自己运行 EXPLAIN，读它返回的文本。"
+    },
+    "alt:tableplus:orig.rev.bad[2]": {
+      "h": "3e368d571c9d",
+      "t": "**先确认你的数据库。** TablePlus 支持的数据库中没有列出 Firebird 或 Teradata。DBeaver Community 列出了两者。"
+    },
+    "alt:tableplus:orig.rev.q[0].text": {
+      "h": "b1c36d994d3c",
+      "t": "我太爱它的快速编辑和简单直接的过滤了。简单活儿不用敲 SQL，太香了。"
+    },
+    "alt:tableplus:orig.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:tableplus:orig.rev.q[1].text": {
+      "h": "b6089052f28b",
+      "t": "想清楚要抓哪些工作信息后，我大约一个小时就搭好了一个实时仪表板。"
+    },
+    "alt:tableplus:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tableplus:orig.rev.q[2].text": {
+      "h": "d7e82a537c11",
+      "t": "……甚至还有个不错的 iOS 应用，能在路上查查询。"
+    },
+    "alt:tableplus:orig.rev.q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:tableplus:orig.rev.q[3].text": {
+      "h": "2925df3cab4e",
+      "t": "好像它自动更新出了自己的许可版本，有点偷偷摸摸。"
+    },
+    "alt:tableplus:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tableplus:orig.rev.q[4].text": {
+      "h": "75f30d437d6e",
+      "t": "我用 TablePlus 有一阵了，但在里面写查询、没有我习惯的快捷键这些，挺不理想的。"
+    },
+    "alt:tableplus:orig.rev.q[4].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:tableplus:orig.rev.link": {
+      "h": "a863541e123c",
+      "t": "访问 TablePlus"
+    },
+    "alt:tableplus:orig.rev.qa[0].q": {
+      "h": "5498857c818a",
+      "t": "TablePlus 的一次买断许可怎么样？"
+    },
+    "alt:tableplus:orig.rev.qa[0].a": {
+      "h": "120cb87b5521",
+      "t": "**应用你保留，更新不保留。** 一次性桌面许可让你保留你的更新年份覆盖到的最后一个版本，尽管有位 TablePlus 用户觉得应用更新到了许可范围之外。如果你用年付团队套餐，请单独确认续费条款。"
+    },
+    "alt:tableplus:orig.rev.qa[0].sources[0]": {
+      "h": "265a92ad3e89",
+      "t": "TablePlus 关于许可"
+    },
+    "alt:tableplus:orig.rev.qa[0].sources[1]": {
+      "h": "59f844abd57e",
+      "t": "一篇 Hacker News 帖子"
+    },
+    "alt:tableplus:orig.rev.qa[1].q": {
+      "h": "498a594e5b55",
+      "t": "TablePlus 许可可以在两台电脑共享吗？"
+    },
+    "alt:tableplus:orig.rev.qa[1].a": {
+      "h": "2237507f8f47",
+      "t": "**标准许可不行。** 单设备许可一次覆盖一台电脑：你可以解绑换台机器，或者买 $129 的两设备 Combo 许可。"
+    },
+    "alt:tableplus:orig.rev.qa[1].sources[0]": {
+      "h": "265a92ad3e89",
+      "t": "TablePlus 关于许可"
+    },
+    "alt:tableplus:orig.rev.qa[1].sources[1]": {
+      "h": "eb6242a4ce18",
+      "t": "TablePlus 定价"
+    },
+    "alt:tableplus:orig.rev.qa[2].q": {
+      "h": "07f3f6dd2d19",
+      "t": "TablePlus 能不写 SQL 管理数据库用户吗？"
+    },
+    "alt:tableplus:orig.rev.qa[2].a": {
+      "h": "f0b47a8a029b",
+      "t": "**PostgreSQL、MySQL 和 MariaDB 可以。** TablePlus 记录了三者的用户管理，让你不写 SQL 就能加用户并选其权限。"
+    },
+    "alt:tableplus:orig.rev.qa[2].sources[0]": {
+      "h": "77e641bdef89",
+      "t": "TablePlus 关于数据库用户"
+    },
+    "alt:tableplus:app:dbeaver.intro": {
+      "h": "5d7c59665283",
+      "t": "DBeaver Community 是开源数据库应用，可在工作中免费使用。"
+    },
+    "alt:tableplus:app:dbeaver.slides[0].alt": {
+      "h": "2f3552a6d774",
+      "t": "DBeaver 中同样的航空收入查询及其结果。"
+    },
+    "alt:tableplus:app:dbeaver.slides[1].alt": {
+      "h": "9fcdf009850a",
+      "t": "DBeaver 中以结构图画出的航空数据库。"
+    },
+    "alt:tableplus:app:dbeaver.slides[2].alt": {
+      "h": "7fef52dee7ce",
+      "t": "DBeaver 表格编辑器中高亮的已更改航班状态。"
+    },
+    "alt:tableplus:app:dbeaver.slides[3].alt": {
+      "h": "b2f6be2e463d",
+      "t": "DBeaver 中显示待提交更改的 SQL 的窗口。"
+    },
+    "alt:tableplus:app:dbeaver.slides[4].alt": {
+      "h": "92b9c0aebd29",
+      "t": "DBeaver 中以树形显示带成本的查询计划。"
+    },
+    "alt:tableplus:app:dbeaver.rev.intro": {
+      "h": "9e7cff7f9822",
+      "t": "**DBeaver Community 去掉了 TablePlus 的两标签限制，工作中免费提供可视化 PostgreSQL 查询计划，代价是窗口更忙乱、且没有手机应用。**"
+    },
+    "alt:tableplus:app:dbeaver.rev.good[0]": {
+      "h": "94658ef09e42",
+      "t": "**可以把相关工作都开着。** 把联接两边的表格留在各自标签页，在第三个里看结果。"
+    },
+    "alt:tableplus:app:dbeaver.rev.good[1]": {
+      "h": "2d786002a3f5",
+      "t": "**可以逐步追踪 PostgreSQL 查询。** DBeaver 以树形显示计划，每步旁有估算成本。它的指南把 SQL Server 计划列为付费功能。"
+    },
+    "alt:tableplus:app:dbeaver.rev.good[2]": {
+      "h": "2860d69acf15",
+      "t": "**仍能审查你的编辑。** 和 TablePlus 一样，改过的单元格保持高亮。DBeaver 让你在保存前先读 SQL。"
+    },
+    "alt:tableplus:app:dbeaver.rev.bad[0]": {
+      "h": "04be33289753",
+      "t": "**要浏览的地方更多。** 到一张表可能要展开好几层树。DBeaver 指南推荐用更短列表的 Simple view。"
+    },
+    "alt:tableplus:app:dbeaver.rev.bad[1]": {
+      "h": "ec0f9ec68fd9",
+      "t": "**失去手机应用。** DBeaver 列出 Mac、Windows 和 Linux 的桌面下载。如果你用 iPhone 查数据库，请留着 TablePlus 方便。"
+    },
+    "alt:tableplus:app:dbeaver.rev.bad[2]": {
+      "h": "b680af82826a",
+      "t": "**查询结果图表、MongoDB 和 Redis 需额外付费。** DBeaver 三者都列在付费版，从每年 $113 的 Lite 开始。"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[0].text": {
+      "h": "6bad4233cc9c",
+      "t": "它该有的功能全都有，而且整理得很不错。"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[1].text": {
+      "h": "fef882955cd5",
+      "t": "我所有电脑上都装了它。"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[2].text": {
+      "h": "ec525f810602",
+      "t": "……光是找数据就要在树里钻 3-4 层，挺烦人的……"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[3].text": {
+      "h": "f11b7d214504",
+      "t": "我用了几年 DBeaver，直到受不了它占我机器 50% 的资源，然后换到 TablePlus，一直很满意。"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].q": {
+      "h": "273c9a5a1543",
+      "t": "从 TablePlus 搬到 DBeaver 要费多少事？"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].a": {
+      "h": "3268368f1450",
+      "t": "**数据留在数据库里。** 活儿在重新设置连接，并复制任何你需要的已保存查询。"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].sources[0]": {
+      "h": "3761412b9347",
+      "t": "DBeaver 关于导入连接"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].sources[1]": {
+      "h": "2f31ce2fbc4a",
+      "t": "DBeaver 关于连接"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].q": {
+      "h": "1441d50199ba",
+      "t": "能让 DBeaver 不那么杂乱吗？"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].a": {
+      "h": "b70bd97045a6",
+      "t": "**可以，尽管不会像 TablePlus 那么简洁。** DBeaver 指南说明如何精简每个连接的数据库树：右键点击数据库，选 Customize view，再选 Simple，并隐藏不需要的工具栏按钮。"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].sources[0]": {
+      "h": "4bb9047b0474",
+      "t": "DBeaver 的 Simple view"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].sources[1]": {
+      "h": "70082b3bd58a",
+      "t": "DBeaver 关于工具栏"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].q": {
+      "h": "eea731d7dd16",
+      "t": "DBeaver 能在手机或平板上用吗？"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].a": {
+      "h": "c73b5bf2f2c6",
+      "t": "**不能。** DBeaver Community 仅桌面版；TablePlus 提供 iPhone 和 iPad 应用。"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].sources[0]": {
+      "h": "3822d5f17b64",
+      "t": "DBeaver 下载"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].sources[1]": {
+      "h": "6680216f996d",
+      "t": "适用于 iPhone 和 iPad 的 TablePlus"
+    },
+    "alt:tableplus:app:dbgate.intro": {
+      "h": "64b7c2d75f31",
+      "t": "DbGate Community 是免费开源数据库应用，支持 SQL 数据库、MongoDB 和 Redis。"
+    },
+    "alt:tableplus:app:dbgate.slides[0].alt": {
+      "h": "140c046e9d89",
+      "t": "DbGate 中按收入排名的航线，查询在结果上方。"
+    },
+    "alt:tableplus:app:dbgate.slides[1].alt": {
+      "h": "2c1f02b9e9cd",
+      "t": "DbGate 中以结构图显示的航空数据库。"
+    },
+    "alt:tableplus:app:dbgate.rev.intro": {
+      "h": "d804af4c9387",
+      "t": "**DbGate Community 是工作中需要免费 MongoDB 或 Redis 的首选，尽管结果图表和数据库比较需额外付费，且没有实时仪表板。**"
+    },
+    "alt:tableplus:app:dbgate.rev.good[0]": {
+      "h": "4533683e4d91",
+      "t": "**MongoDB 和 Redis 免费。** DbGate 把 MongoDB、Redis、Firebird 和 DuckDB 列在支持的数据库中，没有 Premium 标记，所以 MongoDB 和 Redis 在这里免费，而 DBeaver 把它们留给付费版。"
+    },
+    "alt:tableplus:app:dbgate.rev.good[1]": {
+      "h": "2d0791877216",
+      "t": "**改动运行前可以检查。** 未提交的编辑停在变更列表里，DbGate 在你保存前会预览 SQL 脚本。"
+    },
+    "alt:tableplus:app:dbgate.rev.good[2]": {
+      "h": "ba251dd5f0e5",
+      "t": "**可以整理结构图。** 往图里加表、挪动它们并导出图片。你在 DbGate 独立的表格编辑器里改表格本身。"
+    },
+    "alt:tableplus:app:dbgate.rev.bad[0]": {
+      "h": "668690702922",
+      "t": "**图表需要 Premium，且没有实时仪表板。** DbGate 的结果图表是付费 Premium 功能，免费版没有实时仪表板界面。"
+    },
+    "alt:tableplus:app:dbgate.rev.bad[1]": {
+      "h": "d32c0afed3c5",
+      "t": "**没有手机应用。** DbGate 只在 Mac、Windows 和 Linux 运行。移动网页版只是计划中，所以如果你用 iPhone 查数据库，请留着 TablePlus。"
+    },
+    "alt:tableplus:app:dbgate.rev.bad[2]": {
+      "h": "e9cc4ba7bc23",
+      "t": "**比较数据库需要 Premium。** DbGate 的比较工具已移到付费的 Premium 版，所以要把两个数据库互相对比需额外付费。"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].q": {
+      "h": "52d7ae7f7714",
+      "t": "免费 DbGate 缺了什么？"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].a": {
+      "h": "a9a31c626367",
+      "t": "**图表、实时仪表板和数据库比较。** DbGate Community 是 GPL-3.0，按其开发方说法任何用途免费，但结果图表、数据库比较和 AI 助手需要 Premium，DbGate 没有实时仪表板。TablePlus 在图表上仍领先。"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[0]": {
+      "h": "449f726d13cd",
+      "t": "DbGate 的 README"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[1]": {
+      "h": "6d500c76fa6a",
+      "t": "DbGate Community 下载"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[2]": {
+      "h": "e2efed59d048",
+      "t": "DbGate 图表组件"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[3]": {
+      "h": "66bb6fd5f699",
+      "t": "DbGate 变更日志"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[1].q": {
+      "h": "d9c2a143921d",
+      "t": "免费 DbGate 覆盖哪些数据库？"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[1].a": {
+      "h": "8971baa2e0a0",
+      "t": "**大多数主流 SQL 数据库，加上 MongoDB 和 Redis。** 它的开发方列出了 PostgreSQL、MySQL、MariaDB、CockroachDB、SQL Server、Oracle、SQLite、DuckDB、Firebird、ClickHouse、Cassandra、MongoDB 和 Redis。Amazon Redshift 等少数几个需要 Premium。"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[1].sources[0]": {
+      "h": "64f8ae24630c",
+      "t": "DbGate 支持的数据库"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[2].q": {
+      "h": "6df00399cf11",
+      "t": "编程代理能通过 DbGate 用你的数据库吗？"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[2].a": {
+      "h": "aa636cd3ec21",
+      "t": "**可以，免费版只读。** 通过 MCP（把 AI 代理连到其他应用的常用方式），代理在免费版 DbGate 里能看你的数据但不能改。让它能改需要 Team Premium。"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[2].sources[0]": {
+      "h": "66bb6fd5f699",
+      "t": "DbGate 变更日志"
+    },
+    "alt:tableplus:out:dbgate.action": {
+      "h": "612c712d4639",
+      "t": "访问 DbGate"
+    },
+    "alt:tableplus:compat.heading": {
+      "h": "26197f465a7a",
+      "t": "能把我的 TablePlus 连接和查询带过去吗？"
+    },
+    "alt:tableplus:compat.body": {
+      "h": "b5fba78a8575",
+      "t": "**你的 TablePlus 图表在这里没有免费对应物。** DBeaver 和 DbGate 都把查询结果图表留给付费版。"
+    },
+    "alt:tableplus:compat.evidence": {
+      "h": "3761412b9347",
+      "t": "DBeaver 关于导入连接"
+    },
+    "alt:tableplus:compat.table.takeaway": {
+      "h": "ccbe76fe5840",
+      "t": "计划重新设置连接。你的数据留在数据库里。"
+    },
+    "alt:tableplus:compat.table.caption": {
+      "h": "1b622a545e60",
+      "t": "DBeaver 的导入指南没有列出 TablePlus。"
+    },
+    "alt:tableplus:compat.table.col[0]": {
+      "h": "0c667864ef01",
+      "t": "已保存连接"
+    },
+    "alt:tableplus:compat.table.col[1]": {
+      "h": "38f5131ea85d",
+      "t": "已保存查询"
+    },
+    "alt:tableplus:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "预期效果"
+    },
+    "alt:tableplus:compat.table.row[0].c[0]": {
+      "h": "92b7cdebbaa1",
+      "t": "没有列出 TablePlus 导入"
+    },
+    "alt:tableplus:compat.table.row[0].c[1]": {
+      "h": "7cc295762a9c",
+      "t": "这里未检查"
+    },
+    "alt:tableplus:compat.table.row[0].c[2]": {
+      "h": "88936f44ef72",
+      "t": "重新设置连接，或从 CSV 导入详情。"
+    },
+    "alt:tableplus:compat.table.row[1].c[0]": {
+      "h": "7cc295762a9c",
+      "t": "这里未检查"
+    },
+    "alt:tableplus:compat.table.row[1].c[1]": {
+      "h": "7cc295762a9c",
+      "t": "这里未检查"
+    },
+    "alt:tableplus:compat.table.row[1].c[2]": {
+      "h": "6273ff1091a2",
+      "t": "我们没有检查 DbGate 能否带过去其中任何一种，所以请留好时间重新设置。"
+    },
+    "alt:tableplus:cred[0].text": {
+      "h": "b390ffdfe4a9",
+      "t": "TablePlus 图片：这些柱子不从零开始，所以比较前请看坐标轴。"
+    },
+    "orig:tableplus:plans": {
+      "h": "b47184998a2d",
+      "t": "一次性 TablePlus 许可 **$99 一台电脑**，含一年更新。你可以继续用它覆盖到的最后一个版本。免费版一次允许两个标签页、两个窗口和两个高级过滤器。价格核查于 2026 年 12 月。"
+    },
+    "orig:tableplus:guideLink": {
+      "h": "32212366b300",
+      "t": "对比 TablePlus 替代品"
+    },
+    "orig:tableplus:win.alt": {
+      "h": "c492844e3317",
+      "t": "TablePlus 中按收入排名航线的查询，下方是结果"
+    },
+    "orig:tableplus:slides[0].alt": {
+      "h": "46762edb4dda",
+      "t": "TablePlus 中改过的航班状态被改为 Delayed 并高亮。"
+    },
+    "orig:tableplus:slides[1].alt": {
+      "h": "70d135a62082",
+      "t": "TablePlus 结构图，用线连接航空公司的各表。"
+    },
+    "orig:tableplus:slides[2].alt": {
+      "h": "04f56c7bb4e8",
+      "t": "TablePlus 中按航线收入的柱状图。"
+    },
+    "orig:tableplus:slides[2].caption": {
+      "h": "894a8b2d8352",
+      "t": "这些柱子不从零开始，所以比较前请看坐标轴。"
+    },
+    "orig:tableplus:ch[0].fit": {
+      "h": "202a423e173a",
+      "t": "适合布局简洁、带表格结构图的 Mac 应用"
+    },
+    "orig:tableplus:ch[1].fit": {
+      "h": "594a4d155289",
+      "t": "适合在 Mac 上用 MySQL，前提是你能接受移动到下一行时就保存编辑"
+    },
+    "orig:tableplus:ch[2].fit": {
+      "h": "ccb0de48650e",
+      "t": "适合简单查看你的查询和它返回的行"
+    },
+    "orig:tableplus:ch[3].fit": {
+      "h": "b115a23a20fd",
+      "t": "适合在 Windows 上编辑 MySQL 表格，那里移到下一行会保存你的改动"
+    },
+    "orig:tableplus:perf.summary": {
+      "h": "c6661f182e6a",
+      "t": "在 MySQL 上，TablePlus 加载 50,000 行不到一秒，DBeaver 约 21 秒。两百万行 CSV 导出上 DBeaver 快了约 22 秒。"
+    },
+    "orig:tableplus:perf.scope": {
+      "h": "088c1656440c",
+      "t": "四项工作，每项在一台 Mac 上跑三轮。"
+    },
+    "orig:tableplus:perf.method": {
+      "h": "ade66f4f9cf9",
+      "t": "2026 年 12 月 24 日 · 我们在同一个 MySQL 8.4.9 数据库上计时了四项工作：运行联接、加载 50,000 行、把 2,000,000 行导出为 CSV、列出 5,000 张表。我们没有计时启动应用、输入查询、编辑数据或其他数据库。TablePlus 27.6.0 免费版和 DBeaver 26.3.1 运行在一台 MacBook Pro 上，M2 Pro、16 GB、macOS 26.5.2。三轮，轮流先行。每次计时从我们的点击或按键开始，到结果出现在屏幕上为止，导出则到文件完成为止。"
+    },
+    "orig:tableplus:perf.limits": {
+      "h": "e0590d20eb36",
+      "t": "TablePlus 用的是允许两个标签页的免费版。测试前我们关了它的自动更新。TablePlus 没有行数限制，DBeaver 设为最多加载 50,000 行。列出 5,000 张表那项工作开始前，两个应用都已连上数据库。选择导出选项和输入文件名不计入时间。这样每份导出少了 TablePlus 约 9 秒、DBeaver 约 14 秒，包括我们自己的检查。导出在文件完成时结束，而不是应用显示提示时。两个文件大小相差约 2%，因为 DBeaver 给日期和列名加引号。两者都有正确的 2,000,000 行。第 2 和第 3 轮中，检查图片里的一个遮盖挡住了 DBeaver 结果的一小部分，第一位读者在两张图上无法决定。按我们的规则，第二位读者接受了它们。实际中，一项 TablePlus 工作的结尾附近图片间隔太远。我们为那项工作重复了练习，不是计入的轮次。我们一步中只检查了一次。"
+    },
+    "orig:tableplus:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "查看全部计时"
+    },
+    "orig:tableplus:perf.short[883847275f48]": {
+      "h": "883847275f48",
+      "t": "运行联接"
+    },
+    "orig:tableplus:perf.short[a3a0b2397fe2]": {
+      "h": "a3a0b2397fe2",
+      "t": "加载 50,000 行"
+    },
+    "orig:tableplus:perf.short[73194761249a]": {
+      "h": "73194761249a",
+      "t": "导出为 CSV"
+    },
+    "orig:tableplus:perf.short[5731ce858107]": {
+      "h": "5731ce858107",
+      "t": "列出 5,000 张表"
+    },
+    "orig:tableplus:st:everyday-query.heading": {
+      "h": "a84b3c9f2dc4",
+      "t": "免费应用感觉有多接近 TablePlus？"
+    },
+    "orig:tableplus:st:everyday-query.body": {
+      "h": "8b0188ffe80d",
+      "t": "**TablePro 看起来最接近 TablePlus。** 在 Mac 上，两者都让 SQL 周围几乎空空如也。DBeaver Community 在同一个查询周围塞进更多控件。Sequel Ace 和 HeidiSQL 用的是航空数据库更小的 MySQL 副本，并按航班数而非收入排名航线。"
+    },
+    "orig:tableplus:st:everyday-query.img[0].alt": {
+      "h": "29732cc5b93a",
+      "t": "TablePlus 中按收入排名的航线"
+    },
+    "orig:tableplus:st:everyday-query.img[1].alt": {
+      "h": "fac8731ed34e",
+      "t": "DBeaver 中按收入排名的航线"
+    },
+    "orig:tableplus:st:everyday-query.img[2].alt": {
+      "h": "7c62db7b4add",
+      "t": "TablePro 中按收入排名的航线"
+    },
+    "orig:tableplus:st:everyday-query.img[3].alt": {
+      "h": "2960716314df",
+      "t": "Sequel Ace 中按航班数排名的航线"
+    },
+    "orig:tableplus:st:everyday-query.img[4].alt": {
+      "h": "6d293cbc06de",
+      "t": "Beekeeper Studio 中按收入排名的航线"
+    },
+    "orig:tableplus:st:everyday-query.img[5].alt": {
+      "h": "aba7bc54dea5",
+      "t": "DbGate 中按收入排名的航线"
+    },
+    "orig:tableplus:st:everyday-query.img[6].alt": {
+      "h": "5e183cf8b5b9",
+      "t": "HeidiSQL 中按航班数排名的航线"
+    },
+    "orig:tableplus:st:everyday-query.credit[0]": {
+      "h": "a1e0bccdacd7",
+      "t": "这家航空公司是 Postgres Professional 的 Airlines 示例数据库 "
+    },
+    "orig:tableplus:st:everyday-query.credit[1]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:everyday-query.credit[2]": {
+      "h": "f435a0332168",
+      "t": ", 按 MIT 许可使用。其中的乘客是虚构的。"
+    },
+    "orig:tableplus:st:fixing-data.heading": {
+      "h": "aafdb4b46a52",
+      "t": "能像在 TablePlus 里一样安全地改数据吗？"
+    },
+    "orig:tableplus:st:fixing-data.body": {
+      "h": "4f8ffeb3798c",
+      "t": "**TablePlus 和 DBeaver Community 都让你在改动到数据库前先审查。** TablePro、Beekeeper Studio 和 DbGate 也会留住编辑。在 Sequel Ace 和 HeidiSQL 里，移到下一行就会保存改动。"
+    },
+    "orig:tableplus:st:fixing-data.img[0].alt": {
+      "h": "8f28f32c6b58",
+      "t": "TablePlus 中等待提交的已更改航班"
+    },
+    "orig:tableplus:st:fixing-data.img[1].alt": {
+      "h": "74fb9bfdf4a9",
+      "t": "DBeaver 中等待保存的已更改航班"
+    },
+    "orig:tableplus:st:fixing-data.img[2].alt": {
+      "h": "8105af10c12c",
+      "t": "TablePro 中等待保存的已更改航班"
+    },
+    "orig:tableplus:st:fixing-data.img[3].alt": {
+      "h": "d5959b35e7aa",
+      "t": "Beekeeper Studio 中等待 Apply 的已更改航班"
+    },
+    "orig:tableplus:st:fixing-data.img[4].alt": {
+      "h": "266fa515699f",
+      "t": "DbGate 中等待保存的已更改航班"
+    },
+    "orig:tableplus:st:fixing-data.img[5].alt": {
+      "h": "c1970d8e4150",
+      "t": "Sequel Ace 在移到另一行后，已更改的航班已经保存"
+    },
+    "orig:tableplus:st:fixing-data.img[6].alt": {
+      "h": "29b6fd6fedf1",
+      "t": "HeidiSQL 中刚改过的航班，移到下一行就会保存"
+    },
+    "orig:tableplus:st:fixing-data.credit[0]": {
+      "h": "a1e0bccdacd7",
+      "t": "这家航空公司是 Postgres Professional 的 Airlines 示例数据库 "
+    },
+    "orig:tableplus:st:fixing-data.credit[1]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:fixing-data.credit[2]": {
+      "h": "f435a0332168",
+      "t": ", 按 MIT 许可使用。其中的乘客是虚构的。"
+    },
+    "orig:tableplus:st:database-diagram.heading": {
+      "h": "fee1b9b48b11",
+      "t": "能看清我的数据库是怎么拼起来的吗？"
+    },
+    "orig:tableplus:st:database-diagram.body": {
+      "h": "46f95dc586b1",
+      "t": "**DBeaver Community、TablePro 和 DbGate 都免费画出表格之间的链接。** 按其指南，TablePlus 还能编辑结构图。下面的 Sequel Ace、Beekeeper Studio 和 HeidiSQL 窗口一次只显示一张表。"
+    },
+    "orig:tableplus:st:database-diagram.img[0].alt": {
+      "h": "0d6c701c7ee4",
+      "t": "TablePlus 中以结构图显示的航空数据库"
+    },
+    "orig:tableplus:st:database-diagram.img[1].alt": {
+      "h": "dd2bd06c7553",
+      "t": "DBeaver 中以结构图显示的航空数据库"
+    },
+    "orig:tableplus:st:database-diagram.img[2].alt": {
+      "h": "e9d9d311ae02",
+      "t": "TablePro 中以结构图显示的航空数据库"
+    },
+    "orig:tableplus:st:database-diagram.img[3].alt": {
+      "h": "f66a8d998288",
+      "t": "DbGate 中以结构图显示的航空数据库"
+    },
+    "orig:tableplus:st:database-diagram.img[4].alt": {
+      "h": "3b021ac75928",
+      "t": "Sequel Ace 中列出的 flights 表链接"
+    },
+    "orig:tableplus:st:database-diagram.img[5].alt": {
+      "h": "1a067fd3ee95",
+      "t": "Beekeeper Studio 中列出的单张表各列"
+    },
+    "orig:tableplus:st:database-diagram.img[6].alt": {
+      "h": "6e8e27889c43",
+      "t": "HeidiSQL 表格编辑器中打开的 flights 表"
+    },
+    "orig:tableplus:st:database-diagram.credit[0]": {
+      "h": "a1e0bccdacd7",
+      "t": "这家航空公司是 Postgres Professional 的 Airlines 示例数据库 "
+    },
+    "orig:tableplus:st:database-diagram.credit[1]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:database-diagram.credit[2]": {
+      "h": "f435a0332168",
+      "t": ", 按 MIT 许可使用。其中的乘客是虚构的。"
+    },
+    "cmp:tableplus:takeaway": {
+      "h": "089483dc2971",
+      "t": "**换到 DBeaver：**如果你已经用 TablePlus 用不够，需要更深的功能。\n\n**换到 DbGate：**如果你想要 MongoDB、Redis 和免费结构图都在一个应用里，且不需要 iPhone 应用或实时仪表板。\n\n**留在 TablePlus：**如果你已经付了钱而且它合你用，或者你用它的 iPhone 应用、依赖它的仪表板。"
+    },
+    "cmp:tableplus:method": {
+      "h": "4a2958369d36",
+      "t": "DBeaver 仅付费版才有的每个功能，为 DBeaver Community 得半分。"
+    },
+    "cmp:tableplus:row:browse-tables.note": {
+      "h": "8d953380e58f",
+      "t": "在 TablePlus、DBeaver 和 DbGate 中，你可以打开表格、翻其行，不写 SQL 就能排序和过滤。免费版 TablePlus 一次允许两个高级过滤器。"
+    },
+    "cmp:tableplus:row:completion.note": {
+      "h": "3007c0e2eab1",
+      "t": "TablePlus 和 DBeaver 都建议表格、列和关键字。DbGate 编辑器在你输入时补全表名和列名。"
+    },
+    "cmp:tableplus:row:pending-edits.note": {
+      "h": "47297bdae3f5",
+      "t": "改过的单元格在 TablePlus 和 DBeaver 里等到你批准为止。DbGate 把表格编辑放在变更列表里，直到你保存。"
+    },
+    "cmp:tableplus:row:sql-preview.note": {
+      "h": "41464d1a0c10",
+      "t": "TablePlus 和 DBeaver 都能在改动到数据库前给你看确切的改动。DbGate 在你保存前预览你编辑的 SQL 变更脚本。"
+    },
+    "cmp:tableplus:row:protect-production.note": {
+      "h": "7bf329fa0c47",
+      "t": "TablePlus 能在高风险查询前要求密码。DBeaver 能把连接设为只读，或每次改动前询问。DbGate 能把连接标记为只读。"
+    },
+    "cmp:tableplus:row:common-databases.note": {
+      "h": "2727cd58caea",
+      "t": "TablePlus 和 DBeaver 都能连接全部六种，免费版 TablePlus 不扣留其中任何一种。DbGate 列出全部六种，都不需要 Premium。"
+    },
+    "cmp:tableplus:row:import-csv.note": {
+      "h": "5c84729ed236",
+      "t": "TablePlus 和 DBeaver 都能把 CSV 加载进表格。DbGate 也导入 CSV 文件。"
+    },
+    "cmp:tableplus:row:export-text.note": {
+      "h": "dc81e0ef36f5",
+      "t": "TablePlus 和 DBeaver 都能导出表格或查询结果。DbGate 也导出 CSV 和 JSON。"
+    },
+    "cmp:tableplus:row:diagrams.note": {
+      "h": "0110cbfcb390",
+      "t": "TablePlus 和 DBeaver 都能画出你的表格和它们之间的链接。DbGate 画出你的表格及其链接的 ER 图。"
+    },
+    "cmp:tableplus:row:diagram-editing.note": {
+      "h": "384fad7c1815",
+      "t": "TablePlus 能在图上加表格、列和链接。DBeaver 把那留给 Enterprise 和 Ultimate。DbGate 的图把表格和链接排好供看，从模型改表格是 Premium 比较工具的一部分。免费版 DbGate 在它独立的表格编辑器里改表结构。"
+    },
+    "cmp:tableplus:row:query-plans.note": {
+      "h": "52cede132ee3",
+      "t": "计划的图片在 TablePlus 是一个开放请求。免费版 DBeaver 显示带成本的树，但不是对每个数据库都有。SQL Server 和 ClickHouse 被排除。DbGate 也没有内置计划视图。你可以自己运行 EXPLAIN，以文本读结果。内置显示在 DbGate 仍是一个开放请求。"
+    },
+    "cmp:tableplus:row:compare-data.note": {
+      "h": "ca08319ebf3c",
+      "t": "这是 TablePlus 的一个开放请求，DBeaver 把它留给 Enterprise 和 Ultimate。免费版 DBeaver 的 Compare results 模组覆盖两个打开的结果，只用已加载的行。比较整张表需要 DbGate Premium。"
+    },
+    "cmp:tableplus:row:compare-structure.note": {
+      "h": "6aa724664bb5",
+      "t": "这是 TablePlus 的一个开放请求。DBeaver 免费列出差异。让两个数据库对齐的脚本需要 Enterprise 或 Ultimate。DbGate 的数据库比较工具属于 Premium，所以免费版 DbGate 没有结构比较。"
+    },
+    "cmp:tableplus:row:result-charts.note": {
+      "h": "efb66567d79a",
+      "t": "TablePlus 画折线图、柱状图和饼图。DBeaver 查询结果的图表从其付费 Lite 版开始。DbGate 的图表属于其付费 Premium 版。"
+    },
+    "cmp:tableplus:row:dashboards.note": {
+      "h": "894b8d32b62c",
+      "t": "TablePlus 的看板能混合图表、表格和表单字段。免费版 DBeaver 的仪表板只有实时图表。DbGate 没有实时仪表板。其图表属于 Premium，免费应用没有仪表板界面。"
+    },
+    "cmp:tableplus:row:export-excel.note": {
+      "h": "b253bf3dfb83",
+      "t": "TablePlus 和 DBeaver 都能把表格或查询结果保存为 Excel 文件。DbGate 也导出 Excel 文件。"
+    },
+    "cmp:tableplus:row:copy-tables.note": {
+      "h": "026d003f4f4a",
+      "t": "TablePlus 能在两个 PostgreSQL、两个 MySQL 或两个 MariaDB 数据库之间复制，并替换已存在的表。DBeaver 能在不同种类的数据库之间复制。连接间直接复制是 DbGate 的付费数据部署器。免费版 DbGate 从一个数据库导出、再导入另一个来复制。"
+    },
+    "cmp:tableplus:row:ssh.note": {
+      "h": "3aa1e8f3b6b7",
+      "t": "TablePlus 和 DBeaver 都能通过 SSH 隧道连接私有数据库。DbGate 也通过 SSH 隧道连接。"
+    },
+    "cmp:tableplus:row:backups.note": {
+      "h": "06b383de62d2",
+      "t": "TablePlus 为 PostgreSQL、MySQL 和 MariaDB 带了自己的工具。DBeaver 有它自己支持的数据库列表。DbGate 有针对你数据库的自己的备份界面。选择单个表格备份属于 Premium。"
+    },
+    "cmp:tableplus:row:scheduled-backups.note": {
+      "h": "057f75d2d6dc",
+      "t": "DBeaver 把调度器留给 Enterprise 和 Ultimate。DbGate 没有内置的定时备份。它的调度器运行你自己的脚本，脚本顶部有一行 cron。"
+    },
+    "cmp:tableplus:row:plugins.note": {
+      "h": "40175719cd4e",
+      "t": "TablePlus 插件用 JavaScript 写。DBeaver 的插件来自 Eclipse 世界。DbGate 的插件增加数据库驱动、文件格式和导出。"
+    },
+    "cmp:tableplus:row:ai-chat.note": {
+      "h": "7f6255160eda",
+      "t": "TablePlus 兼容许多 AI 服务商。免费版 DBeaver 兼容 OpenAI、GitHub Copilot，或通过 Ollama 用你自己电脑上的模型。DbGate 的 AI 助手属于 Premium。"
+    },
+    "cmp:tableplus:row:coding-agents.note": {
+      "h": "9bca1a3c7f36",
+      "t": "TablePlus 能让 Claude Code 之类的代理通过它工作，但它的指南只覆盖 Mac 应用。免费版 DBeaver 通过 DataDam 来做，这是要登录的在线服务。在自己电脑上做是付费功能。免费版 DbGate 的 MCP 服务器只读。通过代理改数据需要高级的 Team Premium 服务器。"
+    },
+    "cmp:tableplus:row:nosql.note": {
+      "h": "6fcdfd7b8724",
+      "t": "DBeaver 在 Lite 及更高版中连接它们。DbGate 在免费版中包含 MongoDB 和 Redis。"
+    },
+    "cmp:tableplus:row:less-common-databases.note": {
+      "h": "034a753c7d4c",
+      "t": "Firebird 是给 TablePlus 提得最多的新增请求之一，两个数据库都不在它的列表里。免费版 DBeaver 列出两者。DbGate 列出 Firebird，没有 Teradata。"
+    },
+    "cmp:tableplus:row:phone.note": {
+      "h": "73cbcacac0d3",
+      "t": "DBeaver 只在 Mac、Windows 和 Linux 运行。DbGate 在 Mac、Windows 和 Linux 运行。移动网页版只是计划中。"
+    },
+    "cmp:tableplus:fb[0].love": {
+      "h": "1d3fa127493b",
+      "t": "**人们喜欢 TablePlus 的外观和它给人的快速感。** 有几个人很高兴能一次性付费并留住它。"
+    },
+    "cmp:tableplus:fb[0].miss": {
+      "h": "f7d277b57499",
+      "t": "**免费版的限制让一些人不满。** 其他人希望像在电子表格里那样操作单元格，Mac 版 TablePlus 现在让你能选中、复制和粘贴一整块。"
+    },
+    "cmp:tableplus:fb[0].q[0].text": {
+      "h": "65a167ec0b46",
+      "t": "我用 TablePlus 好几年了，真的喜欢。设计得好，又快。"
+    },
+    "cmp:tableplus:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[0].q[1].text": {
+      "h": "c1cd4964fa8e",
+      "t": "我以前很喜欢 TablePlus。最喜欢的是能把查询接到图表上。"
+    },
+    "cmp:tableplus:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:tableplus:fb[0].q[2].text": {
+      "h": "a9de117e1683",
+      "t": "免费版有限制挺烦人的（同时能开多少标签页），但如果你只是起步，足够用了。"
+    },
+    "cmp:tableplus:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[1].love": {
+      "h": "55295985fec4",
+      "t": "**人们喜欢一个免费应用就能打开他们拿到的任何数据库。** 有几个人称赞了它的结构图，还有几个人喜欢它保护在线数据的方式。"
+    },
+    "cmp:tableplus:fb[1].miss": {
+      "h": "17b344128cba",
+      "t": "**DBeaver 可能显得杂乱。** 人们抱怨弹窗和太多点击。有人觉得它过时了。"
+    },
+    "cmp:tableplus:fb[1].q[0].text": {
+      "h": "015f05e9dd2e",
+      "t": "在一个文档很少的项目里，把它指向预发布数据库，能可视化各个实体间的关系，真是太让人愉快了。"
+    },
+    "cmp:tableplus:fb[1].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:tableplus:fb[1].q[1].text": {
+      "h": "df3b1d3690c0",
+      "t": "我算是基本不再犯无法挽回的错误了。"
+    },
+    "cmp:tableplus:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[1].q[2].text": {
+      "h": "7a5c9de539f1",
+      "t": "做点基础的事要点一百万次点击"
+    },
+    "cmp:tableplus:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[1].q[3].text": {
+      "h": "227c20f09665",
+      "t": "完全躲不掉那些烦人的弹窗。"
+    },
+    "cmp:tableplus:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:tableplus:trial.summary": {
+      "h": "c6661f182e6a",
+      "t": "在 MySQL 上，TablePlus 加载 50,000 行不到一秒，DBeaver 约 21 秒。两百万行 CSV 导出上 DBeaver 快了约 22 秒。"
+    },
+    "cmp:tableplus:trial.method": {
+      "h": "2497bb486b07",
+      "t": "2026 年 12 月 24 日 · 我们在同一个 MySQL 8.4.9 数据库上计时了四项工作：运行联接、加载 50,000 行、把 2,000,000 行导出为 CSV、列出 5,000 张表。我们没有计时启动应用、输入查询、编辑数据或其他数据库。TablePlus 27.6.0 免费版和 DBeaver 26.3.1 运行在一台 MacBook Pro 上，M2 Pro、16 GB、macOS 26.5.2。三轮，轮流先行。每次计时从我们的点击或按键开始，到结果出现在屏幕上为止，导出则到文件完成为止。TablePlus 用的是允许两个标签页的免费版。测试前我们关了它的自动更新。TablePlus 没有行数限制，DBeaver 设为最多加载 50,000 行。列出 5,000 张表那项工作开始前，两个应用都已连上数据库。选择导出选项和输入文件名不计入时间。这样每份导出少了 TablePlus 约 9 秒、DBeaver 约 14 秒，包括我们自己的检查。导出在文件完成时结束，而不是应用显示提示时。两个文件大小相差约 2%，因为 DBeaver 给日期和列名加引号。两者都有正确的 2,000,000 行。第 2 和第 3 轮中，检查图片里的一个遮盖挡住了 DBeaver 结果的一小部分，第一位读者在两张图上无法决定。按我们的规则，第二位读者接受了它们。实际中，一项 TablePlus 工作的结尾附近图片间隔太远。我们为那项工作重复了练习，不是计入的轮次。我们一步中只检查了一次。"
+    },
+    "cmp:tableplus:trial.gn[DBeaver]": {
+      "h": "aee596e9ecf0",
+      "t": "DBeaver 的速度评分来自我们与 DataGrip 的 PostgreSQL 测试。TablePlus 旁的时间来自 MySQL。"
+    },
+    "gr:alternatives/tableplus:DBeaver:Compatibility.s": {
+      "h": "82b2f67a1c1f",
+      "t": "三者都能连到你已有的数据库。我们还没有测试已保存的连接、查询和设置搬过来效果怎么样。"
+    },
+    "gr:alternatives/tableplus:DBeaver:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/tableplus:TablePlus:Compatibility.s": {
+      "h": "82b2f67a1c1f",
+      "t": "三者都能连到你已有的数据库。我们还没有测试已保存的连接、查询和设置搬过来效果怎么样。"
+    },
+    "gr:alternatives/tableplus:TablePlus:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/tableplus:DbGate:Compatibility.s": {
+      "h": "82b2f67a1c1f",
+      "t": "三者都能连到你已有的数据库。我们还没有测试已保存的连接、查询和设置搬过来效果怎么样。"
+    },
+    "gr:alternatives/tableplus:DbGate:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/tableplus:DbGate:User feedback.s": {
+      "h": "7440e7dc8f18",
+      "t": "我们还没有核实 DbGate 评分用户反馈所需的 40 条一手意见。"
+    },
+    "gr:alternatives/tableplus:DbGate:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告太少"
+    }
+  }
+}

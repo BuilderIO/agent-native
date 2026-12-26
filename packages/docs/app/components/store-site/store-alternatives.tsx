@@ -150,7 +150,24 @@ type Page = ReturnType<typeof comparisonPage> & {
     | undefined;
   timedVersions?: Trial["timedVersions"];
   speedNotes?: readonly string[];
+  stage2?: {
+    words: ReturnType<typeof alternativesGuide>;
+    original: ReturnType<typeof originalGuide>;
+    questions?: ReturnType<
+      typeof import("./store-comparison-questions").questionsFor
+    >;
+    verdict?: string;
+    method?: string;
+    gridIntro?: string;
+    links?: { label: string; href: string }[];
+  } | null;
 };
+const isRich = (page: Page) => page.locale === "en-US" || Boolean(page.stage2);
+const pageWords = (page: Page, slug: string) =>
+  page.stage2?.words ??
+  (page.locale === "en-US" ? alternativesGuide(slug) : undefined);
+const pageOriginal = (page: Page, slug: string) =>
+  page.stage2?.original ?? originalGuide(slug);
 const panel =
   "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
 const title =
@@ -760,7 +777,7 @@ function heroWindows({
         name: originalName,
         icon: brandIcon(slug),
         clip: undefined,
-        slide: originalGuide(slug)?.window ?? words.original.slides?.[0],
+        slide: pageOriginal(page, slug)?.window ?? words.original.slides?.[0],
         caption: undefined,
       },
     ];
@@ -993,8 +1010,8 @@ function originalSection(
   page: Page,
   { captures, decision, displayName }: ReturnType<typeof guideScreens>,
 ) {
-  if (page.locale !== "en-US") return [];
-  const text = alternativesGuide(guide.slug)?.original;
+  if (!isRich(page)) return [];
+  const text = pageWords(page, guide.slug)?.original;
   const slides =
     text?.slides ??
     captures.get(displayName(guide.name)) ??
@@ -1054,7 +1071,7 @@ function AppSections({
   const path = useStorePath();
   const t = useT();
   const english = page.locale === "en-US";
-  const words = english ? alternativesGuide(guide.slug) : undefined;
+  const words = pageWords(page, guide.slug);
   const { captures, displayName, highlight, reference, decision } = screens;
   const sections = [
     ...inPageOrder(
@@ -1159,7 +1176,7 @@ function AppSections({
         const own = id === "original" ? grades[0] : graded;
         const interfaceLink =
           english && id === "original"
-            ? originalGuide(guide.slug)?.interfaceLink
+            ? pageOriginal(page, guide.slug)?.interfaceLink
             : undefined;
         // Reading on is on the left, getting the app on the right.
         const actions = (
@@ -1258,7 +1275,7 @@ function AppSections({
             {text?.review ? (
               <AppReview
                 text={{ ...text.review, intro: text.intro }}
-                slides={slides}
+                slides={gallery}
                 grades={
                   own && (
                     <PreviewGrades
@@ -1269,7 +1286,7 @@ function AppSections({
                       reports={reports}
                       results={page.scores}
                       taskLabels={
-                        originalGuide(guide.slug)?.performance?.shortLabels
+                        pageOriginal(page, guide.slug)?.performance?.shortLabels
                       }
                     />
                   )
@@ -1380,7 +1397,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     page,
   });
   const single = apps.length === 1;
-  const original = originalGuide(guide.slug);
+  const original = pageOriginal(page, guide.slug);
   const scores = page.scores ?? [];
   const additional = page.fieldwork?.additionalTrials ?? [];
   const extra = additional.at(0);
@@ -1389,12 +1406,13 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   if (apps.length > 0 && !primary)
     throw new Error("Missing comparison items for " + guide.slug);
   const verdict =
+    page.stage2?.verdict ??
     page.reading?.takeaway ??
     (page.locale === "en-US" ? recommendationFor(guide.slug) : undefined);
   const group = page.locale === "en-US" && groupReport(guide.slug);
   const desktopEditors = Boolean(group && guide.slug === "vs-code");
-  const english = page.locale === "en-US";
-  const words = english ? alternativesGuide(guide.slug) : undefined;
+  const english = isRich(page);
+  const words = pageWords(page, guide.slug);
   const psds = decision && guide.slug === "photoshop";
   const sharing = psds ? undefined : words?.compatibility;
   const files = Boolean(psds || sharing);
@@ -1413,7 +1431,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   );
   const options = inPageOrder(
     guide.slug,
-    [...apps, ...((english && alternativesGuide(guide.slug)?.outside) || [])],
+    [...apps, ...((english && words?.outside) || [])],
     page.orders,
   ).map((app) =>
     appGrades(
@@ -1472,9 +1490,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <p className={intro}>
             <Highlights
               text={
-                (page.locale === "en-US"
-                  ? alternativesGuide(guide.slug)?.lead
-                  : undefined) ??
+                words?.lead ??
                 page.choice?.lead ??
                 page.reading?.lead ??
                 page.description
@@ -1625,9 +1641,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <DiagramTrial reverse={page.reverse} />
         )}
       {desktopEditors && <EditorTiming />}
-      {original?.performance &&
-      page.locale === "en-US" &&
-      page.fieldwork?.trial ? (
+      {original?.performance && english && page.fieldwork?.trial ? (
         <EditorPerformance
           trial={page.fieldwork.trial}
           extras={page.fieldwork.additionalTrials ?? []}
@@ -1912,7 +1926,13 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           text={verdict}
         />
       )}
-      {page.locale === "en-US" && <ComparisonQuestions slug={guide.slug} />}
+      {english && (
+        <ComparisonQuestions
+          slug={guide.slug}
+          items={page.stage2?.questions}
+          heading={page.locale === "en-US" ? undefined : t("section.questions")}
+        />
+      )}
       {!decision && page.choice && primary && (
         <>
           <Link
@@ -1955,19 +1975,25 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               </Link>
             ))}
             {english &&
-              (guideData(guide.slug)?.links ?? []).map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {item.label}
-                </a>
-              ))}
+              (page.stage2?.links ?? guideData(guide.slug)?.links ?? []).map(
+                (item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {item.label}
+                  </a>
+                ),
+              )}
           </nav>
           {english &&
-            (guideData(guide.slug)?.method ?? page.originalScores?.standard)
+            (
+              page.stage2?.method ??
+              guideData(guide.slug)?.method ??
+              page.originalScores?.standard
+            )
               ?.split("\n\n")
               .map((paragraph) => (
                 <p key={paragraph} className="m-0 max-w-[80ch] leading-relaxed">

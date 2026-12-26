@@ -1,0 +1,816 @@
+{
+  "units": {
+    "alt:figma:lead": {
+      "h": "943e74dea481",
+      "t": "プロジェクトをまたいでデザインライブラリを共有するチームには、Figma が依然として優位です。1人での作業では、選択肢はオフラインでプロトタイプを作るか、.fig ファイルを直接編集するかに絞られます。"
+    },
+    "alt:figma:overview": {
+      "h": "c1a8a5113e11",
+      "t": "デザインファイルではなく動作するウェブページが必要なら、Agent-Native Design は異なるアプローチを取ります。"
+    },
+    "alt:figma:orig.intro": {
+      "h": "e773940ebf74",
+      "t": "デザインへのリンクを共有でき、みんなが同じファイルで作業します。"
+    },
+    "alt:figma:orig.slides[0].alt": {
+      "h": "02d134c92b54",
+      "t": "Figma で開いたデジタルウォレットのウェブページ。左にページとレイヤー、右にページ設定があります。"
+    },
+    "alt:figma:orig.slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:orig.slides[1].alt": {
+      "h": "f9ab1432aef6",
+      "t": "Figma で選択された Download PDF ボタンと、右側のそのコンポーネント設定。"
+    },
+    "alt:figma:orig.slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:orig.slides[2].alt": {
+      "h": "512c61e79bc8",
+      "t": "Figma で選択されたページ見出しと、右側のそのテキストスタイル。"
+    },
+    "alt:figma:orig.slides[2].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:orig.rev.intro": {
+      "h": "970861fbe913",
+      "t": "Figma はチーム全員の画面を1つの共有ファイルに置きます。**作業を誰かに送るということはリンクを送るということです。**"
+    },
+    "alt:figma:orig.rev.good[0]": {
+      "h": "fb60cdfb9148",
+      "t": "**みんなが同じデザインを見ます。** 対象のボタンを直接コメントでき、最新版がどれか尋ねる人は誰もいません。"
+    },
+    "alt:figma:orig.rev.good[1]": {
+      "h": "ef75f9137902",
+      "t": "**ボタンを一度変更すればどこでも変わります。** ファイル内のすべてのコピーが元に従いますし、有料プランではファイル間で共有できます。大きなプロダクトでも一貫した見た目を保ちます。"
+    },
+    "alt:figma:orig.rev.good[2]": {
+      "h": "d69ab4d8118d",
+      "t": "**クライアントはスマホで試せます。** 画面をリンクしてプロトタイプを送ってください。インストールなしでタップして進めます。"
+    },
+    "alt:figma:orig.rev.bad[0]": {
+      "h": "e44bb68b4242",
+      "t": "**請求はチームと一緒に大きくなります。** Professional プランの Full シートは年額課金で月額 $16、月額課金なら $20 です。Organization では年額課金で $55 です。"
+    },
+    "alt:figma:orig.rev.bad[1]": {
+      "h": "18e5ba3a4046",
+      "t": "**以前より覚えるのが難しくなりました。** 定期ユーザーの1人は、簡単な作業が今はいくつものメニューの奥にあると述べています。素早いスケッチだけで済むなら、多く感じられることがあります。"
+    },
+    "alt:figma:orig.rev.bad[2]": {
+      "h": "b46b466bb71d",
+      "t": "**ファイルは Figma と一緒に暮らします。** コピーを1ファイルずつ保存できますが、コメントと古いバージョンは残ります。他人のファイルであれば、その人がコピーをブロックできます。"
+    },
+    "alt:figma:orig.rev.q[0].text": {
+      "h": "8f298a62432e",
+      "t": "…Figma の共同作業機能はかけがえのないもので、私たちは何にでも使っています。"
+    },
+    "alt:figma:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:figma:orig.rev.q[1].text": {
+      "h": "e20514c5c94a",
+      "t": "簡単な作業でも今はいくつものメニューをたどる必要があり、新規ユーザーには学習曲線が険しい…"
+    },
+    "alt:figma:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:figma:orig.rev.link": {
+      "h": "20ff9c696695",
+      "t": "Figma を見る"
+    },
+    "alt:figma:orig.rev.qa[0].q": {
+      "h": "35559d971b07",
+      "t": "クライアントは私の Figma デザインを見るためにお金を払う必要がありますか？"
+    },
+    "alt:figma:orig.rev.qa[0].a": {
+      "h": "3b23d1215bf8",
+      "t": "いいえ。見るだけ、コメントだけの人は無料です。料金が発生するのはデザインする人と、完全な受け渡しツールが必要な開発者です。"
+    },
+    "alt:figma:orig.rev.qa[0].sources[0]": {
+      "h": "6771db8dcd98",
+      "t": "Figma の料金"
+    },
+    "alt:figma:orig.rev.qa[1].q": {
+      "h": "d179c0937a4b",
+      "t": "インターネットなしで Figma を使えますか？"
+    },
+    "alt:figma:orig.rev.qa[1].a": {
+      "h": "91c532ef4a90",
+      "t": "いいえ。1日分の作業としてはできません。すでに開いているファイルの編集は続けられ、再接続すると追いつきます。Figma は完全なオフライン モードの予定はないと述べています。"
+    },
+    "alt:figma:orig.rev.qa[1].sources[0]": {
+      "h": "dee4101da1d8",
+      "t": "オフラインでの作業についての Figma の説明"
+    },
+    "alt:figma:orig.rev.qa[2].q": {
+      "h": "cf6747d46337",
+      "t": "Figma の無料プランは1人にとって十分ですか？"
+    },
+    "alt:figma:orig.rev.qa[2].a": {
+      "h": "a4597f2865b2",
+      "t": "はい。学習や小さな仕事には十分です。ドラフトは好きなだけ持てます。共有チームフォルダはデザインファイル3件までです。"
+    },
+    "alt:figma:orig.rev.qa[2].sources[0]": {
+      "h": "6771db8dcd98",
+      "t": "Figma の料金"
+    },
+    "alt:figma:app:figcraft.intro": {
+      "h": "f4f35d8da60d",
+      "t": "FigCraft はオフラインでデザインでき、アカウントなしで画面をリンクしてクリックできるプロトタイプを作れます。"
+    },
+    "alt:figma:app:figcraft.slides[0].alt": {
+      "h": "f2b03ef2bd4c",
+      "t": "First light という名のフラットなポスターがある FigCraft。紫の丘の後ろに黄色い太陽があります。ポインターが太陽を空へドラッグし、次に丘の後ろへ戻します。"
+    },
+    "alt:figma:app:figcraft.slides[0].caption": {
+      "h": "577691db5e89",
+      "t": "Mod を組み込んだ私たち自身のビルドです。"
+    },
+    "alt:figma:app:figcraft.slides[0].clip.alt": {
+      "h": "f2b03ef2bd4c",
+      "t": "First light という名のフラットなポスターがある FigCraft。紫の丘の後ろに黄色い太陽があります。ポインターが太陽を空へドラッグし、次に丘の後ろへ戻します。"
+    },
+    "alt:figma:app:figcraft.slides[0].clip.caption": {
+      "h": "577691db5e89",
+      "t": "Mod を組み込んだ私たち自身のビルドです。"
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "7a6a036a9def",
+      "t": "FigCraft の長方形が、角の半径が変わるにつれて鋭い角から丸い角へ、そして再び戻るよう変わります。"
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "7a6a036a9def",
+      "t": "FigCraft の長方形が、角の半径が変わるにつれて鋭い角から丸い角へ、そして再び戻るよう変わります。"
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "1c5d1d3f30e4",
+      "t": "ポスター、プログラムの表紙、チケットが並んだ FigCraft。すべてに北斎の富士山の版画が表示されています。ポスターが選択され、左にページとレイヤー、右にサイズと色があります。"
+    },
+    "alt:figma:app:figcraft.slides[3].alt": {
+      "h": "2ee0c68984a5",
+      "t": "FigCraft の開発者ビューにあるコーヒーアプリの画面。右パネルに選択されたボタンのサイズ、位置、角の半径、色、CSS が表示されています。"
+    },
+    "alt:figma:app:figcraft.rev.intro": {
+      "h": "cf56fec7e611",
+      "t": "**FigCraft ではアカウントなしで描き始められ**、デザインをコンピューター上に保持できます。"
+    },
+    "alt:figma:app:figcraft.rev.good[0]": {
+      "h": "51865fad30c6",
+      "t": "**スケッチ、プロトタイプ作成、開発者への受け渡しが1つの無料アプリにあります。** ドキュメントによれば、画面をリンクしてプロトタイプを作り、開発者にサイズや色、コードを渡せます。"
+    },
+    "alt:figma:app:figcraft.rev.good[1]": {
+      "h": "d2c9a2f84082",
+      "t": "**古いものを失わずに新しいレイアウトを試せます。** FigCraft のドキュメントによれば、同じファイル内に以前のバージョンに名前を付けて保持できます。"
+    },
+    "alt:figma:app:figcraft.rev.good[2]": {
+      "h": "ddcca3419928",
+      "t": "**同じボタンを画面間で再利用できます。** ドキュメントによれば、メインボタンを変更するとそのコピーが更新されます。"
+    },
+    "alt:figma:app:figcraft.rev.bad[0]": {
+      "h": "4745e247d1a7",
+      "t": "**クライアントが見るのはよりシンプルなプロトタイプです。** FigCraft のドキュメントによれば、書き出されたウェブページではスクロールとオーバーレイが省略されます。"
+    },
+    "alt:figma:app:figcraft.rev.bad[1]": {
+      "h": "3e55783cb3e4",
+      "t": "**Get はウェブ版をインストールします。** AI での編集のための Agent タブがほしいなら、FigCraft のデスクトップアプリが必要です。"
+    },
+    "alt:figma:app:figcraft.rev.bad[2]": {
+      "h": "195dc366e5d6",
+      "t": "**Figma プラグインは動きません。** 週末の仕事がその2つや3つに依存しているなら、移る前にそれがない場合の代替を検討してください。"
+    },
+    "alt:figma:app:figcraft.rev.q[0].text": {
+      "h": "66e65187e192",
+      "t": "このツールで過ごした時間のほとんどは、よく使うツールを探し、Figma がそれらを置いている場所で見つけることだった。"
+    },
+    "alt:figma:app:figcraft.rev.q[0].source": {
+      "h": "aa65f4bebea4",
+      "t": "XDA Developers, 2026"
+    },
+    "alt:figma:app:figcraft.rev.qa[0].q": {
+      "h": "eeb584f5c920",
+      "t": "FigCraft から非公開デザインを共有するのは安全ですか？"
+    },
+    "alt:figma:app:figcraft.rev.qa[0].a": {
+      "h": "18d69bc5a398",
+      "t": "非公開の作業はオフラインに保ってください。FigCraft の Share パネルは公開サーバーを提案し、ドキュメントによればファイルは共有を停止した後もそこに残ることがあります。Agent-Native 版はそのサーバーへの接続をブロックします。"
+    },
+    "alt:figma:app:figcraft.rev.qa[0].sources[0]": {
+      "h": "8911fbf7e60e",
+      "t": "FigCraft のプロジェクトページ"
+    },
+    "alt:figma:app:figcraft.rev.qa[1].q": {
+      "h": "87e57b7ca90b",
+      "t": "FigCraft はパターンフィルに対応していますか？"
+    },
+    "alt:figma:app:figcraft.rev.qa[1].a": {
+      "h": "95e363959cea",
+      "t": "一部は可能です。FigCraft でパターンを作れます。独自の注意書きによれば、Figma ファイルを保存するとパターンは省略されます。"
+    },
+    "alt:figma:app:figcraft.rev.qa[1].sources[0]": {
+      "h": "643e226bd21e",
+      "t": "FigCraft が Figma ファイルに保持するもの"
+    },
+    "alt:figma:app:figcraft.rev.qa[2].q": {
+      "h": "d857751a5286",
+      "t": "FigCraft の Agent-Native 版は完全なアプリのすべてを行いますか？"
+    },
+    "alt:figma:app:figcraft.rev.qa[2].a": {
+      "h": "fb1cb28ebffb",
+      "t": "いいえ。Get はウェブ版をインストールします。共有とライブラリのコントロールは表示しますが、Agent-Native 版は外部サーバーへの接続をブロックします。Agent タブを持つのはデスクトップアプリのみです。"
+    },
+    "alt:figma:app:figcraft.rev.qa[2].sources[0]": {
+      "h": "55ed7538e787",
+      "t": "Agent-Native 版が接続できる先"
+    },
+    "alt:figma:app:figcraft.rev.qa[2].sources[1]": {
+      "h": "4be5490fd260",
+      "t": "Agent タブに関する FigCraft の注意書き"
+    },
+    "alt:figma:app:openpencil.intro": {
+      "h": "11d24ed672b6",
+      "t": "OpenPencil は既存の Figma ファイルへの小さな編集に適しています。OpenPencil 0.18.0 のデスクトップアプリでファイルを確認しました。Get は Agent-Native 内にウェブ版をインストールします。"
+    },
+    "alt:figma:app:openpencil.slides[0].alt": {
+      "h": "465b3d864ef8",
+      "t": "キャンバスに並んだ3つのデザインがある OpenPencil。展示プログラム、ポスター、チケットで、すべてに北斎の富士山の版画が表示されています。左にページとレイヤー、右にデザイン設定があります。"
+    },
+    "alt:figma:app:openpencil.slides[0].caption": {
+      "h": "577691db5e89",
+      "t": "Mod を組み込んだ私たち自身のビルドです。"
+    },
+    "alt:figma:app:openpencil.slides[1].alt": {
+      "h": "1618cde744e9",
+      "t": "OpenPencil の作られた Weekend ferry カード。オレンジの Boarding バッジが青になり、元に戻すとオレンジに戻ります。その後バッジとラベルが右へドラッグされて戻ります。"
+    },
+    "alt:figma:app:openpencil.slides[1].clip.alt": {
+      "h": "1618cde744e9",
+      "t": "OpenPencil の作られた Weekend ferry カード。オレンジの Boarding バッジが青になり、元に戻すとオレンジに戻ります。その後バッジとラベルが右へドラッグされて戻ります。"
+    },
+    "alt:figma:app:openpencil.slides[2].alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil の作られた Weekend ferry カード。オレンジの Boarding バッジを選択し、Fill の横のプラスをクリックすると、オレンジを覆う灰色の塗りが追加されます。Edit メニューの Undo でオレンジが戻ります。"
+    },
+    "alt:figma:app:openpencil.slides[2].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil の作られた Weekend ferry カード。オレンジの Boarding バッジを選択し、Fill の横のプラスをクリックすると、オレンジを覆う灰色の塗りが追加されます。Edit メニューの Undo でオレンジが戻ります。"
+    },
+    "alt:figma:app:openpencil.rev.intro": {
+      "h": "597f37456b82",
+      "t": "**OpenPencil は Figma デザインへの小さな編集に適しています。** 見出しを変更し、同じ形式で別コピーを保存できます。クライアントがチェックアウト フロー全体をクリックする必要があれば、別のツールが必要です。"
+    },
+    "alt:figma:app:openpencil.rev.good[0]": {
+      "h": "9a42c69827cc",
+      "t": "**変換手順はありません。** 名前を付けて保存で別の Figma ファイルを作り、元はそのままにします。"
+    },
+    "alt:figma:app:openpencil.rev.good[1]": {
+      "h": "f18a5c95f326",
+      "t": "**AI は選べます。** 開発者はレイヤーの名前変更やコントラストの確認を頼めると述べています。デスクトップアプリは ChatGPT プランを使えますし、ほとんどの他のサービスでは使った分だけ支払うキーが必要です。"
+    },
+    "alt:figma:app:openpencil.rev.good[2]": {
+      "h": "b2c587225c63",
+      "t": "**サインアップなしで参加できます。** リンクを送れば開発者によれば2人でファイルを編集できます。リンクを持つ人は誰でも編集でき、ファイルを持つ人がオンラインの間だけ開きます。Agent-Native 版ではこれが省略されます。"
+    },
+    "alt:figma:app:openpencil.rev.bad[0]": {
+      "h": "bdc27e0ca6c9",
+      "t": "**クライアントはフローをクリックできません。** 画面はまだプロトタイプにリンクできません。フローを提示するなら、それで決まります。"
+    },
+    "alt:figma:app:openpencil.rev.bad[1]": {
+      "h": "0775ccf60ace",
+      "t": "**複雑なデザインは返す前に確認してください。** OpenPencil のガイドによれば、色、テキスト、コンポーネントの一部が変わることがあります。"
+    },
+    "alt:figma:app:openpencil.rev.bad[2]": {
+      "h": "b56128f186ff",
+      "t": "**インポート後にすべての画像を確認してください。** 開いたデザインの1つでは、OpenPencil は2枚の画像の場所に灰色のボックスを表示し、Figma ロゴを省略しました。"
+    },
+    "alt:figma:app:openpencil.rev.bad[3]": {
+      "h": "e7ad3e29ef33",
+      "t": "**新しいテキストスタイルやカラースタイルは作れません。** ファイルにすでに存在するものは使えますし、色とサイズの変数は作れます。置換もありません。ここでデザインシステムを構築するのは手間がかかります。"
+    },
+    "alt:figma:app:openpencil.rev.q[0].text": {
+      "h": "3af85a2bb102",
+      "t": "私は OpenPencil を Figma のドロップイン代替として使っていますが、私のニーズには問題なく動作しています。"
+    },
+    "alt:figma:app:openpencil.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:figma:app:openpencil.rev.q[1].text": {
+      "h": "de4f162dc075",
+      "t": "openpencil を試しましたが、目的に対して非常に遅く、全体的に気が散ります。"
+    },
+    "alt:figma:app:openpencil.rev.q[1].source": {
+      "h": "2cbd504c585d",
+      "t": "Open Source Design forum, 2026"
+    },
+    "alt:figma:app:openpencil.rev.qa[0].q": {
+      "h": "e7f0b53b0172",
+      "t": "OpenPencil というアプリは2つありますか？"
+    },
+    "alt:figma:app:openpencil.rev.qa[0].a": {
+      "h": "bbf10c66723c",
+      "t": "はい。しかも関連はありません。こちらは openpencil.dev で、Figma ファイルに対応しています。もう一方は独自のファイル形式を使うので、ダウンロード前にアドレスを確認してください。"
+    },
+    "alt:figma:app:openpencil.rev.qa[0].sources[0]": {
+      "h": "4c0dd0b5c56c",
+      "t": "2つの OpenPencil についての開発者による解説"
+    },
+    "alt:figma:app:openpencil.rev.qa[1].q": {
+      "h": "60a156e23a7e",
+      "t": "OpenPencil の AI には支払いが必要ですか？"
+    },
+    "alt:figma:app:openpencil.rev.qa[1].a": {
+      "h": "1bb258f69971",
+      "t": "すでに持っているもの次第です。アプリは無料で、AI サービスのキーやコンピューター上のモデルを接続できます。デスクトップアプリは ChatGPT プランやコーディングアシスタントも使えます。OpenPencil のクラウドプランにはクレジットが含まれます。チャットを無視してデザインだけもできます。"
+    },
+    "alt:figma:app:openpencil.rev.qa[1].sources[0]": {
+      "h": "0c0cbbc8e643",
+      "t": "AI サービスについての OpenPencil の説明"
+    },
+    "alt:figma:app:openpencil.rev.qa[1].sources[1]": {
+      "h": "ec1b5048a618",
+      "t": "Figma と比べた OpenPencil"
+    },
+    "alt:figma:app:design.intro": {
+      "h": "8c434da7b745",
+      "t": "私たちのオープンソースアプリ Agent-Native Design はドキュメントによれば説明をウェブページに変えますが、このガイドではテストしていません。"
+    },
+    "alt:figma:app:design.slides[0].alt": {
+      "h": "d0663ca07f58",
+      "t": "Agent-Native Design のフィットネスサイト。左にレイヤー、右にボタンの設定があります。"
+    },
+    "alt:figma:app:design.slides[1].alt": {
+      "h": "c91ef1a9d2b0",
+      "t": "Agent-Native Design のダークテーマの同じフィットネスサイト。"
+    },
+    "alt:figma:app:design.rev.intro": {
+      "h": "27134b3dacfb",
+      "t": "私たちが作る Agent-Native Design は説明からウェブページやアプリを始めるためのものです。ドキュメントによればエージェントが説明を複数のデザインに変え、1つ選んでレイヤーと設定を調整できます。**テストはしていませんが、紙上では古い Figma ファイルの山よりも新しいウェブページやアプリの考えに合います。**"
+    },
+    "alt:figma:app:design.rev.good[0]": {
+      "h": "88fb81e3db58",
+      "t": "**ドキュメントによれば画面は本物のウェブページです**。ボタンやメニューが応答し、プレゼンのときに画面間のリンクが動作します。"
+    },
+    "alt:figma:app:design.rev.good[1]": {
+      "h": "9bdf5dbf84d7",
+      "t": "**問題を指してエージェントに修正を頼めます。** ボタンにコメントをピン留めしてエージェントに送ると、その部分を変更して返信します。"
+    },
+    "alt:figma:app:design.rev.good[2]": {
+      "h": "a94d5fde339f",
+      "t": "**開発者はページの HTML から始められます。** それをコピーしたり、ダウンロードしたり、準備されたプロンプトで独自のコーディングエージェントに渡したりできます。"
+    },
+    "alt:figma:app:design.rev.bad[0]": {
+      "h": "03c2fb9b7d61",
+      "t": "**Figma ファイルは保存できません。** Figma が編集可能なレイヤーとして開く画像形式を書き出せますが、Figma のチームと往復はできません。"
+    },
+    "alt:figma:app:design.rev.bad[1]": {
+      "h": "9f3a8119327c",
+      "t": "**ボタンの共有ライブラリやスタイルはありません。** ボタンを変えてそのコピーが従うのはデザインをアプリ内に保持している場合だけです。そのリンクはデザインが独自のコードにつながると動作しません。"
+    },
+    "alt:figma:app:design.rev.bad[2]": {
+      "h": "b87bef804194",
+      "t": "**インポートした Figma デザインは開かれず、変換されます。** Figma ファイルはウェブページになり、一部の効果は近似され、一部の図形は平らな画像になります。ガイドによれば変更内容のレポートが得られます。"
+    },
+    "alt:figma:app:design.rev.qa[0].q": {
+      "h": "b743436a30e9",
+      "t": "Agent-Native Design では AI を使わなければなりませんか？"
+    },
+    "alt:figma:app:design.rev.qa[0].a": {
+      "h": "b09445d9657b",
+      "t": "ガイドではプロンプトなしで空白ページから始め、フレーム、図形、テキストを自分で描くことが説明されています。ただ、エージェントこそがこれを他と違うものにしています。決して使わないなら、FigCraft の方が知っているものに近いでしょう。"
+    },
+    "alt:figma:app:design.rev.qa[0].sources[0]": {
+      "h": "bfcb149361cb",
+      "t": "Agent-Native Design の機能"
+    },
+    "alt:figma:app:design.rev.qa[1].q": {
+      "h": "053f4d591cb2",
+      "t": "Agent-Native Design は無料ですか？"
+    },
+    "alt:figma:app:design.rev.qa[1].a": {
+      "h": "ed01c63e3c01",
+      "t": "はい。まずは無料です。アプリはオープンソースで、ホスト版には1日の上限までの無料 AI クレジットが付きます。独自の AI キーを使えます。"
+    },
+    "alt:figma:app:design.rev.qa[1].sources[0]": {
+      "h": "56fb78654bb7",
+      "t": "Agent-Native Design のリリースノート"
+    },
+    "alt:figma:app:design.rev.qa[2].q": {
+      "h": "9c513746d92e",
+      "t": "Figma デザインを Agent-Native Design に持ち込めますか？"
+    },
+    "alt:figma:app:design.rev.qa[2].a": {
+      "h": "64ac49242ef3",
+      "t": "ガイドには3つの方法が挙げられています。Figma リンクを貼る、フレームをコピーして貼る、ファイルをインポートする、です。非常に大きなファイルはコンピューターからインポートできないと述べているので、代わりにリンクを使ってください。"
+    },
+    "alt:figma:app:design.rev.qa[2].sources[0]": {
+      "h": "bfcb149361cb",
+      "t": "Agent-Native Design の機能"
+    },
+    "alt:figma:compat.heading": {
+      "h": "2d04ec0f200d",
+      "t": "デザインを Figma の相手へ送り返せますか？"
+    },
+    "alt:figma:compat.evidence": {
+      "h": "e818ccb1977c",
+      "t": "Figma ファイルに関する OpenPencil の注意書き"
+    },
+    "alt:figma:compat.table.takeaway": {
+      "h": "e229ea36f9f3",
+      "t": "元のファイルを保持し、返ってきたコピーを Figma で確認してください。"
+    },
+    "alt:figma:compat.table.caption": {
+      "h": "f795a2af7bd3",
+      "t": "結果は各開発者のドキュメントによるものです。Agent-Native Design での Figma のインポートはテストしていません。"
+    },
+    "alt:figma:compat.table.col[0]": {
+      "h": "844aff77e67b",
+      "t": "Figma への保存"
+    },
+    "alt:figma:compat.table.col[1]": {
+      "h": "5bc05936d0ea",
+      "t": "クリックできるプロトタイプ"
+    },
+    "alt:figma:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "想定されること"
+    },
+    "alt:figma:compat.table.row[0].c[0]": {
+      "h": "1afd1f2f4971",
+      "t": "書き出しではパターンが省略されます"
+    },
+    "alt:figma:compat.table.row[0].c[1]": {
+      "h": "91673fb746b0",
+      "t": "再生可能、よりシンプル"
+    },
+    "alt:figma:compat.table.row[0].c[2]": {
+      "h": "bb5341f2c9c3",
+      "t": "Figma への書き出しではパターンフィル、コメント、開発者向けメモが省略されます。書き出されたウェブページではスクロールとオーバーレイが省略されます。"
+    },
+    "alt:figma:compat.table.row[1].c[0]": {
+      "h": "433a21e503da",
+      "t": "複雑なデザインが変わることがあります"
+    },
+    "alt:figma:compat.table.row[1].c[1]": {
+      "h": "7f40110dcbd0",
+      "t": "画面はまだリンクできません"
+    },
+    "alt:figma:compat.table.row[1].c[2]": {
+      "h": "cee051241902",
+      "t": "名前を付けて保存で変換なしの別の Figma ファイルを作ります。複雑なデザインでは色、テキスト、コンポーネントの一部が変わることがあります。"
+    },
+    "alt:figma:compat.table.row[2].c[0]": {
+      "h": "9edbe9696899",
+      "t": "Figma ファイルの保存なし"
+    },
+    "alt:figma:compat.table.row[2].c[1]": {
+      "h": "3f083d0a0463",
+      "t": "ドキュメント記載、未テスト"
+    },
+    "alt:figma:compat.table.row[2].c[2]": {
+      "h": "d44d1bfddbcc",
+      "t": "Figma が編集可能なレイヤーとして開ける画像を書き出します。往復できる Figma ファイルではありません。エフェクトはインポート時に近似されます。"
+    },
+    "alt:figma:cred[0].text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:cred[1].text": {
+      "h": "590b4919ffe0",
+      "t": "FigCraft と OpenPencil の画像：Mod を組み込んだ私たち自身のビルドです。"
+    },
+    "orig:figma:plans": {
+      "h": "dcdc412d4f4c",
+      "t": "Figma の無料プランには無制限のドラフトと、1日分の AI クレジットが含まれます。Professional プランの Full デザインシートは **年額課金で月額 $16、月額課金なら $20** です。Developer シートは $12 または $15、Collab シートは $3 または $5 です。Full シートは Organization で $55、Enterprise で $90 で、いずれも年額課金です。閲覧とコメントだけの人は無料です。2026年12月に確認しました。"
+    },
+    "orig:figma:guideLink": {
+      "h": "691a7b678b43",
+      "t": "無料の Figma 代替を比較する"
+    },
+    "orig:figma:win.alt": {
+      "h": "23958de20687",
+      "t": "Figma で開いたデジタルウォレットのウェブページ。左にレイヤー、右にページ設定があります。"
+    },
+    "orig:figma:slides[0].alt": {
+      "h": "715dacfd0a02",
+      "t": "Figma で開いたデジタルウォレットのウェブページ"
+    },
+    "orig:figma:slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:slides[1].alt": {
+      "h": "f9ab1432aef6",
+      "t": "Figma で選択された Download PDF ボタンと、右側のそのコンポーネント設定。"
+    },
+    "orig:figma:slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:slides[2].alt": {
+      "h": "512c61e79bc8",
+      "t": "Figma で選択されたページ見出しと、右側のそのテキストスタイル。"
+    },
+    "orig:figma:slides[2].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:ch[0].fit": {
+      "h": "db990fde3454",
+      "t": "オープンソースのデザインサーバーとプロトタイプがほしいチーム向け"
+    },
+    "orig:figma:perf.summary": {
+      "h": "7b69ff45fc48",
+      "t": "FigCraft は大きなデザインを約1.5秒で開き、OpenPencil は約12.6秒かかりました。ページ全体のコピーに FigCraft は0.6秒、OpenPencil は4.5秒かかり、1フレームを大きな PNG として書き出すには1.2秒対2秒でした。最も差が分かるのは大きなファイルをあけるときです。これはレイヤー9,704個のデザインだったので、小さなファイルではもっと近くなるかもしれません。FigCraft はレンタル Mac 上のコピーからブラウザで動作したので、時間にはウェブアプリの読み込みは含まれません。Figma と Agent-Native Design はこのテストに入っていません。"
+    },
+    "orig:figma:perf.scope": {
+      "h": "4caf44f3fb55",
+      "t": "1つのデザインでの3つの作業の中央値 · 2026年12月25日"
+    },
+    "orig:figma:perf.method": {
+      "h": "8deb3152cb41",
+      "t": "2026年12月25日に OpenPencil 0.18.0 (Mac アプリ) と FigCraft 0.20.0 (Chrome 159) を、インターネットに接続せず、同じ Mac mini (M4、10コア、メモリ16 GB、macOS 26.6.2) で計測しました。どちらもレイヤー9,704個と画像36枚の同じ公開デザインを開きました。各アプリはすべての作業を3回行いました。OpenPencil の開く時間には幅があったので、両方のアプリでもう2回ずつデザインを開きました。中央の時間を採用します。各アプリには作業ごとに減点なしで0.1秒が与えられます。"
+    },
+    "orig:figma:perf.limits": {
+      "h": "3a7538203c91",
+      "t": "開く作業はファイルを渡した時点 (19.6 MB、画像36枚) からページが完全に描かれるまでです。複製は Cmd+D からコピー両方が描かれ、ウィンドウ内に変化がなくなった時点までです。書き出しは2つの待ち時間の合計です。Export からアプリの書き出しウィンドウが現れるまでと、保存クリックからファイルが書き込まれるまでです。OpenPencil の最初の開く作業は15.8秒、その後の4回は12.4秒から12.7秒でした。OpenPencil は Mac にないフォント5件を置換しました。FigCraft は一部のベクトル線スタイルと画像フィルターを近似しました。デザインの75個のオブジェクトのうち5個は非表示です。OpenPencil も複製しますが、FigCraft は省略します。FigCraft はロックされたオブジェクト23個もスキップするはずだったので、計測外で先にロックを解除しました。別担当者が時間を知らずに、両方のアプリのページ全体とフレーム5件の画像を比べました。画像を見る限り、何も欠けていませんでした。私たちはウィンドウの画像から計測します。FigCraft の画像はファイルを開いている間に最大0.9秒間隔で現れたので、表示時間よりも少し早く終わっていたかもしれません。最も早い可能な時点で数えても、両方の文字評価は変わりません。どのラウンドを1つ外しても、FigCraft は3つの作業すべてで速く、両方の文字評価は変わりません。作業前にアプリが前面にあることは確認しましたが、画面全体を通しては記録していないので、短い中断に気づいていなかった可能性があります。"
+    },
+    "orig:figma:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "cmp:figma:gridIntro": {
+      "h": "79c7e9b23d00",
+      "t": "**4つすべてが日常の描画をカバーします**。図形、コメント、内容が変わるとデザインのサイズを変える自動レイアウトです。チームがライブラリを共有したりプラグインに頼ったりする場合に Figma が抜けます。無料アプリの中では最大の差はプロトタイプです。OpenPencil はまだ画面をリンクできません。"
+    },
+    "cmp:figma:takeaway": {
+      "h": "f507a6605a46",
+      "t": "**1人でデザインするなら可能です。** 新しい作業は FigCraft で始め、送り返さなければならない Figma ファイルには OpenPencil を使ってください。チームがライブラリを共有し、プラグインに依存し、1日中ファイルを回しているなら Figma に留まってください。"
+    },
+    "cmp:figma:method": {
+      "h": "9eb842e74ed0",
+      "t": "FigCraft の機能スコアは、そのデスクトップアシスタントと独自の AI アカウントの接続に半分の点を与えます。\n\n機能は各プロジェクトのドキュメントから得ており、言及する場合はアプリを試したことから得ています。FigCraft 0.20.0 のウェブ版では Share、ライブラリ、Publish、Agent のコントロールを確認しました。その他の FigCraft 機能はドキュメントから得ています。OpenPencil の機能はそのドキュメントと Agent-Native 版の設定から評価しました。Get は FigCraft のウェブ版をインストールします。デスクトップアプリだけができることは部分対応として数えます。私たち自身のアプリ Agent-Native Design は、そのドキュメントと再利用可能なコンポーネントに関する公開コードとテストから評価しました。そのデザイン ツールは試していません。機能スコアはアプリがリストのうちカバーする割合で、部分対応は半分として数えます。\n\n同じ Figma デザイン21件を各エディターで試しました。OpenPencil 0.18.0 は Mac アプリからコピー20件を返しました。1つのデザインは Linux デスクトップアプリでタイムアウトし、その繰り返しはカウントから除外しました。FigCraft はコピー19件を返し、デザイン2件のインポート中にクラッシュしました。Figma は返されたコピー39件すべてを修復なしで開きました。各コピーで変更した見出しは入力した通りで、正しい場所にあり、編集可能でした。\n\nその編集を除き、Figma で確認したビューは OpenPencil のコピー20件中19件と FigCraft のコピー19件中5件で元と一致しました。デザインが他のエディターで最初にどう見えたかを判断できたのは OpenPencil のコピー20件中11件と FigCraft のコピー19件中6件だけでした。その最初のビューのすべてで違いが見えました。スクリーンショットが元のデザインを十分に示して互換性を評価したり、デザインがどちらでも正しく見える頻度を述べたりするには少なすぎました。Get がインストールする Agent-Native Design の版で Figma デザインをテストしてもいません。Figma は自身の形式の基準なので、別にテストはしませんでした。総合では満点として数えます。\n\n元のファイルと返されたコピーは、Figma のフォントヘルパーを動作させた Safari で確認しました。設定でデスクトップのサインインを完了できなかったため Safari を使いました。2つのデザインでは、編集に使った Mac と確認に使った Mac で Avenir と Avenir Next のバージョンが異なりました。\n\n開発は最初の公開リリース以降、公開リリースがあった完全な暦月の割合で、最大で過去12か月を数えます。完全な月が6か月未満のアプリは、最初のリリース後少なくとも2週間間隔で公開アップデートも2回必要です。FigCraft は2026年10月に最初に公開されたので、その評価は完全な月1か月をカバーします。\n\n各アプリのユーザー評価の出典はレポートと一緒に挙げています。評価はポジティブなレポートの割合で、混合レポートは半分として数え、アプリが評価を得るには40件のレポートが必要です。OpenPencil と Agent-Native Design については十分なレポートを検証していません。GitHub に報告された問題は評価に数えません。"
+    },
+    "cmp:figma:row:open-figma.note": {
+      "h": "d4b4473119be",
+      "t": "FigCraft と OpenPencil はローカルの Figma ファイルを開けますが、デザインの一部が変わることがあります。デザインと照らして確認できるよう元を保持してください。Agent-Native Design は Figma ファイルをウェブページに変えるので、一部の効果は近似されます。"
+    },
+    "cmp:figma:row:shape-tools.note": {
+      "h": "f0a42d8fd170",
+      "t": "4つすべてが長方形、楕円、直線、カスタム図形を描けます。"
+    },
+    "cmp:figma:row:components.note": {
+      "h": "9078f793f481",
+      "t": "メインボタンを変更すると、Figma、FigCraft、OpenPencil ではそのコピーが従います。Agent-Native Design では、元の色を変更すると独自の色を持たないリンク済みコピーが更新されます。これはアプリ内に保持されたデザインでのみ直接動作します。アプリの公開コードとテストで確認しましたが、試してはいません。"
+    },
+    "cmp:figma:row:auto-layout.note": {
+      "h": "c1146ade98f2",
+      "t": "4つすべてが内容の変化に応じてデザインのサイズと間隔を変えられます。"
+    },
+    "cmp:figma:row:live-editing.note": {
+      "h": "4693a8559065",
+      "t": "FigCraft はライブセッションをプレビューと呼んでいます。コードでアカウントなしに参加できます。OpenPencil はリンクからライブルームを開き、こちらもアカウントなしです。両方の Agent-Native 版ではこれが省略されます。FigCraft には Share ボタンがありますが、セッションに必要なサーバーへ到達できません。Agent-Native Design のリリースノートによれば、他の人の編集が開いているデザインに表示されます。無料アプリのどれでもライブセッションは試していません。"
+    },
+    "cmp:figma:row:comments.note": {
+      "h": "75d990739675",
+      "t": "4つすべてが意図した箇所にコメントをピン留めできます。"
+    },
+    "cmp:figma:row:prototypes.note": {
+      "h": "45d6808d5894",
+      "t": "FigCraft のドキュメントは画面のリンクとプロトタイプの再生を説明しています。OpenPencil はまだ1つの画面を別の画面にリンクできませんが、スイッチのような単体のコンポーネントは応答できます。Agent-Native Design はウェブページを作り、ドキュメントによればプレゼン時に画面間のリンクが動作します。"
+    },
+    "cmp:figma:row:libraries.note": {
+      "h": "12164b6f455f",
+      "t": "共有ライブラリによりすべてのファイルが同じボタンとスタイルを使えます。FigCraft はサーバー経由でチームアカウントなしにライブラリを共有します。OpenPencil では、他の人は設定したストレージやクラウドサービスを通してのみあなたのものを使えます。Agent-Native 版ではこれが省略されます。FigCraft はライブラリのコントロールを表示しますが、サーバーに接続できません。OpenPencil はライブラリを自分のコンピューター上に保持します。Agent-Native Design にはデザイン間でパーツを共有するライブラリがありません。"
+    },
+    "cmp:figma:row:version-history.note": {
+      "h": "ca1486c9ac3b",
+      "t": "FigCraft のドキュメントによれば、独自のファイル内に名前付きバージョンを保持します。OpenPencil のバージョン履歴はクラウドサービスのファイルに限られ、そこではまだプレビューです。Agent-Native Design は見て復元できるスナップショットを保存します。"
+    },
+    "cmp:figma:row:handoff.note": {
+      "h": "5ff37fe38bea",
+      "t": "誰でも無料で Figma のサイズを確認し、コードをコピーできますし、完全な Dev Mode には Dev もしくは Full シートが必要です。FigCraft には寸法、メモ、コードがありますが、Dev Mode ツールすべてではありません。OpenPencil のドキュメントは HTML、React、Vue をコードの選択肢として挙げています。完全なインスペクト ビューはありません。Agent-Native Design は選択したもののサイズ、スタイル、HTML を表示します。"
+    },
+    "cmp:figma:row:save-figma.note": {
+      "h": "ca18c7d6cd32",
+      "t": "FigCraft のドキュメントによれば、その Figma への書き出しではコメント、開発者向けメモ、寸法、パターンフィルが省略されます。OpenPencil のガイドは複雑なデザインが変わることがあると警告しているので、コピーを Figma で確認してください。Agent-Native Design は Figma ファイルではなく、Figma で編集できる画像を書き出します。"
+    },
+    "cmp:figma:row:plugins.note": {
+      "h": "d6b4a4b35d30",
+      "t": "Figma のプラグインは無料アプリのどれでも動きません。FigCraft には独自の小さなプラグインシステムがあります。OpenPencil にはプラグインパネルがありませんが、Figma のプラグインツール向けに書かれたスクリプトを実行できます。"
+    },
+    "cmp:figma:row:ai.note": {
+      "h": "c4de5f8c4942",
+      "t": "Figma の AI にはクレジット上限があり、Agent-Native Design に含まれる AI にも上限があります。FigCraft のデスクトップアプリには Agent タブがありますが、ブラウザ版と Agent-Native 版にはありません。OpenPencil のガイドは AI チャットを説明し、クラウドプランには AI クレジットが含まれます。これらのアシスタントは試していません。Agent-Native Design のエージェントは同じウィンドウで動作します。"
+    },
+    "cmp:figma:row:own-ai.note": {
+      "h": "b925dce96aea",
+      "t": "Figma が独自の AI アカウントで動作するかは確認できませんでした。FigCraft のデスクトップアプリはすでにお金を払っている AI アカウントに接続します。ウェブ版には Agent 設定の背後にアシスタントはなく、アカウントの接続は未テストです。OpenPencil も独自の AI アカウントで動作します。Agent-Native Design のリリースノートによれば、独自の AI キーを使えますし、Claude、ChatGPT、Codex からも到達できます。"
+    },
+    "cmp:figma:row:own-files.note": {
+      "h": "ba275700e4b4",
+      "t": "Figma はファイルをサーバー上に保持します。コメントやバージョン履歴なしでコピーを保存でき、ファイルの所有者は閲覧者がコピーすることを止められます。FigCraft と OpenPencil は通常のファイルをコンピューター上に保持します。Agent-Native Design は私たちのサーバー、または運用するサーバー上にデザインを保持し、ウェブページとしてダウンロードできます。"
+    },
+    "cmp:figma:fb[0].love": {
+      "h": "17913f48126b",
+      "t": "**一緒に作業すること。** ある人は Figma のそのためのツールを「かけがえのない」と呼んでいます。"
+    },
+    "cmp:figma:fb[0].miss": {
+      "h": "53222aab918e",
+      "t": "**よりシンプルなメニュー。** ある人は簡単な作業でも今はいくつものメニューをたどることを意味し、新規ユーザーには覚えるのが難しいと述べています。"
+    },
+    "cmp:figma:fb[0].q[0].text": {
+      "h": "8f298a62432e",
+      "t": "…Figma の共同作業機能はかけがえのないもので、私たちは何にでも使っています。"
+    },
+    "cmp:figma:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:figma:fb[0].q[1].text": {
+      "h": "e20514c5c94a",
+      "t": "簡単な作業でも今はいくつものメニューをたどる必要があり、新規ユーザーには学習曲線が険しい…"
+    },
+    "cmp:figma:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:figma:fb[1].love": {
+      "h": "9b8928f4f045",
+      "t": "**すでに知っているレイアウト。** あるレビュアーはツールを Figma が置いている場所で見つけ続けました。"
+    },
+    "cmp:figma:fb[1].q[0].text": {
+      "h": "66e65187e192",
+      "t": "このツールで過ごした時間のほとんどは、よく使うツールを探し、Figma がそれらを置いている場所で見つけることだった。"
+    },
+    "cmp:figma:fb[1].q[0].source": {
+      "h": "aa65f4bebea4",
+      "t": "XDA Developers, 2026"
+    },
+    "cmp:figma:fb[2].love": {
+      "h": "ac4e0e12413c",
+      "t": "**Figma の代役。** ある人は Figma の代わりに使い、自分のニーズには問題なく動作すると述べています。"
+    },
+    "cmp:figma:fb[2].miss": {
+      "h": "72d8111167ee",
+      "t": "**速度。** ある人は OpenPencil が自分の作業で「非常に遅く」感じたと述べています。"
+    },
+    "cmp:figma:fb[2].q[0].text": {
+      "h": "3af85a2bb102",
+      "t": "私は OpenPencil を Figma のドロップイン代替として使っていますが、私のニーズには問題なく動作しています。"
+    },
+    "cmp:figma:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:figma:fb[2].q[1].text": {
+      "h": "de4f162dc075",
+      "t": "openpencil を試しましたが、目的に対して非常に遅く、全体的に気が散ります。"
+    },
+    "cmp:figma:fb[2].q[1].source": {
+      "h": "2cbd504c585d",
+      "t": "Open Source Design forum, 2026"
+    },
+    "cmp:figma:trial.summary": {
+      "h": "7b69ff45fc48",
+      "t": "FigCraft は大きなデザインを約1.5秒で開き、OpenPencil は約12.6秒かかりました。ページ全体のコピーに FigCraft は0.6秒、OpenPencil は4.5秒かかり、1フレームを大きな PNG として書き出すには1.2秒対2秒でした。最も差が分かるのは大きなファイルをあけるときです。これはレイヤー9,704個のデザインだったので、小さなファイルではもっと近くなるかもしれません。FigCraft はレンタル Mac 上のコピーからブラウザで動作したので、時間にはウェブアプリの読み込みは含まれません。Figma と Agent-Native Design はこのテストに入っていません。"
+    },
+    "cmp:figma:trial.method": {
+      "h": "51aec8440862",
+      "t": "2026年12月25日に OpenPencil 0.18.0 (Mac アプリ) と FigCraft 0.20.0 (Chrome 159) を、インターネットに接続せず、同じ Mac mini (M4、10コア、メモリ16 GB、macOS 26.6.2) で計測しました。どちらもレイヤー9,704個と画像36枚の同じ公開デザインを開きました。各アプリはすべての作業を3回行いました。OpenPencil の開く時間には幅があったので、両方のアプリでもう2回ずつデザインを開きました。中央の時間を採用します。各アプリには作業ごとに減点なしで0.1秒が与えられます。開く作業はファイルを渡した時点 (19.6 MB、画像36枚) からページが完全に描かれるまでです。複製は Cmd+D からコピー両方が描かれ、ウィンドウ内に変化がなくなった時点までです。書き出しは2つの待ち時間の合計です。Export からアプリの書き出しウィンドウが現れるまでと、保存クリックからファイルが書き込まれるまでです。OpenPencil の最初の開く作業は15.8秒、その後の4回は12.4秒から12.7秒でした。OpenPencil は Mac にないフォント5件を置換しました。FigCraft は一部のベクトル線スタイルと画像フィルターを近似しました。デザインの75個のオブジェクトのうち5個は非表示です。OpenPencil も複製しますが、FigCraft は省略します。FigCraft はロックされたオブジェクト23個もスキップするはずだったので、計測外で先にロックを解除しました。別担当者が時間を知らずに、両方のアプリのページ全体とフレーム5件の画像を比べました。画像を見る限り、何も欠けていませんでした。私たちはウィンドウの画像から計測します。FigCraft の画像はファイルを開いている間に最大0.9秒間隔で現れたので、表示時間よりも少し早く終わっていたかもしれません。最も早い可能な時点で数えても、両方の文字評価は変わりません。どのラウンドを1つ外しても、FigCraft は3つの作業すべてで速く、両方の文字評価は変わりません。作業前にアプリが前面にあることは確認しましたが、画面全体を通しては記録していないので、短い中断に気づいていなかった可能性があります。"
+    },
+    "cmp:figma:qa[0][0]": {
+      "h": "a02f05531b88",
+      "t": "Figma の最良の無料代替は何ですか？"
+    },
+    "cmp:figma:qa[0][1]": {
+      "h": "9b4850cecd7c",
+      "t": "**1人で新しいものを始めるなら FigCraft です。** 最も Figma のように感じられ、プロトタイプを再生できます。Figma ファイルを送られて返送を期待される人がいるなら OpenPencil を選んでください。画面を描くより説明する方がいいなら、私たちが作る Agent-Native Design を試してください。"
+    },
+    "cmp:figma:qa[0][2]": {
+      "h": "bcb74ff930a8",
+      "t": "FigCraft を入手する"
+    },
+    "cmp:figma:qa[1][0]": {
+      "h": "8ed2ea805cfc",
+      "t": "Figma アカウントなしで Figma ファイルを開けますか？"
+    },
+    "cmp:figma:qa[1][1]": {
+      "h": "f69fd74433ac",
+      "t": "**ファイルを持っていれば可能です。** Figma では File を選び、Save local copy を選んでください。FigCraft と OpenPencil はそのコピーをアカウントなしで開けます。コメントやバージョン履歴は含まれず、ファイルの所有者は閲覧者がコピーすることを止められます。"
+    },
+    "cmp:figma:qa[1][2]": {
+      "h": "14c7b9e84178",
+      "t": "Figma からコピーを保存する方法"
+    },
+    "cmp:figma:qa[2][0]": {
+      "h": "fa9cd1e17f58",
+      "t": "私の Figma コンポーネントはまだ動作しますか？"
+    },
+    "cmp:figma:qa[2][1]": {
+      "h": "e7907dc46f73",
+      "t": "**ファイルを送り返す前に確認してください。** OpenPencil のガイドは複雑なファイルではコンポーネントの一部が変わることがあると警告し、FigCraft の注意書きは Figma への書き出しで省略されるものを挙げています。元を保持してください。Agent-Native Design での Figma のインポートはテストしていません。"
+    },
+    "cmp:figma:qa[2][2]": {
+      "h": "e818ccb1977c",
+      "t": "Figma ファイルに関する OpenPencil の注意書き"
+    },
+    "cmp:figma:qa[3][0]": {
+      "h": "8e469c2ef467",
+      "t": "クライアントは私のプロトタイプをクリックして進めますか？"
+    },
+    "cmp:figma:qa[3][1]": {
+      "h": "d35105597bdd",
+      "t": "**Figma では可能で、FigCraft では一部可能です。** Figma は更新されるリンクを提供します。FigCraft のドキュメントによればオフラインで開く1つのファイルを書き出せますが、画面は即座に切り替わり、スクロールとオーバーレイは省略されます。Agent-Native Design のドキュメントによればプレゼン時に画面間のリンクが動作しますが、テストしていません。OpenPencil はまだ画面をリンクできません。"
+    },
+    "cmp:figma:qa[3][2]": {
+      "h": "cbcb5707fecf",
+      "t": "FigCraft のプロトタイプができること"
+    },
+    "cmp:figma:qa[4][0]": {
+      "h": "a992f1039602",
+      "t": "どのコンピューターで動作しますか？"
+    },
+    "cmp:figma:qa[4][1]": {
+      "h": "1525038588f7",
+      "t": "FigCraft と OpenPencil には Mac、Windows、Linux 向けデスクトップアプリがあり、どちらもブラウザでも動作します。Figma には Mac と Windows 向けデスクトップアプリがあり、それ以外ではブラウザで動作します。Agent-Native Design はブラウザと私たち自身のデスクトップアプリで動作します。"
+    },
+    "cmp:figma:qa[4][2]": {
+      "h": "43a557ae7f9c",
+      "t": "OpenPencil をダウンロードする"
+    },
+    "cmp:figma:qa[5][0]": {
+      "h": "16ae8b29745e",
+      "t": "なぜ Penpot はこの比較に入っていないのですか？"
+    },
+    "cmp:figma:qa[5][1]": {
+      "h": "18b7a2691249",
+      "t": "Penpot はチーム向けの強力なオープンソースの選択肢で、プロトタイプも持っています。**Figma ファイルを直接開くことはできません。** 各ファイルを先に Figma 内のプラグインで変換します。私たちは Figma ファイルをそのまま受け取るアプリを選んでいます。"
+    },
+    "cmp:figma:qa[5][2]": {
+      "h": "a9723ba16b1a",
+      "t": "Penpot を見る"
+    },
+    "gr:alternatives/figma:Agent-Native Design:Compatibility.s": {
+      "h": "6264d46518f7",
+      "t": "Get がインストールする Agent-Native Design の版で Figma デザインをテストはしていません。"
+    },
+    "gr:alternatives/figma:Agent-Native Design:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/figma:Agent-Native Design:Performance.s": {
+      "h": "4832468b5f88",
+      "t": "画像の書き出しが以前の確認で失敗したため、Agent-Native Design は速度テストから外しました。"
+    },
+    "gr:alternatives/figma:Agent-Native Design:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/figma:Agent-Native Design:User feedback.s": {
+      "h": "66a8deaaf915",
+      "t": "Agent-Native Design のユーザー評価を評価するために必要な、実際に使った人の意見40件はまだ検証していません。"
+    },
+    "gr:alternatives/figma:Agent-Native Design:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "レポート不足"
+    },
+    "gr:alternatives/figma:FigCraft:Compatibility.s": {
+      "h": "48f4232cf765",
+      "t": "スクリーンショットにより、返されたデザイン19件のうち6件が FigCraft で最初に開いたときにどう見えたかを判断できました。互換性を評価するには少なすぎます。"
+    },
+    "gr:alternatives/figma:FigCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評価"
+    },
+    "gr:alternatives/figma:Figma:Performance.s": {
+      "h": "795d6c89b604",
+      "t": "Figma は計測していません。"
+    },
+    "gr:alternatives/figma:Figma:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/figma:OpenPencil:Compatibility.s": {
+      "h": "32b3003a3a3f",
+      "t": "スクリーンショットにより、返されたデザイン20件のうち11件が OpenPencil で最初に開いたときにどう見えたかを判断できました。互換性を評価するには少なすぎます。"
+    },
+    "gr:alternatives/figma:OpenPencil:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評価"
+    },
+    "gr:alternatives/figma:OpenPencil:User feedback.s": {
+      "h": "4a9b3e9738ea",
+      "t": "OpenPencil デザインエディターについての実際に使った人の意見40件未満しか検証していないので、ユーザー評価は評価していません。"
+    },
+    "gr:alternatives/figma:OpenPencil:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "レポート不足"
+    }
+  }
+}

@@ -12,7 +12,7 @@ export const brave: AppGuide = {
   description:
     "Brave suits Chrome users who want built-in ad blocking and access to the Chrome Web Store. Keep Chrome if you rely on Google to sync your devices.",
   intro:
-    "Brave offers Chrome users built-in ad blocking, but to share tabs and passwords with your phone through Brave Sync you’ll need Brave on both devices.",
+    "Brave is a Chrome-like browser with ad blocking built in, for Chrome users who want fewer ads without giving up their extensions. The catch is sync: tabs and passwords are shared through Brave on each device, not through your Google Account.",
   performance: browserPerformance.summary,
   edition:
     "December 2026 · Brave 1.101.67 for Mac · Based on documentation, plus our speed test of 1.101.68",
@@ -84,7 +84,7 @@ export const brave: AppGuide = {
         },
       ],
       caption:
-        "Based on Brave 1.101.67 and Google Chrome documentation; we didn’t try moving a Chrome profile.",
+        "Based on Brave’s and Google Chrome’s documentation; we didn’t try moving a Chrome profile.",
     },
     body: "**Keep Chrome installed until you can open your saved sites and sign in to them from Brave.**",
     evidence: {

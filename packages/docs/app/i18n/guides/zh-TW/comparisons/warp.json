@@ -1,0 +1,728 @@
+{
+  "units": {
+    "alt:warp:lead": {
+      "h": "a15f1cf8115f",
+      "t": "在 **Warp** 裡，你可以傳一條連結給隊友，連到失敗的指令和它的輸出。**Ghostty** 在我們的表裡涵蓋更多，能在 Mac 和 Linux 執行，**iTerm2** 則是給想要能用滑鼠點選設定的 Mac 使用者。Ghostty 與 iTerm2 都不用能檢視的連結傳你的輸出。"
+    },
+    "alt:warp:overview": {
+      "h": "0d3b4e7634a8",
+      "t": "**回頭看舊指令時，差異就出現了。** Warp 給每個結果自己的方塊，附選單可複製或分享。用 Ghostty 你要選取一條指令印出的內容。用 iTerm2 你可以點一條指令，只搜尋它的輸出。"
+    },
+    "alt:warp:orig.intro": {
+      "h": "cd874de8d922",
+      "t": "Warp 是圍繞方塊與文字編輯器重建的終端機，內建程式碼代理。"
+    },
+    "alt:warp:orig.slides[0].alt": {
+      "h": "d71ec782ea31",
+      "t": "Warp 標示出指令 cat bakery-notes.txt 和它的輸出，旁邊是開啟的方塊選單"
+    },
+    "alt:warp:orig.slides[1].alt": {
+      "h": "b90a070ba56b",
+      "t": "Warp 文字框中，find 指令在烘焙筆記下方折到第二行"
+    },
+    "alt:warp:orig.rev.intro": {
+      "h": "34b9258bff55",
+      "t": "**三者中 Warp 在編輯長指令和分享結果上做得最多，但它正轉變成 AI 工作區，不只是終端機。**"
+    },
+    "alt:warp:orig.rev.good[0]": {
+      "h": "7b3c0417653c",
+      "t": "**你可用滑鼠修錯字。** Warp 指南表示你能點進長指令中間，像寫句子一樣編輯，甚至透過 SSH。"
+    },
+    "alt:warp:orig.rev.good[1]": {
+      "h": "279ceeef9110",
+      "t": "**結果留在產生它的指令旁。** 不用從一牆文字裡選取，就能複製或搜尋一條指令的輸出。"
+    },
+    "alt:warp:orig.rev.good[2]": {
+      "h": "7efde4f95808",
+      "t": "**你只分享錯誤。** Warp 讓你選擇結果的哪些部分放進連結。分享前請檢查文字，因為任何有連結的人都能讀到它。"
+    },
+    "alt:warp:orig.rev.bad[0]": {
+      "h": "c3834934cd6f",
+      "t": "**它想不只是終端機。** 代理、雲端工作與共用筆記圍繞著提示符。AI 預設開啟，不過一個設定能全部關掉。"
+    },
+    "alt:warp:orig.rev.bad[1]": {
+      "h": "283e078bfcb6",
+      "t": "**檢查你分享的東西。** Warp 表示「協助改善 Warp」可能收集 AI 聊天和終端內容，連同使用資料一起。當機報告有獨立的開關。"
+    },
+    "alt:warp:orig.rev.bad[2]": {
+      "h": "232c6564bb14",
+      "t": "**記憶體用量讓一個人打退堂鼓。** 他們在 2025 年看到 Warp 經常使用超過 1 GB 後，回到了 iTerm。"
+    },
+    "alt:warp:orig.rev.q[0].text": {
+      "h": "4a2b58be942a",
+      "t": "它是唯一讓我真的能在原地編輯長指令的終端機，不必複製貼到編輯器裡再在那裡編輯。"
+    },
+    "alt:warp:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:warp:orig.rev.q[1].text": {
+      "h": "3a9d3ed9a45a",
+      "t": "我用 SSH 連進家裡伺服器，感覺像巫師一樣，不用一直切到瀏覽器去 Google 查東西。"
+    },
+    "alt:warp:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:warp:orig.rev.q[2].text": {
+      "h": "30ec97f98924",
+      "t": "我以前真的很喜歡 Warp，那時它只是一個終端機。"
+    },
+    "alt:warp:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:warp:orig.rev.q[3].text": {
+      "h": "cfc5787286a2",
+      "t": "回去用 WezTerm 了，所有新 AI 功能等等把 Warp 弄爛了，對我來說。"
+    },
+    "alt:warp:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:warp:orig.rev.link": {
+      "h": "5fd67e4d17dc",
+      "t": "造訪 Warp"
+    },
+    "alt:warp:orig.rev.qa[0].q": {
+      "h": "5a8264670eab",
+      "t": "Warp 當純終端機用有多好？"
+    },
+    "alt:warp:orig.rev.qa[0].a": {
+      "h": "4a388bab0945",
+      "t": "**很好，花一兩個設定就行。** 一個開關關掉所有 AI 功能。另一個決定新分頁開啟什麼。預設是純終端機，所以若你的開啟代理，先在那裡改。"
+    },
+    "alt:warp:orig.rev.qa[0].sources[0]": {
+      "h": "93a65377a57c",
+      "t": "Warp 的設定"
+    },
+    "alt:warp:orig.rev.qa[1].q": {
+      "h": "fe25f1f0af5b",
+      "t": "Warp 有多私密？"
+    },
+    "alt:warp:orig.rev.qa[1].a": {
+      "h": "dde0f5d8e41a",
+      "t": "**看你的設定。** 「協助改善 Warp」開啟時，它可能收集 AI 聊天和終端內容，以及使用資料。關掉它，兩者都停，除非你的公司管理該設定。「把 AI 對話存雲端」獨立控制你的終端聊天。關掉它，雲端代理工作仍會存好。"
+    },
+    "alt:warp:orig.rev.qa[1].sources[0]": {
+      "h": "93a65377a57c",
+      "t": "Warp 的設定"
+    },
+    "alt:warp:orig.rev.qa[1].sources[1]": {
+      "h": "d6a0ca9f9f94",
+      "t": "Warp 談隱私"
+    },
+    "alt:warp:orig.rev.qa[2].q": {
+      "h": "55e1db87193d",
+      "t": "Warp 會在你的伺服器上裝任何東西嗎？"
+    },
+    "alt:warp:orig.rev.qa[2].a": {
+      "h": "a8af164582c5",
+      "t": "**只有你同意才會。** 第一次連到 Mac 或 Linux 伺服器時，Warp 會提議在那裡的家目錄放一個小輔助程式。不需要管理員權限，也不開啟任何連接埠。說不要，你仍會得到較簡單的連線。"
+    },
+    "alt:warp:orig.rev.qa[2].sources[0]": {
+      "h": "718e961a1e3c",
+      "t": "Warp 連 SSH"
+    },
+    "alt:warp:app:ghostty.intro": {
+      "h": "75b6a96457d4",
+      "t": "Ghostty 是免費開源終端機，適用於 Mac 和 Linux，直接開啟到你的殼層。"
+    },
+    "alt:warp:app:ghostty.slides[0].alt": {
+      "h": "6bc431f42149",
+      "t": "Ghostty 列出 harbor 檔案與三項通過的檢查。視窗切成兩半，右邊是新提示符，然後右邊關閉。"
+    },
+    "alt:warp:app:ghostty.slides[0].clip.alt": {
+      "h": "6bc431f42149",
+      "t": "Ghostty 列出 harbor 檔案與三項通過的檢查。視窗切成兩半，右邊是新提示符，然後右邊關閉。"
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "3bcf96409152",
+      "t": "Ghostty 搜尋 reftable 的框，有四個符合項中一個以橘色挑出，其餘是黃色"
+    },
+    "alt:warp:app:ghostty.slides[2].alt": {
+      "h": "655e7d347a56",
+      "t": "Ghostty 的指令面板在 Git 日誌上方開啟，輸入了 split，並有四個對應動作"
+    },
+    "alt:warp:app:ghostty.slides[3].alt": {
+      "h": "eda3fc157508",
+      "t": "一個 Ghostty 視窗，左邊是 Git 日誌，右上角是變更檔案清單，下方是 git status"
+    },
+    "alt:warp:app:ghostty.rev.intro": {
+      "h": "9d7dd4230024",
+      "t": "**Ghostty 若你希望終端機不礙事，且願意編輯文字檔來改設定，它是最適合的。**"
+    },
+    "alt:warp:app:ghostty.rev.good[0]": {
+      "h": "5954c6082a4c",
+      "t": "**你還沒設定任何東西，它就準備好了。** 字型、色彩與特殊符號都已經合理。一位日常使用者的整個設定檔只有三行。"
+    },
+    "alt:warp:app:ghostty.rev.good[1]": {
+      "h": "bdefced87ca7",
+      "t": "**你自己的提示符會回來。** Ghostty 不取代你的提示符，所以看起來就像你設定的那樣，殼層的別名也照常運作。"
+    },
+    "alt:warp:app:ghostty.rev.good[2]": {
+      "h": "9d05d0c3f403",
+      "t": "**舊輸出有更多空間。** Ghostty 發行說明表示 1.4 版把每個終端機的預設歷史上限從 10 MB 提高到 50 MB。"
+    },
+    "alt:warp:app:ghostty.rev.bad[0]": {
+      "h": "bfeb3b714a6f",
+      "t": "**改設定要編輯文字檔。** 目前沒有設定視窗，不過有規劃。"
+    },
+    "alt:warp:app:ghostty.rev.bad[1]": {
+      "h": "08c0d4b2d259",
+      "t": "**有些伺服器不會認它。** 第一次連線時你可能會看到「缺少或不合適的終端機」。每台伺服器修一次就好，但歡迎方式令人困惑。"
+    },
+    "alt:warp:app:ghostty.rev.bad[2]": {
+      "h": "f8896e36c062",
+      "t": "**沒有結果的連結。** 改為複製輸出，或存到檔案。"
+    },
+    "alt:warp:app:ghostty.rev.q[0].text": {
+      "h": "03ae59fca62f",
+      "t": "我一天大部分時間都活在終端機裡，Ghostty 就是感覺快、乾淨，而且以最好的方式不礙事。"
+    },
+    "alt:warp:app:ghostty.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:warp:app:ghostty.rev.q[1].text": {
+      "h": "e8c0856de87e",
+      "t": "剛確認，我的日常終端設定設定檔有 3 行長。"
+    },
+    "alt:warp:app:ghostty.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:warp:app:ghostty.rev.q[2].text": {
+      "h": "7c14d6207b81",
+      "t": "我很想用 Ghostty，但它在外接螢幕上字型渲染得那麼醜，根本沒法用。"
+    },
+    "alt:warp:app:ghostty.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:warp:app:ghostty.rev.qa[0].q": {
+      "h": "f0c2509166df",
+      "t": "Ghostty 連 SSH 好用嗎？"
+    },
+    "alt:warp:app:ghostty.rev.qa[0].a": {
+      "h": "613e861131be",
+      "t": "**好用，某些伺服器需要一次性修復。** 缺少 Ghostty 終端描述的伺服器會回答「缺少或不合適的終端機：xterm-ghostty」。Ghostty 1.4 裡，輸入 ghostty +ssh -- 後接伺服器位址。Ghostty 會試著安裝描述，裝不了就退回較常見的終端類型。"
+    },
+    "alt:warp:app:ghostty.rev.qa[0].sources[0]": {
+      "h": "d125f882cede",
+      "t": "Ghostty 連 SSH"
+    },
+    "alt:warp:app:ghostty.rev.qa[1].q": {
+      "h": "14ca05d90db1",
+      "t": "Ghostty 需要多少設定？"
+    },
+    "alt:warp:app:ghostty.rev.qa[1].a": {
+      "h": "d7b4de15081c",
+      "t": "**非常少。** 它設計成完全不用設定就能工作，變更通常是設定檔裡一行，例如字型或背景色。"
+    },
+    "alt:warp:app:ghostty.rev.qa[1].sources[0]": {
+      "h": "12e0df283ec9",
+      "t": "Ghostty 談設定"
+    },
+    "alt:warp:app:ghostty.rev.qa[2].q": {
+      "h": "2b3f368359a1",
+      "t": "Ghostty 多接近 Warp 的方塊？"
+    },
+    "alt:warp:app:ghostty.rev.qa[2].a": {
+      "h": "78d224b5cc17",
+      "t": "**複製單一結果已經夠接近。** 有殼層整合時，Mac 按住 Command、Linux 按住 Ctrl，三擊選取一條指令的輸出，然後複製。每條指令周圍沒有方塊加分享選單。若你用 macOS 附的 Bash，要自行設定殼層整合。"
+    },
+    "alt:warp:app:ghostty.rev.qa[2].sources[0]": {
+      "h": "eb4e44087202",
+      "t": "Ghostty 搭配你的殼層"
+    },
+    "alt:warp:app:iterm2.intro": {
+      "h": "50bb312ecd31",
+      "t": "iTerm2 是免費開源、僅 Mac 的終端機，設定能用滑鼠點選，還有可搜尋的指令歷史。"
+    },
+    "alt:warp:app:iterm2.slides[0].alt": {
+      "h": "c0a1f73301ab",
+      "t": "iTerm2 已完成的測試執行挑選成一個方塊，右上角有一排按鈕，上方的 Git 日誌變暗"
+    },
+    "alt:warp:app:iterm2.slides[0].caption": {
+      "h": "22f2727e871a",
+      "t": "需要殼層整合。"
+    },
+    "alt:warp:app:iterm2.slides[1].alt": {
+      "h": "a02e4a93b2a4",
+      "t": "iTerm2 視窗有兩個窗格，左邊是 Git 日誌和一次測試執行，右邊是一個提交的詳情"
+    },
+    "alt:warp:app:iterm2.rev.intro": {
+      "h": "05a94ea53787",
+      "t": "**紙面上，iTerm2 最接近 Warp 的方塊，但只能在 Mac 上，而且要先裝它的殼層整合。**"
+    },
+    "alt:warp:app:iterm2.rev.good[0]": {
+      "h": "adf28a927e70",
+      "t": "**設定能用滑鼠點選。** 設定檔、按鍵、色彩與警示都在你用滑鼠開啟的設定視窗裡，不像 Ghostty 一改就要編輯文字檔。"
+    },
+    "alt:warp:app:iterm2.rev.good[1]": {
+      "h": "737a499823d0",
+      "t": "**會建議的歷史，和單獨選取的一條指令。** 有殼層整合時，iTerm2 記錄你的指令歷史，輸入時能顯示建議。點一條指令，它會圍著指令和它的輸出畫線，再把尋找、篩選與全選限制在那個區域。Ghostty 能選一條指令的輸出，但沒有這種點選限制區域。"
+    },
+    "alt:warp:app:iterm2.rev.good[2]": {
+      "h": "218f6d6a9b52",
+      "t": "**選用 AI，不說不開啟。** iTerm2 有 AI 聊天，Composer 能把白話英文請求變成建議指令。兩者都需要你自己的 AI 金鑰與同意，Composer 建議預設關閉。Ghostty 沒有內建 AI。"
+    },
+    "alt:warp:app:iterm2.rev.bad[0]": {
+      "h": "689466e7bbaf",
+      "t": "**僅 Mac。** iTerm2 只能在 Mac 運作，所以沒有 Linux 或 Windows 版。Ghostty 能在 Mac 和 Linux 執行，Warp 也能在 Windows 和 Linux 執行。"
+    },
+    "alt:warp:app:iterm2.rev.bad[1]": {
+      "h": "93ead6a8e45a",
+      "t": "**共用連結只提議執行指令，不顯示你的輸出。** 選取指令上的分享按鈕會做一個連結，例如 iterm2:/command?c=date。對方的 iTerm2 會提議執行那條指令。要給他們看你的錯誤，改複製輸出。"
+    },
+    "alt:warp:app:iterm2.rev.bad[2]": {
+      "h": "d06307d0ead4",
+      "t": "**最好的小技巧需要殼層整合。** 點選指令、選取輸出與輸入建議，都要先在你的殼層安裝 iTerm2 殼層整合。"
+    },
+    "alt:warp:app:iterm2.rev.qa[0].q": {
+      "h": "be33b6453ad1",
+      "t": "Warp 使用者該選 iTerm2 還是 Ghostty？"
+    },
+    "alt:warp:app:iterm2.rev.qa[0].a": {
+      "h": "a900583244f5",
+      "t": "**想要能點的控制選 iTerm2，想要 Mac 或 Linux 上安靜的終端機選 Ghostty。** 兩者都用殼層整合標記殼層提示符。iTerm2 加上點選指令與它的輸出、輸入時的指令歷史建議、設定視窗，以及用你自己金鑰的選用 AI。Ghostty 直接開啟安靜的提示符，也能在 Linux 執行，變更放在設定檔裡。"
+    },
+    "alt:warp:app:iterm2.rev.qa[0].sources[0]": {
+      "h": "dc7254632cb2",
+      "t": "iTerm2 指令選取"
+    },
+    "alt:warp:app:iterm2.rev.qa[0].sources[1]": {
+      "h": "83d391c9e116",
+      "t": "iTerm2 殼層整合"
+    },
+    "alt:warp:app:iterm2.rev.qa[0].sources[2]": {
+      "h": "6464d40c91b1",
+      "t": "iTerm2 文件"
+    },
+    "alt:warp:app:iterm2.rev.qa[1].q": {
+      "h": "a8d87f18dbcb",
+      "t": "iTerm2 會在輸入時建議指令嗎？"
+    },
+    "alt:warp:app:iterm2.rev.qa[1].a": {
+      "h": "1524edf56795",
+      "t": "**會，設定好之後。** 安裝殼層整合並開啟自動指令補全。輸入時它會顯示帶建議的視窗，用殼層整合累積的指令歷史。你也能按 Cmd+;，從畫面上已有文字自動補全一個字。"
+    },
+    "alt:warp:app:iterm2.rev.qa[1].sources[0]": {
+      "h": "6464d40c91b1",
+      "t": "iTerm2 文件"
+    },
+    "alt:warp:out:iterm2.action": {
+      "h": "a06c29a0d70b",
+      "t": "造訪 iTerm2"
+    },
+    "alt:warp:compat.heading": {
+      "h": "3d7ad6bff859",
+      "t": "我仍能分享輸出並找到舊指令嗎？"
+    },
+    "alt:warp:compat.body": {
+      "h": "d6e33e8d8a16",
+      "t": "**兩者舊輸出都觸手可及。** Ghostty 發行說明表示 1.4 版把每個終端機的預設歷史上限從 10 MB 提高到 50 MB，iTerm2 能單獨搜尋一條指令的輸出。"
+    },
+    "alt:warp:compat.evidence": {
+      "h": "a4422632d5b4",
+      "t": "Ghostty 1.4 的回捲上限"
+    },
+    "alt:warp:compat.table.takeaway": {
+      "h": "f910b5c3b567",
+      "t": "兩個應用程式都不傳輸出連結，所以要分享錯誤就複製輸出本身。"
+    },
+    "alt:warp:compat.table.col[0]": {
+      "h": "fe183f82232a",
+      "t": "輸出連結"
+    },
+    "alt:warp:compat.table.col[1]": {
+      "h": "d8e663e9cfe7",
+      "t": "舊輸出與指令"
+    },
+    "alt:warp:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "alt:warp:compat.table.row[0].c[0]": {
+      "h": "2909c9332eff",
+      "t": "沒有可檢視連結"
+    },
+    "alt:warp:compat.table.row[0].c[1]": {
+      "h": "f88b171441da",
+      "t": "預設每個終端機 50 MB 輸出"
+    },
+    "alt:warp:compat.table.row[0].c[2]": {
+      "h": "ecdcb9e1e9c2",
+      "t": "你選取一條指令印出的內容。"
+    },
+    "alt:warp:compat.table.row[1].c[0]": {
+      "h": "4eca7b3cba55",
+      "t": "連結提議執行指令"
+    },
+    "alt:warp:compat.table.row[1].c[1]": {
+      "h": "1f37308de8d5",
+      "t": "指令歷史，有殼層整合時"
+    },
+    "alt:warp:compat.table.row[1].c[2]": {
+      "h": "98120c69b790",
+      "t": "它的分享按鈕會做連結，例如 iterm2:/command?c=date。對方的 iTerm2 會提議執行那條指令，你的輸出不在裡面。"
+    },
+    "alt:warp:cred[0].text": {
+      "h": "c4f6f318ecd8",
+      "t": "iTerm2 圖片：需要殼層整合。"
+    },
+    "orig:warp:plans": {
+      "h": "3780f1b84c94",
+      "t": "Warp 終端機免費。包含 AI 使用的 Build 方案每月 $20，年繳每月 $18。查於 2026 年 12 月。"
+    },
+    "orig:warp:guideLink": {
+      "h": "6cf963135322",
+      "t": "看 Warp 替代品"
+    },
+    "orig:warp:slides[0].alt": {
+      "h": "d71ec782ea31",
+      "t": "Warp 標示出指令 cat bakery-notes.txt 和它的輸出，旁邊是開啟的方塊選單"
+    },
+    "orig:warp:slides[1].alt": {
+      "h": "b90a070ba56b",
+      "t": "Warp 文字框中，find 指令在烘焙筆記下方折到第二行"
+    },
+    "orig:warp:ch[0].fit": {
+      "h": "aedd196adac1",
+      "t": "適合在 Mac 或 Linux 活在終端機裡的人"
+    },
+    "orig:warp:ch[1].fit": {
+      "h": "c4117b38f8ed",
+      "t": "適合 Mac、Linux 和 Windows 用一個終端機的人"
+    },
+    "orig:warp:perf.summary": {
+      "h": "d49a2e431c64",
+      "t": "Ghostty 處理巨大伺服器日誌約花一分鐘，Warp 花超過六分鐘。Ghostty 在全螢幕無回捲模式下，彩色輸出與日文文字也先完成。"
+    },
+    "orig:warp:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "三項工作，一台租用的 Mac mini 上每項三輪。"
+    },
+    "orig:warp:perf.method": {
+      "h": "8b296f1c4bdd",
+      "t": "2026 年 12 月 23 日 · 我們測試每個終端機處理三股巨大文字流要花多久：約 403 百萬行（31.8 GB）的伺服器日誌、彩色測試輸出（6.8 GB），與日文產品清單（12.9 GB）。兩者都在全螢幕模式執行，終端機不會保留舊行供回捲。Warp 通常以方塊顯示輸出，我們沒有計時那個。短輸出、輸入、捲動或啟動我們沒有計時。這些測試在租用的 Mac 上執行，不是用我們自己的：Mac mini 配 M4、16 GB、macOS 26.6.2。Warp 0.2026.12.16.08.18.00 與 Ghostty 1.4.0，登出。三輪，輪流先開始。每次從第一段文字傳入起，到最後一行後終端機回答為止，不保證畫面有完成圖片。兩者文字區相同，128 欄 by 47 列。為此我們隱藏 Warp 分頁側邊欄並設定其視窗大小，它的視窗高了 63 像素。一輪因 macOS 在那輪期間記錄通知活動，對兩者都丟掉並重覆。練習在我們方法出故障後重覆。"
+    },
+    "orig:warp:perf.limits": {
+      "h": "bb2f3b0a872b",
+      "t": "第三個計數輪次期間 macOS 記錄了更新活動。我們的紀錄沒有顯示是哪項工作期間。Warp 預設以第二個閒置分頁開啟。我們沒有另外量那個分頁的處理器用量。較早一組三輪在任何人看過時間前就丟掉了，因為兩個 macOS 通知蓋住 Warp 文字區的一個角落。"
+    },
+    "orig:warp:perf.evidence": {
+      "h": "951bf020461f",
+      "t": "看全部終端機時間"
+    },
+    "orig:warp:perf.short[d13fe89e6130]": {
+      "h": "5d6f6973ac58",
+      "t": "伺服器日誌"
+    },
+    "orig:warp:perf.short[5fa9be506336]": {
+      "h": "36554d621d22",
+      "t": "彩色測試輸出"
+    },
+    "orig:warp:perf.short[332169e4a632]": {
+      "h": "a11eea1593a6",
+      "t": "日文文字"
+    },
+    "orig:warp:st:ghostty-output.heading": {
+      "h": "d3a151668403",
+      "t": "隊友不用執行指令就能讀結果嗎？"
+    },
+    "orig:warp:st:ghostty-output.body": {
+      "h": "ab456702eb7a",
+      "t": "**Warp 能把一條指令和它的輸出放在任何有連結的人都能讀的頁面上。** 先檢查輸出有無私人細節。在 Ghostty，殼層整合讓你選取並複製一條指令的輸出自行傳送。"
+    },
+    "orig:warp:st:ghostty-output.img[0].alt": {
+      "h": "55c06dc392eb",
+      "t": "Ghostty 裡的 Git 日誌輸出，每個變更檔案旁有綠色與紅色標記，提示符在底部"
+    },
+    "orig:warp:st:ghostty-output.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "orig:warp:st:ghostty-output.credit[1]": {
+      "h": "243c86238fe1",
+      "t": "在 Ghostty 選取輸出"
+    },
+    "orig:warp:st:ghostty-output.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:warp:st:ghostty-output.credit[3]": {
+      "h": "e97b7d3d6d64",
+      "t": "在 Ghostty 帶色彩複製"
+    },
+    "orig:warp:st:ghostty-output.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:warp:st:ghostty-output.credit[5]": {
+      "h": "de18a6c007bd",
+      "t": "從 Warp 分享方塊"
+    },
+    "orig:warp:st:ghostty-output.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "cmp:warp:gridIntro": {
+      "h": "0113090845d9",
+      "t": "**輸出可檢視連結是兩個替代品都無法涵蓋的損失。** Ghostty 能把輸出存到檔案。iTerm2 讓你選取一條指令的輸出，或傳一條邀請別人執行指令的連結。Ghostty 與 iTerm2 都不給每條指令 Warp 的方塊與文字框。若你大多跑短指令，你可能不會注意到。若你整天把結果傳給別人，你會注意到。"
+    },
+    "cmp:warp:takeaway": {
+      "h": "160dfd15f188",
+      "t": "**改用 Ghostty**，若你關掉 Warp 的 AI、想要不用帳戶的安靜終端機，或已在裡面跑 Claude Code 這樣的程式碼代理。Ghostty 也能在 Linux 執行。\n\n**改用 iTerm2**，若你在 Mac 上，想要能點選的設定、輸入時有建議的指令歷史，以及用你自己金鑰的選用 AI。\n\n**留在 Warp**，若你每天用方塊、把輸出本身與團隊分享、在文字框寫長指令，或在 Windows 上工作。"
+    },
+    "cmp:warp:method": {
+      "h": "d4d2fb07faba",
+      "t": "版本。2026 年 12 月，M2 Pro Mac 上的 Ghostty 1.4.0 與 Warp Stable。功能與價格來自各產品自己的頁面，查閱於 2026 年 12 月 22 日。Ghostty 我們自己用過，三個終端機都在租用的 Mac 上計時。Warp 功能的說法來自其開發者與使用者。\n\n功能分數。13 列中，支援算一分，部分支援或可用的模組算半分，缺少算零。Warp 得 12.5 分。Ghostty 得 8.5 分。iTerm2 得 8 分。iTerm2 在 2026 年 12 月 24 日，依其開發者文件與程式碼加入。\n\n相容性。沒有專案檔案可交換。主題、快捷鍵與設定搬過去有多好，我們沒有評級。\n\n使用者回饋。每個應用程式的來源都列在其回報裡。評定 iTerm2 使用者回饋所需的 40 則第一手意見，我們尚未核實。正面回報算一分，混合回報算半分。\n\n開發。有具日期公開發布的月份數，以最近 12 個完整月份為分母，若首次發布至今較短則算每一個完整月份。Warp 在 12 個月裡有 12 個月發布。Ghostty 有 2 個月，2026 年 3 月與 10 月。iTerm2 在最近 12 個完整月份裡有 7 個月有具日期的穩定版：2026 年 2 月、3 月、4 月、6 月、9 月、10 月與 11 月。Ghostty 公開程式碼在 2026 年 6 月到 11 月每月都有變更。\n\n圖片。Warp 兩張圖都是我們在租用的 Mac 上、登出狀態拍的。Ghostty 的圖是我們的，裡面的儲存庫是 Git，GPL 第二版。iTerm2 兩張圖都是我們在租用的 Mac 上用 3.7.10 版拍的。裡面的商店專案與作者都是虛構的。\n\nClaude 起草了這份指南，GPT 編輯，Gemini 與 Muse 模型協助分類使用者評論。它們的開發者 Anthropic、OpenAI、Google 和 Meta 都做程式碼代理，和 Warp 裡的那個競爭。"
+    },
+    "cmp:warp:row:edit-commands.note": {
+      "h": "e3899d208056",
+      "t": "在 Ghostty，普通點選在 Fish 4.1 或以上與 Nushell 0.111 或以上會自己移動游標。在其他殼層取決於 Ghostty 殼層整合。在 iTerm2，自動 Composer 給你 Mac 文字框來編輯指令，但需要殼層整合。否則編輯是你的殼層做的，你能開啟 Option 點選來移動游標。"
+    },
+    "cmp:warp:row:suggestions.note": {
+      "h": "3b3bbf544223",
+      "t": "Warp 在你輸入時建議指令並補全。在 Ghostty，Fish 這樣的殼層能做到。Ghostty 是否自己能做到，我們沒有確認。iTerm2 能從你的歷史建議指令，但要先裝它的殼層整合。"
+    },
+    "cmp:warp:row:command-blocks.note": {
+      "h": "b4109cbdb0ed",
+      "t": "Ghostty 能選取一條指令的輸出，沒有方塊可篩選或分享。裝好殼層整合時，iTerm2 能選取一條指令和它的輸出，並把尋找與篩選限制在那個區域。那是選取，不是 Warp 方塊。"
+    },
+    "cmp:warp:row:search-output.note": {
+      "h": "d258f8fa9e95",
+      "t": "Warp 也能在一個方塊內搜尋。Ghostty 自 1.3 版起就有搜尋。iTerm2 用 Cmd+F 在舊輸出裡找文字。"
+    },
+    "cmp:warp:row:split-panes.note": {
+      "h": "de101764a2b5",
+      "t": "Warp 與 Ghostty 窗格向任一方向分割。iTerm2 用 Cmd+D 與 Cmd+Shift+D 把分頁分成窗格。"
+    },
+    "cmp:warp:row:plain-english.note": {
+      "h": "cbcac04665a9",
+      "t": "Ghostty 靠僅 Mac 的「建議指令」模組得到這項。用你自己的 AI 金鑰與同意，iTerm2 的 Composer 能把「找大檔案」這樣的白話英文請求變成建議指令。預設關閉。"
+    },
+    "cmp:warp:row:command-palette.note": {
+      "h": "88facda12368",
+      "t": "Warp 與 Ghostty 有指令面板。iTerm2 的「快速開啟」（Cmd+Shift+O）搜尋工作階段、分頁與主機，以 / 開頭的查詢會給各種指令的快捷鍵。那不是每個動作的搜尋。"
+    },
+    "cmp:warp:row:finish-alerts.note": {
+      "h": "71b455f3ef5d",
+      "t": "在 Ghostty，你在設定檔開啟這項。你能叫 iTerm2 在目前長時間指令完成時提醒你。"
+    },
+    "cmp:warp:row:any-shell.note": {
+      "h": "dceebe36028b",
+      "t": "Warp 能跑 bash、zsh、fish 與 PowerShell，你用其他殼層時它會切到其中之一。iTerm2 啟動你在設定檔選的殼層。"
+    },
+    "cmp:warp:row:share-output.note": {
+      "h": "06c356187426",
+      "t": "Ghostty 改為把輸出存到檔案。iTerm2 的分享按鈕會做指令 URL，例如 iterm2:/command?c=date。開啟連結讓對方能檢視指令並決定是否在 iTerm2 執行，不會顯示你的輸出給他們。"
+    },
+    "cmp:warp:row:hotkey-window.note": {
+      "h": "8de4ea0e91d3",
+      "t": "Ghostty 稱之為快速終端機。快捷鍵由你選，在 GNOME 或 X11 的 Linux 上無法運作。Warp 的在某些 Linux 桌面有限制。iTerm2 有一個按鍵就能隨時開啟的熱鍵視窗。"
+    },
+    "cmp:warp:row:windows.note": {
+      "h": "5c5b28aa54c0",
+      "t": "Ghostty 開發者已放棄做 Windows 版的計畫。iTerm2 只能在 Mac 運作。"
+    },
+    "cmp:warp:row:mac-linux.note": {
+      "h": "70ccd46521d3",
+      "t": "Warp 與 Ghostty 有 Mac 與 Linux 版。iTerm2 只有 Mac 版。Linux 版我們沒有找到。"
+    },
+    "cmp:warp:fb[0].love": {
+      "h": "471a2fa551fe",
+      "t": "一位使用者稱它「唯一讓我真的能在原地編輯長指令的終端機」。另一位表示透過 SSH 連到家裡伺服器讓他們「感覺像巫師一樣」。"
+    },
+    "cmp:warp:fb[0].miss": {
+      "h": "02de4b99cab9",
+      "t": "平常的開始方式。一位使用者寫道「現在在 Warp 開新分頁時預設是他們的代理，不是我真正的終端機」。其他人因記憶體用量或過去需要登入而離開，Warp 後來已取消登入要求。"
+    },
+    "cmp:warp:fb[0].q[0].text": {
+      "h": "103758a1391f",
+      "t": "唯一讓我真的能在原地編輯長指令的終端機"
+    },
+    "cmp:warp:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:warp:fb[0].q[1].text": {
+      "h": "345deabc0210",
+      "t": "感覺像巫師一樣"
+    },
+    "cmp:warp:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:warp:fb[0].q[2].text": {
+      "h": "25fca4eb1b1b",
+      "t": "現在在 Warp 開新分頁時預設是他們的代理，不是我真正的終端機"
+    },
+    "cmp:warp:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:warp:fb[1].love": {
+      "h": "bb3a6e62ea7d",
+      "t": "「Ghostty 就是感覺快、乾淨，而且不礙事，」一位把工作上主要終端機用它的人說。另一位喜歡自己的設定檔「只有 3 行」。"
+    },
+    "cmp:warp:fb[1].miss": {
+      "h": "a260b6180841",
+      "t": "Linux 上記憶體用量更低、啟動更快。一位使用者「大多切回 Konsole，原因只有一個：記憶體用量」，另一位因「Linux 上啟動時間可怕」離開。第一位表示讀了 1.4 版後會重新考慮。"
+    },
+    "cmp:warp:fb[1].q[0].text": {
+      "h": "ea74feafe183",
+      "t": "Ghostty 就是感覺快、乾淨，而且不礙事"
+    },
+    "cmp:warp:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:warp:fb[1].q[1].text": {
+      "h": "c2f6457ceca5",
+      "t": "只有 3 行長"
+    },
+    "cmp:warp:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:warp:fb[1].q[2].text": {
+      "h": "f4d32bd49b60",
+      "t": "大多切回 Konsole，原因只有一個：記憶體用量"
+    },
+    "cmp:warp:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:warp:fb[1].q[3].text": {
+      "h": "d0f2f56c50e7",
+      "t": "Linux 上啟動時間可怕"
+    },
+    "cmp:warp:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:warp:trial.summary": {
+      "h": "d49a2e431c64",
+      "t": "Ghostty 處理巨大伺服器日誌約花一分鐘，Warp 花超過六分鐘。Ghostty 在全螢幕無回捲模式下，彩色輸出與日文文字也先完成。"
+    },
+    "cmp:warp:trial.method": {
+      "h": "35b08f444da3",
+      "t": "2026 年 12 月 23 日 · 我們測試每個終端機處理三股巨大文字流要花多久：約 403 百萬行（31.8 GB）的伺服器日誌、彩色測試輸出（6.8 GB），與日文產品清單（12.9 GB）。兩者都在全螢幕模式執行，終端機不會保留舊行供回捲。Warp 通常以方塊顯示輸出，我們沒有計時那個。短輸出、輸入、捲動或啟動我們沒有計時。這些測試在租用的 Mac 上執行，不是用我們自己的：Mac mini 配 M4、16 GB、macOS 26.6.2。Warp 0.2026.12.16.08.18.00 與 Ghostty 1.4.0，登出。三輪，輪流先開始。每次從第一段文字傳入起，到最後一行後終端機回答為止，不保證畫面有完成圖片。兩者文字區相同，128 欄 by 47 列。為此我們隱藏 Warp 分頁側邊欄並設定其視窗大小，它的視窗高了 63 像素。一輪因 macOS 在那輪期間記錄通知活動，對兩者都丟掉並重覆。練習在我們方法出故障後重覆。第三個計數輪次期間 macOS 記錄了更新活動。我們的紀錄沒有顯示是哪項工作期間。Warp 預設以第二個閒置分頁開啟。我們沒有另外量那個分頁的處理器用量。較早一組三輪在任何人看過時間前就丟掉了，因為兩個 macOS 通知蓋住 Warp 文字區的一個角落。"
+    },
+    "cmp:warp:add[0].summary": {
+      "h": "1fbbde24566a",
+      "t": "Warp 在我們三項巨大輸出測試中，都比 iTerm2 更快。差距在 134 百萬行日文文字時最大：Warp 稍超過 2 分鐘，iTerm2 約 37 分鐘。若你把非常大的日誌傳過終端機，這點很重要。輸入或啟動應用程式我們沒有計時。"
+    },
+    "cmp:warp:add[0].method": {
+      "h": "4b84bfa7b1cd",
+      "t": "我們在 2026 年 12 月 23 日測試 Warp 0.2026.12.16.08.18.00，12 月 25 日測試 iTerm2 3.7.10，使用同一台 Mac mini（M4、16 GB 記憶體、macOS 26.6.2）。兩個視窗都顯示 128 欄與 47 列，用相同字型，收到完全相同的文字。每個應用程式每項工作做三次，取中間的時間。計時從第一塊文字開始，到終端機回答最後一行後傳送的問題為止。每項工作每個應用程式有 0.1 秒寬限，不扣分。Warp 的時間來自它和 Ghostty 的測試，評級來自那次測試。兩次比較獨立，所以 iTerm2 的分數無法與 Ghostty 比較。一輪 iTerm2 因 Mac 登入日誌無法證明期間沒有別人連線，整輪丟掉並重覆。我們從沒有看過它的時間。一輪 Warp 因通知活動重覆。iTerm2 保留最多 1,000 行捲出頂部的行，Warp 在此模式沒有。兩者都保持預設。我們沒有量那樣做花多少資源。Warp 分頁側邊欄隱藏起來，讓兩個文字區大小相同。其他程式負載兩者之間差不到一個百分點。我們沒有記錄自己的背景監控用了多少。兩者用同一監控。iTerm2 時間要快約三倍才能拿到更好評級。略去任一輪，iTerm2 得 16.3 到 16.6，永遠是 D 級。"
+    },
+    "cmp:warp:qa[0][0]": {
+      "h": "82be352bf5a5",
+      "t": "Warp 仍然是閉源嗎？"
+    },
+    "cmp:warp:qa[0][1]": {
+      "h": "3ce4d75b748a",
+      "t": "不是。它的應用程式開源，多半是 AGPL。雲端服務不是。"
+    },
+    "cmp:warp:qa[0][2]": {
+      "h": "54a7c41545d2",
+      "t": "Warp 原始碼"
+    },
+    "cmp:warp:qa[1][0]": {
+      "h": "309823d3e635",
+      "t": "我需要 Warp 帳戶嗎？"
+    },
+    "cmp:warp:qa[1][1]": {
+      "h": "850a0a02b270",
+      "t": "不需要。你可以略過註冊，把它當終端機用。"
+    },
+    "cmp:warp:qa[1][2]": {
+      "h": "25fd8323c862",
+      "t": "Warp 快速開始"
+    },
+    "cmp:warp:qa[2][0]": {
+      "h": "24c4361322e3",
+      "t": "替代品能拿到 AI 嗎？"
+    },
+    "cmp:warp:qa[2][1]": {
+      "h": "3283dc07a486",
+      "t": "可以，三種方式。在 Ghostty 裡跑任何程式碼代理，或在 Mac 上加上建議指令的模組。iTerm2 有自己的 AI 聊天，用你自己的 AI 金鑰與同意，能把 Composer 裡的白話英文請求變成建議指令，該建議預設關閉。"
+    },
+    "cmp:warp:qa[2][2]": {
+      "h": "9d1aad645598",
+      "t": "iTerm2 AI 指令建議"
+    },
+    "cmp:warp:qa[3][0]": {
+      "h": "4521573bcf7d",
+      "t": "我的殼層與 dotfiles 能運作嗎？"
+    },
+    "cmp:warp:qa[3][1]": {
+      "h": "859e70025e02",
+      "t": "通常能。Ghostty 能跑任何殼層，iTerm2 啟動你的登入殼層或你選的殼層路徑。Warp 能跑 bash、zsh、fish 與 PowerShell，你用 Nushell 等其他殼層時它會切到其中之一。"
+    },
+    "cmp:warp:qa[3][2]": {
+      "h": "9f7d0237e8b7",
+      "t": "iTerm2 設定檔與殼層"
+    },
+    "cmp:warp:qa[4][0]": {
+      "h": "a73dc9cf235f",
+      "t": "替代品能搜尋舊輸出嗎？"
+    },
+    "cmp:warp:qa[4][1]": {
+      "h": "5bc7d3a4bb74",
+      "t": "可以。Ghostty 自 1.3 版起有搜尋。iTerm2 一直有 Cmd+F 搜尋，有殼層整合時它的尋找能限制在一條選取指令的輸出。過去缺搜尋的抱怨不再適用。"
+    },
+    "cmp:warp:qa[4][2]": {
+      "h": "dc7254632cb2",
+      "t": "iTerm2 指令選取"
+    },
+    "cmp:warp:qa[5][0]": {
+      "h": "850826687fde",
+      "t": "傳出 iTerm2 指令連結會怎樣？"
+    },
+    "cmp:warp:qa[5][1]": {
+      "h": "b4c6250d73ca",
+      "t": "iTerm2 會說明該指令要做什麼，並問對方是否執行。不會顯示他們你看到的輸出。"
+    },
+    "cmp:warp:qa[5][2]": {
+      "h": "1e2e37fcab4c",
+      "t": "iTerm2 指令 URL"
+    },
+    "gr:alternatives/warp:Ghostty:Compatibility.s": {
+      "h": "aaa748f6636f",
+      "t": "三者跑相同的殼層指令。主題、快捷鍵與設定搬過去有多好，我們沒有評級。"
+    },
+    "gr:alternatives/warp:Ghostty:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/warp:Warp:Compatibility.s": {
+      "h": "aaa748f6636f",
+      "t": "三者跑相同的殼層指令。主題、快捷鍵與設定搬過去有多好，我們沒有評級。"
+    },
+    "gr:alternatives/warp:Warp:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/warp:iTerm2:Compatibility.s": {
+      "h": "aaa748f6636f",
+      "t": "三者跑相同的殼層指令。主題、快捷鍵與設定搬過去有多好，我們沒有評級。"
+    },
+    "gr:alternatives/warp:iTerm2:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/warp:iTerm2:User feedback.s": {
+      "h": "a7453eaca0b9",
+      "t": "我們尚未核實評定 iTerm2 使用者回饋所需的 40 則第一手意見。"
+    },
+    "gr:alternatives/warp:iTerm2:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報太少"
+    }
+  }
+}

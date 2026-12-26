@@ -1,0 +1,644 @@
+{
+  "units": {
+    "rev:photocraft:title": {
+      "h": "b3dbda7cd380",
+      "t": "Análisis de PhotoCraft 2027: ¿Puede sustituir a Photoshop?"
+    },
+    "rev:photocraft:desc": {
+      "h": "08f769c42f0a",
+      "t": "PhotoCraft lleva la distribución, los atajos y el flujo de trabajo con PSD de Photoshop a un editor gratuito en fase alfa temprana, pero no incluye plugins de Photoshop, Relleno generativo ni recortes limpios con un solo clic."
+    },
+    "rev:photocraft:edition": {
+      "h": "cb4708307641",
+      "t": "Probado en diciembre de 2026 · PhotoCraft 0.24.6 (web y Mac) · Alfa temprana"
+    },
+    "rev:photocraft:intro": {
+      "h": "409dea1e3f80",
+      "t": "PhotoCraft reproduce los paneles y atajos de Photoshop en un editor gratuito, con las limitaciones propias de una alfa temprana en plugins, recortes, curvas con pincel duro y capas PSD complejas."
+    },
+    "rev:photocraft:v.intro": {
+      "h": "13acb7c5bf7b",
+      "t": "Si usa Photoshop, reconocerá los paneles y los atajos. **PhotoCraft sirve para las ediciones del día a día, pero carece de los plugins de Photoshop y del Relleno generativo.** Sus creadores lo consideran una alfa temprana. Al pulsar Get se instala la edición web. La mayoría de los ejemplos de edición de este análisis usan la aplicación para Mac."
+    },
+    "rev:photocraft:v.good[0]": {
+      "h": "0e051d7a384b",
+      "t": "**Un compañero de equipo aún puede editar el texto de su cartel en Photoshop.** El nombre de la ciudad que cambiamos en la aplicación para Mac de PhotoCraft siguió siendo editable en el PSD. Photoshop también volvió a abrir los 26 archivos de muestra pequeños; en todos, nuestra única edición fue una capa vacía. De los 22 que pudimos comparar, 17 se veían bien en ambas aplicaciones y conservaban esa capa. Compruebe las máscaras, los rellenos de motivo, las capas de Tono/saturación, las mesas de trabajo, el color de 32 bits y las capas recortadas con modos de fusión. PhotoCraft puede mostrarlos de otra manera."
+    },
+    "rev:photocraft:v.good[1]": {
+      "h": "f433f6b7ffbe",
+      "t": "**No cuesta nada y no necesita una cuenta.** Con un compromiso de un año, Photoshop cuesta $22.99 al mes en EE. UU., o $19.99 al mes en un plan con Lightroom. PhotoCraft es de código abierto y tiene versiones para Mac, Windows y Linux. Su documentación dice que también funciona sin conexión."
+    },
+    "rev:photocraft:v.bad[0]": {
+      "h": "6397ab0ed431",
+      "t": "**Aún puede bloquearse o ralentizarse.** Hay usuarios que cuentan que se cierra mientras trabajan, incluido uno en Windows que estaba combinando capas en la versión 0.24.6. Guarde a menudo y conserve el archivo original. Si nota que va lento, compruebe que usa la tarjeta gráfica y que tiene memoria suficiente."
+    },
+    "rev:photocraft:v.bad[1]": {
+      "h": "b1eda40c2869",
+      "t": "**Los recortes y las eliminaciones grandes requieren trabajo manual.** En la aplicación para Mac de PhotoCraft, un solo clic dejó casi todo el fondo alrededor de un búho, mientras que el recorte de Photoshop quedó limpio. Al eliminar un autobús quedó una zona irregular que habría que reconstruir con el Tampón de clonar. Una estrella pequeña sobre un fondo suave desapareció limpiamente."
+    },
+    "rev:photocraft:v.bad[2]": {
+      "h": "41170a37e23e",
+      "t": "**Las líneas rápidas con un pincel pequeño y duro pueden quedar irregulares.** Un trazo rápido de ratón que quedó suave en Photoshop salió como varios segmentos rectos y cortos en la aplicación para Mac de PhotoCraft. Los pinceles grandes y suaves funcionaron bien. No hemos probado un lápiz, así que pruebe el suyo antes si se dedica a dibujar."
+    },
+    "rev:photocraft:choice": {
+      "h": "8b24839d118a",
+      "t": "Una alternativa gratuita y de código abierto a Photoshop"
+    },
+    "rev:photocraft:reason": {
+      "h": "c3a867c4834a",
+      "t": "PhotoCraft le resultará familiar si pasa el día en Photoshop. Sus herramientas, atajos de teclado y controles de capa cubren buena parte del mismo terreno. La mayor excepción son los plugins de Photoshop."
+    },
+    "rev:photocraft:win.alt": {
+      "h": "df83bf45bd30",
+      "t": "La Nebulosa del Bicho en PhotoCraft con el ajuste rojo oculto"
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "0d9b4467aa8f",
+      "t": "Una escena portuaria ficticia abierta en PhotoCraft con una capa de ajuste de Brillo y contraste. Al arrastrar Brillo de 0 a 64, la imagen se aclara; al devolverlo a 0, recupera el aspecto inicial."
+    },
+    "rev:photocraft:slides[0].clip.alt": {
+      "h": "0d9b4467aa8f",
+      "t": "Una escena portuaria ficticia abierta en PhotoCraft con una capa de ajuste de Brillo y contraste. Al arrastrar Brillo de 0 a 64, la imagen se aclara; al devolverlo a 0, recupera el aspecto inicial."
+    },
+    "rev:photocraft:slides[1].alt": {
+      "h": "71c70eb396e8",
+      "t": "Bucles con esquinas visibles sobre una onda suave en PhotoCraft"
+    },
+    "rev:photocraft:slides[2].alt": {
+      "h": "06dad348b9e9",
+      "t": "Un búho con gran parte del fondo aún visible en PhotoCraft"
+    },
+    "rev:photocraft:slides[3].alt": {
+      "h": "315eff785501",
+      "t": "Rellenar la forma de una hoja en un estudio de tinta inventado en PhotoCraft."
+    },
+    "rev:photocraft:slides[3].clip.alt": {
+      "h": "315eff785501",
+      "t": "Rellenar la forma de una hoja en un estudio de tinta inventado en PhotoCraft."
+    },
+    "rev:photocraft:pw[0].alt": {
+      "h": "cb4479621696",
+      "t": "Un cartel espacial con capas abierto en PhotoCraft y el panel Capas a la vista"
+    },
+    "rev:photocraft:pw[1].alt": {
+      "h": "94f4f1c51d70",
+      "t": "El mismo cartel espacial con capas abierto en Photoshop"
+    },
+    "rev:photocraft:ps[0].alt": {
+      "h": "71c70eb396e8",
+      "t": "Bucles con esquinas visibles sobre una onda suave en PhotoCraft"
+    },
+    "rev:photocraft:ps[1].alt": {
+      "h": "f06e94cf71f2",
+      "t": "Bucles suaves sobre una onda tenue en Photoshop"
+    },
+    "rev:photocraft:headline": {
+      "h": "7cb207ee3157",
+      "t": "¿Cuánto de lo aprendido en Photoshop le servirá aquí?"
+    },
+    "rev:photocraft:body": {
+      "h": "b4d2eadf1fc1",
+      "t": "**Los atajos del pincel y de la herramienta Mover son los mismos que en Photoshop, y cada capa aparece junto a su máscara.** Puede empezar a editar sin volver a aprender lo básico."
+    },
+    "rev:photocraft:result": {
+      "h": "7d424380ffae",
+      "t": "Las máscaras siguen siendo editables después de cerrar un proyecto de PhotoCraft en la aplicación para Mac. Si hoy borra demasiado pelo, mañana puede recuperarlo pintando sobre la máscara, sin empezar de cero."
+    },
+    "rev:photocraft:snag": {
+      "h": "0fb62d1553e0",
+      "t": "La imagen en pantalla puede tardar en reflejar la edición. En la aplicación para Mac, una máscara que habíamos desactivado aún parecía estar activada, aunque la imagen exportada era correcta. Si vuelve a abrir el proyecto, la vista se corrige."
+    },
+    "rev:photocraft:proof": {
+      "h": "e2f90bee2916",
+      "t": "pintar-sobre-una-mascara-guardada-en-photocraft"
+    },
+    "rev:photocraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funciones"
+    },
+    "rev:photocraft:tradeoff": {
+      "h": "2f9f63703fac",
+      "t": "Las curvas, las máscaras y los modos de fusión cubren la mayoría de los ajustes de color cotidianos. **Es más difícil trasladar el retoque por lotes.** Los plugins de Photoshop no se cargan y las acciones pueden detenerse al llegar a un comando que PhotoCraft no admite."
+    },
+    "rev:photocraft:takeaway": {
+      "h": "a5c0b2b9b1cd",
+      "t": "**Cámbiese si edita fotos por su cuenta y puede trabajar con una alfa temprana.** Guarde a menudo, porque los usuarios aún informan de bloqueos. PhotoCraft también puede servir como segundo editor para archivos PSD. Conserve el original y compruebe primero el aspecto de cada archivo.\n\n**Siga con Photoshop si depende de plugins, recortes limpios, Relleno generativo u objetos inteligentes deformados.** Al sustituir una imagen dentro de un objeto inteligente deformado en la aplicación para Mac de PhotoCraft, la nueva imagen quedó plana. Un editor gratuito puede salir caro enseguida si tiene que rehacer ese trabajo a mano."
+    },
+    "rev:photocraft:activity": {
+      "h": "f5077761216e",
+      "t": "El gráfico de actividad incluye cambios de código automatizados. No indica cuántas funciones nuevas se publicaron."
+    },
+    "rev:photocraft:method[0][0]": {
+      "h": "1c48a9b2eb7d",
+      "t": "Photoshop es la referencia para su propio formato, así que no lo probamos por separado. En la nota General obtiene la puntuación máxima."
+    },
+    "rev:photocraft:method[1][0]": {
+      "h": "930322083d34",
+      "t": "Usamos plantillas gratuitas de Photoshop de dos sitios de diseño con la edición web de PhotoCraft, versión 0.24.6, y Compositor 1.9.5. Comparamos el aspecto de cada plantilla en la aplicación y en Photoshop. Después hicimos una edición en la aplicación, guardamos un PSD y lo comparamos en Photoshop con la misma edición hecha allí. Un script comprobó que cada edición estuviera presente. Dos revisores de IA compararon las imágenes sin saber qué aplicación las había creado. Cuando no coincidían, decidía un tercero. Pensábamos usar 20 plantillas, pero solo 19 cumplían los requisitos para la prueba. Una descarga superaba nuestro límite habitual de 100 MB. Como ya se habían descartado otras, subimos el límite a 250 MB para incluirla. Principales problemas en las plantillas que fallaron en PhotoCraft: textura, brillo o sombreado ausentes o más planos al abrir el archivo (3). En los tres casos, la copia guardada se veía bien en Photoshop."
+    },
+    "rev:photocraft:method[2][0]": {
+      "h": "a500be5de97d",
+      "t": "También probamos 26 archivos de muestra pequeños. No cuentan para la nota. Usamos scripts para abrir y guardar los 26 en la aplicación para Mac y volver a abrir las copias en Photoshop. De los 22 archivos que pudimos comparar, 17 superaron la prueba. Excluimos tres archivos de 32 bits y una mesa de trabajo que no pudimos comparar al mismo tamaño. Para superar la prueba, un archivo tiene que verse bien en PhotoCraft y luego abrirse en Photoshop desde una copia guardada, con nuestra edición aplicada y conservando el aspecto correcto. La edición fue solo una capa vacía, así que esto no prueba cambios en una máscara, texto o filtro. "
+    },
+    "rev:photocraft:method[2][1]": {
+      "h": "71ed0d84539a",
+      "t": "Los 26 resultados"
+    },
+    "rev:photocraft:method[3][0]": {
+      "h": "be1ef7a44426",
+      "t": "Al pulsar Get se instala la edición web distribuida por Agent-Native. Abrimos las plantillas de Photoshop en la edición web y los archivos de muestra pequeños y los carteles en la aplicación para Mac de PhotoCraft. Revelamos una foto RAW en la edición web y diez con la herramienta de línea de comandos de la aplicación para Mac. Para comprobar el color, desactivamos una capa de Tono/saturación en una foto de Hubble con capas en ambas aplicaciones para Mac y comparamos las imágenes. La tabla de funciones enlaza a nuestras pruebas y a la documentación de los creadores."
+    },
+    "rev:photocraft:method[4][0]": {
+      "h": "ebe6f4c9cad8",
+      "t": "Usamos la aplicación para Mac para los trazos de pincel, los recortes, la eliminación de objetos y los cambios de objetos inteligentes. Dejamos los ajustes predeterminados para los recortes, la eliminación de objetos y los cambios. "
+    },
+    "rev:photocraft:method[4][1]": {
+      "h": "4aa70c3663f9",
+      "t": "Pasos y resultados"
+    },
+    "rev:photocraft:method[5][0]": {
+      "h": "f8b74d54423d",
+      "t": "Los recortes, la eliminación de objetos, los cambios de objetos inteligentes, los trazos de pincel y el Relleno generativo no cuentan para la nota de Funciones. Si depende de ellos, valórelos por su cuenta."
+    },
+    "rev:photocraft:method[6][0]": {
+      "h": "42b2b046748a",
+      "t": "Los informes de bloqueos y ralentizaciones están en GitHub: "
+    },
+    "rev:photocraft:method[6][1]": {
+      "h": "1dc86319e0cb",
+      "t": "combinación de capas en Windows"
+    },
+    "rev:photocraft:method[6][2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:photocraft:method[6][3]": {
+      "h": "df60acd8c857",
+      "t": "al hacer clic en uno de dos campos de texto seleccionados"
+    },
+    "rev:photocraft:method[6][4]": {
+      "h": "6201111b83a0",
+      "t": " y "
+    },
+    "rev:photocraft:method[6][5]": {
+      "h": "a596e69b571a",
+      "t": "menús lentos y ajustes de niveles en la versión 0.24.6"
+    },
+    "rev:photocraft:method[6][6]": {
+      "h": "06171afe85d5",
+      "t": ". No hemos podido reproducirlos."
+    },
+    "rev:photocraft:method[7][0]": {
+      "h": "44d93ce0c6cd",
+      "t": "Contamos los meses con una versión publicada y fechada durante los últimos 12 meses completos, a partir del primer mes completo en que estuvo disponible la aplicación. PhotoCraft solo ha tenido uno hasta ahora, noviembre de 2026. Si una aplicación tiene menos de seis meses, también debe haber recibido dos actualizaciones públicas desde su primer lanzamiento, con al menos dos semanas de diferencia. "
+    },
+    "rev:photocraft:method[7][1]": {
+      "h": "91cba5ac5c49",
+      "t": "Versiones de PhotoCraft"
+    },
+    "rev:photocraft:method[8][0]": {
+      "h": "69db6b40e753",
+      "t": "La nota de Compatibilidad de PhotoCraft se basa en 19 plantillas publicadas."
+    },
+    "rev:photocraft:method[9][0]": {
+      "h": "14199c9f22e4",
+      "t": "Imágenes: el pincel duro dejó esquinas en los bucles que dibujamos rápidamente; con un pincel suave, el trazo quedó liso. Un solo clic dejó gran parte del fondo alrededor del búho; dibujar un recuadro ayudó, pero aún tuvimos que limpiar los bordes. Photoshop mantuvo los bucles suaves incluso cuando dibujamos deprisa con un pincel pequeño y duro."
+    },
+    "rev:photocraft:method[10][0]": {
+      "h": "959e3228a011",
+      "t": "Imagen de Photoshop: el título es una imagen en este archivo, así que para cambiar el texto hay que sustituir las letras."
+    },
+    "rev:photocraft:cred[0].text": {
+      "h": "27fc02f7fe23",
+      "t": "Los ejemplos de tono y brillo muestran la edición web de PhotoCraft."
+    },
+    "rev:photocraft:compat.heading": {
+      "h": "5142c9bd3efd",
+      "t": "¿Sus antiguos PSD se verán igual?"
+    },
+    "rev:photocraft:compat.body": {
+      "h": "c8c46c8bca0b",
+      "t": "No siempre. En los archivos de muestra pequeños, el texto, Niveles y Curvas se veían bien en la aplicación para Mac de PhotoCraft. Compruebe los rellenos de motivo, las capas de Tono/saturación, las máscaras y las capas que combinan modos de fusión con recorte, además de los archivos de 32 bits y las mesas de trabajo. Pruebe algunos de sus propios archivos antes de cambiarse."
+    },
+    "rev:photocraft:compat.evidence": {
+      "h": "c7db2f782044",
+      "t": "Ver los 26 resultados"
+    },
+    "rev:photocraft:story:brush-strokes.heading": {
+      "h": "ba9aacabe0b5",
+      "t": "¿Los trazos de pincel son suaves?"
+    },
+    "rev:photocraft:story:brush-strokes.b[0].t[0]": {
+      "h": "556d914d9ee4",
+      "t": "Los pinceles grandes y suaves quedan tan lisos como en Photoshop. **Las curvas rápidas con un pincel pequeño y duro pueden salir como segmentos cortos y rectos**, mientras que Photoshop las mantiene suaves. Esto importa sobre todo si entinta o rotula a mano. Solo usamos un ratón, así que pruebe su propio lápiz antes de cambiarse."
+    },
+    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
+      "h": "a3deba6c417a",
+      "t": "Un trazo suave con tres bucles sobre una onda tenue en Photoshop"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
+      "h": "893b52e96699",
+      "t": "Los mismos bucles con esquinas visibles sobre una onda igual de tenue en PhotoCraft"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
+      "h": "d41af8499c65",
+      "t": "Vista ampliada de los bucles de PhotoCraft, formados por segmentos rectos cortos"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
+      "h": "949eb4bfafb9",
+      "t": "de cerca"
+    },
+    "rev:photocraft:story:brush-strokes.credit[0]": {
+      "h": "4dabf5d903d5",
+      "t": "Un ratón o un lápiz que envíe más posiciones puede dibujar curvas más suaves."
+    },
+    "rev:photocraft:story:cutouts.heading": {
+      "h": "fd2eff02ddbb",
+      "t": "¿Qué tal quedan los recortes?"
+    },
+    "rev:photocraft:story:cutouts.b[0].t[0]": {
+      "h": "15d54a67872b",
+      "t": "Esta es la función que más echaríamos de menos. Photoshop separa el búho del fondo con un clic y conserva las plumas finas. **La app de PhotoCraft para Mac dejó buena parte del fondo pegada.** Dibujar un recuadro alrededor del búho ayuda, pero recorta las plumas finas de la cara y aún tendrías que borrar lo que hay detrás de la cabeza y entre las orejas. Para pelo, pelaje o plumas, cuenta con pintar la máscara a mano. Si sobre todo necesitas recortes y tienes un Mac reciente, prueba "
+    },
+    "rev:photocraft:story:cutouts.b[0].t[1]": {
+      "h": "2348fb633b0b",
+      "t": "Compositor"
+    },
+    "rev:photocraft:story:cutouts.b[0].t[2]": {
+      "h": "6cf9d90c6866",
+      "t": ", que también es gratis. Eliminó casi todo el fondo detrás del mismo búho."
+    },
+    "rev:photocraft:story:cutouts.b[1].img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Un búho recortado limpiamente en Photoshop, con la máscara de capa visible en el panel Propiedades"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[0].detail": {
+      "h": "26613805c34c",
+      "t": "un clic"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "El mismo búho en PhotoCraft después de un clic, con la mayor parte del fondo todavía pegada"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[1].detail": {
+      "h": "26613805c34c",
+      "t": "un clic"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "El búho en PhotoCraft después de dibujar un recuadro alrededor, con el fondo detrás de la cabeza y entre las orejas"
+    },
+    "rev:photocraft:story:cutouts.b[1].img[2].detail": {
+      "h": "498b3f19aa47",
+      "t": "con un recuadro"
+    },
+    "rev:photocraft:story:cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:story:cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:photocraft:story:cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:photocraft:story:removing-objects.heading": {
+      "h": "b83528ebdc88",
+      "t": "¿Puede eliminar un objeto de una foto?"
+    },
+    "rev:photocraft:story:removing-objects.b[0].t[0]": {
+      "h": "4f5ed579cfbb",
+      "t": "Los pequeños, sí. **Para objetos grandes, cuenta con terminar la reparación a mano.** Photoshop rellenó el hueco con un suelo convincente; PhotoCraft dejó un contorno visible y una textura repetida."
+    },
+    "rev:photocraft:story:removing-objects.b[1].img[0].alt": {
+      "h": "21786ee1ce0e",
+      "t": "Un autobús abandonado en el desierto, rodeado con el Lazo en PhotoCraft"
+    },
+    "rev:photocraft:story:removing-objects.b[1].img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "El autobús sustituido por suelo desértico en Photoshop"
+    },
+    "rev:photocraft:story:removing-objects.b[1].img[2].alt": {
+      "h": "005e74d618b4",
+      "t": "El autobús cubierto con rocas repetidas y poco definidas en PhotoCraft"
+    },
+    "rev:photocraft:story:removing-objects.b[2].t[0]": {
+      "h": "28e18d377046",
+      "t": "Una pequeña mancha sobre un fondo liso es mucho más fácil. En ambas apps para Mac, una estrella brillante sobre una nebulosa tenue desaparece sin dejar rastro."
+    },
+    "rev:photocraft:story:removing-objects.b[3].img[0].alt": {
+      "h": "7a71b19bc307",
+      "t": "Una estrella brillante sobre una nebulosa tenue"
+    },
+    "rev:photocraft:story:removing-objects.b[3].img[1].alt": {
+      "h": "a59746f6843f",
+      "t": "La estrella eliminada en Photoshop"
+    },
+    "rev:photocraft:story:removing-objects.b[3].img[2].alt": {
+      "h": "967d93465ef6",
+      "t": "La estrella eliminada en PhotoCraft"
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[0]": {
+      "h": "54ff74c97711",
+      "t": "PhotoCraft no tiene su propio Relleno generativo, así que no puedes escribir una indicación para añadir un objeto o ampliar una escena. La "
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[1]": {
+      "h": "06471c99e112",
+      "t": "solicitud para añadirlo"
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[2]": {
+      "h": "ebc0c9edfa30",
+      "t": " seguía abierta en diciembre de 2026. "
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[3]": {
+      "h": "cbccc3ad7aa2",
+      "t": "OpenFill"
+    },
+    "rev:photocraft:story:removing-objects.b[4].t[4]": {
+      "h": "ea35374a3718",
+      "t": ", un complemento gratuito en fase beta, afirma que puede hacer ambas cosas con una tarjeta gráfica reciente o un Mac con Apple silicon. No lo hemos probado y su guía solo incluye versiones de PhotoCraft hasta la 0.23."
+    },
+    "rev:photocraft:story:removing-objects.credit[0]": {
+      "h": "94d6a11f3fd4",
+      "t": "Agencia Espacial Europea, NASA y J. Hester (Universidad Estatal de Arizona)"
+    },
+    "rev:photocraft:story:removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:photocraft:story:removing-objects.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:photocraft:st:color-adjustments.heading": {
+      "h": "a45b7d1e2535",
+      "t": "Ajustes de color"
+    },
+    "rev:photocraft:st:color-adjustments.body": {
+      "h": "4f677ffdb0cf",
+      "t": "**Comprueba las capas de ajuste antes de devolver un PSD.** En las apps para Mac, un ajuste de tono y saturación se veía casi idéntico, pero otro archivo mostraba una diferencia de color visible."
+    },
+    "rev:photocraft:st:color-adjustments.img[0].alt": {
+      "h": "d849865cbf24",
+      "t": "La nebulosa del Insecto con nubes doradas en PhotoCraft, antes de desactivar la capa de tono y saturación"
+    },
+    "rev:photocraft:st:color-adjustments.img[1].alt": {
+      "h": "ecc1b77ea21a",
+      "t": "La nebulosa del Insecto en tonos turquesa en Photoshop, con una capa de tono y saturación desactivada"
+    },
+    "rev:photocraft:st:color-adjustments.img[2].alt": {
+      "h": "32e25d784682",
+      "t": "La misma nebulosa turquesa en PhotoCraft, con la misma capa desactivada"
+    },
+    "rev:photocraft:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA y Albert Zijlstra"
+    },
+    "rev:photocraft:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:photocraft:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:photocraft:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:photocraft:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "Ver las dos pruebas de color"
+    },
+    "rev:photocraft:st:color-adjustments.clip.alt": {
+      "h": "ab75d9df8d83",
+      "t": "Flores de boca de dragón y hojas en una foto dentro de un editor; al girar el tono -90, las flores naranjas y amarillas se vuelven violetas y rosas, y las hojas verdes adquieren tonos marrones; después, los colores vuelven a su estado original."
+    },
+    "rev:photocraft:st:template-test.heading": {
+      "h": "778d5d28b0ab",
+      "t": "¿Podría un compañero abrir el PSD en Photoshop?"
+    },
+    "rev:photocraft:st:template-test.result": {
+      "h": "c425c380964a",
+      "t": "Sí, si se trata de texto sencillo. Una palabra modificada en PhotoCraft para Mac sigue siendo editable en Photoshop, con la fuente, el tamaño y el espaciado entre letras intactos. En el cartel que comprobamos, quedó un poco más a la izquierda que el mismo cambio hecho en Photoshop."
+    },
+    "rev:photocraft:st:template-test.advice": {
+      "h": "ffbfcaa13447",
+      "t": "No se notaría en un cartel de viaje, pero quizá sí en una tarjeta de visita. Al editar el texto en Photoshop, queda en su sitio. Para un trabajo de impresión, revisa la composición final en la app que vaya a producirlo."
+    },
+    "rev:photocraft:st:template-test.evidence": {
+      "h": "4c067a4c65ac",
+      "t": "Ver la comparación tipográfica"
+    },
+    "orig:photoshop:plans": {
+      "h": "f62b7c325b25",
+      "t": "El plan de Fotografía de Adobe incluye Photoshop y Lightroom por $19.99 al mes con un plan anual de EE. UU., facturado mensualmente. Si mantienes ese plan para Lightroom, cambiar de editor no te ahorra nada. Precios comprobados en diciembre de 2026."
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "Comparar alternativas gratuitas a Photoshop"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "Photoshop con la misma fotografía de un lago alpino abierta"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Una puesta de sol en Photoshop con las propiedades de Curvas abiertas"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Póster de la Riviera con las mismas capas en Photoshop"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "para editar en un navegador sin instalar nada"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "para dibujar y pintar digitalmente"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "¿Hasta qué punto coinciden los colores?"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "Las tres apps para Mac conservaron las 12 capas de esta fotografía de Hubble. Solo dos conservaron sus colores. Photoshop reprodujo el original exactamente y apenas podíamos distinguir la versión de PhotoCraft. Compositor volvió amarilla la nebulosa. Todos los píxeles de su PNG tenían un valor azul de cero."
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Nubes verdes y doradas en la Nebulosa del Bicho, idénticas al original en Photoshop"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "Las mismas sombras verdes y luces doradas en PhotoCraft"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Las nubes y las sombras se vuelven amarillas en Compositor"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "Ver las dos pruebas de color"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "¿Puedes seguir editando una plantilla de Photoshop?"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "Un póster de viajes debería ser fácil de reutilizar. Cambia la ciudad y conserva el diseño. Al cambiar Niza por Lyon en las apps para Mac, Photoshop y PhotoCraft exportaron el nombre completo. El PNG de Compositor solo mostró LYO."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "Una fuente que falta también puede cambiar la composición en Photoshop. En este caso, Arial Bold estaba instalada en el mismo Mac para las tres apps. El PSD de PhotoCraft mantuvo el nombre editable en Photoshop. Compositor 1.9.5 lo convirtió en una imagen, incluida la letra que faltaba."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "Póster de viajes de la Riviera con NICE sobre la fecha, debajo de las colinas y la puesta de sol"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "Descargar el póster editable (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "LYON centrado sobre la fecha en Photoshop"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "Las cuatro letras de LYON sobre la fecha en PhotoCraft"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "En Compositor solo aparece LYO sobre la fecha"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "Comparar el texto original y las exportaciones"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "Capas y objetos inteligentes"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "Si un cliente necesita cambiar la foto de un producto la semana que viene, un objeto inteligente conserva el diseño original dentro de la composición. En los dos pequeños archivos de muestra con objetos inteligentes, PhotoCraft los mantuvo como objetos inteligentes. Compositor los convirtió en capas de imagen normales. Puedes seguir moviendo las imágenes, pero pierdes el vínculo con los originales."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "Ver los resultados de los archivos"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "¿Qué recorte conserva las plumas finas?"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop conservó las plumas finas alrededor de la cara del búho con un solo clic. **PhotoCraft dejó gran parte del fondo intacto.** Dibujar un recuadro alrededor del búho ayudó, pero cortó las plumas finas. Compositor eliminó casi todo el fondo y dejó un borde delgado y una zona entre las plumas de las orejas. Estas son las apps para Mac, PhotoCraft 0.24.6 y Compositor 2.1.1."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Un búho recortado limpiamente en Photoshop, con su máscara de capa visible en el panel Propiedades"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "El mismo búho en PhotoCraft después de un clic, con casi todo el fondo aún unido"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "El búho en PhotoCraft después de dibujar un recuadro a su alrededor, con fondo detrás de la cabeza y entre las orejas"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "El mismo búho recortado en Compositor, con una zona de fondo entre las plumas de la oreja izquierda"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "¿Cuánto trabajo queda después de eliminar un objeto grande?"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**Fíjate en la ladera detrás del autobús.** El desierto de Photoshop resulta bastante creíble. Compositor cortó la ladera de forma abrupta y emborronó el cielo. PhotoCraft repitió parches de roca y dejó un contorno por limpiar. Las estrellas pequeñas y brillantes sobre un fondo suave quedaron bien en las tres apps para Mac."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Un autobús abandonado en el desierto, delineado con el Lazo en Compositor"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "El autobús sustituido por suelo desértico en Photoshop"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "El autobús sustituido por suelo desértico en Compositor, con una ladera cortada de forma abrupta y una zona pálida y emborronada en el cielo"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "El autobús cubierto de roca áspera y repetida en PhotoCraft"
+    },
+    "hl:photocraft[0].text": {
+      "h": "0e6a6dd56e5a",
+      "t": "…Me descargué PhotoCraft… y no he vuelto atrás. Es gratis, me resulta familiar y hace todo lo que necesito."
+    },
+    "hl:photocraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:photocraft[1].text": {
+      "h": "3736f65a8ee1",
+      "t": "Probé PhotoCraft para hacer una selección por gama de colores y eliminar parte de la imagen o crear un canal alfa para la transparencia. Me harté tanto que acabé reinstalando Gimp."
+    },
+    "hl:photocraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "gr:reviews/photocraft:Adobe Photoshop:Performance.s": {
+      "h": "2decb259da6c",
+      "t": "Aún no hemos terminado de medir el tiempo de estas apps."
+    },
+    "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    },
+    "gr:reviews/photocraft:PhotoCraft:Performance.s": {
+      "h": "2decb259da6c",
+      "t": "Aún no hemos terminado de medir el tiempo de estas apps."
+    },
+    "gr:reviews/photocraft:PhotoCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    }
+  }
+}

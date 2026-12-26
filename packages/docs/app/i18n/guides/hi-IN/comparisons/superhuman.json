@@ -1,0 +1,476 @@
+{
+  "units": {
+    "alt:superhuman:lead": {
+      "h": "284c73ca7bec",
+      "t": "Superhuman आपके इनबॉक्स को बाँटने और कीबोर्ड से उस पर काम करने देता है। **उस दिनचर्या का कितना हिस्सा आप मुफ़्त में, अपने कंप्यूटर पर या ब्राउज़र में रख सकते हैं?**"
+    },
+    "alt:superhuman:overview": {
+      "h": "7d313d7c5019",
+      "t": "Thunderbird मुफ़्त डेस्कटॉप इनबॉक्स है, Gmail और Microsoft 365 दोनों के लिए। Agent-Native Mail Gmail के लिए हल्का वेब विकल्प है और अभी भी अल्फ़ा में है। यदि आप Superhuman की रीड रसीदों या कीबोर्ड दिनचर्या पर भरोसा करते हैं, तो पहले उन्हें जाँचें।"
+    },
+    "alt:superhuman:orig.intro": {
+      "h": "e2fdaecd4ff0",
+      "t": "Superhuman Gmail और Microsoft 365 के लिए एक प्रीमियम मेल ऐप है, जिसे कीबोर्ड से चलाने के लिए डिज़ाइन किया गया है।"
+    },
+    "alt:superhuman:orig.rev.intro": {
+      "h": "7e34b0250314",
+      "t": "**Superhuman उन लोगों के लिए बना है जो अपना मेल कीबोर्ड से साफ़ करना चाहते हैं, और इसकी कीमत ही कुछ लोगों को दूर भगाती है।**"
+    },
+    "alt:superhuman:orig.rev.good[0]": {
+      "h": "27fd5a408b65",
+      "t": "**आपको माउस की शायद ही कभी ज़रूरत पड़ती है।** लगभग हर काम के लिए एक कुंजी है। एक व्यक्ति कहता है कि ऐसा करके “बिल्कुल सब कुछ” करने से बहुत फ़र्क पड़ता है।"
+    },
+    "alt:superhuman:orig.rev.good[1]": {
+      "h": "aa2d5fdf6082",
+      "t": "**आप मेल को बैचों में निपटा सकते हैं।** इसे समूहों में बाँटें, और किसी संदेश को उस दिन तक दूर भेज दें जब आपको इसकी ज़रूरत हो।"
+    },
+    "alt:superhuman:orig.rev.good[2]": {
+      "h": "fc95f169d548",
+      "t": "**यह Microsoft 365 के साथ भी काम करता है।** आप Superhuman का इस्तेमाल Gmail के साथ-साथ Microsoft 365 पर वर्क अकाउंट के साथ भी कर सकते हैं।"
+    },
+    "alt:superhuman:orig.rev.bad[0]": {
+      "h": "1dd6527703c1",
+      "t": "**ईमेल के लिए यह बहुत ज़्यादा पैसे हैं।** Starter की कीमत $30 प्रति माह है, या सालाना भुगतान करने पर $25, और कोई मुफ़्त योजना नहीं है। Business $40 प्रति व्यक्ति प्रति माह पर स्वचालित ड्राफ़्ट और आपके मेल के बारे में जवाब जोड़ता है, या सालाना बिल करने पर $33 प्रति माह।"
+    },
+    "alt:superhuman:orig.rev.bad[1]": {
+      "h": "8701725bc8b0",
+      "t": "**आपको फिर भी एक मेलबॉक्स चाहिए।** Superhuman Gmail या Microsoft 365 से जुड़ता है। यदि आप अपने मेलबॉक्स के लिए भुगतान करते हैं, तो वह बिल जारी रहता है।"
+    },
+    "alt:superhuman:orig.rev.q[0].text": {
+      "h": "646e61858812",
+      "t": "कीबोर्ड से बिल्कुल सब कुछ करने की क्षमता और इतना तेज़ रिस्पॉन्स सचमुच बहुत बड़ा फ़र्क डालता है।"
+    },
+    "alt:superhuman:orig.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:superhuman:orig.rev.q[1].text": {
+      "h": "172fb59e3597",
+      "t": "आख़िर में मैंने कीमत की वजह से इसे छोड़ दिया।"
+    },
+    "alt:superhuman:orig.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:superhuman:orig.rev.qa[0].q": {
+      "h": "fe5191f3541f",
+      "t": "क्या आप बिना कनेक्शन के Superhuman पर भरोसा कर सकते हैं?"
+    },
+    "alt:superhuman:orig.rev.qa[0].a": {
+      "h": "8cc857008fb5",
+      "t": "**काग़ज़ पर, हाँ।** ऑफ़लाइन सपोर्ट हर योजना पर सूचीबद्ध है, Starter समेत। हमने इसे आज़माया नहीं है, इसलिए लंबी उड़ान से पहले इसे जाँच लें।"
+    },
+    "alt:superhuman:orig.rev.qa[0].sources[0]": {
+      "h": "c3f1f667bef6",
+      "t": "Superhuman की योजनाएँ"
+    },
+    "alt:superhuman:orig.rev.qa[1].q": {
+      "h": "9b1caf4a8f80",
+      "t": "Superhuman में आपको कितना कैलेंडर मिलता है?"
+    },
+    "alt:superhuman:orig.rev.qa[1].a": {
+      "h": "30ec780f7c9c",
+      "t": "**बुनियादी चीज़ें, बिल्कुल आपके मेल के बगल में।** आप अपना दिन या सप्ताह देख सकते हैं, इवेंट बना सकते हैं और बुकिंग लिंक साझा कर सकते हैं, और इवेंट आपके Google या Microsoft कैलेंडर में ही रहते हैं।"
+    },
+    "alt:superhuman:orig.rev.qa[1].sources[0]": {
+      "h": "c3f1f667bef6",
+      "t": "Superhuman की योजनाएँ"
+    },
+    "alt:superhuman:orig.rev.qa[1].sources[1]": {
+      "h": "a60452741c15",
+      "t": "Superhuman की वेबसाइट"
+    },
+    "alt:superhuman:app:thunderbird.intro": {
+      "h": "821ad22265c9",
+      "t": "Thunderbird Mozilla का एक मुफ़्त डेस्कटॉप मेल ऐप है जो Gmail के साथ काम करता है, आपको Microsoft 365 अकाउंट सेट करने देता है और आपके मेल की प्रतियाँ आपके कंप्यूटर पर रखता है।"
+    },
+    "alt:superhuman:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "t": "Thunderbird, बाईं ओर फ़ोल्डर, बीच में ऑर्डरों की सूची और दाईं ओर खुला एक ऑर्डर"
+    },
+    "alt:superhuman:app:thunderbird.slides[0].caption": {
+      "h": "d2df74dd51b4",
+      "t": "स्टूडियो और उसका मेल काल्पनिक हैं।"
+    },
+    "alt:superhuman:app:thunderbird.slides[1].alt": {
+      "h": "6a76a8f6b778",
+      "t": "Thunderbird की Filter Rules विंडो, ऑर्डरों के बारे में संदेशों को एक फ़ोल्डर में ले जाने और उन्हें टैग करने के लिए सेट"
+    },
+    "alt:superhuman:app:thunderbird.rev.intro": {
+      "h": "3592e2069060",
+      "t": "**Thunderbird फ़िल्टर और सहेजी गई खोजों से Superhuman के बँटवारे फिर से बना सकता है, लेकिन उसकी कीबोर्ड-प्रथम दिनचर्या नहीं।**"
+    },
+    "alt:superhuman:app:thunderbird.rev.good[0]": {
+      "h": "7b287587ee2a",
+      "t": "**ऐप के लिए कोई मासिक बिल नहीं।** यह ओपन सोर्स और मुफ़्त है, Gmail और Microsoft 365 अकाउंट, दोनों के लिए। आपके मेलबॉक्स का बिल, यदि कोई है, तो जैसा अभी है वैसा ही रहता है।"
+    },
+    "alt:superhuman:app:thunderbird.rev.good[1]": {
+      "h": "5b71e71fa317",
+      "t": "**एक ही सूची में कई अकाउंट।** Unified Folders अकाउंट को एक साथ लाता है, और सहेजे गए खोज फ़ोल्डर मेल को वापस समूहों में बाँटते हैं, जैसे एक प्रेषक या एक प्रोजेक्ट।"
+    },
+    "alt:superhuman:app:thunderbird.rev.good[2]": {
+      "h": "db14f1077d6b",
+      "t": "**यह बिना कनेक्शन के काम करता है।** Thunderbird आपके मेल की प्रतियाँ कंप्यूटर पर रखता है और ऑफ़लाइन शुरू हो सकता है, और इस बीच लिखे गए संदेश भेजे जाने का इंतज़ार करते हैं।"
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[0]": {
+      "h": "64e5d1179756",
+      "t": "**यह कीबोर्ड के इर्द-गिर्द नहीं बना है।** शॉर्टकट मौजूद हैं, जिनमें इसके फ़िल्टर बार के लिए एक बटन भी शामिल है, लेकिन माउस के बिना मेल साफ़ करना वह दिनचर्या नहीं है जिसके इर्द-गिर्द Thunderbird व्यवस्थित है।"
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[1]": {
+      "h": "630932afc2f6",
+      "t": "**बाद में भेजना कोई घड़ी नहीं है।** इसका Send Later बटन संदेश को अभी भेजने के बजाय बाद में भेजने के लिए सहेजता है। हमें अंतर्निहित ऐप में समय चुनने का कोई विकल्प नहीं मिला।"
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[2]": {
+      "h": "89e475ee70af",
+      "t": "**भरोसा करने से पहले वर्क अकाउंट जाँचें।** सेटअप Microsoft Exchange और Office 365 सर्वर खोज सकता है, और आपके नियोक्ता को फिर भी किसी अन्य मेल ऐप की अनुमति देनी पड़ सकती है।"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].q": {
+      "h": "a9591a1709d5",
+      "t": "क्या Thunderbird Superhuman की रीड रसीदों की जगह ले सकता है?"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].a": {
+      "h": "7188a8526b6e",
+      "t": "**नहीं।** यह वापसी रसीद माँग सकता है, लेकिन केवल दूसरे व्यक्ति का मेल ऐप तय करता है कि वह एक भेजे या नहीं। यह स्वचालित ओपन ट्रैकिंग नहीं है, और रसीद रोकी जा सकती है या देर से आ सकती है।"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "1258b6cbfa51",
+      "t": "Thunderbird की रीड रसीद सेटिंग्स"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].q": {
+      "h": "59a5612d5fb3",
+      "t": "Thunderbird Superhuman की दिनचर्या के कितने करीब पहुँच सकता है?"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].a": {
+      "h": "0bc07fff45ad",
+      "t": "**छँटाई में करीब, गति में और दूर।** मेल आने पर चलने वाले फ़िल्टर, टैग और सहेजे गए खोज फ़ोल्डर आपके इनबॉक्स को एक प्रेषक या एक प्रोजेक्ट जैसे समूहों में बाँट सकते हैं। शॉर्टकट मौजूद हैं, लेकिन माउस के बिना मेल साफ़ करना वह नहीं है जिसके इर्द-गिर्द यह व्यवस्थित है, और Send Later बिना समय चुनने दिए संदेश रोक देता है।"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "79cbfeeb41e4",
+      "t": "Thunderbird के send स्ट्रिंग्स"
+    },
+    "alt:superhuman:app:mail.intro": {
+      "h": "84a84f636df6",
+      "t": "हम Agent-Native Mail बनाते हैं, Gmail के लिए एक मुफ़्त इनबॉक्स। यह अभी भी अल्फ़ा में है।"
+    },
+    "alt:superhuman:app:mail.slides[0].alt": {
+      "h": "daa98b2d53f5",
+      "t": "Agent-Native Mail का इनबॉक्स, High, Medium और Low में छँटे संदेशों के साथ, All, Important, Other और Studio टैब के नीचे"
+    },
+    "alt:superhuman:app:mail.slides[0].caption": {
+      "h": "0ac1a91ff28a",
+      "t": "यहाँ Priority Inbox मॉड जोड़ा गया है।"
+    },
+    "alt:superhuman:app:mail.slides[1].alt": {
+      "h": "5ef1fd45a529",
+      "t": "Agent-Native Mail में एक जवाब, जिसमें Unanswered questions मॉड उन बातों की सूची देता है जो जवाब में शामिल नहीं हुईं"
+    },
+    "alt:superhuman:app:mail.slides[1].caption": {
+      "h": "818f3b3ad316",
+      "t": "इस प्रकाशित उदाहरण में, Agent-Native Mail का Unanswered questions मॉड उस सवाल की ओर इशारा करता है जो जवाब में छूट गया।"
+    },
+    "alt:superhuman:app:mail.rev.intro": {
+      "h": "47894e720982",
+      "t": "**यह पेज नए Agent-Native Mail वेब ऐप को कवर करता है, जो पुराने ओपन-सोर्स संस्करण से अलग है; इसे आज़माने के लिए शुरुआती अल्फ़ा समझें, अभी Superhuman का पूरा विकल्प नहीं।**"
+    },
+    "alt:superhuman:app:mail.rev.good[0]": {
+      "h": "87e25ea5e175",
+      "t": "**आप इसे Superhuman के बगल में आज़मा सकते हैं।** दोनों Gmail अकाउंट के साथ काम करते हैं, इसलिए आपको पहले दिन चुनाव नहीं करना होगा।"
+    },
+    "alt:superhuman:app:mail.rev.good[1]": {
+      "h": "db626e75effa",
+      "t": "**आप कीबोर्ड से काम कर सकते हैं।** कीबोर्ड से बातचीत में आगे बढ़ें और जवाब देते समय थ्रेड देखें।"
+    },
+    "alt:superhuman:app:mail.rev.bad[0]": {
+      "h": "cdd4ad276545",
+      "t": "**जाँचें कि आपका वर्क मेल कहाँ रहता है।** Agent-Native Mail केवल Gmail से जुड़ता है। यदि आप Microsoft 365 इस्तेमाल करते हैं, तो Superhuman रखें।"
+    },
+    "alt:superhuman:app:mail.rev.bad[1]": {
+      "h": "bd494a12f4db",
+      "t": "**कनेक्शन काटने से संग्रहीत चीज़ें नहीं मिटतीं।** इसकी गोपनीयता नीति कहती है कि उसे हटवाने के लिए आपको संपर्क करना होगा।"
+    },
+    "alt:superhuman:app:mail.rev.qa[0].q": {
+      "h": "cadf76dfde00",
+      "t": "Superhuman से आपको क्या फिर से बनाना होगा?"
+    },
+    "alt:superhuman:app:mail.rev.qa[0].a": {
+      "h": "a5997610707c",
+      "t": "**शायद आपके रिमाइंडर और स्निपेट।** हमने पुष्टि नहीं की है कि वे स्थानांतरित होते हैं। जिन स्निपेट का आप सबसे ज़्यादा इस्तेमाल करते हैं उन्हें किसी दस्तावेज़ में सहेजें, और रद्द करने से पहले अपने रिमाइंडर को Superhuman में ख़त्म होने दें।"
+    },
+    "alt:superhuman:app:mail.rev.qa[0].sources[0]": {
+      "h": "a60452741c15",
+      "t": "Superhuman की वेबसाइट"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].q": {
+      "h": "d569ae34160a",
+      "t": "क्या आप बाद में Gmail तक इसकी पहुँच काट सकते हैं?"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].a": {
+      "h": "ecbfb1f87361",
+      "t": "**हाँ, लेकिन अकेले इससे कुछ नहीं मिटता।** अपना Google अकाउंट खोलें, लिंक किए गए ऐप्स की सूची में उसे खोजें और एक्सेस हटाएँ चुनें, जिससे वह आपका मेल पढ़ना बंद कर देगा। जो कुछ भी उसने पहले से संग्रहीत किया है वह तब तक रहता है जब तक आप उसे मिटाने के लिए न कहें, और गोपनीयता नीति बताती है कैसे।"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google का हेल्प पेज"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].sources[1]": {
+      "h": "59ff769a3501",
+      "t": "Agent-Native की गोपनीयता नीति"
+    },
+    "alt:superhuman:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "Thunderbird देखें"
+    },
+    "alt:superhuman:cred[0].text": {
+      "h": "72e53b581ec0",
+      "t": "Thunderbird तस्वीर: स्टूडियो और उसका मेल काल्पनिक हैं।"
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "23ce0891d39d",
+      "t": "Agent-Native Mail तस्वीरें: एक तस्वीर में Priority Inbox मॉड जोड़ा गया है। इस प्रकाशित उदाहरण में, दूसरी तस्वीर में Unanswered questions मॉड उस सवाल की ओर इशारा करता है जो जवाब में छूट गया।"
+    },
+    "alt:superhuman:cred[2].text": {
+      "h": "aba83b316dd9",
+      "t": "Unanswered questions तस्वीर: हमारे अपने मॉड की तस्वीर का एक हिस्सा, काल्पनिक मेल दिखाता हुआ।"
+    },
+    "orig:superhuman:plans": {
+      "h": "67c6243162de",
+      "t": "Superhuman Mail की कोई मुफ़्त योजना नहीं है। Starter की कीमत $30 प्रति व्यक्ति प्रति माह है, या सालाना बिल करने पर $25 प्रति माह। Business की कीमत $40 है, या सालाना बिल करने पर $33 प्रति माह, और यह स्वचालित ड्राफ़्ट और आपके मेल के बारे में सवाल जोड़ता है। अमेरिकी कीमतें, दिसंबर 2026 में जाँची गईं।"
+    },
+    "orig:superhuman:guideLink": {
+      "h": "0328d2c06969",
+      "t": "मुफ़्त Superhuman विकल्प देखें"
+    },
+    "orig:superhuman:ifLink": {
+      "h": "3f5d8ef625c5",
+      "t": "Superhuman को उसकी साइट पर देखें"
+    },
+    "orig:superhuman:ch[0].fit": {
+      "h": "8c4d212958f7",
+      "t": "AI के इर्द-गिर्द बने इनबॉक्स के लिए"
+    },
+    "orig:superhuman:ch[1].fit": {
+      "h": "4cd3b22c46fe",
+      "t": "Mac के लिए बने तेज़ Gmail ऐप के लिए"
+    },
+    "cmp:superhuman:takeaway": {
+      "h": "6dabae77975e",
+      "t": "**यदि आप मुफ़्त डेस्कटॉप इनबॉक्स चाहते हैं तो पहले Thunderbird आज़माएँ।** यदि आप उसकी कीबोर्ड दिनचर्या या रीड रसीदों पर भरोसा करते हैं तो Superhuman रखें। **यदि आप Gmail इस्तेमाल करते हैं और मुफ़्त वेब इनबॉक्स चाहते हैं तो Agent-Native Mail को Thunderbird या Superhuman के साथ आज़माएँ।**"
+    },
+    "cmp:superhuman:method": {
+      "h": "563d1f5d0e26",
+      "t": "Superhuman के जवाब उसकी योजनाओं और हेल्प पेजों से आते हैं, और हमने इसे इस्तेमाल नहीं किया है। यह पेज नए Agent-Native Mail वेब ऐप को कवर करता है। हमने Apps & Mods में इसकी सूची और प्रकाशित मॉड तस्वीरों का इस्तेमाल किया। जिस किसी चीज़ की हम पुष्टि नहीं कर सके उसे अज्ञात चिह्नित किया गया है। हम किसी ऐप की सुविधाओं को तब ग्रेड नहीं देते जब अज्ञात सुविधाएँ उसका ग्रेड बदल सकती हों। हम Agent-Native Mail बनाते हैं। Thunderbird के जवाब उसके सार्वजनिक कोड और रिलीज़ तिथियों से आते हैं। तस्वीरों के लिए, हमने Linux पर काल्पनिक मेल और इवेंट के साथ Thunderbird 153.9, उसका दीर्घकालिक रिलीज़, खोला। हमने कोई अकाउंट नहीं जोड़ा और न ही उसकी सुविधाओं का परीक्षण किया। प्रत्येक ऐप के उपयोगकर्ता प्रतिक्रिया स्रोत उसकी रिपोर्टों के साथ सूचीबद्ध हैं। उपयोगकर्ता प्रतिक्रिया ग्रेड के लिए 40 रिपोर्टों की ज़रूरत होती है। संगतता यहाँ लागू नहीं होती। तीनों ऐप एक ही मेलबॉक्स खोलते हैं, और किसी दूसरे ऐप के खोलने के लिए किसी के पास अपनी कोई फ़ाइल फ़ॉर्मैट नहीं है। हमने मेल खोजने और फ़ाइलें जोड़ने को सुविधा तालिका से बाहर रखा, क्योंकि हम Superhuman में उन्हें जाँच नहीं सके।"
+    },
+    "cmp:superhuman:row:accounts.note": {
+      "h": "e43ecb1dc696",
+      "t": "Thunderbird का Unified Folders मोड अकाउंट को एक सूची में एक साथ लाता है। हमने Superhuman या Agent-Native Mail के लिए इसकी पुष्टि नहीं की है।"
+    },
+    "cmp:superhuman:row:split.note": {
+      "h": "b1189f6c0d58",
+      "t": "Agent-Native Mail में अपने स्वयं के टैब बनाने के लिए Add Split बटन है। Thunderbird में कोई स्वचालित समूह नहीं हैं। इसके सहेजे गए खोज फ़ोल्डर और टैग मेल को आपके बनाए समूहों में बाँटते हैं।"
+    },
+    "cmp:superhuman:row:keyboard.note": {
+      "h": "2b93e84fe90f",
+      "t": "Agent-Native Mail की सूची कहती है कि आप कीबोर्ड से अपने इनबॉक्स पर काम कर सकते हैं। Thunderbird में शॉर्टकट हैं, जिनमें इसके फ़िल्टर बार के लिए एक बटन भी शामिल है, लेकिन यह केवल कीबोर्ड से मेल साफ़ करने के इर्द-गिर्द नहीं बना है।"
+    },
+    "cmp:superhuman:row:snooze.note": {
+      "h": "16fda9637f46",
+      "t": "Agent-Native Mail में पुष्टि नहीं हुई। Thunderbird में किसी संदेश के लिए कोई स्नूज़ नहीं मिला। आप उसे आर्काइव कर सकते हैं या अपठित छोड़ सकते हैं।"
+    },
+    "cmp:superhuman:row:send-later.note": {
+      "h": "37e3a8d7c7ac",
+      "t": "Agent-Native Mail में पुष्टि नहीं हुई। Thunderbird का Send Later संदेश को अभी भेजने के बजाय बाद में भेजने के लिए सहेजता है। अंतर्निहित ऐप में समय चुनने का कोई विकल्प नहीं मिला।"
+    },
+    "cmp:superhuman:row:reminders.note": {
+      "h": "a07d49d8b385",
+      "t": "Agent-Native Mail में पुष्टि नहीं हुई। Thunderbird में यदि कोई जवाब न दे तो याद दिलाने का कोई विकल्प नहीं मिला। इसके रिमाइंडर कैलेंडर इवेंट के लिए हैं और लिखते समय भूले गए अटैचमेंट के लिए हैं।"
+    },
+    "cmp:superhuman:row:auto-archive.note": {
+      "h": "325ba03c586b",
+      "t": "Agent-Native Mail में पुष्टि नहीं हुई। Thunderbird के फ़िल्टर नए मेल के आते ही उसे फ़ोल्डरों में डाल सकते हैं।"
+    },
+    "cmp:superhuman:row:offline.note": {
+      "h": "f514f76d43e7",
+      "t": "Agent-Native Mail में अभी आज़माया नहीं गया। Thunderbird ऑफ़लाइन शुरू हो सकता है और आपके मेल की प्रतियाँ कंप्यूटर पर रखता है।"
+    },
+    "cmp:superhuman:row:snippets.note": {
+      "h": "9ce32b5fd165",
+      "t": "Agent-Native Mail में पुष्टि नहीं हुई। Thunderbird किसी संदेश को टेम्पलेट के रूप में सहेज सकता है और उसी टेम्पलेट से जवाब दे सकता है। यह पूरे संदेश का दोबारा इस्तेमाल है, किसी भी जवाब में डाला गया स्निपेट नहीं।"
+    },
+    "cmp:superhuman:row:block.note": {
+      "h": "6f9ad2530731",
+      "t": "Agent-Native Mail में पुष्टि नहीं हुई। Thunderbird मेलिंग सूचियों के लिए Unsubscribe बटन दिखाता है। किसी प्रेषक को ब्लॉक करने का मतलब है अपना फ़िल्टर नियम बनाना।"
+    },
+    "cmp:superhuman:row:summaries.note": {
+      "h": "b3a187ef5a9d",
+      "t": "Agent-Native Mail में पुष्टि नहीं हुई। Thunderbird में कोई अंतर्निहित लिखित सारांश नहीं मिला। इसका Message Summary पेन केवल आपके चुने संदेशों की सूची देता है।"
+    },
+    "cmp:superhuman:row:ask.note": {
+      "h": "61c590abeb3f",
+      "t": "Superhuman को उसकी Business योजना चाहिए। Agent-Native Mail में पुष्टि नहीं हुई। Thunderbird में आपके मेल के बारे में सवाल पूछने का कोई अंतर्निहित तरीका नहीं मिला।"
+    },
+    "cmp:superhuman:row:auto-drafts.note": {
+      "h": "6b1d52fde0bd",
+      "t": "Superhuman को उसकी Business योजना चाहिए। Agent-Native Mail में अभी पुष्टि नहीं हुई। Thunderbird में आपके पूछने से पहले तैयार किए गए कोई अंतर्निहित जवाब नहीं मिले।"
+    },
+    "cmp:superhuman:row:opens.note": {
+      "h": "d17c71672f60",
+      "t": "Agent-Native Mail में इसके लिए एक सेटिंग है, डिफ़ॉल्ट रूप से बंद, लेकिन हमने इसे आज़माया नहीं है। Thunderbird हर संदेश पर वापसी रसीद माँग सकता है, लेकिन यह दूसरे व्यक्ति के मेल ऐप के एक वापस भेजने पर निर्भर करता है।"
+    },
+    "cmp:superhuman:row:share.note": {
+      "h": "a3710da59e11",
+      "t": "Agent-Native Mail में पुष्टि नहीं हुई। Thunderbird किसी संदेश का लिंक कॉपी कर सकता है, लेकिन यह किसी मेल ऐप में खुलता है, वेब पेज पर नहीं, और कोई उस पर टिप्पणी नहीं कर सकता।"
+    },
+    "cmp:superhuman:row:gmail.note": {
+      "h": "78e7cd649e9a",
+      "t": "हमारा Mail पेज कहता है कि आप अपने Gmail अकाउंट का इस्तेमाल जारी रख सकते हैं। Thunderbird Gmail अकाउंट से जुड़ता है और उसका “All Mail” फ़ोल्डर दिखाता है।"
+    },
+    "cmp:superhuman:row:m365.note": {
+      "h": "7f61741686d3",
+      "t": "Superhuman Gmail और Microsoft 365 के साथ काम करता है। 23 दिसंबर, 2026 को लाइव Agent-Native Mail संस्करण केवल Gmail से जुड़ता है। आप Thunderbird में Microsoft 365 अकाउंट सेट कर सकते हैं। हमने पुष्टि नहीं की है कि भेजना काम करता है, इसलिए काम के लिए इस पर भरोसा करने से पहले उसे जाँच लें।"
+    },
+    "cmp:superhuman:row:phone.note": {
+      "h": "1bf889eb9645",
+      "t": "Thunderbird का Android ऐप है, लेकिन उसका iPhone ऐप अभी बनाया जा रहा है। हमने Superhuman या Agent-Native Mail के लिए फ़ोन ऐप की पुष्टि नहीं की है।"
+    },
+    "cmp:superhuman:row:desktop.note": {
+      "h": "22c99eb649ab",
+      "t": "Agent-Native Mail अपना अलग ऐप होने के बजाय Agent-Native डेस्कटॉप ऐप के अंदर खुलता है। Thunderbird Windows, Mac और Linux के लिए डेस्कटॉप ऐप है।"
+    },
+    "cmp:superhuman:fb[0].love": {
+      "h": "2c20957ad3dc",
+      "t": "**गति और शॉर्टकट।** एक व्यक्ति कहता है कि इतनी तेज़ी से रिस्पॉन्स देने वाले ऐप में कीबोर्ड से “बिल्कुल सब कुछ” करने से बहुत फ़र्क पड़ता है।"
+    },
+    "cmp:superhuman:fb[0].miss": {
+      "h": "0f3f8d429b6d",
+      "t": "**ऐसी कीमत जिसका औचित्य सिद्ध करना आसान हो।** एक व्यक्ति ने इसकी लागत की वजह से इसका इस्तेमाल बंद कर दिया।"
+    },
+    "cmp:superhuman:fb[0].q[0].text": {
+      "h": "646e61858812",
+      "t": "कीबोर्ड से बिल्कुल सब कुछ करने की क्षमता और इतना तेज़ रिस्पॉन्स सचमुच बहुत बड़ा फ़र्क डालता है।"
+    },
+    "cmp:superhuman:fb[0].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:superhuman:fb[0].q[1].text": {
+      "h": "172fb59e3597",
+      "t": "आख़िर में मैंने कीमत की वजह से इसे छोड़ दिया।"
+    },
+    "cmp:superhuman:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "तीनों एक ही मेलबॉक्स खोलते हैं। हमने परीक्षण नहीं किया है कि नियम, हस्ताक्षर और सेटिंग्स कितनी अच्छी तरह आते हैं।"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "t": "हम Agent-Native Desktop में Mail ऐप के लिए पूरा रिलीज़ इतिहास सत्यापित नहीं कर सके।"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Features.s": {
+      "h": "417492ac68fd",
+      "t": "हम Agent-Native Mail के लिए जाँची गई 19 सुविधाओं में से 14 की पुष्टि नहीं कर सके।"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी परीक्षण नहीं हो सकता"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "t": "हम Agent-Native Mail की सुविधाओं या डेवलपमेंट को ग्रेड नहीं दे सके, इसलिए इसका कोई समग्र ग्रेड नहीं है।"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी परीक्षण नहीं हो सकता"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Performance.s": {
+      "h": "572649663593",
+      "t": "हमने इन ऐप का समय नहीं नापा है, क्योंकि परीक्षण के लिए हमारे पास पेड Superhuman अकाउंट नहीं है।"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
+      "h": "26a9fce3cdf2",
+      "t": "हमने Agent-Native Mail के लिए उपयोगकर्ता प्रतिक्रिया को ग्रेड देने के लिए ज़रूरी 40 प्रत्यक्ष राय सत्यापित नहीं की हैं।"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "बहुत कम रिपोर्टें"
+    },
+    "gr:alternatives/superhuman:Superhuman:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "तीनों एक ही मेलबॉक्स खोलते हैं। हमने परीक्षण नहीं किया है कि नियम, हस्ताक्षर और सेटिंग्स कितनी अच्छी तरह आते हैं।"
+    },
+    "gr:alternatives/superhuman:Superhuman:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/superhuman:Superhuman:Development.s": {
+      "h": "9a0fc1a73be1",
+      "t": "हमें अप्रैल और जुलाई 2026 में दिनांकित Mail अपडेट मिले, लेकिन डेस्कटॉप रिलीज़ का पूरा वर्ष सत्यापित नहीं कर सके।"
+    },
+    "gr:alternatives/superhuman:Superhuman:Development.st": {
+      "h": "5f1009f86533",
+      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
+    },
+    "gr:alternatives/superhuman:Superhuman:Features.s": {
+      "h": "a6c52b7b1664",
+      "t": "हम इसकी कुछ सुविधाओं की पुष्टि नहीं कर सके, और वे ग्रेड बदल सकती हैं।"
+    },
+    "gr:alternatives/superhuman:Superhuman:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी परीक्षण नहीं हो सकता"
+    },
+    "gr:alternatives/superhuman:Superhuman:Overall.s": {
+      "h": "654db8e85ebe",
+      "t": "हम Superhuman की सुविधाओं या डेवलपमेंट को ग्रेड नहीं दे सके, इसलिए इसका कोई समग्र ग्रेड नहीं है।"
+    },
+    "gr:alternatives/superhuman:Superhuman:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी परीक्षण नहीं हो सकता"
+    },
+    "gr:alternatives/superhuman:Superhuman:Performance.s": {
+      "h": "572649663593",
+      "t": "हमने इन ऐप का समय नहीं नापा है, क्योंकि परीक्षण के लिए हमारे पास पेड Superhuman अकाउंट नहीं है।"
+    },
+    "gr:alternatives/superhuman:Superhuman:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/superhuman:Thunderbird:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "तीनों एक ही मेलबॉक्स खोलते हैं। हमने परीक्षण नहीं किया है कि नियम, हस्ताक्षर और सेटिंग्स कितनी अच्छी तरह आते हैं।"
+    },
+    "gr:alternatives/superhuman:Thunderbird:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/superhuman:Thunderbird:Performance.s": {
+      "h": "54491238d82d",
+      "t": "हमने Thunderbird का Superhuman के मुक़ाबले समय नहीं नापा है, क्योंकि परीक्षण के लिए हमारे पास पेड Superhuman अकाउंट नहीं है।"
+    },
+    "gr:alternatives/superhuman:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/superhuman:Thunderbird:User feedback.s": {
+      "h": "73700a6d5bf0",
+      "t": "हमने Thunderbird के लिए उपयोगकर्ता प्रतिक्रिया को ग्रेड देने के लिए ज़रूरी 40 प्रत्यक्ष राय सत्यापित नहीं की हैं।"
+    },
+    "gr:alternatives/superhuman:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "बहुत कम रिपोर्टें"
+    }
+  }
+}

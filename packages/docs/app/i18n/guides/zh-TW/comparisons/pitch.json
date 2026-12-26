@@ -1,0 +1,748 @@
+{
+  "units": {
+    "alt:pitch:lead": {
+      "h": "44a18eddf251",
+      "t": "**如果你會追蹤誰讀了哪張投影片，Pitch 值得付費。**DeckCraft 無法告訴你，我們也無法在 **Open Slide** 中確認，但兩者都免費：**DeckCraft** 讓你留在 PowerPoint 檔案中，Open Slide 讓你把簡報發布在自己的網站上。"
+    },
+    "alt:pitch:overview": {
+      "h": "232d44e3f0ee",
+      "t": "**DeckCraft** 適合有 PowerPoint 簡報要繼續處理的人。**Open Slide** 適合已用 AI 程式碼代理程式工作、並想要簡報以檔案形式由自己保留的人。"
+    },
+    "alt:pitch:orig.intro": {
+      "h": "bcc60709f7f5",
+      "t": "Pitch 是線上簡報應用程式，給把簡報傳給投資人、客戶和夥伴的團隊使用。"
+    },
+    "alt:pitch:orig.slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "Mac 版 Pitch 中的 NASA 銀河投影片，左側縮圖，投影片周圍有幾個工具。"
+    },
+    "alt:pitch:orig.slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "Pitch 中選定的銀河投影片標題，上方有小型文字工具列。"
+    },
+    "alt:pitch:orig.rev.intro": {
+      "h": "307ae7018b5f",
+      "t": "Pitch 以看起來已設計好的範本開啟，所以團隊把時間花在填內容，然後傳連結。"
+    },
+    "alt:pitch:orig.rev.good[0]": {
+      "h": "e8e03c252547",
+      "t": "**很難做出醜投影片。**有人喜歡現成的投影片、圖表和表格，會把他們從錯誤選擇引開。"
+    },
+    "alt:pitch:orig.rev.good[1]": {
+      "h": "8b93108b4f23",
+      "t": "**一個人可以為大家定下外觀。**一次定好字型和顏色，其餘團隊成員寫作時不必重新設計任何東西。"
+    },
+    "alt:pitch:orig.rev.good[2]": {
+      "h": "f2489a453800",
+      "t": "**按下傳送後，你會知道發生了什麼。**Team 方案以上會顯示造訪和每張投影片停留時間，讓你知道跟進時提哪一頁。"
+    },
+    "alt:pitch:orig.rev.bad[0]": {
+      "h": "6eb56b9fa880",
+      "t": "**一有兩個人，價格就跳升。**Plus 涵蓋一人。若兩個人需要 PowerPoint 匯出或自己的字型，那就是 Team，美國每人每月 $19，按年付。"
+    },
+    "alt:pitch:orig.rev.bad[1]": {
+      "h": "315501c27928",
+      "t": "**你的手機是用來審閱，不是製作。**你可以留言、改備註和播放簡報，但無法建立或編輯投影片。"
+    },
+    "alt:pitch:orig.rev.q[0].text": {
+      "h": "63dfbe022b47",
+      "t": "Pitch 正是我需要的：一組預定義投影片、圖表、表格，不讓我這種人做簡報時做出錯誤決定"
+    },
+    "alt:pitch:orig.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:pitch:orig.rev.q[1].text": {
+      "h": "b633f6f4e638",
+      "t": "Pitch 默認的是美麗投影片，做起來很有趣，因為它讓做美麗變得容易。"
+    },
+    "alt:pitch:orig.rev.q[1].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:pitch:orig.rev.link": {
+      "h": "87fbe1620b49",
+      "t": "前往 Pitch"
+    },
+    "alt:pitch:orig.rev.qa[0].q": {
+      "h": "b1d615a80587",
+      "t": "離開時，我能把簡報帶出 Pitch 嗎？"
+    },
+    "alt:pitch:orig.rev.qa[0].a": {
+      "h": "5ca2eb1d6d01",
+      "t": "**可以，一份一份來。**PDF 在每個方案都可用，免費方案有小浮水印。PowerPoint 需要付費方案，所以請確認你的方案包含它。動畫會遺失，你上傳的影片會變成靜止圖片。"
+    },
+    "alt:pitch:orig.rev.qa[0].sources[0]": {
+      "h": "e5e40c55ae95",
+      "t": "Pitch 談 PDF 匯出"
+    },
+    "alt:pitch:orig.rev.qa[0].sources[1]": {
+      "h": "474e44d79d78",
+      "t": "Pitch 談 PowerPoint 匯出"
+    },
+    "alt:pitch:orig.rev.qa[1].q": {
+      "h": "203402c46e90",
+      "t": "我可以在手機上編輯 Pitch 簡報嗎？"
+    },
+    "alt:pitch:orig.rev.qa[1].a": {
+      "h": "6570d7a16a81",
+      "t": "**不能，在手機應用程式不行。**它是給留言、演講者備註和播放簡報的。"
+    },
+    "alt:pitch:orig.rev.qa[1].sources[0]": {
+      "h": "2e1d1dae8e41",
+      "t": "Pitch 談手機應用程式"
+    },
+    "alt:pitch:orig.rev.qa[2].q": {
+      "h": "778175a339cc",
+      "t": "我的 PowerPoint 簡報能乾淨匯入 Pitch 嗎？"
+    },
+    "alt:pitch:orig.rev.qa[2].a": {
+      "h": "9909d77d1e4a",
+      "t": "**即使是寬銀幕簡報，也請檢查圖片。**Pitch 刪掉了我們 NASA 封面的望遠鏡照片，把背景從黑色改成奶油色。Pitch 也警告動畫和嵌入影片不會帶過去。"
+    },
+    "alt:pitch:orig.rev.qa[2].sources[0]": {
+      "h": "87704a6dc0f3",
+      "t": "Pitch 談匯入"
+    },
+    "alt:pitch:app:deckcraft.intro": {
+      "h": "199585dd64b1",
+      "t": "這裡的圖片顯示 Mac 版 DeckCraft。Get 安裝的是無法使用你電腦已安裝字型的網頁版。若你必須配合公司範本，這一點很重要。"
+    },
+    "alt:pitch:app:deckcraft.slides[0].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft 開著旅遊簡報，左側縮圖，中間是標題投影片。"
+    },
+    "alt:pitch:app:deckcraft.slides[1].alt": {
+      "h": "781b4750a7c8",
+      "t": "DeckCraft 中 NASA 投影片上選定的文字方塊。"
+    },
+    "alt:pitch:app:deckcraft.rev.good[0]": {
+      "h": "22c692b399f9",
+      "t": "**PowerPoint 使用者可以立刻開始。**點標題就在投影片上編輯，不刪投影片也能隱藏它，並像在 PowerPoint 一樣在簡報中留言。"
+    },
+    "alt:pitch:app:deckcraft.rev.good[1]": {
+      "h": "b1a5fc91b313",
+      "t": "**PowerPoint 檔案不用錢。**DeckCraft 免費開啟和儲存 PPTX 檔案，而 Pitch 的 PowerPoint 匯出需要付費方案。"
+    },
+    "alt:pitch:app:deckcraft.rev.good[2]": {
+      "h": "f1607df6e68c",
+      "t": "**沒有帳號，也沒有內建 AI。**桌面應用程式在你自己的電腦上運作，你想要時可以連 AI 代理程式。"
+    },
+    "alt:pitch:app:deckcraft.rev.bad[0]": {
+      "h": "e9851250f79b",
+      "t": "**你不會知道誰讀了你的簡報。**沒有託管連結，所以你傳檔案或 PDF。這是你從 Pitch 放棄的最大東西。"
+    },
+    "alt:pitch:app:deckcraft.rev.bad[1]": {
+      "h": "9ef82807889c",
+      "t": "**隊友輪流用檔案。**DeckCraft 還沒有即時編輯，雖然製作者正在做。"
+    },
+    "alt:pitch:app:deckcraft.rev.bad[2]": {
+      "h": "d32ad48eba7c",
+      "t": "**它是 alpha 軟體，所以請先排練演出。**有人回報私人備註在共用畫面中可見。"
+    },
+    "alt:pitch:app:deckcraft.rev.q[0].text": {
+      "h": "c7f7d2c68726",
+      "t": "而且它開啟 pptx 檔案好得多…"
+    },
+    "alt:pitch:app:deckcraft.rev.q[0].source": {
+      "h": "e3a25ff8673c",
+      "t": "Hacker News, 2026, comparing DeckCraft with LibreOffice and OnlyOffice"
+    },
+    "alt:pitch:app:deckcraft.rev.q[1].text": {
+      "h": "3bcb447be743",
+      "t": "轉場看起來卡頓、延遲，不如預期流暢。"
+    },
+    "alt:pitch:app:deckcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].q": {
+      "h": "e5bf055aff2a",
+      "t": "DeckCraft 能開啟我在 Pitch 製作的簡報嗎？"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].a": {
+      "h": "2055d962fca1",
+      "t": "**先從 Pitch 匯出為 PowerPoint 檔案，再開啟它。**我們尚未試過從 Pitch 匯出的簡報，所以檢查副本前請保留原始檔。"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].sources[0]": {
+      "h": "474e44d79d78",
+      "t": "Pitch 談 PowerPoint 匯出"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].sources[1]": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCraft 文件"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].q": {
+      "h": "6e6b84e7c6b7",
+      "t": "沒有 DeckCraft 的人能看我的簡報嗎？"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].a": {
+      "h": "e5f1933260f3",
+      "t": "**傳 PDF 或 PowerPoint 檔案。**DeckCraft 無法把簡報發布為網頁。若你想自己託管，Open Slide 可以。"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].sources[0]": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCraft 文件"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].sources[1]": {
+      "h": "0f6a096e17e0",
+      "t": "DeckCraft 的 HTML 匯出請求"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].q": {
+      "h": "88378a7d69cf",
+      "t": "Claude 或 ChatGPT 能在 DeckCraft 中建立簡報嗎？"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].a": {
+      "h": "bce8ff025339",
+      "t": "**外部代理程式可以，若你連接一個。**DeckCraft 的製作者說，AI 代理程式能透過 MCP 使用每個按鈕，MCP 是把 AI 連到其他應用程式的常見方法。沒有內建助理。"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].sources[0]": {
+      "h": "68ffa80d5725",
+      "t": "DeckCraft 談代理程式、CLI 和 MCP"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].q": {
+      "h": "1429b6e233ef",
+      "t": "我講話時演講者備註會出現在哪？"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].a": {
+      "h": "23e24feddf60",
+      "t": "**在另外的演講者視窗中。**它可能不在你自己的畫面上開，所以分享任何東西前先確認它在哪。"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].sources[0]": {
+      "h": "1d6fe63af28a",
+      "t": "DeckCraft 談演講者檢視"
+    },
+    "alt:pitch:app:openslide.intro": {
+      "h": "b3a999706eb5",
+      "t": "Open Slide 是免費的瀏覽器投影片編輯器，它的終端機版讓 AI 代理程式把投影片寫成程式碼。"
+    },
+    "alt:pitch:app:openslide.slides[0].alt": {
+      "h": "09c90eec24aa",
+      "t": "Open Slide 有一份虛構的 Product Launch Brief 簡報。點第二張投影片開啟 traction 投影片，再點第一張回封面。"
+    },
+    "alt:pitch:app:openslide.slides[0].clip.alt": {
+      "h": "09c90eec24aa",
+      "t": "Open Slide 有一份虛構的 Product Launch Brief 簡報。點第二張投影片開啟 traction 投影片，再點第一張回封面。"
+    },
+    "alt:pitch:app:openslide.slides[1].alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide 有內建的 Product Launch Brief 範例簡報。開啟 Notes 列顯示第 1 張投影片的演講者備註，在末尾附加 Ship Feb 18.，移除那項新增，關閉 Notes 面板。"
+    },
+    "alt:pitch:app:openslide.slides[1].clip.alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide 有內建的 Product Launch Brief 範例簡報。開啟 Notes 列顯示第 1 張投影片的演講者備註，在末尾附加 Ship Feb 18.，移除那項新增，關閉 Notes 面板。"
+    },
+    "alt:pitch:app:openslide.slides[2].alt": {
+      "h": "7547d97f1714",
+      "t": "Open Slide 中釘在我們 Coast walk 投影片標題上的一則留言 Add the meeting point"
+    },
+    "alt:pitch:app:openslide.slides[2].credit.text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:pitch:app:openslide.rev.intro": {
+      "h": "05cd76b95aab",
+      "t": "Open Slide 適合已用 Claude Code 或 Codex 工作的人，它的 AI 那一面需要終端機版，不是 Get 安裝的那一版。"
+    },
+    "alt:pitch:app:openslide.rev.good[0]": {
+      "h": "920a85a8398f",
+      "t": "**你的簡報以檔案屬於你。**終端機版把它存成資料夾，所以你可以保留早前的草稿，並把喜歡的一份發布在自己的網站上。"
+    },
+    "alt:pitch:app:openslide.rev.good[1]": {
+      "h": "654b6e26317c",
+      "t": "**你可以一次交一份修改清單。**Open Slide 的文件說，終端機版中你把備註釘在投影片上，代理程式會一起處理它們。"
+    },
+    "alt:pitch:app:openslide.rev.good[2]": {
+      "h": "e484e4972566",
+      "t": "**沒有付費牆擋住任何東西。**Google Fonts、影片、無浮水印 PDF 和 PowerPoint 匯出都包含，雖然兩位使用者回報 PowerPoint 匯出會遺失動畫，另一位說表格很難編輯。"
+    },
+    "alt:pitch:app:openslide.rev.bad[0]": {
+      "h": "bd677445ebc0",
+      "t": "**舊演講要重建。**我們在 Open Slide 中沒有找到 PowerPoint 匯入器，所以連從 Pitch 以 PowerPoint 匯出的簡報也進不來。"
+    },
+    "alt:pitch:app:openslide.rev.bad[1]": {
+      "h": "cfb0d73f4a4e",
+      "t": "**造訪追蹤要靠你自己。**我們無法確認任何一項。若你把投影片發布在自己的網站上，可以加自己的分析。"
+    },
+    "alt:pitch:app:openslide.rev.bad[2]": {
+      "h": "1b0333df23e8",
+      "t": "**團隊審閱很笨拙。**自託管版的一位使用者覺得很難分辨誰留了哪則留言。"
+    },
+    "alt:pitch:app:openslide.rev.bad[3]": {
+      "h": "0609b53a0e17",
+      "t": "**沒有東西幫你檢查版面。**終端機版中，你的代理程式需要瀏覽器工具看它的投影片。沒有的話，文字可能跑出邊界你也沒注意到，而 Pitch 的範本讓這很難發生。"
+    },
+    "alt:pitch:app:openslide.rev.q[0].text": {
+      "h": "0a7b1ee5b419",
+      "t": "當多人在同一個自託管 Open Slide 實例上審閱一份簡報時，很難分辨誰留了哪則留言。"
+    },
+    "alt:pitch:app:openslide.rev.q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:pitch:app:openslide.rev.q[1].text": {
+      "h": "7351ae623c03",
+      "t": "目前匯出視覺上沒問題，只是產生 .pptx 之後表格很難編輯…"
+    },
+    "alt:pitch:app:openslide.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].q": {
+      "h": "b656a6c0e930",
+      "t": "我可以把 Open Slide 簡報傳給沒有它的人嗎？"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].a": {
+      "h": "9d6714d68583",
+      "t": "**可以，用 PDF、PowerPoint 檔案或連結。**用連結時，你自己把簡報放在 Netlify 或 Vercel 這種網頁託管商上。這比 Pitch 複製連結多工夫。"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].sources[0]": {
+      "h": "df9e0051ef43",
+      "t": "Open Slide 談匯出"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].sources[1]": {
+      "h": "de839a95f23e",
+      "t": "Open Slide 的變更清單"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].q": {
+      "h": "e63dcaa81467",
+      "t": "我能在 Open Slide 中保留品牌外觀嗎？"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].a": {
+      "h": "1ca0da03b250",
+      "t": "**可以。**Open Slide 的文件說，終端機版中你可以加標誌，為整份簡報選字型和顏色，並存一個主題供代理程式下次遵循。"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slide 文件"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].sources[1]": {
+      "h": "09dc7e22a6cb",
+      "t": "Open Slide 談主題"
+    },
+    "alt:pitch:app:openslide.rev.qa[2].q": {
+      "h": "017394ee1fb4",
+      "t": "用 Open Slide 要為 AI 付費嗎？"
+    },
+    "alt:pitch:app:openslide.rev.qa[2].a": {
+      "h": "b65e4a79fb39",
+      "t": "**依你的代理程式而定。**Open Slide 本身免費，你不用 AI 也能手動編輯簡報。要讓投影片替你做，終端機版使用你已有的 Claude Code 或 Codex 登入。"
+    },
+    "alt:pitch:app:openslide.rev.qa[2].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slide 文件"
+    },
+    "alt:pitch:compat.heading": {
+      "h": "b42a53a4b05a",
+      "t": "你的 Pitch 簡報能開啟嗎？"
+    },
+    "alt:pitch:compat.body": {
+      "h": "364c155d5f8b",
+      "t": "**只有 DeckCraft 給舊 Pitch 簡報一個去處，而且只能透過付費 Pitch 方案的 PowerPoint 匯出。**要預期重做動畫，並取代以靜止圖片帶過去的上傳影片。"
+    },
+    "alt:pitch:compat.evidence": {
+      "h": "474e44d79d78",
+      "t": "Pitch 談 PowerPoint 匯出"
+    },
+    "alt:pitch:compat.table.takeaway": {
+      "h": "5f3a86b3f4dc",
+      "t": "把舊 Pitch 簡報匯出為 PowerPoint 給 DeckCraft，檢查完成前，把原始檔留在 Pitch。"
+    },
+    "alt:pitch:compat.table.caption": {
+      "h": "f2a4a83ff6e4",
+      "t": "Pitch 本身只匯入寬銀幕 PPTX 檔案，部件可能遺失：我們的 NASA 封面失去了望遠鏡圖片，黑色背景變成奶油色。"
+    },
+    "alt:pitch:compat.table.col[0]": {
+      "h": "7dbd312626e6",
+      "t": "PowerPoint 檔案 (.pptx)"
+    },
+    "alt:pitch:compat.table.col[1]": {
+      "h": "9bed929e81bf",
+      "t": "匯出到 PowerPoint 的 Pitch 簡報"
+    },
+    "alt:pitch:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "預期結果"
+    },
+    "alt:pitch:compat.table.row[0].c[0]": {
+      "h": "39256c69e213",
+      "t": "19 個中有 12 個通過"
+    },
+    "alt:pitch:compat.table.row[0].c[1]": {
+      "h": "3376bd93b5d9",
+      "t": "未試"
+    },
+    "alt:pitch:compat.table.row[0].c[2]": {
+      "h": "840291c4f8a0",
+      "t": "19 個 PowerPoint 檔案中，12 個在我們檢查的投影片上看起來正確，在 DeckCraft 網頁版和回到 PowerPoint 時都是如此，編輯完整保留。我們尚未試過從 Pitch 匯出的簡報。"
+    },
+    "alt:pitch:compat.table.row[1].c[0]": {
+      "h": "38f12553b332",
+      "t": "沒有找到方法"
+    },
+    "alt:pitch:compat.table.row[1].c[1]": {
+      "h": "2c7cd0d9c0e1",
+      "t": "沒有找到匯入器"
+    },
+    "alt:pitch:compat.table.row[1].c[2]": {
+      "h": "243b3c3796b5",
+      "t": "我們在 Open Slide 中沒有找到 PowerPoint 匯入器，所以請預期那些簡報要重新開始。"
+    },
+    "alt:pitch:cred[0].text": {
+      "h": "d2cff8144ba1",
+      "t": "Open Slide 圖片：我們的 Agent-Native 版。"
+    },
+    "orig:pitch:plans": {
+      "h": "63b1b6346615",
+      "t": "Pitch **可免費供最多五人使用**，簡報無限份。Plus 每月 $13 供一人。Team 每人每月 $19，Business $25。都是按年付。詳細檢視追蹤從 Team 起。價格因國家而異，2026 年 12 月查核。"
+    },
+    "orig:pitch:guideLink": {
+      "h": "826448302e6b",
+      "t": "比較 Pitch 的替代品"
+    },
+    "orig:pitch:win.alt": {
+      "h": "5c09954e6c08",
+      "t": "Mac 版 Pitch 中開啟的 NASA 銀河投影片，左側縮圖"
+    },
+    "orig:pitch:slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "Mac 版 Pitch 中的 NASA 銀河投影片，左側縮圖，投影片周圍有幾個工具。"
+    },
+    "orig:pitch:slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "Pitch 中選定的銀河投影片標題，上方有小型文字工具列。"
+    },
+    "orig:pitch:ch[0].fit": {
+      "h": "0ffcd621d33d",
+      "t": "適合與任何人免費即時編輯"
+    },
+    "orig:pitch:ch[1].fit": {
+      "h": "fed1d41c6886",
+      "t": "適合喜歡用 Markdown 寫投影片的開發者"
+    },
+    "orig:pitch:ch[2].fit": {
+      "h": "42f8dbcb7451",
+      "t": "適合在 Mac、iPhone 或 iPad 上講打磨好的演講"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
+      "h": "2ec32c365507",
+      "t": "標題在每張投影片上還放得下嗎？"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
+      "h": "85b332462c08",
+      "t": "掃描縮圖找緊湊的標題，然後全尺寸開啟那些投影片。**Mac 版 DeckCraft 使用已安裝字型。**它的文件警告網頁版可能以方塊代替阿拉伯文或希伯來文字元。一位 Mac 使用者也回報阿拉伯文字型有問題。"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
+      "h": "225bb2a7c88c",
+      "t": "DeckCraft 中 NASA 簡報的縮圖網格"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA and STScI"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "未被辨識的字型"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "DeckCraft 的網頁字型與語言支援"
+    },
+    "cmp:pitch:takeaway": {
+      "h": "1e0defb51f5c",
+      "t": "**留在 Pitch，**如果你把簡報當銷售工具。知道客戶重讀了定價投影片，值得訂閱，兩款免費選項都取代不了。再者，如果多個人同時編輯，就留下。\n\n**選擇 DeckCraft，**如果你有 PowerPoint 簡報要繼續處理，想要熟悉的 PowerPoint 控制，或需要不付費傳 PowerPoint 檔案。\n\n**選擇 Open Slide，**如果你多半獨自做簡報，已用 Claude Code 或 Codex，並想要簡報以檔案由自己保留，發布為自己網站上的頁面。\n\n**如果你主要想停止付費，**先試 Pitch 的免費方案。"
+    },
+    "cmp:pitch:method": {
+      "h": "9b47df4c40cc",
+      "t": "我們找不到把 PowerPoint 檔案匯入 Open Slide 的方法，所以給它的相容性是零。\n\n排除一份年度回顧並發現 7 月或 9 月沒有發布後，Pitch 的開發評級從 A 降到 B。\n\n我們把一份公開 NASA PowerPoint 簡報匯入 Mac 版 Pitch 2.158.0，看了封面和一張照片投影片。我們沒有測試 Pitch 自己的檔案。Pitch 能匯出 PowerPoint 檔案。Open Slide 的 2.6.0 原始碼中找不到 PowerPoint 匯入器。Open Slide 的其他功能來自它的文件和 2.6.0 原始碼。Pitch 的功能、限制和價格來自其說明中心和定價頁。這些應用程式中，AI 代理程式寫的投影片我們都沒有評判。DeckCraft 的功能來自其文件和 0.20.0 版程式碼，外加一個會加入即時編輯的未完成變更。為我們的 PowerPoint 指南，我們用 19 個已發布 PowerPoint 檔案測試它的網頁版：12 個通過。那是計數，不是評級。我們尚未試過從 Pitch 匯出的簡報。\n\n我們引用 Hacker News、GitHub 和 Figma Forum 的留言。錯誤報告和支援請求不計入評級。\n\n我們把 DeckCraft 和 Open Slide 彼此比較，沒有跟 Pitch 比。第 1 到 31 張投影片是 NASA 關於 Roman 望遠鏡的公開簡報。我們換圖重複了兩次，所以簡報有 93 張投影片。沒有任何新增圖片檔案重複兩次。在 12 張新增投影片上，左側選單顯示鏡像文字。那來自我們如何改圖片。兩款應用程式都一樣，不是任一款的錯。新圖片在每一輪、兩款應用程式中都是不同檔案。三款應用程式都在同一個瀏覽器個人資料中執行。我們已用它做過先前 Pitch 和 Open Slide 的測試，但還沒用 DeckCraft。計時前，每款應用程式都完整排練並練習執行過一次。先前只用 31 張投影片的測試沒有評級，所以我們用了更大的簡報。"
+    },
+    "cmp:pitch:row:live-editing.note": {
+      "h": "6b847f021a11",
+      "t": "Open Slide 你像開發者一樣共用檔案。DeckCraft 要輪流用檔案。"
+    },
+    "cmp:pitch:row:slide-comments.note": {
+      "h": "7779c5022e06",
+      "t": "Open Slide 把留言隨簡報儲存，若你從終端機安裝，代理程式能處理它們。DeckCraft 把留言包含在簡報中。"
+    },
+    "cmp:pitch:row:themes.note": {
+      "h": "7910e5538919",
+      "t": "Pitch 和 DeckCraft 用主題或投影片樣式設定顏色和字型，給整份簡報一致外觀。Open Slide 終端機版中，命名一個主題，代理程式在整份簡報使用它的字型和顏色。"
+    },
+    "cmp:pitch:row:share-link.note": {
+      "h": "9670a76e5440",
+      "t": "Pitch 的免費方案包含基本分享連結。有些連結要求電子郵件地址或通行碼。DeckCraft 匯出檔案。Open Slide 終端機版能建立你自己託管的網站。"
+    },
+    "cmp:pitch:row:speaker-view.note": {
+      "h": "46f2a1151efb",
+      "t": "Open Slide 顯示帶演講者備註的演講者檢視。DeckCraft 在另一個視窗開啟演講者檢視。開始前把它拖到右邊的畫面。"
+    },
+    "cmp:pitch:row:powerpoint-import.note": {
+      "h": "fa1e403d42e0",
+      "t": "Pitch 只匯入寬銀幕 PPTX 檔案，部件可能遺失。我們的 NASA 封面保留了標誌和標題，卻失去了大型望遠鏡圖片。黑色背景變成奶油色。Open Slide 的 2.6.0 原始碼中找不到 PowerPoint 匯入器。DeckCraft 能開啟和儲存 PPTX 檔案。"
+    },
+    "cmp:pitch:row:tables-and-charts.note": {
+      "h": "e20fd1ecd86c",
+      "t": "Pitch 加上可編輯表格和可編輯圖表，數字由你輸入。DeckCraft 可插入表格和圖表，但編輯圖表資料有限。Open Slide 中可編輯表格或圖表尚未確認。"
+    },
+    "cmp:pitch:row:pdf-export.note": {
+      "h": "ff01cf7efc45",
+      "t": "Pitch 的免費方案會加浮水印。Open Slide 無法從 Safari 匯出 PDF。DeckCraft 匯出 PDF 投影片、備註頁和講義，文字可選取。"
+    },
+    "cmp:pitch:row:powerpoint-export.note": {
+      "h": "f8b015b47dcc",
+      "t": "Pitch 需要付費方案，所以請確認 Plus 包含它。Open Slide 的發布說明說文字可編輯，但兩位使用者回報遺失動畫。DeckCraft 免費儲存 PPTX 檔案。"
+    },
+    "cmp:pitch:row:viewer-analytics.note": {
+      "h": "93244aa34449",
+      "t": "Pitch 在 Team 以上包含詳細追蹤。DeckCraft 你傳檔案，所以它無法告訴你誰開啟了它。Open Slide 的造訪追蹤無法確認。"
+    },
+    "cmp:pitch:row:skip-slides.note": {
+      "h": "44e478cd64a7",
+      "t": "Pitch 內建了這個。Open Slide 自己做不到。Skip slides 模組加上它，但只在 Agent-Native 版。DeckCraft 不刪也能隱藏投影片。"
+    },
+    "cmp:pitch:row:slide-transitions.note": {
+      "h": "5ab097ef0b4b",
+      "t": "Pitch 把相符物件轉場稱為 Continuity。Open Slide 能變形共用元素。有些效果在 DeckCraft 中看起來不同，所以請排練重要的那些。"
+    },
+    "cmp:pitch:row:own-website.note": {
+      "h": "8cdb5704bf13",
+      "t": "Open Slide 建立一個小網站，你可放在任何網頁託管商上。Pitch 把簡報留在它的服務上，不過 Team 和 Business 連結可用你自己的網址。DeckCraft 無法把簡報發布為網站。一位使用者曾索取它。"
+    },
+    "cmp:pitch:row:own-agent.note": {
+      "h": "2af71395d310",
+      "t": "Pitch 每個方案都允許，不用它的 AI 點數。Open Slide 可搭配 Claude Code、Codex 和類似代理程式。DeckCraft 連接後可搭配支援 MCP 的 AI 代理程式。"
+    },
+    "cmp:pitch:fb[0].love": {
+      "h": "56a19c0cace0",
+      "t": "人們喜歡 Pitch 的**好看範本、輕鬆協作和簡單連結**。"
+    },
+    "cmp:pitch:fb[0].miss": {
+      "h": "0d526770d345",
+      "t": "**更容易的形狀工具。**有人想直接從畫布用箭頭連接兩個形狀。"
+    },
+    "cmp:pitch:fb[0].q[0].text": {
+      "h": "b633f6f4e638",
+      "t": "Pitch 默認的是美麗投影片，做起來很有趣，因為它讓做美麗變得容易。"
+    },
+    "cmp:pitch:fb[0].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:pitch:fb[0].q[1].text": {
+      "h": "7af9dadfb82e",
+      "t": "pitch.com 改變了我們做協作簡報的方式，從執行長到實習生都因易用而真的很受歡迎"
+    },
+    "cmp:pitch:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:pitch:fb[0].q[2].text": {
+      "h": "9557551a2ff2",
+      "t": "在 Pitch 中，一個按鈕就能建立連結分享給任何外部方。"
+    },
+    "cmp:pitch:fb[0].q[2].source": {
+      "h": "1eab1b91b07f",
+      "t": "Figma Forum, 2025"
+    },
+    "cmp:pitch:fb[0].q[3].text": {
+      "h": "3a29f2d438a2",
+      "t": "用箭頭或線連接兩個形狀應該可以從畫布上的形狀做到"
+    },
+    "cmp:pitch:fb[0].q[3].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:pitch:fb[1].love": {
+      "h": "868cd5cf466c",
+      "t": "開發者讚美 **Open Slide 的 PDF 匯出**和它背後的想法。"
+    },
+    "cmp:pitch:fb[1].miss": {
+      "h": "f232e83422dd",
+      "t": "兩個人回報**到 PowerPoint 路上遺失動畫**，另一個人說表格在那裡很難編輯。我們引用的報告來自 Open Slide 的公開問題清單，人們出問題時去那裡。"
+    },
+    "cmp:pitch:fb[1].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "你好，謝謝這個很棒的投影片框架。"
+    },
+    "cmp:pitch:fb[1].q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
+    },
+    "cmp:pitch:fb[1].q[1].text": {
+      "h": "7bfdbb41628c",
+      "t": "open-slide 的 PDF 匯出器真的很擅長這些"
+    },
+    "cmp:pitch:fb[1].q[1].source": {
+      "h": "3ecb82319c77",
+      "t": "GitHub, 2026, on fonts and shadows (not included in the count)"
+    },
+    "cmp:pitch:fb[1].q[2].text": {
+      "h": "e21e7cbe98aa",
+      "t": "目前匯出視覺上沒問題，只是產生 .pptx 之後表格很難編輯"
+    },
+    "cmp:pitch:fb[1].q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
+    },
+    "cmp:pitch:fb[2].love": {
+      "h": "78335dcdc0c0",
+      "t": "一位粉絲喜歡 **DeckCraft 在 modest 筆電上如何處理 PowerPoint 檔案**。"
+    },
+    "cmp:pitch:fb[2].miss": {
+      "h": "c171427715df",
+      "t": "人們回報**演出時的麻煩**，從卡頓的轉場到備註出現在共用畫面。這些大多來自 DeckCraft 的公開問題清單，人們出問題時去那裡。"
+    },
+    "cmp:pitch:fb[2].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "我必須常在弱筆電上做 PowerPoint 簡報，我可以說 Deckcraft 執行起來比 LibreOffice 好得多"
+    },
+    "cmp:pitch:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:pitch:fb[2].q[1].text": {
+      "h": "a754251aa254",
+      "t": "謝謝 DeckCraft，也謝謝它讓 CLI 這麼容易用腳本控制。"
+    },
+    "cmp:pitch:fb[2].q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
+    },
+    "cmp:pitch:fb[2].q[2].text": {
+      "h": "e1524ecf4c3e",
+      "t": "當我用演講者模式簡報，並只分享專放投影片的畫面時，共用畫面也會顯示演講者備註視窗…"
+    },
+    "cmp:pitch:fb[2].q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
+    },
+    "cmp:pitch:trial.summary": {
+      "h": "0b33c244c912",
+      "t": "Open Slide 把 93 張投影片簡報匯出為 PDF 約八秒。DeckCraft 花了 42 秒。換圖片在 Open Slide 中也較快，但兩者在約一秒內開啟簡報。Pitch 的換圖時間我們無法可靠計時。"
+    },
+    "cmp:pitch:trial.method": {
+      "h": "5e2ba701ad34",
+      "t": "2026 年 12 月 24 日 · 我們在配備 M4 晶片、10 核心和 16 GB 記憶體的 Mac mini 上測試，執行 macOS 26.6.2 和 Chrome 159。我們測試你從終端機安裝的 Open Slide（2.6.0 版）和 DeckCraft 網頁版（0.20.0 版），都在同一台 Mac 上的小型伺服器，輪流進行。開啟和換圖計三輪，PDF 計五輪。簡報是 NASA 關於 Roman Space Telescope 的公開 31 張投影片簡報，外加兩組鏡像或裁切圖片的同套投影片。我們把 NASA 的 31 張簡報擴為三倍，做出比日常短簡報更重的測試。DeckCraft 把它開啟為約 51 MB 的 PowerPoint 檔案。Open Slide 無法開啟 PowerPoint 檔案，所以我們用相同投影片、圖片和文字在它自己的格式中重建了簡報。開啟以投影片第 1 張或旁邊可見預覽上的最後一次可見變化結束。我們沒有等全部 93 個預覽。Open Slide 以點簡報開始計時。DeckCraft 以選檔案開始計時。DeckCraft 從已在執行的編輯器開啟簡報，這可能對它有利。Open Slide 從剛載入的簡報清單開始。圖片方面，我們在投影片 1、3、10、11、15、19、23 和 27 上各換一張。新圖片是放大的 NASA 圖片加了顆粒，每張最大 4.6 MB。我們加總八次等待，每次從選檔案到投影片停止變化。Open Slide 的儲存時間包含在內，直到它說「Saved」為止。DeckCraft 匯出編輯過的簡報，不經儲存。PDF 方面，我們用了編輯過的簡報，從最後一次匯出點擊到完成的 93 頁檔案進到 Downloads 資料夾計時。Open Slide 使用 Chrome 自己的列印，測試瀏覽器沒有顯示列印視窗就存了檔案，那裡你也會點 Save。兩個 PDF 大小差很多，Open Slide 約 73 MB，DeckCraft 414 MB。測試期間，macOS 在 Pitch 輪到時尋找更新長達兩分鐘。它沒有下載或安裝任何東西。一位獨立的 AI 閱覽者在不看任何時間的情況下檢查了記錄圖片。在九個序列中有兩個，都來自 Pitch，投影片看起來完成時比我們的計時器停止早了 50 ms 以上。那是我們的測量錯誤，不是 Pitch 的錯。我們最初計畫，若三款應用程式中有一款檢查失敗就完全不評級。我們的計時器弄錯了 Pitch 的兩步，所以 Pitch 沒有評級。然後我們決定在還沒看任何時間前，先比較另外兩款。投影片之間移動和開啟選單不在時間內。我們等 3 秒確定投影片停止變化，那也不在時間內，它們之後的小載入步驟也不在。我們等 1 秒檢查 PDF 停止增長也排除在外。我們的計時器可能漏掉淡入的最後微弱步驟，每張圖約 17 ms。我們在動作前檢查應用程式在前景，但沒有全程錄影，所以短暫中斷可能沒注意到。"
+    },
+    "cmp:pitch:qa[0][0]": {
+      "h": "1ebe3189b85a",
+      "t": "Pitch 有免費替代品嗎？"
+    },
+    "cmp:pitch:qa[0][1]": {
+      "h": "efba2b5d65b6",
+      "t": "**兩款免費選項都是開源的。**DeckCraft 是開啟 PowerPoint 檔案的桌面編輯器。Open Slide 是瀏覽器編輯器，終端機版可搭配 AI 代理程式。Pitch 也有免費方案，PDF 有浮水印、沒有 PowerPoint 匯出。"
+    },
+    "cmp:pitch:qa[0][2]": {
+      "h": "58959ad513b1",
+      "t": "Pitch 的方案"
+    },
+    "cmp:pitch:qa[1][0]": {
+      "h": "78a3b534373c",
+      "t": "任一免費選項能顯示誰看了我的簡報嗎？"
+    },
+    "cmp:pitch:qa[1][1]": {
+      "h": "7f7c4884997a",
+      "t": "**DeckCraft 不能，因為你傳的是檔案。**Open Slide 的造訪追蹤我們無法確認。你可以把它的投影片發布在自己的網站上，加自己的分析。"
+    },
+    "cmp:pitch:qa[1][2]": {
+      "h": "9852b5280dc7",
+      "t": "Pitch 的追蹤如何運作"
+    },
+    "cmp:pitch:qa[2][0]": {
+      "h": "c8a50ee14be2",
+      "t": "我能把 Pitch 簡報搬到免費選項嗎？"
+    },
+    "cmp:pitch:qa[2][1]": {
+      "h": "83120f7e1f92",
+      "t": "**舊簡報用 DeckCraft，原始檔留在 Pitch。**先從 Pitch 匯出，確認你的方案包含 PowerPoint 匯出。DeckCraft 能開啟 PPTX 檔案。Open Slide 中找不到 PowerPoint 匯入器，所以那些簡報請重新開始。"
+    },
+    "cmp:pitch:qa[2][2]": {
+      "h": "eda24d0c7020",
+      "t": "從 Pitch 匯出"
+    },
+    "cmp:pitch:qa[3][0]": {
+      "h": "bdc633b68dd5",
+      "t": "任一免費選項我需要會寫程式嗎？"
+    },
+    "cmp:pitch:qa[3][1]": {
+      "h": "a17ade5a401c",
+      "t": "**不需要。**在 DeckCraft 中，你在熟悉的編輯器手動編輯簡報，外部代理程式是可選的。Open Slide 則由代理程式寫簡報。你需要 Node.js（免費開發者工具）和三個簡短終端機命令，來安裝和啟動它的終端機版。Agent-Native 版不需要終端機，但你從現成簡報開始手動編輯。"
+    },
+    "cmp:pitch:qa[3][2]": {
+      "h": "6f7b291941a3",
+      "t": "如何開始用 Open Slide"
+    },
+    "cmp:pitch:qa[4][0]": {
+      "h": "06b30dd25c88",
+      "t": "多個人能一起在免費簡報上工作嗎？"
+    },
+    "cmp:pitch:qa[4][1]": {
+      "h": "a7f175f543e8",
+      "t": "**在任一款都不能同時。**DeckCraft 中輪流傳檔案，Open Slide 中像開發者一樣共用檔案。它們無法一起在同一張投影片打字。"
+    },
+    "cmp:pitch:qa[4][2]": {
+      "h": "cf2bf2d7232f",
+      "t": "GitHub 上的 Open Slide"
+    },
+    "cmp:pitch:link[0]": {
+      "h": "508171b7da0d",
+      "t": "Pitch: edit chart data"
+    },
+    "gr:alternatives/pitch:DeckCraft:Compatibility.s": {
+      "h": "a1927ee5b9f9",
+      "t": "只有至少 20 個檔案有明確結果時，我們才給字母評級。這裡有 19 個。"
+    },
+    "gr:alternatives/pitch:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/pitch:DeckCraft:User feedback.s": {
+      "h": "aa7450865ffb",
+      "t": "我們核實的在 DeckCraft 中建立簡報的第一手意見不到 40 份，所以沒有評定使用者回饋。"
+    },
+    "gr:alternatives/pitch:DeckCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報過少"
+    },
+    "gr:alternatives/pitch:Open Slide:User feedback.s": {
+      "h": "b740887808c6",
+      "t": "我們核實的 Open Slide 簡報編輯器第一手意見不到 40 份，所以沒有評定使用者回饋。"
+    },
+    "gr:alternatives/pitch:Open Slide:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報過少"
+    },
+    "gr:alternatives/pitch:Pitch:Compatibility.s": {
+      "h": "356de4bff5ad",
+      "t": "我們尚未測試，因為需要的 PowerPoint 匯出是付費 Pitch 方案的一部分。"
+    },
+    "gr:alternatives/pitch:Pitch:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "尚無法測試"
+    },
+    "gr:alternatives/pitch:Pitch:Performance.s": {
+      "h": "90b14ba6a5a1",
+      "t": "Pitch 沒有速度評級，因為我們無法可靠地計它的換圖工作時間。"
+    },
+    "gr:alternatives/pitch:Pitch:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
+    },
+    "gr:alternatives/pitch:Pitch:User feedback.s": {
+      "h": "57d5deab2540",
+      "t": "我們核實的 Pitch 簡報應用程式第一手意見不到 40 份，所以沒有評定使用者回饋。"
+    },
+    "gr:alternatives/pitch:Pitch:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報過少"
+    }
+  }
+}

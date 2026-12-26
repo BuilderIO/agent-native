@@ -8,23 +8,22 @@ export const solidcraft: AppGuide = {
   path: "/apps/reviews/solidcraft/",
   title: "SolidCraft review: A free 3D design app compared with SOLIDWORKS",
   description:
-    "SolidCraft is a free, open-source CAD app for designing new parts to print. Editing existing SOLIDWORKS sketches and assemblies, and planning machining, are where it stops.",
-  edition:
-    "Reviewed December 2026 · SolidCraft 0.69.1 documentation and user reports",
+    "SolidCraft is a free, open-source 3D design app for making parts to print. Choose SOLIDWORKS if you need to edit native assemblies or plan machining.",
+  edition: "Reviewed December 2026",
   choice: "A free, open-source SOLIDWORKS alternative for new parts",
   reason:
     "SolidCraft documents tools for designing parts to print. Its own sketches can be revised, while a STEP copy from SOLIDWORKS leaves sketches and mates behind.",
   verdict: {
     intro:
-      "**SolidCraft is a good fit for new parts you plan to print.** Keep SOLIDWORKS if you need to edit a supplier’s original sketches or assembly mates.",
+      "**SolidCraft is a free 3D design app for people who want to sketch a part, adjust its dimensions and print it.** Keep SOLIDWORKS if you need to change a supplier’s original sketches or the way parts move together.",
     good: [
-      "**SolidCraft’s file guide lists STL and 3MF export.** Check the dimensions in your slicer before you print.",
+      "**Use your own slicer.** SolidCraft’s file guide lists STL and 3MF export.",
       "**Give the shop a drawing.** SolidCraft documents drawing sheets with several views and dimensions.",
       "**Users report making parts with AI.** SolidCraft’s documentation says its desktop chat works with Claude Code and Codex.",
     ],
     bad: [
       "**You’ll need a STEP copy.** SolidCraft’s file guide lists no way to open native SOLIDWORKS parts or assemblies.",
-      "**Check which edition you need.** SolidCraft’s documentation reserves AI chat and sending parts straight to a slicer on your computer for the desktop app.",
+      "**You’ll need the desktop app for AI chat or a direct connection to your slicer.** In a browser, export a file for your slicer instead.",
       "**You’ll need another tool for milling.** SOLIDWORKS includes basic milling with a subscription, while SolidCraft lists machining on its roadmap.",
     ],
   },
@@ -44,7 +43,7 @@ export const solidcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep the SOLIDWORKS original; work from a STEP copy in SolidCraft.",
+        "Keep the SOLIDWORKS original and work from a STEP copy in SolidCraft.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -129,7 +128,7 @@ export const solidcraft: AppGuide = {
         },
         {
           text: [
-            "We saved this view in SolidCraft’s web edition (0.62.0). If a bolt needs to fit, check the hole’s diameter as well.",
+            "Use the cut to check how far a hole extends. To tell whether a bolt will fit, check the diameter too.",
           ],
         },
       ],
@@ -162,7 +161,7 @@ export const solidcraft: AppGuide = {
         {
           images: [
             {
-              label: "SolidCraft web 0.69.1",
+              label: "SolidCraft",
               src: "/store-preview/guides/solidcraft-review/print-file-solidcraft.webp",
               alt: "SolidCraft’s Save As Mesh panel shows one body selected, 3MF format and Standard quality beside the blue enclosure",
               width: 1600,
@@ -181,6 +180,9 @@ export const solidcraft: AppGuide = {
   feedback:
     "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We also reopened a .sc design from the web version on a Mac and checked part files in SolidCraft 0.73.0 on Linux.",
   method: [
+    [
+      "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app.",
+    ],
     [
       "SOLIDWORKS gets full marks for its own format in the Overall grade. We didn’t test it separately.",
     ],
@@ -240,7 +242,7 @@ export const solidcraft: AppGuide = {
     ],
     [
       "Why does Windows warn me when I install SolidCraft?",
-      "**The Windows build is unsigned** in version 0.69.1. If your company blocks unsigned apps, the web version needs no installation.",
+      "**The Windows build of SolidCraft 0.69.1 is unsigned.** If your company blocks unsigned apps, the web version needs no installation.",
       "SolidCraft’s downloads and install notes",
       "https://github.com/tangency-labs/solidcraft/releases/tag/v0.69.1",
     ],
