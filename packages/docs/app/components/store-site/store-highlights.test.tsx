@@ -119,7 +119,8 @@ describe("store Highlights and plain-text stripping", () => {
     expect(rowHtml).toContain("data-host-badge");
   });
 
-  it("alternates desktop media side on successive illustrated stories while keeping text before media in DOM order", () => {
+  // oracle-change: Keep questions aligned down the left edge across all illustrated stories.
+  it("keeps both pictures on the right and their questions first in reading order", () => {
     const studies = reviewSections(figcraft).slice(0, 2);
     const [first, second] = studies;
     assert.isDefined(first);
@@ -135,9 +136,12 @@ describe("store Highlights and plain-text stripping", () => {
     const firstMedia = html.indexOf("mentor-queue-original");
     const secondHeading = html.indexOf(second.heading);
     const secondMedia = html.indexOf("<video");
+    expect(firstHeading).toBeGreaterThanOrEqual(0);
     expect(firstHeading).toBeLessThan(firstMedia);
+    expect(firstMedia).toBeLessThan(secondHeading);
     expect(secondHeading).toBeLessThan(secondMedia);
     expect(html).toContain("lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]");
-    expect(html).toContain("lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]");
+    expect(html.match(/lg:col-start-2/g)).toHaveLength(2);
+    expect(html).not.toContain("lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]");
   });
 });
