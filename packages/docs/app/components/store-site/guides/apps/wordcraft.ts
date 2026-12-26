@@ -145,23 +145,6 @@ export const wordcraft: AppGuide = {
   studies: {},
   stories: [
     {
-      kind: "story",
-      id: "word-files",
-      heading: "Can WordCraft open Word files without changing the layout?",
-      blocks: [
-        {
-          text: [
-            "**Open the saved copy in Word before you send it.** In our web editor check, most files looked right back in Word, but only a minority looked right in both apps.",
-          ],
-        },
-        {
-          text: [
-            "Look at table shading and page breaks in particular. When we made PDFs with the command-line tools, long tables stretched a budget from 44 to 53 pages in WordCraft, while ONLYOFFICE kept it at 44.",
-          ],
-        },
-      ],
-    },
-    {
       kind: "images",
       id: "reviewing",
       heading: "Can WordCraft handle comments and tracked changes?",
@@ -180,6 +163,23 @@ export const wordcraft: AppGuide = {
           href: "https://github.com/storytold/wordcraft/issues/11389",
         },
         ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "word-files",
+      heading: "Will my Word layout survive?",
+      blocks: [
+        {
+          text: [
+            "**Open the saved copy in Word before you send it.** Most files we edited in the web version looked right back in Word, but only a minority looked right in both apps.",
+          ],
+        },
+        {
+          text: [
+            "Look at table shading and page breaks in particular. When we made PDFs with the command-line tools, long tables stretched a budget from 44 to 53 pages in WordCraft, while ONLYOFFICE kept it at 44.",
+          ],
+        },
       ],
     },
     {
