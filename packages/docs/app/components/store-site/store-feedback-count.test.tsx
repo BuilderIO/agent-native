@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
@@ -336,3 +336,31 @@ it("shows every counted app’s reports on its comparison page", async () => {
     cleanup();
   }
 }, 60_000);
+
+it("shows the search findings without opening report sources", async () => {
+  const messages = await loadDocsMessages("fr-FR");
+  assert(messages);
+  for (const [name, key] of [
+    ["Graphviz Online", "graphvizSearch"],
+    ["Agent-Native Design", "designSearch"],
+    ["muCommander", "twoRecent"],
+    ["SVG-Edit", "twoRecent"],
+  ] as const) {
+    const reports = feedbackFor(undefined, name);
+    assert(reports);
+    const { getByText } = testingRender(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="fr-FR"
+        initialMessages={messages}
+      >
+        <UserFeedback id="reports" name={name} reports={reports} />
+      </AgentNativeI18nProvider>,
+    );
+    expect(getByText(messages.feedback[key]).closest("[hidden]")).toBeNull();
+    expect(feedbackMarkdown(reports)).toContain(
+      docsI18nCatalog.messages.feedback[key],
+    );
+    cleanup();
+  }
+});

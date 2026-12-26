@@ -1488,6 +1488,11 @@ const enUS = {
       "{{count}} firsthand reports. A grade needs {{reportsNeeded}}.",
     reportsCount: "{{total}} reports",
     reportsCountOne: "{{total}} report",
+    twoRecent: "We found two recent firsthand reports, too few for a grade.",
+    graphvizSearch:
+      "We found reports about Graphviz, but none from recent users describing their experience with this web editor.",
+    designSearch:
+      "We found no recent firsthand reports from people outside the Agent-Native team.",
     noReports: "No reports counted in this sample.",
     fewReports: "A grade needs {{reportsNeeded}} reports.",
   },

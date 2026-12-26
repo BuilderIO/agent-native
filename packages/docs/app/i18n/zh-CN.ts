@@ -1362,6 +1362,11 @@ const zhCN = {
       "{{count}} 条亲身使用反馈。评分需要 {{reportsNeeded}} 条反馈。",
     reportsCount: "{{total}} 条反馈",
     reportsCountOne: "{{total}} 条反馈",
+    twoRecent: "我们只找到两条近期的亲身使用体验，不足以评分。",
+    graphvizSearch:
+      "我们找到了关于 Graphviz 的评价，但没有找到近期亲自使用这款网页编辑器的用户反馈。",
+    designSearch:
+      "我们没有找到 Agent-Native 团队以外的用户近期分享的亲身使用体验。",
     noReports: "此样本中没有计入任何反馈。",
     fewReports: "评分需要 {{reportsNeeded}} 条反馈。",
   },

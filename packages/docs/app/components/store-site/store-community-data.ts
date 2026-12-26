@@ -1,5 +1,6 @@
 import counts from "../../../scripts/store-evidence/community/december/counts.json";
 import recounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
+import enUS from "../../i18n/en-US";
 import type { Feedback, Fieldwork } from "./store-fieldwork";
 import { display, letterGrade } from "./store-grade";
 import { evidenceUrl } from "./store-photo-report-data";
@@ -158,11 +159,13 @@ export function currentReports<T extends Reports>(
     return {
       ...item,
       ...rest,
-      sources: sources.map((source): Source => ({
-        ...source,
-        counts: triple(source.counts, name),
-        ...("finalCheck" in rest && { finalCheck: rest.finalCheck === true }),
-      })),
+      sources: sources.map(
+        (source): Source => ({
+          ...source,
+          counts: triple(source.counts, name),
+          ...("finalCheck" in rest && { finalCheck: rest.finalCheck === true }),
+        }),
+      ),
       searched: true,
       href: undefined,
     };
@@ -197,16 +200,36 @@ export function communitySample(id: Id) {
   };
 }
 
+/** Search findings apply only while the sample still matches the search. */
+export function feedbackFinding(name: string | undefined, total: number) {
+  if (total === 2 && (name === "muCommander" || name === "SVG-Edit"))
+    return "twoRecent";
+  if (total === 0 && name === "Graphviz Online") return "graphvizSearch";
+  if (total === 0 && name === "Agent-Native Design") return "designSearch";
+  return undefined;
+}
+
 /** The counts show from the first report on. A letter needs more. */
-export function feedbackSummary({ sources, bugReports, searched }: Reports) {
+export function feedbackSummary({
+  name,
+  sources,
+  bugReports,
+  searched,
+}: Reports) {
   const counts = [0, 1, 2].map((i) =>
     sources.reduce((sum, source) => sum + (source.counts[i] ?? 0), 0),
   );
   const total = counts.reduce((a, b) => a + b, 0);
+  const finding = searched && feedbackFinding(name, total);
   if (!total)
     return {
+      finding,
       counts: undefined,
-      text: searched ? noReports : fewReports,
+      text: finding
+        ? enUS.feedback[finding]
+        : searched
+          ? noReports
+          : fewReports,
       unscored: undefined,
       phoneNote: undefined,
     };
@@ -233,6 +256,7 @@ export function feedbackSummary({ sources, bugReports, searched }: Reports) {
     [left.slice(0, -1).join(", "), left.at(-1)].filter(Boolean).join(" and ") ||
     undefined;
   return {
+    finding,
     counts,
     text: total + (total === 1 ? " report" : " reports"),
     unscored,
@@ -253,7 +277,8 @@ export function feedbackMarkdown({
     [feedbackLabels.love, love],
     [feedbackLabels.miss, miss],
   ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
-  const { counts, text, unscored, phoneNote } = feedbackSummary(reports);
+  const { counts, text, unscored, phoneNote, finding } =
+    feedbackSummary(reports);
   const { score, count } = benchmarkFeedback(reports.sources);
   const names = reports.sources
     .map(({ label, href }) =>
@@ -271,7 +296,9 @@ export function feedbackMarkdown({
         : []),
       ...(counts && names ? ["Sources: " + names] : []),
     ].join(" · "),
-    ...(count ? [countedReports(count)] : []),
+    ...(count
+      ? [finding ? enUS.feedback[finding] : countedReports(count)]
+      : []),
     ...(phoneNote ? [phoneNote] : []),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),
     ...quotes.map(

@@ -1376,6 +1376,11 @@ const messages = {
       "{{count}} 則親身使用貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     reportsCount: "{{total}} 則使用者貼文",
     reportsCountOne: "{{total}} 則使用者貼文",
+    twoRecent: "我們只找到兩則近期的親身使用心得，不足以評分。",
+    graphvizSearch:
+      "我們找到了關於 Graphviz 的評價，但沒有找到近期親自使用這款網頁編輯器的使用者心得。",
+    designSearch:
+      "我們沒有找到 Agent-Native 團隊以外的使用者近期分享的親身使用心得。",
     noReports: "此樣本中沒有計入任何使用者貼文。",
     fewReports: "需要 {{reportsNeeded}} 則使用者貼文才能給予評分。",
   },

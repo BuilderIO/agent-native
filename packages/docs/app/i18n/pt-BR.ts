@@ -1522,6 +1522,12 @@ const ptBR = {
       "{{count}} relatos em primeira mão. Uma nota precisa de {{reportsNeeded}}.",
     reportsCount: "{{total}} relatos",
     reportsCountOne: "{{total}} relato",
+    twoRecent:
+      "Encontramos dois relatos recentes em primeira mão, insuficientes para dar uma nota.",
+    graphvizSearch:
+      "Encontramos relatos sobre o Graphviz, mas nenhum relato recente de quem usou este editor na web.",
+    designSearch:
+      "Não encontramos relatos recentes em primeira mão de pessoas de fora da equipe do Agent-Native.",
     noReports: "Nenhum relato contado nesta amostra.",
     fewReports: "Uma nota precisa de {{reportsNeeded}} relatos.",
   },

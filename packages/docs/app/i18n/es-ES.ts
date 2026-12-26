@@ -1529,6 +1529,12 @@ const esES = {
       "{{count}} publicaciones de primera mano. Una nota necesita {{reportsNeeded}} publicaciones.",
     reportsCount: "{{total}} publicaciones",
     reportsCountOne: "{{total}} publicación",
+    twoRecent:
+      "Encontramos dos testimonios recientes de primera mano, insuficientes para dar una nota.",
+    graphvizSearch:
+      "Encontramos opiniones sobre Graphviz, pero ninguna experiencia reciente de primera mano con este editor web.",
+    designSearch:
+      "No encontramos testimonios recientes de primera mano de personas ajenas al equipo de Agent-Native.",
     noReports: "No se contó ninguna publicación en esta muestra.",
     fewReports: "Una nota necesita {{reportsNeeded}} publicaciones.",
   },
