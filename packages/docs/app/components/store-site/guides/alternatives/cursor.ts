@@ -64,7 +64,7 @@ export const cursorAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "What changed when Cursor became Grok Build?",
-          a: "**Not much, according to its makers.** SpaceX bought Cursor in August 2026, and it became Grok Build on November 30. The makers say the core app works as it did before. We call it Cursor here because that’s the name most people know.",
+          a: "**Not much, according to its makers.** The core app works as it did before the rename. We call it Cursor here because that’s the name most people know.",
           sources: [
             [
               "The makers’ announcement",
