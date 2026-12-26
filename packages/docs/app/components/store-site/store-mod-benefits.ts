@@ -1883,10 +1883,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "rustyfiles-compare-folders": {
     intro:
       "See which files are missing or changed between two folders by comparing their contents. The comparison only reads files, so nothing is copied, moved, or deleted.",
-    points: [
-      "Missing and content-changed files listed across the two folders.",
-      "Reveal any difference in Finder to inspect it in place.",
-      "Read-only comparison with no copying or deleting.",
+        points: [
+      "Missing and content-changed files are listed across the two folders for you to review.",
+      "You select a difference to reveal it in Finder and inspect it in place.",
     ],
     howTo:
       "Enable the mod, open Compare folders from the menu bar while the Store copy is active, and choose or drop two folders. Select a difference to reveal it in Finder.",
