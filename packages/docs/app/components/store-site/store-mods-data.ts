@@ -24,6 +24,36 @@ export type ModClip = StoreClip & {
 };
 
 const siteClips: Record<string, ModClip> = {
+  "notecraft-show-backlinks": {
+    src: "/store-preview/mods/notecraft-show-backlinks.mp4?v=a0f4c772d5",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/notecraft-show-backlinks-result.webp?v=dd00d30b6e",
+      alt: "NoteCraft page with the Backlinks panel listing three invented referring paragraphs.",
+    },
+  },
+  "notecraft-find-broken-links": {
+    src: "/store-preview/mods/notecraft-find-broken-links.mp4?v=ba6bedbe59",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/notecraft-find-broken-links-result.webp?v=84150b8209",
+      alt: "NoteCraft Broken links panel listing unresolved invented local targets.",
+    },
+  },
+  "svgedit-select-matching-paint": {
+    src: "/store-preview/mods/svgedit-select-matching-paint.mp4?v=dfb860efc9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/svgedit-select-matching-paint-result.webp?v=18b123eb43",
+      alt: "SVG-Edit with three matching blue shapes selected by fill color.",
+    },
+  },
   "excalidraw-code-window": {
     src: "/store-preview/mods/excalidraw-code-window.mp4?v=158e9852ac",
     width: 1280,
@@ -1020,7 +1050,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "OCR Verify open on a two-page scan with Compare embedded text turned on. Running OCR lists two word differences, applies one replacement, and undoes it back to the start.",
     },
   },
-
+  "figcraft-check-tap-zones": {
+    src: "/store-preview/mods/figcraft-check-tap-zones.mp4?v=2a049cbf54",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-check-tap-zones-result.webp?v=096cf7be98",
+      alt: "A made-up coffee order screen in FigCraft Dev Mode. Clicking Check tap zones and switching to 48 px highlights four undersized hotspots with amber dashed outlines and size badges, then Escape clears the outlines.",
+    },
+  },
   "figcraft-compare-gaps": {
     src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=5a3c17b8d2",
     width: 1280,
@@ -1147,6 +1186,26 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/syncthing-sync-help-result.webp?v=b9f0dc4c36",
       alt: "Syncthing with a made-up Harbor Schedules folder. Copy a sync report in the Help menu opens a short report without folder names, paths or device IDs. Copy changes to Copied, then Close returns to the start.",
+    },
+  },
+  "audacity-detect-plosives": {
+    src: "/store-preview/mods/audacity-detect-plosives.mp4?v=13c5522334",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/audacity-detect-plosives-result.webp?v=103c28e905",
+      alt: "In Audacity, the Detect plosives mod labels three low thumps in a synthetic voice recording. Undo removes the labels and restores the waveform view.",
+    },
+  },
+  "audacity-tame-sibilance": {
+    src: "/store-preview/mods/audacity-tame-sibilance.mp4?v=6a07be4158",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/audacity-tame-sibilance-result.webp?v=c1bb960a4b",
+      alt: "In Audacity, Tame sibilance softens three harsh sibilant bursts in synthetic harmonic voice tones. Undo restores the original waveform.",
     },
   },
 };

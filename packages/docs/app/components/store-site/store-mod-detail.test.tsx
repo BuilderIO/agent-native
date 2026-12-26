@@ -11,6 +11,7 @@ import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { pictureCredit } from "./guides/picture-credits";
 import { TerminalInstall } from "./store-command";
 import { withdrawnMods } from "./store-content";
+import { modBenefits } from "./store-mod-benefits";
 import { StoreModDetail } from "./store-mod-detail";
 import { isModIndexable, modDetail } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
@@ -424,7 +425,7 @@ it("keeps unillustrated listings and incomplete comparisons out of search", () =
 
 // oracle-change: these mods have a page now, with the same header as every other mod.
 it.each(publicMods.filter((mod) => !modDetail(mod)))(
-  "shows $id with its summary and its clip or uncropped picture",
+  "shows $id with its introduction and its clip or uncropped picture",
   (mod) => {
     const { container } = render(
       <MemoryRouter>
@@ -434,7 +435,9 @@ it.each(publicMods.filter((mod) => !modDetail(mod)))(
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
       modName(mod.id),
     );
-    expect(container.textContent).toContain(modSummary(mod.id));
+    // oracle-change: Short pages with benefits replace the one-line summary.
+    const intro = modBenefits(mod.id, "en-US")?.intro ?? modSummary(mod.id);
+    expect(container.textContent).toContain(intro);
     const image = modPoster(mod);
     const shown = [
       ...container.querySelectorAll('a[href^="/store-preview/"] img'),

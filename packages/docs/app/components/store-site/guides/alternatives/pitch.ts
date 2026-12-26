@@ -5,7 +5,13 @@ import { libraryOfCongress } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitchAlternatives: AlternativesGuide = {
   slug: "pitch",
-  credits: [{ text: "Open Slide picture: our Agent-Native version." }],
+  credits: [
+    {
+      text: "Galaxy pictures: NASA and STScI",
+      href: "https://svs.gsfc.nasa.gov/14175",
+    },
+    { text: "Open Slide picture: our Agent-Native version." },
+  ],
   lead: "**Pitch is worth paying for if you follow up on who read which slide.** DeckCraft can’t tell you that, and we couldn’t confirm it in **Open Slide**, but both are free: **DeckCraft** keeps you in PowerPoint files, and Open Slide publishes the deck on your own site.",
   overview:
     "**DeckCraft** is for people with PowerPoint decks to keep working on. **Open Slide** is for people who already work with an AI coding agent and want the deck as files they keep.",

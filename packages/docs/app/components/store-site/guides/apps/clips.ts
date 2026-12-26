@@ -70,7 +70,7 @@ export const clips: AppGuide = {
         },
       ],
       caption:
-        "Based on Agent-Native Clips beta documentation and public code; we didn’t test a Loom account or paid Loom Business export.",
+        "These Loom options come from the documentation. We tested local MP4 previews separately with the Clips beta code from December 26 in Chrome 159 on Ubuntu 24.04. Of three frames per recording, one frame in one video differed from FFmpeg. We didn’t test audio, uploads or Loom links.",
     },
     body: "**Keep the original video in Loom** whenever Clips can only embed it rather than copy an MP4 into your storage.",
     evidence: {

@@ -103,6 +103,14 @@ it.each(published)(
   async (mod) => {
     const path = "/apps/mods/" + mod.id + "/";
     const { router, heading } = await openMod(mod.id);
+    const benefits = modDetail(mod) ? undefined : modBenefits(mod.id, "en-US");
+    // oracle-change: Short listings use the same introduction and results as guides.
+    for (const summary of benefits ? [benefits] : []) {
+      expect(screen.getAllByText(summary.intro)).toHaveLength(1);
+      for (const point of summary.points)
+        expect(screen.getByText(point).tagName).toBe("LI");
+      expect(screen.getByText(summary.howTo)).toBeTruthy();
+    }
     // oracle-change: The listing heading identifies the installed command.
     expect(heading.textContent).toBe(modName(mod.id));
     // oracle-change: a host without a listing has no page to link to.
