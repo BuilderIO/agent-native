@@ -137,7 +137,7 @@ export const indesign: GuideData = {
         id: "epub-books",
         name: "EPUB books",
         values: ["verified", "verified", "missing"],
-        note: "InDesign and DesignCraft can both make an ebook. In DesignCraft’s web edition, both chapters appeared in the contents with headings set to export as h1, Split Document on in that style, and the book split by export tags. If you need fixed pages, DesignCraft saves each one as a picture. Check the reading order separately from the print version. Scribus exports PDF, PostScript and XPS. Its export list has no EPUB.",
+        note: "InDesign and DesignCraft can both make an ebook. In DesignCraft’s web edition, both chapters appeared in the ebook’s contents once we set the heading style to export as h1, turned on Split Document in that style and split the book by export tags. If you need fixed pages, DesignCraft saves each one as a picture. Check the reading order separately from the print version. Scribus exports PDF, PostScript and XPS. Its export list has no EPUB.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/save-export-and-publish/export-to-epub/export-to-epub.html",
           "https://github.com/storytold/designcraft#readme",

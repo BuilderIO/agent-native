@@ -186,7 +186,7 @@ export const squoosh: AppGuide = {
     ],
     [
       "Is Squoosh still being updated?",
-      "The last change on Squoosh’s default branch was in August 2024. If you need a particular format, check that it works in your browser before you switch.",
+      "Squoosh’s main code last changed in August 2024. If you need a particular format, check that it works in your browser before you switch.",
       "Squoosh’s last change in our check",
       "https://github.com/GoogleChromeLabs/squoosh/commit/e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
     ],
