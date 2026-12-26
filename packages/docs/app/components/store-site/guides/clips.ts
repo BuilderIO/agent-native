@@ -605,5 +605,5 @@ export const dbeaverFerries: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back.",
-  caption: "The ferry table is made up.",
+  caption: "The ferry table is made up. The recording is sped up.",
 };
