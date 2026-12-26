@@ -1143,8 +1143,12 @@ export function collectRunningUsage(): RunningUsage | undefined {
     const entries: {
       pid: number;
       sameUser: boolean;
-      cwd: { ok: true; path: string } | { ok: false; code?: string };
-      exe: { ok: true; path: string } | { ok: false; code?: string };
+      cwd:
+        | { ok: true; path: string }
+        | { ok: false; code?: string | undefined };
+      exe:
+        | { ok: true; path: string }
+        | { ok: false; code?: string | undefined };
     }[] = [];
     for (const entry of readdirSync("/proc")) {
       if (!/^\d+$/.test(entry)) continue;
