@@ -374,5 +374,18 @@
     "notes": {
       "LilyPond and Frescobaldi": "1 of 20 files, opening only. LilyPond 2.24.4 on Debian 13 Linux (aarch64) read each MusicXML file with its musicxml2ly converter; Frescobaldi imports MusicXML with the same LilyPond tool. One score came out right, 15 opened with mistakes (missing ties and hairpins, words under wrong notes), and 4 gave no page because the converter stopped or wrote LilyPond text it could not read. No audio was used or checked."
     }
+  },
+  "claude-code": {
+    "label": "Package folders whose package.json kept our edit",
+    "total": 10,
+    "note": "Graded on 10 published npm package folders from npm 11.20.0. In each working copy the app read the name and version, added one trailing blank line to package.json, and reread it. The rest of the project had to stay unchanged.",
+    "passed": {
+      "Codex CLI": 10,
+      "OpenCode": 9
+    },
+    "notes": {
+      "Codex CLI": "10 of 10 files in Codex CLI 0.180.0 on Ubuntu 24.04 on Linux, run offline with scripted replies from a local stand-in model. Every package.json kept exactly the added blank line, and the rest of each project stayed unchanged.",
+      "OpenCode": "9 of 10 files in OpenCode 1.19.6 on Ubuntu 24.04 on Linux, run offline with scripted replies from a local stand-in model. agent-base 7.1.4 was the miss: its package.json has no trailing newline, and the added blank line landed before its last line instead of at the end. The other 9 kept exactly the added blank line, and the rest of each project stayed unchanged."
+    }
   }
 }
