@@ -307,11 +307,6 @@ export const gradeReasons: Partial<
       },
     },
     "Codex CLI": {
-      Compatibility: {
-        sentence:
-          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Codex CLI.",

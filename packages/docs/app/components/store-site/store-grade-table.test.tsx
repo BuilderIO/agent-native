@@ -580,6 +580,8 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["vs-code", "VS Code (OSS)", 10, 10, false],
     ["cursor", "VS Code (OSS)", 10, 10, false],
     ["claude-code", "OpenCode", 10, 10, false],
+    // oracle-change: Codex CLI saved one extra blank line in nine Linux projects and one Mac project.
+    ["claude-code", "Codex CLI", 10, 10, false],
     // oracle-change: ONLYOFFICE has a return-only grade on the Word guide.
     ["word", "ONLYOFFICE Document Editor", 9, 12, false],
     ["amplitude", "PostHog", 10, 10, true],
@@ -604,6 +606,11 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     expect(scored.counted).not.toContain("Compatibility");
     expect(rankApps([scored], [0, 100, 0, 0, 0]).ranked[0]?.rank).toBeNull();
   }
+  const blankLine = fileGrade("claude-code", "Codex CLI");
+  assert(blankLine);
+  expect(fileSample(blankLine)).toBe(
+    "10 of 10 projects, exact blank-line saves only",
+  );
   const saved = fileGrade("vs-code", "Zed");
   assert(saved);
   expect(fileSample(saved)).toBe("9 of 10 projects, save fidelity only");
