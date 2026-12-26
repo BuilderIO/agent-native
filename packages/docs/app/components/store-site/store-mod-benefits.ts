@@ -1175,6 +1175,27 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Click the plus in the top bar (Quick capture) or press Cmd+Shift+N on Mac or Ctrl+Shift+N elsewhere, type the line, and press Enter.",
   },
+  "openclaw-prompt-preflight": {
+    intro:
+      "When a prompt matches a risky pattern, sending pauses for a warning instead of going through at once. You can edit the prompt or send it anyway.",
+    points: [
+      "Warnings cover destructive git and file commands, force pushes, sudo, sharing or publishing outside the session, and revealing credentials.",
+      "Lines that only explain or rule out an action do not trigger a warning.",
+      "Only the listed patterns trigger a warning; other wording sends without one.",
+    ],
+    howTo:
+      "Send as usual. If Check before sending appears, choose Edit prompt to revise it or Send anyway to proceed unchanged.",
+  },
+  "openclaw-session-brief-export": {
+    intro:
+      "Copy a handoff gathers your first request and the latest two turns into editable text you can paste elsewhere. Secrets are replaced with [REDACTED] before copying.",
+    points: [
+      "Each turn is capped at 600 characters.",
+      "Edit the excerpt in the Copy a handoff dialog before copying. If clipboard access is denied, the text stays selected for manual copying.",
+    ],
+    howTo:
+      "Open the session menu and choose Copy a handoff, or press Alt+Shift+E, edit the excerpt, and choose Copy.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
