@@ -531,7 +531,7 @@ export async function madeFrom(repo: Repo, tree: string, patch: string) {
     const now = (await fileId(repo, tree, path))?.split(" ")[2];
     const same = now
       ? id && now.startsWith(id)
-      : /^new file mode /m.test(part) && Boolean(id) && !/[^0]/.test(id);
+      : /^new file mode /m.test(part) && id !== undefined && !/[^0]/.test(id);
     if (!same) return false;
   }
   return true;

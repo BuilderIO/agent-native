@@ -1111,3 +1111,16 @@ it("A guessed sibling order cannot move a removal onto a similar personal block"
     assert.equal(await read(state), mine);
   }
 });
+
+it("requires a zero source ID for a patch that creates a file", async (t) => {
+  const { madeFrom } = await import("../desktop/place.ts");
+  const { base, indexed, save } = await editor(t, {});
+  const target = await save({ "a.ts": "draw();\n" });
+  const patch = await indexed(["diff", "--full-index", base, target]);
+  assert.equal(await madeFrom({ indexed }, base, patch), true);
+  assert.equal(await madeFrom({ indexed }, target, patch), false);
+  const missing = patch.replace(/^index .*\n/m, "");
+  const nonzero = patch.replace("index 0", "index 1");
+  assert.equal(await madeFrom({ indexed }, base, missing), false);
+  assert.equal(await madeFrom({ indexed }, base, nonzero), false);
+});
