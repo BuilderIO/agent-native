@@ -54,6 +54,22 @@ function historyFailureKind(error: unknown): string {
   return error instanceof Error ? error.constructor.name : "UnknownError";
 }
 
+// Only a database outage should hold up adoption. A page the current editor
+// cannot convert may stay unreadable no matter how many times we retry.
+class HistoryDatabaseError extends Error {
+  constructor(readonly kind: string) {
+    super();
+  }
+}
+
+async function historyQuery<T>(query: () => PromiseLike<T>): Promise<T> {
+  try {
+    return await query();
+  } catch (error) {
+    throw new HistoryDatabaseError(historyFailureKind(error));
+  }
+}
+
 async function preserveLiveTextBeforeAdopt(
   documentId: string,
   page: { ownerEmail: string; title: string; content: string | null },
@@ -70,21 +86,22 @@ async function preserveLiveTextBeforeAdopt(
     return;
   const canonical = canonicalizeNfm(content);
 
-  const db = getDb();
   const versions = schema.documentVersions;
   if (lossyXml === undefined) {
     if (canonical === canonicalizeNfm(page.content ?? "")) return;
-    const recent = await db
-      .select({ content: versions.content })
-      .from(versions)
-      .where(
-        and(
-          eq(versions.ownerEmail, page.ownerEmail),
-          eq(versions.documentId, documentId),
-        ),
-      )
-      .orderBy(desc(versions.createdAt), desc(versions.id))
-      .limit(4);
+    const recent = await historyQuery(() =>
+      getDb()
+        .select({ content: versions.content })
+        .from(versions)
+        .where(
+          and(
+            eq(versions.ownerEmail, page.ownerEmail),
+            eq(versions.documentId, documentId),
+          ),
+        )
+        .orderBy(desc(versions.createdAt), desc(versions.id))
+        .limit(4),
+    );
     if (recent.some((row) => canonicalizeNfm(row.content) === canonical))
       return;
   }
@@ -96,24 +113,26 @@ async function preserveLiveTextBeforeAdopt(
     .digest("hex");
   const id = `collab-before-adopt:${digest}`;
   const now = new Date().toISOString();
-  await db
-    .insert(versions)
-    .values({
-      id,
-      ownerEmail: page.ownerEmail,
-      documentId,
-      title: page.title,
-      content,
-      groupId: id,
-      groupKind: "operation",
-      actorKind: "system",
-      origin: "collab",
-      operation: "collab-before-adopt",
-      checkpointKind: "recovery",
-      createdAt: now,
-      updatedAt: now,
-    })
-    .onConflictDoNothing({ target: versions.id });
+  await historyQuery(() =>
+    getDb()
+      .insert(versions)
+      .values({
+        id,
+        ownerEmail: page.ownerEmail,
+        documentId,
+        title: page.title,
+        content,
+        groupId: id,
+        groupKind: "operation",
+        actorKind: "system",
+        origin: "collab",
+        operation: "collab-before-adopt",
+        checkpointKind: "recovery",
+        createdAt: now,
+        updatedAt: now,
+      })
+      .onConflictDoNothing({ target: versions.id }),
+  );
 }
 
 export default defineAction({
@@ -179,9 +198,16 @@ export default defineAction({
             proposal,
           );
         } catch (error) {
+          const kind =
+            error instanceof HistoryDatabaseError
+              ? error.kind
+              : error instanceof Error
+                ? error.constructor.name
+                : "UnknownError";
           console.error(
-            `[content-adopt-snapshot] History backup failed (${historyFailureKind(error)})`,
+            `[content-adopt-snapshot] History backup failed (${kind})`,
           );
+          if (!(error instanceof HistoryDatabaseError)) return;
           throw new ActionContractError(
             "Could not save the live page to History.",
             {

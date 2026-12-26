@@ -471,13 +471,93 @@ describe("History before snapshot adoption", () => {
     await recoverBackup();
   });
 
-  it("keeps an unreadable live block when there are no words to back up", async () => {
-    const live = await unsupportedBlock();
-    const input = await outsideEdit(live);
+  async function expectSkippedBackup(
+    input: Awaited<ReturnType<typeof outsideEdit>>,
+    errorClass: string,
+    existing: { content: string }[] = [],
+  ) {
+    const log = vi.spyOn(console, "error");
+    try {
+      const result = await adopt(input);
+      expect(result.status).toBe("adopted");
+      expect(body(result.stateBase64)).toBe(body(input.adoptionUpdateBase64));
+      expect(await versions()).toEqual(existing);
+      expect(log.mock.calls).toEqual([
+        [`[content-adopt-snapshot] History backup failed (${errorClass})`],
+      ]);
+    } finally {
+      log.mockRestore();
+    }
+  }
+
+  it("adopts a different proposal when an unreadable block has no words", async () => {
+    const input = await outsideEdit(await unsupportedBlock());
+    await expectSkippedBackup(input, "UnreadableLiveBodyError");
+  });
+
+  it("still adopts when materializing the live copy throws", async () => {
+    const input = await outsideEdit(await typeInEditor(UNSAVED));
+    const liveBody = await import("../shared/live-body.js");
+    const materialize = vi
+      .spyOn(liveBody, "materializeLiveBody")
+      .mockImplementationOnce(() => {
+        throw Object.assign(new TypeError(UNSAVED), { code: "PRIVATE" });
+      });
+    try {
+      await expectSkippedBackup(input, "TypeError");
+    } finally {
+      materialize.mockRestore();
+    }
+  });
+
+  it.each(["live copy", "recent checkpoint"])(
+    "still adopts when canonicalizing the %s throws",
+    async (source) => {
+      const input = await outsideEdit(await typeInEditor(UNSAVED));
+      const recent = source === "recent checkpoint";
+      const target = recent ? "Previous saved text" : UNSAVED;
+      if (recent) await checkpoint(target);
+      const nfm = await import("../shared/nfm.js");
+      const original = nfm.canonicalizeNfm;
+      const canonicalize = vi
+        .spyOn(nfm, "canonicalizeNfm")
+        .mockImplementation((value) => {
+          if (value === target) throw new RangeError(target);
+          return original(value);
+        });
+      try {
+        await expectSkippedBackup(
+          input,
+          "RangeError",
+          recent ? [{ content: target }] : [],
+        );
+      } finally {
+        canonicalize.mockRestore();
+      }
+    },
+  );
+
+  it("keeps the live copy and retries when the History read fails", async () => {
+    const input = await outsideEdit(await typeInEditor(UNSAVED));
     const before = await loadYDocState(DOCUMENT_ID);
-    await expect(adopt(input)).rejects.toMatchObject({ statusCode: 503 });
-    expect(await loadYDocState(DOCUMENT_ID)).toEqual(before);
-    expect(await versions()).toEqual([]);
+    await getDb().execute(
+      sql`ALTER TABLE document_versions RENAME TO unavailable_versions`,
+    );
+    const log = vi.spyOn(console, "error");
+    try {
+      await expect(adopt(input)).rejects.toMatchObject({ statusCode: 503 });
+      expect(await loadYDocState(DOCUMENT_ID)).toEqual(before);
+      expect(log.mock.calls).toEqual([
+        ["[content-adopt-snapshot] History backup failed (42P01)"],
+      ]);
+    } finally {
+      log.mockRestore();
+      await getDb().execute(
+        sql`ALTER TABLE unavailable_versions RENAME TO document_versions`,
+      );
+    }
+    expect((await adopt(input)).status).toBe("adopted");
+    expect(await versions()).toEqual([{ content: UNSAVED }]);
   });
 
   it("opens and restores the words typed just before a deliberate restore", async () => {
