@@ -271,7 +271,7 @@ export const qcad: AppGuide = {
     {
       name: "QCAD Community",
       love: "One QCAD user likes **how much you can do by typing**. Another found it straightforward. Neither named the edition.",
-      miss: "The same user who liked the price missed **3D modeling**.",
+      miss: "The same user missed **3D modeling**.",
       quotes: [
         {
           text: "What I love about qcad is how keyboard-driven it is.",
