@@ -596,6 +596,23 @@ export function pageOrders() {
   return orders;
 }
 
+export function withoutSpeed<
+  T extends {
+    performance: number | null;
+    performanceHref?: unknown;
+    performanceNote?: unknown;
+    performanceRange?: unknown;
+  },
+>(row: T) {
+  const {
+    performanceHref: _href,
+    performanceNote: _note,
+    performanceRange: _range,
+    ...rest
+  } = row;
+  return { ...rest, performance: null };
+}
+
 /**
  * Choices about the ranking, by app id. "comparedWith" is the original an app
  * is ranked against when we compare it with several: the one whose main job is
@@ -636,15 +653,8 @@ export function benchmarkRows() {
     // A paired test’s grades only make sense together, so a grade borrowed from
     // one stays off the overview, where its partner and its limit aren’t shown.
     const source = sharedSpeed(row.slug, row.app)?.source;
-    if (source && storeFieldwork("en-US", source)?.trial?.pairedGradeNotice) {
-      const {
-        performanceHref: _href,
-        performanceNote: _note,
-        performanceRange: _range,
-        ...rest
-      } = row;
-      return [{ ...rest, performance: null }];
-    }
+    if (source && storeFieldwork("en-US", source)?.trial?.pairedGradeNotice)
+      return [withoutSpeed(row)];
     return [row];
   });
 }

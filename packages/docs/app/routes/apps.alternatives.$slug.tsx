@@ -35,7 +35,11 @@ import {
 } from "../lib/guides-i18n.server";
 import { localeAlternates } from "../lib/site-content-seo";
 import { socialCard } from "../lib/social-card.server";
-import { guideScores, pageOrders } from "../lib/store-report.server";
+import {
+  guideScores,
+  pageOrders,
+  withoutSpeed,
+} from "../lib/store-report.server";
 import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export async function loader({
@@ -124,13 +128,25 @@ export async function loader({
       };
     }
   }
+  const hidePairedSpeed =
+    locale !== "en-US" && report?.fieldwork?.trial?.pairedGradeNotice;
+  if (hidePairedSpeed && localizedFieldwork) {
+    localizedFieldwork = {
+      ...localizedFieldwork,
+      trial: undefined,
+      additionalTrials: [],
+    };
+  }
   return {
     card: socialCard(guide?.path ?? alternativesPath),
     ...comparisonPage(locale, messages, guide, pageOrders()),
     stage2,
     fieldwork: localizedFieldwork,
-    scores: report?.rows,
-    originalScores: report?.originalScores,
+    scores: hidePairedSpeed ? report.rows.map(withoutSpeed) : report?.rows,
+    originalScores:
+      hidePairedSpeed && report.originalScores
+        ? withoutSpeed(report.originalScores)
+        : report?.originalScores,
     featureNames: localized.featureNames,
     appendixNames: localized.appendixNames,
     separateTests: report?.fieldwork?.trial
