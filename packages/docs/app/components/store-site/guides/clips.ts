@@ -304,7 +304,7 @@ export const syncthingFolder: StudyClip = {
   poster: "/store-preview/apps/syncthing-clip.webp?v=dd578f4b04",
   width: 1280,
   height: 800,
-  alt: "Syncthing 2.2.0 on Studio Mac with no folders yet. Adding a made-up Harbor notes folder at /tmp/harbor-notes shows the new folder card, expands its details, then removes it to return to the start.",
+  alt: "The Harbor notes folder appears in Syncthing, expands to show its details, then disappears when it’s removed.",
 };
 
 export const drawdbEdit: StudyClip = {
