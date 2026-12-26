@@ -1132,11 +1132,6 @@ export const gradeReasons: Partial<
           "We haven’t checked whether Lightroom keeps adjustments editable when exported raw photos are reopened.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "We haven't timed importing, adjusting and exporting the same set of raw photos in Lightroom and LightCraft yet.",
-        status: "Not tested",
-      },
     },
     LightCraft: {
       Compatibility: {
@@ -1155,11 +1150,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t checked whether darktable keeps adjustments editable when photos are reopened in another app.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We couldn’t grade darktable’s speed because we couldn’t rule out that our own checks slowed it down.",
-        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -2954,11 +2944,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t checked whether Lightroom keeps adjustments editable when exported raw photos are reopened.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We didn’t time Lightroom against LightCraft because LightCraft’s web edition (0.23.0) stopped while exporting raw photos before the timed test.",
         status: "Not tested",
       },
     },

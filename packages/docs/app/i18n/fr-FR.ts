@@ -4487,6 +4487,10 @@ const frFR = {
       "Nous avons chronométré {{app}} {{timed}}. Nous n’avons pas chronométré la version {{checked}}, utilisée pour la plupart des vérifications de cette page.",
     timedMacDocs:
       "Nous avons chronométré {{app}} {{timed}} sur Mac. La plupart des autres vérifications de cette page proviennent de sa documentation pour la version {{checked}}.",
+    lightroomClassicTimed:
+      "Nous avons chronométré Lightroom Classic, l’application de bureau comprise dans le même abonnement Adobe. Nous n’avons pas chronométré la nouvelle application Lightroom, car elle ouvre la bibliothèque du compte connecté. La note de vitesse de Lightroom Classic compte dans le score global de Lightroom.",
+    lightroomClassicGrade:
+      "darktable a obtenu un C, Lightroom Classic et RawTherapee un D. darktable a été le plus rapide pour éclaircir les photos, et Lightroom Classic pour les exporter. Lightroom Classic a mis beaucoup plus de temps que les autres à afficher un nouveau dossier, et RawTherapee a mis beaucoup plus de temps à éclaircir et à exporter les photos.",
   },
   grades: {
     app: "Application",

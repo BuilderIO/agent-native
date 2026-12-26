@@ -4466,6 +4466,10 @@ const deDE = {
       "Wir haben die Geschwindigkeit von {{app}} {{timed}} gemessen. Version {{checked}}, die für die meisten Prüfungen auf dieser Seite verwendet wurde, haben wir nicht gemessen.",
     timedMacDocs:
       "Wir haben die Geschwindigkeit von {{app}} {{timed}} auf einem Mac gemessen. Die meisten übrigen Prüfungen auf dieser Seite stammen aus der Dokumentation zu Version {{checked}}.",
+    lightroomClassicTimed:
+      "Wir haben die Geschwindigkeit von Lightroom Classic gemessen, der Desktop-App aus demselben Adobe-Abo. Die neuere Lightroom-App haben wir nicht gemessen, weil sie die eigene Bibliothek des angemeldeten Kontos öffnet. Die Bewertung für die Geschwindigkeit von Lightroom Classic zählt zur Gesamtwertung von Lightroom.",
+    lightroomClassicGrade:
+      "darktable hat ein C erhalten, Lightroom Classic und RawTherapee ein D. Beim Aufhellen der Fotos war darktable am schnellsten, beim Exportieren Lightroom Classic. Lightroom Classic brauchte viel länger als die anderen, um einen neuen Ordner anzuzeigen, und RawTherapee brauchte viel länger, um die Fotos aufzuhellen und zu exportieren.",
   },
   grades: {
     app: "App",

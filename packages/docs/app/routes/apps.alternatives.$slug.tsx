@@ -62,6 +62,10 @@ export async function loader({
         )
       : null,
     timedVersions: report?.fieldwork?.trial?.timedVersions ?? [],
+    speedNotes:
+      locale === "en-US"
+        ? []
+        : (report?.fieldwork?.trial?.translatedNotes ?? []),
   };
 }
 
