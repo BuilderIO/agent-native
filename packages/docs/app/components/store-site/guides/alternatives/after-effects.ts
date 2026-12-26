@@ -1,4 +1,9 @@
-import { clipSlide, effectcraftGraph, effectcraftIntro, hyperframesFilm } from "../clips";
+import {
+  clipSlide,
+  effectcraftGraph,
+  effectcraftIntro,
+  hyperframesFilm,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 

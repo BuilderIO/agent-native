@@ -805,7 +805,8 @@ export const rustyfilesZip: StudyClip = {
 
 export const acrobatOrganize: StudyClip = {
   src: "/store-preview/guides/acrobat/organize-pdfcraft-clip.mp4?v=eb73c9347a",
-  poster: "/store-preview/guides/acrobat/organize-pdfcraft-clip.webp?v=c05ff015ea",
+  poster:
+    "/store-preview/guides/acrobat/organize-pdfcraft-clip.webp?v=c05ff015ea",
   width: 1280,
   height: 800,
   alt: "Page thumbnails in PdfCraft’s Organize pages view.",
@@ -813,7 +814,8 @@ export const acrobatOrganize: StudyClip = {
 
 export const acrobatRedaction: StudyClip = {
   src: "/store-preview/guides/acrobat/redaction-pdfcraft-clip.mp4?v=20d96efadc",
-  poster: "/store-preview/guides/acrobat/redaction-pdfcraft-clip.webp?v=d9ec06e926",
+  poster:
+    "/store-preview/guides/acrobat/redaction-pdfcraft-clip.webp?v=d9ec06e926",
   width: 1280,
   height: 800,
   alt: "Redacting part of a PDF page in PdfCraft.",
@@ -821,7 +823,8 @@ export const acrobatRedaction: StudyClip = {
 
 export const pdfcraftRedact: StudyClip = {
   src: "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.mp4?v=c621fd38a9",
-  poster: "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.webp?v=598427eb91",
+  poster:
+    "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.webp?v=598427eb91",
   width: 1280,
   height: 800,
   alt: "Redacting part of a PDF page in PdfCraft.",
@@ -829,7 +832,8 @@ export const pdfcraftRedact: StudyClip = {
 
 export const wordcraftContract: StudyClip = {
   src: "/store-preview/guides/word/contract-wordcraft-clip.mp4?v=8eee400e4d",
-  poster: "/store-preview/guides/word/contract-wordcraft-clip.webp?v=07d73d5917",
+  poster:
+    "/store-preview/guides/word/contract-wordcraft-clip.webp?v=07d73d5917",
   width: 1280,
   height: 800,
   alt: "Typing a sentence into an invented services agreement in WordCraft.",
@@ -845,7 +849,8 @@ export const wordcraftPaper: StudyClip = {
 
 export const wordcraftReportFull: StudyClip = {
   src: "/store-preview/guides/wordcraft/report-wordcraft-clip.mp4?v=1be6bc5963",
-  poster: "/store-preview/guides/wordcraft/report-wordcraft-clip.webp?v=d1aae20e01",
+  poster:
+    "/store-preview/guides/wordcraft/report-wordcraft-clip.webp?v=d1aae20e01",
   width: 1280,
   height: 800,
   alt: "Applying heading styles to an invented report in WordCraft.",
@@ -853,7 +858,8 @@ export const wordcraftReportFull: StudyClip = {
 
 export const wordcraftTable: StudyClip = {
   src: "/store-preview/guides/wordcraft/table-wordcraft-clip.mp4?v=93ad10c2e4",
-  poster: "/store-preview/guides/wordcraft/table-wordcraft-clip.webp?v=250d7ca8e1",
+  poster:
+    "/store-preview/guides/wordcraft/table-wordcraft-clip.webp?v=250d7ca8e1",
   width: 1280,
   height: 800,
   alt: "Widening a table column in an invented itinerary in WordCraft.",
@@ -861,7 +867,8 @@ export const wordcraftTable: StudyClip = {
 
 export const wordcraftLetter: StudyClip = {
   src: "/store-preview/guides/wordcraft/letter-wordcraft-clip.mp4?v=441de865ce",
-  poster: "/store-preview/guides/wordcraft/letter-wordcraft-clip.webp?v=32b7038d7a",
+  poster:
+    "/store-preview/guides/wordcraft/letter-wordcraft-clip.webp?v=32b7038d7a",
   width: 1280,
   height: 800,
   alt: "Bolding the date line in an invented three-line letter in WordCraft.",
@@ -869,7 +876,8 @@ export const wordcraftLetter: StudyClip = {
 
 export const photocraftBrushClip: StudyClip = {
   src: "/store-preview/guides/photocraft/photocraft-brush-clip.mp4?v=16db9205f4",
-  poster: "/store-preview/guides/photocraft/photocraft-brush-clip.webp?v=b824ac6154",
+  poster:
+    "/store-preview/guides/photocraft/photocraft-brush-clip.webp?v=b824ac6154",
   width: 1280,
   height: 800,
   alt: "Filling a leaf shape on an invented ink study in PhotoCraft.",
@@ -877,7 +885,8 @@ export const photocraftBrushClip: StudyClip = {
 
 export const deckcraftEditClip: StudyClip = {
   src: "/store-preview/guides/powerpoint/edit-deckcraft-clip.mp4?v=7e68c3f041",
-  poster: "/store-preview/guides/powerpoint/edit-deckcraft-clip.webp?v=94d0c54602",
+  poster:
+    "/store-preview/guides/powerpoint/edit-deckcraft-clip.webp?v=94d0c54602",
   width: 1280,
   height: 800,
   alt: "Dragging a shape in DeckCraft’s built-in Northern Lights deck.",
@@ -885,7 +894,8 @@ export const deckcraftEditClip: StudyClip = {
 
 export const deckcraftTransitions: StudyClip = {
   src: "/store-preview/guides/powerpoint/transitions-deckcraft-clip.mp4?v=7ea4c4f050",
-  poster: "/store-preview/guides/powerpoint/transitions-deckcraft-clip.webp?v=5e296a35f6",
+  poster:
+    "/store-preview/guides/powerpoint/transitions-deckcraft-clip.webp?v=5e296a35f6",
   width: 1280,
   height: 800,
   alt: "Applying the Fade transition in an invented Harbor Trip deck in DeckCraft.",
@@ -893,7 +903,8 @@ export const deckcraftTransitions: StudyClip = {
 
 export const effectcraftGraph: StudyClip = {
   src: "/store-preview/guides/after-effects/effectcraft-graph-clip.mp4?v=85f5bffbce",
-  poster: "/store-preview/guides/after-effects/effectcraft-graph-clip.webp?v=cb222ca7e1",
+  poster:
+    "/store-preview/guides/after-effects/effectcraft-graph-clip.webp?v=cb222ca7e1",
   width: 1280,
   height: 800,
   alt: "EffectCraft’s graph view under the timeline, with velocity handles on a curve.",
@@ -901,7 +912,8 @@ export const effectcraftGraph: StudyClip = {
 
 export const effectcraftTitle: StudyClip = {
   src: "/store-preview/guides/effectcraft-review/effectcraft-title-clip.mp4?v=e0397c793b",
-  poster: "/store-preview/guides/effectcraft-review/effectcraft-title-clip.webp?v=276b2c749c",
+  poster:
+    "/store-preview/guides/effectcraft-review/effectcraft-title-clip.webp?v=276b2c749c",
   width: 1280,
   height: 800,
   alt: "Increasing the size of an invented Harbor Nights title layer in EffectCraft, from 72px to 92px.",
@@ -909,7 +921,8 @@ export const effectcraftTitle: StudyClip = {
 
 export const figcraftMountainWeather: StudyClip = {
   src: "/store-preview/guides/figma/mountain-weather-figcraft-clip.mp4?v=b27522017e",
-  poster: "/store-preview/guides/figma/mountain-weather-figcraft-clip.webp?v=98fd254d96",
+  poster:
+    "/store-preview/guides/figma/mountain-weather-figcraft-clip.webp?v=98fd254d96",
   width: 1280,
   height: 800,
   alt: "Dragging one invented Mountain Weather card across the canvas in FigCraft.",
@@ -933,7 +946,8 @@ export const notecraftPage: StudyClip = {
 
 export const soundcraftLong: StudyClip = {
   src: "/store-preview/guides/audition/soundcraft-long-recording-whole-clip.mp4?v=3cec068078",
-  poster: "/store-preview/guides/audition/soundcraft-long-recording-whole-clip.webp?v=b1905fa04c",
+  poster:
+    "/store-preview/guides/audition/soundcraft-long-recording-whole-clip.webp?v=b1905fa04c",
   width: 1280,
   height: 800,
   alt: "Zooming in to show a whole invented six-second tone recording in SoundCraft.",
@@ -941,7 +955,8 @@ export const soundcraftLong: StudyClip = {
 
 export const drawdbTyping: StudyClip = {
   src: "/store-preview/guides/dbdiagram-io/typing-drawdb-clip.mp4?v=87435c4f80",
-  poster: "/store-preview/guides/dbdiagram-io/typing-drawdb-clip.webp?v=c782693f71",
+  poster:
+    "/store-preview/guides/dbdiagram-io/typing-drawdb-clip.webp?v=c782693f71",
   width: 1280,
   height: 800,
   alt: "Typing a field name in the Structure panel field editor for an invented harbor_ferries table in drawDB.",
@@ -949,7 +964,8 @@ export const drawdbTyping: StudyClip = {
 
 export const graphvizCircle: StudyClip = {
   src: "/store-preview/guides/graphviz-review/circle-graphviz-clip.mp4?v=7255d15c64",
-  poster: "/store-preview/guides/graphviz-review/circle-graphviz-clip.webp?v=05c3559c46",
+  poster:
+    "/store-preview/guides/graphviz-review/circle-graphviz-clip.webp?v=05c3559c46",
   width: 1280,
   height: 800,
   alt: "Airline routes drawn as a circle of cities in Graphviz Online.",
