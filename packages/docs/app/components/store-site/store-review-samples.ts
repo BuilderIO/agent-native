@@ -120,7 +120,8 @@ const selections: Partial<Record<string, readonly [string, string, string]>> = {
   "super-productivity": ["repeating", "subtasks", "share-project"],
 };
 const editionNotes: Partial<Record<string, string>> = {
-  mailcraft: "Desktop app features: Get installs the web edition.",
+  mailcraft:
+    "These features are for MailCraft’s separate desktop app. The version here can’t connect to a live inbox.",
 };
 
 type Chart = NonNullable<ReviewSample["chart"]>;
@@ -151,7 +152,7 @@ function results(
 const charts: Partial<Record<string, Chart>> = {
   openpencil: results(
     "Back in Figma",
-    "designs saved in OpenPencil on Mac and reopened in Figma",
+    "designs saved in OpenPencil and reopened in Figma",
     20,
     19,
     "Matched apart from our edit",
@@ -168,7 +169,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   lightcraft: results(
     "RAW photo exports",
-    "web batches that included a 42 MP photo",
+    "batches that each included a 42 MP photo",
     8,
     2,
     "Didn’t crash",
@@ -176,7 +177,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   designcraft: results(
     "InDesign layouts",
-    "IDML layouts sent back from the web edition",
+    "IDML layouts edited in DesignCraft and sent back to InDesign",
     16,
     5,
     "Passed",
@@ -184,7 +185,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   cadcraft: results(
     "AutoCAD drawings",
-    "drawings tested in the web edition",
+    "drawings we tried to edit and return to AutoCAD",
     20,
     0,
     "Passed",
@@ -192,7 +193,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   materialcraft: results(
     "Back in Designer",
-    "projects edited in the web edition and checked by two AI reviewers",
+    "projects edited in MaterialCraft and checked by two AI reviewers",
     12,
     4,
     "Kept the edit and looked right to both",
@@ -264,7 +265,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   wordcraft: results(
     "Back in Word",
-    "GOV.UK documents edited in the web edition",
+    "GOV.UK documents edited in WordCraft and checked back in Word",
     12,
     9,
     "Looked right",
@@ -272,7 +273,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   gridcraft: results(
     "Excel workbooks",
-    "workbooks checked in the web edition and back in Excel",
+    "workbooks checked in GridCraft and back in Excel",
     20,
     6,
     "Kept the edit and looked right",
@@ -280,7 +281,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   deckcraft: results(
     "PowerPoint decks",
-    "decks checked in the web edition, five slides each",
+    "decks checked in DeckCraft, five slides each",
     19,
     12,
     "Looked right",
@@ -288,7 +289,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   pdfcraft: results(
     "PDF edits",
-    "PDFs checked after page edits in the web edition",
+    "PDFs checked after rotating the first page and removing the second",
     23,
     10,
     "Looked right",
@@ -425,7 +426,7 @@ const feedback: Partial<Record<string, string>> = {
   comfyui:
     "Users like reusing workflows. Some find it hard to choose a model their computer can run.",
   squoosh:
-    "One user more than halved a JPEG’s size with no visible loss. Another worried the web app was neglected.",
+    "One user more than halved a JPEG’s size with no visible loss. Another worried Squoosh was neglected.",
   solidcraft:
     "One user turned a sketch into a 3D model in minutes. Another ran into slowdowns and bugs.",
   svgedit:
@@ -476,7 +477,7 @@ const advice: Partial<Record<string, string>> = {
   designcraft:
     "Try reopening old InDesign layouts. Check headings carefully if the original fonts are missing.",
   cadcraft:
-    "The web editor kept hatches editable in our DXF. It couldn’t open our DWG files.",
+    "We could still edit hatches in our DXF. The version here couldn’t open our DWG files.",
   texturecraft:
     "On Mac, check brush strokes on the 3D model as you paint. Don’t count on importing SBSAR materials.",
   audacity:
@@ -488,7 +489,7 @@ const advice: Partial<Record<string, string>> = {
   univer:
     "Embed a spreadsheet in a web page. Excel import and export in a finished product cost extra.",
   deckcraft:
-    "Rearrange slides on Mac. The web edition can’t use fonts installed on your computer.",
+    "Rearrange slides on a Mac. The version here can’t use fonts installed on your computer.",
   openslide:
     "Open Slide describes batch edits with a coding agent. We found no PowerPoint importer in version 2.6.0.",
   pdfcraft:

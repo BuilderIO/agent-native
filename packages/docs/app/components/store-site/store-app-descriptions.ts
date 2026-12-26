@@ -7,7 +7,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   openpencil: [
     "OpenPencil is a design editor that opens Figma files on your computer. You can **explore a new direction in a local copy** while your team keeps working in the original.",
     "Try a longer label on a button and use auto layout to let the button grow with the text. You can give the same button several states and share colors and spacing across the design.",
-    "Get installs the web app. Check the design back in Figma for missing pictures or shifted text, and keep shared library work in Figma.",
+    "Check the design back in Figma for missing pictures or shifted text, and keep shared library work in Figma.",
   ],
   photocraft: [
     "PhotoCraft is a free, open-source photo editor for retouching portraits, combining photos and designing graphics. Its layers keep photos, text and artwork separate, so you can **change one part of a composition without rebuilding the rest**.",
@@ -22,7 +22,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   hyperframes: [
     "HyperFrames is a free, open-source tool that turns web pages into videos. You combine footage, sound and captions with graphics built in HTML, CSS and JavaScript, or ask an AI agent to make the changes.",
     "It’s at its best with **a video you make again and again**. Build a weekly sales chart once, put in the new figures and render it again. The numbers and bars change while the layout stays put.",
-    "Plan to export from the command line, which needs FFmpeg and a browser. MP4 export can fail in the editor that Get installs. HyperFrames can’t open After Effects projects.",
+    "Plan to export from the command line, which needs FFmpeg and a browser. The editor here can fail to export MP4 files. HyperFrames can’t open After Effects projects.",
   ],
   t3: [
     "T3 Code keeps your coding agent’s conversation beside the project files and Git changes. You can follow a change as the agent works and check how the result compares with your request.",
@@ -57,7 +57,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   audacity: [
     "Audacity is a free, open-source audio editor for **cleaning up and cutting speech**. It suits podcasts, voice-overs and interviews with one or two voices.",
     "Say an interview has a fan humming behind it. Pick a few seconds of the fan on its own and noise reduction uses them to clean the rest. Then cut the rambling answers, dip the music under the introduction and export an MP3.",
-    "This edition needs a Mac with Apple silicon, and outside plug-ins and cloud sharing are off. If you want to record with a microphone, use the download from Audacity’s site, because we haven’t confirmed recording here. Keep a backup of older projects, since Audacity 3 can’t open them once version 4 has converted them.",
+    "The version here requires a Mac with Apple silicon, and outside plug-ins and cloud sharing are off. If you want to record with a microphone, use the download from Audacity’s site, because we haven’t confirmed recording here. Keep a backup of older projects, since Audacity 3 can’t open them once version 4 has converted them.",
   ],
   clips: [
     "Agent-Native Clips is a free, open-source screen recorder for walkthroughs, demos and feedback. Record your screen, stop and send a link. **Teammates can watch when it suits them.**",
@@ -77,12 +77,12 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   helio: [
     "Helio is a free, open-source app for writing melodies and chords. Every part shares one note grid, so **you can see how the tune moves against the bass**.",
     "Pick a scale and its rows light up, which makes a wrong note easy to spot. Sketch a verse, save that version, then try a bolder ending. You can always go back to the first one.",
-    "Helio works with notes, so you’ll need another app to record a voice or guitar and mix the song. This edition needs a Mac with Apple silicon.",
+    "Helio works with notes, so you’ll need another app to record a voice or guitar and mix the song. The version here requires a Mac with Apple silicon.",
   ],
   musescore: [
     "MuseScore Studio is free, open-source software for writing sheet music, from a song for one instrument to a full orchestral score. You can hear each note as you enter it, so a wrong pitch stands out early.",
     "Say you’re arranging a piece for a school orchestra. Write the full score and **every player gets a linked part in its own tab**, ready to check and print or save as a PDF.",
-    "Look over page turns and expression marks before you print, especially in a score you’ve imported. MuseScore Studio can’t open Sibelius files directly, so export those as MusicXML first. This edition needs a Mac with Apple silicon.",
+    "Look over page turns and expression marks before you print, especially in a score you’ve imported. MuseScore Studio can’t open Sibelius files directly, so export those as MusicXML first. The version here requires a Mac with Apple silicon.",
   ],
   opendaw: [
     "openDAW is a free, open-source music studio with its own drums, synths and effects. **Build a beat, write a melody in the piano roll and arrange the parts into a song.**",
@@ -111,25 +111,25 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Keep the original project if you export a Photoshop file, since text can turn into pixels.",
   ],
   designcraft: [
-    "DesignCraft is a free layout app for people **making newsletters, magazines and reports to share as PDFs**. Get installs the web edition.",
+    "DesignCraft is a free layout app for people **making newsletters, magazines and reports to share as PDFs**.",
     "Lay out a magazine story in two columns and link the last column to a text frame on the next page. Add a paragraph near the top and the extra lines flow onto the next page.",
     "DesignCraft is still in pre-alpha and can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
   ],
   immich: [
-    "Immich suits people who want to **browse a private photo and video collection** on one computer. The Agent-Native edition keeps the library on one Linux computer and needs Docker on a 64-bit Intel or AMD machine.",
+    "Immich suits people who want to **browse a private photo and video collection** on one computer. You’ll need Linux and Docker on a 64-bit Intel or AMD computer.",
     "Scroll back to the week of a family trip, mark your favorite shots and collect them in an album. Back up both the original files and the database that keeps track of your albums.",
-    "This edition doesn’t connect to other devices and leaves out the map. For automatic phone backups, face groups or searches like “sunset at the beach,” use the full version on a server you manage.",
+    "The version here doesn’t connect to other devices or show a map. For automatic phone backups, face groups or searches like “sunset at the beach,” use the full version on a server you manage.",
   ],
   lightcraft: [
     "LightCraft is a free photo editor for photographers who keep their work on one computer. Sort a shoot and **adjust light and color without changing the originals**.",
     "On a Mac, zoom in on two shots together to see which one has the eyes in focus. Rate the sharper frame, then save your picks as a PDF contact sheet with filenames.",
-    "Get is paused because the web edition repeatedly crashed during large RAW exports. For RAW files or a Lightroom Classic catalog, use the standalone app.",
+    "We’ve paused Get because the version we offer repeatedly crashed while exporting large RAW photos. For RAW files or a Lightroom Classic catalog, use the standalone app.",
     "The standalone app is still in alpha. Imported Smart Collections become ordinary albums that no longer update automatically.",
   ],
   squoosh: [
     "Squoosh is a free image compressor for the web. It shows the original and the smaller copy side by side so you can **see what you lose as the file shrinks**.",
     "Resize a photo to fit your page, then drag the divider across hair or leaves as you lower the quality. Stop before edges break up.",
-    "The web app handles one picture at a time. Your pictures stay in the browser, though Squoosh reports file sizes to Google Analytics.",
+    "Squoosh handles one picture at a time. Your pictures stay in the browser, though Squoosh reports file sizes to Google Analytics.",
   ],
   svgedit: [
     "SVG-Edit is a free browser editor for **quick changes to icons, logos and diagrams** saved as SVG files.",
@@ -139,14 +139,14 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   vectorcraft: [
     "VectorCraft is a free drawing app for logos, icons and lettering. You can reshape individual curves and **scale the finished artwork from a business card to a storefront sign**.",
     "For a bird logo, start with a photo and choose Image Trace, then Expand. Now you can smooth the outline of a wing or change the color of the beak independently.",
-    "Get installs the web app, which is still in alpha. Keep the original Illustrator file because layers or effects can disappear when you save a copy.",
+    "VectorCraft is still in alpha. Keep the original Illustrator file because layers or effects can disappear when you save a copy.",
   ],
   design: [
     "Agent-Native Design turns a description, a reference image or an HTML page into an interactive prototype. It suits teams that want to **compare working pages side by side** before committing to a design.",
     "For an appointment page, compare a calendar-first design with one that starts with a list of services. Click through both, refine the stronger one in chat and export the HTML.",
   ],
   opendesign: [
-    "OpenDesign lets you review a prototype and **pin comments to individual parts of the screen**. The Agent-Native edition runs locally on your computer.",
+    "OpenDesign lets you review a prototype and **pin comments to individual parts of the screen**. It runs on your computer.",
     "On a checkout page, pin a question about shipping costs to the order total. Mark the payment button with a suggestion for a clearer label. You can inspect the page code alongside the design.",
   ],
   jspaint: [
@@ -156,7 +156,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   cadcraft: [
     "CADCraft is a free, open-source drafting app for 2D plans and technical drawings. You can **place each line by its coordinates** and add dimensions for the person building the part.",
     "A hatch pattern can fill a panel while leaving the mounting holes clear. You can still adjust the pattern after reopening the DXF.",
-    "Agent-Native installs the pre-alpha web edition, which can’t open DWGs or link other drawings. Ask for a DXF and save before closing the tab because there’s no autosave.",
+    "The pre-alpha version available here can’t open DWGs or link other drawings. Ask for a DXF and save before closing the tab because there’s no autosave.",
   ],
   graphviz: [
     "Graphviz Online **maps connections automatically**, which is handy for tracing dependencies in a software project. You describe the connections in DOT text, and Graphviz decides where the boxes and arrows go.",
@@ -166,7 +166,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   materialcraft: [
     "MaterialCraft is a free, open-source tool for **making repeating textures for 3D models**. Connect blocks that generate patterns and adjust them with sliders.",
     "For a stone wall, try smaller stones and watch the pattern update across the model. Once the scale looks right, render the images or share the project so someone else can adjust it.",
-    "Agent-Native installs the web edition. Anyone can open the project in a browser without an account, but MaterialCraft can’t export an SBSAR file for use in other apps.",
+    "Anyone can open the project in a browser without an account. The version here can’t export an SBSAR file for use in other apps.",
   ],
   mermaid: [
     "Mermaid Live Editor **turns text into diagrams** for documentation. Write the steps in a flowchart or the messages in a sequence diagram, and the editor lays them out as you type.",
@@ -181,7 +181,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   texturecraft: [
     "TextureCraft is a free, open-source app for **painting directly on 3D models**. Layers and masks let you decide where each material shows through.",
     "For a well-used camera, add a metal layer, hide it with a black mask and apply the edge wear generator. Metal peeks through around the lens rim without you tracing every edge by hand.",
-    "Agent-Native installs the web edition, which is still in alpha and can’t open Substance 3D Painter’s SPP files. Start with a project you can afford to redo.",
+    "The alpha version available here can’t open Substance 3D Painter’s SPP files. Start with a project you can afford to redo.",
   ],
   jsoncrack: [
     "JSON Crack **turns nested data into an interactive diagram**. If you work with web services, you can follow the branches of a long JSON response to see which values belong together.",
@@ -260,7 +260,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   rustyfiles: [
     "RustyFiles is a free, open-source file manager for Mac with two panes side by side. Keep your photo folder beside the project folder, sort with both in view, and **browse inside a ZIP without unpacking the whole archive first**.",
     "It is fast at zipping big folders of ordinary files, and everyday jobs like renaming many files show every new name before anything changes. Finder color tags show in its sidebar.",
-    "The Mac version is still in beta. Use another tool when a ZIP has to keep linked files or programs working, because ZIPs RustyFiles creates can leave those behind. This edition needs a Mac with Apple silicon and macOS 26 or later. Nearby sharing and automatic organization are off.",
+    "The Mac version is still in beta. Use another tool when a ZIP has to keep linked files or programs working, because ZIPs RustyFiles creates can leave those behind. The version here requires Apple silicon and macOS 26 or later. Nearby sharing and automatic organization are off.",
   ],
   syncthing: [
     "Syncthing is a free, open-source way to keep folders in step across your own computers. Your files travel directly between your devices, **with no account, no central server and no storage plan**.",
@@ -275,12 +275,12 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   codeedit: [
     "CodeEdit is a free, open-source code editor written for macOS. It brings syntax highlighting, code completion, project-wide find and replace, snippets, a terminal, task running, debugging and Git tools together in a native Mac app. You can also extend it with extensions.",
     "Open a project and work through a change with completion and find and replace across the folder, **run tasks and debug from the same window**, and review your Git changes beside the code.",
-    "CodeEdit is still in development, and its makers say it is not yet recommended for production use. It runs only on a Mac. This edition needs Apple silicon, and other copies of CodeEdit can share its recent projects and some macOS preferences.",
+    "CodeEdit is still in development, and its makers say it is not yet recommended for production use. It runs only on a Mac. The version here needs Apple silicon, and other copies of CodeEdit can share its recent projects and some macOS preferences.",
   ],
   lapce: [
     "Lapce is a free, open-source code editor written in Rust, for Windows, Linux and macOS. It has built-in language server support for completion, diagnostics and code actions, a terminal inside the workspace, and optional Vim-style modal editing.",
     "Open a project, let the language server complete and check your code as you type, and **run commands in the built-in terminal without leaving the editor**. Plugins can be written in languages that compile to WebAssembly.",
-    "Remote development runs through servers you set up and manage, so budget time for that side before you rely on it away from your own machine. This edition needs a Mac with Apple silicon.",
+    "Remote development runs through servers you set up and manage, so budget time for that side before you rely on it away from your own machine. The version here requires a Mac with Apple silicon.",
   ],
   calendar: [
     "Agent-Native Calendar works with the Google Calendar you already have, so you can plan your week without moving to a new calendar. Let guests pick a slot from your bookable hours, and **see how your meetings fit together**.",
@@ -300,7 +300,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   openclaw: [
     "OpenClaw is a free, open-source assistant that runs on your computer. Chat with it from the Control UI, watch tool runs as they work, and **manage local sessions without sending your setup to a hosted service**.",
-    "The edition here turns messaging channels and scheduled jobs off, so recurring work waits for OpenClaw’s own download. You also choose the model and pay any usage charges yourself.",
+    "The version here turns messaging channels and scheduled jobs off, so recurring work waits for OpenClaw’s own download. You also choose the model and pay any usage charges yourself.",
   ],
   stackedit: [
     "StackEdit is a free, open-source Markdown editor that runs in your browser, with nothing to install. Write a post, README or set of notes on the left **while the finished page builds beside it and scrolls along as you type**.",
@@ -308,7 +308,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   "super-productivity": [
     "Super Productivity combines a to-do list, a timer and a daily planner that adds up your time estimates. Give each task an estimate, block out your day, and **compare the time you planned with the time you spent**, which helps if you bill by the hour.",
-    "Tasks stay in your browser storage with no account, and the version Get installs keeps them on one computer. There is no sync to your phone here; use the full version from its maker if you add tasks from several devices.",
+    "Your tasks stay in this browser on one computer, with no account or phone sync. Use the full version from the maker if you add tasks from several devices.",
   ],
   plannotator: [
     "Plannotator helps you review a plan before the work begins. Open a proposal, revise the wording in a Markdown editor, and attach questions to the passages that need a decision, so reviewers argue about the exact lines instead of talking past each other.",
@@ -320,7 +320,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   "actual-budget": [
     "Actual Budget is a monthly budget that stays on your computer. Plan the month with envelopes, import an existing YNAB budget or start fresh, schedule bills and regular payments, and see where the money went in reports.",
-    "This edition works without an account and blocks bank connections and sync.",
+    "You can use it here without an account. Bank connections and sync are off.",
   ],
   marimo: [
     "marimo is a free, open-source alternative to Hex for writing Python in a browser notebook.",
