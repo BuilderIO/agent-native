@@ -1,0 +1,888 @@
+{
+  "units": {
+    "alt:tableplus:lead": {
+      "h": "1fbd6a6cae95",
+      "t": "افتح جدولين في النسخة المجانية من **TablePlus** وستنفد علامات التبويب المخصصة للاستعلام الذي يربط بينهما. يتيح لك كل من **DBeaver Community** و**DbGate Community** الاحتفاظ بالثلاثة جميعًا، لكن ماذا يتغير أيضًا عند الانتقال؟"
+    },
+    "alt:tableplus:overview": {
+      "h": "fd91cfbde47b",
+      "t": "**يتيح كل من DBeaver Community وDbGate Community الاحتفاظ بجدولين واستعلام مفتوحين في الوقت نفسه.** يعرض DBeaver أيضًا خطط استعلامات PostgreSQL في صورة شجرة، ويضم **DbGate** كلًا من MongoDB وRedis مجانًا. يحتفظ TablePlus بنافذة أكثر ترتيبًا ويمكنه تحويل نتيجة استعلام مباشرة إلى رسم بياني في تطبيق Mac."
+    },
+    "alt:tableplus:orig.intro": {
+      "h": "7409e580542d",
+      "t": "TablePlus هو تطبيق أصلي مدفوع لأجهزة Mac وWindows وLinux، مع إصدارين لجهازي iPhone وiPad ونسخة مجانية لها حدود."
+    },
+    "alt:tableplus:orig.slides[0].alt": {
+      "h": "947e2e8b8241",
+      "t": "استعلام يرتب مسارات الطيران حسب الإيرادات في TablePlus، مع نتائجه في الأسفل."
+    },
+    "alt:tableplus:orig.slides[1].alt": {
+      "h": "46762edb4dda",
+      "t": "تم تغيير حالة رحلة إلى Delayed وتم تمييزها في TablePlus."
+    },
+    "alt:tableplus:orig.slides[2].alt": {
+      "h": "70d135a62082",
+      "t": "مخطط TablePlus بخطوط تربط بين جداول شركة الطيران."
+    },
+    "alt:tableplus:orig.slides[3].alt": {
+      "h": "04f56c7bb4e8",
+      "t": "رسم بياني شريطي للإيرادات حسب مسار الطيران في TablePlus."
+    },
+    "alt:tableplus:orig.slides[3].caption": {
+      "h": "894a8b2d8352",
+      "t": "لا تبدأ هذه الأعمدة من الصفر، لذا اقرأ المحور قبل مقارنتها."
+    },
+    "alt:tableplus:orig.rev.intro": {
+      "h": "749c15de2f5d",
+      "t": "**TablePlus هو الخيار الأكثر ترتيبًا لإجراء تعديلات سريعة ورسوم بيانية مباشرة، مع أن النسخة المجانية تتوقف عند علامتي تبويب ونافذتين وعاملي تصفية متقدمين.**"
+    },
+    "alt:tableplus:orig.rev.good[0]": {
+      "h": "06305fb34570",
+      "t": "**لا تحتاج التعديلات الصغيرة إلى أي SQL.** غيّر خلية في الجدول وسيقوم TablePlus بتمييزها حتى تؤكد التغيير. يوضح دليله أيضًا كيفية التحقق من SQL أولًا."
+    },
+    "alt:tableplus:orig.rev.good[1]": {
+      "h": "e1540e223360",
+      "t": "**يمكنك تحويل نتيجة إلى رسم بياني.** على جهاز Mac، يمكن لـ TablePlus رسم نتيجة استعلام بيانيًا داخل التطبيق مباشرة، ويشرح دليله أيضًا كيفية جمع الرسوم البيانية والجداول معًا على لوحة معلومات مباشرة."
+    },
+    "alt:tableplus:orig.rev.good[2]": {
+      "h": "7cfeff0d3e05",
+      "t": "**يمكنك التحقق من جدول من هاتفك.** يوفر TablePlus تطبيقي iPhone وiPad إلى جانب تطبيق سطح المكتب."
+    },
+    "alt:tableplus:orig.rev.bad[0]": {
+      "h": "1aa8f362fe17",
+      "t": "**تحد النسخة المجانية عوامل التصفية أيضًا.** يعرض TablePlus عاملي تصفية متقدمين في كل مرة. إذا احتجت إلى تضييق النتائج أكثر، اكتب الشروط بلغة SQL."
+    },
+    "alt:tableplus:orig.rev.bad[1]": {
+      "h": "cb73f3f86ef0",
+      "t": "**تتطلب خطة الاستعلام جهدًا أكبر لقراءتها.** ما تزال الخطة المرئية طلبًا مفتوحًا في TablePlus. على PostgreSQL يمكنك تشغيل EXPLAIN بنفسك وقراءة النص الذي يعيده."
+    },
+    "alt:tableplus:orig.rev.bad[2]": {
+      "h": "3e368d571c9d",
+      "t": "**تحقق من قاعدة بياناتك أولًا.** لا يدرج TablePlus قاعدتي Firebird أو Teradata ضمن قواعد البيانات المدعومة لديه. يدرج DBeaver Community كلتيهما."
+    },
+    "alt:tableplus:orig.rev.q[0].text": {
+      "h": "b1c36d994d3c",
+      "t": "أحبها تمامًا لسرعة التحرير وكذلك لعوامل التصفية السريعة والعشوائية. أفضل من كتابة SQL للأمور البسيطة."
+    },
+    "alt:tableplus:orig.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:tableplus:orig.rev.q[1].text": {
+      "h": "b6089052f28b",
+      "t": "أصبح لدي لوحة معلومات في الوقت الفعلي في غضون ساعة تقريبًا بعد أن حددت جميع معلومات المهام التي أردت التقاطها."
+    },
+    "alt:tableplus:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tableplus:orig.rev.q[2].text": {
+      "h": "d7e82a537c11",
+      "t": "…حتى إنه يحتوي على تطبيق iOS جيد لتشغيل الاستعلامات أثناء التنقل."
+    },
+    "alt:tableplus:orig.rev.q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:tableplus:orig.rev.q[3].text": {
+      "h": "2925df3cab4e",
+      "t": "يبدو أنه قام بالتحديث التلقائي إلى إصدار غير مدعوم وهو أمر خادع قليلًا."
+    },
+    "alt:tableplus:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tableplus:orig.rev.q[4].text": {
+      "h": "75f30d437d6e",
+      "t": "أستخدم TablePlus منذ فترة لكن كتابة الاستعلامات فيه، دون اختصارات لوحة المفاتيح وغيرها التي اعتدت عليها، ليست مثالية."
+    },
+    "alt:tableplus:orig.rev.q[4].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:tableplus:orig.rev.link": {
+      "h": "a863541e123c",
+      "t": "زيارة TablePlus"
+    },
+    "alt:tableplus:orig.rev.qa[0].q": {
+      "h": "5498857c818a",
+      "t": "كيف يصمد ترخيص TablePlus لمرة واحدة؟"
+    },
+    "alt:tableplus:orig.rev.qa[0].a": {
+      "h": "120cb87b5521",
+      "t": "**تحتفظ بالتطبيق، لا بالتحديثات الأحدث.** يتيح لك ترخيص سطح المكتب لمرة واحدة الاحتفاظ بآخر إصدار تغطيه سنة التحديثات الخاصة بك، مع أن أحد مستخدمي TablePlus يعتقد أن التطبيق قام بالتحديث تلقائيًا إلى ما يتجاوز ما يغطيه ترخيصه. تحقق من شروط التجديد منفصلًا إذا كنت ضمن خطة فريق سنوية."
+    },
+    "alt:tableplus:orig.rev.qa[0].sources[0]": {
+      "h": "265a92ad3e89",
+      "t": "TablePlus حول التراخيص"
+    },
+    "alt:tableplus:orig.rev.qa[0].sources[1]": {
+      "h": "59f844abd57e",
+      "t": "منشور على Hacker News"
+    },
+    "alt:tableplus:orig.rev.qa[1].q": {
+      "h": "498a594e5b55",
+      "t": "هل يمكنك مشاركة ترخيص TablePlus عبر جهازي حاسوب؟"
+    },
+    "alt:tableplus:orig.rev.qa[1].a": {
+      "h": "2237507f8f47",
+      "t": "**لا مع الترخيص القياسي.** يغطي ترخيص الجهاز الواحد جهاز حاسوب واحد في كل مرة: يمكنك إلغاء ربطه للانتقال إلى جهاز آخر، أو شراء ترخيص Combo لجهازين مقابل $129."
+    },
+    "alt:tableplus:orig.rev.qa[1].sources[0]": {
+      "h": "265a92ad3e89",
+      "t": "TablePlus حول التراخيص"
+    },
+    "alt:tableplus:orig.rev.qa[1].sources[1]": {
+      "h": "eb6242a4ce18",
+      "t": "أسعار TablePlus"
+    },
+    "alt:tableplus:orig.rev.qa[2].q": {
+      "h": "07f3f6dd2d19",
+      "t": "هل يستطيع TablePlus التعامل مع مستخدمي قواعد البيانات دون SQL؟"
+    },
+    "alt:tableplus:orig.rev.qa[2].a": {
+      "h": "f0b47a8a029b",
+      "t": "**نعم، بالنسبة إلى PostgreSQL وMySQL وMariaDB.** يوثق TablePlus إدارة المستخدمين للثلاثة جميعًا، مما يتيح لك إضافة مستخدمين واختيار أذوناتهم دون كتابة SQL."
+    },
+    "alt:tableplus:orig.rev.qa[2].sources[0]": {
+      "h": "77e641bdef89",
+      "t": "TablePlus حول مستخدمي قاعدة البيانات"
+    },
+    "alt:tableplus:app:dbeaver.intro": {
+      "h": "5d7c59665283",
+      "t": "DBeaver Community هو تطبيق قواعد بيانات مفتوح المصدر يمكنك استخدامه في العمل مجانًا."
+    },
+    "alt:tableplus:app:dbeaver.slides[0].alt": {
+      "h": "2f3552a6d774",
+      "t": "استعلام إيرادات الطيران نفسه ونتائجه في DBeaver."
+    },
+    "alt:tableplus:app:dbeaver.slides[1].alt": {
+      "h": "9fcdf009850a",
+      "t": "قاعدة بيانات الطيران مرسومة كمخطط في DBeaver."
+    },
+    "alt:tableplus:app:dbeaver.slides[2].alt": {
+      "h": "7fef52dee7ce",
+      "t": "حالة رحلة تم تغييرها ومميزة في محرر جداول DBeaver."
+    },
+    "alt:tableplus:app:dbeaver.slides[3].alt": {
+      "h": "b2f6be2e463d",
+      "t": "نافذة في DBeaver تعرض SQL لتغيير قيد الانتظار."
+    },
+    "alt:tableplus:app:dbeaver.slides[4].alt": {
+      "h": "92b9c0aebd29",
+      "t": "خطة استعلام معروضة في صورة شجرة مع التكاليف في DBeaver."
+    },
+    "alt:tableplus:app:dbeaver.rev.intro": {
+      "h": "9e7cff7f9822",
+      "t": "**يرفع DBeaver Community حد علامتي التبويب في TablePlus ويضيف خطط استعلامات PostgreSQL المرئية مجانًا في العمل، مقابل نافذة أكثر ازدحامًا وعدم وجود تطبيق للهاتف.**"
+    },
+    "alt:tableplus:app:dbeaver.rev.good[0]": {
+      "h": "94658ef09e42",
+      "t": "**يمكنك إبقاء العمل المرتبط مفتوحًا.** اترك الجداول على جانبي الانضمام في علامتي التبويب الخاصتين بها أثناء التحقق من النتيجة في علامة ثالثة."
+    },
+    "alt:tableplus:app:dbeaver.rev.good[1]": {
+      "h": "2d786002a3f5",
+      "t": "**يمكنك تتبع استعلام PostgreSQL خطوة بخطوة.** يعرض DBeaver الخطة في صورة شجرة، مع تكلفة تقديرية بجانب كل خطوة. يدرج دليله خطط SQL Server كميزة مدفوعة."
+    },
+    "alt:tableplus:app:dbeaver.rev.good[2]": {
+      "h": "2860d69acf15",
+      "t": "**ما تزال بإمكانك مراجعة تعديلاتك.** كما هو الحال في TablePlus، تبقى الخلية التي تم تغييرها مميزة. يتيح لك DBeaver قراءة SQL قبل الحفظ."
+    },
+    "alt:tableplus:app:dbeaver.rev.bad[0]": {
+      "h": "04be33289753",
+      "t": "**هناك المزيد للتنقل فيه.** قد تحتاج إلى فتح عدة فروع من الشجرة للوصول إلى جدول. يوصي دليل DBeaver باستخدام العرض البسيط لقائمة أقصر."
+    },
+    "alt:tableplus:app:dbeaver.rev.bad[1]": {
+      "h": "ec0f9ec68fd9",
+      "t": "**تفقد تطبيق الهاتف.** يدرج DBeaver تنزيلات لسطح المكتب لأجهزة Mac وWindows وLinux. احتفظ بـ TablePlus في متناول اليد إذا كنت تتحقق من قاعدة بيانات من iPhone."
+    },
+    "alt:tableplus:app:dbeaver.rev.bad[2]": {
+      "h": "b680af82826a",
+      "t": "**تتكلف الرسوم البيانية لنتائج الاستعلامات وMongoDB وRedis مبلغًا إضافيًا.** يدرج DBeaver الثلاثة جميعًا في إصداراته المدفوعة، بدءًا من Lite مقابل $113 سنويًا."
+    },
+    "alt:tableplus:app:dbeaver.rev.q[0].text": {
+      "h": "6bad4233cc9c",
+      "t": "يحتوي على كل ميزة يمكنك التفكير فيها، ومنظم بشكل جيد جدًا أيضًا."
+    },
+    "alt:tableplus:app:dbeaver.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[1].text": {
+      "h": "fef882955cd5",
+      "t": "أثبته على جميع أجهزة الحاسوب الخاصة بي."
+    },
+    "alt:tableplus:app:dbeaver.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[2].text": {
+      "h": "ec525f810602",
+      "t": "…مجرد الوصول إلى البيانات يجعلني أتعمق 3-4 مستويات في شجرة وهو مزعج جدًا…"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[3].text": {
+      "h": "f11b7d214504",
+      "t": "استخدمت DBeaver لسنوات قليلة حتى سئمت من منحه 50% من موارد جهازي، ثم انتقلت إلى TablePlus وأنا راضٍ جدًا."
+    },
+    "alt:tableplus:app:dbeaver.rev.q[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].q": {
+      "h": "273c9a5a1543",
+      "t": "ما مقدار العمل اللازم للانتقال من TablePlus إلى DBeaver؟"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].a": {
+      "h": "3268368f1450",
+      "t": "**تبقى بياناتك في قاعدة البيانات.** العمل هو إعداد الاتصالات مرة أخرى ونسخ أي استعلامات محفوظة تحتاجها."
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].sources[0]": {
+      "h": "3761412b9347",
+      "t": "DBeaver حول استيراد الاتصالات"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].sources[1]": {
+      "h": "2f31ce2fbc4a",
+      "t": "DBeaver حول الاتصال"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].q": {
+      "h": "1441d50199ba",
+      "t": "هل يمكنك جعل DBeaver أقل ازدحامًا؟"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].a": {
+      "h": "b70bd97045a6",
+      "t": "**نعم، مع أنه لن يكون بسيطًا مثل TablePlus.** يشرح دليل DBeaver كيفية تقليص شجرة قاعدة البيانات لكل اتصال: انقر بزر الماوس الأيمن على قاعدة البيانات واختر Customize view، ثم Simple، وأخفِ أزرار شريط الأدوات التي لا تحتاجها."
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].sources[0]": {
+      "h": "4bb9047b0474",
+      "t": "العرض البسيط في DBeaver"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].sources[1]": {
+      "h": "70082b3bd58a",
+      "t": "DBeaver حول أشرطة الأدوات"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].q": {
+      "h": "eea731d7dd16",
+      "t": "هل يعمل DBeaver على هاتف أو جهاز لوحي؟"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].a": {
+      "h": "c73b5bf2f2c6",
+      "t": "**لا.** DBeaver Community مخصص لسطح المكتب فقط؛ يوفر TablePlus تطبيقي iPhone وiPad."
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].sources[0]": {
+      "h": "3822d5f17b64",
+      "t": "تنزيلات DBeaver"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].sources[1]": {
+      "h": "6680216f996d",
+      "t": "TablePlus لأجهزة iPhone وiPad"
+    },
+    "alt:tableplus:app:dbgate.intro": {
+      "h": "64b7c2d75f31",
+      "t": "DbGate Community هو تطبيق قواعد بيانات مجاني ومفتوح المصدر لقواعد بيانات SQL وMongoDB وRedis."
+    },
+    "alt:tableplus:app:dbgate.slides[0].alt": {
+      "h": "140c046e9d89",
+      "t": "مسارات طيران مرتبة حسب الإيرادات في DbGate، مع الاستعلام فوق النتائج."
+    },
+    "alt:tableplus:app:dbgate.slides[1].alt": {
+      "h": "2c1f02b9e9cd",
+      "t": "قاعدة بيانات الطيران كمخطط في DbGate."
+    },
+    "alt:tableplus:app:dbgate.rev.intro": {
+      "h": "d804af4c9387",
+      "t": "**DbGate Community هو الخيار المناسب إذا احتجت إلى MongoDB أو Redis مجانًا في العمل، مع أن الرسوم البيانية للنتائج ومقارنات قواعد البيانات تتكلف مبلغًا إضافيًا ولا توجد لوحة معلومات مباشرة.**"
+    },
+    "alt:tableplus:app:dbgate.rev.good[0]": {
+      "h": "4533683e4d91",
+      "t": "**MongoDB وRedis مجانيان.** يدرج DbGate كلًا من MongoDB وRedis وFirebird وDuckDB ضمن قواعد البيانات المدعومة لديه دون علامة Premium، لذا فإن MongoDB وRedis مجانيان هنا حيث يحتفظ بهما DBeaver للإصدارات المدفوعة."
+    },
+    "alt:tableplus:app:dbgate.rev.good[1]": {
+      "h": "2d0791877216",
+      "t": "**يمكنك التحقق من تغيير قبل تشغيله.** تجلس التعديلات المحتجزة في قائمة تغييرات، ويعاين DbGate نص SQL البرمجي قبل الحفظ."
+    },
+    "alt:tableplus:app:dbgate.rev.good[2]": {
+      "h": "ba251dd5f0e5",
+      "t": "**يمكنك ترتيب المخطط.** أضف جداول إليه، وحركها وصدّر الصورة. تغيّر الجداول نفسها في محرر الجداول المنفصل في DbGate."
+    },
+    "alt:tableplus:app:dbgate.rev.bad[0]": {
+      "h": "668690702922",
+      "t": "**تحتاج الرسوم البيانية إلى Premium، ولا توجد لوحة معلومات مباشرة.** الرسوم البيانية لنتائج DbGate هي ميزة مدفوعة ضمن Premium، والنسخة المجانية ليس لديها شاشة لوحة معلومات مباشرة."
+    },
+    "alt:tableplus:app:dbgate.rev.bad[1]": {
+      "h": "d32c0afed3c5",
+      "t": "**لا يوجد تطبيق للهاتف.** يعمل DbGate على Mac وWindows وLinux فقط. إصدار الويب للجوال مخطط له فقط، لذا احتفظ بـ TablePlus في متناول اليد إذا كنت تتحقق من قاعدة بيانات من iPhone."
+    },
+    "alt:tableplus:app:dbgate.rev.bad[2]": {
+      "h": "e9cc4ba7bc23",
+      "t": "**تحتاج مقارنة قواعد البيانات إلى Premium.** انتقلت أداة مقارنة DbGate إلى إصدار Premium المدفوع، لذا فإن التحقق من قاعدتي بيانات مقابل بعضهما يتكلف مبلغًا إضافيًا."
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].q": {
+      "h": "52d7ae7f7714",
+      "t": "ما الذي يتركه DbGate المجاني خارجًا؟"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].a": {
+      "h": "a9a31c626367",
+      "t": "**الرسوم البيانية ولوحات المعلومات المباشرة ومقارنات قواعد البيانات.** DbGate Community مرخص بموجب GPL-3.0 ومجاني لأي غرض، كما يقول صانعه، لكن الرسوم البيانية للنتائج ومقارنة قواعد البيانات والمساعد الذكي تحتاج إلى Premium، وليس لدى DbGate لوحة معلومات مباشرة. يحتفظ TablePlus بتفوقه في الرسوم البيانية."
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[0]": {
+      "h": "449f726d13cd",
+      "t": "ملف README الخاص بـ DbGate"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[1]": {
+      "h": "6d500c76fa6a",
+      "t": "تنزيلات DbGate Community"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[2]": {
+      "h": "e2efed59d048",
+      "t": "مكون الرسم البياني في DbGate"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[3]": {
+      "h": "66bb6fd5f699",
+      "t": "سجل تغييرات DbGate"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[1].q": {
+      "h": "d9c2a143921d",
+      "t": "ما قواعد البيانات التي يغطيها DbGate المجاني؟"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[1].a": {
+      "h": "8971baa2e0a0",
+      "t": "**معظم قواعد بيانات SQL الرئيسية، بالإضافة إلى MongoDB وRedis.** يدرج صانعه PostgreSQL وMySQL وMariaDB وCockroachDB وSQL Server وOracle وSQLite وDuckDB وFirebird وClickHouse وCassandra وMongoDB وRedis. تحتاج Amazon Redshift وبعض القواعد الأخرى إلى Premium."
+    },
+    "alt:tableplus:app:dbgate.rev.qa[1].sources[0]": {
+      "h": "64f8ae24630c",
+      "t": "قواعد البيانات المدعومة في DbGate"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[2].q": {
+      "h": "6df00399cf11",
+      "t": "هل يستطيع وكيل برمجي استخدام قاعدة بياناتك عبر DbGate؟"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[2].a": {
+      "h": "aa636cd3ec21",
+      "t": "**نعم، للقراءة فقط في النسخة المجانية.** عبر MCP، وهي طريقة شائعة لتوصيل وكيل ذكاء اصطناعي بتطبيقات أخرى، يمكن للوكيل الاطلاع على بياناتك في DbGate المجاني لكن لا يمكنه تغييرها. السماح له بإجراء تغييرات يحتاج إلى Team Premium."
+    },
+    "alt:tableplus:app:dbgate.rev.qa[2].sources[0]": {
+      "h": "66bb6fd5f699",
+      "t": "سجل تغييرات DbGate"
+    },
+    "alt:tableplus:out:dbgate.action": {
+      "h": "612c712d4639",
+      "t": "زيارة DbGate"
+    },
+    "alt:tableplus:compat.heading": {
+      "h": "26197f465a7a",
+      "t": "هل يمكنني إحضار اتصالات واستعلامات TablePlus الخاصة بي؟"
+    },
+    "alt:tableplus:compat.body": {
+      "h": "b5fba78a8575",
+      "t": "**رسوم TablePlus البيانية ليس لها مقابل مجاني هنا.** يحتفظ كل من DBeaver وDbGate بالرسوم البيانية لنتائج الاستعلامات للإصدارات المدفوعة."
+    },
+    "alt:tableplus:compat.evidence": {
+      "h": "3761412b9347",
+      "t": "DBeaver حول استيراد الاتصالات"
+    },
+    "alt:tableplus:compat.table.takeaway": {
+      "h": "ccbe76fe5840",
+      "t": "خطط لإعداد اتصالاتك مرة أخرى. تبقى بياناتك في قاعدة البيانات."
+    },
+    "alt:tableplus:compat.table.caption": {
+      "h": "1b622a545e60",
+      "t": "دليل استيراد DBeaver لا يدرج TablePlus."
+    },
+    "alt:tableplus:compat.table.col[0]": {
+      "h": "0c667864ef01",
+      "t": "الاتصالات المحفوظة"
+    },
+    "alt:tableplus:compat.table.col[1]": {
+      "h": "38f5131ea85d",
+      "t": "الاستعلامات المحفوظة"
+    },
+    "alt:tableplus:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ماذا تتوقع"
+    },
+    "alt:tableplus:compat.table.row[0].c[0]": {
+      "h": "92b7cdebbaa1",
+      "t": "لا يوجد استيراد من TablePlus مدرج"
+    },
+    "alt:tableplus:compat.table.row[0].c[1]": {
+      "h": "7cc295762a9c",
+      "t": "لم يتم التحقق هنا"
+    },
+    "alt:tableplus:compat.table.row[0].c[2]": {
+      "h": "88936f44ef72",
+      "t": "أعد إعداد الاتصالات، أو استورد التفاصيل من ملف CSV."
+    },
+    "alt:tableplus:compat.table.row[1].c[0]": {
+      "h": "7cc295762a9c",
+      "t": "لم يتم التحقق هنا"
+    },
+    "alt:tableplus:compat.table.row[1].c[1]": {
+      "h": "7cc295762a9c",
+      "t": "لم يتم التحقق هنا"
+    },
+    "alt:tableplus:compat.table.row[1].c[2]": {
+      "h": "6273ff1091a2",
+      "t": "لم نتحقق مما إذا كان DbGate يستطيع إحضار أي منهما، لذا خصص وقتًا لإعدادهما مرة أخرى."
+    },
+    "alt:tableplus:cred[0].text": {
+      "h": "b390ffdfe4a9",
+      "t": "صورة TablePlus: لا تبدأ هذه الأعمدة من الصفر، لذا اقرأ المحور قبل مقارنتها."
+    },
+    "orig:tableplus:plans": {
+      "h": "b47184998a2d",
+      "t": "يكلف ترخيص TablePlus لمرة واحدة **$99 لجهاز حاسوب واحد** ويشمل سنة من التحديثات. يمكنك الاستمرار في استخدام آخر إصدار يغطيه. تتيح النسخة المجانية علامتي تبويب ونافذتين وعاملي تصفية متقدمين في كل مرة. تم التحقق من الأسعار في ديسمبر 2026."
+    },
+    "orig:tableplus:guideLink": {
+      "h": "32212366b300",
+      "t": "مقارنة بدائل TablePlus"
+    },
+    "orig:tableplus:win.alt": {
+      "h": "c492844e3317",
+      "t": "استعلام يرتب مسارات الطيران حسب الإيرادات في TablePlus، مع نتائجه في الأسفل"
+    },
+    "orig:tableplus:slides[0].alt": {
+      "h": "46762edb4dda",
+      "t": "تم تغيير حالة رحلة إلى Delayed وتم تمييزها في TablePlus."
+    },
+    "orig:tableplus:slides[1].alt": {
+      "h": "70d135a62082",
+      "t": "مخطط TablePlus بخطوط تربط بين جداول شركة الطيران."
+    },
+    "orig:tableplus:slides[2].alt": {
+      "h": "04f56c7bb4e8",
+      "t": "رسم بياني شريطي للإيرادات حسب مسار الطيران في TablePlus."
+    },
+    "orig:tableplus:slides[2].caption": {
+      "h": "894a8b2d8352",
+      "t": "لا تبدأ هذه الأعمدة من الصفر، لذا اقرأ المحور قبل مقارنتها."
+    },
+    "orig:tableplus:ch[0].fit": {
+      "h": "202a423e173a",
+      "t": "لتطبيق Mac بتخطيط بسيط ومخطط لجداولك"
+    },
+    "orig:tableplus:ch[1].fit": {
+      "h": "594a4d155289",
+      "t": "لاستخدام MySQL على جهاز Mac، إذا كنت مرتاحًا لحفظ تعديل عند الانتقال إلى الصف التالي"
+    },
+    "orig:tableplus:ch[2].fit": {
+      "h": "ccb0de48650e",
+      "t": "لعرض بسيط لاستعلامك والصفوف التي يعيدها"
+    },
+    "orig:tableplus:ch[3].fit": {
+      "h": "b115a23a20fd",
+      "t": "لتحرير جداول MySQL على Windows، حيث يحفظ الانتقال إلى الصف التالي تغييرك"
+    },
+    "orig:tableplus:perf.summary": {
+      "h": "c6661f182e6a",
+      "t": "على MySQL، حمّل TablePlus عدد 50,000 صف في أقل من ثانية بينما استغرق DBeaver حوالي 21 ثانية. بالنسبة إلى تصدير CSV يضم مليوني صف، وفّر DBeaver حوالي 22 ثانية."
+    },
+    "orig:tableplus:perf.scope": {
+      "h": "088c1656440c",
+      "t": "أربع مهام، ثلاث جولات لكل منها على جهاز Mac واحد."
+    },
+    "orig:tableplus:perf.method": {
+      "h": "ade66f4f9cf9",
+      "t": "ديسمبر 24, 2026 · قسنا أربع مهام على قاعدة بيانات MySQL 8.4.9 نفسها: تشغيل انضمام، وتحميل 50,000 صف، وتصدير 2,000,000 صف إلى CSV، وسرد 5,000 جدول. لم نقس بدء تشغيل التطبيقات أو كتابة الاستعلامات أو تحرير البيانات أو قواعد بيانات أخرى. عمل TablePlus 27.6.0، في نسخته المجانية، وDBeaver 26.3.1 على جهاز MacBook Pro مزود بـ M2 Pro، و16 GB، وmacOS 26.5.2. ثلاث جولات، بالتناوب في البدء أولًا. يبدأ كل وقت من نقرتنا أو ضغطتنا على مفتاح حتى تظهر النتيجة على الشاشة، وبالنسبة إلى التصدير حتى يكتمل الملف."
+    },
+    "orig:tableplus:perf.limits": {
+      "h": "e0590d20eb36",
+      "t": "عمل TablePlus في نسخته المجانية، التي تتيح علامتي تبويب. أوقفنا تحديثاته التلقائية قبل الاختبار. لم يكن لدى TablePlus حد للصفوف وتم ضبط DBeaver لتحميل ما يصل إلى 50,000 صف. كان التطبيقان متصلين بقاعدة البيانات بالفعل قبل مهمة سرد 5,000 جدول. لا تشمل الأوقات اختيار خيارات التصدير وكتابة اسم الملف. ترك ذلك خارجًا حوالي 9 ثوانٍ لكل تصدير في TablePlus وحوالي 14 في DBeaver، بما في ذلك عمليات التحقق الخاصة بنا. ينتهي التصدير عند اكتمال الملف، لا عند إظهار التطبيق رسالته. يختلف الملفان بنحو 2% في الحجم، لأن DBeaver يضع علامات اقتباس حول التواريخ وأسماء الأعمدة. كان لدى كليهما عدد الصفوف الصحيح 2,000,000. في الجولتين 2 و3، أخفى غطاء في صور التحقق الخاصة بنا جزءًا صغيرًا من نتائج DBeaver، ولم يتمكن قارئ الصور الأول من الحسم بشأن صورتين. قبل قارئ ثانٍ الصور، كما تسمح قواعدنا. في الممارسة، كانت الصور حول نهاية إحدى مهام TablePlus متباعدة أكثر من اللازم. كررنا الممارسة لتلك المهمة، لا الجولات المعدودة. تحققنا مرة واحدة فقط أثناء خطوة."
+    },
+    "orig:tableplus:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "عرض جميع الأوقات"
+    },
+    "orig:tableplus:perf.short[883847275f48]": {
+      "h": "883847275f48",
+      "t": "تشغيل انضمام"
+    },
+    "orig:tableplus:perf.short[a3a0b2397fe2]": {
+      "h": "a3a0b2397fe2",
+      "t": "تحميل 50,000 صف"
+    },
+    "orig:tableplus:perf.short[73194761249a]": {
+      "h": "73194761249a",
+      "t": "تصدير إلى CSV"
+    },
+    "orig:tableplus:perf.short[5731ce858107]": {
+      "h": "5731ce858107",
+      "t": "سرد 5,000 جدول"
+    },
+    "orig:tableplus:st:everyday-query.heading": {
+      "h": "a84b3c9f2dc4",
+      "t": "ما مدى قرب التطبيقات المجانية في الإحساس من TablePlus؟"
+    },
+    "orig:tableplus:st:everyday-query.body": {
+      "h": "8b0188ffe80d",
+      "t": "**يبدو TablePro هو الأقرب إلى TablePlus.** على جهاز Mac، يترك كلاهما المساحة حول SQL الخاص بك فارغة تقريبًا. يضع DBeaver Community عناصر تحكم أكثر حول الاستعلام نفسه. يستخدم Sequel Ace وHeidiSQL نسخة MySQL أصغر من قاعدة بيانات الطيران ويرتبان المسارات حسب الرحلات بدلًا من الإيرادات."
+    },
+    "orig:tableplus:st:everyday-query.img[0].alt": {
+      "h": "29732cc5b93a",
+      "t": "مسارات طيران مرتبة حسب الإيرادات في TablePlus"
+    },
+    "orig:tableplus:st:everyday-query.img[1].alt": {
+      "h": "fac8731ed34e",
+      "t": "مسارات طيران مرتبة حسب الإيرادات في DBeaver"
+    },
+    "orig:tableplus:st:everyday-query.img[2].alt": {
+      "h": "7c62db7b4add",
+      "t": "مسارات طيران مرتبة حسب الإيرادات في TablePro"
+    },
+    "orig:tableplus:st:everyday-query.img[3].alt": {
+      "h": "2960716314df",
+      "t": "مسارات طيران مرتبة حسب عدد الرحلات في Sequel Ace"
+    },
+    "orig:tableplus:st:everyday-query.img[4].alt": {
+      "h": "6d293cbc06de",
+      "t": "مسارات طيران مرتبة حسب الإيرادات في Beekeeper Studio"
+    },
+    "orig:tableplus:st:everyday-query.img[5].alt": {
+      "h": "aba7bc54dea5",
+      "t": "مسارات طيران مرتبة حسب الإيرادات في DbGate"
+    },
+    "orig:tableplus:st:everyday-query.img[6].alt": {
+      "h": "5e183cf8b5b9",
+      "t": "مسارات طيران مرتبة حسب عدد الرحلات في HeidiSQL"
+    },
+    "orig:tableplus:st:everyday-query.credit[0]": {
+      "h": "a1e0bccdacd7",
+      "t": "شركة الطيران هي قاعدة البيانات التجريبية Airlines من "
+    },
+    "orig:tableplus:st:everyday-query.credit[1]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:everyday-query.credit[2]": {
+      "h": "f435a0332168",
+      "t": "، مستخدمة بموجب ترخيص MIT. ركابها مخترعون."
+    },
+    "orig:tableplus:st:fixing-data.heading": {
+      "h": "aafdb4b46a52",
+      "t": "هل يمكنني تغيير البيانات بأمان كما في TablePlus؟"
+    },
+    "orig:tableplus:st:fixing-data.body": {
+      "h": "4f8ffeb3798c",
+      "t": "**يتيح كل من TablePlus وDBeaver Community مراجعة تغيير قبل وصوله إلى قاعدة البيانات.** يحتجز TablePro وBeekeeper Studio وDbGate أيضًا التعديلات. في Sequel Ace وHeidiSQL، يحفظ الانتقال إلى الصف التالي التغيير."
+    },
+    "orig:tableplus:st:fixing-data.img[0].alt": {
+      "h": "8f28f32c6b58",
+      "t": "رحلة تم تغييرها وفي انتظار التأكيد في TablePlus"
+    },
+    "orig:tableplus:st:fixing-data.img[1].alt": {
+      "h": "74fb9bfdf4a9",
+      "t": "رحلة تم تغييرها وفي انتظار الحفظ في DBeaver"
+    },
+    "orig:tableplus:st:fixing-data.img[2].alt": {
+      "h": "8105af10c12c",
+      "t": "رحلة تم تغييرها وفي انتظار الحفظ في TablePro"
+    },
+    "orig:tableplus:st:fixing-data.img[3].alt": {
+      "h": "d5959b35e7aa",
+      "t": "رحلة تم تغييرها وفي انتظار Apply في Beekeeper Studio"
+    },
+    "orig:tableplus:st:fixing-data.img[4].alt": {
+      "h": "266fa515699f",
+      "t": "رحلة تم تغييرها وفي انتظار الحفظ في DbGate"
+    },
+    "orig:tableplus:st:fixing-data.img[5].alt": {
+      "h": "c1970d8e4150",
+      "t": "Sequel Ace بعد الانتقال إلى صف آخر، مع حفظ الرحلة التي تم تغييرها بالفعل"
+    },
+    "orig:tableplus:st:fixing-data.img[6].alt": {
+      "h": "29b6fd6fedf1",
+      "t": "رحلة تم تغييرها في HeidiSQL، قبل الانتقال إلى الصف التالي الذي يحفظها مباشرة"
+    },
+    "orig:tableplus:st:fixing-data.credit[0]": {
+      "h": "a1e0bccdacd7",
+      "t": "شركة الطيران هي قاعدة البيانات التجريبية Airlines من "
+    },
+    "orig:tableplus:st:fixing-data.credit[1]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:fixing-data.credit[2]": {
+      "h": "f435a0332168",
+      "t": "، مستخدمة بموجب ترخيص MIT. ركابها مخترعون."
+    },
+    "orig:tableplus:st:database-diagram.heading": {
+      "h": "fee1b9b48b11",
+      "t": "هل يمكنني رؤية كيفية ترابط قاعدة بياناتي؟"
+    },
+    "orig:tableplus:st:database-diagram.body": {
+      "h": "46f95dc586b1",
+      "t": "**يرسم كل من DBeaver Community وTablePro وDbGate الروابط بين الجداول مجانًا.** يتيح TablePlus أيضًا تحرير المخطط، وفقًا لدليله. تعرض نوافذ Sequel Ace وBeekeeper Studio وHeidiSQL في الأسفل جدولًا واحدًا في كل مرة."
+    },
+    "orig:tableplus:st:database-diagram.img[0].alt": {
+      "h": "0d6c701c7ee4",
+      "t": "قاعدة بيانات الطيران كمخطط في TablePlus"
+    },
+    "orig:tableplus:st:database-diagram.img[1].alt": {
+      "h": "dd2bd06c7553",
+      "t": "قاعدة بيانات الطيران كمخطط في DBeaver"
+    },
+    "orig:tableplus:st:database-diagram.img[2].alt": {
+      "h": "e9d9d311ae02",
+      "t": "قاعدة بيانات الطيران كمخطط في TablePro"
+    },
+    "orig:tableplus:st:database-diagram.img[3].alt": {
+      "h": "f66a8d998288",
+      "t": "قاعدة بيانات الطيران كمخطط في DbGate"
+    },
+    "orig:tableplus:st:database-diagram.img[4].alt": {
+      "h": "3b021ac75928",
+      "t": "الروابط من جدول flights المدرجة في Sequel Ace"
+    },
+    "orig:tableplus:st:database-diagram.img[5].alt": {
+      "h": "1a067fd3ee95",
+      "t": "أعمدة جدول واحد مدرجة في Beekeeper Studio"
+    },
+    "orig:tableplus:st:database-diagram.img[6].alt": {
+      "h": "6e8e27889c43",
+      "t": "جدول flights مفتوح في محرر جداول HeidiSQL"
+    },
+    "orig:tableplus:st:database-diagram.credit[0]": {
+      "h": "a1e0bccdacd7",
+      "t": "شركة الطيران هي قاعدة البيانات التجريبية Airlines من "
+    },
+    "orig:tableplus:st:database-diagram.credit[1]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:database-diagram.credit[2]": {
+      "h": "f435a0332168",
+      "t": "، مستخدمة بموجب ترخيص MIT. ركابها مخترعون."
+    },
+    "cmp:tableplus:takeaway": {
+      "h": "089483dc2971",
+      "t": "**انتقل إلى DBeaver** إذا تجاوزت TablePlus وتحتاج إلى عمق أكبر.\n\n**انتقل إلى DbGate** إذا أردت MongoDB وRedis ومخططًا مجانيًا في تطبيق واحد، ولا تحتاج إلى تطبيق iPhone أو لوحات معلومات مباشرة.\n\n**ابقَ مع TablePlus** إذا دفعت بالفعل ويناسبك، أو إذا كنت تستخدم تطبيق iPhone الخاص به أو تعتمد على لوحات معلوماته."
+    },
+    "cmp:tableplus:method": {
+      "h": "4a2958369d36",
+      "t": "تكسب كل ميزة متاحة فقط في إصدار مدفوع من DBeaver نصف نقطة لـ DBeaver Community."
+    },
+    "cmp:tableplus:row:browse-tables.note": {
+      "h": "8d953380e58f",
+      "t": "في TablePlus وDBeaver وDbGate، يمكنك فتح جدول والتنقل عبر صفوفه وفرزها وتصفيتها دون كتابة SQL. يتيح TablePlus المجاني عاملي تصفية متقدمين في كل مرة."
+    },
+    "cmp:tableplus:row:completion.note": {
+      "h": "3007c0e2eab1",
+      "t": "يقترح كل من TablePlus وDBeaver الجداول والأعمدة والكلمات المفتاحية. يكمل محرر DbGate أسماء الجداول والأعمدة أثناء الكتابة."
+    },
+    "cmp:tableplus:row:pending-edits.note": {
+      "h": "47297bdae3f5",
+      "t": "تنتظر خلية تم تغييرها في TablePlus وDBeaver حتى توافق عليها. يحتجز DbGate تعديلات الجداول في قائمة تغييرات حتى تحفظها."
+    },
+    "cmp:tableplus:row:sql-preview.note": {
+      "h": "41464d1a0c10",
+      "t": "يمكن لكل من TablePlus وDBeaver إظهار التغيير الدقيق قبل وصوله إلى قاعدة البيانات. يعاين DbGate نص تغيير SQL البرمجي لتعديلاتك قبل الحفظ."
+    },
+    "cmp:tableplus:row:protect-production.note": {
+      "h": "7bf329fa0c47",
+      "t": "يمكن لـ TablePlus طلب كلمة مرور قبل الاستعلامات الخطرة. يمكن لـ DBeaver جعل اتصال للقراءة فقط، أو السؤال قبل كل تغيير. يمكن لـ DbGate وضع علامة للقراءة فقط على اتصال."
+    },
+    "cmp:tableplus:row:common-databases.note": {
+      "h": "2727cd58caea",
+      "t": "يتصل كل من TablePlus وDBeaver بالستة جميعًا، ولا يحجز TablePlus المجاني أيًا منها. يدرج DbGate الستة جميعًا، ولا يحتاج أي منها إلى Premium."
+    },
+    "cmp:tableplus:row:import-csv.note": {
+      "h": "5c84729ed236",
+      "t": "يحمل كل من TablePlus وDBeaver ملف CSV إلى جدول. يستورد DbGate ملفات CSV أيضًا."
+    },
+    "cmp:tableplus:row:export-text.note": {
+      "h": "dc81e0ef36f5",
+      "t": "يصدّر كل من TablePlus وDBeaver جدولًا أو نتيجة استعلام. يصدّر DbGate ملفات CSV وJSON أيضًا."
+    },
+    "cmp:tableplus:row:diagrams.note": {
+      "h": "0110cbfcb390",
+      "t": "يرسم كل من TablePlus وDBeaver جداولك والروابط بينها. يرسم DbGate مخطط ER لجداولك وروابطها."
+    },
+    "cmp:tableplus:row:diagram-editing.note": {
+      "h": "384fad7c1815",
+      "t": "يمكن لـ TablePlus إضافة جداول وأعمدة وروابط على المخطط. يحتفظ DBeaver بذلك لإصداري Enterprise وUltimate. يرتب مخطط DbGate الجداول والروابط للعرض، لكن تغيير الجداول من نموذج هو جزء من أداة مقارنة Premium. في DbGate المجاني تغيّر بنية الجدول في محرر الجداول المنفصل الخاص به."
+    },
+    "cmp:tableplus:row:query-plans.note": {
+      "h": "52cede132ee3",
+      "t": "صورة الخطة هي طلب مفتوح لـ TablePlus. يعرض DBeaver المجاني شجرة مع التكاليف، لكن ليس لكل قاعدة بيانات. يتم استبعاد SQL Server وClickHouse. ليس لدى DbGate أيضًا عرض خطة مدمج. يمكنك تشغيل EXPLAIN بنفسك وقراءة النتيجة كنص. ما يزال العرض المدمج طلبًا مفتوحًا في DbGate."
+    },
+    "cmp:tableplus:row:compare-data.note": {
+      "h": "ca08319ebf3c",
+      "t": "إنه طلب مفتوح لـ TablePlus، ويحتفظ به DBeaver لإصداري Enterprise وUltimate. بالنسبة إلى DBeaver المجاني، يغطي تعديل Compare results نتيجتين مفتوحتين، باستخدام الصفوف المحملة بالفعل فقط. تحتاج مقارنة جداول كاملة إلى DbGate Premium."
+    },
+    "cmp:tableplus:row:compare-structure.note": {
+      "h": "6aa724664bb5",
+      "t": "إنه طلب مفتوح لـ TablePlus. يدرج DBeaver الاختلافات مجانًا. يحتاج النص البرمجي الذي يجعل قاعدتي بيانات متطابقتين إلى Enterprise أو Ultimate. أداة مقارنة قواعد بيانات DbGate هي جزء من Premium، لذا DbGate المجاني ليس لديه مقارنة للبنية."
+    },
+    "cmp:tableplus:row:result-charts.note": {
+      "h": "efb66567d79a",
+      "t": "يرسم TablePlus رسومًا بيانية خطية وشريطية ودائرية. تبدأ الرسوم البيانية لنتائج استعلامات DBeaver مع إصداره المدفوع Lite. الرسوم البيانية في DbGate هي جزء من إصداره المدفوع Premium."
+    },
+    "cmp:tableplus:row:dashboards.note": {
+      "h": "894b8d32b62c",
+      "t": "يمكن للوحة TablePlus مزج الرسوم البيانية والجداول وحقول النماذج. لدى DBeaver المجاني لوحة معلومات برسوم بيانية مباشرة فقط. ليس لدى DbGate لوحة معلومات مباشرة. رسومه البيانية جزء من Premium، والتطبيق المجاني ليس لديه شاشة لوحة معلومات."
+    },
+    "cmp:tableplus:row:export-excel.note": {
+      "h": "b253bf3dfb83",
+      "t": "يحفظ كل من TablePlus وDBeaver جدولًا أو نتيجة استعلام كملف Excel. يصدّر DbGate ملفات Excel أيضًا."
+    },
+    "cmp:tableplus:row:copy-tables.note": {
+      "h": "026d003f4f4a",
+      "t": "ينسخ TablePlus بين قاعدتي PostgreSQL أو قاعدتي MySQL أو قاعدتي MariaDB، ويستبدل الجداول الموجودة بالفعل. يمكن لـ DBeaver النسخ بين أنواع مختلفة من قواعد البيانات. النسخ مباشرة بين الاتصالات هو أداة نشر البيانات المدفوعة في DbGate. ينسخ DbGate المجاني بالتصدير من قاعدة بيانات والاستيراد إلى الأخرى."
+    },
+    "cmp:tableplus:row:ssh.note": {
+      "h": "3aa1e8f3b6b7",
+      "t": "يصل كل من TablePlus وDBeaver إلى قاعدة بيانات خاصة عبر نفق SSH. يتصل DbGate عبر نفق SSH أيضًا."
+    },
+    "cmp:tableplus:row:backups.note": {
+      "h": "06b383de62d2",
+      "t": "يجلب TablePlus أدواته الخاصة لـ PostgreSQL وMySQL وMariaDB. لدى DBeaver قائمته الخاصة بقواعد البيانات المدعومة. لدى DbGate شاشة نسخ احتياطي خاصة به لقواعد بياناتك. اختيار جداول فردية للنسخ الاحتياطي هو جزء من Premium."
+    },
+    "cmp:tableplus:row:scheduled-backups.note": {
+      "h": "057f75d2d6dc",
+      "t": "يحتفظ DBeaver بمجدوله لإصداري Enterprise وUltimate. ليس لدى DbGate نسخ احتياطي مجدول مدمج. يشغّل مجدوله النصوص البرمجية الخاصة بك مع سطر cron في أعلى النص."
+    },
+    "cmp:tableplus:row:plugins.note": {
+      "h": "40175719cd4e",
+      "t": "تُكتب إضافات TablePlus بلغة JavaScript. إضافات DBeaver تأتي من عالم Eclipse. تضيف إضافات DbGate برامج تشغيل قواعد البيانات وتنسيقات الملفات والتصديرات."
+    },
+    "cmp:tableplus:row:ai-chat.note": {
+      "h": "7f6255160eda",
+      "t": "يعمل TablePlus مع العديد من موفري الذكاء الاصطناعي. يعمل DBeaver المجاني مع OpenAI أو GitHub Copilot، أو نموذج على جهاز الحاسوب الخاص بك عبر Ollama. مساعد DbGate الذكي هو جزء من Premium."
+    },
+    "cmp:tableplus:row:coding-agents.note": {
+      "h": "9bca1a3c7f36",
+      "t": "يمكن لـ TablePlus السماح لوكيل مثل Claude Code بالعمل عبره، لكن دليله يغطي تطبيق Mac فقط. يقوم DBeaver المجاني بذلك عبر DataDam، وهو خدمة عبر الإنترنت تسجل دخولك إليها. القيام بذلك على جهاز الحاسوب الخاص بك هو ميزة مدفوعة. خادم MCP في DbGate المجاني للقراءة فقط. تغيير البيانات عبر وكيل يحتاج إلى خادم Team Premium المتقدم."
+    },
+    "cmp:tableplus:row:nosql.note": {
+      "h": "6fcdfd7b8724",
+      "t": "يتصل DBeaver بهما في إصداري Lite والأعلى. يضم DbGate كلًا من MongoDB وRedis في نسخته المجانية."
+    },
+    "cmp:tableplus:row:less-common-databases.note": {
+      "h": "034a753c7d4c",
+      "t": "Firebird هو أحد أكثر الإضافات المطلوبة إلى TablePlus، ولا توجد أي من قاعدتي البيانات في قائمته. يدرج DBeaver المجاني كلتيهما. يدرج DbGate Firebird، لكن لا يدرج Teradata."
+    },
+    "cmp:tableplus:row:phone.note": {
+      "h": "73cbcacac0d3",
+      "t": "يعمل DBeaver على Mac وWindows وLinux فقط. يعمل DbGate على Mac وWindows وLinux. إصدار الويب للجوال مخطط له فقط."
+    },
+    "cmp:tableplus:fb[0].love": {
+      "h": "1d3fa127493b",
+      "t": "**يحب الناس مظهر TablePlus وسرعته.** يسعد العديد منهم لأنهم استطاعوا الدفع مرة واحدة والاحتفاظ به."
+    },
+    "cmp:tableplus:fb[0].miss": {
+      "h": "f7d277b57499",
+      "t": "**تزعج حدود النسخة المجانية بعض الأشخاص.** طلب آخرون العمل مع الخلايا كما في جدول بيانات، ويتيح TablePlus لنظام Mac الآن تحديد كتلة منها ونسخها ولصقها."
+    },
+    "cmp:tableplus:fb[0].q[0].text": {
+      "h": "65a167ec0b46",
+      "t": "أستخدم TablePlus منذ سنوات الآن وأعجبني حقًا. مصمم جيدًا وسريع."
+    },
+    "cmp:tableplus:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[0].q[1].text": {
+      "h": "c1cd4964fa8e",
+      "t": "كنت أحب TablePlus. كان الجزء المفضل لدي هو أنه يمكنك ربط استعلام برسم بياني."
+    },
+    "cmp:tableplus:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:tableplus:fb[0].q[2].text": {
+      "h": "a9de117e1683",
+      "t": "لدى النسخة المجانية قيود مزعجة (عدد علامات التبويب التي يمكنك فتحها في الوقت نفسه) لكنها أكثر من كافية إذا كنت تبدأ للتو."
+    },
+    "cmp:tableplus:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[1].love": {
+      "h": "55295985fec4",
+      "t": "**يعجب الناس بأن تطبيقًا مجانيًا واحدًا يفتح أي قاعدة بيانات تُعطى له.** يشيد العديد بمخططاته، ويعجب اثنان بطريقة حمايته للبيانات المباشرة."
+    },
+    "cmp:tableplus:fb[1].miss": {
+      "h": "17b344128cba",
+      "t": "**قد يبدو DBeaver مزدحمًا.** يشتكي الناس من النوافذ المنبثقة وكثرة النقرات. يجد أحد الأشخاص أنه قديم الطراز."
+    },
+    "cmp:tableplus:fb[1].q[0].text": {
+      "h": "015f05e9dd2e",
+      "t": "في مشروع به توثيق قليل جدًا، كان من الممتع للغاية توجيهه إلى قاعدة بيانات الاختبار وتمكّن من تصور العلاقات بين مختلف الكيانات."
+    },
+    "cmp:tableplus:fb[1].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:tableplus:fb[1].q[1].text": {
+      "h": "df3b1d3690c0",
+      "t": "توقفت تقريبًا عن ارتكاب أخطاء لا يمكن التراجع عنها."
+    },
+    "cmp:tableplus:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[1].q[2].text": {
+      "h": "7a5c9de539f1",
+      "t": "يستغرق القيام بالأشياء الأساسية مليون نقرة"
+    },
+    "cmp:tableplus:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[1].q[3].text": {
+      "h": "227c20f09665",
+      "t": "لا يمكنني إيقاف جميع النوافذ المنبثقة المزعجة تمامًا"
+    },
+    "cmp:tableplus:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:tableplus:trial.summary": {
+      "h": "c6661f182e6a",
+      "t": "على MySQL، حمّل TablePlus عدد 50,000 صف في أقل من ثانية بينما استغرق DBeaver حوالي 21 ثانية. بالنسبة إلى تصدير CSV يضم مليوني صف، وفّر DBeaver حوالي 22 ثانية."
+    },
+    "cmp:tableplus:trial.method": {
+      "h": "2497bb486b07",
+      "t": "ديسمبر 24, 2026 · قسنا أربع مهام على قاعدة بيانات MySQL 8.4.9 نفسها: تشغيل انضمام، وتحميل 50,000 صف، وتصدير 2,000,000 صف إلى CSV، وسرد 5,000 جدول. لم نقس بدء تشغيل التطبيقات أو كتابة الاستعلامات أو تحرير البيانات أو قواعد بيانات أخرى. عمل TablePlus 27.6.0، في نسخته المجانية، وDBeaver 26.3.1 على جهاز MacBook Pro مزود بـ M2 Pro، و16 GB، وmacOS 26.5.2. ثلاث جولات، بالتناوب في البدء أولًا. يبدأ كل وقت من نقرتنا أو ضغطتنا على مفتاح حتى تظهر النتيجة على الشاشة، وبالنسبة إلى التصدير حتى يكتمل الملف. عمل TablePlus في نسخته المجانية، التي تتيح علامتي تبويب. أوقفنا تحديثاته التلقائية قبل الاختبار. لم يكن لدى TablePlus حد للصفوف وتم ضبط DBeaver لتحميل ما يصل إلى 50,000 صف. كان التطبيقان متصلين بقاعدة البيانات بالفعل قبل مهمة سرد 5,000 جدول. لا تشمل الأوقات اختيار خيارات التصدير وكتابة اسم الملف. ترك ذلك خارجًا حوالي 9 ثوانٍ لكل تصدير في TablePlus وحوالي 14 في DBeaver، بما في ذلك عمليات التحقق الخاصة بنا. ينتهي التصدير عند اكتمال الملف، لا عند إظهار التطبيق رسالته. يختلف الملفان بنحو 2% في الحجم، لأن DBeaver يضع علامات اقتباس حول التواريخ وأسماء الأعمدة. كان لدى كليهما عدد الصفوف الصحيح 2,000,000. في الجولتين 2 و3، أخفى غطاء في صور التحقق الخاصة بنا جزءًا صغيرًا من نتائج DBeaver، ولم يتمكن قارئ الصور الأول من الحسم بشأن صورتين. قبل قارئ ثانٍ الصور، كما تسمح قواعدنا. في الممارسة، كانت الصور حول نهاية إحدى مهام TablePlus متباعدة أكثر من اللازم. كررنا الممارسة لتلك المهمة، لا الجولات المعدودة. تحققنا مرة واحدة فقط أثناء خطوة."
+    },
+    "cmp:tableplus:trial.gn[DBeaver]": {
+      "h": "aee596e9ecf0",
+      "t": "درجة سرعة DBeaver تأتي من اختبارنا على PostgreSQL مقابل DataGrip. الأوقات بجانب TablePlus من MySQL."
+    },
+    "gr:alternatives/tableplus:DBeaver:Compatibility.s": {
+      "h": "82b2f67a1c1f",
+      "t": "تتصل الثلاثة جميعًا بقاعدة البيانات التي لديك بالفعل. لم نختبر مدى انتقال الاتصالات المحفوظة والاستعلامات والإعدادات."
+    },
+    "gr:alternatives/tableplus:DBeaver:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/tableplus:TablePlus:Compatibility.s": {
+      "h": "82b2f67a1c1f",
+      "t": "تتصل الثلاثة جميعًا بقاعدة البيانات التي لديك بالفعل. لم نختبر مدى انتقال الاتصالات المحفوظة والاستعلامات والإعدادات."
+    },
+    "gr:alternatives/tableplus:TablePlus:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/tableplus:DbGate:Compatibility.s": {
+      "h": "82b2f67a1c1f",
+      "t": "تتصل الثلاثة جميعًا بقاعدة البيانات التي لديك بالفعل. لم نختبر مدى انتقال الاتصالات المحفوظة والاستعلامات والإعدادات."
+    },
+    "gr:alternatives/tableplus:DbGate:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يتم اختباره بعد"
+    },
+    "gr:alternatives/tableplus:DbGate:User feedback.s": {
+      "h": "7440e7dc8f18",
+      "t": "لم نتحقق من الآراء المباشرة الـ40 اللازمة لتقييم آراء المستخدمين لـ DbGate."
+    },
+    "gr:alternatives/tableplus:DbGate:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدًا"
+    }
+  }
+}

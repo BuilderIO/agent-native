@@ -1,0 +1,800 @@
+{
+  "units": {
+    "alt:powerpoint:lead": {
+      "h": "a49ef0a6ee1a",
+      "t": "**你的下一场演讲如果只是更新去年的幻灯片，DeckCraft 就是该试的免费应用。** Open Slide 适合从零开始，最好是让 AI 编程智能体来写幻灯片。"
+    },
+    "alt:powerpoint:overview": {
+      "h": "aa1441b15cc9",
+      "t": "**DeckCraft** 能打开和保存 PowerPoint 文件，选项卡、缩略图和演讲者备注都在 PowerPoint 用户期望的位置。**Open Slide** 适合新演讲，尤其是你已经在用 Claude Code 或 Codex 时。**Google Slides** 让团队在浏览器里一起编辑，并返回 PowerPoint 文件。"
+    },
+    "alt:powerpoint:orig.intro": {
+      "h": "71928f0db42d",
+      "t": "PowerPoint 是微软的演示应用，用来写、排和讲幻灯片。"
+    },
+    "alt:powerpoint:orig.slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "PowerPoint for Mac 里一场 NASA 演讲的星系幻灯片，上方有功能区，左侧有缩略图，下方有备注。"
+    },
+    "alt:powerpoint:orig.slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "PowerPoint for Mac 里 NASA 演讲的封面。"
+    },
+    "alt:powerpoint:orig.slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "PowerPoint for Mac 里选中星系幻灯片的标题，功能区显示了其字体。"
+    },
+    "alt:powerpoint:orig.slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "PowerPoint for Mac 里 NASA 演示文稿的全部 31 张幻灯片，排成网格。"
+    },
+    "alt:powerpoint:orig.slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "PowerPoint for Mac 的 Transitions 选项卡，对星系幻灯片选了 Fade。"
+    },
+    "alt:powerpoint:orig.rev.intro": {
+      "h": "837693e5d5a6",
+      "t": "PowerPoint 是自家文件的标杆，所以同事或客户的演示文稿看起来就是作者想要的样子。"
+    },
+    "alt:powerpoint:orig.rev.good[0]": {
+      "h": "cf4fb97b95c4",
+      "t": "**它还能兼职做快速图示工具。** 一位用户直接在幻灯片上画商业和技术图，不用再打开另一个应用。"
+    },
+    "alt:powerpoint:orig.rev.good[1]": {
+      "h": "884360e71302",
+      "t": "**研究演讲是它的主场。** 一位在计算机视觉实验室工作多年的人称它为研究演示的最佳工具。"
+    },
+    "alt:powerpoint:orig.rev.bad[0]": {
+      "h": "a356271795cb",
+      "t": "**有些设置要找来找去。** 一位用户说找表格里文字周围留白之类的选项，要查三四个地方。"
+    },
+    "alt:powerpoint:orig.rev.bad[1]": {
+      "h": "5e148151b078",
+      "t": "**Copilot 生成的幻灯片得手动修。** 一位用户发现项目符号错位，还有部分幻灯片跑出了屏幕。"
+    },
+    "alt:powerpoint:orig.rev.q[0].text": {
+      "h": "b4d1ae3f1a71",
+      "t": "MS PowerPoint 做演讲/课堂幻灯片是最好的。我也认真用过 Keynote 和 Impress。"
+    },
+    "alt:powerpoint:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:powerpoint:orig.rev.q[1].text": {
+      "h": "4569bf0f9e71",
+      "t": "我有时得在三四个地方里找一个生僻选项（比如表格内边距）。"
+    },
+    "alt:powerpoint:orig.rev.q[1].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:powerpoint:orig.rev.q[2].text": {
+      "h": "836a6f85eb24",
+      "t": "项目符号错位了，好几样东西都跑到屏幕外去了。"
+    },
+    "alt:powerpoint:orig.rev.q[2].source": {
+      "h": "f7b5c1db13a2",
+      "t": "Hacker News, 2025, 关于 Copilot 生成的幻灯片"
+    },
+    "alt:powerpoint:orig.rev.link": {
+      "h": "fdca6f3587c0",
+      "t": "访问 Microsoft PowerPoint"
+    },
+    "alt:powerpoint:orig.rev.qa[0].q": {
+      "h": "3f65dae18275",
+      "t": "在 PowerPoint for Mac 里怎样一次看到所有幻灯片？"
+    },
+    "alt:powerpoint:orig.rev.qa[0].a": {
+      "h": "1c7273d68a86",
+      "t": "**使用 Slide Sorter。** 它把整个演示文稿排成网格，你不用一页页翻就能检查顺序。"
+    },
+    "alt:powerpoint:orig.rev.qa[0].sources[0]": {
+      "h": "1211fee59248",
+      "t": "我们在 PowerPoint for Mac 里截的 Slide Sorter 截图"
+    },
+    "alt:powerpoint:app:deckcraft.intro": {
+      "h": "4f184d4328bb",
+      "t": "DeckCraft 能打开和保存 PowerPoint 文件，选项卡、缩略图和演讲者备注都在 PowerPoint 用户期望的位置。"
+    },
+    "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft 打开了一份旅行幻灯片，左侧有缩略图，中间是标题页。"
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+      "h": "4ffa4094d973",
+      "t": "DeckCraft 里的 NASA 封面幻灯片。"
+    },
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
+      "h": "781b4750a7c8",
+      "t": "DeckCraft 里一张 NASA 幻灯片上选中了一个文本框。"
+    },
+    "alt:powerpoint:app:deckcraft.slides[3].alt": {
+      "h": "f443db4604c4",
+      "t": "DeckCraft 里 NASA 演示文稿排成缩略图网格的样子。"
+    },
+    "alt:powerpoint:app:deckcraft.slides[4].alt": {
+      "h": "f2a76993e3df",
+      "t": "DeckCraft 里 NASA 幻灯片上方的 Transitions 选项卡。"
+    },
+    "alt:powerpoint:app:deckcraft.rev.intro": {
+      "h": "a217481367ab",
+      "t": "DeckCraft 是最接近 PowerPoint 窗口的免费匹配，不过 Get 安装的网页版用不了你电脑的字体，而且这里的图片是 Mac 应用。"
+    },
+    "alt:powerpoint:app:deckcraft.rev.good[0]": {
+      "h": "0fbb41159d47",
+      "t": "**PowerPoint 用户可以立刻上手。** 在 DeckCraft for Mac 里，你点标题就能在幻灯片上编辑，备注就在下方。"
+    },
+    "alt:powerpoint:app:deckcraft.rev.good[1]": {
+      "h": "8e411996602a",
+      "t": "**演讲重排很快。** 在 Mac 上打开幻灯片排序器，把幻灯片拖到新位置就行。"
+    },
+    "alt:powerpoint:app:deckcraft.rev.bad[0]": {
+      "h": "2f1596fbcca9",
+      "t": "**放映本身是弱项。** 有人报告视频放不出来、空格键不往下翻幻灯片，还有私人备注在共享屏幕上可见。请在你要演讲的那台电脑上先排练。"
+    },
+    "alt:powerpoint:app:deckcraft.rev.bad[1]": {
+      "h": "1b61a6ff4c4e",
+      "t": "**要预期修一些幻灯片。** 已发布的演示文稿在网页版里出问题时，常见缺陷是文字换行多出一行、符号显示为空框。"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[0].text": {
+      "h": "c7f7d2c68726",
+      "t": "而且它打开 pptx 文件要好得多……"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[0].source": {
+      "h": "e3a25ff8673c",
+      "t": "Hacker News, 2026, 对比 DeckCraft 和 LibreOffice 和 OnlyOffice"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[1].text": {
+      "h": "3bcb447be743",
+      "t": "Transitions 看起来卡顿、迟滞，不如预期的流畅。"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (不计入统计)"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[2].text": {
+      "h": "47824299be04",
+      "t": "我想播放大学讲师的一份演示文稿，但在 DeckCraft 里显示不正确，而在 MS Powerpoint 里完美无缺。"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (不计入统计)"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].q": {
+      "h": "18be10b366af",
+      "t": "我的 PowerPoint 演示文稿在 DeckCraft 里会看起来一样吗？"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].a": {
+      "h": "bb20ba127123",
+      "t": "**先看字体。** 网页版用不了你电脑的字体。如果标题装不下了，试试装上了原字体的桌面应用。"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].sources[0]": {
+      "h": "66914afce769",
+      "t": "一份关于讲师幻灯片的缺陷报告"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].sources[1]": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCraft 的文档"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].q": {
+      "h": "169f1d990842",
+      "t": "我的 PowerPoint 动画能在 DeckCraft 里播吗？"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].a": {
+      "h": "c5847235360c",
+      "t": "**看是什么效果。** DeckCraft 文档列出了 64 种动画效果。当天之前把逐步呈现的幻灯片都点一遍。"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft 关于缺失功能的说明"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].q": {
+      "h": "1c72abafe87b",
+      "t": "DeckCraft 能打开旧的 .ppt 文件吗？"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].a": {
+      "h": "d75b36e48b14",
+      "t": "**能，但会丢很多东西。** 动画、声音和视频都会被丢掉，表格和图表也无法正常编辑。如果可以，先在 PowerPoint 里把它们存成 PPTX。"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft 关于缺失功能的说明"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].q": {
+      "h": "4b557525846a",
+      "t": "我能把 DeckCraft 演示文稿变成视频吗？"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].a": {
+      "h": "1cf1e5e9ee63",
+      "t": "**不能，不能变成普通视频文件。** 它会保存一个动画 GIF，每张幻灯片一张图，没有转场。要真视频，演讲时录屏。"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft 关于缺失功能的说明"
+    },
+    "alt:powerpoint:app:openslide.intro": {
+      "h": "b3a999706eb5",
+      "t": "Open Slide 是一款免费的浏览器幻灯片编辑器，终端版能让 AI 智能体把幻灯片写成代码。"
+    },
+    "alt:powerpoint:app:openslide.slides[0].alt": {
+      "h": "09c90eec24aa",
+      "t": "Open Slide 里一份虚构的 Product Launch Brief 演示文稿。点第二张打开 traction 幻灯片，再点第一张回到封面。"
+    },
+    "alt:powerpoint:app:openslide.slides[0].clip.alt": {
+      "h": "09c90eec24aa",
+      "t": "Open Slide 里一份虚构的 Product Launch Brief 演示文稿。点第二张打开 traction 幻灯片，再点第一张回到封面。"
+    },
+    "alt:powerpoint:app:openslide.slides[1].alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide 里内置的 Product Launch Brief 示例演示文稿。打开 Notes 栏显示第 1 张的演讲者备注，在末尾加上 Ship Feb 18.，去掉那次添加，再关闭 Notes 面板。"
+    },
+    "alt:powerpoint:app:openslide.slides[1].clip.alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide 里内置的 Product Launch Brief 示例演示文稿。打开 Notes 栏显示第 1 张的演讲者备注，在末尾加上 Ship Feb 18.，去掉那次添加，再关闭 Notes 面板。"
+    },
+    "alt:powerpoint:app:openslide.slides[2].alt": {
+      "h": "7547d97f1714",
+      "t": "Open Slide 里我们的 Coast walk 幻灯片标题上钉了一条说 Add the meeting point 的评论"
+    },
+    "alt:powerpoint:app:openslide.slides[2].credit.text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:powerpoint:app:openslide.rev.intro": {
+      "h": "40a2e8bb4e55",
+      "t": "如果你已经在用 Claude Code 或 Codex，Open Slide 才最说得通，而且其 AI 部分需要终端版，不是 Get 安装的那个版本。"
+    },
+    "alt:powerpoint:app:openslide.rev.good[0]": {
+      "h": "654b6e26317c",
+      "t": "**你可以一次交一份修改清单。** Open Slide 的文档说，在终端版里你把注释钉到幻灯片上，智能体会一起处理它们。"
+    },
+    "alt:powerpoint:app:openslide.rev.good[1]": {
+      "h": "eceb66cd1ff8",
+      "t": "**你的备注始终在视线里。** 演讲者窗口在你演讲时显示你的演讲者备注。"
+    },
+    "alt:powerpoint:app:openslide.rev.good[2]": {
+      "h": "a4ba9ec9954a",
+      "t": "**一份做完的演示文稿可以是网页。** 放到任何网页托管上，发出链接，这样没人需要 PowerPoint 也能看。"
+    },
+    "alt:powerpoint:app:openslide.rev.bad[0]": {
+      "h": "1fccb9ce7577",
+      "t": "**你的老演示留在了原地。** 我们在 Open Slide 2.6.0 里没找到 PowerPoint 导入器，所以已有演讲得重搭或留在 PowerPoint 里。"
+    },
+    "alt:powerpoint:app:openslide.rev.bad[1]": {
+      "h": "be19959fbe34",
+      "t": "**PowerPoint 副本需要收拾。** 两位用户报告它的导出丢了动画，另一位说表格很难编辑。"
+    },
+    "alt:powerpoint:app:openslide.rev.bad[2]": {
+      "h": "e6a5f7398813",
+      "t": "**没有东西帮你检查版式。** 在终端版里，你的智能体得有浏览器工具才能看到自己的幻灯片。没有的话，文字可能跑出边缘，直到你演讲时才有人发现。"
+    },
+    "alt:powerpoint:app:openslide.rev.q[0].text": {
+      "h": "7351ae623c03",
+      "t": "当前导出视觉上还行，就是生成 .pptx 后表格很难编辑……"
+    },
+    "alt:powerpoint:app:openslide.rev.q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (不计入统计)"
+    },
+    "alt:powerpoint:app:openslide.rev.q[1].text": {
+      "h": "0a7b1ee5b419",
+      "t": "多个人在同一个自托管 Open Slide 实例上审一份演示文稿时，很难分清每条评论是谁留的。"
+    },
+    "alt:powerpoint:app:openslide.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (不计入统计)"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].q": {
+      "h": "017394ee1fb4",
+      "t": "用 Open Slide 得为 AI 付费吗？"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].a": {
+      "h": "c812db89d5b7",
+      "t": "**看你的智能体。** Open Slide 本身免费。终端版用你的 Claude Code 或 Codex 登录，所以不需要单独配置密钥。没有智能体时，你仍能手动编辑一份演示文稿。"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slide 的文档"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].q": {
+      "h": "e6e049b169f0",
+      "t": "Open Slide 能做竖版或 4:3 的幻灯片吗？"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].a": {
+      "h": "4f34ecd29300",
+      "t": "**不能。** 每张都是宽屏，1920 by 1080。已经有人提过想要其他幻灯片形状了。"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].sources[0]": {
+      "h": "365edbaca906",
+      "t": "Open Slide issue 404"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].sources[1]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slide 的文档"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].q": {
+      "h": "ae9ff9c86769",
+      "t": "我能视频通话时用 Open Slide 演讲吗？"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].a": {
+      "h": "dd56012f3b28",
+      "t": "**可以，但要先排练好通话。** 一位演讲者报告，如果共享选项卡退出全屏，放映就结束了，演讲者窗口也停对幻灯片的控制。"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].sources[0]": {
+      "h": "e324884418ac",
+      "t": "Open Slide issue 661"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].q": {
+      "h": "efd1b04e3c87",
+      "t": "Open Slide 适合带代码或数学的幻灯片吗？"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].a": {
+      "h": "48292b67273d",
+      "t": "**看情况。代码能行，但公式是弱项。** 你的智能体得手动给代码上色，一位需要真正分数和求和的老师发现几乎做不到。"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].sources[0]": {
+      "h": "19f1dad96a16",
+      "t": "Open Slide issue 467"
+    },
+    "alt:powerpoint:app:google-slides.intro": {
+      "h": "1f7165ef3110",
+      "t": "Google Slides 是 Google 在浏览器里的演示应用，用来和其他人一起编辑。我们还没有试过 Google Slides。"
+    },
+    "alt:powerpoint:app:google-slides.rev.intro": {
+      "h": "305439029729",
+      "t": "**Slides 是在浏览器里一起把演示文稿搭出来，再存成 PowerPoint 文件的地方。**"
+    },
+    "alt:powerpoint:app:google-slides.rev.good[0]": {
+      "h": "bf5a4a11aecd",
+      "t": "**你的 PowerPoint 文件仍是 PowerPoint 文件。** 上传到 Drive 后在 Slides 里编辑：Google 说修改会自动保存到原始 Office 格式的文件里，所以用 PowerPoint 的同事拿到的是 .pptx，不是转换后的文件。"
+    },
+    "alt:powerpoint:app:google-slides.rev.good[1]": {
+      "h": "b78e6d7a4e52",
+      "t": "**多个人能同时搭，还有评论和回退的办法。** 协作者能实时编辑、评论和处理指派任务，版本历史用颜色显示谁改了什么，一键就能恢复早期版本。"
+    },
+    "alt:powerpoint:app:google-slides.rev.good[2]": {
+      "h": "613535338ae7",
+      "t": "**它带实时字幕放映，设置好后也能离线工作。** 在 Slides 里放映时，用 Chrome、Edge 或 Safari 把你的语音变成字幕，语音输入演讲者备注，并提前打开离线访问，没连接也能创建和编辑。"
+    },
+    "alt:powerpoint:app:google-slides.rev.bad[0]": {
+      "h": "a026f40af78f",
+      "t": "**嵌入的图表和视频会变成图片。** SmartArt 会变成 Google Drawing，宏不能用。如果你是在 Slides 里编辑 PowerPoint 文件，就会发生这件事，不只是转换时。"
+    },
+    "alt:powerpoint:app:google-slides.rev.bad[1]": {
+      "h": "4a0c4442d09c",
+      "t": "**放映额外功能在付费套餐后面。** 在 Slides 里录制演示、在 Meet 里一处控制放映、演讲者特写，这些是某些 Workspace Business 和 Enterprise 套餐的付费功能。"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].q": {
+      "h": "64914bcac78f",
+      "t": "我还能保持用 PowerPoint 格式吗？"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].a": {
+      "h": "f28e4599e181",
+      "t": "**可以，不用转换。** 在 Drive 里双击 .pptx，选 Open with Google Slides，编辑就会存回原始 Office 文件。在 Slides 里编辑会把嵌入图表和视频变成图片，把 SmartArt 变成 Drawing，宏在那里不能用。只有需要加载项或 Apps Script 时，才把它转成 Slides 副本。"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].sources[0]": {
+      "h": "ef463e862257",
+      "t": "Google 关于使用 Office 文件的说明"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].sources[1]": {
+      "h": "3f1ee7d6313e",
+      "t": "Google 关于从 PowerPoint 转到 Slides"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].q": {
+      "h": "e15961a4d08e",
+      "t": "我的 Google 存储满了会怎样？"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].a": {
+      "h": "dd8b4f4c0149",
+      "t": "**在腾出空间或买更多存储之前，你不能创建新演示文稿，也不能编辑受影响的文件。** 免费的 15 GB 在 Gmail、Drive 和 Photos 之间共享。"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].sources[0]": {
+      "h": "c67cbd48b40d",
+      "t": "Google 关于存储如何运作"
+    },
+    "alt:powerpoint:out:google-slides.action": {
+      "h": "ab7554be4826",
+      "t": "访问 Google Slides"
+    },
+    "alt:powerpoint:compat.heading": {
+      "h": "6e4dce29bee4",
+      "t": "你的 PowerPoint 演示文稿能打开吗？"
+    },
+    "alt:powerpoint:compat.body": {
+      "h": "b19e0c6c4533",
+      "t": "**DeckCraft 打开了我们的 PowerPoint 文件，但网页版里 19 份已发布的演示文稿中有 7 份有版式或符号问题。** Open Slide 无法导入它们。Google 说 Slides 能直接编辑它们，但我们还没检查版式保留得有多好。"
+    },
+    "alt:powerpoint:compat.evidence": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCraft 的文档"
+    },
+    "alt:powerpoint:compat.table.takeaway": {
+      "h": "94bf35520031",
+      "t": "DeckCraft 的副本打开并检查过之前，先留好 PowerPoint 原件。"
+    },
+    "alt:powerpoint:compat.table.caption": {
+      "h": "96c4760e2321",
+      "t": "DeckCraft 的网页版用不了你电脑的字体。在用其命令行工具单独对比时，26 份演示文稿中 25 份文字一致，演讲者备注全部 26 份一致。全部 1,108 个动画都还在，但有五份演示文稿里有些文件的存法不同了。"
+    },
+    "alt:powerpoint:compat.table.col[0]": {
+      "h": "7dbd312626e6",
+      "t": "PowerPoint 文件 (.pptx)"
+    },
+    "alt:powerpoint:compat.table.col[1]": {
+      "h": "9413fbd35a7c",
+      "t": "旧 .ppt 文件"
+    },
+    "alt:powerpoint:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "预期结果"
+    },
+    "alt:powerpoint:compat.table.row[0].c[0]": {
+      "h": "39256c69e213",
+      "t": "19 份通过了 12 份"
+    },
+    "alt:powerpoint:compat.table.row[0].c[1]": {
+      "h": "47a13a5b9272",
+      "t": "能打开，但有损失"
+    },
+    "alt:powerpoint:compat.table.row[0].c[2]": {
+      "h": "c8e26b00adac",
+      "t": "在 DeckCraft 网页版 0.20.0 里，19 份里 12 份在我们检查的幻灯片上看起来正确。回到 PowerPoint，19 份都保留了我们的修改，18 份看起来正确。旧的 .ppt 文件在 DeckCraft 里会丢动画、声音和视频。"
+    },
+    "alt:powerpoint:compat.table.row[1].c[0]": {
+      "h": "38f12553b332",
+      "t": "没有办法"
+    },
+    "alt:powerpoint:compat.table.row[1].c[1]": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "alt:powerpoint:compat.table.row[1].c[2]": {
+      "h": "5f62b32e42ed",
+      "t": "从头搭那些演讲，或把它们留在 PowerPoint 或 DeckCraft 里。"
+    },
+    "alt:powerpoint:compat.table.row[2].c[0]": {
+      "h": "5b6699606df3",
+      "t": "能打开和编辑 .pptx"
+    },
+    "alt:powerpoint:compat.table.row[2].c[1]": {
+      "h": "2eb93e0576bf",
+      "t": "也能打开 .ppt"
+    },
+    "alt:powerpoint:compat.table.row[2].c[2]": {
+      "h": "2149037bc060",
+      "t": "编辑会存回原始 Office 文件。在 Slides 里编辑会把嵌入图表和视频变成图片，把 SmartArt 变成 Drawing，宏不能用。"
+    },
+    "alt:powerpoint:cred[0].text": {
+      "h": "d2cff8144ba1",
+      "t": "Open Slide 图片：我们的 Agent-Native 版本。"
+    },
+    "orig:powerpoint:plans": {
+      "h": "c9eac3d3ed07",
+      "t": "Microsoft 365 Personal 包含桌面版 PowerPoint，每月 $9.99 或每年 $99.99。网页版 PowerPoint 免费。2026 年 12 月核查。"
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "查看 PowerPoint 替代应用对比"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "PowerPoint for Mac 里打开的一张 NASA 星系幻灯片，上方有功能区，左侧有缩略图"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "PowerPoint for Mac 里一场 NASA 演讲的星系幻灯片，上方有功能区，左侧有缩略图，下方有备注。"
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "PowerPoint for Mac 里 NASA 演讲的封面。"
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "PowerPoint for Mac 里选中星系幻灯片的标题，功能区显示了其字体。"
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "PowerPoint for Mac 里 NASA 演示文稿的全部 31 张幻灯片，排成网格。"
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "PowerPoint for Mac 的 Transitions 选项卡，对星系幻灯片选了 Fade。"
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "为了能打开 PowerPoint 文件的完整免费办公套件"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "为了在 Mac、iPhone 或 iPad 上做精致的演讲"
+    },
+    "cmp:powerpoint:gridIntro": {
+      "h": "190ed57c201f",
+      "t": "**我们测试的两款替代应用里，只有 DeckCraft 能打开和保存 PowerPoint 文件。** Open Slide 没有 PowerPoint 导入器，所以要从空白演示文稿开始，或从你的智能体写成代码的幻灯片开始。Google Slides 还没逐项对比，所以不在这个表格里。"
+    },
+    "cmp:powerpoint:takeaway": {
+      "h": "c2e88ef01c33",
+      "t": "**如果依赖视频，还是留在 PowerPoint。** 如果只是偶尔演讲，先试免费网页版，再考虑付费。\n\n**想要停付费并保留现有演示文稿，选 DeckCraft。** 演讲前逐份检查，因为我们测试里 19 份中有 7 份没完整过来。它适合自己写幻灯片、在自己电脑上演讲的人。\n\n**如果大多数演示文稿都从零开始，已经在用 AI 编程智能体，而且比起 PowerPoint 文件更看重设计，选 Open Slide。**"
+    },
+    "cmp:powerpoint:method": {
+      "h": "a9bcd51a0d21",
+      "t": "PowerPoint 是自家格式的标杆，所以我们没有单独测它。总体评分里它得满分。\n\n2026 年 12 月 23 日，我们在 PowerPoint for Mac 16.118 里试了宏、改字体和打印讲义。12 月 24 日，我们又在那里加了一张图片和一个图表。我们没法确认多人实时一起编辑它。这算 0 分，不管答案如何，它的 Features 等级都一样。\n\n我们没找到把 PowerPoint 文件导入 Open Slide 的办法，所以兼容性给它 0 分，总体给 D。\n\n我们没法核实 PowerPoint 连续一年的带日期发布记录，所以去掉了它的开发等级。\n\nAgent-Native 安装的是 DeckCraft 网页版 0.20.0 版。我们在 Chrome 里用 19 个已发布的 PowerPoint 文件测了它：12 个通过。一份文件通过的唯一标准是：它在 DeckCraft 里看起来正确，PowerPoint 打开 DeckCraft 保存的副本后我们的修改在，而且那个副本在 PowerPoint 里看起来正确。按步骤看，19 份里 12 份在 DeckCraft 里看起来正确，全部 19 份在 PowerPoint 里打开后修改都在，19 份副本中 18 份在 PowerPoint 里看起来正确。每个失败的演示文稿都败在第一步。最常见缺陷是文字换行多出一行并盖住别的东西，还有符号显示为空框。仅仅换个字体不算缺陷。网页版哪怕装上了也会替换一些字体，比如 Arial，它的 Rescan Installed Fonts 按钮在测试里什么也没加载。我们没有证明字体导致了任何一份失败。两个 AI 模型各评判了每份演示文稿五张幻灯片的图片，没有评每张。它们意见不一致时，第三个模型来定。七份失败的演示文稿里有两份，只是因为一张 2 比 1 定下来的图片失败。我们原计划做 20 份，但通过图片权利和隐私细节检查的太少。所以这是个数字，不是等级。两组拼在一起时，8 份早期演示文稿的结果已经知道了，其中四份用的是较旧的编辑清单。一份在另一台 Mac 上跑。\n\n在另一次单独的较早检查里，我们用 DeckCraft 0.20.0 的命令行工具保存了 26 份 PowerPoint 演示文稿，并对比了前后内容。它测的不是网页版，所以不计入等级。这些演示文稿来自 NASA 和公开的 GitHub 项目，包括讲座、会议演讲和中文幻灯片。25 份文字一致，备注全 26 份一致，全部 1,108 个动画都还在，不过有五份里有些动画内部改了。从 DeckCraft 窗口再保存的三份与工具的文件完全一致。之后我们在 PowerPoint for Mac 里打开全部 26 份，仔细看了一份里几张幻灯片。在 24 份里我们还改了一个词，保存后又打开。23 份成功。在一份中文演示文稿里，PowerPoint 去掉了它读不了的内容。这些总数没包括我们跑过的其他四份，因为那些文件不能分享。我们在 Open Slide 2.6.0 的源码里没找到 PowerPoint 导入器。我们用 Chrome 在 Agent-Native 版本里试了一个文件。我们还没有评判 AI 智能体写的幻灯片。\n\n每个应用的用户反馈来源都列在它的报告里。我们还引用 GitHub issue 来说明问题，但它们不计入等级。价格是在各制作者网站上核查的。"
+    },
+    "cmp:powerpoint:row:slide-layouts.note": {
+      "h": "da2b700a8d64",
+      "t": "Open Slide 有主题，没有带占位符的版式。你的智能体逐页搭。"
+    },
+    "cmp:powerpoint:row:pictures-and-charts.note": {
+      "h": "99ab593385c3",
+      "t": "在 PowerPoint for Mac 里，我们往一张幻灯片放了图片和图表，改了数字图表跟着变。DeckCraft 能插入图片和图表，但编辑图表数据只做了一部分。Open Slide 终端版能插入图片，图表是写成代码的。在 Agent-Native 版本里，插入图片是关掉的。"
+    },
+    "cmp:powerpoint:row:themes.note": {
+      "h": "a06bacd38ec1",
+      "t": "Microsoft PowerPoint 和 DeckCraft 用主题或母版让整个演示文稿统一外观，设定颜色、字体和版式。在 Open Slide 终端版里，命名一个主题，智能体会全稿用它的字体和颜色。"
+    },
+    "cmp:powerpoint:row:editable-pptx-files.note": {
+      "h": "a984072a23f9",
+      "t": "DeckCraft 能打开和保存 PPTX。Open Slide 打不开 PowerPoint 文件，所以已有演示文稿留在 PowerPoint 或 DeckCraft 里。"
+    },
+    "cmp:powerpoint:row:shapes.note": {
+      "h": "540db34251c9",
+      "t": "Microsoft PowerPoint 和 DeckCraft 能加带文字的形状、对齐它们，并改谁在前面。Open Slide 能对齐并堆叠形状。我们还没确认能在形状里输入文字。"
+    },
+    "cmp:powerpoint:row:tables.note": {
+      "h": "617cb703d42c",
+      "t": "Microsoft PowerPoint 和 DeckCraft 能往幻灯片插入可编辑表格。我们还没确认 Open Slide 有可编辑表格。"
+    },
+    "cmp:powerpoint:row:presenter-view.note": {
+      "h": "8a369a245873",
+      "t": "DeckCraft 把演讲者视图打开为单独窗口。开始之前把它拖到右侧屏幕。"
+    },
+    "cmp:powerpoint:row:pdf-export.note": {
+      "h": "98d7f8595f2f",
+      "t": "DeckCraft 能加备注或讲义。Open Slide 没法从 Safari 导出 PDF。"
+    },
+    "cmp:powerpoint:row:slide-comments.note": {
+      "h": "25818b95f5ac",
+      "t": "Open Slide 把评论钉到元素上，你的智能体就能照着处理。"
+    },
+    "cmp:powerpoint:row:hidden-slides.note": {
+      "h": "5df000cb946d",
+      "t": "Open Slide 自己做不到。Skip slides 模组能加上，但只在 Open Slide 的 Agent-Native 版本里有。"
+    },
+    "cmp:powerpoint:row:slide-transitions.note": {
+      "h": "e0c18ba317c2",
+      "t": "有些效果在 DeckCraft 里看起来不同。把重要的那些先排练一遍。"
+    },
+    "cmp:powerpoint:row:print-handouts.note": {
+      "h": "272f0dca8b9e",
+      "t": "DeckCraft 通过 PDF 打印。选讲义，再在打开的 PDF 查看器里选你的打印机。Open Slide 自己做不到。Print handouts 模组能加一张带笔记空间的页面，但只在 Agent-Native 版本里。在 PowerPoint for Mac 里，File > Print 提供每页 2、3、4、6 或 9 张幻灯片的讲义。我们把一份每页三张、每张旁有笔记线的讲义存成了 PDF。我们没有在纸上打印，也没有试其他版式。"
+    },
+    "cmp:powerpoint:row:live-editing.note": {
+      "h": "7b8bfc8be609",
+      "t": "用 DeckCraft 和 Open Slide 时，轮流用那个文件。"
+    },
+    "cmp:powerpoint:row:font-replacement.note": {
+      "h": "5aefe3809424",
+      "t": "DeckCraft 只改你命名的那个字体，所以每个字体都要重复一次。Open Slide 在 Design 面板里做。在 PowerPoint for Mac 里，Replace Fonts 一步就把我们六张测试幻灯片里一个字体全稿换成了另一个。这份演示文稿没有备注、图表或成组形状。"
+    },
+    "cmp:powerpoint:row:macro-decks.note": {
+      "h": "4d573eb29d24",
+      "t": "DeckCraft 不支持 PPTM 文件。如果你有一份没宏的 PPTX 副本，就用那份。在 PowerPoint for Mac 里，我们自己写的宏在通常警告之后运行了，保存后还在。我们没有试在 Windows 上做的宏。"
+    },
+    "cmp:powerpoint:fb[0].love": {
+      "h": "31353397a24e",
+      "t": "人们喜欢 PowerPoint 的**快速图示**功能，也喜欢它对齐东西的能力。一位学术界人士称它为“准备研究演示的最佳工具”。"
+    },
+    "cmp:powerpoint:fb[0].miss": {
+      "h": "ef1d8ebda256",
+      "t": "人们抱怨**控件 很折腾**，Copilot 生成的幻灯片很弱，网页版不够用。"
+    },
+    "cmp:powerpoint:fb[0].q[0].text": {
+      "h": "d1cb37fdbb23",
+      "t": "我是微软 Powerpoint 的粉丝，因为我能用它快速画出我想要的任何商务或技术图。"
+    },
+    "cmp:powerpoint:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:powerpoint:fb[0].q[1].text": {
+      "h": "e14e51497d3c",
+      "t": "我在学术界工作了很多年（在计算机视觉实验室），我可以自信地说，PowerPoint 是准备研究演示的最佳工具。"
+    },
+    "cmp:powerpoint:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:powerpoint:fb[1].love": {
+      "h": "78335dcdc0c0",
+      "t": "一位粉丝喜欢 **DeckCraft 处理 PowerPoint 文件的方式**，在配置普通的笔记本上也能跑。"
+    },
+    "cmp:powerpoint:fb[1].miss": {
+      "h": "c171427715df",
+      "t": "人们报告**放映时出问题**，从转场卡顿到备注出现在共享屏幕上。这些大多来自 DeckCraft 的公开问题列表，人们在出问题时去那里。"
+    },
+    "cmp:powerpoint:fb[1].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "我得在配置很弱的笔记本上经常做 PowerPoint 演示，我可以说 Deckcraft 比 LibreOffice 跑得好得多"
+    },
+    "cmp:powerpoint:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:powerpoint:fb[1].q[1].text": {
+      "h": "a754251aa254",
+      "t": "谢谢 DeckCraft，也谢谢你让 CLI 这么容易用脚本驱动。"
+    },
+    "cmp:powerpoint:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[1].q[2].text": {
+      "h": "81420e651c05",
+      "t": "当我用演讲者模式放映，只共享放幻灯片的那个屏幕时，共享屏幕里也会出现演讲者备注窗口"
+    },
+    "cmp:powerpoint:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[2].love": {
+      "h": "0d438eecf3d3",
+      "t": "开发者称赞 **Open Slide 的 PDF 导出**和它背后的想法。我们引用的好评来自它的公开问题列表。"
+    },
+    "cmp:powerpoint:fb[2].miss": {
+      "h": "8c2f5d39ba59",
+      "t": "两人报告**动画去 PowerPoint 的路上丢了**，另一人说表格在那里很难编辑。这些报告来自 Open Slide 的公开问题列表，人们在出问题时去那里。"
+    },
+    "cmp:powerpoint:fb[2].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "你好，谢谢你们这个很棒的幻灯片框架。"
+    },
+    "cmp:powerpoint:fb[2].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[2].q[1].text": {
+      "h": "7bfdbb41628c",
+      "t": "open-slide 的 PDF 导出器在这些方面真的很不错"
+    },
+    "cmp:powerpoint:fb[2].q[1].source": {
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026, 关于字体和阴影"
+    },
+    "cmp:powerpoint:fb[2].q[2].text": {
+      "h": "e21e7cbe98aa",
+      "t": "当前导出视觉上还行，就是生成 .pptx 后表格很难编辑"
+    },
+    "cmp:powerpoint:fb[2].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:qa[0][0]": {
+      "h": "b5b48604891f",
+      "t": "PowerPoint 最好的免费替代应用是什么？"
+    },
+    "cmp:powerpoint:qa[0][1]": {
+      "h": "e786d33acb89",
+      "t": "**这两款里，如果你有 PowerPoint 文件要打开，选 DeckCraft。** 如果你只需要基本编辑，先试微软自家的免费网页版。LibreOffice Impress、Google Slides 和 Keynote 也能打开 PowerPoint 文件。"
+    },
+    "cmp:powerpoint:qa[0][2]": {
+      "h": "4a5a757134ee",
+      "t": "DeckCraft 的功能"
+    },
+    "cmp:powerpoint:qa[1][0]": {
+      "h": "a4e32205eee2",
+      "t": "不用 PowerPoint 能打开 PPTX 吗？"
+    },
+    "cmp:powerpoint:qa[1][1]": {
+      "h": "e1d6b3a8ad14",
+      "t": "**可以。** DeckCraft 在 Mac、Windows 和 Linux 上都能打开 PPTX 文件。它也有浏览器版，但那个版本字体不足，所以用桌面应用。我们没找到在 Open Slide 里打开它们的办法。"
+    },
+    "cmp:powerpoint:qa[1][2]": {
+      "h": "24f934d6f921",
+      "t": "DeckCraft 能打开的格式"
+    },
+    "cmp:powerpoint:qa[2][0]": {
+      "h": "45948fbc5dfc",
+      "t": "我的动画和演讲者备注能保留吗？"
+    },
+    "cmp:powerpoint:qa[2][1]": {
+      "h": "3a0b6233302d",
+      "t": "**在 DeckCraft 里，备注和转场会留在文件里。** 动画也会，不过 DeckCraft 不是每个效果都按 PowerPoint 的样子播。把放映完整走一遍。"
+    },
+    "cmp:powerpoint:qa[2][2]": {
+      "h": "269d625ba0c9",
+      "t": "DeckCraft 如何播放动画"
+    },
+    "cmp:powerpoint:qa[3][0]": {
+      "h": "0fc565a2f45a",
+      "t": "Open Slide 能为我的团队做一个 PowerPoint 文件吗？"
+    },
+    "cmp:powerpoint:qa[3][1]": {
+      "h": "ac8ae2657817",
+      "t": "**可以，能编辑的**，这是 Open Slide 发布说明里的说法。人们报告动画和表格不总能干净完整地过去。"
+    },
+    "cmp:powerpoint:qa[3][2]": {
+      "h": "3cdca098e62c",
+      "t": "Open Slide 的发布说明"
+    },
+    "cmp:powerpoint:qa[4][0]": {
+      "h": "e2e7d7ab0ac0",
+      "t": "没网能演讲吗？"
+    },
+    "cmp:powerpoint:qa[4][1]": {
+      "h": "9d02c67f6e5b",
+      "t": "**DeckCraft 的桌面应用在你的电脑上运行。** Open Slide 也在本地运行，不过它的 AI 智能体需要联网。"
+    },
+    "cmp:powerpoint:qa[4][2]": {
+      "h": "cfc2a6905f2e",
+      "t": "DeckCraft 下载"
+    },
+    "cmp:powerpoint:qa[5][0]": {
+      "h": "4954df25a035",
+      "t": "切换后能远离 Copilot 吗？"
+    },
+    "cmp:powerpoint:qa[5][1]": {
+      "h": "3c0f3b59d86c",
+      "t": "**两款里 Copilot 都没了，但只有 DeckCraft 把 AI 挡在路边。** 它没有内置助手，外部智能体只有你接入时才能用它。Open Slide 是围绕你自己的 AI 智能体搭的，所以在那里 AI 会更多，不是更少。你仍能手动编辑它的幻灯片。"
+    },
+    "cmp:powerpoint:qa[5][2]": {
+      "h": "4a5a757134ee",
+      "t": "DeckCraft 的功能"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Compatibility.s": {
+      "h": "a1927ee5b9f9",
+      "t": "至少有 20 个文件有明确结果时我们才给等级。这里是 19 个。"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Performance.s": {
+      "h": "082c607f281d",
+      "t": "我们没有为 PowerPoint 和 DeckCraft 的速度评分。试运行里三项任务中有两项太快，没法可靠计时。"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:User feedback.s": {
+      "h": "aa7450865ffb",
+      "t": "我们核实的关于在 DeckCraft 里做演示文稿的一手意见不到 40 条，所以还没有为用户反馈评分。"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告太少"
+    },
+    "gr:alternatives/powerpoint:Microsoft PowerPoint:Development.s": {
+      "h": "7ae944d694b0",
+      "t": "我们没法核实 PowerPoint 连续一年的带日期发布记录。"
+    },
+    "gr:alternatives/powerpoint:Microsoft PowerPoint:Development.st": {
+      "h": "5f1009f86533",
+      "t": "无公开记录"
+    },
+    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
+      "h": "082c607f281d",
+      "t": "我们没有为 PowerPoint 和 DeckCraft 的速度评分。试运行里三项任务中有两项太快，没法可靠计时。"
+    },
+    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
+    },
+    "gr:alternatives/powerpoint:Open Slide:Performance.s": {
+      "h": "d014c7cf6e37",
+      "t": "我们没有在这里给 Open Slide 计时，因为它打不开 PowerPoint 文件。"
+    },
+    "gr:alternatives/powerpoint:Open Slide:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "还无法测试"
+    },
+    "gr:alternatives/powerpoint:Open Slide:User feedback.s": {
+      "h": "b740887808c6",
+      "t": "我们核实的关于 Open Slide 演示编辑器的一手意见不到 40 条，所以还没有为用户反馈评分。"
+    },
+    "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告太少"
+    }
+  }
+}

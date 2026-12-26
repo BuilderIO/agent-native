@@ -1,0 +1,680 @@
+{
+  "units": {
+    "alt:amplitude:lead": {
+      "h": "660792e3217e",
+      "t": "O plano gratuito do Amplitude cobre o dobro de eventos que o do **PostHog**, e o Umami não cobra nada quando você roda ele mesmo. Quando os cadastros caem, qual deles ajuda você a descobrir se um erro atrapalhou?"
+    },
+    "alt:amplitude:overview": {
+      "h": "b9ef890b0e20",
+      "t": "O Amplitude e o PostHog mostram como ir de um gráfico de cadastros até uma visita gravada. **O Amplitude pode mostrar qual etapa perdeu mais pessoas,** e o PostHog agrupa erros em problemas que seus engenheiros podem assumir. O Umami também tem funis, gráficos de retenção e gravações, e você pode manter tudo no seu próprio servidor."
+    },
+    "alt:amplitude:orig.intro": {
+      "h": "00317225f1c3",
+      "t": "O Amplitude é um serviço de análise de produto para equipes que querem saber o que as pessoas fazem antes de se cadastrar, ficar ou sair."
+    },
+    "alt:amplitude:orig.rev.intro": {
+      "h": "4a17b3998433",
+      "t": "**O Amplitude combina com equipes onde gerentes de produto e profissionais de marketing fazem a maior parte da investigação, mas o limite de gráficos do plano gratuito pode morder antes de você ficar sem eventos.**"
+    },
+    "alt:amplitude:orig.rev.good[0]": {
+      "h": "f0050e327a68",
+      "t": "**Siga quem foi embora.** O guia de funil do Amplitude mostra como ver quais caminhos as pessoas tomaram em vez de concluir o cadastro."
+    },
+    "alt:amplitude:orig.rev.good[1]": {
+      "h": "728fb27147b5",
+      "t": "**Você pode trazer a equipe inteira.** Até o plano gratuito não tem limite de colegas, e uma empresa diz que é a única ferramenta de análise que seus engenheiros, designers e operadores aceitaram usar."
+    },
+    "alt:amplitude:orig.rev.good[2]": {
+      "h": "eed116270ad1",
+      "t": "**Um produto pequeno talvez nunca pague.** O plano gratuito cobre 2 milhões de eventos e 10.000 visitas gravadas por mês. Startups com menos de 20 pessoas e menos de $10 milhões captados podem pedir um ano gratuito do plano Growth."
+    },
+    "alt:amplitude:orig.rev.bad[0]": {
+      "h": "3f57fbda4101",
+      "t": "**Você pode bater no limite de gráficos antes do limite de eventos.** O Amplitude permite 10 gráficos salvos em toda a empresa. Conte os de que suas equipes dependem antes de escolher o plano gratuito."
+    },
+    "alt:amplitude:orig.rev.bad[1]": {
+      "h": "0a7755739423",
+      "t": "**O preço fica mais difícil de prever conforme você cresce.** O Amplitude lista um preço para o Plus, mas você precisará de um orçamento para Growth ou Enterprise."
+    },
+    "alt:amplitude:orig.rev.bad[2]": {
+      "h": "6915a0b6f8d0",
+      "t": "**Seu primeiro gráfico útil pode demorar um pouco.** Uma pessoa construindo o próprio produto passou dias nisso. Escolha duas ou três perguntas antes de começar."
+    },
+    "alt:amplitude:orig.rev.q[0].text": {
+      "h": "604cdff3bf02",
+      "t": "O Amplitude tem sido o único produto de análise que conseguimos fazer a equipe inteira usar (operadores, engenheiros, designers, produto)."
+    },
+    "alt:amplitude:orig.rev.q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:amplitude:orig.rev.q[1].text": {
+      "h": "10b05f731cb9",
+      "t": "Tiramos grande proveito do suporte do Amplitude a sinalizadores de recursos e experimentos."
+    },
+    "alt:amplitude:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:amplitude:orig.rev.q[2].text": {
+      "h": "6be9ee186a0d",
+      "t": "Passei literalmente dias no Amplitude tentando gerar um gráfico útil em vez de trabalhar no meu produto..."
+    },
+    "alt:amplitude:orig.rev.q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:amplitude:orig.rev.q[3].text": {
+      "h": "e432079b8562",
+      "t": "Buscas parciais ou por prefixo (por exemplo, prefixo do nome ou do e-mail) não devolvem resultados, mesmo quando existem usuários correspondentes."
+    },
+    "alt:amplitude:orig.rev.q[3].source": {
+      "h": "bf8530c280ec",
+      "t": "Comunidade do Amplitude, 2026, sobre encontrar uma pessoa"
+    },
+    "alt:amplitude:orig.rev.link": {
+      "h": "be7d7a1228b1",
+      "t": "Visite o Amplitude"
+    },
+    "alt:amplitude:orig.rev.qa[0].q": {
+      "h": "2eab88542c26",
+      "t": "Você consegue perguntar ao Amplitude em palavras simples?"
+    },
+    "alt:amplitude:orig.rev.qa[0].a": {
+      "h": "6d5c195d95ac",
+      "t": "**Sim, até no plano gratuito.** Conecte o Amplitude ao Claude, ao Cursor ou a outra ferramenta com suporte a MCP e pergunte sobre seus dados em palavras simples."
+    },
+    "alt:amplitude:orig.rev.qa[0].sources[0]": {
+      "h": "6040220d92a7",
+      "t": "Planos e limites do Amplitude"
+    },
+    "alt:amplitude:orig.rev.qa[1].q": {
+      "h": "e93717152f21",
+      "t": "Até onde vai o plano gratuito do Amplitude?"
+    },
+    "alt:amplitude:orig.rev.qa[1].a": {
+      "h": "130abff8f2f4",
+      "t": "**Longe em eventos, menos longe em gráficos e histórico.** Ele permite 10 gráficos salvos em toda a empresa e volta um ano, então você não consegue comparar dois anos completos. O Plus volta dois anos e permite salvar grupos de pessoas com base no que fizeram e definir alertas. Visitas gravadas duram um mês nos dois."
+    },
+    "alt:amplitude:orig.rev.qa[1].sources[0]": {
+      "h": "6040220d92a7",
+      "t": "Planos e limites do Amplitude"
+    },
+    "alt:amplitude:app:posthog.intro": {
+      "h": "458e6894fdd7",
+      "t": "O PostHog é um conjunto de ferramentas em grande parte de código aberto para engenheiros que reúne análise de produto, reprodução de sessão, sinalizadores de recursos e rastreamento de erros em um só lugar. Seus recursos empresariais têm uma licença paga separada, e o PostHog Cloud os inclui."
+    },
+    "alt:amplitude:app:posthog.slides[0].alt": {
+      "h": "560c111a679d",
+      "t": "Um gráfico do PostHog de quantas pessoas foram da página inicial para a página de cadastro e depois se cadastraram"
+    },
+    "alt:amplitude:app:posthog.slides[0].caption": {
+      "h": "40eea0895bb2",
+      "t": "Dados de exemplo."
+    },
+    "alt:amplitude:app:posthog.slides[1].alt": {
+      "h": "d7d5c728ec69",
+      "t": "Um painel do PostHog com uma linha de cadastros semanais, um mapa de cadastros por país, um gráfico de ativação de três etapas e uma tabela de usuários que voltaram"
+    },
+    "alt:amplitude:app:posthog.slides[1].caption": {
+      "h": "40eea0895bb2",
+      "t": "Dados de exemplo."
+    },
+    "alt:amplitude:app:posthog.rev.intro": {
+      "h": "ab5902887d50",
+      "t": "**O PostHog é a combinação mais próxima para a maioria das equipes que saem do Amplitude, especialmente se engenheiros vão operá-lo, mas seus menus e sua cobrança exigem mais cuidado.**"
+    },
+    "alt:amplitude:app:posthog.rev.good[0]": {
+      "h": "14feaba0c2f5",
+      "t": "**Dê um dono ao erro.** O Amplitude mostra erros em gravações e gráficos. O guia do PostHog também explica como agrupar erros em problemas e atribuí-los a um engenheiro."
+    },
+    "alt:amplitude:app:posthog.rev.good[1]": {
+      "h": "0e3cc2bb77d8",
+      "t": "**Peça um gráfico em inglês simples.** O PostHog diz que seu assistente na nuvem pode construir um gráfico a partir dos seus eventos. Um usuário que geralmente não gosta de IA em produtos adora aqui."
+    },
+    "alt:amplitude:app:posthog.rev.good[2]": {
+      "h": "0183fefd7f51",
+      "t": "**Você pode definir limites de gastos por produto.** Sem cartão, a coleta para no limite gratuito. Com um, você pode definir um limite de gastos na maioria dos produtos e receber um e-mail em 80% e 100%."
+    },
+    "alt:amplitude:app:posthog.rev.bad[0]": {
+      "h": "6d257b6b90ba",
+      "t": "**Os menus podem atrapalhar.** Um usuário teve dificuldade para encontrar as ferramentas certas e pediu ao Claude que fizesse mudanças pela conexão MCP do PostHog."
+    },
+    "alt:amplitude:app:posthog.rev.bad[1]": {
+      "h": "f70b00186a71",
+      "t": "**Um limite pode deixar buracos nos seus gráficos.** O PostHog diz que descarta dados acima do seu limite de gastos depois de um curto período de graça. Confira quanto você coleta antes de defini-lo."
+    },
+    "alt:amplitude:app:posthog.rev.bad[2]": {
+      "h": "d1e8bf8ba0c9",
+      "t": "**Hospedar ele mesmo exige trabalho.** O PostHog diz que não oferece suporte pago para a versão que você roda sozinho. Uma equipe mudou para o serviço na nuvem depois de tentar rodar a própria cópia."
+    },
+    "alt:amplitude:app:posthog.rev.q[0].text": {
+      "h": "624b9928ba01",
+      "t": "Normalmente não sou fã de IA enfiada em produtos, mas adoro no PostHog."
+    },
+    "alt:amplitude:app:posthog.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:amplitude:app:posthog.rev.q[1].text": {
+      "h": "c683fb824d66",
+      "t": "...eu adorava a simplicidade do PostHog e foi por isso que empurrei minha equipe para migrar do Google Analytics para ele. Mas isso mudou."
+    },
+    "alt:amplitude:app:posthog.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:amplitude:app:posthog.rev.qa[0].q": {
+      "h": "a7300f4d4ba9",
+      "t": "Seus números vão bater depois da mudança?"
+    },
+    "alt:amplitude:app:posthog.rev.qa[0].a": {
+      "h": "2864cb2fe74f",
+      "t": "**Não de início, porque o PostHog pode contar menos visitantes.** Seu guia de migração diz que ele filtra robôs por padrão e o Amplitude não. Rode os dois lado a lado antes de comparar um mês com o anterior."
+    },
+    "alt:amplitude:app:posthog.rev.qa[0].sources[0]": {
+      "h": "7324c82e4d74",
+      "t": "PostHog sobre migrar do Amplitude"
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].q": {
+      "h": "4d124f88f2c8",
+      "t": "O PostHog é demais para um site pequeno?"
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].a": {
+      "h": "0091731ec58b",
+      "t": "**Sim, se você só quer números de visitantes.** O Umami no seu próprio servidor é mais leve para perguntas básicas de produto, ou o Plausible é ainda mais fácil para um contador simples. O PostHog faz sentido quando você quer saber por que as pessoas vão embora."
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].sources[0]": {
+      "h": "857d1308e8ed",
+      "t": "Um usuário sobre o PostHog para sites pequenos"
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].sources[1]": {
+      "h": "d6ee24606707",
+      "t": "Comparação entre nuvem e auto-hospedagem do Umami"
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].sources[2]": {
+      "h": "1b0e4aaac31c",
+      "t": "Plausible"
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].q": {
+      "h": "5c94938ac43b",
+      "t": "O PostHog é mais barato que o Amplitude?"
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].a": {
+      "h": "3b55c32c6af0",
+      "t": "**Depende de quantos eventos você vincula a uma pessoa.** Nas tarifas mensais publicadas para 5 milhões de eventos, o PostHog custa cerca de $153 se todos forem anônimos ou $560 se todos forem identificados, contra $281 do Amplitude Plus. Sem cartão, a coleta para no limite gratuito. Com um, defina um limite de gastos para cada produto que você usa, embora o PostHog diga que você não pode limitar o custo de manter registros por mais tempo."
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].sources[0]": {
+      "h": "3c4c5396b77a",
+      "t": "Tarifas de eventos do PostHog"
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].sources[1]": {
+      "h": "351a41c44317",
+      "t": "Planos do Amplitude"
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].sources[2]": {
+      "h": "779a7070b07e",
+      "t": "PostHog sobre limites de gastos"
+    },
+    "alt:amplitude:app:umami.intro": {
+      "h": "c99edd7be217",
+      "t": "O Umami é uma ferramenta de análise gratuita e de código aberto que funciona sem cookies. Rode-a no seu próprio servidor ou use o serviço hospedado."
+    },
+    "alt:amplitude:app:umami.slides[0].alt": {
+      "h": "0eb3943d5ca0",
+      "t": "Uma semana de visitantes e visualizações de página no Umami para uma loja de móveis inventada"
+    },
+    "alt:amplitude:app:umami.slides[0].caption": {
+      "h": "40eea0895bb2",
+      "t": "Dados de exemplo."
+    },
+    "alt:amplitude:app:umami.slides[1].alt": {
+      "h": "d310b78fe72b",
+      "t": "Um funil de cadastro de três etapas no Umami, de 794 visitantes até 249"
+    },
+    "alt:amplitude:app:umami.slides[1].caption": {
+      "h": "40eea0895bb2",
+      "t": "Dados de exemplo."
+    },
+    "alt:amplitude:app:umami.slides[2].alt": {
+      "h": "bf353f9c0191",
+      "t": "Duas listas no Umami, com as páginas mais visitadas à esquerda e os sites de onde os visitantes vieram à direita"
+    },
+    "alt:amplitude:app:umami.slides[2].caption": {
+      "h": "40eea0895bb2",
+      "t": "Dados de exemplo."
+    },
+    "alt:amplitude:app:umami.rev.intro": {
+      "h": "84d0f6ac034b",
+      "t": "**O Umami combina com um site que quer funis e gravações no próprio servidor sem conta de eventos, mas seus relatórios de retenção e jornada são básicos perto dos do Amplitude.**"
+    },
+    "alt:amplitude:app:umami.rev.good[0]": {
+      "h": "58b4b6d6fe6b",
+      "t": "**Seus dados ficam no seu servidor de graça.** Os criadores do Umami dizem que a auto-hospedagem é sempre gratuita, e a versão auto-hospedada inclui funis, jornadas, retenção, coortes simples e reproduções."
+    },
+    "alt:amplitude:app:umami.rev.good[1]": {
+      "h": "bdcc6d8fe48a",
+      "t": "**O Umami mascara campos de formulário por padrão.** Ative a máscara estrita para ocultar outro texto na página, que também pode conter detalhes privados. Você também pode bloquear seções inteiras da gravação."
+    },
+    "alt:amplitude:app:umami.rev.good[2]": {
+      "h": "85fdd93588e6",
+      "t": "**É mais simples de rodar.** O Umami precisa de um banco de dados e conta visitas sem cookies."
+    },
+    "alt:amplitude:app:umami.rev.bad[0]": {
+      "h": "be87af7c84a4",
+      "t": "**A retenção só conta retornos diários.** O Umami agrupa pessoas pelo dia em que visitaram pela primeira vez. Você não pode começar um gráfico de retenção a partir de um evento escolhido nem mudá-lo para semanas ou meses."
+    },
+    "alt:amplitude:app:umami.rev.bad[1]": {
+      "h": "a6bedc9452a9",
+      "t": "**As jornadas mostram só os caminhos principais.** O relatório de jornadas do Umami usa de 3 a 7 etapas que você escolhe primeiro, então mostra menos do que as pessoas fizeram antes de um cadastro do que as Jornadas do Amplitude."
+    },
+    "alt:amplitude:app:umami.rev.bad[2]": {
+      "h": "d54e4c3add3f",
+      "t": "**Não há sinalizadores de recursos.** Se você ativa recursos novos para algumas pessoas primeiro, precisa de uma ferramenta separada para isso."
+    },
+    "alt:amplitude:app:umami.rev.qa[0].q": {
+      "h": "828c2727a6c8",
+      "t": "O Umami pode ajudar você a rastrear erros?"
+    },
+    "alt:amplitude:app:umami.rev.qa[0].a": {
+      "h": "c7184a4b13a8",
+      "t": "**No papel, sim, depois que você ativar a coleta de erros.** Seu código na versão 3.5.1 agrupa erros em problemas que você pode marcar como resolvidos ou ignorados, com uma contagem de quantas vezes cada um aconteceu. Não testamos."
+    },
+    "alt:amplitude:app:umami.rev.qa[0].sources[0]": {
+      "h": "b6e356b4f028",
+      "t": "Página de problemas de erro do Umami em seu código"
+    },
+    "alt:amplitude:app:umami.rev.qa[1].q": {
+      "h": "402429343a3f",
+      "t": "Quão útil é o gráfico de retenção do Umami?"
+    },
+    "alt:amplitude:app:umami.rev.qa[1].a": {
+      "h": "e4762bcdf579",
+      "t": "**Ele só acompanha retornos diários.** O Umami agrupa visitantes pelo dia da primeira visita e mostra retornos nos dias seguintes, então você não pode começar de um evento de cadastro. Escolha um mês e o gráfico se preenche a partir daí."
+    },
+    "alt:amplitude:app:umami.rev.qa[1].sources[0]": {
+      "h": "0fc80f82d2a0",
+      "t": "Guia de retenção do Umami"
+    },
+    "alt:amplitude:app:umami.rev.qa[2].q": {
+      "h": "1c57387e28ec",
+      "t": "O Umami pode mostrar onde as pessoas clicam em uma página?"
+    },
+    "alt:amplitude:app:umami.rev.qa[2].a": {
+      "h": "11568adddbad",
+      "t": "**Sim, e no seu próprio servidor não custa nada extra.** A comparação do Umami lista mapas de calor na versão auto-hospedada desde a versão 3.2, e nos planos Business e Enterprise no Umami Cloud."
+    },
+    "alt:amplitude:app:umami.rev.qa[2].sources[0]": {
+      "h": "d6ee24606707",
+      "t": "Comparação entre nuvem e auto-hospedagem do Umami"
+    },
+    "alt:amplitude:app:umami.rev.qa[3].q": {
+      "h": "03771dca7778",
+      "t": "Você consegue perguntar ao Umami a partir do Claude ou do Cursor?"
+    },
+    "alt:amplitude:app:umami.rev.qa[3].a": {
+      "h": "0de835261cdb",
+      "t": "**Sim, depois que você ativar.** O guia do Umami explica como conectar Claude, ChatGPT e Cursor para que possam ler seu tráfego, eventos e funis e responder em palavras simples. No seu próprio servidor, a conexão fica desligada até você ativá-la."
+    },
+    "alt:amplitude:app:umami.rev.qa[3].sources[0]": {
+      "h": "257454b20713",
+      "t": "Guia do Umami para conectar ferramentas de IA"
+    },
+    "alt:amplitude:out:umami.action": {
+      "h": "cb0eabd60a0a",
+      "t": "Visite o Umami"
+    },
+    "alt:amplitude:compat.heading": {
+      "h": "67a9249e2aa4",
+      "t": "Você consegue levar sua configuração do Amplitude junto?"
+    },
+    "alt:amplitude:compat.body": {
+      "h": "545a69563621",
+      "t": "**Defina um limite de gastos antes de adicionar um cartão ao PostHog.** Um site movimentado pode passar do limite gratuito mais cedo do que você espera."
+    },
+    "alt:amplitude:compat.evidence": {
+      "h": "5583581661f4",
+      "t": "Guia do PostHog para migrar do Amplitude"
+    },
+    "alt:amplitude:compat.table.takeaway": {
+      "h": "671a1fd07d82",
+      "t": "Configure o rastreamento na nova ferramenta e mantenha o Amplitude até os novos painéis baterem."
+    },
+    "alt:amplitude:compat.table.caption": {
+      "h": "7d3286d85d23",
+      "t": "Estas ferramentas leem atividade de um site ou app, então não há arquivo de projeto para mover entre elas."
+    },
+    "alt:amplitude:compat.table.col[0]": {
+      "h": "582d511916ee",
+      "t": "Eventos rastreados"
+    },
+    "alt:amplitude:compat.table.col[1]": {
+      "h": "7a5672d8f3dd",
+      "t": "Gráficos e painéis salvos"
+    },
+    "alt:amplitude:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "alt:amplitude:compat.table.row[0].c[0]": {
+      "h": "317ee7e57208",
+      "t": "Importação, até um ano por vez"
+    },
+    "alt:amplitude:compat.table.row[0].c[1]": {
+      "h": "0351bc0e60db",
+      "t": "Refazer"
+    },
+    "alt:amplitude:compat.table.row[0].c[2]": {
+      "h": "d11076a50ac9",
+      "t": "O guia do PostHog cobre a importação de eventos. Você precisa de um plano pago do PostHog para rodá-la, embora a importação em si seja gratuita. Coortes também precisam ser refeitas."
+    },
+    "alt:amplitude:compat.table.row[1].c[0]": {
+      "h": "bc1c29a467ae",
+      "t": "Não confirmado"
+    },
+    "alt:amplitude:compat.table.row[1].c[1]": {
+      "h": "bc1c29a467ae",
+      "t": "Não confirmado"
+    },
+    "alt:amplitude:compat.table.row[1].c[2]": {
+      "h": "0522a19605af",
+      "t": "Não confirmamos um jeito de levar dados do Amplitude para o Umami. Planeje adicionar seus eventos e construir seus funis de novo."
+    },
+    "alt:amplitude:cred[0].text": {
+      "h": "0d29ce9f9480",
+      "t": "Imagens do PostHog: a versão auto-hospedada, não o PostHog Cloud."
+    },
+    "orig:amplitude:plans": {
+      "h": "bd48281ab276",
+      "t": "O Amplitude é **gratuito até 2 milhões de eventos por mês**, com 10.000 reproduções de sessão, 10 gráficos salvos e sem limite de colegas. O Plus precisa de cartão e mantém os primeiros 2 milhões de eventos gratuitos. Com 5 milhões de eventos por mês custa $281 por mês, ou $225 por mês pago anualmente. Growth e Enterprise têm preço por orçamento. Preços conferidos em dezembro de 2026."
+    },
+    "orig:amplitude:guideLink": {
+      "h": "3e003fd8af8d",
+      "t": "Compare alternativas ao Amplitude"
+    },
+    "orig:amplitude:ch[0].fit": {
+      "h": "6b54e26bb213",
+      "t": "para outra ferramenta hospedada feita em torno de perguntas de produto"
+    },
+    "orig:amplitude:ch[1].fit": {
+      "h": "bd31ca516bb2",
+      "t": "para estatísticas de site no seu próprio servidor"
+    },
+    "orig:amplitude:ch[2].fit": {
+      "h": "648138eddaba",
+      "t": "para números simples de site sem cookies"
+    },
+    "orig:amplitude:st:posthog-funnels.heading": {
+      "h": "ce050cf9e470",
+      "t": "Por que uma conversão pode sumir de um funil?"
+    },
+    "orig:amplitude:st:posthog-funnels.body": {
+      "h": "f29ab7a11f59",
+      "t": "Suponha que alguém se cadastre na sexta e faça upgrade no sábado. **Um funil do PostHog terminando na sexta perde o upgrade.** Estenda o período de datas para incluir o sábado antes de comparar totais com seu gráfico do Amplitude."
+    },
+    "orig:amplitude:st:posthog-funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "Ilustração do Amplitude de um funil de conversão de uma página de boas-vindas até um upgrade."
+    },
+    "cmp:amplitude:gridIntro": {
+      "h": "5435fe22bebf",
+      "t": "Os recursos do Umami vêm de sua documentação e não têm nota de teste."
+    },
+    "cmp:amplitude:takeaway": {
+      "h": "12c97cf7cbb8",
+      "t": "**Fique com o Amplitude** se gerentes de produto e profissionais de marketing fazem a maior parte da investigação, se você cabe no plano gratuito, ou se sua equipe já confia em seus gráficos. Reconstruir essa confiança demora mais que mover os dados.\n\n**Escolha o PostHog** se engenheiros vão operá-lo, se você quer um rastreador de erros ao lado dos seus gráficos, ou se precisa de sinalizadores de recursos. Para a maioria das equipes que saem do Amplitude, o PostHog é a combinação mais próxima: suas coortes e gráficos de retenção são mais flexíveis, e ele tem sinalizadores. **Escolha o Umami** se você quer uma ferramenta mais leve no seu próprio servidor, com funis, coortes simples, problemas de erro e gravações e sem conta de eventos. Seus gráficos de retenção só contam retornos diários depois de uma primeira visita, e ele não tem sinalizadores de recursos, então combine-o com uma ferramenta separada de sinalizadores se precisar deles.\n\n**Se você só está saindo por causa do preço,** estime as contas do Amplitude e do PostHog com a contagem de eventos do mês passado primeiro. A resposta pode surpreender você."
+    },
+    "cmp:amplitude:method": {
+      "h": "5327f701b455",
+      "t": "Recursos, limites e preços vêm da documentação e da página de preços de cada empresa. Não carregamos os mesmos eventos nos apps.\n\nA maior parte do feedback de usuários do PostHog vem do Hacker News. Posts de suporte e relatórios de erro não contam para uma nota. A conta com 5 milhões de eventos usa as tarifas publicadas do Amplitude e do PostHog. As linhas do Umami vêm de sua própria documentação, página de preços e código na versão 3.5.1. Para as imagens do Umami, rodamos a versão 3.5.1 nós mesmos e a preenchemos com visitas inventadas. Não testamos sua coleta de erros nem suas gravações. As imagens do PostHog mostram uma versão de dezembro de 2026 que rodamos no nosso próprio servidor em 23 de dezembro de 2026, com os dados de demonstração que a acompanham. O guia descreve o PostHog Cloud, ao qual a versão da nossa Loja se conecta."
+    },
+    "cmp:amplitude:row:event-charts.note": {
+      "h": "d3b2f7f74974",
+      "t": "O Amplitude e o PostHog mostram em gráfico com que frequência um evento acontece ao longo do tempo e detalham por uma propriedade. O Umami mostra eventos gravados em gráfico na página Eventos e detalha propriedades personalizadas por valor. O plano gratuito do Amplitude salva até dez gráficos."
+    },
+    "cmp:amplitude:row:dashboards.note": {
+      "h": "11aef2ad89c1",
+      "t": "O Amplitude e o PostHog mantêm vários gráficos juntos em uma página que você pode compartilhar com colegas. No Amplitude, links públicos para quem não tem conta precisam de um plano Startups, Growth ou Enterprise. Quadros do Umami mantêm vários widgets juntos em uma página e podem ser compartilhados com a equipe ou por link público."
+    },
+    "cmp:amplitude:row:user-activity.note": {
+      "h": "4bf5523fa211",
+      "t": "Os três abrem uma pessoa e listam seus eventos. O Amplitude os agrupa por sessão, do mais novo para o mais antigo. O PostHog também permite pesquisar e filtrá-los."
+    },
+    "cmp:amplitude:row:conversion-funnels.note": {
+      "h": "edf0e7f5e3aa",
+      "t": "Combine a ordem das etapas e a janela de tempo antes de comparar taxas. O Umami só conta uma conversão quando as etapas acontecem em ordem."
+    },
+    "cmp:amplitude:row:retention-windows.note": {
+      "h": "59a649ff8cb7",
+      "t": "Para uma comparação que inclui o Umami, meça retornos diários depois de uma primeira visita. O Umami não permite escolher o evento inicial nem um período semanal."
+    },
+    "cmp:amplitude:row:export-data.note": {
+      "h": "c239a6ec51b2",
+      "t": "O Amplitude e o PostHog exportam os números de um gráfico como arquivo CSV. O Umami Cloud exporta os dados brutos de um site. Não confirmamos uma exportação dos números por trás de um gráfico."
+    },
+    "cmp:amplitude:row:user-paths.note": {
+      "h": "06a5344f53b7",
+      "t": "O Amplitude chama isso de Jornadas. O plano gratuito do PostHog tem caminhos básicos. Recursos avançados de caminhos, como agrupar páginas semelhantes, precisam do plano pago. O Umami mostra as principais jornadas em 3 a 7 etapas que você escolhe primeiro."
+    },
+    "cmp:amplitude:row:behavioral-cohorts.note": {
+      "h": "9ad26f60c8a1",
+      "t": "O Amplitude deixa coortes comportamentais salvas fora de seu plano gratuito. O Umami permite salvar um grupo que visitou uma URL ou acionou um evento em um período de datas, inclusive no seu próprio servidor. Isso é mais restrito que as coortes salvas do PostHog, que podem construir um grupo a partir de várias ações."
+    },
+    "cmp:amplitude:row:session-replay.note": {
+      "h": "aa0edeb392c4",
+      "t": "Nenhum app aqui pode reproduzir uma visita de antes de você ativar a gravação. O Umami tem reproduções gravadas desde a versão 3.1, inclusive no seu próprio servidor."
+    },
+    "cmp:amplitude:row:feature-flags.note": {
+      "h": "15b2d308591e",
+      "t": "O Amplitude e o PostHog incluem sinalizadores de recursos em seus planos gratuitos. O Umami não tem sinalizadores de recursos, então uma ferramenta separada os cobre se você precisar deles."
+    },
+    "cmp:amplitude:row:error-tracking.note": {
+      "h": "198e2d2d125b",
+      "t": "O Amplitude mostra erros dentro de uma visita gravada e em gráficos. O PostHog tem um rastreador de erros separado, com 100.000 erros por mês gratuitos. O Umami agrupa erros em problemas que você pode marcar como resolvidos ou ignorados, depois que você ativa a coleta de erros."
+    },
+    "cmp:amplitude:row:replay-masking.note": {
+      "h": "10875c984683",
+      "t": "Confira texto e campos de formulário separadamente antes de gravar um formulário. O Umami mascara todos os campos de formulário por padrão, e seu nível estrito também mascara todo o texto da página."
+    },
+    "cmp:amplitude:row:self-hosting.note": {
+      "h": "003cc079578a",
+      "t": "O PostHog tem uma versão gratuita para você rodar sozinho, sem suporte. Ele recomenda seu serviço hospedado para a maioria das empresas. O Umami é gratuito para rodar sozinho, e seus criadores dizem que as versões hospedada e auto-hospedada compartilham os mesmos recursos de análise."
+    },
+    "cmp:amplitude:row:source-code.note": {
+      "h": "9aa8e8bb485d",
+      "t": "O serviço do Amplitude é fechado, embora seu código de rastreamento seja público. A maior parte do PostHog tem licença MIT, enquanto seus recursos empresariais têm uma licença paga separada. Toda a plataforma do Umami tem licença MIT."
+    },
+    "cmp:amplitude:fb[0].love": {
+      "h": "d4213c7e9e79",
+      "t": "Uma equipe escolheu o Amplitude por seu **plano gratuito generoso** e ficou por sua interface simples."
+    },
+    "cmp:amplitude:fb[0].miss": {
+      "h": "f2fa0e2d2441",
+      "t": "Uma pessoa passou **dias tentando gerar um gráfico útil** nele."
+    },
+    "cmp:amplitude:fb[0].q[0].text": {
+      "h": "c5c06e1a3612",
+      "t": "Entramos pelo plano gratuito generoso, ficamos pela UX simples."
+    },
+    "cmp:amplitude:fb[0].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:amplitude:fb[0].q[1].text": {
+      "h": "1df8de8e4d12",
+      "t": "Passei literalmente dias no Amplitude tentando gerar um gráfico útil em vez de trabalhar no meu produto"
+    },
+    "cmp:amplitude:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:amplitude:fb[1].love": {
+      "h": "2d0a5b759716",
+      "t": "Uma pessoa gosta do **plano gratuito generoso** do PostHog. Outra gosta de quão bem ele responde perguntas sobre seus dados."
+    },
+    "cmp:amplitude:fb[1].miss": {
+      "h": "e741d7189af2",
+      "t": "Uma pessoa que usa o PostHog em quase todos os seus produtos web ainda o acha **demais para um site pequeno**."
+    },
+    "cmp:amplitude:fb[1].q[0].text": {
+      "h": "2a8dc3a46c42",
+      "t": "Posso fazer uma pergunta de produto, pedir para fatiar e picar os dados, etc. e ele faz um trabalho muito bom ao vasculhar meus eventos"
+    },
+    "cmp:amplitude:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:amplitude:fb[1].q[1].text": {
+      "h": "a762ad5f54d2",
+      "t": "Sou um grande fã do Posthog agora porque eles têm um plano gratuito generoso e uma bolsa generosa para startups."
+    },
+    "cmp:amplitude:fb[1].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:amplitude:fb[1].q[2].text": {
+      "h": "cbb274e2300d",
+      "t": "Adoro o PostHog (e uso em quase todos os nossos ativos/produtos web), mas ele é exagero para a maioria dos usos, especialmente projetos, sites e apps pequenos e pessoais."
+    },
+    "cmp:amplitude:fb[1].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:amplitude:qa[0][0]": {
+      "h": "2c1f0264be8f",
+      "t": "O PostHog é realmente gratuito?"
+    },
+    "cmp:amplitude:qa[0][1]": {
+      "h": "fdf6880ce755",
+      "t": "**Sim, até 1 milhão de eventos por mês, sem cartão.** Sem cartão, a coleta para no limite e você não é cobrado."
+    },
+    "cmp:amplitude:qa[0][2]": {
+      "h": "77810d8093ac",
+      "t": "Preços do PostHog"
+    },
+    "cmp:amplitude:qa[1][0]": {
+      "h": "bc212cd0dbc5",
+      "t": "Qual tem o maior plano hospedado gratuito, Amplitude ou PostHog?"
+    },
+    "cmp:amplitude:qa[1][1]": {
+      "h": "c87b1e33f862",
+      "t": "**O Amplitude, em eventos e reproduções de sessão.** O do PostHog não lista limite de gráficos salvos e inclui um rastreador de erros completo."
+    },
+    "cmp:amplitude:qa[1][2]": {
+      "h": "351a41c44317",
+      "t": "Planos do Amplitude"
+    },
+    "cmp:amplitude:qa[2][0]": {
+      "h": "48e2ed0780e7",
+      "t": "Posso importar meus dados do Amplitude para o PostHog?"
+    },
+    "cmp:amplitude:qa[2][1]": {
+      "h": "b09a8ace8334",
+      "t": "**Sim, os eventos, até um ano por vez.** Você precisa de um plano pago do PostHog para rodar a importação, embora a importação em si seja gratuita. Gráficos, painéis e coortes precisam ser refeitos."
+    },
+    "cmp:amplitude:qa[2][2]": {
+      "h": "b19e0ee6619e",
+      "t": "Migrando do Amplitude para o PostHog"
+    },
+    "cmp:amplitude:qa[3][0]": {
+      "h": "47ca1a35f90d",
+      "t": "Posso rodar o Umami no meu próprio servidor de graça?"
+    },
+    "cmp:amplitude:qa[3][1]": {
+      "h": "4b6c31ff6f52",
+      "t": "**Sim, com os mesmos recursos de análise.** Os criadores do Umami dizem que a auto-hospedagem é sempre gratuita, e funis, jornadas, retenção, coortes e reproduções estão incluídos na versão auto-hospedada."
+    },
+    "cmp:amplitude:qa[3][2]": {
+      "h": "d6ee24606707",
+      "t": "Comparação entre nuvem e auto-hospedagem do Umami"
+    },
+    "cmp:amplitude:qa[4][0]": {
+      "h": "9c4db566f897",
+      "t": "Posso hospedar o PostHog eu mesmo?"
+    },
+    "cmp:amplitude:qa[4][1]": {
+      "h": "dab3c0993e76",
+      "t": "**Sim, de graça, mas sem suporte.** O PostHog recomenda seu serviço hospedado para a maioria das empresas."
+    },
+    "cmp:amplitude:qa[4][2]": {
+      "h": "dda42f9a554d",
+      "t": "O que saber antes de hospedar o PostHog"
+    },
+    "cmp:amplitude:qa[5][0]": {
+      "h": "b2262863ad30",
+      "t": "O PostHog e o Umami conseguem ocultar informações privadas em gravações?"
+    },
+    "cmp:amplitude:qa[5][1]": {
+      "h": "539d3d3fa944",
+      "t": "**Sim, os dois conseguem ocultar texto e campos de formulário.** Confira essas configurações antes de ativar a gravação. O Amplitude também tem configurações de privacidade para gravações."
+    },
+    "cmp:amplitude:qa[5][2]": {
+      "h": "accac8226051",
+      "t": "Configurações de privacidade de reprodução do PostHog"
+    },
+    "gr:alternatives/amplitude:Amplitude:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "Não testamos quão bem eventos passados, gráficos e configurações se movem entre estas ferramentas."
+    },
+    "gr:alternatives/amplitude:Amplitude:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/amplitude:Amplitude:Performance.s": {
+      "h": "ae2d1fd28358",
+      "t": "Não cronometramos isso, porque não temos os mesmos eventos carregados nos dois."
+    },
+    "gr:alternatives/amplitude:Amplitude:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Ainda não dá para testar"
+    },
+    "gr:alternatives/amplitude:Amplitude:User feedback.s": {
+      "h": "fccd79279c00",
+      "t": "Não conseguimos verificar as 40 opiniões em primeira mão sobre o Amplitude necessárias para uma nota de feedback dos usuários."
+    },
+    "gr:alternatives/amplitude:Amplitude:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Relatos insuficientes"
+    },
+    "gr:alternatives/amplitude:PostHog:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "Não testamos quão bem eventos passados, gráficos e configurações se movem entre estas ferramentas."
+    },
+    "gr:alternatives/amplitude:PostHog:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/amplitude:PostHog:Performance.s": {
+      "h": "ae2d1fd28358",
+      "t": "Não cronometramos isso, porque não temos os mesmos eventos carregados nos dois."
+    },
+    "gr:alternatives/amplitude:PostHog:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Ainda não dá para testar"
+    },
+    "gr:alternatives/amplitude:Umami:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "Não testamos quão bem eventos passados, gráficos e configurações se movem entre estas ferramentas."
+    },
+    "gr:alternatives/amplitude:Umami:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/amplitude:Umami:Performance.s": {
+      "h": "7099a540daba",
+      "t": "Não cronometramos o Umami, porque não temos uma conta do Amplitude com os mesmos eventos para comparar."
+    },
+    "gr:alternatives/amplitude:Umami:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/amplitude:Umami:User feedback.s": {
+      "h": "a34f179608c8",
+      "t": "Não verificamos as 40 opiniões em primeira mão necessárias para avaliar o feedback dos usuários do Umami."
+    },
+    "gr:alternatives/amplitude:Umami:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Relatos insuficientes"
+    }
+  }
+}

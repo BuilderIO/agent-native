@@ -82,12 +82,18 @@ function ModCloseUp({
 const hostStyle =
   "mt-1 inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)]";
 
-export function StoreModDetail({ mod }: { mod: Mod }) {
+export function StoreModDetail({
+  mod,
+  translated,
+}: {
+  mod: Mod;
+  translated?: ReturnType<typeof modBenefits>;
+}) {
   const t = useT();
   const path = useStorePath();
   const copy = useModCopy();
   const { locale } = useLocale();
-  const benefits = modBenefits(mod.id, locale);
+  const benefits = translated ?? modBenefits(mod.id, locale);
   const example = modExample(mod.id, locale);
   const sample = stepsSample(mod.id);
   const detail = modDetail(mod);

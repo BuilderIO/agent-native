@@ -1,0 +1,688 @@
+{
+  "units": {
+    "alt:ableton-live:lead": {
+      "h": "78c025dd1c80",
+      "t": "**Ableton Live sigue siendo el estudio que conservar si unes voces desde varias tomas o dependes de instrumentos VST en el escenario.** Para crear ritmos gratis o esbozar melodías, **openDAW** y **Helio** sustituyen cada uno una parte, aunque openDAW no puede abrir un Live Set y no hemos confirmado si Helio puede."
+    },
+    "alt:ableton-live:overview": {
+      "h": "7cef02b422df",
+      "t": "**openDAW** pone una línea de tiempo, mezclador y lanzador de bucles en una pestaña del navegador con instrumentos integrados. **Helio** se centra en escribir melodías y acordes en una cuadrícula iluminada por escala. Mover partes fuera de un Live Set significa exportar clips de audio para openDAW o notas MIDI para reescribir en Helio."
+    },
+    "alt:ableton-live:orig.intro": {
+      "h": "8dd1049f5e49",
+      "t": "Ableton Live es un estudio de música para Mac y Windows que también sirve como instrumento de escenario. **Su famoso truco es Session View**, una cuadrícula de bucles que puedes lanzar en cualquier orden sin detener nunca el ritmo."
+    },
+    "alt:ableton-live:orig.unique": {
+      "h": "4eccce8b7f85",
+      "t": "Ableton Live te deja escribir, actuar y grabar en el mismo sitio. **Juega con la cuadrícula hasta que algo encaje y luego graba la actuación directamente en un arreglo acabado.**"
+    },
+    "alt:ableton-live:orig.good": {
+      "h": "b651c30086da",
+      "t": "Ableton Live te deja probar nuevas combinaciones de clips mientras el ritmo continúa. Grabación, instrumentos, efectos y automatización están todos aquí, y **puedes comprarlo una vez en vez de alquilarlo**. También puedes usar plug-ins VST."
+    },
+    "alt:ableton-live:orig.bad": {
+      "h": "b0e4991f0b62",
+      "t": "**Live Intro se detiene en 16 pistas.** Cuenta la batería, los coros y las demás partes que quieres mezclar por separado antes de comprarlo."
+    },
+    "alt:ableton-live:orig.slides[0].alt": {
+      "h": "67ecce9ea9c8",
+      "t": "Session View en Ableton Live 12, con una cuadrícula de clips de colores sobre una cadena de dispositivos"
+    },
+    "alt:ableton-live:orig.slides[0].caption": {
+      "h": "693cd19b74b9",
+      "t": "Ableton y Live son marcas de Ableton AG, que no tiene ninguna conexión con esta guía."
+    },
+    "alt:ableton-live:orig.rev.intro": {
+      "h": "55cb1ec2cd2a",
+      "t": "Live combina una línea de tiempo y una cuadrícula de bucles con grabación y plug-ins VST en un estudio que puedes comprar directamente, en vez de alquilar."
+    },
+    "alt:ableton-live:orig.rev.good[0]": {
+      "h": "a7b33646afd0",
+      "t": "**El arreglo puede esperar hasta que las partes encajen.** En Session View puedes lanzar una nueva línea de bajo mientras la batería sigue sonando, y un grupo dice que deja el orden de la canción hasta la mezcla final."
+    },
+    "alt:ableton-live:orig.rev.good[1]": {
+      "h": "855da9163ea7",
+      "t": "**La composición por tomas está integrada.** La guía de ediciones de Ableton enumera herramientas para unir una voz o actuación desde varias grabaciones."
+    },
+    "alt:ableton-live:orig.rev.good[2]": {
+      "h": "2132bec2a810",
+      "t": "**Tus instrumentos VST vienen contigo.** A diferencia de openDAW, Live aloja sintetizadores y efectos VST estándar que ya tienes."
+    },
+    "alt:ableton-live:orig.rev.bad[0]": {
+      "h": "83f7c43d428d",
+      "t": "**La edición de entrada tiene un límite bajo de pistas.** Live Intro se detiene en 16 pistas, que se llenan rápido si mezclas batería y voces por separado."
+    },
+    "alt:ableton-live:orig.rev.bad[1]": {
+      "h": "3241edb95590",
+      "t": "**La latencia de Live puede pillar a las intérpretes.** Un guitarrista oyó suficiente retraso a través de Live como para volver a los pedales, así que prueba tu interfaz antes de un concierto."
+    },
+    "alt:ableton-live:orig.rev.q[0].text": {
+      "h": "251123312235",
+      "t": "Creo que lo que hace tan valioso a Ableton Live para mí es que no hay que trastear."
+    },
+    "alt:ableton-live:orig.rev.q[0].source": {
+      "h": "174ccfbcf127",
+      "t": "Hacker News, 2024, tras volver de Bitwig"
+    },
+    "alt:ableton-live:orig.rev.q[1].text": {
+      "h": "c58d6b0cebf7",
+      "t": "Me encanta Ableton y lo uso muchísimo, pero se cierra en casi cada sesión para mí."
+    },
+    "alt:ableton-live:orig.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:ableton-live:orig.rev.link": {
+      "h": "97eaae6bf1d1",
+      "t": "Visita Ableton Live"
+    },
+    "alt:ableton-live:orig.rev.qa[0].q": {
+      "h": "9173205fc5ea",
+      "t": "¿Ableton Live se cierra mucho?"
+    },
+    "alt:ableton-live:orig.rev.qa[0].a": {
+      "h": "55e5c38ba9f5",
+      "t": "**Un informe no puede decirte con qué frecuencia se cierra Live.** Una música informa de cierres en casi cada sesión. Prueba una sesión exigente con tus propios plug-ins antes de depender de Live en el escenario."
+    },
+    "alt:ableton-live:orig.rev.qa[0].sources[0]": {
+      "h": "26a2664722ef",
+      "t": "Una persona usuaria sobre cierres de Live"
+    },
+    "alt:ableton-live:orig.rev.qa[0].sources[1]": {
+      "h": "53f421d6ac29",
+      "t": "La prueba gratuita de Ableton"
+    },
+    "alt:ableton-live:orig.rev.qa[1].q": {
+      "h": "878eb27d460f",
+      "t": "¿Puedo pagar Ableton Live mensualmente?"
+    },
+    "alt:ableton-live:orig.rev.qa[1].a": {
+      "h": "12499bdc6805",
+      "t": "**Sí, para Suite.** Con el plan de alquiler con opción a compra de Ableton puedes usar Suite mientras pagas. Es tuyo tras el último pago."
+    },
+    "alt:ableton-live:orig.rev.qa[1].sources[0]": {
+      "h": "6d05c33e1f07",
+      "t": "Precios y alquiler con opción a compra de Ableton"
+    },
+    "alt:ableton-live:orig.rev.qa[2].q": {
+      "h": "8ceacb00cb5b",
+      "t": "¿Ableton ofrece Live para Linux?"
+    },
+    "alt:ableton-live:orig.rev.qa[2].a": {
+      "h": "1f8abf1ef08c",
+      "t": "**No, solo para Mac y Windows.** Una música que intentó ejecutarlo en Linux mediante Wine se rindió antes de terminar una pieza."
+    },
+    "alt:ableton-live:orig.rev.qa[2].sources[0]": {
+      "h": "843cf27dd1bf",
+      "t": "La experiencia de una música con Wine"
+    },
+    "alt:ableton-live:app:opendaw.intro": {
+      "h": "2ee129db1ddd",
+      "t": "openDAW pone una línea de tiempo, mezclador, lanzador de bucles e instrumentos integrados en una pestaña del navegador."
+    },
+    "alt:ableton-live:app:opendaw.unique": {
+      "h": "ad44eb9deeb0",
+      "t": "**Dos personas pueden trabajar en la misma canción.** El manual de openDAW describe salas en vivo en el sitio web. La versión de Agent-Native conserva los proyectos en tu ordenador y deja fuera las salas en vivo."
+    },
+    "alt:ableton-live:app:opendaw.good": {
+      "h": "df5047cb6140",
+      "t": "openDAW te da una línea de tiempo de verdad, un mezclador, un conjunto generoso de instrumentos y efectos, lanzamiento de bucles y automatización que llega incluso al tempo. Puedes **guardar una mezcla acabada como audio**."
+    },
+    "alt:ableton-live:app:opendaw.bad": {
+      "h": "0a3c5a706916",
+      "t": "**openDAW usa plug-ins WebCLAP en vez de VST.** Exporta como audio las partes que dependen de un sintetizador VST antes de moverlas. La versión de Agent-Native no puede usar un micrófono ni un teclado MIDI."
+    },
+    "alt:ableton-live:app:opendaw.slides[0].alt": {
+      "h": "fa6c435a06f3",
+      "t": "Un patrón inventado de ocho notas de hi-hat en openDAW Studio. Pulsar reproducir mueve el cabezal de reproducción por la línea de tiempo y el piano roll mientras sube el medidor de nivel, luego la reproducción se detiene y retrocede al compás uno."
+    },
+    "alt:ableton-live:app:opendaw.slides[0].clip.alt": {
+      "h": "fa6c435a06f3",
+      "t": "Un patrón inventado de ocho notas de hi-hat en openDAW Studio. Pulsar reproducir mueve el cabezal de reproducción por la línea de tiempo y el piano roll mientras sube el medidor de nivel, luego la reproducción se detiene y retrocede al compás uno."
+    },
+    "alt:ableton-live:app:opendaw.rev.intro": {
+      "h": "15c03f70549b",
+      "t": "openDAW es la opción gratuita más cercana al flujo de creación de ritmos y mezcla de Live, aunque la versión de Agent-Native deja fuera micrófonos, teclados MIDI y salas en vivo que ofrece la versión del sitio web."
+    },
+    "alt:ableton-live:app:opendaw.rev.good[0]": {
+      "h": "0939a5dad0d1",
+      "t": "**Sus sonidos integrados son un punto de partida real.** Una persona elogió sus instrumentos, sobre todo la síntesis de modelado físico, así que puedes crear un patrón de batería y una línea de bajo sin buscar extras."
+    },
+    "alt:ableton-live:app:opendaw.rev.good[1]": {
+      "h": "c8ed8adcf909",
+      "t": "**Dos personas pueden editar una canción en el sitio web.** El manual de openDAW describe salas en vivo para colaborar en el navegador."
+    },
+    "alt:ableton-live:app:opendaw.rev.good[2]": {
+      "h": "12cea2b1fd9d",
+      "t": "**El tempo no está bloqueado.** Su manual cubre la automatización del tempo para acelerar un estribillo o frenar un final."
+    },
+    "alt:ableton-live:app:opendaw.rev.bad[0]": {
+      "h": "60aeb5c506c3",
+      "t": "**El sitio web y las ediciones de Agent-Native conservan copias separadas.** Puedes guardar una canción como un paquete .odb en ambas, pero no hemos comprobado si se abre con sus sonidos en otro Mac. La versión de Agent-Native bloquea micrófonos, teclados MIDI y salas en vivo."
+    },
+    "alt:ableton-live:app:opendaw.rev.bad[1]": {
+      "h": "6ca4a262b68d",
+      "t": "**Tus sintetizadores VST se quedan en Live.** openDAW usa plug-ins WebCLAP de navegador en vez de VST, así que las partes que dependen de un VST necesitan exportarse primero como audio."
+    },
+    "alt:ableton-live:app:opendaw.rev.bad[2]": {
+      "h": "118a4bc74712",
+      "t": "**La modulación pesada se atasca.** Una colaboradora notó que su página global de modulación se vuelve difícil de ordenar una vez que tienes 20 moduladores."
+    },
+    "alt:ableton-live:app:opendaw.rev.q[0].text": {
+      "h": "5b6b7e5efed2",
+      "t": "La interfaz se ve excelente, y me han impresionado especialmente los instrumentos, sobre todo la síntesis de modelado físico."
+    },
+    "alt:ableton-live:app:opendaw.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:ableton-live:app:opendaw.rev.q[1].text": {
+      "h": "a6085545c8d2",
+      "t": "Necesitaría eso para que fuera útil."
+    },
+    "alt:ableton-live:app:opendaw.rev.q[1].source": {
+      "h": "873fd0cb5be2",
+      "t": "Hacker News, 2025, sobre plug-ins VST"
+    },
+    "alt:ableton-live:app:opendaw.rev.q[2].text": {
+      "h": "7808fba5c8ec",
+      "t": "Como es una página global, hay mucho desorden visual que ordenar una vez que tienes 20 moduladores."
+    },
+    "alt:ableton-live:app:opendaw.rev.q[2].source": {
+      "h": "b218671b61c1",
+      "t": "GitHub, 2026, de una colaboradora, sobre su página de controles automáticos"
+    },
+    "alt:ableton-live:app:opendaw.rev.qa[0].q": {
+      "h": "957b2dc2ee14",
+      "t": "¿Puedo empezar una canción en openDAW y terminarla en Ableton Live?"
+    },
+    "alt:ableton-live:app:opendaw.rev.qa[0].a": {
+      "h": "5d27ca8e0645",
+      "t": "**Trae una mezcla a Live como audio.** Puedes grabar una voz sobre ella en Live. Conserva el proyecto de openDAW si quieres cambiar las notas o reequilibrar los instrumentos."
+    },
+    "alt:ableton-live:app:opendaw.rev.qa[0].sources[0]": {
+      "h": "4980b1d0e033",
+      "t": "El manual de openDAW"
+    },
+    "alt:ableton-live:app:opendaw.rev.qa[1].q": {
+      "h": "25dc35ce23fe",
+      "t": "¿openDAW funciona en un teléfono?"
+    },
+    "alt:ableton-live:app:opendaw.rev.qa[1].a": {
+      "h": "56d9dac558a3",
+      "t": "**No, necesitarás un ordenador.** El aviso para teléfonos en el código de openDAW dice que el estudio necesita una pantalla más grande."
+    },
+    "alt:ableton-live:app:opendaw.rev.qa[1].sources[0]": {
+      "h": "353c182273c2",
+      "t": "El mensaje en el código público de openDAW"
+    },
+    "alt:ableton-live:app:helio.intro": {
+      "h": "9d02199424f2",
+      "t": "Helio pone la melodía, el bajo y los acordes en una sola cuadrícula. **Las notas de tu escala se iluminan**, así que puedes ver dónde encajan las partes."
+    },
+    "alt:ableton-live:app:helio.unique": {
+      "h": "2e4f68d98bc2",
+      "t": "**Una versión guardada conserva el primer final.** Las versiones se guardan mientras escribes, así que un final cambiado puede revisitarse después."
+    },
+    "alt:ableton-live:app:helio.good": {
+      "h": "f6e499f35144",
+      "t": "Helio te muestra las notas de tu escala y te deja guardar versiones mientras escribes. **Puedes empezar en un teléfono** y mover el archivo a un ordenador tú misma."
+    },
+    "alt:ableton-live:app:helio.bad": {
+      "h": "d6a743190aba",
+      "t": "**Helio no puede grabar una voz o guitarra.** Puede repetir un pasaje mientras escribes, pero no puedes lanzar grupos de clips como en Live."
+    },
+    "alt:ableton-live:app:helio.slides[0].alt": {
+      "h": "b3583e79aa76",
+      "t": "Cuatro partes en colores distintos en el editor de notas de Helio, con A Dorian y A Ionian nombradas arriba"
+    },
+    "alt:ableton-live:app:helio.slides[1].alt": {
+      "h": "4f7715c9f204",
+      "t": "La página de Versiones de Helio, con una lista de pistas cambiadas a la izquierda y el inicio del proyecto a la derecha"
+    },
+    "alt:ableton-live:app:helio.rev.intro": {
+      "h": "dbbe9f2c6083",
+      "t": "Helio es un bloc MIDI centrado para escribir melodías y acordes, no un estudio completo de grabación."
+    },
+    "alt:ableton-live:app:helio.rev.good[0]": {
+      "h": "89d1f24757a2",
+      "t": "**Probar un estribillo arriesgado no duele.** Su documentación describe un historial de versiones integrado, así que puedes guardar una sección, probar otro final y volver atrás si el primero era mejor."
+    },
+    "alt:ableton-live:app:helio.rev.good[1]": {
+      "h": "48b74a6998f9",
+      "t": "**Las ideas pueden empezar lejos de tu escritorio.** A una música le gusta esbozar en movimiento, y puedes exportar las notas como MIDI para terminar en otro estudio."
+    },
+    "alt:ableton-live:app:helio.rev.good[2]": {
+      "h": "e43949d73282",
+      "t": "**Los acordes pueden volverse patrones rápidamente.** El mod Arpeggio patterns convierte un acorde seleccionado de al menos tres notas en cinco opciones de arpegio en el menú Arpeggiate de Helio."
+    },
+    "alt:ableton-live:app:helio.rev.bad[0]": {
+      "h": "8998fbfb648d",
+      "t": "**No hay pistas de audio.** Helio graba notas MIDI, no una cantante ni una guitarra, y no puede lanzar grupos de clips como Live."
+    },
+    "alt:ableton-live:app:helio.rev.bad[1]": {
+      "h": "c6e8d1b04786",
+      "t": "**La disposición lleva acostumbrarse.** Incluso las fans dicen que los controles no son evidentes al principio, y quienes leen notación estándar no encontrarán un pentagrama."
+    },
+    "alt:ableton-live:app:helio.rev.bad[2]": {
+      "h": "2e52f9fc69bb",
+      "t": "**Los plug-ins VST pueden fallar.** Una música informó de que abrir la versión VST del sintetizador Vital cerró Helio."
+    },
+    "alt:ableton-live:app:helio.rev.q[0].text": {
+      "h": "d9df08191db5",
+      "t": "He disfrutado mucho el secuenciador Helio, y me encanta para esbozar ideas en movimiento."
+    },
+    "alt:ableton-live:app:helio.rev.q[0].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
+    },
+    "alt:ableton-live:app:helio.rev.q[1].text": {
+      "h": "c57903e2b69a",
+      "t": "¡Ahora Helio es mi software de música más abierto!"
+    },
+    "alt:ableton-live:app:helio.rev.q[1].source": {
+      "h": "a6af08411007",
+      "t": "GitHub, 2023"
+    },
+    "alt:ableton-live:app:helio.rev.q[2].text": {
+      "h": "27bf4c094695",
+      "t": "Gracias por Helio, de verdad es maravilloso y está en una clase propia."
+    },
+    "alt:ableton-live:app:helio.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:ableton-live:app:helio.rev.q[3].text": {
+      "h": "2dac35602c75",
+      "t": "Esta es una herramienta genial para jugar con escalas y afinaciones, pero parece un infierno absoluto tratar de escribir música así."
+    },
+    "alt:ableton-live:app:helio.rev.q[3].source": {
+      "h": "26dd5232cbc0",
+      "t": "Hacker News, 2024, de alguien que echaba de menos la notación escrita"
+    },
+    "alt:ableton-live:app:helio.rev.q[4].text": {
+      "h": "79e8ac2974ea",
+      "t": "Estoy tratando de que Vital funcione con Helio, pero esto parece cerrar la aplicación cuando intento ejecutar la versión VST del plug-in desde la app"
+    },
+    "alt:ableton-live:app:helio.rev.q[4].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
+    },
+    "alt:ableton-live:app:helio.rev.qa[0].q": {
+      "h": "fce526923f34",
+      "t": "¿Necesito saber leer música para usar Helio?"
+    },
+    "alt:ableton-live:app:helio.rev.qa[0].a": {
+      "h": "c137b9b53dd2",
+      "t": "**No.** Dibujas notas como barras en una cuadrícula, muy parecido al propio editor de notas de Live. Si sí lees música, puede que eches de menos el pentagrama, porque no hay ninguno."
+    },
+    "alt:ableton-live:app:helio.rev.qa[0].sources[0]": {
+      "h": "6e44f5946d6f",
+      "t": "La documentación de Helio"
+    },
+    "alt:ableton-live:app:helio.rev.qa[0].sources[1]": {
+      "h": "833d1c27e372",
+      "t": "Una música sobre Helio"
+    },
+    "alt:ableton-live:app:helio.rev.qa[1].q": {
+      "h": "2c8eb4ef63a0",
+      "t": "¿Mis canciones se sincronizarán entre Helio en mi teléfono y mi ordenador?"
+    },
+    "alt:ableton-live:app:helio.rev.qa[1].a": {
+      "h": "61e25a6b0b30",
+      "t": "**Mueve el archivo tú misma.** La guía de Helio describe trabajar sin conexión. Si solo quieres las notas en el otro dispositivo, puedes exportarlas como MIDI."
+    },
+    "alt:ableton-live:app:helio.rev.qa[1].sources[0]": {
+      "h": "6e44f5946d6f",
+      "t": "La documentación de Helio"
+    },
+    "alt:ableton-live:compat.heading": {
+      "h": "698f46e61e51",
+      "t": "¿Puedo terminar mis proyectos de Live en otra app?"
+    },
+    "alt:ableton-live:compat.body": {
+      "h": "78a901b93b40",
+      "t": "**Empieza cada exportación de audio en el mismo compás** para que las partes se alineen. Seguirás necesitando Live para cambiar los instrumentos, efectos y escenas originales."
+    },
+    "alt:ableton-live:compat.evidence": {
+      "h": "6840f0656ed1",
+      "t": "Exportar desde Ableton Live"
+    },
+    "alt:ableton-live:compat.table.takeaway": {
+      "h": "70497af3a1e5",
+      "t": "Conserva el Live Set hasta que el audio y el MIDI exportados se alineen compás a compás."
+    },
+    "alt:ableton-live:compat.table.caption": {
+      "h": "86fed132dc10",
+      "t": "No hemos probado desmontar un Live Set en ninguna de las dos apps."
+    },
+    "alt:ableton-live:compat.table.col[0]": {
+      "h": "ef0fe3b2c1c6",
+      "t": "Live Set (.als)"
+    },
+    "alt:ableton-live:compat.table.col[1]": {
+      "h": "641287163bb7",
+      "t": "Audio o MIDI exportado"
+    },
+    "alt:ableton-live:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué esperar"
+    },
+    "alt:ableton-live:compat.table.row[0].c[0]": {
+      "h": "a9a550247530",
+      "t": "No puede abrir .als"
+    },
+    "alt:ableton-live:compat.table.row[0].c[1]": {
+      "h": "449404581415",
+      "t": "Los clips de audio van a su línea de tiempo"
+    },
+    "alt:ableton-live:compat.table.row[0].c[2]": {
+      "h": "dde66151b202",
+      "t": "Exporta como audio cada pista que quieras conservar desde Live. Puedes recortarlo y moverlo en openDAW, pero no cambiar sus notas."
+    },
+    "alt:ableton-live:compat.table.row[1].c[0]": {
+      "h": "bc1c29a467ae",
+      "t": "No confirmado"
+    },
+    "alt:ableton-live:compat.table.row[1].c[1]": {
+      "h": "35fe5fb1cbc7",
+      "t": "MIDI para partes que reescribir"
+    },
+    "alt:ableton-live:compat.table.row[1].c[2]": {
+      "h": "c46639df4589",
+      "t": "No hemos confirmado si Helio puede abrir un Live Set. Exporta la parte como MIDI para reescribir las notas en Helio. Para conservar el sonido del sintetizador, exporta audio para usar en una app como openDAW."
+    },
+    "alt:ableton-live:cred[0].text": {
+      "h": "693cd19b74b9",
+      "t": "Ableton y Live son marcas de Ableton AG, que no tiene ninguna conexión con esta guía."
+    },
+    "orig:ableton-live:plans": {
+      "h": "409e6b7bd083",
+      "t": "Ableton Live 12 Intro normalmente cuesta $99 una vez y permite hasta 16 pistas. Ableton enumeraba un precio temporal de $79 cuando lo comprobamos en diciembre de 2026. Standard y Suite son las demás ediciones."
+    },
+    "orig:ableton-live:guideLink": {
+      "h": "504640f4c1a1",
+      "t": "Ver todas las alternativas a Ableton Live"
+    },
+    "orig:ableton-live:slides[0].alt": {
+      "h": "67ecce9ea9c8",
+      "t": "Session View en Ableton Live 12, con una cuadrícula de clips de colores sobre una cadena de dispositivos"
+    },
+    "orig:ableton-live:slides[0].caption": {
+      "h": "693cd19b74b9",
+      "t": "Ableton y Live son marcas de Ableton AG, que no tiene ninguna conexión con esta guía."
+    },
+    "orig:ableton-live:st:helio-arpeggios.heading": {
+      "h": "426e359e7a27",
+      "t": "¿Un acorde sostenido puede volverse un patrón de notas sueltas?"
+    },
+    "orig:ableton-live:st:helio-arpeggios.body": {
+      "h": "fd961ce53eb8",
+      "t": "Live incluye un arpegiador. **Helio necesita primero un patrón.** Puedes crear uno desde notas seleccionadas o añadir cinco con el mod Arpeggio patterns. Pruébalo en un acorde de al menos tres notas. Deshacer devuelve el acorde."
+    },
+    "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
+      "h": "976852e40adb",
+      "t": "Cinco patrones de arpegio en un menú de Helio, desde Alberti hasta Arriba y abajo, junto a las notas que hizo uno de ellos"
+    },
+    "cmp:ableton-live:takeaway": {
+      "h": "276180db3fea",
+      "t": "**Elige openDAW** si creas ritmos y arreglos con sonidos integrados, enseñas música o quieres algo que puedas abrir en un navegador en cualquier ordenador.\n\n**Elige Helio** si escribes melodías primero y te preocupas por la producción después.\n\n**Quédate con Ableton Live** si construyes una actuación desde las mejores partes de varias tomas."
+    },
+    "cmp:ableton-live:method": {
+      "h": "b05d91414360",
+      "t": "Ableton Live es la referencia para su propio formato, así que no lo probamos por separado. Cuenta con puntuación completa en General.\n\nHelio no tiene nota de Desarrollo, porque no pudimos verificar las fechas de versión de su lista de cambios.\n\nAbleton Live, openDAW y Helio se compararon por lo que cada una puede hacer, lo que dice la gente de ellas, lo que cuestan y qué tan activas están en desarrollo. Comprobamos las funciones frente al código fuente y las páginas de ayuda de los creadores. Una puntuación de opiniones necesita 40 informes de primera mano, y openDAW y Helio no tienen tantos. Los rastreadores de errores atraen a gente con problemas, así que se citan y nunca se puntúan."
+    },
+    "cmp:ableton-live:row:microphone.note": {
+      "h": "33d963bce063",
+      "t": "El sitio web de openDAW puede usar un micrófono. La versión de Agent-Native no puede."
+    },
+    "cmp:ableton-live:row:midi-keyboard.note": {
+      "h": "e726ada9f26d",
+      "t": "Pulsa F12 para grabar en Helio. El sitio web de openDAW puede usar un teclado. La versión de Agent-Native no puede."
+    },
+    "cmp:ableton-live:row:notes.note": {
+      "h": "e84151204a37",
+      "t": "Helio ilumina las notas de tu escala. openDAW también te deja introducir una parte nota a nota."
+    },
+    "cmp:ableton-live:row:cut-clips.note": {
+      "h": "4021f3351854",
+      "t": "Puedes dividir, recortar y mover clips de audio en el arreglo en Ableton Live y en openDAW, donde las piezas en la línea de tiempo se llaman regiones. Helio ordena clips de notas, no clips de audio, así que no hay clip de audio que dividir, recortar o mover."
+    },
+    "cmp:ableton-live:row:loops.note": {
+      "h": "8844d4834d06",
+      "t": "Ableton Live y openDAW lanzan grupos de clips mientras suena la canción. Helio repite un tramo de la línea de tiempo."
+    },
+    "cmp:ableton-live:row:warping.note": {
+      "h": "cf9d380dda25",
+      "t": "Ableton Live llama a esto warping. openDAW también puede estirar el audio para seguir el tempo. Helio trabaja con notas, no con grabaciones."
+    },
+    "cmp:ableton-live:row:automation.note": {
+      "h": "093c4a1d22a4",
+      "t": "openDAW puede automatizar el tempo. Helio te deja dibujar curvas a mano."
+    },
+    "cmp:ableton-live:row:mix-export.note": {
+      "h": "b5e0ea9cb91e",
+      "t": "Las tres pueden guardar una mezcla acabada como audio."
+    },
+    "cmp:ableton-live:row:takes.note": {
+      "h": "142db769c63a",
+      "t": "Ableton Live te deja construir una actuación desde las mejores partes de cada toma. El sitio web de openDAW conserva cada toma en su propia pista. La versión de Agent-Native no puede grabar."
+    },
+    "cmp:ableton-live:row:controller.note": {
+      "h": "f2647bf0c3b7",
+      "t": "En Ableton Live puedes enlazar un mando o pad a casi cualquier cosa en pantalla. El sitio web de openDAW también puede enlazarlos. La versión de Agent-Native no puede. No pudimos confirmar si Helio puede enlazar mandos o pads."
+    },
+    "cmp:ableton-live:row:vst.note": {
+      "h": "751ee4f04279",
+      "t": "Helio los aloja en un ordenador, no en un teléfono. Una música informó de que la versión VST de Vital cerró Helio. openDAW solo ejecuta plug-ins WebCLAP, hechos para el navegador."
+    },
+    "cmp:ableton-live:row:arpeggios.note": {
+      "h": "a056b2c66ed8",
+      "t": "openDAW tiene un dispositivo Arpeggio que toca un acorde sostenido nota a nota. El mod Arpeggio patterns para Helio prueba cinco patrones en el acorde que seleccionaste."
+    },
+    "cmp:ableton-live:row:linux.note": {
+      "h": "c9bf2349b0a1",
+      "t": "openDAW funciona ahí en un navegador. Algunas personas ejecutan Ableton Live en Linux mediante Wine, que Ableton no ofrece por sí mismo."
+    },
+    "cmp:ableton-live:row:phone.note": {
+      "h": "e9d4d1a375cc",
+      "t": "El código fuente de openDAW muestra un mensaje en teléfonos que dice que la app no puede ejecutarse ahí."
+    },
+    "cmp:ableton-live:fb[0].love": {
+      "h": "00e8c12c9b7d",
+      "t": "**Mantiene las cosas simples.** Una persona dice que tener tan poco con qué trastear es lo que hace que funcione para ella."
+    },
+    "cmp:ableton-live:fb[0].miss": {
+      "h": "7c922f60ddef",
+      "t": "**Menos cierres.** Una persona que lo adora dice que se cierra «casi cada sesión»."
+    },
+    "cmp:ableton-live:fb[0].q[0].text": {
+      "h": "b49e2458e8c3",
+      "t": "lo que hace tan valioso a Ableton Live para mí es que no hay que trastear. Es el hecho de que es tan básico en muchos aspectos, que funciona para mí"
+    },
+    "cmp:ableton-live:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:ableton-live:fb[0].q[1].text": {
+      "h": "228922e2b354",
+      "t": "Me encanta Ableton y lo uso muchísimo, pero se cierra en casi cada sesión para mí"
+    },
+    "cmp:ableton-live:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:ableton-live:fb[1].love": {
+      "h": "151bfb07c427",
+      "t": "**Sus instrumentos.** Una persona quedó especialmente impresionada por ellos."
+    },
+    "cmp:ableton-live:fb[1].miss": {
+      "h": "6e87ab1a17f2",
+      "t": "**Echan de menos sus propios plug-ins y una forma de trabajar sin conexión.**"
+    },
+    "cmp:ableton-live:fb[1].q[0].text": {
+      "h": "5b6b7e5efed2",
+      "t": "La interfaz se ve excelente, y me han impresionado especialmente los instrumentos, sobre todo la síntesis de modelado físico."
+    },
+    "cmp:ableton-live:fb[1].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:ableton-live:fb[1].q[1].text": {
+      "h": "76f048dc4eec",
+      "t": "Intenté desactivar mi internet, y ni Figma ni openDAW mostraron nada más que una página en blanco"
+    },
+    "cmp:ableton-live:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:ableton-live:fb[2].love": {
+      "h": "4f8142849034",
+      "t": "A la gente le gusta **su aspecto suave y despejado**, y la herramienta de acordes que sugiere qué encaja."
+    },
+    "cmp:ableton-live:fb[2].miss": {
+      "h": "454e76d2bcac",
+      "t": "**Echan de menos controles más claros.** Incluso a quienes les gusta el aspecto dicen que lleva algo de aprendizaje."
+    },
+    "cmp:ableton-live:fb[2].q[0].text": {
+      "h": "8b5367b83f20",
+      "t": "Me gustó mucho la interfaz de esta app. Se siente muy suave y se ve increíble"
+    },
+    "cmp:ableton-live:fb[2].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:ableton-live:fb[2].q[1].text": {
+      "h": "cad1561fea90",
+      "t": "La interfaz no es 100% evidente por sí misma, pero es increíblemente elegante y probablemente merece la pena aprenderla si compones y editas MIDI mucho"
+    },
+    "cmp:ableton-live:fb[2].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:ableton-live:qa[0][0]": {
+      "h": "2772f3d4c382",
+      "t": "¿Existe una versión gratuita de Ableton Live?"
+    },
+    "cmp:ableton-live:qa[0][1]": {
+      "h": "22bbfc66b68c",
+      "t": "**Ninguna que puedas simplemente descargar y conservar.** Una edición pequeña llamada Live Lite viene gratis con algunos teclados, interfaces de audio y apps. Si no, hay una prueba de 30 días, y la edición más barata para comprar es Intro a $99, o $79 hasta que llegue Live 13."
+    },
+    "cmp:ableton-live:qa[0][2]": {
+      "h": "616de3ffaca3",
+      "t": "Precios de Ableton"
+    },
+    "cmp:ableton-live:qa[1][0]": {
+      "h": "ede12e8b5d0b",
+      "t": "¿Puedo usar mis plug-ins VST?"
+    },
+    "cmp:ableton-live:qa[1][1]": {
+      "h": "b79d11d3180c",
+      "t": "**Helio puede alojarlos en un ordenador. openDAW no puede**, porque funciona en el navegador y solo acepta plug-ins WebCLAP, un tipo más nuevo hecho para eso. Convierte esas pistas en audio en Live antes de moverlas."
+    },
+    "cmp:ableton-live:qa[1][2]": {
+      "h": "66ce786912a8",
+      "t": "Plug-ins en openDAW"
+    },
+    "cmp:ableton-live:qa[2][0]": {
+      "h": "44a4734f49dc",
+      "t": "¿Cuál me ayuda a escribir en una escala desconocida?"
+    },
+    "cmp:ableton-live:qa[2][1]": {
+      "h": "cbef1673a006",
+      "t": "**Helio.** Elige la escala y sus notas se iluminan, así que puedes seguirlas hasta que tu oído tome el relevo."
+    },
+    "cmp:ableton-live:qa[2][2]": {
+      "h": "9aa5024fdad1",
+      "t": "La guía de Helio"
+    },
+    "cmp:ableton-live:qa[3][0]": {
+      "h": "3dfe5f72debc",
+      "t": "¿Debería esperar a Live 13?"
+    },
+    "cmp:ableton-live:qa[3][1]": {
+      "h": "37168659d876",
+      "t": "**No necesitas hacerlo.** Comprar Live 12 ahora incluye la misma edición de Live 13 cuando salga."
+    },
+    "cmp:ableton-live:qa[3][2]": {
+      "h": "107567eabd6c",
+      "t": "La oferta de actualización de Ableton"
+    },
+    "cmp:ableton-live:qa[4][0]": {
+      "h": "0be1f4835f1b",
+      "t": "¿Puedo grabar voces en openDAW o Helio?"
+    },
+    "cmp:ableton-live:qa[4][1]": {
+      "h": "88689061e597",
+      "t": "**En el sitio web de openDAW, sí. En Helio, no.** El sitio web de openDAW puede usar tu micrófono y conserva cada toma en su propia pista. La versión de Agent-Native de openDAW no puede grabar. Helio trabaja con notas, no con grabaciones."
+    },
+    "cmp:ableton-live:qa[4][2]": {
+      "h": "e6e02cb6eae6",
+      "t": "Grabar en openDAW"
+    },
+    "gr:alternatives/ableton-live:Ableton Live:Performance.s": {
+      "h": "2c70cf04e5d5",
+      "t": "No hemos cronometrado estas apps, porque no teníamos una copia de Ableton Live con sesión iniciada para pruebas."
+    },
+    "gr:alternatives/ableton-live:Ableton Live:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Todavía no se puede probar"
+    },
+    "gr:alternatives/ableton-live:Helio:Compatibility.s": {
+      "h": "a3127c032b51",
+      "t": "No teníamos archivos MIDI exportados desde Ableton Live para comprobar qué tan bien aguantaban las ediciones en Helio."
+    },
+    "gr:alternatives/ableton-live:Helio:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "Todavía no se puede probar"
+    },
+    "gr:alternatives/ableton-live:Helio:Development.s": {
+      "h": "ddc2353fee63",
+      "t": "La lista de cambios de Helio en GitHub tiene números de versión sin fechas, y no pudimos comprobar versiones con fecha en su sitio web."
+    },
+    "gr:alternatives/ableton-live:Helio:Development.st": {
+      "h": "987258b91c64",
+      "t": "Sin versiones con fecha"
+    },
+    "gr:alternatives/ableton-live:Helio:Performance.s": {
+      "h": "56f1335bdbb1",
+      "t": "No pudimos establecer una prueba justa de velocidad con los mismos instrumentos tocando cada parte de la partitura en cada app."
+    },
+    "gr:alternatives/ableton-live:Helio:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Todavía no se puede probar"
+    },
+    "gr:alternatives/ableton-live:Helio:User feedback.s": {
+      "h": "3a50f6fc9c1d",
+      "t": "Verificamos menos de 40 opiniones de primera mano sobre el secuenciador de música Helio, así que no hemos calificado las opiniones de los usuarios."
+    },
+    "gr:alternatives/ableton-live:Helio:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Demasiados pocos informes"
+    },
+    "gr:alternatives/ableton-live:openDAW:Development.s": {
+      "h": "5e504da05227",
+      "t": "Encontramos fechas de versión para partes de openDAW pero ninguna para la propia app de música."
+    },
+    "gr:alternatives/ableton-live:openDAW:Development.st": {
+      "h": "987258b91c64",
+      "t": "Sin versiones con fecha"
+    },
+    "gr:alternatives/ableton-live:openDAW:Performance.s": {
+      "h": "2c70cf04e5d5",
+      "t": "No hemos cronometrado estas apps, porque no teníamos una copia de Ableton Live con sesión iniciada para pruebas."
+    },
+    "gr:alternatives/ableton-live:openDAW:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Todavía no se puede probar"
+    },
+    "gr:alternatives/ableton-live:openDAW:User feedback.s": {
+      "h": "bfbc83437147",
+      "t": "No hemos verificado las 40 opiniones de primera mano necesarias para calificar las opiniones de los usuarios de openDAW."
+    },
+    "gr:alternatives/ableton-live:openDAW:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Demasiados pocos informes"
+    }
+  }
+}

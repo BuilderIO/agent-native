@@ -452,8 +452,16 @@ export function questionsFor(slug: string) {
   );
 }
 
-export function ComparisonQuestions({ slug }: { slug: string }) {
-  const items = questionsFor(slug);
+export function ComparisonQuestions({
+  slug,
+  items: override,
+  heading,
+}: {
+  slug: string;
+  items?: Question[] | undefined;
+  heading?: string | undefined;
+}) {
+  const items = override ?? questionsFor(slug);
   if (!items) return null;
   return (
     <section
@@ -461,7 +469,7 @@ export function ComparisonQuestions({ slug }: { slug: string }) {
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
       <h2 className="m-0 mb-4 text-2xl font-medium tracking-tight">
-        {article.faqHeading}
+        {heading ?? article.faqHeading}
       </h2>
       <QuestionColumns
         className="lg:grid-cols-2"

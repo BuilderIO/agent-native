@@ -1,0 +1,780 @@
+{
+  "units": {
+    "alt:google-chrome:lead": {
+      "h": "c579ae445546",
+      "t": "Brave 和 Zen 都不通过你的 Google 账户同步。在新浏览器里确认好密码和书签前，请保留 Chrome。"
+    },
+    "alt:google-chrome:overview": {
+      "h": "ea8192e8b08f",
+      "t": "Brave 使用与 Chrome 相同的扩展商店，一开始就屏蔽第三方广告。Zen 给每个项目自己的空间，但需要 Firefox 附加组件。"
+    },
+    "alt:google-chrome:orig.intro": {
+      "h": "2f297fc3b779",
+      "t": "Google 的浏览器在你登录时，让书签和密码在各设备间随时可用。"
+    },
+    "alt:google-chrome:orig.good": {
+      "h": "76fe72907feb",
+      "t": "**书签和密码可以跟你走。** Google 还能同步打开的标签页和历史记录。你还可以把标签页放侧边，或并排看两页。"
+    },
+    "alt:google-chrome:orig.bad": {
+      "h": "58d1b70eb4e7",
+      "t": "**原版 uBlock Origin 不再在里面运行。** Chrome 本身只去掉最干扰人的广告，其余需要新型、更受限的屏蔽器。"
+    },
+    "alt:google-chrome:orig.slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome，顶部五个标签页，其中三个在蓝色 Winter trip 标签组里，显示一篇虚构的 Larkhollow Journal 文章和海岸灯塔照片"
+    },
+    "alt:google-chrome:orig.rev.intro": {
+      "h": "736ec854e8dd",
+      "t": "在新电脑上登录，你就能拿回存在 Google 的书签和密码。如果你用 Chrome 多年，离开更多关乎一切它替你记住的东西，而不只是浏览器本身。"
+    },
+    "alt:google-chrome:orig.rev.good[0]": {
+      "h": "99f2bb2120f5",
+      "t": "**可以接着上次的地方继续。** Google 说 Chrome 能把书签、密码、付款详情、扩展和设置存到你的账户。你还可以打开打开标签页和历史记录的同步。"
+    },
+    "alt:google-chrome:orig.rev.good[1]": {
+      "h": "308a6ead3172",
+      "t": "**当某个网站在别处打不开时，人们就去它那。** 有描述说因为某个网站或视频在 Firefox 或 Safari 里给他们找麻烦，所以打开 Chrome。"
+    },
+    "alt:google-chrome:orig.rev.good[2]": {
+      "h": "4c2fb3273f2b",
+      "t": "**工作和生活可以分开。** Google 说每个 Chrome 配置文件有自己的书签、密码和历史记录。给它们不同颜色，方便区分。"
+    },
+    "alt:google-chrome:orig.rev.bad[0]": {
+      "h": "91358afcda8e",
+      "t": "**原版 uBlock Origin 不再运行。** Google 关掉了它用的那种旧扩展。你仍可以装 uBlock Origin Lite。"
+    },
+    "alt:google-chrome:orig.rev.bad[1]": {
+      "h": "182a51e8e87d",
+      "t": "**浏览记录可能影响搜索结果。** Google 说当你同步历史并把它存到你账户的活动里时可能发生。你可以关掉。"
+    },
+    "alt:google-chrome:orig.rev.bad[2]": {
+      "h": "4e1dc444b2ac",
+      "t": "**人们抱怨发热、耗电和内存。** 一人离开是因为它总让 Mac 发烫。"
+    },
+    "alt:google-chrome:orig.rev.q[0].text": {
+      "h": "663ef3a43d98",
+      "t": "Chrome 无聊又可靠，这正是我想要的。"
+    },
+    "alt:google-chrome:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:orig.rev.q[1].text": {
+      "h": "96488a04881a",
+      "t": "我放弃了 Safari，换到 Chrome，因为我也用 Windows，同步很方便。"
+    },
+    "alt:google-chrome:orig.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:google-chrome:orig.rev.q[2].text": {
+      "h": "bf203dce4a35",
+      "t": "我希望不是，我从 Chrome 换到 Edge，这样能继续用 uBlock Origin。"
+    },
+    "alt:google-chrome:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:orig.rev.q[3].text": {
+      "h": "a224e9333e61",
+      "t": "Chrome 会把我的 Mac 烫得厉害，最后还变慢，它总是显示在大量耗电。"
+    },
+    "alt:google-chrome:orig.rev.q[3].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:google-chrome:orig.rev.link": {
+      "h": "6957414ff5eb",
+      "t": "访问 Google Chrome"
+    },
+    "alt:google-chrome:orig.rev.qa[0].q": {
+      "h": "6c0773e70e5f",
+      "t": "uBlock Origin Lite 和原版一样好吗？"
+    },
+    "alt:google-chrome:orig.rev.qa[0].a": {
+      "h": "12c40170988b",
+      "t": "Lite 仍然屏蔽广告。Brave 的对比指出，Chrome 限制了 Lite 这类扩展能用多少屏蔽规则。如果 Lite 还挡不住广告，请试能运行原版的浏览器。"
+    },
+    "alt:google-chrome:orig.rev.qa[0].sources[0]": {
+      "h": "84c2c546dfb6",
+      "t": "Google 的旧扩展时间线"
+    },
+    "alt:google-chrome:orig.rev.qa[0].sources[1]": {
+      "h": "daf40f7e5f4f",
+      "t": "Brave 关于新规则的限制"
+    },
+    "alt:google-chrome:orig.rev.qa[1].q": {
+      "h": "298b38b6dabb",
+      "t": "不用 Google 账户能用 Chrome 吗？"
+    },
+    "alt:google-chrome:orig.rev.qa[1].a": {
+      "h": "f8d5af44817f",
+      "t": "可以。那样书签和密码就只留在那台电脑，不会出现在你的手机或下一台笔记本上。"
+    },
+    "alt:google-chrome:orig.rev.qa[1].sources[0]": {
+      "h": "b9bdeebef2fb",
+      "t": "Google 关于登录 Chrome"
+    },
+    "alt:google-chrome:orig.rev.qa[2].q": {
+      "h": "43f25155b0d5",
+      "t": "能阻止 Google 读 Chrome 同步的内容吗？"
+    },
+    "alt:google-chrome:orig.rev.qa[2].a": {
+      "h": "6ebe5897fcdd",
+      "t": "大多数可以。在 Chrome 同步设置里加个口令，Google 存了数据也读不了。Google Wallet 的付款方式和地址不在覆盖内。每台设备都要这个口令，而且你再也不能在 Google 网站上查你的密码了。"
+    },
+    "alt:google-chrome:orig.rev.qa[2].sources[0]": {
+      "h": "c16a62a15a1a",
+      "t": "Google 关于同步口令"
+    },
+    "alt:google-chrome:app:brave.intro": {
+      "h": "4f3008f7a11a",
+      "t": "按其指南，Brave 默认屏蔽第三方广告，让你从 Chrome 网上应用店装扩展。"
+    },
+    "alt:google-chrome:app:brave.good": {
+      "h": "899aeb9d68b9",
+      "t": "**可以继续用 Chrome 网上应用店。** Brave 导入书签，默认屏蔽第三方广告和追踪器。它还在设置里提供原版 uBlock Origin。"
+    },
+    "alt:google-chrome:app:brave.bad": {
+      "h": "95e471f77542",
+      "t": "**Brave 有自己的同步。** 如果你想在手机上看标签页，那里也要装 Brave。一位用户还报告看到更多“你是人类吗”验证。"
+    },
+    "alt:google-chrome:app:brave.slides[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "Brave 左侧栏五个标签页，显示虚构杂志 Larkhollow Journal，里面有湖、山峰和海岸灯塔的照片"
+    },
+    "alt:google-chrome:app:brave.slides[1].alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave 中虚构的 Harbor 野餐笔记页面。页面往下滚过彩色卡片，停顿，再滚回顶部。"
+    },
+    "alt:google-chrome:app:brave.slides[1].caption": {
+      "h": "2d35cada4411",
+      "t": "Harbor 野餐页面是虚构的。"
+    },
+    "alt:google-chrome:app:brave.slides[1].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave 中虚构的 Harbor 野餐笔记页面。页面往下滚过彩色卡片，停顿，再滚回顶部。"
+    },
+    "alt:google-chrome:app:brave.slides[1].clip.caption": {
+      "h": "2d35cada4411",
+      "t": "Harbor 野餐页面是虚构的。"
+    },
+    "alt:google-chrome:app:brave.slides[2].alt": {
+      "h": "24924880501c",
+      "t": "Brave 打开 Shields 面板盖在本地 Larkhollow Journal 页面上，显示 Shields 打开，0 个追踪器、广告等被屏蔽"
+    },
+    "alt:google-chrome:app:brave.slides[3].alt": {
+      "h": "46833aaba8a3",
+      "t": "Brave 打开 Shields 高级选项，盖在本地 Larkhollow Journal 页面上，显示追踪器和广告、HTTPS 升级、脚本、指纹和第三方 Cookie 的控件"
+    },
+    "alt:google-chrome:app:brave.rev.intro": {
+      "h": "2101f5da11cc",
+      "t": "如果你围绕 Chrome 扩展构建了工作日，Brave 让你继续用同一个商店。更大的变化在你拿起手机时。你的 Google 账户带不走在 Brave 打开的标签页。"
+    },
+    "alt:google-chrome:app:brave.rev.good[0]": {
+      "h": "cca238a6da02",
+      "t": "**不用扩展也能屏蔽广告。** Brave 的 Shields 从第一页就屏蔽第三方广告和追踪器。这意味着哪怕页面看起来一样，传到你浏览器外的网站更少。"
+    },
+    "alt:google-chrome:app:brave.rev.good[1]": {
+      "h": "a085ee1c80b2",
+      "t": "**仍能用 Chrome 网上应用店。** Brave 还在设置里提供原版 uBlock Origin，让你保留 Chrome 砍掉的那个屏蔽器。"
+    },
+    "alt:google-chrome:app:brave.rev.good[2]": {
+      "h": "10acadd89c19",
+      "t": "**手机和电脑无需账户也能对齐。** Brave 说你能用私密代码把它们连起来，共享书签、密码和打开的标签页。"
+    },
+    "alt:google-chrome:app:brave.rev.bad[0]": {
+      "h": "51c5f9c28507",
+      "t": "**在浏览器自身仍可能看到广告。** 有人因为起始页上的广告离开了 Brave。"
+    },
+    "alt:google-chrome:app:brave.rev.bad[1]": {
+      "h": "50c10015e92a",
+      "t": "**有些网站要求额外验证。** 有人说以前没麻烦访问的网站开始要求证明他们是人类。"
+    },
+    "alt:google-chrome:app:brave.rev.bad[2]": {
+      "h": "988d5ed2e1a5",
+      "t": "**切换前核对已保存的密码。** 在你能从 Brave 登录必需站点前，请保留 Chrome。"
+    },
+    "alt:google-chrome:app:brave.rev.q[0].text": {
+      "h": "a3b2b252438c",
+      "t": "快，省电，我用 Brave 以来零广告。它是内置的，你根本不会想这事。"
+    },
+    "alt:google-chrome:app:brave.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.q[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "Brave 是我知道的唯一一个继续支持 uBlock Origin 的 Manifest V2 的 Chromium 浏览器，这对我的用途至关重要。"
+    },
+    "alt:google-chrome:app:brave.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:brave.rev.q[2].text": {
+      "h": "899461998427",
+      "t": "很多网站以前不给我看验证码和 Cloudflare 保护层，现在经常弹出来了。"
+    },
+    "alt:google-chrome:app:brave.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.q[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "他们开始把广告塞进启动画面后，我停用了 Brave。"
+    },
+    "alt:google-chrome:app:brave.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].q": {
+      "h": "c8001307a855",
+      "t": "Brave 能屏蔽 YouTube 广告吗？"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].a": {
+      "h": "fcd018b887a2",
+      "t": "人们报告的结果不一。一人几年没在 YouTube 看到广告。另一人有一两天广告漏进来，第三人要等好几秒视频才开始。"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[0]": {
+      "h": "d03373aeabcc",
+      "t": "Brave 内置功能列表"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[1]": {
+      "h": "9794bb23ba74",
+      "t": "多年没有广告"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[2]": {
+      "h": "252fbd3e30bb",
+      "t": "一两天有广告"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[3]": {
+      "h": "31b6a0d4d340",
+      "t": "等待视频"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].q": {
+      "h": "723e0211f35c",
+      "t": "能用 Brave 而无视加密货币吗？"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].a": {
+      "h": "f4dbd756d14b",
+      "t": "可以。钱包和奖励计划不打开就什么也不做。用了 Brave 好几年的一人说他们从没做过加密货币交易，那些功能也不碍事。"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[0]": {
+      "h": "199eda0d8bcc",
+      "t": "Brave Rewards"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[1]": {
+      "h": "e8cc0813617a",
+      "t": "Brave Wallet"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[2]": {
+      "h": "7ee23a2d8139",
+      "t": "一位老用户"
+    },
+    "alt:google-chrome:app:zen.intro": {
+      "h": "128625f8df2f",
+      "t": "Zen 把标签页按项目组织在侧栏里，但你需要你的 Chrome 扩展的 Firefox 版。"
+    },
+    "alt:google-chrome:app:zen.good": {
+      "h": "757960e1b2a1",
+      "t": "**每个项目有自己的一组标签页。** 一个窗口最多放四页，或瞥一眼链接而不丢位置。"
+    },
+    "alt:google-chrome:app:zen.bad": {
+      "h": "28e498a0c887",
+      "t": "**先检查你的扩展和流媒体网站。** Zen 需要 Firefox 附加组件，没有手机应用。我们评测的 1.27.1b 版流媒体站出问题。Zen 说 1.28b 修好了。"
+    },
+    "alt:google-chrome:app:zen.slides[0].alt": {
+      "h": "a5115b13e8f0",
+      "t": "Zen 里两页并排，一页是整个地球的照片，一页是地月上方的地球，标签页在左侧栏"
+    },
+    "alt:google-chrome:app:zen.slides[0].caption": {
+      "h": "6888454c842b",
+      "t": "这张 Zen 1.27b 图里的两页都是虚构的。"
+    },
+    "alt:google-chrome:app:zen.slides[0].credit.text": {
+      "h": "992d0fa3c3a0",
+      "t": "照片：The Blue Marble, NASA/Apollo 17 机组。Earthrise, NASA/Bill Anders。公共领域"
+    },
+    "alt:google-chrome:app:zen.slides[1].alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Zen 中虚构的 Harbor Home 页面，标签页在左侧栏。页面往下滚过编号笔记，停顿，再回到顶部。"
+    },
+    "alt:google-chrome:app:zen.slides[1].caption": {
+      "h": "8465721f6c42",
+      "t": "Harbor Home 页面是虚构的。"
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Zen 中虚构的 Harbor Home 页面，标签页在左侧栏。页面往下滚过编号笔记，停顿，再回到顶部。"
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.caption": {
+      "h": "8465721f6c42",
+      "t": "Harbor Home 页面是虚构的。"
+    },
+    "alt:google-chrome:app:zen.rev.intro": {
+      "h": "8975e4f1aa53",
+      "t": "Zen 把标签页放侧栏，每个项目有自己的工作区。你不用在一排小标签里挑就能从工作切到家里，但你依赖的扩展需要 Firefox 版。"
+    },
+    "alt:google-chrome:app:zen.rev.good[0]": {
+      "h": "5ea761eeff76",
+      "t": "**给拥挤的标签栏理出秩序。** 给每个项目一个工作区，把你固定的标签页分到文件夹。"
+    },
+    "alt:google-chrome:app:zen.rev.good[1]": {
+      "h": "20b8f994decd",
+      "t": "**可以保留完整版 uBlock Origin。** Zen 设置时提议装它。可用时默认选中，你可以拒绝。"
+    },
+    "alt:google-chrome:app:zen.rev.good[2]": {
+      "h": "5ad44f5c9c6e",
+      "t": "**不丢位置也能看链接。** Glance 在你当前页上方打开它。关掉它，或留作标签页。最多四页也能并排坐。"
+    },
+    "alt:google-chrome:app:zen.rev.bad[0]": {
+      "h": "33df6f3de8a5",
+      "t": "**更新后检查你的流媒体站。** Zen 说 1.28b 修好了播不了的受保护视频和音乐。我们评测了 1.27.1b，没测试修复。"
+    },
+    "alt:google-chrome:app:zen.rev.bad[1]": {
+      "h": "21f735352c6d",
+      "t": "**没有 Zen 手机应用。** 你可以用同一 Mozilla 账户在手机上用 Firefox。"
+    },
+    "alt:google-chrome:app:zen.rev.bad[2]": {
+      "h": "89bee1b7cd6e",
+      "t": "**先试你日常的网站。** 有人说交互网站在 Zen 里看起来不对。另一人说它有时吃掉他的内存。"
+    },
+    "alt:google-chrome:app:zen.rev.q[0].text": {
+      "h": "ebf48108fc57",
+      "t": "Zen 是我迄今最喜欢的浏览器体验，我从 1994 年 Netscape 起就在用网页了。"
+    },
+    "alt:google-chrome:app:zen.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:zen.rev.q[1].text": {
+      "h": "9dec1045ba05",
+      "t": "我真想喜欢上 Zen，但它时不时就吃掉我所有 RAM。"
+    },
+    "alt:google-chrome:app:zen.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].q": {
+      "h": "0eb0e30561cb",
+      "t": "在 Zen 里能同时登录两个 Google 账户吗？"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].a": {
+      "h": "e6c07ba1dbac",
+      "t": "可以。Zen 指南说把每个账户放进自己的容器，再给每个工作区分派容器。空间仍共享你的历史和扩展。"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].sources[0]": {
+      "h": "e3894d4d4404",
+      "t": "Zen 关于工作区和容器"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].q": {
+      "h": "88767e86c71e",
+      "t": "Zen 能与手机共享书签和密码吗？"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].a": {
+      "h": "b638835f6bd0",
+      "t": "可以，通过 Firefox。在 Zen 和手机上的 Firefox 里登录同一 Mozilla 账户，就能共享书签、密码和历史记录。"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].sources[0]": {
+      "h": "ae0810ba8b9b",
+      "t": "Mozilla 关于 Firefox Sync"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].q": {
+      "h": "272578751d53",
+      "t": "Zen 的安全更新从哪来？"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].a": {
+      "h": "c9b01d65ffc7",
+      "t": "Zen 发行说明列出了它从 Firefox 拿到的安全修复。保持 Zen 更新就能拿到那些修复。"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].sources[0]": {
+      "h": "57fe51d8efe8",
+      "t": "Zen 安全常见问题"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].sources[1]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen 发行说明"
+    },
+    "alt:google-chrome:app:firefox.intro": {
+      "h": "6b818860ea33",
+      "t": "Firefox 是免费开源浏览器，不建在 Chrome 引擎上。它用自己的附加组件，不用 Chrome 网上应用店。我们还没试过 Firefox。"
+    },
+    "alt:google-chrome:app:firefox.rev.intro": {
+      "h": "0ab55c331ac0",
+      "t": "Firefox 是不共享 Chrome 引擎的主要替代品。它的扩展来自 Mozilla 自己的附加组件集合，所以搬家关键在找到你所用东西的 Firefox 版。"
+    },
+    "alt:google-chrome:app:firefox.rev.good[0]": {
+      "h": "4aa1a7b218d4",
+      "t": "**可以带走书签、密码和历史记录。** Mozilla 切换时提供导入工具。"
+    },
+    "alt:google-chrome:app:firefox.rev.good[1]": {
+      "h": "7a6f0fd524c6",
+      "t": "**还没设置任何东西，追踪器就被屏蔽了。** Mozilla 说已知追踪器自动屏蔽，广告追踪器无需设置就屏蔽。"
+    },
+    "alt:google-chrome:app:firefox.rev.good[2]": {
+      "h": "84a5dfff4e37",
+      "t": "**手机可以和电脑对齐。** Firefox 有 iPhone 和 Android 应用，Mozilla 说标签页、密码和书签跨设备同步。"
+    },
+    "alt:google-chrome:app:firefox.rev.bad[0]": {
+      "h": "8db29ef4a950",
+      "t": "**Chrome 扩展带不过去。** Firefox 用它自己的附加组件，所以给每个依赖的扩展找 Firefox 版。"
+    },
+    "alt:google-chrome:app:firefox.rev.bad[1]": {
+      "h": "3c3827938b0b",
+      "t": "**Firefox 屏蔽追踪器，但你仍可能看到广告。** Mozilla 推荐用扩展屏蔽广告。"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].q": {
+      "h": "884463e04029",
+      "t": "Firefox 如何跨设备同步？"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].a": {
+      "h": "0d47c02aa4fc",
+      "t": "**每台设备登录同一 Mozilla 账户。** Firefox Sync 默认加密你的标签页、历史记录和密码。"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].sources[0]": {
+      "h": "1b5a7f9f6aa4",
+      "t": "Mozilla 的 Firefox 页面"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].q": {
+      "h": "588a2176bc22",
+      "t": "Firefox 不用附加组件能屏蔽广告吗？"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].a": {
+      "h": "ae329d67abf5",
+      "t": "**它自动屏蔽广告追踪器。** Mozilla 说 Firefox 无需设置就屏蔽成千上万个已知追踪器和 2,000 多个广告追踪器。对于广告本身，Mozilla 指向广告屏蔽扩展。"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].sources[0]": {
+      "h": "a5d5cd855742",
+      "t": "Firefox 保护功能"
+    },
+    "alt:google-chrome:out:firefox.action": {
+      "h": "5976df4254bd",
+      "t": "访问 Firefox"
+    },
+    "alt:google-chrome:compat.heading": {
+      "h": "f539879a4773",
+      "t": "能把书签和密码带走吗？"
+    },
+    "alt:google-chrome:compat.body": {
+      "h": "6a6cf975c11d",
+      "t": "**可以把 Google 密码存成文件。** 任何打开那个文件的人都能读它，所以做完请删掉。"
+    },
+    "alt:google-chrome:compat.evidence": {
+      "h": "a732a82b4c33",
+      "t": "Google 导出密码的步骤"
+    },
+    "alt:google-chrome:compat.table.takeaway": {
+      "h": "b23301611823",
+      "t": "Brave、Zen 和 Firefox 都导入 Chrome 书签，所以先检查你的扩展和密码。"
+    },
+    "alt:google-chrome:compat.table.caption": {
+      "h": "4e09510c0641",
+      "t": "这些答案来自开发方网站和发行说明。"
+    },
+    "alt:google-chrome:compat.table.col[0]": {
+      "h": "ef02b11f8d9e",
+      "t": "Chrome 书签"
+    },
+    "alt:google-chrome:compat.table.col[1]": {
+      "h": "dd5caf2a733b",
+      "t": "标签页和密码同步"
+    },
+    "alt:google-chrome:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "预期效果"
+    },
+    "alt:google-chrome:compat.table.row[0].c[0]": {
+      "h": "3a2d1142e135",
+      "t": "导入 Chrome 书签"
+    },
+    "alt:google-chrome:compat.table.row[0].c[1]": {
+      "h": "d942edc35eb7",
+      "t": "用 Brave 自己的同步"
+    },
+    "alt:google-chrome:compat.table.row[0].c[2]": {
+      "h": "0a3ac300260b",
+      "t": "扩展来自同一 Chrome 网上应用店。要在手机看标签页，那里也要装 Brave。"
+    },
+    "alt:google-chrome:compat.table.row[1].c[0]": {
+      "h": "f4c748768db1",
+      "t": "导入书签和历史记录"
+    },
+    "alt:google-chrome:compat.table.row[1].c[1]": {
+      "h": "b644ef1eb122",
+      "t": "密码，需 Mozilla 账户。打开的标签页未确认。"
+    },
+    "alt:google-chrome:compat.table.row[1].c[2]": {
+      "h": "987c3b6daf69",
+      "t": "需要 Firefox 附加组件而不是 Chrome 扩展。没有 Zen 手机应用。手机上的 Firefox 能通过同一 Mozilla 账户共享书签、密码和历史记录。"
+    },
+    "alt:google-chrome:compat.table.row[2].c[0]": {
+      "h": "b7b8cbbd09da",
+      "t": "导入书签"
+    },
+    "alt:google-chrome:compat.table.row[2].c[1]": {
+      "h": "ef8d440c95cc",
+      "t": "用 Firefox 同步"
+    },
+    "alt:google-chrome:compat.table.row[2].c[2]": {
+      "h": "dd945792e500",
+      "t": "用 Firefox 附加组件而不是 Chrome 扩展。"
+    },
+    "alt:google-chrome:cred[0].text": {
+      "h": "ba1a54435d3d",
+      "t": "Zen 图片：这张 Zen 1.27b 图里的两页都是虚构的。"
+    },
+    "alt:google-chrome:cred[1].text": {
+      "h": "ae6cc96b7d15",
+      "t": "Google Chrome 和 Brave 图片：在 Google Chrome 159.0.8154.113 和 Brave 1.101.68 里拍的，本地虚构杂志叫 Larkhollow Journal (larkhollow.localhost)。Brave 的 Shields 面板显示屏蔽 0 个，因为这是我们自己的本地测试页，不代表 Brave 屏蔽多少。"
+    },
+    "alt:google-chrome:cred[2].text": {
+      "h": "cc161fc6e9d0",
+      "t": "照片：Andrew Svk, Unsplash 许可的《Moraine Lake 日出》"
+    },
+    "alt:google-chrome:cred[3].text": {
+      "h": "35415c5c056f",
+      "t": "照片：Tingwei Zhang, Unsplash 许可的《Matterhorn》，已裁剪"
+    },
+    "alt:google-chrome:cred[4].text": {
+      "h": "2380c64b3b61",
+      "t": "照片：Heceta Head Lighthouse, Carol M. Highsmith 档案，美国国会图书馆，已裁剪"
+    },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome 在电脑和手机上免费。它的一些 Gemini 功能需要付费的 Google AI 套餐。核查于 2026 年 12 月。"
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "最好的 Google Chrome 替代品"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome，顶部五个标签页，其中三个在蓝色 Winter trip 标签组里，显示一篇虚构的 Larkhollow Journal 文章和海岸灯塔照片"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "0392e07bbe1e",
+      "t": "Zen 画一页缩略图比 Chrome 和 Brave 快三倍多。它还最先完成长手册和大表格。尽管评级不同，Chrome 和 Brave 三项都很接近。"
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "三项工作，每项在一台租来的 Mac mini 上跑三轮。"
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1accdc762480",
+      "t": "2026 年 12 月 23 日 · 我们在租来的 Mac 上跑这些测试，不是在自己的 Mac 上：一台 Mac mini，M4、16 GB、macOS 26.6.2。Chrome 159.0.8154.113、Brave 1.101.68 和 Zen 1.27.1b 在新的未登录配置文件里打开我们自己的、存放在那台 Mac 上的测试页面。每个浏览器用一个普通标签页。Zen 窗口比另两个小，但我们测的那部分大小相同，在三者里都完全可见。每项工作紧前和紧后，我们都检查没有东西盖住我们测量的窗口部分。Zen 对存 Mac 上的页面会自动打开开发者模式。我们对测试页关掉了它。测试时 macOS 通知可能在屏上。它在三个浏览器窗口之外。我们因为软件更新器在运行重复了一轮。我们用同样方式检查三个浏览器有没有运行的更新器。Chrome 和 Brave 还检查了更新器自己的日志有没有变。Zen 没有这第二项检查。我们给这些浏览器计时两次。只用第二次，因为第一次 Zen 在小窗口打开页面，一个提示盖住了页面一部分。"
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "这些时间不涵盖启动浏览器、加载网站或切换标签页。一轮在 Chrome 后因软件更新器运行而停止。我们不计它的时间，整轮重跑。"
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "查看全部浏览器计时"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "打开手册"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "搜索和排序"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "绘制缩略图"
+    },
+    "cmp:google-chrome:gridIntro": {
+      "h": "2410ea3a46d1",
+      "t": "Brave 覆盖了 Chrome 大多做了的事，还加上 Chrome 缺的屏蔽。它抄不了的是 Google 账户。Zen 是另一种浏览器：整理标签页强，但没有手机应用。Firefox 不在这张表里，因为我们还没逐项比较它。"
+    },
+    "cmp:google-chrome:takeaway": {
+      "h": "474a0fd1b874",
+      "t": "如果你的密码、手机和工作都通过 Google 账户跑，或者雇主管理你的浏览器，请留在 Chrome。\n\n如果你主要想让广告消失，请换到 Brave。**它从 Chrome 网上应用店装扩展**，检查依赖的网站时你可以留着 Chrome 不卸。\n\n如果你的真问题是标签页太多，且主要在电脑上工作，请换到 Zen。如果你用浏览器看流媒体视频，请先在 1.28b 或更高版上检查你的服务。"
+    },
+    "cmp:google-chrome:method": {
+      "h": "c482eee3cf5a",
+      "t": "最后更新于 2026 年 12 月。功能表覆盖 Google Chrome、Brave 和 Zen。我们使用了开发方网站、文档、发行说明和公开代码，以及独立指南。我们在 Mac 上的 Zen 1.27.1b 里亲自检查了 Zen 的配置文件。找不到答案的地方，我们会说明。\n\n一个 Gemini 模型帮忙整理了本页的用户评论。它的开发方 Google 也做 Google Chrome。\n\nGoogle Chrome 是 Google LLC 的商标。本指南不以任何方式获得 Google 背书或与之关联。"
+    },
+    "cmp:google-chrome:row:chrome-web-store-extensions.note": {
+      "h": "bd31459968d5",
+      "t": "Zen：用 Firefox 附加组件。"
+    },
+    "cmp:google-chrome:row:google-account-passwords-bookmarks-and-tabs.note": {
+      "h": "565eb687f803",
+      "t": "Brave 通过它自己的服务同步，Zen 用 Mozilla 账户。"
+    },
+    "cmp:google-chrome:row:translate.note": {
+      "h": "9bc22ad38463",
+      "t": "Chrome、Brave 和 Zen 都不用附加组件就能翻译整页。"
+    },
+    "cmp:google-chrome:row:profiles.note": {
+      "h": "5d73057dea34",
+      "t": "Chrome 把书签、历史记录和登录分开。在 Zen 里，每个配置文件有自己的书签和历史，本地页面上的虚构登录在重启后每个配置文件里都分开。我们尚未在 Brave 确认三者，没有在真实网站上测 Zen 登录，也没从菜单切换 Zen 配置文件。"
+    },
+    "cmp:google-chrome:row:tab-groups.note": {
+      "h": "554897ecba1a",
+      "t": "Chrome 和 Brave 称之为标签组。Zen 称之为文件夹，并固定你放进去的标签页。"
+    },
+    "cmp:google-chrome:row:reading-list.note": {
+      "h": "756b76874a79",
+      "t": "Chrome 和 Brave 有单独的阅读列表，放以后读的页面。Zen 存书签。我们尚未确认单独的阅读列表。"
+    },
+    "cmp:google-chrome:row:ads-blocked-from-the-start.note": {
+      "h": "4b8bcca32dfe",
+      "t": "Google Chrome：只有很干扰人的广告。Zen 设置时（可用时）预选免费附加组件 uBlock Origin。你可以拒绝。"
+    },
+    "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
+      "h": "ae780fbf9912",
+      "t": "Google 说 Chrome 支持 Widevine，即 Netflix 用于受保护视频的组件。Brave 说它装 Widevine 前会询问。Zen 说 1.28b 能播受保护视频。我们还没测试。"
+    },
+    "cmp:google-chrome:row:private-windows.note": {
+      "h": "48a667389124",
+      "t": "Brave：可选 Tor 窗口。"
+    },
+    "cmp:google-chrome:row:sync-between-computers.note": {
+      "h": "5a279e536bb0",
+      "t": "Google Chrome：用 Google 账户。Brave：用私密同步代码。Zen：用 Mozilla 账户。"
+    },
+    "cmp:google-chrome:row:vertical-tabs.note": {
+      "h": "d14785e5002c",
+      "t": "Zen：这就是唯一的布局。"
+    },
+    "cmp:google-chrome:row:two-pages-side-by-side.note": {
+      "h": "a064a52c7f58",
+      "t": "Zen：最多四页。"
+    },
+    "cmp:google-chrome:row:the-original-ublock-origin.note": {
+      "h": "82793d97b2f8",
+      "t": "Brave：来自 Brave 自己的设置。Zen 设置时提议装完整版 uBlock Origin。"
+    },
+    "cmp:google-chrome:row:built-in-ai-assistant.note": {
+      "h": "be3c80ec2e05",
+      "t": "Google Chrome：Gemini。Brave：Leo。Zen 关掉 Firefox 自带的聊天机器人。"
+    },
+    "cmp:google-chrome:fb[0].love": {
+      "h": "0cb195343ca9",
+      "t": "**人们喜欢网站就是能开。** 有人留着是为了密码同步。"
+    },
+    "cmp:google-chrome:fb[0].miss": {
+      "h": "af47186501af",
+      "t": "**它的广告屏蔽器，以及对你电脑的轻手一点。**"
+    },
+    "cmp:google-chrome:fb[0].q[0].text": {
+      "h": "a49e9fcc2187",
+      "t": "如今我留着是因为我通过 Google 账户同步了密码"
+    },
+    "cmp:google-chrome:fb[0].q[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "cmp:google-chrome:fb[0].q[1].text": {
+      "h": "0c1e4e62baac",
+      "t": "会把我的 Mac 烫得很厉害"
+    },
+    "cmp:google-chrome:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-chrome:fb[0].q[2].text": {
+      "h": "4cba74d31537",
+      "t": "从 Chrome 换到 Edge，这样能继续用 uBlock Origin"
+    },
+    "cmp:google-chrome:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:fb[1].love": {
+      "h": "bb4208e0ae6f",
+      "t": "**没广告的页面，什么都不用设置。**"
+    },
+    "cmp:google-chrome:fb[1].miss": {
+      "h": "4f904624edf9",
+      "t": "**更简单的起步。** 有些人先把额外功能关掉。"
+    },
+    "cmp:google-chrome:fb[1].q[0].text": {
+      "h": "a17f0b91c4e0",
+      "t": "我用 Brave 以来零广告。它是内置的，你根本不会想这事"
+    },
+    "cmp:google-chrome:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-chrome:fb[1].q[1].text": {
+      "h": "65ffb2954cfa",
+      "t": "关掉他们大多数自有功能后，用 Brave 很开心"
+    },
+    "cmp:google-chrome:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-chrome:fb[1].q[2].text": {
+      "h": "9b7c9940f2b3",
+      "t": "加密货币/钱包/币/广告"
+    },
+    "cmp:google-chrome:fb[1].q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-chrome:fb[2].love": {
+      "h": "f311c9fbca04",
+      "t": "**它把你留的标签页和不留的分开的方式。**"
+    },
+    "cmp:google-chrome:fb[2].miss": {
+      "h": "b842f5672d50",
+      "t": "**人们想要更多速度和剩余内存。** 有些人觉得网站慢或没反应。另一些人说 Zen 吃很多 RAM。"
+    },
+    "cmp:google-chrome:fb[2].q[0].text": {
+      "h": "f7374a2c7852",
+      "t": "一股清流"
+    },
+    "cmp:google-chrome:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:fb[2].q[1].text": {
+      "h": "2226ce403553",
+      "t": "我真想喜欢上 Zen，但它时不时就吃掉我所有 RAM"
+    },
+    "cmp:google-chrome:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:trial.summary": {
+      "h": "0392e07bbe1e",
+      "t": "Zen 画一页缩略图比 Chrome 和 Brave 快三倍多。它还最先完成长手册和大表格。尽管评级不同，Chrome 和 Brave 三项都很接近。"
+    },
+    "cmp:google-chrome:trial.method": {
+      "h": "1accdc762480",
+      "t": "2026 年 12 月 23 日 · 我们在租来的 Mac 上跑这些测试，不是在自己的 Mac 上：一台 Mac mini，M4、16 GB、macOS 26.6.2。Chrome 159.0.8154.113、Brave 1.101.68 和 Zen 1.27.1b 在新的未登录配置文件里打开我们自己的、存放在那台 Mac 上的测试页面。每个浏览器用一个普通标签页。Zen 窗口比另两个小，但我们测的那部分大小相同，在三者里都完全可见。每项工作紧前和紧后，我们都检查没有东西盖住我们测量的窗口部分。Zen 对存 Mac 上的页面会自动打开开发者模式。我们对测试页关掉了它。测试时 macOS 通知可能在屏上。它在三个浏览器窗口之外。我们因为软件更新器在运行重复了一轮。我们用同样方式检查三个浏览器有没有运行的更新器。Chrome 和 Brave 还检查了更新器自己的日志有没有变。Zen 没有这第二项检查。我们给这些浏览器计时两次。只用第二次，因为第一次 Zen 在小窗口打开页面，一个提示盖住了页面一部分。"
+    },
+    "cmp:google-chrome:link[0]": {
+      "h": "797a6f7152ac",
+      "t": "Brave 功能列表"
+    },
+    "gr:alternatives/google-chrome:Brave:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "我们还没有测试书签、密码、扩展和设置在这些浏览器间搬运得怎么样。"
+    },
+    "gr:alternatives/google-chrome:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/google-chrome:Google Chrome:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "我们还没有测试书签、密码、扩展和设置在这些浏览器间搬运得怎么样。"
+    },
+    "gr:alternatives/google-chrome:Google Chrome:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/google-chrome:Zen:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "我们还没有测试书签、密码、扩展和设置在这些浏览器间搬运得怎么样。"
+    },
+    "gr:alternatives/google-chrome:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    }
+  }
+}

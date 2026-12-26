@@ -1,0 +1,636 @@
+{
+  "units": {
+    "alt:tldraw:lead": {
+      "h": "94c5ec83067f",
+      "t": "브라우저에서 **tldraw**나 **Excalidraw**를 열면 무료로 스케치를 시작할 수 있습니다. **AFFiNE**은 보드를 문서와 함께 작업공간에 둡니다. 누군가를 초대하거나 다음 주에 보드로 돌아오면 무엇이 달라질까요?"
+    },
+    "alt:tldraw:overview": {
+      "h": "d2bcfb848158",
+      "t": "**Excalidraw는 입력한 순서도를 옮길 수 있는 상자로 바꿉니다.** tldraw에서는 보드 하나를 페이지로 나눌 수 있습니다. AFFiNE은 그림과 쓴 노트를 한 문서에 둡니다."
+    },
+    "alt:tldraw:orig.intro": {
+      "h": "66e776ba53bc",
+      "t": "tldraw는 그림 하나에 페이지 여럿을 두게 하는 무료 화이트보드입니다."
+    },
+    "alt:tldraw:orig.rev.intro": {
+      "h": "a4ed91fafa46",
+      "t": "**로그인하기 전에 그리기 시작할 수 있습니다.**"
+    },
+    "alt:tldraw:orig.rev.good[0]": {
+      "h": "4b89ddd2d39c",
+      "t": "**아이디어마다 페이지를 줄 수 있습니다.** 축소해 찾으며 헤매지 않고 같은 파일에 대안들을 나란히 두세요."
+    },
+    "alt:tldraw:orig.rev.good[1]": {
+      "h": "50daa5523f37",
+      "t": "**무료 계정이 댓글을 더합니다.** tldraw는 보드 라이브러리와 나중 편집을 반영하는 보기 전용 링크도 나열합니다. Excalidraw는 그 기능들을 Plus에 둡니다."
+    },
+    "alt:tldraw:orig.rev.good[2]": {
+      "h": "4fcfc0a01b74",
+      "t": "**오프라인 옵션이 있습니다.** tldraw는 무료 데스크톱 앱이 계정 없이 컴퓨터 파일로 동작한다고 말합니다."
+    },
+    "alt:tldraw:orig.rev.bad[0]": {
+      "h": "7542278f803d",
+      "t": "**가입하기 전에 그림을 저장하세요.** 사용자 한 사람은 tldraw 클라우드 서비스에 가입했을 때 브라우저 저장소 파일들을 잃었다고 보고했습니다."
+    },
+    "alt:tldraw:orig.rev.bad[1]": {
+      "h": "e1fdcdef8923",
+      "t": "**다시 방문할 보드는 북마크하세요.** 사용자 한 사람은 북마크하지 않은 프로젝트를 브라우저 기록에서 찾아야 했습니다."
+    },
+    "alt:tldraw:orig.rev.bad[2]": {
+      "h": "7cc62d31d043",
+      "t": "**정해진 팔레트에서 고릅니다.** 도표에 회사 정확한 색상이 필요하다면 Excalidraw는 색상 코드를 입력하게 합니다."
+    },
+    "alt:tldraw:orig.rev.q[0].text": {
+      "h": "f0eec77a2590",
+      "t": "이런 종류 스케치에 편안하고 가깝게 느껴지는 거의 손으로 그린 듯한 느낌이 있습니다."
+    },
+    "alt:tldraw:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:orig.rev.q[1].text": {
+      "h": "ee487a0c4d23",
+      "t": "오랫동안 tldraw를 화이트보드로 행복하게 써 왔습니다."
+    },
+    "alt:tldraw:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:orig.rev.q[2].text": {
+      "h": "779c6672fcaa",
+      "t": "tldraw 클라우드에 막 가입했는데 브라우저 저장소 파일을 전부 잃었습니다 :("
+    },
+    "alt:tldraw:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:tldraw:orig.rev.q[3].text": {
+      "h": "0744e769ea8c",
+      "t": "tldraw를 좋아하지만 북마크하지 않은 프로젝트를 찾으려고 웹 기록을 뒤진 게 한 번 이상임을 인정합니다"
+    },
+    "alt:tldraw:orig.rev.q[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tldraw:orig.rev.link": {
+      "h": "dc56654633db",
+      "t": "tldraw 방문하기"
+    },
+    "alt:tldraw:orig.rev.qa[0].q": {
+      "h": "addb51ebd9cc",
+      "t": "tldraw가 오프라인으로 동작하나요?"
+    },
+    "alt:tldraw:orig.rev.qa[0].a": {
+      "h": "5a64c01432df",
+      "t": "tldraw는 무료 데스크톱 앱이 오프라인으로 동작한다고 말합니다. Wi-Fi에서 떨어질 거라면 떠나기 전에 로컬 파일을 저장하세요."
+    },
+    "alt:tldraw:orig.rev.qa[0].sources[0]": {
+      "h": "e385447d0b7b",
+      "t": "데스크톱 앱에 대한 tldraw 안내"
+    },
+    "alt:tldraw:orig.rev.qa[1].q": {
+      "h": "9b52180f2f9a",
+      "t": "tldraw 보드를 PDF로 저장할 수 있나요?"
+    },
+    "alt:tldraw:orig.rev.qa[1].a": {
+      "h": "f5408c0d4e66",
+      "t": "웹 내보내기 메뉴는 SVG와 PNG를 제공합니다. tldraw 코드는 Print 명령도 나열하니 컴퓨터 인쇄 대화상자에서 PDF로 저장을 찾으세요."
+    },
+    "alt:tldraw:orig.rev.qa[1].sources[0]": {
+      "h": "f82070cd082a",
+      "t": "PDF 내보내기 요청"
+    },
+    "alt:tldraw:orig.rev.qa[1].sources[1]": {
+      "h": "f7d081773831",
+      "t": "tldraw 명령 목록"
+    },
+    "alt:tldraw:orig.rev.qa[2].q": {
+      "h": "2893b822461d",
+      "t": "팀이 tldraw를 비공개로 실행할 수 있나요?"
+    },
+    "alt:tldraw:orig.rev.qa[2].a": {
+      "h": "428f9de74adf",
+      "t": "tldraw는 팀이 자체 네트워크에서 실행할 서버를 설명합니다. 발표는 이를 초기 출시라고 부르고 무료 라이선스 키에 90일 기간을 줍니다."
+    },
+    "alt:tldraw:orig.rev.qa[2].sources[0]": {
+      "h": "e385447d0b7b",
+      "t": "데스크톱 앱에 대한 tldraw 안내"
+    },
+    "alt:tldraw:app:excalidraw.intro": {
+      "h": "5b07060e7017",
+      "t": "Excalidraw는 계정 없이 열리는 무료 브라우저 화이트보드입니다. 종합 C를 받는데 tldraw 파일을 열 수 없어 발목이 잡힙니다."
+    },
+    "alt:tldraw:app:excalidraw.slides[0].alt": {
+      "h": "31aef7811ff5",
+      "t": "Excalidraw의 출시 계획. Build 상자가 오른쪽으로 끌려갔다 돌아오고 화살표는 붙어 남습니다."
+    },
+    "alt:tldraw:app:excalidraw.slides[0].caption": {
+      "h": "968eb461a96e",
+      "t": "출시 계획은 가상의 자료입니다."
+    },
+    "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
+      "h": "31aef7811ff5",
+      "t": "Excalidraw의 출시 계획. Build 상자가 오른쪽으로 끌려갔다 돌아오고 화살표는 붙어 남습니다."
+    },
+    "alt:tldraw:app:excalidraw.slides[0].clip.caption": {
+      "h": "968eb461a96e",
+      "t": "출시 계획은 가상의 자료입니다."
+    },
+    "alt:tldraw:app:excalidraw.slides[1].alt": {
+      "h": "9eff4aec2802",
+      "t": "Excalidraw에서 선택한 둥근 상자 둘. 파란 획 표본 클릭으로 둘 다 윤곽이 파랗게 되고 검정 클릭으로 돌아갑니다."
+    },
+    "alt:tldraw:app:excalidraw.slides[1].clip.alt": {
+      "h": "9eff4aec2802",
+      "t": "Excalidraw에서 선택한 둥근 상자 둘. 파란 획 표본 클릭으로 둘 다 윤곽이 파랗게 되고 검정 클릭으로 돌아갑니다."
+    },
+    "alt:tldraw:app:excalidraw.rev.good[0]": {
+      "h": "5c243b90f27d",
+      "t": "**화살표를 다시 연결하지 않고 순서도를 재배열할 수 있습니다.** 순서도에서 가운데 상자를 옮기자 화살표 둘 다 붙어 남았습니다."
+    },
+    "alt:tldraw:app:excalidraw.rev.good[1]": {
+      "h": "24d4a1c54982",
+      "t": "**만든 쪽은 라이브 세션을 읽을 수 없다고 말합니다.** Excalidraw는 그림이 종단 간 암호화된다고 말합니다."
+    },
+    "alt:tldraw:app:excalidraw.rev.good[2]": {
+      "h": "01d75d816cd8",
+      "t": "**편집기를 자신의 제품에 넣을 수 있습니다.** Excalidraw는 MIT 라이선스를 씁니다. tldraw 라이선스 가이드는 취미 프로젝트 포함 라이브 제품에 키를 요구합니다."
+    },
+    "alt:tldraw:app:excalidraw.rev.bad[0]": {
+      "h": "4a4fc495eb2b",
+      "t": "**무료 Excalidraw는 한 번에 그림 하나를 유지합니다.** Plus는 저장한 보드 목록을 더합니다. 페이지가 없습니다. 파일 저장은 당신이 맡아야 합니다."
+    },
+    "alt:tldraw:app:excalidraw.rev.bad[1]": {
+      "h": "100d6445e76b",
+      "t": "**레이블 서식 옵션이 적습니다.** tldraw는 레이블 안 굵은 텍스트, 목록, 링크를 문서화합니다. Excalidraw에서는 단어 하나만 굵게 만들 수 없습니다."
+    },
+    "alt:tldraw:app:excalidraw.rev.bad[2]": {
+      "h": "81a02870916b",
+      "t": "**기존 보드는 tldraw에서 계속 편집하세요.** 보드를 Excalidraw에 붙여 넣자 상자와 화살표를 잃었습니다."
+    },
+    "alt:tldraw:app:excalidraw.rev.q[0].text": {
+      "h": "08e95faf9251",
+      "t": "Excalidraw 초안 스타일은 비격식 아이디어를 표현하는 데 도움이 됩니다…"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[1].text": {
+      "h": "e085521c5322",
+      "t": "…스케치한 모습은 디자인이 청사진이 아니라 러프함을 명확히 하고 비공개이며 즉시 로드됩니다."
+    },
+    "alt:tldraw:app:excalidraw.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[2].text": {
+      "h": "027e19b8d80d",
+      "t": "탭을 닫고 다시 열었는데 그림이 여전히 있었습니다. 아마 localStorage에서 온 것입니다."
+    },
+    "alt:tldraw:app:excalidraw.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[3].text": {
+      "h": "9eb09db14953",
+      "t": "Excalidraw가 여러 장면 관리하는 것을 쉽게 만들었다면 좋았을 것입니다."
+    },
+    "alt:tldraw:app:excalidraw.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[4].text": {
+      "h": "9e1a29021a2f",
+      "t": "네 Excalidraw를 한동안 썼지만 스케치한 모습의 신선함이 닳으면 정말 매우 기본적인 그림 프로그램입니다."
+    },
+    "alt:tldraw:app:excalidraw.rev.q[4].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[0].q": {
+      "h": "74e589479b2d",
+      "t": "사람들이 보기만 할 수 있는 Excalidraw 링크를 보낼 수 있나요?"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[0].a": {
+      "h": "83e001086a5d",
+      "t": "Excalidraw는 무료 편집기에 읽기 전용 링크를 나열합니다. 요금제는 라이브 보기 전용 링크를 Plus 아래에 둡니다."
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[0].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "Excalidraw 프로젝트 페이지"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[0].sources[1]": {
+      "h": "6ee2e474d15e",
+      "t": "Excalidraw 요금제"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[1].q": {
+      "h": "936225417d81",
+      "t": "Excalidraw에서 보낸 PNG를 계속 편집할 수 있나요?"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[1].a": {
+      "h": "b5ce5e600892",
+      "t": "PNG 메뉴는 “Include drawing data”를 제공합니다. PNG가 편집용으로 다시 열리는지는 확인하지 않았습니다. 그림 파일도 보관하세요."
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
+      "h": "9303c16b6f7a",
+      "t": "Excalidraw 사용자가 PNG를 편집 가능하게 유지하는 법"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[2].q": {
+      "h": "f0f21260894f",
+      "t": "Excalidraw가 오프라인으로 동작하나요?"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[2].a": {
+      "h": "e816b40ba06d",
+      "t": "Excalidraw 프로젝트 페이지는 웹 앱 오프라인 지원을 나열합니다."
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[2].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "Excalidraw 프로젝트 페이지"
+    },
+    "alt:tldraw:app:affine.intro": {
+      "h": "10f29de47a91",
+      "t": "AFFiNE는 각 문서가 페이지와 화이트보드 사이를 전환할 수 있는 무료 작업공간으로, 보드는 노트, 사진, 링크를 함께 둡니다."
+    },
+    "alt:tldraw:app:affine.slides[0].alt": {
+      "h": "ac91f1570ec6",
+      "t": "색상 노트 셋, 체크리스트, 오래된 버스 사진, 화살표로 연결한 상자 셋이 있는 Spring launch plan 보드인 AFFiNE 화면"
+    },
+    "alt:tldraw:app:affine.slides[0].caption": {
+      "h": "968eb461a96e",
+      "t": "출시 계획은 가상의 자료입니다."
+    },
+    "alt:tldraw:app:affine.slides[0].credit.text": {
+      "h": "a161a99eaa69",
+      "t": "사진: Pablo Garcia Saldaña, CC0"
+    },
+    "alt:tldraw:app:affine.rev.intro": {
+      "h": "766f42d74f05",
+      "t": "AFFiNE는 보드를 Edgeless 화이트보드 모드에서 프레임, 화살표, 노트와 함께 작업공간 안에 둡니다. 저희는 사진의 보드만 만들었고 나머지는 만든 쪽 문서와 코드에서 왔습니다."
+    },
+    "alt:tldraw:app:affine.rev.good[0]": {
+      "h": "f7c63bf087c6",
+      "t": "**노트와 스케치가 한 문서를 공유합니다.** 페이지를 화이트보드로 바꾸고 다시 바꾸어 계획과 그림이 함께 남습니다."
+    },
+    "alt:tldraw:app:affine.rev.good[1]": {
+      "h": "dabe79175c1e",
+      "t": "**보드는 작업공간 목록에 삽니다.** 컴퓨터에 남을 수 있고 최대 세 사람이 무료 클라우드 작업공간에서 라이브로 함께 그릴 수 있습니다."
+    },
+    "alt:tldraw:app:affine.rev.good[2]": {
+      "h": "7d6a14ece1ea",
+      "t": "**자신의 서버에서 실행할 수 있습니다.** 최대 열 명까지 무료입니다. AFFiNE 대부분은 화이트보드 포함 MIT 라이선스 오픈 소스입니다. 서버와 데스크톱 일부는 AFFiNE 자체 라이선스를 가지며 더 큰 팀에는 유료 라이선스가 필요합니다."
+    },
+    "alt:tldraw:app:affine.rev.bad[0]": {
+      "h": "765cebefc06c",
+      "t": "**게스트는 그리려면 계정이 필요합니다.** 이메일로 초대합니다. 링크만으로는 볼 수만 있습니다."
+    },
+    "alt:tldraw:app:affine.rev.bad[1]": {
+      "h": "679a4b6c4935",
+      "t": "**AI는 유료 애드온입니다.** 문서와 화이트보드용 AFFiNE AI는 연간 청구 시 월 $8.90입니다."
+    },
+    "alt:tldraw:app:affine.rev.bad[2]": {
+      "h": "d61912a7faf6",
+      "t": "**템플릿, 도형 라이브러리가 아닙니다.** AFFiNE은 복제할 완성 보드 템플릿을 제공합니다. Excalidraw에는 사람들이 나누는 도형 집합 공개 라이브러리가 있습니다."
+    },
+    "alt:tldraw:app:affine.rev.qa[0].q": {
+      "h": "9af579f75e1d",
+      "t": "사람들이 링크에서 제 AFFiNE 보드에 그릴 수 있나요?"
+    },
+    "alt:tldraw:app:affine.rev.qa[0].a": {
+      "h": "19eea8ade771",
+      "t": "가입하지 않고는 안 됩니다. 이메일로 작업공간에 사람들을 초대하면 수락해 멤버가 됩니다. 링크가 있는 누구나 로그아웃 상태에서 공유 페이지를 볼 수 있습니다."
+    },
+    "alt:tldraw:app:affine.rev.qa[0].sources[0]": {
+      "h": "2a68f7d87267",
+      "t": "AFFiNE 작업공간 동작 방식"
+    },
+    "alt:tldraw:app:affine.rev.qa[0].sources[1]": {
+      "h": "5370a8f8b0a5",
+      "t": "로그아웃 링크 보기에 대한 AFFiNE 이슈 트래커"
+    },
+    "alt:tldraw:app:affine.rev.qa[1].q": {
+      "h": "5c5c9dfab3a3",
+      "t": "AFFiNE가 오프라인으로 동작하나요?"
+    },
+    "alt:tldraw:app:affine.rev.qa[1].a": {
+      "h": "be0a5998d3f0",
+      "t": "만든 쪽은 데스크톱 클라이언트를 데이터가 기기에 저장되는 오프라인 지원으로 설명합니다."
+    },
+    "alt:tldraw:app:affine.rev.qa[1].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNE 다운로드 페이지"
+    },
+    "alt:tldraw:app:affine.rev.qa[2].q": {
+      "h": "82d375a32295",
+      "t": "AFFiNE 보드를 PDF로 저장할 수 있나요?"
+    },
+    "alt:tldraw:app:affine.rev.qa[2].a": {
+      "h": "b6ecb1f642d9",
+      "t": "네. 편집기는 보드의 PDF를 저장합니다. 페이지는 편집 가능한 도형이 아니라 캔버스 그림을 담습니다."
+    },
+    "alt:tldraw:app:affine.rev.qa[2].sources[0]": {
+      "h": "48bf83365c4b",
+      "t": "AFFiNE 편집기 보드 내보내기 코드"
+    },
+    "alt:tldraw:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "AFFiNE 방문하기"
+    },
+    "alt:tldraw:compat.heading": {
+      "h": "d2ce98efad95",
+      "t": "tldraw 보드를 Excalidraw에 붙여 넣으면 계속 편집할 수 있나요?"
+    },
+    "alt:tldraw:compat.body": {
+      "h": "e886ac5b8920",
+      "t": "**보드를 보기만 하면 되는 사람에게는 그림을 보내세요.** tldraw 웹 내보내기 메뉴는 SVG와 PNG를 제공합니다."
+    },
+    "alt:tldraw:compat.evidence": {
+      "h": "42d3663ae8ec",
+      "t": "화이트보드 전송 평가 방식"
+    },
+    "alt:tldraw:compat.table.takeaway": {
+      "h": "30c614524516",
+      "t": "원본 보드는 tldraw에서 계속 편집하세요."
+    },
+    "alt:tldraw:compat.table.col[0]": {
+      "h": "3fe4b3f5d587",
+      "t": "붙여 넣은 보드"
+    },
+    "alt:tldraw:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "기대할 내용"
+    },
+    "alt:tldraw:compat.table.row[0].c[0]": {
+      "h": "c5538b5aacb6",
+      "t": "도형 사라짐"
+    },
+    "alt:tldraw:compat.table.row[0].c[1]": {
+      "h": "e4096ea31480",
+      "t": "tldraw에서 붙여 넣은 보드 20개 모두 일반 텍스트로만 도착했습니다. Excalidraw에서 상자와 화살표를 다시 그려야 합니다."
+    },
+    "alt:tldraw:compat.table.row[1].c[0]": {
+      "h": "3376bd93b5d9",
+      "t": "시험하지 않음"
+    },
+    "alt:tldraw:compat.table.row[1].c[1]": {
+      "h": "af3204b77718",
+      "t": "tldraw 보드를 AFFiNE으로 옮기는 것은 시험하지 않았습니다."
+    },
+    "alt:tldraw:cred[0].text": {
+      "h": "98837f3b91e4",
+      "t": "AFFiNE 보드 그림: 출시 계획은 가상의 자료입니다."
+    },
+    "alt:tldraw:cred[1].text": {
+      "h": "2ecfa3637935",
+      "t": "Excalidraw 출시 계획 클립: 출시 계획은 가상의 자료입니다."
+    },
+    "orig:tldraw:plans": {
+      "h": "50dac0b4cb0e",
+      "t": "tldraw는 웹과 데스크톱 화이트보드를 **무료**로 나열합니다. 무료 계정은 댓글과 저장한 보드 목록을 더합니다. 라이브 제품에 툴킷을 쓰는 개발자에게는 라이선스가 필요합니다. 2026년 12월에 확인했습니다."
+    },
+    "orig:tldraw:guideLink": {
+      "h": "c5fb3f25f142",
+      "t": "tldraw 대안 비교"
+    },
+    "cmp:tldraw:takeaway": {
+      "h": "121669e38407",
+      "t": "**Excalidraw로 전환하세요.** 계정 없이 지금 바로 사람들과 그리고 싶거나, 자신의 제품에 화이트보드를 더하거나, 진짜 연필 느낌을 좋아한다면 그렇습니다.\n\n**AFFiNE을 고르세요.** 보드를 노트와 함께 살게 하고, 문서 여럿을 한 작업공간에 두고, 작업공간 전체를 자신의 서버에서 실행하고 싶다면 그렇습니다(최대 열 명까지 무료). AI는 유료 애드온이며 게스트는 함께 그리려면 계정이 필요합니다.\n\n**tldraw에 남으세요.** 보드를 페이지로 나누거나 사람들이 보기만 할 링크를 자주 보낸다면 그렇습니다. 무료라 도망칠 청구서가 없습니다.\n\n기존 tldraw 보드는 tldraw에서 계속 편집하세요. 그리는 것이 Excalidraw의 전체 일이며 아무도 계정이 필요하지 않습니다. AFFiNE은 서식 텍스트, 영상, 무료 PDF 내보내기도 있어 기능에서 약간 더 낫습니다."
+    },
+    "cmp:tldraw:method": {
+      "h": "1e448d23be6c",
+      "t": "tldraw 보드로 Excalidraw를 시험했습니다. tldraw 자체 호환성은 평가하지 않았으니 종합은 다른 등급에서 옵니다.\n\n2026년 12월 23일에 로그인 없이 브라우저에서 tldraw를 썼습니다. 레이블 붙은 상자 셋을 SVG로 저장했습니다. 메뉴는 PNG도 제공했습니다.\n\nGet이 만드는 Excalidraw 0.18.1 버전을 썼습니다. Open 명령이 시험한 원본 tldraw 보드를 거부해 tldraw 보드 20개를 복사해 Excalidraw에 붙여 넣었습니다. 보드 20개는 공개 도표에서 tldraw에 직접 다시 만들었습니다. 보드 18에 대해서는 tldraw에서 원본을 만들 수 없어 미리 골라 둔 예비본을 썼습니다. 20개 모두 Excalidraw에서 저장하고 다시 열었습니다. 열아홉 개를 tldraw로 다시 붙여 넣어 거기서 확인했습니다. 메뉴가 이미 Excalidraw에서 도형을 잃은 보드 11에 대해 그 단계를 막았습니다. Excalidraw는 tldraw 파일을 열 수 없습니다. Excalidraw Features 등급은 댓글, 저장한 보드 목록, PDF 내보내기에 이제 각각 0.5점을 주기 때문에 C에서 B로 갔습니다. 이 셋은 만든 쪽이 Plus에 파는 것입니다. AI 그리기는 무료 버전이 하루 요청 열 개로 제한해 만점에서 절반으로 떨어졌습니다. 무료 버전은 바뀌지 않았습니다.\n\n인용은 원본 게시글에 링크됩니다. 가격은 각 만든 쪽 자체 페이지에서 왔습니다.\n\nMac에서 AFFiNE 0.27.4로 보드 하나를 만들고 화살표가 따라오는지 상자를 옮겨 봤습니다. 다른 답변은 2026년 12월 24일에 확인한 만든 쪽 문서, 코드, 가격 페이지, 이슈 트래커에서 왔습니다."
+    },
+    "cmp:tldraw:row:arrows.note": {
+      "h": "5461f54aa2b5",
+      "t": "tldraw 가이드는 도형에 화살표를 붙이는 법을 설명합니다. Excalidraw에서는 상자를 옮기면 화살표가 따라옵니다. AFFiNE에서는 화살표도 옮긴 상자를 따라왔습니다."
+    },
+    "cmp:tldraw:row:sticky-notes.note": {
+      "h": "36d39014d835",
+      "t": "셋 모두 스티키 노트 도구가 있습니다."
+    },
+    "cmp:tldraw:row:rich-text.note": {
+      "h": "c0a741a54e6a",
+      "t": "Excalidraw에 대한 열린 요청입니다. Highlight words 모드는 단어 몇 개를 노랗게 표시할 수 있습니다. AFFiNE 텍스트는 굵은 글씨, 목록, 링크를 지원합니다."
+    },
+    "cmp:tldraw:row:frames.note": {
+      "h": "0401c20d61d3",
+      "t": "프레임은 캔버스 일부를 그룹화해 따로 옮기거나 내보내게 합니다. AFFiNE에도 프레임이 있습니다."
+    },
+    "cmp:tldraw:row:images.note": {
+      "h": "8b07c875ca04",
+      "t": "셋 중 어느 캔버스에든 그림을 놓으세요."
+    },
+    "cmp:tldraw:row:live.note": {
+      "h": "11e71fd3d1fa",
+      "t": "tldraw나 Excalidraw에서는 게스트에게 계정이 필요하지 않습니다. AFFiNE에서는 최대 세 사람이 무료 클라우드 작업공간에서 라이브로 함께 그릴 수 있으며 각자에게 계정이 필요합니다."
+    },
+    "cmp:tldraw:row:export-image.note": {
+      "h": "c7729b1f05f9",
+      "t": "tldraw는 SVG를 저장하고, Excalidraw는 PNG와 SVG를 제공하며, AFFiNE 편집기 내보내기는 보드의 PNG를 저장합니다."
+    },
+    "cmp:tldraw:row:pen.note": {
+      "h": "f10ef5e343f2",
+      "t": "Excalidraw 코드에는 프리핸드 선용 압력 설정이 포함됩니다. AFFiNE도 마찬가지입니다."
+    },
+    "cmp:tldraw:row:pages.note": {
+      "h": "a85eb498aa17",
+      "t": "Excalidraw에 대한 열린 요청입니다. 대신 주제마다 프레임을 쓰고 Present frames 모드로 넘어가세요. AFFiNE은 보드 파일 안에 페이지가 아니라 한 작업공간에 별도 문서를 여럿 둡니다."
+    },
+    "cmp:tldraw:row:any-color.note": {
+      "h": "3231367c0299",
+      "t": "tldraw에는 정해진 팔레트가 있습니다. Excalidraw는 색상 코드를 받습니다. AFFiNE 도형 색상 선택기는 맞춤 색상을 받습니다."
+    },
+    "cmp:tldraw:row:libraries.note": {
+      "h": "5075e104ca54",
+      "t": "Excalidraw에는 사용자가 만든 큰 공개 모음이 있습니다. tldraw는 자체 모음을 아직 만드는 중입니다. AFFiNE은 공개 도형 집합 라이브러리가 아니라 복제할 완성 보드 템플릿을 제공합니다."
+    },
+    "cmp:tldraw:row:comments.note": {
+      "h": "3526f0ba689e",
+      "t": "Excalidraw는 댓글을 Plus에 둡니다. AFFiNE에서는 먼저 동기화를 켜세요."
+    },
+    "cmp:tldraw:row:view-only.note": {
+      "h": "e27b68c11c6a",
+      "t": "tldraw 보기 전용 링크는 나중 편집을 반영합니다. 무료 Excalidraw는 고정 사본을 보냅니다. AFFiNE은 링크가 있는 누구나 로그아웃 상태에서 공유 페이지를 보게 합니다."
+    },
+    "cmp:tldraw:row:board-list.note": {
+      "h": "c8d1d103b5e2",
+      "t": "무료 Excalidraw는 브라우저에 그림 하나를 둡니다. Plus는 무제한 그림과 폴더를 더합니다. AFFiNE은 기기나 클라우드 작업공간에 문서와 보드를 나열합니다."
+    },
+    "cmp:tldraw:row:export-pdf.note": {
+      "h": "96bbcf9c0a7a",
+      "t": "tldraw에 대한 열린 요청입니다. Excalidraw는 Plus에 그 기능을 둡니다. AFFiNE은 PDF로 저장하지만 페이지는 편집 가능한 도형이 아닌 보드 그림을 담습니다."
+    },
+    "cmp:tldraw:row:mermaid.note": {
+      "h": "d45491b9c4ad",
+      "t": "Mermaid 텍스트를 tldraw나 Excalidraw에 붙여 넣어 결과를 편집하세요. AFFiNE은 코드 블록에 Mermaid 미리보기를 보여 주며 옮길 수 있는 상자는 아닙니다."
+    },
+    "cmp:tldraw:row:videos.note": {
+      "h": "910a17f132c5",
+      "t": "Excalidraw에 대한 열린 요청입니다. AFFiNE은 캔버스에서 작은 영상 파일을 재생합니다."
+    },
+    "cmp:tldraw:row:web-embeds.note": {
+      "h": "38eb23096e4d",
+      "t": "셋 모두 지원 사이트 링크를 라이브 창으로 바꿉니다. AFFiNE은 YouTube와 Figma 같은 웹 페이지도 임베드합니다."
+    },
+    "cmp:tldraw:row:ai.note": {
+      "h": "570248a9ef91",
+      "t": "Excalidraw에는 내장됐으며 하루 무료 요청 열 개가 있습니다. Plus는 더 허용합니다. tldraw는 ChatGPT 같은 자신의 AI 앱을 통해 합니다. AFFiNE AI는 문서와 화이트보드용 유료 애드온입니다."
+    },
+    "cmp:tldraw:row:agents.note": {
+      "h": "c08732215459",
+      "t": "에이전트는 무료로 tldraw 보드를 열고 편집할 수 있습니다. Excalidraw 무료 연결은 새 그림을 만들고 저장한 것에 닿으려면 Plus가 필요합니다. AFFiNE은 AI 에이전트가 캔버스에 블록을 만들게 하지만 아직 어디에 둘지는 고를 수 없습니다."
+    },
+    "cmp:tldraw:row:encrypted.note": {
+      "h": "0452cecfe56b",
+      "t": "Excalidraw는 라이브 세션을 종단 간 암호화합니다. tldraw는 웹사이트에 대해 이를 약속하지 않지만 데스크톱 앱은 파일을 자신의 컴퓨터에 둡니다. AFFiNE에서는 컴퓨터 파일 암호화가 아직 열린 요청입니다."
+    },
+    "cmp:tldraw:row:offline.note": {
+      "h": "592a12497da3",
+      "t": "오프라인 작업에는 tldraw가 데스크톱 앱을 제공합니다. Excalidraw 만든 쪽은 웹 앱이 오프라인으로 동작한다고 말합니다. AFFiNE 데스크톱 앱은 기기 파일로 오프라인 동작합니다."
+    },
+    "cmp:tldraw:row:no-account.note": {
+      "h": "e34bd903ad9c",
+      "t": "tldraw와 Excalidraw는 빈 캔버스로 바로 열립니다. AFFiNE 무료 데스크톱 앱은 계정 없이 로컬 작업공간에서 그립니다. 웹 앱은 로그인을 요구합니다."
+    },
+    "cmp:tldraw:row:live-no-account.note": {
+      "h": "a6f6eca9dd47",
+      "t": "tldraw 웹사이트는 소유자 로그인이 필요합니다. 데스크톱 앱은 계정 없이 같은 네트워크 사람들과 공유할 수 있습니다. AFFiNE에서는 사람들이 이메일로 클라우드 작업공간에 가입해 계정이 필요합니다."
+    },
+    "cmp:tldraw:row:self-host.note": {
+      "h": "6b0a2edbaa90",
+      "t": "tldraw 서버에는 라이브 그리기가 포함되지만 90일 키가 있는 초기 미리보기입니다. Excalidraw 서버는 영구 무료이지만 라이브 그리기를 빠뜨립니다. AFFiNE 서버는 직접 설치하는 별도 에디션입니다. 최대 열 명까지 무료입니다."
+    },
+    "cmp:tldraw:row:in-product.note": {
+      "h": "ccb39b2c8e6d",
+      "t": "Excalidraw는 어떤 제품에서도 무료입니다. tldraw는 제품이 라이브가 되면 라이선스가 필요하지만 비상업 프로젝트에는 무료 라이선스를 줄 수 있습니다. AFFiNE 편집기는 MIT 라이선스이지만 서버 코드와 네이티브 데스크톱 코드 일부는 AFFiNE 자체 라이선스를 씁니다."
+    },
+    "cmp:tldraw:fb[0].love": {
+      "h": "e9007bba8160",
+      "t": "**사람들은 tldraw에서 그리기 시작하는 속도와** 펜과 잘 동작하는 것을 좋아합니다. 두 사람은 코딩 에이전트와 캔버스 공유를 설명합니다."
+    },
+    "cmp:tldraw:fb[0].miss": {
+      "h": "5fb1c0581b84",
+      "t": "**오래된 작업을 찾고 유지하는 것이 아픈 곳입니다.** 어떤 사람들은 보드를 잃었고, 한 사람은 방금 계정을 만들었습니다."
+    },
+    "cmp:tldraw:fb[0].q[0].text": {
+      "h": "f0eec77a2590",
+      "t": "이런 종류 스케치에 편안하고 가깝게 느껴지는 거의 손으로 그린 듯한 느낌이 있습니다."
+    },
+    "cmp:tldraw:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:tldraw:fb[0].q[1].text": {
+      "h": "799805cf69d4",
+      "t": "훌륭한 펜과 터치 지원입니다."
+    },
+    "cmp:tldraw:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tldraw:fb[0].q[2].text": {
+      "h": "a345b61d8c0b",
+      "t": "tldraw를 좋아하지만 북마크하지 않은 프로젝트를 찾으려고 웹 기록을 뒤진 게 한 번 이상임을 인정합니다"
+    },
+    "cmp:tldraw:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:tldraw:fb[0].q[3].text": {
+      "h": "b09ae8c9ab0f",
+      "t": "tldraw가 점점 더 중앙집중화되고 특별 라이선스가 필요한 이유는 무엇인가요..."
+    },
+    "cmp:tldraw:fb[0].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:tldraw:fb[1].love": {
+      "h": "bf2f8768eace",
+      "t": "**사람들은 Excalidraw에서 생각할 것이 얼마나 적은지 좋아합니다.** 어떤 사람들은 스케치한 스타일을 좋아합니다."
+    },
+    "cmp:tldraw:fb[1].miss": {
+      "h": "33e93e1c0687",
+      "t": "**어떤 사람들은 자라서 벗어납니다.** 다른 사람들은 그림 추적을 힘들어합니다. 한 사람은 모습이 고객에게 너무 가볍게 느껴져 draw.io로 전환했습니다."
+    },
+    "cmp:tldraw:fb[1].q[0].text": {
+      "h": "60cde23deafd",
+      "t": "도표 스케치할 때 그 작은 도구 집합과 기본 색상은 저에게 완벽합니다"
+    },
+    "cmp:tldraw:fb[1].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:tldraw:fb[1].q[1].text": {
+      "h": "0cf117bb5964",
+      "t": "excalidraw를 많이 쓰는데 다른 그림 관리하기 어렵습니다."
+    },
+    "cmp:tldraw:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:tldraw:fb[1].q[2].text": {
+      "h": "80c2dff53313",
+      "t": "매우 비전문적으로 보여 고객-facing 도표를 그려야 한다면 도구 단절이 생깁니다"
+    },
+    "cmp:tldraw:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "gr:alternatives/tldraw:Excalidraw:Development.s": {
+      "h": "f82d7b4ce3c8",
+      "t": "찾은 날짜 찍힌 출시는 Excalidraw 그림 라이브러리와 유료 서비스를 다루어 무료 웹 앱 날짜 기록이 없습니다."
+    },
+    "gr:alternatives/tldraw:Excalidraw:Development.st": {
+      "h": "987258b91c64",
+      "t": "날짜 찍힌 출시 없음"
+    },
+    "gr:alternatives/tldraw:Excalidraw:Performance.s": {
+      "h": "6d63002788d1",
+      "t": "속도에 대해 Excalidraw와 tldraw를 평가하지 않았습니다. 도형 995개 보드 시험 실행에서 두 앱 모두 모든 작업을 0.5초 미만에 끝내 공정한 등급에는 너무 빨랐습니다."
+    },
+    "gr:alternatives/tldraw:Excalidraw:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
+    },
+    "gr:alternatives/tldraw:tldraw:Compatibility.s": {
+      "h": "d5deac8cfaf7",
+      "t": "Excalidraw를 시험하려고 tldraw 자체 보드를 썼고 tldraw 자체는 그것으로 평가하지 않았습니다."
+    },
+    "gr:alternatives/tldraw:tldraw:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "시험하지 않음"
+    },
+    "gr:alternatives/tldraw:tldraw:Development.s": {
+      "h": "9d63f72d1652",
+      "t": "찾은 릴리스 노트는 개발자 도구를 다루어 tldraw 웹 앱이 언제 바뀌었는지 말해 주지 못합니다."
+    },
+    "gr:alternatives/tldraw:tldraw:Development.st": {
+      "h": "987258b91c64",
+      "t": "날짜 찍힌 출시 없음"
+    },
+    "gr:alternatives/tldraw:tldraw:Performance.s": {
+      "h": "6d63002788d1",
+      "t": "속도에 대해 Excalidraw와 tldraw를 평가하지 않았습니다. 도형 995개 보드 시험 실행에서 두 앱 모두 모든 작업을 0.5초 미만에 끝내 공정한 등급에는 너무 빨랐습니다."
+    },
+    "gr:alternatives/tldraw:tldraw:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
+    },
+    "gr:alternatives/tldraw:AFFiNE:Compatibility.s": {
+      "h": "b74b76c3f995",
+      "t": "2026년 12월 24일에 AFFiNE을 더했고 보드가 tldraw와 Excalidraw 사이에서 어떻게 넘어오는지는 시험하지 않았습니다."
+    },
+    "gr:alternatives/tldraw:AFFiNE:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "시험하지 않음"
+    },
+    "gr:alternatives/tldraw:AFFiNE:Performance.s": {
+      "h": "4c109e9b63e8",
+      "t": "가져오기 목록에 tldraw 보드 항목이 없어 AFFiNE을 측정하지 않았습니다."
+    },
+    "gr:alternatives/tldraw:AFFiNE:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "시험하지 않음"
+    }
+  }
+}

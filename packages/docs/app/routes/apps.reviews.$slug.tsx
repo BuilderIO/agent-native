@@ -5,9 +5,11 @@ import {
   type MetaFunction,
 } from "react-router";
 
-import { reviewFor } from "../components/store-site/guides";
+import { DEFAULT_DOCS_LOCALE } from "../components/docs-locale";
+import { reviewFor, reviewOriginal } from "../components/store-site/guides";
 import { makerWindows } from "../components/store-site/guides/maker-windows";
 import { searchTitles } from "../components/store-site/search-titles";
+import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { StoreReview } from "../components/store-site/store-review";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { socialCard } from "../lib/social-card.server";
@@ -26,7 +28,13 @@ export function loader({
   const review = reviewFor(params.slug);
   if (!review || !storeRequestEnabled(request))
     return data(null, { status: 404 });
-  return { ...reviewReport(review), card: socialCard(review.path) };
+  return {
+    ...reviewReport(review),
+    original: reviewOriginal(review),
+    questions: undefined as ReturnType<typeof questionsFor>,
+    locale: DEFAULT_DOCS_LOCALE,
+    card: socialCard(review.path),
+  };
 }
 
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {

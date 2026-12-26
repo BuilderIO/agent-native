@@ -1,0 +1,476 @@
+{
+  "units": {
+    "rev:zettlr:title": {
+      "h": "be1fb14f677b",
+      "t": "Reseña de Zettlr: ¿es una buena alternativa gratuita a Typora para escribir textos largos en 2027?"
+    },
+    "rev:zettlr:desc": {
+      "h": "9f53ade27fd8",
+      "t": "Zettlr es una aplicación de escritura gratuita y de código abierto para artículos, tesis y libros, con citas, capítulos y notas enlazadas en un mismo lugar. Antes de exportar a Word o PDF, compruebe qué hace con los nombres de las notas enlazadas."
+    },
+    "rev:zettlr:edition": {
+      "h": "2a1a6275fbc2",
+      "t": "Probado en diciembre de 2026 · Zettlr 4.11.1 · En Mac y Linux"
+    },
+    "rev:zettlr:intro": {
+      "h": "d19b1bd6ec65",
+      "t": "Zettlr es un editor de Markdown gratuito para trabajos largos, con herramientas para citas, capítulos, notas enlazadas y archivos de Word."
+    },
+    "rev:zettlr:v.intro": {
+      "h": "66b6c0f4c90b",
+      "t": "**Zettlr se gana su sitio cuando un borrador empieza a convertirse en capítulos y bibliografía.** Puede guardar cada capítulo en su propio archivo y consultar una fuente sin salir de la página.\n\nPara un texto breve, Typora le ofrece menos ajustes en los que pensar. En Zettlr, empiece por activar el guardado automático."
+    },
+    "rev:zettlr:v.good[0]": {
+      "h": "4ca1a15eeadf",
+      "t": "**Citar una fuente lleva solo unas pocas letras.** Escriba @ y parte de un nombre, elija el libro y Zettlr creará la lista de referencias. La guía de Zettlr explica cómo usar una biblioteca guardada desde Zotero. Typora no tiene integración propia con Zotero."
+    },
+    "rev:zettlr:v.good[1]": {
+      "h": "c2a219f04f04",
+      "t": "**Los capítulos separados se convierten en un solo documento.** La guía explica que debe añadirlos a un proyecto, elegir el orden y guardarlos todos como un único archivo."
+    },
+    "rev:zettlr:v.good[2]": {
+      "h": "9f9c087c3f99",
+      "t": "**Al editar los títulos, el resto del texto quedó intacto.** En Linux, los archivos guardados conservaron todas las palabras, aunque en pantalla se vieran distintas."
+    },
+    "rev:zettlr:v.bad[0]": {
+      "h": "feda4e11a620",
+      "t": "**El guardado automático está desactivado al principio.** Un cierre forzado en Linux hace que se pierdan los cambios sin guardar. Active el guardado automático antes de escribir nada."
+    },
+    "rev:zettlr:v.bad[1]": {
+      "h": "df52c81abfa8",
+      "t": "**Los nombres enlazados pueden desaparecer del documento final.** El código de Zettlr muestra que los ajustes predeterminados eliminan por completo al exportar los enlaces escritos como [[nombre de nota]]. Los ajustes también incluyen una opción llamada “Unlink internal links”. Lea el documento final antes de enviarlo."
+    },
+    "rev:zettlr:v.bad[2]": {
+      "h": "09f19f01898c",
+      "t": "**La maquetación para imprimir requiere configuración adicional.** La guía de Zettlr recomienda usar un programa aparte llamado LaTeX para crear un PDF con el diseño de un artículo impreso."
+    },
+    "rev:zettlr:choice": {
+      "h": "644461021962",
+      "t": "Una alternativa gratuita a Typora para artículos, tesis y libros"
+    },
+    "rev:zettlr:reason": {
+      "h": "b282e5afbd83",
+      "t": "Zettlr reúne notas, fuentes y capítulos en un mismo lugar de forma gratuita. **Para una tesis, un artículo o un libro, permite gestionar citas, notas enlazadas y exportar todo como un único documento.**"
+    },
+    "rev:zettlr:win.alt": {
+      "h": "9b075bec38c7",
+      "t": "Zettlr con un capítulo sobre Hokusai abierto, sus archivos a la izquierda y sus títulos a la derecha"
+    },
+    "rev:zettlr:slides[0].alt": {
+      "h": "a24591b47481",
+      "t": "Búsqueda de Zettlr en notas ficticias sobre ferris, con los resultados en una lista."
+    },
+    "rev:zettlr:slides[0].clip.alt": {
+      "h": "a24591b47481",
+      "t": "Búsqueda de Zettlr en notas ficticias sobre ferris, con los resultados en una lista."
+    },
+    "rev:zettlr:slides[1].alt": {
+      "h": "7aa92377f0e7",
+      "t": "Zettlr con una búsqueda de la palabra mountain, que muestra seis coincidencias en cuatro capítulos"
+    },
+    "rev:zettlr:slides[2].alt": {
+      "h": "594e11fde203",
+      "t": "Zettlr con un capítulo abierto, que muestra una tabla de niveles de agua en cinco lugares"
+    },
+    "rev:zettlr:slides[3].alt": {
+      "h": "e6ffe88f1eeb",
+      "t": "Zettlr con un dibujo, un diagrama y un anillo que muestra 46 de 50 palabras escritas"
+    },
+    "rev:zettlr:headline": {
+      "h": "9159c1df80c5",
+      "t": "¿Qué tal se compara Zettlr con Typora?"
+    },
+    "rev:zettlr:body": {
+      "h": "75b446045dde",
+      "t": "La página en sí resulta familiar. **Zettlr muestra los encabezados, las imágenes y las tablas a medida que escribe, pero algunos símbolos siguen a la vista y algunas tablas aparecen como texto sin formato.**\n\nLo que rodea la página es distinto. Zettlr puede mostrar sus archivos a un lado, un esquema al otro y una fila de botones arriba.\n\nTiene un modo sin distracciones para ocultarlos cuando quiera. Typora le deja casi a solas con sus palabras desde el principio."
+    },
+    "rev:zettlr:result": {
+      "h": "8d07fd684fed",
+      "t": "El esquema resulta útil cuando necesita saltar entre secciones de un capítulo largo. Para una sola página, quizá prefiera la vista más sencilla de Typora."
+    },
+    "rev:zettlr:snag": {
+      "h": "2c1e9bc09201",
+      "t": "Compruebe una página con una tabla complicada antes de trasladar una carpeta entera. Zettlr puede conservar el archivo intacto y aun así dificultar su lectura."
+    },
+    "rev:zettlr:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funciones"
+    },
+    "rev:zettlr:tradeoff": {
+      "h": "04fa92e8f354",
+      "t": "**Zettlr lleva ventaja si su borrador final va a pasar a un editor en Word.** Incluye Pandoc, el programa que Typora le pide instalar por separado para exportar a Word. Para un PDF maquetado, la guía de Zettlr recomienda añadir LaTeX."
+    },
+    "rev:zettlr:takeaway": {
+      "h": "8e7ad4de2026",
+      "t": "**Elija Zettlr si está escribiendo una tesis, un artículo o un libro, o si guarda notas que se refieren unas a otras.** Quédese con Typora si suele escribir páginas sueltas y quiere ver lo mínimo posible en pantalla."
+    },
+    "rev:zettlr:method[0][0]": {
+      "h": "26a1c2e88350",
+      "t": "Usamos Zettlr 4.11.1 en diciembre de 2026, en un Mac y en Linux (Debian 13). En el Mac abrimos una guía de cuatro capítulos, la buscamos y consultamos la ventana de exportación."
+    },
+    "rev:zettlr:method[1][0]": {
+      "h": "b168687e489c",
+      "t": "En Linux escribimos cuatro capítulos breves, editamos una tabla, citamos libros de un archivo pequeño que creamos y enlazamos notas. También probamos una nota al pie, una fórmula, un diagrama, el esquema, dos aspectos visuales y el recuento diario de palabras. El resto de la tabla de funciones se basa en las guías o el código de cada aplicación. También forzamos el cierre de Zettlr dos veces. Para comprobar los archivos, añadimos dos palabras a un título en cada uno de 20 archivos Markdown públicos, guardamos cada archivo y comparamos el texto con un script. No editamos las tablas de esos archivos. Editamos 20 archivos, pero contamos 18. Dos son traducciones al chino y al árabe de otro, una introducción a Vue. Uno de los 18 solo contiene una muestra breve de nota al pie. Un archivo superó la prueba si se veía bien en Zettlr y la copia guardada se abría en Typora con nuestra edición y sin problemas nuevos. También abrimos cada original en la versión de prueba gratuita de Typora 1.14.18 en un Mac, cambiamos su primer título, lo guardamos y volvimos a abrirlo. Contamos los fallos visibles, como texto que faltaba o era incorrecto, tablas, enlaces y código, incluso cuando Typora mostraba los mismos fallos. No contamos diferencias de fuentes, colores o espaciado, imágenes que no venían con el archivo o que no podían cargarse en línea, ajustes de imagen como {width=200px}, ni marcas específicas de sitios web como los cuadros :::, que GitHub también muestra como texto sin formato. Los modelos de IA evaluaron nuestras capturas de pantalla. Después de la primera ronda acordamos cómo tratar esas imágenes, ajustes y marcas, y luego otros modelos de IA volvieron a evaluar el archivo afectado en Typora sin ver los resultados anteriores. En Zettlr, ese archivo no superó la prueba porque el HTML aparecía como texto, así que no volvimos a evaluarlo. En la copia guardada por Zettlr y abierta de nuevo en Typora, solo contamos los cambios. Linux puede comportarse de forma distinta a un Mac, sobre todo al cerrar Zettlr o cuando otro programa modifica un archivo."
+    },
+    "rev:zettlr:method[2][0]": {
+      "h": "b2af9c4d52a9",
+      "t": "No conectamos Zotero directamente. No encontramos el mapa de enlaces que describe la guía de Zettlr. No tenemos resultados propios sobre archivos PDF, páginas web, documentos de Word o diapositivas guardados desde Zettlr. Lo que decimos sobre ellos se basa en sus guías y su código. Las sugerencias de ortografía funcionaron, pero no vimos ninguna para dos frases con errores gramaticales. En un Mac abrimos un plan de exposición en la versión de prueba gratuita de Typora 1.14.18."
+    },
+    "rev:zettlr:compat.heading": {
+      "h": "730e72d3dd2b",
+      "t": "¿Puede Zettlr abrir mis archivos de Typora?"
+    },
+    "rev:zettlr:compat.body": {
+      "h": "c417056ca4d5",
+      "t": "**Revise sus imágenes, tablas, fórmulas y diagramas antes de cambiarse.** En Linux, Zettlr mostró algunas tablas como texto sin formato y, en un archivo, también faltaba un diagrama o aparecía dibujado encima del de al lado.\n\nNinguna de las dos apps sincroniza por sí sola, así que guarde su carpeta en Dropbox o iCloud si usa dos ordenadores."
+    },
+    "rev:zettlr:compat.evidence": {
+      "h": "5f308f9e2c37",
+      "t": "La guía de Zettlr sobre espacios de trabajo"
+    },
+    "rev:zettlr:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Lo que se lleva"
+    },
+    "rev:zettlr:compat.table.takeaway": {
+      "h": "771bb46c5ccc",
+      "t": "Lea el documento final antes de enviarlo, sobre todo en los lugares donde debería aparecer el nombre de una nota enlazada dentro de una frase."
+    },
+    "rev:zettlr:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:zettlr:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué puede esperar"
+    },
+    "rev:zettlr:compat.table.row[0].c[0]": {
+      "h": "3531a76a9af2",
+      "t": "3 de 18 superaron la prueba en Linux"
+    },
+    "rev:zettlr:compat.table.row[0].c[1]": {
+      "h": "a6cf2e448096",
+      "t": "Ambas usan archivos Markdown normales, así que no hay nada que convertir y Typora puede seguir abriéndolos. En Linux, 3 de 18 archivos públicos superaron la prueba en Zettlr. Typora abrió correctamente 7 de ellos. El tema de Typora no se conserva."
+    },
+    "rev:zettlr:compat.table.row[1].c[0]": {
+      "h": "8076713c53ab",
+      "t": "Se muestra como código en Linux"
+    },
+    "rev:zettlr:compat.table.row[1].c[1]": {
+      "h": "b50ae67b5d47",
+      "t": "La guía de Zettlr dice que ese tipo de código no funciona en un documento de Word ni en un PDF. Reescríbalo como una imagen Markdown normal y mantenga todas las imágenes en su sitio junto al texto."
+    },
+    "rev:zettlr:compat.table.row[2].c[0]": {
+      "h": "d60c40f461cf",
+      "t": "Los ajustes predeterminados eliminan los enlaces y los nombres"
+    },
+    "rev:zettlr:compat.table.row[2].c[1]": {
+      "h": "4e3deada7d9e",
+      "t": "El código de Zettlr muestra que los ajustes predeterminados eliminan por completo al exportar los enlaces escritos como [[nombre de nota]]."
+    },
+    "rev:zettlr:story:citations-in-zettlr.heading": {
+      "h": "92cc7df4b477",
+      "t": "¿Zettlr funciona con Zotero?"
+    },
+    "rev:zettlr:story:citations-in-zettlr.body": {
+      "h": "6bf663a9f97b",
+      "t": "**Sí, y es una buena razón para elegir Zettlr para una tesis.** Escriba @ y parte de un nombre para que aparezca un libro y, después, pulse Tab para añadirlo.\n\nLos libros que ha citado aparecen junto a su página, y la guía de Zettlr indica que, al exportar, la lista final se presenta con el estilo de su centro o revista. Typora no tiene integración propia con Zotero.\n\n**Zotero requiere algo de configuración previa.** Guarde su biblioteca en un archivo; si quiere, el complemento gratuito de Zotero llamado Better BibTeX puede mantenerlo actualizado al elegir “Keep updated”.\n\nProbamos las sugerencias en Linux con un archivo pequeño de libros, no con Zotero. Mientras escribe, las citas siempre tienen el mismo aspecto, así que exporte una página pronto para comprobar el estilo."
+    },
+    "rev:zettlr:story:citations-in-zettlr.img[0].alt": {
+      "h": "26a94bbb8bcd",
+      "t": "Zettlr con un capítulo que cita dos libros y los dos libros en la lista de References que aparece al lado"
+    },
+    "rev:zettlr:story:citations-in-zettlr.credit[0]": {
+      "h": "31a928772f37",
+      "t": "Cómo funcionan las citas"
+    },
+    "rev:zettlr:story:citations-in-zettlr.credit[1]": {
+      "h": "6c0e060cf59d",
+      "t": "Configurar Zotero"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.heading": {
+      "h": "998bb04d16cc",
+      "t": "¿Puede Zettlr convertir los capítulos en un solo documento?"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.body": {
+      "h": "20d17ea8e482",
+      "t": "**La guía de Zettlr explica cómo crear un libro a partir de una carpeta de capítulos.** Elija los archivos y su orden en un proyecto.\n\nPuede excluir notas y borradores anteriores aunque estén en la misma carpeta. Si cambia el nombre de un capítulo o añade otro, actualice la lista a mano.\n\nConsultamos la ventana de exportación en un Mac, pero no exportamos un libro terminado. Los usuarios de Typora han pedido una forma de combinar archivos, y la solicitud sigue abierta."
+    },
+    "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Zettlr en Preview con cuatro capítulos a la izquierda y el índice del capítulo abierto a la derecha"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "Cómo configurar un proyecto en Zettlr"
+    },
+    "rev:zettlr:story:notes-in-zettlr.heading": {
+      "h": "a4b220dd5433",
+      "t": "¿Puedo enlazar y buscar mis notas en Zettlr?"
+    },
+    "rev:zettlr:story:notes-in-zettlr.body": {
+      "h": "ab6d302d402d",
+      "t": "**Sí, y va bien para notas que se refieren unas a otras.** Una búsqueda abarca toda una carpeta y muestra las palabras que rodean cada coincidencia.\n\nTypora también busca en una carpeta. Zettlr añade etiquetas, una lista de notas relacionadas y enlaces escritos como [[note name]]; su guía también explica cómo ver un mapa de las conexiones entre notas.\n\nLa guía también explica cómo abrir una carpeta de Obsidian.\n\n**Compruebe los nombres enlazados al exportar.** El código de Zettlr muestra que la configuración predeterminada los elimina por completo, así que una frase que usa el nombre de una nota puede acabar con un hueco.\n\nSegún el código, una opción llamada “Unlink internal links” elimina solo los corchetes. No la hemos probado.\n\n**Cierre un archivo antes de cambiarlo en otro sitio.** Si cambia un archivo en otro programa mientras está abierto en Zettlr (Linux), el texto antiguo permanece en pantalla hasta que vuelva a abrirlo.\n\nUna persona dice que Zettlr “always crashing” cuando pasa esto."
+    },
+    "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
+      "h": "7aa92377f0e7",
+      "t": "Zettlr con una búsqueda de la palabra mountain, que muestra seis coincidencias en cuatro capítulos"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[0]": {
+      "h": "600974f68c2a",
+      "t": "Fuji rojo de Katsushika Hokusai, The Metropolitan Museum of Art"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[1]": {
+      "h": "7bcb1c069a11",
+      "t": "Tormenta bajo el monte Fuji de Katsushika Hokusai, The Metropolitan Museum of Art"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[2]": {
+      "h": "5cd827dd2456",
+      "t": "Notas relacionadas"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[3]": {
+      "h": "ce754768b66a",
+      "t": "El mapa de enlaces"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[4]": {
+      "h": "55c503b602fa",
+      "t": "Qué hacen los ajustes predeterminados con los nombres enlazados"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[5]": {
+      "h": "f0793b359009",
+      "t": "El ajuste de los nombres enlazados"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[6]": {
+      "h": "2d7522266592",
+      "t": "Usar Zettlr con Obsidian"
+    },
+    "rev:zettlr:story:notes-in-zettlr.credit[7]": {
+      "h": "4273eadb71ce",
+      "t": "La app se bloquea cuando cambia un archivo"
+    },
+    "rev:zettlr:story:learning-zettlr.heading": {
+      "h": "efbdaf0dedce",
+      "t": "¿Qué debería configurar antes de empezar un borrador largo?"
+    },
+    "rev:zettlr:story:learning-zettlr.body": {
+      "h": "97a6f4930c92",
+      "t": "**Active primero el guardado automático.** Viene desactivado y, en dos ocasiones en Linux, perdimos una frase nueva al forzar el cierre de Zettlr.\n\nDurante nuestra prueba en Linux no se cerró inesperadamente por sí solo. Una persona usuaria de Mac informó de nueve cierres inesperados en las versiones 4.7 y 4.8, algunos a los 15 minutos de abrir la app.\n\nLos dos últimos, en octubre de 2026, ocurrieron al escribir en un capítulo con unas 300 imágenes. El informe sigue abierto.\n\n**Pruebe un capítulo en el formato que vaya a entregar.** Las guías de Zettlr indican que una página web, un documento de Word o un PDF sencillo no requieren software adicional.\n\nPara un PDF maquetado como un artículo impreso, normalmente necesitará un programa gratuito llamado LaTeX."
+    },
+    "rev:zettlr:story:learning-zettlr.img[0].alt": {
+      "h": "73aebc2b5b4d",
+      "t": "Zettlr con la ventana de exportación abierta sobre un capítulo, entre la lista de archivos y el esquema"
+    },
+    "rev:zettlr:story:learning-zettlr.credit[0]": {
+      "h": "eb2617e5ae8c",
+      "t": "Configurar LaTeX"
+    },
+    "rev:zettlr:story:learning-zettlr.credit[1]": {
+      "h": "945a0514c997",
+      "t": "El informe de los nueve bloqueos"
+    },
+    "rev:zettlr:qa[0][0]": {
+      "h": "b85a79b8776b",
+      "t": "¿Zettlr es gratis?"
+    },
+    "rev:zettlr:qa[0][1]": {
+      "h": "824acdd64e9e",
+      "t": "Sí. Es gratis y de código abierto, sin funciones de pago. Typora cuesta $14.99 en un único pago, antes de impuestos, después de una prueba gratuita de 15 días."
+    },
+    "rev:zettlr:qa[0][2]": {
+      "h": "56ccbd7dbab0",
+      "t": "Zettlr en GitHub"
+    },
+    "rev:zettlr:qa[1][0]": {
+      "h": "187afa69dc6e",
+      "t": "¿Zettlr sigue recibiendo actualizaciones?"
+    },
+    "rev:zettlr:qa[1][1]": {
+      "h": "aaf5b70e7bed",
+      "t": "Sí, casi todos los meses. La versión 4.11.1 salió el 11 de diciembre de 2026. Corrigió un fallo de seguridad, igual que la 4.11.0, así que mantén Zettlr actualizado. Ya no funciona en macOS 12."
+    },
+    "rev:zettlr:qa[1][2]": {
+      "h": "c20d93274603",
+      "t": "Versiones de Zettlr"
+    },
+    "rev:zettlr:qa[2][0]": {
+      "h": "3c8cc4eab5f1",
+      "t": "¿Zettlr puede guardar un documento de Word?"
+    },
+    "rev:zettlr:qa[2][1]": {
+      "h": "82621a8beca2",
+      "t": "Sí. Las guías de Zettlr indican que puede guardar archivos de Word sin instalar programas adicionales y también convertirlos a Markdown."
+    },
+    "rev:zettlr:qa[2][2]": {
+      "h": "1cc9661db595",
+      "t": "La guía de Zettlr sobre archivos de Word"
+    },
+    "rev:zettlr:qa[3][0]": {
+      "h": "4060fe2fbb84",
+      "t": "¿Zettlr puede abrir mis notas de Obsidian?"
+    },
+    "rev:zettlr:qa[3][1]": {
+      "h": "da0e0b61f504",
+      "t": "Sí, abriendo la misma carpeta. Las imágenes enlazadas con el método propio de Obsidian no aparecerán hasta que cambies esos enlaces al formato estándar. Una opción de Obsidian lo hace con los enlaces nuevos. Los complementos de Obsidian no se transfieren."
+    },
+    "rev:zettlr:qa[3][2]": {
+      "h": "82efeff86b6d",
+      "t": "Pasarse desde Obsidian"
+    },
+    "rev:zettlr:qa[4][0]": {
+      "h": "42034bc961a1",
+      "t": "¿Zettlr funciona en un móvil o una tableta?"
+    },
+    "rev:zettlr:qa[4][1]": {
+      "h": "e72a07660b08",
+      "t": "No. Está disponible para Mac, Windows y Linux. Tus notas son archivos normales, así que puedes abrirlas en otra app en el móvil si sincronizas la carpeta."
+    },
+    "rev:zettlr:qa[4][2]": {
+      "h": "962eadf45f14",
+      "t": "Descargas de Zettlr"
+    },
+    "rev:zettlr:rep:fb[0].love": {
+      "h": "db8405d96e6c",
+      "t": "**Escribir una tesis.** Una persona usó Zettlr para toda su tesis de máster. Otra se pasó desde Typora y le gustó que Zettlr fuera gratis y de código abierto."
+    },
+    "rev:zettlr:rep:fb[0].miss": {
+      "h": "a709e091b704",
+      "t": "**Mantener actualizados los archivos abiertos.** Una persona informa de bloqueos cuando otro programa modifica un archivo abierto. Una persona que llevaba años usándolo se pasó a Obsidian."
+    },
+    "rev:zettlr:rep:fb[0].q[0].text": {
+      "h": "5bd30bc708b6",
+      "t": "Antes usaba Typora, pero ahora uso Zettlr. Es gratis en todas las plataformas de escritorio y de código abierto."
+    },
+    "rev:zettlr:rep:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:zettlr:rep:fb[0].q[1].text": {
+      "h": "7e1713464ce9",
+      "t": "Lo usé exclusivamente para escribir mi tesis de máster y me convenció."
+    },
+    "rev:zettlr:rep:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:zettlr:rep:fb[0].q[2].text": {
+      "h": "dc21fc51d117",
+      "t": "Me gusta mucho Zettlr, pero se me bloquea constantemente cuando Markdown cambia en segundo plano y el documento está abierto."
+    },
+    "rev:zettlr:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:zettlr:rep:fb[0].q[3].text": {
+      "h": "1107b8ad7c0e",
+      "t": "Usé mucho Zettlr durante unos años, pero desde entonces me he pasado a Obsidian y no he mirado atrás."
+    },
+    "rev:zettlr:rep:fb[0].q[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:zettlr:note:citations": {
+      "h": "dd263e30ba6f",
+      "t": "En Zettlr, primero guardas tu biblioteca de Zotero en un archivo. Typora no incluye ninguna función para ello. Hay un complemento gratuito llamado typora-plugin-zotero pensado para conectar Typora con Zotero. Necesita un sistema de complementos independiente y un complemento de Zotero llamado Better BibTeX, y ambos hay que configurarlos manualmente. No lo hemos probado."
+    },
+    "rev:zettlr:note:one-document": {
+      "h": "b8dd968844a4",
+      "t": "En Zettlr, una carpeta puede convertirse en un proyecto. Hay usuarios que han pedido esta función para Typora y la solicitud sigue abierta."
+    },
+    "rev:zettlr:note:daily-count": {
+      "h": "613e4b77bc05",
+      "t": "Typora cuenta las palabras de un documento. Su guía no menciona un recuento diario y su código no es público, así que no podemos descartarlo."
+    },
+    "rev:zettlr:note:export-word": {
+      "h": "05d8b24d0bef",
+      "t": "Typora necesita un programa auxiliar gratuito llamado Pandoc. Zettlr lo incluye."
+    },
+    "rev:zettlr:note:slides": {
+      "h": "c35bc5b6f914",
+      "t": "La guía de Zettlr describe presentaciones que se abren en un navegador. Typora necesita Pandoc para esto."
+    },
+    "rev:zettlr:note:format-in-place": {
+      "h": "d129b5950821",
+      "t": "Ambas apps dan formato al texto mientras escribes. En Linux, Zettlr dejó algunos símbolos a la vista y mostró algunas tablas como texto sin formato."
+    },
+    "rev:zettlr:note:export-pdf": {
+      "h": "b4fe775b013f",
+      "t": "La guía de Zettlr indica que puede crear un PDF sencillo por sí solo. Para maquetarlo para impresión, normalmente hace falta LaTeX."
+    },
+    "rev:zettlr:note:themes": {
+      "h": "3e4e2084e841",
+      "t": "Probamos el modo oscuro, el tema Bielefeld y reglas de estilo personalizadas en Linux."
+    },
+    "rev:zettlr:note:phone": {
+      "h": "948c037d1eb0",
+      "t": "Ambas apps son solo para ordenadores."
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora cuesta $14.99 más impuestos, en un único pago, para una persona y tres dispositivos. Es gratis durante 15 días. Comprobado en diciembre de 2026."
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "Ver alternativas a Typora"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "Typora con un plan de exposición titulado Thirty-six Views of Mount Fuji, la Gran ola de Hokusai y una lista de comprobación"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "Typora con una tabla de ocho grabados de Hokusai, sus tamaños, salas y estado"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "Typora con el Fuji rojo de Hokusai sobre su cartela y una lista numerada de salas"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "Typora con archivos coincidentes en la barra lateral y la palabra buscada resaltada en el documento abierto"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "para notas enlazadas, si el código abierto no es importante para usted"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "¿Puede exportar varios capítulos como un solo documento?"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlr le permite elegir los capítulos y su orden.** Las notas pueden quedarse en la misma carpeta sin aparecer en la exportación. Si añade o cambia el nombre de un capítulo, actualice la lista a mano. La solicitud de esta función en Typora sigue abierta."
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Zettlr en Preview con cuatro capítulos a la izquierda y el índice del capítulo abierto a la derecha"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "Cómo configurar un proyecto en Zettlr"
+    },
+    "gr:reviews/zettlr:Typora:Performance.s": {
+      "h": "2ee38b374d64",
+      "t": "No hemos cronometrado Typora y Zettlr para darles una nota. En una prueba puntual con un libro de 1.8 MB, miramos el resultado aproximadamente 1.25 segundos después de cada comando. Para entonces, ambos editores habían insertado el texto y sustituido una palabra en todo el libro. Zettlr también había cortado el texto completo. Typora seguía trabajando en ese paso. Typora no abrió nuestro archivo de 3.7 MB."
+    },
+    "gr:reviews/zettlr:Typora:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    },
+    "gr:reviews/zettlr:Typora:Development.s": {
+      "h": "e6d09f6b428f",
+      "t": "Typora publicó la versión 1.13 en abril de 2026 y la 1.14 en julio, pero en su lista algunas actualizaciones no tienen fecha."
+    },
+    "gr:reviews/zettlr:Typora:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sin registro público"
+    },
+    "gr:reviews/zettlr:Zettlr:Performance.s": {
+      "h": "2ee38b374d64",
+      "t": "No hemos cronometrado Typora y Zettlr para darles una nota. En una prueba puntual con un libro de 1.8 MB, miramos el resultado aproximadamente 1.25 segundos después de cada comando. Para entonces, ambos editores habían insertado el texto y sustituido una palabra en todo el libro. Zettlr también había cortado el texto completo. Typora seguía trabajando en ese paso. Typora no abrió nuestro archivo de 3.7 MB."
+    },
+    "gr:reviews/zettlr:Zettlr:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    }
+  }
+}

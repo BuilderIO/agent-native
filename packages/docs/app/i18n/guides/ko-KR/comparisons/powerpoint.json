@@ -1,0 +1,800 @@
+{
+  "units": {
+    "alt:powerpoint:lead": {
+      "h": "a49ef0a6ee1a",
+      "t": "**다음 발표가 작년 슬라이드 업데이트라면 DeckCraft가 시도할 무료 앱이에요.** Open Slide는 새로 시작용으로, 이상적으로는 AI 코딩 에이전트가 슬라이드를 써 줘요."
+    },
+    "alt:powerpoint:overview": {
+      "h": "aa1441b15cc9",
+      "t": "**DeckCraft**는 PowerPoint 파일을 열고 저장하며, 탭과 썸네일, 발표자 노트를 PowerPoint 사용자가 기대하는 곳에 둬요. **Open Slide**는 새 발표에 맞고, 특히 Claude Code나 Codex를 이미 쓴다면 그래요. **Google Slides**는 팀이 브라우저에서 함께 편집하고 PowerPoint 파일로 돌려보내게 해요."
+    },
+    "alt:powerpoint:orig.intro": {
+      "h": "71928f0db42d",
+      "t": "PowerPoint는 슬라이드를 쓰고 배열하고 발표하는 Microsoft 발표 앱이에요."
+    },
+    "alt:powerpoint:orig.slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "위 리본, 왼쪽 썸네일, 아래 노트와 함께 Mac용 PowerPoint의 NASA 발표 은하 슬라이드."
+    },
+    "alt:powerpoint:orig.slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "Mac용 PowerPoint의 NASA 발표 표지."
+    },
+    "alt:powerpoint:orig.slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "Mac용 PowerPoint에서 은하 슬라이드 제목이 선택되고 리본에 글꼴이 보여요."
+    },
+    "alt:powerpoint:orig.slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "Mac용 PowerPoint에서 격자로 본 NASA 덱 슬라이드 31개 전부."
+    },
+    "alt:powerpoint:orig.slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "은하 슬라이드에 Fade가 선택된 Mac용 PowerPoint의 Transitions 탭."
+    },
+    "alt:powerpoint:orig.rev.intro": {
+      "h": "837693e5d5a6",
+      "t": "PowerPoint는 자기 파일 기준이라, 동료나 고객 덱이 작성자가 의도한 대로 보여요."
+    },
+    "alt:powerpoint:orig.rev.good[0]": {
+      "h": "cf4fb97b95c4",
+      "t": "**빠른 다이어그램 도구로도 써요.** 한 사용자는 다른 앱을 열지 않고 슬라이드 바로 위에 업무와 기술 다이어그램을 그려요."
+    },
+    "alt:powerpoint:orig.rev.good[1]": {
+      "h": "884360e71302",
+      "t": "**연구 발표가 홈그라운드예요.** 컴퓨터 비전 연구실에서 수년 일한 한 분은 연구 발표 최고 도구라고 불러요."
+    },
+    "alt:powerpoint:orig.rev.bad[0]": {
+      "h": "a356271795cb",
+      "t": "**일부 설정은 찾아야 해요.** 한 사용자는 표 텍스트 주변 공간 같은 옵션을 위해 세어 네 곳을 확인한다고 설명해요."
+    },
+    "alt:powerpoint:orig.rev.bad[1]": {
+      "h": "5e148151b078",
+      "t": "**Copilot 슬라이드는 손으로 고쳐야 해요.** 한 사용자는 글머리 어긋남과 화면 밖으로 나간 슬라이드 부품을 봤어요."
+    },
+    "alt:powerpoint:orig.rev.q[0].text": {
+      "h": "b4d1ae3f1a71",
+      "t": "MS PowerPoint는 발표와 수업 슬라이드를 만드는 데 최고예요. Keynote와 Impress도 진지하게 써 봤어요."
+    },
+    "alt:powerpoint:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:powerpoint:orig.rev.q[1].text": {
+      "h": "4569bf0f9e71",
+      "t": "때로 모호한 (예를 들어 표 패딩 같은) 옵션을 위해 이런 곳 3~4개를 뒤져요."
+    },
+    "alt:powerpoint:orig.rev.q[1].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:powerpoint:orig.rev.q[2].text": {
+      "h": "836a6f85eb24",
+      "t": "글머리점이 어긋났고 여러 것이 그냥 화면 밖으로 나갔어요."
+    },
+    "alt:powerpoint:orig.rev.q[2].source": {
+      "h": "f7b5c1db13a2",
+      "t": "Hacker News, 2025, Copilot이 만든 슬라이드에 대해"
+    },
+    "alt:powerpoint:orig.rev.link": {
+      "h": "fdca6f3587c0",
+      "t": "Microsoft PowerPoint 방문하기"
+    },
+    "alt:powerpoint:orig.rev.qa[0].q": {
+      "h": "3f65dae18275",
+      "t": "Mac용 PowerPoint에서 슬라이드를 한 번에 모두 보려면 어떻게 하나요?"
+    },
+    "alt:powerpoint:orig.rev.qa[0].a": {
+      "h": "1c7273d68a86",
+      "t": "**Slide Sorter를 쓰세요.** 덱 전체를 격자에 넣어 발표를 넘기지 않고 순서를 확인할 수 있어요."
+    },
+    "alt:powerpoint:orig.rev.qa[0].sources[0]": {
+      "h": "1211fee59248",
+      "t": "Mac용 PowerPoint Slide Sorter 스크린샷"
+    },
+    "alt:powerpoint:app:deckcraft.intro": {
+      "h": "4f184d4328bb",
+      "t": "DeckCraft는 PowerPoint 파일을 열고 저장하며, 탭과 썸네일, 발표자 노트를 PowerPoint 사용자가 기대하는 곳에 둬요."
+    },
+    "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "c0a95797c71f",
+      "t": "왼쪽 썸네일과 가운데 제목 슬라이드가 있는 여행 슬라이드쇼 DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+      "h": "4ffa4094d973",
+      "t": "DeckCraft의 NASA 표지 슬라이드."
+    },
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
+      "h": "781b4750a7c8",
+      "t": "DeckCraft NASA 슬라이드에서 선택된 텍스트 상자."
+    },
+    "alt:powerpoint:app:deckcraft.slides[3].alt": {
+      "h": "f443db4604c4",
+      "t": "DeckCraft에서 썸네일 격자로 본 NASA 덱."
+    },
+    "alt:powerpoint:app:deckcraft.slides[4].alt": {
+      "h": "f2a76993e3df",
+      "t": "NASA 슬라이드 위 DeckCraft의 Transitions 탭."
+    },
+    "alt:powerpoint:app:deckcraft.rev.intro": {
+      "h": "a217481367ab",
+      "t": "DeckCraft는 PowerPoint 창과 가장 가까운 무료 매치지만, Get이 설치하는 웹 에디션은 컴퓨터 글꼴을 쓸 수 없고, 여기 사진은 Mac 앱을 보여 줘요."
+    },
+    "alt:powerpoint:app:deckcraft.rev.good[0]": {
+      "h": "0fbb41159d47",
+      "t": "**PowerPoint 사용자는 바로 시작할 수 있어요.** Mac용 DeckCraft에서는 제목을 클릭해 슬라이드에서 편집하고 아래 노트를 볼 수 있어요."
+    },
+    "alt:powerpoint:app:deckcraft.rev.good[1]": {
+      "h": "8e411996602a",
+      "t": "**발표 재배열이 빨라요.** Mac에서는 슬라이드 정렬을 열고 슬라이드를 새 자리로 끌어다 놓으세요."
+    },
+    "alt:powerpoint:app:deckcraft.rev.bad[0]": {
+      "h": "2f1596fbcca9",
+      "t": "**발표 자체가 약점이에요.** 시작되지 않는 영상, 슬라이드 넘기기를 멈추는 스페이스바, 공유 화면에 보이는 개인정보가 보고됐어요. 발표할 컴퓨터에서 리허설하세요."
+    },
+    "alt:powerpoint:app:deckcraft.rev.bad[1]": {
+      "h": "1b61a6ff4c4e",
+      "t": "**일부 슬라이드를 고칠 거예요.** 웹 에디션에서 공개 덱이 실패했을 때 흔한 결함은 텍스트가 한 줄 더 감기는 것과 기호가 빈 상자로 표시되는 것이었어요."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[0].text": {
+      "h": "c7f7d2c68726",
+      "t": "그리고 pptx 파일을 여는 데는 훨씬 낫아요…"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[0].source": {
+      "h": "e3a25ff8673c",
+      "t": "Hacker News, 2026, DeckCraft와 LibreOffice, OnlyOffice 비교"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[1].text": {
+      "h": "3bcb447be743",
+      "t": "전환이 끊겨 보이고 지연되며 기대보다 덜 유동적이에요."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[2].text": {
+      "h": "47824299be04",
+      "t": "대학교 강사 프레젠테이션을 보여 주고 싶었는데 DeckCraft에서는 올바르게 표시되지 않고 MS PowerPoint에서는 완벽해요."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].q": {
+      "h": "18be10b366af",
+      "t": "제 PowerPoint 덱이 DeckCraft에서 같아 보일까요?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].a": {
+      "h": "bb20ba127123",
+      "t": "**글꼴을 먼저 확인하세요.** 웹 에디션은 컴퓨터 글꼴을 쓸 수 없어요. 제목이 더 이상 맞지 않으면 원본 글꼴이 설치된 데스크톱 앱을 시도하세요."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].sources[0]": {
+      "h": "66914afce769",
+      "t": "강사 슬라이드에 관한 버그 보고"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].sources[1]": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCraft 문서"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].q": {
+      "h": "169f1d990842",
+      "t": "DeckCraft에서 제 PowerPoint 애니메이션이 재생될까요?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].a": {
+      "h": "c5847235360c",
+      "t": "**효과에 달려 있어요.** DeckCraft 문서는 애니메이션 효과 64개를 꼽아요. 단계별로 쌓이는 슬라이드는 당일 전에 한 번 넘겨 보세요."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].sources[0]": {
+      "h": "a242b8731887",
+      "t": "빠진 것에 관한 DeckCraft 문서"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].q": {
+      "h": "1c72abafe87b",
+      "t": "DeckCraft가 오래된 .ppt 파일을 열 수 있나요?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].a": {
+      "h": "d75b36e48b14",
+      "t": "**네, 하지만 많이 잃어요.** 애니메이션, 소리, 영상이 버려지고 표와 차트는 정상 편집할 수 없어요. 가능하면 먼저 PowerPoint에서 PPTX로 저장하세요."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].sources[0]": {
+      "h": "a242b8731887",
+      "t": "빠진 것에 관한 DeckCraft 문서"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].q": {
+      "h": "4b557525846a",
+      "t": "DeckCraft 덱을 영상으로 바꿀 수 있나요?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].a": {
+      "h": "1cf1e5e9ee63",
+      "t": "**아니요, 일반 영상 파일로는요.** 전환 없이 슬라이드마다 그림 1개씩 애니메이션 GIF를 저장해요. 실제 영상이라면 발표하며 화면을 녹화하세요."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].sources[0]": {
+      "h": "a242b8731887",
+      "t": "빠진 것에 관한 DeckCraft 문서"
+    },
+    "alt:powerpoint:app:openslide.intro": {
+      "h": "b3a999706eb5",
+      "t": "Open Slide는 AI 에이전트가 코드를 써서 슬라이드를 작성하는 터미널 버전이 있는 무료 브라우저 슬라이드 에디터예요."
+    },
+    "alt:powerpoint:app:openslide.slides[0].alt": {
+      "h": "09c90eec24aa",
+      "t": "만든 Product Launch Brief 덱이 있는 Open Slide. 슬라이드 2를 클릭하면 traction 슬라이드가 열리고, 슬라이드 1을 클릭하면 표지로 돌아와요."
+    },
+    "alt:powerpoint:app:openslide.slides[0].clip.alt": {
+      "h": "09c90eec24aa",
+      "t": "만든 Product Launch Brief 덱이 있는 Open Slide. 슬라이드 2를 클릭하면 traction 슬라이드가 열리고, 슬라이드 1을 클릭하면 표지로 돌아와요."
+    },
+    "alt:powerpoint:app:openslide.slides[1].alt": {
+      "h": "58423fb03528",
+      "t": "내장 Product Launch Brief 샘플 덱이 있는 Open Slide. Notes 바를 열면 슬라이드 1 발표자 노트가 보이고, 끝에 Ship Feb 18.를 덧붙이고, 그 추가를 지우고, Notes 패널을 닫아요."
+    },
+    "alt:powerpoint:app:openslide.slides[1].clip.alt": {
+      "h": "58423fb03528",
+      "t": "내장 Product Launch Brief 샘플 덱이 있는 Open Slide. Notes 바를 열면 슬라이드 1 발표자 노트가 보이고, 끝에 Ship Feb 18.를 덧붙이고, 그 추가를 지우고, Notes 패널을 닫아요."
+    },
+    "alt:powerpoint:app:openslide.slides[2].alt": {
+      "h": "7547d97f1714",
+      "t": "Open Slide의 Coast walk 슬라이드 제목에 고정된 Add the meeting point 댓글"
+    },
+    "alt:powerpoint:app:openslide.slides[2].credit.text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:powerpoint:app:openslide.rev.intro": {
+      "h": "40a2e8bb4e55",
+      "t": "Open Slide는 Claude Code나 Codex를 이미 써서 작업할 때 가장 말이 되고, AI 면은 Get 설치 버전이 아니라 터미널 버전이 필요해요."
+    },
+    "alt:powerpoint:app:openslide.rev.good[0]": {
+      "h": "654b6e26317c",
+      "t": "**편집 목록을 한 번에 넘길 수 있어요.** Open Slide 문서는 터미널 버전에서 슬라이드에 노트를 고정하면 에이전트가 함께 처리한다고 해요."
+    },
+    "alt:powerpoint:app:openslide.rev.good[1]": {
+      "h": "eceb66cd1ff8",
+      "t": "**노트가 눈에 보여요.** 발표자 창은 발표 중 발표자 노트를 보여 줘요."
+    },
+    "alt:powerpoint:app:openslide.rev.good[2]": {
+      "h": "a4ba9ec9954a",
+      "t": "**완성 덱은 웹 페이지가 될 수 있어요.** 웹 호스트에 올리고 링크를 보내면 아무도 PowerPoint 없이 볼 수 있어요."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[0]": {
+      "h": "1fccb9ce7577",
+      "t": "**오래된 덱은 뒤에 남아요.** Open Slide 2.6.0에서 PowerPoint 가져오기를 찾지 못해 기존 발표는 다시 만들거나 PowerPoint에 보관해야 해요."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[1]": {
+      "h": "be19959fbe34",
+      "t": "**PowerPoint 사본은 다듬어야 해요.** 두 사용자는 내보내기에서 애니메이션을 잃었다고 보고하고, 다른 분은 표 편집이 어렵다고 해요."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[2]": {
+      "h": "e6a5f7398813",
+      "t": "**레이아웃을 봐 주는 것은 없어요.** 터미널 버전에서는 에이전트가 브라우저 도구로 자기 슬라이드를 봐야 해요. 없으면 텍스트가 가장자리를 넘어도 발표할 때까지 아무도 눈치채지 못해요."
+    },
+    "alt:powerpoint:app:openslide.rev.q[0].text": {
+      "h": "7351ae623c03",
+      "t": "현재 내보내기는 시각적으로 괜찮지만 .pptx 생성 뒤 표를 편집하기 어렵게 만들어요…"
+    },
+    "alt:powerpoint:app:openslide.rev.q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
+    },
+    "alt:powerpoint:app:openslide.rev.q[1].text": {
+      "h": "0a7b1ee5b419",
+      "t": "같은 자체 호스팅 Open Slide 인스턴스에서 여러 사람이 덱을 검토하면 누가 어떤 댓글을 남겼는지 알기 어려워요."
+    },
+    "alt:powerpoint:app:openslide.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].q": {
+      "h": "017394ee1fb4",
+      "t": "Open Slide를 쓰려면 AI에 돈을 내야 하나요?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].a": {
+      "h": "c812db89d5b7",
+      "t": "**에이전트에 달려 있어요.** Open Slide 자체는 무료예요. 터미널 버전은 Claude Code나 Codex 로그인을 쓰므로 별도 키 설정이 없어요. 에이전트 없이도 덱을 직접 편집할 수 있어요."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slide 문서"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].q": {
+      "h": "e6e049b169f0",
+      "t": "Open Slide이 세로나 4:3 슬라이드를 만들 수 있나요?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].a": {
+      "h": "4f34ecd29300",
+      "t": "**아니요.** 모든 슬라이드는 와이드스크린 1920 by 1080예요. 다른 슬라이드 모양 요청이 있었어요."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].sources[0]": {
+      "h": "365edbaca906",
+      "t": "Open Slide 이슈 404"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].sources[1]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slide 문서"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].q": {
+      "h": "ae9ff9c86769",
+      "t": "영상 통화에서 Open Slide로 발표할 수 있나요?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].a": {
+      "h": "dd56012f3b28",
+      "t": "**네, 하지만 통화를 리허설하세요.** 공유 탭이 전체 화면에서 빠지면 발표가 끝나고 발표자 창이 슬라이드를 통제하지 못한다고 한 발표자가 보고해요."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].sources[0]": {
+      "h": "e324884418ac",
+      "t": "Open Slide 이슈 661"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].q": {
+      "h": "efd1b04e3c87",
+      "t": "Open Slide가 코드나 수식이 있는 슬라이드에 좋은가요?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].a": {
+      "h": "48292b67273d",
+      "t": "**달려 있어요. 코드는 작동하지만 수식이 약점이에요.** 에이전트는 코드를 직접 색칠해야 하고, 실제 분수와 합이 필요한 교사는 그게 거의 불가능하다고 봤어요."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].sources[0]": {
+      "h": "19f1dad96a16",
+      "t": "Open Slide 이슈 467"
+    },
+    "alt:powerpoint:app:google-slides.intro": {
+      "h": "1f7165ef3110",
+      "t": "Google Slides는 다른 사람과 함께 편집하는 브라우저 Google 발표 앱이에요. Google Slides는 아직 시도하지 않았어요."
+    },
+    "alt:powerpoint:app:google-slides.rev.intro": {
+      "h": "305439029729",
+      "t": "**Slides는 덱을 브라우저에서 함께 만든 뒤 PowerPoint 파일로 저장하는 곳이에요**."
+    },
+    "alt:powerpoint:app:google-slides.rev.good[0]": {
+      "h": "bf5a4a11aecd",
+      "t": "**PowerPoint 파일이 PowerPoint 파일로 남아요.** Drive에 올리고 Slides에서 편집하면 Google은 변경이 원본 Office 형식 파일에 자동 저장된다고 해요. 그래서 PowerPoint 동료는 변환이 아닌 .pptx를 받아요."
+    },
+    "alt:powerpoint:app:google-slides.rev.good[1]": {
+      "h": "b78e6d7a4e52",
+      "t": "**여러 사람이 댓글과 되돌아갈 길과 함께 한 번에 만들 수 있어요.** 협업자는 실시간으로 편집하고 댓글 달고 맡은 작업을 처리할 수 있고, 버전 히스토리는 누가 무엇을 색으로 바꿨는지, 클릭 한 번으로 이전 버전을 복원하며 보여 줘요."
+    },
+    "alt:powerpoint:app:google-slides.rev.good[2]": {
+      "h": "613535338ae7",
+      "t": "**실시간 캡션으로 발표하고 설정하면 오프라인으로 작동해요.** Chrome, Edge, Safari에서 목소리 캡션으로 Slides에서 발표하고, 음성으로 발표자 노트를 입력하고, 연결 없이 만들고 편집하려고 미리 오프라인 액세스를 켜세요."
+    },
+    "alt:powerpoint:app:google-slides.rev.bad[0]": {
+      "h": "a026f40af78f",
+      "t": "**내장 차트와 영상은 그림이 돼요.** SmartArt는 Google Drawing이 되고 매크로는 작동하지 않아요. 그건 변환할 때뿐 아니라 Slides에서 PowerPoint 파일을 편집할 때도 일어나요."
+    },
+    "alt:powerpoint:app:google-slides.rev.bad[1]": {
+      "h": "4a0c4442d09c",
+      "t": "**발표 추가 기능은 유료 요금제 뒤에 있어요.** Slides 안에서 발표 녹화, Slides 컨트롤이 한 곳에 있는 Meet 발표, 발표자 스포트라이트는 일부 Workspace Business와 Enterprise 요금제의 프리미엄 기능이에요."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].q": {
+      "h": "64914bcac78f",
+      "t": "PowerPoint 형식으로 계속 작업할 수 있나요?"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].a": {
+      "h": "f28e4599e181",
+      "t": "**네, 변환 없이요.** Drive에서 .pptx를 두 번 클릭하고 Open with Google Slides를 고르면 편집이 원본 Office 파일에 다시 저장돼요. Slides에서 편집하면 내장 차트와 영상이 그림이 되고 SmartArt가 Drawing이 되며 매크로는 거기서 작동하지 않아요. 추가 기능이나 Apps Script가 필요할 때만 Slides 사본으로 변환하세요."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].sources[0]": {
+      "h": "ef463e862257",
+      "t": "Office 파일 작업에 관한 Google 안내"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].sources[1]": {
+      "h": "3f1ee7d6313e",
+      "t": "PowerPoint에서 Slides로 전환에 관한 Google 안내"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].q": {
+      "h": "e15961a4d08e",
+      "t": "Google 저장 공간이 다 차면 어떻게 되나요?"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].a": {
+      "h": "dd8b4f4c0149",
+      "t": "**공간을 비우거나 더 사지 않으면 새 발표를 만들거나 영향받는 파일을 편집할 수 없어요.** 무료 15 GB는 Gmail, Drive, Photos에 공유돼요."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].sources[0]": {
+      "h": "c67cbd48b40d",
+      "t": "저장 공간 작동 방식에 관한 Google 안내"
+    },
+    "alt:powerpoint:out:google-slides.action": {
+      "h": "ab7554be4826",
+      "t": "Google Slides 방문하기"
+    },
+    "alt:powerpoint:compat.heading": {
+      "h": "6e4dce29bee4",
+      "t": "PowerPoint 덱이 열릴까요?"
+    },
+    "alt:powerpoint:compat.body": {
+      "h": "b19e0c6c4533",
+      "t": "**DeckCraft는 저희 PowerPoint 파일을 열었지만, 공개 덱 19개 중 7개에 웹 에디션에서 레이아웃이나 기호 문제가 있었어요.** Open Slide은 가져올 수 없어요. Google은 Slides가 직접 편집할 수 있다고 하지만 레이아웃이 얼마나 살아남는지는 확인하지 않았어요."
+    },
+    "alt:powerpoint:compat.evidence": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCraft 문서"
+    },
+    "alt:powerpoint:compat.table.takeaway": {
+      "h": "94bf35520031",
+      "t": "DeckCraft 사본을 열고 확인할 때까지 PowerPoint 원본을 보관하세요."
+    },
+    "alt:powerpoint:compat.table.caption": {
+      "h": "96c4760e2321",
+      "t": "DeckCraft 웹 에디션은 컴퓨터 글꼴을 쓸 수 없어요. 명령줄 도구와 별도 비교에서는 덱 26개 중 25개에서 단어가 일치했고 발표자 노트는 26개 모두 일치했어요. 애니메이션 1,108개 모두 남아 있었지만 파일은 덱 5개에서 일부를 다르게 저장했어요."
+    },
+    "alt:powerpoint:compat.table.col[0]": {
+      "h": "7dbd312626e6",
+      "t": "PowerPoint 파일 (.pptx)"
+    },
+    "alt:powerpoint:compat.table.col[1]": {
+      "h": "9413fbd35a7c",
+      "t": "오래된 .ppt 파일"
+    },
+    "alt:powerpoint:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "예상할 것"
+    },
+    "alt:powerpoint:compat.table.row[0].c[0]": {
+      "h": "39256c69e213",
+      "t": "19개 중 12개 통과"
+    },
+    "alt:powerpoint:compat.table.row[0].c[1]": {
+      "h": "47a13a5b9272",
+      "t": "열리지만 잃는 것이 있음"
+    },
+    "alt:powerpoint:compat.table.row[0].c[2]": {
+      "h": "c8e26b00adac",
+      "t": "DeckCraft 웹 에디션 0.20.0에서는 덱 19개 중 12개가 확인한 슬라이드에서 올바르게 보였어요. PowerPoint로 돌아가면 19개 모두 저희 편집을 유지했고 18개가 올바르게 보였어요. 오래된 .ppt 파일은 DeckCraft에서 애니메이션, 소리, 영상을 잃어요."
+    },
+    "alt:powerpoint:compat.table.row[1].c[0]": {
+      "h": "38f12553b332",
+      "t": "방법을 찾지 못함"
+    },
+    "alt:powerpoint:compat.table.row[1].c[1]": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "alt:powerpoint:compat.table.row[1].c[2]": {
+      "h": "5f62b32e42ed",
+      "t": "그 발표를 다시 시작하거나 PowerPoint나 DeckCraft에 보관하세요."
+    },
+    "alt:powerpoint:compat.table.row[2].c[0]": {
+      "h": "5b6699606df3",
+      "t": ".pptx를 열고 편집"
+    },
+    "alt:powerpoint:compat.table.row[2].c[1]": {
+      "h": "2eb93e0576bf",
+      "t": ".ppt도 염"
+    },
+    "alt:powerpoint:compat.table.row[2].c[2]": {
+      "h": "2149037bc060",
+      "t": "편집이 원본 Office 파일에 다시 저장돼요. Slides에서 편집하면 내장 차트와 영상이 그림이 되고 SmartArt가 Drawing이 되며 매크로는 작동하지 않아요."
+    },
+    "alt:powerpoint:cred[0].text": {
+      "h": "d2cff8144ba1",
+      "t": "Open Slide 그림: 저희 Agent-Native 버전."
+    },
+    "orig:powerpoint:plans": {
+      "h": "c9eac3d3ed07",
+      "t": "Microsoft 365 Personal에는 월 $9.99 또는 연 $99.99 데스크톱 PowerPoint가 포함돼요. 웹의 PowerPoint는 무료예요. 2026년 12월에 확인했어요."
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "PowerPoint 대안 비교하기"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "위 리본과 왼쪽 썸네일이 있는 Mac용 PowerPoint에서 열린 NASA 은하 슬라이드"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "위 리본, 왼쪽 썸네일, 아래 노트와 함께 Mac용 PowerPoint의 NASA 발표 은하 슬라이드."
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "Mac용 PowerPoint의 NASA 발표 표지."
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "Mac용 PowerPoint에서 은하 슬라이드 제목이 선택되고 리본에 글꼴이 보여요."
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "Mac용 PowerPoint에서 격자로 본 NASA 덱 슬라이드 31개 전부."
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "은하 슬라이드에 Fade가 선택된 Mac용 PowerPoint의 Transitions 탭."
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "PowerPoint 파일을 여는 완전한 무료 오피스 제품군용"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "Mac, iPhone, iPad에서 다듬은 발표용"
+    },
+    "cmp:powerpoint:gridIntro": {
+      "h": "190ed57c201f",
+      "t": "**테스트한 대안 2개 중 PowerPoint 파일을 열고 저장하는 건 DeckCraft뿐이에요.** Open Slide에는 PowerPoint 가져오기가 없어 빈 덱에서나 에이전트가 코드로 쓴 슬라이드에서 시작하세요. Google Slides는 아직 기능별 비교를 하지 않아 이 표에 없어요."
+    },
+    "cmp:powerpoint:takeaway": {
+      "h": "c2e88ef01c33",
+      "t": "영상에 의존한다면 **PowerPoint에 머무세요**. 가끔만 발표한다면 결제 전에 무료 웹 버전을 시도해 보세요.\n\n결제를 멈추고 기존 덱을 유지하고 싶다면 **DeckCraft를 고르세요**. 저희 테스트에서 19개 중 7개가 올바르게 건너오지 않았으니 발표 전에 덱마다 확인하세요. 자기 슬라이드를 쓰고 자기 컴퓨터에서 발표하는 사람에게 맞아요.\n\n대부분 덱을 처음부터 시작하고 AI 코딩 에이전트를 이미 쓰며 PowerPoint 파일보다 디자인을 더 중요시한다면 **Open Slide을 고르세요**."
+    },
+    "cmp:powerpoint:method": {
+      "h": "a9bcd51a0d21",
+      "t": "PowerPoint는 자기 형식의 기준이라 별도로 테스트하지 않았어요. 종합에서는 만점으로 셉니다.\n\n2026년 12월 23일에 Mac용 PowerPoint 16.118에서 매크로, 글꼴 변경, 핸드아웃 인쇄를 시도했어요. 12월 24일에는 거기에 그림과 차트를 더했어요. 덱을 실시간으로 함께 편집하는 것은 확인하지 못했어요. 0으로 셉니다. 어느 답도 Features 글자 등급을 바꾸지 않아요.\n\nOpen Slide에 PowerPoint 파일을 가져오는 방법을 찾지 못해 호환성 0과 종합 D를 줬어요.\n\nPowerPoint의 날짜별 릴리스 만 1년을 검증하지 못해 개발 등급은 제거했어요.\n\nAgent-Native는 DeckCraft 웹 에디션 버전 0.20.0을 설치해요. 공개 PowerPoint 파일 19개로 Chrome에서 테스트했고 12개가 통과했어요. 파일은 DeckCraft에서 올바르게 보이고, PowerPoint가 저희 편집이 있는 DeckCraft 저장 사본을 열고, 그 사본이 PowerPoint에서 올바르게 보일 때만 통과했어요. 단계별로는 덱 19개 중 12개가 DeckCraft에서 올바르게 보였고, 19개 모두 편집이 있는 채 PowerPoint에서 열렸으며, 사본 19개 중 18개가 PowerPoint에서 올바르게 보였어요. 실패 덱은 모두 첫 단계에서 실패했어요. 가장 흔한 결함은 텍스트가 여분 줄로 감겨 다른 것을 겹치는 것과 기호가 빈 상자로 표시되는 것이었어요. 다른 글꼴만으로는 결함으로 세지 않았어요. 웹 에디션은 Arial처럼 설치돼 있어도 일부 글꼴을 교체했고, Rescan Installed Fonts 버튼은 저희 테스트에서 아무것도 불러오지 않았어요. 글꼴이 실패를 일으켰는지는 증명하지 않았어요. AI 모델 2개가 각 덱 슬라이드 5개 그림씩 판단했고 전 슬라이드는 아니에요. 의견이 엇갈린 곳은 세 번째 모델이 결정했어요. 실패 덱 7개 중 2개는 2대 1로 결정된 그림 1개 때문에만 실패했어요. 덱 20개를 계획했지만 그림 권리와 개인정보 세부 정보를 통과한 것이 너무 적었어요. 그래서 이건 등급이 아니라 수치예요. 두 집합을 합쳤을 때 이전 덱 8개 결과는 이미 알려졌고, 그중 4개는 더 오래된 편집 목록을 썼어요. 덱 1개는 두 번째 Mac에서 실행됐어요.\n\n이전의 별도 확인에서는 DeckCraft 0.20.0 명령줄 도구로 PowerPoint 덱 26개를 저장하고 전후 내용을 비교했어요. 웹 에디션은 테스트하지 않았으니 등급에 들어가지 않아요. 덱은 NASA와 공개 GitHub 프로젝트에서 왔고 강의, 컨퍼런스 발표, 중국어 슬라이드를 포함해요. 단어는 25개에서, 노트는 26개 모두에서 일치했고 애니메이션 1,108개 모두 남아 있었지만, 덱 5개에서는 일부가 내부적으로 바뀌었어요. DeckCraft 창에서 다시 저장한 덱 3개는 도구 파일과 정확히 일치했어요. 그런 뒤 26개 모두를 Mac용 PowerPoint에서 열고 덱 1개 슬라이드 몇 개를 자세히 봤어요. 24개에서는 단어 하나도 바꾸고 저장해 덱을 다시 열었어요. 23개에서 작동했어요. 중국어 덱에서는 PowerPoint가 읽을 수 없는 내용을 제거했어요. 이 합계는 저희가 실행한 다른 덱 4개를 제외해요. 그 파일은 공유할 수 없기 때문이에요. Open Slide 2.6.0 소스 코드에서 PowerPoint 가져오기를 찾지 못했어요. Chrome을 써서 Agent-Native 버전에서 파일 1개를 시도했어요. AI 에이전트가 쓰는 슬라이드는 판단하지 않았어요.\n\n각 앱의 사용자 피드백 출처는 보고서와 함께 나열돼 있어요. GitHub 이슈도 문제를 설명하려고 인용하지만 등급에는 들어가지 않아요. 가격은 각 제작자 사이트에서 확인했어요."
+    },
+    "cmp:powerpoint:row:slide-layouts.note": {
+      "h": "da2b700a8d64",
+      "t": "Open Slide에는 자리 표시자가 있는 레이아웃 대신 테마가 있어요. 에이전트가 각 페이지를 만들어요."
+    },
+    "cmp:powerpoint:row:pictures-and-charts.note": {
+      "h": "99ab593385c3",
+      "t": "Mac용 PowerPoint에서는 슬라이드에 그림과 차트를 올렸고 숫자를 바꾸면 차트가 바뀌었어요. DeckCraft는 그림과 차트를 넣지만 차트 데이터 편집은 부분적으로만 완성돼 있어요. Open Slide 터미널 버전은 그림을 넣고 차트는 코드로 써요. Agent-Native 버전에서는 그림 넣기가 꺼져 있어요."
+    },
+    "cmp:powerpoint:row:themes.note": {
+      "h": "a06bacd38ec1",
+      "t": "Microsoft PowerPoint와 DeckCraft는 색상, 글꼴, 레이아웃을 정하는 테마나 마스터로 덱 전체에 한 느낌을 줘요. Open Slide 터미널 버전에서는 테마를 이름 붙이면 에이전트가 덱 전체에 그 글꼴과 색을 써요."
+    },
+    "cmp:powerpoint:row:editable-pptx-files.note": {
+      "h": "a984072a23f9",
+      "t": "DeckCraft는 PPTX를 열고 저장해요. Open Slide은 PowerPoint 파일을 열 수 없어 기존 덱은 PowerPoint나 DeckCraft에 남아야 해요."
+    },
+    "cmp:powerpoint:row:shapes.note": {
+      "h": "540db34251c9",
+      "t": "Microsoft PowerPoint와 DeckCraft는 텍스트가 있는 도형을 더하고 정렬하고 앞뒤 순서를 바꿔요. Open Slide는 도형을 정렬하고 쌓아요. 안에 입력하는 것은 확인하지 않았어요."
+    },
+    "cmp:powerpoint:row:tables.note": {
+      "h": "617cb703d42c",
+      "t": "Microsoft PowerPoint와 DeckCraft는 슬라이드에 편집 가능한 표를 넣어요. Open Slide에서 편집 가능한 표는 확인하지 않았어요."
+    },
+    "cmp:powerpoint:row:presenter-view.note": {
+      "h": "8a369a245873",
+      "t": "DeckCraft는 발표자 뷰를 별도 창으로 열어요. 시작 전에 오른쪽 화면으로 끌어다 놓으세요."
+    },
+    "cmp:powerpoint:row:pdf-export.note": {
+      "h": "98d7f8595f2f",
+      "t": "DeckCraft는 노트나 핸드아웃을 더할 수 있어요. Open Slide는 Safari에서 PDF를 내보낼 수 없어요."
+    },
+    "cmp:powerpoint:row:slide-comments.note": {
+      "h": "25818b95f5ac",
+      "t": "Open Slide는 댓글을 요소에 고정해 에이전트가 처리할 수 있게 해요."
+    },
+    "cmp:powerpoint:row:hidden-slides.note": {
+      "h": "5df000cb946d",
+      "t": "Open Slide 자체는 못 해요. Skip slides 모드가 더하지만 Open Slide의 Agent-Native 버전에서만요."
+    },
+    "cmp:powerpoint:row:slide-transitions.note": {
+      "h": "e0c18ba317c2",
+      "t": "일부 효과는 DeckCraft에서 다르게 보여요. 중요한 것을 리허설하세요."
+    },
+    "cmp:powerpoint:row:print-handouts.note": {
+      "h": "272f0dca8b9e",
+      "t": "DeckCraft는 PDF를 통해 인쇄해요. 핸드아웃을 고른 뒤 열리는 PDF 뷰어에서 프린터를 고르세요. Open Slide 자체는 못 해요. Print handouts 모드는 노트 공간이 있는 페이지를 더하지만 Agent-Native 버전에서만요. Mac용 PowerPoint에서는 File > Print에서 페이지당 슬라이드 2, 3, 4, 6, 9개 핸드아웃을 제공해요. 저희는 슬라이드당 노트 줄이 있는 페이지당 3개 핸드아웃을 PDF로 저장했어요. 종이에 인쇄하거나 다른 레이아웃은 시도하지 않았어요."
+    },
+    "cmp:powerpoint:row:live-editing.note": {
+      "h": "7b8bfc8be609",
+      "t": "DeckCraft와 Open Slide에서는 파일로 차례를 주고받으세요."
+    },
+    "cmp:powerpoint:row:font-replacement.note": {
+      "h": "5aefe3809424",
+      "t": "DeckCraft는 이름 붙인 글꼴만 바꿔 그때마다 반복해야 해요. Open Slide는 Design 패널에서 해요. Mac용 PowerPoint에서는 Replace Fonts가 저희 슬라이드 6개짜리 테스트 덱 전체에서 글꼴 1개를 다른 하나로 한 단계로 바꿨어요. 덱에는 노트, 차트, 그룹 도형이 없었어요."
+    },
+    "cmp:powerpoint:row:macro-decks.note": {
+      "h": "4d573eb29d24",
+      "t": "DeckCraft는 PPTM 파일을 지원하지 않아요. 매크로 없는 PPTX 사본이 있으면 대신 쓰세요. Mac용 PowerPoint에서는 저희가 직접 쓴 매크로가 보통 경고 뒤 실행됐고 저장 후에도 남아 있었어요. Windows에서 만든 매크로는 시도하지 않았어요."
+    },
+    "cmp:powerpoint:fb[0].love": {
+      "h": "31353397a24e",
+      "t": "사람들은 PowerPoint를 **빠른 다이어그램**과 사물 정렬로 좋아해요. 학계 한 분은 “연구 프레젠테이션 준비 최고 도구”라고 불러요."
+    },
+    "cmp:powerpoint:fb[0].miss": {
+      "h": "ef1d8ebda256",
+      "t": "사람들은 **번거로운 컨트롤**, Copilot의 약한 슬라이드, 부족한 웹 버전을 불만으로 꼽아요."
+    },
+    "cmp:powerpoint:fb[0].q[0].text": {
+      "h": "d1cb37fdbb23",
+      "t": "Microsoft Powerpoint 팬이에요. 원하는 업무나 기술 다이어그램을 빨리 그릴 수 있기 때문이에요."
+    },
+    "cmp:powerpoint:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:powerpoint:fb[0].q[1].text": {
+      "h": "e14e51497d3c",
+      "t": "학계에서 수년 (컴퓨터 비전 연구실) 일했고 PowerPoint가 연구 프레젠테이션 준비 최고 도구라고 자신 있게 말할 수 있어요."
+    },
+    "cmp:powerpoint:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:powerpoint:fb[1].love": {
+      "h": "78335dcdc0c0",
+      "t": "팬 한 분은 평범한 노트북에서 **DeckCraft가 PowerPoint 파일을 처리하는 방식**을 좋아해요."
+    },
+    "cmp:powerpoint:fb[1].miss": {
+      "h": "c171427715df",
+      "t": "사람들은 끊기는 전환부터 공유 화면에 나타나는 노트까지 **발표 시간 문제**를 보고해요. 대부분은 DeckCraft 공개 이슈 목록에서 오는데 무언가 깨지면 사람들이 가는 곳이에요."
+    },
+    "cmp:powerpoint:fb[1].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "약한 노트북에서 맨날 PowerPoint 프레젠테이션을 해야 하는데 Deckcraft가 LibreOffice보다 훨씬 잘 돌아간다고 말할 수 있어요."
+    },
+    "cmp:powerpoint:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:powerpoint:fb[1].q[1].text": {
+      "h": "a754251aa254",
+      "t": "DeckCraft와 CLI 스크립팅을 쉽게 만들어 준 것에 감사해요."
+    },
+    "cmp:powerpoint:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[1].q[2].text": {
+      "h": "81420e651c05",
+      "t": "발표자 모드로 발표하며 슬라이드 전용 화면만 공유하면 공유 화면에 발표자 노트 창도 보여요."
+    },
+    "cmp:powerpoint:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[2].love": {
+      "h": "0d438eecf3d3",
+      "t": "개발자들은 **Open Slide PDF 내보내기**와 그 뒤 아이디어를 칭찬해요. 인용하는 칭찬은 공개 이슈 목록에서 왔어요."
+    },
+    "cmp:powerpoint:fb[2].miss": {
+      "h": "8c2f5d39ba59",
+      "t": "두 분은 **PowerPoint로 가는 길에 잃은 애니메이션**을 보고하고, 다른 분은 거기서 표 편집이 어렵다고 해요. 이 보고는 무언가 깨지면 사람들이 가는 Open Slide 공개 이슈 목록에서 왔어요."
+    },
+    "cmp:powerpoint:fb[2].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "안녕하세요, 이 훌륭한 슬라이드 프레임워크에 감사해요."
+    },
+    "cmp:powerpoint:fb[2].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[2].q[1].text": {
+      "h": "7bfdbb41628c",
+      "t": "open-slide PDF 내보내기는 이런 점들에 진정으로 좋아요."
+    },
+    "cmp:powerpoint:fb[2].q[1].source": {
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026, 글꼴과 그림자에 대해"
+    },
+    "cmp:powerpoint:fb[2].q[2].text": {
+      "h": "e21e7cbe98aa",
+      "t": "현재 내보내기는 시각적으로 괜찮지만 .pptx 생성 뒤 표를 편집하기 어렵게 만들어요."
+    },
+    "cmp:powerpoint:fb[2].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:qa[0][0]": {
+      "h": "b5b48604891f",
+      "t": "PowerPoint의 가장 좋은 무료 대안은 무엇인가요?"
+    },
+    "cmp:powerpoint:qa[0][1]": {
+      "h": "e786d33acb89",
+      "t": "**둘 중에서는 덱을 열 PowerPoint 파일이 있다면 DeckCraft예요.** 기본 편집만 필요하면 Microsoft 자체 무료 웹 버전을 먼저 시도해 보세요. LibreOffice Impress, Google Slides, Keynote도 PowerPoint 파일을 열어요."
+    },
+    "cmp:powerpoint:qa[0][2]": {
+      "h": "4a5a757134ee",
+      "t": "DeckCraft 기능"
+    },
+    "cmp:powerpoint:qa[1][0]": {
+      "h": "a4e32205eee2",
+      "t": "PowerPoint 없이 PPTX를 열 수 있나요?"
+    },
+    "cmp:powerpoint:qa[1][1]": {
+      "h": "e1d6b3a8ad14",
+      "t": "**네.** DeckCraft는 Mac, Windows, Linux에서 PPTX 파일을 열어요. 브라우저 버전도 있지만 글꼴이 부족하니 데스크톱 앱을 쓰세요. Open Slide에서는 여는 방법을 찾지 못했어요."
+    },
+    "cmp:powerpoint:qa[1][2]": {
+      "h": "24f934d6f921",
+      "t": "DeckCraft가 여는 형식"
+    },
+    "cmp:powerpoint:qa[2][0]": {
+      "h": "45948fbc5dfc",
+      "t": "애니메이션과 발표자 노트가 살아남을까요?"
+    },
+    "cmp:powerpoint:qa[2][1]": {
+      "h": "3a0b6233302d",
+      "t": "**DeckCraft에서는 노트와 전환이 파일에 남아요.** 애니메이션도 그래요. 하지만 DeckCraft는 PowerPoint처럼 모든 효과를 재생하지 않아요. 발표를 한 번 훑으세요."
+    },
+    "cmp:powerpoint:qa[2][2]": {
+      "h": "269d625ba0c9",
+      "t": "DeckCraft가 애니메이션을 재생하는 방법"
+    },
+    "cmp:powerpoint:qa[3][0]": {
+      "h": "0fc565a2f45a",
+      "t": "Open Slide가 제 팀용 PowerPoint 파일을 만들 수 있나요?"
+    },
+    "cmp:powerpoint:qa[3][1]": {
+      "h": "ac8ae2657817",
+      "t": "**네, 편집 가능한 것으로요.** Open Slide 릴리스 노트에 따르면요. 사람들은 애니메이션과 표가 늘 깔끔하게 건너오지 않는다고 보고해요."
+    },
+    "cmp:powerpoint:qa[3][2]": {
+      "h": "3cdca098e62c",
+      "t": "Open Slide 릴리스 노트"
+    },
+    "cmp:powerpoint:qa[4][0]": {
+      "h": "e2e7d7ab0ac0",
+      "t": "인터넷 연결 없이 발표할 수 있나요?"
+    },
+    "cmp:powerpoint:qa[4][1]": {
+      "h": "9d02c67f6e5b",
+      "t": "**DeckCraft 데스크톱 앱은 컴퓨터에서 실행돼요.** Open Slide도 로컬에서 실행되지만 AI 에이전트는 연결이 필요해요."
+    },
+    "cmp:powerpoint:qa[4][2]": {
+      "h": "cfc2a6905f2e",
+      "t": "DeckCraft 다운로드"
+    },
+    "cmp:powerpoint:qa[5][0]": {
+      "h": "4954df25a035",
+      "t": "전환하면 Copilot에서 벗어날까요?"
+    },
+    "cmp:powerpoint:qa[5][1]": {
+      "h": "3c0f3b59d86c",
+      "t": "**Copilot은 둘 다에서 사라지지만 AI를 길에서 벗어나게 하는 건 DeckCraft뿐이에요.** 내장 어시스턴트가 없고 외부 에이전트는 연결할 때만 쓸 수 있어요. Open Slide는 자기 AI 에이전트를 중심으로 만들어져 거기서는 AI가 덜 아니라 더 많을 것으로 예상하세요. 슬라이드는 여전히 직접 편집할 수 있어요."
+    },
+    "cmp:powerpoint:qa[5][2]": {
+      "h": "4a5a757134ee",
+      "t": "DeckCraft 기능"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Compatibility.s": {
+      "h": "a1927ee5b9f9",
+      "t": "파일 최소 20개에 분명한 결과가 있을 때만 글자 등급을 줘요. 여기서는 19개가 그랬어요."
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "채점하지 않음"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Performance.s": {
+      "h": "082c607f281d",
+      "t": "PowerPoint와 DeckCraft를 속도 채점하지 않았어요. 시험 실행에서는 작업 3개 중 2개가 신뢰성 있게 측정하기 너무 빨랐어요."
+    },
+    "gr:alternatives/powerpoint:DeckCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "채점하지 않음"
+    },
+    "gr:alternatives/powerpoint:DeckCraft:User feedback.s": {
+      "h": "aa7450865ffb",
+      "t": "DeckCraft에서 프레젠테이션을 만드는 직접 의견 40개 미만을 검증해 사용자 피드백을 채점하지 않았어요."
+    },
+    "gr:alternatives/powerpoint:DeckCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서 부족"
+    },
+    "gr:alternatives/powerpoint:Microsoft PowerPoint:Development.s": {
+      "h": "7ae944d694b0",
+      "t": "PowerPoint의 날짜별 릴리스 만 1년을 확인하지 못했어요."
+    },
+    "gr:alternatives/powerpoint:Microsoft PowerPoint:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
+      "h": "082c607f281d",
+      "t": "PowerPoint와 DeckCraft를 속도 채점하지 않았어요. 시험 실행에서는 작업 3개 중 2개가 신뢰성 있게 측정하기 너무 빨랐어요."
+    },
+    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "채점하지 않음"
+    },
+    "gr:alternatives/powerpoint:Open Slide:Performance.s": {
+      "h": "d014c7cf6e37",
+      "t": "PowerPoint 파일을 열 수 없어 Open Slide를 여기서 측정하지 않았어요."
+    },
+    "gr:alternatives/powerpoint:Open Slide:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트 못함"
+    },
+    "gr:alternatives/powerpoint:Open Slide:User feedback.s": {
+      "h": "b740887808c6",
+      "t": "Open Slide 프레젠테이션 에디터의 직접 의견 40개 미만을 검증해 사용자 피드백을 채점하지 않았어요."
+    },
+    "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서 부족"
+    }
+  }
+}

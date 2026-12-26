@@ -1,0 +1,552 @@
+{
+  "units": {
+    "alt:apple-notes:lead": {
+      "h": "0ebfb4a14953",
+      "t": "Apple Notes는 쇼핑 목록, 스케치, 영수증 스캔을 담을 수 있습니다. 자신의 서버에 노트를 두고 싶다면 **Memos**나 **AFFiNE**이 대신할 수 있을까요?"
+    },
+    "alt:apple-notes:overview": {
+      "h": "950b98862ec1",
+      "t": "Memos는 통제하는 컴퓨터에 빠른 노트 스트림을 줍니다. AFFiNE은 페이지를 화이트보드로 바꾸게 합니다. **종이를 스캔하고 가족과 목록을 나누는 것은 Apple Notes**이며 Markdown으로 노트 하나씩만 저장하니 큰 모음을 옮기는 데는 시간이 걸립니다."
+    },
+    "alt:apple-notes:orig.intro": {
+      "h": "6adcd38923b1",
+      "t": "Apple Notes는 모든 Mac, iPhone, iPad와 함께 오는 노트 앱입니다."
+    },
+    "alt:apple-notes:orig.slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "등대 사진 위에 항목 둘에 체크한 체크리스트를 보여 주는 Mac의 Apple Notes 화면"
+    },
+    "alt:apple-notes:orig.slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "#coast와 #packing이 선택되었고 Friday at the shore와 Saturday picnic 노트 둘이 맞는 Apple Notes 화면"
+    },
+    "alt:apple-notes:orig.rev.intro": {
+      "h": "156565f50dc0",
+      "t": "Apple Notes는 노트를 폴더에 둡니다. 노트에 태그를 달고 다른 노트에 연결하거나 잠글 수도 있습니다."
+    },
+    "alt:apple-notes:orig.rev.good[0]": {
+      "h": "69cecf246bc6",
+      "t": "**스캔 안에서 검색할 수 있습니다.** 가게 이름을 찾아 Apple Notes에 스캔한 영수증을 찾으세요."
+    },
+    "alt:apple-notes:orig.rev.good[1]": {
+      "h": "a1bb08bf19a5",
+      "t": "**타이핑 이상을 할 수 있습니다.** 종이를 스캔하고 손으로 스케치하거나 오디오를 녹음해 노트에 전사를 얻으세요."
+    },
+    "alt:apple-notes:orig.rev.good[2]": {
+      "h": "7a25501b44a3",
+      "t": "**가족이 목록을 도울 수 있습니다.** 노트에 초대하면 항목을 더하고 체크할 수 있습니다."
+    },
+    "alt:apple-notes:orig.rev.bad[0]": {
+      "h": "7ba6afd1283c",
+      "t": "**내보내기는 노트 하나씩 갑니다.** Mac에서는 노트를 PDF나 Markdown으로 저장할 수 있습니다."
+    },
+    "alt:apple-notes:orig.rev.bad[1]": {
+      "h": "701ab6b235e6",
+      "t": "**겹치는 편집을 조심하세요.** 한 사람은 아내와 동시에 편집하자 쇼핑 목록이 섞였다고 말했습니다."
+    },
+    "alt:apple-notes:orig.rev.q[0].text": {
+      "h": "665b8de56a5b",
+      "t": "Apple Notes가 쉽고 Apple 생태계에서 “그냥 동작”해서 좋아합니다. 가족과 나누기 쉽고 노트가 기기들에서 업데이트됩니다 등등."
+    },
+    "alt:apple-notes:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:apple-notes:orig.rev.q[1].text": {
+      "h": "99e66d46e8c4",
+      "t": "아내와 쇼핑 목록 같은 것을 나누는 데 씁니다. 그녀도 편집하는데 제가 편집하면 망가집니다."
+    },
+    "alt:apple-notes:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:apple-notes:orig.rev.qa[0].q": {
+      "h": "2b6101f9fb25",
+      "t": "다른 앱을 시험하고도 돌아올 수 있나요?"
+    },
+    "alt:apple-notes:orig.rev.qa[0].a": {
+      "h": "5309adafe7a8",
+      "t": "네. 시험하는 동안 옛 노트는 있는 곳에 두세요. Apple 가이드에 따르면 Notes는 Markdown 파일 폴더를 가져와 하위 폴더를 유지할 수 있습니다. 사본을 지우기 전에 모든 노트가 도착했는지 확인하세요."
+    },
+    "alt:apple-notes:orig.rev.qa[0].sources[0]": {
+      "h": "416bf2a34dfe",
+      "t": "Apple 가이드"
+    },
+    "alt:apple-notes:app:affine.intro": {
+      "h": "8ef98c433e4b",
+      "t": "AFFiNE는 페이지가 화이트보드로 바뀌고 다시 돌아갈 수 있는 무료 작업공간입니다."
+    },
+    "alt:apple-notes:app:affine.slides[0].alt": {
+      "h": "ac91f1570ec6",
+      "t": "색상 노트 셋, 체크리스트, 오래된 버스 사진, 화살표로 연결한 상자 셋이 있는 Spring launch plan 보드인 AFFiNE 화면"
+    },
+    "alt:apple-notes:app:affine.slides[0].caption": {
+      "h": "968eb461a96e",
+      "t": "출시 계획은 가상의 자료입니다."
+    },
+    "alt:apple-notes:app:affine.slides[0].credit.text": {
+      "h": "a161a99eaa69",
+      "t": "사진: Pablo Garcia Saldaña, CC0"
+    },
+    "alt:apple-notes:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "체크리스트, 작은 가격 표, 오래된 버스 사진이 있는 Spring catalogue plan 페이지인 AFFiNE 화면"
+    },
+    "alt:apple-notes:app:affine.slides[1].caption": {
+      "h": "b221f27506ae",
+      "t": "공급자와 가격 포함 이 카탈로그 계획을 저희가 만들었습니다."
+    },
+    "alt:apple-notes:app:affine.slides[1].credit.text": {
+      "h": "a161a99eaa69",
+      "t": "사진: Pablo Garcia Saldaña, CC0"
+    },
+    "alt:apple-notes:app:affine.rev.intro": {
+      "h": "7862165244b4",
+      "t": "AFFiNE는 문서와 화이트보드를 짝을 짓습니다. 페이지는 세부정보를 담고 보드는 어떻게 맞는지 스케치합니다."
+    },
+    "alt:apple-notes:app:affine.rev.good[0]": {
+      "h": "7761cc35a7b8",
+      "t": "**AFFiNE는 Windows, Linux, Android에서 실행됩니다.** Mac과 iPhone 앱도 있습니다."
+    },
+    "alt:apple-notes:app:affine.rev.good[1]": {
+      "h": "a631c66c431f",
+      "t": "**빠른 노트는 계획으로 자랄 수 있습니다.** 주방 리모델에 대한 한 줄이 견적 표를 얻고 방을 그리는 보드로 퍼질 수 있습니다."
+    },
+    "alt:apple-notes:app:affine.rev.bad[0]": {
+      "h": "05857f937435",
+      "t": "**동기화에는 설정이 필요합니다.** 로그인하고 동기화를 켠 뒤에만 같은 노트가 휴대폰과 컴퓨터에 나타납니다."
+    },
+    "alt:apple-notes:app:affine.rev.bad[1]": {
+      "h": "937e046bb106",
+      "t": "**사진과 PDF는 무료 클라우드 요금제를 채웁니다.** 컴퓨터에만 둔 노트에는 제한이 없습니다. 무료 동기화는 10 GB를 담고 어떤 파일도 10 MB를 넘지 않으며 기기 셋을 다루는데, 한 사람이 다 쓸 수 있습니다."
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].q": {
+      "h": "ad61e60658f3",
+      "t": "제 Apple Notes를 AFFiNE으로 가져갈 수 있나요?"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].a": {
+      "h": "42d53bab3387",
+      "t": "Mac에서 노트를 Markdown으로 하나씩 저장할 수 있습니다. 저희가 시험한 노트 20개 중 통과한 것은 없습니다. 통과하려면 노트가 AFFiNE에서 제대로 보이고 작은 편집을 유지하고 Apple Notes에서 제대로 돌아와야 했습니다. 노트 하나에 AFFiNE은 문서를 아예 만들지 않았습니다. 먼저 몇 개를 시험하고 원본은 Apple Notes에 두세요."
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
+      "h": "416bf2a34dfe",
+      "t": "Apple 가이드"
+    },
+    "alt:apple-notes:app:affine.rev.qa[0].sources[1]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNE 다운로드 페이지"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].q": {
+      "h": "559af9c9e336",
+      "t": "가족이 AFFiNE에서 목록을 나눌 수 있나요?"
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].a": {
+      "h": "8a3de90b115c",
+      "t": "네, AFFiNE 클라우드를 켠 뒤에는 그렇습니다. 세 사람이 무료로 작업공간을 나눌 수 있습니다. 모두 계정이 필요합니다. 모두 Apple 기기를 쓴다면 Apple Notes 초대가 덜 번거롭습니다."
+    },
+    "alt:apple-notes:app:affine.rev.qa[1].sources[0]": {
+      "h": "18405e739cf2",
+      "t": "AFFiNE 가격"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].q": {
+      "h": "f3d401474554",
+      "t": "인터넷 없이 AFFiNE가 동작할까요?"
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].a": {
+      "h": "e5bdcf0507df",
+      "t": "네. 데스크톱 앱은 계정 없이 오프라인으로 동작합니다."
+    },
+    "alt:apple-notes:app:affine.rev.qa[2].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNE 다운로드 페이지"
+    },
+    "alt:apple-notes:app:memos.intro": {
+      "h": "0c1218a5874f",
+      "t": "Memos는 개인 피드처럼 읽히는 빠른 노트용 무료 비공개 공간입니다."
+    },
+    "alt:apple-notes:app:memos.slides[0].alt": {
+      "h": "234bdb17270d",
+      "t": "왼쪽에 태그와 캘린더가 있는 Memos 공개 데모 타임라인. 피드가 Point Reyes 일몰 스케치 노트와 인용 노트까지 아래로 스크롤하고 위로 다시 스크롤합니다."
+    },
+    "alt:apple-notes:app:memos.slides[0].clip.alt": {
+      "h": "234bdb17270d",
+      "t": "왼쪽에 태그와 캘린더가 있는 Memos 공개 데모 타임라인. 피드가 Point Reyes 일몰 스케치 노트와 인용 노트까지 아래로 스크롤하고 위로 다시 스크롤합니다."
+    },
+    "alt:apple-notes:app:memos.slides[1].alt": {
+      "h": "319c4f6d6fad",
+      "t": "사이드바에 garden, spring 태그와 할 일 셋 체크리스트가 있는 Balcony garden 첫 업무인 노트 하나가 있는 Memos 화면"
+    },
+    "alt:apple-notes:app:memos.slides[1].caption": {
+      "h": "ddcd59f5abca",
+      "t": "가상 노트가 있는 Memos 26.11.3입니다."
+    },
+    "alt:apple-notes:app:memos.slides[2].alt": {
+      "h": "27c398a9584c",
+      "t": "“notebook”으로 필터링한 Agent-Native 안 Memos 화면, 용어가 강조되고 사이드바에 태그가 있는 맞는 문구점 노트를 보여 줍니다"
+    },
+    "alt:apple-notes:app:memos.rev.intro": {
+      "h": "0b7a31e78fed",
+      "t": "Memos는 짧은 노트 스트림입니다. 자신의 컴퓨터에서 실행하고 브라우저에서 열 수 있습니다."
+    },
+    "alt:apple-notes:app:memos.rev.good[0]": {
+      "h": "351c4483ca2c",
+      "t": "**태그로 관련 노트를 찾으세요.** 레시피의 #dinner 같은 태그는 재료를 찾을 때 검색을 그 태그로 좁힙니다."
+    },
+    "alt:apple-notes:app:memos.rev.good[1]": {
+      "h": "58f5b64a17f3",
+      "t": "**노트는 Memos 밖에서도 읽을 수 있습니다.** 내보내기 형식은 각 노트를 Markdown 파일로 저장하고 첨부 파일은 따로 둡니다."
+    },
+    "alt:apple-notes:app:memos.rev.bad[0]": {
+      "h": "688d8fbc17e9",
+      "t": "**공유 체크리스트는 약합니다.** Memos 사용자 한 사람은 나눈 체크리스트 사람들과 항목에 체크할 수 없었다고 보고했습니다."
+    },
+    "alt:apple-notes:app:memos.rev.bad[1]": {
+      "h": "3f03cbdf7d16",
+      "t": "**계속 돌리는 사람은 당신입니다.** 업데이트 전에 데이터베이스와 첨부 파일 백업이 중요하고, 내보내기는 계정과 설정을 빠뜨립니다."
+    },
+    "alt:apple-notes:app:memos.rev.q[0].text": {
+      "h": "0925073638b3",
+      "t": "시간을 일급 기능으로 만드는 것 같은, 제가 전적으로 몰입한 첫 노트 앱입니다."
+    },
+    "alt:apple-notes:app:memos.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:apple-notes:app:memos.rev.q[1].text": {
+      "h": "b40eb3af4432",
+      "t": "memos는 FOSS이며 제 기계에서 실행 중이라 당신을 믿을 필요가 없습니다."
+    },
+    "alt:apple-notes:app:memos.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:apple-notes:app:memos.rev.q[2].text": {
+      "h": "97c461806344",
+      "t": "최근 제 memos 인스턴스 다른 사용자가 제가 나눈 노트를 편집할 수 없다는 것을 알았습니다. 목록 체크마크도 표시할 수 없습니다."
+    },
+    "alt:apple-notes:app:memos.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:apple-notes:app:memos.rev.q[3].text": {
+      "h": "477b9f574f15",
+      "t": "이 때문에 노트를 찾기 매우 어렵습니다."
+    },
+    "alt:apple-notes:app:memos.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].q": {
+      "h": "a50b92f71b9c",
+      "t": "제 Apple Notes를 Memos로 옮길 수 있나요?"
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].a": {
+      "h": "137d3bfd428f",
+      "t": "바로 안 됩니다. Memos 가져오기 페이지는 Memos가 내보낸 ZIP 파일을 요구하고 문서에서 Apple Notes를 가져올 방법은 찾지 못했습니다. 노트 몇 개라면 Mac Apple Notes에서 Edit > Copy as Markdown을 골라 텍스트를 새 메모에 붙여 넣으세요. 사진과 다른 첨부는 따로 옮기세요."
+    },
+    "alt:apple-notes:app:memos.rev.qa[0].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Memos 문서"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].q": {
+      "h": "eeee36431923",
+      "t": "휴대폰에서 Memos 노트를 읽을 수 있나요?"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].a": {
+      "h": "bd32bd24c39a",
+      "t": "네, 브라우저에서, 휴대폰이 Memos가 도는 컴퓨터에 닿을 수 있으면 그렇습니다. 그 컴퓨터가 집에 있고 꺼져 있으면 노트도 마찬가지입니다. Agent-Native 버전은 Mac 하나에 머물러 휴대폰에 닿지 않습니다."
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Memos 문서"
+    },
+    "alt:apple-notes:app:memos.rev.qa[1].sources[1]": {
+      "h": "1cb6b36b0905",
+      "t": "앱 페이지"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].q": {
+      "h": "b50fae5335b1",
+      "t": "Memos 노트는 비공개인가요?"
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].a": {
+      "h": "b968c24aab3f",
+      "t": "누가 운영하는지에 따라 다릅니다. Memos 서버를 운영하는 사람은 거기 비공개 노트를 읽을 수 있습니다."
+    },
+    "alt:apple-notes:app:memos.rev.qa[2].sources[0]": {
+      "h": "49c271078dc4",
+      "t": "Memos 문서"
+    },
+    "alt:apple-notes:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "AFFiNE 방문하기"
+    },
+    "alt:apple-notes:compat.heading": {
+      "h": "adb2975b3d72",
+      "t": "Apple Notes를 함께 가져갈 수 있나요?"
+    },
+    "alt:apple-notes:compat.body": {
+      "h": "fe2038677666",
+      "t": "**원본은 Apple Notes에 두세요.** 나머지를 옮기기 전에 사본 한두 개에서 텍스트, 목록, 그림을 비교하세요."
+    },
+    "alt:apple-notes:compat.evidence": {
+      "h": "5153565476aa",
+      "t": "내보내기와 가져오기에 대한 Memos 안내"
+    },
+    "alt:apple-notes:compat.table.takeaway": {
+      "h": "fb7d3ee610ab",
+      "t": "노트 몇 개를 먼저 내보내고 사본이 확인될 때까지 원본은 Apple Notes에 두세요."
+    },
+    "alt:apple-notes:compat.table.col[0]": {
+      "h": "0471e90c3651",
+      "t": "노트 (Markdown 내보내기)"
+    },
+    "alt:apple-notes:compat.table.col[1]": {
+      "h": "4a1782cdd3ff",
+      "t": "Apple Notes로 돌아가기"
+    },
+    "alt:apple-notes:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "기대할 내용"
+    },
+    "alt:apple-notes:compat.table.row[0].c[0]": {
+      "h": "05eefb89d3cb",
+      "t": "노트 하나씩"
+    },
+    "alt:apple-notes:compat.table.row[0].c[1]": {
+      "h": "6e1eb5dfc81b",
+      "t": "노트 20개 중 0개 통과"
+    },
+    "alt:apple-notes:compat.table.row[0].c[2]": {
+      "h": "265bde409073",
+      "t": "저희가 시험한 노트 20개 중 통과한 것은 없습니다. 통과하려면 노트가 AFFiNE에서 제대로 보이고 작은 편집을 유지하고 Apple Notes에서 제대로 돌아와야 했습니다. 노트 하나에 AFFiNE은 문서를 아예 만들지 않았습니다."
+    },
+    "alt:apple-notes:compat.table.row[1].c[0]": {
+      "h": "b2adb9b14518",
+      "t": "직접 가져오기 찾지 못함"
+    },
+    "alt:apple-notes:compat.table.row[1].c[1]": {
+      "h": "3376bd93b5d9",
+      "t": "시험하지 않음"
+    },
+    "alt:apple-notes:compat.table.row[1].c[2]": {
+      "h": "698f6a0605ce",
+      "t": "Memos는 Memos가 만든 ZIP 파일을 기대합니다. Apple Notes 몇 개라면 Mac에서 Edit > Copy as Markdown을 골라 텍스트를 새 메모에 붙여 넣으세요. 이는 시험하지 않았습니다. 첨부 파일 자체 사본을 보관하세요."
+    },
+    "alt:apple-notes:cred[0].text": {
+      "h": "8b0b747990bb",
+      "t": "AFFiNE 보드와 페이지 그림: 출시 계획은 가상의 자료이고 공급자와 가격을 포함한 카탈로그 계획도 가상의 자료입니다."
+    },
+    "alt:apple-notes:cred[1].text": {
+      "h": "fe5b8f7cfa8d",
+      "t": "Memos 스크린샷: Memos 26.11.3(첫 스크린샷)과 Memos Agent-Native 버전(두 번째 스크린샷)의 가상 노트입니다."
+    },
+    "orig:apple-notes:plans": {
+      "h": "525137320cbd",
+      "t": "Apple Notes는 모든 Mac, iPhone, iPad와 무료입니다. 추가 iCloud 저장소는 더 듭니다. 2026년 12월에 확인했습니다."
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "t": "Apple Notes 대안 보기"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "등대 사진 위에 항목 둘에 체크한 체크리스트를 보여 주는 Mac의 Apple Notes 화면"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "#coast와 #packing이 선택되었고 Friday at the shore와 Saturday picnic 노트 둘이 맞는 Apple Notes 화면"
+    },
+    "cmp:apple-notes:takeaway": {
+      "h": "86cb2f0d40e2",
+      "t": "**Memos로 전환하세요.** 자신의 서버에 비공개 노트 스트림을 원하고 하나 운영하는 것을 즐긴다면 그렇습니다.\n\n**AFFiNE으로 전환하세요.** Windows나 Android도 쓰거나 노트가 계속 프로젝트로 바뀌면 그렇습니다.\n\n**Apple Notes에 남아야 할 사람은 누구인가요?** iPhone과 Mac을 가진 대부분 사람입니다. 무료이고 이미 거기 있으며 스캔하고 녹음하고 필기를 받습니다. 여기서 그 전부를 하는 것은 찾지 못했습니다. 잠기는 것만 걱정이라면 가장 중요한 노트를 Markdown으로 일 년에 몇 번 내보내세요."
+    },
+    "cmp:apple-notes:method": {
+      "h": "7be2d3bbedf1",
+      "t": "Windows와 Linux 사용, 오프라인 사용, 자신의 서버에 노트 두기를 확인할 수 없어 Apple Notes의 Features 등급을 제거했습니다.\n\nApple 보안 업데이트가 Notes가 언제 바뀌었는지 말하지 않고 macOS 출시 날짜를 찍어 Apple Notes Development 등급을 제거했습니다.\n\n미리보기, 모바일 업데이트, 릴리스 노트 없는 버전 번호를 제외한 뒤 AFFiNE Development 등급이 C에서 D로 떨어졌습니다.\n\nMemos에 대해서는 문서, 공개 코드, 사용자 보고서를 썼습니다. 그림은 버전 26.11.3의 저희 가상 노트를 보여 줍니다. 그림의 AFFiNE 보드와 페이지는 Mac 버전 0.27.4에서 직접 만들었습니다.\n\nMac에서 열린 라이선스로 다른 사람들이 공개한 Markdown 기사를 Apple Notes로 가져왔습니다. 각 노트를 Markdown으로 내보냈습니다. AFFiNE 0.27.4 데스크톱 앱에서 열린 노트 19개에 대해 첫 제목을 바꾸고 편집한 Markdown을 Apple Notes 4.13으로 다시 가져오려 했습니다.\n\n저희가 시험한 노트 20개 중 통과한 것은 없습니다. 통과하려면 노트가 AFFiNE에서 제대로 보이고 작은 편집을 유지하고 Apple Notes에서 제대로 돌아와야 했습니다. 노트 하나에 AFFiNE은 문서를 아예 만들지 않았습니다. 다른 열아홉 개가 편집 전에 AFFiNE에서 제대로 보이지 않았습니다. 예를 들어 일부 노트에서는 단어가 붙어 있었습니다.\n\n시험한 기사 22개 중 둘은 5분 안에 Apple Notes에 나타나지 않았습니다. 미리 골라 둔 예비 기사로 바꿨습니다. 그 지점에서 AFFiNE은 어떤 기사도 열지 않았습니다. 설정 블록이 맨 위에 있거나 표 바로 아래 :::로 시작하는 줄이 있거나 목록 번호가 99999를 넘는 기사는 Apple Notes 가져오기를 막을 수 있다고 의심해 제외했습니다.\n\n제목은 AFFiNE 노트 19개 모두와 검사할 수 있었던 복귀 18개 모두에서 두 번 나타났습니다. 노트 통과 여부를 정할 때 반복 제목은 무시했습니다. 노트 하나는 5분 안에 Apple Notes에 새 사본이 나타나지 않았습니다. AI 모델이 시험을 실행하고 그림을 판단했고 노트마다 둘이 따로 했습니다. 노트 19개에 대해 그 둘 중 하나는 시험을 실행한 모델과 같은 모델 계열에서 왔고 설정이 달랐습니다.\n\nApple App Store 설명, Mac 가져오기 내보내기 가이드, Notes를 쓰는 사람들 보고서를 썼습니다. Mac Apple Notes 4.13에서 체크리스트를 만들고 노트에 태그를 달고 제목, 굵은 텍스트, 글머리 목록을 만들었습니다.\n\n각 보고서는 자신의 사용을 설명한 사람 한 명입니다. 각 앱 사용자 피드백 출처는 보고서와 함께 나열됩니다. 버그 보고서 목록은 사람들이 뭔가 망가질 때 가기 때문에 절대 점수에 넣지 않습니다."
+    },
+    "cmp:apple-notes:row:search.note": {
+      "h": "7ae73b9873e1",
+      "t": "Apple Notes는 스캔 문서 텍스트를 검색할 수 있습니다."
+    },
+    "cmp:apple-notes:row:folders.note": {
+      "h": "913c59ff69c3",
+      "t": "Memos에는 Spaces가 있어 노트 그룹을 떨어뜨려 두지만 그 안에 폴더는 없습니다."
+    },
+    "cmp:apple-notes:row:same-notes-everywhere.note": {
+      "h": "1b313c885b5a",
+      "t": "동기화가 켜지면 변경이 다른 기기에도 스스로 나타납니다. AFFiNE 무료 클라우드 요금제는 로그인 기기 최대 3대를 다루고 저희가 제공하는 Memos 사본은 노트를 Mac 하나에 둡니다."
+    },
+    "cmp:apple-notes:row:format-text.note": {
+      "h": "d6a4071bd8de",
+      "t": "셋 모두 제목, 굵은 텍스트, 목록이 있습니다. Memos에는 Markdown뿐 아니라 서식 툴바와 단축키가 있습니다."
+    },
+    "cmp:apple-notes:row:offline.note": {
+      "h": "728f459931d6",
+      "t": "Memos는 도는 컴퓨터에 닿아야 합니다. 다른 사람들이 만든 휴대폰 앱인 Moe Memos는 오프라인으로 동작합니다."
+    },
+    "cmp:apple-notes:row:handwriting.note": {
+      "h": "00bacc19d0ef",
+      "t": "Memos에서는 노트 자체가 아니라 별도 스케치에 그립니다. AFFiNE 펜은 화이트보드에 있습니다. AFFiNE 휴대폰과 태블릿 앱에서는 실험 기능 아래에서 켜기 전까지 거기 그리기가 꺼져 있습니다."
+    },
+    "cmp:apple-notes:row:record-audio.note": {
+      "h": "cc0490461169",
+      "t": "Apple Notes는 말한 것도 써 냅니다. Memos도 관리자가 AI 서비스를 연결하면 그렇습니다. AFFiNE은 회의를 녹음하는데 Mac에서만 그렇습니다."
+    },
+    "cmp:apple-notes:row:scan.note": {
+      "h": "ecc059db350f",
+      "t": "Apple Notes는 iPhone이나 iPad로 스캔합니다. 다른 둘에서는 사진을 더할 수 있습니다."
+    },
+    "cmp:apple-notes:row:lock-note.note": {
+      "h": "3b3175f8990a",
+      "t": "Memos 서버를 운영하는 사람은 거기 비공개 노트를 읽을 수 있습니다. AFFiNE은 2026년 5월에 비밀번호 잠금 블록 제안을 거부했습니다."
+    },
+    "cmp:apple-notes:row:shared-list.note": {
+      "h": "1dbb8bea3e6b",
+      "t": "Memos 사용자 한 사람은 나눈 체크리스트 사람들과 항목에 체크할 수 없었다고 보고했습니다. AFFiNE은 클라우드나 자신의 서버가 필요합니다."
+    },
+    "cmp:apple-notes:row:import-folder.note": {
+      "h": "683f29c6db43",
+      "t": "Apple 가이드에 따르면 Notes는 Markdown 파일 폴더를 가져올 수 있습니다. AFFiNE 데스크톱 앱은 Markdown 파일 여럿을 한 번에 선택하게 합니다. Memos는 자체 백업 복원법을 문서화합니다."
+    },
+    "cmp:apple-notes:row:save-all.note": {
+      "h": "f1d17f541cbb",
+      "t": "Apple 가이드는 노트 하나씩 내보내기를 설명합니다. Memos 내보내기 형식은 노트용 Markdown 파일과 첨부용 별도 파일을 씁니다. AFFiNE은 단일 페이지를 일반 파일로 저장합니다. 데스크톱 앱은 AFFiNE 자체 파일로 작업공간 전체를 백업할 수 있습니다."
+    },
+    "cmp:apple-notes:row:phone-apps.note": {
+      "h": "bacfaf0f2606",
+      "t": "Apple은 iPhone과 iPad용 Notes를 나열합니다. Memos는 휴대폰 브라우저에서 열리고 다른 사람들이 휴대폰 앱을 만듭니다."
+    },
+    "cmp:apple-notes:row:no-server.note": {
+      "h": "93f72fe21886",
+      "t": "Memos 전체 버전은 직접 실행합니다. Agent-Native 버전은 노트를 Mac 하나에 둡니다."
+    },
+    "cmp:apple-notes:row:own-server.note": {
+      "h": "52279cbfb020",
+      "t": "Memos 전체 버전은 자신의 서버에서 실행됩니다. Agent-Native 버전은 노트를 Mac 하나에 둡니다. AFFiNE 서버는 직접 설치하는 별도 에디션입니다. 최대 열 명까지 무료입니다."
+    },
+    "cmp:apple-notes:row:open-source.note": {
+      "h": "90677956a249",
+      "t": "AFFiNE 편집기는 오픈 소스입니다. 서버와 데스크톱 앱 네이티브 코드 일부는 별도 라이선스를 갖습니다."
+    },
+    "cmp:apple-notes:fb[0].love": {
+      "h": "12066e48387a",
+      "t": "**Apple Notes는 iPhone, iPad, Mac을 함께 맞춥니다.** 한 사람은 “기기들에서 완벽하게 동작했다”고 말합니다."
+    },
+    "cmp:apple-notes:fb[0].miss": {
+      "h": "ba5729043c78",
+      "t": "**공유 목록 동시 편집입니다.** 한 사람은 둘 다 하면 자기 것이 “망가진다”고 말합니다."
+    },
+    "cmp:apple-notes:fb[0].q[0].text": {
+      "h": "69e1fb16e09c",
+      "t": "Apple Notes와 Reminders가 일을 잘 했고 기기들에서 완벽하게 동작했습니다"
+    },
+    "cmp:apple-notes:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:apple-notes:fb[0].q[1].text": {
+      "h": "99e66d46e8c4",
+      "t": "아내와 쇼핑 목록 같은 것을 나누는 데 씁니다. 그녀도 편집하는데 제가 편집하면 망가집니다."
+    },
+    "cmp:apple-notes:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:apple-notes:fb[2].love": {
+      "h": "ced43c1ab5c6",
+      "t": "**Memos는 시간을 중심으로 만들어졌습니다.** 한 사람은 시간이 맨 앞에 놓이는 앱 중 제가 전적으로 몰입한 첫 노트 앱이라고 말합니다."
+    },
+    "cmp:apple-notes:fb[2].miss": {
+      "h": "bb1b1c0e3917",
+      "t": "**공유 체크리스트와 노트를 더 쉽게 찾는 방법입니다.** 한 사람은 다른 사람들이 나눈 목록 항목에 체크할 수 없다고 말합니다. 다른 한 사람은 긴 스크롤 하나에서 오래된 노트 찾기가 어렵다고 느낍니다."
+    },
+    "cmp:apple-notes:fb[2].q[0].text": {
+      "h": "22542ba65212",
+      "t": "최근에 https://www.usememos.com/를 쓰고 있는데 개념이 저와 맞습니다. 시간을 일급 기능으로 만드는 것 같은, 제가 전적으로 몰입한 첫 노트 앱입니다."
+    },
+    "cmp:apple-notes:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:apple-notes:fb[2].q[1].text": {
+      "h": "971c46bbedec",
+      "t": "최근 제 memos 인스턴스 다른 사용자가 제가 나눈 노트를 편집할 수 없다는 것을 알았습니다. 목록 체크마크도 표시할 수 없습니다"
+    },
+    "cmp:apple-notes:fb[2].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:apple-notes:fb[2].q[2].text": {
+      "h": "2d7e6c10c332",
+      "t": "제 노트 전체 목록이 없습니다... 끝없는 스크롤에 큰 카드만 있습니다. 이 때문에 노트 찾기가 매우 어렵습니다"
+    },
+    "cmp:apple-notes:fb[2].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "gr:alternatives/apple-notes:AFFiNE:Performance.s": {
+      "h": "6f1c1d199d98",
+      "t": "Apple Notes 시험이 속도 등급 없이 끝나 여기서 AFFiNE을 측정하지 않았습니다."
+    },
+    "gr:alternatives/apple-notes:AFFiNE:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 시험할 수 없음"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Compatibility.s": {
+      "h": "888cba28dacd",
+      "t": "시험이 노트가 AFFiNE을 오가 어떻게 통과하는지 확인했기 때문에 여기서 Apple Notes를 평가하지 않았습니다."
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Development.s": {
+      "h": "fda59cbf897b",
+      "t": "Apple 보안 업데이트는 macOS 날짜를 주지만 Apple Notes가 언제 바뀌었는지는 말해 주지 않습니다."
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Features.s": {
+      "h": "d5db78109041",
+      "t": "공정한 등급을 줄 만큼 기능을 충분히 확인할 수 없었습니다."
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 시험할 수 없음"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Overall.s": {
+      "h": "2dc0263dfce2",
+      "t": "Apple Notes에 종합 등급을 줄 만큼 기능을 충분히 확인하거나 내보낸 노트를 충분히 시험할 수 없었습니다."
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 시험할 수 없음"
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Performance.s": {
+      "h": "b16bdb85c618",
+      "t": "속도에 대해 Apple Notes와 Memos를 평가하지 않았습니다. 노트 10,000개 시험 실행에서 공평하게 측정할 만큼 긴 작업 셋을 찾지 못했습니다."
+    },
+    "gr:alternatives/apple-notes:Apple Notes:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
+    },
+    "gr:alternatives/apple-notes:Memos:Compatibility.s": {
+      "h": "2f8c45a3b91b",
+      "t": "Memos 가져오기 페이지는 Memos가 내보낸 ZIP 파일을 요구합니다. 거기서 Apple Notes 노트를 가져올 방법은 찾지 못했습니다."
+    },
+    "gr:alternatives/apple-notes:Memos:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "시험하지 않음"
+    },
+    "gr:alternatives/apple-notes:Memos:Performance.s": {
+      "h": "b16bdb85c618",
+      "t": "속도에 대해 Apple Notes와 Memos를 평가하지 않았습니다. 노트 10,000개 시험 실행에서 공평하게 측정할 만큼 긴 작업 셋을 찾지 못했습니다."
+    },
+    "gr:alternatives/apple-notes:Memos:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
+    }
+  }
+}

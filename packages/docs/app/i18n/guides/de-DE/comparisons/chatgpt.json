@@ -1,0 +1,732 @@
+{
+  "units": {
+    "alt:chatgpt:lead": {
+      "h": "8d492c6635aa",
+      "t": "ChatGPT kommt mit einem Modell, das bereit ist, Ihre erste Frage zu beantworten. **Open WebUI** deckt fast alles in unserer Tabelle ab, mit einem einzurichtenden Server und einem zu verbindenden Modell. **Jan** ist eine normale Desktop-App, die Sie herunterladen und öffnen, mit einem Modell, das auf Ihrem eigenen Computer läuft."
+    },
+    "alt:chatgpt:overview": {
+      "h": "56f28f3c28c2",
+      "t": "OpenAI nennt **Websuche und Bilderzeugung** unter den eingebauten Werkzeugen von ChatGPT. Open WebUI kann beides, sobald Sie es einrichten, und es kann die Antworten zweier Modelle **nebeneinander vergleichen**. Die Projekte von Jan lassen jeden Chat darin nach denselben Dateien fragen."
+    },
+    "alt:chatgpt:orig.intro": {
+      "h": "233c135c4c90",
+      "t": "ChatGPT ist der gehostete Assistent von OpenAI. Sie können mit einer Frage, einem Foto oder einer Sprachnachricht beginnen."
+    },
+    "alt:chatgpt:orig.slides[0].alt": {
+      "h": "373852c23402",
+      "t": "Eine ChatGPT-Konversation mit einem Foto einer spanischen Speisekarte, einer Bitte, sie zu übersetzen, und den ersten Gerichten auf Englisch"
+    },
+    "alt:chatgpt:orig.slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "Eine ChatGPT-Konversation mit einer erzeugten fremden Landschaft und darunter einem tropischen Strand, erstellt aus einer zweiten Bitte"
+    },
+    "alt:chatgpt:orig.rev.intro": {
+      "h": "a74bf7f272f3",
+      "t": "Mit ChatGPT können Sie ein Foto übersetzen oder ein Bild erstellen, ohne ein Modell oder einen Server einzurichten."
+    },
+    "alt:chatgpt:orig.rev.good[0]": {
+      "h": "347d5d5b344d",
+      "t": "**Sie können suchen, bevor Sie sich anmelden.** OpenAI sagt, Sie können ChatGPT bitten, ohne Konto etwas im Web nachzuschlagen."
+    },
+    "alt:chatgpt:orig.rev.good[1]": {
+      "h": "91e0e8c60445",
+      "t": "**Sie können eine Tabelle erkunden.** Der Guide von OpenAI zeigt, wie ChatGPT Python auf Ihren Daten ausführt. Im Web können Sie auf eine Stelle in einem interaktiven Diagramm zeigen, um den Wert zu sehen."
+    },
+    "alt:chatgpt:orig.rev.good[2]": {
+      "h": "9c2d1e3f0839",
+      "t": "**Es ist ein geduldiger Lehrer.** Eine Person lädt Forschungsartikel hoch, die ein wenig über ihr Niveau hinausgehen, stellt Fragen, bis es Sinn ergibt, und lässt ChatGPT dann ein Quiz stellen."
+    },
+    "alt:chatgpt:orig.rev.bad[0]": {
+      "h": "c2852741fe0c",
+      "t": "**OpenAI kann Ihre Chats zum Training verwenden.** OpenAI sagt, diese Einstellung ist für persönliche Pläne anfangs eingeschaltet. Schalten Sie „Modell für alle verbessern“ aus, um sich abzumelden und Ihren Verlauf zu behalten."
+    },
+    "alt:chatgpt:orig.rev.bad[1]": {
+      "h": "d4fdf18e6e86",
+      "t": "**Einen alten Chat zu finden kann Arbeit sein.** Eine Person nennt die Seitenleiste einen Dschungel, mit gewöhnlichen Chats, Arbeit und Code, die alle an verschiedenen Orten behalten werden."
+    },
+    "alt:chatgpt:orig.rev.bad[2]": {
+      "h": "2a1016007d55",
+      "t": "**Die Web-Version kann fehlerhaft sein.** Eine Person beschreibt, wie die Seite nach oben springt, wenn sie das Nachrichtenfeld antippt, und Buchstaben, die eine Sekunde oder mehr nach dem Tippen erscheinen."
+    },
+    "alt:chatgpt:orig.rev.q[0].text": {
+      "h": "567b9d6b457a",
+      "t": "Ich verwende ChatGPT auf Pro mit „erweitertem“ Denken hochgestellt, um auf Anhieb zu erledigen, worauf ich sonst Zeit mit Google-Recherche verwendet hätte."
+    },
+    "alt:chatgpt:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:chatgpt:orig.rev.q[1].text": {
+      "h": "f9ccf29e65d1",
+      "t": "Ich verwende ChatGPT intensiv und bekomme nicht mehr oft offensichtlichen Unsinn."
+    },
+    "alt:chatgpt:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:chatgpt:orig.rev.q[2].text": {
+      "h": "7c837020887a",
+      "t": "Die Seitenleiste ist ein Dschungel, und Chats zu finden ist schwer …"
+    },
+    "alt:chatgpt:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:chatgpt:orig.rev.q[3].text": {
+      "h": "8b08504f3ad9",
+      "t": "Seit sie alles ChatGPT in einer App zusammengelegt haben, ist es ein Durcheinander geworden."
+    },
+    "alt:chatgpt:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:chatgpt:orig.rev.link": {
+      "h": "da7e44afe159",
+      "t": "ChatGPT ansehen"
+    },
+    "alt:chatgpt:orig.rev.qa[0].q": {
+      "h": "d703df20113f",
+      "t": "Wie viel Kontrolle haben Sie darüber, was ChatGPT sich merkt?"
+    },
+    "alt:chatgpt:orig.rev.qa[0].a": {
+      "h": "9e042a76c3ec",
+      "t": "**Weniger, als der Ausschalter vermuten lässt.** Das Ausschalten des Gedächtnisses behält Ihre alten Chats, und ChatGPT kann aus ihnen lernen, wenn Sie es wieder einschalten. „Gedächtnis löschen und ausschalten“ löscht, was es sich gemerkt hatte, aber die Chats selbst müssen gesondert gelöscht werden. Wenn Datenschutz der Grund ist, warum Sie anderswo suchen, löschen Sie auch diese."
+    },
+    "alt:chatgpt:orig.rev.qa[0].sources[0]": {
+      "h": "e78bd9362896",
+      "t": "ChatGPTs Gedächtnis"
+    },
+    "alt:chatgpt:orig.rev.qa[1].q": {
+      "h": "0798c6df51db",
+      "t": "Wie gut kommt ChatGPT mit langen Konversationen zurecht?"
+    },
+    "alt:chatgpt:orig.rev.qa[1].a": {
+      "h": "d1da16f4e57c",
+      "t": "**Nur bis zu einem Punkt.** ChatGPT kann nur so viel von einer Konversation im Gedächtnis behalten, und lange Nachrichten füllen es früher. Ist ein Chat voll, können Sie ihn nicht fortsetzen, außer Ihnen wird ein Upgrade angeboten, und das Löschen von Gedächtnissen oder anderen Chats hilft nicht. Beginnen Sie einen neuen Chat und fügen Sie den Teil ein, an dem Sie arbeiten."
+    },
+    "alt:chatgpt:orig.rev.qa[1].sources[0]": {
+      "h": "760891c96b48",
+      "t": "ChatGPTs kostenloser Plan"
+    },
+    "alt:chatgpt:orig.rev.qa[2].q": {
+      "h": "ef1b10f3fbf4",
+      "t": "Wie weit reicht der kostenlose Plan?"
+    },
+    "alt:chatgpt:orig.rev.qa[2].a": {
+      "h": "4cba9df8e772",
+      "t": "**Weit genug für Alltagsfragen.** Gewöhnliche Textnachrichten haben keine feste Grenze, obwohl OpenAI gegen Missbrauch einschreiten kann. Uploads, Bilder und Datenanalyse haben je ihre eigene Grenze, rechnen Sie also mit Wartezeiten, wenn Sie meist Bilder erstellen oder Dateien analysieren. ChatGPT sagt Ihnen, wann Sie es erneut versuchen können."
+    },
+    "alt:chatgpt:orig.rev.qa[2].sources[0]": {
+      "h": "760891c96b48",
+      "t": "ChatGPTs kostenloser Plan"
+    },
+    "alt:chatgpt:app:open-webui.intro": {
+      "h": "e7e42ad26ed6",
+      "t": "Open WebUI ist eine Chat-App, die Sie selbst betreiben, mit einem Modell auf Ihrem Computer oder einem, dessen Betrieb Sie bei einem Anbieter bezahlen."
+    },
+    "alt:chatgpt:app:open-webui.slides[0].alt": {
+      "h": "78ea72120206",
+      "t": "Ein Chat in Open WebUI mit einer Frage zu Python und einer Antwort mit zwei Codeblöcken, und frühere Chats links aufgelistet"
+    },
+    "alt:chatgpt:app:open-webui.slides[0].caption": {
+      "h": "1f38afea4e96",
+      "t": "Eine von uns geschriebene Beispielantwort."
+    },
+    "alt:chatgpt:app:open-webui.rev.intro": {
+      "h": "61d3e766f4bf",
+      "t": "**Open WebUI eignet sich für einen Haushalt oder ein kleines Team, das eine gemeinsam genutzte Chat-App möchte und jemanden hat, der bereit ist, sie zu betreuen.**"
+    },
+    "alt:chatgpt:app:open-webui.rev.good[0]": {
+      "h": "6bad91ae8128",
+      "t": "**Sie können eine zweite Meinung erhalten.** Der Guide von Open WebUI zeigt zwei Modelle, die dieselbe Frage nebeneinander beantworten."
+    },
+    "alt:chatgpt:app:open-webui.rev.good[1]": {
+      "h": "3e15a3386fa8",
+      "t": "**Die Familie kann es teilen.** Ein Elternteil betreibt es auf einem Heimserver, und ihr Teenager hat ein separates Konto, das im Heimnetzwerk bleibt."
+    },
+    "alt:chatgpt:app:open-webui.rev.good[2]": {
+      "h": "5caea50fd47c",
+      "t": "**Sie können eine alte Konversation wieder aufnehmen.** Der Chat-Guide zeigt, wie man den Chat der letzten Woche an einen neuen anhängt, sodass Sie nicht alles zweimal erklären müssen."
+    },
+    "alt:chatgpt:app:open-webui.rev.bad[0]": {
+      "h": "dfe1662e8ece",
+      "t": "**Sie brauchen ein Modell, bevor Sie chatten können.** Der Guide von Open WebUI erklärt, wie man ein lokales Modell verbindet oder einen Anbieter bezahlt, eines zu betreiben. Verwenden Sie ein gehostetes Modell, gehen die ihm gesendeten Nachrichten an seinen Anbieter."
+    },
+    "alt:chatgpt:app:open-webui.rev.bad[1]": {
+      "h": "cefe96d24e1a",
+      "t": "**Es ist viel Software für ein Chat-Fenster.** Eine Person, die es mit Pythons pip installierte, gab nach 12 GB Downloads auf. Eine andere fand, es verwende 960 MB Arbeitsspeicher ohne ein Modell auf diesem Computer."
+    },
+    "alt:chatgpt:app:open-webui.rev.bad[2]": {
+      "h": "74dd3c456814",
+      "t": "**Manche Funktionen brauchen zusätzliche Einrichtung.** Open WebUI sagt, ein Administrator müsse die Websuche aktivieren. Die vollständige App unterstützt Dokumentensuche, aber die Agent-Native-Version lässt sie aus."
+    },
+    "alt:chatgpt:app:open-webui.rev.q[0].text": {
+      "h": "331ddcf0de52",
+      "t": "Ich habe Open WebUI benutzt und bin begeistert, es ist eine bessere ChatGPT-Oberfläche als ChatGPT!"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[1].text": {
+      "h": "355a5a8b7469",
+      "t": "Es hat einen großartigen Funktionsumfang, gute Unterstützung für MCPs und ist leicht aufzusetzen und zu warten."
+    },
+    "alt:chatgpt:app:open-webui.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[2].text": {
+      "h": "2f84ae791bb7",
+      "t": "Mein Teenager interessiert sich nicht besonders für KI, aber wann immer er neugierig wird, hat er sein eigenes Konto, das er in unserem Heimnetzwerk verwenden kann."
+    },
+    "alt:chatgpt:app:open-webui.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[3].text": {
+      "h": "bc9c3c6fe24b",
+      "t": "Ich verwende Open WebUI viel, aber es fehlt in einigen Aspekten (UI, riesige Docker-Images) …"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[0].q": {
+      "h": "a70a4706fd74",
+      "t": "Wie privat ist ein gemeinsam genutztes Open WebUI?"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[0].a": {
+      "h": "3a355fa3d317",
+      "t": "**Nur so privat wie die Person, die es betreibt.** Die Dokumentation von Open WebUI sagt, ein Admin könne die Chats anderer öffnen, außer diese Option ist für alle ausgeschaltet, und jemand mit Datenbankzugriff könne sie immer noch lesen. Das kann für einen Familienserver in Ordnung sein. Sagen Sie auf einer gemeinsam genutzten Kopie bei der Arbeit den Personen Bescheid, bevor sie beginnen."
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[0].sources[0]": {
+      "h": "34c5533c3d0f",
+      "t": "Open WebUIs Rollen"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[1].q": {
+      "h": "581a99a91f56",
+      "t": "Wie gut arbeitet Open WebUI auf einem Telefon?"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[1].a": {
+      "h": "f791d2aa4917",
+      "t": "**Es arbeitet im Browser des Telefons, solange das Telefon den Computer erreichen kann, der Open WebUI betreibt.** Das ist ein Schritt zurück von der App von ChatGPT, wenn Sie unterwegs chatten. Um laut zu sprechen, verwenden Sie eine HTTPS-Adresse, damit der Browser um Mikrofonzugriff fragen kann."
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
+      "h": "a8812b3f68ab",
+      "t": "Open WebUIs Sprachhilfe"
+    },
+    "alt:chatgpt:app:jan.intro": {
+      "h": "6dff527b3081",
+      "t": "Jan ist eine Desktop-App für Mac, Windows und Linux. Sie kann sich auch mit Cloud-Modellen über den Schlüssel eines Anbieters verbinden."
+    },
+    "alt:chatgpt:app:jan.slides[0].alt": {
+      "h": "10707e4421ae",
+      "t": "Ein Jan-Chat, der fragt, was man für einen dreitägigen Frühjahrsspaziergang einpacken soll, mit einer Liste von zehn Gegenständen darunter"
+    },
+    "alt:chatgpt:app:jan.slides[1].alt": {
+      "h": "e90eba7c7711",
+      "t": "Jans Hub mit drei seiner eigenen herunterzuladenden Modelle, ihren Größen, und einem davon, aufgeklappt zu mehr Versionen"
+    },
+    "alt:chatgpt:app:jan.slides[1].caption": {
+      "h": "c3f392fdfb6d",
+      "t": "„Passt“ ist Jans eigenes Zeichen für unseren Mac mit 16 GB Arbeitsspeicher."
+    },
+    "alt:chatgpt:app:jan.rev.intro": {
+      "h": "c2cb77c94621",
+      "t": "**Jan ist der einfachste Weg, Ihre Chats auf Ihrem eigenen Computer zu behalten, solange Sie mit einem kleinen Modell leben können, das manchmal Fakten falsch bekommt.**"
+    },
+    "alt:chatgpt:app:jan.rev.good[0]": {
+      "h": "ab8dd2a8d6a2",
+      "t": "**Es öffnet sich und arbeitet.** Sein eigenes 2.8 GB großes Modell lädt herunter, und Antworten kommen ohne Server, Konto oder Schlüssel."
+    },
+    "alt:chatgpt:app:jan.rev.good[1]": {
+      "h": "40b3d71a9e44",
+      "t": "**Websuche braucht keinen Schlüssel.** Jans Guide sagt, die eingebaute Websuche sei standardmäßig eingeschaltet und arbeite ohne API-Schlüssel, mit einem Modell, das Werkzeuge verwenden kann."
+    },
+    "alt:chatgpt:app:jan.rev.good[2]": {
+      "h": "153f57a91672",
+      "t": "**Projekte halten Dateien zusammen.** Jan lässt Sie Dokumente einmal in ein Projekt hochladen, sodass jeder Chat darin nach denselben Dateien fragen kann."
+    },
+    "alt:chatgpt:app:jan.rev.bad[0]": {
+      "h": "a39a7a75110b",
+      "t": "**Websuche kann dem Startermodell den Platz ausgehen lassen.** Mit eingeschalteter Suche ging Jans eigenem Modell auf einem 16 GB Mac beide Male der Platz aus und es antwortete nie; mit ausgeschalteter Suche funktionierte dieselbe Frage."
+    },
+    "alt:chatgpt:app:jan.rev.bad[1]": {
+      "h": "7af1bd7122c4",
+      "t": "**Das Startermodell bekommt Fakten falsch.** Ohne Suche enthielt ein Drei-Tage-Plan für Lissabon den Bahnhof São Bento, der in Porto liegt."
+    },
+    "alt:chatgpt:app:jan.rev.bad[2]": {
+      "h": "74d38bdfd857",
+      "t": "**Es lässt manche Werkzeuge von ChatGPT aus.** Die stabile Desktop-App erstellt keine Bilder, spricht nicht laut und erinnert sich nicht zwischen Chats an Sie."
+    },
+    "alt:chatgpt:app:jan.rev.qa[0].q": {
+      "h": "97f559e40f36",
+      "t": "Wie gut sind Jans Antworten?"
+    },
+    "alt:chatgpt:app:jan.rev.qa[0].a": {
+      "h": "94f79f242531",
+      "t": "**In Ordnung für eine schnelle Liste, verlassen Sie sich aber nicht auf sie für Fakten, die Sie nicht prüfen können.** Reicht das Startermodell nicht aus, markiert Jans Hub, welche seiner Modelle zum Arbeitsspeicher Ihres Computers passen. Sie können auch ein Cloud-Modell über den API-Schlüssel eines Anbieters verbinden, obwohl Ihre Nachrichten dann an diesen Anbieter gehen."
+    },
+    "alt:chatgpt:app:jan.rev.qa[0].sources[0]": {
+      "h": "2c15fe7fcde2",
+      "t": "Jans Schnellstart-Guide"
+    },
+    "alt:chatgpt:app:jan.rev.qa[1].q": {
+      "h": "2dbcab97d5c5",
+      "t": "Kann Jan für Sie im Web suchen?"
+    },
+    "alt:chatgpt:app:jan.rev.qa[1].a": {
+      "h": "e9cf50cbafa9",
+      "t": "**Nicht zuverlässig mit dem Startermodell.** Jans Guide sagt, die eingebaute Websuche sei standardmäßig eingeschaltet und verwende einen kostenlosen Dienst, der keinen Schlüssel braucht, mit einem Modell, das Werkzeuge verwenden kann. Auf einem 16 GB Mac ging dem Startermodell der Platz aus, statt zu antworten. Passiert das, schalten Sie die Suche in der Chat-Symbolleiste aus und prüfen Sie Fakten selbst."
+    },
+    "alt:chatgpt:app:jan.rev.qa[1].sources[0]": {
+      "h": "ac32132d9752",
+      "t": "Jans Websuch-Guide"
+    },
+    "alt:chatgpt:app:jan.rev.qa[2].q": {
+      "h": "e6a795f9c24e",
+      "t": "Was werden Sie von ChatGPT vermissen?"
+    },
+    "alt:chatgpt:app:jan.rev.qa[2].a": {
+      "h": "a3de97efca3b",
+      "t": "**Bilder, Stimme und Gedächtnis.** Die stabile Desktop-App kann kein Bild erstellen, nicht laut sprechen oder sich zwischen Chats an Sie erinnern, obwohl ein Vision-Modell ein von Ihnen hinzugefügtes Bild ansehen kann. Seine Hersteller haben offene Wünsche für Bilderstellung und Spracheingabe. Es gibt auch keine Telefon-App."
+    },
+    "alt:chatgpt:app:jan.rev.qa[2].sources[0]": {
+      "h": "1f8b71c9190e",
+      "t": "Jan-Wunsch nach Bilderzeugung"
+    },
+    "alt:chatgpt:app:jan.rev.qa[2].sources[1]": {
+      "h": "2071617357fc",
+      "t": "Jan-Wunsch nach Spracheingabe"
+    },
+    "alt:chatgpt:app:gemini.intro": {
+      "h": "6cd37ada0270",
+      "t": "Gemini ist Googles Assistent in einem Browser oder einer App, mit Googles Modellen dahinter. Wir haben Gemini noch nicht ausprobiert."
+    },
+    "alt:chatgpt:app:gemini.rev.intro": {
+      "h": "77dee5cfd28b",
+      "t": "**Gemini eignet sich für Sie, wenn Sie bereits Googles Apps verwenden und einen Assistenten ohne einzurichtende Dinge möchten.**"
+    },
+    "alt:chatgpt:app:gemini.rev.good[0]": {
+      "h": "358f0c5485fd",
+      "t": "**Sie können Gemini im Web ausprobieren, ohne sich anzumelden.** Sie können grundlegende Textfragen stellen. Melden Sie sich mit einem Google-Konto an, um Dateien anzuhängen oder Ihren Verlauf zu speichern."
+    },
+    "alt:chatgpt:app:gemini.rev.good[1]": {
+      "h": "154aff0b8d30",
+      "t": "**Es kann Dateien lesen, die Sie anhängen.** Angemeldet können Sie Dokumente, Tabellen, Notebooks, Fotos, Videos und mehr anhängen, bis zu 10 unterstützte Dateien im selben Prompt, je nach Verfügbarkeit. Dateien aus Drive brauchen Verlauf eingeschaltet und Google Workspace in Gemini verbunden."
+    },
+    "alt:chatgpt:app:gemini.rev.good[2]": {
+      "h": "5338b03808a3",
+      "t": "**Viele Extras sind ohne kostenpflichtigen Plan enthalten.** Ohne einen Google-AI-Plan nennt Google Deep Research, Bilderzeugung, Musikgenerierung, Canvas und verbundene Apps wie Gmail und Kalender als verfügbar. Videogenerierung und geplante Aktionen nicht."
+    },
+    "alt:chatgpt:app:gemini.rev.bad[0]": {
+      "h": "9afa5b3ff3ac",
+      "t": "**Kostenlose Grenzen können sich ohne Ankündigung ändern.** Ihr Kontingent wird alle 5 Stunden aufgefrischt, bis Sie Ihre wöchentliche Grenze erreichen, und lange Chats und größere Anfragen verbrauchen es schneller. Geprüft am 26. Dezember 2026."
+    },
+    "alt:chatgpt:app:gemini.rev.bad[1]": {
+      "h": "96d2f85dd5b9",
+      "t": "**Google kann je nach Ihren Einstellungen mit Ihren Chats trainieren.** Personen können einige davon prüfen, um Nutzer zu schützen und Gemini zu verbessern. Geprüfte Chats werden bis zu drei Jahre behalten, selbst wenn Sie Ihren Verlauf löschen."
+    },
+    "alt:chatgpt:app:gemini.rev.qa[0].q": {
+      "h": "6308f4cc6b71",
+      "t": "Wie viel Kontrolle habe ich darüber, was Google behält?"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[0].a": {
+      "h": "5fc6d03b0a98",
+      "t": "**Sie können den Verlauf löschen und ändern, wie das Training ihn verwendet.** Sie können die automatische Löschung von standardmäßigen 18 Monaten auf 3 Monate, 36 Monate oder unbegrenzt ändern oder Chats jederzeit manuell löschen. Temporäre Chats werden nicht zum Training der Modelle von Google verwendet, und auch nicht künftige Chats mit ausgeschaltetem Verlauf, wenn Sie kein Feedback einreichen."
+    },
+    "alt:chatgpt:app:gemini.rev.qa[0].sources[0]": {
+      "h": "381bfb2ada1e",
+      "t": "Gemini-Apps-Datenschutz-Hub"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[0].sources[1]": {
+      "h": "24bc5b22e105",
+      "t": "Gemini-Apps verwenden"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[1].q": {
+      "h": "e7cc2f4d02f3",
+      "t": "Kann ich meine ChatGPT-Chats und Dateien mitbringen?"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[1].a": {
+      "h": "a1392fceff1b",
+      "t": "Sie können Chats importieren, müssen Dateien aber erneut anhängen. Gemini kann Gedächtnis und vollständigen Chatverlauf von anderen KI-Plattformen importieren, wenn Sie mit einem persönlichen Google-Konto angemeldet und 18 oder älter sind. Es ist derzeit im EWR, in der Schweiz oder im Vereinigten Königreich nicht verfügbar. Dateien für neue Chats werden gesondert angehängt, bis zu 10 unterstützte Dateien im selben Prompt, je nach Verfügbarkeit."
+    },
+    "alt:chatgpt:app:gemini.rev.qa[1].sources[0]": {
+      "h": "c40968e01be1",
+      "t": "Von anderen KI-Plattformen in Gemini-Apps importieren"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[1].sources[1]": {
+      "h": "aef89aab2c2d",
+      "t": "Dateien in Gemini-Apps anhängen und analysieren"
+    },
+    "alt:chatgpt:out:jan.action": {
+      "h": "2d0750d3fcb2",
+      "t": "Jan ansehen"
+    },
+    "alt:chatgpt:out:gemini.action": {
+      "h": "d207c09d1d49",
+      "t": "Gemini ansehen"
+    },
+    "alt:chatgpt:compat.heading": {
+      "h": "e0c704823126",
+      "t": "Können Sie Ihre ChatGPT-Chats mitbringen?"
+    },
+    "alt:chatgpt:compat.body": {
+      "h": "6bf756fd2323",
+      "t": "**Fordern Sie Ihren Export früh an.** Es kann bis zu 7 Tage dauern, bis er ankommt, und der Link gilt 24 Stunden. ChatGPT-Business- und Enterprise-Konten haben keine Export-Schaltfläche."
+    },
+    "alt:chatgpt:compat.evidence": {
+      "h": "2c15fe7fcde2",
+      "t": "Jans Schnellstart-Guide"
+    },
+    "alt:chatgpt:compat.table.takeaway": {
+      "h": "c0d4a257ff5d",
+      "t": "Exportieren Sie Ihren ChatGPT-Verlauf, bevor Sie gehen, und laden Sie Ihre Dokumente erneut hoch."
+    },
+    "alt:chatgpt:compat.table.caption": {
+      "h": "c2a8e46e297b",
+      "t": "Diese Chat-Werkzeuge arbeiten mit Konversationen, es gibt also keine gemeinsame Projektdatei zum Bearbeiten und Zurücksenden."
+    },
+    "alt:chatgpt:compat.table.col[0]": {
+      "h": "a89841032f76",
+      "t": "Dokumente und Dateien"
+    },
+    "alt:chatgpt:compat.table.col[1]": {
+      "h": "05a05aa2fd48",
+      "t": "Chatverlauf"
+    },
+    "alt:chatgpt:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "alt:chatgpt:compat.table.row[0].c[0]": {
+      "h": "a1551179d4b9",
+      "t": "Wissensbasis in der Vollversion"
+    },
+    "alt:chatgpt:compat.table.row[0].c[1]": {
+      "h": "146b19ebec9d",
+      "t": "conversations.json importieren"
+    },
+    "alt:chatgpt:compat.table.row[0].c[2]": {
+      "h": "972639a28fa6",
+      "t": "Entpacken Sie Ihren ChatGPT-Export und importieren Sie die darin enthaltene conversations.json. Speichern Sie Bilder und Anhänge gesondert. Die Agent-Native-Version lässt die Dokumentensuche aus."
+    },
+    "alt:chatgpt:compat.table.row[1].c[0]": {
+      "h": "a8a50594e06f",
+      "t": "Einmal pro Projekt hochladen"
+    },
+    "alt:chatgpt:compat.table.row[1].c[1]": {
+      "h": "bc1c29a467ae",
+      "t": "Nicht bestätigt"
+    },
+    "alt:chatgpt:compat.table.row[1].c[2]": {
+      "h": "3b0760c18a07",
+      "t": "Jeder Chat in einem Jan-Projekt kann nach denselben Dateien fragen. Wir haben keinen Weg bestätigt, Ihre ChatGPT-Chats hereinzubringen."
+    },
+    "alt:chatgpt:compat.table.row[2].c[0]": {
+      "h": "6a464c7f8b4a",
+      "t": "Bis zu 10 Dateien pro Prompt anhängen"
+    },
+    "alt:chatgpt:compat.table.row[2].c[1]": {
+      "h": "4da23c1bae74",
+      "t": "Chats von anderen Plattformen importieren"
+    },
+    "alt:chatgpt:compat.table.row[2].c[2]": {
+      "h": "19f4d6143381",
+      "t": "Um ChatGPT-Konversationen in Gemini zu importieren, brauchen Sie ein persönliches Google-Konto und müssen mindestens 18 sein. Der Import ist derzeit im EWR, in der Schweiz oder im Vereinigten Königreich nicht verfügbar. Hängen Sie Dateien für neue Chats gesondert an."
+    },
+    "alt:chatgpt:cred[0].text": {
+      "h": "0efdc7dfa3d5",
+      "t": "Open-WebUI-Bild: eine von uns geschriebene Beispielantwort."
+    },
+    "orig:chatgpt:plans": {
+      "h": "91a4a5147187",
+      "t": "ChatGPT ist kostenlos mit Grenzen. In den USA kostet Go $8 pro Monat und kann Werbung zeigen. Plus kostet $20 und Pro beginnt bei $100 pro Monat. Geprüft im Dezember 2026."
+    },
+    "orig:chatgpt:guideLink": {
+      "h": "6f087ec9dafd",
+      "t": "ChatGPT-Alternativen ansehen"
+    },
+    "orig:chatgpt:slides[0].alt": {
+      "h": "373852c23402",
+      "t": "Eine ChatGPT-Konversation mit einem Foto einer spanischen Speisekarte, einer Bitte, sie zu übersetzen, und den ersten Gerichten auf Englisch"
+    },
+    "orig:chatgpt:slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "Eine ChatGPT-Konversation mit einer erzeugten fremden Landschaft und darunter einem tropischen Strand, erstellt aus einer zweiten Bitte"
+    },
+    "orig:chatgpt:ch[0].fit": {
+      "h": "a416696adc3d",
+      "t": "für das Hosten einer Chat-App für eine Gruppe, mit vielen Modellunternehmen an einem Ort"
+    },
+    "cmp:chatgpt:gridIntro": {
+      "h": "84acf8ed12f3",
+      "t": "ChatGPT hat **mehr, das einfach funktioniert**. Open WebUI hat **mehr, das Sie kontrollieren**, auf einem Server, den Sie betreiben. Jan hat **den einfachsten Start**: Laden Sie die App herunter, und ein Standardmodell kommt mit.\\n\\nWir haben den Deep-Research-Modus von ChatGPT oder die Fähigkeit von Open WebUI nicht verglichen, eine Frage an mehrere Modelle gleichzeitig zu senden. Gemini ist nicht in dieser Tabelle, weil wir es noch nicht Funktion für Funktion verglichen haben."
+    },
+    "cmp:chatgpt:takeaway": {
+      "h": "958abff86c2b",
+      "t": "**Wechseln Sie zu Open WebUI**, wenn Sie die meisten Alltagswerkzeuge von ChatGPT auf einem Server möchten, den Sie betreiben, einschließlich Stimme, Gedächtnis über Chats hinweg und Prompts nach Zeitplan, oder Chat für eine Familie oder ein Team. \\n\\n**Wechseln Sie zu Jan**, wenn Sie eine App herunterladen und mit einem Modell auf Ihrem eigenen Computer chatten möchten, ohne einen Server zu betreiben. Chats mit seinem eigenen Modell bleiben auf Ihrem Computer, aber dieses Modell ist klein, prüfen Sie also die Fakten, die es Ihnen gibt.\\n\\n**Bleiben Sie bei ChatGPT**, wenn Sie ein einsatzbereites Modell möchten oder auf Bilderstellung, Live-Video oder eine Telefon-App angewiesen sind.\\n\\nSie können ChatGPT auch für eingebaute Werkzeuge verwenden und Open WebUI oder Jan mit einem lokalen Modell für Chats betreiben, die Sie auf Ihrem Computer behalten möchten."
+    },
+    "cmp:chatgpt:method": {
+      "h": "85afe593e071",
+      "t": "Wir haben Funktionen und Grenzen in der Dokumentation von OpenAI, Open WebUI und Jan geprüft. Die Funktionstabelle deckt die Vollversion von Open WebUI und die stabile Jan-Desktop-App ab. Wir haben auch Jan 0.8.8 mit seinem eigenen Modell auf einem Mac mini mit 16 GB Arbeitsspeicher ausprobiert.\\n\\nNutzer-Feedback. Die Quellen jeder App sind mit ihren Berichten aufgeführt. Ein positiver Bericht ist einen Punkt wert und ein gemischter einen halben.\\n\\nEntwicklung zählt Monate mit einem datierten Release der App.\\n\\nBilder. Die Bilder von ChatGPT sind die eigenen von OpenAI, von seiner App-Store-Seite. Beide Bilder von Jan sind unsere.\\n\\nOpenAI stellt ChatGPT und das GPT-Modell her, das diesen Guide bearbeitet hat. Anthropics Claude entwarf ihn, und zwei andere konkurrierende Assistenten, Googles Gemini und Metas Muse, halfen, Nutzerberichte zu sortieren."
+    },
+    "cmp:chatgpt:row:web-search.note": {
+      "h": "65d5a382ffc6",
+      "t": "Ein Open-WebUI-Administrator muss die Websuche einschalten. Eine seiner Suchoptionen braucht keinen Schlüssel. Die Websuche von Jan ist von Anfang an eingeschaltet und braucht keinen Schlüssel, aber sie stoppte beide Male mit einem Fehler, als wir sie mit Jans eigenem Modell auf einem 16 GB Mac ausprobierten."
+    },
+    "cmp:chatgpt:row:ask-about-picture.note": {
+      "h": "916843c8ce3d",
+      "t": "Der Guide von Open WebUI sagt, Sie brauchen ein Modell, das Bilder sehen kann. Jan fügt eine Bild-Schaltfläche nur für ein Modell hinzu, das Bilder sehen kann."
+    },
+    "cmp:chatgpt:row:ask-documents.note": {
+      "h": "2f78baa0e278",
+      "t": "ChatGPT behält Referenzdateien in einem Projekt. Open WebUI behält sie in einer Wissensbasis. Die Punktzahl gilt für das vollständige Open WebUI; die Agent-Native-Version lässt die Dokumentensuche aus. Jan lädt Dokumente in ein Projekt hoch, teilt sie in Stücke und lässt jeden Chat in diesem Projekt nach ihnen fragen."
+    },
+    "cmp:chatgpt:row:make-images.note": {
+      "h": "bdc029580842",
+      "t": "ChatGPT begrenzt Bilder im kostenlosen Plan. Open WebUI erstellt Bilder, nachdem Sie einen Bilderdienst verbunden haben. Jan hat kein eingebautes Werkzeug zur Bilderstellung. Ein offener Wunsch bittet seine Hersteller darum."
+    },
+    "cmp:chatgpt:row:voice.note": {
+      "h": "07d903ab22e5",
+      "t": "In ChatGPT braucht Live-Video, während Sie sprechen, Plus. Open WebUI kann Ihre Kamera als Standbilder teilen, mit einem Modell, das sehen kann. Jan hat in der stabilen Desktop-App keine Spracheingabe und keinen Vorlese-Chat. Ein offener Wunsch bittet seine Hersteller um Spracheingabe."
+    },
+    "cmp:chatgpt:row:phone.note": {
+      "h": "774eca915632",
+      "t": "Open WebUI öffnet sich im Browser des Telefons, wenn das Telefon Ihren Server erreichen kann. Die Downloads von Jan sind Desktop-Apps für Mac, Windows und Linux. Sein Hersteller bietet auch eine Browser-Version an, ohne Telefon-App."
+    },
+    "cmp:chatgpt:row:group-chats.note": {
+      "h": "1f9983523444",
+      "t": "ChatGPT nennt diese Projekte. Open WebUI nennt sie Ordner. Jan nennt sie ebenfalls Projekte. Chats in einem Projekt teilen sich dessen Assistenten und Dateien."
+    },
+    "cmp:chatgpt:row:memory.note": {
+      "h": "cb5ce25924ed",
+      "t": "ChatGPT und Open WebUI lassen Sie prüfen und löschen, was sie sich merken. Die stabilen Desktop-Chats von Jan bleiben getrennt, ohne ein zwischen ihnen übertragenes Gedächtnis."
+    },
+    "cmp:chatgpt:row:run-python.note": {
+      "h": "f25adcf4d7c3",
+      "t": "Open WebUI führt Python im Browser aus, mit einem festen Satz von Paketen. Jan führt Code erst aus, nachdem Sie ein Werkzeug hinzugefügt haben, das Code ausführt."
+    },
+    "cmp:chatgpt:row:reusable-assistant.note": {
+      "h": "c10419df8113",
+      "t": "OpenAI stellte benutzerdefinierte GPTs auf Standardplänen am 11. Dezember 2026 ein und verweist Personen auf Plugins. Open WebUI lässt Sie ein Modell mit eigenem Prompt, eigenen Dateien und Werkzeugen speichern. Jan speichert einen Assistenten mit eigenen Anweisungen und Einstellungen, und Sie können in jedem Chat zu ihm wechseln oder ihn einem Projekt zuweisen."
+    },
+    "cmp:chatgpt:row:scheduled-prompts.note": {
+      "h": "4d1e86adb20e",
+      "t": "Der kostenlose ChatGPT-Plan erlaubt drei aktive Aufgaben. Jan hat in der stabilen Desktop-App keine geplanten Prompts. Seine Hersteller nennen sie als Ziel."
+    },
+    "cmp:chatgpt:row:local-model.note": {
+      "h": "812796928649",
+      "t": "ChatGPT führt nur die gehosteten Modelle von OpenAI aus. Jan lädt beim ersten Start ein Standardmodell herunter, sodass ein Modell direkt nach der Installation auf Ihrem eigenen Computer laufen kann."
+    },
+    "cmp:chatgpt:fb[0].love": {
+      "h": "5a2a706489ec",
+      "t": "Vieles an einem Ort zu haben. Eine Person nannte es „einfach so weit voraus“ als App für seinen Code, seine Suche, Stimme, Bilder und sein Gedächtnis. Eine andere baute in vier Stunden ein funktionierendes Raumbuchungssystem: „es fühlte sich wie ein Kinderspiel an“. Eine dritte lädt Forschungsartikel hoch und bittet am Ende um ein Quiz."
+    },
+    "cmp:chatgpt:fb[0].miss": {
+      "h": "89d4644335c6",
+      "t": "Geschwindigkeit und Ordnung. Eine Person beschreibt eine „Verzögerung von mehr als 1 Sekunde vom Tastenschlag zur Eingabe“ in der Web-Version. Eine andere sagt: „Die Seitenleiste ist ein Dschungel, und Chats zu finden ist schwer“."
+    },
+    "cmp:chatgpt:fb[0].q[0].text": {
+      "h": "c848ed2d33d1",
+      "t": "einfach so weit voraus"
+    },
+    "cmp:chatgpt:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:chatgpt:fb[0].q[1].text": {
+      "h": "5d3ea294f156",
+      "t": "es fühlte sich wie ein Kinderspiel an"
+    },
+    "cmp:chatgpt:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:chatgpt:fb[0].q[2].text": {
+      "h": "5a5521bd071f",
+      "t": "Verzögerung von mehr als 1 Sekunde vom Tastenschlag zur Eingabe"
+    },
+    "cmp:chatgpt:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:chatgpt:fb[0].q[3].text": {
+      "h": "9b5c1d81625b",
+      "t": "Die Seitenleiste ist ein Dschungel, und Chats zu finden ist schwer"
+    },
+    "cmp:chatgpt:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:chatgpt:fb[1].love": {
+      "h": "b18ed31e39bd",
+      "t": "Eine Person nennt es „eine bessere ChatGPT-Oberfläche als ChatGPT“. Ein Elternteil, das es zu Hause betreibt, sagt, sein Teenager habe „sein eigenes Konto, das er in unserem Heimnetzwerk verwenden kann“. Ein Team, das es mit seinen eigenen Modellen verwendet, sagt, es „ist leicht aufzusetzen und zu warten“."
+    },
+    "cmp:chatgpt:fb[1].miss": {
+      "h": "76285d2e250b",
+      "t": "Es ist schwer für ein Chat-Fenster. Eine Person gab „nach den ersten 12 Gigabyte“ an Downloads auf. Eine andere sah, es verwende „massive 960 MB“ an Arbeitsspeicher, während jedes Modell anderswo gehostet war."
+    },
+    "cmp:chatgpt:fb[1].q[0].text": {
+      "h": "cb8eb31d3662",
+      "t": "eine bessere ChatGPT-Oberfläche als ChatGPT"
+    },
+    "cmp:chatgpt:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:chatgpt:fb[1].q[1].text": {
+      "h": "0ebd67f93e68",
+      "t": "sein eigenes Konto, das er in unserem Heimnetzwerk verwenden kann"
+    },
+    "cmp:chatgpt:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:chatgpt:fb[1].q[2].text": {
+      "h": "16355e83a1d3",
+      "t": "ist leicht aufzusetzen und zu warten"
+    },
+    "cmp:chatgpt:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:chatgpt:fb[1].q[3].text": {
+      "h": "6008b6bea899",
+      "t": "nach den ersten 12 Gigabyte"
+    },
+    "cmp:chatgpt:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:chatgpt:qa[0][0]": {
+      "h": "714b4fb3cca6",
+      "t": "Ist Open WebUI wirklich kostenlos?"
+    },
+    "cmp:chatgpt:qa[0][1]": {
+      "h": "c373f6dd3bd9",
+      "t": "Ja. Sie können Open WebUI kostenlos auf Ihrem Computer oder Server betreiben. Wenn mehr als 50 verschiedene Personen es in rollierenden 30 Tagen direkt verwenden, erfordert das Entfernen seiner Markenzeichen schriftliche Erlaubnis oder eine Enterprise-Lizenz. Gehostete Modelle und gemietete Server kosten extra."
+    },
+    "cmp:chatgpt:qa[0][2]": {
+      "h": "c6b2cf2ad1a9",
+      "t": "Open-WebUI-Lizenz"
+    },
+    "cmp:chatgpt:qa[1][0]": {
+      "h": "f2ff8ae0fa82",
+      "t": "Ist Open WebUI privat?"
+    },
+    "cmp:chatgpt:qa[1][1]": {
+      "h": "d9743aa90f5a",
+      "t": "Sie können einen Chat offline halten, wenn Sie sowohl die App als auch das Modell auf Ihrem Computer betreiben. Ein gehostetes Modell erhält Ihre Nachrichten, und auf einem gemeinsam genutzten Server können Administratoren vielleicht Chats lesen."
+    },
+    "cmp:chatgpt:qa[1][2]": {
+      "h": "f2607ec5e14a",
+      "t": "Modelle mit Open WebUI verbinden"
+    },
+    "cmp:chatgpt:qa[2][0]": {
+      "h": "50d7b5f51905",
+      "t": "Funktioniert ChatGPT Plus in Open WebUI?"
+    },
+    "cmp:chatgpt:qa[2][1]": {
+      "h": "221f29dc109f",
+      "t": "Nur zum Codieren. Open WebUI kann OpenAIs Codex-Agent mit Ihrer ChatGPT-Anmeldung ausführen, sobald Sie sein Open-Terminal-Add-on eingerichtet haben. Ihr ChatGPT-Plan deckt dort keine gewöhnlichen Chats ab. Der übliche Weg, die gehosteten Modelle von OpenAI zu verwenden, ist ein OpenAI-Entwicklerkonto, das gesondert abgerechnet wird."
+    },
+    "cmp:chatgpt:qa[2][2]": {
+      "h": "a5897d39b135",
+      "t": "Codex in Open WebUI verwenden"
+    },
+    "cmp:chatgpt:qa[3][0]": {
+      "h": "e7ad18e1228e",
+      "t": "Welchen Computer braucht Open WebUI?"
+    },
+    "cmp:chatgpt:qa[3][1]": {
+      "h": "f702d2543403",
+      "t": "Seine Desktop-App läuft auf macOS 12 oder neuer, Windows 10 oder neuer und Linux."
+    },
+    "cmp:chatgpt:qa[3][2]": {
+      "h": "8b0db6534aa9",
+      "t": "Open-WebUI-Desktop-App"
+    },
+    "cmp:chatgpt:qa[4][0]": {
+      "h": "38fb85ab8611",
+      "t": "Was ist mit meinen benutzerdefinierten GPTs passiert?"
+    },
+    "cmp:chatgpt:qa[4][1]": {
+      "h": "53346caae688",
+      "t": "OpenAI stellte sie am 11. Dezember 2026 auf Standardplänen ein, und manche Enterprise- und FedRAMP-Arbeitsbereiche haben bis zum 28. Februar 2027 Zeit. Ihre alten Chats sind immer noch da."
+    },
+    "cmp:chatgpt:qa[4][2]": {
+      "h": "99d655f062c0",
+      "t": "OpenAI zu benutzerdefinierten GPTs"
+    },
+    "cmp:chatgpt:qa[5][0]": {
+      "h": "6876924b760b",
+      "t": "Können Sie Ihre alten Chats mitbringen?"
+    },
+    "cmp:chatgpt:qa[5][1]": {
+      "h": "67aabc2d62fa",
+      "t": "In Open WebUI ja. ChatGPT lässt persönliche Konten ihren Verlauf als ZIP-Datei exportieren, und Open WebUI importiert die darin enthaltene conversations.json-Datei. Wir haben keinen Weg bestätigt, sie in Jan hereinzubringen."
+    },
+    "cmp:chatgpt:qa[5][2]": {
+      "h": "f784be46a2c8",
+      "t": "Ihren ChatGPT-Verlauf exportieren"
+    },
+    "gr:alternatives/chatgpt:ChatGPT:Compatibility.s": {
+      "h": "a3121b18696f",
+      "t": "Wir haben nicht getestet, wie gut vergangene Chats, Anweisungen und Einstellungen zwischen diesen Apps übertragen werden."
+    },
+    "gr:alternatives/chatgpt:ChatGPT:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:alternatives/chatgpt:ChatGPT:Performance.s": {
+      "h": "b8b57c21fc3d",
+      "t": "Die beiden Apps können verschiedene KI-Modelle und Server verwenden, was ändert, wie lange Sie auf eine Antwort warten."
+    },
+    "gr:alternatives/chatgpt:ChatGPT:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Noch nicht testbar"
+    },
+    "gr:alternatives/chatgpt:Open WebUI:Compatibility.s": {
+      "h": "a3121b18696f",
+      "t": "Wir haben nicht getestet, wie gut vergangene Chats, Anweisungen und Einstellungen zwischen diesen Apps übertragen werden."
+    },
+    "gr:alternatives/chatgpt:Open WebUI:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:alternatives/chatgpt:Open WebUI:Performance.s": {
+      "h": "b8b57c21fc3d",
+      "t": "Die beiden Apps können verschiedene KI-Modelle und Server verwenden, was ändert, wie lange Sie auf eine Antwort warten."
+    },
+    "gr:alternatives/chatgpt:Open WebUI:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Noch nicht testbar"
+    },
+    "gr:alternatives/chatgpt:Jan:Compatibility.s": {
+      "h": "a3121b18696f",
+      "t": "Wir haben nicht getestet, wie gut vergangene Chats, Anweisungen und Einstellungen zwischen diesen Apps übertragen werden."
+    },
+    "gr:alternatives/chatgpt:Jan:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:alternatives/chatgpt:Jan:Performance.s": {
+      "h": "e5b8095568df",
+      "t": "Läuft ChatGPT auf den Servern von OpenAI und verwendet Jan ein lokales Modell, würden wir meist die Modelle und die Hardware zeitlich messen."
+    },
+    "gr:alternatives/chatgpt:Jan:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:alternatives/chatgpt:Jan:User feedback.s": {
+      "h": "01ebed9f153d",
+      "t": "Wir haben die 40 aus erster Hand stammenden Meinungen, die zur Benotung des Nutzer-Feedbacks für Jan nötig sind, nicht überprüft."
+    },
+    "gr:alternatives/chatgpt:Jan:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Zu wenige Berichte"
+    }
+  }
+}

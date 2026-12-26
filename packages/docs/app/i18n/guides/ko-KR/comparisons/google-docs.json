@@ -1,0 +1,1124 @@
+{
+  "units": {
+    "alt:google-docs:lead": {
+      "h": "6320b77c2217",
+      "t": "Google Docs에서는 공동 저자가 방금 쓴 단락을 편집하는 모습을 볼 수 있어요. 어떤 무료 에디터가 함께 계속 쓸 수 있게 해 주나요? 초안을 내 컴퓨터로 옮기면 무엇을 얻나요?"
+    },
+    "alt:google-docs:overview": {
+      "h": "b8aa36398be6",
+      "t": "**ONLYOFFICE**는 공유 온라인 서비스를 통한 실시간 편집을 제공해요. 혼자 쓰는 작업이라면 **LibreOffice Writer**는 논문을 정리할 수 있고, **WordCraft**는 익숙한 Word 탭을 갖추고 있으며, **GenOffice Docs**는 AI 어시스턴트를 제공해요. 네 앱 모두 Google 계정 없이 작동해요."
+    },
+    "alt:google-docs:orig.intro": {
+      "h": "d0a06bf5f3a6",
+      "t": "Google Docs는 브라우저의 무료 워드 프로세서로, 같은 페이지에서 여러 사람이 작업하도록 만들어졌어요."
+    },
+    "alt:google-docs:orig.slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "Pages와 Pageless 중 선택이 옆에 있는 Google Docs 페이지"
+    },
+    "alt:google-docs:orig.slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "영상 통화 중 Google Docs 문서 1개에 이름 붙은 커서 2개"
+    },
+    "alt:google-docs:orig.slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "영상 통화는 일부 유료 요금제에만 있어요."
+    },
+    "alt:google-docs:orig.slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "팀원에게 할당된 Google Docs 댓글"
+    },
+    "alt:google-docs:orig.slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "작성자별로 나열된 Google Docs 문서의 이전 버전들"
+    },
+    "alt:google-docs:orig.slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "뷰어, 댓글 작성자, 편집자 역할이 있는 Google Docs 공유 창"
+    },
+    "alt:google-docs:orig.rev.intro": {
+      "h": "566bebddcd6c",
+      "t": "링크를 공유하면 공동 저자의 커서가 내 커서 옆에 나타나요. Google은 각 변경을 저장하므로 다른 컴퓨터에서 같은 초안을 이어서 열 수 있어요."
+    },
+    "alt:google-docs:orig.rev.good[0]": {
+      "h": "eb080ef1b1c0",
+      "t": "**모두가 같은 사본을 편집해요.** 작가와 편집자가 책을 레이아웃 위해 내보내기 전에 Google Docs에서 검토한 방법을 한 분이 설명했어요."
+    },
+    "alt:google-docs:orig.rev.good[1]": {
+      "h": "44cad1da0694",
+      "t": "**오후 전체를 되돌릴 수 있어요.** 누군가 화요일에 섹션을 지우면 Google 버전 히스토리로 월요일 초안을 되살릴 수 있어요."
+    },
+    "alt:google-docs:orig.rev.good[2]": {
+      "h": "396fef41c00b",
+      "t": "**작업이 한 컴퓨터에 묶이지 않아요.** 빌린 노트북이나 휴대폰에 로그인하면 문서가 떠난 그대로 거기에 있어요."
+    },
+    "alt:google-docs:orig.rev.bad[0]": {
+      "h": "7e1ae7b48b66",
+      "t": "**엄격한 레이아웃이 밀어낼 수 있어요.** 한 분은 Docs에서 논문 대부분을 초안 쓴 뒤 학과 서식 규칙 때문에 Word로 옮겼어요. 그건 2015년이었어요. 2020년에는 다른 분이 문서를 서식 지정하려고 데스크톱 제품군으로 정기적으로 내보낸다고 말했어요."
+    },
+    "alt:google-docs:orig.rev.bad[1]": {
+      "h": "b3ebee93863f",
+      "t": "**초안이 Google Drive에 살아요.** 문서를 만들려면 Google 계정이 필요해요. 다른 에디터로 옮기기 전에 사본을 다운로드하세요."
+    },
+    "alt:google-docs:orig.rev.bad[2]": {
+      "h": "ca27f5f20712",
+      "t": "**오프라인 작업은 계획이 필요해요.** Google 안내에는 아직 온라인일 때 Chrome이나 Edge에서 오프라인 액세스를 켜라고 나와 있어요."
+    },
+    "alt:google-docs:orig.rev.q[0].text": {
+      "h": "40acc21566cd",
+      "t": "…Google Docs의 댓글과 실시간 편집 기능을 Word보다 더 즐기게 됐어요."
+    },
+    "alt:google-docs:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-docs:orig.rev.q[1].text": {
+      "h": "26947b6956b6",
+      "t": "Google Docs 협업 기능은 제가 본 어떤 것보다 교정자와 편집자 작업 흐름을 매끄럽게 해 줘요."
+    },
+    "alt:google-docs:orig.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:google-docs:orig.rev.q[2].text": {
+      "h": "4f9686f14835",
+      "t": "Google Docs 쓰는 사람은 가끔 만나는데, 서식을 조금이라도 지키려 하면 엄청난 고통이에요."
+    },
+    "alt:google-docs:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:google-docs:orig.rev.qa[0].q": {
+      "h": "ecb626a5bcaa",
+      "t": "Google Doc이 너무 길어질 수 있나요?"
+    },
+    "alt:google-docs:orig.rev.qa[0].a": {
+      "h": "288492e43ed9",
+      "t": "네. 문서 1개는 문자 최대 1.02 million자를 담아요. 논문이라면 길이가 아니라 엄격한 페이지 레이아웃 규칙이 더 밀어낼 가능성이 높아요."
+    },
+    "alt:google-docs:orig.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 도움말 페이지"
+    },
+    "alt:google-docs:orig.rev.qa[1].q": {
+      "h": "e1128b40728a",
+      "t": "Google Docs에서 Word 파일을 계속 쓸 수 있나요?"
+    },
+    "alt:google-docs:orig.rev.qa[1].a": {
+      "h": "e4cd4d8b570a",
+      "t": "네. Docs는 Word 파일을 직접 편집하고 Word 파일로 유지할 수 있어 변환할 필요가 없어요. 옮기는 동안에는 여기 앱들이 같은 파일을 열므로 편리해요."
+    },
+    "alt:google-docs:orig.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 도움말 페이지"
+    },
+    "alt:google-docs:orig.rev.qa[2].q": {
+      "h": "6bf305e7e99e",
+      "t": "문서를 다운로드하면 Google에서 사라지나요?"
+    },
+    "alt:google-docs:orig.rev.qa[2].a": {
+      "h": "c0e4443eff65",
+      "t": "아니요. 다운로드는 사본을 만들고 원본은 그대로 둬요. 무엇인가 지우기 전에 사본이 새 앱에서 열리는지 확인하세요."
+    },
+    "alt:google-docs:orig.rev.qa[2].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 도움말 페이지"
+    },
+    "alt:google-docs:app:wordcraft.intro": {
+      "h": "af417ffac9a0",
+      "t": "WordCraft는 컴퓨터용 무료 오픈소스 워드 프로세서로, 처음부터 Word처럼 보이고 작동하도록 썼어요."
+    },
+    "alt:google-docs:app:wordcraft.slides[0].alt": {
+      "h": "573352d1e3fe",
+      "t": "WordCraft의 Yosemite 여행 보고서. 제목 사진에서 월별 방문 차트와 옆 댓글까지 스크롤한 뒤 맨 위로 돌아와요."
+    },
+    "alt:google-docs:app:wordcraft.slides[0].clip.alt": {
+      "h": "573352d1e3fe",
+      "t": "WordCraft의 Yosemite 여행 보고서. 제목 사진에서 월별 방문 차트와 옆 댓글까지 스크롤한 뒤 맨 위로 돌아와요."
+    },
+    "alt:google-docs:app:wordcraft.slides[1].alt": {
+      "h": "53d14a76a0cf",
+      "t": "WordCraft의 Open Studio Handbook 템플릿. 제목의 “share a studio?”를 드래그하고 Italic을 클릭하면 선택 영역이 기울어지고, Italic을 다시 클릭하면 직립 텍스트로 돌아와요."
+    },
+    "alt:google-docs:app:wordcraft.slides[1].clip.alt": {
+      "h": "53d14a76a0cf",
+      "t": "WordCraft의 Open Studio Handbook 템플릿. 제목의 “share a studio?”를 드래그하고 Italic을 클릭하면 선택 영역이 기울어지고, Italic을 다시 클릭하면 직립 텍스트로 돌아와요."
+    },
+    "alt:google-docs:app:wordcraft.slides[2].alt": {
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0의 Open Studio Handbook 템플릿. Why share a studio? 제목을 클릭하고 Center align을 고르면 제목이 페이지 중앙에 오고, Left align을 클릭하면 왼쪽 여백으로 돌아와요. 마지막 클릭으로 커서를 제목에 다시 둬요."
+    },
+    "alt:google-docs:app:wordcraft.slides[2].clip.alt": {
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0의 Open Studio Handbook 템플릿. Why share a studio? 제목을 클릭하고 Center align을 고르면 제목이 페이지 중앙에 오고, Left align을 클릭하면 왼쪽 여백으로 돌아와요. 마지막 클릭으로 커서를 제목에 다시 둬요."
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "557798b1e2b6",
+      "t": "WordCraft 0.21.0의 만든 4줄 Harbor 체크리스트 메모. 체크리스트 줄 3개를 선택하고 Bullets를 클릭하면 들여쓴 글머리 목록이 되고, Bullets를 다시 클릭하면 일반 줄로 돌아와요."
+    },
+    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
+      "h": "557798b1e2b6",
+      "t": "WordCraft 0.21.0의 만든 4줄 Harbor 체크리스트 메모. 체크리스트 줄 3개를 선택하고 Bullets를 클릭하면 들여쓴 글머리 목록이 되고, Bullets를 다시 클릭하면 일반 줄로 돌아와요."
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft에서 변경 추적과 댓글이 있는 사진 계약서"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft에서 수식이 있는 연구 논문"
+    },
+    "alt:google-docs:app:wordcraft.slides[6].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft에서 넓은 성운 사진이 있는 뉴스레터"
+    },
+    "alt:google-docs:app:wordcraft.rev.intro": {
+      "h": "1ca6d8ded157",
+      "t": "저희는 Mac에서 WordCraft 명령줄 도구로 파일을 확인했어요. Get은 웹 에디션을 설치해요."
+    },
+    "alt:google-docs:app:wordcraft.rev.good[0]": {
+      "h": "cd1e2a6a2817",
+      "t": "**돈 내지 않고 Word 페이지 도구를 받아요.** 문서에는 번호 붙은 캡션, 그림 목록, 어느 숫자부터든 다시 시작할 수 있는 조항이 꼽혀 있어요. 사람들이 Docs를 떠나는 마무리 작업 종류가 그거예요."
+    },
+    "alt:google-docs:app:wordcraft.rev.good[1]": {
+      "h": "385760a20dd7",
+      "t": "**혼자 초안을 검토할 수 있어요.** WordCraft는 추적 편집을 다른 색으로 보여 주고 댓글을 여백에 둬요. 편집 라운드마다 별도 사본을 저장하세요."
+    },
+    "alt:google-docs:app:wordcraft.rev.good[2]": {
+      "h": "ee40d36bf1ba",
+      "t": "**참고 문헌 목록을 만들 수 있어요.** WordCraft 문서에는 APA와 MLA를 포함한 인용 스타일이 꼽혀 있어요. Zotero 라이브러리 쓰는 법도 설명해요."
+    },
+    "alt:google-docs:app:wordcraft.rev.bad[0]": {
+      "h": "ea06453819b3",
+      "t": "**초기 릴리스예요.** WordCraft 제작자는 알파라고 불러요. 큰 편집 전에 사본을 저장하세요. 특히 마감에 맞춰 일한다면요."
+    },
+    "alt:google-docs:app:wordcraft.rev.bad[1]": {
+      "h": "310fddf7d7bf",
+      "t": "**긴 표가 페이지를 더할 수 있어요.** 44페이지인 유엔 예산이 WordCraft Mac 명령줄 도구 PDF에서 53페이지로 불었어요. 큰 보고서를 인쇄하기 전에 페이지 나눔을 확인하세요."
+    },
+    "alt:google-docs:app:wordcraft.rev.bad[2]": {
+      "h": "c92c4202afb8",
+      "t": "**Docs 안전망 둘 다 잃어요.** 두 사람이 문서 1개에 입력할 수 없고, 돌아갈 버전 히스토리가 없어요. 날짜 붙은 사본을 저장하세요."
+    },
+    "alt:google-docs:app:wordcraft.rev.q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "제게 충돌하지 않았고 이미 기능 90%가 갖춰져 있어요."
+    },
+    "alt:google-docs:app:wordcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:wordcraft.rev.q[1].text": {
+      "h": "e85625e6e996",
+      "t": "…텍스트를 제목으로 바꾸면 제 M4 MacBook에서 그냥 충돌했어요…"
+    },
+    "alt:google-docs:app:wordcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:wordcraft.rev.q[2].text": {
+      "h": "50aedac4521f",
+      "t": "Wordcraft는 단락 뒤 간격을 감지하지 못해 “단락 뒤 간격 제거”를 쓸 수 없었는데 Word에서는 작동했어요."
+    },
+    "alt:google-docs:app:wordcraft.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[0].q": {
+      "h": "cafc78df6d89",
+      "t": "쓰는 도중 WordCraft가 충돌하면 어떻게 되나요?"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[0].a": {
+      "h": "4a726e96c492",
+      "t": "WordCraft 문서는 데스크톱 앱이 비밀번호로 보호된 파일을 제외하고 복구 사본을 저장한다고 해요. 웹 에디션 복구는 확인하지 않았어요. 중요한 초안은 별도 백업을 보관하세요."
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "WordCraft 문서"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[1].q": {
+      "h": "845bff32621e",
+      "t": "WordCraft가 제 Google Docs를 열 수 있나요?"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[1].a": {
+      "h": "ac8687628959",
+      "t": "Google Docs에서 File, Download, Microsoft Word를 차례로 고르세요. 그 사본을 WordCraft에서 여세요. 사본 변경은 원본 Google Doc에 나타나지 않아요."
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 도움말 페이지"
+    },
+    "alt:google-docs:app:wordcraft.rev.qa[1].sources[1]": {
+      "h": "b0b246d2efc7",
+      "t": "WordCraft 문서"
+    },
+    "alt:google-docs:app:libreoffice-writer.intro": {
+      "h": "b30173504410",
+      "t": "LibreOffice Writer는 책, 논문, 긴 작업을 위한 오래된 무료 워드 프로세서예요."
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[0].alt": {
+      "h": "93730494350f",
+      "t": "LibreOffice Writer에서 열린 Yosemite 여행 보고서"
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[1].alt": {
+      "h": "0a2f0c55ba9a",
+      "t": "LibreOffice Writer에서 변경 추적과 댓글이 있는 사진 계약서"
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[2].alt": {
+      "h": "7caff1d172aa",
+      "t": "Navigator가 열린 LibreOffice Writer의 같은 보고서 방문 차트"
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[3].alt": {
+      "h": "04b1eefbb535",
+      "t": "LibreOffice Writer에서 수식이 있는 연구 논문"
+    },
+    "alt:google-docs:app:libreoffice-writer.slides[4].alt": {
+      "h": "c4e72242c95a",
+      "t": "LibreOffice Writer에서 넓은 성운 사진이 있는 뉴스레터"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.good[0]": {
+      "h": "9b48995d860e",
+      "t": "**수백 페이지에서도 버텨요.** 한 분은 통째로 논문을 썼고, 다른 분은 소설 쓰기가 즐겁다고 해요. 제목 스타일 하나를 바꾸면 모든 챕터가 따라가요."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.good[1]": {
+      "h": "ef4b989dc9af",
+      "t": "**개인화된 편지 묶음을 만들 수 있어요.** Linux에서 시도했을 때 Writer가 목록에서 이름과 주소를 채웠어요. 일괄 인쇄 전에 주소 순서를 확인하세요."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.good[2]": {
+      "h": "03db54a40c49",
+      "t": "**로그인 없이 쓸 수 있어요.** 컴퓨터의 파일을 열고 편집을 시작하세요. 클라우드 계정이 필요 없어요."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.bad[0]": {
+      "h": "2cbd9428dce2",
+      "t": "**사본을 주고받을 필요가 있어요.** Writer 데스크톱 앱은 두 사람이 문서 1개에 동시에 입력하게 하지 않아요. 누가 편집을 합칠지 정하세요."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.bad[1]": {
+      "h": "1ce14ce188f0",
+      "t": "**Docs 뒤에는 붐벼 보여요.** 버튼이 작고 많아요. 처음에는 찾을 거예요."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.bad[2]": {
+      "h": "45377d796e85",
+      "t": "**교정 설정을 확인할 필요가 있어요.** Linux에서 시도했을 때 Writer는 철자 오류를 잡았지만 문법 실수 2개를 놓쳤어요. 도움말에는 문법 검사를 켜는 LanguageTool 설명이 있어요."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[0].text": {
+      "h": "1a4af8dce540",
+      "t": "Writer에서 소설 쓰는 건 즐거워요."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[1].text": {
+      "h": "9ebc9ff4c7d6",
+      "t": "…LibreOffice Writer에서 문제없이 논문 전체를 썼어요."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[2].text": {
+      "h": "f93f1d8429e8",
+      "t": "대부분 경우 문제없이 Word 쓰는 사람들과 문서를 주고받으며 쓸 수 있어요."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[3].text": {
+      "h": "aceaae6b1989",
+      "t": "…기존 문서가 시각적으로 어긋나게 나타나면 다시 전환해야 했어요."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[4].text": {
+      "h": "e9df45f949aa",
+      "t": "…LibreOffice Writer는 투박하고 Word도 별로 낫지 않아요…"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.q[4].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[0].q": {
+      "h": "785dd87f8348",
+      "t": "LibreOffice에서는 .docx로 저장하나요, .odt로 저장하나요?"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[0].a": {
+      "h": "796dcb01e9fb",
+      "t": "다음 사람이 누구냐에 달려 있어요. 문서가 혼자 것인 동안에는 자체 형식인 .odt를 쓰세요. Word나 Google Docs 쓰는 사람에게는 .docx 사본을, 읽기만 필요하면 PDF를 저장하세요."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[0].sources[0]": {
+      "h": "89337d98578a",
+      "t": "LibreOffice 도움말 페이지"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[1].q": {
+      "h": "4ba6ad9a9073",
+      "t": "LibreOffice와 OpenOffice는 같은 건가요?"
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[1].a": {
+      "h": "6a97c23edbf1",
+      "t": "아니요, 다만 가계도를 공유해요. LibreOffice는 OpenOffice 코드에서 자랐고 자체 제작자가 있어요."
+    },
+    "alt:google-docs:app:libreoffice-writer.rev.qa[1].sources[0]": {
+      "h": "c2153697d832",
+      "t": "LibreOffice 라이선스 페이지"
+    },
+    "alt:google-docs:app:onlyoffice.intro": {
+      "h": "1e7818c94131",
+      "t": "ONLYOFFICE는 클라우드 서비스나 자기 서버에 연결할 수도 있는 컴퓨터용 무료 오피스 제품군이에요."
+    },
+    "alt:google-docs:app:onlyoffice.slides[0].alt": {
+      "h": "ef25646b1b68",
+      "t": "ONLYOFFICE에서 열린 Yosemite 여행 보고서"
+    },
+    "alt:google-docs:app:onlyoffice.slides[1].alt": {
+      "h": "85cceb69d14d",
+      "t": "ONLYOFFICE에서 변경 추적과 댓글이 있는 사진 계약서"
+    },
+    "alt:google-docs:app:onlyoffice.slides[2].alt": {
+      "h": "8166dc7070dc",
+      "t": "ONLYOFFICE의 같은 보고서 목차 목록과 방문 차트"
+    },
+    "alt:google-docs:app:onlyoffice.slides[3].alt": {
+      "h": "5d77b337423a",
+      "t": "ONLYOFFICE에서 수식이 있는 연구 논문"
+    },
+    "alt:google-docs:app:onlyoffice.slides[4].alt": {
+      "h": "a9f0d9a9dff4",
+      "t": "ONLYOFFICE에서 넓은 성운 사진이 있는 뉴스레터"
+    },
+    "alt:google-docs:app:onlyoffice.rev.good[0]": {
+      "h": "ea2481a55dbb",
+      "t": "**여전히 함께 쓸 수 있어요.** 제작자는 Dropbox, Nextcloud, 자기 서버에 연결되면 여러 사람이 문서 1개에 입력할 수 있다고 해요."
+    },
+    "alt:google-docs:app:onlyoffice.rev.good[1]": {
+      "h": "db8112db756a",
+      "t": "**대부분 문서는 페이지 수가 유지됐어요.** ONLYOFFICE 명령줄 도구 PDF는 문서 22개 중 18개에서 Word 작성자 PDF와 페이지 수가 같았어요. 경쟁 도구 제작자가 한 파일 1,000개 별도 테스트에서는 ONLYOFFICE 서버 에디션이 이 네 앱 중 1위를 했어요."
+    },
+    "alt:google-docs:app:onlyoffice.rev.good[2]": {
+      "h": "d4c9a2ddb121",
+      "t": "**Word 뒤에 익숙하게 느껴져요.** 위쪽에 Home, Insert, Layout을 찾을 수 있고 Home 탭에는 각 스타일 견본이 있어요."
+    },
+    "alt:google-docs:app:onlyoffice.rev.bad[0]": {
+      "h": "c14a51903535",
+      "t": "**공유는 더 이상 클릭 한 번이 아니에요.** 모두 같은 클라우드 서비스에 액세스하거나 누군가 서버를 돌봐야 해요. Docs에서는 링크를 보내면 됐어요."
+    },
+    "alt:google-docs:app:onlyoffice.rev.bad[1]": {
+      "h": "9131e21085f9",
+      "t": "**캡션과 댓글을 확인하세요.** ONLYOFFICE 데스크톱 창에서 저장한 파일에서는 일부 사진 캡션에서 단어가 붙었고 일부 숨긴 댓글은 페이지 링크를 잃었어요."
+    },
+    "alt:google-docs:app:onlyoffice.rev.bad[2]": {
+      "h": "9d813d3c008a",
+      "t": "**팀 하나는 며칠 작업을 잃었어요.** 파일 변경 추적 버그 때문에 옮겼다고 해요. 여러 초안을 합치기 전에 백업을 보관하세요."
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[0].text": {
+      "h": "5951a45a634f",
+      "t": "onlyoffice가 word 문서를 편집하는 데는 word보다 낫다고 생각해요."
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[1].text": {
+      "h": "44a15da058ba",
+      "t": "지난 1년 동안 협력 글쓰기 필요에 OnlyOffice를 썼고 아주 좋았어요."
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[2].text": {
+      "h": "d40fc055aab2",
+      "t": "OnlyOffice는 기본적으로 제대로 작동하는 문자 스타일이 거의 없어요."
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[3].text": {
+      "h": "eebb2b1f859f",
+      "t": "변경과 문서 버전 추적을 처리하는 방식에 대한 심각하고 널리 알려진 버그 때문에 며칠 작업을 잃은 뒤 몇 년 전에 옮겼어요."
+    },
+    "alt:google-docs:app:onlyoffice.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[0].q": {
+      "h": "3701c2a32a7e",
+      "t": "ONLYOFFICE 쓰려면 서버가 필요한가요?"
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[0].a": {
+      "h": "5e3d1a29c445",
+      "t": "아니요. 데스크톱 앱은 무료이고 다른 앱처럼 컴퓨터 파일을 열어요. 함께 입력하고 싶을 때만 서버나 연결할 클라우드 계정이 필요해요."
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[0].sources[0]": {
+      "h": "f14a822a5bff",
+      "t": "ONLYOFFICE 웹사이트"
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[1].q": {
+      "h": "f946ec3c1031",
+      "t": "준비되기 전까지 편집을 다른 사람에게 숨길 수 있나요?"
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[1].a": {
+      "h": "e7a72ec278f7",
+      "t": "네, 온라인으로 함께 작업할 때는요. 빠른 모드는 입력하는 대로모든 변경을 보여 줘요. 엄격 모드는 저장할 때까지 내 것을 나만 볼 수 있게 해요."
+    },
+    "alt:google-docs:app:onlyoffice.rev.qa[1].sources[0]": {
+      "h": "f14a822a5bff",
+      "t": "ONLYOFFICE 웹사이트"
+    },
+    "alt:google-docs:app:genoffice-docs.intro": {
+      "h": "e761a4ec7303",
+      "t": "GenOffice Docs는 문서 자체를 편집하는 AI 어시스턴트가 있는 컴퓨터용 무료 워드 프로세서예요."
+    },
+    "alt:google-docs:app:genoffice-docs.slides[0].alt": {
+      "h": "8aa81648c3ad",
+      "t": "GenOffice Docs에서 열린 Yosemite 여행 보고서"
+    },
+    "alt:google-docs:app:genoffice-docs.slides[1].alt": {
+      "h": "9c98257b6b3f",
+      "t": "GenOffice Docs에서 변경 추적과 댓글이 있는 사진 계약서"
+    },
+    "alt:google-docs:app:genoffice-docs.slides[2].alt": {
+      "h": "65d679d25062",
+      "t": "GenOffice Docs의 같은 보고서 목차 목록과 방문 차트"
+    },
+    "alt:google-docs:app:genoffice-docs.slides[3].alt": {
+      "h": "0922adb2ea59",
+      "t": "GenOffice Docs에서 넓은 성운 사진이 있는 뉴스레터"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.intro": {
+      "h": "3e1ab22d1a5a",
+      "t": "GenOffice Docs 제작자는 어시스턴트에게 섹션을 다시 쓰라고 요청할 수 있다고 해요. 데스크톱 앱이라 문서는 링크가 아니라 컴퓨터 파일이에요."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.good[0]": {
+      "h": "332c6d5328eb",
+      "t": "**AI 편집이 동료처럼 도착해요.** 제작자는 변경 추적을 켜면 Docs 제안처럼 추적 변경으로 나타난다고 해요. 좋은 것은 받아들이고 나머지는 버리세요."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.good[1]": {
+      "h": "41b6f1e1f1ab",
+      "t": "**AI 주인을 고를 수 있어요.** 제작자는 Genspark로 로그인하거나, OpenAI, Claude, Gemini용 자기 API 키를 더하거나, 자기 컴퓨터에서 실행되는 모델을 쓸 수 있다고 해요. Docs에서는 Gemini예요."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.good[2]": {
+      "h": "e1078e85fab4",
+      "t": "**오프라인으로 작업할 수 있어요.** GenOffice 제작자는 어시스턴트를 닫고 계정 없이 컴퓨터 파일을 편집할 수 있다고 해요. 온라인 어시스턴트는 작업할 텍스트에 액세스해야 해요."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
+      "h": "168b9c0bc942",
+      "t": "**PDF 보내기 전에 레터헤드를 확인하세요.** 유엔 문서 여러 개가 GenOffice 명령줄 도구로 변환할 때 레터헤드나 특수 첫 페이지를 잃었어요."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
+      "h": "6fb046b9c8ea",
+      "t": "**검토자가 변경을 놓칠 수 있어요.** GenOffice 명령줄 도구는 추적을 켜도 새 편집을 일반 텍스트로 저장했어요."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.bad[2]": {
+      "h": "a0fcdbd50712",
+      "t": "**함께 쓸 수는 없어요.** 한 번에 한 사람만 편집해요. 어시스턴트가 만드는 각 변경 전에 사본을 보관하지만 자기 편집 사본은 보관하지 않아요."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.q[0].text": {
+      "h": "f219cdd83b84",
+      "t": "GenOffice에서 Word 문서를 열면 MathType 수식이 비어 보이는데 Microsoft Word에서는 올바르게 표시돼요."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[0].q": {
+      "h": "cde13ffdd9df",
+      "t": "AI 없이 GenOffice를 쓸 수 있나요?"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[0].a": {
+      "h": "2c452a06bad7",
+      "t": "네. 어시스턴트를 닫으면 계정이나 인터넷 연결 없이 작동하는 일반 워드 프로세서예요."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[0].sources[0]": {
+      "h": "265d95be89ef",
+      "t": "GenOffice 문서"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[1].q": {
+      "h": "240aabc7d116",
+      "t": "GenOffice가 제 문서를 어디로 보내나요?"
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[1].a": {
+      "h": "6936fb158b3b",
+      "t": "편집만 할 때는 안 보냅니다. 온라인 어시스턴트에게 도움을 요청하면 필요한 텍스트가 그 회사로 가고, Genspark에 로그인했다면 Genspark를 거쳐요. 앱은 파일 이름이나 내용 없이 사용 방식을 보고하며 Settings에서 끌 수 있어요."
+    },
+    "alt:google-docs:app:genoffice-docs.rev.qa[1].sources[0]": {
+      "h": "dd866e756af7",
+      "t": "GenOffice 개인정보 노트"
+    },
+    "alt:google-docs:out:libreoffice-writer.action": {
+      "h": "67b61773b481",
+      "t": "LibreOffice Writer 방문하기"
+    },
+    "alt:google-docs:out:onlyoffice.action": {
+      "h": "e34586d59bf9",
+      "t": "ONLYOFFICE 방문하기"
+    },
+    "alt:google-docs:out:genoffice-docs.action": {
+      "h": "561085927273",
+      "t": "GitHub의 GenOffice"
+    },
+    "alt:google-docs:compat.heading": {
+      "h": "e631d61e0afa",
+      "t": "초안이 컴퓨터 파일로 옮겨질 수 있나요?"
+    },
+    "alt:google-docs:compat.body": {
+      "h": "d7566a203a9d",
+      "t": "**댓글과 제안을 먼저 정리하세요.** 다운로드에서 얼마나 잘 넘어오는지는 테스트하지 않았어요."
+    },
+    "alt:google-docs:compat.evidence": {
+      "h": "284631ccd89c",
+      "t": "문서 다운로드에 관한 Google 안내"
+    },
+    "alt:google-docs:compat.table.takeaway": {
+      "h": "c7511d3594cc",
+      "t": "문서를 Word 파일로 다운로드하고 Google 원본을 지우기 전에 사본을 확인하세요."
+    },
+    "alt:google-docs:compat.table.caption": {
+      "h": "3decc57efda7",
+      "t": "수치는 각 앱 명령줄 도구로 변환한 공개 Word 파일 22개에서 왔어요. GenOffice Docs는 21개를 마쳤고 나머지는 22개 모두를 마쳤어요. Get은 그 수치에 포함되지 않은 WordCraft 웹 에디션을 설치해요."
+    },
+    "alt:google-docs:compat.table.col[0]": {
+      "h": "55b63de0d742",
+      "t": "Word 파일 (.docx)"
+    },
+    "alt:google-docs:compat.table.col[1]": {
+      "h": "fddb6e7bd4a7",
+      "t": "변경 추적"
+    },
+    "alt:google-docs:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "예상할 것"
+    },
+    "alt:google-docs:compat.table.row[0].c[0]": {
+      "h": "e55ce6468643",
+      "t": ".docx를 염"
+    },
+    "alt:google-docs:compat.table.row[0].c[1]": {
+      "h": "e3b531982922",
+      "t": "각각 수락 또는 거부"
+    },
+    "alt:google-docs:compat.table.row[0].c[2]": {
+      "h": "398178f3c167",
+      "t": "웹 에디션은 짧은 문서를 .docx로 저장했지만 같은 문서를 PDF로 내보내려고 하면 아무것도 하지 않았어요."
+    },
+    "alt:google-docs:compat.table.row[1].c[0]": {
+      "h": "e55ce6468643",
+      "t": ".docx를 염"
+    },
+    "alt:google-docs:compat.table.row[1].c[1]": {
+      "h": "e3b531982922",
+      "t": "각각 수락 또는 거부"
+    },
+    "alt:google-docs:compat.table.row[1].c[2]": {
+      "h": "c36cc6407381",
+      "t": "사본을 주고받을 수 있어요. 두 사람이 문서 1개에 동시에 입력할 수는 없어요."
+    },
+    "alt:google-docs:compat.table.row[2].c[0]": {
+      "h": "e55ce6468643",
+      "t": ".docx를 염"
+    },
+    "alt:google-docs:compat.table.row[2].c[1]": {
+      "h": "e3b531982922",
+      "t": "각각 수락 또는 거부"
+    },
+    "alt:google-docs:compat.table.row[2].c[2]": {
+      "h": "f3067e438f4f",
+      "t": "함께 입력하려면 클라우드 서비스나 자기 서버가 필요해요."
+    },
+    "alt:google-docs:compat.table.row[3].c[0]": {
+      "h": "e55ce6468643",
+      "t": ".docx를 염"
+    },
+    "alt:google-docs:compat.table.row[3].c[1]": {
+      "h": "4fd0f1bec1c4",
+      "t": "새 편집을 놓칠 수 있음"
+    },
+    "alt:google-docs:compat.table.row[3].c[2]": {
+      "h": "3cba3ea36612",
+      "t": "추적 변경을 수락하거나 거부할 수 있어요. 명령줄 도구는 추적을 켜도 새 편집을 일반 텍스트로 저장했어요."
+    },
+    "alt:google-docs:cred[0].text": {
+      "h": "86ea9fa7d2af",
+      "t": "Google Docs 사진: 영상 통화는 일부 유료 요금제에만 있어요."
+    },
+    "orig:google-docs:plans": {
+      "h": "d8a35e160948",
+      "t": "Google Docs는 Google 계정으로 무료예요. Gemini를 포함한 일부 기능은 유료 요금제가 필요하고, 그 요금제는 Google의 다른 업무 앱도 커버해요. 2026년 12월에 확인했어요."
+    },
+    "orig:google-docs:guideLink": {
+      "h": "5841f64642e9",
+      "t": "무료 Google Docs 대안 비교하기"
+    },
+    "orig:google-docs:win.alt": {
+      "h": "3d60dfe020c5",
+      "t": "Pages와 Pageless 중 선택이 옆에 있는 Google Docs 페이지"
+    },
+    "orig:google-docs:slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "Pages와 Pageless 중 선택이 옆에 있는 Google Docs 페이지"
+    },
+    "orig:google-docs:slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "영상 통화 중 Google Docs 문서 1개에 이름 붙은 커서 2개"
+    },
+    "orig:google-docs:slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "영상 통화는 일부 유료 요금제에만 있어요."
+    },
+    "orig:google-docs:slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "팀원에게 할당된 Google Docs 댓글"
+    },
+    "orig:google-docs:slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "작성자별로 나열된 Google Docs 문서의 이전 버전들"
+    },
+    "orig:google-docs:slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "뷰어, 댓글 작성자, 편집자 역할이 있는 Google Docs 공유 창"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.heading": {
+      "h": "f45c5a59f5eb",
+      "t": "논문을 옮길 때 인용을 유지할 수 있나요?"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.body": {
+      "h": "1b2daf55dd54",
+      "t": "**먼저 쓰는 참고 문헌 관리자를 확인하세요.** WordCraft 문서는 Zotero 지원을 꼽고 EndNote와 Mendeley를 제외해요. WordCraft는 제목에서 목차 목록을 만들고 각주에 번호를 붙일 수 있어요. 그림이 너무 많아 열지 못했다는 책 이야기도 한 독자가 보고했으니 사진을 포함해 챕터 1개로 시도해 보세요."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
+      "h": "d981cd7d2dcb",
+      "t": "넓은 사진과 핵심 그림 3개가 있는 WordCraft 보고서 첫 페이지."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
+      "h": "d90bd13847fb",
+      "t": "수식 2개와 표가 있는 WordCraft의 짧은 과학 논문."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
+      "h": "2916797175d1",
+      "t": ". "
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
+      "h": "51e1e20a39d7",
+      "t": "그림이 있는 책에 관한 보고"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
+      "h": "cdb4ee2aea69",
+      "t": "를 참고하세요."
+    },
+    "cmp:google-docs:takeaway": {
+      "h": "2a74d645dc58",
+      "t": "**혼자 쓰는지 함께 쓰는지 달라요.** 혼자라면 긴 작업에는 LibreOffice Writer를, Word 스타일 페이지에는 WordCraft를 고르세요. 함께라면 클라우드 서비스나 자기 서버에 연결한 ONLYOFFICE를 고르세요. **대부분 다른 사람과 함께 쓴다면 Google Docs에 머무세요**."
+    },
+    "cmp:google-docs:method": {
+      "h": "5f2e593ea1fc",
+      "t": "줄과 페이지 나눔을 비교하려고 네 대안 각자의 명령줄 도구로 공개 Word 파일 22개를 시도했어요. GenOffice Docs는 21개를 마쳤고 나머지는 22개 모두를 마쳤어요. WordCraft는 Mac에서 버전 0.21.0 명령줄 도구를 썼어요. Agent-Native는 그 22개 파일 확인을 하지 않은 WordCraft 웹 에디션을 설치해요. Export 메뉴는 별도로 테스트했어요. WordCraft Mac 앱 버전 0.21.0에서 짧은 문서를 PDF로 내보낸 적도 있어요. 편집과 저장에는 ONLYOFFICE 자체 창, 창을 열지 않고 LibreOffice Writer를 실행한 스크립트, WordCraft와 GenOffice Docs 명령줄 도구를 썼어요. ONLYOFFICE에서 함께 쓰기와 GenOffice Docs AI 어시스턴트는 아직 시도하지 않았어요. Google Docs는 Google 자체 문서와 사람들이 보고하는 내용에 의존했어요.\n\n보고는 해당 에디터를 구체적으로 논의하거나 그 에디터 고유 기능을 평가할 때만 에디터에 셉니다. 오피스 제품군 일반 댓글은 세지 않아요. GenOffice Docs에 대한 직접 보고 13개를 찾았어요. 사용자 피드백을 채점하려면 40개가 필요하므로 종합 점수는 다른 채점 범주에 근거해요.\n\nGemini 모델이 이 페이지 사용자 리뷰를 정리하는 데 도왔어요. 그 제작자 Google은 Google Docs도 만들어요.\n\nGoogle Docs는 Google LLC의 상표예요. 이 가이드는 Google의 보증이나 제휴를 받지 않아요."
+    },
+    "cmp:google-docs:row:spelling-and-grammar.note": {
+      "h": "246e7d0e6826",
+      "t": "다섯 모두 철자를 확인해요. Google Docs는 문법도 확인해요. WordCraft는 일부 언어에 더 간단한 문법 규칙이 있어요. 문법이라면 LibreOffice Writer는 LanguageTool을 켤 수 있고, ONLYOFFICE에는 무료 LanguageTool 플러그인이 있으며, GenOffice Docs는 AI 어시스턴트를 써요."
+    },
+    "cmp:google-docs:row:styles.note": {
+      "h": "1941f3162f8e",
+      "t": "다섯 모두 문서 전체의 제목을 다시 스타일 지정할 수 있게 해요. Google Docs는 내장 제목과 헤딩으로 해요."
+    },
+    "cmp:google-docs:row:live-coauthoring.note": {
+      "h": "7da7d9f1e57c",
+      "t": "Google Docs는 모두가 같은 문서에 입력하게 해요. ONLYOFFICE는 무료 데스크톱 앱만으로는 아니고 자체 클라우드나 자기 서버를 통해 제공해요. WordCraft, LibreOffice Writer, GenOffice Docs에서는 파일을 주고받아요."
+    },
+    "cmp:google-docs:row:comments.note": {
+      "h": "8e589a0de871",
+      "t": "다섯 모두 텍스트 옆에 누가 무엇을 말했는지 보여 줘요."
+    },
+    "cmp:google-docs:row:tracked-changes.note": {
+      "h": "6b794dd167ec",
+      "t": "Google Docs는 이를 제안이라고 불러요. 나머지 네 앱은 Word 스타일 추적 변경을 써요. 다섯 모두 각각 수락하거나 거부할 수 있게 해요."
+    },
+    "cmp:google-docs:row:tables.note": {
+      "h": "d2b68666bb3e",
+      "t": "다섯 모두 제목용 셀을 합칠 수 있어요."
+    },
+    "cmp:google-docs:row:find-and-replace.note": {
+      "h": "990ae175388d",
+      "t": "다섯 모두 문서 전체에서 단어를 바꿀 수 있어요."
+    },
+    "cmp:google-docs:row:pictures.note": {
+      "h": "5a71a3286497",
+      "t": "다섯 모두 텍스트가 사진 주위를 어떻게 흐를지 고를 수 있게 해요. Google Docs는 이를 위해 페이지 없는 문서가 아니라 페이지가 있는 문서가 필요해요."
+    },
+    "cmp:google-docs:row:word-files.note": {
+      "h": "c931dd352a39",
+      "t": "다섯 모두 Word 파일을 편집하고 Word 파일로 유지할 수 있어요. Google Docs는 자기 형식으로 바꿀 수도 있어요."
+    },
+    "cmp:google-docs:row:pdf-export.note": {
+      "h": "9395d3dc5c7d",
+      "t": "WordCraft의 Mac 앱은 짧은 문서를 PDF로 내보냈어요. 웹 에디션은 같은 문서를 .docx로 저장했지만 PDF로 내보내려고 하면 아무것도 하지 않았어요. GenOffice Docs PDF는 명령줄 도구에서 왔어요."
+    },
+    "cmp:google-docs:row:headers-and-footers.note": {
+      "h": "9b8d1a3123c6",
+      "t": "다섯 모두 머리글과 바닥글을 지원해요. LibreOffice Writer는 페이지 스타일로 다른 첫 페이지를 처리해요."
+    },
+    "cmp:google-docs:row:contents-list.note": {
+      "h": "b7247395d428",
+      "t": "다섯 모두 제목에서 목록을 만들고 새로 고칠 수 있어요."
+    },
+    "cmp:google-docs:row:page-breaks-and-margins.note": {
+      "h": "2a397d063294",
+      "t": "다섯 모두 새 페이지를 시작하고 여백을 설정할 수 있게 해요."
+    },
+    "cmp:google-docs:row:multilevel-lists.note": {
+      "h": "9f388c0ed8ef",
+      "t": "다섯 모두 번호 항목을 중첩할 수 있어요. Google Docs에서 Word 파일을 다운로드할 때 번호가 어떻게 넘어오는지는 아직 테스트하지 않았어요."
+    },
+    "cmp:google-docs:row:footnotes.note": {
+      "h": "1717ee960c1a",
+      "t": "다섯 모두 각주에 번호를 붙여 줘요."
+    },
+    "cmp:google-docs:row:columns.note": {
+      "h": "6d2c86c31aed",
+      "t": "다섯 모두 뉴스레터처럼 텍스트를 열에 설정할 수 있어요."
+    },
+    "cmp:google-docs:row:compare-drafts.note": {
+      "h": "86b4162fd4a2",
+      "t": "누군가 변경 제안을 없이 사본을 편집할 때 유용해요. WordCraft 데스크톱 앱이 이를 해요. Agent-Native 버전은 비교할 두 번째 파일을 열 수 없어요."
+    },
+    "cmp:google-docs:row:version-history.note": {
+      "h": "e215543a6420",
+      "t": "Google Docs는 이전 버전을 보관해 줘요. LibreOffice Writer는 요청하면 문서 안에 버전을 저장해요. ONLYOFFICE는 온라인에 저장한 문서 버전을 보관해요. GenOffice Docs는 어시스턴트가 만드는 각 변경 전에 사본을 보관해요. WordCraft는 문서를 닫은 뒤 버전을 보관하지 않으니 날짜 붙은 사본을 저장하고 비교하세요."
+    },
+    "cmp:google-docs:row:document-translation.note": {
+      "h": "a1af14613bba",
+      "t": "Google Docs는 문서를 번역할 수 있어요. ONLYOFFICE 무료 플러그인은 선택한 텍스트를 번역해요. 도움말에는 AI를 연결하면 문서 전체도 번역할 수 있다고 나와 있어요. GenOffice Docs는 어시스턴트를 통해 선택 영역이나 문서 전체를 번역할 수 있어요. LibreOffice Writer에서는 무료 LibreThinker 확장이 선택 영역이나 전체 텍스트를 번역할 수 있지만 전부 번역하면 서식을 잃어요. WordCraft는 못 해요."
+    },
+    "cmp:google-docs:row:dictation.note": {
+      "h": "fbad948472d9",
+      "t": "Google Docs에는 음성 입력이 내장돼 있어요. ONLYOFFICE에는 Chrome 웹 버전에서 작동하는 플러그인이 있는데 데스크톱 앱에서는 안 돼요. WordCraft는 아직 받아쓰기를 지원하지 않지만 컴퓨터 자체 받아쓰기가 작동할 수 있어요. GenOffice Docs는 어시스턴트용 실험 음성 명령을 꼽지만 음성으로 입력은 없어요. Mac에서 LibreOffice Writer에는 Mac 자체 받아쓰기 메뉴 항목이 있어요."
+    },
+    "cmp:google-docs:row:mail-merge.note": {
+      "h": "e10668a75fbf",
+      "t": "LibreOffice Writer는 병합 편지를 인쇄하거나 이메일로 보낼 수 있어요. WordCraft와 GenOffice Docs는 편지를 만들지만 보내지 않아요. Google Docs에는 자체 우편 병합이 없지만 다른 회사 추가 기능이 문서에서 병합 편지를 만들 수 있어요. Gmail은 일부 유료 Workspace 요금제에서 병합 이메일을 보낼 수 있어요. ONLYOFFICE는 컴퓨터 파일이 아니라 온라인 저장 문서에 우편 병합을 제공해요."
+    },
+    "cmp:google-docs:row:citations.note": {
+      "h": "390deb2a50ff",
+      "t": "Google Docs, WordCraft, LibreOffice Writer에는 인용 도구가 내장돼 있어요. ONLYOFFICE는 Zotero나 Mendeley용 플러그인에 의존해요. GenOffice Docs는 Zotero와 함께 작동해요."
+    },
+    "cmp:google-docs:row:equations.note": {
+      "h": "5752555f00b2",
+      "t": "다섯 모두 수식 에디터가 있어요. GenOffice Docs는 Word 수식을 열지만 기호를 확인하세요. 저희 연구 논문에서는 y 1개 위 막대가 제자리에 없었어요."
+    },
+    "cmp:google-docs:row:ai-writing-help.note": {
+      "h": "1d92e9c684fb",
+      "t": "Google Docs의 Gemini는 자격 있는 Google Workspace나 Google AI 요금제가 필요해요. ONLYOFFICE는 직접 연결하는 AI 서비스나 자기 컴퓨터 모델이 필요해요. GenOffice Docs는 Genspark로 로그인하거나 다른 AI를 연결하게 해요. 일부 서비스는 사용 요금을 받아요. LibreOffice Writer 무료 LibreThinker 확장에는 자기 모델을 연결하지 않고 쓸 수 있는 AI 어시스턴트가 포함돼요. WordCraft에는 자체 AI가 없지만 기술 설정 일부로 Claude 같은 외부 AI를 연결할 수 있어요."
+    },
+    "cmp:google-docs:row:offline-writing.note": {
+      "h": "0b0861dc1517",
+      "t": "Google Docs는 오프라인 작업에 Chrome이나 Edge가 필요하고 연결이 끊기기 전에 켜야 해요. 나머지 넷은 컴퓨터에 설치돼요."
+    },
+    "cmp:google-docs:row:works-without-an-account.note": {
+      "h": "764ed270b282",
+      "t": "Google Docs는 문서를 만들려면 Google 계정이 필요해요. 데스크톱 앱 넷은 없이 파일을 열고 저장해요. GenOffice Docs는 어시스턴트에만 AI 계정이 필요해요."
+    },
+    "cmp:google-docs:fb[0].love": {
+      "h": "f34f141b6132",
+      "t": "**함께 쓰기예요.** 한 분은 Word보다 댓글과 실시간 편집을 선호해요. 다른 분은 파일을 오가지 않아 좋아해요."
+    },
+    "cmp:google-docs:fb[0].miss": {
+      "h": "a234b9b5c3b3",
+      "t": "**서식 유지예요.** 한 분은 그걸 “엄청난 고통”이라고 불러요."
+    },
+    "cmp:google-docs:fb[0].q[0].text": {
+      "h": "c5b81f817644",
+      "t": "Google Docs의 댓글과 실시간 편집 기능을 Word보다 더 즐기게 됐어요."
+    },
+    "cmp:google-docs:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-docs:fb[0].q[1].text": {
+      "h": "829888c78ae8",
+      "t": "파일을 오가지 않아도 돼요."
+    },
+    "cmp:google-docs:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-docs:fb[0].q[2].text": {
+      "h": "a7b12fccc29c",
+      "t": "서식을 조금이라도 지키려면 엄청난 고통이에요."
+    },
+    "cmp:google-docs:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:google-docs:fb[1].love": {
+      "h": "eed55aa4110b",
+      "t": "한 분은 WordCraft가 **자신에게 충돌하지 않았고** 이미 기능 90%를 갖춘 것으로 추정해요."
+    },
+    "cmp:google-docs:fb[1].miss": {
+      "h": "5989982aa5b1",
+      "t": "Mac 사용자 한 분은 텍스트 줄을 제목으로 바꿀 때 WordCraft가 **충돌했다**고 해요."
+    },
+    "cmp:google-docs:fb[1].q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "제게 충돌하지 않았고 이미 기능 90%가 갖춰져 있어요."
+    },
+    "cmp:google-docs:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[1].q[1].text": {
+      "h": "6957e91690f6",
+      "t": "제품군 다른 앱들과 함께 PhotoCraft와 WordCraft를 써 왔는데 솔직히 아직 빠진 기능을 찾지 못했어요."
+    },
+    "cmp:google-docs:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[1].q[2].text": {
+      "h": "69a34715d60f",
+      "t": "텍스트를 제목으로 바꾸면 제 M4 MacBook에서 그냥 충돌했어요."
+    },
+    "cmp:google-docs:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[2].love": {
+      "h": "6a9c66b66505",
+      "t": "두 분은 **긴 작업**으로 LibreOffice Writer를 칭찬해요. 소설 하나, 논문 전체 하나예요. 다른 분은 Word 사용자와 **파일을 주고받으며** 거의 문제가 없어요."
+    },
+    "cmp:google-docs:fb[2].miss": {
+      "h": "cba560d69a6e",
+      "t": "여러 분이 Word와 **파일 교환**에 어려움을 겪었어요. 한 분은 Word 파일이 LibreOffice에서 여전히 다르게 보인다고 해요. 작은 가족 사업체는 문서가 어긋나 나와서 다시 전환했어요. Mac App Store 사본은 $8.99예요. LibreOffice 자체 사이트 다운로드는 무료예요."
+    },
+    "cmp:google-docs:fb[2].q[0].text": {
+      "h": "1a4af8dce540",
+      "t": "Writer에서 소설 쓰는 건 즐거워요."
+    },
+    "cmp:google-docs:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-docs:fb[2].q[1].text": {
+      "h": "8f6d8c97adc1",
+      "t": "LibreOffice Writer에서 문제없이 논문 전체를 썼어요."
+    },
+    "cmp:google-docs:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[2].q[2].text": {
+      "h": "f93f1d8429e8",
+      "t": "대부분 경우 문제없이 Word 쓰는 사람들과 문서를 주고받으며 쓸 수 있어요."
+    },
+    "cmp:google-docs:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[2].q[3].text": {
+      "h": "aceaae6b1989",
+      "t": "…기존 문서가 시각적으로 어긋나게 나타나면 다시 전환해야 했어요."
+    },
+    "cmp:google-docs:fb[2].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-docs:fb[3].love": {
+      "h": "d58e0b0e432b",
+      "t": "사람들은 **Word 파일을 처리하는 방식**과 함께 쓸 수 있는 걸 좋아해요."
+    },
+    "cmp:google-docs:fb[3].miss": {
+      "h": "70cd1c124d40",
+      "t": "한 분은 몇 년 전 **며칠 작업을 잃은** 뒤 떠났습니다."
+    },
+    "cmp:google-docs:fb[3].q[0].text": {
+      "h": "6f61e63a9cee",
+      "t": "“내 이력서” 같은 걸 word와 onlyoffice 둘 다에서 편집하는데 서식 차이가 안 보여요."
+    },
+    "cmp:google-docs:fb[3].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[3].q[1].text": {
+      "h": "44a15da058ba",
+      "t": "지난 1년 동안 협력 글쓰기 필요에 OnlyOffice를 썼고 아주 좋았어요."
+    },
+    "cmp:google-docs:fb[3].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-docs:fb[3].q[2].text": {
+      "h": "8d77fec3d3a8",
+      "t": "며칠 작업을 잃은 뒤 몇 년 전에 옮겼어요."
+    },
+    "cmp:google-docs:fb[3].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-docs:fb[4].miss": {
+      "h": "0525b877ef54",
+      "t": "한 독자는 오래된 .doc 파일을 .docx로 변환할 때 **머리글과 바닥글이 이동**하는 걸 봤어요."
+    },
+    "cmp:google-docs:fb[4].q[0].text": {
+      "h": "d578361c59a0",
+      "t": "변환이 레이아웃을 자주 깨뜨려요. 표 너비, 페이지 설정, 글꼴, 머리글과 바닥글이 흔들려요."
+    },
+    "cmp:google-docs:fb[4].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:google-docs:qa[0][0]": {
+      "h": "30b49f83f7a5",
+      "t": "Google Docs의 가장 좋은 무료 대안은 무엇인가요?"
+    },
+    "cmp:google-docs:qa[0][1]": {
+      "h": "cb78deb9e68b",
+      "t": "**혼자 쓰는지 함께 쓰는지 달라요.** 혼자라면 긴 작업에는 LibreOffice Writer를, Word 스타일 페이지에는 WordCraft를 고르세요. 함께라면 클라우드 서비스나 자기 서버에 연결한 ONLYOFFICE를 고르세요."
+    },
+    "cmp:google-docs:qa[0][2]": {
+      "h": "b7173fd4e18a",
+      "t": "ONLYOFFICE가 함께 편집을 처리하는 방법"
+    },
+    "cmp:google-docs:qa[1][0]": {
+      "h": "65c86b482062",
+      "t": "문서를 가지고 갈 수 있나요?"
+    },
+    "cmp:google-docs:qa[1][1]": {
+      "h": "f9829b5e50d7",
+      "t": "**네. Google Docs는 문서를 Word 파일로 다운로드할 수 있고** 네 앱 모두 그걸 열어요. 한 번에 모두 옮기려면 Google Takeout으로 Drive 전체를 내보낼 수 있어요. 열린 댓글과 제안은 먼저 정리하세요. 어느 정도 넘어오는지는 테스트하지 않았기 때문이에요."
+    },
+    "cmp:google-docs:qa[1][2]": {
+      "h": "834ccb921cb1",
+      "t": "Google 데이터 내보내기"
+    },
+    "cmp:google-docs:qa[2][0]": {
+      "h": "2267652a901b",
+      "t": "브라우저를 떠나면 무엇을 잃나요?"
+    },
+    "cmp:google-docs:qa[2][1]": {
+      "h": "bb4217b88ac4",
+      "t": "**언제나 있는 사본을 잃어요.** Google Docs는 로그인한 어느 컴퓨터나 휴대폰에서 문서를 열고 입력하는 대로 저장해요. WordCraft, LibreOffice Writer, ONLYOFFICE, GenOffice Docs에서는 파일이 컴퓨터에 있어 백업하고 기기 사이로 옮기는 건 자기 몫이에요."
+    },
+    "cmp:google-docs:qa[2][2]": {
+      "h": "f29e3ff575b9",
+      "t": "Google Docs가 작동하는 곳"
+    },
+    "cmp:google-docs:qa[3][0]": {
+      "h": "ff44a4bd7e31",
+      "t": "오프라인으로 작업할 수 있나요?"
+    },
+    "cmp:google-docs:qa[3][1]": {
+      "h": "43ba7fcc090e",
+      "t": "**WordCraft, LibreOffice Writer, ONLYOFFICE, GenOffice Docs 모두 오프라인으로 작동해요.** Google Docs도 Chrome이나 Edge에서 오프라인 액세스를 켠 뒤에는 그래요."
+    },
+    "cmp:google-docs:qa[3][2]": {
+      "h": "2ee977ce06e8",
+      "t": "Google Docs 오프라인 설정"
+    },
+    "cmp:google-docs:qa[4][0]": {
+      "h": "c4c0b79856bc",
+      "t": "누가 Google Docs에 머물러야 하나요?"
+    },
+    "cmp:google-docs:qa[4][1]": {
+      "h": "5229978e74c1",
+      "t": "**대부분 다른 사람과 함께 쓴다면 Google Docs에 머무세요.** 데스크톱 앱 넷 중 어느 것도 초안 공유를 그만큼 쉽게 만들지 않아요."
+    },
+    "cmp:google-docs:qa[4][2]": {
+      "h": "b3f39a11a93e",
+      "t": "Google Docs에 포함된 것"
+    },
+    "gr:alternatives/google-docs:GenOffice Docs:Compatibility.s": {
+      "h": "81dca15370a6",
+      "t": "첫 테스트에서는 차이가 앱에서 왔는지 대체 글꼴에서 왔는지 알 수 없었어요. 두 번째 테스트는 설정 중 멈춰 글꼴을 확인하거나 파일을 채점할 수 없었어요."
+    },
+    "gr:alternatives/google-docs:GenOffice Docs:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "채점하지 않음"
+    },
+    "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
+      "h": "b3a46b9ce833",
+      "t": "이 에디터들을 Google Docs와 측정하지 않았어요."
+    },
+    "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
+      "h": "81dca15370a6",
+      "t": "첫 테스트에서는 차이가 앱에서 왔는지 대체 글꼴에서 왔는지 알 수 없었어요. 두 번째 테스트는 설정 중 멈춰 글꼴을 확인하거나 파일을 채점할 수 없었어요."
+    },
+    "gr:alternatives/google-docs:Google Docs:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "채점하지 않음"
+    },
+    "gr:alternatives/google-docs:Google Docs:Development.s": {
+      "h": "8cdf31fc3d95",
+      "t": "Google 발표로 Google Docs 웹 업데이트의 모든 달을 검증하지 못했어요."
+    },
+    "gr:alternatives/google-docs:Google Docs:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "gr:alternatives/google-docs:Google Docs:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "이 앱들을 측정하지 않았어요."
+    },
+    "gr:alternatives/google-docs:Google Docs:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/google-docs:LibreOffice Writer:Compatibility.s": {
+      "h": "81dca15370a6",
+      "t": "첫 테스트에서는 차이가 앱에서 왔는지 대체 글꼴에서 왔는지 알 수 없었어요. 두 번째 테스트는 설정 중 멈춰 글꼴을 확인하거나 파일을 채점할 수 없었어요."
+    },
+    "gr:alternatives/google-docs:LibreOffice Writer:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "채점하지 않음"
+    },
+    "gr:alternatives/google-docs:LibreOffice Writer:Performance.s": {
+      "h": "b3a46b9ce833",
+      "t": "이 에디터들을 Google Docs와 측정하지 않았어요."
+    },
+    "gr:alternatives/google-docs:LibreOffice Writer:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.s": {
+      "h": "81dca15370a6",
+      "t": "첫 테스트에서는 차이가 앱에서 왔는지 대체 글꼴에서 왔는지 알 수 없었어요. 두 번째 테스트는 설정 중 멈춰 글꼴을 확인하거나 파일을 채점할 수 없었어요."
+    },
+    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "채점하지 않음"
+    },
+    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Performance.s": {
+      "h": "b3a46b9ce833",
+      "t": "이 에디터들을 Google Docs와 측정하지 않았어요."
+    },
+    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/google-docs:WordCraft:Compatibility.s": {
+      "h": "81dca15370a6",
+      "t": "첫 테스트에서는 차이가 앱에서 왔는지 대체 글꼴에서 왔는지 알 수 없었어요. 두 번째 테스트는 설정 중 멈춰 글꼴을 확인하거나 파일을 채점할 수 없었어요."
+    },
+    "gr:alternatives/google-docs:WordCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "채점하지 않음"
+    },
+    "gr:alternatives/google-docs:WordCraft:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "이 앱들을 측정하지 않았어요."
+    },
+    "gr:alternatives/google-docs:WordCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    }
+  }
+}

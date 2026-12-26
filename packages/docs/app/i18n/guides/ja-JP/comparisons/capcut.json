@@ -1,0 +1,1040 @@
+{
+  "units": {
+    "alt:capcut:lead": {
+      "h": "fb9a52beb8ad",
+      "t": "CapCut では Pro エフェクトを無料で試せますが、ヘルプページには1つでもエクスポートが止まる場合があると書かれています。**Concat**、**Kdenlive**、**Shotcut**、**FilmCraft** は、次のショート動画を字幕も含め引き継げるでしょうか？"
+    },
+    "alt:capcut:overview": {
+      "h": "cb4adced4f6d",
+      "t": "Concat は最も CapCut に似たデスクトップレイアウトを持ち、修正して別ファイルとして保存できる自動字幕があります。**Kdenlive** は字幕を独自トラックに置き、**Shotcut** はガイドによれば、遅いラップトップ向けにクリップの小さな作業コピーを提供します。**FilmCraft** は Premiere Pro に近く見え、字幕は自分で用意する必要があります。Concat は暗号化されていない CapCut プロジェクトを開けますが、編集の多くは省かれます。"
+    },
+    "alt:capcut:orig.intro": {
+      "h": "379124848c56",
+      "t": "CapCut は電話のテンプレートギャラリーと自動字幕、デスクトップとウェブ向けエディターを組み合わせます。"
+    },
+    "alt:capcut:orig.slides[0].alt": {
+      "h": "777d50d0b7cb",
+      "t": "プレビューにスケートボーダーがいて、左にクリップ、右に設定、下にタイムラインがある CapCut のデスクトップエディター"
+    },
+    "alt:capcut:orig.slides[1].alt": {
+      "h": "041fc09cbb96",
+      "t": "話す女性の上にキャプションがあり、右にキャプション一覧が拡大された CapCut"
+    },
+    "alt:capcut:orig.rev.intro": {
+      "h": "eff141770f8e",
+      "t": "動画を電話で始めコンピューターで仕上げる場合は、CapCut がそれぞれで提供するテンプレートとキャプションツールを確認してください。"
+    },
+    "alt:capcut:orig.rev.good[0]": {
+      "h": "86dbc3f23531",
+      "t": "**電話でテンプレートから始めます。** CapCut のガイドには、既存デザインの写真とクリップを自分のものに置き換えられると書かれています。"
+    },
+    "alt:capcut:orig.rev.good[1]": {
+      "h": "b2984304537a",
+      "t": "**3つのプラットフォームすべてで字幕を追加できます。** CapCut は電話、コンピューター、ウェブでの自動字幕をドキュメントに記載しています。デスクトップとウェブの利用者は字幕ファイルもインポートできます。"
+    },
+    "alt:capcut:orig.rev.bad[0]": {
+      "h": "6ff456e15db8",
+      "t": "**Pro エフェクト1つでエクスポートが止まる場合があります。** CapCut は編集中に有料ツールを試せると言っています。無料でエクスポートする前に削除または置き換えるか、アップグレードしてください。一部の自動字幕オプションにも Pro が必要です。"
+    },
+    "alt:capcut:orig.rev.bad[1]": {
+      "h": "a59915c47625",
+      "t": "**デスクトップギャラリーは小さめです。** CapCut はそこに公式テンプレートを挙げており、コミュニティテンプレートは電話アプリに残ります。"
+    },
+    "alt:capcut:orig.rev.q[0].text": {
+      "h": "f0a39a9f37c4",
+      "t": "私が使ってきた動画編集ソフトの中で、IMO 最良の UI を持っています"
+    },
+    "alt:capcut:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:capcut:orig.rev.q[1].text": {
+      "h": "b70bff7123e9",
+      "t": "無料で得られるトップクオリティのツールに驚かされました"
+    },
+    "alt:capcut:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:capcut:orig.rev.q[2].text": {
+      "h": "9dfb75f581eb",
+      "t": "CapCut のウェブサイトはひどく、デスクトップアプリにはモバイルアプリにある機能がたくさん欠けています"
+    },
+    "alt:capcut:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:capcut:orig.rev.link": {
+      "h": "3d1c83df4a45",
+      "t": "CapCut を見る"
+    },
+    "alt:capcut:orig.rev.qa[0].q": {
+      "h": "66f4e09ba7e9",
+      "t": "無料の 4K エクスポートにウォーターマークは付きますか？"
+    },
+    "alt:capcut:orig.rev.qa[0].a": {
+      "h": "8e8ec18a684f",
+      "t": "CapCut は、ウェブでの無料 4K エクスポートにウォーターマークや低いビットレートが付く場合があると言っています。デスクトップの手順には、4K にどのプランが必要かは書かれていません。使う予定の設定で短くエクスポートして試してください。"
+    },
+    "alt:capcut:orig.rev.qa[0].sources[0]": {
+      "h": "bea54fec8697",
+      "t": "ウェブエクスポートに関する CapCut の情報"
+    },
+    "alt:capcut:orig.rev.qa[0].sources[1]": {
+      "h": "ec8001ac3a14",
+      "t": "4K の利用可能性に関する CapCut の情報"
+    },
+    "alt:capcut:orig.rev.qa[1].q": {
+      "h": "aebb1c121e03",
+      "t": "字幕だけを保存するにはどうしますか？"
+    },
+    "alt:capcut:orig.rev.qa[1].a": {
+      "h": "022449b147b6",
+      "t": "デスクトップでは Export を開き、Captions または Caption export を探してください。利用可能なら SRT を選んでください。CapCut はオプションがバージョンと字幕トラックの種類による言っています。"
+    },
+    "alt:capcut:orig.rev.qa[1].sources[0]": {
+      "h": "a379d03d5f12",
+      "t": "CapCut の字幕ガイド"
+    },
+    "alt:capcut:orig.rev.qa[2].q": {
+      "h": "9053926cb74d",
+      "t": "CapCut Pro はいくらですか？"
+    },
+    "alt:capcut:orig.rev.qa[2].a": {
+      "h": "fe509772f01d",
+      "t": "CapCut は別々の訪問で異なる価格を表示しました。その価格ページには、最終価格がアカウントによるため、サインインして月額または年額の合計を確認するよう書かれています。"
+    },
+    "alt:capcut:orig.rev.qa[2].sources[0]": {
+      "h": "d42554296249",
+      "t": "CapCut の料金"
+    },
+    "alt:capcut:orig.rev.qa[2].sources[1]": {
+      "h": "d573097402f0",
+      "t": "CapCut が Pro を求めるとき"
+    },
+    "alt:capcut:app:concat.intro": {
+      "h": "dbcc06249652",
+      "t": "Concat は Windows、Mac、Linux、Android 向けの無料エディターで、自動字幕はデバイス上で動作します。"
+    },
+    "alt:capcut:app:concat.slides[0].alt": {
+      "h": "307e849c3f2f",
+      "t": "Arctic Norway 旅行フィルムを開いた Concat"
+    },
+    "alt:capcut:app:concat.slides[0].credit.text": {
+      "h": "5851ebff4a1c",
+      "t": "映像: anotherview, CC BY 3.0"
+    },
+    "alt:capcut:app:concat.slides[1].alt": {
+      "h": "d1a70a6de224",
+      "t": "凍った滝のそばでカラーツールがある Concat"
+    },
+    "alt:capcut:app:concat.slides[1].credit.text": {
+      "h": "5851ebff4a1c",
+      "t": "映像: anotherview, CC BY 3.0"
+    },
+    "alt:capcut:app:concat.slides[2].alt": {
+      "h": "4251e9982543",
+      "t": "Tears of Steel の場面に字幕がある Concat"
+    },
+    "alt:capcut:app:concat.slides[2].credit.text": {
+      "h": "3f6935ebcd5f",
+      "t": "Tears of Steel の映像, (CC) Blender Foundation, CC BY 3.0"
+    },
+    "alt:capcut:app:concat.slides[3].alt": {
+      "h": "2fb2e9af97da",
+      "t": "軌道から見た地球の縦型フィルムがある Concat"
+    },
+    "alt:capcut:app:concat.slides[3].credit.text": {
+      "h": "fdccbcf5f798",
+      "t": "映像: ESA, CC BY-SA 3.0 IGO"
+    },
+    "alt:capcut:app:concat.rev.intro": {
+      "h": "edc55495516e",
+      "t": "ナレーション中心の編集では、Concat で画像のそばで字幕の単語を修正し、別個の字幕ファイルとして保存できます。"
+    },
+    "alt:capcut:app:concat.rev.good[0]": {
+      "h": "58c9641576d9",
+      "t": "**すべての字幕のタイミングを変えずに発言を速くします。** Linux では、Concat の Hero 速度カーブがナレーションとともに字幕を移動させました。"
+    },
+    "alt:capcut:app:concat.rev.good[1]": {
+      "h": "93ec1847abfb",
+      "t": "**縦型フレームに映像全体を保持します。** ガイドでは、広いクリップの背後の空きスペースをぼかす方法を示しています。被写体が中央にある場合は、代わりにフレームを埋めて端を切り取れます。"
+    },
+    "alt:capcut:app:concat.rev.bad[0]": {
+      "h": "28dfb5ca73b3",
+      "t": "**エクスポート前に最後の行を確認してください。** フィルムより長い字幕は、最後のカットの後に黒画面の上で再生し続ける場合があります。"
+    },
+    "alt:capcut:app:concat.rev.bad[1]": {
+      "h": "2e24163f8044",
+      "t": "**最初のレイアウトは自分で作る計画を立ててください。** Mac では、Concat は空のテンプレートギャラリーを表示しました。自分のプロジェクトをテンプレートとして保存できますが、再利用はまだ試していません。"
+    },
+    "alt:capcut:app:concat.rev.bad[2]": {
+      "h": "970b46c15040",
+      "t": "**まずデバイスを確認してください。** Concat のガイドは電話向けに Android を挙げており、現在の iPhone 版はないと言っています。"
+    },
+    "alt:capcut:app:concat.rev.q[0].text": {
+      "h": "eca8f1422328",
+      "t": "超高速で、軽量で、古いハードウェアでもスムーズに動作します"
+    },
+    "alt:capcut:app:concat.rev.q[0].source": {
+      "h": "f911e414cf6b",
+      "t": "GitHub"
+    },
+    "alt:capcut:app:concat.rev.qa[0].q": {
+      "h": "8ab472354165",
+      "t": "オフラインで字幕を作れますか？"
+    },
+    "alt:capcut:app:concat.rev.qa[0].a": {
+      "h": "24896efc1a8a",
+      "t": "はい。Concat のガイドによればです。まず音声モデルをダウンロードしてください。その後は、Concat が文字起こしする間も音声はデバイスに留まります。"
+    },
+    "alt:capcut:app:concat.rev.qa[0].sources[0]": {
+      "h": "6363faf0ff85",
+      "t": "Concat のキャプションガイド"
+    },
+    "alt:capcut:app:concat.rev.qa[0].sources[1]": {
+      "h": "8b3b1eda1ec2",
+      "t": "モデルのダウンロード"
+    },
+    "alt:capcut:app:concat.rev.qa[1].q": {
+      "h": "cb0695b89ac3",
+      "t": "CapCut から保存した字幕をスタイル変更できますか？"
+    },
+    "alt:capcut:app:concat.rev.qa[1].a": {
+      "h": "9d291abe74ce",
+      "t": "SRT ファイルがあれば、Concat のガイドにはインポートして新しいスタイルを選べると書かれています。各行はファイルに保存された時刻でタイトルになります。"
+    },
+    "alt:capcut:app:concat.rev.qa[1].sources[0]": {
+      "h": "b07a3b00a88d",
+      "t": "SRT のインポートとエクスポート"
+    },
+    "alt:capcut:app:concat.rev.qa[2].q": {
+      "h": "9578c2fcb123",
+      "t": "ラベルはフレームを横切って人を追従できますか？"
+    },
+    "alt:capcut:app:concat.rev.qa[2].a": {
+      "h": "1dab187c5848",
+      "t": "Concat には自動の方法は見つかりませんでした。クリップの複数地点でキーフレームを使ってラベルの位置を設定してください。Tracking 設定はタイトルの文字を広げるだけです。"
+    },
+    "alt:capcut:app:concat.rev.qa[2].sources[0]": {
+      "h": "43b6ab1e58a9",
+      "t": "Concat のキーフレームガイド"
+    },
+    "alt:capcut:app:concat.rev.qa[2].sources[1]": {
+      "h": "813a907e7074",
+      "t": "Concat が文字の間隔を空ける方法"
+    },
+    "alt:capcut:app:kdenlive.intro": {
+      "h": "fbf3fdf93933",
+      "t": "Kdenlive は、専用の字幕トラックとカラー補正用ワークスペースを持つ KDE のデスクトップエディターです。"
+    },
+    "alt:capcut:app:kdenlive.slides[0].alt": {
+      "h": "c66df5e9f252",
+      "t": "Arctic Norway 旅行フィルムを開いた Kdenlive"
+    },
+    "alt:capcut:app:kdenlive.slides[0].credit.text": {
+      "h": "5851ebff4a1c",
+      "t": "映像: anotherview, CC BY 3.0"
+    },
+    "alt:capcut:app:kdenlive.slides[1].alt": {
+      "h": "7ecbd63bad8e",
+      "t": "凍った滝のそばでカラーツールがある Kdenlive"
+    },
+    "alt:capcut:app:kdenlive.slides[1].credit.text": {
+      "h": "5851ebff4a1c",
+      "t": "映像: anotherview, CC BY 3.0"
+    },
+    "alt:capcut:app:kdenlive.slides[2].alt": {
+      "h": "0cb422e6bed7",
+      "t": "Tears of Steel の場面に字幕がある Kdenlive"
+    },
+    "alt:capcut:app:kdenlive.slides[2].credit.text": {
+      "h": "3f6935ebcd5f",
+      "t": "Tears of Steel の映像, (CC) Blender Foundation, CC BY 3.0"
+    },
+    "alt:capcut:app:kdenlive.slides[3].alt": {
+      "h": "7340080e8b15",
+      "t": "軌道から見た地球の縦型フィルムがある Kdenlive"
+    },
+    "alt:capcut:app:kdenlive.slides[3].credit.text": {
+      "h": "fdccbcf5f798",
+      "t": "映像: ESA, CC BY-SA 3.0 IGO"
+    },
+    "alt:capcut:app:kdenlive.rev.intro": {
+      "h": "f6a1c6ae3f63",
+      "t": "Kdenlive はインタビューに向いています。各カットの色と字幕のタイミングを同じプロジェクトで確認できます。Linux アプリストアのレビュアー1人は7年間それでドキュメンタリーを作っています。"
+    },
+    "alt:capcut:app:kdenlive.rev.good[0]": {
+      "h": "010879ea5e5e",
+      "t": "**カット間で色を合わせます。** カラーホイールがスコープのそばにあるため、2カットの明るさと色を比較できます。"
+    },
+    "alt:capcut:app:kdenlive.rev.good[1]": {
+      "h": "53593af9e20d",
+      "t": "**字幕を画像と分けて保持します。** 各字幕はタイムライン上に画像とは別に独自の場所を持ち、そのため行がどこで始まり終わるかを音声と照合して確認できます。"
+    },
+    "alt:capcut:app:kdenlive.rev.bad[0]": {
+      "h": "8d54735a5f6c",
+      "t": "**チュートリアルが始める助けになります。** Linux アプリストアのレビュアーの中には、最初 Kdenlive を学ぶのが難しいと感じた人もいます。いくつかのチュートリアル後にエディターが使いやすくなったと言います。"
+    },
+    "alt:capcut:app:kdenlive.rev.bad[1]": {
+      "h": "4da7f8842bd9",
+      "t": "**自動字幕には追加のセットアップが必要です。** Kdenlive のマニュアルでは Python と音声モデルが求められます。その Python の手順は Windows と Linux をカバーします。"
+    },
+    "alt:capcut:app:kdenlive.rev.q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "iMovie などの基本エディターよりはるかに高機能ですが、圧倒的な学習曲線はありません"
+    },
+    "alt:capcut:app:kdenlive.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:capcut:app:kdenlive.rev.q[1].text": {
+      "h": "78e1d259aba5",
+      "t": "プレビューウィンドウでのスクラブ中や通常再生中に、最も基本的なエフェクトを追加するだけでもスライドショーになります。"
+    },
+    "alt:capcut:app:kdenlive.rev.q[1].source": {
+      "h": "1f1566a75043",
+      "t": "Hacker News, 2026, using Linux"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].q": {
+      "h": "49755a588cd4",
+      "t": "すでに字幕を持っていれば Python が必要ですか？"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].a": {
+      "h": "0a059ab4d9e1",
+      "t": "Kdenlive のマニュアルは SRT インポートを音声認識とは別に挙げています。単語とタイミングが SRT ファイルにすでにあれば、それをインポートして文字起こしをスキップしてください。"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].sources[0]": {
+      "h": "6bdfc10c4b8c",
+      "t": "Kdenlive の字幕ガイド"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].sources[1]": {
+      "h": "e467b323d035",
+      "t": "音声認識のセットアップ"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].q": {
+      "h": "33f865516596",
+      "t": "FilmCraft を使う人にラフカットを渡せますか？"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].a": {
+      "h": "8be5d35eb998",
+      "t": "Kdenlive は OpenTimelineIO 形式でタイムラインをエクスポートできます。FilmCraft のコマンドラインツールは、カットとメディアリンクがそのままの短編フィルムを1つ開きました。トランジション3つはクロスフェードになり、タイトルは空で、カラー調整は欠けていました。そのため参照動画も送ってください。"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].sources[0]": {
+      "h": "43644d7c9469",
+      "t": "Kdenlive のタイムライン形式"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].sources[1]": {
+      "h": "acde47d10de8",
+      "t": "FilmCraft の交換形式"
+    },
+    "alt:capcut:app:shotcut.intro": {
+      "h": "c416e20e59e0",
+      "t": "Shotcut は、ガイドによれば、別個のインポートステップなしで切り始められるデスクトップエディターです。"
+    },
+    "alt:capcut:app:shotcut.slides[0].alt": {
+      "h": "550ce58f1ae5",
+      "t": "Arctic Norway 旅行フィルムを開いた Shotcut"
+    },
+    "alt:capcut:app:shotcut.slides[0].credit.text": {
+      "h": "5851ebff4a1c",
+      "t": "映像: anotherview, CC BY 3.0"
+    },
+    "alt:capcut:app:shotcut.slides[1].alt": {
+      "h": "97c5723802de",
+      "t": "凍った滝のそばでカラーツールがある Shotcut"
+    },
+    "alt:capcut:app:shotcut.slides[1].credit.text": {
+      "h": "5851ebff4a1c",
+      "t": "映像: anotherview, CC BY 3.0"
+    },
+    "alt:capcut:app:shotcut.slides[2].alt": {
+      "h": "34e31339520b",
+      "t": "Tears of Steel の場面に字幕がある Shotcut"
+    },
+    "alt:capcut:app:shotcut.slides[2].credit.text": {
+      "h": "3f6935ebcd5f",
+      "t": "Tears of Steel の映像, (CC) Blender Foundation, CC BY 3.0"
+    },
+    "alt:capcut:app:shotcut.slides[3].alt": {
+      "h": "54503abec172",
+      "t": "軌道から見た地球の縦型フィルムがある Shotcut"
+    },
+    "alt:capcut:app:shotcut.slides[3].credit.text": {
+      "h": "fdccbcf5f798",
+      "t": "映像: ESA, CC BY-SA 3.0 IGO"
+    },
+    "alt:capcut:app:shotcut.rev.intro": {
+      "h": "e71cc174ec63",
+      "t": "Shotcut は古いコンピューターでの基本編集をカバーします。あるエディターは 2014 MacBook Pro で良い結果を報告しました。"
+    },
+    "alt:capcut:app:shotcut.rev.good[0]": {
+      "h": "b02944f2d841",
+      "t": "**録音から字幕を作ります。** Shotcut のリリースノートには、Speech to Text ウィンドウからダウンロードできる音声モデルが記載されています。"
+    },
+    "alt:capcut:app:shotcut.rev.good[1]": {
+      "h": "c9851616c829",
+      "t": "**気に入った設定を再利用します。** Shotcut は保存されたレイアウトとフィルタープリセットを挙げています。その Elements パネルにはアニメーションテキスト、トランジション、グラフィックスが含まれます。"
+    },
+    "alt:capcut:app:shotcut.rev.bad[0]": {
+      "h": "f755877b031f",
+      "t": "**テキスト、サイズ、位置は Filters の下にあります。** Linux アプリストアのレビュアーはフィルターの学習に少し時間がかかると言います。"
+    },
+    "alt:capcut:app:shotcut.rev.bad[1]": {
+      "h": "5e7125e5a763",
+      "t": "**エフェクトを追加するにつれて再生を確認してください。** テキストを追加した後にカクつきを見たレビュアーもいます。フリーズやクラッシュを報告した人もいるため、作業を頻繁に保存してください。"
+    },
+    "alt:capcut:app:shotcut.rev.q[0].text": {
+      "h": "b8489dee69fb",
+      "t": "私の 2014 Macbook Pro でよく動作しました"
+    },
+    "alt:capcut:app:shotcut.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:capcut:app:shotcut.rev.q[1].text": {
+      "h": "2db9ffb04aa8",
+      "t": "頻繁なフリーズとクラッシュ！"
+    },
+    "alt:capcut:app:shotcut.rev.q[1].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux app store, May 2026"
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].q": {
+      "h": "60bf492a1b56",
+      "t": "古いラップトップで 4K クリップを編集できますか？"
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].a": {
+      "h": "e1ed264bf4fa",
+      "t": "Shotcut は、編集に使えるクリップの小さなコピーであるプロキシの対応を挙げています。あるエディターは 4K 素材の編集が遅かったためプロキシを使ったと言いました。長い編集に取りかかる前に、自分のクリップで1つ試してください。"
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].sources[0]": {
+      "h": "559875dfc3dc",
+      "t": "Shotcut のプロキシ編集ツール"
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].sources[1]": {
+      "h": "904e327def33",
+      "t": "4K に関するエディターの体験"
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].q": {
+      "h": "959c033a5cb8",
+      "t": "どの字幕ファイルを持って来られますか？"
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].a": {
+      "h": "622d49619f81",
+      "t": "Shotcut は SRT、VTT、ASS、SSA を挙げています。CapCut が字幕の SRT エクスポートを提供していれば、それが保持すべき形式です。"
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].sources[0]": {
+      "h": "53e5ff34911d",
+      "t": "Shotcut の字幕形式"
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].sources[1]": {
+      "h": "6d7fd91dca19",
+      "t": "CapCut の字幕エクスポート"
+    },
+    "alt:capcut:app:filmcraft.intro": {
+      "h": "1582d7c6b1e1",
+      "t": "FilmCraft は Premiere Pro とよく似たパネルを使います。Get がインストールするのはウェブ版です。ここにあるクリップと画像は Mac 向け FilmCraft 0.21.1 を示しています。"
+    },
+    "alt:capcut:app:filmcraft.slides[0].alt": {
+      "h": "338b69e00516",
+      "t": "組み込み Demo Project がある Mac 向け FilmCraft 0.21.1。再生ヘッドをドラッグするとプレビューが海の日没からオーロラへ移動し、日没に戻ります。"
+    },
+    "alt:capcut:app:filmcraft.slides[0].caption": {
+      "h": "db80e386b504",
+      "t": "Mac 向け FilmCraft。"
+    },
+    "alt:capcut:app:filmcraft.slides[0].clip.alt": {
+      "h": "338b69e00516",
+      "t": "組み込み Demo Project がある Mac 向け FilmCraft 0.21.1。再生ヘッドをドラッグするとプレビューが海の日没からオーロラへ移動し、日没に戻ります。"
+    },
+    "alt:capcut:app:filmcraft.slides[0].clip.caption": {
+      "h": "db80e386b504",
+      "t": "Mac 向け FilmCraft。"
+    },
+    "alt:capcut:app:filmcraft.slides[1].alt": {
+      "h": "3e57a138fa6b",
+      "t": "凍った滝のそばでカラーツールがある FilmCraft"
+    },
+    "alt:capcut:app:filmcraft.slides[1].caption": {
+      "h": "db80e386b504",
+      "t": "Mac 向け FilmCraft。"
+    },
+    "alt:capcut:app:filmcraft.slides[1].credit.text": {
+      "h": "5851ebff4a1c",
+      "t": "映像: anotherview, CC BY 3.0"
+    },
+    "alt:capcut:app:filmcraft.slides[2].alt": {
+      "h": "85349a30a4f4",
+      "t": "Tears of Steel の場面に字幕がある FilmCraft"
+    },
+    "alt:capcut:app:filmcraft.slides[2].caption": {
+      "h": "db80e386b504",
+      "t": "Mac 向け FilmCraft。"
+    },
+    "alt:capcut:app:filmcraft.slides[2].credit.text": {
+      "h": "3f6935ebcd5f",
+      "t": "Tears of Steel の映像, (CC) Blender Foundation, CC BY 3.0"
+    },
+    "alt:capcut:app:filmcraft.slides[3].alt": {
+      "h": "057e02de769e",
+      "t": "軌道から見た地球の縦型フィルムがある FilmCraft"
+    },
+    "alt:capcut:app:filmcraft.slides[3].caption": {
+      "h": "db80e386b504",
+      "t": "Mac 向け FilmCraft。"
+    },
+    "alt:capcut:app:filmcraft.slides[3].credit.text": {
+      "h": "fdccbcf5f798",
+      "t": "映像: ESA, CC BY-SA 3.0 IGO"
+    },
+    "alt:capcut:app:filmcraft.rev.intro": {
+      "h": "642e851f5ca2",
+      "t": "誰かがラフカットを送ってきた場合、FilmCraft は取り込む方法をいくつか挙げています。開発者は alpha と呼んでいるため、編集を引き継ぐ前にクリップ、タイトル、トランジションを確認してください。"
+    },
+    "alt:capcut:app:filmcraft.rev.good[0]": {
+      "h": "04895ff5ccd0",
+      "t": "**字幕を編集可能なままにします。** FilmCraft の Mac アプリでは、インポートした字幕を修正でき、プロジェクトを開き直した後も編集できました。単語を動画に焼き付けるか、別個の字幕ファイルを保存できます。"
+    },
+    "alt:capcut:app:filmcraft.rev.bad[0]": {
+      "h": "be38f8f085c1",
+      "t": "**インポートするラフカットはどれも確認してください。** FilmCraft の開発者は alpha と呼んでいます。そのウェブ版は Premiere からエクスポートしたタイムライン12件すべてを開きましたが、素材をリンクできませんでした。そのコマンドラインツールはクリップがそのままの Kdenlive タイムラインを開きました。編集を続ける前にクリップ、タイトル、トランジションを確認してください。"
+    },
+    "alt:capcut:app:filmcraft.rev.bad[1]": {
+      "h": "ffb51ea2dadb",
+      "t": "**キャプションファイルを持って来るか、単語を入力してください。** FilmCraft のドキュメントには、バージョン 0.21.1 では自動文字起こしが無効と書かれています。"
+    },
+    "alt:capcut:app:filmcraft.rev.bad[2]": {
+      "h": "810450a0ed18",
+      "t": "**タイトルのコピーを保持してください。** FilmCraft のコマンドラインツールで編集を XML と AAF として保存しました。そこで両ファイルを開き直すと、タイトルが欠けていました。"
+    },
+    "alt:capcut:app:filmcraft.rev.q[0].text": {
+      "h": "59e0fe01512f",
+      "t": "動画編集に filmcraft を使っており、問題はありませんでした。"
+    },
+    "alt:capcut:app:filmcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:capcut:app:filmcraft.rev.q[1].text": {
+      "h": "d68db876cfe1",
+      "t": "Filmcraft は Photocraft ほど進んでいないため、依然として Davinci Resolve Studio を使っています"
+    },
+    "alt:capcut:app:filmcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:capcut:app:filmcraft.rev.q[2].text": {
+      "h": "f9af7c0eca67",
+      "t": "しかし、どう頑張っても FilmCraft にメディアを再リンクさせられませんでした。見た目に非常によく似た Relink ダイアログがあるのに。"
+    },
+    "alt:capcut:app:filmcraft.rev.q[2].source": {
+      "h": "256e33c60395",
+      "t": "ProVideo Coalition"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[0].q": {
+      "h": "4f0b88764812",
+      "t": "字幕を動画に焼き付けられますか？"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[0].a": {
+      "h": "a0b87685773b",
+      "t": "FilmCraft の Mac アプリでははいです。修正したキャプションを無音の MP4 と MOV エクスポートで見ました。まず形式を選んでください。形式を切り替えると Captions が None にリセットされました。プレビューには依然として単語が表示されていたのに。"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[0].sources[0]": {
+      "h": "af55c1df4285",
+      "t": "FilmCraft のキャプションエクスポート結果"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].q": {
+      "h": "87eb82aee8e3",
+      "t": "Premiere Pro プロジェクトを直接開けますか？"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].a": {
+      "h": "14b45557e5c7",
+      "t": "FilmCraft 0.21.1 は直接の Premiere プロジェクトインポートを不足として挙げています。XML エクスポートと参照動画を求めてください。確認したのは FilmCraft 自身が作った XML のみです。"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].sources[0]": {
+      "h": "c3fca236fe17",
+      "t": "FilmCraft 0.21.1 のプロジェクト対応"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].sources[1]": {
+      "h": "acde47d10de8",
+      "t": "FilmCraft の交換形式"
+    },
+    "alt:capcut:out:concat.action": {
+      "h": "6ccb3a6371c3",
+      "t": "Concat を見る"
+    },
+    "alt:capcut:out:kdenlive.action": {
+      "h": "6c92b940bba1",
+      "t": "Kdenlive を見る"
+    },
+    "alt:capcut:out:shotcut.action": {
+      "h": "3dc0436583f9",
+      "t": "Shotcut を見る"
+    },
+    "alt:capcut:compat.heading": {
+      "h": "3dbb3ee8d4fa",
+      "t": "CapCut プロジェクトを持っていけますか？"
+    },
+    "alt:capcut:compat.body": {
+      "h": "db7a069380ed",
+      "t": "**字幕を別に保存してください。** CapCut のデスクトップガイドでは、自動字幕に提供されていればエクスポート時に SRT を選ぶよう書かれています。インポートしたファイルも保持してください。テキストオーバーレイと一部のインポート字幕は省かれる場合があります。\n\n**CapCut の音楽を再利用する前にライセンスを確認してください。** 再構築した編集と比較できるよう、原本クリップを保持し参照動画をエクスポートしてください。\n\n**Kdenlive から FilmCraft へ移行しますか？** FilmCraft のコマンドラインツールは、カットとメディアリンクがそのままの Kdenlive タイムラインを1つ開きました。タイトルは空でカラー調整は欠けており、トランジション3つはクロスフェードになりました。"
+    },
+    "alt:capcut:compat.evidence": {
+      "h": "7f18f1a104d0",
+      "t": "CapCut から字幕を保存する方法"
+    },
+    "alt:capcut:compat.table.takeaway": {
+      "h": "65623c923d1b",
+      "t": "他の場所で編集を作り直す前に、CapCut プロジェクト、そのクリップ、SRT エクスポートを保持してください。"
+    },
+    "alt:capcut:compat.table.caption": {
+      "h": "03bdc82c93ee",
+      "t": "この内容は、Mac での CapCut 10.0.0 プロジェクト1件と、Linux でのスクリプトで作られ CapCut で開かれることのなかった暗号化されていないプロジェクト1件をカバーします。暗号化プロジェクトは試していません。Concat の MP4 1件も、別に用意した字幕とともに CapCut で開きました。評価を与えるには不十分でした。"
+    },
+    "alt:capcut:compat.table.col[0]": {
+      "h": "51c727f293eb",
+      "t": "CapCut プロジェクト"
+    },
+    "alt:capcut:compat.table.col[1]": {
+      "h": "f4cd6c706e1c",
+      "t": "キャプションファイル (SRT)"
+    },
+    "alt:capcut:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "期待できること"
+    },
+    "alt:capcut:compat.table.row[0].c[0]": {
+      "h": "33d71e260f2a",
+      "t": "一部のプロジェクトを開きます"
+    },
+    "alt:capcut:compat.table.row[0].c[1]": {
+      "h": "178a301c5690",
+      "t": "インポートしてタイミングを変えます"
+    },
+    "alt:capcut:compat.table.row[0].c[2]": {
+      "h": "8c31c63557c7",
+      "t": "Open project を選んでプロジェクトフォルダー自体を選択してください。Mac では、Concat はクリップ3つすべてを順序どおりに持つ CapCut 10.0.0 プロジェクトを開きました。Linux では、編集したタイトルがスクリプトで作られた別個の CapCut 形式プロジェクトで開き直しても残りました。エフェクト、フィルター、トランジション、ステッカー、キーフレーム、マスクは省かれ、編集可能なタイムラインを CapCut へ送り返す方法は見つかりませんでした。"
+    },
+    "alt:capcut:compat.table.row[1].c[0]": {
+      "h": "b7d31ce7540c",
+      "t": "ドキュメントに記載されたインポートはありません"
+    },
+    "alt:capcut:compat.table.row[1].c[1]": {
+      "h": "6d9153095205",
+      "t": "SRT インポートがドキュメントに記載されています"
+    },
+    "alt:capcut:compat.table.row[1].c[2]": {
+      "h": "07c0b309e385",
+      "t": "CapCut プロジェクトを直接開くドキュメントに記載された方法はありません。Kdenlive は編集を先へ進めるためにタイムラインを OpenTimelineIO としてエクスポートできます。"
+    },
+    "alt:capcut:compat.table.row[2].c[0]": {
+      "h": "b7d31ce7540c",
+      "t": "ドキュメントに記載されたインポートはありません"
+    },
+    "alt:capcut:compat.table.row[2].c[1]": {
+      "h": "b2f63c7d230f",
+      "t": "SRT に対応しています"
+    },
+    "alt:capcut:compat.table.row[2].c[2]": {
+      "h": "44abc5d13c03",
+      "t": "CapCut プロジェクトを直接開くドキュメントに記載された方法はありません。未完成の編集は元素材から作り直す計画を立ててください。"
+    },
+    "alt:capcut:compat.table.row[3].c[0]": {
+      "h": "1169ed318490",
+      "t": "0.21.1 ではドキュメントに記載されたインポートはありません"
+    },
+    "alt:capcut:compat.table.row[3].c[1]": {
+      "h": "ba107eee7c30",
+      "t": "SRT をインポートして保存します"
+    },
+    "alt:capcut:compat.table.row[3].c[2]": {
+      "h": "9b72399ae7e7",
+      "t": "字幕は用意しなければなりません。音声認識は 0.21.1 では無効です。私たちのテストでは、修正は Mac アプリで開き直した後も編集可能なままでした。"
+    },
+    "alt:capcut:cred[0].text": {
+      "h": "0f7d3194b07b",
+      "t": "「Aerial imagery of fjords and rivers in Arctic Norway」by anotherview"
+    },
+    "alt:capcut:cred[1].text": {
+      "h": "9338c0540a7d",
+      "t": "Tears of Steel, (CC) Blender Foundation"
+    },
+    "alt:capcut:cred[2].text": {
+      "h": "6d19d5249403",
+      "t": "「Alexander Gerst’s Earth timelapses (2017 reissue)」by the European Space Agency"
+    },
+    "alt:capcut:cred[3].text": {
+      "h": "1a6ae33b9435",
+      "t": "「Frost Waltz」by Kevin MacLeod"
+    },
+    "alt:capcut:cred[4].text": {
+      "h": "5e06ca65025e",
+      "t": "スクリプトが、この比較向けにクリップを切り取り、カラー補正し、タイトルを付けました。"
+    },
+    "alt:capcut:cred[5].text": {
+      "h": "3bbaac6f9117",
+      "t": "FilmCraft のクリップと画像: Mac 向け FilmCraft。"
+    },
+    "orig:capcut:plans": {
+      "h": "33fe6fce48f9",
+      "t": "CapCut には無料プランがあります。2026年12月22日、1回の訪問では Pro が月額 $17.99 または年額 $149.99 と挙げられ、別の訪問では月額 $19.99 または年額 $179.99 と挙げられるのを見ました。サインインして料金を確認してください。"
+    },
+    "orig:capcut:guideLink": {
+      "h": "672d3b79a336",
+      "t": "2027年の最良の無料 CapCut 代替品"
+    },
+    "orig:capcut:slides[0].alt": {
+      "h": "777d50d0b7cb",
+      "t": "プレビューにスケートボーダーがいて、左にクリップ、右に設定、下にタイムラインがある CapCut のデスクトップエディター"
+    },
+    "orig:capcut:slides[1].alt": {
+      "h": "041fc09cbb96",
+      "t": "話す女性の上にキャプションがあり、右にキャプション一覧が拡大された CapCut"
+    },
+    "orig:capcut:ch[0].fit": {
+      "h": "766c3c92273a",
+      "t": "長く録音を品質を落とさずに切り取る向け"
+    },
+    "orig:capcut:ch[1].fit": {
+      "h": "6cc83702008b",
+      "t": "beta を使うことに抵抗がない場合のデスクトップブラウザーでの編集向け"
+    },
+    "orig:capcut:ch[2].fit": {
+      "h": "fb2893e3e94f",
+      "t": "Linux 向けフルエディター向け"
+    },
+    "orig:capcut:ch[3].fit": {
+      "h": "8766844a389f",
+      "t": "ブラウザーエディターの書き換えを追いたい場合。その以前の動作版はアーカイブされています"
+    },
+    "orig:capcut:ch[4].fit": {
+      "h": "e9fb167cfa5b",
+      "t": "Windows、Linux、Intel Mac 向け。そのプロジェクトは Apple silicon 版がまだ作業中だと言っています"
+    },
+    "orig:capcut:st:concat-correct-captions.heading": {
+      "h": "b065e0584a4c",
+      "t": "キャプション修正は開き直しても残りますか？"
+    },
+    "orig:capcut:st:concat-correct-captions.body": {
+      "h": "033ea6b9b12f",
+      "t": "Concat は単語2つを聞き間違えましたが、「Replace all」で両方を修正しました。1行を拡大し、その背後に半透明の背景を置きました。**両方の変更はプロジェクトを開き直したときも残っていました。** 別個の SRT エクスポートは修正した単語とタイミングを運びます。"
+    },
+    "orig:capcut:st:concat-correct-captions.img[0].alt": {
+      "h": "01b75c0dab6b",
+      "t": "ロケットを横切る暗い半透明ストリップ上で大きな文字で修正された単語「universe」"
+    },
+    "orig:capcut:st:concat-correct-captions.credit[0]": {
+      "h": "18d527adde4c",
+      "t": "Beyond the Cape は、以下によるパブリックドメイン写真から Linux で作られました"
+    },
+    "orig:capcut:st:concat-correct-captions.credit[1]": {
+      "h": "afd623b14815",
+      "t": "SpaceX"
+    },
+    "orig:capcut:st:concat-correct-captions.credit[2]": {
+      "h": "6201111b83a0",
+      "t": " と "
+    },
+    "orig:capcut:st:concat-correct-captions.credit[3]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "orig:capcut:st:concat-correct-captions.credit[4]": {
+      "h": "0e7c34d68a4a",
+      "t": "。FFmpeg で写真をアニメーション化しナレーションを生成し、次に自作の音楽を追加しました。"
+    },
+    "cmp:capcut:gridIntro": {
+      "h": "730e0de8a897",
+      "t": "**Concat は音声を、デバイス上で修正できる字幕に変えられます。** FilmCraft 0.21.1 では、たとえば SRT ファイルで単語を用意する必要があります。テンプレートから始める場合、CapCut のフルギャラリーは電話にあります。"
+    },
+    "cmp:capcut:takeaway": {
+      "h": "3170c7323fd5",
+      "t": "**CapCut を使い続けてください**。iPhone で編集を始めたり、その電話テンプレートを中心に動画を作ったりする場合です。編集を終える前に Pro アイテムを確認してください。\n\n**字幕付きショートには Concat に切り替えてください。** そのガイドでは、音声を自分のデバイス上でスタイル付きタイトルに変える方法を示しています。アプリが beta の間は、まず短いエクスポートを試してください。\n\n**インタビューには Kdenlive を選んでください**。カット間で色を合わせ、各字幕を音声と照合してタイミングを取りたい場合です。パネル学習の時間を見てください。そのマニュアルには、自動字幕にも Python が必要と書かれています。\n\n**基本編集には古いラップトップ向けに Shotcut を選んでください。** 一部のレビュアーは古いハードウェアで良い結果を報告しています。フルプロジェクトに取りかかる前に、使う予定のエフェクトでクリップを試してください。\n\n**Premiere Pro のレイアウトを知っており短編動画を作る場合は FilmCraft を選んでください。** 他のエディターからのタイムラインにはまだ頼らないでください。エクスポートした Premiere タイムライン12件のいずれも FilmCraft のウェブ版で正しく開かず、タイトルはコマンドラインツールを介した XML と AAF の往復で消えました。"
+    },
+    "cmp:capcut:method": {
+      "h": "84e26f64dc9f",
+      "t": "この比較には CapCut のドキュメントとユーザー報告を使用しました。CapCut の画像は Mac App Store ページにある CapCut 自身のものです。見出しを切り取り、現在のバージョンと照合していません。Mac では同じ3プロジェクトを Concat 0.2.14、Kdenlive 26.12、Shotcut 26.11.15、独立した FilmCraft 0.21.1 Mac アプリで開きました。スクリプトがそれらを構築し、Concat のアシスタント接続と FilmCraft のコマンドラインツールを使用しました。ウィンドウで縦型フレーミングとクロスフェードを確認しました。Concat、Kdenlive、Shotcut、FilmCraft に表示された字幕は Tears of Steel から来ました。音声認識の精度は比較していません。\n\nMac では、Concat のギャラリーは「No templates yet」と表示し、プロジェクトをテンプレートとして保存することを提供しました。Concat の Adjust パネルにカラーホイールとカーブを見ましたが、スコープは見つかりませんでした。Kdenlive ではホイールとスコープの両方に加え、ノイズ除去と手振れ補正ツールを見ました。FilmCraft のテンプレートも確認し、その Mac アプリで SRT 字幕を編集しました。\n\nLinux (Debian 13.7) での別確認では、Concat 0.2.14 のウィンドウを使い、合成ナレーションの文字起こし、字幕のインポートとエクスポート、トリミングのアニメーション化、ディゾルブの追加、縦型動画のエクスポートを行いました。Hero 速度カーブをナレーションに、Montage を動画に適用しました。青空にカラーキーを試し、ノイズリダクションをオンにしましたが、音声を聞くことはできませんでした。Concat は Linux でテンプレート保存を確認しました。再利用は試していません。\n\nLinux では動くピーマンにリングを置きました。ピーマンが動いてもリングは静止したままでした。タイトル、ステッカー、マスクのコントロールと公開ソースを確認しました。Tracking は文字間隔を変えました。手動の位置キーフレームは見つかりましたが、自動被写体追跡はありませんでした。\n\npycapcut を使うスクリプトが、暗号化されていない CapCut 形式プロジェクトを1つ生成しました。CapCut では決して開きませんでした。Linux の Concat ではプロジェクトフォルダーを開き、タイトルサイズを変更し、編集を保存して開き直しました。編集可能なタイムラインを CapCut へエクスポートして戻す方法は見つかりませんでした。暗号化プロジェクトは試せず、結果を CapCut の原本と比較もしませんでした。\n\nMac で CapCut 10.0.0 プロジェクトフォルダーを Concat 0.2.14 で開きました。クリップ3つすべてが順序どおりに表示され、6秒と12秒にカットがありました。中央のクリップを削除して保存しました。それにより18秒のタイムラインに6秒の空白が残りました。編集後を開き直したり、CapCut へ送り返すテストはしませんでした。\n\nMac では2つの CapCut プロジェクトを Shotcut 26.11.15 で試しました。1つは Mac で保存され、1つは Windows で保存されたものです。どちらも Open File ウィンドウからもタイムラインへドロップしても開きませんでした。\n\nGet がインストールするのは FilmCraft 0.21.1 のウェブ版です。macOS 26.6.2 の Chrome 159.0.8154.113 でデスクトップアプリの外で実行しました。スクリプトで Premiere タイムライン20件も構築し、最初の12件を Premiere Pro からエクスポートして、FilmCraft ウェブ版と Kdenlive でテストしました。FilmCraft ではいずれも正しく開きませんでした。タイムラインは開きましたがクリップが欠けたままでした。FilmCraft の Locate コマンドで探した後でもです。Kdenlive については、各タイムラインを開いた直後に Premiere の画像と比較しました。9件はすでに見た目が間違っており失敗したため、Premiere で再び開きませんでした。その他では Mac の Kdenlive ウィンドウでカットを1つ移動し、タイムラインをエクスポートして Premiere で再び開きました。そこで他の変更が見えた場合は失敗としました。ファイル内でのみ見つかる違いは数えませんでした。AI モデルが画像を比較しました。Kdenlive のファイル3つを Premiere へ戻しました。Kdenlive ファイルのクリップ位置は、それを作った Mac でも機能しなかったため、Premiere に再度クリップを指し示しなければなりませんでした。それは失敗として数えませんでした。これは Kdenlive 26.12.0 での OpenTimelineIO インポートとエクスポートと、私たちの12タイムラインでした。Premiere からエクスポートした12タイムラインのいずれも、Kdenlive での小さな編集後に正しく戻って来ませんでした。9件は Kdenlive が開いた時点で見た目が間違っており、他の3件は Premiere に戻ったときにのみ失敗し、そこのカットは小さくなっていました。タイムライン交換について FilmCraft には半点を与えました。Mac でのスクリプト確認では、自分たちで作った8秒の OpenTimelineIO ファイルをインポートしました。FilmCraft は4秒のカットを保持しましたが、先に読み込んでも2クリップをリンクできませんでした。この確認では Premiere への往復はテストしていません。FilmCraft は SRT キャプションをインポートし、別個の SRT ファイルとして保存できます。ウェブ版では、エクスポートした MP4 と MOV はキャプションと音声の両方を保持しました。\n\nConcat、Kdenlive、Shotcut では、34.8秒の旅行フィルムの冒頭、中間、末尾でウォーターマークを確認しました。FilmCraft のコマンドラインツールも使い、Kdenlive からの OpenTimelineIO ファイルを1つ開き、編集を XML と AAF として保存して開き直しました。CapCut と Shotcut はこれらの機能確認とは別に計測しました。その他の機能主張は、行が別確認を説明している場合を除き、リンクされたドキュメントから来ます。\n\n「開発」については、2025年12月から2026年11月まで、日付付き公開リリースがある月を数えました。Concat には完全な月が3か月記録されており、FilmCraft には1か月あります。CapCut のデスクトップリリース日は確認できませんでした。Kdenlive にはコード変更のグラフがありません。私たちが GitHub で読んだ公開コピーはミラーであるためです。"
+    },
+    "cmp:capcut:row:captions.note": {
+      "h": "bf26faf62e2c",
+      "t": "CapCut は自動字幕をドキュメントに記載していますが、一部のオプションには Pro が必要で、その無料プランでの自動字幕は確認していません。Concat はデバイス上で文字起こしし、修正可能な単語を持ちます。Shotcut はダウンロードできる音声モデルを提供します。Kdenlive にも Python が必要です。FilmCraft 0.21.1 では音声認識が無効です。"
+    },
+    "cmp:capcut:row:vertical.note": {
+      "h": "623341f0f064",
+      "t": "縦型プロジェクトは各代替品で開きます。Concat はプロジェクトをポートレート、正方形、横型の間で切り替え、縦型動画をエクスポートもします。"
+    },
+    "cmp:capcut:row:steady.note": {
+      "h": "87acc10149a0",
+      "t": "FilmCraft の開発者は、その手振れ補正を二次元と説明しています。Kdenlive で手振れ補正ツールは見ましたが、それがどれだけブレを取り除くかは測っていません。"
+    },
+    "cmp:capcut:row:noise.note": {
+      "h": "3cb2c03a9a12",
+      "t": "Concat は Reduce noise による音声クリーンアップをドキュメントに記載しています。私たちは結果を聞けませんでした。Kdenlive にはノイズ除去エフェクトがあります。FilmCraft 0.21.1 ウェブ版の DeNoise は合成音のポーズでノイズを少なく残しました。本物の発言はそこではテストされていません。"
+    },
+    "cmp:capcut:row:cutout.note": {
+      "h": "2a1ecc8755ed",
+      "t": "Kdenlive のマニュアルでは Python と別ダウンロードが求められます。Shotcut のフィルターに自動切り抜きは見つかりませんでした。その開発者は背景除去を予定と挙げています。FilmCraft はそれを 0.21.1 の不足として挙げています。"
+    },
+    "cmp:capcut:row:dissolves.note": {
+      "h": "103e2f3a1acd",
+      "t": "クロスフェードは各代替品で開き、エクスポートされ、カットがエクスポートで混ざり合います。CapCut はこのエフェクトをディゾルブと説明しています。"
+    },
+    "cmp:capcut:row:watermark.note": {
+      "h": "b2cd5f2080e1",
+      "t": "CapCut は無料の 4K ウェブエクスポートにウォーターマークが付く場合があると言っています。私たちは Concat、Kdenlive、Shotcut からのデスクトップエクスポートでも、FilmCraft 0.21.1 ウェブ版からの無料 720p エクスポートでも、見ませんでした。"
+    },
+    "cmp:capcut:row:templates.note": {
+      "h": "352088a718c5",
+      "t": "CapCut は電話にフルギャラリーを、デスクトップに公式テンプレートを提供します。Concat の Mac ギャラリーは空で、プロジェクトをテンプレートとして保存することは Linux で確認されています。再利用は試していません。Kdenlive は再利用可能なタイトルを提供し、Shotcut にはアニメーションテキストとトランジションがあり、FilmCraft にはグラフィックステンプレートがあります。"
+    },
+    "cmp:capcut:row:phone.note": {
+      "h": "34c820afb81b",
+      "t": "Concat のシステム要件は Android を挙げており、iPhone 版は 0.2.12 の後に止まったと言っています。Kdenlive、Shotcut、FilmCraft 0.21.1 向けデスクトップダウンロードのみ見つかりました。"
+    },
+    "cmp:capcut:row:keyframes.note": {
+      "h": "844f0c7989c1",
+      "t": "Concat は、カットが再生されるにつれて写真のトリミングを変えるよう、スケールと水平位置をアニメーション化します。"
+    },
+    "cmp:capcut:row:ramps.note": {
+      "h": "3185433f5d0d",
+      "t": "Concat の Hero 速度カーブはナレーションを短くし、それとともに字幕を移動させます。Montage カーブはクリップを短くし、次のクリップの前に空白を残す場合があるため、速度変更後は次のカットを確認する必要があります。私たちのテストでは、FilmCraft 0.21.1 ウェブ版は8秒でクリップを100%から25%へ徐々に遅くしませんでした。プレビューと MOV エクスポートは通常速度で再生されました。"
+    },
+    "cmp:capcut:row:color.note": {
+      "h": "8dfaf41fe184",
+      "t": "Concat の Adjust パネルには Lift、Gamma、Gain ホイールがありますが、スコープはありません。CapCut はホイールをドキュメントに記載していますが、スコープもそこでは確認されていません。Kdenlive には両ツールがあります。Shotcut と FilmCraft にはスコープがあり、各開発者のドキュメントにホイールがあります。"
+    },
+    "cmp:capcut:row:tracking.note": {
+      "h": "9d3e2f1add8d",
+      "t": "Concat の Tracking は文字間のスペースを変えます。ステッカー、タイトル、マスクが動く被写体を追従する方法は見つからなかったため、位置キーフレームを使ってください。FilmCraft のコードにはマスク追跡が示されていますが、同じ経路をたどるタイトルは確認されていません。"
+    },
+    "cmp:capcut:row:green.note": {
+      "h": "9e188b871d17",
+      "t": "Concat のガイドはグリーンスクリーンをカバーしています。そのカラーキーは不均一な青空の塔の周りに筋を残し、グリーンスクリーン自体はそこでは試されていません。FilmCraft 0.21.1 ウェブ版の Ultra Key はプレビューと MOV エクスポートで、描かれた形状の平たい緑の背景を取り除きました。シャープな端はそのままで、ソフトな端はわずかな色付きで狭まりました。髪の毛と不均一な照明はテストされていません。"
+    },
+    "cmp:capcut:row:tts.note": {
+      "h": "093c25817575",
+      "t": "Kdenlive のマニュアルは発言をテキストに変えることを説明しています。そのメニューやドキュメントで逆は確認できませんでした。"
+    },
+    "cmp:capcut:row:srt.note": {
+      "h": "a6dff8602cd6",
+      "t": "CapCut のヘルプは SRT インポートをデスクトップとウェブのみに挙げています。Concat は字幕をインポートしてタイミングを変え、修正したキャプションをエクスポートします。使用されていない行はエクスポート前に切り取る必要があり、素材より長い字幕ファイルは末尾の黒の上にキャプションを残します。FilmCraft 0.21.1 ウェブ版はキャプションをインポートし、両方を新しい SRT ファイルに保存します。"
+    },
+    "cmp:capcut:row:exchange.note": {
+      "h": "4c29fb8a96dd",
+      "t": "Mac では、Concat はクリップ3つすべてを順序どおりに持つ CapCut 10.0.0 プロジェクトを開きました。Linux では、編集したタイトルがスクリプトで作られた別個の CapCut 形式プロジェクトで開き直しても残りました。編集可能なタイムラインを CapCut へ送り返す方法は見つかりませんでした。Shotcut はカットリストをエクスポートします。Kdenlive のマニュアルは OpenTimelineIO インポートとエクスポートを挙げています。私たちの Premiere タイムライン12件のいずれも Kdenlive での小さな編集を無傷で生き残らず、いずれも FilmCraft ウェブ版で正しく開きませんでした。そこではクリップがリンクされていないままでした。Kdenlive エクスポートは空のタイトルと欠けた色とともに FilmCraft のコマンドラインツールで開きました。逆は試していません。"
+    },
+    "cmp:capcut:fb[0].love": {
+      "h": "08c0783fff5e",
+      "t": "**見た目と、無料で得られるものです。** ある人は、自分が使ってきたどの動画エディターもより良いインターフェイスを持っていないと言っています。"
+    },
+    "cmp:capcut:fb[0].miss": {
+      "h": "24b453b9877e",
+      "t": "**電話アプリのツールをコンピューターで使うことです。** ある人はデスクトップアプリにその多くが欠けていると言っています。"
+    },
+    "cmp:capcut:fb[0].q[0].text": {
+      "h": "f0a39a9f37c4",
+      "t": "私が使ってきた動画編集ソフトの中で、IMO 最良の UI を持っています"
+    },
+    "cmp:capcut:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:capcut:fb[0].q[1].text": {
+      "h": "b70bff7123e9",
+      "t": "無料で得られるトップクオリティのツールに驚かされました"
+    },
+    "cmp:capcut:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:capcut:fb[0].q[2].text": {
+      "h": "9dfb75f581eb",
+      "t": "CapCut のウェブサイトはひどく、デスクトップアプリにはモバイルアプリにある機能がたくさん欠けています"
+    },
+    "cmp:capcut:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:capcut:fb[1].love": {
+      "h": "a0453c070f3f",
+      "t": "あるエディターは、古いハードウェアで Concat がどれだけ軽く感じるかを賞賛しました。"
+    },
+    "cmp:capcut:fb[1].miss": {
+      "h": "533921031fb8",
+      "t": "同じエディターは、ソーシャル動画向けに **より多くのアニメーションとトランジション** を求めました。"
+    },
+    "cmp:capcut:fb[1].q[0].text": {
+      "h": "eca8f1422328",
+      "t": "超高速で、軽量で、古いハードウェアでもスムーズに動作します"
+    },
+    "cmp:capcut:fb[1].q[0].source": {
+      "h": "f911e414cf6b",
+      "t": "GitHub"
+    },
+    "cmp:capcut:fb[2].love": {
+      "h": "a18772e726d5",
+      "t": "人々は Kdenlive が **成長の余地** を与えることを気に入っています。1人は7年間、年間いくつかのドキュメンタリーで使ってきました。"
+    },
+    "cmp:capcut:fb[2].miss": {
+      "h": "c2b6917d37e0",
+      "t": "一部のエディターは、エフェクトとともに **クラッシュとカクついた再生** を報告しています。1人は最後のクラッシュから長い時間が経ったと言いました。"
+    },
+    "cmp:capcut:fb[2].q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "iMovie などの基本エディターよりはるかに高機能ですが、圧倒的な学習曲線はありません"
+    },
+    "cmp:capcut:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:capcut:fb[2].q[1].text": {
+      "h": "78e1d259aba5",
+      "t": "プレビューウィンドウでのスクラブ中や通常再生中に、最も基本的なエフェクトを追加するだけでもスライドショーになります。"
+    },
+    "cmp:capcut:fb[2].q[1].source": {
+      "h": "1f1566a75043",
+      "t": "Hacker News, 2026, using Linux"
+    },
+    "cmp:capcut:fb[3].love": {
+      "h": "082c65c60cea",
+      "t": "一部のエディターは **Shotcut が古いラップトップでよく動作する** と報告しています。2014年製 MacBook Pro を使った人もいます。"
+    },
+    "cmp:capcut:fb[3].miss": {
+      "h": "0520ba070785",
+      "t": "人々は **より優しいスタートと少ないクラッシュ** を求めています。チュートリアルなしでは Shotcut が少し複雑に感じられたと言うレビュアーもいれば、頻繁なフリーズを報告した人もいます。"
+    },
+    "cmp:capcut:fb[3].q[0].text": {
+      "h": "b8489dee69fb",
+      "t": "私の 2014 Macbook Pro でよく動作しました"
+    },
+    "cmp:capcut:fb[3].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:capcut:fb[3].q[1].text": {
+      "h": "2db9ffb04aa8",
+      "t": "頻繁なフリーズとクラッシュ！"
+    },
+    "cmp:capcut:fb[3].q[1].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux app store, May 2026"
+    },
+    "cmp:capcut:fb[4].love": {
+      "h": "d9d86a00a138",
+      "t": "あるエディターは、それで動画編集して **問題がなかった** と言っています。"
+    },
+    "cmp:capcut:fb[4].q[0].text": {
+      "h": "59e0fe01512f",
+      "t": "動画編集に filmcraft を使っており、問題はありませんでした。"
+    },
+    "cmp:capcut:fb[4].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:capcut:fb[4].q[1].text": {
+      "h": "d68db876cfe1",
+      "t": "Filmcraft は Photocraft ほど進んでいないため、依然として Davinci Resolve Studio を使っています"
+    },
+    "cmp:capcut:fb[4].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:capcut:fb[4].q[2].text": {
+      "h": "f9af7c0eca67",
+      "t": "しかし、どう頑張っても FilmCraft にメディアを再リンクさせられませんでした。見た目に非常によく似た Relink ダイアログがあるのに。"
+    },
+    "cmp:capcut:fb[4].q[2].source": {
+      "h": "256e33c60395",
+      "t": "ProVideo Coalition"
+    },
+    "cmp:capcut:trial.pgn": {
+      "h": "825229a3be01",
+      "t": "画面が変わらなくなるまで開くことを計測しました。Shotcut の「Opening」メッセージはプロジェクトが表示されてから4.5秒から5秒後に消えました。その待ち時間なしでは、Shotcut はプロジェクトを CapCut の1.18秒に対して0.39秒で表示しました。そのメッセージと、CapCut でインポート後のクリップサムネイル上のホバーアイコンを除外すると、評価は CapCut が B、Shotcut が C になります。10分プロジェクトを開き、クリップ10件と音楽をインポートし、10分フィルムの8地点へジャンプし、1分フィルムをエクスポートしました。CapCut、Shotcut、Kdenlive をこの方法で計測しました。"
+    },
+    "cmp:capcut:trial.scope": {
+      "h": "262b1f0c6179",
+      "t": "画面が変わらなくなるまで開くことを計測しました。Shotcut の「Opening」メッセージはプロジェクトが表示されてから4.5秒から5秒後に消えました。その待ち時間なしでは、Shotcut はプロジェクトを CapCut の1.18秒に対して0.39秒で表示しました。そのメッセージと、CapCut でインポート後のクリップサムネイル上のホバーアイコンを除外すると、評価は CapCut が B、Shotcut が C になります。"
+    },
+    "cmp:capcut:trial.summary": {
+      "h": "7a8cb7e026a2",
+      "t": "計測した4作業すべてで CapCut が最速でした。Kdenlive はクリップ10件とサウンドトラックのインポートと、10分編集の地点間ジャンプに最も時間がかかりました。Kdenlive でのジャンプは0.5秒を超え、CapCut では0.1秒をはるかに下回りました。1分フィルムのエクスポートは Kdenlive と Shotcut でどちらも約9秒、CapCut で約5秒かかりました。Shotcut は開くときに CapCut より早くプロジェクトを表示しましたが、「Opening」メッセージが数秒残りました。Shotcut の開く時間にはそのメッセージが含まれます。どのエディターが次のクリックを受け付けるようになるかは確認していません。"
+    },
+    "cmp:capcut:trial.method": {
+      "h": "083bfb78bcc9",
+      "t": "2026年12月24日 · M4 と16 GB、macOS 26.6.2 のレンタル Mac mini で CapCut 10.0.0 と Shotcut 26.11.15 をテストしました。AI エージェントがテストをセットアップし実行しました。使用したのは生成された1分1080pクリップ10件 (25フレーム/秒、各々に独自の色、白いブロック、トーン) と、10分の WAV サウンドトラックです。合計11ファイル、661.68 MB です。各アプリで同じ編集を手作業で構築しました。クリップを背中合わせに並べ、音楽とタイトル1つを付けました。その最初の1分をエクスポートしました。3ラウンド。第1と3ラウンドでは CapCut が先手で、第2ラウンドでは Shotcut が先手でした。各作業の前にプロジェクトと設定を戻し、アプリを再起動しました。起動は時間に含まれません。各時間はアプリ自身の待ち時間を合計し、私たちのクリック間のポーズは含みません。開くことについては、クロックは最近のプロジェクトへの最初のクリックで始まりました。ジャンプについては、タイムラインへのクリックからプレビューが変わらなくなるまでを測る8つの待ち時間を合計します。クロックは、見ていた領域で何も変わらなくなった時点で止まりました。エクスポートについては、完成したファイルへの最後の変更までを測りました。両プレビューは同じサイズ628 × 353ポイントで、フル品質で、小さな代用ファイルはありませんでした。CapCut はサインインせずに使いました。ハードウェアエンコードとデコードは両アプリでオンでした。CapCut では既定でオンです。Shotcut では両方とも既定でオフで、オンにしました。両エクスポートとも25フレーム/秒の1080p H.264、20 Mb/s、44.1 kHz 音声に設定されていました。音声を除くと、動画は3つの CapCut エクスポート全体で平均17.357から17.360 Mb/s、各 Shotcut エクスポートで19.001 Mb/s でした。すべてのファイルの長さ、画像、音声を確認しましたが、画質は比較していません。Shotcut でプロジェクトを開くダブルクリックにはクリック間60 msが含まれます。エクスポート設定は事前に選び、それによりエクスポートパネルを事前に開くことで Shotcut を助けた場合があります。CapCut ではクロックはエクスポートウィンドウのショートカットで始まり、Shotcut では Export タブへのクリックで始まりました。タイトルは各アプリの既定スタイルを保持したため、Shotcut では小さく低くあります。Shotcut のプロジェクトは「Opening」メッセージが消える前に表示されました。そのメッセージは3試行全体で4.53秒から5.03秒を加えました。CapCut では、インポートしたサムネイル上のプラス記号がさらに55から67ミリ秒表示されたままでした。両方の変化を数えました。評価を見ていなかった別のリーダーが、開くことと最終インポートの12シーケンスすべてを確認しました。タイマーは12件すべてでリーダーの最終フレームと一致しました。「Opening」メッセージとホバーのプラスを除外すると CapCut は80.27 (B)、Shotcut は59.84 (C) になります。CapCut プレビューがシャープになる前を含め、12ステップすべてにリーダーの最も早い完全な画像を使う場合も、同じく B と C になります。インポートでは、11ファイルすべてのリストが静止するまでファイルウィンドウを計測し、最初のファイルへのクリックから選択されるまでを計測しました。11ファイルすべてのマークはどちらのアプリでも計測していません。数えられる第1ラウンドの前に、テストリーダーが画像をレビューし、両方の確認を各アプリで同じ11ファイル行に絞りました。最初の選択後、ウィンドウの隅が CapCut の7試行中4試行では後に変わり、Shotcut の7試行ではいずれも変わりませんでした。その4試行の1つでは区切り線も移動しました。それらの変化を除外すると CapCut に有利になる場合があります。そのウィンドウのボタン2つ「Import」(CapCut) と「New Folder」(Shotcut) はリスト表示の少し後に有効になりました。次のステップで使わないため数えませんでした。その変更を提案した AI エージェントはすでに、Playlist メニューと Add Files に関する Shotcut の練習時間と、別テストエクスポートで Shotcut が表示した時間を見ていました。CapCut の時間や数えられた結果は見ていません。テストリーダーが決定し、別のレビュアーがスコアを計算しました。Shotcut は、動画プロジェクトを開いたまま終了したセットアップ実行13件すべてで終了中にクラッシュしました。先にプロジェクトを閉じた11件ではクラッシュしませんでした。そのため両アプリで、時間の外で終了前にプロジェクトを閉じました。数えられたラウンドではクラッシュは検出されませんでした。CapCut では終了中のクラッシュを通常終了と区別するのが Shotcut ほど信頼できません。そのため一部を見逃した可能性があります。CapCut では、プロジェクトを閉じる前にタイトルバーの空きスポットもクリックしました。小さな追加ウィンドウがキーボードを奪っていたためです。それは時間に含まれません。インポート後、Shotcut のプロジェクトは手動で保存しなければなりません。それは時間に含まれません。エクスポート後、CapCut は縦型版で自動的に続きます。それは私たちのファイルが完成した後に始まり、時間に含まれません。誰かが数えられた時間を開く前に、時間も私たちのタイマーの答えも知らなかった別の AI エージェントが、画像から練習ステップ29件すべての終わりをマークしました。すべてでタイマーと一致しました。誰かが数えられた時間を開く前に、2つ目の AI モデルがテストプログラムとインポートテストへの両方の変更をレビューしました。タイマーは最大255段階中6段階までの非常に小さな色の違いを無視します。各視覚ステップがどちらのアプリでも、または両方でさらに17または57ミリ秒かかった場合に何が起こるか確認しました。評価は変わりませんでした。Mac 自身の設定で自動アップデートをオフにしましたが、レンタル会社の管理はアップデート確認とダウンロードをオンのまま保持しています。数えられたラウンド中にアップデート確認は実行されませんでした。エクスポート中、CapCut は第1、2、3ラウンドで私たちのステップ間に2.62秒、2.61秒、2.60秒のバックグラウンド作業を行いました。その時間はスコアの外です。他の作業や Shotcut では測っていません。各作業の代わりに各アクションに0.10秒を与えると、両方の評価は変わりません。2026年12月25日に Kdenlive 26.12.0 を計測しました。前日に CapCut 10.0.0 と Shotcut 26.11.15 を実行した Mac mini で、同じプロジェクト、クリップ、エクスポート設定を使いました。すべての作業を3回行い、中央の時間が数えられます。他の2アプリと同様、各作業に0.1秒の余裕が無料で、ジャンプには各ジャンプに0.1秒の余裕があります。別のリーダーが時間を見ずに Kdenlive の練習画像を確認しました。Kdenlive が音波を描き終えるのを待ちませんでした。それはバックグラウンドで行います。CapCut と Shotcut では見ていた領域の一部でした。プロジェクトを開くことが音波が描かれるまで数えられた場合、最長8.4秒で、Kdenlive は22.9を得て依然として D でした。インポートでは、クロックは Kdenlive の読み込みノートが消えるまでを測ります。クリップは少なくとも4.6秒前にリストにありました。そのノートと依然として動いていたウィンドウ2つがなければ、インポートは4.0秒、エクスポートは8.6秒かかり、Kdenlive は33.2を得て依然として D でした。両方の変更を合わせると28.2を得て D です。Kdenlive ではファイルをインポートするために OK をクリックし、そのクリックが数えられます。11ファイルすべてのマークはどのアプリでも計測していません。どのラウンドを1つ省いても文字は変わりません。Kdenlive は27.0から27.1を得ます。リーダーは Kdenlive 練習ステップ13件中10件で私たちのクロックと一致し、両方の確認フォルダーを正しく得ました。他の3件では、上記のとおりクロックが読み込みノートまたは動くウィンドウを待っていました。他のプログラムはプロセッサの最大6.1%しか使わず、アプリ同士は5.0ポイントを超えて離れることは決してありませんでした。このテストで私たち自身の確認にかかったプロセッサ時間は記録していません。数えられたラウンド前に止まったシリーズを2つ除外しました。私たちのツールが比較画像を撮った時点で Kdenlive が依然としてクリップ画像や音波を描いていたためです。それは私たちのセットアップでした。Kdenlive は数えられたラウンドでクラッシュしませんでした。CapCut と Shotcut については、別のアプリが引き継いだ場合に止まるようタイマーを設定していましたが、何かがウィンドウを一時的に覆ったかは記録していません。Kdenlive については、何かがウィンドウを一時的に覆ったか記録していません。"
+    },
+    "gr:alternatives/capcut:CapCut:Compatibility.s": {
+      "h": "a1031b091935",
+      "t": "エクスポートした動画とキャプションへの編集がファイルが CapCut に戻るとどう保持されるかは確認していません。"
+    },
+    "gr:alternatives/capcut:CapCut:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/capcut:CapCut:Development.s": {
+      "h": "56421352e620",
+      "t": "見つかったリリース日はモバイルデバイスをカバーしており、デスクトップ版 CapCut の完全な記録はありませんでした。"
+    },
+    "gr:alternatives/capcut:CapCut:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:alternatives/capcut:CapCut:Features.s": {
+      "h": "6dd7e502d703",
+      "t": "CapCut が他のエディターと編集可能なタイムラインを交換できるか確認できず、その答えは評価を変える可能性があります。"
+    },
+    "gr:alternatives/capcut:CapCut:Features.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/capcut:Concat:Compatibility.s": {
+      "h": "c8e59c57accc",
+      "t": "Concat から CapCut で MP4 1件を、別に用意した字幕とともに試しました。評価を与えるには不十分でした。"
+    },
+    "gr:alternatives/capcut:Concat:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "gr:alternatives/capcut:Concat:Performance.s": {
+      "h": "28f3e10b6516",
+      "t": "CapCut と Shotcut のテストでは Concat の計測をしませんでした。"
+    },
+    "gr:alternatives/capcut:Concat:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/capcut:Concat:User feedback.s": {
+      "h": "cc5c53d8afac",
+      "t": "Concat 動画エディターについての一次情報の意見を40件未満しか確認しなかったため、ユーザーからの評価は付けていません。"
+    },
+    "gr:alternatives/capcut:Concat:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "レポート数が不足しています"
+    },
+    "gr:alternatives/capcut:FilmCraft:Compatibility.s": {
+      "h": "a1031b091935",
+      "t": "エクスポートした動画とキャプションへの編集がファイルが CapCut に戻るとどう保持されるかは確認していません。"
+    },
+    "gr:alternatives/capcut:FilmCraft:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/capcut:FilmCraft:Performance.s": {
+      "h": "ad953cbc6f48",
+      "t": "CapCut と Shotcut のテストでは FilmCraft の計測をしませんでした。"
+    },
+    "gr:alternatives/capcut:FilmCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/capcut:Kdenlive:Compatibility.s": {
+      "h": "a1031b091935",
+      "t": "エクスポートした動画とキャプションへの編集がファイルが CapCut に戻るとどう保持されるかは確認していません。"
+    },
+    "gr:alternatives/capcut:Kdenlive:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}

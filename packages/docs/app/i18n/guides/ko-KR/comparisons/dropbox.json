@@ -1,0 +1,836 @@
+{
+  "units": {
+    "alt:dropbox:lead": {
+      "h": "6e629666c984",
+      "t": "사진을 Dropbox에 저장하면 빌린 컴퓨터에서도 열거나 고객에게 링크를 보낼 수 있습니다. **Nextcloud**도 그렇게 하지만 서버를 직접 운영하거나 회사에 맡겨 운영해야 합니다. 필요한 게 자체 노트북과 데스크톱에 같은 폴더뿐이라면 **Syncthing**이 서버 없이 무료로 그걸 합니다."
+    },
+    "alt:dropbox:overview": {
+      "h": "7cff3a0b7a54",
+      "t": "**노트북이 꺼져 있을 때 사진은 어디에 있을까요?** Dropbox는 업로드 뒤 온라인 사본을 둡니다. Nextcloud는 집이나 호스팅 회사의 서버에 하나를 둡니다. Syncthing 문서는 기기끼리 파일을 교환한다고 말하므로 끄기 전에 다른 기기에 사본이 필요합니다."
+    },
+    "alt:dropbox:orig.intro": {
+      "h": "c91ae3e694de",
+      "t": "Dropbox는 컴퓨터가 꺼져 있어도 파일에 닿을 수 있게 온라인 사본을 둡니다."
+    },
+    "alt:dropbox:orig.good": {
+      "h": "c72003860166",
+      "t": "**고객이 계정 없이 링크를 열 수 있습니다.** Dropbox는 큰 파일을 필요할 때까지 온라인에 두고 드라이브 공간을 남길 수도 있습니다."
+    },
+    "alt:dropbox:orig.bad": {
+      "h": "5bd2f8db338a",
+      "t": "**무료 요금제 공간은 제한적입니다.** Dropbox Basic에는 2 GB가 포함됩니다. 더 큰 사진 라이브러리에는 유료 요금제가 필요할 수 있습니다."
+    },
+    "alt:dropbox:orig.slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "팀 폴더, 분홍 히비스커스 사진, PDF가 있는 웹 브라우저의 Dropbox 폴더"
+    },
+    "alt:dropbox:orig.slides[1].alt": {
+      "h": "57d991258527",
+      "t": "공간을 비우려고 폴더를 온라인으로 옮기는 Mac의 Dropbox"
+    },
+    "alt:dropbox:orig.slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "오른쪽 클릭으로 공유하는 Dropbox"
+    },
+    "alt:dropbox:orig.slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "지운 파일을 되돌리는 Dropbox"
+    },
+    "alt:dropbox:orig.rev.intro": {
+      "h": "9490f42b7c7a",
+      "t": "**파일을 어디서나 쓰고 고객이 열 링크를 원할 때는 Dropbox가 세 가지 중 여전히 가장 쉽지만, 사진 라이브러리는 무료 2 GB를 초과할 수 있습니다.**"
+    },
+    "alt:dropbox:orig.rev.good[0]": {
+      "h": "0eb037f72b8c",
+      "t": "**고객이 가입하지 않고 링크를 열 수 있습니다.** 보기 전용 링크는 자기 사본을 바꾸지 않고 파일을 읽게 합니다."
+    },
+    "alt:dropbox:orig.rev.good[1]": {
+      "h": "2e01056d1ffb",
+      "t": "**삭제 뒤에도 두 번째 기회가 있습니다.** Dropbox는 무료 Basic 요금제에서도 지운 파일을 30일 동안 복원할 수 있다고 말합니다."
+    },
+    "alt:dropbox:orig.rev.good[2]": {
+      "h": "07b12ff9c73f",
+      "t": "**작은 드라이브 공간을 비울 수 있습니다.** Dropbox의 온라인 전용으로 만들기는 폴더를 Finder에 남겨 두고 나중에 인터넷 연결로 열게 합니다."
+    },
+    "alt:dropbox:orig.rev.bad[0]": {
+      "h": "36fa1fd435aa",
+      "t": "**사진 라이브러리가 무료 요금제를 초과할 수 있습니다.** Dropbox는 Basic에 2 GB를 제시합니다. Plus는 월간이나 연간 요금으로 이를 2 TB로 올립니다."
+    },
+    "alt:dropbox:orig.rev.bad[1]": {
+      "h": "190d3cdce86c",
+      "t": "**앱이 방해할 수 있습니다.** 한 Windows 사용자는 새 기능과 업무 공유 도구에 대한 반복 메시지가 지겨워 떠났습니다."
+    },
+    "alt:dropbox:orig.rev.bad[2]": {
+      "h": "fec1d20328cc",
+      "t": "**작은 파일이 많으면 전송이 느려질 수 있습니다.** 한 Dropbox 사용자는 파일 100,000개 넘는 폴더를 동기화하는 데 하루가 통째로 걸렸다고 말합니다."
+    },
+    "alt:dropbox:orig.rev.q[0].text": {
+      "h": "497a720d4481",
+      "t": "지연이 엄청 낮은 동기화이고 데이터를 잃은 적이 없습니다."
+    },
+    "alt:dropbox:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:dropbox:orig.rev.q[1].text": {
+      "h": "586b4e6584bf",
+      "t": "Nextcloud를 호스팅해 보고 Syncthing도 써 봤는데, 뭔가 꺼질까 걱정하지 않고 그냥 문제를 해결하고 싶을 때는 Dropbox가 항상 통했습니다."
+    },
+    "alt:dropbox:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:dropbox:orig.rev.q[2].text": {
+      "h": "6999b2e91325",
+      "t": "Windows 클라이언트가 새 기능과 기업 공유 도구에 대해 계속 떠들어 대는 게 지겨워 Dropbox 사용을 중단했습니다."
+    },
+    "alt:dropbox:orig.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:dropbox:orig.rev.q[3].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "사실 Dropbox가 제 데스크톱 기기 사이에서조차 가끔 엉뚱한 충돌을 일으켜 Syncthing이 더 신뢰 간다고 느껴 Dropbox에서 Syncthing으로 옮겼습니다."
+    },
+    "alt:dropbox:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:dropbox:orig.rev.link": {
+      "h": "eff2ceea2db7",
+      "t": "Dropbox 방문하기"
+    },
+    "alt:dropbox:orig.rev.qa[0].q": {
+      "h": "2b96dff98ad8",
+      "t": "문제가 생겼을 때 Dropbox는 얼마나 너그럽나요?"
+    },
+    "alt:dropbox:orig.rev.qa[0].a": {
+      "h": "48d56c5b908e",
+      "t": "**무료 요금제에서도 꽤 너그럽습니다.** Dropbox는 Basic이 지운 파일을 30일 보관한다고 말합니다. 웹에서 지운 파일을 열고 파일을 선택해 복원을 고르세요. 공유 편집은 덜 너그럽습니다. 두 사람이 동기화되기 전에 별도 사본을 바꾸면 손으로 병합해야 할 \"충돌 사본\"이 생길 수 있습니다."
+    },
+    "alt:dropbox:orig.rev.qa[0].sources[0]": {
+      "h": "bdfc5383f2b7",
+      "t": "지운 파일 복원 관련 Dropbox 안내"
+    },
+    "alt:dropbox:orig.rev.qa[0].sources[1]": {
+      "h": "d44af00a5654",
+      "t": "충돌 사본 관련 Dropbox 안내"
+    },
+    "alt:dropbox:orig.rev.qa[1].q": {
+      "h": "b1d0e459391d",
+      "t": "인터넷 없이 Dropbox를 믿을 수 있나요?"
+    },
+    "alt:dropbox:orig.rev.qa[1].a": {
+      "h": "08dcaf25512b",
+      "t": "**준비한 폴더에 대해서만 가능합니다.** 온라인 전용 파일은 드라이브 공간은 아끼지만 열려면 연결이 필요합니다. 여행 전에 필요할 폴더에 오프라인 사용 가능으로 만들기를 고르고 다운로드가 끝날 때까지 기다리세요."
+    },
+    "alt:dropbox:orig.rev.qa[1].sources[0]": {
+      "h": "3b763526f426",
+      "t": "오프라인 접근 관련 Dropbox 안내"
+    },
+    "alt:dropbox:app:nextcloud.intro": {
+      "h": "c83c12a68efd",
+      "t": "Nextcloud는 컴퓨터와 휴대폰 앱이 있는 자체 온라인 저장용 무료 오픈 소스 소프트웨어입니다. 서버를 직접 운영하거나 회사에 맡겨 운영해야 합니다."
+    },
+    "alt:dropbox:app:nextcloud.slides[0].alt": {
+      "h": "983c2886ef18",
+      "t": "여우, 버스, 올빼미 사진과 텍스트 파일이 있는 Nextcloud 웹 페이지 폴더와 왼쪽에 최근 파일, 공유, 지운 파일 링크"
+    },
+    "alt:dropbox:app:nextcloud.slides[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:dropbox:app:nextcloud.slides[1].alt": {
+      "h": "7f9241cfdc15",
+      "t": "Nextcloud에서 선택된 낡은 버스 사진과 오른쪽에 링크 공유 창이 있고 비밀번호와 종료 날짜가 켜져 있습니다"
+    },
+    "alt:dropbox:app:nextcloud.slides[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:dropbox:app:nextcloud.rev.intro": {
+      "h": "730d0b92ad5a",
+      "t": "**Nextcloud는 서버를 돌보는 사람이 편한 집이나 작은 회사에 맞습니다.**"
+    },
+    "alt:dropbox:app:nextcloud.rev.good[0]": {
+      "h": "623b5e1813cc",
+      "t": "**사람에게 링크를 보낼 수 있습니다.** 고객이 계정 없이 보고 다운로드할 수 있고 허락하지 않는 한 자기 사본을 바꿀 수 없습니다."
+    },
+    "alt:dropbox:app:nextcloud.rev.good[1]": {
+      "h": "e0036f5b6688",
+      "t": "**컴퓨터가 꺼져 있어도 됩니다.** 서버가 온라인 사본을 들고 지운 파일은 복원할 수 있는 휴지통에 기다립니다."
+    },
+    "alt:dropbox:app:nextcloud.rev.good[2]": {
+      "h": "9f487d0ab0f3",
+      "t": "**파일이 사는 곳을 고릅니다.** 서버를 집에 두거나 호스팅 회사에 맡겨 운영하게 합니다."
+    },
+    "alt:dropbox:app:nextcloud.rev.bad[0]": {
+      "h": "191bf8e8b028",
+      "t": "**서버가 필요하고 비용이 듭니다.** 소프트웨어는 무료지만 집에서 항상 켜 둘 컴퓨터나 호스팅 회사 월 요금은 아닙니다."
+    },
+    "alt:dropbox:app:nextcloud.rev.bad[1]": {
+      "h": "dda88ef0fcc7",
+      "t": "**설정이 Dropbox보다 일이 많습니다.** 누군가 서버를 설치하고 업데이트하고 백업해야 합니다. 그게 바로 당신이거나 돈을 내는 호스팅 회사입니다."
+    },
+    "alt:dropbox:app:nextcloud.rev.bad[2]": {
+      "h": "150db88b261b",
+      "t": "**Android 양방향 동기화는 끝나지 않았습니다.** Nextcloud 매뉴얼에 따르면 Android 앱은 아직 폴더를 양방향으로 완전히 맞추지 못합니다."
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[0].q": {
+      "h": "ad4d36dabdea",
+      "t": "Nextcloud로 고객과 공유하는 수준은 어떤가요?"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[0].a": {
+      "h": "daf3a68aaf15",
+      "t": "**대부분 고객 작업에 필요한지는 다룹니다.** 공개 링크는 계정이 필요 없고 비밀번호와 작동이 멈추는 종료 날짜를 더할 수 있습니다. 폴더 링크는 업로드와 편집도 허용해 여러 사람이 한곳에 파일을 더하고 바꿀 수 있습니다."
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[0].sources[0]": {
+      "h": "57f26a903d09",
+      "t": "파일 공유 관련 Nextcloud 안내"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].q": {
+      "h": "74a35f4f88a0",
+      "t": "Nextcloud는 평소에 어떤가요?"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].a": {
+      "h": "ac52d9f279bc",
+      "t": "**대부분 브라우저에서 할 수 있습니다.** 설치할 것 없이 거기서 파일을 열고 만들고 검색할 수 있고 컴퓨터와 휴대폰 앱이 폴더를 동기화합니다. 계정은 자체 서버에 살거나 맡긴 호스팅 회사 서버에 삽니다."
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].sources[0]": {
+      "h": "7da98a25fa4b",
+      "t": "웹 인터페이스 사용 관련 Nextcloud 안내"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].sources[1]": {
+      "h": "02928c352406",
+      "t": "Nextcloud 다운로드 페이지"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].q": {
+      "h": "156331f5e7bc",
+      "t": "Nextcloud 파일은 얼마나 안전한가요?"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].a": {
+      "h": "0836b3bd833e",
+      "t": "**실수는 되돌리기 쉽지만 서버 자체는 책임이 있습니다.** 지운 파일은 복원할 수 있는 휴지통에 기다리고 서버는 바꾼 파일의 이전 버전을 Versions 탭에 둡니다. 서버가 고장나면 아무것도 도움이 안 되니 백업도 하세요."
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].sources[0]": {
+      "h": "7c26cbcafeb1",
+      "t": "지운 파일 관련 Nextcloud 안내"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].sources[1]": {
+      "h": "2768185d03c9",
+      "t": "버전 관리 관련 Nextcloud 안내"
+    },
+    "alt:dropbox:app:syncthing.intro": {
+      "h": "dae8eb741103",
+      "t": "Syncthing은 고른 기기에서 폴더를 동기화하는 무료 오픈 소스 앱입니다."
+    },
+    "alt:dropbox:app:syncthing.good": {
+      "h": "701734c360af",
+      "t": "**드라이브가 저장 한도를 정합니다.** 폴더마다 어떤 기기가 받을지 고르고 변경을 받지 않고 보내기만 하지 않게 할 수도 있습니다."
+    },
+    "alt:dropbox:app:syncthing.bad": {
+      "h": "4b15a6c158ed",
+      "t": "**기기 두 대가 함께 온라인이어야 동기화됩니다.** 노트북을 너무 빨리 닫으면 변경이 기다립니다. Syncthing에는 고객에게 보낼 다운로드 링크가 없습니다."
+    },
+    "alt:dropbox:app:syncthing.rev.intro": {
+      "h": "a7d29a4bc58a",
+      "t": "**Syncthing은 자기 컴퓨터를 맞추는 데는 좋은 Dropbox 대체제지만 다른 사람과 파일을 공유하는 데는 아닙니다.**"
+    },
+    "alt:dropbox:app:syncthing.rev.good[0]": {
+      "h": "19ca86469028",
+      "t": "**파일이 기기에 남습니다.** Syncthing은 릴레이가 데이터를 전달해야 할 때도 전송을 암호화한다고 말합니다."
+    },
+    "alt:dropbox:app:syncthing.rev.good[1]": {
+      "h": "72525c5e3834",
+      "t": "**저장 구독이 없습니다.** 드라이브가 한도를 정합니다. 사진 라이브러리를 데스크톱과 공유하고 공간이 빠듯하면 노트북에서 빼 두세요."
+    },
+    "alt:dropbox:app:syncthing.rev.good[2]": {
+      "h": "8446251b0f4d",
+      "t": "**집 서버가 사본을 가까이 둘 수 있습니다.** 한 사람은 집 서버를 켜 두고 약 십 년간 Linux, Mac, Android에서 비밀번호 데이터베이스를 동기화했다고 설명합니다."
+    },
+    "alt:dropbox:app:syncthing.rev.bad[0]": {
+      "h": "77eac7a206ec",
+      "t": "**컴퓨터 두 대에서는 둘 다 함께 온라인이어야 합니다.** 한 사용자가 설명하듯 두 컴퓨터가 동시에 켜지는 일이 드물다면 항상 켜 둘 집 서버가 도움이 될 수 있습니다."
+    },
+    "alt:dropbox:app:syncthing.rev.bad[1]": {
+      "h": "fc278a54da79",
+      "t": "**공유하려면 링크 보내기보다 더 필요합니다.** 상대는 호환 앱과 당신의 기기와 페어링한 기기가 필요합니다."
+    },
+    "alt:dropbox:app:syncthing.rev.bad[2]": {
+      "h": "965e46a61806",
+      "t": "**파일 복구를 설정해야 합니다.** 필요하기 전에 받는 기기에서 각 폴더 버전 관리를 켜세요. 그 기기에서 삭제하면 자체 버전 기록에 들어가지는 않습니다."
+    },
+    "alt:dropbox:app:syncthing.rev.q[0].text": {
+      "h": "891960efcdfa",
+      "t": "제가 쓰는 방식으로는 Dropbox 쓰던 방식의 1:1 대체제입니다. 정기 스냅샷 백업을 받는 든든한 중앙 사본과 함께 서로 다른 기계에서 계속 동기화되는 파일 디렉터리죠."
+    },
+    "alt:dropbox:app:syncthing.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:dropbox:app:syncthing.rev.q[1].text": {
+      "h": "b4c6cccdc1cb",
+      "t": "참고로 Syncthing은 놀라운 소프트웨어입니다. 다른 기기 모든 것을 중앙 PC로 동기화하고 거기서 백업을 합니다."
+    },
+    "alt:dropbox:app:syncthing.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:dropbox:app:syncthing.rev.q[2].text": {
+      "h": "a443b6822f94",
+      "t": "완벽하지는 않고 직접 관리할 중앙 서버가 거의 필요합니다"
+    },
+    "alt:dropbox:app:syncthing.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:dropbox:app:syncthing.rev.q[3].text": {
+      "h": "bd71ea1617cb",
+      "t": "반전: SyncThing에서 iCloud Drive보다 동기화 충돌이 훨씬 더 많이 납니다."
+    },
+    "alt:dropbox:app:syncthing.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].q": {
+      "h": "645a4c033d55",
+      "t": "Syncthing 설정은 얼마나 어렵나요?"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].a": {
+      "h": "29e6ed3668df",
+      "t": "**Dropbox 로그인보다 단계가 더 많습니다.** Syncthing은 컴퓨터마다 ID를 줍니다. 각 ID를 서로에게 더한 뒤 한 컴퓨터에서 폴더를 공유하고 다른 컴퓨터에서 수락하세요."
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].sources[0]": {
+      "h": "a2630870c61c",
+      "t": "Syncthing 설정 가이드"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].sources[1]": {
+      "h": "41f695662a61",
+      "t": "Syncthing FAQ"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].q": {
+      "h": "e1d4f28445db",
+      "t": "Syncthing이 백업을 대신할 수 있나요?"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].a": {
+      "h": "cc35157bff3a",
+      "t": "**아니요, 실수는 퍼질 수 있습니다.** 삭제가 다른 기기로 전파될 수 있고 각 폴더에 파일 버전 관리를 켜기 전까지는 Dropbox 30일 복원 같은 것이 없습니다. 별도 백업도 두세요."
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
+      "h": "ae2fabfc9216",
+      "t": "백업 관련 Syncthing FAQ"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].sources[1]": {
+      "h": "7351f0c628c2",
+      "t": "파일 버전 관리 관련 Syncthing 안내"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].q": {
+      "h": "fd5fa7bfaf20",
+      "t": "무엇을 어디에 동기화할지 얼마나 제어하나요?"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].a": {
+      "h": "91e87da52498",
+      "t": "**폴더마다 넉넉하게요.** 폴더마다 어떤 기기가 받을지 고르고 .stignore 파일은 그 안의 파일을 건너뜁니다. 받기 전용 폴더는 편집을 되돌리지 않고 업데이트를 받습니다. Mac 한 대의 Syncthing 2.2.0 사본 두 개로 새 초안이 열한 초 뒤에도 다른 사본에 없었습니다. Finder에서 파일을 보고 열 때만 다운로드하는 것은 못하는데 Dropbox 온라인 전용 파일은 됩니다."
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].sources[0]": {
+      "h": "66b21927ef59",
+      "t": "파일 무시 관련 Syncthing 안내"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].sources[1]": {
+      "h": "aadd04d0876d",
+      "t": "온라인 전용 파일 관련 Dropbox 안내"
+    },
+    "alt:dropbox:app:google-drive.intro": {
+      "h": "9ae8e1577783",
+      "t": "Google Drive는 Gmail, Google Photos와 같은 Google 계정에 있는 Google의 온라인 파일 저장소입니다. Google Drive는 아직 시험하지 않았습니다."
+    },
+    "alt:dropbox:app:google-drive.rev.intro": {
+      "h": "872f73a49671",
+      "t": "**서버를 운영하지 않고 누구나 열 링크와 온라인 사본을 원한다면 Google Drive가 맞습니다.**"
+    },
+    "alt:dropbox:app:google-drive.rev.good[0]": {
+      "h": "0bf504a4894a",
+      "t": "**Google 계정이 없어도 파일을 공유할 수 있습니다.** 링크가 있는 누구나를 고르고 접근을 뷰어, 댓글 작성자, 편집자로 설정하세요."
+    },
+    "alt:dropbox:app:google-drive.rev.good[1]": {
+      "h": "70d5827fe573",
+      "t": "**지운 파일과 이전 버전에 두 번째 기회가 있습니다.** 파일은 휴지통에 30일 남아 있다가 영구 삭제되고 그 전에 휴지통에서 복원할 수 있습니다. PDF 같은 업로드 파일은 영원히 보관을 고르지 않는 한 Google이 30일 뒤나 새 버전 100개 뒤에 이전 버전을 지울 수 있습니다."
+    },
+    "alt:dropbox:app:google-drive.rev.good[2]": {
+      "h": "00944f194aa9",
+      "t": "**파일이 열기 전까지 온라인에 남을 수 있습니다.** 데스크톱용 Drive 스트리밍이면 파일이 클라우드에 저장돼 컴퓨터 공간을 거의 쓰지 않습니다. 미러링이면 전체 사본이 컴퓨터에 남아 오프라인에서도 항상 쓸 수 있습니다."
+    },
+    "alt:dropbox:app:google-drive.rev.bad[0]": {
+      "h": "1219543dfb97",
+      "t": "**Linux용 데스크톱 앱이 없습니다.** 데스크톱용 Drive는 64비트 Windows 10 이상과 macOS Ventura 13.0 이상에서 실행됩니다. Linux에서는 데스크톱 버전이 없어 Google이 웹 Drive로 안내합니다."
+    },
+    "alt:dropbox:app:google-drive.rev.bad[1]": {
+      "h": "1470c337afff",
+      "t": "**파일은 보통 폴더 권한을 상속받습니다.** 일부 파일을 제한하려면 접근이 제한된 하위 폴더에 두세요. 공유 드라이브에서는 관리자가 여전히 열 수 있습니다."
+    },
+    "alt:dropbox:app:google-drive.rev.bad[2]": {
+      "h": "3eeb2ec036ee",
+      "t": "**스트리밍 파일도 Google 저장 공간에 포함됩니다.** 컴퓨터에서는 거의 공간을 쓰지 않지만 소유하면 Gmail, Google Photos와 같은 공유 공간에 포함됩니다."
+    },
+    "alt:dropbox:app:google-drive.rev.qa[0].q": {
+      "h": "795c7a4e75f2",
+      "t": "Google Drive 비용은 얼마인가요?"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[0].a": {
+      "h": "7562d1ee6722",
+      "t": "**Gmail, Google Photos와 함께 쓰는 15 GB 저장 공간과 함께 무료입니다.** 미국에서는 100 GB가 월 $1.99입니다. 미국 가격 기준이며 2026년 12월에 확인했습니다."
+    },
+    "alt:dropbox:app:google-drive.rev.qa[0].sources[0]": {
+      "h": "5c4d0ec4ff9b",
+      "t": "Google One 요금제"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[1].q": {
+      "h": "f043ae45e471",
+      "t": "Dropbox 파일을 Drive로 옮기면 어떻게 되나요?"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[1].a": {
+      "h": "10b59c9903ea",
+      "t": "**Dropbox 파일을 다운로드해 Drive로 업로드하세요.** 원본을 지우기 전에 Drive에서 사본 몇 개를 열어 보세요."
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].q": {
+      "h": "a009bda3be20",
+      "t": "다른 사람과 공유하는 파일을 지우면 어떻게 되나요?"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].a": {
+      "h": "904010b83e71",
+      "t": "**소유하면 내 휴지통으로 갑니다.** 영구 삭제할 때까지 협업자는 여전히 보고 댓글을 달거나 사본을 만들 수 있습니다. 파일을 소유하지 않으면 지울 수 없습니다. 공유 폴더에서 제거하면 소유자의 내 Drive로 이동합니다."
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].sources[0]": {
+      "h": "25da600ba666",
+      "t": "Google Drive에서 파일과 폴더 공유와 접근 관리"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].sources[1]": {
+      "h": "86792a6c5c02",
+      "t": "Google Drive에서 지운 파일 복구"
+    },
+    "alt:dropbox:out:nextcloud.action": {
+      "h": "b5676c769a50",
+      "t": "Nextcloud 방문하기"
+    },
+    "alt:dropbox:out:google-drive.action": {
+      "h": "3f0db9e0acb7",
+      "t": "Google Drive 방문하기"
+    },
+    "alt:dropbox:compat.heading": {
+      "h": "6e5da8758c02",
+      "t": "파일을 Nextcloud, Syncthing, Google Drive로 옮길 수 있나요?"
+    },
+    "alt:dropbox:compat.body": {
+      "h": "b9e00950ad01",
+      "t": "**무엇을 취소하기 전에 폴더 하나를 일주일 써 보세요.** Nextcloud에서 링크로 공유한다면 비밀번호와 종료 날짜를 정하세요."
+    },
+    "alt:dropbox:compat.evidence": {
+      "h": "78f21850f4d6",
+      "t": "공개 링크 공유 관련 Nextcloud 안내"
+    },
+    "alt:dropbox:compat.table.takeaway": {
+      "h": "6efee05e9e40",
+      "t": "그들 중 어느 것도 별도 백업을 대신하지 않으니 옮기는 같은 날 하나를 설정하세요."
+    },
+    "alt:dropbox:compat.table.col[0]": {
+      "h": "58854684dff0",
+      "t": "온라인 사본과 링크"
+    },
+    "alt:dropbox:compat.table.col[1]": {
+      "h": "a05dbf669a93",
+      "t": "지운 파일과 이전 버전"
+    },
+    "alt:dropbox:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "기대할 수 있는 것"
+    },
+    "alt:dropbox:compat.table.row[0].c[0]": {
+      "h": "acf952879656",
+      "t": "온라인, 링크 공유"
+    },
+    "alt:dropbox:compat.table.row[0].c[1]": {
+      "h": "b4ab15e0e8ee",
+      "t": "Basic에서 30일"
+    },
+    "alt:dropbox:compat.table.row[0].c[2]": {
+      "h": "f1dec0770861",
+      "t": "무료 Basic 공간은 2 GB로 제한됩니다. 지운 파일은 기간 안에 웹에서 복원할 수 있습니다."
+    },
+    "alt:dropbox:compat.table.row[1].c[0]": {
+      "h": "e40c763cfc2d",
+      "t": "온라인 사본이나 링크 없음"
+    },
+    "alt:dropbox:compat.table.row[1].c[1]": {
+      "h": "940d4106a69b",
+      "t": "직접 켜는 버전 관리"
+    },
+    "alt:dropbox:compat.table.row[1].c[2]": {
+      "h": "4217a464d71b",
+      "t": "둘 다 온라인일 때만 기기가 동기화됩니다. 삭제가 다른 기기로 퍼질 수 있으니 받는 기기에서 그 폴더 버전 관리를 켜 복구 사본을 두세요."
+    },
+    "alt:dropbox:compat.table.row[2].c[0]": {
+      "h": "0d7be2a602a6",
+      "t": "자체 서버에"
+    },
+    "alt:dropbox:compat.table.row[2].c[1]": {
+      "h": "b69368f956b4",
+      "t": "휴지통과 버전"
+    },
+    "alt:dropbox:compat.table.row[2].c[2]": {
+      "h": "2f153c2a7a04",
+      "t": "서버를 집에서 운영하거나 호스팅 회사를 냅니다. 공개 링크는 계정이 필요 없습니다. Nextcloud 매뉴얼에 따르면 Android 양방향 동기화는 아직 폴더를 완전히 맞추지 못합니다."
+    },
+    "alt:dropbox:compat.table.row[3].c[0]": {
+      "h": "2afc7a33b385",
+      "t": "온라인 사본, 링크 공유"
+    },
+    "alt:dropbox:compat.table.row[3].c[1]": {
+      "h": "41afcaa183ab",
+      "t": "휴지통에 30일"
+    },
+    "alt:dropbox:compat.table.row[3].c[2]": {
+      "h": "d4da6ac9d83e",
+      "t": "스트리밍 파일은 소유하면 Google 저장 공간에 여전히 포함됩니다. 지운 파일은 휴지통에 30일 남았다가 영구 삭제됩니다. 그 전에 휴지통에서 복원하세요."
+    },
+    "orig:dropbox:plans": {
+      "h": "6330249a3be0",
+      "t": "Dropbox는 Basic에 2 GB 무료를 제시합니다. 한 사람 기준 Plus에는 정기 미국 가격 월 $11.99나 연 단위 결제 월 $9.99로 2 TB가 포함됩니다. 2026년 12월에 확인했습니다."
+    },
+    "orig:dropbox:guideLink": {
+      "h": "890f04dc57b5",
+      "t": "최고의 Dropbox 대안"
+    },
+    "orig:dropbox:slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "팀 폴더, 분홍 히비스커스 사진, PDF가 있는 웹 브라우저의 Dropbox 폴더"
+    },
+    "orig:dropbox:slides[1].alt": {
+      "h": "57d991258527",
+      "t": "공간을 비우려고 폴더를 온라인으로 옮기는 Mac의 Dropbox"
+    },
+    "orig:dropbox:slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "오른쪽 클릭으로 공유하는 Dropbox"
+    },
+    "orig:dropbox:slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "지운 파일을 되돌리는 Dropbox"
+    },
+    "cmp:dropbox:gridIntro": {
+      "h": "304eebc29cf5",
+      "t": "Dropbox, Syncthing, Nextcloud 모두 컴퓨터 간 파일을 맞추고 오프라인에서 작동합니다. **Nextcloud는 링크와 온라인 사본에서 Dropbox에 가장 가깝지만** 서버를 운영하거나 호스팅 회사를 내어 두어야 합니다. Syncthing은 개인 정보와 공간에서 앞서고 운영할 서버가 없습니다. Google Drive는 아직 기능별 비교를 하지 않아 이 표에 없습니다."
+    },
+    "cmp:dropbox:takeaway": {
+      "h": "d60200215cf0",
+      "t": "고객이 매일 링크를 열고 빌린 컴퓨터에서 일하며 모든 것을 맡기고 싶다면 Dropbox에 머무세요.\n\nDropbox 스타일 링크와 온라인 사본을 원하고 서버를 직접 운영하거나 호스팅 회사에 월별로 낼 수 있다면 Nextcloud를 고르세요. 소프트웨어는 무료지만 서버는 아닙니다. 앱 및 모드에 없습니다.\n\n대부분 당신과 당신 컴퓨터만 쓰고 개인 정보가 가장 중요하며 집 무언가가 켜져 있을 수 있다면 Syncthing을 고르세요. 서버가 필요 없습니다.\n\n맞으면 둘을 다 쓰세요. **공유하는 파일은 Nextcloud로, 자기 컴퓨터 사이 무거운 폴더는 Syncthing으로요.**"
+    },
+    "cmp:dropbox:method": {
+      "h": "c5a716de9fe0",
+      "t": "7월, 8월, 9월에 파일 동기화 앱이 바뀌었는지 확인하지 못해 Dropbox 개발 등급을 제외했습니다.\n\n2026년 12월 마지막 업데이트입니다. 기능 표는 Dropbox 도움말과 가격 페이지, Syncthing과 Nextcloud 문서를 기반으로 하고 2026년 12월 24일에 읽었습니다. Dropbox에서 확인할 수 없어 공유 폴더에서 작업하고 파일 검색은 기능 표에서 제외했습니다. 사진을 찍으려고 Nextcloud 35.0.4를 두 번 실행했습니다. 답은 제작자 매뉴얼에서 왔습니다. 기기가 오프라인일 때나 두 사람이 같은 파일을 편집할 때는 사용자 보고서를 참고했습니다."
+    },
+    "cmp:dropbox:row:a-copy-online-even-with-your-computers-off.note": {
+      "h": "ce759ac03456",
+      "t": "Nextcloud: 네, 고른 서버에서요. 그 서버를 켜 두거나 호스팅 회사에 맡기세요."
+    },
+    "cmp:dropbox:row:a-download-link-for-anyone.note": {
+      "h": "ce33ae2cac35",
+      "t": "Syncthing은 페어링한 기기 사이 폴더를 공유합니다. 고객은 링크를 여는 것만으로 파일을 다운로드할 수 없습니다. Nextcloud: 공개 링크는 누구나 자기 서버 계정 없이 보고 다운로드하게 합니다."
+    },
+    "cmp:dropbox:row:work-offline.note": {
+      "h": "63173d252035",
+      "t": "Syncthing은 로컬 사본을 둡니다. 오프라인에서 작업하고 기기가 다시 연결되면 변경을 동기화할 수 있습니다. Nextcloud: 다운로드해 둔 파일은 오프라인에서도 쓸 수 있고 클래식 동기화는 로컬 사본을 둡니다."
+    },
+    "cmp:dropbox:row:earlier-versions-and-deleted-files.note": {
+      "h": "c65f408bde66",
+      "t": "Dropbox: Basic에서 30일입니다. Syncthing: 켜면 다른 기기에서 온 변경만 저장합니다. Nextcloud: 지운 파일은 복원할 수 있는 휴지통으로 가고 서버는 바꾼 파일 이전 버전을 둡니다."
+    },
+    "cmp:dropbox:row:share-without-letting-others-make-changes.note": {
+      "h": "47414f8c9307",
+      "t": "Syncthing: 페어링한 기기 변경을 자기 사본에서 막으려면 폴더를 보내기 전용으로 설정하세요. Nextcloud: 공개 폴더 링크는 보고 다운로드만 되게 읽기 전용으로 할 수 있습니다."
+    },
+    "cmp:dropbox:row:files-that-stay-online-until-you-open-them.note": {
+      "h": "5b921f238598",
+      "t": "Syncthing: 온라인 전용 파일은 없습니다. 별도 Mac 앱인 Synctrain은 고른 파일만 다운로드하게 합니다. 시험해 보지는 않았습니다. Nextcloud: Mac에서는 File Provider가 파일을 온라인으로 보여 주고 열 때 다운로드합니다. 클래식 동기화는 고른 폴더를 복사합니다."
+    },
+    "cmp:dropbox:row:choose-what-each-computer-keeps.note": {
+      "h": "2429ade69a87",
+      "t": "Syncthing: 규칙 목록으로요. Nextcloud: 컴퓨터마다 동기화할 것을 고르거나 Mac에서 File Provider로 열기 전까지 파일을 온라인에 두세요."
+    },
+    "cmp:dropbox:row:iphone-and-ipad-app.note": {
+      "h": "bbbb890a3a2b",
+      "t": "Syncthing: 다른 개발자가 만들었습니다. Nextcloud: iPhone과 iPad 앱을 직접 만듭니다."
+    },
+    "cmp:dropbox:row:android-app.note": {
+      "h": "0a27191ae7bc",
+      "t": "Syncthing: 다른 개발자가 만들었습니다. Nextcloud: Android 앱을 만들지만 매뉴얼에 따르면 Android 양방향 동기화는 아직 완전히 구현되지 않았습니다."
+    },
+    "cmp:dropbox:row:straight-across-your-home-or-office-network.note": {
+      "h": "48c573aed9da",
+      "t": "Dropbox: Dropbox가 권하는 Mac 버전에는 없습니다. Nextcloud: 컴퓨터가 서로 직접이 아니라 서버와 동기화합니다. 집 서버는 그 전송을 네트워크 안에 둡니다."
+    },
+    "cmp:dropbox:row:no-storage-limit.note": {
+      "h": "df52dd2d44c9",
+      "t": "Nextcloud: 자체 서버에서는 디스크가 한도를 정하고 관리자가 계정 크기 한도인 할당량을 정할 수 있습니다. 호스팅 회사에서는 그 요금제가 한도를 정합니다."
+    },
+    "cmp:dropbox:row:files-stay-off-a-companys-servers.note": {
+      "h": "3a6f9b179aaf",
+      "t": "Nextcloud: 직접 운영하는 서버에서는 파일이 Nextcloud 서버에서 떨어져 남습니다. 호스팅 회사에서는 그 회사가 대신 듭니다."
+    },
+    "cmp:dropbox:fb[0].love": {
+      "h": "837603795218",
+      "t": "**그냥 작동합니다.** 파일이 어디서나 나타나고 사람들이 파일을 잃지 않게 믿습니다."
+    },
+    "cmp:dropbox:fb[0].miss": {
+      "h": "3bc8b6ba4951",
+      "t": "**더 단순한 앱.** 일부는 부풀었다고 느끼고 작은 파일이 엄청 많은 폴더는 오래 걸릴 수 있습니다."
+    },
+    "cmp:dropbox:fb[0].q[0].text": {
+      "h": "df95d00c141e",
+      "t": "지연이 엄청 낮은 동기화이고 데이터를 잃은 적이 없습니다"
+    },
+    "cmp:dropbox:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:dropbox:fb[0].q[1].text": {
+      "h": "92ce70f646a4",
+      "t": "우리 조직 밖 공유는 Dropbox가 훨씬 쉽고 신뢰할 만합니다"
+    },
+    "cmp:dropbox:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:dropbox:fb[0].q[2].text": {
+      "h": "dd7acf0ad2d5",
+      "t": "새 기능과 기업 공유 도구에 대해 계속 떠들어 댑니다"
+    },
+    "cmp:dropbox:fb[0].q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:dropbox:fb[0].q[3].text": {
+      "h": "c6190689a943",
+      "t": "작은 파일이 많으면 동기화가 기어갑니다"
+    },
+    "cmp:dropbox:fb[0].q[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:dropbox:fb[1].love": {
+      "h": "3de0dc244df9",
+      "t": "**수년간 조용한 서비스.** 여러 사람이 문제 없이 수년간 켜 두고 있습니다."
+    },
+    "cmp:dropbox:fb[1].miss": {
+      "h": "da1370d6a565",
+      "t": "**기기 잠잘 때 빈틈을 채울 무언가.** 두 곳에서 같은 노트를 편집하면 정리할 사본이 하나 더 남을 수도 있습니다."
+    },
+    "cmp:dropbox:fb[1].q[0].text": {
+      "h": "dcccd8729c1d",
+      "t": "약 10년째 쓰는데 정말 잘 작동합니다"
+    },
+    "cmp:dropbox:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:dropbox:fb[1].q[1].text": {
+      "h": "43370c902bd6",
+      "t": "직접 관리할 중앙 서버가 거의 필요합니다"
+    },
+    "cmp:dropbox:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:dropbox:fb[1].q[2].text": {
+      "h": "7abda04219a6",
+      "t": "규칙적인 충돌이 있는데 그냥 수동으로 처리합니다"
+    },
+    "cmp:dropbox:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:dropbox:qa[0][0]": {
+      "h": "c7ec3efb5d32",
+      "t": "각각에서 제 파일은 얼마나 안전한가요?"
+    },
+    "cmp:dropbox:qa[0][1]": {
+      "h": "fc1e777d1ccc",
+      "t": "Dropbox는 **무료 Basic 요금제가 지운 파일을 30일 보관한다고 말합니다.** Nextcloud는 지운 파일을 휴지통에 두고 이전 버전을 서버에 둡니다.\n\nSyncthing 가이드는 **사진을 지우면 다른 컴퓨터에서도 사라질 수 있다**고 경고합니다. 버전 관리가 켜져 있으면 삭제가 닿은 기기에서 복구 사본을 찾으세요. 파일을 지운 기기에서는 하나도 저장하지 않습니다.\n\n그들 중 어느 것도 별도 백업을 대신하지 않습니다."
+    },
+    "cmp:dropbox:qa[0][2]": {
+      "h": "0edef0b8bde2",
+      "t": "파일 버전 관리 가이드"
+    },
+    "cmp:dropbox:qa[1][0]": {
+      "h": "6a41d0e53ad1",
+      "t": "비용은 얼마인가요?"
+    },
+    "cmp:dropbox:qa[1][1]": {
+      "h": "00672e98f018",
+      "t": "Dropbox Basic은 2 GB와 함께 무료입니다. Plus는 한 사람 기준 2 TB이며 연 단위 결제 시 월 US$9.99, 월간 결제 시 US$11.99입니다.\n\nSyncthing은 어떤 용도든 무료입니다. **실제 비용은 항상 켜 둘 컴퓨터입니다.** 기기가 어느 시간에든 따라잡게 하고 싶다면요. 낡은 노트북이나 작은 집 서버로 충분합니다.\n\nNextcloud 소프트웨어는 무료지만 **서버 비용은 여전히 냅니다.** 집에서 항상 켜 둘 컴퓨터나 월과 쓰는 공간으로 요금을 받는 호스팅 회사입니다. Nextcloud 자체 Enterprise 지원은 사용자 100명 기준 사용자당 연 71.29유로부터 시작합니다. 대부분 집에서는 필요 없습니다."
+    },
+    "cmp:dropbox:qa[1][2]": {
+      "h": "a62e4e48c125",
+      "t": "Dropbox 요금제"
+    },
+    "cmp:dropbox:qa[2][0]": {
+      "h": "b450859eba0b",
+      "t": "다른 컴퓨터가 꺼져 있어도 Syncthing에서 파일을 편집할 수 있나요?"
+    },
+    "cmp:dropbox:qa[2][1]": {
+      "h": "4d1881f2afe4",
+      "t": "네. 로컬 사본을 편집할 수 있습니다. 컴퓨터 두 대만 있으면 Syncthing은 둘 다 연결될 때까지 편집 전달을 기다립니다."
+    },
+    "cmp:dropbox:qa[2][2]": {
+      "h": "41f695662a61",
+      "t": "Syncthing FAQ"
+    },
+    "cmp:dropbox:qa[3][0]": {
+      "h": "242d111ead44",
+      "t": "Syncthing으로 누군가에게 파일을 보낼 수 있나요?"
+    },
+    "cmp:dropbox:qa[3][1]": {
+      "h": "fae766d6f4d2",
+      "t": "둘 다 서로 기기 ID를 더하고 먼저 폴더를 공유합니다. 일회성 파일은 Dropbox 링크가 받는 사람 단계를 아껴 줍니다."
+    },
+    "cmp:dropbox:qa[3][2]": {
+      "h": "a2630870c61c",
+      "t": "Syncthing 설정 가이드"
+    },
+    "cmp:dropbox:qa[4][0]": {
+      "h": "f6766e123fa9",
+      "t": "다른 사람이 제 Syncthing 파일을 볼 수 있나요?"
+    },
+    "cmp:dropbox:qa[4][1]": {
+      "h": "618ca1a8c7e5",
+      "t": "Syncthing은 전송을 암호화하고 승인한 기기와만 폴더를 공유합니다. 로컬 사본 접근 권한이 있는 사람은 여전히 읽을 수 있습니다."
+    },
+    "cmp:dropbox:qa[4][2]": {
+      "h": "9744de5953a8",
+      "t": "Syncthing"
+    },
+    "cmp:dropbox:qa[5][0]": {
+      "h": "96e3eb691d7a",
+      "t": "Syncthing용 iPhone 앱이 있나요?"
+    },
+    "cmp:dropbox:qa[5][1]": {
+      "h": "0213d27f0208",
+      "t": "Syncthing 공식은 없습니다. 다른 개발자의 Synctrain이 Syncthing과 작동하지만 iPhone은 앱이 백그라운드에서 하는 일을 제한하니 가끔 열 것으로 기대하세요. Nextcloud는 자체 iPhone과 iPad 앱을 만듭니다."
+    },
+    "cmp:dropbox:qa[5][2]": {
+      "h": "73efabd370a7",
+      "t": "커뮤니티 앱 목록"
+    },
+    "cmp:dropbox:qa[6][0]": {
+      "h": "872f24ea5c62",
+      "t": "기기 두 대에서 같은 파일을 편집하면 Syncthing에서 어떻게 되나요?"
+    },
+    "cmp:dropbox:qa[6][1]": {
+      "h": "6850833b03e4",
+      "t": "Syncthing은 사본 둘 다를 두고 하나 파일 이름에 \"sync-conflict\"를 넣습니다. 둘을 비교해 어떤 변경을 둘지 정하세요."
+    },
+    "cmp:dropbox:qa[6][2]": {
+      "h": "116868e8f436",
+      "t": "Syncthing이 충돌을 처리하는 방법"
+    },
+    "cmp:dropbox:qa[7][0]": {
+      "h": "fc2de2cd9c76",
+      "t": "Syncthing으로 어떻게 옮기나요?"
+    },
+    "cmp:dropbox:qa[7][1]": {
+      "h": "9914fdbe6184",
+      "t": "폴더 하나로 먼저 시도하세요. 오프라인으로 쓸 수 있게 만들고 Dropbox 폴더에서 꺼내 복사해 컴퓨터 둘 사이 Syncthing으로 공유하고 무엇도 취소하기 전에 일주일 써 보세요. 대신 Nextcloud로 옮기려면 서버 폴더에 사본을 두고 거기서 공유하세요."
+    },
+    "cmp:dropbox:qa[7][2]": {
+      "h": "e660a749f026",
+      "t": "Syncthing 문서"
+    },
+    "cmp:dropbox:qa[8][0]": {
+      "h": "436f56a0fc56",
+      "t": "Nextcloud는 무엇이고 서버가 필요하나요?"
+    },
+    "cmp:dropbox:qa[8][1]": {
+      "h": "3d219d899d23",
+      "t": "Nextcloud는 서버 프로그램에 컴퓨터와 휴대폰 앱을 더한 것입니다. 서버가 파일을 들고 있어 컴퓨터가 꺼져 있어도 거기 있습니다. 집 컴퓨터에서 서버를 운영하거나 호스팅 회사에 맡겨 운영하게 할 수 있습니다. 서버가 없으면 데스크톱 앱이 동기화할 곳이 없습니다."
+    },
+    "cmp:dropbox:qa[8][2]": {
+      "h": "937907534487",
+      "t": "데스크톱과 모바일 클라이언트 사용 관련 Nextcloud 안내"
+    },
+    "cmp:dropbox:qa[9][0]": {
+      "h": "95c4d629d2a9",
+      "t": "Nextcloud를 쓰려면 계정이 필요하나요?"
+    },
+    "cmp:dropbox:qa[9][1]": {
+      "h": "d8c7d41406c9",
+      "t": "아니요. 자체 서버나 호스팅 회사 서버에 계정을 만듭니다. 공개 링크를 보내는 사람은 계정이 전혀 필요 없습니다."
+    },
+    "cmp:dropbox:qa[9][2]": {
+      "h": "78f21850f4d6",
+      "t": "공개 링크 공유 관련 Nextcloud 안내"
+    },
+    "gr:alternatives/dropbox:Dropbox:Compatibility.s": {
+      "h": "2f4796d1113b",
+      "t": "세 앱 모두 기존 파일을 동기화합니다. 공유 링크, 이전 버전, 설정이 얼마나 잘 넘어오는지는 테스트하지 않았습니다."
+    },
+    "gr:alternatives/dropbox:Dropbox:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/dropbox:Dropbox:Development.s": {
+      "h": "f04d0fbcb79c",
+      "t": "Dropbox 출시 노트에는 웹사이트와 관리 도구 변경이 포함돼 데스크톱 동기화 앱 업데이트 1년치는 확인하지 못했습니다."
+    },
+    "gr:alternatives/dropbox:Dropbox:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "gr:alternatives/dropbox:Dropbox:Performance.s": {
+      "h": "648f5c34cbce",
+      "t": "Dropbox는 서버를 거쳐 파일을 보내고 Syncthing은 기기 사이 직접 보낼 수 있어 네트워크 경로가 결과에 영향을 줍니다."
+    },
+    "gr:alternatives/dropbox:Dropbox:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트 불가"
+    },
+    "gr:alternatives/dropbox:Syncthing:Compatibility.s": {
+      "h": "2f4796d1113b",
+      "t": "세 앱 모두 기존 파일을 동기화합니다. 공유 링크, 이전 버전, 설정이 얼마나 잘 넘어오는지는 테스트하지 않았습니다."
+    },
+    "gr:alternatives/dropbox:Syncthing:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/dropbox:Syncthing:Performance.s": {
+      "h": "648f5c34cbce",
+      "t": "Dropbox는 서버를 거쳐 파일을 보내고 Syncthing은 기기 사이 직접 보낼 수 있어 네트워크 경로가 결과에 영향을 줍니다."
+    },
+    "gr:alternatives/dropbox:Syncthing:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트 불가"
+    },
+    "gr:alternatives/dropbox:Nextcloud:Compatibility.s": {
+      "h": "2f4796d1113b",
+      "t": "세 앱 모두 기존 파일을 동기화합니다. 공유 링크, 이전 버전, 설정이 얼마나 잘 넘어오는지는 테스트하지 않았습니다."
+    },
+    "gr:alternatives/dropbox:Nextcloud:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/dropbox:Nextcloud:Performance.s": {
+      "h": "e2e4acb7e987",
+      "t": "동기화 시간이 대부분 서버와 인터넷 연결을 잴 것이라 Nextcloud 시간을 재지 않았습니다."
+    },
+    "gr:alternatives/dropbox:Nextcloud:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/dropbox:Nextcloud:User feedback.s": {
+      "h": "b68ebfa7ed80",
+      "t": "Nextcloud 사용자 피드백 등급에 필요한 직접 경험 의견 40개를 아직 확인하지 못했습니다."
+    },
+    "gr:alternatives/dropbox:Nextcloud:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서 부족"
+    }
+  }
+}

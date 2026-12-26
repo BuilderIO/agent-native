@@ -1,0 +1,380 @@
+{
+  "units": {
+    "rev:mail:title": {
+      "h": "d0f478912613",
+      "t": "Avis sur Agent-Native Mail 2027 : peut-il remplacer la boîte de réception Gmail ?"
+    },
+    "rev:mail:desc": {
+      "h": "e387b69b7230",
+      "t": "Agent-Native Mail offre une boîte de réception plus épurée pour le compte Gmail que vous utilisez déjà, et vous pouvez parcourir les conversations au clavier. Découvrez ce qu’il peut faire ou non par rapport à Gmail."
+    },
+    "rev:mail:edition": {
+      "h": "e02841abb056",
+      "t": "Évalué en décembre 2026 · Alpha · Version web"
+    },
+    "rev:mail:v.intro": {
+      "h": "29c3f906b3ba",
+      "t": "**Essayez Agent-Native Mail si vous souhaitez une vue plus simple d’un seul compte Gmail.** Vous pouvez garder votre adresse, mais connecter une autre application signifie lui donner accès à vos e-mails.\n\nNous créons Agent-Native Mail.\n\nCet avis porte sur la nouvelle application web, distincte de l’ancienne version open source. Il s’appuie sur notre fiche et sur des exemples publiés."
+    },
+    "rev:mail:v.good[0]": {
+      "h": "b9e5fbe29f28",
+      "t": "**Vous pouvez conserver votre adresse.** Notre page Mail indique que vous pouvez utiliser le compte Gmail que vous avez déjà."
+    },
+    "rev:mail:v.good[1]": {
+      "h": "70738c709809",
+      "t": "**Vous pouvez tout faire au clavier.** Notre fiche indique que vous pouvez parcourir les conversations au clavier et voir le fil pendant que vous répondez."
+    },
+    "rev:mail:v.bad[0]": {
+      "h": "9ef6f9cfcc00",
+      "t": "**Il ne remplacera peut-être pas l’application Gmail sur votre téléphone.** Nous n’avons pas confirmé l’existence d’une application mobile, la consultation hors connexion ni la gestion de plusieurs comptes dans une même liste."
+    },
+    "rev:mail:v.bad[1]": {
+      "h": "3002039e8972",
+      "t": "**La déconnexion ne supprime pas les données stockées.** En retirant son accès dans votre compte Google, vous l’empêchez de lire vos e-mails."
+    },
+    "rev:mail:v.bad[2]": {
+      "h": "a3daeebce549",
+      "t": "**Les e-mails stockés restent là jusqu’à ce que vous en demandiez la suppression.** La politique de confidentialité précise que vous devez en faire la demande pour supprimer les données déjà stockées."
+    },
+    "rev:mail:choice": {
+      "h": "fca984d77133",
+      "t": "Une boîte de réception gratuite en accès anticipé pour le compte Gmail que vous avez déjà"
+    },
+    "rev:mail:reason": {
+      "h": "db4436b41b34",
+      "t": "**Il fonctionne avec le compte Gmail que vous avez déjà, et vous pouvez donc continuer à utiliser Gmail à ses côtés.** Un compte, une liste plus épurée et des conversations que vous pouvez parcourir au clavier."
+    },
+    "rev:mail:win.alt": {
+      "h": "474389cc801d",
+      "t": "Agent-Native Mail avec le mod Priority Inbox, affichant les onglets All, Important, Other et Studio au-dessus de messages fictifs classés par priorité élevée, moyenne et faible"
+    },
+    "rev:mail:slides[0].alt": {
+      "h": "c81159ba8829",
+      "t": "Une réponse dans Agent-Native Mail, avec une liste indiquant qu’une des trois questions est restée sans réponse"
+    },
+    "rev:mail:slides[0].caption": {
+      "h": "2c4be0a54110",
+      "t": "Présenté avec notre mod Unanswered questions."
+    },
+    "rev:mail:headline": {
+      "h": "aaec1702d1d7",
+      "t": "À quoi ressemble Agent-Native Mail ?"
+    },
+    "rev:mail:body": {
+      "h": "a63ca0f726a8",
+      "t": "**L’interface vous semblera plus épurée que Gmail : une ligne par conversation, dans le compte que vous utilisez déjà.** Le mod Priority Inbox, en option, est conçu pour regrouper les messages par importance.\n\nSi vous préférez lire un message à côté de la liste, Gmail propose déjà cette option."
+    },
+    "rev:mail:result": {
+      "h": "b5a77cc73b6b",
+      "t": "La connexion de votre compte Google donne à l’application accès à vos e-mails. S’il s’agit d’un compte professionnel ou scolaire, vérifiez que les applications externes sont autorisées à les lire."
+    },
+    "rev:mail:snag": {
+      "h": "4b071382206b",
+      "t": "Agent-Native Mail est encore en alpha. Gardez Gmail sur votre téléphone et vérifiez d’abord vos messages là-bas si l’un d’eux semble manquer."
+    },
+    "rev:mail:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:mail:tradeoff": {
+      "h": "b6b741fb02ad",
+      "t": "**Gmail propose des filtres, un volet de lecture, ses propres applications mobiles et la consultation hors connexion dans Chrome.** Certaines de ces options doivent être activées. Gmail résume aussi gratuitement les longues conversations dans certaines langues.\n\nUn point d’interrogation pour Agent-Native Mail signifie que nous n’avons pas confirmé cette fonctionnalité. Les informations sur Gmail proviennent des pages d’aide de Google."
+    },
+    "rev:mail:takeaway": {
+      "h": "ce88737ee5b3",
+      "t": "**Essayez Agent-Native Mail si vous avez un seul compte Gmail, trouvez Gmail trop chargé et aimez tester de nouveaux outils.** Commencez avec un compte Gmail secondaire si vous en avez un, et gardez Gmail ouvert à côté pendant que vous vous faites une idée.\n\n**Gardez Gmail si vous devez réunir plusieurs comptes sur votre téléphone, consulter vos e-mails hors connexion ou utiliser une application mobile.** Nous n’avons confirmé aucun de ces points ici. Gardez aussi Gmail si vous avez des e-mails que vous ne voudriez pas confier à une autre entreprise.\n\nSi ce qui vous dérange, c’est l’IA dans Gmail, essayez de la désactiver dans les paramètres de Gmail avant de changer d’outil."
+    },
+    "rev:mail:feedback": {
+      "h": "e1094845505b",
+      "t": "Builder.io crée Agent-Native Mail et gère ce site. Trop de fonctionnalités du tableau restent inconnues ; elles ne sont donc pas encore évaluées.\n\nLes images montrent comment les mods Split Reading Pane et Priority Inbox modifient la boîte de réception. Nous n’avons pas essayé ces mods. Nous évaluons nos propres applications selon les mêmes critères que les autres. Les descriptions des fonctionnalités de Gmail proviennent des pages d’aide de Google. Le gros plan du mod Unanswered questions est recadré à partir de notre propre image et montre des e-mails fictifs."
+    },
+    "rev:mail:method[0][0]": {
+      "h": "758d614867c4",
+      "t": "Nous avons retiré la note de Développement de Gmail, car les articles de blog, les mises à jour mobiles et un déploiement limité ne donnent pas un historique complet des versions web."
+    },
+    "rev:mail:method[1][0]": {
+      "h": "eb8d6e4784bf",
+      "t": "Nous avons consulté sa fiche dans Apps & Mods et nos images publiées des mods. Nous n’avons pas essayé ces mods."
+    },
+    "rev:mail:method[2][0]": {
+      "h": "a24f4c84bbc4",
+      "t": "Les deux applications ouvrent la même boîte mail. Nous n’avons pas vérifié si les règles, les signatures et les paramètres sont bien transférés ; nous n’attribuons donc pas de note de Compatibilité."
+    },
+    "rev:mail:method[3][0]": {
+      "h": "78960f8bb682",
+      "t": "Un modèle Gemini a aidé à classer les avis des utilisateurs sur cette page. Son créateur, Google, est aussi le créateur de Gmail."
+    },
+    "rev:mail:method[4][0]": {
+      "h": "fcf0be1bb081",
+      "t": "Gmail est une marque déposée de Google LLC. Cet avis n’est ni approuvé par Google ni affilié à Google de quelque manière que ce soit."
+    },
+    "rev:mail:compat.heading": {
+      "h": "3f6d8008a5d6",
+      "t": "Agent-Native Mail fonctionne-t-il avec Outlook ou plusieurs comptes ?"
+    },
+    "rev:mail:compat.body": {
+      "h": "b7cb0b96583a",
+      "t": "**Si le compte appartient à votre entreprise ou à votre établissement scolaire, vérifiez d’abord si les applications externes sont autorisées à le lire.** L’application Gmail sur téléphone affiche déjà plusieurs comptes ensemble, et Thunderbird peut les réunir dans une seule boîte de réception sur ordinateur."
+    },
+    "rev:mail:compat.evidence": {
+      "h": "1390b993510e",
+      "t": "Comment ajouter d’autres comptes à l’application Gmail"
+    },
+    "rev:mail:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Ce que vous gardez"
+    },
+    "rev:mail:compat.table.takeaway": {
+      "h": "bf915d2384a4",
+      "t": "Gardez Gmail ouvert à côté pendant que vous vous décidez, surtout pour les e-mails sur téléphone, hors connexion et provenant de plusieurs comptes."
+    },
+    "rev:mail:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Résultat"
+    },
+    "rev:mail:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi s’attendre"
+    },
+    "rev:mail:compat.table.row[0].c[0]": {
+      "h": "4e6c104d9eb4",
+      "t": "Indiqué, pas testé"
+    },
+    "rev:mail:compat.table.row[0].c[1]": {
+      "h": "e24b46481189",
+      "t": "Notre fiche indique que vous pouvez utiliser le compte Gmail que vous avez déjà. Vous pouvez continuer à utiliser Gmail à ses côtés."
+    },
+    "rev:mail:compat.table.row[1].c[0]": {
+      "h": "045a99a97d29",
+      "t": "Gmail uniquement"
+    },
+    "rev:mail:compat.table.row[1].c[1]": {
+      "h": "2ac1200125bc",
+      "t": "La version disponible le 23 décembre 2026 se connecte uniquement à Gmail, pas à Outlook, iCloud ou Yahoo."
+    },
+    "rev:mail:compat.table.row[2].c[0]": {
+      "h": "bc1c29a467ae",
+      "t": "Non confirmé"
+    },
+    "rev:mail:compat.table.row[2].c[1]": {
+      "h": "e7c56b317946",
+      "t": "Nous n’avons pas confirmé qu’il pouvait afficher plusieurs comptes ensemble."
+    },
+    "rev:mail:story:less-noise.heading": {
+      "h": "63aa672585a3",
+      "t": "Comment obtenir rapidement une boîte de réception plus épurée ?"
+    },
+    "rev:mail:story:less-noise.body": {
+      "h": "a2ad77cb67de",
+      "t": "**Commencez par identifier ce qui encombre votre boîte de réception.** S’il s’agit de newsletters ou de notifications des réseaux sociaux, essayez les onglets Promotions et Social de Gmail, ou créez un filtre pour un expéditeur précis.\n\nSi le problème est de repérer les messages qui nécessitent une réponse en priorité, Agent-Native Mail affiche des onglets comme Important et Other.\n\nLe mod Priority Inbox, en option, ajoute les groupes High, Medium et Low. Nous n’avons pas vérifié la qualité du tri sur de vrais e-mails."
+    },
+    "rev:mail:story:less-noise.img[0].alt": {
+      "h": "da5e05e1bf92",
+      "t": "Boîte de réception d’Agent-Native Mail avec des conversations fictives réparties en trois groupes : High, Medium et Low"
+    },
+    "rev:mail:story:missed-questions.heading": {
+      "h": "cb90bddd868c",
+      "t": "Peut-il repérer une question à laquelle j’ai oublié de répondre ?"
+    },
+    "rev:mail:story:missed-questions.body": {
+      "h": "e8e74f89ad62",
+      "t": "**Le mod Unanswered questions est conçu pour repérer les informations manquantes dans un brouillon.** Imaginez qu’on vous demande le coût d’un travail, sa date de livraison et le nom de la personne qui le valide.\n\nVous indiquez un prix et une date.\n\nIl manque un nom.\n\nNotre exemple publié montre le mod signalant une question restée sans réponse. Nous ne l’avons pas testé sur de vrais e-mails ; vérifiez donc une réponse importante avec le message d’origine avant de l’envoyer."
+    },
+    "rev:mail:story:missed-questions.img[0].alt": {
+      "h": "c81159ba8829",
+      "t": "Une réponse dans Agent-Native Mail, avec une liste indiquant qu’une des trois questions est restée sans réponse"
+    },
+    "rev:mail:story:reading-pane.heading": {
+      "h": "3b48eae8ac92",
+      "t": "Puis-je lire mes e-mails à côté de la liste ?"
+    },
+    "rev:mail:story:reading-pane.body": {
+      "h": "99b3a3fbd9da",
+      "t": "**Oui, et Gmail le permet déjà.** Activez le volet de lecture dans les paramètres de la boîte de réception Gmail si c’est tout ce dont vous avez besoin.\n\nDans notre exemple publié, le mod Split Reading Pane, en option, garde la boîte de réception d’Agent-Native Mail à gauche et ouvre une conversation à droite. L’expéditeur et l’objet tiennent sur deux lignes courtes dans la liste.\n\nNous n’avons pas essayé ce mod."
+    },
+    "rev:mail:story:reading-pane.img[0].alt": {
+      "h": "9d304311e419",
+      "t": "Agent-Native Mail avec une liste d’expéditeurs et d’objets à gauche et une conversation ouverte à droite"
+    },
+    "rev:mail:qa[0][0]": {
+      "h": "242dec3ccd0c",
+      "t": "Mes filtres Gmail fonctionneront-ils toujours ?"
+    },
+    "rev:mail:qa[0][1]": {
+      "h": "2c37316c1dfb",
+      "t": "**Oui, ils devraient fonctionner.** Ils sont configurés dans Gmail et Google les utilise pour trier les nouveaux e-mails. Notre politique de confidentialité indique que notre application Mail peut modifier les paramètres Gmail, y compris les filtres.\n\nNous n’avons pas testé les filtres avec l’application ; vérifiez donc les vôtres après la connexion."
+    },
+    "rev:mail:qa[0][2]": {
+      "h": "8ef1387ccb17",
+      "t": "Comment fonctionnent les filtres Gmail"
+    },
+    "rev:mail:qa[1][0]": {
+      "h": "bef6044ba634",
+      "t": "À quoi Agent-Native Mail peut-il accéder et que peut-il conserver ?"
+    },
+    "rev:mail:qa[1][1]": {
+      "h": "59fd95e2db03",
+      "t": "**Notre politique de confidentialité indique que notre application Mail peut lire vos messages et pièces jointes, envoyer les e-mails que vous rédigez et modifier les libellés et les paramètres Gmail, comme les filtres.** Elle ne précise pas de quelle version il s’agit. Elle indique que ces informations ne sont ni vendues, ni utilisées à des fins publicitaires, ni utilisées pour entraîner des modèles d’IA généralistes.\n\nElle indique aussi que Mail consulte vos contacts, que les données Google peuvent être partagées avec des entreprises qui contribuent au fonctionnement du service et que les informations supprimées peuvent rester un certain temps dans des sauvegardes. Ne connectez pas un compte contenant des e-mails que vous ne pourriez pas partager."
+    },
+    "rev:mail:qa[1][2]": {
+      "h": "3b497187f026",
+      "t": "Comment Agent-Native traite les données Google"
+    },
+    "rev:mail:qa[2][0]": {
+      "h": "73112ffb81b6",
+      "t": "Comment supprimer Agent-Native Mail ?"
+    },
+    "rev:mail:qa[2][1]": {
+      "h": "b9bc6ea59651",
+      "t": "**Révoquez son accès dans votre compte Google, depuis la liste des applications connectées.** Cela l’empêche de lire vos e-mails. Les données déjà stockées ne sont pas supprimées : écrivez-nous via notre page de contact pour en demander aussi la suppression."
+    },
+    "rev:mail:qa[2][2]": {
+      "h": "f4daea444c3d",
+      "t": "Nous contacter au sujet d’Agent-Native"
+    },
+    "rev:mail:qa[3][0]": {
+      "h": "44afeeb0c3ff",
+      "t": "Cela libérera-t-il de l’espace de stockage Gmail ?"
+    },
+    "rev:mail:qa[3][1]": {
+      "h": "09f8b5c853bb",
+      "t": "**Non.** Vos e-mails continuent de compter dans la limite de stockage de votre compte Google, qui peut atteindre 15 GB pour un compte gratuit. Pour libérer de l’espace, supprimez les messages volumineux ou des fichiers dans Google Drive et Google Photos, puis videz la corbeille de chacun de ces services."
+    },
+    "rev:mail:qa[3][2]": {
+      "h": "6a0bad338dd6",
+      "t": "Ce qui compte dans le stockage Google"
+    },
+    "rev:mail:qa[4][0]": {
+      "h": "1f6b9f241505",
+      "t": "Puis-je désactiver l’IA dans Gmail à la place ?"
+    },
+    "rev:mail:qa[4][1]": {
+      "h": "5ac5089a3163",
+      "t": "**En grande partie, et vous n’avez pas besoin d’une autre application pour le faire.** Dans les paramètres de Gmail, désactivez « Fonctionnalités intelligentes dans Google Workspace » pour ne plus recevoir les résumés et brouillons de Gemini. Désactiver « Fonctionnalités intelligentes dans Gmail, Chat et Meet » empêche aussi les suggestions de texte, mais supprime également les onglets Promotions et Réseaux sociaux."
+    },
+    "rev:mail:qa[4][2]": {
+      "h": "4980f01326d9",
+      "t": "Paramètres des fonctionnalités intelligentes de Gmail"
+    },
+    "rev:mail:qa[5][0]": {
+      "h": "80ad34a3b3a2",
+      "t": "Quelle version est évaluée ici ?"
+    },
+    "rev:mail:qa[5][1]": {
+      "h": "31d07cecf832",
+      "t": "**La plus récente, qui s’ouvre sur le Web ou dans l’application de bureau Agent-Native.** Elle est distincte de la version open source."
+    },
+    "rev:mail:qa[5][2]": {
+      "h": "31cdd64dcf8c",
+      "t": "Agent-Native Mail"
+    },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "t": "Gmail est gratuit avec 15 GB de stockage, partagés avec Google Drive et Google Photos. 100 GB coûtent $1.99 par mois. Pour les entreprises, Google Workspace commence à $7 par personne et par mois, avec une facturation annuelle. Prix aux États-Unis, vérifiés en décembre 2026."
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "t": "Voir les alternatives gratuites à Gmail"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "Illustration de Google montrant la fenêtre de rédaction de Gmail avec un message en cours de rédaction"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "t": "pour une nouvelle boîte mail avec une nouvelle adresse"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "t": "Si vous souhaitez continuer à utiliser votre adresse Gmail, Thunderbird et Agent-Native Mail ouvrent votre boîte de réception existante."
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "t": "L’offre gratuite comprend une adresse et autorise 150 messages par jour. Le stockage commence à 500 MB et peut atteindre 1 GB si vous suivez les étapes de configuration de Mail."
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "Décembre 2026"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "t": "Détails des offres de Proton"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "t": "pour une messagerie payante sans publicité"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Compatibility.s": {
+      "h": "f4ab154efe2a",
+      "t": "Les deux ouvrent la même boîte mail. Nous n’avons pas vérifié dans quelle mesure les règles, les signatures et les paramètres sont conservés."
+    },
+    "gr:reviews/mail:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "t": "Nous n’avons pas pu vérifier un historique complet des versions de l’application Mail dans Agent-Native Desktop."
+    },
+    "gr:reviews/mail:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Aucune trace publique"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Features.s": {
+      "h": "2029ab55ef0d",
+      "t": "Nous n’avons pas pu vérifier 11 des 15 fonctionnalités évaluées pour Agent-Native Mail."
+    },
+    "gr:reviews/mail:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "Pas encore testable"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "t": "Nous n’avons pas pu évaluer les fonctionnalités ni le développement d’Agent-Native Mail, qui n’a donc pas de note globale."
+    },
+    "gr:reviews/mail:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "Pas encore testable"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Performance.s": {
+      "h": "7994323d4ef4",
+      "t": "Nous n’avons pas chronométré ces deux solutions, car nous ne disposons pas d’une boîte mail de test contenant suffisamment de messages pour une comparaison équitable."
+    },
+    "gr:reviews/mail:Agent-Native Mail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    },
+    "gr:reviews/mail:Agent-Native Mail:User feedback.s": {
+      "h": "66cf4d9d547e",
+      "t": "Nous n’avons pas vérifié les 10 avis de première main nécessaires pour évaluer les avis des utilisateurs d’Agent-Native Mail."
+    },
+    "gr:reviews/mail:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Trop peu d’avis"
+    },
+    "gr:reviews/mail:Gmail:Compatibility.s": {
+      "h": "f4ab154efe2a",
+      "t": "Les deux ouvrent la même boîte mail. Nous n’avons pas vérifié dans quelle mesure les règles, les signatures et les paramètres sont conservés."
+    },
+    "gr:reviews/mail:Gmail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    },
+    "gr:reviews/mail:Gmail:Development.s": {
+      "h": "2cb908aa5fc8",
+      "t": "Les mises à jour mobiles et les annonces de déploiements progressifs ne nous donnent pas un historique complet des versions de Gmail sur le Web."
+    },
+    "gr:reviews/mail:Gmail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Aucune trace publique"
+    },
+    "gr:reviews/mail:Gmail:Performance.s": {
+      "h": "7994323d4ef4",
+      "t": "Nous n’avons pas chronométré ces deux solutions, car nous ne disposons pas d’une boîte mail de test contenant suffisamment de messages pour une comparaison équitable."
+    },
+    "gr:reviews/mail:Gmail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    }
+  }
+}

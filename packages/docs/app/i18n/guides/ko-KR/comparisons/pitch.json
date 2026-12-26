@@ -1,0 +1,748 @@
+{
+  "units": {
+    "alt:pitch:lead": {
+      "h": "44a18eddf251",
+      "t": "**누가 어떤 슬라이드를 읽었는지 후속 확인한다면 Pitch에 돈을 낼 가치가 있어요.** DeckCraft는 그걸 말할 수 없고 **Open Slide**에서도 확인하지 못했지만 둘 다 무료예요. **DeckCraft**는 PowerPoint 파일에 머물게 하고 Open Slide는 덱을 자기 사이트에 발행해요."
+    },
+    "alt:pitch:overview": {
+      "h": "232d44e3f0ee",
+      "t": "**DeckCraft**는 계속 작업할 PowerPoint 덱이 있는 사람용이에요. **Open Slide**는 AI 코딩 에이전트를 이미 쓰고 덱을 보관 파일로 원하는 사람용이에요."
+    },
+    "alt:pitch:orig.intro": {
+      "h": "bcc60709f7f5",
+      "t": "Pitch는 덱을 투자자, 고객, 파트너에게 보내는 팀을 위한 온라인 프레젠테이션 앱이에요."
+    },
+    "alt:pitch:orig.slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "왼쪽 썸네일과 슬라이드 주변 도구 몇 개가 있는 Mac용 Pitch의 NASA 은하 슬라이드."
+    },
+    "alt:pitch:orig.slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "Pitch에서 은하 슬라이드 제목이 선택되고 위에 작은 텍스트 도구 모음이 있어요."
+    },
+    "alt:pitch:orig.rev.intro": {
+      "h": "307ae7018b5f",
+      "t": "Pitch는 이미 디자인된 것처럼 보이는 템플릿으로 열리므로 팀은 채우는 데 시간을 쓰고 링크를 보내요."
+    },
+    "alt:pitch:orig.rev.good[0]": {
+      "h": "e8e03c252547",
+      "t": "**못생긴 슬라이드를 만들기 어려워요.** 완성 슬라이드, 차트, 표가 나쁜 선택에서 벗어나게 해 준다는 걸 한 분이 좋아해요."
+    },
+    "alt:pitch:orig.rev.good[1]": {
+      "h": "8b93108b4f23",
+      "t": "**한 사람이 모두의 느낌을 정할 수 있어요.** 글꼴과 색을 한 번 고정하면 팀 나머지는 다시 디자인하지 않고 써요."
+    },
+    "alt:pitch:orig.rev.good[2]": {
+      "h": "f2489a453800",
+      "t": "**보낸 뒤 무슨 일이 있었는지 알 수 있어요.** Team 요금제 이상은 방문과 슬라이드별 체류 시간을 보여줘 후속 때 어느 페이지를 말할지 알 수 있어요."
+    },
+    "alt:pitch:orig.rev.bad[0]": {
+      "h": "6eb56b9fa880",
+      "t": "**두 사람이 되자마자 가격이 뛰어요.** Plus는 한 사람용이에요. 두 사람이 PowerPoint 내보내기나 자체 글꼴이 필요하면 미국 월 $19 각자, 연간 결제인 Team이에요."
+    },
+    "alt:pitch:orig.rev.bad[1]": {
+      "h": "315501c27928",
+      "t": "**휴대폰은 만들기 아닌 검토용이에요.** 댓글 달고 노트 바꾸고 덱을 재생할 순 있지만 슬라이드를 만들거나 편집할 순 없어요."
+    },
+    "alt:pitch:orig.rev.q[0].text": {
+      "h": "63dfbe022b47",
+      "t": "Pitch는 정확히 제가 필요로 한 거였어요. 프레젠테이션에서 나쁜 결정을 못 내리게 하는 미리 정한 슬라이드, 그래프, 표 묶음이에요."
+    },
+    "alt:pitch:orig.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:pitch:orig.rev.q[1].text": {
+      "h": "b633f6f4e638",
+      "t": "Pitch에 들어가면 기본이 아름다운 슬라이드라, 아름답게 만들기 쉽게 해줘 작업하기 즐거워요."
+    },
+    "alt:pitch:orig.rev.q[1].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:pitch:orig.rev.link": {
+      "h": "87fbe1620b49",
+      "t": "Pitch 방문하기"
+    },
+    "alt:pitch:orig.rev.qa[0].q": {
+      "h": "b1d615a80587",
+      "t": "떠날 때 Pitch에서 덱을 꺼낼 수 있나요?"
+    },
+    "alt:pitch:orig.rev.qa[0].a": {
+      "h": "5ca2eb1d6d01",
+      "t": "**네, 한 번에 하나씩요.** PDF는 모든 요금제에서 작동하고 무료 요금제에는 작은 워터마크가 있어요. PowerPoint는 유료 요금제가 필요하니 자기 요금제에 포함됐는지 확인하세요. 애니메이션은 잃고 올린 영상은 정지 그림이 돼요."
+    },
+    "alt:pitch:orig.rev.qa[0].sources[0]": {
+      "h": "e5e40c55ae95",
+      "t": "PDF 내보내기에 관한 Pitch 문서"
+    },
+    "alt:pitch:orig.rev.qa[0].sources[1]": {
+      "h": "474e44d79d78",
+      "t": "PowerPoint 내보내기에 관한 Pitch 문서"
+    },
+    "alt:pitch:orig.rev.qa[1].q": {
+      "h": "203402c46e90",
+      "t": "휴대폰에서 Pitch 덱을 편집할 수 있나요?"
+    },
+    "alt:pitch:orig.rev.qa[1].a": {
+      "h": "6570d7a16a81",
+      "t": "**아니요, 휴대폰 앱에서는요.** 댓글, 발표자 노트, 덱 재생용이에요."
+    },
+    "alt:pitch:orig.rev.qa[1].sources[0]": {
+      "h": "2e1d1dae8e41",
+      "t": "휴대폰 앱에 관한 Pitch 문서"
+    },
+    "alt:pitch:orig.rev.qa[2].q": {
+      "h": "778175a339cc",
+      "t": "PowerPoint 덱이 Pitch에 깔끔하게 들어올까요?"
+    },
+    "alt:pitch:orig.rev.qa[2].a": {
+      "h": "9909d77d1e4a",
+      "t": "**와이드스크린 덱에서도 그림을 확인하세요.** Pitch는 저희 NASA 표지 망원경 사진을 버리고 배경을 검은색에서 크림색으로 바꿨어요. Pitch는 애니메이션과 내장 영상이 건너오지 않는다고도 경고해요."
+    },
+    "alt:pitch:orig.rev.qa[2].sources[0]": {
+      "h": "87704a6dc0f3",
+      "t": "가져오기에 관한 Pitch 문서"
+    },
+    "alt:pitch:app:deckcraft.intro": {
+      "h": "199585dd64b1",
+      "t": "여기 사진은 Mac용 DeckCraft를 보여 줘요. Get은 컴퓨터에 설치된 글꼴을 쓸 수 없는 웹 에디션을 설치해요. 회사 템플릿에 맞춰야 한다면 중요해요."
+    },
+    "alt:pitch:app:deckcraft.slides[0].alt": {
+      "h": "c0a95797c71f",
+      "t": "왼쪽 썸네일과 가운데 제목 슬라이드가 있는 여행 슬라이드쇼 DeckCraft."
+    },
+    "alt:pitch:app:deckcraft.slides[1].alt": {
+      "h": "781b4750a7c8",
+      "t": "DeckCraft NASA 슬라이드에서 선택된 텍스트 상자."
+    },
+    "alt:pitch:app:deckcraft.rev.good[0]": {
+      "h": "22c692b399f9",
+      "t": "**PowerPoint 사용자는 바로 시작할 수 있어요.** 제목을 클릭해 슬라이드에서 편집하고, 지우지 않고 슬라이드를 숨기고, PowerPoint처럼 덱에 댓글을 남기세요."
+    },
+    "alt:pitch:app:deckcraft.rev.good[1]": {
+      "h": "b1a5fc91b313",
+      "t": "**PowerPoint 파일은 돈이 안 들어요.** DeckCraft는 PPTX 파일을 무료로 열고 저장하는데, Pitch는 PowerPoint 내보내기에 유료 요금제가 필요해요."
+    },
+    "alt:pitch:app:deckcraft.rev.good[2]": {
+      "h": "f1607df6e68c",
+      "t": "**계정도 내장 AI도 없어요.** 데스크톱 앱은 자기 컴퓨터에서 작동하고 원하면 AI 에이전트를 연결할 수 있어요."
+    },
+    "alt:pitch:app:deckcraft.rev.bad[0]": {
+      "h": "e9851250f79b",
+      "t": "**누가 덱을 읽었는지 모를 거예요.** 호스팅 링크가 없어 파일이나 PDF를 보내요. Pitch에서 포기하는 가장 큰 것이 그거예요."
+    },
+    "alt:pitch:app:deckcraft.rev.bad[1]": {
+      "h": "9ef82807889c",
+      "t": "**팀원은 파일을 차례로 주고받아요.** DeckCraft에는 아직 실시간 편집이 없지만 제작자가 작업 중이에요."
+    },
+    "alt:pitch:app:deckcraft.rev.bad[2]": {
+      "h": "d32ad48eba7c",
+      "t": "**알파 소프트웨어라 발표를 리허설하세요.** 공유 화면에 개인정보가 보인다는 보고가 있어요."
+    },
+    "alt:pitch:app:deckcraft.rev.q[0].text": {
+      "h": "c7f7d2c68726",
+      "t": "그리고 pptx 파일을 여는 데는 훨씬 낫아요…"
+    },
+    "alt:pitch:app:deckcraft.rev.q[0].source": {
+      "h": "e3a25ff8673c",
+      "t": "Hacker News, 2026, DeckCraft와 LibreOffice, OnlyOffice 비교"
+    },
+    "alt:pitch:app:deckcraft.rev.q[1].text": {
+      "h": "3bcb447be743",
+      "t": "전환이 끊겨 보이고 지연되며 기대보다 덜 유동적이에요."
+    },
+    "alt:pitch:app:deckcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].q": {
+      "h": "e5bf055aff2a",
+      "t": "Pitch에서 만든 덱을 DeckCraft가 열 수 있나요?"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].a": {
+      "h": "2055d962fca1",
+      "t": "**Pitch에서 PowerPoint 파일로 먼저 내보낸 뒤 그걸 여세요.** Pitch에서 내보낸 덱은 시도하지 않았으니 사본을 확인하기 전에 원본을 보관하세요."
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].sources[0]": {
+      "h": "474e44d79d78",
+      "t": "PowerPoint 내보내기에 관한 Pitch 문서"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].sources[1]": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCraft 문서"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].q": {
+      "h": "6e6b84e7c6b7",
+      "t": "DeckCraft 없는 사람이 제 덱을 볼 수 있나요?"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].a": {
+      "h": "e5f1933260f3",
+      "t": "**PDF나 PowerPoint 파일을 보내세요.** DeckCraft는 덱을 웹 페이지로 발행할 수 없어요. Open Slide는 직접 호스팅한다면 할 수 있어요."
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].sources[0]": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCraft 문서"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].sources[1]": {
+      "h": "0f6a096e17e0",
+      "t": "DeckCraft HTML 내보내기 요청"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].q": {
+      "h": "88378a7d69cf",
+      "t": "Claude나 ChatGPT가 DeckCraft에서 덱을 만들 수 있나요?"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].a": {
+      "h": "bce8ff025339",
+      "t": "**외부 에이전트는 연결하면 할 수 있어요.** DeckCraft 제작자는 AI 에이전트가 MCP를 통해 모든 버튼을 쓸 수 있다고 해요. MCP는 다른 앱에 AI를 연결하는 흔한 방식이에요. 내장 어시스턴트는 없어요."
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].sources[0]": {
+      "h": "68ffa80d5725",
+      "t": "에이전트, CLI, MCP에 관한 DeckCraft 문서"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].q": {
+      "h": "1429b6e233ef",
+      "t": "발표할 때 발표자 노트는 어디에 나타나나요?"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].a": {
+      "h": "23e24feddf60",
+      "t": "**별도 발표자 창에요.** 자기 화면에서 열리지 않을 수 있으니 공유하기 전에 어디 있는지 확인하세요."
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].sources[0]": {
+      "h": "1d6fe63af28a",
+      "t": "발표자 뷰에 관한 DeckCraft 문서"
+    },
+    "alt:pitch:app:openslide.intro": {
+      "h": "b3a999706eb5",
+      "t": "Open Slide는 AI 에이전트가 코드를 써서 슬라이드를 작성하는 터미널 버전이 있는 무료 브라우저 슬라이드 에디터예요."
+    },
+    "alt:pitch:app:openslide.slides[0].alt": {
+      "h": "09c90eec24aa",
+      "t": "만든 Product Launch Brief 덱이 있는 Open Slide. 슬라이드 2를 클릭하면 traction 슬라이드가 열리고, 슬라이드 1을 클릭하면 표지로 돌아와요."
+    },
+    "alt:pitch:app:openslide.slides[0].clip.alt": {
+      "h": "09c90eec24aa",
+      "t": "만든 Product Launch Brief 덱이 있는 Open Slide. 슬라이드 2를 클릭하면 traction 슬라이드가 열리고, 슬라이드 1을 클릭하면 표지로 돌아와요."
+    },
+    "alt:pitch:app:openslide.slides[1].alt": {
+      "h": "58423fb03528",
+      "t": "내장 Product Launch Brief 샘플 덱이 있는 Open Slide. Notes 바를 열면 슬라이드 1 발표자 노트가 보이고, 끝에 Ship Feb 18.를 덧붙이고, 그 추가를 지우고, Notes 패널을 닫아요."
+    },
+    "alt:pitch:app:openslide.slides[1].clip.alt": {
+      "h": "58423fb03528",
+      "t": "내장 Product Launch Brief 샘플 덱이 있는 Open Slide. Notes 바를 열면 슬라이드 1 발표자 노트가 보이고, 끝에 Ship Feb 18.를 덧붙이고, 그 추가를 지우고, Notes 패널을 닫아요."
+    },
+    "alt:pitch:app:openslide.slides[2].alt": {
+      "h": "7547d97f1714",
+      "t": "Open Slide의 Coast walk 슬라이드 제목에 고정된 Add the meeting point 댓글"
+    },
+    "alt:pitch:app:openslide.slides[2].credit.text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:pitch:app:openslide.rev.intro": {
+      "h": "05cd76b95aab",
+      "t": "Open Slide는 Claude Code나 Codex를 이미 쓰는 사람에게 맞고, AI 면은 Get 설치 버전이 아니라 터미널 버전이 필요해요."
+    },
+    "alt:pitch:app:openslide.rev.good[0]": {
+      "h": "920a85a8398f",
+      "t": "**덱을 파일로 자기 것으로 가져요.** 터미널 버전은 폴더로 저장해 이전 초안을 보관하고 좋아하는 것을 자기 사이트에 발행할 수 있게 해요."
+    },
+    "alt:pitch:app:openslide.rev.good[1]": {
+      "h": "654b6e26317c",
+      "t": "**편집 목록을 한 번에 넘길 수 있어요.** Open Slide 문서는 터미널 버전에서 슬라이드에 노트를 고정하면 에이전트가 함께 처리한다고 해요."
+    },
+    "alt:pitch:app:openslide.rev.good[2]": {
+      "h": "e484e4972566",
+      "t": "**유료 벽 뒤에 아무것도 없어요.** Google Fonts, 영상, 워터마크 없는 PDF, PowerPoint 내보내기가 모두 포함되지만, 두 사용자는 PowerPoint 내보내기가 애니메이션을 잃는다고 보고하고 다른 분은 표 편집이 어렵다고 해요."
+    },
+    "alt:pitch:app:openslide.rev.bad[0]": {
+      "h": "bd677445ebc0",
+      "t": "**오래된 발표는 다시 만들어야 해요.** Open Slide에서 PowerPoint 가져오기를 찾지 못해 PowerPoint로 내보낸 Pitch 덱도 들어올 수 없어요."
+    },
+    "alt:pitch:app:openslide.rev.bad[1]": {
+      "h": "cfb0d73f4a4e",
+      "t": "**방문 추적은 자기 몫이에요.** 어느 것도 확인하지 못했어요. 슬라이드를 자기 사이트에 발행하면 자기 애널리틱스를 더할 수 있어요."
+    },
+    "alt:pitch:app:openslide.rev.bad[2]": {
+      "h": "1b0333df23e8",
+      "t": "**팀 검토가 서툴러요.** 자체 호스팅 버전 사용자는 누가 각 댓글을 남겼는지 알기 어렵다고 봤어요."
+    },
+    "alt:pitch:app:openslide.rev.bad[3]": {
+      "h": "0609b53a0e17",
+      "t": "**레이아웃을 봐 주는 것은 없어요.** 터미널 버전에서는 에이전트가 브라우저 도구로 자기 슬라이드를 봐야 해요. 없으면 텍스트가 눈치채지 못하게 가장자리를 넘을 수 있는데, Pitch 템플릿은 그걸 더 어렵게 만들어요."
+    },
+    "alt:pitch:app:openslide.rev.q[0].text": {
+      "h": "0a7b1ee5b419",
+      "t": "같은 자체 호스팅 Open Slide 인스턴스에서 여러 사람이 덱을 검토하면 누가 어떤 댓글을 남겼는지 알기 어려워요."
+    },
+    "alt:pitch:app:openslide.rev.q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
+    },
+    "alt:pitch:app:openslide.rev.q[1].text": {
+      "h": "7351ae623c03",
+      "t": "현재 내보내기는 시각적으로 괜찮지만 .pptx 생성 뒤 표를 편집하기 어렵게 만들어요…"
+    },
+    "alt:pitch:app:openslide.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].q": {
+      "h": "b656a6c0e930",
+      "t": "Open Slide 덱이 없는 사람에게 덱을 보낼 수 있나요?"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].a": {
+      "h": "9d6714d68583",
+      "t": "**네, PDF나 PowerPoint 파일이나 링크로요.** 링크라면 Netlify나 Vercel 같은 웹 호스트에 덱을 직접 올리세요. 링크를 복사하는 Pitch보다 일이 많아요."
+    },
+    "alt:pitch:app:openslide.rev.qa[0].sources[0]": {
+      "h": "df9e0051ef43",
+      "t": "내보내기에 관한 Open Slide 문서"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].sources[1]": {
+      "h": "de839a95f23e",
+      "t": "Open Slide 변경 목록"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].q": {
+      "h": "e63dcaa81467",
+      "t": "Open Slide에서 브랜드 느낌을 유지할 수 있나요?"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].a": {
+      "h": "1ca0da03b250",
+      "t": "**네.** Open Slide 문서는 터미널 버전에서 로고를 더하고, 덱 전체 글꼴과 색을 고르고, 다음에 에이전트가 따를 테마를 저장할 수 있다고 해요."
+    },
+    "alt:pitch:app:openslide.rev.qa[1].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slide 문서"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].sources[1]": {
+      "h": "09dc7e22a6cb",
+      "t": "테마에 관한 Open Slide 문서"
+    },
+    "alt:pitch:app:openslide.rev.qa[2].q": {
+      "h": "017394ee1fb4",
+      "t": "Open Slide를 쓰려면 AI에 돈을 내야 하나요?"
+    },
+    "alt:pitch:app:openslide.rev.qa[2].a": {
+      "h": "b65e4a79fb39",
+      "t": "**에이전트에 달려 있어요.** Open Slide 자체는 무료이고 AI 없이 덱을 직접 편집할 수 있어요. 슬라이드를 만들어 달려면 터미널 버전은 이미 있는 Claude Code나 Codex 로그인을 써요."
+    },
+    "alt:pitch:app:openslide.rev.qa[2].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slide 문서"
+    },
+    "alt:pitch:compat.heading": {
+      "h": "b42a53a4b05a",
+      "t": "Pitch 덱이 열릴까요?"
+    },
+    "alt:pitch:compat.body": {
+      "h": "364c155d5f8b",
+      "t": "**오래된 Pitch 덱에 갈 곳을 주는 건 DeckCraft뿐이고, 그것도 유료 Pitch 요금제 PowerPoint 내보내기를 통해서만이에요.** 정지 그림으로 건너오는 올린 영상을 교체하고 애니메이션을 다시 할 것으로 예상하세요."
+    },
+    "alt:pitch:compat.evidence": {
+      "h": "474e44d79d78",
+      "t": "PowerPoint 내보내기에 관한 Pitch 문서"
+    },
+    "alt:pitch:compat.table.takeaway": {
+      "h": "5f3a86b3f4dc",
+      "t": "오래된 Pitch 덱을 DeckCraft용으로 PowerPoint에 내보내고 확인하기 전에 Pitch 원본을 보관하세요."
+    },
+    "alt:pitch:compat.table.caption": {
+      "h": "f2a4a83ff6e4",
+      "t": "Pitch 자체는 와이드스크린 PPTX 파일만 가져오고 부품을 잃을 수 있어요. 저희 NASA 표지는 망원경 그림을 잃고 검은 배경이 크림색이 됐어요."
+    },
+    "alt:pitch:compat.table.col[0]": {
+      "h": "7dbd312626e6",
+      "t": "PowerPoint 파일 (.pptx)"
+    },
+    "alt:pitch:compat.table.col[1]": {
+      "h": "9bed929e81bf",
+      "t": "PowerPoint로 내보낸 Pitch 덱"
+    },
+    "alt:pitch:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "예상할 것"
+    },
+    "alt:pitch:compat.table.row[0].c[0]": {
+      "h": "39256c69e213",
+      "t": "19개 중 12개 통과"
+    },
+    "alt:pitch:compat.table.row[0].c[1]": {
+      "h": "3376bd93b5d9",
+      "t": "시도하지 않음"
+    },
+    "alt:pitch:compat.table.row[0].c[2]": {
+      "h": "840291c4f8a0",
+      "t": "PowerPoint 파일 19개 중 12개가 DeckCraft 웹 에디션과 PowerPoint로 돌아가서 모두 확인한 슬라이드에서 올바르게 보였고 저희 편집은 온전했어요. Pitch에서 내보낸 덱은 시도하지 않았어요."
+    },
+    "alt:pitch:compat.table.row[1].c[0]": {
+      "h": "38f12553b332",
+      "t": "방법을 찾지 못함"
+    },
+    "alt:pitch:compat.table.row[1].c[1]": {
+      "h": "2c7cd0d9c0e1",
+      "t": "가져오기를 찾지 못함"
+    },
+    "alt:pitch:compat.table.row[1].c[2]": {
+      "h": "243b3c3796b5",
+      "t": "Open Slide에서 PowerPoint 가져오기를 찾지 못했으니 그 덱을 다시 시작할 것으로 계획하세요."
+    },
+    "alt:pitch:cred[0].text": {
+      "h": "d2cff8144ba1",
+      "t": "Open Slide 그림: 저희 Agent-Native 버전."
+    },
+    "orig:pitch:plans": {
+      "h": "63b1b6346615",
+      "t": "Pitch는 발표 무제한으로 **최대 다섯 사람까지 무료**예요. Plus는 한 사람 월 $13예요. Team은 $19, Business는 사람당 월 $25예요. 모두 연간 결제예요. 상세 조회 추적은 Team부터 시작해요. 가격은 국가별로 다르고 2026년 12월에 확인했어요."
+    },
+    "orig:pitch:guideLink": {
+      "h": "826448302e6b",
+      "t": "Pitch 대안 비교하기"
+    },
+    "orig:pitch:win.alt": {
+      "h": "5c09954e6c08",
+      "t": "왼쪽 썸네일이 있는 Mac용 Pitch에서 열린 NASA 은하 슬라이드"
+    },
+    "orig:pitch:slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "왼쪽 썸네일과 슬라이드 주변 도구 몇 개가 있는 Mac용 Pitch의 NASA 은하 슬라이드."
+    },
+    "orig:pitch:slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "Pitch에서 은하 슬라이드 제목이 선택되고 위에 작은 텍스트 도구 모음이 있어요."
+    },
+    "orig:pitch:ch[0].fit": {
+      "h": "0ffcd621d33d",
+      "t": "누구와도 무료 실시간 편집용"
+    },
+    "orig:pitch:ch[1].fit": {
+      "h": "fed1d41c6886",
+      "t": "Markdown으로 슬라이드 쓰기를 선호하는 개발자용"
+    },
+    "orig:pitch:ch[2].fit": {
+      "h": "42f8dbcb7451",
+      "t": "Mac, iPhone, iPad에서 다듬은 발표용"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
+      "h": "2ec32c365507",
+      "t": "제목이 모든 슬라이드에 여전히 맞을까요?"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
+      "h": "85b332462c08",
+      "t": "타이트한 제목이 있는지 썸네일을 훑은 뒤 그 슬라이드를 실제 크기로 여세요. **Mac용 DeckCraft는 설치된 글꼴을 써요.** 문서는 웹 에디션이 아랍어나 히브리어 글자 대신 상자를 표시할 수 있다고 경고해요. Mac 사용자 한 분도 아랍어 글꼴 문제를 보고했어요."
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
+      "h": "225bb2a7c88c",
+      "t": "DeckCraft에서 썸네일 격자로 본 NASA 덱"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA 및 STScI"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "인식되지 않은 글꼴"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "DeckCraft 웹 글꼴과 언어 지원"
+    },
+    "cmp:pitch:takeaway": {
+      "h": "1e0defb51f5c",
+      "t": "덱이 당신에게 판매 도구라면 **Pitch에 머무세요**. 고객이 가격 슬라이드를 다시 읽은 걸 아는 게 구독할 가치가 있어요. 무료 옵션 어느 것도 그걸 대신하지 않아요. 여러 사람이 동시에 편집한다면 머무세요.\n\n계속 작업할 PowerPoint 덱이 있거나, PowerPoint에서 아는 컨트롤을 원하거나, 결제 없이 PowerPoint 파일을 보내야 한다면 **DeckCraft를 고르세요**.\n\n대부분 혼자 덱을 만들고 Claude Code나 Codex를 이미 쓰며 덱을 보관 파일로, 자기 사이트 페이지로 발행하고 싶다면 **Open Slide을 고르세요**.\n\n**主に 결제를 멈추고 싶다면** Pitch 무료 요금제를 먼저 시도해 보세요."
+    },
+    "cmp:pitch:method": {
+      "h": "9b47df4c40cc",
+      "t": "Open Slide에 PowerPoint 파일을 가져오는 방법을 찾지 못해 호환성 0을 줬어요.\n\n연간 요약을 제외하고 7월과 9월에 릴리스를 찾지 못한 뒤 Pitch 개발 등급은 A에서 B로 떨어졌어요.\n\nMac용 Pitch 2.158.0에 공개 NASA PowerPoint 덱을 가져와 표지와 사진 슬라이드 1개를 봤어요. Pitch 자체 파일은 테스트하지 않았어요. Pitch는 PowerPoint 파일을 내보낼 수 있어요. Open Slide 2.6.0 소스 코드에서 PowerPoint 가져오기를 찾지 못했어요. Open Slide 다른 기능은 문서와 2.6.0 소스 코드에서 왔어요. Pitch 기능, 한계, 가격은 도움말 센터와 가격 페이지에서 왔어요. 이 앱들에서 AI 에이전트가 쓰는 슬라이드는 판단하지 않았어요. DeckCraft 기능은 버전 0.20.0 문서와 코드, 실시간 편집을 더할 미완성 변경에서 왔어요. PowerPoint 가이드용으로 공개 PowerPoint 파일 19개로 웹 에디션을 테스트했고 12개가 통과했어요. 그건 등급이 아니라 수치예요. Pitch에서 내보낸 덱은 시도하지 않았어요.\n\n댓글은 Hacker News, GitHub, Figma Forum에서 인용해요. 버그 보고와 지원 요청은 등급에 들어가지 않아요.\n\nDeckCraft와 Open Slide는 Pitch가 아니라 서로 비교했어요. 슬라이드 1부터 31까지는 Roman 망원경에 관한 NASA 공개 덱이에요. 그림을 바꿔 두 번 반복해 덱은 슬라이드 93개예요. 더한 그림 파일이 두 번 있는 것은 없어요. 더한 슬라이드 12개에서는 왼쪽 메뉴가 뒤집힌 단어를 보여 줘요. 그림을 바꾼 방식에서 온 거예요. 두 앱 모두 같고 어느 앱 결함도 아니에요. 새 그림은 두 앱 모두 모든 라운드에서 다른 파일이었어요. 세 앱 모두 같은 브라우저 프로필에서 실행됐어요. 이전에 Pitch와 Open Slide 테스트에 이미 썼지만 DeckCraft는 아니었어요. 타이밍 전에 각 앱이 전체 리허설과 연습 실행을 했어요. 슬라이드 31개만으로 이전 테스트는 등급을 주지 않아 더 큰 덱을 썼어요."
+    },
+    "cmp:pitch:row:live-editing.note": {
+      "h": "6b847f021a11",
+      "t": "Open Slide에서는 개발자처럼 파일을 공유해요. DeckCraft에서는 파일로 차례를 주고받으세요."
+    },
+    "cmp:pitch:row:slide-comments.note": {
+      "h": "7779c5022e06",
+      "t": "Open Slide는 댓글을 덱에 저장하고 터미널에서 설치했다면 에이전트가 처리할 수 있어요. DeckCraft는 댓글을 덱에 포함해요."
+    },
+    "cmp:pitch:row:themes.note": {
+      "h": "7910e5538919",
+      "t": "Pitch와 DeckCraft는 색상과 글꼴을 정하는 테마나 슬라이드 스타일로 덱 전체에 한 느낌을 줘요. Open Slide 터미널 버전에서는 테마를 이름 붙이면 에이전트가 덱 전체에 그 글꼴과 색을 써요."
+    },
+    "cmp:pitch:row:share-link.note": {
+      "h": "9670a76e5440",
+      "t": "Pitch 무료 요금제에는 기본 공유 링크가 포함돼요. 일부 링크는 이메일 주소나 패스코드를 요청해요. DeckCraft는 파일을 내보내요. Open Slide 터미널 버전은 직접 호스팅할 사이트를 만들 수 있어요."
+    },
+    "cmp:pitch:row:speaker-view.note": {
+      "h": "46f2a1151efb",
+      "t": "Open Slide는 발표자 노트가 있는 발표자 뷰를 보여 줘요. DeckCraft는 발표자 뷰를 별도 창으로 열어요. 시작 전에 오른쪽 화면으로 끌어다 놓으세요."
+    },
+    "cmp:pitch:row:powerpoint-import.note": {
+      "h": "fa1e403d42e0",
+      "t": "Pitch는 와이드스크린 PPTX 파일만 가져오고 부품을 잃을 수 있어요. 저희 NASA 표지는 로고와 제목을 유지했지만 큰 망원경 그림을 잃었어요. 검은 배경은 크림색이 됐어요. Open Slide 2.6.0 소스 코드에서 PowerPoint 가져오기를 찾지 못했어요. DeckCraft는 PPTX 파일을 열고 저장해요."
+    },
+    "cmp:pitch:row:tables-and-charts.note": {
+      "h": "e20fd1ecd86c",
+      "t": "Pitch는 편집 가능한 표와 숫자를 직접 입력하는 편집 가능한 차트를 더해요. DeckCraft는 표와 차트를 넣지만 차트 데이터 편집은 제한돼 있어요. Open Slide에서 편집 가능한 표나 차트는 확인하지 않았어요."
+    },
+    "cmp:pitch:row:pdf-export.note": {
+      "h": "ff01cf7efc45",
+      "t": "Pitch 무료 요금제는 워터마크를 더해요. Open Slide는 Safari에서 PDF를 내보낼 수 없어요. DeckCraft는 선택 가능한 텍스트로 PDF 슬라이드, 노트 페이지, 핸드아웃을 내보내요."
+    },
+    "cmp:pitch:row:powerpoint-export.note": {
+      "h": "f8b015b47dcc",
+      "t": "Pitch는 유료 요금제가 필요하니 Plus에 포함됐는지 확인하세요. Open Slide 릴리스 노트는 편집 가능한 텍스트를 설명하지만 두 사용자는 애니메이션을 잃었다고 보고해요. DeckCraft는 PPTX 파일을 무료로 저장해요."
+    },
+    "cmp:pitch:row:viewer-analytics.note": {
+      "h": "93244aa34449",
+      "t": "Pitch는 Team 이상에서 상세 추적을 포함해요. DeckCraft에서는 파일을 보내므로 누가 열었는지 말할 수 없어요. Open Slide 방문 추적은 확인하지 못했어요."
+    },
+    "cmp:pitch:row:skip-slides.note": {
+      "h": "44e478cd64a7",
+      "t": "Pitch에는 내장돼 있어요. Open Slide 자체는 못 해요. Skip slides 모드가 더하지만 Agent-Native 버전에서만요. DeckCraft는 지우지 않고 슬라이드를 숨길 수 있어요."
+    },
+    "cmp:pitch:row:slide-transitions.note": {
+      "h": "5ab097ef0b4b",
+      "t": "Pitch는 객체 일치 전환을 Continuity라고 불러요. Open Slide은 공유 요소를 모프할 수 있어요. 일부 효과는 DeckCraft에서 다르게 보여 중요한 것을 리허설하세요."
+    },
+    "cmp:pitch:row:own-website.note": {
+      "h": "8cdb5704bf13",
+      "t": "Open Slide는 어느 웹 호스트에든 올릴 작은 웹사이트를 만들어요. Pitch는 덱을 자기 서비스에 보관하지만 Team과 Business 링크는 자기 웹 주소를 쓸 수 있어요. DeckCraft는 덱을 웹사이트로 발행할 수 없어요. 한 사용자가 요청했어요."
+    },
+    "cmp:pitch:row:own-agent.note": {
+      "h": "2af71395d310",
+      "t": "Pitch는 모든 요금제에서 AI 크레딧을 쓰지 않고 허용해요. Open Slide는 Claude Code, Codex 등 비슷한 에이전트와 함께 작동해요. DeckCraft는 연결하면 MCP를 지원하는 AI 에이전트와 함께 작동해요."
+    },
+    "cmp:pitch:fb[0].love": {
+      "h": "56a19c0cace0",
+      "t": "사람들은 Pitch의 **보기 좋은 템플릿, 쉬운 협업, 간단한 링크**를 좋아해요."
+    },
+    "cmp:pitch:fb[0].miss": {
+      "h": "0d526770d345",
+      "t": "**더 쉬운 도형 도구예요.** 한 분은 캔버스에서 바로 화살표로 도형 둘을 잇고 싶어 해요."
+    },
+    "cmp:pitch:fb[0].q[0].text": {
+      "h": "b633f6f4e638",
+      "t": "Pitch에 들어가면 기본이 아름다운 슬라이드라, 아름답게 만들기 쉽게 해줘 작업하기 즐거워요."
+    },
+    "cmp:pitch:fb[0].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:pitch:fb[0].q[1].text": {
+      "h": "7af9dadfb82e",
+      "t": "pitch.com은 협력 프레젠테이션 방식을 바꿨고 사용 편의성 때문에 CEO부터 인턴까지 정말 잘 받아들였어요."
+    },
+    "cmp:pitch:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:pitch:fb[0].q[2].text": {
+      "h": "9557551a2ff2",
+      "t": "Pitch에서는 버튼 하나로 외부 파트너 누구와도 공유할 링크를 만들 수 있었어요."
+    },
+    "cmp:pitch:fb[0].q[2].source": {
+      "h": "1eab1b91b07f",
+      "t": "Figma Forum, 2025"
+    },
+    "cmp:pitch:fb[0].q[3].text": {
+      "h": "3a29f2d438a2",
+      "t": "캔버스 도형에서 화살표나 선으로 도형 둘을 연결할 수 있어야 해요."
+    },
+    "cmp:pitch:fb[0].q[3].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:pitch:fb[1].love": {
+      "h": "868cd5cf466c",
+      "t": "개발자들은 **Open Slide의 PDF 내보내기**와 그 뒤 아이디어를 칭찬해요."
+    },
+    "cmp:pitch:fb[1].miss": {
+      "h": "f232e83422dd",
+      "t": "두 분은 **PowerPoint로 가는 길에 잃은 애니메이션**을 보고하고, 다른 분은 거기서 표를 편집하기 어렵다고 해요. 인용하는 보고는 무언가 깨지면 사람들이 가는 Open Slide 공개 이슈 목록에서 왔어요."
+    },
+    "cmp:pitch:fb[1].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "안녕하세요, 이 훌륭한 슬라이드 프레임워크에 감사해요."
+    },
+    "cmp:pitch:fb[1].q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
+    },
+    "cmp:pitch:fb[1].q[1].text": {
+      "h": "7bfdbb41628c",
+      "t": "open-slide PDF 내보내기는 이런 점들에 진정으로 좋아요."
+    },
+    "cmp:pitch:fb[1].q[1].source": {
+      "h": "3ecb82319c77",
+      "t": "GitHub, 2026, 글꼴과 그림자에 대해 (수치에 미포함)"
+    },
+    "cmp:pitch:fb[1].q[2].text": {
+      "h": "e21e7cbe98aa",
+      "t": "현재 내보내기는 시각적으로 괜찮지만 .pptx 생성 뒤 표를 편집하기 어렵게 만들어요."
+    },
+    "cmp:pitch:fb[1].q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
+    },
+    "cmp:pitch:fb[2].love": {
+      "h": "78335dcdc0c0",
+      "t": "팬 한 분은 평범한 노트북에서 **DeckCraft가 PowerPoint 파일을 처리하는 방식**을 좋아해요."
+    },
+    "cmp:pitch:fb[2].miss": {
+      "h": "c171427715df",
+      "t": "사람들은 끊기는 전환부터 공유 화면에 나타나는 노트까지 **발표 시간 문제**를 보고해요. 대부분은 DeckCraft 공개 이슈 목록에서 오는데 무언가 깨지면 사람들이 가는 곳이에요."
+    },
+    "cmp:pitch:fb[2].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "약한 노트북에서 맨날 PowerPoint 프레젠테이션을 해야 하는데 Deckcraft가 LibreOffice보다 훨씬 잘 돌아간다고 말할 수 있어요."
+    },
+    "cmp:pitch:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:pitch:fb[2].q[1].text": {
+      "h": "a754251aa254",
+      "t": "DeckCraft와 CLI 스크립팅을 쉽게 만들어 준 것에 감사해요."
+    },
+    "cmp:pitch:fb[2].q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
+    },
+    "cmp:pitch:fb[2].q[2].text": {
+      "h": "e1524ecf4c3e",
+      "t": "발표자 모드로 발표하며 슬라이드 전용 화면만 공유하면 공유 화면에 발표자 노트 창도 보여요…"
+    },
+    "cmp:pitch:fb[2].q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
+    },
+    "cmp:pitch:trial.summary": {
+      "h": "0b33c244c912",
+      "t": "Open Slide는 슬라이드 93개 덱을 약 8초에 PDF로 내보냈어요. DeckCraft는 42초 걸렸어요. 그림 교체도 Open Slide가 더 빨랐지만 둘 다 덱을 약 1초에 열었어요. Pitch 그림 변경은 신뢰성 있게 측정하지 못했어요."
+    },
+    "cmp:pitch:trial.method": {
+      "h": "5e2ba701ad34",
+      "t": "2026년 12월 24일 · M4 칩, 코어 10개, 16 GB Mac mini, macOS 26.6.2와 Chrome 159에서 테스트했어요. 터미널에서 설치하는 Open Slide 버전 2.6.0과 DeckCraft 웹 에디션 버전 0.20.0을 같은 Mac 작은 서버에서 번갈아 테스트했어요. 열기와 그림 교체는 라운드 3회, PDF는 5회가 셈에 들어가요. 덱은 Roman Space Telescope에 관한 NASA 공개 슬라이드 31개 프레젠테이션에 뒤집힌 그림이나 자른 그림으로 그 슬라이드 집합 2개를 더한 거예요. 짧은 일상 프레젠테이션보다 무거운 테스트를 만들려고 NASA 슬라이드 31개 덱을 세 배로 늘렸어요. DeckCraft는 약 51 MB PowerPoint 파일로 열었어요. Open Slide는 PowerPoint 파일을 열 수 없어 같은 슬라이드, 그림, 텍스트로 자체 형식에 덱을 다시 만들었어요. 열기는 슬라이드 1에서나 옆에서 볼 수 있는 미리보기에서 마지막으로 보이는 변경으로 끝나요. 93개 미리보기 모두를 기다리지는 않았어요. Open Slide에서는 덱 클릭으로 시작해요. DeckCraft에서는 파일을 고를 때 시작해요. DeckCraft는 이미 실행 중이던 에디터에서 덱을 열었고 그게 도움이 될 수 있어요. Open Slide는 새로 불러온 덱 목록에서 시작했어요. 그림은 슬라이드 1, 3, 10, 11, 15, 19, 23, 27 각 1개를 교체했어요. 새 그림은 입자를 더한 키운 NASA 그림으로 각 최대 4.6 MB였어요. 파일 고르기부터 슬라이드가 바뀌기 멈출 때까지 대기 8개를 더해요. Open Slide 저장 시간은 “Saved”라고 말할 때까지 포함돼요. DeckCraft는 저장 없이 편집 덱을 내보내요. PDF에서는 편집 덱을 쓰고 마지막 내보내기 클릭부터 완성 93페이지 파일이 Downloads 폴더에 있을 때까지 측정했어요. Open Slide는 Chrome 자체 인쇄를 쓰고 저희 테스트 브라우저는 인쇄 창을 보이지 않고 파일을 저장했는데 거기서도 보통 Save를 클릭해요. PDF 크기는 많이 달라요. Open Slide에서 약 73 MB, DeckCraft에서 414 MB입니다. 테스트 중 Pitch 차례 때 macOS는 최대 2분 업데이트를 찾았어요. 아무것도 다운로드하거나 설치하지 않았어요. 별도 AI 판독자가 기록 그림을 시간 없이 확인했어요. 시퀀스 9개 중 2개, 둘 다 Pitch에서, 슬라이드가 타이머가 멈추기 50 ms보다 더 전에 완성돼 보였어요. 그건 Pitch 결함이 아니라 저희 측정 결함이에요. 앱 3개 중 1개가 확인에 실패하면 등급을 주지 않기로 처음 계획했어요. 타이머가 Pitch 단계 2개를 잘못 잡았으므로 Pitch에는 등급이 없어요. 그뒤 시간을 보기 전에 나머지 둘을 비교하기로 정했어요. 슬라이드 사이 이동과 메뉴 열기는 시간에 없어요. 슬라이드 바뀜이 멈춘 것을 확실히 하려 기다리는 3초도 시간에 없고, 그 뒤 작은 불러오기 단계도 없어요. PDF가 자라기를 멈춘 것을 확인하려 걸리는 1초도 제외했어요. 저희 타이머는 그림당 약 17 ms, 페이드 마지막 희미한 단계를 놓칠 수 있어요. 행동 전에 앱이 전면인지 확인했지만 화면을 전 구간 기록하지 않았으니 짧은 방해가 눈치채지 못했을 수 있어요."
+    },
+    "cmp:pitch:qa[0][0]": {
+      "h": "1ebe3189b85a",
+      "t": "Pitch의 무료 대안이 있나요?"
+    },
+    "cmp:pitch:qa[0][1]": {
+      "h": "efba2b5d65b6",
+      "t": "**무료 옵션 둘 다 오픈소스예요.** DeckCraft는 PowerPoint 파일을 여는 데스크톱 에디터예요. Open Slide는 터미널 버전이 AI 에이전트와 함께 작동하는 브라우저 에디터예요. Pitch에도 무료 요금제가 있고 PDF 워터마크와 PowerPoint 내보내기 없음이 있어요."
+    },
+    "cmp:pitch:qa[0][2]": {
+      "h": "58959ad513b1",
+      "t": "Pitch 요금제"
+    },
+    "cmp:pitch:qa[1][0]": {
+      "h": "78a3b534373c",
+      "t": "무료 옵션 어느 쪽이 제 덱을 누가 봤는지 보여 줄 수 있나요?"
+    },
+    "cmp:pitch:qa[1][1]": {
+      "h": "7f7c4884997a",
+      "t": "**DeckCraft는 파일을 보내므로 못 해요.** Open Slide 방문 추적은 확인하지 못했어요. 슬라이드를 자기 사이트에 발행하고 자기 애널리틱스를 더할 수 있어요."
+    },
+    "cmp:pitch:qa[1][2]": {
+      "h": "9852b5280dc7",
+      "t": "Pitch 추적이 작동하는 방법"
+    },
+    "cmp:pitch:qa[2][0]": {
+      "h": "c8a50ee14be2",
+      "t": "Pitch 덱을 무료 옵션으로 옮길 수 있나요?"
+    },
+    "cmp:pitch:qa[2][1]": {
+      "h": "83120f7e1f92",
+      "t": "**오래된 덱에는 DeckCraft를 쓰고 Pitch 원본은 보관하세요.** Pitch에서 먼저 내보내고 요금제에 PowerPoint 내보내기가 포함됐는지 확인하세요. DeckCraft는 PPTX 파일을 열어요. Open Slide에서 PowerPoint 가져오기를 찾지 못했으니 그 덱을 다시 시작하세요."
+    },
+    "cmp:pitch:qa[2][2]": {
+      "h": "eda24d0c7020",
+      "t": "Pitch에서 내보내기"
+    },
+    "cmp:pitch:qa[3][0]": {
+      "h": "bdc633b68dd5",
+      "t": "무료 옵션 어느 쪽이든 코딩을 알아야 하나요?"
+    },
+    "cmp:pitch:qa[3][1]": {
+      "h": "a17ade5a401c",
+      "t": "**아니요.** DeckCraft에서는 익숙한 에디터에서 덱을 직접 편집하고 외부 에이전트는 선택 사항이에요. Open Slide에서는 에이전트가 덱을 써요. 터미널 버전을 설치하고 시작하려면 무료 개발자 도구인 Node.js와 짧은 터미널 명령 3개는 필요해요. Agent-Native 버전에는 터미널이 필요 없지만 완성 덱에서 시작해 직접 편집해요."
+    },
+    "cmp:pitch:qa[3][2]": {
+      "h": "6f7b291941a3",
+      "t": "Open Slide 시작 방법"
+    },
+    "cmp:pitch:qa[4][0]": {
+      "h": "06b30dd25c88",
+      "t": "여러 사람이 무료 덱을 함께 작업할 수 있나요?"
+    },
+    "cmp:pitch:qa[4][1]": {
+      "h": "a7f175f543e8",
+      "t": "**어느 쪽도 같은 시간에는 아니에요.** DeckCraft에서는 파일을 돌려 주고, Open Slide에서는 개발자처럼 파일을 공유하세요. 같은 슬라이드에 함께 입력할 수는 없어요."
+    },
+    "cmp:pitch:qa[4][2]": {
+      "h": "cf2bf2d7232f",
+      "t": "GitHub의 Open Slide"
+    },
+    "cmp:pitch:link[0]": {
+      "h": "508171b7da0d",
+      "t": "Pitch: 차트 데이터 편집"
+    },
+    "gr:alternatives/pitch:DeckCraft:Compatibility.s": {
+      "h": "a1927ee5b9f9",
+      "t": "파일 최소 20개에 분명한 결과가 있을 때만 글자 등급을 줘요. 여기서는 19개가 그랬어요."
+    },
+    "gr:alternatives/pitch:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "채점하지 않음"
+    },
+    "gr:alternatives/pitch:DeckCraft:User feedback.s": {
+      "h": "aa7450865ffb",
+      "t": "DeckCraft에서 프레젠테이션을 만드는 직접 의견 40개 미만을 검증해 사용자 피드백을 채점하지 않았어요."
+    },
+    "gr:alternatives/pitch:DeckCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서 부족"
+    },
+    "gr:alternatives/pitch:Open Slide:User feedback.s": {
+      "h": "b740887808c6",
+      "t": "Open Slide 프레젠테이션 에디터의 직접 의견 40개 미만을 검증해 사용자 피드백을 채점하지 않았어요."
+    },
+    "gr:alternatives/pitch:Open Slide:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서 부족"
+    },
+    "gr:alternatives/pitch:Pitch:Compatibility.s": {
+      "h": "356de4bff5ad",
+      "t": "필요한 PowerPoint 내보내기가 유료 Pitch 요금제 부품이라 테스트하지 않았어요."
+    },
+    "gr:alternatives/pitch:Pitch:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트 못함"
+    },
+    "gr:alternatives/pitch:Pitch:Performance.s": {
+      "h": "90b14ba6a5a1",
+      "t": "그림 작업을 신뢰성 있게 측정하지 못해 Pitch에는 속도 등급이 없어요."
+    },
+    "gr:alternatives/pitch:Pitch:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "채점하지 않음"
+    },
+    "gr:alternatives/pitch:Pitch:User feedback.s": {
+      "h": "57d5deab2540",
+      "t": "Pitch 프레젠테이션 앱의 직접 의견 40개 미만을 검증해 사용자 피드백을 채점하지 않았어요."
+    },
+    "gr:alternatives/pitch:Pitch:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서 부족"
+    }
+  }
+}

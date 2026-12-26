@@ -1,0 +1,580 @@
+{
+  "units": {
+    "alt:typora:lead": {
+      "h": "3a05a79e9fd3",
+      "t": "Typora 在你書寫時就把 Markdown 顯示成完成頁面。**MarkText** 或 **Zettlr** 能免費給你同樣的檢視嗎？編輯時，它們會不會不動你檔案的其餘部分？"
+    },
+    "alt:typora:overview": {
+      "h": "460c116564c6",
+      "t": "**MarkText 保留了 Typora 的完成頁面檢視。**在 Linux 上，在 MarkText 中改一個標題，遺失了未觸碰表格中的文字。**Zettlr 保持文字完整**，還加上引用和章節工具。不過 Zettlr 中有些表格看起來仍像程式碼。"
+    },
+    "alt:typora:orig.intro": {
+      "h": "7ad6c9caae52",
+      "t": "Typora 是一款付費 Markdown 編輯器，你的文字在打字時就呈現完成樣貌。"
+    },
+    "alt:typora:orig.slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "Typora 中有一份展覽計畫，標題為 Thirty-six Views of Mount Fuji、Hokusai 的 Great Wave 和一份清單"
+    },
+    "alt:typora:orig.slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "Typora 中有一張八幅 Hokusai 版畫的表格，列出尺寸、展廳和狀態"
+    },
+    "alt:typora:orig.slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "Typora 中 Hokusai 的 Red Fuji 在其牆面說明上方，下方是展廳編號清單"
+    },
+    "alt:typora:orig.slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "Typora 側邊欄有相符檔案，已開啟文件中搜尋字詞已標亮"
+    },
+    "alt:typora:orig.rev.intro": {
+      "h": "da0f91b6107c",
+      "t": "**Typora 仍是這裡打磨得最好的單頁 Markdown 編輯器，$14.99 一次買斷，雖然它不支援多章節書籍匯出和內建引用。**"
+    },
+    "alt:typora:orig.rev.good[0]": {
+      "h": "547bc4986363",
+      "t": "**你寫字時就能看到頁面。**圖片、清單和格式化文字一起呈現在一個乾淨的頁面上，Typora 的指南說明如何直接在表格儲存格中輸入。"
+    },
+    "alt:typora:orig.rev.good[1]": {
+      "h": "ea7e8e4f9d32",
+      "t": "**你不用重打就能重新排列表格。**Typora 的表格指南說明如何把欄拖到新順序。"
+    },
+    "alt:typora:orig.rev.good[2]": {
+      "h": "a7e378b9d63c",
+      "t": "**你只付一次錢。**Typora 列出的價格是稅前 $14.99，可供一人使用三台裝置，並有 15 天免費試用。"
+    },
+    "alt:typora:orig.rev.bad[0]": {
+      "h": "84c64eee8464",
+      "t": "**章節資料夾保持分開。**Typora 的指南說明如何搜尋資料夾。把所有章節匯出為一份文件的請求仍然未結案。"
+    },
+    "alt:typora:orig.rev.bad[1]": {
+      "h": "08395b6d112c",
+      "t": "**連接 Zotero 需要額外設定。**Typora 沒有內建連結。一款免費外掛需要另一個外掛系統和 Zotero 中的 Better BibTeX。我們尚未試過。"
+    },
+    "alt:typora:orig.rev.bad[2]": {
+      "h": "e3f1fa6539b5",
+      "t": "**編輯表格前先數欄位。**在 Mac 上 Typora 的免費試用中，編輯一個儲存格並儲存，抹去了列中儲存格多於標題之列的文字。編輯表格下方的段落則未影響多餘文字。"
+    },
+    "alt:typora:orig.rev.bad[3]": {
+      "h": "364c366b0375",
+      "t": "**全部取代可能漏掉某些符合項。**在一份有 5,149 個符合項的文件中，Typora 的全部取代留下了 118 個未改，要第二次執行才行。Zettlr 一次就全部改完。"
+    },
+    "alt:typora:orig.rev.q[0].text": {
+      "h": "b601af63e4af",
+      "t": "Typora 是市面上最好的 Markdown 寫作體驗，在我看來甚至超越 Obsidian。"
+    },
+    "alt:typora:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:typora:orig.rev.q[1].text": {
+      "h": "6b4c5cddd51e",
+      "t": "是我花過最值得的 $15。"
+    },
+    "alt:typora:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:typora:orig.rev.q[2].text": {
+      "h": "527ad62fd014",
+      "t": "我試過 Typora、Coda 等等，但它們感覺太受限又遲緩。"
+    },
+    "alt:typora:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:typora:orig.rev.qa[0].q": {
+      "h": "f184321d0177",
+      "t": "離開 Typora 後圖片還會顯示嗎？"
+    },
+    "alt:typora:orig.rev.qa[0].a": {
+      "h": "197af2caa436",
+      "t": "**只要把圖片的資料夾一起帶走，一般的 Markdown 圖片連結就會顯示。**如果 Typora 把圖片複製到你文字旁邊的資料夾，也請用相同名稱搬移那個資料夾。用 HTML 標籤調整大小的圖片在 Zettlr 中可能顯示為程式碼，所以請檢查使用它們的頁面。"
+    },
+    "alt:typora:orig.rev.qa[0].sources[0]": {
+      "h": "6db2528466c9",
+      "t": "Typora 的指南"
+    },
+    "alt:typora:orig.rev.qa[1].q": {
+      "h": "9a78392f3751",
+      "t": "可以在 Typora 中協作嗎？"
+    },
+    "alt:typora:orig.rev.qa[1].a": {
+      "h": "f36b7c5e81bb",
+      "t": "**不能同時。**你的文件是一般檔案，所以你可以把它們放在共用的 Dropbox 或 Google Drive 資料夾中輪流編輯。"
+    },
+    "alt:typora:orig.rev.qa[1].sources[0]": {
+      "h": "6db2528466c9",
+      "t": "Typora 的指南"
+    },
+    "alt:typora:app:marktext.intro": {
+      "h": "ed26063dea33",
+      "t": "MarkText 是一款免費 Markdown 編輯器，和 Typora 一樣，可就地格式化你的文字。"
+    },
+    "alt:typora:app:marktext.slides[0].alt": {
+      "h": "0b65c693c232",
+      "t": "深色主題的 MarkText，頁面上有標題、表格、程式碼區塊和公式"
+    },
+    "alt:typora:app:marktext.slides[1].alt": {
+      "h": "6277935f8c39",
+      "t": "深色主題的 MarkText，旁邊有檔案和章節標題，中央是關於潮汐的草稿"
+    },
+    "alt:typora:app:marktext.rev.intro": {
+      "h": "dfa627009bc2",
+      "t": "**MarkText 免費的程度最接近 Typora 的即時格式化頁面，但 Linux 上的存檔錯誤和可能的 Mac 啟動阻擋，表示請先在副本上工作。**"
+    },
+    "alt:typora:app:marktext.rev.good[0]": {
+      "h": "500f15d1384b",
+      "t": "**你可以切換到 Markdown 原始碼。**大多數格式化符號在你打字時會消失。如果表格看起來錯誤，儲存前請切換到原始碼檢視。"
+    },
+    "alt:typora:app:marktext.rev.good[1]": {
+      "h": "03c863f2cb89",
+      "t": "**它能幫你專心。**專註模式會淡化你正在看的段落以外的一切，打字機模式會把該段落移向畫面中央。"
+    },
+    "alt:typora:app:marktext.rev.good[2]": {
+      "h": "6266e3f43104",
+      "t": "**它免費，沒有需要解鎖的東西。**沒有試用版或權證要在電腦之間搬移，任何人都能讀寫它的程式碼。"
+    },
+    "alt:typora:app:marktext.rev.bad[0]": {
+      "h": "084f4fa51b1a",
+      "t": "**它可能無警告地遺失表格文字。**在 Linux 上，MarkText 0.24.0 隱藏了比標題寬的表格列中額外的儲存格。在格式化頁面上儲存標題修改，會永久抹去它們；復原也不能找回。請先在副本上工作。在原始碼檢視中編輯（Linux 上按 Ctrl+E）保住了文字。"
+    },
+    "alt:typora:app:marktext.rev.bad[1]": {
+      "h": "bd0d638da922",
+      "t": "**發布網頁前先檢查。**匯出的頁面可能連結到只存在於你自己電腦上的圖片。別處開啟該頁面的人需要那張圖片的副本和指向它的連結。"
+    },
+    "alt:typora:app:marktext.rev.bad[2]": {
+      "h": "6b121637f2fd",
+      "t": "**Word 檔案需要額外設定。**MarkText 的指南說要安裝一個叫 Pandoc 的免費工具，並在設定中開啟它的選單。"
+    },
+    "alt:typora:app:marktext.rev.bad[3]": {
+      "h": "777859f20a15",
+      "t": "**你的 Mac 可能一開始就阻擋 MarkText。**Mac 的命令列檢查拒絕了 MarkText 下載，所以我們在 Linux 上測試 MarkText。"
+    },
+    "alt:typora:app:marktext.rev.q[0].text": {
+      "h": "375ee4c74466",
+      "t": "我在 VS Code 和 MarkText 之間切換。它做得完美。"
+    },
+    "alt:typora:app:marktext.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:typora:app:marktext.rev.q[1].text": {
+      "h": "f4decbe04d70",
+      "t": "Mark Text 錯誤不少，資料遺失讓我煩了太多次，無法推薦。"
+    },
+    "alt:typora:app:marktext.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:typora:app:marktext.rev.qa[0].q": {
+      "h": "7bfecdf1a222",
+      "t": "MarkText 已經重新積極維護了嗎？"
+    },
+    "alt:typora:app:marktext.rev.qa[0].a": {
+      "h": "443eec6525ee",
+      "t": "**是的，停滯很久之後。**中斷四年多之後，MarkText 在 2026 年 5 月恢復發布正式版本，0.24.0 版於 2026 年 12 月 1 日發布。"
+    },
+    "alt:typora:app:marktext.rev.qa[0].sources[0]": {
+      "h": "e2dacc045f5a",
+      "t": "MarkText 的發布紀錄"
+    },
+    "alt:typora:app:marktext.rev.qa[1].q": {
+      "h": "a54b0d0a234f",
+      "t": "把 Typora 資料夾搬進 MarkText 有多容易？"
+    },
+    "alt:typora:app:marktext.rev.qa[1].a": {
+      "h": "85eb786e1e98",
+      "t": "**檔案很簡單，不過 Typora 的主題不會跟著來。**依序選擇 File，再選 Open Folder，檔案會在側邊顯示，改用 MarkText 自己的主題。"
+    },
+    "alt:typora:app:marktext.rev.qa[1].sources[0]": {
+      "h": "1c601622487f",
+      "t": "MarkText 的指南"
+    },
+    "alt:typora:app:marktext.rev.qa[1].sources[1]": {
+      "h": "1c601622487f",
+      "t": "MarkText 的指南"
+    },
+    "alt:typora:app:marktext.rev.qa[1].sources[2]": {
+      "h": "1c601622487f",
+      "t": "MarkText 的指南"
+    },
+    "alt:typora:app:zettlr.intro": {
+      "h": "10dc9ce00233",
+      "t": "Zettlr 是一款免費 Markdown 編輯器，給需要處理來源、註腳和截稿日期的寫作者使用。"
+    },
+    "alt:typora:app:zettlr.slides[0].alt": {
+      "h": "e180f52445a1",
+      "t": "Zettlr 左側有四個章節，第一章有 Hokusai 的 Great Wave，右側有目錄"
+    },
+    "alt:typora:app:zettlr.slides[1].alt": {
+      "h": "b6a7d9266f45",
+      "t": "Zettlr 在四個檔案中找到六處「mountain」，旁邊是已開啟的章節"
+    },
+    "alt:typora:app:zettlr.slides[2].alt": {
+      "h": "6623ce291375",
+      "t": "Zettlr 章節上打開匯出選單，設定為 HTML"
+    },
+    "alt:typora:app:zettlr.rev.intro": {
+      "h": "c47682da1de7",
+      "t": "**Zettlr 是論文、書籍和需引用作品更強的選擇，雖然它需要更多設定，有些 Markdown 符號和表格看起來仍像純文字。**"
+    },
+    "alt:typora:app:zettlr.rev.good[0]": {
+      "h": "881f4b473caf",
+      "t": "**資料夾可以變成一本書。**Zettlr 的指南說，你可以把每章放在自己的檔案，資料夾轉成專案，並依你選擇的順序存成一份完成文件。"
+    },
+    "alt:typora:app:zettlr.rev.good[1]": {
+      "h": "6bb4c1581565",
+      "t": "**你寫字時就能引用來源。**在 Linux 上輸入 @ 和作者姓名的一部分，會跳出函式庫中相符項目，Zettlr 的指南說明如何連接從 Zotero 匯出的函式庫。"
+    },
+    "alt:typora:app:zettlr.rev.good[2]": {
+      "h": "e7199efc2915",
+      "t": "**Word 匯出無需額外安裝。**Zettlr 的指南說它內含 Pandoc，也就是你在 Typora 要另行安裝的工具。它也能把 Word 文件轉成 Markdown。"
+    },
+    "alt:typora:app:zettlr.rev.bad[0]": {
+      "h": "46eddc643581",
+      "t": "**像印刷紙張版面的 PDF 需要額外設定。**Zettlr 的指南說它能自行製作簡單 PDF。要更控制版面，通常需要一個叫 LaTeX 的免費程式。"
+    },
+    "alt:typora:app:zettlr.rev.bad[1]": {
+      "h": "c01fb2b5417d",
+      "t": "**它需要一點學習。**引用、專案和匯出設定檔各有自己的設定。如果你只想要一個寫字頁面，要繞過的東西實在很多。"
+    },
+    "alt:typora:app:zettlr.rev.bad[2]": {
+      "h": "b5c346ea589c",
+      "t": "**表格可能看起來未完成。**在 Linux 上，Zettlr 把有些表格顯示為純文字。"
+    },
+    "alt:typora:app:zettlr.rev.q[0].text": {
+      "h": "1b3561cd0c08",
+      "t": "我不是主要目標讀者，但我用 Zettlr 和 pandoc 完整寫完了最後一部科幻小說（The Grandmaster's Gamble）。"
+    },
+    "alt:typora:app:zettlr.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:typora:app:zettlr.rev.q[1].text": {
+      "h": "dc21fc51d117",
+      "t": "我真的很喜歡 Zettlr，但我發現當 Markdown 在幕後改變而文件開著時，它總是當機。"
+    },
+    "alt:typora:app:zettlr.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:typora:app:zettlr.rev.q[2].text": {
+      "h": "1979d4cf6d53",
+      "t": "總的來說，我認為它是很棒的科學筆記工具或 Zettelkasten，雖然我離開博士學位後最近用得少了。"
+    },
+    "alt:typora:app:zettlr.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:typora:app:zettlr.rev.qa[0].q": {
+      "h": "85e62a7c5ad0",
+      "t": "Zettlr 的檢視跟 Typora 有多接近？"
+    },
+    "alt:typora:app:zettlr.rev.qa[0].a": {
+      "h": "75ab3332f10c",
+      "t": "**沒有那麼無縫。**你可以選擇哪些元素以完成形式顯示，但測試中有些 Markdown 符號仍可見，用 HTML 標籤調整大小的圖片顯示為程式碼。"
+    },
+    "alt:typora:app:zettlr.rev.qa[0].sources[0]": {
+      "h": "e1160b280cef",
+      "t": "Zettlr 的指南"
+    },
+    "alt:typora:app:zettlr.rev.qa[1].q": {
+      "h": "683aa46e49f3",
+      "t": "從 Zettlr 匯出需要 LaTeX 嗎？"
+    },
+    "alt:typora:app:zettlr.rev.qa[1].a": {
+      "h": "67028fda96a8",
+      "t": "**只有印刷式 PDF 需要。**你用一般的 Markdown 寫作，可自行存成 Word、網頁或簡單 PDF。像印刷紙張版面的 PDF 通常需要 LaTeX。"
+    },
+    "alt:typora:app:zettlr.rev.qa[1].sources[0]": {
+      "h": "e1160b280cef",
+      "t": "Zettlr 的指南"
+    },
+    "alt:typora:app:zettlr.rev.qa[2].q": {
+      "h": "d880114dfc68",
+      "t": "Zettlr 跟 Zotero 同步得如何？"
+    },
+    "alt:typora:app:zettlr.rev.qa[2].a": {
+      "h": "9e655936b206",
+      "t": "**很好，加了 Better BibTeX 之後。**用那個免費外掛匯出 Zotero 函式庫時選擇「保持更新」，Zettlr 就會注意到檔案何時改變。沒有它，你每次新增來源後都要再匯出一次。"
+    },
+    "alt:typora:app:zettlr.rev.qa[2].sources[0]": {
+      "h": "e1160b280cef",
+      "t": "Zettlr 的指南"
+    },
+    "alt:typora:out:marktext.action": {
+      "h": "9d94b7733190",
+      "t": "前往 MarkText"
+    },
+    "alt:typora:out:zettlr.action": {
+      "h": "0b071c5f7057",
+      "t": "前往 Zettlr"
+    },
+    "alt:typora:compat.heading": {
+      "h": "b96f03e8e8f4",
+      "t": "我可以在 MarkText 或 Zettlr 中開啟我的 Typora 資料夾嗎？"
+    },
+    "alt:typora:compat.body": {
+      "h": "1b73749c2a7d",
+      "t": "**MarkText 的 Word 檔案需要額外設定：**依 MarkText 的指南，安裝 Pandoc 並在設定中開啟它的選單。表格較寬的地方請先在副本上工作。"
+    },
+    "alt:typora:compat.evidence": {
+      "h": "1c601622487f",
+      "t": "MarkText 的指南"
+    },
+    "alt:typora:compat.table.takeaway": {
+      "h": "9fb0e257d4ff",
+      "t": "Markdown 檔案可以搬移；主題和某些表格細節不會原封不動跟著來。"
+    },
+    "alt:typora:compat.table.caption": {
+      "h": "930b74616ec4",
+      "t": "在 Linux 上，18 個公開 Markdown 檔案中，MarkText 有 8 個通過，Zettlr 有 3 個通過。Typora 自己有 7 個正確處理。"
+    },
+    "alt:typora:compat.table.col[0]": {
+      "h": "f8ca1b5f4f2e",
+      "t": "Markdown 資料夾"
+    },
+    "alt:typora:compat.table.col[1]": {
+      "h": "e3fe2a3fe52c",
+      "t": "表格"
+    },
+    "alt:typora:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "預期結果"
+    },
+    "alt:typora:compat.table.row[0].c[0]": {
+      "h": "73891669dc3d",
+      "t": "開啟資料夾"
+    },
+    "alt:typora:compat.table.row[0].c[1]": {
+      "h": "dacdab16b1b8",
+      "t": "額外儲存格有風險"
+    },
+    "alt:typora:compat.table.row[0].c[2]": {
+      "h": "a94666a5e730",
+      "t": "依序選擇 File，再選 Open Folder。Typora 的主題不會跟著來。在 Linux 上，格式化檢視隱藏了額外表格儲存格，儲存時抹去它們；原始碼檢視則完整保留。"
+    },
+    "alt:typora:compat.table.row[1].c[0]": {
+      "h": "73891669dc3d",
+      "t": "開啟資料夾"
+    },
+    "alt:typora:compat.table.row[1].c[1]": {
+      "h": "d8200d84843e",
+      "t": "有些表格看起來像程式碼"
+    },
+    "alt:typora:compat.table.row[1].c[2]": {
+      "h": "f86a07f3ecce",
+      "t": "在 Linux 上，改標題讓檔案其餘部分保持完整。切換之前，先試一章同時有圖片和表格的內容。"
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora 稅前一次 $14.99，可供一人使用三台裝置。免費試用 15 天。已於 2026 年 12 月查核。"
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "查看 Typora 的替代品"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "Typora 中有一份展覽計畫，標題為 Thirty-six Views of Mount Fuji、Hokusai 的 Great Wave 和一份清單"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "Typora 中有一張八幅 Hokusai 版畫的表格，列出尺寸、展廳和狀態"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "Typora 中 Hokusai 的 Red Fuji 在其牆面說明上方，下方是展廳編號清單"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "Typora 側邊欄有相符檔案，已開啟文件中搜尋字詞已標亮"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "適合連結筆記，如果你不在乎開源與否"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "可以把多個章節匯出為一份文件嗎？"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlr 讓你選擇章節和順序。**筆記可以留在同一資料夾，不出現在匯出中。如果你新增或重新命名章節，要手動更新清單。Typora 的這項功能請求仍未結案。"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Preview 中的 Zettlr，左側四個章節，右側是已開啟章節的目錄"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "如何在 Zettlr 中建立專案"
+    },
+    "cmp:typora:takeaway": {
+      "h": "c8fc48c5aae7",
+      "t": "**換用 MarkText，**如果你喜歡 Typora 的工作方式並想要開源。若檔案有表格，請先在副本上試。\n\n**換用 Zettlr，**如果你在寫論文、書籍或任何需要來源的內容。\n\n**誰該留在 Typora？**如果你已經買了它而且喜歡它，就留下。它打磨得很好，仍在更新，而且你的檔案從不會被鎖住。你隨時可以改主意。"
+    },
+    "cmp:typora:method": {
+      "h": "2b3617040347",
+      "t": "我們在 Mac 上以 Typora 1.14.18 開啟了一份展覽計畫，在 Zettlr 4.11.1 中開啟了四章指南。Linux 上，我們以 MarkText 0.24.0 和 Zettlr 4.11.1 試了表格中的許多功能，並從 MarkText 儲存了一個網頁。在 Linux 上，我們在 MarkText 和 Zettlr 中各改了同樣的 20 個公開檔案的一個標題，儲存檔案後用命令列工具與原始檔比較。MarkText 遺失了表格文字。Zettlr 保持文字完整。我們編輯了 20 個檔案，但計數為 18。兩個是另一份 Vue 入門的中文和阿拉伯文譯本。18 個中有一個只是簡短的註腳範例。若檔案在我們測試的編輯器中看起來正確，且儲存的副本在 Typora 中開啟時保留了編輯且沒有新問題，就算通過。我們也各自在 Typora 中開啟原始檔，改第一個標題，儲存後再開啟。我們計算可見錯誤，例如遺失或錯誤的文字、表格、連結和程式碼，即使 Typora 顯示出同樣的錯誤。我們不計算字型、顏色或間距差異、沒有隨檔案提供或無法上線載入的圖片、圖片設定如 {width=200px}，或網站專屬標記如 ::: 方塊，那些 GitHub 也會顯示為純文字。AI 模型判讀了我們的截圖。第一輪之後，我們確定了如何處理那些圖片、設定和標記，然後讓其他 AI 模型在不看先前結果的情況下，在 MarkText 和 Typora 中再次判讀受影響的檔案。在 Zettlr 中，那個檔案因 HTML 顯示為文字而失敗，所以我們沒有再判讀它。對於由另一款編輯器儲存、在 Typora 中再次開啟的副本，我們只計算改變了什麼。在 Linux 上，MarkText 的專註模式和打字機模式如說明般一起運作。我們沒有在 Mac 上用過 MarkText，沒有測試它對大型文件的修正，也沒有從它儲存 Word 檔案。除了那一個網頁之外，我們關於存成其他格式的說法來自製作者的指南。開啟圖片和顯示大綱的圖片我們都取自 MarkText。MarkText 自己的圖片顯示了表格和程式碼。Typora 的顯示了資料夾搜尋。表格沒有說明我們測試過什麼的地方，答案來自製作者的指南、應用程式程式碼、GitHub 的公開請求，或 Typora 的 Zotero 外掛本身的頁面。關於 Apple 的那一行，我們沒有開啟 MarkText，而是對三個下載都執行了 Mac 自己的命令列檢查。價格來自各製作者自己的頁面。\n\n每份報告都是一個人描述自己的使用。每款應用程式的來源會和它的報告一起列出。報告呈現的是模式，不是所有人的想法。錯誤報告清單從不計分，因為人們出問題時才去那裡。Typora 的大多數報告來自 Hacker News，那裡吸引程式設計師。\n\n我們圖片中的展覽是一份範例計畫。那些版畫是 Katsushika Hokusai 的真實作品，來自 The Met 的 Open Access 收藏。"
+    },
+    "cmp:typora:row:format-in-place.note": {
+      "h": "eefb18ef67df",
+      "t": "三款都會在打字時格式化你的文字。MarkText 和 Zettlr 在我們的檔案中留下了某些符號可見。"
+    },
+    "cmp:typora:row:tables.note": {
+      "h": "494652e81699",
+      "t": "MarkText 可能遺失比標題寬的表格列中的文字。當我們貼入兩列以定位字元分隔的文字時，一切都落進一個儲存格。"
+    },
+    "cmp:typora:row:export-pdf.note": {
+      "h": "66e11979ec71",
+      "t": "Zettlr 能自行製作簡單 PDF。像印刷紙張版面的 PDF 需要另一個程式，通常是 LaTeX。"
+    },
+    "cmp:typora:row:export-word.note": {
+      "h": "c7e10d90e80d",
+      "t": "Typora 和 MarkText 都需要一個叫 Pandoc 的免費幫手。在 MarkText 中，你還要在設定裡開啟它的選單。Zettlr 內建了它。"
+    },
+    "cmp:typora:row:footnotes.note": {
+      "h": "6df6ece0922b",
+      "t": "在 MarkText 中，你在它的 Markdown 偏好設定中開啟它們。"
+    },
+    "cmp:typora:row:citations.note": {
+      "h": "bbef8f0c5dc0",
+      "t": "Typora 沒有內建任何引用功能。一款免費外掛 typora-plugin-zotero 旨在把 Typora 連接到 Zotero。它需要另一個外掛系統和一個叫 Better BibTeX 的 Zotero 外掛，兩者都要手動設定。我們尚未試過。我們在 MarkText 0.24.0 中沒有找到連到參考管理器的功能，引用請求仍然未結案。至於 Zettlr，你先把 Zotero 函式庫存成檔案。"
+    },
+    "cmp:typora:row:one-document.note": {
+      "h": "7da3e0d5af87",
+      "t": "在 Zettlr 中，資料夾可以變成一個專案。Typora 和 MarkText 的這項請求人們已經提出了，仍未結案。"
+    },
+    "cmp:typora:row:slides.note": {
+      "h": "35bc5bedbc6e",
+      "t": "Zettlr 的投影片可在瀏覽器中開啟。Typora 需要 Pandoc 才能做到。"
+    },
+    "cmp:typora:row:daily-count.note": {
+      "h": "d51b5e11ce25",
+      "t": "Typora 和 MarkText 都會計算文件的字數。我們在 MarkText 0.24.0 的程式碼中沒有找到每日總數。Typora 的指南沒有提到，程式碼也不公開，所以我們無法排除。"
+    },
+    "cmp:typora:row:phone.note": {
+      "h": "97e34693087d",
+      "t": "三款都是電腦專用。"
+    },
+    "cmp:typora:row:mac-check.note": {
+      "h": "4b6ed88b5642",
+      "t": "Mac 自己的命令列檢查通過了 Typora 和 Zettlr，拒絕了 MarkText。MarkText 的製作者叫你在開啟它之前先執行一個 Terminal 命令。"
+    },
+    "cmp:typora:fb[0].love": {
+      "h": "51b460986cf1",
+      "t": "**Typora 在你打字時顯示完成頁面**，人們喜歡它幾乎不妨礙書寫。它如何處理貼上的圖片和數學公式，也獲得讚美。"
+    },
+    "cmp:typora:fb[0].q[0].text": {
+      "h": "e32463d4223c",
+      "t": "Typora 是市面上最好的 Markdown 寫作體驗，在我看來甚至超越 Obsidian。真希望我每次碰到 Markdown 都能用它。"
+    },
+    "cmp:typora:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:typora:fb[0].q[1].text": {
+      "h": "518a1d24fdd9",
+      "t": "在 Typora 上思考和做筆記比打字更像天賜。花過最值得的 $15。用可勾選的清單項目寫待辦，一個個打勾，並在同一份 md 中用不同標題追蹤筆記，簡直完美。"
+    },
+    "cmp:typora:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:typora:qa[0][0]": {
+      "h": "3acb64132636",
+      "t": "Typora 免費嗎？"
+    },
+    "cmp:typora:qa[0][1]": {
+      "h": "81999feafce8",
+      "t": "不免費。你可以免費試用 15 天。之後稅前一次 $14.99。"
+    },
+    "cmp:typora:qa[0][2]": {
+      "h": "7a8881a33145",
+      "t": "Typora 的價格"
+    },
+    "cmp:typora:qa[1][0]": {
+      "h": "da450ceb7f44",
+      "t": "Typora 是開源的嗎？"
+    },
+    "cmp:typora:qa[1][1]": {
+      "h": "82053a3fad78",
+      "t": "不是。MarkText 和 Zettlr 是開源的。"
+    },
+    "cmp:typora:qa[1][2]": {
+      "h": "0c80e8d4af91",
+      "t": "GitHub 上的 Typora"
+    },
+    "cmp:typora:qa[2][0]": {
+      "h": "b2f55b3c1f56",
+      "t": "最好的免費 Typora 替代品是什麼？"
+    },
+    "cmp:typora:qa[2][1]": {
+      "h": "c119ea3c22df",
+      "t": "**MarkText 是最接近的選擇**，同樣是單一乾淨的頁面，不過在 Linux 上改標題並儲存會遺失表格的一部分，所以請先在副本上試。**Zettlr 是更好的選擇**，適合較長或學術性的工作。"
+    },
+    "cmp:typora:qa[2][2]": {
+      "h": "9964a33f0263",
+      "t": "Zettlr"
+    },
+    "cmp:typora:qa[3][0]": {
+      "h": "c654b53f351e",
+      "t": "我可以在別款應用程式中開啟 Typora 檔案嗎？"
+    },
+    "cmp:typora:qa[3][1]": {
+      "h": "7115903a52a4",
+      "t": "可以。它們是一般的 Markdown 檔案，所以幾乎任何 Markdown 編輯器都能開啟。"
+    },
+    "cmp:typora:qa[3][2]": {
+      "h": "40a0116928ea",
+      "t": "Typora 快速入門"
+    },
+    "cmp:typora:qa[4][0]": {
+      "h": "885e5cf835c8",
+      "t": "Typora 可以在 iPhone 或 Android 上執行嗎？"
+    },
+    "cmp:typora:qa[4][1]": {
+      "h": "e74d9ea09ede",
+      "t": "不能。它適用於 Mac、Windows 和 Linux。"
+    },
+    "cmp:typora:qa[4][2]": {
+      "h": "bbbc057c39df",
+      "t": "Typora 的執行平台"
+    },
+    "gr:alternatives/typora:MarkText:Performance.s": {
+      "h": "901377a7ebb1",
+      "t": "MarkText 的發布說明說 Mac 下載未簽署，Mac 自己的命令列檢查拒絕了我們的副本，所以我們沒有計時。"
+    },
+    "gr:alternatives/typora:MarkText:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/typora:Typora:Performance.s": {
+      "h": "2ee38b374d64",
+      "t": "我們還沒有為評級對 Typora 和 Zettlr 計時。在一次臨時檢查中，用一本 1.8 MB 的書，每個命令後約等 1.25 秒查看。兩款編輯器都已插入文字並在全書取代了一個字詞。到那時 Zettlr 也已剪下全部文字。Typora 還在處理那一步。Typora 沒有開啟我們的 3.7 MB 檔案。"
+    },
+    "gr:alternatives/typora:Typora:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/typora:Typora:Development.s": {
+      "h": "e6d09f6b428f",
+      "t": "Typora 在 2026 年 4 月發布 1.13 版，7 月發布 1.14 版，但它的清單有些更新沒有日期。"
+    },
+    "gr:alternatives/typora:Typora:Development.st": {
+      "h": "5f1009f86533",
+      "t": "無公開紀錄"
+    },
+    "gr:alternatives/typora:Zettlr:Performance.s": {
+      "h": "2ee38b374d64",
+      "t": "我們還沒有為評級對 Typora 和 Zettlr 計時。在一次臨時檢查中，用一本 1.8 MB 的書，每個命令後約等 1.25 秒查看。兩款編輯器都已插入文字並在全書取代了一個字詞。到那時 Zettlr 也已剪下全部文字。Typora 還在處理那一步。Typora 沒有開啟我們的 3.7 MB 檔案。"
+    },
+    "gr:alternatives/typora:Zettlr:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    }
+  }
+}
