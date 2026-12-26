@@ -490,3 +490,65 @@ export const opencutTimeline: StudyClip = {
   alt: "OpenCut Classic with three color-card clips in Assets. Dragging an amber clip and a text overlay onto the timeline plays them together, then deleting the clips restores the empty timeline.",
   caption: "The color cards are made up.",
 };
+
+export const affineBoard: StudyClip = {
+  src: "/store-preview/apps/affine-clip.mp4?v=8c837ec2de",
+  poster: "/store-preview/apps/affine-clip.webp?v=9481108c09",
+  width: 1280,
+  height: 800,
+  alt: "A local Harbor Ferry Ops page in AFFiNE with a three-card Kanban board. Dragging a card from No Status to Todo updates both column counts and adds a Todo badge, then Undo moves it back.",
+  caption: "The workspace is made up.",
+};
+
+export const materialcraftAtomic: StudyClip = {
+  src: "/store-preview/apps/materialcraft-clip.mp4?v=da151ce04f",
+  poster: "/store-preview/apps/materialcraft-clip.webp?v=00d4b8c29b",
+  width: 1280,
+  height: 800,
+  alt: "The built-in Atomic node graph in MaterialCraft with the 3D Rounded cube and 2D preview open. Dragging in the 3D view rotates the shaded cube, then dragging back restores the starting angle.",
+  caption: "This is MaterialCraft’s own Atomic sample.",
+};
+
+export const mermaidTickets: StudyClip = {
+  src: "/store-preview/apps/mermaid-clip.mp4?v=f4e1a1daea",
+  poster: "/store-preview/apps/mermaid-clip.webp?v=c97f747913",
+  width: 1280,
+  height: 800,
+  alt: "A made-up support-ticket flowchart in Mermaid Live Editor. Typing three lines adds a yellow Ship fix box and Post reply box at the bottom, then Undo removes them back to the start.",
+  caption: "The support process is made up.",
+};
+
+export const storybookThemes: StudyClip = {
+  src: "/store-preview/apps/storybook-clip.mp4?v=3539f714c1",
+  poster: "/store-preview/apps/storybook-clip.webp?v=a8395b99ac",
+  width: 1280,
+  height: 800,
+  alt: "A made-up PromoCard component in Storybook. Switching the theme control from Sunset to Ocean shifts the card from orange to blue, then clicking Sunset returns it to the start.",
+  caption: "The card is made up.",
+};
+
+export const marimoGarden: StudyClip = {
+  src: "/store-preview/apps/marimo-clip.mp4?v=6fd3fc54e3",
+  poster: "/store-preview/apps/marimo-clip.webp?v=6e0e15c347",
+  width: 1280,
+  height: 800,
+  alt: "A made-up balcony-garden bar chart in marimo. Dragging the sunshine slider from 20 to 47 grows all five plant bars live, then dragging back to 20 restores the starting heights.",
+  caption: "The garden numbers are made up.",
+};
+
+export const pixeloramaHeart: StudyClip = {
+  src: "/store-preview/apps/pixelorama-clip.mp4?v=3b3068532f",
+  poster: "/store-preview/apps/pixelorama-clip.webp?v=a836a921a9",
+  width: 1280,
+  height: 800,
+  alt: "A blank 64 by 64 canvas in Pixelorama with horizontal symmetry turned on. Drawing one side of a pixel heart mirrors the other half live, then Undo clears the canvas.",
+};
+
+export const cadcraftMenu: StudyClip = {
+  src: "/store-preview/apps/cadcraft-clip.mp4?v=4236395546",
+  poster: "/store-preview/apps/cadcraft-clip.webp?v=e03c486696",
+  width: 1280,
+  height: 800,
+  alt: "Three circles on a CADCraft grid with Tool Sets, Layers and Properties open. The pointer opens the File menu, moves down to Save, then clicks File again to close the menu without saving.",
+  caption: "The drawing is made up.",
+};

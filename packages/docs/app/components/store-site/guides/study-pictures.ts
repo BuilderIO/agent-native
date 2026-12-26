@@ -23,6 +23,20 @@ const shows = (label: string, products: readonly Product[]) =>
     .sort((a, b) => b.name.length - a.name.length)
     .at(0)?.id;
 
+/** A study can link each picture’s source by app. On its own, a picture keeps only its own. */
+const creditsFor = (
+  label: string,
+  images: readonly { label: string }[],
+  credits: Inline[],
+) =>
+  credits.filter(
+    (part) =>
+      typeof part === "string" ||
+      !images.some(
+        (image) => image.label !== label && image.label === part.text,
+      ),
+  );
+
 /**
  * A comparison has no workflow section. Each picture from the original’s
  * studies goes to the section of the app it shows. `unplaced` holds the ones
@@ -51,7 +65,10 @@ export function studyPictures(slug: string, apps: readonly Product[]) {
     for (const { label, ...picture } of study.images) {
       const id = shows(label, products) ?? fallback;
       if (id)
-        placed.set(id, [...(placed.get(id) ?? []), { ...picture, credits }]);
+        placed.set(id, [
+          ...(placed.get(id) ?? []),
+          { ...picture, credits: creditsFor(label, study.images, credits) },
+        ]);
       else unplaced.push({ study: study.id, label, src: picture.src });
     }
   }

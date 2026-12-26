@@ -382,7 +382,12 @@ export function AppDetail({ app }: { app: App }) {
   const t = useT();
   const { locale } = useLocale();
   const clip = appClip(app);
-  const shots = appScreenshots(app);
+  const listed = appScreenshots(app);
+  // An app can have a clip before it has a listing picture.
+  const shots =
+    listed.length > 0 || !clip
+      ? listed
+      : [{ src: clip.poster, width: clip.width, height: clip.height }];
   const english = locale === "en-US";
   const more = appPictures(app);
   const slides: (Omit<AppPicture, "alt"> & { alt?: string })[] = [

@@ -372,6 +372,17 @@ it.each(["design", "clips"])(
   },
 );
 
+it("shows the clip of an app that has no listing picture", () => {
+  const listing = apps.find((app) => app.id === "opencut");
+  if (!listing) throw new Error("Missing listing");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={listing} />
+    </MemoryRouter>,
+  );
+  expect(container.innerHTML).toContain("/store-preview/apps/opencut-clip.");
+});
+
 it("says which apps are built with Agent-Native", () => {
   const labels = new Map<string, string>();
   for (const app of apps) {

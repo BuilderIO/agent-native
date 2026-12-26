@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 
 import { needsCredit, pictureCredit } from "./picture-credits";
+import { studyPictures } from "./study-pictures";
 
 it("keeps a picture's credit when its address gets a version", () => {
   const kdenlive = "/store-preview/guides/kdenlive/main-kdenlive.webp";
@@ -13,4 +14,14 @@ it("keeps a picture's credit when its address gets a version", () => {
     "Postgres Professional",
   );
   expect(pictureCredit(dbeaver)).toBeUndefined();
+});
+
+it("leaves the other app's source off a picture taken out of its pair", () => {
+  const { placed } = studyPictures("cursor", [{ id: "zed", name: "Zed" }]);
+  const sources = (id: string) =>
+    (placed.get(id) ?? []).flatMap(({ credits = [] }) =>
+      credits.flatMap((part) => (typeof part === "string" ? [] : [part.text])),
+    );
+  expect(sources("zed")).toEqual(["Zed"]);
+  expect(new Set(sources("original"))).toEqual(new Set(["Cursor"]));
 });

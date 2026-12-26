@@ -193,6 +193,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           "**You can be done in a couple of minutes.** There’s nothing to install and no account. Open the file, change a color, save, and close the tab.",
           "**You can type the exact answer.** Open the code behind the drawing and change a width or a color by hand. That’s handy when a website needs one precise shade.",
           "**Illustrator can open SVG files.** Both apps support the format, so you can take a simple edit back to Illustrator.",
+          "**The free Select matching paint mod adds a menu command** that selects visible, unlocked shapes with the same fill or outline color.",
         ],
         bad: [
           "**It won’t open an .ai file.** Somebody has to save the drawing as SVG first, so it can’t rescue old Illustrator work alone.",
