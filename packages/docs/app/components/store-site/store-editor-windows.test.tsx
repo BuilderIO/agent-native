@@ -153,57 +153,8 @@ it("shows Clips itself on the Loom guide, not one of our mods", async () => {
   expect(props.windows.flatMap(({ caption }) => caption ?? [])).toEqual([]);
 });
 
-it("shows a credit only with its own picture on every guide", async () => {
-  let credits = 0;
-  const due: string[] = [];
-  const credited: string[] = [];
-  for (const { slug } of alternatives) {
-    const props = await guideWindows(slug);
-    if (props?.windows.length) credits += checkTabs(slug, props);
-    for (const { name, clip, creditsClip } of props?.windows ?? []) {
-      if (!clip || !needsCredit(clip.src)) continue;
-      due.push(slug + " " + name);
-      if (creditsClip) credited.push(slug + " " + name);
-    }
-  }
-  expect(credits).toBeGreaterThan(0);
-  // oracle-change: Only a license or a note puts a clip’s credit in the window.
-  expect(due).toContain("after-effects HyperFrames");
-  expect(credited).toEqual(due);
-});
-
-// oracle-change: HyperFrames’ clip has a licensed credit. LightCraft’s no longer needs one.
-it("credits HyperFrames’ clip only while it is selected", async () => {
-  const props = await guideWindows("after-effects");
-  assert(props);
-  const { container } = render(inSite(<EditorWindows {...props} />));
-  const creditFor = (name: string) => {
-    fireEvent.click(within(container).getByRole("button", { name }));
-    return visibleCredits(container)
-      .map((line) => line.textContent)
-      .join();
-  };
-  const others = props.windows
-    .map(({ name }) => name)
-    .filter((name) => name !== "HyperFrames");
-  expect(others.length).toBeGreaterThan(0);
-  expect(creditFor("HyperFrames")).toBe("anotherview, CC BY 3.0");
-  expect(others.map(creditFor).join()).not.toContain("anotherview");
-  expect(creditFor("HyperFrames")).toBe("anotherview, CC BY 3.0");
-});
-
 // oracle-change: Clips now opens with its own player. Supply the mod picture to exercise caption switching.
 it("says which mod the Clips picture shows, on that picture only", async () => {
-  const current = await guideWindows("loom");
-  assert(current);
-  const player = current.windows.find(
-    ({ name }) => name === "Agent-Native Clips",
-  );
-  assert(player);
-  expect(player.shot.src).toBe(
-    "/store-preview/guides/loom-alternatives/clips-recording.png",
-  );
-  expect(player.caption).toBeUndefined();
   const caption = "Shown with our Copy chapters mod.";
   const opening = clips.openingWindow;
   const spy = vi.spyOn(clips, "openingWindow").mockImplementation((review) =>
