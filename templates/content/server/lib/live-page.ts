@@ -5,10 +5,10 @@ import { createContentEditorStructuralSchema } from "../../shared/content-editor
 import {
   changeHasOnePlace,
   changeSteps,
+  makesNewWords,
   mergeBlocksFieldEdits,
   mergeByWord,
-  showsAddedText,
-  showsEveryWord,
+  shownOfChange,
 } from "../../shared/document-intent-merge.js";
 import {
   compareLiveBody,
@@ -100,10 +100,12 @@ function addOutsideChange(
     currentContent: after,
     keepDeleted: true,
   });
-  if (kept) return kept;
+  if (kept && !makesNewWords(kept.content, after, page)) return kept;
+  const byWord = mergeByWord(was, after, page);
+  if (byWord && (!byWord.setAside || byWord.clashes)) return byWord;
   const merged = mergeBlocksFieldEdits(was, after, page);
-  return merged.moved
-    ? mergeByWord(was, after, page)
+  return merged.moved || makesNewWords(merged.content, after, page)
+    ? byWord
     : { content: merged.content, setAside: false };
 }
 
@@ -111,17 +113,18 @@ function addOutsideChange(
  * The live copy's own text, plus each write it hasn't taken in since the
  * revision its marker names. Agents, imports and restores write past the live
  * copy, so those go in here. An editor's save is in there already when the
- * live copy was proven to hold it, or when all its words show. Null when History
- * doesn't account for every step from the marker to the saved page, when an
- * editor's save is neither. A change with no clear place is left out, and
- * `setAside` says so.
+ * live copy was proven to hold it, or when all its words show. Null when
+ * History doesn't account for every step from the marker to the saved page, or
+ * when an editor's save is neither. A change with no clear place is left out,
+ * and `setAside` says so until a proven save has told someone.
  */
 export async function livePageWithUnseenWrites(args: {
   db: ContentDb;
   ownerEmail: string;
   documentId: string;
   live: string;
-  marker: { revision: string; body: string };
+  /** `named` when an editor names it because the live copy has no marker. */
+  marker: { revision: string; body: string; named?: boolean };
   current: { content: string; bodyRevision: number };
 }): Promise<{ content: string; setAside: boolean } | null> {
   const { current, live } = args;
@@ -133,10 +136,15 @@ export async function livePageWithUnseenWrites(args: {
     current.bodyRevision - marker.revision > MAX_UNSEEN_WRITES
   )
     return null;
-  if (marker.revision === current.bodyRevision)
-    return args.marker.body === current.content
-      ? { content: live, setAside: false }
-      : null;
+  if (
+    marker.revision === current.bodyRevision &&
+    args.marker.body !== current.content
+  )
+    return null;
+  const first = args.marker.named
+    ? Math.max(0, marker.revision - MAX_UNSEEN_WRITES)
+    : marker.revision;
+  if (first === current.bodyRevision) return { content: live, setAside: false };
   const [intents, saved] = await Promise.all([
     readDocumentBodyIntents({
       db: args.db,
@@ -150,8 +158,8 @@ export async function livePageWithUnseenWrites(args: {
       ownerEmail: args.ownerEmail,
       documentId: args.documentId,
       revisions: Array.from(
-        { length: current.bodyRevision - marker.revision + 1 },
-        (_, index) => marker.revision + index,
+        { length: current.bodyRevision - first + 1 },
+        (_, index) => first + index,
       ),
     }),
   ]);
@@ -160,6 +168,17 @@ export async function livePageWithUnseenWrites(args: {
       .filter((intent) => intent.canonicalChanged && intent.liveSynced)
       .map((intent) => intent.committedRevision),
   );
+  // An editor can name a body the live copy never took in. It didn't when an
+  // outside write before that body doesn't show.
+  for (let r = first + 1; r <= marker.revision; r += 1) {
+    const step = saved.get(r);
+    const was = saved.get(r - 1);
+    if (!step || step.fromEditor !== false) continue;
+    if (!was || shownOfChange(live, was.content, step.content) !== "all")
+      return null;
+  }
+  if (marker.revision === current.bodyRevision)
+    return { content: live, setAside: false };
   const from = saved.get(marker.revision);
   if (!from || from.disputed || from.content !== args.marker.body) return null;
   if (saved.get(current.bodyRevision)?.content !== current.content) return null;
@@ -173,14 +192,19 @@ export async function livePageWithUnseenWrites(args: {
     const after = step.content;
     before = after;
     if (step.fromEditor) {
-      if (taken.has(r) || showsEveryWord(page, was, after)) continue;
+      if (taken.has(r)) {
+        // Whoever saved this was told what it left out.
+        setAside = false;
+        continue;
+      }
+      if (shownOfChange(page, was, after) === "all") continue;
       return null;
     }
-    // An editor can have taken this write in itself.
-    if (showsEveryWord(page, was, after)) continue;
+    // An editor can have taken this write in itself, or part of it.
+    const shown = shownOfChange(page, was, after);
+    if (shown === "all") continue;
     const merged =
-      showsAddedText(page, was, after, "any") ||
-      !changeHasOnePlace(page, was, after)
+      shown === "some" || !changeHasOnePlace(page, was, after)
         ? null
         : addOutsideChange(was, after, page);
     // What has no place stays in History, in the row of this write.

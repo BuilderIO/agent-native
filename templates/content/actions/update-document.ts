@@ -268,7 +268,14 @@ function documentUpdateResponse(
             bodySave: browserSaveAttempt.bodySave,
             bodyIntentOutcome: { status: "applied" as const },
           }
-        : {}),
+        : browserSaveAttempt?.setAsideCheckpointId
+          ? {
+              bodyIntentOutcome: {
+                status: "applied" as const,
+                setAsideCheckpointId: browserSaveAttempt.setAsideCheckpointId,
+              },
+            }
+          : {}),
   };
 }
 
@@ -1756,6 +1763,12 @@ const updateDocumentAction = defineAction({
                 softDeletedDatabaseIds,
                 ...(liveCopyBodySave ? { bodySave: liveCopyBodySave } : {}),
                 ...(displacedCheckpointId ? { displacedCheckpointId } : {}),
+                ...(bodyIntentOutcome?.setAsideCheckpointId
+                  ? {
+                      setAsideCheckpointId:
+                        bodyIntentOutcome.setAsideCheckpointId,
+                    }
+                  : {}),
               };
               await tx.insert(schema.documentBrowserSaveAttempts).values({
                 id: randomUUID(),
@@ -1979,7 +1992,11 @@ const updateDocumentAction = defineAction({
                 ownerEmail,
                 documentId: id,
                 live: liveText,
-                marker: { revision: tookIn.revision, body: tookIn.body },
+                marker: {
+                  revision: tookIn.revision,
+                  body: tookIn.body,
+                  named: !collabAdoptionState.adoptedRevision,
+                },
                 current: historyBefore,
               });
             // The live copy can hold something another person pasted that can't
@@ -2148,7 +2165,7 @@ const updateDocumentAction = defineAction({
                 historyBefore.content,
                 content,
               ),
-              displaced: livePage.setAside,
+              displaced: false,
             };
           } else if (
             effectiveAuthoredBase &&
@@ -2528,18 +2545,29 @@ const updateDocumentAction = defineAction({
                   ownerEmail,
                   documentId: id,
                   title: historyBefore.title,
-                  // The page keeps what the editor shows. What it left out is
-                  // someone else's, in the body this save replaces.
-                  candidateContent: livePage
-                    ? historyBefore.content
-                    : (authoredCandidateContent as string),
+                  candidateContent: authoredCandidateContent as string,
                   actorEmail: requestUserEmail ?? null,
                   origin: "frontend",
                   operation: "update-document-displaced",
                   now: updatedAt,
                 })
               : undefined;
-            if (displacedCheckpointId) {
+            // The page keeps what the editor shows. What that left out is
+            // someone else's, in the body this save replaces.
+            const setAsideCheckpointId = livePage?.setAside
+              ? await preserveDocumentBodyIntent({
+                  db: tx as ReturnType<typeof getDb>,
+                  ownerEmail,
+                  documentId: id,
+                  title: historyBefore.title,
+                  candidateContent: historyBefore.content,
+                  actorEmail: null,
+                  origin: "agent",
+                  operation: "update-document-set-aside",
+                  now: updatedAt,
+                })
+              : undefined;
+            if (displacedCheckpointId ?? setAsideCheckpointId) {
               measurement.outcome = "merged_with_displaced_text";
               measurement.history_effect =
                 measurement.history_effect === "transition"
@@ -2570,7 +2598,10 @@ const updateDocumentAction = defineAction({
             });
             bodyIntentOutcome = intentMerge.displaced
               ? { status: "displaced-preserved", displacedCheckpointId }
-              : { status: "applied" };
+              : {
+                  status: "applied",
+                  ...(setAsideCheckpointId ? { setAsideCheckpointId } : {}),
+                };
           }
           if (lockedContentChanged && content !== undefined) {
             softDeletedDatabaseIds =

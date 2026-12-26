@@ -318,30 +318,84 @@ function wordCounts(body: string): Map<string, number> {
   return blockCounts(body.split(/\s+/).filter(Boolean));
 }
 
+type TextRange = { from: number; to: number };
+
+function wholeLines(text: string, range: TextRange): TextRange {
+  const end = text.indexOf("\n", range.to);
+  return {
+    from: range.from > 0 ? text.lastIndexOf("\n", range.from - 1) + 1 : 0,
+    to: end < 0 ? text.length : end,
+  };
+}
+
+/** The lines of `next` in the place `range` has in the text `hunks` change. */
+function linesInPlace(
+  hunks: readonly TextHunk[],
+  next: string,
+  range: TextRange,
+): TextRange {
+  let from = range.from;
+  let to = range.to;
+  for (const hunk of hunks) {
+    const grown = hunk.insert.length - (hunk.to - hunk.from);
+    if (hunk.to < range.from) from += grown;
+    else if (hunk.from < range.from) from += hunk.from - range.from;
+    if (hunk.to <= range.to) to += grown;
+    else if (hunk.from < range.to)
+      to += hunk.from + hunk.insert.length - range.to;
+  }
+  return wholeLines(next, { from, to: Math.max(from, to) });
+}
+
 /**
- * Whether every word the change from `before` to `after` added is in `body`,
- * and none it took out is, wherever they are now. A change that only moves
- * words can't be told, so that gives no.
+ * How much of the change from `before` to `after` `body` shows in the lines it
+ * changed: "all" when every word it added there is there and none it took out
+ * is, "some" when only some of the words it added to a line are, else "none".
+ * A change that only moves words can't be told, so that is "none".
  */
-export function showsEveryWord(
+export function shownOfChange(
   body: string,
   before: string,
   after: string,
-): boolean {
-  const shown = wordCounts(body);
-  const was = wordCounts(before);
-  const now = wordCounts(after);
-  const changed = [...new Set([...was.keys(), ...now.keys()])].filter(
-    (word) => was.get(word) !== now.get(word),
-  );
-  return (
-    changed.length > 0 &&
-    changed.every((word) => {
-      const wanted = now.get(word) ?? 0;
-      const extra = (shown.get(word) ?? 0) - wanted;
-      return wanted > (was.get(word) ?? 0) ? extra >= 0 : extra <= 0;
-    })
-  );
+): "all" | "some" | "none" {
+  const toAfter = textHunks(before, after);
+  if (!toAfter.length) return "none";
+  const toBody = textHunks(after, body);
+  let shift = 0;
+  let every = true;
+  let some = false;
+  for (const hunk of toAfter) {
+    const now = {
+      from: hunk.from + shift,
+      to: hunk.from + shift + hunk.insert.length,
+    };
+    shift += hunk.insert.length - (hunk.to - hunk.from);
+    const oldLines = wholeLines(before, hunk);
+    const newLines = wholeLines(after, now);
+    const bodyLines = linesInPlace(toBody, body, newLines);
+    const was = wordCounts(before.slice(oldLines.from, oldLines.to));
+    const wanted = wordCounts(after.slice(newLines.from, newLines.to));
+    const shown = wordCounts(body.slice(bodyLines.from, bodyLines.to));
+    const changed = [...new Set([...was.keys(), ...wanted.keys()])].filter(
+      (word) => was.get(word) !== wanted.get(word),
+    );
+    const of = (counts: Map<string, number>, word: string) =>
+      counts.get(word) ?? 0;
+    const all =
+      changed.length > 0 &&
+      changed.every((word) =>
+        of(wanted, word) > of(was, word)
+          ? of(shown, word) >= of(wanted, word)
+          : of(shown, word) <= of(wanted, word),
+      );
+    if (all) continue;
+    every = false;
+    some ||= changed.some(
+      (word) =>
+        of(wanted, word) > of(was, word) && of(shown, word) > of(was, word),
+    );
+  }
+  return every ? "all" : some ? "some" : "none";
 }
 
 /**
@@ -372,14 +426,19 @@ export function changeHasOnePlace(
   const changed = (block: string) => inOld.get(block) !== inNext.get(block);
   const touched = old.filter(changed);
   if (touched.length) return touched.every(tellsApart);
-  return next.every(
-    (block, index) =>
-      !changed(block) ||
-      [next.slice(0, index).reverse(), next.slice(index + 1)].some((side) => {
-        const neighbour = side.find((other) => !changed(other));
-        return neighbour === undefined || tellsApart(neighbour);
-      }),
-  );
+  // A run of new lines, from the start or a kept line to a kept line or the end.
+  let clear = true;
+  let ambiguousStart = false;
+  for (const [index, block] of next.entries()) {
+    if (changed(block)) {
+      if (index === next.length - 1) ambiguousStart = false;
+      continue;
+    }
+    const newBefore = index > 0 && changed(next[index - 1] ?? "");
+    if (newBefore && ambiguousStart && !tellsApart(block)) clear = false;
+    ambiguousStart = !tellsApart(block);
+  }
+  return clear;
 }
 
 /**
@@ -602,38 +661,138 @@ export function mergeBlocksFieldEdits(
   };
 }
 
+const WORDS =
+  /\s|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]|[^\s\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]+/gu;
+
+/**
+ * The hunks between two texts in whole words, changes with only spaces between
+ * them as one. Null when there are more different words than can be told apart.
+ */
+function wordHunks(before: string, after: string): TextHunk[] | null {
+  const words = [""];
+  const codes = new Map<string, number>();
+  const encode = (text: string) =>
+    (text.match(WORDS) ?? [])
+      .map((word) => {
+        const code = codes.get(word) ?? words.length;
+        if (code === words.length) {
+          codes.set(word, code);
+          words.push(word);
+        }
+        return String.fromCharCode(code);
+      })
+      .join("");
+  const from = encode(before);
+  const to = encode(after);
+  // Codes past this are surrogates.
+  if (words.length > 0xd800) return null;
+  const differ = new DiffMatchPatch();
+  const diffs = differ.diff_main(from, to, false);
+  differ.diff_cleanupSemantic(diffs);
+  const hunks: TextHunk[] = [];
+  let hunk: TextHunk | null = null;
+  let offset = 0;
+  for (const [kind, coded] of diffs) {
+    const text = Array.from(
+      coded,
+      (code) => words[code.charCodeAt(0)] ?? "",
+    ).join("");
+    if (kind === DIFF_EQUAL) {
+      offset += text.length;
+      continue;
+    }
+    if (hunk && /^ *$/.test(before.slice(hunk.to, offset))) {
+      const between = before.slice(hunk.to, offset);
+      hunk.to = offset;
+      hunk.insert += between;
+    } else {
+      hunk = { from: offset, to: offset, insert: "" };
+      hunks.push(hunk);
+    }
+    if (kind === DIFF_INSERT) hunk.insert += text;
+    else {
+      offset += text.length;
+      hunk.to = offset;
+    }
+  }
+  return hunks;
+}
+
+/** Whether `merged` has a word that neither text it was made of has. */
+export function makesNewWords(
+  merged: string,
+  mine: string,
+  theirs: string,
+): boolean {
+  const words = new Set([
+    ...(mine.match(WORDS) ?? []),
+    ...(theirs.match(WORDS) ?? []),
+  ]);
+  return (merged.match(WORDS) ?? []).some((word) => !words.has(word));
+}
+
+/** `hunks` with replacements at most one kept word apart as one. */
+function rewrites(hunks: readonly TextHunk[], before: string): TextHunk[] {
+  const joined: TextHunk[] = [];
+  let last: TextHunk | null = null;
+  for (const hunk of hunks) {
+    if (
+      last &&
+      last.from < last.to &&
+      hunk.from < hunk.to &&
+      (last.insert || hunk.insert) &&
+      /^ *[^\s]* *$/.test(before.slice(last.to, hunk.from))
+    ) {
+      last.insert += before.slice(last.to, hunk.from) + hunk.insert;
+      last.to = hunk.to;
+    } else {
+      last = { ...hunk };
+      joined.push(last);
+    }
+  }
+  return joined;
+}
+
 /**
  * `theirs` with my change to `base`, also where both changed one line: what
  * either side deleted goes, and words either side typed there stay. Where mine
- * needs words theirs changed or deleted, or the two meet across lines, theirs
- * stays as it is and `setAside` says so. Null when the result isn't a page.
+ * needs words theirs changed or deleted, stood between such words, or the two
+ * meet across lines, their line stays as it is and `setAside` says so;
+ * `clashes` when they met within one line. Null when the result isn't a page.
  */
 export function mergeByWord(
   base: string,
   mine: string,
   theirs: string,
-): { content: string; setAside: boolean } | null {
+): { content: string; setAside: boolean; clashes: boolean } | null {
   const baseText = parsedForm(base);
   const mineText = parsedForm(mine);
   const theirText = parsedForm(theirs);
   if (baseText === null || mineText === null || theirText === null) return null;
-  const allTheirs = textHunks(baseText, theirText);
+  const theirWords = wordHunks(baseText, theirText);
+  const allMine = wordHunks(baseText, mineText);
+  if (!theirWords || !allMine) return null;
+  const allTheirs = rewrites(theirWords, baseText);
   const meet = (left: TextHunk, right: TextHunk) =>
     left.from <= right.to && right.from <= left.to;
   const crossesLines = (hunk: TextHunk) =>
     `${baseText.slice(hunk.from, hunk.to)}${hunk.insert}`.includes("\n");
-  const allMine = textHunks(baseText, mineText);
-  const mineHunks = allMine.filter((hunk) =>
-    allTheirs.every(
-      (their) =>
-        !meet(hunk, their) ||
-        !(
-          crossesLines(hunk) ||
-          crossesLines(their) ||
-          (Math.max(hunk.from, their.from) < Math.min(hunk.to, their.to) &&
-            (hunk.insert || their.insert))
-        ),
-    ),
+  const inside = (hunk: TextHunk, range: TextHunk) =>
+    hunk.from === hunk.to && range.from < hunk.from && hunk.from < range.to;
+  const acrossLines = (hunk: TextHunk, their: TextHunk) =>
+    meet(hunk, their) && (crossesLines(hunk) || crossesLines(their));
+  const inOneLine = (hunk: TextHunk, their: TextHunk) =>
+    inside(hunk, their) ||
+    (inside(their, hunk) && hunk.insert !== "") ||
+    (Math.max(hunk.from, their.from) < Math.min(hunk.to, their.to) &&
+      (hunk.insert !== "" || their.insert !== ""));
+  const clashing = allMine
+    .filter((hunk) => allTheirs.some((their) => inOneLine(hunk, their)))
+    .map((hunk) => wholeLines(baseText, hunk));
+  const mineHunks = allMine.filter(
+    (hunk) =>
+      !clashing.some((line) => line.from <= hunk.to && hunk.from <= line.to) &&
+      !allTheirs.some((their) => acrossLines(hunk, their)),
   );
   const theirHunks = allTheirs.filter(
     (their) =>
@@ -660,15 +819,16 @@ export function mergeByWord(
     if (apart) {
       // Words that met here keep one space between them.
       const words = text.replace(/^ +/, "");
+      if (!words) return;
       merged = merged.replace(/ +$/, "");
-      if (merged && !merged.endsWith("\n") && /^[\p{L}\p{N}_]/u.test(words))
+      if (merged && !merged.endsWith("\n") && /^[^\s,.;:!?)]/.test(words))
         merged += " ";
       merged += words;
     } else merged += text;
     apart = false;
   };
   for (const hunk of [...theirHunks, ...mineHunks].sort(
-    (left, right) => left.from - right.from,
+    (left, right) => left.from - right.from || left.to - right.to,
   )) {
     if (hunk.from > at) add(baseText.slice(at, hunk.from));
     apart ||= joined.has(hunk);
@@ -680,8 +840,13 @@ export function mergeByWord(
   }
   add(baseText.slice(at));
   if (apart) merged = merged.replace(/ +$/, "");
-  return parsedForm(merged) === merged
-    ? { content: merged, setAside: mineHunks.length < allMine.length }
+  return parsedForm(merged) === merged &&
+    !makesNewWords(merged, mineText, theirText)
+    ? {
+        content: merged,
+        setAside: mineHunks.length < allMine.length,
+        clashes: clashing.length > 0,
+      }
     : null;
 }
 

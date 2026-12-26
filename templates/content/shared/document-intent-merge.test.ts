@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import {
   bodyHoldsChanges,
   mergeBlocksFieldEdits,
+  mergeByWord,
   mergeDocumentBodyIntents,
+  shownOfChange,
 } from "./document-intent-merge.js";
 
 const base = "Paragraph one\nParagraph two\nParagraph three";
@@ -1138,4 +1140,70 @@ describe("collaborative saves based on the displayed revision", () => {
       });
     },
   );
+});
+
+describe("mergeByWord", () => {
+  it.each([
+    ["Send notes to Kate", "Send notes and slides to Kate", "Mail everyone"],
+    ["Review the prices today", "Review the new prices today", "Review Friday"],
+    ["We ship the plan in June", "We ship the big plan in June", "We postpone"],
+    [
+      "Budget is ten thousand euros",
+      "Budget is ten hundred thousand euros",
+      "Budget is two million euros",
+    ],
+    [
+      "Meet on 12 May at noon",
+      "Meet on 12 May sharp at noon",
+      "Meet on 14 June",
+    ],
+    ["Plan the launch", "Plan for the launch", "Party tonight"],
+    ["a big red plan now", "a big new red plan now", "one big blue plan now"],
+  ])("keeps a rewritten line whole: %s", (base, agent, person) => {
+    expect(mergeByWord(base, agent, person)).toEqual({
+      content: person,
+      setAside: true,
+      clashes: true,
+    });
+  });
+
+  it.each([
+    ["one two three", "one new two three", "one X three", "one new X three"],
+    ["one two three", "one two new three", "one X three", "one X new three"],
+    [
+      "sharp ten fort",
+      "sharp Kane fort",
+      "sharp plan ten note",
+      "sharp plan Kane note",
+    ],
+    ["a two b", "a two b end", "a b", "a b end"],
+    ["中文句子很长", "中文好句子很长", "中文句子很长了", "中文好句子很长了"],
+  ])("puts words side by side: %s, %s, %s", (base, agent, person, both) => {
+    expect(mergeByWord(base, agent, person)).toMatchObject({
+      content: both,
+      setAside: false,
+    });
+  });
+});
+
+describe("shownOfChange", () => {
+  const list = "- [ ] task A\n- [ ] task B";
+  it.each([
+    ["the other box ticked", "- [x] task A\n- [ ] task B", "none"],
+    ["the same box ticked", "- [ ] task A\n- [x] task B", "all"],
+    ["both ticked", "- [x] task A\n- [x] task B", "all"],
+    ["the same box on a moved line", "New\n- [ ] task A\n- [x] task B", "all"],
+  ])("looks at the changed line: %s", (_name, body, shown) => {
+    expect(shownOfChange(body, list, "- [ ] task A\n- [x] task B")).toBe(shown);
+  });
+
+  it("doesn't take part of a word for the word", () => {
+    expect(
+      shownOfChange(
+        "Outside paragraph.\nthe live editor",
+        "Outside paragraph.\nthe live",
+        "Outside edit.\nthe live",
+      ),
+    ).toBe("none");
+  });
 });

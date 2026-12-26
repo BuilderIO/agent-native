@@ -4616,6 +4616,11 @@ describe("update-document save outcome counts", () => {
 });
 
 describe("saves authored in a collaborative editor", () => {
+  const setAsideOutcome = {
+    status: "applied",
+    setAsideCheckpointId: expect.any(String),
+  };
+
   async function openPage(initial = "Plan\nBudget") {
     const collab = await import("@agent-native/core/collab");
     const { default: seed } = await import("./seed-document-collab.js");
@@ -4721,9 +4726,7 @@ describe("saves authored in a collaborative editor", () => {
           ),
         );
         const outcome =
-          "bodyIntentOutcome" in result
-            ? result.bodyIntentOutcome?.status
-            : undefined;
+          "bodyIntentOutcome" in result ? result.bodyIntentOutcome : undefined;
         return { ...(await read()), outcome };
       };
     }
@@ -4743,13 +4746,18 @@ describe("saves authored in a collaborative editor", () => {
         doc.destroy();
         return live.kind === "body" ? live.markdown : live.kind;
       },
-      history: async () =>
+      history: async (operation?: string) =>
         (
           await getDb()
-            .select({ content: schema.documentVersions.content })
+            .select({
+              content: schema.documentVersions.content,
+              operation: schema.documentVersions.operation,
+            })
             .from(schema.documentVersions)
             .where(eq(schema.documentVersions.documentId, id))
-        ).map((row: { content: string }) => row.content),
+        )
+          .filter((row) => !operation || row.operation === operation)
+          .map((row) => row.content),
       proof: async () => {
         const doc = await open();
         const snapshot = Y.encodeStateAsUpdate(doc);
@@ -5476,7 +5484,7 @@ describe("saves authored in a collaborative editor", () => {
       "Budget is euros",
       ["ten thousand", "twelve thousand"],
       "Budget is euros",
-      true,
+      setAsideOutcome,
     ],
     [
       "deletes the line the agent changes",
@@ -5484,7 +5492,7 @@ describe("saves authored in a collaborative editor", () => {
       null,
       ["ten", "twelve"],
       null,
-      true,
+      setAsideOutcome,
     ],
     [
       "deletes the word the agent writes beside",
@@ -5492,11 +5500,11 @@ describe("saves authored in a collaborative editor", () => {
       "Budget is thousand euros",
       ["ten", "ten hundred"],
       "Budget is hundred thousand euros",
-      false,
+      { status: "applied" },
     ],
   ])(
     "saves what a person types elsewhere after one %s",
-    async (_name, line, edited, [find, put], left, setAside) => {
+    async (_name, line, edited, [find, put], left, outcome) => {
       const page = await openPage(`Intro\n${line}\nClosing`);
       const body = (middle: string | null, closing: string) =>
         ["Intro", ...(middle === null ? [] : [middle]), closing].join("\n");
@@ -5517,14 +5525,89 @@ describe("saves authored in a collaborative editor", () => {
         outcomes.push(saved.outcome);
       }
       expect(outcomes).toEqual([
-        setAside ? "displaced-preserved" : "applied",
-        "applied",
-        "applied",
-        "applied",
+        outcome,
+        ...Array(3).fill({ status: "applied" }),
       ]);
       expect(await page.history()).toContainEqual(expect.stringContaining(put));
     },
   );
+
+  it.each([
+    ["in another row", "Row A\nRow B", "Row A yes\nRow B", "Row B yes"],
+    [
+      "in a sentence elsewhere",
+      "Intro\nRow B",
+      "Intro yes today\nRow B",
+      "Row B yes",
+    ],
+    [
+      "as part of a longer word",
+      "Row B\nWords for the editor",
+      "Row B\nWords for the editor now",
+      "Row edit",
+    ],
+  ])(
+    "saves an agent's word that the page already has %s",
+    async (_name, start, typed, put) => {
+      const page = await openPage(start);
+      const save = await page.capture(typed, "a");
+      await page.type(typed);
+      const written = await page.changeBudget("Row B", put);
+      const both = typed.replace("Row B", put);
+      expect(await save(await page.proof())).toMatchObject({
+        content: both,
+        outcome: { status: "applied" },
+      });
+      await page.propose(written.content);
+      expect(await page.shown()).toBe(both);
+    },
+  );
+
+  it("tells once about the part of an agent's change that has no place", async () => {
+    const line = "Budget is ten thousand euros";
+    const page = await openPage(`Intro\n${line}\nClosing`);
+    let intro = "Intro";
+    const body = () => `${intro}\nBudget is euros\nClosing`;
+    let save = await page.capture(body(), "a", 1);
+    await page.type(body());
+    const written = await page.changeBudget(
+      `${line}\nClosing`,
+      "Budget is twelve thousand euros\nClosing\nSigned by Kim",
+    );
+    const outcomes = [];
+    for (const [index, word] of ["one", "two", "three"].entries()) {
+      outcomes.push((await save(await page.proof())).outcome);
+      intro += ` ${word}`;
+      save = await page.capture(body(), "a", index + 2);
+      await page.type(body());
+    }
+    const last = await save(await page.proof());
+    expect(last.content).toBe(`${body()}\nSigned by Kim`);
+    expect(await page.propose(written.content)).toMatchObject({
+      status: "adopted",
+    });
+    expect(await page.shown()).toBe(last.content);
+    expect((await page.read()).content).toBe(last.content);
+    expect([...outcomes, last.outcome]).toEqual([
+      setAsideOutcome,
+      ...Array(3).fill({ status: "applied" }),
+    ]);
+    expect(await page.history("update-document-set-aside")).toEqual([
+      expect.stringContaining("twelve"),
+    ]);
+  });
+
+  it("keeps an agent's word that a live copy without a marker never showed", async () => {
+    const page = await openPage("Plan\nBudget");
+    await page.changeBudget();
+    const save = await page.capture("Plan mine\nBudget", "a");
+    await page.type("Plan mine\nBudget");
+    const saved = await save(await page.proof());
+    expect(saved.content).toContain("Plan mine");
+    expect([saved.content, ...(await page.history())]).toContainEqual(
+      expect.stringContaining("Budget approved"),
+    );
+  });
 
   it("adds an agent's words once however many saves come before the page shows them", async () => {
     const page = await openPage("Plan\nBudget");
@@ -5546,7 +5629,7 @@ describe("saves authored in a collaborative editor", () => {
     await page.changeBudget("Buy milk\nClosing", "Buy oat milk\nClosing");
     const saved = await save(await page.proof());
     expect(saved.content).toBe("Intro\nBuy milk\nClosing now");
-    expect(saved.outcome).toBe("displaced-preserved");
+    expect(saved.outcome).toEqual(setAsideOutcome);
     expect(await page.history()).toContainEqual(
       expect.stringContaining("Buy oat milk"),
     );
