@@ -284,12 +284,58 @@ export const dropboxAlternatives: AlternativesGuide = {
         ],
       },
     },
+    "google-drive": {
+      intro:
+        "Google Drive is Google’s online storage for files, in the same Google Account as Gmail and Google Photos. We haven’t tried Google Drive yet.",
+      review: {
+        intro:
+          "**Google Drive suits you if you want a link anyone can open and a copy online, without running a server.**",
+        good: [
+          "**You can share a file without requiring a Google Account.** Choose ‘Anyone with the link’ and set access to viewer, commenter or editor.",
+          "**Deleted files and older versions get a second chance.** Files remain in Trash for 30 days, then they’re deleted forever, and you can restore a file from Trash before that. For uploaded files such as PDFs, Google may delete an older version after 30 days or 100 newer versions unless you select Keep forever.",
+          "**Files can stay online until you open them.** With streaming in Drive for desktop, files are stored in the cloud and use very little space on your computer. With mirroring, a full copy stays on your computer and is always available offline.",
+        ],
+        bad: [
+          "**No desktop app for Linux.** Drive for desktop runs on 64-bit Windows 10 and up and on macOS Ventura 13.0 or higher. On Linux the desktop version isn’t available, so Google points you to Drive on the web.",
+          "**Files usually inherit the folder’s permissions.** To restrict some files, put them in a subfolder with limited access. In a shared drive, managers can still open it.",
+          "**Streamed files still count toward your Google storage.** They use very little space on your computer, but they count if you own them, in the same shared space as Gmail and Google Photos.",
+        ],
+        questions: [
+          {
+            q: "What does Google Drive cost?",
+            a: "**Free with 15 GB of storage, shared with Gmail and Google Photos.** In the US, 100 GB costs $1.99 a month. US prices, checked December 2026.",
+            sources: [
+              ["Google One plans", "https://one.google.com/about/plans"],
+            ],
+          },
+          {
+            q: "What happens to my Dropbox files if I move them to Drive?",
+            a: "**Download your Dropbox files and upload them to Drive.** Open a few copies in Drive before deleting any originals.",
+            sources: [],
+          },
+          {
+            q: "What happens when I delete a file I share with other people?",
+            a: "**If you own it, it goes to your trash.** Collaborators can still view, comment on or make a copy of it until you permanently delete it. If you don’t own the file, you cannot delete it. Removing it from a shared folder moves it to the owner’s My Drive.",
+            sources: [
+              [
+                "Share and manage access to files and folders in Google Drive",
+                "https://support.google.com/drive/answer/7166529",
+              ],
+              [
+                "Recover a deleted file in Google Drive",
+                "https://support.google.com/drive/answer/1716222",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
   compatibility: {
-    heading: "Can I move my files to Nextcloud or Syncthing?",
+    heading: "Can I move my files to Nextcloud, Syncthing or Google Drive?",
     table: {
       takeaway:
-        "None of the three replaces a separate backup, so set one up on the same day you move.",
+        "None of them replaces a separate backup, so set one up on the same day you move.",
       columns: [
         "Online copy and links",
         "Deleted and earlier versions",
@@ -320,6 +366,14 @@ export const dropboxAlternatives: AlternativesGuide = {
             "You run the server at home or pay a hosting company. Public links need no account. Nextcloud’s manual says Android two-way sync can’t yet fully keep a folder matched.",
           ],
         },
+        {
+          app: "Google Drive",
+          cells: [
+            { status: "verified", text: "Online copy, link sharing" },
+            { status: "verified", text: "30 days in Trash" },
+            "Streamed files still count toward your Google storage if you own them. Deleted files stay in Trash for 30 days, then they’re deleted forever. Restore from Trash before that.",
+          ],
+        },
       ],
     },
     body: "**Try one folder for a week before you cancel anything.** If you share by link from Nextcloud, set a password and an end date.",
@@ -335,6 +389,14 @@ export const dropboxAlternatives: AlternativesGuide = {
       icon: "nextcloud.png",
       href: "https://nextcloud.com/",
       action: "Visit Nextcloud",
+    },
+    {
+      id: "google-drive",
+      name: "Google Drive",
+      icon: "folder.svg",
+      href: "https://drive.google.com/",
+      action: "Visit Google Drive",
+      ungraded: true,
     },
   ],
 };

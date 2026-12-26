@@ -254,6 +254,11 @@
     "note": "Personal Google Docs is free with a Google Account. Paid Google Workspace plans add business features.",
     "url": "https://workspace.google.com/products/docs/"
   },
+  "Google Drive": {
+    "label": "Free tier",
+    "note": "Free with 15 GB of storage, shared with Gmail and Google Photos.",
+    "url": "https://one.google.com/about/plans"
+  },
   "Google Photos": {
     "label": "Free tier",
     "note": "A Google Account includes 15 GB shared across Photos, Drive and Gmail.",
