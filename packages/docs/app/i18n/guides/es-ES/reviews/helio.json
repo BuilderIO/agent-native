@@ -1,0 +1,448 @@
+{
+  "units": {
+    "rev:helio:title": {
+      "h": "14cd706263d4",
+      "t": "Reseña de Helio: un lugar gratuito y tranquilo para escribir música en 2027"
+    },
+    "rev:helio:desc": {
+      "h": "2bed4b41d73a",
+      "t": "Helio es una aplicación gratuita para escribir melodías y acordes en una misma cuadrícula de notas. Para grabar voces o guitarra y mezclar, necesitas otra aplicación."
+    },
+    "rev:helio:edition": {
+      "h": "97d95cf1cd1b",
+      "t": "Probado en diciembre de 2026 · Helio 3.18 para Mac"
+    },
+    "rev:helio:v.intro": {
+      "h": "a5281615efce",
+      "t": "Helio se parece más a un cuaderno de composición que a un estudio. Mientras escribes, puedes ver cómo encajan las distintas partes. Usa otra aplicación para grabar voces o guitarra y mezclarlas con la melodía."
+    },
+    "rev:helio:v.good[0]": {
+      "h": "6f358b664f83",
+      "t": "**Te ayuda a mantenerte en el tono.** Elige una escala y sus filas se iluminan, así una nota que no encaja destaca antes de que la oigas. El menú de acordes de Helio también empieza mostrando acordes que encajan."
+    },
+    "rev:helio:v.good[1]": {
+      "h": "18440011e32e",
+      "t": "**Puedes hacer bocetos en el móvil.** Helio tiene versiones para móvil y ordenador. Si empiezas una melodía en el móvil, tendrás que pasar el archivo al ordenador por tu cuenta."
+    },
+    "rev:helio:v.good[2]": {
+      "h": "0c5b0a3b9072",
+      "t": "**Puedes cambiar de idea.** Helio guarda versiones dentro del proyecto, así puedes probar un final más atrevido y aun así volver al de ayer."
+    },
+    "rev:helio:v.bad[0]": {
+      "h": "84185d9a68b4",
+      "t": "**Necesitarás una aplicación de grabación aparte.** Helio recibe notas de un teclado MIDI, pero no puedes grabar voz o guitarra junto con ellas."
+    },
+    "rev:helio:v.bad[1]": {
+      "h": "896a00cdd861",
+      "t": "**No hay arpegios predefinidos.** El menú Arpeggiate de Helio está vacío al principio. Puedes crear un patrón a partir de una selección o añadir cinco con el mod de Apps & Mods."
+    },
+    "rev:helio:v.bad[2]": {
+      "h": "3e16f0cbfdec",
+      "t": "**Comprueba tus instrumentos antes de decidirte.** Un músico comentó que la versión VST del sintetizador Vital hizo que Helio se bloqueara."
+    },
+    "rev:helio:choice": {
+      "h": "ca2a16317713",
+      "t": "Una aplicación gratuita y tranquila para escribir melodías y acordes"
+    },
+    "rev:helio:reason": {
+      "h": "cabb79d3a9ba",
+      "t": "Helio muestra la melodía y el bajo en la misma cuadrícula, con las notas de la escala iluminadas. Las grabaciones de voz y guitarra se hacen en otra aplicación."
+    },
+    "rev:helio:win.alt": {
+      "h": "4581436f383a",
+      "t": "La melodía de ejemplo de Helio, con cuatro partes de colores en una gran cuadrícula de notas y la escala indicada sobre cada sección"
+    },
+    "rev:helio:slides[0].alt": {
+      "h": "b3583e79aa76",
+      "t": "Cuatro partes de distintos colores en el editor de notas de Helio, con A Dorian y A Ionian indicadas en la parte superior"
+    },
+    "rev:helio:headline": {
+      "h": "6420aaab0e8c",
+      "t": "¿Puede Helio sustituir a Ableton Live?"
+    },
+    "rev:helio:body": {
+      "h": "89b687b839c9",
+      "t": "**Helio te permite ver cómo se mueve una melodía respecto al bajo.** Cada parte tiene su propio color en la misma cuadrícula. Usa otra aplicación para grabar audio, mezclar pistas o lanzar clips en el escenario."
+    },
+    "rev:helio:result": {
+      "h": "ed1492b27786",
+      "t": "Exporta la melodía como MIDI para terminarla en otra aplicación. En una melodía de 16 notas que exportamos en un Mac, cada tono, tiempo de inicio y duración coincidía con lo que habíamos escrito. La velocidad MIDI de cada nota bajó de 96 a 95. No hemos abierto el archivo en otra aplicación."
+    },
+    "rev:helio:snag": {
+      "h": "31d6569f8216",
+      "t": "Una misma nota puede tener nombres distintos en dos editores. Helio llama C5 a la nota MIDI 72, así que compara los números MIDI antes de transponer nada."
+    },
+    "rev:helio:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funciones"
+    },
+    "rev:helio:tradeoff": {
+      "h": "2c07ec762484",
+      "t": "**Helio puede repetir un pasaje mientras trabajas en él.** Live te permite lanzar distintos grupos de clips mientras tocas. Si estás probando un final nuevo en tu escritorio, el historial de versiones de Helio también te permite conservar el anterior."
+    },
+    "rev:helio:takeaway": {
+      "h": "58c3911ca4d4",
+      "t": "**Elige Helio si piensas en melodías y acordes y quieres un lugar tranquilo para desarrollarlos**, si usas Linux o si te interesa explorar escalas que nunca has tocado. Es gratis, así que no cuesta nada usarlo junto a Ableton Live. **Sigue con Ableton Live para grabar audio, tocar en directo o mezclar.** Si quieres ritmos y sonidos integrados sin pagar, openDAW es la mejor opción gratuita."
+    },
+    "rev:helio:perf": {
+      "h": "8882351fc835",
+      "t": "Helio importó nuestra canción MIDI de 24,000 notas en 0.2 segundos, frente a los 3.7 segundos de openDAW, que incluyen abrir el editor de notas. Seleccionar las 24,000 notas y subirlas un semitono tardó 0.3 segundos en Helio y 8.2 segundos en openDAW. Exportar la canción de 125 segundos como WAV estéreo de 16 bits y 48 kHz con el mismo SoundFont tardó 0.6 segundos en Helio y 26.8 segundos en openDAW. Hicimos la prueba en Linux sin tarjeta gráfica. Ableton Live no se incluyó en esta prueba porque no tenemos una copia con la sesión iniciada."
+    },
+    "rev:helio:method[0][0]": {
+      "h": "8e84ecfc1894",
+      "t": "Ableton Live es la referencia para su propio formato, así que no lo probamos por separado. En General cuenta como la nota máxima."
+    },
+    "rev:helio:method[1][0]": {
+      "h": "0b23ec5b15ad",
+      "t": "Helio no tiene nota de Desarrollo porque no pudimos verificar las fechas de lanzamiento de las versiones de su lista de cambios."
+    },
+    "rev:helio:cred[0].text": {
+      "h": "693cd19b74b9",
+      "t": "Ableton y Live son marcas comerciales de Ableton AG, que no tiene ninguna relación con esta guía."
+    },
+    "rev:helio:compat.heading": {
+      "h": "1150f2badf0f",
+      "t": "¿Puedo abrir mis canciones de Ableton Live en Helio?"
+    },
+    "rev:helio:compat.evidence": {
+      "h": "45f2c238c406",
+      "t": "Cómo comprobamos la exportación MIDI en Helio para Mac"
+    },
+    "rev:helio:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Lo que necesitas"
+    },
+    "rev:helio:compat.table.takeaway": {
+      "h": "af7e70ec756d",
+      "t": "Pasa las notas como MIDI y conserva el Live Set para todo lo que hayas grabado."
+    },
+    "rev:helio:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:helio:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué puedes esperar"
+    },
+    "rev:helio:compat.table.row[0].c[0]": {
+      "h": "2bc8e8952d2f",
+      "t": "No lo hemos probado con un archivo de Live"
+    },
+    "rev:helio:compat.table.row[0].c[1]": {
+      "h": "56afd6cf1d66",
+      "t": "Helio abre archivos MIDI, así que exporta el clip de Live como MIDI."
+    },
+    "rev:helio:compat.table.row[1].c[0]": {
+      "h": "ac55aeba9dea",
+      "t": "El código no incluye un cargador de .als"
+    },
+    "rev:helio:compat.table.row[1].c[1]": {
+      "h": "074255e980a5",
+      "t": "Leímos el código fuente de Helio 3.18: su cuadro de diálogo para abrir archivos admite archivos .helio y MIDI, y en el código no aparece ningún cargador de Live Set. Compilamos Helio 3.18 en un Mac, pero no teníamos un Live Set vacío verificado para probarlo. Conserva el Live Set para tus grabaciones, instrumentos y efectos."
+    },
+    "rev:helio:compat.table.row[2].c[0]": {
+      "h": "4351aedb968f",
+      "t": "Se conservan los tonos; cambia la velocidad"
+    },
+    "rev:helio:compat.table.row[2].c[1]": {
+      "h": "c069ef97fcbf",
+      "t": "En una melodía breve en un Mac, los tonos y los tiempos se conservaron al exportarla. La velocidad de cada nota pasó de 96 a 95."
+    },
+    "rev:helio:story:scales.heading": {
+      "h": "be31add4f4cd",
+      "t": "¿Puede Helio ayudarme a escribir en una escala que no conozco?"
+    },
+    "rev:helio:story:scales.body": {
+      "h": "9127a871475c",
+      "t": "**Sí. Helio ilumina las filas que corresponden a tu escala**, así es más fácil detectar una nota que no encaja. Una melodía puede cambiar de escala a mitad de camino, y las filas iluminadas cambian con ella. El mod Custom scale añade Studio Blues, una escala que puedes editar. Vuelve a escuchar el pasaje después de cambiar la escala, porque algunas notas pueden moverse."
+    },
+    "rev:helio:story:scales.img[0].alt": {
+      "h": "05c970186158",
+      "t": "Una sección en A Dorian seguida de otra en A Ionian en Helio, con distintas filas resaltadas en cada una"
+    },
+    "rev:helio:story:scales.img[1].alt": {
+      "h": "8c44f1b72488",
+      "t": "La melodía de ejemplo de Helio con la primera sección cambiada a una escala llamada Studio Blues, por lo que algunas notas se han movido"
+    },
+    "rev:helio:story:arpeggios.heading": {
+      "h": "51263509dbe7",
+      "t": "¿Puede Helio convertir acordes en arpegios?"
+    },
+    "rev:helio:story:arpeggios.body": {
+      "h": "1c08b8f96c1b",
+      "t": "**Sí, pero es más fácil empezar con Ableton Live.** El arpegiador de Live viene incluido con la aplicación. Helio necesita primero un patrón, que puedes crear con tus propias notas o conseguir con nuestro mod Arpeggio patterns, que aparece aquí con cinco opciones. El acorde debe tener al menos tres notas, y puedes recuperarlo con Deshacer."
+    },
+    "rev:helio:story:arpeggios.img[0].alt": {
+      "h": "976852e40adb",
+      "t": "Cinco patrones de arpegio en un menú de Helio, de Alberti a Up and down, junto a las notas que genera uno de ellos"
+    },
+    "rev:helio:story:saving.heading": {
+      "h": "0392d9aa4921",
+      "t": "¿Qué tan seguro está tu trabajo en Helio?"
+    },
+    "rev:helio:story:saving.body": {
+      "h": "8c815059da28",
+      "t": "**Nuestra melodía editada seguía allí después de cerrar y volver a abrir Helio en un Mac.** También puedes guardar versiones dentro de un proyecto, así que probar una idea nueva no implica perder la anterior ni tener una carpeta llena de copias. Guarda también una copia de seguridad del proyecto en otro lugar."
+    },
+    "rev:helio:story:saving.img[0].alt": {
+      "h": "787e7380f3fc",
+      "t": "Una melodía de dieciséis notas en Helio con la nota más aguda subida y seleccionada"
+    },
+    "rev:helio:qa[0][0]": {
+      "h": "bab29552cb68",
+      "t": "¿Helio es realmente gratis?"
+    },
+    "rev:helio:qa[0][1]": {
+      "h": "429bd3aa309f",
+      "t": "Sí. Helio es gratuito y de código abierto. Ableton Live Intro suele costar $99 y permite usar hasta 16 pistas."
+    },
+    "rev:helio:qa[0][2]": {
+      "h": "616de3ffaca3",
+      "t": "Precios de Ableton"
+    },
+    "rev:helio:qa[1][0]": {
+      "h": "8aa132aab986",
+      "t": "¿Puede Helio usar mis complementos VST?"
+    },
+    "rev:helio:qa[1][1]": {
+      "h": "561781eec8f3",
+      "t": "En un ordenador, sí. Prueba los instrumentos de los que dependes antes de trasladar una pieza entera. Un músico comentó que la versión VST de Vital hizo que Helio se bloqueara."
+    },
+    "rev:helio:qa[1][2]": {
+      "h": "1c97ac5be326",
+      "t": "Opiniones sobre complementos para Helio"
+    },
+    "rev:helio:qa[2][0]": {
+      "h": "0c81a7e3e0ab",
+      "t": "¿Puede Helio exportar una canción terminada?"
+    },
+    "rev:helio:qa[2][1]": {
+      "h": "38bfe965bca7",
+      "t": "Sí, en WAV, FLAC u OGG, y en MIDI si vas a terminarla en otra aplicación. No hemos exportado audio desde Helio, así que escucha el archivo completo antes de compartirlo."
+    },
+    "rev:helio:qa[2][2]": {
+      "h": "1bd41fef4564",
+      "t": "El menú de exportación de Helio, según su código"
+    },
+    "rev:helio:qa[3][0]": {
+      "h": "1f151e00dcdc",
+      "t": "¿Puedo escribir música con Helio en el móvil?"
+    },
+    "rev:helio:qa[3][1]": {
+      "h": "7c20df0ccaad",
+      "t": "Sí. Helio tiene versiones para iPhone, iPad y Android. Tendrás que pasar el archivo por tu cuenta cuando cambies de dispositivo."
+    },
+    "rev:helio:qa[3][2]": {
+      "h": "1565c5abb206",
+      "t": "Descargas de Helio"
+    },
+    "rev:helio:qa[4][0]": {
+      "h": "3324c99147c2",
+      "t": "¿Helio funciona con un teclado MIDI?"
+    },
+    "rev:helio:qa[4][1]": {
+      "h": "06c04a50ef89",
+      "t": "Sí. La guía de Helio indica que selecciones el teclado en los ajustes de audio y pulses F12 para grabar. Así se graban las notas que tocas. Para capturar el sonido del propio teclado, usa una aplicación de grabación de audio."
+    },
+    "rev:helio:qa[4][2]": {
+      "h": "9aa5024fdad1",
+      "t": "Guía de Helio"
+    },
+    "rev:helio:rep:fb[0].love": {
+      "h": "49bca77b56cc",
+      "t": "**Un grupo cambió su forma de componer canciones.** Prueban ideas en Session View y dejan el orden de la canción para la mezcla."
+    },
+    "rev:helio:rep:fb[0].miss": {
+      "h": "98e3f98ff03b",
+      "t": "**La estabilidad importa en el escenario.** Un músico informa de cierres inesperados en casi todas las sesiones. Otro tuvo problemas para ejecutar Live en Linux."
+    },
+    "rev:helio:rep:fb[0].q[0].text": {
+      "h": "228922e2b354",
+      "t": "Me encanta Ableton y lo uso muchísimo, pero se bloquea en casi todas las sesiones"
+    },
+    "rev:helio:rep:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:helio:rep:fb[0].q[1].text": {
+      "h": "13f1b7027d87",
+      "t": "Produzco música como afición y Ableton Live no se lleva bien con Linux"
+    },
+    "rev:helio:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:helio:rep:fb[1].love": {
+      "h": "a996785ba9cc",
+      "t": "**Las sugerencias de acordes destacan.** Un músico señaló la rueda que sugiere acordes. A otro le gustó lo fluida que responde la interfaz."
+    },
+    "rev:helio:rep:fb[1].miss": {
+      "h": "887bab38d5fd",
+      "t": "**Puede costar acostumbrarse a los nombres de las notas.** Un músico quería ver Mi bemol en lugar del Re sostenido que mostraba Helio."
+    },
+    "rev:helio:rep:fb[1].q[0].text": {
+      "h": "8b5367b83f20",
+      "t": "Me gustó mucho la interfaz de esta app. Es muy fluida y tiene un aspecto increíble"
+    },
+    "rev:helio:rep:fb[1].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:helio:rep:fb[1].q[1].text": {
+      "h": "79e8ac2974ea",
+      "t": "Estoy intentando hacer funcionar Vital con Helio, pero parece que la aplicación se bloquea cuando intento ejecutar desde la app la versión VST del plugin"
+    },
+    "rev:helio:rep:fb[1].q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
+    },
+    "rev:helio:note:loops": {
+      "h": "39098eb5be96",
+      "t": "Helio puede repetir un fragmento de la pieza mientras trabajas en él."
+    },
+    "rev:helio:note:microphone": {
+      "h": "9f814f216123",
+      "t": "Helio trabaja con notas, no con grabaciones."
+    },
+    "rev:helio:note:midi-keyboard": {
+      "h": "a9754f49044b",
+      "t": "Pulsa F12 para grabar en Helio."
+    },
+    "rev:helio:note:warping": {
+      "h": "aedbe4474f7e",
+      "t": "Ableton Live llama a esto warping. Helio no tiene grabaciones que se puedan estirar."
+    },
+    "rev:helio:note:takes": {
+      "h": "67b0f4bdb7f3",
+      "t": "Ableton Live te permite crear una interpretación con las mejores partes de cada toma."
+    },
+    "rev:helio:note:controller": {
+      "h": "3af45e88ab29",
+      "t": "No pudimos confirmar que un mando pueda controlar un ajuste en Helio."
+    },
+    "rev:helio:note:notes": {
+      "h": "68ebaa038f34",
+      "t": "Helio resalta las notas de tu escala detrás de las partes de la cuadrícula."
+    },
+    "rev:helio:note:automation": {
+      "h": "b7b4bea91409",
+      "t": "Dibuja la curva a mano en Helio."
+    },
+    "rev:helio:note:mix-export": {
+      "h": "2dafa79324d3",
+      "t": "Helio guarda archivos WAV, FLAC y OGG."
+    },
+    "rev:helio:note:vst": {
+      "h": "8738ce78d493",
+      "t": "Helio puede alojar plugins VST en un ordenador. Un músico informó de un bloqueo con el sintetizador Vital."
+    },
+    "rev:helio:note:linux": {
+      "h": "a893818a7f76",
+      "t": "Helio tiene una versión para Linux. Ableton ofrece Live para Mac y Windows."
+    },
+    "rev:helio:note:phone": {
+      "h": "5a21ccf5965f",
+      "t": "Helio tiene versiones para iPhone, iPad y Android. La versión de Agent-Native es para Mac."
+    },
+    "rev:helio:note:arpeggios": {
+      "h": "0cb0483f09eb",
+      "t": "El mod Arpeggio patterns para Helio añade cinco patrones a una herramienta que viene vacía."
+    },
+    "orig:ableton-live:plans": {
+      "h": "409e6b7bd083",
+      "t": "Ableton Live 12 Intro suele costar $99 en un pago y permite hasta 16 pistas. Ableton mostraba un precio temporal de $79 cuando lo consultamos en diciembre de 2026. Standard y Suite son las otras ediciones."
+    },
+    "orig:ableton-live:guideLink": {
+      "h": "504640f4c1a1",
+      "t": "Ver todas las alternativas a Ableton Live"
+    },
+    "orig:ableton-live:slides[0].alt": {
+      "h": "67ecce9ea9c8",
+      "t": "Session View en Ableton Live 12, con una cuadrícula de clips de colores sobre una cadena de dispositivos"
+    },
+    "orig:ableton-live:slides[0].caption": {
+      "h": "693cd19b74b9",
+      "t": "Ableton y Live son marcas registradas de Ableton AG, que no tiene relación con esta guía."
+    },
+    "orig:ableton-live:perf.summary": {
+      "h": "8882351fc835",
+      "t": "Helio importó nuestra canción MIDI de 24,000 notas en 0.2 segundos, frente a los 3.7 segundos de openDAW, que incluyen abrir el editor de notas. Seleccionar las 24,000 notas y subirlas un semitono tardó 0.3 segundos en Helio y 8.2 segundos en openDAW. Exportar la canción de 125 segundos como WAV estéreo de 16 bits y 48 kHz con el mismo SoundFont tardó 0.6 segundos en Helio y 26.8 segundos en openDAW. Hicimos la prueba en Linux sin tarjeta gráfica. Ableton Live no se incluyó en esta prueba porque no tenemos una copia con la sesión iniciada."
+    },
+    "orig:ableton-live:perf.scope": {
+      "h": "5c83404ed437",
+      "t": "Tiempos medianos de tres tareas MIDI y WAV, con tres rondas cada una · 26 de diciembre de 2026"
+    },
+    "orig:ableton-live:perf.method": {
+      "h": "73aac1b1351c",
+      "t": "El 26 de diciembre de 2026, cronometramos Helio 3.18 (su versión de escritorio nativa para Linux de la versión oficial 3.18 en GitHub) y openDAW Studio (versión web fd15acfc-48b9-4f13-b96c-326309ab7083 en Chrome for Testing 159.0.8154.112) en el mismo equipo con Ubuntu 24.04 Linux (8 núcleos, 32 GB de memoria y sin tarjeta gráfica). Helio reprodujo el audio mediante un servidor JACK dummy local de 48 kHz. Ambas aplicaciones trabajaron con el mismo archivo MIDI Format 0 CC0 creado por nosotros (24,000 notas dispuestas en 2,000 acordes de doce notas a 120 BPM, con una duración de 125 segundos) y el mismo SoundFont CC0 de onda sinusoidal de 3 KB creado por nosotros, cargado en el reproductor SoundFont integrado de cada aplicación antes de empezar a cronometrar. Cada aplicación realizó las tres tareas tres veces, en orden alternado, con una sola aplicación abierta cada vez y un perfil nuevo; contamos el tiempo intermedio. Cada aplicación recibe una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una aplicación tardó un segundo o más. Para la importación, medimos desde que se confirma el archivo MIDI hasta que el piano roll deja de cambiar durante dos segundos; en openDAW esto incluye la espera para importarlo a la línea de tiempo y la espera después de hacer doble clic en el encabezado de la región para abrir el editor de notas. Para transponer, medimos la espera de Ctrl+A y la de la flecha arriba en ambas aplicaciones, hasta que el piano roll deja de cambiar durante dos segundos. Para exportar, medimos la síntesis de audio y la escritura del archivo WAV de 24 MB en el disco en ambas aplicaciones, sin contar la navegación por el cuadro de diálogo de archivos: en Helio, desde que se pulsa Render hasta que el archivo WAV deja de cambiar; en openDAW, desde que se pulsa Export hasta que aparece el botón Save, más desde que se pulsa Return en la ventana de guardado hasta que el archivo WAV deja de cambiar."
+    },
+    "orig:ableton-live:perf.limits": {
+      "h": "a7f61670edb9",
+      "t": "Hicimos la prueba en Linux sin tarjeta gráfica. Helio usa renderizado por software de forma predeterminada en sistemas de escritorio, y la línea de tiempo, el piano roll, la edición MIDI y la mezcla WAV sin conexión de openDAW funcionan con un lienzo 2D y audio procesado por CPU, en lugar de WebGL2. No cronometramos Ableton Live porque no tenemos una copia con la sesión iniciada. Después de cada ronda verificamos el WAV exportado (PCM estéreo de 16 bits y 48 kHz, 125 segundos) y un archivo MIDI de comprobación exportado que confirmaba que las 24,000 notas habían subido un semitono y mantenían el ritmo. Al comprobar los 1,999 acordes densos y los espectros de frecuencia de 12 notas, vimos que ninguna de las aplicaciones había perdido notas; la ganancia predeterminada de SoundFont de Helio sonaba más alta (-6.67 dBFS RMS, 5.97% de las muestras de pico saturadas) que la de openDAW (-9.04 dBFS RMS, 0.35% saturadas). Un lector de IA independiente evaluó las 24 imágenes finales aleatorizadas sin ver ningún tiempo y superó los 18 puntos de control. Señaló que el piano roll de openDAW muestra en pantalla parte del rango de tonos y que su cuadro de tono no demuestra por sí solo el cambio, algo que confirmó la comprobación del MIDI exportado. Un segundo agente de IA independiente recalculó las puntuaciones y los intervalos leave-one-out a partir de los archivos originales de cada ronda. Al excluir cualquier ronda, Helio mantiene la nota A (100 a 100) y openDAW la nota D (4.5 a 4.8); Helio es más rápido en las tres tareas. Esta prueba solo abarca tres tareas con MIDI y SoundFont en una partitura sintética; no cronometramos la grabación en directo, la modificación de audio en el tiempo, los complementos VST ni la mezcla multipista."
+    },
+    "orig:ableton-live:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo lo cronometramos y cada ejecución"
+    },
+    "orig:ableton-live:st:helio-arpeggios.heading": {
+      "h": "426e359e7a27",
+      "t": "¿Se puede convertir un acorde sostenido en un patrón de notas sueltas?"
+    },
+    "orig:ableton-live:st:helio-arpeggios.body": {
+      "h": "fd961ce53eb8",
+      "t": "Live incluye un arpegiador. **Helio necesita primero un patrón.** Puedes crearlo a partir de las notas seleccionadas o añadir cinco con el mod Arpeggio patterns. Pruébalo con un acorde de al menos tres notas. Puedes recuperar el acorde con Deshacer."
+    },
+    "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
+      "h": "976852e40adb",
+      "t": "Cinco patrones de arpegio en un menú de Helio, desde Alberti hasta Up and down, junto a las notas que creó uno de ellos"
+    },
+    "hl:helio[0].text": {
+      "h": "285936d831de",
+      "t": "Tengo que decir que, hasta ahora, mi función favorita es la rueda de sugerencias de acordes (no sé si esta interfaz tiene un nombre)."
+    },
+    "hl:helio[0].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News, 2017"
+    },
+    "hl:helio[1].text": {
+      "h": "40fb4d6ae3b2",
+      "t": "Me gustó mucho la interfaz de esta app. Es muy fluida y tiene un aspecto increíble."
+    },
+    "hl:helio[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:helio[2].text": {
+      "h": "cebc42bc5828",
+      "t": "Aunque tiene todas estas funciones poco comunes, no existe, por ejemplo, el Mi bemol. Solo existe el Re sostenido."
+    },
+    "hl:helio[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:helio[3].text": {
+      "h": "8fd8a95db4bf",
+      "t": "Aunque parece bastante completa y pulida, la versión para Android era un poco molesta de usar."
+    },
+    "hl:helio[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "gr:reviews/helio:Ableton Live:Performance.s": {
+      "h": "b89f13cf6a1a",
+      "t": "No cronometramos Ableton Live porque no tenemos una copia con la sesión iniciada."
+    },
+    "gr:reviews/helio:Ableton Live:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Aún no se puede probar"
+    },
+    "gr:reviews/helio:Helio:Compatibility.s": {
+      "h": "b10a6386f2d7",
+      "t": "No teníamos un Live Set vacío verificado ni exportaciones MIDI de Live para probar en Helio."
+    },
+    "gr:reviews/helio:Helio:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "Aún no se puede probar"
+    }
+  }
+}
