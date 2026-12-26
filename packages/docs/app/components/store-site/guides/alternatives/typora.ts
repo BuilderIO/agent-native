@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const typoraAlternatives: AlternativesGuide = {
   slug: "typora",
-  lead: "Typora shows your Markdown as a finished page while you write. Can **MarkText** or **Zettlr** give you that same view for free and leave the rest of your file alone when you edit it?",
+  lead: "Typora shows your Markdown as a finished page while you write. Can MarkText or Zettlr give you that same view for free and **leave the rest of your file alone when you edit it**?",
   overview:
-    "**MarkText keeps Typora’s finished-page view.** On Linux, changing a heading in MarkText lost text in a table that had not been touched.\n\n**Zettlr kept the text intact** and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
+    "MarkText keeps Typora’s finished-page view. On Linux, changing a heading in MarkText lost text in a table that had not been touched.\n\nZettlr kept the text intact and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
   original: {
     intro:
       "Typora is a paid Markdown editor where your writing takes its finished shape as you type.",
@@ -95,7 +95,7 @@ export const typoraAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**MarkText comes closest to Typora’s live-formatted page for free, but a table-saving bug on Linux and a possible Mac launch block mean you should work on copies first.**",
+          "**MarkText comes closest to Typora’s live-formatted page for free**, but a table-saving bug on Linux and a possible Mac launch block mean you should work on copies first.",
         good: [
           "**You can switch to the Markdown source.** Most formatting marks disappear as you type. If a table looks wrong, switch to source view before saving.",
           "**It helps you concentrate.** Focus mode fades everything but the paragraph you’re on, and Typewriter mode moves that paragraph toward the middle of the screen.",
@@ -166,7 +166,7 @@ export const typoraAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Zettlr is the stronger choice for theses, books and cited work, though it takes more setup and leaves some Markdown symbols and tables looking like plain text.**",
+          "Zettlr is **the stronger choice for theses, books and cited work**, though it takes more setup and leaves some Markdown symbols and tables looking like plain text.",
         good: [
           "**A folder can become a book.** Zettlr’s guide says you can keep each chapter in its own file, turn the folder into a project, and save them in the order you choose as one finished document.",
           "**You can cite a source as you write.** Typing @ and part of a name brings up matching entries from a library you connect from Zotero, as its guide explains.",
@@ -236,7 +236,7 @@ export const typoraAlternatives: AlternativesGuide = {
     heading: "Can I open my Typora folder in MarkText or Zettlr?",
     table: {
       takeaway:
-        "Markdown files move; themes and some table details do not come along unchanged.",
+        "Markdown files move; **themes and some table details do not come along unchanged**.",
       caption:
         "On Linux, 8 of 18 public Markdown files passed in MarkText and 3 of 18 in Zettlr. Typora itself got 7 of them right.",
       columns: ["Markdown folder", "Tables", "What to expect"],
@@ -259,7 +259,7 @@ export const typoraAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**A Word file takes extra setup in MarkText:** install Pandoc and switch on its menu in settings, per MarkText’s guide. Work on copies first where tables are wide.",
+    body: "A Word file takes extra setup in MarkText: install Pandoc and switch on its menu in settings, per MarkText’s guide. **Work on copies first where tables are wide.**",
     evidence: {
       label: "MarkText’s guide",
       href: "https://marktext.me/docs/basics",

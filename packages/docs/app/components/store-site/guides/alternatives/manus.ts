@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
-  lead: "Manus says it can keep working on a research job in the cloud while your laptop is closed. **Hermes Agent** and **OpenClaw** run on a computer you choose, so you decide which machine stays on.",
+  lead: "Manus says it can keep working on a research job in the cloud while your laptop is closed. Hermes Agent and OpenClaw run on a computer you choose, so **you decide which machine stays on**.",
   overview:
     "Manus is the hosted option: it works in a cloud browser, you can watch or take over, and you can edit its slides before you download them. Hermes Agent and OpenClaw run on a computer you choose, so anything they do on a schedule only happens while that machine is on.\n\nWhat differs day to day is who keeps the machine running, who pays for the model, and how much setup you take on yourself.",
   original: {
@@ -168,7 +168,7 @@ export const manusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**OpenClaw can handle small recurring chores cheaply if you’re willing to tinker, though the version Get installs leaves out its chat apps and schedules.**",
+          "OpenClaw can handle small recurring chores cheaply if you’re willing to tinker, though **the version Get installs leaves out its chat apps and schedules**.",
         good: [
           "**You can ask from your phone.** One person used OpenClaw to post a daily itinerary in a WhatsApp group on a trip.",
           "**You can edit its memory.** One user keeps OpenClaw’s notes in files they can read, change and track over time.",
@@ -238,7 +238,7 @@ export const manusAlternatives: AlternativesGuide = {
     heading: "Can you bring your setup and slides with you?",
     table: {
       takeaway:
-        "Keep your own copies, and put self-run assistants on a machine that stays on.",
+        "Keep your own copies, and **put self-run assistants on a machine that stays on**.",
       columns: [
         "OpenClaw setup",
         "Runs while your laptop is closed",

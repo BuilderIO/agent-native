@@ -332,7 +332,7 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "Its manual says yes, with a tool called Object Mask. You click the person, or draw a box around them, and Kdenlive makes a mask for that part of the clip.",
+            "Its manual says yes, with **a tool called Object Mask**. You click the person, or draw a box around them, and Kdenlive makes a mask for that part of the clip.",
           ],
         },
         {

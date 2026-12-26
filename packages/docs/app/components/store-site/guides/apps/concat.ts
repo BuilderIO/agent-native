@@ -184,7 +184,7 @@ export const concat: AppGuide = {
   takeaway:
     "**We’d switch for a new short built around a voiceover.** Concat lets you correct the captions, put the words on screen and keep a separate subtitle file for the next version.\n\nTry a recording of your own voice first, because we haven’t listened to a finished mix, judged noise reduction by ear or checked lip sync.\n\n**Keep CapCut if you edit on an iPhone, rely on its phone templates, need automatic motion tracking or share editable projects with other CapCut users.** If you’re midway through a series, try Concat on one new episode before moving the rest.",
   activity:
-    "Concat first came out in August 2026. It had a public release in September, October and November, its first three full months. That’s a short history for a beta.",
+    "Concat first came out in August 2026. It had **a public release in September, October and November**, its first three full months. That’s a short history for a beta.",
   feedback:
     "We used Concat’s desktop window on Debian 13.7 Linux for the edits and file checks. We tried automatic captions, subtitle files, speed curves, keyframes, a dissolve and vertical export. On a Mac we opened projects built by script, checked the template gallery and color wheels and exported a travel film. We used the makers’ documentation for the remaining features and for CapCut.",
   method: [

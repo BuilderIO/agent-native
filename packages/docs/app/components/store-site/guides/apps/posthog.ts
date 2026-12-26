@@ -60,7 +60,7 @@ export const posthog: AppGuide = {
         },
       ],
     },
-    body: "Run both services side by side before you compare totals. PostHog’s guide says it filters out bots by default while Amplitude doesn’t, so visitor counts can differ.",
+    body: "**Run both services side by side before you compare totals.** PostHog’s guide says it filters out bots by default while Amplitude doesn’t, so visitor counts can differ.",
     evidence: {
       label: "PostHog’s guide to moving from Amplitude",
       href: "https://posthog.com/docs/migrate/migrate-from-amplitude",

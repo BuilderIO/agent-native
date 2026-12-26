@@ -38,7 +38,7 @@ export const syncthing: AppGuide = {
   snag: "For someone who just wants to read a PDF, pairing devices is a lot to ask.",
   comparison: "Features",
   tradeoff:
-    "Dropbox says it keeps an online copy you can reach from another computer. Syncthing lets you decide which devices store each folder and which can send changes back.",
+    "Dropbox says it keeps an online copy you can reach from another computer. **Syncthing lets you decide which devices store each folder** and which can send changes back.",
   compatibility: {
     heading: "Moving a folder from Dropbox",
     table: {

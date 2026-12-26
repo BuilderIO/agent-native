@@ -26,7 +26,7 @@ export const audacity: AppGuide = {
   slides: [clipSlide(audacityNoiseReduction)],
   verdict: {
     intro:
-      "Audacity is a free audio editor for recording, cleaning up and cutting speech. It covers what most podcasts and voice-overs need, while Audition is better for shows with many tracks and for processing whole folders of files.",
+      "Audacity is a free audio editor for recording, cleaning up and cutting speech. It **covers what most podcasts and voice-overs need**, while Audition is better for shows with many tracks and for processing whole folders of files.",
     good: [
       "**You can reduce steady noise.** Audacity’s guide shows how to sample a few seconds of fan noise or tape hiss, then clean the rest of the recording with it.",
       "**Everyone you work with can have it.** Audacity is free on Windows, Mac and Linux, so a co-host or a whole class can use the same program without anyone paying for Audition.",

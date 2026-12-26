@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "For a large diagram you revisit often, drawDB got us back to work sooner after reopening it or rearranging tables. ChartDB was quicker after importing the SQL file, taking about 10 seconds against drawDB’s 32.\n\nIn drawDB the diagram appeared within two seconds each time, but the page then stopped responding for a while. Our times include that wait.\n\nSmaller diagrams may behave differently. We didn’t time dbdiagram.io.";
+  "For a large diagram you revisit often, **drawDB got us back to work sooner after reopening it or rearranging tables.** ChartDB was quicker after importing the SQL file, taking about 10 seconds against drawDB’s 32.\n\nIn drawDB the diagram appeared within two seconds each time, but the page then stopped responding for a while. Our times include that wait.\n\nSmaller diagrams may behave differently. We didn’t time dbdiagram.io.";
 const method =
   "We ran the public versions of drawDB 1.9.0 and ChartDB 1.21.0 locally from source. Get installs a slightly different version of drawDB. ChartDB’s website asks you to sign in during longer sessions. We disconnected the Mac from the internet and gave both apps the same made-up database of 2,000 tables, 7,999 columns and 1,999 links. We used Chrome 159 without a visible window on one Mac mini (M4, 10 cores, 16 GB of memory, macOS 27.0.1) on December 26, 2026. We used the middle of three times for each job and allowed a tenth of a second per job before deducting points.";
 const limits =

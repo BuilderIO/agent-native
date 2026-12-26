@@ -7,7 +7,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
     { text: "Google Calendar picture: needs a paid plan." },
     { text: "Agent-Native Calendar picture: shown with our Focus Blocks mod." },
   ],
-  lead: "Google Calendar already lets people book time with you. **Thunderbird** is a free calendar app that can show your Google events on your computer.\n\nWe make **Agent-Native Calendar**, which works with those same calendars. **What do you gain by opening a second app, and when is Google Calendar enough?**",
+  lead: "Google Calendar already lets people book time with you. Thunderbird is a free calendar app that can show your Google events on your computer.\n\nWe make Agent-Native Calendar, which works with those same calendars. **What do you gain by opening a second app, and when is Google Calendar enough?**",
   overview:
     "Thunderbird is a free desktop calendar that can show your Google events, with no new account. Agent-Native Calendar works with the same calendars and can be changed with mods.\n\nIt’s an alpha, so try it with a Google account that has nothing important in it. There’s less reason to leave Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
   original: {
@@ -159,7 +159,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "We make Agent-Native Calendar, and this covers its newer web app, separate from the open-source version.",
+          "We make Agent-Native Calendar, and this covers its **newer web app, separate from the open-source version**.",
         good: [
           "**Keep your Google Calendar.** Our listing says changes sync with it.",
           "**Your family doesn’t have to change anything.** Sharing is set in Google Calendar, so a shared calendar stays shared.",

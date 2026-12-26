@@ -37,7 +37,7 @@ export const comfyui: AppGuide = {
   snag: "The Agent-Native edition’s starter example needs no model. To turn words into pictures, you’ll need to supply the model files.",
   comparison: "Features",
   tradeoff:
-    "Midjourney lets you start with a few words and steer the style by ranking pictures. In ComfyUI you choose the model to suit the job, whether you’re drawing a comic, enlarging a photo or making a video.",
+    "Midjourney lets you start with a few words and steer the style by ranking pictures. **In ComfyUI you choose the model** to suit the job, whether you’re drawing a comic, enlarging a photo or making a video.",
   performance: midjourneyPerformance.summary,
   compatibility: {
     heading: "Can you use your Midjourney pictures in ComfyUI?",

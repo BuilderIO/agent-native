@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "AppFlowy opened a page of about 90,000 words in roughly a third of a second. AFFiNE took nearly six. Importing a page that long and opening it took AppFlowy 1.5 seconds and AFFiNE 7.4. AFFiNE was faster at jumping to the end of a page, in 0.6 seconds against 1.3. We chose very long pages so the differences are big enough to time. Notion wasn’t in this test, so these times don’t show how it compares.";
+  "**AppFlowy opened a page of about 90,000 words in roughly a third of a second.** AFFiNE took nearly six. Importing a page that long and opening it took AppFlowy 1.5 seconds and AFFiNE 7.4. AFFiNE was faster at jumping to the end of a page, in 0.6 seconds against 1.3. We chose very long pages so the differences are big enough to time. Notion wasn’t in this test, so these times don’t show how it compares.";
 const method =
   "We timed AppFlowy 0.15.3 and AFFiNE 0.27.4 on December 26, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). Both used the same three made-up Markdown files, each with about 90,000 words and about 475 KB. We didn’t sign in to either app. Each app did every job five times, the apps took turns going first, and the middle time counts. Every round started from a fresh copy of the same prepared workspace. Each app gets a tenth of a second per job without a deduction.";
 const limits =
