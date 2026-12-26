@@ -325,14 +325,15 @@
   "solidworks": {
     "label": "Published SOLIDWORKS parts that opened, opening only",
     "total": 10,
+    "openingOnly": true,
     "note": "Graded on 10 published SOLIDWORKS parts from other people (the FreeCAD parts library under CC BY 3.0, and two GitHub projects under the MIT and GPL licences). Opening only: each app had to open the part. We did not save a copy back into SOLIDWORKS. Tested on Linux x86_64.",
     "passed": {
       "FreeCAD": 0,
       "SolidCraft": 0
     },
-    "notes": {
-      "FreeCAD": "FreeCAD 26.3.0 on Linux opened 0 of the 10 parts. Its code registers no handler for SOLIDWORKS files, which matches the refusals. An add-on importer is advertised, but it needs the paid CAD Exchanger app, which we did not use.",
-      "SolidCraft": "SolidCraft 0.73.0 on Linux opened 0 of the 10 parts, and its file guide lists no SOLIDWORKS part reader. A free workshop plugin (Dutchman, marked Unverified on Dec 24, 2026) partly converted the one part we tried on a Mac earlier, into two bodies with no editable history."
+    "instead": {
+      "FreeCAD": "FreeCAD 26.3.0 doesn’t support opening SOLIDWORKS parts (.sldprt): its code registers no handler for them, and it refused all 10 published parts we tried on Linux. An add-on importer needs the paid CAD Exchanger app, which we did not use.",
+      "SolidCraft": "SolidCraft 0.73.0 doesn’t support opening SOLIDWORKS parts: its file guide lists no .sldprt reader, and it refused all 10 published parts we tried on Linux. The free Dutchman workshop plugin, marked Unverified on Dec 24, 2026, partly converted the one part we tried on a Mac earlier."
     }
   }
 }
