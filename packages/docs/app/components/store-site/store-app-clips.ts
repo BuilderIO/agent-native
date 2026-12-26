@@ -1,6 +1,12 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
   actualBudgetRegister,
+  cadcraftMenu,
+  marimoGarden,
+  materialcraftAtomic,
+  mermaidTickets,
+  pixeloramaHeart,
+  storybookThemes,
   audacityPlay,
   braveScroll,
   codeServerEdit,
@@ -177,6 +183,12 @@ const clips: Record<string, AppClip> = {
   wordcraft: wordcraftReport,
   zed: zedEdit,
   zen: zenScroll,
+  materialcraft: materialcraftAtomic,
+  mermaid: mermaidTickets,
+  storybook: storybookThemes,
+  marimo: marimoGarden,
+  pixelorama: pixeloramaHeart,
+  cadcraft: cadcraftMenu,
 };
 
 export function appClip(app: Pick<App, "id">): AppClip | undefined {

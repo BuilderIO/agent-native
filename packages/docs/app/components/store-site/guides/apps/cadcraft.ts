@@ -1,4 +1,5 @@
 import { autocadPerformance } from "../autocad-performance";
+import { cadcraftMenu, clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -35,6 +36,7 @@ export const cadcraft: AppGuide = {
     alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
   },
   slides: [
+    clipSlide(cadcraftMenu),
     {
       src: "/store-preview/guides/cadcraft/twin-vent.png",
       width: 1440,

@@ -2805,3 +2805,45 @@ opencut-clip.webp
 opencut-clip-640.webp
 opencut-clip-960.webp
   Recorded in OpenCut Classic (MIT, the version before its rewrite), running on a local development server with made-up color cards. We trimmed static pauses and added the pointer.
+
+affine-clip.mp4
+affine-clip.webp
+affine-clip-640.webp
+affine-clip-960.webp
+  Recorded in AFFiNE (MIT core, web app on a local development server), with a made-up Harbor Ferry Ops workspace. We trimmed static pauses and added the pointer.
+
+materialcraft-clip.mp4
+materialcraft-clip.webp
+materialcraft-clip-640.webp
+materialcraft-clip-960.webp
+  Recorded in MaterialCraft 0.5.0 (MIT or Apache-2.0, web edition), showing its built-in Atomic sample. We trimmed static pauses, sped it up and added the pointer.
+
+mermaid-clip.mp4
+mermaid-clip.webp
+mermaid-clip-640.webp
+mermaid-clip-960.webp
+  Recorded in Mermaid Live Editor 13.0.0 (MIT), with a made-up support-ticket flowchart. We added the pointer.
+
+storybook-clip.mp4
+storybook-clip.webp
+storybook-clip-640.webp
+storybook-clip-960.webp
+  Recorded in Storybook 11.1.0 (MIT), with a made-up PromoCard component. We sped it up slightly and added the pointer.
+
+marimo-clip.mp4
+marimo-clip.webp
+marimo-clip-640.webp
+marimo-clip-960.webp
+  Recorded in marimo 0.26.1 (Apache-2.0) in read-only app mode, with a made-up balcony garden notebook. We sped it up slightly and added the pointer.
+
+pixelorama-clip.mp4
+pixelorama-clip.webp
+pixelorama-clip-640.webp
+pixelorama-clip-960.webp
+  Recorded in Pixelorama 1.2.5 (MIT), drawing on a blank 64 × 64 canvas with horizontal symmetry turned on.
+
+cadcraft-clip.mp4
+cadcraft-clip.webp
+cadcraft-clip-640.webp
+cadcraft-clip-960.webp
+  Recorded in CADCraft 0.21.0 (MIT or Apache-2.0, web edition), with a made-up drawing of three circles. We trimmed static pauses, sped it up and added the pointer.

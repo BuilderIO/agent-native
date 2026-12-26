@@ -1034,6 +1034,45 @@ const siteClips: Record<string, ModClip> = {
       alt: "A five-table ferry schema in drawDB. Find unindexed keys opens a report listing the two foreign keys missing indexes, then closes back to the diagram.",
     },
   },
+  "opendesign-comments": {
+    src: "/store-preview/mods/opendesign-comments.mp4?v=68349c0c53",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/opendesign-comments-result.webp?v=f4d1a9c5d9",
+      alt: "A Harbor Ferries preview in OpenDesign. Clicking the booking button in comment mode opens a feedback card with a typed note, posts it, then deletes the comment back to zero.",
+    },
+  },
+  "univer-match-names": {
+    src: "/store-preview/mods/univer-match-names.mp4?v=1ea7c35ad4",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/univer-match-names-result.webp?v=f784754790",
+      alt: "A guest list on Sheet1 in Univer Sheets. Right-clicking and choosing Match names opens the Match names sidebar and creates a Matched Names sheet showing matched, tie, and unmatched rows, then Undo removes the new sheet.",
+    },
+  },
+  "super-productivity-quick-capture": {
+    src: "/store-preview/mods/super-productivity-quick-capture.mp4?v=be4c0126d1",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/super-productivity-quick-capture-result.webp?v=1f1fdf57db",
+      alt: "Three made-up tasks on Today in Super Productivity. Quick capture parses a typed task with a project, time, and duration, shows a Task added toast with Undo, then Undo removes it back to the start.",
+    },
+  },
+  "super-productivity-freshstart": {
+    src: "/store-preview/mods/super-productivity-freshstart.mp4?v=edefa775f9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/super-productivity-freshstart-result.webp?v=13651e7241",
+      alt: "Two made-up overdue tasks in Super Productivity. Selecting both and choosing Reschedule moves them to today with a confirmation bar and Undo button, then Undo restores them to the previous day.",
+    },
+  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {

@@ -2738,6 +2738,138 @@ for (const file of [
       " (MIT, the version before its rewrite), running on a local development server with made-up color cards. We trimmed static pauses and added the pointer.",
   });
 }
+for (const file of [
+  "/store-preview/mods/opendesign-comments.mp4",
+  "/store-preview/mods/opendesign-comments-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenDesign 0.27.4",
+    href: "https://github.com/nexu-io/open-design",
+    suffix:
+      " (Apache-2.0) with the Design feedback mod, using a made-up Harbor Ferries page. The comment was deleted and the preview reloaded to reset the count. No AI was called. We trimmed static pauses, sped it up and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/affine-clip.mp4",
+  "/store-preview/apps/affine-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "AFFiNE",
+    href: "https://github.com/toeverything/AFFiNE",
+    suffix:
+      " (MIT core, web app on a local development server), with a made-up Harbor Ferry Ops workspace. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/univer-match-names.mp4",
+  "/store-preview/mods/univer-match-names-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Univer Sheets 1.6.3",
+    href: "https://github.com/dream-num/univer",
+    suffix:
+      " (Apache-2.0) with the Match names mod, using a made-up guest list. The Formula ideas button and right-click items from other mods are also visible. We trimmed static pauses, sped it up and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/super-productivity-quick-capture.mp4",
+  "/store-preview/mods/super-productivity-quick-capture-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Super Productivity 20.3.2",
+    href: "https://github.com/super-productivity/super-productivity",
+    suffix:
+      " (MIT) with the Quick capture mod, using made-up tasks. We trimmed static pauses, sped it up and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/materialcraft-clip.mp4",
+  "/store-preview/apps/materialcraft-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "MaterialCraft 0.5.0",
+    href: "https://github.com/storytold/materialcraft",
+    suffix:
+      " (MIT or Apache-2.0, web edition), showing its built-in Atomic sample. We trimmed static pauses, sped it up and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/super-productivity-freshstart.mp4",
+  "/store-preview/mods/super-productivity-freshstart-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Super Productivity 20.3.2",
+    href: "https://github.com/super-productivity/super-productivity",
+    suffix:
+      " (MIT) with the Reschedule overdue tasks mod, using made-up tasks dated the day before. We trimmed static pauses, sped it up and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/mermaid-clip.mp4",
+  "/store-preview/apps/mermaid-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Mermaid Live Editor 13.0.0",
+    href: "https://github.com/mermaid-js/mermaid-live-editor",
+    suffix:
+      " (MIT), with a made-up support-ticket flowchart. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/storybook-clip.mp4",
+  "/store-preview/apps/storybook-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Storybook 11.1.0",
+    href: "https://github.com/storybookjs/storybook",
+    suffix:
+      " (MIT), with a made-up PromoCard component. We sped it up slightly and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/marimo-clip.mp4",
+  "/store-preview/apps/marimo-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "marimo 0.26.1",
+    href: "https://github.com/marimo-team/marimo",
+    suffix:
+      " (Apache-2.0) in read-only app mode, with a made-up balcony garden notebook. We sped it up slightly and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/pixelorama-clip.mp4",
+  "/store-preview/apps/pixelorama-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Pixelorama 1.2.5",
+    href: "https://github.com/Orama-Interactive/Pixelorama",
+    suffix:
+      " (MIT), drawing on a blank 64 × 64 canvas with horizontal symmetry turned on.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/cadcraft-clip.mp4",
+  "/store-preview/apps/cadcraft-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "CADCraft 0.21.0",
+    href: "https://github.com/storytold/cadcraft",
+    suffix:
+      " (MIT or Apache-2.0, web edition), with a made-up drawing of three circles. We trimmed static pauses, sped it up and added the pointer.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>
