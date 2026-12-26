@@ -6,7 +6,7 @@ export const photoshopAlternatives: AlternativesGuide = {
   credits: [{ text: "PhotoCraft picture: the web edition." }],
   heroNote:
     "Get installs PhotoCraft’s web edition. Most examples below show what you can do in its Mac app.",
-  lead: "**Choose PhotoCraft for familiar layers and shortcuts**, Compositor for quick Mac edits or GIMP for filters and scripting. Keep Photoshop when a client needs every part of a PSD to stay editable.",
+  lead: "Your client wants one word changed on a poster. **Will the type, effects and layers still be editable** when you send the PSD back to Photoshop?",
   overview:
     "Photoshop still has an edge for plug-ins, actions and fine hair selections. Before switching, try replacing a logo or editing a headline in a PSD you’ve sent back.",
   original: {
@@ -104,7 +104,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**Photoshop users will recognize the panels and shortcuts.** We tried poster text, brushes, cutouts and masks on the Mac.",
         good: [
           "**A teammate can carry on in Photoshop.** We changed the city name on a poster and saved a PSD, and Photoshop could still edit the text with its font, size and spacing intact.",
-          "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and its documentation says it works offline.",
+          "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and works offline.",
           "**You can refine a cutout later.** We could paint on the same mask again after reopening the project.",
         ],
         bad: [
@@ -149,7 +149,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I bring my Photoshop brushes to PhotoCraft?",
-            a: "PhotoCraft’s documentation says you can load an ABR file with Import Brushes in the Brushes panel. We haven’t compared the strokes, so try your favorites first.",
+            a: "You can load an ABR file with Import Brushes in the Brushes panel. We haven’t compared the strokes, so try your favorites first.",
             sources: [
               [
                 "PhotoCraft’s file format notes",
@@ -213,7 +213,7 @@ export const photoshopAlternatives: AlternativesGuide = {
       review: {
         intro: "Compositor is free, and one person maintains it.",
         good: [
-          "**Fewer panels leave room for the picture.** Compositor says many Photoshop shortcuts carry over and ⌘F finds tools and commands by name.",
+          "**Fewer panels leave room for the picture.** Many Photoshop shortcuts carry over and ⌘F finds tools and commands by name.",
           "**It cut out an owl better than PhotoCraft did.** Compositor removed nearly all the background but still needed edge cleanup, while PhotoCraft left much of it attached.",
           "**Requests do get built.** Trim and layered PSD export were both asked for on GitHub, and both are now in the app.",
         ],

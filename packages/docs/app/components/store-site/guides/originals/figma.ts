@@ -39,7 +39,7 @@ export const figma: OriginalGuide = {
     },
   ],
   plans:
-    "Figma’s free plan includes unlimited drafts and a daily helping of AI credits. A Full design seat on the Professional plan is **$16 a month billed yearly, or $20 month to month**. Developer seats are $12 or $15, and Collab seats are $3 or $5. Full seats are $55 on Organization and $90 on Enterprise, both billed yearly. People who only view and comment are free. Checked December 2026.",
+    "You can **view and comment for free**. Figma’s free plan also includes unlimited drafts and a daily allowance of AI credits.\n\nOn Professional, a Full design seat costs $16 a month billed yearly or $20 month to month. A Dev seat costs $12 a month billed yearly or $15 month to month, and a Collab seat costs $3 or $5 on the same terms.\n\nA Full seat costs $55 a month on Organization or $90 on Enterprise, both billed yearly. Checked December 2026.",
   choices: [
     {
       name: "Penpot",

@@ -19,7 +19,7 @@ export const openslide: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "**Open Slide is a free presentation editor for people building a new widescreen talk.** You can design slides by hand or draft them with a coding agent, but you’ll need another editor for existing PowerPoint decks.",
+      "Open Slide is a free presentation editor that lets you build a talk by hand or with a coding agent. **How much can a colleague edit in PowerPoint** when you send the slides over?",
     good: [
       "**You can revise in batches with the coding agent you already have.** Open Slide’s documentation says you can pin notes in the terminal version and have Claude Code or Codex work through them together.",
       "**You can edit by hand in the Agent-Native version.** Its code includes tools to add text boxes, shapes and new slides.",
@@ -71,7 +71,7 @@ export const openslide: AppGuide = {
     },
   },
   takeaway:
-    "**Choose the Agent-Native version** to start from a sample deck and make changes yourself. **Choose the terminal version** to have Claude Code or Codex write a first draft.\n\nKeep PowerPoint if most of your work starts with a PPTX file.",
+    "**Choose the Agent-Native version** to start from a sample deck and make changes yourself. **Choose the terminal version** to have Claude Code or Codex write a first draft.\n\nKeep PowerPoint if most of your work starts with a PPTX file. Open Slide can export editable text, but users report lost animations and tables that are hard to edit.",
   feedback:
     "Open Slide’s grades cover features, compatibility and development. The features grade gives partial credit for tasks that have limits or need a mod. The mods for skipping slides and printing handouts work in the Agent-Native version. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried importing one PowerPoint file in the Agent-Native version. We also pinned a comment to our own sample slide in a local build of the Agent-Native version. The other details about that version come from its source code. We checked the other features against the makers’ documentation and Open Slide’s code. We didn’t ask an agent to write slides, so what we say about that comes from Open Slide’s documentation and its users. For Development, we count how many of the last 12 full months had a dated release, starting with the first full month after launch for newer apps. Quotes come from Open Slide’s public issue list, where people go when something breaks, and don’t affect a grade.",
   method: [

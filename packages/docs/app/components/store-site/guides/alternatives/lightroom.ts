@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroomAlternatives: AlternativesGuide = {
   slug: "lightroom",
-  lead: "**Choose darktable to organize and edit a whole shoot** or RawTherapee to develop photos directly from folders. LightCraft feels closest to Lightroom, but its web app crashed during large RAW exports.",
+  lead: "Your originals are only part of your photo library. Moving **years of ratings, edits and carefully matched colors** out of Lightroom is a different job.",
   overview:
     "All three let you keep photos on your computer. Stay with Lightroom if you rely on phone edits or shared online albums, and check ratings, albums and color before moving a library.",
   original: {
@@ -45,13 +45,13 @@ export const lightroomAlternatives: AlternativesGuide = {
         "Lightroom keeps sorting and editing in one place. You go through a shoot, star the good ones, fix the light on one photo and carry that look across the rest.",
       good: [
         "**Your photos follow you across devices.** Star the best shots on your phone on the way home and edit them on your laptop.",
-        "**Selections do the hard part.** Adobe says Lightroom can find the sky, a person or just their hair, so you can brighten a face without lighting up the wall behind it.",
+        "**Selections do the hard part.** Lightroom can find the sky, a person or just their hair, so you can brighten a face without lighting up the wall behind it.",
         "**Denoise can rescue older low-light shots.** One photographer uses it to clean up grain in RAW photos taken years ago.",
       ],
       bad: [
         "**You keep paying between shoots.** Adobe’s US annual plan costs $11.99 a month, even if you only edit a few times a year.",
         "**Crashes can cost you edits.** Some Mac users report losing changes when Lightroom crashed.",
-        "**Some work stays in Lightroom Classic.** Adobe’s migration guide says Lightroom leaves behind your folder structure, edit history and Smart Collections.",
+        "**Some work stays in Lightroom Classic.** Lightroom leaves behind your folder structure, edit history and Smart Collections.",
       ],
       quotes: [
         {
@@ -139,7 +139,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         good: [
           "**It handled every camera file we tried.** All our RAW photos opened and exported at full size, and the project still releases updates several times a year.",
           "**Your originals stay untouched.** The XMP files store ratings and tags as well as edits.",
-          "**It covers the everyday jobs.** Its manual covers star ratings, albums that fill themselves, comparing shots side by side, copying edits across a shoot, HDR and printing.",
+          "**It covers the everyday jobs.** You get star ratings, albums that fill themselves, comparing shots side by side, copying edits across a shoot, HDR and printing.",
         ],
         bad: [
           "**The Mac download we checked had no developer signature.** Get it only from the makers’ site and check their installation guidance if macOS blocks it.",
@@ -150,7 +150,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will my Lightroom edits open in darktable?",
-            a: "**Partly, if Lightroom saved an XMP file beside the photo.** Its makers say darktable can read ratings, labels, tags and edits such as exposure and crop, but the result may look different.",
+            a: "**Partly, if Lightroom saved an XMP file beside the photo.** darktable can read ratings, labels, tags and edits such as exposure and crop, but the result may look different.",
             sources: [
               [
                 "darktable’s manual on importing sidecar files from other apps",
@@ -226,8 +226,8 @@ export const lightroomAlternatives: AlternativesGuide = {
         intro:
           "In LightCraft for Mac, you can go from comparing two shots to adjusting the light without leaving the app. Look closely at the colors before you move a whole library.",
         good: [
-          "**Import a Classic catalog with the desktop app.** LightCraft’s makers say it brings over ratings, flags, collections and many edits.",
-          "**You keep the originals.** LightCraft’s makers say the desktop app saves changes separately on your computer.",
+          "**Import a Classic catalog with the desktop app.** It brings over ratings, flags, collections and many edits.",
+          "**You keep the originals.** The desktop app saves changes separately on your computer.",
           "**Compare photos side by side.** In LightCraft for Mac, we could rate the two shots and flag a favorite.",
         ],
         bad: [
@@ -265,7 +265,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Will importing my catalog change anything in Lightroom?",
-            a: "LightCraft’s desktop guide says it reads a Classic catalog without changing it and leaves your photos where they are. **Smart Collections become ordinary albums** and stop updating automatically.",
+            a: "LightCraft’s desktop app reads a Classic catalog without changing it and leaves your photos where they are. **Smart Collections become ordinary albums** and stop updating automatically.",
             sources: [
               [
                 "What LightCraft imports from Lightroom Classic",
@@ -285,7 +285,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I print from LightCraft?",
-            a: "LightCraft’s makers say **the desktop app can save a print layout as a PDF.** Open the PDF in another app to print it.",
+            a: "In the desktop app you can **save a print layout as a PDF**. Open the PDF in another app to print it.",
             sources: [
               [
                 "LightCraft’s feature list",
@@ -348,7 +348,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Does RawTherapee work with my camera?",
-            a: "**Try a few RAW files from your camera first.** Its makers list support for a wide range of cameras, including some that need extra help opening their files.",
+            a: "**Try a few RAW files from your camera first.** RawTherapee supports many cameras, but some files need extra steps to open.",
             sources: [
               [
                 "RawTherapee’s GitHub page",

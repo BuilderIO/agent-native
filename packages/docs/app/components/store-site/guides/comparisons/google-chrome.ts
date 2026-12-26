@@ -10,7 +10,7 @@ export const googleChrome: GuideData = {
   trial: browserTrial,
   additionalTrials: [firefoxLinuxTrial],
   gridIntro:
-    "Chrome is tied to your Google Account and a familiar layout. **Can another browser keep your extensions and tabs while changing how you browse?**",
+    "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. **What it can’t copy is the Google Account.**\n\nZen is a different kind of browser: strong on organizing tabs, but with no phone app. Firefox brings Mozilla’s add-ons and sync, with a different interface.",
   grid: {
     apps: ["Google Chrome", "Brave", "Zen", "Firefox"],
     rows: [

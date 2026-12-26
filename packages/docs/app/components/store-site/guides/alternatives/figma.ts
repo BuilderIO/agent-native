@@ -17,9 +17,9 @@ const designDocs = "https://www.agent-native.com/docs/template-design-features";
 
 export const figmaAlternatives: AlternativesGuide = {
   slug: "figma",
-  lead: "**Choose FigCraft to prototype offline** or OpenPencil to edit a local Figma file. Stay with Figma if your team edits together or shares a component library.",
+  lead: "The prototype looks ready. Then a teammate asks for **an editable Figma file** and a button that updates across every screen.",
   overview:
-    "If you need a working web page, Agent-Native Design can turn a description into one, according to its documentation. We haven’t tested it for this guide.",
+    "Agent-Native Design turns a description into a working web page. We haven’t tried building one for this guide.",
   original: {
     intro:
       "You can share a link to the design so **everyone works in the same file**.",
@@ -132,12 +132,12 @@ export const figmaAlternatives: AlternativesGuide = {
           "**A solo project can stay on your computer.** For shared components, FigCraft needs a server that the version Get installs can’t reach.",
         good: [
           "**Hand a developer the design and its CSS.** We linked screens into a prototype and could read a button’s size, color and CSS in FigCraft.",
-          "**FigCraft’s command-line app includes an MCP server.** You’ll need that separate app to let an AI assistant inspect layers locally.",
-          "**Try a new layout without losing the old one.** FigCraft’s documentation says you can name and keep earlier versions in the same file.",
+          "To let an AI assistant **inspect layers locally**, use the MCP server in FigCraft’s separate command-line app.",
+          "**Try a new layout without losing the old one.** You can name and keep earlier versions in the same file.",
           "**Reuse the same button across screens.** When we changed the main button’s color, all four linked copies changed with it.",
         ],
         bad: [
-          "**A client sees a simpler prototype.** FigCraft’s documentation says the exported web page leaves out scrolling and overlays.",
+          "**A client sees a simpler prototype.** The exported web page leaves out scrolling and overlays.",
           "**Get leaves out the AI assistant.** You need FigCraft’s desktop app for the Agent tab.",
           "**Your Figma plugins won’t run.** If your week depends on two or three of them, check what you’d do without them before you move.",
         ],
@@ -157,7 +157,7 @@ export const figmaAlternatives: AlternativesGuide = {
           },
           {
             q: "Does FigCraft support pattern fills?",
-            a: "You can make patterns, but FigCraft says they’re left out of Figma exports.",
+            a: "You can make patterns, but FigCraft leaves them out of Figma exports.",
             sources: [
               [
                 "What FigCraft keeps in a Figma file",
@@ -200,12 +200,12 @@ export const figmaAlternatives: AlternativesGuide = {
           "**OpenPencil lets you change a heading and save a separate .fig copy.** If a client needs to click through a whole checkout flow, you’ll need another tool.",
         good: [
           "**There’s no conversion step.** Use Save As to make a separate Figma file and leave the original alone.",
-          "**For local MCP access, use OpenPencil’s desktop app.**",
-          "**You choose the AI for jobs like renaming layers or checking contrast.** Its makers say the desktop app accepts a ChatGPT plan, while most other services need a paid key.",
+          "Use OpenPencil’s desktop app to **share a design with an AI coding assistant** through its local MCP server.",
+          "**You choose the AI for jobs like renaming layers or checking contrast.** The desktop app accepts a ChatGPT plan, while most other services need a paid key.",
         ],
         bad: [
           "**Clients can’t click through a flow.** OpenPencil doesn’t link screens into prototypes yet.",
-          "**Check complex designs before handing them back.** OpenPencil’s guide says colors, text and parts of components can change.",
+          "**Check complex designs before handing them back.** Colors, text and parts of components can change.",
           "**Check every picture after import.** In one design we opened, OpenPencil showed gray boxes in place of two pictures and left out the Figma logo.",
           "**You can’t create text or color styles or use find and replace.** You can reuse existing styles and create variables for colors and sizes.",
         ],
@@ -339,7 +339,7 @@ export const figmaAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "The format limits come from each maker’s documentation. We didn’t check how imported layouts looked in Agent-Native Design.",
+        "We didn’t check how imported layouts looked in Agent-Native Design.",
     },
     body: "",
     evidence: {

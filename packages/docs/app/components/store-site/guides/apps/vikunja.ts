@@ -12,7 +12,7 @@ export const vikunja: AppGuide = {
     "Vikunja is an open-source to-do app for people who share projects and want no per-person bill. You run it on your own server or pay to have it hosted, and the same tasks show as a list, board, table or timeline.",
   verdict: {
     intro:
-      "Vikunja lets a team share unlimited projects and tasks for free on its own server, but someone has to run, update and back up that server, or you pay €10 a month to have it hosted for a household. **Which side of that trade fits your team?**",
+      "Vikunja lets a team share unlimited projects and tasks for free on its own server, but someone has to run, update and back up that server, or you pay €10 a month to have it hosted for a household. **Either way, someone runs that server for your team.**",
     good: [
       "**You can share with as many people as you like.** Its guide shows a project going to a person, a team or anyone with the link, free on your own server; Todoist’s free plan stops at five personal projects with five people each, plus five team projects.",
       "**You can see a project four ways.** The same tasks can be a list, a board, a table or a timeline.",

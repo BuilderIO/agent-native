@@ -9,7 +9,7 @@ export const finderAlternatives: AlternativesGuide = {
       text: "RustyFiles photos: NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI",
     },
   ],
-  lead: "When you’re sorting photos in Finder, you switch tabs or line up two windows to see what’s in the other folder. RustyFiles and muCommander both put two folders in one window. **Which one fits your work?**",
+  lead: "When you’re sorting photos in Finder, you switch tabs or line up two windows to see what’s in the other folder. RustyFiles and muCommander both put two folders in one window. **Which one makes sorting between folders easier, without juggling more windows?**",
   overview:
     "Finder, RustyFiles and muCommander all work with your existing folders. **RustyFiles and muCommander also let you browse a ZIP like a folder** without unpacking it first.",
   original: {

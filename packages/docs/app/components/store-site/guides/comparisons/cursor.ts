@@ -416,7 +416,7 @@ export const cursor: GuideData = {
     ],
   },
   gridIntro:
-    "Cursor wraps VS Code around an agent-first workflow, while two free editors take different paths. **Is Cursor’s agent-first way of working worth paying for?**",
+    "**Cursor lets you click part of a page and ask its agent to change it.** Its Tab suggestions are a reason some people stay.\n\n**Zed lets you choose an agent** but does less for notebooks and tests. For VS Code (OSS), we couldn’t confirm whether it includes Copilot.",
   feedback: [
     {
       name: "Cursor",

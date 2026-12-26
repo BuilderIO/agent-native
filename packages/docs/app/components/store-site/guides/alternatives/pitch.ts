@@ -12,7 +12,7 @@ export const pitchAlternatives: AlternativesGuide = {
     },
     { text: "Open Slide picture: our Agent-Native version." },
   ],
-  lead: "Choose DeckCraft to edit PowerPoint files or **Open Slide to publish a new talk on your own site**. Stay with Pitch if several people need to edit at once or you rely on knowing which slides a client read.",
+  lead: "Your team can spend days polishing a pitch deck before a client sees it. Once you send the link, you may want to know **which slides the client actually viewed**.",
   overview:
     "**DeckCraft is for people with PowerPoint decks to keep working on.** Open Slide is for people who already work with an AI coding agent and want the deck as files they keep.",
   original: {

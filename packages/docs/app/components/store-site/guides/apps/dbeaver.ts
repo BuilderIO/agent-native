@@ -19,7 +19,7 @@ export const dbeaver: AppGuide = {
     "DBeaver draws the links between tables and lets you check an edit before you save it. The window is busier than TablePlus, and DataGrip offers more help with changes across queries.",
   verdict: {
     intro:
-      "**DBeaver Community is a free database app for writing SQL, exploring tables and checking edits at work.** DataGrip offers more help when you rename columns across queries, and TablePlus puts charts beside your results.",
+      "DBeaver Community is a free database editor. From editing a row to renaming a column, **can you see what will change before you save?**",
     good: [
       "**You can keep related tables open.** Check both sides of a join while you work on the query in a third tab. Free TablePlus stops at two tabs.",
       "**You can find your way around a new database.** DBeaver draws a line between related tables. On PostgreSQL you can also see the steps the database plans to take when it runs your query.",

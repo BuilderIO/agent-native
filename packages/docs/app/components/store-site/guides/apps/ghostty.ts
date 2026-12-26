@@ -11,7 +11,7 @@ export const ghostty: AppGuide = {
   description:
     "Ghostty is a free terminal with tabs, split panes and search. See how it compares with Warp for everyday commands and team workflows.",
   intro:
-    "Ghostty is a free terminal that opens straight to your shell, with tabs, panes and search. **Can it handle your everyday terminal work when there’s no help around the command itself?**",
+    "Ghostty is a free terminal that opens straight to your shell, with tabs, panes and search. It leaves the rest to you. **Whether that feels calm or bare depends on how much Warp does for you today.**",
   verdict: {
     intro:
       "Ghostty suits **people who already know their shell** and want a terminal they can use right away. Warp offers more help writing commands and sharing the results with teammates.",
@@ -52,7 +52,7 @@ export const ghostty: AppGuide = {
   snag: "Expect to look things up when you want to change something. Ghostty’s settings are a text file, so even a new font starts with finding the option’s name.",
   comparison: "Features: can Ghostty replace Warp?",
   tradeoff:
-    "Ghostty covers everyday terminal work, with tabs, panes, search and themes. **What you give up is help with the command itself.** In Ghostty, you can click to move within a command if your shell supports it, and the rest is up to the shell.\n\nOn a Mac, a mod can write a command from a description, but you have to build Ghostty yourself to use it.",
+    "Ghostty covers everyday terminal work, with tabs, panes, search and themes. **What you give up is help with the command itself.** In Ghostty, you can click to move within a command if your shell supports it, and the rest is up to the shell.\n\nOn a Mac, a mod can write a command from a description, but you have to build Ghostty yourself to use it. There are no boxes around commands and no links to share.",
   stories: [
     {
       kind: "story",

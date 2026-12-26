@@ -9,7 +9,7 @@ export const svgedit: AppGuide = {
   path: "/apps/reviews/svgedit/",
   title: "SVG-Edit review: A quick, free fix for SVG files in 2027",
   intro:
-    "If you use Illustrator to fix the occasional website icon, you’ll recognize the selection tools and color palette. SVG-Edit also lets you edit the markup a developer will use.",
+    "SVG-Edit lets you change an icon in your browser or edit its code directly. Even a small repair can mean **preserving every curve and shadow** around the part you change.",
   description:
     "SVG-Edit makes quick work of changing an icon or logo. See where it falls short for original illustrations, Illustrator files and print.",
   edition: "Tested December 2026 · SVG-Edit 7.5.0",
@@ -33,7 +33,7 @@ export const svgedit: AppGuide = {
   ],
   verdict: {
     intro:
-      "SVG-Edit is a free browser editor for repairing icons, logos and diagrams. **Use it to change a color, adjust a curve or fix a typo**, and choose a fuller drawing app to build a logo from scratch.",
+      "SVG-Edit lets you change an icon in your browser or edit its code directly. Even a small repair can mean **preserving every curve and shadow** around the part you change.",
     good: [
       "**Recolor a single shape.** Open the SVG directly so you can change one part without touching the rest.",
       "**You can edit the code.** Paste a developer’s exact brand color into the SVG and apply the change to see the result.",

@@ -393,7 +393,7 @@ export const tableplus: GuideData = {
     ],
   ],
   takeaway:
-    "Switch to DBeaver if you’ve outgrown TablePlus and need more depth.\n\n**Switch to DbGate if you want MongoDB, Redis and a free diagram in one app**, and you don’t need the iPhone app or live dashboards.\n\nStay with TablePlus if you’ve already paid and it suits you, or if you use its iPhone app or rely on its dashboards.",
+    "If you’ve outgrown the two tabs in free TablePlus, DBeaver Community and DbGate Community both let you keep two tables and a query open for free. Switch to DBeaver if you need more depth.\n\n**Switch to DbGate if you want MongoDB, Redis and a free diagram in one app**, and you don’t need the iPhone app or live dashboards.\n\nStay with TablePlus if you’ve already paid and it suits you, or if you use its iPhone app or rely on its dashboards.",
   method:
     "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community.",
 };

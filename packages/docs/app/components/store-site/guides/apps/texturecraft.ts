@@ -16,7 +16,7 @@ export const texturecraft: AppGuide = {
     "TextureCraft puts the tools for painting a new prop in familiar places. **Projects that need their original Painter layers stay in Painter.**",
   verdict: {
     intro:
-      "**TextureCraft is a free app for painting and layering materials on new 3D models.** It’s still in alpha, so try it on a prop you can redo and keep Painter for projects that need their original SPP layers.",
+      "TextureCraft lets you paint 3D models for free. Halfway through a project in Painter, switching hinges on **keeping your layers and masks editable**.",
     good: [
       "**You can check your painting as you go.** On Mac, a stroke on the flat texture shows up on the 3D model, so you can catch a misplaced mark early.",
       "**You can build a finish without a brush.** TextureCraft’s command-line tool combined materials, fills and masks to give a camera a leather strap, glass lens and worn metal rims.",
@@ -173,7 +173,7 @@ export const texturecraft: AppGuide = {
     },
   ],
   takeaway:
-    "**Try TextureCraft on a new prop** if you want to paint and mask materials for free. Use a model the size you normally work on, reopen the saved project and check an export in your target app.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls.",
+    "**Try TextureCraft on a new prop** if you want to paint and mask materials for free. It’s still in alpha, so pick something you can redo.\n\nUse a model the size you normally work on, reopen the saved project and check an export in your target app.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls.",
   feedback: "We checked the same 16 features for Painter and TextureCraft.",
   method: [
     [

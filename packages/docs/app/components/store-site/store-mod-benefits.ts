@@ -724,7 +724,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "figcraft-merge-shades": {
     intro:
-      "**Collapse a pile of near-identical colors into one shade per group**, so a file stops carrying five versions of the same gray.",
+      "**Merge similar colors in a selection** and keep the differences you meant to make.",
     points: [
       "Each group starts with its most-used shade selected, and you can pick a different swatch where your design system specifies one.",
       "Leave a group unchecked to keep its colors as they are.",
@@ -1488,7 +1488,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Double-click a card to zoom in, and its label to return to tabs with that editor selected.",
     ],
     howTo:
-      "Press Control-Command-M on Mac (Ctrl+Alt+Space elsewhere), or choose View → Appearance → Toggle Canvas. Press the same shortcut to return to tabs.",
+      "Choose View → Appearance → Toggle Canvas. Choose it again to return to tabs.",
   },
   "vscode-live-component": {
     intro:
@@ -1522,7 +1522,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Only unchanged runs of at least ten code lines fold, comparisons over 200,000 lines or 12 million characters are too large to check, and copied, reindented or line-ending-changed code is not shown as moved.",
     ],
     howTo:
-      "Open changes from several files in one diff and press Option-F7 (Alt+F7 elsewhere), or use the arrows button in the editor title bar. Click a file name on a folded row to jump to the other end.",
+      "Open changes from several files in one diff and press Option-F7, or use the arrows button in the editor title bar. Click a file name on a folded row to jump to the other end.",
   },
   "vscode-pr-map": {
     intro:
@@ -1534,7 +1534,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "An LCOV coverage report can color lines by whether a test ran them.",
     ],
     howTo:
-      "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then press Control-Command-M to see the map. Press Option-Command-R to mark a file reviewed.",
+      "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then open the comparison. With Canvas off, choose Pull Request Map: Toggle Map from the palette. Press Option-Command-R to mark a file reviewed.",
   },
   "vscode-peel-stack": {
     intro:
@@ -1859,13 +1859,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openclaw-session-brief-export": {
     intro:
-      "**Copy a handoff gathers your first request and the latest two turns into editable text you can paste elsewhere**. Secrets are replaced with [REDACTED] before copying.",
+      "Copy a handoff turns your first request and the latest two turns into **an excerpt you can edit before sharing**. It replaces only secrets that match recognized patterns with [REDACTED].",
     points: [
       "Each turn is capped at 600 characters.",
-      "Edit the excerpt in the Copy a handoff dialog before copying. If clipboard access is denied, the text stays selected for manual copying.",
+      "If clipboard access is denied, the text stays selected for manual copying.",
     ],
     howTo:
-      "Open the session menu and choose Copy a handoff, or press Alt+Shift+E, edit the excerpt, and choose Copy.",
+      "Choose Copy a handoff from the session menu or press Alt+Shift+E. Check the excerpt for private details and remove them before you choose Copy.",
   },
   "comfyui-trace-inputs": {
     intro:

@@ -6,7 +6,7 @@ import { works } from "../works";
 export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
   credits: [{ text: "Scribus picture: version 1.6.3, not the newest." }],
-  lead: "**Try DesignCraft for a familiar way to lay out articles** and Scribus for new print projects. Keep InDesign if a client needs an editable .indd file back.",
+  lead: "A magazine can look perfect as a PDF and still be a headache for the next designer. **Can a free layout app send an editable issue back to InDesign** without moving the text?",
   overview:
     "Scribus has tools for checking a job before it goes to press. DesignCraft links text frames much like InDesign, but imported text can go missing.",
   original: {
@@ -26,7 +26,7 @@ export const indesignAlternatives: AlternativesGuide = {
       good: [
         "**The typesetting still stands apart.** One writer was surprised by how much better the text looked in their first PDF from InDesign.",
         "**One change reaches every page.** Adobe’s guide shows how to put page numbers on a parent page, so a whole chapter numbers itself.",
-        "**Handing off to a printer is built in.** Adobe’s guide says the Package command gathers the layout, linked pictures and fonts in one folder.",
+        "**Handing off to a printer is built in.** The Package command gathers the layout, linked pictures and fonts in one folder.",
       ],
       bad: [
         "**Stopping the subscription locks you out of editing in InDesign.** Save a PDF for printing and an IDML copy for other layout apps before you cancel.",
@@ -110,8 +110,8 @@ export const indesignAlternatives: AlternativesGuide = {
           "Scribus runs on Mac, Windows and Linux. Its makers recommend the stable version for production, and our print advice comes from their manual.",
         good: [
           "**Your layouts aren’t locked in.** It’s free, open source, and saves its files as plain text.",
-          "**Check the job before it goes to press.** The manual lists preflight checks, PDF/X-1a, PDF/X-3 and PDF/X-4 export, and Collect for Output to gather the layout, pictures and fonts.",
-          "**Reuse a layout across a book.** Scribus lists parent pages, text styles, linked frames, tables with merged cells and a table of contents.",
+          "**Check the job before it goes to press.** Scribus offers preflight checks, PDF/X-1a, PDF/X-3 and PDF/X-4 export, and Collect for Output to gather the layout, pictures and fonts.",
+          "**Reuse a layout across a book.** Scribus supports parent pages, text styles, linked frames, tables with merged cells and a table of contents.",
         ],
         bad: [
           "**Expect repairs when you bring over an InDesign file.** Scribus needs an IDML copy, and we saw wrong fonts, red shapes and even a blank layout.",
@@ -156,7 +156,7 @@ export const indesignAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Scribus make an ebook?",
-            a: "Scribus lists PDF, PostScript and XPS exports. You’ll need another app to make an EPUB.",
+            a: "Scribus exports PDF, PostScript and XPS. You’ll need another app to make an EPUB.",
             sources: [
               [
                 "Scribus’s 1.6.x data sheet",
@@ -193,7 +193,7 @@ export const indesignAlternatives: AlternativesGuide = {
         good: [
           "**You may be able to recover an old .indd layout without renewing InDesign.** DesignCraft’s separate command-line tool opened ours, but every layout lost text.",
           "**Text flows between frames.** When we added a line in one frame, the last line moved into the next.",
-          "**You can make an ebook from the same layout.** Our EPUB had linked chapter headings, and DesignCraft’s guide also lists editable PowerPoint slides.",
+          "**You can make an ebook from the same layout.** Our EPUB had linked chapter headings, and DesignCraft also supports editable PowerPoint slides.",
         ],
         bad: [
           "**Install the original fonts first.** Missing fonts cost us three headings in a leaflet.",
@@ -233,7 +233,7 @@ export const indesignAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I send a DesignCraft PDF to a professional printer?",
-            a: "Ask your printer which PDF/X standard to use and request a proof before ordering a full run. DesignCraft’s guide says the Commercial Printing preset alone doesn’t select PDF/X-1a or PDF/X-4.",
+            a: "Ask your printer which PDF/X standard to use and request a proof before ordering a full run. The Commercial Printing preset alone doesn’t select PDF/X-1a or PDF/X-4.",
             sources: [
               [
                 "What DesignCraft still lacks",
@@ -243,7 +243,7 @@ export const indesignAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I open my old InDesign files on Linux?",
-            a: "DesignCraft’s makers list Linux support and .indd import, but say Linux has had little testing. Keep the original and check a copy page by page.",
+            a: "DesignCraft supports .indd import on Linux, but the Linux version has had little testing. Keep the original and check a copy page by page.",
             sources: [
               [
                 "DesignCraft’s project page",
