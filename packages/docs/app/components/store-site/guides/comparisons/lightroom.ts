@@ -10,7 +10,7 @@ export const lightroom: GuideData = {
         id: "open-raw-photos",
         name: "Open RAW photos from your camera",
         values: ["verified", "partial", "verified"],
-        note: "In LightCraft's web edition, version 0.23.0, all five individual photos up to 42 megapixels exported at full size. Batch exports with a 42-megapixel RAW photo crashed in 6 of 8 tries, and every export of a single RAW photo of 45 megapixels or more crashed. Edits were still there on reopening. LightCraft's Mac app, version 0.23.0, opened our Canon RAW photos. Its makers say LightCraft handles most Canon, Nikon, Sony, Fujifilm and Panasonic files; compressed Olympus and OM System files, Nikon's High Efficiency files and uncompressed files from a few Nikons open only as the JPEG preview saved inside, so you can't edit the full RAW. darktable's makers say it supports most modern cameras, and all 20 RAW photos tried in it opened, from Canon, Nikon, Sony and Fujifilm cameras. Check yours on the makers' list before you move a shoot.",
+        note: "Large RAW photos can crash LightCraft’s web edition, version 0.23.0, when you export them; the Export row has the counts. LightCraft's Mac app, version 0.23.0, opened our Canon RAW photos. Its makers say LightCraft handles most Canon, Nikon, Sony, Fujifilm and Panasonic files; compressed Olympus and OM System files, Nikon's High Efficiency files and uncompressed files from a few Nikons open only as the JPEG preview saved inside, so you can't edit the full RAW. darktable's makers say it supports most modern cameras, and all 20 RAW photos tried in it opened, from Canon, Nikon, Sony and Fujifilm cameras. Check yours on the makers' list before you move a shoot.",
         sources: [
           "https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/raw-parity.md",
@@ -89,7 +89,7 @@ export const lightroom: GuideData = {
         id: "export-photo",
         name: "Export a finished photo",
         values: ["verified", "partial", "verified"],
-        note: "In Lightroom and LightCraft, you can save an edited photo as a JPEG and choose its size and quality. LightCraft's web edition, version 0.23.0, exported five RAW photos of up to 42 megapixels at full size, one at a time; batch exports including a 42-megapixel RAW photo crashed in 6 of 8 tries, and every export of a single RAW photo of 45 megapixels or more crashed. darktable lets you choose the size and quality too.",
+        note: "In Lightroom and LightCraft, you can save an edited photo as a JPEG and choose its size and quality. LightCraft's web edition, version 0.23.0, exported five RAW photos of up to 42 megapixels at full size, one at a time; batch exports including a 42-megapixel RAW photo crashed in 6 of 8 tries, and every export of a single RAW photo of 45 megapixels or more crashed. Edits were still there on reopening. darktable lets you choose the size and quality too.",
         sources: [
           "https://www.agent-native.com/store-preview/guides/lightroom/export-lightroom.webp",
           "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md?plain=1#L402",

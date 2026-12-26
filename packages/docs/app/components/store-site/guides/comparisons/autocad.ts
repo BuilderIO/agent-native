@@ -186,7 +186,7 @@ export const autocad: GuideData = {
         id: "dxf-files",
         name: "DXF files",
         values: ["verified", "partial", "partial", "partial"],
-        note: "We reopened the saved DXF in CADCraft web 0.21.0, selected the hatch and changed its scale to 3. CADCraft documents DXF saves from 2000 through 2018. It can’t save R12, and separate lines connecting several arrows to one note can merge. On Linux, LibreCAD saved a DXF 2007 copy. QCAD Community opened some DXF 2018 drawings but offered only DXF 2000 (R15) for saving. Both Linux apps lost content on paper sheets.",
+        note: "A saved DXF reopened in CADCraft web 0.21.0 with the hatch still editable: we selected it and changed its scale to 3. CADCraft documents DXF saves from 2000 through 2018. It can’t save R12, and separate lines connecting several arrows to one note can merge. On Linux, LibreCAD saved a DXF 2007 copy. QCAD Community opened some DXF 2018 drawings but offered only DXF 2000 (R15) for saving. Both Linux apps lost content on paper sheets.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5692ECA7-091D-446B-B946-BC8FF893E296.htm",
           "https://github.com/storytold/cadcraft/blob/v0.21.0/docs/gaps.md#L76-L77",
@@ -199,7 +199,7 @@ export const autocad: GuideData = {
         id: "plot-styles",
         name: "Plot styles",
         values: ["verified", "partial", "partial", "partial"],
-        note: "In CADCraft web 0.21.0, monochrome.ctb turned the cyan hatch black in a one-page PDF. The documentation says CADCraft can’t read AutoCAD’s binary CTB or STB files. LibreCAD and QCAD Community can print a color drawing in black and white. Neither has a command to load CTB or STB files.",
+        note: "In CADCraft web 0.21.0, the cyan hatch printed black in a one-page PDF when we used monochrome.ctb. The documentation says CADCraft can’t read AutoCAD’s binary CTB or STB files. LibreCAD and QCAD Community can print a color drawing in black and white. Neither has a command to load CTB or STB files.",
         sources: [
           "https://help.autodesk.com/view/ACD/2026/ENU/?guid=GUID-2FD01085-DDD8-49D2-A910-E63EA45A7FED",
           "https://github.com/storytold/cadcraft/blob/v0.21.0/docs/gaps.md#L38",
