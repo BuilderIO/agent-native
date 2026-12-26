@@ -20,7 +20,7 @@ Practice rounds came first, in both apps for all three jobs, and the rules were 
 - **Export as HTML.** Zettlr: its HTML export profile, from the Export button click. MarkText: its HTML export, from the Save button in the save dialog after its untimed export options.
 - **Export as PDF.** Zettlr: its Simple PDF profile (its bundled Pandoc and Chromium rendering, no LaTeX installed), from the Export button click. MarkText: its PDF export, from the Save button.
 
-For both exports the clock returns only after the finished file (complete suffix present) has not changed for one second. That second is ours, not the app's, so exactly 1000 ms is taken off every recorded export time before scoring and before this page. The raw recorded times in the run records are the numbers in the table below plus 1000 ms.
+For both exports the clock returns only after the finished file (complete suffix present) has not changed for one second. That second is ours, not the app's, so exactly 1000 ms is taken off every recorded export time before scoring and before this page. The raw recorded times in the run records are the numbers in the table below plus 1000 ms. Our timer also first looked for the file 0.3 seconds after the click, so a shorter export would still show at least that; MarkText's HTML time may therefore be shorter than shown, and is an upper limit. Even at 50 ms for that export Zettlr would score about 22 and MarkText's score would not change; both stay D.
 
 For each job we gave full credit through 100 ms above the faster median. We divided each median by that limit, treating ratios below one as one. Each score is 100 divided by the geometric mean of the three ratios. A is 90 or more, B is 75 or more, C is 50 or more, else D.
 
@@ -32,7 +32,7 @@ For each job we gave full credit through 100 ms above the faster median. We divi
 | Zettlr   | Export as HTML                        |     4564 |     4563 |     4664 |    4564 |
 | Zettlr   | Export as PDF                         |     5715 |     5715 |     5716 |    5715 |
 | MarkText | Cut the book and save                 |     3550 |     3454 |     3569 |    3550 |
-| MarkText | Export as HTML                        |      456 |      456 |      456 |     456 |
+| MarkText | Export as HTML (upper limit)          |      456 |      456 |      456 |     456 |
 | MarkText | Export as PDF                         |     1810 |     1760 |     1810 |    1810 |
 
 | Rounds included         |  Zettlr | MarkText |
