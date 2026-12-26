@@ -432,6 +432,7 @@ it("gives every released mod the way into Desktop that fits it", () => {
         .filter((mod) => mod.app === "vscode" && isReleasedMod(mod))
         .map((mod) => mod.id),
       "ghostty-tag-agent",
+      "zed-test-screenshot",
     ].sort(),
   );
   // oracle-change: Both PhotoCraft guides open their own Desktop mod page.
