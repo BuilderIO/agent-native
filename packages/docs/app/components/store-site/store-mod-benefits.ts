@@ -603,6 +603,29 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Choose Review → Check acronyms, then select a result or use Previous and Next to highlight its first use. Press Escape to return to your original selection.",
   },
+  "filmcraft-copy-chapters": {
+    intro:
+      "Preview timeline markers as a YouTube chapter list, with a warning when the markers would not pass YouTube rules. Copy the finished timestamps only when the preview is valid.",
+    points: [
+      "Titles come from the marker name, then its comment, then a numbered Chapter title.",
+      "YouTube needs at least three chapters, the first at 00:00, and at least 10 seconds per chapter including the last one to the end of the sequence. Copy timestamps stays disabled until those rules pass.",
+      "Markers outside the sequence must be moved inside first.",
+    ],
+    howTo:
+      "Choose Markers → Copy chapters, check the preview, then select Copy timestamps or press Escape to cancel.",
+  },
+  "filmcraft-zoom-clicks": {
+    intro:
+      "Paste recorded click positions and times to add zoom keyframes to one video clip. The zooms stay as editable Scale and Position keyframes in Motion, and the whole edit undoes at once.",
+    points: [
+      "The preview shows the numbered click path and counts for clicks and keyframes before you apply.",
+      "Paste CSV rows as seconds,x,y with the header optional, with x and y from 0 to 1 starting at the top left. Use up to 500 clicks at least 0.1 seconds apart.",
+      "The clip must be the only selected video clip on an unlocked track, with Motion enabled, Uniform Scale on, and no existing Scale or Position keyframes.",
+      "Choose a zoom from 110% to 250%, then select Add keyframes.",
+    ],
+    howTo:
+      "Select one unlocked video clip, choose Zoom clicks in the Timeline panel menu, paste the CSV and select Add keyframes, or press Escape to cancel.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
