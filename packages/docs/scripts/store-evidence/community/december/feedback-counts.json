@@ -427,6 +427,11 @@
         "label": "YouTube",
         "counts": [0, 0, 1],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "G2",
+        "counts": [0, 25, 0],
+        "href": "https://www.g2.com/products/amplitude-analytics/reviews"
       }
     ],
     "bugReports": {
@@ -855,6 +860,16 @@
         "label": "X",
         "counts": [0, 0, 6],
         "href": "https://x.com/"
+      }
+    ]
+  },
+  "ChartDB": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "G2",
+        "counts": [0, 10, 0],
+        "href": "https://www.g2.com/products/chartdb/reviews"
       }
     ]
   },
@@ -5744,6 +5759,11 @@
         "label": "Lemmy",
         "counts": [0, 0, 1],
         "href": "https://lemmy.world/"
+      },
+      {
+        "label": "G2",
+        "counts": [2, 3, 0],
+        "href": "https://www.g2.com/products/dbdiagram-io/reviews"
       }
     ],
     "bugReports": {
