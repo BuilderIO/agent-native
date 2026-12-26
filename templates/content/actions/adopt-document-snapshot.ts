@@ -861,7 +861,7 @@ export default defineAction({
     let page = access.resource;
     const savedBody = page.content ?? "";
     let decisionReason = "allowed";
-    const displaced = { typing: false, restoringDeletion: false };
+    let displaced = { typing: false, restoringDeletion: false };
     // Every permitted replacement goes through the same History check, while
     // the document lock still protects the exact state we inspected.
     const protect =
@@ -876,8 +876,7 @@ export default defineAction({
       async (
         ctx: SnapshotAdoptionBeforeCommitContext,
       ): Promise<SnapshotAdoptionDecision> => {
-        displaced.typing = false;
-        displaced.restoringDeletion = false;
+        displaced = { typing: false, restoringDeletion: false };
         if (ctx.isEmptyLiveDoc && !ctx.hasPriorWrites) {
           decisionReason = "empty_live_doc";
           return mergeOnServer === "only" ? "stale" : "allow";
