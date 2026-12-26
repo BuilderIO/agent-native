@@ -271,8 +271,11 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "**Worth adding if you keep a lot of files open.** A row of tabs along the top soon gets too crowded to read, so the Vertical Tabs mod lists your files down the side instead, where there’s room for their full names.\n\nWith only a few files open, the ordinary tabs are fine.",
+            "**Worth adding if you keep a lot of files open.** A row of tabs along the top soon gets too crowded to read, so the Vertical Tabs mod lists your files down the side instead, where there’s room for their full names.",
           ],
+        },
+        {
+          text: ["With only a few files open, the ordinary tabs are fine."],
         },
         {
           text: [
