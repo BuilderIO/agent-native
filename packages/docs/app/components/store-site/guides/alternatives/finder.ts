@@ -14,7 +14,7 @@ export const finderAlternatives: AlternativesGuide = {
     "Finder, RustyFiles and muCommander all work with your existing folders. **RustyFiles and muCommander also let you browse a ZIP like a folder** without unpacking it first.",
   original: {
     intro:
-      "**Finder is still the best-connected file manager on a Mac, but sorting between two folders means juggling windows.**",
+      "**Finder is still the best-connected file manager on a Mac**, but sorting between two folders means juggling windows.",
     good: "**Finder comes with your Mac.** Apple’s guide shows how to preview a file, save a search as a Smart Folder or send a file with AirDrop.",
     bad: "**Finder has tabs but no split view.** To see two unrelated folders side by side, line up two windows. Double-clicking a ZIP unpacks it.",
     slides: [
@@ -27,7 +27,7 @@ export const finderAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**Finder is still the best-connected file manager on a Mac, but sorting between two folders means juggling windows.**",
+        "**Finder is still the best-connected file manager on a Mac**, but sorting between two folders means juggling windows.",
       good: [
         "**You can look without opening.** Apple’s Quick Look guide says to select the file and press Space for a preview.",
         "**You can keep your color tags.** The tags from Finder showed up in RustyFiles too, so you can use both apps on the same project.",
@@ -88,7 +88,7 @@ export const finderAlternatives: AlternativesGuide = {
   apps: {
     rustyfiles: {
       intro:
-        "**RustyFiles is the better pick for sorting and renaming lots of files, but its Mac app is still a beta, so check what it copies.**",
+        "**RustyFiles is the better pick for sorting and renaming lots of files**, but its Mac app is still a beta, so check what it copies.",
       good: "**Jobs that take two Finder windows take one here.** Both folders sit side by side, and you can browse a ZIP without unpacking it. Renaming a batch shows every new name before anything changes. It picks up the color tags you already use in Finder.",
       bad: "**Its ZIPs leave out linked files, and we saw no message.** An open bug report says unpacking does the same, and lists other actions that skip a file in silence.",
       slides: [
@@ -116,7 +116,7 @@ export const finderAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**RustyFiles is the better pick for sorting and renaming lots of files, but its Mac app is still a beta, so check what it copies.**",
+          "**RustyFiles is the better pick for sorting and renaming lots of files**, but its Mac app is still a beta, so check what it copies.",
         good: [
           "**You can browse a ZIP before unpacking it.** Double-click the archive to see what’s inside. RustyFiles’ source code also shows how it copies out a single file.",
           "**You see every new name before you rename a batch.** If you change your mind afterward, one undo restores all the original names.",
@@ -185,7 +185,7 @@ export const finderAlternatives: AlternativesGuide = {
     },
     mucommander: {
       intro:
-        "**muCommander suits anyone who moves files between folders and servers all day, as long as they can relearn a few Finder habits.**",
+        "**muCommander suits anyone who moves files between folders and servers all day**, as long as they can relearn a few Finder habits.",
       slides: [
         {
           src: "/store-preview/guides/finder/mucommander-panels.webp",
@@ -202,7 +202,7 @@ export const finderAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**muCommander suits anyone who moves files between folders and servers all day, as long as they can relearn a few Finder habits.**",
+          "**muCommander suits anyone who moves files between folders and servers all day**, as long as they can relearn a few Finder habits.",
         good: [
           "**It compares two folders for you.** Its makers say the compare action marks the files that differ between the two panels.",
           "**It connects to servers in the same window.** Its website lists FTP, SFTP, SMB and NFS beside your own folders.",
