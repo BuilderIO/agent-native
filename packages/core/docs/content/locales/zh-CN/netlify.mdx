@@ -1,16 +1,13 @@
 ---
-title: "Netlify"
-description: "使用 Netlify CLI 将独立的 Agent-Native 应用部署到 Netlify，并为缩容到零的数据库配置 keep-warm。"
+title: "将 AI 聊天应用部署到 Netlify"
+description: "连接生产数据库，然后用 Netlify CLI 将应用发布到 HTTPS 地址。Netlify 会提供静态文件，并以函数的形式运行服务端代码。"
 ---
 
-# Netlify
+# 将 AI 聊天应用部署到 Netlify {#netlify}
 
-Netlify 会替你托管应用，因此无需搭建或维护服务器。构建会把应用转换为 Netlify
-直接提供的静态文件，以及 Netlify 按需运行的函数，Netlify 还会为应用提供一个支持
-HTTPS 的公共地址。
+[Agent-Native Chat 模板](/docs/template-chat)提供登录、保存对话记录的功能，以及 AI 智能体可以执行的示例操作。
 
-本指南将从零开始演示如何部署一个独立应用。你将创建应用，为它配置生产数据库和
-两个密钥，为它创建一个 Netlify 站点，准备好数据库，然后构建并部署它。
+连接生产数据库，然后用 Netlify CLI 将应用发布到 HTTPS 地址。Netlify 会提供静态文件，并以函数的形式运行服务端代码。
 
 <Callout tone="info">
 
