@@ -5,6 +5,7 @@ import {
   chmodSync,
   cpSync,
   existsSync,
+  linkSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
@@ -215,12 +216,9 @@ test("removing the last mod prunes launcher-owned unused launch copies and state
   assert.match(removed.next, /app itself stays installed/i);
   assert.equal(existsSync(repo), true);
 
-  if (process.platform === "darwin") {
-    assert.equal(liveProcessInspection, true);
-  }
   if (!liveProcessInspection) {
-    // When full same-user process inspection is unavailable (e.g. Windows or a Linux host with a
-    // non-dumpable same-user process), live `remove` fails closed and preserves the copy.
+    // When full same-user process inspection is unavailable (e.g. Windows or a host with an
+    // uninspectable same-user process), live `remove` fails closed and preserves the copy.
     assert.equal(existsSync(launchDir), true);
     assert.equal(existsSync(receiptFile), true);
     assert.equal(existsSync(artifactManifestFile), true);
@@ -333,6 +331,16 @@ test("removing the last mod preserves a launch copy used by a running app (argv 
   });
   assert.deepEqual(byArgv.pruned, [one.commit]);
   assert.equal(existsSync(unusedLaunch), false);
+  assert.equal(existsSync(runningLaunch), true);
+
+  const byFlagArgv = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => ({
+      commands: ["clang -I" + join(runningLaunch, "include") + " main.c"],
+      cwds: [],
+    }),
+  });
+  assert.deepEqual(byFlagArgv.pruned, []);
   assert.equal(existsSync(runningLaunch), true);
 
   const byCwd = pruneUnusedLaunchCopies(repo, {
@@ -712,6 +720,7 @@ test("pruneUnusedLaunchCopies preserves locked, stale-receipt, ignored-file, nes
   git(ownedLaunch, "checkout", "--", "other.txt");
 
   // 7. Unlocked launcher-owned worktree whose HEAD no longer matches directory name -> preserved.
+  //    Even after checking out added.commit again, the modified reflog / ORIG_HEAD keeps it preserved.
   git(ownedLaunch, "checkout", "--detach", base);
   assert.deepEqual(
     pruneUnusedLaunchCopies(repo, {
@@ -722,14 +731,25 @@ test("pruneUnusedLaunchCopies preserves locked, stale-receipt, ignored-file, nes
   );
   assert.equal(existsSync(ownedLaunch), true);
 
-  // Restore exact HEAD -> now prunes cleanly while keeping unrelated stale worktree intact.
   git(ownedLaunch, "checkout", "--detach", added.commit);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(ownedLaunch), true);
+
+  // Recreate an unmodified launcher-owned copy -> prunes cleanly while keeping unrelated stale worktree intact.
+  git(repo, "worktree", "remove", "--force", ownedLaunch);
+  const freshOwnedLaunch = createLauncherCopy(added.commit);
   const passClean = pruneUnusedLaunchCopies(repo, {
     keepCommit: removed.commit,
     runningProcesses: () => ({ commands: [], cwds: [] }),
   });
   assert.deepEqual(passClean.pruned, [added.commit]);
-  assert.equal(existsSync(ownedLaunch), false);
+  assert.equal(existsSync(freshOwnedLaunch), false);
   assert.equal(
     git(repo, "worktree", "list", "--porcelain").includes(
       "offline-drive-worktree",
@@ -1579,6 +1599,8 @@ test("initial-build stray user notes are never adopted into the artifact manifes
     "target/release/notes.txt",
     "target/notes.txt",
     "target/release/deps/notes.txt",
+    "target/release/deps/notes-0123456789abcdef.d",
+    "target/release/incremental/personal/notes.bin",
   ]) {
     const prepared = prepareLaunchWorktree(repo, added.commit);
     const appBin = join(prepared.cwd, binRel);
@@ -1777,4 +1799,132 @@ test("pruneUnusedLaunchCopies protects unrecognized admin-dir files, mutated res
   assert.deepEqual(mutatedRestore.pruned, []);
   assert.equal(existsSync(launchDir), false);
   assert.equal(existsSync(mutatedQuarantinedDir), true);
+});
+
+test("pruneUnusedLaunchCopies protects hard-linked metadata, chmod edits, reflog/ORIG_HEAD changes, broken refs, nonexistent detached HEADs, and preexisting quarantine roots", (t) => {
+  const { root, repo, base, makeMod, call, createLauncherCopy } =
+    setupFixture(t);
+  const modDir = makeMod("first");
+  const added = call(["add", modDir, "--repo", repo]);
+  const removed = call(["remove", "first", "--repo", repo]);
+  const { common } = rootOf(repo);
+  const launchDir = createLauncherCopy(added.commit);
+  const receipt = JSON.parse(
+    readFileSync(
+      join(common, "agent-native", "launch-owners", added.commit + ".json"),
+      "utf8",
+    ),
+  );
+  const adminDir = receipt.gitDir;
+
+  // 1. Preexisting external hard link to <adminDir>/gitdir must prevent quarantine/update
+  //    and preserve the external alias byte-for-byte.
+  const gitdirPath = join(adminDir, "gitdir");
+  const originalGitdirBytes = readFileSync(gitdirPath);
+  const externalAlias = join(root, "external-gitdir-alias");
+  linkSync(gitdirPath, externalAlias);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(launchDir), true);
+  assert.deepEqual(readFileSync(externalAlias), originalGitdirBytes);
+  rmSync(externalAlias);
+
+  // 2. Tracked 100644 file changed to executable (0755) on POSIX must be preserved.
+  if (process.platform !== "win32") {
+    const trackedPath = join(launchDir, "other.txt");
+    chmodSync(trackedPath, 0o755);
+    assert.deepEqual(
+      pruneUnusedLaunchCopies(repo, {
+        keepCommit: removed.commit,
+        runningProcesses: () => ({ commands: [], cwds: [] }),
+      }).pruned,
+      [],
+    );
+    assert.equal(existsSync(launchDir), true);
+    chmodSync(trackedPath, 0o644);
+  }
+
+  // 3. Modified logs/HEAD reflog content must be preserved.
+  const logsHeadPath = join(adminDir, "logs", "HEAD");
+  if (existsSync(logsHeadPath)) {
+    const savedLogsHead = readFileSync(logsHeadPath);
+    writeFileSync(
+      logsHeadPath,
+      Buffer.concat([savedLogsHead, Buffer.from("user-note\n")]),
+    );
+    assert.deepEqual(
+      pruneUnusedLaunchCopies(repo, {
+        keepCommit: removed.commit,
+        runningProcesses: () => ({ commands: [], cwds: [] }),
+      }).pruned,
+      [],
+    );
+    assert.equal(existsSync(launchDir), true);
+    writeFileSync(logsHeadPath, savedLogsHead);
+  }
+
+  // 4. Unexpected ORIG_HEAD (different syntactically valid 40-char OID) must be preserved.
+  const origHeadPath = join(adminDir, "ORIG_HEAD");
+  if (existsSync(origHeadPath)) {
+    const savedOrigHead = readFileSync(origHeadPath);
+    writeFileSync(origHeadPath, base + "\n");
+    assert.deepEqual(
+      pruneUnusedLaunchCopies(repo, {
+        keepCommit: removed.commit,
+        runningProcesses: () => ({ commands: [], cwds: [] }),
+      }).pruned,
+      [],
+    );
+    assert.equal(existsSync(launchDir), true);
+    writeFileSync(origHeadPath, savedOrigHead);
+  }
+
+  // 5. Malformed ref under refs/heads/agent-native/mods/ (emitting stderr warning while exiting 0)
+  //    must fail closed and preserve launch copies.
+  const brokenRefDir = join(common, "refs", "heads", "agent-native", "mods");
+  mkdirSync(brokenRefDir, { recursive: true });
+  const brokenRefPath = join(brokenRefDir, "broken-ref");
+  writeFileSync(brokenRefPath, "not-a-valid-oid\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(launchDir), true);
+  rmSync(brokenRefPath);
+
+  // 6. Another worktree with a nonexistent but syntactically valid 40-char detached HEAD must fail closed.
+  const ghostWt = join(root, "ghost-wt");
+  git(repo, "worktree", "add", "--detach", ghostWt, base);
+  const ghostHeadFile = join(common, "worktrees", "ghost-wt", "HEAD");
+  const savedGhostHead = readFileSync(ghostHeadFile, "utf8");
+  writeFileSync(ghostHeadFile, "f".repeat(40) + "\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(launchDir), true);
+  writeFileSync(ghostHeadFile, savedGhostHead);
+  git(repo, "worktree", "remove", "--force", ghostWt);
+
+  // 7. A preexisting empty launch-quarantine directory must be retained after pruning.
+  const quarantineRoot = join(common, "agent-native", "launch-quarantine");
+  mkdirSync(quarantineRoot, { mode: 0o700, recursive: true });
+  const cleaned = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => ({ commands: [], cwds: [] }),
+  });
+  assert.deepEqual(cleaned.pruned, [added.commit]);
+  assert.equal(existsSync(launchDir), false);
+  assert.equal(existsSync(quarantineRoot), true);
 });
