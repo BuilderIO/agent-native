@@ -9,7 +9,8 @@ export const autocadAlternatives: AlternativesGuide = {
   overview:
     "CADCraft’s web edition can’t open DWGs or attach linked drawings, though its documentation says the desktop app can do both. On Linux, LibreCAD and QCAD Community couldn’t open the DWGs we tried, and both lost sheet content when we saved a DXF.",
   original: {
-    intro: "AutoCAD lets you type commands below the drawing.",
+    intro:
+      "Keep AutoCAD for editable DWGs, linked drawings and sets of sheets that span several files.",
     good: "**Keep the drawing in DWG.** When a client wants an editable AutoCAD file back, you can work in the original format. Autodesk’s eTransmit tool bundles the drawing with its linked files.",
     bad: "**The subscription adds up.** Autodesk lists one US seat at $2,095 a year or $260 paid monthly. Autodesk also offers a 15-day trial.",
     slides: [
@@ -90,7 +91,7 @@ export const autocadAlternatives: AlternativesGuide = {
   apps: {
     cadcraft: {
       intro:
-        "CADCraft keeps the AutoCAD habit of a command line below the drawing and a Properties panel on the right.",
+        "CADCraft suits standalone DXF plans. You’ll recognize the command line below the drawing and the Properties panel on the right.",
       good: "**Show a plan at scale.** CADCraft’s guide shows how to put a scaled view of a drawing on a sheet.",
       bad: "**The Agent-Native version can’t open DWG.** Ask for a DXF instead. The web app has no autosave either, so an unsaved tab is lost work.",
       slides: [
@@ -113,7 +114,7 @@ export const autocadAlternatives: AlternativesGuide = {
           "Agent-Native installs CADCraft’s web edition, which works from DXF. The desktop app is the edition documented for DWG files and linked drawings.",
         good: [
           "**Show a plan at scale.** CADCraft’s guide describes how to set the scale of a view on a sheet. You can keep the drawing itself at full size.",
-          "**Fill a panel without covering the holes.** In CADCraft web 0.21.0, the holes stayed clear and the hatch was still editable after reopening the DXF. A monochrome plot printed the cyan hatch in black on one A4 page.",
+          "**Fill a panel without covering the holes.** Our hatch stayed editable when we reopened the DXF and printed in black with the holes clear.",
         ],
         bad: [
           "**The Agent-Native version can’t open DWG.** Ask for a DXF instead. The web app has no autosave, so save often.",
@@ -187,8 +188,8 @@ export const autocadAlternatives: AlternativesGuide = {
     librecad: {
       intro:
         "LibreCAD is a free 2D drafting app for plans you can exchange as DXF.",
-      good: "**Start with a DXF if you need the layers.** LibreCAD on Linux listed the layers in a three-bedroom house plan, including the glazing.",
-      bad: "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic, and none of the five DWGs we tried on Linux opened.",
+      good: "**Start with a DXF if you need the layers.** LibreCAD listed the layers in a three-bedroom house plan, including the glazing.",
+      bad: "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic, and none of our DWGs opened.",
       slides: [
         {
           src: "/store-preview/guides/librecad-review/house.webp",
@@ -207,11 +208,11 @@ export const autocadAlternatives: AlternativesGuide = {
       review: {
         intro: "",
         good: [
-          "**Start with a DXF if you need the layers.** LibreCAD on Linux listed the layers in a three-bedroom house plan, including the glazing.",
-          "**Edit a symbol once to update every copy.** In LibreCAD on Linux, a ring added to one plant symbol appeared in all three copies, even after we reopened the drawing.",
+          "**Start with a DXF if you need the layers.** LibreCAD listed the layers in a three-bedroom house plan, including the glazing.",
+          "**Edit a symbol once to update every copy.** In LibreCAD, a ring added to one plant symbol appeared in all three copies, even after we reopened the drawing.",
         ],
         bad: [
-          "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic, and none of the five DWGs we tried on Linux opened.",
+          "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic, and none of our DWGs opened.",
           "**Keep a PDF of each sheet.** After saving and reopening a drawing in LibreCAD, we found one empty layout in place of the two named sheets.",
         ],
         quotes: [
@@ -276,9 +277,10 @@ export const autocadAlternatives: AlternativesGuide = {
       },
     },
     qcad: {
-      intro: "QCAD Community is the free 2D edition of QCAD.",
+      intro:
+        "QCAD Community suits keyboard-driven 2D drafting if you can deliver a DXF 2000 file.",
       good: "**Protect a layer while you draw.** Lock the glass layer and you can’t select it by mistake. You can also hide it and bring it back.",
-      bad: "**Ask for a DXF before your trial ends.** QCAD Community on Linux couldn’t open any DWG we tried. If a DWG opens in the Professional trial, save a DXF copy while you can.",
+      bad: "**Ask for a DXF before your trial ends.** QCAD Community couldn’t open our DWGs. If a DWG opens in the Professional trial, save a DXF copy while you can.",
       slides: [
         {
           src: "/store-preview/guides/qcad-review/01-plan.webp",
@@ -301,11 +303,11 @@ export const autocadAlternatives: AlternativesGuide = {
           "QCAD Community is for 2D drawings you share as DXF. On Linux, it opened newer DXF drawings, but Save As offered only DXF 2000 (R15).",
         good: [
           "**Protect a layer while you draw.** Lock the glass layer and you can’t select it by mistake. You can also hide it and bring it back.",
-          "**Start tools with two letters.** QCAD lists two-letter shortcuts for Community. On Linux, TR selected a rectangle, so use the Trim tool to shorten a line.",
+          "**Start tools with two letters.** QCAD lists two-letter shortcuts for Community. In our drawing, TR selected a rectangle, so use the Trim tool to shorten a line.",
         ],
         bad: [
-          "**Ask for a DXF before your trial ends.** QCAD Community on Linux couldn’t open any DWG we tried. If a DWG opens in the Professional trial, save a DXF copy while you can.",
-          "**Check the sheets before you send the file.** Both sheets we put a plan on reopened empty in QCAD Community on Linux. Sheet viewports and linked drawings require QCAD Professional.",
+          "**Ask for a DXF before your trial ends.** QCAD Community couldn’t open our DWGs. If a DWG opens in the Professional trial, save a DXF copy while you can.",
+          "**Check the sheets before you send the file.** Both sheets we put a plan on reopened empty in QCAD Community. Sheet viewports and linked drawings require QCAD Professional.",
         ],
         quotes: [
           {
@@ -323,8 +325,8 @@ export const autocadAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Does opening a file in the QCAD trial mean Community can read it?",
-            a: "**No.** The trial includes Professional’s DWG importer. On Linux, Community opened some DXF 2018 files but could save only DXF 2000 (R15). Keep the original if you need a newer format.",
+            q: "Will files from the QCAD trial open in Community?",
+            a: "**No.** The trial includes Professional’s DWG importer. Community opened some DXF 2018 files but could save only DXF 2000 (R15). Keep the original if you need a newer format.",
             sources: [
               ["QCAD’s editions", "https://qcad.org/en/features/"],
               ["QCAD downloads", "https://www.qcad.org/en/download"],
@@ -337,7 +339,7 @@ export const autocadAlternatives: AlternativesGuide = {
           },
           {
             q: "Should I choose QCAD Community or LibreCAD for DWG files?",
-            a: "**Ask for a DXF instead.** Neither LibreCAD nor QCAD Community opened any DWG we tried on Linux. If someone needs a DWG back, you’ll need another app, such as AutoCAD.",
+            a: "**Ask for a DXF instead.** Neither LibreCAD nor QCAD Community opened our DWGs. If someone needs a DWG back, you’ll need another app, such as AutoCAD.",
             sources: [
               [
                 "LibreCAD’s FAQ",
